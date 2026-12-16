@@ -153,6 +153,20 @@ describe('yes and no', () => {
 });
 
 describe('door and seats', () => {
+  it('changes the day and hour on the table’s own clock, keeps its length, and refuses a day already past (guest walk, C12)', async () => {
+    db.sqlite.prepare(`UPDATE events SET timezone = 'Asia/Makassar', event_date = '2099-03-01T03:00:00.000Z', event_end_date = '2099-03-01T05:00:00.000Z' WHERE id = 't-ana'`).run();
+    const moved = await call('/api/me/tables/t-ana', { actor: ana, method: 'PUT', body: { date: '2099-03-08', time: '15:30' } });
+    expect(moved.status).toBe(200);
+    // Half past three in Bali is 07:30 UTC, and the two hours travel with it.
+    expect(db.sqlite.prepare('SELECT event_date, event_end_date FROM events WHERE id = ?').get('t-ana'))
+      .toEqual({ event_date: '2099-03-08T07:30:00.000Z', event_end_date: '2099-03-08T09:30:00.000Z' });
+    const past = await call('/api/me/tables/t-ana', { actor: ana, method: 'PUT', body: { date: '2020-01-01', time: '11:00' } });
+    expect(past.status).toBe(400);
+    expect(await past.json()).toMatchObject({ code: 'hosted_table_past_day' });
+    expect((await call('/api/me/tables/t-ana', { actor: ana, method: 'PUT', body: { date: '2099-03-08' } })).status).toBe(400);
+    expect((await call('/api/me/tables/t-shop', { actor: ana, method: 'PUT', body: { date: '2099-03-08', time: '11:00' } })).status).not.toBe(200);
+  });
+
   it('changes the door and the seats, and never below the seats taken', async () => {
     expect((await call('/api/me/tables/t-ana', { actor: ana, method: 'PUT', body: { door: 'link' } })).status).toBe(200);
     expect(db.sqlite.prepare('SELECT door, requires_approval FROM events WHERE id = ?').get('t-ana')).toEqual({ door: 'link', requires_approval: 0 });

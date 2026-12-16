@@ -8,6 +8,9 @@
 // public face of a sit is answered: its title, day, area, flyer and host. No
 // address, no guest list, no other person's name. A sit on today's date is
 // still a next seat until the day is over, unless its host has finished it.
+// A sit the person came to, once its host has finished it, also carries their
+// own seat link (`after`): it opens the after page with the teas, words and
+// photographs, where the invitation would only say the table is over.
 import { attendeeIdentitySql, hasApprovedSeatSourceSql } from './seatRequest';
 import { publicLeadHostSql } from './sessionHost';
 import type { MySeat } from '../../src/lib/mySeatsTypes';
@@ -38,6 +41,7 @@ interface SeatRow {
   area_hint: string | null;
   flyer_image_url: string | null;
   host: string | null;
+  after: string | null;
 }
 
 const toSeat = (row: SeatRow): MySeat => ({
@@ -51,6 +55,7 @@ const toSeat = (row: SeatRow): MySeat => ({
   area: row.area_hint,
   photo: row.flyer_image_url,
   host: row.host,
+  ...(row.after ? { after: row.after } : {}),
 });
 
 export function mySeatsRoutes<E extends { DB: D1Database }>(deps: {
@@ -65,7 +70,8 @@ export function mySeatsRoutes<E extends { DB: D1Database }>(deps: {
     const select = (when: 'next' | 'past') => env.DB.prepare(
       `SELECT a.id, a.status, a.attended, e.title, e.slug, e.event_date, e.timezone, e.area_hint, e.flyer_image_url,
               COALESCE(${publicLeadHostSql('e', 'c.display_name')},
-                (SELECT NULLIF(trim(u.name), '') FROM users u WHERE u.id = e.host_user_id)) AS host
+                (SELECT NULLIF(trim(u.name), '') FROM users u WHERE u.id = e.host_user_id)) AS host,
+              ${when === 'past' ? `CASE WHEN a.attended = 1 AND ${FINISHED} THEN a.magic_token END` : 'NULL'} AS after
          FROM event_attendees a
          JOIN events e ON e.id = a.event_id AND e.account_id = a.account_id
         WHERE ${attendeeIdentitySql('a')}

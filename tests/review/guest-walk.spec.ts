@@ -385,8 +385,8 @@ test.describe(`W1 the guest (site ${SITE_SET}, worker ${WORKER_SET})`, () => {
       await page.getByLabel('Note (optional)').fill('The white opened slowly; honey on the lid.');
       await page.getByLabel(/show it on the public recap under my first name/i).check();
       // W1-14: sending words is itself the consent to share with the host, so the button is ready at once.
-      await expect.soft(page.getByRole('button', { name: 'Send for review' }), 'W1-14 the send button is ready once words are written').toBeEnabled();
-      await page.getByRole('button', { name: 'Send for review' }).click();
+      await expect.soft(page.getByRole('button', { name: 'Send to the host' }), 'W1-14 the send button is ready once words are written').toBeEnabled();
+      await page.getByRole('button', { name: 'Send to the host' }).click();
       await expect(page.getByText(/Pending host review/i).first()).toBeVisible({ timeout: 15_000 });
     }, info);
 

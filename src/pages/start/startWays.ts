@@ -64,7 +64,7 @@ export const START_WAYS: StartWay[] = [
       { title: 'Open a tea space', line: 'design, tea selection, training, opening', to: '/advise', photo: row('open-a-space', 1) },
       { title: 'Tea for your business', line: 'hotels, studios and retreats: tea kept in stock, a team that can serve it', to: '/for-your-space', photo: row('business', 1) },
       { title: 'Open a tea shop', line: 'from the first order to the shelf', to: '/store-launch-playbook', photo: row('open-a-space', 2) },
-      { title: 'Visit a tea space', line: 'come and sit', to: '/tea-houses/visit', photo: row('open-a-space', 3), open: teaHousesOpen },
+      { title: 'Visit a tea space', line: 'come and sit', to: '/tea-houses', photo: row('open-a-space', 3), open: teaHousesOpen },
     ],
   },
   {

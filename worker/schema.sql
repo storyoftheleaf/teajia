@@ -335,6 +335,7 @@ CREATE TABLE IF NOT EXISTS invoices (
     payment_date TEXT,
     payment_method TEXT,
     fulfilled_at TEXT,
+    buyer_received_at TEXT,                  -- the buyer's own word that it arrived
     fulfillment_claim_token TEXT,
     fulfillment_claimed_at TEXT,
     sold_by_user_id TEXT REFERENCES users(id),

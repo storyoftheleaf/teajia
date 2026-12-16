@@ -6,16 +6,19 @@ import { api } from '../../lib/api';
 import { useScrollLock } from '../../hooks/useScrollLock';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { useAuth } from '../../hooks/useAuth';
+import type { DialCountry } from '../../lib/dialCodes';
 import { PhoneNumberInput } from '../shared/PhoneNumberInput';
 
 interface FindRSVPSheetProps {
   slug: string;
+  /** The table's country, so the phone field opens on it as the seat form does. */
+  openOn?: DialCountry | null;
   onClose: () => void;
 }
 
 type LookupMethod = 'phone' | 'email' | 'account';
 
-const FindRSVPSheet: React.FC<FindRSVPSheetProps> = ({ slug, onClose }) => {
+const FindRSVPSheet: React.FC<FindRSVPSheetProps> = ({ slug, onClose, openOn }) => {
   const navigate = useNavigate();
   const { user, isAuthenticated } = useAuth();
   useScrollLock(true);
@@ -104,7 +107,7 @@ const FindRSVPSheet: React.FC<FindRSVPSheetProps> = ({ slug, onClose }) => {
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="Find my RSVP"
+      aria-label="Find my seat"
     >
       <div className="absolute inset-0 bg-black/80 backdrop-blur-sm" />
 
@@ -134,7 +137,7 @@ const FindRSVPSheet: React.FC<FindRSVPSheetProps> = ({ slug, onClose }) => {
           >
             <X className="w-5 h-5" />
           </button>
-          <h2 className="h3 flex-1 truncate">Find my RSVP</h2>
+          <h2 className="h3 flex-1 truncate">Find my seat</h2>
         </div>
 
         {/* Content */}
@@ -169,7 +172,7 @@ const FindRSVPSheet: React.FC<FindRSVPSheetProps> = ({ slug, onClose }) => {
           <form onSubmit={handleSubmit} className="space-y-5">
             {method === 'account' ? (
               <p className="body-light">
-                Looking up RSVP for{' '}
+                Looking up your seat for{' '}
                 <span className="text-tea-text">{user?.name || user?.email}</span>.
               </p>
             ) : (
@@ -178,7 +181,7 @@ const FindRSVPSheet: React.FC<FindRSVPSheetProps> = ({ slug, onClose }) => {
                   {method === 'phone' ? 'Phone number' : 'Email address'}
                 </label>
                 {method === 'phone' ? (
-                  <PhoneNumberInput id={contactId} value={contact} disabled={findMutation.isPending} autoFocus
+                  <PhoneNumberInput id={contactId} value={contact} disabled={findMutation.isPending} autoFocus openOn={openOn}
                     onChange={whole => { setContact(whole); findMutation.reset(); }} />
                 ) : (
                   <input
@@ -200,7 +203,7 @@ const FindRSVPSheet: React.FC<FindRSVPSheetProps> = ({ slug, onClose }) => {
 
             {findMutation.isSuccess && findMutation.data === null && (
               <p role="status" className="rounded-md border border-tea-border p-3 text-ui-13 text-tea-text-sec">
-                If your details match an RSVP, check the email address on file for its private link.
+                If your details match a seat, check the email address on file for its private link.
               </p>
             )}
 
@@ -236,7 +239,7 @@ const FindRSVPSheet: React.FC<FindRSVPSheetProps> = ({ slug, onClose }) => {
                 ) : (
                   <>
                     <Search className="w-3.5 h-3.5" />
-                    Find my RSVP
+                    Find my seat
                   </>
                 )}
               </button>

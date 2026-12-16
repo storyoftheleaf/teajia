@@ -1,7 +1,7 @@
 // Which logistics map fields are kept in the shop, shared by the map page and
 // the worker (Adrian, 2026-12-16). One key per field, named the way the map
 // names it: `<route>:<field>`, `place:<id>:hub`, `border:<key>:paper`,
-// `lane:<id>:answer`, `parcel:via`, `parcel:tracking`. A rate is a what-if on
+// `lane:<id>:answer`, `parcel:via`, `parcel:tracking`, `way:<lane>:<way>:story`. A rate is a what-if on
 // one device (prices change only in Shipping rates), a bill photo stays on the
 // device, and a seller's place saves to their contact instead.
 
@@ -12,6 +12,8 @@ const KEY_SHAPES: RegExp[] = [
   new RegExp(`^border:${ID}:paper$`, 'i'),
   new RegExp(`^lane:${ID}:answer$`, 'i'),
   /^parcel:(?:via|tracking)$/,
+  // Adrian's own word on one way along a lane: used it or not, how it went.
+  new RegExp(`^way:${ID}:${ID}:story$`, 'i'),
 ];
 
 export function isShopFillKey(key: string): boolean {

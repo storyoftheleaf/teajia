@@ -4,7 +4,7 @@ import { PUBLIC_PRODUCT_BASE_SQL, PUBLIC_PRODUCT_DETAIL_STATUS_SQL, PUBLIC_PRODU
 import { casualSitPublicationRoutes } from './casualSitPublications';
 import { voidStockReturnStatements } from './voidStockReturn';
 import { stockUnitOf, isNegativeStockError } from './stockUnit';
-import { EXPLICIT_INVOICE_ACCESS_SQL, invoiceKeptBy, keepInvoiceForUser, keptTeasOfInvoice, sendsInvoice } from './payInvoiceKeep';
+import { EXPLICIT_INVOICE_ACCESS_SQL, invoiceKeptBy, keepInvoiceForUser, keptTeasOfInvoice, nameKeeperFromInvoice, sendsInvoice } from './payInvoiceKeep';
 import { collectionSendRecord, invoiceSendRecord, listSends, recordLinkSignal, viewerIsSender, visitorKey } from './sendRecords';
 import { discountLinePercent, discountPercent, isDiscountLine, readInvoiceDiscount, writeInvoiceDiscount } from './invoiceDiscount';
 import { describeLineChange, planInvoiceDetailsEdit } from './invoiceEdit';
@@ -72,7 +72,7 @@ import { hostRecord, hostRecordFileName, hostsAnyTable } from './hostRecord';
 import { advanceWaitingLists, cancelGuestSeat, NEXT_WAITLIST_POSITION_SQL, offerFreedSeats, offerNextAsMain, offerOn, offerShownUntil, recordSeatNotice, releaseSeats, seatNoticesFor, sessionHasBegun } from './waitingList';
 import { hostTableTeas, menuProductJoins, readTableTeas, saveTableTeas, searchTableTeas, shopTeaAddressColumns, shopTeaPath, tableTeaPhotoPrefix } from './hostTableTeas';
 import { guardGuideWrite, keepTableWay, readTableWay, readTableWayInput, saveTableWay, signWayForHost } from './hostTableWay';
-import { addTeaSpace, chooseYourTable, findTeaSpace, readNewTableSpace, readYourTable, setTableTeaSpace, setTeaSpacePhoto, undoYourTable, withYourTable, yourTableAreaSql, type YourTablePlace } from './yourTablePlace';
+import { addTeaSpace, chooseYourTable, findTeaSpace, readNewTableSpace, readYourTable, setTableTeaSpace, setTeaSpacePhoto, teaSpaceTimeZone, undoYourTable, withYourTable, yourTableAreaSql, type YourTablePlace } from './yourTablePlace';
 import { yourTablePlaceOpen } from '../../src/lib/yourTablePlace';
 import { teaHousesOpen } from '../../src/lib/teaHouses';
 import { launch4RouteClosed, openRoutes } from './launch4Closed';
@@ -145,7 +145,7 @@ import { COMPASS_COLUMNS, decodeCompassWrite as decodeCompassWriteCodec, type Co
 import { compassFieldPatch, readCompassFieldHints } from './compassFieldPatch';
 import { receiptHoldingTeaId } from './curateMergeLink';
 import { resolveShopFreightDefault } from './shippingRate';
-import { addPricingFields, lookupRateToUsd, accountFreightDefaults, freightDefaultsByAccount } from './productPricing'; import { fillBlankQuotes, withShelfPrices } from './collectionShelf'; import { collectionCartTeas, collectionLineTotal } from './collectionCart'; import { linkTeaDetail, linkTeaPhotos, loadPayLinkTeaLines, LINK_TEA_DETAIL_SQL, type PayLinkTeaLine } from './publicLinkTea';
+import { addPricingFields, lookupRateToUsd, accountFreightDefaults, freightDefaultsByAccount } from './productPricing'; import { fillBlankQuotes, withShelfPrices } from './collectionShelf'; import { collectionCartTeas, collectionLineTotal } from './collectionCart'; import { linkTeaDetail, linkTeaPhotos, loadPayLinkTeaLines, LINK_TEA_DETAIL_SQL, SHOWN_TEA_NAME_SQL, type PayLinkTeaLine } from './publicLinkTea';
 import { INWARD_BALI_LOT, INWARD_ORDERS_PAUSED_SQL, inwardOrdersPaused } from '../../shared/catalog/inwardOrders';
 import { checkNewProductPublication, checkProductPublication, openingStockKnownAt, publicationPatchFromColumns, writeProductPublication } from './productPublication';
 import { deductStockForPaidInvoice } from './orderLifecycle';
@@ -5253,6 +5253,8 @@ export interface JourneyInvoice {
   created_at: string | null;
   payment_date: string | null;
   fulfilled_at: string | null;
+  /** The buyer's own word that it reached them. */
+  buyer_received_at?: string | null;
   money: JourneyMoney;
   /**
    * The customer saved it from its pay link, which showed them the amount to
@@ -5268,7 +5270,12 @@ export interface JourneyInput {
   manualStatus: string | null;
   /** Null means the request has not been priced into an order yet. */
   invoice: JourneyInvoice | null;
+  /** The moment of reading, for the two weeks a sent order waits. Now when left out. */
+  now?: number;
 }
+
+/** A sent order nobody has said arrived closes by itself after this long (Adrian, 2026-12-16). */
+const SENT_ORDER_CLOSES_AFTER_MS = 14 * 24 * 60 * 60 * 1000;
 
 /**
  * The words the customer reads while they wait for tea they have paid for.
@@ -5317,16 +5324,21 @@ function journeyCopy(
       };
     case 'sent':
       return {
-        label: 'Fulfilled',
-        detail: 'The store has marked your order fulfilled. Follow the delivery or collection arrangements agreed with the store.',
+        // The buyer's words (Adrian, 2026-12-16). "Fulfilled" stays the shop's own word in Manage.
+        label: 'Sent',
+        detail: 'Your tea is on its way.',
       };
     case 'closed':
       // One stage, two truths. A cancelled order and a finished one are both
       // closed, and a customer must never read one as the other.
-      return cancelled
+      if (cancelled) return {
+        label: 'Order cancelled',
+        detail: 'This order has been cancelled. Write to us if that is not right.',
+      };
+      return input.invoice?.buyer_received_at
         ? {
-            label: 'Order cancelled',
-            detail: 'This order has been cancelled. Write to us if that is not right.',
+            label: 'Arrived',
+            detail: 'This order is finished. Thank you.',
           }
         : {
             label: 'Complete',
@@ -5360,8 +5372,9 @@ function journeyAt(stage: OrderJourneyStage, input: JourneyInput): string | null
     case 'paid':
       return paid ?? created ?? requested;
     case 'sent':
-    case 'closed':
       return sent ?? paid ?? created ?? requested;
+    case 'closed':
+      return toIsoTime(invoice.buyer_received_at ?? null) ?? sent ?? paid ?? created ?? requested;
   }
 }
 
@@ -5386,6 +5399,13 @@ export function deriveOrderJourney(input: JourneyInput): OrderJourney {
   // Only ever forwards. A word set by hand can say the parcel left before the
   // system knows it; it can never say an order is earlier than the facts.
   if (manual && JOURNEY_RANK[manual] > JOURNEY_RANK[stage]) stage = manual;
+  // A sent order is finished once the buyer says it arrived, or two weeks
+  // after it was sent, so nothing depends on anyone remembering to say so.
+  if (stage === 'sent' && input.invoice) {
+    const sentAt = Date.parse(toIsoTime(input.invoice.fulfilled_at) ?? '');
+    const longAgo = Number.isFinite(sentAt) && (input.now ?? Date.now()) - sentAt >= SENT_ORDER_CLOSES_AFTER_MS;
+    if (input.invoice.buyer_received_at || longAgo) stage = 'closed';
+  }
 
   const holdExpired = input.invoice?.money.hold_expired && (stage === 'awaiting_payment' || stage === 'part_paid');
   const copy = holdExpired
@@ -5412,6 +5432,7 @@ export interface JourneyInvoiceRow {
   created_at: string | null;
   payment_date: string | null;
   fulfilled_at: string | null;
+  buyer_received_at?: string | null;
 }
 
 const NO_JOURNEY_MONEY: JourneyMoney = {
@@ -5464,6 +5485,7 @@ async function resolveOrderJourneys(
         created_at: invoice.created_at,
         payment_date: invoice.payment_date,
         fulfilled_at: invoice.fulfilled_at,
+        buyer_received_at: invoice.buyer_received_at ?? null,
         money: payments.get(invoice.id) ?? NO_JOURNEY_MONEY,
         kept_from_pay_link: kept.has(invoice.id),
       },
@@ -17231,7 +17253,7 @@ const handleGetInquiryByRef: Handler = async (request, env, params, execution) =
       `SELECT id, account_id, invoice_number, shipping_cost_usd, shipping_destination,
               tracking_number, inventory_deducted, stock_exception, refund_required,
               fulfillment_method,shipping_quote_status,
-              cancelled_at, status, payment_status, display_currency, payment_date, fulfilled_at, created_at,
+              cancelled_at, status, payment_status, display_currency, payment_date, fulfilled_at, buyer_received_at, created_at,
               payment_recipient_user_id, sold_by_user_id
          FROM invoices WHERE id = ? AND account_id=? AND deleted_at IS NULL`
     ).bind(selectedInvoiceId, row.account_id).first() as Record<string, any> | null;
@@ -17255,6 +17277,7 @@ const handleGetInquiryByRef: Handler = async (request, env, params, execution) =
         created_at: (invoice.created_at as string | null) ?? null,
         payment_date: (invoice.payment_date as string | null) ?? null,
         fulfilled_at: (invoice.fulfilled_at as string | null) ?? null,
+        buyer_received_at: (invoice.buyer_received_at as string | null) ?? null,
         money: payment,
         kept_from_pay_link: (await invoicesKeptFromPayLink(env, [{ id: invoice.id as string, account_id: invoice.account_id as string }])).has(invoice.id as string),
       };
@@ -18592,8 +18615,12 @@ const handleCreateHostedTable: Handler = async (request, env) => {
   // Someone else's shown space (Adrian, 2026-12-05): the table waits for its owner's yes.
   const otherSpace = 'refused' in space && space.refused.status === 404 && !input.past ? await readOtherSpace(env.DB, account.id, body?.place_id) : null;
   if ('refused' in space && !otherSpace) return restError(space.refused.status, space.refused.error, space.refused.code);
+  // The table keeps its tea space's hour, not the hour of the device it was made on (C4).
+  const spaceId = otherSpace ? otherSpace.id : 'refused' in space ? null : space.place_id;
+  const spaceZone = spaceId ? await teaSpaceTimeZone(env.DB, spaceId) : null;
   const table = await createHostedTable(env.DB, {
-    ...input, area: otherSpace ? otherSpace.area : area ?? null, accountId: account.id, hostUserId: host.userId, hostName: host.name, appOrigin: appOrigin(env),
+    ...input, ...(spaceZone && validTimeZone(spaceZone) ? { timezone: spaceZone } : {}),
+    area: otherSpace ? otherSpace.area : area ?? null, accountId: account.id, hostUserId: host.userId, hostName: host.name, appOrigin: appOrigin(env),
     held: Boolean(otherSpace),
   });
   // The stub (hostTable.ts) returns null until slice H3 builds it.
@@ -18760,8 +18787,8 @@ function hostedTableGuestBookHandler(kind: 'notes' | 'photos'): Handler {
 const handleHostedTableGuestBook = hostedTableGuestBookHandler('notes');
 const handleHostedTableGuestBookPhotos = hostedTableGuestBookHandler('photos');
 
-// PUT /api/me/tables/:id {door?, seats?, area?}. Change how guests get a seat,
-// how many seats there are, or the area people are told, before the table happens.
+// PUT /api/me/tables/:id {door?, seats?, area?, date?, time?}. Change how guests get a seat,
+// how many seats there are, the area people are told, or the day and hour, before the table happens.
 const handleChangeHostedTable: Handler = async (request, env, params) => {
   const own = await requireOwnHostedTable(request, env, params.id);
   if ('error' in own) return own.error;
@@ -26893,7 +26920,7 @@ async function myOrderAgain(env: Env, userId: string, legacyAccountId: string, o
   ).bind(...ownership.bindings, ...(orderId ? [orderId, orderId] : [])).first<Record<string, any>>();
   if (!invoice) return null;
   const lines = await env.DB.prepare(
-    `SELECT ili.product_id, ili.custom_name, ili.quantity, ili.quantity_unit, p.product_name, p.type, p.piece_weight_g, (CASE WHEN ${PUBLIC_PRODUCT_BASE_SQL} AND ${PUBLIC_PRODUCT_DETAIL_STATUS_SQL} THEN 1 ELSE 0 END) AS is_public
+    `SELECT ili.product_id, ili.custom_name, ili.quantity, ili.quantity_unit, ${SHOWN_TEA_NAME_SQL} AS product_name, p.type, p.piece_weight_g, (CASE WHEN ${PUBLIC_PRODUCT_BASE_SQL} AND ${PUBLIC_PRODUCT_DETAIL_STATUS_SQL} THEN 1 ELSE 0 END) AS is_public
        FROM invoice_line_items ili
        LEFT JOIN products p ON p.id = ili.product_id AND p.account_id = ili.account_id
       WHERE ili.invoice_id = ? AND ili.account_id = ? ORDER BY ili.id`
@@ -26932,7 +26959,7 @@ async function listMyOrders(env: Env, userId: string, legacyAccountId: string) {
     `SELECT i.id,i.account_id, i.invoice_number, i.status, i.display_currency, i.created_at,
             COALESCE(t.line_total, 0) as line_total,
             COALESCE(t.line_count, 0) as line_count,
-            i.shipping_cost_usd, i.payment_status, i.payment_date, i.fulfilled_at,
+            i.shipping_cost_usd, i.payment_status, i.payment_date, i.fulfilled_at, i.buyer_received_at,
             i.payment_recipient_user_id, i.sold_by_user_id,i.refund_required,i.cancelled_at,i.shipping_destination,i.tracking_number,i.shipping_quote_status
      FROM invoices i
      LEFT JOIN (
@@ -26973,6 +27000,7 @@ async function listMyOrders(env: Env, userId: string, legacyAccountId: string) {
     created_at: row.created_at as string | null,
     payment_date: row.payment_date as string | null,
     fulfilled_at: row.fulfilled_at as string | null,
+    buyer_received_at: row.buyer_received_at as string | null,
     shipping_quote_status: row.shipping_quote_status,
   })), payments);
 
@@ -27009,7 +27037,7 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
   const ownership = await loadMyOrderOwnership(env, userId, legacyAccountId);
   const invoice = await env.DB.prepare(
     `SELECT i.id,i.account_id, i.invoice_number, i.status, i.created_at, i.payment_date,
-            i.fulfilled_at, i.display_currency, i.shipping_cost_usd, i.payment_status,
+            i.fulfilled_at, i.buyer_received_at, i.display_currency, i.shipping_cost_usd, i.payment_status,
             i.payment_recipient_user_id, i.sold_by_user_id,i.refund_required,i.cancelled_at,i.shipping_destination,i.tracking_number,i.shipping_quote_status
      FROM invoices i
      WHERE i.id = ? AND i.deleted_at IS NULL
@@ -27021,7 +27049,7 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
 
   const lineResult = await env.DB.prepare(
     `SELECT ili.id, ili.product_id, ili.custom_name, ili.quantity, ili.price_at_sale,ili.quantity_unit,
-            p.product_name,p.type,p.piece_weight_g,p.year,p.origin_country,p.origin_region,p.stock_grams,p.quantity_units,p.status
+            ${SHOWN_TEA_NAME_SQL} AS product_name,p.type,p.piece_weight_g,p.year,p.origin_country,p.origin_region,p.stock_grams,p.quantity_units,p.status
      FROM invoice_line_items ili
      LEFT JOIN products p ON p.id = ili.product_id AND p.account_id = ili.account_id
      WHERE ili.invoice_id = ? AND ili.account_id = ?
@@ -27065,6 +27093,7 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
     created_at: invoice.created_at as string | null,
     payment_date: (invoice.payment_date as string | null) ?? null,
     fulfilled_at: (invoice.fulfilled_at as string | null) ?? null,
+    buyer_received_at: (invoice.buyer_received_at as string | null) ?? null,
     shipping_quote_status: invoice.shipping_quote_status,
   }], new Map([[invoice.id as string, payment]]));
 
@@ -27226,6 +27255,29 @@ const handleDecideHostCreditSpend: Handler = async (request, env, params) => {
   }
   if (decision.ok) return json(decision);
   return restError(decision.error === 'not_found' ? 404 : 409, decision.message, `host_credit_${decision.error}`);
+};
+
+// POST /api/me/orders/:id/received: the buyer's one tap, "It arrived".
+// Their own word on their own sent order; it tells nobody and sends nothing.
+const handleMarkMyOrderReceived: Handler = async (request, env, params) => {
+  const ctx = await customerOrderContext(request, env);
+  if (!ctx) return json({ error: 'Sign in to view your orders' }, 401);
+  const ownership = await loadMyOrderOwnership(env, ctx.userId, ctx.accountId);
+  const invoice = await env.DB.prepare(
+    `SELECT i.id, i.account_id, i.status, i.fulfilled_at, i.buyer_received_at,
+            EXISTS(SELECT 1 FROM inquiries q WHERE q.converted_invoice_id = i.id AND LOWER(q.status) = 'shipped') AS said_sent
+       FROM invoices i WHERE i.id = ? AND i.deleted_at IS NULL AND ${ownership.predicate} LIMIT 1`,
+  ).bind(params.id, ...ownership.bindings).first() as Record<string, any> | null;
+  if (!invoice) return json({ error: 'Order not found' }, 404);
+  if (invoice.buyer_received_at) return json({ received_at: invoice.buyer_received_at });
+  if (String(invoice.status || '') === 'Void' || !(invoice.fulfilled_at || Number(invoice.said_sent) === 1)) {
+    return json({ error: 'This order has not been sent yet.' }, 409);
+  }
+  const receivedAt = new Date().toISOString();
+  await env.DB.prepare(
+    'UPDATE invoices SET buyer_received_at = ? WHERE id = ? AND account_id = ? AND buyer_received_at IS NULL',
+  ).bind(receivedAt, invoice.id, invoice.account_id).run();
+  return json({ received_at: receivedAt });
 };
 
 // POST /api/me/orders/:id/keep-in-chest { lineId }: the buyer's one tap.
@@ -29994,7 +30046,7 @@ const handleGetPayAccess: Handler = async (request, env, params) => {
   const { decision, link, grant, refusal } = await resolvePayAccess(env, contributor, viewer, url.searchParams.get(PAY_LINK_PARAM));
   if (refusal) return json(refusal, 409);
 
-  let invoice: { invoice_number: string | null; customer_name: string | null; date: string | null; outstanding_usd: number; paid: boolean;
+  let invoice: { invoice_number: string | null; customer_name: string | null; date: string | null; sent: { at: string; tracking_number: string | null } | null; outstanding_usd: number; paid: boolean;
     shipping_usd: number; total_usd: number; paid_usd: number; credit_usd: number; claims_pending: number; lines: PayLinkTeaLine[]; kept: boolean; yours_to_send: boolean; collection: { title: string; path: string } | null;
     discount: { percent: number; amount_usd: number; subtotal_usd: number } | null; discount_editable: boolean; id?: string; deletable?: boolean } | null = null;
   if (link) {
@@ -30038,8 +30090,8 @@ const handleGetPayAccess: Handler = async (request, env, params) => {
           ? await sendsInvoice(env, link.account_id, ledgerInvoice.id, viewer.userId, contributor.user_id)
           : false;
         const discount = await readInvoiceDiscount(env, link.account_id, ledgerInvoice.id);
-        const written = await env.DB.prepare(`SELECT created_at FROM invoices WHERE id = ? AND account_id = ?`)
-          .bind(ledgerInvoice.id, link.account_id).first<{ created_at: string | null }>();
+        const written = await env.DB.prepare(`SELECT created_at, fulfilled_at, tracking_number FROM invoices WHERE id = ? AND account_id = ?`)
+          .bind(ledgerInvoice.id, link.account_id).first<{ created_at: string | null; fulfilled_at: string | null; tracking_number: string | null }>();
         // The collection these teas were chosen from, while its link is live.
         const collection = await env.DB.prepare(
           `SELECT c.title, cp.slug FROM invoices i
@@ -30051,6 +30103,8 @@ const handleGetPayAccess: Handler = async (request, env, params) => {
           invoice_number: ledgerInvoice.invoice_number,
           // Who it is to (first name only) and the day it was written; only this invoice's own link reaches here.
           customer_name: (ledgerInvoice.customer_name ?? '').trim().split(/\s+/)[0] || null, date: written?.created_at ?? null,
+          // Once the order is sent, the link says so: the day and the carrier's number, for a buyer with no account.
+          sent: written?.fulfilled_at ? { at: written.fulfilled_at, tracking_number: written.tracking_number?.trim() || null } : null,
           // Paid means money came and nothing is owed: a $0 invoice is not "paid".
           outstanding_usd: money.outstanding_usd, paid: money.paid_usd > 0 && money.outstanding_usd <= 0, lines, kept, yours_to_send: yoursToSend,
           // The sheet's own sums: teas and shipping make the total, and the
@@ -30132,7 +30186,9 @@ const handleKeepPayInvoice: Handler = async (request, env, params) => {
   const kept = await keepInvoiceForUser(env, link.account_id, link.invoice_id, auth, link.id, contributor.user_id);
   if (!kept.ok) return json({ error: kept.error, ...(kept.code ? { code: kept.code } : {}) }, kept.status);
   const keptTeas = await keptTeasOfInvoice(env, link.account_id, link.invoice_id);
-  return json({ ok: true, invoice_id: link.invoice_id, already: kept.already, ...keptTeas });
+  // A new account with no name takes the first name the invoice was written to.
+  const name = kept.already ? null : await nameKeeperFromInvoice(env, link.account_id, link.invoice_id, auth.userId);
+  return json({ ok: true, invoice_id: link.invoice_id, already: kept.already, ...keptTeas, ...(name ? { name } : {}) });
 };
 
 // POST /api/public/people/:slug/pay-access/paid { token }
@@ -35968,6 +36024,7 @@ const routes: [string, string, Handler][] = [
   ['GET', '/api/me/bought-teas', handleGetMyBoughtTeas],
   ['GET', '/api/me/orders/:id', handleGetMyOrderDetail],
   ['POST', '/api/me/orders/:id/keep-in-chest', handleKeepOrderLineInChest],
+  ['POST', '/api/me/orders/:id/received', handleMarkMyOrderReceived],
   ['GET', '/api/me/tea-credit', handleGetMyTeaCredit],
   ['POST', '/api/me/tea-credit/orders/:id/use', handleUseMyTeaCredit],
   ['GET', '/api/host-credit', handleListShopHostCredit],

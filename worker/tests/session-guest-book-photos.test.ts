@@ -260,7 +260,7 @@ describe('formal attendee Guest Book photos', () => {
     expect((await setup.offer(grantId, ' ')).status).toBe(201);
     expect((await setup.offer(grantId, '')).status).toBe(200);
     expect((await setup.include()).status).toBe(200);
-    expect(await (await setup.gallery()).json()).toMatchObject({ gallery: [{ alt_text: 'Photo of the tea setup' }] });
+    expect(await (await setup.gallery()).json()).toMatchObject({ gallery: [{ alt_text: 'Photo of the table' }] });
 
     const tea = await fixture();
     tea.sql.exec(`

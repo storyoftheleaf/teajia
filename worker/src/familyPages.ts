@@ -92,8 +92,10 @@ export type FamilyPage = { id: string; created: boolean; tier: FamilyPageTier | 
  * sharing, because sharing is the act of putting something on it; the owner's
  * take-down is a hide, which this never touches.
  * Returns null when no page can be made (no confirmed email, no steward).
+ * `nameAs` is the person's choice on the share step of how a new page's name
+ * reads ('first' is the first name alone); it never renames a page that exists.
  */
-export async function ensureFamilyPage(db: D1Database, person: Person): Promise<FamilyPage | null> {
+export async function ensureFamilyPage(db: D1Database, person: Person, nameAs: 'first' | 'full' = 'full'): Promise<FamilyPage | null> {
   const existing = await db.prepare('SELECT id, page_tier, is_published FROM contributors WHERE user_id = ?')
     .bind(person.userId).first<{ id: string; page_tier: string | null; is_published: number }>();
   if (existing) {
@@ -109,7 +111,8 @@ export async function ensureFamilyPage(db: D1Database, person: Person): Promise<
   if (!user || !user.email_verified_at) return null;
   const steward = await editorialSteward(db);
   if (!steward) return null;
-  const name = (user.name ?? '').trim() || user.email.split('@')[0].replace(/[._+-]+/g, ' ').trim() || 'Teajia family';
+  const whole = (user.name ?? '').trim() || user.email.split('@')[0].replace(/[._+-]+/g, ' ').trim() || 'Teajia family';
+  const name = nameAs === 'first' ? whole.split(/\s+/)[0] : whole;
   const id = await freeSlug(db, name);
   try {
     await db.prepare(

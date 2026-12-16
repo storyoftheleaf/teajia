@@ -15,6 +15,7 @@ import { OrderJourneyStatus } from '../components/shared/OrderJourneyStatus';
 import { resolveContactChannels } from '../lib/contact';
 import { normalizeJourney, offersOrderPayment } from '../components/shared/orderJourneyDomain';
 import { serverStampDate } from '../lib/serverStamp';
+import { markOrderReceived } from '../lib/orderReceivedApi';
 
 function formatDate(value: string | null): string | null {
   if (!value) return null;
@@ -61,6 +62,11 @@ export default function OrderDetailPage() {
       void queryClient.invalidateQueries({ queryKey: ['cellar'] });
     },
     onSettled: () => { void queryClient.invalidateQueries({ queryKey: ['me', 'orders', id] }); },
+  });
+
+  const arrived = useMutation({
+    mutationFn: () => markOrderReceived(id),
+    onSuccess: () => { void queryClient.invalidateQueries({ queryKey: ['me', 'orders'] }); },
   });
 
   if (!authed) return null;
@@ -125,7 +131,7 @@ export default function OrderDetailPage() {
             <dl className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2 text-ui-13">
               <div><dt className="text-tea-text-dim">Placed</dt><dd className="text-tea-text">{formatDate(order.created_at)}</dd></div>
               {order.payment_date && <div><dt className="text-tea-text-dim">Paid</dt><dd className="text-tea-text">{formatDate(order.payment_date)}</dd></div>}
-              {order.fulfilled_at && <div><dt className="text-tea-text-dim">Fulfilled</dt><dd className="text-tea-text">{formatDate(order.fulfilled_at)}</dd></div>}
+              {order.fulfilled_at && <div><dt className="text-tea-text-dim">Sent</dt><dd className="text-tea-text">{formatDate(order.fulfilled_at)}</dd></div>}
             </dl>
           </header>
 
@@ -187,6 +193,13 @@ export default function OrderDetailPage() {
               carries the way to pay directly under the line that says so. */}
           <>{refundProgress(order) && <p role="status" className="text-ui-14 text-tea-text">{refundProgress(order)}{order.refund_required && ` · ${formatOrderAmount(order.refund_due_usd || 0, order.currency, rates)} remaining`}</p>}</>
           <OrderJourneyStatus journey={journey}>
+            {/* The buyer's one word on a sent order. It leaves Coming up when they say so, or by itself two weeks after it was sent. */}
+            {journey?.stage === 'sent' && (
+              <div>
+                <button type="button" className="btn-primary" data-testid="order-arrived" disabled={arrived.isPending} onClick={() => arrived.mutate()}>It arrived</button>
+                {arrived.isError && <p role="status" className="mt-2 text-ui-13 text-tea-text-sec">Could not save that. Please try again.</p>}
+              </div>
+            )}
             {offersPayment && (
               <div className="space-y-4">
                 <PayOrderAction payment={order.payment} reference={order.invoice_number} />

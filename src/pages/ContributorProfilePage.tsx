@@ -375,7 +375,7 @@ export default function ContributorProfilePage() {
     <PeopleRoot rootRef={rootRef} testId="creator-profile">
       <StickyChrome>
         {/* Canvas version 28: the person's name, small, in place of an issue number. Nothing on the page numbers them. */}
-        <PeopleNav eyebrow={data.display_name} eyebrowTone="sec" progress={progress} backTo="/people" />
+        <PeopleNav eyebrow={data.display_name} eyebrowTone="sec" progress={progress} backTo="/people" returns />
       </StickyChrome>
       <article className="relative z-[1] mx-auto w-full max-w-2xl pb-nav-gap-lg">
 
@@ -389,6 +389,7 @@ export default function ContributorProfilePage() {
             imageAlt={`Portrait of ${data.display_name}`}
             fallback={<ContributorIdentityMark name={data.display_name} />}
             height={420}
+            fadeTall
             testId="profile-cover"
             ariaLabel={`${data.display_name}, portrait`}
           >
@@ -436,7 +437,7 @@ export default function ContributorProfilePage() {
           {/* The hub: three cells at most, side by side, sharing the width. It
               stays: someone who came to pay should not have to scroll. */}
           {/* With tea since, what draws me, what I do: the practice, never a title. */}
-          <PracticeLines slug={data.id} />
+          <PracticeLines slug={data.id} name={data.display_name} />
           {/* "Serves at tables", a tap that opens where they serve (tea spaces, step 4). */}
           <ServesAt slug={data.id} className={`${SIDE} mt-3`} />
           {/* Their shown tea spaces, each opening its own page. */}

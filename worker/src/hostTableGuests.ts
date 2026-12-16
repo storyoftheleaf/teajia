@@ -14,6 +14,7 @@ import { approvedSeatSourceSql } from './seatRequest';
 import { serveGuestBookReview } from './sessionGuestBook';
 import { reviewGuestBookPhotos } from './sessionGuestBookPhotos';
 import { isAreaRefusal, readTableArea } from './hostTableArea';
+import { tableInstant } from './hostTable';
 
 export type HostedTableDoor = 'request' | 'link' | 'open';
 
@@ -195,7 +196,8 @@ export async function sayNoToGuest(db: D1Database, table: Pick<OwnHostedTable, '
 }
 
 /** area: the public line naming where the table is (hostTableArea.ts); null clears it. */
-export type TableChange = { door?: HostedTableDoor; seats?: number; area?: string | null };
+/** `when` is the new day and hour, on the table's own clock (guest walk, 2026-12-16, C12). */
+export type TableChange = { door?: HostedTableDoor; seats?: number; area?: string | null; when?: { date: string; time: string } };
 export type TableChangeResult =
   | { ok: true }
   | { refused: { status: number; code: string; error: string } };
@@ -229,7 +231,14 @@ export function readTableChange(body: Record<string, unknown> | null, doors: Hos
   const area = readTableArea(body);
   if (isAreaRefusal(area)) return area;
   if (area !== undefined) change.area = area;
-  if (change.door === undefined && change.seats === undefined && change.area === undefined) {
+  if (body.date !== undefined || body.time !== undefined) {
+    const date = typeof body.date === 'string' ? body.date.trim() : '';
+    const time = typeof body.time === 'string' ? body.time.trim() : '';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return refuse(400, 'hosted_table_date', 'Give the day as a date.');
+    if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) return refuse(400, 'hosted_table_time', 'Give the time as hours and minutes.');
+    change.when = { date, time };
+  }
+  if (change.door === undefined && change.seats === undefined && change.area === undefined && !change.when) {
     return refuse(400, 'hosted_table_change', 'Say what to change.');
   }
   return change;
@@ -239,6 +248,9 @@ export function readTableChange(body: Record<string, unknown> | null, doors: Hos
  * Change the door or the seats of a table that has not happened yet. Seats
  * never go below the seats already taken: the guard is in the same statement
  * as the write, so a yes that lands at the same moment cannot slip under it.
+ * A new day or hour is read on the table's own clock, never on a day already
+ * past, and the end moves with the start so the table keeps its length.
+ * Nothing is sent to anyone: telling the guests is the host's to do.
  */
 export async function changeHostedTable(db: D1Database, table: OwnHostedTable, change: TableChange): Promise<TableChangeResult> {
   if (table.lifecycle_status !== 'published') {
@@ -258,6 +270,18 @@ export async function changeHostedTable(db: D1Database, table: OwnHostedTable, c
   if (change.area !== undefined) {
     sets.push('area_hint = ?');
     values.push(change.area);
+  }
+  if (change.when) {
+    const instant = tableInstant(change.when.date, change.when.time, table.timezone || 'UTC');
+    if ('refused' in instant) return refuse(400, instant.refused.code, instant.refused.error);
+    const was = Date.parse(table.event_date);
+    const end = table.event_end_date ? Date.parse(table.event_end_date) : NaN;
+    sets.push('event_date = ?');
+    values.push(instant.toISOString());
+    if (Number.isFinite(was) && Number.isFinite(end)) {
+      sets.push('event_end_date = ?');
+      values.push(new Date(end + instant.getTime() - was).toISOString());
+    }
   }
   const result = await db.prepare(`
     UPDATE events SET ${sets.join(', ')}, updated_at = datetime('now')

@@ -79,7 +79,7 @@ export function AfterSitContent({ credential, onAddToCart }: { credential: strin
       {state.status === 'device-copy' && (
         <>
           <h1 className={TYPOGRAPHY_CLASSES.h1}>After the sit</h1>
-          <p className={TYPOGRAPHY_CLASSES.body}>Ask your host for a new recap link. You still have a copy of the setup on this device.</p>
+          <p className={TYPOGRAPHY_CLASSES.body}>Ask your host for a new recap link. You still have a copy of the sit on this device.</p>
           <DeviceSetup key={state.deviceKey} deviceKey={state.deviceKey} onRemoved={() => setState({ status: 'missing' })} />
         </>
       )}
@@ -174,7 +174,7 @@ function DeviceSetup({ recap, deviceKey, onRemoved }: { recap?: AfterSitRecap; d
           <>
             <p role="status" className={TYPOGRAPHY_CLASSES.bodyLight}>Saved on this device</p>
             <a className="btn-secondary tap-target" href={`data:text/plain;charset=utf-8,${encodeURIComponent(saved)}`}
-              download="teajia-sit.txt">Download setup</a>
+              download="teajia-sit.txt">Download this sit</a>
             <Button variant="quiet" type="button" className="tap-target" onClick={() => change(false)}>Undo</Button>
           </>
         ) : recap && (
@@ -186,7 +186,7 @@ function DeviceSetup({ recap, deviceKey, onRemoved }: { recap?: AfterSitRecap; d
           To save it in Your sits, <Link to={guestSignInPath('/after-sit')} className={TYPOGRAPHY_CLASSES.link}>sign in</Link> with the account linked to your seat, then reopen the message from your host.
         </p>
       )}
-      {error && <p role="alert" className={TYPOGRAPHY_CLASSES.bodyLight}>This browser couldn’t update your saved setup.</p>}
+      {error && <p role="alert" className={TYPOGRAPHY_CLASSES.bodyLight}>This browser couldn’t update your saved sit.</p>}
     </>
   );
 }

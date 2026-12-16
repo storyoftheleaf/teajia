@@ -518,7 +518,7 @@ describe('website order requests', () => {
     expect(fulfilled.status).toBe(200);
     const complete = await trackedOrder(db);
     expect(complete).toMatchObject({
-      ref_number: request.ref_number, journey: { stage: 'sent', label: 'Fulfilled' },
+      ref_number: request.ref_number, journey: { stage: 'sent', label: 'Sent' },
       payment: { total_usd: 17, paid_usd: 17, outstanding_usd: 0, pay_url: null },
     });
     expect(JSON.parse(complete.items_json)[0]).toMatchObject({ packGrams: 25, packs: 2, quantityGrams: 50 });

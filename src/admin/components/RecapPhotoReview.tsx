@@ -106,7 +106,7 @@ function ReviewPhoto({ entry, eventId, scope, canApprove, onClose, onChanged }: 
   return (
     <Modal isOpen title="Review public recap photo" onClose={onClose}>
       <div className="space-y-3 p-4">
-        {src && <img src={src} alt="Offered setup photo" className="max-h-[45dvh] w-full object-contain" />}
+        {src && <img src={src} alt="Photo offered from the sit" className="max-h-[45dvh] w-full object-contain" />}
         {photo.isPending && <p role="status" className="text-ui-13 text-tea-text-sec">Loading photo…</p>}
         {photo.isError && <p role="alert" className="text-ui-13 text-tea-text-sec">This photo is unavailable.</p>}
         <p className="break-words text-ui-13 text-tea-text-sec">Photo by {entry.credit}</p>

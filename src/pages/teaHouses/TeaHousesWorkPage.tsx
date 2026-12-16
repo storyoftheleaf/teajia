@@ -55,7 +55,7 @@ export default function TeaHousesWorkPage() {
       {/* No house page is up: the tea spaces themselves, each a door to its own page. */}
       {query.isSuccess && houses.length === 0 && (
         <div className="px-4 text-left md:px-0" data-testid="work-empty">
-          <WhatThereIs people={false} rooms={Infinity} doors={[['/tea-houses/visit', 'Visit a tea space']]} />
+          <WhatThereIs people={false} rooms={Infinity} doors={[['/tea-houses', 'Visit a tea space']]} />
         </div>
       )}
       {houses.length > 0 && (

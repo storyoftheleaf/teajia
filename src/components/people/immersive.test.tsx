@@ -2,7 +2,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
-import { Cover } from './immersive';
+import { Cover, PeopleNav } from './immersive';
 
 const render = (node: React.ReactNode) => renderToStaticMarkup(<MemoryRouter>{node}</MemoryRouter>);
 
@@ -20,5 +20,14 @@ describe('a cover that opens a photograph', () => {
     const html = render(<Cover to="/people/yan-jinwen" image="/p.jpg" height={128}>Yan Jinwen</Cover>);
     expect(html).toContain('href="/people/yan-jinwen"');
     expect(html).not.toContain('target="_blank"');
+  });
+});
+
+describe("the arrow at the top of a person's page", () => {
+  it('leads to the people list for someone who arrived cold', () => {
+    // Nothing came before this page in the visit, so there is nowhere to go back to.
+    const html = render(<PeopleNav eyebrow="Yan Jinwen" progress={0} backTo="/people" returns />);
+    expect(html).toContain('href="/people"');
+    expect(html).toContain('aria-label="Back to all people"');
   });
 });
