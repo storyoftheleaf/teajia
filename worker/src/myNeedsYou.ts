@@ -37,6 +37,30 @@ const privateJson = (value: unknown) => {
 /** A table the person hosts, that has not been called off. */
 const HOSTED = `e.host_user_id = ? AND COALESCE(e.lifecycle_status, '') NOT IN ('cancelled', 'archived')`;
 
+/**
+ * A person tag (`a` is the tagged guest, `pp` the photograph, `e` the table)
+ * on a photograph the sit's public page really shows, not yet looked at.
+ * The batched email (needsYouMail.ts) reads the same words, so the note and
+ * Needs you never disagree.
+ */
+export const TAGGED_SHOWN = `FROM sit_photo_tags t
+         JOIN sit_photo_public_permissions pp ON pp.id = t.permission_id AND pp.account_id = t.account_id AND pp.event_id = t.event_id
+         JOIN event_attendees a ON a.id = t.ref AND a.event_id = t.event_id AND a.account_id = t.account_id
+         JOIN events e ON e.id = t.event_id AND e.account_id = t.account_id
+         JOIN session_guest_book_photos g ON g.account_id = pp.account_id AND g.user_id = pp.user_id
+           AND g.event_id = pp.event_id AND g.photo_id = pp.photo_id AND g.status = 'included' AND g.revoked_at IS NULL
+         JOIN event_attendees taker ON taker.id = g.attendee_id AND taker.account_id = g.account_id
+           AND taker.event_id = g.event_id AND taker.status = 'confirmed' AND taker.attended = 1
+        WHERE t.kind = 'person' AND t.seen_at IS NULL AND pp.revoked_at IS NULL AND pp.audience = 'public_recap'
+          AND a.status = 'confirmed' AND a.attended = 1
+          AND e.id IN (SELECT e.id FROM events e JOIN accounts a ON a.id = e.account_id WHERE ${publishedSitRecap})`;
+
+/** A table (`e`) with confirmed guests and nobody saved as come or not yet; the email reads it too. */
+export const NOBODY_SAVED = `COALESCE(e.status, '') <> 'cancelled'
+          AND EXISTS (SELECT 1 FROM event_attendees a WHERE a.event_id = e.id AND a.account_id = e.account_id AND a.status = 'confirmed')
+          AND NOT EXISTS (SELECT 1 FROM event_attendees a WHERE a.event_id = e.id AND a.account_id = e.account_id
+                            AND a.status = 'confirmed' AND a.attended IS NOT NULL)`;
+
 export async function readMyNeedsYou(db: D1Database, userId: string, now: Date): Promise<MyNeedsYou> {
   const at = now.toISOString();
   const [offers, photos, teas, counts, unsaved, tagged] = await Promise.all([
@@ -86,28 +110,16 @@ export async function readMyNeedsYou(db: D1Database, userId: string, now: Date):
       `SELECT e.id AS table_id, e.title, e.event_date, e.event_end_date, e.timezone,
               (SELECT count(*) FROM event_attendees a WHERE a.event_id = e.id AND a.account_id = e.account_id AND a.status = 'confirmed') AS count
          FROM events e
-        WHERE ${HOSTED} AND e.lifecycle_status IN ('published', 'registration_closed', 'completed') AND COALESCE(e.status, '') <> 'cancelled'
+        WHERE ${HOSTED} AND e.lifecycle_status IN ('published', 'registration_closed', 'completed')
           AND substr(e.event_date, 1, 10) BETWEEN date(?, '-30 days') AND substr(?, 1, 10)
-          AND EXISTS (SELECT 1 FROM event_attendees a WHERE a.event_id = e.id AND a.account_id = e.account_id AND a.status = 'confirmed')
-          AND NOT EXISTS (SELECT 1 FROM event_attendees a WHERE a.event_id = e.id AND a.account_id = e.account_id
-                            AND a.status = 'confirmed' AND a.attended IS NOT NULL)
+          AND ${NOBODY_SAVED}
         ORDER BY e.event_date DESC
         LIMIT 6`,
     ).bind(userId, at, at).all<MyNeedsYou['who_came'][number] & { event_end_date: string | null }>(),
     db.prepare(
       `SELECT t.permission_id AS id, pp.credit AS by, e.title, e.slug, e.event_date, e.timezone
-         FROM sit_photo_tags t
-         JOIN sit_photo_public_permissions pp ON pp.id = t.permission_id AND pp.account_id = t.account_id AND pp.event_id = t.event_id
-         JOIN event_attendees a ON a.id = t.ref AND a.event_id = t.event_id AND a.account_id = t.account_id
-         JOIN events e ON e.id = t.event_id AND e.account_id = t.account_id
-         JOIN session_guest_book_photos g ON g.account_id = pp.account_id AND g.user_id = pp.user_id
-           AND g.event_id = pp.event_id AND g.photo_id = pp.photo_id AND g.status = 'included' AND g.revoked_at IS NULL
-         JOIN event_attendees taker ON taker.id = g.attendee_id AND taker.account_id = g.account_id
-           AND taker.event_id = g.event_id AND taker.status = 'confirmed' AND taker.attended = 1
-        WHERE t.kind = 'person' AND t.seen_at IS NULL AND pp.revoked_at IS NULL AND pp.audience = 'public_recap'
-          AND pp.user_id <> ? AND a.status = 'confirmed' AND a.attended = 1
-          AND e.id IN (SELECT e.id FROM events e JOIN accounts a ON a.id = e.account_id WHERE ${publishedSitRecap})
-          AND ${attendeeIdentitySql('a')}
+         ${TAGGED_SHOWN}
+          AND pp.user_id <> ? AND ${attendeeIdentitySql('a')}
           AND t.created_at >= datetime(?, '-60 days')
         ORDER BY t.created_at DESC
         LIMIT 6`,

@@ -12,9 +12,11 @@
 // What waits is read here for everyone at once, with the same rules
 // myNeedsYou.ts reads it for one person. Each thing is remembered once per
 // person (needs_you_seen), so it is told about once, and only while it still
-// waits. A failed send is tried again on the next tick.
+// waits. A failed send is tried again on the next tick. The host also hears,
+// half a day after a table ends, to save who came; a guest, of a photograph they are in.
 import { hasApprovedSeatSourceSql } from './seatRequest';
 import { escape } from './hostSeatEmail';
+import { NOBODY_SAVED, TAGGED_SHOWN } from './myNeedsYou';
 import { sessionInstant, sessionEndsAt } from '../../shared/sessionEnd';
 
 type Send = (to: string, subject: string, html: string) => Promise<boolean>;
@@ -24,7 +26,7 @@ const HOUR_MS = 60 * 60 * 1000;
 /** How many people one tick writes to, at most. */
 const PEOPLE_PER_TICK = 25;
 
-export type NeedKind = 'offer' | 'seat' | 'photo' | 'tea' | 'space';
+export type NeedKind = 'offer' | 'seat' | 'photo' | 'tea' | 'space' | 'came' | 'tagged';
 export interface WaitingThing { user_id: string; key: string; kind: NeedKind; table: string }
 
 /** Everything that waits on anyone just now, each with whose it is. */
@@ -48,8 +50,13 @@ export async function readEveryoneWaiting(db: D1Database, now: Date): Promise<Wa
         AND 1 = (SELECT count(*) FROM event_attendees other WHERE other.event_id = a.event_id
           AND other.account_id = a.account_id AND lower(trim(other.email)) = lower(trim(a.email))
           AND ${hasApprovedSeatSourceSql('other')})
+     UNION ALL
+     SELECT a.user_id, 'tagged:' || t.permission_id, 'tagged', e.title
+         ${TAGGED_SHOWN}
+          AND a.user_id IS NOT NULL AND pp.user_id <> a.user_id
+          AND t.created_at >= datetime(?, '-60 days')
       LIMIT 1000`,
-  ).bind(at, at), db.prepare(
+  ).bind(at, at, at), db.prepare(
     `SELECT e.host_user_id AS user_id, 'seat:' || a.id AS key, 'seat' AS kind, e.title AS tbl
        FROM event_attendees a JOIN events e ON e.id = a.event_id AND e.account_id = a.account_id
       WHERE ${live} AND a.status = 'requested' AND ${upcoming}
@@ -68,8 +75,14 @@ export async function readEveryoneWaiting(db: D1Database, now: Date): Promise<Wa
        JOIN events e ON e.id = s.event_id AND e.account_id = s.event_account_id
       WHERE o.personal_inventory_user_id IS NOT NULL AND o.owner_user_id = o.personal_inventory_user_id
         AND o.status = 'active' AND s.status = 'asked' AND e.event_date >= datetime(?, '-1 day')
+     UNION ALL
+     SELECT e.host_user_id, 'came:' || e.id, 'came', e.title
+       FROM events e
+      WHERE ${live} AND e.lifecycle_status IN ('published', 'registration_closed', 'completed')
+        AND datetime(COALESCE(e.event_end_date, e.event_date)) BETWEEN datetime(?, '-30 days') AND datetime(?, '-12 hours')
+        AND ${NOBODY_SAVED}
       LIMIT 2000`,
-  ).bind(at, at, at)]);
+  ).bind(at, at, at, at, at)]);
   return [...(offers.results ?? []), ...(rest.results ?? [])].map(row => ({ user_id: row.user_id, key: row.key, kind: row.kind, table: (row.tbl ?? '').trim() || 'your table' }));
 }
 
@@ -91,6 +104,8 @@ function lines(things: WaitingThing[]): string[] {
     if (kind === 'seat') return n === 1 ? `Someone asks for a seat at ${table}.` : `${cap(count(n))} people ask for a seat at ${table}.`;
     if (kind === 'photo') return n === 1 ? `A guest offered a photograph to ${table}.` : `Guests offered ${count(n)} photographs to ${table}.`;
     if (kind === 'tea') return n === 1 ? `A guest asked for a tea at ${table}.` : `Guests asked for ${count(n)} teas at ${table}.`;
+    if (kind === 'came') return `Save who came at ${table}, so your guests can open their after-sit page.`;
+    if (kind === 'tagged') return n === 1 ? `You are in a photograph from ${table}.` : `You are in ${count(n)} photographs from ${table}.`;
     return n === 1 ? `A host asks to pour ${table} at your tea space.` : `${cap(count(n))} hosts ask to pour at your tea space.`;
   });
 }

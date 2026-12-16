@@ -129,3 +129,49 @@ describe('the words', () => {
     expect(hostSeatEmail('asked', { guest: 'Mei\r\nBcc: x', table: 'Dusk', table_id: 't' }, 'https://x.test').subject).toBe('Mei Bcc: x asks for a seat at Dusk');
   });
 });
+
+describe('after the table', () => {
+  it('asks the host the day after a table with guests to save who came, until they do', async () => {
+    db.sqlite.exec(`
+      INSERT INTO events (id, account_id, slug, title, event_date, event_end_date, timezone, lifecycle_status, host_user_id)
+        VALUES ('done', 'cy-home', 'done', 'Rain tea', '2026-12-10T16:00:00Z', '2026-12-10T18:00:00Z', 'UTC', 'published', 'cy');
+      INSERT INTO event_attendees (id, account_id, event_id, full_name, magic_token, status)
+        VALUES ('d1', 'cy-home', 'done', 'Mei', 'td1', 'confirmed');
+    `);
+    await tick(new Date('2026-12-10T20:00:00Z'));
+    expect(sent, 'not the evening it ended').toHaveLength(0);
+    await tick(new Date('2026-12-12T09:00:00Z'));
+    expect(sent).toHaveLength(1);
+    expect(sent[0].subject).toBe('Save who came at Rain tea, so your guests can open their after-sit page');
+  });
+
+  it('tells a guest once of a photograph from the sit they are in', async () => {
+    seedIdentity(db, { userId: 'mei', accountId: 'mei-unused', publicEnabled: false });
+    db.sqlite.prepare('UPDATE users SET email = ? WHERE id = ?').run('mei@guest.test', 'mei');
+    db.sqlite.exec(`
+      PRAGMA foreign_keys = OFF;
+      UPDATE accounts SET status = 'active', public_enabled = 1 WHERE id = 'cy-home';
+      INSERT INTO events (id, account_id, slug, title, event_date, event_end_date, timezone, lifecycle_status, recap_status, public_visibility, host_user_id)
+        VALUES ('sat', 'cy-home', 'sat', 'Rain tea', '2026-12-10T16:00:00Z', '2026-12-10T18:00:00Z', 'UTC', 'completed', 'published', 'public', 'cy');
+      INSERT INTO event_post_session (id, account_id, event_id) VALUES ('ps1', 'cy-home', 'sat');
+      INSERT INTO event_attendees (id, account_id, event_id, full_name, magic_token, status, user_id, attended) VALUES
+        ('mei-seat', 'cy-home', 'sat', 'Mei', 'tm', 'confirmed', 'mei', 1),
+        ('cy-seat', 'cy-home', 'sat', 'Cy', 'tc', 'confirmed', 'cy', 1);
+      INSERT INTO sit_photo_public_permissions (id, account_id, user_id, event_id, photo_id, attendee_id, audience, credit, offered_at)
+        VALUES ('pp1', 'cy-home', 'cy', 'sat', 'ph1', 'cy-seat', 'public_recap', 'Cy', '2026-12-11T08:00:00Z');
+      INSERT INTO session_guest_book_photos (id, account_id, event_id, attendee_id, user_id, photo_id, alt_text, status, offered_at, show_name)
+        VALUES ('g1', 'cy-home', 'sat', 'cy-seat', 'cy', 'ph1', 'x', 'included', '2026-12-11T08:00:00Z', 1);
+      INSERT INTO sit_photo_tags (account_id, event_id, permission_id, kind, ref, created_at) VALUES
+        ('cy-home', 'sat', 'pp1', 'person', 'mei-seat', '2026-12-11T08:00:00Z'),
+        ('cy-home', 'sat', 'pp1', 'person', 'cy-seat', '2026-12-11T08:00:00Z');
+      UPDATE event_attendees SET attended = 1 WHERE event_id = 'sat';
+    `);
+    await tick(new Date('2026-12-11T09:00:00Z'));
+    const mei = sent.filter(mail => mail.to === 'mei@guest.test');
+    expect(mei).toHaveLength(1);
+    expect(mei[0].subject).toBe('You are in a photograph from Rain tea');
+    expect(sent.filter(mail => mail.to === 'cy@host.test'), 'never the one who took it').toHaveLength(0);
+    await tick(new Date('2026-12-11T11:00:00Z'));
+    expect(sent.filter(mail => mail.to === 'mei@guest.test'), 'told once').toHaveLength(1);
+  });
+});
