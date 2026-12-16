@@ -14,6 +14,7 @@ import { Button } from '../components/shared/Button';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import { anyoneHostsOpen } from '../lib/anyoneHosts';
 import { HostTableAfter } from '../components/host/HostTableAfter';
+import { HostTableReading } from '../components/host/HostTableReading';
 import { HostTableGuests } from '../components/host/HostTableGuests';
 import { HostTableHeader } from '../components/host/HostTableHeader';
 import { HostTeaPicker } from '../components/host/HostTeaPicker';
@@ -39,10 +40,15 @@ const PourView = lazy(() => import('../admin/views/PourView'));
 const PART_NAMES: Record<HostTablePart, string> = { guests: 'Guests', teas: 'Teas', way: 'The way in', after: 'After' };
 const PART_COMPONENTS: Record<HostTablePart, (props: HostTablePartProps) => ReactElement> = {
   guests: HostTableGuests,
-  teas: HostTeaPicker,
+  teas: TeasAndReading,
   way: WalkthroughEditor,
   after: HostTableAfter,
 };
+
+/** The teas, then the piece to read before coming: what a guest meets on the invitation. */
+function TeasAndReading(props: HostTablePartProps) {
+  return <div className="space-y-8"><HostTeaPicker {...props} /><HostTableReading tableId={props.tableId} /></div>;
+}
 
 export default function HostedTablePage() {
   if (!fewHostsOpen()) return <SiteNotFound />;

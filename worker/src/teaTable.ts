@@ -110,6 +110,8 @@ const held = (kind: TeaTableKind, id: string) => `EXISTS (SELECT 1 FROM tea_tabl
 export type TeaTableCursor = { at: string; key: string | null };
 type Filter = {
   before?: TeaTableCursor | null; hold?: 'only'; ids?: string[]; limit: number;
+  /** Only sits held at this tea space: set there, or at it on its owner's yes (teaSpaceAsks.ts). */
+  space?: string;
 };
 
 function where(kind: TeaTableKind, column: string, id: string, filter: Filter, binds: unknown[]): string {
@@ -125,6 +127,11 @@ function where(kind: TeaTableKind, column: string, id: string, filter: Filter, b
     }
   }
   if (filter.hold === 'only') parts.push(held(kind, id));
+  if (filter.space) {
+    parts.push(`(e.location_id = ? OR EXISTS (SELECT 1 FROM tea_space_asks ask
+      WHERE ask.event_id = e.id AND ask.event_account_id = e.account_id AND ask.space_id = ? AND ask.status = 'yes'))`);
+    binds.push(filter.space, filter.space);
+  }
   if (filter.ids) { parts.push(`${id} IN (${filter.ids.map(() => '?').join(',') || 'NULL'})`); binds.push(...filter.ids); }
   return parts.map(part => ` AND ${part}`).join('');
 }
@@ -333,6 +340,19 @@ async function readByIds(db: D1Database, keys: Array<{ kind: TeaTableKind; id: s
   ]);
   const found = new Map(answers.flat().map(item => [teaTableKey(item), item]));
   return keys.flatMap(key => found.get(teaTableKey(key)) ?? []);
+}
+
+/** The most sits a tea space's page shows. */
+const MOST_AT_SPACE = 6;
+
+/**
+ * The sits held at one tea space that are on the Tea table, newest first
+ * (Adrian, 2026-12-15: a space's page should grow from use). Only what is
+ * already public on the table: a recap its host put there, never hidden.
+ */
+export async function readSitsAtSpace(db: D1Database, spaceId: string): Promise<TeaTableRecap[]> {
+  const [recaps] = await runReads<TeaTableRecap>(db, [recapsRead(db, { space: spaceId, limit: MOST_AT_SPACE })]);
+  return recaps;
 }
 
 export async function teaTablePiece(db: D1Database, kind: TeaTableKind, id: string) {
@@ -549,6 +569,12 @@ export function teaTableRoutes<E extends TeaTableEnv>(deps: TeaTableDeps<E>): [s
     return json(await readTeaTable(env.DB, showParam as TeaTableShow, before, questionsOpen(env)));
   };
 
+  // GET /api/tea-spaces/:id/sits: the sits held at a tea space that are on the table.
+  const atSpace: Handler<E> = async (_request, env, params) => {
+    if (!teaTableOpen(env)) return json({ sits: [] });
+    return json({ sits: await readSitsAtSpace(env.DB, String(params.id ?? '')) });
+  };
+
   // GET /api/tea-table/me: the caller's kept pieces, and which pieces are theirs to take off.
   const mine: Handler<E> = async (request, env) => {
     const person = await signedIn(request, env);
@@ -676,6 +702,7 @@ export function teaTableRoutes<E extends TeaTableEnv>(deps: TeaTableDeps<E>): [s
 
   return [
     ['GET', '/api/tea-table', list],
+    ['GET', '/api/tea-spaces/:id/sits', atSpace],
     ['GET', '/api/tea-table/me', mine],
     ['PUT', '/api/tea-table/keeps/:kind/:id', keep(true)],
     ['DELETE', '/api/tea-table/keeps/:kind/:id', keep(false)],

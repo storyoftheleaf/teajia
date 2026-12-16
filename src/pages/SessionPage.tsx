@@ -8,6 +8,7 @@ import { TastingSession } from '../components/tasting/TastingSession';
 import { tastingNoteText } from '../components/tasting/tastingNoteText';
 import { buildTastingPicksMessage, buildWhatsAppUrl } from '../lib/whatsapp';
 import type { TastingData } from '../types';
+import { PageOutline } from '../components/shared/SectionSkeleton';
 
 interface TeaMetadata {
   name?: string;
@@ -119,11 +120,7 @@ export default function SessionPage() {
   const tastedCount = sortedTeas.filter(t => verdictByTea.get(t.id)).length;
 
   if (isLoading) {
-    return (
-      <div className="min-h-dvh bg-tea-bg flex items-center justify-center">
-        <p className="text-tea-text-sec text-ui-13">Loading session…</p>
-      </div>
-    );
+    return <PageOutline />;
   }
 
   if (isError || !data) {

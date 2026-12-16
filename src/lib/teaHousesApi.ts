@@ -6,6 +6,8 @@ import { useQuery } from '@tanstack/react-query';
 import { API_URL, authedFetch, fetchWithTimeout, handleResponse } from './api';
 import { teaHousesOpen } from './teaHouses';
 import { REVOCABLE_QUERY } from './revocableQuery';
+import { teaTableOpen } from './teaTable';
+import type { TeaTableRecap } from './teaTableContract';
 import type { TeaHouseBuild, TeaHouseManage, TeaHousePage, TeaHousePart, TeaHouseWork } from './teaHousesContract';
 
 const house = (id: string) => encodeURIComponent(id);
@@ -50,6 +52,8 @@ export type PublicTeaSpace = {
   room: string | null;
   table: string | null;
   pour: string | null;
+  /** What is always true for a guest arriving (shoes off, no scent): one quiet line. */
+  before?: string | null;
   /** In order, the first the cover. */
   photos: string[];
   /** The house the space belongs to, when it is a house of its own ("Intaaya"), and its own links. */
@@ -105,12 +109,28 @@ export function useTeaSpace(id: string | undefined) {
   });
 }
 
+/**
+ * The sits held at one tea space that are on the Tea table, newest first, so
+ * a space's page grows from use (Adrian, 2026-12-15). Read from
+ * GET /api/tea-spaces/:id/sits (worker/src/teaTable.ts readSitsAtSpace).
+ */
+export function useSitsAtSpace(id: string | undefined) {
+  return useQuery({
+    queryKey: ['tea-space', id, 'sits'],
+    queryFn: async (): Promise<{ sits: TeaTableRecap[] }> =>
+      handleResponse(await fetchWithTimeout(`${API_URL}/api/tea-spaces/${encodeURIComponent(id ?? '')}/sits`, { cache: 'no-store' })),
+    enabled: teaHousesOpen() && teaTableOpen() && Boolean(id),
+    ...TEA_HOUSE_READ,
+  });
+}
+
 /** The tea spaces page: shown houses with their spaces, then every shown tea space. */
-export function useTeaSpaces() {
+/** `wanted` false holds the read until it is needed (site search reads it only once open). */
+export function useTeaSpaces(wanted = true) {
   return useQuery({
     queryKey: ['tea-spaces'],
     queryFn: () => teaHousesApi.spaces(),
-    enabled: teaHousesOpen(),
+    enabled: wanted && teaHousesOpen(),
     ...TEA_HOUSE_READ,
   });
 }

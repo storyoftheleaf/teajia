@@ -87,7 +87,6 @@ const GuestInviteClaimPage = lazyWithRetry(() => import('./pages/GuestInviteClai
 const SamplePage = lazyWithRetry(() => import('./pages/SamplePage'));
 const ShareCardPage = lazyWithRetry(() => import('./pages/ShareCardPage'));
 const Storefront = lazyWithRetry(() => import('./components/storefront/Storefront').then(m => ({ default: m.Storefront })));
-const FindATable = lazyWithRetry(() => import('./components/storefront/FindATable').then(m => ({ default: m.FindATable })));
 const TabStyleDemo = lazyWithRetry(() => import('./pages/TabStyleDemo'));
 const PalettePreviewPage = lazyWithRetry(() => import('./pages/PalettePreviewPage'));
 const ArticleEditorHarness = lazyWithRetry(() => import('./pages/ArticleEditorHarness'));
@@ -240,6 +239,7 @@ import { sellUnitOf, wholePieceOf } from './lib/teaPricing';
 const AdvisePage = lazyPreload(() => import('./components/AdvisePage').then(m => ({ default: m.AdvisePage })), PageOutline);
 const AboutPage = lazyPreload(() => import('./AboutPage'), PageOutline);
 import PrivacyPage from './pages/PrivacyPage';
+const ContactPage = lazyPreload(() => import('./pages/ContactPage'), PageOutline);
 import PhotographsPage from './pages/PhotographsPage';
 // The home page. Imported statically, as the page it replaced was: it is the
 // route most visitors land on, and behind lazy() the first paint is the shell
@@ -402,9 +402,8 @@ const AppContent = () => {
   });
   const checkoutContactStore = activeStore?.slug === contactStoreSlug ? activeStore : undefined;
 
-  useEffect(() => {
-    if (isCommerceRoute) useAppStore.getState().initializeShopCurrency(browsingStoreSlug);
-  }, [isCommerceRoute, browsingStoreSlug]);
+  // Every page, not only the shop: the first page opened must not decide the currency.
+  useEffect(() => { useAppStore.getState().initializeShopCurrency(browsingStoreSlug); }, [browsingStoreSlug]);
 
   const [magazineDefaultTab, setMagazineDefaultTab] = useState<'articles' | 'visual' | 'tea-inspire'>('articles');
 
@@ -980,11 +979,8 @@ const AppContent = () => {
         <LeftSidebar activeSection={activeSection} onNavigate={setActiveSection} onAccountClick={handleOpenAccount} onCartClick={handleOpenCart} onSearchClick={() => { window.dispatchEvent(new CustomEvent('dismiss-tasting-overlay')); setShowAccountModal(false); setAccountInitialView(undefined); setShowGlobalSearch(true); }} cartItemCount={cart.length} />
       )}
 
-      {/* Main Content Area. Every route now clears the sidebar on the desk,
-          public included: it used to run full width under a floating bar, and
-          with the bar gone that left the content sitting under the sidebar.
-          Below lg the sidebar is not there and the bar is, which is what
-          pb-nav-gap-lg on main is for. */}
+      {/* Main Content Area. Every route clears the sidebar on the desk, public
+          included. Below lg the bar is there instead, which pb-nav-gap-lg on main is for. */}
       <div className={`flex-1 min-w-0 min-h-0 flex flex-col relative ${
         isFocusedShareRoute
           ? 'lg:ml-0 lg:max-w-none'
@@ -1005,7 +1001,7 @@ const AppContent = () => {
         </Suspense>
       ) : (
       <>
-      <main id="main-content" className={`${isFocusedShareRoute || isImmersiveRead || isTeaSpaceBandRoute ? 'px-0 pb-0' : `${isCollectionLink ? 'px-0' : isProductPage || isPeopleRoute ? 'px-0 lg:px-10' : 'px-4 md:px-6 lg:px-10'} pb-nav-gap-lg lg:pb-8`} pt-0 lg:pt-0 min-h-screen w-full flex-1 transition-opacity duration-300`}>
+      <main id="main-content" className={`${isFocusedShareRoute || isImmersiveRead || isTeaSpaceBandRoute ? 'px-0 pb-0' : `${isCollectionLink ? 'px-0' : isProductPage || isPeopleRoute ? 'px-0 lg:px-10' : 'px-4 md:px-6 lg:px-10'} ${isProductPage ? 'pb-0' : 'pb-nav-gap-lg'} lg:pb-8`} pt-0 lg:pt-0 min-h-screen w-full flex-1 transition-opacity duration-300`}>
           <AnimatePresence mode="wait">
           {viewState === 'BROWSE' && (
             <AnimatedRoutes location={displayLocation}>
@@ -1263,6 +1259,7 @@ const AppContent = () => {
                 </Route>
                 <Route path="/about" element={<ErrorBoundary><AboutPage /></ErrorBoundary>} />
                 <Route path="/privacy" element={<ErrorBoundary><PrivacyPage /></ErrorBoundary>} />
+                <Route path="/contact" element={<ErrorBoundary><ContactPage /></ErrorBoundary>} />
                 <Route path="/photographs" element={<ErrorBoundary><PhotographsPage /></ErrorBoundary>} />
                 <Route path="/mcp" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><McpPage /></Suspense></ErrorBoundary>} />
                 {/* /compass is admin-only at /admin/compass, public route removed.
@@ -1339,10 +1336,10 @@ const AppContent = () => {
                 <Route path="/q/:code" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><TeaTagScanPage /></Suspense></ErrorBoundary>} />
                 {/* Stock spine step 5: standalone public shelf. /u/ avoids the /t/:token collision. */}
                 <Route path="/u/:slug" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><ShelfPage /></Suspense></ErrorBoundary>} />
-                <Route path="/find-a-table" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><FindATable /></Suspense></ErrorBoundary>} />
+                <Route path="/find-a-table" element={<Navigate to="/tea-houses" replace />} />
                 {teaHouseRoutes()}
                 {/* Legacy community URL now points to the network directory. */}
-                <Route path="/community" element={<Navigate to="/find-a-table" replace />} />
+                <Route path="/community" element={<Navigate to="/tea-houses" replace />} />
                 <Route path="/store/:slug" element={
                   <ErrorBoundary>
                     <Suspense fallback={<PageOutline />}>

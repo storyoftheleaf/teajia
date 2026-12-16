@@ -54,12 +54,6 @@ export function placeOfVendor(v: MapVendor): string {
   return CITIES.find(c => c.match.test(where))?.id ?? (/china/i.test(v.country ?? '') ? 'china' : 'unknown');
 }
 
-/** A place a word in the seller's name points to (Wuyi, Guangdong), offered first; Adrian taps to say yes. */
-function hintOf(v: MapVendor): string | null {
-  if (/guangdong|guangzhou|fangcun/i.test(v.name)) return 'guangzhou';
-  return CITIES.find(c => c.match.test(v.name))?.id ?? null;
-}
-
 const countryOf = (placeId: string | null) => placeId === 'taobao' ? 'China' : CITIES.find(c => c.id === placeId)?.save.country ?? null;
 const BORDER_INTO: Record<string, string> = { 'bali-shop': 'id', us: 'us', australia: 'au' };
 
@@ -97,12 +91,11 @@ export function buildMapData(input: MapInputs): Omit<MapData, 'fills'> {
   const sellers = input.vendors.filter(v => !companyIds.has(v.id) && !NOT_SELLERS.test(v.name));
 
   const byPlace = new Map<string, string[]>();
-  const hints: Record<string, string> = {};
+  const sellerLinks: Record<string, string> = {};
   for (const v of sellers) {
     const at = placeOfVendor(v);
     byPlace.set(at, [...(byPlace.get(at) ?? []), sellerLabel(v)]);
-    const hint = at === 'unknown' || at === 'china' ? hintOf(v) : null;
-    if (hint) hints[sellerLabel(v)] = hint;
+    sellerLinks[sellerLabel(v)] = `/admin/vendors/${v.id}`;
   }
 
   const places: MapPlace[] = [
@@ -190,15 +183,15 @@ export function buildMapData(input: MapInputs): Omit<MapData, 'fills'> {
     routes.push({ id: `lane:${l.id}`, lane: l.id, from: l.from, to: l.to, a: l.a, b: l.b, name: `${l.from} to ${l.to}`, mode: null, basis: 'kg', rate: null, carrier: null, days: null, chal: null, border: BORDER_INTO[l.b] ?? null, facts: [] });
   }
 
-  // The questions that would teach the most, running lanes first; the map shows three.
+  // The questions that would teach the most, home lanes first; the map shows three.
+  // Sellers without a place are not asked here: the map lists them, each opening its seller page.
   // Bringing tea home comes before sending it out.
   const asked = lanes.filter(l => l.next).sort((x, y) => Number(y.b === 'bali-shop' && y.status === 'running') - Number(x.b === 'bali-shop' && x.status === 'running'));
   const gaps: MapGap[] = asked.map(l => ({ label: l.next as string, go: { lane: l.id }, done: [`key:lane:${l.id}:answer`] }));
-  gaps.splice(1, 0, { label: 'Where {unplaced} are', go: { panel: 'sortsec' }, done: ['sellers-placed'] });
 
   const currencies = ['Yuan', 'USD', 'IDR', 'HKD', 'NT', 'AUD'];
   return {
-    places, routes, parcel, gaps, lanes, hints,
+    places, routes, parcel, gaps, lanes, sellerLinks,
     borders: {
       id: { name: 'Into Indonesia', what: 'Customs (Bea Cukai) on parcels and cargo. Duty and tax on imported goods.' },
       us: { name: 'Into the US', what: 'Tea counts as food: commercial shipments need FDA prior notice. Small parcels pay duty since 2025.' },

@@ -415,8 +415,7 @@ const PUBLIC_ROUTES = [
   ['/account/settings',   'Settings'],
   ['/shop',               'Shop'],
   ['/read',               'Read'],
-  ['/community',          'Community'],
-  ['/find-a-table',       'Find a Teahouse'],
+  ['/tea-houses',         'Tea spaces'],
   ['/consult',            'Consult'],
 ] as const;
 

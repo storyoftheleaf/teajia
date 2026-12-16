@@ -144,7 +144,7 @@ describe('with the new bar on', () => {
   it('read lights on all three shelves; table on sessions, people and the tea spaces; offerings on its front and its pages', () => {
     for (const path of ['/read', '/wisdom', '/wisdom/cultivars', '/wisdom/glossary', '/article/x']) expect(litBar(bar(path, 'MAGAZINE'))).toEqual(['Read']);
     for (const path of ['/tea-table', '/events', '/event/a', '/people/bo']) expect(litBar(bar(path, 'EVENTS'))).toEqual(['Tea table']);
-    for (const path of ['/tea-houses', '/tea-houses/visit', '/tea-houses/space/a', '/spaces', '/find-a-table']) expect(litBar(bar(path, 'HOME'))).toEqual(['Tea table']);
+    for (const path of ['/tea-houses', '/tea-houses/visit', '/tea-houses/space/a', '/spaces']) expect(litBar(bar(path, 'HOME'))).toEqual(['Tea table']);
     for (const path of ['/offerings', '/start', '/advise', '/consult', '/for-your-space', '/store-launch-playbook', '/discover']) expect(litBar(bar(path, 'OFFERINGS'))).toEqual(['Offerings']);
     expect(litBar(bar('/shop', 'SHOP'))).toEqual(['Shop']);
   });

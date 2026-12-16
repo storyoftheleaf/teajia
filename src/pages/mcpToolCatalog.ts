@@ -90,7 +90,7 @@ export const SHOP_TOOL_GROUPS: readonly ToolGroup[] = [
     title: 'Make it public',
     copy: 'Choose the photos, check what the Tea Wisdom Base already holds for it, and show the tea in the shop.',
     tools: [
-      'search_tea', 'get_tea', 'set_tea_image', 'add_tea_images', 'remove_tea_image', 'set_tea_visibility',
+      'search_tea', 'get_tea', 'upload_tea_gallery', 'set_tea_image', 'add_tea_images', 'remove_tea_image', 'set_tea_visibility',
       'wisdom_records_for_tea', 'search_wisdom', 'get_wisdom_entry',
     ],
   },

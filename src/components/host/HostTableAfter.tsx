@@ -6,14 +6,14 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { GuestBookReview } from '../../admin/components/GuestBookReview';
 import { Button } from '../shared/Button';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
-import { Link } from 'react-router-dom';
 import { api } from '../../lib/api';
 import { anyoneHostsOpen } from '../../lib/anyoneHosts';
-import { teaTableOpen } from '../../lib/teaTable';
 import type { HostedTableGuest } from '../../lib/hostingApi';
 import { GuestBookPrivate } from './GuestBookPrivate';
+import { PhoneNumberInput } from '../shared/PhoneNumberInput';
+import { HostTableRecap } from './HostTableRecap';
 import { sessionMoment } from '../../../shared/sessionEnd';
-import { hostSmallText, hostTablePath, hostTableQueryKey, thanksSends, hostText, tableHasBegun, type HostTablePartProps } from './hostTableParts';
+import { hostSmallText, hostTableQueryKey, thanksSends, hostText, tableHasBegun, type HostTablePartProps } from './hostTableParts';
 
 export function HostTableAfter(props: HostTablePartProps) {
   const { detail } = props;
@@ -28,7 +28,7 @@ export function HostTableAfter(props: HostTablePartProps) {
     <section aria-labelledby="host-part-after" data-host-part="after" className="space-y-5">
       <h2 id="host-part-after" className={TYPOGRAPHY_CLASSES.h2}>After</h2>
       {ended ? <WhoCame {...props} /> : <p className={hostText}>When the table has ended, mark who came here.</p>}
-      {ended && <RecapLine tableId={props.tableId} />}
+      {ended && <HostTableRecap tableId={props.tableId} />}
       {anyoneHostsOpen() && ['completed', 'archived'].includes(detail.table.lifecycle_status) &&
         <GuestBookReview eventId={props.tableId} reviewer="host" />}
       {begun && <GuestBookPrivate {...props} />}
@@ -43,24 +43,48 @@ export function HostTableAfter(props: HostTablePartProps) {
  * come. Recording one absence is untick and Save; a link is Save and Copy.
  * Who gets a link is unchanged: only a guest the worker has as having come.
  */
-/**
- * The way to the recap from the table's own page (review W2-7): it is written
- * on that table's page in Manage. The Tea Table is named only while it is open.
- */
-export function RecapLine({ tableId }: { tableId: string }) {
-  const words = teaTableOpen() ? 'Write the recap and share it on the Tea Table' : 'Write the recap';
+function WhoCame({ tableId, detail }: HostTablePartProps) {
+  const coming = detail.guests.filter(guest => guest.status === 'confirmed');
   return (
-    <p className={hostText} data-host-recap-line>
-      <Link className="btn-quiet tap-target" to={`/admin/events/${encodeURIComponent(tableId)}?tab=post-session`}
-        state={{ backTo: hostTablePath(tableId) }}>{words}</Link>
-    </p>
+    <div className="space-y-5">
+      {coming.length > 0 && <MarkWhoCame key={coming.map(guest => `${guest.id}:${guest.attended}`).join(',')} tableId={tableId} title={detail.table.title} guests={coming} />}
+      <AddWhoCame tableId={tableId} first={coming.length === 0} />
+    </div>
   );
 }
 
-function WhoCame({ tableId, detail }: HostTablePartProps) {
-  const coming = detail.guests.filter(guest => guest.status === 'confirmed');
-  if (coming.length === 0) return <p className={hostSmallText}>Nobody had a seat at this table.</p>;
-  return <MarkWhoCame key={coming.map(guest => `${guest.id}:${guest.attended}`).join(',')} tableId={tableId} title={detail.table.title} guests={coming} />;
+/**
+ * Someone came who never took a seat through the link (asked on WhatsApp, a
+ * friend at the door): the host adds them here, and they get their thank-you
+ * like everyone else (Adrian, 2026-12-15).
+ */
+function AddWhoCame({ tableId, first }: { tableId: string; first: boolean }) {
+  const queryClient = useQueryClient();
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
+  const add = useMutation({
+    mutationFn: () => api.tables.addGuestWhoCame(tableId, { name: name.trim(), phone: phone || null }),
+    retry: false,
+    onSuccess: () => {
+      setName('');
+      setPhone('');
+      return queryClient.invalidateQueries({ queryKey: hostTableQueryKey(tableId) });
+    },
+  });
+  return (
+    <form className="space-y-3" onSubmit={event => { event.preventDefault(); if (name.trim()) add.mutate(); }} data-host-add-who-came>
+      <p className={hostText}>{first ? 'Who came? Add each guest, and send them their thank-you with the teas you poured.' : 'Someone came without a seat? Add them.'}</p>
+      <label className="block">
+        <span className={`${TYPOGRAPHY_CLASSES.label} text-tea-text-sec`}>Name</span>
+        <input type="text" className="btn-field mt-1 block min-h-tap w-full min-w-0" value={name} maxLength={80} autoComplete="off" onChange={event => setName(event.target.value)} />
+      </label>
+      <PhoneNumberInput label="WhatsApp (to send their thank-you)" value={phone} onChange={setPhone} />
+      {add.isError && <p className={hostSmallText} role="alert">{add.error.message}</p>}
+      <div className="flex justify-end">
+        <Button type="submit" className="tap-target" disabled={add.isPending || !name.trim()}>{add.isPending ? 'Adding…' : 'Add who came'}</Button>
+      </div>
+    </form>
+  );
 }
 
 /** What the list starts from: everyone not saved as absent. */

@@ -36,17 +36,22 @@ const SHORT_NAME: Partial<Record<LadderId, string>> = { making: 'Making' };
  * it stands on, narrow to broad, a written one linked and an unwritten one in
  * gold. The count goes in the card's title (`ladderCountWords`).
  */
-export function TeaLadders({ ladders, hrefs, facts = {} }: {
+export function TeaLadders({ ladders, hrefs, facts = {}, order, names = {} }: {
   ladders: Ladders; hrefs: Record<string, string>;
   facts?: Partial<Record<LadderId, React.ReactNode>>;
+  /** The ladders in the order the rows read (the sheet's Tea leaf: type and year first). */
+  order?: LadderId[];
+  /** A row's label in place of the ladder's own name (Type, Year, Mountain on the Tea leaf). */
+  names?: Partial<Record<LadderId, string>>;
 }) {
+  const rank = (id: LadderId) => { const at = order?.indexOf(id) ?? -1; return at < 0 ? 99 : at; };
   const pagesOf = (id: LadderId) => ladders.ladders.find(ladder => ladder.id === id)?.rungs.filter(rung => rung.state !== 'fact') ?? [];
   const words = (rungs: Rung[], step: string) => rungs.map((rung, index) => <span key={`${rung.label}:${index}`} className="tea-ladder__item">
     {index > 0 && step && <span className="tea-ladder__step" aria-hidden="true">{step}</span>}
     <RungWord rung={rung} hrefs={hrefs} />
   </span>);
   return <div className="tea-ladders" data-testid="tea-ladders">
-    {LADDERS.filter(ladder => facts[ladder.id] || pagesOf(ladder.id).length > 0).map(ladder => <TeaSheetFact key={ladder.id} label={SHORT_NAME[ladder.id] ?? ladder.label}>
+    {(order ? [...LADDERS].sort((a, b) => rank(a.id) - rank(b.id)) : LADDERS).filter(ladder => facts[ladder.id] || pagesOf(ladder.id).length > 0).map(ladder => <TeaSheetFact key={ladder.id} label={names[ladder.id] ?? SHORT_NAME[ladder.id] ?? ladder.label}>
       {facts[ladder.id]}
       {pagesOf(ladder.id).length > 0 && <span className="tea-ladder__pages">{words(pagesOf(ladder.id), '›')}</span>}
     </TeaSheetFact>)}

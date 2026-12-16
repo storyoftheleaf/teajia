@@ -48,6 +48,7 @@
 import type { ToolAuth, ToolDefinition, ToolEnv, ToolHandler, ToolModule } from './registry';
 import { INVALID_TICKET as BAD_TICKET, PENDING_TTL_MS, consumeTicket as consumeShared, issueTicket } from './tickets';
 import { readAgentPhoto } from './curatePhotos';
+import { sha256Hex } from '../inquiryDomain';
 import { looksLikeImage, storeOnShop } from './supplierPhoto';
 
 
@@ -84,6 +85,8 @@ type Ticket =
   | { kind: 'curation:unpublish_collection'; accountId: string; userEmail: string; collectionId: string }
   | { kind: 'curation:set_tea_image'; accountId: string; userEmail: string; productId: string; imageUrl: string | null; copy?: boolean }
   | { kind: 'curation:add_tea_images'; accountId: string; userEmail: string; productId: string; imageUrls: string[]; expectedRaw: string | null; copy?: boolean }
+  | { kind: 'curation:upload_tea_gallery'; accountId: string; userEmail: string; productId: string;
+      imageUrl: string | null; additional: string | null; hashes: string[] }
   | { kind: 'curation:remove_tea_image'; accountId: string; userEmail: string; productId: string; imageUrl: string; expectedRaw: string | null };
 
 
@@ -909,6 +912,90 @@ const addTeaImages: ToolHandler = async (env, auth, args) => {
   };
 };
 
+const uploadTeaGallery: ToolHandler = async (env, auth, args) => {
+  const productId = optionalText(args?.product_id);
+  if (!productId || !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(productId)) {
+    return { error: 'exact_stock_id_required' };
+  }
+  const files: unknown = args?.photos;
+  if (!Array.isArray(files) || files.length < 1 || files.length > 3) return { error: 'one_to_three_photos_required' };
+  const product = await env.DB.prepare(
+    "SELECT id, given_name, product_name, image_url, additional_images FROM products WHERE id = ? AND account_id = ? AND status <> 'Archived' AND type <> 'Teaware'"
+  ).bind(productId, auth.accountId).first<ProductRow>();
+  if (!product) return { error: 'product_not_found' };
+  const extras = parseImageArray(product.additional_images);
+  if ('error' in extras) return extras;
+  if (product.image_url?.trim() || extras.list.length) return { error: 'existing_gallery_requires_review' };
+  if (!env.MEDIA_BUCKET) return { error: 'photo_storage_unavailable' };
+
+  const accepted: { filename: string; hash: string; photo: Awaited<ReturnType<typeof readAgentPhoto>> }[] = [];
+  for (const file of files) {
+    const filename = file?.filename;
+    const image = file?.image_base64;
+    if (typeof filename !== 'string' || !/^[a-z0-9_. -]{1,100}\.jpe?g$/i.test(filename)
+      || typeof image !== 'string' || image.length > 8 * 1024 * 1024) {
+      return { error: 'plain_jpeg_filename_and_bytes_required' };
+    }
+    try {
+      const photo = await readAgentPhoto({ image_base64: image, mime_type: 'image/jpeg' });
+      if (!looksLikeImage(photo.bytes, photo.type) || photo.bytes.at(-2) !== 0xff || photo.bytes.at(-1) !== 0xd9) {
+        return { error: 'invalid_jpeg', filename };
+      }
+      const hash = await sha256Hex(image.replace(/\s+/g, ''));
+      if (accepted.some(item => item.hash === hash || item.filename === filename)) return { error: 'duplicate_gallery_photo' };
+      accepted.push({ filename, hash, photo });
+    } catch {
+      return { error: 'invalid_jpeg', filename };
+    }
+  }
+  const hashes = await Promise.all(accepted.map(item => sha256Hex(item.filename + '\n' + item.hash)));
+  const confirm = optionalText(args?.confirm);
+  if (!confirm) {
+    const token = await issueTicket(env, {
+      kind: 'curation:upload_tea_gallery', accountId: auth.accountId, userEmail: auth.userEmail,
+      productId, imageUrl: product.image_url, additional: product.additional_images, hashes,
+    }, auth.tokenId);
+    return {
+      preview: { action: 'upload_tea_gallery', product: { id: productId, name: productLabel(product), product_name: product.product_name },
+        photos: accepted.map((item, index) => ({ filename: item.filename, slot: index + 1 })) },
+      confirmation_token: token, expires_in_seconds: PENDING_TTL_MS / 1000,
+    };
+  }
+
+  const ticket = await consumeShared<Ticket, 'curation:upload_tea_gallery'>(env, confirm, 'curation:upload_tea_gallery', auth);
+  if (!ticket || ticket.productId !== productId) return BAD_TICKET;
+  if (JSON.stringify(ticket.hashes) !== JSON.stringify(hashes)) return { error: 'gallery_files_changed_since_preview' };
+  if (ticket.imageUrl !== product.image_url || ticket.additional !== product.additional_images) {
+    return { error: 'gallery_changed_since_preview' };
+  }
+
+  const urls: string[] = [];
+  for (const item of accepted) {
+    urls.push((await storeOnShop(env, env.MEDIA_BUCKET, auth.accountId, item.photo, 'storefront', productId)).url);
+  }
+  const extrasJson = JSON.stringify(urls.slice(1));
+  // Guard the gallery, profile mirror, and activity log in the same D1 batch.
+  // The new media URLs are unique to this attempt.
+  const installed = 'EXISTS (SELECT 1 FROM products WHERE id = ? AND account_id = ? AND image_url = ? AND additional_images = ?)';
+  const installedArgs = [productId, auth.accountId, urls[0], extrasJson];
+  const results = await env.DB.batch([
+    env.DB.prepare(
+      "UPDATE products SET image_url = ?, additional_images = ?, updated_at = datetime('now') WHERE id = ? AND account_id = ? AND status <> 'Archived' AND image_url IS ? AND additional_images IS ?"
+    ).bind(urls[0], extrasJson, productId, auth.accountId, ticket.imageUrl, ticket.additional),
+    env.DB.prepare(
+      `UPDATE tea_profiles SET image_url = ?, canonical_photos = ?, updated_at = datetime('now')
+       WHERE id = ? AND ${installed}`
+    ).bind(urls[0], extrasJson, `prof_${productId}`, ...installedArgs),
+    env.DB.prepare(
+      `INSERT INTO activity_logs (id, action, details, user_email, entity_type, entity_id, account_id)
+       SELECT ?, 'PRODUCT_GALLERY_UPLOAD_MCP', ?, ?, 'product', ?, ? WHERE ${installed}`
+    ).bind(crypto.randomUUID(), JSON.stringify({ photos: accepted.map((item, i) => ({ filename: item.filename, url: urls[i] })) }),
+      auth.userEmail, productId, auth.accountId, ...installedArgs),
+  ]);
+  if (!results[0].meta.changes) return { error: 'gallery_changed_since_preview' };
+  return { committed: true, product_id: productId, image_url: urls[0], additional_images: urls.slice(1) };
+};
+
 const removeTeaImage: ToolHandler = async (env, auth, args) => {
   const productId = optionalText(args?.product_id);
   if (!productId) return { error: 'product_id_required' };
@@ -1120,6 +1207,29 @@ const defs: ToolDefinition[] = [
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
   },
   {
+    name: 'upload_tea_gallery',
+    scope: 'catalog:write',
+    description: 'Upload one to three prepared JPEGs as an ordered gallery to an exact Stock tea with no existing gallery. Preview first, then resend the same files in the same order with the confirmation token. Only the photo fields change.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        product_id: { type: 'string', description: 'Exact Stock UUID.' },
+        photos: {
+          type: 'array', minItems: 1, maxItems: 3,
+          items: {
+            type: 'object',
+            properties: { filename: { type: 'string' }, image_base64: { type: 'string' } },
+            required: ['filename', 'image_base64'],
+            additionalProperties: false,
+          },
+        },
+        confirm: CONFIRM_ARG,
+      },
+      required: ['product_id', 'photos'],
+      additionalProperties: false,
+    },
+  },
+  {
     name: 'remove_tea_image',
     scope: 'catalog:write',
     description: 'Remove one extra photo from a tea by its URL. Matches on the URL ignoring any ?v= cache-buster. To clear the PRIMARY photo use set_tea_image with image_url null instead. The file is left in storage. Two-step preview/confirm.',
@@ -1145,6 +1255,7 @@ const handlers: Record<string, ToolHandler> = {
   unpublish_collection: unpublishCollection,
   set_tea_image: setTeaImage,
   add_tea_images: addTeaImages,
+  upload_tea_gallery: uploadTeaGallery,
   remove_tea_image: removeTeaImage,
 };
 

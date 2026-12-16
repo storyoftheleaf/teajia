@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { describe, expect, it } from 'vitest';
 import type { ReactElement } from 'react';
-import { HostTableAfter, RecapLine, startingWhoCame } from './HostTableAfter';
+import { HostTableAfter, startingWhoCame } from './HostTableAfter';
 import { thanksSends } from './hostTableParts';
 import { WalkthroughEditor, wayTableOffer } from './WalkthroughEditor';
 import { aWeekOn } from '../../pages/HostedTablePage';
@@ -61,13 +61,8 @@ describe('package 2, after the table (A9-13, W2-6, W2-7)', () => {
     expect([...startingWhoCame([{ id: 'g1', attended: 0 }, { id: 'g2', attended: 1 }, { id: 'g3', attended: null }])]).toEqual(['g2', 'g3']);
   });
 
-  it('links to the recap on the table’s page in Manage, naming the Tea Table only while it is open', () => {
-    const html = render(<RecapLine tableId="t" />);
-    expect(html).toContain('href="/admin/events/t?tab=post-session"');
-    expect(html).toContain('Write the recap');
-    // The Tea Table is open, so the line names it.
-    expect(html).toContain('Tea Table');
-    expect(render(<HostTableAfter tableId="t" detail={detail([])} />)).toContain('/admin/events/t?tab=post-session');
+  it('keeps the recap on the table’s own page, never a link into Manage', () => {
+    expect(render(<HostTableAfter tableId="t" detail={detail([])} />)).not.toContain('/admin/events/');
   });
 });
 

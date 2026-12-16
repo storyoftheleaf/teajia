@@ -18,6 +18,7 @@ import { useTeaCompassStore } from '../../../lib/teaCompassStore';
 import { TeaCodeButton } from '../../../components/shared/TeaCodeButton';
 import { useTeaShortCode } from '../../hooks/useTeaShortCode';
 import { HouseNameField, ItemCode, QuoteField, moneyMark } from './phone/SampleDecide';
+import { isLowStock } from '../../../../shared/lowStock';
 
 export interface InventoryRowProps {
   priceMode?: 'retail' | 'cost';
@@ -105,7 +106,7 @@ function InventoryRowBase(props: InventoryRowProps) {
   // and reserves the loudest treatment for the SELECTED row, not a warning.
   const isOut = isOutOfStock(product);
   // The low-stock threshold is in grams, so it has no meaning for teaware's units.
-  const isLow = !isOut && product.type !== 'Teaware' && product.stockGrams <= product.lowStockThreshold;
+  const isLow = !isOut && product.type !== 'Teaware' && isLowStock(product);
   const isSold = product.status === 'Archived' || isOut;
   const nameTone = isSold ? 'text-tea-text-sec' : 'text-tea-text';
   // Non-stock numbers (retail, cost) never carry the low-stock tint, low stock

@@ -121,9 +121,9 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 | `/join/:code` | JoinPage |  |
 | `/t/:token` | TableCardPage |  |
 | `/u/:slug` | ShelfPage |  |
-| `/find-a-table` | FindATable | Existing directory |
+| `/find-a-table` |  | redirect to `/tea-houses` (2026-12-15) |
 | `/tea-houses/visit` | TeaHousesVisitPage | Public directory page, behind `TEA_HOUSES_OPEN` |
-| `/community` |  | redirect to `/find-a-table` |
+| `/community` |  | redirect to `/tea-houses` |
 | `/store/:slug` | Storefront |  |
 | `/people/:slug` | ContributorProfilePage |  |
 | `/people/:slug/favorites` | ProfileFavoritesPage |  |
@@ -252,11 +252,7 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 
 - Public page behind `TEA_HOUSES_OPEN`. Uses `GET /api/network/stores`, which lists active public accounts with an active public product. No private saved tables or arrival details enter this directory.
 - Shows each house’s name, optional city, country, tagline, cover photograph and next public session. Each row opens `/store/:slug`. No map or distance sort.
-- `/spaces` and `/find-a-table` still serve their own pages. `/community` still forwards to `/find-a-table`.
-
-### /find-a-table
-- Network store grid, store detail, filter by region/type
-- **Status:** WIRED (geo map UI coming)
+- `/spaces` still serves its own page. `/find-a-table` and `/community` open `/tea-houses` (2026-12-15).
 
 ### /store/:storeSlug
 - Location/Tea Master public storefront

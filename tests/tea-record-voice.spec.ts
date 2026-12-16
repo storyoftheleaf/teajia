@@ -119,9 +119,7 @@ test('phone shared tea recording stores one voice note per recording without rew
   expect(extractionCalls).toBe(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   await openRecordSection(page, 'Source material');
-  // His words read as kept quotes, each tap-to-edit: the newest shows, Read all opens every one in place.
-  await expect(record.getByRole('button', { name: 'Edit this voice note', exact: true })).toHaveCount(1);
-  await record.getByRole('button', { name: /^Read all/ }).click();
+  // His words read as kept quotes, each tap-to-edit, every one in full (round 11: nothing he said is cut).
   await expect(record.getByRole('button', { name: 'Edit this voice note', exact: true })).toHaveCount(2);
   await expect(record.getByRole('button', { name: 'Edit this voice note', exact: true }).first()).toHaveText(transcript);
   await page.screenshot({ path: test.info().outputPath('tea-record-phone-voice-source.png'), fullPage: true, animations: 'disabled' });

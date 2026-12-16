@@ -9,6 +9,10 @@ export interface MyNeedsYou {
   guest_photos: Array<{ table_id: string; title: string; event_date: string; timezone: string | null; count: number }>;
   /** Teas guests asked for at a table they host, unanswered. */
   tea_asks: Array<{ table_id: string; title: string; event_date: string; timezone: string | null; count: number }>;
+  /** Guests' photographs the person was tagged in, not yet looked at; `by` is the photograph's credit. */
+  tagged: Array<{ id: string; by: string; title: string; slug: string; event_date: string; timezone: string | null }>;
+  /** Tables they hosted that have ended with nobody saved as come yet; `count` is the confirmed guests. */
+  who_came: Array<{ table_id: string; title: string; event_date: string; timezone: string | null; count: number }>;
 }
 
 export const MY_NEEDS_YOU_KEY = ['me', 'needs-you'] as const;

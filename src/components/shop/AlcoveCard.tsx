@@ -15,12 +15,12 @@ import type { InventoryItem } from '../../types';
 import { ContentType } from '../../types';
 
 import { ProductDetailLayout } from './ProductDetailLayout';
+import { FooterOpening } from '../shared/Footer';
 import { AlcoveShell } from './alcove/AlcoveShell';
 import { AlcoveGallery } from './alcove/AlcoveGallery';
 import { AlcoveIdentityHeader } from './alcove/AlcoveIdentityHeader';
 import { TeawareProductContent } from './TeawareProductContent';
 import { AlcoveFactsLedger } from './alcove/AlcoveFactsLedger';
-import { AlcoveSectionHeading } from './alcove/AlcoveSectionHeading';
 import { AlcoveCharacterBand } from './alcove/AlcoveCharacterBand';
 import { AlcoveAboutSection } from './alcove/AlcoveAboutSection';
 import { AlcoveTableSection } from './alcove/AlcoveTableSection';
@@ -600,23 +600,10 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
     ...(firstFlavor ? [{ key: 'flavor', label: resolveTermLabel(firstFlavor), href: `${threadBase}flavor=${encodeURIComponent(firstFlavor)}` }] : []),
   ];
 
-  const threadSection = threads.length > 0 ? (
-    <div className="alcove-body-section mt-10 lg:mt-12">
-      <AlcoveSectionHeading label="Follow the thread" size="lg" className="mb-[18px] lg:mb-5" />
-      <div className="flex flex-wrap justify-center gap-2">
-        {threads.map(t => (
-          <button
-            key={t.key}
-            type="button"
-            onClick={() => navigate(t.href)}
-            className="tap-target inline-flex min-h-[38px] items-center bg-tea-gold/8 px-3.5 font-body text-ui-14 text-tea-text transition-colors hover:bg-tea-gold/6"
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
-    </div>
-  ) : null;
+  /* The threads open the footer, in the footer's own type (FooterOpening). */
+  const threadSection = threads.length > 0
+    ? <FooterOpening label="Follow the thread" links={threads.map(t => ({ label: t.label, to: t.href }))} />
+    : null;
 
   // 7. From the table: impression, events, journal, tasting count
   const tableSection = (

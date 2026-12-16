@@ -11,7 +11,7 @@ import { findPartyLink, findPartyRecap, issuePartyLink, revokePartyLinks, serveP
 import { approvedSeatSourceSql, attendeeIdentitySql } from './seatRequest';
 import { servedTeasOf } from './publicSessions';
 import type { PublicProductReader } from './sessionTeas';
-import { readableArticleFor } from './eventDomain';
+import { shownReadingFor } from './eventDomain';
 import { firstTableOpen } from '../../src/lib/firstTable';
 import { anyoneHostsOpen } from '../../src/lib/anyoneHosts';
 import { keptSessionTeaIds, keepSessionTea } from './chestKeep';
@@ -277,7 +277,7 @@ export function afterSitRoutes<E extends AfterSitEnv>(deps: Deps<E>): [string, s
     ]);
     const paths = new Map(resolved.map(tea => [tea.id, 'href' in tea ? tea.href ?? null : null]));
     for (const tea of teas) tea.path = paths.get(tea.id) ?? null;
-    const reading = extra?.reading_article_id ? await readableArticleFor(env.DB, account_id, extra.reading_article_id) : null;
+    const reading = extra?.reading_article_id ? await shownReadingFor(env.DB, account_id, extra.reading_article_id) : null;
     const body: Record<string, unknown> = {
       event: { id, title, event_date }, host_note, teas,
       playlist_url: extra?.playlist_url ?? null,

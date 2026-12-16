@@ -13,6 +13,9 @@ import { api, type HostedTableSummary } from '../../../lib/api';
 import { MY_SEATS_KEY, type MySeat } from '../../../lib/mySeatsTypes';
 import { fetchMySeats } from '../../../lib/mySeatsApi';
 import { useMyNeedsYou, NEEDS_YOU_POLL_MS } from '../../../hooks/useNeedsYouWaiting';
+import { markTaggedSeen } from '../../../lib/myNeedsYouApi';
+import { MY_NEEDS_YOU_KEY } from '../../../lib/myNeedsYouTypes';
+import { recapPath } from '../../../lib/publicSitConnections';
 import { yourTablePlaceOpen } from '../../../lib/yourTablePlace';
 import { MY_FAVOURITES_KEY } from '../../../lib/favouritesTypes';
 import { ADD_CHEST_TEA_PATH, tasteChestTeaPath, type CellarItem } from '../../../lib/teaChestTypes';
@@ -39,6 +42,7 @@ import type { InvoicesTable } from '../invoicesWaiting';
 import { buildWaitingLine } from '../LaunchpadView';
 import { daysWord } from '../primitives';
 import { YourPlace } from './YourPlace';
+import { LedgerCostAsks } from './LedgerCostAsks';
 import { LedgerAsk, LedgerBlock, LedgerDoorGrid, LedgerDoors, LedgerGo, LedgerLine, LedgerRow, LedgerSection, LedgerSub, LedgerTeas, LedgerTile, dayMark, dayWords } from './ledgerParts';
 
 const TodayList = React.lazy(() => import('../../../admin/components/today/TodayList').then(m => ({ default: m.TodayList })));
@@ -238,9 +242,9 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
         testId="ledger-ask-seat-offer"
         tile={<LedgerTile photo={offer.photo} mark={dayMark(offer.event_date, offer.timezone)} />}
         title={offer.title}
-        note={`Seat held till ${heldUntil(offer.until, offer.timezone)}`}
+        note={`Held till ${heldUntil(offer.until, offer.timezone)}`}
         to={pass}
-        actions={[{ label: 'Claim it', to: pass, primary: true }]}
+        actions={[{ label: 'Claim', to: pass, primary: true }]}
       />
     );
   });
@@ -259,7 +263,21 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
       />
     );
   });
-  const forYou = [...seatOffers, ...payAsks];
+  const taggedAsks = (needsYou.data?.tagged ?? []).map(photo => {
+    const path = recapPath(photo.slug);
+    const seen = () => { void markTaggedSeen(photo.id).then(() => queryClient.invalidateQueries({ queryKey: MY_NEEDS_YOU_KEY })).catch(() => undefined); };
+    return (
+      <LedgerAsk
+        key={`tagged-${photo.id}`}
+        testId="ledger-ask-tagged"
+        tile={<LedgerTile mark={dayMark(photo.event_date, photo.timezone)} />}
+        title={`${photo.by} put you in a photo`}
+        meta={photo.title}
+        actions={[{ label: 'Look', to: path, onClick: seen, primary: true }]}
+      />
+    );
+  });
+  const forYou = [...seatOffers, ...taggedAsks, ...payAsks];
 
   const atTables = [
     ...(setupNext && readiness ? [
@@ -284,7 +302,7 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
         title={`${ask.host} asks to pour`}
         meta={ask.space}
         actions={[
-          { label: 'Not this time', onClick: () => answerSpace.mutate({ id: ask.id, yes: false }), disabled: answerSpace.isPending },
+          { label: 'No', onClick: () => answerSpace.mutate({ id: ask.id, yes: false }), disabled: answerSpace.isPending },
           { label: 'Yes', onClick: () => answerSpace.mutate({ id: ask.id, yes: true }), disabled: answerSpace.isPending, primary: true },
         ]}
       />
@@ -300,6 +318,20 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
           meta={table.title}
           to={path}
           actions={[{ label: 'Look', to: path, primary: true }]}
+        />
+      );
+    }),
+    ...(needsYou.data?.who_came ?? []).map(table => {
+      const path = `${HOST_TABLE_PATH}/${encodeURIComponent(table.table_id)}?part=after`;
+      return (
+        <LedgerAsk
+          key={`came-${table.table_id}`}
+          testId="ledger-ask-who-came"
+          tile={<LedgerTile mark={dayMark(table.event_date, table.timezone)} />}
+          title="Save who came"
+          meta={[table.title, `${table.count} ${table.count === 1 ? 'guest' : 'guests'}`].join(' · ')}
+          to={path}
+          actions={[{ label: 'Save', to: path, primary: true }]}
         />
       );
     }),
@@ -325,8 +357,8 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
         title={`${grant.user_name} asks for pay details`}
         meta={sinceLine(grant)}
         actions={[
-          { label: 'Decline', onClick: () => onDeclinePayAccess?.(grant.id), disabled: payAccessBusy },
-          { label: 'Approve', onClick: () => onApprovePayAccess?.(grant.id), disabled: payAccessBusy, primary: true },
+          { label: 'No', onClick: () => onDeclinePayAccess?.(grant.id), disabled: payAccessBusy },
+          { label: 'Yes', onClick: () => onApprovePayAccess?.(grant.id), disabled: payAccessBusy, primary: true },
         ]}
       />
     )),
@@ -352,6 +384,7 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
       <div key="shop" className="min-w-0">
         <LedgerSub>Your shop</LedgerSub>
         {siteAsk && <ul className="m-0 list-none p-0">{siteAsk}</ul>}
+        {isOwnerTier && <LedgerCostAsks />}
         {invoicesTable && (
           <LedgerBlock id="money" label="Invoices" to={`${SENT_PATH}?kind=invoice`}>
             <InvoicesSection table={invoicesTable} inPlace openOnly onLeave={() => {}} />
