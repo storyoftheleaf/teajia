@@ -432,7 +432,7 @@ const JourneyPage: React.FC = () => {
         {journey.seals.length > 0 && (
           <section className="mb-16">
             <SectionHeader
-              title="Sessions"
+              title="Tables"
               subtitle="Each gathering, a mark."
             />
             <SealGrid seals={journey.seals} onSealClick={setExpandedSeal} />

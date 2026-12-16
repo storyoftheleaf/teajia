@@ -266,7 +266,7 @@ const EventsPage: React.FC = () => {
       className="min-h-screen bg-tea-bg pb-nav-gap-lg"
       style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
     >
-      <PageHeader title="Sessions" />
+      <PageHeader title="Tables" />
 
       <div className="px-4 md:px-6 lg:px-10 max-w-3xl mx-auto">
         {/* Filter tabs */}

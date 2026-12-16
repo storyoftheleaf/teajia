@@ -64,8 +64,8 @@ export function ProfileSessions({ profile, name, next }: {
   if (!next && !past.length) return null;
   const shown = all ? past : past.slice(0, SHOWN);
   return (
-    <section id="sit-recaps" aria-label="Sessions" className="px-6" data-testid="profile-sessions">
-      <GroupHead label="Sessions" />
+    <section id="sit-recaps" aria-label="Tables" className="px-6" data-testid="profile-sessions">
+      <GroupHead label="Tables" />
       <div className="h-2" />
       {next && <NextSitRow slug={next.slug} title={next.title} date={next.event_date} host={name} />}
       {past.length > 0 && (
@@ -86,7 +86,7 @@ export function ProfileSessions({ profile, name, next }: {
       </div>
       {!all && past.length > SHOWN && (
         <div className="mt-5 text-center">
-          <Button type="button" variant="quiet" size="sm" onClick={() => setAll(true)}>All sessions</Button>
+          <Button type="button" variant="quiet" size="sm" onClick={() => setAll(true)}>All tables</Button>
         </div>
       )}
     </section>
