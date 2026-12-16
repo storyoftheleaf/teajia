@@ -5720,6 +5720,10 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   text-wrap: pretty;
 }
 .tea-facts__ledger { margin-block-start: var(--space-4); padding-block-start: var(--space-2); border-block-start: var(--border-w) solid var(--tea-border); }
+/* A piece with only its ledger (teaware with a material and nothing else)
+   has no place or figures above it, so the rule and the gap that set the
+   ledger apart would stand as an empty first row. */
+.tea-facts__ledger:first-child { margin-block-start: 0; padding-block-start: 0; border-block-start: 0; }
 .tea-facts__group { margin: 0; padding-block: var(--space-1); }
 .tea-facts__group + .tea-facts__group { border-block-start: var(--border-w) solid var(--tea-border); }
 .tea-facts__row {
