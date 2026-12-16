@@ -27065,6 +27065,11 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
     line_total_usd: Number(line.quantity) * Number(line.price_at_sale),
     // Whether the shop has more of this tea now, so "Buy again" is honest on a tea that has gone.
     available: orderLineAvailable(line),
+    // What the shop's own row shows of a tea: its kind, year and place. Never its source.
+    type: (line.type as string | null) ?? null,
+    year: (line.year as string | number | null) ?? null,
+    origin_region: (line.origin_region as string | null) ?? null,
+    origin_country: (line.origin_country as string | null) ?? null,
   })) as Array<Record<string, any> & { id: string }>;
   const subtotal = items.reduce((sum, item) => sum + item.line_total_usd, 0);
   const shipping = Number(invoice.shipping_cost_usd || 0);

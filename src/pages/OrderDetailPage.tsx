@@ -16,6 +16,9 @@ import { resolveContactChannels } from '../lib/contact';
 import { normalizeJourney, offersOrderPayment } from '../components/shared/orderJourneyDomain';
 import { serverStampDate } from '../lib/serverStamp';
 import { markOrderReceived } from '../lib/orderReceivedApi';
+import { TeaLedgerRow } from '../components/shop/TeaLedger';
+import { TeaWeighControl, WEIGH_UNDER_WORD } from '../components/shop/TeaWeighControl';
+import { linkTeaInventoryItem } from '../components/shop/linkTeaItem';
 
 function formatDate(value: string | null): string | null {
   if (!value) return null;
@@ -128,7 +131,7 @@ export default function OrderDetailPage() {
                 answer to "where is my tea", and the derived stage below says
                 the same thing in words written for the person reading. */}
             <h1 className={`${TYPOGRAPHY_CLASSES.h2} text-tea-text`}>Order {order.invoice_number}</h1>
-            <dl className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-2 text-ui-13">
+            <dl className="mt-3 grid grid-cols-3 gap-2 text-ui-13 lining-nums">
               <div><dt className="text-tea-text-dim">Placed</dt><dd className="text-tea-text">{formatDate(order.created_at)}</dd></div>
               {order.payment_date && <div><dt className="text-tea-text-dim">Paid</dt><dd className="text-tea-text">{formatDate(order.payment_date)}</dd></div>}
               {order.fulfilled_at && <div><dt className="text-tea-text-dim">Sent</dt><dd className="text-tea-text">{formatDate(order.fulfilled_at)}</dd></div>}
@@ -137,39 +140,47 @@ export default function OrderDetailPage() {
 
           <section aria-labelledby="order-items-heading">
             <h2 id="order-items-heading" className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text mb-3`}>Items</h2>
-            <ul className="divide-y divide-tea-border border-y border-tea-border">
-              {order.items.map(item => (
-                <li key={item.id} className="py-4 grid grid-cols-[minmax(0,1fr)_auto] gap-3">
-                  <div className="min-w-0">
-                    <p className="text-ui-14 text-tea-text break-words">
-                      {/* The name opens the tea's shop page, as Buy again does, while the shop still has it. */}
-                      {item.product_id && item.available !== false
-                        ? <Link to={buildPublicProductHref({ id: item.product_id }, order.shop_slug)} className="tap-target hover:text-tea-gold-lt">{item.name}</Link>
-                        : item.name}
-                    </p>
-                    <p className="text-ui-12 text-tea-text-sec mt-1">
-                      {item.quantity}{item.quantity_unit === 'unit' ? (item.quantity === 1 ? ' piece' : ' pieces') : 'g'} × {formatOrderAmount(item.unit_price_usd, order.currency, rates)}
-                    </p>
-                    {/* Buy again opens the tea's own shop page (home board, shop-4). A tea the shop no longer has is asked about instead. */}
-                    {item.product_id && (item.available === false ? (
-                      <AskAboutTea ask={askChannel(`Hello, I bought ${item.name} on order ${order.invoice_number}. Do you have more of it?`)} />
-                    ) : (
-                      <Link to={buildPublicProductHref({ id: item.product_id }, order.shop_slug)} className="tap-target text-ui-12 text-tea-text-sec underline mr-3">Buy again</Link>
-                    ))}
-                    {firstTableOpen() && (item.chest_item_id ? (
-                      <Link to="/account/cellar" className="tap-target text-ui-12 text-tea-text-sec underline">In your Tea Chest</Link>
-                    ) : item.can_keep ? (
-                      <button type="button" className="btn-quiet btn-sm tap-target" disabled={keep.isPending}
-                        onClick={() => keep.mutate(item.id)}>Add to my Tea Chest</button>
-                    ) : null)}
-                    {firstTableOpen() && keep.isError && keep.variables === item.id && (
-                      <p role="status" className="text-ui-12 text-tea-text-sec">Could not add this tea. Please try again.</p>
-                    )}
-                  </div>
-                  <p className="text-ui-14 text-tea-text font-medium whitespace-nowrap">{formatOrderAmount(item.line_total_usd, order.currency, rates)}</p>
-                </li>
-              ))}
-            </ul>
+            {/* One line a tea, drawn as the shop draws it (Adrian, 2026-12-16):
+                the year, the name over its kind and place, and what was
+                bought with its price in the shop's own box. The row opens the
+                tea's shop page, which is how to buy it again. */}
+            <div className="border-t border-tea-border px-4 -mx-4" data-testid="order-items">
+              {order.items.map(item => {
+                const again = item.product_id && item.available !== false ? buildPublicProductHref({ id: item.product_id }, order.shop_slug) : null;
+                const amount = `${item.quantity}${item.quantity_unit === 'unit' ? (item.quantity === 1 ? ' piece' : ' pieces') : 'g'}`;
+                const tea = linkTeaInventoryItem({ productId: item.product_id, name: item.name, type: item.type, year: item.year, originRegion: item.origin_region, originCountry: item.origin_country });
+                const chest = !firstTableOpen() ? null : item.chest_item_id ? (
+                  <Link to="/account/cellar" aria-label="In your Tea Chest" onClick={event => event.stopPropagation()} className={WEIGH_UNDER_WORD}>In chest</Link>
+                ) : item.can_keep ? (
+                  <button type="button" aria-label="Add to my Tea Chest" className={WEIGH_UNDER_WORD} disabled={keep.isPending}
+                    onClick={event => { event.stopPropagation(); keep.mutate(item.id); }}>+ Tea Chest</button>
+                ) : null;
+                return (
+                  <TeaLedgerRow
+                    key={item.id}
+                    item={tea}
+                    showType={false}
+                    saved={false}
+                    onOpen={again ? () => navigate(again) : undefined}
+                    openLabel={`Buy ${item.name} again`}
+                    trailing={
+                      <TeaWeighControl item={tea} preferredGrams={item.quantity} formatPrice={usd => formatOrderAmount(usd, order.currency, rates)}
+                        options={[{ grams: item.quantity, totalUsd: item.line_total_usd, label: amount }]}
+                        under={chest ?? (again ? <Link to={again} onClick={event => event.stopPropagation()} className={WEIGH_UNDER_WORD}>Buy again</Link> : undefined)} />
+                    }
+                    below={<>
+                      {/* A tea the shop no longer has is asked about instead. */}
+                      {item.product_id && item.available === false && (
+                        <span onClick={event => event.stopPropagation()}><AskAboutTea ask={askChannel(`Hello, I bought ${item.name} on order ${order.invoice_number}. Do you have more of it?`)} /></span>
+                      )}
+                      {firstTableOpen() && keep.isError && keep.variables === item.id && (
+                        <p role="status" className="text-ui-12 text-tea-text-sec">Could not add this tea. Please try again.</p>
+                      )}
+                    </>}
+                  />
+                );
+              })}
+            </div>
           </section>
 
           <section aria-label="Order totals" className="space-y-2 text-ui-14">

@@ -69,6 +69,11 @@ export interface CustomerOrderDetail {
     line_total_usd: number;
     /** The shop has more of this tea now. */
     available?: boolean;
+    /** What the shop's own row shows of the tea: kind, year and place. */
+    type?: string | null;
+    year?: string | number | null;
+    origin_region?: string | null;
+    origin_country?: string | null;
     /** Launch 1, only while it is open: the Tea Chest row this line became, and whether one tap may add it. */
     chest_item_id?: string | null;
     can_keep?: boolean;
