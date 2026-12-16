@@ -6,10 +6,10 @@ import { teaCountWords, type KeepTeaser } from '../../lib/keepTeaser';
  * seat they are keeping, or the one tea, in place of "Join Teajia" or
  * "Welcome back" (a newcomer from an invoice or a table is not coming back).
  */
-export function KeepTeaserHead({ keeping, className = 'mb-8' }: { keeping: KeepTeaser; className?: string }) {
+export function KeepTeaserHead({ keeping, className = 'mb-4' }: { keeping: KeepTeaser; className?: string }) {
   return (
     <div className={className} data-testid="signup-keeping">
-      {keeping.from && <p className="label-caps text-tea-gold mb-2">From {keeping.from}</p>}
+      {keeping.from && <p className="label-caps text-tea-gold mb-1">From {keeping.from}</p>}
       <h1 className="h2 break-words">
         {keeping.what && 'seatAt' in keeping.what
           ? <>Keep your seat at <span className="italic text-tea-readgold">{keeping.what.seatAt}</span></>
@@ -17,14 +17,15 @@ export function KeepTeaserHead({ keeping, className = 'mb-8' }: { keeping: KeepT
             ? 'Keep this tea'
             : <>Keep your <span className="italic text-tea-readgold">{keeping.whole ?? teaCountWords(keeping.teas.length)}</span></>}
       </h1>
-      {keeping.teas.length > 0 && <ul className="mt-4 border-t border-tea-border">
-        {keeping.teas.map(tea => (
-          <li key={`${tea.name}|${tea.amount}`} className="flex items-center gap-3 border-b border-tea-border py-2">
-            <span className="min-w-0 flex-1 font-body text-ui-15 text-tea-text">{tea.name}</span>
-            {tea.amount && <span className="shrink-0 font-body text-ui-13 tabular-nums text-tea-text-sec">{tea.amount}</span>}
-          </li>
+      {/* The teas on one running line, so a long order does not push the form down the page. */}
+      {keeping.teas.length > 0 && <p className="mt-1.5 font-body text-ui-13 leading-snug lining-nums text-tea-text" data-testid="signup-keeping-teas">
+        {keeping.teas.map((tea, index) => (
+          <span key={`${tea.name}|${tea.amount}`}>
+            {index > 0 && <span className="px-1.5 text-tea-text-dim" aria-hidden="true">&middot;</span>}
+            {tea.name}{tea.amount && <span className="text-tea-text-sec">{'\u00a0'}{tea.amount.replace(/ /g, '\u00a0')}</span>}
+          </span>
         ))}
-      </ul>}
+      </p>}
     </div>
   );
 }

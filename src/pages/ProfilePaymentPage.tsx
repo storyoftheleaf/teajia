@@ -287,18 +287,15 @@ export default function ProfilePaymentPage({ onAddToCart }: {
           </nav>
           <CurrencySelect />
         </div>
-        <header className="rounded-md border border-tea-border bg-tea-elevated px-4 py-4 md:px-6 md:py-5">
-          <div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+        {/* A short head (Adrian, 2026-12-16: the paid link was too tall): the
+            caps line, then the heading with Log in to keep beside it, then
+            one line for the day it was sent. */}
+        <header className="rounded-md border border-tea-border bg-tea-elevated px-4 py-3 md:px-6 md:py-5">
+          <div className="mb-1 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
             {access.invoice?.invoice_number && (
               <p className="label-caps text-tea-gold" data-testid="pay-sheet-invoice">
                 {[`Invoice ${access.invoice.invoice_number}`, invoiceTo && `To ${invoiceTo}`, invoiceDate].filter(Boolean).join(' · ')}
               </p>
-            )}
-            {!access.viewer.signed_in && (
-              <Button variant="secondary" type="button" className="tap-target" data-testid="pay-log-in-to-save"
-                onClick={() => navigate(invoiceJoinPath(joinTeaser, 'signin'))}>
-                Log in to keep
-              </Button>
             )}
             {access.invoice?.yours_to_send && shareToken && (access.invoice.settled ? (
               <span className="label-caps text-tea-text-sec" data-testid="pay-sheet-paid">Paid</span>
@@ -313,13 +310,21 @@ export default function ProfilePaymentPage({ onAddToCart }: {
               </span>
             ))}
           </div>
-          <h1 className="font-display text-ui-26 leading-[1.1] text-tea-text" data-testid={receipt ? 'pay-sheet-receipt' : undefined}>
-            {receipt ? <>Paid to <span className="italic text-tea-readgold">{access.contributor.display_name}</span></> : heading}
-          </h1>
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+            <h1 className="font-display text-ui-26 leading-[1.1] text-tea-text" data-testid={receipt ? 'pay-sheet-receipt' : undefined}>
+              {receipt ? <>Paid to <span className="italic text-tea-readgold">{access.contributor.display_name}</span></> : heading}
+            </h1>
+            {!access.viewer.signed_in && (
+              <Button variant="secondary" type="button" className="tap-target shrink-0" data-testid="pay-log-in-to-save"
+                onClick={() => navigate(invoiceJoinPath(joinTeaser, 'signin'))}>
+                Log in to keep
+              </Button>
+            )}
+          </div>
           {visibleCount > 0 && !receipt && <p className="mt-1.5 font-body text-ui-14 italic leading-[1.5] text-tea-text-sec">{waysLine}</p>}
           {/* Once the order is sent, the link says so, for a buyer who never made an account (Adrian, 2026-12-16). */}
           {sentDay && (
-            <p className="mt-1.5 break-words font-body text-ui-14 lining-nums text-tea-text-sec" data-testid="pay-sheet-sent">
+            <p className="mt-1 break-words font-body text-ui-13 lining-nums text-tea-text-sec" data-testid="pay-sheet-sent">
               {['Sent ' + sentDay, access.invoice?.sent?.tracking_number && `Tracking ${access.invoice.sent.tracking_number}`].filter(Boolean).join(' · ')}
             </p>
           )}

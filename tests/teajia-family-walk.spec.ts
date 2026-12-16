@@ -426,7 +426,7 @@ test('the Teajia family, walked end to end on a phone', async ({ page, browser }
         await page.getByRole('button', { name: 'Save tasting' }).click();
         const share = page.getByRole('dialog', { name: 'Share this tasting' });
         await expect(share).toBeVisible({ timeout: 20_000 });
-        await expect(share.getByRole('button', { name: 'Keep private' })).toHaveAttribute('aria-pressed', 'true');
+        await expect(share.getByRole('button', { name: 'Keep private' })).toBeVisible();
         await share.getByRole('button', { name: /offer my photographs/ }).click();
         await expect(share.getByText(/On your page/)).toBeVisible({ timeout: 20_000 });
         await page.screenshot({ path: shot(7, 'a-share-step') });

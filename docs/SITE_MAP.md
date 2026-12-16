@@ -233,7 +233,7 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 - **Status:** WIRED (Flavor Map coming)
 
 ### /events
-- Event list, upcoming sessions, event cards. With no table ahead it has no tab row and no empty sentence: it opens on the newest sits from the Tea table, the other past tables, then the rooms and the people (`WhatThereIs`), and "Ask for a seat"
+- Event list, upcoming sessions, event cards. With no table ahead it has no tab row and no empty sentence: it opens on the newest sits from the Tea table, the other past tables, then the rooms and the people (`WhatThereIs`). It never offers a seat from Teajia: a seat is asked of the host, on a table's own invitation
 - **Sub-routes:**
   - `/event/:slug`: Event landing: description, attendee count, RSVP flow, tea menu preview
   - `/event/:slug/recap`: Published recap, public “Poured with” credits, the shown tea space it was held in, the host's next sit, and any included notes or photographs with permission. Its own host sees their table strip (`HostTableBar`). Family photo credit and recap credit open with `TEA_TABLE_OPEN`.

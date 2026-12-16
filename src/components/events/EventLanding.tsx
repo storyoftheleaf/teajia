@@ -13,6 +13,7 @@ import { api, hasToken } from '../../lib/api';
 import { anyoneHostsOpen } from '../../lib/anyoneHosts';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { useAppStore } from '../../lib/store';
+import { useAuth } from '../../hooks/useAuth';
 import { useParallax } from '../../hooks/useParallax';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import type { SessionDoor, TeaEvent, TeaMenuItem } from '../../types/events';
@@ -304,6 +305,25 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
     navigate(`${location.pathname}${search ? `?${search}` : ''}${location.hash}`, { replace: true });
   }, [location.pathname, location.search, location.hash, navigate]);
   const [showFindRSVP, setShowFindRSVP] = useState(false);
+  // "Find my seat", signed in: the account is asked in the one tap and its seat's page opens (C13).
+  // Only an account that holds no seat here gets the sheet, which then asks for the number or email used.
+  const { user: signedInUser } = useAuth();
+  const [findingSeat, setFindingSeat] = useState(false);
+  const [accountTried, setAccountTried] = useState<string | null>(null);
+  const findMySeat = () => {
+    if (findingSeat) return;
+    if (!slug || !hasToken()) { setAccountTried(null); setShowFindRSVP(true); return; }
+    setFindingSeat(true);
+    api.rsvp.findByAccount(slug)
+      .then((found: { magic_token?: string | null } | null) => {
+        const token = typeof found?.magic_token === 'string' ? found.magic_token.trim() : '';
+        if (token) { navigate(`/m/${encodeURIComponent(token)}`); return; }
+        setAccountTried(signedInUser?.email || signedInUser?.name || 'your account');
+        setShowFindRSVP(true);
+      })
+      .catch(() => { setAccountTried(null); setShowFindRSVP(true); })
+      .finally(() => setFindingSeat(false));
+  };
   const [guidelinesExpanded, setGuidelinesExpanded] = useState(false);
   const [loadingTooLong, setLoadingTooLong] = useState(false);
 
@@ -588,7 +608,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
                 </Suspense>
                 <p className="mt-4 text-center text-ui-13 text-tea-text-sec">
                   Asked already?{' '}
-                  <button onClick={() => setShowFindRSVP(true)} className="tap-target font-semibold text-tea-readgold hover:text-tea-gold-lt">Find my seat</button>
+                  <button onClick={findMySeat} disabled={findingSeat} data-testid="find-my-seat" className="tap-target font-semibold text-tea-readgold hover:text-tea-gold-lt">Find my seat</button>
                 </p>
               </>
             ) : (
@@ -750,7 +770,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
         </div>
         {showFindRSVP && slug && (
           <Suspense fallback={null}>
-            <FindRSVPSheet slug={slug} onClose={() => setShowFindRSVP(false)} openOn={dialCountryForTable({ country: (event as any).account_location_country, timezone: ev.timezone })} />
+            <FindRSVPSheet slug={slug} accountTried={accountTried} onClose={() => setShowFindRSVP(false)} openOn={dialCountryForTable({ country: (event as any).account_location_country, timezone: ev.timezone })} />
           </Suspense>
         )}
       </div>
@@ -1083,7 +1103,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
             <p className="text-center text-ui-12 text-tea-text-sec py-2">
               Asked already?{' '}
               <button
-                onClick={() => setShowFindRSVP(true)}
+                onClick={findMySeat} disabled={findingSeat} data-testid="find-my-seat"
                 className="tap-target text-tea-readgold hover:text-tea-gold-lt transition-colors font-semibold"
               >
                 Find my seat
@@ -1234,7 +1254,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
       {/* Find RSVP Sheet */}
       {showFindRSVP && slug && (
         <Suspense fallback={null}>
-          <FindRSVPSheet slug={slug} onClose={() => setShowFindRSVP(false)} openOn={dialCountryForTable({ country: (event as any).account_location_country, timezone: ev.timezone })} />
+          <FindRSVPSheet slug={slug} accountTried={accountTried} onClose={() => setShowFindRSVP(false)} openOn={dialCountryForTable({ country: (event as any).account_location_country, timezone: ev.timezone })} />
         </Suspense>
       )}
     </div>

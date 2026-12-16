@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import type { InventoryItem } from '../../types';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
@@ -60,6 +60,8 @@ interface TeaWeighControlProps {
   onTaste?: (item: InventoryItem) => void;
   /** Told the amount each step lands on, for a caller that keeps the amount itself (an invoice line). */
   onStep?: (option: WeighOption) => void;
+  /** A caller's own word under the price, where Taste sits (a bought tea's Tea Chest word on its order). */
+  under?: ReactNode;
 }
 
 /**
@@ -68,7 +70,7 @@ interface TeaWeighControlProps {
  * through the amounts while the price follows. Tapping the weight opens the
  * full amount list, for a size the steps do not reach.
  */
-export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart, onChooseAmount, href, count, options: given, onTaste, onStep }: TeaWeighControlProps) {
+export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart, onChooseAmount, href, count, options: given, onTaste, onStep, under }: TeaWeighControlProps) {
   const options = useMemo(() => given ?? weighOptions(item), [given, item]);
   const [ownIndex, setIndex] = useState(() => startingIndex(options, preferredGrams));
   // A caller that keeps the amount itself (onStep) is the amount: read it each
@@ -201,6 +203,10 @@ export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart
           <span className="text-ui-11 uppercase tracking-[0.1em]">Taste</span>
         </button>
       )}
+      {under}
     </div>
   );
 }
+
+/** A word under a row's price, set as Taste is: small capitals, one line, a full tap height. */
+export const WEIGH_UNDER_WORD = "relative inline-flex h-6 items-center justify-center whitespace-nowrap rounded text-ui-11 uppercase tracking-[0.1em] text-tea-text-sec transition-colors before:absolute before:-inset-y-2.5 before:inset-x-0 before:content-[''] hover:text-tea-gold-lt focus-visible:outline focus-visible:outline-tea-gold disabled:opacity-50";
