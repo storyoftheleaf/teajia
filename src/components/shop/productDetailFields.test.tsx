@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import type { InventoryItem } from '../../types';
 import { AlcoveAboutSection } from './alcove/AlcoveAboutSection';
-import { definingFigure, plantFigure, productGallery, teaReading, teawareFacts, teawareReading } from './productDetailFields';
+import { definingFigure, plantFigure, productGallery, teaIntroduction, teaReading, teawareFacts, teawareReading } from './productDetailFields';
 
 const item: InventoryItem = {
   id: 'test', category: 'tea', type: 'Shou', name: 'Test', variant: '', year: '', origin: '',
@@ -127,5 +127,12 @@ describe('product fields on the page and quick view', () => {
     expect(teaReading({ ...item, type: 'Shou Puer', description: '', cultivar: 'Zhi Lan Xiang aroma type' }, 'page').introduction)
       .toMatch(/^Shou.*with a Zhi Lan Xiang \(orchid fragrance\) scent\.$/);
     expect(definingFigure({ variant: '', name: 'Plain', form: 'Cake', pieceWeightG: 357 })).toMatchObject({ value: '357 g', label: 'cake', rung: 'piece' });
+  });
+});
+
+describe('the line under the year', () => {
+  it('never says "tea tea" when the family is itself named a tea', () => {
+    const line = teaIntroduction({ ...item, type: 'Dark', name: 'Inward', variant: 'Liu Bao', origin: 'Cangwu, Guangxi', origin_region: 'Cangwu, Guangxi', origin_country: 'China' } as InventoryItem);
+    expect(line).not.toMatch(/\btea tea\b/);
   });
 });

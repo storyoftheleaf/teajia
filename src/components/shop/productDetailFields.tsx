@@ -224,7 +224,7 @@ export function teaIntroduction(item: InventoryItem) {
   const familyLabel = typePage?.parentId && pages.find(page => page.id === typePage.parentId)?.label;
   const plain = (text: string) => bare(text).toLowerCase().replace(/[’']/g, '');
   // "an oolong", "a pu’er", "a red tea": the family in a few words, when the kind's name does not say it.
-  const family = familyLabel && (/^(oolong|pu.?er)$/i.test(bare(familyLabel)) ? bare(familyLabel).toLowerCase() : `${bare(familyLabel).toLowerCase()} tea`);
+  const family = familyLabel && (/^(oolong|pu.?er)$/i.test(bare(familyLabel)) ? bare(familyLabel).toLowerCase() : `${bare(familyLabel).toLowerCase().replace(/\s+tea$/, '')} tea`);
   const noun = form ? pieces[form] : undefined;
   // "Shou, a pu’er cake", "Phoenix Dancong, an oolong", "Sheng Puer, a tea cake".
   const said = family && familyLabel && !plain(kindName).includes(plain(familyLabel)) ? [family, noun].filter(Boolean).join(' ')
