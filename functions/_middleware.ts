@@ -32,7 +32,7 @@
 // nothing else to the bundle.
 import { reviewedLotProse } from '../src/wisdom/reference/namedTeaLots';
 import { isCuratedReadPath, isReadPathPublic, type ReadPublishOverrides } from '../src/pages/read/articleLive';
-import { HOME_HEADLINE, SITE_DESCRIPTION, SITE_PREVIEW_IMAGE_PATH } from '../src/lib/siteMeta';
+import { HOME_HEADLINE, SITE_DESCRIPTION, SITE_PREVIEW_IMAGE_PATH, sectionTitle } from '../src/lib/siteMeta';
 import { homeDoorsLaunchFour } from '../src/pages/home/homeDoors';
 
 interface Meta {
@@ -122,6 +122,44 @@ export const STATIC_META: Record<string, Meta> = {
     title: 'Quiet Hours · Teajia',
     description: 'How a homesick cup and reclaimed timber became a tea house at the far end of the world.',
   },
+};
+
+/**
+ * The public doors a person is most likely to paste: each with the name its
+ * own page gives the browser tab and the line the page opens on. Until
+ * 2026-12-16 these previewed as the homepage AND named the homepage as their
+ * own address (og:url and the canonical link), so a share on a site that
+ * follows og:url opened Home instead of the page that was shared. A door with
+ * no line of its own keeps the site's. Each path is also in
+ * public/_routes.json, or this never runs for it.
+ */
+export const DOOR_META: Record<string, Meta> = {
+  '/read/lessons': {
+    title: 'Lessons · Teajia',
+    description: 'Everything I wish someone had given me when I started. Take what you need.',
+  },
+  '/wisdom': {
+    title: 'The Tea Wisdom Base · Teajia',
+    description: 'What a tea is, held once, true regardless of who stocks it.',
+  },
+  '/tea-table': {
+    title: 'The Tea Table · Teajia',
+    description: 'What people made here, over tea.',
+  },
+  '/tea-houses': {
+    title: 'Tea spaces · Teajia',
+    description: 'Rooms made for sitting with tea, in homes and in tea houses.',
+  },
+  '/offerings': {
+    title: 'Offerings · Teajia',
+    description: 'Choose the way in that meets you where you are.',
+  },
+  '/people': {
+    title: 'The People of Tea · Teajia',
+    description: 'The people who pour, pick and teach. Each page is theirs, in their own words.',
+  },
+  '/events': { title: sectionTitle('EVENTS'), description: SITE_DESCRIPTION },
+  '/shop': { title: sectionTitle('SHOP'), description: SITE_DESCRIPTION },
 };
 
 // What a crawler gets instead of a draft's own meta, for any /read/ path that
@@ -621,7 +659,7 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     const workerOrigin = configuredWorkerOrigin(context.env.WORKER_ORIGIN);
     if (workerOrigin) readStates = await readPublishStatesAtEdge(workerOrigin);
   }
-  let meta: Meta | null = mcpPage ? MCP_PAGE_META : resolveStaticReadMeta(path, readStates);
+  let meta: Meta | null = mcpPage ? MCP_PAGE_META : DOOR_META[path] ?? resolveStaticReadMeta(path, readStates);
 
   // Dynamic DB-backed article — only pay the API call for crawlers.
   if (!meta && path.startsWith('/article/')) {

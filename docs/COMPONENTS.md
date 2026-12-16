@@ -55,7 +55,7 @@ evidence) skip the editor; the guard above lists each one with its reason.
 | Need | Use | Lives in |
 |---|---|---|
 | The site's title, line, preview picture and Instagram address | `SITE_TITLE`, `SITE_DESCRIPTION`, `SITE_PREVIEW_IMAGE_PATH`, `INSTAGRAM_URL` (index.html carries the same words; a test holds them together) | `src/lib/siteMeta.ts` |
-| A page's own preview for chat apps and search (Read, articles, products, collections, sessions, invoices, sits, /mcp) | one more branch in the edge function, and its path in `public/_routes.json` | `functions/_middleware.ts` |
+| A page's own preview for chat apps and search (Read, articles, products, collections, sessions, invoices, sits, /mcp, and the public doors in `DOOR_META`: Lessons, Wisdom, Tea table, Tea spaces, Offerings, People, Tables, Shop) | one more branch in the edge function, and its path in `public/_routes.json` | `functions/_middleware.ts` |
 | A preview picture | one more entry in `CARDS`, then `npm run share:site` | `scripts/share-site-cards.mjs` |
 
 ## A tea, as the shop shows it
