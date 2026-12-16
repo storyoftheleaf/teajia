@@ -655,6 +655,10 @@ describe('a tea page shows the sits it was poured at', () => {
     expect((await putRecap(env, OTHER_HOST, 'event-2')).status).toBe(200);
     expect(await withTea('tea-a')).toEqual(['autumn-sit']);
     expect(await withTea('tea-b')).toEqual([]);
+    // A tea taken out of the shop says nothing about where it was poured.
+    db.sqlite.prepare(`UPDATE products SET is_public = 0 WHERE id = 'tea-a'`).run();
+    expect(await withTea('tea-a')).toEqual([]);
+    db.sqlite.prepare(`UPDATE products SET is_public = 1 WHERE id = 'tea-a'`).run();
     // A tea the menu has not revealed yet is not said to have been poured.
     db.sqlite.prepare(`UPDATE event_tea_menu SET reveal_date = '2999-01-01' WHERE id = 'menu-1'`).run();
     expect(await withTea('tea-a')).toEqual([]);

@@ -1,3 +1,4 @@
+import { PUBLIC_PRODUCT_LINK_SQL } from './publicProductSql';
 /**
  * The Tea Table (Launch 4, K1 and K2; plan https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/tea-table.md; the rule
  * is "The Tea Table" in CLAUDE.md). One public page of what people chose to
@@ -369,6 +370,9 @@ export async function readSitsAtSpace(db: D1Database, spaceId: string): Promise<
  * a recap its host took off, or the owner hid, is gone from here too.
  */
 export async function readSitsWithTea(db: D1Database, productId: string): Promise<TeaTableRecap[]> {
+  // Only for a tea whose page opens for anyone: a draft or hidden tea says nothing about where it was poured.
+  const open = await db.prepare(`SELECT ${PUBLIC_PRODUCT_LINK_SQL} AS open FROM products p WHERE p.id = ?`).bind(productId).first<{ open: number }>();
+  if (Number(open?.open) !== 1) return [];
   const [recaps] = await runReads<TeaTableRecap>(db, [recapsRead(db, { tea: productId, limit: MOST_AT_SPACE })]);
   return recaps;
 }

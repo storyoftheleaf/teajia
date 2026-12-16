@@ -1,3 +1,4 @@
+import { PUBLIC_PRODUCT_BASE_SQL, PUBLIC_PRODUCT_DETAIL_STATUS_SQL, PUBLIC_PRODUCT_LINK_SQL } from './publicProductSql';
 import { casualSitPublicationRoutes } from './casualSitPublications';
 import { voidStockReturnStatements } from './voidStockReturn';
 import { stockUnitOf, isNegativeStockError } from './stockUnit';
@@ -821,17 +822,6 @@ function publicStoreIdentitySql(alias: string): string {
                    AND m.role = 'owner' AND m.status = 'active')))`;
 }
 
-const PUBLIC_PRODUCT_BASE_SQL =
-  'p.is_public = 1 AND p.shown_in_shop = 1 AND p.personal_offer_withdrawn_at IS NULL';
-const PUBLIC_PRODUCT_DETAIL_STATUS_SQL = "p.status IN ('Active', 'Sold Out')";
-/**
- * 1 when the shop's public reader would answer for product `p`, else 0: the
- * same rule as fetchPublicProductsForAccount, so a member's own records link a
- * tea only when its page opens for anyone (a draft or hidden tea gets no link).
- */
-const PUBLIC_PRODUCT_LINK_SQL = `(CASE WHEN p.id IS NOT NULL AND ${PUBLIC_PRODUCT_BASE_SQL} AND ${PUBLIC_PRODUCT_DETAIL_STATUS_SQL}
-  AND EXISTS (SELECT 1 FROM accounts shop WHERE shop.id = p.account_id AND shop.status = 'active'
-    AND shop.public_enabled = 1 AND ${personalSellerApprovedSql('shop')}) THEN 1 ELSE 0 END)`;
 const PUBLIC_PRODUCT_SHOP_SLUG_SQL = '(SELECT shop.slug FROM accounts shop WHERE shop.id = p.account_id)';
 
 /** A product's public id and shop path from a row read with the two columns above; both null when it is not public. */
@@ -31418,7 +31408,7 @@ const handleGetPublicCollection: Handler = async (_request, env, params) => {
     return json({ error: 'No longer available' }, 410);
   }
   // The maker's own page, only while it is published (the people-page rule), so their name can open it.
-  const curatorPage = await publishedPageOf(env.DB, collection.curator_user_id);
+  const curatorPage = await publishedPageOf(env.DB, collection.curator_user_id as string | null);
 
   // Account for WhatsApp deep link.
   const account = await env.DB.prepare(
