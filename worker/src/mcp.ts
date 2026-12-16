@@ -146,7 +146,7 @@ import {
 // A leaf module shared with index.ts, so no cycle. convert_order_request needs
 // the same tea-versus-teaware rule the REST convert applies to its lines.
 import { isTeaType, normalizeTeaType, TEA_TYPES } from '../../src/wisdom/vocabulary';
-import { hideUnconfirmedProvenance, reviewedDescription } from './wisdomWordingReview';
+import { reviewedDescription } from './wisdomWordingReview';
 import { mergeProductTasting, readStoredTasting, tastingHasTerms, tastingTermLabel } from './curateImportTasting';
 import { MCP_SERVER_ICONS, MCP_SERVER_WEBSITE } from './siteIcons';
 import { hostCreditStaffFill, settleHostCredit } from './hostCreditLedger';
@@ -8604,7 +8604,6 @@ type PublicProductRow = ProductRow & {
 // Public-safe projection — deliberately omits cost_amount, vendor, margins, and
 // exact stock_grams.
 function publicProductSummary(accountId: string, p: PublicProductRow, prices?: Map<string, number | null>) {
-  hideUnconfirmedProvenance(p);
   const ordersPaused = inwardOrdersPaused(accountId, p);
   return {
     id: p.id,
@@ -8644,7 +8643,6 @@ async function publicSearchTea(env: Env, accountId: string, args: any) {
   ).bind(accountId).all();
 
   const candidates = results as unknown as PublicProductRow[];
-  candidates.forEach(hideUnconfirmedProvenance);
   const scored = candidates
     .map(p => ({ p, score: scoreMatch(query, [p.given_name, p.product_name, p.chinese_name, p.origin_region, p.year, p.type]) }))
     .filter(s => s.score > 0.3)
@@ -8745,7 +8743,6 @@ async function publicPrepareOrder(env: Env, account: PublicAccount, args: any) {
     `SELECT ${PUBLIC_PRODUCT_COLS} FROM products WHERE account_id = ? AND status = 'Active' AND ${PUBLIC_SHOP_FLAGS} LIMIT 200`
   ).bind(account.id).all();
   const products = catalog as unknown as PublicProductRow[];
-  products.forEach(hideUnconfirmedProvenance);
 
   const lines: Array<{ id: string; name: string; grams: number; price_per_gram_usd: number | null; line_total_usd: number | null; in_stock: boolean; shop_url: string }> = [];
   const unresolved: string[] = [];

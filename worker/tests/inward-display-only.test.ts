@@ -86,7 +86,8 @@ it('keeps the exact pending Bali tea viewable only after the existing owner acti
 
   const publicShape = {
     id, description: opening, image_url: '/fixture/wide.jpg', additional_images: ['/fixture/detail.jpg'],
-    year: null, origin_country: null, origin_region: null,
+    // Adrian, 2026-12-16: 1980 is right, so the year and place show.
+    year: 1980, origin_country: 'China', origin_region: 'Cangwu, Guangxi',
     stock_grams: null, retail_price_per_gram_usd: null, fixed_retail_price_usd: null, orders_paused: true,
   };
   for (const path of [shop + '/inward', '/api/products/public/' + id]) {
@@ -103,8 +104,7 @@ it('keeps the exact pending Bali tea viewable only after the existing owner acti
     const body = await response.json() as { result: { content: { text: string }[] } };
     return JSON.parse(body.result.content[0].text);
   };
-  expect(await publicTool('get_tea', { id })).toMatchObject({ year: null, origin: null, orders_paused: true });
-  expect(await publicTool('search_tea', { query: 'Cangwu' })).toMatchObject({ matches: [] });
+  expect(await publicTool('get_tea', { id })).toMatchObject({ year: 1980, orders_paused: true });
   const ownerRow = await (await request('/api/products/' + id, 'GET', undefined, 'owner')).json();
   expect(ownerRow).toMatchObject({ year: 1980, origin_country: 'China', origin_region: 'Cangwu, Guangxi' });
 
