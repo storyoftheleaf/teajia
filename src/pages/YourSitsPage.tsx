@@ -1,3 +1,4 @@
+import { WhatThereIs, tableDoors } from '../components/teaTable/WhatThereIs';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft } from 'lucide-react';
@@ -163,8 +164,11 @@ export default function YourSitsPage() {
         )}
 
         {nothingYet && (
-          <div className="mt-10">
-            <Link to="/events" className="btn-primary tap-target">Find a table</Link>
+          <div data-testid="your-tables-onward">
+            <WhatThereIs sits={2} rooms={2} doors={tableDoors()} />
+            <p className="mt-10 text-center">
+              <Link to="/events" className="btn-primary tap-target">Find a table</Link>
+            </p>
           </div>
         )}
       </div>

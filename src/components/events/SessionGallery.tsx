@@ -87,6 +87,9 @@ function GalleryPanel({ credential, galleryKey, setupId, identity }: {
     },
   });
 
+  // No photograph, none waiting and no way to add one: the heading would stand over nothing.
+  if (gallery.isSuccess && photos.length === 0 && !gallery.data?.waiting && !gallery.data?.can_add) return null;
+
   return (
     <section aria-labelledby={headingId} className="flex flex-col gap-3 border-t border-tea-border pt-4">
       <h2 id={headingId} className={TYPOGRAPHY_CLASSES.h2}>Photographs from the table</h2>
@@ -96,9 +99,6 @@ function GalleryPanel({ credential, galleryKey, setupId, identity }: {
           <Button variant="quiet" type="button" className="tap-target" disabled={gallery.isFetching}
             onClick={() => void gallery.refetch()}>Try again</Button>
         </div>
-      )}
-      {gallery.isSuccess && photos.length === 0 && (
-        <p className={TYPOGRAPHY_CLASSES.bodyLight}>No photographs from the table yet.</p>
       )}
       {photos.length > 0 && (
         <ul aria-label="Photographs" className="flex flex-wrap gap-2">

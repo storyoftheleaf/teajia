@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Fuse from 'fuse.js';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { BAR_WORDS, tableDoor } from '../navSections';
 import { useQuery } from '@tanstack/react-query';
 import { Icons } from '../Icons';
 import { PORCELAIN_PIECE } from '../../pages/home/magazinePiece';
@@ -15,6 +16,11 @@ import { isBandFilm } from '../teaSpace/TeaSpaceBands';
 import { teaSpacePath } from '../../pages/teaHouses/teaSpacePath';
 import { mediaUrl } from '../../lib/mediaUrl';
 import { useContributors } from '../../hooks/useContributor';
+
+/** Where a search that matched nothing leads on: the bar's own words. */
+const SEARCH_DOORS: ReadonlyArray<readonly [string, string]> = [
+  ['/read', BAR_WORDS.read], ['/wisdom', 'Wisdom'], [tableDoor(), BAR_WORDS.table], ['/shop', BAR_WORDS.shop],
+];
 
 // ── Result types ──────────────────────────────────────────────
 
@@ -465,9 +471,17 @@ export const GlobalSearch: React.FC<GlobalSearchProps> = ({ isOpen, onClose }) =
         {/* Results */}
         <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-nav-gap sm:max-h-[55vh] sm:flex-none">
           {query.trim() !== '' && results.length === 0 && (
-            <p className="py-8 font-body text-ui-16 italic text-tea-text-sec">
-              Nothing matched. Try different words.
-            </p>
+            <>
+              <p className="pt-8 font-body text-ui-16 italic text-tea-text-sec">
+                Nothing matched. Try different words.
+              </p>
+              {/* Never a dead end: the shelves and the table are one tap away. */}
+              <nav aria-label="Onward" className="flex flex-wrap gap-x-6 gap-y-1 pb-8 pt-4" data-testid="search-onward">
+                {SEARCH_DOORS.map(([to, words]) => (
+                  <Link key={to} to={to} onClick={onClose} className="tap-target font-display text-ui-24 text-tea-text hover:text-tea-gold">{words}</Link>
+                ))}
+              </nav>
+            </>
           )}
 
           {groupedResults.map(group => (

@@ -1,3 +1,4 @@
+import { WhatThereIs, tableDoors } from '../components/teaTable/WhatThereIs';
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -74,12 +75,11 @@ export default function OrderHistoryPage() {
       )}
 
       {!isLoading && !isError && orders.length === 0 && (
-        <div className="rounded border border-tea-border bg-tea-surface p-8 text-center">
-          <Icons.Clock className="w-8 h-8 text-tea-gold/40 mx-auto mb-3" />
-          <p className={`${TYPOGRAPHY_CLASSES.body} text-tea-text mb-1`}>No orders yet</p>
-          <p className="text-ui-13 text-tea-text-sec max-w-xs mx-auto">
+        <div data-testid="orders-onward">
+          <p className="text-ui-14 text-tea-text-sec">
             Orders placed while signed in appear here. For an earlier guest order, use its private tracking link.
           </p>
+          <WhatThereIs rooms={1} doors={tableDoors()} />
         </div>
       )}
 

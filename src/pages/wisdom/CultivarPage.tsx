@@ -174,20 +174,21 @@ const CultivarPage: React.FC = () => {
       {/* The rail is the largest block on a plant's page, so leaving it on the
           page tone left the top half of the entry reading as one flat field
           however many bands sat under it. */}
-      <div className={`${SPACE.section} ${GROUND} py-6`}>
-        <LineageTree cultivar={cultivar} />
-      </div>
+      {/* A plant with no recorded parentage and no descendants has no rail to draw. */}
+      {lineage && (lineage.kind !== 'none' || lineage.children.length > 0) && (
+        <div className={`${SPACE.section} ${GROUND} py-6`}>
+          <LineageTree cultivar={cultivar} />
+        </div>
+      )}
 
-      {/* The account. Prose, so it waits for the corpus. */}
-      <section className={`${SPACE.section} ${GROUND} py-6`}>
+      {/* The account. Prose, so it waits for the corpus. A plant with no
+          account written has no such section: the page goes straight on to
+          where it grows (Adrian, 2026-12-16: a page never announces what it
+          lacks). */}
+      {(loading || story) && <section className={`${SPACE.section} ${GROUND} py-6`}>
         <SectionHead label="The plant" />
         <div className={AXIS_INDENT}>
           {loading && <ProseSkeleton lines={4} />}
-          {!loading && !story && (
-            <p className={`${FACT_CLASS} text-tea-text-dim ${MEASURE}`}>
-              No written account is held for this plant yet.
-            </p>
-          )}
           {story && <p className={`${FACT_CLASS} text-tea-text ${MEASURE}`}>{story.description}</p>}
         </div>
         {story && (
@@ -196,7 +197,7 @@ const CultivarPage: React.FC = () => {
             <Fact label="Versatility">{story.versatility}</Fact>
           </div>
         )}
-      </section>
+      </section>}
 
       {/* Where it grows.
 
@@ -258,18 +259,13 @@ const CultivarPage: React.FC = () => {
         {story?.environment && <p className={`${FACT} ${MEASURE} ${AXIS_INDENT} mt-6`}>{story.environment}</p>}
       </section>
 
-      {/* The sensory footprint. */}
-      <section className={`${SPACE.section} ${GROUND} py-6`}>
+      {/* The sensory footprint, when one is written. */}
+      {(loading || story?.sensory) && <section className={`${SPACE.section} ${GROUND} py-6`}>
         <SectionHead label="In the cup" />
         {loading && (
           <div className={AXIS_INDENT}>
             <ProseSkeleton lines={3} />
           </div>
-        )}
-        {!loading && !story?.sensory && (
-          <p className={`${FACT_CLASS} text-tea-text-dim ${MEASURE} ${AXIS_INDENT}`}>
-            No sensory record is held for this plant yet.
-          </p>
         )}
         {story?.sensory && (
           <>
@@ -278,7 +274,7 @@ const CultivarPage: React.FC = () => {
             <Fact label="Mouthfeel and liquor">{story.sensory.mouthfeel_liquor}</Fact>
           </>
         )}
-      </section>
+      </section>}
 
       {/* The named teas made from this plant. An expression family is a proper
           name of four or five words, so it is set as a name, never as caps.

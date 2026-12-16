@@ -40,6 +40,7 @@ import { useStepParam } from '../../hooks/useStepParam';
 import { hasTeaCredit, useMyTeaCredit } from '../../hooks/useMyTeaCredit';
 import { historyIndex } from '../../admin/components/adminHistory';
 import { usePrivateQueryScope } from '../../admin/hooks/usePrivateQueryScope';
+import { WhatThereIs, tableDoors } from '../teaTable/WhatThereIs';
 
 interface AccountPanelProps {
   onClose: () => void;
@@ -858,9 +859,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
                     ))}
                   </div>
                 ) : displayedEvents.length === 0 ? (
-                  <p className="font-body italic text-ui-15 text-tea-text-sec py-10 text-center">
-                    {eventListFilter === 'past' ? 'No past tables yet.' : eventListFilter === 'open' ? 'No open seats right now.' : 'No upcoming gatherings at this table.'}
-                  </p>
+                  <WhatThereIs sits={2} rooms={2} doors={tableDoors()} testId="your-table-tables-onward" />
                 ) : (
                   <div>
                     {displayedEvents.map((ev, i) => {

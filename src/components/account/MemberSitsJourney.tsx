@@ -115,6 +115,9 @@ function SitsArchive({ scope }: { scope: MemberSitScope }) {
     staleTime: 60_000,
   });
   const entries = journeyEntries(archive.data?.sits ?? [], tablesOpen ? tables.data?.tables ?? [] : []);
+  const { mayHost } = useMayHost();
+  // Someone with no table of their own and no door to host one has no "Tables" block: the heading would stand over nothing.
+  if (tablesOpen && entries.length === 0 && !mayHost && !hosting?.record_only && !archive.isError) return null;
   return (
     <section className="my-6 border-y border-tea-border py-4" aria-labelledby="member-sits-title">
       <div className="flex flex-wrap items-center justify-between gap-3">

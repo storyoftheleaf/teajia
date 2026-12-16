@@ -72,7 +72,8 @@ test('keeps a genuinely empty shelf quiet in the embedded view', async ({ page }
   await stubApp(page);
   await page.route(collectionAPI, route => route.fulfill({ json: { collections: [] } }));
   await page.goto(fullPage);
-  await expect(page.getByRole('heading', { name: 'No collections yet' })).toBeVisible();
+  await expect(page.getByTestId('collections-onward')).toBeVisible();
+  await expect(page.getByText('No collections yet')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Try again' })).toHaveCount(0);
 
   const response = page.waitForResponse(collectionAPI);

@@ -141,17 +141,12 @@ export default function TeaHousesVisitPage() {
 
       <TeaSpaceRoomBands spaces={rooms} />
 
-      <Band>
+      {/* With no house listed the band is not drawn; the rooms above and the ways to sit carry the page. */}
+      {(isLoading || isError || houses.length > 0) && <Band>
         {isLoading && <SectionSkeleton variant="grid" />}
 
         {isError && (
           <LoadFailed className="justify-center py-12" sentence="The tea spaces could not be loaded just now." onRetry={() => void refetch()} />
-        )}
-
-        {!isLoading && !isError && houses.length === 0 && rooms.length === 0 && (
-          <div className="py-6" data-testid="visit-empty">
-            <p className="tsb-line">No tea spaces are listed yet. The ways to sit below are open now.</p>
-          </div>
         )}
 
         {houses.length > 0 && (
@@ -159,7 +154,7 @@ export default function TeaHousesVisitPage() {
             {houses.map(house => <HouseRow key={house.id} house={house} hasPortfolio={withPortfolio.has(house.slug)} />)}
           </ul>
         )}
-      </Band>
+      </Band>}
 
       <WaysToSit />
 

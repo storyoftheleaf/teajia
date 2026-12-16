@@ -112,11 +112,12 @@ test.describe('the tea house portfolio, open', () => {
     await expect(page).toHaveURL(/\/tea-houses\/work$/);
   });
 
-  test('Work with nothing shown says one sentence and points to Visit', async ({ page }) => {
+  test('Work with no house page says nothing about it and points to Visit', async ({ page }) => {
     await prepare(page);
     await page.route(/\/api\/tea-houses\/work$/, route => route.fulfill({ headers: CORS, json: { houses: [] } }));
     await page.goto('/tea-houses/work');
-    await expect(page.getByTestId('work-empty')).toContainText('Nothing is shown here yet.');
+    await expect(page.getByText('Nothing is shown here yet.')).toHaveCount(0);
+    await expect(page.getByTestId('work-empty').getByRole('link', { name: 'Visit a tea space' })).toHaveAttribute('href', '/tea-houses/visit');
     await expect(page.getByTestId('work-house')).toHaveCount(0);
   });
 

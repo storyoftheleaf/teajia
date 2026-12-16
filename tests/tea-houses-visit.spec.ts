@@ -78,12 +78,11 @@ test('three houses: name, place, photograph when there is one, the coming sessio
   await expect(page).toHaveURL(/\/store\/bamboo-house$/);
 });
 
-test('no spaces: one plain sentence, then the ways to sit', async ({ page }) => {
+test('no spaces: no empty sentence, straight to the ways to sit', async ({ page }) => {
   await directory(page, []);
   await page.goto('/tea-houses/visit');
 
-  const empty = page.getByTestId('visit-empty');
-  await expect(empty).toContainText('No tea spaces are listed yet.');
+  await expect(page.getByText(/No tea spaces are listed/)).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Ways to sit' })).toBeVisible();
   await expect(page.getByTestId('visit-take-a-seat')).toHaveAttribute('href', '/events');
   await expect(page.getByRole('list', { name: 'Tea spaces' })).toHaveCount(0);

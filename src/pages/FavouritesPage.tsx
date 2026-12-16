@@ -1,3 +1,4 @@
+import { WhatThereIs } from '../components/teaTable/WhatThereIs';
 import { useEffect, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -153,10 +154,13 @@ function OpenFavouritesPage() {
         {takeOff.error && <p role="alert" className="mt-4 text-ui-13 text-tea-text">{takeOff.error.message}</p>}
 
         {empty && (
-          <p className={`${TYPOGRAPHY_CLASSES.body} mt-8 text-tea-text-sec`}>
-            Nothing kept yet. Keep an article from <Link to="/read" className="text-tea-gold hover:text-tea-gold-lt">Read</Link>,
-            or a tea from <Link to="/shop" className="text-tea-gold hover:text-tea-gold-lt">the shop</Link>.
-          </p>
+          <div data-testid="favourites-onward">
+            <p className={`${TYPOGRAPHY_CLASSES.body} mt-8 text-tea-text-sec`}>
+              Keep an article from <Link to="/read" className="text-tea-gold hover:text-tea-gold-lt">Read</Link>,
+              or a tea from <Link to="/shop" className="text-tea-gold hover:text-tea-gold-lt">the shop</Link>.
+            </p>
+            <WhatThereIs rooms={1} />
+          </div>
         )}
 
         {articles.length > 0 && (

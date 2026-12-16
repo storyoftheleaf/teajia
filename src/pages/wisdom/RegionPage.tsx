@@ -197,17 +197,6 @@ const RegionPage: React.FC = () => {
             a value line it broke the baseline the three facts above it agree
             on. It keeps the same hung label and drops clear of it. */}
         <Passage label="Climate" text={region.climate} className="mt-5" />
-
-        {!elevation && !region.climate && placesWithin.length > 0 && (
-          <p className={`${FACT_CLASS} text-tea-text-dim ${MEASURE} ${AXIS_INDENT}`}>
-            This is a broad place entry. Elevation and climate are recorded on the more specific growing places below.
-          </p>
-        )}
-        {!elevation && !region.climate && placesWithin.length === 0 && (
-          <p className={`${FACT_CLASS} text-tea-text-dim ${MEASURE} ${AXIS_INDENT}`}>
-            This entry currently records its name and country. Elevation and climate have not been added yet.
-          </p>
-        )}
       </div>
 
       {placesWithin.length > 0 && (
