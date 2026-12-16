@@ -138,7 +138,10 @@ it('rechecks MCP visibility on confirm and distinguishes counted zero from a def
   const { db, request, tool, product } = await setup();
   const privateRow = await request('/api/products', 'POST', { ...ready, is_public: false });
   expect(privateRow.status).toBe(201);
-  const args = { product_id: privateRow.body.id, shown_in_shop: true, is_public: true };
+  // A tea with no composed Tea Wisdom entry is refused unless Adrian said to list it first.
+  expect(await tool('set_tea_visibility', { product_id: privateRow.body.id, shown_in_shop: true, is_public: true }))
+    .toMatchObject({ error: 'no_wisdom_entry' });
+  const args = { product_id: privateRow.body.id, shown_in_shop: true, is_public: true, without_entry: true };
   const preview = await tool('set_tea_visibility', args);
   expect(preview.confirmation_token).toBeTruthy();
 

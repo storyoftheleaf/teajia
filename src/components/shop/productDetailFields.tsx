@@ -11,6 +11,7 @@ import type { TeaReferenceCatalogue } from '../../wisdom/reference/types';
 import { countryForRegion, regionAncestors, regionElevationPresentation } from '../../wisdom/regions';
 import { namePagesFor, teaPlacement, typesOfClass, type PlacementPage } from '../../wisdom/reference/teaPlacement';
 import { matchCultivar } from '../../wisdom/cultivars';
+import { ladderOfNeed } from '../../wisdom/reference/ladders';
 import { GENERATED_TEA_REFERENCE_PAGES } from '../../wisdom/reference/generatedPages';
 import { normalizeTeaForm, normalizeTeaType, TEA_TYPES } from '../../wisdom/vocabulary';
 import type { Fact } from '../wisdom/FactGrid';
@@ -205,11 +206,14 @@ export function teaIntroduction(item: InventoryItem) {
   const form = normalizeTeaForm(item.form);
   const pieces: Record<string, string> = { Cake: 'cake', Brick: 'brick', Tuo: 'tuo', Ball: 'ball' };
   const place = teaPlace(item);
-  // Without a place the line only repeats the Format row ("A tea cake."), so it is left out.
-  if (!place) return '';
   const kind = teaKindPage(item);
+  const { strain, aroma } = plantWords(item);
+  // A scent the name gives with its own Wisdom page (蔘香, ginseng aroma) closes the line like an aroma type.
+  const nameScent = aroma ? undefined : namePages(item).find(isScentPage);
+  // Without a place, a scent or a plant fact the line would only repeat the Format row ("A tea cake."), so it is left out.
+  if (!place && !aroma && !nameScent && !strain && !plantClause(item)) return '';
   const bare = (text: string) => text.replace(/\s*\(.*?\)/g, '').trim();
-  const kindName = kind ? kindNameBeside(kind, place) : known(item.type);
+  const kindName = kind ? (place ? kindNameBeside(kind, place) : kind.label.replace(/\s*\(.*?\)/g, '').trim()) : known(item.type);
   const pages = GENERATED_TEA_REFERENCE_PAGES as readonly PlacementPage[];
   const type = normalizeTeaType(item.type);
   const typePage = kind ?? pages.find(page => page.kind === 'tea_type' && type && page.id === type.toLowerCase());
@@ -222,20 +226,23 @@ export function teaIntroduction(item: InventoryItem) {
   const said = family && familyLabel && !plain(kindName).includes(plain(familyLabel)) ? [family, noun].filter(Boolean).join(' ')
     : noun ? (noun === 'tuo' ? 'tuo' : `tea ${noun}`) : '';
   const article = (words: string) => (/^[aeiou]/i.test(words) ? 'an' : 'a');
-  const { strain, aroma } = plantWords(item);
-  const opening = kindName ? `${kindName}${said ? `, ${article(said)} ${said}` : ''} from ${place}`
-    : `${noun ? `A ${noun === 'tuo' ? 'tuo' : `tea ${noun}`}` : 'This tea comes'} from ${place}`;
+  const from = place ? ` from ${place}` : '';
+  const opening = kindName ? `${kindName}${said ? `, ${article(said)} ${said}` : ''}${from}`
+    : `${noun ? `A ${noun === 'tuo' ? 'tuo' : `tea ${noun}`}` : place ? 'This tea comes' : 'A tea'}${from}`;
   // The most defining fact first, then wider (Adrian, 2026-12-15): the tree,
   // its strain and aroma type, then the kind, the family and the place.
   // The aroma type is a descriptor of the scent, not a rung (Adrian, 2026-12-15):
   // the scent comes from the strain, the slope and the making, so it closes the line.
-  const scent = aroma ? `, with a ${aroma} scent` : '';
+  const scent = aroma ? `, with a ${aroma} scent` : nameScent ? `, with a ${nameScent.label.toLowerCase()}` : '';
   if (item.plantKind === 'mother_tree' && strain) {
     // The tree's age is the figure beside the year, so the line never says it twice.
     return `Picked from the ${strain} mother tree itself: ${opening}${scent}.`;
   }
   const plant = plantClause(item);
   const lead = plant ? `${plant[0].toUpperCase()}${plant.slice(1)}: ${opening}` : opening;
+  // With no place to close the opening, the scent closes it: "Shou Puer, with a Shen Xiang (ginseng) scent."
+  if (nameScent) return [`${lead}${scent}.`, nameWordsSentence(strain, '')].filter(Boolean).join(' ');
+  if (!place && aroma) return [`${lead}${scent}.`, nameWordsSentence(strain, '')].filter(Boolean).join(' ');
   return [`${lead}.`, nameWordsSentence(strain, aroma)].filter(Boolean).join(' ');
 }
 
@@ -313,18 +320,77 @@ const PLANT_LINE_WORDS: Record<string, string> = {
   mother_tree: 'mother tree', single_bush: 'single old bush', old_tree: 'old trees', wild: 'wild trees',
 };
 
-/** The second figure beside the year: what sets this tea apart, when the record says (look 1, 2026-12-15).
- *  Both the figure and the plant's words in the line open the plant's own Wisdom page (Adrian, 2026-12-16). */
-export function plantFigure(item: Pick<InventoryItem, 'plantKind' | 'plantAgeYears'>): { value: string; label: string; to?: string; words?: string } | undefined {
+/** A figure in the box: big value, small words under it, and the Wisdom page it opens. */
+export interface TeaFigure { value: string; label: string; to?: string; words?: string; rung: FigureRung }
+
+/**
+ * The second figure beside the year: what makes this tea special, picked from a
+ * fixed ladder (Adrian, 2026-12-16: "Is there a taxonomy for the highest to the
+ * lowest of what's important... so you know how to pull from it?"). The first
+ * rung the records hold wins. Rarest first: one named plant, then old or wild
+ * trees, then the aroma the name itself gives (ginseng, orchid), then the
+ * strain, then a grade word, then a pressed piece. Loose leaf is never a figure.
+ * The ladder in words: docs/TEA_LADDERS.md, "The second figure".
+ */
+export const FIGURE_RUNGS = ['one plant', 'old trees', 'aroma', 'strain', 'grade', 'piece'] as const;
+export type FigureRung = typeof FIGURE_RUNGS[number];
+
+export function definingFigure(item: Pick<InventoryItem, 'plantKind' | 'plantAgeYears' | 'cultivar' | 'name' | 'variant' | 'chineseName' | 'form' | 'pieceWeightG'>): TeaFigure | undefined {
+  return plantFigure(item) ?? aromaFigure(item) ?? strainFigure(item) ?? gradeFigure(item) ?? pieceFigure(item);
+}
+
+/** The name-word pages (grades, picking words, scents) a tea's own names carry. */
+function namePages(item: Pick<InventoryItem, 'name' | 'variant' | 'chineseName'>) {
+  return namePagesFor([item.variant || item.name, item.chineseName], GENERATED_TEA_REFERENCE_PAGES)
+    .filter(page => page.kind === 'leaf_grade');
+}
+const isScentPage = (page: { id: string }) => ladderOfNeed({ kind: 'grade', pageId: page.id }) === 'flavor';
+
+/** "Both the figure and the plant's words in the line open the plant's own Wisdom page" (Adrian, 2026-12-16). */
+export function plantFigure(item: Pick<InventoryItem, 'plantKind' | 'plantAgeYears'>): TeaFigure | undefined {
   const age = item.plantAgeYears ? String(item.plantAgeYears) : '';
   const page = { to: plantPageHref(item.plantKind), words: item.plantKind ? PLANT_LINE_WORDS[item.plantKind] : undefined };
   switch (item.plantKind) {
-    case 'mother_tree': return { ...(age ? { value: age, label: 'year mother tree' } : { value: 'Mother', label: 'tree' }), ...page };
-    case 'single_bush': return { ...(age ? { value: age, label: 'year single bush' } : { value: 'Single', label: 'bush' }), ...page };
-    case 'old_tree': return { ...(age ? { value: age, label: 'year old trees' } : { value: 'Gushu', label: 'old trees' }), ...page };
-    case 'wild': return { value: 'Wild', label: 'trees', ...page };
+    case 'mother_tree': return { ...(age ? { value: age, label: 'year mother tree' } : { value: 'Mother', label: 'tree' }), ...page, rung: 'one plant' };
+    case 'single_bush': return { ...(age ? { value: age, label: 'year single bush' } : { value: 'Single', label: 'bush' }), ...page, rung: 'one plant' };
+    case 'old_tree': return { ...(age ? { value: age, label: 'year old trees' } : { value: 'Gushu', label: 'old trees' }), ...page, rung: 'old trees' };
+    case 'wild': return { value: 'Wild', label: 'trees', ...page, rung: 'old trees' };
     default: return undefined;
   }
+}
+
+/** "Ginseng / aroma": the scent the name gives (蔘香 has its own Wisdom page), else the
+ *  aroma type on the record's cultivar line, in English when Wisdom gives its meaning. */
+function aromaFigure(item: Pick<InventoryItem, 'cultivar' | 'name' | 'variant' | 'chineseName'>): TeaFigure | undefined {
+  const scent = namePages(item).find(isScentPage);
+  if (scent) return { value: scent.label.replace(/\s+(aroma|scent|fragrance)$/i, ''), label: 'aroma', to: `/wisdom/grade/${encodeURIComponent(scent.id)}`, rung: 'aroma' };
+  const word = nameWords(item).find(entry => entry.role === 'aroma type');
+  if (!word) return undefined;
+  const meaning = word.cultivar?.meaning?.replace(/\s*\b(aroma|fragrance|scent)\b\s*/gi, ' ').trim();
+  const value = meaning ? meaning.split(' ').map(part => part[0].toUpperCase() + part.slice(1)).join(' ') : word.cultivar?.name ?? word.name;
+  return { value, label: 'aroma', to: word.cultivar ? `/wisdom/cultivar/${encodeURIComponent(word.cultivar.id)}` : undefined, rung: 'aroma' };
+}
+
+/** "Jilong Kan / line": a named strain or cultivar Wisdom holds. */
+function strainFigure(item: Pick<InventoryItem, 'cultivar'>): TeaFigure | undefined {
+  const word = nameWords(item).find(entry => entry.role !== 'aroma type' && entry.cultivar);
+  if (!word?.cultivar) return undefined;
+  return { value: word.cultivar.name, label: word.role === 'line' || word.role === 'strain' ? word.role : 'cultivar',
+    to: `/wisdom/cultivar/${encodeURIComponent(word.cultivar.id)}`, rung: 'strain' };
+}
+
+/** "Gong Ting / grade": a grade or picking word in the name with its own Wisdom page. */
+function gradeFigure(item: Pick<InventoryItem, 'name' | 'variant' | 'chineseName'>): TeaFigure | undefined {
+  const page = namePages(item).find(entry => !isScentPage(entry) && ladderOfNeed({ kind: 'grade', pageId: entry.id }) !== 'plant');
+  return page ? { value: page.label, label: 'grade', to: `/wisdom/grade/${encodeURIComponent(page.id)}`, rung: 'grade' } : undefined;
+}
+
+/** "357 g / cake": a pressed piece. Loose leaf is never the figure (Adrian, 2026-12-16: "No one cares that it's loose leaf"). */
+function pieceFigure(item: Pick<InventoryItem, 'form' | 'pieceWeightG'>): TeaFigure | undefined {
+  const form = normalizeTeaForm(item.form);
+  if (!form || form === 'Loose' || form === 'Rolled') return undefined;
+  const grams = typeof item.pieceWeightG === 'number' && item.pieceWeightG > 0 ? `${item.pieceWeightG} g` : '';
+  return grams ? { value: grams, label: form.toLowerCase(), rung: 'piece' } : { value: form, label: 'pressed', rung: 'piece' };
 }
 
 /** The places above a tea's region, nearest first, without the country: "Menghai · Yunnan". */

@@ -11,7 +11,7 @@ import { Button } from '../shared/Button';
 import { FavouriteButton } from './FavouriteButton';
 import type { Fact } from '../wisdom/FactGrid';
 import { TeaFactsBox } from './TeaFactsBox';
-import { plantFigure, teaArea } from './productDetailFields';
+import { definingFigure, teaArea } from './productDetailFields';
 import { AlcoveGallery } from './alcove/AlcoveGallery';
 import { AlcoveIdentityHeader } from './alcove/AlcoveIdentityHeader';
 import { ImageOverlayModal } from './alcove/AlcoveModals';
@@ -128,8 +128,10 @@ export function ProductDetailLayout({
   const isTea = item.category === 'tea';
   const factsHead = isTea ? {
     chinese: identity.chineseCharacters || undefined,
+    // The Chinese name never stands alone: with no region above it, its name read aloud goes there (Adrian, 2026-12-16).
+    name: identity.productName || undefined,
     area: teaArea(item, visibleFacts.find(fact => fact.label === 'Region')?.value ?? ''),
-    plant: plantFigure(item),
+    plant: definingFigure(item),
   } : undefined;
   return (
     <>

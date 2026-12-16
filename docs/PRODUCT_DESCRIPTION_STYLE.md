@@ -17,9 +17,15 @@ the one part it belongs to, never twice.
 |---|---|---|---|
 | 1 | The three names | Name, the name Adrian gives it, Chinese name, none above the others | [NEW-TEA.md](agents/NEW-TEA.md) step 1 |
 | 2 | His note | Adrian's own words, first person, signed: how it drank, where, with whom | [tea-story skill](../.claude/skills/tea-story/SKILL.md) |
-| 3 | The facts | Year, narrowest place, line or cultivar, tree age, harvest, roast, how it was kept, pack | the record (`update_tea_catalog`) |
+| 3 | The facts | Year, narrowest place, line or cultivar, aroma type, tree age, harvest, roast, how it was kept | the record (`update_tea_catalog`) |
 | 4 | About this tea | The reading: the lot, its name, its place and kind, its years, what people notice | below |
 | 5 | Wisdom | The pages behind every word, one tap away | [TEA_WISDOM_BASE.md](TEA_WISDOM_BASE.md) |
+
+The box's second figure, beside the year, is what makes the tea special, taken
+from the ladder in [TEA_LADDERS.md, "The second figure"](TEA_LADDERS.md#the-second-figure)
+(Adrian, 2026-12-16): the ginseng aroma of an aged Gong Ting, never "Loose Leaf".
+With no region to head the box, the tea's name read aloud sits above its Chinese
+name, so the characters never stand alone.
 
 The line in the facts box is written by the page from the records, never taken
 from the description (Adrian, 2026-12-15). It opens on the most defining fact
@@ -199,6 +205,11 @@ claim against a live page before quoting it.
 - How it was packed or marked (paper, brushwork, stamps, seals) or anything that
   traces it back to the seller (Adrian, 2026-12-15). Say what a mark means in plain
   words if it matters ("put away as a treasured reserve").
+- The seller's bag in any form: "its handwritten label dates it to", "comes from a
+  500 g pack", "brought back from Hong Kong" (Adrian, 2026-12-16: "I bag my own tea
+  and I sell my own tea. These are just from the shop that I bought it from").
+- What the photos show ("a deep red-brown cup", "long grey-brown leaves"): the
+  photos say it themselves, and a colour is not a fact about the lot.
 - Anything that belongs in the admin stock/quantity fields as **data**.
 
 ## Rewriting rule

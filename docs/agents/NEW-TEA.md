@@ -25,10 +25,27 @@ the cost, the amount, his words, his photos, and the seller's answers.
 | 3 Money and stock | Cost, grams, freight, price | [money.md](../claude/money.md) |
 | 4 File it | Curate record, V..T.. code, shop product | [Curate intake](../claude/curate-intake.md) |
 | 5 Wisdom first | Every word of the name has its page; what people notice | [TEA-WISDOM-AGENTS.md](TEA-WISDOM-AGENTS.md) |
-| 5b The writing | The tea's ladders, leads and depths | [TEA_LADDERS.md](../TEA_LADDERS.md) |
+| 5b The writing | The tea told through the schema: its composed entry, its ladders, chips and box | [TEA_LADDERS.md](../TEA_LADDERS.md), [the schema](../PRODUCT_DESCRIPTION_STYLE.md#the-listing-part-by-part-the-schema) |
 | 6 His words | Three versions of his story, tasting words | [tea-story skill](../../.claude/skills/tea-story/SKILL.md) |
-| 7 Photos | Asked for last, once everything else is ready | tea-story step 5 |
-| 8 Publish | On his yes; live link back with T code, total and place | tea-story step 6 |
+| 7 Photos | Every photo he sent of the tea, never the seller's bag | tea-story step 5 |
+| 8 Publish | Only once its entry is shipped; on his yes; live link back with T code, total and place | tea-story step 6 |
+
+**The seller's bag is identification, nothing more (Adrian, 2026-12-16: "This is
+just how the tea seller bagged it when he sold it to me. You need to talk about the
+tea, not the label... I bag my own tea and I sell my own tea").** Read the package
+to name the tea and find its record, then leave it. No page, line or description
+mentions the seller's bag, paper, handwriting, label, stamp, seal or pack size,
+where the seller brought it from, or what the photos show. The buyer gets
+Adrian's bag, so the seller's is never theirs.
+
+**A tea goes on the shop only through the schema (Adrian, 2026-12-16: "You need to
+be using the structure").** Its page shows the ladders, the step paragraphs, the
+chips and the box line only once its Tea Wisdom entry is composed and shipped;
+before that it shows a bare description. So the entry comes before the shop:
+`tea_path` puts it straight after the write-up, and `set_tea_visibility` refuses a
+tea with no entry (`no_wisdom_entry`) unless Adrian has said in his own words to
+list it first (`without_entry: true`). V1T13 and V1T14 (2026-12-15) went live on a
+description written from the seller's label; this is why.
 
 ## 1. Read the label
 
@@ -48,9 +65,13 @@ the cost, the amount, his words, his photos, and the seller's answers.
   `tea_path` reads all three back in one answer.
 - Give him each word's meaning in one line. Every word that sets the tea apart
   becomes a Wisdom need in step 5.
-- Net weight is the pack size. A stamp such as 珍藏 (reserve) is a lot fact. A seal
-  that names no maker, place or year (a scholar's phrase) is decoration: say what
-  it says and leave it off the listing.
+- Net weight, stamps (珍藏, reserve) and seals on the seller's bag are how that
+  seller packed it: read them to identify the tea and leave them off the listing.
+  The grams Adrian has come from his words, never from the bag.
+- **A word that names a scent (香, as in 蔘香 ginseng aroma, 樟香 camphor, 荷香
+  lotus, 芝兰香 orchid) is an aroma type.** File it on the record's cultivar line
+  as "<Name> aroma type" (`Shen Xiang aroma type`), with its Wisdom record holding
+  the meaning, so the box can raise it as the tea's second figure.
 - **Ask the seller, through him, in one message:** the year it was made, the
   aroma type (香型), the line or named bush (名丛), the village or micro-area
   (产区), and the tree's age (树龄). For the first tea the seller answered
@@ -118,10 +139,13 @@ he has now, where they are kept, and how the tea travelled.
   ("Boat, Shenzhen to Bali", Suibo Logistics, charged per cubic metre) with
   `set_tea_freight_service`. Only when he gives an air cost does it go on an air
   service. Never the Suitcase service's zero, and never a typed rate.
-- Write the description from the label and the seller's facts only: each name
-  word explained in one plain sentence, then year, tree age and how it came.
-  What the kind of tea is stays in Wisdom.
-- Photos: the agent crops and orders them, never Adrian (Adrian, 2026-12-15: "if
+- The description is this lot's facts only, in the schema's words (the lot
+  paragraph of [About this tea](../PRODUCT_DESCRIPTION_STYLE.md#the-listing-part-by-part-the-schema)):
+  what the tea is and what sets it apart, most specific first, never the seller's
+  package or the photos. What the kind of tea is, and what each name word means,
+  is told by the composed entry from Wisdom (step 5b).
+- Photos: every photo Adrian sends of the tea goes on its page, not just three
+  (Adrian, 2026-12-16), except the seller's bag. The agent crops and orders them, never Adrian (Adrian, 2026-12-15: "if
   I'm sending photos that I haven't cropped, are you able to bring them to a
   similar cropping size... as well as a similar order?"). Every shop photo is a
   1200 px square webp, the subject centred and filling about three quarters of the
@@ -144,9 +168,12 @@ Then the tree and the mountain, every time the label or seller gives them:
 `curate_correct` (entity tea, action edit) with `plant_kind` (wild, old_tree,
 mother_tree, single_bush, garden), `plant_age_years`, `place_mountain` and their
 `*_source` (internal only, never shown). A trigger copies them to the product.
-The tea page's second figure (Wild trees, 300 year mother tree) and its one line
-read them; a tea filed without them shows its form instead, and has to be
-corrected later.
+The tea page's second figure and its one line read them. The figure is the
+highest rung the record holds on the ladder in
+[TEA_LADDERS.md, "The second figure"](../TEA_LADDERS.md#the-second-figure): one
+plant, old or wild trees, the aroma the name gives, the strain, a grade word, a
+pressed piece. Loose leaf is never a figure. File every rung the label or seller
+gives, or the page has nothing to raise.
 
 ## 5. Wisdom before words
 
@@ -168,6 +195,15 @@ how deep each goes decide what its page says: [TEA_LADDERS.md](../TEA_LADDERS.md
 For an aged tea, how and where it was kept is the fact a careful buyer most wants:
 take it from the vendor's record first (step 2), else "Dry, <vendor's city>",
 which says where it is kept now and nothing about how long; never ask him for it.
+
+### 5b. The writing, before the shop
+
+Compose its entry through the `/tea-wisdom` chain (steps 4 to 6 of
+[TEA-WISDOM-AGENTS.md](TEA-WISDOM-AGENTS.md)) while the tea is still a draft: build
+its row for `compose.mjs --products` from `get_tea` when it is not in the public
+list yet. `entryProblems` and the judge check it; ship it; then publish. The
+defining trait leads the reading as it leads the box (the ginseng aroma of an aged
+Gong Ting, not its being loose).
 
 ## 6 to 8. His words, photos, publish
 

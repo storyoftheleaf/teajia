@@ -140,6 +140,29 @@ About this tea runs in this order:
 
 Nothing is added to fill space. When the words run out, broad rungs drop first.
 
+### The second figure
+
+The box on a tea's page sets two figures between hairlines: the year it was made,
+and what makes this tea special (Adrian, 2026-12-16: "What's the second one? What
+makes this special? Is there a taxonomy for the highest to the lowest of what's
+important?"). The second is the highest rung the tea's records hold on this
+ladder, rarest first. Nothing is read into a name or a region to fill it.
+
+| Rung | What raises it | The figure |
+|---|---|---|
+| 1 One plant | `plant_kind` mother tree or single bush, with its age | 300 / year mother tree |
+| 2 Old or wild trees | `plant_kind` old tree or wild, with its age | Wild / trees, 400 / year old trees |
+| 3 Aroma | A scent word in the name with its own Wisdom page (蔘香, Ginseng aroma), else an aroma type on the cultivar line | Ginseng / aroma |
+| 4 Strain | A line or cultivar Wisdom holds | Jilong Kan / line |
+| 5 Grade | A grade or picking word in the name with its page | Gong Ting / grade |
+| 6 Pressed piece | A cake, brick or tuo, with what one weighs | 357 g / cake |
+
+Loose leaf is never a figure ("No one cares that it's loose leaf"). A tea with
+none of these shows the year alone. The rung that wins also leads the reading:
+the ginseng aroma of an aged Gong Ting is its first paragraph, as the mother tree
+is a Dancong's. Code: `definingFigure()` in `src/components/shop/productDetailFields.tsx`
+(`FIGURE_RUNGS`); a new rung goes in both places.
+
 ## 5. Writing styles
 
 ### For every depth
