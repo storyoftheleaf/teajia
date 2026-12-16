@@ -17,7 +17,7 @@ import { normalizeJourney, offersOrderPayment } from '../components/shared/order
 import { serverStampDate } from '../lib/serverStamp';
 import { markOrderReceived } from '../lib/orderReceivedApi';
 import { TeaLedgerRow } from '../components/shop/TeaLedger';
-import { TeaWeighControl, WEIGH_UNDER_WORD } from '../components/shop/TeaWeighControl';
+import { WEIGH_UNDER_WORD } from '../components/shop/TeaWeighControl';
 import { linkTeaInventoryItem } from '../components/shop/linkTeaItem';
 
 function formatDate(value: string | null): string | null {
@@ -142,7 +142,7 @@ export default function OrderDetailPage() {
             <h2 id="order-items-heading" className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text mb-3`}>Items</h2>
             {/* One line a tea, drawn as the shop draws it (Adrian, 2026-12-16):
                 the year, the name over its kind and place, and what was
-                bought with its price in the shop's own box. The row opens the
+                bought with its price as plain words. The row opens the
                 tea's shop page, which is how to buy it again. */}
             <div className="border-t border-tea-border px-4 -mx-4" data-testid="order-items">
               {order.items.map(item => {
@@ -164,9 +164,12 @@ export default function OrderDetailPage() {
                     onOpen={again ? () => navigate(again) : undefined}
                     openLabel={`Buy ${item.name} again`}
                     trailing={
-                      <TeaWeighControl item={tea} preferredGrams={item.quantity} formatPrice={usd => formatOrderAmount(usd, order.currency, rates)}
-                        options={[{ grams: item.quantity, totalUsd: item.line_total_usd, label: amount }]}
-                        under={chest ?? (again ? <Link to={again} onClick={event => event.stopPropagation()} className={WEIGH_UNDER_WORD}>Buy again</Link> : undefined)} />
+                      /* What was bought is a fact, not a choice: plain words, no box (Adrian, 2026-12-16). */
+                      <div className="flex shrink-0 flex-col items-end gap-0.5 text-right lining-nums">
+                        <span className="whitespace-nowrap text-ui-15 font-semibold text-tea-text">{formatOrderAmount(item.line_total_usd, order.currency, rates)}</span>
+                        <span className="whitespace-nowrap text-ui-12 text-tea-text-sec">{amount}</span>
+                        {chest ?? (again ? <Link to={again} onClick={event => event.stopPropagation()} className={WEIGH_UNDER_WORD}>Buy again</Link> : null)}
+                      </div>
                     }
                     below={<>
                       {/* A tea the shop no longer has is asked about instead. */}

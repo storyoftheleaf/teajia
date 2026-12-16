@@ -4529,6 +4529,29 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   align-self: stretch;
   height: auto;
 }
+/* The teas of a sit carry a Taste line, so their rows run taller than the
+   shop's; the tile keeps the shop's square rather than stretching with the
+   row, and the words over the leaf sit on a soft scrim of the ground. The
+   photo itself is the shop's, untouched (Adrian, 2026-12-16: "it's supposed
+   to be a square ... the colors behind it make it not readable"). */
+.session-tea-plates .tea-ledger-row[data-photo-look] .tea-save-tile {
+  align-self: center;
+  width: var(--row-hold);
+  height: var(--row-hold);
+}
+.session-tea-plates .tea-ledger-row[data-has-photo="true"] .tea-ledger-identity {
+  position: relative;
+  isolation: isolate;
+}
+.session-tea-plates .tea-ledger-row[data-has-photo="true"] .tea-ledger-identity::before {
+  content: '';
+  position: absolute;
+  inset: -6px -10px;
+  z-index: -1;
+  border-radius: var(--radius-md);
+  background: radial-gradient(ellipse at 30% 50%, rgb(var(--tea-bg-rgb) / 0.72), rgb(var(--tea-bg-rgb) / 0.45) 70%, transparent 100%);
+  pointer-events: none;
+}
 .tea-ledger-row[data-photo-look] .tea-weigh {
   gap: var(--weigh-gap);
 }
