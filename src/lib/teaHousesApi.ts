@@ -125,11 +125,12 @@ export function useSitsAtSpace(id: string | undefined) {
 }
 
 /** The tea spaces page: shown houses with their spaces, then every shown tea space. */
-export function useTeaSpaces() {
+/** `wanted` false holds the read until it is needed (site search reads it only once open). */
+export function useTeaSpaces(wanted = true) {
   return useQuery({
     queryKey: ['tea-spaces'],
     queryFn: () => teaHousesApi.spaces(),
-    enabled: teaHousesOpen(),
+    enabled: wanted && teaHousesOpen(),
     ...TEA_HOUSE_READ,
   });
 }

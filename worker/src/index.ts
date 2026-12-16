@@ -290,6 +290,7 @@ import { requireCurateManager, prepareCurateRecordedWrite } from './curateMutati
 import { lockSource } from './sourceLock';
 import { readTeaNeeds, teaNeedsRows, type TeaNeedsRow } from './needsYouRead';
 import { RouteRefusal, listFreightBills, listRoutes, removeRoute, saveRoute } from './shippingRoutes';
+import { teaPhotosFromOthers } from './teaPhotosFromOthers';
 import { serveCatalogTeaReading } from './catalogTeaReading';
 import { applyReviewedWordingFallback, hideUnconfirmedProvenance, reviewedDescription, serveWisdomWordingReview } from './wisdomWordingReview';
 import { serveStockGalleryProposal } from './stockGalleryProposal';
@@ -26444,6 +26445,16 @@ const handleListFreightBills: Handler = async (request, env) => {
   return json(await listFreightBills(env.DB, ctx.accountId));
 };
 
+// Other people's public photographs of one of the shop's teas, for its Tea
+// details sheet; the owner picks which to bring onto the tea (Adrian, 2026-12-15).
+const handleTeaPhotosFromOthers: Handler = async (request, env, params) => {
+  const ctx = await requireOwnerTier(request, env);
+  if ('error' in ctx) return ctx.error;
+  const owned = await env.DB.prepare('SELECT 1 FROM products WHERE id = ? AND account_id = ?').bind(params.id, ctx.accountId).first();
+  if (!owned) return json({ error: 'Tea not found.' }, 404);
+  return json({ photos: await teaPhotosFromOthers(env.DB, ctx.accountId, params.id) });
+};
+
 const handleListShippingRoutes: Handler = async (request, env) => {
   const ctx = await requireBundle(request, env, 'stock');
   if ('error' in ctx) return ctx.error;
@@ -35093,6 +35104,7 @@ const routes: [string, string, Handler][] = [
   // Shipping routes
   ['GET', '/api/shipping-routes', handleListShippingRoutes],
   ['GET', '/api/freight-bills', handleListFreightBills],
+  ['GET', '/api/products/:id/photos-from-others', handleTeaPhotosFromOthers],
   ['POST', '/api/shipping-routes', handleSaveShippingRoute],
   ['PUT', '/api/shipping-routes/:id', handleSaveShippingRoute],
   ['DELETE', '/api/shipping-routes/:id', handleRemoveShippingRoute],

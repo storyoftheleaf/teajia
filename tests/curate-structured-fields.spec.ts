@@ -1,6 +1,6 @@
 import { test, expect } from './fixtures';
 import { installCompassHarness, expectNoUnhandledCompassApi } from './helpers/compassHarness';
-import { openFilesAndHistory } from './helpers/teaRecord';
+import { openFilesAndHistory, openPart } from './helpers/teaRecord';
 
 for (const [tree, path] of [['Curate', '/admin/compass']] as const) {
   test(`${tree} stores sourcing facts in fields and keeps incomplete route prices local`, async ({ page }, testInfo) => {
@@ -37,6 +37,8 @@ for (const [tree, path] of [['Curate', '/admin/compass']] as const) {
       await box.fill(value);
       await box.press('Enter');
     };
+    await openPart(page, 'Stands on');
+    await openPart(page, 'Price');
     await typeIn('Quoted age', 'About 20 years old');
     // The pack is one quiet line; a tap opens its three fields.
     await record.getByRole('button', { name: 'Edit the pack', exact: true }).click();

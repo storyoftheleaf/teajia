@@ -1,5 +1,6 @@
 import { test, expect } from './fixtures';
 import { installCompassHarness, openCompass } from './helpers/compassHarness';
+import { openPart } from './helpers/teaRecord';
 
 test.use({ hasTouch: true });
 
@@ -27,6 +28,7 @@ test('phone: Tea details picks the vendor by face, the type and the grade from t
   if (process.env.SHOT) await page.screenshot({ path: `${process.env.SHOT}-top.png` });
 
   // The faces open above the Tea details sheet and a tap saves the vendor.
+  await openPart(page, 'Price');
   await detail.getByTestId('whose-tea-button').tap();
   await expect(page.getByRole('dialog', { name: 'Whose tea is it?', exact: true })).toBeVisible();
   await page.getByTestId('vendor-face-option').first().tap();
