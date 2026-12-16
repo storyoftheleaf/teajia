@@ -46,7 +46,7 @@ async function setup(source: 'schema' | 'migrations' = 'schema') {
   return { db, accountId, userId, request, tool, publicTool, product };
 }
 
-const ready = { product_name: 'Spring Oolong', type: 'Oolong', cost_amount: 100, cost_currency: 'USD', fixed_retail_price_usd: 2, stock_grams: 0 };
+const ready = { product_name: 'Spring Oolong', type: 'Oolong', cost_amount: 100, cost_currency: 'USD', fixed_retail_price_usd: 2, stock_grams: 0, stock_verified_at: '2026-11-17' };
 
 it('only publishes eligible REST creates, gives counted zero a sold-out address, and imports in private', async () => {
   const { accountId, request, product } = await setup();
@@ -102,11 +102,12 @@ it('only publishes eligible REST creates, gives counted zero a sold-out address,
 
 it('allows ready rows and returns precise row refusals for mixed Stock publication writes', async () => {
   const { db, accountId, userId, request, publicTool, product } = await setup();
-  db.sqlite.exec(`INSERT INTO products (id, account_id, product_name, type, status, stock_grams, stock_known_at, fixed_retail_price_usd, is_public, shown_in_shop)
-    VALUES ('counted', '${accountId}', 'Counted', 'Red', 'Draft', 0, '2026-11-17', 2, 0, 0),
-           ('unknown', '${accountId}', 'Unknown', 'Red', 'Draft', 500, NULL, 2, 1, 1),
-           ('legacy', '${accountId}', 'Legacy', 'Red', 'Sold Out', 0, NULL, NULL, 1, 1),
-           ('incoming', '${accountId}', 'Incoming', 'Red', 'Active', 0, '2026-11-17', 2, 0, 0);
+  db.sqlite.exec(`INSERT INTO products (id, account_id, product_name, type, status, stock_grams, stock_known_at, stock_verified_at, fixed_retail_price_usd, is_public, shown_in_shop)
+    VALUES ('counted', '${accountId}', 'Counted', 'Red', 'Draft', 0, '2026-11-17', '2026-11-17', 2, 0, 0),
+           ('unknown', '${accountId}', 'Unknown', 'Red', 'Draft', 500, NULL, NULL, 2, 1, 1),
+           ('legacy', '${accountId}', 'Legacy', 'Red', 'Sold Out', 0, NULL, NULL, NULL, 1, 1),
+           ('incoming', '${accountId}', 'Incoming', 'Red', 'Active', 0, '2026-11-17', '2026-11-17', 2, 0, 0),
+           ('notcounted', '${accountId}', 'Recorded, never counted', 'Red', 'Active', 300, '2026-11-17', NULL, 2, 0, 0);
     INSERT INTO inventory_receipts (id, account_id, state, source_kind, created_by_user_id, idempotency_key, request_fingerprint)
     VALUES ('inbound', '${accountId}', 'ordered', 'manual', '${userId}', 'fixture', 'fixture');
     INSERT INTO inventory_receipt_lines (id, account_id, receipt_id, product_id, expected_quantity, unit, intended_purpose, source_kind)
@@ -121,6 +122,12 @@ it('allows ready rows and returns precise row refusals for mixed Stock publicati
   expect(results.map(result => result.status)).toEqual([200, 409, 200, 409]);
   expect(results[1].body).toMatchObject({ details: { missing: ['stock'] } });
   expect(results[3].body).toMatchObject({ code: 'incoming_stock_not_publishable', details: { incoming_quantity: 200 } });
+  // A number recorded some other way is not a count: it goes live only once counted by hand (Adrian, 2026-12-16).
+  expect(await request('/api/products/notcounted/shown', 'PUT', { shown_in_shop: true, without_entry: true })).toMatchObject({
+    status: 409, body: { details: { missing: ['stock'] } },
+  });
+  db.sqlite.exec("UPDATE products SET stock_verified_at = '2026-12-16' WHERE id = 'notcounted'");
+  expect(await request('/api/products/notcounted/publication', 'PUT', { is_public: true })).toMatchObject({ status: 200 });
   expect(await request('/api/products/counted/shown', 'PUT', { shown_in_shop: true, without_entry: true })).toMatchObject({ status: 200 });
   expect(product('unknown')).toMatchObject({ status: 'Draft' });
   expect(product('incoming')).toMatchObject({ shown_in_shop: 0 });
@@ -181,8 +188,8 @@ it('rolls back publication and its mirror when stock changes after eligibility i
 it('refuses to publish an uncounted Draft through an MCP pricing status edit', async () => {
   const { db, accountId, request, tool } = await setup('migrations');
   db.sqlite.prepare(`INSERT INTO products
-    (id, account_id, product_name, type, status, stock_grams, stock_known_at, fixed_retail_price_usd, is_public, shown_in_shop)
-    VALUES ('draftflags', ?, 'Uncounted Draft', 'Red', 'Draft', 200, NULL, 2, 1, 1)`).run(accountId);
+    (id, account_id, product_name, type, status, stock_grams, stock_known_at, stock_verified_at, fixed_retail_price_usd, is_public, shown_in_shop)
+    VALUES ('draftflags', ?, 'Uncounted Draft', 'Red', 'Draft', 200, NULL, '2026-11-17', 2, 1, 1)`).run(accountId);
   const path = `/api/s/${accountId}/products/draftflags`;
   const args = { product_id: 'draftflags', status: 'Active' };
   const missingStock = { code: 'product_publication_incomplete', details: { missing: ['stock'] } };
@@ -212,8 +219,8 @@ it('refuses to publish an uncounted Draft through an MCP pricing status edit', a
 it('evaluates pending price edits and keeps already published teas reachable when marked sold out', async () => {
   const { db, accountId, request, tool } = await setup('migrations');
   db.sqlite.prepare(`INSERT INTO products
-    (id, account_id, product_name, type, status, stock_grams, stock_known_at, fixed_retail_price_usd, cost_amount, is_public, shown_in_shop)
-    VALUES ('draftflags', ?, 'Unpriced Draft', 'Red', 'Draft', 200, '2026-11-17', NULL, NULL, 1, 1)`).run(accountId);
+    (id, account_id, product_name, type, status, stock_grams, stock_known_at, stock_verified_at, fixed_retail_price_usd, cost_amount, is_public, shown_in_shop)
+    VALUES ('draftflags', ?, 'Unpriced Draft', 'Red', 'Draft', 200, '2026-11-17', '2026-11-17', NULL, NULL, 1, 1)`).run(accountId);
   const path = `/api/s/${accountId}/products/draftflags`;
   const args = { product_id: 'draftflags', status: 'Active', retail_price_usd: 2 };
   const preview = await tool('update_tea_pricing', args);

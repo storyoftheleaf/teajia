@@ -1672,7 +1672,7 @@ const ProductEditPanelImpl: React.FC<ProductEditPanelProps> = ({
                 }}
               />
               <TeaLine label="Place">
-                <TeaPlaceSwitch product={product}
+                <TeaPlaceSwitch product={product} count={onRecount ? trigger => onRecount(product, trigger) : undefined}
                   write={async change => {
                     if (change.field !== 'shownInShop' || onSaveField || onUpdate) return persistField(product.id, change.field, change.value);
                     await api.products.updateShown(product.id, change.value);

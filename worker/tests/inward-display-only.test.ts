@@ -24,10 +24,10 @@ async function fixture() {
     (id, account_id, slug, type, product_name, given_name, form, description, image_url, additional_images,
      cost_amount, cost_currency, fixed_retail_price_usd, stock_grams, stock_known_at, stock_verified_at, status, is_public, shown_in_shop)
     VALUES (?, ?, ?, 'Liu Bao', ?, ?, 'Loose', ?, '/fixture/wide.jpg', '["/fixture/detail.jpg"]',
-      NULL, NULL, 2, ?, ?, NULL, 'Active', 1, 0)`);
-  add.run(id, accountId, 'inward', 'Liu Bao', 'Inward', opening, 600, null);
-  add.run(other, accountId, 'counted', 'Counted tea', 'Counted', 'Control', 200, '2026-11-24');
-  add.run('uncounted-control', accountId, 'uncounted', 'Uncounted tea', 'Uncounted', 'Control', 600, null);
+      NULL, NULL, 2, ?, ?, ?, 'Active', 1, 0)`);
+  add.run(id, accountId, 'inward', 'Liu Bao', 'Inward', opening, 600, null, null);
+  add.run(other, accountId, 'counted', 'Counted tea', 'Counted', 'Control', 200, '2026-11-24', '2026-11-24');
+  add.run('uncounted-control', accountId, 'uncounted', 'Uncounted tea', 'Uncounted', 'Control', 600, null, null);
   db.sqlite.prepare("INSERT INTO tea_profiles (id, slug, name, type, originated_by_account_id, curated_by_account_id, description) VALUES (?, 'inward', 'Inward', 'Liu Bao', ?, ?, ?)").run('prof_' + id, accountId, accountId, opening);
   db.sqlite.prepare(`INSERT INTO product_listings (id, account_id, profile_id, legacy_product_id, stock_grams, status, is_public, shown_in_shop)
     VALUES ('inward-listing', ?, ?, ?, 600, 'active', 1, 0)`).run(accountId, 'prof_' + id, id);

@@ -2135,7 +2135,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   const SORT_OPTIONS: ReadonlyArray<readonly [keyof Product, string]> = [
     ['type', 'Type'], ['productName', 'Name'], ['stockGrams', 'Stock'],
     ['pricePerGramUSD', 'Price/g'], ['costAmount', 'Cost'], ['costPerGramUSD', 'Cost/g'],
-    ['year', 'Year'], ['originRegion', 'Origin'], ['vendor', 'Source'],
+    ['year', 'Year'], ['originRegion', 'Origin'], ['vendor', 'Source'], ['writtenOn', 'Written'],
   ];
 
   // Desktop chrome buttons are mono micro-labels. Serif is reserved for navigation
