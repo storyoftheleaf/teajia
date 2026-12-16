@@ -5,74 +5,6 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "sheng:ageing-tcm",
-    "pageId": "sheng",
-    "sectionKey": "ageing-tcm",
-    "label": "From cold to warm",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "From cold to warm",
-    "text": "Chinese medicine counts young raw pu'er as cold and bitter. Years of slow change are said to turn that cold into a soft warmth, and well aged tea was at times kept as a medicine.",
-    "sourceIds": [
-      "global-tea-hut-2017-05-p17"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "From cold to warm",
-        "text": "Chinese medicine counts young raw pu'er as cold and bitter. Years of slow change are said to turn that cold into a soft warmth, and well aged tea was at times kept as a medicine.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
-        "evidenceIds": [
-          "EVIDENCE-61BD2B0BE08E147F8A59453B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:ageing-why",
-    "pageId": "sheng",
-    "sectionKey": "ageing-why",
-    "label": "Turning points at three and eight",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Turning points at three and eight",
-    "text": "A 2025 study in Foods followed raw pu'er stored 1 to 10 years, all from one origin, one maker and one store in Wenshan Prefecture. Samples sorted into three ageing stages, with turning points in the third and eighth years. Colour moved from green to orange or brown, astringency fell, and sweetness and mellowness rose. Theophylline marked tea of 1 to 3 years; catechin gallate, gallocatechin gallate, quercetin and rutin marked 9 to 10. The change comes in steps.",
-    "sourceIds": [
-      "raw-puer-ageing-markers-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Turning points at three and eight",
-        "text": "A 2025 study in Foods followed raw pu'er stored 1 to 10 years, all from one origin, one maker and one store in Wenshan Prefecture. Samples sorted into three ageing stages, with turning points in the third and eighth years. Colour moved from green to orange or brown, astringency fell, and sweetness and mellowness rose. Theophylline marked tea of 1 to 3 years; catechin gallate, gallocatechin gallate, quercetin and rutin marked 9 to 10. The change comes in steps.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Foods 2025-02-27).",
-        "evidenceIds": [
-          "EVIDENCE-A6B02E8E700AC029E42840C2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
     "claimId": "sheng:aging",
     "pageId": "sheng",
     "sectionKey": "aging",
@@ -955,6 +887,49 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Every specific is in the research note: 2-AP as the scent of fragrant rice and pandan (agreed 4 of 4), its popcorn-like description from the 2-AP reviews, and the 2025 30-day pile study seeing it build up late as a main source of popcorn and roasted notes. The closing line only says the rice smell 'can' come from the pile, which is as far as the research goes, and 'with nothing added' keeps it apart from herb-scented sticky rice pu'er.",
         "evidenceIds": [
           "EVIDENCE-E9ADAA567C30C6A67C96FD7C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shou:rice-scent-why",
+    "pageId": "shou",
+    "sectionKey": "rice-scent-why",
+    "label": "Why it smells of sticky rice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Shou",
+      "grade": "sticky-rice"
+    },
+    "terms": [
+      {
+        "original": "糯米香",
+        "pinyin": "nuòmǐ xiāng",
+        "gloss": "sticky rice scent"
+      }
+    ],
+    "rev": 1,
+    "scope": "Why ripe pu'er can smell of sticky rice: 2-acetyl-1-pyrroline and the pile.",
+    "text": "The smell is mostly one molecule, 2-acetyl-1-pyrroline, the main scent of fragrant rice, also found in pandan leaf and popcorn. It forms in the Maillard reaction, when 1-pyrroline, made from the amino acids proline and ornithine, meets the breakdown products of sugars under heat. A ripe pu’er pile is a warm, damp mass of leaf, and a 2025 study that followed one for 30 days found the compound building up in its later stages. So the rice scent can come from the pile with nothing added.",
+    "sourceIds": [
+      "pu-erh-pile-microbiome-2025",
+      "two-ap-foods-review-2017"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Why ripe pu'er can smell of sticky rice: 2-acetyl-1-pyrroline and the pile.",
+        "text": "The smell is mostly one molecule, 2-acetyl-1-pyrroline, the main scent of fragrant rice, also found in pandan leaf and popcorn. It forms in the Maillard reaction, when 1-pyrroline, made from the amino acids proline and ornithine, meets the breakdown products of sugars under heat. A ripe pu’er pile is a warm, damp mass of leaf, and a 2025 study that followed one for 30 days found the compound building up in its later stages. So the rice scent can come from the pile with nothing added.",
+        "approvedAt": "2026-12-15",
+        "reason": "Adrian said push, 2026-12-15 10:17 (thread Create a tea writing schema). The compound, its place in fragrant rice, pandan and popcorn, and its Maillard formation from proline- and ornithine-derived 1-pyrroline with sugar breakdown products are in the 2017 Food Chemistry review (PubMed 28490108); its late build-up in a 30-day ripe pile is in the 2025 Microorganisms study already cited on this page. The close says only 'can come from the pile'.",
+        "evidenceIds": [
+          "EVIDENCE-E9ADAA567C30C6A67C96FD7C",
+          "EVIDENCE-20D8F057FA95571426728745"
         ]
       }
     ],

@@ -12,7 +12,6 @@ source_ids:
   - global-tea-hut-2017-05-p17
   - global-tea-hut-2017-11-p49
   - global-tea-hut-2017-03-p41
-  - ginseng-enwiki
 ---
 
 ## What ginseng aroma means on a tea {#definition}
@@ -38,11 +37,3 @@ A 2025 study in Foods followed raw pu'er from one maker kept between 7 and 21 ye
 ## Hong Kong's ginseng teas {#where-history}
 
 Hong Kong drank pu'er every day for a century, and its merchants learned which teas the years rewarded. Chen Ganbang, a pu'er lover from Hong Kong, writes that ripe pu'er from 1992, brought out of the city's damp underground stores and left to recover, brews with a ginseng fragrance, and that lightly piled ripe cakes of the 1990s aged towards the herbs, plum and ginseng of old raw tea. The same merchants sold their longest-kept loose tea under names of their own, such as Zhen Cang, collector's treasure. [cite:global-tea-hut-2017-11-p49]
-
-## A tonic, slowly {#definition-tcm}
-
-Chinese medicine has long ranked ginseng first among tonics. Li Shizhen's Compendium of Materia Medica of 1596 called it a superior tonic, given to the chronically ill and the convalescent rather than as a cure-all. [cite:ginseng-enwiki] Old tea earns the comparison in the same tradition, which counts young raw pu'er as cold and bitter and holds that the years turn that cold into a soft warmth. [cite:global-tea-hut-2017-05-p17]
-
-## A scent named for a medicine {#definition-thought}
-
-Ginseng is the root Chinese medicine prizes for slow strength rather than quick effect. To call an old tea's scent ginseng is to say the same of the tea: what it has, it gathered over years.

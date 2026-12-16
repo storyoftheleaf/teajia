@@ -839,7 +839,6 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "参香",
     "classOf": "any",
     "sourceIds": [
-      "ginseng-enwiki",
       "global-tea-hut-2017-03-p41",
       "global-tea-hut-2017-05-p17",
       "global-tea-hut-2017-11-p49",
@@ -883,19 +882,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2017-11-p49"
         ]
-      },
-      {
-        "key": "definition-tcm",
-        "label": "A tonic, slowly",
-        "sourceIds": [
-          "ginseng-enwiki",
-          "global-tea-hut-2017-05-p17"
-        ]
-      },
-      {
-        "key": "definition-thought",
-        "label": "A scent named for a medicine",
-        "sourceIds": []
       }
     ]
   }
