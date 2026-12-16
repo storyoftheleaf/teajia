@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { joinPhone, splitPhone } from './PhoneNumberInput';
+import { countryButtonWords, joinPhone, splitPhone } from './PhoneNumberInput';
 
 describe('splitPhone', () => {
   it('finds the country by its longest code', () => {
@@ -24,5 +24,16 @@ describe('joinPhone', () => {
   });
   it('is empty with no number', () => {
     expect(joinPhone({ region: 'ID', code: '+62', local: '' })).toBe('');
+  });
+});
+
+describe('countryButtonWords', () => {
+  it('reads the two letters and the code, never the whole name, so nothing is cut on a phone', () => {
+    expect(countryButtonWords({ region: 'US', code: '+1' })).toEqual({ region: 'US', code: '+1' });
+    expect(countryButtonWords({ region: 'ID', code: '+62' })).toEqual({ region: 'ID', code: '+62' });
+  });
+  it('says Country before one is picked, and Other for a typed code', () => {
+    expect(countryButtonWords({ region: '', code: '' })).toEqual({ region: '', code: 'Country' });
+    expect(countryButtonWords({ region: 'other', code: '+999' })).toEqual({ region: '', code: 'Other' });
   });
 });

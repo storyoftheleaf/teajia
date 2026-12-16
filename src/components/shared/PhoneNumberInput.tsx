@@ -4,6 +4,7 @@
 // is the whole number, "+62811222333", or the bare digits when no country is
 // picked. Countries: src/lib/dialCodes.ts.
 import { useEffect, useRef, useState } from 'react';
+import { ChevronDown } from 'lucide-react';
 import { DIAL_COUNTRIES, dialCountryFor, guessDialCountry, type DialCountry } from '../../lib/dialCodes';
 
 type Parts = { region: string; code: string; local: string };
@@ -27,6 +28,13 @@ export function joinPhone(parts: Parts): string {
   if (!parts.local) return '';
   const local = parts.code && parts.code !== '+' && parts.code !== '+39' ? parts.local.replace(/^0+(?=\d)/, '') : parts.local;
   return `${parts.code}${local}`;
+}
+
+/** What the short country button reads: the region's two letters and its code, "ID +62"; "Country" before one is picked. */
+export function countryButtonWords(parts: Pick<Parts, 'region' | 'code'>): { region: string; code: string } {
+  if (parts.region === 'other') return { region: '', code: 'Other' };
+  if (!parts.region) return { region: '', code: 'Country' };
+  return { region: parts.region, code: parts.code };
 }
 
 export function PhoneNumberInput({
@@ -71,23 +79,32 @@ export function PhoneNumberInput({
 
   return (
     <div className={`flex border border-tea-border rounded-md overflow-hidden bg-tea-bg focus-within:border-tea-gold transition-colors ${className}`}>
-      <select
-        value={parts.region}
-        disabled={disabled}
-        onChange={(event) => {
-          const region = event.target.value;
-          const country = DIAL_COUNTRIES.find(item => item.region === region);
-          change({ ...parts, region, code: country ? country.dial : region === 'other' ? '+' : '' });
-        }}
-        aria-label="Country"
-        className="bg-tea-bg text-tea-text text-ui-14 pl-3 pr-1 py-2.5 border-r border-tea-border focus:outline-none shrink-0 w-[96px]"
-      >
-        <option value="">Country</option>
-        {DIAL_COUNTRIES.map(country => (
-          <option key={country.region} value={country.region}>{country.dial} {country.name}</option>
-        ))}
-        <option value="other">Another code</option>
-      </select>
+      {/* The country as a short button, "ID +62", so the number keeps the width on a phone.
+          The picker itself lies over it unseen and opens with the whole names. */}
+      <div className="relative flex shrink-0 items-center gap-1.5 border-r border-tea-border pl-3 pr-2 text-ui-14 text-tea-text" data-phone-country>
+        <span aria-hidden="true" className="flex items-baseline gap-1.5 whitespace-nowrap">
+          {countryButtonWords(parts).region && <span className="text-ui-11 font-semibold uppercase tracking-[0.08em] text-tea-text-sec">{countryButtonWords(parts).region}</span>}
+          <span className="tabular-nums lining-nums">{countryButtonWords(parts).code}</span>
+        </span>
+        <ChevronDown aria-hidden="true" size={14} strokeWidth={1.75} className="text-tea-text-sec" />
+        <select
+          value={parts.region}
+          disabled={disabled}
+          onChange={(event) => {
+            const region = event.target.value;
+            const country = DIAL_COUNTRIES.find(item => item.region === region);
+            change({ ...parts, region, code: country ? country.dial : region === 'other' ? '+' : '' });
+          }}
+          aria-label="Country"
+          className="absolute inset-0 h-full w-full cursor-pointer appearance-none opacity-0 disabled:cursor-default"
+        >
+          <option value="">Country</option>
+          {DIAL_COUNTRIES.map(country => (
+            <option key={country.region} value={country.region}>{country.name} {country.dial}</option>
+          ))}
+          <option value="other">Another code</option>
+        </select>
+      </div>
       {parts.region === 'other' && (
         <input
           type="tel"
