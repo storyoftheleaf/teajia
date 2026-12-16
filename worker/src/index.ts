@@ -147,7 +147,7 @@ import { COMPASS_COLUMNS, decodeCompassWrite as decodeCompassWriteCodec, type Co
 import { compassFieldPatch, readCompassFieldHints } from './compassFieldPatch';
 import { receiptHoldingTeaId } from './curateMergeLink';
 import { resolveShopFreightDefault } from './shippingRate';
-import { addPricingFields, lookupRateToUsd, accountFreightDefaults, freightDefaultsByAccount } from './productPricing'; import { fillBlankQuotes, withShelfPrices } from './collectionShelf'; import { collectionCartTeas, collectionLineTotal } from './collectionCart'; import { linkTeaDetail, linkTeaPhotos, loadPayLinkTeaLines, LINK_TEA_DETAIL_SQL, SHOWN_TEA_NAME_SQL, type PayLinkTeaLine } from './publicLinkTea';
+import { addPricingFields, lookupRateToUsd, accountFreightDefaults, freightDefaultsByAccount } from './productPricing'; import { fillBlankQuotes, withShelfPrices } from './collectionShelf'; import { collectionCartTeas, atLinkRate } from './collectionCart'; import { linkTeaDetail, linkTeaPhotos, loadPayLinkTeaLines, LINK_TEA_DETAIL_SQL, SHOWN_TEA_NAME_SQL, type PayLinkTeaLine } from './publicLinkTea';
 import { INWARD_BALI_LOT, INWARD_ORDERS_PAUSED_SQL, inwardOrdersPaused } from '../../shared/catalog/inwardOrders';
 import { checkNewProductPublication, checkProductPublication, openingStockKnownAt, publicationPatchFromColumns, writeProductPublication } from './productPublication';
 import { deductStockForPaidInvoice } from './orderLifecycle';
@@ -16633,8 +16633,7 @@ async function pricedRequestLines(env: Env, accountId: string, items: Array<Reco
       quantity,
       quantity_unit: product?.type === 'Teaware' ? 'unit' as const : 'g' as const,
       price_at_sale: !product ? 0
-        : linkRate != null ? collectionLineTotal(linkRate, quantity) / quantity
-        : quoteNamedInquiryLine(item, product, name) / quantity,
+        : quoteNamedInquiryLine(item, linkRate != null ? atLinkRate(product, linkRate) : product, name) / quantity,
     };
   });
 }
@@ -17413,8 +17412,7 @@ const handleConvertInquiry: Handler = async (request, env, params) => {
         custom_name: `${name} (${inquiryPackingLabel({ ...item, category: product?.type === 'Teaware' ? 'ware' : item.category })})`,
         quantity,quantity_unit:product?.type==='Teaware'?'unit':'g',
         price_at_sale: !product ? 0
-          : linkRate(item) != null ? collectionLineTotal(linkRate(item)!, quantity) / quantity
-          : quoteInquiryLine(item, product) / quantity,
+          : quoteInquiryLine(item, linkRate(item) != null ? atLinkRate(product, linkRate(item)!) : product) / quantity,
       };
     });
   } catch (error) {
