@@ -28,8 +28,9 @@ export interface TeaFactsHead {
   area?: string;
   /** The tea's name in characters, moved here from the plate. */
   chinese?: string;
-  /** What sets the tea apart, beside the year: { value: 'Wild', label: 'trees' }. */
-  plant?: { value: string; label: string };
+  /** What sets the tea apart, beside the year: { value: 'Wild', label: 'trees' }.
+   *  `to` is the plant's own Wisdom page; `words` are how the line says the plant, linked there too. */
+  plant?: { value: string; label: string; to?: string; words?: string };
 }
 
 /** The line with every fact it names turned into that fact's link, first mention only. */
@@ -80,8 +81,9 @@ export function TeaFactsBox({ facts, summary, title, head: headGiven, cup }: {
   interface Figure { key: string; value: ReactNode; label: string }
   const figures: Figure[] = [];
   if (vintage) figures.push({ key: 'vintage', value: <FactValue fact={vintage} />, label: 'made' });
-  // The plant figure opens the same page as the word in the name (Wild, Gushu), when there is one.
-  const plantPage = head.plant && facts.find(fact => fact.to && fact.value.toLowerCase() === head.plant!.value.toLowerCase());
+  // The plant figure opens the plant's own Wisdom page (mother tree, gushu, wild), else the word in the name's page.
+  const plantPage = head.plant && (head.plant.to ? { label: 'Plant', value: head.plant.value, to: head.plant.to }
+    : facts.find(fact => fact.to && fact.value.toLowerCase() === head.plant!.value.toLowerCase()));
   if (head.plant) figures.push({ key: 'plant', label: head.plant.label,
     value: plantPage ? <FactValue fact={{ ...plantPage, value: head.plant.value }} /> : head.plant.value });
   else if (form) figures.push({ key: 'form', value: <FactValue fact={form} />, label: '' });
@@ -93,7 +95,9 @@ export function TeaFactsBox({ facts, summary, title, head: headGiven, cup }: {
   const hasHead = Boolean(region || head.area || head.chinese);
   // A tea: the line holds the facts, with no ledger under it.
   const isTea = Boolean(headGiven);
-  const pool = facts.filter(fact => !inHead.has(fact.label));
+  // The line's words for the plant open its page too, after any fact the name already links.
+  const plantWords: Fact[] = head.plant?.to && head.plant.words ? [{ label: 'Plant', value: head.plant.words, to: head.plant.to }] : [];
+  const pool = [...facts.filter(fact => !inHead.has(fact.label)), ...plantWords];
   const named = isTea && summary ? linkedLine(summary, pool) : undefined;
   const ledger = isTea && summary ? [] : groups;
   if (!hasHead && !figures.length && !ledger.length && !summary && !cup) return null;

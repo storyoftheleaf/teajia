@@ -5,6 +5,42 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "ya-an",
+    "slug": "ya-an",
+    "kind": "major_region",
+    "label": "Ya'an",
+    "visibility": "public",
+    "nativeName": "雅安",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Ya'an is",
+        "sourceIds": []
+      },
+      {
+        "key": "climate",
+        "label": "Why tea grows well in Ya'an",
+        "sourceIds": []
+      },
+      {
+        "key": "known-for",
+        "label": "The two teas Ya'an is known for",
+        "sourceIds": []
+      },
+      {
+        "key": "mengding-shan",
+        "label": "Mengding Shan",
+        "sourceIds": []
+      },
+      {
+        "key": "tibet-trade",
+        "label": "Ya'an and the road to Tibet",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "ya-bao",
     "slug": "ya-bao",
     "kind": "leaf_grade",

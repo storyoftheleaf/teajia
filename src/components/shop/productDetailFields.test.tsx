@@ -59,8 +59,8 @@ describe('product fields on the page and quick view', () => {
   });
 
   it('sets the defining plant beside the year', () => {
-    expect(plantFigure({ plantKind: 'wild' })).toEqual({ value: 'Wild', label: 'trees' });
-    expect(plantFigure({ plantKind: 'mother_tree', plantAgeYears: 300 })).toEqual({ value: '300', label: 'year mother tree' });
+    expect(plantFigure({ plantKind: 'wild' })).toEqual({ value: 'Wild', label: 'trees', to: '/wisdom/grade/wild', words: 'wild trees' });
+    expect(plantFigure({ plantKind: 'mother_tree', plantAgeYears: 300 })).toEqual({ value: '300', label: 'year mother tree', to: '/wisdom/grade/mother-tree', words: 'mother tree' });
     expect(plantFigure({ plantKind: 'garden' })).toBeUndefined();
     expect(plantFigure({})).toBeUndefined();
   });

@@ -285,7 +285,7 @@ test('validates every canonical Markdown file but generates only the approved, r
   });
 
   const markdownFiles = (await fs.readdir(PAGES_DIRECTORY)).filter(fileName => fileName.endsWith('.md'));
-  assert.equal(markdownFiles.length, 93);
+  assert.equal(markdownFiles.length, 96);
   assert.deepEqual(registry.pages.map(page => page.id), [
     'alishan',
     'anhua',
@@ -325,6 +325,7 @@ test('validates every canonical Markdown file but generates only the approved, r
     'mahei-gushu-red',
     'malaysian-returned-liu-bao',
     'menghai-county',
+    'mother-tree',
     'muzha',
     'nanqiao-ruigong-brick',
     'nantou',
@@ -340,8 +341,10 @@ test('validates every canonical Markdown file but generates only the approved, r
     'sheng',
     'shou',
     'sichuan-dark',
+    'single-bush',
     'sticky-rice',
     'suan-gan-cha',
+    'tai-di-cha',
     'taiwan',
     'taiwan-oolong',
     'tea-heads',
@@ -365,7 +368,7 @@ test('validates every canonical Markdown file but generates only the approved, r
   ]);
   assert.ok(registry.pages.every(page => ['tea_family', 'tea_type', 'major_region', 'tea_area', 'leaf_grade', 'named_tea'].includes(page.kind)));
   assert.doesNotMatch(JSON.stringify(registry), /reference_topic|mountain-circuit|mountain-names|xishuangbanna-tea-mountains/i);
-  assert.deepEqual(registry.pages.find(page => page.id === 'shou').sections.map(section => section.key), ['definition', 'wet-piling', 'piling-history', 'piling-1973', 'piling-today', 'age-young', 'age-settling', 'age-aged', 'brewing', 'brewing-pressed', 'common-impressions', 'notice-aged']);
+  assert.deepEqual(registry.pages.find(page => page.id === 'shou').sections.map(section => section.key), ['definition', 'wet-piling', 'wet-piling-why', 'piling-history', 'piling-1973', 'piling-today', 'age-young', 'age-settling', 'age-aged', 'rice-scent', 'rice-scent-why', 'brewing', 'brewing-pressed', 'common-impressions', 'notice-aged']);
   const y562 = registry.pages.find(page => page.id === 'y562');
   assert.deepEqual(y562.sections.map(section => section.key), ['little-black-box', 'export-trade', 'designers', 'original-blend']);
   assert.ok(y562.sections.every(section => section.sourceIds.length > 0));

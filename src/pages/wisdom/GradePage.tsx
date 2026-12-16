@@ -39,6 +39,7 @@ import { wisdomDestinations } from './articleClaimUses';
 import { useWisdomPilotData } from './wisdomPilotData';
 import { useTeaReferenceCatalogue } from '../../wisdom/reference/client';
 import { normalizeTeaType } from '../../wisdom/vocabulary';
+import { isPlantPage, plantPageId } from '../../lib/plantFacts';
 
 /** A tea_type page id and the recorded type its teas carry. */
 const TYPE_OF_PAGE: Record<string, string> = { shou: 'Shou', sheng: 'Sheng' };
@@ -110,13 +111,15 @@ export const ClaimPage: React.FC<{ kind?: ClaimPageKind }> = ({ kind = 'leaf_gra
   const { id = '' } = useParams<{ id: string }>();
   const location = useLocation();
   const data = useWisdomPilotData();
-  const { products: publicProducts } = useTeaReferenceCatalogue(kind === 'tea_type');
-  // A type page lists the shop's teas of that type, so a reader can go from the Wisdom page back to a tea.
+  const plantPage = kind === 'leaf_grade' && isPlantPage(id);
+  const { products: publicProducts } = useTeaReferenceCatalogue(kind === 'tea_type' || plantPage);
+  // A type page lists the shop's teas of that type, and a plant kind's page (mother tree, gushu)
+  // the teas picked from that plant, so a reader can go from the Wisdom page back to a tea.
   const teas = useMemo(
     () => (kind === 'tea_type' && TYPE_OF_PAGE[id]
       ? publicProducts.filter(product => normalizeTeaType(product.type) === TYPE_OF_PAGE[id])
-      : []),
-    [kind, id, publicProducts],
+      : plantPage ? publicProducts.filter(product => plantPageId(product.plantKind) === id) : []),
+    [kind, id, plantPage, publicProducts],
   );
 
   const page = data?.pages.find(candidate => candidate.id === id && candidate.kind === kind);

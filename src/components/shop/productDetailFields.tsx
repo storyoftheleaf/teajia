@@ -1,5 +1,6 @@
 import { getTeaColor } from '../../designTokens';
 import type { InventoryItem } from '../../types';
+import { plantPageHref } from '../../lib/plantFacts';
 import { stockClayReading } from '../../wisdom/teawareClay';
 import { resolveLineage } from '../../wisdom/productIdentity';
 import { reviewedLotProse } from '../../wisdom/reference/namedTeaLots';
@@ -307,14 +308,21 @@ function plantClause(item: Pick<InventoryItem, 'plantKind'>) {
   }
 }
 
-/** The second figure beside the year: what sets this tea apart, when the record says (look 1, 2026-12-15). */
-export function plantFigure(item: Pick<InventoryItem, 'plantKind' | 'plantAgeYears'>): { value: string; label: string } | undefined {
+/** The words the line uses for the plant, which link to its Wisdom page (plantClause). */
+const PLANT_LINE_WORDS: Record<string, string> = {
+  mother_tree: 'mother tree', single_bush: 'single old bush', old_tree: 'old trees', wild: 'wild trees',
+};
+
+/** The second figure beside the year: what sets this tea apart, when the record says (look 1, 2026-12-15).
+ *  Both the figure and the plant's words in the line open the plant's own Wisdom page (Adrian, 2026-12-16). */
+export function plantFigure(item: Pick<InventoryItem, 'plantKind' | 'plantAgeYears'>): { value: string; label: string; to?: string; words?: string } | undefined {
   const age = item.plantAgeYears ? String(item.plantAgeYears) : '';
+  const page = { to: plantPageHref(item.plantKind), words: item.plantKind ? PLANT_LINE_WORDS[item.plantKind] : undefined };
   switch (item.plantKind) {
-    case 'mother_tree': return age ? { value: age, label: 'year mother tree' } : { value: 'Mother', label: 'tree' };
-    case 'single_bush': return age ? { value: age, label: 'year single bush' } : { value: 'Single', label: 'bush' };
-    case 'old_tree': return age ? { value: age, label: 'year old trees' } : { value: 'Gushu', label: 'old trees' };
-    case 'wild': return { value: 'Wild', label: 'trees' };
+    case 'mother_tree': return { ...(age ? { value: age, label: 'year mother tree' } : { value: 'Mother', label: 'tree' }), ...page };
+    case 'single_bush': return { ...(age ? { value: age, label: 'year single bush' } : { value: 'Single', label: 'bush' }), ...page };
+    case 'old_tree': return { ...(age ? { value: age, label: 'year old trees' } : { value: 'Gushu', label: 'old trees' }), ...page };
+    case 'wild': return { value: 'Wild', label: 'trees', ...page };
     default: return undefined;
   }
 }
