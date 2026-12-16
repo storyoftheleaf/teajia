@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-25T15:53:01.331Z",
+  "composedAt": "2026-12-16T15:34:26.187Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": 2007,
     "origin": "Yunnan, China",
     "stockGrams": 200,
-    "pricePerGramUsd": 2.59,
+    "pricePerGramUsd": 2.55,
     "tags": [
       "intense bitterness converting to sweetness",
       "wild berry",
@@ -26,11 +26,13 @@
     "paragraphs": [
       {
         "layer": "lot",
-        "text": "A cake of [raw pu’er](sheng:identity) from Yunnan, made in 2007 from purple-bud leaf. The leaf was fried in a wok, rolled and [dried in the sun](sheng:making) as maocha. Because it was never hot-air dried, some of its own activity survived, and that is what lets the tea keep changing after it was pressed into a cake."
+        "label": "The making",
+        "text": "Purple King is a cake of [raw pu’er](sheng:identity) from Yunnan, made in 2007. Raw pu’er starts as leaf from Yunnan’s large-leaf tea trees that is withered, fried in a wok, rolled and then [dried in the sun](sheng:making) over a couple of days. The wok stops most of the leaf’s own enzymes but not all of them, and since the leaf is never hot-air dried, the activity that survives is what lets the cake keep changing long after it is pressed. [Pressing](sheng:pressing) shapes that change too, because a tight, large cake moves more slowly than a loose or small one."
       },
       {
         "layer": "age",
-        "text": "At nineteen years it sits right at the threshold the trade argues over: some call a raw pu’er [aged](sheng:ageing) at ten years, and many wait for twenty. How far it has travelled depends on its [storage](sheng:storage), since heat and humidity set the pace, and on its [pressing](sheng:pressing), because a tight cake changes more slowly than a loose one."
+        "label": "The years",
+        "text": "This cake is nineteen years old. The trade does not agree where [aged](sheng:ageing) begins for raw pu’er: some put it at ten years and many wait for twenty or more, so this one has passed the first mark and is close to the second. How fast a cake travels depends on how it was pressed and how it has been kept. Raw pu’er changes through slow oxidation and through microbes, so heat and humidity set the pace: the warm, humid stores of Hong Kong and Guangdong move it quickly, and [dry, cool stores](sheng:storage) such as Kunming’s move it slowly. Chinese medicine counts young raw pu’er as cold, and years of slow change are [said to turn that cold into a soft warmth](sheng:ageing-tcm)."
       }
     ],
     "notice": {
@@ -40,6 +42,8 @@
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -54,6 +58,10 @@
       "rev": 1
     },
     {
+      "claimId": "sheng:pressing",
+      "rev": 1
+    },
+    {
       "claimId": "sheng:ageing",
       "rev": 1
     },
@@ -62,8 +70,8 @@
       "rev": 1
     },
     {
-      "claimId": "sheng:pressing",
-      "rev": 1
+      "claimId": "sheng:ageing-tcm",
+      "rev": 2
     },
     {
       "claimId": "sheng:notice-aged",
@@ -72,5 +80,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-25T23:18:55.819Z"
+  "approvedAt": "2026-12-16T15:34:53.861Z"
 }
