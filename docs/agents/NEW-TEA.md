@@ -6,6 +6,8 @@ to be published and good to go." This is the one checklist for that. Each step
 names the file that owns its detail; change the detail there, and change the step
 here only when the order or the owner changes. Add what each new tea teaches.
 
+The whole path from first contact to the shop, seen from Adrian's side, is in [the tea path walk](TEA-PATH-WALK.md).
+
 Adrian's part: a photo of the package, what he paid and for how much, how much he
 has, how it travelled, his words about it, his photos, and his yes. Everything
 else is looked up. Ask at most three plain questions at a time, no option lists.
