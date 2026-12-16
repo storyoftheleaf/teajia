@@ -3921,7 +3921,9 @@ body:has(.commerce-dock) .site-footer {
 @media (min-width: 1024px) {
   body:has(.commerce-dock) .cart-toast,
   body:has(.commerce-dock) .toast-stack {
-    bottom: calc(env(safe-area-inset-bottom, 0px) + 76px);
+    /* Clears the bar at its measured height (the price list grows it while
+       open); 56px is the bar at rest when nothing has measured it. */
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 12px + var(--order-dock-h, 56px) + var(--space-2));
   }
 }
 
