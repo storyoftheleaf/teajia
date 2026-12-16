@@ -139,15 +139,17 @@ test('a verified account lookup opens the seat only when it returns a token', as
   const initialLookup = page.waitForResponse(`**/api/events/${event.slug}/find-rsvp`);
   await page.goto(eventPath);
   await initialLookup;
-  await page.getByRole('button', { name: 'Find my seat' }).click();
+  // Signed in, Find my seat asks the account in the one tap. An account with no
+  // seat here gets the sheet, which says so and asks for the number or email used.
+  const findMySeat = page.getByRole('button', { name: 'Find my seat' });
+  await findMySeat.click();
   const recovery = page.getByRole('dialog', { name: 'Find my seat' });
-  await expect(recovery.getByText('Looking up your seat for')).toBeVisible();
-  const find = recovery.getByRole('button', { name: 'Find my seat' });
-  await find.click();
-  await expect(recovery.getByRole('alert')).toHaveText('Something went wrong. Please try again.');
+  await expect(recovery.getByText('No seat here under fixture@example.com')).toBeVisible();
   await expect(page).toHaveURL(eventPath);
 
-  await find.click();
+  await recovery.getByRole('button', { name: 'Close' }).first().click();
+  await expect(recovery).toBeHidden();
+  await findMySeat.click();
   await expect(page).toHaveURL(`/m/${seatToken}`);
   await expect(page.getByText('Your seat is confirmed')).toBeVisible();
 });
