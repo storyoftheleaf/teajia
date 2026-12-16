@@ -574,7 +574,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
                 {showWaitlist && <p className="subtitle mb-4">The table is full. Ask for a place on the waiting list.</p>}
                 <Suspense fallback={null}>
                   <RSVPFormSheet slug={slug} onClose={() => undefined}
-                    accountLocationCountry={(event as any).account_location_country}
+                    accountLocationCountry={(event as any).account_location_country} timezone={ev.timezone}
                     requiresApproval={!isInstantConfirm} door={door} title={ev.title}
                     inline={{
                       waitlist: showWaitlist,
@@ -1226,7 +1226,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
       {/* RSVP Form Sheet */}
       {showRSVP && slug && (
         <Suspense fallback={null}>
-          <RSVPFormSheet slug={slug} onClose={() => { setShowRSVP(false); setSeatLookups(n => n + 1); }} accountLocationCountry={(event as any).account_location_country} requiresApproval={!isInstantConfirm} door={door} title={ev.title} />
+          <RSVPFormSheet slug={slug} onClose={() => { setShowRSVP(false); setSeatLookups(n => n + 1); }} accountLocationCountry={(event as any).account_location_country} timezone={ev.timezone} requiresApproval={!isInstantConfirm} door={door} title={ev.title} />
         </Suspense>
       )}
 

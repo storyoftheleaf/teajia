@@ -10,6 +10,7 @@ import { useAuth } from '../../hooks/useAuth';
 import type { RSVPFormData, ContactMethod, RSVPResponse, SessionDoor } from '../../types/events';
 import { seatKeyFor } from '../../lib/seatKey';
 import { PhoneNumberInput } from '../shared/PhoneNumberInput';
+import { dialCountryForTable } from '../../lib/dialCodes';
 import { Button } from '../shared/Button';
 import { ShareLinkRow } from '../shared/ShareLinkRow';
 import { anyoneHostsOpen } from '../../lib/anyoneHosts';
@@ -18,6 +19,8 @@ interface RSVPFormSheetProps {
   slug: string;
   onClose: () => void;
   accountLocationCountry?: string;
+  /** The table's time zone: with the shop's country, it says which country the phone field opens on. */
+  timezone?: string | null;
   requiresApproval?: boolean;
   /** A hosted table's door. At 'link' a name is enough and the seat is the guest's at once. */
   door?: SessionDoor;
@@ -37,7 +40,7 @@ interface RSVPFormSheetProps {
   };
 }
 
-const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLocationCountry, requiresApproval = true, door = null, title, inline }) => {
+const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLocationCountry, timezone, requiresApproval = true, door = null, title, inline }) => {
   const byLink = door === 'link';
   const [seatKey] = useState(() => seatKeyFor(slug));
   const [copied, setCopied] = useState(false);
@@ -316,6 +319,7 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
                   {formData.contactMethod === 'whatsapp' ? (
                     <div>
                       <PhoneNumberInput id="rsvp-phone" value={phone} onChange={setPhone} label="WhatsApp number"
+                        openOn={dialCountryForTable({ country: accountLocationCountry, timezone })}
                         required={contactRequired} invalid={contactRequired && contactValue.trim().length === 0} />
                       <button
                         type="button"
