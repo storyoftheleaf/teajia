@@ -120,7 +120,7 @@ practice**, never tiers:
 - **Stated preference** (the quiz) → **observed behavior** (Tasting Journal entries, purchases, event
   attendance) → a **truer, self-correcting profile**.
 - That growth is made visible through the existing **Journey / Passport** surfaces
-  (`/account/journey`, `/passport/:token`) — a record of becoming, not a leaderboard.
+  (`/account/journey`, `/account/sits`) — a record of becoming, not a leaderboard.
 - The incentive to keep it current is the same as keeping a journal: to witness your own palate
   change. Sharper recommendations and a tea master who knows you better follow naturally.
 
