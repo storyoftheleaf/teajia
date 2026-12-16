@@ -52,6 +52,9 @@ export interface CustomerOrderDetail {
   created_at: string;
   payment_date: string | null;
   fulfilled_at: string | null;
+  /** Where the shop is sending it and the carrier's number, once the shop wrote them. */
+  shipping_destination?: string | null;
+  tracking_number?: string | null;
   refund_required?: boolean;
   refunded_usd?: number;
   refund_due_usd?: number;

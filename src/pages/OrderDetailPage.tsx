@@ -137,7 +137,7 @@ export default function OrderDetailPage() {
                   <div className="min-w-0">
                     <p className="text-ui-14 text-tea-text break-words">{item.name}</p>
                     <p className="text-ui-12 text-tea-text-sec mt-1">
-                      {item.quantity}{item.quantity_unit === 'unit' ? ' pieces' : 'g'} × {formatOrderAmount(item.unit_price_usd, order.currency, rates)}
+                      {item.quantity}{item.quantity_unit === 'unit' ? (item.quantity === 1 ? ' piece' : ' pieces') : 'g'} × {formatOrderAmount(item.unit_price_usd, order.currency, rates)}
                     </p>
                     {/* Buy again opens the tea's own shop page (home board, shop-4). A tea the shop no longer has is asked about instead. */}
                     {item.product_id && (item.available === false ? (
@@ -166,6 +166,14 @@ export default function OrderDetailPage() {
             {order.shipping_quote_status === 'requested' ? <p className="text-ui-13 text-tea-text-sec">Shipping is quoted and charged separately later.</p> : <div data-testid="shipping-total" className="flex justify-between gap-4 text-tea-text-sec"><span>Shipping</span><span>{formatOrderAmount(order.shipping_amount_usd, order.currency, rates)}</span></div>}
             <div className="flex justify-between gap-4 border-t border-tea-border pt-3 text-tea-text font-semibold"><span>Total</span><span>{formatOrderAmount(order.total_amount_usd, order.currency, rates)}</span></div>
           </section>
+
+          {/* Where it is going and the carrier's number, as the order status page says them. */}
+          {(order.shipping_destination || order.tracking_number) && (
+            <section aria-label="Delivery" className="space-y-1" data-testid="order-delivery">
+              {order.shipping_destination && <p className="text-ui-13 text-tea-text-sec break-words">Delivery: {order.shipping_destination}</p>}
+              {order.tracking_number && <p className="text-ui-13 text-tea-text-sec break-words">Tracking: {order.tracking_number}</p>}
+            </section>
+          )}
 
           {/* No heading around this: the block renders nothing when there is no
               stage and no way to pay, and a standing heading would announce an
