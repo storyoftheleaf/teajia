@@ -5,6 +5,8 @@ export interface MyNeedsYou {
   waiting: number;
   /** A seat offered from a waiting list, theirs to claim until `until`. */
   seat_offers: Array<{ id: string; title: string; slug: string; event_date: string; timezone: string | null; photo: string | null; until: string }>;
+  /** A table they hold a seat at whose day or hour changed, until they look; `id` is their seat, `event_date` the new time. */
+  table_moves: Array<{ id: string; title: string; slug: string; event_date: string; timezone: string | null }>;
   /** Photographs guests offered to a table they host, waiting for include or pass. */
   guest_photos: Array<{ table_id: string; title: string; event_date: string; timezone: string | null; count: number }>;
   /** Teas guests asked for at a table they host, unanswered. */

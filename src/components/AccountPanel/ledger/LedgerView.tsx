@@ -13,7 +13,8 @@ import { api, type HostedTableSummary } from '../../../lib/api';
 import { MY_SEATS_KEY, pastSeatPath, type MySeat } from '../../../lib/mySeatsTypes';
 import { fetchMySeats } from '../../../lib/mySeatsApi';
 import { useMyNeedsYou, NEEDS_YOU_POLL_MS } from '../../../hooks/useNeedsYouWaiting';
-import { markTaggedSeen } from '../../../lib/myNeedsYouApi';
+import { markMovedSeen, markTaggedSeen } from '../../../lib/myNeedsYouApi';
+import { dayWords as tableDayWords, tableClock } from '../../../lib/tableWords';
 import { MY_NEEDS_YOU_KEY } from '../../../lib/myNeedsYouTypes';
 import { recapPath } from '../../../lib/publicSitConnections';
 import { yourTablePlaceOpen } from '../../../lib/yourTablePlace';
@@ -99,6 +100,17 @@ function whenWord(iso: string, timeZone?: string | null): string {
 }
 
 /** A deadline as a guest reads it: "6 pm today", else "6 pm Sat 19 Dec". */
+/**
+ * A moved table's new day and hour on the table's own clock, short enough for the row's second line on a
+ * phone: "Moved: Sat, 4:00 pm". The tile beside it carries the date, and the invitation the whole sentence.
+ */
+export function movedWhen(iso: string, timeZone?: string | null): string {
+  const clock = tableClock(iso, timeZone || 'UTC');
+  const [hour, minute] = clock.time.split(':').map(Number);
+  const weekday = tableDayWords(clock.date).slice(0, 3);
+  return `Moved: ${weekday}, ${((hour + 11) % 12) + 1}:${String(minute).padStart(2, '0')} ${hour < 12 ? 'am' : 'pm'}`;
+}
+
 function heldUntil(iso: string, timeZone?: string | null): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return 'soon';
@@ -270,6 +282,21 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
       />
     );
   });
+  // A table the person holds a seat at moved to a new day or hour (worker/src/tableMoved.ts): shown until they look.
+  const movedAsks = (needsYou.data?.table_moves ?? []).map(moved => {
+    const invitation = `/event/${encodeURIComponent(moved.slug)}`;
+    const seen = () => { void markMovedSeen(moved.id).then(() => queryClient.invalidateQueries({ queryKey: MY_NEEDS_YOU_KEY })).catch(() => undefined); };
+    return (
+      <LedgerAsk
+        key={`moved-${moved.id}`}
+        testId="ledger-ask-moved"
+        tile={<LedgerTile mark={dayMark(moved.event_date, moved.timezone)} />}
+        title={moved.title}
+        note={movedWhen(moved.event_date, moved.timezone)}
+        actions={[{ label: 'See', to: invitation, onClick: seen, primary: true }]}
+      />
+    );
+  });
   const taggedAsks = (needsYou.data?.tagged ?? []).map(photo => {
     const path = recapPath(photo.slug);
     const seen = () => { void markTaggedSeen(photo.id).then(() => queryClient.invalidateQueries({ queryKey: MY_NEEDS_YOU_KEY })).catch(() => undefined); };
@@ -298,7 +325,7 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
       }]}
     />
   ));
-  const forYou = [...seatOffers, ...taggedAsks, ...connectAsks, ...payAsks];
+  const forYou = [...seatOffers, ...movedAsks, ...taggedAsks, ...connectAsks, ...payAsks];
 
   const atTables = [
     ...(setupNext && readiness ? [

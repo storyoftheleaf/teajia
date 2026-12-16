@@ -33,6 +33,7 @@ import { pushDeviceRoutes } from './pushDevices';
 import { appSignInDone, appSignInError, appSignInReturn, exchangeAppSignIn, readAppSignIn } from './appSignIn';
 import { sendApns, type ApnsEnv } from './apnsPush';
 import { NEEDS_YOU_MAIL_CRON, sendNeedsYouMail } from './needsYouMail';
+import { sendTableMovedMail } from './tableMoved';
 import { readNeedsCost } from './needsCost';
 import { pourSitRoutes } from './pourSit';
 import { isNamedPourer, tablePourRoutes } from './tablePour';
@@ -36775,13 +36776,16 @@ const requestHandler = {
   },
 
   async scheduled(event: ScheduledEvent, env: Env, _ctx: ExecutionContext): Promise<void> {
-    // The five-minute tick writes Your Table's Needs you emails and phone alerts, and nothing else.
+    // The five-minute tick writes Your Table's Needs you emails and phone alerts, and tells guests of a table that moved; nothing else.
     if (event.cron === NEEDS_YOU_MAIL_CRON) {
       try {
         await sendNeedsYouMail(env.DB, (to, subject, html) => sendEmail(env, to, subject, html), env.APP_URL || 'https://www.teajia.com',
           new Date(), (device, note) => sendApns(env, device, note));
       }
       catch (error) { console.error('Needs you email tick failed', error); }
+      // A table whose day or hour changed: guests with no account hear by email on the same tick (tableMoved.ts).
+      try { await sendTableMovedMail(env.DB, (to, subject, html) => sendEmail(env, to, subject, html), env.APP_URL || 'https://www.teajia.com'); }
+      catch (error) { console.error('Table moved email tick failed', error); }
       return;
     }
     try { await retryKeptPhotoCleanup(env.DB, env.ATLAS_BUCKET); }
