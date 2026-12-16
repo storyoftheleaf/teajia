@@ -138,7 +138,7 @@ function SitRecap({ recap, deviceKey, credential, onAddToCart, onKept }: {
       )}
       {(recap.recap_slug || recap.seat === 'yours') && (
         <nav aria-label="From here" className="mt-4 flex flex-wrap items-center gap-2">
-          {recap.recap_slug && <Link to={recapPath(recap.recap_slug)} className="btn-secondary tap-target">Session recap</Link>}
+          {recap.recap_slug && <Link to={recapPath(recap.recap_slug)} className="btn-secondary tap-target">The recap</Link>}
           {recap.seat === 'yours' && <Link to="/account/sits" className="btn-secondary tap-target">Your tables</Link>}
         </nav>
       )}
