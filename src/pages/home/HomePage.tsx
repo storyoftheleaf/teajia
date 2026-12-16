@@ -21,6 +21,7 @@ import type { PublicProduct } from '../../types';
 import { homeBarOpen } from '../../lib/homeBar';
 import { ComeToATable, FromTheTeaTable, HOME_LINES_TODAY, HOME_PHOTO, HomeFourDoors, TABLE_DOOR, TableDoorArrow, TeaHousesStrip } from './HomeLaunchFour';
 import { useTeaSpaceRooms } from '../../components/teaSpace/useTeaSpaceRooms';
+import { WhatThereIs } from '../../components/teaTable/WhatThereIs';
 import { mediaUrl } from '../../lib/mediaUrl';
 import { OFFERINGS_PATH } from '../../lib/routes';
 import { BAR_WORDS } from '../../components/navSections';
@@ -312,6 +313,8 @@ const HomePage: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => {
         {launchFour && <ComeToATable />}
         <HostTablePlate />
       </div>
+      {/* The rooms where tables are set, and the newest sit, so Home shows the places themselves (Adrian, 2026-12-16). */}
+      {launchFour && <WhatThereIs sits={1} rooms={3} people={false} label="Tea spaces" testId="home-rooms" className={`${EDGE} mt-10 px-6 sm:px-10`} />}
       {launchFour && <FromTheTeaTable edge={EDGE} />}
 
       {excerpts.length > 0 && (

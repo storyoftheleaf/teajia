@@ -83,7 +83,6 @@ const ResetPasswordPage = lazyWithRetry(() => import('./pages/ResetPasswordPage'
 const OrderStatusPage = lazyWithRetry(() => import('./pages/OrderStatusPage'));
 const JourneyPage = lazyWithRetry(() => import('./pages/JourneyPage'));
 const YourSitsPage = lazyWithRetry(() => import('./pages/YourSitsPage'));
-const PassportPage = lazyWithRetry(() => import('./pages/PassportPage'));
 const GuestInviteClaimPage = lazyWithRetry(() => import('./pages/GuestInviteClaimPage'));
 const SamplePage = lazyWithRetry(() => import('./pages/SamplePage'));
 const ShareCardPage = lazyWithRetry(() => import('./pages/ShareCardPage'));
@@ -129,7 +128,6 @@ const HostedTablePage = lazyWithRetry(() => import('./pages/HostedTablePage'));
 const PourInvitePage = lazyWithRetry(() => import('./pages/PourInvitePage'));
 const SessionPage = lazyWithRetry(() => import('./pages/SessionPage'));
 const JoinPage = lazyWithRetry(() => import('./pages/JoinPage'));
-const TableCardPage = lazyWithRetry(() => import('./pages/TableCardPage'));
 const TeaTagScanPage = lazyWithRetry(() => import('./pages/TeaTagScanPage'));
 const ShelfPage = lazyWithRetry(() => import('./pages/ShelfPage'));
 const EventsPage = lazyWithRetry(() => import('./pages/EventsPage'));
@@ -944,7 +942,7 @@ const AppContent = () => {
   // edge bands, so the shell adds no gutter. The shop's setup steps
   // (/store-launch-playbook?v=steps) keep the shell's padding.
   // The Tea spaces front page and each space's own page too, and Host a table's card (2026-12-04); Offerings' cover (2026-12-07).
-  const isTeaSpaceBandRoute = location.pathname === '/for-your-space' || location.pathname === '/tea-houses/visit' ||
+  const isTeaSpaceBandRoute = location.pathname === '/for-your-space' ||
     location.pathname === '/tea-houses' || location.pathname.startsWith('/tea-houses/space/') || location.pathname === '/tea-table' ||
     location.pathname === '/account/host' || location.pathname === OFFERINGS_PATH ||
     (location.pathname === '/store-launch-playbook' && new URLSearchParams(location.search).get('v') !== 'steps');
@@ -1322,7 +1320,7 @@ const AppContent = () => {
                 <Route path="/order/:ref" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><OrderStatusPage /></Suspense></ErrorBoundary>} />
                 <Route path="/reset-password" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><ResetPasswordPage /></Suspense></ErrorBoundary>} />
                 <Route path="/journey" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><JourneyPage /></Suspense></ErrorBoundary>} />
-                <Route path="/passport/:token" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><PassportPage /></Suspense></ErrorBoundary>} />
+                <Route path="/passport/:token" element={<Navigate to="/account/sits" replace />} />
                 <Route path="/invite/:token" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><GuestInviteClaimPage /></Suspense></ErrorBoundary>} />
                 <Route path="/s/:sampleId" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><SamplePage /></Suspense></ErrorBoundary>} />
                 <Route path="/share/:token" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><ShareCardPage /></Suspense></ErrorBoundary>} />
@@ -1330,7 +1328,7 @@ const AppContent = () => {
                 <Route path="/session/:id" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><SessionPage /></Suspense></ErrorBoundary>} />
                 <Route path="/join" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><JoinPage /></Suspense></ErrorBoundary>} />
                 <Route path="/join/:code" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><JoinPage /></Suspense></ErrorBoundary>} />
-                <Route path="/t/:token" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><TableCardPage /></Suspense></ErrorBoundary>} />
+                <Route path="/t/:token" element={<Navigate to="/account/sits" replace />} />
                 {/* A printed tea tag's QR (HTTPS://TEAJIA.COM/Q/V1T10): opens the tea in Curate. */}
                 <Route path="/q/:code" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><TeaTagScanPage /></Suspense></ErrorBoundary>} />
                 {/* Stock spine step 5: standalone public shelf. /u/ avoids the /t/:token collision. */}

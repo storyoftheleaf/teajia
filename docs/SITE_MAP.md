@@ -109,7 +109,7 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 | `/order/:ref` | OrderStatusPage |  |
 | `/reset-password` | ResetPasswordPage |  |
 | `/journey` | JourneyPage |  |
-| `/passport/:token` | PassportPage |  |
+| `/passport/:token` | redirect to `/account/sits` (2026-12-16) |  |
 | `/invite/:token` | GuestInviteClaimPage |  |
 | `/s/:sampleId` | SamplePage |  |
 | `/share/:token` | ShareCardPage |  |
@@ -117,10 +117,10 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 | `/session/:id` | SessionPage | Once completed, a link to Your tastings (`/account/journal`); nothing is added while people sit |
 | `/join` | JoinPage |  |
 | `/join/:code` | JoinPage |  |
-| `/t/:token` | TableCardPage |  |
+| `/t/:token` | redirect to `/account/sits` (2026-12-16) |  |
 | `/u/:slug` | ShelfPage |  |
 | `/find-a-table` |  | redirect to `/tea-houses` (2026-12-15) |
-| `/tea-houses/visit` | TeaHousesVisitPage | Public directory page, behind `TEA_HOUSES_OPEN` |
+| `/tea-houses/visit` | redirect to `/tea-houses` (2026-12-16) | Behind `TEA_HOUSES_OPEN` |
 | `/community` |  | redirect to `/tea-houses` |
 | `/store/:slug` | Storefront |  |
 | `/people/:slug` | ContributorProfilePage |  |
@@ -248,9 +248,7 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 
 ### /tea-houses/visit
 
-- Public page behind `TEA_HOUSES_OPEN`. Leads with the shown rooms to sit in (`TeaSpaceRoomBands` from `GET /api/tea-spaces`, as the tea spaces front does), each opening `/tea-houses/space/:id`; name, area and look only, never the address. Under them, the houses from `GET /api/network/stores`, which lists active public accounts with an active public product. No private saved tables or arrival details enter this directory.
-- Shows each house’s name, optional city, country, tagline, cover photograph and next public session. Each row opens `/store/:slug`. No map or distance sort.
-- `/spaces` redirects to `/tea-houses` (2026-12-16; its page is retired). `/find-a-table` and `/community` open `/tea-houses` (2026-12-15).
+- Folded into the tea spaces page (Adrian, 2026-12-16): the address opens `/tea-houses`. `/spaces` redirects to `/tea-houses` (2026-12-16). `/find-a-table` and `/community` open `/tea-houses` (2026-12-15).
 
 ### /store/:storeSlug
 - Location/Tea Master public storefront
@@ -426,13 +424,13 @@ All public (no auth required).
 | `/m/:magicToken` | Event guest link (pre-auth) | WIRED |
 | `/order/:ref` | Order status by reference | WIRED |
 | `/reset-password` | Password reset via token | WIRED |
-| `/passport/:token` | Event attendance proof | WIRED |
+| `/passport/:token` | Opens Your tables (old passport page retired 2026-12-16) | REDIRECT |
 | `/invite/:token` | Guest invite claim | WIRED |
 | `/s/:sampleId` | Sample detail | WIRED |
 | `/share/:token` | Social proof / attestation card | WIRED |
 | `/c/:slug` | Public collection by slug | WIRED |
 | `/session/:id` | Gathering detail by ID | WIRED |
-| `/t/:token` | Location/account card by token | WIRED |
+| `/t/:token` | Opens Your tables (old table-card page retired 2026-12-16) | REDIRECT |
 | `/journey` | Public journey view (deprecated; see /account/sits) | WIRED |
 | `/compass` | Tea preference quiz (member-gated) | WIRED (sync: PARTIAL) |
 
