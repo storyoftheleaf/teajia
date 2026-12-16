@@ -36,6 +36,9 @@ describe('critical and high hardening contracts', () => {
               return state.verification && state.user ? { ...state.verification, ...state.user, user_id: state.user.id } : null;
             }
             if (normalized.includes('from users where lower(email)')) return state.user;
+            if (normalized.startsWith('update identity_email_verifications set failed_attempts')) {
+              return state.verification.consumed_at ? null : { failed_attempts: ++state.verification.failed_attempts };
+            }
             return null;
           },
           async all() { const row = await this.first(); return { results: row == null ? [] : [row] }; },

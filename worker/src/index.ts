@@ -2061,14 +2061,20 @@ const handleVerifySignupEmail: Handler = async (request, env) => {
        AND NOT EXISTS (SELECT 1 FROM user_google_login_aliases alias WHERE alias.source_user_id = u.id)
        AND v.expires_at > datetime('now') ORDER BY v.created_at DESC, v.rowid DESC LIMIT 1`
   ).bind(email).first();
-  if (!challenge || Number(challenge.failed_attempts) >= 3) return restError(401, 'Invalid or expired verification code', 'verification_invalid');
-  const signupTokenValid = await verifyVerificationCode(body.signup_token, challenge.client_nonce_hash as string, env.VERIFICATION_CODE_SECRET || env.JWT_SECRET);
+  if (!challenge) return restError(401, 'Invalid or expired verification code', 'verification_invalid');
+  const signupTokenValid = await verifyVerificationCode(String(body.signup_token), challenge.client_nonce_hash as string, env.VERIFICATION_CODE_SECRET || env.JWT_SECRET);
   if (!signupTokenValid) return restError(401, 'Invalid or expired verification code', 'verification_invalid');
-  const valid = await verifyVerificationCode(body.code, challenge.code_hash as string, env.VERIFICATION_CODE_SECRET || env.JWT_SECRET);
+  // The guess is counted before it is compared (spendCodeAttempt), so a burst
+  // of guesses from the browser that holds the signup token gets three, not
+  // as many as arrive together.
+  const attempts = await spendCodeAttempt(env.DB, 'identity_email_verifications', challenge.id as string);
+  if (attempts === null) return restError(401, 'Invalid or expired verification code', 'verification_invalid');
+  const valid = await verifyVerificationCode(String(body.code), challenge.code_hash as string, env.VERIFICATION_CODE_SECRET || env.JWT_SECRET);
   if (!valid) {
-    await env.DB.prepare(`UPDATE identity_email_verifications SET failed_attempts = failed_attempts + 1,
-      consumed_at = CASE WHEN failed_attempts + 1 >= 3 THEN datetime('now') ELSE consumed_at END WHERE id = ?`)
-      .bind(challenge.id).run();
+    if (attempts >= VERIFICATION_CODE_ATTEMPTS) {
+      await env.DB.prepare(`UPDATE identity_email_verifications SET consumed_at = ? WHERE id = ? AND consumed_at IS NULL`)
+        .bind(new Date().toISOString(), challenge.id).run();
+    }
     return restError(401, 'Invalid or expired verification code', 'verification_invalid');
   }
   const verifiedAt = new Date().toISOString();
@@ -21696,6 +21702,63 @@ async function verifyVerificationCode(code: string, signatureHex: string, secret
   return crypto.subtle.verify('HMAC', await verificationHmacKey(secret), signature, new TextEncoder().encode(code));
 }
 
+const VERIFICATION_CODES_PER_HOUR = 5;
+const VERIFICATION_CODES_PER_DAY = 15;
+const VERIFICATION_CODE_ATTEMPTS = 3;
+
+/**
+ * Spend one of a code's three guesses, before the guess is looked at.
+ *
+ * The count used to be read, the code compared, and the count written back.
+ * Guesses sent at the same moment all read "0 so far" and were all compared,
+ * so three guesses was really as many as fit in one burst. Counting first, in
+ * one statement, means the fourth guess finds nothing to spend however the
+ * requests are timed. Returns how many have now been spent, or null when the
+ * code has none left (used, locked or not there).
+ */
+async function spendCodeAttempt(
+  db: D1Database,
+  table: 'verification_challenges' | 'identity_email_verifications',
+  challengeId: string,
+): Promise<number | null> {
+  const spent = await db.prepare(
+    `UPDATE ${table} SET failed_attempts = failed_attempts + 1
+     WHERE id = ? AND consumed_at IS NULL AND failed_attempts < ${VERIFICATION_CODE_ATTEMPTS}
+     RETURNING failed_attempts`
+  ).bind(challengeId).first<{ failed_attempts: number }>();
+  return spent ? Number(spent.failed_attempts) : null;
+}
+
+/**
+ * Check a code that was emailed by /api/verify/request, and use it up.
+ * 'ok' is answered once per code: the row is consumed in the same step.
+ */
+async function redeemEmailedCode(
+  env: Env, contact: string, purpose: 'signin' | 'event', code: string,
+): Promise<'ok' | 'invalid' | 'locked'> {
+  const challenge = await env.DB.prepare(
+    `SELECT id, code_hash, expires_at
+     FROM verification_challenges
+     WHERE contact_normalized = ? AND purpose = ? AND consumed_at IS NULL
+     ORDER BY created_at DESC LIMIT 1`
+  ).bind(contact, purpose).first<{ id: string; code_hash: string; expires_at: string }>();
+  if (!challenge || new Date(challenge.expires_at) <= new Date()) return 'invalid';
+  const attempts = await spendCodeAttempt(env.DB, 'verification_challenges', challenge.id);
+  if (attempts === null) return 'invalid';
+  const codeValid = await verifyVerificationCode(code, challenge.code_hash, env.VERIFICATION_CODE_SECRET || env.JWT_SECRET);
+  if (!codeValid) {
+    if (attempts < VERIFICATION_CODE_ATTEMPTS) return 'invalid';
+    await env.DB.prepare(
+      `UPDATE verification_challenges SET consumed_at = datetime('now') WHERE id = ? AND consumed_at IS NULL`
+    ).bind(challenge.id).run();
+    return 'locked';
+  }
+  const consumed = await env.DB.prepare(
+    `UPDATE verification_challenges SET consumed_at = datetime('now') WHERE id = ? AND consumed_at IS NULL`
+  ).bind(challenge.id).run();
+  return consumed.meta?.changes ? 'ok' : 'invalid';
+}
+
 // POST /api/verify/request
 const handleVerifyRequest: Handler = async (request, env) => {
   const verifyIp = request.headers.get('CF-Connecting-IP') || 'unknown';
@@ -21722,6 +21785,30 @@ const handleVerifyRequest: Handler = async (request, env) => {
     return new Response(JSON.stringify({
       error: `Please wait ${retryAfter} second${retryAfter === 1 ? '' : 's'} before requesting another code`,
       retry_after: retryAfter,
+    }), { status: 429, headers: { 'Content-Type': 'application/json', 'Retry-After': String(retryAfter) } });
+  }
+
+  // One address is sent only so many codes. Each code allows three guesses, so
+  // without this a script asking every minute gets thousands of guesses a day
+  // at one person's sign-in, and fills their inbox while it does. The count
+  // is the stored challenges, so it holds across every isolate.
+  const sentLately = await env.DB.prepare(
+    `SELECT SUM(CASE WHEN created_at > datetime('now', '-1 hour') THEN 1 ELSE 0 END) AS last_hour,
+            COUNT(*) AS last_day,
+            CAST(strftime('%s', 'now') AS INTEGER) - CAST(strftime('%s', MIN(CASE WHEN created_at > datetime('now', '-1 hour') THEN created_at END)) AS INTEGER) AS oldest_hour_age
+     FROM verification_challenges
+     WHERE contact_normalized = ? AND purpose = ? AND created_at > datetime('now', '-1 day')`
+  ).bind(contact, purpose).first<{ last_hour: number | null; last_day: number | null; oldest_hour_age: number | null }>();
+  const hourFull = Number(sentLately?.last_hour || 0) >= VERIFICATION_CODES_PER_HOUR;
+  if (hourFull || Number(sentLately?.last_day || 0) >= VERIFICATION_CODES_PER_DAY) {
+    const retryAfter = hourFull ? Math.min(3600, Math.max(60, 3600 - Math.max(0, Number(sentLately?.oldest_hour_age) || 0))) : 3600;
+    return new Response(JSON.stringify({
+      error: hourFull
+        ? `Too many codes were sent to this address. Try again in ${Math.ceil(retryAfter / 60)} minutes.`
+        : 'Too many codes were sent to this address today. Try again tomorrow.',
+      code: 'too_many_codes',
+      retry_after: retryAfter,
+      retryable: false,
     }), { status: 429, headers: { 'Content-Type': 'application/json', 'Retry-After': String(retryAfter) } });
   }
 
@@ -21777,33 +21864,10 @@ const handleVerifyConfirm: Handler = async (request, env) => {
   if (!contact || !body.code) return json({ error: 'contact and code are required' }, 400);
   if (!['signin', 'event'].includes(purpose)) return json({ error: 'purpose must be signin or event' }, 400);
 
-  const challenge = await env.DB.prepare(
-    `SELECT id, code_hash, expires_at, failed_attempts, consumed_at
-     FROM verification_challenges
-     WHERE contact_normalized = ? AND purpose = ? AND consumed_at IS NULL
-     ORDER BY created_at DESC LIMIT 1`
-  ).bind(contact, purpose).first();
   const genericError = { error: 'Invalid or expired verification code' };
-  if (!challenge || Number(challenge.failed_attempts) >= 3 || new Date(challenge.expires_at as string) <= new Date()) return json(genericError, 401);
-  const codeValid = await verifyVerificationCode(body.code, challenge.code_hash as string, env.VERIFICATION_CODE_SECRET || env.JWT_SECRET);
-  if (!codeValid) {
-    const nextFailedAttempts = Number(challenge.failed_attempts) + 1;
-    await env.DB.prepare(
-      `UPDATE verification_challenges
-       SET failed_attempts = failed_attempts + 1,
-           consumed_at = CASE WHEN failed_attempts + 1 >= 3 THEN datetime('now') ELSE consumed_at END
-       WHERE id = ? AND consumed_at IS NULL`
-    ).bind(challenge.id).run();
-    return nextFailedAttempts >= 3
-      ? json({ error: 'Too many attempts. Please request a new code.' }, 429)
-      : json(genericError, 401);
-  }
-  const consumed = await env.DB.prepare(
-    `UPDATE verification_challenges SET consumed_at = datetime('now')
-     WHERE id = ? AND code_hash = ? AND consumed_at IS NULL
-       AND expires_at > datetime('now') AND failed_attempts < 3`
-  ).bind(challenge.id, challenge.code_hash).run();
-  if (!consumed.meta?.changes) return json(genericError, 401);
+  const redeemed = await redeemEmailedCode(env, contact, purpose, String(body.code));
+  if (redeemed === 'locked') return json({ error: 'Too many attempts. Please request a new code.' }, 429);
+  if (redeemed !== 'ok') return json(genericError, 401);
 
   if (purpose === 'signin') {
     let user = await env.DB.prepare(`SELECT id, email, username, name, role, platform_role, session_version, email_verified_at FROM users WHERE lower(email) = lower(?) AND ${independentLogin} LIMIT 1`).bind(contact).first();
