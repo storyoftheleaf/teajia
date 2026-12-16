@@ -183,4 +183,8 @@ Each names what to merge or add, where, its size, and whether Adrian would see a
 2. **List in Shop waits for the entry, but starting it must be easy** ("it needs to be easy to activate and write it out rather than waiting forever"). The button offers to start the writing in one tap, and "list it anyway" stays the way through.
 3. **His note starts from words he already spoke** (he went with the recommendation). The tea-story skill reads the tea's spoken notes first; he still picks the version.
 
-Shipped from the ranked builds: 2 ("Write it up" now opens the Stock page's Introduction with the cursor in it, `?part=story`).
+Shipped from the ranked builds:
+- 1, the sums: the Stock page's price note is the sum itself ("Leaf $a × 3 + shipping $b = $c / g"), says when the batch weight is what is missing, and Curate's preview prices by the shop's default service (the boat), as the shelf does (`useNewTeaFreight`).
+- 2: "Write it up" opens the Stock page's Introduction with the cursor in it (`?part=story`).
+- 4, one gate: the Stock page's listing buttons keep set_tea_visibility's rule, with Write it now and List it anyway (`worker/src/wisdomEntryRequests.ts`).
+- 7: the tea-story skill starts his note from his Curate notes.

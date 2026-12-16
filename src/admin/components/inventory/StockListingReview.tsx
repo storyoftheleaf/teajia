@@ -21,7 +21,7 @@ import { useAppStore } from '../../../lib/store';
 import { effectivePurpose } from './domain';
 import { useListingEntry } from './useListingEntry';
 import { useQueryClient } from '@tanstack/react-query';
-import { api } from '../../../lib/api';
+import { wisdomEntryApi } from '../../../lib/wisdomEntryApi';
 import { refreshCommerceQueries } from '../../../lib/refreshCommerce';
 
 type PublicationProps = Omit<ComponentProps<typeof StockPublication>, 'product'>;
@@ -96,7 +96,7 @@ function ListingContents({ product, entryId, applyWording, publication }: {
   const entry = useListingEntry(product.id, product.type);
   const queryClient = useQueryClient();
   const listAnyway = async (gate: 'isPublic' | 'shownInShop') => {
-    await api.products.listWithoutEntry(product.id, gate);
+    await wisdomEntryApi.listWithoutEntry(product.id, gate);
     await refreshCommerceQueries(queryClient, undefined, { changedProductIds: [product.id] });
   };
 

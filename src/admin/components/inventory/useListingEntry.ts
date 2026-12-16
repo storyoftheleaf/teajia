@@ -1,5 +1,5 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { api } from '../../../lib/api';
+import { wisdomEntryApi } from '../../../lib/wisdomEntryApi';
 import { useWisdomEntryIds } from '../../../components/curate/useWisdomEntryIds';
 import { useAppStore } from '../../../lib/store';
 
@@ -19,13 +19,13 @@ export function useListingEntry(productId: string | undefined, type: string | nu
   const written = !!productId && !!ids?.has(productId);
   const requests = useQuery({
     queryKey: ['wisdom-entry-requests', accountId],
-    queryFn: () => api.products.wisdomEntryRequests(),
+    queryFn: () => wisdomEntryApi.open(),
     enabled: enabled && !!productId && !teaware && !!ids && !written,
     staleTime: 60_000,
   });
   if (!enabled || !productId || teaware || !ids) return null;
   const request = async () => {
-    await api.products.requestWisdomEntry(productId);
+    await wisdomEntryApi.request(productId);
     await queryClient.invalidateQueries({ queryKey: ['wisdom-entry-requests', accountId] });
   };
   if (written) return { state: 'written', request };
