@@ -2,7 +2,6 @@
 import React, { useState, useMemo } from 'react';
 import { Icons } from '../Icons';
 import { AnimatePresence } from 'framer-motion';
-import { Heart } from 'lucide-react';
 import { useAppStore } from '../../lib/store';
 import { useInventory } from '../../context/InventoryContext';
 import type { InventoryItem } from '../../types';
@@ -10,6 +9,7 @@ import { useShopPrice } from '../shop/shopPrice';
 import { TastingSession, type TastingItem } from '../tasting/TastingSession';
 import { ListShell } from './primitives';
 import { SendAsCollection } from '../shop/SendAsCollection';
+import { WhatThereIs, tableDoors } from '../teaTable/WhatThereIs';
 
 interface MyCollectionProps {
   onBack: () => void;
@@ -73,19 +73,15 @@ export const MyCollection: React.FC<MyCollectionProps> = ({ onBack, onViewItem }
     </button>
   );
 
-  // Empty state, §19 pattern: 28px Lucide icon, font-display headline,
-  // text-ui-12 body. No decorative illustrations.
+  // With nothing saved, the one way to start, then what there is to see.
   if (favoriteItems.length === 0) {
     return (
       <div className="animate-[fadeIn_0.3s_ease-out]">
         {BackButton}
-        <div className="flex flex-col items-center text-center max-w-sm mx-auto py-20 px-6">
-          <Heart size={28} strokeWidth={1.25} className="text-tea-text-dim" />
-          <h3 className="font-display text-ui-17 text-tea-text mt-4">No favorites yet</h3>
-          <p className="text-ui-12 text-tea-text-sec leading-relaxed mt-2">
-            Tap the heart icon on any tea in the shop to start building your collection.
-          </p>
-        </div>
+        <p className="text-ui-14 text-tea-text-sec leading-relaxed">
+          Tap the heart icon on any tea in the shop to start building your collection.
+        </p>
+        <WhatThereIs rooms={1} doors={tableDoors()} />
       </div>
     );
   }

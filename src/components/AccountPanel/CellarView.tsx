@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from 'react-router-dom';
-import { Package, Plus, Trash2, MapPin, X, Loader2, Store, ExternalLink, Pencil, Check, Star } from 'lucide-react';
+import { Plus, Trash2, MapPin, X, Loader2, Store, ExternalLink, Pencil, Check, Star } from 'lucide-react';
 import { api, type CellarItem, type ChestSourceInput, type ShelfOfferInput } from '../../lib/api';
 import { tasteChestTeaPath } from '../../lib/teaChestTypes';
 import { buildPublicProductHref } from '../../lib/publicProductNavigation';
@@ -20,6 +20,7 @@ import { PhoneNumberInput } from '../shared/PhoneNumberInput';
 
 import { enteredNumber } from '../../admin/productUpdatePayload';
 import { formatPersonalTeaMoney, readPersonalTeaMoney } from '../../lib/personalTeaMoney';
+import { WhatThereIs, tableDoors } from '../teaTable/WhatThereIs';
 import { emptyMoneyFields, TeaChestMoneyFields } from './TeaChestMoneyFields';
 
 const chestField = 'min-w-0 rounded-md border border-tea-border bg-tea-bg px-3 py-2 text-ui-14 text-tea-text placeholder:text-tea-text-dim focus:border-tea-gold focus:outline-none';
@@ -503,10 +504,7 @@ export const CellarView: React.FC<CellarViewProps> = ({ embedded = false }) => {
           </button>
         </div>
       ) : items.length === 0 ? (
-        <div className="flex flex-col items-center text-center py-10 text-tea-text-sec">
-          <Package size={28} className="text-tea-text-dim mb-2" />
-          <p className="text-ui-14">Your Tea Chest is empty.</p>
-        </div>
+        <div data-testid="tea-chest-onward"><WhatThereIs rooms={1} doors={tableDoors()} /></div>
       ) : visibleItems.length === 0 ? (
         <p className="text-ui-14 text-tea-text-sec">{search ? 'No teas match your filter.' : 'You have no teas for sale.'}</p>
       ) : (

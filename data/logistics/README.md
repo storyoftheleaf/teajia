@@ -24,6 +24,10 @@ The block between the two `---` lines is read by the map. Keep each value to one
 
 The body is the notes: what was learnt, from whom, and the sources for any rule. A rule that may have changed says when it was checked.
 
+## Lane names join regions
+
+A lane's `id` is `<from>-<to>`, using the region ids in `shared/shipRegions.ts` (bali, australia, china, hongkong, taiwan, us, pickup). Each stock place says which region it is in (Edit places in a tea's stock panel, or `save_stock_place` with `region`), and a seller's region comes from their contact's country. So a tea finds every lane that leaves where it physically is: the stock panel's **Where it can go** lists, for each place a buyer can be, the places holding it and the seller, with the lane's lead way, cost, days and smallest order (`src/admin/logisticsMap/teaReach.ts`). A new lane must keep this naming, or it is never offered.
+
 ## Ways and fulfilment
 
 The same lane can be sent several ways, each with its own costs and troubles: the official post (Pos Indonesia, China Post ePacket, Australia Post), a courier (DHL, FedEx), a forwarder or logistics company (often with a minimum, sometimes all in), a fulfilment warehouse that holds stock and sends each order, or a suitcase. Write each as a `way`.

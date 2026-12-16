@@ -1,4 +1,5 @@
 import { listingNeedsEntryRefusal, readWisdomEntryRequests, requestWisdomEntry } from './wisdomEntryRequests';
+import { withVisitorAddress } from './visitorAddress';
 import { PUBLIC_PRODUCT_BASE_SQL, PUBLIC_PRODUCT_DETAIL_STATUS_SQL, PUBLIC_PRODUCT_LINK_SQL } from './publicProductSql';
 import { casualSitPublicationRoutes } from './casualSitPublications';
 import { voidStockReturnStatements } from './voidStockReturn';
@@ -385,6 +386,8 @@ interface Env extends WorkerReleaseEnv, PayPalSandboxEnv, PayPalLiveEnv, Shippin
   // the inbound request origin when unset (correct for local dev on localhost).
   // → Register `${OAUTH_REDIRECT_ORIGIN}/api/auth/google/callback` in Google Cloud.
   OAUTH_REDIRECT_ORIGIN?: string;
+  // Shared with the site's API proxy; lets it say which visitor sent a request (visitorAddress.ts).
+  TEAJIA_PROXY_KEY?: string;
   // Optional — set to 'true' to enable hard-coded dev admin credentials
   // Optional — set to 'true' to echo verification codes in /api/verify/request
   // responses (local dev only; WhatsApp/email delivery is not built yet).
@@ -680,10 +683,19 @@ function fromHex(hex: string): string {
   return new TextDecoder().decode(bytes);
 }
 
-async function signOAuthState(secret: string, returnPath = '/signin'): Promise<string> {
+// A sign-in started in a browser carries that browser's own nonce, signed into
+// the state and handed back beside the token, so the site can refuse a token
+// from a Google sign-in somebody else started (a crafted callback link).
+const OAUTH_NONCE = /^[A-Za-z0-9_-]{16,64}$/;
+function oauthStateNonce(state: string): string | null {
+  const nonce = state.split('.')[2] ?? '';
+  return OAUTH_NONCE.test(nonce) ? nonce : null;
+}
+
+async function signOAuthState(secret: string, returnPath = '/signin', nonce?: string | null): Promise<string> {
   const ts = Date.now().toString(16);
   const ret = toHex(returnPath);
-  const payload = `${ts}.${ret}`;
+  const payload = nonce && OAUTH_NONCE.test(nonce) ? `${ts}.${ret}.${nonce}` : `${ts}.${ret}`;
   const key = await crypto.subtle.importKey(
     'raw', new TextEncoder().encode(secret),
     { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']
@@ -2803,7 +2815,7 @@ const handleGoogleAuth: Handler = async (request, env) => {
   // `origin` makes requests routed through another host send an unregistered
   // redirect_uri, which Google rejects with `redirect_uri_mismatch`.
   const redirectUri = `${(env.OAUTH_REDIRECT_ORIGIN || origin).replace(/\/$/, '')}/api/auth/google/callback`;
-  const state = await signOAuthState(env.JWT_SECRET, returnPath);
+  const state = await signOAuthState(env.JWT_SECRET, returnPath, url.searchParams.get('nonce'));
   const params = new URLSearchParams({
     client_id: env.GOOGLE_CLIENT_ID,
     redirect_uri: redirectUri,
@@ -2943,7 +2955,8 @@ const handleGoogleCallback: Handler = async (request, env) => {
 
   if (app) return appSignInDone(env.JWT_SECRET, app.challenge, app.returnPath, token);
   const destination = new URL(returnPath, appOrigin);
-  destination.hash = new URLSearchParams({ oauth_token: token }).toString();
+  const nonce = oauthStateNonce(state);
+  destination.hash = new URLSearchParams({ oauth_token: token, ...(nonce ? { oauth_nonce: nonce } : {}) }).toString();
   return Response.redirect(destination.toString(), 302);
 };
 
@@ -36974,7 +36987,8 @@ const sourceLockedHandler = {
 };
 
 export default {
-  fetch(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
+  fetch(incoming: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
+    const request = withVisitorAddress(incoming, env.TEAJIA_PROXY_KEY);
     if (!(env as any).SHARED_ALLOWANCE && (env as any).SHARED_ALLOWANCE_REQUIRED !== 'true') return sourceLockedHandler.fetch(request, env, ctx);
     return guardFetch(request, env, ctx, sourceLockedHandler, { project: 'teajia', classify: classifyTeajiaRequest }).then(response => noteAgentRefusal(request, response, env.DB, ctx));
   },
