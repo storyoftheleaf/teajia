@@ -71,6 +71,7 @@ import { curateManageModule } from './mcpTools/curateManage';
 import { curateQuoteTools } from './mcpTools/curateQuotes';
 import { curatePromotionTools } from './mcpTools/curatePromotion';
 import { teaPathTools } from './mcpTools/teaPathTool';
+import { atlasReadTools } from './mcpTools/atlasRead';
 import { curateDrivePhotosModule } from './mcpTools/curateDrivePhotos';
 import { supplierRenameTools } from './mcpTools/supplierRename';
 import { stockCountTools } from './mcpTools/stockCount';
@@ -7471,6 +7472,7 @@ const TOOL_MODULES: ToolModule[] = [
   curateQuoteTools,
   curatePromotionTools,
   teaPathTools,
+  atlasReadTools,
   curateDrivePhotosModule,
   supplierRenameTools,
   stockCountTools,

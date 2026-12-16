@@ -139,6 +139,16 @@ and prev/next from the issue file, so article files are served untouched.
 
 Every article credits its source (`Global Tea Hut, globalteahut.org`).
 
+## Agents: search and read (connector)
+
+`atlas_search` and `atlas_read` (`worker/src/mcpTools/atlasRead.ts`) let an
+agent research in the library: words over titles, authors, topics and the full
+text (the reader's own tokenizer and index), then one article as text without
+its pictures. Both run `canReadTeaAtlas` on the key's person first, so any other
+key gets the same "Not found" as a made-up id, and neither is on the public
+connector. What an agent reads is research only: a Wisdom page says it in our
+own words and credits the source, never copies it (Adrian, 2026-12-15).
+
 ## Adding or refreshing a source
 
 The input is the web package (format 1) built by Adrian's `tea-atlas` script at
