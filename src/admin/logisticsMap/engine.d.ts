@@ -45,9 +45,11 @@ export interface MapOptions {
   onNote?: (slot: HTMLElement | null, laneId: string | null) => void;
   /** A link inside the map was chosen (a seller's page): the page navigates. */
   onGo?: (href: string) => void;
+  /** A sheet opened (its id, e.g. route:cn-air) or closed (null): the page makes each a history step. */
+  onSheet?: (id: string | null) => void;
   reducedMotion?: boolean; view?: string;
 }
-export interface MapHandle { update(data: MapData): void; destroy(): void; flyTo(viewId: string): void }
+export interface MapHandle { update(data: MapData): void; destroy(): void; flyTo(viewId: string): void; /** Open the sheet a history step names (null closes), without onSheet. */ show(id: string | null): void }
 
 export function mountLogisticsMap(el: HTMLElement, data: MapData, opts?: MapOptions): MapHandle;
 export function applyFill(fills: MapFills, id: string, field: string, value: unknown): MapFills;
