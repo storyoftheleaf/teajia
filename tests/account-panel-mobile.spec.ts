@@ -411,7 +411,7 @@ const PUBLIC_ROUTES = [
   ['/account/orders',     'Order History'],
   ['/account/samples',    'Samples'],
   ['/account/collections','Shared Collections'],
-  ['/account/sits',       'Your sits'],
+  ['/account/sits',       'Your tables'],
   ['/account/settings',   'Settings'],
   ['/shop',               'Shop'],
   ['/read',               'Read'],

@@ -86,7 +86,7 @@ describe('with the new bar off, today less Craft', () => {
     expect(html).not.toContain('href="/craft"');
     expect(html).toContain('href="/read"');
     expect(html).toContain('href="/people"');
-    expect(html).toContain('href="/spaces"');
+    expect(html).toContain('href="/tea-houses"');
   });
 
   it('lights the same words for the same places as before', () => {
@@ -100,7 +100,7 @@ describe('with the new bar off, today less Craft', () => {
     const html = renderToStaticMarkup(
       <MemoryRouter><SiteMenu isOpen onClose={() => {}} onSearchClick={() => {}} onCartClick={() => {}} /></MemoryRouter>,
     );
-    for (const href of ['/events', '/people', '/spaces', '/wisdom', '/about']) expect(html).toContain(`href="${href}"`);
+    for (const href of ['/events', '/people', '/tea-houses', '/wisdom', '/about']) expect(html).toContain(`href="${href}"`);
     expect(html).not.toContain('Open a tea space');
   });
 

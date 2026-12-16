@@ -382,7 +382,7 @@ export const GlobalSearch: React.FC<GlobalSearchProps> = ({ isOpen, onClose }) =
 
     if (products.length > 0) groups.push({ label: 'Products', items: products });
     if (dbArticles.length > 0) groups.push({ label: 'Articles', items: dbArticles });
-    if (events.length > 0) groups.push({ label: 'Sessions', items: events });
+    if (events.length > 0) groups.push({ label: 'Tables', items: events });
     const of = (type: SearchResult['type']) => results.filter(r => r.type === type);
     if (of('space').length > 0) groups.push({ label: 'Tea spaces', items: of('space') });
     if (of('person').length > 0) groups.push({ label: 'People', items: of('person') });

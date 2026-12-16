@@ -58,8 +58,8 @@ export function TeaSaveTile({ year, name, saved, background, savedColor, onToggl
           className={`tea-save-tile${look}${saved && animateSave ? ' tea-save-tile-confirm' : ''}`}
           style={{ backgroundColor: background, '--tea-save-color': savedColor } as CSSProperties}
           aria-pressed={actionLabel ? undefined : saved}
-          aria-label={actionLabel ? `${actionLabel} ${name}` : `${saved ? 'Unsave' : 'Save'} ${name}`}
-          title={actionLabel ?? (saved ? 'Saved. Click to unsave' : 'Save tea')}
+          aria-label={actionLabel ? `${actionLabel} ${name}` : `${saved ? 'Stop keeping' : 'Keep'} ${name}`}
+          title={actionLabel ?? (saved ? 'Kept. Click to stop keeping' : 'Keep this tea')}
           onClick={event => {
             event.stopPropagation();
             if (hold.swallowClick()) return;
@@ -80,7 +80,7 @@ export function TeaSaveTile({ year, name, saved, background, savedColor, onToggl
             {actionLabel ?? (
               <>
                 {saved && <Check size={10} weight="bold" aria-hidden="true" />}
-                {saved ? 'Saved' : 'Save'}
+                {saved ? 'Kept' : 'Keep'}
               </>
             )}
           </span>

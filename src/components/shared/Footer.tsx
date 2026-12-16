@@ -29,7 +29,7 @@ function sections(): { name: string; to: string; links: FooterLinkItem[] }[] {
       name: BAR_WORDS.table,
       to: tableDoor(),
       links: [
-        { label: 'Sessions', to: '/events' },
+        { label: 'Tables', to: '/events' },
         { label: 'People', to: PUBLIC_REFERENCE_ROUTES.people },
         ...(teaSpacesDoor() ? [{ label: 'Tea spaces', to: teaSpacesDoor() as string }] : []),
         { label: 'Host a table', to: '/account/host' },

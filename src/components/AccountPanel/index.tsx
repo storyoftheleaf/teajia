@@ -598,7 +598,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
 
   const headerTitle =
     panelView === 'location-switcher' ? 'Switch table' :
-    panelView === 'events' ? 'Sessions' :
+    panelView === 'events' ? 'Tables' :
     panelView === 'signin' ? 'Sign In' :
     panelView === 'signup' ? 'Create Account' :
     panelView === 'journal' ? 'Tasting Journal' :

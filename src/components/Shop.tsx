@@ -60,7 +60,7 @@ const ALL_TABS = [
   { id: 'teaware', label: 'Teaware' },
   { id: 'sets', label: 'Sets' },
   // "Likes", the same word as the first row of the Save sheet (Adrian, 2026-12-05).
-  { id: 'collection', label: 'Likes' },
+  { id: 'collection', label: 'Kept' },
 ];
 
 // Sets is paused until there is something to put in it (Adrian, 2026-09-28;

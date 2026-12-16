@@ -133,7 +133,7 @@ test.describe('Your Table as a page, open', () => {
       await prepare(page, size);
       await page.goto('/account/sessions');
       const table = page.getByTestId('your-table-page');
-      await expect(table.getByRole('heading', { level: 1, name: 'Sessions' })).toBeVisible();
+      await expect(table.getByRole('heading', { level: 1, name: 'Tables' })).toBeVisible();
       await table.getByRole('button', { name: 'Past', exact: true }).click();
       await expect(page).toHaveURL(/\/account\/sessions\?when=past$/);
       await expect(table.getByText('No past sessions yet.')).toBeVisible();

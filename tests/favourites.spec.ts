@@ -106,7 +106,7 @@ test.describe('favourites, open', () => {
   test('an empty page says one plain sentence and links to Read and the shop', async ({ page }) => {
     await prepare(page, { articles: [], shopTeas: [], chest: {} });
     await page.goto('/account/favourites');
-    await expect(page.getByRole('heading', { level: 1, name: 'Favourites' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Kept teas' })).toBeVisible();
     await expect(page.getByText('Nothing kept yet.')).toBeVisible();
     await expect(page.getByRole('link', { name: 'Read' }).first()).toHaveAttribute('href', '/read');
     await expect(page.getByRole('link', { name: 'the shop' })).toHaveAttribute('href', '/shop');
@@ -215,7 +215,7 @@ test.describe('favourites, closed', () => {
   test('no page, no Keep and no favourite mark appear', async ({ page }) => {
     await prepare(page, { articles: [], shopTeas: [], chest: {} });
     await page.goto('/account/favourites');
-    await expect(page.getByRole('heading', { level: 1, name: 'Favourites' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { level: 1, name: 'Kept teas' })).toHaveCount(0);
 
     await page.goto(`/article/${ARTICLE.slug}`);
     await expect(page.getByTestId('immersive-article')).toBeVisible();

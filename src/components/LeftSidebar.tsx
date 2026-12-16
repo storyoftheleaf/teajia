@@ -275,7 +275,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
               <Link to="/people" className={`nav-rail-word ${footWord(currentPath.startsWith('/people'))}`} title="People">
                 People
               </Link>
-              <Link to="/spaces" className={`nav-rail-word ${footWord(currentPath === '/spaces')}`} title="Places">
+              <Link to="/tea-houses" className={`nav-rail-word ${footWord(currentPath === '/tea-houses')}`} title="Places">
                 Places
               </Link>
             </>

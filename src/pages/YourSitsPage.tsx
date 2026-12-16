@@ -62,7 +62,7 @@ export default function YourSitsPage() {
         <button type="button" onClick={back} className="btn-quiet tap-target" aria-label="Back">
           <ArrowLeft size={14} /> Back
         </button>
-        <h1 className={`${TYPOGRAPHY_CLASSES.h1} mt-4`}>Your sits</h1>
+        <h1 className={`${TYPOGRAPHY_CLASSES.h1} mt-4`}>Your tables</h1>
 
         {seats.isError && <LoadFailed className="mt-6" sentence="We could not open your sits just now." onRetry={() => void seats.refetch()} />}
         {past.length > 0 && (
