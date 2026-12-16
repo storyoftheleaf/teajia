@@ -26,7 +26,7 @@ import ProducerPage from './ProducerPage';
 import RegionIndexPage from './RegionIndexPage';
 import RegionPage from './RegionPage';
 import StyleIndexPage from './StyleIndexPage';
-import WisdomHomePage, { TOTAL_ENTRIES, readableDate } from './WisdomHomePage';
+import WisdomHomePage, { TOTAL_ENTRIES } from './WisdomHomePage';
 import PreviewWisdomHomePage, {
   previewWisdomHomeHoldings,
   searchPreviewWisdomHome,
@@ -47,7 +47,7 @@ import {
   sectionForPath,
   wisdomSections,
 } from './wisdomShared';
-import { DATASET_BUILT, DATASET_PAGES, DATASET_RECORDS, DATASET_VERSION } from './datasetStamp';
+import { DATASET_PAGES, DATASET_RECORDS } from './datasetStamp';
 import { tidyName } from './LineageTree';
 import { AUTHORSHIP } from '../../wisdom/authorship';
 import { NAMING_TRADITIONS, REGIONS, regionElevationPresentation } from '../../wisdom';
@@ -987,8 +987,11 @@ describe('the foot of a page', () => {
     }
   });
 
-  it('says the scope once, on the front door', () => {
-    expect(render('/wisdom')).toContain('Nothing in the reference is account scoped');
+  it('carries no small print on the front door either (Adrian, 2026-11-27: no fine print)', () => {
+    const html = render('/wisdom').replace(/<!-- -->/g, '');
+    expect(html).not.toContain('account scoped');
+    expect(html).not.toContain('Cite it as');
+    expect(html).not.toContain('published records in all');
   });
 });
 
@@ -1018,22 +1021,6 @@ describe('public editorial privacy', () => {
       expect(html).not.toMatch(/>Holding</);
       expect(html).not.toMatch(/private hold|hold reason|held because/i);
     }
-  });
-});
-
-describe('what the base is, as of when', () => {
-  it('states the version, the build date and a citation on the front door', () => {
-    // React writes comment separators between adjacent text nodes, so the
-    // rendered sentence is matched by its parts rather than as one string.
-    const html = render('/wisdom').replace(/<!-- -->/g, '');
-    expect(html).toContain(`Version ${DATASET_VERSION}`);
-    expect(html).toContain(`built ${readableDate(DATASET_BUILT)}`);
-    expect(html).toContain('Cite it as');
-  });
-
-  it('reads an ISO date as a date a person would write', () => {
-    expect(readableDate('2026-07-27')).toBe('27 July 2026');
-    expect(readableDate('2026-01-01')).toBe('1 January 2026');
   });
 });
 
@@ -1431,40 +1418,25 @@ describe('a cold arrival on one entry', () => {
   });
 });
 
-describe('two counts on the front door', () => {
-  it('names what each one counts instead of printing them side by side', () => {
-    const html = render('/wisdom').replace(/<!-- -->/g, '');
-    expect(html).toContain(`${DATASET_RECORDS} published records in all`);
-    expect(html).toContain(`${DATASET_PAGES} published entries with a page in the static Wisdom Base`);
-    expect(html).toContain(`${DATASET_RECORDS - DATASET_PAGES} tea variety names carried as data only`);
-  });
-
+describe('the page count and the download', () => {
   it('keeps the page count and the holding totals from drifting apart', () => {
-    // The table above the stamp sums to TOTAL_ENTRIES; the export counts the
-    // same records as DATASET_PAGES. If a holding is added to one and not the
-    // other, the front door starts contradicting itself again in public.
+    // The front door's table sums to TOTAL_ENTRIES; the export counts the same
+    // records as DATASET_PAGES. If a holding is added to one and not the
+    // other, the page and the download disagree in public.
     expect(DATASET_PAGES).toBe(TOTAL_ENTRIES);
     expect(DATASET_RECORDS).toBeGreaterThan(DATASET_PAGES);
   });
 });
 
 describe('a column that is empty on half its rows', () => {
-  it('says why once, above the list, rather than on every bare row', () => {
+  it('leaves the cell bare, with no paragraph above the list explaining it', () => {
     const html = render('/wisdom/regions');
-    expect(html).toContain('remaining entries keep only the location details');
-    expect(html).toContain('not that it is inapplicable');
+    expect(html).not.toContain('remaining entries keep only the location details');
+    expect(html).not.toContain('An elevation is recorded for');
     // 94 of the 182 places carry no altitude. The absent-cell device is for a
     // scarce absence; at this density it would be the loudest thing on screen.
     const notRecorded = html.match(/Not recorded/g) ?? [];
     expect(notRecorded.length).toBeLessThan(5);
-  });
-
-  it('counts what is recorded rather than printing a number that rots', () => {
-    const elevation = REGIONS.filter(region => regionElevationPresentation(region)).length;
-    const province = REGIONS.filter(region => region.province).length;
-    expect(elevation).toBeLessThan(REGIONS.length);
-    const html = render('/wisdom/regions').replace(/<!-- -->/g, '');
-    expect(html).toContain(`An elevation is recorded for ${elevation} of these places and a province for ${province}`);
   });
 });
 

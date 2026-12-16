@@ -13,7 +13,7 @@ const event = {
 const calendarAPI = /\/api\/events$/;
 const eventPath = `/event/${event.slug}?source=invitation`;
 const seatToken = 'fixture-confirmed-seat';
-const confirmation = 'If your details match an RSVP, check the email address on file for its private link.';
+const confirmation = 'If your details match a seat, check the email address on file for its private link.';
 
 async function stubApp(page: Page) {
   await page.route('**/api/**', route => {
@@ -93,8 +93,8 @@ test('a full session invite supports private guest RSVP recovery and the confirm
   });
   await page.goto(eventPath);
   await page.getByRole('button', { name: 'Find my seat' }).click();
-  const recovery = page.getByRole('dialog', { name: 'Find my RSVP' });
-  const find = recovery.getByRole('button', { name: 'Find my RSVP' });
+  const recovery = page.getByRole('dialog', { name: 'Find my seat' });
+  const find = recovery.getByRole('button', { name: 'Find my seat' });
   await recovery.getByLabel('Phone number', { exact: true }).fill('+621234567890');
   await find.click();
   await expect(recovery.getByRole('status')).toHaveText(confirmation);
@@ -137,9 +137,9 @@ test('a verified account lookup opens the seat only when it returns a token', as
   await page.goto(eventPath);
   await initialLookup;
   await page.getByRole('button', { name: 'Find my seat' }).click();
-  const recovery = page.getByRole('dialog', { name: 'Find my RSVP' });
-  await expect(recovery.getByText('Looking up RSVP for')).toBeVisible();
-  const find = recovery.getByRole('button', { name: 'Find my RSVP' });
+  const recovery = page.getByRole('dialog', { name: 'Find my seat' });
+  await expect(recovery.getByText('Looking up your seat for')).toBeVisible();
+  const find = recovery.getByRole('button', { name: 'Find my seat' });
   await find.click();
   await expect(recovery.getByRole('alert')).toHaveText('Something went wrong. Please try again.');
   await expect(page).toHaveURL(eventPath);

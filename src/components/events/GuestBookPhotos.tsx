@@ -66,7 +66,7 @@ export function GuestBookPhotoPicker({ choices, chosen, onChoose, disabled, cred
           onChange={event => onChoose(event.target.value)} disabled={disabled}>
           <option value="">No photo</option>
           {choices.map((photo, index) => <option key={photo.id} value={photo.id}>
-            {photo.tea_name || 'Whole setup'} · {index + 1}
+            {photo.tea_name || 'The whole sit'} · {index + 1}
           </option>)}
         </select>
       </label>

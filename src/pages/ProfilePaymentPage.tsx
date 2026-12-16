@@ -171,6 +171,19 @@ export default function ProfilePaymentPage({ onAddToCart }: {
 
   // ── The gate ────────────────────────────────────────────────────────────
   if (!open) {
+    // An address that carries an invoice number is an invoice somebody was
+    // sent, with its key wrong or cut off. That is a broken link, not a
+    // stranger asking for bank details, so it says so (Adrian, 2026-12-16).
+    if (context.reference) {
+      return (
+        <Sheet portrait={access.contributor.portrait_url} closeHref={profileHref} testId="pay-link-not-opening">
+          <h1 className="mt-2 font-display text-ui-26 leading-[1.1] text-tea-text">This invoice link is <span className="italic text-tea-readgold">not opening</span></h1>
+          <p className="mt-2.5 max-w-[36ch] font-body text-ui-14 italic leading-[1.45] text-tea-text-sec">
+            Ask {first} to send it again.
+          </p>
+        </Sheet>
+      );
+    }
     const requested = access.viewer.request_status === 'pending';
     const signedIn = access.viewer.signed_in;
     const returnTo = `${window.location.pathname}${search.toString() ? `?${search.toString()}${search.has('ask') ? '' : '&ask=1'}` : '?ask=1'}`;
@@ -261,6 +274,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
     // Who it is to and the day it was written (Adrian, 2026-11-27).
     const invoiceTo = firstName(access.invoice?.customer_name ?? '') || null;
     const invoiceDate = invoiceDay(access.invoice?.date);
+    const sentDay = invoiceDay(access.invoice?.sent?.at);
     // Paid in full, the same link is the buyer's receipt: it says so and asks for nothing.
     const receipt = access.invoice?.paid === true && !access.invoice?.yours_to_send;
     return (
@@ -303,6 +317,12 @@ export default function ProfilePaymentPage({ onAddToCart }: {
             {receipt ? <>Paid to <span className="italic text-tea-readgold">{access.contributor.display_name}</span></> : heading}
           </h1>
           {visibleCount > 0 && !receipt && <p className="mt-1.5 font-body text-ui-14 italic leading-[1.5] text-tea-text-sec">{waysLine}</p>}
+          {/* Once the order is sent, the link says so, for a buyer who never made an account (Adrian, 2026-12-16). */}
+          {sentDay && (
+            <p className="mt-1.5 break-words font-body text-ui-14 lining-nums text-tea-text-sec" data-testid="pay-sheet-sent">
+              {['Sent ' + sentDay, access.invoice?.sent?.tracking_number && `Tracking ${access.invoice.sent.tracking_number}`].filter(Boolean).join(' · ')}
+            </p>
+          )}
           <PayInvoiceGift from={firstName(access.contributor.display_name)} discount={access.invoice?.discount} />
         </header>
         <div className="mt-2">

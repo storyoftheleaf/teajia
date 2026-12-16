@@ -97,8 +97,8 @@ test('asks nothing about photographs and lets the guest send the invitation on',
   await bring.getByLabel('Bringing someone?').fill('Lin Wu');
   await expect(bring).toContainText('Seats are limited, so Lin claims their own seat here. Their seat is not held until they claim it.');
   await noSideScroll(page);
-  // A guest at the table is seen by name by the other confirmed guests.
-  expect(sent[0].show_in_guest_list).toBe(true);
+  // A new seat starts off the first-name list; the guest turns it on, on their pass.
+  expect(sent[0].show_in_guest_list).toBeUndefined();
   // A by-request door asks for no browser key; contact tells guests apart there.
   expect(sent[0]).not.toHaveProperty('seat_key');
 });

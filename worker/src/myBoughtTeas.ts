@@ -1,4 +1,4 @@
-import { linkTeaDetail, linkTeaPhotos, LINK_TEA_DETAIL_SQL, type PayLinkTeaLine } from './publicLinkTea';
+import { linkTeaDetail, linkTeaPhotos, LINK_TEA_DETAIL_SQL, SHOWN_TEA_NAME_SQL, type PayLinkTeaLine } from './publicLinkTea';
 
 /**
  * The teas a person has bought, one entry per tea, for the shop to mark
@@ -31,7 +31,7 @@ export async function listMyBoughtTeas(
 ): Promise<BoughtTea[]> {
   const rows = await env.DB.prepare(
     `SELECT li.product_id, li.quantity, li.custom_name, i.account_id, i.invoice_number, i.created_at AS bought_at,
-            p.type, COALESCE(p.given_name, p.product_name) AS product_name,
+            p.type, ${SHOWN_TEA_NAME_SQL} AS product_name,
             p.chinese_name, p.year, p.origin_region, p.origin_country, p.form,
             p.image_url, p.additional_images, p.description, ${LINK_TEA_DETAIL_SQL}
        FROM invoices i

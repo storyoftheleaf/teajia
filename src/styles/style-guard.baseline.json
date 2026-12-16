@@ -666,11 +666,6 @@
       "sizes": 0,
       "fonts": 0
     },
-    "src/pages/PassportPage.tsx": {
-      "colors": 0,
-      "sizes": 1,
-      "fonts": 0
-    },
     "src/pages/ProfilePaymentPage.tsx": {
       "colors": 0,
       "sizes": 3,

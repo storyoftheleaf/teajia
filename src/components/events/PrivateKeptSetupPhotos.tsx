@@ -44,7 +44,7 @@ export function KeptSetupPhotoContext({ setupId, teas }: { setupId: string; teas
         <label className="flex flex-wrap items-center gap-2 text-ui-13 text-tea-text-sec">
           Photo subject
           <select className="btn-field" value={teaId} onChange={event => setTeaId(event.target.value)}>
-            <option value="">Whole setup</option>
+            <option value="">The whole sit</option>
             {teas.map(tea => <option key={tea.id} value={tea.id}>{tea.name}</option>)}
           </select>
         </label>

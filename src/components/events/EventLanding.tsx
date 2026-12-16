@@ -1,3 +1,4 @@
+import { dialCountryForTable } from '../../lib/dialCodes';
 import React, { useState, lazy, Suspense, useEffect, useMemo } from 'react';
 import { usableSeat } from '../../lib/mySeat';
 import { Link, useParams, useNavigate, useLocation } from 'react-router-dom';
@@ -574,7 +575,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
                 {showWaitlist && <p className="subtitle mb-4">The table is full. Ask for a place on the waiting list.</p>}
                 <Suspense fallback={null}>
                   <RSVPFormSheet slug={slug} onClose={() => undefined}
-                    accountLocationCountry={(event as any).account_location_country}
+                    accountLocationCountry={(event as any).account_location_country} timezone={ev.timezone}
                     requiresApproval={!isInstantConfirm} door={door} title={ev.title}
                     inline={{
                       waitlist: showWaitlist,
@@ -749,7 +750,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
         </div>
         {showFindRSVP && slug && (
           <Suspense fallback={null}>
-            <FindRSVPSheet slug={slug} onClose={() => setShowFindRSVP(false)} />
+            <FindRSVPSheet slug={slug} onClose={() => setShowFindRSVP(false)} openOn={dialCountryForTable({ country: (event as any).account_location_country, timezone: ev.timezone })} />
           </Suspense>
         )}
       </div>
@@ -1080,12 +1081,12 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
 
           {!myAttendee && (canRSVP || showWaitlist) && (
             <p className="text-center text-ui-12 text-tea-text-sec py-2">
-              Already registered?{' '}
+              Asked already?{' '}
               <button
                 onClick={() => setShowFindRSVP(true)}
                 className="tap-target text-tea-readgold hover:text-tea-gold-lt transition-colors font-semibold"
               >
-                Find my RSVP
+                Find my seat
               </button>
             </p>
           )}
@@ -1226,14 +1227,14 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
       {/* RSVP Form Sheet */}
       {showRSVP && slug && (
         <Suspense fallback={null}>
-          <RSVPFormSheet slug={slug} onClose={() => { setShowRSVP(false); setSeatLookups(n => n + 1); }} accountLocationCountry={(event as any).account_location_country} requiresApproval={!isInstantConfirm} door={door} title={ev.title} />
+          <RSVPFormSheet slug={slug} onClose={() => { setShowRSVP(false); setSeatLookups(n => n + 1); }} accountLocationCountry={(event as any).account_location_country} timezone={ev.timezone} requiresApproval={!isInstantConfirm} door={door} title={ev.title} />
         </Suspense>
       )}
 
       {/* Find RSVP Sheet */}
       {showFindRSVP && slug && (
         <Suspense fallback={null}>
-          <FindRSVPSheet slug={slug} onClose={() => setShowFindRSVP(false)} />
+          <FindRSVPSheet slug={slug} onClose={() => setShowFindRSVP(false)} openOn={dialCountryForTable({ country: (event as any).account_location_country, timezone: ev.timezone })} />
         </Suspense>
       )}
     </div>

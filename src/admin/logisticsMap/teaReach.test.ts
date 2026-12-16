@@ -45,3 +45,18 @@ describe('places in one region', () => {
     expect(us[0]).toMatchObject({ kind: 'held', from: "The shop and Adrian's house (Bali)", amount: 360 });
   });
 });
+
+describe('ways carry who to reach and when it was checked', () => {
+  it('reads contact and checked from a way line', async () => {
+    const { parseLane, waySlug } = await import('./lanes');
+    const lane = parseLane('---\nid: bali-us\nb: us\nway: courier | DHL | Rp 1 | 2 days | | Fast | https://dhl.com | 16 Dec 2026, their page\n---\n')!;
+    expect(lane.ways[0]).toMatchObject({ name: 'DHL', contact: 'https://dhl.com', checked: '16 Dec 2026, their page' });
+    expect(waySlug('Shipping From Bali (Australian-owned)')).toBe('shipping-from-bali-australian-owned');
+  });
+
+  it('keeps Adrian\'s word on a way in the shop', async () => {
+    const { isShopFillKey } = await import('../../lib/logisticsMapFills');
+    expect(isShopFillKey('way:bali-australia:pos-indonesia-ems:story')).toBe(true);
+    expect(isShopFillKey('way:bali-australia:pos indonesia:story')).toBe(false);
+  });
+});

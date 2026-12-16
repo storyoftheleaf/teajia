@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { ArrowLeft } from 'lucide-react';
 import { api, hasToken } from '../lib/api';
 import { authPagePath } from '../lib/authNavigation';
-import { MY_SEATS_KEY } from '../lib/mySeatsTypes';
+import { MY_SEATS_KEY, pastSeatPath } from '../lib/mySeatsTypes';
 import { fetchMySeats } from '../lib/mySeatsApi';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import { useAdminBack } from '../admin/hooks/useAdminBack';
@@ -94,7 +94,7 @@ export default function YourSitsPage() {
           <LedgerBlock id="your-sits" label="Where you sat">
             <ul className="m-0 list-none p-0" data-testid="your-sits-past">
               {past.map(seat => {
-                const to = `/event/${encodeURIComponent(seat.slug)}`;
+                const to = pastSeatPath(seat);
                 return (
                   <LedgerRow
                     key={seat.id}

@@ -10,7 +10,7 @@ import React from 'react';
 import type { IconProps } from '@phosphor-icons/react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, type HostedTableSummary } from '../../../lib/api';
-import { MY_SEATS_KEY, type MySeat } from '../../../lib/mySeatsTypes';
+import { MY_SEATS_KEY, pastSeatPath, type MySeat } from '../../../lib/mySeatsTypes';
 import { fetchMySeats } from '../../../lib/mySeatsApi';
 import { useMyNeedsYou, NEEDS_YOU_POLL_MS } from '../../../hooks/useNeedsYouWaiting';
 import { markTaggedSeen } from '../../../lib/myNeedsYouApi';
@@ -539,7 +539,7 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
                 tile={<LedgerTile photo={seat.photo} mark={dayMark(seat.event_date, seat.timezone)} />}
                 title={seat.title}
                 meta={[dayWords(seat.event_date, seat.timezone), seat.host ? `with ${seat.host}` : null, seat.area].filter(Boolean).join(' · ')}
-                to={`/event/${encodeURIComponent(seat.slug)}`}
+                to={pastSeatPath(seat)}
               />
             ))}
           </ul>

@@ -60,7 +60,7 @@ const sourceDescription = `COALESCE(NULLIF(?, ''), 'Photo of ' || ${servedTea}, 
   WHERE k.account_id = p.account_id AND k.user_id = p.user_id AND k.event_id = p.event_id
     AND json_extract(tea.value, '$.id') = p.tea_id AND trim(json_extract(tea.value, '$.name')) <> ''
   LIMIT 1
-), CASE WHEN p.tea_id IS NULL THEN 'Photo of the tea setup' ELSE 'Photo shared at this sit' END)`;
+), CASE WHEN p.tea_id IS NULL THEN 'Photo of the table' ELSE 'Photo shared at this sit' END)`;
 
 function revokePublicUses(
   db: D1Database, guestBookPhotoWhere: string, binds: string[], now: string,

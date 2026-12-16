@@ -37,7 +37,6 @@ const PAGES: Spec[] = [
   { id: 'favourites', path: '/account/favourites', main: /\/api\/me\/favourites$/, empty: { json: { articles: [], shop_teas: [], chest_teas: [] } }, who: 'guest' },
   { id: 'tea-table', path: '/tea-table', main: /\/api\/tea-table(\?.*)?$/, empty: { json: EMPTY_TABLE }, who: 'guest' },
   { id: 'tea-credit', path: '/account/tea-credit', main: /\/api\/me\/tea-credit(\?.*)?$/, empty: { json: { balances: [], lines: [], orders: [] } }, who: 'host', wrong: 'guest' },
-  { id: 'tea-houses-visit', path: '/tea-houses/visit', main: /\/api\/network\/stores/, empty: { json: [] }, who: 'guest' },
   { id: 'tea-houses-work', path: '/tea-houses/work', main: /\/api\/tea-houses\/work$/, empty: { json: { houses: [] } }, who: 'guest' },
   { id: 'tea-houses-build', path: '/tea-houses/build', main: /\/api\/tea-houses\/build$/, empty: { json: { houses: [], parts: [] } }, who: 'guest' },
   { id: 'tea-house-page', path: '/tea-houses/work/no-such-house', main: /\/api\/tea-houses\/work\/[^/]+$/, empty: { status: 404, json: { error: 'Not found' } }, who: 'guest' },

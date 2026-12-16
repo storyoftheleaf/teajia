@@ -108,9 +108,9 @@ export function teaFacts(item: InventoryItem, catalogue: TeaReferenceCatalogue |
     ...cultivarFacts(item),
     { label: 'Form', value: known(item.form) },
     { label: 'Piece', value: pieceLabel(item) },
-    // The mark it carries and the style it was made in, each opening its Wisdom page.
-    // "Made by" stays off the page: a small maker can be the seller (sourceLock.ts).
-    ...recordFacts(resolveRecord(item)).filter(fact => fact.label === 'Mark' || fact.label === 'Style'),
+    // Who made it (a known maker from the Wisdom base's own list, as the pop-up card shows;
+    // Adrian 2026-12-16 picked 4C), the mark and the style, each opening its Wisdom page.
+    ...recordFacts(resolveRecord(item)).filter(fact => fact.label !== 'Given name'),
     ...(named ? [{ label: 'Named tea', value: named.label, to: '/wisdom/named/' + encodeURIComponent(named.id) }] : []),
   ];
 }

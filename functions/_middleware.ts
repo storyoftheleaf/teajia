@@ -31,6 +31,7 @@
 // nothing but that object and a pure function, so importing it here adds
 // nothing else to the bundle.
 import { reviewedLotProse } from '../src/wisdom/reference/namedTeaLots';
+import { GENERATED_ENTRY_OPENERS } from '../src/wisdom/reference/generatedEntryOpeners';
 import { isCuratedReadPath, isReadPathPublic, type ReadPublishOverrides } from '../src/pages/read/articleLive';
 import { HOME_HEADLINE, SITE_DESCRIPTION, SITE_PREVIEW_IMAGE_PATH, sectionTitle } from '../src/lib/siteMeta';
 import { homeDoorsLaunchFour } from '../src/pages/home/homeDoors';
@@ -392,9 +393,14 @@ async function productMeta(id: string, workerOrigin: URL, path: string): Promise
 
     const isTeaware = p.type === 'Teaware';
     const origin = [p.origin_region, p.origin_country].filter(Boolean).join(', ');
+    // What the tea's own page opens on, in the page's order: its composed
+    // entry speaks first there (AlcoveCard), then the shop's own words. Only
+    // a tea with neither gets the plain line. None of these can name where
+    // the shop bought a tea: the public record carries no such field and the
+    // entry is the text already printed on the public page.
     const description = (
-      p.description || reviewedLotProse(p.id || id, 'lore', p.lore) ||
-      (isTeaware ? `${name} — teaware from Teajia.` : `${name} — ${p.type || ''} tea${origin ? ` from ${origin}` : ''}, curated by Teajia.`)
+      GENERATED_ENTRY_OPENERS[p.id || id] || p.description || reviewedLotProse(p.id || id, 'lore', p.lore) ||
+      (isTeaware ? `${name}, teaware from Teajia.` : `${name}, ${[p.type, 'tea'].filter(Boolean).join(' ')}${origin ? ` from ${origin}` : ''}.`)
     ).slice(0, 300);
     const image = absoluteMediaUrl(p.image_url);
     const soldOut = (p.stock_grams ?? 0) <= 0;

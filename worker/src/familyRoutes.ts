@@ -433,7 +433,8 @@ export function familyRoutes<E extends FamilyEnv>(deps: FamilyDeps<E>): [string,
     const person = await deps.requireAuthenticatedUser(request, env);
     if ('error' in person) return person.error;
     if (!validId(params.productId)) return refuse(404, 'This tea is not in the shop.', 'product_not_found');
-    const [photos, cover, journal] = await Promise.all([
+    const [page, photos, cover, journal] = await Promise.all([
+      env.DB.prepare('SELECT 1 FROM contributors WHERE user_id = ? LIMIT 1').bind(person.userId).first(),
       env.DB.prepare(
         `SELECT * FROM member_photographs
           WHERE author_user_id = ? AND product_id = ? AND removed_by_member_at IS NULL
@@ -456,6 +457,8 @@ export function familyRoutes<E extends FamilyEnv>(deps: FamilyDeps<E>): [string,
       photographs,
       cover_photograph_id: cover?.photograph_id ?? null,
       tasting_share_state: journal ? (journal.share_state ?? 'private') : null,
+      // No page yet: the first share makes one, and the share step asks once how the name reads.
+      has_page: Boolean(page),
       remaining: Math.max(0, FAMILY_PHOTOS_PER_TEA - photographs.length),
     });
   };
@@ -667,7 +670,8 @@ export function familyRoutes<E extends FamilyEnv>(deps: FamilyDeps<E>): [string,
       photographsUpdated = Number(results[toTeaTable ? 2 : 1].meta?.changes ?? 0);
     }
     // The first share makes the person's page (family, live without review); later ones leave it as it is.
-    const page = state === 'private' ? null : await ensureFamilyPage(env.DB, person);
+    // How the name reads on a page made now (the share step asks once; the first name unless they chose the full one).
+    const page = state === 'private' ? null : await ensureFamilyPage(env.DB, person, body.name_as === 'first' ? 'first' : 'full');
     return json({
       product_id: product.id, journal_entry_id: journal.id, share_state: state, photographs_updated: photographsUpdated,
       on_tea_table: toTeaTable,

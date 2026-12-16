@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { PracticeLines } from './PracticeLines';
+import { PracticeLines, practiceLinesQueryKey } from './PracticeLines';
 import {
   PRACTICE_DOINGS, PRACTICE_LINES_OPEN, PRACTICE_WORDS, parseStoredDoings, practiceLinesOpen,
   readPracticePatch, storedDoings,
@@ -60,5 +60,28 @@ describe('the practice lines contract', () => {
     const words = JSON.stringify([PRACTICE_DOINGS, PRACTICE_WORDS]);
     // No title, level or lineage, and no long dash (written as its code, so this file holds none).
     expect(words).not.toMatch(/master|studied|lineage|level|\u2014/i);
+  });
+});
+
+describe('someone who teaches', () => {
+  const page = (doings: string[], tone: 'page' | 'profile' = 'page') => {
+    const client = new QueryClient();
+    client.setQueryData(practiceLinesQueryKey('yan-jinwen', null), { can_edit: false, lines: { since: null, drawn: null, doings } });
+    return renderToStaticMarkup(
+      <QueryClientProvider client={client}>
+        <MemoryRouter><PracticeLines slug="yan-jinwen" name="Yan Jinwen" tone={tone} /></MemoryRouter>
+      </QueryClientProvider>,
+    );
+  };
+
+  it('offers one line that writes to Teajia about their classes, with their name carried', () => {
+    const html = page(['teaches']);
+    expect(html).toContain(PRACTICE_WORDS.classes);
+    expect(html).toContain('href="/contact?about=classes%20with%20Yan%20Jinwen"');
+  });
+
+  it('offers nothing to write about for someone who does not teach, or on their own profile', () => {
+    expect(page(['pours'])).not.toContain(PRACTICE_WORDS.classes);
+    expect(page(['teaches'], 'profile')).not.toContain(PRACTICE_WORDS.classes);
   });
 });

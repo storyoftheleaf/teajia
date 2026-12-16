@@ -440,9 +440,6 @@ for (const size of SIZES) {
         await visitor.page.goto('/tea-houses/build');
         await expect(visitor.page.getByTestId('tea-houses-build')).toContainText(HOUSE);
         await assertNoOverflow(visitor.page, '/tea-houses/build');
-        await visitor.page.goto('/tea-houses/visit');
-        await expect(visitor.page.locator('body')).toContainText(HOUSE);
-        expectNoCount(await visitor.page.locator('body').innerText(), 'visit');
       });
       await clean(visitor, 'tea houses public');
       await check(owner, 'kept back, gone at once', shot, async () => {

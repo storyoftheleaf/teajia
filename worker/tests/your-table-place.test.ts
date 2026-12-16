@@ -284,3 +284,31 @@ describe('adding a tea space (tea spaces, step 2)', () => {
     expect((await call('/api/me/your-table', { actor: ana, method: 'POST', open: false, body: { name: 'X', area_hint: 'Y' } })).status).toBe(404);
   });
 });
+
+describe('a new table keeps its tea space’s time zone (guest walk, C4)', () => {
+  const day = () => new Date(Date.now() + 14 * DAY).toISOString().slice(0, 10);
+  const zoneOf = (id: string) => (db.sqlite.prepare('SELECT timezone FROM events WHERE id = ?').get(id) as { timezone: string }).timezone;
+  const make = async (body: Record<string, unknown>) => {
+    const made = await call('/api/me/tables', { actor: ana, method: 'POST', body: { date: day(), time: '11:00', ...body } });
+    expect(made.status).toBe(201);
+    return (await made.json() as { id: string }).id;
+  };
+
+  it('takes the zone of the last table held in the space, not the device’s', async () => {
+    db.sqlite.prepare('UPDATE saved_locations SET is_host_table = 1 WHERE id = ?').run(PLACE_ID);
+    // The first table in a space has only the device to go by.
+    const first = await make({ timezone: 'Asia/Makassar', place_id: PLACE_ID });
+    expect(zoneOf(first)).toBe('Asia/Makassar');
+    // Made while travelling: the device says Lisbon, the table is still at eleven in Bali.
+    const second = await make({ timezone: 'Europe/Lisbon', place_id: PLACE_ID });
+    expect(zoneOf(second)).toBe('Asia/Makassar');
+    const row = db.sqlite.prepare('SELECT event_date FROM events WHERE id = ?').get(second) as { event_date: string };
+    expect(row.event_date).toBe(`${day()}T03:00:00.000Z`);
+  });
+
+  it('keeps the device’s zone for a table in no space', async () => {
+    db.sqlite.prepare('UPDATE saved_locations SET is_host_table = 1 WHERE id = ?').run(PLACE_ID);
+    await make({ timezone: 'Asia/Makassar', place_id: PLACE_ID });
+    expect(zoneOf(await make({ timezone: 'Europe/Lisbon' }))).toBe('Europe/Lisbon');
+  });
+});

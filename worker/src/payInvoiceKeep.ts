@@ -92,6 +92,25 @@ export async function keepInvoiceForUser(
   }
 }
 
+/**
+ * The first person to keep an invoice is the person it was written to, so an
+ * account with no name takes the first name on the invoice (Adrian,
+ * 2026-12-16: the invoice said "To Nora" and the account it made greeted her
+ * by her email address). A name the person already has is never changed.
+ * Returns the name given, or null when nothing was written.
+ */
+export async function nameKeeperFromInvoice(env: Db, accountId: string, invoiceId: string, userId: string): Promise<string | null> {
+  const invoice = await env.DB.prepare('SELECT customer_name FROM invoices WHERE id = ? AND account_id = ?')
+    .bind(invoiceId, accountId).first<{ customer_name: string | null }>();
+  const first = (invoice?.customer_name ?? '').trim().split(/\s+/)[0] ?? '';
+  // A name, not an address or a number someone typed in the name box.
+  if (!first || first.length > 40 || /[@\d]/.test(first)) return null;
+  const written = await env.DB.prepare(
+    `UPDATE users SET name = ? WHERE id = ? AND TRIM(COALESCE(name, '')) = ''`
+  ).bind(first, userId).run();
+  return written.meta.changes === 1 ? first : null;
+}
+
 /** Whether this invoice is already in the signed-in person's orders. */
 export async function invoiceKeptBy(env: Db, accountId: string, invoiceId: string, userId: string): Promise<boolean> {
   const row = await env.DB.prepare(

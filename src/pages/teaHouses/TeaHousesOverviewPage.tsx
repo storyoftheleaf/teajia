@@ -42,7 +42,6 @@ const COVER_PHOTO = '/photos/tea-houses/cover.webp';
 
 /** Each door's picture, photograph and drawing in turn along a row. */
 const DOOR_PICTURES: Record<string, BandDoorPicture> = {
-  '/tea-houses/visit': { photo: '/start/open-a-space-cover.webp', position: '50% 45%' },
   '/tea-houses/ideas': { photo: '/start/new-to-tea-row-3.webp', position: '50% 55%' },
   [OFFERINGS_PATH]: { photo: '/start/hosts-cover.webp', position: '50% 50%' },
   '/advise': { drawing: <RoomPlan kind="quiet" /> },
@@ -70,16 +69,10 @@ export default function TeaHousesOverviewPage() {
   const houses = spaces.data?.houses ?? [];
   // Teajia's work at a house of its own shows as a door under Offerings, not as a room to sit in.
   const { rooms: ownSpaces, work: workSpaces } = useTeaSpaceRooms();
-  // Every Tea spaces page is listed here, in three rows, so none is found
+  // Every Tea spaces page is listed here, in two rows (Visit folded into this page, 2026-12-16), so none is found
   // only from a side link (site map, 2026-12-02). The row names are
   // placeholders until Adrian names them.
   const rows: { label: string; doors: { to: string; label: string; picture?: BandDoorPicture }[] }[] = [
-    {
-      label: 'Visit',
-      doors: [
-        { to: '/tea-houses/visit', label: 'Visit a tea space' },
-      ],
-    },
     {
       label: 'Make your own',
       doors: [{ to: '/tea-houses/ideas', label: 'Ideas for your own space' }],
