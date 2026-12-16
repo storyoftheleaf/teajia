@@ -58,6 +58,21 @@ const LOT_NAMES = new Map<string, readonly LotName[]>([
     source: 'Adrian, 2026-12-03 ("This is a puck shape", 100 g, "no hole")',
   }]],
   ['ebdcf8c9-57e9-4e4b-bab0-683f1776792f', [{ word: 'Sheng Cha Essence', source: 'Not found in research; Adrian does not know, 2026-11-30' }]],
+  ['2d489d83-99ce-4a0d-ad45-ddb4bf0430e5', [{
+    word: 'Golden Nectar',
+    note: 'This tea is Meizhan, the Fujian cultivar known above all as a Wuyi rock tea bush, taken to Taiwan and grown there; the Taiwan growers rolled it and made it as a tea of its own, not as rock tea.',
+    source: 'Adrian, 2026-12-16',
+  }]],
+  ['7871ff39-1980-4edc-b5cb-edebf5a62232', [{
+    word: 'Golden Nectar',
+    note: 'This tea is Meizhan, the Fujian cultivar known above all as a Wuyi rock tea bush, taken to Taiwan and grown there; the Taiwan growers rolled it and made it as a tea of its own, not as rock tea.',
+    source: 'Adrian, 2026-12-16',
+  }]],
+  ['b05e2498-389d-4663-ba1f-46a0eb4c1b11', [{
+    word: '600 Year',
+    note: 'The leaf comes from old trees in an area of Lincang where the trees are about 600 years old; it is not from one tree.',
+    source: 'Adrian, 2026-12-16',
+  }]],
 ]);
 
 const namesOf = (productId?: string | null) => (productId ? LOT_NAMES.get(productId) ?? [] : []);
