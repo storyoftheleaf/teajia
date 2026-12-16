@@ -16,12 +16,19 @@
  * The SQL pieces are exported as strings so index.ts can use them on lines it
  * already has, without adding lines to the pinned worker type check.
  */
-import { isFamilyPhotographShape, readFamilyPhotographFrame, type FamilyPersonPhotograph, type FamilyPersonTasting, type FamilyPersonWord } from '../../src/lib/familyContract';
+import { isFamilyPhotographShape, readFamilyPhotographFrame, type FamilyFilm, type FamilyPersonPhotograph, type FamilyPersonTasting, type FamilyPersonWord } from '../../src/lib/familyContract';
 import { photographBy } from './photographCredit';
 import { teaTableMoment } from '../../src/lib/teaTableContract';
 
 const MEDIA_PREFIX = 'https://media.teajia.co/';
 const mediaUrl = (key: string) => `${MEDIA_PREFIX}${key}`;
+
+/** The film a photograph row carries, or null. A YouTube id wins over a file. */
+export function filmOfRow(row: { film_youtube_id?: string | null; film_key?: string | null }): FamilyFilm | null {
+  if (row.film_youtube_id && /^[A-Za-z0-9_-]{11}$/.test(row.film_youtube_id)) return { kind: 'youtube', id: row.film_youtube_id };
+  if (row.film_key) return { kind: 'file', url: mediaUrl(row.film_key) };
+  return null;
+}
 
 /** True when the shop that holds this page has not hidden it. A hide by another shop never reaches it. Needs the contributors row aliased `c`. */
 export const FAMILY_PAGE_NOT_HIDDEN_SQL =
@@ -128,6 +135,7 @@ function storedFrame(text: string | null | undefined) {
 
 type PhotoRow = {
   id: string; product_id: string; small_key: string; full_key: string; small_width: number; small_height: number; shape?: string | null; frame?: string | null; at: string | null;
+  film_youtube_id?: string | null; film_key?: string | null;
   credit_name_shown: number | null;
 };
 type ProductRow = {
@@ -149,7 +157,7 @@ export async function personTastings(db: D1Database, userId: string | null | und
         ORDER BY at DESC LIMIT ?`,
     ).bind(userId, MAX_TEAS).all<ShareRow>(),
     db.prepare(
-      `SELECT p.id, p.product_id, p.small_key, p.full_key, p.small_width, p.small_height, p.shape, p.frame, p.credit_name_shown, p.updated_at AS at
+      `SELECT p.id, p.product_id, p.small_key, p.full_key, p.small_width, p.small_height, p.shape, p.frame, p.film_youtube_id, p.film_key, p.credit_name_shown, p.updated_at AS at
          FROM member_photographs p
         WHERE p.author_user_id = ? AND p.share_state IN ('page', 'offered')
           AND p.removed_by_member_at IS NULL AND ${PHOTO_NOT_HIDDEN} AND ${PHOTO_TASTING_NOT_HIDDEN}
@@ -174,6 +182,7 @@ export async function personTastings(db: D1Database, userId: string | null | und
       small_width: Number(photo.small_width), small_height: Number(photo.small_height),
       shape: isFamilyPhotographShape(photo.shape) ? photo.shape : 'square',
       frame: storedFrame(photo.frame),
+      film: filmOfRow(photo),
       // "Photograph by" opens with the Tea Table (A4 review, finding 11).
       ...(credit ? { photograph_by: photographBy(photo, authorName) } : {}),
     });

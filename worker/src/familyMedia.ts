@@ -38,12 +38,7 @@ export async function signedFamilyMediaUrl(secret: string | undefined, key: stri
 /** A film kept beside a family photograph: `family-photos/<account>/<tea>/<id>-film.<mp4|mov|webm>`. */
 export const FAMILY_FILM_KEY = /^family-photos\/[^/]+\/[^/]+\/[A-Za-z0-9-]+-film\.(?:mp4|mov|webm)$/;
 
-/** The film a photograph row carries, or null. A YouTube id wins over a file. */
-export function filmOfRow(row: { film_youtube_id?: string | null; film_key?: string | null }): FamilyFilm | null {
-  if (row.film_youtube_id && /^[A-Za-z0-9_-]{11}$/.test(row.film_youtube_id)) return { kind: 'youtube', id: row.film_youtube_id };
-  if (row.film_key) return { kind: 'file', url: `${MEDIA_PREFIX}${row.film_key}` };
-  return null;
-}
+export { filmOfRow } from './familyPersonTastings';
 
 /** Signs the addresses of a photograph (and of its film, when it is a file) in place. */
 export async function signPhotograph<T extends { full_url?: string | null; small_url?: string | null; film?: FamilyFilm | null }>(secret: string | undefined, photo: T): Promise<T> {
