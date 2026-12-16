@@ -10,7 +10,7 @@ import {
   renderGeneratedDraftClaims,
   renderGeneratedRegistry,
 } from './lib/page-builder.mjs';
-import { approvedEntries, renderGeneratedEntries, renderGeneratedEntryOpeners } from '../tea-wisdom-compose/lib/entries.mjs';
+import { approvalRefusals, approvedEntries, readEntries, renderGeneratedEntries, renderGeneratedEntryOpeners } from '../tea-wisdom-compose/lib/entries.mjs';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const PAGES_DIRECTORY = path.join(REPO_ROOT, 'data', 'tea-reference', 'pages');
@@ -43,6 +43,17 @@ const articleClaims = built.draftClaims
   }));
 
 const entries = await approvedEntries(ENTRIES_DIRECTORY, built.claims);
+// An approved entry whose claim was cut or revised would drop off the shop in silence
+// (final review, 2026-12-16): refuse the build and name it, so the change that moved
+// the claim also bumps or drops the entry's claimUses.
+const dropped = (await readEntries(ENTRIES_DIRECTORY))
+  .filter(({ file }) => file.status === 'approved')
+  .map(({ name, file }) => ({ name, refusals: approvalRefusals(file, built.claims) }))
+  .filter(({ refusals }) => refusals.length);
+if (dropped.length) {
+  for (const { name, refusals } of dropped) console.error(`${name}: ${refusals.join('; ')}`);
+  throw new Error(`${dropped.length} approved tea entries would drop off the shop; update their claimUses or recompose them`);
+}
 const wordingPackets = JSON.parse(await fs.readFile(path.join(REPO_ROOT, 'worker/src/wisdomWordingReview.json'), 'utf8'));
 const reviewedWording = Object.fromEntries(wordingPackets.flatMap(({ id }) => {
   const entry = entries[id];
