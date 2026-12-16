@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { Link } from 'react-router-dom';
 import { api } from '../../lib/api';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { Icons } from '../Icons';
@@ -10,6 +11,8 @@ export interface ProductImpression {
   text: string;
   attributionName: string;
   attributionDetail: string | null;
+  /** The taster's own page, sent only while it is published and the quote is signed with its name. */
+  attributionSlug?: string;
   publishedAt: string;
 }
 
@@ -41,7 +44,14 @@ export const ProductImpressions: React.FC<{ impressions: ProductImpression[]; fo
           </blockquote>
           <figcaption className={`${TYPOGRAPHY_CLASSES.accountMeta} mt-[var(--space-1)] flex min-w-0 items-center gap-[var(--space-1)] text-tea-text-sec`}>
             <Icons.User aria-hidden="true" className="h-[var(--space-3)] w-[var(--space-3)] shrink-0" />
-            <span className="truncate" title={impression.attributionName}>{impression.attributionName}</span>
+            {impression.attributionSlug ? (
+              <Link to={`/people/${encodeURIComponent(impression.attributionSlug)}`} title={impression.attributionName}
+                className="tap-target min-w-0 underline decoration-tea-border underline-offset-4 transition-colors hover:text-tea-text">
+                <span className="truncate">{impression.attributionName}</span>
+              </Link>
+            ) : (
+              <span className="truncate" title={impression.attributionName}>{impression.attributionName}</span>
+            )}
             {impression.attributionDetail && <span>{impression.attributionDetail}</span>}
           </figcaption>
         </figure>

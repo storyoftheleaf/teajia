@@ -250,7 +250,7 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 
 ### /tea-houses/visit
 
-- Public page behind `TEA_HOUSES_OPEN`. Uses `GET /api/network/stores`, which lists active public accounts with an active public product. No private saved tables or arrival details enter this directory.
+- Public page behind `TEA_HOUSES_OPEN`. Leads with the shown rooms to sit in (`TeaSpaceRoomBands` from `GET /api/tea-spaces`, as the tea spaces front does), each opening `/tea-houses/space/:id`; name, area and look only, never the address. Under them, the houses from `GET /api/network/stores`, which lists active public accounts with an active public product. No private saved tables or arrival details enter this directory.
 - Shows each house’s name, optional city, country, tagline, cover photograph and next public session. Each row opens `/store/:slug`. No map or distance sort.
 - `/spaces` redirects to `/tea-houses` (2026-12-16; its page is retired). `/find-a-table` and `/community` open `/tea-houses` (2026-12-15).
 

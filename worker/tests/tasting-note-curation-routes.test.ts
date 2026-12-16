@@ -240,3 +240,30 @@ it('lets the shop correct a customer\'s words, on approval and afterwards, keepi
   await call(words, 'PUT', { edited_text: offerData.excerpt }, 'publisher');
   expect(kept()).toMatchObject({ edited_text: null });
 });
+
+it('opens the taster’s page from a quote only when that page is published and the quote is signed with its name', async () => {
+  const { db, call } = await setup();
+  const byline = 'Mei Lin';
+  const offered = await call(offerPath, 'PUT', { ...offerData, byline }, 'guest');
+  const approved = await call(`${queue}/${offered.body.id}/promote`, 'POST', {}, 'publisher');
+  await call(`/api/admin/tasting-impressions/${approved.body.id}/placements`, 'PUT',
+    { show_on_listing: true, show_on_main_page: true }, 'publisher');
+  const slugs = async () => [(await call(listing)).body[0].attributionSlug, (await call(main)).body[0].attributionSlug];
+
+  // Nobody's page: the name alone never finds one, not even a published page of the same name.
+  db.exec(`INSERT INTO contributors (id, account_id, user_id, display_name, is_published, links)
+           VALUES ('another-mei', 'shop-a', 'other', 'Mei Lin', 1, '[]')`);
+  expect(await slugs()).toEqual([undefined, undefined]);
+
+  // The taster's own page, still a draft.
+  db.exec(`INSERT INTO contributors (id, account_id, user_id, display_name, is_published, links)
+           VALUES ('mei-lin', 'shop-a', 'guest', 'Mei Lin', 0, '[]')`);
+  expect(await slugs()).toEqual([undefined, undefined]);
+
+  db.exec("UPDATE contributors SET is_published = 1 WHERE id = 'mei-lin'");
+  expect(await slugs()).toEqual(['mei-lin', 'mei-lin']);
+
+  // Signed another way (initials, "A guest"), the quote opens nobody's page.
+  db.exec("UPDATE product_impressions SET attribution_name = 'M.'");
+  expect(await slugs()).toEqual([undefined, undefined]);
+});
