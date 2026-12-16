@@ -12,6 +12,7 @@
 //
 // Guard: worker/tests/gathering-pourers.test.ts.
 
+import { ensureFamilyPage } from './familyPages';
 import { tableWallTime } from './hostTable';
 import { readShownSpace } from './teaSpacePages';
 import { CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL } from './sessionHost';
@@ -209,6 +210,9 @@ export async function answerPourInvite(
   // The name they give is theirs from now on, only where the account has none yet.
   if (name) statements.push(db.prepare(`UPDATE users SET name = ? WHERE id = ? AND TRIM(COALESCE(name, '')) = ''`).bind(name, viewerUserId));
   await db.batch(statements);
+  // Their page shows to everyone right away (Adrian, 2026-12-16): a yes makes
+  // or puts back their own family page, live without review, as a share does.
+  await ensureFamilyPage(db, { userId: viewerUserId, email: '', name: name || '' });
   return { ok: true, status: 'yes' };
 }
 

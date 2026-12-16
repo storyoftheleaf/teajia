@@ -108,6 +108,8 @@ export interface HostedTableInput {
   timing?: GatheringTimingInput | null;
   /** Which of the host's tea spaces the table is in (tea spaces, step 2). */
   place_id?: string | null;
+  /** A table poured before Teajia: a day already past, made finished. */
+  past?: boolean;
 }
 /** The host's record: their own tables, the names guests gave, teas poured, their private lines. */
 export interface HostRecordFile {

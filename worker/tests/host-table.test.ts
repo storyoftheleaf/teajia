@@ -158,7 +158,15 @@ describe('createHostedTable', () => {
     expect(past.status).toBe(400);
     expect(await past.json()).toMatchObject({ code: 'hosted_table_past_day' });
     expect((await call('/api/me/tables', { ...body, seats: 41 }, token)).status).toBe(400);
-    // The fixture's two tables, and the one made here.
-    expect(rows()).toHaveLength(3);
+    // A table poured before Teajia: a day already past, made finished (Adrian, 2026-12-16).
+    const earlier = await call('/api/me/tables', { ...body, date: '2024-03-02', past: true, name: 'Tea under the mango tree' }, token);
+    expect(earlier.status, await earlier.clone().text()).toBe(201);
+    const earlierId = (await earlier.json() as { id: string }).id;
+    expect((rows() as Array<Record<string, unknown>>).find(row => row.id === earlierId)).toMatchObject({ status: 'active', lifecycle_status: 'completed' });
+    const future = await call('/api/me/tables', { ...body, past: true }, token);
+    expect(future.status).toBe(400);
+    expect(await future.json()).toMatchObject({ code: 'hosted_table_future_day' });
+    // The fixture's two tables, and the two made here.
+    expect(rows()).toHaveLength(4);
   });
 });
