@@ -33,6 +33,7 @@ import { pushDeviceRoutes } from './pushDevices';
 import { appSignInDone, appSignInError, appSignInReturn, exchangeAppSignIn, readAppSignIn } from './appSignIn';
 import { sendApns, type ApnsEnv } from './apnsPush';
 import { NEEDS_YOU_MAIL_CRON, sendNeedsYouMail } from './needsYouMail';
+import { sendTableMovedMail } from './tableMoved';
 import { readNeedsCost } from './needsCost';
 import { pourSitRoutes } from './pourSit';
 import { isNamedPourer, tablePourRoutes } from './tablePour';
@@ -146,7 +147,7 @@ import { COMPASS_COLUMNS, decodeCompassWrite as decodeCompassWriteCodec, type Co
 import { compassFieldPatch, readCompassFieldHints } from './compassFieldPatch';
 import { receiptHoldingTeaId } from './curateMergeLink';
 import { resolveShopFreightDefault } from './shippingRate';
-import { addPricingFields, lookupRateToUsd, accountFreightDefaults, freightDefaultsByAccount } from './productPricing'; import { fillBlankQuotes, withShelfPrices } from './collectionShelf'; import { collectionCartTeas, collectionLineTotal } from './collectionCart'; import { linkTeaDetail, linkTeaPhotos, loadPayLinkTeaLines, LINK_TEA_DETAIL_SQL, SHOWN_TEA_NAME_SQL, type PayLinkTeaLine } from './publicLinkTea';
+import { addPricingFields, lookupRateToUsd, accountFreightDefaults, freightDefaultsByAccount } from './productPricing'; import { fillBlankQuotes, withShelfPrices } from './collectionShelf'; import { collectionCartTeas, atLinkRate } from './collectionCart'; import { linkTeaDetail, linkTeaPhotos, loadPayLinkTeaLines, LINK_TEA_DETAIL_SQL, SHOWN_TEA_NAME_SQL, type PayLinkTeaLine } from './publicLinkTea';
 import { INWARD_BALI_LOT, INWARD_ORDERS_PAUSED_SQL, inwardOrdersPaused } from '../../shared/catalog/inwardOrders';
 import { checkNewProductPublication, checkProductPublication, openingStockKnownAt, publicationPatchFromColumns, writeProductPublication } from './productPublication';
 import { deductStockForPaidInvoice } from './orderLifecycle';
@@ -16632,8 +16633,7 @@ async function pricedRequestLines(env: Env, accountId: string, items: Array<Reco
       quantity,
       quantity_unit: product?.type === 'Teaware' ? 'unit' as const : 'g' as const,
       price_at_sale: !product ? 0
-        : linkRate != null ? collectionLineTotal(linkRate, quantity) / quantity
-        : quoteNamedInquiryLine(item, product, name) / quantity,
+        : quoteNamedInquiryLine(item, linkRate != null ? atLinkRate(product, linkRate) : product, name) / quantity,
     };
   });
 }
@@ -17412,8 +17412,7 @@ const handleConvertInquiry: Handler = async (request, env, params) => {
         custom_name: `${name} (${inquiryPackingLabel({ ...item, category: product?.type === 'Teaware' ? 'ware' : item.category })})`,
         quantity,quantity_unit:product?.type==='Teaware'?'unit':'g',
         price_at_sale: !product ? 0
-          : linkRate(item) != null ? collectionLineTotal(linkRate(item)!, quantity) / quantity
-          : quoteInquiryLine(item, product) / quantity,
+          : quoteInquiryLine(item, linkRate(item) != null ? atLinkRate(product, linkRate(item)!) : product) / quantity,
       };
     });
   } catch (error) {
@@ -36775,13 +36774,16 @@ const requestHandler = {
   },
 
   async scheduled(event: ScheduledEvent, env: Env, _ctx: ExecutionContext): Promise<void> {
-    // The five-minute tick writes Your Table's Needs you emails and phone alerts, and nothing else.
+    // The five-minute tick writes Your Table's Needs you emails and phone alerts, and tells guests of a table that moved; nothing else.
     if (event.cron === NEEDS_YOU_MAIL_CRON) {
       try {
         await sendNeedsYouMail(env.DB, (to, subject, html) => sendEmail(env, to, subject, html), env.APP_URL || 'https://www.teajia.com',
           new Date(), (device, note) => sendApns(env, device, note));
       }
       catch (error) { console.error('Needs you email tick failed', error); }
+      // A table whose day or hour changed: guests with no account hear by email on the same tick (tableMoved.ts).
+      try { await sendTableMovedMail(env.DB, (to, subject, html) => sendEmail(env, to, subject, html), env.APP_URL || 'https://www.teajia.com'); }
+      catch (error) { console.error('Table moved email tick failed', error); }
       return;
     }
     try { await retryKeptPhotoCleanup(env.DB, env.ATLAS_BUCKET); }

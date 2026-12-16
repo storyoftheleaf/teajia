@@ -71,6 +71,11 @@ export function HostTableHeader({ tableId, detail }: HostTablePartProps) {
   );
 }
 
+/** Said beside Save while a new day or hour is picked and seats are taken: the guests hear of it (worker/src/tableMoved.ts). */
+export function movedTellsLine(seatsTaken: number): string {
+  return seatsTaken === 1 ? 'Your guest will be told the new day and hour.' : 'Your guests will be told the new day and hour.';
+}
+
 function TableSettings({ tableId, detail }: HostTablePartProps) {
   const queryClient = useQueryClient();
   const { table, doors } = detail;
@@ -134,6 +139,9 @@ function TableSettings({ tableId, detail }: HostTablePartProps) {
           <MoonCalendar value={when.date < today ? today : when.date} onChange={date => setWhen(now => ({ ...now, date }))} />
           <WarmHours value={when.time} onChange={time => setWhen(now => ({ ...now, time }))} />
         </div>
+      )}
+      {whenChanged && table.seats_taken > 0 && (
+        <p className={`${hostSmallText} w-full`} data-host-when-tells>{movedTellsLine(table.seats_taken)}</p>
       )}
       {tooFew && (
         <p className={`${hostSmallText} w-full`} role="alert">

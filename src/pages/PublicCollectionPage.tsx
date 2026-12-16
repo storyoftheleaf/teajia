@@ -23,7 +23,7 @@ import { CurrencySelect } from '../components/shop/CurrencySelect';
 import { TeaLedger, type TeaLedgerGroup } from '../components/shop/TeaLedger';
 import { weighOptions, startingIndex, type WeighOption } from '../components/shop/TeaWeighControl';
 import { useShopPrice } from '../components/shop/shopPrice';
-import { TEA_PRICING } from '../lib/teaPricing';
+import { TEA_PRICING, quoteGrams } from '../lib/teaPricing';
 import { PageOutline } from '../components/shared/SectionSkeleton';
 import { HIT_AREA } from '../components/shared/typeRoles';
 
@@ -417,8 +417,8 @@ const CollectionShelf: React.FC<{ data: PublicCollectionResponse } & CartHooks> 
 /**
  * The amounts a tea can be added in from this link, and what each costs.
  *
- * A tea whose price the curator quoted keeps that price, scaled to the amount
- * and with no handling amount on top, exactly as the order prices it
+ * A tea whose price the curator quoted keeps that rate a gram, priced on the
+ * shop's own ladder, exactly as the order prices it
  * (worker/src/collectionCart.ts). A blank quote follows the shop's own rule,
  * so those rows are the shop's rows to the cent. A cake counts in whole cakes
  * and needs its weight. Teaware and an out-of-stock tea are asked about.
@@ -432,12 +432,13 @@ function linkWeighOptions(item: PublicCollectionItem): WeighOption[] | undefined
   if (mode === 'loose-leaf') {
     const rate = recPrice / recQty;
     const sizes = Array.from(new Set([...TEA_PRICING.sizesG, recQty])).sort((a, b) => a - b);
-    return sizes.map(grams => ({ grams, totalUsd: Math.round(rate * grams * 100) / 100 }));
+    // The shop's own ladder on the link's rate, so a link and the shop never show two prices for one amount.
+    return sizes.map(grams => ({ grams, totalUsd: Math.ceil(quoteGrams(rate, grams).totalUsd) }));
   }
   const piece = Number(item.piece_weight_g);
   if (mode !== 'cake-brick' || !(piece > 0)) return [];
   const rate = recPrice / (recQty * piece);
-  return [1, 2, 3, 5].map(n => ({ grams: n * piece, totalUsd: Math.round(rate * n * piece * 100) / 100 }));
+  return [1, 2, 3, 5].map(n => ({ grams: n * piece, totalUsd: Math.ceil(quoteGrams(rate, n * piece, { wholePieceGrams: piece }).totalUsd) }));
 }
 
 /** The tea as the shop's row and card read it: the link's rate where it quoted one. */

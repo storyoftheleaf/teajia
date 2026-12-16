@@ -50,10 +50,10 @@ describe('a collection adds to the shop cart', () => {
     const db = seed();
     const response = await order(db, { collectionSlug: 'for-daniel' });
     expect(response.status).toBe(201);
-    // $9.50 for 50 g, so 100 g is $19.00, with no handling amount on top.
+    // $9.50 for 50 g is $0.19 a gram; 100 g on the shop's own ladder is $19 plus the $2 handling (Adrian, 2026-12-16: "everything consistent").
     const line = db.sqlite.prepare('SELECT quantity, price_at_sale FROM invoice_line_items').get() as { quantity: number; price_at_sale: number };
     expect(line.quantity).toBe(100);
-    expect(Math.round(line.quantity * line.price_at_sale * 100) / 100).toBe(19);
+    expect(Math.round(line.quantity * line.price_at_sale * 100) / 100).toBe(21);
   });
 
   it('prices a tea the link left unquoted by the shop\'s own rule', async () => {

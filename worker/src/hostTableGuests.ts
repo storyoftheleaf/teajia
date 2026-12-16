@@ -256,7 +256,8 @@ export function readTableChange(body: Record<string, unknown> | null, doors: Hos
  * as the write, so a yes that lands at the same moment cannot slip under it.
  * A new day or hour is read on the table's own clock, never on a day already
  * past, and the end moves with the start so the table keeps its length.
- * Nothing is sent to anyone: telling the guests is the host's to do.
+ * A new day or hour is told to every guest holding a seat (tableMoved.ts);
+ * nothing else here is sent to anyone.
  */
 export async function changeHostedTable(db: D1Database, table: OwnHostedTable, change: TableChange): Promise<TableChangeResult> {
   if (table.lifecycle_status !== 'published') {
@@ -284,6 +285,11 @@ export async function changeHostedTable(db: D1Database, table: OwnHostedTable, c
     const end = table.event_end_date ? Date.parse(table.event_end_date) : NaN;
     sets.push('event_date = ?');
     values.push(instant.toISOString());
+    // A real change of day or hour is stamped, so every guest holding a seat is told (tableMoved.ts).
+    if (instant.getTime() !== was) {
+      sets.push('moved_at = ?');
+      values.push(new Date().toISOString());
+    }
     if (Number.isFinite(was) && Number.isFinite(end)) {
       sets.push('event_end_date = ?');
       values.push(new Date(end + instant.getTime() - was).toISOString());
