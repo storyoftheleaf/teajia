@@ -40,6 +40,11 @@ interface TeaLedgerProps {
   boughtFor?: (item: InventoryItem) => string | null;
   /** Puts the teacup under each price; the caller opens the tasting. */
   onTaste?: (item: InventoryItem) => void;
+  /**
+   * False for a row that is not a tea the shop holds (an invoice line sold by
+   * name): it carries no Keep and no teacup, because neither could do anything.
+   */
+  actsOn?: (item: InventoryItem) => boolean;
   /** How a row shows its tea's photo; absent, no row shows one. */
   photoLook?: TeaPhotoLook;
 }
@@ -123,6 +128,7 @@ export function TeaLedger({
   weighOptionsFor,
   boughtFor,
   onTaste,
+  actsOn,
   photoLook,
 }: TeaLedgerProps) {
   return (
@@ -153,6 +159,7 @@ export function TeaLedger({
 
             {group.items.map(item => {
               const isFavorite = favoriteIds.has(item.id);
+              const acts = actsOn ? actsOn(item) : true;
               const linkOptions = weighOptionsFor?.(item);
               const purchase = linkOptions ? (linkOptions.length ? linkOptions[0] : null) : teaPurchaseQuote(item, priceWeight);
               const stockG = item.stock_g ?? 0;
@@ -169,8 +176,8 @@ export function TeaLedger({
                   item={item}
                   showType={showType}
                   saved={isFavorite}
-                  onToggleSave={onToggleFavorite ? event => onToggleFavorite(item.id, event) : undefined}
-                  collectId={onToggleFavorite ? item.id : undefined}
+                  onToggleSave={acts && onToggleFavorite ? event => onToggleFavorite(item.id, event) : undefined}
+                  collectId={acts && onToggleFavorite ? item.id : undefined}
                   onOpen={() => onOpenProduct(item)}
                   tastingCount={tastingCount}
                   bought={boughtFor?.(item)}
@@ -179,7 +186,7 @@ export function TeaLedger({
                   recommended={showShopRecommendations && !!purchase && SHOP_RECOMMENDATIONS.has(item.id)}
                   trailing={purchase ? (
                     <TeaWeighControl item={item} preferredGrams={priceWeight} formatPrice={formatPrice}
-                      onAddToCart={onAddToCart} onChooseAmount={onChooseAmount} options={linkOptions} onTaste={onTaste} />
+                      onAddToCart={onAddToCart} onChooseAmount={onChooseAmount} options={linkOptions} onTaste={acts ? onTaste : undefined} />
                   ) : (
                     <span className="text-ui-11 uppercase tracking-[0.1em] text-tea-text-dim">
                       {preview ? 'Unpublished' : item.ordersPaused ? 'Ordering paused' : soldOut ? 'Sold out' : 'Unavailable'}
