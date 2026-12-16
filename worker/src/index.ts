@@ -13961,6 +13961,8 @@ const handleGetRSVP: Handler = async (_request, env, params) => {
       status: attendee.status,
       magic_token: attendee.magic_token,
       photo_consent: attendee.photo_consent,
+      // The guest's own choice about their first name among the others at the table, so the pass shows it as it stands.
+      show_in_guest_list: Number(attendee.show_in_guest_list ?? 0) === 1 ? 1 : 0,
       notes: attendee.notes,
       tea_preference: attendee.tea_preference,
       bringing_tea: attendee.bringing_tea,

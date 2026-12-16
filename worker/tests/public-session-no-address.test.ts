@@ -111,3 +111,27 @@ describe('a table its host has finished', () => {
     expect((await answer('cancelled')).status).toBe(404);
   });
 });
+
+// The pass shows the guest's own choice about their first name as it stands.
+describe("a guest's pass", () => {
+  it('carries whether their first name is shown to the others at the table', async () => {
+    const db = new SqliteD1('migrations'); databases.push(db);
+    seedIdentity(db, { userId: 'host', accountId: 'shop' });
+    db.sqlite.exec(`
+      UPDATE accounts SET public_enabled = 1, status = 'active' WHERE id = 'shop';
+      INSERT INTO events (id, account_id, slug, title, event_date, status, lifecycle_status, public_visibility, total_capacity)
+      VALUES ('sit', 'shop', 'courtyard', 'Tea in the courtyard', '2099-12-01T18:00', 'active', 'published', 'unlisted', 8);
+      INSERT INTO event_attendees (id, event_id, account_id, full_name, status, magic_token, show_in_guest_list)
+      VALUES ('a1', 'sit', 'shop', 'Wira Walker', 'confirmed', 'seat-wira', 1),
+             ('a2', 'sit', 'shop', 'Sari Quiet', 'confirmed', 'seat-sari', 0);
+    `);
+    const shown = async (token: string) => {
+      const response = await worker.fetch(new Request(`https://app.test/api/rsvp/${token}`),
+        { DB: db } as never, { waitUntil: () => undefined } as never);
+      expect(response.status).toBe(200);
+      return (await response.json() as { attendee: { show_in_guest_list: number } }).attendee.show_in_guest_list;
+    };
+    expect(await shown('seat-wira')).toBe(1);
+    expect(await shown('seat-sari')).toBe(0);
+  });
+});
