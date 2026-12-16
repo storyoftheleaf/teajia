@@ -574,7 +574,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
               // panel as though it were a recommendation made to the reader.
               { id: 'Curated', label: 'On the Shelf' },
               { id: 'Sale', label: 'On Sale' },
-              { id: 'Liked', label: 'My Likes' },
+              { id: 'Liked', label: 'Kept' },
               { id: 'Tasted', label: 'Tasted' },
             ]}
             activeTab={specialFilter}

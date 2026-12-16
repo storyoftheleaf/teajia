@@ -484,7 +484,7 @@ export const Shop: React.FC<ShopProps> = ({
       pick: slug => setShopStoreSlug(slug === 'teajia-bali' ? null : slug),
     } : undefined,
     saved: {
-      options: [{ id: '', label: 'All likes' }, ...linkedCollections.map(row => ({ id: row.slug, label: row.title }))],
+      options: [{ id: '', label: 'All kept' }, ...linkedCollections.map(row => ({ id: row.slug, label: row.title }))],
       active: savedCollection?.slug ?? '',
       pick: slug => { setSavedCollectionSlug(slug || null); setMakingCollection(false); },
       make: signedIn && savedTeaIds.length > 0 ? () => { setSavedCollectionSlug(null); setMakingCollection(true); } : undefined,

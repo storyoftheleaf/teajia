@@ -120,7 +120,7 @@ const Picker: React.FC<{ productId: string; name: string; children: (hold: HoldT
           onClick={event => event.stopPropagation()}
         >
           <span aria-hidden="true" className="h-px w-5 bg-tea-gold" />
-          <span className={`${CAPS} text-tea-gold`}>Kept</span>
+          <span className={`${CAPS} text-tea-gold`}>Kept for you</span>
           <button type="button" onClick={() => setOpen(true)} className={`inline-flex min-h-tap items-center gap-1 ${CAPS} text-tea-text-sec transition-colors hover:text-tea-text`}>
             Add to a collection
             <Icons.Next className="h-3 w-3" aria-hidden="true" />
@@ -129,7 +129,7 @@ const Picker: React.FC<{ productId: string; name: string; children: (hold: HoldT
         slot,
       ) : (
         <ToastContainer
-          toasts={[{ id: noteKey, message: 'Kept', type: 'note', action: { label: 'Add to a collection', onClick: () => setOpen(true) } }]}
+          toasts={[{ id: noteKey, message: 'Kept for you', type: 'note', action: { label: 'Add to a collection', onClick: () => setOpen(true) } }]}
           onDismiss={clearSaveNote}
         />
       ))}

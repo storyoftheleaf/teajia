@@ -340,13 +340,13 @@ test.describe('refined public shop', () => {
     await expect(page.getByRole('button', { name: 'View Grounded Shou' })).toBeVisible();
   });
 
-  test('the Saved shelf opens its drawer on All likes, and a guest is offered no collections', async ({ page }) => {
+  test('the Saved shelf opens its drawer on All kept, and a guest is offered no collections', async ({ page }) => {
     await page.getByRole('tab', { name: 'Kept', exact: true }).click();
     const bar = page.getByTestId('shop-bar');
     await expect(bar).toHaveCount(1);
     const collections = bar.getByRole('group', { name: 'Collections' });
     await expect(collections.getByRole('button')).toHaveCount(1);
-    await expect(collections.getByRole('button', { name: 'All likes', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await expect(collections.getByRole('button', { name: 'All kept', exact: true })).toHaveAttribute('aria-pressed', 'true');
     await expect(bar.getByRole('button', { name: 'New collection' })).toHaveCount(0);
   });
 

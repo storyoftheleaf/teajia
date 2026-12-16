@@ -452,8 +452,8 @@ test.describe(`W1 the guest (site ${SITE_SET}, worker ${WORKER_SET})`, () => {
     await page.goto('/shop/product/ft-old-tree-white?store=bali');
     const heartSaved = page.waitForResponse(r => /\/api\/user\/favorites/.test(r.url()) && r.request().method() === 'PUT', { timeout: 8000 }).catch(() => null);
     await task(page, '7a keep a tea (1)', { clicks: 1 }, async () => {
-      await page.getByRole('button', { name: 'Add to favorites' }).click();
-      await expect(page.getByRole('button', { name: 'Remove from favorites' })).toBeVisible();
+      await page.getByRole('button', { name: 'Keep', exact: true }).first().click();
+      await expect(page.getByRole('button', { name: 'Kept', exact: true }).first()).toBeVisible();
     }, info);
     expect.soft(await heartSaved, 'W1-15 the tea heart is saved to the account when tapped').not.toBeNull();
     await page.goto('/article/ft-before-a-white-tea');

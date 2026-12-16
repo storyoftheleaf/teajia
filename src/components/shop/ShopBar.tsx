@@ -72,7 +72,7 @@ export interface ShopBarHead {
   review?: { unpublished: boolean; set: (unpublished: boolean) => void };
   cart?: { count: number; open: () => void };
   stores?: { options: Option[]; active: string; label: string; pick: (id: string) => void };
-  /** The Saved shelf's drawer: "All likes" (id `''`) and the person's collections. */
+  /** The Saved shelf's drawer: "All kept" (id `''`) and the person's collections. */
   saved?: { options: Option[]; active: string; pick: (id: string) => void; make?: () => void };
 }
 
