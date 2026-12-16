@@ -110,7 +110,8 @@ export function ProductDetailLayout({
       aria-label={emptyGallery ? 'Add picture' : 'Add your photo'}
       title={emptyGallery ? undefined : 'Add your photo'} disabled={upload.isPending} onClick={() => {
         if (isAuthenticated) input.current?.click();
-        else navigate(authPagePath('signup', pathname + search + hash));
+        // Signed out: sign in first, since the photo is kept on their own account, then come back here.
+        else navigate(authPagePath('signin', pathname + search + hash));
       }}>
       {/* The tile says what it is for, so it never reads as "more photos". */}
       {emptyGallery ? '+ Add picture' : <span className="flex flex-col items-center gap-1"><Icons.Plus aria-hidden="true" /><span aria-hidden="true" className="text-ui-11 font-normal normal-case tracking-normal">Your photo</span></span>}

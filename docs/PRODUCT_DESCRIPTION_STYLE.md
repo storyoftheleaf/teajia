@@ -92,7 +92,8 @@ paragraph about the description itself.
 never bloated. Adrian's own note is added on top and never counts. Everything
 deeper sits closed under its paragraph until tapped, in five kinds: + science
 (the study named), ☯ Chinese medicine, ❦ history, ◎ mind (psychology) and ✦
-thought; all but science open as a card the reader can copy and share
+thought; every kind opens the same way, as plain words below the row, and the
+chip stays where it is
 ([TEA_LADDERS.md, How long](TEA_LADDERS.md#how-long-adrian-2026-12-15)).
 
 ### What we take from other tea writers (2026-12-15)

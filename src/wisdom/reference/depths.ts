@@ -8,7 +8,7 @@
  * (Adrian, 2026-12-15: "we should not hit people with" them, they are for whoever
  * wants to learn more as they read). Each kind has its own mark and chip (Adrian,
  * 14:27: "it could be psychology, it could be history... have it look different"),
- * and every kind but science opens as a card he may share.
+ * and every kind opens the same way, as plain words under the row of chips.
  */
 import type { PublicClaim } from './claims';
 
@@ -55,11 +55,6 @@ export function isExtraDepth(sectionKey: string): boolean {
 
 const usable = (claim: PublicClaim | undefined): claim is PublicClaim =>
   Boolean(claim && claim.reviewState !== 'withdrawn' && claim.text.trim());
-
-/** Every kind but science opens as a card to share. */
-export function isCardDepth(depth: Depth): boolean {
-  return depth in CHIP_KINDS && depth !== 'why';
-}
 
 /**
  * What a reader can open under a marked term: the section's paragraph in full
