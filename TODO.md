@@ -43,7 +43,6 @@ Capture a new observation here with the affected tea, person or step and the evi
 
 ## New observations
 
-- [ ] Move the Wisdom reference data (`generatedClaims.ts` about 108 KiB and `generatedPages.ts` about 89 KiB gzip) off a tea page's first load: it grows with every sourced chip and pushed the Product budget from 710 to 720 KiB on 2026-12-16 (PR 1041, ginseng aroma). _(band: agent-runnable)_ _(effort: moderate)_ [Loading budget](docs/claude/testing.md)
 - [ ] Carry the table card onto a table's own page (`/account/host/:id`): the sealed card at the top in place of `HostTableHeader`'s lines, and `CupSeats` and `DoorChoice` in place of its seats box and door select, once Adrian has picked a Host a table look (three looks sent 2026-12-04, card built as option 1). _(band: agent-runnable)_ _(effort: moderate)_
 
 - [ ] `curate_promote_tea` confirm answered "Database unavailable" every time on the live shop while making TJB-00008 (2026-11-29) and passes against the migrations in tests, so the failure is D1-specific; reproduce it on the live connector with one throwaway Curate tea before trusting `make_invoice` on a Curate tea with nothing on its way (it uses the arrival path whenever an arrival is pending). _(band: agent-runnable)_ _(effort: moderate)_

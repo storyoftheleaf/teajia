@@ -17,6 +17,8 @@ import { entryLinkFor } from '../../wisdom/reference/composedEntry';
 import { wisdomPageHref } from '../wisdom/articleClaimUses';
 import type { PublicClaim } from '../../wisdom/reference/claims';
 import type { PublicTeaReferencePage, PublicTeaReferenceSource } from '../../wisdom/reference/types';
+// Fills the Wisdom data before this screen draws (wisdomData.ts).
+import '../../wisdom/reference/wisdomDataEager';
 
 const CLAIMS = new Map<string, PublicClaim>(GENERATED_CLAIMS.map(claim => [claim.claimId, claim]));
 const ALL_PAGES: readonly PublicTeaReferencePage[] = GENERATED_TEA_REFERENCE_REGISTRY.pages;

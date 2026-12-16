@@ -17,6 +17,8 @@ import reviewClaimIds from '../../../../data/tea-reference/shop-review.json';
 import { installPilotApiStub, stubbedCalls } from './stubApi';
 import { COMPOSED_FIXTURES, type ComposedFixture } from './composedFixtures';
 import { DRAFT_ENTRIES, draftItem, type DraftEntryFile } from './draftEntries';
+// Fills the Wisdom data before this screen draws (wisdomData.ts).
+import '../../../wisdom/reference/wisdomDataEager';
 
 installPilotApiStub();
 

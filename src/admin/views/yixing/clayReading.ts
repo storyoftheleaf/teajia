@@ -1,5 +1,7 @@
 import type { ProductReading } from '../../../components/shop/productDetailFields';
 import { guidePath, potPath, type Pot, type Decision, type Entry } from './data';
+// Fills the Wisdom data before this screen draws (wisdomData.ts).
+import '../../../wisdom/reference/wisdomDataEager';
 
 export function ownerClayReading(pot: Pot, decision: Decision, entries: Entry[]): ProductReading['clay'] {
   const clayEntries = entries.filter(entry => entry.kind === 'clay');

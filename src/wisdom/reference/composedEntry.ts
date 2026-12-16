@@ -12,15 +12,15 @@
  */
 import type { PublicClaim } from './claims';
 import { wisdomHrefFor } from './listingPassages';
-import { GENERATED_TEA_REFERENCE_PAGES } from './generatedPages';
+import { GENERATED_TEA_REFERENCE_PAGES, wisdomDerived } from './wisdomData';
 
 /** Public page kinds, so a link goes to the page's own route (a family is not a type). */
-const PAGE_KIND = new Map<string, string>(GENERATED_TEA_REFERENCE_PAGES.map(page => [page.id, page.kind]));
+const pageKinds = wisdomDerived(() => new Map<string, string>(GENERATED_TEA_REFERENCE_PAGES.map(page => [page.id, page.kind])));
 
 /** The page's route, and whether that page scrolls to a section anchor. */
 function pageRoute(claim: Pick<PublicClaim, 'axis' | 'pageId' | 'sectionKey'>): { path: string; anchors: boolean } {
   const id = encodeURIComponent(claim.pageId);
-  switch (PAGE_KIND.get(claim.pageId)) {
+  switch (pageKinds().get(claim.pageId)) {
     case 'tea_family': return { path: `/wisdom/family/${id}`, anchors: false };
     case 'tea_type': return { path: `/wisdom/type/${id}`, anchors: true };
     case 'leaf_grade': return { path: `/wisdom/grade/${id}`, anchors: true };

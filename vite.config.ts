@@ -1,3 +1,4 @@
+/// <reference types="vitest" />
 import path from 'path';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -56,6 +57,8 @@ export default defineConfig(({ command, mode }) => {
     : '';
   return {
     base: '/',
+    // Wisdom data loads after a tea page draws; unit tests start with it here.
+    test: { setupFiles: ['./tests/helpers/wisdomDataReady.ts'] },
     define: {
       __API_SAME_ORIGIN__: JSON.stringify(Boolean(apiProxyTarget)),
     },

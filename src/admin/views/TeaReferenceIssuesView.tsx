@@ -9,6 +9,8 @@ import {
   type TeaReferenceIssue,
 } from '../../wisdom/reference/issues';
 import { GENERATED_TEA_REFERENCE_PAGES } from '../../wisdom/reference/generatedPages';
+// Fills the Wisdom data before this screen draws (wisdomData.ts).
+import '../../wisdom/reference/wisdomDataEager';
 
 interface TeaReferenceIssueGroup {
   pageId: string;

@@ -13,6 +13,8 @@ A first visit to `/` on an iPhone-sized page with a slow 4G link (1.6 Mbit/s, 15
 | 2026-12-15, after the first script cut | 3.1 s | 8 files, 250 KB | 245 KB | 300 KB (entry 183 to 136 KB) | 83 KB |
 | 2026-12-15, after Manage's styles left | 3.0 s (first paint 2.0 s) | 8 files, 250 KB | 245 KB | 300 KB | 62 KB |
 
+A shop tea page's cold scripts (`scripts/check-loading-budget.mjs`, gzip): 704 KiB before, 519 KiB after the Wisdom Base's generated pages and claims moved behind `loadWisdomData()` (2026-12-16, `src/wisdom/reference/wisdomData.ts`).
+
 Public reads, live from a US edge (2026-12-15): rates, tea spaces, stores and a store's page 0.6 to 1.7 s before, about 0.15 s from the edge copy (PR 948); the Tea Table 1.8 s before, 0.8 s as one batch (PRs 952, 956).
 
 ## Rules
@@ -22,6 +24,7 @@ Public reads, live from a US edge (2026-12-15): rates, tea spaces, stores and a 
 - **A room's styles arrive with the room.** A new class family for one area goes in that area's stylesheet, imported where the classes are used, never in `card-utilities.css`.
 - **The first download holds only what the first page draws.** Search, editors and owner tools load in their own files (`lazyPreload` / `lazyWithRetry`), and an owner-only part renders only for the owner. See "A section opens without waiting on its code" in [layout.md](layout.md).
 - **A public read answers from the nearest edge.** A read that is the same for every visitor goes in `PUBLIC_EDGE_RULES` (`worker/src/publicEdgeCache.ts`) with a fresh and a stale window: the copy answers at once, and past fresh a new one is read behind it. The stale window is never longer than the handler's own public max-age. A signed-in write starts a new generation at that edge location. Anything marked `no-store` or `private` (the Tea Table, tastings, Teajia's work: a person can take those back), a draft and a signed-in story read are never kept. On the device, `src/lib/queryPersistence.ts` keeps the products, events, rates and stores so a return visit paints them before asking; nothing a person can take back is kept there.
+- **Wisdom Base data is not on a tea page's first load.** Shop code reads `GENERATED_CLAIMS` and the generated pages from `src/wisdom/reference/wisdomData.ts` (empty until `loadWisdomData()` fills it), builds lookups with `wisdomDerived()` and draws again through `useWisdomData()`. Wisdom's own pages and Manage import `wisdomDataEager.ts`, which fills it at once. Never import `generatedClaims.ts` or `generatedPages.ts` from a module on the shop's graph.
 - **Startup never shows Reload for someone else's error.** Only a failure of Teajia's own scripts, or 20 s with nothing, brings up Reload (`index.html`); in-app browsers and extensions throw their own errors.
 
 ## Still to do, biggest saving first

@@ -5,6 +5,8 @@
 import type { InventoryItem } from '../../../types';
 import type { ComposedEntry } from '../../../wisdom/reference/composedEntry';
 import { NAKA_LIVE_ITEM } from './fixtureProducts';
+// Fills the Wisdom data before this screen draws (wisdomData.ts).
+import '../../../wisdom/reference/wisdomDataEager';
 
 export interface ComposedFixture {
   slug: 'naka' | 'ripe-brick';
