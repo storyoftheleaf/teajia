@@ -26,7 +26,7 @@ export function StockPublication({ product, isOwner, canList, canPublish, canSho
   /** Whether the tea's About this tea is written; listing waits for it. */
   entry?: ListingEntry | null;
   /** List it before its About this tea, on Adrian's own say. */
-  listAnyway?: (gate: Gate) => Promise<void>;
+  listAnyway?: (gate: Gate | 'status') => Promise<void>;
 }) {
   const saving = useRef(false);
   const [pending, setPending] = useState(false);
@@ -52,8 +52,9 @@ export function StockPublication({ product, isOwner, canList, canPublish, canSho
   };
 
   // The switch that would put it in front of buyers waits for its About this tea.
-  const entryWait = !visible && available && !!entry && entry.state !== 'written' && !!listAnyway;
-  const liveGate: Gate | null = !isPublic && canList ? 'isPublic' : isPublic && !shownInShop && isOwner ? 'shownInShop' : null;
+  const activating = status === 'Draft' && canList && isPublic && shownInShop;
+  const entryWait = !visible && (available || activating) && !!entry && entry.state !== 'written' && !!listAnyway;
+  const liveGate: Gate | 'status' | null = activating ? 'status' : !isPublic && canList ? 'isPublic' : isPublic && !shownInShop && isOwner ? 'shownInShop' : null;
   const displayOnly = canShowWhileCountPending && isOwner && status === 'Active' && isPublic && !shownInShop;
   const action = (label: string, gate: Gate, value: boolean, primary = false) => (
     <button type="button"
@@ -91,7 +92,7 @@ export function StockPublication({ product, isOwner, canList, canPublish, canSho
         </div>
       )}
       <div className="flex flex-wrap items-center justify-end gap-x-2">
-        {status === 'Draft' && canList && (
+        {status === 'Draft' && canList && !(entryWait && activating) && (
           <button type="button" className="btn-primary tap-target"
             disabled={pending || !canPublish} onClick={() => void update(markReady)}>
             {isPublic && shownInShop ? 'Activate Shop listing' : 'Mark ready'}

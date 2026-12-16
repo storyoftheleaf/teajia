@@ -95,7 +95,7 @@ function ListingContents({ product, entryId, applyWording, publication }: {
   const status = stockPublicationState(product, publication.canPublish);
   const entry = useListingEntry(product.id, product.type);
   const queryClient = useQueryClient();
-  const listAnyway = async (gate: 'isPublic' | 'shownInShop') => {
+  const listAnyway = async (gate: 'isPublic' | 'shownInShop' | 'status') => {
     await wisdomEntryApi.listWithoutEntry(product.id, gate);
     await refreshCommerceQueries(queryClient, undefined, { changedProductIds: [product.id] });
   };

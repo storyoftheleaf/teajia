@@ -1,4 +1,4 @@
-import { hasWisdomEntry } from './wisdomEntryPrompt';
+import { hasWisdomEntry, publishWithoutEntryRefusal } from './wisdomEntryPrompt';
 
 // List in Shop waits for a tea's About this tea (its Tea Wisdom entry), but the
 // writing starts in one tap (Adrian, 2026-12-16: "it needs to be easy to
@@ -24,7 +24,7 @@ export async function listingNeedsEntryRefusal(
   if (withoutEntry || (patch.isPublic !== true && patch.shownInShop !== true && !activating) || hasWisdomEntry(productId)) return null;
   const product = await env.DB.prepare('SELECT type, status, is_public, shown_in_shop FROM products WHERE id = ? AND account_id = ?')
     .bind(productId, accountId).first<{ type: string | null; status: string; is_public: number; shown_in_shop: number }>();
-  if (!product || /teaware/i.test(product.type ?? '')) return null;
+  if (!product || publishWithoutEntryRefusal(productId, product.type, true, false) === null) return null;
   // Only the step that puts it in front of buyers asks: a switch already on is not a new listing.
   const isPublic = patch.isPublic ?? !!product.is_public;
   const shown = patch.shownInShop ?? !!product.shown_in_shop;
