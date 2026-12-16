@@ -148,6 +148,10 @@ const PLACE_LEADS = new Set(['Taiwan', 'Yunnan', 'Fujian', 'Wuyi', 'Anxi', 'Phoe
 const TYPE_WORDS = new Set(['Oolong', 'Green', 'White', 'Yellow', 'Red', 'Dark', 'Herbal']);
 
 /** "Shou (ripe pu’er)" reads as "ripe pu’er"; "Dark tea (hei cha)" as "dark tea"; a proper name like "Liu Bao" stays. */
+/** The steps About this tea is told in, in reading order (docs/TEA_LADDERS.md). */
+export const STEP_LABELS = ['The tree', 'The strain', 'The grade', 'The place', 'The scent', 'The making', 'The years'] as const;
+export type StepLabel = typeof STEP_LABELS[number];
+
 export function styleName(label: string): string {
   const inner = /\(([^)]+)\)/.exec(label)?.[1]?.trim();
   const outer = label.replace(/\s*\([^)]*\)\s*/g, ' ').trim();
@@ -319,10 +323,17 @@ export function entryProblems(entry: ComposedEntry, inputs: ComposeInputs): Entr
   ].join(' ');
   const numbers = new Set(sourceText.match(/\d+/g) ?? []);
   const parts = [
-    ...entry.paragraphs.map((paragraph, index) => ({ where: `paragraph ${index + 1}`, text: paragraph.text, story: true })),
+    // The scent paragraph names the tea's scent type, so taste words belong there too.
+    ...entry.paragraphs.map((paragraph, index) => ({ where: `paragraph ${index + 1}`, text: paragraph.text, story: paragraph.label !== 'The scent' })),
     ...(entry.notice ? [{ where: 'notice', text: entry.notice.text, story: false }] : []),
   ];
-  if (entry.paragraphs.length < 1 || entry.paragraphs.length > 3) problems.push({ where: 'entry', problem: `${entry.paragraphs.length} story paragraphs; write one to three` });
+  // One short labelled paragraph per step (tree, strain, grade, place, scent, making, years).
+  if (entry.paragraphs.length < 1 || entry.paragraphs.length > STEP_LABELS.length) problems.push({ where: 'entry', problem: `${entry.paragraphs.length} story paragraphs; write one per step, at most ${STEP_LABELS.length}` });
+  entry.paragraphs.forEach((paragraph, index) => {
+    if (entry.paragraphs.length > 1 && !STEP_LABELS.includes(paragraph.label as StepLabel)) problems.push({ where: `paragraph ${index + 1}`, problem: `label "${paragraph.label ?? ''}" is not one of ${STEP_LABELS.join(', ')}` });
+  });
+  const order = entry.paragraphs.map(paragraph => STEP_LABELS.indexOf(paragraph.label as StepLabel)).filter(at => at >= 0);
+  if (order.some((at, index) => index > 0 && at <= order[index - 1])) problems.push({ where: 'entry', problem: `steps out of order; keep ${STEP_LABELS.join(', ')}` });
   if (entry.notice && !inputs.allowNotice) problems.push({ where: 'notice', problem: 'this listing carries no taste copy' });
   if (entry.notice && !inputs.fixed.notice) problems.push({ where: 'notice', problem: 'no notice claim was supplied' });
   if ('brewing' in entry) problems.push({ where: 'brewing', problem: 'entries carry no brewing; it stays on the Wisdom type pages' });

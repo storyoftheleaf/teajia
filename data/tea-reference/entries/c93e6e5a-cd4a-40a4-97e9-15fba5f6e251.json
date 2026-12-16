@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-25T15:41:51.958Z",
+  "composedAt": "2026-12-16T00:34:26.209Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -8,11 +8,11 @@
     "name": "Dragon Shou",
     "chineseName": "龙饼熟茶",
     "type": "Shou Puer",
-    "form": "Cake",
+    "form": "Mini Disc",
     "year": null,
     "origin": "Yunnan, China",
-    "stockGrams": 0,
-    "pricePerGramUsd": 0.44,
+    "stockGrams": 1000,
+    "pricePerGramUsd": 0.42,
     "tags": [
       "smooth earth",
       "dark sweetness",
@@ -24,12 +24,14 @@
     "productId": "c93e6e5a-cd4a-40a4-97e9-15fba5f6e251",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "A large-format cake of [ripe pu’er](shou:definition) from Yunnan, pressed with dragon imagery."
+        "layer": "place",
+        "label": "The place",
+        "text": "The leaf is from Yunnan, the province where ripe pu'er as it is made today took shape. Before 1949, pu'er reached Hong Kong and Guangzhou after a caravan journey that could take a year and years more in merchants' stores, and when [faster transport brought fresher tea](shou:piling-history) in the 1950s, the trade set out to hurry that change. In 1973 a team of seven from the Kunming, Menghai and Xiaguan factories went to Guangzhou to [learn its wet piling](shou:piling-1973). Kunming's cooler, drier air defeated the warm water method, so Kunming succeeded in 1974 with cold water, and by 1975 Menghai's way had settled into the ripe pu'er made today."
       },
       {
         "layer": "type",
-        "text": "Before pressing, the leaf went through [wet piling](shou:wet-piling): wetted, heaped and covered so the heat of its own microbes could work on it, then turned about once a week to spread that heat and let air in. The pile is held below about 65°C, since hotter than that the leaf begins to char. The method was built to give in weeks what raw pu’er reached only after years of keeping, so a cake like this is ready to open now rather than after a long wait."
+        "label": "The making",
+        "text": "This is [ripe pu'er](shou:definition), so the leaf was fermented in a warm, damp pile before it was pressed, a step that gives in weeks what raw pu'er gets from years of keeping. In [wet piling](shou:wet-piling), sun dried leaf is wetted and heaped, and the microbes make the heat themselves, so the pile is covered to hold it in and turned about once a week to let air in. It is kept below about 65°C, because hotter than that the leaf starts to char, and after one to two months it is dried. A [2025 study](shou:wet-piling-why) that followed a pile across 15 time points found Bacillus, a bacterium, and Aspergillus, a mould, among its main residents, and strains of those two broke down polysaccharides and proteins in the lab."
       }
     ],
     "notice": {
@@ -40,11 +42,21 @@
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
       "The year it was made: unlocks the age paragraph",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
+    {
+      "claimId": "shou:piling-history",
+      "rev": 1
+    },
+    {
+      "claimId": "shou:piling-1973",
+      "rev": 1
+    },
     {
       "claimId": "shou:definition",
       "rev": 1
@@ -54,11 +66,15 @@
       "rev": 2
     },
     {
+      "claimId": "shou:wet-piling-why",
+      "rev": 1
+    },
+    {
       "claimId": "shou:common-impressions",
       "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-25T23:18:48.497Z"
+  "approvedAt": "2026-12-16T00:36:30.955Z"
 }

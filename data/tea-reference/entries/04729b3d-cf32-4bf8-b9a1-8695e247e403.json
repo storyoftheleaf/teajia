@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:51:54.554Z",
+  "composedAt": "2026-12-16T00:34:26.195Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": 1990,
     "origin": "Wuyi Mountains, Fujian, China",
     "stockGrams": 10,
-    "pricePerGramUsd": 0.95,
+    "pricePerGramUsd": 0.92,
     "tags": [
       "charcoal mineral",
       "dark plum",
@@ -24,12 +24,24 @@
     "productId": "04729b3d-cf32-4bf8-b9a1-8695e247e403",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "This is [Meizhan](yancha:meizhan), a Fujian cultivar that came from Anxi, made in 1990 as [Wuyi rock tea](yancha:definition) from the [Wuyi Mountains](wuyi-mountains:where-it-is). It is less famous than Rougui and Shui Xian and is not one of the four famous bushes of Wuyi. The leaf was twisted into long strips and given a heavy [charcoal roast](yancha:making) in the traditional rock tea way. That roast dries the leaf so it keeps."
+        "layer": "type",
+        "label": "The strain",
+        "text": "This is [Meizhan](yancha:meizhan), a Fujian cultivar that came over from Anxi, made in 1990 as Wuyi rock tea. Meizhan is less famous than Rougui or Shui Xian, and it stands outside the four famous bushes of Wuyi, so it is a quieter name on the mountain. Here it was given the full Wuyi making, which is why it carries the word [yancha](yancha:definition), the oolong that only tea from the Wuyi area may be sold under."
+      },
+      {
+        "layer": "place",
+        "label": "The place",
+        "text": "The leaf grew in the [Wuyi Mountains](wuyi-mountains:where-it-is), the range along the border of northern Fujian and Jiangxi. It is steep, wet and misty country, and the bushes root in [thin, stony soil](wuyi-mountains:nature) on ledges and between rocks, where the ground drains fast and fog settles on the slopes, so they grow slowly. The trade ties that rocky ground to [rock rhyme](yancha:rock-rhyme), yan yun, the quality people look for in a Wuyi tea and feel in the mouth as much as on the tongue."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "Like every rock tea, the leaf was twisted into long thin strips rather than rolled into balls. This lot was then given a heavy [charcoal roast](yancha:making) in the traditional style, fired in several rounds with rests of weeks or months between them, so that it would keep. The fire does more than dry the leaf: a 2021 study of 12 Wuyi rock teas found that [roasting cut the catechins](yancha:making-why) and free amino acids while leaving the total polyphenols much the same."
       },
       {
         "layer": "age",
-        "text": "A roast this heavy marks the kind of rock tea that is put away for years, because the heavier the roast, the longer the tea is said to stay good. Over thirty-six years the roast has settled fully into the leaf. Kept sealed, dry and cool, it is spared [going green again](yancha:ageing), the damp fault of stored rock tea."
+        "label": "The years",
+        "text": "The tea was made in 1990, so it has had thirty-six years to rest, and over that time the roast has been fully absorbed into the leaf. A full roast is the kind of rock tea that is [kept for years](yancha:ageing), and the heavier the roast, the longer it stays good. With age the fire of the roast settles, and what you have now is a Meizhan that has spent decades letting it go."
       }
     ],
     "notice": {
@@ -38,6 +50,8 @@
       "text": "A smoother, thicker liquor with less sharpness, the roast softened and the high aroma faded."
     },
     "missing": [
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -56,7 +70,19 @@
       "rev": 1
     },
     {
+      "claimId": "wuyi-mountains:nature",
+      "rev": 1
+    },
+    {
+      "claimId": "yancha:rock-rhyme",
+      "rev": 1
+    },
+    {
       "claimId": "yancha:making",
+      "rev": 1
+    },
+    {
+      "claimId": "yancha:making-why",
       "rev": 1
     },
     {
@@ -70,5 +96,6 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T04:16:52.613Z"
+  "fixedBy": "Opus 5.5, checker flags fixed by hand 2026-12-16",
+  "approvedAt": "2026-12-16T00:36:24.794Z"
 }

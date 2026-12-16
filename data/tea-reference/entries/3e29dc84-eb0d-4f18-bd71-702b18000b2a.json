@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-29T13:16:02.975Z",
+  "composedAt": "2026-12-16T00:36:01.796Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,8 +11,11 @@
     "form": "Loose",
     "year": null,
     "origin": "Wuyi Mountains, Fujian, China",
+    "nameNotes": [
+      "This tea is named Amitabha after a mantra that was played to it."
+    ],
     "stockGrams": 10,
-    "pricePerGramUsd": 1.1,
+    "pricePerGramUsd": 1.09,
     "tags": [
       "roasted cinnamon",
       "dark honey",
@@ -24,16 +27,24 @@
     "productId": "3e29dc84-eb0d-4f18-bd71-702b18000b2a",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "This tea is named Amitabha after a mantra that was played to it. It was finished the traditional Wuyi way, over charcoal, and given a heavy roast. In Wuyi, a [charcoal roast](yancha:making) is usually done in several rounds, with weeks or months of rest between them, and it dries the leaf so the tea keeps. The [heavier the roast](yancha:roast-levels), the longer a tea keeps and the longer it needs to rest before the fire settles."
+        "layer": "type",
+        "label": "The strain",
+        "text": "[Rougui](yancha:rougui), whose name means cassia, is a Wuyi cultivar that dates from the Qing dynasty, and today it is planted widely across Wuyi. This one carries a second name. It is called Amitabha, for the Buddha of Infinite Light, after a mantra that was played to the tea."
       },
       {
         "layer": "place",
-        "text": "The [Wuyi Mountains](wuyi-mountains:where-it-is) run along the border between northern Fujian and Jiangxi, and much of the range is protected forest. People value tea from here because of [the ground it grows in](wuyi-mountains:nature). The country is steep, wet and misty, and the bushes grow in thin, stony soil in ravines, on ledges and between rocks, where water drains away fast and the plants grow slowly. The label names the mountains but not a zone, so it doesn't say whether this leaf grew in the [true rock](wuyi-mountains:zones) core or farther out."
+        "label": "The place",
+        "text": "This is [Wuyi rock tea](yancha:definition), yan cha, the oolong of the Wuyi Mountains in northern Fujian, and only tea from that area may be sold under the name. [The mountains](wuyi-mountains:nature) are steep, wet and misty, because they hold in warm air from the sea, so rain is heavy and fog is common all year. The bushes grow in thin, stony soil on ledges and between rocks, where the ground drains fast and growth is slow. Oolong itself is traced to these mountains, where [it took shape](yancha:history) around the end of the Ming dynasty and the start of the Qing."
       },
       {
         "layer": "type",
-        "text": "[Rougui](yancha:rougui) means cassia. It is a Wuyi cultivar from the Qing dynasty, and today it is one of the most widely planted teas in the area. As a [rock tea](yancha:definition), its leaf is twisted into long, thin strips instead of being rolled into balls, and the long charcoal roast is the last thing that happens to it."
+        "label": "The scent",
+        "text": "Rougui is named for the cinnamon bark smell of its finished tea. A 2026 study [took that smell apart](yancha:rougui-why) and found benzenepropanal and alpha terpineol doing most of the work, while linalool, a floral compound, softened the cinnamon in a rebuilt mixture. So the note depends on what sits beside it, and it is a different thing from true cinnamon bark, which owes much to cinnamaldehyde."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "This lot was given a heavy [charcoal roast](yancha:making) in the traditional Wuyi way. Wuyi tea is roasted over charcoal in several rounds, with rests of weeks or months between them rather than one pass, and the roast is matched to the leaf, so heavy, mature leaf takes a stronger fire. The roast dries the tea so it keeps, and it does more than that. When [a 2021 study](yancha:making-why) looked at twelve Wuyi rock teas roasted to three levels, it found the fire cut catechins and free amino acids while leaving total polyphenols much the same, so roasting changes the leaf's chemistry and not only its dryness."
       }
     ],
     "notice": {
@@ -43,31 +54,13 @@
     },
     "missing": [
       "The year it was made: unlocks the age paragraph",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
-    {
-      "claimId": "yancha:making",
-      "rev": 1
-    },
-    {
-      "claimId": "yancha:roast-levels",
-      "rev": 1
-    },
-    {
-      "claimId": "wuyi-mountains:where-it-is",
-      "rev": 1
-    },
-    {
-      "claimId": "wuyi-mountains:nature",
-      "rev": 1
-    },
-    {
-      "claimId": "wuyi-mountains:zones",
-      "rev": 1
-    },
     {
       "claimId": "yancha:rougui",
       "rev": 1
@@ -77,11 +70,31 @@
       "rev": 1
     },
     {
+      "claimId": "wuyi-mountains:nature",
+      "rev": 1
+    },
+    {
+      "claimId": "yancha:history",
+      "rev": 1
+    },
+    {
+      "claimId": "yancha:rougui-why",
+      "rev": 1
+    },
+    {
+      "claimId": "yancha:making",
+      "rev": 1
+    },
+    {
+      "claimId": "yancha:making-why",
+      "rev": 1
+    },
+    {
       "claimId": "yancha:common-impressions",
       "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-29T13:17:57.389Z"
+  "approvedAt": "2026-12-16T00:36:27.465Z"
 }

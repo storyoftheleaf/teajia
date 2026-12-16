@@ -6,7 +6,7 @@
 // land in data/tea-reference/entries/<productId>.json for Adrian to approve.
 // Nothing is written to the shop.
 //
-//   node scripts/tea-wisdom-compose/compose.mjs --products <public-products.json> [--type Shou] [--ids a,b] [--limit 3]
+//   node scripts/tea-wisdom-compose/compose.mjs --products <public-products.json> [--type Shou] [--ids a,b] [--limit 3] [--exchange <dir>]
 //
 // The product list is read from a file (fetch it once with curl from
 // https://www.teajia.com/api/products/public). Each tea costs two model calls;
@@ -48,6 +48,16 @@ const wisdom = await buildWisdom({
 // Drafts are composed against draft claims too; approving an entry later requires its claims approved.
 const claims = wisdom.draftClaims.map(claim => ({ ...claim, text: claim.pendingText ?? claim.text }));
 
+// Where the claude CLI is not signed in (a cloud session), --exchange <dir> writes each
+// prompt to <dir>/<productId>.<step>.prompt.txt and reads the answer from
+// <dir>/<productId>.<step>.reply.txt, written by another model; a missing answer stops that tea.
+async function ask(model, prompt, productId, step) {
+  if (!args.exchange) return claude(model, prompt);
+  const base = path.join(path.resolve(args.exchange), `${productId}.${step}`);
+  await fs.writeFile(`${base}.prompt.txt`, prompt);
+  try { return await fs.readFile(`${base}.reply.txt`, 'utf8'); } catch { throw new Error(`waiting for ${base}.reply.txt`); }
+}
+
 function claude(model, prompt) {
   return new Promise((resolve, reject) => {
     const child = execFile('claude', ['-p', '--model', model, '--no-session-persistence', '--output-format', 'text'], { maxBuffer: 4 << 20, timeout: 240_000 }, (error, stdout) => (
@@ -80,7 +90,7 @@ THE SCHEMA: HOW A TEA IS TOLD (six ladders, three depths, the span)
 ${LADDERS}
 
 HOW AN ENTRY IS BUILT
-- Story paragraphs (one to three), most specific layer first: lot (from the record notes), named, grade, place, age, type.
+- One short labelled paragraph per step the tea stands on, in this order, skipping any step the inputs do not give: "The tree" (the plant and its age from record.valuable, with the lot's own facts), "The strain" (a named tea or cultivar and what its name means), "The grade", "The place", "The scent" (only when a claim names the tea's scent type; a descriptor, said once), "The making", "The years" (age and storage, last, just above the notice). A tea with no plant fact opens on its most defining step instead. Each paragraph is two to four sentences and says something the others do not.
 - The named layer, when present, is the sourced history of this exact tea. Lead with it, keep its facts exactly as given (names, dates, places, people), and do not add to them. Use only the layers supplied. Skip a missing layer; never guess.
 - Where a claim gives a reason (why the pile exists, why it is turned, why storage matters), carry the reason into the story; a fact with its why reads better than a fact alone.
 - The reader may already know the tea's type. Put general knowledge in a clause and lead with what is specific to this tea.
@@ -106,7 +116,7 @@ HOW AN ENTRY IS BUILT
 - Lead with this tea's deepest one or two ladders, as the schema's section 3 chooses them (a mother tree, wild trees, a named mountain, a long age), told in full; give every other ladder one line at most.
 - Write for someone who already drinks loose-leaf tea and is getting into this kind: only what matters for this tea, in everyday words. No keeping or storage tips, no wrapping, stamps or seller trail.
 - Stay inside the span in the schema's section 4: a short labelled paragraph for each step the tea stands on (the tree, the strain, the place, the scent, then the making and years just above the notice), each only what the box did not say, and the notice; together about 330 words, never past 450. A thin tea is not padded; its gaps go to research.
-- Let the story flow: one to two paragraphs usually, joined by sense rather than by layer label. Write ages and counts in words ("thirty-six years").
+- Each paragraph stands under its own label, so do not repeat the label's word as its opening. Write ages and counts in words ("thirty-six years").
 
 APPROVED ENTRIES, FOR THE VOICE ONLY (they are ripe pu’er; do not reuse their facts or their process for another kind of tea)
 ${EXAMPLES}
@@ -118,7 +128,7 @@ THE CLAIMS YOU MAY USE, BY LAYER
 ${JSON.stringify(layers, null, 2)}
 ${fixes.length ? `\nYOUR LAST DRAFT FAILED THESE CHECKS. FIX THEM:\n${fixes.map(fix => `- ${fix.where}: ${fix.problem}`).join('\n')}\n` : ''}
 Reply with one JSON object and nothing else:
-{"paragraphs":[{"layer":"lot|named|grade|place|age|type","text":"..."}]}`;
+{"paragraphs":[{"layer":"lot|named|grade|place|age|type","label":"The tree|The strain|The grade|The place|The scent|The making|The years","text":"..."}]}`;
 }
 
 function checkPrompt(inputs, entry) {
@@ -165,7 +175,7 @@ async function composeOne(product) {
   let problems = [];
   for (let attempt = 1; attempt <= 2; attempt += 1) {
     log(`${product.product_name}: writing (attempt ${attempt})`);
-    const reply = await claude('opus', writePrompt(inputs, problems));
+    const reply = await ask('opus', writePrompt(inputs, problems), product.id, `write${attempt}`);
     await fs.writeFile(path.join(os.tmpdir(), `tea-wisdom-reply-${product.id}.txt`), reply);
     const written = normalised(jsonFrom(reply), product.id, inputs.missing);
     entry = { productId: product.id, paragraphs: written.paragraphs, ...(inputs.fixed.notice ? { notice: inputs.fixed.notice } : {}), missing: inputs.missing };
@@ -174,7 +184,7 @@ async function composeOne(product) {
     log(`${product.product_name}: ${problems.length} check(s) failed: ${problems.map(p => p.problem).join('; ')}`);
   }
   log(`${product.product_name}: checking against the inputs`);
-  const check = jsonFrom(await claude('opus', checkPrompt(inputs, entry)));
+  const check = jsonFrom(await ask('opus', checkPrompt(inputs, entry), product.id, 'check'));
   // A flag must quote words that appear in the entry; anything else is the checker thinking aloud.
   const entryText = entry.paragraphs.map(part => part.text).join(' ');
   const unsupported = (check.unsupported ?? []).filter(flag => typeof flag.words === 'string' && flag.words.trim() && entryText.includes(flag.words.trim()));

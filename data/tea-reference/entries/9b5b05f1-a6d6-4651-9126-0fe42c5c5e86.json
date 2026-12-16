@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:50:50.692Z",
+  "composedAt": "2026-12-16T00:34:26.180Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,8 +11,8 @@
     "form": "Loose Leaf",
     "year": "1990s",
     "origin": "Guangxi, China",
-    "stockGrams": 600,
-    "pricePerGramUsd": 0.76,
+    "stockGrams": 817,
+    "pricePerGramUsd": 0.73,
     "tags": []
   },
   "entry": {
@@ -20,15 +20,23 @@
     "paragraphs": [
       {
         "layer": "named",
-        "text": "Huiliu means [returned](malaysian-returned-liu-bao:returned), and on this label Malaysia names a stop in the life of the tea, not where it grew. This [Liu Bao](liu-bao:definition) was made in Guangxi in the 1990s. The shop traces it from Guangzhou to storage in Malaysia and Singapore, then back to Guangzhou again."
+        "label": "The strain",
+        "text": "Huiliu means [returned](malaysian-returned-liu-bao:returned), and on this label Malaysia names a stop in the tea's life rather than the place it grew. Liu Bao was made for [Chinese miners and labourers](liu-bao:nanyang-trade) in Malaya, above all in the tin mines, where the trade believed it eased the heat and damp of their work. A [trade account published in 1951](malaysian-returned-liu-bao:river-trade) follows it downstream by wooden boat to Fengkai, by powered vessel to Guangzhou, and on to Ipoh and Kuala Lumpur. This lot made that kind of journey too: it went from Guangzhou into storage in Malaysia and Singapore, then came back to Guangzhou."
       },
       {
-        "layer": "named",
-        "text": "That journey follows an old road. A [trade account published in 1951](malaysian-returned-liu-bao:river-trade) follows Liu Bao downstream, changing to a larger wooden boat at Libu for Fengkai and then to a powered vessel for Guangzhou, with Ipoh and Kuala Lumpur among its final markets. The tea was made for [Chinese miners and labourers in Malaya](liu-bao:nanyang-trade), above all in the tin mines. Older tea has since been [finding its way back](malaysian-returned-liu-bao:tea-came-back): on a visit to Wuzhou in 2024, the Malaysian trade representative Lin Hengyi saw a 1973 import order linking a Malaysian firm with a Wuzhou tea company, and merchants there asked him about bringing older Liu Bao back to the Chinese market."
+        "layer": "place",
+        "label": "The place",
+        "text": "[Liu Bao](liu-bao:definition) is a dark tea named for Liubao, the town in Cangwu County where it began. [Cangwu](guangxi:wuzhou-and-cangwu) is a county under Wuzhou, the city in eastern Guangxi that anchors the trade, and making has since spread to the counties around it. Wuzhou sits near the Tropic of Cancer, warm and wet, with hills and forest all around, and the trade links that [steady, damp warmth](guangxi:land-and-climate) to the slow way Liu Bao ages in cool storehouses."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "Liu Bao is made in one of two ways. In the [farmhouse way](liu-bao:making-traditional) the leaf is steamed, heaped damp until it darkens, dried slowly over a wood or pine fire, and packed tight into bamboo baskets to rest in a cool, dark store. Around 1958 the Wuzhou tea factory worked out [cold water piling](liu-bao:making-factory), where the leaf is wetted, heaped at a modest warmth and turned until it has darkened, a steadier route than the farmhouse steaming."
       },
       {
         "layer": "age",
-        "text": "At thirty-one years this lot is well past the ten after which the trade counts a Liu Bao as [aged](liu-bao:age-aged). Its years abroad are part of that count, because how the tea was stored matters as much as how long, and the [place a lot was kept](liu-bao:old-stock) gives it its own character."
+        "label": "The years",
+        "text": "At 31 years this tea sits well past the point, about ten years, where the trade counts a Liu Bao as [aged](liu-bao:age-aged), and where it was kept matters as much as how long. When the Malaysian tin mines declined, [much old stock](liu-bao:history) was left sitting in warehouses in Malaysia and Hong Kong, and that is where most very old Liu Bao comes from today. On a visit to Wuzhou in 2024, Lin Hengyi, a Malaysian trade representative whose family still kept tea from the 1970s, was asked by merchants about [bringing older Liu Bao back](malaysian-returned-liu-bao:tea-came-back) to the Chinese market."
       }
     ],
     "notice": {
@@ -37,6 +45,8 @@
       "text": "A deep red, thick cup with woody, herbal and betel nut notes; tea several decades old is often described with ginseng and camphor."
     },
     "missing": [
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -47,19 +57,31 @@
       "rev": 1
     },
     {
-      "claimId": "liu-bao:definition",
-      "rev": 1
+      "claimId": "liu-bao:nanyang-trade",
+      "rev": 2
     },
     {
       "claimId": "malaysian-returned-liu-bao:river-trade",
       "rev": 1
     },
     {
-      "claimId": "liu-bao:nanyang-trade",
-      "rev": 2
+      "claimId": "liu-bao:definition",
+      "rev": 1
     },
     {
-      "claimId": "malaysian-returned-liu-bao:tea-came-back",
+      "claimId": "guangxi:wuzhou-and-cangwu",
+      "rev": 1
+    },
+    {
+      "claimId": "guangxi:land-and-climate",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-bao:making-traditional",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-bao:making-factory",
       "rev": 1
     },
     {
@@ -67,7 +89,11 @@
       "rev": 1
     },
     {
-      "claimId": "liu-bao:old-stock",
+      "claimId": "liu-bao:history",
+      "rev": 1
+    },
+    {
+      "claimId": "malaysian-returned-liu-bao:tea-came-back",
       "rev": 1
     },
     {
@@ -77,5 +103,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T04:17:12.204Z"
+  "approvedAt": "2026-12-16T00:36:29.605Z"
 }

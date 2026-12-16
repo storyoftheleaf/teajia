@@ -360,6 +360,14 @@ describe('composeInputs', () => {
     expect(entryProblems({ productId: 'brick', missing: [], paragraphs: [{ layer: 'lot', text: 'A [ripe pu’er](shou:definition) brick from 1990, kept in Guangzhou.' }] }, inputs)).toEqual([]);
   });
 
+  it('tells one labelled step per paragraph, in order', () => {
+    const inputs = composeInputs(brick, claims, { thisYear: 2026, pages });
+    const steps = (...labels: string[]) => entryProblems({ productId: 'brick', missing: [], paragraphs: labels.map(label => ({ layer: 'lot', label, text: 'A brick from 1990.' })) }, inputs).map(problem => problem.problem);
+    expect(steps('The place', 'The years')).toEqual([]);
+    expect(steps('The years', 'The place').some(problem => problem.startsWith('steps out of order'))).toBe(true);
+    expect(steps('The place', 'Its story').some(problem => problem.startsWith('label "Its story"'))).toBe(true);
+  });
+
   it('holds the schema: plain facts, no keeping tips, within the span', () => {
     const inputs = composeInputs(brick, claims, { thisYear: 2026, pages });
     const say = (text: string) => entryProblems({ productId: 'brick', missing: [], paragraphs: [{ layer: 'lot', text }] }, inputs).map(problem => problem.problem);
