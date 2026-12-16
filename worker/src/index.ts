@@ -29935,14 +29935,13 @@ async function resolvePayAccess(
     ).bind(rawToken, contributor.id).first<PayShareLinkRow>();
   }
   // An invoice's link asks for that invoice's money. Once the invoice is
-  // deleted the link opens nothing, and once it is cancelled it says so:
-  // neither may go on handing out transfer details and an amount to send.
+  // cancelled (void, and perhaps deleted after: only a void invoice can be)
+  // the link says so, and no longer hands out transfer details or an amount.
   let cancelled = false;
   if (link?.invoice_id) {
     const state = await env.DB.prepare('SELECT status, deleted_at FROM invoices WHERE id = ? AND account_id = ?')
       .bind(link.invoice_id, link.account_id).first<{ status: string | null; deleted_at: string | null }>();
-    if (!state || state.deleted_at) link = null;
-    else cancelled = state.status === 'Void';
+    cancelled = !state || Boolean(state.deleted_at) || state.status === 'Void';
   }
   let grant: { id: string; status: 'pending' | 'approved' } | null = null;
   if (viewer) {
@@ -30106,8 +30105,10 @@ const handleKeepPayInvoice: Handler = async (request, env, params) => {
   if (!contributor) return json({ error: 'Contributor not found' }, 404);
   const body = await request.json().catch(() => ({})) as { token?: unknown };
   const token = typeof body.token === 'string' ? body.token : null;
-  const { link } = await resolvePayAccess(env, contributor, auth, token);
+  const { link, refusal } = await resolvePayAccess(env, contributor, auth, token);
   if (!link?.invoice_id) return json({ error: 'This link has no invoice to keep' }, 404);
+  // The page of a cancelled invoice no longer opens, so there is nothing on it to save.
+  if (refusal?.code === 'invoice_void') return json(refusal, 409);
   const kept = await keepInvoiceForUser(env, link.account_id, link.invoice_id, auth, link.id, contributor.user_id);
   if (!kept.ok) return json({ error: kept.error, ...(kept.code ? { code: kept.code } : {}) }, kept.status);
   const keptTeas = await keptTeasOfInvoice(env, link.account_id, link.invoice_id);

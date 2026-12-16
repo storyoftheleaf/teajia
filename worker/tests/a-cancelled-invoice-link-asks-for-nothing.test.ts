@@ -4,8 +4,7 @@ import { SqliteD1, seedIdentity, signedToken } from './helpers/sqliteD1';
 
 // An invoice's pay link asks for that invoice's money. A buyer who opens an
 // old link after the shop cancelled or deleted the invoice must not be shown
-// where to send it: the link of a cancelled invoice says it is cancelled, and
-// the link of a deleted one opens nothing at all.
+// where to send it: the link says the order has been cancelled.
 
 const TOKEN = 'c'.repeat(32);
 const SECRET = 'cancelled-link-test';
@@ -63,38 +62,34 @@ describe('the pay link of an invoice that is no longer owed', () => {
     expect(JSON.parse((await call(db, access)).text).invoice).toMatchObject({ invoice_number: 'TJB-00041', outstanding_usd: 64 });
   });
 
-  it('says a cancelled invoice is cancelled, and gives no transfer detail or amount', async () => {
+  it.each([
+    ['voided', `UPDATE invoices SET status = 'Void' WHERE id = 'inv-1'`],
+    ['voided and then deleted', `UPDATE invoices SET status = 'Void', deleted_at = datetime('now') WHERE id = 'inv-1'`],
+  ])('says an invoice that was %s is cancelled, and gives no transfer detail or amount', async (_label, sql) => {
     const db = seed();
-    db.sqlite.prepare(`UPDATE invoices SET status = 'Void' WHERE id = 'inv-1'`).run();
+    db.sqlite.prepare(sql).run();
     for (const path of [sheet, access]) {
       const answer = await call(db, path, { userId: 'amara-user' });
       expect(answer.status).toBe(409);
       expect(JSON.parse(answer.text)).toEqual({ error: 'This order has been cancelled', code: 'invoice_void' });
       expect(answer.text).not.toContain(BANK_DETAIL);
     }
-    // Opening a cancelled invoice's link approves nobody.
-    expect(grants(db)).toEqual([]);
-  });
-
-  it('treats the link of a deleted invoice as no link at all', async () => {
-    const db = seed();
-    db.sqlite.prepare(`UPDATE invoices SET deleted_at = datetime('now') WHERE id = 'inv-1'`).run();
-    const methods = await call(db, sheet, { userId: 'amara-user' });
-    expect(methods.status).toBe(403);
-    expect(JSON.parse(methods.text)).toMatchObject({ code: 'pay_private', access: 'gate' });
-    expect(methods.text).not.toContain(BANK_DETAIL);
-    expect(JSON.parse((await call(db, access, { userId: 'amara-user' })).text)).toMatchObject({ access: 'gate', invoice: null });
+    // Opening a cancelled invoice's link approves nobody, and changes nothing.
     expect(grants(db)).toEqual([]);
     for (const action of ['keep', 'paid']) {
-      expect((await call(db, `${PEOPLE}/pay-access/${action}`, { userId: 'amara-user', body: { token: TOKEN } })).status).toBe(404);
+      const status = (await call(db, `${PEOPLE}/pay-access/${action}`, { userId: 'amara-user', body: { token: TOKEN } })).status;
+      expect(status).toBeGreaterThanOrEqual(400);
     }
+    expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM invoice_payments').get()).toEqual({ n: 0 });
   });
 
-  it('still opens for an account the shop approved before, without the invoice', async () => {
+  it('refuses the cancelled link even to an account it approved while the invoice was live', async () => {
     const db = seed();
     expect((await call(db, access, { userId: 'amara-user' })).status).toBe(200);
-    db.sqlite.prepare(`UPDATE invoices SET deleted_at = datetime('now') WHERE id = 'inv-1'`).run();
-    const again = JSON.parse((await call(db, access, { userId: 'amara-user' })).text);
-    expect(again).toMatchObject({ access: 'open', via: 'approved', invoice: null });
+    db.sqlite.prepare(`UPDATE invoices SET status = 'Void' WHERE id = 'inv-1'`).run();
+    expect((await call(db, sheet, { userId: 'amara-user' })).status).toBe(409);
+    // The approval itself is permanent: the shop's page still opens for them without the old link.
+    const page = JSON.parse((await call(db, `${PEOPLE}/pay-access`, { userId: 'amara-user' })).text);
+    expect(page).toMatchObject({ access: 'open', via: 'approved', invoice: null });
   });
 });
