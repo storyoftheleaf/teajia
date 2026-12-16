@@ -2,7 +2,8 @@ name: Deploy frontend
 
 # The live site (teajia.com / www.teajia.com) is the Cloudflare Pages project
 # `teajiafinal`. Cloudflare's Git integration deploys main to production.
-# Keep this workflow as a manual recovery path only: running both pipelines on
+# Keep this workflow as the recovery path only (by hand, or called by
+# live-catch-up.yml when Pages has not caught up): running both pipelines on
 # every push produced two production deployments for the same commit, rotating
 # the active build twice and increasing the chance of stale lazy chunks in
 # already-open admin sessions.
@@ -23,6 +24,15 @@ name: Deploy frontend
 on:
   # Manual fallback if Cloudflare's Git integration ever needs recovery.
   workflow_dispatch:
+  # Called by live-catch-up.yml when main has not reached teajia.com
+  # 15 minutes after a merge (Pages drops a build when a newer commit lands,
+  # so a run of quick merges could leave the site behind for 40 minutes).
+  workflow_call:
+    inputs:
+      ref:
+        description: The main commit to publish
+        required: true
+        type: string
 
 concurrency:
   group: deploy-frontend
@@ -41,6 +51,8 @@ jobs:
       WORKER_ORIGIN: ${{ vars.WORKER_ORIGIN }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
@@ -61,7 +73,9 @@ jobs:
         run: npm run lint:colors
 
       - name: Build
-        run: npm run build
+        # The build number comes from the commit actually checked out, so the
+        # site's version.json matches what a Pages build of it would say.
+        run: CF_PAGES_COMMIT_SHA="$(git rev-parse HEAD)" npm run build
 
       - name: Deploy to Cloudflare Pages (teajiafinal, production)
         uses: cloudflare/wrangler-action@9acf94ace14e7dc412b076f2c5c20b8ce93c79cd # v3

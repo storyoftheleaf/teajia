@@ -8,6 +8,8 @@ import type {
   WebsiteReceivingPrivateReview,
 } from '../../wisdom/receiving/previewImporter';
 import { buildInventoryBackedReferenceCandidates } from '../../wisdom/reference/catalogue';
+// Fills the Wisdom data before this screen draws (wisdomData.ts).
+import '../../wisdom/reference/wisdomDataEager';
 
 export type TeaReferenceTriageDecision = 'ready' | 'needs-edit' | 'keep-held';
 export type TeaReferenceTriage = Record<string, TeaReferenceTriageDecision>;

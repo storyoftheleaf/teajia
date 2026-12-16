@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { CheckCircle, Circle } from '@phosphor-icons/react';
+import { CheckCircle } from '@phosphor-icons/react/dist/csr/CheckCircle';
+import { Circle } from '@phosphor-icons/react/dist/csr/Circle';
 import { ProfileEditor } from './ProfileEditor';
 import { MyHostArticleOffers } from '../article/MyHostArticleOffers';
 import { ProfileFavoritesEditor } from './ProfileFavoritesEditor';

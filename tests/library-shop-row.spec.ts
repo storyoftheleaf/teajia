@@ -1,6 +1,6 @@
 import { test, expect, type Page } from './fixtures';
 import { expectNoUnhandledCompassApi, installCompassHarness, openCompass } from './helpers/compassHarness';
-import { openRecordSection } from './helpers/teaRecord';
+import { openRecordSection, editDescription } from './helpers/teaRecord';
 
 const entryId = 'library-shop-row';
 const photo = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="8" height="8"/%3E';
@@ -43,7 +43,7 @@ test.describe('Library compact row and shared tea record', () => {
     for (const name of ['Taste Cloud Peak', 'Add information for Cloud Peak', 'Want', 'Reject']) {
       await expect(entry.getByRole('button', { name, exact: true })).toBeVisible();
     }
-    await expect(entry.getByRole('button', { name: /^(Save|Unsave|Chosen|Edit entry|Delete entry)/ })).toHaveCount(0);
+    await expect(entry.getByRole('button', { name: /^(Save|Unsave|Keep|Stop keeping|Chosen|Edit entry|Delete entry)/ })).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     const box = await entry.boundingBox();
     expect(box!.x + box!.width).toBeLessThanOrEqual(page.viewportSize()!.width + 1);
@@ -53,13 +53,12 @@ test.describe('Library compact row and shared tea record', () => {
     await page.getByRole('button', { name: 'Add information for Cloud Peak', exact: true }).filter({ visible: true }).click();
     const record = page.getByTestId('library-entry-detail').filter({ visible: true });
     // The name is edited in place at the head of the record, above the tabs.
-    await expect(page.getByTestId('library-entry-detail').filter({ visible: true }).getByRole('button', { name: 'Pinyin name', exact: true })).toHaveText('Cloud Peak');
+    await expect(page.getByTestId('library-entry-detail').filter({ visible: true }).getByRole('button', { name: 'Name', exact: true })).toHaveText('Cloud Peak');
     await openRecordSection(page, 'About this tea');
     await openRecordSection(page, 'Source material');
     await expect(record.getByRole('textbox', { name: 'Notes', exact: true })).toHaveValue('smoky apricot');
     await openRecordSection(page, 'Story & description');
-    await record.getByRole('textbox', { name: 'Description', exact: true }).fill('A clear working description');
-    await record.getByRole('textbox', { name: 'Notes', exact: true }).click();
+    await editDescription(page, 'A clear working description');
     await expect.poll(() => page.evaluate(async id => {
       // @ts-expect-error Vite source module.
       const { useTeaCompassStore } = await import('/src/lib/teaCompassStore.ts');
@@ -103,7 +102,7 @@ test.describe('Library compact row and shared tea record', () => {
     await close.click();
     await page.getByRole('button', { name: 'Add information for Cloud Peak', exact: true }).filter({ visible: true }).click();
     // The name is edited in place at the head of the record, above the tabs.
-    await expect(page.getByTestId('library-entry-detail').filter({ visible: true }).getByRole('button', { name: 'Pinyin name', exact: true })).toHaveText('Cloud Peak');
+    await expect(page.getByTestId('library-entry-detail').filter({ visible: true }).getByRole('button', { name: 'Name', exact: true })).toHaveText('Cloud Peak');
     await openRecordSection(page, 'About this tea');
   });
 

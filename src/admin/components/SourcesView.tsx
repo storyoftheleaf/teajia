@@ -30,6 +30,7 @@ import { VendorFaceGallery } from '../../components/vendors/VendorFaceGallery';
 import { toFaceVendor, vendorFacePhoto } from '../../components/vendors/vendorFaces';
 
 import { LAYOUT_KEY, readLayout, type SourcesLayout } from './sourcesLayout';
+import { PageOutline } from '../../components/shared/SectionSkeleton';
 
 /** List or faces: the same vendors, read as rows or picked out by sight. */
 const LayoutToggle: React.FC<{ layout: SourcesLayout; onChange: (next: SourcesLayout) => void }> = ({ layout, onChange }) => (
@@ -872,7 +873,7 @@ export const SourcesView = () => {
   };
 
   if (isLoading) {
-    return <div className="p-12 text-center text-tea-text-sec font-serif italic"><Loader2 className="animate-spin inline mr-2" /> Loading sources...</div>;
+    return <PageOutline />;
   }
 
   return (

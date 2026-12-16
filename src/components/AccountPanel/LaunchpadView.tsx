@@ -1,6 +1,19 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { BowlSteam, CalendarBlank, Heart, ArrowsLeftRight, Wrench, Path, BookOpen, Books, Package, IdentificationCard, Receipt, Footprints, Warning, Leaf } from '@phosphor-icons/react';
+import { BowlSteam } from '@phosphor-icons/react/dist/csr/BowlSteam';
+import { CalendarBlank } from '@phosphor-icons/react/dist/csr/CalendarBlank';
+import { Heart } from '@phosphor-icons/react/dist/csr/Heart';
+import { ArrowsLeftRight } from '@phosphor-icons/react/dist/csr/ArrowsLeftRight';
+import { Wrench } from '@phosphor-icons/react/dist/csr/Wrench';
+import { Path } from '@phosphor-icons/react/dist/csr/Path';
+import { BookOpen } from '@phosphor-icons/react/dist/csr/BookOpen';
+import { Books } from '@phosphor-icons/react/dist/csr/Books';
+import { Package } from '@phosphor-icons/react/dist/csr/Package';
+import { IdentificationCard } from '@phosphor-icons/react/dist/csr/IdentificationCard';
+import { Receipt } from '@phosphor-icons/react/dist/csr/Receipt';
+import { Footprints } from '@phosphor-icons/react/dist/csr/Footprints';
+import { Warning } from '@phosphor-icons/react/dist/csr/Warning';
+import { Leaf } from '@phosphor-icons/react/dist/csr/Leaf';
 import { formatCredit } from '../../lib/hostCreditApi';
 import { TEA_CREDIT_PATH } from '../../hooks/useMyTeaCredit';
 import { daysWord } from './primitives';
@@ -166,7 +179,7 @@ function HostTableTile({ onClose }: { onClose: () => void }) {
     >
       <span className="min-w-0">
         <span className="block font-display text-ui-24 text-tea-text group-hover:text-tea-gold">Host a table</span>
-        <span className="mt-1 block font-body text-ui-13 italic text-tea-text-sec">Free to host, and your record is yours.</span>
+        <span className="mt-1 block font-body text-ui-13 italic text-tea-text-sec">A table of your own, in a space you choose.</span>
       </span>
     </Button>
   );

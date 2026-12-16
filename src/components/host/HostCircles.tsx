@@ -43,6 +43,8 @@ export function HostCirclesSection() {
   // A 404 is the worker saying circles are not here for this person yet (not
   // open, or not a host of circles yet): the part shows nothing (W1-13, A10-3).
   if (view.state === 'closed') return null;
+  // With none yet, the door to make one is a quiet line under the card (HostTablePage, Adrian 2026-12-15).
+  if (list.length === 0 && step !== 'new') return null;
 
   return (
     <section aria-labelledby="host-circles-heading" className="mt-8 space-y-3 border-t border-tea-border pt-4" data-testid="host-circles">

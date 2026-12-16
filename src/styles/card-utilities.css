@@ -170,7 +170,7 @@
 
 /* Dark mode: preserve punch, keep saturation moderate */
 .img-filter-dark {
-  filter: saturate(0.85) contrast(1.08) brightness(1.0);
+  filter: saturate(0.92) contrast(1) brightness(1.04);
 }
 
 /* Light mode: slightly desaturate, soften contrast, dim slightly */
@@ -491,7 +491,7 @@ input[type="number"]::-webkit-outer-spin-button {
 .shimmer-warm {
   position: relative;
   overflow: hidden;
-  background: rgb(var(--tea-gold-rgb, 168 135 77) / 0.11);
+  background: rgb(var(--tea-gold-rgb, 165 142 99) / 0.11);
   border-radius: 2px;
 }
 .shimmer-warm::after {
@@ -499,7 +499,7 @@ input[type="number"]::-webkit-outer-spin-button {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgb(var(--tea-gold-rgb, 168 135 77) / 0.16), transparent);
+  background: linear-gradient(90deg, transparent, rgb(var(--tea-gold-rgb, 165 142 99) / 0.16), transparent);
   transform: translateX(-100%);
   animation: shimmer-sweep 1.9s ease-in-out infinite;
 }
@@ -1730,7 +1730,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
 /* Typewriter cursor blink animation */
 @keyframes typewriterCursor {
-  0%, 50% { border-color: var(--tea-gold, #a8874d); }
+  0%, 50% { border-color: var(--tea-gold, #a58e63); }
   51%, 100% { border-color: transparent; }
 }
 
@@ -1738,7 +1738,7 @@ input[type="number"]::-webkit-outer-spin-button {
 .typewriter-line {
   overflow: hidden;
   white-space: nowrap;
-  border-right: 2px solid var(--tea-gold, #a8874d);
+  border-right: 2px solid var(--tea-gold, #a58e63);
   animation: typewriterCursor 1s step-end infinite;
 }
 
@@ -2132,7 +2132,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
 /* ==============================   Page Header Tabs: Navigation Tab System
    Used by PageHeaderTabs component (Shop, Magazine,
-   TeaInventory, ResourcesPage, ForYourPractice).
+   TeaInventory, ForYourPractice).
    Inactive tabs are dimmed to maximize contrast
    with the active gold-underlined tab.
    ============================================ */
@@ -2350,10 +2350,13 @@ input[type="number"]::-webkit-outer-spin-button {
    the gold the way a printed label sets a second colour. */
 .plate-ink { color: var(--tea-text); }
 .plate-ink-sec { color: var(--tea-text-sec); }
-.plate-ink-han { color: var(--tea-gold-lt); }
+.plate-ink-han { color: rgb(var(--tea-text-rgb) / 0.62); font-weight: 300; }
+/* Look B (Adrian, 2026-12-15): the characters set small between two hairlines, like a seal line. */
+.plate-han-rule { display: flex; align-items: center; justify-content: center; gap: var(--space-3); }
+.plate-han-rule::before, .plate-han-rule::after { content: ""; flex: none; inline-size: var(--space-6); block-size: var(--border-w); background: var(--tea-keyline); }
 .light .plate-ink { color: #241d13; }
 .light .plate-ink-sec { color: #6b5636; }
-.light .plate-ink-han { color: #6b5636; }
+.light .plate-ink-han { color: rgb(107 86 54 / 0.8); }
 
 .alcove-band {
   background: rgb(var(--tea-text-rgb) / 0.04);
@@ -3580,9 +3583,9 @@ input[type="number"]::-webkit-outer-spin-button {
    the same shape as the other bars"). Its own capsule, the navigation's
    shape to the value: the same width, the same round ends, the same keyline,
    a small gap above the navigation, which stays whole. It is the price
-   list's dark ground. A tea page's order bar is one (ProductDetailLayout),
-   the shop's search line another (ShopBar). Pages without one keep the
-   capsule alone. */
+   list's dark ground. A shop page's order bar is the one (ProductDetailLayout);
+   the shop list has none, its search and filters live in its top bar
+   (Adrian, 2026-12-15). Pages without one keep the capsule alone. */
 @media (max-width: 1023px) {
   .nav-storey {
     position: fixed;
@@ -3599,9 +3602,6 @@ input[type="number"]::-webkit-outer-spin-button {
   /* A teaware bar keeps its own controls; the storey gives them air off its
      round corners. */
   .commerce-dock[data-page-order]:not([data-tea-product-order]) { padding: var(--space-2) var(--space-3); }
-  /* The shop's line: search across, the filter glyph at the end. */
-  .shop-storey-search { padding-inline: var(--space-4) var(--space-2); }
-  .shop-storey-filter { margin-inline-end: var(--space-1); }
 }
 
 
@@ -3868,6 +3868,12 @@ body:has(.commerce-dock) .site-footer {
   /* Add keeps its own small radius here: it is a control inside the bar now,
      not the bar's right-hand end. */
   .commerce-dock .alcove-dock-add:last-child { margin-right: 14px; }
+  /* On a desk the tea's bar is as wide as what it holds: the amount takes the
+     width of its words, not 470px of empty field, and the bar stops covering
+     the reading column beside it. */
+  .commerce-dock[data-tea-product-order] { width: fit-content; max-width: min(760px, calc(100vw - var(--teajia-sidebar-w, 0px) - 64px)); }
+  .commerce-dock[data-tea-product-order] .alcove-dock-decision { flex: 0 1 auto; }
+  .commerce-dock[data-tea-product-order] .alcove-dock-amount { flex: 0 1 auto; min-width: 8.5rem; }
 }
 
 /* The confirmation has to clear the order bar as well as the navigation.
@@ -4422,6 +4428,129 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   }
 }
 
+/* A tea's leaf on its row's own plate (Adrian, 2026-12-15, after six rounds:
+   the tinted row, slightly rounded, no rule beneath, the leaf wide and
+   stretched out, only leaves, the price seated evenly). Every row of the
+   shop list is a plate of its kind's colour with dark ground between it and
+   the next. The leaf is the plate's dense end: drained and printed onto the
+   kind's colour, so a pale photo and a dark one land on one tone; full
+   strength behind the tile, a quiet print under the name, thinned to
+   nothing past half the plate. A tea without a leaf photo, or whose photo
+   fails, keeps the plate alone. The plate is as tall as what it holds plus
+   one padding, and the tile as tall as the price and weigh, so both ends of
+   the row start and stop on the same lines. (A mask reads only how solid
+   its colour is, so the masks are written in the ground colour.) */
+.tea-ledger-row[data-photo-look] {
+  position: relative;
+  overflow: hidden;
+  border-bottom-color: transparent;
+  --row-hold: 58px;
+  --plate-gap: 5px;
+  --plate-pad: 8px;
+  --plate-inset: 7px;
+  --leaf-reach: clamp(190px, 56%, 380px);
+  --leaf-full: 62px;
+  --leaf-thin: 84px;
+  --leaf-calm: 0.3;
+  --step-hold: 24px;
+  --price-hold: var(--control-h-sm);
+  --weigh-gap: 6px;
+}
+.tea-ledger-row[data-photo-look] .tea-ledger-row-inner {
+  position: relative;
+  z-index: 0;
+  min-height: calc(var(--row-hold) + 2 * (var(--plate-pad) + var(--plate-gap)));
+  padding-top: calc(var(--plate-pad) + var(--plate-gap));
+  padding-bottom: calc(var(--plate-pad) + var(--plate-gap));
+}
+/* The plate hangs from the row's inner box, so the "Saved" line opening
+   below never stretches it; -1rem reaches back across the row's gutter. */
+.tea-ledger-underlay {
+  position: absolute;
+  inset: var(--plate-gap) calc(var(--plate-inset) - 1rem);
+  z-index: -1;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background-image: linear-gradient(to right, var(--tea-row-tint) 0, color-mix(in srgb, var(--tea-row-tint) 62%, transparent) 84px, color-mix(in srgb, var(--tea-row-tint) 34%, transparent) 100%);
+  pointer-events: none;
+}
+.tea-ledger-leaf {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--leaf-reach);
+  overflow: hidden;
+  isolation: isolate;
+  background-color: color-mix(in srgb, var(--tea-row-ink) 40%, var(--tea-bg));
+  -webkit-mask-image: linear-gradient(to right, var(--tea-bg) 0, var(--tea-bg) var(--leaf-full), rgb(var(--tea-bg-rgb) / var(--leaf-calm)) var(--leaf-thin), rgb(var(--tea-bg-rgb) / calc(var(--leaf-calm) * 0.7)) 60%, transparent 100%);
+  mask-image: linear-gradient(to right, var(--tea-bg) 0, var(--tea-bg) var(--leaf-full), rgb(var(--tea-bg-rgb) / var(--leaf-calm)) var(--leaf-thin), rgb(var(--tea-bg-rgb) / calc(var(--leaf-calm) * 0.7)) 60%, transparent 100%);
+}
+.tea-ledger-leaf img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(0.92) brightness(1.08);
+  mix-blend-mode: overlay;
+}
+/* A photo that did not load: the row is a tea without one. */
+.tea-ledger-row[data-has-photo="false"] .tea-ledger-leaf {
+  display: none;
+}
+.tea-ledger-row[data-has-photo="true"] .tea-save-tile.tea-save-tile-glass {
+  background-color: rgb(var(--tea-bg-rgb) / 0.66) !important;
+  border-color: rgb(var(--tea-gold-rgb) / 0.42);
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
+}
+/* Words that sit over the leaf keep a soft shadow of the ground, so they read in daylight. */
+.tea-ledger-row[data-has-photo="true"] .tea-ledger-identity {
+  text-shadow: 0 1px 3px rgb(var(--tea-bg-rgb) / 0.85);
+}
+/* On a wide screen the plate runs a thousand pixels, and a tint held at a
+   third that far turned every row into a lit slab (Adrian, 2026-12-16: "they
+   pop off"). Here the colour stays at the tile end and is almost gone by the
+   notes, so the list is dark ground with a mark of its kind at the left; the
+   leaf stays under the tile and is only a breath under the name. */
+@media (min-width: 1024px) {
+  .tea-ledger-row[data-photo-look] {
+    --leaf-reach: 300px;
+    --leaf-thin: 76px;
+    --leaf-calm: 0.14;
+  }
+  .tea-ledger-underlay {
+    background-image: linear-gradient(to right, var(--tea-row-tint) 0, color-mix(in srgb, var(--tea-row-tint) 46%, transparent) 84px, color-mix(in srgb, var(--tea-row-tint) 16%, transparent) 420px, color-mix(in srgb, var(--tea-row-tint) 8%, transparent) 100%);
+  }
+  .tea-ledger-leaf img {
+    filter: grayscale(1) contrast(0.9) brightness(0.92);
+  }
+}
+.tea-ledger-row[data-photo-look] .tea-save-tile {
+  margin-right: 8px;
+  align-self: stretch;
+  height: auto;
+}
+.tea-ledger-row[data-photo-look] .tea-weigh {
+  gap: var(--weigh-gap);
+}
+/* The steps' row is as tall as the boxes drawn in it; the word between them
+   keeps its taller place to tap and simply overhangs. */
+.tea-ledger-row[data-photo-look] .tea-weigh-steps {
+  height: var(--step-hold);
+}
+/* The price keeps a full-height place to tap above its shorter box. */
+.tea-ledger-row[data-photo-look] .tea-weigh-price {
+  position: relative;
+  height: var(--price-hold);
+  align-items: center;
+  padding-top: 0;
+  line-height: 1;
+}
+.tea-ledger-row[data-photo-look] .tea-weigh-price::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--plate-pad)) 0 0;
+}
+
 /* Name and origin sit together, centred on the save tile beside them.
    space-between used to pin them to the tile's top and bottom edges,
    which opened a 21px gap between two lines that belong to each other. */
@@ -4771,11 +4900,11 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .tasting-impression { min-width: 0; padding: 0 16px 24px; color: var(--tea-text); }
 .tasting-impression button { color: inherit; }
 .tasting-impression-verdicts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-.tasting-impression-verdicts button { min-width:0; min-height:54px; border:1px solid var(--tea-border); border-radius:12px; font:16px var(--font-display); background:var(--tea-surface); }
+.tasting-impression-verdicts button { min-width:0; min-height:54px; border:1px solid var(--tea-border); border-radius:12px; font-size: var(--fs-ui-16); font-family: var(--font-display); background:var(--tea-surface); }
 .tasting-impression button[aria-pressed="true"] { color:var(--tea-text); background:var(--tea-elevated); }
 .tasting-impression button:focus-visible, .tasting-impression textarea:focus-visible { outline: 2px solid var(--tea-gold); outline-offset: 2px; }
 .tasting-impression-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin:10px 0 14px; }
-.tasting-impression-actions button { min-width:0; min-height:52px; padding:8px 7px; font:15px/1.15 var(--font-display); border:1px solid var(--tea-border); border-radius:11px; background:var(--tea-surface); text-align:center; }
+.tasting-impression-actions button { min-width:0; min-height:52px; padding:8px 7px; font-size: var(--fs-ui-15); line-height: 1.15; font-family: var(--font-display); border:1px solid var(--tea-border); border-radius:11px; background:var(--tea-surface); text-align:center; }
 
 .tasting-impression-rating { border-top: 1px solid var(--tea-border); padding: 16px 0 22px; }
 .tasting-impression-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--tea-text-dim); }
@@ -4990,7 +5119,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .tasting-basic-tastes button { flex:1 0 auto; min-height:var(--tap-min); padding:8px 10px; border:1px solid var(--tea-border); border-radius:10px; background:var(--tea-surface); color:var(--tea-text-sec); }
 .tasting-basic-tastes button[aria-pressed=true] { background:var(--tea-elevated); color:var(--tea-text); border-color:var(--tea-text-dim); }
 .tasting-basic-tastes button:focus-visible { outline:2px solid var(--tea-gold); outline-offset:2px; }
-.tasting-huigan-labels { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); text-align:center; gap:2px; padding:3px 0 0; font:11px/1.5 var(--font-body); color:var(--tea-text-dim); }
+.tasting-huigan-labels { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); text-align:center; gap:2px; padding:3px 0 0; font-size: var(--fs-ui-11); line-height: 1.5; font-family: var(--font-body); color:var(--tea-text-dim); }
 .tasting-huigan-labels span { overflow-wrap:normal; }
 .tasting-huigan-labels [data-current=true] { color:var(--tea-text); }
 .tasting-huigan-rail .tasting-storage-ticks i:nth-child(3) { height:10px; }
@@ -5387,6 +5516,12 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .photo-thumb[data-shape="across"] { aspect-ratio:3 / 2; }
 .photo-thumb img { display:block; inline-size:100%; block-size:100%; object-fit:cover; }
 .photo-thumb:focus-visible { outline:2px solid var(--tea-gold); outline-offset:2px; }
+/* A still that opens a film carries one quiet play mark in its corner, nothing more. */
+.photo-film-mark { position:absolute; right:var(--space-1); bottom:var(--space-1); display:flex; align-items:center; justify-content:center; inline-size:var(--space-6); block-size:var(--space-6); border-radius:9999px; background:var(--tea-bg); color:var(--tea-text); opacity:0.88; pointer-events:none; }
+.photo-film-mark svg { margin-inline-start:2px; }
+.photo-zoom__figure[data-shape="film"] { width:min(100%, 110vh); }
+.photo-zoom__film { display:block; inline-size:100%; }
+.photo-zoom__film--file { max-block-size:78vh; background:var(--tea-surface); object-fit:contain; }
 .photo-zoom { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; padding:calc(var(--space-12) + env(safe-area-inset-top)) var(--space-4) calc(var(--space-6) + env(safe-area-inset-bottom)); background:var(--tea-bg); overflow-y:auto; }
 .photo-zoom__close { position:absolute; top:calc(var(--space-2) + env(safe-area-inset-top)); right:var(--space-2); }
 .photo-zoom__figure { margin:0; width:min(100%, 64vh); }
@@ -5447,7 +5582,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .tea-product-nav > :is(a, button), .tea-product-nav-end > * { margin-block: calc((var(--control-h-lg) - var(--tap-min)) / 2); }
 .tea-product-nav > :is(a, :last-child) {
   font-family: var(--font-sans);
-  font-size: var(--fs-ui-10);
+  font-size: var(--fs-ui-11);
   letter-spacing: var(--ls-nav);
   text-transform: uppercase;
 }
@@ -5481,9 +5616,22 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
    twice the phone size, the same size as a family photo on a page (Adrian, 2026-11-24). */
 @media (min-width: 48rem) {
   .alcove-page-gallery-thumbnails { --strip-thumb: calc(var(--space-12) * 2); }
-  .alcove-page-gallery-thumbnails > .alcove-thumb-btn { inline-size: var(--strip-thumb) !important; max-width: none; }
   .alcove-page-gallery-thumbnails .photo-thumb { height: var(--strip-thumb); }
-  .alcove-page-gallery-thumbnails .product-photo-add { --photo-add-size: var(--strip-thumb); }
+}
+/* A tea's photos (Adrian, 2026-12-16, look 2): the first larger, the rest
+   beside it on a wide screen and under it on a phone. Tapping a small one
+   swaps it into the large place (AlcoveGallery). */
+.alcove-page-lead { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+/* Every small square the same size, the add tile a true square among them (Adrian, 2026-12-16):
+   five across on a phone, two across beside the large photo on a wider screen. */
+.alcove-page-lead__side { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-content: start; gap: var(--space-2); }
+.alcove-page-lead__side > :not(button) { grid-column: 1 / -1; }
+.alcove-page-lead__thumb, .alcove-page-lead__side > .product-photo-add.btn-secondary {
+  inline-size: 100%; max-inline-size: none; block-size: auto; min-block-size: 0; aspect-ratio: 1 / 1; flex: none;
+}
+@media (min-width: 48rem) {
+  .alcove-page-lead--with-side { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
+  .alcove-page-lead__side { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
 }
 .tea-product-account {
   display: flex;
@@ -5501,41 +5649,87 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   max-inline-size: 100%;
 }
 
-/* Product page top, proposal D (Adrian, 2026-11-24).
-   The facts box: on a phone the Vintage / Format / Region bar sits above a
-   bordered sheet (summary, then ledger lines); from 768px the bar moves into
-   the box between the summary and the ledger, and the ledger splits in two. */
-.tea-facts { display: grid; margin: var(--space-4) var(--space-4) 0; }
+/* Product page top, look 1 (Adrian, 2026-12-15).
+   One sunken box under the photos: the region large and centred, the places
+   above it small, the Chinese name under them, then two figures between
+   hairlines (the year, and what sets the tea apart: wild trees, a mother
+   tree), then one plain line, then the ledger. Every number is lining
+   (DESIGN_SYSTEM.md, Typography). */
+.tea-facts {
+  display: grid;
+  margin: var(--space-4) var(--space-4) 0;
+  padding: var(--space-6) var(--space-4) var(--space-4);
+  background: var(--sunken-bg);
+  border: var(--border-w) solid var(--tea-keyline);
+  border-radius: var(--radius-xl);
+}
 .tea-facts__label {
   margin: 0;
-  font: var(--fw-medium) var(--fs-ui-10)/1.4 var(--font-sans);
+  font-weight: var(--fw-medium); font-size: var(--fs-ui-11); line-height: 1.4; font-family: var(--font-sans);
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--tea-text-dim);
 }
-.tea-facts__band {
-  order: -1;
+.tea-facts__head { display: grid; justify-items: center; gap: var(--space-1); text-align: center; }
+.tea-facts__place { margin: 0; font-size: var(--fs-ui-22); line-height: 1.2; font-family: var(--font-display); color: var(--tea-text); text-wrap: balance; overflow-wrap: anywhere; }
+.tea-facts__area { margin: 0; }
+/* The name read aloud, centred in the box's head, large and italic like a line of verse,
+   its characters set quietly under it (Adrian, 2026-12-16: "not so small, but more poetic"). */
+.tea-facts__name { margin: var(--space-1) 0 0; max-inline-size: 22ch; font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: var(--fs-ui-26); line-height: 1.25; letter-spacing: 0.01em; color: var(--tea-text); text-wrap: balance; overflow-wrap: anywhere; }
+.tea-facts__name + .tea-facts__han { margin-top: var(--space-2); }
+.tea-facts__han {
+  margin: var(--space-2) 0 0;
+  font-weight: 300;
+  font-size: var(--fs-ui-15);
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  color: var(--tea-text-sec);
+}
+.tea-facts__figures {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  margin: 0 0 var(--space-4);
-  background: var(--tea-sunken);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  margin: var(--space-4) 0 0;
+  padding-block: var(--space-4);
   border-block: var(--border-w) solid var(--tea-border);
+  text-align: center;
 }
-.tea-facts__band > div { display: grid; gap: var(--space-1); min-inline-size: 0; padding: var(--space-3); }
-.tea-facts__band > div + div { border-inline-start: var(--border-w) solid var(--tea-border); }
-.tea-facts__band dd { margin: 0; font: var(--fs-ui-16)/1.45 var(--font-body); color: var(--tea-text); overflow-wrap: anywhere; }
-.tea-facts__summary {
+.tea-facts__figures > div { min-inline-size: 0; display: grid; justify-items: center; gap: var(--space-2); }
+.tea-facts__figures > div + div { border-inline-start: var(--border-w) solid var(--tea-border); }
+.tea-facts__figures > div:only-child { grid-column: 1 / -1; }
+.tea-facts__figure { margin: 0; font-size: var(--fs-ui-28); line-height: 1; font-family: var(--font-display); color: var(--tea-text); font-variant-numeric: lining-nums; }
+/* The tasting place that closes the facts box (TeaCup, Adrian 2026-12-15). */
+.tea-cup {
+  display: grid; justify-items: center; gap: var(--space-2);
+  margin-top: var(--space-4); padding-top: var(--space-4);
+  border-top: var(--border-w) solid var(--tea-keyline);
+  text-align: center;
+}
+.tea-cup__words {
   margin: 0;
-  padding: var(--space-4);
-  font: var(--fs-ui-17)/1.6 var(--font-body);
+  font-family: var(--font-display); font-style: italic; font-variant-numeric: lining-nums;
+  font-size: var(--fs-ui-20); line-height: 1.35;
   color: var(--tea-text);
-  border: var(--border-w) solid var(--tea-keyline);
-  border-block-end-color: var(--tea-border);
+  text-wrap: balance;
 }
-.tea-facts:not([data-has-ledger]) .tea-facts__summary { border-block-end-color: var(--tea-keyline); }
-.tea-facts__ledger { padding: var(--space-2) var(--space-4); border: var(--border-w) solid var(--tea-keyline); }
-.tea-facts[data-has-summary] .tea-facts__ledger { border-block-start: 0; }
+.tea-cup__dot { color: var(--tea-gold); font-style: normal; }
+.tea-cup__label { margin: 0; }
+/* The pair closing the box sits on the cup's hairline, full width, no rule under it. */
+.tea-cup .tea-cup__actions { justify-self: stretch; margin: 0; border-block-end: 0; }
+.tea-cup .tea-cup__actions:first-child { border-block-start: 0; }
+/* The two words share the width and wrap on a narrow phone rather than push past the box. */
+.tea-cup .tea-cup__actions > * { flex: 1 1 0; min-inline-size: 0; white-space: normal; text-wrap: balance; }
+.tea-facts__summary {
+  margin: var(--space-4) 0 0;
+  font-size: var(--fs-ui-15); line-height: 1.6; font-family: var(--font-body);
+  color: var(--tea-text-sec);
+  text-align: center;
+  text-wrap: pretty;
+}
+.tea-facts__ledger { margin-block-start: var(--space-4); padding-block-start: var(--space-2); border-block-start: var(--border-w) solid var(--tea-border); }
+/* A piece with only its ledger (teaware with a material and nothing else)
+   has no place or figures above it, so the rule and the gap that set the
+   ledger apart would stand as an empty first row. */
+.tea-facts__ledger:first-child { margin-block-start: 0; padding-block-start: 0; border-block-start: 0; }
 .tea-facts__group { margin: 0; padding-block: var(--space-1); }
 .tea-facts__group + .tea-facts__group { border-block-start: var(--border-w) solid var(--tea-border); }
 .tea-facts__row {
@@ -5545,7 +5739,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   align-items: baseline;
   padding-block: var(--space-1);
 }
-.tea-facts__value { margin: 0; font: var(--fs-ui-15)/1.45 var(--font-body); color: var(--tea-text-sec); overflow-wrap: anywhere; }
+.tea-facts__value { margin: 0; font-size: var(--fs-ui-15); line-height: 1.45; font-family: var(--font-body); color: var(--tea-text-sec); overflow-wrap: anywhere; }
 .tea-facts__link {
   color: var(--tea-text);
   text-decoration: underline;
@@ -5557,12 +5751,8 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .tea-facts__link:hover { color: var(--tea-gold-lt); }
 .tea-facts__link:focus-visible { outline: 2px solid var(--tea-gold); outline-offset: 2px; }
 @media (min-width: 48rem) {
-  .tea-facts { margin-inline: var(--space-4); border: var(--border-w) solid var(--tea-keyline); }
-  .tea-facts__summary, .tea-facts__ledger { border: 0; }
-  .tea-facts__band { order: 0; margin: 0; padding-inline: var(--space-1); }
-  .tea-facts[data-has-summary] .tea-facts__band { border-block-start: var(--border-w) solid var(--tea-border); }
-  .tea-facts:not([data-has-ledger]) .tea-facts__band { border-block-end: 0; }
-  .tea-facts__ledger { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-8); padding-block: var(--space-3); }
+  .tea-facts { padding-inline: var(--space-8); }
+  .tea-facts__ledger { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-8); padding-block: var(--space-3) 0; }
   .tea-facts__group:only-child { grid-column: 1 / -1; }
   .tea-facts__group:first-child:not(:only-child) {
     grid-row: span 2;
@@ -5592,13 +5782,11 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .tea-notes { display: grid; gap: var(--space-3); margin: var(--space-4) var(--space-4) 0; padding: var(--space-4); background: var(--tea-sunken); border: var(--border-w) solid var(--tea-keyline); }
 .tea-notes__own { display: grid; gap: var(--space-2); justify-items: start; }
 .tea-notes__own > blockquote { text-wrap: pretty; }
-.tea-notes__more { padding: 0; font: var(--fw-medium) var(--fs-ui-12)/1.4 var(--font-sans); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--tea-gold); }
+.tea-notes__more { padding: 0; font-weight: var(--fw-medium); font-size: var(--fs-ui-12); line-height: 1.4; font-family: var(--font-sans); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--tea-gold); }
 .tea-notes__more:hover { color: var(--tea-gold-lt); }
 .tea-notes__name { color: var(--tea-gold); text-decoration: none; }
 .tea-notes__name:hover { color: var(--tea-gold-lt); }
 .tea-notes__guests { display: grid; gap: var(--space-3); justify-items: start; padding-block-start: var(--space-3); border-block-start: var(--border-w) solid var(--tea-border); }
-.own-tasting-words { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); }
-.own-tasting-word { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); min-inline-size: 0; }
 
 .tea-product-provenance {
   display: grid;
@@ -5631,7 +5819,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   gap: var(--space-2);
   margin: 0;
   z-index: 1;
-  font: var(--fs-ui-10)/1.3 var(--font-sans);
+  font-size: var(--fs-ui-11); line-height: 1.3; font-family: var(--font-sans);
   letter-spacing: var(--ls-nav);
   text-transform: uppercase;
   white-space: nowrap;
@@ -5668,7 +5856,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .tea-product-sold-out p {
   margin: var(--space-1) 0 0;
   color: var(--tea-text-sec);
-  font: var(--fs-ui-13)/1.4 var(--font-body);
+  font-size: var(--fs-ui-13); line-height: 1.4; font-family: var(--font-body);
 }
 @media (min-width: 48rem) {
   .tea-product-layout {
@@ -5851,11 +6039,6 @@ div[data-product-id][data-counting] { background:var(--tea-elevated); }
 .gram-slider-num.gram-slider-mark { pointer-events: auto; top: -15px; min-width: var(--tap-min); min-height: var(--tap-min); justify-content: center; padding-inline: 0; line-height: 1; }
 /* The pair on a Library card takes the two cells Choose and Reject had. */
 /* The redesign's Source: camera, note box and mic on one row. */
-/* The redesign's one-page tea panel: the jump row stays at the top while scrolling. */
-.tea-panel-jump { position: sticky; top: 0; z-index: 2; background: var(--tea-bg); margin-inline: calc(var(--space-2) * -1); padding-inline: var(--space-2); }
-.tea-panel-section { padding-block: var(--space-4); border-bottom: var(--border-w) solid var(--tea-border); scroll-margin-top: var(--tap-min); }
-.tea-panel-section:last-child { border-bottom: 0; }
-.tea-panel-figures { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 /* ── The order bar's line ───────────────────────────────────────────────── */
 .alcove-dock-amount-text { display: flex; flex: 1 1 auto; min-width: 0; flex-direction: column; justify-content: center; }
@@ -6000,6 +6183,8 @@ body:has(.nav-storey) .edge-fade {
 
 .tea-record-fields { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3) 0 var(--space-1); }
 .tea-record-fields__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.tea-record-fields__row--two { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--space-2); }
+.tea-record-field__said { text-transform: none; letter-spacing: 0; color: var(--tea-text-dim); }
 .tea-record-field.btn-field,
 .tea-record-field--typed {
   display: flex;
@@ -6025,7 +6210,7 @@ body:has(.nav-storey) .edge-fade {
   text-transform: uppercase;
   color: var(--tea-text-sec);
 }
-.tea-record-field__value { display: block; font-size: var(--fs-ui-15); font-weight: var(--fw-normal); color: var(--tea-text); }
+.tea-record-field__value { display: block; font-size: var(--fs-ui-15); font-weight: var(--fw-normal); color: var(--tea-text); line-height: var(--lh-label); }
 .tea-record-field--typed .library-inline-value > button { display: inline-flex; align-items: baseline; gap: var(--space-1); min-height: var(--control-h-sm); }
 .tea-record-field__face {
   display: inline-flex;
@@ -6049,3 +6234,391 @@ body:has(.nav-storey) .edge-fade {
 html[data-sheet-full] .bottom-nav-bar,
 html[data-sheet-full] .nav-storey,
 html[data-sheet-full] .edge-fade { opacity: 0; pointer-events: none; visibility: hidden; }
+/* A page hands its last links to the footer (FooterOpening). The ground
+   darkens from the page's own while they are read, and the photograph rises
+   out of it with no edge. */
+.site-footer-opening:empty { display: none; }
+.site-footer:has(.site-footer-opening:not(:empty)) {
+  border-top-width: 0;
+  background: linear-gradient(to bottom, var(--footer-join-from) 0, var(--tea-footer-band) var(--footer-join-depth));
+}
+.site-footer:has(.site-footer-opening:not(:empty)) .site-footer-photo-fade {
+  background: linear-gradient(to bottom, var(--tea-footer-band) 0%, transparent 42%), var(--footer-photo-fade);
+}
+/* The tea page's dark ground is the page's own, so the footer under it can
+   darken from it. The light page keeps its dark close. */
+html:not(.light) body:has(.tea-product-page) { --footer-join-from: var(--tea-bg); }
+
+/* Where the order bar is on the page the footer already ends above it (the
+   rule beside .commerce-dock), so its last line does not clear the bar twice. */
+@media (max-width: 1023px) {
+  body:has(.commerce-dock) .site-footer-last { padding-bottom: 0; }
+}
+/* The slim sheet head: X, drag handle and a spacer in one thin row (Tea details, 2026-12-15). */
+.bottom-sheet-slim-head { display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; padding-inline: var(--space-2); min-height: var(--tap-min); }
+/* The quote's currency, small and raised at the number's upper right (Adrian, 2026-12-15). */
+.tea-record-figures strong .tea-record-figures__unit { align-self: flex-start; font-size: var(--fs-ui-10); letter-spacing: var(--ls-label); color: var(--tea-text-sec); }
+/* Tea details, the words (2026-12-15): one talk line, your words kept as said, the description read as text. */
+.tea-talk-line { display: flex; }
+.tea-talk-line__button { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: var(--space-12); padding-inline: var(--space-4); border-radius: var(--radius-control); background: var(--tea-accent-sub); color: var(--tea-gold-lt); font-family: var(--font-display); font-size: var(--fs-ui-18); font-style: italic; text-align: left; }
+.tea-talk-line__button[aria-pressed='true'] { color: var(--tea-text); }
+.tea-words__note { display: flex; flex-direction: column; gap: var(--space-1); padding-left: var(--space-3); border-left: var(--border-w) solid var(--tea-gold); }
+.tea-words__text { font-family: var(--font-display); font-size: var(--fs-ui-18); font-style: italic; line-height: var(--lh-subtitle); color: var(--tea-text); white-space: pre-wrap; }
+.tea-words__meta { font-size: var(--fs-ui-11); color: var(--tea-text-dim); }
+.tea-integrate { display: inline-flex; align-items: center; gap: var(--space-2); margin-top: var(--space-2); font-size: var(--fs-ui-13); color: var(--tea-gold-lt); }
+.tea-reading { display: flex; flex-direction: column; gap: var(--space-1); }
+.tea-reading__text { font-family: var(--font-body); font-size: var(--fs-ui-16); line-height: var(--lh-body); white-space: pre-wrap; }
+.tea-reading__text, .tea-words__text { display: block; color: var(--tea-text); }
+.tea-reading__text.text-tea-gold-lt { color: var(--tea-gold-lt); }
+:is(.tea-reading__text, .tea-words__text) > button { display: block; width: 100%; color: inherit; font: inherit; text-align: left; }
+.tea-talk-line__button { justify-content: flex-start; }
+/* What a tea stands on (TeaLadders, 2026-12-15): Wisdom pages narrow to broad, gaps in gold. */
+.tea-ladder__pages { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2); margin-top: var(--space-1); font-size: var(--fs-ui-14); color: var(--tea-text-sec); }
+.tea-ladder__rung[data-state='missing'], .tea-ladder__rung[data-state='record'] { color: var(--tea-gold-lt); }
+.tea-ladder__rung[data-state='drafted'] { color: var(--tea-text-sec); }
+a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--tea-border); text-underline-offset: 3px; }
+.tea-ladder__step { color: var(--tea-text-dim); }
+.tea-ladder__item { display: inline-flex; align-items: baseline; gap: var(--space-1); }
+
+/* ── The Tea details sheet as cards (Adrian, 2026-12-15: "2 needs three") ───
+   One tinted card per question, reading text in Lora, facts as tappable words.
+   Every digit in the sheet stands on the line: the sheet's own figures are
+   lining and tabular, and a digit inside serif words (.tea-fig, from
+   <Figures>) is set in the UI font, never Cormorant's old-style figures. */
+.tea-sheet { font-variant-numeric: lining-nums tabular-nums; }
+.tea-sheet .tea-fig { font-family: var(--font-sans); font-style: normal; font-variant-numeric: lining-nums tabular-nums; letter-spacing: 0; }
+.tea-sheet :is(.tea-sheet-fact__read, .tea-sheet-meta, .tea-reading__text, .tea-words__text, .tea-sheet-names) .tea-fig { font-size: calc(1em * 0.94); }
+.tea-sheet [data-testid='tea-record-scroll'] { padding-inline: var(--space-2); }
+.library-details-sheet .tea-sheet [data-testid='tea-record-scroll'] { padding-inline: var(--space-2); }
+.tea-sheet-card { margin-bottom: var(--space-2); padding: var(--space-4); border-radius: var(--radius-md); background: var(--tea-surface); scroll-margin-top: var(--space-2); min-width: 0; }
+.tea-sheet-card--flush { padding-bottom: 0; }
+.tea-sheet-card__head { display: flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); margin-top: calc(var(--space-3) * -1); }
+.tea-sheet-card__q { flex: 1; min-width: 0; font-family: var(--font-display); font-size: var(--fs-ui-19); font-style: italic; font-weight: var(--fw-normal); line-height: var(--lh-tight); letter-spacing: 0; text-transform: none; color: var(--tea-gold-lt); }
+.tea-sheet-card__aside { display: flex; flex-shrink: 0; align-items: center; margin-inline-end: calc(var(--space-3) * -1); }
+.tea-sheet-card__count { margin-inline-end: var(--space-3); font-size: var(--fs-ui-12); color: var(--tea-text-dim); }
+.tea-sheet-card__more { display: flex; flex-direction: column; gap: var(--space-2); padding-block: var(--space-3); }
+
+/* The first card: the names large and centred, then Type, Year and Grade as words. */
+.tea-record-top--card { padding-bottom: var(--space-1); }
+.tea-sheet-names { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.tea-sheet-names .library-inline-value { display: block; width: 100%; }
+.tea-sheet-names .library-inline-value > button { display: inline-block; max-width: 100%; color: inherit; font: inherit; text-align: center; }
+.tea-sheet-names .library-inline-value :is(input, textarea) { width: 100%; text-align: center; }
+.tea-sheet-names__title { font-family: var(--font-display); font-size: var(--fs-ui-26); font-weight: var(--fw-medium); line-height: var(--lh-tight); color: var(--tea-text); }
+.tea-sheet-names__han { font-family: var(--font-display); font-size: var(--fs-ui-15); letter-spacing: 0.22em; color: var(--tea-text-dim); }
+.tea-sheet-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 var(--space-2); margin-top: var(--space-1); font-family: var(--font-body); font-size: var(--fs-ui-15); color: var(--tea-text-sec); }
+.tea-sheet-meta__sep { color: var(--tea-text-dim); }
+.tea-sheet-meta { min-height: var(--tap-min); }
+.tea-sheet-meta .library-inline-value { display: inline; }
+.tea-sheet .tea-sheet-meta .library-inline-value > button { position: relative; display: inline; width: auto; min-width: 0; min-height: 0; padding: 0; text-decoration: underline dotted var(--tea-gold-lt); text-underline-offset: 0.25em; }
+.tea-sheet-meta .tea-sheet-meta__year--add > button { color: var(--tea-gold-lt); }
+.tea-sheet-meta .library-inline-value input { width: calc(var(--space-12) * 2); }
+
+/* A word that can change: dotted; its Wisdom page written: solid; empty: a gold Add.
+   In the sentence's line; a frame around it widens the tap without moving the lines. */
+.tea-sheet :is(.tea-sheet-word, .tea-sheet-typed > button) { position: relative; display: inline; width: auto; min-width: 0; min-height: 0; padding: 0; margin: 0; color: inherit; font: inherit; text-align: inherit; text-decoration: underline dotted var(--tea-gold-lt); text-decoration-thickness: var(--border-w); text-underline-offset: 0.25em; cursor: pointer; }
+.tea-sheet :is(.tea-sheet-word, .tea-sheet-typed > button, .tea-sheet-meta .library-inline-value > button)::after { content: ''; position: absolute; inset: calc(var(--space-2) * -1) 0; }
+.tea-sheet .tea-sheet-typed { display: inline; }
+.tea-sheet .tea-sheet-word--written { text-decoration-style: solid; text-decoration-color: var(--tea-text-sec); }
+.tea-sheet :is(.tea-sheet-word--add, .tea-sheet-typed--add > button) { color: var(--tea-gold-lt); }
+.tea-sheet-word__code { color: var(--tea-gold-lt); }
+.tea-sheet-word:focus-visible { outline: 2px solid var(--tea-gold); outline-offset: 2px; }
+.tea-sheet-typed input { display: inline-block; width: calc(var(--space-12) * 3); max-width: 100%; font-family: var(--font-sans); font-size: var(--fs-ui-16); }
+.tea-sheet-checked { font-family: var(--font-sans); font-size: var(--fs-ui-11); color: var(--tea-text-dim); }
+.tea-sheet-list { display: inline; }
+.tea-sheet-list__sep { margin-inline: var(--space-2); color: var(--tea-text-dim); }
+
+/* Photos as a strip, with Scan at the right. */
+.tea-sheet-strip { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-3); }
+.tea-sheet-strip__scan { display: flex; align-items: center; margin-inline-start: auto; }
+.tea-sheet-strip__scan [aria-label='Scan label'] { padding: 0; margin: 0; }
+.tea-sheet-strip__scan [aria-label='Scan label'] > .curate-compact-chrome { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); padding-inline: var(--space-2); border-color: transparent; color: var(--tea-gold-lt); font-family: var(--font-body); font-size: var(--fs-ui-15); }
+.tea-sheet-strip__scan [aria-label='Scan label'] .sr-only { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: nowrap; }
+
+/* His words: the talk line set as his quote, then the lot's words to read. */
+.tea-sheet-talk { display: flex; align-items: center; gap: var(--space-2); padding-inline-start: var(--space-3); border-inline-start: 2px solid var(--tea-gold); }
+.tea-sheet .tea-talk-line__button { min-height: var(--tap-min); padding-inline: 0; background: transparent; font-size: var(--fs-ui-20); }
+.tea-sheet-talk__type { flex-shrink: 0; min-height: var(--tap-min); font-family: var(--font-body); font-size: var(--fs-ui-15); color: var(--tea-text-sec); }
+.tea-sheet .tea-reading { margin-top: var(--space-3); }
+.tea-sheet .tea-reading__text { font-size: var(--fs-ui-16); line-height: var(--lh-reading); }
+.tea-sheet .tea-reading__text:not(.text-tea-gold-lt) > button { color: var(--tea-text); }
+.tea-sheet-provenance { font-family: var(--font-body); color: var(--tea-text-dim); }
+.tea-sheet-provenance:empty { display: none; }
+
+/* What happens next: the step, then the decision and the actions as ruled words. */
+.tea-sheet .tea-path-lead { margin-top: 0; }
+.tea-sheet .tea-path-now { font-family: var(--font-display); font-size: var(--fs-ui-20); font-weight: var(--fw-medium); }
+.tea-sheet .tea-path-next-word { display: none; }
+.tea-sheet-ruled { margin-inline: calc(var(--space-4) * -1); border-top: var(--border-w) solid var(--tea-border); }
+.tea-sheet-ruled .decision-pair[data-look] { border: 0; border-radius: 0; box-shadow: none; }
+.tea-sheet-ruled .decision-pair[data-look] > .decision-pair-word { min-height: var(--tap-min); font-family: var(--font-sans); font-size: var(--fs-ui-11); font-weight: var(--fw-medium); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--tea-text-sec); border: 0; border-radius: 0; }
+.tea-sheet-ruled .decision-pair[data-look] > .decision-pair-word + .decision-pair-word { border-inline-start: var(--border-w) solid var(--tea-border); }
+.tea-sheet-ruled .decision-pair[data-look] > .decision-pair-word[aria-pressed='true'] { background: var(--tea-accent-sub); color: var(--tea-gold-lt); box-shadow: inset 0 -2px var(--tea-gold); }
+.tea-sheet-ruled .decision-pair-line { padding: var(--space-2) var(--space-4); border-top: var(--border-w) solid var(--tea-border); }
+.tea-sheet-words { display: flex; flex-wrap: wrap; }
+.tea-sheet-words__word { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap-min); padding-inline: var(--space-2); font-family: var(--font-body); font-size: var(--fs-ui-14); color: var(--tea-text-sec); }
+.tea-sheet-words__word + .tea-sheet-words__word { border-inline-start: var(--border-w) solid var(--tea-border); }
+.tea-sheet-words__word:hover { color: var(--tea-text); }
+.tea-sheet-words__word:disabled { opacity: 0.5; }
+.tea-sheet-card--flush > .tea-sheet-card__more { border-top: var(--border-w) solid var(--tea-border); }
+
+/* The three figures: one grid row on one baseline, one size, in the UI font. */
+.tea-sheet-figures { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 0 var(--space-3); align-items: baseline; padding-bottom: var(--space-3); }
+.tea-sheet-figures--one { grid-template-columns: 1fr; }
+.tea-sheet-figure { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1); min-width: 0; min-height: var(--tap-min); padding: 0; text-align: left; }
+.tea-sheet-figure__label { font-family: var(--font-sans); font-size: var(--fs-ui-10); font-weight: var(--fw-medium); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--tea-text-dim); }
+.tea-sheet-figure__value { display: inline-flex; align-items: baseline; white-space: nowrap; font-family: var(--font-sans); font-size: var(--fs-ui-22); font-weight: var(--fw-normal); line-height: var(--lh-tight); color: var(--tea-text); }
+.tea-sheet-figure__value--add { color: var(--tea-gold-lt); }
+.tea-sheet-figure__g { margin-inline-start: 0.25em; color: var(--tea-text-sec); }
+
+/* A fact: the small capital label at the left, the sentence beside it. */
+.tea-sheet-fact { display: flex; align-items: baseline; gap: var(--space-2); padding-block: var(--space-2); border-top: var(--border-w) solid var(--tea-border); min-width: 0; }
+.tea-sheet-fact__label { flex: 0 0 calc(var(--space-12) + var(--space-6)); font-family: var(--font-sans); font-size: var(--fs-ui-10); font-weight: var(--fw-medium); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--tea-text-dim); }
+.tea-sheet-fact--wide .tea-sheet-fact__label { flex-basis: auto; }
+.tea-sheet-fact__read { flex: 1; min-width: 0; font-family: var(--font-body); font-size: var(--fs-ui-15); line-height: var(--lh-reading); color: var(--tea-text-sec); overflow-wrap: anywhere; }
+.tea-sheet-fact__go { display: inline-flex; align-self: center; align-items: center; justify-content: flex-end; flex-shrink: 0; min-width: var(--space-6); min-height: var(--tap-min); margin-block: calc(var(--space-2) * -1); color: var(--tea-text-dim); }
+.tea-sheet-fact__go:hover { color: var(--tea-text); }
+.tea-sheet-fact .library-inline-value { display: inline; }
+.tea-sheet-sentence { display: inline; }
+
+/* Orders and files, then Delete at the foot. */
+.tea-sheet-orders { display: flex; flex-direction: column; gap: var(--space-2); padding-bottom: var(--space-2); }
+.tea-sheet-foot { display: flex; justify-content: flex-end; padding: var(--space-2) var(--space-4); }
+/* Tea details cards, each in its own tone (Adrian, 2026-12-15: more diversity in sectioning, colour and clumping, still elegant). */
+.tea-sheet-card[data-tone='plate'] { background: var(--tea-elevated); border-top: var(--space-1) solid var(--tea-sheet-accent, var(--tea-gold)); margin-bottom: var(--space-4); }
+.tea-sheet-card[data-tone='words'] { background: transparent; border-radius: 0; box-shadow: inset 2px 0 0 var(--tea-gold); margin-bottom: var(--space-4); }
+.tea-sheet-card[data-tone='band'] { background: transparent; border-radius: 0; border-block: var(--border-w) solid var(--tea-border); margin-bottom: var(--space-6); }
+.tea-sheet-card[data-tone='ledger'] { background: var(--tea-surface); border: var(--border-w) solid var(--tea-border); margin-bottom: var(--space-3); }
+.tea-sheet-card[data-tone='sunken'] { background: var(--tea-bg); box-shadow: inset 0 0 0 var(--border-w) var(--tea-border); margin-bottom: var(--space-6); }
+.tea-sheet-card[data-tone='quiet'] { background: transparent; }
+.tea-sheet-card[data-tone='quiet'] .tea-sheet-card__q { font-size: var(--fs-ui-16); color: var(--tea-text-sec); }
+.tea-sheet-card[data-tone='sunken'] .tea-sheet-card__q { color: var(--tea-text-sec); }
+
+/* The photo strip as named places (Adrian, 2026-12-15): Label, Dry leaf, Cup,
+   then Other. A photo carries its place's word under it; an empty place is a
+   framed gap named in gold, the way an unwritten rung is. */
+
+/* Wider sheet from laptop width (Adrian, 2026-12-15: "optimize it for desktop as
+   well as for mobile"). */
+@media (min-width: 1024px) {
+  .library-details-sheet.bottom-sheet-full { max-width: 76rem; }
+  .tea-record-panel.tea-sheet { max-width: 72rem; }
+}
+/* Files, change history and the Drive copy: one closed line. */
+.tea-sheet-files { margin-top: var(--space-3); border-top: var(--border-w) solid var(--tea-border); }
+.tea-sheet-files__summary { display: flex; align-items: center; min-height: var(--tap-min); cursor: pointer; color: var(--tea-text-sec); font-size: var(--fs-ui-13); list-style: none; }
+.tea-sheet-files__summary::-webkit-details-marker { display: none; }
+.tea-sheet-files__summary::after { content: '›'; margin-inline-start: var(--space-2); transition: transform var(--dur-micro) var(--ease-default); }
+.tea-sheet-files[open] > .tea-sheet-files__summary::after { transform: rotate(90deg); }
+.tea-sheet-card__aside > .tea-integrate { margin-top: 0; margin-inline-end: var(--space-3); }
+.tea-sheet-files__summary { justify-content: flex-start; }
+
+/* ── Tea details, made for one hand (Adrian, 2026-12-15, round 6) ──────────
+   Four sizes only: 24 the name and the shop price; 18 his words, the pinyin
+   and the talk line; 15 everything he reads or taps; 13 part names and quiet
+   notes. Part names are ordinary letters, not gold italic or small capitals. */
+.tea-sheet .tea-sheet-card__q { font-family: var(--font-sans); font-size: var(--fs-ui-13); font-style: normal; font-weight: var(--fw-normal); color: var(--tea-text-dim); }
+.tea-sheet-card[data-tone='quiet'] .tea-sheet-card__q { font-size: var(--fs-ui-13); }
+.tea-sheet .tea-sheet-card__count, .tea-sheet-label { font-family: var(--font-sans); font-size: var(--fs-ui-13); color: var(--tea-text-dim); }
+.tea-sheet :is(.tea-sheet-fact__label, .tea-sheet-figure__label) { font-size: var(--fs-ui-13); font-weight: var(--fw-normal); letter-spacing: 0; text-transform: none; }
+.tea-sheet :is(.tea-sheet-fact__read, .tea-sheet-sentence, .tea-reading__text, .tea-sheet-words__word, .tea-sheet-meta) { font-size: var(--fs-ui-15); }
+.tea-sheet .tea-sheet-figure__value { font-size: var(--fs-ui-15); }
+.tea-sheet .tea-words__text { font-size: var(--fs-ui-18); }
+.tea-sheet .tea-sheet-names__title { font-size: var(--fs-ui-24); }
+.tea-sheet .tea-sheet-names__given { font-family: var(--font-display); font-size: var(--fs-ui-24); font-style: italic; line-height: var(--lh-tight); color: var(--tea-text-sec); }
+.tea-sheet .tea-sheet-names__given:is(:empty) { display: none; }
+.tea-sheet .tea-sheet-names__han { font-size: var(--fs-ui-15); }
+
+/* The plate: no coloured edge; the type's colour is a short rule beside type and year. */
+.tea-sheet-card[data-tone='plate'] { border-top: 0; }
+
+.tea-sheet .capture-photo-remove { display: none; }
+
+/* The shop price: the biggest figure, − and + under the thumb. */
+.tea-shop-price { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); padding-bottom: var(--space-3); }
+.tea-shop-price__read { display: flex; flex: 1 1 auto; flex-direction: column; align-items: flex-start; min-width: 0; text-align: left; }
+.tea-shop-price__figure { display: inline-flex; align-items: baseline; font-family: var(--font-sans); font-size: var(--fs-ui-24); color: var(--tea-text); font-variant-numeric: lining-nums tabular-nums; }
+.tea-shop-price__per { margin-inline-start: var(--space-1); font-size: var(--fs-ui-15); color: var(--tea-text-sec); }
+.tea-shop-price__none { font-size: var(--fs-ui-15); color: var(--tea-text-sec); }
+.tea-shop-price__steps { display: inline-flex; gap: var(--space-2); }
+.tea-shop-price__step { display: inline-flex; align-items: center; justify-content: center; inline-size: calc(var(--tap-min) + var(--space-1)); block-size: calc(var(--tap-min) + var(--space-1)); border: var(--border-w) solid var(--tea-border); border-radius: 50%; color: var(--tea-text); }
+.tea-shop-price__step:hover:not(:disabled) { border-color: var(--tea-gold); }
+.tea-shop-price__step:disabled { opacity: 0.4; }
+.tea-shop-price__error { flex-basis: 100%; font-size: var(--fs-ui-13); color: var(--tea-text-sec); }
+
+/* His words: the newest note, three lines, until he opens them all. The
+   description reads the same way. Nothing of his is cut: one tap shows it all. */
+.tea-sheet-more { display: inline-flex; align-items: center; margin-top: var(--space-1); font-size: var(--fs-ui-13); color: var(--tea-text-sec); }
+.tea-sheet-more:hover { color: var(--tea-text); }
+
+
+.tea-sheet .tea-sheet-card__aside .tea-sheet-strip__scan { margin-inline-start: 0; }
+/* Parts sit closer: one gap between every part on the phone. */
+.tea-sheet .tea-sheet-card { margin-bottom: var(--space-3); }
+.tea-sheet .tea-sheet-foot { padding-block: var(--space-2); }
+.tea-sheet-card[data-tone='words'] { box-shadow: none; padding-inline-start: var(--space-4); }
+/* Pack: one line of what is known; the fields open on a tap. */
+.tea-sheet-pack { display: inline; padding: 0; text-align: left; color: var(--tea-text); }
+.tea-sheet-pack--none { color: var(--tea-text-sec); }
+
+.tea-sheet .tea-sheet-card[data-part='tea'] { background: transparent; padding-inline: var(--space-2); margin-bottom: 0; }
+.tea-sheet .tea-sheet-card[data-part='tea'] .tea-sheet-card__head { justify-content: flex-end; }
+.tea-sheet-steps { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 var(--space-1); }
+.tea-sheet-steps .tea-sheet-words__word { min-height: var(--tap-min); padding-inline: var(--space-1); font-family: var(--font-sans); font-size: var(--fs-ui-15); color: var(--tea-gold-lt); background: transparent; border: 0; }
+.tea-sheet-steps .tea-sheet-words__word[data-next='true'] { color: var(--tea-text); }
+.tea-sheet-steps .tea-sheet-words__word[data-next='true']::before { content: ''; display: inline-block; inline-size: calc(var(--space-1) * 1.5); block-size: calc(var(--space-1) * 1.5); margin-inline-end: var(--space-1); border-radius: 50%; background: var(--tea-gold); vertical-align: middle; }
+
+/* His photos in his order: equal squares on one grid, the first beside the
+   name. Hold one and drag; it lifts, follows the finger and the others slide. */
+.tea-sheet .capture-photo-tiles--order { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-2); inline-size: 100%; max-inline-size: var(--tea-sheet-lead-w); }
+.tea-sheet .capture-photo-tiles--order > div, .tea-sheet .capture-photo-tiles--order > div > button:first-child { inline-size: 100%; }
+.tea-sheet .capture-photo-tiles--order .capture-photo-thumbnail, .tea-sheet .capture-photo-tiles--order > .capture-photo-add.btn-icon { inline-size: 100% !important; block-size: auto !important; aspect-ratio: 1; border-radius: var(--radius-md); object-fit: cover; }
+.tea-sheet .capture-photo-tiles--order > .capture-photo-add.btn-icon { display: flex; align-items: center; justify-content: center; border: 0; background: var(--tea-elevated); color: var(--tea-text-sec); }
+.tea-sheet .capture-photo-tiles--order > [data-reorder-key] { touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: transform 0.2s ease; }
+.tea-sheet .capture-photo-tiles--order > [data-dragging='true'] { transition: none; box-shadow: var(--shadow-lg); border-radius: var(--radius-md); }
+.tea-sheet .capture-photo-remove { display: none; }
+.tea-sheet .capture-photo-tiles--order > div:hover .capture-photo-remove, .tea-sheet .capture-photo-tiles--order > div:focus-within .capture-photo-remove { display: inline-flex; }
+.tea-sheet .tea-sheet-names__title, .tea-sheet .tea-sheet-names__given { font-size: var(--fs-ui-18); }
+.tea-sheet .tea-sheet-card[data-part='tea'] .tea-sheet-card__head { min-height: 0; margin-top: calc(var(--space-6) * -1); }
+
+/* Photos others took: a quiet line under his photos, their photos in a sheet; a tap brings one on. */
+.tea-others-open { display: inline-flex; align-items: center; gap: var(--space-2); margin-top: var(--space-2); font-family: var(--font-sans); font-size: var(--fs-ui-13); color: var(--tea-gold-lt); }
+.tea-others { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); padding: 0 var(--space-3) var(--space-4); }
+.tea-others__photo { position: relative; display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; text-align: left; }
+.tea-others__photo img { inline-size: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-md); }
+.tea-others__photo[aria-pressed='true'] img { box-shadow: 0 0 0 calc(var(--border-w) * 2) var(--tea-gold); }
+.tea-others__on { position: absolute; top: var(--space-1); right: var(--space-1); display: inline-flex; padding: calc(var(--border-w) * 2); border-radius: 50%; background: var(--tea-gold); color: var(--tea-bg); }
+.tea-others__by { overflow: hidden; font-family: var(--font-sans); font-size: var(--fs-ui-13); color: var(--tea-text-sec); text-overflow: ellipsis; white-space: nowrap; }
+
+
+/* Round 11, look C2 (Adrian's pick, 2026-12-15: "the direction of C, but also we
+   want more differentiation between the things so it doesn't get lost"). Each
+   part is told apart by what it is: the photographs as a plate, the names as a
+   title, the price as a gold-edged tag, the decision on a dark track, one gold
+   next step, then three leaves: Tea in clean rows, Words on a warm band with his
+   words as quotations, Ledger as a recessed account sheet. The foot row names
+   the leaf being read. */
+.tea-sheet-scroll { padding-bottom: calc(var(--tap-min) + var(--space-4)); }
+.tea-sheet .tea-sheet-card[data-part='tea'] { position: relative; padding: 0; margin: 0; background: transparent; }
+.tea-sheet .tea-sheet-card[data-part='tea'] > .tea-sheet-card__head { position: absolute; inset-inline: 0; top: 0; z-index: 2; display: flex; justify-content: flex-end; min-height: 0; margin: 0; padding: var(--space-1) var(--space-2); pointer-events: none; }
+.tea-sheet .tea-sheet-card[data-part='tea'] > .tea-sheet-card__head > * { pointer-events: auto; }
+.tea-sheet .tea-sheet-card[data-part='tea'] .tea-sheet-card__q { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tea-sheet .tea-sheet-card[data-part='tea'] .tea-sheet-card__aside { gap: var(--space-1); padding: 0 var(--space-1); border-radius: var(--radius-round); background: rgb(var(--tea-sunken-rgb) / 0.72); }
+
+/* The plate: the first photograph large, two beside it, the rest in threes. */
+.tea-sheet-plate { position: relative; }
+.tea-sheet .capture-photo-tiles--plate { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--border-w); inline-size: 100%; max-inline-size: none; }
+.tea-sheet .capture-photo-tiles--plate > div:first-child { grid-column: span 2; grid-row: span 2; }
+.tea-sheet .capture-photo-tiles--plate .capture-photo-thumbnail, .tea-sheet .capture-photo-tiles--plate > .capture-photo-add.btn-icon { border-radius: 0; }
+.tea-sheet .capture-photo-tiles--plate > .capture-photo-add.btn-icon:only-child { grid-column: 1 / -1; aspect-ratio: 3 / 1; }
+.tea-sheet-plate .tea-others-open { position: absolute; right: var(--space-2); bottom: var(--space-2); margin: 0; padding: var(--space-1) var(--space-3); border-radius: var(--radius-round); background: rgb(var(--tea-sunken-rgb) / 0.78); color: var(--tea-text); }
+
+/* The three names, one size, bare on the sheet. */
+.tea-sheet-names-block { padding: var(--space-4) calc(var(--space-4) + var(--space-1)) var(--space-3); }
+.tea-sheet-names-block .tea-record-top--card { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+.tea-sheet-names-block .tea-sheet-names { align-items: flex-start; text-align: left; }
+.tea-sheet-names-block .tea-sheet-names__title, .tea-sheet-names-block .tea-sheet-names__given { font-size: var(--fs-ui-24); line-height: 1.2; }
+.tea-sheet-names-block .tea-sheet-meta { display: none; }
+
+/* The price tag: raised, edged in gold, the freight behind a hairline. */
+.tea-price-tag { display: flex; align-items: center; gap: var(--space-3); margin: 0 calc(var(--space-4) + var(--space-1)); padding: var(--space-2) var(--space-3) var(--space-2) var(--space-3); background: var(--tea-surface); border: var(--border-w) solid var(--tea-keyline); border-inline-start: var(--space-1) solid var(--tea-gold); border-radius: var(--radius-base); }
+.tea-price-tag .tea-shop-price { flex: 1; min-width: 0; padding: 0; }
+.tea-price-tag__freight { display: flex; flex: none; flex-direction: column; align-items: flex-start; justify-content: center; min-height: var(--tap-min); padding-inline-start: var(--space-3); border-inline-start: var(--border-w) solid var(--tea-keyline); text-align: left; color: var(--tea-text); }
+.tea-price-tag__freight-value { font-family: var(--font-sans); font-size: var(--fs-ui-15); }
+
+/* Decision and Next: two labelled rows, a dark track and the one gold button. */
+.tea-sheet-choice { display: flex; align-items: center; gap: var(--space-2); margin: var(--space-3) calc(var(--space-4) + var(--space-1)) 0; }
+.tea-sheet-choice + .tea-sheet-choice { margin-top: var(--space-2); }
+.tea-sheet-choice__label { flex: none; inline-size: var(--tea-sheet-label-w); font-family: var(--font-sans); font-size: var(--fs-ui-13); color: var(--tea-text-dim); }
+.tea-sheet-choice .decision-pair[data-look] { padding: var(--border-w); background: var(--tea-sunken); border: 0; border-radius: var(--radius-md); }
+.tea-sheet-choice .decision-pair[data-look] > .decision-pair-word { font-size: var(--fs-ui-15); font-weight: var(--fw-normal); letter-spacing: 0; text-transform: none; color: var(--tea-text); border: 0; border-radius: var(--radius-base); }
+.tea-sheet-choice .decision-pair[data-look] > .decision-pair-word[aria-pressed='true'] { background: var(--tea-elevated); font-weight: var(--fw-medium); }
+.tea-sheet-next { display: flex; flex: 1; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--tap-min); border-radius: var(--radius-base); background: var(--tea-gold); color: var(--tea-sunken); font-family: var(--font-sans); font-size: var(--fs-ui-15); font-weight: var(--fw-semibold); }
+.tea-sheet-next:hover { background: var(--tea-gold-lt); }
+
+/* The leaves: each opens with its mark in a ring and its name in the display face. */
+.tea-leaf { margin-top: var(--space-6); }
+.tea-leaf__head { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4) calc(var(--space-4) + var(--space-1)) var(--space-2); font-family: var(--font-display); font-size: var(--fs-ui-24); font-style: italic; font-weight: var(--fw-normal); color: var(--tea-text); }
+.tea-leaf__mark { display: inline-flex; align-items: center; justify-content: center; inline-size: var(--tea-leaf-mark); block-size: var(--tea-leaf-mark); border: var(--border-w) solid currentColor; border-radius: 50%; }
+.tea-leaf[data-leaf='tea'] { border-top: var(--border-w) solid var(--tea-keyline); }
+.tea-leaf[data-leaf='tea'] .tea-leaf__mark { color: var(--tea-gold); }
+.tea-leaf[data-leaf='tea'] > .tea-ladders, .tea-leaf[data-leaf='tea'] > .tea-sheet-fact { margin-inline: calc(var(--space-4) + var(--space-1)); }
+.tea-leaf__note { margin: var(--space-2) calc(var(--space-4) + var(--space-1)) 0; font-family: var(--font-sans); font-size: var(--fs-ui-13); color: var(--tea-text-dim); }
+.tea-leaf[data-leaf='words'] { padding-bottom: var(--space-6); background: var(--tea-band); border-block: var(--border-w) solid var(--tea-keyline); }
+.tea-leaf[data-leaf='words'] .tea-leaf__mark { color: var(--tea-gold-lt); }
+.tea-leaf[data-leaf='words'] .tea-sheet-card { margin: 0 calc(var(--space-4) + var(--space-1)); padding: 0; background: transparent; box-shadow: none; }
+.tea-leaf[data-leaf='words'] .tea-sheet-card + .tea-sheet-card { margin-top: calc(var(--space-4) + var(--space-1)); padding-top: var(--space-4); border-top: var(--border-w) solid var(--tea-keyline); }
+.tea-leaf[data-leaf='words'] .tea-words { display: flex; flex-direction: column; gap: var(--space-4); padding-top: var(--space-3); }
+.tea-words__date { font-family: var(--font-sans); font-size: var(--fs-ui-13); color: var(--tea-text-dim); }
+.tea-leaf[data-leaf='words'] .tea-words__note { padding-left: var(--space-3); border-left: calc(var(--border-w) * 2) solid var(--tea-gold); }
+.tea-leaf[data-leaf='words'] .tea-words__text { font-size: var(--fs-ui-18); line-height: 1.42; }
+.tea-leaf[data-leaf='words'] .tea-reading__text { font-family: var(--font-body); font-size: var(--fs-ui-15); line-height: 1.65; color: var(--tea-text-sec); }
+.tea-leaf[data-leaf='ledger'] .tea-leaf__mark { color: var(--tea-text-dim); }
+.tea-ledger { margin: 0 var(--space-3); padding: 0 var(--space-3) var(--space-1); background: var(--tea-sunken); border: var(--border-w) solid var(--tea-well-edge); border-radius: var(--radius-base); box-shadow: var(--tea-well-shadow); }
+.tea-ledger .tea-sheet-fact { border-bottom: var(--border-w) dotted var(--tea-keyline); }
+.tea-ledger .tea-sheet-fact__read { font-family: var(--font-sans); font-size: var(--fs-ui-15); text-align: right; }
+.tea-ledger .tea-sheet-steps { justify-content: flex-end; }
+.tea-ledger__dim { color: var(--tea-text-dim); }
+.tea-ledger__part .tea-sheet-orders { padding-block: var(--space-2); }
+.tea-ledger .tea-path-toggle { display: none; }
+.tea-leaf[data-leaf='ledger'] .tea-sheet-foot { display: flex; justify-content: flex-end; padding: var(--space-3) calc(var(--space-4) + var(--space-1)); }
+
+/* The foot row: Tea, Words, Ledger and the mic; the leaf being read is lit. */
+.tea-leaf-row { position: absolute; inset-inline: 0; bottom: 0; z-index: 3; display: grid; grid-template-columns: 1fr 1fr 1fr var(--space-12); min-height: var(--tap-min); background: rgb(var(--tea-bg-rgb) / 0.94); border-top: var(--border-w) solid var(--tea-keyline); -webkit-backdrop-filter: blur(var(--space-2)); backdrop-filter: blur(var(--space-2)); }
+.tea-sheet { position: relative; }
+.tea-leaf-row__word { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); font-family: var(--font-sans); font-size: var(--fs-ui-15); color: var(--tea-text-dim); }
+.tea-leaf-row__word[aria-current='true'] { color: var(--tea-text); box-shadow: inset 0 calc(var(--border-w) * 2) 0 var(--tea-gold-lt); }
+.tea-leaf-row__word[aria-current='true'] svg { color: var(--tea-gold-lt); }
+.tea-leaf-row__mic { display: inline-flex; align-items: center; justify-content: center; color: var(--tea-gold-lt); border-inline-start: var(--border-w) solid var(--tea-keyline); }
+
+/* A laptop: the tea stays at the left while the leaves read beside it, Words as a paper panel. */
+@media (min-width: 1024px) {
+  .tea-sheet-spread { display: grid; grid-template-columns: minmax(0, var(--tea-sheet-lead-w)) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+  .tea-sheet-lead { position: sticky; top: 0; }
+  .tea-sheet-leaves .tea-leaf:first-child { margin-top: 0; }
+  .tea-leaf-row { display: none; }
+  .tea-sheet-scroll { padding-bottom: var(--space-6); }
+}
+.tea-sheet .tea-sheet-card[data-part='tea'] { display: block; text-align: left; border: 0; box-shadow: none; }
+.tea-sheet .tea-sheet-card[data-part='tea'] .tea-sheet-names__han, .tea-sheet .tea-sheet-card[data-part='tea'] .tea-sheet-names__han > button { text-align: left; align-self: flex-start; }
+.tea-price-tag .tea-shop-price__none { white-space: nowrap; }
+.tea-sheet-names-block .tea-sheet-names .library-inline-value > button { text-align: left; }
+.tea-sheet-choice--next .tea-path-toggle, .tea-sheet-choice--next .tea-path-hint { display: none; }
+.tea-sheet-choice--next .tea-path-lead, .tea-sheet-choice--next .tea-path-actions, .tea-sheet-choice--next .tea-path-go { display: block; inline-size: 100%; }
+.tea-sheet-choice--next .tea-path-go .btn-face { display: flex; align-items: center; justify-content: center; inline-size: 100%; min-height: var(--tap-min); font-size: var(--fs-ui-15); }
+/* What opens under a paragraph of About this tea, closed until tapped (Adrian, 2026-12-15):
+   each chip names its kind in a word; one note place under the row holds the open note, in a box (2026-12-16). */
+.tea-openers { display: flex; flex-wrap: wrap; column-gap: var(--space-3); row-gap: var(--space-1); margin-top: var(--space-3); padding-inline-start: var(--space-3); }
+.tea-opener { min-inline-size: 0; }
+/* A chip is a quiet line of small text with its kind in a word; the open one fills as a pill
+   (Adrian, 2026-12-15: "it doesn't feel like it crowds, but it adds"). The tap area stays full height. */
+.tea-opener__chip {
+  display: inline-flex; align-items: center; gap: 0.6em;
+  min-block-size: var(--tap-min); padding-block: 0; padding-inline: var(--space-3); margin-inline-start: calc(-1 * var(--space-3)); border-radius: 999px;
+  border: 0; background: transparent; color: var(--tea-text-dim);
+  font-family: var(--font-sans); font-size: var(--fs-ui-13); letter-spacing: 0.01em; text-align: start;
+  cursor: pointer; transition: color 160ms ease;
+}
+.tea-opener__chip:hover, .tea-opener__chip[aria-expanded="true"] { color: var(--tea-text); }
+.tea-opener__chip[aria-expanded="true"] { background: var(--tea-surface); box-shadow: inset 0 0 0 var(--border-w) var(--tea-keyline); }
+.tea-opener__chip:focus-visible { outline: 2px solid var(--tea-gold); outline-offset: 2px; }
+/* The kind in a word, small capitals in gold: Science, History, Chinese medicine, Mind, Thought. */
+.tea-opener__kind { font-family: var(--font-sans); font-size: var(--fs-ui-11); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--tea-gold-lt); }
+.tea-opener__mark { color: var(--tea-gold); min-inline-size: 1em; text-align: center; }
+/* The one place a note opens (look B, in look C's box, Adrian 2026-12-16): a box of its own,
+   apart from the reading, with its kind and Close on top, its own title, then the words.
+   The chip that opened it fills as a pill in the same colour, so the two read as one. */
+.tea-opener__body {
+  margin-top: var(--space-2); padding: var(--space-3) var(--space-4) var(--space-4);
+  border: var(--border-w) solid var(--tea-keyline); border-radius: var(--radius-lg);
+  background: var(--tea-surface); animation: tea-opener-in 220ms ease;
+}
+@media (min-width: 64rem) { .tea-opener__body { padding: var(--space-4) var(--space-6) var(--space-6); } }
+.tea-opener__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.tea-opener__close { min-block-size: var(--tap-min); padding-inline-start: var(--space-4); border: 0; background: transparent; color: var(--tea-text-dim); font-family: var(--font-sans); font-size: var(--fs-ui-12); cursor: pointer; }
+.tea-opener__close:hover { color: var(--tea-text); }
+.tea-opener__close:focus-visible { outline: 2px solid var(--tea-gold); outline-offset: 2px; border-radius: 2px; }
+.tea-opener__title { margin: 0 0 var(--space-2); font-family: var(--font-display); font-weight: 400; font-size: var(--fs-ui-24); line-height: 1.2; color: var(--tea-text); text-wrap: balance; }
+@media (min-width: 64rem) { .tea-opener__title { font-size: var(--fs-ui-26); } }
+@keyframes tea-opener-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .tea-opener__body { animation: none; } }

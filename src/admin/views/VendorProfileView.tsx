@@ -34,6 +34,8 @@ import { useRates } from '../hooks/useAdminData';
 import { STATUS_PILL_BASE, STATUS_PILL_VARIANTS, type StatusPillVariant } from '../constants';
 import type { InventoryReceipt } from '../types';
 import { recordedCost, vendorEconomics, vendorPurchaseOrders, vendorReceipts, type PricedVendorProductRow } from './vendorProfileData';
+// Fills the Wisdom data before this screen draws (wisdomData.ts).
+import '../../wisdom/reference/wisdomDataEager';
 
 // ────────────────────────────────────────────────────────
 // Types

@@ -274,6 +274,28 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "bulang-mountain:known-for-why",
+    "pageId": "bulang-mountain",
+    "sectionKey": "known-for-why",
+    "label": "Bitterness differs from village to village",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bulang mountain"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "Bitter and sweet, measured",
+    "text": "A 2019 study in the Journal of Zhejiang University Science B compared sun-dried pu'er from three kinds of old Bulang tree, Laomaner, Laobanzhang and other Bulang tea. Laomaner had more polyphenols and less caffeine, and Laobanzhang ran the other way. Within one mountain, the two compounds behind bitterness and astringency did not rise together.",
+    "sourceIds": [
+      "bulang-sun-dried-puer-jzus-2019"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "bulang-mountain:on-a-label",
     "pageId": "bulang-mountain",
     "sectionKey": "on-a-label",
@@ -322,6 +344,28 @@ export const PART: readonly PublicClaim[] = [
     "scope": "bulang-mountain",
     "text": "The mountain takes its name from the Bulang people, who have grown and drunk tea here for a very long time. Lao Man’e is often described as one of their oldest villages, at about fourteen hundred years. Hani villages such as the Banzhang settlements sit in the same mountains.",
     "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bulang-mountain:people-thought",
+    "pageId": "bulang-mountain",
+    "sectionKey": "people-thought",
+    "label": "Pa'aileng's gift",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bulang mountain"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Pa'aileng's gift",
+    "text": "The Bulang tell of their ancestor Pa'aileng deciding what to leave his people. Cattle die and gold is spent, so he left them tea trees, which keep giving for generations.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p23"
+    ],
     "reviewState": "approved"
   },
   {
@@ -752,6 +796,100 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "dancong:aged",
+    "pageId": "dancong",
+    "sectionKey": "aged",
+    "label": "Aged Dancong",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "dancong",
+        "cong",
+        "duck",
+        "ya"
+      ]
+    },
+    "terms": [
+      {
+        "original": "陈年",
+        "pinyin": "chénnián",
+        "gloss": "aged, kept for years"
+      },
+      {
+        "original": "陈香",
+        "pinyin": "chénxiāng",
+        "gloss": "aged aroma"
+      }
+    ],
+    "rev": 1,
+    "scope": "Chen nian, aged Dancong",
+    "text": "Chen nian, aged, on a Dancong means tea kept for years after it was made, not sold in its first season. Dancong is roasted well enough to keep. Over the years the high flower scent settles, the cup turns rounder and sweeter, and an aged aroma, chen xiang, comes in. How many years that takes is not agreed.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dancong:aged-tcm",
+    "pageId": "dancong",
+    "sectionKey": "aged-tcm",
+    "label": "Warmer with age",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "dancong",
+        "cong",
+        "duck",
+        "ya"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "What Chinese medicine says of aged oolong",
+    "text": "Chinese medicine sorts tea by how it sits in the body, from cooling to warming, judged by long use rather than measured. By that tradition, roasting and years move an oolong toward the warm side, which is why aged oolong is the one reached for in the cold months.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dancong:aged-why",
+    "pageId": "dancong",
+    "sectionKey": "aged-why",
+    "label": "What the years change in the leaf",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "dancong",
+        "cong",
+        "duck",
+        "ya"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "What the years change in oolong leaf: the 2021 storage study.",
+    "text": "A 2021 study measured the compounds in oolong kept for different lengths of time. As the years went on, most of the plain catechins fell, along with tannins, flavonols and amino acids, while fatty acids and organic acids rose; the gallated catechins and caffeine stayed much as they were. Less of what grips and dries the mouth, and a little more soft acidity, is what a drinker meets as a rounder, mellower cup.",
+    "sourceIds": [
+      "oolong-storage-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "dancong:ageing",
     "pageId": "dancong",
     "sectionKey": "ageing",
@@ -782,7 +920,7 @@ export const PART: readonly PublicClaim[] = [
     "claimId": "dancong:aromas",
     "pageId": "dancong",
     "sectionKey": "aromas",
-    "label": "Aroma types",
+    "label": "The ten scents",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
@@ -805,140 +943,9 @@ export const PART: readonly PublicClaim[] = [
         "gloss": "aroma type"
       }
     ],
-    "rev": 1,
-    "scope": "Phoenix Dancong style kit",
-    "text": "Dancong is sorted and sold by its aroma type, named for a flower, fruit or spice the scent recalls. The scent comes from the bush and the making, not from anything added: an orchid or almond Dancong names a smell, not an ingredient. The trade speaks of the ten aroma types. Nine names turn up in every full list: Huangzhi, yellow sprig; Zhilan, orchid; Milan, honey orchid; Yulan, magnolia; Xingren, almond; Jianghua, ginger flower; Guihua, osmanthus; Yelai, night-blooming flower; and Rougui, cinnamon. The tenth is most often jasmine.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:brewing",
-    "pageId": "dancong",
-    "sectionKey": "brewing",
-    "label": "Brewing Dancong",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [],
     "rev": 2,
     "scope": "Phoenix Dancong style kit",
-    "text": "Dancong is brewed the Chaozhou way, with plenty of leaf, very hot water and fast pours. Use about 5 to 7 grams to 100 ml in a gaiwan or small clay pot, with water at or near the boil, 95 to 100°C, which lifts its aroma. Rinse quick and light, a few seconds. Then pour almost as soon as the vessel is full, about 5 to 10 seconds for the first few steeps, and lengthen slowly as the leaf opens; a good Dancong gives eight to fifteen. Long steeps and too much leaf are what turn it bitter, so if a cup bites, pour faster or use a little less leaf.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:common-impressions",
-    "pageId": "dancong",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [
-      {
-        "original": "山韵",
-        "pinyin": "shān yùn",
-        "gloss": "mountain rhyme"
-      }
-    ],
-    "rev": 1,
-    "scope": "Phoenix Dancong style kit",
-    "text": "Flowers above all, a sweetness that comes back after swallowing, a high scent that lasts, honey, often ripe fruit such as peach, and what the trade calls mountain rhyme, shan yun; a liquor from golden to orange-red or amber.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:definition",
-    "pageId": "dancong",
-    "sectionKey": "definition",
-    "label": "What Phoenix Dancong is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [
-      {
-        "original": "凤凰单丛",
-        "pinyin": "fènghuáng dāncóng",
-        "gloss": "Phoenix single bush"
-      },
-      {
-        "original": "乌岽",
-        "pinyin": "wūdōng",
-        "gloss": "Wudong peak"
-      }
-    ],
-    "rev": 1,
-    "scope": "Phoenix Dancong style kit",
-    "text": "Phoenix Dancong is the oolong of Phoenix Mountain, Fenghuang Shan, in Chao'an, Chaozhou, in eastern Guangdong. Wudong is the peak named most often as its heart. The dry leaf is a long strip, twisted tight, dark and glossy, not rolled into a ball.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:history",
-    "pageId": "dancong",
-    "sectionKey": "history",
-    "label": "The local tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [
-      {
-        "original": "潮州工夫茶",
-        "pinyin": "cháozhōu gōngfu chá",
-        "gloss": "Chaozhou gongfu tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Phoenix Dancong style kit",
-    "text": "The old tea of the mountain was called bird-beak tea, and later Shuixian. Dancong is the everyday tea of Chaozhou, and gongfu brewing is tied to Chaozhou, where Chaozhou gongfu tea is still made with small vessels, set ways of pouring, and three cups.",
+    "text": "A Dancong's scent is named for the flower, fruit or spice it recalls, never for anything added: an orchid or almond Dancong names a smell, not an ingredient. The name describes the tea rather than defines it, since the scent itself comes from the strain, the slope and the making. The trade speaks of ten. Nine turn up in every full list: Huangzhi, yellow sprig; Zhilan, orchid; Milan, honey orchid; Yulan, magnolia; Xingren, almond; Jianghua, ginger flower; Guihua, osmanthus; Yelai, night-blooming flower; and Rougui, cinnamon. The tenth is most often jasmine.",
     "sourceIds": [],
     "reviewState": "approved"
   }

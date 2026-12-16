@@ -116,7 +116,7 @@ test.describe('Your Table as a page, open', () => {
       // Not the overlay: nothing is laid over the page.
       await expect(page.locator('.z-panel-modal')).toHaveCount(0);
       const ledger = page.getByTestId('your-table-ledger');
-      await expect(ledger.getByRole('heading', { name: 'Your table', exact: true })).toBeVisible();
+      await expect(ledger.getByRole('heading', { name: 'Yours', exact: true })).toBeVisible();
       // The journal shows the last tasting itself, not a word for it.
       await expect(ledger.locator('[data-block="journal"]').getByText('Quiet Oolong')).toBeVisible();
       // A member who sells nothing and hosts nothing has no column of work.
@@ -133,10 +133,10 @@ test.describe('Your Table as a page, open', () => {
       await prepare(page, size);
       await page.goto('/account/sessions');
       const table = page.getByTestId('your-table-page');
-      await expect(table.getByRole('heading', { level: 1, name: 'Sessions' })).toBeVisible();
+      await expect(table.getByRole('heading', { level: 1, name: 'Tables' })).toBeVisible();
       await table.getByRole('button', { name: 'Past', exact: true }).click();
       await expect(page).toHaveURL(/\/account\/sessions\?when=past$/);
-      await expect(table.getByText('No past sessions yet.')).toBeVisible();
+      await expect(table.getByText('No past tables yet.')).toBeVisible();
       await page.goBack();
       await expect(page).toHaveURL(/\/account\/sessions$/);
       await table.getByRole('button', { name: 'Back' }).click();

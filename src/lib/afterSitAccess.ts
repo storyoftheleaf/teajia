@@ -94,6 +94,10 @@ export type AfterSitRecap = {
    * number), which she can keep in her own account. Absent on a party link.
    */
   seat?: 'yours' | 'taken' | 'open';
+  /** Where the sit leads on, each only when it is public: the host's published page, the public recap, the shown tea space. */
+  host?: { slug: string; name: string };
+  recap_slug?: string;
+  space?: { id: string; name: string };
 };
 
 /**

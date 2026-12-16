@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-23T12:51:00.343Z",
+  "composedAt": "2026-12-16T00:34:26.158Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,8 +11,8 @@
     "form": "Loose Leaf",
     "year": null,
     "origin": "Yunnan, China",
-    "stockGrams": 1000,
-    "pricePerGramUsd": 0.4,
+    "stockGrams": 1947,
+    "pricePerGramUsd": 0.37,
     "tags": [
       "mineral",
       "woody",
@@ -23,12 +23,14 @@
     "productId": "d8b6bcc0-e5d1-4ed1-8cab-67b3bd62d0dc",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "A [ripe pu’er](shou:definition) from Yunnan, kept as loose leaf rather than pressed, and aged loose after it was made."
+        "layer": "place",
+        "label": "The place",
+        "text": "The leaf comes from Yunnan, where ripe pu'er grew out of a long journey. Before 1949, pu'er was packed damp into bamboo baskets, carried by caravan for up to a year and kept by merchants for years more, so it reached Hong Kong and Guangzhou already changed. When [faster transport](shou:piling-history) brought fresher tea in the 1950s, the trade set out to hurry that change, and in 1973 a team from the Kunming, Menghai and Xiaguan factories went to Guangzhou to [learn its piling](shou:piling-1973). Kunming made it work in 1974 with cold water, and by 1975 Menghai's method had settled into the ripe pu'er made today."
       },
       {
         "layer": "type",
-        "text": "Before the ageing began, the leaf went through the [wet pile](shou:wet-piling). Leaf dried in the sun is wetted and heaped so that heat, moisture and microbes can work on it. The microbes make their own heat, so the heap is covered to hold it in and turned about once a week to spread it and let in air, and it is kept below about 65°C so the leaf does not char. Yunnan’s state factories brought the method into production in 1973, to reach in weeks what raw pu’er reached only after years of waiting."
+        "label": "The making",
+        "text": "This is [ripe pu'er](shou:definition), whose leaf is fermented in a warm, damp pile, a step that gives in weeks what raw pu'er usually gets from years of keeping. In [wet piling](shou:wet-piling) the sun dried leaf is wetted and heaped, the microbes make their own heat, and the pile is covered, turned about once a week and kept below about 65°C so the leaf does not char. Most traditional factories still [pile on cement floors](shou:piling-today) or in tiled pits seasoned over years of use, while some newer makers pile on perforated steel to keep the leaf cleaner. Each maker decides how far to take the pile. Once its pile was done, this lot was aged loose rather than pressed into a cake."
       }
     ],
     "notice": {
@@ -39,11 +41,21 @@
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
       "The year it was made: unlocks the age paragraph",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
+    {
+      "claimId": "shou:piling-history",
+      "rev": 2
+    },
+    {
+      "claimId": "shou:piling-1973",
+      "rev": 1
+    },
     {
       "claimId": "shou:definition",
       "rev": 1
@@ -53,11 +65,15 @@
       "rev": 2
     },
     {
+      "claimId": "shou:piling-today",
+      "rev": 1
+    },
+    {
       "claimId": "shou:common-impressions",
       "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-23T13:13:03.074Z"
+  "approvedAt": "2026-12-16T00:36:31.219Z"
 }

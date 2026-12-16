@@ -88,7 +88,7 @@
 }
 .tsb-cover-photo img,
 .tsb-media-photo img,
-.tsb-action-photo img { filter: saturate(0.85); }
+.tsb-action-photo img { filter: saturate(0.92); }
 
 /* ── Cover ────────────────────────────────────────────────────────────── */
 .tsb-cover {
@@ -108,11 +108,13 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
+  /* Light enough that the room's detail shows (Adrian, 2026-12-16: "you
+     can't see the details"); the ground gathers only where the words sit. */
   background: linear-gradient(180deg,
-    rgb(var(--tj-read-bg-rgb) / 0.6) 0%,
-    rgb(var(--tj-read-bg-rgb) / 0.04) 24%,
-    rgb(var(--tj-read-bg-rgb) / 0.42) 48%,
-    rgb(var(--tj-read-bg-rgb) / 0.93) 72%,
+    rgb(var(--tj-read-bg-rgb) / 0.38) 0%,
+    rgb(var(--tj-read-bg-rgb) / 0) 22%,
+    rgb(var(--tj-read-bg-rgb) / 0.14) 52%,
+    rgb(var(--tj-read-bg-rgb) / 0.7) 80%,
     var(--tj-read-bg) 100%);
 }
 .tsb-cover-back {
@@ -300,9 +302,9 @@
 .tsb-plan > .tsb-dr { padding: 0 6%; box-sizing: border-box; }
 .tsb-plan-label {
   font-family: var(--font-sans);
-  font-size: var(--fs-ui-9);
+  font-size: var(--fs-ui-11);
   font-weight: 500;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--tsb-gold);
   text-align: center;
@@ -317,9 +319,9 @@
   pointer-events: none;
   background: linear-gradient(0deg,
     var(--tj-read-bg) 0%,
-    rgb(var(--tj-read-bg-rgb) / 0.86) 36%,
-    rgb(var(--tj-read-bg-rgb) / 0.18) 74%,
-    rgb(var(--tj-read-bg-rgb) / 0.3) 100%);
+    rgb(var(--tj-read-bg-rgb) / 0.58) 26%,
+    rgb(var(--tj-read-bg-rgb) / 0.02) 56%,
+    rgb(var(--tj-read-bg-rgb) / 0.16) 100%);
 }
 .tsb-action-corner {
   position: absolute;
@@ -369,6 +371,19 @@
   max-width: 26em;
 }
 .tsb-action-more { position: relative; z-index: 1; padding-bottom: var(--band-pad); }
+
+/* A tea space read top to bottom (TeaSpacePage, round five): each part's
+   photographs under its words, edge to edge on a phone. */
+.tsp-walk-photos {
+  margin: var(--space-6) calc(16px - var(--band-gutter)) 0;
+}
+@media (min-width: 768px) {
+  .tsp-walk-photos { margin: var(--space-6) 0 0; max-width: 48rem; }
+}
+
+/* The sits held at a space (TeaSpacePage "Sits here"): the Tea table's own pieces, the first with no gap above. */
+.tsp-sits { margin-top: var(--space-6); max-width: 48rem; }
+.tsp-sits > :first-child { padding-top: 0; }
 
 /* A tea space's other photographs (TeaSpacePage): two across on a phone, three on desktop. */
 .tsp-gallery {

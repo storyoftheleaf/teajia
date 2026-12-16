@@ -54,7 +54,7 @@ export function HostTableHeader({ tableId, detail }: HostTablePartProps) {
         <TablePourLink tableId={tableId} />
       </div>
       {feedback && <p className={hostSmallText} role="status">{feedback}</p>}
-      <HostTableLinks tableId={tableId} detail={detail} only={['card']} />
+      <HostTableLinks tableId={tableId} detail={detail} only={['page', 'card']} />
       {table.lifecycle_status === 'published' && (
         <>
           <TableSettings key={`${table.door}-${table.seats}`} tableId={tableId} detail={detail} />

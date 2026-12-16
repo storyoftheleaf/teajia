@@ -13,7 +13,7 @@ test('opens the real Library card and full tasting in the local reference', asyn
   await card.getByRole('button', { name: 'Add information for Oil-Paper Tea Brick' }).click();
   const details = page.getByRole('dialog', { name: 'Tea details' });
   await expect(details.getByTestId('library-entry-detail')).toBeVisible();
-  await expect(details.getByRole('button', { name: 'Tea name' })).toBeDisabled();
+  await expect(details.getByRole('button', { name: 'Pinyin name', exact: true })).toBeDisabled();
   await details.getByRole('button', { name: 'Close', exact: true }).click();
 
   await card.getByRole('button', { name: 'Taste Oil-Paper Tea Brick' }).click();

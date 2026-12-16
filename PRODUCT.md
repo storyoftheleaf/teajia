@@ -44,10 +44,10 @@ This is the most important calibration on the project, and the easiest one to dr
 The accent is **aged bronze, not gold.** Adrian has flagged repeatedly that "the gold feels too gold" — when bronze starts reading as shiny / yellow / metallic / decorative, it has crossed the line.
 
 Practical rules:
-- Canonical accent is `#a8874d` (`--tea-gold`). Treat the name as legacy — think of it as **bronze**.
+- Canonical accent is `#a58e63` (`--tea-gold`). Treat the name as legacy — think of it as **bronze**.
 - Use it sparingly. Bronze gains its power from rarity. If two elements on a screen are bronze, one of them is wrong.
 - Prefer bronze at low opacity (8–20%) for atmosphere — borders, glows, tag backgrounds, focus rings. Full-saturation bronze is reserved for genuine moments of focus: a single CTA, an active nav item, a price after the user has chosen.
-- The lighter variant `#bfa06a` reads noticeably more golden — restrict it to hover/focus transitions, not resting states.
+- The lighter variant `#baa581` reads noticeably more golden — restrict it to hover/focus transitions, not resting states.
 - Never combine bronze with bright saturated colors. Bronze sits next to muted greens, espresso browns, parchment creams.
 - If a surface feels "too gold," the fix is almost always: reduce opacity, reduce frequency, or remove the bronze element entirely. Do not switch to a different gold hex.
 

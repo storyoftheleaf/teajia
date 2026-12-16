@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-29T13:15:26.614Z",
+  "composedAt": "2026-12-16T00:36:01.790Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,8 +11,11 @@
     "form": "Loose",
     "year": 2009,
     "origin": "Wuyi Mountains, Fujian, China",
+    "nameNotes": [
+      "Lotus is the name the maker gave this Rougui."
+    ],
     "stockGrams": 50,
-    "pricePerGramUsd": 0.56,
+    "pricePerGramUsd": 0.55,
     "tags": [
       "cinnamon bark",
       "charcoal",
@@ -25,16 +28,29 @@
     "productId": "dfde3e28-c848-4116-ba2b-ea55590b0f1e",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "Lotus is the name the maker gave this [Rougui](yancha:rougui). Rougui means cassia. It is a Wuyi cultivar from the Qing dynasty, and it is now one of the most widely planted teas in those mountains. This leaf is from 2009 and was made as [Wuyi rock tea](yancha:definition), which is twisted into long thin strips rather than rolled into balls. Rock tea is traditionally finished over charcoal in several rounds, with weeks or months of rest between them. That [charcoal roast](yancha:making) dries the leaf so it keeps, and it takes away the raw, grassy edge of fresh tea."
+        "layer": "type",
+        "label": "The strain",
+        "text": "Lotus is the name the maker gave this [Rougui](yancha:rougui), a Wuyi cultivar named for the cinnamon bark its finished tea calls to mind. Rougui dates from the Qing dynasty and is now planted widely across Wuyi. This lot was made in 2009 as [Wuyi rock tea](yancha:definition), the oolong only the Wuyi area may sell under that name, with its leaf twisted into long thin strips rather than rolled into balls."
       },
       {
         "layer": "place",
-        "text": "The bushes grow in the [Wuyi Mountains](wuyi-mountains:where-it-is) along Fujian's northern border, which is steep country with heavy rain and fog for much of the year. Much of it is grown in thin, stony soil on ledges and between rocks, where water drains away fast and the plants grow slowly. The label names the range but not a zone. So it does not tell you whether the leaf grew in the [true rock](wuyi-mountains:zones) core or farther out, and the trade watches that distance closely."
+        "label": "The place",
+        "text": "The Wuyi Mountains are steep, wet and misty, and they hold in warm air from the sea, so rain is heavy and fog lingers through the year. The bushes grow in [thin, stony soil](wuyi-mountains:nature) in ravines, on ledges and between rocks, where the ground drains fast and growth is slow. The trade sorts the mountain by how rocky the ground is, from [zheng yan](wuyi-mountains:zones), the true rock core of about 70 square kilometres, out to the half rock ring and the river banks. A 2025 study found the [leaf itself differs](wuyi-mountains:zones-why) from zone to zone, with more catechins, theanine and caffeine in the core."
+      },
+      {
+        "layer": "type",
+        "label": "The aroma",
+        "text": "Rougui carries its scent in its name, and researchers have taken that cinnamon note apart. A 2026 study [found two compounds](yancha:rougui-why), benzenepropanal and alpha terpineol, doing most of the work, while linalool, a floral compound, softened the cinnamon effect when it sat beside them. So the tea’s cinnamon is its own thing and differs from true cinnamon bark, which owes much of its smell to cinnamaldehyde."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "This lot was given a heavy charcoal roast in stages over several sessions, which is how Wuyi tea is [finished](yancha:making): over charcoal, in rounds with rests of weeks or months between them, with heavy, mature leaf taking the stronger fire. Rougui takes that kind of heat well. A 2021 study of twelve Wuyi teas showed that the [fire changes the leaf’s chemistry](yancha:making-why), cutting catechins and free amino acids while total polyphenols stayed much the same."
       },
       {
         "layer": "age",
-        "text": "Made in 2009, this is rock tea that has been kept, and keeping it well comes down to staying dry. Damp makes stored leaf [go green again](yancha:ageing), which is the main fault of old rock tea. A tea that has gone green can be roasted again at low heat, but it loses some quality each time. The heavier the roast, the longer the tea is said to stay good."
+        "label": "The years",
+        "text": "Seventeen years have passed since this Rougui was made. Medium and full roast rock tea is the kind [kept for years](yancha:ageing), and the heavier the roast, the longer it holds, which suits a heavily roasted lot like this one. Over that time the edge of the fire settles into the leaf."
       }
     ],
     "notice": {
@@ -43,6 +59,8 @@
       "text": "A smoother, thicker liquor with less sharpness, the roast softened and the high aroma faded."
     },
     "missing": [
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -57,15 +75,15 @@
       "rev": 1
     },
     {
-      "claimId": "yancha:making",
-      "rev": 1
-    },
-    {
-      "claimId": "wuyi-mountains:where-it-is",
+      "claimId": "wuyi-mountains:nature",
       "rev": 1
     },
     {
       "claimId": "wuyi-mountains:zones",
+      "rev": 1
+    },
+    {
+      "claimId": "yancha:making",
       "rev": 1
     },
     {
@@ -79,5 +97,6 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-29T13:17:57.742Z"
+  "fixedBy": "Opus 5.5, checker flags fixed by hand 2026-12-16",
+  "approvedAt": "2026-12-16T00:36:31.788Z"
 }

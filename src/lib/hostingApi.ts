@@ -22,7 +22,8 @@ export interface HostingStatus {
   record_only?: true;
 }
 export interface GatheringTimingInput {
-  kind: 'timetable' | 'free_flow';
+  /** None: the table simply ends at `until`, with no plan (Adrian, 2026-12-15). */
+  kind: 'timetable' | 'free_flow' | null;
   /** HH:MM the gathering closes, on the table's clock. */
   until: string;
   pourers_by?: string | null;
@@ -45,6 +46,10 @@ export interface PourInvite {
   over: boolean;
   invited_name: string | null;
   host: string | null;
+  /** The host's own page, only when it is published. */
+  host_slug?: string | null;
+  /** The gathering's own page, only for a table people can find without being sent its link. */
+  slug?: string | null;
   title: string;
   words: string | null;
   date: string;
@@ -107,6 +112,8 @@ export interface HostedTableInput {
   timing?: GatheringTimingInput | null;
   /** Which of the host's tea spaces the table is in (tea spaces, step 2). */
   place_id?: string | null;
+  /** A table poured before Teajia: a day already past, made finished. */
+  past?: boolean;
 }
 /** The host's record: their own tables, the names guests gave, teas poured, their private lines. */
 export interface HostRecordFile {
@@ -146,6 +153,10 @@ export interface HostedTableSummary {
   guests: { confirmed: number; requested: number; waitlist: number };
   link: string;
 }
+export interface HostedTableReading { reading: { id: string; slug: string; title: string } | null; pieces: { id: string; title: string }[] }
+/** `shown` false: published, but the table is not one anyone may open, so there is no recap page to link to. */
+export interface HostedTableRecap { words: string; published: boolean; shown?: boolean; finished: boolean; slug: string }
+
 export interface HostedTableGuest {
   id: string;
   full_name: string;
@@ -266,7 +277,7 @@ export function createHostingApi({ apiUrl, authedFetch }: HostingApiDependencies
     spaceAsks: (): Promise<{ asks: SpaceAsk[] }> => authedFetch(`${apiUrl}/api/me/space-asks`),
     answerSpaceAsk: (id: string, answer: 'yes' | 'no'): Promise<{ ok: true; status: 'yes' | 'no'; asks: SpaceAsk[] }> =>
       authedFetch(`${apiUrl}/api/me/space-asks/${encodeURIComponent(id)}`, { method: 'POST', body: JSON.stringify({ answer }) }),
-    // A tea space's public page: its line, three answers and photographs (worker/src/teaSpacePages.ts).
+    // A tea space's public page: its line, answers and photographs (worker/src/teaSpacePages.ts).
     teaSpacePage: (placeId: string): Promise<TeaSpacePageAnswer> =>
       authedFetch(`${apiUrl}/api/me/your-table/${encodeURIComponent(placeId)}/page`),
     saveTeaSpacePage: (placeId: string, change: Partial<TeaSpacePageWords> & { photos?: string[]; shown?: boolean }): Promise<TeaSpacePageAnswer> =>
@@ -332,6 +343,19 @@ export function createTablesApi({ apiUrl, authedFetch }: HostingApiDependencies)
       authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/guests/${encodeURIComponent(guestId)}/release`, { method: 'PUT', body: '{}' }),
     markWhoCame: (id: string, attendeeIds: string[]): Promise<{ ok: true }> =>
       authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/came`, { method: 'PUT', body: JSON.stringify({ attendee_ids: attendeeIds }) }),
+    /** After the table: someone who came without a seat, added by name (and the number they use). */
+    addGuestWhoCame: (id: string, guest: { name: string; phone?: string | null }): Promise<{ ok: true; attendee_id: string }> =>
+      authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/guests`, { method: 'POST', body: JSON.stringify(guest) }),
+    /** The piece guests are asked to read before coming, and what can be chosen. */
+    reading: (id: string): Promise<HostedTableReading> =>
+      authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/reading`),
+    setReading: (id: string, articleId: string | null): Promise<HostedTableReading> =>
+      authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/reading`, { method: 'PUT', body: JSON.stringify({ article_id: articleId }) }),
+    /** The host's recap of a finished table: words, and whether it is published. */
+    recap: (id: string): Promise<HostedTableRecap> =>
+      authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/recap`),
+    saveRecap: (id: string, words: string, publish: boolean): Promise<HostedTableRecap> =>
+      authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/recap`, { method: 'PUT', body: JSON.stringify({ words, publish }) }),
     thanksLink: (id: string, guestId: string): Promise<{ credential: string; expires_at: string }> =>
       authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/guests/${encodeURIComponent(guestId)}/thanks-link`, { method: 'POST', body: '{}' }),
     // A tea for the table (slice H6). Teajia's shop first, the host's chest second.
@@ -395,7 +419,7 @@ export function createPlatformHostingApi({ apiUrl, authedFetch }: { apiUrl: stri
 }
 
 /** The words of a tea space's public page. */
-export type TeaSpacePageWords = { line: string | null; room: string | null; table: string | null; pour: string | null };
+export type TeaSpacePageWords = { line: string | null; room: string | null; table: string | null; pour: string | null; before?: string | null };
 export type TeaSpacePageAnswer = {
   page: TeaSpacePageWords & { photos: string[]; keeper?: string | null; keeper_links?: string[]; teajia?: string | null };
   shown: boolean; name: string; area: string | null;

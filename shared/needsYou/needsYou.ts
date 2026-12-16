@@ -1,6 +1,6 @@
 import { GROUP_ORDER, GROUP_TITLES, type WaitingGroupId } from './kinds';
 import { entryHasBeenTasted, entryIsSample } from './teaFacts';
-import { isOnSite, teaPath, type StockFacts, type TeaPathInput, type TeaPathStepId } from './teaPath';
+import { teaPath, type StockFacts, type TeaPathInput, type TeaPathStepId } from './teaPath';
 
 /** One tea, with what is already known about it, and whatever the caller
  *  wants back in the group (a Library card, a row id). */
@@ -27,6 +27,8 @@ export function stockOnlyTea<T>(item: T, stock: StockFacts, wisdomEntry?: boolea
   };
 }
 
+const STOCK_STEPS: readonly TeaPathStepId[] = ['amount', 'cost', 'writeup', 'entry', 'priced', 'photo', 'public'];
+
 /** What is waiting on Adrian, each tea once, under its next step.
  *  A tea that is still waiting on its supplier (ordered, on the way) waits on
  *  nobody here, and neither does a tea nobody has decided to taste or buy.
@@ -46,14 +48,12 @@ export function needsYou<T>(teas: Iterable<NeedsYouTea<T>>): NeedsYouGroup<T>[] 
     if (group === 'decide' && !entryHasBeenTasted(entry)) group = null;
     // Ordered or on the way: the supplier owes the next move, not Adrian.
     if (group === 'stock' && ['ordered', 'partially_received'].includes(purchaseStatus)) group = null;
-    // Price, photo and going public are Adrian's choice for each tea, not
-    // something waiting on him; only a tea already public asks for its entry.
-    if (group === 'priced' || group === 'photo' || group === 'public') group = null;
-    if (group === 'entry' && !(stock && isOnSite(stock))) group = null;
+    // A tea in Stock waits here until it is live on the shop (Adrian,
+    // 2026-12-16: "Waiting is where things live until it's published"): its
+    // writing, price, photos and going public each wait in turn.
     if (!group) {
       // Bought teas still show their Stock gaps even before they are tasted.
-      const later = path.steps.find(step => !step.done && ['amount', 'cost', 'writeup'].includes(step.id) && !!stock)
-        ?? path.steps.find(step => step.id === 'entry' && !step.done && !!stock && isOnSite(stock));
+      const later = stock ? path.steps.find(step => !step.done && STOCK_STEPS.includes(step.id)) : undefined;
       if (!later) continue;
       group = later.id;
     }

@@ -11,12 +11,13 @@ import { findPartyLink, findPartyRecap, issuePartyLink, revokePartyLinks, serveP
 import { approvedSeatSourceSql, attendeeIdentitySql } from './seatRequest';
 import { servedTeasOf } from './publicSessions';
 import type { PublicProductReader } from './sessionTeas';
-import { readableArticleFor } from './eventDomain';
+import { shownReadingFor } from './eventDomain';
 import { firstTableOpen } from '../../src/lib/firstTable';
 import { anyoneHostsOpen } from '../../src/lib/anyoneHosts';
 import { keptSessionTeaIds, keepSessionTea } from './chestKeep';
 import { journalTeasOf } from './sessionTasting';
 import { broughtTeasFor } from './gatheringPourers';
+import { sitDoors } from './sitDoors';
 
 type AfterSitEnv = { DB: D1Database; ATLAS_BUCKET?: R2Bucket; FIRST_TABLE_OPEN?: string; ANYONE_HOSTS_OPEN?: string };
 type LinkInput = GuestBookPhotoInput & { credential?: unknown; note?: unknown; photo?: unknown; teaId?: unknown; publicRecap?: unknown };
@@ -277,7 +278,7 @@ export function afterSitRoutes<E extends AfterSitEnv>(deps: Deps<E>): [string, s
     ]);
     const paths = new Map(resolved.map(tea => [tea.id, 'href' in tea ? tea.href ?? null : null]));
     for (const tea of teas) tea.path = paths.get(tea.id) ?? null;
-    const reading = extra?.reading_article_id ? await readableArticleFor(env.DB, account_id, extra.reading_article_id) : null;
+    const reading = extra?.reading_article_id ? await shownReadingFor(env.DB, account_id, extra.reading_article_id) : null;
     const body: Record<string, unknown> = {
       event: { id, title, event_date }, host_note, teas,
       playlist_url: extra?.playlist_url ?? null,
@@ -287,6 +288,9 @@ export function afterSitRoutes<E extends AfterSitEnv>(deps: Deps<E>): [string, s
     // tea's page), as the sit link and the public recap show them.
     // And the teas pourers brought, each with who brought it and, when offered, its price (gatheringPourers.ts).
     const brought = await broughtTeasFor(env.DB, id);
+    // Where this sit leads on: the host's published page, the public recap when
+    // there is one, the shown tea space. Public facts only, and never who else came.
+    Object.assign(body, await sitDoors(env.DB, { id, account_id }));
     if (resolved.length > 0 || brought.length > 0) body.served = [...resolved, ...brought];
     // J8: a tasting's recap offers to add notes written on paper, one journal link per tea that has a record.
     // Launch 3 only (A3): with its switch off no recap is a tasting.

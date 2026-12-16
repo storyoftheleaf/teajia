@@ -1,6 +1,7 @@
-import { Fragment, type MouseEvent, type ReactNode } from 'react';
+import { Fragment, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { Leaf } from 'lucide-react';
-import { TeaSaveTile } from './TeaSaveTile';
+import { TeaSaveTile, type TeaPhotoLook } from './TeaSaveTile';
+import { shopLeafPhoto } from '../../lib/photoPlaces';
 import { getTeaLedgerTones } from '../../designTokens';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
 import { TeaWeighControl, type WeighOption } from './TeaWeighControl';
@@ -39,6 +40,13 @@ interface TeaLedgerProps {
   boughtFor?: (item: InventoryItem) => string | null;
   /** Puts the teacup under each price; the caller opens the tasting. */
   onTaste?: (item: InventoryItem) => void;
+  /**
+   * False for a row that is not a tea the shop holds (an invoice line sold by
+   * name): it carries no Keep and no teacup, because neither could do anything.
+   */
+  actsOn?: (item: InventoryItem) => boolean;
+  /** How a row shows its tea's photo; absent, no row shows one. */
+  photoLook?: TeaPhotoLook;
 }
 
 /**
@@ -55,7 +63,9 @@ interface TeaLedgerProps {
  * spot and its province, and the tea's own page carries the full origin.
  */
 export function splitOrigin(origin: string): { near: string; mid: string } {
-  let parts = origin.split(',').map(p => p.trim()).filter(Boolean);
+  // A piece with no recorded place is stored with the word "Unknown"; a row
+  // says nothing there, as it does for a tea with no place at all.
+  let parts = origin.split(',').map(p => p.trim()).filter(p => p && p.toLowerCase() !== 'unknown');
   if (parts.length > 1) parts = parts.filter(p => p.toLowerCase() !== 'china');
   if (parts.length > 2) parts = [parts[0], parts[parts.length - 1]];
   return { near: parts[0] ?? '', mid: parts[1] ?? '' };
@@ -71,9 +81,14 @@ export function splitOrigin(origin: string): { near: string; mid: string } {
  * fallback, then whatever personal note exists.
  */
 function curatorLine(item: TeaLedgerIdentity): string {
+  // A terroir that only names the place ("Wuyi Mountains, Fujian.") says
+  // again what the origin line above it already says, so it is passed over.
+  const words = (value: string) => value.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+  const place = new Set(words(item.origin || ''));
+  const restatesOrigin = (line: string) => place.size > 0 && words(line).every(word => place.has(word));
   const source = [item.terroir, item.processingNotes, item.description]
     .map(v => (v || '').trim())
-    .find(Boolean);
+    .find(line => line && !restatesOrigin(line));
   if (!source) return '';
   const end = source.search(/[.!?](\s|$)/);
   return end === -1 ? source : source.slice(0, end + 1);
@@ -113,6 +128,8 @@ export function TeaLedger({
   weighOptionsFor,
   boughtFor,
   onTaste,
+  actsOn,
+  photoLook,
 }: TeaLedgerProps) {
   return (
     <div className="flex flex-col">
@@ -142,6 +159,7 @@ export function TeaLedger({
 
             {group.items.map(item => {
               const isFavorite = favoriteIds.has(item.id);
+              const acts = actsOn ? actsOn(item) : true;
               const linkOptions = weighOptionsFor?.(item);
               const purchase = linkOptions ? (linkOptions.length ? linkOptions[0] : null) : teaPurchaseQuote(item, priceWeight);
               const stockG = item.stock_g ?? 0;
@@ -149,6 +167,8 @@ export function TeaLedger({
               const soldOut = item.category === 'tea' && stockG <= 0;
 
               const tastingCount = tastingCounts.get(item.id) || 0;
+              /* Only leaves: a photo not known to be the dry leaf is not shown at all. */
+              const leaf = photoLook ? shopLeafPhoto(item.image, item.additionalImages) : null;
 
               return (
                 <TeaLedgerRow
@@ -156,15 +176,17 @@ export function TeaLedger({
                   item={item}
                   showType={showType}
                   saved={isFavorite}
-                  onToggleSave={onToggleFavorite ? event => onToggleFavorite(item.id, event) : undefined}
-                  collectId={onToggleFavorite ? item.id : undefined}
+                  onToggleSave={acts && onToggleFavorite ? event => onToggleFavorite(item.id, event) : undefined}
+                  collectId={acts && onToggleFavorite ? item.id : undefined}
                   onOpen={() => onOpenProduct(item)}
                   tastingCount={tastingCount}
                   bought={boughtFor?.(item)}
+                  photoLook={photoLook}
+                  photo={leaf}
                   recommended={showShopRecommendations && !!purchase && SHOP_RECOMMENDATIONS.has(item.id)}
                   trailing={purchase ? (
                     <TeaWeighControl item={item} preferredGrams={priceWeight} formatPrice={formatPrice}
-                      onAddToCart={onAddToCart} onChooseAmount={onChooseAmount} options={linkOptions} onTaste={onTaste} />
+                      onAddToCart={onAddToCart} onChooseAmount={onChooseAmount} options={linkOptions} onTaste={acts ? onTaste : undefined} />
                   ) : (
                     <span className="text-ui-11 uppercase tracking-[0.1em] text-tea-text-dim">
                       {preview ? 'Unpublished' : item.ordersPaused ? 'Ordering paused' : soldOut ? 'Sold out' : 'Unavailable'}
@@ -208,14 +230,19 @@ interface TeaLedgerRowProps {
   collectId?: string;
   /** A last line under the identity, for a caller's own words (an invoice line's price). */
   below?: ReactNode;
+  /** How the row lays `photo` under itself. Absent, the row is as it always was. */
+  photoLook?: TeaPhotoLook;
+  /** The tea's photo, drawn only when `photoLook` is set. */
+  photo?: string | null;
 }
 
 /** The shop's tea row, shared verbatim with Library; actions belong to the caller. */
-export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tastingCount = 0, recommended, trailing, selected, expanded, openLabel, headingId, label, mark, bought, tileAction, below, collectId }: TeaLedgerRowProps) {
+export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tastingCount = 0, recommended, trailing, selected, expanded, openLabel, headingId, label, mark, bought, tileAction, below, collectId, photoLook, photo }: TeaLedgerRowProps) {
   const { theme } = useTheme();
   const rowTones = getTeaLedgerTones(item.type, theme);
   const origin = splitOrigin(item.origin || '');
   const lead = curatorLine(item);
+  const shown = photoLook && photo ? photo : null;
   const leading = label ?? (showType ? item.type : null);
   return (
     <div
@@ -228,7 +255,10 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
       aria-current={selected ? true : undefined}
       style={{
         backgroundImage: `linear-gradient(to right, ${rowTones.wash}, transparent 38%)`,
-      }}
+        ...(photoLook ? { '--tea-row-tint': rowTones.markBg, '--tea-row-ink': rowTones.savedBg } : null),
+      } as CSSProperties}
+      data-photo-look={photoLook}
+      data-has-photo={photoLook ? Boolean(shown) : undefined}
       className={`tea-ledger-row -mx-4 px-4 border-b border-tea-border transition-colors${onOpen ? ' cursor-pointer hover:bg-tea-text/5 focus:outline-none focus-visible:ring-1 focus-visible:ring-tea-gold/30' : ''}${selected ? ' bg-tea-accent-sub' : ''}`}
       onClick={onOpen}
       /* The ground and the rule reach back across the shop's
@@ -242,8 +272,27 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
         }
       }}
     >
-      <div className="flex items-center gap-2 py-3 sm:gap-2.5">
+      <div className="tea-ledger-row-inner flex items-center gap-2 py-3 sm:gap-2.5">
+        {/* Every row of a look carries its plate; without a photo the plate holds the kind's tint alone. */}
+        {photoLook && (
+          <span className="tea-ledger-underlay" aria-hidden="true">
+            {shown && (
+              <span className="tea-ledger-leaf">
+                <img
+                  src={shown}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  draggable={false}
+                  /* A photo that does not load leaves the row as a tea without one. */
+                  onError={event => event.currentTarget.closest('[data-tea-ledger-row]')?.setAttribute('data-has-photo', 'false')}
+                />
+              </span>
+            )}
+          </span>
+        )}
         <TeaSaveTile
+          glass={Boolean(shown)}
           year={item.year}
           name={item.name}
           saved={saved}

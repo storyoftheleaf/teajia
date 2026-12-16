@@ -1,5 +1,6 @@
 import { test, expect } from './fixtures';
 import { installCompassHarness, openCompass } from './helpers/compassHarness';
+import { openPart } from './helpers/teaRecord';
 
 test.use({ hasTouch: true });
 
@@ -14,19 +15,20 @@ async function current(page: import('@playwright/test').Page) {
   }, entryId);
 }
 
-test('phone: the top of Tea details picks the vendor by face, the type from the list, and types the grade', async ({ page }) => {
+test('phone: Tea details picks the vendor by face, the type and the grade from their lists', async ({ page }) => {
   await page.setViewportSize({ width: 393, height: 851 });
   await installCompassHarness(page, { compassEntries: [source] });
   await openCompass(page);
   await page.getByRole('tab', { name: 'Library', exact: true }).click();
   await page.getByTestId(`library-entry-${entryId}`).filter({ visible: true }).getByRole('button', { name: `Add information for ${source.name}`, exact: true }).click();
   const detail = page.getByTestId('library-entry-detail').filter({ visible: true });
-  await expect(detail.getByTestId('tea-record-plate')).toBeVisible();
+  await expect(detail.getByTestId('tea-record-top')).toBeVisible();
   // Tea details opens full height and the bottom bar steps away while it is open.
   await expect(page.getByTestId('bottom-tab-bar')).toBeHidden();
   if (process.env.SHOT) await page.screenshot({ path: `${process.env.SHOT}-top.png` });
 
   // The faces open above the Tea details sheet and a tap saves the vendor.
+  await openPart(page, 'Price');
   await detail.getByTestId('whose-tea-button').tap();
   await expect(page.getByRole('dialog', { name: 'Whose tea is it?', exact: true })).toBeVisible();
   await page.getByTestId('vendor-face-option').first().tap();
@@ -39,11 +41,12 @@ test('phone: the top of Tea details picks the vendor by face, the type from the 
   await page.getByRole('dialog', { name: 'Type' }).getByRole('button', { name: 'Red', exact: true }).tap();
   await expect.poll(async () => (await current(page))?.type).toBe('Red');
 
-  // Grade is typed in its box.
-  await detail.getByTestId('tea-record-top').getByRole('button', { name: 'Grade', exact: true }).tap();
-  await detail.getByTestId('tea-record-top').getByRole('textbox', { name: 'Grade' }).fill('Reserve');
-  await detail.getByTestId('tea-record-top').getByRole('textbox', { name: 'Grade' }).press('Enter');
-  await expect.poll(async () => (await current(page))?.grade).toBe('Reserve');
+  // Grade is picked from the Wisdom Base's grades for the type, never typed.
+  await detail.getByTestId('tea-record-grade').tap();
+  const grades = page.getByRole('dialog', { name: 'Grade' });
+  await expect(grades).toBeVisible();
+  await page.goBack();
+  await expect(grades).toHaveCount(0);
   if (process.env.SHOT) await page.screenshot({ path: `${process.env.SHOT}-picked.png` });
   await page.keyboard.press('Escape');
   await expect(detail).toHaveCount(0);

@@ -20,6 +20,13 @@ and it sits on the read itself, not on the page that renders it; migration `0022
   order shares the same URL and the amount is the balance still owed) and one open link per contributor,
   from Your Table. Opening a link while signed in records an approval for that account. There is no
   "I have a link" step anywhere; do not add one.
+- **An invoice's link stops when the invoice does.** The link of a voided invoice (deleted afterwards or not)
+  answers `409 invoice_void` ("This order has been cancelled") on `pay-access` and on the methods read, so it
+  never shows transfer details or an amount to send, and the pay page says that sentence. An account the link
+  already approved stays approved and opens the person's page without the old link (`resolvePayAccess`;
+  `worker/tests/a-cancelled-invoice-link-asks-for-nothing.test.ts`).
+- Mark paid and the discount on the seller's own pay link need what Manage needs: the invoice's seller or payee,
+  the page's contributor, the owner, or staff who hold Sell (`sellsPayLinkInvoice`).
 - The token is stored as typed, not hashed: the orders list has to print the same link on every read, and what
   it unlocks is the published methods, which a database leak exposes directly anyway.
 - Enforced by [worker/tests/pay-is-private.test.ts](../../worker/tests/pay-is-private.test.ts) and
@@ -29,8 +36,15 @@ and it sits on the read itself, not on the page that renders it; migration `0022
 ## Emailed code: one box for new and returning people
 A sign-in code (`POST /api/verify/request` then `/api/verify/confirm`, purpose `signin`) to an address with no user row makes the account, verified by that code, as Google's verified email does (`handleVerifyConfirm`). Any existing row for the address, finished or not, is never touched, so a half-finished password sign-up cannot be taken over. An invoice sends a signed-out person here (Save on a tea and "Log in to save", via `invoiceJoinPath`): the page shows the teas (`KeepTeaserHead`) and starts on the code. A Draft invoice the buyer saved from its pay link reads "Awaiting payment" in their Orders and offers Pay and "I've sent payment" (`kept_from_pay_link` in the journey, `offersOrderPayment` on the account pages); a Draft nobody saved stays "Order confirmed".
 
+A code gets three guesses and the guess is counted before it is compared (`spendCodeAttempt`), so guesses sent together cannot all be checked. One address is sent at most 5 codes an hour and 15 a day (`VERIFICATION_CODES_PER_HOUR`, `VERIFICATION_CODES_PER_DAY`), counted from the stored rows, whoever asks. Guard: `worker/tests/signin-code-guessing.test.ts`.
+
+## An email is proven before it is trusted
+The tasting journal, a seat and the next Google or code sign-in are all found by email, so an address is never taken on someone's word. Changing the email in Settings needs the code sent to the new address (`PUT /api/auth/profile` with `email_code`; guard `worker/tests/email-change-needs-proof.test.ts`). When Google proves an address whose row was never proven (a sign-up nobody finished, a join-code guest), the person gets the row without the password or sessions a stranger may have left on it (`handleGoogleCallback`; guard in `worker/tests/google-login-alias.test.ts`).
+
 ## Customer sign-in surfaces (Google OAuth)
 "Continue with Google" must stay on the surfaces that carry it today — `src/pages/SignInPage.tsx` and `src/pages/SignUpPage.tsx` (find them with `grep -rln "auth/google" src`). Each links to `${API_URL}/api/auth/google?return=<path>` (never a bare relative `/api/auth/google` — the API is on a separate origin from the app, so a relative link 404s on teajia.com). The worker callback (`handleGoogleCallback` in `worker/src/index.ts`) redirects the user back to the **app** origin via `env.APP_URL` (defaults to `https://www.teajia.com`), NOT `url.origin` — `url.origin` is the worker and has no app routes. The frontend reads `#oauth_token=` on load (`src/App.tsx`). Two orphaned `LoginScreen.tsx` files (`admin/`, `admin-panel/`) are dead demo code — do not wire auth into them.
 
+The iPhone app signs in with Google through Apple's sign-in sheet on `/api/auth/google?app_challenge=<PKCE challenge>`; the callback returns `teajia://signed-in?code=` (or `?error=`), and `POST /api/auth/app-exchange {code, verifier}` turns the two-minute sealed code into the session (`worker/src/appSignIn.ts`). With no `app_challenge` the web flow is untouched.
+
 ## Staying signed in
-A sign-in lasts 30 days and slides forward while it is used (`TOKEN_TTL_SECONDS`, `maybeIssueRefreshedToken` in `worker/src/index.ts`), with a 7-day grace to refresh after that. Only `/api/auth/refresh` answering 401 ends a session on the device (`refreshTokenNow` in `src/lib/api.ts`). A route that still says 401 after a good refresh is refusing that request, not the person, so the token is kept (guard: `src/lib/api.sessionKeep.test.ts`).
+A sign-in lasts 30 days and slides forward while it is used (`TOKEN_TTL_SECONDS`, `maybeIssueRefreshedToken` in `worker/src/index.ts`), with a 7-day grace to refresh after that. Only `/api/auth/refresh` answering 401 ends a session on the device (`refreshTokenNow` in `src/lib/api.ts`). A route that still says 401 after a good refresh is refusing that request, not the person, so the token is kept (guard: `src/lib/api.sessionKeep.test.ts`). Changing a password, resetting it or changing the email ends every session that was open (`session_version`); the device that made the change is handed the one new session in the answer. Reset links still out end when one is used or the password is changed, and one person is sent three an hour (guard: `worker/tests/password-change-and-reset.test.ts`).

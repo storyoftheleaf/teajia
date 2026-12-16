@@ -48,7 +48,7 @@ test('the calendar shows loading, failure and recovered sessions as distinct sta
   });
   await page.goto('/events');
   await expect(page.getByText('Loading sessions', { exact: true })).toBeAttached();
-  await expect(page.getByText('No upcoming sessions')).toHaveCount(0);
+  await expect(page.getByText('No table is open right now')).toHaveCount(0);
 
   releaseFailure();
   await expect(page.getByRole('alert')).toHaveText('Could not load sessions.');
@@ -56,7 +56,7 @@ test('the calendar shows loading, failure and recovered sessions as distinct sta
   expect((await retry.boundingBox())?.height).toBeGreaterThanOrEqual(tapFloor());
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   await page.screenshot({ path: testInfo.outputPath('failed-calendar.png') });
-  await expect(page.getByText('No upcoming sessions')).toHaveCount(0);
+  await expect(page.getByText('No table is open right now')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Enter its code' })).toHaveAttribute('href', '/join');
 
   await retry.click();
@@ -74,9 +74,9 @@ test('a genuinely empty calendar keeps both tab empty states', async ({ page }) 
   await stubApp(page);
   await page.route(calendarAPI, route => route.fulfill({ json: [] }));
   await page.goto('/events');
-  await expect(page.getByText('No upcoming sessions')).toBeVisible();
+  await expect(page.getByText('No table is open right now')).toBeVisible();
   await page.getByRole('button', { name: 'Past', exact: true }).click();
-  await expect(page.getByText('No past sessions yet')).toBeVisible();
+  await expect(page.getByText('No past tables yet')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Try again' })).toHaveCount(0);
 });
 

@@ -1,3 +1,4 @@
+import { useWisdomData } from '../../wisdom/reference/wisdomData';
 import React, { useState, useRef, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useScrollFade } from './alcove/hooks/useScrollFade';
@@ -7,6 +8,7 @@ import { api } from '../../lib/api';
 import { useTastingCount, useTastingEntry } from '../../hooks/useTastingCount';
 import { useShopPrice } from './shopPrice';
 import { useProductEvents } from '../../hooks/useProductEvents';
+import { useSitsWithTea } from '../../lib/teaHousesApi';
 import { useStories } from '../../context/StoryContext';
 import { useAuth } from '../../hooks/useAuth';
 import { LIQUOR_COLORS } from '../../data/tastingTaxonomy';
@@ -15,12 +17,12 @@ import type { InventoryItem } from '../../types';
 import { ContentType } from '../../types';
 
 import { ProductDetailLayout } from './ProductDetailLayout';
+import { FooterOpening } from '../shared/Footer';
 import { AlcoveShell } from './alcove/AlcoveShell';
 import { AlcoveGallery } from './alcove/AlcoveGallery';
-import { AlcoveIdentityHeader } from './alcove/AlcoveIdentityHeader';
+import { AlcoveIdentityHeader, hasOwnGivenName } from './alcove/AlcoveIdentityHeader';
 import { TeawareProductContent } from './TeawareProductContent';
 import { AlcoveFactsLedger } from './alcove/AlcoveFactsLedger';
-import { AlcoveSectionHeading } from './alcove/AlcoveSectionHeading';
 import { AlcoveCharacterBand } from './alcove/AlcoveCharacterBand';
 import { AlcoveAboutSection } from './alcove/AlcoveAboutSection';
 import { AlcoveTableSection } from './alcove/AlcoveTableSection';
@@ -30,6 +32,8 @@ import { wisdomRelationsApi } from '../../admin/components/wisdom/relationsApi';
 import { useTeaReferenceCatalogue } from '../../wisdom/reference/client';
 import { TeaReference, type TeaReferenceProduct } from '../wisdom/TeaReference';
 import { useProductImpressions } from './ProductImpressions';
+import { TeaCup } from './TeaCup';
+import { FavouriteButton } from './FavouriteButton';
 import { resolveProductResearch } from '../../wisdom/productResearch';
 import { buildPublicProductHref } from '../../lib/publicProductNavigation';
 import { minimumOrderGrams, quoteGrams, sellUnitOf } from '../../lib/teaPricing';
@@ -40,7 +44,7 @@ import { AlcoveWisdomPassages, AlcoveWisdomStyleReferences, useWisdomListing } f
 import { AlcoveComposedEntry } from './alcove/AlcoveComposedEntry';
 import { entryClaimUses } from '../../wisdom/reference/composedEntry';
 import { GENERATED_ENTRIES } from '../../wisdom/reference/generatedEntries';
-import { GENERATED_CLAIMS } from '../../wisdom/reference/generatedClaims';
+import { GENERATED_CLAIMS } from '../../wisdom/reference/wisdomData';
 import { EMPTY_LISTING_PASSAGES, resolveListingPassages } from '../../wisdom/reference/listingPassages';
 import { listingFactsFromInventoryItem } from '../../wisdom/reference/listingFacts';
 import { productGallery, productIdentity, teaFacts, teaReading, teaRegionFields } from './productDetailFields';
@@ -118,6 +122,8 @@ export function ProductDetailContent(props: AlcoveCardProps) {
 }
 
 export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClose, isAdmin, onEdit, formatPrice, onTermClick, onTaste, onEditProductTasting, publicHref, availabilityContact, onOpenOrder, layout = 'card', linkFooter, privatePreview }) => {
+  // Wisdom data arrives after the page (wisdomData.ts); draw again when it does.
+  useWisdomData();
   const navigate = useNavigate();
   const { search } = useLocation();
   const { favoriteTeas, toggleFavoriteTea, activeAccountId } = useAppStore();
@@ -199,6 +205,8 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
 
   // Fetch events that featured this product
   const { data: productEvents } = useProductEvents(privatePreview ? undefined : item.id);
+  // The sits it was poured at, as the Tea table shows them: on the tea's own page only, never the quick card.
+  const { data: teaSits } = useSitsWithTea(layout === 'page' && item.category === 'tea' && !privatePreview ? item.id : undefined);
   const { data: impressions = [] } = useProductImpressions(privatePreview ? undefined : item.id);
   const { data: xrefArticleResponse } = useQuery({
     queryKey: ['public-xref', 'product-articles', item.id],
@@ -598,28 +606,17 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
     ...(firstFlavor ? [{ key: 'flavor', label: resolveTermLabel(firstFlavor), href: `${threadBase}flavor=${encodeURIComponent(firstFlavor)}` }] : []),
   ];
 
-  const threadSection = threads.length > 0 ? (
-    <div className="alcove-body-section mt-10 lg:mt-12">
-      <AlcoveSectionHeading label="Follow the thread" size="lg" className="mb-[18px] lg:mb-5" />
-      <div className="flex flex-wrap justify-center gap-2">
-        {threads.map(t => (
-          <button
-            key={t.key}
-            type="button"
-            onClick={() => navigate(t.href)}
-            className="tap-target inline-flex min-h-[38px] items-center bg-tea-gold/8 px-3.5 font-body text-ui-14 text-tea-text transition-colors hover:bg-tea-gold/6"
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
-    </div>
-  ) : null;
+  /* The threads open the footer, in the footer's own type (FooterOpening). */
+  const threadSection = threads.length > 0
+    // Each link tells the shop where it came from, so the shelf can say what it shows and lead back (Adrian, 2026-12-16).
+    ? <FooterOpening label="Follow the thread" links={threads.map(t => ({ label: t.label, to: t.href, state: { threadFrom: { id: item.id, name: hasOwnGivenName(identity.givenName, identity.productName) ? identity.givenName : identity.productName }, threadLabel: t.label } }))} />
+    : null;
 
   // 7. From the table: impression, events, journal, tasting count
   const tableSection = (
     <AlcoveTableSection
       events={productEvents ?? []}
+      sits={teaSits?.sits}
       relatedArticles={relatedArticles}
       tastingCount={tastingCount}
     />
@@ -632,7 +629,8 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
         identity={identity}
         gallery={gallery}
         actions={wisdomPilot?.externalReference ? undefined : { productId: item.id, label: 'Your tea actions',
-          onTaste: onTaste && (() => onTaste(item, 'notes')),
+          // A tea's tasting lives in its facts box (TeaCup); other pieces keep it in the ribbon.
+          onTaste: item.category === 'tea' ? undefined : onTaste && (() => onTaste(item, 'notes')),
           onEdit: isAdmin && onEditProductTasting ? () => onEditProductTasting(item) : undefined }}
         facts={teaFacts(item, referenceCatalogue, regionFields, shopStoreSlug, {
           passages: wisdomPassages.passages, grade: publicFacts.grade, namedTeaId: publicFacts.namedTeaId, search,
@@ -650,6 +648,9 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
         teaOrder
         tasting={characterBand}
         ownTasting={ownTasting}
+        cup={item.category === 'tea' ? <TeaCup item={item} written={Boolean(tastingEntry)}
+          onTaste={wisdomPilot?.externalReference || !onTaste ? undefined : () => onTaste(item, 'notes')}
+          favourite={wisdomPilot?.externalReference || privatePreview ? undefined : <FavouriteButton productId={item.id} />} /> : undefined}
         reading={reading}
         related={<>{tableSection}{threadSection}</>}
         styleReference={<AlcoveWisdomStyleReferences listing={wisdomPassages} />}

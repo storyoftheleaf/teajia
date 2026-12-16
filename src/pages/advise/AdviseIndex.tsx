@@ -95,7 +95,7 @@ const SPACES_MADE: AdviseSubRowData[] = [
 const INSIDE_YOUR_TEA_SPACE: AdviseSubRowData[] = [
   { key: 'for-your-space', title: 'Tea for your business', dek: 'Hotels, studios and retreats: tea kept in stock, a team that can serve it.', verb: 'open', href: '/for-your-space' },
   { key: 'tea-shop', title: 'Open a tea shop', dek: 'From the first order to the shelf.', verb: 'open', href: '/store-launch-playbook' },
-  { key: 'visit', title: 'Visit a tea space', dek: 'Come and sit: open sits, practice setup, private gatherings.', verb: 'open', href: '/tea-houses/visit' },
+  { key: 'visit', title: 'Visit a tea space', dek: 'Come and sit: open tables, practice setup, private gatherings.', verb: 'open', href: '/tea-houses/visit' },
 ];
 
 // Every key the page carries, so adviseLive.ts's map is checked against the
@@ -371,7 +371,7 @@ const AdviseIndex: React.FC = () => {
       <nav style={{ position: 'sticky', top: 'env(safe-area-inset-top, 0px)', zIndex: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: '13px clamp(18px,4vw,44px)', background: 'rgb(var(--tj-read-bg-rgb) / 0.72)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)', borderBottom: '1px solid rgb(var(--tj-read-gold-rgb) / 0.12)' }}>
         <span style={{ fontFamily: F.display, fontWeight: 600, fontSize: 18, letterSpacing: '0.14em', textTransform: 'uppercase', color: C.ink }}>Teajia</span>
         {/* The page belongs to Offerings (Adrian, 2026-12-07): the bar's word leads back to the section's front. */}
-        <Link to={OFFERINGS_PATH} className="tap-target" style={{ fontFamily: F.mono, fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: C.dim, whiteSpace: 'nowrap' }}>{BAR_WORDS.offerings}</Link>
+        <Link to={OFFERINGS_PATH} className="tap-target" style={{ fontFamily: F.mono, fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: C.dim, whiteSpace: 'nowrap' }}>{BAR_WORDS.offerings}</Link>
         <ProgressTrack progress={progress} />
       </nav>
 

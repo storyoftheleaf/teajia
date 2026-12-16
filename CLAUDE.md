@@ -12,7 +12,7 @@ last_reviewed: 2026-11-03
 # Teajia — flagship e-commerce + content platform
 
 > **The pillar:** [docs/PILLAR.md](docs/PILLAR.md) is what this site is and how it works in one read; keep it true in the same commit that changes the shape of the site.
-> **Planning:** [Direction](docs/CONSOLIDATED_DIRECTION.md) owns the build sequence. The [document guide](docs/INDEX.md) routes new information. [Launch Validation](docs/LAUNCH_VALIDATION.md) owns real-use evidence.
+> **Planning:** [Direction](docs/CONSOLIDATED_DIRECTION.md) owns the build sequence. The [document guide](docs/INDEX.md) routes new information, and [Where things live](docs/STRUCTURE.md) gives every file one home. [Launch Validation](docs/LAUNCH_VALIDATION.md) owns real-use evidence.
 
 ## The Wisdom Base is one place (Adrian, 2026-11-27)
 All tea knowledge (types, places, grades, marks, processes, producers, named teas) lives in the one Wisdom Base at /wisdom: the records in `data/tea-wisdom-source/` and the written pages in `data/tea-reference/pages/`, joined by shared id. Never start a second library, store or set of pages for it. Before posting or composing a tea, check what it needs in the Wisdom Base and write that first. How: [docs/TEA_WISDOM_BASE.md](docs/TEA_WISDOM_BASE.md#one-wisdom-base-two-layers-read-this-before-adding-anything). A new tea's path from Curate to its entry, step by step with each agent's model and never-list: [docs/agents/TEA-WISDOM-AGENTS.md](docs/agents/TEA-WISDOM-AGENTS.md), run with `/tea-wisdom`.
@@ -44,10 +44,13 @@ Anywhere a person adds a photo, it opens in the shared editor first (`usePhotoEd
 2. Open the PR as a draft and run `.claude/skills/review-pr/SKILL.md` while CI runs: a fresh reviewer checks the change against [CODING_STANDARDS.md](CODING_STANDARDS.md), commits its own fixes, and the body carries the **Merge danger** section (CI's `merge-danger` check refuses a PR without one).
 3. Mark it ready, turn on auto-merge, subscribe to the PR, and start the next piece of work. Never sit waiting on checks.
 4. A flaky or slow check is fixed the day it is seen (split a lane, fix or delete the test), never rerun by hand or skipped.
-A one-way door (row-rewriting migration, customer messages, money or payments, deleted files) waits for Adrian's `owner-approved` label: never add it yourself, never merge it.
+A one-way door (row-rewriting migration, customer messages, a price a customer sees or pays or the payment flow, deleted files; a change a revert fully undoes that moves no customer price today is two-way, Adrian 2026-12-15) waits for Adrian's `owner-approved` label: never add it yourself, never merge it.
 
 ## What this is
 Professional tea infrastructure — sourcing, inventory, education, events, and multi-store management. This is NOT a wellness app, a traditional social network, or a franchise. Adrian's curation is the engine, and the point is bringing people together over tea, not keeping them active on a screen. WhatsApp checkout is intentional — every order is a personal conversation. The app never asks during a tea session: it sends nothing, prompts nothing and shows nothing to scroll while people are sitting. A photo is one tap. A tasting is the one kind of session where writing is the point, and the host chooses it. (Adrian, 2026-11-26; this replaces "never during".)
+
+## A tea's source is locked to its curator (Adrian, 2026-12-15)
+A tea's vendor or supplier is never shown to anyone but the owner or curate manager of the shop that owns it: not on public pages, the Wisdom Base, shared links, invoices, customers, sellers carrying the tea, other stores or the public connector. The hard block is `worker/src/sourceLock.ts` (every worker answer loses vendor*/supplier* keys unless that viewer asks); public field lists leave it out too. Guard: `worker/tests/source-lock.test.ts`.
 
 ## No fine print (Adrian, 2026-11-27)
 A page never carries a small-print paragraph: no disclaimers, no "this page does not…", no notes explaining how the page works or who keeps it up to date. Nobody reads them and they make the page heavier. If something must be said, say it once in the page's own words where it matters, or leave it out.

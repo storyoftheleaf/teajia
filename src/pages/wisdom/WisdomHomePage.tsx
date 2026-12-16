@@ -15,6 +15,7 @@ import React, { useMemo, useState } from 'react';
 import { useTeaReferenceCatalogue } from '../../wisdom/reference/client';
 import { ReadRoomMasthead } from '../read/immersive';
 import { useSearchParams } from 'react-router-dom';
+import { ChipKindRow } from './ChipKindRow';
 import { Helmet } from 'react-helmet-async';
 import { CULTIVARS, MARKS, NAMED_TEAS, PRODUCERS, REGIONS, STYLES } from '../../wisdom';
 import { DATASET_BUILT, DATASET_PAGES, DATASET_RECORDS, DATASET_VERSION } from './datasetStamp';
@@ -178,7 +179,10 @@ export const WisdomHomeContent: React.FC<{
           visible={searching ? hits.length : totalEntries}
           total={totalEntries}
           noun="entries"
-        />
+        >
+          {/* The five chip kinds, each to every section of its kind (Adrian, 2026-12-15). */}
+          <ChipKindRow />
+        </WisdomToolbar>
 
         {!searching && (
           <IndexList>

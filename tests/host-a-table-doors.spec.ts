@@ -4,7 +4,7 @@ import { openYourTable } from './helpers/navigation';
 test.use({ viewport: { width: 390, height: 844 } });
 
 const name = /^Host a table/;
-const line = 'Free to host, and your record is yours.';
+const line = 'A table of your own, in a space you choose.';
 const hostPath = '/account/host';
 const member = { sub: 'bo', email: 'bo@example.test', name: 'Bo', role: 'user', memberships: [], active_account_id: null };
 
@@ -49,8 +49,9 @@ async function mockSite(
 async function openLaunchpad(page: Page) {
   await openYourTable(page);
   await expect(page.getByRole('heading', { name: 'Your Table', exact: true })).toBeVisible();
-  // Your Table is the Ledger since PR 809: its journal block stands for the page having loaded.
-  await expect(page.getByRole('region', { name: 'Your journal' })).toBeVisible();
+  // The Ledger's Add row is always there, so it stands for the page having loaded
+  // (the journal block shows only once something has been tasted).
+  await expect(page.getByRole('navigation', { name: 'Add to your table' })).toBeVisible();
   // Your Table opens as the page's own main region now, not a scrolling panel.
   return page.getByRole('main');
 }

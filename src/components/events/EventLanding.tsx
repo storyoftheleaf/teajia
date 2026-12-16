@@ -23,7 +23,7 @@ import EventCountdown from './EventCountdown';
 import { ReportLink } from '../shared/ReportLink';
 import { yourTableLine } from '../../lib/yourTablePlace';
 import { SessionSeriesLine } from './SessionSeriesLine';
-import { sessionClock } from '../../../shared/sessionClock';
+import { sessionClock, zoneIfElsewhere } from '../../../shared/sessionClock';
 import { sessionHasEnded } from '../../../shared/sessionEnd';
 import { SITE_TITLE } from '../../lib/siteMeta';
 import type { InventoryItem } from '../../types';
@@ -34,6 +34,7 @@ import { SaleTeaRow, SessionTeaRow } from '../sessions/SessionTeaRow';
 import { ShareLinkRow } from '../shared/ShareLinkRow';
 import { InvitationPass, SeatDots, seatsTakenWords } from './InvitationPass';
 import { YourPass } from './YourPass';
+import { HostTableBar } from './HostTableBar';
 import { AskForATea } from './AskForATea';
 import { teaSpacePath } from '../../pages/teaHouses/teaSpacePath';
 import { isBandFilm } from '../teaSpace/TeaSpaceBands';
@@ -246,7 +247,12 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
 
   const { data: event, isLoading, isError, error } = useQuery<PublicEvent>({
     queryKey: ['event-public', slug],
-    queryFn: () => api.events.getPublic(slug!),
+    // First names at the table come only with a confirmed seat taken on this device.
+    queryFn: () => {
+      let seat: string | null = null;
+      try { seat = localStorage.getItem(`teajia_rsvp_${slug}`); } catch { /* private mode */ }
+      return api.events.getPublic(slug!, seat);
+    },
     enabled: !!slug,
   });
 
@@ -508,6 +514,8 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
   // A person's own table rather than a shop's session (the public answer's private_host).
   const privateHost = ev.private_host === true;
 
+  // The tea space's first still, the table's picture when the host gave none (Adrian, 2026-12-15).
+  const spaceStill = (ev.tea_space?.photos as unknown[] | undefined)?.map(String).find(url => !isBandFilm(url));
   const { date: formattedDate, time: formattedTime, day: formattedDay } = formatEventDate(eventDate, ev.timezone);
   // A session whose time has passed takes no more seats, even before anyone
   // marks it closed: the worker already refuses the booking, so the page must
@@ -548,7 +556,6 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
     const timing = timingKind && endDate
       ? { flow: timingKind, start: clock.time, until: tableClock(endDate, ev.timezone ?? null).time, moments: flowMoments(ev.session_flow ?? ev.sessionFlow) }
       : null;
-    const spaceStill = (ev.tea_space?.photos as unknown[] | undefined)?.map(String).find(url => !isBandFilm(url));
     const cardSpace = teaSpace
       ? { id: teaSpace.id, name: teaSpace.name, cover: spaceStill ? mediaUrl(spaceStill) : photo }
       : null;
@@ -639,9 +646,11 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
             </button>
           )}
 
+          {slug && <HostTableBar slug={slug} ended={false} />}
           {privateHost && door ? (
             <>
-              <TableGuestCard title={event.title} area={areaHint ?? ''} space={cardSpace} date={clock.date} time={clock.time}
+              <TableGuestCard title={event.title} area={areaHint ?? ''} space={cardSpace} date={clock.date} time={clock.time} until={endDate ? tableClock(endDate, ev.timezone ?? null).time : ''}
+                zone={zoneIfElsewhere(eventDate, ev.timezone)}
                 seats={capacity ?? 0} taken={Math.max(0, (capacity ?? 0) - seatsRemaining)} door={door}>
                 {(canRSVP || showWaitlist) && !myAttendee && (
                   <a href="#table-join" className="btn-primary tap-target">{showWaitlist ? 'Join the waiting list' : 'Join'}</a>
@@ -747,17 +756,18 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
     );
   }
 
+  const heroPhoto = flyerImageUrl || (spaceStill ? mediaUrl(spaceStill) : undefined);
   return (
     <div className={`min-h-screen bg-tea-bg ${reducedMotion ? '' : 'animate-[fadeIn_0.5s_ease-out]'}`}>
-      {/* Hero, flyer image or gradient fallback */}
+      {/* Hero: the flyer, else the tea space's photograph, else a gradient */}
       <div ref={heroRef} className="relative w-full pb-6">
-        {flyerImageUrl ? (
+        {heroPhoto ? (
           <div className="w-full overflow-hidden" style={{ maxHeight: '70vh' }}>
             <div style={{ transform: `translateY(${reducedMotion ? 0 : parallaxOffset}px)` }}>
               <div style={{ minHeight: '50vh', maxHeight: '75vh' }}>
                 <img
-                  src={flyerImageUrl}
-                  alt={event.title}
+                  src={heroPhoto}
+                  alt={flyerImageUrl ? event.title : teaSpace?.name ?? event.title}
                   fetchPriority="high"
                   className="w-full h-full object-cover"
                   style={{ minHeight: '50vh', maxHeight: '75vh', objectFit: 'cover' }}
@@ -818,6 +828,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
 
       {/* Content, editorial reader chrome */}
       <div className="max-w-2xl mx-auto px-4 md:px-6 pt-12 pb-nav-gap">
+        {slug && <HostTableBar slug={slug} ended={isCompleted} />}
         {/* Title block */}
         <div className="text-center mb-10">
           {isCancelled && (
@@ -1082,8 +1093,15 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
           {/* Closed / archived, recap link + interest capture */}
           {showInterestOnly && (
             <div className="max-w-xs mx-auto space-y-5">
+              {/* Your own seat at a finished sit: the way back to your teas, photographs and note. */}
+              {isCompleted && !isCancelled && myAttendee?.status === 'confirmed' && (myAttendee.magic_token || myAttendee.magicToken) && (
+                <Link to={`/m/${encodeURIComponent(myAttendee.magic_token || myAttendee.magicToken)}`}
+                  className="btn-secondary tap-target w-full" data-testid="my-after-sit">
+                  After the sit
+                </Link>
+              )}
               {/* Recap link, shown for completed events */}
-              {isClosed && slug && (
+              {isClosed && ev.recap_published === true && slug && (
                 <button
                   onClick={() => navigate(`/event/${slug}/recap`)}
                   className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md border border-tea-border text-tea-text-sec text-xs font-semibold hover:text-tea-text hover:bg-tea-accent-sub transition-colors group"

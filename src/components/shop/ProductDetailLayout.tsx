@@ -1,3 +1,4 @@
+import { useWisdomData } from '../../wisdom/reference/wisdomData';
 import { ORDERS_PAUSED_MESSAGE } from '../../lib/shopPurchase';
 import { createContext, useCallback, useContext, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -8,11 +9,12 @@ import { authPagePath } from '../../lib/authNavigation';
 import { useAppStore } from '../../lib/store';
 import { Icons } from '../Icons';
 import { Button } from '../shared/Button';
-import { SaveCollectionPicker } from './SaveCollectionPicker';
+import { FavouriteButton } from './FavouriteButton';
 import type { Fact } from '../wisdom/FactGrid';
 import { TeaFactsBox } from './TeaFactsBox';
+import { definingFigure, teaArea } from './productDetailFields';
 import { AlcoveGallery } from './alcove/AlcoveGallery';
-import { AlcoveIdentityHeader } from './alcove/AlcoveIdentityHeader';
+import { AlcoveIdentityHeader, hasOwnGivenName } from './alcove/AlcoveIdentityHeader';
 import { ImageOverlayModal } from './alcove/AlcoveModals';
 import { AlcoveAboutSection } from './alcove/AlcoveAboutSection';
 import type { ProductReading } from './productDetailFields';
@@ -56,6 +58,8 @@ interface ProductDetailLayoutProps {
   tasting?: ReactNode;
   /** Notes on the tea (his own, then guests'), set above the facts (Adrian, 2026-12-11). */
   ownTasting?: ReactNode;
+  /** The tasting place that closes the facts box (TeaCup). */
+  cup?: ReactNode;
   /** Customer notes the shop promoted; set after the story, under "What people often notice". */
   journal?: ReactNode;
   reading?: ProductReading;
@@ -66,8 +70,10 @@ interface ProductDetailLayoutProps {
 }
 
 export function ProductDetailLayout({
-  identity, gallery, actions, facts, factsTitle, history, order, tasting, ownTasting, journal, reading, related, styleReference, teaOrder, modals, soldOut, ownerPreviewNavigation, galleryCaption, privatePreview,
+  identity, gallery, actions, facts, factsTitle, history, order, tasting, ownTasting, cup, journal, reading, related, styleReference, teaOrder, modals, soldOut, ownerPreviewNavigation, galleryCaption, privatePreview,
 }: ProductDetailLayoutProps) {
+  // Wisdom data arrives after the page (wisdomData.ts); draw again when it does.
+  useWisdomData();
   const { shopHref, shopName, crumbType, selectedBy, onCartClick, cartItemCount, onBack, backLabel, underNav } = useContext(ProductDetailPageContext);
   const { item } = identity;
   const hasProductActions = Boolean(actions) && !ownerPreviewNavigation && !privatePreview;
@@ -104,12 +110,14 @@ export function ProductDetailLayout({
   const emptyGallery = !hasShopPhotos && !hasMemberPhotos;
   const addPhoto = !hasProductActions ? undefined : (
     <Button variant="secondary" size="sm" type="button" className={emptyGallery ? 'shrink-0' : 'product-photo-add'}
-      aria-label={emptyGallery ? 'Add your own picture' : 'Add your photo'}
+      aria-label={emptyGallery ? 'Add picture' : 'Add your photo'}
       title={emptyGallery ? undefined : 'Add your photo'} disabled={upload.isPending} onClick={() => {
         if (isAuthenticated) input.current?.click();
-        else navigate(authPagePath('signup', pathname + search + hash));
+        // Signed out: sign in first, since the photo is kept on their own account, then come back here.
+        else navigate(authPagePath('signin', pathname + search + hash));
       }}>
-      {emptyGallery ? '+ Add your own picture' : <Icons.Plus aria-hidden="true" />}
+      {/* The tile says what it is for, so it never reads as "more photos". */}
+      {emptyGallery ? '+ Add picture' : <span className="flex flex-col items-center gap-1"><Icons.Plus aria-hidden="true" /><span aria-hidden="true" className="text-ui-11 font-normal normal-case tracking-normal">Your photo</span></span>}
     </Button>
   );
   // The family's photographs join the shop's thumbnails in one strip, the add
@@ -120,6 +128,15 @@ export function ProductDetailLayout({
       inline={inline} addPhoto={inline || hasShopPhotos ? undefined : addPhoto} />
   );
   const visibleFacts = facts.filter(fact => fact.value?.trim() || fact.content);
+  // A tea's Chinese name moves from the plate into the facts box, under the place (Adrian, 2026-12-15, look 1).
+  const isTea = item.category === 'tea';
+  const factsHead = isTea ? {
+    chinese: identity.chineseCharacters || undefined,
+    // The name read aloud sits just above its characters, off the plate, when the plate's title is the name Adrian gave it (2026-12-16).
+    name: hasOwnGivenName(identity.givenName, identity.productName) ? identity.productName : undefined,
+    area: teaArea(item, visibleFacts.find(fact => fact.label === 'Region')?.value ?? ''),
+    plant: definingFigure(item),
+  } : undefined;
   return (
     <>
       {ownerPreviewNavigation ?? <div className="tea-product-nav mb-1 flex w-full items-center justify-between gap-4 border-b border-tea-border px-5 max-[383px]:gap-2 max-[383px]:px-3 lg:px-10">
@@ -173,8 +190,8 @@ export function ProductDetailLayout({
             }} />}
             {upload.isError && <span role="alert">{upload.error.message || 'The photo could not be added. Try again.'}</span>}
             {ownTasting}
-            <TeaFactsBox facts={visibleFacts} summary={reading?.introduction} title={factsTitle} />
-            {hasProductActions && actions && <ProductDetailActions {...actions} key={`actions-${item.id}`} />}
+            <TeaFactsBox facts={visibleFacts} summary={reading?.introduction} title={factsTitle} head={factsHead} cup={cup} />
+            {hasProductActions && actions && !cup && <ProductDetailActions {...actions} key={`actions-${item.id}`} />}
             {item.ordersPaused && <p className="mx-5 my-2 text-ui-13 text-tea-text-sec">{ORDERS_PAUSED_MESSAGE}</p>}
             {reading?.clay && <AlcoveAboutSection reading={{ label: reading.clay.label, sections: [reading.clay] }} variant="page" />}
             {tasting}
@@ -207,7 +224,7 @@ export function ProductDetailLayout({
             )}
           </div>
         </div>
-        <div aria-hidden="true" className="h-40 lg:h-8" />
+        <div aria-hidden="true" className="h-2 lg:h-8" />
         <ImageOverlayModal open={Boolean(expandedImage)} expandedImageUrl={expandedImage} itemName={item.name} onClose={() => setExpandedImage(null)} />
         {modals}
       </article>
@@ -227,26 +244,10 @@ function ProductDetailActions({
   onTaste?: () => void;
   onEdit?: () => void;
 }) {
-  const { isAuthenticated } = useAuth();
-  const navigate = useNavigate();
-  const { pathname, search } = useLocation();
-  const collected = useAppStore(state => state.favoriteTeas.includes(productId));
-  const toggleFavorite = useAppStore(state => state.toggleFavoriteTea);
-
   return (
     <div className="tea-product-ribbon" role="group" aria-label={label}>
       {onTaste && <Button variant="quiet" onClick={onTaste}>Add your tasting</Button>}
-      <SaveCollectionPicker productId={productId}>
-        {hold => (
-          <Button {...hold.props} variant="quiet" aria-pressed={isAuthenticated ? collected : undefined} onClick={() => {
-            if (hold.swallowClick()) return;
-            if (isAuthenticated) { toggleFavorite(productId); hold.afterTap(collected); }
-            else navigate(authPagePath('signin', pathname + search));
-          }}>
-            {collected && isAuthenticated ? 'In your Favourites' : 'Add to Favourites'}
-          </Button>
-        )}
-      </SaveCollectionPicker>
+      <FavouriteButton productId={productId} />
     </div>
   );
 }

@@ -1,3 +1,5 @@
+import { listingNeedsEntryRefusal, readWisdomEntryRequests, requestWisdomEntry } from './wisdomEntryRequests';
+import { PUBLIC_PRODUCT_BASE_SQL, PUBLIC_PRODUCT_DETAIL_STATUS_SQL, PUBLIC_PRODUCT_LINK_SQL } from './publicProductSql';
 import { casualSitPublicationRoutes } from './casualSitPublications';
 import { voidStockReturnStatements } from './voidStockReturn';
 import { stockUnitOf, isNegativeStockError } from './stockUnit';
@@ -17,9 +19,17 @@ import { ORDER_NOTICE_ACCOUNT_SQL, orderNoticeRecipient, recordMissingSellerAddr
 import { servePrivateSubjectPhotos } from './privateSubjectPhotos';
 import { createMemberPrivateSitsHandler } from './memberPrivateSits';
 import { afterSitRoutes, issueAfterSitLink } from './afterSitAccess';
+import { readHostTableRecap, readRecapChange, saveHostTableRecap } from './hostTableRecap';
+import { readHostTableReading, setHostTableReading } from './hostTableReading';
 import { teaRequestRoutes } from './teaRequests';
 import { seatKeepRoutes } from './seatKeep';
 import { mySeatsRoutes } from './mySeats';
+import { myNeedsYouRoutes } from './myNeedsYou';
+import { pushDeviceRoutes } from './pushDevices';
+import { appSignInDone, appSignInError, appSignInReturn, exchangeAppSignIn, readAppSignIn } from './appSignIn';
+import { sendApns, type ApnsEnv } from './apnsPush';
+import { NEEDS_YOU_MAIL_CRON, sendNeedsYouMail } from './needsYouMail';
+import { readNeedsCost } from './needsCost';
 import { pourSitRoutes } from './pourSit';
 import { isNamedPourer, tablePourRoutes } from './tablePour';
 import { enteredTastingFlag, eventTastingId, eventTastingSessionId, holdsEventTastingSeat, joinEventTasting, memberFirstName } from './sessionTasting';
@@ -35,7 +45,7 @@ import { setTeaSpaceShown, teaSpacesPageRoutes } from './teaSpacesPage';
 import { answerAsk, askForSpace, HOST_ASK_SQL, readOtherSpace, readOwnerAsks, spaceSaidYes, withdrawAsk } from './teaSpaceAsks';
 import { isSiteOwn, readShownSpace, readSpacePage, readSpacePageInput, saveSpacePage, spacePhotoKey, SPACE_PHOTOS_MAX } from './teaSpacePages';
 import { favouritesOpen } from '../../src/lib/favouritesOpen';
-import { teaTableRoutes } from './teaTable';
+import { setTeaTableRecap, teaTableRoutes } from './teaTable';
 import { knowThisTeaRoutes } from './knowThisTea';
 import { circlesRoutes, publicSeries, seriesForCopy } from './circles';
 import { hostTokensRoutes } from './hostTokens';
@@ -44,6 +54,7 @@ import { fewHostsOpen } from '../../src/lib/fewHosts';
 import { accountHostingStopped, anyoneMayHost, HOSTING_STOPPED_SAYS, hostApproved, hostDoorSql, hostDoorsFor, hostingStoppedSql, hostReachOf, hostStanding, isHostReach, listableHostedSessionSql, personalAccountSql, publicSessionHostSql, reachListedSessionSql, setHostApproval, setHostingStopped, setHostReach, type HostReach } from './hostApproval';
 import { HOST_TEA_MEDIA_KEY, isWalkthroughMedia, mayShowWalkthrough, sessionEndsAt, sessionHasEnded, sessionInstant as sessionStart, sessionMoment, type SessionTimes, WALKTHROUGH_MEDIA_CACHE } from './sessionWalkthrough';
 import { CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL, publicLeadHostSql } from './sessionHost';
+import { publishedPageOf } from './sitDoors';
 import { areaGivesAwayTheWay, isAreaRefusal, readTableArea } from './hostTableArea';
 import { signedWayPhotoUrl, signWayGuide, SIT_HOLDER, WAY_HOST, WAY_MEDIA_ORIGIN, WAY_SIGNED_SECONDS, wayMediaVerdict, wayPhotoKey } from './wayMedia';
 import { MAX_WAY_FILM_BYTES, WAY_FILM_KEY, wayFilmExtension, wayFilmRange, wayFilmRefusal } from './wayFilm';
@@ -51,7 +62,7 @@ import { guestLinkSessions, withoutForeignGuestLinks, type GuestLinkCaller } fro
 import { createHostedTable, tableInstant, tableSlug, tableWallTime, type HostedTableDoor } from './hostTable';
 import { readGatheringTiming, setGatheringTiming } from './gatheringTiming';
 import { answerPourInvite, bringTea, dropTea, invitePourer, listPourers, offerTea, publicPourers, readMyPourings, readPourInvite, withdrawPourer } from './gatheringPourers';
-import { changeHostedTable, hostTableGuests, markWhoCame, ownHostedTable, readTableChange, reviewHostedTableGuestBook, sayNoToGuest, SEAT_OF_A_GUEST_STILL_COMING, seatsTaken, seatsTakenSql, waitingGuest, type OwnHostedTable } from './hostTableGuests';
+import { changeHostedTable, hostTableGuests, markWhoCame, addGuestWhoCame, ownHostedTable, readTableChange, reviewHostedTableGuestBook, sayNoToGuest, SEAT_OF_A_GUEST_STILL_COMING, seatsTaken, seatsTakenSql, waitingGuest, type OwnHostedTable } from './hostTableGuests';
 import { approvedSeatSourceSql, createsCustomer, hasApprovedSeatSourceSql, linkDoorFullAnswer, looksUpByContact, photoConsentValue, seatContact, seatDoorRule, seatIdFromKey, seatKey, seatRequirement, seatStatusFor, usesSeatKey } from './seatRequest';
 import { guestNotesFor, saveGuestNote } from './hostGuestNotes';
 import { hostRecord, hostRecordFileName, hostsAnyTable } from './hostRecord';
@@ -94,6 +105,7 @@ import { isCuratedReadPath, isReadPathPublic } from '../../src/pages/read/articl
 import { attachStudioReferrals, hasOpenStudioReferral, referStudioLine, resolveStudioReferral, StudioReferralError, STUDIO_REFERRAL_MESSAGE, STUDIO_REFERRAL_OPEN } from './studioReceiptReferrals';
 import { LogisticsTrackingError, recordLogisticsTrackingUpdate } from './logisticsTracking';
 import { readLogistics, mutateLogistics, LogisticsError, type LogisticsAction } from './logistics';
+import { listMapFills, saveMapFill, MapFillError } from './logisticsMapFills';
 import { readPurchaseTracking } from './purchaseTracking';
 import type { CurateFinalizeMovement } from './curateImports';
 import { suppressVerificationNotifications, LIVE_VERIFICATION_POLICY } from './liveVerificationPolicy';
@@ -214,6 +226,7 @@ import {
   type ReservePartySeatsInput,
   type ReservePartySeatsResult,
   readableArticleFor,
+  shownReadingFor,
 } from './eventDomain';
 import { candidateToApi, impressionToApi, journalContainsExcerpt, parseCandidateInput, parseExcerptOffer } from './tastingNoteCuration';
 import {
@@ -273,7 +286,7 @@ import {
   INQUIRY_MAX_LOCATION, INQUIRY_MAX_NAME, INQUIRY_MAX_NOTE, INQUIRY_MAX_PHONE, INQUIRY_MAX_REF_NUMBER,
   INQUIRY_MAX_REFERRAL, INQUIRY_MAX_REQUEST_BYTES, INQUIRY_MAX_VISION, inquiryFieldTooLong,
   inquiryRequestFingerprint, isValidTrackingToken, NEWSLETTER_MAX_EMAIL, NEWSLETTER_MAX_REQUEST_BYTES,
-  normalizeCartInquiry, redactPublicInquiry, sha256Hex, withoutPausedLines,
+  normalizeCartInquiry, redactPublicInquiry, sha256Hex, unavailableLinesMessage, withoutPausedLines,
 } from './inquiryDomain';
 import { hasTeaAtlasTick, serveAtlas, withTeaAtlasTick } from './atlas';
 import { serveAtlasAdmin } from './atlasAdmin';
@@ -281,8 +294,10 @@ import { workerReleaseResponse, type WorkerReleaseEnv } from './workerRelease';
 import { handleCurateWorkspace } from './curateWorkspaceRoutes';
 import { validateCompassQuoteLink } from './curateQuotes';
 import { requireCurateManager, prepareCurateRecordedWrite } from './curateMutations';
+import { lockSource, sourceNeverShown } from './sourceLock';
 import { readTeaNeeds, teaNeedsRows, type TeaNeedsRow } from './needsYouRead';
-import { RouteRefusal, listRoutes, removeRoute, saveRoute } from './shippingRoutes';
+import { RouteRefusal, listFreightBills, listRoutes, removeRoute, saveRoute } from './shippingRoutes';
+import { teaPhotosFromOthers } from './teaPhotosFromOthers';
 import { serveCatalogTeaReading } from './catalogTeaReading';
 import { applyReviewedWordingFallback, hideUnconfirmedProvenance, reviewedDescription, serveWisdomWordingReview } from './wisdomWordingReview';
 import { serveStockGalleryProposal } from './stockGalleryProposal';
@@ -295,13 +310,14 @@ import { familyRetryTranscription, familyRoutes, familyTranscribe, type FamilyDe
 import { fileReport, openReports, resolveReport } from './sessionReports';
 import { anyoneHostsOpen } from '../../src/lib/anyoneHosts';
 import { articleWisdomClaimUseRoutes, moveClaimUsesWithBlocks, publicArticleClaimUses } from './articleWisdomClaimUses';
-import { applyFamilyProfileWrite, familyPageAllowsPay, familyPageRoutes, familyPageTierOf, pageWord } from './familyPages'; import { FAMILY_LAST_ACTIVE_COLUMN, FAMILY_PAGE_NOT_HIDDEN_SQL, QUOTE_TASTING_NOT_HIDDEN, personTastings } from './familyPersonTastings'; import { PEOPLE_LIST_COLUMNS, arrangePeopleList } from './peopleList'; import { familyMediaVerdict } from './familyMedia'; import { acknowledgementOpen } from './photographCredit';
+import { applyFamilyProfileWrite, familyPageAllowsPay, familyPageRoutes, familyPageTierOf, pageWord } from './familyPages'; import { FAMILY_LAST_ACTIVE_COLUMN, FAMILY_PAGE_NOT_HIDDEN_SQL, QUOTE_TASTING_NOT_HIDDEN, personTastingsFrom, personTastingsStatements, type PhotoRow, type ProductRow, type ShareRow } from './familyPersonTastings'; import { PEOPLE_LIST_COLUMNS, arrangePeopleList } from './peopleList'; import { FAMILY_FILM_KEY, familyMediaVerdict } from './familyMedia'; import { acknowledgementOpen } from './photographCredit';
 import { normalizeShelfWhatsApp } from '../../shared/shelfContact';
+import { passwordProblem } from '../../shared/passwordStrength';
 import { invoiceShortPath, parseInvoiceShortCode, shortLinkOrigin } from '../../shared/invoiceShortLink';
 import { UNDO_MESSAGES, UNDO_REASON, undoMovement, undoRefusal } from '../../shared/stockUndo';
 import { chooseInvoiceLinePlace, readInvoiceStockPlaces } from './invoiceStockPlaces';
 import { readPersonalTeaMoney } from '../../src/lib/personalTeaMoney';
-import { approvedShelfOfferSql, getOrderableShelfSlug, getPublicShelf, personalInventoryAccessSql, readOfferInput, recordedChestCostSql, shelfContactSql } from './personalShelf';
+import { approvedShelfOfferSql, getPublicShelf, orderableShelfSlugStatement, personalInventoryAccessSql, readOfferInput, recordedChestCostSql, shelfContactSql } from './personalShelf';
 import { decideSampleTastingRepeat, sampleTastingEditKey, type StoredSampleTasting } from './sampleTastingRepeat';
 import { pinCaptureApprovalPhoto, readCapturePhotoFrame, storeCapturePhotoFrame, validCapturePhotoFrame, approvedCapturePhoto, captureApproval, captureEntry, captureEntryAllowed, capturePhotoPath, capturePhotoResponse, loadCapturePhotoReview, prepareCaptureApproval, privateCapturePhoto, shopPhotoApprovalId, shopPhotoUrl, storeCapturePhoto, validCaptureEntryId, validCapturePhotoId } from './capturePhotos';
 import { commitEditorialPilot, editorialPilotDigest, isApprovedPilotProjection, PILOT_ISSUE_SLOT, readEditorialPilot } from './articleEditorialPilot';
@@ -311,8 +327,9 @@ import { stockPlaceRoutes } from './stockPlaceRoutes';
 import { guestWhatsAppUrl } from './guestWhatsApp';
 import { uploadImageKey } from './uploadImageKey';
 import { bumpPublicEdgeGeneration, publicEdgeRule, servePublicEdge } from './publicEdgeCache';
+import { peopleFound, type JournalRow } from './tastingFound';
 
-interface Env extends WorkerReleaseEnv, PayPalSandboxEnv, PayPalLiveEnv, ShippingNotificationEnv {
+interface Env extends WorkerReleaseEnv, PayPalSandboxEnv, PayPalLiveEnv, ShippingNotificationEnv, ApnsEnv {
   DB: D1Database;
   SHOP_PICKUP_ACCOUNT_ID?: string;
   SHOP_US_SHIPPING_ACCOUNT_ID?: string;
@@ -340,7 +357,6 @@ interface Env extends WorkerReleaseEnv, PayPalSandboxEnv, PayPalLiveEnv, Shippin
       | Array<{ name?: string; format?: string; data?: string; error?: string }>
     >;
   };
-  ADMIN_PASSWORD_HASH: string;
   JWT_SECRET: string;
   VERIFICATION_CODE_SECRET?: string;
   ANTHROPIC_API_KEY: string;
@@ -370,7 +386,6 @@ interface Env extends WorkerReleaseEnv, PayPalSandboxEnv, PayPalLiveEnv, Shippin
   // → Register `${OAUTH_REDIRECT_ORIGIN}/api/auth/google/callback` in Google Cloud.
   OAUTH_REDIRECT_ORIGIN?: string;
   // Optional — set to 'true' to enable hard-coded dev admin credentials
-  ENABLE_DEV_ADMIN?: string;
   // Optional — set to 'true' to echo verification codes in /api/verify/request
   // responses (local dev only; WhatsApp/email delivery is not built yet).
   // NEVER set in production: echoing the code lets anyone verify as any contact.
@@ -602,20 +617,6 @@ async function verifyTokenAllowingGrace(token: string, secret: string): Promise<
   }
 }
 
-// Simple bcrypt-style comparison using stored hash
-// Since Workers don't have bcrypt, we compare using a SHA-256 approach
-// The auth endpoint accepts the password and compares against stored hash
-async function checkPassword(password: string, storedHash: string): Promise<boolean> {
-  // For bcrypt hashes, we can't verify in Workers without a library.
-  // Instead, we'll use a SHA-256 comparison. The ADMIN_PASSWORD_HASH secret
-  // should be set to the SHA-256 hex of the password.
-  const encoder = new TextEncoder();
-  const data = encoder.encode(password);
-  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-  const hashHex = Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
-  return hashHex === storedHash;
-}
-
 function isAuthed(request: Request): string | null {
   const auth = request.headers.get('Authorization');
   if (!auth?.startsWith('Bearer ')) return null;
@@ -714,6 +715,8 @@ async function verifyOAuthState(state: string, secret: string): Promise<string |
   let path: string;
   try { path = fromHex(ret); } catch { return null; }
   if (path.startsWith('/curate-drive|')) return path;
+  // An app sign-in keeps its marker; appSignIn.ts validates the challenge and the return was already checked at the start.
+  if (readAppSignIn(path)) return path;
   return googleSignInPath(path);
 }
 
@@ -821,9 +824,16 @@ function publicStoreIdentitySql(alias: string): string {
                    AND m.role = 'owner' AND m.status = 'active')))`;
 }
 
-const PUBLIC_PRODUCT_BASE_SQL =
-  'p.is_public = 1 AND p.shown_in_shop = 1 AND p.personal_offer_withdrawn_at IS NULL';
-const PUBLIC_PRODUCT_DETAIL_STATUS_SQL = "p.status IN ('Active', 'Sold Out')";
+const PUBLIC_PRODUCT_SHOP_SLUG_SQL = '(SELECT shop.slug FROM accounts shop WHERE shop.id = p.account_id)';
+
+/** A product's public id and shop path from a row read with the two columns above; both null when it is not public. */
+function publicProductLink(row: Record<string, any>): { productId: string | null; teaPath: string | null } {
+  if (!row.product_id || Number(row.product_public) !== 1) return { productId: null, teaPath: null };
+  return {
+    productId: String(row.product_id),
+    teaPath: buildPublicProductHref({ id: String(row.product_id), slug: row.product_slug ?? null, account_slug: row.shop_slug ?? null }),
+  };
+}
 
 async function getPublicStoreIdentity(env: Env, slug: string) {
   try {
@@ -1585,7 +1595,7 @@ async function validateSessionToken(token: string, env: Env): Promise<Response |
   if (status !== 'valid') return restError(401, 'Unauthorized', `auth_${status}`);
   const claims = parseToken(token);
   if (!claims) return restError(401, 'Unauthorized', 'auth_invalid');
-  if (claims.sub === 'env-admin') return null;
+  if (claims.sub === 'env-admin') return restError(401, 'Unauthorized', 'auth_retired_admin');
   try {
     const user = await env.DB.prepare('SELECT session_version FROM users WHERE id = ?').bind(claims.sub).first()
       || await env.DB.prepare('SELECT platform_role FROM users WHERE id = ?').bind(claims.sub).first();
@@ -1621,16 +1631,13 @@ async function requireAdmin(request: Request, env: Env): Promise<Response | null
   const claims = parseToken(token);
   if (!claims) return json({ error: 'Unauthorized', reason: 'invalid' }, 401);
 
-  // The env-admin synthetic principal has no users row; trust its claim.
-  // Every other principal is re-validated against the DB so a demotion takes
-  // effect immediately rather than at token expiry.
-  let effectiveRole = claims.role;
-  if (claims.sub !== 'env-admin') {
-    const dbRole = await resolveDbUserRole(env, claims.sub);
-    if (dbRole === 'db_error') return json({ error: 'Auth check failed', reason: 'db_unavailable' }, 503);
-    // A missing user row means the account was deleted — fall through to 403.
-    effectiveRole = dbRole ?? '';
-  }
+  // Every principal is re-validated against the DB so a demotion takes effect
+  // immediately rather than at token expiry. Old 'env-admin' tokens never get
+  // here: validateSessionToken refuses them above.
+  const dbRole = await resolveDbUserRole(env, claims.sub);
+  if (dbRole === 'db_error') return json({ error: 'Auth check failed', reason: 'db_unavailable' }, 503);
+  // A missing user row means the account was deleted — fall through to 403.
+  const effectiveRole = dbRole ?? '';
 
   if (effectiveRole !== 'admin' && effectiveRole !== 'owner') {
     const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
@@ -1640,7 +1647,7 @@ async function requireAdmin(request: Request, env: Env): Promise<Response | null
   return null;
 }
 
-// Legacy SHA-256 — only used for env-admin env-var hash comparison
+// Legacy SHA-256 — only to verify (and upgrade) old user hashes in the DB
 async function hashPassword(password: string): Promise<string> {
   const encoder = new TextEncoder();
   const hashBuffer = await crypto.subtle.digest('SHA-256', encoder.encode(password));
@@ -1879,6 +1886,9 @@ function matchRoute(method: string, path: string, routes: [string, string, Handl
 // old user row remains for historical references and reserves its email.
 const independentLogin = 'NOT EXISTS (SELECT 1 FROM user_google_login_aliases alias WHERE alias.source_user_id = users.id)';
 
+// A well-formed hash of nothing anyone can type: same cost to check as a real one.
+const LOGIN_DECOY_HASH = `pbkdf2:100000:${'00'.repeat(16)}:${'00'.repeat(32)}`;
+
 const handleLogin: Handler = async (request, env) => {
   const body = await request.json() as { email?: string; identifier?: string; password?: string };
   // `identifier` is the preferred field (email or username); `email` kept for backwards compat.
@@ -1905,14 +1915,16 @@ const handleLogin: Handler = async (request, env) => {
     return json({ error: 'Too many login attempts. Please try again in a minute.' }, 429);
   }
 
-  const computedHash = await hashPassword(password);
-
   // Try DB-based auth (users table) — match on email OR username (case-insensitive)
   try {
     const user = await env.DB.prepare(
       `SELECT * FROM users WHERE (lower(email) = lower(?) OR lower(username) = lower(?)) AND ${independentLogin} LIMIT 1`
     ).bind(identifier, identifier).first();
-    const { verified: dbVerified, isLegacy } = await verifyPasswordHash(password, user?.password_hash as string ?? '');
+    const storedHash = (user?.password_hash as string) ?? '';
+    // An address with no account (or no password) is answered after the same
+    // work as a wrong password, so the wait does not say which addresses exist.
+    if (!storedHash.startsWith('pbkdf2:')) await verifyPasswordHash(password, LOGIN_DECOY_HASH);
+    const { verified: dbVerified, isLegacy } = await verifyPasswordHash(password, storedHash);
     if (user && dbVerified) {
       if (!user.email_verified_at) {
         return restError(403, 'Email verification is required before sign-in', 'email_verification_required');
@@ -1954,69 +1966,9 @@ const handleLogin: Handler = async (request, env) => {
     return json({ error: 'Sign-in is unavailable for a moment. Try again shortly.', code: 'signin_unavailable' }, 503);
   }
 
-  // Dev backdoor — only active when ENABLE_DEV_ADMIN=true
-  if (env.ENABLE_DEV_ADMIN === 'true' && identifier === 'aaa' && computedHash === '5c80565db6f29da0b01aa12522c37b32f121cbe47a861ef7f006cb22922dffa1') {
-    // Ensure user exists in DB for consistency, and ensure they have a
-    // membership in the Bali account with owner role.
-    try {
-      await env.DB.prepare(
-        "INSERT OR IGNORE INTO users (id, email, name, password_hash, role) VALUES ('dev-admin-aaa', 'aaa', 'Dev Admin', '5c80565db6f29da0b01aa12522c37b32f121cbe47a861ef7f006cb22922dffa1', 'owner')"
-      ).run();
-      await env.DB.prepare(
-        `INSERT OR IGNORE INTO account_members (id, account_id, user_id, role, joined_at, status)
-         VALUES (lower(hex(randomblob(16))), ?, 'dev-admin-aaa', 'owner', datetime('now'), 'active')`
-      ).bind(BALI_ACCOUNT_ID).run();
-    } catch { /* table may not exist yet */ }
-    const memberships = await loadMemberships(env, 'dev-admin-aaa');
-    const activeAccountId = memberships[0]?.account_id || BALI_ACCOUNT_ID;
-    const token = await createToken(env.JWT_SECRET, {
-      sub: 'dev-admin-aaa',
-      email: 'aaa',
-      role: 'owner',
-      name: 'Dev Admin',
-      memberships,
-      active_account_id: activeAccountId,
-      session_version: 0,
-    });
-    return json({
-      token,
-      user: { id: 'dev-admin-aaa', email: 'aaa', name: 'Dev Admin', role: 'owner' },
-      memberships,
-      active_account_id: activeAccountId,
-    });
-  }
-
-  // Fallback: check against env var hash (single admin)
-  const storedHash = env.ADMIN_PASSWORD_HASH?.trim();
-  if (storedHash && computedHash === storedHash) {
-    // env-admin is mapped to Bali for legacy single-tenant behaviour.
-    // Include account_kind and bundles so the frontend can render role-adaptive
-    // UI without a second fetch even when this legacy path is used.
-    const memberships: AccountMembership[] = [{
-      account_id: BALI_ACCOUNT_ID,
-      role: 'owner',
-      slug: 'teajia-bali',
-      account_name: 'Teajia Bali',
-      account_kind: 'platform',
-      bundles: [...ALL_BUNDLES],
-    }];
-    const token = await createToken(env.JWT_SECRET, {
-      sub: 'env-admin',
-      email: identifier,
-      role: 'admin',
-      name: 'Admin',
-      memberships,
-      active_account_id: BALI_ACCOUNT_ID,
-      session_version: 0,
-    });
-    return json({
-      token,
-      user: { id: 'env-admin', email: identifier, name: 'Admin', role: 'admin' },
-      memberships,
-      active_account_id: BALI_ACCOUNT_ID,
-    });
-  }
-
+  // The old shared admin password (ADMIN_PASSWORD_HASH, any username) and the
+  // dev "aaa" door were removed 2026-12-16: every sign-in is a person's own
+  // account. Local admin checks use the sandbox (sandbox/sandbox).
   console.warn(`[auth] failed login: ip=${loginIp} identifier=${identifier}`);
   // One sentence for both halves on purpose: saying which one was wrong tells
   // a stranger which emails and usernames have accounts here.
@@ -2036,7 +1988,8 @@ const handleSignup: Handler = async (request, env) => {
   const username = body.username?.trim() || null;
 
   if (!email || !password) return json({ error: 'Email and password required' }, 400);
-  if (password.length < 6) return json({ error: 'Password must be at least 6 characters' }, 400);
+  const weakSignup = passwordProblem(password, { email, username, name });
+  if (weakSignup) return json({ error: weakSignup, code: 'weak_password' }, 400);
   if (username !== null && !USERNAME_PATTERN.test(username)) {
     return json({ error: 'Username must be 3–32 chars, letters/numbers/._- only' }, 400);
   }
@@ -2115,14 +2068,20 @@ const handleVerifySignupEmail: Handler = async (request, env) => {
        AND NOT EXISTS (SELECT 1 FROM user_google_login_aliases alias WHERE alias.source_user_id = u.id)
        AND v.expires_at > datetime('now') ORDER BY v.created_at DESC, v.rowid DESC LIMIT 1`
   ).bind(email).first();
-  if (!challenge || Number(challenge.failed_attempts) >= 3) return restError(401, 'Invalid or expired verification code', 'verification_invalid');
-  const signupTokenValid = await verifyVerificationCode(body.signup_token, challenge.client_nonce_hash as string, env.VERIFICATION_CODE_SECRET || env.JWT_SECRET);
+  if (!challenge) return restError(401, 'Invalid or expired verification code', 'verification_invalid');
+  const signupTokenValid = await verifyVerificationCode(String(body.signup_token), challenge.client_nonce_hash as string, env.VERIFICATION_CODE_SECRET || env.JWT_SECRET);
   if (!signupTokenValid) return restError(401, 'Invalid or expired verification code', 'verification_invalid');
-  const valid = await verifyVerificationCode(body.code, challenge.code_hash as string, env.VERIFICATION_CODE_SECRET || env.JWT_SECRET);
+  // The guess is counted before it is compared (spendCodeAttempt), so a burst
+  // of guesses from the browser that holds the signup token gets three, not
+  // as many as arrive together.
+  const attempts = await spendCodeAttempt(env.DB, 'identity_email_verifications', challenge.id as string);
+  if (attempts === null) return restError(401, 'Invalid or expired verification code', 'verification_invalid');
+  const valid = await verifyVerificationCode(String(body.code), challenge.code_hash as string, env.VERIFICATION_CODE_SECRET || env.JWT_SECRET);
   if (!valid) {
-    await env.DB.prepare(`UPDATE identity_email_verifications SET failed_attempts = failed_attempts + 1,
-      consumed_at = CASE WHEN failed_attempts + 1 >= 3 THEN datetime('now') ELSE consumed_at END WHERE id = ?`)
-      .bind(challenge.id).run();
+    if (attempts >= VERIFICATION_CODE_ATTEMPTS) {
+      await env.DB.prepare(`UPDATE identity_email_verifications SET consumed_at = ? WHERE id = ? AND consumed_at IS NULL`)
+        .bind(new Date().toISOString(), challenge.id).run();
+    }
     return restError(401, 'Invalid or expired verification code', 'verification_invalid');
   }
   const verifiedAt = new Date().toISOString();
@@ -2341,10 +2300,11 @@ const handleChangePassword: Handler = async (request, env) => {
 
   const { currentPassword, newPassword } = await request.json() as { currentPassword?: string; newPassword?: string };
   if (!newPassword) return json({ error: 'New password required' }, 400);
-  if (newPassword.length < 6) return json({ error: 'New password must be at least 6 characters' }, 400);
 
-  const user = await env.DB.prepare('SELECT id, password_hash FROM users WHERE id = ?').bind(claims.sub).first();
+  const user = await env.DB.prepare('SELECT id, email, username, name, password_hash FROM users WHERE id = ?').bind(claims.sub).first();
   if (!user) return json({ error: 'User not found' }, 404);
+  const weakChange = passwordProblem(newPassword, user as { email?: string; username?: string; name?: string });
+  if (weakChange) return json({ error: weakChange, code: 'weak_password' }, 400);
 
   // Google-linked accounts start with NO password_hash. Requiring the current
   // password unconditionally locked those users out twice over: they can't
@@ -2360,9 +2320,30 @@ const handleChangePassword: Handler = async (request, env) => {
   }
 
   const newHash = await hashPasswordPBKDF2(newPassword);
-  await env.DB.prepare('UPDATE users SET password_hash = ?, session_version = session_version + 1 WHERE id = ?').bind(newHash, claims.sub).run();
+  await env.DB.batch([
+    env.DB.prepare('UPDATE users SET password_hash = ?, session_version = session_version + 1 WHERE id = ?').bind(newHash, claims.sub),
+    // A reset link asked for before the change must not undo it.
+    env.DB.prepare('UPDATE password_reset_tokens SET used = 1 WHERE user_id = ? AND used = 0').bind(claims.sub),
+  ]);
 
-  return json({ ok: true, message: hasExisting ? 'Password changed successfully' : 'Password set successfully' });
+  // The change ends every session that was open, this one included. The
+  // person who just made it stays in: their device gets the one new session.
+  // Without this the page said "changed" and the next tap signed them out.
+  const fresh = await env.DB.prepare('SELECT email, username, name, role, platform_role, session_version FROM users WHERE id = ?').bind(claims.sub).first();
+  const memberships = await loadMemberships(env, claims.sub);
+  const keptSession = fresh ? await createToken(env.JWT_SECRET, {
+    sub: claims.sub,
+    email: fresh.email as string,
+    role: fresh.role as string,
+    platform_role: (fresh.platform_role as PlatformRole) ?? null,
+    name: fresh.name as string,
+    username: (fresh.username as string | null) ?? null,
+    memberships,
+    active_account_id: claims.active_account_id || memberships[0]?.account_id || null,
+    session_version: Number(fresh.session_version || 0),
+  }) : undefined;
+
+  return json({ ok: true, message: hasExisting ? 'Password changed successfully' : 'Password set successfully', ...(keptSession ? { token: keptSession } : {}) });
 };
 
 // ── Delete Account ──
@@ -2473,11 +2454,28 @@ const handleUpdateProfile: Handler = async (request, env) => {
   const claims = parseToken(token);
   if (!claims) return json({ error: 'Invalid token' }, 401);
 
-  const { name, email, username, phone } = await request.json() as { name?: string; email?: string; username?: string | null; phone?: string };
+  const { name, email: typedEmail, username, phone, email_code } = await request.json() as { name?: string; email?: string; username?: string | null; phone?: string; email_code?: string };
 
-  if (email && email !== claims.email) {
-    const existing = await env.DB.prepare('SELECT id FROM users WHERE lower(email) = lower(?) AND id != ?').bind(email, claims.sub).first();
-    if (existing) return json({ error: 'Email already in use' }, 409);
+  // An email is who the site takes you for: the tasting journal, a seat and
+  // the next Google or code sign-in are all found by it. So a new address is
+  // taken only with the code that was emailed to it (/api/verify/request,
+  // purpose signin). Before 2026-12-16 any signed-in person could type anyone's
+  // address here and be handed a session in that name.
+  const email = typeof typedEmail === 'string' ? typedEmail.trim() : undefined;
+  let emailProven = false;
+  if (email !== undefined) {
+    const current = await env.DB.prepare('SELECT email FROM users WHERE id = ?').bind(claims.sub).first<{ email: string | null }>();
+    if (!current) return json({ error: 'User not found' }, 404);
+    if (email.toLowerCase() !== String(current.email ?? '').toLowerCase()) {
+      if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)) return restError(400, 'Enter a valid email address', 'validation_failed');
+      const existing = await env.DB.prepare('SELECT id FROM users WHERE lower(email) = lower(?) AND id != ?').bind(email, claims.sub).first();
+      if (existing) return json({ error: 'Email already in use' }, 409);
+      if (!email_code) return restError(403, 'Enter the code sent to your new email to change it.', 'email_code_required');
+      const redeemed = await redeemEmailedCode(env, email.toLowerCase(), 'signin', String(email_code));
+      if (redeemed === 'locked') return restError(429, 'Too many attempts. Please request a new code.', 'email_code_locked');
+      if (redeemed !== 'ok') return restError(400, 'That code is not right, or it has expired.', 'email_code_invalid');
+      emailProven = true;
+    }
   }
 
   // Normalize username: empty string → null (clear); trim otherwise.
@@ -2500,6 +2498,8 @@ const handleUpdateProfile: Handler = async (request, env) => {
   const binds: any[] = [];
   if (name !== undefined) { updates.push('name = ?'); binds.push(name); }
   if (email !== undefined) { updates.push('email = ?'); binds.push(email); }
+  // The new address is proven, and sessions on other devices end with the old one.
+  if (emailProven) updates.push("email_verified_at = datetime('now')", 'session_version = session_version + 1');
   if (normalizedUsername !== undefined) { updates.push('username = ?'); binds.push(normalizedUsername); }
   if (phone !== undefined) { updates.push('phone = ?'); binds.push(phone || null); }
 
@@ -2508,7 +2508,8 @@ const handleUpdateProfile: Handler = async (request, env) => {
   binds.push(claims.sub);
   await env.DB.prepare(`UPDATE users SET ${updates.join(', ')} WHERE id = ?`).bind(...binds).run();
 
-  const updatedUser = await env.DB.prepare('SELECT id, email, username, name, role, phone, admin_request_status, created_at, session_version FROM users WHERE id = ?').bind(claims.sub).first();
+  const updatedUser = await env.DB.prepare('SELECT id, email, username, name, role, phone, admin_request_status, created_at, session_version, platform_role FROM users WHERE id = ?').bind(claims.sub).first();
+  const { platform_role: updatedPlatformRole, ...publicUser } = updatedUser as Record<string, unknown>;
 
   // Issue fresh token with updated claims, preserving account context.
   const memberships = await loadMemberships(env, updatedUser!.id as string);
@@ -2519,14 +2520,15 @@ const handleUpdateProfile: Handler = async (request, env) => {
     sub: updatedUser!.id as string,
     email: updatedUser!.email as string,
     role: updatedUser!.role as string,
+    platform_role: (updatedPlatformRole as PlatformRole) ?? null,
     name: updatedUser!.name as string,
     username: (updatedUser!.username as string | null) ?? null,
     memberships,
     active_account_id: activeAccountId,
-    session_version: Number(updatedUser!.session_version || claims.session_version || 0),
+    session_version: Number(updatedUser!.session_version || 0),
   });
 
-  return json({ token: newToken, user: updatedUser });
+  return json({ token: newToken, user: publicUser });
 };
 
 // ── Request Admin Role ──
@@ -2699,11 +2701,20 @@ const handleForgotPassword: Handler = async (request, env) => {
     message: 'If an account exists for that email, a reset link is on its way.',
   });
 
+  // Found the way sign-in finds it: typed with a capital or a trailing space,
+  // the address used to match nobody and the person waited for a link that was never sent.
   const user = await env.DB.prepare(
-    `SELECT id, email, name FROM users WHERE email = ? AND ${independentLogin}`
-  ).bind(email).first();
+    `SELECT id, email, name FROM users WHERE lower(email) = lower(?) AND ${independentLogin} LIMIT 1`
+  ).bind(String(email).trim()).first();
 
   if (!user) return genericResponse;
+
+  // Three links an hour to one person, whoever asks and from wherever, so the
+  // form cannot be used to fill someone's inbox. Counted from the stored rows.
+  const lately = await env.DB.prepare(
+    "SELECT COUNT(*) AS n FROM password_reset_tokens WHERE user_id = ? AND created_at > datetime('now', '-1 hour')"
+  ).bind(user.id).first<{ n: number }>();
+  if (Number(lately?.n || 0) >= 3) return genericResponse;
 
   // Generate a random reset token (expires in 1 hour)
   const resetToken = crypto.randomUUID().replace(/-/g, '') + crypto.randomUUID().replace(/-/g, '');
@@ -2743,19 +2754,22 @@ const handleForgotPassword: Handler = async (request, env) => {
 const handleResetPassword: Handler = async (request, env) => {
   const { token, newPassword } = await request.json() as { token?: string; newPassword?: string };
   if (!token || !newPassword) return json({ error: 'Token and new password required' }, 400);
-  if (newPassword.length < 6) return json({ error: 'Password must be at least 6 characters' }, 400);
 
   const resetRecord = await env.DB.prepare(
     "SELECT * FROM password_reset_tokens WHERE token = ? AND used = 0 AND expires_at > datetime('now')"
   ).bind(token).first();
 
   if (!resetRecord) return json({ error: 'Invalid or expired reset token' }, 400);
+  const resetUser = await env.DB.prepare('SELECT email, username, name FROM users WHERE id = ?').bind(resetRecord.user_id).first();
+  const weakReset = passwordProblem(newPassword, (resetUser ?? {}) as { email?: string; username?: string; name?: string });
+  if (weakReset) return json({ error: weakReset, code: 'weak_password' }, 400);
 
   const newHash = await hashPasswordPBKDF2(newPassword);
   await env.DB.batch([
     env.DB.prepare("UPDATE users SET password_hash = ?, email_verified_at = COALESCE(email_verified_at, datetime('now')), session_version = session_version + 1 WHERE id = ?").bind(newHash, resetRecord.user_id),
     env.DB.prepare("UPDATE account_members SET status = 'active', joined_at = COALESCE(joined_at, datetime('now')) WHERE user_id = ? AND status = 'invited'").bind(resetRecord.user_id),
-    env.DB.prepare('UPDATE password_reset_tokens SET used = 1 WHERE id = ?').bind(resetRecord.id),
+    // Every link still out for this person ends with the one that was used.
+    env.DB.prepare('UPDATE password_reset_tokens SET used = 1 WHERE user_id = ?').bind(resetRecord.user_id),
   ]);
 
   return json({ ok: true, message: 'Password has been reset successfully. You can now sign in.' });
@@ -2780,7 +2794,11 @@ const handleGoogleAuth: Handler = async (request, env) => {
   if (!env.GOOGLE_CLIENT_ID) return json({ error: 'Google OAuth not configured' }, 503);
   const url = new URL(request.url);
   const origin = url.origin;
-  const returnPath = googleSignInPath(url.searchParams.get('return'));
+  const webReturn = googleSignInPath(url.searchParams.get('return'));
+  // Inside the iPhone app the sheet carries a PKCE challenge (appSignIn.ts).
+  const appChallenge = url.searchParams.get('app_challenge');
+  const returnPath = appChallenge === null ? webReturn : appSignInReturn(appChallenge, webReturn);
+  if (returnPath === null) return json({ error: 'Bad app sign-in' }, 400);
   // Pin the redirect_uri to the Google-registered host. Using the raw inbound
   // `origin` makes requests routed through another host send an unregistered
   // redirect_uri, which Google rejects with `redirect_uri_mismatch`.
@@ -2826,7 +2844,8 @@ const handleGoogleCallback: Handler = async (request, env) => {
     if (!code) return errorRedirect('/admin', 'missing_params');
     return finishDriveConnect(request, env, code, returnPath);
   }
-  const errRedirect = (error: string) => errorRedirect(returnPath, error);
+  const app = readAppSignIn(returnPath);
+  const errRedirect = (error: string) => app ? appSignInError(error) : errorRedirect(returnPath, error);
   if (errorParam) return errRedirect(errorParam);
   if (!code) return errRedirect('missing_params');
 
@@ -2872,11 +2891,25 @@ const handleGoogleCallback: Handler = async (request, env) => {
     if (user) {
       // A verified email can attach a first Google login. It must not replace
       // an existing binding, including either subject in a linked pair.
+      // A row whose email was never proven (a sign-up nobody finished, a
+      // guest made by a join code) may have been started by someone else in
+      // this person's name. Google has now proven the address, so the row is
+      // theirs, and nothing the stranger holds comes with it: the password is
+      // dropped, sessions already out are ended, and the unfinished sign-up
+      // code is spent. A shop's invitation link is left working (it lives in
+      // password_reset_tokens). A row already proven keeps its password.
       const attached = await env.DB.prepare(
-        `UPDATE users SET google_id = ?, email_verified_at = COALESCE(email_verified_at, datetime('now'))
+        `UPDATE users SET google_id = ?,
+           password_hash = CASE WHEN email_verified_at IS NULL THEN '' ELSE password_hash END,
+           session_version = session_version + CASE WHEN email_verified_at IS NULL THEN 1 ELSE 0 END,
+           email_verified_at = COALESCE(email_verified_at, datetime('now'))
          WHERE id = ? AND google_id IS NULL AND ${independentLogin}`
       ).bind(gUser.id, user.id).run();
       if (!attached.meta.changes) return errRedirect('account_error');
+      if (!user.email_verified_at) {
+        await env.DB.prepare("UPDATE identity_email_verifications SET consumed_at = datetime('now') WHERE user_id = ? AND consumed_at IS NULL").bind(user.id).run();
+      }
+      user = await env.DB.prepare('SELECT * FROM users WHERE id = ?').bind(user.id).first() as any;
     }
   }
   if (!user) {
@@ -2908,6 +2941,7 @@ const handleGoogleCallback: Handler = async (request, env) => {
     session_version: Number(user.session_version || 0),
   });
 
+  if (app) return appSignInDone(env.JWT_SECRET, app.challenge, app.returnPath, token);
   const destination = new URL(returnPath, appOrigin);
   destination.hash = new URLSearchParams({ oauth_token: token }).toString();
   return Response.redirect(destination.toString(), 302);
@@ -3056,6 +3090,10 @@ const PUBLIC_FIELDS = [
   // it. The maker is deliberately absent, because the base resolves that from
   // the tea's own name and the shop does not store it.
   'cultivar',
+  // The plant and the place (mother tree, its age, the mountain). The page says
+  // them plainly as fact (Adrian trusts the grower, 2026-12-15); the _source
+  // columns ride along for the composer's records and are never shown.
+  'plant_kind', 'plant_kind_source', 'plant_age_years', 'plant_age_source', 'place_mountain', 'place_mountain_source',
 ] as const;
 
 function maskCountPendingCommerce(publicRow: Record<string, unknown>, accountId: unknown, product: Record<string, unknown>) {
@@ -3105,7 +3143,7 @@ const handleProductSitemap: Handler = async (_request, env) => {
   });
 };
 
-// GET /api/venues/public — publicly readable tea spaces for SpacesPage
+// GET /api/venues/public — publicly readable tea spaces
 const handleGetPublicVenues: Handler = async (_request, env) => {
   try {
     const [venuesResult, spacesResult] = await Promise.all([
@@ -3811,6 +3849,9 @@ async function applyProductUpdate(
     body.vendor_id = await resolveVendorId(env, body.vendor, body.origin_country, accountId);
   }
 
+  // "List anyway": Adrian's own way past the About this tea wait (worker/src/wisdomEntryRequests.ts).
+  const withoutEntry = body.without_entry === true;
+  delete body.without_entry;
   if (rejectUnknown) {
     const unknown = Object.keys(body).filter(k => !allowedColumns.has(k));
     if (unknown.length > 0) {
@@ -3875,6 +3916,11 @@ async function applyProductUpdate(
     const { error, code, details } = publication.refusal;
     return restError(409, error, code, details);
   }
+  // List in Shop waits for the tea's About this tea, the same rule set_tea_visibility keeps.
+  const entryRefusal = publication
+    ? await listingNeedsEntryRefusal(env, accountId, params.id, publicationPatchFromColumns(body), withoutEntry)
+    : null;
+  if (entryRefusal) return restError(409, entryRefusal.error, entryRefusal.code, entryRefusal.details);
   if (publication?.clearDraftVisibility) {
     body.is_public = 0;
     body.shown_in_shop = 0;
@@ -4034,6 +4080,35 @@ const handleUpdateProductVisibility: Handler = async (request, env, params) => {
   const ctx = await requireOwnerTier(request, env);
   if ('error' in ctx) return ctx.error;
   return applyProductUpdate(request, env, params, ctx, PRODUCT_VISIBILITY_UPDATE_COLUMNS, true, 'product.visibility_updated');
+};
+
+/** "Write it now": ask for a tea's About this tea (its Tea Wisdom entry) to be written. */
+const handleRequestWisdomEntry: Handler = async (request, env, params) => {
+  const ctx = await requireBundle(request, env, 'publish');
+  if ('error' in ctx) return ctx.error;
+  const owned = await env.DB.prepare('SELECT id FROM products WHERE id = ? AND account_id = ?').bind(params.id, ctx.accountId).first();
+  if (!owned) return json({ error: 'Product not found' }, 404);
+  const body = await request.json().catch(() => ({})) as { list_when_ready?: unknown };
+  const saved = await requestWisdomEntry(env, ctx.accountId, params.id, getUserEmail(request) || null, body.list_when_ready !== false);
+  return json({ request: saved });
+};
+
+/** The open "Write it now" requests, for the Stock page's listing part. */
+const handleGetWisdomEntryRequests: Handler = async (request, env) => {
+  const ctx = await requireBundle(request, env, 'stock');
+  if ('error' in ctx) return ctx.error;
+  const response = json(await readWisdomEntryRequests(env, ctx.accountId));
+  response.headers.set('Cache-Control', 'private, no-store');
+  return response;
+};
+
+/** Teas with stock and no cost yet, for Your Table's Your shop (needsCost.ts). */
+const handleGetNeedsCost: Handler = async (request, env) => {
+  const ctx = await requireBundle(request, env, 'sell');
+  if ('error' in ctx) return ctx.error;
+  const response = json(await readNeedsCost(env.DB, ctx.accountId));
+  response.headers.set('Cache-Control', 'private, no-store');
+  return response;
 };
 
 const handleGetInventorySummaries: Handler = async (request, env) => {
@@ -4198,6 +4273,8 @@ const handleGetCatalog: Handler = async (request, env) => {
 // A visitor only sees sessions they could open: the public event page's own
 // conditions (active, on a live public store), listed publicly rather than
 // unlisted, since this is a list and an unlisted event lives by its link.
+// `recap_published` says a finished sit has its public recap, so the tea's
+// page opens that instead of the invitation (the same gate /event/:slug/recap reads).
 const handleGetProductEvents: Handler = async (request, env, params) => {
   const ctx = await requireAccount(request, env);
   const anonymous = 'error' in ctx;
@@ -4209,7 +4286,8 @@ const handleGetProductEvents: Handler = async (request, env, params) => {
   const result = await env.DB.prepare(
     `SELECT e.id, e.slug, e.title, e.subtitle, e.event_date, e.event_end_date,
             e.location_name, e.status, e.flyer_image_url,
-            etm.custom_name, etm.brew_order
+            etm.custom_name, etm.brew_order,
+            CASE WHEN ${publishedSitRecap} THEN 1 ELSE 0 END AS recap_published
      FROM event_tea_menu etm
      JOIN events e ON e.id = etm.event_id
      JOIN accounts a ON a.id = e.account_id
@@ -7527,7 +7605,9 @@ const handleShipInvoice: Handler = async (request, env) => {
   if (!priced || settledUsd(ledger.get(invoiceId)) < priced.total_usd - PAYMENT_EPSILON) {
     return restError(409, 'The current balance must be paid before shipping', 'balance_due');
   }
-  if (invoice.status !== 'Pending') return restError(409, 'The order is not ready to ship', 'not_ready_to_ship');
+  // A paid order whose stock is already out can ship from Draft too: an order
+  // recorded as paid by hand never passed through Pending (TJB-00009).
+  if (invoice.status !== 'Pending' && !(invoice.status === 'Draft' && invoice.inventory_deducted)) return restError(409, 'The order is not ready to ship', 'not_ready_to_ship');
   if (!invoice.inventory_deducted && priced.total_usd <= 0) {
     const freeStock = await deductStockForPaidInvoice(env, {
       accountId: ctx.accountId, invoiceId, actorUserId: ctx.userId,
@@ -7543,7 +7623,7 @@ const handleShipInvoice: Handler = async (request, env) => {
   const shippedAt = new Date().toISOString();
   const shipment=env.DB.prepare(
     `UPDATE invoices SET status='Filled',fulfilled_at=?,tracking_number=COALESCE(?,tracking_number)
-     WHERE id=? AND account_id=? AND status='Pending' AND inventory_deducted=1
+     WHERE id=? AND account_id=? AND status IN ('Draft','Pending') AND inventory_deducted=1
        AND COALESCE(shipping_quote_status,'confirmed')!='requested'
        AND fulfillment_claim_token IS NULL
        AND ${settledUsdSql('invoices')}
@@ -9708,9 +9788,8 @@ interface PersonCollectionRow {
  * the self write pass `live: false` so that renaming a collection that was
  * taken down republishes the same one instead of minting a second.
  */
-async function personCollectionForUser(env: Env, userId: string | null | undefined, options: { live: boolean } = { live: true }): Promise<PersonCollectionRow | null> {
-  if (!userId) return null;
-  const row = await env.DB.prepare(
+function personCollectionStatement(db: D1Database, userId: string, options: { live: boolean }): D1PreparedStatement {
+  return db.prepare(
     `SELECT c.id AS collection_id, cp.id AS publication_id, cp.slug, c.title, c.note, c.hero_image_url, cp.unpublished_at,
             (SELECT COUNT(*) FROM collection_items ci WHERE ci.collection_id = c.id) AS item_count
        FROM collections c
@@ -9721,7 +9800,10 @@ async function personCollectionForUser(env: Env, userId: string | null | undefin
         AND cp.target_id IN (SELECT id FROM contributors WHERE user_id = ?)
       ORDER BY (cp.unpublished_at IS NULL) DESC, cp.published_at DESC
       LIMIT 1`
-  ).bind(userId, userId, userId).first<Record<string, any>>();
+  ).bind(userId, userId, userId);
+}
+
+function personCollectionFrom(row: Record<string, any> | null | undefined): PersonCollectionRow | null {
   if (!row) return null;
   return {
     collection_id: String(row.collection_id),
@@ -9733,6 +9815,11 @@ async function personCollectionForUser(env: Env, userId: string | null | undefin
     item_count: Number(row.item_count || 0),
     unpublished_at: (row.unpublished_at as string | null) ?? null,
   };
+}
+
+async function personCollectionForUser(env: Env, userId: string | null | undefined, options: { live: boolean } = { live: true }): Promise<PersonCollectionRow | null> {
+  if (!userId) return null;
+  return personCollectionFrom(await personCollectionStatement(env.DB, userId, options).first<Record<string, any>>());
 }
 
 /**
@@ -11706,6 +11793,7 @@ function makePublicXrefHandler(tableName: string, fkColumn: string, sourceTable?
               p.shipping_rate_per_kg, p.freight_service_id, p.fixed_retail_price_usd,
               p.material, p.capacity_ml, p.teaware_category, p.quantity_units, p.piece_weight_g,
               p.tasting, p.tasting_source,
+              p.plant_kind, p.plant_age_years, p.place_mountain,
               (SELECT COUNT(*) > 0 FROM collection_items ci2
                  JOIN collections c2 ON c2.id = ci2.collection_id
                  JOIN collection_publications cp2 ON cp2.collection_id = c2.id
@@ -13101,6 +13189,10 @@ function privateHostDoorSql(env: Env): string {
   return `(NOT ${personalAccountSql('a')} OR ${sessionLinkHostSql(env)})`;
 }
 const PUBLIC_EVENT_DIRECT = "e.public_visibility IN ('public', 'unlisted')";
+// A table's own link opens while it is live and after its host has finished
+// it ('closed' with the table ended): the guests who sat come back to it from
+// Your sits and from the invitation they were sent. A cancelled one stays gone.
+const PUBLIC_EVENT_STILL_OPENS = "(e.status = 'active' OR (e.status = 'closed' AND e.lifecycle_status IN ('registration_closed', 'completed')))";
 const PUBLIC_EVENT_STORE = "e.public_visibility = 'public'";
 const PUBLIC_EVENT_DISCOVERY = "e.public_visibility = 'public' AND e.network_discovery = 1";
 
@@ -13120,7 +13212,7 @@ async function shownTeaSpaceOf(db: D1Database, locationId: string | null) {
 // way to it: the address, the map link and the photographed way in are read
 // only by a confirmed guest, on their own page (handleGetRSVP's
 // projection). Guard: worker/tests/public-session-no-address.test.ts.
-const handleGetEventBySlug: Handler = async (_request, env, params) => {
+const handleGetEventBySlug: Handler = async (request, env, params) => {
   const event = await env.DB.prepare(
     `SELECT e.id, e.account_id, e.slug, e.title, e.subtitle, e.description, e.flyer_image_url, e.event_date, e.event_end_date,
             e.location_name, e.guidelines_text, e.total_capacity, e.timezone, e.status,
@@ -13131,11 +13223,13 @@ const handleGetEventBySlug: Handler = async (_request, env, params) => {
             v.photos AS venue_photos,
             a.name AS account_name,
             a.location_country AS account_location_country,
-            ${personalAccountSql('a')} AS private_host, e.is_tasting
+            ${personalAccountSql('a')} AS private_host, e.is_tasting,
+            CASE WHEN ${publishedSitRecap} THEN 1 ELSE 0 END AS recap_published
      FROM events e
      JOIN accounts a ON a.id = e.account_id
      LEFT JOIN venues v ON v.id = e.venue_id AND v.account_id = e.account_id
-     WHERE e.slug = ? AND e.status = 'active'
+     WHERE e.slug = ?
+       AND ${PUBLIC_EVENT_STILL_OPENS}
        AND ${PUBLIC_EVENT_DIRECT} AND ${sessionLinkHostSql(env)}`
   ).bind(params.slug).first();
 
@@ -13153,14 +13247,24 @@ const handleGetEventBySlug: Handler = async (_request, env, params) => {
   const confirmedCount = Number(count?.accepted || 0);
   const offeredCount = Number(count?.offered || 0);
 
-  // First names of guests who opted in to the public guest list.
+  // First names at the table are for the others at it, never for anyone who
+  // holds the link (no public attendee lists): they are read only when the
+  // request carries a confirmed seat at this table (?seat=<the guest's link>).
   // Ordered by created_at: event_attendees has no updated_at, and never has,
   // in this repo or in production. Asking for it made this whole page 500.
-  const guestListRows = await env.DB.prepare(
-    `SELECT full_name FROM event_attendees
-     WHERE event_id = ? AND status = 'confirmed' AND show_in_guest_list = 1
-     ORDER BY created_at ASC LIMIT 20`
-  ).bind(event.id).all();
+  const seat = new URL(request.url).searchParams.get('seat');
+  const seated = seat
+    ? await env.DB.prepare(
+      `SELECT 1 FROM event_attendees WHERE event_id = ? AND magic_token = ? AND status = 'confirmed'`,
+    ).bind(event.id, seat).first()
+    : null;
+  const guestListRows = seated
+    ? await env.DB.prepare(
+      `SELECT full_name FROM event_attendees
+       WHERE event_id = ? AND status = 'confirmed' AND show_in_guest_list = 1
+       ORDER BY created_at ASC LIMIT 20`
+    ).bind(event.id).all()
+    : { results: [] as Record<string, unknown>[] };
   const confirmedNames = (guestListRows.results ?? []).map(
     (r) => (r.full_name as string).split(' ')[0]
   );
@@ -13189,8 +13293,8 @@ const handleGetEventBySlug: Handler = async (_request, env, params) => {
   // The contribution line opens with Launch 3; while it is closed the page answers as main does.
   const contribution = anyoneMayHost(env) ? { contribution_kind: contributionKind ?? null, contribution_note: contributionNote ?? null } : {};
   const privateHost = Number(privateHostFlag) === 1;
-  // A reading is shown only while it is still a published article of this shop.
-  const reading = readingId ? await readableArticleFor(env.DB, String(event.account_id), String(readingId)) : null;
+  // A reading is shown only while it is still published (the shop's own, or the one a host picked for their table).
+  const reading = readingId ? await shownReadingFor(env.DB, String(event.account_id), String(readingId)) : null;
   const host = await publicSessionHost(env, hostUserId ? String(hostUserId) : null, event);
   const pouring = hosts
     .filter(person => person.role === 'co_host' || person.role === 'guest_host')
@@ -13234,6 +13338,8 @@ const handleGetEventBySlug: Handler = async (_request, env, params) => {
     // Its circle or series by name, and a series' other sessions anyone may find (Launch 5, M4).
     // Only while circles are open; never an address, never a count.
     ...(await seriesAnswer(env, event)),
+    // Whether the finished table has a recap anyone may read, so the page links to one only then.
+    recap_published: Number(event.recap_published) === 1,
     confirmed_count: confirmedCount,
     offered_count: offeredCount,
     confirmed_names: confirmedNames,
@@ -13263,12 +13369,8 @@ async function publicSessionHost(
   env: Env, hostUserId: string | null, event: Record<string, unknown>,
 ): Promise<{ name: string; path: string | null } | null> {
   if (hostUserId) {
-    const page = await env.DB.prepare(
-      `SELECT c.id, c.display_name FROM contributors c
-        WHERE c.user_id = ? AND ${CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL}
-        ORDER BY c.id ASC LIMIT 1`
-    ).bind(hostUserId).first<{ id: string; display_name: string }>();
-    if (page) return { name: String(page.display_name), path: `/people/${encodeURIComponent(String(page.id))}` };
+    const page = await publishedPageOf(env.DB, hostUserId);
+    if (page) return { name: page.name, path: `/people/${encodeURIComponent(page.slug)}` };
     const person = await env.DB.prepare('SELECT name FROM users WHERE id = ?').bind(hostUserId).first<{ name: string | null }>();
     const first = String(person?.name ?? '').trim().split(/\s+/)[0];
     return { name: first || 'The host', path: null };
@@ -13502,6 +13604,10 @@ const handleListSignedInSessions: Handler = async (request, env) => {
 
 /** Email a table's host about one guest's seat change, after the answer when the worker can wait (worker/src/hostSeatEmail.ts). */
 async function tellHostAboutSeat(env: Env, ctx: ExecutionContext | undefined, seat: HostSeatChange): Promise<void> {
+  // Asks wait in Your Table and reach the host in one batched note
+  // (needsYouMail.ts), so sixteen asks are never sixteen emails (Adrian,
+  // 2026-12-15). Only a seat given back is still told on its own.
+  if (seat.change !== 'gave_back') return;
   const told = emailHostAboutSeat(env.DB, (to, subject, html) => sendEmail(env, to, subject, html), env.APP_URL || 'https://www.teajia.com',
     seat, { anyoneHosts: fewHostsAnyoneHosts(env) });
   if (ctx?.waitUntil) ctx.waitUntil(told); else await told;
@@ -13971,6 +14077,8 @@ const handleGetRSVP: Handler = async (_request, env, params) => {
       status: attendee.status,
       magic_token: attendee.magic_token,
       photo_consent: attendee.photo_consent,
+      // The guest's own choice about their first name among the others at the table, so the pass shows it as it stands.
+      show_in_guest_list: Number(attendee.show_in_guest_list ?? 0) === 1 ? 1 : 0,
       notes: attendee.notes,
       tea_preference: attendee.tea_preference,
       bringing_tea: attendee.bringing_tea,
@@ -16415,12 +16523,15 @@ async function pricedRequestLines(env: Env, accountId: string, items: Array<Reco
     ).bind(accountId, ...linkIds, ...productIds).all() : Promise.resolve({ results: [] }),
     env.DB.prepare('SELECT currency,rate_to_usd FROM exchange_rates').all(),
   ]);
-  if ((productRows.results ?? []).length !== productIds.length) throw new Error('Store or items not found');
+  // A basket is kept in the browser, so it can hold a tea the shop has since
+  // sold out of or taken down. Say which one, so the reader can take it out.
+  const found = new Set(((productRows.results ?? []) as Array<Record<string, any>>)
+    .filter(row => !(sellerUserId && row.owner_user_id && row.owner_user_id !== sellerUserId)).map(row => String(row.id)));
+  if (found.size !== productIds.length) throw new Error(unavailableLinesMessage(items, found));
   const rates = new Map<string, number>((rateRows.results as any[]).map(row => [row.currency, row.rate_to_usd]));
   const freightDefaults = await accountFreightDefaults(env, accountId, rates);
   const products = new Map<string, Record<string, any>>();
   for (const row of (productRows.results ?? []) as Array<Record<string, any>>) {
-    if (sellerUserId && row.owner_user_id && row.owner_user_id !== sellerUserId) throw new Error('Store or items not found');
     const priced = addPricingFields(row, rates, freightDefaults);
     const currency = String(row.cost_currency || '').trim();
     if (row.fixed_retail_price_usd == null && (row.cost_amount == null || (currency && currency.toUpperCase() !== 'UNK' && !lookupRateToUsd(rates, currency)))) {
@@ -16449,9 +16560,21 @@ async function pricedRequestLines(env: Env, accountId: string, items: Array<Reco
       quantity_unit: product?.type === 'Teaware' ? 'unit' as const : 'g' as const,
       price_at_sale: !product ? 0
         : linkRate != null ? collectionLineTotal(linkRate, quantity) / quantity
-        : quoteInquiryLine(item, product) / quantity,
+        : quoteNamedInquiryLine(item, product, name) / quantity,
     };
   });
+}
+
+/** The same quote, with the tea named in the refusal: a basket of five needs to know which one. */
+function quoteNamedInquiryLine(item: Record<string, any>, product: Record<string, any>, name: string): number {
+  try {
+    return quoteInquiryLine(item, product);
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : 'Could not price this request';
+    throw new Error(reason === 'Product price is unavailable'
+      ? `We cannot price ${name} right now. Take it out of your order to send the rest, or ask us about it.`
+      : `${name}: ${reason}`);
+  }
 }
 
 // POST /api/inquiries. An order request that began from a session's thank-you
@@ -17390,6 +17513,8 @@ function cellarSourceToApi(row: any) {
     fromName: row.source_from_name ?? null,
     eventId: row.source_event_id ?? null,
     eventTitle: row.source_event_title ?? null,
+    // The sit's own page (/event/:slug), for the Tea Chest's "From <sit>" link.
+    eventSlug: row.source_event_slug ?? null,
     invoiceId: row.source_invoice_id ?? null,
   };
 }
@@ -17434,6 +17559,8 @@ function ownedCellarItemToApi(row: any, favourites: boolean) {
     costCurrency: row.chest_cost_currency ?? null,
     shelfNeedsReview: !!row.shelf_published && (row.shelf_offer_name == null || row.shelf_offer_price_amount == null),
     source: cellarSourceToApi(row),
+    // The shop tea this chest tea is, only while the shop's public reader would open it (the list read sets it).
+    publicProductId: row.public_product_id ?? null,
     ...(favourites ? { favourite: row.favourite === 1 } : {}),
     shelfOffer: row.shelf_offer_name == null ? null : {
       name: row.shelf_offer_name,
@@ -17466,8 +17593,12 @@ const handleListCellar: Handler = async (request, env) => {
 /** A person's own Tea Chest, for the route above and the agent's list_my_tea_chest. */
 async function listMyTeaChest(env: Env, userId: string) {
   const { results } = await env.DB.prepare(
-    `SELECT c.*, e.title AS source_event_title FROM personal_cellar_items c
+    `SELECT c.*, e.title AS source_event_title, e.slug AS source_event_slug,
+            (CASE WHEN ${PUBLIC_PRODUCT_LINK_SQL} = 1 THEN p.id END) AS public_product_id
+     FROM personal_cellar_items c
      LEFT JOIN events e ON e.id = c.source_event_id
+     LEFT JOIN invoice_line_items bought ON bought.id = c.source_invoice_line_id AND bought.invoice_id = c.source_invoice_id
+     LEFT JOIN products p ON p.id = COALESCE(c.linked_product_id, bought.product_id)
      WHERE c.owner_user_id = ? ORDER BY c.created_at DESC`
   ).bind(userId).all();
   return (results as any[]).map(row => ownedCellarItemToApi(row, favouritesOpen(env)));
@@ -17778,24 +17909,26 @@ const handleDeclineCellarPlacement: Handler = async (request, env, params) => {
   return json({ ok: true });
 };
 
-async function personalInventoryAccount(db: D1Database, userId: string) {
-  return db.prepare(`
+const PERSONAL_INVENTORY_ACCOUNT_SQL = `
     SELECT a.id, a.slug, a.public_enabled, (a.personal_seller_approved_at IS NOT NULL) AS seller_approved
     FROM accounts a JOIN account_members m ON m.account_id = a.id AND m.user_id = a.personal_inventory_user_id
     WHERE a.personal_inventory_user_id = ? AND a.owner_user_id = a.personal_inventory_user_id AND a.status = 'active'
-      AND m.status = 'active' AND m.role = 'owner'
-  `).bind(userId).first<{ id: string; slug: string; public_enabled: number; seller_approved: number }>();
+      AND m.status = 'active' AND m.role = 'owner'`;
+
+async function personalInventoryAccount(db: D1Database, userId: string) {
+  return db.prepare(PERSONAL_INVENTORY_ACCOUNT_SQL).bind(userId).first<{ id: string; slug: string; public_enabled: number; seller_approved: number }>();
 }
 
-async function orderablePersonalStore(db: D1Database, userId: string) {
-  const account = await personalInventoryAccount(db, userId);
-  if (!account?.public_enabled || !account.seller_approved) return null;
-  const active = await db.prepare(`
-    SELECT 1 FROM products WHERE account_id = ? AND status = 'Active' AND is_public = 1 AND shown_in_shop = 1
-      AND CASE WHEN type = 'Teaware' THEN COALESCE(quantity_units, stock_grams, 0) ELSE stock_grams END > 0
-      AND personal_offer_withdrawn_at IS NULL LIMIT 1
-  `).bind(account.id).first();
-  return active ? account : null;
+/** The person's own store when it is open to orders, in one read (account, approval and an in-stock tea together). */
+function orderablePersonalStoreStatement(db: D1Database, userId: string): D1PreparedStatement {
+  return db.prepare(`${PERSONAL_INVENTORY_ACCOUNT_SQL}
+      AND a.public_enabled = 1 AND a.personal_seller_approved_at IS NOT NULL
+      AND EXISTS (
+        SELECT 1 FROM products WHERE account_id = a.id AND status = 'Active' AND is_public = 1 AND shown_in_shop = 1
+          AND CASE WHEN type = 'Teaware' THEN COALESCE(quantity_units, stock_grams, 0) ELSE stock_grams END > 0
+          AND personal_offer_withdrawn_at IS NULL
+      )
+    LIMIT 1`).bind(userId);
 }
 
 const handlePersonalInventoryAccount: Handler = async (request, env) => {
@@ -18336,7 +18469,7 @@ function validTimeZone(zone: string): boolean {
 }
 
 function readHostedTableInput(body: Record<string, unknown> | null, doors: HostedTableDoor[]):
-  | { date: string; time: string; timezone: string; seats: number; door: HostedTableDoor; name: string | null }
+  | { date: string; time: string; timezone: string; seats: number; door: HostedTableDoor; name: string | null; past: boolean }
   | { refusal: Response } {
   const refuse = (message: string, code: string) => ({ refusal: restError(400, message, code) });
   if (!body) return refuse('Give a day and a time for the table.', 'hosted_table_invalid');
@@ -18370,7 +18503,7 @@ function readHostedTableInput(body: Record<string, unknown> | null, doors: Hoste
       return refuse(`Keep the table’s name under ${HOSTED_TABLE_NAME_MAX} characters.`, 'hosted_table_name');
     }
   }
-  return { date, time, timezone, seats, door: doorInput, name };
+  return { date, time, timezone, seats, door: doorInput, name, past: body.past === true };
 }
 
 // POST /api/me/tables {date, time, timezone, seats?, door?, name?}. An
@@ -18401,7 +18534,7 @@ const handleCreateHostedTable: Handler = async (request, env) => {
   // Which of the host's tea spaces it is in (tea spaces, step 2), checked before the table is made.
   const space = yourTableShown(env) ? await readNewTableSpace(env.DB, account.id, body?.place_id) : { place_id: null };
   // Someone else's shown space (Adrian, 2026-12-05): the table waits for its owner's yes.
-  const otherSpace = 'refused' in space && space.refused.status === 404 ? await readOtherSpace(env.DB, account.id, body?.place_id) : null;
+  const otherSpace = 'refused' in space && space.refused.status === 404 && !input.past ? await readOtherSpace(env.DB, account.id, body?.place_id) : null;
   if ('refused' in space && !otherSpace) return restError(space.refused.status, space.refused.error, space.refused.code);
   const table = await createHostedTable(env.DB, {
     ...input, area: otherSpace ? otherSpace.area : area ?? null, accountId: account.id, hostUserId: host.userId, hostName: host.name, appOrigin: appOrigin(env),
@@ -18803,6 +18936,36 @@ async function releaseHostedGuest(env: Env, table: OwnHostedTable,
   return hostTableJson({ ok: true, status: 'cancelled', seats_released: released.seats, offered: offered.length });
 }
 
+// GET, PUT /api/me/tables/:id/recap {words, publish}. The host's recap, written
+// on the table's own page. Publishing also offers it to the Tea Table, which
+// takes it only where its own rule allows (teaTable.ts RECAP_ELIGIBLE).
+const handleHostedTableRecap: Handler = async (request, env, params) => {
+  const own = await requireOwnHostedTable(request, env, params.id);
+  if ('error' in own) return own.error;
+  if (request.method === 'GET') return hostTableJson(await readHostTableRecap(env.DB, own.table));
+  const change = readRecapChange(await request.json().catch(() => null));
+  if ('refused' in change) return restError(change.refused.status, change.refused.error, change.refused.code);
+  const saved = await saveHostTableRecap(env.DB, own.table, change);
+  if ('refused' in saved) return restError(saved.refused.status, saved.refused.error, saved.refused.code);
+  await setTeaTableRecap(env.DB, own.table.account_id, own.host.userId, own.table.id, change.publish);
+  return hostTableJson(saved);
+};
+
+// GET, PUT /api/me/tables/:id/reading {article_id}. The piece a host asks
+// guests to read before coming; null takes it off. The invitation shows it.
+const handleHostedTableReading: Handler = async (request, env, params) => {
+  const own = await requireOwnHostedTable(request, env, params.id);
+  if ('error' in own) return own.error;
+  if (request.method === 'PUT') {
+    const body = await request.json().catch(() => null) as { article_id?: unknown } | null;
+    const wanted = body?.article_id;
+    if (wanted !== null && typeof wanted !== 'string') return restError(400, 'Choose a piece, or none.', 'hosted_table_reading');
+    const set = await setHostTableReading(env.DB, own.table, wanted);
+    if (!set) return restError(404, 'That piece is no longer published.', 'hosted_table_reading_gone');
+  }
+  return hostTableJson(await readHostTableReading(env.DB, own.table));
+};
+
 // PUT /api/me/tables/:id/came {attendee_ids}. Once the table has begun, the
 // host marks who came; the table is then finished, so thank-you links open.
 const handleHostMarksWhoCame: Handler = async (request, env, params) => {
@@ -18816,6 +18979,19 @@ const handleHostMarksWhoCame: Handler = async (request, env, params) => {
   const result = await markWhoCame(env.DB, own.table, ids as string[]);
   if ('refused' in result) return restError(result.refused.status, result.refused.error, result.refused.code);
   return hostTableJson({ ok: true });
+};
+
+// POST /api/me/tables/:id/guests {name, phone?}. After the table, the host adds
+// someone who came without a seat (hostTableGuests.ts addGuestWhoCame).
+const handleHostAddsGuestWhoCame: Handler = async (request, env, params) => {
+  const own = await requireOwnHostedTable(request, env, params.id);
+  if ('error' in own) return own.error;
+  const body = await request.json().catch(() => null) as { name?: unknown; phone?: unknown } | null;
+  const added = await addGuestWhoCame(env.DB, own.table, body ?? {});
+  if ('refused' in added) return restError(added.refused.status, added.refused.error, added.refused.code);
+  await buildActivityLog(env, 'attendee_added', `Host added ${String(body?.name ?? '').trim().slice(0, 80)} as came`,
+    getUserEmail(request), 'event_attendee', added.attendee_id, own.table.account_id).run();
+  return hostTableJson(added, 201);
 };
 
 // POST /api/me/tables/:id/guests/:attendeeId/thanks-link. The same after-sit
@@ -21614,6 +21790,63 @@ async function verifyVerificationCode(code: string, signatureHex: string, secret
   return crypto.subtle.verify('HMAC', await verificationHmacKey(secret), signature, new TextEncoder().encode(code));
 }
 
+const VERIFICATION_CODES_PER_HOUR = 5;
+const VERIFICATION_CODES_PER_DAY = 15;
+const VERIFICATION_CODE_ATTEMPTS = 3;
+
+/**
+ * Spend one of a code's three guesses, before the guess is looked at.
+ *
+ * The count used to be read, the code compared, and the count written back.
+ * Guesses sent at the same moment all read "0 so far" and were all compared,
+ * so three guesses was really as many as fit in one burst. Counting first, in
+ * one statement, means the fourth guess finds nothing to spend however the
+ * requests are timed. Returns how many have now been spent, or null when the
+ * code has none left (used, locked or not there).
+ */
+async function spendCodeAttempt(
+  db: D1Database,
+  table: 'verification_challenges' | 'identity_email_verifications',
+  challengeId: string,
+): Promise<number | null> {
+  const spent = await db.prepare(
+    `UPDATE ${table} SET failed_attempts = failed_attempts + 1
+     WHERE id = ? AND consumed_at IS NULL AND failed_attempts < ${VERIFICATION_CODE_ATTEMPTS}
+     RETURNING failed_attempts`
+  ).bind(challengeId).first<{ failed_attempts: number }>();
+  return spent ? Number(spent.failed_attempts) : null;
+}
+
+/**
+ * Check a code that was emailed by /api/verify/request, and use it up.
+ * 'ok' is answered once per code: the row is consumed in the same step.
+ */
+async function redeemEmailedCode(
+  env: Env, contact: string, purpose: 'signin' | 'event', code: string,
+): Promise<'ok' | 'invalid' | 'locked'> {
+  const challenge = await env.DB.prepare(
+    `SELECT id, code_hash, expires_at
+     FROM verification_challenges
+     WHERE contact_normalized = ? AND purpose = ? AND consumed_at IS NULL
+     ORDER BY created_at DESC LIMIT 1`
+  ).bind(contact, purpose).first<{ id: string; code_hash: string; expires_at: string }>();
+  if (!challenge || new Date(challenge.expires_at) <= new Date()) return 'invalid';
+  const attempts = await spendCodeAttempt(env.DB, 'verification_challenges', challenge.id);
+  if (attempts === null) return 'invalid';
+  const codeValid = await verifyVerificationCode(code, challenge.code_hash, env.VERIFICATION_CODE_SECRET || env.JWT_SECRET);
+  if (!codeValid) {
+    if (attempts < VERIFICATION_CODE_ATTEMPTS) return 'invalid';
+    await env.DB.prepare(
+      `UPDATE verification_challenges SET consumed_at = datetime('now') WHERE id = ? AND consumed_at IS NULL`
+    ).bind(challenge.id).run();
+    return 'locked';
+  }
+  const consumed = await env.DB.prepare(
+    `UPDATE verification_challenges SET consumed_at = datetime('now') WHERE id = ? AND consumed_at IS NULL`
+  ).bind(challenge.id).run();
+  return consumed.meta?.changes ? 'ok' : 'invalid';
+}
+
 // POST /api/verify/request
 const handleVerifyRequest: Handler = async (request, env) => {
   const verifyIp = request.headers.get('CF-Connecting-IP') || 'unknown';
@@ -21640,6 +21873,30 @@ const handleVerifyRequest: Handler = async (request, env) => {
     return new Response(JSON.stringify({
       error: `Please wait ${retryAfter} second${retryAfter === 1 ? '' : 's'} before requesting another code`,
       retry_after: retryAfter,
+    }), { status: 429, headers: { 'Content-Type': 'application/json', 'Retry-After': String(retryAfter) } });
+  }
+
+  // One address is sent only so many codes. Each code allows three guesses, so
+  // without this a script asking every minute gets thousands of guesses a day
+  // at one person's sign-in, and fills their inbox while it does. The count
+  // is the stored challenges, so it holds across every isolate.
+  const sentLately = await env.DB.prepare(
+    `SELECT SUM(CASE WHEN created_at > datetime('now', '-1 hour') THEN 1 ELSE 0 END) AS last_hour,
+            COUNT(*) AS last_day,
+            CAST(strftime('%s', 'now') AS INTEGER) - CAST(strftime('%s', MIN(CASE WHEN created_at > datetime('now', '-1 hour') THEN created_at END)) AS INTEGER) AS oldest_hour_age
+     FROM verification_challenges
+     WHERE contact_normalized = ? AND purpose = ? AND created_at > datetime('now', '-1 day')`
+  ).bind(contact, purpose).first<{ last_hour: number | null; last_day: number | null; oldest_hour_age: number | null }>();
+  const hourFull = Number(sentLately?.last_hour || 0) >= VERIFICATION_CODES_PER_HOUR;
+  if (hourFull || Number(sentLately?.last_day || 0) >= VERIFICATION_CODES_PER_DAY) {
+    const retryAfter = hourFull ? Math.min(3600, Math.max(60, 3600 - Math.max(0, Number(sentLately?.oldest_hour_age) || 0))) : 3600;
+    return new Response(JSON.stringify({
+      error: hourFull
+        ? `Too many codes were sent to this address. Try again in ${Math.ceil(retryAfter / 60)} minutes.`
+        : 'Too many codes were sent to this address today. Try again tomorrow.',
+      code: 'too_many_codes',
+      retry_after: retryAfter,
+      retryable: false,
     }), { status: 429, headers: { 'Content-Type': 'application/json', 'Retry-After': String(retryAfter) } });
   }
 
@@ -21695,33 +21952,10 @@ const handleVerifyConfirm: Handler = async (request, env) => {
   if (!contact || !body.code) return json({ error: 'contact and code are required' }, 400);
   if (!['signin', 'event'].includes(purpose)) return json({ error: 'purpose must be signin or event' }, 400);
 
-  const challenge = await env.DB.prepare(
-    `SELECT id, code_hash, expires_at, failed_attempts, consumed_at
-     FROM verification_challenges
-     WHERE contact_normalized = ? AND purpose = ? AND consumed_at IS NULL
-     ORDER BY created_at DESC LIMIT 1`
-  ).bind(contact, purpose).first();
   const genericError = { error: 'Invalid or expired verification code' };
-  if (!challenge || Number(challenge.failed_attempts) >= 3 || new Date(challenge.expires_at as string) <= new Date()) return json(genericError, 401);
-  const codeValid = await verifyVerificationCode(body.code, challenge.code_hash as string, env.VERIFICATION_CODE_SECRET || env.JWT_SECRET);
-  if (!codeValid) {
-    const nextFailedAttempts = Number(challenge.failed_attempts) + 1;
-    await env.DB.prepare(
-      `UPDATE verification_challenges
-       SET failed_attempts = failed_attempts + 1,
-           consumed_at = CASE WHEN failed_attempts + 1 >= 3 THEN datetime('now') ELSE consumed_at END
-       WHERE id = ? AND consumed_at IS NULL`
-    ).bind(challenge.id).run();
-    return nextFailedAttempts >= 3
-      ? json({ error: 'Too many attempts. Please request a new code.' }, 429)
-      : json(genericError, 401);
-  }
-  const consumed = await env.DB.prepare(
-    `UPDATE verification_challenges SET consumed_at = datetime('now')
-     WHERE id = ? AND code_hash = ? AND consumed_at IS NULL
-       AND expires_at > datetime('now') AND failed_attempts < 3`
-  ).bind(challenge.id, challenge.code_hash).run();
-  if (!consumed.meta?.changes) return json(genericError, 401);
+  const redeemed = await redeemEmailedCode(env, contact, purpose, String(body.code));
+  if (redeemed === 'locked') return json({ error: 'Too many attempts. Please request a new code.' }, 429);
+  if (redeemed !== 'ok') return json(genericError, 401);
 
   if (purpose === 'signin') {
     let user = await env.DB.prepare(`SELECT id, email, username, name, role, platform_role, session_version, email_verified_at FROM users WHERE lower(email) = lower(?) AND ${independentLogin} LIMIT 1`).bind(contact).first();
@@ -22803,6 +23037,16 @@ const PUBLIC_TASTING_EXCERPTS_FROM = `
   WHERE c.offered_at IS NOT NULL AND c.status = 'promoted' AND ${TASTING_LOT_IS_PUBLIC} AND ${QUOTE_TASTING_NOT_HIDDEN}
 `;
 
+// The taster's own page, for a published quote signed with their page's name.
+// Found from the journal's author, never from the byline: the byline only has
+// to agree, so a quote signed "A guest" or by a first name opens nobody's page.
+const EXCERPT_TASTER_PAGE_SQL = `(
+  SELECT c.id FROM contributors c
+   WHERE c.user_id = (SELECT tc.author_user_id FROM tasting_note_candidates tc WHERE tc.id = i.candidate_id)
+     AND lower(trim(c.display_name)) = lower(trim(i.attribution_name))
+     AND ${CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL}
+   ORDER BY c.id LIMIT 1)`;
+
 function tastingExcerptResponse(rows: Record<string, any>[]) {
   const response = json(rows.map(impressionToApi));
   response.headers.set('Cache-Control', 'no-store');
@@ -22811,15 +23055,28 @@ function tastingExcerptResponse(rows: Record<string, any>[]) {
 
 const handleGetProductImpressions: Handler = async (_request, env, params) => {
   const { results } = await env.DB.prepare(`
-    SELECT i.* ${PUBLIC_TASTING_EXCERPTS_FROM} AND i.product_id = ? AND i.show_on_listing = 1
+    SELECT i.*, ${EXCERPT_TASTER_PAGE_SQL} AS attribution_slug ${PUBLIC_TASTING_EXCERPTS_FROM} AND i.product_id = ? AND i.show_on_listing = 1
     ORDER BY i.published_at DESC, i.id
   `).bind(params.id).all<Record<string, any>>();
   return tastingExcerptResponse(results);
 };
 
+// Public: GET /api/products/:id/people-found. The taste words tasters of a public
+// tea keep choosing, two people at least, most found first, no counts (tastingFound.ts).
+const handleGetPeopleFound: Handler = async (_request, env, params) => {
+  const { results } = await env.DB.prepare(`
+    SELECT j.user_id, j.note, j.tasting
+    FROM customer_tasting_journal j
+    JOIN products p ON p.id = j.product_id
+    JOIN accounts a ON a.id = p.account_id
+    WHERE j.product_id = ? AND COALESCE(j.archived, 0) = 0 AND ${TASTING_LOT_IS_PUBLIC}
+  `).bind(params.id).all<JournalRow>();
+  return noStoreJson({ found: peopleFound(results ?? []) });
+};
+
 const handleGetMainPageTastingExcerpts: Handler = async (_request, env, params) => {
   const { results } = await env.DB.prepare(`
-    SELECT i.* ${PUBLIC_TASTING_EXCERPTS_FROM} AND a.slug = ? AND i.show_on_main_page = 1
+    SELECT i.*, ${EXCERPT_TASTER_PAGE_SQL} AS attribution_slug ${PUBLIC_TASTING_EXCERPTS_FROM} AND a.slug = ? AND i.show_on_main_page = 1
     ORDER BY i.published_at DESC, i.id
   `).bind(params.slug).all<Record<string, any>>();
   return tastingExcerptResponse(results);
@@ -24744,9 +25001,13 @@ async function sendPaymentClaimEmail(env: Env, input: {
 }): Promise<void> {
   if(await suppressVerificationNotifications(env.DB,input.accountId))return;
   if (!env.SENDER_EMAIL || !env.RESEND_API_KEY) return;
-  const account = await env.DB.prepare('SELECT name, contact_email FROM accounts WHERE id = ?')
-    .bind(input.accountId).first() as { name?: string | null; contact_email?: string | null } | null;
-  const recipient = (account?.contact_email || '').trim() || (env.SENDER_EMAIL || '').trim();
+  // The same rule as an order notice (orderNoticeRecipient.ts): a personal
+  // seller's report goes to that seller and never to Teajia's inbox, which
+  // would hand the buyer's name, contact and note to someone who is not
+  // their seller.
+  const account = await env.DB.prepare(ORDER_NOTICE_ACCOUNT_SQL)
+    .bind(input.accountId).first() as ({ name?: string | null } & OrderNoticeAccount) | null;
+  const recipient = orderNoticeRecipient(account, env.SENDER_EMAIL);
   if (!recipient) return;
   const storeName = account?.name || 'Teajia';
   // /admin/orders redirects to the activity page's orders tab, which reads
@@ -25969,7 +26230,7 @@ async function fetchPublicProductsForAccount(
               p.material, p.capacity_ml, p.teaware_category, p.teaware_details, p.quantity_units, p.piece_weight_g, p.sold_in_whole_units,
               p.personal_offer_pack_price_usd AS exact_pack_price_usd,
               p.tasting, p.tasting_source,
-              p.cultivar,
+              p.cultivar, p.plant_kind, p.plant_age_years, p.place_mountain,
               (SELECT COUNT(*) > 0 FROM collection_items ci
                  JOIN collections c ON c.id = ci.collection_id
                  JOIN collection_publications cp ON cp.collection_id = c.id
@@ -26354,6 +26615,38 @@ const handlePreparePurchaseReceipt:Handler=async(request,env,params)=>{
 // ── Shipping routes (Settings; the buying basket estimates freight from them) ──
 // Read by anyone who buys stock; changed only by the owner, like the shop's
 // own freight rate on the same screen.
+
+const handleListFreightBills: Handler = async (request, env) => {
+  // The logistics map is the owner's alone (Adrian, 2026-12-15).
+  const ctx = await requireOwnerTier(request, env);
+  if ('error' in ctx) return ctx.error;
+  return json(await listFreightBills(env.DB, ctx.accountId));
+};
+
+// What the owner fills in on the logistics map: days, hubs, paperwork, answers
+// (Adrian, 2026-12-16). Owner only, like the map. Rates are not kept here.
+const handleListMapFills: Handler = async (request, env) => {
+  const ctx = await requireOwnerTier(request, env);
+  if ('error' in ctx) return ctx.error;
+  return json({ fills: await listMapFills(env, ctx.accountId) });
+};
+const handleSaveMapFill: Handler = async (request, env) => {
+  const ctx = await requireOwnerTier(request, env);
+  if ('error' in ctx) return ctx.error;
+  const body = await request.json().catch(() => ({})) as { key?: unknown; value?: unknown };
+  try { return json(await saveMapFill(env, ctx, body.key, body.value)); }
+  catch (e) { if (e instanceof MapFillError) return json({ error: e.message }, e.status); throw e; }
+};
+
+// Other people's public photographs of one of the shop's teas, for its Tea
+// details sheet; the owner picks which to bring onto the tea (Adrian, 2026-12-15).
+const handleTeaPhotosFromOthers: Handler = async (request, env, params) => {
+  const ctx = await requireOwnerTier(request, env);
+  if ('error' in ctx) return ctx.error;
+  const owned = await env.DB.prepare('SELECT 1 FROM products WHERE id = ? AND account_id = ?').bind(params.id, ctx.accountId).first();
+  if (!owned) return json({ error: 'Tea not found.' }, 404);
+  return json({ photos: await teaPhotosFromOthers(env.DB, ctx.accountId, params.id) });
+};
 
 const handleListShippingRoutes: Handler = async (request, env) => {
   const ctx = await requireBundle(request, env, 'stock');
@@ -27169,7 +27462,9 @@ const handleGetMyJourney: Handler = async (request, env) => {
   let teaTypeMap: Record<string, number> = {};
   let regionMap: Record<string, number> = {};
   let favorites: string[] = [];
-  let impressions: Array<{ text: string; teaName: string; eventTitle: string; date: string }> = [];
+  // The same marked teas with where each opens (Your tables links them); `favorites` stays the plain names.
+  let favoriteTeas: Array<{ name: string; productId: string | null; teaPath: string | null; eventSlug: string | null }> = [];
+  let impressions: Array<{ text: string; teaName: string; eventTitle: string; date: string; productId: string | null; teaPath: string | null; eventSlug: string | null }> = [];
   let totalTeas = 0;
 
   if (sessions.results.length > 0) {
@@ -27181,7 +27476,9 @@ const handleGetMyJourney: Handler = async (request, env) => {
               COALESCE(etm.custom_name, p.given_name, p.product_name) as tea_name,
               p.type,
               p.origin_region,
-              e.title as event_title, e.event_date
+              p.id as product_id, p.slug as product_slug,
+              ${PUBLIC_PRODUCT_LINK_SQL} as product_public, ${PUBLIC_PRODUCT_SHOP_SLUG_SQL} as shop_slug,
+              e.title as event_title, e.event_date, e.slug as event_slug
        FROM event_tasting_notes etn
        LEFT JOIN event_tea_menu etm ON etm.id = etn.tea_menu_id
        LEFT JOIN products p ON p.id = etm.product_id
@@ -27194,13 +27491,19 @@ const handleGetMyJourney: Handler = async (request, env) => {
     for (const n of notes.results as Record<string, any>[]) {
       if (n.type) teaTypeMap[n.type] = (teaTypeMap[n.type] || 0) + 1;
       if (n.origin_region) regionMap[n.origin_region] = (regionMap[n.origin_region] || 0) + 1;
-      if (n.is_favorite) favorites.push(n.tea_name || 'Unknown tea');
+      // Where the tea and the sit open: the tea only through the public reader's rule, the sit by its own page.
+      const links = { ...publicProductLink(n), eventSlug: (n.event_slug as string | null) || null };
+      if (n.is_favorite) {
+        favorites.push(n.tea_name || 'Unknown tea');
+        favoriteTeas.push({ name: n.tea_name || 'Unknown tea', ...links });
+      }
       if (n.impression) {
         impressions.push({
           text: n.impression,
           teaName: n.tea_name || 'Unknown tea',
           eventTitle: n.event_title,
           date: n.event_date,
+          ...links,
         });
       }
     }
@@ -27236,6 +27539,7 @@ const handleGetMyJourney: Handler = async (request, env) => {
     teaTypeMap,
     regionMap,
     favorites,
+    favoriteTeas,
     impressions,
     seals,
     samples,
@@ -28953,12 +29257,12 @@ const handleListPublicContributors: Handler = async (request, env) => {
   return json({ contributors: arrangePeopleList(contributors, acknowledgementOpen(env)) });
 };
 
-async function publicPaymentAvailability(env: Env, contributorId: string): Promise<{
-  hasAnyMethod: boolean;
-  accounts: Array<{ slug: string; name: string }>;
-}> {
-  const [anyMethod, accountResult] = await Promise.all([
-    env.DB.prepare(
+type PublicPaymentAvailability = { hasAnyMethod: boolean; accounts: Array<{ slug: string; name: string }> };
+
+/** The two reads behind publicPaymentAvailability, for callers that send them inside one batch. */
+function publicPaymentAvailabilityStatements(db: D1Database, contributorId: string): [D1PreparedStatement, D1PreparedStatement] {
+  return [
+    db.prepare(
       `SELECT 1
          FROM payment_methods pm
         WHERE pm.contributor_id = ? AND pm.is_published = 1
@@ -28973,8 +29277,8 @@ async function publicPaymentAvailability(env: Env, contributorId: string): Promi
             )
           )
         LIMIT 1`
-    ).bind(contributorId).first(),
-    env.DB.prepare(
+    ).bind(contributorId),
+    db.prepare(
       `SELECT DISTINCT a.slug, a.name, ca.display_order
          FROM contributor_accounts ca
          JOIN accounts a ON a.id = ca.account_id
@@ -28985,15 +29289,23 @@ async function publicPaymentAvailability(env: Env, contributorId: string): Promi
         WHERE ca.contributor_id = ?
           AND a.public_enabled = 1 AND a.status = 'active'
         ORDER BY ca.display_order, a.name, a.slug`
-    ).bind(contributorId).all(),
-  ]);
+    ).bind(contributorId),
+  ];
+}
+
+function publicPaymentAvailabilityFrom(anyMethod: D1Result, accountResult: D1Result): PublicPaymentAvailability {
   return {
-    hasAnyMethod: Boolean(anyMethod),
-    accounts: (accountResult.results as Array<Record<string, any>>).map(account => ({
+    hasAnyMethod: (anyMethod.results?.length ?? 0) > 0,
+    accounts: ((accountResult.results ?? []) as Array<Record<string, any>>).map(account => ({
       slug: account.slug as string,
       name: account.name as string,
     })),
   };
+}
+
+async function publicPaymentAvailability(env: Env, contributorId: string): Promise<PublicPaymentAvailability> {
+  const [anyMethod, accounts] = await env.DB.batch(publicPaymentAvailabilityStatements(env.DB, contributorId));
+  return publicPaymentAvailabilityFrom(anyMethod, accounts);
 }
 
 const handleGetPublicContributor: Handler = async (request, env, params) => {
@@ -29005,36 +29317,24 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
   ).bind(slug).first() as Record<string, any> | null;
   if (!row) return json({ error: 'Contributor not found' }, 404);
 
-  // "Words": articles this person authored, published only. Each row
-  // carries the article's own pull_quote (if it has one) and a stable
-  // per-quote anchor derived from pull_quote_subject -- the plan's
-  // quote-<contributor_id> DOM id (Data changes #4) -- so a card in this
-  // list can link straight to the highlighted spot inside the article
-  // instead of just the top of the piece. Kept on the existing 'articles'
-  // key rather than a new 'words' key: the already-shipped page reads
-  // data.articles for its Words section today (ContributorProfilePage.tsx),
-  // and a second, parallel array with the same rows would just be a second
-  // thing to keep in sync.
-  const articlesRes = await env.DB.prepare(
+  // Every read below needs only the slug and the row, so they start together
+  // and are awaited where they are used: one round of D1 waits, not ten.
+  // Server-Timing names each read and when it finished, so a slow page says which read held it.
+  const started = Date.now();
+  const marks: string[] = [];
+  const timed = <T,>(name: string, read: Promise<T>): Promise<T> => read.then(value => { marks.push(`${name};dur=${Date.now() - started}`); return value; });
+  const subjectMatch = `%"${slug}"%`; const [nameNeedle, scriptNeedle] = mentionNeedles(row);
+  // The plain reads go to D1 as one batch: D1 answers one statement at a
+  // time per request, so nine separate reads cost nine round trips (about
+  // 250ms each from far away, 2026-12-16). One batch is one trip.
+  const articlesStmt = env.DB.prepare(
     `SELECT slug, title, subtitle, published_at, cover_image_url, pull_quote, pull_quote_subject, reading_time_mins
      FROM articles
      WHERE author_id = ? AND status = 'published'
      ORDER BY published_at DESC
      LIMIT 24`
-  ).bind(slug).all();
-  const words = (articlesRes.results as Array<Record<string, any>> ?? []).map(article => ({
-    slug: article.slug,
-    title: article.title,
-    subtitle: article.subtitle ?? null,
-    published_at: article.published_at,
-    cover_image_url: article.cover_image_url ?? null,
-    reading_time_mins: article.reading_time_mins ?? null,
-    pull_quote: article.pull_quote ?? null,
-    quote_anchor: article.pull_quote_subject ? `quote-${article.pull_quote_subject}` : null,
-  }));
-  const hasPublishedArticle = words.length > 0;
-
-  const pullQuotesRes = await env.DB.prepare(
+  ).bind(slug);
+  const pullQuotesStmt = env.DB.prepare(
     `SELECT pull_quote, author_id, published_at, slug AS article_slug, title AS article_title,
             subtitle AS article_subtitle, cover_image_url, reading_time_mins
      FROM articles
@@ -29044,16 +29344,8 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
        AND status = 'published'
      ORDER BY published_at DESC
      LIMIT 2`
-  ).bind(slug).all();
-  const pullQuotes = (pullQuotesRes.results as Array<Record<string, any>> ?? []).map(quote => ({
-    ...quote,
-    // pull_quote_subject === slug for every row this query can return, so
-    // the anchor is the same "jump to their spot" id on every entry.
-    quote_anchor: `quote-${slug}`,
-  }));
-
-  const subjectMatch = `%"${slug}"%`; const [nameNeedle, scriptNeedle] = mentionNeedles(row);
-  const featuredInRes = await env.DB.prepare(
+  ).bind(slug);
+  const featuredInStmt = env.DB.prepare(
     `SELECT slug, title, subtitle, author_id, published_at, cover_image_url, reading_time_mins,
             pull_quote, pull_quote_subject
      FROM articles
@@ -29061,30 +29353,15 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
        AND status = 'published' AND COALESCE(author_id, '') <> ?
      ORDER BY published_at DESC
      LIMIT 12`
-  ).bind(subjectMatch, nameNeedle, nameNeedle, nameNeedle, nameNeedle, scriptNeedle, scriptNeedle, scriptNeedle, slug).all();
-  // "Featured in" rows land on the passage about this person when the article
-  // quotes them, and on the top of the piece when it only names them.
-  const featuredIn = (featuredInRes.results as Array<Record<string, any>> ?? []).map(article => ({
-    slug: article.slug,
-    title: article.title,
-    subtitle: article.subtitle ?? null,
-    author_id: article.author_id ?? null,
-    published_at: article.published_at,
-    cover_image_url: article.cover_image_url ?? null,
-    reading_time_mins: article.reading_time_mins ?? null,
-    pull_quote: article.pull_quote_subject === slug ? (article.pull_quote ?? null) : null,
-    quote_anchor: article.pull_quote_subject === slug && article.pull_quote ? `quote-${slug}` : null,
-  }));
-
-  const hostAccount = await env.DB.prepare(
+  ).bind(subjectMatch, nameNeedle, nameNeedle, nameNeedle, nameNeedle, scriptNeedle, scriptNeedle, scriptNeedle, slug);
+  const hostAccountStmt = env.DB.prepare(
     `SELECT a.id, a.slug, a.name, a.tagline, a.public_shop_path, a.location_city, a.location_country
        FROM contributor_accounts ca JOIN accounts a ON a.id = ca.account_id
       WHERE ca.contributor_id = ? AND ca.is_host = 1
         AND a.kind = 'master' AND a.public_enabled = 1 AND a.status = 'active'
       ORDER BY ca.display_order, a.name LIMIT 1`
-  ).bind(slug).first() as Record<string, any> | null;
-
-  const productsRes = await env.DB.prepare(
+  ).bind(slug);
+  const productsStmt = env.DB.prepare(
     `SELECT DISTINCT p.id, p.product_name, p.given_name, p.chinese_name, p.image_url,
             a.slug AS account_slug,
             '/shop/product/' || COALESCE(p.slug, p.id) || '?store=' || a.slug AS public_path
@@ -29098,17 +29375,8 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
         AND p.status = 'Active' AND p.is_public = 1 AND p.shown_in_shop = 1
       ORDER BY ca.display_order, pl.updated_at DESC, p.product_name
       LIMIT 24`
-  ).bind(slug).all();
-
-  // Tea selection: profile_favorites (the notes-per-tea table the plan
-  // names for this) joined to a live, publicly purchasable listing of that
-  // tea profile -- same eligibility filters handleGetPublicProfileFavorites
-  // already applies (published tea, active/public/shown listing and
-  // product, public/active account) so nothing shown here can 404 on
-  // click. Simpler tie-break than that endpoint's full ranking (curated
-  // first, freshest listing next) since this is a compact embed, not the
-  // full favorites page -- five to eight teas per the plan's ceiling.
-  const teaSelectionRes = await env.DB.prepare(
+  ).bind(slug);
+  const teaSelectionStmt = env.DB.prepare(
     `WITH ranked AS (
        SELECT pf.tea_profile_id, pf.note, pf.position AS favorite_position,
               tp.slug AS tea_slug, tp.name AS tea_name, tp.image_url AS tea_image_url,
@@ -29145,7 +29413,148 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
       WHERE listing_rank = 1
       ORDER BY favorite_position
       LIMIT 8`
-  ).bind(slug).all();
+  ).bind(slug);
+  const hostingRowStmt = env.DB.prepare(
+    `SELECT e.slug, e.title, e.subtitle, e.event_date, e.location_name, e.flyer_image_url,
+            a.slug AS account_slug, a.name AS account_name
+       FROM event_contributors ec
+       JOIN events e ON e.id = ec.event_id AND e.account_id = ec.account_id
+       JOIN accounts a ON a.id = e.account_id
+      WHERE ec.contributor_id = ?
+        AND ec.is_public = 1
+        AND ec.role IN ('lead_host', 'co_host')
+        AND e.status = 'active'
+        AND e.lifecycle_status = 'published'
+        AND e.public_visibility = 'public'
+        AND e.event_date >= datetime('now')
+        AND a.public_enabled = 1 AND a.status = 'active'
+      ORDER BY e.event_date ASC
+      LIMIT 1`
+  ).bind(slug);
+  const associationsStmt = env.DB.prepare(
+    `SELECT a.id AS account_id, a.slug, a.name, a.kind AS account_kind,
+            a.tagline, a.public_shop_path, a.location_city, a.location_country,
+            ca.public_role, ca.is_host, ca.display_order
+       FROM contributor_accounts ca JOIN accounts a ON a.id = ca.account_id
+      WHERE ca.contributor_id = ? AND a.public_enabled = 1 AND a.status = 'active'
+      ORDER BY ca.display_order, a.name`
+  ).bind(slug);
+  const galleryStmt = env.DB.prepare(
+    `SELECT id, contributor_id, image_url, caption, focus, position
+       FROM contributor_gallery_images
+      WHERE contributor_id = ?
+      ORDER BY position ASC`
+  ).bind(slug);
+  // The person's own reads (shelf, Pay, store, tastings, collection, season)
+  // ride in the same batch, so the whole page is two trips: the row, then this.
+  const userId = row.user_id ? String(row.user_id) : null;
+  const today = new Date();
+  const month = today.getUTCMonth() + 1;
+  const day = today.getUTCDate();
+  const personStmts = userId ? [
+    orderableShelfSlugStatement(env.DB, userId),
+    orderablePersonalStoreStatement(env.DB, userId),
+    ...personTastingsStatements(env.DB, userId),
+    personCollectionStatement(env.DB, userId, { live: true }),
+  ] : [];
+  const seasonalStmts = row.location_line ? [env.DB.prepare(
+    `SELECT line, region
+     FROM seasonal_calendar
+     WHERE account_id = ?
+       AND ? LIKE '%' || region || '%'
+       AND month_start <= ? AND month_end >= ?
+       AND (day_start IS NULL OR day_start <= ?)
+       AND (day_end IS NULL OR day_end >= ?)
+     ORDER BY id DESC
+     LIMIT 1`
+  ).bind(row.account_id, row.location_line, month, month, day, day)] : [];
+  const readsP = timed('reads', env.DB.batch([
+    articlesStmt, pullQuotesStmt, featuredInStmt, hostAccountStmt, productsStmt, teaSelectionStmt, hostingRowStmt, associationsStmt, galleryStmt,
+    ...publicPaymentAvailabilityStatements(env.DB, slug),
+    ...seasonalStmts,
+    ...personStmts,
+  ]));
+  const articlesResP = readsP.then(r => r[0]);
+  const pullQuotesResP = readsP.then(r => r[1]);
+  const featuredInResP = readsP.then(r => r[2]);
+  const hostAccountP = readsP.then(r => (r[3].results?.[0] ?? null) as Record<string, unknown> | null);
+  const productsResP = readsP.then(r => r[4]);
+  const teaSelectionResP = readsP.then(r => r[5]);
+  const hostingRowP = readsP.then(r => (r[6].results?.[0] ?? null) as Record<string, unknown> | null);
+  const associationsResP = readsP.then(r => r[7]);
+  const galleryResP = readsP.then(r => r[8]);
+  const reads = await readsP;
+  const paymentAvailability = publicPaymentAvailabilityFrom(reads[9], reads[10]);
+  const seasonalRow = (row.location_line ? reads[11].results?.[0] ?? null : null) as Record<string, any> | null;
+  const personReads = reads.slice(9 + 2 + seasonalStmts.length);
+  const firstRow = <T,>(result: D1Result | undefined) => (result?.results?.[0] ?? null) as T | null;
+  const publicShelf = userId ? firstRow<{ shelf_slug: string }>(personReads[0])?.shelf_slug ?? null : null;
+  const personalAccount = userId ? firstRow<{ slug: string }>(personReads[1]) : null;
+  const tastings = userId ? personTastingsFrom(
+    (personReads[2].results ?? []) as ShareRow[], (personReads[3].results ?? []) as PhotoRow[], (personReads[4].results ?? []) as ProductRow[],
+    row.display_name as string | null, acknowledgementOpen(env),
+  ) : [];
+  const personCollection: Record<string, any> | null = userId ? personCollectionFrom(firstRow<Record<string, any>>(personReads[5])) : null;
+
+  // "Words": articles this person authored, published only. Each row
+  // carries the article's own pull_quote (if it has one) and a stable
+  // per-quote anchor derived from pull_quote_subject -- the plan's
+  // quote-<contributor_id> DOM id (Data changes #4) -- so a card in this
+  // list can link straight to the highlighted spot inside the article
+  // instead of just the top of the piece. Kept on the existing 'articles'
+  // key rather than a new 'words' key: the already-shipped page reads
+  // data.articles for its Words section today (ContributorProfilePage.tsx),
+  // and a second, parallel array with the same rows would just be a second
+  // thing to keep in sync.
+  const articlesRes = await articlesResP;
+  const words = (articlesRes.results as Array<Record<string, any>> ?? []).map(article => ({
+    slug: article.slug,
+    title: article.title,
+    subtitle: article.subtitle ?? null,
+    published_at: article.published_at,
+    cover_image_url: article.cover_image_url ?? null,
+    reading_time_mins: article.reading_time_mins ?? null,
+    pull_quote: article.pull_quote ?? null,
+    quote_anchor: article.pull_quote_subject ? `quote-${article.pull_quote_subject}` : null,
+  }));
+  const hasPublishedArticle = words.length > 0;
+
+  const pullQuotesRes = await pullQuotesResP;
+  const pullQuotes = (pullQuotesRes.results as Array<Record<string, any>> ?? []).map(quote => ({
+    ...quote,
+    // pull_quote_subject === slug for every row this query can return, so
+    // the anchor is the same "jump to their spot" id on every entry.
+    quote_anchor: `quote-${slug}`,
+  }));
+
+  const featuredInRes = await featuredInResP;
+  // "Featured in" rows land on the passage about this person when the article
+  // quotes them, and on the top of the piece when it only names them.
+  const featuredIn = (featuredInRes.results as Array<Record<string, any>> ?? []).map(article => ({
+    slug: article.slug,
+    title: article.title,
+    subtitle: article.subtitle ?? null,
+    author_id: article.author_id ?? null,
+    published_at: article.published_at,
+    cover_image_url: article.cover_image_url ?? null,
+    reading_time_mins: article.reading_time_mins ?? null,
+    pull_quote: article.pull_quote_subject === slug ? (article.pull_quote ?? null) : null,
+    quote_anchor: article.pull_quote_subject === slug && article.pull_quote ? `quote-${slug}` : null,
+  }));
+
+  const hostAccount = await hostAccountP as Record<string, any> | null;
+
+  const productsRes = await productsResP;
+
+  // Tea selection: profile_favorites (the notes-per-tea table the plan
+  // names for this) joined to a live, publicly purchasable listing of that
+  // tea profile -- same eligibility filters handleGetPublicProfileFavorites
+  // already applies (published tea, active/public/shown listing and
+  // product, public/active account) so nothing shown here can 404 on
+  // click. Simpler tie-break than that endpoint's full ranking (curated
+  // first, freshest listing next) since this is a compact embed, not the
+  // full favorites page -- five to eight teas per the plan's ceiling.
+  const teaSelectionRes = await teaSelectionResP;
   const teaSelection = (teaSelectionRes.results as Array<Record<string, any>> ?? []).map(tea => ({
     tea_profile_id: tea.tea_profile_id,
     why: tea.why ?? null,
@@ -29166,7 +29575,6 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
   // at. A collection this person curated (created or named as curator), still
   // active, with a live open publication. Newest publication wins. Absent
   // (null) when there is none, and the page falls back to the favorites list.
-  const personCollection: Record<string, any> | null = await personCollectionForUser(env, row.user_id as string | null, { live: true });
 
   // Hosting: the next upcoming, fully public event where this person is a
   // lead or co-host (event_contributors.is_public gates it separately from
@@ -29176,80 +29584,23 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
   // the account's own public gate. Absent (null), not an empty object, when
   // there is no such event -- matches host_account's existing
   // null-when-absent shape below rather than inventing a second convention.
-  const hostingRow = await env.DB.prepare(
-    `SELECT e.slug, e.title, e.subtitle, e.event_date, e.location_name, e.flyer_image_url,
-            a.slug AS account_slug, a.name AS account_name
-       FROM event_contributors ec
-       JOIN events e ON e.id = ec.event_id AND e.account_id = ec.account_id
-       JOIN accounts a ON a.id = e.account_id
-      WHERE ec.contributor_id = ?
-        AND ec.is_public = 1
-        AND ec.role IN ('lead_host', 'co_host')
-        AND e.status = 'active'
-        AND e.lifecycle_status = 'published'
-        AND e.public_visibility = 'public'
-        AND e.event_date >= datetime('now')
-        AND a.public_enabled = 1 AND a.status = 'active'
-      ORDER BY e.event_date ASC
-      LIMIT 1`
-  ).bind(slug).first() as Record<string, any> | null;
+  const hostingRow = await hostingRowP as Record<string, any> | null;
 
-  const associationsRes = await env.DB.prepare(
-    `SELECT a.id AS account_id, a.slug, a.name, a.kind AS account_kind,
-            a.tagline, a.public_shop_path, a.location_city, a.location_country,
-            ca.public_role, ca.is_host, ca.display_order
-       FROM contributor_accounts ca JOIN accounts a ON a.id = ca.account_id
-      WHERE ca.contributor_id = ? AND a.public_enabled = 1 AND a.status = 'active'
-      ORDER BY ca.display_order, a.name`
-  ).bind(slug).all();
+  const associationsRes = await associationsResP;
 
-  const galleryRes = await env.DB.prepare(
-    `SELECT id, contributor_id, image_url, caption, focus, position
-       FROM contributor_gallery_images
-      WHERE contributor_id = ?
-      ORDER BY position ASC`
-  ).bind(slug).all();
+  const galleryRes = await galleryResP;
   const galleryImages = (galleryRes.results as GalleryImageRow[] ?? []).map(projectPublicGalleryImage);
 
-  let seasonalLine: string | null = null;
-  if (row.location_line) {
-    const today = new Date();
-    const month = today.getUTCMonth() + 1;
-    const day = today.getUTCDate();
-    const seasonalRow = await env.DB.prepare(
-      `SELECT line, region
-       FROM seasonal_calendar
-       WHERE account_id = ?
-         AND ? LIKE '%' || region || '%'
-         AND month_start <= ? AND month_end >= ?
-         AND (day_start IS NULL OR day_start <= ?)
-         AND (day_end IS NULL OR day_end >= ?)
-       ORDER BY id DESC
-       LIMIT 1`
-    ).bind(row.account_id, row.location_line, month, month, day, day).first() as Record<string, any> | null;
-    if (seasonalRow) seasonalLine = seasonalRow.line as string;
-  }
+  const seasonalLine: string | null = seasonalRow ? seasonalRow.line as string : null;
 
   let publicLanguages: unknown = [];
   try { publicLanguages = row.languages ? JSON.parse(row.languages as string) : []; } catch { publicLanguages = []; }
   const publicLinks = parseStoredContributorLinks(row.links as string | null);
 
-  const [publicShelf, paymentAvailability, personalAccount] = await Promise.all([
-    getOrderableShelfSlug(env.DB, row.user_id as string | null).catch(error => {
-      if (/no such (?:table|column)/i.test(String(error))) return null;
-      throw error;
-    }),
-    publicPaymentAvailability(env, slug),
-    row.user_id ? orderablePersonalStore(env.DB, String(row.user_id)).catch(error => {
-      if (/no such (?:table|column)/i.test(String(error))) return null;
-      throw error;
-    }) : null,
-  ]);
-
   const effectivelyPublished = row.is_published === 1 || (!row.unpublished_at && hasPublishedArticle);
 
   // A person's page carries what they can take back, so no answer is kept (A4 review, finding 4).
-  return noStoreJson({
+  const response = noStoreJson({
     id: row.id,
     display_name: row.display_name,
     business_name: row.business_name ?? null,
@@ -29299,8 +29650,10 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
     // Pay shows for tea masters only; a page from before the family keeps its Pay.
     has_payment_methods: familyPageAllowsPay(familyPageTierOf(row.page_tier)) && paymentAvailability.hasAnyMethod,
     payment_accounts: familyPageAllowsPay(familyPageTierOf(row.page_tier)) ? paymentAvailability.accounts : [],
-    seasonal_line: seasonalLine, page_tier: familyPageTierOf(row.page_tier), tastings: await personTastings(env.DB, row.user_id as string | null, row.display_name as string | null, acknowledgementOpen(env)),
+    seasonal_line: seasonalLine, page_tier: familyPageTierOf(row.page_tier), tastings,
   });
+  response.headers.set('Server-Timing', marks.join(', '));
+  return response;
 };
 
 // Surface 3 / Lane F: "Selected by" on the public product page -- published
@@ -29596,6 +29949,15 @@ async function resolvePayAccess(
          FROM payment_share_links WHERE token = ? AND contributor_id = ?`
     ).bind(rawToken, contributor.id).first<PayShareLinkRow>();
   }
+  // An invoice's link asks for that invoice's money. Once the invoice is
+  // cancelled (void, and perhaps deleted after: only a void invoice can be)
+  // the link says so, and no longer hands out transfer details or an amount.
+  let cancelled = false;
+  if (link?.invoice_id) {
+    const state = await env.DB.prepare('SELECT status, deleted_at FROM invoices WHERE id = ? AND account_id = ?')
+      .bind(link.invoice_id, link.account_id).first<{ status: string | null; deleted_at: string | null }>();
+    cancelled = !state || Boolean(state.deleted_at) || state.status === 'Void';
+  }
   let grant: { id: string; status: 'pending' | 'approved' } | null = null;
   if (viewer) {
     grant = await env.DB.prepare(
@@ -29607,9 +29969,11 @@ async function resolvePayAccess(
     hasApprovedGrant: grant?.status === 'approved',
     hasValidLink: Boolean(link),
   });
-  const refusal = link?.invoice_id
-    ? checkoutPaymentRefusal((await loadCheckoutPaymentHolds(env, [link.invoice_id])).get(link.invoice_id))
-    : null;
+  const refusal = cancelled
+    ? { error: 'This order has been cancelled', code: 'invoice_void' }
+    : link?.invoice_id
+      ? checkoutPaymentRefusal((await loadCheckoutPaymentHolds(env, [link.invoice_id])).get(link.invoice_id))
+      : null;
   return { decision, link, grant, refusal };
 }
 
@@ -29756,8 +30120,10 @@ const handleKeepPayInvoice: Handler = async (request, env, params) => {
   if (!contributor) return json({ error: 'Contributor not found' }, 404);
   const body = await request.json().catch(() => ({})) as { token?: unknown };
   const token = typeof body.token === 'string' ? body.token : null;
-  const { link } = await resolvePayAccess(env, contributor, auth, token);
+  const { link, refusal } = await resolvePayAccess(env, contributor, auth, token);
   if (!link?.invoice_id) return json({ error: 'This link has no invoice to keep' }, 404);
+  // The page of a cancelled invoice no longer opens, so there is nothing on it to save.
+  if (refusal?.code === 'invoice_void') return json(refusal, 409);
   const kept = await keepInvoiceForUser(env, link.account_id, link.invoice_id, auth, link.id, contributor.user_id);
   if (!kept.ok) return json({ error: kept.error, ...(kept.code ? { code: kept.code } : {}) }, kept.status);
   const keptTeas = await keptTeasOfInvoice(env, link.account_id, link.invoice_id);
@@ -29796,6 +30162,28 @@ const handlePayLinkPaymentClaim: Handler = async (request, env, params) => {
   });
 };
 
+// Who may change an invoice from its own pay link: the same people Manage
+// lets do it there (requireBundle('sell')), reached without an account
+// header. The person the invoice names as its seller or payee, the page's own
+// contributor, the shop's owner, and staff who hold Sell. Being some other
+// member of the shop is not enough.
+async function sellsPayLinkInvoice(
+  env: Env, link: PayShareLinkRow, userId: string, contributorUserId: string | null,
+): Promise<boolean> {
+  if (!link.invoice_id) return false;
+  if (contributorUserId && contributorUserId === userId) return true;
+  const named = await env.DB.prepare(
+    `SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND (sold_by_user_id = ? OR payment_recipient_user_id = ?)`
+  ).bind(link.invoice_id, link.account_id, userId, userId).first();
+  if (named) return true;
+  const member = await env.DB.prepare(
+    `SELECT am.role, am.permissions, a.kind FROM account_members am JOIN accounts a ON a.id = am.account_id
+      WHERE am.account_id = ? AND am.user_id = ? AND am.status = 'active'`
+  ).bind(link.account_id, userId).first<{ role: 'owner' | 'staff' | 'viewer'; permissions: string | null; kind: string | null }>();
+  if (!member) return false;
+  return resolveBundles(member.role, (member.kind || 'location') as 'platform' | 'location' | 'master', member.permissions).includes('sell');
+}
+
 // POST /api/public/people/:slug/pay-access/discount { token, percent }
 // The shop's own view of an invoice's pay sheet offers a percent off
 // (invoiceDiscount.ts). Only the shop that sent it; 0 takes it off.
@@ -29808,7 +30196,7 @@ const handleSetPayInvoiceDiscount: Handler = async (request, env, params) => {
   const token = typeof body.token === 'string' ? body.token : null;
   const { link } = await resolvePayAccess(env, contributor, auth, token);
   if (!link?.invoice_id) return json({ error: 'This link has no invoice' }, 404);
-  if (!await sendsInvoice(env, link.account_id, link.invoice_id, auth.userId, contributor.user_id)) {
+  if (!await sellsPayLinkInvoice(env, link, auth.userId, contributor.user_id)) {
     return json({ error: 'Only the shop that sent this invoice can offer a discount' }, 403);
   }
   const percent = discountPercent(body.percent);
@@ -29834,7 +30222,7 @@ const handleMarkPayInvoicePaid: Handler = async (request, env, params) => {
   const token = typeof body.token === 'string' ? body.token : null;
   const { link } = await resolvePayAccess(env, contributor, auth, token);
   if (!link?.invoice_id) return json({ error: 'This link has no invoice' }, 404);
-  if (!await sendsInvoice(env, link.account_id, link.invoice_id, auth.userId, contributor.user_id)) {
+  if (!await sellsPayLinkInvoice(env, link, auth.userId, contributor.user_id)) {
     return json({ error: 'Only the shop that sent this invoice can mark it paid' }, 403);
   }
   const member = await env.DB.prepare(
@@ -31299,6 +31687,8 @@ const handleGetPublicCollection: Handler = async (_request, env, params) => {
   if (!collection || collection.status === 'archived') {
     return json({ error: 'No longer available' }, 410);
   }
+  // The maker's own page, only while it is published (the people-page rule), so their name can open it.
+  const curatorPage = await publishedPageOf(env.DB, collection.curator_user_id as string | null);
 
   // Account for WhatsApp deep link.
   const account = await env.DB.prepare(
@@ -31347,7 +31737,9 @@ const handleGetPublicCollection: Handler = async (_request, env, params) => {
       // The shop's photos ride along so the link looks like the shop. A tea's
       // shop address is given only when the tea is on the shop's shelf; a
       // private tea stays private.
-      const { additional_images, product_slug, in_shop, lore, terroir, processing_notes, mood, experience, cultivar, tasting, variant_name, ...rest } = i;
+      // How much is on the shelf stays with the shop: the link says only
+      // whether a tea can be had (out_of_stock), never the grams or pieces.
+      const { additional_images, product_slug, in_shop, lore, terroir, processing_notes, mood, experience, cultivar, tasting, variant_name, stock_grams: _grams, quantity_units: _pieces, ...rest } = i;
       return {
         ...rest,
         ...linkTeaDetail({ lore, terroir, processing_notes, mood, experience, cultivar, tasting, variant_name }),
@@ -31367,6 +31759,7 @@ const handleGetPublicCollection: Handler = async (_request, env, params) => {
       curator_display_name: collection.curator_user_id
         ? (collection.curator_display_name || collection.curator_user_name || null)
         : null,
+      curator_slug: curatorPage?.slug ?? null,
     },
     items: visibleItems,
     account: account ? { name: account.name, slug: account.slug ?? null, whatsapp_number: account.whatsapp_number } : null,
@@ -31803,12 +32196,12 @@ const handleConfirmCollectionPicks: Handler = async (request, env, params) => {
   if (!coll || coll.status === 'archived') return json({ error: 'No longer available' }, 410);
   const accountId = coll.account_id;
 
-  const body = await request.json() as {
+  const body = (await request.json().catch(() => null) ?? {}) as {
     picks?: Array<{ item_id?: string; quantity?: number | string; note?: string }>;
     contact_name?: string;
     contact_phone?: string;
   };
-  const picks = Array.isArray(body.picks) ? body.picks : [];
+  const picks = Array.isArray(body.picks) ? body.picks.filter(pick => pick && typeof pick === 'object') : [];
   if (picks.length === 0) return json({ error: 'No picks submitted' }, 400);
 
   // Resolve the recipient. Person/tag publications snapshot recipients_json as
@@ -34685,6 +35078,7 @@ const routes: [string, string, Handler][] = [
   ['POST', '/api/auth/reset-password', handleResetPassword],
   ['GET', '/api/auth/google', handleGoogleAuth],
   ['GET', '/api/auth/google/callback', handleGoogleCallback],
+  ['POST', '/api/auth/app-exchange', (request, env) => exchangeAppSignIn(request, env.JWT_SECRET)],
   ['POST', '/api/incidents', handleCreateIncident],
 
   // Accounts / Multi-store
@@ -34798,6 +35192,7 @@ const routes: [string, string, Handler][] = [
   ['GET', '/api/products', handleGetProducts],
   ['GET', '/api/products/:id', handleGetProducts],
   ['GET', '/api/inventory/summaries', handleGetInventorySummaries],
+  ['GET', '/api/inventory/needs-cost', handleGetNeedsCost],
   ['POST', '/api/products', handleCreateProduct],
   ['POST', '/api/products/bulk', handleBulkCreateProducts],
   ['PUT', '/api/products/:id/catalog', handleUpdateProductCatalog],
@@ -34805,6 +35200,8 @@ const routes: [string, string, Handler][] = [
   ['PUT', '/api/products/:id/commercial', handleUpdateProductCommercial],
   ['PUT', '/api/products/:id/publication', handleUpdateProductPublication],
   ['PUT', '/api/products/:id/shown', handleUpdateProductVisibility],
+  ['POST', '/api/products/:id/wisdom-entry-request', handleRequestWisdomEntry],
+  ['GET', '/api/wisdom-entry-requests', handleGetWisdomEntryRequests],
   ['DELETE', '/api/products/:id', handleDeleteProduct],
   ['GET', '/api/products/:id/personal-offer', handlePersonalStockOffer],
   ['POST', '/api/products/:id/personal-offer', handlePersonalStockOffer],
@@ -35002,6 +35399,10 @@ const routes: [string, string, Handler][] = [
 
   // Shipping routes
   ['GET', '/api/shipping-routes', handleListShippingRoutes],
+  ['GET', '/api/freight-bills', handleListFreightBills],
+  ['GET', '/api/logistics-map/fills', handleListMapFills],
+  ['PUT', '/api/logistics-map/fills', handleSaveMapFill],
+  ['GET', '/api/products/:id/photos-from-others', handleTeaPhotosFromOthers],
   ['POST', '/api/shipping-routes', handleSaveShippingRoute],
   ['PUT', '/api/shipping-routes/:id', handleSaveShippingRoute],
   ['DELETE', '/api/shipping-routes/:id', handleRemoveShippingRoute],
@@ -35102,6 +35503,8 @@ const routes: [string, string, Handler][] = [
   ...teaRequestRoutes<Env>({ requireHost: (request, env) => requireBundle(request, env, 'gather') }),
   ...seatKeepRoutes<Env>({ requireUser: requireAuthenticatedUser }),
   ...mySeatsRoutes<Env>({ requireUser: requireAuthenticatedUser }),
+  ...myNeedsYouRoutes<Env>({ requireUser: requireAuthenticatedUser }),
+  ...pushDeviceRoutes<Env>({ requireUser: requireAuthenticatedUser }),
   ...afterSitRoutes<Env>({
     requireHost: (request, env) => requireBundle(request, env, 'gather'),
     requireUser: requireAuthenticatedUser,
@@ -35317,6 +35720,11 @@ const routes: [string, string, Handler][] = [
   ['PUT',    '/api/me/tables/:id/withdraw', handleWithdrawHostedTable],
   ['POST',   '/api/me/tables/:id/again', handleSameTableAgain],
   ['PUT',    '/api/me/tables/:id/came', handleHostMarksWhoCame],
+  ['POST',   '/api/me/tables/:id/guests', handleHostAddsGuestWhoCame],
+  ['GET',    '/api/me/tables/:id/reading', handleHostedTableReading],
+  ['PUT',    '/api/me/tables/:id/reading', handleHostedTableReading],
+  ['GET',    '/api/me/tables/:id/recap', handleHostedTableRecap],
+  ['PUT',    '/api/me/tables/:id/recap', handleHostedTableRecap],
   ['PUT',    '/api/me/tables/:id/guests/:attendeeId/yes', handleHostSaysYes],
   ['PUT',    '/api/me/tables/:id/guests/:attendeeId/no', handleHostSaysNo],
   ['PUT',    '/api/me/tables/:id/guests/:attendeeId/release', handleHostReleasesSeat],
@@ -35489,6 +35897,7 @@ const routes: [string, string, Handler][] = [
   ['PUT', '/api/admin/tasting-impressions/:id/placements', handleUpdateTastingExcerptPlacements],
   ['PUT', '/api/admin/tasting-impressions/:id/words', handleCorrectTastingExcerpt],
   ['GET', '/api/products/:id/impressions', handleGetProductImpressions],
+  ['GET', '/api/products/:id/people-found', handleGetPeopleFound],
   ['GET', '/api/s/:slug/tasting-excerpts', handleGetMainPageTastingExcerpts],
   ['GET', '/api/tea-discovery', handleGetTeaDiscovery],
   ['PUT', '/api/tea-discovery', handlePutTeaDiscovery],
@@ -36052,7 +36461,7 @@ const requestHandler = {
         : 'not-step';
       // A film of the way in is read a part at a time: a phone will not play
       // one that cannot answer a byte range (wayFilm.ts).
-      const isFilm = WAY_FILM_KEY.test(key);
+      const isFilm = WAY_FILM_KEY.test(key) || FAMILY_FILM_KEY.test(key);
       const filmHead = isFilm && familyVerdict !== 'refused' && wayVerdict !== 'refused' && request.headers.has('Range') ? await env.MEDIA_BUCKET.head(key) : null;
       const filmRange = filmHead ? wayFilmRange(request.headers.get('Range'), filmHead.size) : null;
       const obj = familyVerdict === 'refused' || wayVerdict === 'refused' ? null
@@ -36268,6 +36677,15 @@ const requestHandler = {
   },
 
   async scheduled(event: ScheduledEvent, env: Env, _ctx: ExecutionContext): Promise<void> {
+    // The five-minute tick writes Your Table's Needs you emails and phone alerts, and nothing else.
+    if (event.cron === NEEDS_YOU_MAIL_CRON) {
+      try {
+        await sendNeedsYouMail(env.DB, (to, subject, html) => sendEmail(env, to, subject, html), env.APP_URL || 'https://www.teajia.com',
+          new Date(), (device, note) => sendApns(env, device, note));
+      }
+      catch (error) { console.error('Needs you email tick failed', error); }
+      return;
+    }
     try { await retryKeptPhotoCleanup(env.DB, env.ATLAS_BUCKET); }
     catch (error) { console.error('Private setup photo cleanup failed', error); }
     // The scheduled jobs share one allowance. Record approval before cleanup or
@@ -36517,10 +36935,48 @@ const protectedHandler = {
 
 // Production config requires the shared gate. Unit route fixtures without runtime
 // bindings retain their own local budgets; the deployed configuration is tested.
+/**
+ * Who may read a tea's source (vendor, supplier) in an answer: an owner or
+ * curate manager of the shop asked about, or platform staff. The private
+ * connector at /mcp checks its own token scopes per tool, on its own shop.
+ * Everyone else (the public, a shared link, a customer, another store) gets
+ * the answer with the source taken out. See sourceLock.ts.
+ */
+async function mayViewSource(request: Request, env: Env): Promise<boolean> {
+  const path = new URL(request.url).pathname;
+  if (sourceNeverShown(path)) return false;
+  if (path === '/mcp' || path.startsWith('/mcp/')) {
+    // The private connector's token may be a viewer's or a staff member's with
+    // read scopes, whose tools name vendors: decide by the token's own person.
+    const bearer = isAuthed(request)?.trim();
+    if (!bearer || !env.DB) return false;
+    const held = await env.DB.prepare(
+      `SELECT t.account_id, t.user_id, u.platform_role FROM mcp_tokens t JOIN users u ON u.id = t.user_id
+        WHERE t.token_hash = ? AND t.revoked_at IS NULL`
+    ).bind(await sha256Hex(bearer)).first<{ account_id: string; user_id: string; platform_role: string | null }>();
+    if (!held) return false;
+    if (held.platform_role === 'platform_owner' || held.platform_role === 'platform_admin') return true;
+    try { await requireCurateManager(env.DB, { accountId: held.account_id, userId: held.user_id }); return true; } catch { return false; }
+  }
+  const token = isAuthed(request);
+  if (!token || !env.DB) return false;
+  const ctx = await getActiveAccount(request, env);
+  if ('error' in ctx) return false;
+  if (ctx.isPlatform) return true;
+  try { await requireCurateManager(env.DB, { accountId: ctx.accountId, userId: ctx.userId }); return true; } catch { return false; }
+}
+
+const sourceLockedHandler = {
+  async fetch(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
+    const response = await protectedHandler.fetch(request, env, ctx);
+    return lockSource(response, () => mayViewSource(request, env));
+  },
+};
+
 export default {
   fetch(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
-    if (!(env as any).SHARED_ALLOWANCE && (env as any).SHARED_ALLOWANCE_REQUIRED !== 'true') return protectedHandler.fetch(request, env, ctx);
-    return guardFetch(request, env, ctx, protectedHandler, { project: 'teajia', classify: classifyTeajiaRequest }).then(response => noteAgentRefusal(request, response, env.DB, ctx));
+    if (!(env as any).SHARED_ALLOWANCE && (env as any).SHARED_ALLOWANCE_REQUIRED !== 'true') return sourceLockedHandler.fetch(request, env, ctx);
+    return guardFetch(request, env, ctx, sourceLockedHandler, { project: 'teajia', classify: classifyTeajiaRequest }).then(response => noteAgentRefusal(request, response, env.DB, ctx));
   },
   async scheduled(event: ScheduledEvent, env: Env, ctx: ExecutionContext): Promise<void> {
     if (!(env as any).SHARED_ALLOWANCE && (env as any).SHARED_ALLOWANCE_REQUIRED !== 'true') return protectedHandler.scheduled(event, env, ctx);

@@ -21,11 +21,14 @@ import {
   WisdomSubNav,
 } from './wisdomShared';
 import { EntryResearchSection } from './EntryResearchSection';
+import { ReferenceTeas } from './ReferenceFactSections';
+import { useTeasOfRecord } from './useTeasOfRecord';
 import { WisdomPublicStateGate, WisdomRelatedMaterial } from './WisdomRelatedMaterial';
 
 const StylePage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const style = findStyleById(id);
+  const teas = useTeasOfRecord('style', style?.id);
 
   const structuredData = useMemo(() => {
     if (!style) return null;
@@ -103,6 +106,8 @@ const StylePage: React.FC = () => {
       )}
 
       <EntryResearchSection entryKind="style" entryId={style.id} entry={style} />
+
+      <ReferenceTeas products={teas} />
 
       <WisdomRelatedMaterial identity={{ nodeType: 'style', nodeId: style.id }} />
       <EntryAuthorship id={style.id} />

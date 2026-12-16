@@ -71,7 +71,7 @@ export const START_WAYS: StartWay[] = [
     id: 'hosts',
     // Adrian, 2026-12-12: named for what it opens, and no "free" in its lede.
     title: 'Host a table',
-    line: 'Tools for sourcing, stock, and events',
+    line: 'A table of your own, in a space you choose',
     lede: 'Your record is yours. Keep your teas, your tables and your guests in one place.',
     action: 'Host a table',
     to: HOST_TABLE_PATH,
@@ -90,8 +90,9 @@ export const START_WAYS: StartWay[] = [
     lede: 'A host sets a table, pours a few teas and talks about them. Find one near you and take a seat.',
     action: 'See the tables',
     to: '/events',
-    photo: row('new-to-tea', 4),
-    position: '50% 50%',
+    // Adrian, 2026-12-16: the old picture was one man alone; a class at the table says it.
+    photo: '/read/porcelain-and-tea/class-at-the-table.jpg',
+    position: '50% 40%',
     things: [
       { title: 'The tables coming up', line: 'pick a day and take a seat', to: '/events', photo: row('new-to-tea', 4) },
       { title: 'The tea table', line: 'what happened at the tables', to: '/tea-table', photo: row('practice', 4), open: teaTableOpen },
@@ -110,7 +111,7 @@ export const START_WAYS: StartWay[] = [
     things: [
       { title: 'On the shelf', line: 'fine tea, old and new, found by hand', to: '/shop', photo: row('discover', 1) },
       { title: 'Lessons', line: 'what to read first', to: '/read/lessons', photo: row('discover', 2) },
-      { title: 'Come to a table', line: 'the sessions coming up', to: '/events', photo: row('discover', 3) },
+      { title: 'Come to a table', line: 'the tables coming up', to: '/events', photo: row('discover', 3) },
     ],
   },
   {
@@ -136,7 +137,7 @@ export const START_WAYS: StartWay[] = [
     lede: 'Old and rare lots found by hand, a journal for your tastings, and a chest that remembers what you have drunk.',
     action: 'Go to the shelf',
     to: '/shop',
-    photo: cover('practice'),
+    photo: '/read/porcelain-and-tea/setting-cups.jpg',
     position: '50% 50%',
     things: [
       { title: 'On the shelf', line: 'fine tea and teaware, old and new', to: '/shop', photo: row('practice', 1) },
@@ -152,8 +153,8 @@ export const START_WAYS: StartWay[] = [
     lede: 'Stories from the people who make, mend and pour. Begin with Porcelain and Tea.',
     action: 'Read Porcelain and Tea',
     to: '/read/porcelain-and-tea',
-    photo: cover('magazine'),
-    position: '50% 50%',
+    photo: '/read/porcelain-and-tea/gold-mended-bowl.jpg',
+    position: '50% 78%',
     things: [
       { title: 'Porcelain and Tea', line: 'when we repair objects, we are also repairing ourselves', to: '/read/porcelain-and-tea', photo: HOME_PHOTO.bowl },
       { title: 'Stories', line: 'ritual, atlas, tasting, leaf to liquor', to: '/read', photo: row('magazine', 1) },
@@ -175,7 +176,7 @@ export const START_WAYS: StartWay[] = [
     things: [
       { title: 'Enter the code', line: 'the six digits your host read out', to: '/join', photo: row('discover', 3) },
       { title: 'The tea table', line: 'what happened at the tables', to: '/tea-table', photo: row('practice', 4), open: teaTableOpen },
-      { title: 'Come to another table', line: 'the sessions coming up', to: '/events', photo: row('new-to-tea', 4) },
+      { title: 'Come to another table', line: 'the tables coming up', to: '/events', photo: row('new-to-tea', 4) },
     ],
   },
 ];

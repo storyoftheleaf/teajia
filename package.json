@@ -29,7 +29,6 @@
     "share:mcp": "node scripts/share-site-cards.mjs mcp.png",
     "share:site": "node scripts/share-site-cards.mjs",
     "lint:worker-types": "node --test scripts/worker-typecheck-ratchet.test.mjs && node scripts/worker-typecheck-ratchet.mjs",
-    "audit": "node scripts/audit.mjs",
     "audit:shop-catalogue": "node scripts/audit-shop-catalogue.mjs",
     "intake:findings": "node scripts/intake-findings.mjs",
     "incidents:export": "node scripts/export-incident-queue.mjs",

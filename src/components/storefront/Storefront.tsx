@@ -105,10 +105,10 @@ export const Storefront: React.FC<StorefrontProps> = ({
           It may have moved, or the link may be mistyped.
         </p>
         <Link
-          to="/find-a-table"
+          to="/tea-houses"
           className="btn-primary"
         >
-          Browse the network
+          See the tea spaces
         </Link>
       </div>
     );
@@ -221,13 +221,13 @@ export const Storefront: React.FC<StorefrontProps> = ({
       {/* Network footer */}
       <footer className="border-t border-tea-border mt-8 pt-8 pb-6 text-center">
         <p className="label-caps text-tea-text-dim mb-2">
-          Part of the Teajia network
+          Teajia
         </p>
         <Link
-          to="/find-a-table"
+          to="/tea-houses"
           className="link-text hover:text-tea-text transition-colors"
         >
-          Find another table &rarr;
+          See the tea spaces &rarr;
         </Link>
       </footer>
     </div>
@@ -273,7 +273,7 @@ const StorefrontPeopleSection: React.FC<{ people: PublicPerson[] }> = ({ people 
           ariaLabel={`${person.display_name}, at this table`}
         />
       ))}
-      <Link to="/people" className="tap-target mt-1.5 inline-flex min-h-tap items-center font-sans text-[9.5px] uppercase tracking-[0.26em] text-tea-readgold hover:text-tea-gold-lt">All people</Link>
+      <Link to="/people" className="tap-target mt-1.5 inline-flex min-h-tap items-center font-sans text-ui-11 uppercase tracking-[0.26em] text-tea-readgold hover:text-tea-gold-lt">All people</Link>
     </section>
   );
 };
@@ -494,9 +494,9 @@ const StorefrontEventsSection: React.FC<{ events: TeaEvent[] }> = ({ events }) =
                 >
                   {/* Date column */}
                   <div className="w-12 shrink-0 text-center pt-0.5">
-                    <div className="text-ui-9 tracking-caps text-tea-text-dim uppercase">{day}</div>
+                    <div className="text-ui-11 tracking-caps text-tea-text-dim uppercase">{day}</div>
                     <div className="font-display text-ui-28 text-tea-text leading-none mt-0.5">{dateNum}</div>
-                    <div className="text-ui-9 tracking-caps text-tea-text-dim mt-0.5">{month}</div>
+                    <div className="text-ui-11 tracking-caps text-tea-text-dim mt-0.5">{month}</div>
                   </div>
                   {/* Content */}
                   <div className="flex-1 min-w-0">

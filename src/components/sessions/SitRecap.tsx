@@ -1,10 +1,13 @@
 import { useId, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { SessionGuestItem, SessionPhotograph } from '../../../shared/sessionTea';
-import { sessionPhotoSrc, useRecapSeat, useSendRecapNote, type PublicRecapTea, type PublicSitRecap } from '../../lib/publicSitRecap';
+import { sessionPhotoSrc, useRecapSeat, useSendRecapNote, type PublicRecapTea, type PublicSitRecap, type SitTagOptions } from '../../lib/publicSitRecap';
+import { AddSitPhotoButton } from './AddSitPhoto';
 import { Button } from '../shared/Button';
 import { PeopleNav, StickyChrome, useReadingProgress } from '../people/immersive';
-import { pouredLabel, SectionRule, sessionDate, SessionBlock, SessionHead, SessionNote } from './SessionBlocks';
+import { NextSitRow, personLink, pouredLabel, SectionRule, sessionDate, SessionBlock, SessionHead, SessionNote } from './SessionBlocks';
+import { useContributor } from '../../hooks/useContributor';
+import { teaSpacePath } from '../../pages/teaHouses/teaSpacePath';
 import { SessionPhoto, useSessionPhotoImage, type SessionPhotoSource } from './SessionPhoto';
 import { teaTableOpen } from '../../lib/teaTable';
 import { SessionTeaRow } from './SessionTeaRow';
@@ -53,7 +56,7 @@ function TeaBlock({ tea }: { tea: PublicRecapTea }) {
   );
 }
 
-function AddYours({ slug, teas }: { slug: string; teas: { id: string; name: string }[] }) {
+function AddYours({ slug, teas, tags }: { slug: string; teas: { id: string; name: string }[]; tags?: SitTagOptions }) {
   const [open, setOpen] = useState(false);
   const [note, setNote] = useState('');
   const [teaId, setTeaId] = useState('');
@@ -70,8 +73,9 @@ function AddYours({ slug, teas }: { slug: string; teas: { id: string; name: stri
           <p className="m-0 font-display text-ui-20 leading-tight text-tea-text">What stayed with you?</p>
           <p className="m-0 font-sans text-ui-13 text-tea-text-sec">Add a note or a photograph, and say which tea</p>
         </div>
-        {!open && <Button type="button" variant="secondary" size="sm" onClick={() => setOpen(true)}>Add yours</Button>}
+        {!open && <Button type="button" variant="secondary" size="sm" onClick={() => setOpen(true)}>Add a note</Button>}
       </div>
+      <AddSitPhotoButton slug={slug} options={tags} className="mt-3" />
       {open && (send.isSuccess ? (
         <p role="status" className="mt-3 text-ui-13 text-tea-text-sec">Sent to the host. It appears here once they include it.</p>
       ) : (
@@ -92,7 +96,6 @@ function AddYours({ slug, teas }: { slug: string; teas: { id: string; name: stri
             <input type="checkbox" className="h-4 w-4 shrink-0 accent-tea-gold" checked={publicRecap} onChange={event => setPublicRecap(event.target.checked)} />
             <span>If the host includes it, show it on this public recap under my first name.</span>
           </label>
-          <p className="m-0 text-ui-12 text-tea-text-dim">To add a photograph, open the after-sit link your host sent.</p>
           {send.isError && <p role="alert" className="m-0 text-ui-13 text-tea-text-sec">Could not send your note. Try again.</p>}
           <div className="flex items-center justify-between gap-2">
             <Button type="button" variant="quiet" size="sm" onClick={() => setOpen(false)}>Cancel</Button>
@@ -114,8 +117,7 @@ export function PouredWith({ people }: { people: { name: string; slug: string | 
       {shown.map((person, index) => (
         <span key={`${person.slug ?? 'name'}-${index}`}>
           {person.slug
-            ? <Link className="tap-target text-tea-text underline decoration-tea-border underline-offset-4 hover:text-tea-gold-lt"
-                to={`/people/${encodeURIComponent(person.slug)}`}>{person.name}</Link>
+            ? <Link className={personLink} to={`/people/${encodeURIComponent(person.slug)}`}>{person.name}</Link>
             : <span className="text-tea-text">{person.name}</span>}
           {index < shown.length - 1 && ', '}
         </span>
@@ -139,6 +141,8 @@ export function SitRecap({ recap, photo, guestBook = true }: {
   const pouredWith = recap.poured_with;
   const headPeople = pouredWith ? recap.people.filter(person => person.role === 'lead_host') : recap.people;
   const progress = useReadingProgress();
+  // The host's next sit, read as their own page reads it.
+  const next = useContributor(host?.slug).data?.hosting ?? null;
   return (
     <article data-testid="sit-recap">
       {/* The bar the drawing shows: back to the host, "Session" on the right. */}
@@ -152,6 +156,12 @@ export function SitRecap({ recap, photo, guestBook = true }: {
         {lead && teaTableOpen() && <BrewingLink source={lead} />}
         <SessionHead date={sessionDate(recap.event_date)} part="Session recap" title={recap.title} people={headPeople} level="h1" />
         {pouredWith && <PouredWith people={pouredWith} />}
+        {recap.space && (
+          <p className="m-0 break-words px-6 pt-1.5 font-sans text-ui-13 text-tea-text-dim" data-testid="recap-space">
+            At{' '}
+            <Link className={personLink} to={teaSpacePath(recap.space.id)}>{recap.space.name}</Link>
+          </p>
+        )}
         {recap.note ? <SessionNote text={recap.note.text} by={recap.note.by} className="mx-6 mb-[18px] mt-4" /> : <div className="h-4" />}
       </SessionBlock>
 
@@ -176,7 +186,11 @@ export function SitRecap({ recap, photo, guestBook = true }: {
         </>
       )}
 
-      {seat.data?.seated && <AddYours slug={recap.slug} teas={seat.data.teas ?? []} />}
+      {seat.data?.seated && <AddYours slug={recap.slug} teas={seat.data.teas ?? []} tags={seat.data.tags} />}
+
+      {host && next && next.slug !== recap.slug && (
+        <div className="mt-8"><NextSitRow slug={next.slug} title={next.title} date={next.event_date} host={host.name} /></div>
+      )}
 
       {host && (
         <p className="mt-8 text-center">

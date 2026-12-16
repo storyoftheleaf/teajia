@@ -67,7 +67,7 @@ export function PeopleNav({ eyebrow, progress, backTo, chevron = true, eyebrowTo
           ? <span className="font-sans text-ui-11 uppercase tracking-[0.16em]">{backLabel}</span>
           : <span className="font-display text-ui-17 font-semibold uppercase tracking-[0.14em]">Teajia</span>}
       </Link>
-      <span className={`whitespace-nowrap font-sans text-ui-10 uppercase tracking-[0.2em] ${eyebrowTone === 'sec' ? 'text-tea-text-sec' : 'text-tea-text-dim'}`}>{eyebrow}</span>
+      <span className={`whitespace-nowrap font-sans text-ui-11 uppercase tracking-[0.2em] ${eyebrowTone === 'sec' ? 'text-tea-text-sec' : 'text-tea-text-dim'}`}>{eyebrow}</span>
       <ProgressTrack progress={progress} />
     </nav>
   );
@@ -108,13 +108,13 @@ export function HubCells({ cells, testId }: { cells: HubCell[]; testId?: string 
 export function GroupHead({ label }: { label: string }) {
   return (
     <div className="mb-1.5 mt-[38px] flex items-center gap-3.5">
-      <h2 className="font-sans text-[9.5px] font-medium uppercase tracking-[0.24em] text-tea-text-dim">{label}</h2>
+      <h2 className="font-sans text-ui-11 font-medium uppercase tracking-[0.24em] text-tea-text-dim">{label}</h2>
       <span aria-hidden="true" className="h-px flex-1 bg-tea-border" />
     </div>
   );
 }
 
-export function Kicker({ children, className = '', size = 10, dim = false }: { children: ReactNode; className?: string; size?: number; dim?: boolean }) {
+export function Kicker({ children, className = '', size = 11, dim = false }: { children: ReactNode; className?: string; size?: number; dim?: boolean }) {
   return <span className={`block font-sans uppercase tracking-[0.26em] ${dim ? 'text-tea-text-dim' : 'text-tea-readgold'} ${className}`} style={{ fontSize: size, letterSpacing: size < 10 ? '0.22em' : undefined }}>{children}</span>;
 }
 
@@ -144,7 +144,7 @@ export function RowBody({ title, dek, rubric }: { title: ReactNode; dek?: ReactN
         <span className="tj-people-title block font-display text-ui-24 leading-[1.08] transition-colors">{title}</span>
         {dek && <Dek className="mt-1">{dek}</Dek>}
       </span>
-      {rubric ? <span className="whitespace-nowrap pt-1.5 text-right font-sans text-ui-9 font-medium uppercase tracking-[0.18em] text-tea-text-dim">{rubric}</span> : <span />}
+      {rubric ? <span className="whitespace-nowrap pt-1.5 text-right font-sans text-ui-11 font-medium uppercase tracking-[0.18em] text-tea-text-dim">{rubric}</span> : <span />}
     </>
   );
 }
@@ -182,6 +182,13 @@ export function IndexRowButton({ onClick, title, dek, rubric, testId, ariaLabel 
 
 interface CoverProps {
   to: string;
+  /**
+   * `to` is a file or another site, not a page of this one (a profile's own
+   * portrait). It opens in a new tab as a plain link: handed to the router, a
+   * photograph's address is a page that does not exist, and the tap landed on
+   * "Page not found".
+   */
+  external?: boolean;
   image?: string | null;
   imageAlt?: string;
   imageOpacity?: number;
@@ -199,15 +206,15 @@ interface CoverProps {
 }
 
 /** A cover: image behind, fade into the page ground, words at the foot, a thin gold border that brightens on hover. */
-export function Cover({ to, image, imageAlt = '', imageOpacity = 1, imagePosition, fallback, height, fadeFull, children, className = '', testId, ariaLabel }: CoverProps) {
-  return (
-    <Link
-      to={to}
-      className={`tj-people-cover relative flex flex-col justify-end overflow-hidden bg-tea-surface text-tea-text ${className}`}
-      style={{ height, border: `1px solid ${GOLD_LINE}` }}
-      data-testid={testId}
-      aria-label={ariaLabel}
-    >
+export function Cover({ to, external, image, imageAlt = '', imageOpacity = 1, imagePosition, fallback, height, fadeFull, children, className = '', testId, ariaLabel }: CoverProps) {
+  const frame = {
+    className: `tj-people-cover relative flex flex-col justify-end overflow-hidden bg-tea-surface text-tea-text ${className}`,
+    style: { height, border: `1px solid ${GOLD_LINE}` },
+    'data-testid': testId,
+    'aria-label': ariaLabel,
+  };
+  const body = (
+    <>
       {image ? (
         <img src={image} alt={imageAlt} className="absolute inset-0 h-full w-full object-cover" style={{ opacity: imageOpacity, objectPosition: imagePosition ?? undefined }} />
       ) : fallback ? (
@@ -219,8 +226,11 @@ export function Cover({ to, image, imageAlt = '', imageOpacity = 1, imagePositio
         style={{ height: fadeFull ? '100%' : '56%', background: 'linear-gradient(to top, rgb(var(--tea-bg-rgb) / 1), rgb(var(--tea-bg-rgb) / 0))' }}
       />
       <span className="relative block p-6">{children}</span>
-    </Link>
+    </>
   );
+  return external
+    ? <a href={to} target="_blank" rel="noopener noreferrer" {...frame}>{body}</a>
+    : <Link to={to} {...frame}>{body}</Link>;
 }
 
 /**

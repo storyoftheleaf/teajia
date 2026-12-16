@@ -74,14 +74,12 @@ export interface ShopBarHead {
   stores?: { options: Option[]; active: string; label: string; pick: (id: string) => void };
   /** The Saved shelf's drawer: "All likes" (id `''`) and the person's collections. */
   saved?: { options: Option[]; active: string; pick: (id: string) => void; make?: () => void };
-  /** The site's one search (GlobalSearch), for the phone's shop line on a shelf without its own. */
-  find?: () => void;
 }
 
 /** Shop.tsx provides the head; the shelf that is showing reads it and draws the bar. */
 export const ShopBarHeadContext = createContext<ShopBarHead | null>(null);
 
-const CAPS = 'text-ui-10 uppercase tracking-[0.15em]';
+const CAPS = 'text-ui-11 uppercase tracking-[0.15em]';
 const tone = (on: boolean) => (on ? 'text-tea-gold' : 'text-tea-text-sec hover:text-tea-text');
 const count = (n: number) => (
   <span className="cta-solid absolute right-0 top-2 flex h-4 w-4 items-center justify-center rounded-full text-ui-9 font-bold">{n > 9 ? '9+' : n}</span>
@@ -138,27 +136,6 @@ const ReadoutToggle: React.FC<{ label: string; value: string; toggle: ShopBarTog
 );
 
 type DrawerId = 'search' | 'filter' | 'price' | 'saved';
-
-/** The shop's line on a phone: the upper storey of the bottom bar (`.nav-storey`,
- *  the same storey a tea page's order bar sits in), so search and filters are
- *  under the thumb. Search opens the shelf's own search where it has one, and
- *  the site's search elsewhere; the glyph opens the filters drawer. */
-const ShopStorey: React.FC<{ onSearch?: () => void; onFilter?: () => void; marked: number }> = ({ onSearch, onFilter, marked }) => (
-  <div className="nav-storey commerce-price-surface dark z-nav flex lg:hidden" data-testid="shop-storey">
-    {onSearch ? (
-      <button type="button" onClick={onSearch} className="shop-storey-search flex min-h-tap min-w-0 flex-1 items-center gap-3 text-left text-tea-text-sec">
-        <Icons.Search className="h-5 w-5 shrink-0" aria-hidden="true" />
-        <span className="min-w-0 truncate font-display text-ui-17">Search the shop</span>
-      </button>
-    ) : <span className="flex-1" />}
-    {onFilter && (
-      <button type="button" onClick={onFilter} aria-label="Filter the shop" className={`shop-storey-filter relative flex min-h-tap min-w-tap shrink-0 items-center justify-center ${tone(marked > 0)}`}>
-        <Icons.Filter className="h-5 w-5" aria-hidden="true" />
-        {marked > 0 && count(marked)}
-      </button>
-    )}
-  </div>
-);
 
 /** A mark on the resting row. Open, it is gold and reads as the way to close its drawer. */
 const DrawerMark: React.FC<{
@@ -243,7 +220,7 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
     filter: (
       <div className="flex w-full flex-wrap gap-px bg-tea-border lg:w-auto">
         {choices.map(choice => <ReadoutMenu key={choice.name} choice={choice} />)}
-        {filters?.saved && <ReadoutToggle label="Only" value="Likes" toggle={filters.saved} />}
+        {filters?.saved && <ReadoutToggle label="Only" value="Kept" toggle={filters.saved} />}
         {filters?.bought && <ReadoutToggle label="Only" value="Bought" toggle={filters.bought} testId="shop-bought-toggle" />}
         {review && <ReadoutToggle label="Show" value="Unpublished" toggle={{ on: review.unpublished, set: review.set }} />}
       </div>
@@ -258,7 +235,7 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
               aria-pressed={option.code === currency}
               title={option.label}
               onClick={() => setCurrency(option.code)}
-              className={`relative inline-flex h-11 shrink-0 items-center text-ui-10 uppercase tracking-[0.12em] transition-colors ${tone(option.code === currency)}`}
+              className={`relative inline-flex h-11 shrink-0 items-center text-ui-11 uppercase tracking-[0.12em] transition-colors ${tone(option.code === currency)}`}
             >
               {option.code}
               {option.code === currency && <span aria-hidden="true" className="absolute inset-x-0 bottom-2 h-px bg-tea-gold" />}
@@ -289,7 +266,7 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
                 type="button"
                 aria-pressed={filters.weight.value === grams}
                 onClick={() => filters.weight.set(grams)}
-                className={`num min-h-tap px-2.5 text-ui-10 uppercase tracking-wider transition-colors ${
+                className={`num min-h-tap px-2.5 text-ui-11 uppercase tracking-wider transition-colors ${
                   filters.weight.value === grams ? 'bg-tea-gold/10 text-tea-gold' : 'text-tea-text-sec hover:text-tea-text'
                 }`}
               >
@@ -342,7 +319,7 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
                   role="tab"
                   aria-selected={on}
                   onClick={() => head.onTab(tab.id)}
-                  className={`min-w-0 shrink-0 px-1 text-ui-9 uppercase tracking-[0.06em] transition-colors min-[360px]:px-1.5 min-[390px]:text-ui-10 min-[390px]:tracking-[0.08em] sm:px-4 lg:px-6 ${index > 0 ? 'border-l border-tea-border' : ''} ${
+                  className={`min-w-0 shrink-0 px-0.5 text-ui-11 uppercase tracking-[0.02em] transition-colors min-[360px]:px-1.5 min-[390px]:tracking-[0.08em] sm:px-4 lg:px-6 ${index > 0 ? 'border-l border-tea-border' : ''} ${
                     on ? 'bg-tea-gold/10 text-tea-gold' : 'text-tea-text-sec hover:text-tea-text'
                   }`}
                 >
@@ -376,7 +353,7 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
           className="group ml-0.5 inline-flex h-11 shrink-0 items-center"
         >
           <span
-            className={`num inline-flex h-8 items-center gap-1 rounded-md border px-1.5 text-ui-10 uppercase tracking-[0.04em] transition-colors sm:px-2.5 ${
+            className={`num inline-flex h-8 items-center gap-1 rounded-md border px-1.5 text-ui-11 uppercase tracking-[0.04em] transition-colors sm:px-2.5 ${
               drawer === 'price' ? 'border-tea-gold bg-tea-gold/10 text-tea-gold' : 'border-tea-border text-tea-text group-hover:border-tea-gold'
             }`}
           >
@@ -406,13 +383,6 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
           <div className="h-2" />
         </div>
       </div>
-      {head && (
-        <ShopStorey
-          onSearch={filters ? () => { setShown('search'); setDrawer('search'); } : head.find}
-          onFilter={!saved && hasCells ? () => toggle('filter') : undefined}
-          marked={narrowed}
-        />
-      )}
     </div>
   );
 };

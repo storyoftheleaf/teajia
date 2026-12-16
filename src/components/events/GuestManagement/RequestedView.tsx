@@ -1,7 +1,7 @@
 import React from 'react';
 import { Bookmark } from 'lucide-react';
 import type { EventAttendee, TeaEvent } from '../../../types/events';
-import { formatEventDate } from './helpers';
+import { formatEventDate, formatTime } from './helpers';
 import HostedByFoot from './HostedByFoot';
 import { AskForATea } from '../AskForATea';
 
@@ -28,6 +28,8 @@ const RequestedView: React.FC<RequestedViewProps> = ({ attendee, event }) => {
             {formatEventDate(event.eventDate, event.timezone)}
           </p>
           <h1 className="font-serif text-2xl text-tea-text mb-2">{event.title}</h1>
+          {/* The hour too, as the confirmed and waiting-list passes say it: this is the page the guest keeps while they wait. */}
+          <p className="text-sm text-tea-gold" data-testid="requested-time">{formatTime(event.eventDate, event.timezone)}</p>
           {event.areaHint && (
             <p className="text-sm text-tea-text-sec mt-1">{event.areaHint}</p>
           )}

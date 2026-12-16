@@ -61,7 +61,7 @@ test('opens the exact reviewed profile offer and keeps collection, hosting and B
   const sale = page.getByRole('region', { name: 'Teas for sale' });
   await expect(sale.getByText(/50 g available · USD\s25\.00/)).toBeVisible();
   await expect(page.getByRole('link', { name: 'Open the collection Four teas I return to' })).toHaveAttribute('href', '/c/lin-collection');
-  const sessions = page.getByRole('region', { name: 'Sessions' });
+  const sessions = page.getByRole('region', { name: 'Tables' });
   await expect(sessions.getByText('Spring tea sit', { exact: true })).toBeVisible();
   await expect(sessions.getByRole('link', { name: 'Ask for a seat' })).toHaveAttribute('href', '/event/spring-sit');
   await page.screenshot({ path: testInfo.outputPath('profile.png'), fullPage: true });

@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-12-03T04:49:33.503Z",
+  "composedAt": "2026-12-16T00:36:01.776Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,7 +11,9 @@
     "form": "Tuan Cha",
     "year": 1960,
     "origin": "Guangxi, China",
-    "leftOutNameWords": [],
+    "nameNotes": [
+      "Tuan Cha means round pressed tea; this one is a flat 100 g puck with no hollow."
+    ],
     "stockGrams": 368,
     "pricePerGramUsd": 7.19,
     "tags": []
@@ -21,11 +23,18 @@
     "paragraphs": [
       {
         "layer": "place",
-        "text": "This is [Liu Bao](liu-bao:definition), a [dark tea](dark:definition) from Guangxi, in the south of China. Like every dark tea, its leaf is heaped warm and damp after it is made so that microbes can slowly darken and change it, and then it is packed away to age. The tea takes its name from the town of Liubao in [Cangwu](guangxi:wuzhou-and-cangwu), a county under the city of Wuzhou. The area has a warm, wet [monsoon climate](guangxi:land-and-climate), and the trade links that steady damp warmth to the way Liu Bao ages slowly in cool storehouses. That is part of why the tea is made there and not just anywhere."
+        "label": "The place",
+        "text": "This tea comes from Guangxi, the region of southern China whose famous dark tea is Liu Bao. The name belongs to Liubao, a town in [Cangwu, a county under Wuzhou](guangxi:wuzhou-and-cangwu), the city in eastern Guangxi that anchors the trade. Wuzhou sits near the Tropic of Cancer in warm, wet hills and forest, and the trade ties that [damp, steady warmth](guangxi:land-and-climate) to the slow way Liu Bao ages, because the microbes that shape a dark tea like it. For generations the tea went down the river and out by sea to [the tin mines of Malaya](liu-bao:nanyang-trade), where Chinese miners drank it far from home."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "[Liu Bao](liu-bao:definition) is a [dark tea](dark:definition), so after the leaf is made it is piled, and warmth, moisture and microbes turn it darker before it is packed away to age. Tuan cha means round pressed tea, and this one is a flat puck with no hollow at its centre. It was pressed in 1960, a couple of years after the Wuzhou tea factory worked out [cold water piling](liu-bao:making-factory), in which the leaf is wetted, heaped at a modest warmth and turned until it darkens. A 2022 study of that [piling](liu-bao:making-factory-why) found polyphenols falling while theabrownin, a brown pigment, rose, which is the chemistry behind the darkening."
       },
       {
         "layer": "age",
-        "text": "This tea was made in 1960 and pressed as Tuan Cha (團茶), round pressed tea, here a flat 100 g puck with no hollow underneath. The trade counts a Liu Bao as [aged](liu-bao:age-aged) after about ten years, and it holds that the way a tea was stored matters as much as how long it was kept."
+        "label": "The years",
+        "text": "66 years have passed since this puck was pressed. The trade counts a Liu Bao as [aged](liu-bao:age-aged) after about ten, and the trade holds that how a tea was kept matters as much as how long. It was made in hard years for the style. From the late 1930s [war and blockade cut the river trade](liu-bao:history), and in the decades after, production fell further as the planned economy changed who could buy and sell tea."
       }
     ],
     "notice": {
@@ -34,19 +43,13 @@
       "text": "A deep red, thick cup with woody, herbal and betel nut notes; tea several decades old is often described with ginseng and camphor."
     },
     "missing": [
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
-    {
-      "claimId": "liu-bao:definition",
-      "rev": 1
-    },
-    {
-      "claimId": "dark:definition",
-      "rev": 1
-    },
     {
       "claimId": "guangxi:wuzhou-and-cangwu",
       "rev": 1
@@ -56,7 +59,31 @@
       "rev": 1
     },
     {
+      "claimId": "liu-bao:nanyang-trade",
+      "rev": 2
+    },
+    {
+      "claimId": "liu-bao:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "dark:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-bao:making-factory",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-bao:making-factory-why",
+      "rev": 2
+    },
+    {
       "claimId": "liu-bao:age-aged",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-bao:history",
       "rev": 1
     },
     {
@@ -66,5 +93,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-12-03T05:29:41.965Z"
+  "approvedAt": "2026-12-16T00:36:27.757Z"
 }

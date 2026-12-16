@@ -25,6 +25,8 @@ export interface HostCreditLine {
   shop_name: string | null;
   event_id: string;
   event_title: string | null;
+  /** On a host's own lines: the table is one their page /account/host/:id opens. */
+  own_table?: boolean;
   tea_name: string | null;
   basis_amount: number;
   basis_currency: string;

@@ -14,6 +14,7 @@ import { Button } from '../components/shared/Button';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import { anyoneHostsOpen } from '../lib/anyoneHosts';
 import { HostTableAfter } from '../components/host/HostTableAfter';
+import { HostTableReading } from '../components/host/HostTableReading';
 import { HostTableGuests } from '../components/host/HostTableGuests';
 import { HostTableHeader } from '../components/host/HostTableHeader';
 import { HostTeaPicker } from '../components/host/HostTeaPicker';
@@ -26,6 +27,8 @@ import {
 } from '../components/host/hostTableParts';
 import { useAuth } from '../hooks/useAuth';
 import { useStepParam } from '../hooks/useStepParam';
+import { useAdminBack } from '../admin/hooks/useAdminBack';
+import { Icons } from '../components/Icons';
 import { api, hasToken } from '../lib/api';
 import { authPagePath } from '../lib/authNavigation';
 import { fewHostsOpen } from '../lib/fewHosts';
@@ -39,15 +42,23 @@ const PourView = lazy(() => import('../admin/views/PourView'));
 const PART_NAMES: Record<HostTablePart, string> = { guests: 'Guests', teas: 'Teas', way: 'The way in', after: 'After' };
 const PART_COMPONENTS: Record<HostTablePart, (props: HostTablePartProps) => ReactElement> = {
   guests: HostTableGuests,
-  teas: HostTeaPicker,
+  teas: TeasAndReading,
   way: WalkthroughEditor,
   after: HostTableAfter,
 };
+
+/** The teas, then the piece to read before coming: what a guest meets on the invitation. */
+function TeasAndReading(props: HostTablePartProps) {
+  return <div className="space-y-8"><HostTeaPicker {...props} /><HostTableReading tableId={props.tableId} /></div>;
+}
 
 export default function HostedTablePage() {
   if (!fewHostsOpen()) return <SiteNotFound />;
   return <OwnTable />;
 }
+
+/** How often a host's open table reads its guests again. */
+const TABLE_LIVE_MS = 15_000;
 
 function OwnTable() {
   const { id = '' } = useParams();
@@ -59,9 +70,13 @@ function OwnTable() {
     queryFn: () => api.tables.get(id),
     enabled: signedIn && isSessionReady && Boolean(id),
     ...PART_QUERY,
+    // Who is going, live while the host has the table open (Adrian, 2026-12-15:
+    // "you should be able to real time and live see who's going").
+    refetchInterval: TABLE_LIVE_MS,
   });
   const view = partView(table);
   const [pouring] = useStepParam('pour');
+  const back = useAdminBack('/account/host');
 
   if (!signedIn) return <Navigate replace to={authPagePath('signin', pathname + search)} />;
   if (!id || view.state === 'closed' || (table.error as { status?: number } | null)?.status === 403) return <SiteNotFound />;
@@ -72,6 +87,7 @@ function OwnTable() {
   else content = <TableParts tableId={id} detail={view.data} />;
   return (
     <main className="mx-auto w-full max-w-lg px-4 pt-6 pb-nav" data-host-page="table">
+      <Button variant="quiet" size="sm" onClick={back} icon={<Icons.Back className="w-4 h-4" />} className="mb-3">Back</Button>
       {content}
     </main>
   );

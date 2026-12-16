@@ -55,6 +55,12 @@ export const HEADING = 'font-display text-ui-20 leading-[1.3] tracking-[0.01em]'
 export const BODY = TYPOGRAPHY_CLASSES.bodyLight;
 
 /**
+ * Long reading on a tea's page: About this tea and the Wisdom under it share
+ * one size and line spacing (Adrian, 2026-12-15: the two did not match).
+ */
+export const READING = 'type-reading';
+
+/**
  * The micro-caps marker. 11px at 0.08em.
  *
  * Deliberately not TYPOGRAPHY_CLASSES.label, which tracks at 1.2px (0.109em on

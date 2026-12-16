@@ -16,6 +16,7 @@ import { createMemberRecordsApi, createCompassInviteApi } from './memberRecordsA
 export type { ReceivedTeaCard, PrivateSessionReflection } from './memberRecordsApi';
 import type { VendorProductSale } from './vendorSalesTypes';
 export type { VendorProductSale } from './vendorSalesTypes';
+import type { FreightBill } from './logisticsTypes';
 import type { LogisticsAddress, LogisticsAddressInput, LogisticsTracking, LogisticsService, LogisticsServiceInput, LogisticsOrder, LogisticsOrderInput, LogisticsShipment, LogisticsShipmentInput, LogisticsShipmentUpdate, LogisticsReceiveInput, StudioReceiptReferral, StudioReceiptReferralInput } from './logisticsTypes';
 import type { InventoryReceipt } from '../admin/types';
 import { requestPolicy, waitForRetry, READ_BUDGET_MS, TIMEOUT_RETRY_MAX } from './apiTransport';
@@ -1872,7 +1873,7 @@ export const api = {
         body: JSON.stringify({ currentPassword, newPassword }),
       });
     },
-    updateProfile: async (data: { name?: string; email?: string; username?: string | null; phone?: string }) => {
+    updateProfile: async (data: { name?: string; email?: string; username?: string | null; phone?: string; email_code?: string }) => {
       return authedFetch(`${API_URL}/api/auth/profile`, {
         method: 'PUT',
         body: JSON.stringify(data),
@@ -2435,6 +2436,8 @@ export const api = {
     save: async (id: string | null, data: Record<string, unknown>): Promise<ShippingRoute> =>
       authedFetch(`${API_URL}/api/shipping-routes${id ? `/${id}` : ''}`, { method: id ? 'PUT' : 'POST', body: JSON.stringify(data) }),
     remove: async (id: string): Promise<{ removed: boolean }> => authedFetch(`${API_URL}/api/shipping-routes/${id}`, { method: 'DELETE' }),
+    /** Every freight bill recorded on the account, newest first (the logistics map reads these). */
+    bills: async (): Promise<FreightBill[]> => authedFetch(`${API_URL}/api/freight-bills`),
   },
 
   /** The Supplier sheet: rename a supplier everywhere (preview, then apply) and read its freight bills. */
@@ -2797,8 +2800,9 @@ export const api = {
       const res = await fetchWithTimeout(`${API_URL}/api/events`);
       return handleResponse(res);
     },
-    getPublic: async (slug: string) => {
-      const res = await fetchWithTimeout(`${API_URL}/api/events/${slug}/public`);
+    /** `seat` is this device's own guest link for the table: with a confirmed seat the answer adds the first names at it. */
+    getPublic: async (slug: string, seat?: string | null) => {
+      const res = await fetchWithTimeout(`${API_URL}/api/events/${slug}/public${seat ? `?seat=${encodeURIComponent(seat)}` : ''}`);
       return handleResponse(res);
     },
     /** Fetch the public post-session recap for a completed event (no auth required). */
@@ -3398,6 +3402,7 @@ export const api = {
       });
       if (!res.ok) {
         const error = await res.json().catch(() => null) as { error?: string } | null;
+        if (res.status === 429) throw new Error('Too many tries in a short time. Your basket is still here. Wait a minute, then send it again.');
         throw new Error(error?.error || 'Your order request could not be saved. Please try again.');
       }
       const saved = await res.json();
@@ -3641,6 +3646,7 @@ export const api = {
     mainPage: async (slug: string) => handleResponse(await fetchWithTimeout(`${API_URL}/api/s/${encodeURIComponent(slug)}/tasting-excerpts`)),
     list: async (productId: string) => handleResponse(await fetchWithTimeout(`${API_URL}/api/products/${encodeURIComponent(productId)}/impressions`)),
   },
+  peopleFound: async (productId: string): Promise<{ found: { part: string; term: string }[] }> => handleResponse(await fetchWithTimeout(`${API_URL}/api/products/${encodeURIComponent(productId)}/people-found`)), // tastingFound.ts
 
   wisdomVerifications: {
     get: (accountId: string, entryKind: WisdomEntryKind, entryId: string): Promise<WisdomVerificationReceipt | null> =>

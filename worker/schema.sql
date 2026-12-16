@@ -42,6 +42,7 @@ CREATE TABLE IF NOT EXISTS accounts (
     -- worker/src/shippingRate.ts and migration 0009.
     default_shipping_rate_per_kg REAL,
     default_shipping_rate_currency TEXT,
+    default_freight_service_id TEXT,
     -- BYOK: per-account OpenAI API key. Encrypted with AES-GCM in the worker
     -- via KEY_ENCRYPTION_SECRET (see migration 065). Plaintext is never stored.
     openai_api_key_encrypted TEXT,
@@ -100,6 +101,12 @@ CREATE TABLE IF NOT EXISTS products (
     type TEXT NOT NULL,
     classification TEXT,
     cultivar TEXT,
+    plant_kind TEXT CHECK (plant_kind IS NULL OR plant_kind IN ('mother_tree', 'single_bush', 'old_tree', 'wild', 'garden')),
+    plant_kind_source TEXT CHECK (plant_kind_source IS NULL OR plant_kind_source IN ('seller', 'checked')),
+    plant_age_years INTEGER CHECK (plant_age_years IS NULL OR plant_age_years > 0),
+    plant_age_source TEXT CHECK (plant_age_source IS NULL OR plant_age_source IN ('seller', 'checked')),
+    place_mountain TEXT,
+    place_mountain_source TEXT CHECK (place_mountain_source IS NULL OR place_mountain_source IN ('seller', 'checked')),
     form TEXT,
     given_name TEXT,
     chinese_name TEXT,
@@ -1104,6 +1111,13 @@ CREATE TABLE IF NOT EXISTS tea_compass_entries (
   discount_percent REAL CHECK (discount_percent IS NULL OR discount_percent BETWEEN 0 AND 100),
   quote_id TEXT REFERENCES curate_quotes(id),
   route_quotes TEXT,
+  plant_kind TEXT CHECK (plant_kind IS NULL OR plant_kind IN ('mother_tree', 'single_bush', 'old_tree', 'wild', 'garden')),
+  plant_kind_source TEXT CHECK (plant_kind_source IS NULL OR plant_kind_source IN ('seller', 'checked')),
+  plant_age_years INTEGER CHECK (plant_age_years IS NULL OR plant_age_years > 0),
+  plant_age_source TEXT CHECK (plant_age_source IS NULL OR plant_age_source IN ('seller', 'checked')),
+  place_mountain TEXT,
+  place_mountain_source TEXT CHECK (place_mountain_source IS NULL OR place_mountain_source IN ('seller', 'checked')),
+  photo_roles TEXT,
   journey_id TEXT,
   visit_id TEXT,
   import_item_id TEXT,
@@ -4718,3 +4732,87 @@ CREATE TABLE IF NOT EXISTS gathering_pourer_teas (
 CREATE INDEX IF NOT EXISTS idx_gathering_pourer_teas_pourer ON gathering_pourer_teas(pourer_id);
 CREATE INDEX IF NOT EXISTS idx_gathering_pourer_teas_event ON gathering_pourer_teas(event_id);
 ALTER TABLE gathering_pourers ADD COLUMN whatsapp TEXT;
+
+-- 0181: a Curate tea's plant and place follow it to its shop record.
+CREATE TRIGGER IF NOT EXISTS curate_plant_place_to_product
+AFTER UPDATE OF plant_kind, plant_kind_source, plant_age_years, plant_age_source, place_mountain, place_mountain_source ON tea_compass_entries
+BEGIN
+  UPDATE products SET
+    plant_kind = NEW.plant_kind, plant_kind_source = NEW.plant_kind_source,
+    plant_age_years = NEW.plant_age_years, plant_age_source = NEW.plant_age_source,
+    place_mountain = NEW.place_mountain, place_mountain_source = NEW.place_mountain_source
+  WHERE account_id = NEW.account_id AND (source_compass_entry_id = NEW.id OR id = NEW.draft_product_id);
+END;
+
+-- 0186: a Curate tea's vendor follows it to its shop record.
+CREATE TRIGGER IF NOT EXISTS curate_vendor_to_product
+AFTER UPDATE OF vendor_id, linked_customer_id ON tea_compass_entries
+WHEN COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')) IS NOT NULL
+ AND COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, ''))
+     IS NOT COALESCE(NULLIF(OLD.linked_customer_id, ''), NULLIF(OLD.vendor_id, ''))
+BEGIN
+  UPDATE products SET
+    updated_at = datetime('now'),
+    vendor_id = COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')),
+    vendor = COALESCE((SELECT c.name FROM customers c WHERE c.id = COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')) AND c.account_id = NEW.account_id), vendor)
+  WHERE account_id = NEW.account_id
+    AND (source_compass_entry_id = NEW.id OR id = NEW.draft_product_id)
+    AND (vendor_id IS NULL OR vendor_id = '' OR vendor_id = COALESCE(NULLIF(OLD.linked_customer_id, ''), NULLIF(OLD.vendor_id, '')));
+END;
+
+-- Transit inbox for Adrian's shares, and the trace of AR Create hand-overs (migration 0190, worker/src/keptInbox.ts).
+CREATE TABLE IF NOT EXISTS kept_inbox (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  account_id TEXT,
+  kind TEXT NOT NULL CHECK (kind IN ('words', 'chat', 'photo', 'film', 'link')),
+  words TEXT,
+  media_url TEXT,
+  about_json TEXT NOT NULL DEFAULT '[]',
+  said_where TEXT,
+  said_at TEXT,
+  kept_by_token TEXT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  taken_at TEXT,
+  ar_source_id TEXT,
+  ar_source_hash TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_kept_inbox_waiting ON kept_inbox(user_id, taken_at, created_at);
+
+CREATE TABLE IF NOT EXISTS ar_handoffs (
+  id TEXT PRIMARY KEY,
+  account_id TEXT NOT NULL,
+  user_id TEXT NOT NULL,
+  teajia_kind TEXT NOT NULL,
+  teajia_id TEXT NOT NULL,
+  ar_source_id TEXT NOT NULL,
+  ar_source_hash TEXT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_ar_handoffs_teajia ON ar_handoffs(teajia_kind, teajia_id);
+CREATE INDEX IF NOT EXISTS idx_ar_handoffs_source ON ar_handoffs(ar_source_id);
+
+-- Migration 0191: what the owner fills in on the logistics map (not rates).
+CREATE TABLE IF NOT EXISTS logistics_map_fills (
+  account_id TEXT NOT NULL,
+  fill_key TEXT NOT NULL,
+  value_json TEXT NOT NULL,
+  updated_by TEXT,
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (account_id, fill_key)
+);
+-- A film a member photograph carries: a YouTube id or a file beside it (migration 0192, worker/src/familyPhotoStore.ts).
+ALTER TABLE member_photographs ADD COLUMN film_youtube_id TEXT;
+ALTER TABLE member_photographs ADD COLUMN film_key TEXT;
+
+-- 0193: "Write it now" requests for a tea's About this tea (Tea Wisdom entry).
+CREATE TABLE IF NOT EXISTS wisdom_entry_requests (
+  account_id TEXT NOT NULL,
+  product_id TEXT NOT NULL,
+  requested_by TEXT,
+  requested_at TEXT NOT NULL DEFAULT (datetime('now')),
+  list_when_ready INTEGER NOT NULL DEFAULT 1,
+  done_at TEXT,
+  PRIMARY KEY (account_id, product_id)
+);
+CREATE INDEX IF NOT EXISTS idx_wisdom_entry_requests_open ON wisdom_entry_requests(account_id, done_at);

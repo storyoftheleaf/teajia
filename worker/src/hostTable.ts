@@ -18,6 +18,8 @@ export type HostedTableInput = {
   area?: string | null;
   /** Made unseen (draft), for a table that waits on a space owner's yes (teaSpaceAsks.ts). */
   held?: boolean;
+  /** A table the host poured before Teajia (Adrian, 2026-12-16): a day already past, made finished. */
+  past?: boolean;
   appOrigin: string;
 };
 
@@ -38,7 +40,7 @@ function localTimestamp(format: Intl.DateTimeFormat, instant: number): string {
  * host's copy of a table (same table again) both read it, so a host cannot
  * make by one door a table the other refuses (A11-3).
  */
-export function tableInstant(date: string, time: string, timezone: string): Date | HostedTableRefusal {
+export function tableInstant(date: string, time: string, timezone: string, past = false): Date | HostedTableRefusal {
   const wallTime = `${date}T${time}:00`;
   const wallMs = Date.parse(`${wallTime}Z`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(wallMs)
@@ -56,7 +58,9 @@ export function tableInstant(date: string, time: string, timezone: string): Date
   } catch {
     return refuse('hosted_table_timezone', 'Give the time zone the table is in.');
   }
-  if (date < localTimestamp(format, Date.now()).slice(0, 10)) {
+  const today = localTimestamp(format, Date.now()).slice(0, 10);
+  if (past && date > today) return refuse('hosted_table_future_day', 'An earlier table is on a day already past.');
+  if (!past && date < today) {
     return refuse('hosted_table_past_day', 'Choose today or a later day for the table.');
   }
 
@@ -109,7 +113,7 @@ export async function createHostedTable(db: D1Database, input: HostedTableInput)
   if (!Number.isInteger(seats) || seats < 1 || seats > 40) {
     return refuse('hosted_table_seats', 'Seats are a whole number from 1 to 40.');
   }
-  const instant = tableInstant(date, time, timezone);
+  const instant = tableInstant(date, time, timezone, Boolean(input.past));
   if ('refused' in instant) return instant;
 
   let title = input.name?.trim();
@@ -130,6 +134,6 @@ export async function createHostedTable(db: D1Database, input: HostedTableInput)
     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'unlisted', 0, ?, ?,
       60, 'private_tasting', 'private', 'draft', datetime('now'), datetime('now'))
   `).bind(id, accountId, hostUserId, title, slug, instant.toISOString(), timezone, seats, door, door === 'link' ? 0 : 1,
-    input.area ?? null, ...(input.held ? ['draft', 'draft'] : ['active', 'published'])).run();
+    input.area ?? null, ...(input.held ? ['draft', 'draft'] : input.past ? ['active', 'completed'] : ['active', 'published'])).run();
   return { id, slug, link: `${appOrigin}/event/${slug}` };
 }

@@ -38,6 +38,8 @@ export const SendNextMove: React.FC<{ send: SendSummary }> = ({ send }) => {
     setAsking(null);
     queryClient.invalidateQueries({ queryKey: ['sends'] });
     queryClient.invalidateQueries({ queryKey: ['send-claims', send.id] });
+    // The record open beside it holds the same money: it must stop saying "reported, waiting for you".
+    queryClient.invalidateQueries({ queryKey: ['send-record', send.kind, send.id] });
   };
   const run = async (work: () => Promise<unknown>) => {
     setBusy(true);

@@ -40,7 +40,7 @@ import { useSampleUse } from './sampleUse';
 import { saveCurateTasting } from '../../lib/curateTastingSave';
 import { tastingToOpenWith } from '../tasting/tastingOpenData';
 import { curateShelfPreview } from './curatePricing';
-import { useRates, useShopFreightDefault } from '../../admin/hooks/useAdminData';
+import { useRates, useNewTeaFreight } from '../../admin/hooks/useAdminData';
 
 type ParseableField = 'type' | 'form' | 'year' | 'season' | 'storage' | 'region';
 
@@ -111,7 +111,7 @@ function RetailPricePreview({
   currency: string;
 }) {
   const { data: rates } = useRates();
-  const shopFreight = useShopFreightDefault();
+  const shopFreight = useNewTeaFreight();
   const sym = CURRENCY_SYMBOLS[currency] || currency;
   const preview = curateShelfPreview({
     costAmount, grams, currency, rates, shopFreightPerKgUsd: shopFreight.perKgUsd,

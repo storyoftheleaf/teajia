@@ -118,7 +118,7 @@ export const SendRecordBody: React.FC<{ record: SendRecord; className?: string; 
           {money.payments.map((p, index) => (
             <p key={index} className="num text-ui-12 text-tea-text-sec">
               {usd(p.amount_usd)} {p.status === 'confirmed' ? 'received' : p.status === 'rejected' ? 'turned down' : 'reported'}
-              {p.by === 'customer' ? ' by them' : ''}{p.method ? ` by ${p.method}` : ''}
+              {p.by === 'customer' && p.status !== 'confirmed' ? ' by them' : ''}{p.method ? ` by ${p.method}` : ''}
               {p.claimed_at ? `, ${when(p.claimed_at)}` : ''}
             </p>
           ))}

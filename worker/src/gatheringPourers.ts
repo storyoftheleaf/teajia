@@ -12,9 +12,11 @@
 //
 // Guard: worker/tests/gathering-pourers.test.ts.
 
+import { ensureFamilyPage } from './familyPages';
 import { tableWallTime } from './hostTable';
 import { readShownSpace } from './teaSpacePages';
 import { CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL } from './sessionHost';
+import { publishedPageOf } from './sitDoors';
 import { readPersonalTeaMoney } from '../../src/lib/personalTeaMoney';
 import type { PublicSessionTea } from '../../shared/sessionTea';
 
@@ -31,6 +33,10 @@ export type PourInvite = {
   over: boolean;
   invited_name: string | null;
   host: string | null;
+  /** The host's own page, only when it is published. */
+  host_slug: string | null;
+  /** The gathering's own page, only for a table people can find without being sent its link. */
+  slug: string | null;
   title: string;
   words: string | null;
   date: string;
@@ -99,6 +105,7 @@ type InviteRow = {
   timezone: string | null; timing_kind: string | null; session_flow: string | null; pourers_by: string | null;
   area_hint: string | null; location_id: string | null; flyer_image_url: string | null;
   lifecycle_status: string | null; ev_status: string | null; host: string | null;
+  slug: string | null; public_visibility: string | null; door: string | null;
 };
 
 async function inviteRow(db: D1Database, token: string): Promise<InviteRow | null> {
@@ -107,7 +114,8 @@ async function inviteRow(db: D1Database, token: string): Promise<InviteRow | nul
     SELECT p.id, p.status, p.invited_name, p.user_id, p.invited_by_user_id, p.arrive_from, p.arrive_until, p.needs,
            e.title, e.subtitle, e.description, e.event_date, e.event_end_date, e.timezone, e.timing_kind,
            e.session_flow, e.pourers_by, e.area_hint, e.location_id, e.flyer_image_url,
-           e.lifecycle_status, e.status AS ev_status, NULLIF(TRIM(u.name), '') AS host
+           e.lifecycle_status, e.status AS ev_status, NULLIF(TRIM(u.name), '') AS host,
+           e.slug, e.public_visibility, e.door
       FROM gathering_pourers p
       JOIN events e ON e.id = p.event_id AND e.account_id = p.event_account_id
       LEFT JOIN users u ON u.id = p.invited_by_user_id
@@ -144,11 +152,17 @@ export async function readPourInvite(db: D1Database, token: string, viewerUserId
   const timingKind = row.timing_kind === 'timetable' || row.timing_kind === 'free_flow' ? row.timing_kind : null;
   const answered = row.status === 'yes' || row.status === 'no';
   const photo = (space?.photos ?? []).map(String).find(url => !/\.(mp4|mov|webm)(\?|$)/i.test(url)) ?? row.flyer_image_url ?? null;
+  const hostPage = await publishedPageOf(db, row.invited_by_user_id);
+  // A table reached only by the link its host sends keeps that link: the invite never hands it on.
+  const findable = row.ev_status === 'active' && row.lifecycle_status === 'published'
+    && (row.public_visibility === 'public' || row.door === 'open');
   return {
     status: row.status,
     over: isOver(row, now),
     invited_name: row.invited_name,
     host: row.host,
+    host_slug: hostPage?.slug ?? null,
+    slug: findable && row.slug ? row.slug : null,
     title: row.title,
     words: (row.subtitle ?? '').trim() || (row.description ?? '').trim() || null,
     date: wall.date,
@@ -209,6 +223,9 @@ export async function answerPourInvite(
   // The name they give is theirs from now on, only where the account has none yet.
   if (name) statements.push(db.prepare(`UPDATE users SET name = ? WHERE id = ? AND TRIM(COALESCE(name, '')) = ''`).bind(name, viewerUserId));
   await db.batch(statements);
+  // Their page shows to everyone right away (Adrian, 2026-12-16): a yes makes
+  // or puts back their own family page, live without review, as a share does.
+  await ensureFamilyPage(db, { userId: viewerUserId, email: '', name: name || '' });
   return { ok: true, status: 'yes' };
 }
 

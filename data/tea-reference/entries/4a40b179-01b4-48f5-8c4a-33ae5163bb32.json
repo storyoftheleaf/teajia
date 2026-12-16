@@ -1,0 +1,87 @@
+{
+  "status": "approved",
+  "composedAt": "2026-12-16T00:34:26.138Z",
+  "writer": "claude opus",
+  "checker": "claude opus",
+  "record": {
+    "id": "4a40b179-01b4-48f5-8c4a-33ae5163bb32",
+    "name": "XWT-LB4 Organic Liu Bao, Grade 4",
+    "chineseName": "有机六堡茶4",
+    "type": "Dark",
+    "form": "Loose Leaf",
+    "year": null,
+    "origin": "Wuzhou, Guangxi, China",
+    "stockGrams": 440,
+    "pricePerGramUsd": 0.38,
+    "tags": []
+  },
+  "entry": {
+    "productId": "4a40b179-01b4-48f5-8c4a-33ae5163bb32",
+    "paragraphs": [
+      {
+        "layer": "place",
+        "label": "The place",
+        "text": "This leaf comes from Wuzhou, a city in the east of Guangxi where the Xi and Gui rivers meet, right on the border with Guangdong. The tea is named for Liubao, a town in [Cangwu County under Wuzhou](wuzhou:liu-bao-trade), so it grows in the hills around the city, and Wuzhou was where it was gathered, finished and sent on down the old tea boat road to Guangzhou and the Chinese communities of Malaya. Wuzhou sits near the Tropic of Cancer, and the trade links its [damp, steady warmth](guangxi:land-and-climate) to the slow way Liu Bao ages, because the microbes that shape a dark tea like it."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "This is an organic [Liu Bao](liu-bao:definition), sold loose as grade four. As a [dark tea](dark:definition), its leaf was piled after it was made, so that warmth, moisture and microbes could turn it darker and softer before it was put away to age. In the 1950s the Wuzhou tea factory worked out [cold water piling](liu-bao:making-factory), around 1958, in which the leaf is wetted, heaped at a modest warmth and turned until it darkens. When researchers followed [that piling](liu-bao:making-factory-why) in a 2022 study, they found polyphenols falling while theabrownin, a brown pigment, built up, which is the chemistry behind the leaf's change of colour."
+      },
+      {
+        "layer": "age",
+        "label": "The years",
+        "text": "This lot has been aged ten years, and it belongs to the tea's second life. Sales fell sharply after war reached the south in 1937, and by the end of the 1980s very little was being made, but [since the 1990s Wuzhou has rebuilt it](wuzhou:history) as a large local industry with new plantings and a regional brand. The making craft is now listed among China's [national intangible cultural heritage](wuzhou:history-history), with its entry dated 2014."
+      }
+    ],
+    "notice": {
+      "layer": "notice",
+      "styleName": "Liu Bao",
+      "text": "A sweet, smooth cup, woody and herbal, which the trade sums up as red, thick, aged and mellow. The note most often named is betel nut, faint in younger tea and clearer with age."
+    },
+    "missing": [
+      "The year it was made: unlocks the age paragraph",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
+      "A voice note from you on this lot",
+      "Photos"
+    ]
+  },
+  "claimUses": [
+    {
+      "claimId": "wuzhou:liu-bao-trade",
+      "rev": 1
+    },
+    {
+      "claimId": "guangxi:land-and-climate",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-bao:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "dark:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-bao:making-factory",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-bao:making-factory-why",
+      "rev": 2
+    },
+    {
+      "claimId": "wuzhou:history",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-bao:common-impressions",
+      "rev": 1
+    }
+  ],
+  "problems": [],
+  "unsupported": [],
+  "approvedAt": "2026-12-16T00:36:33.154Z"
+}

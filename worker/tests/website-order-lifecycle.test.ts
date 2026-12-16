@@ -202,6 +202,18 @@ describe('website order lifecycle', () => {
     expect((await admin(db, 'shop-a', '/api/rpc/ship-invoice', { invoice_id: id })).status).toBe(200);
   });
 
+  it('ships a paid order whose stock is out even when it never left Draft', async () => {
+    const db = seed('migrations'); const { result } = await create(db); const id = result.invoice_id;
+    await admin(db, 'shop-a', `/api/invoices/${id}`, { status: 'Pending' }, 'PUT');
+    await admin(db, 'shop-a', `/api/invoices/${id}/payments`, { amount_usd: 14 });
+    await admin(db, 'shop-a', `/api/invoices/${id}`, { shipping_cost_usd: 0 }, 'PUT');
+    expect(invoice(db, id).inventory_deducted).toBe(1);
+    // A sale recorded as paid by hand can sit in Draft with its stock already out.
+    db.sqlite.prepare(`UPDATE invoices SET status='Draft' WHERE id=?`).run(id);
+    expect((await admin(db, 'shop-a', '/api/rpc/ship-invoice', { invoice_id: id })).status).toBe(200);
+    expect(invoice(db, id).status).toBe('Filled');
+  });
+
   it('atomically creates one server-priced Draft, request, and customer outbox without a payment method', async () => {
     const db = seed();
     const body = orderPayload('shop-a', '+628123456789', { total_estimate_usd: 0, whatsapp_confirmation_consent: true });

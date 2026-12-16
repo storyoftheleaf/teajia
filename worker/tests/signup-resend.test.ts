@@ -40,6 +40,12 @@ class ResendStatement {
 
   async first() {
     const sql = this.sql.replace(/\s+/g, ' ').trim().toLowerCase();
+    if (sql.startsWith('update identity_email_verifications set failed_attempts')) {
+      const challenge = this.db.challenges.find(row => row.id === String(this.values[0]));
+      if (!challenge || challenge.consumed_at || challenge.failed_attempts >= 3) return null;
+      challenge.failed_attempts += 1;
+      return { failed_attempts: challenge.failed_attempts };
+    }
     if (sql.includes('from identity_email_verifications v join users u')) {
       const email = String(this.values[0]);
       const challenge = [...this.db.challenges].reverse().find(row => (
@@ -90,14 +96,6 @@ class ResendStatement {
         consumed_at: null,
       });
       return Promise.resolve({ success: true, meta: { changes: 1 } });
-    }
-    if (sql.startsWith('update identity_email_verifications set failed_attempts')) {
-      const challenge = this.db.challenges.find(row => row.id === String(this.values[0]));
-      if (challenge) {
-        challenge.failed_attempts += 1;
-        if (challenge.failed_attempts >= 3) challenge.consumed_at = new Date().toISOString();
-      }
-      return Promise.resolve({ success: true, meta: { changes: challenge ? 1 : 0 } });
     }
     if (sql.startsWith('update identity_email_verifications set consumed_at')) {
       const challenge = this.db.challenges.find(row => row.id === String(this.values[1]));

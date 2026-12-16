@@ -7,6 +7,8 @@ native_name: 古树
 parent: none
 class: any
 visibility: public
+source_ids:
+  - ancient-tea-plantations-2022
 ---
 
 ## What Gushu means {#definition}
@@ -16,6 +18,10 @@ Gushu means old tree. On a label it says the leaf came from old tea trees rather
 ## How old, and how it differs from plantation tea {#age-and-plantation}
 
 The line most often drawn is 100 years. Some drinkers and sellers hold gushu to a stricter 300 years. You will also meet da shu, big tree: some Chinese sources use it for the same thing as gushu, and one market scheme in English sets it apart as trees of about 50 to 100 years. Either way, both grow as full trees. Plantation tea, tai di cha, is the other end: low, clipped bushes set in rows on terraces from about the 1970s, planted for yield and easy picking. So the word separates old trees from plantation bushes, but where the age line falls is not settled.
+
+## Why an old tree tastes different {#age-and-plantation-why}
+
+A 2022 study in Lincang, Yunnan, compared tea leaf from gardens over 100 years old with leaf from modern plantations at five sites, Bingdao among them. The old gardens' leaf had more free amino acids, the compounds behind a brothy sweetness, and a lower ratio of tea polyphenols to free amino acids, which tea science reads as less bitter and sweeter. The old leaf also had more caffeine, and the old gardens' soil was richer. That is the chemistry under what drinkers say of gushu: fuller and sweeter. [cite:ancient-tea-plantations-2022]
 
 ## Why the trade values it {#why-valued}
 

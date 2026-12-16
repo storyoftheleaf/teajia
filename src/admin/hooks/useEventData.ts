@@ -119,7 +119,9 @@ export const useAttendees = (eventId: string) => {
   const query = useQuery({
     queryKey: ['event-attendees', eventId, ...scope.key],
     staleTime: STALE_TIME,
-    refetchOnWindowFocus: false,
+    refetchOnWindowFocus: true,
+    // Who is going, live while the session is open (Adrian, 2026-12-15).
+    refetchInterval: 15_000,
     enabled: !!eventId && scope.ready,
     queryFn: async () => {
       const data = await api.events.getAttendees(eventId);

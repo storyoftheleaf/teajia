@@ -1,7 +1,10 @@
 import { useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
-import { Check } from '@phosphor-icons/react';
+import { Check } from '@phosphor-icons/react/dist/csr/Check';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { SaveCollectionPicker } from './SaveCollectionPicker';
+
+/** How a tea row shows its leaf: `leaf` lays the row on a rounded plate of the kind's colour with the dry leaf as its dense end, behind a glass tile (the shop list, Adrian 2026-12-15). */
+export type TeaPhotoLook = 'leaf';
 
 interface TeaSaveTileProps {
   year?: string | number | null;
@@ -20,6 +23,8 @@ interface TeaSaveTileProps {
   actionLabel?: string;
   /** The shop tea this tile saves. With it, holding the tile opens the person's collections (SaveCollectionPicker). */
   collectId?: string;
+  /** Set on a row that lays a photo under itself: the tile turns to dark glass over it. */
+  glass?: boolean;
 }
 
 /** "Shou Puer" and "Dark Tea" are "Shou" and "Dark" in the tile: one word, so the box keeps its width. */
@@ -29,15 +34,16 @@ function tileTypeWord(type?: string | null): string {
 }
 
 /** The date and action share a single compact tile and a single tap target. */
-export function TeaSaveTile({ year, name, saved, background, savedColor, onToggle, mark, type, caption, actionLabel, collectId }: TeaSaveTileProps) {
+export function TeaSaveTile({ year, name, saved, background, savedColor, onToggle, mark, type, caption, actionLabel, collectId, glass }: TeaSaveTileProps) {
   const [animateSave, setAnimateSave] = useState(false);
   // A mark given as a word is set as the kind is: small, on one line.
   const word = year ? '' : typeof mark === 'string' ? mark : mark ? '' : tileTypeWord(type);
   const size = word ? ' tea-save-tile-word' : String(year ?? '').length > 4 ? ' tea-save-tile-year-long' : '';
   const date = <span className={`tea-save-tile-year${size}`}>{mark ?? (year || word || '—')}</span>;
+  const look = glass ? ' tea-save-tile-glass' : '';
   if (!onToggle) {
     return (
-      <span className="tea-save-tile" style={{ backgroundColor: background }}>
+      <span className={`tea-save-tile${look}`} style={{ backgroundColor: background }}>
         {date}
         {caption && <span className={`tea-save-tile-action ${TYPOGRAPHY_CLASSES.label}`}>{caption}</span>}
       </span>
@@ -49,11 +55,11 @@ export function TeaSaveTile({ year, name, saved, background, savedColor, onToggl
         <button
           {...hold.props}
           type="button"
-          className={`tea-save-tile${saved && animateSave ? ' tea-save-tile-confirm' : ''}`}
+          className={`tea-save-tile${look}${saved && animateSave ? ' tea-save-tile-confirm' : ''}`}
           style={{ backgroundColor: background, '--tea-save-color': savedColor } as CSSProperties}
           aria-pressed={actionLabel ? undefined : saved}
-          aria-label={actionLabel ? `${actionLabel} ${name}` : `${saved ? 'Unsave' : 'Save'} ${name}`}
-          title={actionLabel ?? (saved ? 'Saved. Click to unsave' : 'Save tea')}
+          aria-label={actionLabel ? `${actionLabel} ${name}` : `${saved ? 'Stop keeping' : 'Keep'} ${name}`}
+          title={actionLabel ?? (saved ? 'Kept. Click to stop keeping' : 'Keep this tea')}
           onClick={event => {
             event.stopPropagation();
             if (hold.swallowClick()) return;
@@ -74,7 +80,7 @@ export function TeaSaveTile({ year, name, saved, background, savedColor, onToggl
             {actionLabel ?? (
               <>
                 {saved && <Check size={10} weight="bold" aria-hidden="true" />}
-                {saved ? 'Saved' : 'Save'}
+                {saved ? 'Kept' : 'Keep'}
               </>
             )}
           </span>

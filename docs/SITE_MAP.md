@@ -59,7 +59,7 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 | `/advise` | AdvisePage |  |
 | `/consult` |  | redirect to `/advise` |
 | `/for-your-space` | ForYourSpacePage |  |
-| `/spaces` | SpacesPage |  |
+| `/spaces` | redirects to `/tea-houses` |  |
 | `/start` | StartHerePage |  |
 | `/discover` | DiscoverPage |  |
 | `/store-launch-playbook` | StoreLaunchPlaybookPage |  |
@@ -85,7 +85,7 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 | `/account/favourites` | FavouritesPage | `FAVOURITES_OPEN`, off by default; signed-in list |
 | `/account/journal` | JournalPage |  |
 | `/account/collection` | CollectionPage |  |
-| `/account/cellar` | CellarPage |  |
+| `/account/cellar` | CellarPage | A tea the shop shows opens the shop's own page over the chest; "Bought" opens the order, "From <sit>" the sit |
 | `/account/collections` | SharedCollectionsPage |  |
 | `/account/sits` | YourSitsPage | Where you sat; `/account/sits/:id` a private sit, `/account/sits/invite` its invitation |
 | `/account/journey` | redirect | To `/account/sits`, query and hash kept (also `/account/journey/sits/:id`, `/account/journey/sit-invite`) |
@@ -94,12 +94,10 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 | `/account/settings` | AccountSettingsPage | Steps You and, for the owner tier, Your shop (`?step=shop`) |
 | `/account/profile` | redirect | To `/account/settings#your-page`, query kept |
 | `/account/orders` | OrderHistoryPage |  |
-| `/account/orders/:id` | OrderDetailPage |  |
+| `/account/orders/:id` | OrderDetailPage | Each tea's name opens its shop page while the shop has it |
 | `/account/samples` | SampleHistoryPage |  |
 | `/account/docs` | DeveloperDocsPage |  |
 | `/account/briefing` | BriefingPage |  |
-| `/design/tabs` | TabStyleDemo | development only |
-| `/design/palette-preview` | PalettePreviewPage | development only |
 | `/design/article-editor` | ArticleEditorHarness | development only |
 | `/design/system` | DesignSystemShowcase | development only |
 | `/events` | EventsPage |  |
@@ -116,14 +114,14 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 | `/s/:sampleId` | SamplePage |  |
 | `/share/:token` | ShareCardPage |  |
 | `/c/:slug` | PublicCollectionPage |  |
-| `/session/:id` | SessionPage |  |
+| `/session/:id` | SessionPage | Once completed, a link to Your tastings (`/account/journal`); nothing is added while people sit |
 | `/join` | JoinPage |  |
 | `/join/:code` | JoinPage |  |
 | `/t/:token` | TableCardPage |  |
 | `/u/:slug` | ShelfPage |  |
-| `/find-a-table` | FindATable | Existing directory |
+| `/find-a-table` |  | redirect to `/tea-houses` (2026-12-15) |
 | `/tea-houses/visit` | TeaHousesVisitPage | Public directory page, behind `TEA_HOUSES_OPEN` |
-| `/community` |  | redirect to `/find-a-table` |
+| `/community` |  | redirect to `/tea-houses` |
 | `/store/:slug` | Storefront |  |
 | `/people/:slug` | ContributorProfilePage |  |
 | `/people/:slug/favorites` | ProfileFavoritesPage |  |
@@ -213,7 +211,7 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 - **Sub-routes:**
   - `/read/leaf-to-liquor` (and `/read/leaf-to-liquor/:template`): From Leaf to Liquor, published, first in the interactive issue
   - `/read/<article>`: one route per immersive article
-  - `/article/:slug`: the editor's articles, full-screen reader
+  - `/article/:slug`: the editor's articles, full-screen reader; the scrolling reader ends on the footer, opened by Read's three shelves
 - **Status:** WIRED
 
 ### /read/lessons (Lessons, once Craft)
@@ -238,7 +236,7 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 - Event list, upcoming sessions, event cards
 - **Sub-routes:**
   - `/event/:slug`: Event landing: description, attendee count, RSVP flow, tea menu preview
-  - `/event/:slug/recap`: Published recap, public “Poured with” credits and any included notes or photographs with permission. Family photo credit and recap credit open with `TEA_TABLE_OPEN`.
+  - `/event/:slug/recap`: Published recap, public “Poured with” credits, the shown tea space it was held in, the host's next sit, and any included notes or photographs with permission. Its own host sees their table strip (`HostTableBar`). Family photo credit and recap credit open with `TEA_TABLE_OPEN`.
 - **Status:** WIRED
 
 ### /tea-table
@@ -250,13 +248,9 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 
 ### /tea-houses/visit
 
-- Public page behind `TEA_HOUSES_OPEN`. Uses `GET /api/network/stores`, which lists active public accounts with an active public product. No private saved tables or arrival details enter this directory.
+- Public page behind `TEA_HOUSES_OPEN`. Leads with the shown rooms to sit in (`TeaSpaceRoomBands` from `GET /api/tea-spaces`, as the tea spaces front does), each opening `/tea-houses/space/:id`; name, area and look only, never the address. Under them, the houses from `GET /api/network/stores`, which lists active public accounts with an active public product. No private saved tables or arrival details enter this directory.
 - Shows each house’s name, optional city, country, tagline, cover photograph and next public session. Each row opens `/store/:slug`. No map or distance sort.
-- `/spaces` and `/find-a-table` still serve their own pages. `/community` still forwards to `/find-a-table`.
-
-### /find-a-table
-- Network store grid, store detail, filter by region/type
-- **Status:** WIRED (geo map UI coming)
+- `/spaces` redirects to `/tea-houses` (2026-12-16; its page is retired). `/find-a-table` and `/community` open `/tea-houses` (2026-12-15).
 
 ### /store/:storeSlug
 - Location/Tea Master public storefront
@@ -276,14 +270,14 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 - **Status:** WIRED
 
 ### /wisdom and /wisdom/*
-- Public Tea Wisdom Base for cultivars, regions, producers, marks, styles, and named teas
+- Public Tea Wisdom Base for cultivars, regions, producers, marks, styles, and named teas; a plant, a mark and a style each list the shop's teas that stand on them (`ReferenceTeas`)
 - Approved related teas and writing render on detail pages; explicitly hidden nodes fail closed on direct access
 - **Status:** WIRED
 
 ### Marketing & Onboarding Routes
 
 - `/for-your-space`: B2B marketing page (private events, ongoing supply, team experiences) with WhatsApp inquiry CTA
-- `/spaces`: Network location showcase pulling from API with hardcoded fallback
+- `/spaces`: redirects to `/tea-houses` (the old Network location showcase is retired)
 - `/start`: "Start Here" path picker routing to /read/lessons, /shop, /advise, /admin, /read
 
 **Status:** WIRED. PREVIEW_MODE flag was removed 2026-04-27 (was permanently `false`).
@@ -327,7 +321,7 @@ Member records require sign-in. Your Table itself can show a visitor view.
 
 ### /account/sits (was /account/journey)
 - Where you sat (`GET /api/me/seats`), private sits and hosted tables, saved setups, private reflections
-- Your words at the table, teas you marked there, the kinds and places of tea you have met (no counts, no marks)
+- Your words at the table, teas you marked there, the kinds and places of tea you have met (no counts, no marks). Each tea opens its shop page (only a tea the shop shows to anyone), each sit its own page, each kind and place its Wisdom page where one is written
 - **Status:** WIRED
 
 ### /account/orders

@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:52:30.084Z",
+  "composedAt": "2026-12-16T00:36:01.807Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": 2004,
     "origin": "Wuyi Mountains, Fujian, China",
     "stockGrams": 900,
-    "pricePerGramUsd": 1.13,
+    "pricePerGramUsd": 1.1,
     "tags": [
       "plum blossom",
       "toasted grain",
@@ -24,16 +24,24 @@
     "productId": "2d489d83-99ce-4a0d-ad45-ddb4bf0430e5",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "A [Meizhan](yancha:meizhan) [oolong](oolong:definition) made in 2004, partly oxidised to a medium degree and finished with a [charcoal roast](yancha:making), the roast that dries the leaf so it keeps. Meizhan is a Fujian cultivar that came from Anxi and is also made in the Wuyi way, though it is less famous than Rougui and Shui Xian and is not one of the four famous bushes."
+        "layer": "type",
+        "label": "The strain",
+        "text": "This tea is made from [Meizhan](yancha:meizhan), a Fujian cultivar that came from Anxi and is also grown and made in the Wuyi Mountains. You will meet it far less often than Rougui or Shui Xian, and it is not one of the four famous bushes of Wuyi, so a Meizhan from this range is a quieter find. This lot was made in 2004."
       },
       {
         "layer": "place",
-        "text": "The leaf comes from the [Wuyi Mountains](wuyi-mountains:where-it-is), on Fujian's border with Jiangxi. Here bushes grow slowly in thin, stony soil on ledges and in ravines, under heavy rain and frequent fog. The record names no [zone](wuyi-mountains:zones), so it does not say how close to the rocky core of the range this tea grew."
+        "label": "The place",
+        "text": "It grew in the [Wuyi Mountains](wuyi-mountains:where-it-is), along the border of northern Fujian and Jiangxi, a range listed as a UNESCO World Heritage site in 1999. The mountains hold in warm air from the sea, so rain is heavy and fog lies on the slopes for much of the year. The bushes grow in [thin, stony soil](wuyi-mountains:nature) on ledges and between rocks, where the ground drains fast and they grow slowly. The trade ties that rocky ground to [rock rhyme](yancha:rock-rhyme), yan yun, the quality the trade prizes in Wuyi tea. Wuyi oolong is also told apart from the [lighter oolong of Anxi](fujian:areas) by its own cultivars and craft."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "The leaf was taken to a medium oxidation and then given a [charcoal roast](yancha:making) in the traditional way. In Wuyi that roast is done over charcoal in several rounds, with rests of weeks or months between them rather than one pass, and it is matched to the leaf, so heavy, mature leaf takes a stronger fire. The roast dries the tea so that it keeps, and a 2021 study of 12 Wuyi teas found it also [reduced the catechins](yancha:making-why) and free amino acids, so the fire changes the leaf’s chemistry and not only its dryness."
       },
       {
         "layer": "age",
-        "text": "Twenty-two years have passed since it was made. Roasted Wuyi tea is the kind [kept for years](yancha:ageing), and its keeping depends on staying sealed and dry, because damp is what turns stored leaf back toward going green, the main fault of age."
+        "label": "The years",
+        "text": "The tea has now had 22 years since that roast. A well made Wuyi oolong with a proper roast is the kind [kept for years](yancha:ageing), and with time the edge of the fire settles into the leaf. This lot has had all of those years to settle."
       }
     ],
     "notice": {
@@ -42,6 +50,8 @@
       "text": "A smoother, thicker liquor with less sharpness, the roast softened and the high aroma faded."
     },
     "missing": [
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -52,19 +62,23 @@
       "rev": 1
     },
     {
-      "claimId": "oolong:definition",
-      "rev": 1
-    },
-    {
-      "claimId": "yancha:making",
-      "rev": 1
-    },
-    {
       "claimId": "wuyi-mountains:where-it-is",
       "rev": 1
     },
     {
-      "claimId": "wuyi-mountains:zones",
+      "claimId": "wuyi-mountains:nature",
+      "rev": 1
+    },
+    {
+      "claimId": "yancha:rock-rhyme",
+      "rev": 1
+    },
+    {
+      "claimId": "fujian:areas",
+      "rev": 1
+    },
+    {
+      "claimId": "yancha:making",
       "rev": 1
     },
     {
@@ -78,5 +92,6 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T04:17:04.795Z"
+  "fixedBy": "Opus 5.5, checker flags fixed by hand 2026-12-16",
+  "approvedAt": "2026-12-16T00:36:26.142Z"
 }

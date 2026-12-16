@@ -7,7 +7,7 @@
 // it (attendeeIdentitySql, the same rule the after-sit page uses). Only the
 // public face of a sit is answered: its title, day, area, flyer and host. No
 // address, no guest list, no other person's name. A sit on today's date is
-// still a next seat until the day is over.
+// still a next seat until the day is over, unless its host has finished it.
 import { attendeeIdentitySql, hasApprovedSeatSourceSql } from './seatRequest';
 import { publicLeadHostSql } from './sessionHost';
 import type { MySeat } from '../../src/lib/mySeatsTypes';
@@ -16,6 +16,10 @@ type Handler<E> = (request: Request, env: E, params: Record<string, string>) => 
 type Authorization<E, Scope> = (request: Request, env: E) => Promise<Scope | { error: Response }>;
 
 const LIMIT = 12;
+// A table its host has finished (who came is saved) is a sit the person was
+// at from that moment, the same day included: the thank-you arrives that
+// evening, and Your sits must already hold it.
+const FINISHED = `COALESCE(e.lifecycle_status, '') IN ('completed', 'archived')`;
 
 const privateJson = (value: unknown, status = 200) => {
   const response = Response.json(value, { status });
@@ -68,8 +72,8 @@ export function mySeatsRoutes<E extends { DB: D1Database }>(deps: {
           AND ${hasApprovedSeatSourceSql('a')}
           AND COALESCE(e.lifecycle_status, '') NOT IN ('cancelled', 'draft')
           AND ${when === 'next'
-            ? `a.status IN ('confirmed', 'requested', 'waitlist') AND substr(COALESCE(e.event_end_date, e.event_date), 1, 10) >= substr(?, 1, 10)`
-            : `(a.status = 'confirmed' OR a.attended = 1) AND substr(COALESCE(e.event_end_date, e.event_date), 1, 10) < substr(?, 1, 10)`}
+            ? `a.status IN ('confirmed', 'requested', 'waitlist') AND NOT ${FINISHED} AND substr(COALESCE(e.event_end_date, e.event_date), 1, 10) >= substr(?, 1, 10)`
+            : `(a.status = 'confirmed' OR a.attended = 1) AND (${FINISHED} OR substr(COALESCE(e.event_end_date, e.event_date), 1, 10) < substr(?, 1, 10))`}
         ORDER BY e.event_date ${when === 'next' ? 'ASC' : 'DESC'}
         LIMIT ${LIMIT}`,
     ).bind(user.userId, user.userId, now).all<SeatRow>();

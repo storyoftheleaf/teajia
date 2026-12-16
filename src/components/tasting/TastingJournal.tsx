@@ -360,16 +360,21 @@ export const TastingJournal: React.FC<TastingJournalProps> = ({ onBack, onOrderT
           groupedEntries.map((group, gi) => (
             <div key={group.eventId || `solo-${gi}`}>
               {/* Event group header */}
-              {group.eventId && group.entries.length > 0 && (
-                <button onClick={() => navigate(`/event/${group.eventSlug || group.eventId}`)} className="flex items-center gap-2 mb-1.5 mt-3 first:mt-0 px-1 group w-full text-left">
-                  <Calendar size={12} className="text-tea-gold shrink-0" />
-                  <span className="text-ui-11 font-medium text-tea-gold font-serif group-hover:text-tea-gold-lt transition-colors truncate">
-                    {group.eventTitle}
-                  </span>
-                  {group.date && <span className="text-ui-10 text-tea-text-dim shrink-0">{formatRelativeDate(group.date)}</span>}
-                  <div className="flex-1 border-b border-tea-border ml-1" />
-                </button>
-              )}
+              {/* Only a sit with a page of its own is a link: a live tasting has an id and no /event/ page. */}
+              {group.eventId && group.entries.length > 0 && (() => {
+                const slug = group.eventSlug;
+                const Head = slug ? 'button' : 'div';
+                return (
+                  <Head {...(slug ? { onClick: () => navigate(`/event/${encodeURIComponent(slug)}`) } : {})} className="flex items-center gap-2 mb-1.5 mt-3 first:mt-0 px-1 group w-full text-left">
+                    <Calendar size={12} className="text-tea-gold shrink-0" />
+                    <span className={`text-ui-11 font-medium text-tea-gold font-serif truncate ${slug ? 'group-hover:text-tea-gold-lt transition-colors' : ''}`}>
+                      {group.eventTitle}
+                    </span>
+                    {group.date && <span className="text-ui-10 text-tea-text-dim shrink-0">{formatRelativeDate(group.date)}</span>}
+                    <div className="flex-1 border-b border-tea-border ml-1" />
+                  </Head>
+                );
+              })()}
 
               {/* Solo date session group header (only when sortMode=recent and 2+ entries same day) */}
               {!group.eventId && group.dateGroup && group.entries.length > 1 && (
@@ -480,12 +485,17 @@ export const TastingJournal: React.FC<TastingJournalProps> = ({ onBack, onOrderT
                               {noteData.huiGan && (
                                 <span className="text-ui-10 text-tea-gold font-medium" title="Returning sweetness (回甘)">回甘</span>
                               )}
-                              {ev.eventId && (
-                                <button onClick={(e) => { e.stopPropagation(); navigate(`/event/${ev.eventSlug || ev.eventId}`); }} className="badge-status badge-status-gold hover:opacity-80 transition-opacity cursor-pointer">
+                              {ev.eventId && (ev.eventSlug ? (
+                                <button onClick={(e) => { e.stopPropagation(); navigate(`/event/${encodeURIComponent(ev.eventSlug!)}`); }} className="badge-status badge-status-gold hover:opacity-80 transition-opacity cursor-pointer">
                                   <Calendar size={9} />
                                   {ev.eventTitle || 'Event'}
                                 </button>
-                              )}
+                              ) : (
+                                <span className="badge-status badge-status-gold">
+                                  <Calendar size={9} />
+                                  {ev.eventTitle || 'Event'}
+                                </span>
+                              ))}
                             </div>
 
                             {/* Primary notes */}

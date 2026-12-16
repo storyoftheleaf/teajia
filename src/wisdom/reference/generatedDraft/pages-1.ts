@@ -364,7 +364,10 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "布朗山",
     "parentId": "menghai-county",
-    "sourceIds": [],
+    "sourceIds": [
+      "bulang-sun-dried-puer-jzus-2019",
+      "global-tea-hut-2021-07-p23"
+    ],
     "sections": [
       {
         "key": "where-it-is",
@@ -377,9 +380,23 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": []
       },
       {
+        "key": "people-thought",
+        "label": "Pa'aileng's gift",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p23"
+        ]
+      },
+      {
         "key": "known-for",
         "label": "The tea it is known for",
         "sourceIds": []
+      },
+      {
+        "key": "known-for-why",
+        "label": "Bitterness differs from village to village",
+        "sourceIds": [
+          "bulang-sun-dried-puer-jzus-2019"
+        ]
       },
       {
         "key": "history",
@@ -553,7 +570,13 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "凤凰单丛",
     "parentId": "oolong",
-    "sourceIds": [],
+    "sourceIds": [
+      "dancong-aroma-2020",
+      "global-tea-hut-2022-06-p11",
+      "oolong-storage-2021",
+      "phoenix-mountain-wiki",
+      "song-zhong-legend"
+    ],
     "sections": [
       {
         "key": "definition",
@@ -566,8 +589,33 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": []
       },
       {
+        "key": "mother-tree",
+        "label": "Mother tree",
+        "sourceIds": []
+      },
+      {
+        "key": "mother-tree-history",
+        "label": "The Song emperor's tea",
+        "sourceIds": [
+          "phoenix-mountain-wiki",
+          "song-zhong-legend"
+        ]
+      },
+      {
         "key": "aromas",
-        "label": "Aroma types",
+        "label": "The ten scents",
+        "sourceIds": []
+      },
+      {
+        "key": "aromas-why",
+        "label": "Why each strain smells different",
+        "sourceIds": [
+          "dancong-aroma-2020"
+        ]
+      },
+      {
+        "key": "zhi-lan-xiang",
+        "label": "Zhi Lan Xiang",
         "sourceIds": []
       },
       {
@@ -596,8 +644,37 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": []
       },
       {
+        "key": "history-tcm",
+        "label": "What the old Bird Beak tea was for",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p11"
+        ]
+      },
+      {
         "key": "ageing",
         "label": "Keeping Dancong",
+        "sourceIds": []
+      },
+      {
+        "key": "aged",
+        "label": "Aged Dancong",
+        "sourceIds": []
+      },
+      {
+        "key": "aged-why",
+        "label": "What the years change in the leaf",
+        "sourceIds": [
+          "oolong-storage-2021"
+        ]
+      },
+      {
+        "key": "aged-tcm",
+        "label": "Warmer with age",
+        "sourceIds": []
+      },
+      {
+        "key": "notice-aged",
+        "label": "What people often notice in aged Dancong",
         "sourceIds": []
       },
       {
@@ -671,12 +748,23 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "滇红",
     "parentId": "red",
-    "sourceIds": [],
+    "sourceIds": [
+      "black-tea-assamica-processing-metabolomics-2024",
+      "global-tea-hut-2017-02-p3",
+      "global-tea-hut-2017-08-p21"
+    ],
     "sections": [
       {
         "key": "definition",
         "label": "What Dian Hong is",
         "sourceIds": []
+      },
+      {
+        "key": "definition-tcm",
+        "label": "Yang to pu'er's yin",
+        "sourceIds": [
+          "global-tea-hut-2017-02-p3"
+        ]
       },
       {
         "key": "large-leaf",
@@ -689,9 +777,23 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": []
       },
       {
+        "key": "history-history",
+        "label": "The first batch to London",
+        "sourceIds": [
+          "global-tea-hut-2017-08-p21"
+        ]
+      },
+      {
         "key": "making",
         "label": "How Dian Hong is made",
         "sourceIds": []
+      },
+      {
+        "key": "making-why",
+        "label": "What the leaf does while it is made",
+        "sourceIds": [
+          "black-tea-assamica-processing-metabolomics-2024"
+        ]
       },
       {
         "key": "old-tree-and-sun-dried",
@@ -861,104 +963,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "notice-aged",
         "label": "What people often notice in aged Fujian white",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "gaba",
-    "slug": "gaba",
-    "kind": "tea_type",
-    "label": "GABA oolong",
-    "visibility": "public",
-    "nativeName": "佳葉龍茶",
-    "parentId": "oolong",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What GABA oolong is",
-        "sourceIds": []
-      },
-      {
-        "key": "making",
-        "label": "How GABA oolong is made",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How GABA tea began",
-        "sourceIds": []
-      },
-      {
-        "key": "threshold",
-        "label": "The 150 milligram line",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing GABA oolong",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "golden-bull",
-    "slug": "golden-bull",
-    "kind": "leaf_grade",
-    "label": "Golden Bull",
-    "visibility": "draft",
-    "nativeName": "金牛",
-    "parentId": "shou",
-    "classOf": "shou",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "what-it-is",
-        "label": "A product name, not a grade",
-        "sourceIds": []
-      },
-      {
-        "key": "maker",
-        "label": "Who Hengfengyuan is",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "gong-jin",
-    "slug": "gong-jin",
-    "kind": "leaf_grade",
-    "label": "Gong Jin",
-    "visibility": "draft",
-    "nativeName": "贡金",
-    "parentId": "shou",
-    "classOf": "shou",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A selling name, not a grade",
-        "sourceIds": []
-      },
-      {
-        "key": "where-seen",
-        "label": "Where the word turns up",
-        "sourceIds": []
-      },
-      {
-        "key": "not-gong-ting",
-        "label": "Do not read it as Gong Ting",
-        "sourceIds": []
-      },
-      {
-        "key": "not-established",
-        "label": "What is not established",
         "sourceIds": []
       }
     ]

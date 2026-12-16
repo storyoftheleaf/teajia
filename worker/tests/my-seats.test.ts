@@ -55,3 +55,10 @@ it('never answers a cancelled sit, an address, or another person\'s seat', async
   expect(all.map(seat => seat.id)).not.toContain('j1');
   expect((await call('jonas')).body!.next.map(seat => seat.id)).toEqual(['j1']);
 });
+
+it('counts a table its host finished today as a sit the person was at, not a next seat', async () => {
+  db.exec(`UPDATE events SET lifecycle_status = 'completed' WHERE id = 'today'; UPDATE event_attendees SET attended = 1 WHERE id = 's2';`);
+  const { body } = await call('maya');
+  expect(body!.next.map(seat => seat.slug)).toEqual(['sunday']);
+  expect(body!.past.map(seat => seat.slug)).toEqual(['today', 'lamplight']);
+});

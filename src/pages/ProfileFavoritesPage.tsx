@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowLeft } from '@phosphor-icons/react';
+import { ArrowLeft } from '@phosphor-icons/react/dist/csr/ArrowLeft';
 import { useParams } from 'react-router-dom';
 import { PublicFavoritesCollection } from '../components/profile/PublicFavoritesCollection';
 import { CopyPublicLinkButton } from '../components/profile/ProfileShareLinks';

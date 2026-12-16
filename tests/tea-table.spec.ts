@@ -1,6 +1,10 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { openTeaTable } from './helpers/launch4Switches';
+
+const picture = readFileSync(join(process.cwd(), 'public', 'icon-192.png'));
 
 // The Tea Table (Launch 4, K1 and K2; https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/tea-table.md), with mocked
 // routes, at 390 by 844 and on a desktop. The Tea Table is closed until Adrian
@@ -83,7 +87,8 @@ async function expectQuietAndFitting(page: Page) {
   const text = await page.getByTestId('tea-table-page').innerText();
   expect(text).not.toMatch(/\b(likes?|comments?|repl(y|ies)|follow(ers?|ing)?|views?|kept by|trending|popular|for you|feed)\b/i);
   for (const piece of await page.getByTestId('tea-table-piece').all()) {
-    const words = await piece.innerText();
+    // The kicker carries the day; nothing else on a tasting is a number (no score, no count).
+    const words = (await piece.innerText()).replace(await piece.getByTestId('tea-table-kicker').innerText(), '');
     if (/Tasted by/.test(words)) expect(words).not.toMatch(/\d/);
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -107,7 +112,7 @@ test.describe('the Tea Table, closed', () => {
 test.describe('the Tea Table, open', () => {
   test.beforeEach(async ({ page }) => { if (!open) await openTeaTable(page); });
 
-  test('a signed-out visitor sees what was put on the table, newest first, by day, with nothing counted', async ({ page }) => {
+  test('a signed-out visitor sees what was put on the table, newest first, with nothing counted', async ({ page }) => {
     await prepare(page, fresh());
     await page.goto('/tea-table');
     await expect(page.getByRole('heading', { level: 1, name: 'The Tea Table' })).toBeVisible();
@@ -118,15 +123,17 @@ test.describe('the Tea Table, open', () => {
     await expect(pieces.nth(0).getByRole('link', { name: 'Mei' })).toHaveAttribute('href', '/people/mei');
     await expect(pieces.nth(1)).toContainText('Autumn sit');
     await expect(pieces.nth(1).getByRole('link', { name: /Autumn sit/ })).toHaveAttribute('href', '/event/autumn-sit/recap');
-    await expect(page.getByTestId('tea-table-day')).toHaveCount(2);
-    await expect(page.getByRole('heading', { name: '25 November 2026' })).toBeVisible();
+    await expect(pieces.nth(0).getByTestId('tea-table-kicker')).toHaveText(/^A tasting · 25 November/);
+    await expect(pieces.nth(1).getByTestId('tea-table-kicker')).toHaveText(/^A sit · 20 November/);
     // The table shows what has happened, never what is coming.
     await expect(page.getByTestId('tea-table-next-session')).toHaveCount(0);
     await expect(page.getByTestId('tea-table-page')).not.toContainText('Winter sit');
-    // The three views: the table, sessions, people.
-    const views = page.getByTestId('tea-table-views');
-    await expect(views.getByRole('link', { name: 'Sessions' })).toHaveAttribute('href', '/events');
-    await expect(views.getByRole('link', { name: 'People' })).toHaveAttribute('href', '/people');
+    // No tab row first thing (Adrian, 2026-12-15): the rest of the section is words at the foot.
+    await expect(page.getByTestId('tea-table-views')).toHaveCount(0);
+    const foot = page.getByTestId('tea-table-foot');
+    await expect(foot.getByRole('link', { name: 'Tables', exact: true })).toHaveAttribute('href', '/events');
+    await expect(foot.getByRole('link', { name: 'The people' })).toHaveAttribute('href', '/people');
+    await expect(foot.getByRole('link', { name: /on Instagram/ })).toHaveAttribute('href', /instagram\.com/);
     await expectQuietAndFitting(page);
   });
 
@@ -137,7 +144,7 @@ test.describe('the Tea Table, open', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'The Tea Table' })).toBeVisible();
   });
 
-  test('a held piece sits above the days', async ({ page }) => {
+  test('a held piece sits above the rest', async ({ page }) => {
     await prepare(page, { ...fresh(), held: true });
     await page.goto('/tea-table');
     const held = page.getByTestId('tea-table-held');
@@ -181,8 +188,10 @@ test.describe('the Tea Table, open', () => {
     const state = { ...fresh(), mine: ['tasting:journal-1'] };
     await prepare(page, state, { signedIn: true });
     await page.goto('/tea-table');
-    const recap = page.getByTestId('tea-table-piece').nth(1);
-    const keep = recap.getByTestId('tea-table-keep');
+    const tasting = page.getByTestId('tea-table-piece').first();
+    // A sit has no Keep of its own (Adrian, 2026-12-15): its teas are saved one by one.
+    await expect(page.getByTestId('tea-table-piece').nth(1).getByTestId('tea-table-keep')).toHaveCount(0);
+    const keep = tasting.getByTestId('tea-table-keep');
     await expect(keep).toHaveText('Keep');
     const box = await keep.boundingBox();
     // 44 by 44 on a touch screen; a mouse keeps the smaller size (--tap-min in tokens.css).
@@ -190,9 +199,9 @@ test.describe('the Tea Table, open', () => {
     await keep.click();
     await expect(keep).toHaveText('Kept');
     await expect(keep).toHaveAttribute('aria-pressed', 'true');
-    expect(state.kept).toEqual(['recap:event-1']);
+    expect(state.kept).toEqual(['tasting:journal-1']);
     // Nothing on the piece says how many kept it.
-    await expect(recap).not.toContainText(/\d+ (people|keeps?)/);
+    await expect(tasting).not.toContainText(/\d+ (people|keeps?)/);
 
     const own = page.getByTestId('tea-table-piece').first();
     await expect(own.getByTestId('tea-table-report')).toHaveCount(0);
@@ -209,5 +218,44 @@ test.describe('the Tea Table, open', () => {
     await page.goto('/tea-table');
     await expect(page.getByTestId('tea-table-piece')).toHaveCount(2);
     await expectQuietAndFitting(page);
+  });
+
+  test('someone who sat there adds a photo, says what is in it, and it is on the table at once', async ({ page }) => {
+    await prepare(page, fresh(), { signedIn: true });
+    const sent: { words: string | null; tags: string | null }[] = [];
+    const photo = { src: '/photos/tea-spaces/bonsai-heart-table.webp', alt: 'The third steep', by: { name: 'Mei', part: 'guest' } };
+    const recap = (added: boolean) => ({ recap: {
+      slug: 'autumn-sit', title: 'Autumn sit', event_date: '2026-11-20', people: [], note: null, galleryPhoto: null, guestBook: [],
+      teas: [{ kind: 'name', id: 'm1', name: 'Dancong', items: [] }],
+      table: added ? [{ ...photo, words: 'The third steep', tags: ['Dancong', 'Ana'] }] : [],
+    } });
+    await page.route('**/api/public/sit-recaps/autumn-sit', route => route.fulfill({ json: recap(sent.length > 0) }));
+    await page.route('**/api/me/sit-recaps/autumn-sit/guest-book', route => route.fulfill({ json: {
+      seated: true, teas: [{ id: 'm1', name: 'Dancong' }], own: null,
+      tags: { teas: [{ id: 'm1', name: 'Dancong' }], space: { id: 'space-1', name: 'Heart of the Bonsai' }, people: [{ id: 'seat-ana', name: 'Ana' }, { id: 'seat-mei', name: 'Mei' }] },
+    } }));
+    await page.route('**/api/me/sit-recaps/autumn-sit/photos', async route => {
+      const body = route.request().postDataBuffer()?.toString('latin1') ?? '';
+      const field = (name: string) => body.match(new RegExp(`name="${name}"\\r\\n\\r\\n([^\\r]*)`))?.[1] ?? null;
+      sent.push({ words: field('words'), tags: field('tags') });
+      return route.fulfill({ status: 201, json: { id: 'perm-1' } });
+    });
+    await page.goto('/tea-table');
+    const sit = page.getByTestId('tea-table-piece').filter({ hasText: 'Autumn sit' });
+    await sit.getByTestId('sit-add-photo-picker').setInputFiles({ name: 'cup.png', mimeType: 'image/png', buffer: picture });
+    const editor = page.getByRole('dialog', { name: 'Edit photo' });
+    await expect(editor).toBeVisible();
+    await editor.locator('.crop-bar__save').click();
+    const form = page.getByTestId('sit-add-photo-form');
+    await expect(form).toBeVisible();
+    await form.getByRole('button', { name: 'Dancong' }).click();
+    await form.getByRole('button', { name: 'Ana' }).click();
+    await expect(form.getByRole('button', { name: 'Ana' })).toHaveAttribute('aria-pressed', 'true');
+    await form.getByLabel('A line, if you like').fill('The third steep');
+    await form.getByTestId('sit-add-photo-send').click();
+    await expect(sit.getByText('Your photo is on the table.')).toBeVisible();
+    expect(sent).toEqual([{ words: 'The third steep', tags: JSON.stringify([{ kind: 'tea', ref: 'm1' }, { kind: 'person', ref: 'seat-ana' }]) }]);
+    await sit.getByRole('button', { name: 'Open The third steep' }).click();
+    await expect(page.getByText('Dancong · Ana')).toBeVisible();
   });
 });

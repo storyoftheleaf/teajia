@@ -23,6 +23,19 @@ export function promotionRowGuard(table:'tea_compass_entries'|'customers'|'produ
   const keys=Object.keys(row).sort();
   return {sql:`EXISTS(SELECT 1 FROM ${table} snap WHERE snap.id = ? AND snap.account_id = ? AND NOT EXISTS(SELECT 1 FROM json_each(?) expected WHERE CASE expected.key ${keys.map(k=>`WHEN '${k}' THEN snap."${k}"`).join(' ')} END IS NOT expected.value))`,values:[row.id,row.account_id,JSON.stringify(row)]};
 }
+/** One row as a JSON object, keys in column order, inside a statement.
+ *  D1 allows five terms in a compound SELECT and 32 arguments to a function,
+ *  so a UNION ALL per column (93 for products) failed live as "Database
+ *  unavailable" on every confirmed promotion. Nested json_set calls, fifteen
+ *  columns each, keep both limits and keep nulls as nulls. */
+export function rowJsonSql(alias:string, columns:string[]):string {
+  let sql="'{}'";
+  for(let i=0;i<columns.length;i+=15){
+    const pairs=columns.slice(i,i+15).map(column=>`'$."${column}"',${alias}."${column}"`).join(',');
+    sql=`json_set(${sql},${pairs})`;
+  }
+  return `(SELECT ${sql})`;
+}
 export function promotionCapture(entry:Row):{name:string;photos:string[]} {
   let photos: string[] = [];
   try { photos = entry.photos ? JSON.parse(entry.photos) : []; } catch { photos = []; }
@@ -124,6 +137,8 @@ export async function promoteCompassEntry(db:D1Database, accountId:string, entry
   // Preserve durable capture identity while keeping vendor validation and shop-only tasting.
   const captured = capturedHoldingFields(entry);
   for (const field of ['origin_country', 'season', 'storage', 'producer', 'classification', 'cultivar', 'clay_type', 'material_note']) cols[field] = captured[field];
+  // The plant and the place, with who stands behind each (0181); later changes follow by trigger.
+  for (const field of ['plant_kind', 'plant_kind_source', 'plant_age_years', 'plant_age_source', 'place_mountain', 'place_mountain_source']) cols[field] = entry[field] ?? null;
   const retail = await capturedRetailUsd({ DB: db }, entry);
   if (retail != null) cols.fixed_retail_price_usd = retail;
 
@@ -152,13 +167,13 @@ export async function promoteCompassEntry(db:D1Database, accountId:string, entry
     const productColumns=(await db.prepare('PRAGMA table_info(products)').all<{name:string}>()).results.map(column=>column.name);
     // Capture defaults too, inside the creation transaction. A later edit to
     // any product column must stop undo, including fields promotion never set.
-    const snapshot=`(SELECT json_group_object(k,v) FROM (${productColumns.map(column=>`SELECT '${column}' AS k,p."${column}" AS v`).join(' UNION ALL ')}))`;
+    const snapshot=rowJsonSql('p',productColumns);
     const record=selected?[]:[db.prepare(`INSERT INTO curate_mutation_records(mutation_id,account_id,entity_type,entity_id,before_json,after_json)
       SELECT ?,?,'promotion_product',p.id,'null',${snapshot} FROM products p WHERE p.id=? AND p.account_id=? AND EXISTS(SELECT 1 FROM curate_mutations WHERE id=?)`)
       .bind(write.mutationId,accountId,id,accountId,write.mutationId)];
     // Naming/link triggers can update the encounter timestamp too. Record the
     // settled row, as with the product snapshot, so undo compares real bytes.
-    const teaSnapshot=`(SELECT json_group_object(k,v) FROM (${Object.keys(entry).map(column=>`SELECT '${column}' AS k,e."${column}" AS v`).join(' UNION ALL ')}))`;
+    const teaSnapshot=rowJsonSql('e',Object.keys(entry));
     const recordTea=db.prepare(`UPDATE curate_mutation_records SET after_json=(SELECT ${teaSnapshot} FROM tea_compass_entries e WHERE e.id=? AND e.account_id=?)
       WHERE mutation_id=? AND account_id=? AND entity_type='tea' AND entity_id=? AND EXISTS(SELECT 1 FROM curate_mutations WHERE id=?)`)
       .bind(entry.id,accountId,write.mutationId,accountId,entry.id,write.mutationId);

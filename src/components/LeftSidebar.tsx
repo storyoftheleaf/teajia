@@ -11,7 +11,8 @@ import { useAuth } from '../hooks/useAuth';
 import { useSiteProblemCount } from '../lib/useSiteIncidents';
 import { useAppStore } from '../lib/store';
 import type { SidebarRoom } from '../lib/store';
-import { Stack, SunHorizon } from '@phosphor-icons/react';
+import { Stack } from '@phosphor-icons/react/dist/csr/Stack';
+import { SunHorizon } from '@phosphor-icons/react/dist/csr/SunHorizon';
 import { SampleIcon } from './Icons';
 import { useSampleCartStore } from '../samples/sampleCartStore';
 import { useManageNav, isManagePathActive, type ManageItem } from './manageNav';
@@ -275,7 +276,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
               <Link to="/people" className={`nav-rail-word ${footWord(currentPath.startsWith('/people'))}`} title="People">
                 People
               </Link>
-              <Link to="/spaces" className={`nav-rail-word ${footWord(currentPath === '/spaces')}`} title="Places">
+              <Link to="/tea-houses" className={`nav-rail-word ${footWord(currentPath === '/tea-houses')}`} title="Places">
                 Places
               </Link>
             </>

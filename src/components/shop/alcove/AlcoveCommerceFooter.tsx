@@ -495,7 +495,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
               aria-pressed={favorited}
               className="tap-target min-h-[36px] font-sans text-ui-10 uppercase tracking-[0.16em] text-tea-text-sec transition-colors hover:text-tea-text"
             >
-              {favorited ? 'Saved' : 'Save it'}
+              {favorited ? 'Kept' : 'Keep it'}
             </button>
             {/* No sample of a sealed tea. A sample is a few grams off a larger
                 amount, and there is no larger amount to take it off: the shop

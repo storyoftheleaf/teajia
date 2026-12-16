@@ -1,4 +1,5 @@
 import { inventoryTeaType } from '../../wisdom/vocabulary';
+import { STOCK_RECORD_PARTS, type StockRecordPart } from '../../lib/sharedTeaRecord';
 import { StockHeadingStudy } from './inventory/stock/StockHeadingStudy';
 import type { InventoryFacetFilter } from './inventory/domain';
 import { renderedRowIds, shiftRangeIds } from './inventory/selectionRange';
@@ -83,6 +84,7 @@ import {
   VIEW_FILTER_LABELS,
   VIEW_ICON_MAP,
 } from './inventory/config';
+import { PageOutline } from '../../components/shared/SectionSkeleton';
 import type { InventoryCategory, ColDef } from './inventory/types';
 import { isFeaturedButHidden, readInventoryFold, withInventoryFold, withParam } from './inventory/helpers';
 import { usePanelInAddress } from './inventory/usePanelInAddress';
@@ -211,6 +213,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   const batchFilter = searchParams.get('batch') || '';
   const panelParam = searchParams.get('panel') || '';
   const listingFromLink = searchParams.get('listing') === '1' ? panelParam : '';
+  const partParam = searchParams.get('part');
+  const partFromLink = (STOCK_RECORD_PARTS as readonly string[]).includes(partParam ?? '') ? partParam as StockRecordPart : null;
   const teaDecisionReturn = typeof navigationState?.teaDecisionReturn === 'string' &&
     /^\/admin\/catalog-review\/teas(?:\/[a-z0-9-]+)?(?:\?|$)/.test(navigationState.teaDecisionReturn)
     ? navigationState.teaDecisionReturn as string : undefined;
@@ -2096,13 +2100,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   }
 
   if (isLoading) {
-    return (
-      <div className="flex flex-col items-center text-center max-w-sm mx-auto py-20 px-6">
-        <Loader2 size={20} className="animate-spin text-tea-text-dim mb-3" aria-hidden="true" />
-        <div className="font-display text-ui-17 text-tea-text">Loading inventory</div>
-        <p className="font-sans text-ui-11 text-tea-text-dim uppercase mt-1.5" style={{ letterSpacing: '0.08em' }}>Reading the ledger</p>
-      </div>
-    );
+    return <PageOutline />;
   }
 
   if (isError) {
@@ -3267,6 +3265,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
         products={panelGroup ? panelGroup.products : processedProducts}
         onNavigate={(p) => { setPanelProduct(p); setListingReviewProductId(null); }}
         openListingReview={(listingReviewProductId || listingFromLink) === livePanelProduct?.id}
+        openPart={panelParam && panelParam === livePanelProduct?.id ? partFromLink : null}
         listingReturnTo={teaDecisionReturn}
         onListingReviewOpened={() => {
           setListingReviewProductId(null);

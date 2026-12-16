@@ -9,7 +9,7 @@
  * that this palette does not participate in the site theme: it now does.
  *
  * `C` keeps its shape. Seventeen article files, plus the editing chrome
- * (StoryEditorBar, EditablePhoto, PlateRow, storyEdit), read `C.bg`, `C.gold`,
+ * (StoryEditorBar, EditablePhoto, storyEdit), read `C.bg`, `C.gold`,
  * `C.ink` and so on unchanged. What changed is what each entry resolves to:
  * every field below is now a CSS custom property reference (`--tj-read-*`,
  * declared in card-utilities.css), with the dark value pinned to the exact
@@ -137,7 +137,7 @@ export const S = {
   subheading: 'var(--fs-article-subheading)',
 } as const;
 
-export const ACCENTS = ['#a8874d', '#b06a3c', '#6f8f6a', '#9a5246'] as const;
+export const ACCENTS = ['#a58e63', '#b06a3c', '#6f8f6a', '#9a5246'] as const;
 
 // Grain SVG data-URI (matches the mockup's fractal-noise overlay).
 const grainUri =
@@ -549,7 +549,7 @@ export const ImmersiveNav: React.FC<{
 export const ReadRoomBar: React.FC<{ room: string; progress: number }> = ({ room, progress }) => (
   <nav style={{ position: 'sticky', top: 'env(safe-area-inset-top, 0px)', zIndex: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: '13px clamp(18px,4vw,44px)', background: 'rgb(var(--tj-read-bg-rgb) / 0.72)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)', borderBottom: '1px solid rgb(var(--tj-read-gold-rgb) / 0.12)' }}>
     <span style={{ fontFamily: F.display, fontWeight: 600, fontSize: 18, letterSpacing: '0.14em', textTransform: 'uppercase', color: C.ink }}>Teajia</span>
-    <span style={{ fontFamily: F.mono, fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: C.dim, whiteSpace: 'nowrap' }}>Read · {room}</span>
+    <span style={{ fontFamily: F.mono, fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: C.dim, whiteSpace: 'nowrap' }}>Read · {room}</span>
     <ProgressTrack progress={progress} />
   </nav>
 );

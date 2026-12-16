@@ -21,7 +21,13 @@ import { pathToFileURL } from 'node:url';
 
 export const KEEP_MS = 3 * 24 * 60 * 60 * 1000;
 export const MAX_BUILDS = 40;
-export const MAX_CARRIED_FILES = 12_000; // Pages allows 20,000 files per deploy.
+// Every carried file is one request to the live site, and a request that misses
+// Cloudflare's cache runs the /assets/ Pages Function and counts against the
+// account's Workers allowance. At 12,000 a build, with a build stamp that
+// renamed nearly every chunk on every build, 31 deploys on 2026-12-15 asked
+// for about 189,000 files and took the site past the free 100,000 a day
+// (error 1027). Newest builds come first, so the cap drops only the oldest.
+export const MAX_CARRIED_FILES = 2_000;
 const FETCH_MS = 20_000; // a stalled live site must never stall the production build
 const CARRIED = /^assets\/[A-Za-z0-9_.-]+\.(?:js|mjs|css)$/;
 

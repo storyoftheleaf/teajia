@@ -2,7 +2,7 @@
   "id": "phoenix-mountain",
   "name": "Phoenix Mountain",
   "country": "China",
-  "province": null,
+  "province": "Guangdong",
   "altitude": null,
   "climate": null,
   "holding": "regions",

@@ -140,6 +140,23 @@ describe('low stock leads back to the supplier', () => {
   });
 });
 
+describe('what counts as low', () => {
+  it('lists a tea on sale under its threshold, a pot with none left, never a Draft or a pot still there', async () => {
+    const db = await makeDb();
+    seedTea(db, 'low', 10, { threshold: 50 });
+    seedTea(db, 'draft', 0, { threshold: 50 });
+    db.sqlite.exec("UPDATE products SET status = 'Draft' WHERE id = 'draft'");
+    for (const [id, units] of [['pot-here', 1], ['pot-gone', 0]] as const) {
+      db.sqlite.prepare(`INSERT INTO products (id, account_id, type, product_name, stock_grams, quantity_units, status, low_stock_threshold)
+        VALUES (?, ?, 'Teaware', ?, 0, ?, 'Active', 100)`).run(id, SHOP, id, units);
+    }
+    const low = await call(db, 'list_low_stock');
+    expect(low.items.map((i: any) => i.id).sort()).toEqual(['low', 'pot-gone']);
+    const context = await call(db, 'get_account_context');
+    expect(context.counts.low_stock).toBe(2);
+  });
+});
+
 describe('what agents changed, and the way back', () => {
   it('keeps the stock before and after on the audit line, and puts it back through the stock path', async () => {
     const db = await makeDb();

@@ -1,5 +1,6 @@
 // Which approved Wisdom claims a shop listing may show, and in what order.
 // Contract: docs/_notes/tea-wisdom-claims.md, "What a listing may match on".
+import { isExtraDepth } from './depths';
 import type { PublicTeaReferencePage } from './types';
 import { wisdomPageHref } from '../../pages/wisdom/articleClaimUses';
 import {
@@ -183,6 +184,7 @@ export function resolveListingPassages(
     .filter(claim => claim.listingEligible && claim.axis !== 'named_tea_history'
       && !NEVER_ON_A_LISTING.has(claim.axis)
       && !CARE_SECTIONS.has(claim.sectionKey)
+      && !isExtraDepth(claim.sectionKey)
       && LISTING_AXIS_ORDER.includes(claim.axis)
       && appliesTo(claim.appliesWhen, facts))
     .sort(compareForListing);
@@ -196,7 +198,7 @@ export function resolveListingPassages(
 
   // One style reference only: the most specific that applies (grade > place > type > form).
   const styleReferences = live
-    .filter(claim => claim.axis === 'sensory_observation' && appliesTo(claim.appliesWhen, facts))
+    .filter(claim => claim.axis === 'sensory_observation' && !isExtraDepth(claim.sectionKey) && appliesTo(claim.appliesWhen, facts))
     .sort((left, right) => (styleSpecificity(right) - styleSpecificity(left)) || codePointCompare(left.claimId, right.claimId))
     .slice(0, 1);
 

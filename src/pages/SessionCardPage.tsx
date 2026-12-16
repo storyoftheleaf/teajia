@@ -8,6 +8,7 @@ import { Icons } from '../components/Icons';
 import { useAdminBack } from '../admin/hooks/useAdminBack';
 import { PART_QUERY, partView } from '../lib/closedPart';
 import { LoadFailed } from '../components/shared/LoadFailed';
+import { PageOutline } from '../components/shared/SectionSkeleton';
 
 interface PublicSession {
   slug: string;
@@ -137,7 +138,7 @@ export default function SessionCardPage() {
       onRetry={() => { if (sessionView.state === 'failed') sessionView.retry(); else if (menuView.state === 'failed') menuView.retry(); }} />;
   }
   if (sessionView.state !== 'ready' || menuView.state !== 'ready') {
-    return <p role="status" className={TYPOGRAPHY_CLASSES.body}>Loading the session card…</p>;
+    return <PageOutline />;
   }
 
   const event = sessionView.data;

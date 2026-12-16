@@ -12,6 +12,7 @@ import {
 import { effectivePurpose, getTeaReadiness, isInventoryDraftReady, groupInventoryByLifecycle, inventoryMatchesFacetFilter, shouldApplyInventoryFacetFilter } from './domain';
 import type { IncomingInventorySummary, InventoryFacetFilter, InventorySummaryStatus, InventoryWritingSummary, PersonalTastingSummary } from './domain';
 import type { InventoryCategory, InventoryProductGroup, InventorySortDirection } from './types';
+import { isLowStock } from '../../../../shared/lowStock';
 
 type UseInventoryProductsArgs = {
   localProducts: Product[];
@@ -115,7 +116,7 @@ export function useInventoryProducts({
     }
 
     if (filterType === 'Alerts') {
-      result = result.filter(p => p.status === 'Draft' || (p.type === 'Teaware' ? (p.quantityUnits ?? 0) : p.stockGrams) <= p.lowStockThreshold || p.pricePerGramUSD === 0 || p.recheckStock);
+      result = result.filter(p => p.status === 'Draft' || isLowStock(p) || p.pricePerGramUSD === 0 || p.recheckStock);
     } else if (filterType === 'NeedsDevelopment') {
       result = result.filter(p => getTeaReadiness(p).state === 'not_ready');
     } else if (filterType === 'ToTaste') {
@@ -126,9 +127,9 @@ export function useInventoryProducts({
         writingSummaryByProductId[p.id] ?? { description: !!p.description.trim(), draftArticleCount: 0, publishedArticleCount: 0 },
       ));
     } else if (filterType === 'Reorder') {
-      result = result.filter(p => p.canReorder && (p.type === 'Teaware' ? (p.quantityUnits ?? 0) : p.stockGrams) <= p.lowStockThreshold);
+      result = result.filter(p => p.canReorder && isLowStock(p));
     } else if (filterType === 'LowStock') {
-      result = result.filter(p => (p.type === 'Teaware' ? (p.quantityUnits ?? 0) : p.stockGrams) <= p.lowStockThreshold);
+      result = result.filter(p => isLowStock(p));
     } else if (filterType === 'MissingLocation') {
       result = result.filter(p => !p.inventoryLocation?.trim());
     } else if (filterType === 'Drafts') {

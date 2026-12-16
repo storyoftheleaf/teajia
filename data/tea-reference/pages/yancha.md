@@ -7,6 +7,8 @@ native_name: 武夷岩茶
 parent: oolong
 visibility: public
 source_ids:
+  - global-tea-hut-2018-10-p35
+  - qidan-roast-aroma-2024
 ---
 
 ## What Wuyi rock tea is {#definition}
@@ -28,6 +30,10 @@ Wuyi tea follows the oolong steps: it is withered in the sun and then cooled ind
 ## Light, medium and full roast {#roast-levels}
 
 Wuyi tea is labelled by its roast. Light roast keeps bright floral notes and is for drinking early. Medium roast is the balanced middle, floral and fruity together. Full roast shows the clearest charcoal and fire notes and keeps the longest. A freshly roasted tea is rested so the fire note settles, and the heavier the roast, the longer the rest.
+
+## Roast and the smell of baking {#roast-levels-why}
+
+The nutty, toasted note of a roasted tea comes partly from Maillard reactions, the same browning between amino acids and sugars that colours bread crust. A 2024 study in Foods followed Qidan, a Wuyi cultivar, through roasting and detected 92 aroma-active compounds. Products of that browning rose as roasting time grew. Roast level on a label is partly a measure of how far that browning has gone. [cite:qidan-roast-aroma-2024]
 
 ## Da Hong Pao {#da-hong-pao}
 
@@ -52,6 +58,10 @@ Meizhan is a Fujian cultivar that came from Anxi, and it is also made as Wuyi ro
 ## How Wuyi rock tea began {#history}
 
 Northern Fujian made tribute tea for the court in the Song dynasty. Early in the Ming dynasty the emperor ended the tribute of pressed tea cakes in favour of loose leaf, and tea making in the region turned to loose leaf. Oolong, partly oxidised tea, took shape in the Wuyi area between the sixteenth and seventeenth centuries, around the end of the Ming and the start of the Qing.
+
+## The poet who disliked Wuyi tea {#history-history}
+
+In 1786 the poet Yuan Mei came to Wuyi disliking its tea, which he found tasted like medicine. The monks there served it in tiny cups from a tiny pot and had him smell it first, then sip slowly. He left a convert. [cite:global-tea-hut-2018-10-p35]
 
 ## Keeping and ageing Wuyi rock tea {#ageing}
 

@@ -52,8 +52,8 @@ export const CardImage: React.FC<CardImageProps> = ({
               setIsLoading(false);
               setHasError(true);
             }}
-            className={`w-full h-full object-cover transition-all duration-700 sepia-[0.15] brightness-[0.9] contrast-[1.05] saturate-[0.8] group-hover/img:sepia-0 group-hover/img:brightness-100 group-hover/img:contrast-100 group-hover/img:saturate-100 ${
-              isLoading ? 'opacity-0' : 'opacity-90 group-hover/img:opacity-100'
+            className={`w-full h-full object-cover transition-all duration-700 sepia-[0.08] saturate-[0.92] group-hover/img:sepia-0 group-hover/img:brightness-100 group-hover/img:contrast-100 group-hover/img:saturate-100 ${
+              isLoading ? 'opacity-0' : 'opacity-100'
             }`}
           />
           {/* Texture overlay */}

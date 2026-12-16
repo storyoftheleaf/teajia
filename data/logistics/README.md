@@ -1,0 +1,35 @@
+# Lanes: how Teajia's goods move, and where it could ship next
+
+Each file in `lanes/` is one lane: goods leaving one country for another. The logistics map in Manage (Purchases > Map) reads these files and draws every lane, with what it can carry, what it costs, how long it takes, the duty and the papers. A lane's body is shown on the map when the lane is opened.
+
+The goal (Adrian, 2026-12-15): a full, connected web of routes and distribution that lets the shop grow into new places. Some lanes are easy for teapots and hard for tea, some forwarders already do everything door to door, and some lanes nobody has tried yet. Each lane says which.
+
+## How a lane file is written
+
+The block between the two `---` lines is read by the map. Keep each value to one line.
+
+| Key | What it holds |
+|---|---|
+| `id` | Short name, the same as the file name |
+| `from`, `to` | The countries, as words |
+| `a`, `b` | The map places the line is drawn between (place ids in `src/admin/logisticsMap/mapData.ts`) |
+| `from_country` | Shop routes from places in this country to `b` belong to this lane |
+| `covers` | Other route ids that belong to it, comma separated |
+| `status` | `running` (goods move on it today), `possible` (known to work, not used yet) or `unknown` |
+| `tea`, `teaware` | `yes`, `maybe`, `hard` or `unknown` |
+| `carrier`, `all_in`, `days`, `cost`, `duty`, `paperwork` | What is known, in plain words. Leave empty when nobody knows. |
+| `min_order` | The smallest order worth sending along this lane (for example a seller posting straight to a buyer), in plain words. Shown on the lane card. |
+| `next` | The one question that would teach the most about this lane |
+| `way` | One way to send along the lane, one line each, parts split by a bar (\|): kind (`post`, `courier`, `forwarder`, `warehouse`, `carry`, `hand`), name, cost, days, minimum, challenge. Repeat the key for each way. |
+
+The body is the notes: what was learnt, from whom, and the sources for any rule. A rule that may have changed says when it was checked.
+
+## Ways and fulfilment
+
+The same lane can be sent several ways, each with its own costs and troubles: the official post (Pos Indonesia, China Post ePacket, Australia Post), a courier (DHL, FedEx), a forwarder or logistics company (often with a minimum, sometimes all in), a fulfilment warehouse that holds stock and sends each order, or a suitcase. Write each as a `way`.
+
+Orders can be fulfilled from more than one place: China (a seller or a warehouse there), Bali (the shop) or Australia (Teajia Australia). The map's Lanes switch to **Fulfil to** shows, for each destination, every place it can be served from.
+
+## Adding a lane
+
+Copy a lane, change the keys, write what is known and leave the rest empty. The map shows an empty value as a gap. When a lane's answer comes from a real shipment (a bill, a receipt, what the buyer paid at the door), write it in the body with the date.

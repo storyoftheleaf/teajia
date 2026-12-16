@@ -54,6 +54,8 @@ export interface ShopFreightDefault {
   currency: string;
   /** The same rate in USD, or null when its exchange rate is unavailable. */
   perKgUsd: number | null;
+  /** The service a tea with none of its own travels by, when the shop names one. */
+  defaultServiceId?: string | null;
 }
 
 /** The fallback, resolved against live rates. Used when an account has none. */

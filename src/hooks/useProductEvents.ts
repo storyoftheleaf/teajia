@@ -13,6 +13,8 @@ export interface ProductEvent {
   flyer_image_url?: string;
   custom_name?: string;
   brew_order?: number;
+  /** 1 when the sit is finished and its recap is published: the row opens the recap. */
+  recap_published?: number | boolean;
 }
 
 /**

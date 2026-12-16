@@ -2,6 +2,7 @@ import { compassStateForSample } from '../curateSampleBridge';
 import { captureCurateSampleGuards, prepareCurateRecordedWrite, requireCurateManager, type CurateRecordedChange, type CurateGuard } from '../curateMutations';
 import { sha256Hex } from '../inquiryDomain';
 import { ARTICLE_PUBLICATION_REVIEW, commitArticlePublication, stageNativeArticle, readArticleReview, STALE_ARTICLE_REVIEW, unpackArticleReview } from '../articlePublicationReview';
+import { arRef, recordArHandoff } from '../keptInbox';
 import type { ToolAuth, ToolDefinition, ToolEnv, ToolHandler, ToolModule } from './registry';
 import { INVALID_TICKET, PENDING_TTL_MS, consumeTicket as consumeShared, issueTicket } from './tickets';
 import { isWordforgeManagedArticle } from '../wordforgeArticleDraft';
@@ -89,6 +90,8 @@ type WritingMutation =
       tags: string[]; coverImageUrl: string | null; pullQuote: string | null;
       layoutTemplate: string | null; readingTimeMins: number | null;
       blocks: Array<Record<string, unknown>>;
+      /** The AR Create source the piece came from, kept as a trace (ar_handoffs). */
+      arSourceId?: string | null; arSourceHash?: string | null;
     }
   | {
       kind: 'writing.update_article_draft';
@@ -425,6 +428,7 @@ const toolCreateArticleDraft: ToolHandler = async (env, auth, args) => {
       layoutTemplate: 'immersive_scroll',
       readingTimeMins: readingTime.present ? (readingTime.value as number | null) : null,
       blocks: [coverBlock(title, subtitle, coverImageUrl), ...body],
+      arSourceId: arRef(args?.ar_source_id), arSourceHash: arRef(args?.ar_source_hash),
     }, auth.tokenId);
 
     return {
@@ -466,6 +470,9 @@ const toolCreateArticleDraft: ToolHandler = async (env, auth, args) => {
     m.layoutTemplate, m.readingTimeMins, m.pullQuote,
   ).run();
 
+  if (m.arSourceId) {
+    await recordArHandoff(env.DB, { accountId: m.accountId, userId: auth.userId }, { kind: 'article', id }, { id: m.arSourceId, hash: m.arSourceHash ?? null });
+  }
   await logWriting(env, m.accountId, m.userEmail, 'ARTICLE_DRAFT_CREATED_MCP',
     `Article draft "${m.title}" created via MCP`, 'article', id);
 
@@ -1104,6 +1111,8 @@ const defs: ToolDefinition[] = [
         pull_quote: { type: 'string', description: 'Optional pulled quote shown alongside the piece.' },
         slug: { type: 'string', description: 'Optional URL slug. Derived from the title when omitted, and suffixed if already taken.' },
         reading_time_mins: { type: 'number', description: 'Optional reading time in minutes.' },
+        ar_source_id: { type: 'string', description: 'Optional: the AR Create source this piece came from, kept as its trace.' },
+        ar_source_hash: { type: 'string', description: 'Optional: that source\'s hash.' },
         confirm: { type: 'string', description: 'Confirmation token from preview response.' },
       },
       required: ['title', 'body'],

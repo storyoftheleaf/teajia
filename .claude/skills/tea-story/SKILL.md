@@ -32,13 +32,16 @@ tea page above the facts, three lines then Read more, signed with his name
 paragraph is one note, in order (`set_curator_notes`). It is not the "About this
 tea" description, which holds only this lot's own facts, and not Wisdom, which holds
 what a kind of tea is. The page shows curator's notes only when the tasting is the
-shop's own, so any taste words go in first with `set_tasting`.
+shop's own, so any taste words go in first with `set_tasting`. His note is a bonus
+on top of the page: it never counts toward About this tea's 200 to 400 words, and
+nothing he says is cut to fit ([TEA_LADDERS.md](../../../docs/TEA_LADDERS.md) section 4).
 
 | What he says | Where it goes | Tool |
 |---|---|---|
 | How it tastes, smells, feels, what it did to him, where he drank it, who with | His note | `set_curator_notes` |
 | Taste, body, finish, feeling or liquor words he actually used | The tasting, as taxonomy ids | `set_tasting` |
 | Facts of this lot (year, where picked, roast, how long stored, who made it) | Lot facts | `update_tea_catalog`, `update_tea_pricing` (`description`, `processing_notes`) |
+| The plant and the mountain (mother tree, wild, old trees, the tree's age, a named mountain) | The tea's plant fields, said plainly on the page, never "the grower says" | `curate_correct` edit `plant_kind`, `plant_age_years`, `place_mountain` (+ `_source`) |
 | What the kind of tea is, what a name word means | Wisdom, never the listing | `/tea-wisdom` chain |
 | Cost, price, how much he has, where it is kept | Money and stock | `update_tea_pricing`, `add_stock`, `curate_update_tea` |
 
@@ -61,6 +64,17 @@ the three names, vendor by face, money, filing, Wisdom, then steps 2 to 7 here.
    its cost (`createMissingCost` refuses it).
 
 ## 2. Three versions of his words
+
+**Start from what he has already said (Adrian, 2026-12-16, going with this
+recommendation).** Before asking him to tell the tea, gather every word he has
+already spoken or typed about it: the notes on its Curate card (`get_tea` with
+`source: curate`, the card's notes: voice notes from the stand, a fair or a
+tasting, newest last), its tasting notes, its fair import's words
+(`curate_history`), and anything he kept for it in chat (`list_kept`). If those
+hold enough to tell it, build the versions from them and say in one line where
+they came from ("from your notes at the fair and your tasting on 3 Dec"); he
+still picks one, and may add to it. Ask him to tell it only when nothing is there.
+A word he said about the seller's bag, label or price is never used (NEW-TEA.md).
 
 Clean the transcript first: drop the ums, false starts and repeats; fix spelling and
 the tea and place names (check them against the record and `shared/words.snapshot.json`);
@@ -144,8 +158,10 @@ preview then confirm in this order: `update_tea_catalog`, `update_tea_pricing`,
 `set_tasting`, `set_curator_notes`, photos, `set_tea_visibility` (`shown_in_shop`
 and `is_public` true). Check the live page (`https://www.teajia.com/shop/product/<id>`) opens with his note at the top, then send him the link.
 
-A `wisdom_entry: missing` answer means the `/tea-wisdom` chain runs next for that
-tea; say so in one line.
+A tea is not published before its Tea Wisdom entry is composed and shipped
+(`set_tea_visibility` answers `no_wisdom_entry`): run the `/tea-wisdom` chain
+first ([NEW-TEA.md](../../../docs/agents/NEW-TEA.md) step 5b). Only Adrian's own
+words to list it first allow `without_entry: true`.
 
 ## 7. Keep his choice
 

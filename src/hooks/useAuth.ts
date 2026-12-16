@@ -15,6 +15,7 @@ import {
 } from '../lib/api';
 import { useAppStore, type AuthUser } from '../lib/store';
 import { finishHeldSignupEmailConsent } from '../lib/emailConsentApi';
+import { forgetPushDevice } from '../lib/phonePush';
 
 export type { AuthUser };
 
@@ -240,6 +241,7 @@ export function useAuth(): UseAuthReturn {
   }, []);
 
   const logout = useCallback(() => {
+    forgetPushDevice();
     resetSessionBootstrap();
     clearToken();
     useAppStore.getState().clearAccountState();

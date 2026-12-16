@@ -25,7 +25,7 @@ const USE_CASES = [
   },
   {
     id: 'events',
-    label: 'Sessions at your place',
+    label: 'Tables at your place',
     desc: 'A ceremony for a retreat, tea alongside a dinner, a slower afternoon for a team day.',
   },
 ] as const;
@@ -101,7 +101,7 @@ const FloatingField: React.FC<FloatingFieldProps> = ({
     <div className="relative mb-7">
       <label
         className={`absolute left-0 font-sans pointer-events-none transition-all duration-200 ${
-          isActive ? 'top-0 text-ui-11 tracking-wide text-tea-gold' : 'top-5 text-base text-tea-text/40'
+          isActive ? 'top-0 text-ui-11 tracking-wide text-tea-gold' : 'top-5 text-base text-tea-text-dim'
         }`}
       >
         {label}

@@ -40,7 +40,7 @@ export function soFarLine(n: number): string {
   return `${word.charAt(0).toUpperCase()}${word.slice(1)} so far.`;
 }
 
-function sinceLine(grant: PayAccessGrant): string {
+export function sinceLine(grant: PayAccessGrant): string {
   const since = grant.user_since ? new Date(grant.user_since) : null;
   const year = since && !Number.isNaN(since.getTime()) ? since.getFullYear() : null;
   const via = grant.granted_via === 'link' ? 'opened your pay link' : 'asked from your page';

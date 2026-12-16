@@ -138,13 +138,13 @@ function OpenFavouritesPage() {
           <Icons.Back className="h-4 w-4" />
           <span>Back</span>
         </button>
-        <h1 className={`${TYPOGRAPHY_CLASSES.h1} mt-6 text-tea-text`}>Favourites</h1>
+        <h1 className={`${TYPOGRAPHY_CLASSES.h1} mt-6 text-tea-text`}>Kept teas</h1>
         <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-2 text-tea-text-sec`}>Only you can see these.</p>
 
-        {isLoading && <p className="mt-8 text-ui-14 text-tea-text-sec">Opening your favourites.</p>}
+        {isLoading && <p className="mt-8 text-ui-14 text-tea-text-sec">Opening your kept teas.</p>}
         {isError && (
           <div role="alert" className="mt-8 rounded-xl border border-tea-border bg-tea-surface p-5">
-            <p className="text-ui-14 text-tea-text-sec">We could not open your favourites just now.</p>
+            <p className="text-ui-14 text-tea-text-sec">We could not open your kept teas just now.</p>
             <button type="button" onClick={() => refetch()} className="tap-target mt-2 text-ui-13 text-tea-gold hover:text-tea-gold-lt">
               Try again
             </button>

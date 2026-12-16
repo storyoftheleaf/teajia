@@ -7,6 +7,11 @@ native_name: 凤凰单丛
 parent: oolong
 visibility: public
 source_ids:
+  - global-tea-hut-2022-06-p11
+  - dancong-aroma-2020
+  - oolong-storage-2021
+  - song-zhong-legend
+  - phoenix-mountain-wiki
 ---
 
 ## What Phoenix Dancong is {#definition}
@@ -17,9 +22,25 @@ Phoenix Dancong is the oolong of Phoenix Mountain, Fenghuang Shan, in Chao'an, C
 
 Dancong means single bush: the leaf of one bush picked and made on its own, never mixed with others. The bushes are chosen from the old Phoenix Shuixian plants of the mountain. Today a named Dancong is mostly grown from cuttings or grafts of a chosen bush, so one name no longer means one tree, though some very old trees are still made on their own.
 
-## Aroma types {#aromas}
+## Mother tree {#mother-tree}
 
-Dancong is sorted and sold by its aroma type, named for a flower, fruit or spice the scent recalls. The scent comes from the bush and the making, not from anything added: an orchid or almond Dancong names a smell, not an ingredient. The trade speaks of the ten aroma types. Nine names turn up in every full list: Huangzhi, yellow sprig; Zhilan, orchid; Milan, honey orchid; Yulan, magnolia; Xingren, almond; Jianghua, ginger flower; Guihua, osmanthus; Yelai, night-blooming flower; and Rougui, cinnamon. The tenth is most often jasmine.
+Mu shu, mother tree, is the original tree a Dancong strain was taken from. Since most named Dancong today grows from cuttings or grafts of one chosen tree, a whole grove can share one mother, and the word says the leaf came from that first tree rather than from its younger offspring. A mother tree gives little leaf, which is why the word is prized.
+
+## The Song emperor's tea {#mother-tree-history}
+
+The mountain tells one story about its oldest trees. The last Song emperor, Zhao Bing, a boy fleeing the Mongols in 1278, is said to have come through Chaozhou thirsty and been revived by tea from a tree here, which he named Song Cha, Song tea; the trees grown from it were called Song Zhong, of the Song. The records put the boy at sea with his fleet, so it is a legend, but the name Song Zhong is still in use. More than 3,000 old tea trees stand on the mountain today, many of them 200 to 400 years old. [cite:song-zhong-legend] [cite:phoenix-mountain-wiki]
+
+## The ten scents {#aromas}
+
+A Dancong's scent is named for the flower, fruit or spice it recalls, never for anything added: an orchid or almond Dancong names a smell, not an ingredient. The name describes the tea rather than defines it, since the scent itself comes from the strain, the slope and the making. The trade speaks of ten. Nine turn up in every full list: Huangzhi, yellow sprig; Zhilan, orchid; Milan, honey orchid; Yulan, magnolia; Xingren, almond; Jianghua, ginger flower; Guihua, osmanthus; Yelai, night-blooming flower; and Rougui, cinnamon. The tenth is most often jasmine.
+
+## Why each strain smells different {#aromas-why}
+
+In a 2020 study of nine kinds of Fenghuang Dancong, some aroma compounds ran through most of the teas, and a handful did most to set one kind apart from another. So a Dancong's flower is the leaf's own chemistry, and each strain strikes its own balance. [cite:dancong-aroma-2020]
+
+## Zhi Lan Xiang {#zhi-lan-xiang}
+
+Zhi Lan Xiang, orchid fragrance, is one of the ten scents and one of the most praised: likened to wild orchid, quiet, clear and long rather than loud. Ba Xian, eight immortals, is the strain most often named for it. Other strains share the scent under their own names, among them Jilong Kan, chicken coop, named for the shape of its old tree.
 
 ## Ya Shi Xiang {#ya-shi-xiang}
 
@@ -41,9 +62,29 @@ Old bushes, laocong, are prized for depth and a lasting sweetness, and give litt
 
 The old tea of the mountain was called bird-beak tea, and later Shuixian. Dancong is the everyday tea of Chaozhou, and gongfu brewing is tied to Chaozhou, where Chaozhou gongfu tea is still made with small vessels, set ways of pouring, and three cups.
 
+## What the old Bird Beak tea was for {#history-tcm}
+
+On Phoenix Mountain people drank tea from the old Bird Beak trees as a remedy as much as a drink: to quench thirst, clear the head, help digestion, loosen phlegm and ease a cough. [cite:global-tea-hut-2022-06-p11]
+
 ## Keeping Dancong {#ageing}
 
 Freshly roasted Dancong is rested for some months before it is at its best; how many months is not agreed. Keep it sealed, dry, cool and out of the light.
+
+## Aged Dancong {#aged}
+
+Chen nian, aged, on a Dancong means tea kept for years after it was made, not sold in its first season. Dancong is roasted well enough to keep. Over the years the high flower scent settles, the cup turns rounder and sweeter, and an aged aroma, chen xiang, comes in. How many years that takes is not agreed.
+
+## What the years change in the leaf {#aged-why}
+
+A 2021 study measured the compounds in oolong kept for different lengths of time. As the years went on, most of the plain catechins fell, along with tannins, flavonols and amino acids, while fatty acids and organic acids rose; the gallated catechins and caffeine stayed much as they were. [cite:oolong-storage-2021] Less of what grips and dries the mouth, and a little more soft acidity, is what a drinker meets as a rounder, mellower cup.
+
+## Warmer with age {#aged-tcm}
+
+Chinese medicine sorts tea by how it sits in the body, from cooling to warming, judged by long use rather than measured. By that tradition, roasting and years move an oolong toward the warm side, which is why aged oolong is the one reached for in the cold months.
+
+## What people often notice in aged Dancong {#notice-aged}
+
+A smoother, rounder cup with less bite, a sweetness that stays, the flower scent quieter but still there under it, wood or dried fruit, and a deeper amber liquor.
 
 ## Brewing Dancong {#brewing}
 

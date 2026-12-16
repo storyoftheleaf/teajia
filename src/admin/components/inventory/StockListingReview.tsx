@@ -19,6 +19,10 @@ import { StockPersonalOffer } from './StockPersonalOffer';
 import { useTeaChestStockAccount } from '../../../components/AccountPanel/TeaChestStockLinks';
 import { useAppStore } from '../../../lib/store';
 import { effectivePurpose } from './domain';
+import { useListingEntry } from './useListingEntry';
+import { useQueryClient } from '@tanstack/react-query';
+import { wisdomEntryApi } from '../../../lib/wisdomEntryApi';
+import { refreshCommerceQueries } from '../../../lib/refreshCommerce';
 
 type PublicationProps = Omit<ComponentProps<typeof StockPublication>, 'product'>;
 
@@ -89,6 +93,12 @@ function ListingContents({ product, entryId, applyWording, publication }: {
     ? [...new Set([quote.grams, ...offeredSizes(retail, item.stock_g, quote).map(q => q.grams)])].sort((a, b) => a - b)
     : [];
   const status = stockPublicationState(product, publication.canPublish);
+  const entry = useListingEntry(product.id, product.type);
+  const queryClient = useQueryClient();
+  const listAnyway = async (gate: 'isPublic' | 'shownInShop' | 'status') => {
+    await wisdomEntryApi.listWithoutEntry(product.id, gate);
+    await refreshCommerceQueries(queryClient, undefined, { changedProductIds: [product.id] });
+  };
 
   return <div className="mx-auto max-w-4xl px-3 pb-3">
     <TeaCard teaType={product.type} testId="stock-listing-review"
@@ -107,7 +117,7 @@ function ListingContents({ product, entryId, applyWording, publication }: {
           <strong data-testid="listing-buyer-total" className="break-words text-ui-16 text-tea-text">{quote ? price.total(quote.totalUsd) : warePrice ?? 'Unavailable'}</strong>
         </TeaCardMetric>
       </>}
-      actions={<StockPublication product={product} {...publication} />}
+      actions={<StockPublication product={product} {...publication} entry={entry} listAnyway={listAnyway} />}
     >
       <div className="space-y-4 px-3 py-3">
         {quote && <p className="text-ui-13 text-tea-text-sec">

@@ -87,6 +87,21 @@ export function toolbarCover(
 }
 
 /**
+ * True while iOS is rubber-banding the page past its top or end. The bounce
+ * moves the visual viewport, which would read as a toolbar and lift the bars;
+ * the bars hold still until the page settles.
+ */
+export function isOverscrolled(
+  scrollY: number,
+  innerHeight: number,
+  scrollHeight: number,
+  viewportOffsetTop: number,
+): boolean {
+  if (scrollY < 0 || viewportOffsetTop < 0) return true;
+  return scrollY > Math.max(0, scrollHeight - innerHeight) + 1;
+}
+
+/**
  * Keeps the phone's bottom bars (navigation, upper storey, edge fade) on the
  * visible foot of the screen: writes `--vv-lift` on <html>, which
  * `--bottom-nav-floor` in tokens.css adds to the bars' resting place.
@@ -101,6 +116,7 @@ export function useBottomBarLift(): void {
     let settleTimer = 0;
     const read = () => {
       frame = 0;
+      if (isOverscrolled(window.scrollY, window.innerHeight, document.documentElement.scrollHeight, vv.offsetTop)) return;
       const lift = toolbarCover(window.innerHeight, vv, settleTimer !== 0 || isTyping(document.activeElement));
       if (lift === last) return;
       last = lift;

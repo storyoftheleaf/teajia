@@ -3,7 +3,7 @@ import type { PublicSessionTea } from '../../../shared/sessionTea';
 import type { InventoryItem } from '../../types';
 import { LinkTeaPage } from '../shop/LinkTeaPage';
 import { useOpenLinkTea } from '../shop/useOpenLinkTea';
-import { SessionTeaRow, sessionOfferItem } from './SessionTeaRow';
+import { SessionTeaCard, SessionTeaRow, sessionOfferItem } from './SessionTeaRow';
 
 type AddToCart = (item: InventoryItem, grams: number, totalUsd: number) => void;
 
@@ -15,8 +15,12 @@ type AddToCart = (item: InventoryItem, grams: number, totalUsd: number) => void;
  * page over this one, to read, taste and order. Used by the sit link and the
  * after-sit page.
  */
-export function SessionTeas({ teas, onAddToCart, onOpenTea, yoursLine = 'Poured at this sit' }: {
+export function SessionTeas({ teas, onAddToCart, onOpenTea, yoursLine = 'Poured at this sit', look = 'rows', host }: {
   teas: PublicSessionTea[];
+  /** 'cards' draws each tea as a porcelain card (the Tea table); 'rows' is the shop's own row. */
+  look?: 'rows' | 'cards';
+  /** Who poured the teas with no pourer of their own: with cards, teas group under each pourer when there is more than one. */
+  host?: string | null;
   onAddToCart?: AddToCart;
   /** Called as a tea's page opens (the thank-you remembers which sit an order began at). */
   onOpenTea?: () => void;
@@ -36,8 +40,17 @@ export function SessionTeas({ teas, onAddToCart, onOpenTea, yoursLine = 'Poured 
   }, [teas]);
   const at = openId ? sold.findIndex(item => item.id === openId) : -1;
   return (
-    <div className="mt-3 flex flex-col">
-      {teas.map((tea, index) => {
+    <div className={look === 'cards' ? 'flex flex-col gap-3' : 'mt-3 flex flex-col'}>
+      {look === 'cards' ? byPourer(teas, host).map(group => (
+        <div key={group.by ?? ''} className="flex flex-col gap-3" data-testid="session-teas-pourer">
+          {group.by && <p className="pt-2 font-sans text-ui-11 font-medium uppercase tracking-[0.12em] text-tea-text-sec">Poured by {group.by}</p>}
+          {group.teas.map(({ tea, index }) => {
+            const id = tea.kind === 'tea' && tea.offer ? sessionOfferItem(tea.offer.product).id : null;
+            const openTea = (taste: boolean) => { onOpenTea?.(); if (id) open(id, { taste }); };
+            return <SessionTeaCard key={tea.id ?? index} tea={tea} onOpen={id ? () => openTea(false) : undefined} onTaste={id ? () => openTea(true) : undefined} />;
+          })}
+        </div>
+      )) : teas.map((tea, index) => {
         const id = tea.kind === 'tea' && tea.offer ? sessionOfferItem(tea.offer.product).id : null;
         const openTea = (taste: boolean) => { onOpenTea?.(); if (id) open(id, { taste }); };
         return (
@@ -62,4 +75,20 @@ export function SessionTeas({ teas, onAddToCart, onOpenTea, yoursLine = 'Poured 
       )}
     </div>
   );
+}
+
+/**
+ * The teas under each person who poured them, in pouring order (Adrian,
+ * 2026-12-15: two people pouring and selling "could do something different").
+ * One pourer: one group with no heading.
+ */
+export function byPourer(teas: PublicSessionTea[], host?: string | null) {
+  const groups: Array<{ by: string | null; teas: Array<{ tea: PublicSessionTea; index: number }> }> = [];
+  teas.forEach((tea, index) => {
+    const by = tea.by ?? host ?? null;
+    const group = groups.find(entry => entry.by === by);
+    if (group) group.teas.push({ tea, index });
+    else groups.push({ by, teas: [{ tea, index }] });
+  });
+  return groups.length > 1 ? groups : groups.map(group => ({ ...group, by: null }));
 }

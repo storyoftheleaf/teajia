@@ -28,7 +28,8 @@ for (const [page, pattern, limit] of [
   ['Shell', /^index\.html$/, 350],
   ['Read', /^src\/pages\/read\/ReadIndex\.tsx$/, 365],
   ['Shop', /(?:^_Shop-|^src\/components\/Shop\.tsx$)/, 450],
-  ['Product', /^src\/pages\/ProductPage\.tsx$/, 710],
+  // Wisdom pages and claims load after the page (src/wisdom/reference/wisdomData.ts): 704 -> 519 KiB, 2026-12-16.
+  ['Product', /^src\/pages\/ProductPage\.tsx$/, 530],
   ['Manage', /(?:^_AdminApp-|^src\/admin\/AdminApp\.tsx$)/, 380],
 ]) {
   const key = Object.keys(manifest).find(k => pattern.test(k));

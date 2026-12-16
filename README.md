@@ -4,7 +4,7 @@ Read the [Pillar](docs/PILLAR.md) for the product, [Direction](docs/CONSOLIDATED
 
 ## Structure
 
-- **Public site** — Read, Tea table, Tea spaces and Shop. The [section map](docs/SECTIONS.md) explains how these connect.
+- **Public site** — Read, Tea table, Offerings and Shop. The [section map](docs/SECTIONS.md) explains how these connect.
 - **Admin** (`/admin/*`) -- Private inventory management, invoicing, cost tracking, and analytics. Protected by JWT auth.
 - **Worker API** (`worker/`) -- Cloudflare Worker backend with D1 (SQLite) database for products, invoices, exchange rates, and auth.
 

@@ -38,6 +38,8 @@ import {
 import { WisdomPublicStateGate, WisdomRelatedMaterial } from './WisdomRelatedMaterial';
 import { LineageTree, isCultivar, nameOf, readLineage } from './LineageTree';
 import { EntryResearchSection } from './EntryResearchSection';
+import { ReferenceTeas } from './ReferenceFactSections';
+import { useTeasOfRecord } from './useTeasOfRecord';
 
 const titleCase = (value: string) =>
   value.replace(/\b[a-z]/g, letter => letter.toUpperCase()).replace(/\bAnd\b/g, 'and');
@@ -47,6 +49,7 @@ const titleCase = (value: string) =>
 const CultivarPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const cultivar = findCultivarById(id);
+  const teas = useTeasOfRecord('cultivar', cultivar?.id);
   const { story, loading } = useCultivarStory(cultivar ? id : undefined);
 
   const lineage = useMemo(() => (cultivar ? readLineage(cultivar) : null), [cultivar]);
@@ -310,7 +313,7 @@ const CultivarPage: React.FC = () => {
       )}
 
       {/* Growing and making. */}
-      {(loading || story) && (
+      {(loading || (story && (story.processing || story.oxidation || story.roasting))) && (
         <section className={`${SPACE.section} ${GROUND} py-6`}>
           <SectionHead label="Grown and made" />
           {loading && (
@@ -328,20 +331,8 @@ const CultivarPage: React.FC = () => {
         </section>
       )}
 
-      {/* The reverse link the design doc promises, done honestly. Products are
-          not available to the reference and must never be copied into it, so
-          this says what is true and points at the shop rather than inventing a
-          list of teas attributed to the plant. */}
-      <section className={`${SPACE.section} ${GROUND} py-6`}>
-        <SectionHead label="In the shop" />
-        <p className={`${FACT} ${MEASURE} ${AXIS_INDENT}`}>
-          The reference does not hold what any shop stocks, so nothing on sale is currently attributed to this plant.{' '}
-          <Link to="/shop" className={QUIET_LINK}>
-            Browse the shop
-          </Link>{' '}
-          and look for {cultivar.name} by name.
-        </p>
-      </section>
+      {/* The teas made from this plant, read the way the tea's own page reads its plant. */}
+      <ReferenceTeas products={teas} />
 
       <EntryResearchSection
         entryKind="cultivar"

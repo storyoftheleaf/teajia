@@ -2,7 +2,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import type { InventoryItem } from '../../types';
-import { TeaLedger, TeaLedgerRow } from './TeaLedger';
+import { TeaLedger, TeaLedgerRow, splitOrigin } from './TeaLedger';
 import { TeaWeighControl, startingIndex, weighOptions } from './TeaWeighControl';
 
 vi.mock('../../context/ThemeContext', () => ({
@@ -55,10 +55,10 @@ describe('TeaLedger year favorite control', () => {
   it('keeps an unknown year usable and renders the complete, wrapping title', () => {
     const html = renderLedger(item());
 
-    expect(html).toContain('aria-label="Save A Very Long Tea Name That Must Wrap Without Being Cut Off"');
+    expect(html).toContain('aria-label="Keep A Very Long Tea Name That Must Wrap Without Being Cut Off"');
     expect(html).toContain('aria-pressed="false"');
-    expect(html).toContain('title="Save tea"');
-    expect(html).toContain('>Save</span>');
+    expect(html).toContain('title="Keep this tea"');
+    expect(html).toContain('>Keep</span>');
     expect(html).toContain('>Oolong</span>');
     expect(html).toContain('A Very Long Tea Name That Must Wrap Without Being Cut Off');
     expect(html).not.toContain('line-clamp-2');
@@ -79,10 +79,10 @@ describe('TeaLedger year favorite control', () => {
   it('keeps the year visible when saved, with no owner Edit on the list (it lives on the tea page)', () => {
     const html = renderLedger(item({ year: '1998' }));
 
-    expect(html).toContain('aria-label="Unsave A Very Long Tea Name That Must Wrap Without Being Cut Off"');
+    expect(html).toContain('aria-label="Stop keeping A Very Long Tea Name That Must Wrap Without Being Cut Off"');
     expect(html).toContain('aria-pressed="true"');
-    expect(html).toContain('title="Saved. Click to unsave"');
-    expect(html).toContain('Saved</span>');
+    expect(html).toContain('title="Kept. Click to stop keeping"');
+    expect(html).toContain('Kept</span>');
     expect(html).toContain('1998');
     expect(html).not.toContain('aria-label="Edit ');
     expect(html).not.toContain('line-clamp-2');
@@ -145,5 +145,16 @@ describe('catalogue quantity chooser', () => {
     p.groups[0].items = [{ ...chooserItem, stock_g: 0 }];
     const html = renderToStaticMarkup(<TeaLedger {...p} />);
     expect(html).not.toContain('Choose amount for');
+  });
+});
+
+describe('a place nobody recorded', () => {
+  it('reads the stored word Unknown as no place at all', () => {
+    expect(splitOrigin('Unknown')).toEqual({ near: '', mid: '' });
+    expect(splitOrigin('Jingdezhen, Unknown')).toEqual({ near: 'Jingdezhen', mid: '' });
+    expect(splitOrigin('Wuyi Mountains, Fujian, China')).toEqual({ near: 'Wuyi Mountains', mid: 'Fujian' });
+  });
+  it('prints nothing for it on a shop row', () => {
+    expect(renderLedger(item({ origin: 'Unknown' }))).not.toContain('Unknown');
   });
 });

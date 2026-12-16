@@ -4,9 +4,9 @@ import { useAuth } from '../../hooks/useAuth';
 import { tableCardOpen } from '../../lib/tableCard';
 import { teaTableOpen } from '../../lib/teaTable';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
-import { hostTablePath, tableLinks, type HostTablePartProps } from './hostTableParts';
+import { hostTablePath, tableLinks, type HostTablePartProps, type TableLink } from './hostTableParts';
 
-export function HostTableLinks({ detail, only }: HostTablePartProps & { only?: ReadonlyArray<'recap' | 'tea-table' | 'card'> }) {
+export function HostTableLinks({ detail, only }: HostTablePartProps & { only?: ReadonlyArray<TableLink['key']> }) {
   const { isAdmin } = useAuth();
   const links = tableLinks(detail.table, { isAdmin, teaTable: teaTableOpen(), card: tableCardOpen() })
     .filter(link => !only || only.includes(link.key));

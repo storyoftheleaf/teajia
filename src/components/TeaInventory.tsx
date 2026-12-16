@@ -277,11 +277,15 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
   const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const didHydrateFromUrl = useRef(false);
+  // The write-back below runs in the same pass as the hydration, before the seeded state
+  // lands; skipping that one pass keeps it from wiping the address it was seeded from.
+  const justHydrated = useRef(false);
 
   // One-way hydration: on first render, seed state from the URL.
   useEffect(() => {
     if (didHydrateFromUrl.current) return;
     didHydrateFromUrl.current = true;
+    justHydrated.current = true;
     const type = searchParams.get('type');
     const region = searchParams.get('region');
     const flavor = searchParams.get('flavor');
@@ -315,6 +319,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
   // location.pathname dep re-runs the sync once the modal closes back to /shop.
   useEffect(() => {
     if (!didHydrateFromUrl.current) return;
+    if (justHydrated.current) { justHydrated.current = false; return; }
     if (PRODUCT_PATH_RE.test(location.pathname)) return;
     const next = new URLSearchParams(searchParams);
     const flavorTerm = tastingFilter?.categoryId === 'flavor' ? tastingFilter.termId : null;
@@ -331,7 +336,8 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
     if (activeFlavorTags.length > 0) next.set('flavorTag', activeFlavorTags.join(','));
     else next.delete('flavorTag');
     if (next.toString() !== searchParams.toString()) {
-      setSearchParams(next, { replace: true });
+      // Keep what the link that brought the reader here said (a tea page's thread names its tea).
+      setSearchParams(next, { replace: true, state: location.state });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeType, activeRegion, activeFeeling, tastingFilter, activeMoodTags, activeFlavorTags, location.pathname]);
@@ -801,6 +807,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
              {savedOnly && <SendAsCollection productIds={filteredInventory.map(item => item.id)} />}
              <TeaLedger
                groups={groupedInventory}
+               photoLook="leaf"
                activeType={activeType}
                specialFilter={specialFilter}
                tastingCounts={tastingCounts}

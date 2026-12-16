@@ -1,5 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
+import { TYPOGRAPHY_CLASSES as T } from '../designTokens';
 
 const SECTIONS: Array<{ title: string; body: string[] }> = [
   {
@@ -7,7 +9,7 @@ const SECTIONS: Array<{ title: string; body: string[] }> = [
     body: [
       'If you make an account: your name, your email address, and a password stored only as a scrambled hash. If you sign in with Google, we receive your name and email from Google and nothing else from your account.',
       'If you order: what you ordered, the address you give us for delivery, and how the order was paid and sent. Orders are arranged with you personally, usually over WhatsApp, so the messages you send there stay in WhatsApp.',
-      'If you RSVP to a session, ask a question, or save favourites and tasting notes: what you wrote and when.',
+      'If you ask for a seat at a table, ask a question, or save favourites and tasting notes: what you wrote and when.',
     ],
   },
   {
@@ -58,11 +60,14 @@ export default function PrivacyPage() {
       </header>
       <div className="space-y-12">
         {SECTIONS.map((s) => (
-          <section key={s.title} className="space-y-4 border-t border-tea-border pt-8">
+          <section key={s.title} className="space-y-4 [&>p]:max-w-[68ch] border-t border-tea-border pt-8">
             <h2 className="h3">{s.title}</h2>
             {s.body.map((p) => <p key={p.slice(0, 32)} className="body-light">{p}</p>)}
           </section>
         ))}
+        <p className="border-t border-tea-border pt-8">
+          <Link to="/photographs" className={`${T.link} tap-target`} data-testid="privacy-photographs">How we use photographs</Link>
+        </p>
       </div>
     </div>
   );

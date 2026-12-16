@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { useAuth } from '../hooks/useAuth';
 import { api, setToken } from '../lib/api';
+import { passwordProblem, PASSWORD_HINT, PASSWORD_MIN_LENGTH } from '../../shared/passwordStrength';
 import { ArrowLeft, AlertCircle, Loader2 } from 'lucide-react';
 import { Icons } from '../components/Icons';
 import { useTheme } from '../context/ThemeContext';
@@ -90,6 +91,9 @@ export default function AccountSettingsPage() {
   const [editUsername, setEditUsername] = useState(auth.user?.username || '');
   const [editPhone, setEditPhone] = useState(auth.user?.phone || '');
   const [profileError, setProfileError] = useState('');
+  // A new email is saved only with the code sent to it. Holds the address the code went to.
+  const [emailCodeSentTo, setEmailCodeSentTo] = useState('');
+  const [emailCode, setEmailCode] = useState('');
   const [profileLoading, setProfileLoading] = useState(false);
   const [profileSaved, setProfileSaved] = useState(false);
 
@@ -149,8 +153,18 @@ export default function AccountSettingsPage() {
       if (Object.keys(updates).length === 0) {
         return;
       }
-      const result = await api.auth.updateProfile(updates);
+      const newEmail = updates.email?.trim();
+      const emailChanging = Boolean(newEmail) && newEmail!.toLowerCase() !== profileBaseline.email.toLowerCase();
+      if (emailChanging && emailCodeSentTo !== newEmail) {
+        await api.verify.requestCode(newEmail!, 'signin');
+        setEmailCodeSentTo(newEmail!);
+        setEmailCode('');
+        return;
+      }
+      const result = await api.auth.updateProfile(emailChanging ? { ...updates, email_code: emailCode } : updates);
       if (result.token) setToken(result.token);
+      setEmailCodeSentTo('');
+      setEmailCode('');
       setProfileBaseline({ name: editName, email: editEmail, username: trimmedUsername, phone: trimmedPhone });
       touchedFields.current.clear();
       await auth.checkSession();
@@ -184,11 +198,14 @@ export default function AccountSettingsPage() {
     e.preventDefault();
     setPasswordError('');
     setPasswordSaved(false);
-    if (newPassword.length < 6) { setPasswordError('New password must be at least 6 characters.'); return; }
+    const weak = passwordProblem(newPassword, { email: auth.user?.email, username: auth.user?.username, name: auth.user?.name });
+    if (weak) { setPasswordError(weak); return; }
     if (newPassword !== confirmNewPassword) { setPasswordError('New passwords do not match.'); return; }
     setPasswordLoading(true);
     try {
-      await api.auth.changePassword(currentPassword, newPassword);
+      const changed = await api.auth.changePassword(currentPassword, newPassword);
+      // Every older session ended with the old password; this device keeps the new one.
+      if (changed?.token) setToken(changed.token);
       setCurrentPassword('');
       setNewPassword('');
       setConfirmNewPassword('');
@@ -267,6 +284,13 @@ export default function AccountSettingsPage() {
               <label htmlFor="profile-email" className={labelClass}>Email</label>
               <input id="profile-email" disabled={profileLoading} type="email" autoComplete="email" value={editEmail} onChange={e => { edited('email'); setEditEmail(e.target.value); }} className={inputClass} required />
             </div>
+            {emailCodeSentTo && emailCodeSentTo === editEmail.trim() && (
+              <div>
+                <label htmlFor="profile-email-code" className={labelClass}>Code sent to <span className="normal-case tracking-normal">{emailCodeSentTo}</span></label>
+                <input id="profile-email-code" disabled={profileLoading} type="text" inputMode="numeric" autoComplete="one-time-code" maxLength={6} pattern="[0-9]{6}"
+                  value={emailCode} onChange={e => { setEmailCode(e.target.value.replace(/\D/g, '').slice(0, 6)); setProfileError(''); }} className={inputClass} required autoFocus />
+              </div>
+            )}
             <div>
               <label htmlFor="profile-phone" className={labelClass}>WhatsApp / Phone <span className="normal-case tracking-normal">(optional)</span></label>
               <PhoneNumberInput id="profile-phone" disabled={profileLoading} value={editPhone} onChange={whole => { edited('phone'); setEditPhone(whole); }} label="WhatsApp / Phone" />
@@ -292,9 +316,9 @@ export default function AccountSettingsPage() {
             <details className="mt-2 border-t border-tea-border">
               <summary className="min-h-tap cursor-pointer py-3 text-ui-13 text-tea-text hover:text-tea-gold focus-visible:outline-tea-gold">{hasPassword === false ? 'Set a password' : 'Change password'}</summary>
               <form onSubmit={handleChangePassword} className="space-y-3 pb-1">
-                <p className="text-ui-12 text-tea-text-dim">{hasPassword === false ? 'Add a password to sign in with your email as well.' : 'Use at least 6 characters for your new password.'}</p>
+                <p className="text-ui-12 text-tea-text-dim">{hasPassword === false ? 'Add a password to sign in with your email as well.' : PASSWORD_HINT}</p>
                 {hasPassword !== false && <div><label htmlFor="current-password" className={labelClass}>Current password</label><input id="current-password" type="password" autoComplete="current-password" value={currentPassword} onChange={e => setCurrentPassword(e.target.value)} className={inputClass} required /></div>}
-                <div><label htmlFor="new-password" className={labelClass}>New password</label><input id="new-password" type="password" autoComplete="new-password" minLength={6} value={newPassword} onChange={e => setNewPassword(e.target.value)} className={inputClass} required /></div>
+                <div><label htmlFor="new-password" className={labelClass}>New password</label><input id="new-password" type="password" autoComplete="new-password" minLength={PASSWORD_MIN_LENGTH} value={newPassword} onChange={e => setNewPassword(e.target.value)} className={inputClass} required /></div>
                 <div><label htmlFor="confirm-password" className={labelClass}>Confirm new password</label><input id="confirm-password" type="password" autoComplete="new-password" value={confirmNewPassword} onChange={e => setConfirmNewPassword(e.target.value)} className={inputClass} required /></div>
                 <FormError error={passwordError} />
                 <div className="flex flex-wrap items-center justify-between gap-2"><p role="status" className="text-ui-12 text-tea-text-sec">{passwordSaved ? 'Password saved.' : hasPassword === null ? 'Check your sign-in methods before continuing.' : ''}</p><PrimarySubmit label={hasPassword === false ? 'Set password' : 'Update password'} loading={passwordLoading} disabled={hasPassword === null} /></div>

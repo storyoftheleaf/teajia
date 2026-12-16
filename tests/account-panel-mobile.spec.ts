@@ -411,12 +411,11 @@ const PUBLIC_ROUTES = [
   ['/account/orders',     'Order History'],
   ['/account/samples',    'Samples'],
   ['/account/collections','Shared Collections'],
-  ['/account/sits',       'Your sits'],
+  ['/account/sits',       'Your tables'],
   ['/account/settings',   'Settings'],
   ['/shop',               'Shop'],
   ['/read',               'Read'],
-  ['/community',          'Community'],
-  ['/find-a-table',       'Find a Teahouse'],
+  ['/tea-houses',         'Tea spaces'],
   ['/consult',            'Consult'],
 ] as const;
 

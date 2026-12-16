@@ -71,11 +71,11 @@ All colors are stored as CSS variables that switch with mode. Components referen
 | `--tea-text` | `#ede4d4` | Primary text — cream white |
 | `--tea-text-sec` | `#cdc0a8` | Secondary text — **raised floor** for outdoor / low-light legibility (was `#b5a892`) |
 | `--tea-text-dim` | `#80735f` | Dimmed text — eyebrow labels, helper text, meta |
-| `--tea-gold` | `#a8874d` | **Structural** accent — primary buttons, active borders, focus rings, dots, button fills |
-| `--tea-gold-lt` | `#bfa06a` | Light gold — hover states only |
-| `--tea-readgold` | `#a8874d` | **Reading** gold — pinned for text. Type token names, eyebrow `§` markers, inline code, hover links |
-| `--tea-border` | `rgb(var(--tea-gold-rgb) / 0.08)` ≈ `rgba(168,135,77,0.08)` | Subtle gold borders — derived from tea-gold so they shift with accent palette |
-| `--tea-accent-sub` | `rgb(var(--tea-gold-rgb) / 0.10)` ≈ `rgba(168,135,77,0.10)` | Subtle gold backgrounds — pill backgrounds, focus glows |
+| `--tea-gold` | `#a58e63` | **Structural** accent — primary buttons, active borders, focus rings, dots, button fills |
+| `--tea-gold-lt` | `#baa581` | Light gold — hover states only |
+| `--tea-readgold` | `#a58e63` | **Reading** gold — pinned for text. Type token names, eyebrow `§` markers, inline code, hover links |
+| `--tea-border` | `rgb(var(--tea-gold-rgb) / 0.08)` ≈ `rgba(165,142,99,0.08)` | Subtle gold borders — derived from tea-gold so they shift with accent palette |
+| `--tea-accent-sub` | `rgb(var(--tea-gold-rgb) / 0.10)` ≈ `rgba(165,142,99,0.10)` | Subtle gold backgrounds — pill backgrounds, focus glows |
 | `--tea-leaf` | `#5A6E5A` | Success — never decorative |
 | `--tea-error` | `#c46a5a` | Error — **warm terracotta**, reads on espresso (was `#8a3a32` oxblood — too dim on brown) |
 
@@ -132,6 +132,8 @@ The split exists so structural accent can shift toward aged brass (or another to
 | UI sans | Plus Jakarta Sans | 300/400/500/600 | Buttons, tags, metadata, dense UI |
 | Mono | Plus Jakarta Sans 500 + `tabular-nums` | 500 | Prices, weights, codes, tabular numerics. **Rebound from IBM Plex Mono** — clean geometric numerals, no dotted zero, still column-aligns. |
 | Chinese | Noto Serif SC | 200/400/700 | Chinese product names |
+
+**Numbers are always lining figures (Adrian, banned for good 2026-12-15).** Cormorant and Lora draw old-style figures by default, where 3, 4, 5, 7 and 9 drop below the line; never use them for a number. `body` sets `lining-nums` and `'lnum' 1` and everything inherits it. Never ask for `oldstyle-nums` or `'onum'`, and never write the CSS `font:` shorthand (it resets both, which is how the tea page's year fell back to old-style); write `font-size`, `line-height` and `font-family` separately. `font: inherit` is fine. Guard: `src/styles/liningFigures.test.ts`.
 
 ### Type scale
 
@@ -232,7 +234,7 @@ On `lg+`, all of these reset to 0/standard — no `lg:` override needed.
 
 Behind the bars on a phone, one fixed layer (`.edge-fade`, in `App.tsx`) brings the page's own ground up from the screen's foot to 24px above the highest bar, so text scrolling under the capsule (and the bar's upper storey, where there is one) stops reading through. Never add a second fade or a backdrop of your own to a bottom bar.
 
-The bar's upper storey (`.nav-storey`, Adrian 2026-12-07, "Dark upper storey"): on a tea page the order line (keep, share, amount, total, Add as a gold field in the storey's right end), on the shop "Search the shop" and the filter glyph. It is a second capsule of the navigation's exact shape (Adrian 2026-12-08: "they need to have the same shape as the other bars"), 8px above it, in the price list's dark ground; the navigation capsule is never reshaped. Every other page has the capsule alone, unchanged. Anything new for that place goes into the one storey; never a second bar above the capsule.
+The bar's upper storey (`.nav-storey`, Adrian 2026-12-07, "Dark upper storey"): on a tea page the order line (keep, share, amount, total, Add as a gold field in the storey's right end), nothing else (the shop list's search and filters are in its top bar only; Adrian 2026-12-15 took the duplicate off the bottom). It is a second capsule of the navigation's exact shape (Adrian 2026-12-08: "they need to have the same shape as the other bars"), 8px above it, in the price list's dark ground; the navigation capsule is never reshaped. Every other page has the capsule alone, unchanged. Anything new for that place goes into the one storey; never a second bar above the capsule.
 
 ---
 

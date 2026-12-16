@@ -1,0 +1,95 @@
+{
+  "status": "approved",
+  "composedAt": "2026-12-16T04:02:08.121Z",
+  "writer": "claude opus",
+  "checker": "claude opus",
+  "record": {
+    "id": "fd0a7d2f-7218-48a2-82c9-08cfd185f58d",
+    "name": "Qishi Niandai Shen Xiang Gong Ting Pu'er",
+    "chineseName": "七十年代蔘香宮廷普洱",
+    "type": "Shou Puer",
+    "form": "Loose Leaf",
+    "year": "1970s",
+    "origin": null,
+    "stockGrams": 500,
+    "pricePerGramUsd": 1.09,
+    "tags": []
+  },
+  "entry": {
+    "productId": "fd0a7d2f-7218-48a2-82c9-08cfd185f58d",
+    "paragraphs": [
+      {
+        "layer": "type",
+        "label": "The aroma",
+        "text": "Its [ginseng aroma](shen-xiang:definition) is what sets this tea apart, and it is a flavour as much as a smell. In the steam it is dry, rooty and faintly bittersweet, like a sliced ginseng root; [in the mouth](shen-xiang:taste) it turns sweet and slightly medicinal, and stays after the sip. Over a long session it comes forward once [the early steeps](shen-xiang:infusions) have opened the leaf. No ginseng goes into the tea: it is [a scent of age](shen-xiang:where), and only tea kept dry for many years has it."
+      },
+      {
+        "layer": "grade",
+        "label": "The making",
+        "text": "It is [ripe pu’er](shou:definition), leaf heaped in a warm, damp [pile](shou:wet-piling) until it darkened, then dried and kept loose. Yunnan’s factories [learned the pile in 1973](shou:piling-1973), so a ripe tea of the 1970s comes from the method’s first years. Its grade is [Gong Ting](gong-ting:definition), palace, the sorting for the smallest leaf and the highest share of buds."
+      },
+      {
+        "layer": "age",
+        "label": "The years",
+        "text": "Made in the 1970s, it is about fifty years old, long past the point where ripe pu’er counts as [aged](shou:age-aged). What it has now came slowly over those years, the ginseng among it."
+      }
+    ],
+    "notice": {
+      "layer": "notice",
+      "styleName": "aged ripe pu’er",
+      "text": "A smooth, deep cup with woody, date-like or medicinal notes, which the trade calls aged aroma."
+    },
+    "missing": [
+      "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
+      "A voice note from you on this lot",
+      "Photos"
+    ]
+  },
+  "claimUses": [
+    {
+      "claimId": "shen-xiang:definition",
+      "rev": 2
+    },
+    {
+      "claimId": "shen-xiang:taste",
+      "rev": 1
+    },
+    {
+      "claimId": "shen-xiang:infusions",
+      "rev": 1
+    },
+    {
+      "claimId": "shen-xiang:where",
+      "rev": 2
+    },
+    {
+      "claimId": "shou:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "shou:wet-piling",
+      "rev": 2
+    },
+    {
+      "claimId": "shou:piling-1973",
+      "rev": 1
+    },
+    {
+      "claimId": "gong-ting:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "shou:age-aged",
+      "rev": 1
+    },
+    {
+      "claimId": "shou:notice-aged",
+      "rev": 1
+    }
+  ],
+  "problems": [],
+  "unsupported": [],
+  "approvedAt": "2026-12-16T04:02:08.210Z"
+}

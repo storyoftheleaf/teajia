@@ -8,6 +8,9 @@ parent: yunnan
 visibility: public
 source_ids:
   - teadb-menghai-county
+  - menghai-factory-zhwiki
+  - menghai-factory-zhwiki-wetpile
+  - wodui-menghai-enwiki
 ---
 
 ## Why people value Menghai {#why-people-value-it}
@@ -33,6 +36,10 @@ Naka is a village in Mengsong, one of Menghai County’s tea-growing areas. [cit
 ## Where ripe pu’er began {#ripe-origins}
 
 Ripe pu’er was born in the early 1970s, when Yunnan’s state factories learned to speed up ageing by wet piling the leaf, and Menghai Tea Factory was one of the first to master it. Its 7572 cake became the benchmark ripe recipe, the cup other ripe teas are still judged against. The number reads as the recipe itself: 75 for the year the recipe began, 7 for the main leaf grade in the blend, 2 for the Menghai factory.
+
+## A factory before a name {#ripe-origins-history}
+
+Sources disagree on dates. Chinese Wikipedia says the Fohai experimental tea factory, forerunner of Menghai Tea Factory, was founded in 1940, that wet-pile fermentation tests began in 1964 and a basic process was finished in 1966. English Wikipedia says Menghai and Kunming first developed wo dui, the wet piling, in 1973, with mass production of ripe tea from 1975. Either way, the work on ripe tea came decades after the factory began. [cite:menghai-factory-zhwiki] [cite:menghai-factory-zhwiki-wetpile] [cite:wodui-menghai-enwiki]
 
 ## Who tends the mountains {#peoples}
 
