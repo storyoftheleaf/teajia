@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from 'react-router-dom';
-import { Package, Plus, Trash2, MapPin, X, Loader2, Store, ExternalLink, Pencil, Check, Star } from 'lucide-react';
+import { Plus, Trash2, MapPin, X, Loader2, Store, ExternalLink, Pencil, Check, Star } from 'lucide-react';
 import { api, type CellarItem, type ChestSourceInput, type ShelfOfferInput } from '../../lib/api';
 import { tasteChestTeaPath } from '../../lib/teaChestTypes';
 import { buildPublicProductHref } from '../../lib/publicProductNavigation';
