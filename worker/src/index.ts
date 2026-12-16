@@ -23,6 +23,8 @@ import { teaRequestRoutes } from './teaRequests';
 import { seatKeepRoutes } from './seatKeep';
 import { mySeatsRoutes } from './mySeats';
 import { myNeedsYouRoutes } from './myNeedsYou';
+import { pushDeviceRoutes } from './pushDevices';
+import { sendApns, type ApnsEnv } from './apnsPush';
 import { NEEDS_YOU_MAIL_CRON, sendNeedsYouMail } from './needsYouMail';
 import { readNeedsCost } from './needsCost';
 import { pourSitRoutes } from './pourSit';
@@ -321,7 +323,7 @@ import { uploadImageKey } from './uploadImageKey';
 import { bumpPublicEdgeGeneration, publicEdgeRule, servePublicEdge } from './publicEdgeCache';
 import { peopleFound, type JournalRow } from './tastingFound';
 
-interface Env extends WorkerReleaseEnv, PayPalSandboxEnv, PayPalLiveEnv, ShippingNotificationEnv {
+interface Env extends WorkerReleaseEnv, PayPalSandboxEnv, PayPalLiveEnv, ShippingNotificationEnv, ApnsEnv {
   DB: D1Database;
   SHOP_PICKUP_ACCOUNT_ID?: string;
   SHOP_US_SHIPPING_ACCOUNT_ID?: string;
@@ -35206,6 +35208,7 @@ const routes: [string, string, Handler][] = [
   ...seatKeepRoutes<Env>({ requireUser: requireAuthenticatedUser }),
   ...mySeatsRoutes<Env>({ requireUser: requireAuthenticatedUser }),
   ...myNeedsYouRoutes<Env>({ requireUser: requireAuthenticatedUser }),
+  ...pushDeviceRoutes<Env>({ requireUser: requireAuthenticatedUser }),
   ...afterSitRoutes<Env>({
     requireHost: (request, env) => requireBundle(request, env, 'gather'),
     requireUser: requireAuthenticatedUser,
@@ -36378,9 +36381,12 @@ const requestHandler = {
   },
 
   async scheduled(event: ScheduledEvent, env: Env, _ctx: ExecutionContext): Promise<void> {
-    // The five-minute tick writes Your Table's Needs you emails and nothing else.
+    // The five-minute tick writes Your Table's Needs you emails and phone alerts, and nothing else.
     if (event.cron === NEEDS_YOU_MAIL_CRON) {
-      try { await sendNeedsYouMail(env.DB, (to, subject, html) => sendEmail(env, to, subject, html), env.APP_URL || 'https://www.teajia.com'); }
+      try {
+        await sendNeedsYouMail(env.DB, (to, subject, html) => sendEmail(env, to, subject, html), env.APP_URL || 'https://www.teajia.com',
+          new Date(), (device, note) => sendApns(env, device, note));
+      }
       catch (error) { console.error('Needs you email tick failed', error); }
       return;
     }

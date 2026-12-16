@@ -29,6 +29,9 @@ custom_domain = true
 SHARED_ALLOWANCE_REQUIRED = "true"
 OAUTH_REDIRECT_ORIGIN = "https://www.teajia.com"
 WORDFORGE_ACCOUNT_ID = "acc_teajia_bali"
+# Apple push for the iPhone app (apnsPush.ts): the team and the app's bundle id.
+APNS_TEAM_ID = "X2RS69BS48"
+APNS_TOPIC = "com.teajia.iphonepreview"
 # Immediate pickup requires explicit store activation and its published bank transfer method.
 # SHOP_PICKUP_ACCOUNT_ID stays unset until the receiving method is approved for checkout.
 # US checkout stays on operator review until a measured parcel profile is approved.
@@ -50,6 +53,7 @@ binding = "IMAGES"
 #   JWT_SECRET, ADMIN_PASSWORD_HASH         — auth
 #   VERIFICATION_CODE_SECRET                — HMAC key for verification-code digests
 #   SENDER_EMAIL, SENDER_NAME, RESEND_API_KEY — email (Resend)
+#   APNS_KEY_P8, APNS_KEY_ID                — Apple push key for the iPhone app
 # These must NOT be declared as [vars] — a [vars] entry would shadow the secret
 # with an empty string on every deploy and break OAuth.
 
