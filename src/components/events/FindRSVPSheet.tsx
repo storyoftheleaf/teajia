@@ -6,16 +6,19 @@ import { api } from '../../lib/api';
 import { useScrollLock } from '../../hooks/useScrollLock';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { useAuth } from '../../hooks/useAuth';
+import type { DialCountry } from '../../lib/dialCodes';
 import { PhoneNumberInput } from '../shared/PhoneNumberInput';
 
 interface FindRSVPSheetProps {
   slug: string;
+  /** The table's country, so the phone field opens on it as the seat form does. */
+  openOn?: DialCountry | null;
   onClose: () => void;
 }
 
 type LookupMethod = 'phone' | 'email' | 'account';
 
-const FindRSVPSheet: React.FC<FindRSVPSheetProps> = ({ slug, onClose }) => {
+const FindRSVPSheet: React.FC<FindRSVPSheetProps> = ({ slug, onClose, openOn }) => {
   const navigate = useNavigate();
   const { user, isAuthenticated } = useAuth();
   useScrollLock(true);
@@ -178,7 +181,7 @@ const FindRSVPSheet: React.FC<FindRSVPSheetProps> = ({ slug, onClose }) => {
                   {method === 'phone' ? 'Phone number' : 'Email address'}
                 </label>
                 {method === 'phone' ? (
-                  <PhoneNumberInput id={contactId} value={contact} disabled={findMutation.isPending} autoFocus
+                  <PhoneNumberInput id={contactId} value={contact} disabled={findMutation.isPending} autoFocus openOn={openOn}
                     onChange={whole => { setContact(whole); findMutation.reset(); }} />
                 ) : (
                   <input

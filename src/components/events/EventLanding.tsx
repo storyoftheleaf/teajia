@@ -1,3 +1,4 @@
+import { dialCountryForTable } from '../../lib/dialCodes';
 import React, { useState, lazy, Suspense, useEffect, useMemo } from 'react';
 import { usableSeat } from '../../lib/mySeat';
 import { Link, useParams, useNavigate, useLocation } from 'react-router-dom';
@@ -749,7 +750,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
         </div>
         {showFindRSVP && slug && (
           <Suspense fallback={null}>
-            <FindRSVPSheet slug={slug} onClose={() => setShowFindRSVP(false)} />
+            <FindRSVPSheet slug={slug} onClose={() => setShowFindRSVP(false)} openOn={dialCountryForTable({ country: (event as any).account_location_country, timezone: ev.timezone })} />
           </Suspense>
         )}
       </div>
@@ -1233,7 +1234,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
       {/* Find RSVP Sheet */}
       {showFindRSVP && slug && (
         <Suspense fallback={null}>
-          <FindRSVPSheet slug={slug} onClose={() => setShowFindRSVP(false)} />
+          <FindRSVPSheet slug={slug} onClose={() => setShowFindRSVP(false)} openOn={dialCountryForTable({ country: (event as any).account_location_country, timezone: ev.timezone })} />
         </Suspense>
       )}
     </div>
