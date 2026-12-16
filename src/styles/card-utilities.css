@@ -4506,6 +4506,24 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .tea-ledger-row[data-has-photo="true"] .tea-ledger-identity {
   text-shadow: 0 1px 3px rgb(var(--tea-bg-rgb) / 0.85);
 }
+/* On a wide screen the plate runs a thousand pixels, and a tint held at a
+   third that far turned every row into a lit slab (Adrian, 2026-12-16: "they
+   pop off"). Here the colour stays at the tile end and is almost gone by the
+   notes, so the list is dark ground with a mark of its kind at the left; the
+   leaf stays under the tile and is only a breath under the name. */
+@media (min-width: 1024px) {
+  .tea-ledger-row[data-photo-look] {
+    --leaf-reach: 300px;
+    --leaf-thin: 76px;
+    --leaf-calm: 0.14;
+  }
+  .tea-ledger-underlay {
+    background-image: linear-gradient(to right, var(--tea-row-tint) 0, color-mix(in srgb, var(--tea-row-tint) 46%, transparent) 84px, color-mix(in srgb, var(--tea-row-tint) 16%, transparent) 420px, color-mix(in srgb, var(--tea-row-tint) 8%, transparent) 100%);
+  }
+  .tea-ledger-leaf img {
+    filter: grayscale(1) contrast(0.9) brightness(0.92);
+  }
+}
 .tea-ledger-row[data-photo-look] .tea-save-tile {
   margin-right: 8px;
   align-self: stretch;
