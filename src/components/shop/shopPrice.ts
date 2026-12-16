@@ -42,7 +42,7 @@ import type { CostCurrency } from '../../types';
  * `useRates()`, which is `useQuery(['rates', account, user])` in
  * admin/hooks/useAdminData.ts. As of this writing:
  *
- *   TeaInventory, Shop, SharedCollection, AlcoveCard, TeawareAlcoveCard,
+ *   TeaInventory, Shop, SharedCollection, AlcoveCard,
  *   CompareView, CollectionTab, MyCollection, PublicCart, CartItem,
  *   ProductPage.
  *
