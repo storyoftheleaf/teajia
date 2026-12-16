@@ -1,12 +1,13 @@
 import React from 'react';
 import { Icons } from '../Icons';
 import { LabelStockFilter } from './LabelStockFilter';
+import { ShimmerBar } from './ShimmerBar';
 import { TEA_PLATE_CLASS, TEA_PLATE_TITLE_CLASS } from './teaPlate';
 import { pageTitleFor, useRememberTitleWhenDrawn } from '../../lib/pageTitles';
 
-/** One shimmering shape: the soft gold sweep that says words are on their way (`.shimmer-warm`). */
+/** The shared outline shape, held back a moment with the rest of the outline (`.outline-in`). */
 const Shape: React.FC<{ className?: string; style?: React.CSSProperties }> = ({ className = '', style }) => (
-  <div aria-hidden="true" className={`shimmer-warm outline-in ${className}`} style={style} />
+  <ShimmerBar className={`outline-in ${className}`} style={style} />
 );
 
 /**

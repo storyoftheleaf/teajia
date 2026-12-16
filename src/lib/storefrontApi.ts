@@ -135,14 +135,16 @@ export async function fetchStoreProducts(slug: string): Promise<InventoryItem[]>
  * a first visit). `startStoreProductFetch` begins the request; the page's own
  * `fetchStoreProduct` then takes that answer once instead of asking again.
  */
-const startedProductFetches = new Map<string, Promise<InventoryItem | null>>();
+const startedProductFetches = new Map<string, { request: Promise<InventoryItem | null>; at: number }>();
+/** An early answer the page never took (a warm grid row served it) is not reused later. */
+const STARTED_FETCH_LIFE_MS = 30_000;
 
 export function startStoreProductFetch(slug: string, address: string): void {
   const key = `${slug}\n${address}`;
   if (startedProductFetches.has(key)) return;
   const request = requestStoreProduct(slug, address);
   request.catch(() => undefined);
-  startedProductFetches.set(key, request);
+  startedProductFetches.set(key, { request, at: Date.now() });
 }
 
 /** Product links also resolve previously published records with no stock. */
@@ -151,7 +153,7 @@ export async function fetchStoreProduct(slug: string, address: string): Promise<
   const started = startedProductFetches.get(key);
   if (started) {
     startedProductFetches.delete(key);
-    return started;
+    if (Date.now() - started.at < STARTED_FETCH_LIFE_MS) return started.request;
   }
   return requestStoreProduct(slug, address);
 }

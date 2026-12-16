@@ -3,15 +3,11 @@ import { motion } from 'framer-motion';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { pageTitleFor, useRememberTitleWhenDrawn, sectionWord } from '../../lib/pageTitles';
 import { TeaPageOutline } from './TeaPageOutline';
+import { ShimmerBar } from './ShimmerBar';
 
 interface SectionSkeletonProps {
   variant?: 'grid' | 'list' | 'hero' | 'shop' | 'magazine' | 'page' | 'tea' | 'article';
 }
-
-/** One outline shape. `.shimmer-warm` carries the soft gold sweep that says words are on their way. */
-const ShimmerBar: React.FC<{ className?: string; style?: React.CSSProperties }> = ({ className = '', style }) => (
-  <div className={`shimmer-warm ${className}`} style={style} />
-);
 
 /** A paragraph in outline: full lines and a short last one. */
 const OutlineParagraph: React.FC<{ lines?: number }> = ({ lines = 4 }) => (
