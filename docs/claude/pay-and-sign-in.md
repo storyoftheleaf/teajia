@@ -20,6 +20,13 @@ and it sits on the read itself, not on the page that renders it; migration `0022
   order shares the same URL and the amount is the balance still owed) and one open link per contributor,
   from Your Table. Opening a link while signed in records an approval for that account. There is no
   "I have a link" step anywhere; do not add one.
+- **An invoice's link stops when the invoice does.** The link of a voided invoice answers `409 invoice_void`
+  ("This order has been cancelled") on `pay-access` and on the methods read, so it never shows transfer
+  details or an amount to send, and the pay page says that sentence. The link of a deleted invoice is treated
+  as no link: a stranger meets the gate. An account the link already approved stays approved (`resolvePayAccess`;
+  `worker/tests/a-cancelled-invoice-link-asks-for-nothing.test.ts`).
+- Mark paid and the discount on the seller's own pay link need what Manage needs: the invoice's seller or payee,
+  the page's contributor, the owner, or staff who hold Sell (`sellsPayLinkInvoice`).
 - The token is stored as typed, not hashed: the orders list has to print the same link on every read, and what
   it unlocks is the published methods, which a database leak exposes directly anyway.
 - Enforced by [worker/tests/pay-is-private.test.ts](../../worker/tests/pay-is-private.test.ts) and
