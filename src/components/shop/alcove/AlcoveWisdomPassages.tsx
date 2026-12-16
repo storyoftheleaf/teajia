@@ -6,8 +6,8 @@ import type {
   PublicClaim,
 } from '../../../wisdom/reference/claims';
 import type { PublicTeaReferencePage } from '../../../wisdom/reference/types';
-import { GENERATED_TEA_REFERENCE_REGISTRY } from '../../../wisdom/reference/generatedPages';
-import { GENERATED_CLAIMS } from '../../../wisdom/reference/generatedClaims';
+import { GENERATED_TEA_REFERENCE_REGISTRY } from '../../../wisdom/reference/wisdomData';
+import { GENERATED_CLAIMS } from '../../../wisdom/reference/wisdomData';
 import { passageAnchorId } from '../../../wisdom/reference/listingPassages';
 import type { ComposedEntry } from '../../../wisdom/reference/composedEntry';
 import { BODY, LABEL, LABEL_GAP, READING } from '../../shared/typeRoles';
@@ -33,7 +33,9 @@ export interface WisdomListingContextValue {
 }
 
 const WisdomListingContext = createContext<WisdomListingContextValue>({
-  claims: GENERATED_CLAIMS, publicPages: GENERATED_TEA_REFERENCE_REGISTRY.pages,
+  // Read when used: the data arrives after the page (wisdomData.ts).
+  get claims() { return GENERATED_CLAIMS; },
+  get publicPages() { return GENERATED_TEA_REFERENCE_REGISTRY.pages; },
 });
 
 export const WisdomListingProvider = WisdomListingContext.Provider;

@@ -1,3 +1,4 @@
+import { useWisdomData } from '../../wisdom/reference/wisdomData';
 import { ORDERS_PAUSED_MESSAGE } from '../../lib/shopPurchase';
 import { createContext, useCallback, useContext, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -71,6 +72,8 @@ interface ProductDetailLayoutProps {
 export function ProductDetailLayout({
   identity, gallery, actions, facts, factsTitle, history, order, tasting, ownTasting, cup, journal, reading, related, styleReference, teaOrder, modals, soldOut, ownerPreviewNavigation, galleryCaption, privatePreview,
 }: ProductDetailLayoutProps) {
+  // Wisdom data arrives after the page (wisdomData.ts); draw again when it does.
+  useWisdomData();
   const { shopHref, shopName, crumbType, selectedBy, onCartClick, cartItemCount, onBack, backLabel, underNav } = useContext(ProductDetailPageContext);
   const { item } = identity;
   const hasProductActions = Boolean(actions) && !ownerPreviewNavigation && !privatePreview;
