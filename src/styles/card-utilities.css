@@ -6546,7 +6546,7 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 }
 .tea-opener__chip:hover, .tea-opener__chip[aria-expanded="true"] { color: var(--tea-text); }
 .tea-opener__chip:focus-visible { outline: 2px solid var(--tea-gold); outline-offset: 2px; border-radius: 2px; }
-.tea-opener__mark { color: var(--tea-gold); font-size: 1.05em; min-inline-size: 1em; text-align: center; }
+.tea-opener__mark { color: var(--tea-gold); min-inline-size: 1em; text-align: center; }
 .tea-opener__body { margin-top: var(--space-3); padding-inline-start: var(--space-4); border-inline-start: var(--border-w) solid var(--tea-gold); }
 .tea-opener__card {
   display: grid; justify-items: start; gap: var(--space-3);
