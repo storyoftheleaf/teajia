@@ -17,6 +17,7 @@ import { normalizeJourney, offersOrderPayment } from '../components/shared/order
 import { serverStampDate } from '../lib/serverStamp';
 import { markOrderReceived } from '../lib/orderReceivedApi';
 import { TeaLedgerRow } from '../components/shop/TeaLedger';
+import { mediaUrl } from '../lib/mediaUrl';
 import { WEIGH_UNDER_WORD } from '../components/shop/TeaWeighControl';
 import { linkTeaInventoryItem } from '../components/shop/linkTeaItem';
 
@@ -144,7 +145,7 @@ export default function OrderDetailPage() {
                 the year, the name over its kind and place, and what was
                 bought with its price as plain words. The row opens the
                 tea's shop page, which is how to buy it again. */}
-            <div className="border-t border-tea-border px-4 -mx-4" data-testid="order-items">
+            <div className="tea-plates flex flex-col" data-testid="order-items">
               {order.items.map(item => {
                 const again = item.product_id && item.available !== false ? buildPublicProductHref({ id: item.product_id }, order.shop_slug) : null;
                 const amount = `${item.quantity}${item.quantity_unit === 'unit' ? (item.quantity === 1 ? ' piece' : ' pieces') : 'g'}`;
@@ -160,6 +161,8 @@ export default function OrderDetailPage() {
                     key={item.id}
                     item={tea}
                     showType={false}
+                    photoLook="leaf"
+                    photo={item.leaf_photo ? mediaUrl(item.leaf_photo) : null}
                     saved={false}
                     onOpen={again ? () => navigate(again) : undefined}
                     openLabel={`Buy ${item.name} again`}
