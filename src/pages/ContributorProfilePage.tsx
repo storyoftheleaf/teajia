@@ -383,6 +383,7 @@ export default function ContributorProfilePage() {
         <header className={`${SIDE} pt-6`}>
           <Cover
             to={portrait ?? '#'}
+            external={Boolean(portrait)}
             image={portrait}
             imagePosition={portraitFocus}
             imageAlt={`Portrait of ${data.display_name}`}
