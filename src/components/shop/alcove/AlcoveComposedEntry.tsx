@@ -78,7 +78,7 @@ const Paragraph: React.FC<{
         <div id={noteId} className="tea-opener__body" data-claim-body={opened.claimId} key={opened.claimId}>
           <div className="tea-opener__head">
             <span className="tea-opener__kind">{kindWord(opened)}</span>
-            <button type="button" className="tea-opener__close" onClick={() => setOpen(undefined)}>Close</button>
+            <button type="button" className="tea-opener__close" onClick={() => { const id = opened.claimId; setOpen(undefined); requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-claim-id="${CSS.escape(id)}"] button`)?.focus()); }}>Close</button>
           </div>
           <h4 className="tea-opener__title">{opened.label}</h4>
           <p className={`${READING} m-0 whitespace-pre-line text-tea-text-sec [overflow-wrap:anywhere]`}>{opened.text}</p>
