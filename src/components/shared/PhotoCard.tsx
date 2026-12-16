@@ -7,7 +7,8 @@ import { TYPOGRAPHY_CLASSES } from '../../designTokens';
  * whole with nothing laid over it but a small italic numeral, and the title
  * and line set beneath it like a caption (Adrian, 2026-12-16: words over busy
  * photos were hard to read). The picture eases in on hover, a gold keyline
- * draws inside its edge, and a gold "Enter" with a growing line is the cue.
+ * draws inside its edge, and the title turns gold: the whole card is the
+ * link, so no "Enter" word is needed (Adrian, 2026-12-16).
  * One part for every place that offers a few choices by their pictures: the
  * ways in on Offerings (StartHerePage).
  *
@@ -27,10 +28,8 @@ export const PhotoCard: React.FC<{
   numeral?: string;
   /** Height of the picture box; the words sit below it. */
   heightClass?: string;
-  cue?: string;
-  cueShown?: boolean;
   testId?: string;
-}> = ({ to, photo, title, line, kicker, numeral, heightClass = 'h-44', cue = 'Enter', cueShown = false, testId }) => (
+}> = ({ to, photo, title, line, kicker, numeral, heightClass = 'h-44', testId }) => (
   <Link to={to} data-testid={testId} className={`group block rounded-md ${FOCUS}`}>
     <span className={`relative isolate block overflow-hidden rounded-md ${heightClass}`}>
       {photo}
@@ -39,9 +38,8 @@ export const PhotoCard: React.FC<{
     </span>
     <span className="block px-1 pb-2 pt-3">
       {kicker && <span className="label-caps mb-2 block text-tea-gold-lt">{kicker}</span>}
-      <span className={`${TYPOGRAPHY_CLASSES.h2} block font-normal text-tea-text`}>{title}</span>
+      <span className={`${TYPOGRAPHY_CLASSES.h2} block font-normal text-tea-text transition-colors duration-500 group-hover:text-tea-gold-lt group-focus-visible:text-tea-gold-lt`}>{title}</span>
       {line && <span className="type-door-words mt-1 block text-tea-text-sec">{line}</span>}
-      <span aria-hidden="true" className={`label-caps mt-2 flex items-center gap-2 text-tea-gold-lt transition-all duration-500 after:h-px after:w-6 after:bg-current after:transition-all after:duration-500 group-hover:after:w-10 ${cueShown ? '' : 'lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100'}`}>{cue}</span>
     </span>
   </Link>
 );
