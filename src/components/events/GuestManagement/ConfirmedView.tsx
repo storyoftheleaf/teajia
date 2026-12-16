@@ -126,8 +126,8 @@ const ConfirmedView: React.FC<ConfirmedViewProps> = ({
           </div>
         </div>
 
-        {/* Countdown */}
-        <EventCountdown eventDate={event.eventDate} className="mb-8" />
+        {/* Countdown. Once the table has ended (and the host has not yet saved who came) it no longer says "Session has begun". */}
+        {moment !== 'after' && <EventCountdown eventDate={event.eventDate} className="mb-8" />}
 
         {/* A tasting only: one button on the day, nothing otherwise (J8). */}
         {status === 'confirmed' && data.tasting && anyoneHostsOpen() && (
