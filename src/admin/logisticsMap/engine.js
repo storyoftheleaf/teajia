@@ -227,6 +227,8 @@ color:var(--lm-ink);font-family:var(--lm-fb);font-size:var(--lm-px-15);line-heig
 .lmx .lm-opt small{display:block;font-size:var(--lm-px-12);color:var(--lm-sec)}
 .lmx .lm-g{color:var(--lm-gap);font-size:var(--lm-px-13)}
 .lmx .lm-link{color:var(--lm-gap);min-height:var(--lm-px-44);text-decoration:underline dashed;text-underline-offset:4px}
+.lmx .lm-link.lm-ok{color:var(--lm-ink);text-decoration:none;text-align:left}
+.lmx .lm-tt-r a{color:var(--lm-ink);text-decoration:underline;text-underline-offset:3px}
 .lmx .lm-fld{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .lmx .lm-fld input,.lmx .lm-fld select{flex:1 1 120px;min-width:0;min-height:var(--lm-px-48);padding:0 var(--lm-px-14);background:var(--lm-bg);border:1px solid var(--lm-line2);border-radius:var(--lm-r);font-size:var(--lm-px-17)}
 .lmx .lm-fld select{flex:0 1 110px}
@@ -402,11 +404,13 @@ export function mountLogisticsMap(el,data,opts){
    return'<button class="lm-or" data-s="'+l.status+'" data-pick="'+l.id+'" aria-pressed="'+(l.id===sel)+'"><span class="lm-or-n">'+esc(l.from)+(n?'<sup>'+n+'</sup>':'')+'</span><span class="lm-or-s">'+STATUS[l.status]+' · '+what(l)+'</span></button>'}).join('')+'</div>'+
    fan(d.ls,sel)+'<div class="lm-port"><p class="lm-caps">'+(d.b==='bali-shop'?'To the shop':'To a buyer in')+'</p><h3>'+esc(d.to)+'</h3></div></div>'}
  const v=x=>x?esc(x):tick;
+ const wslug=n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40)||'way';
+ function contactHTML(c){const s=String(c).trim();if(/^https?:\/\//i.test(s))return'<a href="'+esc(s)+'" target="_blank" rel="noopener noreferrer">'+esc(s.replace(/^https?:\/\/(www\.)?/i,'').split('/')[0])+'</a>';if(/^[^@\s]+@[^@\s]+$/.test(s))return'<a href="mailto:'+esc(s)+'">'+esc(s)+'</a>';return esc(s)}
  function passHTML(){const l=Ln(ui.lane);if(!l)return'';const ans=laneAns(l),ws=l.ways||[];
   return'<aside class="lm-pass" data-lm="pass"><h3>'+esc(l.from)+' → '+esc(l.to)+'</h3><p class="lm-sub">'+STATUS[l.status]+' · '+what(l).replace(/<\/?b>/g,'')+'</p>'+
   '<div class="lm-brd">'+[['Carried by',l.carrier],['Days',l.days],['Cost',l.cost]].concat(l.minOrder?[['Smallest order',l.minOrder]]:[]).map(x=>'<div><i class="lm-caps">'+x[0]+'</i><span>'+v(x[1])+'</span></div>').join('')+'</div>'+
   '<div class="lm-leg"><h4 class="lm-caps">Leaves '+esc(l.from)+' · '+(ws.length?ws.length+(ws.length===1?' way':' ways'):'no way recorded yet')+'</h4>'+
-   (ws.length?'<div class="lm-tt"><div class="lm-tt-h"><span>Way</span><span>Cost</span><span>Days</span><span>Minimum</span></div>'+ws.map(w=>'<div class="lm-tt-r" style="--c:var(--lm-'+(WAYCOL[w.kind]||'none')+')"><span>'+esc(w.name)+'<small>'+(WAYWORD[w.kind]||'')+'</small></span><span data-l="Cost">'+v(w.cost)+'</span><span data-l="Days">'+v(w.days)+'</span><span data-l="Minimum">'+v(w.min)+'</span>'+(w.challenge?'<p>'+esc(w.challenge)+'</p>':'')+'</div>').join('')+'</div>':'')+
+   (ws.length?'<div class="lm-tt"><div class="lm-tt-h"><span>Way</span><span>Cost</span><span>Days</span><span>Minimum</span></div>'+ws.map(w=>{const wk='way:'+l.id+':'+wslug(w.name)+':story',st=F.v[wk];return'<div class="lm-tt-r" style="--c:var(--lm-'+(WAYCOL[w.kind]||'none')+')"><span>'+esc(w.name)+'<small>'+(WAYWORD[w.kind]||'')+'</small></span><span data-l="Cost">'+v(w.cost)+'</span><span data-l="Days">'+v(w.days)+'</span><span data-l="Minimum">'+v(w.min)+'</span>'+(w.challenge?'<p>'+esc(w.challenge)+'</p>':'')+((w.contact||w.checked)?'<p>'+(w.contact?contactHTML(w.contact):'')+(w.contact&&w.checked?' · ':'')+(w.checked?'Checked '+esc(w.checked):'')+'</p>':'')+'<p><button class="lm-link'+(st?' lm-ok':'')+'" data-fillkey="'+esc(wk)+'" data-wayname="'+esc(w.name)+'">'+(st?'Used · '+esc(st):'Used it? Say how it went')+'</button></p></div>'}).join('')+'</div>':'')+
    '</div>'+
   '<div class="lm-leg"><h4 class="lm-caps">At the border</h4><dl class="lm-bd"><dt class="lm-caps">Duty</dt><dd>'+v(l.duty)+'</dd><dt class="lm-caps">Papers</dt><dd>'+v(l.paperwork)+'</dd><dt class="lm-caps">All in</dt><dd>'+v(l.allIn)+'</dd></dl></div>'+
   '<div class="lm-leg lm-end"><h4 class="lm-caps">Arrives '+esc(l.to)+(l.days?' · '+esc(l.days):'')+'</h4>'+(l.note?'<div class="lm-note" data-note></div>':'')+'</div>'+
@@ -513,7 +517,7 @@ export function mountLogisticsMap(el,data,opts){
   if(go.lane)pick(go.lane);else if(go.route&&go.field)fill(go.route,go.field);else if(go.route)openRoute(go.route);else if(go.place)openPlace(go.place);
   else if(go.key)fillKey(go.key,{title:go.title||g.label,sub:go.sub||'',type:'text',ph:go.ph||''});
   else if(go.panel){const e=$('[data-lm='+go.panel+']');if(e)e.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'})}}
- function openKey(k){if(k==='parcel:tracking'){if(PARCEL)fillKey(k,{title:'Tracking',sub:num(PARCEL.kg)+' kg from '+PARCEL.seller,type:'text',ph:'Tracking number',photo:'parcel'})}else if(k.indexOf('lane:')===0){const l=Ln(k.split(':')[1]);if(l)fillKey(k,{title:l.from+' → '+l.to,sub:l.next||'',type:'text',ph:'What you found out',lane:l.id})}else{const p=Pl(k.split(':')[1]);if(p)fillKey(k,{title:'Hub address · '+p.name,sub:'Where sellers send goods',type:'text',ph:'Address'})}}
+ function openKey(k){if(k==='parcel:tracking'){if(PARCEL)fillKey(k,{title:'Tracking',sub:num(PARCEL.kg)+' kg from '+PARCEL.seller,type:'text',ph:'Tracking number',photo:'parcel'})}else if(k.indexOf('way:')===0){const p=k.split(':'),l=Ln(p[1]),w=l&&(l.ways||[]).find(x=>wslug(x.name)===p[2]);if(w)fillKey(k,{title:w.name,sub:l.from+' → '+l.to,type:'text',ph:'Used it? How it went, what it cost, who you dealt with'})}else if(k.indexOf('lane:')===0){const l=Ln(k.split(':')[1]);if(l)fillKey(k,{title:l.from+' → '+l.to,sub:l.next||'',type:'text',ph:'What you found out',lane:l.id})}else{const p=Pl(k.split(':')[1]);if(p)fillKey(k,{title:'Hub address · '+p.name,sub:'Where sellers send goods',type:'text',ph:'Address'})}}
  /** Opens the sheet a history step names, without reporting it back. */
  function openStep(id){quiet=true;try{if(!id){closeSheet();return}if(id===cur&&!wrap.hidden)return;const i=id.indexOf(':'),kind=i<0?id:id.slice(0,i),rest=i<0?'':id.slice(i+1);
   if(kind==='route')openRoute(rest);else if(kind==='place')openPlace(rest);else if(kind==='parcel')openParcel();else if(kind==='paper')openPaper(rest);else if(kind==='seller')placeSeller(rest);
