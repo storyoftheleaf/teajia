@@ -21,7 +21,7 @@ test('Google return keeps the signed-in identity when the profile request is tem
     status: 503, contentType: 'application/json', body: JSON.stringify({ error: 'Temporarily unavailable' }),
   }));
   await page.goto(`/?account=1#oauth_token=${token}&oauth_nonce=${nonce}`);
-  await expect(page.getByText('Google Reader', { exact: true }).and(page.locator('div'))).toBeVisible();
+  await expect(page.getByText('Google Reader', { exact: true }).filter({ visible: true }).first()).toBeVisible();
   await expect(page.getByRole('button', { name: 'Sign in', exact: true })).toHaveCount(0);
   await expect(page).not.toHaveURL(/oauth_token/);
   expect(await page.evaluate(() => !!localStorage.getItem('teajia_token'))).toBe(true);

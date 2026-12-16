@@ -40,7 +40,7 @@ for (const method of ['password', 'email code'] as const) {
     }
     await page.getByRole('button', { name: /^Sign in$/i }).click();
     await expect(page).toHaveURL('/account');
-    await expect(page.getByText('Routing Reader', { exact: true }).and(page.locator('div'))).toBeVisible();
+    await expect(page.getByText('Routing Reader', { exact: true }).filter({ visible: true }).first()).toBeVisible();
   });
 }
 
