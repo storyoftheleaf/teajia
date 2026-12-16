@@ -113,7 +113,7 @@ export function SitPiece({ item }: { item: TeaTableRecap }) {
 export function TastingPiece({ item, actions }: { item: TeaTableTasting; actions: ReactNode }) {
   const photos: SheetPhoto[] = item.photographs.map(photo => ({
     id: photo.id, src: mediaUrl(photo.small_url), fullSrc: mediaUrl(photo.full_url), alt: `${item.tea.name}, photographed by ${item.person.name}`,
-    width: photo.small_width, height: photo.small_height, shape: photo.shape, frame: photo.frame,
+    width: photo.small_width, height: photo.small_height, shape: photo.shape, frame: photo.frame, film: photo.film ?? null,
     credit: <>Photograph by {item.person.name}</>,
   }));
   const words = item.words[item.words.length - 1]?.text;

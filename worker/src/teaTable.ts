@@ -43,6 +43,7 @@
  * answer carries it, and the public stream is the same for everyone.
  */
 import { FAMILY_PAGE_NOT_HIDDEN_SQL, PHOTO_NOT_HIDDEN, TASTING_NOT_HIDDEN, wordsFromSittings } from './familyPersonTastings';
+import { filmOfRow } from './familyMedia';
 import { formalSessionCardColumns, publishedSitRecap, sessionCards, type SessionCardRow } from './publicSitConnections';
 import { isFamilyPhotographShape, readFamilyPhotographFrame, type FamilyPersonPhotograph } from '../../src/lib/familyContract';
 import { recapPath } from '../../src/lib/publicSitConnections';
@@ -177,7 +178,7 @@ type TastingRow = {
 };
 type PhotoRow = {
   id: string; small_key: string; full_key: string; small_width: number; small_height: number;
-  shape: string | null; frame: string | null;
+  shape: string | null; frame: string | null; film_youtube_id?: string | null; film_key?: string | null;
 };
 
 function frameOf(text: string | null) {
@@ -193,9 +194,10 @@ function frameOf(text: string | null) {
 const TASTING_PHOTOS = `(
   SELECT json_group_array(json_object(
     'id', x.id, 'small_key', x.small_key, 'full_key', x.full_key, 'small_width', x.small_width,
-    'small_height', x.small_height, 'shape', x.shape, 'frame', x.frame))
+    'small_height', x.small_height, 'shape', x.shape, 'frame', x.frame,
+    'film_youtube_id', x.film_youtube_id, 'film_key', x.film_key))
   FROM (
-    SELECT p.id, p.small_key, p.full_key, p.small_width, p.small_height, p.shape, p.frame
+    SELECT p.id, p.small_key, p.full_key, p.small_width, p.small_height, p.shape, p.frame, p.film_youtube_id, p.film_key
       FROM member_photographs p
      WHERE p.author_user_id = s.author_user_id AND p.product_id = s.product_id
        AND p.share_state IN ('page', 'offered') AND p.removed_by_member_at IS NULL AND ${PHOTO_NOT_HIDDEN}
@@ -211,6 +213,7 @@ function photographsOf(raw: string | null): FamilyPersonPhotograph[] {
     id: photo.id, small_url: MEDIA_PREFIX + photo.small_key, full_url: MEDIA_PREFIX + photo.full_key,
     small_width: Number(photo.small_width), small_height: Number(photo.small_height),
     shape: isFamilyPhotographShape(photo.shape) ? photo.shape : 'square', frame: frameOf(photo.frame),
+    film: filmOfRow(photo),
   }));
 }
 

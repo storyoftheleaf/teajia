@@ -13,6 +13,7 @@
  * Other keys are not family photographs and are not decided here.
  */
 import { PHOTO_TASTING_NOT_HIDDEN } from './familyPersonTastings';
+import type { FamilyFilm } from '../../src/lib/familyContract';
 
 const MEDIA_PREFIX = 'https://media.teajia.co/';
 export const FAMILY_PHOTO_KEY_PREFIX = 'family-photos/';
@@ -34,11 +35,22 @@ export async function signedFamilyMediaUrl(secret: string | undefined, key: stri
   return `${MEDIA_PREFIX}${key}?exp=${exp}&sig=${await mac(secret, key, exp)}`;
 }
 
-/** Signs the two addresses of a photograph in place. */
-export async function signPhotograph<T extends { full_url?: string | null; small_url?: string | null }>(secret: string | undefined, photo: T): Promise<T> {
+/** A film kept beside a family photograph: `family-photos/<account>/<tea>/<id>-film.<mp4|mov|webm>`. */
+export const FAMILY_FILM_KEY = /^family-photos\/[^/]+\/[^/]+\/[A-Za-z0-9-]+-film\.(?:mp4|mov|webm)$/;
+
+/** The film a photograph row carries, or null. A YouTube id wins over a file. */
+export function filmOfRow(row: { film_youtube_id?: string | null; film_key?: string | null }): FamilyFilm | null {
+  if (row.film_youtube_id && /^[A-Za-z0-9_-]{11}$/.test(row.film_youtube_id)) return { kind: 'youtube', id: row.film_youtube_id };
+  if (row.film_key) return { kind: 'file', url: `${MEDIA_PREFIX}${row.film_key}` };
+  return null;
+}
+
+/** Signs the addresses of a photograph (and of its film, when it is a file) in place. */
+export async function signPhotograph<T extends { full_url?: string | null; small_url?: string | null; film?: FamilyFilm | null }>(secret: string | undefined, photo: T): Promise<T> {
   const sign = async (url: string | null | undefined) =>
     url && url.startsWith(MEDIA_PREFIX) && !url.includes('?') ? signedFamilyMediaUrl(secret, url.slice(MEDIA_PREFIX.length)) : url;
-  return { ...photo, full_url: await sign(photo.full_url), small_url: await sign(photo.small_url) };
+  const film = photo.film?.kind === 'file' ? { kind: 'file' as const, url: (await sign(photo.film.url)) ?? photo.film.url } : photo.film;
+  return { ...photo, full_url: await sign(photo.full_url), small_url: await sign(photo.small_url), ...(film !== undefined ? { film } : {}) };
 }
 
 async function validSignature(secret: string | undefined, key: string, params: URLSearchParams, now = Date.now()): Promise<boolean> {
@@ -87,7 +99,7 @@ export async function familyMediaVerdict(
   }
   const row = await db.prepare(
     `SELECT 1 AS ok FROM member_photographs p
-      WHERE (p.full_key = ?1 OR p.small_key = ?1) AND ${FAMILY_PHOTO_PUBLIC_SQL}`,
+      WHERE (p.full_key = ?1 OR p.small_key = ?1 OR p.film_key = ?1) AND ${FAMILY_PHOTO_PUBLIC_SQL}`,
   ).bind(key).first();
   return row ? 'public' : 'refused';
 }

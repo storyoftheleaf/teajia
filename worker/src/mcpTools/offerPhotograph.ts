@@ -24,7 +24,9 @@ import {
   FAMILY_FULL_LONG_EDGE, FAMILY_FULL_MAX_BYTES, FAMILY_PHOTO_TYPE, FAMILY_PHOTOS_PER_DAY,
   FAMILY_PHOTOS_PER_TEA, FAMILY_SMALL_LONG_EDGE, FAMILY_SMALL_MAX_BYTES,
 } from '../../../src/lib/familyContract';
+import { youtubeFilmId } from '../../../src/lib/familyContract';
 import { inspectJpeg } from '../familyJpeg';
+import { MAX_WAY_FILM_BYTES, wayFilmExtension, wayFilmRefusal } from '../wayFilm';
 import { ensureFamilyPage } from '../familyPages';
 import { storeMemberPhotograph } from '../familyPhotoStore';
 import { arRef, recordArHandoff } from '../keptInbox';
@@ -49,6 +51,8 @@ interface OfferTicket extends TicketPayload {
   share: 'private' | 'offered';
   arSourceId: string | null;
   arSourceHash: string | null;
+  /** 'youtube:<id>', 'file:<sha-256>' or null: the film the preview read. */
+  film: string | null;
 }
 
 type ProductRow = {
@@ -98,6 +102,30 @@ async function sized(images: ImagesLike, photo: { bytes: Uint8Array; type: strin
   return null;
 }
 
+type AgentFilm = { youtubeId: string } | { bytes: Uint8Array; extension: 'mp4' | 'mov' | 'webm'; type: string };
+
+/**
+ * The film a photograph carries, from `film_url`: a YouTube link (watch, short,
+ * shorts or embed) is kept as its video id; any other https link is read once
+ * as a film file (mp4, mov or webm, up to 25 MB, the way-in film's rules,
+ * wayFilm.ts) and kept beside the photograph.
+ */
+async function readAgentFilm(link: string): Promise<AgentFilm> {
+  const youtubeId = youtubeFilmId(link);
+  if (youtubeId) return { youtubeId };
+  if (!/^https:\/\//i.test(link)) throw new Error('film_url must be a YouTube link or an https link to an mp4, mov or webm.');
+  const res = await fetch(link, { signal: AbortSignal.timeout(30000) });
+  if (!res.ok) throw new Error(`Could not open the film (${res.status}).`);
+  const type = (res.headers.get('Content-Type') || '').split(';')[0].trim().toLowerCase()
+    || (/\.webm(\?|$)/i.test(link) ? 'video/webm' : /\.mov(\?|$)/i.test(link) ? 'video/quicktime' : 'video/mp4');
+  const typed = wayFilmExtension(type) ? type : /\.mp4(\?|$)/i.test(link) ? 'video/mp4' : type;
+  if (Number(res.headers.get('content-length')) > MAX_WAY_FILM_BYTES) throw new Error('Keep a film under 25 MB.');
+  const bytes = new Uint8Array(await res.arrayBuffer());
+  const refusal = wayFilmRefusal(typed, bytes.length, bytes.slice(0, 16));
+  if (refusal) throw new Error(refusal.error);
+  return { bytes, extension: wayFilmExtension(typed) as 'mp4' | 'mov' | 'webm', type: typed };
+}
+
 async function offerPhotograph(rawEnv: ToolEnv, auth: ToolAuth, args: any): Promise<unknown> {
   const env = rawEnv as PhotoEnv;
   const productId = text(args?.product_id, 80);
@@ -107,20 +135,39 @@ async function offerPhotograph(rawEnv: ToolEnv, auth: ToolAuth, args: any): Prom
   const product = await photographableTea(env, auth, productId);
   if (!product) return { error: 'product_not_found', message: 'That tea is not in the shop.' };
 
-  let photo: { bytes: Uint8Array; type: string };
-  try { photo = await readAgentPhoto(args ?? {}); } catch (e) { return { error: 'photo_unreadable', message: e instanceof Error ? e.message : String(e) }; }
+  const filmLink = text(args?.film_url, 2000);
+  let film: AgentFilm | null = null;
+  if (filmLink) {
+    try { film = await readAgentFilm(filmLink); } catch (e) { return { error: 'film_unreadable', message: e instanceof Error ? e.message : String(e) }; }
+  }
+  const hasPicture = Boolean(text(args?.image_url, 2000) || text(args?.image_base64, 10));
+  let photo: { bytes: Uint8Array; type: string } | null = null;
+  try {
+    if (hasPicture) photo = await readAgentPhoto(args ?? {});
+    else if (film && 'youtubeId' in film) {
+      // A YouTube film with no still of its own takes YouTube's own picture of it.
+      for (const size of ['maxresdefault', 'hqdefault']) {
+        try { photo = await readAgentPhoto({ image_url: `https://img.youtube.com/vi/${film.youtubeId}/${size}.jpg` }); break; } catch { /* the next size */ }
+      }
+      if (!photo) throw new Error('YouTube has no picture of that film; send image_url as its still.');
+    } else {
+      photo = await readAgentPhoto(args ?? {});
+    }
+  } catch (e) { return { error: 'photo_unreadable', message: e instanceof Error ? e.message : String(e) }; }
   const digest = await digestOf(photo.bytes);
+  const filmMark = !film ? null : 'youtubeId' in film ? `youtube:${film.youtubeId}` : `file:${await digestOf(film.bytes)}`;
 
   if (!confirm) {
     const token = await issueTicket<OfferTicket>(env, {
       kind: 'offer_photograph', accountId: auth.accountId, userId: auth.userId, productId: product.id, digest, share,
-      arSourceId: arRef(args?.ar_source_id), arSourceHash: arRef(args?.ar_source_hash),
+      arSourceId: arRef(args?.ar_source_id), arSourceHash: arRef(args?.ar_source_hash), film: filmMark,
     }, auth.tokenId);
     return previewEnvelope({
       action: 'offer_photograph',
       read_back: share === 'offered'
-        ? `Add this photograph to "${product.name}" as yours and offer it to the shop. It shows on your own page and waits in the shop's offered photographs until the shop places it on the tea.`
-        : `Add this photograph to "${product.name}" as yours, seen by you alone.`,
+        ? `Add this ${film ? 'film' : 'photograph'} to "${product.name}" as yours and offer it to the shop. It shows on your own page and waits in the shop's offered photographs until the shop places it on the tea.`
+        : `Add this ${film ? 'film' : 'photograph'} to "${product.name}" as yours, seen by you alone.`,
+      film: film ? ('youtubeId' in film ? { kind: 'youtube', id: film.youtubeId } : { kind: 'file', bytes: film.bytes.length }) : null,
       product: { id: product.id, name: product.name },
       share,
       bytes: photo.bytes.length,
@@ -129,7 +176,7 @@ async function offerPhotograph(rawEnv: ToolEnv, auth: ToolAuth, args: any): Prom
 
   const ticket = await consumeTicket<OfferTicket, 'offer_photograph'>(env, confirm, 'offer_photograph', auth);
   if (!ticket || ticket.userId !== auth.userId || ticket.productId !== product.id || ticket.share !== share) return INVALID_TICKET;
-  if (ticket.digest !== digest) {
+  if (ticket.digest !== digest || (ticket.film ?? null) !== filmMark) {
     return { error: 'picture_changed', message: 'That is not the picture the preview showed. Nothing was changed; preview again.' };
   }
   if (!env.MEDIA_BUCKET || !env.IMAGES) return { error: 'storage_unavailable', message: 'Photographs cannot be stored right now. Nothing was changed.' };
@@ -139,7 +186,7 @@ async function offerPhotograph(rawEnv: ToolEnv, auth: ToolAuth, args: any): Prom
 
   // The limits are checked inside the insert, as the phone's upload does.
   const id = await storeMemberPhotograph({ DB: env.DB, MEDIA_BUCKET: env.MEDIA_BUCKET }, {
-    accountId: product.account_id, productId: product.id, authorUserId: auth.userId, full, small, shareState: share,
+    accountId: product.account_id, productId: product.id, authorUserId: auth.userId, full, small, shareState: share, film,
   });
   if (!id) {
     return { error: 'photo_limit', message: `A person keeps up to ${FAMILY_PHOTOS_PER_TEA} photographs of one tea and ${FAMILY_PHOTOS_PER_DAY} a day. Nothing was changed.` };
@@ -157,6 +204,7 @@ async function offerPhotograph(rawEnv: ToolEnv, auth: ToolAuth, args: any): Prom
     committed: true,
     photograph_id: id,
     product: { id: product.id, name: product.name },
+    film: Boolean(film),
     share,
     next: share === 'offered'
       ? 'It waits in the shop\'s offered photographs (list_offered_photographs); set_photograph_use places it on the tea, makes it the lead, or passes.'
@@ -172,6 +220,7 @@ const defs: ToolDefinition[] = [
       'Add a photograph of a tea as your own, from an https link or base64, and offer it to the shop (share "offered", the default) or keep it to yourself (share "private").',
       'An offered photograph shows on your own page and waits in the shop\'s offered photographs, where the shop places it on the tea page, makes it the lead picture, passes on it or hides it (list_offered_photographs, set_photograph_use).',
       'Nothing reaches the public tea page until the shop places it. Tea photographs stay in true colour as shot. Two-step preview/confirm; confirm sends the same picture again.',
+      'For a film, add film_url: a YouTube link (its own picture becomes the still unless image_url is sent) or an https link to an mp4, mov or webm up to 25 MB (send image_url as its still). The film rides on the photograph, so it is offered, placed, made the lead or passed the same way, on the tea page and on the Tea Table.',
     ].join(' '),
     inputSchema: {
       type: 'object',
@@ -180,6 +229,7 @@ const defs: ToolDefinition[] = [
         image_url: { type: 'string', description: 'https link to the photograph (jpeg, png, webp or heic, up to 6 MiB).' },
         image_base64: { type: 'string', description: 'Or the photograph itself.' },
         mime_type: { type: 'string', description: 'With image_base64: image/jpeg, image/png, image/webp or image/heic.' },
+        film_url: { type: 'string', description: 'Optional: a YouTube link, or an https link to an mp4, mov or webm (up to 25 MB). The photograph becomes its still; opening it plays the film.' },
         share: { type: 'string', enum: ['offered', 'private'], description: 'Default offered.' },
         ar_source_id: { type: 'string', description: 'Optional: the AR Create source this photograph came from, kept as its trace.' },
         ar_source_hash: { type: 'string', description: 'Optional: that source\'s hash.' },
