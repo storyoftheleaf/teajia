@@ -21930,18 +21930,43 @@ async function redeemEmailedCode(
   return consumed.meta?.changes ? 'ok' : 'invalid';
 }
 
+/**
+ * Whether a stored hash is a password somebody can type. An account made by an
+ * emailed code or by Google stores none (''), and a seat-only row stores
+ * 'JOIN_ONLY'; both sign in by code.
+ */
+function hasTypedPassword(storedHash: string | null | undefined): boolean {
+  const hash = String(storedHash ?? '');
+  return hash.startsWith('pbkdf2:') || /^[0-9a-f]{64}$/i.test(hash);
+}
+
 // POST /api/verify/request
 const handleVerifyRequest: Handler = async (request, env) => {
   const verifyIp = request.headers.get('CF-Connecting-IP') || 'unknown';
   const limited = await enforceDurableLimit(env.VERIFY_LIMITER, 'VERIFY_LIMITER', verifyIp);
   if (limited) return limited;
 
-  const body = await request.json().catch(() => ({})) as { contact?: string; purpose?: 'signin' | 'event'; method?: 'email' };
+  const body = await request.json().catch(() => ({})) as { contact?: string; purpose?: 'signin' | 'event'; method?: 'email'; password_first?: boolean };
   const contact = body.contact?.trim().toLowerCase() || '';
   const purpose = body.purpose || 'event';
   if (!contact) return json({ error: 'contact is required' }, 400);
   if (!['signin', 'event'].includes(purpose)) return json({ error: 'purpose must be signin or event' }, 400);
   if (body.method && body.method !== 'email') return json({ error: 'method must be email' }, 400);
+
+  // Someone who already signs in with a password is not sent a code they did
+  // not need (Adrian, 2026-12-16): the page asks "password first", and an
+  // address that has one is told so and sent nothing. Asking again without
+  // the flag sends the code, so both ways stay open. Sign-up already says
+  // when an address has an account, so this tells a stranger nothing new,
+  // and it sits behind the same limiter as the codes.
+  if (purpose === 'signin' && body.password_first === true) {
+    const holder = await env.DB.prepare(
+      `SELECT password_hash, email_verified_at FROM users WHERE lower(email) = lower(?) AND ${independentLogin} LIMIT 1`
+    ).bind(contact).first<{ password_hash: string | null; email_verified_at: string | null }>();
+    if (holder?.email_verified_at && hasTypedPassword(holder.password_hash)) {
+      return json({ success: true, password: true, retryable: true });
+    }
+  }
 
   const recent = await env.DB.prepare(
     `SELECT id, CAST(strftime('%s', 'now') AS INTEGER) - CAST(strftime('%s', created_at) AS INTEGER) AS age_seconds

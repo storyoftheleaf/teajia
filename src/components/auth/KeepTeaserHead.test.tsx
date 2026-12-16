@@ -13,6 +13,12 @@ describe('the head of the join page', () => {
     expect(html).toContain('Celadon cup');
   });
 
+  it('lays the teas on one running line, not a row each', () => {
+    const html = renderToStaticMarkup(<KeepTeaserHead keeping={{ path: '/people/a/pay', from: 'Adrian', whole: 'order', teas }} />);
+    expect(html).not.toContain('<li');
+    expect(html.match(/data-testid="signup-keeping-teas"/g)).toHaveLength(1);
+  });
+
   it('counts the teas of a collection or a table, which holds only teas', () => {
     expect(words(renderToStaticMarkup(<KeepTeaserHead keeping={{ path: '/c/x', from: 'Adrian', teas }} />))).toContain('Keep your three teas');
   });
