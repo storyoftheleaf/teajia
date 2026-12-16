@@ -13,7 +13,7 @@ import type { Fact } from '../wisdom/FactGrid';
 import { TeaFactsBox } from './TeaFactsBox';
 import { definingFigure, teaArea } from './productDetailFields';
 import { AlcoveGallery } from './alcove/AlcoveGallery';
-import { AlcoveIdentityHeader } from './alcove/AlcoveIdentityHeader';
+import { AlcoveIdentityHeader, hasOwnGivenName } from './alcove/AlcoveIdentityHeader';
 import { ImageOverlayModal } from './alcove/AlcoveModals';
 import { AlcoveAboutSection } from './alcove/AlcoveAboutSection';
 import type { ProductReading } from './productDetailFields';
@@ -128,8 +128,8 @@ export function ProductDetailLayout({
   const isTea = item.category === 'tea';
   const factsHead = isTea ? {
     chinese: identity.chineseCharacters || undefined,
-    // The Chinese name never stands alone: with no region above it, its name read aloud goes there (Adrian, 2026-12-16).
-    name: identity.productName || undefined,
+    // The name read aloud sits just above its characters, off the plate, when the plate's title is the name Adrian gave it (2026-12-16).
+    name: hasOwnGivenName(identity.givenName, identity.productName) ? identity.productName : undefined,
     area: teaArea(item, visibleFacts.find(fact => fact.label === 'Region')?.value ?? ''),
     plant: definingFigure(item),
   } : undefined;

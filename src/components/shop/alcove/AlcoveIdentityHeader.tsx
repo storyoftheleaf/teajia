@@ -114,6 +114,10 @@ export const LabelStockFilter: React.FC = () => (
   </svg>
 );
 
+/** True when the name Adrian gave a tea is a real name apart from its product name (not empty, "unknown" or the same). */
+export const hasOwnGivenName = (givenName: string, productName: string): boolean =>
+  Boolean(givenName.trim()) && !/^unknown$/i.test(givenName.trim()) && givenName.trim() !== productName.trim();
+
 export const AlcoveIdentityHeader: React.FC<AlcoveIdentityHeaderProps> = ({
   item,
   productName,
@@ -138,8 +142,7 @@ export const AlcoveIdentityHeader: React.FC<AlcoveIdentityHeaderProps> = ({
   // name for the tea, e.g. "Silent Forest"). Fall back to the product name.
   // A given name that is empty, "unknown", or identical to the product name is
   // not a real name. Hide it and use the product name.
-  const hasGivenName = Boolean(givenName.trim()) && !/^unknown$/i.test(givenName.trim());
-  const title = hasGivenName && givenName.trim() !== productName.trim() ? givenName : productName;
+  const title = hasOwnGivenName(givenName, productName) ? givenName : productName;
   // When the given name is not the title, keep it at the end of the sub-line so
   // the distinguishing descriptor is not lost.
   const subLine = [givenName.trim() !== productName.trim() ? givenName : '', typeLabel].filter(Boolean).join(' · ');
@@ -148,7 +151,9 @@ export const AlcoveIdentityHeader: React.FC<AlcoveIdentityHeaderProps> = ({
   // that kind in Chinese. Its class ("Dark") is set into the head of the
   // plaque's border line and its year into the foot. No photograph ever sits in
   // the plaque.
-  const plateKind = title === productName ? '' : productName.trim();
+  // On a tea's own page the name read aloud sits in the facts box, just above
+  // its characters, so the plate carries only the name Adrian gave it (2026-12-16).
+  const plateKind = title === productName || (onProductPlate && item.category === 'tea') ? '' : productName.trim();
 
   return (
     <header
