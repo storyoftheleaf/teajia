@@ -26,6 +26,7 @@ import {
 } from '../../../src/lib/familyContract';
 import { inspectJpeg } from '../familyJpeg';
 import { ensureFamilyPage } from '../familyPages';
+import { storeMemberPhotograph } from '../familyPhotoStore';
 import { arRef, recordArHandoff } from '../keptInbox';
 import { readAgentPhoto } from './curatePhotos';
 import type { ToolAuth, ToolDefinition, ToolEnv, ToolModule } from './registry';
@@ -136,37 +137,11 @@ async function offerPhotograph(rawEnv: ToolEnv, auth: ToolAuth, args: any): Prom
   const small = full && await sized(env.IMAGES, photo, FAMILY_SMALL_LONG_EDGE, FAMILY_SMALL_MAX_BYTES);
   if (!full || !small) return { error: 'photo_not_sized', message: 'The photograph could not be made into its two sizes. Nothing was changed.' };
 
-  const id = crypto.randomUUID();
-  const base = `family-photos/${product.account_id}/${product.id}/${id}`;
-  const fullKey = `${base}-full.jpg`;
-  const smallKey = `${base}-small.jpg`;
-  const metadata = { customMetadata: { author_user_id: auth.userId }, httpMetadata: { contentType: FAMILY_PHOTO_TYPE } };
-  await env.MEDIA_BUCKET.put(fullKey, full.bytes, metadata);
-  await env.MEDIA_BUCKET.put(smallKey, small.bytes, metadata);
-
   // The limits are checked inside the insert, as the phone's upload does.
-  let changes = 0;
-  try {
-    const result = await env.DB.prepare(
-      `INSERT INTO member_photographs
-         (id, account_id, product_id, author_user_id, full_key, small_key,
-          full_bytes, small_bytes, full_width, full_height, small_width, small_height, share_state, offered_at)
-       SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, CASE WHEN ?13 = 'offered' THEN datetime('now') END
-        WHERE (SELECT COUNT(*) FROM member_photographs WHERE author_user_id = ?4 AND product_id = ?3 AND removed_by_member_at IS NULL) < ?14
-          AND (SELECT COUNT(*) FROM member_photographs WHERE author_user_id = ?4 AND created_at >= datetime('now', '-1 day')) < ?15`,
-    ).bind(
-      id, product.account_id, product.id, auth.userId, fullKey, smallKey,
-      full.bytes.length, small.bytes.length, full.width, full.height, small.width, small.height, share,
-      FAMILY_PHOTOS_PER_TEA, FAMILY_PHOTOS_PER_DAY,
-    ).run();
-    changes = Number(result.meta?.changes ?? 0);
-  } finally {
-    if (!changes) {
-      await env.MEDIA_BUCKET.delete(fullKey);
-      await env.MEDIA_BUCKET.delete(smallKey);
-    }
-  }
-  if (!changes) {
+  const id = await storeMemberPhotograph({ DB: env.DB, MEDIA_BUCKET: env.MEDIA_BUCKET }, {
+    accountId: product.account_id, productId: product.id, authorUserId: auth.userId, full, small, shareState: share,
+  });
+  if (!id) {
     return { error: 'photo_limit', message: `A person keeps up to ${FAMILY_PHOTOS_PER_TEA} photographs of one tea and ${FAMILY_PHOTOS_PER_DAY} a day. Nothing was changed.` };
   }
   if (ticket.arSourceId) {

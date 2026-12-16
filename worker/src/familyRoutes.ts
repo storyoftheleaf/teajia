@@ -33,6 +33,7 @@ import {
   isFamilyPhotographShape, readFamilyPhotographFrame, type FamilyPhotographFrame, type FamilyPhotographShape,
 } from '../../src/lib/familyContract';
 import { inspectJpeg } from './familyJpeg';
+import { storeMemberPhotograph } from './familyPhotoStore';
 import { teaTableSittings } from './teaTable';
 import { withdrawTastingShare } from './tastingWithdrawal';
 import { PHOTO_TASTING_NOT_HIDDEN } from './familyPersonTastings';
@@ -412,38 +413,12 @@ export function familyRoutes<E extends FamilyEnv>(deps: FamilyDeps<E>): [string,
     if (before.today >= FAMILY_PHOTOS_PER_DAY) return dayFull();
 
     const journal = await journalFor(env.DB, person, product.id);
-    const id = crypto.randomUUID();
-    const base = `family-photos/${product.account_id}/${product.id}/${id}`;
-    const fullKey = `${base}-full.jpg`;
-    const smallKey = `${base}-small.jpg`;
-    const metadata = { customMetadata: { author_user_id: person.userId }, httpMetadata: { contentType: FAMILY_PHOTO_TYPE } };
-    await env.MEDIA_BUCKET.put(fullKey, full.bytes, metadata);
-    await env.MEDIA_BUCKET.put(smallKey, small.bytes, metadata);
-
-    // The limits are checked again inside the insert, so two photographs sent
-    // at once cannot both take the sixth place.
-    let changes = 0;
-    try {
-      const result = await env.DB.prepare(
-        `INSERT INTO member_photographs
-           (id, account_id, product_id, author_user_id, journal_entry_id, page, full_key, small_key,
-            full_bytes, small_bytes, full_width, full_height, small_width, small_height)
-         SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14
-          WHERE (SELECT COUNT(*) FROM member_photographs WHERE author_user_id = ?4 AND product_id = ?3 AND removed_by_member_at IS NULL) < ?15
-            AND (SELECT COUNT(*) FROM member_photographs WHERE author_user_id = ?4 AND created_at >= datetime('now', '-1 day')) < ?16`,
-      ).bind(
-        id, product.account_id, product.id, person.userId, journal?.id ?? null, page, fullKey, smallKey,
-        full.file.size, small.file.size, full.width, full.height, small.width, small.height,
-        FAMILY_PHOTOS_PER_TEA, FAMILY_PHOTOS_PER_DAY,
-      ).run();
-      changes = Number(result.meta?.changes ?? 0);
-    } finally {
-      if (!changes) {
-        await env.MEDIA_BUCKET.delete(fullKey);
-        await env.MEDIA_BUCKET.delete(smallKey);
-      }
-    }
-    if (!changes) {
+    const id = await storeMemberPhotograph({ DB: env.DB, MEDIA_BUCKET: env.MEDIA_BUCKET }, {
+      accountId: product.account_id, productId: product.id, authorUserId: person.userId, journalEntryId: journal?.id ?? null, page,
+      full: { bytes: full.bytes, width: full.width, height: full.height },
+      small: { bytes: small.bytes, width: small.width, height: small.height },
+    });
+    if (!id) {
       const after = await photoCounts(env.DB, person.userId, product.id);
       return after.onTea >= FAMILY_PHOTOS_PER_TEA ? teaFull() : dayFull();
     }
