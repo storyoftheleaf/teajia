@@ -3909,13 +3909,18 @@ body:has(.commerce-dock) .site-footer {
     inset 0 1px 0 rgb(var(--tea-gold-rgb) / 0.06);
 }
 
+/* The short message (ToastContainer, e.g. "Kept · Add to a collection") takes
+   the same lift: it used to stand at the navigation's height and lie across
+   the order bar (Adrian, 2026-12-16). */
 @media (max-width: 1023px) {
-  body:has(.nav-storey) .cart-toast {
+  body:has(.nav-storey) .cart-toast,
+  body:has(.nav-storey) .toast-stack {
     bottom: calc(var(--nav-storey-top) + var(--space-2));
   }
 }
 @media (min-width: 1024px) {
-  body:has(.commerce-dock) .cart-toast {
+  body:has(.commerce-dock) .cart-toast,
+  body:has(.commerce-dock) .toast-stack {
     bottom: calc(env(safe-area-inset-bottom, 0px) + 76px);
   }
 }
