@@ -30146,6 +30146,28 @@ const handlePayLinkPaymentClaim: Handler = async (request, env, params) => {
   });
 };
 
+// Who may change an invoice from its own pay link: the same people Manage
+// lets do it there (requireBundle('sell')), reached without an account
+// header. The person the invoice names as its seller or payee, the page's own
+// contributor, the shop's owner, and staff who hold Sell. Being some other
+// member of the shop is not enough.
+async function sellsPayLinkInvoice(
+  env: Env, link: PayShareLinkRow, userId: string, contributorUserId: string | null,
+): Promise<boolean> {
+  if (!link.invoice_id) return false;
+  if (contributorUserId && contributorUserId === userId) return true;
+  const named = await env.DB.prepare(
+    `SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND (sold_by_user_id = ? OR payment_recipient_user_id = ?)`
+  ).bind(link.invoice_id, link.account_id, userId, userId).first();
+  if (named) return true;
+  const member = await env.DB.prepare(
+    `SELECT am.role, am.permissions, a.kind FROM account_members am JOIN accounts a ON a.id = am.account_id
+      WHERE am.account_id = ? AND am.user_id = ? AND am.status = 'active'`
+  ).bind(link.account_id, userId).first<{ role: 'owner' | 'staff' | 'viewer'; permissions: string | null; kind: string | null }>();
+  if (!member) return false;
+  return resolveBundles(member.role, (member.kind || 'location') as 'platform' | 'location' | 'master', member.permissions).includes('sell');
+}
+
 // POST /api/public/people/:slug/pay-access/discount { token, percent }
 // The shop's own view of an invoice's pay sheet offers a percent off
 // (invoiceDiscount.ts). Only the shop that sent it; 0 takes it off.
@@ -30158,7 +30180,7 @@ const handleSetPayInvoiceDiscount: Handler = async (request, env, params) => {
   const token = typeof body.token === 'string' ? body.token : null;
   const { link } = await resolvePayAccess(env, contributor, auth, token);
   if (!link?.invoice_id) return json({ error: 'This link has no invoice' }, 404);
-  if (!await sendsInvoice(env, link.account_id, link.invoice_id, auth.userId, contributor.user_id)) {
+  if (!await sellsPayLinkInvoice(env, link, auth.userId, contributor.user_id)) {
     return json({ error: 'Only the shop that sent this invoice can offer a discount' }, 403);
   }
   const percent = discountPercent(body.percent);
@@ -30184,7 +30206,7 @@ const handleMarkPayInvoicePaid: Handler = async (request, env, params) => {
   const token = typeof body.token === 'string' ? body.token : null;
   const { link } = await resolvePayAccess(env, contributor, auth, token);
   if (!link?.invoice_id) return json({ error: 'This link has no invoice' }, 404);
-  if (!await sendsInvoice(env, link.account_id, link.invoice_id, auth.userId, contributor.user_id)) {
+  if (!await sellsPayLinkInvoice(env, link, auth.userId, contributor.user_id)) {
     return json({ error: 'Only the shop that sent this invoice can mark it paid' }, 403);
   }
   const member = await env.DB.prepare(
