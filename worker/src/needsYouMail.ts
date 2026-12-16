@@ -12,7 +12,8 @@
 // What waits is read here for everyone at once, with the same rules
 // myNeedsYou.ts reads it for one person. Each thing is remembered once per
 // person (needs_you_seen), so it is told about once, and only while it still
-// waits. A failed send is tried again on the next tick. The host also hears,
+// waits. A guest who asks the host once more after a no (seatAskAgain.ts) is a
+// new thing, told about again. A failed send is tried again on the next tick. The host also hears,
 // half a day after a table ends, to save who came; a guest, of a photograph they
 // are in; a shop's owner, of a tea asked back or an article offered; anyone, of
 // someone asking to connect.
@@ -62,7 +63,7 @@ export async function readEveryoneWaiting(db: D1Database, now: Date): Promise<Wa
           AND t.created_at >= datetime(?, '-60 days')
       LIMIT 1000`,
   ).bind(at, at, at), db.prepare(
-    `SELECT e.host_user_id AS user_id, 'seat:' || a.id AS key, 'seat' AS kind, e.title AS tbl
+    `SELECT e.host_user_id AS user_id, 'seat:' || a.id || CASE WHEN a.asked_again_at IS NOT NULL THEN ':again' ELSE '' END AS key, 'seat' AS kind, e.title AS tbl
        FROM event_attendees a JOIN events e ON e.id = a.event_id AND e.account_id = a.account_id
       WHERE ${live} AND a.status = 'requested' AND ${upcoming}
      UNION ALL

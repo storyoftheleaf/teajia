@@ -29,4 +29,10 @@ describe('a Contact link that says what it is about', () => {
     expect(contactAbout('')).toBeNull();
     expect(contactAbout(`?about=${'a'.repeat(200)}`)).toHaveLength(80);
   });
+
+  it('never starts a note to Teajia about a seat: that is the host\'s to give', async () => {
+    const { contactAbout } = await import('./contact');
+    expect(contactAbout('?about=a%20seat%20at%20a%20table')).toBeNull();
+    expect(contactAbout('?about=Seats%20on%20Friday')).toBeNull();
+  });
 });

@@ -23,7 +23,7 @@ interface InquiryFormProps {
   note?: boolean;
   /** On a note, the other ways to reach Teajia, shown at its top for anyone who would rather use their own app. */
   elsewhere?: React.ReactNode;
-  /** On a note, the words it opens with when nothing is written yet ("About a seat at a table: "). */
+  /** On a note, the words it opens with when nothing is written yet ("About classes with Yan Jinwen: "). */
   opening?: string;
 }
 

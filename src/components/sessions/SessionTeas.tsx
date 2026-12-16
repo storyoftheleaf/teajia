@@ -11,7 +11,9 @@ type AddToCart = (item: InventoryItem, grams: number, totalUsd: number) => void;
  * The teas of a sit in the shop's own row, exactly as the shop shows them
  * (Adrian, 2026-12-07: "match the page"): the year plate with Save (hold it
  * for collections; Keep folded into it), name, kind and place, the shop's
- * price box, and a quiet Taste. A tap on a sold tea opens the shop's own
+ * price box, and a quiet Taste, on the shop list's plates with the dry leaf
+ * behind a tea that has that photo (Adrian, 2026-12-16: "use the exact look
+ * at the store"). A tap on a sold tea opens the shop's own
  * page over this one, to read, taste and order. Used by the sit link and the
  * after-sit page.
  */
@@ -40,7 +42,7 @@ export function SessionTeas({ teas, onAddToCart, onOpenTea, yoursLine = 'Poured 
   }, [teas]);
   const at = openId ? sold.findIndex(item => item.id === openId) : -1;
   return (
-    <div className={look === 'cards' ? 'flex flex-col gap-3' : 'mt-3 flex flex-col'}>
+    <div className={look === 'cards' ? 'flex flex-col gap-3' : 'session-tea-plates mt-1 flex flex-col'}>
       {look === 'cards' ? byPourer(teas, host).map(group => (
         <div key={group.by ?? ''} className="flex flex-col gap-3" data-testid="session-teas-pourer">
           {group.by && <p className="pt-2 font-sans text-ui-11 font-medium uppercase tracking-[0.12em] text-tea-text-sec">Poured by {group.by}</p>}
@@ -54,7 +56,7 @@ export function SessionTeas({ teas, onAddToCart, onOpenTea, yoursLine = 'Poured 
         const id = tea.kind === 'tea' && tea.offer ? sessionOfferItem(tea.offer.product).id : null;
         const openTea = (taste: boolean) => { onOpenTea?.(); if (id) open(id, { taste }); };
         return (
-          <SessionTeaRow key={tea.id ?? index} tea={tea}
+          <SessionTeaRow key={tea.id ?? index} tea={tea} photoLook="leaf"
             onOpen={id ? () => openTea(false) : undefined}
             onTaste={id ? () => openTea(true) : undefined} />
         );

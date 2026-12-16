@@ -4529,6 +4529,29 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   align-self: stretch;
   height: auto;
 }
+/* The teas of a sit carry a Taste line, so their rows run taller than the
+   shop's; the tile keeps the shop's square rather than stretching with the
+   row, and the words over the leaf sit on a soft scrim of the ground. The
+   photo itself is the shop's, untouched (Adrian, 2026-12-16: "it's supposed
+   to be a square ... the colors behind it make it not readable"). */
+.session-tea-plates .tea-ledger-row[data-photo-look] .tea-save-tile {
+  align-self: center;
+  width: var(--row-hold);
+  height: var(--row-hold);
+}
+.session-tea-plates .tea-ledger-row[data-has-photo="true"] .tea-ledger-identity {
+  position: relative;
+  isolation: isolate;
+}
+.session-tea-plates .tea-ledger-row[data-has-photo="true"] .tea-ledger-identity::before {
+  content: '';
+  position: absolute;
+  inset: -6px -10px;
+  z-index: -1;
+  border-radius: var(--radius-md);
+  background: radial-gradient(ellipse at 30% 50%, rgb(var(--tea-bg-rgb) / 0.72), rgb(var(--tea-bg-rgb) / 0.45) 70%, transparent 100%);
+  pointer-events: none;
+}
 .tea-ledger-row[data-photo-look] .tea-weigh {
   gap: var(--weigh-gap);
 }
@@ -5496,14 +5519,17 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .tasting-share-step { position:absolute; left:0; right:0; bottom:0; z-index:10; padding:var(--space-4) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom)); border-top:1px solid var(--tea-border); background:var(--tea-elevated); color:var(--tea-text); }
 .tasting-share-step h3 { margin:0 0 10px; color:var(--tea-text-dim); }
 .tasting-share-options { display:grid; gap:6px; }
-.tasting-share-options button { min-height:var(--tap-min); padding:var(--space-2) var(--space-3); text-align:left; border:1px solid var(--tea-border); border-radius:var(--radius-xl); background:var(--tea-surface); color:var(--tea-text); }
-.tasting-share-options button[aria-pressed="true"] { background:var(--tea-accent-sub); }
-.tasting-share-name { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-2); margin:0 0 var(--space-3); }
-.tasting-share-name p { margin:0 var(--space-1) 0 0; color:var(--tea-text-sec); }
-.tasting-share-name button { min-height:var(--tap-min); padding:var(--space-2) var(--space-3); border:1px solid var(--tea-border); border-radius:var(--radius-xl); background:var(--tea-surface); color:var(--tea-text); }
-.tasting-share-name button[aria-pressed="true"] { background:var(--tea-accent-sub); }
-.tasting-share-actions { display:flex; justify-content:space-between; gap:12px; margin-top:12px; }
-.tasting-share-actions button { min-height:var(--tap-min); padding:0 var(--space-3); color:var(--tea-text-sec); background:transparent; }
+.tasting-share-options button { min-height:var(--tap-min); padding:var(--space-2) var(--space-3); text-align:left; border:1px solid var(--tea-border); border-radius:var(--radius-control); background:var(--tea-surface); color:var(--tea-text); }
+/* Sharing leads: the one gold button of the step. */
+.tasting-share-options .tasting-share-lead { justify-content:center; text-align:center; border-color:var(--tea-gold); background:var(--tea-gold); color:var(--tea-bg); font-family:var(--font-sans); font-size:var(--fs-button); font-weight:500; }
+.tasting-share-name { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 var(--space-3); margin:var(--space-1) 0 0; }
+.tasting-share-name p { margin:0; color:var(--tea-text-sec); }
+.tasting-share-name button { padding:0; font-family:var(--font-sans); font-size:var(--fs-button-sm); color:var(--tea-text-sec); text-decoration:underline; text-underline-offset:4px; background:transparent; }
+.tasting-share-name button[aria-pressed="true"] { color:var(--tea-text); }
+.tasting-share-actions { display:flex; justify-content:space-between; gap:12px; margin-top:var(--space-1); }
+.tasting-share-actions button { min-height:var(--tap-min); padding:0 var(--space-3); font-family:var(--font-sans); font-size:var(--fs-button); color:var(--tea-text-sec); background:transparent; }
+.tasting-share-actions .tasting-share-quiet { padding:0; font-size:var(--fs-button-sm); }
+.tasting-share-actions button:last-child { padding-right:0; }
 .tasting-share-actions .tasting-share-primary { margin-left:auto; color:var(--tea-text); border:1px solid var(--tea-border); border-radius:11px; background:var(--tea-surface); }
 .tasting-share-step button:focus-visible { outline:2px solid var(--tea-gold); outline-offset:2px; }
 

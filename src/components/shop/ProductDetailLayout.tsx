@@ -3,8 +3,9 @@ import { ORDERS_PAUSED_MESSAGE } from '../../lib/shopPurchase';
 import { createContext, useCallback, useContext, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { addProductPhotograph } from '../../lib/familyApi';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
+import { authPagePath } from '../../lib/authNavigation';
 import { useAppStore } from '../../lib/store';
 import { Icons } from '../Icons';
 import { Button } from '../shared/Button';
@@ -23,7 +24,6 @@ import type { api } from '../../lib/api';
 import { useTeaFamily } from './useTeaFamily';
 import { TeaPhotographRow } from './TeaFamilyStrips';
 import { teaTableOpen } from '../../lib/teaTable';
-import { useMyBoughtTeas } from '../../lib/myBoughtTeas';
 
 interface ProductPageContextValue {
   shopHref: string;
@@ -69,16 +69,6 @@ interface ProductDetailLayoutProps {
   soldOut?: boolean;
 }
 
-/**
- * Who is offered "Add picture" on a tea or a piece: someone who has it. They
- * bought it, they already put a photograph on it, or the shop is theirs. A
- * stranger is never asked for a picture of something they have not held
- * (Adrian, 2026-12-16).
- */
-export function mayAddPhotograph(who: { signedIn: boolean; shopOwner: boolean; bought: boolean; ownPhotograph: boolean }): boolean {
-  return who.signedIn && (who.shopOwner || who.bought || who.ownPhotograph);
-}
-
 export function ProductDetailLayout({
   identity, gallery, actions, facts, factsTitle, history, order, tasting, ownTasting, cup, journal, reading, related, styleReference, teaOrder, modals, soldOut, ownerPreviewNavigation, galleryCaption, privatePreview,
 }: ProductDetailLayoutProps) {
@@ -89,7 +79,9 @@ export function ProductDetailLayout({
   const hasProductActions = Boolean(actions) && !ownerPreviewNavigation && !privatePreview;
   const photos = useTeaFamily(hasProductActions ? item.id : undefined);
   const [expandedImage, setExpandedImage] = useState<string | null>(null);
-  const { isAuthenticated, isAdmin: runsAShop, user } = useAuth();
+  const { isAuthenticated, user } = useAuth();
+  const navigate = useNavigate();
+  const { pathname, search, hash } = useLocation();
   const input = useRef<HTMLInputElement>(null);
   /* The bar's height, for what clears it: the fade behind the bottom bars
      and the footer's last line (card-utilities.css). A tea's order line and a
@@ -116,13 +108,15 @@ export function ProductDetailLayout({
   // Only a tea's square gallery carries the family in its thumbnail strip.
   const joinStrip = hasShopPhotos && hasMemberPhotos && Boolean(gallery.squarePage) && !gallery.featured;
   const emptyGallery = !hasShopPhotos && !hasMemberPhotos;
-  const { byId: bought } = useMyBoughtTeas();
-  const hasThis = mayAddPhotograph({ signedIn: isAuthenticated, shopOwner: runsAShop, bought: bought.has(item.id), ownPhotograph: photos.row.some(photo => photo.mine) });
-  const addPhoto = !hasProductActions || !hasThis ? undefined : (
+  // "Add picture" is for anyone, never only a buyer: someone sitting at a
+  // table may be drinking a tea they do not own (Adrian, 2026-12-16).
+  const addPhoto = !hasProductActions ? undefined : (
     <Button variant="secondary" size="sm" type="button" className={emptyGallery ? 'shrink-0' : 'product-photo-add'}
       aria-label={emptyGallery ? 'Add picture' : 'Add your photo'}
       title={emptyGallery ? undefined : 'Add your photo'} disabled={upload.isPending} onClick={() => {
-        input.current?.click();
+        if (isAuthenticated) input.current?.click();
+        // Signed out: sign in first, since the photo is kept on their own account, then come back here.
+        else navigate(authPagePath('signin', pathname + search + hash));
       }}>
       {/* The tile says what it is for, so it never reads as "more photos". */}
       {emptyGallery ? '+ Add picture' : <span className="flex flex-col items-center gap-1"><Icons.Plus aria-hidden="true" /><span aria-hidden="true" className="text-ui-11 font-normal normal-case tracking-normal">Your photo</span></span>}
@@ -191,7 +185,7 @@ export function ProductDetailLayout({
                 opened. With no photos at all, the add button stands in their place. */}
             {hasMemberPhotos && !joinStrip && memberRow(false)}
             {emptyGallery && addPhoto && <div className="tea-product-photo-empty">{addPhoto}</div>}
-            {addPhoto && <input type="file" ref={input} hidden multiple accept="image/*" aria-label="Add product photos" onChange={event => {
+            {hasProductActions && isAuthenticated && <input type="file" ref={input} hidden multiple accept="image/*" aria-label="Add product photos" onChange={event => {
               const files = Array.from(event.target.files ?? []);
               event.target.value = '';
               if (files.length) upload.mutate(files);

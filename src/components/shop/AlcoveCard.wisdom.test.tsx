@@ -13,7 +13,7 @@ import { GENERATED_TEA_REFERENCE_REGISTRY } from '../../wisdom/reference/generat
 import { GENERATED_CLAIMS } from '../../wisdom/reference/generatedClaims';
 import { teaFacts, teaRegionFields } from './productDetailFields';
 import type { TeaReferenceCatalogue } from '../../wisdom/reference/types';
-import { ProductDetailPageContext, mayAddPhotograph } from './ProductDetailLayout';
+import { ProductDetailPageContext } from './ProductDetailLayout';
 import { ProductDetailContent } from './AlcoveCard';
 import { WisdomListingProvider, useWisdomListing } from './alcove/AlcoveWisdomPassages';
 
@@ -44,25 +44,16 @@ function renderPage(
 const nakaWithoutApprovedEntry = { ...PILOT_FIXTURES.naka.item, id: 'naka-listing-without-approved-entry' };
 
 describe('Wisdom in the shared product page', () => {
-  it('uses only the public registry by default and asks a stranger for no picture', () => {
+  it('uses only the public registry by default and offers anyone the empty-gallery action', () => {
     const markup = renderPage(nakaWithoutApprovedEntry);
-    // Only someone who has the tea (bought it, photographed it, or owns the shop) is offered "Add picture".
-    expect(markup).not.toContain('Add picture');
+    // "Add picture" is for anyone, buyer or not: a guest at a table may not own the tea (Adrian, 2026-12-16).
+    expect(markup).toContain('Add picture');
     const expected = resolveListingPassages(listingFactsFromInventoryItem(nakaWithoutApprovedEntry),
       GENERATED_CLAIMS, GENERATED_TEA_REFERENCE_REGISTRY.pages);
     const ids = [...markup.matchAll(/data-claim-id="([^"]+)"/g)].map(match => match[1]);
     expect(ids).toEqual([...expected.passages.map(passage => passage.claim.claimId),
       ...expected.styleReferences.map(claim => claim.claimId)]);
     expect(GENERATED_CLAIMS.every(claim => claim.reviewState === 'approved' && !claim.withdrawn)).toBe(true);
-  });
-
-  it('offers "Add picture" only to someone who has the tea: a buyer, someone with a photograph on it, or the shop', () => {
-    const stranger = { signedIn: true, shopOwner: false, bought: false, ownPhotograph: false };
-    expect(mayAddPhotograph(stranger)).toBe(false);
-    expect(mayAddPhotograph({ ...stranger, bought: true })).toBe(true);
-    expect(mayAddPhotograph({ ...stranger, ownPhotograph: true })).toBe(true);
-    expect(mayAddPhotograph({ ...stranger, shopOwner: true })).toBe(true);
-    expect(mayAddPhotograph({ ...stranger, signedIn: false, bought: true })).toBe(false);
   });
 
   it('tells Inward in its steps now its year is confirmed, with ordering still paused', () => {

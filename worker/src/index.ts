@@ -25,6 +25,7 @@ import { afterSitRoutes, issueAfterSitLink } from './afterSitAccess';
 import { readHostTableRecap, readRecapChange, saveHostTableRecap } from './hostTableRecap';
 import { readHostTableReading, setHostTableReading } from './hostTableReading';
 import { teaRequestRoutes } from './teaRequests';
+import { mayAskAgainSql, seatAskAgainRoutes } from './seatAskAgain';
 import { seatKeepRoutes } from './seatKeep';
 import { mySeatsRoutes } from './mySeats';
 import { myNeedsYouRoutes } from './myNeedsYou';
@@ -14031,13 +14032,14 @@ const handleGetRSVP: Handler = async (_request, env, params) => {
             v.photos AS venue_photos,
             ${privateHostDoorSql(env)} AS door_open,
             ${personalAccountSql('a')} AS private_host,
+            ${mayAskAgainSql('ea', 'e', 'a')} AS may_ask_again,
             (a.public_enabled = 1 AND a.status = 'active') AS account_public, a.whatsapp_number AS host_whatsapp
      FROM event_attendees ea
      JOIN events e ON e.id = ea.event_id
      JOIN accounts a ON a.id = e.account_id
      LEFT JOIN venues v ON v.id = e.venue_id AND v.account_id = e.account_id
      WHERE ea.magic_token = ? AND ea.account_id = e.account_id AND ${approvedSeatSourceSql('e', 'ea')}`
-  ).bind(params.token).first();
+  ).bind(new Date().toISOString(), params.token).first();
 
   if (!attendee) return guestPageResponse({ error: 'RSVP not found' }, 404);
 
@@ -14141,6 +14143,9 @@ const handleGetRSVP: Handler = async (_request, env, params) => {
       plus_one_name: attendee.plus_one_name,
       access_tier: attendee.access_tier,
       status: attendee.status,
+      // A guest a person declined may ask that host once more (seatAskAgain.ts): whether they still may, and whether they have.
+      may_ask_again: Number(attendee.may_ask_again) === 1,
+      asked_again: Boolean(attendee.asked_again_at),
       magic_token: attendee.magic_token,
       photo_consent: attendee.photo_consent,
       // The guest's own choice about their first name among the others at the table, so the pass shows it as it stands.
@@ -21929,18 +21934,43 @@ async function redeemEmailedCode(
   return consumed.meta?.changes ? 'ok' : 'invalid';
 }
 
+/**
+ * Whether a stored hash is a password somebody can type. An account made by an
+ * emailed code or by Google stores none (''), and a seat-only row stores
+ * 'JOIN_ONLY'; both sign in by code.
+ */
+function hasTypedPassword(storedHash: string | null | undefined): boolean {
+  const hash = String(storedHash ?? '');
+  return hash.startsWith('pbkdf2:') || /^[0-9a-f]{64}$/i.test(hash);
+}
+
 // POST /api/verify/request
 const handleVerifyRequest: Handler = async (request, env) => {
   const verifyIp = request.headers.get('CF-Connecting-IP') || 'unknown';
   const limited = await enforceDurableLimit(env.VERIFY_LIMITER, 'VERIFY_LIMITER', verifyIp);
   if (limited) return limited;
 
-  const body = await request.json().catch(() => ({})) as { contact?: string; purpose?: 'signin' | 'event'; method?: 'email' };
+  const body = await request.json().catch(() => ({})) as { contact?: string; purpose?: 'signin' | 'event'; method?: 'email'; password_first?: boolean };
   const contact = body.contact?.trim().toLowerCase() || '';
   const purpose = body.purpose || 'event';
   if (!contact) return json({ error: 'contact is required' }, 400);
   if (!['signin', 'event'].includes(purpose)) return json({ error: 'purpose must be signin or event' }, 400);
   if (body.method && body.method !== 'email') return json({ error: 'method must be email' }, 400);
+
+  // Someone who already signs in with a password is not sent a code they did
+  // not need (Adrian, 2026-12-16): the page asks "password first", and an
+  // address that has one is told so and sent nothing. Asking again without
+  // the flag sends the code, so both ways stay open. Sign-up already says
+  // when an address has an account, so this tells a stranger nothing new,
+  // and it sits behind the same limiter as the codes.
+  if (purpose === 'signin' && body.password_first === true) {
+    const holder = await env.DB.prepare(
+      `SELECT password_hash, email_verified_at FROM users WHERE lower(email) = lower(?) AND ${independentLogin} LIMIT 1`
+    ).bind(contact).first<{ password_hash: string | null; email_verified_at: string | null }>();
+    if (holder?.email_verified_at && hasTypedPassword(holder.password_hash)) {
+      return json({ success: true, password: true, retryable: true });
+    }
+  }
 
   const recent = await env.DB.prepare(
     `SELECT id, CAST(strftime('%s', 'now') AS INTEGER) - CAST(strftime('%s', created_at) AS INTEGER) AS age_seconds
@@ -27064,6 +27094,11 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
     line_total_usd: Number(line.quantity) * Number(line.price_at_sale),
     // Whether the shop has more of this tea now, so "Buy again" is honest on a tea that has gone.
     available: orderLineAvailable(line),
+    // What the shop's own row shows of a tea: its kind, year and place. Never its source.
+    type: (line.type as string | null) ?? null,
+    year: (line.year as string | number | null) ?? null,
+    origin_region: (line.origin_region as string | null) ?? null,
+    origin_country: (line.origin_country as string | null) ?? null,
   })) as Array<Record<string, any> & { id: string }>;
   const subtotal = items.reduce((sum, item) => sum + item.line_total_usd, 0);
   const shipping = Number(invoice.shipping_cost_usd || 0);
@@ -35561,6 +35596,7 @@ const routes: [string, string, Handler][] = [
     readPublic: sessionTeaReader,
   }),
   ...teaRequestRoutes<Env>({ requireHost: (request, env) => requireBundle(request, env, 'gather') }),
+  ...seatAskAgainRoutes<Env>(),
   ...seatKeepRoutes<Env>({ requireUser: requireAuthenticatedUser }),
   ...mySeatsRoutes<Env>({ requireUser: requireAuthenticatedUser }),
   ...myNeedsYouRoutes<Env>({ requireUser: requireAuthenticatedUser }),
