@@ -2989,13 +2989,13 @@ async function toolVoidInvoice(env: Env, auth: McpAuth, args: any) {
   if (!invoiceId) throw new Error('invoice_id is required');
 
   const invoice = await env.DB.prepare(
-    'SELECT id, invoice_number, customer_name, customer_id, status, inventory_deducted,source_inquiry_id FROM invoices WHERE id = ? AND account_id = ?'
+    'SELECT id, invoice_number, customer_name, customer_id, status, inventory_deducted,source_inquiry_id,payment_status FROM invoices WHERE id = ? AND account_id = ?'
   ).bind(invoiceId, auth.accountId).first() as Record<string, any> | null;
   if (!invoice) return { error: 'invoice_not_found' };
   // A website order that took no stock and no payment has nothing to give
   // back, so voiding it is the same as cancelling it: one that did goes
   // through the Orders screen's cancel, which returns stock and marks refunds.
-  if (invoice.source_inquiry_id && Number(invoice.inventory_deducted) === 1) return { error: 'use_cancel_invoice_for_website_order' };
+  if (invoice.source_inquiry_id && (Number(invoice.inventory_deducted) === 1 || invoice.payment_status === 'paid')) return { error: 'use_cancel_invoice_for_website_order' };
   if (invoice.status === 'Void') return { error: 'invoice_already_void' };
   const paid = await loadInvoiceLedgerTotals(env, [invoiceId]);
   if ((paid.get(invoiceId)?.paid_usd ?? 0) > 0) {
@@ -3111,7 +3111,10 @@ async function commitVoidInvoice(
     // Still holding the claim taken above; releasing it here means a successful
     // void never leaves the invoice leased.
     env.DB.prepare(
+      // A website order cleared here reads as cancelled to its buyer, as the
+      // Orders screen's cancel leaves it.
       `UPDATE invoices SET status = 'Void', inventory_deducted = 0,
+         cancelled_at = CASE WHEN source_inquiry_id IS NOT NULL THEN COALESCE(cancelled_at, datetime('now')) ELSE cancelled_at END,
          fulfillment_claim_token = NULL, fulfillment_claimed_at = NULL
        WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?`
     ).bind(m.invoiceId, m.accountId, voidClaim)
@@ -4630,6 +4633,7 @@ async function commitMarkInvoicePaid(env: Env, m: Extract<PendingMutation, { kin
       const shipped = await env.DB.prepare(
         `UPDATE invoices SET status='Filled',fulfilled_at=COALESCE(fulfilled_at,datetime('now'))
          WHERE id=? AND account_id=? AND status IN ('Draft','Pending') AND inventory_deducted=1
+           AND COALESCE(shipping_quote_status,'confirmed')!='requested'
            AND fulfillment_claim_token IS NULL
            AND ${settledUsdSql('invoices')}
              >= COALESCE((SELECT SUM(quantity*price_at_sale) FROM invoice_line_items WHERE invoice_id=invoices.id),0)
