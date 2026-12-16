@@ -78,7 +78,7 @@ describe('logistics map data', () => {
     }
     expect(parseLane('no head block')).toBeNull();
     expect(parseLane('---\nid: y\nb: us\nway: post | Pos Indonesia | | 12 days | | Paused in 2025\nway: boat | Not a kind\n---\n')?.ways).toEqual([
-      { kind: 'post', name: 'Pos Indonesia', cost: null, days: '12 days', min: null, challenge: 'Paused in 2025' },
+      { kind: 'post', name: 'Pos Indonesia', cost: null, days: '12 days', min: null, challenge: 'Paused in 2025', contact: null, checked: null },
     ]);
     expect(parseLane('---\nid: x\nb: us\ntea: perhaps\n---\nNotes')).toMatchObject({ id: 'x', tea: 'unknown', status: 'unknown', note: 'Notes' });
     expect(parseLane('---\nid: z\nb: australia\nmin_order: A$100 an order\n---\n')?.minOrder).toBe('A$100 an order');
