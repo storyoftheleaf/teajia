@@ -96,6 +96,21 @@ describe('the pour invite', () => {
     expect(page.pouring).toEqual([{ name: 'Sam Lee', path: null }]);
   });
 
+  it('a yes puts the pourer’s own page live for everyone, with no review', async () => {
+    db.sqlite.prepare(`UPDATE accounts SET is_platform_owner = 1, status = 'active' WHERE id = 'mei-home'`).run();
+    db.sqlite.prepare(`UPDATE users SET email_verified_at = datetime('now') WHERE id = 'sam'`).run();
+    const { id, slug } = await gathering();
+    const sam = await invite(id);
+    const yes = await call(`/api/pour/${sam.token}/answer`, { method: 'POST', as: 'sam', body: {
+      answer: 'yes', arrive_from: '15:00', arrive_until: '18:00', name: 'Sam Lee',
+    } });
+    expect(yes.status, await yes.clone().text()).toBe(200);
+    const page = db.sqlite.prepare(`SELECT id, page_tier, is_published FROM contributors WHERE user_id = 'sam'`).get() as { id: string; page_tier: string; is_published: number };
+    expect(page).toMatchObject({ page_tier: 'family', is_published: 1 });
+    const shown = await (await call(`/api/events/${slug}/public`, { as: null })).json();
+    expect(shown.pouring).toEqual([{ name: 'Sam Lee', path: `/people/${encodeURIComponent(page.id)}` }]);
+  });
+
   it('stays with the person who answered; the host cannot answer their own', async () => {
     const { id } = await gathering();
     const sam = await invite(id);
