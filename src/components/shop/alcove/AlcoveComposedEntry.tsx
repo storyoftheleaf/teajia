@@ -30,37 +30,28 @@ function useOpeners(entry: ComposedEntry, claims: readonly PublicClaim[]) {
   }, [entry, claims]);
 }
 
-/**
- * One closed thing to learn under a paragraph (Adrian, 2026-12-15: never hit
- * people with it; it is there for whoever wants to learn more). Each kind has
- * its own mark (depths.ts CHIP_KINDS); a paragraph's own text has no kind and
- * shows +. Every kind opens the same way, and the chip stays where it is
- * (Adrian, 2026-12-16: "it should stay in the same spot"): its words open below
- * the whole row of chips, never by moving the chip onto a line of its own.
- */
-const OpenerChip: React.FC<{ claim: PublicClaim; open: boolean; bodyId: string; onToggle: () => void }> = ({ claim, open, bodyId, onToggle }) => {
+/** The word a chip carries for its kind (Adrian, 2026-12-16: the small marks were hard to read); a paragraph's own text reads "More". */
+const kindWord = (claim: PublicClaim) => {
   const kind = chipKindOf(claim.sectionKey);
-  const mark = kind && kind !== 'why' ? CHIP_KINDS[kind].mark : open ? '−' : '+';
-  return (
-    <div className={open ? 'tea-opener tea-opener--open' : 'tea-opener'} data-depth={depthOf(claim.sectionKey)} data-claim-id={claim.claimId}>
-      <button type="button" className="tea-opener__chip" aria-expanded={open} aria-controls={open ? bodyId : undefined} onClick={onToggle} title={kind ? CHIP_KINDS[kind].name : undefined}>
-        <span aria-hidden="true" className="tea-opener__mark">{mark}</span>
-        {claim.label}
-      </button>
-    </div>
-  );
+  return kind ? CHIP_KINDS[kind].name : 'More';
 };
 
+/**
+ * What lies under a paragraph, closed until tapped (Adrian, 2026-12-15: never
+ * hit people with it). Look B, his pick of three (2026-12-16): each chip names
+ * its kind in a word, and one place under the row holds the open note, headed
+ * by its kind and its own title, so the reader always knows what they are
+ * reading. Opening another chip swaps the note in that same place; no chip moves.
+ */
 const Paragraph: React.FC<{
   paragraph: ComposedParagraph;
   className?: string;
   openers: readonly PublicClaim[];
-  open: Set<string>;
-  toggle: (claimId: string) => void;
-}> = ({ paragraph, className = '', openers, open, toggle }) => {
-  const baseId = useId();
-  const bodyId = (claimId: string) => `${baseId}-${claimId.replace(/[^a-z0-9-]/gi, '-')}`;
-  const opened = openers.filter(claim => open.has(claim.claimId));
+  openId: string | undefined;
+  setOpen: (claimId: string | undefined) => void;
+}> = ({ paragraph, className = '', openers, openId, setOpen }) => {
+  const noteId = useId();
+  const opened = openers.find(claim => claim.claimId === openId);
   return (
     <div className="grid min-w-0 gap-1">
       {paragraph.label && <h3 className={`${LABEL} ${LABEL_GAP} m-0 text-tea-text-dim`}>{paragraph.label}</h3>}
@@ -69,16 +60,30 @@ const Paragraph: React.FC<{
       </p>
       {openers.length > 0 && (
         <div className="tea-openers">
-          {openers.map(claim => (
-            <OpenerChip key={claim.claimId} claim={claim} open={open.has(claim.claimId)} bodyId={bodyId(claim.claimId)} onToggle={() => toggle(claim.claimId)} />
-          ))}
+          {openers.map(claim => {
+            const open = claim.claimId === openId;
+            return (
+              <div key={claim.claimId} className="tea-opener" data-depth={depthOf(claim.sectionKey)} data-claim-id={claim.claimId}>
+                <button type="button" className="tea-opener__chip" aria-expanded={open} aria-controls={open ? noteId : undefined}
+                  onClick={() => setOpen(open ? undefined : claim.claimId)}>
+                  <span className="tea-opener__kind">{kindWord(claim)}</span>
+                  <span className="tea-opener__label">{claim.label}</span>
+                </button>
+              </div>
+            );
+          })}
         </div>
       )}
-      {opened.map(claim => (
-        <div key={claim.claimId} id={bodyId(claim.claimId)} className="tea-opener__body" data-claim-body={claim.claimId}>
-          <p className={`${READING} m-0 whitespace-pre-line text-tea-text-sec [overflow-wrap:anywhere]`}>{claim.text}</p>
+      {opened && (
+        <div id={noteId} className="tea-opener__body" data-claim-body={opened.claimId} key={opened.claimId}>
+          <div className="tea-opener__head">
+            <span className="tea-opener__kind">{kindWord(opened)}</span>
+            <button type="button" className="tea-opener__close" onClick={() => setOpen(undefined)}>Close</button>
+          </div>
+          <h4 className="tea-opener__title">{opened.label}</h4>
+          <p className={`${READING} m-0 whitespace-pre-line text-tea-text-sec [overflow-wrap:anywhere]`}>{opened.text}</p>
         </div>
-      ))}
+      )}
     </div>
   );
 };
@@ -92,24 +97,21 @@ const Paragraph: React.FC<{
  */
 export const AlcoveComposedEntry: React.FC<{ entry: ComposedEntry; claims: readonly PublicClaim[] }> = ({ entry, claims }) => {
   const openers = useOpeners(entry, claims);
-  const [open, setOpen] = useState<Set<string>>(() => new Set());
-  const toggle = (claimId: string) => setOpen(previous => {
-    const next = new Set(previous);
-    if (next.has(claimId)) next.delete(claimId); else next.add(claimId);
-    return next;
-  });
+  // One open note per paragraph, by paragraph index.
+  const [open, setOpenMap] = useState<Record<number, string | undefined>>({});
+  const setOpen = (index: number) => (claimId: string | undefined) => setOpenMap(previous => ({ ...previous, [index]: claimId }));
   return (
     <section className="mx-5 mt-10 grid gap-8 border-t border-tea-border pt-9 pb-5 lg:mt-12" aria-label="About this tea" data-composed-entry={entry.productId}>
       {entry.paragraphs.map((paragraph, index) => (
-        <Paragraph key={index} paragraph={paragraph} className="text-tea-text" openers={openers[index]} open={open} toggle={toggle} />
+        <Paragraph key={index} paragraph={paragraph} className="text-tea-text" openers={openers[index]} openId={open[index]} setOpen={setOpen(index)} />
       ))}
       {entry.notice && (
         <Paragraph
           paragraph={{ ...entry.notice, label: styleInGeneral(entry.notice.styleName) }}
           className="text-tea-text-sec"
           openers={openers[entry.paragraphs.length]}
-          open={open}
-          toggle={toggle}
+          openId={open[entry.paragraphs.length]}
+          setOpen={setOpen(entry.paragraphs.length)}
         />
       )}
     </section>
