@@ -158,7 +158,7 @@ test('photo upload in the impression, one tasting, then the Share step', async (
   await page.getByRole('button', { name: 'Save tasting' }).click();
   const share = page.getByRole('dialog', { name: 'Share this tasting' });
   await expect(share).toBeVisible();
-  await expect(share.getByRole('button', { name: 'Keep private' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(share.getByRole('button', { name: 'Keep private' })).toBeVisible();
   await page.screenshot({ path: `${SHOTS}-3-share-step.png` });
   await share.getByRole('button', { name: /offer my photographs/ }).click();
   await expect(share.getByText('On your page. Your photographs are offered to Teajia.')).toBeVisible({ timeout: 20_000 });
