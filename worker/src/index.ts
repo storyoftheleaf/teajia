@@ -52,6 +52,7 @@ import { fewHostsOpen } from '../../src/lib/fewHosts';
 import { accountHostingStopped, anyoneMayHost, HOSTING_STOPPED_SAYS, hostApproved, hostDoorSql, hostDoorsFor, hostingStoppedSql, hostReachOf, hostStanding, isHostReach, listableHostedSessionSql, personalAccountSql, publicSessionHostSql, reachListedSessionSql, setHostApproval, setHostingStopped, setHostReach, type HostReach } from './hostApproval';
 import { HOST_TEA_MEDIA_KEY, isWalkthroughMedia, mayShowWalkthrough, sessionEndsAt, sessionHasEnded, sessionInstant as sessionStart, sessionMoment, type SessionTimes, WALKTHROUGH_MEDIA_CACHE } from './sessionWalkthrough';
 import { CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL, publicLeadHostSql } from './sessionHost';
+import { publishedPageOf } from './sitDoors';
 import { areaGivesAwayTheWay, isAreaRefusal, readTableArea } from './hostTableArea';
 import { signedWayPhotoUrl, signWayGuide, SIT_HOLDER, WAY_HOST, WAY_MEDIA_ORIGIN, WAY_SIGNED_SECONDS, wayMediaVerdict, wayPhotoKey } from './wayMedia';
 import { MAX_WAY_FILM_BYTES, WAY_FILM_KEY, wayFilmExtension, wayFilmRange, wayFilmRefusal } from './wayFilm';
@@ -13223,12 +13224,8 @@ async function publicSessionHost(
   env: Env, hostUserId: string | null, event: Record<string, unknown>,
 ): Promise<{ name: string; path: string | null } | null> {
   if (hostUserId) {
-    const page = await env.DB.prepare(
-      `SELECT c.id, c.display_name FROM contributors c
-        WHERE c.user_id = ? AND ${CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL}
-        ORDER BY c.id ASC LIMIT 1`
-    ).bind(hostUserId).first<{ id: string; display_name: string }>();
-    if (page) return { name: String(page.display_name), path: `/people/${encodeURIComponent(String(page.id))}` };
+    const page = await publishedPageOf(env.DB, hostUserId);
+    if (page) return { name: page.name, path: `/people/${encodeURIComponent(page.slug)}` };
     const person = await env.DB.prepare('SELECT name FROM users WHERE id = ?').bind(hostUserId).first<{ name: string | null }>();
     const first = String(person?.name ?? '').trim().split(/\s+/)[0];
     return { name: first || 'The host', path: null };

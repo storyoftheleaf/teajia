@@ -238,7 +238,7 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 - Event list, upcoming sessions, event cards
 - **Sub-routes:**
   - `/event/:slug`: Event landing: description, attendee count, RSVP flow, tea menu preview
-  - `/event/:slug/recap`: Published recap, public “Poured with” credits and any included notes or photographs with permission. Family photo credit and recap credit open with `TEA_TABLE_OPEN`.
+  - `/event/:slug/recap`: Published recap, public “Poured with” credits, the shown tea space it was held in, the host's next sit, and any included notes or photographs with permission. Its own host sees their table strip (`HostTableBar`). Family photo credit and recap credit open with `TEA_TABLE_OPEN`.
 - **Status:** WIRED
 
 ### /tea-table
