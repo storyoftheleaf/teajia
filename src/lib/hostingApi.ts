@@ -155,7 +155,7 @@ export interface HostedTableSummary {
 }
 export interface HostedTableReading { reading: { id: string; slug: string; title: string } | null; pieces: { id: string; title: string }[] }
 /** `shown` false: published, but the table is not one anyone may open, so there is no recap page to link to. */
-export interface HostedTableRecap { words: string; published: boolean; shown?: boolean; finished: boolean; slug: string }
+export interface HostedTableRecap { words: string; published: boolean; shown?: boolean; has_page?: boolean; finished: boolean; slug: string }
 
 export interface HostedTableGuest {
   id: string;
