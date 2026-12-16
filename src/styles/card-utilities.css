@@ -5668,9 +5668,10 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .tea-facts__head { display: grid; justify-items: center; gap: var(--space-1); text-align: center; }
 .tea-facts__place { margin: 0; font-size: var(--fs-ui-22); line-height: 1.2; font-family: var(--font-display); color: var(--tea-text); text-wrap: balance; overflow-wrap: anywhere; }
 .tea-facts__area { margin: 0; }
-/* The name read aloud, italic like the plate's second line, just above its characters. */
-.tea-facts__name { margin: var(--space-2) 0 0; font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-17); line-height: 1.3; color: var(--tea-text-sec); text-wrap: balance; }
-.tea-facts__name + .tea-facts__han { margin-top: 0; }
+/* The name read aloud, centred in the box's head, large and italic like a line of verse,
+   its characters set quietly under it (Adrian, 2026-12-16: "not so small, but more poetic"). */
+.tea-facts__name { margin: var(--space-1) 0 0; max-inline-size: 22ch; font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: var(--fs-ui-26); line-height: 1.25; letter-spacing: 0.01em; color: var(--tea-text); text-wrap: balance; overflow-wrap: anywhere; }
+.tea-facts__name + .tea-facts__han { margin-top: var(--space-2); }
 .tea-facts__han {
   margin: var(--space-2) 0 0;
   font-weight: 300;
@@ -6577,10 +6578,9 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 .tea-sheet-choice--next .tea-path-lead, .tea-sheet-choice--next .tea-path-actions, .tea-sheet-choice--next .tea-path-go { display: block; inline-size: 100%; }
 .tea-sheet-choice--next .tea-path-go .btn-face { display: flex; align-items: center; justify-content: center; inline-size: 100%; min-height: var(--tap-min); font-size: var(--fs-ui-15); }
 /* What opens under a paragraph of About this tea, closed until tapped (Adrian, 2026-12-15):
-   a + for knowledge and science, a star for a thought or Chinese medicine, opened as a card to share. */
+   each kind with its own mark; all open the same way, below the row, and the chip stays put (2026-12-16). */
 .tea-openers { display: flex; flex-wrap: wrap; column-gap: var(--space-6); row-gap: 0; margin-top: var(--space-1); }
 .tea-opener { min-inline-size: 0; }
-.tea-opener--open { flex-basis: 100%; }
 /* A chip is a quiet line of small text with its kind's mark, no pill (Adrian, 2026-12-15:
    "significantly smaller or more minimally designed... it doesn't feel like it crowds, but it adds").
    The tap area stays full height; only the look is small. */
@@ -6595,19 +6595,6 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 .tea-opener__chip:focus-visible { outline: 2px solid var(--tea-gold); outline-offset: 2px; border-radius: 2px; }
 .tea-opener__mark { color: var(--tea-gold); min-inline-size: 1em; text-align: center; }
 .tea-opener__body { margin-top: var(--space-3); padding-inline-start: var(--space-4); border-inline-start: var(--border-w) solid var(--tea-gold); }
-.tea-opener__card {
-  display: grid; justify-items: start; gap: var(--space-3);
-  margin-top: var(--space-3); padding: var(--space-4) var(--space-6);
-  border: var(--border-w) solid var(--tea-keyline); border-radius: var(--radius-lg);
-  background: var(--tea-surface);
-  font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-20); line-height: 1.5; color: var(--tea-text);
-}
-.tea-opener__copy {
-  min-block-size: var(--tap-min); padding-inline: var(--space-4);
-  border: var(--border-w) solid var(--tea-keyline); border-radius: 999px; background: transparent;
-  color: var(--tea-gold-lt); font-family: var(--font-sans); font-style: normal; font-size: var(--fs-ui-13); cursor: pointer;
-}
-.tea-opener__copy:focus-visible { outline: 2px solid var(--tea-gold); outline-offset: 2px; }
-.tea-opener__body, .tea-opener__card { animation: tea-opener-in 220ms ease; }
+.tea-opener__body { animation: tea-opener-in 220ms ease; }
 @keyframes tea-opener-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .tea-opener__body, .tea-opener__card { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tea-opener__body { animation: none; } }

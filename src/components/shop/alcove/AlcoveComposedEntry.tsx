@@ -1,7 +1,7 @@
 import React, { useId, useMemo, useState } from 'react';
 import type { PublicClaim } from '../../../wisdom/reference/claims';
 import { entrySegments, type ComposedEntry, type ComposedParagraph } from '../../../wisdom/reference/composedEntry';
-import { CHIP_KINDS, chipKindOf, chipRank, deeperFor, depthOf, isCardDepth } from '../../../wisdom/reference/depths';
+import { CHIP_KINDS, chipKindOf, chipRank, deeperFor, depthOf } from '../../../wisdom/reference/depths';
 import { LABEL, LABEL_GAP, READING } from '../../shared/typeRoles';
 import { styleInGeneral } from '../../../wisdom/reference/noticeHeading';
 
@@ -33,35 +33,20 @@ function useOpeners(entry: ComposedEntry, claims: readonly PublicClaim[]) {
 /**
  * One closed thing to learn under a paragraph (Adrian, 2026-12-15: never hit
  * people with it; it is there for whoever wants to learn more). Each kind has
- * its own mark (depths.ts CHIP_KINDS): + science opens a line under the
- * paragraph; Chinese medicine, history, mind and thought open as a card that
- * can be copied to share. A paragraph's own text has no kind and shows +.
+ * its own mark (depths.ts CHIP_KINDS); a paragraph's own text has no kind and
+ * shows +. Every kind opens the same way, and the chip stays where it is
+ * (Adrian, 2026-12-16: "it should stay in the same spot"): its words open below
+ * the whole row of chips, never by moving the chip onto a line of its own.
  */
-const Opener: React.FC<{ claim: PublicClaim; open: boolean; onToggle: () => void }> = ({ claim, open, onToggle }) => {
-  const id = useId();
+const OpenerChip: React.FC<{ claim: PublicClaim; open: boolean; bodyId: string; onToggle: () => void }> = ({ claim, open, bodyId, onToggle }) => {
   const kind = chipKindOf(claim.sectionKey);
-  const star = isCardDepth(depthOf(claim.sectionKey));
   const mark = kind && kind !== 'why' ? CHIP_KINDS[kind].mark : open ? '−' : '+';
-  const [copied, setCopied] = useState<'idle' | 'done' | 'failed'>('idle');
   return (
     <div className={open ? 'tea-opener tea-opener--open' : 'tea-opener'} data-depth={depthOf(claim.sectionKey)} data-claim-id={claim.claimId}>
-      <button type="button" className="tea-opener__chip" aria-expanded={open} aria-controls={open ? id : undefined} onClick={onToggle} title={kind ? CHIP_KINDS[kind].name : undefined}>
+      <button type="button" className="tea-opener__chip" aria-expanded={open} aria-controls={open ? bodyId : undefined} onClick={onToggle} title={kind ? CHIP_KINDS[kind].name : undefined}>
         <span aria-hidden="true" className="tea-opener__mark">{mark}</span>
         {claim.label}
       </button>
-      {open && (
-        <div id={id} className={star ? 'tea-opener__card' : 'tea-opener__body'}>
-          <p className={star ? 'm-0 whitespace-pre-line' : `${READING} m-0 whitespace-pre-line text-tea-text-sec [overflow-wrap:anywhere]`}>{claim.text}</p>
-          {star && (
-            <button type="button" className="tea-opener__copy" onClick={async () => {
-              try { await navigator.clipboard.writeText(`${claim.text}\n\nTeajia`); setCopied('done'); }
-              catch { setCopied('failed'); }
-            }}>
-              {copied === 'done' ? 'Copied' : copied === 'failed' ? 'Select the words to copy' : 'Copy to share'}
-            </button>
-          )}
-        </div>
-      )}
     </div>
   );
 };
@@ -72,21 +57,31 @@ const Paragraph: React.FC<{
   openers: readonly PublicClaim[];
   open: Set<string>;
   toggle: (claimId: string) => void;
-}> = ({ paragraph, className = '', openers, open, toggle }) => (
-  <div className="grid min-w-0 gap-1">
-    {paragraph.label && <h3 className={`${LABEL} ${LABEL_GAP} m-0 text-tea-text-dim`}>{paragraph.label}</h3>}
-    <p className={`${READING} m-0 [overflow-wrap:anywhere] ${className}`} data-entry-layer={paragraph.layer}>
-      {entrySegments(paragraph.text).map((segment, index) => <React.Fragment key={index}>{segment.text}</React.Fragment>)}
-    </p>
-    {openers.length > 0 && (
-      <div className="tea-openers">
-        {openers.map(claim => (
-          <Opener key={claim.claimId} claim={claim} open={open.has(claim.claimId)} onToggle={() => toggle(claim.claimId)} />
-        ))}
-      </div>
-    )}
-  </div>
-);
+}> = ({ paragraph, className = '', openers, open, toggle }) => {
+  const baseId = useId();
+  const bodyId = (claimId: string) => `${baseId}-${claimId.replace(/[^a-z0-9-]/gi, '-')}`;
+  const opened = openers.filter(claim => open.has(claim.claimId));
+  return (
+    <div className="grid min-w-0 gap-1">
+      {paragraph.label && <h3 className={`${LABEL} ${LABEL_GAP} m-0 text-tea-text-dim`}>{paragraph.label}</h3>}
+      <p className={`${READING} m-0 [overflow-wrap:anywhere] ${className}`} data-entry-layer={paragraph.layer}>
+        {entrySegments(paragraph.text).map((segment, index) => <React.Fragment key={index}>{segment.text}</React.Fragment>)}
+      </p>
+      {openers.length > 0 && (
+        <div className="tea-openers">
+          {openers.map(claim => (
+            <OpenerChip key={claim.claimId} claim={claim} open={open.has(claim.claimId)} bodyId={bodyId(claim.claimId)} onToggle={() => toggle(claim.claimId)} />
+          ))}
+        </div>
+      )}
+      {opened.map(claim => (
+        <div key={claim.claimId} id={bodyId(claim.claimId)} className="tea-opener__body" data-claim-body={claim.claimId}>
+          <p className={`${READING} m-0 whitespace-pre-line text-tea-text-sec [overflow-wrap:anywhere]`}>{claim.text}</p>
+        </div>
+      ))}
+    </div>
+  );
+};
 
 /**
  * The tea's one written entry: a short paragraph for each step it stands on

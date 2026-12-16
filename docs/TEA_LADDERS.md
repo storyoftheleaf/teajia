@@ -115,7 +115,8 @@ read; past 450 a buyer is overwhelmed.
   history (`{#key-history}`: who made it, who drank it, when it changed), `◎` mind
   (`{#key-mind}`: psychology, what a taste, ritual or memory does to people) and
   `✦` thought (`{#key-thought}`: the meaning behind a fact, a line worth sharing).
-  Every kind but science opens as a card with Copy to share, and every one is
+  Every kind opens the same way, as plain words below the row of chips, and the
+  chip stays where it is (Adrian, 2026-12-16; no Copy to share). Every one is
   sourced. An entry paragraph names extra ones in `opens`. A Chinese medicine note
   or a thought is told as such, never as a finding. Kinds live in `CHIP_KINDS`
   (`src/wisdom/reference/depths.ts`).
