@@ -365,7 +365,7 @@ className="cta-solid rounded-xl"
 
 For an outline button that fills on hover, use `.cta-solid-hover` rather than writing `hover:bg-tea-gold hover:text-tea-bg`.
 
-**Ratchet:** blocking on `src/components/**`, `src/admin/**`, `src/pages/**` and `src/App.tsx`. Round nine cleared 101 sites in `src/components`; round ten cleared the remaining 171, of which 44 were in `src/pages` across 22 files. Three sites are left, in `src/samples/**` and `src/AboutPage.tsx`, which nobody has owned yet; they are a notice with a count.
+**Ratchet:** blocking on `src/components/**`, `src/admin/**`, `src/pages/**` and `src/App.tsx`. Round nine cleared 101 sites in `src/components`; round ten cleared the remaining 171, of which 44 were in `src/pages` across 22 files. Three sites are left, in `src/samples/**`, which nobody has owned yet; they are a notice with a count.
 
 Four of the `src/pages` sites were not buttons at all but selected-state chips (`tasted ? 'bg-tea-gold text-tea-bg' : 'border border-tea-border'`). They take the same class: it carries colour only, so a chip composes it exactly as a button does.
 
@@ -379,7 +379,7 @@ The project bans the em-dash in all copy and all comments. Use a period, a comma
 
 This had never been checked, which is how `card-utilities.css` accumulated 111 in its own comments and `lint-colors.sh` accumulated 20, eight of those inside the error strings it prints at whoever it is correcting.
 
-**Ratchet:** blocking on `scripts/lint-colors.sh`, `src/styles/*.css`, and, from round ten, `src/admin/**`, `src/pages/**`, `src/components/**`, `src/lib/**`, `src/utils/**`, `src/hooks/**`, `src/designTokens.ts` and `src/App.tsx`. A notice with a count everywhere else, currently around 170, mostly `src/data/**`, `src/types.ts` and `src/AboutPage.tsx`.
+**Ratchet:** blocking on `scripts/lint-colors.sh`, `src/styles/*.css`, and, from round ten, `src/admin/**`, `src/pages/**`, `src/components/**`, `src/lib/**`, `src/utils/**`, `src/hooks/**`, `src/designTokens.ts` and `src/App.tsx`. A notice with a count everywhere else, currently around 170, mostly `src/data/**` and `src/types.ts`.
 
 `src/admin/**` was 563, of which 73 were the empty-value glyph and 490 were writing. It went in the same pass and by the same rule, with one addition worth stating, because the mechanical answer produced it 63 times: **when the gloss after the dash is itself a list, the separator has to be a colon, not a comma.** `{/* Operations — staff, admin, owner */}` becomes `Operations: staff, admin, owner`, never `Operations, staff, admin, owner`, where the separator and the list items read at the same rank and the label stops being a label. The same test settles the aligned key/value comment blocks, where the answer is neither: `//   /admin/network/wholesale/new — new draft` wants a run of spaces, since the column is already doing the separating.
 

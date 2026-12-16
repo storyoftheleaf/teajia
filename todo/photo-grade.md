@@ -1,6 +1,6 @@
 # Teajia photo grade
 
-**The look now (2026-12-03): the porcelain article.** Adrian: the porcelain article's look and photos are the mood for the whole site. Every site photo is graded to match it with `photo-grade-porcelain.py`, kept next to this file:
+**The look now (2026-12-03): the porcelain article.** Adrian: the porcelain article's look and photos are the mood for the whole site. Every site photo is graded to match it with `scripts/photo-grade-porcelain.py`:
 
 1. Match each photo's brightness to the pooled brightness of the porcelain article's photos (`public/read/porcelain-and-tea/*.jpg`), at strength 0.55, so blacks go deep and the frame sits low-key.
 2. Roll off highlights softly above 0.82, so nothing blows.

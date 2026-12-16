@@ -98,8 +98,6 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 | `/account/samples` | SampleHistoryPage |  |
 | `/account/docs` | DeveloperDocsPage |  |
 | `/account/briefing` | BriefingPage |  |
-| `/design/tabs` | TabStyleDemo | development only |
-| `/design/palette-preview` | PalettePreviewPage | development only |
 | `/design/article-editor` | ArticleEditorHarness | development only |
 | `/design/system` | DesignSystemShowcase | development only |
 | `/events` | EventsPage |  |

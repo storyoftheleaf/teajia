@@ -1,4 +1,4 @@
-import { ArrowRight } from '@phosphor-icons/react';
+import { ArrowRight } from '@phosphor-icons/react/dist/csr/ArrowRight';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { visiblePublicFavorites } from './profileDomain';
 import type { ProfileFavorite } from './types';

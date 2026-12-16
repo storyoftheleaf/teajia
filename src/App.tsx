@@ -87,8 +87,6 @@ const GuestInviteClaimPage = lazyWithRetry(() => import('./pages/GuestInviteClai
 const SamplePage = lazyWithRetry(() => import('./pages/SamplePage'));
 const ShareCardPage = lazyWithRetry(() => import('./pages/ShareCardPage'));
 const Storefront = lazyWithRetry(() => import('./components/storefront/Storefront').then(m => ({ default: m.Storefront })));
-const TabStyleDemo = lazyWithRetry(() => import('./pages/TabStyleDemo'));
-const PalettePreviewPage = lazyWithRetry(() => import('./pages/PalettePreviewPage'));
 const ArticleEditorHarness = lazyWithRetry(() => import('./pages/ArticleEditorHarness'));
 const DesignSystemShowcase = lazyWithRetry(() => import('./pages/DesignSystemShowcase'));
 const JournalPage = lazyWithRetry(() => import('./pages/JournalPage'));
@@ -236,8 +234,8 @@ import { LeftSidebar } from './components/LeftSidebar';
 import { BottomTabBar } from './components/BottomTabBar';
 import { SiteMenu } from './components/SiteMenu';
 import { sellUnitOf, wholePieceOf } from './lib/teaPricing';
-const AdvisePage = lazyPreload(() => import('./components/AdvisePage').then(m => ({ default: m.AdvisePage })), PageOutline);
-const AboutPage = lazyPreload(() => import('./AboutPage'), PageOutline);
+const AdvisePage = lazyPreload(() => import('./pages/advise/AdvisePage').then(m => ({ default: m.AdvisePage })), PageOutline);
+const AboutPage = lazyPreload(() => import('./pages/AboutPage'), PageOutline);
 import PrivacyPage from './pages/PrivacyPage';
 const ContactPage = lazyPreload(() => import('./pages/ContactPage'), PageOutline);
 import PhotographsPage from './pages/PhotographsPage';
@@ -245,7 +243,7 @@ import PhotographsPage from './pages/PhotographsPage';
 // route most visitors land on, and behind lazy() the first paint is the shell
 // with the page a round trip behind it. On a phone that is long enough for the
 // smoke test to find 38 characters of text where it expects 50.
-import HomeV2Page from './pages/HomeV2Page';
+import HomePage from './pages/home/HomePage';
 import Footer from './components/shared/Footer';
 import { ErrorBoundary } from './admin/components/ErrorBoundary';
 // Draws nothing when its part fails (fallback={null}); the admin one above reloads the page.
@@ -1021,7 +1019,7 @@ const AppContent = () => {
                     </ErrorBoundary>
                   ) : (
                   <ErrorBoundary>
-                    <HomeV2Page onAddToCart={handleAddToCart} />
+                    <HomePage onAddToCart={handleAddToCart} />
                   </ErrorBoundary>
                   )
                 } />
@@ -1300,8 +1298,6 @@ const AppContent = () => {
                 {/* Design harnesses: reachable while developing (and by the browser
                     suite, which runs the dev server), never on the live site. */}
                 {import.meta.env.DEV && (<>
-                  <Route path="/design/tabs" element={<ErrorBoundary><Suspense fallback={null}><TabStyleDemo /></Suspense></ErrorBoundary>} />
-                  <Route path="/design/palette-preview" element={<ErrorBoundary><Suspense fallback={null}><PalettePreviewPage /></Suspense></ErrorBoundary>} />
                   <Route path="/design/article-editor" element={<ErrorBoundary><Suspense fallback={null}><ArticleEditorHarness /></Suspense></ErrorBoundary>} />
                   <Route path="/design/system" element={<ErrorBoundary><Suspense fallback={null}><DesignSystemShowcase /></Suspense></ErrorBoundary>} />
                   {WisdomPilotPreview && <Route path="/preview/wisdom-pilot/*" element={<ErrorBoundary><Suspense fallback={null}><WisdomPilotPreview /></Suspense></ErrorBoundary>} />}

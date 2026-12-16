@@ -1,3 +1,4 @@
+import { useWisdomData } from '../../wisdom/reference/wisdomData';
 import React, { useState, useRef, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useScrollFade } from './alcove/hooks/useScrollFade';
@@ -43,7 +44,7 @@ import { AlcoveWisdomPassages, AlcoveWisdomStyleReferences, useWisdomListing } f
 import { AlcoveComposedEntry } from './alcove/AlcoveComposedEntry';
 import { entryClaimUses } from '../../wisdom/reference/composedEntry';
 import { GENERATED_ENTRIES } from '../../wisdom/reference/generatedEntries';
-import { GENERATED_CLAIMS } from '../../wisdom/reference/generatedClaims';
+import { GENERATED_CLAIMS } from '../../wisdom/reference/wisdomData';
 import { EMPTY_LISTING_PASSAGES, resolveListingPassages } from '../../wisdom/reference/listingPassages';
 import { listingFactsFromInventoryItem } from '../../wisdom/reference/listingFacts';
 import { productGallery, productIdentity, teaFacts, teaReading, teaRegionFields } from './productDetailFields';
@@ -121,6 +122,8 @@ export function ProductDetailContent(props: AlcoveCardProps) {
 }
 
 export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClose, isAdmin, onEdit, formatPrice, onTermClick, onTaste, onEditProductTasting, publicHref, availabilityContact, onOpenOrder, layout = 'card', linkFooter, privatePreview }) => {
+  // Wisdom data arrives after the page (wisdomData.ts); draw again when it does.
+  useWisdomData();
   const navigate = useNavigate();
   const { search } = useLocation();
   const { favoriteTeas, toggleFavoriteTea, activeAccountId } = useAppStore();

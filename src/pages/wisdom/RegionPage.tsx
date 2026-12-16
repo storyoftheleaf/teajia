@@ -41,6 +41,8 @@ import { WisdomPublicStateGate, WisdomRelatedMaterial } from './WisdomRelatedMat
 import { mapSearchLink } from './mapLinks';
 import { GENERATED_TEA_REFERENCE_REGISTRY } from '../../wisdom/reference/generatedPages';
 import { TEA_REFERENCE_PREVIEW_ENABLED } from '../../wisdom/reference/previewMode';
+// Fills the Wisdom data before this screen draws (wisdomData.ts).
+import '../../wisdom/reference/wisdomDataEager';
 
 const ReferenceOriginPage = React.lazy(() => import('./PreviewOriginPage'));
 const REGION_PAGE = import.meta.env.MODE === 'tea-reference-preview' ? PREVIEW_PAGE : PAGE;

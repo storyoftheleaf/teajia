@@ -65,8 +65,6 @@ const SURFACES = [
   '../../pages/ProductPage.tsx',
   './AlcoveCard.tsx',
   './AlcoveModal.tsx',
-  './TeawareAlcoveCard.tsx',
-  './ProductReviews.tsx',
   './CompareView.tsx',
   './CollectionTab.tsx',
   './alcove/AlcoveCarouselShell.tsx',

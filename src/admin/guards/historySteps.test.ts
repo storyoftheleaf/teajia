@@ -25,7 +25,6 @@ const STATE_SNAPSHOT: Record<string, number> = {
   "src/admin/components/CustomersView.tsx": 1,
   "src/admin/components/OrdersView.tsx": 1,
   "src/admin/components/SourcesView.tsx": 1,
-  "src/admin/components/TeawareCatalog.tsx": 1,
   "src/admin/components/collections/CollectionShareSheet.tsx": 1,
   "src/admin/components/inventory/IncomingReceiptsPanel.tsx": 1,
   "src/admin/components/inventory/LogisticsControls.tsx": 1,

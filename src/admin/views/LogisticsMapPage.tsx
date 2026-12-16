@@ -14,12 +14,16 @@ import { mountLogisticsMap, applyFill, type MapFills, type MapHandle } from '../
 import { buildMapData, placeSave, sellerLabel, type MapVendor } from '../logisticsMap/mapData';
 import { LANES } from '../logisticsMap/lanes';
 import { MarkdownView } from '../../components/shared/MarkdownView';
+import { useStepParam } from '../../hooks/useStepParam';
+import { logisticsMapFillsApi } from '../logisticsMap/fillsApi';
+import { shopFillKey, splitFillKey } from '../../lib/logisticsMapFills';
 
 // Purchases > Map (Adrian, 2026-12-15): how the tea travels, as a globe that
 // zooms into a sea chart, with the lanes (data/logistics/lanes: what each can
 // carry, duty, papers, notes), a parcel to weigh and the next questions. Where a seller is saves to their contact. A rate typed here is a
 // what-if on this device: shelf prices change only in Shipping rates. Days,
-// paperwork and hubs stay on this device until the shop has a place for them.
+// carriers, hubs, paperwork and answers are kept in the shop (Adrian,
+// 2026-12-16), and each sheet the map opens is a step in the address.
 
 const laneCount = {
   running: LANES.filter(l => l.status === 'running').length,
@@ -39,6 +43,20 @@ function readFills(key: string): MapFills {
 function writeFills(key: string, fills: MapFills) {
   try { localStorage.setItem(key, JSON.stringify(fills)); } catch { /* private mode: the map still works for this visit */ }
 }
+/** Every field in these fills that the shop keeps, as [key, value]. */
+function shopEntries(fills: MapFills): Array<[string, unknown]> {
+  const out: Array<[string, unknown]> = [];
+  for (const [k, v] of Object.entries(fills.v)) { const [id, field] = splitFillKey(k); if (shopFillKey(id, field)) out.push([k, v]); }
+  for (const [k, v] of Object.entries(fills.paper)) out.push([`border:${k}:paper`, v]);
+  if (fills.via) out.push(['parcel:via', fills.via]);
+  return out;
+}
+/** The device's own what-ifs (rates, bill photos) with the shop's fields on top. */
+function withShop(device: MapFills, shop: Record<string, unknown>): MapFills {
+  let out: MapFills = { ...EMPTY, bills: device.bills, sellers: device.sellers, v: Object.fromEntries(Object.entries(device.v).filter(([k]) => !shopFillKey(...splitFillKey(k)))) };
+  for (const [k, v] of Object.entries(shop)) { const [id, field] = splitFillKey(k); out = applyFill(out, id, field, v); }
+  return out;
+}
 
 export const LogisticsMapPage: React.FC = () => {
   const accountId = useAppStore(s => s.activeAccountId);
@@ -52,6 +70,8 @@ export const LogisticsMapPage: React.FC = () => {
   const { data: products = [] } = useProducts();
   const { data: rates = [] } = useRates();
   const [note, setNote] = useState<{ slot: HTMLElement; laneId: string } | null>(null);
+  const [sheet, setSheet] = useStepParam('sheet');
+  const shopFills = useQuery({ queryKey: ['logistics-map-fills', accountId], queryFn: () => logisticsMapFillsApi.list(), staleTime: 60_000 });
 
   const vendors: MapVendor[] = useMemo(() => customers.filter(c => c.tags?.includes('vendor')).map(c => ({
     id: c.id, name: c.name, city: c.city ?? null, country: c.country ?? null, code: c.vendorShortCode ?? c.vendorCode ?? null,
@@ -77,16 +97,41 @@ export const LogisticsMapPage: React.FC = () => {
   const el = useRef<HTMLDivElement>(null);
   const map = useRef<MapHandle | null>(null);
   const latest = useRef({ data, vendors });
+  const sheetRef = useRef(sheet);
+  sheetRef.current = sheet;
+  const setSheetRef = useRef(setSheet);
+  setSheetRef.current = setSheet;
   latest.current = { data, vendors };
 
-  const ready = Boolean(tracking.data);
+  const ready = Boolean(tracking.data) && Boolean(shopFills.data);
+  const moved = useRef(false);
   useEffect(() => {
     if (!ready || !el.current) return;
+    const shop = shopFills.data?.fills ?? {};
+    // Fields filled on this device before the shop kept them move up once.
+    if (!moved.current) {
+      moved.current = true;
+      const up = shopEntries(fills.current).filter(([k]) => !(k in shop));
+      if (up.length) {
+        void Promise.all(up.map(([k, v]) => logisticsMapFillsApi.save(k, v)))
+          .then(() => { writeFills(key, withShop(fills.current, {})); return queryClient.invalidateQueries({ queryKey: ['logistics-map-fills', accountId] }); })
+          .catch(() => { /* still on this device; the next visit tries again */ });
+        for (const [k, v] of up) shop[k] = v;
+      }
+    }
+    fills.current = withShop(fills.current, shop);
+    // Until the shop has a field, this device keeps it too; a save drops the device copy.
     const keepHere = (id: string, field: string, value: unknown) => {
       fills.current = applyFill(fills.current, id, field, value);
       writeFills(key, fills.current);
     };
     const toShop = async (id: string, field: string, value: unknown): Promise<boolean> => {
+      const shopKey = shopFillKey(id, field);
+      if (shopKey) {
+        await logisticsMapFillsApi.save(shopKey, value);
+        await queryClient.invalidateQueries({ queryKey: ['logistics-map-fills', accountId] });
+        return true;
+      }
       const { vendors: sellers } = latest.current;
       if (id.startsWith('seller:') && field === 'place' && typeof value === 'string') {
         const seller = sellers.find(v => sellerLabel(v) === id.slice(7));
@@ -103,21 +148,25 @@ export const LogisticsMapPage: React.FC = () => {
         keepHere(id, field, value);
         void toShop(id, field, value).then(saved => {
           if (!saved) return;
-          // The shop holds it now: its record, not this device, is the answer from here on.
-          fills.current = applyFill(fills.current, id, field, null);
-          writeFills(key, fills.current);
+          // A seller's place lives on their contact now; the map reads it from there.
+          if (id.startsWith('seller:')) fills.current = applyFill(fills.current, id, field, null);
+          writeFills(key, withShop(fills.current, {}));
           showToast('Saved to the shop', 'success');
         }).catch((cause: unknown) => showToast(cause instanceof Error ? cause.message : 'Could not save to the shop. Kept on this device.', 'error'));
       },
       onNote: (slot, laneId) => setNote(slot && laneId ? { slot, laneId } : null),
       onGo: href => navigate(href),
+      onSheet: id => setSheetRef.current(id),
     });
+    map.current.show(sheetRef.current || null);
     return () => { map.current?.destroy(); map.current = null; };
     // Mounted once the logistics read lands; later reads go through update().
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ready, key]);
 
   useEffect(() => { map.current?.update({ ...data, fills: fills.current }); }, [data]);
+  // Back and forward open and close the sheet the address names.
+  useEffect(() => { map.current?.show(sheet || null); }, [sheet]);
 
   return (
     <div className="logistics-map-page h-full overflow-y-auto pb-nav">

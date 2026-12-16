@@ -1,5 +1,8 @@
 import { useEffect, useState } from 'react';
-import { ArrowDown, ArrowUp, Plus, Trash } from '@phosphor-icons/react';
+import { ArrowDown } from '@phosphor-icons/react/dist/csr/ArrowDown';
+import { ArrowUp } from '@phosphor-icons/react/dist/csr/ArrowUp';
+import { Plus } from '@phosphor-icons/react/dist/csr/Plus';
+import { Trash } from '@phosphor-icons/react/dist/csr/Trash';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import type { PaymentMethod, PaymentMethodType, PaymentMethodWrite, ProfileAssociation } from './types';
 import { PASTED_DETAILS_LIMIT, readPastedPayment } from './pastedPayment';

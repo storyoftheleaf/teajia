@@ -1,3 +1,4 @@
+import { useWisdomData } from '../wisdom/reference/wisdomData';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams, useSearchParams, Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -179,6 +180,8 @@ interface LinkContext extends CartHooks {
 }
 
 const CollectionShelf: React.FC<{ data: PublicCollectionResponse } & CartHooks> = ({ data, onAddToCart, onOpenCart }) => {
+  // Wisdom data arrives after the page (wisdomData.ts); draw again when it does.
+  useWisdomData();
   const { collection, items, account } = data;
   const storeName = account?.name ?? 'Teajia';
   const curatorName = collection.curator_display_name;
