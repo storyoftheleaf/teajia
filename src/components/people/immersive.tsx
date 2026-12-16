@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { Link, type LinkProps } from 'react-router-dom';
+import { Link, useNavigate, type LinkProps } from 'react-router-dom';
+import { historyIndex } from '../../admin/components/adminHistory';
 import { ProgressTrack } from '../../pages/read/immersive';
 
 // The Read section's design and interaction, for the people pages.
@@ -50,14 +51,23 @@ export function StickyChrome({ children }: { children: ReactNode }) {
 }
 
 /** The nav: back chevron and wordmark on the left, the eyebrow on the right, the gold progress line under it. */
-export function PeopleNav({ eyebrow, progress, backTo, chevron = true, eyebrowTone = 'dim', backLabel }: { eyebrow: string; progress: number; backTo: string; chevron?: boolean; /** 'sec' when the eyebrow is a person's name (canvas version 28). */ eyebrowTone?: 'dim' | 'sec'; /** Names where the chevron goes back to (a sit recap: the host), in place of the wordmark. */ backLabel?: string }) {
+export function PeopleNav({ eyebrow, progress, backTo, chevron = true, eyebrowTone = 'dim', backLabel, returns }: { eyebrow: string; progress: number; backTo: string; chevron?: boolean; /** 'sec' when the eyebrow is a person's name (canvas version 28). */ eyebrowTone?: 'dim' | 'sec'; /** Names where the chevron goes back to (a sit recap: the host), in place of the wordmark. */ backLabel?: string; /** The chevron goes back to where the reader came from (a story, a tea, a table); `backTo` is for someone who arrived cold. */ returns?: boolean }) {
+  const navigate = useNavigate();
+  const cameFromThisSite = Boolean(returns) && historyIndex() > 0;
   return (
     <nav
       aria-label="Site"
       className="relative flex h-12 items-center justify-between gap-4 border-b border-tea-border px-5"
       style={WASH}
     >
-      <Link to={backTo} className="flex h-full min-w-tap items-center gap-2 text-tea-text" aria-label={backLabel ? `Back to ${backLabel}` : chevron ? 'Back to all people' : 'Teajia'}>
+      <Link to={backTo} className="flex h-full min-w-tap items-center gap-2 text-tea-text"
+        onClick={event => {
+          // Asked at the tap, so a page restored from history answers for where it is now.
+          if (!returns || historyIndex() === 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
+          event.preventDefault();
+          navigate(-1);
+        }}
+        aria-label={cameFromThisSite ? 'Back' : backLabel ? `Back to ${backLabel}` : chevron ? 'Back to all people' : 'Teajia'}>
         {chevron && (
           <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true">
             <path d="M9.5 3.5L5 7.5l4.5 4" stroke="var(--tea-gold)" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
@@ -199,6 +209,8 @@ interface CoverProps {
   height: number;
   /** The fade covers the whole image (secondary cover) or the lower half (lead). */
   fadeFull?: boolean;
+  /** A person's portrait: the fade climbs higher, so the role and name over it stay readable on any photograph. */
+  fadeTall?: boolean;
   children: ReactNode;
   className?: string;
   testId?: string;
@@ -206,7 +218,7 @@ interface CoverProps {
 }
 
 /** A cover: image behind, fade into the page ground, words at the foot, a thin gold border that brightens on hover. */
-export function Cover({ to, external, image, imageAlt = '', imageOpacity = 1, imagePosition, fallback, height, fadeFull, children, className = '', testId, ariaLabel }: CoverProps) {
+export function Cover({ to, external, image, imageAlt = '', imageOpacity = 1, imagePosition, fallback, height, fadeFull, fadeTall, children, className = '', testId, ariaLabel }: CoverProps) {
   const frame = {
     className: `tj-people-cover relative flex flex-col justify-end overflow-hidden bg-tea-surface text-tea-text ${className}`,
     style: { height, border: `1px solid ${GOLD_LINE}` },
@@ -223,7 +235,7 @@ export function Cover({ to, external, image, imageAlt = '', imageOpacity = 1, im
       <span
         aria-hidden="true"
         className="absolute inset-x-0 bottom-0"
-        style={{ height: fadeFull ? '100%' : '56%', background: 'linear-gradient(to top, rgb(var(--tea-bg-rgb) / 1), rgb(var(--tea-bg-rgb) / 0))' }}
+        style={{ height: fadeFull ? '100%' : fadeTall ? '78%' : '56%', background: 'linear-gradient(to top, rgb(var(--tea-bg-rgb) / 1), rgb(var(--tea-bg-rgb) / 0))' }}
       />
       <span className="relative block p-6">{children}</span>
     </>

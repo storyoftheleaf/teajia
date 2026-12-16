@@ -628,7 +628,7 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
       <ProductDetailLayout
         identity={identity}
         gallery={gallery}
-        actions={wisdomPilot?.externalReference ? undefined : { productId: item.id, label: 'Your tea actions',
+        actions={wisdomPilot?.externalReference ? undefined : { productId: item.id, name: item.category === 'tea' ? item.name : undefined, label: 'Your tea actions',
           // A tea's tasting lives in its facts box (TeaCup); other pieces keep it in the ribbon.
           onTaste: item.category === 'tea' ? undefined : onTaste && (() => onTaste(item, 'notes')),
           onEdit: isAdmin && onEditProductTasting ? () => onEditProductTasting(item) : undefined }}
@@ -650,7 +650,7 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
         ownTasting={ownTasting}
         cup={item.category === 'tea' ? <TeaCup item={item} written={Boolean(tastingEntry)}
           onTaste={wisdomPilot?.externalReference || !onTaste ? undefined : () => onTaste(item, 'notes')}
-          favourite={wisdomPilot?.externalReference || privatePreview ? undefined : <FavouriteButton productId={item.id} />} /> : undefined}
+          favourite={wisdomPilot?.externalReference || privatePreview ? undefined : <FavouriteButton productId={item.id} name={item.name} />} /> : undefined}
         reading={reading}
         related={<>{tableSection}{threadSection}</>}
         styleReference={<AlcoveWisdomStyleReferences listing={wisdomPassages} />}

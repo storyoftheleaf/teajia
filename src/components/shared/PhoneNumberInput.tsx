@@ -4,7 +4,7 @@
 // is the whole number, "+62811222333", or the bare digits when no country is
 // picked. Countries: src/lib/dialCodes.ts.
 import { useEffect, useRef, useState } from 'react';
-import { DIAL_COUNTRIES, dialCountryFor, guessDialCountry } from '../../lib/dialCodes';
+import { DIAL_COUNTRIES, dialCountryFor, guessDialCountry, type DialCountry } from '../../lib/dialCodes';
 
 type Parts = { region: string; code: string; local: string };
 
@@ -30,7 +30,7 @@ export function joinPhone(parts: Parts): string {
 }
 
 export function PhoneNumberInput({
-  id, value, onChange, label = 'Phone number', required, disabled, autoFocus, placeholder = '812 345 678', className = '', describedBy, invalid,
+  id, value, onChange, label = 'Phone number', required, disabled, autoFocus, placeholder = '812 345 678', className = '', describedBy, invalid, openOn,
 }: {
   id?: string;
   value: string;
@@ -44,8 +44,10 @@ export function PhoneNumberInput({
   className?: string;
   describedBy?: string;
   invalid?: boolean;
+  /** The country the field opens on when it is known (a table's own country on its seat form); otherwise the browser's region. */
+  openOn?: DialCountry | null;
 }) {
-  const guess = guessDialCountry();
+  const guess = openOn ?? guessDialCountry();
   const [parts, setParts] = useState<Parts>(() => {
     const split = splitPhone(value, guess?.region);
     if (!value && guess) return { region: guess.region, code: guess.dial, local: '' };

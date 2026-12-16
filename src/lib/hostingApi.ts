@@ -155,7 +155,7 @@ export interface HostedTableSummary {
 }
 export interface HostedTableReading { reading: { id: string; slug: string; title: string } | null; pieces: { id: string; title: string }[] }
 /** `shown` false: published, but the table is not one anyone may open, so there is no recap page to link to. */
-export interface HostedTableRecap { words: string; published: boolean; shown?: boolean; finished: boolean; slug: string }
+export interface HostedTableRecap { words: string; published: boolean; shown?: boolean; has_page?: boolean; finished: boolean; slug: string }
 
 export interface HostedTableGuest {
   id: string;
@@ -231,7 +231,7 @@ export interface HostedTableDetail {
   doors: HostedTableDoor[];
 }
 /** area: null clears it. */
-export interface HostedTableChange { door?: HostedTableDoor; seats?: number; area?: string | null }
+export interface HostedTableChange { door?: HostedTableDoor; seats?: number; area?: string | null; /** A new day and hour, on the table's own clock; sent together. */ date?: string; time?: string }
 /** The way to the house for one table (slice H8). The guide is events.venue_guide. */
 export interface HostedTableWay {
   address: string | null;

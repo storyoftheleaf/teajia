@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ApiError } from '../../lib/api';
 import { familyApi } from '../../lib/familyApi';
 import type { FamilyShareState } from '../../lib/familyContract';
 import { syncTastingJournal } from '../../lib/tastingJournalSync';
 import { Button } from '../shared/Button';
+import { useAuth } from '../../hooks/useAuth';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { teaTableOpen } from '../../lib/teaTable';
 import { TEA_TABLE_MINE_KEY } from '../../lib/teaTableApi';
@@ -23,10 +24,21 @@ export function shareLine(askedForTable: boolean, onTable: boolean): string {
 }
 
 /**
+ * The two ways a name can read on a first share, or null when there is nothing
+ * to choose (one word, or no name).
+ */
+export function nameReadings(name: string | null | undefined): { first: string; full: string } | null {
+  const words = (name ?? '').trim().split(/\s+/).filter(Boolean);
+  return words.length > 1 ? { first: words[0], full: words.join(' ') } : null;
+}
+
+/**
  * After Save: where this tasting goes. The choice is the action (review
  * W1-10): one tap on a place shares it there, and Keep private writes
  * private and closes; Not now leaves things as they were. The score never
- * travels with a share; words and photographs only.
+ * travels with a share; words and photographs only. The first share makes the
+ * person's page, so the step asks once, there, how their name reads: the
+ * first name unless they pick the full one (guest walk, 2026-12-16, C11).
  */
 export function TastingShareStep({ productId, photographCount, onClose }: {
   productId: string;
@@ -41,6 +53,11 @@ export function TastingShareStep({ productId, photographCount, onClose }: {
   // the site open and the worker not yet, a Tea Table share is recorded as a
   // page share only, and the person is told so.
   const [onTable, setOnTable] = useState(false);
+  const { user } = useAuth();
+  const [nameAs, setNameAs] = useState<'first' | 'full'>('first');
+  // Asked only while the person has no page: a page that exists keeps its name.
+  const mine = useQuery({ queryKey: ['family', 'share-step-page', productId], queryFn: () => familyApi.myTea(productId), staleTime: 0, retry: false });
+  const readings = mine.data?.has_page === false ? nameReadings(user?.name) : null;
 
   // While the Tea Table is open, one share choice covers both places, as its
   // plan decided: "On my page and the Tea Table". Only a share made under
@@ -65,7 +82,7 @@ export function TastingShareStep({ productId, photographCount, onClose }: {
       let lastError: unknown;
       for (let attempt = 0; attempt < 3; attempt += 1) {
         try {
-          const answer = await familyApi.shareTasting(productId, picked as FamilyShareState, table);
+          const answer = await familyApi.shareTasting(productId, picked as FamilyShareState, table, picked === 'private' ? undefined : nameAs);
           setOnTable(table && answer?.on_tea_table === true);
           void queryClient.invalidateQueries({ queryKey: TEA_TABLE_MINE_KEY });
           // The journal's line says the new place at once, behind the step (W1-11).
@@ -96,12 +113,19 @@ export function TastingShareStep({ productId, photographCount, onClose }: {
     <h3 className={TYPOGRAPHY_CLASSES.label}>Share this tasting</h3>
     {state === 'shared'
       ? <p className={TYPOGRAPHY_CLASSES.bodyLight} role="status">{`${shareLine(table, onTable)}${choice === 'offered' ? ' Your photographs are offered to Teajia.' : ''}`}</p>
-      : <div className="tasting-share-options" role="group" aria-label="Where this tasting goes">
+      : <>
+        {readings && <div className="tasting-share-name" role="group" aria-label="How your name reads">
+          <p className={TYPOGRAPHY_CLASSES.accountMeta}>Your name reads</p>
+          {(['first', 'full'] as const).map(as => <Button variant="plain" type="button" key={as} className="tap-target" aria-pressed={nameAs === as}
+            disabled={state === 'sharing'} onClick={() => setNameAs(as)}>{readings[as]}</Button>)}
+        </div>}
+        <div className="tasting-share-options" role="group" aria-label="Where this tasting goes">
           {options.map(option => <Button variant="plain" type="button" key={option.id} className="tap-target" aria-pressed={choice === option.id}
             disabled={state === 'sharing'} onClick={() => { void share(option.id); }}>
             {state === 'sharing' && choice === option.id ? (option.id === 'private' ? 'Saving…' : 'Sharing…') : option.label}
           </Button>)}
-        </div>}
+        </div>
+      </>}
     {message && <p className={TYPOGRAPHY_CLASSES.accountMeta} role="alert">{message}</p>}
     <div className="tasting-share-actions">
       {state === 'shared'

@@ -62,3 +62,15 @@ it('counts a table its host finished today as a sit the person was at, not a nex
   expect(body!.next.map(seat => seat.slug)).toEqual(['sunday']);
   expect(body!.past.map(seat => seat.slug)).toEqual(['today', 'lamplight']);
 });
+
+it('gives a guest who came their own seat link for a finished sit, so the past table opens the after page', async () => {
+  db.exec(`INSERT INTO events (id, account_id, slug, title, event_date, lifecycle_status) VALUES
+      ('missed', 'shop-a', 'missed', 'A table she missed', '2026-11-10', 'completed');
+    INSERT INTO event_attendees (id, account_id, event_id, full_name, magic_token, status, user_id, attended) VALUES
+      ('s5', 'shop-a', 'missed', 'Maya', 't6', 'confirmed', 'maya', 0);`);
+  const { body } = await call('maya');
+  expect(body!.past.map(seat => [seat.slug, seat.after])).toEqual([['lamplight', 't3'], ['missed', undefined]]);
+  // A seat still to come carries no link here, and nobody is handed another person's.
+  expect(body!.next.every(seat => seat.after === undefined)).toBe(true);
+  expect(JSON.stringify((await call('jonas')).body)).not.toContain('t3');
+});

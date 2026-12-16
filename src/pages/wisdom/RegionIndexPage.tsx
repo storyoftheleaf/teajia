@@ -18,7 +18,6 @@ import { REGIONS, regionElevationPresentation, type Region } from '../../wisdom'
 import {
   AXIS_INDENT,
   FACT,
-  FOOTNOTE,
   GroupHead,
   GroupJump,
   HoldingAuthorship,
@@ -152,12 +151,6 @@ const RegionIndexPage: React.FC = () => {
     () => publicState.entries.filter(region => matches(region, query)).sort((left, right) => left.name.localeCompare(right.name)),
     [publicState.entries, query],
   );
-  const recordedElevation = useMemo(
-    () => publicState.entries.filter(region => regionElevationPresentation(region)).length,
-    [publicState.entries],
-  );
-  const recordedProvince = useMemo(() => publicState.entries.filter(region => region.province).length, [publicState.entries]);
-
   const byCountry = useMemo(
     () =>
       groupBy(visible, region => region.country, [])
@@ -231,19 +224,6 @@ const RegionIndexPage: React.FC = () => {
         <React.Suspense fallback={null}>
           <PreviewOriginIndexSection />
         </React.Suspense>
-      )}
-
-      {/* What a bare entry means, said once, and now the only dim line standing
-          between the toolbar and the first place. The cross-holding escape line
-          used to print above it, so a reader met two footnotes before they met
-          a single record; that one moved to the foot. This one stays, because
-          it is about the facts directly beneath it. */}
-      {visible.length > 0 && (
-        <p className={`${FOOTNOTE} ${MEASURE} ${AXIS_INDENT} figures-tab mt-8`}>
-          An elevation is recorded for {recordedElevation} of these places and a province for {recordedProvince}. The
-          remaining entries keep only the location details the reference can currently support; a missing fact means
-          it has not been established here, not that it is inapplicable.
-        </p>
       )}
 
       <div className="mt-4">

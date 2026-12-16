@@ -158,6 +158,8 @@ export interface FamilyMyTea {
   tasting_share_state: FamilyShareState | null;
   /** How many more photographs this person may add to this tea. */
   remaining: number;
+  /** Whether the person already has a page. False: the first share makes it, and the share step asks how the name reads. */
+  has_page?: boolean;
 }
 
 /** The name a photograph is credited to, and the page it links to when there is one. */

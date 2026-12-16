@@ -8,7 +8,7 @@ import { HostTableAfter, startingWhoCame } from './HostTableAfter';
 import { thanksSends } from './hostTableParts';
 import { WalkthroughEditor, wayTableOffer } from './WalkthroughEditor';
 import { aWeekOn } from '../../pages/HostedTablePage';
-import { TastingShareStep } from '../tasting/TastingShareStep';
+import { nameReadings, TastingShareStep } from '../tasting/TastingShareStep';
 import type { HostedTableDetail, HostedTableGuest } from '../../lib/hostingApi';
 
 const render = (node: ReactElement, seed?: (client: QueryClient) => void) => {
@@ -115,5 +115,12 @@ describe('package 8, tasting share (W1-10): the choice is the action', () => {
     expect(html).toContain('On my page');
     expect(html).toContain('Not now');
     expect(html).not.toMatch(/>Share<|>Done</);
+  });
+
+  it('offers the first name or the full name for a first share, and nothing to choose for one word (guest walk, C11)', () => {
+    expect(nameReadings('Mei Guest')).toEqual({ first: 'Mei', full: 'Mei Guest' });
+    expect(nameReadings('  Mei   Lin  Guest ')).toEqual({ first: 'Mei', full: 'Mei Lin Guest' });
+    expect(nameReadings('Mei')).toBeNull();
+    expect(nameReadings(null)).toBeNull();
   });
 });

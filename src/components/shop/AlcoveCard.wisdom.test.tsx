@@ -13,9 +13,10 @@ import { GENERATED_TEA_REFERENCE_REGISTRY } from '../../wisdom/reference/generat
 import { GENERATED_CLAIMS } from '../../wisdom/reference/generatedClaims';
 import { teaFacts, teaRegionFields } from './productDetailFields';
 import type { TeaReferenceCatalogue } from '../../wisdom/reference/types';
-import { ProductDetailPageContext } from './ProductDetailLayout';
+import { ProductDetailPageContext, mayAddPhotograph } from './ProductDetailLayout';
 import { ProductDetailContent } from './AlcoveCard';
 import { WisdomListingProvider, useWisdomListing } from './alcove/AlcoveWisdomPassages';
+
 
 function renderPage(
   item: InventoryItem,
@@ -43,15 +44,25 @@ function renderPage(
 const nakaWithoutApprovedEntry = { ...PILOT_FIXTURES.naka.item, id: 'naka-listing-without-approved-entry' };
 
 describe('Wisdom in the shared product page', () => {
-  it('uses only the public registry by default and keeps the empty-gallery action', () => {
+  it('uses only the public registry by default and asks a stranger for no picture', () => {
     const markup = renderPage(nakaWithoutApprovedEntry);
-    expect(markup).toContain('Add picture');
+    // Only someone who has the tea (bought it, photographed it, or owns the shop) is offered "Add picture".
+    expect(markup).not.toContain('Add picture');
     const expected = resolveListingPassages(listingFactsFromInventoryItem(nakaWithoutApprovedEntry),
       GENERATED_CLAIMS, GENERATED_TEA_REFERENCE_REGISTRY.pages);
     const ids = [...markup.matchAll(/data-claim-id="([^"]+)"/g)].map(match => match[1]);
     expect(ids).toEqual([...expected.passages.map(passage => passage.claim.claimId),
       ...expected.styleReferences.map(claim => claim.claimId)]);
     expect(GENERATED_CLAIMS.every(claim => claim.reviewState === 'approved' && !claim.withdrawn)).toBe(true);
+  });
+
+  it('offers "Add picture" only to someone who has the tea: a buyer, someone with a photograph on it, or the shop', () => {
+    const stranger = { signedIn: true, shopOwner: false, bought: false, ownPhotograph: false };
+    expect(mayAddPhotograph(stranger)).toBe(false);
+    expect(mayAddPhotograph({ ...stranger, bought: true })).toBe(true);
+    expect(mayAddPhotograph({ ...stranger, ownPhotograph: true })).toBe(true);
+    expect(mayAddPhotograph({ ...stranger, shopOwner: true })).toBe(true);
+    expect(mayAddPhotograph({ ...stranger, signedIn: false, bought: true })).toBe(false);
   });
 
   it('shows Inward’s recorded opening without the retired lot history', () => {

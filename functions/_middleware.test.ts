@@ -466,3 +466,53 @@ describe('the picture a chat app is pointed at', () => {
     expect(absoluteMediaUrl(undefined)).toBeUndefined();
   });
 });
+
+describe("a tea's link preview says what its own page opens on", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  async function previewOf(product: Record<string, unknown>): Promise<string> {
+    const append = vi.fn();
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json(product)));
+    vi.stubGlobal('HTMLRewriter', class {
+      on(selector: string, handler: { element: (element: { append: typeof append }) => void }) {
+        if (selector === 'head') handler.element({ append });
+        return this;
+      }
+      transform(response: Response) { return response; }
+    });
+    await onRequest({
+      request: new Request('https://www.teajia.com/shop/product/a-tea', { headers: { 'User-Agent': 'WhatsApp/2.23' } }),
+      env: { WORKER_ORIGIN: 'https://worker.example' },
+      next: async () => new Response('<head></head>', { headers: { 'Content-Type': 'text/html' } }),
+    } as any);
+    const [markup] = append.mock.calls[0] as [string];
+    return JSON.parse(markup.replace(/^.*?>|<\/script>$/g, '')).description;
+  }
+
+  const WILD_BULANG = 'fc9ec2cd-cb1d-4607-9c8f-12f71752b69f';
+
+  it('uses the first sentence of the tea’s composed entry, not a stock sentence', async () => {
+    const description = await previewOf({ id: WILD_BULANG, product_name: 'Wild Bulang Mountain 1990', type: 'Sheng Puer', origin_region: 'Bulang Mountain', origin_country: 'China', description: null });
+    expect(description).toBe('This loose raw pu’er was picked in 1990 from wild tea trees on Bulang Mountain.');
+    expect(description).not.toContain('curated by Teajia');
+  });
+
+  it('falls back to the shop’s own words, then to a plain line with no dash', async () => {
+    expect(await previewOf({ id: 'no-entry', product_name: 'Inward', type: 'Dark', description: 'Public introduction' })).toBe('Public introduction');
+    expect(await previewOf({ id: 'no-entry', product_name: 'Inward', type: 'Dark', origin_country: 'China' })).toBe('Inward, Dark tea from China.');
+    expect(await previewOf({ id: 'no-entry', product_name: 'Old Cup', type: 'Teaware' })).toBe('Old Cup, teaware from Teajia.');
+  });
+
+  it('never says more than the page: every opener is the start of its approved entry, and none says where a tea was bought', async () => {
+    const { GENERATED_ENTRY_OPENERS } = await import('../src/wisdom/reference/generatedEntryOpeners');
+    const { GENERATED_ENTRIES } = await import('../src/wisdom/reference/generatedEntries');
+    const openers = Object.entries(GENERATED_ENTRY_OPENERS);
+    expect(openers.length).toBe(Object.keys(GENERATED_ENTRIES).length);
+    for (const [id, opener] of openers) {
+      const plain = GENERATED_ENTRIES[id].paragraphs[0].text.replace(/\[([^\]]+)\]\([a-z0-9-]+:[a-z0-9-]+\)/g, '$1').replace(/\s+/g, ' ').trim();
+      expect(plain.startsWith(opener)).toBe(true);
+      expect(opener).toMatch(/[.!?]$/);
+      expect(opener).not.toMatch(/—|\b(vendor|supplier|wholesaler|bought from|sourced from)\b/i);
+    }
+  });
+});
