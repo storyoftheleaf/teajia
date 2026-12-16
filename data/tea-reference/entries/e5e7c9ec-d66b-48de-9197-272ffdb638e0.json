@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-23T12:57:03.580Z",
+  "composedAt": "2026-12-16T04:31:00.081Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": null,
     "origin": "Yiwu, Yunnan, China",
     "stockGrams": 714,
-    "pricePerGramUsd": 0.24,
+    "pricePerGramUsd": 0.21,
     "tags": [
       "thick honey",
       "aged earth",
@@ -25,8 +25,19 @@
     "productId": "e5e7c9ec-d66b-48de-9197-272ffdb638e0",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "Xiniu Tang (犀牛塘) means “Rhinoceros Pond.” This tea is a ripe pu’er pressed into a cake."
+        "layer": "grade",
+        "label": "The tree",
+        "text": "[Gushu](gushu:definition) means old tree, and on this cake it says the leaf came from old tea trees rather than plantation bushes. [On a ripe pu’er](gushu:on-ripe-and-red), that means the leaf that went into the pile was old-tree leaf. The line most often drawn is [100 years](gushu:age-and-plantation), against plantation tea’s low, clipped bushes set in rows from about the 1970s. Old trees give little leaf, so there is far less of it, and that is part of [why the trade values it](gushu:why-valued)."
+      },
+      {
+        "layer": "place",
+        "label": "The place",
+        "text": "Xiniu Tang means Rhinoceros Pond, and the leaf comes from the [Yiwu tea area](greater-yiwu:where-it-is), in the north of Mengla County in Xishuangbanna, east of the Lancang River (the upper Mekong). It is one of the old Six Famous Tea Mountains, and its town has long been where tea from the surrounding villages is gathered and processed. Old trees still grow in the villages around it, among them Mahei, Mansa and Luoshuidong."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "The leaf was made into [ripe pu’er](shou:definition) by [wet piling](shou:wet-piling) and then pressed into a cake. The heap is wetted and covered so the heat of its own microbes can build, turned about once a week to let air in, and kept below about 65°C so the leaf does not char. [A 2025 study](shou:wet-piling-why) that followed a pile found a bacterium, Bacillus, and a mould, Aspergillus, among its dominant genera, and strains taken from it, mainly those two, broke down polysaccharides and proteins in the lab."
       }
     ],
     "notice": {
@@ -35,14 +46,52 @@
       "text": "A smooth, sweet cup with earthy or woody notes. A young ripe tea can carry a faint smell of the pile, which fades with airing or in the first steeps."
     },
     "missing": [
-      "A Wisdom entry for its place, or a more specific origin",
       "The year it was made: unlocks the age paragraph",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
-  "claimUses": [],
+  "claimUses": [
+    {
+      "claimId": "gushu:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "gushu:on-ripe-and-red",
+      "rev": 3
+    },
+    {
+      "claimId": "gushu:age-and-plantation",
+      "rev": 1
+    },
+    {
+      "claimId": "gushu:why-valued",
+      "rev": 1
+    },
+    {
+      "claimId": "greater-yiwu:where-it-is",
+      "rev": 1
+    },
+    {
+      "claimId": "shou:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "shou:wet-piling",
+      "rev": 2
+    },
+    {
+      "claimId": "shou:wet-piling-why",
+      "rev": 1
+    },
+    {
+      "claimId": "shou:common-impressions",
+      "rev": 1
+    }
+  ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-24T06:28:55.989Z"
+  "approvedAt": "2026-12-16T04:31:15.974Z"
 }

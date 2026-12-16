@@ -611,74 +611,6 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
-    "claimId": "shen-xiang:definition-tcm",
-    "pageId": "shen-xiang",
-    "sectionKey": "definition-tcm",
-    "label": "A tonic, slowly",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "shen-xiang"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "A tonic, slowly",
-    "text": "Chinese medicine has long ranked ginseng first among tonics. Li Shizhen's Compendium of Materia Medica of 1596 called it a superior tonic, given to the chronically ill and the convalescent rather than as a cure-all. Old tea earns the comparison in the same tradition, which counts young raw pu'er as cold and bitter and holds that the years turn that cold into a soft warmth.",
-    "sourceIds": [
-      "ginseng-enwiki",
-      "global-tea-hut-2017-05-p17"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "A tonic, slowly",
-        "text": "Chinese medicine has long ranked ginseng first among tonics. Li Shizhen's Compendium of Materia Medica of 1596 called it a superior tonic, given to the chronically ill and the convalescent rather than as a cure-all. Old tea earns the comparison in the same tradition, which counts young raw pu'er as cold and bitter and holds that the years turn that cold into a soft warmth.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
-        "evidenceIds": [
-          "EVIDENCE-470FFF6F248C9E0A9F3FDE9C",
-          "EVIDENCE-D75CD715E4EF55C5AF85829E",
-          "EVIDENCE-D6C9A29779D98B88632E90D2",
-          "EVIDENCE-4EBF7A5E33245A1EFC9C64B3"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shen-xiang:definition-thought",
-    "pageId": "shen-xiang",
-    "sectionKey": "definition-thought",
-    "label": "A scent named for a medicine",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "shen-xiang"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "A scent named for a medicine",
-    "text": "Ginseng is the root Chinese medicine prizes for slow strength rather than quick effect. To call an old tea's scent ginseng is to say the same of the tea: what it has, it gathered over years.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "A scent named for a medicine",
-        "text": "Ginseng is the root Chinese medicine prizes for slow strength rather than quick effect. To call an old tea's scent ginseng is to say the same of the tea: what it has, it gathered over years.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian asked for the ginseng aroma of the two 1970s teas (V1T13, V1T14) to lead, 2026-12-16 (thread: Fix why new teas skip the writing structure); excerpts checked word for word against the fetched abstract (Foods 2025).",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
     "claimId": "shen-xiang:infusions",
     "pageId": "shen-xiang",
     "sectionKey": "infusions",
@@ -948,6 +880,74 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
         "evidenceIds": [
           "EVIDENCE-B9EB8585AAB743526C5B21FB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sheng:ageing-tcm",
+    "pageId": "sheng",
+    "sectionKey": "ageing-tcm",
+    "label": "From cold to warm",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Sheng"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "From cold to warm",
+    "text": "Chinese medicine counts young raw pu'er as cold and bitter. Years of slow change are said to turn that cold into a soft warmth, and well aged tea was at times kept as a medicine.",
+    "sourceIds": [
+      "global-tea-hut-2017-05-p17"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "From cold to warm",
+        "text": "Chinese medicine counts young raw pu'er as cold and bitter. Years of slow change are said to turn that cold into a soft warmth, and well aged tea was at times kept as a medicine.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
+        "evidenceIds": [
+          "EVIDENCE-61BD2B0BE08E147F8A59453B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sheng:ageing-why",
+    "pageId": "sheng",
+    "sectionKey": "ageing-why",
+    "label": "Turning points at three and eight",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Sheng"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Turning points at three and eight",
+    "text": "A 2025 study in Foods followed raw pu'er stored 1 to 10 years, all from one origin, one maker and one store in Wenshan Prefecture. Samples sorted into three ageing stages, with turning points in the third and eighth years. Colour moved from green to orange or brown, astringency fell, and sweetness and mellowness rose. Theophylline marked tea of 1 to 3 years; catechin gallate, gallocatechin gallate, quercetin and rutin marked 9 to 10. The change comes in steps.",
+    "sourceIds": [
+      "raw-puer-ageing-markers-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Turning points at three and eight",
+        "text": "A 2025 study in Foods followed raw pu'er stored 1 to 10 years, all from one origin, one maker and one store in Wenshan Prefecture. Samples sorted into three ageing stages, with turning points in the third and eighth years. Colour moved from green to orange or brown, astringency fell, and sweetness and mellowness rose. Theophylline marked tea of 1 to 3 years; catechin gallate, gallocatechin gallate, quercetin and rutin marked 9 to 10. The change comes in steps.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Foods 2025-02-27).",
+        "evidenceIds": [
+          "EVIDENCE-A6B02E8E700AC029E42840C2"
         ]
       }
     ],

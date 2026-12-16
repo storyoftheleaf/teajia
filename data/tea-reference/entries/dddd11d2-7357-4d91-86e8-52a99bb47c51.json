@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-12-03T04:48:38.549Z",
+  "composedAt": "2026-12-16T04:31:00.078Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": null,
     "origin": "Mengsong, Menghai, Yunnan, China",
     "stockGrams": 714,
-    "pricePerGramUsd": 0.19,
+    "pricePerGramUsd": 0.18,
     "tags": [
       "dark floral",
       "smooth sweetness",
@@ -25,16 +25,19 @@
     "productId": "dddd11d2-7357-4d91-86e8-52a99bb47c51",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "Naka is a village in [Mengsong](menghai-county:mengsong-naka), one of Menghai County’s tea-growing areas in Xishuangbanna."
+        "layer": "grade",
+        "label": "The tree",
+        "text": "[Gushu](gushu:definition) means old tree, and on this cake it says the leaf came from old tea trees rather than plantation bushes. The line most often drawn is [100 years](gushu:age-and-plantation), while plantation tea is low, clipped bushes set in rows from about the 1970s and planted for yield. Old trees give little leaf, so there is far less of it, which is part of [why the trade values it](gushu:why-valued). A [2022 study in Lincang](gushu:age-and-plantation-why) found leaf from gardens over 100 years old carried more free amino acids than plantation leaf, 3.43% against 2.81%, and more caffeine too."
       },
       {
-        "layer": "grade",
-        "text": "Gushu means [old tree](gushu:definition), and on a ripe pu’er it tells you the leaf that [went into the pile](gushu:on-ripe-and-red) came from old trees rather than [plantation bushes](gushu:age-and-plantation). Menghai’s [old gardens](menghai-county:old-gardens) are left to grow tall with little pruning and little or no fertiliser or spray, so they give far less leaf than bushes picked again and again through the season. Those trees, growing in and beside living forest in a warm, wet climate, are [why buyers seek out Menghai’s mountains](menghai-county:why-people-value-it)."
+        "layer": "place",
+        "label": "The place",
+        "text": "[Naka](menghai-county:mengsong-naka) is a Lahu village in Mengsong, in Menghai County in Xishuangbanna, on the eastern side of Huazhu Liangzi mountain at about 1,660 metres. Its leaf is the tea most tied to the Mengsong name, and the village keeps more than 600 mu of continuous old gardens (a mu is about 667 square metres). In Mengsong as a whole, most of the old gardens were [planted by Lahu villagers](menghai-county:peoples). Like Menghai’s other old gardens, they are [left to grow tall](menghai-county:old-gardens), with little pruning and little or no fertiliser or spray. Menghai here is the county where the leaf grew, [not Menghai Tea Factory](menghai-county:county-and-factory)."
       },
       {
         "layer": "type",
-        "text": "This leaf was made into [ripe pu’er](shou:definition) and pressed into a cake. Ripe pu’er is wetted and heaped in a [fermenting pile](shou:wet-piling), where the microbes’ own heat does the work, and the pile is turned to spread the heat and let air in. The pile was developed to give in weeks the change that raw pu’er takes years of keeping to reach, which is why this cake is ready to drink now rather than after years of waiting."
+        "label": "The making",
+        "text": "The leaf was made into [ripe pu’er](shou:definition) by [wet piling](shou:wet-piling), heaped damp so heat and microbes ferment it, and then pressed into a cake. [On a ripe pu’er](gushu:on-ripe-and-red), gushu says the leaf that went into that pile came from old trees. The pile works the leaf so heavily that what carries through is the quality of the leaf that went in, which is why the trees behind a ripe tea matter."
       }
     ],
     "notice": {
@@ -44,25 +47,35 @@
     },
     "missing": [
       "The year it was made: unlocks the age paragraph",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
-      "claimId": "menghai-county:mengsong-naka",
-      "rev": 1
-    },
-    {
       "claimId": "gushu:definition",
       "rev": 1
     },
     {
-      "claimId": "gushu:on-ripe-and-red",
-      "rev": 3
+      "claimId": "gushu:age-and-plantation",
+      "rev": 1
     },
     {
-      "claimId": "gushu:age-and-plantation",
+      "claimId": "gushu:why-valued",
+      "rev": 1
+    },
+    {
+      "claimId": "gushu:age-and-plantation-why",
+      "rev": 1
+    },
+    {
+      "claimId": "menghai-county:mengsong-naka",
+      "rev": 1
+    },
+    {
+      "claimId": "menghai-county:peoples",
       "rev": 1
     },
     {
@@ -70,8 +83,8 @@
       "rev": 1
     },
     {
-      "claimId": "menghai-county:why-people-value-it",
-      "rev": 2
+      "claimId": "menghai-county:county-and-factory",
+      "rev": 1
     },
     {
       "claimId": "shou:definition",
@@ -82,11 +95,15 @@
       "rev": 2
     },
     {
+      "claimId": "gushu:on-ripe-and-red",
+      "rev": 3
+    },
+    {
       "claimId": "shou:common-impressions",
       "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-12-03T05:29:42.987Z"
+  "approvedAt": "2026-12-16T04:31:15.433Z"
 }

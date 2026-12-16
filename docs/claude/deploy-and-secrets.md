@@ -13,6 +13,15 @@ npm run preview      # preview production build
 # deploy via Cloudflare Pages CI on push to main
 ```
 
+Cloudflare Pages builds `main` on every push, but it drops a build when a newer
+commit lands, so a run of quick merges can leave teajia.com behind. The
+`Live site catch-up` workflow (`.github/workflows/live-catch-up.yml`,
+`scripts/live-catch-up.mjs`) waits up to 15 minutes after each merge for
+`/version.json` to show main's newest commit, and if it does not, publishes that
+commit itself through `deploy-frontend.yml`. To see what is live, decode the
+`buildId`: it is the first 12 hex digits of the commit in base 36
+(`buildIdFor` in that script).
+
 `npm run dev` silently does nothing if port 7777 is already taken (the script exits when `lsof` finds a listener), and `npm run sandbox` also uses 7777, so check what holds the port first.
 
 ### The worker entry exports a handler, and no bare constants
