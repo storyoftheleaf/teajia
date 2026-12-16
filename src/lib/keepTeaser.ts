@@ -14,6 +14,12 @@ export interface KeepTeaser {
    * head says "Keep your order" over the full list and counts nothing.
    */
   whole?: 'order';
+  /**
+   * What is kept, when it is not a count of teas: a seat at a table ("Keep
+   * your seat at <table>") or one tea ("Keep this tea", the tea named beneath).
+   * A first-time guest is making an account, not coming back.
+   */
+  what?: { seatAt: string } | { tea: string };
 }
 
 const KEY = 'teajia.keepTeaser';
@@ -25,7 +31,7 @@ export function holdKeepTeaser(teaser: KeepTeaser): void {
 export function keepTeaserFor(destination: string): KeepTeaser | null {
   try {
     const held = JSON.parse(window.sessionStorage.getItem(KEY) ?? 'null') as KeepTeaser | null;
-    if (!held || !Array.isArray(held.teas) || held.teas.length === 0) return null;
+    if (!held || !Array.isArray(held.teas) || (held.teas.length === 0 && !held.what)) return null;
     return destination.split('?')[0] === held.path ? held : null;
   } catch {
     return null;

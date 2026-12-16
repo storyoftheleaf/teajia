@@ -237,9 +237,11 @@ export function ProductDetailLayout({
  * collection as spaced capitals between two hairlines, straight after the facts.
  */
 function ProductDetailActions({
-  productId, label, onTaste,
+  productId, name, label, onTaste,
 }: {
   productId: string;
+  /** The tea's name, for the sign-in page a signed-out person meets from Keep. */
+  name?: string;
   label: string;
   onTaste?: () => void;
   onEdit?: () => void;
@@ -247,7 +249,7 @@ function ProductDetailActions({
   return (
     <div className="tea-product-ribbon" role="group" aria-label={label}>
       {onTaste && <Button variant="quiet" onClick={onTaste}>Add your tasting</Button>}
-      <FavouriteButton productId={productId} />
+      <FavouriteButton productId={productId} name={name} />
     </div>
   );
 }
