@@ -18,7 +18,7 @@ import { useLiveStoryEdit } from '../read/storyEdit';
 /**
  * Home's Launch 4 parts (slice K7 of
  * https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-4-run.md; the order is in
- * https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters.md, "Home"). HomeV2Page shows them only
+ * https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters.md, "Home"). HomePage shows them only
  * with HOME_BAR_OPEN on; closed, Home is exactly as it was.
  *
  * Each strip is shown only when it has something real, and is never filled
@@ -35,7 +35,7 @@ export const HOME_LINES_TODAY = [
 
 export { homeDoorsLaunchFour } from './homeDoors';
 
-/** The site's own home photographs, named once: the plates in HomeV2Page and the door pictures below both use them. */
+/** The site's own home photographs, named once: the plates in HomePage and the door pictures below both use them. */
 export const HOME_PHOTO = {
   bowl: '/home/porcelain-bowl.webp',
   pots: '/home/teapots-sepia.webp',
@@ -95,7 +95,7 @@ const STRIP_LINK = 'group block min-w-0 rounded-md border border-tea-border bg-t
 /**
  * The two ways to a table, set as type on a hairline rather than as boxes
  * (they read as empty form fields): a title, its one italic line, and the
- * arrow that says it goes somewhere. HomeV2Page sets the pair side by side.
+ * arrow that says it goes somewhere. HomePage sets the pair side by side.
  */
 export const TABLE_DOOR = 'group flex min-w-0 items-start justify-between gap-4 border-t border-tea-border py-5 focus-visible:outline-tea-gold';
 

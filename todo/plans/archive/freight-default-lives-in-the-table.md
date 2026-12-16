@@ -1,6 +1,6 @@
 # Every new tea follows the shop rate, from the table up
 
-**Finding:** audit items JOBO-1, MONEY-1, FEEL-1, MONEY-7 in [docs/AUDIT-2026-09.md](../../docs/AUDIT-2026-09.md).
+**Finding:** audit items JOBO-1, MONEY-1, FEEL-1, MONEY-7 in [docs/audits/2026-09-09-prime-time.md](../../../docs/audits/2026-09-09-prime-time.md).
 
 **What is wrong.** `worker/schema.sql` says `products.shipping_rate_per_kg REAL DEFAULT NULL` and `product_listings` the same; the live table was created by migration `0000` with `DEFAULT 0`, and `markup_multiplier` with `DEFAULT 2.5`. Migrations 0007, 0010, 0013 and 0016 all ran UPDATEs over existing rows; none rebuilt the table, and SQLite cannot change a column default any other way. So the default that CLAUDE.md says was removed is still there for every future INSERT, and five of the six INSERT sites omit the column: `worker/src/index.ts` at 2818 (bulk create), 2981, 13732 (receipt proposal), 14727 (cellar placement), 23736 (inbound import) and `worker/src/mcp.ts` 876 (`create_tea`). The bulk door strips null keys before inserting, so it cannot even send NULL on purpose.
 

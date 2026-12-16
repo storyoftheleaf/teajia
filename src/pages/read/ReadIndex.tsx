@@ -5,7 +5,7 @@
 /**
  * The Art of Tea: Read-section index.
  * "The Reading Room", magazine layout ported from the Claude Design mockup
- * (saved at docs/_design-import/tea-article-redesign/).
+ * (saved at docs/design/tea-article-redesign/).
  *
  * Two-column layout: LEFT = curated 14-piece contents index (4 themed groups);
  * RIGHT = sticky cover rail (lead cover + 2 secondary covers).

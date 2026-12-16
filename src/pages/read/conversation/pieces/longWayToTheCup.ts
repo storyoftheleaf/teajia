@@ -19,7 +19,7 @@
  * Andrei's, from its description.
  *
  * Photographs: Adrian's own keepers (teajia-photos/site-pool), given the one
- * porcelain grade (todo/photo-grade-porcelain.py). Proposed for his yes.
+ * porcelain grade (scripts/photo-grade-porcelain.py). Proposed for his yes.
  */
 import type { ConversationSpec, Shot } from '../spec';
 

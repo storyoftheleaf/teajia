@@ -28,7 +28,6 @@
 | `npm run lint` | `tsc --noEmit` |
 | `npm run test:src` | `vitest run src --exclude='**/*.behavior.test.ts' --exclude='**/.claude/worktrees/**' --exclude='**/.worktrees/**'` |
 | `npm run lint:worker-types` | `node scripts/worker-typecheck-ratchet.mjs` |
-| `npm run audit` | `node scripts/audit.mjs` |
 | `npm run audit:shop-catalogue` | `node scripts/audit-shop-catalogue.mjs` |
 | `npm run intake:findings` | `node scripts/intake-findings.mjs` |
 | `npm run incidents:export` | `node scripts/export-incident-queue.mjs` |
@@ -71,7 +70,7 @@
 - `/EventsPage`
 - `/ForYourSpacePage`
 - `/GuestInviteClaimPage`
-- `/HomeV2Page`
+- `/HomePage`
 - `/ImmersiveArticlePage`
 - `/JoinPage`
 - `/JournalPage`
