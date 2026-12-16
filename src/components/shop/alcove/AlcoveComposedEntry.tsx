@@ -1,33 +1,13 @@
 import React, { useId, useMemo, useState } from 'react';
 import type { PublicClaim } from '../../../wisdom/reference/claims';
 import { entrySegments, type ComposedEntry, type ComposedParagraph } from '../../../wisdom/reference/composedEntry';
-import { CHIP_KINDS, chipKindOf, chipRank, deeperFor, depthOf, isCardDepth } from '../../../wisdom/reference/depths';
+import { CHIP_KINDS, chipKindOf, depthOf, entryOpeners, isCardDepth } from '../../../wisdom/reference/depths';
 import { LABEL, LABEL_GAP, READING } from '../../shared/typeRoles';
 import { styleInGeneral } from '../../../wisdom/reference/noticeHeading';
 
 /** What opens under each paragraph, once per claim across the entry, in reading order. */
 function useOpeners(entry: ComposedEntry, claims: readonly PublicClaim[]) {
-  return useMemo(() => {
-    const seen = new Set<string>();
-    const byId = new Map(claims.map(claim => [claim.claimId, claim]));
-    const all = [...entry.paragraphs, ...(entry.notice ? [entry.notice] : [])];
-    return all.map(paragraph => {
-      // A marked term brings what lies under it (its why, thought or Chinese medicine note); a whole section opens only when named in `opens`.
-      const marked = entrySegments(paragraph.text).flatMap(segment => (segment.claimId ? deeperFor(segment.claimId, claims) : []))
-        .filter(claim => depthOf(claim.sectionKey) !== 'paragraph');
-      const named = (paragraph.opens ?? []).flatMap(id => (byId.has(id) ? [byId.get(id)!] : []));
-      // A section the paragraph already tells in its own words would only read twice.
-      // Science first, then the kinds in order.
-      const openers = [...named, ...marked]
-        .filter((claim, index, list) => list.findIndex(other => other.claimId === claim.claimId) === index)
-        .filter(claim => !seen.has(claim.claimId) && !paragraph.text.includes(claim.text.slice(0, 60)))
-        .map((claim, index) => ({ claim, index, rank: chipRank(claim.sectionKey) }))
-        .sort((a, b) => a.rank - b.rank || a.index - b.index)
-        .map(({ claim }) => claim);
-      openers.forEach(claim => seen.add(claim.claimId));
-      return openers;
-    });
-  }, [entry, claims]);
+  return useMemo(() => entryOpeners(entry, claims), [entry, claims]);
 }
 
 /**
