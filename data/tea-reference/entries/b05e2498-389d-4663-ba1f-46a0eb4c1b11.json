@@ -25,9 +25,14 @@
     "productId": "b05e2498-389d-4663-ba1f-46a0eb4c1b11",
     "paragraphs": [
       {
+        "layer": "lot",
+        "label": "The tree",
+        "text": "This red tea was picked from one [old tree](gushu:definition) in Lincang, a tree about 600 years old. An old tree gives only a little leaf each spring, so a lot from a single tree is small by nature."
+      },
+      {
         "layer": "grade",
         "label": "The grade",
-        "text": "Gushu means [old tree](gushu:definition), and on a [red tea](gushu:on-ripe-and-red) it says the leaf was picked from old tea trees instead of plantation bushes. It names the trees, not a style, so it tells you where the leaf came from rather than how it was made. The line most often drawn is [100 years](gushu:age-and-plantation), and plantation tea is the other end: low, clipped bushes set in rows and planted for yield. Old trees give [little leaf](gushu:why-valued), so there is far less of a tea like this than of plantation red, and this one was picked from a single tree."
+        "text": "Gushu means old tree, and on a [red tea](gushu:on-ripe-and-red) it says the leaf was picked from old tea trees instead of plantation bushes. It names the trees, not a style, so it tells you where the leaf came from rather than how it was made. The line most often drawn is [100 years](gushu:age-and-plantation), and plantation tea is the other end: low, clipped bushes set in rows and planted for yield. Old trees give [little leaf](gushu:why-valued), so there is far less of a tea like this than of plantation red."
       },
       {
         "layer": "place",
@@ -94,5 +99,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-12-16T00:36:30.149Z"
+  "approvedAt": "2026-12-16T01:23:59.863Z"
 }

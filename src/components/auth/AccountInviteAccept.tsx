@@ -10,7 +10,8 @@
  */
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { api } from '../../lib/api';
+import { api, ApiError } from '../../lib/api';
+import { passwordProblem, PASSWORD_MIN_LENGTH } from '../../../shared/passwordStrength';
 import { authPagePath } from '../../lib/authNavigation';
 import { Icons } from '../Icons';
 
@@ -27,13 +28,15 @@ export const AccountInviteAccept: React.FC<{ token: string }> = ({ token }) => {
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     setError('');
-    if (password.length < 6) { setError('Password must be at least 6 characters.'); return; }
+    const weak = passwordProblem(password);
+    if (weak) { setError(weak); return; }
     if (password !== confirm) { setError('Passwords do not match.'); return; }
     setState('saving');
     try {
       await api.auth.resetPassword(token, password);
       setState('done');
-    } catch {
+    } catch (err) {
+      if (err instanceof ApiError && err.data?.code === 'weak_password') { setError(err.message); setState('form'); return; }
       // The reset route cannot tell an unknown token from a used or expired one, and neither can we.
       setState('unknown');
     }
@@ -77,7 +80,7 @@ export const AccountInviteAccept: React.FC<{ token: string }> = ({ token }) => {
         <div>
           <label className={labelClass} htmlFor="invite-password">Password</label>
           <input id="invite-password" type="password" value={password} onChange={e => setPassword(e.target.value)}
-            className={inputClass} placeholder="Min 6 characters" autoComplete="new-password" required autoFocus />
+            className={inputClass} placeholder={`At least ${PASSWORD_MIN_LENGTH} characters`} autoComplete="new-password" required autoFocus />
         </div>
         <div>
           <label className={labelClass} htmlFor="invite-confirm">Confirm password</label>

@@ -25,7 +25,7 @@ test.describe('the invite address', () => {
     await page.getByLabel('Password', { exact: true }).fill('short');
     await page.getByLabel('Confirm password').fill('short');
     await page.getByRole('button', { name: 'Accept invite' }).click();
-    await expect(page.getByText('Password must be at least 6 characters.')).toBeVisible();
+    await expect(page.getByText('Password must be at least 10 characters.')).toBeVisible();
     expect(resets).toEqual([]);
     await page.getByLabel('Password', { exact: true }).fill('a good password');
     await page.getByLabel('Confirm password').fill('a good password');
