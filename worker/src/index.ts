@@ -31695,7 +31695,9 @@ const handleGetPublicCollection: Handler = async (_request, env, params) => {
       // The shop's photos ride along so the link looks like the shop. A tea's
       // shop address is given only when the tea is on the shop's shelf; a
       // private tea stays private.
-      const { additional_images, product_slug, in_shop, lore, terroir, processing_notes, mood, experience, cultivar, tasting, variant_name, ...rest } = i;
+      // How much is on the shelf stays with the shop: the link says only
+      // whether a tea can be had (out_of_stock), never the grams or pieces.
+      const { additional_images, product_slug, in_shop, lore, terroir, processing_notes, mood, experience, cultivar, tasting, variant_name, stock_grams: _grams, quantity_units: _pieces, ...rest } = i;
       return {
         ...rest,
         ...linkTeaDetail({ lore, terroir, processing_notes, mood, experience, cultivar, tasting, variant_name }),
@@ -32152,12 +32154,12 @@ const handleConfirmCollectionPicks: Handler = async (request, env, params) => {
   if (!coll || coll.status === 'archived') return json({ error: 'No longer available' }, 410);
   const accountId = coll.account_id;
 
-  const body = await request.json() as {
+  const body = (await request.json().catch(() => null) ?? {}) as {
     picks?: Array<{ item_id?: string; quantity?: number | string; note?: string }>;
     contact_name?: string;
     contact_phone?: string;
   };
-  const picks = Array.isArray(body.picks) ? body.picks : [];
+  const picks = Array.isArray(body.picks) ? body.picks.filter(pick => pick && typeof pick === 'object') : [];
   if (picks.length === 0) return json({ error: 'No picks submitted' }, 400);
 
   // Resolve the recipient. Person/tag publications snapshot recipients_json as

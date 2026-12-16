@@ -111,6 +111,43 @@ describe('collection publication privacy', () => {
   });
 });
 
+describe('what a collection link says about a tea', () => {
+  it('says whether a tea can be had, never how much the shop holds', async () => {
+    const db = new SqliteD1();
+    try {
+      seedStore(db);
+      db.sqlite.exec("UPDATE products SET stock_grams = 137, quantity_units = 9 WHERE id = 'tea-account-a'");
+      db.sqlite.exec("INSERT INTO collections (id, account_id, title, status) VALUES ('collection-a', 'account-a', 'Selection', 'active')");
+      db.sqlite.exec("INSERT INTO collection_items (id, collection_id, product_id, position) VALUES ('item-a', 'collection-a', 'tea-account-a', 0)");
+      db.sqlite.exec("INSERT INTO collection_publications (id, collection_id, target_type, slug) VALUES ('pub-person', 'collection-a', 'person', 'recipient-selection')");
+
+      const [item] = (await get(db, '/api/public/c/recipient-selection')).body.items;
+      expect(item).toMatchObject({ product_name: 'Visible tea', out_of_stock: false });
+      expect(item).not.toHaveProperty('stock_grams');
+      expect(item).not.toHaveProperty('quantity_units');
+
+      db.sqlite.exec("UPDATE products SET stock_grams = 0 WHERE id = 'tea-account-a'");
+      expect((await get(db, '/api/public/c/recipient-selection')).body.items[0].out_of_stock).toBe(true);
+    } finally { db.close(); }
+  });
+
+  it('refuses a confirmation that is not a list of picks, without failing', async () => {
+    const db = new SqliteD1();
+    try {
+      seedStore(db);
+      db.sqlite.exec("INSERT INTO collections (id, account_id, title, status) VALUES ('collection-a', 'account-a', 'Selection', 'active')");
+      db.sqlite.exec("INSERT INTO collection_publications (id, collection_id, target_type, slug) VALUES ('pub-person', 'collection-a', 'person', 'recipient-selection')");
+      for (const body of ['not json', 'null', '{"picks":[null]}']) {
+        const response = await worker.fetch(new Request('https://worker.test/api/public/c/recipient-selection/confirm', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', 'CF-Connecting-IP': '203.0.113.40' }, body,
+        }), { DB: db, JWT_SECRET } as any);
+        expect(response.status, body).toBe(400);
+      }
+      expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM invoices').get()).toEqual({ n: 0 });
+    } finally { db.close(); }
+  });
+});
+
 describe('incident tenancy', () => {
   it('rejects a forged tenant and deduplicates only within a verified tenant', async () => {
     const db = new SqliteD1();
