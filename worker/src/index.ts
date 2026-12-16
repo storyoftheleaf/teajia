@@ -1,3 +1,4 @@
+import { PUBLIC_PRODUCT_BASE_SQL, PUBLIC_PRODUCT_DETAIL_STATUS_SQL, PUBLIC_PRODUCT_LINK_SQL } from './publicProductSql';
 import { casualSitPublicationRoutes } from './casualSitPublications';
 import { voidStockReturnStatements } from './voidStockReturn';
 import { stockUnitOf, isNegativeStockError } from './stockUnit';
@@ -52,6 +53,7 @@ import { fewHostsOpen } from '../../src/lib/fewHosts';
 import { accountHostingStopped, anyoneMayHost, HOSTING_STOPPED_SAYS, hostApproved, hostDoorSql, hostDoorsFor, hostingStoppedSql, hostReachOf, hostStanding, isHostReach, listableHostedSessionSql, personalAccountSql, publicSessionHostSql, reachListedSessionSql, setHostApproval, setHostingStopped, setHostReach, type HostReach } from './hostApproval';
 import { HOST_TEA_MEDIA_KEY, isWalkthroughMedia, mayShowWalkthrough, sessionEndsAt, sessionHasEnded, sessionInstant as sessionStart, sessionMoment, type SessionTimes, WALKTHROUGH_MEDIA_CACHE } from './sessionWalkthrough';
 import { CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL, publicLeadHostSql } from './sessionHost';
+import { publishedPageOf } from './sitDoors';
 import { areaGivesAwayTheWay, isAreaRefusal, readTableArea } from './hostTableArea';
 import { signedWayPhotoUrl, signWayGuide, SIT_HOLDER, WAY_HOST, WAY_MEDIA_ORIGIN, WAY_SIGNED_SECONDS, wayMediaVerdict, wayPhotoKey } from './wayMedia';
 import { MAX_WAY_FILM_BYTES, WAY_FILM_KEY, wayFilmExtension, wayFilmRange, wayFilmRefusal } from './wayFilm';
@@ -821,9 +823,16 @@ function publicStoreIdentitySql(alias: string): string {
                    AND m.role = 'owner' AND m.status = 'active')))`;
 }
 
-const PUBLIC_PRODUCT_BASE_SQL =
-  'p.is_public = 1 AND p.shown_in_shop = 1 AND p.personal_offer_withdrawn_at IS NULL';
-const PUBLIC_PRODUCT_DETAIL_STATUS_SQL = "p.status IN ('Active', 'Sold Out')";
+const PUBLIC_PRODUCT_SHOP_SLUG_SQL = '(SELECT shop.slug FROM accounts shop WHERE shop.id = p.account_id)';
+
+/** A product's public id and shop path from a row read with the two columns above; both null when it is not public. */
+function publicProductLink(row: Record<string, any>): { productId: string | null; teaPath: string | null } {
+  if (!row.product_id || Number(row.product_public) !== 1) return { productId: null, teaPath: null };
+  return {
+    productId: String(row.product_id),
+    teaPath: buildPublicProductHref({ id: String(row.product_id), slug: row.product_slug ?? null, account_slug: row.shop_slug ?? null }),
+  };
+}
 
 async function getPublicStoreIdentity(env: Env, slug: string) {
   try {
@@ -4156,6 +4165,8 @@ const handleGetCatalog: Handler = async (request, env) => {
 // A visitor only sees sessions they could open: the public event page's own
 // conditions (active, on a live public store), listed publicly rather than
 // unlisted, since this is a list and an unlisted event lives by its link.
+// `recap_published` says a finished sit has its public recap, so the tea's
+// page opens that instead of the invitation (the same gate /event/:slug/recap reads).
 const handleGetProductEvents: Handler = async (request, env, params) => {
   const ctx = await requireAccount(request, env);
   const anonymous = 'error' in ctx;
@@ -4167,7 +4178,8 @@ const handleGetProductEvents: Handler = async (request, env, params) => {
   const result = await env.DB.prepare(
     `SELECT e.id, e.slug, e.title, e.subtitle, e.event_date, e.event_end_date,
             e.location_name, e.status, e.flyer_image_url,
-            etm.custom_name, etm.brew_order
+            etm.custom_name, etm.brew_order,
+            CASE WHEN ${publishedSitRecap} THEN 1 ELSE 0 END AS recap_published
      FROM event_tea_menu etm
      JOIN events e ON e.id = etm.event_id
      JOIN accounts a ON a.id = e.account_id
@@ -13231,12 +13243,8 @@ async function publicSessionHost(
   env: Env, hostUserId: string | null, event: Record<string, unknown>,
 ): Promise<{ name: string; path: string | null } | null> {
   if (hostUserId) {
-    const page = await env.DB.prepare(
-      `SELECT c.id, c.display_name FROM contributors c
-        WHERE c.user_id = ? AND ${CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL}
-        ORDER BY c.id ASC LIMIT 1`
-    ).bind(hostUserId).first<{ id: string; display_name: string }>();
-    if (page) return { name: String(page.display_name), path: `/people/${encodeURIComponent(String(page.id))}` };
+    const page = await publishedPageOf(env.DB, hostUserId);
+    if (page) return { name: page.name, path: `/people/${encodeURIComponent(page.slug)}` };
     const person = await env.DB.prepare('SELECT name FROM users WHERE id = ?').bind(hostUserId).first<{ name: string | null }>();
     const first = String(person?.name ?? '').trim().split(/\s+/)[0];
     return { name: first || 'The host', path: null };
@@ -17362,6 +17370,8 @@ function cellarSourceToApi(row: any) {
     fromName: row.source_from_name ?? null,
     eventId: row.source_event_id ?? null,
     eventTitle: row.source_event_title ?? null,
+    // The sit's own page (/event/:slug), for the Tea Chest's "From <sit>" link.
+    eventSlug: row.source_event_slug ?? null,
     invoiceId: row.source_invoice_id ?? null,
   };
 }
@@ -17406,6 +17416,8 @@ function ownedCellarItemToApi(row: any, favourites: boolean) {
     costCurrency: row.chest_cost_currency ?? null,
     shelfNeedsReview: !!row.shelf_published && (row.shelf_offer_name == null || row.shelf_offer_price_amount == null),
     source: cellarSourceToApi(row),
+    // The shop tea this chest tea is, only while the shop's public reader would open it (the list read sets it).
+    publicProductId: row.public_product_id ?? null,
     ...(favourites ? { favourite: row.favourite === 1 } : {}),
     shelfOffer: row.shelf_offer_name == null ? null : {
       name: row.shelf_offer_name,
@@ -17438,8 +17450,12 @@ const handleListCellar: Handler = async (request, env) => {
 /** A person's own Tea Chest, for the route above and the agent's list_my_tea_chest. */
 async function listMyTeaChest(env: Env, userId: string) {
   const { results } = await env.DB.prepare(
-    `SELECT c.*, e.title AS source_event_title FROM personal_cellar_items c
+    `SELECT c.*, e.title AS source_event_title, e.slug AS source_event_slug,
+            (CASE WHEN ${PUBLIC_PRODUCT_LINK_SQL} = 1 THEN p.id END) AS public_product_id
+     FROM personal_cellar_items c
      LEFT JOIN events e ON e.id = c.source_event_id
+     LEFT JOIN invoice_line_items bought ON bought.id = c.source_invoice_line_id AND bought.invoice_id = c.source_invoice_id
+     LEFT JOIN products p ON p.id = COALESCE(c.linked_product_id, bought.product_id)
      WHERE c.owner_user_id = ? ORDER BY c.created_at DESC`
   ).bind(userId).all();
   return (results as any[]).map(row => ownedCellarItemToApi(row, favouritesOpen(env)));
@@ -22820,6 +22836,16 @@ const PUBLIC_TASTING_EXCERPTS_FROM = `
   WHERE c.offered_at IS NOT NULL AND c.status = 'promoted' AND ${TASTING_LOT_IS_PUBLIC} AND ${QUOTE_TASTING_NOT_HIDDEN}
 `;
 
+// The taster's own page, for a published quote signed with their page's name.
+// Found from the journal's author, never from the byline: the byline only has
+// to agree, so a quote signed "A guest" or by a first name opens nobody's page.
+const EXCERPT_TASTER_PAGE_SQL = `(
+  SELECT c.id FROM contributors c
+   WHERE c.user_id = (SELECT tc.author_user_id FROM tasting_note_candidates tc WHERE tc.id = i.candidate_id)
+     AND lower(trim(c.display_name)) = lower(trim(i.attribution_name))
+     AND ${CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL}
+   ORDER BY c.id LIMIT 1)`;
+
 function tastingExcerptResponse(rows: Record<string, any>[]) {
   const response = json(rows.map(impressionToApi));
   response.headers.set('Cache-Control', 'no-store');
@@ -22828,7 +22854,7 @@ function tastingExcerptResponse(rows: Record<string, any>[]) {
 
 const handleGetProductImpressions: Handler = async (_request, env, params) => {
   const { results } = await env.DB.prepare(`
-    SELECT i.* ${PUBLIC_TASTING_EXCERPTS_FROM} AND i.product_id = ? AND i.show_on_listing = 1
+    SELECT i.*, ${EXCERPT_TASTER_PAGE_SQL} AS attribution_slug ${PUBLIC_TASTING_EXCERPTS_FROM} AND i.product_id = ? AND i.show_on_listing = 1
     ORDER BY i.published_at DESC, i.id
   `).bind(params.id).all<Record<string, any>>();
   return tastingExcerptResponse(results);
@@ -22849,7 +22875,7 @@ const handleGetPeopleFound: Handler = async (_request, env, params) => {
 
 const handleGetMainPageTastingExcerpts: Handler = async (_request, env, params) => {
   const { results } = await env.DB.prepare(`
-    SELECT i.* ${PUBLIC_TASTING_EXCERPTS_FROM} AND a.slug = ? AND i.show_on_main_page = 1
+    SELECT i.*, ${EXCERPT_TASTER_PAGE_SQL} AS attribution_slug ${PUBLIC_TASTING_EXCERPTS_FROM} AND a.slug = ? AND i.show_on_main_page = 1
     ORDER BY i.published_at DESC, i.id
   `).bind(params.slug).all<Record<string, any>>();
   return tastingExcerptResponse(results);
@@ -27231,7 +27257,9 @@ const handleGetMyJourney: Handler = async (request, env) => {
   let teaTypeMap: Record<string, number> = {};
   let regionMap: Record<string, number> = {};
   let favorites: string[] = [];
-  let impressions: Array<{ text: string; teaName: string; eventTitle: string; date: string }> = [];
+  // The same marked teas with where each opens (Your tables links them); `favorites` stays the plain names.
+  let favoriteTeas: Array<{ name: string; productId: string | null; teaPath: string | null; eventSlug: string | null }> = [];
+  let impressions: Array<{ text: string; teaName: string; eventTitle: string; date: string; productId: string | null; teaPath: string | null; eventSlug: string | null }> = [];
   let totalTeas = 0;
 
   if (sessions.results.length > 0) {
@@ -27243,7 +27271,9 @@ const handleGetMyJourney: Handler = async (request, env) => {
               COALESCE(etm.custom_name, p.given_name, p.product_name) as tea_name,
               p.type,
               p.origin_region,
-              e.title as event_title, e.event_date
+              p.id as product_id, p.slug as product_slug,
+              ${PUBLIC_PRODUCT_LINK_SQL} as product_public, ${PUBLIC_PRODUCT_SHOP_SLUG_SQL} as shop_slug,
+              e.title as event_title, e.event_date, e.slug as event_slug
        FROM event_tasting_notes etn
        LEFT JOIN event_tea_menu etm ON etm.id = etn.tea_menu_id
        LEFT JOIN products p ON p.id = etm.product_id
@@ -27256,13 +27286,19 @@ const handleGetMyJourney: Handler = async (request, env) => {
     for (const n of notes.results as Record<string, any>[]) {
       if (n.type) teaTypeMap[n.type] = (teaTypeMap[n.type] || 0) + 1;
       if (n.origin_region) regionMap[n.origin_region] = (regionMap[n.origin_region] || 0) + 1;
-      if (n.is_favorite) favorites.push(n.tea_name || 'Unknown tea');
+      // Where the tea and the sit open: the tea only through the public reader's rule, the sit by its own page.
+      const links = { ...publicProductLink(n), eventSlug: (n.event_slug as string | null) || null };
+      if (n.is_favorite) {
+        favorites.push(n.tea_name || 'Unknown tea');
+        favoriteTeas.push({ name: n.tea_name || 'Unknown tea', ...links });
+      }
       if (n.impression) {
         impressions.push({
           text: n.impression,
           teaName: n.tea_name || 'Unknown tea',
           eventTitle: n.event_title,
           date: n.event_date,
+          ...links,
         });
       }
     }
@@ -27298,6 +27334,7 @@ const handleGetMyJourney: Handler = async (request, env) => {
     teaTypeMap,
     regionMap,
     favorites,
+    favoriteTeas,
     impressions,
     seals,
     samples,
@@ -31410,6 +31447,8 @@ const handleGetPublicCollection: Handler = async (_request, env, params) => {
   if (!collection || collection.status === 'archived') {
     return json({ error: 'No longer available' }, 410);
   }
+  // The maker's own page, only while it is published (the people-page rule), so their name can open it.
+  const curatorPage = await publishedPageOf(env.DB, collection.curator_user_id as string | null);
 
   // Account for WhatsApp deep link.
   const account = await env.DB.prepare(
@@ -31478,6 +31517,7 @@ const handleGetPublicCollection: Handler = async (_request, env, params) => {
       curator_display_name: collection.curator_user_id
         ? (collection.curator_display_name || collection.curator_user_name || null)
         : null,
+      curator_slug: curatorPage?.slug ?? null,
     },
     items: visibleItems,
     account: account ? { name: account.name, slug: account.slug ?? null, whatsapp_number: account.whatsapp_number } : null,

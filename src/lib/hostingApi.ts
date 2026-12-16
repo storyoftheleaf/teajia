@@ -46,6 +46,10 @@ export interface PourInvite {
   over: boolean;
   invited_name: string | null;
   host: string | null;
+  /** The host's own page, only when it is published. */
+  host_slug?: string | null;
+  /** The gathering's own page, only for a table people can find without being sent its link. */
+  slug?: string | null;
   title: string;
   words: string | null;
   date: string;

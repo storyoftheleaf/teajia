@@ -23,7 +23,8 @@ export function SectionRule({ label, className = '' }: { label: string; classNam
   );
 }
 
-const personLink = 'tap-target text-tea-text underline decoration-tea-border underline-offset-4 hover:text-tea-gold-lt';
+/** A name or place in a line of words that opens its own page. */
+export const personLink = 'tap-target text-tea-text underline decoration-tea-border underline-offset-4 hover:text-tea-gold-lt';
 
 /** "Host Mei Lin · Pouring Practice Host", each name opening that profile. */
 export function SessionPeople({ people }: { people: SessionPerson[] }) {

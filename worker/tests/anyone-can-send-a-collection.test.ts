@@ -56,6 +56,23 @@ describe('anyone can send a collection', () => {
     expect(shelf.collections).toEqual([expect.objectContaining({ slug, source: 'made' })]);
   });
 
+  it('gives the maker’s page only while that page is published', async () => {
+    const db = seed();
+    const { slug } = await (await call(db, 'POST', '/api/me/collections/make', { title: 'For Mia', product_ids: ['liu-bao'] })).json() as { slug: string };
+    const maker = async () => {
+      const page = await worker.fetch(new Request(`https://app.test/api/public/c/${slug}`), { DB: db, JWT_SECRET: SECRET } as never, {} as never);
+      return (await page.json() as { collection: { curator_slug: string | null } }).collection.curator_slug;
+    };
+    expect(await maker()).toBeNull();
+    // Someone else's published page of the same name is not the maker's.
+    db.sqlite.exec(`INSERT INTO contributors (id, account_id, user_id, display_name, is_published, links) VALUES
+      ('daniel-ruiz', 'shop', 'daniel', 'Daniel Ruiz', 0, '[]'),
+      ('other-daniel', 'shop', 'owner2', 'Daniel Ruiz', 1, '[]')`);
+    expect(await maker()).toBeNull();
+    db.sqlite.exec("UPDATE contributors SET is_published = 1 WHERE id = 'daniel-ruiz'");
+    expect(await maker()).toBe('daniel-ruiz');
+  });
+
   it('keeps it "made" when the maker opens their own link', async () => {
     const db = seed();
     const { slug } = await (await call(db, 'POST', '/api/me/collections/make', { title: 'For Mia', product_ids: ['liu-bao'] })).json() as { slug: string };

@@ -71,13 +71,23 @@ function Invite({ token, invite }: { token: string; invite: PourInvite }) {
     <div className="space-y-3">
       {invite.photo && <img src={mediaUrl(invite.photo)} alt="" className="h-40 w-full rounded-card object-cover" />}
       <header className="pt-1">
-        {invite.host && <p className="label-caps text-tea-gold">From {invite.host}</p>}
+        {invite.host && (
+          <p className="label-caps text-tea-gold">
+            From {invite.host_slug
+              ? <Link to={`/people/${encodeURIComponent(invite.host_slug)}`} className="tap-target underline underline-offset-4">{invite.host}</Link>
+              : invite.host}
+          </p>
+        )}
         <h1 className="mt-1 font-body text-ui-20 leading-snug text-tea-text">
           {joined
             ? `Thank you${invite.invited_name ? `, ${invite.invited_name}` : ''}. You’re sharing your teas with us.`
             : `${invite.invited_name ? `${invite.invited_name}, you’re` : 'You’re'} invited to share your teas with us. Will you join?`}
         </h1>
-        <p className="mt-2 font-body text-ui-15 text-tea-text">{invite.title}</p>
+        <p className="mt-2 font-body text-ui-15 text-tea-text">
+          {invite.slug
+            ? <Link to={`/event/${encodeURIComponent(invite.slug)}`} className="tap-target underline underline-offset-4" data-testid="pour-gathering">{invite.title}</Link>
+            : invite.title}
+        </p>
         {invite.words && <p className="font-body text-ui-14 italic text-tea-text-sec">{invite.words}</p>}
       </header>
       <section className={`${card} grid grid-cols-2 gap-3`} aria-label="When and where">

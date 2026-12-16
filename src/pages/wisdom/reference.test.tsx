@@ -35,6 +35,9 @@ import TeaFamilyPage from './TeaFamilyPage';
 import TeaTypeIndexPage from './TeaTypeIndexPage';
 import TeaTypePage from './TeaTypePage';
 import ReferenceFactSections from './ReferenceFactSections';
+import { teaIsOfRecord } from './useTeasOfRecord';
+import { resolveRecord } from '../../wisdom/productIdentity';
+import { publicProductToInventoryItem } from '../../lib/adapters';
 import {
   PAGE,
   PREVIEW_PAGE,
@@ -71,8 +74,8 @@ import { PREVIEW_PLACE_LEVELS } from './previewOriginMetadata';
 
 const LONG_HANDOFF_TOKEN = 'sourceword'.repeat(20);
 
-const render = (path: string) => {
-  const client = createReferenceQueryClient();
+const render = (path: string, products?: PublicProduct[]) => {
+  const client = createReferenceQueryClient(products);
   return renderToString(
     <QueryClientProvider client={client}>
       <HelmetProvider>
@@ -1304,11 +1307,50 @@ describe('a mark and its producer', () => {
   });
 });
 
-describe('a cultivar is not a dead end', () => {
-  it('says what the reference does not know about the shop, and points at it', () => {
-    const html = render('/wisdom/cultivar/jin-xuan');
-    expect(html).toContain('nothing on sale is currently attributed to this plant');
-    expect(html).toContain('href="/shop"');
+describe('a plant, a mark and a style list their teas', () => {
+  const tea = (overrides: Partial<PublicProduct>): PublicProduct => ({ ...previewProducts[0], ...overrides });
+
+  it('lists the teas made from a plant, on sale and sold out, and no longer sends the reader to the shop', () => {
+    const html = render('/wisdom/cultivar/jin-xuan', [
+      tea({ id: 'milk-oolong', slug: 'milk-oolong', type: 'Oolong', givenName: 'Milk Oolong', productName: 'Alishan Jin Xuan', cultivar: 'jin-xuan' }),
+      tea({ id: 'old-jin-xuan', type: 'Oolong', givenName: 'Old Jin Xuan', productName: 'Old Jin Xuan', cultivar: 'Jin Xuan', status: 'Sold Out' }),
+      tea({ id: 'other', givenName: 'Another tea', productName: 'Another tea' }),
+    ]);
+    expect(html).toContain('Available teas');
+    expect(html).toContain('Milk Oolong');
+    expect(html).toContain('Previously offered');
+    expect(html).toContain('Old Jin Xuan');
+    expect(html).not.toContain('Another tea');
+    expect(html).not.toContain('nothing on sale is currently attributed to this plant');
+    expect(html).not.toContain('href="/shop"');
+  });
+
+  it('shows nothing about teas when the shop holds none of the plant', () => {
+    const html = render('/wisdom/cultivar/jin-xuan', [tea({ id: 'other', givenName: 'Another tea', productName: 'Another tea' })]);
+    expect(html).not.toContain('Available teas');
+    expect(html).not.toContain('Previously offered');
+    expect(html).not.toContain('No matching tea');
+  });
+
+  it('lists a mark\'s teas, read from the tea\'s own name as its page reads it', () => {
+    const cake = tea({ id: 'cake-7572', type: 'Shou', givenName: '2005 Menghai 7572 Ripe Cake', productName: '2005 Menghai 7572 Ripe Cake' });
+    expect(teaIsOfRecord(cake, 'mark', '7572')).toBe(true);
+    expect(teaIsOfRecord(tea({}), 'mark', '7572')).toBe(false);
+    expect(teaIsOfRecord({ ...cake, type: 'Teaware' }, 'mark', '7572')).toBe(false);
+    const html = render('/wisdom/mark/7572', [cake, tea({ id: 'other', givenName: 'Another tea', productName: 'Another tea' })]);
+    expect(html).toContain('Available teas');
+    expect(html).toContain('2005 Menghai 7572 Ripe Cake');
+    expect(html).not.toContain('Another tea');
+    expect(render('/wisdom/mark/7572', [])).not.toContain('Available teas');
+  });
+
+  it('lists a style\'s teas', () => {
+    const mandarin = tea({ id: 'xqg', type: 'Shou', givenName: 'Xiao Qing Gan mandarin puerh', productName: 'Xiao Qing Gan mandarin puerh' });
+    const style = resolveRecord(publicProductToInventoryItem(mandarin)).style;
+    expect(style).toBeTruthy();
+    const html = render(`/wisdom/style/${style!.id}`, [mandarin]);
+    expect(html).toContain('Available teas');
+    expect(html).toContain('Xiao Qing Gan mandarin puerh');
   });
 });
 

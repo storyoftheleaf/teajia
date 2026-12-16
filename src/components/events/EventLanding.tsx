@@ -1087,6 +1087,13 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
           {/* Closed / archived, recap link + interest capture */}
           {showInterestOnly && (
             <div className="max-w-xs mx-auto space-y-5">
+              {/* Your own seat at a finished sit: the way back to your teas, photographs and note. */}
+              {isCompleted && !isCancelled && myAttendee?.status === 'confirmed' && (myAttendee.magic_token || myAttendee.magicToken) && (
+                <Link to={`/m/${encodeURIComponent(myAttendee.magic_token || myAttendee.magicToken)}`}
+                  className="btn-secondary tap-target w-full" data-testid="my-after-sit">
+                  After the sit
+                </Link>
+              )}
               {/* Recap link, shown for completed events */}
               {isClosed && slug && (
                 <button
