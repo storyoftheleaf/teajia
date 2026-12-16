@@ -29,7 +29,7 @@ export interface TeaFactsHead {
   area?: string;
   /** The tea's name in characters, moved here from the plate. */
   chinese?: string;
-  /** The name read aloud, shown above the characters when no region heads the box. */
+  /** The name read aloud (pinyin), set just above its characters; the plate keeps Adrian's own name. */
   name?: string;
   /** What sets the tea apart, beside the year (definingFigure's ladder): { value: 'Wild', label: 'trees' }.
    *  `to` is its Wisdom page; `words` are how the line says the plant, linked there too. */
@@ -112,7 +112,7 @@ export function TeaFactsBox({ facts, summary, title, head: headGiven, cup }: {
         <div className="tea-facts__head">
           {region && <p className="tea-facts__place" data-fact="region"><FactValue fact={region} /></p>}
           {head.area && <p className="tea-facts__area tea-facts__label">{head.area}</p>}
-          {!region && head.chinese && head.name && <p className="tea-facts__area tea-facts__label" data-fact="name">{head.name}</p>}
+          {head.name && <p className="tea-facts__name" data-fact="name">{head.name}</p>}
           {head.chinese && <p className="tea-facts__han font-calligraphy" lang="zh">{head.chinese}</p>}
         </div>
       )}
@@ -120,7 +120,7 @@ export function TeaFactsBox({ facts, summary, title, head: headGiven, cup }: {
         <dl className="tea-facts__figures">
           {figures.map(figure => (
             <div key={figure.key} data-fact={figure.key}>
-              <dt className="sr-only">{figure.key === 'vintage' ? 'Vintage' : figure.key === 'plant' ? 'The plant' : 'Form'}</dt>
+              <dt className="sr-only">{figure.key === 'vintage' ? 'Vintage' : figure.key === 'plant' ? 'What sets it apart' : 'Form'}</dt>
               <dd className="tea-facts__figure">{figure.value}</dd>
               {figure.label && <dd className="tea-facts__label">{figure.label}</dd>}
             </div>

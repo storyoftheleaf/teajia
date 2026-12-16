@@ -148,7 +148,9 @@ export const AlcoveIdentityHeader: React.FC<AlcoveIdentityHeaderProps> = ({
   // that kind in Chinese. Its class ("Dark") is set into the head of the
   // plaque's border line and its year into the foot. No photograph ever sits in
   // the plaque.
-  const plateKind = title === productName ? '' : productName.trim();
+  // On a tea's own page the name read aloud sits in the facts box, just above
+  // its characters, so the plate carries only the name Adrian gave it (2026-12-16).
+  const plateKind = title === productName || (onProductPlate && item.category === 'tea') ? '' : productName.trim();
 
   return (
     <header
