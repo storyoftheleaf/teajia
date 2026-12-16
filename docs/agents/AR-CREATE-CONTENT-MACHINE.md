@@ -53,6 +53,7 @@ All on the connector (`https://api.teajia.com/mcp`), signed-in scope, with the k
 - **`list_kept`** (read only): `{waiting: true (default), limit ≤ 200}`. Waiting items come oldest first, so AR Create pulls in order.
 - **`mark_kept_taken`** (preview, then confirm): `{kept_id, ar_source_id, ar_source_hash}`. Teajia drops its copy of the words and link and keeps only the trace. Pull, never push: AR Create runs `teajia check`, takes, marks.
 - **`offer_photograph`** (preview, then confirm): `{product_id, image_url | image_base64, mime_type, share: offered (default) | private, ar_source_id, ar_source_hash}`. The photo goes to the shop's offered pile in its true colour (full and small sizes made by Teajia), shows on the tea page to the person who offered it, and Adrian places or passes it from the offered photographs place he already has (`set_photograph_use`). That place is his "bump up and off".
+- **`offer_tea_note`** (preview, then confirm): `{product_id, words, ar_source_id, ar_source_hash}`. His own words on a tea, kept as a new sitting in his own tasting journal for it, seen by him alone. He bumps it up by sharing the tasting; the shop stars it onto the tea page (`list_tasting_excerpts`, `approve_tasting_excerpt`). Use this, not `set_curator_notes`, which is public at once.
 - **`create_article_draft`** gains optional `ar_source_id` and `ar_source_hash`.
 - Every piece AR Create hands over with an AR source is recorded in `ar_handoffs` (`teajia_kind`, `teajia_id`, `ar_source_id`, `ar_source_hash`), so either side can trace a piece back.
 
