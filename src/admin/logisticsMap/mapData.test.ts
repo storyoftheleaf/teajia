@@ -81,6 +81,7 @@ describe('logistics map data', () => {
       { kind: 'post', name: 'Pos Indonesia', cost: null, days: '12 days', min: null, challenge: 'Paused in 2025' },
     ]);
     expect(parseLane('---\nid: x\nb: us\ntea: perhaps\n---\nNotes')).toMatchObject({ id: 'x', tea: 'unknown', status: 'unknown', note: 'Notes' });
+    expect(parseLane('---\nid: z\nb: australia\nmin_order: A$100 an order\n---\n')?.minOrder).toBe('A$100 an order');
   });
 
   it('puts each route on its lane, and draws lanes nobody ships on yet', () => {

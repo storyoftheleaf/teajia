@@ -21,6 +21,8 @@ export interface Lane {
   tea: GoodsAnswer; teaware: GoodsAnswer;
   carrier: string | null; allIn: string | null; days: string | null; cost: string | null;
   duty: string | null; paperwork: string | null; next: string | null;
+  /** Smallest order worth sending along this lane, in plain words (e.g. A$150 an order). */
+  minOrder: string | null;
   ways: LaneWay[];
   note: string;
 }
@@ -60,6 +62,7 @@ export function parseLane(raw: string): Lane | null {
     tea: pick(head.tea, ANSWERS, 'unknown'), teaware: pick(head.teaware, ANSWERS, 'unknown'),
     carrier: text('carrier'), allIn: text('all_in'), days: text('days'), cost: text('cost'),
     duty: text('duty'), paperwork: text('paperwork'), next: text('next'),
+    minOrder: text('min_order'),
     ways,
     note: m[2].trim(),
   };

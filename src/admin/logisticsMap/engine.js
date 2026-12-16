@@ -134,7 +134,7 @@ color:var(--lm-ink);font-family:var(--lm-fb);font-size:var(--lm-px-15);line-heig
 .lmx .lm-pass>.lm-sub{margin:6px 0 18px}
 .lmx .lm-brd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;border-top:1px solid var(--lm-line2);border-bottom:1px solid var(--lm-line);padding:var(--lm-px-10) 0;margin-bottom:22px;font-size:var(--lm-px-14)}
 .lmx .lm-brd i{display:block;margin-bottom:3px}
-.lmx .lm-brd>div:first-child{grid-column:1/-1}
+.lmx .lm-brd>div:first-child,.lmx .lm-brd>div:nth-child(4){grid-column:1/-1}
 .lmx .lm-leg{position:relative;padding:0 0 var(--lm-px-24) var(--lm-px-22);border-left:1px solid var(--lm-line2);margin-left:5px}
 .lmx .lm-leg.lm-end{border-left-color:transparent;padding-bottom:0}
 .lmx .lm-leg::before{content:"";position:absolute;left:-5.5px;top:2px;width:10px;height:var(--lm-px-10);border-radius:50%;background:var(--lm-panel);border:1px solid var(--lm-ink)}
@@ -401,7 +401,7 @@ export function mountLogisticsMap(el,data,opts){
  const v=x=>x?esc(x):tick;
  function passHTML(){const l=Ln(ui.lane);if(!l)return'';const ans=laneAns(l),ws=l.ways||[];
   return'<aside class="lm-pass" data-lm="pass"><h3>'+esc(l.from)+' → '+esc(l.to)+'</h3><p class="lm-sub">'+STATUS[l.status]+' · '+what(l).replace(/<\/?b>/g,'')+'</p>'+
-  '<div class="lm-brd">'+[['Carried by',l.carrier],['Days',l.days],['Cost',l.cost]].map(x=>'<div><i class="lm-caps">'+x[0]+'</i><span>'+v(x[1])+'</span></div>').join('')+'</div>'+
+  '<div class="lm-brd">'+[['Carried by',l.carrier],['Days',l.days],['Cost',l.cost]].concat(l.minOrder?[['Smallest order',l.minOrder]]:[]).map(x=>'<div><i class="lm-caps">'+x[0]+'</i><span>'+v(x[1])+'</span></div>').join('')+'</div>'+
   '<div class="lm-leg"><h4 class="lm-caps">Leaves '+esc(l.from)+' · '+(ws.length?ws.length+(ws.length===1?' way':' ways'):'no way recorded yet')+'</h4>'+
    (ws.length?'<div class="lm-tt"><div class="lm-tt-h"><span>Way</span><span>Cost</span><span>Days</span><span>Minimum</span></div>'+ws.map(w=>'<div class="lm-tt-r" style="--c:var(--lm-'+(WAYCOL[w.kind]||'none')+')"><span>'+esc(w.name)+'<small>'+(WAYWORD[w.kind]||'')+'</small></span><span data-l="Cost">'+v(w.cost)+'</span><span data-l="Days">'+v(w.days)+'</span><span data-l="Minimum">'+v(w.min)+'</span>'+(w.challenge?'<p>'+esc(w.challenge)+'</p>':'')+'</div>').join('')+'</div>':'')+
    '</div>'+
