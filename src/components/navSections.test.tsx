@@ -186,7 +186,9 @@ describe('with the new bar on', () => {
     const lit = (path: string, search: string) => words.filter(w => barSectionActive(w, path, 'EVENTS', search)).map(w => w.id);
     expect(lit('/people/adrian/pay', '?reference=TJB-1&tea=abc')).toEqual(['shop']);
     expect(lit('/c/tias-teas', '?tea=abc')).toEqual(['shop']);
-    expect(lit('/people/adrian/pay', '?reference=TJB-1')).toEqual(['table']);
+    // An invoice or pay page is the shop's, with or without a tea open (Adrian, 2026-12-16).
+    expect(lit('/people/adrian/pay', '?reference=TJB-1')).toEqual(['shop']);
+    expect(lit('/people/adrian/pay', '')).toEqual(['shop']);
     expect(lit('/people/adrian', '?tea=abc')).toEqual(['table']);
   });
 });
