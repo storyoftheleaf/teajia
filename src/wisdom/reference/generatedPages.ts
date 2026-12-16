@@ -2739,7 +2739,6 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "参香",
       "classOf": "any",
       "sourceIds": [
-        "ginseng-enwiki",
         "global-tea-hut-2017-03-p41",
         "global-tea-hut-2017-05-p17",
         "global-tea-hut-2017-11-p49",
@@ -2789,21 +2788,6 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "global-tea-hut-2017-11-p49"
           ]
-        },
-        {
-          "key": "definition-tcm",
-          "label": "A tonic, slowly",
-          "text": "Chinese medicine has long ranked ginseng first among tonics. Li Shizhen's Compendium of Materia Medica of 1596 called it a superior tonic, given to the chronically ill and the convalescent rather than as a cure-all. Old tea earns the comparison in the same tradition, which counts young raw pu'er as cold and bitter and holds that the years turn that cold into a soft warmth.",
-          "sourceIds": [
-            "ginseng-enwiki",
-            "global-tea-hut-2017-05-p17"
-          ]
-        },
-        {
-          "key": "definition-thought",
-          "label": "A scent named for a medicine",
-          "text": "Ginseng is the root Chinese medicine prizes for slow strength rather than quick effect. To call an old tea's scent ginseng is to say the same of the tea: what it has, it gathered over years.",
-          "sourceIds": []
         }
       ]
     },
@@ -4485,15 +4469,6 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2023-12-12",
       "url": "https://www.frontiersin.org/articles/10.3389/fmicb.2023.1287802/full"
-    },
-    {
-      "sourceId": "ginseng-enwiki",
-      "publisher": "English Wikipedia",
-      "publisherRoleLabel": "Encyclopedia",
-      "title": "Ginseng",
-      "author": "",
-      "publishedDate": "",
-      "url": "https://en.wikipedia.org/wiki/Ginseng"
     },
     {
       "sourceId": "global-tea-hut-2012-11-p26",

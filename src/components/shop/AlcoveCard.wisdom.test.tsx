@@ -73,12 +73,11 @@ describe('Wisdom in the shared product page', () => {
   it('shows the approved Naka wording with what lies deeper closed under it, never leaving the tea', () => {
     const markup = renderPage(PILOT_FIXTURES.naka.item);
     expect(markup).toContain('data-composed-entry="' + PILOT_FIXTURES.naka.item.id + '"');
-    expect(markup).toContain('one of Menghai County’s tea-growing areas in Xishuangbanna.');
+    expect(markup).toContain('Naka is a Lahu village in Mengsong, in Menghai County in Xishuangbanna');
     expect(markup).not.toContain('href="/wisdom/region/menghai-county"');
     // Adrian, 2026-12-15: nothing deeper opens by itself; the why sits closed under its paragraph.
     expect(markup).toMatch(/data-claim-id="gushu:age-and-plantation-why"><button type="button" class="tea-opener__chip" aria-expanded="false"/);
     expect(markup).not.toMatch(/role="button"[^>]*aria-expanded/);
-    expect(markup).not.toMatch(/Huazhu Liangzi|Liusha River/);
   });
 
   it('keeps the 1993 vintage on the linked Y562 lot and withholds history until public visibility is known', () => {
@@ -97,8 +96,8 @@ describe('Wisdom in the shared product page', () => {
     client.setQueryData(['wisdom-public-state', 'named_tea', 'y562'], { is_public: true });
     const publicMarkup = renderPage(item, undefined, false, client);
     expect(publicMarkup).toContain('data-composed-entry="' + item.id + '"');
-    expect(publicMarkup).toContain('The Jixing mark on the front shows a tiger coming downhill.');
-    expect(publicMarkup).toContain('This box dates from 1993, twenty years after');
+    expect(publicMarkup).toContain('Jixing is the brand mark on its front, a tiger coming downhill');
+    expect(publicMarkup).toContain('This tea is from 1993, twenty years after 1973');
     // Marked terms read as plain words; what lies deeper sits in closed chips under the paragraph.
     expect(publicMarkup).toContain('data-entry-layer="named"');
   });

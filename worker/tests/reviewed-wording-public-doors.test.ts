@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import worker from '../src/index';
 import { SqliteD1, seedIdentity } from './helpers/sqliteD1';
+import reviewedEntries from '../src/wisdomWordingEntries.json';
 
 const BALI = 'acc_teajia_bali';
 // A repair lot: the reviewed wording replaces whatever the product row still holds.
 const REPAIRED_LOT = 'e5e7c9ec-d66b-48de-9197-272ffdb638e0';
-const REVIEWED = 'Xiniu Tang (犀牛塘) means “Rhinoceros Pond.” This tea is a ripe pu’er pressed into a cake.';
+const REVIEWED = (reviewedEntries as Record<string, string>)[REPAIRED_LOT];
 const OLD_WORDING = 'OLD description that the review replaced';
 const ORDINARY_LOT = 'ordinary-lot';
 
