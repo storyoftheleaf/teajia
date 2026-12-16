@@ -2832,11 +2832,25 @@ const handleGoogleCallback: Handler = async (request, env) => {
     if (user) {
       // A verified email can attach a first Google login. It must not replace
       // an existing binding, including either subject in a linked pair.
+      // A row whose email was never proven (a sign-up nobody finished, a
+      // guest made by a join code) may have been started by someone else in
+      // this person's name. Google has now proven the address, so the row is
+      // theirs, and nothing the stranger holds comes with it: the password is
+      // dropped, sessions already out are ended, and the unfinished sign-up
+      // code is spent. A shop's invitation link is left working (it lives in
+      // password_reset_tokens). A row already proven keeps its password.
       const attached = await env.DB.prepare(
-        `UPDATE users SET google_id = ?, email_verified_at = COALESCE(email_verified_at, datetime('now'))
+        `UPDATE users SET google_id = ?,
+           password_hash = CASE WHEN email_verified_at IS NULL THEN '' ELSE password_hash END,
+           session_version = session_version + CASE WHEN email_verified_at IS NULL THEN 1 ELSE 0 END,
+           email_verified_at = COALESCE(email_verified_at, datetime('now'))
          WHERE id = ? AND google_id IS NULL AND ${independentLogin}`
       ).bind(gUser.id, user.id).run();
       if (!attached.meta.changes) return errRedirect('account_error');
+      if (!user.email_verified_at) {
+        await env.DB.prepare("UPDATE identity_email_verifications SET consumed_at = datetime('now') WHERE user_id = ? AND consumed_at IS NULL").bind(user.id).run();
+      }
+      user = await env.DB.prepare('SELECT * FROM users WHERE id = ?').bind(user.id).first() as any;
     }
   }
   if (!user) {
