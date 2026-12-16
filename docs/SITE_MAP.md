@@ -117,7 +117,7 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 | `/session/:id` | SessionPage | Once completed, a link to Your tastings (`/account/journal`); nothing is added while people sit |
 | `/join` | JoinPage |  |
 | `/join/:code` | JoinPage |  |
-| `/t/:token` | redirect to `/account/sits` (2026-12-16) |  |
+| `/t/:token` | TableCardPage |  |
 | `/u/:slug` | ShelfPage |  |
 | `/find-a-table` |  | redirect to `/tea-houses` (2026-12-15) |
 | `/tea-houses/visit` | redirect to `/tea-houses` (2026-12-16) | Behind `TEA_HOUSES_OPEN` |
@@ -430,7 +430,7 @@ All public (no auth required).
 | `/share/:token` | Social proof / attestation card | WIRED |
 | `/c/:slug` | Public collection by slug | WIRED |
 | `/session/:id` | Gathering detail by ID | WIRED |
-| `/t/:token` | Opens Your tables (old table-card page retired 2026-12-16) | REDIRECT |
+| `/t/:token` | Guest feedback at the table, from the Tea Compass feedback QR | WIRED |
 | `/journey` | Public journey view (deprecated; see /account/sits) | WIRED |
 | `/compass` | Tea preference quiz (member-gated) | WIRED (sync: PARTIAL) |
 

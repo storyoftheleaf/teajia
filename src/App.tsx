@@ -128,6 +128,7 @@ const HostedTablePage = lazyWithRetry(() => import('./pages/HostedTablePage'));
 const PourInvitePage = lazyWithRetry(() => import('./pages/PourInvitePage'));
 const SessionPage = lazyWithRetry(() => import('./pages/SessionPage'));
 const JoinPage = lazyWithRetry(() => import('./pages/JoinPage'));
+const TableCardPage = lazyWithRetry(() => import('./pages/TableCardPage'));
 const TeaTagScanPage = lazyWithRetry(() => import('./pages/TeaTagScanPage'));
 const ShelfPage = lazyWithRetry(() => import('./pages/ShelfPage'));
 const EventsPage = lazyWithRetry(() => import('./pages/EventsPage'));
@@ -1328,7 +1329,7 @@ const AppContent = () => {
                 <Route path="/session/:id" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><SessionPage /></Suspense></ErrorBoundary>} />
                 <Route path="/join" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><JoinPage /></Suspense></ErrorBoundary>} />
                 <Route path="/join/:code" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><JoinPage /></Suspense></ErrorBoundary>} />
-                <Route path="/t/:token" element={<Navigate to="/account/sits" replace />} />
+                <Route path="/t/:token" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><TableCardPage /></Suspense></ErrorBoundary>} />
                 {/* A printed tea tag's QR (HTTPS://TEAJIA.COM/Q/V1T10): opens the tea in Curate. */}
                 <Route path="/q/:code" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><TeaTagScanPage /></Suspense></ErrorBoundary>} />
                 {/* Stock spine step 5: standalone public shelf. /u/ avoids the /t/:token collision. */}
