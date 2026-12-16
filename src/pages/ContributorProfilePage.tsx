@@ -375,7 +375,7 @@ export default function ContributorProfilePage() {
     <PeopleRoot rootRef={rootRef} testId="creator-profile">
       <StickyChrome>
         {/* Canvas version 28: the person's name, small, in place of an issue number. Nothing on the page numbers them. */}
-        <PeopleNav eyebrow={data.display_name} eyebrowTone="sec" progress={progress} backTo="/people" />
+        <PeopleNav eyebrow={data.display_name} eyebrowTone="sec" progress={progress} backTo="/people" returns />
       </StickyChrome>
       <article className="relative z-[1] mx-auto w-full max-w-2xl pb-nav-gap-lg">
 
