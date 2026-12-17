@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:53:10.776Z",
+  "composedAt": "2026-12-16T15:34:26.113Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,20 +11,32 @@
     "form": "Bag",
     "year": 1970,
     "origin": "Beipu, Hsinchu, Taiwan",
-    "stockGrams": null,
-    "pricePerGramUsd": null,
-    "tags": []
+    "stockGrams": 290,
+    "pricePerGramUsd": 1.42,
+    "tags": [
+      "aged roast",
+      "dried fruit",
+      "woody sweetness",
+      "smooth finish"
+    ]
   },
   "entry": {
     "productId": "47e229d2-4a48-4f42-88bc-a31f20be85ae",
     "paragraphs": [
       {
         "layer": "place",
-        "text": "[Beipu](beipu:where-it-is) is a Hakka township in the south-west of Hsinchu County, in low hill country between the central mountains and the coastal plain, well below the high-mountain oolong gardens. Tea here is a [Hakka trade](hsinchu:hakka): local families grow the leaf, make it and sell it, and on many farms the craft has passed down through generations. The township is counted among the core places for [Oriental Beauty](beipu:known-for), but a label that names Beipu [names a township](beipu:in-hsinchu), not a style."
+        "label": "The place",
+        "text": "This oolong was grown in [Beipu](beipu:where-it-is), a township in the south-west of Hsinchu County, in the low hill country of north-western Taiwan between the central mountains and the coastal plain. It lies well below the high-mountain oolong areas, and the tea here is Hakka farmers’ tea: [Hakka families](hsinchu:hakka) grow the leaf, make it and sell it, on many farms passed down through generations, with family tea making reaching back to the Japanese period. Beipu is known above all for [Oriental Beauty](beipu:known-for), the heavily oxidised oolong made from shoots a small green leafhopper has bitten, and it is counted among that tea’s core places with neighbouring Emei. Its name on a tea tells you the township where the leaf grew."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "The plants and the craft of [Taiwan oolong](taiwan-oolong:definition) came across the strait from Fujian with the island’s settlers, and on one small island they grew into several distinct styles. [In the 1860s](taiwan-oolong:history) the Scottish merchant John Dodd, working with the Taipei merchant Li Chunsheng, sold the island’s oolong abroad as Formosa Oolong, and tea stayed one of Taiwan’s leading exports through the Japanese period."
       },
       {
         "layer": "age",
-        "text": "This [oolong](oolong:definition), a partly oxidised tea that sits between green and red, was made in 1970. Taiwan has a long habit of keeping oolong for years as [lao cha](taiwan-oolong:ageing), old tea. Keepers roast it again at low heat from time to time to drive out the moisture it takes in. No standard says when an oolong becomes old, and those who give a figure put it between ten and thirty years. At fifty-six years, this tea is well beyond either figure."
+        "label": "The years",
+        "text": "Made in 1970, this tea is fifty-six years old. Taiwan has its own tradition of keeping oolong for years, called [lao cha, old tea](taiwan-oolong:ageing). The tea chosen for keeping starts well roasted and dry, and keepers roast it again at low heat from time to time to drive out the moisture it takes in, judging for themselves how often. No standard says how many years make an oolong old. Those who give a figure put it somewhere between ten and thirty years, and this one is well past both."
       }
     ],
     "notice": {
@@ -33,6 +45,8 @@
       "text": "A smooth, mellow, thick cup with little astringency, often plum or prune, sometimes something like medicinal herbs or ginseng, and an amber to red-brown liquor."
     },
     "missing": [
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -51,11 +65,11 @@
       "rev": 1
     },
     {
-      "claimId": "beipu:in-hsinchu",
+      "claimId": "taiwan-oolong:definition",
       "rev": 1
     },
     {
-      "claimId": "oolong:definition",
+      "claimId": "taiwan-oolong:history",
       "rev": 1
     },
     {
@@ -68,6 +82,12 @@
     }
   ],
   "problems": [],
-  "unsupported": [],
-  "approvedAt": "2026-11-27T04:16:50.893Z"
+  "unsupported": [
+    {
+      "sentence": "Beipu is known above all for Oriental Beauty, the heavily oxidised oolong made from shoots a small green leafhopper has bitten, and it is counted among that tea's core places with neighbouring Emei and Zhudong.",
+      "words": "neighbouring Emei and Zhudong",
+      "why": "The claims say Emei and Beipu are neighbouring townships; nothing says Zhudong neighbours Beipu (Zhudong is only named as an Oriental Beauty area and core place)."
+    }
+  ],
+  "approvedAt": "2026-12-16T15:34:44.797Z"
 }

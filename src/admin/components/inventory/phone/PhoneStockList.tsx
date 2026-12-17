@@ -1,4 +1,5 @@
 import '../../../../styles/manage-rooms.css';
+import { WrittenMark } from '../WrittenMark';
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '../../../../components/shared/Button';
 import { SupplierLine } from '../../../../components/shared/SupplierLine';
@@ -381,6 +382,7 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
                           </>;
                         })()}
                         {comingQty > 0 && <span className="shrink-0 text-tea-gold-lt">· +{fmtNum(comingQty)}</span>}
+                        <WrittenMark product={p} />
                       </span>
                     </span>
                     <span className={`${NUM} font-mono text-ui-13 tracking-tight tabular-nums ${qtyTone}`}>{isTeaware(p) ? (p.quantityUnits == null ? '—' : qty) : qty.toLocaleString('en-US')}</span>

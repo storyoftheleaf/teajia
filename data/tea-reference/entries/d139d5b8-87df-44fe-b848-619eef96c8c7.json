@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-25T15:50:19.745Z",
+  "composedAt": "2026-12-16T15:34:26.142Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": 1980,
     "origin": "Lincang, Yunnan, China",
     "stockGrams": 340,
-    "pricePerGramUsd": 0.89,
+    "pricePerGramUsd": 0.86,
     "tags": [
       "distinct bitterness",
       "wild berry",
@@ -24,12 +24,14 @@
     "productId": "d139d5b8-87df-44fe-b848-619eef96c8c7",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "A cake of [raw pu’er](sheng:identity) made from purple-leaf tea grown in Lincang, Yunnan. The leaf was [dried in the sun](sheng:making) as maocha, then compressed into this cake."
+        "layer": "type",
+        "label": "The making",
+        "text": "This is a cake of [raw pu'er](sheng:identity) from Lincang, in Yunnan, made in 1980. As sheng, it was never given the fast fermentation that makes shou. The leaf was [fried in a wok and dried in the sun](sheng:making) into maocha, the rough tea, and because the wok heat leaves some of the leaf's own activity alive, the tea keeps changing for years. The maocha was then [pressed into a cake](sheng:pressing). Pressing began so tea could travel on pack animals along the old trade routes, and how large and tight a pressing is also decides how fast it changes."
       },
       {
         "layer": "type",
-        "text": "Because the leaf is fried in the wok but never hot-air dried afterwards, some of its own activity survives, and that is what lets a cake keep changing for years. How fast it moves depends on where it is kept: warm, humid stores change raw pu’er quickly, while cool, dry ones slow it and keep it brighter, so [storage](sheng:storage) becomes part of each cake’s history."
+        "label": "The years",
+        "text": "At forty-six years, this cake is well past any line the trade draws for [aged raw pu'er](sheng:ageing): some count from ten years, many wait for twenty or more. Over that kind of span a raw pu'er moves in the cup from pale gold toward amber and then red. Because sheng changes slowly in storage rather than in a pile, the [decades it has been kept](sheng:aging) are part of this cake's own history. It was made at the start of the 1980s, and through that decade and the next [collectors](sheng:history-modern), led at first by Taiwan, came looking for aged raw pu'er. In Chinese medicine, [young raw pu'er counts as cold](sheng:ageing-tcm), and years of slow change are said to turn that cold into a soft warmth."
       }
     ],
     "notice": {
@@ -39,6 +41,8 @@
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -53,8 +57,24 @@
       "rev": 1
     },
     {
-      "claimId": "sheng:storage",
+      "claimId": "sheng:pressing",
       "rev": 1
+    },
+    {
+      "claimId": "sheng:ageing",
+      "rev": 1
+    },
+    {
+      "claimId": "sheng:aging",
+      "rev": 1
+    },
+    {
+      "claimId": "sheng:history-modern",
+      "rev": 1
+    },
+    {
+      "claimId": "sheng:ageing-tcm",
+      "rev": 2
     },
     {
       "claimId": "sheng:notice-aged",
@@ -62,6 +82,12 @@
     }
   ],
   "problems": [],
-  "unsupported": [],
-  "approvedAt": "2026-11-25T23:18:55.087Z"
+  "unsupported": [
+    {
+      "sentence": "...because the wok heat leaves some of the leaf's own activity alive, the tea keeps changing for decades.",
+      "words": "keeps changing for decades",
+      "why": "The making claim says the surviving activity lets the tea keep changing 'for years'; 'decades' is a longer span than any claim states."
+    }
+  ],
+  "approvedAt": "2026-12-16T15:34:48.077Z"
 }

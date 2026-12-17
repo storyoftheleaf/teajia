@@ -2,6 +2,7 @@ import { inwardOrdersPaused } from '../../shared/catalog/inwardOrders';
 import { inventoryTeaType } from '../wisdom/vocabulary';
 import type { Product } from './types';
 import { storedRatePerKg } from '../lib/shippingRate';
+import WRITTEN_ON from '../../shared/needsYou/wisdomWrittenOn.json';
 
 export function normalizeAdminProductTastingSource(value: unknown): Product['tastingSource'] | undefined {
   return value === 'owner' || value === 'community' || value === 'source' || value === 'common'
@@ -98,6 +99,7 @@ export function mapAdminProduct(p: any): Product {
         experience: p.experience || '',
         recheckStock: !!p.recheck_stock,
         stockVerifiedAt: p.stock_verified_at || null,
+        writtenOn: (WRITTEN_ON as Record<string, string>)[p.id] ?? null,
         tasting: p.tasting && typeof p.tasting === 'object' ? p.tasting : undefined,
         tastingSource: normalizeAdminProductTastingSource(p.tasting_source),
         sourceCompassEntryId: p.source_compass_entry_id || undefined,

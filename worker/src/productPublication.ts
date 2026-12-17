@@ -42,7 +42,7 @@ export function publicationPatchFromColumns(body: ProductColumns): Partial<Publi
   };
 }
 
-async function checkCandidate(env: PublicationEnv, accountId: string, product: ProductColumns): Promise<PublicationRefusal | null> {
+async function checkCandidate(env: PublicationEnv, accountId: string, product: ProductColumns, requireCount = false): Promise<PublicationRefusal | null> {
   let price = numericColumn(product.fixed_retail_price_usd);
   if (product.fixed_retail_price_usd == null) {
     const { results } = await env.DB.prepare('SELECT currency, rate_to_usd FROM exchange_rates')
@@ -58,6 +58,7 @@ async function checkCandidate(env: PublicationEnv, accountId: string, product: P
     retailPrice: price,
     onHand: countedQuantity(product),
     stockKnownAt: product.stock_known_at,
+    ...(requireCount && product.type !== 'Teaware' ? { countedAt: product.stock_verified_at } : {}),
   }, incomingQuantity(product));
 }
 
@@ -95,7 +96,10 @@ export async function checkProductPublication(
     status: product.status, isPublic: Boolean(product.is_public), shownInShop: Boolean(product.shown_in_shop),
   }, patch)) {
     // Pricing and status can be edited together; assert the stored snapshot but review the result of the edit.
-    const refusal = await checkCandidate(env, accountId, { ...product, ...pricingEdits });
+    // A tea already in stock goes live only once it has been counted by hand
+    // (Adrian, 2026-12-16). A new record made public at creation keeps the
+    // recorded-number rule: it has no shelf yet to count.
+    const refusal = await checkCandidate(env, accountId, { ...product, ...pricingEdits }, true);
     const displayWhileAwaitingCount = ownerShopVisibility && patch.shownInShop === true
       && product.status === 'Active' && Boolean(product.is_public) && !product.shown_in_shop
       && inwardOrdersPaused(accountId, product) && incomingQuantity(product) === 0

@@ -28,7 +28,8 @@ for (const [page, pattern, limit] of [
   ['Shell', /^index\.html$/, 350],
   ['Read', /^src\/pages\/read\/ReadIndex\.tsx$/, 365],
   ['Shop', /(?:^_Shop-|^src\/components\/Shop\.tsx$)/, 450],
-  // Wisdom pages and claims load after the page (src/wisdom/reference/wisdomData.ts): 704 -> 519 KiB, 2026-12-16.
+  // Wisdom pages and claims load after the page (src/wisdom/reference/wisdomData.ts): 704 -> 519 KiB, 2026-12-16;
+  // composed entries joined them the same day: 532 -> 442 KiB.
   ['Product', /^src\/pages\/ProductPage\.tsx$/, 530],
   ['Manage', /(?:^_AdminApp-|^src\/admin\/AdminApp\.tsx$)/, 380],
 ]) {

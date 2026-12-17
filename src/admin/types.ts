@@ -82,6 +82,8 @@ export interface Product {
   lowStockThreshold: number;
   recheckStock?: boolean; // Flag to revisit stock count when unknown
   stockVerifiedAt?: string | null; // ISO timestamp of last physical stock verification
+  /** The day its writing was done to the schema (shared/needsYou/wisdomWrittenOn.json), or null. */
+  writtenOn?: string | null;
   description: string;
   tastingNotes: string[];
   imageUrl: string;

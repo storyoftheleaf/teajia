@@ -30,7 +30,7 @@ the cost, the amount, his words, his photos, and the seller's answers.
 | 5b The writing | The tea told through the schema: its composed entry, its ladders, chips and box | [TEA_LADDERS.md](../TEA_LADDERS.md), [the schema](../PRODUCT_DESCRIPTION_STYLE.md#the-listing-part-by-part-the-schema) |
 | 6 His words | Three versions of his story, built first from what he already said about it (Curate notes from the stand or the tasting), tasting words | [tea-story skill](../../.claude/skills/tea-story/SKILL.md) |
 | 7 Photos | Every photo he sent of the tea, never the seller's bag | tea-story step 5 |
-| 8 Publish | Only once its entry is shipped; on his yes; live link back with T code, total and place | tea-story step 6 |
+| 8 Publish | Only once its entry is shipped and the tea is counted by hand (`count_stock` with its place; an arrival is not a count, Adrian 2026-12-16); on his yes; live link back with T code, total and place | tea-story step 6 |
 
 **The seller's bag is identification, nothing more (Adrian, 2026-12-16: "This is
 just how the tea seller bagged it when he sold it to me. You need to talk about the

@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:58:07.478Z",
+  "composedAt": "2026-12-16T15:34:26.153Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,24 +11,37 @@
     "form": "Loose",
     "year": 2015,
     "origin": "Yiwu, Yunnan, China",
-    "stockGrams": null,
-    "pricePerGramUsd": null,
+    "stockGrams": 100,
+    "pricePerGramUsd": 0.87,
     "tags": []
   },
   "entry": {
     "productId": "ba5a1e02-ac6f-4c5c-81bd-aed428034809",
     "paragraphs": [
       {
+        "layer": "type",
+        "label": "The strain",
+        "text": "This is [Yunnan white](yunnan-white:definition), white tea made from Yunnan's large leaf tea plants rather than from the small and medium leaf bushes of Fujian. It is mostly picked in spring, as buds or a bud with a few leaves, and unlike Fuding white tea it is mostly not sold by grade. The trade in it has [grown popular](yunnan-white:history) only in recent years, though local practice may be older."
+      },
+      {
+        "layer": "grade",
+        "label": "The grade",
+        "text": "Its Chinese name calls it 野生, ye sheng, which means [wild](wild:definition): leaf from tea trees that came up on their own in the forest and were never planted or tended. Very little leaf like that reaches the market. Ye sheng is a different thing from [ye fang](wild:ye-fang), planted trees that were later let go, with grasses growing up between them, though in English both are often sold as wild."
+      },
+      {
         "layer": "place",
-        "text": "This loose leaf comes from [Yiwu](greater-yiwu:where-it-is), in the north of Mengla County in Xishuangbanna, on the east side of the Lancang River. Yiwu is one of the old Six Famous Tea Mountains, and its town has long been where the tea of the surrounding villages is gathered and processed."
+        "label": "The place",
+        "text": "These trees grow around [Yiwu](greater-yiwu:where-it-is), in the north of Mengla County, the eastern county of Xishuangbanna in southern Yunnan, on the east side of the Lancang River, the upper Mekong. Yiwu is one of the old Six Famous Tea Mountains, and its town has long been where tea from the surrounding villages is gathered and made. Mahei, Mansa and Luoshuidong are among the villages nearby where old trees still grow."
       },
       {
         "layer": "type",
-        "text": "It is [Yunnan white](yunnan-white:definition), made from the province's large-leaf tea plants rather than the bush cultivars of Fujian. The leaf was only [withered and dried](yunnan-white:making). It was withered indoors or in shade and then dried by air. It was never heated to stop its change, never rolled, and never given the low final bake that Fujian white usually gets."
+        "label": "The making",
+        "text": "Like every white tea, the leaf is only withered and dried, never heated to stop its change and never rolled. In Yunnan the [withering](yunnan-white:making) is done indoors or in shade rather than in hot midday sun, and the leaf then dries in the air, without the final low bake that Fujian white tea usually gets. This lot was kept loose rather than pressed into a cake."
       },
       {
         "layer": "age",
-        "text": "Made in 2015, it has now been kept for eleven years. There is no settled view of how long Yunnan white should be kept. Some keep it for years, others prefer to drink it within a few, and nobody agrees on how it compares with [aged Fujian white](yunnan-white:ageing)."
+        "label": "The years",
+        "text": "The tea was made in 2015, eleven years ago. Yunnan white is [kept like Fujian white](yunnan-white:ageing), and some people keep it for years. There is no agreed view yet of how long it should be kept or how it compares with aged white tea from Fujian."
       }
     ],
     "notice": {
@@ -37,17 +50,31 @@
       "text": "Honey, dried fruit or jujube, something herbal and woody, a rounder, thicker body and a darker, redder liquor, with less lift in the aroma than a young tea."
     },
     "missing": [
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
-      "claimId": "greater-yiwu:where-it-is",
+      "claimId": "yunnan-white:definition",
       "rev": 1
     },
     {
-      "claimId": "yunnan-white:definition",
+      "claimId": "yunnan-white:history",
+      "rev": 1
+    },
+    {
+      "claimId": "wild:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "wild:ye-fang",
+      "rev": 1
+    },
+    {
+      "claimId": "greater-yiwu:where-it-is",
       "rev": 1
     },
     {
@@ -64,6 +91,12 @@
     }
   ],
   "problems": [],
-  "unsupported": [],
-  "approvedAt": "2026-11-27T04:17:08.383Z"
+  "unsupported": [
+    {
+      "sentence": "Its Chinese name calls it 野生, ye sheng, which means wild: leaf from tea trees that came up on their own in the forest and were never planted or tended.",
+      "words": "leaf from tea trees that came up on their own in the forest and were never planted or tended",
+      "why": "The claims say wild on a name is used loosely and the seller's word on its own does not say whether a tea is truly wild or from abandoned planted gardens. The sentence states as fact that this lot is truly wild forest leaf; the record only carries the name."
+    }
+  ],
+  "approvedAt": "2026-12-16T15:34:49.418Z"
 }

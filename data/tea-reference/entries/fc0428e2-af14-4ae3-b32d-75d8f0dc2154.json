@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-25T15:49:20.258Z",
+  "composedAt": "2026-12-16T15:34:26.149Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": 2007,
     "origin": "Yunnan, China",
     "stockGrams": 1000,
-    "pricePerGramUsd": 0.34,
+    "pricePerGramUsd": 0.31,
     "tags": [
       "dark earth",
       "aged sweetness",
@@ -26,11 +26,13 @@
     "paragraphs": [
       {
         "layer": "lot",
-        "text": "A cake of [raw pu’er](sheng:identity) from Yunnan, made in 2007 from sun-dried maocha and listed in the shop as humid-stored, the practice the trade calls [shi cang, or humid storage](sheng:storage). Raw pu’er changes partly through slow oxidation and partly through the work of microbes. Warmth and moisture speed both, so a humid store reaches in fewer years what a dry, cool one takes far longer to reach. In the twentieth century, merchants in Hong Kong, then pu’er’s great drinking market, kept their tea this way [to hasten its change](sheng:history). The trade still does not agree whether humid storage is a flaw or a style of its own."
+        "label": "The making",
+        "text": "This cake of [raw pu’er](sheng:identity) was made in Yunnan in 2007 and has been wet stored. Its leaf comes from Yunnan’s large-leaf tea trees and is fried in a wok to [kill the green](sheng:making), a heat that stops most of the leaf’s own enzymes but not all. Because the leaf is never hot-air dried afterwards, the activity that survives is what lets the tea keep changing for years. The rough tea, maocha, is then [pressed into a cake](sheng:pressing), and how tight and large the cake is decides how fast it ages."
       },
       {
         "layer": "age",
-        "text": "At nineteen years, this cake sits where the trade begins to argue about [aged raw pu’er](sheng:ageing). Some count from ten years, while many wait for twenty or more. Because raw pu’er is never put through shou’s rapid fermentation, its [storage belongs to its history](sheng:aging). A humid store is not a promise of quality."
+        "label": "The years",
+        "text": "Nineteen years have passed since this cake was made, which puts it close to where many in the trade say [aged raw pu’er](sheng:ageing) begins. Raw pu’er ages partly through slow oxidation and partly through the work of microbes, so heat and humidity decide how fast it changes. Wet storage means a humid, warm store, the [traditional storage](sheng:storage) of Hong Kong and Guangdong, and it changes a raw pu’er quickly, where a dry, cool store changes it slowly. In the twentieth century, when Hong Kong became pu’er’s great drinking market, merchants there kept it in [humid stores](sheng:history) on purpose to speed that change, and the trade still does not agree whether humid storage is a flaw or a style of its own."
       }
     ],
     "notice": {
@@ -40,6 +42,8 @@
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -47,6 +51,18 @@
   "claimUses": [
     {
       "claimId": "sheng:identity",
+      "rev": 1
+    },
+    {
+      "claimId": "sheng:making",
+      "rev": 1
+    },
+    {
+      "claimId": "sheng:pressing",
+      "rev": 1
+    },
+    {
+      "claimId": "sheng:ageing",
       "rev": 1
     },
     {
@@ -58,19 +74,11 @@
       "rev": 1
     },
     {
-      "claimId": "sheng:ageing",
-      "rev": 1
-    },
-    {
-      "claimId": "sheng:aging",
-      "rev": 1
-    },
-    {
       "claimId": "sheng:notice-aged",
       "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-25T23:18:54.809Z"
+  "approvedAt": "2026-12-16T15:34:49.091Z"
 }

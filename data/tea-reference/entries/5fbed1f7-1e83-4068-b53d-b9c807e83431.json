@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-25T15:51:58.386Z",
+  "composedAt": "2026-12-16T15:34:26.165Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": 2000,
     "origin": "Yunnan, China",
     "stockGrams": 310,
-    "pricePerGramUsd": 1.01,
+    "pricePerGramUsd": 0.97,
     "tags": [
       "concentrated bitterness converting to sweetness",
       "camphor",
@@ -25,11 +25,13 @@
     "paragraphs": [
       {
         "layer": "lot",
-        "text": "A [raw pu’er](sheng:identity) iron cake from 2000. Its leaf is Yunnan [maocha](sheng:making), dried in the sun and then [pressed hydraulically](sheng:pressing) until the cake is packed hard. Pressing began so tea would travel well on pack animals along the old trade routes. It also sets how fast a tea ages: a cake this tight changes slowly, and a looser one changes faster."
+        "label": "The making",
+        "text": "This is a cake of [raw pu’er](sheng:identity) from Yunnan, made in 2000. Its leaf was picked from Yunnan’s large-leaf tea trees, withered, fried in a wok to [kill the green](sheng:making), rolled and dried in the sun. The wok’s heat stops most of the leaf’s own enzymes but not all, and because the leaf is never hot-air dried afterwards, what survives is what lets the tea keep changing for years. [Pressing](sheng:pressing) began so the tea could travel on pack animals along the old trade routes, and it also sets the pace of ageing, since a tight, large cake changes more slowly than a loose or small one."
       },
       {
         "layer": "age",
-        "text": "At twenty-six years it is past both the ten years some count as [aged](sheng:ageing) raw pu’er and the twenty or more that many wait for. In a cake this dense the change is gradual, and [storage](sheng:storage) matters, because heat and humidity decide how quickly oxidation and microbes do their work."
+        "label": "The years",
+        "text": "Twenty-six years have passed since this cake was made. The trade does not agree where [aged](sheng:ageing) begins: some say ten years, many wait for twenty or more, so this cake has passed both marks. Raw pu’er changes partly through slow oxidation and partly through the work of microbes, so heat and humidity decide how fast it goes. The warm, humid stores of Hong Kong and Guangdong move it quickly, while [dry, cool stores](sheng:storage), with Kunming as the usual example, move it slowly, and the trade still argues whether humid storage is a flaw or a style of its own. That is why the place a cake has spent its years is [part of its history](sheng:aging), as much a part of how this one has grown as the year it was made."
       }
     ],
     "notice": {
@@ -39,6 +41,8 @@
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -65,11 +69,15 @@
       "rev": 1
     },
     {
+      "claimId": "sheng:aging",
+      "rev": 1
+    },
+    {
       "claimId": "sheng:notice-aged",
       "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-25T23:18:55.524Z"
+  "approvedAt": "2026-12-16T15:34:51.099Z"
 }
