@@ -7,7 +7,7 @@ import { ORDERS_PAUSED_MESSAGE } from '../../../lib/shopPurchase';
 import { useAppStore } from '../../../lib/store';
 import { AmountCellList, buildTeaAmountCells, TeaAmountList, type TeaAmountCell } from './TeaAmountList';
 import { Button } from '../../shared/Button';
-import { SaveCollectionPicker } from '../SaveCollectionPicker';
+import { CollectButton, SaveCollectionPicker } from '../SaveCollectionPicker';
 
 /**
  * The heart is Keep, the same action as the Keep button in the tea's box
@@ -404,6 +404,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
                 {...teaAmountProps}
                 variant={isLedger ? 'docked' : variant}
                 id={amountsId}
+                title={orderBar ? item.name : undefined}
                 inOrderLabel={inOrderGrams > 0 ? inOrderLabel : undefined}
                 stockSentence={reserveSentence}
               />
@@ -446,7 +447,14 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
       ) : isDocked && onChooseAmount ? (
         <div className="alcove-dock-strip" data-sold-out={dockedSoldOut || undefined} data-long-total={resolvedTotal(addTotalUsd).length > 6 || undefined}>
           {/* Keep and share come first on a phone; the desk puts them last. */}
-          {!(dockedSoldOut && isTea) && <div className="alcove-dock-icons flex shrink-0 items-center">
+          {/* A tea's bar has one Collect: keep it, put it in a collection or share it
+              (Adrian, 2026-12-17). Teaware keeps its heart and share. */}
+          {isTea && !dockedSoldOut && (
+            <CollectButton productId={item.id} name={item.name} kept={favorited} onShare={handleShare} shareCopied={shareCopied} className="alcove-dock-collect tap-target">
+              {favorited ? 'Kept' : 'Collect'}
+            </CollectButton>
+          )}
+          {!isTea && <div className="alcove-dock-icons flex shrink-0 items-center">
             <KeepHeart id={item.id} name={item.name} kept={favorited} toggle={toggleFavoriteTea} className="alcove-dock-icon tap-target">
               <Heart size={17} color="currentColor" fill={favorited ? 'currentColor' : 'none'} strokeWidth={1.4} />
             </KeepHeart>
@@ -496,6 +504,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
               <span className="alcove-dock-amount-text">
                 <span className="flex min-w-0 items-center gap-2">
                   <span className="min-w-0 truncate font-display text-ui-17 tabular-nums text-tea-text">{activeCell?.label ?? `${grams} g`}</span>
+                  {isTea && activeCell?.rate && <span className="alcove-dock-rate">{activeCell.rate.value} {activeCell.rate.unit.toLowerCase()}</span>}
                   <span aria-hidden="true" className="alcove-dock-caret shrink-0 font-sans text-ui-9 text-tea-text-dim">
                     {amountsOpen ? '▴' : '▾'}
                   </span>
@@ -519,7 +528,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
               aria-label={justAdded ? undefined : 'Add to order'}
             >
               {/* The narrowest phones show only "Add", so the total is never cut. */}
-              {justAdded ? 'Added' : <>Add<span aria-hidden="true" className="alcove-dock-add-rest whitespace-pre"> to order</span></>}
+              {justAdded ? 'Added' : isTea ? 'Add' : <>Add<span aria-hidden="true" className="alcove-dock-add-rest whitespace-pre"> to order</span></>}
             </Button>
           </div>}
           {/* No order button here. With something in the order it made a

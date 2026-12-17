@@ -2,7 +2,9 @@ import React, { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } f
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
+import { Share } from 'lucide-react';
 import { Icons } from '../Icons';
+import { authPagePath } from '../../lib/authNavigation';
 import { AnchoredMenu } from '../shared/AnchoredMenu';
 import { useAppStore } from '../../lib/store';
 import { addToMadeCollection, makeCollection, removeFromMadeCollection } from '../../lib/madeCollectionsApi';
@@ -148,8 +150,41 @@ const Picker: React.FC<{ productId: string; name: string; children: (hold: HoldT
   );
 };
 
+/**
+ * One button for every way of keeping a tea (Adrian, 2026-12-17: "a button to
+ * collect... add to a collection, save it to your own or share it with another
+ * all from that one button"). A tap opens the list at once: Kept, the person's
+ * own collections and a new one, then sharing the tea. A guest gets Kept and
+ * sharing. On a phone it is the shared bottom sheet; on a desk a panel.
+ */
+export const CollectButton: React.FC<{ productId: string; name: string; kept: boolean; onShare: () => void; shareCopied: boolean; className: string; children: React.ReactNode }> = ({ productId, name, kept, onShare, shareCopied, className, children }) => {
+  const [open, setOpen] = useState(false);
+  const wide = useIsWide();
+  const signedIn = useCollectionOwner() !== null;
+  const list = <PickerRows productId={productId} close={() => setOpen(false)} signedIn={signedIn} share={{ onShare, copied: shareCopied }} />;
+  return (
+    <>
+      <AnchoredMenu align="left" width={320} className="max-h-[70vh] overflow-y-auto !bg-tea-elevated px-4 pb-1 pt-3" open={wide && open} onOpenChange={setOpen} trigger={menu => (
+        <button ref={menu.ref} type="button" className={className} data-active={kept} aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(value => !value)}>
+          {children}
+        </button>
+      )}>
+        {() => (
+          <>
+            <p className="truncate pb-2 font-display text-ui-18 text-tea-text">{name}</p>
+            {list}
+          </>
+        )}
+      </AnchoredMenu>
+      <BottomSheet quiet open={!wide && open} onOpenChange={setOpen} title={name || 'Collect'} className="save-sheet">
+        <div className="px-3" onClick={event => event.stopPropagation()}>{list}</div>
+      </BottomSheet>
+    </>
+  );
+};
+
 /** The list itself: Likes, the person's own collections, a new one, and where they live. */
-const PickerRows: React.FC<{ productId: string; close: () => void }> = ({ productId, close }) => {
+const PickerRows: React.FC<{ productId: string; close: () => void; signedIn?: boolean; share?: { onShare: () => void; copied: boolean } }> = ({ productId, close, signedIn = true, share }) => {
   const queryClient = useQueryClient();
   const made = useMyCollections().filter(row => row.source === 'made');
   const liked = useAppStore(state => state.favoriteTeas.includes(productId));
@@ -218,7 +253,18 @@ const PickerRows: React.FC<{ productId: string; close: () => void }> = ({ produc
           </div>
         );
       })}
-      {naming ? (
+      {share && (
+        <button type="button" role="menuitem" onClick={share.onShare} className={`${line} justify-between text-tea-text transition-colors hover:text-tea-gold`}>
+          <span className="font-display text-ui-18">{share.copied ? 'Link copied' : 'Share with someone'}</span>
+          <Share className="h-4 w-4 shrink-0 text-tea-gold" strokeWidth={1.2} aria-hidden="true" />
+        </button>
+      )}
+      {!signedIn ? (
+        <Link to={authPagePath('signin', `${window.location.pathname}${window.location.search}`)} onClick={close} className={`${line} justify-between text-tea-text-sec transition-colors hover:text-tea-gold`}>
+          <span className={CAPS}>Sign in to make a collection</span>
+          <Icons.Next className="h-3 w-3 shrink-0" aria-hidden="true" />
+        </Link>
+      ) : naming ? (
         <form onSubmit={makeNew} className={`${line} py-1`}>
           <input
             autoFocus
@@ -238,10 +284,10 @@ const PickerRows: React.FC<{ productId: string; close: () => void }> = ({ produc
         </button>
       )}
       {error && <p role="alert" className="py-2 text-ui-12 text-tea-error">{error}</p>}
-      <Link to="/shop?tab=collection" onClick={close} className={`${line} justify-between ${CAPS} text-tea-text-sec transition-colors hover:text-tea-text`}>
+      {signedIn && <Link to="/shop?tab=collection" onClick={close} className={`${line} justify-between ${CAPS} text-tea-text-sec transition-colors hover:text-tea-text`}>
         Your collections
         <Icons.Next className="h-3 w-3 shrink-0" aria-hidden="true" />
-      </Link>
+      </Link>}
     </div>
   );
 };

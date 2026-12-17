@@ -6,6 +6,8 @@ import { ShopCurrencyPicker } from '../ShopCurrencyPicker';
 
 export interface TeaAmountListProps {
   item: InventoryItem;
+  /** The tea's name over the open list (the phone's ledge). */
+  title?: string;
   pricePerGram: number;
   maxGrams: number;
   selectedGrams?: number;
@@ -45,6 +47,8 @@ export interface TeaAmountCell {
   perGram?: string;
   /** The same rate as figure and unit, for the list's two-line cell. */
   rate?: { value: string; unit: string };
+  /** The whole piece as it comes (a cake, a brick, one sealed box): boxed as the amount to buy (Adrian, 2026-12-17). */
+  whole?: boolean;
   /** What the amount is for, under its weight. Omitted for unusual sizes. */
   caption?: string;
   /** The weight this cell stands for, when it stands for a fixed one. */
@@ -155,6 +159,7 @@ export function buildTeaAmountCells({
         perGram: formatPerGram ? formatPerGram(q.perGramUsd) : undefined,
         rate: formatRate ? formatRate(q.perGramUsd) : undefined,
         chooseGrams: q.grams,
+        whole: isWhole || units === 1,
         active: !customActive && grams === q.grams,
         ariaLabel: isWhole
           ? `One whole ${wholePiece!.label.toLowerCase()}, ${q.grams} grams`
@@ -179,8 +184,10 @@ export function buildTeaAmountCells({
 
 /** The existing list layout also renders the footer's counted teaware cells. */
 export function AmountCellList({
-  cells, wholePiece, variant = 'pinned', id, showCurrency, inOrderLabel, stockSentence, countedPieces,
+  cells, wholePiece, variant = 'pinned', id, showCurrency, inOrderLabel, stockSentence, countedPieces, title,
 }: {
+  /** The tea's name, set over the open list like its plaque (Adrian, 2026-12-17). */
+  title?: string;
   cells: TeaAmountCell[];
   wholePiece?: { label: string };
   variant?: TeaAmountListProps['variant'];
@@ -222,6 +229,7 @@ export function AmountCellList({
           "How much" is gone from this row. The sentence under it named
           the same thing in words a reader can act on, so the caps
           label was a heading over a heading. */}
+      {title && <p className="tea-amounts__title">{title}</p>}
       {(!countedPieces || showCurrency) && <div className="flex items-center justify-between gap-2 px-3.5 pb-2 pt-3">
         {/* Wraps rather than truncates. Cut off at "a lower pri..."
             the sentence loses the only word that says what happens. */}
@@ -254,6 +262,7 @@ export function AmountCellList({
           key={cell.key}
           type="button"
           data-active={cell.active}
+          data-whole={cell.whole || undefined}
           aria-pressed={cell.active}
           aria-label={cell.ariaLabel}
           onClick={() => {
@@ -333,5 +342,6 @@ export function TeaAmountList(props: TeaAmountListProps) {
     showCurrency={!!props.formatPlainTotal}
     inOrderLabel={props.inOrderLabel}
     stockSentence={props.stockSentence}
+    title={props.title}
   />;
 }

@@ -285,13 +285,18 @@ test('shows the product price with lining figures in IDR', async ({ page }) => {
   for (const total of [dockTotal, page.getByTestId('amount-total-50')]) {
     await expect(total).toHaveCSS('font-variant-numeric', /lining-nums/);
   }
-  // The price list's totals are set small in the sans; on a phone the bar's
-  // storey sets its total in the display serif, as one line of type with the
-  // amount (Adrian, 2026-12-07).
-  await expect(page.getByTestId('amount-total-50')).toHaveCSS('font-family', /Plus Jakarta Sans/);
-  await expect(page.getByTestId('amount-total-50')).toHaveCSS('font-size', '13px');
-  if ((page.viewportSize()?.width ?? 1280) < 1024) await expect(dockTotal).toHaveCSS('font-family', /Cormorant Garamond/);
-  else await expect(dockTotal).toHaveCSS('font-family', /Plus Jakarta Sans/);
+  // On a phone the tea's ledge sets every amount and total in the display serif,
+  // one size for the list and one for the line (Adrian, 2026-12-17); the desk's
+  // bar keeps its list totals small in the sans.
+  if ((page.viewportSize()?.width ?? 1280) < 1024) {
+    await expect(page.getByTestId('amount-total-50')).toHaveCSS('font-family', /Cormorant Garamond/);
+    await expect(page.getByTestId('amount-total-50')).toHaveCSS('font-size', '18px');
+    await expect(dockTotal).toHaveCSS('font-family', /Cormorant Garamond/);
+  } else {
+    await expect(page.getByTestId('amount-total-50')).toHaveCSS('font-family', /Plus Jakarta Sans/);
+    await expect(page.getByTestId('amount-total-50')).toHaveCSS('font-size', '13px');
+    await expect(dockTotal).toHaveCSS('font-family', /Plus Jakarta Sans/);
+  }
 });
 
 test.describe('refined public shop', () => {
@@ -381,7 +386,7 @@ test.describe('refined public shop', () => {
     await expect(purchase.getByRole('button', { name: 'Add to order', exact: true })).toBeVisible();
     await expect(page.locator('.tea-product-nav-end').getByRole('button', { name: /Open order/ })).toHaveCount(0);
 
-    const amount = page.locator('.alcove-dock-strip button[aria-expanded]:not(.alcove-dock-cta)');
+    const amount = page.locator('.alcove-dock-strip button.alcove-dock-amount');
     const selectionTotal = page.locator('.alcove-dock-strip .alcove-dock-cta-total').first();
     await expect(amount).toBeVisible();
     // Grams stay in the amount control; the dollar total lives beside it so the
@@ -465,7 +470,7 @@ test.describe('refined public shop', () => {
     const vp = page.viewportSize()!;
     if (vp.width >= 1200) await page.setViewportSize({ width: 1100, height: vp.height });
 
-    const amountButton = page.locator('.alcove-dock-strip button[aria-expanded]:not(.alcove-dock-cta)');
+    const amountButton = page.locator('.alcove-dock-strip button.alcove-dock-amount');
     await amountButton.click();
     const pageTotal = (await page.getByTestId('amount-total-50').textContent())?.trim();
 
