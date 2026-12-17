@@ -6666,14 +6666,14 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 /* Each part of the open tea is the panel's brown a step darker than the one
    before, and its tab at the top carries the same depth, so the part you are in
    is easy to tell (Adrian, 2026-12-17: "slight darker variations", no reds,
-   never lighter). No new colour: the site's own sunken brown (tea-sunken) at a different depth per part; the head of each part sits one
+   never lighter; about 10% apart, 01:23). No new colour: the site's own sunken brown (tea-sunken) at a different depth per part; the head of each part sits one
    step deeper than its body. */
-.tea-page-section[data-section="tea"], .tea-page-jump>button[data-section="tea"] { --tea-depth:.25; }
-.tea-page-section[data-section="price"], .tea-page-jump>button[data-section="price"] { --tea-depth:.45; }
-.tea-page-section[data-section="stock"], .tea-page-jump>button[data-section="stock"] { --tea-depth:.65; }
-.tea-page-section[data-section="listed"], .tea-page-jump>button[data-section="listed"] { --tea-depth:.85; }
-.tea-page-section[data-section="later"], .tea-page-jump>button[data-section="later"] { --tea-depth:1; }
+.tea-page-section[data-section="tea"], .tea-page-jump>button[data-section="tea"] { --tea-depth:0; }
+.tea-page-section[data-section="price"], .tea-page-jump>button[data-section="price"] { --tea-depth:.1; }
+.tea-page-section[data-section="stock"], .tea-page-jump>button[data-section="stock"] { --tea-depth:.2; }
+.tea-page-section[data-section="listed"], .tea-page-jump>button[data-section="listed"] { --tea-depth:.3; }
+.tea-page-section[data-section="later"], .tea-page-jump>button[data-section="later"] { --tea-depth:.4; }
 .tea-page-section[data-section] { background:rgb(var(--tea-sunken-rgb) / var(--tea-depth)); }
-.tea-page-section[data-section]>.tea-page-head { background:rgb(var(--tea-sunken-rgb) / min(1, calc(var(--tea-depth) + .2))); }
+.tea-page-section[data-section]>.tea-page-head { background:rgb(var(--tea-sunken-rgb) / calc(var(--tea-depth) + .1)); }
 .tea-page-jump>button[data-section] { background:rgb(var(--tea-sunken-rgb) / var(--tea-depth)); }
-.tea-page-jump>button[data-section][aria-current="true"] { background:rgb(var(--tea-sunken-rgb) / min(1, calc(var(--tea-depth) + .2))); color:var(--tea-text); border-bottom-color:var(--tea-gold); }
+.tea-page-jump>button[data-section][aria-current="true"] { background:rgb(var(--tea-sunken-rgb) / calc(var(--tea-depth) + .1)); color:var(--tea-text); border-bottom-color:var(--tea-gold); }
