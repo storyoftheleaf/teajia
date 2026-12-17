@@ -336,7 +336,6 @@ const scopedStateReset = () => ({
   savedViews: [],
   activeViewId: null,
   inventoryGroupBy: 'vendor',
-  pourPresets: [5, 10, 20],
   inventorySortConfig: [...DEFAULT_INVENTORY_SORT_CONFIG],
   inventoryPriceMode: 'retail' as const,
   // NOTE: draftProductByAccountId is intentionally NOT reset here. Drafts are
