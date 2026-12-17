@@ -54,7 +54,7 @@ export const TEA_COLUMN_DEFS = [
   { key: 'productName', label: 'Product', defaultWidth: 'w-[26%]', alwaysVisible: true },
   { key: 'type', label: 'Type', defaultWidth: 'w-[11%]' },
   { key: 'year', label: 'Year', defaultWidth: 'w-[7%]' },
-  { key: 'originRegion', label: 'Origin', defaultWidth: 'w-[22%]' },
+  { key: 'originRegion', label: 'Origin', defaultWidth: 'w-[13%]' },
   { key: 'stockGrams', label: 'Stock', defaultWidth: 'w-[7%]' },
   { key: 'verified', label: 'Verified', defaultWidth: 'w-[7%]' },
   { key: 'costAmount', label: 'Cost', defaultWidth: 'w-[8%]' },
