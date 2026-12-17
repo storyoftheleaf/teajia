@@ -29,7 +29,6 @@ type MovementType = 'receipt' | 'sample_use' | 'gift' | 'waste' | 'return' | 're
  * usual pours as presets (Adrian, 2026-12-17 05:45).
  */
 type Mode = 'count' | 'out' | 'in' | 'move';
-const POUR_PRESETS = [5, 10, 20];
 const MODES: Array<{ value: Mode; label: string }> = [
   { value: 'count', label: 'Count' },
   { value: 'out', label: 'Took out' },
@@ -61,6 +60,10 @@ export const StockMovementPanel: React.FC<StockMovementPanelProps> = ({
   const queryClient = useQueryClient();
   const accountId = useAppStore(state => state.activeAccountId);
   const userId = useAppStore(state => state.activeUserId);
+  // Your usual take-out amounts, set by you, kept on this device (Adrian, 2026-12-17).
+  const pourPresets = useAppStore(state => state.pourPresets);
+  const setPourPresets = useAppStore(state => state.setPourPresets);
+  const [editingPresets, setEditingPresets] = useState(false); // history: not a step (a form mode)
   const storageKey = movementStorageKey(`${accountId}:${userId}`, product.id);
   const [pending, setPending] = useState<PendingMovement | null>(() => readStoredMovement(storageKey));
   const scopeRef = useRef(storageKey); scopeRef.current = storageKey;
@@ -336,8 +339,22 @@ export const StockMovementPanel: React.FC<StockMovementPanelProps> = ({
                 {insufficient && <p className="mt-1 text-ui-12 text-tea-error">Only {current}{unit} available</p>}
                 {!insufficient && placeShort && place && <p className="mt-1 text-ui-12 text-tea-error">Only {place.amount}{unit} at {place.name}</p>}
                 {moveShort && <p className="mt-1 text-ui-12 text-tea-error">Only {fromAmount}{unit} there</p>}
-                {mode === 'out' && movementUnit === 'g' && <div role="group" aria-label="Usual amounts" className="mt-2 flex flex-wrap gap-1.5">
-                  {POUR_PRESETS.map(grams => <button key={grams} type="button" aria-pressed={amount === grams} onClick={() => setQuantity(String(grams))} className={chip(amount === grams)}>About {grams} g</button>)}
+                {mode === 'out' && movementUnit === 'g' && <div role="group" aria-label="Usual amounts" className="mt-2 flex flex-wrap items-center gap-1.5">
+                  {editingPresets
+                    ? pourPresets.map((grams, index) => <label key={index} className="flex items-center gap-1 rounded-md border border-tea-border px-2 text-ui-12 text-tea-text-sec">
+                        <input type="number" min={0.1} step="any" inputMode="decimal" aria-label={`Usual amount ${index + 1}`} defaultValue={grams}
+                          onBlur={event => {
+                            const value = Number(event.target.value);
+                            if (!Number.isFinite(value) || value <= 0) { event.target.value = String(grams); return; }
+                            setPourPresets(pourPresets.map((old, at) => (at === index ? value : old)));
+                          }}
+                          className="tap-target w-12 border-0 bg-transparent p-0 text-right text-tea-text tabular-nums focus:ring-0 focus:!shadow-none" />
+                        g
+                      </label>)
+                    : pourPresets.map(grams => <button key={grams} type="button" aria-pressed={amount === grams} onClick={() => setQuantity(String(grams))} className={chip(amount === grams)}>About {grams} g</button>)}
+                  <button type="button" onClick={() => setEditingPresets(open => !open)} className="tap-target px-1 text-ui-12 text-tea-text-sec underline decoration-tea-border underline-offset-2 hover:text-tea-text">
+                    {editingPresets ? 'Done' : 'Your amounts'}
+                  </button>
                 </div>}
               </div>
 
