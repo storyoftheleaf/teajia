@@ -6959,7 +6959,9 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
   .commerce-dock[data-tea-product-order] .alcove-dock-decision { flex: 1 1 auto; min-inline-size: 0; }
   .commerce-dock[data-tea-product-order] .alcove-dock-amount { flex: 1 1 auto; min-inline-size: 0; padding: 0 var(--space-4); }
   .commerce-dock[data-tea-product-order] .alcove-dock-amount-text > span { align-items: baseline; gap: var(--space-2); }
-  .commerce-dock[data-tea-product-order] .alcove-dock-amount-text .font-display { font-size: var(--ledge-num); line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+  .commerce-dock[data-tea-product-order] .alcove-dock-amount-text .font-display { flex: none; overflow: visible; font-size: var(--ledge-num); line-height: 1; font-variant-numeric: lining-nums tabular-nums; }
+  .commerce-dock[data-tea-product-order] .alcove-dock-amount { padding-inline: var(--space-3); }
+  .commerce-dock[data-tea-product-order] .alcove-dock-collect { padding-inline-end: var(--space-3); }
   .commerce-dock[data-tea-product-order] .alcove-dock-rate {
     min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     font-family: var(--font-sans); font-size: var(--ledge-caps); letter-spacing: 0.04em; color: var(--tea-text-sec);
@@ -6976,7 +6978,7 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
   .commerce-dock[data-tea-product-order] .alcove-dock-add {
     align-self: center;
     min-block-size: calc(var(--tap-min) - var(--space-1));
-    padding: 0 calc(var(--space-4) + var(--space-1));
+    padding: 0 var(--space-4);
     border: var(--border-w) solid rgb(var(--tea-gold-rgb) / 0.6);
     border-radius: 2px;
     background: rgb(var(--tea-gold-rgb) / 0.16);
