@@ -153,6 +153,10 @@ html:not(.light) .site-wall::after {
 html:not(.light) .site-wall::before { background: var(--site-wall-glow); }
 html:not(.light) .site-wall::after { background-image: var(--hs-grain); opacity: var(--site-wall-grain-opacity); }
 
+/* Home: the ground fades into the hanging scroll's wall instead of meeting it at an edge. */
+.hs-fade { height: var(--hs-fade-h); background: var(--hs-fade-plain); }
+@media (min-width: 1024px) { .hs-fade { background: var(--hs-fade); } }
+
 /* ============================================
    Texture Overlay Classes
    ============================================ */

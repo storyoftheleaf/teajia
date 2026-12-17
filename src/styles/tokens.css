@@ -646,6 +646,11 @@
      a warm light high on the wall, falling away to the grey. */
   --site-wall-glow: radial-gradient(75% 60% at 50% 30%, rgb(var(--hs-lamp-rgb) / 0.09), rgb(var(--hs-lamp-rgb) / 0.03) 55%, transparent 100%);
   --site-wall-grain-opacity: 0.05;
+  /* The page's grey falling into the hanging scroll's night wall, above that section (Adrian, 2026-12-17). */
+  --hs-fade: radial-gradient(60% 100% at 50% 100%, rgb(var(--hs-lamp-rgb) / 0.1), rgb(var(--hs-lamp-rgb) / 0.04) 60%, rgb(var(--hs-lamp-rgb) / 0) 100%), linear-gradient(to bottom, rgb(var(--hs-wall-rgb) / 0), rgb(var(--hs-wall-rgb) / 0.6) 50%, rgb(var(--hs-wall-rgb)));
+  /* On a phone the lamp sits low behind the scroll, so the wall's top is dark: a plain fall to the wall. */
+  --hs-fade-plain: linear-gradient(to bottom, rgb(var(--hs-wall-rgb) / 0), rgb(var(--hs-wall-rgb) / 0.6) 50%, rgb(var(--hs-wall-rgb)));
+  --hs-fade-h: 10rem;
   --hs-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
   /* The Read section's own palette, 2026-09-20. src/pages/read/immersive.tsx

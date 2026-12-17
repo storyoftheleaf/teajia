@@ -47,15 +47,17 @@ const HomeTeaSpaces: React.FC<{ edge: string; tables: React.ReactNode }> = ({ ed
     <section aria-label={TEA_SPACES_TITLE} data-testid="home-tea-spaces" className={frame}>
       {pair}
       <SpacesDoor />
-      <ul className="grid grid-cols-1 md:grid-cols-3 md:gap-x-10">
+      {/* The spaces held in one framed panel, split by hairlines (Adrian picked B, 2026-12-17: "more buttoned or contained"). */}
+      <ul className="grid grid-cols-1 divide-y divide-tea-border border border-tea-border bg-tea-surface md:grid-cols-3 md:divide-x md:divide-y-0">
         {rooms.map(space => (
           <li key={space.id} className="min-w-0">
-            <Link to={teaSpacePath(space.id)} className="group grid grid-cols-[5.25rem_minmax(0,1fr)] items-center gap-x-4 border-t border-tea-border py-4 focus-visible:outline-tea-gold">
-              <img src={doorPhoto(cover(space)!)} alt="" loading="lazy" decoding="async" width={84} height={84} className="block aspect-square w-full bg-tea-surface object-cover" />
-              <span className="min-w-0">
+            <Link to={teaSpacePath(space.id)} className="group flex items-center gap-4 p-4 transition-colors duration-300 hover:bg-tea-elevated focus-visible:outline-tea-gold">
+              <img src={doorPhoto(cover(space)!)} alt="" loading="lazy" decoding="async" width={80} height={80} className="block h-20 w-20 shrink-0 bg-tea-bg object-cover" />
+              <span className="min-w-0 flex-1">
                 {space.area && <span className={KICKER}>{space.area}</span>}
                 <span className={`${NAME} mt-1`}>{space.name}</span>
               </span>
+              <TableDoorArrow />
             </Link>
           </li>
         ))}
