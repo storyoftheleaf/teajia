@@ -59,7 +59,7 @@ interface ProductDetailLayoutProps {
   /** The same order, every amount standing open, beside the reading on a wide screen (Adrian, 2026-12-17). */
   ledger?: ReactNode;
   tasting?: ReactNode;
-  /** Notes on the tea (his own, then guests'), set above the facts (Adrian, 2026-12-11). */
+  /** Notes on the tea (his own, then guests'), set after the facts (Folio, Adrian 2026-12-17). */
   ownTasting?: ReactNode;
   /** The tasting place that closes the facts box (TeaCup). */
   cup?: ReactNode;
