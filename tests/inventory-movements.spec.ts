@@ -242,6 +242,9 @@ test('the usable stock button opens adjustment while cell padding opens the row 
 });
 
 test('only the rendered supplier words open the supplier sheet, and its stock link opens a closeable source panel without leaving Stock', async ({ page }) => {
+  // Grouped by supplier, the name heads its box and the rows carry no Source column; by Type each row names its supplier.
+  const groupSwitch = page.getByRole('group', { name: 'Group teas by' });
+  if (await groupSwitch.count()) await groupSwitch.first().getByRole('button', { name: 'Type', exact: true }).click();
   const row = page.locator('tr[data-product-id="tea-1"]');
   const sourceLink = row.getByRole('button', { name: 'Open supplier Cloud Mountain' });
   const sourceCell = sourceLink.locator('xpath=..');
