@@ -118,7 +118,8 @@ interface AlcoveCommerceFooterProps {
    * page's bar sitting on the navigation's top edge, where the dock owns the
    * border, the blur and the background, so this draws neither.
    */
-  variant?: 'pinned' | 'rail' | 'docked';
+  /** ledger: the tea page's order beside the reading on a wide screen, every amount standing open. */
+  variant?: 'pinned' | 'rail' | 'docked' | 'ledger';
 }
 
 export { wholePieceOf };
@@ -177,6 +178,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
   const isTea = item.category === 'tea';
   const isRail = variant === 'rail';
   const isDocked = variant === 'docked';
+  const isLedger = variant === 'ledger';
   const dockedSoldOut = isDocked && !!onChooseAmount && isSoldOut && item.stock_g <= 0;
   /* The page's order bar (docked with onChooseAmount): on a phone, one line
      of type in the bottom bar's upper storey. */
@@ -312,7 +314,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
   }, [amountsOpen]);
   // The rail has the room, so the amounts stand open in it and the toggle is
   // only for the surfaces that do not: the phone bar and the quick-view card.
-  const amountsShown = isRail || amountsOpen;
+  const amountsShown = isRail || isLedger || amountsOpen;
   const amountsId = `alcove-amounts-${item.id}`;
   const activeCell = cells.find(c => c.active);
 
@@ -355,14 +357,18 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
     <div
       ref={rootRef}
       className={
-        isRail
+        isLedger
+          ? 'order-ledger'
+          : isRail
           ? 'relative px-3.5 pb-3 pt-3.5'
           : isDocked
             ? 'relative z-[3] flex-shrink-0'
             : 'relative z-[3] flex-shrink-0 border-t border-tea-border px-3.5 pb-2 pt-2.5'
       }
-      style={isRail || isDocked ? undefined : { background: alcoveBg }}
+      style={isRail || isDocked || isLedger ? undefined : { background: alcoveBg }}
     >
+      {/* The ledger names the tea it orders: by the time it is read, the title has scrolled away. */}
+      {isLedger && <p className="order-ledger__name">{item.name}</p>}
       {/* Stock line, only when it carries a warning. "In stock" is implied by
           an enabled order button, and the pinned bar pays for every row. */}
       {!orderBar && stockStatus.level !== 'ok' && (
@@ -389,14 +395,14 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
           which reads as a rate card rather than a shop. Resting, this is one
           line: what is currently chosen, and the way to change it. */}
       {!fixedPack && !isSoldOut && (cells.length > 0 || isDocked && isTea) && (
-        <div className={isDocked ? '' : 'mb-1.5'}>
-          {isRail || (isDocked && onChooseAmount) ? null : amountToggle}
+        <div className={isDocked || isLedger ? '' : 'mb-1.5'}>
+          {isRail || isLedger || (isDocked && onChooseAmount) ? null : amountToggle}
 
           {amountsShown && (
             isTea ? (
               <TeaAmountList
                 {...teaAmountProps}
-                variant={variant}
+                variant={isLedger ? 'docked' : variant}
                 id={amountsId}
                 inOrderLabel={inOrderGrams > 0 ? inOrderLabel : undefined}
                 stockSentence={reserveSentence}
@@ -405,7 +411,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
               <AmountCellList
                 countedPieces
                 cells={teawareCells}
-                variant={variant}
+                variant={isLedger ? 'docked' : variant}
                 id={amountsId}
                 showCurrency={!!formatPlainTotal}
                 inOrderLabel={inOrderGrams > 0 ? inOrderLabel : undefined}
@@ -417,7 +423,27 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
       )}
 
       {/* The selected quantity, its total and the add action stay together. */}
-      {isDocked && onChooseAmount ? (
+      {isLedger ? (
+        /* The ledger's foot (Adrian, 2026-12-17): the total for the chosen amount, keep and share
+           beside it, then the one gold Add to order across the width. */
+        <>
+          <div className="order-ledger__foot">
+            <p className="order-ledger__total">
+              <span className="order-ledger__sum">{isSoldOut ? 'Sold out' : formatPrice ? total : `$${total}`}</span>
+              {!isSoldOut && <span className="order-ledger__rate">{fixedPack ? `${grams} g pack` : completeRateLabel ? `${grams} g · ${completeRateLabel}` : `${grams} g`}</span>}
+            </p>
+            <KeepHeart id={item.id} name={item.name} kept={favorited} toggle={toggleFavoriteTea} className="order-ledger__icon tap-target">
+              <Heart size={18} color="currentColor" fill={favorited ? 'currentColor' : 'none'} strokeWidth={1.2} />
+            </KeepHeart>
+            <button type="button" className="order-ledger__icon tap-target" onClick={handleShare} aria-label={shareCopied ? 'Copied' : 'Share'}>
+              <Share size={18} strokeWidth={1.2} />
+            </button>
+          </div>
+          <button type="button" className="order-ledger__add" onClick={handleAdd} disabled={isSoldOut} data-state={added ? 'added' : isSoldOut ? 'sold-out' : 'default'}>
+            {isSoldOut ? (Number.isFinite(pricePerGram) ? 'Sold out' : 'Unavailable') : added ? 'Added ✓' : 'Add to order'}
+          </button>
+        </>
+      ) : isDocked && onChooseAmount ? (
         <div className="alcove-dock-strip" data-sold-out={dockedSoldOut || undefined} data-long-total={resolvedTotal(addTotalUsd).length > 6 || undefined}>
           {/* Keep and share come first on a phone; the desk puts them last. */}
           {!(dockedSoldOut && isTea) && <div className="alcove-dock-icons flex shrink-0 items-center">

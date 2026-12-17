@@ -208,7 +208,7 @@ test('a guest excerpt requires approval and an independent public placement', as
   await page.goto(productPath);
   const feelingNote = page.getByRole('textbox', { name: 'Your experience with this tea' });
   await expect(feelingNote).toHaveCount(0);
-  await page.getByTestId('tea-cup').getByRole('button', { name: 'Add your tasting', exact: true }).click();
+  await page.getByTestId('tea-cup').getByRole('button', { name: 'Taste', exact: true }).click();
   const overlay = page.locator('[data-tasting-session-overlay]');
   await expect(overlay.getByRole('button', { name: 'All tastings', exact: true })).toHaveCount(0);
   const photos = overlay.getByRole('group', { name: 'Your photographs' });

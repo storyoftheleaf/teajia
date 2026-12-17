@@ -1,6 +1,6 @@
 import { useWisdomData } from '../../wisdom/reference/wisdomData';
 import { ORDERS_PAUSED_MESSAGE } from '../../lib/shopPurchase';
-import { createContext, useCallback, useContext, useRef, useState, type ComponentProps, type ReactNode } from 'react';
+import { cloneElement, createContext, isValidElement, useCallback, useContext, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { addProductPhotograph } from '../../lib/familyApi';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
@@ -56,6 +56,8 @@ interface ProductDetailLayoutProps {
   history?: ReactNode;
   styleReference?: ReactNode;
   order?: ReactNode;
+  /** The same order, every amount standing open, beside the reading on a wide screen (Adrian, 2026-12-17). */
+  ledger?: ReactNode;
   tasting?: ReactNode;
   /** Notes on the tea (his own, then guests'), set above the facts (Adrian, 2026-12-11). */
   ownTasting?: ReactNode;
@@ -71,7 +73,7 @@ interface ProductDetailLayoutProps {
 }
 
 export function ProductDetailLayout({
-  identity, gallery, actions, facts, factsTitle, history, order, tasting, ownTasting, cup, journal, reading, related, styleReference, teaOrder, modals, soldOut, ownerPreviewNavigation, galleryCaption, privatePreview,
+  identity, gallery, actions, facts, factsTitle, history, order, ledger, tasting, ownTasting, cup, journal, reading, related, styleReference, teaOrder, modals, soldOut, ownerPreviewNavigation, galleryCaption, privatePreview,
 }: ProductDetailLayoutProps) {
   // Wisdom data arrives after the page (wisdomData.ts); draw again when it does.
   useWisdomData();
@@ -150,6 +152,9 @@ export function ProductDetailLayout({
   // row under the facts, so the plate ends where the photo ends (Adrian, 2026-12-17).
   const [stripPhotos, setStripPhotos] = useState<HTMLDivElement | null>(null);
   const folioStrip = isTea && wide && hasShopPhotos && Boolean(gallery.squarePage) && !gallery.featured;
+  // There the cup splits: Taste, Keep and Share go into the framed band with the small photos, the
+  // words of the cup into the facts row (Adrian, 2026-12-17).
+  const cupPart = (part: 'words' | 'actions') => isValidElement<{ part?: 'words' | 'actions' }>(cup) ? cloneElement(cup, { part }) : undefined;
   return (
     <>
       {ownerPreviewNavigation ?? <div className="tea-product-nav mb-1 flex w-full items-center justify-between gap-4 border-b border-tea-border px-5 max-[383px]:gap-2 max-[383px]:px-3 lg:px-10">
@@ -211,9 +216,9 @@ export function ProductDetailLayout({
               the line follows the place and figures, then the cup (Adrian, 2026-12-17). */}
           {folioStrip && <div className="tea-product-strip">
             <div ref={setStripPhotos} className="tea-product-strip__photos" />
-            {cup}
+            {cupPart('actions')}
           </div>}
-          <TeaFactsBox facts={visibleFacts} summary={reading?.introduction} title={factsTitle} head={factsHead} cup={wide && !folioStrip ? cup : undefined} />
+          <TeaFactsBox facts={visibleFacts} summary={reading?.introduction} title={factsTitle} head={factsHead} cup={!wide ? undefined : folioStrip ? cupPart('words') : cup} />
           {!wide && teaLine('tea-facts__line')}
           {!wide && cup && <div className="tea-product-cup">{cup}</div>}
           {/* Notes on the tea follow its facts and the cup (Folio, 2026-12-17). */}
@@ -221,7 +226,8 @@ export function ProductDetailLayout({
           {hasProductActions && actions && !cup && <ProductDetailActions {...actions} key={`actions-${item.id}`} />}
           {item.ordersPaused && <p className="mx-5 my-2 text-ui-13 text-tea-text-sec">{ORDERS_PAUSED_MESSAGE}</p>}
         </div>
-        <div className="tea-product-reading">
+        <div className="tea-product-reading" data-ledger={ledger ? '' : undefined}>
+          {ledger && <aside className="tea-product-ledger" aria-label="Order" inert={privatePreview || undefined}>{ledger}</aside>}
           {reading?.clay && <AlcoveAboutSection reading={{ label: reading.clay.label, sections: [reading.clay] }} variant="page" />}
           {tasting}
           {order && <div ref={measureDock} inert={privatePreview || undefined} data-page-order data-tea-product-order={teaOrder || undefined} className="commerce-dock nav-storey commerce-price-surface paper-surface dark z-nav">{order}</div>}

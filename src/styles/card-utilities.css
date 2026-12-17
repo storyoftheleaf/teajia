@@ -5940,6 +5940,59 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
     color: rgb(var(--tea-text-rgb) / 0.14); font-weight: 400;
   }
 }
+/* Taste, Keep, Share: a fine gold mark before each word (Adrian, 2026-12-17). */
+.tea-cup__actions > * > span { display: inline-flex; align-items: center; gap: var(--space-2); }
+.tea-cup__icon { flex: none; color: var(--tea-gold); }
+.tea-cup__actions > [aria-pressed="true"] .tea-cup__icon { fill: currentColor; }
+
+/* The tea's order on a phone keeps its bar, in the ledger's brown (Adrian, 2026-12-17). */
+.commerce-dock[data-tea-product-order] { --commerce-price-ground: rgb(var(--tea-ledger-rgb) / 0.97); }
+
+/* The ledger (Adrian's pick, 2026-12-17): on a wide screen the order stands beside the reading, every
+   amount open, in the site's brown with the plate's inset hairline; the bar comes back below 75rem. */
+.tea-product-ledger { display: none; }
+@media (min-width: 75rem) {
+  .tea-product-reading[data-ledger] {
+    --ledger-w: 22rem;
+    display: grid; grid-template-columns: minmax(0, 1fr) var(--ledger-w); column-gap: var(--space-12);
+    align-items: start; padding-inline: var(--space-6);
+  }
+  .tea-product-reading[data-ledger] > * { grid-column: 1; min-inline-size: 0; }
+  .tea-product-reading[data-ledger] > .tea-product-ledger {
+    display: block; grid-column: 2; grid-row: 1 / span 40;
+    position: sticky; inset-block-start: var(--space-8); margin-block-start: var(--space-8);
+    max-block-size: calc(100vh - var(--space-12)); overflow-y: auto; overscroll-behavior: contain;
+  }
+  .tea-product-reading[data-ledger] > .commerce-dock { display: none; }
+  body:has(.tea-product-reading[data-ledger]) { --order-dock-h: 0px; }
+}
+.order-ledger {
+  position: relative; padding: var(--space-6) var(--space-6) var(--space-6);
+  background: rgb(var(--tea-ledger-rgb)); border: var(--border-w) solid var(--tea-keyline);
+}
+.order-ledger::before {
+  content: ''; position: absolute; inset: var(--space-2); pointer-events: none;
+  border: var(--border-w) solid rgb(var(--tea-gold-rgb) / 0.14);
+}
+.order-ledger__name { margin: 0 0 var(--space-3); font-family: var(--font-display); font-size: var(--fs-ui-22); line-height: 1.2; color: var(--tea-text); }
+.order-ledger [role="group"][aria-label="Amount"] { padding: 0; border-color: var(--tea-keyline); }
+.order-ledger [role="group"][aria-label="Amount"] > div:first-child { padding-inline: 0; }
+.order-ledger [role="group"][aria-label="Amount"] > button { padding-block: var(--space-3); }
+.order-ledger__foot { display: flex; align-items: center; gap: var(--space-2); padding-block: var(--space-4) var(--space-3); }
+.order-ledger__total { display: grid; margin: 0 auto 0 0; }
+.order-ledger__sum { font-family: var(--font-display); font-size: var(--fs-ui-32); line-height: 1.05; color: var(--tea-text); font-variant-numeric: lining-nums tabular-nums; }
+.order-ledger__rate { margin-block-start: var(--space-1); font-family: var(--font-sans); font-size: var(--fs-ui-11); letter-spacing: 0.08em; color: var(--tea-text-sec); font-variant-numeric: lining-nums; }
+.order-ledger__icon {
+  display: grid; place-items: center; inline-size: var(--space-12); block-size: var(--space-12);
+  border: var(--border-w) solid var(--tea-keyline); color: var(--tea-gold); background: transparent; transition: border-color 0.2s, background 0.2s;
+}
+.order-ledger__icon:hover { border-color: rgb(var(--tea-gold-rgb) / 0.6); background: rgb(var(--tea-gold-rgb) / 0.06); }
+.order-ledger__add {
+  inline-size: 100%; min-block-size: var(--space-12); border: 0; background: var(--tea-gold); color: var(--tea-bg);
+  font-family: var(--font-sans); font-size: var(--fs-ui-12); letter-spacing: 0.18em; text-transform: uppercase; transition: background 0.2s;
+}
+.order-ledger__add:hover:not(:disabled) { background: var(--tea-gold-lt); }
+.order-ledger__add:disabled { background: transparent; color: var(--tea-text-sec); border: var(--border-w) solid var(--tea-keyline); }
 .tea-product-cup { margin: 0 var(--tea-page-gutter); }
 .tea-product-cup .tea-cup { justify-items: start; text-align: start; border-top: 0; }
 .tea-product-cup .tea-cup__words { font-style: normal; }
@@ -6042,22 +6095,54 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   .tea-facts--row .tea-facts__top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 0; padding-inline: 0; }
   .tea-facts--row .tea-facts__figures { padding-inline-start: var(--folio-pad); }
   .tea-facts--row .tea-facts__figures > div:first-child { padding-inline-start: 0; border-inline-start: 0; }
-  /* Right under the photo and the plate, with no rule of its own: the small photos under the photo, the cup under the title. */
-  .tea-product-strip {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center;
-    margin: 0; padding-block: var(--space-3) var(--space-2);
-  }
   /* Fewer lines (Adrian, 2026-12-17): the panels' top edge does the work of the rule under Shop / Oolong,
      and the facts keep one hairline above and one below, closed in to the panels' width. */
   .tea-product-nav { border-bottom-color: transparent; }
-  .tea-product-strip__photos .alcove-page-lead__side { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  /* The framed band (Adrian's pick, 2026-12-17, "3 both"): one hairline frame right under the photo and
+     the plate. The small photos run edge to edge inside it with the plus square after them; under the
+     plate's half, Taste, Keep and Share under a small heading, from the title's edge. */
+  .tea-product-strip {
+    --strip-cell: calc(var(--space-12) + var(--space-8) + var(--space-2));
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch;
+    margin: var(--space-4) 0 0; border: var(--border-w) solid var(--tea-keyline);
+    background: rgb(var(--tea-surface-rgb) / 0.35);
+  }
+  .tea-product-strip__photos .alcove-page-lead__side { display: flex; flex-wrap: wrap; gap: 0; }
   .tea-product-strip__photos .alcove-page-lead__thumb,
-  .tea-product-strip__photos .alcove-page-lead__side > .product-photo-add.btn-secondary { inline-size: calc(var(--space-12) + var(--space-6)); }
-  .tea-product-strip .tea-cup { justify-items: start; margin: 0; padding: 0 0 0 var(--folio-pad); border: 0; text-align: start; }
-  .tea-product-strip .tea-cup .tea-cup__actions { justify-self: start; border: 0; }
-  .tea-product-strip .tea-cup .tea-cup__actions > * { flex: none; padding-inline: var(--space-4); }
-  .tea-product-strip .tea-cup .tea-cup__actions > :first-child { padding-inline-start: 0; }
-  .tea-product-strip .tea-cup__words { font-style: normal; }
+  .tea-product-strip__photos .alcove-page-lead__side > .product-photo-add.btn-secondary {
+    position: relative; inline-size: var(--strip-cell); block-size: var(--strip-cell); padding: 0;
+    border: 0; border-inline-end: var(--border-w) solid var(--tea-keyline); border-radius: 0;
+  }
+  .tea-product-strip__photos .alcove-page-lead__thumb img { inline-size: 100%; block-size: 100%; object-fit: cover; border-radius: 0; }
+  /* Add a photo: a square with a plus, the word kept for screen readers. */
+  .tea-product-strip__photos .product-photo-add.btn-secondary { background: transparent; color: var(--tea-gold); }
+  .tea-product-strip__photos .product-photo-add.btn-secondary:hover { background: rgb(var(--tea-gold-rgb) / 0.08); }
+  .tea-product-strip__photos .product-photo-add svg { inline-size: var(--space-6); block-size: var(--space-6); stroke-width: 1.1; }
+  .tea-product-strip__photos .product-photo-add .text-ui-11 {
+    position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .tea-product-strip .tea-cup { display: grid; align-content: center; margin: 0; padding: var(--space-2) var(--folio-pad); border: 0; text-align: start; }
+  .tea-product-strip .tea-cup__actions {
+    display: flex; flex-wrap: wrap; justify-content: space-between; row-gap: var(--space-2);
+    margin: 0; padding: 0; border: 0;
+  }
+  .tea-product-strip .tea-cup__actions::before {
+    content: 'With this tea'; flex-basis: 100%; padding-block-end: var(--space-2); margin-block-end: var(--space-1);
+    border-block-end: var(--border-w) solid var(--tea-keyline);
+    font-family: var(--font-sans); font-size: var(--fs-ui-10); letter-spacing: 0.18em; text-transform: uppercase; color: var(--tea-gold);
+  }
+  .tea-product-strip .tea-cup__actions > * {
+    flex: none; display: inline-flex; align-items: center; gap: var(--space-2); padding: 0; min-block-size: var(--space-8); border: 0;
+    color: var(--tea-text); letter-spacing: 0.16em;
+  }
+  .tea-product-strip .tea-cup__actions > :hover { color: var(--tea-gold-lt); }
+  .tea-product-strip .tea-cup .tea-cup__actions > button { border: 0; }
+  .tea-product-strip .tea-cup__icon { color: var(--tea-gold); }
+  .tea-product-strip .tea-cup__actions > [aria-pressed="true"] .tea-cup__icon { fill: currentColor; }
+  /* The words of the cup join the facts row, under the figures' column, with no rule of their own. */
+  .tea-facts--row .tea-cup[data-part="words"] { display: block; grid-column: 1 / -1; padding-inline-start: calc(50% + var(--folio-pad)); }
+  .tea-facts--row .tea-cup[data-part="words"] .tea-cup__label { border: 0; padding-block-start: 0; }
+  .tea-facts--row .tea-cup[data-part="words"] > p { padding-inline: 0; }
 }
 
 /* Stock on a laptop: each group heading is one line again, as on 8 October.

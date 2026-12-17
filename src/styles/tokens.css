@@ -443,6 +443,8 @@
   --tea-sunken-rgb: 30 27 23;
   --tea-elevated: #423d36;
   --tea-elevated-rgb: 66 61 54;
+  /* The ledger's brown: the page's own warm grey taken a step warmer, between ground and surface (Adrian, 2026-12-17). */
+  --tea-ledger-rgb: 46 39 32;
   /* A warm band laid across the page, a step above the ground: the Words leaf
      of the Tea details sheet, where his words read as quotations (round 11). */
   --tea-band: #2e2922;
@@ -504,6 +506,7 @@
   --tea-sunken-rgb: 234 224 208;
   --tea-elevated: #d5c8b4;
   --tea-elevated-rgb: 213 200 180;
+  --tea-ledger-rgb: 233 224 209;
   --tea-band: #ece2d2;
   --tea-tone-tea-rgb: 120 100 70;
   --tea-tone-price-rgb: 150 80 45;
