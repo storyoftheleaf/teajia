@@ -161,24 +161,34 @@ export const CollectButton: React.FC<{ productId: string; name: string; kept: bo
   const [open, setOpen] = useState(false);
   const wide = useIsWide();
   const signedIn = useCollectionOwner() !== null;
+  // Drawn once first asked for: nothing of the list is on the page (or in a server render) before.
+  const [asked, setAsked] = useState(false);
   const list = <PickerRows productId={productId} close={() => setOpen(false)} signedIn={signedIn} share={{ onShare, copied: shareCopied }} />;
+  const toggle = () => { setAsked(true); setOpen(value => !value); };
+  if (wide) return (
+    <AnchoredMenu align="left" width={320} className="max-h-[70vh] overflow-y-auto !bg-tea-elevated px-4 pb-1 pt-3" open={open} onOpenChange={setOpen} trigger={menu => (
+      <button ref={menu.ref} type="button" className={className} data-active={kept} aria-haspopup="menu" aria-expanded={open} onClick={toggle}>
+        {children}
+      </button>
+    )}>
+      {() => (
+        <>
+          <p className="truncate pb-2 font-display text-ui-18 text-tea-text">{name}</p>
+          {list}
+        </>
+      )}
+    </AnchoredMenu>
+  );
   return (
     <>
-      <AnchoredMenu align="left" width={320} className="max-h-[70vh] overflow-y-auto !bg-tea-elevated px-4 pb-1 pt-3" open={wide && open} onOpenChange={setOpen} trigger={menu => (
-        <button ref={menu.ref} type="button" className={className} data-active={kept} aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(value => !value)}>
-          {children}
-        </button>
-      )}>
-        {() => (
-          <>
-            <p className="truncate pb-2 font-display text-ui-18 text-tea-text">{name}</p>
-            {list}
-          </>
-        )}
-      </AnchoredMenu>
-      <BottomSheet quiet open={!wide && open} onOpenChange={setOpen} title={name || 'Collect'} className="save-sheet">
-        <div className="px-3" onClick={event => event.stopPropagation()}>{list}</div>
-      </BottomSheet>
+      <button type="button" className={className} data-active={kept} aria-haspopup="menu" aria-expanded={open} onClick={toggle}>
+        {children}
+      </button>
+      {asked && (
+        <BottomSheet quiet open={open} onOpenChange={setOpen} title={name || 'Collect'} className="save-sheet">
+          <div className="px-3" onClick={event => event.stopPropagation()}>{list}</div>
+        </BottomSheet>
+      )}
     </>
   );
 };

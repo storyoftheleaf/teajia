@@ -6922,7 +6922,7 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
   .commerce-dock[data-tea-product-order] {
     --ledge-num: var(--fs-ui-20);
     --ledge-caps: var(--fs-ui-11);
-    --ledge-pad: var(--tea-page-gutter, var(--space-5));
+    --ledge-pad: var(--tea-page-gutter, var(--space-6));
     left: 0; right: 0;
     z-index: calc(var(--z-nav, 75) - 1);
     overflow: visible;
@@ -6930,7 +6930,7 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
     border-block-start: var(--border-w) solid rgb(var(--tea-gold-rgb) / 0.55);
     border-radius: 0;
     background: rgb(var(--tea-ledger-rgb));
-    box-shadow: 0 -18px 30px rgb(0 0 0 / 0.35);
+    box-shadow: var(--nav-storey-shadow);
   }
   /* The second hairline under the gold one, and the ground running on under the navigation. */
   .commerce-dock[data-tea-product-order]::before {
@@ -6968,7 +6968,7 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
   .commerce-dock[data-tea-product-order] .alcove-dock-caret { color: var(--tea-gold-lt); }
   .commerce-dock[data-tea-product-order] .alcove-dock-cta-total {
     padding: 0 var(--space-4) 0 var(--space-2);
-    font-size: var(--ledge-num); font-weight: var(--fw-regular, 400); line-height: 1;
+    font-size: var(--ledge-num); font-weight: var(--fw-normal); line-height: 1;
     font-variant-numeric: lining-nums tabular-nums;
   }
   /* Add stands out without shouting (Adrian, 2026-12-17): a framed field in a
@@ -6976,7 +6976,7 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
   .commerce-dock[data-tea-product-order] .alcove-dock-add {
     align-self: center;
     min-block-size: calc(var(--tap-min) - var(--space-1));
-    padding: 0 var(--space-5);
+    padding: 0 calc(var(--space-4) + var(--space-1));
     border: var(--border-w) solid rgb(var(--tea-gold-rgb) / 0.6);
     border-radius: 2px;
     background: rgb(var(--tea-gold-rgb) / 0.16);
