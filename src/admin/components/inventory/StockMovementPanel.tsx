@@ -12,7 +12,7 @@ import type { Product } from '../../types';
 import { StockLedgerPanel } from '../StockLedgerPanel';
 import { StockPlacesSection, stockPlacesKey } from './StockPlacesSection';
 import { StockUndoLine } from './StockUndoLine';
-import { countAtPlace, isRefusal } from '../../../../shared/stockSplit';
+import { countAtPlace, isRefusal, moveBetween } from '../../../../shared/stockSplit';
 
 type MovementType = 'receipt' | 'sample_use' | 'gift' | 'waste' | 'return' | 'recount' | 'transfer';
 
@@ -180,7 +180,9 @@ export const StockMovementPanel: React.FC<StockMovementPanelProps> = ({
     if (!canMove || !split || savingRef.current) return;
     savingRef.current = true; setSaving(true); setError('');
     try {
-      const amounts = places.map(candidate => ({ place_id: candidate.id, amount: candidate.amount + (candidate.id === toId ? amount : 0) - (candidate.id === fromId ? amount : 0) }));
+      const moved = moveBetween({ total: split.total, not_placed: split.not_placed, places: places.map(row => ({ place_id: row.id, name: row.name, amount: row.amount })) }, fromId || null, toId, amount, movementUnit);
+      if (isRefusal(moved)) { setError(moved.message); return; }
+      const amounts = moved.places.map(row => ({ place_id: row.place_id, amount: row.amount }));
       const from = fromId ? places.find(candidate => candidate.id === fromId)?.name : 'not placed yet';
       const to = places.find(candidate => candidate.id === toId)?.name;
       await api.stockPlaces.setForProduct(product.id, { amounts, expected_total: current, note: [`Moved ${amount}${unit} from ${from} to ${to}`, note.trim()].filter(Boolean).join('. ') });
