@@ -115,7 +115,8 @@ export const AlcoveIdentityHeader: React.FC<AlcoveIdentityHeaderProps> = ({
       )}
       {onProductPlate && pinyin && <p className="tea-plate__pinyin plate-ink-sec" data-testid="plate-pinyin">{pinyin}</p>}
       {onProductPlate && chineseCharacters && (
-        <p lang="zh" className="tea-plate__han plate-ink-han font-calligraphy">{chineseCharacters}</p>
+        <p lang="zh" className="tea-plate__han plate-ink-han font-calligraphy"
+          style={{ '--han-n': Array.from(chineseCharacters.replace(/\s/g, '')).length } as React.CSSProperties}>{chineseCharacters}</p>
       )}
       {chineseCharacters && !onProductPlate && (
         <p

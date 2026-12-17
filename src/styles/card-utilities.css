@@ -5939,6 +5939,33 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
     text-align: justify; text-align-last: justify; text-justify: inter-character;
   }
 }
+/* Quieter characters on the phone plate, three ways to choose from (Adrian, 2026-12-17). Names run
+   from 2 to 11 characters, so each sizes by its count (--han-n, set on the line) against the plate's width. */
+@media (max-width: 63.99rem) {
+  .tea-plate { container-type: inline-size; }
+  /* 1 Whisper: small and very faint, spread edge to edge. */
+  .tea-plate[data-han="whisper"] .tea-plate__han {
+    font-size: min(var(--fs-ui-28), calc(100cqi / (var(--han-n, 6) * 1.6)));
+    color: rgb(var(--tea-text-rgb) / 0.1);
+  }
+  /* 2 Watermark: large behind the names, barely there, sized so the whole name fits across. */
+  .tea-plate[data-han="watermark"] .tea-plate__han {
+    position: absolute; inset-inline: var(--space-6); inset-block-start: 50%; z-index: -1; margin: 0;
+    transform: translateY(-50%);
+    font-size: min(calc(var(--fs-ui-48) * 2), calc((100cqi - var(--space-12)) / var(--han-n, 6)));
+    line-height: 1; color: rgb(var(--tea-text-rgb) / 0.05); pointer-events: none;
+  }
+  /* 3 Seal line: small, its own width, between two short hairlines under the names. */
+  .tea-plate[data-han="seal"] .tea-plate__han {
+    align-self: center; display: flex; align-items: center; gap: var(--space-3);
+    font-size: min(var(--fs-ui-17), calc((100cqi - var(--space-12) * 2) / (var(--han-n, 6) * 1.4)));
+    letter-spacing: 0.4em; text-indent: 0.4em; text-align: center; white-space: nowrap;
+    color: rgb(var(--tea-text-rgb) / 0.3);
+  }
+  .tea-plate[data-han="seal"] .tea-plate__han::before, .tea-plate[data-han="seal"] .tea-plate__han::after {
+    content: ''; inline-size: var(--space-6); block-size: var(--border-w); background: var(--tea-keyline);
+  }
+}
 .tea-product-cup { margin: 0 var(--tea-page-gutter); }
 .tea-product-cup .tea-cup { justify-items: start; text-align: start; border-top: 0; }
 .tea-product-cup .tea-cup__words { font-style: normal; }
