@@ -364,7 +364,7 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
                     className={`${COLS} flex-1 min-w-0 pl-4 pr-3 text-left min-h-[46px] select-none [-webkit-touch-callout:none]`}
                   >
                     <span className="min-w-0 py-1.5 pr-2">
-                      <span className="flex min-w-0 items-baseline gap-1.5"><span className={`truncate font-display text-ui-17 font-semibold leading-tight ${isFocused || isSel ? 'text-tea-gold' : 'text-tea-text'}`}>{p.productName}</span><span className="inline-flex shrink-0 items-center gap-1 text-ui-11"><WrittenMark product={p} /><CountFreshness product={p} /></span></span>
+                      <span className="flex min-w-0 items-baseline gap-1.5"><span className={`truncate font-display text-ui-17 font-semibold leading-tight ${isFocused || isSel ? 'text-tea-gold' : 'text-tea-text'}`}>{p.productName}</span><span className="inline-flex shrink-0 items-center text-ui-11"><WrittenMark product={p} /></span></span>
                       <span className="flex items-center gap-1.5 text-ui-11 leading-tight text-tea-text-sec min-w-0">
                         {codeOf?.(p) && <span className="shrink-0 font-mono text-ui-10 tracking-[0.04em] text-tea-text-dim" data-testid="stock-row-code">{codeOf(p)}</span>}
                         {String(p.year ?? '').trim() && <span className="shrink-0 font-mono tabular-nums text-tea-text">{String(p.year).trim()} ·</span>}
@@ -385,7 +385,7 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
                         {comingQty > 0 && <span className="shrink-0 text-tea-gold-lt">· +{fmtNum(comingQty)}</span>}
                       </span>
                     </span>
-                    <span className={`${NUM} font-mono text-ui-13 tracking-tight tabular-nums ${qtyTone}`}>{isTeaware(p) ? (p.quantityUnits == null ? '—' : qty) : qty.toLocaleString('en-US')}</span>
+                    <span className={`${NUM} font-mono text-ui-13 tracking-tight tabular-nums ${qtyTone}`}>{isTeaware(p) ? (p.quantityUnits == null ? '—' : qty) : <span className="inline-flex items-center justify-end gap-1">{qty.toLocaleString('en-US')}<CountFreshness product={p} /></span>}</span>
                     <span className={`${NUM} font-mono text-ui-13 tracking-tight text-tea-text tabular-nums`}>{price != null ? fmtNum(price) : '—'}</span>
                   </button>
                 </div>
