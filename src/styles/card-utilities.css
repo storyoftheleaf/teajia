@@ -6916,7 +6916,7 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 .tea-page-jump>button[data-section][aria-current="true"] { background:rgb(var(--tea-sunken-rgb) / calc(var(--tea-depth) + .1)); color:var(--tea-text); border-bottom-color:var(--tea-gold); }
 
 /* ── The tea's order ledge on a phone (Adrian, 2026-12-17: "hairline ledge") ──
-   One slim ruled line across the foot of the page; its ground is one flat brown
+   One slim line across the foot of the page under a single hairline; its ground is one flat brown
    that runs on behind the navigation, no paper, no blur, so there is one colour.
    Every figure in one serif at one size; the few words in small caps at one
    size. Collect is an icon at the left, then the amount and its rate, the
@@ -6942,10 +6942,8 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
   .commerce-dock[data-tea-product-order]::after {
     z-index: auto; mix-blend-mode: normal; filter: none; opacity: 1; background-image: none; border-radius: 0;
   }
-  .commerce-dock[data-tea-product-order]::before {
-    inset: 3px 0 auto; block-size: 0; background: none;
-    border-block-start: var(--border-w) solid var(--tea-keyline);
-  }
+  /* One hairline at the top, never two (Adrian, 2026-12-17). */
+  .commerce-dock[data-tea-product-order]::before { content: none; }
   .commerce-dock[data-tea-product-order]::after {
     inset: 100% 0 auto; block-size: calc(var(--bottom-nav-floor) + var(--bottom-nav-h) + var(--nav-storey-gap));
     background: rgb(var(--tea-ledger-rgb));
