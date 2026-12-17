@@ -9,7 +9,7 @@ import { useTeaSpaceRooms } from '../../components/teaSpace/useTeaSpaceRooms';
 import { KettleDrawing, RoomPlan, ShelfDrawing, TeaTableDrawing } from '../../components/teaSpace/drawings';
 import { useTeaHouseWork, useTeaSpaces } from '../../lib/teaHousesApi';
 import { mediaUrl } from '../../lib/mediaUrl';
-import { TEA_SPACES_TITLE } from '../../lib/teaHouses';
+import { TEA_SPACES_LINE, TEA_SPACES_TITLE } from '../../lib/teaHouses';
 import { OFFERINGS_PATH } from '../../lib/routes';
 import { teaSpacePath } from './teaSpacePath';
 
@@ -106,7 +106,7 @@ export default function TeaHousesOverviewPage() {
 
       {/* The page's cover: Adrian's own tea space photograph, the same one on home's Create door (2026-12-02). */}
       <CoverBand
-        lede="Rooms made for sitting with tea, in homes and in tea houses."
+        lede={TEA_SPACES_LINE}
         media={(
           <BandImage
             src={COVER_PHOTO}

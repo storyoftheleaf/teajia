@@ -426,21 +426,23 @@
   /* Outdoor-legibility tuned: background lifted off near-black so reflected
      glare can't lift it past the text; muted tokens raised well above AA.
 
-     This ground is #22201c and stays there. It looks grey whenever the paper
+     This ground is #1d1b18 (one step darker than the old #22201c, Adrian
+     2026-12-17: "I like the grey but with the glow maybe going slightly
+     darker"); the lamp glow over it is --site-wall-glow. It looks grey whenever the paper
      and grain blend against nothing (Safari does that to a fixed layer on the
      root background), and the fix for that is in .paper-ground, which now
      paints this colour itself: warming these tokens to compensate makes the
      ground wrong everywhere else in the app. */
-  --tea-bg: #22201c;
-  --tea-bg-rgb: 34 32 28;
+  --tea-bg: #1d1b18;
+  --tea-bg-rgb: 29 27 24;
   --tea-surface: #322e29;
   --tea-surface-rgb: 50 46 41;
   /* One step BELOW the ground, not above it. The record card on a product page
      is a panel set INTO the page rather than lifted off it, which is what lets
      a keyline read as an edge instead of a shadow. There was no such token:
      every existing surface is lighter than --tea-bg. */
-  --tea-sunken: #1e1b17;
-  --tea-sunken-rgb: 30 27 23;
+  --tea-sunken: #191714;
+  --tea-sunken-rgb: 25 23 20;
   --tea-elevated: #423d36;
   --tea-elevated-rgb: 66 61 54;
   /* A warm band laid across the page, a step above the ground: the Words leaf
@@ -527,16 +529,16 @@
 /* Force dark tokens on any nested .dark wrapper (e.g. Journal, always dark) */
 :root.light .dark, .light .dark {
   color-scheme: dark;
-  --tea-bg: #22201c;
-  --tea-bg-rgb: 34 32 28;
+  --tea-bg: #1d1b18;
+  --tea-bg-rgb: 29 27 24;
   --tea-surface: #322e29;
   --tea-surface-rgb: 50 46 41;
   /* One step BELOW the ground, not above it. The record card on a product page
      is a panel set INTO the page rather than lifted off it, which is what lets
      a keyline read as an edge instead of a shadow. There was no such token:
      every existing surface is lighter than --tea-bg. */
-  --tea-sunken: #1e1b17;
-  --tea-sunken-rgb: 30 27 23;
+  --tea-sunken: #191714;
+  --tea-sunken-rgb: 25 23 20;
   --tea-elevated: #423d36;
   --tea-elevated-rgb: 66 61 54;
   --tea-text: #ede4d4;
@@ -637,6 +639,10 @@
   --hs-shade-rgb: 126 100 72;
   --hs-light-rgb: 255 236 200;
   --hs-umber-rgb: 40 24 10;
+  /* The scroll's lamp, carried onto every public page's ground (dark only):
+     a warm light high on the wall, falling away to the grey. */
+  --site-wall-glow: radial-gradient(75% 60% at 50% 30%, rgb(var(--hs-lamp-rgb) / 0.09), rgb(var(--hs-lamp-rgb) / 0.03) 55%, transparent 100%);
+  --site-wall-grain-opacity: 0.05;
   --hs-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
   /* The Read section's own palette, 2026-09-20. src/pages/read/immersive.tsx
@@ -757,7 +763,7 @@
      panels read as the same material as the rest of the site, not a
      darker near-miss cousin. Update these in lockstep with the tea dark
      values if those change. */
-  --admin-bg:           #22201c;  /* = --tea-bg */
+  --admin-bg:           #1d1b18;  /* = --tea-bg */
   --admin-surface:      #322e29;  /* = --tea-surface */
   --admin-elevated:     #423d36;  /* = --tea-elevated (hover / active) */
   --admin-input-bg:     #4d473e;  /* one notch above elevated so inputs read raised, same warm family */

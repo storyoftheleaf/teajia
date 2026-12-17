@@ -25,6 +25,8 @@ export const TEA_HOUSES_TITLE = 'Tea Houses';
 
 /** The name of the tea spaces page and of each space's page (Adrian chose "tea spaces" over "tea house", 2026-11-27). It sits under Tea table since 2026-12-07. */
 export const TEA_SPACES_TITLE = 'Tea spaces';
+/** The line under the section's name, on its own page and on Home's door (its link preview in functions/_middleware.ts DOOR_META says the same). */
+export const TEA_SPACES_LINE = 'Rooms made for sitting with tea, in homes and in tea houses.';
 
 type Env = { TEA_HOUSES_OPEN?: string } | null | undefined;
 

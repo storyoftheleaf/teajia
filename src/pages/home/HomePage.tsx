@@ -18,7 +18,8 @@ const StoryEditorBar = lazyWithRetry(() => import('../read/StoryEditorBar'));
 // Below the fold: its table pieces stay out of the first load (loading budget).
 // The closing section is far below the fold: its code, styles and photographs load only as it comes near.
 const HangingScroll = lazyWithRetry(() => import('./HangingScroll'));
-const WhatThereIs = lazyWithRetry(() => import('../../components/teaTable/WhatThereIs').then(m => ({ default: m.WhatThereIs })));
+// The tea spaces as named doors (Adrian, 2026-12-17): Home is the jump-off point, the full plates live on Tea spaces.
+import HomeTeaSpaces from './HomeTeaSpaces';
 import type { PublicProduct } from '../../types';
 import { homeBarOpen } from '../../lib/homeBar';
 import { ComeToATable, FromTheTeaTable, HOME_LINES_TODAY, HOME_PHOTO, HomeFourDoors, TABLE_DOOR, TableDoorArrow, TeaHousesStrip } from './HomeLaunchFour';
@@ -195,7 +196,7 @@ const HomePage: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => {
   // what the sidebar sets as it expands and collapses, so the page follows it.
   return (
     <StoryEditProvider slug={HOME_SLUG}>
-    <div className="-mx-4 md:-mx-6 lg:-mr-10 lg:ml-[calc(-2.5rem-var(--teajia-sidebar-w))] lg:-mb-8 bg-tea-bg text-tea-text">
+    <div className="-mx-4 md:-mx-6 lg:-mr-10 lg:ml-[calc(-2.5rem-var(--teajia-sidebar-w))] lg:-mb-8 text-tea-text">
       <Helmet>
         <title>{SITE_TITLE}</title>
         <meta name="description" content={SITE_DESCRIPTION} />
@@ -309,13 +310,10 @@ const HomePage: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => {
 
       {/* Below the table: the houses Adrian has worked on, then the tables. */}
       {launchFour && <TeaHousesStrip edge={EDGE} />}
-      {/* The two ways to a table sit side by side on one hairline. */}
-      <div className={`${EDGE} mt-10 grid gap-x-10 px-6 sm:grid-cols-2 sm:px-10`}>
-        {launchFour && <ComeToATable />}
-        <HostTablePlate />
-      </div>
-      {/* The rooms where tables are set, and the newest sit, so Home shows the places themselves (Adrian, 2026-12-16). */}
-      {launchFour && <Suspense fallback={null}><WhatThereIs sits={1} rooms={3} people={false} label="Tea spaces" testId="home-rooms" className={`${EDGE} mt-10 px-6 sm:px-10`} /></Suspense>}
+      {/* The two ways to a table side by side on one hairline, then the tea spaces as named doors. */}
+      {launchFour ? <HomeTeaSpaces edge={EDGE} tables={<><ComeToATable /><HostTablePlate /></>} /> : (
+        <div className={`${EDGE} mt-10 grid gap-x-10 px-6 sm:grid-cols-2 sm:px-10`}><HostTablePlate /></div>
+      )}
       {launchFour && <FromTheTeaTable edge={EDGE} />}
 
       {excerpts.length > 0 && (
