@@ -96,4 +96,12 @@ describe('flag_recount', () => {
     expect(JSON.stringify(refused)).toMatch(/stock:write|scope/i);
     expect(mark(db, 'ya-bao').recheck_stock).toBe(0);
   });
+
+  it('has nothing to confirm when every tea already has the mark', async () => {
+    const db = await makeDb();
+    seedTea(db, 'ya-bao', SHOP, 1);
+    const preview = await call(db, { product_ids: ['ya-bao'] });
+    expect(preview.nothing_to_change).toBe(true);
+    expect(preview.confirmation_token).toBeUndefined();
+  });
 });

@@ -58,6 +58,7 @@ async function toolFlagRecount(env: ToolEnv, auth: ToolAuth, args: any): Promise
   const missing = productIds.filter(id => !found.has(id));
   if (rows.length === 0) return { error: 'not_found', message: 'None of those ids is a tea in this shop. Find them with search_tea.', missing };
   const changing = rows.filter(row => Number(row.recheck_stock ?? 0) !== flag);
+  if (changing.length === 0) return { action: 'flag_recount', nothing_to_change: true, message: flag ? 'Every one of those teas already needs a count.' : 'None of those teas has the needs-a-count mark.', ...(missing.length ? { not_found: missing } : {}) };
   const token = await issueTicket<FlagRecountTicket>(env, { kind: 'flag_recount', accountId: auth.accountId, productIds: changing.map(row => row.id), flag }, auth.tokenId);
   const name = (row: Row) => row.given_name || row.product_name || row.id;
   return previewEnvelope({
