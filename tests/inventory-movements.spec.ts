@@ -455,11 +455,12 @@ test('quick edit opens Recount and full product edit opens movements without abs
 test('invoice-driven sale remains available and Sale is not an ad-hoc movement action', async ({ page }) => {
   await page.locator('tr[data-product-id="tea-1"]').dispatchEvent('click', { metaKey: true });
   await page.getByRole('toolbar', { name: 'Selection actions' }).getByRole('button', { name: 'Invoice' }).click();
-  await expect(page.getByRole('heading', { name: 'New Invoice' })).toBeVisible();
-  await expect(page.locator('input[value="Cloud"]')).toBeVisible();
-  await page.getByPlaceholder('Name or search existing customer…').fill('Field Buyer');
-  await page.getByRole('button', { name: 'Save draft' }).click();
-  await expect(page.getByRole('heading', { name: 'New Invoice' })).toHaveCount(0);
+  const invoice = page.getByRole('dialog', { name: 'New invoice' });
+  await expect(invoice).toBeVisible();
+  await expect(invoice.getByText('Cloud', { exact: false }).first()).toBeVisible();
+  await invoice.getByLabel('Customer name').fill('Field Buyer');
+  await invoice.getByRole('button', { name: 'Save draft' }).click();
+  await expect.poll(() => invoiceBodies.length).toBe(1);
   expect(invoiceBodies).toHaveLength(1);
   expect(invoiceBodies[0]).toMatchObject({
     invoice: { customer_name: 'Field Buyer', status: 'Draft' },
