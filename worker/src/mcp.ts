@@ -77,6 +77,7 @@ import { atlasReadTools } from './mcpTools/atlasRead';
 import { curateDrivePhotosModule } from './mcpTools/curateDrivePhotos';
 import { supplierRenameTools } from './mcpTools/supplierRename';
 import { stockCountTools } from './mcpTools/stockCount';
+import { stockRecheckTools } from './mcpTools/stockRecheck';
 import { stockPlaceTools } from './mcpTools/stockPlaces';
 import { describeSplit, isRefusal, namePlace, placeShiftStatements, previewPlaceShift, readStockSplit, type PlaceRef } from './stockPlaces';
 import { supplierPhotoTools } from './mcpTools/supplierPhoto';
@@ -7501,6 +7502,7 @@ const TOOL_MODULES: ToolModule[] = [
   curateDrivePhotosModule,
   supplierRenameTools,
   stockCountTools,
+  stockRecheckTools,
   stockPlaceTools,
   supplierPhotoTools,
   intakeListTools,
