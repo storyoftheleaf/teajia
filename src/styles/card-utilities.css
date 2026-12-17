@@ -6995,13 +6995,17 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
     padding: 0 var(--ledge-pad);
     border-block-end: var(--border-w) solid var(--tea-keyline);
   }
+  /* The heading row is the list's plaque: a darker band, the name a size up (Adrian, 2026-12-17). */
   .commerce-dock[data-tea-product-order] .tea-amounts__head {
     display: grid; grid-template-columns: minmax(0, 1fr) 3.5rem 3rem; align-items: center; column-gap: var(--space-3);
-    padding: var(--space-4) 0 var(--space-2);
+    margin-inline: calc(-1 * var(--ledge-pad)); padding: var(--space-3) var(--ledge-pad);
+    background: rgb(var(--tea-bg-rgb) / 0.45);
+    border-block-end: var(--border-w) solid var(--tea-keyline);
   }
+  .commerce-dock[data-tea-product-order] .tea-amounts__head + button { border-block-start: 0; }
   .commerce-dock[data-tea-product-order] .tea-amounts__title {
     padding: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-    font-size: var(--ledge-word); font-weight: var(--fw-medium); color: var(--tea-text);
+    font-size: var(--fs-ui-17); font-weight: var(--fw-medium); color: var(--tea-text);
   }
   .commerce-dock[data-tea-product-order] .tea-amounts__col {
     font-family: var(--font-sans); font-size: var(--fs-ui-9); letter-spacing: 0.14em; text-transform: uppercase;
