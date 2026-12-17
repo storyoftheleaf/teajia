@@ -5993,7 +5993,8 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .tea-product-cup { margin: 0 var(--tea-page-gutter); }
 .tea-product-cup .tea-cup { justify-items: start; text-align: start; border-top: 0; }
 .tea-product-cup .tea-cup__words { font-style: normal; }
-.tea-product-cup .tea-cup .tea-cup__actions { border-block-end: var(--border-w) solid var(--tea-keyline); }
+/* Phone: the rule sits above Taste / Keep / Share; the reading's own rule closes it (Adrian, 2026-12-17). */
+.tea-product-cup .tea-cup .tea-cup__actions { border-block-start: var(--border-w) solid var(--tea-keyline); border-block-end: 0; }
 .tea-product-facts > .tea-notes { margin: var(--space-6) var(--tea-page-gutter) 0; }
 @media (min-width: 64rem) { .tea-product-facts > .tea-notes { margin-inline: 0; } }
 /* The facts row: no box, a hairline above and below. */
