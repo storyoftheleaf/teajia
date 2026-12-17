@@ -3,6 +3,68 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "oolong:making",
+    "pageId": "oolong",
+    "sectionKey": "making",
+    "label": "How oolong is made",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [
+      {
+        "original": "做青",
+        "pinyin": "zuò qīng",
+        "gloss": "tossing the leaf in rounds"
+      }
+    ],
+    "rev": 1,
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "Oolong is made in a set order, and each step has a reason. The leaf is withered, often first in the sun and then indoors, so it goes soft enough to handle without breaking. It is then tossed or shaken in rounds with rests between them. The knocking bruises the leaf’s edges, which begin to oxidise, and the rests let the change spread slowly inward while the aroma builds. That is why a well-made oolong leaf is often green in the middle with a reddish edge. High heat, in a wok or a hot drum, then stops the change at the level the maker wants. The leaf is rolled, either into long twisted strips or, by rolling again and again in cloth, into tight balls. Last, it is dried, and many oolongs are then roasted.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "oolong:making-why",
+    "pageId": "oolong",
+    "sectionKey": "making-why",
+    "label": "What shaking does",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "What shaking does",
+    "text": "A 2016 study in the Journal of Food and Drug Analysis followed an oolong through its rounds of shaking. After each shake the main catechins fell, then climbed back to their starting level before the next one. Aroma compounds such as trans-beta-ocimene and indole rose after the second or third shaking. The slow rhythm of shaking and rest leaves a measurable pattern in the leaf, not only a habit of the craft.",
+    "sourceIds": [
+      "oolong-shaking-2016"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "oolong:notice-aged",
+    "pageId": "oolong",
+    "sectionKey": "notice-aged",
+    "label": "What people often notice in aged oolong",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "A smooth, mellow and sweet cup, often with dried fruit or plum and wood, sometimes something herbal, little astringency, and an amber to red-brown liquor.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "oolong:oxidation-and-roast",
     "pageId": "oolong",
     "sectionKey": "oxidation-and-roast",
@@ -880,84 +942,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "What ginseng aroma means on a tea",
     "text": "Shen xiang, ginseng aroma, is one of the names the old-tea trade gives to the scent of tea kept a long time: dry, rooty and faintly bittersweet, like a sliced ginseng root. It is an aroma and a flavour at once, met in the steam and then again in the mouth. It names a quality, not an ingredient. No ginseng goes into the tea.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shen-xiang:infusions",
-    "pageId": "shen-xiang",
-    "sectionKey": "infusions",
-    "label": "Across the steeps",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "shen-xiang"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Across the steeps",
-    "text": "A very old tea does not show itself all at once. At a 2007 tasting of a Liu An basket from the late 1940s, the first steeps were muddled and a little astringent, and only by the eighth or ninth did the astringency fade and the tea come clear. Most drinkers there found a hint of Chinese medicine or ginseng in its aroma. With old tea the ginseng often comes forward once the early steeps have opened the leaf, and lingers on into the last.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p41"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shen-xiang:taste",
-    "pageId": "shen-xiang",
-    "sectionKey": "taste",
-    "label": "In the cup",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "shen-xiang"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "In the cup",
-    "text": "Tea people who drink old pu'er describe what the decades leave behind in the same breath: ginseng, Chinese herbs, sandalwood and mushroom, in a dark, rich cup that has lost the bitterness and pucker of young tea. The ginseng is in the smell of the steam, and it carries into the mouth as a sweet, rooty, slightly medicinal taste that stays after the sip. The Taiwanese tea teacher Huang Chanfang explains why the cup changes this way: over the years the leaf's cell walls break down and give up their sugars and scented oils, so the tea grows sweeter, smoother and more fragrant.",
-    "sourceIds": [
-      "global-tea-hut-2017-05-p17"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shen-xiang:where",
-    "pageId": "shen-xiang",
-    "sectionKey": "where",
-    "label": "Where you meet it",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "shen-xiang"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Where you meet it",
-    "text": "The word belongs to aged tea. Sellers of old pu'er, raw and ripe, of Liu Bao and of Liu An kept for decades use it beside the other scents of age, such as camphor, dates and old wood. Young tea does not have it: it comes only with many years of dry keeping.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shen-xiang:where-history",
-    "pageId": "shen-xiang",
-    "sectionKey": "where-history",
-    "label": "Hong Kong's ginseng teas",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "shen-xiang"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Hong Kong's ginseng teas",
-    "text": "Hong Kong drank pu'er every day for a century, and its merchants learned which teas the years rewarded. Chen Ganbang, a pu'er lover from Hong Kong, writes that ripe pu'er from 1992, brought out of the city's damp underground stores and left to recover, brews with a ginseng fragrance, and that lightly piled ripe cakes of the 1990s aged towards the herbs, plum and ginseng of old raw tea. The same merchants sold their longest-kept loose tea under names of their own, such as Zhen Cang, collector's treasure.",
-    "sourceIds": [
-      "global-tea-hut-2017-11-p49"
-    ],
     "reviewState": "approved"
   }
 ];

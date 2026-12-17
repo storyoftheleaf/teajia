@@ -6,7 +6,7 @@ label: Yellow Label
 native_name: 黄标
 parent: shou
 class: shou
-visibility: draft
+visibility: public
 ---
 
 ## What Yellow Label means {#definition}

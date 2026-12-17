@@ -1,5 +1,5 @@
 {
-  "status": "draft",
+  "status": "approved",
   "composedAt": "2026-12-16T15:34:26.194Z",
   "writer": "claude opus",
   "checker": "claude opus",
@@ -55,7 +55,7 @@
   "claimUses": [
     {
       "claimId": "yellow-label:definition",
-      "rev": null
+      "rev": 1
     },
     {
       "claimId": "shou:definition",
@@ -83,5 +83,6 @@
     }
   ],
   "problems": [],
-  "unsupported": []
+  "unsupported": [],
+  "approvedAt": "2026-12-17T05:39:42.128Z"
 }

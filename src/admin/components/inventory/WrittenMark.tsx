@@ -2,9 +2,8 @@ import type { Product } from '../../types';
 
 /**
  * The small mark on a Stock row that says a tea's writing is done to the
- * schema, and the day it was done (Adrian, 2026-12-16: "a little ding ...
- * that says they were written, and kind of when"). Stock sorts by the same
- * day (Order by: Written). The day comes from shared/needsYou/wisdomWrittenOn.json,
+ * schema (Adrian, 2026-12-16). The list shows no dates (2026-12-17): the day
+ * is in the mark's label, and Stock sorts by it (Order by: Written). The day comes from shared/needsYou/wisdomWrittenOn.json,
  * which the Wisdom build writes.
  */
 export function writtenDay(at: string): string {
@@ -16,5 +15,5 @@ export function WrittenMark({ product }: { product: Pick<Product, 'writtenOn'> }
   if (!product.writtenOn) return null;
   const day = writtenDay(product.writtenOn);
   return <span data-testid="written-mark" title={`Written ${day}`} aria-label={`Written ${day}`}
-    className="shrink-0 whitespace-nowrap text-tea-gold">✓ {day}</span>;
+    className="shrink-0 whitespace-nowrap text-tea-gold">✓</span>;
 }

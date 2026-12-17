@@ -448,14 +448,6 @@
   /* A warm band laid across the page, a step above the ground: the Words leaf
      of the Tea details sheet, where his words read as quotations (round 11). */
   --tea-band: #2e2922;
-  /* The parts of an open tea in Stock, each a slight shift of brown laid over
-     the panel (Adrian, 2026-12-17): the tea neutral, price toward rust, stock
-     toward olive, where it's listed toward gold, later toward slate. */
-  --tea-tone-tea-rgb: 179 162 131;
-  --tea-tone-price-rgb: 190 120 84;
-  --tea-tone-stock-rgb: 140 150 96;
-  --tea-tone-listed-rgb: 200 168 96;
-  --tea-tone-later-rgb: 128 136 150;
   /* The Ledger leaf is set into the page: a dark edge and a shadow inside it. */
   --tea-well-edge: rgb(0 0 0 / 0.45);
   --tea-well-shadow: inset 0 2px 7px rgb(0 0 0 / 0.5);
@@ -508,11 +500,6 @@
   --tea-elevated-rgb: 213 200 180;
   --tea-ledger-rgb: 233 224 209;
   --tea-band: #ece2d2;
-  --tea-tone-tea-rgb: 120 100 70;
-  --tea-tone-price-rgb: 150 80 45;
-  --tea-tone-stock-rgb: 95 110 50;
-  --tea-tone-listed-rgb: 150 115 40;
-  --tea-tone-later-rgb: 80 90 110;
   --tea-well-edge: rgb(var(--tea-text-rgb) / 0.12);
   --tea-well-shadow: inset 0 1px 4px rgb(var(--tea-text-rgb) / 0.12);
   --tea-text: #18130e;
@@ -555,11 +542,6 @@
   --tea-sunken-rgb: 30 27 23;
   --tea-elevated: #423d36;
   --tea-elevated-rgb: 66 61 54;
-  --tea-tone-tea-rgb: 179 162 131;
-  --tea-tone-price-rgb: 190 120 84;
-  --tea-tone-stock-rgb: 140 150 96;
-  --tea-tone-listed-rgb: 200 168 96;
-  --tea-tone-later-rgb: 128 136 150;
   --tea-text: #ede4d4;
   --tea-text-rgb: 237 228 212;
   --tea-text-sec: #ddd2bd;

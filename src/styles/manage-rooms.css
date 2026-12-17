@@ -2914,6 +2914,17 @@
   .stock-rooms[data-room] .stock-group-name { font-size:var(--fs-ui-28); }
   .stock-rooms:has(.stock-rooms-rail)>[data-testid="inventory-scroll"] { background:var(--tea-surface); border-top-left-radius:var(--radius-xl); }
   .stock-rooms:has(.stock-rooms-rail)>[data-testid="inventory-scroll"] :is(.sticky,thead,table) { background:var(--tea-surface) !important; }
+  /* Each group is a container: its heading sits on a darker brown band with a
+     bar under it, so the teas read as held beneath it (Adrian, 2026-12-17). */
+  .stock-rooms [data-stock-group] { margin:0 var(--space-2) var(--space-4); border:var(--border-w) solid rgb(var(--tea-gold-rgb) / .22); border-radius:var(--radius-lg); overflow:clip; }
+  /* Each group's column words sit under its name and pin while the group scrolls past. */
+  .stock-rooms .stock-group-columns th { position:sticky; top:0; z-index:2; background:var(--tea-bg); box-shadow:inset 0 -1px 0 var(--tea-border); }
+  /* Every other column a shade darker, so each column holds its figures
+     without lines (Adrian, 2026-12-17: "so it holds and contains a little bit"). */
+  .stock-rooms>[data-testid="inventory-scroll"] colgroup>col:nth-child(even) { background:rgb(var(--tea-sunken-rgb) / .14); }
+  /* A column's word carries its column's shade, so the heading reads as part of the column (Adrian, 2026-12-17). */
+  .stock-rooms .stock-group-columns th:nth-child(even) { background:linear-gradient(rgb(var(--tea-sunken-rgb) / .14), rgb(var(--tea-sunken-rgb) / .14)), var(--tea-bg); }
+  .stock-rooms [data-stock-group]>.stock-group-head { padding-top:var(--space-3); padding-bottom:var(--space-3); background:rgb(var(--tea-sunken-rgb) / .75) !important; border-bottom:calc(var(--border-w) * 2) solid rgb(var(--tea-gold-rgb) / .45) !important; }
 }
 
 .stock-phone-quiet [role="row"],

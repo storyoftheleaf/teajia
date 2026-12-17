@@ -29,11 +29,23 @@ const REASON_LABELS: Record<string, string> = {
   UNDO: 'Undo',
 };
 
+/**
+ * Who moved the stock (Adrian, 2026-12-17: "hand counts and adjustments that I
+ * put in there and then there's computer additions and removals"). By hand:
+ * what a person records in Change stock. By the site: sales, voids, arrivals,
+ * imports and new records.
+ */
+const SITE_REASONS = new Set(['FULFILLMENT', 'VOID', 'PURCHASE_RECEIPT', 'IMPORT', 'CREATION', 'SAMPLE']);
+export const byHand = (reason: string) => !SITE_REASONS.has(reason);
+type Who = 'all' | 'hand' | 'site';
+const WHO_LABEL: Record<Who, string> = { all: 'All', hand: 'By hand', site: 'By the site' };
+
 export const StockLedgerPanel: React.FC<StockLedgerPanelProps> = ({
   productId, productName, onClose,
 }) => {
   const navigate = useNavigate();
   const [offset, setOffset] = useState(0);
+  const [who, setWho] = useState<Who>('all');
   const limit = 20;
   React.useEffect(() => setOffset(0), [productId]);
 
@@ -43,7 +55,7 @@ export const StockLedgerPanel: React.FC<StockLedgerPanelProps> = ({
     queryFn: () => api.stockLedger.list(productId, limit, offset),
   });
 
-  const entries = data?.entries || [];
+  const entries = (data?.entries || []).filter((entry: any) => who === 'all' || (who === 'hand') === byHand(entry.reason));
   const total = data?.total || 0;
   const hasNext = offset + limit < total;
   const hasPrev = offset > 0;
@@ -58,6 +70,10 @@ export const StockLedgerPanel: React.FC<StockLedgerPanelProps> = ({
         {onClose && <div className="w-12" />}
       </div>
       <p className="text-sm text-tea-text font-serif mb-3">{productName}</p>
+      <div role="group" aria-label="Who moved the stock" className="mb-3 flex flex-wrap gap-1.5">
+        {(Object.keys(WHO_LABEL) as Who[]).map(key => <button key={key} type="button" aria-pressed={who === key} onClick={() => setWho(key)}
+          className={`tap-target rounded-md border px-2.5 text-ui-11 transition-colors ${who === key ? 'border-tea-gold bg-tea-accent-sub text-tea-text' : 'border-tea-border text-tea-text-sec hover:text-tea-text'}`}>{WHO_LABEL[key]}</button>)}
+      </div>
 
       {isLoading ? (
         <div className="py-6 text-center text-tea-text-sec"><Loader2 className="animate-spin inline" size={16} /></div>
@@ -86,6 +102,7 @@ export const StockLedgerPanel: React.FC<StockLedgerPanelProps> = ({
                   <span className="badge-status badge-status-default text-ui-11">
                     {REASON_LABELS[entry.reason] || entry.reason}
                   </span>
+                  <span className="text-ui-10 uppercase tracking-[0.08em] text-tea-text-dim">{byHand(entry.reason) ? 'by hand' : 'by the site'}</span>
                   {entry.batch_label && entry.batch_label !== 'Unsorted' && (
                     <span className="text-ui-10 text-tea-gold-lt truncate max-w-[7rem]" title={entry.batch_label}>
                       {entry.batch_label}
@@ -101,7 +118,7 @@ export const StockLedgerPanel: React.FC<StockLedgerPanelProps> = ({
                   )}
                   {reference && !entry.source_invoice_id && <span className="text-ui-10 text-tea-text-sec">{reference}</span>}
                   <span className="text-ui-11 text-tea-text-sec ml-auto shrink-0">
-                    {new Date(entry.created_at).toLocaleDateString()}
+                    {new Date(entry.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
                   </span>
                   </div>
                   {(entry.note || entry.user_email || entry.actor_email) && (

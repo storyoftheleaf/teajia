@@ -2930,30 +2930,11 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
           {/* --- GROUPED VIEW --- */}
           {groupedProducts ? (
             <div>
-              {/* Table header, canonical font-serif uppercase tracking-display.
-                  It is a table of its own here, and a sticky element cannot
-                  leave its containing block, so the pin is on this wrapper:
-                  its block is the whole card, and the header rides over every
-                  group beneath it. */}
-              <div className="sticky top-0 z-20 bg-tea-surface md:bg-tea-bg shadow-[inset_0_-1px_0_var(--tea-border)]">
-              <table className="w-full table-fixed border-collapse inv-tight" style={mobileTableStyle}>
-                <colgroup>
-                  {splitView ? renderSplitCols.map(col => <col key={col.key} className={splitColWidth(col.key)} />) : renderCols.map(renderColEl)}
-                </colgroup>
-                <thead data-testid="inventory-column-row" data-inventory-header-row className="bg-tea-surface md:bg-tea-bg">
-                  <tr>
-                    {(splitView ? renderSplitCols : renderCols).map((col, i) => (
-                      <SortHeader key={col.key} colKey={col.key as keyof Product} label={col.label} sticky={mobileHScroll && i === 0} forceLeft={isMobile && unifiedLayout} resizable={mobileHScroll} />
-                    ))}
-                  </tr>
-                </thead>
-              </table>
-              </div>
-
               {/* Grouped sections */}
               {groupedProducts.map(({ key: groupKey, label: groupLabel, items, totalStock, totalRetail, lifecycle }) => {
                 if ((filterType === 'Samples' && items.length === 0) || (rooms.active && rooms.active !== groupKey)) return null;
                 const isCollapsed = !rooms.active && collapsedGroups.has(groupKey);
+                const firstOpen = groupedProducts.findIndex(g => !(filterType === 'Samples' && g.items.length === 0) && !(rooms.active && rooms.active !== g.key) && (rooms.active || !collapsedGroups.has(g.key))) === groupedProducts.findIndex(g => g.key === groupKey);
                 const needHeadings = lifecycle && groupKey === 'needs_preparation' && inventoryCategory === 'tea' ? preparationHeadings(items) : null;
                 const unassigned = inventoryGroupBy === 'vendor' && groupKey === 'Unknown';
                 return (
@@ -2978,6 +2959,18 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                             renderCols.map(renderColEl)
                           )}
                         </colgroup>
+                        {/* The column words sit inside each group, under its
+                            name, so they read as that supplier's columns
+                            (Adrian, 2026-12-17). They pin while their group
+                            scrolls past. The first open group's row keeps the test
+                            hook the browser checks look for. */}
+                        <thead className="stock-group-columns" {...(firstOpen ? { 'data-testid': 'inventory-column-row', 'data-inventory-header-row': '' } : {})}>
+                          <tr>
+                            {(splitView ? renderSplitCols : renderCols).map((col, i) => (
+                              <SortHeader key={col.key} colKey={col.key as keyof Product} label={col.label} sticky={mobileHScroll && i === 0} forceLeft={isMobile && unifiedLayout} resizable={mobileHScroll && firstOpen} />
+                            ))}
+                          </tr>
+                        </thead>
                         <tbody>
                           {(rooms.only ? items.filter(rooms.only) : items).map((product) => {
                             const globalIdx = productIndexMap.get(product.id) ?? 0;

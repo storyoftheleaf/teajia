@@ -1,5 +1,5 @@
 {
-  "status": "needs_review",
+  "status": "approved",
   "composedAt": "2026-12-16T15:34:26.185Z",
   "writer": "claude opus",
   "checker": "claude opus",
@@ -60,15 +60,15 @@
   "claimUses": [
     {
       "claimId": "7572:definition",
-      "rev": null
+      "rev": 1
     },
     {
       "claimId": "7572:reading-the-number",
-      "rev": null
+      "rev": 1
     },
     {
       "claimId": "7572:recipe-not-quality",
-      "rev": null
+      "rev": 1
     },
     {
       "claimId": "menghai-county:county-and-factory",
@@ -102,5 +102,6 @@
       "words": "that gave the factory and the recipe their name",
       "why": "No claim says the county named the factory or the recipe; this is read from the shared word Menghai. The recipe is named 7572, and Menghai only appears in it as the factory code 2."
     }
-  ]
+  ],
+  "approvedAt": "2026-12-17T05:39:41.654Z"
 }

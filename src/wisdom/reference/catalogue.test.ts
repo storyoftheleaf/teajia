@@ -177,6 +177,7 @@ describe('sellable Tea Reference catalogue', () => {
     const result = buildGeneratedTeaReferenceCatalogue(qualifyingProducts);
 
     expect(result.pages.map(page => page.id)).toEqual([
+      '7572',
       'alishan',
       'anhua',
       'anhua-dark',
@@ -251,6 +252,7 @@ describe('sellable Tea Reference catalogue', () => {
       'ya-an',
       'ya-bao',
       'yancha',
+      'yellow-label',
       'yuchi',
       'yunnan',
       'yunnan-white',
