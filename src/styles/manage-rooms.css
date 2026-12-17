@@ -2926,6 +2926,9 @@
   .stock-rooms>[data-testid="inventory-scroll"] colgroup>col:nth-child(even) { background:rgb(var(--tea-sunken-rgb) / .14); }
   /* A column's word carries its column's shade, so the heading reads as part of the column (Adrian, 2026-12-17). */
   .stock-rooms .stock-group-columns th:nth-child(even) { background:linear-gradient(rgb(var(--tea-sunken-rgb) / .14), rgb(var(--tea-sunken-rgb) / .14)), var(--tea-bg); }
+  /* The rooms make every th transparent (!important); pinned words need the surface behind them, and the even ones keep their column's shade. */
+  .stock-rooms>[data-testid="inventory-scroll"] .stock-group-columns th { background:var(--tea-surface) !important; }
+  .stock-rooms>[data-testid="inventory-scroll"] .stock-group-columns th:nth-child(even) { background:linear-gradient(rgb(var(--tea-sunken-rgb) / .14), rgb(var(--tea-sunken-rgb) / .14)), var(--tea-surface) !important; }
   .stock-rooms [data-stock-group]>.stock-group-head { padding-top:var(--space-3); padding-bottom:var(--space-3); background:rgb(var(--tea-sunken-rgb) / .75) !important; border-bottom:calc(var(--border-w) * 2) solid rgb(var(--tea-gold-rgb) / .45) !important; }
 }
 
