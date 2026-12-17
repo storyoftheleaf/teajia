@@ -6666,11 +6666,12 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 /* Each part of the open tea carries its own slight shift of brown, and so does
    its tab at the top, so the part you are in is easy to tell (Adrian, 2026-12-17:
    "not change the color, just tones"). The tones live in tokens.css. */
-.tea-page-section { background:rgb(var(--tea-tone) / .08); }
+.tea-page-section { background:rgb(var(--tea-tone) / .12); }
+.tea-page-section[data-section]>.tea-page-head { background:rgb(var(--tea-tone) / .24); border-bottom-color:rgb(var(--tea-tone)); }
 .tea-page-section[data-section="tea"], .tea-page-jump>button[data-section="tea"] { --tea-tone:var(--tea-tone-tea-rgb); }
 .tea-page-section[data-section="price"], .tea-page-jump>button[data-section="price"] { --tea-tone:var(--tea-tone-price-rgb); }
 .tea-page-section[data-section="stock"], .tea-page-jump>button[data-section="stock"] { --tea-tone:var(--tea-tone-stock-rgb); }
 .tea-page-section[data-section="listed"], .tea-page-jump>button[data-section="listed"] { --tea-tone:var(--tea-tone-listed-rgb); }
 .tea-page-section[data-section="later"], .tea-page-jump>button[data-section="later"] { --tea-tone:var(--tea-tone-later-rgb); }
-.tea-page-jump>button[data-section] { background:rgb(var(--tea-tone) / .08); }
-.tea-page-jump>button[data-section][aria-current="true"] { background:rgb(var(--tea-tone) / .16); border-bottom-color:rgb(var(--tea-tone)); }
+.tea-page-jump>button[data-section] { background:rgb(var(--tea-tone) / .16); border-bottom-color:rgb(var(--tea-tone) / .5); }
+.tea-page-jump>button[data-section][aria-current="true"] { background:rgb(var(--tea-tone) / .3); color:var(--tea-text); border-bottom-color:rgb(var(--tea-tone)); }
