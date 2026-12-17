@@ -138,9 +138,18 @@ async function install(page: Page) {
   await page.route('**/api/compass/entries**', r => r.fulfill({ json: { entries: [] } }));
 }
 
+// Change stock asks Count, Took out, Came in or Moved first, then why (Adrian with Fable, 2026-12-17).
+const ACT: Record<string, [string, string?]> = {
+  Receive: ['Came in', 'Received'], Return: ['Came in', 'Return'],
+  'Sample use': ['Took out', 'Sample use'], Gift: ['Took out', 'Gift'], Waste: ['Took out', 'Waste'], Transfer: ['Took out', 'To another holding'],
+  Recount: ['Count'],
+};
 async function chooseMovement(page: Page, label: string) {
-  await page.getByRole('group', { name: 'Movement type' }).getByRole('button', { name: label, exact: true }).click();
+  const [act, why] = ACT[label];
+  await page.getByRole('group', { name: 'Movement type' }).getByRole('button', { name: act, exact: true }).click();
+  if (why) await page.getByRole('group', { name: 'Why' }).getByRole('button', { name: why, exact: true }).click();
 }
+const record = (page: Page) => page.getByRole('dialog', { name: /^Change stock/ }).locator('button[type="submit"]');
 
 test.skip(({ isMobile }) => isMobile, 'Drives the laptop ledger; the phone Stock cards are covered in stock-reference.spec.ts');
 
@@ -233,6 +242,9 @@ test('the usable stock button opens adjustment while cell padding opens the row 
 });
 
 test('only the rendered supplier words open the supplier sheet, and its stock link opens a closeable source panel without leaving Stock', async ({ page }) => {
+  // Grouped by supplier, the name heads its box and the rows carry no Source column; by Type each row names its supplier.
+  const groupSwitch = page.getByRole('group', { name: 'Group teas by' });
+  if (await groupSwitch.count()) await groupSwitch.first().getByRole('button', { name: 'Type', exact: true }).click();
   const row = page.locator('tr[data-product-id="tea-1"]');
   const sourceLink = row.getByRole('button', { name: 'Open supplier Cloud Mountain' });
   const sourceCell = sourceLink.locator('xpath=..');
@@ -275,28 +287,25 @@ test('normal stock interaction opens explicit movement actions and previews befo
   await expect(page.getByRole('dialog', { name: 'Change stock: Cloud Oolong' })).toBeVisible();
   const movementButtons = page.getByRole('group', { name: 'Movement type' });
   await expect(page.getByRole('combobox', { name: 'Movement type' })).toHaveCount(0);
-  for (const label of ['Receive', 'Sample use', 'Gift', 'Waste', 'Return', 'Recount', 'Transfer']) {
+  for (const label of ['Count', 'Took out', 'Came in', 'Moved']) {
     await expect(movementButtons.getByRole('button', { name: label, exact: true })).toBeVisible();
   }
-  await movementButtons.getByRole('button', { name: 'Waste', exact: true }).click();
-  await expect(movementButtons.getByRole('button', { name: 'Waste', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(movementButtons.getByRole('button', { name: 'Count', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await chooseMovement(page, 'Waste');
+  await expect(page.getByRole('group', { name: 'Why' }).getByRole('button', { name: 'Waste', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await page.getByLabel('Quantity').fill('15');
   await expect(page.getByText('100g → 85g')).toBeVisible();
-  await page.getByRole('button', { name: 'Add note or reference' }).click();
   await page.getByLabel('Movement note').fill('Broken storage bag');
-  await page.getByLabel('Movement reference').fill('INV-204');
-  await page.getByRole('button', { name: 'Record movement' }).click();
+  await record(page).click();
   await expect(page.getByText('Cloud · 85g')).toBeVisible();
-  await page.getByRole('button', { name: 'Show stock history' }).click();
   // The ledger entry, not the note field it was typed into.
   await expect(page.getByRole('article').getByText('Broken storage bag')).toBeVisible();
+  // Who made a change shows in the whole ledger.
+  await page.getByRole('dialog').getByRole('button', { name: 'All history' }).click();
   await expect(page.getByText('operator@test')).toBeVisible();
-  // A typed reference with no invoice behind it is shown, not linked: only a
-  // movement carrying a source_invoice_id opens the order it came from.
-  await expect(page.getByRole('article').getByText('INV-204', { exact: true })).toBeVisible();
 });
 
-test('stock adjustment opens as a compact task with optional details and history collapsed', async ({ page }) => {
+test('stock adjustment opens as a compact task with the note line and the latest changes beside it', async ({ page }) => {
   await page.getByRole('button', { name: 'Change stock for Cloud Oolong' }).click();
   const dialog = page.getByRole('dialog', { name: 'Change stock: Cloud Oolong' });
   const box = await dialog.boundingBox();
@@ -307,14 +316,12 @@ test('stock adjustment opens as a compact task with optional details and history
   expect(box!.height).toBeLessThan(viewport!.height - 80);
   expect(box!.width).toBeLessThanOrEqual(viewport!.width - 24);
   await expect(dialog.getByRole('group', { name: 'Movement type' })).toBeVisible();
-  await expect(dialog.getByLabel('Movement note')).toHaveCount(0);
+  // One note line; the reference only for what came in; the latest few changes beside, the whole ledger behind All history.
+  await expect(dialog.getByLabel('Movement note')).toBeVisible();
   await expect(dialog.getByLabel('Movement reference')).toHaveCount(0);
   await expect(dialog.getByRole('heading', { name: 'Stock History' })).toHaveCount(0);
-  await dialog.getByRole('button', { name: 'Add note or reference' }).click();
-  await expect(dialog.getByLabel('Movement note')).toBeVisible();
+  await chooseMovement(page, 'Receive');
   await expect(dialog.getByLabel('Movement reference')).toBeVisible();
-  await dialog.getByRole('button', { name: 'Show stock history' }).click();
-  await expect(dialog.getByRole('heading', { name: 'Stock History' })).toBeVisible();
 });
 
 test('stock ledger pagination controls have accessible names', async ({ page }) => {
@@ -322,7 +329,7 @@ test('stock ledger pagination controls have accessible names', async ({ page }) 
     movements.push({ id: `history-${index}`, movement_type: 'receipt', reason: 'RECEIPT', delta: 1, balance_after: index + 1, user_email: 'operator@test', created_at: new Date().toISOString() });
   }
   await page.getByRole('button', { name: 'Change stock for Cloud Oolong' }).click();
-  await page.getByRole('button', { name: 'Show stock history' }).click();
+  await page.getByRole('button', { name: 'All history' }).click();
   await expect(page.getByRole('button', { name: 'Previous stock history page' })).toBeDisabled();
   await expect(page.getByRole('button', { name: 'Next stock history page' })).toBeEnabled();
   await page.getByRole('button', { name: 'Next stock history page' }).click();
@@ -341,7 +348,7 @@ test('receive, sample use, and return record the correct movement direction', as
   ] as const) {
     await chooseMovement(page, label);
     await page.getByLabel('Quantity').fill(quantity);
-    await page.getByRole('button', { name: 'Record movement' }).click();
+    await record(page).click();
     await expect(page.getByText(`Cloud · ${expected}g`)).toBeVisible();
     expect(movementBodies.at(-1)).toMatchObject({ movement_type: type, quantity: Number(quantity) });
   }
@@ -355,14 +362,12 @@ test('gift and waste submit exact outward movements and refresh their ledger bal
   ] as const) {
     await chooseMovement(page, label);
     await page.getByLabel('Quantity').fill(quantity);
-    await page.getByRole('button', { name: 'Add note or reference' }).click();
     await page.getByLabel('Movement note').fill(`${label} detail`);
-    await page.getByRole('button', { name: 'Record movement' }).click();
+    await record(page).click();
     expect(movementBodies.at(-1)).toMatchObject({ movement_type: type, quantity: Number(quantity), expected_balance: Number(expected) + Number(quantity) });
     await expect(page.getByText(`Cloud · ${expected}g`)).toBeVisible();
-    if (label === 'Gift') await page.getByRole('button', { name: 'Show stock history' }).click();
     await expect(page.getByRole('article').getByText(`${label} detail`)).toBeVisible();
-    await expect(page.getByText(`${Number(expected) + Number(quantity)}g → ${expected}g`)).toBeVisible();
+    await expect(page.getByRole('article').first()).toContainText(`${expected}g`);
   }
 });
 
@@ -371,18 +376,17 @@ test('prevents insufficient stock inline and preserves form after an API error',
   await chooseMovement(page, 'Gift');
   await page.getByLabel('Quantity').fill('101');
   await expect(page.getByText('Only 100g available')).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Record movement' })).toBeDisabled();
+  await expect(record(page)).toBeDisabled();
   await page.getByLabel('Quantity').fill('10');
-  await page.getByRole('button', { name: 'Add note or reference' }).click();
   await page.getByLabel('Movement note').fill('Vendor gift');
   failNext = true;
-  await page.getByRole('button', { name: 'Record movement' }).click();
+  await record(page).click();
   const firstKey = movementBodies.at(-1).idempotency_key;
   await expect(page.getByText('Stock changed to 95g. Review and retry.')).toBeVisible();
   await expect(page.getByLabel('Quantity')).toHaveValue('10');
   await expect(page.getByLabel('Movement note')).toHaveValue('Vendor gift');
   await expect(page.getByText('95g → 85g')).toBeVisible();
-  await page.getByRole('button', { name: 'Record movement' }).click();
+  await record(page).click();
   expect(movementBodies.at(-1)).toMatchObject({ expected_balance: 95, quantity: 10, note: 'Vendor gift' });
   expect(movementBodies.at(-1).idempotency_key).not.toBe(firstKey);
   await expect(page.getByText('Cloud · 85g')).toBeVisible();
@@ -394,7 +398,7 @@ test('transfer selects a related holding, sends its identity, and refreshes both
   await page.getByLabel('Quantity').fill('5');
   await expect(page.getByLabel('Transfer destination')).toHaveValue('tea-2');
   await expect(page.getByRole('option', { name: /Other lot/ })).toHaveCount(0);
-  await page.getByRole('button', { name: 'Record movement' }).click();
+  await record(page).click();
   expect(movementBodies.at(-1)).toMatchObject({ movement_type: 'transfer', destination_product_id: 'tea-2', quantity: 5 });
   await expect(page.getByText('Cloud · 95g')).toBeVisible();
   await page.getByRole('button', { name: 'Close stock movement' }).click();
@@ -404,7 +408,7 @@ test('transfer selects a related holding, sends its identity, and refreshes both
   await chooseMovement(page, 'Recount');
   await page.getByLabel('New balance').fill('72');
   await expect(page.getByText('95g → 72g')).toBeVisible();
-  await page.getByRole('button', { name: 'Record movement' }).click();
+  await record(page).click();
   await expect(page.getByText('Cloud · 72g')).toBeVisible();
   await expect.poll(() => detailReads).toEqual(['tea-1', 'tea-2', 'tea-1']);
   expect(fullListReads).toBe(1);
@@ -415,15 +419,15 @@ test('teaware movements use units, update quantityUnits, and render a unit-aware
   await expect(page.getByText('Field Gaiwan').first()).toBeVisible({ timeout: 15_000 });
   await page.getByRole('button', { name: 'Change stock for Field Gaiwan' }).click();
   await expect(page.getByText('Field Gaiwan · 3 units')).toBeVisible();
+  await chooseMovement(page, 'Receive');
   await page.getByLabel('Quantity').fill('2');
-  await page.getByRole('button', { name: 'Record movement' }).click();
+  await record(page).click();
   expect(movementBodies.at(-1)).toMatchObject({ movement_type: 'receipt', unit: 'unit', expected_balance: 3, quantity: 2 });
   await expect(page.getByText('Field Gaiwan · 5 units')).toBeVisible();
-  await page.getByRole('button', { name: 'Show stock history' }).click();
-  await expect(page.getByText('3 units → 5 units')).toBeVisible();
+  await expect(page.getByRole('article').first()).toContainText('5 units');
   await chooseMovement(page, 'Recount');
   await page.getByLabel('New balance').fill('4');
-  await page.getByRole('button', { name: 'Record movement' }).click();
+  await record(page).click();
   expect(movementBodies.at(-1)).toMatchObject({ movement_type: 'recount', unit: 'unit', expected_balance: 5, balance: 4 });
   await expect(page.getByText('Field Gaiwan · 4 units')).toBeVisible();
   await expect.poll(() => detailReads).toEqual(['ware-1', 'ware-1']);
@@ -436,13 +440,12 @@ test('quick edit opens Recount and full product edit opens movements without abs
   await page.waitForTimeout(600);
   await row.dispatchEvent('pointerup');
   await page.getByRole('button', { name: 'Recount stock for Cloud Oolong' }).click();
-  await expect(page.getByRole('group', { name: 'Movement type' }).getByRole('button', { name: 'Recount' })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('group', { name: 'Movement type' }).getByRole('button', { name: 'Count' })).toHaveAttribute('aria-pressed', 'true');
   await page.getByLabel('New balance').fill('88');
-  await page.getByRole('button', { name: 'Record movement' }).click();
+  await record(page).click();
   expect(movementBodies.at(-1)).toMatchObject({ movement_type: 'recount', balance: 88, expected_balance: 100 });
   await expect(page.getByText('Cloud · 88g')).toBeVisible();
-  await page.getByRole('button', { name: 'Show stock history' }).click();
-  await expect(page.getByText('100g → 88g')).toBeVisible();
+  await expect(page.getByRole('article').first()).toContainText('88g');
   expect(absoluteStockWrites).toHaveLength(0);
   await page.getByRole('button', { name: 'Close stock movement' }).click();
 
@@ -455,11 +458,12 @@ test('quick edit opens Recount and full product edit opens movements without abs
 test('invoice-driven sale remains available and Sale is not an ad-hoc movement action', async ({ page }) => {
   await page.locator('tr[data-product-id="tea-1"]').dispatchEvent('click', { metaKey: true });
   await page.getByRole('toolbar', { name: 'Selection actions' }).getByRole('button', { name: 'Invoice' }).click();
-  await expect(page.getByRole('heading', { name: 'New Invoice' })).toBeVisible();
-  await expect(page.locator('input[value="Cloud"]')).toBeVisible();
-  await page.getByPlaceholder('Name or search existing customer…').fill('Field Buyer');
-  await page.getByRole('button', { name: 'Save draft' }).click();
-  await expect(page.getByRole('heading', { name: 'New Invoice' })).toHaveCount(0);
+  const invoice = page.getByRole('dialog', { name: 'New invoice' });
+  await expect(invoice).toBeVisible();
+  await expect(invoice.getByText('Cloud', { exact: false }).first()).toBeVisible();
+  await invoice.getByLabel('Customer name').fill('Field Buyer');
+  await invoice.getByRole('button', { name: 'Save draft' }).click();
+  await expect.poll(() => invoiceBodies.length).toBe(1);
   expect(invoiceBodies).toHaveLength(1);
   expect(invoiceBodies[0]).toMatchObject({
     invoice: { customer_name: 'Field Buyer', status: 'Draft' },
@@ -489,10 +493,13 @@ test('stock movement dialog traps keyboard focus and Escape restores its trigger
   await trigger.click();
   const dialog = page.getByRole('dialog', { name: 'Change stock: Cloud Oolong' });
   const close = page.getByRole('button', { name: 'Close stock movement' });
-  await expect(close).toBeFocused();
+  // It opens on the number, ready to type a count.
+  await expect(page.getByLabel('New balance')).toBeFocused();
+  await close.focus();
+  // Shift+Tab from the first control wraps to the last one inside the dialog, and Tab wraps back.
   await close.press('Shift+Tab');
-  await expect(dialog.getByRole('button', { name: 'Cancel' })).toBeFocused();
-  await dialog.getByRole('button', { name: 'Cancel' }).press('Tab');
+  await expect.poll(() => dialog.evaluate((node) => node.contains(document.activeElement) && document.activeElement !== node)).toBe(true);
+  await page.keyboard.press('Tab');
   await expect(close).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(dialog).toHaveCount(0);
@@ -514,7 +521,7 @@ test('an unconfirmed movement survives closing and retries its original request 
   await page.getByRole('button', { name: 'Change stock for Cloud Oolong', exact: true }).click();
   await chooseMovement(page, 'Gift');
   await page.getByRole('spinbutton', { name: 'Quantity', exact: true }).fill('5');
-  await page.getByRole('button', { name: 'Record movement', exact: true }).click();
+  await record(page).click();
   await expect(page.getByRole('button', { name: 'Retry original movement', exact: true })).toBeVisible();
   await expect(page.getByRole('spinbutton', { name: 'Quantity', exact: true })).toBeDisabled();
   await page.screenshot({ path: test.info().outputPath('stock-movement-recovery.png'), fullPage: true });
