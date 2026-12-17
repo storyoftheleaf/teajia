@@ -207,15 +207,15 @@ export function ProductDetailLayout({
           </div>
         </div>
         <div className="tea-product-facts">
-          {/* Laptop: the cup closes the facts row, or the row of small photos under it. Phone:
+          {/* Laptop: the small photos and the cup sit right under the photo and plate, then the facts row. Phone:
               the line follows the place and figures, then the cup (Adrian, 2026-12-17). */}
-          <TeaFactsBox facts={visibleFacts} summary={reading?.introduction} title={factsTitle} head={factsHead} cup={wide && !folioStrip ? cup : undefined} />
-          {!wide && teaLine('tea-facts__line')}
-          {!wide && cup && <div className="tea-product-cup">{cup}</div>}
           {folioStrip && <div className="tea-product-strip">
             <div ref={setStripPhotos} className="tea-product-strip__photos" />
             {cup}
           </div>}
+          <TeaFactsBox facts={visibleFacts} summary={reading?.introduction} title={factsTitle} head={factsHead} cup={wide && !folioStrip ? cup : undefined} />
+          {!wide && teaLine('tea-facts__line')}
+          {!wide && cup && <div className="tea-product-cup">{cup}</div>}
           {/* Notes on the tea follow its facts and the cup (Folio, 2026-12-17). */}
           {ownTasting}
           {hasProductActions && actions && !cup && <ProductDetailActions {...actions} key={`actions-${item.id}`} />}

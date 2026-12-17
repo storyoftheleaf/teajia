@@ -5928,9 +5928,16 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   font-family: var(--font-body); font-size: var(--fs-ui-16); line-height: 1.7; color: var(--tea-text-sec);
 }
 @media (max-width: 63.99rem) {
-  .tea-plate { padding: calc(var(--space-8) + var(--space-3)) var(--space-6) var(--space-8); }
+  /* The phone plate: centred names, the characters in brush strokes, barely there, edge to edge (Adrian, 2026-12-17). */
+  .tea-plate { align-items: center; text-align: center; padding: calc(var(--space-8) + var(--space-3)) var(--space-6) var(--space-8); }
   .tea-plate__title { font-size: var(--fs-ui-30); }
   .tea-plate__pinyin { margin-top: var(--space-2); }
+  .tea-plate__han {
+    align-self: stretch; margin: var(--space-4) 0 0;
+    font-size: calc(var(--fs-ui-48) * 0.9); line-height: 1.1; letter-spacing: 0;
+    color: rgb(var(--tea-text-rgb) / 0.16); font-weight: 400;
+    text-align: justify; text-align-last: justify; text-justify: inter-character;
+  }
 }
 .tea-product-cup { margin: 0 var(--tea-page-gutter); }
 .tea-product-cup .tea-cup { justify-items: start; text-align: start; border-top: 0; }
@@ -6034,11 +6041,14 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   .tea-facts--row .tea-facts__top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 0; padding-inline: 0; }
   .tea-facts--row .tea-facts__figures { padding-inline-start: var(--folio-pad); }
   .tea-facts--row .tea-facts__figures > div:first-child { padding-inline-start: 0; border-inline-start: 0; }
+  /* Right under the photo and the plate, with no rule of its own: the small photos under the photo, the cup under the title. */
   .tea-product-strip {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center;
-    margin: 0; padding-block: var(--space-3);
-    border-block-end: var(--border-w) solid var(--tea-border);
+    margin: 0; padding-block: var(--space-3) var(--space-2);
   }
+  /* Fewer lines (Adrian, 2026-12-17): the panels' top edge does the work of the rule under Shop / Oolong,
+     and the facts keep one hairline above and one below, closed in to the panels' width. */
+  .tea-product-nav { border-bottom-color: transparent; }
   .tea-product-strip__photos .alcove-page-lead__side { display: flex; flex-wrap: wrap; gap: var(--space-2); }
   .tea-product-strip__photos .alcove-page-lead__thumb,
   .tea-product-strip__photos .alcove-page-lead__side > .product-photo-add.btn-secondary { inline-size: calc(var(--space-12) + var(--space-6)); }
@@ -6047,21 +6057,6 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   .tea-product-strip .tea-cup .tea-cup__actions > * { flex: none; padding-inline: var(--space-4); }
   .tea-product-strip .tea-cup .tea-cup__actions > :first-child { padding-inline-start: 0; }
   .tea-product-strip .tea-cup__words { font-style: normal; }
-
-  /* Photo option 2, bleed: photo and plate meet at the page's edges, taller. */
-  .tea-product-page[data-folio-photo="bleed"] .tea-product-layout { margin: 0; }
-  .tea-product-page[data-folio-photo="bleed"] .tea-product-photos .alcove-thumb-btn-single { aspect-ratio: 4 / 5 !important; border-radius: 0; }
-  .tea-product-page[data-folio-photo="bleed"] .tea-product-photos .alcove-thumb-img { object-fit: cover; border-radius: 0; }
-  /* Photo option 3, mounted: the photo sits on the plate's own dark stock inside the same hairline, a two-page spread. */
-  .tea-product-page[data-folio-photo="mount"] .tea-product-layout { align-items: stretch; }
-  .tea-product-page[data-folio-photo="mount"] .tea-product-photos {
-    position: relative; padding: calc(var(--space-12) + var(--space-4));
-    background: var(--sunken-bg);
-  }
-  .tea-product-page[data-folio-photo="mount"] .tea-product-photos::after {
-    content: ''; position: absolute; inset: var(--space-6); pointer-events: none;
-    border: var(--border-w) solid var(--tea-keyline);
-  }
 }
 
 /* Stock on a laptop: each group heading is one line again, as on 8 October.
