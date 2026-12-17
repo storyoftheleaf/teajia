@@ -6657,7 +6657,7 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 @media (prefers-reduced-motion: reduce) { .tea-opener__body { animation: none; } }
 
 /* How current a tea's count is, beside its name in Stock (CountFreshness.tsx). */
-.count-freshness { display:inline-block; flex:none; width:.55rem; height:.55rem; margin-left:var(--space-1); border-radius:50%; border:var(--border-w) solid var(--tea-gold); vertical-align:middle; align-self:center; }
+.count-freshness { display:inline-block; flex:none; width:.55rem; height:.55rem; border-radius:50%; border:var(--border-w) solid var(--tea-gold); vertical-align:middle; align-self:center; }
 .count-freshness-fresh { background:var(--tea-gold); }
 .count-freshness-recent { background:linear-gradient(to top, var(--tea-gold) 50%, transparent 50%); }
 .count-freshness-old { border-color:var(--tea-text-dim); }

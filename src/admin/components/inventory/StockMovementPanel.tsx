@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { CountFreshness } from './CountFreshness';
 import { ChevronDown, ChevronUp, History, Loader2, X } from 'lucide-react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAppStore } from '../../../lib/store';
@@ -68,7 +69,7 @@ export const StockMovementPanel: React.FC<StockMovementPanelProps> = ({
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [showDetails, setShowDetails] = useState(false);
-  const [showHistory, setShowHistory] = useState(false);
+  const [showHistory, setShowHistory] = useState(true);
   const [placeId, setPlaceId] = useState('');
   const placesQuery = useQuery({ queryKey: stockPlacesKey(product.id), queryFn: () => api.stockPlaces.forProduct(product.id) });
   const split = placesQuery.data?.stock_places;
@@ -224,6 +225,11 @@ export const StockMovementPanel: React.FC<StockMovementPanelProps> = ({
           <div className="min-w-0">
             <h2 className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text`}>Change stock</h2>
             <p className="text-ui-12 text-tea-text-sec truncate">{product.givenName || product.productName} · {current}{unit}</p>
+            {/* The last count by hand, with the same ring the Stock list shows beside the number (Adrian, 2026-12-17). */}
+            {product.type !== 'Teaware' && <p className="mt-1 flex items-center gap-1.5 text-ui-12 text-tea-text">
+              <CountFreshness product={product} />
+              {product.stockVerifiedAt ? `Last counted by hand ${new Date(product.stockVerifiedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}` : 'Never counted by hand'}
+            </p>}
           </div>
         </header>
 
@@ -339,15 +345,15 @@ export const StockMovementPanel: React.FC<StockMovementPanelProps> = ({
             </div>
           </form>
 
-          <div className="mt-3">
-            <StockPlacesSection productId={product.id} total={current} unit={movementUnit} vendorId={product.vendorId} />
-          </div>
-
           {showHistory && (
             <div className="mt-3">
               <StockLedgerPanel productId={product.id} productName={product.givenName || product.productName} />
             </div>
           )}
+
+          <div className="mt-3">
+            <StockPlacesSection productId={product.id} total={current} unit={movementUnit} vendorId={product.vendorId} />
+          </div>
         </div>
       </section>
     </div>
