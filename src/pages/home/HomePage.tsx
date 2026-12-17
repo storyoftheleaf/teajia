@@ -18,6 +18,13 @@ const StoryEditorBar = lazyWithRetry(() => import('../read/StoryEditorBar'));
 // Below the fold: its table pieces stay out of the first load (loading budget).
 // The closing section is far below the fold: its code, styles and photographs load only as it comes near.
 const HangingScroll = lazyWithRetry(() => import('./HangingScroll'));
+// PREVIEW, local only: ?homeSections=1|2|3 swaps the full tea space plates for one of three compact ways (HomeTeaSpaces).
+const HomeTeaSpaces = import.meta.env.DEV ? lazyWithRetry(() => import('./HomeTeaSpaces')) : null;
+const previewLook = (): 1 | 2 | 3 | null => {
+  if (!import.meta.env.DEV || typeof window === 'undefined') return null;
+  const asked = Number(new URLSearchParams(window.location.search).get('homeSections'));
+  return asked === 1 || asked === 2 || asked === 3 ? asked : null;
+};
 const WhatThereIs = lazyWithRetry(() => import('../../components/teaTable/WhatThereIs').then(m => ({ default: m.WhatThereIs })));
 import type { PublicProduct } from '../../types';
 import { homeBarOpen } from '../../lib/homeBar';
@@ -157,6 +164,7 @@ const HomePage: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => {
   // Launch 4's Home (HOME_BAR_OPEN): new opening lines, "Come to a table",
   // and the two strips. Closed, the page is exactly as it was.
   const launchFour = homeBarOpen();
+  const look = previewLook();
   const workSpace = useTeaSpaceRooms().work.find(space => space.photos[0]);
   // A signed-in person is already connected: no sign-up, sign-in or email ask (W4-1).
   const signedIn = useSignedIn();
@@ -309,6 +317,9 @@ const HomePage: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => {
 
       {/* Below the table: the houses Adrian has worked on, then the tables. */}
       {launchFour && <TeaHousesStrip edge={EDGE} />}
+      {look && HomeTeaSpaces ? (
+        <Suspense fallback={null}><HomeTeaSpaces look={look} edge={EDGE} tables={<>{launchFour && <ComeToATable />}<HostTablePlate /></>} /></Suspense>
+      ) : (<>
       {/* The two ways to a table sit side by side on one hairline. */}
       <div className={`${EDGE} mt-10 grid gap-x-10 px-6 sm:grid-cols-2 sm:px-10`}>
         {launchFour && <ComeToATable />}
@@ -316,6 +327,7 @@ const HomePage: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => {
       </div>
       {/* The rooms where tables are set, and the newest sit, so Home shows the places themselves (Adrian, 2026-12-16). */}
       {launchFour && <Suspense fallback={null}><WhatThereIs sits={1} rooms={3} people={false} label="Tea spaces" testId="home-rooms" className={`${EDGE} mt-10 px-6 sm:px-10`} /></Suspense>}
+      </>)}
       {launchFour && <FromTheTeaTable edge={EDGE} />}
 
       {excerpts.length > 0 && (
