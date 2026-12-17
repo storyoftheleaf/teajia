@@ -34,6 +34,8 @@ import { TeaReference, type TeaReferenceProduct } from '../wisdom/TeaReference';
 import { useProductImpressions } from './ProductImpressions';
 import { TeaCup } from './TeaCup';
 import { FavouriteButton } from './FavouriteButton';
+import { Heart, Share } from 'lucide-react';
+import { Button } from '../shared/Button';
 import { resolveProductResearch } from '../../wisdom/productResearch';
 import { buildPublicProductHref } from '../../lib/publicProductNavigation';
 import { minimumOrderGrams, quoteGrams, sellUnitOf } from '../../lib/teaPricing';
@@ -365,7 +367,7 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
 
   // ── Shared blocks: one composition, two layouts ──────────────────────────
 
-  const commerceFooter = (variant: 'pinned' | 'rail' | 'docked') => (
+  const commerceFooter = (variant: 'pinned' | 'rail' | 'docked' | 'ledger') => (
     <AlcoveCommerceFooter
       item={item}
       alcoveBg={alcoveBg}
@@ -643,13 +645,15 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
         order={privatePreview && !privatePreview.countKnown ? undefined
           : linkFooter !== undefined ? linkFooter ?? undefined
           : wisdomPilot?.externalReference || item.ordersPaused ? undefined : commerceFooter('docked')}
+        ledger={privatePreview || linkFooter !== undefined || wisdomPilot?.externalReference || item.ordersPaused ? undefined : commerceFooter('ledger')}
         privatePreview={Boolean(privatePreview)}
         teaOrder
         tasting={characterBand}
         ownTasting={ownTasting}
         cup={item.category === 'tea' ? <TeaCup item={item} written={Boolean(tastingEntry)}
           onTaste={wisdomPilot?.externalReference || !onTaste ? undefined : () => onTaste(item, 'notes')}
-          favourite={wisdomPilot?.externalReference || privatePreview ? undefined : <FavouriteButton productId={item.id} name={item.name} />} /> : undefined}
+          favourite={wisdomPilot?.externalReference || privatePreview ? undefined : <FavouriteButton productId={item.id} name={item.name} icon={<Heart aria-hidden="true" className="tea-cup__icon" size={18} strokeWidth={1.1} />} />}
+          share={wisdomPilot?.externalReference || privatePreview ? undefined : <Button variant="quiet" onClick={handleShare}><Share aria-hidden="true" className="tea-cup__icon" size={18} strokeWidth={1.1} />{shareCopied ? 'Copied' : 'Share'}</Button>} /> : undefined}
         reading={reading}
         related={<>{tableSection}{threadSection}</>}
         styleReference={<AlcoveWisdomStyleReferences listing={wisdomPassages} />}

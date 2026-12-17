@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { mediaUrl } from '../../../lib/mediaUrl';
 
 interface AlcoveGalleryProps {
@@ -11,6 +12,8 @@ interface AlcoveGalleryProps {
   addPhoto?: React.ReactNode;
   /** Thumbnails that follow the shop's own in the same strip, before the add tile. */
   trailing?: React.ReactNode;
+  /** Where the small photos go instead of beside the large one: a tea's row under its facts on a laptop (Folio, 2026-12-17). Tapping one still swaps it into the large place. */
+  thumbsInto?: HTMLElement | null;
 }
 
 export const AlcoveGallery: React.FC<AlcoveGalleryProps> = ({
@@ -22,6 +25,7 @@ export const AlcoveGallery: React.FC<AlcoveGalleryProps> = ({
   featured = false,
   addPhoto,
   trailing,
+  thumbsInto,
 }) => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   if (allImages.length === 0) return null;
@@ -78,10 +82,27 @@ export const AlcoveGallery: React.FC<AlcoveGalleryProps> = ({
     const leadUrl = imageUrls[leadIndex];
     const others = imageUrls.map((url, index) => ({ url, index })).filter(({ index }) => index !== leadIndex);
     const hasSide = others.length > 0 || Boolean(addPhoto) || Boolean(trailing);
+    const side = (
+      <div role="group" aria-label="Photo thumbnails" className="alcove-page-gallery-thumbnails alcove-page-lead__side">
+        {others.map(({ url, index }) => (
+          <button
+            key={url}
+            type="button"
+            className="alcove-thumb-btn alcove-page-lead__thumb"
+            aria-label={`Show photo ${index + 1} of ${imageUrls.length} in the large place`}
+            onClick={() => setSelectedImage(url)}
+          >
+            <img src={url} alt="" loading="lazy" className="alcove-thumb-img !opacity-100" />
+          </button>
+        ))}
+        {trailing}
+        {addPhoto}
+      </div>
+    );
 
     return (
       <div className="alcove-gallery px-3 pt-3">
-        <div role="group" aria-label="Product gallery" className={`alcove-page-lead ${hasSide ? 'alcove-page-lead--with-side' : ''}`}>
+        <div role="group" aria-label="Product gallery" className={`alcove-page-lead ${hasSide && !thumbsInto ? 'alcove-page-lead--with-side' : ''}`}>
           <button
             type="button"
             className="alcove-thumb-btn-single !aspect-square !h-auto min-w-0"
@@ -90,23 +111,8 @@ export const AlcoveGallery: React.FC<AlcoveGalleryProps> = ({
           >
             <img src={leadUrl} alt={altFor(leadIndex)} className="alcove-thumb-img !opacity-100" />
           </button>
-          {hasSide && (
-            <div role="group" aria-label="Photo thumbnails" className="alcove-page-gallery-thumbnails alcove-page-lead__side">
-              {others.map(({ url, index }) => (
-                <button
-                  key={url}
-                  type="button"
-                  className="alcove-thumb-btn alcove-page-lead__thumb"
-                  aria-label={`Show photo ${index + 1} of ${imageUrls.length} in the large place`}
-                  onClick={() => setSelectedImage(url)}
-                >
-                  <img src={url} alt="" loading="lazy" className="alcove-thumb-img !opacity-100" />
-                </button>
-              ))}
-              {trailing}
-              {addPhoto}
-            </div>
-          )}
+          {hasSide && !thumbsInto && side}
+          {hasSide && thumbsInto && createPortal(side, thumbsInto)}
         </div>
       </div>
     );

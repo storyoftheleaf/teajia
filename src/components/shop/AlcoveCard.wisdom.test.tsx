@@ -115,7 +115,7 @@ describe('Wisdom in the shared product page', () => {
     const markup = renderPage({ ...nakaWithoutApprovedEntry, tags: ['Unsupported legacy taste'], form: 'Cake',
       description: 'A tea cake from Mengsong.', tasting: { flavor: ['unverified-descriptor'] } }, { claims: PILOT_FIXTURE_CLAIMS });
     // The box line is built from records; the description opens About this tea.
-    const locators = ['data-testid="tea-facts"', 'Your tea actions', 'data-page-order', 'A tea cake from Mengsong.', 'data-wisdom-passages'];
+    const locators = ['data-testid="tea-facts"', 'With this tea', 'data-page-order', 'A tea cake from Mengsong.', 'data-wisdom-passages'];
     const positions = locators.map(text => markup.indexOf(text));
     expect(positions.every(position => position !== -1)).toBe(true);
     expect(positions).toEqual([...positions].sort((a, b) => a - b));

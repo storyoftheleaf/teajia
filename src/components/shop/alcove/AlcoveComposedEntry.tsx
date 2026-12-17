@@ -33,7 +33,7 @@ const Paragraph: React.FC<{
   const noteId = useId();
   const opened = openers.find(claim => claim.claimId === openId);
   return (
-    <div className="grid min-w-0 gap-1">
+    <div className="tea-entry__part grid min-w-0 gap-1">
       {paragraph.label && <h2 className={`${LABEL} ${LABEL_GAP} m-0 text-tea-text-dim`}>{paragraph.label}</h2>}
       <p className={`${READING} m-0 [overflow-wrap:anywhere] ${className}`} data-entry-layer={paragraph.layer}>
         {entrySegments(paragraph.text).map((segment, index) => <React.Fragment key={index}>{segment.text}</React.Fragment>)}
@@ -48,6 +48,7 @@ const Paragraph: React.FC<{
                   onClick={() => setOpen(open ? undefined : claim.claimId)}>
                   <span className="tea-opener__kind">{kindWord(claim)}</span>
                   <span className="tea-opener__label">{claim.label}</span>
+                  <span className="tea-opener__mark" aria-hidden="true">+</span>
                 </button>
               </div>
             );

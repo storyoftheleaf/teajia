@@ -142,7 +142,7 @@ const localMedia = (url: string) => url.replace(/^https:\/\/media\.teajia\.co\//
 
 /** Opens the member's own tasting from the tea page: Add your tasting in the tea's facts box. */
 async function openMyTasting(p: Page) {
-  await p.getByTestId('tea-cup').getByRole('button', { name: 'Add your tasting', exact: true }).click({ timeout: 30_000 });
+  await p.getByTestId('tea-cup').getByRole('button', { name: 'Taste', exact: true }).click({ timeout: 30_000 });
   await expect(p.locator('.tasting-header-controls')).toBeVisible({ timeout: 20_000 });
 }
 
@@ -265,7 +265,7 @@ test('the Teajia family, walked end to end on a phone', async ({ page, browser }
       });
       await page.goto(teaPath);
       await expect(page.getByText(teaName).first()).toBeVisible({ timeout: 30_000 });
-      await page.getByRole('button', { name: 'Add your tasting' }).first().click();
+      await page.getByRole('button', { name: /Add your tasting|^Taste$/ }).first().click();
       await expect(page).toHaveURL(/\/signup\?returnTo=/);
       const form = page.locator('form').first();
       await expect(form.locator('input')).toHaveCount(3);

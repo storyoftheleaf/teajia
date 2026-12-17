@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
 import { authPagePath } from '../../lib/authNavigation';
@@ -10,7 +11,7 @@ import { SaveCollectionPicker } from './SaveCollectionPicker';
  * Add to Favourites on a piece's page: a tap keeps it, a hold opens the
  * collections. Signed out, it goes to sign in (headed "Keep this tea") and back.
  */
-export function FavouriteButton({ productId, name, size }: { productId: string; /** The tea's name, for the head of the sign-in page a signed-out person meets. */ name?: string; size?: 'sm' }) {
+export function FavouriteButton({ productId, name, size, icon }: { productId: string; /** The tea's name, for the head of the sign-in page a signed-out person meets. */ name?: string; size?: 'sm'; /** Drawn before the word, as on the tea page's Taste, Keep, Share row. */ icon?: ReactNode }) {
   const { isAuthenticated } = useAuth();
   const navigate = useNavigate();
   const { pathname, search } = useLocation();
@@ -28,7 +29,7 @@ export function FavouriteButton({ productId, name, size }: { productId: string; 
             navigate(authPagePath('signin', pathname + search));
           }
         }}>
-          {collected && isAuthenticated ? 'Kept' : 'Keep'}
+          {icon}{collected && isAuthenticated ? 'Kept' : 'Keep'}
         </Button>
       )}
     </SaveCollectionPicker>
