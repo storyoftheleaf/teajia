@@ -138,6 +138,21 @@ p {
   line-height: 1.7;
 }
 
+/* The site's wall (dark only, Adrian 2026-12-17): the grey ground with the
+   hanging scroll's lamp glow and grain, held by one fixed layer behind every
+   public page. Admin pages do not carry the class. */
+html:not(.light) .site-wall { background-color: transparent; }
+html:not(.light) .site-wall::before,
+html:not(.light) .site-wall::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+html:not(.light) .site-wall::before { background: var(--site-wall-glow); }
+html:not(.light) .site-wall::after { background-image: var(--hs-grain); opacity: var(--site-wall-grain-opacity); }
+
 /* ============================================
    Texture Overlay Classes
    ============================================ */
