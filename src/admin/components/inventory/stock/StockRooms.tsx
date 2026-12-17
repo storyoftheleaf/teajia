@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type Rea
 import { Button } from '../../../../components/shared/Button';
 import type { Product } from '../../../types';
 import { isLow, isUnchecked } from '../phone/groupStock';
-import { StockGroupSwitch } from './StockRowEditing';
+import { StockGroupSwitch, StockPlaceSwitch } from './StockRowEditing';
 import { StockCountBar, teasOnScreen } from './StockCount';
 
 // Stock as rooms (Adrian, 2026-11-25): on a laptop the groups stand in a room of
@@ -104,6 +104,7 @@ export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, a
   groupBy: string; onGroupBy: (value: string) => void; onMenu?: (event: MouseEvent, group: RoomGroup) => void; onCount?: () => void;
 }) {
   return <nav aria-label="Groups" data-testid="stock-rooms-rail" className="stock-rooms-rail custom-scrollbar">
+    <StockPlaceSwitch placement="rail" />
     <StockGroupSwitch placement="rail" value={groupBy} onChange={onGroupBy} />
     {onCount ? <Button variant="plain" type="button" onClick={onCount} data-testid="stock-count-start" title="Type what is on the shelf, press Enter, and the next tea is ready"
       className="stock-room-count text-ui-12 text-tea-text-sec hover:text-tea-text">Count these teas</Button> : null}

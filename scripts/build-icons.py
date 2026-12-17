@@ -35,7 +35,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / 'public'
 EMBLEM = PUBLIC / 'logos' / 'emblem.svg'
 
-TILE = '#22201c'      # --tea-bg (dark)
+TILE = '#1d1b18'      # --tea-bg (dark)
 GOLD = '#a8874d'      # --tea-gold
 GOLD_LT = '#bfa06a'   # --tea-gold-lt, used where lines are thin on screen
 

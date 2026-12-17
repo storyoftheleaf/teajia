@@ -9,7 +9,7 @@ import { PhoneTeaTools, phoneCardStudy } from './inventory/stock/PhoneTeaTools';
 import { SupplierActionsMenu } from './inventory/stock/SupplierActionsMenu';
 import { StockCardSections, useStockLayout, useStockGroupFolds } from './inventory/stock/StockCardSections';
 import { Button } from '../../components/shared/Button';
-import { AssignSupplierButton, StockGroupFlags, StockGroupSwitch, useStockRowEditing, ROOMS_MIN_WIDTH, colsBesideRail, yearUnderName, useStockRooms, RoomShelfTools } from './inventory/stock/StockRowEditing';
+import { AssignSupplierButton, StockGroupFlags, StockGroupSwitch, StockPlaceSwitch, inStockPlace, readStockPlace, useStockRowEditing, ROOMS_MIN_WIDTH, colsBesideRail, yearUnderName, useStockRooms, RoomShelfTools } from './inventory/stock/StockRowEditing';
 import { StockViewOptions } from './inventory/stock/StockViewOptions';
 import { UnknownSupplierSheet } from './inventory/stock/UnknownSupplierSheet';
 import { formPricingPreview } from './inventory/stock/formPricingModel';
@@ -721,6 +721,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   const [showRejectedSamples, setShowRejectedSamples] = useState(false);
   // The one sample row open on the table; closed rows read like any Stock row.
   const [openSampleId, setOpenSampleId] = useState<string | null>(null);
+  const stockPlace = readStockPlace(searchParams);
   const { tableProducts, rejectedSampleCount } = useMemo(() => {
     if (!samplesOnTable) return { tableProducts: localProducts, rejectedSampleCount: 0 };
     const holdings = curateSampleHoldings.data ?? [];
@@ -746,6 +747,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     });
     return { tableProducts: kept, rejectedSampleCount: rejected };
   }, [samplesOnTable, localProducts, curateSampleHoldings.data, compassEntries, rates, showRejectedSamples, vendorFilter]);
+  // Private · Shop · Published narrows the list to one place (?place=); samples keep their own room.
+  const placeProducts = useMemo(() => stockPlace ? tableProducts.filter(product => inStockPlace(product, stockPlace)) : tableProducts, [tableProducts, stockPlace]);
 
   const {
     activeColumnDefs,
@@ -757,7 +760,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     pendingCount,
     verificationStats,
   } = useInventoryProducts({
-    localProducts: tableProducts,
+    localProducts: placeProducts,
     inventoryCategory,
     searchQuery,
     filterType,
@@ -2391,9 +2394,11 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
               return (<>
                 {phoneList ? <StockBrowseBar {...stockBrowse} phone={{ onView: () => setShowAdjust(true), search: { value: searchQuery, onChange: value => onSearchQueryChange?.(value), label: inventoryCategory === 'tea' ? 'Search stock' : 'Search teaware',
                   extra: <SourceSuggestions sources={matchingVendorSuggestions} onPick={name => { onSearchQueryChange?.(''); setFilter('vendor', name); }} /> } }}><PhoneGroupSwitch value={phoneGroupBy} onChange={setPhoneGroupBy} />{adjustSheet}</StockBrowseBar> : <StockBrowseBar {...stockBrowse}>
+                  {!phoneList && <StockPlaceSwitch placement="bar" />}
                   {!phoneList && <StockGroupSwitch placement="bar" value={inventoryGroupBy || 'vendor'} onChange={setInventoryGroupBy} />}
                   <div className="heading-study-options-host">{adjustMenu}</div>
                 </StockBrowseBar>}
+                {!phoneList && <StockPlaceSwitch placement="line" />}
                 {!phoneList && <StockGroupSwitch placement="line" value={inventoryGroupBy || 'vendor'} onChange={setInventoryGroupBy} />}</>
               );
             })()}
