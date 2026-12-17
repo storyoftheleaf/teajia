@@ -32,7 +32,7 @@ export function TeaJumpBar({ value, marked, onJump }: {
   onJump: (section: TeaPageSection) => void;
 }) {
   return <nav aria-label="Parts of this tea" data-testid="tea-page-jump" className="tea-page-jump">
-    {TEA_PAGE_SECTIONS.map(([id, label]) => <Button variant="plain" key={id} type="button" aria-current={value === id ? 'true' : undefined}
+    {TEA_PAGE_SECTIONS.map(([id, label]) => <Button variant="plain" key={id} type="button" data-section={id} aria-current={value === id ? 'true' : undefined}
       onClick={() => onJump(id)}>
       {label}{marked[id] && <span className="tea-page-mark"><span className="sr-only">, needs something</span></span>}
     </Button>)}
@@ -43,7 +43,7 @@ export function TeaSection({ section, title, aside, children }: {
   section: TeaPageSection; title?: string; aside?: React.ReactNode; children: React.ReactNode;
 }) {
   const name = title ?? sectionLabel(section);
-  return <section id={teaSectionId(section)} aria-label={name} className="tea-page-section">
+  return <section id={teaSectionId(section)} aria-label={name} data-section={section} className="tea-page-section">
     <div className="tea-page-head">
       <h4 className="font-display text-ui-22 text-admin-text leading-none">{name}</h4>
       {aside}

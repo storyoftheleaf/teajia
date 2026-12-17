@@ -1,5 +1,6 @@
 import '../../../styles/manage-rooms.css';
 import { WrittenMark } from './WrittenMark';
+import { CountFreshness } from './CountFreshness';
 import type { FormPricingChanges } from './stock/FormPricingSheet';
 import { StockMobileRecord, useStockPhone } from './stock/StockMobileRecord';
 import React, { useLayoutEffect, useRef } from 'react';
@@ -204,7 +205,6 @@ function InventoryRowBase(props: InventoryRowProps) {
               <HouseNameField value={distinctGivenName(coded.name, product.givenName, product.year)} emptyLabel="Unnamed" aria={`House name for ${displayName}`} onSave={(val) => onProductUpdate(product.id, 'givenName', val)} className="text-ui-11" />
               <ItemCode code={coded.code} />
               {likedScore != null && <span aria-label={`Liked ${likedScore} of 10`} className="shrink-0 num text-tea-gold-lt">{likedScore}/10</span>}
-              <WrittenMark product={product} />
             </span>;
         return (
           <td
@@ -248,6 +248,8 @@ function InventoryRowBase(props: InventoryRowProps) {
                   >
                     {draftNames?.primary ?? displayName}
                   </button>
+                  {/* The name, then the day it was written, then how current its count is (Adrian, 2026-12-17). */}
+                  <span className="ml-1.5 inline-flex shrink-0 items-center gap-1 text-ui-11"><WrittenMark product={product} /><CountFreshness product={product} /></span>
                 </span>
               )}
               <span className="font-sans text-ui-11 text-tea-text-dim mt-0 leading-tight truncate block" style={{ letterSpacing: '0.02em' }}>
