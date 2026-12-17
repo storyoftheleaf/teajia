@@ -1725,6 +1725,8 @@
 
 .stock-group-switch-bar { display:none; }
 
+.stock-group-switch-bar + .stock-group-switch-bar { margin-left:var(--space-4); }
+
 .stock-group-switch-line { padding:0 12px; border-bottom:1px solid var(--tea-border); }
 
 @media (min-width:768px) { .stock-group-switch-bar { display:flex; margin-left:auto; } .stock-group-switch-line { display:none; }
