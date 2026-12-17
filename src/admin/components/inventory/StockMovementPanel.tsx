@@ -284,7 +284,7 @@ export const StockMovementPanel: React.FC<StockMovementPanelProps> = ({
         role="dialog"
         aria-modal="true"
         aria-label={`Change stock: ${product.productName || product.givenName}`}
-        className="relative w-full max-w-[440px] lg:max-w-[920px] max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] bg-tea-elevated border border-tea-border rounded-xl flex flex-col overflow-hidden"
+        className="relative w-full max-w-[440px] lg:max-w-[920px] lg:h-[min(640px,calc(100dvh-3rem))] max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] bg-tea-elevated border border-tea-border rounded-xl flex flex-col overflow-hidden"
       >
         <header className="relative shrink-0 flex flex-wrap items-baseline gap-x-4 gap-y-1 px-5 py-4 pr-14 border-b border-tea-border">
           <button type="button" onClick={onClose} aria-label="Close stock movement" className="tap-target absolute right-4 top-3 p-1 text-tea-text-sec hover:text-tea-text transition-colors">
