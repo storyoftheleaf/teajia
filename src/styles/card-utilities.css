@@ -5922,6 +5922,22 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 }
 .tea-plate .tea-facts__link { text-underline-offset: 0.22em; }
 
+/* On a phone the plate is small and holds only the names; the line follows the place and figures (Adrian, 2026-12-17). */
+.tea-facts__line {
+  margin: var(--space-4) var(--tea-page-gutter) 0;
+  font-family: var(--font-body); font-size: var(--fs-ui-16); line-height: 1.7; color: var(--tea-text-sec);
+}
+@media (max-width: 63.99rem) {
+  .tea-plate { padding: calc(var(--space-8) + var(--space-3)) var(--space-6) var(--space-8); }
+  .tea-plate__title { font-size: var(--fs-ui-30); }
+  .tea-plate__pinyin { margin-top: var(--space-2); }
+}
+.tea-product-cup { margin: 0 var(--tea-page-gutter); }
+.tea-product-cup .tea-cup { justify-items: start; text-align: start; border-top: 0; }
+.tea-product-cup .tea-cup__words { font-style: normal; }
+.tea-product-cup .tea-cup .tea-cup__actions { border-block-end: var(--border-w) solid var(--tea-keyline); }
+.tea-product-facts > .tea-notes { margin: var(--space-6) var(--tea-page-gutter) 0; }
+@media (min-width: 64rem) { .tea-product-facts > .tea-notes { margin-inline: 0; } }
 /* The facts row: no box, a hairline above and below. */
 .tea-facts--row { margin: var(--space-6) var(--tea-page-gutter) 0; padding: 0; background: none; border: 0; border-radius: 0; }
 .tea-facts--row .tea-facts__top {
@@ -5999,6 +6015,53 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   .tea-facts--row .tea-cup > p { padding-inline: var(--space-8); }
   /* The reading: one column at a reading width, centred under the band. */
   .tea-product-reading { padding-inline: max(var(--space-6), calc((100% - 52rem) / 2)); }
+}
+
+/* Folio, round 2 (Adrian, 2026-12-17): the plate ends where the large photo
+   ends; the title runs wider; the facts bar lines up with the photo's edge and
+   the title's; under it one row holds the small photos, Add your tasting and Keep. */
+@media (min-width: 64rem) {
+  .tea-product-page { --folio-pad: calc(var(--space-12) + var(--space-2)); }
+  .tea-product-layout[data-photos] { align-items: start; }
+  .tea-product-layout[data-photos] .tea-product-plaque { align-self: stretch; }
+  .tea-product-layout[data-photos] .tea-plate {
+    min-block-size: 0;
+    padding: var(--space-12) calc(var(--space-12) * 2 + var(--space-6)) var(--space-12) var(--folio-pad);
+  }
+  .tea-product-layout[data-photos] .tea-plate:not(:has(.tea-plate__han)) { padding-inline-end: var(--folio-pad); }
+  .tea-plate__title { font-size: clamp(var(--fs-ui-48), 4vw, calc(var(--fs-ui-48) * 1.25)); line-height: 1.02; }
+  /* The facts bar: the place under the photo, from its edge; the figures under the title, from its edge. */
+  .tea-facts--row .tea-facts__top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 0; padding-inline: 0; }
+  .tea-facts--row .tea-facts__figures { padding-inline-start: var(--folio-pad); }
+  .tea-facts--row .tea-facts__figures > div:first-child { padding-inline-start: 0; border-inline-start: 0; }
+  .tea-product-strip {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center;
+    margin: 0; padding-block: var(--space-3);
+    border-block-end: var(--border-w) solid var(--tea-border);
+  }
+  .tea-product-strip__photos .alcove-page-lead__side { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .tea-product-strip__photos .alcove-page-lead__thumb,
+  .tea-product-strip__photos .alcove-page-lead__side > .product-photo-add.btn-secondary { inline-size: calc(var(--space-12) + var(--space-6)); }
+  .tea-product-strip .tea-cup { justify-items: start; margin: 0; padding: 0 0 0 var(--folio-pad); border: 0; text-align: start; }
+  .tea-product-strip .tea-cup .tea-cup__actions { justify-self: start; border: 0; }
+  .tea-product-strip .tea-cup .tea-cup__actions > * { flex: none; padding-inline: var(--space-4); }
+  .tea-product-strip .tea-cup .tea-cup__actions > :first-child { padding-inline-start: 0; }
+  .tea-product-strip .tea-cup__words { font-style: normal; }
+
+  /* Photo option 2, bleed: photo and plate meet at the page's edges, taller. */
+  .tea-product-page[data-folio-photo="bleed"] .tea-product-layout { margin: 0; }
+  .tea-product-page[data-folio-photo="bleed"] .tea-product-photos .alcove-thumb-btn-single { aspect-ratio: 4 / 5 !important; border-radius: 0; }
+  .tea-product-page[data-folio-photo="bleed"] .tea-product-photos .alcove-thumb-img { object-fit: cover; border-radius: 0; }
+  /* Photo option 3, mounted: the photo sits on the plate's own dark stock inside the same hairline, a two-page spread. */
+  .tea-product-page[data-folio-photo="mount"] .tea-product-layout { align-items: stretch; }
+  .tea-product-page[data-folio-photo="mount"] .tea-product-photos {
+    position: relative; padding: calc(var(--space-12) + var(--space-4));
+    background: var(--sunken-bg);
+  }
+  .tea-product-page[data-folio-photo="mount"] .tea-product-photos::after {
+    content: ''; position: absolute; inset: var(--space-6); pointer-events: none;
+    border: var(--border-w) solid var(--tea-keyline);
+  }
 }
 
 /* Stock on a laptop: each group heading is one line again, as on 8 October.

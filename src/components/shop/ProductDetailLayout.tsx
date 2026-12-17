@@ -24,6 +24,7 @@ import type { api } from '../../lib/api';
 import { useTeaFamily } from './useTeaFamily';
 import { TeaPhotographRow } from './TeaFamilyStrips';
 import { teaTableOpen } from '../../lib/teaTable';
+import { useIsWide } from '../../hooks/useIsWide';
 
 interface ProductPageContextValue {
   shopHref: string;
@@ -130,6 +131,7 @@ export function ProductDetailLayout({
       inline={inline} addPhoto={inline || hasShopPhotos ? undefined : addPhoto} />
   );
   const visibleFacts = facts.filter(fact => fact.value?.trim() || fact.content);
+  const wide = useIsWide();
   // Folio (Adrian, 2026-12-16): a tea's plate carries its names and its one
   // line; the row under the photos keeps the place, the figures and the cup.
   const isTea = item.category === 'tea';
@@ -137,11 +139,17 @@ export function ProductDetailLayout({
     area: teaArea(item, visibleFacts.find(fact => fact.label === 'Region')?.value ?? ''),
     plant: definingFigure(item),
   } : undefined;
-  const plateLine = isTea && reading?.introduction
-    ? <TeaLine facts={visibleFacts} head={factsHead} summary={reading.introduction} className="tea-plate__line plate-ink-body" />
+  // The line sits on the plate on a laptop; on a phone the plate stays small and
+  // the line follows the place and figures (Adrian, 2026-12-17).
+  const teaLine = (className: string) => isTea && reading?.introduction
+    ? <TeaLine facts={visibleFacts} head={factsHead} summary={reading.introduction} className={className} />
     : undefined;
   // The name read aloud sits under the title when the title is the name Adrian gave it.
   const pinyin = isTea && hasOwnGivenName(identity.givenName, identity.productName) ? identity.productName : undefined;
+  // On a laptop a tea's small photos leave the large one and join Add your tasting and Keep in a
+  // row under the facts, so the plate ends where the photo ends (Adrian, 2026-12-17).
+  const [stripPhotos, setStripPhotos] = useState<HTMLDivElement | null>(null);
+  const folioStrip = isTea && wide && hasShopPhotos && Boolean(gallery.squarePage) && !gallery.featured;
   return (
     <>
       {ownerPreviewNavigation ?? <div className="tea-product-nav mb-1 flex w-full items-center justify-between gap-4 border-b border-tea-border px-5 max-[383px]:gap-2 max-[383px]:px-3 lg:px-10">
@@ -177,12 +185,13 @@ export function ProductDetailLayout({
             under it, where tapping a small one still swaps it into the large place. */}
         <div className="tea-product-layout" data-photos={emptyGallery ? undefined : ''}>
           <div className="tea-product-plaque">
-            <AlcoveIdentityHeader {...identity} variant="plate" pinyin={pinyin} line={plateLine} />
+            <AlcoveIdentityHeader {...identity} variant="plate" pinyin={pinyin} line={wide ? teaLine('tea-plate__line plate-ink-body') : undefined} />
           </div>
           <div className="tea-product-photos">
             <AlcoveGallery key={`gallery-${item.id}`} {...gallery} layout="page" onExpandImage={setExpandedImage}
               trailing={joinStrip ? memberRow(true) : undefined}
-              addPhoto={hasShopPhotos ? addPhoto : undefined} />
+              addPhoto={hasShopPhotos ? addPhoto : undefined}
+              thumbsInto={folioStrip ? stripPhotos : undefined} />
             {hasShopPhotos && galleryCaption && <p className="mx-5 mt-2 text-tea-text-sec">{galleryCaption}</p>}
             {/* Photos come first (Adrian, 2026-11-24): the shop's, then the family's
                 as one row of equal thumbnails. Who took one shows only when it is
@@ -198,8 +207,17 @@ export function ProductDetailLayout({
           </div>
         </div>
         <div className="tea-product-facts">
+          {/* Laptop: the cup closes the facts row, or the row of small photos under it. Phone:
+              the line follows the place and figures, then the cup (Adrian, 2026-12-17). */}
+          <TeaFactsBox facts={visibleFacts} summary={reading?.introduction} title={factsTitle} head={factsHead} cup={wide && !folioStrip ? cup : undefined} />
+          {!wide && teaLine('tea-facts__line')}
+          {!wide && cup && <div className="tea-product-cup">{cup}</div>}
+          {folioStrip && <div className="tea-product-strip">
+            <div ref={setStripPhotos} className="tea-product-strip__photos" />
+            {cup}
+          </div>}
+          {/* Notes on the tea follow its facts and the cup (Folio, 2026-12-17). */}
           {ownTasting}
-          <TeaFactsBox facts={visibleFacts} summary={reading?.introduction} title={factsTitle} head={factsHead} cup={cup} />
           {hasProductActions && actions && !cup && <ProductDetailActions {...actions} key={`actions-${item.id}`} />}
           {item.ordersPaused && <p className="mx-5 my-2 text-ui-13 text-tea-text-sec">{ORDERS_PAUSED_MESSAGE}</p>}
         </div>
