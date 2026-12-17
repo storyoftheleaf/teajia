@@ -50,23 +50,21 @@ export function tableDoors(): OnwardDoor[] {
   ];
 }
 
-export function WhatThereIs({ sits = 0, rooms = 3, people = true, doors = [], label = 'Where tables are set, and who pours', testId = 'what-there-is', className = '' }: {
+export function WhatThereIs({ sits = 0, rooms = 3, people = true, doors = [], testId = 'what-there-is' }: {
   /** How many sits from the Tea table lead; none where the page already lists them. */
   sits?: number;
   /** How many of the shown rooms. */
   rooms?: number;
   people?: boolean;
   doors?: readonly OnwardDoor[];
-  label?: string;
   testId?: string;
-  className?: string;
 }) {
   const happened = useSitsOnTheTable(sits > 0).slice(0, sits);
   const shown = useTeaSpaceRooms(rooms > 0).rooms.filter(space => space.photos.length > 0).slice(0, rooms);
   const pourers = (useContributors(people).data ?? []).slice(0, people ? 3 : 0);
   if (happened.length === 0 && shown.length === 0 && pourers.length === 0 && doors.length === 0) return null;
   return (
-    <section aria-label={label} data-testid={testId} className={className}>
+    <section aria-label="Where tables are set, and who pours" data-testid={testId}>
       {happened.map(item => <SitPiece key={item.slug} item={item} />)}
       {shown.map((space, index) => (
         <Fragment key={space.id}>

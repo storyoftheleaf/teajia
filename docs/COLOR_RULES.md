@@ -10,7 +10,7 @@ These are the ONLY color tokens that should be used in new code. They all use CS
 
 | Token | Purpose | Dark Mode | Light Mode |
 |---|---|---|---|
-| `tea-bg` | Page background | `#22201c` espresso | `#f4ece0` parchment |
+| `tea-bg` | Page background | `#1d1b18` espresso | `#f4ece0` parchment |
 | `tea-surface` | Card/panel background | `#322e29` warm dark | `#e4ddd3` warm light |
 | `tea-elevated` | Modal/popover background | `#423d36` | `#d5c8b4` |
 | `tea-text` | Primary text | `#ede4d4` cream | `#18130e` espresso |

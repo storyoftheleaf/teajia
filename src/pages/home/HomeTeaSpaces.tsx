@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { mediaUrl } from '../../lib/mediaUrl';
-import { TEA_SPACES_TITLE } from '../../lib/teaHouses';
+import { TEA_SPACES_LINE, TEA_SPACES_TITLE } from '../../lib/teaHouses';
 import type { PublicTeaSpace } from '../../lib/teaHousesApi';
 import { teaSpacesDoor } from '../../components/navSections';
 import { isBandFilm } from '../../components/teaSpace/TeaSpaceBands';
@@ -19,8 +19,6 @@ import { TABLE_DOOR, TableDoorArrow } from './HomeLaunchFour';
  */
 const KICKER = 'block font-sans text-ui-11 font-medium uppercase tracking-[0.12em] text-tea-text-sec';
 const NAME = 'block break-words font-display text-ui-24 leading-tight text-tea-text transition-colors duration-300 group-hover:text-tea-gold-lt';
-/** The words under the section's name on its own page preview (functions/_middleware.ts, DOOR_META). */
-const SPACES_LINE = 'Rooms made for sitting with tea, in homes and in tea houses.';
 const SITE_PHOTO = /^\/photos\/tea-spaces\/[^/]+\.webp$/;
 
 const cover = (space: PublicTeaSpace) => space.photos.find(src => !isBandFilm(src));
@@ -33,7 +31,7 @@ function SpacesDoor({ className = '' }: { className?: string }) {
     <Link to={to} className={`${TABLE_DOOR} ${className}`}>
       <div className="min-w-0">
         <h2 className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text group-hover:text-tea-gold-lt`}>{TEA_SPACES_TITLE}</h2>
-        <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-1 italic text-tea-text-sec`}>{SPACES_LINE}</p>
+        <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-1 italic text-tea-text-sec`}>{TEA_SPACES_LINE}</p>
       </div>
       <TableDoorArrow />
     </Link>
