@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Button } from '../../../components/shared/Button';
 import { api } from '../../../lib/api';
 import type { Product } from '../../types';
+import { CountFreshness } from './CountFreshness';
 import { effectivePurpose } from './domain';
 import { stockPlacesKey } from '../../../lib/stockPlacesApi';
 
@@ -111,11 +112,12 @@ export function TeaPlaceSwitch({ product, write, publish, count }: {
         </Button>
       ))}
     </div>
-    {showCount && <p className="text-ui-12 text-tea-text-sec text-right">
+    {showCount && <p className="flex flex-wrap items-center justify-end gap-x-1 text-ui-12 text-tea-text-sec">
+      <CountFreshness product={product} />
       {product.stockVerifiedAt
         ? <>Counted {countedOn(product.stockVerifiedAt)}{keptAt.length > 0 && <> · {keptAt.join(', ')}</>}</>
-        : 'Not counted yet. Count it before it goes on the shop.'}
-      {count && <> <button type="button" className="tap-target text-tea-gold" onClick={event => count(event.currentTarget)}>{product.stockVerifiedAt ? 'Count again' : 'Count it'}</button></>}
+        : 'Not counted'}
+      {count && <> · <button type="button" className="tap-target text-tea-gold" onClick={event => count(event.currentTarget)}>{product.stockVerifiedAt ? 'Count again' : 'Count it'}</button></>}
     </p>}
     {place === 'sample' && <p className="text-ui-12 text-tea-text-sec">Kept as a sample</p>}
     {error && <p role="alert" className="text-ui-12 text-tea-text-sec">{error}</p>}
