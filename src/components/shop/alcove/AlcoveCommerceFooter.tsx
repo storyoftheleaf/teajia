@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import type { InventoryItem } from '../../../types';
-import { Heart, Pencil, FlaskConical, Share } from 'lucide-react';
+import { Bookmark, Heart, Pencil, FlaskConical, Share } from 'lucide-react';
 import { fmtShopPrice, fmtShopPricePerGram } from '../../../utils/formatNumber';
 import { quoteGrams, sellUnitOf, wholePieceOf } from '../../../lib/teaPricing';
 import { ORDERS_PAUSED_MESSAGE } from '../../../lib/shopPurchase';
@@ -451,7 +451,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
               (Adrian, 2026-12-17). Teaware keeps its heart and share. */}
           {isTea && !dockedSoldOut && (
             <CollectButton productId={item.id} name={item.name} kept={favorited} onShare={handleShare} shareCopied={shareCopied} className="alcove-dock-collect tap-target">
-              {favorited ? 'Kept' : 'Collect'}
+              <Bookmark size={18} strokeWidth={1.2} fill={favorited ? 'currentColor' : 'none'} aria-hidden="true" />
             </CollectButton>
           )}
           {!isTea && <div className="alcove-dock-icons flex shrink-0 items-center">
@@ -504,7 +504,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
               <span className="alcove-dock-amount-text">
                 <span className="flex min-w-0 items-center gap-2">
                   <span className="min-w-0 truncate font-display text-ui-17 tabular-nums text-tea-text">{activeCell?.label ?? `${grams} g`}</span>
-                  {isTea && activeCell?.rate && <span className="alcove-dock-rate">{activeCell.rate.value} {activeCell.rate.unit.toLowerCase()}</span>}
+                  {isTea && activeCell?.rate && <span className="alcove-dock-rate">{activeCell.rate.value}<small> {activeCell.rate.unit.toLowerCase()}</small></span>}
                   <span aria-hidden="true" className="alcove-dock-caret shrink-0 font-sans text-ui-9 text-tea-text-dim">
                     {amountsOpen ? '▴' : '▾'}
                   </span>

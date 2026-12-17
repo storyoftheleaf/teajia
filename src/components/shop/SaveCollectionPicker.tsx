@@ -167,7 +167,7 @@ export const CollectButton: React.FC<{ productId: string; name: string; kept: bo
   const toggle = () => { setAsked(true); setOpen(value => !value); };
   if (wide) return (
     <AnchoredMenu align="left" width={320} className="max-h-[70vh] overflow-y-auto !bg-tea-elevated px-4 pb-1 pt-3" open={open} onOpenChange={setOpen} trigger={menu => (
-      <button ref={menu.ref} type="button" className={className} data-active={kept} aria-haspopup="menu" aria-expanded={open} onClick={toggle}>
+      <button ref={menu.ref} type="button" className={className} data-active={kept} aria-label={kept ? 'Collect, kept' : 'Collect'} aria-haspopup="menu" aria-expanded={open} onClick={toggle}>
         {children}
       </button>
     )}>
@@ -181,7 +181,7 @@ export const CollectButton: React.FC<{ productId: string; name: string; kept: bo
   );
   return (
     <>
-      <button type="button" className={className} data-active={kept} aria-haspopup="menu" aria-expanded={open} onClick={toggle}>
+      <button type="button" className={className} data-active={kept} aria-label={kept ? 'Collect, kept' : 'Collect'} aria-haspopup="menu" aria-expanded={open} onClick={toggle}>
         {children}
       </button>
       {asked && (
