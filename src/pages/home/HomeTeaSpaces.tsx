@@ -52,7 +52,7 @@ const HomeTeaSpaces: React.FC<{ edge: string; tables: React.ReactNode }> = ({ ed
         {rooms.map(space => (
           <li key={space.id} className="min-w-0">
             <Link to={teaSpacePath(space.id)} className="group flex items-center gap-4 p-4 transition-colors duration-300 hover:bg-tea-elevated focus-visible:outline-tea-gold">
-              <img src={doorPhoto(cover(space)!)} alt="" loading="lazy" decoding="async" width={84} height={84} className="block h-[5.25rem] w-[5.25rem] shrink-0 bg-tea-bg object-cover" />
+              <img src={doorPhoto(cover(space)!)} alt="" loading="lazy" decoding="async" width={80} height={80} className="block h-20 w-20 shrink-0 bg-tea-bg object-cover" />
               <span className="min-w-0 flex-1">
                 {space.area && <span className={KICKER}>{space.area}</span>}
                 <span className={`${NAME} mt-1`}>{space.name}</span>

@@ -120,8 +120,6 @@ const KICKER = `${META} uppercase tracking-[0.14em] text-tea-gold`;
 /** One treatment on every photograph, so stand-ins and the night shot read as one set. Applies to the frame, so an owner's own upload gets it too. */
 const PHOTO = '[&_img]:saturate-[.85]';
 
-/** The one spacing unit between movements. */
-const MOVEMENT = 'mt-16 sm:mt-20 lg:mt-24';
 
 /**
  * The tea on the table.
@@ -364,7 +362,9 @@ function TheHouse({ signedIn }: { signedIn: boolean }) {
   }, [near]);
   const wall = <div aria-hidden className="min-h-screen" style={{ background: 'rgb(var(--hs-wall-rgb))' }} />;
   return (
-    <div ref={ref} className={MOVEMENT}>
+    <div ref={ref} className="mt-6">
+      {/* The page's grey falls into the scroll's night wall instead of meeting it at an edge (Adrian, 2026-12-17). */}
+      <div aria-hidden className="hs-fade" />
       {near ? <Suspense fallback={wall}><HangingScroll signedIn={signedIn} /></Suspense> : wall}
     </div>
   );
