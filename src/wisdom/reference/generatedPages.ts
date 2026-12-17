@@ -5,6 +5,42 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
   "schemaVersion": 1,
   "pages": [
     {
+      "id": "7572",
+      "slug": "7572",
+      "kind": "leaf_grade",
+      "label": "\"7572\"",
+      "nativeName": "\"\"",
+      "parentId": "shou",
+      "classOf": "shou",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "The recipe ripe pu’er is measured against",
+          "text": "7572 is a recipe mark, a four-digit number that names one blend of ripe pu’er first made by Menghai Tea Factory in the mid 1970s. It is the ripe recipe the trade names most often, and other ripe cakes are often described by how they compare with it. Buyers look for it because it stands for a plain, reliable idea of what ripe pu’er should be.",
+          "sourceIds": []
+        },
+        {
+          "key": "reading-the-number",
+          "label": "How to read the four digits",
+          "text": "The digits are a code. The first two, 75, stand for 1975, the year the recipe was first made. The third, 7, is the leaf grade that makes up most of the blend, on a scale that runs from 1, the smallest buds, to 9, the largest leaves. The last, 2, is the factory code for Menghai. The same layout is used on other numbered recipes, which is why a ripe cake and its sheng companion can share the first two digits.",
+          "sourceIds": []
+        },
+        {
+          "key": "what-it-does-not-say",
+          "label": "What the number does not tell you",
+          "text": "The 75 is the year of the recipe, not the year of the cake. A 7572 pressed in 2010 and one pressed in 2023 carry the same number, so the year of pressing has to come from the wrapper or the batch record. The number also does not say how old the tea is, how it was stored, or whether it is a good example of the recipe. Young cakes can still taste of piling, while well stored older ones have settled and softened, so two cakes with the same number can drink quite differently.",
+          "sourceIds": []
+        },
+        {
+          "key": "recipe-not-quality",
+          "label": "Recipe, not grade of quality",
+          "text": "Although the number carries a leaf grade, 7572 is not a quality grade like Gong Ting. It names a whole blend, and the 7 describes the main body of the leaf, not how fine or valuable the tea is. A ripe tea of smaller leaf is not a better 7572, and a cake sold as 7572 shows the factory’s recipe, not a mark of rank.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
       "id": "alishan",
       "slug": "alishan",
       "kind": "tea_area",
@@ -3896,6 +3932,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "key": "notice-aged",
           "label": "What people often notice in aged Wuyi rock tea",
           "text": "A smoother, thicker liquor with less sharpness, the roast softened and the high aroma faded.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "yellow-label",
+      "slug": "yellow-label",
+      "kind": "leaf_grade",
+      "label": "Yellow Label",
+      "nativeName": "黄标",
+      "parentId": "shou",
+      "classOf": "shou",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Yellow Label means",
+          "text": "Yellow Label is a name taken from the colour of the label on a pu’er cake or its wrapper. It is not the mark of one maker. Cakes sold as yellow label come from different factories and different years, in both ripe and raw tea, and in several cake forms. The colour alone does not say who made the tea, what leaf went into it or how old it is. For those, the maker, the recipe number and the year on the wrapper are what to read.",
           "sourceIds": []
         }
       ]
