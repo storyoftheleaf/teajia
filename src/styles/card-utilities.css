@@ -5950,7 +5950,6 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 
 /* The ledger (Adrian's pick, 2026-12-17): on a wide screen the order stands beside the reading, every
    amount open, in the site's brown with the plate's inset hairline; the bar comes back below 75rem. */
-.tea-product-ledger { display: none; }
 @media (min-width: 75rem) {
   .tea-product-reading[data-ledger] {
     --ledger-w: 22rem;
@@ -5963,8 +5962,6 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
     position: sticky; inset-block-start: var(--space-8); margin-block-start: var(--space-8);
     max-block-size: calc(100vh - var(--space-12)); overflow-y: auto; overscroll-behavior: contain;
   }
-  .tea-product-reading[data-ledger] > .commerce-dock { display: none; }
-  body:has(.tea-product-reading[data-ledger]) { --order-dock-h: 0px; }
 }
 .order-ledger {
   position: relative; padding: var(--space-6) var(--space-6) var(--space-6);

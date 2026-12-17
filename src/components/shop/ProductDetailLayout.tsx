@@ -134,6 +134,9 @@ export function ProductDetailLayout({
   );
   const visibleFacts = facts.filter(fact => fact.value?.trim() || fact.content);
   const wide = useIsWide();
+  // From 1200px the order stands beside the reading as the ledger, and the bar is not drawn; below, the bar alone.
+  const ledgerWide = useIsWide(1200);
+  const showLedger = Boolean(ledger) && ledgerWide;
   // Folio (Adrian, 2026-12-16): a tea's plate carries its names and its one
   // line; the row under the photos keeps the place, the figures and the cup.
   const isTea = item.category === 'tea';
@@ -226,11 +229,11 @@ export function ProductDetailLayout({
           {hasProductActions && actions && !cup && <ProductDetailActions {...actions} key={`actions-${item.id}`} />}
           {item.ordersPaused && <p className="mx-5 my-2 text-ui-13 text-tea-text-sec">{ORDERS_PAUSED_MESSAGE}</p>}
         </div>
-        <div className="tea-product-reading" data-ledger={ledger ? '' : undefined}>
-          {ledger && <aside className="tea-product-ledger" aria-label="Order" inert={privatePreview || undefined}>{ledger}</aside>}
+        <div className="tea-product-reading" data-ledger={showLedger ? '' : undefined}>
+          {showLedger && <aside className="tea-product-ledger" aria-label="Order" inert={privatePreview || undefined}>{ledger}</aside>}
           {reading?.clay && <AlcoveAboutSection reading={{ label: reading.clay.label, sections: [reading.clay] }} variant="page" />}
           {tasting}
-          {order && <div ref={measureDock} inert={privatePreview || undefined} data-page-order data-tea-product-order={teaOrder || undefined} className="commerce-dock nav-storey commerce-price-surface paper-surface dark z-nav">{order}</div>}
+          {order && !showLedger && <div ref={measureDock} inert={privatePreview || undefined} data-page-order data-tea-product-order={teaOrder || undefined} className="commerce-dock nav-storey commerce-price-surface paper-surface dark z-nav">{order}</div>}
           {/* One reading, in order (Adrian, 2026-12-15): the tea's own words, then what Wisdom knows of
               its kind, then what people notice in that kind, and only then the threads away. */}
           {reading && <AlcoveAboutSection reading={reading} variant="page" />}
