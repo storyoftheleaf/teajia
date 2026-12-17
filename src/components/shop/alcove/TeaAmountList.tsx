@@ -174,7 +174,7 @@ export function buildTeaAmountCells({
       subFull: customActive ? priceFor(grams!) : '',
       caption: sellUnit
         ? `more than four, in whole ${pluralUnit(sellUnit.label)}`
-        : 'any weight, priced on the same curve',
+        : 'any weight, same curve',
       active: customActive,
       ariaLabel: sellUnit ? 'A larger number of units' : 'Custom amount, including sample sizes',
       onSelect: onCustom,
@@ -229,8 +229,16 @@ export function AmountCellList({
           "How much" is gone from this row. The sentence under it named
           the same thing in words a reader can act on, so the caps
           label was a heading over a heading. */}
-      {title && <p className="tea-amounts__title">{title}</p>}
-      {(!countedPieces || showCurrency) && <div className="flex items-center justify-between gap-2 px-3.5 pb-2 pt-3">
+      {/* The phone's ledge: one quiet heading row over the columns, the tea's name
+          where a caption would be (Adrian, 2026-12-17, the Hairline ledge mockup). */}
+      {title && (
+        <div className="tea-amounts__head">
+          <p className="tea-amounts__title">{title}</p>
+          <span className="tea-amounts__col">{cells.find(cell => cell.rate)?.rate?.unit ?? ''}</span>
+          {showCurrency ? <ShopCurrencyPicker /> : <span />}
+        </div>
+      )}
+      {!title && (!countedPieces || showCurrency) && <div className="flex items-center justify-between gap-2 px-3.5 pb-2 pt-3">
         {/* Wraps rather than truncates. Cut off at "a lower pri..."
             the sentence loses the only word that says what happens. */}
         {/* True for loose leaf all the way up. For a tea that comes

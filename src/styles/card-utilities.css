@@ -6989,44 +6989,60 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
     color: var(--tea-gold-lt);
   }
   .commerce-dock[data-tea-product-order] .alcove-dock-add:hover:not(:disabled) { background: rgb(var(--tea-gold-rgb) / 0.26); color: var(--tea-text); }
-  /* Open: the same brown, a small name, the same two sizes. */
+  /* Open: one line per amount in four columns (amount, its words, the rate,
+     the total) under one quiet heading row (Adrian, 2026-12-17: the Hairline
+     ledge mockup "looks much better"). */
   .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] {
+    --ledge-cols: 3.25rem minmax(0, 1fr) 3.5rem 3rem;
     padding: 0 var(--ledge-pad);
     border-block-end: var(--border-w) solid var(--tea-keyline);
   }
-  .commerce-dock[data-tea-product-order] .tea-amounts__title { padding: var(--space-3) 0 0; font-size: var(--fs-ui-17); font-weight: var(--fw-medium); }
-  .commerce-dock[data-tea-product-order] .tea-amounts__title + div { padding-block: var(--space-1) var(--space-2); }
+  .commerce-dock[data-tea-product-order] .tea-amounts__head {
+    display: grid; grid-template-columns: minmax(0, 1fr) 3.5rem 3rem; align-items: center; column-gap: var(--space-3);
+    padding: var(--space-4) 0 var(--space-2);
+  }
+  .commerce-dock[data-tea-product-order] .tea-amounts__title {
+    padding: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-size: var(--ledge-word); font-weight: var(--fw-medium); color: var(--tea-text);
+  }
+  .commerce-dock[data-tea-product-order] .tea-amounts__col {
+    font-family: var(--font-sans); font-size: var(--fs-ui-9); letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--tea-text-dim); text-align: end; white-space: nowrap;
+  }
+  .commerce-dock[data-tea-product-order] .tea-amounts__head > :last-child { justify-self: end; }
   .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button {
-    position: relative; align-items: baseline; gap: var(--space-3);
-    min-block-size: calc(var(--tap-min) - var(--space-1)); padding: var(--space-3) 0 var(--space-2);
+    position: relative; display: grid; grid-template-columns: var(--ledge-cols); align-items: baseline; column-gap: var(--space-3);
+    min-block-size: var(--tap-min); padding: var(--space-3) 0 0;
     border-color: var(--tea-keyline); background: none; box-shadow: none;
   }
+  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button > span:first-child { display: contents; }
   .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button[data-active='true']::before {
     content: ''; position: absolute; inset-inline-start: calc(-1 * var(--ledge-pad)); inset-block: -1px 0; inline-size: 2px; background: var(--tea-gold);
   }
-  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button > span:first-child { display: flex; align-items: baseline; gap: var(--space-3); min-inline-size: 0; }
-  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button > span:first-child > span:first-child { flex: none; min-inline-size: 3rem; }
   .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button > span:first-child > span:first-child,
-  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button > span:nth-child(2) > span:first-child,
   .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button > span:last-child {
-    font-family: var(--font-display); font-size: var(--ledge-num); font-weight: var(--fw-medium); line-height: 1;
-    font-variant-numeric: lining-nums tabular-nums;
+    font-family: var(--font-display); font-size: var(--fs-ui-18); font-weight: var(--fw-normal); line-height: 1;
+    font-variant-numeric: lining-nums tabular-nums; color: var(--tea-text);
   }
   .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button > span:first-child > span + span {
-    min-inline-size: 0; margin: 0; white-space: normal; line-height: 1.25; text-wrap: balance;
-    font-family: var(--font-display); font-size: var(--ledge-word); letter-spacing: 0.01em; text-transform: none; color: var(--tea-text-sec);
+    min-inline-size: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-family: var(--font-display); font-size: var(--ledge-word); text-transform: none; letter-spacing: 0.01em; color: var(--tea-text-sec);
   }
-  /* One face in the rows: the chosen one is told by its gold, not by a second typeface. */
-  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button[data-active='true'] > span:first-child > span + span { color: var(--tea-gold-lt); }
-  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button[data-active='true'] > span > span:first-child,
-  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button[data-active='true'] > span:last-child { color: var(--tea-gold-lt); }
-  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > div:not(:first-child) > span:first-child,
-  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > p {
-    font-family: var(--font-display); font-size: var(--ledge-word); letter-spacing: 0.01em; color: var(--tea-text-dim);
+  /* "Other amount" and "The cake" are words, not figures: they take the first two columns. */
+  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button:is([data-whole], :last-child) { grid-template-columns: auto minmax(0, 1fr) 3.5rem 3rem; }
+  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button:last-child > span:first-child > span + span { grid-column: 2 / 4; }
+  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button > span:nth-child(2) { inline-size: auto; text-align: end; }
+  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button > span:nth-child(2) > span:first-child {
+    font-family: var(--font-sans); font-size: var(--fs-ui-12); color: var(--tea-text-sec); font-variant-numeric: lining-nums tabular-nums;
   }
-  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button > span:nth-child(2) > span:first-child { text-align: end; color: var(--tea-text-sec); }
   .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button > span:nth-child(2) > span + span { display: none; }
-  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button > span:last-child { text-align: end; }
+  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button > span:last-child { inline-size: auto; text-align: end; }
+  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button[data-active='true'] > span:first-child > span,
+  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button[data-active='true'] > span:nth-child(2) > span:first-child,
+  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button[data-active='true'] > span:last-child { color: var(--tea-gold-lt); }
+  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > p {
+    padding-inline: 0; font-family: var(--font-display); font-size: var(--ledge-word); color: var(--tea-text-sec);
+  }
 }
 
 /* The whole piece as it comes (a cake, a brick, one sealed box) is boxed in
@@ -7048,4 +7064,8 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
     outline-offset: 0; margin-inline: calc(-1 * var(--space-3)); padding-inline: var(--space-3);
     inline-size: calc(100% + 2 * var(--space-3));
   }
+}
+@media (max-width: 1023px) {
+  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button[data-whole] > span:first-child > span + span { white-space: normal; line-height: 1.25; text-wrap: balance; }
+  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button[data-whole] { padding-block-end: var(--space-2); }
 }

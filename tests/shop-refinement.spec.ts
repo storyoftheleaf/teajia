@@ -290,7 +290,7 @@ test('shows the product price with lining figures in IDR', async ({ page }) => {
   // bar keeps its list totals small in the sans.
   if ((page.viewportSize()?.width ?? 1280) < 1024) {
     await expect(page.getByTestId('amount-total-50')).toHaveCSS('font-family', /Cormorant Garamond/);
-    await expect(page.getByTestId('amount-total-50')).toHaveCSS('font-size', '16px');
+    await expect(page.getByTestId('amount-total-50')).toHaveCSS('font-size', '18px');
     await expect(dockTotal).toHaveCSS('font-family', /Cormorant Garamond/);
   } else {
     await expect(page.getByTestId('amount-total-50')).toHaveCSS('font-family', /Plus Jakarta Sans/);
