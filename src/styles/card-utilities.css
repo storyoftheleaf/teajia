@@ -6655,3 +6655,22 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 @media (min-width: 64rem) { .tea-opener__title { font-size: var(--fs-ui-26); } }
 @keyframes tea-opener-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .tea-opener__body { animation: none; } }
+
+/* How current a tea's count is, beside its name in Stock (CountFreshness.tsx). */
+.count-freshness { display:inline-block; flex:none; width:.55rem; height:.55rem; margin-left:var(--space-1); border-radius:50%; border:var(--border-w) solid var(--tea-gold); vertical-align:middle; align-self:center; }
+.count-freshness-fresh { background:var(--tea-gold); }
+.count-freshness-recent { background:linear-gradient(to top, var(--tea-gold) 50%, transparent 50%); }
+.count-freshness-old { border-color:var(--tea-text-dim); }
+.count-freshness-never { border-style:dashed; border-color:var(--tea-warn); }
+
+/* Each part of the open tea carries its own slight shift of brown, and so does
+   its tab at the top, so the part you are in is easy to tell (Adrian, 2026-12-17:
+   "not change the color, just tones"). The tones live in tokens.css. */
+.tea-page-section { background:rgb(var(--tea-tone) / .08); }
+.tea-page-section[data-section="tea"], .tea-page-jump>button[data-section="tea"] { --tea-tone:var(--tea-tone-tea-rgb); }
+.tea-page-section[data-section="price"], .tea-page-jump>button[data-section="price"] { --tea-tone:var(--tea-tone-price-rgb); }
+.tea-page-section[data-section="stock"], .tea-page-jump>button[data-section="stock"] { --tea-tone:var(--tea-tone-stock-rgb); }
+.tea-page-section[data-section="listed"], .tea-page-jump>button[data-section="listed"] { --tea-tone:var(--tea-tone-listed-rgb); }
+.tea-page-section[data-section="later"], .tea-page-jump>button[data-section="later"] { --tea-tone:var(--tea-tone-later-rgb); }
+.tea-page-jump>button[data-section] { background:rgb(var(--tea-tone) / .08); }
+.tea-page-jump>button[data-section][aria-current="true"] { background:rgb(var(--tea-tone) / .16); border-bottom-color:rgb(var(--tea-tone)); }
