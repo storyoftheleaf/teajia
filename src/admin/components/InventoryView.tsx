@@ -2934,7 +2934,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
               {groupedProducts.map(({ key: groupKey, label: groupLabel, items, totalStock, totalRetail, lifecycle }) => {
                 if ((filterType === 'Samples' && items.length === 0) || (rooms.active && rooms.active !== groupKey)) return null;
                 const isCollapsed = !rooms.active && collapsedGroups.has(groupKey);
-                const firstOpen = groupKey === groupedProducts.find(g => !((filterType === 'Samples' && g.items.length === 0) || (rooms.active && rooms.active !== g.key)) && !(!rooms.active && collapsedGroups.has(g.key)))?.key;
+                const firstOpen = groupedProducts.findIndex(g => !(filterType === 'Samples' && g.items.length === 0) && !(rooms.active && rooms.active !== g.key) && (rooms.active || !collapsedGroups.has(g.key))) === groupedProducts.findIndex(g => g.key === groupKey);
                 const needHeadings = lifecycle && groupKey === 'needs_preparation' && inventoryCategory === 'tea' ? preparationHeadings(items) : null;
                 const unassigned = inventoryGroupBy === 'vendor' && groupKey === 'Unknown';
                 return (
