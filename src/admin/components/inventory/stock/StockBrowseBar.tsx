@@ -23,10 +23,10 @@ export type StockBrowseProps = {
 };
 type Props = StockBrowseProps & {
   children?: ReactNode;
-  /** The phone's one line of controls (Adrian, 2026-11-29): which teas, the
-   *  children (the grouping), then search and view options as icons. */
   /** The Private · Shop · Published switch is on screen, so the menu leaves those views out. */
   placeSwitch?: boolean;
+  /** The phone's one line of controls (Adrian, 2026-11-29): which teas, the
+   *  children (the grouping), then search and view options as icons. */
   phone?: { search: { value: string; onChange: (value: string) => void; label: string; extra?: ReactNode }; onView: () => void; leading?: ReactNode };
   /** Type, supplier and tasting only, for the phone's View options sheet. */
   sheet?: boolean;
@@ -38,10 +38,10 @@ const TASTING_LABELS: Record<string, string> = {
   Untasted: 'To taste', Tasted: 'Tasted', HasProductTasting: 'Has profile', NeedsProductTasting: 'Needs profile',
 };
 
-/** The choices that are hiding teas right now, in plain words, e.g. "Stock: Samples". */
 /** Views the Private · Shop · Published switch already covers, left out of the desktop Stock menu. */
 const PLACE_VIEWS = new Set(['Working', 'ForSale', 'Personal']);
 
+/** The choices that are hiding teas right now, in plain words, e.g. "Stock: Samples". */
 export function activeStockChoices(props: Pick<Props, 'tea' | 'type' | 'supplier' | 'view' | 'views' | 'tasting'>): string[] {
   const active: string[] = [];
   const view = props.views.find(choice => choice.value === props.view);
