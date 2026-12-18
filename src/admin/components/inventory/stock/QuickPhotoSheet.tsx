@@ -56,14 +56,16 @@ export function QuickPhotoSheet({ product, onSave, onClose }: QuickPhotoSheetPro
     const files = [...(event.dataTransfer.files ?? [])].filter(looksLikePhoto);
     if (!files.length) return;
     event.preventDefault();
+    if (busyRef.current || pending) return;
+    setReplaceSlot(null); // a drop adds; it never replaces a photo picked earlier
     for (let i = 0; i < files.length; i++) {
       if (!firstPhotoSlot(latestProduct.current)) { setError('Three photos is the most; replace one to change it.'); break; }
-      await choose(files[i], i < files.length - 1);
+      if (!await choose(files[i], i < files.length - 1)) break;
     }
   }
 
-  async function persist(candidate: PendingPhoto, keepOpen = false) {
-    if (busyRef.current) return;
+  async function persist(candidate: PendingPhoto, keepOpen = false): Promise<boolean> {
+    if (busyRef.current) return false;
     busyRef.current = true; setBusy(true); setError(null); setPending(candidate);
     let next = candidate;
     try {
@@ -83,21 +85,23 @@ export function QuickPhotoSheet({ product, onSave, onClose }: QuickPhotoSheetPro
       // The sheet keeps what it saved, so the next dropped photo lands in the next place.
       latestProduct.current = { ...current, [update.field]: update.value }; redraw(n => n + 1);
       setPending(null); if (!keepOpen) onClose();
+      return true;
     } catch (reason) {
       setPending(next);
       setError(reason instanceof Error ? reason.message : 'The photo could not be saved. Try again.');
+      return false;
     } finally { busyRef.current = false; setBusy(false); setStatus(''); }
   }
   const { editPhoto, photoEditor } = usePhotoEditor();
-  async function choose(picked?: File, keepOpen = false) {
+  async function choose(picked?: File, keepOpen = false): Promise<boolean> {
     const slot = replaceRef.current || firstPhotoSlot(latestProduct.current);
-    if (!picked || !slot || busyRef.current) return;
+    if (!picked || !slot || busyRef.current) return false;
     if (camera.current) camera.current.value = '';
     if (library.current) library.current.value = '';
-    if (!looksLikePhoto(picked)) { setError('Choose a photo file.'); return; }
+    if (!looksLikePhoto(picked)) { setError('Choose a photo file.'); return false; }
     const file = await editPhoto(picked, { title: 'Product photo' });
-    if (!file) return;
-    await persist({ file, slot, replace: replaceRef.current !== null }, keepOpen);
+    if (!file) return false;
+    return persist({ file, slot, replace: replaceRef.current !== null }, keepOpen);
   }
   function discardPending() {
     setPending(null); setError(null);
