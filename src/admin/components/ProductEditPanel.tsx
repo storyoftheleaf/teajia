@@ -8,7 +8,7 @@ import { capturePhotoApi } from '../../lib/capturePhotoApi';
 import { enteredYear } from '../enteredYear';
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import type { TeaAction } from './inventory/phone/PhoneTeaHeader';
-import { ROOM_TAB_TO_SECTION, TeaJumpBar, TeaLine, TeaMissing, TeaSection, sectionLabel, teaSectionId, type MissingItem, type TeaPageSection } from './inventory/stock/TeaPage';
+import { ROOM_TAB_TO_SECTION, teaMissingItems, TeaJumpBar, TeaLine, TeaMissing, TeaSection, sectionLabel, teaSectionId, type MissingItem, type TeaPageSection } from './inventory/stock/TeaPage';
 import { fmtNum } from '../../utils/formatNumber';
 import { Button } from '../../components/shared/Button';
 import { useQueryClient } from '@tanstack/react-query';
@@ -1145,16 +1145,7 @@ const ProductEditPanelImpl: React.FC<ProductEditPanelProps> = ({
   }, '') || '';
 
   /* What this tea still needs, each one a jump to the part that fixes it. */
-  const missingItems: MissingItem[] = [];
-  if (product && !product.imageUrl) missingItems.push({ key: 'photo', label: 'Add a photo', section: 'tea' });
-  const missingWords: Record<string, [string, TeaPageSection]> = {
-    classification: ['Choose the type', 'tea'], retail_price: ['Set a price', 'price'],
-    stock_amount: ['Count the stock', 'stock'], description: ['Write the description', 'later'],
-  };
-  for (const key of readiness?.missing ?? []) {
-    const word = missingWords[key];
-    if (word) missingItems.push({ key, label: word[0], section: word[1] });
-  }
+  const missingItems: MissingItem[] = product ? teaMissingItems(product, readiness?.missing ?? []) : [];
   const missingMarks: Partial<Record<TeaPageSection, boolean>> = {};
   for (const item of missingItems) missingMarks[item.section] = true;
 
@@ -1420,7 +1411,7 @@ const ProductEditPanelImpl: React.FC<ProductEditPanelProps> = ({
         aria-labelledby={titleId}
         aria-hidden={!product}
         style={{ backgroundColor: 'var(--admin-bg)', willChange: 'transform', ['--panel-right' as any]: `${rightOffset}px` }}
-        className={`fixed inset-0 md:inset-auto md:right-[var(--panel-right)] md:top-0 md:bottom-0 md:w-[360px] lg:w-[420px] xl:w-[440px] z-modal flex flex-col transition-transform duration-300 ease-out ${product ? 'translate-x-0 pointer-events-auto panel-sidebar' : 'translate-x-full pointer-events-none invisible'}`}
+        className={`fixed inset-0 md:inset-auto md:right-[var(--panel-right)] md:top-0 md:bottom-0 md:w-[360px] lg:w-[420px] xl:w-[440px] z-modal flex flex-col transition-transform duration-150 ease-out ${product ? 'translate-x-0 pointer-events-auto panel-sidebar' : 'translate-x-full pointer-events-none invisible'}`}
       >
         {product && (<>
           {/* Header, Row 1: Nav. Sits on the panel bg with a single hairline border. */}
