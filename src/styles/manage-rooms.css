@@ -3223,3 +3223,26 @@
   .stock-view:has(.stock-rooms-rail) .stock-layout-switch { padding-block:var(--space-1); }
 }
 @media (min-width:768px) and (max-width:1279px) { .stock-rooms-rail { width:calc(var(--space-12) * 4.5); } }
+
+/* A tea being dragged onto another supplier: the box or rail line it would land in. */
+[data-tea-drop].tea-drop-over { outline:var(--border-w) solid var(--tea-gold); outline-offset:calc(var(--space-1) * -.5); border-radius:var(--radius-md); background-color:var(--tea-accent-sub); }
+tr[draggable="true"] { cursor:grab; }
+tr[draggable="true"]:active { cursor:grabbing; }
+
+/* The photo sheet: photos large and first, buttons small (Adrian, 2026-12-18). */
+.quick-photo-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:var(--space-2); }
+.quick-photo-tile { position:relative; margin:0; overflow:hidden; aspect-ratio:1; border-radius:var(--radius-md); border:var(--border-w) solid var(--tea-border); background:var(--tea-surface); cursor:grab; transition:transform .15s, opacity .15s; }
+.quick-photo-tile img { display:block; inline-size:100%; block-size:100%; object-fit:cover; }
+.quick-photo-tile figcaption { position:absolute; inset:auto 0 0; display:flex; align-items:center; justify-content:space-between; gap:var(--space-2); padding:var(--space-1) var(--space-2); background:linear-gradient(transparent, rgb(var(--tea-sunken-rgb) / .85)); color:var(--tea-text); font-size:var(--fs-ui-12); }
+.quick-photo-tile.is-dragging { opacity:.45; }
+.quick-photo-tile.is-over { border-color:var(--tea-gold); transform:scale(1.02); }
+
+@media (min-width:768px) {
+  .quick-photo-grid { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+  /* The supplier's face before its name. */
+  .stock-view [data-stock-group]>.stock-group-menu-head:has(>.stock-group-face) { grid-template-columns:auto minmax(0,1fr) minmax(var(--tap-min),auto); align-items:center; column-gap:var(--space-2); }
+  /* Each supplier's head stays on top while its teas scroll under it, the column words just below (Adrian, 2026-12-18). */
+  .stock-rooms { --stock-head-h:calc(var(--space-12) + var(--space-2)); }
+  .stock-rooms [data-stock-group]>.stock-group-head { position:sticky; top:0; z-index:3; min-height:var(--stock-head-h); box-sizing:border-box; background:linear-gradient(rgb(var(--tea-sunken-rgb) / .75), rgb(var(--tea-sunken-rgb) / .75)), var(--tea-surface) !important; }
+  .stock-rooms .stock-group-columns th { top:var(--stock-head-h); }
+}

@@ -5,6 +5,7 @@ import type { Product } from '../../../types';
 import { isLow, isUnchecked } from '../phone/groupStock';
 import { StockGroupSwitch, StockPlaceSwitch } from './StockRowEditing';
 import { StockCountBar, teasOnScreen } from './StockCount';
+import { teaDropTarget } from './teaDrag';
 
 // Stock as rooms (Adrian, 2026-11-25): on a laptop the groups stand in a room of
 // their own on the left, the chosen group's teas fill the middle, and the open
@@ -24,6 +25,10 @@ export interface RoomActions {
   taste?: (tea: Product) => void;
   /** A count was saved to the stock ledger: put the new balance on the page. */
   counted?: (id: string, after: number, unit: 'g' | 'unit') => void;
+  /** Delete one tea, after its confirmation. */
+  remove?: (tea: Product) => void;
+  /** A tea was dragged onto this group's rail line (suppliers only). */
+  moveTea?: (productId: string, groupKey: string) => void;
 }
 
 /** "low" or "never counted": the two warnings a group carries, each a filter. */
@@ -49,9 +54,9 @@ export function yearUnderName<T extends { key: string }>(cols: readonly T[], edi
 /** The open tea's room listens for this to show one of its tabs. */
 export const ROOM_TAB_EVENT = 'stock-room-tab';
 
-function RailEntry({ label, count, on, low, uncounted, flag, onClick, onFlag, onMenu }: {
+function RailEntry({ label, count, on, low, uncounted, flag, onClick, onFlag, onMenu, onDropTea }: {
   label: string; count: number; on: boolean; low?: number; uncounted?: number; flag?: Flag | null;
-  onClick: () => void; onFlag?: (flag: Flag) => void; onMenu?: (event: MouseEvent) => void;
+  onClick: () => void; onFlag?: (flag: Flag) => void; onMenu?: (event: MouseEvent) => void; onDropTea?: (productId: string) => void;
 }) {
   // A warning is its own small button inside the line: it opens the group
   // showing only those teas, and a second click shows the whole group again.
@@ -59,7 +64,7 @@ function RailEntry({ label, count, on, low, uncounted, flag, onClick, onFlag, on
     data-room-flag={kind} className={`stock-room-flag ${tone}`}
     onClick={event => { event.stopPropagation(); onFlag?.(kind); }}
     onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); event.stopPropagation(); onFlag?.(kind); } }}>{text}</span>;
-  return <Button variant="plain" type="button" aria-pressed={on} onClick={onClick} onContextMenu={onMenu} data-room-entry={label}
+  return <Button variant="plain" type="button" aria-pressed={on} onClick={onClick} onContextMenu={onMenu} data-room-entry={label} {...(onDropTea ? teaDropTarget(onDropTea) : {})}
     className={`stock-room-entry ${on ? 'bg-tea-surface' : 'hover:bg-tea-surface'}`}>
     <span className="line-clamp-2 font-display text-ui-17 leading-tight text-tea-text">{label}</span>
     <span className="font-mono text-ui-12 tabular-nums text-tea-text-sec">{count}</span>
@@ -98,23 +103,28 @@ function PointerMenu({ at, label, items, onClose }: {
 type Menu = { x: number; y: number; label: string; items: ReadonlyArray<readonly [string, () => void]> };
 
 /** The left room: every group by name, with its count and what needs attention. */
-export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, allLabel, groupBy, onGroupBy, onMenu, onCount }: {
+export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, allLabel, groupBy, onGroupBy, onMenu, onCount, onMoveTea, layout }: {
   groups: readonly RoomGroup[]; value: string | null; flag: Flag | null; total: number; allLabel: string;
   onChange: (key: string | null) => void; onFlag: (key: string, flag: Flag) => void;
   groupBy: string; onGroupBy: (value: string) => void; onMenu?: (event: MouseEvent, group: RoomGroup) => void; onCount?: () => void;
+  onMoveTea?: (productId: string, groupKey: string) => void;
+  /** Cards or Table, kept with the other ways of showing the list. */
+  layout?: ReactNode;
 }) {
   return <nav aria-label="Groups" data-testid="stock-rooms-rail" className="stock-rooms-rail custom-scrollbar">
     <p className="stock-switch-label">Show</p>
     <StockPlaceSwitch placement="rail" />
     <p className="stock-switch-label">Group by</p>
     <StockGroupSwitch placement="rail" value={groupBy} onChange={onGroupBy} />
+    {layout ? <><p className="stock-switch-label">Show as</p>{layout}</> : null}
     <RailEntry label={allLabel} count={total} on={value === null} onClick={() => onChange(null)} />
     {groups.map(group => <RailEntry key={group.key} label={group.label} count={group.items.length} on={value === group.key}
       low={group.items.filter(isLow).length} uncounted={group.items.filter(isUnchecked).length}
       flag={value === group.key ? flag : null}
       onClick={() => onChange(value === group.key && !flag ? null : group.key)}
       onFlag={kind => onFlag(group.key, kind)}
-      onMenu={onMenu ? event => onMenu(event, group) : undefined} />)}
+      onMenu={onMenu ? event => onMenu(event, group) : undefined}
+      onDropTea={onMoveTea && groupBy === 'vendor' ? productId => onMoveTea(productId, group.key) : undefined} />)}
     {/* The one action here sits under the list it acts on, framed so it reads as a button. */}
     {onCount ? <Button variant="plain" type="button" onClick={onCount} data-testid="stock-count-start" title="Type what is on the shelf, press Enter, and the next tea is ready"
       className="stock-room-count text-ui-12">Count these teas</Button> : null}
@@ -124,7 +134,7 @@ export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, a
 /** Which room is open, the rail to choose it from, and the right-click menus.
  *  `active` is null when the rooms are off or the chosen group has left the page;
  *  `only` narrows the open group to its low or never-counted teas. */
-export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, total: number, allLabel: string, groupBy: string, onGroupBy: (value: string) => void, actions?: RoomActions): {
+export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, total: number, allLabel: string, groupBy: string, onGroupBy: (value: string) => void, actions?: RoomActions, layout?: ReactNode): {
   active: string | null; rail: ReactNode; only: ((product: Product) => boolean) | null;
   onMenu?: (event: MouseEvent) => void; menu: ReactNode;
 } {
@@ -163,6 +173,7 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
     if (actions.recount) items.push(['Recount', () => actions.recount?.(tea, line)]);
     if (actions.photo) items.push(['Photo', () => actions.photo?.(tea)]);
     if (actions.taste) items.push(['Taste', () => actions.taste?.(tea)]);
+    if (actions.remove) items.push(['Delete…', () => actions.remove?.(tea)]);
     if (actions.counted) items.push(['Count from here', () => { const ids = teasOnScreen(); setCount({ ids, from: Math.max(0, ids.indexOf(tea.id)) }); }]);
     setMenu({ x: event.clientX, y: event.clientY, label: tea.productName || 'Tea', items });
   } : undefined;
@@ -176,6 +187,6 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
       onChange={key => { setRoom(key); setFlag(null); setCount(null); }}
       onCount={actions?.counted ? () => setCount({ ids: teasOnScreen(), from: 0 }) : undefined}
       onFlag={(key, kind) => { setFlag(active === key && flag === kind ? null : kind); setRoom(key); setCount(null); }}
-      groupBy={groupBy} onGroupBy={onGroupBy} onMenu={supplierMenu} />,
+      groupBy={groupBy} onGroupBy={onGroupBy} onMenu={supplierMenu} onMoveTea={actions?.moveTea} layout={layout} />,
   };
 }

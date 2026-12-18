@@ -162,30 +162,17 @@ export function InventoryConfirmations({
               </div>
               <h3 id="product-delete-title" className="text-xl font-serif text-tea-text">Delete this tea?</h3>
               <p className="text-tea-text-sec text-sm">
-                You are about to permanently remove
-                {' '}<span className="text-tea-text font-medium">{deleteTarget.name}</span>.
-                This cannot be undone. To keep it but hide it from the shop, archive it instead.
+                <span className="text-tea-text font-medium">{deleteTarget.name}</span> goes for good.
+                To keep it but take it off the shop, archive it instead.
               </p>
-              <div className="w-full pt-2">
-                <input
-                  type="text"
-                  className="w-full input-warm rounded-xl p-3 text-center text-tea-gold text-xs outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50 focus-visible:ring-offset-1 focus-visible:ring-offset-tea-bg focus:border-tea-gold transition-colors"
-                  value={deleteInput}
-                  onChange={(e) => onDeleteInputChange(e.target.value)}
-                  placeholder='Type "delete" to confirm'
-                  aria-label={`Type "delete" to confirm removing ${deleteTarget.name}`}
-                  disabled={isDeleting}
-                  autoFocus
-                />
-              </div>
               <div className="flex gap-3 w-full pt-2">
-                <button onClick={onCloseDeleteConfirm} className="flex-1 py-3 text-tea-text-sec hover:text-tea-text transition-colors text-xs uppercase tracking-[0.2em]" disabled={isDeleting}>Cancel</button>
+                <button onClick={onCloseDeleteConfirm} className="flex-1 py-3 text-tea-text-sec hover:text-tea-text transition-colors text-xs uppercase tracking-[0.2em]" disabled={isDeleting} autoFocus>Keep it</button>
                 <button
                   onClick={onConfirmDelete}
-                  disabled={deleteInput.trim().toLowerCase() !== 'delete' || isDeleting}
+                  disabled={isDeleting}
                   className="flex-1 py-3 bg-tea-gold/20 border border-tea-accent-sub text-tea-gold text-xs font-semibold rounded-md hover:bg-tea-gold/30 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
                 >
-                  {isDeleting ? 'Deleting…' : 'Delete permanently'}
+                  {isDeleting ? 'Deleting…' : 'Delete'}
                 </button>
               </div>
             </div>
