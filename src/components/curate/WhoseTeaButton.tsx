@@ -4,6 +4,8 @@ import { Button } from '../shared/Button';
 import { VendorFace } from '../vendors/VendorFace';
 import { VendorFaceSheet } from '../vendors/VendorFaceSheet';
 import { useFaceVendors, type FaceVendor } from '../vendors/vendorFaces';
+import type { SupplierList } from '../vendors/supplierKinds';
+import { useTeaCompassStore } from '../../lib/teaCompassStore';
 import { useStepParam } from '../../hooks/useStepParam';
 import { Figures } from './TeaSheetCard';
 
@@ -27,10 +29,13 @@ export const WhoseTeaButton: React.FC<{
   current?: { name: string; id?: string | null } | null;
   /** The tea's code (V33T1), shown in the field. */
   code?: string | null;
-}> = ({ onPick, look = 'quiet', current, code }) => {
+  /** Which sellers the faces show: tea sellers for a tea, teaware sellers for a piece. */
+  list?: SupplierList;
+}> = ({ onPick, look = 'quiet', current, code, list = 'tea' }) => {
   const [whose, setWhose] = useStepParam('whose');
   const open = whose === '1';
-  const faces = useFaceVendors({ enabled: open || (look !== 'quiet' && !!current) });
+  const curateEntries = useTeaCompassStore(s => s.entries);
+  const faces = useFaceVendors({ enabled: open || (look !== 'quiet' && !!current), list, keep: current?.name, entries: curateEntries });
   const picked = useRef(false);
   const currentFace = current
     ? faces.vendors.find(v => (current.id && v.id === current.id) || v.name.trim().toLowerCase() === current.name.trim().toLowerCase())

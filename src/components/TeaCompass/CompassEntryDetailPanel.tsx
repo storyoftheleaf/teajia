@@ -454,7 +454,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
         </div>}
         <section id={`${sheetId}-price`} aria-label="Price" className="tea-ledger__part">
           <TeaSheetFact label="Vendor" to={supplierHref} ariaLabel={vendor ? `Open ${vendor.name}` : undefined}>
-            <WhoseTeaButton look="word" current={vendor} code={shortCode}
+            <WhoseTeaButton look="word" current={vendor} code={shortCode} list={entry.category === 'teaware' ? 'teaware' : 'tea'}
               onPick={picked => savePatch({ vendorId: picked.id, vendorName: picked.name })} />
             {vendor && supplierPlace ? <span className="tea-ledger__dim"> · {supplierPlace}</span> : null}{vendor && shortCode ? <span className="tea-ledger__dim whitespace-nowrap"> · <Figures>{shortCode}</Figures></span> : null}
           </TeaSheetFact>

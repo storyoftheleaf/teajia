@@ -94,7 +94,7 @@ export const TeaRecordTop: React.FC<{
         {aside && <div className="flex shrink-0 flex-col">{aside}</div>}
       </div>
       <div className="tea-record-fields">
-        <WhoseTeaButton look="field" current={vendor} code={code}
+        <WhoseTeaButton look="field" current={vendor} code={code} list={isTeaware ? 'teaware' : 'tea'}
           onPick={picked => savePatch({ vendorId: picked.id, vendorName: picked.name })} />
         <div className="tea-record-fields__row">
           {!isTeaware && (

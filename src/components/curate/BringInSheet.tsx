@@ -4,6 +4,8 @@ import { BottomSheet, SheetOption } from '../shared/BottomSheet';
 import { useCurateRedesign } from './curateRedesign';
 import { VendorFaceSheet } from '../vendors/VendorFaceSheet';
 import { useFaceVendors, type FaceVendor } from '../vendors/vendorFaces';
+import type { SupplierList } from '../vendors/supplierKinds';
+import { useTeaCompassStore } from '../../lib/teaCompassStore';
 
 /** What the tea is when it comes in. "sample" opens Source's Sample record
  *  (a received sample, never weighed); "bought" opens its Buy record. */
@@ -45,9 +47,13 @@ export const BringInSheet: React.FC<{
   const close = () => onOpenChange(false);
   // The capture waiting on the faces: what to open once a vendor is chosen.
   const [waiting, setWaiting] = useState<(() => void) | null>(null);
-  const faces = useFaceVendors({ enabled: !!onPickVendor && !!waiting });
-  const begin = (open: () => void) => {
+  // A new tea shows the tea sellers, a new piece the teaware sellers.
+  const [waitingList, setWaitingList] = useState<SupplierList>('tea');
+  const curateEntries = useTeaCompassStore(s => s.entries);
+  const faces = useFaceVendors({ enabled: !!onPickVendor && !!waiting, list: waitingList, keep: lastVendorName, entries: curateEntries });
+  const begin = (open: () => void, list: SupplierList) => {
     close();
+    setWaitingList(list);
     if (onPickVendor) setWaiting(() => open); else open();
   };
   const settle = (vendor: FaceVendor | null) => {
@@ -67,8 +73,8 @@ export const BringInSheet: React.FC<{
         ))}
       </div>
       <p className="px-3 pt-3 text-ui-11 uppercase tracking-[0.08em] text-tea-text-sec">How it comes in</p>
-      <SheetOption label="New tea" hint="Whose it is, then a name, talking, or a photo of the package" onSelect={() => { const k = kind; begin(() => onNewTea(k)); }} />
-      <SheetOption label="New teaware" hint="Whose it is, then the piece and its provenance" onSelect={() => { const k = kind; begin(() => onNewTeaware(k)); }} />
+      <SheetOption label="New tea" hint="Whose it is, then a name, talking, or a photo of the package" onSelect={() => { const k = kind; begin(() => onNewTea(k), 'tea'); }} />
+      <SheetOption label="New teaware" hint="Whose it is, then the piece and its provenance" onSelect={() => { const k = kind; begin(() => onNewTeaware(k), 'teaware'); }} />
       <SheetOption label="Several teas at once" hint="Talk them through, or paste a list; each one waits for you to confirm" onSelect={() => { close(); onImport(); }} />
       {/* The redesign's question 8: "Several teas at once" opens the same panel. */}
       {!redesign?.oneDoor && <SheetOption label="Import files" hint="A WeChat list, an invoice, a sheet or photos" onSelect={() => { close(); onImport(); }} />}
