@@ -467,7 +467,6 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
 
   // Feature 3: Row Grouping collapsed state. Lifecycle folds belong to the
   // inventory address so reload, back, and shared working views retain shape.
-  const [collapsedGroups, toggleCollapsedGroup] = useStockGroupFolds(searchParams, setSearchParams);
 
   // Feature 4: Saved Views, initialize defaults + sync names/icons/sortConfig from defaults
   useEffect(() => {
@@ -827,6 +826,10 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   const cardLayout = !phoneList && stockLayout === 'cards' && !isEditMode && !draftMode && filterType !== 'Samples' && filterType !== 'Pending' && !glossaryMode;
   const [phoneGroupBy, setPhoneGroupByState] = useState<PhoneGroupBy>(readPhoneGroupBy);
   const rooms = useStockRooms(!isMobile && winWidth >= ROOMS_MIN_WIDTH && !cardLayout && !isEditMode && !glossaryMode && filterType !== 'Pending' && filterType !== 'Samples', groupedProducts, processedProducts.length, inventoryCategory === 'teaware' ? 'All wares' : 'All teas', inventoryGroupBy || 'vendor', setInventoryGroupBy, { rename: p => renameSupplier(p), details: p => stableOpenSupplier(p), assign: items => setUnknownSupplierProducts(items), open: p => stableOpenPanel(p), recount: (p, from) => stableStockRecount(p, from), photo: p => rowEditing.editorExtras(p).onPhoto(p), taste: p => rowEditing.editorExtras(p).onTaste(p), counted: (id, after, unit) => handleMovementRecorded(id, after, unit), moveTea: (id, key) => { void moveTea(id, key); }, tea: panelProduct && (localProducts.find(p => p.id === panelProduct.id) ?? panelProduct), closeTea: () => setPanelProduct(null), invoice: () => setInvoiceFromInventoryOpen(true), share: () => setShareToNetworkOpen(true), write: (id, field, value) => handleProductUpdate(id, field, value, { throwOnError: true }), supplierCode: g => supplierCodeOf(g.label, g.items, supplierCard), remove: p => { setDeleteTarget({ id: p.id, name: p.givenName || p.productName }); setDeleteInput(''); }, sale: p => { setSaleTeaId(p.id); setInvoiceFromInventoryOpen(true); } }, <StockLayoutChoice rail cards={cardLayout} onChoose={chooseStockLayout} />);
+  // A laptop's Stock opens with every supplier folded to one line (useStockGroupFolds).
+  const [collapsedGroups, toggleCollapsedGroup, setFolds] = useStockGroupFolds(searchParams, setSearchParams, {
+    foldsByDefault: !isMobile && !cardLayout && (inventoryGroupBy || 'vendor') === 'vendor', searching: !!searchQuery?.trim(), groups: groupedProducts,
+  });
   // Curate samples shown in the Samples view, so its count includes them.
   const [curateSampleCount, setCurateSampleCount] = useState(0);
   const setPhoneGroupBy = (by: PhoneGroupBy) => { setPhoneGroupByState(by); writePhoneGroupBy(by); };
@@ -1071,7 +1074,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   useLayoutEffect(() => { processedProductsRef.current = processedProducts; }, [processedProducts]);
   const groupedProductsRef = useRef(groupedProducts);
   const collapsedGroupsRef = useRef(collapsedGroups);
-  useLayoutEffect(() => { groupedProductsRef.current = groupedProducts; collapsedGroupsRef.current = collapsedGroups; }, [groupedProducts, collapsedGroups]);
+  useLayoutEffect(() => { groupedProductsRef.current = groupedProducts; collapsedGroupsRef.current = rooms.active ? new Set(groupedProducts?.map(g => g.key).filter(key => key !== rooms.active)) : collapsedGroups; }, [groupedProducts, collapsedGroups, rooms.active]); // a chosen room draws only its rows, unfolded
   useLayoutEffect(() => { shopFreightRef.current = shopFreight.perKgUsd; }, [shopFreight.perKgUsd]);
   useLayoutEffect(() => { productIndexMapRef.current = productIndexMap; }, [productIndexMap]);
   useLayoutEffect(() => { ratesRef.current = rates; }, [rates]);
@@ -2360,7 +2363,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                     {!isEditMode && <button type="button" data-testid="stock-quick-sale" onClick={() => setInvoiceFromInventoryOpen(true)} className="tap-target !hidden md:!inline-flex items-center gap-1 text-tea-gold hover:text-tea-gold-lt"><Receipt size={15} aria-hidden="true" /><span className="font-mono text-ui-11 uppercase tracking-[0.08em]">Quick sale</span></button>}
 
                     {!phoneList && <button type="button" onClick={() => setShowAdjust(true)} aria-label="View options" title="Arrange Stock" aria-haspopup="dialog" aria-expanded={showAdjust} className="tap-target text-tea-text-sec hover:text-tea-text"><SlidersHorizontal size={18} aria-hidden="true" /></button>}
-                    {!phoneList && !cardLayout && groupedProducts && groupedProducts.length > 0 && <button type="button" className="tap-target text-tea-text-sec hover:text-tea-text" aria-label={groupedProducts.every(group => collapsedGroups.has(group.key)) ? 'Expand all' : 'Collapse all'} title={groupedProducts.every(group => collapsedGroups.has(group.key)) ? 'Expand all' : 'Collapse all'} onClick={() => setSearchParams(params => withInventoryFold(params, groupedProducts.every(group => collapsedGroups.has(group.key)) ? new Set() : new Set([...collapsedGroups, ...groupedProducts.map(group => group.key)])), { replace: true })}>{groupedProducts.every(group => collapsedGroups.has(group.key)) ? <ChevronsDown size={18} aria-hidden="true" /> : <ChevronsUp size={18} aria-hidden="true" />}</button>}
+                    {!phoneList && !cardLayout && groupedProducts && groupedProducts.length > 0 && <button type="button" className="tap-target text-tea-text-sec hover:text-tea-text" aria-label={groupedProducts.every(group => collapsedGroups.has(group.key)) ? 'Expand all' : 'Collapse all'} title={groupedProducts.every(group => collapsedGroups.has(group.key)) ? 'Expand all' : 'Collapse all'} onClick={() => setFolds(groupedProducts.every(group => collapsedGroups.has(group.key)) ? new Set() : new Set([...collapsedGroups, ...groupedProducts.map(group => group.key)]))}>{groupedProducts.every(group => collapsedGroups.has(group.key)) ? <ChevronsDown size={18} aria-hidden="true" /> : <ChevronsUp size={18} aria-hidden="true" />}</button>}
                     {/* overflow */}
                     <button type="button" onClick={() => setShowOptions(!showOptions)} aria-label="Open inventory actions" aria-expanded={showOptions} className="tap-target text-tea-text-sec hover:text-tea-text"><MoreHorizontal size={18} /></button>
 
@@ -2950,7 +2953,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                       </button>
                       <div className="stock-group-actions">
                         {unassigned && <AssignSupplierButton onClick={() => setUnknownSupplierProducts(items)} />}
-                        {inventoryGroupBy === 'vendor' ? <SupplierActionsMenu label={groupLabel} items={items} onRename={renameSupplier} onAssign={setUnknownSupplierProducts} /> : <button type="button" className="tap-target" aria-label={`${isCollapsed ? 'Expand' : 'Collapse'} group ${groupLabel}`} onClick={() => toggleCollapsedGroup(groupKey)}>{isCollapsed ? <ChevronRight size={16}/> : <ChevronDown size={16}/>}</button>}
+                        {inventoryGroupBy === 'vendor' ? <SupplierActionsMenu label={groupLabel} items={items} onRename={renameSupplier} onAssign={setUnknownSupplierProducts} onDetails={stableOpenSupplier} /> : <button type="button" className="tap-target" aria-label={`${isCollapsed ? 'Expand' : 'Collapse'} group ${groupLabel}`} onClick={() => toggleCollapsedGroup(groupKey)}>{isCollapsed ? <ChevronRight size={16}/> : <ChevronDown size={16}/>}</button>}
                       </div>
                     </div>
                     {!isCollapsed && (

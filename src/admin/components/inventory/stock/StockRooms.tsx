@@ -184,6 +184,12 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
     setMenu({ x: event.clientX, y: event.clientY, label: tea.productName || 'Tea', items });
   } : undefined;
 
+  // The teas on screen, or with every supplier folded on a laptop, the teas of
+  // the groups the rail lists, in the list's own order.
+  const countOrder = () => {
+    const shown = teasOnScreen();
+    return shown.length > 0 ? shown : (active ? groups.filter(group => group.key === active) : groups).flatMap(group => group.items.map(item => item.id));
+  };
   const tea = actions?.tea ? groups.flatMap(group => group.items).find(product => product.id === actions.tea!.id) ?? actions.tea : null;
   const teaGroup = tea ? groups.find(group => group.items.some(product => product.id === tea.id)) : undefined;
   const all = (tab?: TeaPageSection) => { setFull('1'); if (tab) window.setTimeout(() => window.dispatchEvent(new CustomEvent(ROOM_TAB_EVENT, { detail: tab })), 60); };
@@ -196,7 +202,7 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
       supplierCode={teaGroup && groupBy === 'vendor' ? actions.supplierCode?.(teaGroup) : null} onAll={all} onPhoto={actions.photo} onRecount={actions.recount} onTaste={actions.taste} onInvoice={actions.invoice} onShare={actions.share} onWrite={actions.write} />
     : <StockRoomsRail groups={listed} value={active} flag={active ? flag : null} total={total} allLabel={allLabel}
       onChange={key => { setRoom(key); setFlag(null); setCount(null); }}
-      onCount={actions?.counted ? () => setCount({ ids: teasOnScreen(), from: 0 }) : undefined}
+      onCount={actions?.counted ? () => setCount({ ids: countOrder(), from: 0 }) : undefined}
       onFlag={(key, kind) => { setFlag(active === key && flag === kind ? null : kind); setRoom(key); setCount(null); }}
       groupBy={groupBy} onGroupBy={onGroupBy} onMenu={supplierMenu} onMoveTea={actions?.moveTea} codeOf={actions?.supplierCode} layout={layout} />,
   };
