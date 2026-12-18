@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ImagePlus, Loader2, Trash2, X } from 'lucide-react';
+import { useAppStore } from '../../lib/store';
 import { Button } from '../shared/Button';
 import { VendorFace } from './VendorFace';
 import { VendorFaceAdjustButton, VendorFacePhotoButton } from './VendorFacePhotoButton';
@@ -46,6 +47,18 @@ let faceKeySeq = 0;
  * vendor and coming back finds the tray as it was; a reload starts empty.
  */
 let trayFaces: LooseFace[] = [];
+/** The account the tray belongs to: another account never sees these faces. */
+let trayAccount: string | null = null;
+/** True while a gallery is on screen; a photo that finishes opening after leaving goes straight into the kept tray. */
+let galleryMounted = false;
+function trayFor(account: string | null): LooseFace[] {
+  if (trayAccount !== account) {
+    trayFaces.forEach(f => URL.revokeObjectURL(f.preview));
+    trayFaces = [];
+    trayAccount = account;
+  }
+  return trayFaces;
+}
 const FACE_DRAG_TYPE = 'application/x-teajia-face';
 
 export const VendorFaceGallery: React.FC<{ vendors: FaceVendor[] }> = ({ vendors }) => {
@@ -53,14 +66,36 @@ export const VendorFaceGallery: React.FC<{ vendors: FaceVendor[] }> = ({ vendors
   const missingFaces = vendors.filter(v => !v.hasFace).length;
   const refresh = useRefreshVendorFaces();
 
-  const [loose, setLoose] = useState<LooseFace[]>(() => trayFaces);
-  useEffect(() => { trayFaces = loose; }, [loose]);
+  const account = useAppStore(state => state.activeAccountId);
+  const [loose, setLoose] = useState<LooseFace[]>(() => trayFor(account));
+  const looseRef = useRef(loose);
+  looseRef.current = loose;
+  const lastRef = useRef<Placed | null>(null);
+  const accountRef = useRef(account);
+  // Switching account while the gallery is open empties the tray and the undo.
+  useEffect(() => {
+    if (accountRef.current === account) return;
+    accountRef.current = account;
+    looseRef.current.forEach(f => URL.revokeObjectURL(f.preview));
+    if (lastRef.current?.face) URL.revokeObjectURL(lastRef.current.face.preview);
+    setLoose([]); setLast(null); setHeld(null);
+  }, [account]);
+  useEffect(() => { trayFaces = loose; trayAccount = account; }, [loose, account]);
+  useEffect(() => {
+    galleryMounted = true;
+    return () => {
+      galleryMounted = false;
+      // The undo is gone with the screen, so the face it kept is released.
+      if (lastRef.current?.face) URL.revokeObjectURL(lastRef.current.face.preview);
+    };
+  }, []);
   const [held, setHeld] = useState<string | null>(null);
   const [savingOn, setSavingOn] = useState<string | null>(null);
   const [overVendor, setOverVendor] = useState<string | null>(null);
   const [pageDrop, setPageDrop] = useState(false);
   const [last, setLast] = useState<Placed | null>(null);
   const [error, setError] = useState('');
+  lastRef.current = last;
   const fileInput = useRef<HTMLInputElement>(null);
   // The tray's previews stay alive while the faces wait in it; each is revoked when its face is placed or removed.
 
@@ -74,7 +109,10 @@ export const VendorFaceGallery: React.FC<{ vendors: FaceVendor[] }> = ({ vendors
     for (const photo of photos) {
       try {
         const file = await prepareFacePhoto(photo);
-        setLoose(prev => [...prev, { key: `face-${++faceKeySeq}`, file, preview: URL.createObjectURL(file) }]);
+        const added = { key: `face-${++faceKeySeq}`, file, preview: URL.createObjectURL(file) };
+        if (galleryMounted && accountRef.current === trayAccount) setLoose(prev => [...prev, added]);
+        else if (trayAccount === accountRef.current) trayFaces = [...trayFaces, added];
+        else URL.revokeObjectURL(added.preview);
       } catch {
         unreadable.push(photo.name);
       } finally {
