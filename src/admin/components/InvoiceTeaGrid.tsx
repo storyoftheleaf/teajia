@@ -120,6 +120,8 @@ const QuickRow: React.FC<{ tea: Tea; onInvoice: number; money?: InvoiceGridMoney
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
   const options = useMemo(() => quickAmounts(tea), [tea]);
+  /** Dollars read as the shop has always shown them; another currency goes through the invoice's converter. */
+  const converted = money && money.active !== 'USD' ? money : undefined;
   const none = left(tea) <= 0;
   const add = (quantity: number) => {
     onAdd(tea, quantity);
@@ -145,7 +147,7 @@ const QuickRow: React.FC<{ tea: Tea; onInvoice: number; money?: InvoiceGridMoney
           </div>
         </div>
         <span className={`${FIGURE} ${none ? 'text-tea-text-dim' : 'text-tea-text'}`}>{Number(left(tea).toFixed(2)).toLocaleString('en-US')}</span>
-        <span className={`${FIGURE} text-tea-text`}>{tea.price === null ? '—' : money ? money.rate(tea.price) : tea.unit === 'pcs' ? fmtNum(tea.price, 0) : fmtNum(tea.price)}</span>
+        <span className={`${FIGURE} text-tea-text`}>{tea.price === null ? '—' : converted ? converted.rate(tea.price) : tea.unit === 'pcs' ? fmtNum(tea.price, 0) : fmtNum(tea.price)}</span>
       </div>
       {!none && (
         <div className="mt-2 grid grid-cols-5 gap-1.5">
@@ -156,7 +158,7 @@ const QuickRow: React.FC<{ tea: Tea; onInvoice: number; money?: InvoiceGridMoney
               {flash === option.grams ? <span className="text-ui-13 text-tea-gold-lt" aria-live="polite">Added</span> : (
                 <>
                   <span className="num max-w-full truncate text-ui-13 leading-tight tabular-nums text-tea-text">{shortLabel(option.label) ?? `${option.grams} g`}</span>
-                  <span className="num text-ui-12 leading-tight tabular-nums text-tea-text-dim">{tea.price === null ? '' : money ? money.total(option.totalUsd) : fmtShopPrice(option.totalUsd)}</span>
+                  <span className="num text-ui-12 leading-tight tabular-nums text-tea-text-dim">{tea.price === null ? '' : converted ? converted.total(option.totalUsd) : fmtShopPrice(option.totalUsd)}</span>
                 </>
               )}
             </button>
