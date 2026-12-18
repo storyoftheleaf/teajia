@@ -9,7 +9,9 @@
 @media (min-width: 1024px) { .hs-root { margin-bottom: 0; } }
 /* The sheet is --hs-w wide; the rollers' sizes follow from the photographs. */
 .hs-desk, .hs-ph { --hs-top: calc(var(--hs-w) * .3213); --hs-bot: calc(var(--hs-w) * .248); --hs-h: calc(var(--hs-w) * var(--hs-ratio)); }
-.hs-wall { position: relative; overflow: clip; background: rgb(var(--hs-wall-rgb)); }
+.hs-wall { position: relative; overflow: clip; background: rgb(var(--hs-wall-rgb));
+  /* Fades in from the page: see --hs-wall-mask. The padding keeps the house's words below the fade. */
+  padding-top: var(--hs-mask-h); -webkit-mask-image: var(--hs-wall-mask); mask-image: var(--hs-wall-mask); }
 .hs-grain { position: absolute; inset: 0; z-index: 20; pointer-events: none; background-image: var(--hs-grain); opacity: .05; }
 
 /* ── Type: one 28px line on desktop, 26px on the phone; everything sits on it or on its half ── */
@@ -64,7 +66,7 @@
 .hs-zi .hs-glow { mix-blend-mode: screen; filter: blur(calc(var(--hs-w) * .012)); }
 
 .hs-track { position: relative; }
-.hs-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; }
+.hs-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow-x: clip; overflow-y: visible; }
 
 /* ══ Desktop ══ the scroll in the middle of the page, the house in the left column, the meanings in the right.
    The house stays upper left; the scroll is drawn slowly up past the window and every meaning rides with it, level
