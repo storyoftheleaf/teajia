@@ -343,7 +343,7 @@ html:not(.light) .site-wall::after { background-image: var(--hs-grain); opacity:
 }
 
 .font-calligraphy {
-  font-family: 'Ma Shan Zheng', 'Yuji Syuku', 'Noto Serif SC', cursive;
+  font-family: var(--font-brush);
 }
 
 /* Reader-specific enhancements */
