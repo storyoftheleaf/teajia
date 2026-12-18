@@ -1,5 +1,5 @@
 /**
- * Add, change and take off lines on an unpaid Draft invoice, for agents
+ * Add and take off lines on an unpaid Draft invoice, for agents
  * (Adrian, 2026-12-06: "We need to build it out so it can shift and add
  * things", after Ivan's Liu Bao samples had to join an invoice already made).
  *
@@ -20,7 +20,8 @@
  *   - A discount line is kept at its percent and worked out again.
  *
  * Only Draft: a Pending invoice holds stock per tea, which the app's editor
- * already handles.
+ * already handles. Changing the amount or price of a line already there is
+ * change_invoice_line's (invoiceLineChange.ts); this tool only adds and takes off.
  */
 import { describeLineChange } from '../invoiceEdit';
 import { discountLinePercent, isDiscountLine, writeInvoiceDiscount } from '../invoiceDiscount';
@@ -82,8 +83,8 @@ function asDraftLine(row: Row): DraftLine {
 
 /**
  * The lines after the edit: the invoice's own lines in their order with each
- * change and removal applied, then the added lines. Each change or removal
- * names its line by line_id, or by product_id (the first line of that tea).
+ * removal applied, then the added lines. Each removal names its line by
+ * line_id, or by product_id (the first line of that tea).
  */
 export function planLines(existing: Row[], args: any): { lines: DraftLine[] } | { error: string; note?: string; index?: number } {
   const teas = existing.filter(row => !isDiscountLine(row));
@@ -102,28 +103,6 @@ export function planLines(existing: Row[], args: any): { lines: DraftLine[] } | 
     removed.add(row.id);
   }
 
-  const changed = new Map<string, DraftLine>();
-  const changes = Array.isArray(args?.change) ? args.change : [];
-  for (let index = 0; index < changes.length; index++) {
-    const ref = changes[index] as Row;
-    const row = pick(ref, new Set([...removed, ...changed.keys()]));
-    if (!row) return { error: 'line_not_found', note: 'Name each line by line_id or product_id.', index };
-    const line = asDraftLine(row);
-    const amount = ref?.grams ?? ref?.pieces;
-    if (amount !== undefined) {
-      if (typeof amount !== 'number' || !Number.isFinite(amount) || amount <= 0) return { error: 'amount_must_be_positive', index };
-      if (!line.productId && !Number.isInteger(amount)) return { error: 'pieces_must_be_whole', index };
-      line.grams = amount;
-    }
-    const price = ref?.price_per_gram_usd ?? ref?.price_per_piece_usd;
-    if (price !== undefined) {
-      if (typeof price !== 'number' || !Number.isFinite(price) || price < 0) return { error: 'price_must_be_zero_or_more', index };
-      line.pricePerGramUsd = price;
-    }
-    if (amount === undefined && price === undefined) return { error: 'nothing_to_change', note: 'Give grams (or pieces) and/or a price.', index };
-    changed.set(row.id, line);
-  }
-
   let added: DraftLine[] = [];
   if (Array.isArray(args?.add) && args.add.length) {
     const read = readDraftLines(args.add);
@@ -131,9 +110,10 @@ export function planLines(existing: Row[], args: any): { lines: DraftLine[] } | 
     added = read;
   }
 
-  if (!removed.size && !changed.size && !added.length) return { error: 'nothing_to_change', note: 'Give add, change or remove.' };
+  if (Array.isArray(args?.change) && args.change.length) return { error: 'use_change_invoice_line', note: 'To change the amount or price of a line already on the invoice, use change_invoice_line.' };
+  if (!removed.size && !added.length) return { error: 'nothing_to_change', note: 'Give add or remove.' };
   const lines = [
-    ...teas.filter(row => !removed.has(row.id)).map(row => changed.get(row.id) ?? asDraftLine(row)),
+    ...teas.filter(row => !removed.has(row.id)).map(asDraftLine),
     ...added,
   ];
   if (!lines.length) return { error: 'invoice_would_be_empty', note: 'To cancel the whole invoice, use void_invoice.' };
@@ -317,7 +297,7 @@ export const invoiceLineEditTools: ToolModule = {
   defs: [
     {
       name: 'edit_invoice_lines', scope: 'sales:write',
-      description: 'Add, change or take off lines on an unpaid Draft invoice, including one made by make_invoice whose stock was already taken. The pay link stays the same. When stock was taken, each tea\'s difference moves through stock (more is a sale, less goes back). A discount is kept at its percent. get_invoice gives the lines. Two steps: read the preview, confirm only after the owner agrees.',
+      description: 'Add or take off whole lines on an unpaid Draft invoice, including one made by make_invoice whose stock was already taken (to change a line already there, use change_invoice_line). The pay link stays the same. When stock was taken, each tea\'s difference moves through stock (more is a sale, less goes back). A discount is kept at its percent. get_invoice gives the lines. Two steps: read the preview, confirm only after the owner agrees.',
       inputSchema: {
         type: 'object',
         properties: {
@@ -332,15 +312,6 @@ export const invoiceLineEditTools: ToolModule = {
                 product_id: { type: 'string' }, grams: { type: 'number' }, price_per_gram_usd: { type: 'number' },
                 name: { type: 'string' }, pieces: { type: 'integer' }, price_per_piece_usd: { type: 'number' },
               },
-              additionalProperties: false,
-            },
-          },
-          change: {
-            type: 'array',
-            description: 'Lines to change: name the line, then the new grams (or pieces) and/or price.',
-            items: {
-              type: 'object',
-              properties: { ...LINE_REF, grams: { type: 'number' }, pieces: { type: 'integer' }, price_per_gram_usd: { type: 'number' }, price_per_piece_usd: { type: 'number' } },
               additionalProperties: false,
             },
           },

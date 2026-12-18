@@ -67,14 +67,14 @@ describe('edit_invoice_lines', () => {
     expect((db.sqlite.prepare("SELECT details FROM activity_logs WHERE action = 'INVOICE_EDITED'").get() as any).details).toContain('Liu Bao Grade 4 12g');
   });
 
-  it('puts grams back when a line shrinks or comes off', async () => {
+  it('puts grams back when a line comes off', async () => {
     const { db, env, moves } = setup();
     const number = await draft(env, true);
-    const args = { invoice_number: number, change: [{ product_id: 'brick', grams: 10 }], add: [{ product_id: 'lb4', grams: 5, price_per_gram_usd: 0 }] };
+    const args = { invoice_number: number, remove: [{ product_id: 'brick' }], add: [{ product_id: 'lb4', grams: 5, price_per_gram_usd: 0 }] };
     const preview = await edit(env, args);
     await edit(env, { ...args, confirm: preview.confirmation_token });
-    expect(moves).toEqual([{ productId: 'brick', type: 'return', quantity: 5 }, { productId: 'lb4', type: 'sale', quantity: 5 }]);
-    expect(stock(db, 'brick')).toBe(595);
+    expect(moves).toEqual([{ productId: 'brick', type: 'return', quantity: 15 }, { productId: 'lb4', type: 'sale', quantity: 5 }]);
+    expect(stock(db, 'brick')).toBe(605);
   });
 
   it('leaves stock alone on an invoice that has not taken it', async () => {
@@ -105,6 +105,7 @@ describe('edit_invoice_lines', () => {
     expect(plan.lines.map((l: any) => l.productId)).toEqual(['b', 'c']);
     expect(planLines(rows, { remove: ['l1', 'l2'] })).toMatchObject({ error: 'invoice_would_be_empty' });
     expect(planLines(rows, {})).toMatchObject({ error: 'nothing_to_change' });
+    expect(planLines(rows, { change: [{ product_id: 'a', grams: 1 }] })).toMatchObject({ error: 'use_change_invoice_line' });
     expect([...stockDifferences(
       [{ productId: 'a', grams: 10, pricePerGramUsd: 1 }],
       [{ productId: 'a', grams: 4, pricePerGramUsd: 1 }, { productId: 'a', grams: 6, pricePerGramUsd: 1 }, { productId: 'c', grams: 3, pricePerGramUsd: 0 }],

@@ -102,6 +102,9 @@ Read that file before touching pricing, cost, currency, freight or any product I
 - **Markup:** `SHOP_MARKUP_MULTIPLIER` in `worker/src/markup.ts` = 3. A default is read at use time, never copied into rows. No bare `2.5` in `worker/src` outside `markup.ts`.
 - Every product INSERT names the money columns (or goes through `nameProductColumns`) — the table defaults are wrong.
 
+## Correct an invoice in place (Adrian, 2026-12-18)
+"If I shift something about the invoice, don't recreate an invoice, just modify it." The customer may already hold its link. Change lines with `change_invoice_line` (amount, price or whole-line price; stock follows), `split_invoice_line` or `set_invoice_discount`; never void it and make a new one.
+
 ## Nothing entered is NULL. Anything entered is the number, zero included.
 Admin edits pass through `enteredNumber()`; imported cells through `enteredCostCell()` (both in `src/admin/productUpdatePayload.ts`). Never `Number(x) || 0`, `x ? Number(x) : null` or `?? 0` on money. A stored 0 must render as 0.
 

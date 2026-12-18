@@ -190,7 +190,7 @@ export function ProductDetailLayout({
       <article className="tea-product-page mx-auto w-full max-w-screen-xl" data-sold-out={soldOut || undefined}>
         {/* Folio (Adrian, 2026-12-16): on a laptop the photos fill the left half and
             the plate the right; on a phone the plate comes first and the photos
-            under it, where tapping a small one still swaps it into the large place. */}
+            under it, where tapping a small one shows it in the large place and the row stays put. */}
         <div className="tea-product-layout" data-photos={emptyGallery ? undefined : ''}>
           <div className="tea-product-plaque">
             <AlcoveIdentityHeader {...identity} variant="plate" pinyin={pinyin} line={wide ? teaLine('tea-plate__line plate-ink-body') : undefined} />

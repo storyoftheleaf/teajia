@@ -45,6 +45,7 @@ import { rateToUsd } from '../../lib/currency';
 import { QrCodeModal } from './QrCodeModal';
 import { useRates, useShopFreightDefault, teaFallbackFreightUsd } from '../hooks/useAdminData';
 import { useSupplierCards } from './inventory/useSupplierCards';
+import { supplierSuggestions } from '../../components/vendors/supplierKinds';
 import { useToast } from './Toast';
 import { useAppStore } from '../store';
 import { useAppStore as useCustomerAppStore } from '../../lib/store';
@@ -250,25 +251,19 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   // Use external category/search from parent top bar
   const inventoryCategory: InventoryCategory = externalCategory;
   const searchQuery = externalSearchQuery;
-  const vendorSuggestions = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const product of products) {
-      const name = product.vendor?.trim();
-      if (name && product.status !== 'Archived') counts.set(name, (counts.get(name) || 0) + 1);
-    }
-    return [...counts.entries()].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count);
-  }, [products]);
   const supplierCard = useSupplierCards();
-  const matchingVendorSuggestions = useMemo(() => {
-    if (searchQuery.length < 2) return [];
-    const query = searchQuery.toLowerCase();
-    return vendorSuggestions.filter(vendor => vendor.name.toLowerCase().includes(query)).slice(0, 5);
-  }, [searchQuery, vendorSuggestions]);
   // The remembered view decides the filter on arrival. Starting at 'All' while
   // the menu kept saying "Samples" showed every tea under a Samples heading.
   const [selectedFilterType, setFilterType] = useState<string>(() =>
     [...savedViews, ...DEFAULT_TEA_VIEWS, ...DEFAULT_TEAWARE_VIEWS].find(view => view.id === activeViewId)?.filterType ?? 'All');
   const filterType = draftMode ? 'Drafts' : selectedFilterType;
+  // Only this side's suppliers: Tea, Wares, or the cabinet's people in the Private view.
+  const vendorSuggestions = useMemo(() => supplierSuggestions(products, inventoryCategory === 'teaware' ? 'teaware' : filterType === 'Personal' ? 'cabinet' : 'tea'), [products, inventoryCategory, filterType]);
+  const matchingVendorSuggestions = useMemo(() => {
+    if (searchQuery.length < 2) return [];
+    const query = searchQuery.toLowerCase();
+    return vendorSuggestions.filter(vendor => vendor.name.toLowerCase().includes(query)).slice(0, 5);
+  }, [searchQuery, vendorSuggestions]);
   const [showOptionsInternal, setShowOptionsInternal] = useState(false);
   const showOptions = externalShowOptions ?? showOptionsInternal;
   const setShowOptions = (v: boolean) => { setShowOptionsInternal(v); onOptionsToggle?.(v); };

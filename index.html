@@ -79,9 +79,10 @@
     </style>
     <!-- Self-hosted fonts (China-reachable; no Google Fonts dependency).
          Built from Google Fonts woff2 into /public/fonts by scripts/build-fonts.mjs.
-         Latin + latin-ext subsets for the four critical families; Noto Serif SC and
-         Ma Shan Zheng are text-subsetted to the Chinese glyphs the site actually uses. -->
-    <link rel="stylesheet" href="/fonts/fonts.css?v=3">
+         Latin + latin-ext subsets for the four critical families; Noto Serif SC is
+         text-subsetted to the Chinese glyphs the site uses; the brush hand (Yan Brush +
+         Ma Shan Zheng) is cut into unicode-range files by scripts/build-brush-font.py. -->
+    <link rel="stylesheet" href="/fonts/fonts.css?v=4">
     <!-- The home opener is the largest thing on a first visit: fetch it with
          the page, not after the scripts (same srcset as HomePage). -->
     <script>

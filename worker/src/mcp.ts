@@ -59,6 +59,7 @@ import { curatePhotoTools } from './mcpTools/curatePhotos';
 import { curateArrivalTools } from './mcpTools/curateArrivals';
 import { orderTrackingTools } from './mcpTools/orderTracking';
 import { invoiceLineTools } from './mcpTools/invoiceLines';
+import { invoiceLineChangeTools } from './mcpTools/invoiceLineChange';
 import { invoiceKeepTools } from './mcpTools/invoiceKeep';
 import { stockTakenByHandTools } from './mcpTools/stockTakenByHand';
 import { sendRecordTools } from './mcpTools/sendRecords';
@@ -6826,7 +6827,7 @@ const TOOL_DEFS: ToolDefinition[] = [
   {
     name: 'void_invoice',
     scope: 'sales:write',
-    description: 'Void an invoice and restore stock for all line items (if inventory was deducted). Two-step preview/confirm with a prominent warning. Irreversible — only use when the sale did not happen or was cancelled.',
+    description: 'Void an invoice and restore stock for all line items (if inventory was deducted). Two-step preview/confirm with a prominent warning. Irreversible — only use when the sale did not happen or was cancelled. Never void to correct an invoice: the customer may already hold its link. Change it in place with change_invoice_line, split_invoice_line or set_invoice_discount.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -7483,6 +7484,7 @@ const TOOL_MODULES: ToolModule[] = [
   curateArrivalTools,
   orderTrackingTools,
   invoiceLineTools,
+  invoiceLineChangeTools,
   invoiceKeepTools,
   stockTakenByHandTools,
   sendRecordTools,
