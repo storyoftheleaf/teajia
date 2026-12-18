@@ -13,3 +13,11 @@ export function photoFieldUpdate(product: PhotoProduct, slot: PhotoSlot, url: st
   images[Number(slot) - 1] = url;
   return { field: 'additionalImages', value: images };
 }
+
+/** The photos with one moved from `from` to `to`, the first being the main one. */
+export function reorderPhotos(product: PhotoProduct, from: number, to: number): { imageUrl: string | null; additionalImages: string[] } {
+  const photos = [product.imageUrl, ...(product.additionalImages || [])].filter((url): url is string => Boolean(url?.trim()));
+  const [moved] = photos.splice(from, 1);
+  if (moved !== undefined) photos.splice(to, 0, moved);
+  return { imageUrl: photos[0] ?? null, additionalImages: photos.slice(1) };
+}

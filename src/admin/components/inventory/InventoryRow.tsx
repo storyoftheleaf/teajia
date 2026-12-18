@@ -20,6 +20,7 @@ import { useTeaCompassStore } from '../../../lib/teaCompassStore';
 import { TeaCodeButton } from '../../../components/shared/TeaCodeButton';
 import { useTeaShortCode } from '../../hooks/useTeaShortCode';
 import { HouseNameField, ItemCode, QuoteField, moneyMark } from './phone/SampleDecide';
+import { startTeaDrag } from './stock/teaDrag';
 import { isLowStock } from '../../../../shared/lowStock';
 
 export interface InventoryRowProps {
@@ -58,6 +59,8 @@ export interface InventoryRowProps {
   needLabel?: string;
   /** The small square before the name: the tea's photo, or a tap to add one. */
   onQuickPhoto?: (product: Product) => void;
+  /** Grouped by supplier: the row can be dragged onto another supplier. */
+  dragTea?: boolean;
   isDropdownOpen: boolean;
   onRowClick: (productId: string, globalIdx: number, e: React.MouseEvent) => void;
   onLongPressSelect: (productId: string, globalIdx: number) => void;
@@ -87,7 +90,7 @@ function InventoryRowBase(props: InventoryRowProps) {
   const stockPhone = useStockPhone();
   const {
     product, globalIdx, isSelected, focusedCol, isEditMode, visibleCols, splitViewCols,
-    splitView, stickyFirstCol, alignLeft, legacyMobileLayout, costRateToUsd, shopFreightPerKgUsd, rowHeight, isPanelOpen, isDropdownOpen, needLabel, onQuickPhoto,
+    splitView, stickyFirstCol, alignLeft, legacyMobileLayout, costRateToUsd, shopFreightPerKgUsd, rowHeight, isPanelOpen, isDropdownOpen, needLabel, onQuickPhoto, dragTea,
     onRowClick, onLongPressSelect, onLongPressQuickEdit, onProductUpdate, onSelectionAwareUpdate,
     onOpenPanel, onToggleDropdown, onStockHistory, onStockMovement, onRestock, onDeleteRequest, showToast, onOpenSource, sampleOpen,
   } = props;
@@ -515,6 +518,8 @@ function InventoryRowBase(props: InventoryRowProps) {
     <tr
       data-product-id={product.id}
       data-sample={sampling || undefined}
+      draggable={dragTea && !isEditMode ? true : undefined}
+      onDragStart={dragTea && !isEditMode ? event => startTeaDrag(event, product.id) : undefined}
       className={trCls}
       style={{ height: rowHeight }}
       tabIndex={isEditMode ? -1 : 0}
@@ -583,5 +588,5 @@ export const InventoryRow = React.memo(InventoryRowBase, (prev, next) =>
   prev.isPanelOpen === next.isPanelOpen &&
   prev.isDropdownOpen === next.isDropdownOpen &&
   prev.needLabel === next.needLabel &&
-  !!prev.onQuickPhoto === !!next.onQuickPhoto
+  !!prev.onQuickPhoto === !!next.onQuickPhoto && prev.dragTea === next.dragTea
 );
