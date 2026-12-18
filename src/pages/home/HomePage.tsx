@@ -362,9 +362,7 @@ function TheHouse({ signedIn }: { signedIn: boolean }) {
   }, [near]);
   const wall = <div aria-hidden className="min-h-screen" style={{ background: 'rgb(var(--hs-wall-rgb))' }} />;
   return (
-    <div ref={ref} className="mt-6">
-      {/* The page's grey falls into the scroll's night wall instead of meeting it at an edge (Adrian, 2026-12-17). */}
-      <div aria-hidden className="hs-fade" />
+    <div ref={ref}>
       {near ? <Suspense fallback={wall}><HangingScroll signedIn={signedIn} /></Suspense> : wall}
     </div>
   );
