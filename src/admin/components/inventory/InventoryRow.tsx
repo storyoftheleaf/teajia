@@ -189,6 +189,7 @@ function InventoryRowBase(props: InventoryRowProps) {
           : '';
         // Subtitle slot is always rendered (with &nbsp; fallback) so every row
         // has the same height regardless of whether a givenName/form is present.
+        const houseName = distinctGivenName(coded.name, product.givenName, product.year);
         const subtitle = draftNames ? (
           <span className="flex min-w-0 items-baseline gap-1.5">
             {!yearHasColumn && product.year && <span data-stock-inline-year className="num opacity-80">{product.year}</span>}
@@ -204,11 +205,13 @@ function InventoryRowBase(props: InventoryRowProps) {
             : product.form || ' '
           : <span className="flex items-baseline gap-1.5 min-w-0">
               {!yearHasColumn && product.year && <span data-stock-inline-year className="num opacity-80">{product.year}</span>}
-              <HouseNameField value={distinctGivenName(coded.name, product.givenName, product.year)} emptyLabel="Unnamed" aria={`House name for ${displayName}`} onSave={(val) => onProductUpdate(product.id, 'givenName', val)} className="text-ui-11" />
+              {houseName && <HouseNameField value={houseName} aria={`House name for ${displayName}`} onSave={(val) => onProductUpdate(product.id, 'givenName', val)} className="text-ui-11" />}
               <ItemCode code={coded.code} />
               {/* The tea's code trails its other name; the name above stands on its own (Adrian, 2026-12-18). */}
-              {teaCode && <TeaCodeButton code={teaCode} name={displayName} onOpen={() => onOpenPanel(product)} />}
+              {teaCode && <TeaCodeButton code={teaCode} name={displayName} onOpen={() => onOpenPanel(product)} className="stock-row-code" />}
               {likedScore != null && <span aria-label={`Liked ${likedScore} of 10`} className="shrink-0 num text-tea-gold-lt">{likedScore}/10</span>}
+              {/* No house name yet: the place to type one shows only while the row is pointed at, so no row reads "Unnamed". */}
+              {!houseName && <span className="stock-row-name-empty"><HouseNameField value="" emptyLabel="add a name" aria={`House name for ${displayName}`} onSave={(val) => onProductUpdate(product.id, 'givenName', val)} className="text-ui-11" /></span>}
             </span>;
         return (
           <td
@@ -217,16 +220,18 @@ function InventoryRowBase(props: InventoryRowProps) {
             className={`px-3 pt-[3px] pb-[5px] align-middle overflow-hidden ${stickyNameCls} ${fr}`}
             style={stickyFirstCol ? { backgroundColor: stickyNameBg } : undefined}
           >
-            <div className="flex min-w-0 items-center gap-2.5">
+            <div className="stock-row-name flex min-w-0 items-center gap-3">
             {/* A teeny square before the names: its photo if it has one, a tap to add one if not (Adrian, 2026-12-18). */}
             {onQuickPhoto && !isEditMode && <button type="button" data-testid="row-photo"
                     onClick={(event) => { event.stopPropagation(); onQuickPhoto(product); }}
                     aria-label={product.imageUrl ? `Photos of ${displayName}` : `Add a photo of ${displayName}`}
                     title={product.imageUrl ? 'Photos' : 'Add a photo'}
-                    className={`inline-flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-md ${product.imageUrl ? '' : 'border border-dashed border-tea-border text-tea-text-sec hover:text-tea-gold'}`}>
-                    {product.imageUrl ? <img src={product.imageUrl} alt="" className="h-full w-full object-cover" loading="lazy" /> : <Plus size={10} aria-hidden="true" />}
+                    className="stock-row-photo group tap-target shrink-0 justify-center">
+                    <span className={`inline-flex h-9 w-9 items-center justify-center overflow-hidden rounded-md border border-tea-border ${product.imageUrl ? 'group-hover:border-tea-gold' : 'border-dashed text-tea-text-dim group-hover:text-tea-gold'}`}>
+                      {product.imageUrl ? <img src={product.imageUrl} alt="" className="h-full w-full object-cover" loading="lazy" /> : <Plus size={12} aria-hidden="true" />}
+                    </span>
                   </button>}
-            <div className="flex min-w-0 flex-col justify-center">
+            <div className="stock-row-lines flex min-w-0 flex-col justify-center">
               {isEditMode ? (
                 <div className="flex min-w-0 items-center gap-1">
                   <GhostInput value={displayName} onSave={(val) => saveField(product.id, 'productName', joinItemCode(coded.code, val))} className={`min-w-0 flex-1 ${nameWeightCls} ${nameTone}`} ariaLabel="Product name" />
@@ -298,7 +303,7 @@ function InventoryRowBase(props: InventoryRowProps) {
         <td key={colKey} id={cellId(colIndex)} className={`px-3 py-1 text-ui-13 text-tea-text-sec align-middle overflow-hidden ${fr}`}>
           {isEditMode
             ? <GhostInput id={ghostId(colIndex)} ariaLabel="Leaf form" value={product.form || ''} onSave={(val) => saveField(product.id, 'form', val)} className="font-sans text-ui-13 text-tea-text-sec truncate" />
-            : <span className="truncate block">{(product.form as string | undefined) === 'Loose Leaf' ? 'Loose' : product.form || '—'}</span>}
+            : <span className="truncate block">{(product.form as string | undefined) === 'Loose Leaf' ? 'Loose' : product.form || ''}</span>}
         </td>
       );
       case 'originRegion': return (
@@ -343,7 +348,6 @@ function InventoryRowBase(props: InventoryRowProps) {
             >
               {/* How current the count is sits beside the number it is about (Adrian, 2026-12-17). */}
               <span className="inline-flex items-center gap-1.5">{isOut ? 0 : Number(Number(product.stockGrams).toFixed(2))}<CountFreshness product={product} /></span>
-              {isLow && <span className="font-sans text-ui-10 leading-tight">Low</span>}
             </button>
           </td>
         );
