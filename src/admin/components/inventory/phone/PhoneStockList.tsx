@@ -11,6 +11,8 @@ import type { IncomingInventorySummary } from '../domain';
 import { fmtNum } from '../../../../utils/formatNumber';
 import { PhoneTeaSheet, type PhoneTeaSheetProps } from './PhoneTeaSheet';
 import { getThemeTextColor } from '../../../themeUtils';
+import { teaNumberOnly } from '../../../../lib/shortCodes';
+import { supplierCodeOf } from '../stock/StockHeadParts';
 import {
   PHONE_GROUP_LABELS, groupStock, isLow, isTeaware, onHand, sellingPricePerGram,
   type PhoneGroupBy,
@@ -237,6 +239,7 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
   // arrow and the grouping's name written down it; the whole strip opens the rail.
   // The Wares side counts pieces, the Tea side teas.
   const countWord = (n: number) => ware ? (n === 1 ? 'piece' : 'pieces') : (n === 1 ? 'tea' : 'teas');
+  const railCode = (group: { label: string; products: readonly { vendorId?: string }[] }) => supplierCodeOf(group.label, group.products, supplierCard);
   const railWord = groupBy === 'vendor' ? 'suppliers' : groupBy === 'type' ? 'kinds' : 'stages';
   const railToggle = rooms ? <button type="button" onClick={toggleRail} aria-expanded={!railClosed}
     aria-label={railClosed ? `Show ${railWord}` : `Hide ${railWord}`} title={railClosed ? `Show ${railWord}` : `Hide ${railWord}`}
@@ -253,7 +256,7 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
         {groups.map(group => <Button key={group.key} variant="plain" type="button" aria-pressed={activeRoom === group.key} {...reorder.itemProps(group.key)}
           aria-label={`${group.label}, ${group.count} ${countWord(group.count)}${group.low > 0 ? `, ${group.low} low` : ''}`}
           onClick={() => { setRoom(group.key); setFocusedId(null); }}>
-          <span data-long={group.label.length > RAIL_FIT_CHARS ? '' : undefined}>{group.label}</span><span>{group.count} {countWord(group.count)}{group.low > 0 && <> · <em>{group.low} low</em></>}</span>
+          <span data-long={group.label.length > RAIL_FIT_CHARS ? '' : undefined}>{group.label}{groupBy === 'vendor' && railCode(group) ? <span className="stock-room-code"> {railCode(group)}</span> : null}</span><span>{group.count} {countWord(group.count)}{group.low > 0 && <> · <em>{group.low} low</em></>}</span>
         </Button>)}
       </nav>}
       <div className="stock-phone-room">
@@ -395,7 +398,7 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
                         })()}
                         {comingQty > 0 && <span className="shrink-0 text-tea-gold-lt">· +{fmtNum(comingQty)}</span>}
                         {/* The code trails the other name, never before it (Adrian, 2026-12-18). */}
-                        {codeOf?.(p) && <span className="shrink-0 text-ui-10 tracking-[0.04em] tabular-nums text-tea-text-dim" data-testid="stock-row-code">{codeOf(p)}</span>}
+                        {codeOf?.(p) && <span className="shrink-0 text-ui-10 tracking-[0.04em] tabular-nums text-tea-text-dim" data-testid="stock-row-code">{groupBy === 'vendor' && !everyTea ? teaNumberOnly(codeOf(p)!) : codeOf(p)}</span>}
                       </span>
                     </span>
                     <span className={`${NUM} font-mono text-ui-13 tracking-tight tabular-nums ${qtyTone}`}>{isTeaware(p) ? (p.quantityUnits == null ? '—' : qty) : <span className="inline-flex items-center justify-end gap-1">{qty.toLocaleString('en-US')}<CountFreshness product={p} /></span>}</span>

@@ -45,3 +45,9 @@ export function matchesShortCode(code: ShortCode, vendorCode: string | null | un
   if (code.tea == null) return true;
   return teaNumber === code.tea && (code.kind ?? 'T') === codeLetter(category);
 }
+
+/** "V1T12" without its supplier part, "T12": under a supplier's heading the
+ *  heading already says V1 (Adrian, 2026-12-18). */
+export function teaNumberOnly(code: string): string {
+  return code.replace(/^V\d+(?=[TO]\d)/, '');
+}

@@ -260,6 +260,8 @@ const HomePage: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => {
           />
         </div>
       </section>
+      {/* The cover ends on a hairline across the text column, so the full-bleed photo lands somewhere (Adrian, 2026-12-18: "Let's go with the hairline"). */}
+      <div aria-hidden className={`${EDGE} px-6 sm:px-10`}><div className="border-t border-tea-border" /></div>
 
       {/* Your teas, for a returning buyer: right under the cover, full width (Adrian, 2026-11-29). */}
       {launchFour && <HomeYourTeas className={`${EDGE} px-6 sm:px-10 mt-4 lg:mt-10`} onAddToOrder={onAddToCart} />}

@@ -151,18 +151,18 @@ const InkZi: React.FC<{ index: number; sheet: Sheet }> = ({ index, sheet }) => {
 // (track position, share of its travel). The first starts a little before the scroll is pinned, so the light is
 // already coming as it arrives (Adrian, 2026-12-18: "start coming in before it hits the bottom").
 // Desktop: it moves least while the first character is written, so that meaning arrives just under the house.
-const SPANS = [[-0.05, 0.17], [0.29, 0.48], [0.57, 0.76]];
+const SPANS = [[-0.05, 0.11], [0.29, 0.42], [0.57, 0.7]];
 const PAN = [[0, 0], [0.2, 0.06], [0.49, 0.4], [0.77, 0.82], [1, 1]];
 // Phone: the scroll stops on each character while it is written and its meaning is read, then moves on to the
 // next (Adrian, 2026-12-18: "it's not pausing so it's very easy to scroll through all three"). The holds are
 // where the travel does not change.
-const PH_SPANS = [[-0.08, 0.12], [0.36, 0.5], [0.7, 0.84]];
+const PH_SPANS = [[-0.08, 0.06], [0.36, 0.46], [0.7, 0.8]];
 const PH_PAN = [[0, 0], [0.2, 0], [0.33, 0.47], [0.56, 0.47], [0.68, 1], [1, 1]];
 // Phone with motion reduced: nothing is pinned; a character is lit as its middle passes this share of the window.
 const LIGHT_FROM = 0.8;
 const LIGHT_TO = 0.6;
-/** How fast a calm hand writes: one character in about a second. */
-const WRITE = 1.05;
+/** How fast a sure hand writes: one character in about two thirds of a second (Adrian, 2026-12-18: "slightly too slow"). */
+const WRITE = 1.6;
 const smooth = (v: number) => v * v * (3 - 2 * v);
 /** The travel at track position p. With `ease` each stretch starts and ends gently, so the phone's scroll never
  *  starts or stops a hold with a jolt; the desktop's travel runs straight from one stretch into the next. */
@@ -205,7 +205,7 @@ function useLighting(root: React.RefObject<HTMLDivElement | null>, layout: Layou
       const f = clamp(cur[1] * 5) + clamp(cur[2] * 5);
       const at = (v: number[]) => (f <= 1 ? v[0] + (v[1] - v[0]) * smooth(f) : v[1] + (v[2] - v[1]) * smooth(f - 1));
       put('--hs-spot-x', `${at(mx).toFixed(2)}%`);
-      put('--hs-spot-y', `${(at(my) + (phone ? 4.5 : 0)).toFixed(2)}%`);
+      put('--hs-spot-y', `${(at(my) + (phone ? 6 : 0)).toFixed(2)}%`);
       put('--hs-spot-a', clamp(cur[0] * 5).toFixed(3));
     };
     if (reduced && !phone) {
@@ -297,10 +297,13 @@ const WallMeaning: React.FC<{ index: number; sheet: Sheet }> = ({ index, sheet }
   </div>
 );
 
+/** How far under its character a phone meaning starts, in the sheet's pixels (Adrian, 2026-12-18: "the word should be lower"). */
+const MEAN_DROP = 64;
+
 /** One meaning in ink on the paper, directly under its character and centred on it, over the ghost of the next:
  *  the word, then what it holds. The sound is left to the character above it, so the two read as one. */
 const InkMeaning: React.FC<{ index: number; sheet: Sheet }> = ({ index, sheet }) => (
-  <div className="hs-over" data-mean={index} data-on="false" data-now="false" style={{ top: `${((sheet.boxes[index][3] + 4) / sheet.h) * 100}%` }}>
+  <div className="hs-over" data-mean={index} data-on="false" data-now="false" style={{ top: `${((sheet.boxes[index][3] + MEAN_DROP) / sheet.h) * 100}%` }}>
     <span aria-hidden className="hs-veil" />
     <div className="hs-ink">
       <h3>{FACETS[index].title}</h3>

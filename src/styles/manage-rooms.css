@@ -3243,3 +3243,7 @@ tr[draggable="true"]:active { cursor:grabbing; }
   .stock-rooms [data-stock-group]>.stock-group-head { position:sticky; top:0; z-index:3; min-height:var(--stock-head-h); box-sizing:border-box; background:linear-gradient(rgb(var(--tea-sunken-rgb) / .75), rgb(var(--tea-sunken-rgb) / .75)), var(--tea-surface) !important; }
   .stock-rooms .stock-group-columns th { top:var(--stock-head-h); }
 }
+
+/* The supplier's V number after its name, quiet beside it (Adrian, 2026-12-18). */
+.stock-room-code, .stock-group-code { font-family:var(--font-mono, ui-monospace, monospace); font-size:var(--fs-ui-11); letter-spacing:.04em; color:var(--tea-text-dim); font-variant-numeric:lining-nums tabular-nums; white-space:nowrap; }
+.stock-group-code { align-self:center; flex-shrink:0; margin-inline-end:var(--space-4); }
