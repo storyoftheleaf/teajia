@@ -558,7 +558,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
   const close = () => {
     setSearchParams(current => {
       const out = new URLSearchParams(current);
-      ['invoice_by', 'invoice_shelf', 'invoice_open', 'invoice_more'].forEach(key => out.delete(key));
+      ['invoice_by', 'invoice_shelf', 'invoice_kind', 'invoice_open', 'invoice_more'].forEach(key => out.delete(key));
       return out;
     // history: refine
     }, { replace: true });
