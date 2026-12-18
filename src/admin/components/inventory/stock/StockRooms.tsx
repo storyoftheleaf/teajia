@@ -7,6 +7,7 @@ import { StockGroupSwitch, StockPlaceSwitch } from './StockRowEditing';
 import { StockCountBar, teasOnScreen } from './StockCount';
 import { teaDropTarget } from './teaDrag';
 import { StockTeaRail } from './StockTeaRail';
+import type { TeaPageSection } from './TeaPage';
 import { useStepParam } from '../../../../hooks/useStepParam';
 
 // Stock as rooms (Adrian, 2026-11-25): on a laptop the groups stand in a room of
@@ -34,6 +35,9 @@ export interface RoomActions {
   /** The tea open beside the list: it takes the rail's place (Adrian, 2026-12-18). */
   tea?: Product | null;
   closeTea?: () => void;
+  /** The quick invoice and the share sheet, each with the open tea on it. */
+  invoice?: () => void;
+  share?: () => void;
   write?: (id: string, field: keyof Product, value: unknown) => Promise<void>;
   /** A supplier's V number, shown after its name on the rail. */
   supplierCode?: (group: RoomGroup) => string | null | undefined;
@@ -198,14 +202,14 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
 
   const tea = actions?.tea ? groups.flatMap(group => group.items).find(product => product.id === actions.tea!.id) ?? actions.tea : null;
   const teaGroup = tea ? groups.find(group => group.items.some(product => product.id === tea.id)) : undefined;
-  const all = (tab?: string) => { setFull('1'); if (tab) window.setTimeout(() => window.dispatchEvent(new CustomEvent(ROOM_TAB_EVENT, { detail: tab })), 60); };
+  const all = (tab?: TeaPageSection) => { setFull('1'); if (tab) window.setTimeout(() => window.dispatchEvent(new CustomEvent(ROOM_TAB_EVENT, { detail: tab })), 60); };
   return {
     active, only, onMenu: teaMenu, full,
     menu: <>{menu && <PointerMenu at={menu} label={menu.label} items={menu.items} onClose={() => setMenu(null)} />}
       {count && actions?.counted ? <StockCountBar key={count.ids[count.from] ?? 'count'} ids={count.ids} from={count.from} onCounted={actions.counted} onOpenTea={actions.open}
         find={id => groups.flatMap(group => group.items).find(product => product.id === id)} onClose={() => setCount(null)} /> : null}</>,
     rail: tea && actions?.open && actions.write ? <StockTeaRail tea={tea} back={groupBy === 'vendor' ? 'Suppliers' : groupBy === 'type' ? 'Kinds' : 'Stages'} order={(active ? groups.filter(group => group.key === active) : groups).flatMap(group => group.items)} onOpen={actions.open} onClose={() => actions.closeTea?.()}
-      supplierCode={teaGroup && groupBy === 'vendor' ? actions.supplierCode?.(teaGroup) : null} onAll={all} onPhoto={actions.photo} onRecount={actions.recount} onWrite={actions.write} />
+      supplierCode={teaGroup && groupBy === 'vendor' ? actions.supplierCode?.(teaGroup) : null} onAll={all} onPhoto={actions.photo} onRecount={actions.recount} onTaste={actions.taste} onInvoice={actions.invoice} onShare={actions.share} onWrite={actions.write} />
     : <StockRoomsRail groups={listed} value={active} flag={active ? flag : null} total={total} allLabel={allLabel}
       onChange={key => { setRoom(key); setFlag(null); setCount(null); }}
       onCount={actions?.counted ? () => setCount({ ids: teasOnScreen(), from: 0 }) : undefined}

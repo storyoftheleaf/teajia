@@ -160,6 +160,10 @@ export async function installCompassHarness(page: Page, options?: { staffBundles
       }
       return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ syncedIds: (body.entries ?? []).map(entry => entry.id) }) });
     }
+    // A tea opened in Stock shows its last stock changes; these tests record none.
+    if (requestKey === 'GET /api/stock-ledger') {
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ entries: [], total: 0 }) });
+    }
     if (requestKey === 'GET /api/customers') {
       return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(customers.map(shapeCustomer)) });
     }
