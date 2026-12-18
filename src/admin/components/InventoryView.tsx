@@ -1074,7 +1074,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   useLayoutEffect(() => { processedProductsRef.current = processedProducts; }, [processedProducts]);
   const groupedProductsRef = useRef(groupedProducts);
   const collapsedGroupsRef = useRef(collapsedGroups);
-  useLayoutEffect(() => { groupedProductsRef.current = groupedProducts; collapsedGroupsRef.current = collapsedGroups; }, [groupedProducts, collapsedGroups]);
+  useLayoutEffect(() => { groupedProductsRef.current = groupedProducts; collapsedGroupsRef.current = rooms.active ? new Set(groupedProducts?.map(g => g.key).filter(key => key !== rooms.active)) : collapsedGroups; }, [groupedProducts, collapsedGroups, rooms.active]); // a chosen room draws only its rows, unfolded
   useLayoutEffect(() => { shopFreightRef.current = shopFreight.perKgUsd; }, [shopFreight.perKgUsd]);
   useLayoutEffect(() => { productIndexMapRef.current = productIndexMap; }, [productIndexMap]);
   useLayoutEffect(() => { ratesRef.current = rates; }, [rates]);

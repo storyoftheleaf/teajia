@@ -160,7 +160,7 @@ test('supplier arrow offers Edit while closed headings retain tea counts and gra
   const seen = await prepare(page);
   // The table's supplier headings are the laptop's; the phone list has its own test above.
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/admin/stock');
+  await page.goto('/admin/stock?fold=-');
   await page.locator('tr[data-product-id]').first().waitFor();
   await page.evaluate(async () => {
     const { useAppStore } = await import('/src/lib/store.ts');
@@ -236,7 +236,7 @@ test('typing a supplier spelling in one tea does not silently create or assign a
   await page.route('**/api/products/*/commercial', route => { assignments += 1; return route.fulfill({ json: { success: true } }); });
   await page.route('**/api/customers', route => { if (route.request().method() === 'POST') { creations += 1; return route.fulfill({ json: { id: 'unwanted' } }); } return route.fallback(); });
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/admin/stock');
+  await page.goto('/admin/stock?fold=-');
   const row = page.locator('tr[data-product-id="test-product-1"]');
   await row.getByRole('button', { name: 'Open Green Test Tea 01 editor', exact: true }).click();
   // The panel is one page in parts now; the supplier sits in its first part, The tea.
@@ -271,7 +271,7 @@ test('Stock shortcuts, smaller view menu and missing suppliers remain connected'
     return route.fulfill({ json: { success: true } });
   });
   await page.setViewportSize({ width: 1440, height: 844 });
-  await page.goto('/admin/stock');
+  await page.goto('/admin/stock?fold=-');
   await page.locator('tr[data-product-id]').first().waitFor();
   await page.evaluate(async () => {
     const { useAppStore } = await import('/src/lib/store.ts');
