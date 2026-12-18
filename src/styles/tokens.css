@@ -51,6 +51,8 @@
   --font-serif: 'Lora', 'Lora Fallback', 'Noto Serif SC', Georgia, serif;
   --font-body: 'Lora', 'Lora Fallback', 'Noto Serif SC', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  /* Chinese names in a brush hand: the Yan brush draws traditional, Ma Shan Zheng fills simplified (Adrian, 2026-12-18). Built by scripts/build-brush-font.py. */
+  --font-brush: 'Yan Brush', 'Ma Shan Zheng Fill', 'Ma Shan Zheng', 'Noto Serif SC', cursive;
   /* The numeral face. Lora, the same face as body text, so a price reads as
      part of the line beside it. Its figures sit flat on the baseline. Named
      `mono` for history only, nothing here is monospaced. See FONT_STACKS in

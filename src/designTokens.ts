@@ -38,7 +38,7 @@ import { normalizeTeaType, NON_TEA_TYPES, type TeaType as WisdomTeaType } from '
  *                Still keyed as `mono` throughout for history; nothing on
  *                this site is set in an actual monospace.
  *
- *   CHINESE   : Noto Serif SC (body), Ma Shan Zheng (calligraphy)
+ *   CHINESE   : Noto Serif SC (body), Yan Brush + Ma Shan Zheng (calligraphy, --font-brush)
  *                Chinese product names and tea card watermarks.
  */
 
@@ -70,7 +70,7 @@ export const FONT_STACKS = {
   // The `.num` helper and the `font-mono` utility both resolve here.
   mono:    ['Lora', 'Georgia', 'serif'],
   chinese: ['Noto Serif SC', 'serif'],
-  chineseCalligraphy: ['Ma Shan Zheng', 'cursive'],
+  chineseCalligraphy: ['Yan Brush', 'Ma Shan Zheng Fill', 'Ma Shan Zheng', 'Noto Serif SC', 'cursive'],
 } as const;
 
 export const TYPE_SCALE = {

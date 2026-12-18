@@ -398,7 +398,7 @@ export default function ContributorProfilePage() {
             {grantedWord && <p className="mt-2 font-sans text-ui-13 text-tea-text-sec" data-testid="profile-granted-word">{grantedWord}</p>}
             {/* Adrian, 2026-11-26: the word stays, with his line beside it. */}
             {grantedWord && data.page_tier === 'master' && <p className="mt-1 font-sans text-ui-13 text-tea-text-dim" data-testid="profile-master-line">The true master is one who is forever learning.</p>}
-            {data.chinese_name && <p className="mt-2 text-ui-22 leading-none tracking-[0.08em] text-tea-readgold" style={{ fontFamily: "'Ma Shan Zheng','Noto Serif SC',cursive" }}>{data.chinese_name}</p>}
+            {data.chinese_name && <p className="mt-2 text-ui-22 leading-none tracking-[0.08em] text-tea-readgold" style={{ fontFamily: 'var(--font-brush)' }}>{data.chinese_name}</p>}
             {coverLine && <Dek className="mt-3 max-w-[30ch] text-ui-14">{coverLine}</Dek>}
           </Cover>
           {showOffers && allOffersHref && (
