@@ -1139,7 +1139,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     setStockMovement({ product, trigger, initialType: 'recount' });
   }, []);
 
-  const handleMovementRecorded = useCallback((productId: string, afterBalance: number, unit: 'g' | 'unit', destination?: { id: string; afterBalance: number }) => {
+  const handleMovementRecorded = useCallback((productId: string, afterBalance: number, unit: 'g' | 'unit', destination?: { id: string; afterBalance: number }, settled = true) => {
     const updatedStock = unit === 'unit' ? { quantityUnits: afterBalance } : { stockGrams: afterBalance };
     setLocalProducts(prev => prev.map(product => {
       if (product.id === productId) return { ...product, ...updatedStock, stockKnownAt: new Date().toISOString() };
@@ -1148,7 +1148,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     }));
     setSelectedPanelProduct(prev => prev?.id === productId ? { ...prev, ...updatedStock, stockKnownAt: new Date().toISOString() } : prev);
     setStockMovement(prev => prev?.product.id === productId ? { ...prev, product: { ...prev.product, ...updatedStock, stockKnownAt: new Date().toISOString() } } : prev);
-    refreshChangedProducts(destination ? [productId, destination.id] : [productId]);
+    if (settled) refreshChangedProducts(destination ? [productId, destination.id] : [productId]);
   }, [refreshChangedProducts, setLocalProducts]);
 
   // GENERIC UPDATE HANDLER (Optimistic + DB)
@@ -1345,8 +1345,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   const moveTea = useCallback((productId: string, groupKey: string) => moveTeaToSupplier({ productId, groupKey, groups: groupedProductsRef.current, teas: localProducts,
     save: (id, field, value) => handleProductUpdate(id, field, value, { throwOnError: true }), done: message => showToast(message, 'success') }).catch(() => undefined), [handleProductUpdate, localProducts, showToast]);
 
-  // Permanent delete, only reachable through the typed-"delete" confirmation.
-  // A confirmed delete removes the same row from the shared query cache.
+  // Permanent delete, after its Keep it / Delete confirmation; it leaves the shared query cache too.
   const handleConfirmDelete = useCallback(async () => {
     if (!deleteTarget) return;
     const { id, name } = deleteTarget;
@@ -3359,6 +3358,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
           trigger={stockMovement.trigger}
           onClose={() => setStockMovement(null)}
           onRecorded={(after, unit, destination) => handleMovementRecorded(stockMovement.product.id, after, unit, destination)}
+          onOptimistic={(after, unit, destination) => handleMovementRecorded(stockMovement.product.id, after, unit, destination, false)}
           initialMovementType={stockMovement.initialType}
         />
       )}

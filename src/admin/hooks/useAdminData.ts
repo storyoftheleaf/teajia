@@ -9,6 +9,7 @@ import { useLogisticsServices } from '../../components/shared/useLogisticsServic
 import { freightFor, serviceRatesFromRows, type ServiceRow } from '../../lib/freightSource';
 import { mapAdminProduct } from '../productAdapter';
 import { createProductReconciler } from '../productQueries';
+import { paintShelfSnapshot, shelfSnapshotKey, writeShelfSnapshot } from '../shelfSnapshot';
 import { registerShelfReconciler } from '../../lib/refreshCommerce';
 import { useAccountQueryScope, useRates } from './useRates';
 
@@ -25,13 +26,23 @@ export const useProducts = (options?: { enabled?: boolean }) => {
     refetchOnWindowFocus: false,
     queryFn: async () => (await api.products.list() || []).map(mapAdminProduct),
   };
-  const query = useQuery({ ...queryOptions, enabled: options?.enabled ?? true });
+  const enabled = options?.enabled ?? true;
+  const query = useQuery({ ...queryOptions, enabled });
+  const scopeIsCurrent = useMemo(() => () => (useAppStore.getState().activeAccountId ?? 'no-account') === accountScope
+    && (getTokenClaims()?.sub ?? 'anonymous') === userScope, [accountScope, userScope]);
   const reconciler = useMemo(() => createProductReconciler(
     client, ['products', accountScope, userScope],
     async id => mapAdminProduct(await api.products.get(id)),
-    () => (useAppStore.getState().activeAccountId ?? 'no-account') === accountScope
-      && (getTokenClaims()?.sub ?? 'anonymous') === userScope,
-  ), [client, accountScope, userScope]);
+    scopeIsCurrent,
+  ), [client, accountScope, userScope, scopeIsCurrent]);
+  // Stock paints this browser's last list while the full read runs (src/admin/shelfSnapshot.ts).
+  const snapshotKey = userScope === 'anonymous' ? null : shelfSnapshotKey(accountScope, userScope);
+  useEffect(() => {
+    if (enabled && snapshotKey) void paintShelfSnapshot(client, ['products', accountScope, userScope], snapshotKey, scopeIsCurrent);
+  }, [enabled, snapshotKey, client, accountScope, userScope, scopeIsCurrent]);
+  useEffect(() => {
+    if (snapshotKey && query.isSuccess && query.data && !query.isPlaceholderData && scopeIsCurrent()) writeShelfSnapshot(snapshotKey, query.data, query.dataUpdatedAt);
+  }, [snapshotKey, query.isSuccess, query.data, query.dataUpdatedAt, query.isPlaceholderData, scopeIsCurrent]);
   // A write that names its teas refreshes just those rows of this shelf.
   useEffect(() => registerShelfReconciler(['products', accountScope, userScope], reconciler.refresh), [reconciler, accountScope, userScope]);
   return { ...query,

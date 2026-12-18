@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { AccountMark } from './AccountMark';
@@ -125,7 +125,9 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
   const today = manageNav.today;
   const isTodayActive = today ? isManagePathActive(today.path, currentPath) : false;
   const here = (path: string) => isManagePathActive(path, currentPath, location.search);
-  const room: SidebarRoom = hasManageRoom ? sidebarRoom : 'browse';
+  // On an admin address the drawer is open from the first paint, not one
+  // effect later, or the page lays out under it and then jumps right.
+  const room: SidebarRoom = hasManageRoom ? (isAdminRoute ? 'manage' : sidebarRoom) : 'browse';
   const showPanel = hasManageRoom && room === 'manage';
 
   // The aside is the rail alone (3.75rem) or the rail plus the open drawer
@@ -133,7 +135,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
   // (`.sidebar-inset`), and App.tsx reads it for the main column's margin.
   const drawerOpen = showPanel && !sidebarCollapsed;
   const asideWidth = drawerOpen ? `${RAIL_WIDTH_REM + DRAWER_WIDTH_REM}rem` : `${RAIL_WIDTH_REM}rem`;
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.style.setProperty('--teajia-sidebar-w', asideWidth);
   }, [asideWidth]);
 
