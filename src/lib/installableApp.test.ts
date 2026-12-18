@@ -24,7 +24,7 @@ describe('the installed app', () => {
     for (const shortcut of manifest.shortcuts) {
       const room = rooms.find((r: { path: string }) => r.path === shortcut.url);
       expect(room, shortcut.url).toBeTruthy();
-      expect(room.label).toBe(shortcut.name);
+      expect(room?.label).toBe(shortcut.name);
     }
   });
 });
