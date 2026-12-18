@@ -813,7 +813,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   // visible columns, but it must not change typography, padding, or row height.
   const ROW_HEIGHT = 38;
   const BUFFER_ROWS = 5;
-  const splitView = !!panelProduct;
+  // Wide: details open over the list, which never resizes (Adrian, 2026-12-18).
+  const splitView = !!panelProduct && isMobile;
   const effectiveRowHeight = ROW_HEIGHT;
   const mobileHScroll = false;
   // The phone's stock list (todo/plans/stock-phone-by-supplier.md). Edit mode,
@@ -1024,7 +1025,6 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   // offset inward by the rail width, so the order reads spreadsheet -> edit panel
   // -> rail. On mobile the panel is a full-screen overlay (it covers the rail),
   // so the offset is unused there.
-  const panelWidth = winWidth >= 1280 ? 440 : winWidth >= 1024 ? 420 : 360;
   const railRightOffset = 0;
   const panelRightOffset = !isMobile && railOpen ? INVENTORY_ACTION_RAIL_WIDTH : 0;
 
@@ -2134,7 +2134,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   // 60px when the rail is open or the stock number and price hide beneath it.
   const contentRightMargin = isMobile
     ? (railOpen && !phoneList ? INVENTORY_ACTION_RAIL_WIDTH : 0)
-    : (panelProduct ? panelWidth : 0) + (railOpen ? INVENTORY_ACTION_RAIL_WIDTH : 0);
+    : (railOpen ? INVENTORY_ACTION_RAIL_WIDTH : 0);
 
   // Sort keys shared by the desktop Sort menu and the mobile Adjust fold.
   const SORT_OPTIONS: ReadonlyArray<readonly [keyof Product, string]> = [
@@ -2567,7 +2567,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
       <div className="stock-rooms flex min-h-0 flex-1" data-room={rooms.active ?? undefined} onContextMenu={rooms.onMenu}>{rooms.rail}{rooms.menu}<div
         ref={scrollContainerRef}
         data-testid="inventory-scroll"
-        className={`min-w-0 flex-1 isolate custom-scrollbar bg-tea-bg pt-0 pb-nav-gap transition-all duration-300 ${mobileHScroll ? 'overflow-auto overscroll-x-none hide-scrollbar-always' : 'overflow-y-auto overflow-x-hidden'}`}
+        className={`min-w-0 flex-1 isolate custom-scrollbar bg-tea-bg pt-0 pb-nav-gap ${mobileHScroll ? 'overflow-auto overscroll-x-none hide-scrollbar-always' : 'overflow-y-auto overflow-x-hidden'}`}
         style={{ marginRight: contentRightMargin }}
         onScroll={(e) => {
           if (filterType === 'Pending') return;
