@@ -58,7 +58,7 @@ const RecentStockLines: React.FC<{ productId: string; count: number; onSeeAll?: 
     enabled: !!productId,
     queryFn: () => api.stockLedger.list(productId, 20, 0),
   });
-  const entries = (data?.entries || []).slice(0, count);
+  const entries = (Array.isArray(data?.entries) ? data.entries : []).slice(0, count);
   const total = data?.total || 0;
   return (
     <div className="flex h-full flex-col">

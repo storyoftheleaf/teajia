@@ -2953,7 +2953,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                       </button>
                       <div className="stock-group-actions">
                         {unassigned && <AssignSupplierButton onClick={() => setUnknownSupplierProducts(items)} />}
-                        {inventoryGroupBy === 'vendor' ? <SupplierActionsMenu label={groupLabel} items={items} onRename={renameSupplier} onAssign={setUnknownSupplierProducts} /> : <button type="button" className="tap-target" aria-label={`${isCollapsed ? 'Expand' : 'Collapse'} group ${groupLabel}`} onClick={() => toggleCollapsedGroup(groupKey)}>{isCollapsed ? <ChevronRight size={16}/> : <ChevronDown size={16}/>}</button>}
+                        {inventoryGroupBy === 'vendor' ? <SupplierActionsMenu label={groupLabel} items={items} onRename={renameSupplier} onAssign={setUnknownSupplierProducts} onDetails={stableOpenSupplier} /> : <button type="button" className="tap-target" aria-label={`${isCollapsed ? 'Expand' : 'Collapse'} group ${groupLabel}`} onClick={() => toggleCollapsedGroup(groupKey)}>{isCollapsed ? <ChevronRight size={16}/> : <ChevronDown size={16}/>}</button>}
                       </div>
                     </div>
                     {!isCollapsed && (

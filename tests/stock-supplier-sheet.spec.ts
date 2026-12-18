@@ -99,20 +99,26 @@ test.describe('Stock opens the supplier sheet from the supplier name', () => {
     await page.goto('/admin/stock?fold=-', { waitUntil: 'domcontentloaded' });
 
     const row = page.locator('tr[data-product-id="test-product-1"]');
-    await row.getByRole('button', { name: 'Open supplier Master Bo' }).click();
+    // A supplier's teas sit under its name, so the sheet opens from the group's menu.
+    const openSheet = async (name: string) => {
+      await page.getByRole('button', { name: `Supplier actions for ${name}` }).first().click();
+      await page.getByRole('menuitem', { name: 'Supplier details' }).click();
+    };
+    await openSheet('Master Bo');
     await shot(page, 'laptop-sheet');
     const readsBefore = seen.productReads;
     await renameToBoLin(page, seen, 'laptop-preview');
     // The sheet is modal, so the table is read once it closes.
     await page.keyboard.press('Escape');
     await expect(page.getByTestId('supplier-sheet')).toHaveCount(0);
-    await expect(row.getByRole('button', { name: 'Open supplier Bo Lin' })).toBeVisible();
-    await expect(page.locator('tr[data-product-id="test-product-4"]')).toContainText('Chen Family');
+    await expect(page.getByRole('button', { name: 'Supplier actions for Bo Lin' }).first()).toBeVisible();
+    await expect(row).toBeVisible();
+    await expect(page.locator('[data-stock-group="Chen Family"] tr[data-product-id="test-product-4"]')).toBeVisible();
     await expect.poll(() => seen.productReads).toBeGreaterThan(readsBefore);
     await shot(page, 'laptop-renamed');
 
     // The supplier page (sums, teas, select all) is one step on from the sheet.
-    await row.getByRole('button', { name: 'Open supplier Bo Lin' }).click();
+    await openSheet('Bo Lin');
     await page.getByTestId('supplier-sheet').getByRole('button', { name: 'Stock from Bo Lin' }).click();
     await expect(page.getByRole('dialog', { name: 'Source: Bo Lin' })).toBeVisible();
 
@@ -239,6 +245,8 @@ test('typing a supplier spelling in one tea does not silently create or assign a
   await page.goto('/admin/stock?fold=-');
   const row = page.locator('tr[data-product-id="test-product-1"]');
   await row.getByRole('button', { name: 'Open Green Test Tea 01 editor', exact: true }).click();
+  // A tea opens in the left rail first; Everything else opens its whole page.
+  await page.getByRole('button', { name: /Everything else/ }).click();
   // The panel is one page in parts now; the supplier sits in its first part, The tea.
   const picker = page.getByRole('textbox', { name: 'Supplier for this tea', exact: true });
   await expect(picker).toHaveValue('Master Bo');
