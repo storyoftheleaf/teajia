@@ -15,11 +15,16 @@ export function SupplierFace({ label, items, cardOf }: {
 
 /** The supplier's V number after its name; its teas below show only T12
  *  (Adrian, 2026-12-18). Nothing until the supplier has a number. */
+export function supplierCodeOf(label: string, items: readonly { vendorId?: string }[],
+  cardOf: ((name: string, vendorId: string | undefined) => { code?: string } | null) | undefined): string | undefined {
+  return cardOf?.(label, items.find(product => product.vendorId)?.vendorId)?.code;
+}
+
 export function SupplierCode({ label, items, cardOf }: {
   label: string; items: readonly Product[];
   cardOf: (name: string, vendorId: string | undefined) => { code?: string } | null;
 }) {
-  const code = cardOf(label, items.find(product => product.vendorId)?.vendorId)?.code;
+  const code = supplierCodeOf(label, items, cardOf);
   return code ? <span className="stock-group-code" data-testid="stock-group-code">{code}</span> : null;
 }
 

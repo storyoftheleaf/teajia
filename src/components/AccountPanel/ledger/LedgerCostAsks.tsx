@@ -12,6 +12,7 @@ import { NEEDS_COST_KEY, type NeedsCost } from '../../../lib/needsCostTypes';
 import { enteredNumber } from '../../../admin/productUpdatePayload';
 import { TeaChestMoneyFields, emptyMoneyFields, type MoneyFieldsValue } from '../TeaChestMoneyFields';
 import { LedgerAsk, LedgerTile } from './ledgerParts';
+import { teaNumberOnly } from '../../../lib/shortCodes';
 
 const fetchNeedsCost = (): Promise<NeedsCost> => authedFetch(`${API_URL}/api/inventory/needs-cost`);
 const FIELD = 'h-8 w-full rounded border border-tea-border bg-tea-bg px-2 font-sans text-ui-13 text-tea-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold';
@@ -48,7 +49,7 @@ function CostAsk({ tea }: { tea: NeedsCost['teas'][number] }) {
   return (
     <LedgerAsk
       testId="ledger-ask-cost"
-      tile={<LedgerTile mark={[tea.code ? tea.code.replace(/^V\d+/, '') : '·']} />}
+      tile={<LedgerTile mark={[tea.code ? teaNumberOnly(tea.code) : '·']} />}
       title={tea.name}
       meta={[tea.code, `${tea.grams} g`].filter(Boolean).join(' · ')}
       actions={[{ label: open ? 'Close' : 'Add cost', onClick: () => setOpen(value => !value), primary: !open }]}
