@@ -178,7 +178,7 @@ test('supplier arrow offers Edit while closed headings retain tea counts and gra
   await page.getByRole('button', { name: 'Collapse Master Bo', exact: true }).click();
   const collapsed = page.locator('[data-stock-group="Master Bo"]');
   await expect(collapsed.locator('.stock-group-summary')).toContainText('3 teas');
-  await expect(collapsed.locator('.stock-group-summary')).toContainText('87g');
+  await expect(collapsed.locator('.stock-group-summary')).toContainText('87 g');
   await expect(collapsed.locator('.stock-group-summary')).toContainText('$');
   for (const width of [1024, 1440]) {
     await page.setViewportSize({ width, height: 844 });
