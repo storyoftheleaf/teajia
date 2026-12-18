@@ -2747,7 +2747,7 @@ input[type="number"]::-webkit-outer-spin-button {
   bottom: 90px;
   z-index: 4;
   writing-mode: vertical-rl;
-  font-family: 'Ma Shan Zheng', cursive;
+  font-family: var(--font-brush);
   font-size: 92px;
   font-weight: 400;
   line-height: 1;
@@ -5659,8 +5659,9 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   .alcove-page-gallery-thumbnails .photo-thumb { height: var(--strip-thumb); }
 }
 /* A tea's photos (Adrian, 2026-12-16, look 2): the first larger, the rest
-   beside it on a wide screen and under it on a phone. Tapping a small one
-   swaps it into the large place (AlcoveGallery). */
+   beside it on a wide screen and under it on a phone. Every photo keeps its
+   own small place; tapping one shows it large and marks it, nothing moves
+   (Adrian, 2026-12-18; AlcoveGallery). */
 .alcove-page-lead { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
 /* Every small square the same size, the add tile a true square among them (Adrian, 2026-12-16):
    five across on a phone, two across beside the large photo on a wider screen. */
@@ -5669,6 +5670,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .alcove-page-lead__thumb, .alcove-page-lead__side > .product-photo-add.btn-secondary {
   inline-size: 100%; max-inline-size: none; block-size: auto; min-block-size: 0; aspect-ratio: 1 / 1; flex: none;
 }
+.alcove-page-lead__thumb--showing { outline: var(--border-w) solid var(--tea-gold); outline-offset: calc(var(--border-w) * -1); }
 @media (min-width: 48rem) {
   .alcove-page-lead--with-side { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
   .alcove-page-lead__side { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }

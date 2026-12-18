@@ -51,6 +51,8 @@
   --font-serif: 'Lora', 'Lora Fallback', 'Noto Serif SC', Georgia, serif;
   --font-body: 'Lora', 'Lora Fallback', 'Noto Serif SC', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  /* Chinese names in a brush hand: the Yan brush draws traditional, Ma Shan Zheng fills simplified (Adrian, 2026-12-18). Built by scripts/build-brush-font.py. */
+  --font-brush: 'Yan Brush', 'Ma Shan Zheng Fill', 'Ma Shan Zheng', 'Noto Serif SC', cursive;
   /* The numeral face. Lora, the same face as body text, so a price reads as
      part of the line beside it. Its figures sit flat on the baseline. Named
      `mono` for history only, nothing here is monospaced. See FONT_STACKS in
@@ -338,7 +340,7 @@
 .type-door-words      { font-family: var(--font-body); font-size: var(--fs-small); font-weight: var(--fw-medium); line-height: 1.375; }
 @media (min-width: 1024px) { .type-door-words { font-size: var(--fs-body); line-height: var(--lh-body); } }
 .type-door-title      { font-family: var(--font-display); font-size: clamp(30px, 3.1vw, 44px); font-weight: 300; line-height: 1.06; }
-.type-door-mark::after { content: '家'; font-family: 'Ma Shan Zheng', cursive; font-size: 44px; line-height: 1; }
+.type-door-mark::after { content: '家'; font-family: var(--font-brush); font-size: 44px; line-height: 1; }
 @media (min-width: 1024px) { .type-door-mark::after { font-size: 60px; } }
 .type-label           { font-family: var(--font-sans); font-size: var(--fs-label); font-weight: var(--fw-medium); line-height: var(--lh-label); letter-spacing: var(--ls-label); text-transform: uppercase; }
 .type-nav             { font-family: var(--font-sans); font-size: var(--fs-nav); font-weight: var(--fw-medium); line-height: 1.4; letter-spacing: var(--ls-nav); text-transform: uppercase; }

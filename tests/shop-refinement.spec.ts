@@ -244,7 +244,7 @@ test('loads stored product photos in the gallery and enlarged viewer', async ({ 
   await page.route('https://media.teajia.co/gallery/**', route => route.fulfill({ status: 404 }));
 
   const photos = [
-    // A tea page puts one photo in the large place; a small one tapped swaps in (AlcoveGallery, look 2).
+    // A tea page puts one photo in the large place; a small one tapped shows there and the row stays put (AlcoveGallery, look 2).
     { id: 'tea-1', name: 'Moonlight White', label: 'View Moonlight White larger', path: '/api/media/gallery/moonlight.jpg' },
     { id: 'tea-1', name: 'Moonlight White', label: 'View Moonlight White larger', path: '/api/media/gallery/moonlight-side.jpg?v=2', swapIn: 'Show photo 2 of 2 in the large place' },
     { id: 'ware-1', name: 'Field Gaiwan', label: 'Enlarge photo 1 of Field Gaiwan', path: '/api/media/gallery/gaiwan.jpg' },

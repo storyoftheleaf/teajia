@@ -6,6 +6,7 @@ import { compressImage } from '../../lib/imageCompressor';
 import { cropToSquareBlob } from '../../lib/cropImage';
 import { faceFramePixels, findFace, loadFaceImage } from '../../lib/faceFrame';
 import { prepareFacePhoto } from './facePhotoFile';
+import { useSupplierKinds, type SupplierKindEntry, type SupplierList } from './supplierKinds';
 
 /**
  * Vendor faces: one photo per vendor that Adrian can recognise them by.
@@ -114,12 +115,22 @@ const isVendorRow = (tags: unknown) => {
   return list.some(tag => String(tag).trim().toLowerCase() === 'vendor');
 };
 
-/** The shop's vendors, ready for a face grid. Shares the customers query. */
-export function useFaceVendors(options?: { enabled?: boolean }) {
+/**
+ * The shop's vendors, ready for a face grid. Shares the customers query.
+ * `list` keeps only tea sellers or only teaware sellers (`supplierKinds.ts`);
+ * `keep` holds the one already chosen in view whatever its list.
+ */
+export function useFaceVendors(options?: { enabled?: boolean; list?: SupplierList; keep?: string | null; entries?: readonly SupplierKindEntry[] }) {
   const customers = useCustomers(options);
-  const vendors = useMemo(() => (customers.data ?? [])
-    .filter(c => isVendorRow(c.tags))
-    .map(c => toFaceVendor(c as unknown as Parameters<typeof toFaceVendor>[0])), [customers.data]);
+  const kinds = useSupplierKinds({ enabled: (options?.enabled ?? true) && !!options?.list, entries: options?.entries });
+  const list = options?.list;
+  const keep = options?.keep;
+  const vendors = useMemo(() => {
+    const all = (customers.data ?? [])
+      .filter(c => isVendorRow(c.tags))
+      .map(c => toFaceVendor(c as unknown as Parameters<typeof toFaceVendor>[0]));
+    return list ? kinds.filter(all, list, { keep }) : all;
+  }, [customers.data, kinds, list, keep]);
   return { vendors, isLoading: customers.isLoading, isError: customers.isError, refetch: customers.refetch };
 }
 

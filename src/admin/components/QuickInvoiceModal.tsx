@@ -16,7 +16,8 @@ import { payLinkWhatsAppHref } from './OrderPayLink';
 import { Button } from '../../components/shared/Button';
 import { parseShortCode } from '../../lib/shortCodes';
 import { useStepParam } from '../../hooks/useStepParam';
-import { InvoiceTeaGrid } from './InvoiceTeaGrid';
+import { rateToUsd } from '../../lib/currency';
+import { InvoiceTeaGrid, type InvoiceGridMoney } from './InvoiceTeaGrid';
 import { InvoiceLineStrip } from './InvoiceLineStrip';
 import { InvoiceWordsLine } from './InvoiceWordsLine';
 import { OpenInvoiceSheet, loadOpenableInvoices, type OpenableInvoice } from './OpenInvoiceSheet';
@@ -200,6 +201,7 @@ interface QuickInvoiceModalProps {
 }
 
 const CURRENCIES: Currency[] = ['USD', 'NT', 'Yuan', 'IDR', 'JPY', 'MYR', 'HKD', 'AUD'];
+const GRID_CURRENCIES = [{ id: 'USD', label: 'Dollars' }, { id: 'IDR', label: 'Rupiah' }] as const;
 
 const newItem = (): QuickLineItem => ({
   localId: crypto.randomUUID(),
@@ -558,7 +560,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
   const close = () => {
     setSearchParams(current => {
       const out = new URLSearchParams(current);
-      ['invoice_by', 'invoice_shelf', 'invoice_open', 'invoice_more'].forEach(key => out.delete(key));
+      ['invoice_by', 'invoice_shelf', 'invoice_kind', 'invoice_open', 'invoice_more'].forEach(key => out.delete(key));
       return out;
     // history: refine
     }, { replace: true });
@@ -816,6 +818,16 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
     ? `${item.quantity > 1 ? `${item.quantity} × ` : ''}${item.name.trim()}`
     : `${item.quantity} g ${item.name.trim()}`)).join(', ');
   const totalSaid = total === null ? null : formatCurrency(total, currency, rates);
+  // Dollars or Rupiah, beside Type and Seller on the grid (Adrian, 2026-12-18); the
+  // other currencies stay under "Currency, shipping, notes".
+  const gridMoney: InvoiceGridMoney = {
+    choices: GRID_CURRENCIES,
+    active: currency,
+    onChange: next => setCurrency(next as Currency),
+    total: usd => formatCurrency(usd, currency, rates),
+    rate: usd => formatCurrency(usd, currency, rates, { rate: true }).replace(/^[^\d-]+/, ''),
+    sign: currency === 'USD' || !rateToUsd(rates, currency) ? '$' : currency === 'IDR' ? 'Rp' : currency,
+  };
   function invoiceMessage(url: string) {
     return `${firstNameFor ? `${firstNameFor}, here` : 'Here'} is your tea${linesSaid ? `: ${linesSaid}` : ''}.${totalSaid ? ` ${totalSaid}.` : ''} Pay here: ${url}`;
   }
@@ -1024,7 +1036,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
             </div>
           )}
           {scopedEligibilityStatus === 'ready' && (
-            <InvoiceTeaGrid teas={eligibleSuggestions} amountOn={amountOn} onAdd={addFromField} />
+            <InvoiceTeaGrid teas={eligibleSuggestions} money={gridMoney} amountOn={amountOn} onAdd={addFromField} />
           )}
 
           {/* Currency, shipping, notes and the message, folded until wanted */}

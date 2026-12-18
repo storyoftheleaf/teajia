@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { api, hasToken } from '../../lib/api';
 import { compressImage } from '../../lib/imageCompressor';
 import { VendorPicker } from './VendorPicker';
+import type { SupplierList } from '../vendors/supplierKinds';
 import type { VendorDetails } from './types';
 import { usePhotoEditor } from '../shared/usePhotoEditor';
 
@@ -63,6 +64,8 @@ interface VendorStripProps {
   onLinkedCustomerChange?: (customerId: string | undefined) => void;
   /** Hide the contact icon, use when onDetailsChange is a no-op and would silently drop edits */
   showContactMenu?: boolean;
+  /** Tea sellers (the default) or teaware sellers in the picker. */
+  list?: SupplierList;
 }
 
 /* ── Helpers ────────────────────────────────────────────── */
@@ -84,6 +87,7 @@ export const VendorStrip: React.FC<VendorStripProps> = ({
   linkedCustomerId,
   onLinkedCustomerChange,
   showContactMenu = true,
+  list = 'tea',
 }) => {
   const [pickerOpen, setPickerOpen] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
@@ -468,6 +472,7 @@ export const VendorStrip: React.FC<VendorStripProps> = ({
           <VendorPicker
             autoFocus
             placeholder="Select vendor…"
+            list={list}
             onPick={handleSelectVendor}
             onCancel={vendorName ? () => setPickerOpen(false) : undefined}
           />

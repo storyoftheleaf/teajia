@@ -95,7 +95,7 @@ The Purchases screen is primarily for tracking and exceptions: what is coming, w
 - **Body** — Lora (300/400 + 400 italic). Calligraphic, optimized for screen reading.
 - **UI / Sans** — Plus Jakarta Sans (300–600). Geometric but soft. Used sparingly — not the dominant voice.
 - **Mono** — IBM Plex Mono (400/500). Prices, weights, technical metadata only.
-- **Chinese** — Noto Serif SC (body), Ma Shan Zheng (calligraphic accents).
+- **Chinese** — Noto Serif SC (body), the brush hand, Yan Brush with Ma Shan Zheng filling (calligraphic accents, --font-brush).
 
 Use `TYPOGRAPHY_CLASSES` from `src/designTokens.ts` for new headings and body. Do not invent new sizes.
 

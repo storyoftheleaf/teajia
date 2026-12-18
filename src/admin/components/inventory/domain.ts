@@ -14,7 +14,7 @@ export type TeaReadiness = {
   missing: TeaReadinessMissing[];
 };
 
-type PurposeFields = Pick<Product, 'inventoryPurpose' | 'isSample' | 'isPersonal'>;
+export type PurposeFields = Pick<Product, 'inventoryPurpose' | 'isSample' | 'isPersonal'>;
 
 /** Canonical purpose wins; legacy flags provide deterministic compatibility. */
 export function effectivePurpose(product: PurposeFields): InventoryPurpose {
