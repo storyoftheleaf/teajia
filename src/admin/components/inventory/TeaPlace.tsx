@@ -81,7 +81,7 @@ export function TeaPlaceSwitch({ product, write, publish, count }: {
     enabled: showCount && !!product.stockVerifiedAt,
     staleTime: 60_000,
   });
-  const keptAt = (places.data?.stock_places.places ?? []).filter(row => row.amount > 0).map(row => row.name);
+  const keptAt = (places.data?.stock_places?.places ?? []).filter(row => row.amount > 0).map(row => row.name);
 
   const go = async (to: Exclude<TeaPlace, 'sample'>) => {
     if (busy.current || to === place) return;

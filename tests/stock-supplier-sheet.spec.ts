@@ -96,7 +96,7 @@ test.describe('Stock opens the supplier sheet from the supplier name', () => {
     const errors: string[] = [];
     page.on('pageerror', e => errors.push(e.message));
     const seen = await prepare(page);
-    await page.goto('/admin/stock', { waitUntil: 'domcontentloaded' });
+    await page.goto('/admin/stock?fold=-', { waitUntil: 'domcontentloaded' });
 
     const row = page.locator('tr[data-product-id="test-product-1"]');
     await row.getByRole('button', { name: 'Open supplier Master Bo' }).click();
@@ -131,7 +131,7 @@ test.describe('Stock opens the supplier sheet from the supplier name', () => {
     const errors: string[] = [];
     page.on('pageerror', e => errors.push(e.message));
     const seen = await prepare(page);
-    await page.goto('/admin/stock', { waitUntil: 'domcontentloaded' });
+    await page.goto('/admin/stock?fold=-', { waitUntil: 'domcontentloaded' });
 
     await page.evaluate(async () => {
       const { useAppStore } = await import('/src/lib/store.ts');
@@ -239,8 +239,7 @@ test('typing a supplier spelling in one tea does not silently create or assign a
   await page.goto('/admin/stock?fold=-');
   const row = page.locator('tr[data-product-id="test-product-1"]');
   await row.getByRole('button', { name: 'Open Green Test Tea 01 editor', exact: true }).click();
-  // A tea opens in the left rail now; Everything else opens the full page, whose first part holds the supplier.
-  await page.getByRole('button', { name: /Everything else/ }).click();
+  // The panel is one page in parts now; the supplier sits in its first part, The tea.
   const picker = page.getByRole('textbox', { name: 'Supplier for this tea', exact: true });
   await expect(picker).toHaveValue('Master Bo');
   await picker.fill('Mastre Bo');
@@ -281,7 +280,7 @@ test('Stock shortcuts, smaller view menu and missing suppliers remain connected'
   await expect(page.locator('[data-stock-group="Unknown supplier"]')).toBeVisible();
   const views = page.getByRole('combobox', { name: 'Show teas', exact: true });
   await expect(views.getByRole('option', { name: 'Drafts', exact: true })).toHaveCount(1);
-  await expect(views.locator('option')).toHaveCount(19);
+  await expect(views.locator('option')).toHaveCount(17);
   await page.getByRole('combobox', { name: 'Tea type', exact: true }).selectOption(shelf[0].type);
   await expect(page.locator('tr[data-product-id]')).toHaveCount(1);
   await page.getByRole('combobox', { name: 'Supplier', exact: true }).selectOption('Master Bo');

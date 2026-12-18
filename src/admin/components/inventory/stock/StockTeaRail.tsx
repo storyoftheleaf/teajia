@@ -54,7 +54,7 @@ export function StockTeaRail({ tea, back, supplierCode, order, onOpen, onClose, 
   const missing = teaMissingItems(tea, getTeaReadiness(tea).missing);
   // Where it is kept, from the same read the Place switch and Change stock use.
   const places = useQuery({ queryKey: stockPlacesKey(tea.id), queryFn: () => api.stockPlaces.forProduct(tea.id), enabled: !ware && !!tea.stockVerifiedAt, staleTime: 60_000 });
-  const keptAt = (places.data?.stock_places.places ?? []).filter(row => row.amount > 0).map(row => row.name).join(', ');
+  const keptAt = (places.data?.stock_places?.places ?? []).filter(row => row.amount > 0).map(row => row.name).join(', ');
   const subline = [tea.chineseName, tea.year].filter(Boolean).join(' · ');
 
   const line = (label: string, value: ReactNode, open?: (event: MouseEvent<HTMLButtonElement>) => void, note?: ReactNode) => (
