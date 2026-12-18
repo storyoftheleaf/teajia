@@ -206,7 +206,7 @@ export const StockMovementPanel: React.FC<StockMovementPanelProps> = ({
   // Reads that follow a save run behind the screen: the panel is free the moment
   // the write is in, never held while every commerce list reloads.
   const refreshAfterSave = () => {
-    void refreshCommerceQueries(queryClient, accountId, { shelfRowsReconciled: true });
+    void refreshCommerceQueries(queryClient, accountId, { shelfRowsReconciled: true }).catch(() => undefined);
     void queryClient.invalidateQueries({ queryKey: stockPlacesKey(product.id) });
     void queryClient.invalidateQueries({ queryKey: ['stock_ledger', product.id] });
   };
@@ -253,11 +253,12 @@ export const StockMovementPanel: React.FC<StockMovementPanelProps> = ({
       setPending(intent);
       const result = await api.stockMovements.create(intent.productId, intent.body, { callerRefreshesCommerce: true });
       sessionStorage.removeItem(requestScope);
-      if (scopeRef.current !== requestScope) return;
-      setPending(null);
+      // The shelf was moved ahead of the save, so it is settled even if the panel has since moved on.
       onRecorded(Number(result.after_balance), movementUnit, result.destination_product_id
         ? { id: String(result.destination_product_id), afterBalance: Number(result.destination_after_balance) }
         : undefined);
+      if (scopeRef.current !== requestScope) return;
+      setPending(null);
       setCurrentBalance(Number(result.after_balance));
       if (predicted === null) { setQuantity(''); setNote(''); setReference(''); setBalance(String(place ? Number(balance) : result.after_balance)); }
       else if (!place && Number(result.after_balance) !== predicted) setBalance(String(result.after_balance));
@@ -266,7 +267,11 @@ export const StockMovementPanel: React.FC<StockMovementPanelProps> = ({
       // the shelf, so the full shelf is not read again; its dependents still are.
       refreshAfterSave();
     } catch (caught: any) {
-      if (scopeRef.current !== requestScope) return;
+      if (scopeRef.current !== requestScope) {
+        // The panel moved on: the shelf still gets its old figure back.
+        if (predicted !== null) onOptimistic?.(before.balance, movementUnit, destination ? { id: destination.id, afterBalance: destinationBefore } : undefined);
+        return;
+      }
       putBack();
       if (caught instanceof ApiError && [400,403,404].includes(caught.status)) { sessionStorage.removeItem(requestScope); setPending(null); }
       if (caught instanceof ApiError && caught.status === 409 && Number.isFinite(Number(caught.data?.current_balance))) {
