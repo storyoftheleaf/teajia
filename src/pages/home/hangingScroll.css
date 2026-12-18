@@ -96,12 +96,20 @@
 /* The ending is on the same wall, on the scroll's own axis, one line under its roller. */
 .hs-desk .hs-end { position: relative; z-index: 5; margin-top: calc(var(--hs-l) - var(--hs-tail)); padding: 0 0 calc(var(--hs-l) * 3) var(--teajia-sidebar-w, 0px); }
 
-/* ══ Phone ══ one long scroll that moves with the page. */
-.hs-ph { --hs-w: min(82vw, 420px); --hs-ratio: 3.1389; --hs-dim: .46; --hs-spot-size: 125% 21%; --hs-pool-size: 95% 13%; }
+/* ══ Phone ══ one long scroll, held in the window and drawn up one character at a time. At the start the first
+   character sits a third of the way down the window with room for its words; at the end the bottom roller rests
+   just above the bar (--hs-foot), and the ending follows one half line under it. */
+.hs-ph { --hs-w: min(82vw, 420px); --hs-ratio: 2.8778; --hs-dim: .46; --hs-spot-size: 125% 21%; --hs-pool-size: 95% 13%;
+  --hs-foot: calc(96px + env(safe-area-inset-bottom, 0px));
+  --hs-y0: max(calc(var(--hs-top) + var(--space-2)), calc(35svh - var(--hs-h) * .186));
+  --hs-y1: calc(100svh - var(--hs-foot) - var(--hs-bot) - var(--hs-h)); }
 .hs-ph .hs-house { padding: calc(var(--hs-l) * 3) var(--space-6) calc(var(--hs-l) * 2); }
 .hs-ph .hs-house .hs-entry { font-size: var(--fs-ui-24); line-height: calc(var(--hs-l) * 1.25); }
-.hs-ph .hs-scroll { margin: calc(var(--hs-top) + var(--hs-l)) auto 0; }
-.hs-ph .hs-end { padding-top: calc(var(--hs-bot) + var(--hs-l) * .5); padding-left: var(--space-6); padding-right: var(--space-6); }
+.hs-ph .hs-track { height: 340svh; }
+.hs-ph .hs-scroll { position: absolute; top: 0; left: calc(50% - var(--hs-w) / 2); will-change: transform;
+  transform: translate3d(0, calc(var(--hs-y0) + (var(--hs-y1) - var(--hs-y0)) * var(--hs-pos)), 0); }
+.hs-ph .hs-end { position: relative; z-index: 5; margin-top: calc(var(--hs-l) * .5 - var(--hs-foot));
+  padding-left: var(--space-6); padding-right: var(--space-6); }
 /* A meaning written on the paper directly under its character and centred on it, over the ghost of the next:
    ink over a breath of clean paper. The characters sit on the sheet's middle, so the words centre on it too. */
 .hs-over { position: absolute; left: 11.5%; right: 11.5%; opacity: 0; transition: opacity .9s ease; text-align: center; }
@@ -154,6 +162,9 @@
 .hs-still .hs-pool { display: none; }
 .hs-still .hs-stage { position: relative; }
 .hs-still .hs-desk .hs-stage { height: calc(var(--hs-y0) + var(--hs-h) + var(--hs-bot) + var(--hs-tail)); min-height: 100vh; }
+.hs-still .hs-ph .hs-stage { height: auto; }
+.hs-still .hs-ph .hs-scroll { position: relative; left: auto; transform: none; margin: calc(var(--hs-top) + var(--hs-l)) auto 0; }
+.hs-still .hs-ph .hs-end { margin-top: 0; padding-top: calc(var(--hs-bot) + var(--hs-l) * .5); }
 .hs-still .hs-over { transition: none; }
 @media (prefers-reduced-motion: reduce) {
   .hs-motto > span, .hs-desk .hs-mean-in { opacity: 1 !important; transform: none !important; transition: none !important; }
