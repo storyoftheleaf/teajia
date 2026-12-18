@@ -39,6 +39,13 @@ import { looksLikePhoto, pastedPhotos, prepareFacePhoto } from './facePhotoFile'
 interface Placed { vendorId: string; vendorName: string; previous: string | null; previousOriginal: string | null; face?: LooseFace }
 
 let faceKeySeq = 0;
+/**
+ * The faces still to place, kept for the whole visit rather than the screen
+ * (Adrian, 2026-12-18: "then I go into the vendor, the images disappear. When
+ * I go back... that should stay open until they're all placed"). Opening a
+ * vendor and coming back finds the tray as it was; a reload starts empty.
+ */
+let trayFaces: LooseFace[] = [];
 const FACE_DRAG_TYPE = 'application/x-teajia-face';
 
 export const VendorFaceGallery: React.FC<{ vendors: FaceVendor[] }> = ({ vendors }) => {
@@ -46,7 +53,8 @@ export const VendorFaceGallery: React.FC<{ vendors: FaceVendor[] }> = ({ vendors
   const missingFaces = vendors.filter(v => !v.hasFace).length;
   const refresh = useRefreshVendorFaces();
 
-  const [loose, setLoose] = useState<LooseFace[]>([]);
+  const [loose, setLoose] = useState<LooseFace[]>(() => trayFaces);
+  useEffect(() => { trayFaces = loose; }, [loose]);
   const [held, setHeld] = useState<string | null>(null);
   const [savingOn, setSavingOn] = useState<string | null>(null);
   const [overVendor, setOverVendor] = useState<string | null>(null);
@@ -54,10 +62,7 @@ export const VendorFaceGallery: React.FC<{ vendors: FaceVendor[] }> = ({ vendors
   const [last, setLast] = useState<Placed | null>(null);
   const [error, setError] = useState('');
   const fileInput = useRef<HTMLInputElement>(null);
-  const looseRef = useRef(loose);
-  looseRef.current = loose;
-
-  useEffect(() => () => { looseRef.current.forEach(f => URL.revokeObjectURL(f.preview)); }, []);
+  // The tray's previews stay alive while the faces wait in it; each is revoked when its face is placed or removed.
 
   const [reading, setReading] = useState(0);
   const addFiles = useCallback(async (files: FileList | File[] | null | undefined) => {
