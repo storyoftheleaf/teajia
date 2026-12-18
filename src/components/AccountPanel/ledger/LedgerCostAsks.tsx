@@ -14,6 +14,7 @@ import { TeaChestMoneyFields, emptyMoneyFields, type MoneyFieldsValue } from '..
 import { LedgerAsk, LedgerTile } from './ledgerParts';
 
 const fetchNeedsCost = (): Promise<NeedsCost> => authedFetch(`${API_URL}/api/inventory/needs-cost`);
+const FIRST_SHOWN = 3;
 const FIELD = 'h-8 w-full rounded border border-tea-border bg-tea-bg px-2 font-sans text-ui-13 text-tea-text focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold';
 
 function CostForm({ tea, onDone }: { tea: NeedsCost['teas'][number]; onDone: () => void }) {
@@ -60,13 +61,26 @@ function CostAsk({ tea }: { tea: NeedsCost['teas'][number] }) {
 /** The teas waiting on their cost, for the shop's owner. Nothing shows when none wait. */
 export function LedgerCostAsks() {
   const needs = useQuery({ queryKey: NEEDS_COST_KEY, queryFn: fetchNeedsCost, retry: false, staleTime: 60_000 });
+  const [showAll, setShowAll] = React.useState(false);
   const teas = needs.data?.teas ?? [];
   if (teas.length === 0) return null;
-  const more = (needs.data?.total ?? 0) - teas.length;
+  const total = Math.max(needs.data?.total ?? 0, teas.length);
+  // Three in view, the rest folded under one line, so a long list of teas
+  // without a cost does not push everything else down the page.
+  const shown = showAll ? teas : teas.slice(0, FIRST_SHOWN);
+  const folded = teas.length - shown.length;
+  const elsewhere = total - teas.length;
   return (
     <ul className="m-0 list-none p-0" data-block="needs-cost">
-      {teas.map(tea => <CostAsk key={tea.id} tea={tea} />)}
-      {more > 0 && <li className="mt-2 px-1 font-sans text-ui-12 text-tea-text-sec">{more} more teas without a cost in Stock</li>}
+      {shown.map(tea => <CostAsk key={tea.id} tea={tea} />)}
+      {folded > 0 && (
+        <li className="mt-2 px-1">
+          <button type="button" onClick={() => setShowAll(true)} className="tap-target font-sans text-ui-12 text-tea-text-sec hover:text-tea-gold">
+            {folded} more {folded === 1 ? 'tea' : 'teas'} without a cost
+          </button>
+        </li>
+      )}
+      {showAll && elsewhere > 0 && <li className="mt-2 px-1 font-sans text-ui-12 text-tea-text-sec">{elsewhere} more in Stock</li>}
     </ul>
   );
 }
