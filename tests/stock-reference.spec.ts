@@ -56,6 +56,8 @@ test('Stock reference cards resize and persist naming and photos, and continue a
     if (path === '/api/rates') return route.fulfill({ json: [{ currency: 'USD', rate_to_usd: 1 }, { currency: 'Yuan', rate_to_usd: 7 }] });
     if (path === '/api/compass/entries') return route.fulfill({ json: { entries: [] } });
     if (path === '/api/user/favorites') return route.fulfill({ json: { favorites: [] } });
+    // The ledger answers an object; a bare [] has an .entries method and breaks the recent lines.
+    if (path === '/api/stock-ledger') return route.fulfill({ json: { entries: [], total: 0 } });
     return route.fulfill({ json: [] });
   });
 
@@ -74,7 +76,7 @@ test('Stock reference cards resize and persist naming and photos, and continue a
   await expect(row.locator('[data-stock-column=productName] [data-stock-inline-year]')).toContainText('2004');
   await expect(row.locator('[data-stock-column=year]')).toHaveCount(0);
   await expect(row.locator('[data-stock-column=stockGrams]')).toHaveCSS('text-align', 'right');
-  await expect(row.getByRole('button', { name: 'House name for Cloud Oolong', exact: true })).toHaveText('Unnamed');
+  await expect(row.getByRole('button', { name: 'House name for Cloud Oolong', exact: true })).toHaveText('add a name');
   const stockWidth = (await row.locator('[data-stock-column=stockGrams]').boundingBox())!.width;
   // Beside the supplier rail (768px up) Origin folds away below 1024, so the name takes the width.
   expect((await row.locator('[data-stock-column=productName]').boundingBox())!.width).toBeGreaterThan(stockWidth * 2);
@@ -93,8 +95,9 @@ test('Stock reference cards resize and persist naming and photos, and continue a
   const viewBar = page.getByTestId('inventory-purpose-row');
   await expect(viewBar.getByRole('combobox')).toHaveCount(4);
   await expect(viewBar).not.toContainText('Flagged');
-  await viewBar.getByLabel('Show teas', { exact: true }).selectOption({ label: 'Shop stock' });
-  await expect(viewBar.getByLabel('Show teas', { exact: true })).toHaveValue('default-forsale');
+  // Shop stock moved to the Show switch (Private · Shop · Published); the menu keeps the rest.
+  await viewBar.getByLabel('Show teas', { exact: true }).selectOption({ label: 'Low stock' });
+  await expect(viewBar.getByLabel('Show teas', { exact: true })).toHaveValue('default-low-stock-action');
   await viewBar.getByLabel('Show teas', { exact: true }).selectOption({ label: 'All' });
   await page.getByRole('button', { name: 'View options', exact: true }).click();
   const viewSheet = page.getByRole('dialog', { name: 'View options', exact: true });
@@ -243,7 +246,7 @@ test('Stock reference cards resize and persist naming and photos, and continue a
   await expect(photos.getByLabel('Take product photo')).toHaveAttribute('capture', 'environment');
   await expect(photos.getByLabel('Choose product photo')).not.toHaveAttribute('capture');
   const picker = page.waitForEvent('filechooser');
-  await photos.getByRole('button', { name: 'Photo library', exact: true }).click();
+  await photos.getByRole('button', { name: 'Add a photo', exact: true }).click();
   await (await picker).setFiles({ name: 'tea.png', mimeType: 'image/png', buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64') });
   // Every added photo opens in the one shared photo editor first (2026-11-25);
   // nothing uploads until it is saved there.
