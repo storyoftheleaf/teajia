@@ -3,6 +3,7 @@ import { CapturePhotoImage, getStockCapturePhotoId, useCapturePhotoUrl } from '.
 import { VendorFace } from '../../components/vendors/VendorFace';
 import { VendorFaceSheet, VendorFacesButton } from '../../components/vendors/VendorFaceSheet';
 import { toFaceVendor } from '../../components/vendors/vendorFaces';
+import { pickerListFor, useSupplierKinds } from '../../components/vendors/supplierKinds';
 import { capturePhotoApi } from '../../lib/capturePhotoApi';
 import { enteredYear } from '../enteredYear';
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
@@ -280,10 +281,15 @@ export const GhostSelect = ({ value, onSave, options, className = '', ariaLabel,
   );
 };
 
-export const VendorPicker = ({ value, onChange, productId, className }: {
+export const VendorPicker = ({ value, onChange, productId, className, product }: {
   value: string; onChange: (name: string) => void; productId?: string; className?: string;
+  /** The product being given a supplier: a piece lists teaware sellers, a tea tea sellers (private tea adds the cabinet's). */
+  product?: Pick<Product, 'type' | 'inventoryPurpose' | 'isSample' | 'isPersonal'>;
 }) => {
-  const { data: customers = [], refetch: refetchCustomers } = useCustomers();
+  const { data: allCustomers = [], refetch: refetchCustomers } = useCustomers();
+  const kinds = useSupplierKinds();
+  const { list, cabinet } = pickerListFor(product);
+  const customers = useMemo(() => kinds.filter(allCustomers, list, { cabinet, keep: value }), [kinds, allCustomers, list, cabinet, value]);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState(value);
   const [vendorError, setVendorError] = useState('');
@@ -325,7 +331,7 @@ export const VendorPicker = ({ value, onChange, productId, className }: {
     return () => document.removeEventListener('mousedown', handler);
   }, []);
 
-  const isNew = query.trim() && !vendors.some(v => v.toLowerCase() === query.trim().toLowerCase());
+  const isNew = query.trim() && !allCustomers.some(c => c.tags?.includes('vendor') && c.name.toLowerCase() === query.trim().toLowerCase());
 
   const handleSelectVendor = async (name: string) => {
     if (/\p{Script=Han}/u.test(name)) { setVendorError('Use an English supplier name. Keep Chinese in the supplier’s Chinese name field.'); return; }
@@ -333,7 +339,7 @@ export const VendorPicker = ({ value, onChange, productId, className }: {
     onChange(name);
     setOpen(false);
     if (!name) return;
-    let vendorCustomer = customers.find(c => c.name.toLowerCase() === name.toLowerCase());
+    let vendorCustomer = allCustomers.find(c => c.name.toLowerCase() === name.toLowerCase());
     if (!vendorCustomer) {
       try {
         const created = await api.customers.create({ name, tags: ['vendor'] });
@@ -1521,7 +1527,7 @@ const ProductEditPanelImpl: React.FC<ProductEditPanelProps> = ({
                 <TeaLine label="Region"><GhostInput ariaLabel="Region" placeholder="Add" align="right" value={product.originRegion || ''} onSave={(val) => persistField(product.id, 'originRegion', val)} /></TeaLine>
               </div>
               <TeaLine label="From">
-                <VendorPicker value={product.vendor || ''} productId={product.id} onChange={(val) => handleUpdate(product.id, 'vendor', val)} className="w-full bg-transparent border-0 text-right text-ui-15 text-admin-text outline-none" />
+                <VendorPicker value={product.vendor || ''} productId={product.id} product={product} onChange={(val) => handleUpdate(product.id, 'vendor', val)} className="w-full bg-transparent border-0 text-right text-ui-15 text-admin-text outline-none" />
               </TeaLine>
               {sharedRecordId && <StockPathLine product={product} entryId={sharedRecordId} />}
               <div className="tea-page-note flex flex-wrap gap-x-4 gap-y-1">

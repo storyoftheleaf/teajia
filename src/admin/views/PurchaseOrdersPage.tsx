@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ShoppingBag, Plus, ChevronDown, Loader2, X, Trash2 } from 'lucide-react';
 import { api, PurchaseOrder } from '../../lib/api';
 import { useProducts, useCustomers } from '../hooks/useAdminData';
+import { useSupplierKinds } from '../../components/vendors/supplierKinds';
 import { useToast } from '../components/Toast';
 import { IncomingReceiptsPanel } from '../components/inventory/IncomingReceiptsPanel';
 import { PurchaseTrackingView } from '../components/inventory/PurchaseTrackingView';
@@ -51,6 +52,10 @@ const NewPoForm: React.FC<{ onClose: () => void; onSubmit: (data: Parameters<typ
   const { data: products = [] } = useProducts();
   const { data: customers = [] } = useCustomers();
   const vendors = customers.filter(c => c.tags?.includes('vendor'));
+  // Tea sellers and teaware sellers apart (Adrian, 2026-12-18); the cabinet's people are not sellers.
+  const kinds = useSupplierKinds();
+  const teaSellers = kinds.filter(vendors, 'tea');
+  const teawareSellers = kinds.filter(vendors, 'teaware');
 
   const [vendorId, setVendorId] = useState('');
   const [vendorName, setVendorName] = useState('');
@@ -138,9 +143,12 @@ const NewPoForm: React.FC<{ onClose: () => void; onSubmit: (data: Parameters<typ
               {vendors.length > 0 ? (
                 <select id="order-supplier" value={vendorId} onChange={e => handleVendorChange(e.target.value)} className={inputCls}>
                   <option value="">Select supplier…</option>
-                  {vendors.map(v => (
-                    <option key={v.id} value={v.id}>{v.name}</option>
-                  ))}
+                  <optgroup label="Tea">
+                    {teaSellers.map(v => <option key={v.id} value={v.id}>{v.name}</option>)}
+                  </optgroup>
+                  {teawareSellers.length > 0 && <optgroup label="Teaware">
+                    {teawareSellers.map(v => <option key={`ware-${v.id}`} value={v.id}>{v.name}</option>)}
+                  </optgroup>}
                 </select>
               ) : (
                 <input id="order-supplier" type="text" value={vendorName} onChange={e => setVendorName(e.target.value)} placeholder="Supplier name" className={inputCls} required />

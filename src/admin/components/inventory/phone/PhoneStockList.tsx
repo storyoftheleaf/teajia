@@ -233,6 +233,8 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
   // Folding the rail (Adrian, 2026-11-29): open, a quiet "Hide" heads it;
   // folded, a flat strip runs the whole height of the list's left edge, with an
   // arrow and the grouping's name written down it; the whole strip opens the rail.
+  // The Wares side counts pieces, the Tea side teas.
+  const countWord = (n: number) => ware ? (n === 1 ? 'piece' : 'pieces') : (n === 1 ? 'tea' : 'teas');
   const railWord = groupBy === 'vendor' ? 'suppliers' : groupBy === 'type' ? 'kinds' : 'stages';
   const railToggle = rooms ? <button type="button" onClick={toggleRail} aria-expanded={!railClosed}
     aria-label={railClosed ? `Show ${railWord}` : `Hide ${railWord}`} title={railClosed ? `Show ${railWord}` : `Hide ${railWord}`}
@@ -245,11 +247,11 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
       {rooms && railClosed && railToggle}
       {strip && <nav aria-label="Groups" data-testid="stock-phone-strip" className="stock-phone-strip hide-scrollbar-always">
         {railToggle}
-        <Button variant="plain" type="button" aria-pressed={everyTea} aria-label={`All, ${products.length} teas`} onClick={() => { setRoom(null); setFocusedId(null); }}><span>All</span><span>{products.length} {products.length === 1 ? 'tea' : 'teas'}</span></Button>
+        <Button variant="plain" type="button" aria-pressed={everyTea} aria-label={`All, ${products.length} ${countWord(products.length)}`} onClick={() => { setRoom(null); setFocusedId(null); }}><span>All</span><span>{products.length} {countWord(products.length)}</span></Button>
         {groups.map(group => <Button key={group.key} variant="plain" type="button" aria-pressed={activeRoom === group.key} {...reorder.itemProps(group.key)}
-          aria-label={`${group.label}, ${group.count} ${group.count === 1 ? 'tea' : 'teas'}${group.low > 0 ? `, ${group.low} low` : ''}`}
+          aria-label={`${group.label}, ${group.count} ${countWord(group.count)}${group.low > 0 ? `, ${group.low} low` : ''}`}
           onClick={() => { setRoom(group.key); setFocusedId(null); }}>
-          <span data-long={group.label.length > RAIL_FIT_CHARS ? '' : undefined}>{group.label}</span><span>{group.count} {group.count === 1 ? 'tea' : 'teas'}{group.low > 0 && <> · <em>{group.low} low</em></>}</span>
+          <span data-long={group.label.length > RAIL_FIT_CHARS ? '' : undefined}>{group.label}</span><span>{group.count} {countWord(group.count)}{group.low > 0 && <> · <em>{group.low} low</em></>}</span>
         </Button>)}
       </nav>}
       <div className="stock-phone-room">
