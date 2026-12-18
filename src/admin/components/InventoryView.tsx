@@ -57,7 +57,7 @@ import { StockLedgerPanel } from './StockLedgerPanel';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
 import { StockLayoutChoice, SupplierFace, moveTeaToSupplier, teaDropTarget } from './inventory/stock/StockHeadParts';
 import { useStockKeys, useStockUndo } from './inventory/stock/stockKeys';
-import { commandKey, useShortcuts } from '../../lib/shortcuts';
+import { commandKey, isTyping, useShortcuts } from '../../lib/shortcuts';
 import { teaShortCodeOf, useSupplierCodes } from '../hooks/useTeaShortCode';
 import { TeaDetailsModal } from './TeaDetailsModal';
 import { ContentLinksEditor } from './ContentLinksEditor';
@@ -1720,9 +1720,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
       if (e.key === 'Escape') { setPanelProduct(null); e.preventDefault(); return; }
       // Never steal arrow keys while the user is typing in a field, they need
       // them to move the text cursor (e.g. editing a stock value in the panel).
-      const t = e.target as HTMLElement | null;
-      const typing = !!t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
-      if (typing) return;
+      if (isTyping(e.target)) return;
       const goTo = (next: Product | undefined) => {
         if (!next) return;
         setPanelProduct(next);

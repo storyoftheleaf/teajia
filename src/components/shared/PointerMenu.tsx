@@ -51,7 +51,7 @@ export function PointerMenu({ at, label, items, onClose, testId = 'pointer-menu'
       const next = event.key === 'ArrowDown' ? (at + 1) % lines.length : (at - 1 + lines.length) % lines.length;
       lines[next]?.focus();
     };
-    const scroll = () => onClose();
+    const scroll = (event: Event) => { if (!ref.current?.contains(event.target as Node)) onClose(); };
     window.addEventListener('pointerdown', away, true);
     window.addEventListener('keydown', keys, true);
     window.addEventListener('wheel', scroll, { passive: true });
