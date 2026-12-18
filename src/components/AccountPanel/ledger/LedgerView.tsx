@@ -161,6 +161,8 @@ function upcomingTables(tables: HostedTableSummary[]): HostedTableSummary[] {
     .sort((a, b) => (a.event_date < b.event_date ? -1 : 1));
 }
 
+const NEED_COLS: Record<number, string> = { 1: 'lg:grid-cols-1', 2: 'lg:grid-cols-2', 3: 'lg:grid-cols-3' };
+
 export const LedgerView: React.FC<LedgerViewProps> = props => {
   const {
     user, avatarDataUrl, onAvatarClick, hasManageRoom, manageEntryPath, manageRooms = [], isPlatformOwner,
@@ -673,7 +675,9 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
 
       {needGroups.length > 0 && (
         <LedgerSection id="needs" title="Needs you" className="pb-2">
-          <div className="lg:grid lg:grid-cols-3 lg:items-start lg:gap-x-10" data-column="needs">{needGroups}</div>
+          {/* As many columns as there are groups, so two groups share the width
+              rather than leaving a third column empty and cutting names short. */}
+          <div className={`lg:grid lg:items-start lg:gap-x-10 ${NEED_COLS[needGroups.length] ?? 'lg:grid-cols-3'}`} data-column="needs">{needGroups}</div>
         </LedgerSection>
       )}
 

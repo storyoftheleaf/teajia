@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { CountFreshness } from './CountFreshness';
-import { Loader2, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAppStore } from '../../../lib/store';
 import { refreshCommerceQueries } from '../../../lib/refreshCommerce';
@@ -51,11 +51,16 @@ export interface StockMovementPanelProps {
   trigger?: HTMLElement | null;
   onClose: () => void;
   onRecorded: (afterBalance: number, unit: 'g' | 'unit', destination?: { id: string; afterBalance: number }) => void;
+  /** Shows a change on the screen the moment it is confirmed, before the save
+   * lands, and again with the old figure if the save is refused (Adrian,
+   * 2026-12-18: "confirm 130 gram ... froze for a while"). onRecorded still
+   * follows with the server's figure once the save is in. */
+  onOptimistic?: (afterBalance: number, unit: 'g' | 'unit', destination?: { id: string; afterBalance: number }) => void;
   initialMovementType?: MovementType;
 }
 
 export const StockMovementPanel: React.FC<StockMovementPanelProps> = ({
-  product, products, trigger, onClose, onRecorded, initialMovementType = 'recount',
+  product, products, trigger, onClose, onRecorded, onOptimistic, initialMovementType = 'recount',
 }) => {
   const queryClient = useQueryClient();
   const accountId = useAppStore(state => state.activeAccountId);
@@ -198,6 +203,14 @@ export const StockMovementPanel: React.FC<StockMovementPanelProps> = ({
     }
   };
 
+  // Reads that follow a save run behind the screen: the panel is free the moment
+  // the write is in, never held while every commerce list reloads.
+  const refreshAfterSave = () => {
+    void refreshCommerceQueries(queryClient, accountId, { shelfRowsReconciled: true }).catch(() => undefined);
+    void queryClient.invalidateQueries({ queryKey: stockPlacesKey(product.id) });
+    void queryClient.invalidateQueries({ queryKey: ['stock_ledger', product.id] });
+  };
+
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();
     if (mode === 'move') { await submitMove(); return; }
@@ -206,45 +219,66 @@ export const StockMovementPanel: React.FC<StockMovementPanelProps> = ({
     const requestScope = storageKey;
     setSaving(true);
     setError('');
+    const intent: PendingMovement = pending || {productId:product.id, body:{
+      movement_type: movementType,
+      unit: movementUnit,
+      expected_balance: current,
+      idempotency_key: idempotencyKey,
+      ...(movementType === 'recount' ? { balance: next } : { quantity: amount }),
+      ...(movementType === 'transfer' ? { destination_product_id: destinationId } : {}),
+      ...(note.trim() ? { note: note.trim() } : {}),
+      ...(reference.trim() ? { source_invoice_number: reference.trim() } : {}),
+      ...(place ? { place_id: place.id, ...(movementType === 'recount' ? { place_balance: Number(balance) } : {}) } : {}),
+    }};
+    // The screen moves first: the new figure shows and the form clears now; the
+    // save follows. A refusal puts back the old figure and the typed values.
+    const before = { balance: current, quantity, balanceText: balance, note, reference };
+    const destination = movementType === 'transfer' ? products.find(candidate => candidate.id === destinationId) : undefined;
+    const destinationBefore = destination ? Number(movementUnit === 'unit' ? destination.quantityUnits || 0 : destination.stockGrams || 0) : 0;
+    const predicted = !pending && Number.isFinite(next) ? next : null;
+    if (predicted !== null) {
+      onOptimistic?.(predicted, movementUnit, destination ? { id: destination.id, afterBalance: destinationBefore + amount } : undefined);
+      setCurrentBalance(predicted);
+      setQuantity(''); setNote(''); setReference('');
+      setBalance(String(place ? Number(balance) : predicted));
+    }
+    const putBack = () => {
+      if (predicted === null) return;
+      onOptimistic?.(before.balance, movementUnit, destination ? { id: destination.id, afterBalance: destinationBefore } : undefined);
+      setCurrentBalance(before.balance);
+      setQuantity(before.quantity); setBalance(before.balanceText); setNote(before.note); setReference(before.reference);
+    };
     try {
-      const intent: PendingMovement = pending || {productId:product.id, body:{
-        movement_type: movementType,
-        unit: movementUnit,
-        expected_balance: current,
-        idempotency_key: idempotencyKey,
-        ...(movementType === 'recount' ? { balance: next } : { quantity: amount }),
-        ...(movementType === 'transfer' ? { destination_product_id: destinationId } : {}),
-        ...(note.trim() ? { note: note.trim() } : {}),
-        ...(reference.trim() ? { source_invoice_number: reference.trim() } : {}),
-        ...(place ? { place_id: place.id, ...(movementType === 'recount' ? { place_balance: Number(balance) } : {}) } : {}),
-      }};
       sessionStorage.setItem(requestScope, JSON.stringify(intent));
       setPending(intent);
       const result = await api.stockMovements.create(intent.productId, intent.body, { callerRefreshesCommerce: true });
       sessionStorage.removeItem(requestScope);
-      if (scopeRef.current !== requestScope) return;
-      setPending(null);
+      // The shelf was moved ahead of the save, so it is settled even if the panel has since moved on.
       onRecorded(Number(result.after_balance), movementUnit, result.destination_product_id
         ? { id: String(result.destination_product_id), afterBalance: Number(result.destination_after_balance) }
         : undefined);
+      if (scopeRef.current !== requestScope) return;
+      setPending(null);
       setCurrentBalance(Number(result.after_balance));
+      if (predicted === null) { setQuantity(''); setNote(''); setReference(''); setBalance(String(place ? Number(balance) : result.after_balance)); }
+      else if (!place && Number(result.after_balance) !== predicted) setBalance(String(result.after_balance));
+      setIdempotencyKey(crypto.randomUUID());
       // onRecorded has just reconciled this tea (and a transfer's destination) into
       // the shelf, so the full shelf is not read again; its dependents still are.
-      await refreshCommerceQueries(queryClient, accountId, { shelfRowsReconciled: true });
-      await queryClient.invalidateQueries({ queryKey: stockPlacesKey(product.id) });
-      await queryClient.invalidateQueries({ queryKey: ['stock_ledger', product.id] });
-      setQuantity('');
-      setNote('');
-      setReference('');
-      setBalance(String(place ? Number(balance) : result.after_balance));
-      setIdempotencyKey(crypto.randomUUID());
+      refreshAfterSave();
     } catch (caught: any) {
-      if (scopeRef.current !== requestScope) return;
+      if (scopeRef.current !== requestScope) {
+        // The panel moved on: the shelf still gets its old figure back.
+        if (predicted !== null) onOptimistic?.(before.balance, movementUnit, destination ? { id: destination.id, afterBalance: destinationBefore } : undefined);
+        return;
+      }
+      putBack();
       if (caught instanceof ApiError && [400,403,404].includes(caught.status)) { sessionStorage.removeItem(requestScope); setPending(null); }
       if (caught instanceof ApiError && caught.status === 409 && Number.isFinite(Number(caught.data?.current_balance))) {
         sessionStorage.removeItem(requestScope); setPending(null);
         const latest = Number(caught.data?.current_balance);
         setCurrentBalance(latest);
+        onOptimistic?.(latest, movementUnit);
         setIdempotencyKey(crypto.randomUUID());
         setError(`Stock changed to ${latest}${unit}. Review and retry.`);
       } else {
@@ -261,9 +295,7 @@ export const StockMovementPanel: React.FC<StockMovementPanelProps> = ({
     setCurrentBalance(afterBalance);
     setBalance(String(afterBalance));
     setIdempotencyKey(crypto.randomUUID());
-    await refreshCommerceQueries(queryClient, accountId, { shelfRowsReconciled: true });
-    await queryClient.invalidateQueries({ queryKey: stockPlacesKey(product.id) });
-    await queryClient.invalidateQueries({ queryKey: ['stock_ledger', product.id] });
+    refreshAfterSave();
   };
 
   const name = product.givenName || product.productName;
@@ -271,7 +303,7 @@ export const StockMovementPanel: React.FC<StockMovementPanelProps> = ({
     ? (place ? `What's at ${place.name} now?` : "What's on the shelf now?")
     : mode === 'out' ? 'How much went out?' : mode === 'move' ? 'How much moved?' : 'How much came in?';
   const fieldLabel = counting ? (place ? `Now at ${place.name}` : 'New balance') : 'Quantity';
-  const primary = mode === 'move' ? `Move${quantity && Number.isFinite(amount) ? ` ${amount} ${unitWord}` : ''}` : pending ? 'Retry original movement'
+  const primary = saving ? 'Saving…' : mode === 'move' ? `Move${quantity && Number.isFinite(amount) ? ` ${amount} ${unitWord}` : ''}` : pending ? 'Retry original movement'
     : counting ? (Number.isFinite(next) && next === current ? `Confirm ${current} ${unitWord}` : `Save ${Number.isFinite(next) && balance.trim() !== '' ? `${place ? balance : next} ${unitWord}` : ''}`.trim())
       : `${mode === 'out' ? 'Take out' : 'Add'}${quantity && Number.isFinite(amount) ? ` ${amount} ${unitWord}` : ''}`;
   const tile = (selected: boolean) => `tap-target flex min-w-0 flex-1 flex-col items-start justify-center basis-[8rem] rounded-md border px-3 py-2 text-left transition-colors ${selected ? 'border-tea-gold bg-tea-accent-sub' : 'border-tea-border hover:border-tea-gold'}`;
@@ -410,7 +442,7 @@ export const StockMovementPanel: React.FC<StockMovementPanelProps> = ({
             <div className="mt-auto flex justify-between items-center pt-2">
               <button type="button" onClick={onClose} className="tap-target text-ui-13 text-tea-text-sec hover:text-tea-text">Cancel</button>
               <button type="submit" disabled={mode === 'move' ? !canMove : !canSubmit} className="btn-primary tap-target">
-                {saving && <Loader2 size={14} className="animate-spin" />} {primary}
+                {primary}
               </button>
             </div>
           </form>
