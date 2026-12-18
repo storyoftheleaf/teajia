@@ -1101,7 +1101,9 @@ html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-fl
 /* Source: the same compact controls and spacing from phone to laptop. */
 .curate-screen-nav { display: flex; min-height: var(--tap-min); align-items: center; padding-inline: var(--space-1); }
 .curate-screen-tabs {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) max-content;
+  /* The three screens share the row; Samples and Fair sit after them on the
+     same line, never wrapping onto a second. */
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: column; grid-auto-columns: max-content;
   flex: 1; min-width: 0; max-width: calc(var(--space-12) * 8); align-items: center;
 }
 .curate-screen-tabs .curate-compact-chrome { padding-inline: var(--space-1); gap: var(--space-1); white-space: nowrap; }
