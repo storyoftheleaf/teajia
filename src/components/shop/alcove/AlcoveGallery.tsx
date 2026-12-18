@@ -12,7 +12,7 @@ interface AlcoveGalleryProps {
   addPhoto?: React.ReactNode;
   /** Thumbnails that follow the shop's own in the same strip, before the add tile. */
   trailing?: React.ReactNode;
-  /** Where the small photos go instead of beside the large one: a tea's row under its facts on a laptop (Folio, 2026-12-17). Tapping one still swaps it into the large place. */
+  /** Where the small photos go instead of beside the large one: a tea's row under its facts on a laptop (Folio, 2026-12-17). Tapping one shows it in the large place; the row never moves. */
   thumbsInto?: HTMLElement | null;
 }
 
@@ -75,21 +75,24 @@ export const AlcoveGallery: React.FC<AlcoveGalleryProps> = ({
 
 
   if (layout === 'page' && squarePage) {
-    // First photo larger, the rest beside it (Adrian, 2026-12-16, look 2): a
-    // small photo tapped swaps into the large place, the large one tapped opens
-    // full size. Photos are shown as taken; the writing leads the page.
+    // First photo larger, every photo small beside it (Adrian, 2026-12-16, look 2).
+    // The small photos stay where they are (Adrian, 2026-12-18: "the images should
+    // stay where they are and not keep on swapping"): tapping one shows it in the
+    // large place and marks it, and nothing in the row moves. The large one tapped
+    // opens full size. Photos are shown as taken; the writing leads the page.
     const leadIndex = Math.max(0, selectedImage === null ? 0 : imageUrls.indexOf(selectedImage));
     const leadUrl = imageUrls[leadIndex];
-    const others = imageUrls.map((url, index) => ({ url, index })).filter(({ index }) => index !== leadIndex);
-    const hasSide = others.length > 0 || Boolean(addPhoto) || Boolean(trailing);
+    const thumbs = imageUrls.length > 1 ? imageUrls : [];
+    const hasSide = thumbs.length > 0 || Boolean(addPhoto) || Boolean(trailing);
     const side = (
       <div role="group" aria-label="Photo thumbnails" className="alcove-page-gallery-thumbnails alcove-page-lead__side">
-        {others.map(({ url, index }) => (
+        {thumbs.map((url, index) => (
           <button
-            key={url}
+            key={`${index}-${url}`}
             type="button"
-            className="alcove-thumb-btn alcove-page-lead__thumb"
+            className={`alcove-thumb-btn alcove-page-lead__thumb${index === leadIndex ? ' alcove-page-lead__thumb--showing' : ''}`}
             aria-label={`Show photo ${index + 1} of ${imageUrls.length} in the large place`}
+            aria-pressed={index === leadIndex}
             onClick={() => setSelectedImage(url)}
           >
             <img src={url} alt="" loading="lazy" className="alcove-thumb-img !opacity-100" />
