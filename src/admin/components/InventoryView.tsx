@@ -56,6 +56,8 @@ import { TastingEditorModal } from './TastingEditorModal';
 import { StockLedgerPanel } from './StockLedgerPanel';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
 import { StockLayoutChoice, SupplierCode, SupplierFace, supplierCodeOf, moveTeaToSupplier, teaDropTarget } from './inventory/stock/StockHeadParts';
+import { useStockKeys, useStockUndo } from './inventory/stock/stockKeys';
+import { commandKey, isTyping, useShortcuts } from '../../lib/shortcuts';
 import { teaShortCodeOf, useSupplierCodes } from '../hooks/useTeaShortCode';
 import { TeaDetailsModal } from './TeaDetailsModal';
 import { ContentLinksEditor } from './ContentLinksEditor';
@@ -644,6 +646,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [shareToNetworkOpen, setShareToNetworkOpen] = useState(false);
   const [invoiceFromInventoryOpen, setInvoiceFromInventoryOpen] = useState(false);
+  const [saleTeaId, setSaleTeaId] = useState<string | null>(null); // one tea's quick sale (right-click or S)
+  const stockUndo = useStockUndo();
   const [addToCollectionOpen, setAddToCollectionOpen] = useState(false);
   const [bulkField, setBulkField] = useState<string>('status');
   const [bulkValue, setBulkValue] = useState<string>('');
@@ -821,7 +825,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   const phoneList = isMobile && !isEditMode && !glossaryMode && filterType !== 'Pending' && !draftMode && (stockLayout !== 'cards' || filterType === 'Samples') && !phoneCardStudy();
   const cardLayout = !phoneList && stockLayout === 'cards' && !isEditMode && !draftMode && filterType !== 'Samples' && filterType !== 'Pending' && !glossaryMode;
   const [phoneGroupBy, setPhoneGroupByState] = useState<PhoneGroupBy>(readPhoneGroupBy);
-  const rooms = useStockRooms(!isMobile && winWidth >= ROOMS_MIN_WIDTH && !cardLayout && !isEditMode && !glossaryMode && filterType !== 'Pending' && filterType !== 'Samples', groupedProducts, processedProducts.length, inventoryCategory === 'teaware' ? 'All wares' : 'All teas', inventoryGroupBy || 'vendor', setInventoryGroupBy, { rename: p => renameSupplier(p), details: p => stableOpenSupplier(p), assign: items => setUnknownSupplierProducts(items), open: p => stableOpenPanel(p), recount: (p, from) => stableStockRecount(p, from), photo: p => rowEditing.editorExtras(p).onPhoto(p), taste: p => rowEditing.editorExtras(p).onTaste(p), counted: (id, after, unit) => handleMovementRecorded(id, after, unit), moveTea: (id, key) => { void moveTea(id, key); }, supplierCode: g => supplierCodeOf(g.label, g.items, supplierCard), remove: p => { setDeleteTarget({ id: p.id, name: p.givenName || p.productName }); setDeleteInput(''); } }, <StockLayoutChoice rail cards={cardLayout} onChoose={chooseStockLayout} />);
+  const rooms = useStockRooms(!isMobile && winWidth >= ROOMS_MIN_WIDTH && !cardLayout && !isEditMode && !glossaryMode && filterType !== 'Pending' && filterType !== 'Samples', groupedProducts, processedProducts.length, inventoryCategory === 'teaware' ? 'All wares' : 'All teas', inventoryGroupBy || 'vendor', setInventoryGroupBy, { rename: p => renameSupplier(p), details: p => stableOpenSupplier(p), assign: items => setUnknownSupplierProducts(items), open: p => stableOpenPanel(p), recount: (p, from) => stableStockRecount(p, from), photo: p => rowEditing.editorExtras(p).onPhoto(p), taste: p => rowEditing.editorExtras(p).onTaste(p), counted: (id, after, unit) => handleMovementRecorded(id, after, unit), moveTea: (id, key) => { void moveTea(id, key); }, supplierCode: g => supplierCodeOf(g.label, g.items, supplierCard), remove: p => { setDeleteTarget({ id: p.id, name: p.givenName || p.productName }); setDeleteInput(''); }, sale: p => { setSaleTeaId(p.id); setInvoiceFromInventoryOpen(true); } }, <StockLayoutChoice rail cards={cardLayout} onChoose={chooseStockLayout} />);
   // Curate samples shown in the Samples view, so its count includes them.
   const [curateSampleCount, setCurateSampleCount] = useState(0);
   const setPhoneGroupBy = (by: PhoneGroupBy) => { setPhoneGroupByState(by); writePhoneGroupBy(by); };
@@ -1184,7 +1188,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   }, [startNewCapture, updateCompassEntry, navigate]);
 
   // Piece/pack size and the purchase-cost basis are saved without stock writes.
-  const handleFormPricingUpdate = async (id: string, changes: FormPricingChanges) => {
+  const handleFormPricingUpdate = async (id: string, changes: FormPricingChanges, options?: { noUndo?: boolean }) => {
+    if (!options?.noUndo) stockUndo.pricing(localProducts.find(product => product.id === id), changes);
     const payload = Object.assign({}, ...Object.entries(changes).map(([field, value]) => buildProductUpdatePayload(field as keyof Product, value)));
     setSavingCount(count => count + 1);
     try {
@@ -1204,7 +1209,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     } finally { setSavingCount(count => Math.max(0, count - 1)); }
   };
 
-  const handleProductUpdate = useCallback(async (id: string, field: keyof Product, value: any, options?: { throwOnError?: boolean }) => {
+  const handleProductUpdate = useCallback(async (id: string, field: keyof Product, value: any, options?: { throwOnError?: boolean; noUndo?: boolean }) => {
     // A Curate-only sample row is edited in Curate, never written as a product.
     if (isCurateRow(id)) {
       const patch = field === 'productName' ? { name: String(value ?? '') }
@@ -1228,6 +1233,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
       showToast(publicationProblem, 'error');
       return;
     }
+    if (!options?.noUndo) stockUndo.field(currentProduct, field, value); // ⌘Z puts it back
 
     // 1. Optimistic Update, single setState call handles both the field change and any
     //    derived retail recalculation to avoid a double re-render.
@@ -1341,9 +1347,13 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
       setSavingCount(c => Math.max(0, c - 1));
     }
   }, [effectiveIncomingByProductId, effectiveInventorySummaryStatus, localProducts, setLocalProducts, setPanelDirty, showToast, refreshChangedProducts]);
+  stockUndo.saves.current = { field: handleProductUpdate, pricing: handleFormPricingUpdate };
+  useStockKeys(!phoneList && !isEditMode && !glossaryMode, !!panelProduct, { search: () => setMobileSearchExpanded(true), add: onAddClick, sale: id => { setSaleTeaId(id); setInvoiceFromInventoryOpen(true); },
+    remove: id => { const tea = localProducts.find(product => product.id === id); if (tea) { setDeleteTarget({ id, name: tea.givenName || tea.productName }); setDeleteInput(''); } } });
 
   const moveTea = useCallback((productId: string, groupKey: string) => moveTeaToSupplier({ productId, groupKey, groups: groupedProductsRef.current, teas: localProducts,
-    save: (id, field, value) => handleProductUpdate(id, field, value, { throwOnError: true }), done: message => showToast(message, 'success') }).catch(() => undefined), [handleProductUpdate, localProducts, showToast]);
+    save: (id, field, value) => handleProductUpdate(id, field, value, { throwOnError: true, noUndo: true }),
+    done: message => { showToast(message, 'success'); stockUndo.move(localProducts.find(product => product.id === productId)); } }).catch(() => undefined), [handleProductUpdate, localProducts, showToast, stockUndo]);
 
   // Permanent delete, after its Keep it / Delete confirmation; it leaves the shared query cache too.
   const handleConfirmDelete = useCallback(async () => {
@@ -1709,9 +1719,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
       if (e.key === 'Escape') { setPanelProduct(null); e.preventDefault(); return; }
       // Never steal arrow keys while the user is typing in a field, they need
       // them to move the text cursor (e.g. editing a stock value in the panel).
-      const t = e.target as HTMLElement | null;
-      const typing = !!t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName));
-      if (typing) return;
+      if (isTyping(e.target)) return;
       const goTo = (next: Product | undefined) => {
         if (!next) return;
         setPanelProduct(next);
@@ -1731,21 +1739,9 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     return () => window.removeEventListener('keydown', handler);
   }, [panelProduct, processedProducts, setPanelProduct]);
 
-  // Selection keyboard shortcuts
-  useEffect(() => {
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && selectedIds.size > 0 && !panelProduct) {
-        setSelectedIds(new Set());
-        lastSelectedIdxRef.current = null;
-        e.preventDefault();
-      } else if (e.key === 'a' && (e.metaKey || e.ctrlKey) && !isEditMode && !panelProduct) {
-        e.preventDefault();
-        setSelectedIds(new Set(processedProducts.map(p => p.id)));
-      }
-    };
-    window.addEventListener('keydown', handler);
-    return () => window.removeEventListener('keydown', handler);
-  }, [selectedIds, panelProduct, isEditMode, processedProducts]);
+  // Selection keys: ⌘A every tea on screen, Escape lets go of them.
+  useShortcuts('Stock', [{ keys: ['⌘', 'A'], label: 'Choose every tea', match: commandKey('a'), run: () => { if (!isEditMode) setSelectedIds(new Set(processedProducts.map(p => p.id))); } },
+    { keys: ['Esc'], label: 'Let go of the chosen teas', match: event => event.key === 'Escape' && selectedIds.size > 0, run: () => { setSelectedIds(new Set()); lastSelectedIdxRef.current = null; } }], !panelProduct);
 
   // Long-press timers now live inside InventoryRow instances and clean up on unmount.
 
@@ -3462,7 +3458,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
 
       <QuickInvoiceModal
         isOpen={invoiceFromInventoryOpen}
-        onClose={() => setInvoiceFromInventoryOpen(false)}
+        onClose={() => { setInvoiceFromInventoryOpen(false); setSaleTeaId(null); }}
         onSuccess={() => {
           setSelectedIds(new Set());
           lastSelectedIdxRef.current = null;
@@ -3471,7 +3467,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
         showToast={showToast}
         prefill={{
           items: (() => {
-            const ids = selectedIds.size > 0 ? [...selectedIds] : panelProduct ? [panelProduct.id] : [];
+            const ids = saleTeaId ? [saleTeaId] : selectedIds.size > 0 ? [...selectedIds] : panelProduct ? [panelProduct.id] : [];
             return ids
               .map(id => localProducts.find(p => p.id === id))
               .filter((p): p is Product => !!p)
