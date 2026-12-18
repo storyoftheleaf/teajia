@@ -1355,9 +1355,6 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     save: (id, field, value) => handleProductUpdate(id, field, value, { throwOnError: true, noUndo: true }),
     done: message => { showToast(message, 'success'); stockUndo.move(localProducts.find(product => product.id === productId)); } }).catch(() => undefined), [handleProductUpdate, localProducts, showToast, stockUndo]);
 
-  const moveTea = useCallback((productId: string, groupKey: string) => moveTeaToSupplier({ productId, groupKey, groups: groupedProductsRef.current, teas: localProducts,
-    save: (id, field, value) => handleProductUpdate(id, field, value, { throwOnError: true }), done: message => showToast(message, 'success') }).catch(() => undefined), [handleProductUpdate, localProducts, showToast]);
-
   // Permanent delete, after its Keep it / Delete confirmation; it leaves the shared query cache too.
   const handleConfirmDelete = useCallback(async () => {
     if (!deleteTarget) return;
