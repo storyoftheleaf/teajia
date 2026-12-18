@@ -5,7 +5,7 @@ import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 're
 import { Button } from '../../../../components/shared/Button';
 import { SupplierLine } from '../../../../components/shared/SupplierLine';
 import { inSavedOrder, useDragReorder } from '../../../../components/shared/useDragReorder';
-import { ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, Plus } from 'lucide-react';
 import type { Product } from '../../../types';
 import type { IncomingInventorySummary } from '../domain';
 import { fmtNum } from '../../../../utils/formatNumber';
@@ -120,6 +120,8 @@ export interface PhoneStockListProps {
   supplierCard?: (name: string, vendorId: string | undefined) => { id: string; code?: string; photo?: string } | null;
   /** Optional: the tea's short code (V1T3), small under its name. */
   codeOf?: (product: Product) => string | null | undefined;
+  /** Optional: a small square before each tea, its photo or a plus to add one. */
+  onPhoto?: (product: Product) => void;
   /** Optional: the open tea sheet held by the caller (a step in the address). Left out, the list keeps it. */
   sheet?: { id: string | null; onChange: (id: string | null) => void };
   /** Optional, passed to the tea sheet: how its On the shelf line reads what is typed, and the line as a step. */
@@ -135,7 +137,7 @@ function money(n: number): string {
 export const PhoneStockList: React.FC<PhoneStockListProps> = ({
   products, emptyText = 'Nothing matches this view.', groupBy, priceMode, searchActive, selectedIds, incomingByProductId,
   onToggleSelect, onOpenEditor, onUpdate, onMovementRecorded, onOpenSource,
-  sortKey, sortDir = 'asc', onSort, samples = false, tools, groupActions, supplierCard, codeOf, sheet, sheetCount,
+  sortKey, sortDir = 'asc', onSort, samples = false, tools, groupActions, supplierCard, codeOf, onPhoto, sheet, sheetCount,
 }) => {
   const [open, setOpen] = useState<Set<string>>(readOpen);
   const [ownFocusedId, setOwnFocusedId] = useState<string | null>(null);
@@ -255,7 +257,7 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
         </Button>)}
       </nav>}
       <div className="stock-phone-room">
-      <div role="row" className={`sticky top-0 z-sticky flex items-center bg-tea-bg pl-4 pr-3 border-b border-tea-border`}>
+      <div role="row" className={`sticky top-0 z-sticky flex items-center bg-tea-bg ${onPhoto && !selectMode ? "pl-14" : "pl-4"} pr-3 border-b border-tea-border`}>
         <div className={`${COLS} flex-1 relative`}>
           {heads.map(([key, label, align]) => {
             const on = sortKey === key;
@@ -292,7 +294,7 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
             {groupBy !== 'none' && !everyTea && (() => {
               // What needs him, labelled, on the name's line (Adrian, 2026-11-29).
               const needs = (group.low > 0 || group.unchecked > 0) ? <span className="tabular-nums">
-                {group.low > 0 && <span className="text-tea-error">{group.low} low</span>}
+                {group.low > 0 && <span className="text-tea-gold-lt">{group.low} low</span>}
                 {group.low > 0 && group.unchecked > 0 && ' · '}
                 {group.unchecked > 0 && <span>{group.unchecked} uncounted</span>}
               </span> : null;
@@ -344,9 +346,15 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
               const coming = incomingByProductId[p.id];
               const comingQty = coming?.hasOpenIncoming ? coming.remainingQuantity : 0;
               const qty = onHand(p);
-              const qtyTone = qty <= 0 ? 'text-tea-text-dim' : isLow(p) ? 'text-tea-error' : 'text-tea-text';
+              const qtyTone = qty <= 0 ? 'text-tea-text-dim' : isLow(p) ? 'text-tea-gold-lt' : 'text-tea-text';
               return (
                 <div key={p.id} data-product-id={p.id} className={`relative flex items-center ${isSel || isFocused ? 'bg-tea-surface' : ''} after:absolute after:left-0 after:right-0 after:bottom-0 after:h-px after:bg-tea-border`}>
+                  {/* Its photo, or a plus to add one (Adrian, 2026-12-18). */}
+                  {onPhoto && !selectMode && <button type="button" data-testid="row-photo" onClick={() => onPhoto(p)}
+                    aria-label={p.imageUrl ? `Photos of ${p.productName}` : `Add a photo of ${p.productName}`}
+                    className={`ml-4 inline-flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-md border border-tea-border ${p.imageUrl ? '' : 'border-dashed text-tea-text-dim'}`}>
+                    {p.imageUrl ? <img src={p.imageUrl} alt="" className="h-full w-full object-cover" loading="lazy" /> : <Plus size={12} aria-hidden="true" />}
+                  </button>}
                   {/* No tick circle (Adrian, 2026-11-28): in select mode a tap ticks the
                       row, a ticked row is lit with its name in gold, and the name keeps
                       the room. The supplier line still counts the teas never counted. */}
@@ -363,12 +371,11 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
                     }}
                     aria-expanded={selectMode ? undefined : isFocused}
                     aria-pressed={selectMode ? isSel : undefined}
-                    className={`${COLS} flex-1 min-w-0 pl-4 pr-3 text-left min-h-[46px] select-none [-webkit-touch-callout:none]`}
+                    className={`${COLS} flex-1 min-w-0 ${onPhoto && !selectMode ? "pl-2" : "pl-4"} pr-3 text-left min-h-[46px] select-none [-webkit-touch-callout:none]`}
                   >
                     <span className="min-w-0 py-1.5 pr-2">
-                      <span className="flex min-w-0 items-baseline gap-1.5"><span className={`truncate font-display text-ui-17 font-semibold leading-tight ${isFocused || isSel ? 'text-tea-gold' : 'text-tea-text'}`}>{p.productName}</span><span className="inline-flex shrink-0 items-center text-ui-11"><WrittenMark product={p} /></span></span>
+                      <span className="flex min-w-0 items-baseline gap-1.5"><span className={`line-clamp-2 font-display text-ui-17 font-semibold leading-tight ${isFocused || isSel ? 'text-tea-gold' : 'text-tea-text'}`}>{p.productName}</span><span className="inline-flex shrink-0 items-center text-ui-11"><WrittenMark product={p} /></span></span>
                       <span className="flex items-center gap-1.5 text-ui-11 leading-tight text-tea-text-sec min-w-0">
-                        {codeOf?.(p) && <span className="shrink-0 font-mono text-ui-10 tracking-[0.04em] text-tea-text-dim" data-testid="stock-row-code">{codeOf(p)}</span>}
                         {String(p.year ?? '').trim() && <span className="shrink-0 font-mono tabular-nums text-tea-text">{String(p.year).trim()} ·</span>}
                         {(() => {
                           // The second line is the name Adrian gives the tea, then its kind
@@ -385,6 +392,8 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
                           </>;
                         })()}
                         {comingQty > 0 && <span className="shrink-0 text-tea-gold-lt">· +{fmtNum(comingQty)}</span>}
+                        {/* The code trails the other name, never before it (Adrian, 2026-12-18). */}
+                        {codeOf?.(p) && <span className="shrink-0 text-ui-10 tracking-[0.04em] tabular-nums text-tea-text-dim" data-testid="stock-row-code">{codeOf(p)}</span>}
                       </span>
                     </span>
                     <span className={`${NUM} font-mono text-ui-13 tracking-tight tabular-nums ${qtyTone}`}>{isTeaware(p) ? (p.quantityUnits == null ? '—' : qty) : <span className="inline-flex items-center justify-end gap-1">{qty.toLocaleString('en-US')}<CountFreshness product={p} /></span>}</span>

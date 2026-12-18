@@ -64,7 +64,7 @@ function RailEntry({ label, count, on, low, uncounted, flag, onClick, onFlag, on
     <span className="line-clamp-2 font-display text-ui-17 leading-tight text-tea-text">{label}</span>
     <span className="font-mono text-ui-12 tabular-nums text-tea-text-sec">{count}</span>
     {(low || uncounted) ? <span className="col-span-2 truncate text-ui-11 leading-snug text-tea-text-sec">
-      {low ? warn('low', `${low} low`, 'text-tea-error') : null}
+      {low ? warn('low', `${low} low`, 'text-tea-gold-lt') : null}
       {low && uncounted ? ' · ' : null}
       {uncounted ? warn('uncounted', `${uncounted} uncounted`, '') : null}
     </span> : null}
@@ -108,8 +108,6 @@ export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, a
     <StockPlaceSwitch placement="rail" />
     <p className="stock-switch-label">Group by</p>
     <StockGroupSwitch placement="rail" value={groupBy} onChange={onGroupBy} />
-    {onCount ? <Button variant="plain" type="button" onClick={onCount} data-testid="stock-count-start" title="Type what is on the shelf, press Enter, and the next tea is ready"
-      className="stock-room-count text-ui-12 text-tea-text-sec hover:text-tea-text">Count these teas</Button> : null}
     <RailEntry label={allLabel} count={total} on={value === null} onClick={() => onChange(null)} />
     {groups.map(group => <RailEntry key={group.key} label={group.label} count={group.items.length} on={value === group.key}
       low={group.items.filter(isLow).length} uncounted={group.items.filter(isUnchecked).length}
@@ -117,6 +115,9 @@ export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, a
       onClick={() => onChange(value === group.key && !flag ? null : group.key)}
       onFlag={kind => onFlag(group.key, kind)}
       onMenu={onMenu ? event => onMenu(event, group) : undefined} />)}
+    {/* The one action here sits under the list it acts on, framed so it reads as a button. */}
+    {onCount ? <Button variant="plain" type="button" onClick={onCount} data-testid="stock-count-start" title="Type what is on the shelf, press Enter, and the next tea is ready"
+      className="stock-room-count text-ui-12">Count these teas</Button> : null}
   </nav>;
 }
 
