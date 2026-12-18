@@ -1,5 +1,8 @@
+import { useEffect, useMemo, useRef } from 'react';
 import type { Product } from '../../../types';
+import type { FormPricingChanges } from './FormPricingSheet';
 import { plainKey, useShortcutList, useShortcuts, type Shortcut } from '../../../../lib/shortcuts';
+import { clearUndo, pushUndo } from '../../../../lib/undo';
 
 // Stock's keys (Adrian, 2026-12-18): one key to search, the arrows through the
 // teas, Enter to open one, and the right-click menu's moves on a key each. The
@@ -51,6 +54,43 @@ export function useStockKeys(enabled: boolean, panelOpen: boolean, act: {
   useShortcutList('Stock', [
     { keys: ['↵'], label: 'Open the chosen tea' },
     { keys: ['Right-click'], label: 'Everything for one tea' },
-    { keys: ['Esc'], label: 'Close, or clear the selection' },
+    { keys: ['Esc'], label: 'Close' },
   ], enabled);
+}
+
+type FieldSave = (id: string, field: keyof Product, value: unknown, options?: { throwOnError?: boolean; noUndo?: boolean }) => Promise<void>;
+type PricingSave = (id: string, changes: FormPricingChanges, options?: { noUndo?: boolean }) => Promise<void>;
+
+/** Stock's ⌘Z steps (src/lib/undo.ts). Each step calls the newest save, set on
+ *  `saves` every render, and they all leave with Stock. */
+export function useStockUndo() {
+  const saves = useRef<{ field?: FieldSave; pricing?: PricingSave }>({});
+  useEffect(() => () => clearUndo('stock'), []);
+  return useMemo(() => {
+    const put: FieldSave = (...args) => saves.current.field?.(...args) ?? Promise.resolve();
+    return {
+      saves,
+      /** One field saved: typing into it is one step, back to before the first save. */
+      field(tea: Product | undefined, field: keyof Product, value: unknown) {
+        if (!tea || tea[field] === value) return;
+        const before = tea[field] ?? null;
+        pushUndo({ scope: 'stock', mergeKey: `${tea.id}:${String(field)}`, label: editUndoLabel(tea, field),
+          undo: () => put(tea.id, field, before, { throwOnError: true, noUndo: true }) });
+      },
+      /** The price sheet saved several fields at once: they go back together. */
+      pricing(tea: Product | undefined, changes: FormPricingChanges) {
+        if (!tea) return;
+        const back = Object.fromEntries(Object.keys(changes).map(field => [field, (tea as unknown as Record<string, unknown>)[field] ?? null])) as FormPricingChanges;
+        pushUndo({ scope: 'stock', label: editUndoLabel(tea, 'costAmount'), undo: () => saves.current.pricing?.(tea.id, back, { noUndo: true }) });
+      },
+      /** A move to another supplier: its card and its name go back together. */
+      move(tea: Product | undefined) {
+        if (!tea) return;
+        pushUndo({ scope: 'stock', label: `Move of ${tea.givenName || tea.productName}`, undo: async () => {
+          await put(tea.id, 'vendorId', tea.vendorId ?? null, { throwOnError: true, noUndo: true });
+          await put(tea.id, 'vendor', tea.vendor ?? null, { throwOnError: true, noUndo: true });
+        } });
+      },
+    };
+  }, []);
 }

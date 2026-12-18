@@ -56,8 +56,8 @@ import { TastingEditorModal } from './TastingEditorModal';
 import { StockLedgerPanel } from './StockLedgerPanel';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
 import { StockLayoutChoice, SupplierFace, moveTeaToSupplier, teaDropTarget } from './inventory/stock/StockHeadParts';
-import { pushUndo, clearUndo } from '../../lib/undo';
-import { useStockKeys, editUndoLabel } from './inventory/stock/stockKeys';
+import { useStockKeys, useStockUndo } from './inventory/stock/stockKeys';
+import { commandKey, useShortcuts } from '../../lib/shortcuts';
 import { teaShortCodeOf, useSupplierCodes } from '../hooks/useTeaShortCode';
 import { TeaDetailsModal } from './TeaDetailsModal';
 import { ContentLinksEditor } from './ContentLinksEditor';
@@ -646,8 +646,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [shareToNetworkOpen, setShareToNetworkOpen] = useState(false);
   const [invoiceFromInventoryOpen, setInvoiceFromInventoryOpen] = useState(false);
-  // A quick sale of one tea from its right-click menu or the S key.
-  const [saleTeaId, setSaleTeaId] = useState<string | null>(null);
+  const [saleTeaId, setSaleTeaId] = useState<string | null>(null); // one tea's quick sale (right-click or S)
+  const stockUndo = useStockUndo();
   const [addToCollectionOpen, setAddToCollectionOpen] = useState(false);
   const [bulkField, setBulkField] = useState<string>('status');
   const [bulkValue, setBulkValue] = useState<string>('');
@@ -1189,11 +1189,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
 
   // Piece/pack size and the purchase-cost basis are saved without stock writes.
   const handleFormPricingUpdate = async (id: string, changes: FormPricingChanges, options?: { noUndo?: boolean }) => {
-    const before = localProducts.find(product => product.id === id);
-    if (before && !options?.noUndo) {
-      const back = Object.fromEntries(Object.keys(changes).map(field => [field, (before as unknown as Record<string, unknown>)[field] ?? null])) as FormPricingChanges;
-      pushUndo({ scope: 'stock', label: editUndoLabel(before, 'costAmount'), undo: () => formPricingRef.current(id, back, { noUndo: true }) });
-    }
+    if (!options?.noUndo) stockUndo.pricing(localProducts.find(product => product.id === id), changes);
     const payload = Object.assign({}, ...Object.entries(changes).map(([field, value]) => buildProductUpdatePayload(field as keyof Product, value)));
     setSavingCount(count => count + 1);
     try {
@@ -1237,13 +1233,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
       showToast(publicationProblem, 'error');
       return;
     }
-    // ⌘Z puts the field back as it was (src/lib/undo.ts). Typing into one field
-    // is one step: the merge key keeps the value from before the first save.
-    if (currentProduct && !options?.noUndo && currentProduct[field] !== value) {
-      const before = currentProduct[field] ?? null;
-      pushUndo({ scope: 'stock', mergeKey: `${id}:${String(field)}`, label: editUndoLabel(currentProduct, field),
-        undo: () => productUpdateRef.current(id, field, before, { throwOnError: true, noUndo: true }) });
-    }
+    if (!options?.noUndo) stockUndo.field(currentProduct, field, value); // ⌘Z puts it back
 
     // 1. Optimistic Update, single setState call handles both the field change and any
     //    derived retail recalculation to avoid a double re-render.
@@ -1357,33 +1347,13 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
       setSavingCount(c => Math.max(0, c - 1));
     }
   }, [effectiveIncomingByProductId, effectiveInventorySummaryStatus, localProducts, setLocalProducts, setPanelDirty, showToast, refreshChangedProducts]);
-  // Undo steps call the newest save, and leave with Stock.
-  const productUpdateRef = useRef(handleProductUpdate);
-  productUpdateRef.current = handleProductUpdate;
-  const formPricingRef = useRef(handleFormPricingUpdate);
-  formPricingRef.current = handleFormPricingUpdate;
-  useEffect(() => () => clearUndo('stock'), []);
+  stockUndo.saves.current = { field: handleProductUpdate, pricing: handleFormPricingUpdate };
+  useStockKeys(!phoneList && !isEditMode && !glossaryMode, !!panelProduct, { search: () => setMobileSearchExpanded(true), add: onAddClick, sale: id => { setSaleTeaId(id); setInvoiceFromInventoryOpen(true); },
+    remove: id => { const tea = localProducts.find(product => product.id === id); if (tea) { setDeleteTarget({ id, name: tea.givenName || tea.productName }); setDeleteInput(''); } } });
 
-  useStockKeys(!phoneList && !isEditMode && !glossaryMode, !!panelProduct, {
-    search: () => setMobileSearchExpanded(true),
-    add: onAddClick,
-    sale: id => { setSaleTeaId(id); setInvoiceFromInventoryOpen(true); },
-    remove: id => { const tea = localProducts.find(product => product.id === id); if (tea) { setDeleteTarget({ id, name: tea.givenName || tea.productName }); setDeleteInput(''); } },
-  });
-
-  const moveTea = useCallback((productId: string, groupKey: string) => {
-    // The two saves of a move are one ⌘Z: supplier card and name go back together.
-    const before = localProducts.find(product => product.id === productId);
-    return moveTeaToSupplier({ productId, groupKey, groups: groupedProductsRef.current, teas: localProducts,
-      save: (id, field, value) => handleProductUpdate(id, field, value, { throwOnError: true, noUndo: true }),
-      done: message => {
-        showToast(message, 'success');
-        if (before) pushUndo({ scope: 'stock', label: `Move of ${before.givenName || before.productName}`, undo: async () => {
-          await productUpdateRef.current(before.id, 'vendorId', before.vendorId ?? null, { throwOnError: true, noUndo: true });
-          await productUpdateRef.current(before.id, 'vendor', before.vendor ?? null, { throwOnError: true, noUndo: true });
-        } });
-      } }).catch(() => undefined);
-  }, [handleProductUpdate, localProducts, showToast]);
+  const moveTea = useCallback((productId: string, groupKey: string) => moveTeaToSupplier({ productId, groupKey, groups: groupedProductsRef.current, teas: localProducts,
+    save: (id, field, value) => handleProductUpdate(id, field, value, { throwOnError: true, noUndo: true }),
+    done: message => { showToast(message, 'success'); stockUndo.move(localProducts.find(product => product.id === productId)); } }).catch(() => undefined), [handleProductUpdate, localProducts, showToast, stockUndo]);
 
   // Permanent delete, only reachable through the typed-"delete" confirmation.
   // A confirmed delete removes the same row from the shared query cache.
@@ -1772,21 +1742,9 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     return () => window.removeEventListener('keydown', handler);
   }, [panelProduct, processedProducts, setPanelProduct]);
 
-  // Selection keyboard shortcuts
-  useEffect(() => {
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && selectedIds.size > 0 && !panelProduct) {
-        setSelectedIds(new Set());
-        lastSelectedIdxRef.current = null;
-        e.preventDefault();
-      } else if (e.key === 'a' && (e.metaKey || e.ctrlKey) && !isEditMode && !panelProduct) {
-        e.preventDefault();
-        setSelectedIds(new Set(processedProducts.map(p => p.id)));
-      }
-    };
-    window.addEventListener('keydown', handler);
-    return () => window.removeEventListener('keydown', handler);
-  }, [selectedIds, panelProduct, isEditMode, processedProducts]);
+  // Selection keys: ⌘A every tea on screen, Escape lets go of them.
+  useShortcuts('Stock', [{ keys: ['⌘', 'A'], label: 'Choose every tea', match: commandKey('a'), run: () => { if (!isEditMode) setSelectedIds(new Set(processedProducts.map(p => p.id))); } },
+    { keys: ['Esc'], label: 'Let go of the chosen teas', match: event => event.key === 'Escape' && selectedIds.size > 0, run: () => { setSelectedIds(new Set()); lastSelectedIdxRef.current = null; } }], !panelProduct);
 
   // Long-press timers now live inside InventoryRow instances and clean up on unmount.
 
