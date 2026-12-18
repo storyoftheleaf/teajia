@@ -28,9 +28,9 @@ export function SupplierCode({ label, items, cardOf }: {
   return code ? <span className="stock-group-code" data-testid="stock-group-code">{code}</span> : null;
 }
 
-/** Cards or Table. Beside the rail it sits with Show and Group by (Adrian, 2026-12-18). */
-export function StockLayoutChoice({ cards, onChoose, rail = false }: { cards: boolean; onChoose: (layout: 'cards' | 'table') => void; rail?: boolean }) {
-  return <div className={`stock-layout-actions${rail ? ' stock-group-switch stock-group-switch-rail' : ''}`} {...(rail ? { role: 'group', 'aria-label': 'Stock layout' } : {})}>
+/** Cards or Table. On a laptop it sits small in the top bar with Edit and Add (Adrian, 2026-12-18). */
+export function StockLayoutChoice({ cards, onChoose, top = false }: { cards: boolean; onChoose: (layout: 'cards' | 'table') => void; top?: boolean }) {
+  return <div className={`stock-layout-actions${top ? ' stock-layout-top' : ''}`} {...(top ? { role: 'group', 'aria-label': 'Stock layout' } : {})}>
     <button type="button" aria-pressed={cards} onClick={() => onChoose('cards')}>Cards</button>
     <button type="button" aria-pressed={!cards} onClick={() => onChoose('table')}>Table</button>
   </div>;

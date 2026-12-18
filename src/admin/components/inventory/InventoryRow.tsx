@@ -146,6 +146,17 @@ function InventoryRowBase(props: InventoryRowProps) {
   const { draftIdentity = false, canEditDraftName = false } = props;
   const draftNames = draftIdentity ? draftDisplayNames(coded.name, product.givenName, product.year) : null;
   const yearHasColumn = (splitView ? splitViewCols : visibleCols).some(column => column.key === 'year');
+  // A laptop table gives the photo its own column after the name (Adrian, 2026-12-18).
+  const photoColumn = (splitView ? splitViewCols : visibleCols).some(column => column.key === 'photo');
+  const photoButton = onQuickPhoto && !isEditMode ? <button type="button" data-testid="row-photo"
+                    onClick={(event) => { event.stopPropagation(); onQuickPhoto(product); }}
+                    aria-label={product.imageUrl ? `Photos of ${displayName}` : `Add a photo of ${displayName}`}
+                    title={product.imageUrl ? 'Photos' : 'Add a photo'}
+                    className="stock-row-photo group tap-target shrink-0 justify-center">
+                    <span className={`inline-flex h-9 w-9 items-center justify-center overflow-hidden rounded-md border border-tea-border ${product.imageUrl ? 'group-hover:border-tea-gold' : 'border-dashed text-tea-text-dim group-hover:text-tea-gold'}`}>
+                      {product.imageUrl ? <img src={product.imageUrl} alt="" className="h-full w-full object-cover" loading="lazy" /> : <Plus size={12} aria-hidden="true" />}
+                    </span>
+                  </button> : null;
   /** A typed number, or null when the field was emptied: never zero for "nobody said". */
   const typed = (text: string): number | null => (text.trim() === '' ? null : Number(text.trim()));
 
@@ -225,16 +236,8 @@ function InventoryRowBase(props: InventoryRowProps) {
             style={stickyFirstCol ? { backgroundColor: stickyNameBg } : undefined}
           >
             <div className="stock-row-name flex min-w-0 items-center gap-3">
-            {/* A teeny square before the names: its photo if it has one, a tap to add one if not (Adrian, 2026-12-18). */}
-            {onQuickPhoto && !isEditMode && <button type="button" data-testid="row-photo"
-                    onClick={(event) => { event.stopPropagation(); onQuickPhoto(product); }}
-                    aria-label={product.imageUrl ? `Photos of ${displayName}` : `Add a photo of ${displayName}`}
-                    title={product.imageUrl ? 'Photos' : 'Add a photo'}
-                    className="stock-row-photo group tap-target shrink-0 justify-center">
-                    <span className={`inline-flex h-9 w-9 items-center justify-center overflow-hidden rounded-md border border-tea-border ${product.imageUrl ? 'group-hover:border-tea-gold' : 'border-dashed text-tea-text-dim group-hover:text-tea-gold'}`}>
-                      {product.imageUrl ? <img src={product.imageUrl} alt="" className="h-full w-full object-cover" loading="lazy" /> : <Plus size={12} aria-hidden="true" />}
-                    </span>
-                  </button>}
+            {/* Where the table has no Photo column (phones, editing), a teeny square sits before the names. */}
+            {!photoColumn && photoButton}
             <div className="stock-row-lines flex min-w-0 flex-col justify-center">
               {isEditMode ? (
                 <div className="flex min-w-0 items-center gap-1">
@@ -282,6 +285,9 @@ function InventoryRowBase(props: InventoryRowProps) {
           </td>
         );
       }
+      case 'photo': return (
+        <td key={colKey} id={cellId(colIndex)} className={`px-1 py-0 align-middle ${fr}`}>{photoButton}</td>
+      );
       case 'type': {
         const typeColor = getThemeTextColor(product.type);
         return (

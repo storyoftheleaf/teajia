@@ -66,6 +66,13 @@ export function colsBesideRail<T extends { key: string }>(cols: readonly T[], wi
 export function yearUnderName<T extends { key: string }>(cols: readonly T[], editing: boolean): T[] {
   return editing ? [...cols] : cols.filter(col => col.key !== 'year');
 }
+/** On a laptop the tea's photo has its own narrow column right after the name
+ *  (Adrian, 2026-12-18), so the names line up on the left edge. */
+export const PHOTO_COLUMN = { key: 'photo', label: 'Photo', defaultWidth: 'w-[5%]' } as const;
+export function photoBesideName<T extends { key: string; label: string; defaultWidth: string }>(cols: readonly T[], on: boolean): T[] {
+  const at = cols.findIndex(col => col.key === 'productName');
+  return on && at >= 0 ? [...cols.slice(0, at + 1), PHOTO_COLUMN as unknown as T, ...cols.slice(at + 1)] : [...cols];
+}
 /** The open tea's room listens for this to show one of its tabs. */
 export const ROOM_TAB_EVENT = 'stock-room-tab';
 
@@ -94,21 +101,18 @@ function RailEntry({ label, code, count, on, low, uncounted, flag, onClick, onFl
 type Menu = { x: number; y: number; label: string; items: readonly PointerMenuItem[] };
 
 /** The left room: every group by name, with its count and what needs attention. */
-export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, allLabel, groupBy, onGroupBy, onMenu, onCount, onMoveTea, codeOf, layout }: {
+export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, allLabel, groupBy, onGroupBy, onMenu, onCount, onMoveTea, codeOf }: {
   groups: readonly RoomGroup[]; value: string | null; flag: Flag | null; total: number; allLabel: string;
   onChange: (key: string | null) => void; onFlag: (key: string, flag: Flag) => void;
   groupBy: string; onGroupBy: (value: string) => void; onMenu?: (event: MouseEvent, group: RoomGroup) => void; onCount?: () => void;
   onMoveTea?: (productId: string, groupKey: string) => void;
   codeOf?: (group: RoomGroup) => string | null | undefined;
-  /** Cards or Table, kept with the other ways of showing the list. */
-  layout?: ReactNode;
 }) {
   return <nav aria-label="Groups" data-testid="stock-rooms-rail" className="stock-rooms-rail custom-scrollbar">
     <p className="stock-switch-label">Show</p>
     <StockPlaceSwitch placement="rail" />
     <p className="stock-switch-label">Group by</p>
     <StockGroupSwitch placement="rail" value={groupBy} onChange={onGroupBy} />
-    {layout ? <><p className="stock-switch-label">Show as</p>{layout}</> : null}
     <RailEntry label={allLabel} count={total} on={value === null} onClick={() => onChange(null)} />
     {groups.map(group => <RailEntry key={group.key} label={group.label} code={groupBy === 'vendor' ? codeOf?.(group) : null} count={group.items.length} on={value === group.key}
       low={group.items.filter(isLow).length} uncounted={group.items.filter(isUnchecked).length}
@@ -126,7 +130,7 @@ export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, a
 /** Which room is open, the rail to choose it from, and the right-click menus.
  *  `active` is null when the rooms are off or the chosen group has left the page;
  *  `only` narrows the open group to its low or never-counted teas. */
-export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, total: number, allLabel: string, groupBy: string, onGroupBy: (value: string) => void, actions?: RoomActions, layout?: ReactNode): {
+export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, total: number, allLabel: string, groupBy: string, onGroupBy: (value: string) => void, actions?: RoomActions): {
   active: string | null; rail: ReactNode; only: ((product: Product) => boolean) | null;
   onMenu?: (event: MouseEvent) => void; menu: ReactNode;
   /** The full details are open over the list ("Everything else"). */
@@ -204,6 +208,6 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
       onChange={key => { setRoom(key); setFlag(null); setCount(null); }}
       onCount={actions?.counted ? () => setCount({ ids: countOrder(), from: 0 }) : undefined}
       onFlag={(key, kind) => { setFlag(active === key && flag === kind ? null : kind); setRoom(key); setCount(null); }}
-      groupBy={groupBy} onGroupBy={onGroupBy} onMenu={supplierMenu} onMoveTea={actions?.moveTea} codeOf={actions?.supplierCode} layout={layout} />,
+      groupBy={groupBy} onGroupBy={onGroupBy} onMenu={supplierMenu} onMoveTea={actions?.moveTea} codeOf={actions?.supplierCode} />,
   };
 }
