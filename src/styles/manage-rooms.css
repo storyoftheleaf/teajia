@@ -3019,9 +3019,6 @@
   .stock-rooms tr[data-counting]>td { background:var(--tea-elevated) !important; }
   .stock-room-count { display:flex; align-items:center; width:100%; min-height:var(--tap-min); padding:var(--space-2) var(--space-3); border-radius:var(--radius-md); text-align:left; }
   .stock-room-count:hover { background:var(--tea-surface); }
-  .stock-room-menu { position:fixed; left:var(--menu-x); top:var(--menu-y); display:grid; min-width:11rem; padding:var(--space-1); border-radius:var(--radius-lg); background:var(--tea-elevated); box-shadow:var(--shadow-lg); }
-  .stock-room-menu>button { padding:var(--space-2) var(--space-3); border-radius:var(--radius-md); color:var(--tea-text-sec); font-size:var(--fs-ui-13); text-align:left; }
-  .stock-room-menu>button:hover { background:var(--tea-surface); color:var(--tea-text); }
   [data-room-tab]>[data-tab-of="shelf"]:has(.stock-room-tools) { order:2; }
 }
 

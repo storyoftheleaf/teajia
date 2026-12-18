@@ -217,6 +217,8 @@ const CompassSync = lazyPreload(() => import('./hooks/CompassSync'));
 import { useNotesSync } from './hooks/useNotesSync';
 import { OFFERINGS_PATH, pathToSection, sectionToPath } from './lib/routes';
 import { useSectionKeys } from './hooks/useSectionKeys';
+import { useShortcutList } from './lib/shortcuts';
+import { ShortcutSheet } from './components/shared/ShortcutSheet';
 const ContributorProfile = lazyWithRetry(() => import('./components/ContributorProfile').then(m => ({ default: m.ContributorProfile })));
 const ShareModal = lazyWithRetry(() => import('./components/ShareModal').then(m => ({ default: m.ShareModal })));
 import { Icons } from './components/Icons';
@@ -552,6 +554,11 @@ const AppContent = () => {
 
   // Desktop keyboard shortcuts, keys 1 to 5 (src/hooks/useSectionKeys.ts).
   useSectionKeys(setActiveSection);
+  useShortcutList('Everywhere', [
+    { keys: ['⌘', 'K'], label: 'Search everything' },
+    { keys: ['1', '–', '5'], label: 'Open a section' },
+    { keys: ['?'], label: 'This list of keys' },
+  ]);
 
   // Separate Inventory into Tea and Ware
   const teaInventory = useMemo(() => inventory.filter(i => i.category === 'tea'), [inventory]);
@@ -955,6 +962,7 @@ const AppContent = () => {
     <div className={`${isAdminRoute ? 'h-dvh overflow-hidden' : 'min-h-dvh overflow-x-clip site-wall'} bg-tea-bg text-tea-text relative selection:bg-tea-gold selection:text-tea-bg font-serif flex flex-col lg:flex-row transition-colors duration-300 pt-[env(safe-area-inset-top)]`}>
 
       <div className="texture-overlay"></div>
+      <ShortcutSheet />
       <div className="fixed inset-0 bg-gradient-radial from-transparent via-tea-bg/40 to-tea-surface/90 pointer-events-none z-0"></div>
 
       {/* Admin Toolbar, visible only for admin users */}
