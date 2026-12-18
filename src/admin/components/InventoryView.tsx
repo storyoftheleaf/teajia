@@ -467,7 +467,6 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
 
   // Feature 3: Row Grouping collapsed state. Lifecycle folds belong to the
   // inventory address so reload, back, and shared working views retain shape.
-  const [addressFolds] = useStockGroupFolds(searchParams, setSearchParams);
 
   // Feature 4: Saved Views, initialize defaults + sync names/icons/sortConfig from defaults
   useEffect(() => {
@@ -827,29 +826,10 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   const cardLayout = !phoneList && stockLayout === 'cards' && !isEditMode && !draftMode && filterType !== 'Samples' && filterType !== 'Pending' && !glossaryMode;
   const [phoneGroupBy, setPhoneGroupByState] = useState<PhoneGroupBy>(readPhoneGroupBy);
   const rooms = useStockRooms(!isMobile && winWidth >= ROOMS_MIN_WIDTH && !cardLayout && !isEditMode && !glossaryMode && filterType !== 'Pending' && filterType !== 'Samples', groupedProducts, processedProducts.length, inventoryCategory === 'teaware' ? 'All wares' : 'All teas', inventoryGroupBy || 'vendor', setInventoryGroupBy, { rename: p => renameSupplier(p), details: p => stableOpenSupplier(p), assign: items => setUnknownSupplierProducts(items), open: p => stableOpenPanel(p), recount: (p, from) => stableStockRecount(p, from), photo: p => rowEditing.editorExtras(p).onPhoto(p), taste: p => rowEditing.editorExtras(p).onTaste(p), counted: (id, after, unit) => handleMovementRecorded(id, after, unit), moveTea: (id, key) => { void moveTea(id, key); }, tea: panelProduct && (localProducts.find(p => p.id === panelProduct.id) ?? panelProduct), closeTea: () => setPanelProduct(null), invoice: () => setInvoiceFromInventoryOpen(true), share: () => setShareToNetworkOpen(true), write: (id, field, value) => handleProductUpdate(id, field, value, { throwOnError: true }), supplierCode: g => supplierCodeOf(g.label, g.items, supplierCard), remove: p => { setDeleteTarget({ id: p.id, name: p.givenName || p.productName }); setDeleteInput(''); }, sale: p => { setSaleTeaId(p.id); setInvoiceFromInventoryOpen(true); } }, <StockLayoutChoice rail cards={cardLayout} onChoose={chooseStockLayout} />);
-  // A laptop's Stock opens with every supplier folded to its one line
-  // (Adrian, 2026-12-18: "too large of a scroll to find what you're looking
-  // for"; all 253 teas open was about 24 screens). A supplier opens from its
-  // heading or the rail; a search shows its teas open. Once anything is folded
-  // or opened by hand the address holds it ("-" for all open), so reload and
-  // back keep that shape.
-  const foldsByDefault = !isMobile && !cardLayout && (inventoryGroupBy || 'vendor') === 'vendor';
-  const foldUnset = !searchParams.has('fold');
-  const collapsedGroups = useMemo(
-    () => foldsByDefault && foldUnset && !searchQuery?.trim() && groupedProducts ? new Set(groupedProducts.map(group => group.key)) : addressFolds,
-    [foldsByDefault, foldUnset, searchQuery, groupedProducts, addressFolds],
-  );
-  const setFolds = useCallback((next: ReadonlySet<string>) => setSearchParams(params => {
-    const folded = new Set([...next].filter(key => key !== '-'));
-    const written = withInventoryFold(params, folded);
-    if (folded.size === 0 && foldsByDefault) written.set('fold', '-');
-    return written;
-  }, { replace: true }), [foldsByDefault, setSearchParams]); // history: refine
-  const toggleCollapsedGroup = useCallback((groupKey: string) => {
-    const next = new Set(collapsedGroups);
-    if (next.has(groupKey)) next.delete(groupKey); else next.add(groupKey);
-    setFolds(next);
-  }, [collapsedGroups, setFolds]);
+  // A laptop's Stock opens with every supplier folded to one line (useStockGroupFolds).
+  const [collapsedGroups, toggleCollapsedGroup, setFolds] = useStockGroupFolds(searchParams, setSearchParams, {
+    foldsByDefault: !isMobile && !cardLayout && (inventoryGroupBy || 'vendor') === 'vendor', searching: !!searchQuery?.trim(), groups: groupedProducts,
+  });
   // Curate samples shown in the Samples view, so its count includes them.
   const [curateSampleCount, setCurateSampleCount] = useState(0);
   const setPhoneGroupBy = (by: PhoneGroupBy) => { setPhoneGroupByState(by); writePhoneGroupBy(by); };
