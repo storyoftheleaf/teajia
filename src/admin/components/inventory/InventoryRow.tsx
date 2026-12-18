@@ -59,8 +59,9 @@ export interface InventoryRowProps {
   needLabel?: string;
   /** The small square before the name: the tea's photo, or a tap to add one. */
   onQuickPhoto?: (product: Product) => void;
-  /** Grouped by supplier: the row can be dragged onto another supplier. */
-  dragTea?: boolean;
+  /** Grouped by supplier: the row can be dragged onto another supplier, and
+   *  its code shows only T12 under the supplier's V1. */
+  inSupplier?: boolean;
   isDropdownOpen: boolean;
   onRowClick: (productId: string, globalIdx: number, e: React.MouseEvent) => void;
   onLongPressSelect: (productId: string, globalIdx: number) => void;
@@ -90,7 +91,7 @@ function InventoryRowBase(props: InventoryRowProps) {
   const stockPhone = useStockPhone();
   const {
     product, globalIdx, isSelected, focusedCol, isEditMode, visibleCols, splitViewCols,
-    splitView, stickyFirstCol, alignLeft, legacyMobileLayout, costRateToUsd, shopFreightPerKgUsd, rowHeight, isPanelOpen, isDropdownOpen, needLabel, onQuickPhoto, dragTea,
+    splitView, stickyFirstCol, alignLeft, legacyMobileLayout, costRateToUsd, shopFreightPerKgUsd, rowHeight, isPanelOpen, isDropdownOpen, needLabel, onQuickPhoto, inSupplier,
     onRowClick, onLongPressSelect, onLongPressQuickEdit, onProductUpdate, onSelectionAwareUpdate,
     onOpenPanel, onToggleDropdown, onStockHistory, onStockMovement, onRestock, onDeleteRequest, showToast, onOpenSource, sampleOpen,
   } = props;
@@ -211,7 +212,7 @@ function InventoryRowBase(props: InventoryRowProps) {
               {houseName && <HouseNameField value={houseName} aria={`House name for ${displayName}`} onSave={(val) => onProductUpdate(product.id, 'givenName', val)} className="text-ui-11" />}
               <ItemCode code={coded.code} />
               {/* The tea's code trails its other name; the name above stands on its own (Adrian, 2026-12-18). */}
-              {teaCode && <TeaCodeButton code={teaCode} name={displayName} onOpen={() => onOpenPanel(product)} className="stock-row-code" />}
+              {teaCode && <TeaCodeButton code={teaCode} short={inSupplier} name={displayName} onOpen={() => onOpenPanel(product)} className="stock-row-code" />}
               {likedScore != null && <span aria-label={`Liked ${likedScore} of 10`} className="shrink-0 num text-tea-gold-lt">{likedScore}/10</span>}
               {/* No house name yet: the place to type one shows only while the row is pointed at, so no row reads "Unnamed". */}
               {!houseName && <span className="stock-row-name-empty"><HouseNameField value="" emptyLabel="add a name" aria={`House name for ${displayName}`} onSave={(val) => onProductUpdate(product.id, 'givenName', val)} className="text-ui-11" /></span>}
@@ -518,8 +519,8 @@ function InventoryRowBase(props: InventoryRowProps) {
     <tr
       data-product-id={product.id}
       data-sample={sampling || undefined}
-      draggable={dragTea && !isEditMode ? true : undefined}
-      onDragStart={dragTea && !isEditMode ? event => startTeaDrag(event, product.id) : undefined}
+      draggable={inSupplier && !isEditMode ? true : undefined}
+      onDragStart={inSupplier && !isEditMode ? event => startTeaDrag(event, product.id) : undefined}
       className={trCls}
       style={{ height: rowHeight }}
       tabIndex={isEditMode ? -1 : 0}
@@ -588,5 +589,5 @@ export const InventoryRow = React.memo(InventoryRowBase, (prev, next) =>
   prev.isPanelOpen === next.isPanelOpen &&
   prev.isDropdownOpen === next.isDropdownOpen &&
   prev.needLabel === next.needLabel &&
-  !!prev.onQuickPhoto === !!next.onQuickPhoto && prev.dragTea === next.dragTea
+  !!prev.onQuickPhoto === !!next.onQuickPhoto && prev.inSupplier === next.inSupplier
 );
