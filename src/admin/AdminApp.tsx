@@ -58,6 +58,7 @@ const InventoryView = lazyPreload(() => import('./components/InventoryView').the
 import { CartPanel } from '../components/shared/CartPanel';
 import { ToastProvider, useToast } from './components/Toast';
 import { CommandPalette } from './components/CommandPalette';
+import { UndoKey } from '../components/shared/UndoKey';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { NoMembershipGate } from './components/NoMembershipGate';
 import { shouldShowNoMembershipGate } from './membershipGate';
@@ -703,6 +704,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
           </Suspense>
         )}
 
+        <UndoKey say={showToast} />
         <CommandPalette onAddProduct={() => navigate('/admin/compass?tab=library&bring=1')} externalOpen={isCommandPaletteOpen} onOpenChange={setIsCommandPaletteOpen} />
 
       </main>

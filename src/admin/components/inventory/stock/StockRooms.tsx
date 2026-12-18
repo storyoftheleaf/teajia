@@ -1,11 +1,12 @@
 import '../../../../styles/manage-rooms.css';
-import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
 import { Button } from '../../../../components/shared/Button';
 import type { Product } from '../../../types';
 import { isLow, isUnchecked } from '../phone/groupStock';
 import { StockGroupSwitch, StockPlaceSwitch } from './StockRowEditing';
 import { StockCountBar, teasOnScreen } from './StockCount';
 import { teaDropTarget } from './teaDrag';
+import { PointerMenu, type PointerMenuItem } from '../../../../components/shared/PointerMenu';
 import { StockTeaRail } from './StockTeaRail';
 import type { TeaPageSection } from './TeaPage';
 import { useStepParam } from '../../../../hooks/useStepParam';
@@ -28,6 +29,8 @@ export interface RoomActions {
   taste?: (tea: Product) => void;
   /** A count was saved to the stock ledger: put the new balance on the page. */
   counted?: (id: string, after: number, unit: 'g' | 'unit') => void;
+  /** A sale of this one tea (the quick invoice, filled with it). */
+  sale?: (tea: Product) => void;
   /** Delete one tea, after its confirmation. */
   remove?: (tea: Product) => void;
   /** A tea was dragged onto this group's rail line (suppliers only). */
@@ -88,31 +91,7 @@ function RailEntry({ label, code, count, on, low, uncounted, flag, onClick, onFl
   </Button>;
 }
 
-/** A short menu that opens where the pointer is and closes on a click away. */
-function PointerMenu({ at, label, items, onClose }: {
-  at: { x: number; y: number }; label: string; items: ReadonlyArray<readonly [string, () => void]>; onClose: () => void;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  useLayoutEffect(() => {
-    // Opened near an edge, the menu moves in so every line stays on screen.
-    const box = ref.current?.getBoundingClientRect();
-    ref.current?.style.setProperty('--menu-x', `${Math.max(0, Math.min(at.x, window.innerWidth - (box?.width ?? 0) - 8))}px`);
-    ref.current?.style.setProperty('--menu-y', `${Math.max(0, Math.min(at.y, window.innerHeight - (box?.height ?? 0) - 8))}px`);
-    ref.current?.querySelector('button')?.focus();
-  }, [at.x, at.y]);
-  useEffect(() => {
-    const away = (event: Event) => { if (!ref.current?.contains(event.target as Node)) onClose(); };
-    const escape = (event: KeyboardEvent) => { if (event.key === 'Escape') onClose(); };
-    window.addEventListener('pointerdown', away);
-    window.addEventListener('keydown', escape);
-    return () => { window.removeEventListener('pointerdown', away); window.removeEventListener('keydown', escape); };
-  }, [onClose]);
-  return <div ref={ref} role="menu" aria-label={`${label} actions`} data-testid="stock-room-menu" className="stock-room-menu z-modal">
-    {items.map(([text, run]) => <Button key={text} variant="plain" type="button" role="menuitem" onClick={() => { onClose(); run(); }}>{text}</Button>)}
-  </div>;
-}
-
-type Menu = { x: number; y: number; label: string; items: ReadonlyArray<readonly [string, () => void]> };
+type Menu = { x: number; y: number; label: string; items: readonly PointerMenuItem[] };
 
 /** The left room: every group by name, with its count and what needs attention. */
 export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, allLabel, groupBy, onGroupBy, onMenu, onCount, onMoveTea, codeOf, layout }: {
@@ -176,8 +155,8 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
     event.stopPropagation();
     const supplier = group.items.find(product => product.vendor?.trim());
     setMenu({ x: event.clientX, y: event.clientY, label: group.label, items: supplier
-      ? [['Rename', () => actions.rename(supplier)], ['Supplier details', () => actions.details(supplier)]]
-      : [['Assign a supplier', () => actions.assign([...group.items])]] });
+      ? [{ label: 'Rename', run: () => actions.rename(supplier) }, { label: 'Supplier details', run: () => actions.details(supplier) }]
+      : [{ label: 'Assign a supplier', run: () => actions.assign([...group.items]) }] });
   } : undefined;
 
   /** A right-click on a tea's line: the things done to one tea, without opening it first. */
@@ -188,15 +167,20 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
     if (!line || !tea) return;
     event.preventDefault();
     const showTab = (tab: string) => window.setTimeout(() => window.dispatchEvent(new CustomEvent(ROOM_TAB_EVENT, { detail: tab })), 0);
-    const items: Array<readonly [string, () => void]> = [
-      ['Open', () => actions.open?.(tea)],
-      ['Rename', () => { actions.open?.(tea); showTab('details'); }],
+    // Everything done to one tea, in one place (Adrian, 2026-12-18): open and
+    // rename, move it to another supplier, its photo, a sale, and delete last.
+    const items: PointerMenuItem[] = [
+      { label: 'Open', hint: '↵', run: () => actions.open?.(tea) },
+      { label: 'Rename', run: () => { actions.open?.(tea); showTab('details'); } },
     ];
-    if (actions.recount) items.push(['Recount', () => actions.recount?.(tea, line)]);
-    if (actions.photo) items.push(['Photo', () => actions.photo?.(tea)]);
-    if (actions.taste) items.push(['Taste', () => actions.taste?.(tea)]);
-    if (actions.remove) items.push(['Delete…', () => actions.remove?.(tea)]);
-    if (actions.counted) items.push(['Count from here', () => { const ids = teasOnScreen(); setCount({ ids, from: Math.max(0, ids.indexOf(tea.id)) }); }]);
+    const others = groupBy === 'vendor' && actions.moveTea ? groups.filter(group => !group.items.some(item => item.id === tea.id)) : [];
+    if (others.length) items.push({ label: 'Move to', items: [...others].sort((a, b) => a.label.localeCompare(b.label)).map(group => ({ label: group.label, run: () => actions.moveTea?.(tea.id, group.key) })) });
+    if (actions.photo) items.push({ label: 'Photo', run: () => actions.photo?.(tea) });
+    if (actions.taste) items.push({ label: 'Taste', run: () => actions.taste?.(tea) });
+    if (actions.sale) items.push({ label: 'Quick sale', hint: 'S', run: () => actions.sale?.(tea) });
+    if (actions.recount) items.push({ label: 'Recount', run: () => actions.recount?.(tea, line) });
+    if (actions.counted) items.push({ label: 'Count from here', run: () => { const ids = teasOnScreen(); setCount({ ids, from: Math.max(0, ids.indexOf(tea.id)) }); } });
+    if (actions.remove) items.push({ label: 'Delete…', hint: '⌫', danger: true, run: () => actions.remove?.(tea) });
     setMenu({ x: event.clientX, y: event.clientY, label: tea.productName || 'Tea', items });
   } : undefined;
 
@@ -205,7 +189,7 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
   const all = (tab?: TeaPageSection) => { setFull('1'); if (tab) window.setTimeout(() => window.dispatchEvent(new CustomEvent(ROOM_TAB_EVENT, { detail: tab })), 60); };
   return {
     active, only, onMenu: teaMenu, full,
-    menu: <>{menu && <PointerMenu at={menu} label={menu.label} items={menu.items} onClose={() => setMenu(null)} />}
+    menu: <>{menu && <PointerMenu at={menu} label={menu.label} items={menu.items} onClose={() => setMenu(null)} testId="stock-room-menu" />}
       {count && actions?.counted ? <StockCountBar key={count.ids[count.from] ?? 'count'} ids={count.ids} from={count.from} onCounted={actions.counted} onOpenTea={actions.open}
         find={id => groups.flatMap(group => group.items).find(product => product.id === id)} onClose={() => setCount(null)} /> : null}</>,
     rail: tea && actions?.open && actions.write ? <StockTeaRail tea={tea} back={groupBy === 'vendor' ? 'Suppliers' : groupBy === 'type' ? 'Kinds' : 'Stages'} order={(active ? groups.filter(group => group.key === active) : groups).flatMap(group => group.items)} onOpen={actions.open} onClose={() => actions.closeTea?.()}

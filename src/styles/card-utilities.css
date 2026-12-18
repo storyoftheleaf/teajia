@@ -7073,3 +7073,12 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
   .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button[data-whole] > span:first-child > span + span { white-space: normal; line-height: 1.25; text-wrap: balance; }
   .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button[data-whole] { padding-block-end: var(--space-2); }
 }
+
+/* The one right-click menu (PointerMenu) and the keys on the ? sheet (ShortcutSheet). */
+.pointer-menu { position: fixed; left: var(--menu-x); top: var(--menu-y); display: grid; min-width: 12rem; max-height: min(70vh, 28rem); overflow-y: auto; padding: var(--space-1); border-radius: var(--radius-lg); background: var(--tea-elevated); box-shadow: var(--shadow-lg); }
+.pointer-menu > button { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); color: var(--tea-text-sec); font-size: var(--fs-ui-13); text-align: left; }
+.pointer-menu > button:hover, .pointer-menu > button:focus-visible { background: var(--tea-surface); color: var(--tea-text); outline: none; }
+.pointer-menu > button[data-danger] { color: var(--tea-gold); }
+.pointer-menu > .pointer-menu-back { color: var(--tea-text); }
+.pointer-menu kbd, .shortcut-key { font-family: var(--font-mono); font-size: var(--fs-ui-11); color: var(--tea-text-sec); }
+.shortcut-key { min-width: 1.5rem; padding: 0 var(--space-1); border-radius: var(--radius-sm); background: var(--tea-elevated); text-align: center; }
