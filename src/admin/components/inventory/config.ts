@@ -51,9 +51,9 @@ export const VIEW_FILTER_LABELS: Record<string, string> = {
 };
 
 export const TEA_COLUMN_DEFS = [
-  { key: 'productName', label: 'Product', defaultWidth: 'w-[29%]', alwaysVisible: true },
+  { key: 'productName', label: 'Product', defaultWidth: 'w-[28%]', alwaysVisible: true },
   // Narrow: a kind is one or two short words (Adrian, 2026-12-18).
-  { key: 'type', label: 'Type', defaultWidth: 'w-[8%]' },
+  { key: 'type', label: 'Type', defaultWidth: 'w-[9%]' },
   { key: 'year', label: 'Year', defaultWidth: 'w-[7%]' },
   { key: 'originRegion', label: 'Origin', defaultWidth: 'w-[13%]' },
   { key: 'stockGrams', label: 'Stock', defaultWidth: 'w-[7%]' },
