@@ -9,7 +9,7 @@ export const PART: readonly DraftReferencePage[] = [
     "slug": "7572",
     "kind": "leaf_grade",
     "label": "\"7572\"",
-    "visibility": "draft",
+    "visibility": "public",
     "nativeName": "\"\"",
     "parentId": "shou",
     "classOf": "shou",

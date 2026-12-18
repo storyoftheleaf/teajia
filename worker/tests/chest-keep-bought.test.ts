@@ -170,6 +170,11 @@ describe('a buyer keeps one paid tea line by their own tap', () => {
     expect(item).toMatchObject({ grams: 2, costAmount: 8, costCurrency: 'USD', source: { kind: 'bought', invoiceId: 'owned' } });
     expect((await (await request('owned', 'buyer', 'GET')).json() as any).items[0]).toMatchObject({ can_keep: false, chest_item_id: item.id });
   });
+  it('sends what the shop row shows of a bought tea: kind, year and place, and never its source', async () => {
+    const line = (await (await request('owned', 'buyer', 'GET')).json() as any).items[0];
+    expect(line).toMatchObject({ type: 'Oolong', year: 2024, origin_region: 'Fujian', origin_country: 'China' });
+    expect(Object.keys(line).filter(key => /vendor|supplier/i.test(key))).toEqual([]);
+  });
   it('does not expose or write the feature when the launch flag is closed', async () => {
     const detail = await (await request('owned', 'buyer', 'GET', false)).json() as any;
     expect(detail.items[0]).not.toHaveProperty('can_keep');

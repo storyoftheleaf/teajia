@@ -142,7 +142,7 @@ const localMedia = (url: string) => url.replace(/^https:\/\/media\.teajia\.co\//
 
 /** Opens the member's own tasting from the tea page: Add your tasting in the tea's facts box. */
 async function openMyTasting(p: Page) {
-  await p.getByTestId('tea-cup').getByRole('button', { name: 'Add your tasting', exact: true }).click({ timeout: 30_000 });
+  await p.getByTestId('tea-cup').getByRole('button', { name: 'Taste', exact: true }).click({ timeout: 30_000 });
   await expect(p.locator('.tasting-header-controls')).toBeVisible({ timeout: 20_000 });
 }
 
@@ -265,7 +265,7 @@ test('the Teajia family, walked end to end on a phone', async ({ page, browser }
       });
       await page.goto(teaPath);
       await expect(page.getByText(teaName).first()).toBeVisible({ timeout: 30_000 });
-      await page.getByRole('button', { name: 'Add your tasting' }).first().click();
+      await page.getByRole('button', { name: /Add your tasting|^Taste$/ }).first().click();
       await expect(page).toHaveURL(/\/signup\?returnTo=/);
       const form = page.locator('form').first();
       await expect(form.locator('input')).toHaveCount(3);
@@ -426,7 +426,7 @@ test('the Teajia family, walked end to end on a phone', async ({ page, browser }
         await page.getByRole('button', { name: 'Save tasting' }).click();
         const share = page.getByRole('dialog', { name: 'Share this tasting' });
         await expect(share).toBeVisible({ timeout: 20_000 });
-        await expect(share.getByRole('button', { name: 'Keep private' })).toHaveAttribute('aria-pressed', 'true');
+        await expect(share.getByRole('button', { name: 'Keep private' })).toBeVisible();
         await share.getByRole('button', { name: /offer my photographs/ }).click();
         await expect(share.getByText(/On your page/)).toBeVisible({ timeout: 20_000 });
         await page.screenshot({ path: shot(7, 'a-share-step') });

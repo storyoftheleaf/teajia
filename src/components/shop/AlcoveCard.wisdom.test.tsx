@@ -13,7 +13,7 @@ import { GENERATED_TEA_REFERENCE_REGISTRY } from '../../wisdom/reference/generat
 import { GENERATED_CLAIMS } from '../../wisdom/reference/generatedClaims';
 import { teaFacts, teaRegionFields } from './productDetailFields';
 import type { TeaReferenceCatalogue } from '../../wisdom/reference/types';
-import { ProductDetailPageContext, mayAddPhotograph } from './ProductDetailLayout';
+import { ProductDetailPageContext } from './ProductDetailLayout';
 import { ProductDetailContent } from './AlcoveCard';
 import { WisdomListingProvider, useWisdomListing } from './alcove/AlcoveWisdomPassages';
 
@@ -44,10 +44,10 @@ function renderPage(
 const nakaWithoutApprovedEntry = { ...PILOT_FIXTURES.naka.item, id: 'naka-listing-without-approved-entry' };
 
 describe('Wisdom in the shared product page', () => {
-  it('uses only the public registry by default and asks a stranger for no picture', () => {
+  it('uses only the public registry by default and offers anyone the empty-gallery action', () => {
     const markup = renderPage(nakaWithoutApprovedEntry);
-    // Only someone who has the tea (bought it, photographed it, or owns the shop) is offered "Add picture".
-    expect(markup).not.toContain('Add picture');
+    // "Add picture" is for anyone, buyer or not: a guest at a table may not own the tea (Adrian, 2026-12-16).
+    expect(markup).toContain('Add picture');
     const expected = resolveListingPassages(listingFactsFromInventoryItem(nakaWithoutApprovedEntry),
       GENERATED_CLAIMS, GENERATED_TEA_REFERENCE_REGISTRY.pages);
     const ids = [...markup.matchAll(/data-claim-id="([^"]+)"/g)].map(match => match[1]);
@@ -56,16 +56,7 @@ describe('Wisdom in the shared product page', () => {
     expect(GENERATED_CLAIMS.every(claim => claim.reviewState === 'approved' && !claim.withdrawn)).toBe(true);
   });
 
-  it('offers "Add picture" only to someone who has the tea: a buyer, someone with a photograph on it, or the shop', () => {
-    const stranger = { signedIn: true, shopOwner: false, bought: false, ownPhotograph: false };
-    expect(mayAddPhotograph(stranger)).toBe(false);
-    expect(mayAddPhotograph({ ...stranger, bought: true })).toBe(true);
-    expect(mayAddPhotograph({ ...stranger, ownPhotograph: true })).toBe(true);
-    expect(mayAddPhotograph({ ...stranger, shopOwner: true })).toBe(true);
-    expect(mayAddPhotograph({ ...stranger, signedIn: false, bought: true })).toBe(false);
-  });
-
-  it('shows Inward’s recorded opening without the retired lot history', () => {
+  it('tells Inward in its steps now its year is confirmed, with ordering still paused', () => {
     const id = '82124f03-a6a6-4a40-8a5b-cf1fc715ce8c';
     const opening = 'The handwritten label reads “Liu Pao”, another spelling of Liu Bao.';
     const markup = renderPage({
@@ -73,10 +64,8 @@ describe('Wisdom in the shared product page', () => {
       name: 'Inward', variant: 'Liu Bao', year: '', origin: '',
       description: opening, tags: [], image: '', cost_price: '', stock_g: 0, ordersPaused: true,
     });
-    // The line links what it names (Liu Bao), so read it as text.
-    expect(markup.replace(/<[^>]+>/g, '')).toContain(opening);
-    expect(markup).not.toContain('data-composed-entry="' + id + '"');
-    expect(markup).not.toMatch(/Cangwu|1980/);
+    // Adrian, 2026-12-16: 1980 is right, so Inward has its entry like every other tea.
+    expect(markup).toContain('data-composed-entry="' + id + '"');
     expect(markup).toContain('Ordering is paused while we count this tea.');
     expect(markup).not.toContain('data-page-order');
   });
@@ -108,7 +97,7 @@ describe('Wisdom in the shared product page', () => {
     const publicMarkup = renderPage(item, undefined, false, client);
     expect(publicMarkup).toContain('data-composed-entry="' + item.id + '"');
     expect(publicMarkup).toContain('Jixing is the brand mark on its front, a tiger coming downhill');
-    expect(publicMarkup).toContain('This tea is from 1993, twenty years after 1973');
+    expect(publicMarkup).toContain('This tea is from 1993, which puts it in the style');
     // Marked terms read as plain words; what lies deeper sits in closed chips under the paragraph.
     expect(publicMarkup).toContain('data-entry-layer="named"');
   });
@@ -126,7 +115,7 @@ describe('Wisdom in the shared product page', () => {
     const markup = renderPage({ ...nakaWithoutApprovedEntry, tags: ['Unsupported legacy taste'], form: 'Cake',
       description: 'A tea cake from Mengsong.', tasting: { flavor: ['unverified-descriptor'] } }, { claims: PILOT_FIXTURE_CLAIMS });
     // The box line is built from records; the description opens About this tea.
-    const locators = ['data-testid="tea-facts"', 'Your tea actions', 'data-page-order', 'A tea cake from Mengsong.', 'data-wisdom-passages'];
+    const locators = ['data-testid="tea-facts"', 'With this tea', 'data-page-order', 'A tea cake from Mengsong.', 'data-wisdom-passages'];
     const positions = locators.map(text => markup.indexOf(text));
     expect(positions.every(position => position !== -1)).toBe(true);
     expect(positions).toEqual([...positions].sort((a, b) => a - b));

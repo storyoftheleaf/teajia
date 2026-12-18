@@ -706,7 +706,7 @@ export interface CartItem {
    * line without one simply goes untinted.
    */
   type?: string;
-  image?: string; collectionSlug?: string; linkQuoted?: boolean; // from that collection link; when it quoted a price, that price with no handling amount
+  image?: string; collectionSlug?: string; linkQuoted?: boolean; // from that collection link; when it quoted a price, that rate on the shop's ladder
 }
 
 // Unified Inventory Type

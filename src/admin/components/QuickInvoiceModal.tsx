@@ -23,6 +23,7 @@ import { OpenInvoiceSheet, loadOpenableInvoices, type OpenableInvoice } from './
 import { invoicePrefixOf } from './invoiceWords';
 import { nextInvoiceNumber } from '../../lib/invoiceEditApi';
 import { discountLinePercent } from '../../../shared/invoiceDiscountLine';
+import { effectivePurpose } from './inventory/domain';
 
 interface QuickLineItem {
   localId: string;
@@ -89,7 +90,8 @@ export function buildEligibleQuickInvoiceSuggestions(
   const productsById = new Map(products.map(product => [product.id, product]));
   return eligibleRows.flatMap(eligibility => {
     const product = productsById.get(eligibility.product_id);
-    if (!product || product.status !== 'Active' || (!isStoredTeaType(product.type) && product.type !== 'Teaware')) return [];
+    // A Private tea is the owner's own cabinet and never goes on an invoice.
+    if (!product || product.status !== 'Active' || effectivePurpose(product) === 'personal' || (!isStoredTeaType(product.type) && product.type !== 'Teaware')) return [];
     const physicalUnit = product.type === 'Teaware' ? 'unit' : 'g';
     if ((eligibility.quantity_unit ?? 'g') !== physicalUnit || !Number.isFinite(eligibility.available_quantity) || eligibility.available_quantity < 0) return [];
     const price = product.fixedRetailPriceUSD ?? product.pricePerGramUSD;
@@ -556,7 +558,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
   const close = () => {
     setSearchParams(current => {
       const out = new URLSearchParams(current);
-      ['invoice_by', 'invoice_shelf', 'invoice_open', 'invoice_more'].forEach(key => out.delete(key));
+      ['invoice_by', 'invoice_shelf', 'invoice_kind', 'invoice_open', 'invoice_more'].forEach(key => out.delete(key));
       return out;
     // history: refine
     }, { replace: true });

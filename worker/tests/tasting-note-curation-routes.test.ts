@@ -24,9 +24,9 @@ async function setup(guestAccount = 'shop-a') {
   const guest = { userId: 'guest', email: 'guest@test.dev', accountId: guestAccount };
   db.exec(`
     INSERT INTO products (id, account_id, product_name, type, status, is_public, shown_in_shop,
-                          stock_grams, stock_known_at, fixed_retail_price_usd)
-    VALUES ('lot-a', 'shop-a', 'Spring Oolong', 'Oolong', 'Active', 1, 1, 100, '2026-11-21', 1),
-           ('lot-b', 'shop-a', 'Spring Oolong', 'Oolong', 'Active', 1, 1, 100, '2026-11-21', 1)
+                          stock_grams, stock_known_at, stock_verified_at, fixed_retail_price_usd)
+    VALUES ('lot-a', 'shop-a', 'Spring Oolong', 'Oolong', 'Active', 1, 1, 100, '2026-11-21', '2026-11-21', 1),
+           ('lot-b', 'shop-a', 'Spring Oolong', 'Oolong', 'Active', 1, 1, 100, '2026-11-21', '2026-11-21', 1)
   `);
 
   const identities = { guest, publisher, catalog, other };

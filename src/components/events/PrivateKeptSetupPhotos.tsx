@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { API_URL, authedBlobFetch, authedFetch } from '../../lib/api';
 import { FAMILY_FULL_MAX_BYTES } from '../../lib/familyContract';
@@ -36,21 +36,16 @@ export function uploadSetupPhoto(
 export const keptSetupPhotosEndpoint = (setupId: string) =>
   `${API_URL}/api/me/personal-kept-setups/${encodeURIComponent(setupId)}/photos`;
 
+/** A kept sit's private photos on one line: what the photo is of, and the button that adds it. */
 export function KeptSetupPhotoContext({ setupId, teas }: { setupId: string; teas: Array<{ id: string; name: string }> }) {
   const [teaId, setTeaId] = useState('');
   return (
-    <div className="mt-4">
-      {teas.length > 0 && (
-        <label className="flex flex-wrap items-center gap-2 text-ui-13 text-tea-text-sec">
-          Photo subject
-          <select className="btn-field" value={teaId} onChange={event => setTeaId(event.target.value)}>
-            <option value="">The whole sit</option>
-            {teas.map(tea => <option key={tea.id} value={tea.id}>{tea.name}</option>)}
-          </select>
-        </label>
-      )}
-      <PrivateKeptSetupPhotos setupId={setupId} teaId={teaId || undefined} />
-    </div>
+    <PrivateSubjectPhotos subject="setup" subjectId={setupId} teaId={teaId || null} lead={teas.length > 0 ? (
+      <select aria-label="Photo subject" className="btn-field min-w-0 flex-1" value={teaId} onChange={event => setTeaId(event.target.value)}>
+        <option value="">The whole sit</option>
+        {teas.map(tea => <option key={tea.id} value={tea.id}>{tea.name}</option>)}
+      </select>
+    ) : undefined} />
   );
 }
 
@@ -58,8 +53,10 @@ export function PrivateKeptSetupPhotos({ setupId, teaId = null }: { setupId: str
   return <PrivateSubjectPhotos subject="setup" subjectId={setupId} teaId={teaId} />;
 }
 
-export function PrivateSubjectPhotos({ subject, subjectId, teaId = null }: {
+export function PrivateSubjectPhotos({ subject, subjectId, teaId = null, lead }: {
   subject: 'setup' | 'member-sit'; subjectId: string; teaId?: string | null;
+  /** Stands where the section's name would, on the button's own line (the kept sit's photo subject). */
+  lead?: ReactNode;
 }) {
   const accountId = useAppStore(state => state.activeAccountId);
   const userId = useAppStore(state => state.activeUserId);
@@ -70,11 +67,11 @@ export function PrivateSubjectPhotos({ subject, subjectId, teaId = null }: {
     : `/api/me/private-sits/${id}/photos`);
   return <SubjectPhotos key={JSON.stringify([accountId, userId, endpoint, teaId])}
     scope={{ accountId, userId }} endpoint={endpoint} setupId={subject === 'setup' ? subjectId : undefined}
-    memberSit={subject === 'member-sit'} teaId={teaId} />;
+    memberSit={subject === 'member-sit'} teaId={teaId} lead={lead} />;
 }
 
-function SubjectPhotos({ scope, endpoint, setupId, teaId, memberSit }: {
-  scope: ScopedMember; endpoint: string; setupId?: string; teaId: string | null; memberSit: boolean;
+function SubjectPhotos({ scope, endpoint, setupId, teaId, memberSit, lead }: {
+  scope: ScopedMember; endpoint: string; setupId?: string; teaId: string | null; memberSit: boolean; lead?: ReactNode;
 }) {
   const picker = useRef<HTMLInputElement>(null);
   const { editPhotos, photoEditor } = usePhotoEditor({ freeShape: true });
@@ -119,14 +116,14 @@ function SubjectPhotos({ scope, endpoint, setupId, teaId, memberSit }: {
   const canPick = gallery.isSuccess && !upload.isPending && failed.length === 0;
 
   return (
-    <section aria-label={memberSit ? "Sit photos" : "Private photos"} className="mt-4 border-t border-tea-border pt-3">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-ui-14 text-tea-text">{memberSit ? 'Sit photos' : 'Private photos'}</p>
+    <section aria-label={memberSit ? "Sit photos" : "Private photos"} className={lead ? '' : 'mt-4 border-t border-tea-border pt-3'}>
+      <div className={lead ? 'flex items-center gap-2' : 'flex flex-wrap items-center justify-between gap-2'}>
+        {lead ?? <p className="text-ui-14 text-tea-text">{memberSit ? 'Sit photos' : 'Private photos'}</p>}
         {gallery.isError ? (
           <Button variant="quiet" type="button" className="tap-target" disabled={gallery.isFetching}
             onClick={() => void gallery.refetch()}>Retry loading photos</Button>
         ) : (
-          <Button variant="secondary" type="button" className="tap-target" disabled={!canPick}
+          <Button variant="secondary" type="button" className="tap-target shrink-0" disabled={!canPick}
             onClick={() => picker.current?.click()}>Add private photos</Button>
         )}
         <input ref={picker} type="file" accept="image/*" multiple hidden data-testid="private-setup-photo-picker"

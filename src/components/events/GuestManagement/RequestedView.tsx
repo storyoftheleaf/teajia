@@ -39,8 +39,8 @@ const RequestedView: React.FC<RequestedViewProps> = ({ attendee, event }) => {
           <div className="w-10 h-10 rounded-full bg-tea-gold/10 flex items-center justify-center mx-auto mb-5">
             <span className="text-xl font-serif text-tea-gold">茶</span>
           </div>
-          <p className="font-serif text-lg text-tea-text mb-3 leading-snug">
-            Your request has been received.
+          <p className="font-serif text-lg text-tea-text mb-3 leading-snug" data-testid="requested-line">
+            {attendee.askedAgain ? `${event.host?.name?.trim().split(/\s+/)[0] || 'The host'} has your message.` : 'Your request has been received.'}
           </p>
           <p className="text-sm text-tea-text-sec leading-relaxed max-w-xs mx-auto">
             {event.privateHost

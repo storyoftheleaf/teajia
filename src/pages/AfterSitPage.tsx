@@ -178,7 +178,7 @@ function DeviceSetup({ recap, deviceKey, onRemoved }: { recap?: AfterSitRecap; d
             <Button variant="quiet" type="button" className="tap-target" onClick={() => change(false)}>Undo</Button>
           </>
         ) : recap && (
-          <Button type="button" className="tap-target" onClick={() => change(true)}>Save on this device</Button>
+          <Button type="button" variant={recap.seat === 'open' ? 'secondary' : 'primary'} className="tap-target" onClick={() => change(true)}>Save on this device</Button>
         )}
       </div>
       {recap && recap.seat !== 'open' && (
@@ -232,17 +232,19 @@ function KeepSit({ recap, credential, onKept }: { recap: AfterSitRecap; credenti
   }
 
   return (
-    <section aria-label="Keep this sit" className="mt-4 flex flex-col gap-2">
-      <p className={TYPOGRAPHY_CLASSES.body}>Keep this sit with its teas, and add a photo or a word for the table.</p>
-      {!userId && <p className={TYPOGRAPHY_CLASSES.bodyLight}>Your email is all it takes, no password. Every table you sit at stays with you after it.</p>}
-      <div className="flex flex-wrap items-center gap-2">
+    <section aria-label="Keep this sit" className="flex flex-col gap-2">
+      {/* One row: the button, and beside it what keeping gives (Adrian, 2026-12-16: "too much vertical"). */}
+      <div className="flex items-center gap-3">
         {userId ? (
-          <Button type="button" className="tap-target" disabled={state === 'keeping'} onClick={() => void keep(userId)}>
+          <Button type="button" className="tap-target shrink-0" disabled={state === 'keeping'} onClick={() => void keep(userId)}>
             {state === 'keeping' ? 'Keeping…' : 'Keep this sit'}
           </Button>
         ) : (
-          <Button type="button" className="tap-target" onClick={signInToKeep}>Keep this sit</Button>
+          <Button type="button" className="tap-target shrink-0" onClick={signInToKeep}>Keep this sit</Button>
         )}
+        <p className="min-w-0 text-ui-13 leading-snug text-tea-text-sec">
+          {userId ? 'Its teas, your photos and your words stay with you.' : 'Its teas and your photos stay with you. Your email is all it takes, no password.'}
+        </p>
       </div>
       {state === 'taken' && <p role="alert" className={TYPOGRAPHY_CLASSES.bodyLight}>This seat is kept in another account. Sign in with that one to add to it.</p>}
       {state === 'error' && <p role="alert" className={TYPOGRAPHY_CLASSES.bodyLight}>Couldn’t keep this sit. Try again.</p>}

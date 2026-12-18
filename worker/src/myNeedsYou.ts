@@ -15,7 +15,9 @@
 //    host saves who came (afterSitAccess.ts), so it waits on the host;
 //  - for a shop they own: members asking for a tea back (restock_requests,
 //    familyRoutes.ts) and article offers from hosts (hostArticleOffers.ts);
-//  - someone asking to connect with them (connection_invites).
+//  - someone asking to connect with them (connection_invites);
+//  - a table they hold a seat at whose host changed its day or hour, until
+//    they look at it (tableMoved.ts).
 //
 // Asks to host at one of their tea spaces have their own read already
 // (GET /api/me/space-asks), which Your Table calls beside this one; `waiting`
@@ -25,6 +27,7 @@
 // here writes or sends anything. Only the public face of a sit is answered.
 import { publishedSitRecap } from './publicSitConnections';
 import { attendeeIdentitySql } from './seatRequest';
+import { MOVED_UNSEEN } from './tableMoved';
 import { sessionHasEnded } from '../../shared/sessionEnd';
 import type { MyNeedsYou } from '../../src/lib/myNeedsYouTypes';
 
@@ -83,7 +86,7 @@ export const NOBODY_SAVED = `COALESCE(e.status, '') <> 'cancelled'
 
 export async function readMyNeedsYou(db: D1Database, userId: string, now: Date): Promise<MyNeedsYou> {
   const at = now.toISOString();
-  const [offers, photos, teas, counts, unsaved, tagged, restock, articles, connects] = await Promise.all([
+  const [offers, photos, teas, counts, unsaved, tagged, restock, articles, connects, moves] = await Promise.all([
     db.prepare(
       `SELECT a.id, e.title, e.slug, e.event_date, e.timezone, e.flyer_image_url AS photo, a.claim_expires_at AS until
          FROM event_attendees a
@@ -163,6 +166,13 @@ export async function readMyNeedsYou(db: D1Database, userId: string, now: Date):
         ORDER BY c.created_at DESC
         LIMIT 6`,
     ).bind(userId).all<MyNeedsYou['connect_asks'][number]>(),
+    db.prepare(
+      `SELECT a.id, e.title, e.slug, e.event_date, e.timezone
+         FROM event_attendees a JOIN events e ON e.id = a.event_id AND e.account_id = a.account_id
+        WHERE ${MOVED_UNSEEN('a', 'e')} AND ${attendeeIdentitySql('a')}
+        ORDER BY e.event_date
+        LIMIT 6`,
+    ).bind(at, userId, userId).all<MyNeedsYou['table_moves'][number]>(),
   ]);
   const whoCame = (unsaved.results ?? [])
     .filter(row => sessionHasEnded(row, now.getTime()))
@@ -170,8 +180,9 @@ export async function readMyNeedsYou(db: D1Database, userId: string, now: Date):
   const others = Number(counts?.seat_asks ?? 0) + Number(counts?.space_asks ?? 0);
   return {
     waiting: (offers.results?.length ?? 0) + (photos.results?.length ?? 0) + (teas.results?.length ?? 0) + whoCame.length + (tagged.results?.length ?? 0)
-      + (restock.results?.length ?? 0) + (articles.results?.length ?? 0) + (connects.results?.length ?? 0) + others,
+      + (restock.results?.length ?? 0) + (articles.results?.length ?? 0) + (connects.results?.length ?? 0) + (moves.results?.length ?? 0) + others,
     seat_offers: offers.results ?? [],
+    table_moves: moves.results ?? [],
     guest_photos: (photos.results ?? []).map(row => ({ ...row, count: Number(row.count) })),
     tea_asks: (teas.results ?? []).map(row => ({ ...row, count: Number(row.count) })),
     who_came: whoCame,
@@ -204,5 +215,14 @@ export function myNeedsYouRoutes<E extends { DB: D1Database }>(deps: {
     ).bind((deps.now?.() ?? new Date()).toISOString(), params.permissionId, user.userId, user.userId).run();
     return privateJson({ ok: true });
   };
-  return [['GET', '/api/me/needs-you', read], ['POST', '/api/me/tagged/:permissionId/seen', seen]];
+  // The guest looked at a table's new day and hour: it leaves Needs you until the table moves again.
+  const movedSeen: Handler<E> = async (request, env, params) => {
+    const user = await deps.requireUser(request, env);
+    if ('error' in user) return user.error;
+    await env.DB.prepare(
+      `UPDATE event_attendees SET move_seen_at = ? WHERE id = ? AND ${attendeeIdentitySql('event_attendees')}`,
+    ).bind((deps.now?.() ?? new Date()).toISOString(), params.attendeeId, user.userId, user.userId).run();
+    return privateJson({ ok: true });
+  };
+  return [['GET', '/api/me/needs-you', read], ['POST', '/api/me/tagged/:permissionId/seen', seen], ['POST', '/api/me/moved/:attendeeId/seen', movedSeen]];
 }

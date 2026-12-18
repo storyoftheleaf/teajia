@@ -29,7 +29,7 @@ export function PrivateKeptSetup({ token, setupId, teas = [], afterSit }: {
   const location = useLocation();
 
   return (
-    <section aria-label="Keep this sit" className="mt-4">
+    <section aria-label="Keep this sit">
       {userId ? (
         <KeptSetupAction key={JSON.stringify([accountId, userId, afterSit?.cacheKey ?? token])}
           accountId={accountId} userId={userId} token={token} setupId={setupId} teas={teas} afterSit={afterSit} />
@@ -104,12 +104,13 @@ function KeptSetupAction({ accountId, userId, token, setupId, teas, afterSit }: 
     : saved ? 'Kept in Your sits' : change.isSuccess ? 'Removed from Your sits' : null;
   return (
     <>
-      <div className="flex flex-wrap items-center gap-2">
-        <p role="status" className={status ? 'text-ui-13 text-tea-text-sec' : 'sr-only'}>{status}</p>
+      {/* Kept: one line that says so, with the way to it and the way back; the photos sit on the next line. */}
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <p role="status" className={status ? (saved && !change.isPending ? 'label-caps text-tea-gold' : 'text-ui-13 text-tea-text-sec') : 'sr-only'}>{status}</p>
         {saved ? (
           <>
-            {canOpenJourney && <Link className="btn-secondary tap-target" to="/account/sits#saved-setups">See it in Your sits</Link>}
-            <Button type="button" variant="quiet" className="tap-target" disabled={change.isPending}
+            {canOpenJourney && <Link className="tap-target text-ui-13 text-tea-text underline underline-offset-4 hover:text-tea-gold-lt" to="/account/sits#saved-setups">See it in Your sits</Link>}
+            <Button type="button" variant="quiet" size="sm" className="tap-target ml-auto" disabled={change.isPending}
               onClick={() => change.mutate('DELETE')}>Undo</Button>
           </>
         ) : (

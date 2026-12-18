@@ -12,12 +12,15 @@
 // What waits is read here for everyone at once, with the same rules
 // myNeedsYou.ts reads it for one person. Each thing is remembered once per
 // person (needs_you_seen), so it is told about once, and only while it still
-// waits. A failed send is tried again on the next tick. The host also hears,
+// waits. A guest who asks the host once more after a no (seatAskAgain.ts) is a
+// new thing, told about again. A failed send is tried again on the next tick. The host also hears,
 // half a day after a table ends, to save who came; a guest, of a photograph they
 // are in; a shop's owner, of a tea asked back or an article offered; anyone, of
-// someone asking to connect.
+// someone asking to connect; a guest holding a seat, of a table whose host
+// changed its day or hour (tableMoved.ts), with the way to the invitation.
 import { hasApprovedSeatSourceSql } from './seatRequest';
 import { escape } from './hostSeatEmail';
+import { invitationLink, movedLine, MOVED_UNSEEN } from './tableMoved';
 import { ARTICLE_OFFERED, CONNECT_PENDING, NOBODY_SAVED, RESTOCK_OPEN, TAGGED_SHOWN } from './myNeedsYou';
 import { sessionInstant, sessionEndsAt } from '../../shared/sessionEnd';
 import type { PushDevice, PushNote, PushResult } from './apnsPush';
@@ -31,8 +34,9 @@ const HOUR_MS = 60 * 60 * 1000;
 /** How many people one tick writes to, at most. */
 const PEOPLE_PER_TICK = 25;
 
-export type NeedKind = 'offer' | 'seat' | 'photo' | 'tea' | 'space' | 'came' | 'tagged' | 'restock' | 'article' | 'connect';
-export interface WaitingThing { user_id: string; key: string; kind: NeedKind; table: string }
+export type NeedKind = 'offer' | 'seat' | 'photo' | 'tea' | 'space' | 'came' | 'tagged' | 'restock' | 'article' | 'connect' | 'moved';
+/** `moved` carries the whole sentence (the new day and hour on the table's clock) and the invitation's slug. */
+export interface WaitingThing { user_id: string; key: string; kind: NeedKind; table: string; says?: string; slug?: string }
 
 /** Everything that waits on anyone just now, each with whose it is. */
 export async function readEveryoneWaiting(db: D1Database, now: Date): Promise<WaitingThing[]> {
@@ -41,7 +45,8 @@ export async function readEveryoneWaiting(db: D1Database, now: Date): Promise<Wa
   const live = `e.host_user_id IS NOT NULL AND COALESCE(e.lifecycle_status, '') NOT IN ('cancelled', 'archived')`;
   // D1 allows five terms in one compound SELECT, so offers and the rest are two reads in one batch.
   type Row = { user_id: string; key: string; kind: NeedKind; tbl: string | null };
-  const [offers, rest, shop] = await db.batch<Row>([db.prepare(
+  type Moved = { user_id: string; key: string; title: string | null; slug: string; event_date: string; timezone: string | null };
+  const [offers, rest, shop, moved] = await db.batch<Row>([db.prepare(
     `SELECT a.user_id, 'offer:' || a.id AS key, 'offer' AS kind, e.title AS tbl
        FROM event_attendees a JOIN events e ON e.id = a.event_id AND e.account_id = a.account_id
       WHERE a.user_id IS NOT NULL AND a.status = 'waitlist' AND a.claim_expires_at IS NOT NULL
@@ -62,7 +67,7 @@ export async function readEveryoneWaiting(db: D1Database, now: Date): Promise<Wa
           AND t.created_at >= datetime(?, '-60 days')
       LIMIT 1000`,
   ).bind(at, at, at), db.prepare(
-    `SELECT e.host_user_id AS user_id, 'seat:' || a.id AS key, 'seat' AS kind, e.title AS tbl
+    `SELECT e.host_user_id AS user_id, 'seat:' || a.id || CASE WHEN a.asked_again_at IS NOT NULL THEN ':again' ELSE '' END AS key, 'seat' AS kind, e.title AS tbl
        FROM event_attendees a JOIN events e ON e.id = a.event_id AND e.account_id = a.account_id
       WHERE ${live} AND a.status = 'requested' AND ${upcoming}
      UNION ALL
@@ -98,24 +103,48 @@ export async function readEveryoneWaiting(db: D1Database, now: Date): Promise<Wa
      SELECT c.to_user_id, 'connect:' || c.id, 'connect', COALESCE(NULLIF(f.name, ''), f.username, 'Someone')
          ${CONNECT_PENDING}
       LIMIT 1000`,
-  )]);
-  return [...(offers.results ?? []), ...(rest.results ?? []), ...(shop.results ?? [])].map(row => ({ user_id: row.user_id, key: row.key, kind: row.kind, table: (row.tbl ?? '').trim() || 'your table' }));
+  ), db.prepare(
+    // A table whose day or hour changed: each guest holding a seat, by the seat's own account or the account whose verified email it is.
+    // The key carries the change, so a table that moves twice is told twice.
+    `SELECT a.user_id, 'moved:' || a.id || ':' || e.moved_at AS key, e.title, e.slug, e.event_date, e.timezone
+       FROM event_attendees a JOIN events e ON e.id = a.event_id AND e.account_id = a.account_id
+      WHERE a.user_id IS NOT NULL AND ${MOVED_UNSEEN('a', 'e')}
+     UNION ALL
+     SELECT u.id, 'moved:' || a.id || ':' || e.moved_at, e.title, e.slug, e.event_date, e.timezone
+       FROM event_attendees a JOIN events e ON e.id = a.event_id AND e.account_id = a.account_id
+       JOIN users u ON u.email_verified_at IS NOT NULL AND lower(trim(u.email)) = lower(trim(a.email))
+      WHERE a.user_id IS NULL AND ${MOVED_UNSEEN('a', 'e')}
+      LIMIT 1000`,
+  ).bind(at, at)]);
+  const movedThings: WaitingThing[] = ((moved.results ?? []) as unknown as Moved[]).map(row => ({
+    user_id: row.user_id, key: row.key, kind: 'moved', table: (row.title ?? '').trim() || 'your table',
+    says: movedLine(row.title, row.event_date, row.timezone), slug: row.slug,
+  }));
+  return [...[...(offers.results ?? []), ...(rest.results ?? []), ...(shop.results ?? [])].map(row => ({ user_id: row.user_id, key: row.key, kind: row.kind, table: (row.tbl ?? '').trim() || 'your table' })), ...movedThings];
 }
 
 const NUMBER_WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
 const count = (n: number) => NUMBER_WORDS[n] ?? String(n);
 const cap = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 
-/** One line per kind and table: "Two people ask for a seat at Sunday tea." */
-function lines(things: WaitingThing[]): string[] {
-  const groups = new Map<string, { kind: NeedKind; table: string; n: number }>();
+type Line = { text: string; slug?: string };
+
+/** One line per kind and table: "Two people ask for a seat at Sunday tea." A moved table says its own sentence and keeps its invitation. */
+function saidLines(things: WaitingThing[]): Line[] {
+  const groups = new Map<string, { kind: NeedKind; table: string; n: number; says?: string; slug?: string }>();
   for (const thing of things) {
-    const id = `${thing.kind}\u0000${thing.table}`;
-    const group = groups.get(id) ?? { kind: thing.kind, table: thing.table, n: 0 };
+    const id = thing.kind === 'moved' ? `moved\u0000${thing.key}` : `${thing.kind}\u0000${thing.table}`;
+    const group = groups.get(id) ?? { kind: thing.kind, table: thing.table, n: 0, says: thing.says, slug: thing.slug };
     group.n += 1;
     groups.set(id, group);
   }
-  return [...groups.values()].map(({ kind, table, n }) => {
+  return [...groups.values()].map(({ kind, table, n, says, slug }) => {
+    if (kind === 'moved') return { text: says ?? `${table} has moved to a new day or hour.`, slug };
+    return { text: lineFor(kind, table, n) };
+  });
+}
+
+function lineFor(kind: NeedKind, table: string, n: number): string {
     if (kind === 'offer') return `A seat has opened for you at ${table}. It is held for you for a little while.`;
     if (kind === 'seat') return n === 1 ? `Someone asks for a seat at ${table}.` : `${cap(count(n))} people ask for a seat at ${table}.`;
     if (kind === 'photo') return n === 1 ? `A guest offered a photograph to ${table}.` : `Guests offered ${count(n)} photographs to ${table}.`;
@@ -126,18 +155,21 @@ function lines(things: WaitingThing[]): string[] {
     if (kind === 'connect') return `${table} asks to connect with you on Teajia.`;
     if (kind === 'tagged') return n === 1 ? `You are in a photograph from ${table}.` : `You are in ${count(n)} photographs from ${table}.`;
     return n === 1 ? `A host asks to pour ${table} at your tea space.` : `${cap(count(n))} hosts ask to pour at your tea space.`;
-  });
 }
 
-/** The one note: a subject from the first line, every line, and the way to Your Table. */
+const lines = (things: WaitingThing[]): string[] => saidLines(things).map(line => line.text);
+
+/** The one note: a subject from the first line, every line, and the way to Your Table. A table that moved links to its invitation. */
 export function needsYouEmail(things: WaitingThing[], appUrl: string): { subject: string; html: string } {
-  const said = lines(things);
-  const subject = said.length === 1 ? said[0].replace(/ It is held.*$/, '').replace(/\.$/, '') : `${cap(count(said.length))} things wait for you on Teajia`;
+  const said = saidLines(things);
+  const subject = said.length === 1 ? said[0].text.replace(/ It is held.*$/, '').replace(/\.$/, '') : `${cap(count(said.length))} things wait for you on Teajia`;
   const link = `${appUrl.replace(/\/$/, '')}/account`;
+  // Only a moved table to say: the button is the invitation itself.
+  const onlyMove = said.length === 1 && said[0].slug ? invitationLink(appUrl, said[0].slug) : null;
   const html = `
     <div style="font-family:serif;max-width:480px;margin:0 auto;padding:32px 24px;color:#2a2a2a">
-      ${said.map(line => `<p style="font-size:18px;margin:0 0 14px">${escape(line)}</p>`).join('')}
-      <a href="${escape(link)}" style="display:inline-block;margin-top:12px;padding:12px 24px;background:#b8924e;color:#fff;text-decoration:none;border-radius:6px;font-size:14px">Open Your Table</a>
+      ${said.map(line => `<p style="font-size:18px;margin:0 0 14px">${escape(line.text)}${line.slug && !onlyMove ? ` <a href="${escape(invitationLink(appUrl, line.slug))}" style="color:#8a6a2f">See the invitation</a>` : ''}</p>`).join('')}
+      <a href="${escape(onlyMove ?? link)}" style="display:inline-block;margin-top:12px;padding:12px 24px;background:#b8924e;color:#fff;text-decoration:none;border-radius:6px;font-size:14px">${onlyMove ? 'See the invitation' : 'Open Your Table'}</a>
       <p style="font-size:12px;margin:28px 0 0;color:#777">You can stop these in <a href="${escape(`${link}/settings#email-heading`)}" style="color:#777">your settings</a>.</p>
     </div>`;
   return { subject, html };
@@ -168,7 +200,8 @@ const sqlTime = (text: string) => Date.parse(/[zZ]|[+-]\d\d:?\d\d$/.test(text) ?
 /** The phone alert: the one line, or how many things wait and the first of them. */
 export function needsYouPushNote(things: WaitingThing[]): PushNote {
   const said = lines(things);
-  if (said.length === 1) return { title: 'Teajia', body: said[0], path: '/account' };
+  const onlyMove = things.every(thing => thing.kind === 'moved' && thing.slug === things[0].slug) ? things[0]?.slug : undefined;
+  if (said.length === 1) return { title: 'Teajia', body: said[0], path: onlyMove ? `/event/${encodeURIComponent(onlyMove)}` : '/account' };
   return { title: `${cap(count(said.length))} things wait for you`, body: said[0], path: '/account' };
 }
 

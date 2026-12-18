@@ -150,18 +150,18 @@ export function PayInvoiceTeas({ lines, invoiceNumber = null, onAddToCart, disco
         onTaste={onJoin ? card => { if (byId.get(card.id)?.line.product_id) openTasting(card.id); } : undefined}
       />
       {(discountEditor || (discount && discount.amount_usd > 0)) && (
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-tea-border px-4 py-3 md:px-6" data-testid="pay-invoice-discount">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-tea-border px-4 py-2 md:px-6 md:py-3" data-testid="pay-invoice-discount">
           {discountEditor ?? <span className="label-caps text-tea-gold">{discount?.percent}% off</span>}
           {discount && discount.amount_usd > 0 && <span className="font-display text-ui-18 tabular-nums text-tea-gold">−{exact(discount.amount_usd)}</span>}
         </div>
       )}
       {sumLines.shippingUsd !== null && (
-        <div className="flex items-baseline justify-between gap-4 border-b border-tea-border px-4 py-3 md:px-6" data-testid="pay-invoice-shipping">
+        <div className="flex items-baseline justify-between gap-4 border-b border-tea-border px-4 py-2 md:px-6 md:py-3" data-testid="pay-invoice-shipping">
           <span className="label-caps text-tea-text-sec">Shipping</span>
           <span className="font-display text-ui-18 tabular-nums text-tea-text">{exact(sumLines.shippingUsd)}</span>
         </div>
       )}
-      <div className="flex items-baseline justify-between gap-4 border-b border-tea-border px-4 py-4 md:px-6" data-testid="pay-invoice-total">
+      <div className="flex items-baseline justify-between gap-4 border-b border-tea-border px-4 py-2.5 md:px-6 md:py-4" data-testid="pay-invoice-total">
         <span className="label-caps text-tea-text-sec">Total</span>
         <span className="flex items-baseline gap-2">
           {discount && discount.amount_usd > 0 && (
@@ -171,19 +171,19 @@ export function PayInvoiceTeas({ lines, invoiceNumber = null, onAddToCart, disco
         </span>
       </div>
       {sumLines.paidUsd !== null && (
-        <div className="flex items-baseline justify-between gap-4 border-b border-tea-border px-4 py-3 md:px-6" data-testid="pay-invoice-paid">
+        <div className="flex items-baseline justify-between gap-4 border-b border-tea-border px-4 py-2 md:px-6 md:py-3" data-testid="pay-invoice-paid">
           <span className="label-caps text-tea-text-sec">Paid</span>
           <span className="font-display text-ui-18 tabular-nums text-tea-text">−{exact(sumLines.paidUsd)}</span>
         </div>
       )}
       {sumLines.creditUsd !== null && (
-        <div className="flex items-baseline justify-between gap-4 border-b border-tea-border px-4 py-3 md:px-6" data-testid="pay-invoice-credit">
+        <div className="flex items-baseline justify-between gap-4 border-b border-tea-border px-4 py-2 md:px-6 md:py-3" data-testid="pay-invoice-credit">
           <span className="label-caps text-tea-text-sec">Tea credit</span>
           <span className="font-display text-ui-18 tabular-nums text-tea-text">−{exact(sumLines.creditUsd)}</span>
         </div>
       )}
       {sumLines.toPayUsd !== null && sumLines.toPayUsd > 0 && (
-        <div className="flex items-baseline justify-between gap-4 border-b border-tea-border px-4 py-4 md:px-6" data-testid="pay-invoice-to-pay">
+        <div className="flex items-baseline justify-between gap-4 border-b border-tea-border px-4 py-2.5 md:px-6 md:py-4" data-testid="pay-invoice-to-pay">
           <span className="label-caps text-tea-text-sec">Still to pay</span>
           <span className="font-display text-ui-22 tabular-nums text-tea-text">{exact(sumLines.toPayUsd)}</span>
         </div>

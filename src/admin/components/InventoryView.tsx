@@ -9,7 +9,7 @@ import { PhoneTeaTools, phoneCardStudy } from './inventory/stock/PhoneTeaTools';
 import { SupplierActionsMenu } from './inventory/stock/SupplierActionsMenu';
 import { StockCardSections, useStockLayout, useStockGroupFolds } from './inventory/stock/StockCardSections';
 import { Button } from '../../components/shared/Button';
-import { AssignSupplierButton, StockGroupFlags, StockGroupSwitch, useStockRowEditing, ROOMS_MIN_WIDTH, colsBesideRail, yearUnderName, useStockRooms, RoomShelfTools } from './inventory/stock/StockRowEditing';
+import { AssignSupplierButton, StockGroupFlags, StockGroupSwitch, StockPlaceSwitch, inStockPlace, readStockPlace, useStockRowEditing, ROOMS_MIN_WIDTH, colsBesideRail, yearUnderName, useStockRooms, RoomShelfTools } from './inventory/stock/StockRowEditing';
 import { StockViewOptions } from './inventory/stock/StockViewOptions';
 import { UnknownSupplierSheet } from './inventory/stock/UnknownSupplierSheet';
 import { formPricingPreview } from './inventory/stock/formPricingModel';
@@ -721,6 +721,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   const [showRejectedSamples, setShowRejectedSamples] = useState(false);
   // The one sample row open on the table; closed rows read like any Stock row.
   const [openSampleId, setOpenSampleId] = useState<string | null>(null);
+  const stockPlace = readStockPlace(searchParams);
   const { tableProducts, rejectedSampleCount } = useMemo(() => {
     if (!samplesOnTable) return { tableProducts: localProducts, rejectedSampleCount: 0 };
     const holdings = curateSampleHoldings.data ?? [];
@@ -746,6 +747,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     });
     return { tableProducts: kept, rejectedSampleCount: rejected };
   }, [samplesOnTable, localProducts, curateSampleHoldings.data, compassEntries, rates, showRejectedSamples, vendorFilter]);
+  // Private · Shop · Published narrows the list to one place (?place=); samples keep their own room.
+  const placeProducts = useMemo(() => stockPlace ? tableProducts.filter(product => inStockPlace(product, stockPlace)) : tableProducts, [tableProducts, stockPlace]);
 
   const {
     activeColumnDefs,
@@ -757,7 +760,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     pendingCount,
     verificationStats,
   } = useInventoryProducts({
-    localProducts: tableProducts,
+    localProducts: placeProducts,
     inventoryCategory,
     searchQuery,
     filterType,
@@ -2135,7 +2138,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   const SORT_OPTIONS: ReadonlyArray<readonly [keyof Product, string]> = [
     ['type', 'Type'], ['productName', 'Name'], ['stockGrams', 'Stock'],
     ['pricePerGramUSD', 'Price/g'], ['costAmount', 'Cost'], ['costPerGramUSD', 'Cost/g'],
-    ['year', 'Year'], ['originRegion', 'Origin'], ['vendor', 'Source'],
+    ['year', 'Year'], ['originRegion', 'Origin'], ['vendor', 'Source'], ['writtenOn', 'Written'],
   ];
 
   // Desktop chrome buttons are mono micro-labels. Serif is reserved for navigation
@@ -2391,9 +2394,11 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
               return (<>
                 {phoneList ? <StockBrowseBar {...stockBrowse} phone={{ onView: () => setShowAdjust(true), search: { value: searchQuery, onChange: value => onSearchQueryChange?.(value), label: inventoryCategory === 'tea' ? 'Search stock' : 'Search teaware',
                   extra: <SourceSuggestions sources={matchingVendorSuggestions} onPick={name => { onSearchQueryChange?.(''); setFilter('vendor', name); }} /> } }}><PhoneGroupSwitch value={phoneGroupBy} onChange={setPhoneGroupBy} />{adjustSheet}</StockBrowseBar> : <StockBrowseBar {...stockBrowse}>
+                  {!phoneList && <StockPlaceSwitch placement="bar" />}
                   {!phoneList && <StockGroupSwitch placement="bar" value={inventoryGroupBy || 'vendor'} onChange={setInventoryGroupBy} />}
                   <div className="heading-study-options-host">{adjustMenu}</div>
                 </StockBrowseBar>}
+                {!phoneList && <StockPlaceSwitch placement="line" />}
                 {!phoneList && <StockGroupSwitch placement="line" value={inventoryGroupBy || 'vendor'} onChange={setInventoryGroupBy} />}</>
               );
             })()}
@@ -2930,30 +2935,11 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
           {/* --- GROUPED VIEW --- */}
           {groupedProducts ? (
             <div>
-              {/* Table header, canonical font-serif uppercase tracking-display.
-                  It is a table of its own here, and a sticky element cannot
-                  leave its containing block, so the pin is on this wrapper:
-                  its block is the whole card, and the header rides over every
-                  group beneath it. */}
-              <div className="sticky top-0 z-20 bg-tea-surface md:bg-tea-bg shadow-[inset_0_-1px_0_var(--tea-border)]">
-              <table className="w-full table-fixed border-collapse inv-tight" style={mobileTableStyle}>
-                <colgroup>
-                  {splitView ? renderSplitCols.map(col => <col key={col.key} className={splitColWidth(col.key)} />) : renderCols.map(renderColEl)}
-                </colgroup>
-                <thead data-testid="inventory-column-row" data-inventory-header-row className="bg-tea-surface md:bg-tea-bg">
-                  <tr>
-                    {(splitView ? renderSplitCols : renderCols).map((col, i) => (
-                      <SortHeader key={col.key} colKey={col.key as keyof Product} label={col.label} sticky={mobileHScroll && i === 0} forceLeft={isMobile && unifiedLayout} resizable={mobileHScroll} />
-                    ))}
-                  </tr>
-                </thead>
-              </table>
-              </div>
-
               {/* Grouped sections */}
               {groupedProducts.map(({ key: groupKey, label: groupLabel, items, totalStock, totalRetail, lifecycle }) => {
                 if ((filterType === 'Samples' && items.length === 0) || (rooms.active && rooms.active !== groupKey)) return null;
                 const isCollapsed = !rooms.active && collapsedGroups.has(groupKey);
+                const firstOpen = groupedProducts.findIndex(g => !(filterType === 'Samples' && g.items.length === 0) && !(rooms.active && rooms.active !== g.key) && (rooms.active || !collapsedGroups.has(g.key))) === groupedProducts.findIndex(g => g.key === groupKey);
                 const needHeadings = lifecycle && groupKey === 'needs_preparation' && inventoryCategory === 'tea' ? preparationHeadings(items) : null;
                 const unassigned = inventoryGroupBy === 'vendor' && groupKey === 'Unknown';
                 return (
@@ -2978,6 +2964,18 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                             renderCols.map(renderColEl)
                           )}
                         </colgroup>
+                        {/* The column words sit inside each group, under its
+                            name, so they read as that supplier's columns
+                            (Adrian, 2026-12-17). They pin while their group
+                            scrolls past. The first open group's row keeps the test
+                            hook the browser checks look for. */}
+                        <thead className="stock-group-columns" {...(firstOpen ? { 'data-testid': 'inventory-column-row', 'data-inventory-header-row': '' } : {})}>
+                          <tr>
+                            {(splitView ? renderSplitCols : renderCols).map((col, i) => (
+                              <SortHeader key={col.key} colKey={col.key as keyof Product} label={col.label} sticky={mobileHScroll && i === 0} forceLeft={isMobile && unifiedLayout} resizable={mobileHScroll && firstOpen} />
+                            ))}
+                          </tr>
+                        </thead>
                         <tbody>
                           {(rooms.only ? items.filter(rooms.only) : items).map((product) => {
                             const globalIdx = productIndexMap.get(product.id) ?? 0;

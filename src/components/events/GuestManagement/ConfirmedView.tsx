@@ -357,28 +357,20 @@ const ConfirmedView: React.FC<ConfirmedViewProps> = ({
 
         {/* Guest list opt-in toggle */}
         {planning && status === 'confirmed' && (
-          <div className="mb-8 p-5 bg-tea-surface border border-tea-border rounded-md">
-            <p className="text-ui-10 uppercase tracking-[0.2em] text-tea-text-sec mb-3">
-              Guest list
-            </p>
-            <label className="flex items-start gap-3 cursor-pointer group">
-              <input
-                type="checkbox"
-                checked={!!attendee.showInGuestList}
-                onChange={(e) => onToggleGuestListVisibility(e.target.checked)}
-                disabled={updateVisibilityPending}
-                className="mt-0.5 w-4 h-4 rounded-md border border-tea-border bg-tea-bg accent-tea-gold cursor-pointer"
-              />
-              <span className="text-xs text-tea-text-sec leading-relaxed group-hover:text-tea-text transition-colors">
-                Show my first name to other confirmed guests
-                <span className="block text-ui-10 text-tea-text-dim mt-0.5">
-                  {attendee.showInGuestList ? 'Your name is visible to other guests' : 'Only the host can see your name'}
-                </span>
-              </span>
-            </label>
-            {updateVisibilityPending && (
-              <span className="text-xs text-tea-text-dim mt-2 block">Updating...</span>
-            )}
+          <div className="mb-8">
+          <label className="flex min-h-tap cursor-pointer items-center gap-2.5 rounded-md border border-tea-border bg-tea-surface px-3 group" data-testid="guest-list-choice">
+            <input
+              type="checkbox"
+              checked={!!attendee.showInGuestList}
+              onChange={(e) => onToggleGuestListVisibility(e.target.checked)}
+              disabled={updateVisibilityPending}
+              className="w-4 h-4 shrink-0 rounded-md border border-tea-border bg-tea-bg accent-tea-gold cursor-pointer"
+            />
+            {/* One line (Adrian, 2026-12-16): the box says the state, so no second line repeats it. */}
+            <span className="min-w-0 text-ui-13 text-tea-text-sec group-hover:text-tea-text transition-colors">
+              Show my first name to other guests
+            </span>
+          </label>
             {updateVisibilityIsError && (
               <p className="text-ui-12 text-tea-error mt-2">
                 {(updateVisibilityError as Error)?.message || 'Could not update'}

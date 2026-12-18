@@ -6,6 +6,7 @@ import { Icons } from './Icons';
 import { LogoEmblem } from './Logos';
 import { Section } from '../types';
 import { sectionToPath } from '../lib/routes';
+import { barTapScrollsOnly, reopenFront } from '../lib/barFront';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../hooks/useAuth';
 import { useSiteProblemCount } from '../lib/useSiteIncidents';
@@ -198,18 +199,24 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
         <nav className="flex flex-col items-center gap-[18px] mt-9" aria-label="Browse">
           {browseItems.map(item => {
             const isActive = !isAdminRoute && barSectionActive(item, currentPath, activeSection, location.search);
-            const onClick = () => {
+            // A word always opens its front page, filters cleared; only on
+            // that front already does it scroll to the top (barFront.ts).
+            const onClick = (event: React.MouseEvent) => {
               if (hasManageRoom) setSidebarRoom('browse');
-              if (item.path) {
-                if (currentPath === item.path) window.scrollTo({ top: 0, behavior: 'smooth' });
-                return;
-              }
-              if (!item.section) return;
-              if (!isAdminRoute && item.section === activeSection) {
+              const front = item.path ?? sectionToPath(item.section);
+              const overTea = Boolean((location.state as { background?: unknown } | null)?.background);
+              if (barTapScrollsOnly(front, currentPath, location.search, overTea)) {
+                event.preventDefault();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
                 return;
               }
-              onNavigate(item.section);
+              if (!item.path && (isAdminRoute || item.section !== activeSection)) {
+                onNavigate(item.section);
+                return;
+              }
+              reopenFront(front);
+              if (!item.path) navigate(front);
+              requestAnimationFrame(() => window.scrollTo({ top: 0 }));
             };
             // `rail-stacked` sets a two-word label on two lines held close
             // ("tea" over "table"), so it fits the rail and reads as one word.

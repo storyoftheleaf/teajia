@@ -71,6 +71,12 @@ export const LogisticsMapPage: React.FC = () => {
   const { data: rates = [] } = useRates();
   const [note, setNote] = useState<{ slot: HTMLElement; laneId: string } | null>(null);
   const [sheet, setSheet] = useStepParam('sheet');
+  // Routes as a grid (?routes=grid) or fanned in: a step, so back returns.
+  const [routes, setRoutes] = useStepParam('routes');
+  const setRoutesRef = useRef(setRoutes);
+  setRoutesRef.current = setRoutes;
+  const routesRef = useRef(routes);
+  routesRef.current = routes;
   const shopFills = useQuery({ queryKey: ['logistics-map-fills', accountId], queryFn: () => logisticsMapFillsApi.list(), staleTime: 60_000 });
 
   const vendors: MapVendor[] = useMemo(() => customers.filter(c => c.tags?.includes('vendor')).map(c => ({
@@ -160,6 +166,8 @@ export const LogisticsMapPage: React.FC = () => {
       onSheet: id => setSheetRef.current(id),
       // A tea's "Where it can go" opens its lane: ?lane=bali-us.
       lane: laneParam,
+      grid: routesRef.current === 'grid',
+      onGrid: on => setRoutesRef.current(on ? 'grid' : null),
     });
     map.current.show(sheetRef.current || null);
     if (laneParam) requestAnimationFrame(() => el.current?.querySelector('[data-lm=pass]')?.scrollIntoView({ block: 'start' }));
@@ -171,6 +179,7 @@ export const LogisticsMapPage: React.FC = () => {
   useEffect(() => { map.current?.update({ ...data, fills: fills.current }); }, [data]);
   // Back and forward open and close the sheet the address names.
   useEffect(() => { map.current?.show(sheet || null); }, [sheet]);
+  useEffect(() => { map.current?.grid(routes === 'grid'); }, [routes]);
 
   return (
     <div className="logistics-map-page h-full overflow-y-auto pb-nav">

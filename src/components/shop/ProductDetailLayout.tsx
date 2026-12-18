@@ -1,16 +1,17 @@
 import { useWisdomData } from '../../wisdom/reference/wisdomData';
 import { ORDERS_PAUSED_MESSAGE } from '../../lib/shopPurchase';
-import { createContext, useCallback, useContext, useRef, useState, type ComponentProps, type ReactNode } from 'react';
+import { cloneElement, createContext, isValidElement, useCallback, useContext, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { addProductPhotograph } from '../../lib/familyApi';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
+import { authPagePath } from '../../lib/authNavigation';
 import { useAppStore } from '../../lib/store';
 import { Icons } from '../Icons';
 import { Button } from '../shared/Button';
 import { FavouriteButton } from './FavouriteButton';
 import type { Fact } from '../wisdom/FactGrid';
-import { TeaFactsBox } from './TeaFactsBox';
+import { TeaFactsBox, TeaLine, type TeaFactsHead } from './TeaFactsBox';
 import { definingFigure, teaArea } from './productDetailFields';
 import { AlcoveGallery } from './alcove/AlcoveGallery';
 import { AlcoveIdentityHeader, hasOwnGivenName } from './alcove/AlcoveIdentityHeader';
@@ -23,7 +24,7 @@ import type { api } from '../../lib/api';
 import { useTeaFamily } from './useTeaFamily';
 import { TeaPhotographRow } from './TeaFamilyStrips';
 import { teaTableOpen } from '../../lib/teaTable';
-import { useMyBoughtTeas } from '../../lib/myBoughtTeas';
+import { useIsWide } from '../../hooks/useIsWide';
 
 interface ProductPageContextValue {
   shopHref: string;
@@ -55,8 +56,10 @@ interface ProductDetailLayoutProps {
   history?: ReactNode;
   styleReference?: ReactNode;
   order?: ReactNode;
+  /** The same order, every amount standing open, beside the reading on a wide screen (Adrian, 2026-12-17). */
+  ledger?: ReactNode;
   tasting?: ReactNode;
-  /** Notes on the tea (his own, then guests'), set above the facts (Adrian, 2026-12-11). */
+  /** Notes on the tea (his own, then guests'), set after the facts (Folio, Adrian 2026-12-17). */
   ownTasting?: ReactNode;
   /** The tasting place that closes the facts box (TeaCup). */
   cup?: ReactNode;
@@ -69,18 +72,8 @@ interface ProductDetailLayoutProps {
   soldOut?: boolean;
 }
 
-/**
- * Who is offered "Add picture" on a tea or a piece: someone who has it. They
- * bought it, they already put a photograph on it, or the shop is theirs. A
- * stranger is never asked for a picture of something they have not held
- * (Adrian, 2026-12-16).
- */
-export function mayAddPhotograph(who: { signedIn: boolean; shopOwner: boolean; bought: boolean; ownPhotograph: boolean }): boolean {
-  return who.signedIn && (who.shopOwner || who.bought || who.ownPhotograph);
-}
-
 export function ProductDetailLayout({
-  identity, gallery, actions, facts, factsTitle, history, order, tasting, ownTasting, cup, journal, reading, related, styleReference, teaOrder, modals, soldOut, ownerPreviewNavigation, galleryCaption, privatePreview,
+  identity, gallery, actions, facts, factsTitle, history, order, ledger, tasting, ownTasting, cup, journal, reading, related, styleReference, teaOrder, modals, soldOut, ownerPreviewNavigation, galleryCaption, privatePreview,
 }: ProductDetailLayoutProps) {
   // Wisdom data arrives after the page (wisdomData.ts); draw again when it does.
   useWisdomData();
@@ -89,7 +82,9 @@ export function ProductDetailLayout({
   const hasProductActions = Boolean(actions) && !ownerPreviewNavigation && !privatePreview;
   const photos = useTeaFamily(hasProductActions ? item.id : undefined);
   const [expandedImage, setExpandedImage] = useState<string | null>(null);
-  const { isAuthenticated, isAdmin: runsAShop, user } = useAuth();
+  const { isAuthenticated, user } = useAuth();
+  const navigate = useNavigate();
+  const { pathname, search, hash } = useLocation();
   const input = useRef<HTMLInputElement>(null);
   /* The bar's height, for what clears it: the fade behind the bottom bars
      and the footer's last line (card-utilities.css). A tea's order line and a
@@ -116,13 +111,15 @@ export function ProductDetailLayout({
   // Only a tea's square gallery carries the family in its thumbnail strip.
   const joinStrip = hasShopPhotos && hasMemberPhotos && Boolean(gallery.squarePage) && !gallery.featured;
   const emptyGallery = !hasShopPhotos && !hasMemberPhotos;
-  const { byId: bought } = useMyBoughtTeas();
-  const hasThis = mayAddPhotograph({ signedIn: isAuthenticated, shopOwner: runsAShop, bought: bought.has(item.id), ownPhotograph: photos.row.some(photo => photo.mine) });
-  const addPhoto = !hasProductActions || !hasThis ? undefined : (
+  // "Add picture" is for anyone, never only a buyer: someone sitting at a
+  // table may be drinking a tea they do not own (Adrian, 2026-12-16).
+  const addPhoto = !hasProductActions ? undefined : (
     <Button variant="secondary" size="sm" type="button" className={emptyGallery ? 'shrink-0' : 'product-photo-add'}
       aria-label={emptyGallery ? 'Add picture' : 'Add your photo'}
       title={emptyGallery ? undefined : 'Add your photo'} disabled={upload.isPending} onClick={() => {
-        input.current?.click();
+        if (isAuthenticated) input.current?.click();
+        // Signed out: sign in first, since the photo is kept on their own account, then come back here.
+        else navigate(authPagePath('signin', pathname + search + hash));
       }}>
       {/* The tile says what it is for, so it never reads as "more photos". */}
       {emptyGallery ? '+ Add picture' : <span className="flex flex-col items-center gap-1"><Icons.Plus aria-hidden="true" /><span aria-hidden="true" className="text-ui-11 font-normal normal-case tracking-normal">Your photo</span></span>}
@@ -136,15 +133,31 @@ export function ProductDetailLayout({
       inline={inline} addPhoto={inline || hasShopPhotos ? undefined : addPhoto} />
   );
   const visibleFacts = facts.filter(fact => fact.value?.trim() || fact.content);
-  // A tea's Chinese name moves from the plate into the facts box, under the place (Adrian, 2026-12-15, look 1).
+  const wide = useIsWide();
+  // From 1200px the order stands beside the reading as the ledger, and the bar is not drawn; below, the bar alone.
+  const ledgerWide = useIsWide(1200);
+  const showLedger = Boolean(ledger) && ledgerWide;
+  // Folio (Adrian, 2026-12-16): a tea's plate carries its names and its one
+  // line; the row under the photos keeps the place, the figures and the cup.
   const isTea = item.category === 'tea';
-  const factsHead = isTea ? {
-    chinese: identity.chineseCharacters || undefined,
-    // The name read aloud sits just above its characters, off the plate, when the plate's title is the name Adrian gave it (2026-12-16).
-    name: hasOwnGivenName(identity.givenName, identity.productName) ? identity.productName : undefined,
+  const factsHead: TeaFactsHead | undefined = isTea ? {
     area: teaArea(item, visibleFacts.find(fact => fact.label === 'Region')?.value ?? ''),
     plant: definingFigure(item),
   } : undefined;
+  // The line sits on the plate on a laptop; on a phone the plate stays small and
+  // the line follows the place and figures (Adrian, 2026-12-17).
+  const teaLine = (className: string) => isTea && reading?.introduction
+    ? <TeaLine facts={visibleFacts} head={factsHead} summary={reading.introduction} className={className} />
+    : undefined;
+  // The name read aloud sits under the title when the title is the name Adrian gave it.
+  const pinyin = isTea && hasOwnGivenName(identity.givenName, identity.productName) ? identity.productName : undefined;
+  // On a laptop a tea's small photos leave the large one and join Add your tasting and Keep in a
+  // row under the facts, so the plate ends where the photo ends (Adrian, 2026-12-17).
+  const [stripPhotos, setStripPhotos] = useState<HTMLDivElement | null>(null);
+  const folioStrip = isTea && wide && hasShopPhotos && Boolean(gallery.squarePage) && !gallery.featured;
+  // There the cup splits: Taste, Keep and Share go into the framed band with the small photos, the
+  // words of the cup into the facts row (Adrian, 2026-12-17).
+  const cupPart = (part: 'words' | 'actions') => isValidElement<{ part?: 'words' | 'actions' }>(cup) ? cloneElement(cup, { part }) : undefined;
   return (
     <>
       {ownerPreviewNavigation ?? <div className="tea-product-nav mb-1 flex w-full items-center justify-between gap-4 border-b border-tea-border px-5 max-[383px]:gap-2 max-[383px]:px-3 lg:px-10">
@@ -175,62 +188,78 @@ export function ProductDetailLayout({
       {underNav}
 
       <article className="tea-product-page mx-auto w-full max-w-screen-xl" data-sold-out={soldOut || undefined}>
-        <div className="tea-product-layout">
+        {/* Folio (Adrian, 2026-12-16): on a laptop the photos fill the left half and
+            the plate the right; on a phone the plate comes first and the photos
+            under it, where tapping a small one still swaps it into the large place. */}
+        <div className="tea-product-layout" data-photos={emptyGallery ? undefined : ''}>
           <div className="tea-product-plaque">
-            <div className="relative lg:h-full">
-              <AlcoveIdentityHeader {...identity} variant="plate" />
-            </div>
+            <AlcoveIdentityHeader {...identity} variant="plate" pinyin={pinyin} line={wide ? teaLine('tea-plate__line plate-ink-body') : undefined} />
           </div>
-          <div className="tea-product-reading">
+          <div className="tea-product-photos">
             <AlcoveGallery key={`gallery-${item.id}`} {...gallery} layout="page" onExpandImage={setExpandedImage}
               trailing={joinStrip ? memberRow(true) : undefined}
-              addPhoto={hasShopPhotos ? addPhoto : undefined} />
+              addPhoto={hasShopPhotos ? addPhoto : undefined}
+              thumbsInto={folioStrip ? stripPhotos : undefined} />
             {hasShopPhotos && galleryCaption && <p className="mx-5 mt-2 text-tea-text-sec">{galleryCaption}</p>}
             {/* Photos come first (Adrian, 2026-11-24): the shop's, then the family's
                 as one row of equal thumbnails. Who took one shows only when it is
                 opened. With no photos at all, the add button stands in their place. */}
             {hasMemberPhotos && !joinStrip && memberRow(false)}
             {emptyGallery && addPhoto && <div className="tea-product-photo-empty">{addPhoto}</div>}
-            {addPhoto && <input type="file" ref={input} hidden multiple accept="image/*" aria-label="Add product photos" onChange={event => {
+            {hasProductActions && isAuthenticated && <input type="file" ref={input} hidden multiple accept="image/*" aria-label="Add product photos" onChange={event => {
               const files = Array.from(event.target.files ?? []);
               event.target.value = '';
               if (files.length) upload.mutate(files);
             }} />}
             {upload.isError && <span role="alert">{upload.error.message || 'The photo could not be added. Try again.'}</span>}
-            {ownTasting}
-            <TeaFactsBox facts={visibleFacts} summary={reading?.introduction} title={factsTitle} head={factsHead} cup={cup} />
-            {hasProductActions && actions && !cup && <ProductDetailActions {...actions} key={`actions-${item.id}`} />}
-            {item.ordersPaused && <p className="mx-5 my-2 text-ui-13 text-tea-text-sec">{ORDERS_PAUSED_MESSAGE}</p>}
-            {reading?.clay && <AlcoveAboutSection reading={{ label: reading.clay.label, sections: [reading.clay] }} variant="page" />}
-            {tasting}
-            {order && <div ref={measureDock} inert={privatePreview || undefined} data-page-order data-tea-product-order={teaOrder || undefined} className="commerce-dock nav-storey commerce-price-surface paper-surface dark z-nav">{order}</div>}
-            {/* One reading, in order (Adrian, 2026-12-15): the tea's own words, then what Wisdom knows of
-                its kind, then what people notice in that kind, and only then the threads away. */}
-            {reading && <AlcoveAboutSection reading={reading} variant="page" />}
-            {history}
-            {styleReference}
-            {journal}
-            {related}
-            {selectedBy.length > 0 && (
-              <section aria-label="Selected by" className="mx-5 mt-4" data-testid="product-selected-by">
-                {/* The profile page's own row (2026-09-21): the spaced-caps divider,
-                    the name with its italic gold surname, the tea master's own note
-                    as the dek, a hairline under. It reads as the person's voice on
-                    the tea, which is the whole point of the line. */}
-                <GroupHead label="Selected by" />
-                {selectedBy.map(creator => (
-                  <IndexRow
-                    key={creator.slug}
-                    to={`/people/${encodeURIComponent(creator.slug)}`}
-                    title={<SplitName name={creator.display_name} />}
-                    dek={creator.why ?? (creator.business_name ? `At ${creator.business_name}.` : undefined)}
-                    testId="product-selected-by-row"
-                    ariaLabel={`${creator.display_name}, who selected this item`}
-                  />
-                ))}
-              </section>
-            )}
           </div>
+        </div>
+        <div className="tea-product-facts">
+          {/* Laptop: the small photos and the cup sit right under the photo and plate, then the facts row. Phone:
+              the line follows the place and figures, then the cup (Adrian, 2026-12-17). */}
+          {folioStrip && <div className="tea-product-strip">
+            <div ref={setStripPhotos} className="tea-product-strip__photos" />
+            {cupPart('actions')}
+          </div>}
+          <TeaFactsBox facts={visibleFacts} summary={reading?.introduction} title={factsTitle} head={factsHead} cup={!wide ? undefined : folioStrip ? cupPart('words') : cup} />
+          {!wide && teaLine('tea-facts__line')}
+          {!wide && cup && <div className="tea-product-cup">{cup}</div>}
+          {/* Notes on the tea follow its facts and the cup (Folio, 2026-12-17). */}
+          {ownTasting}
+          {hasProductActions && actions && !cup && <ProductDetailActions {...actions} key={`actions-${item.id}`} />}
+          {item.ordersPaused && <p className="mx-5 my-2 text-ui-13 text-tea-text-sec">{ORDERS_PAUSED_MESSAGE}</p>}
+        </div>
+        <div className="tea-product-reading" data-ledger={showLedger ? '' : undefined}>
+          {showLedger && <aside className="tea-product-ledger" aria-label="Order" inert={privatePreview || undefined}>{ledger}</aside>}
+          {reading?.clay && <AlcoveAboutSection reading={{ label: reading.clay.label, sections: [reading.clay] }} variant="page" />}
+          {tasting}
+          {order && !showLedger && <div ref={measureDock} inert={privatePreview || undefined} data-page-order data-tea-product-order={teaOrder || undefined} className="commerce-dock nav-storey commerce-price-surface paper-surface dark z-nav">{order}</div>}
+          {/* One reading, in order (Adrian, 2026-12-15): the tea's own words, then what Wisdom knows of
+              its kind, then what people notice in that kind, and only then the threads away. */}
+          {reading && <AlcoveAboutSection reading={reading} variant="page" />}
+          {history}
+          {styleReference}
+          {journal}
+          {related}
+          {selectedBy.length > 0 && (
+            <section aria-label="Selected by" className="mx-5 mt-4" data-testid="product-selected-by">
+              {/* The profile page's own row (2026-09-21): the spaced-caps divider,
+                  the name with its italic gold surname, the tea master's own note
+                  as the dek, a hairline under. It reads as the person's voice on
+                  the tea, which is the whole point of the line. */}
+              <GroupHead label="Selected by" />
+              {selectedBy.map(creator => (
+                <IndexRow
+                  key={creator.slug}
+                  to={`/people/${encodeURIComponent(creator.slug)}`}
+                  title={<SplitName name={creator.display_name} />}
+                  dek={creator.why ?? (creator.business_name ? `At ${creator.business_name}.` : undefined)}
+                  testId="product-selected-by-row"
+                  ariaLabel={`${creator.display_name}, who selected this item`}
+                />
+              ))}
+            </section>
+          )}
         </div>
         <div aria-hidden="true" className="h-2 lg:h-8" />
         <ImageOverlayModal open={Boolean(expandedImage)} expandedImageUrl={expandedImage} itemName={item.name} onClose={() => setExpandedImage(null)} />

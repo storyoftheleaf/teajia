@@ -62,7 +62,7 @@ const page = (card) => `<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face { font-family: 'Lora'; font-weight: 400; src: url(${font('lora-400-normal-latin.woff2')}); }
 @font-face { font-family: 'Jakarta'; src: url(${font('PlusJakartaSans-Regular.ttf')}); }
 * { margin: 0; box-sizing: border-box; }
-body { width: 1200px; height: 630px; background: #22201c; color: #ede4d4; font-family: 'Lora', serif; position: relative; overflow: hidden; }
+body { width: 1200px; height: 630px; background: #1d1b18; color: #ede4d4; font-family: 'Lora', serif; position: relative; overflow: hidden; }
 .frame { position: absolute; inset: 36px; border: 1px solid rgba(168,135,77,0.35); border-radius: 18px; }
 .wrap { position: absolute; left: 96px; right: 96px; top: 92px; bottom: 84px; display: flex; flex-direction: column; }
 .kicker { font-family: 'Jakarta', sans-serif; font-size: 20px; letter-spacing: 0.22em; text-transform: uppercase; color: #bfa06a; display: flex; align-items: center; gap: 18px; }

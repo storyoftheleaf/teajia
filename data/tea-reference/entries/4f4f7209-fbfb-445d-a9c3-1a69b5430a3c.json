@@ -21,10 +21,9 @@
       {
         "layer": "lot",
         "label": "The tree",
-        "text": "Every Jilong Kan bush on the mountain was grown from cuttings of this one plant, which is what makes it the [mother tree](dancong:mother-tree). The [old trees of Phoenix Mountain](phoenix-mountain:old-trees) are left unpruned, so they grow tall and send their roots deep into the granite, and each gives only a few kilograms of leaf a year. Almost all Jilong Kan sold comes from the younger bushes; leaf from the mother itself is made in very small lots.",
+        "text": "Every Jilong Kan bush on the mountain was grown from cuttings of this one plant, about 300 years old, which is what makes it the [mother tree](dancong:mother-tree). The [old trees of Phoenix Mountain](phoenix-mountain:old-trees) are left unpruned, so they grow tall and send their roots deep into the granite, and each gives only a few kilograms of leaf a year. Almost all Jilong Kan sold comes from the younger bushes; leaf from the mother itself is made in very small lots.",
         "opens": [
           "gushu:age-and-plantation-why",
-          "dancong:mother-tree-history",
           "dancong:name-thought"
         ]
       },
@@ -41,7 +40,7 @@
       {
         "layer": "type",
         "label": "The aroma",
-        "text": "[Zhi Lan Xiang](dancong:zhi-lan-xiang), orchid fragrance, is the trade's name for this scent: quiet, clear and long rather than loud, likened to wild orchid. It describes the tea rather than defines it; the scent itself comes from the strain, the slope and the making.",
+        "text": "[Zhi Lan Xiang](dancong:zhi-lan-xiang), orchid fragrance, is the trade's name for this scent: quiet, clear and long rather than loud, likened to wild orchid. The scent itself comes from the strain, the slope and the making.",
         "opens": [
           "dancong:aromas-why",
           "dancong:aromas"
@@ -50,7 +49,7 @@
       {
         "layer": "age",
         "label": "The years",
-        "text": "Dancong is [roasted well enough to keep](dancong:aged). With age the high flower scent of a young Dancong settles, the cup turns rounder and sweeter, and an aged aroma, chen xiang, comes in."
+        "text": "This lot was made in 2006, so it has had twenty years. Dancong is [roasted well enough to keep](dancong:aged). With age the high flower scent of a young Dancong settles, the cup turns rounder and sweeter, and an aged aroma, chen xiang, comes in."
       }
     ],
     "notice": {

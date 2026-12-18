@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:58:18.422Z",
+  "composedAt": "2026-12-16T15:34:26.208Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,20 +11,37 @@
     "form": "Rolled",
     "year": 1972,
     "origin": "Muzha, Taipei, Taiwan",
-    "stockGrams": null,
-    "pricePerGramUsd": null,
-    "tags": []
+    "stockGrams": 130,
+    "pricePerGramUsd": 1.4,
+    "tags": [
+      "dark roast",
+      "dried cherry",
+      "toasted walnut",
+      "caramelized sugar"
+    ]
   },
   "entry": {
     "productId": "cdadaad5-cf39-4a83-b578-b80223f55829",
     "paragraphs": [
       {
+        "layer": "named",
+        "label": "The strain",
+        "text": "Tieguanyin [reached Muzha](muzha:history) from Anxi in Fujian in the late nineteenth century, carried by Fujian settlers. The trade most often names the tea master Zhang Naimiao, who brought plants over in 1895 and set them in the Zhanghu part of Muzha, and many tea families in the hills still carry the Zhang name. True Tieguanyin trees, which growers call [zhengcong](muzha:on-a-label), give little leaf and need careful hands."
+      },
+      {
         "layer": "place",
-        "text": "[Muzha](muzha:where-it-is) is a hill district on the southeast edge of Taipei, in Wenshan District, where the tea grows on low slopes of a few hundred metres. Fujian settlers brought Tieguanyin here from [Anxi](muzha:history) in the late nineteenth century. The trade most often credits the tea master Zhang Naimiao, who planted it in the Zhanghu part of Muzha in 1895. The [traditional Muzha style](taiwan-oolong:muzha) is a more oxidised oolong, roasted over charcoal, its leaf wrapped in cloth and rolled again and again. On a label, Muzha names [a place and a way of making](muzha:on-a-label). It does not prove which plant the leaf came from."
+        "label": "The place",
+        "text": "This leaf grew in [Muzha](muzha:where-it-is), a hill district on the southeast edge of Taipei, in Wenshan District. Its tea slopes are low hills of a few hundred metres, and Maokong, the hillside most people know by name, is part of the same tea country. The area is wet, with a wide gap between day and night temperatures, and growers say this resembles Anxi, the home of Tieguanyin. Muzha sits with Pinglin among the older, lower [tea areas of the north](taiwan:areas), rather than the high mountain areas of the island's centre. Taiwan's oolong was sold abroad as [Formosa Oolong](taiwan-oolong:history) from the 1860s, when tea became one of the island's leading exports."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "Muzha is the home of Taiwan's [traditional Tieguanyin](taiwan-oolong:muzha). That style is a more oxidised, charcoal roasted tea, and its leaf is wrapped in cloth and rolled again and again, which sets it apart from the light, ball rolled [Taiwan oolong](taiwan-oolong:definition) most of the island makes today."
       },
       {
         "layer": "age",
-        "text": "This tea dates from 1972, which makes it fifty-four years old. Taiwan has a tradition of keeping oolong for years, called [lao cha, old tea](taiwan-oolong:ageing). Leaf chosen for keeping starts well roasted and dry. It is roasted again at low heat from time to time, because over the years it takes in moisture that has to be driven out. No standard says when an oolong becomes old. Those who give a figure put it between ten and thirty years, and this tea is well past the longer of the two."
+        "label": "The years",
+        "text": "This tea was made in 1972, fifty-four years ago. Taiwan has its own tradition of keeping oolong for years, called [lao cha](taiwan-oolong:ageing), old tea. The tea chosen for it starts well roasted and dry, and it is roasted again at low heat from time to time to drive out the moisture it takes in. No standard says how many years make an oolong old, and those who give a figure put it somewhere between ten and thirty, so this tea has gone well past either mark."
       }
     ],
     "notice": {
@@ -33,17 +50,31 @@
       "text": "A smooth, mellow, thick cup with little astringency, often plum or prune, sometimes something like medicinal herbs or ginseng, and an amber to red-brown liquor."
     },
     "missing": [
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
+      "claimId": "muzha:history",
+      "rev": 1
+    },
+    {
+      "claimId": "muzha:on-a-label",
+      "rev": 1
+    },
+    {
       "claimId": "muzha:where-it-is",
       "rev": 1
     },
     {
-      "claimId": "muzha:history",
+      "claimId": "taiwan:areas",
+      "rev": 1
+    },
+    {
+      "claimId": "taiwan-oolong:history",
       "rev": 1
     },
     {
@@ -51,7 +82,7 @@
       "rev": 1
     },
     {
-      "claimId": "muzha:on-a-label",
+      "claimId": "taiwan-oolong:definition",
       "rev": 1
     },
     {
@@ -65,5 +96,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T04:17:12.563Z"
+  "approvedAt": "2026-12-16T15:34:56.333Z"
 }

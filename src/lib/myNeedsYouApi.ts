@@ -11,3 +11,8 @@ export function fetchMyNeedsYou(): Promise<MyNeedsYou> {
 export function markTaggedSeen(permissionId: string): Promise<{ ok: true }> {
   return authedFetch(`${API_URL}/api/me/tagged/${encodeURIComponent(permissionId)}/seen`, { method: 'POST' });
 }
+
+/** The guest looked at a table's new day and hour, so it leaves Needs you. */
+export function markMovedSeen(attendeeId: string): Promise<{ ok: true }> {
+  return authedFetch(`${API_URL}/api/me/moved/${encodeURIComponent(attendeeId)}/seen`, { method: 'POST' });
+}

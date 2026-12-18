@@ -30,9 +30,8 @@ import { listenForOtherTabJournal } from './tastingJournalTabs';
  */
 function packTotal(item: PublicCartItem, packGrams: number): number {
   if (item.category !== 'tea') return warePieceUsd(item.pricePerGram) * packGrams;
-  // A tea from a collection link that quoted its own price keeps that rate, to
-  // the cent, exactly as the order prices it (worker/src/collectionCart.ts).
-  if (item.collectionSlug && item.linkQuoted) return Math.round(item.pricePerGram * packGrams * 100) / 100;
+  // A tea from a collection link that quoted its own rate is priced on the
+  // same ladder as the shop, as the order prices it (worker/src/collectionCart.ts).
   return Math.ceil(quoteGrams(item.pricePerGram, packGrams, { wholePieceGrams: item.wholePieceGrams }).totalUsd);
 }
 
@@ -225,6 +224,8 @@ interface AppState {
   savedViews: InventoryViewConfig[];
   activeViewId: string | null;
   inventoryGroupBy: string | null;
+  /** Your usual take-out amounts in grams, shown as chips under Took out in Change stock. */
+  pourPresets: number[];
   inventorySortConfig: { key: string; direction: 'asc' | 'desc' }[];
   inventoryPriceMode: 'cost' | 'retail';
   /** Mobile swipe-table per-column pixel widths, keyed by column key. Persisted
@@ -237,6 +238,7 @@ interface AppState {
   deleteView: (viewId: string) => void;
   setActiveView: (viewId: string | null) => void;
   setInventoryGroupBy: (groupBy: string | null) => void;
+  setPourPresets: (grams: number[]) => void;
   setInventorySortConfig: (sortConfig: { key: string; direction: 'asc' | 'desc' }[]) => void;
   setInventoryPriceMode: (mode: 'cost' | 'retail') => void;
 
@@ -675,6 +677,7 @@ const createdAppStore = create<AppState>()(
       savedViews: [],
       activeViewId: null,
       inventoryGroupBy: 'vendor',
+      pourPresets: [5, 10, 20],
       inventorySortConfig: [...DEFAULT_INVENTORY_SORT_CONFIG],
       inventoryPriceMode: 'retail' as 'cost' | 'retail',
       inventoryMobileColWidths: {},
@@ -703,6 +706,7 @@ const createdAppStore = create<AppState>()(
         })),
       setActiveView: (viewId) => set({ activeViewId: viewId }),
       setInventoryGroupBy: (groupBy) => set({ inventoryGroupBy: groupBy }),
+      setPourPresets: (grams) => set({ pourPresets: grams }),
       setInventorySortConfig: (sortConfig) => set({ inventorySortConfig: sortConfig }),
       setInventoryPriceMode: (mode) => set({ inventoryPriceMode: mode }),
 
@@ -824,6 +828,7 @@ const createdAppStore = create<AppState>()(
         savedViews: state.savedViews,
         activeViewId: state.activeViewId,
         inventoryGroupBy: state.inventoryGroupBy,
+        pourPresets: state.pourPresets,
         inventorySortConfig: state.inventorySortConfig,
         inventoryPriceMode: state.inventoryPriceMode,
         inventoryMobileColWidths: state.inventoryMobileColWidths,

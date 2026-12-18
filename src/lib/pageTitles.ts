@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { BAR_WORDS, READ_SHELVES } from '../components/navSections';
 import { buildManageItems } from '../components/manageNav';
 import { OFFERINGS_PATH } from './routes';
@@ -129,4 +130,18 @@ export function shownTitle(root: ParentNode = document): string | null {
   const main = root.querySelector('[aria-modal="true"]') ?? root.querySelector('#main-content') ?? root.querySelector('main') ?? root;
   const h1 = Array.from(main.querySelectorAll('h1')).find(el => !el.closest('[data-page-outline]'));
   return clean(h1?.textContent);
+}
+
+/**
+ * For an outline: once it gives way to its page, keep the title the page drew,
+ * so the next visit opens on the page's own name. A slow page (a tea from a
+ * shared link takes a few seconds on a first visit) draws after the timed
+ * reads in PageLinks, so the outline's leaving is the surer moment.
+ */
+export function useRememberTitleWhenDrawn(path: string): void {
+  useEffect(() => () => {
+    window.setTimeout(() => {
+      if (window.location.pathname === path) rememberShownTitle(path, shownTitle());
+    }, 0);
+  }, [path]);
 }

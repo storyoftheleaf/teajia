@@ -1,4 +1,6 @@
 import '../../../styles/manage-rooms.css';
+import { WrittenMark } from './WrittenMark';
+import { CountFreshness } from './CountFreshness';
 import type { FormPricingChanges } from './stock/FormPricingSheet';
 import { StockMobileRecord, useStockPhone } from './stock/StockMobileRecord';
 import React, { useLayoutEffect, useRef } from 'react';
@@ -246,6 +248,8 @@ function InventoryRowBase(props: InventoryRowProps) {
                   >
                     {draftNames?.primary ?? displayName}
                   </button>
+                  {/* The name, then the mark that its writing is done (Adrian, 2026-12-17: no dates on this page). */}
+                  <span className="ml-1.5 inline-flex shrink-0 items-center text-ui-11"><WrittenMark product={product} /></span>
                 </span>
               )}
               <span className="font-sans text-ui-11 text-tea-text-dim mt-0 leading-tight truncate block" style={{ letterSpacing: '0.02em' }}>
@@ -324,7 +328,8 @@ function InventoryRowBase(props: InventoryRowProps) {
               onClick={(event) => { event.stopPropagation(); onStockMovement(product, event.currentTarget); }}
               className={`tap-target flex-col justify-center w-full max-w-full ${alignLeft ? 'items-start' : 'items-end'} ${numCellAlign} num text-ui-13 hover:text-tea-gold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-tea-gold/50 rounded transition-colors ${stockTone}`}
             >
-              <span>{isOut ? 0 : Number(Number(product.stockGrams).toFixed(2))}</span>
+              {/* How current the count is sits beside the number it is about (Adrian, 2026-12-17). */}
+              <span className="inline-flex items-center gap-1.5">{isOut ? 0 : Number(Number(product.stockGrams).toFixed(2))}<CountFreshness product={product} /></span>
               {isLow && <span className="font-sans text-ui-10 leading-tight">Low</span>}
             </button>
           </td>

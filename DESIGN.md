@@ -2,8 +2,8 @@
 name: Teajia
 description: Tea infrastructure set like a printed object; dark espresso ground, cream serif type, aged bronze used rarely.
 colors:
-  espresso-ground: "#22201c"
-  espresso-sunken: "#1e1b17"
+  espresso-ground: "#1d1b18"
+  espresso-sunken: "#191714"
   espresso-surface: "#322e29"
   espresso-elevated: "#423d36"
   espresso-band: "#2e2922"
@@ -126,8 +126,8 @@ Warm espresso neutrals with cream ink and one antique bronze accent; a muted lea
 - **Bronze Light** (#baa581): hover and focus transitions only, never a resting state.
 
 ### Neutral
-- **Espresso Ground** (#22201c): the page.
-- **Espresso Sunken** (#1e1b17) / **Surface** (#322e29) / **Elevated** (#423d36) / **Band** (#2e2922): tonal steps for wells, panels, lifted controls and full-width bands.
+- **Espresso Ground** (#1d1b18): the page.
+- **Espresso Sunken** (#191714) / **Surface** (#322e29) / **Elevated** (#423d36) / **Band** (#2e2922): tonal steps for wells, panels, lifted controls and full-width bands.
 - **Cream Ink** (#ede4d4), **Cream Secondary** (#ddd2bd), **Cream Dim** (#b3a283): the three text steps. Nothing on the site is set below Cream Secondary for words a person must read.
 
 ### Supporting

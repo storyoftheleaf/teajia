@@ -1,8 +1,8 @@
 {
   "master": "src/styles/tokens.css",
   "totals": {
-    "colors": 1339,
-    "sizes": 1366,
+    "colors": 1331,
+    "sizes": 1365,
     "fonts": 670
   },
   "files": {
@@ -476,6 +476,11 @@
       "sizes": 1,
       "fonts": 0
     },
+    "src/components/shared/teaPlate.ts": {
+      "colors": 0,
+      "sizes": 1,
+      "fonts": 0
+    },
     "src/components/shop/AlcoveCard.tsx": {
       "colors": 2,
       "sizes": 0,
@@ -548,7 +553,7 @@
     },
     "src/components/shop/alcove/AlcoveIdentityHeader.tsx": {
       "colors": 0,
-      "sizes": 2,
+      "sizes": 1,
       "fonts": 0
     },
     "src/components/shop/alcove/AlcoveModals.tsx": {
@@ -671,13 +676,8 @@
       "sizes": 3,
       "fonts": 0
     },
-    "src/pages/SignInPage.tsx": {
-      "colors": 4,
-      "sizes": 0,
-      "fonts": 0
-    },
     "src/pages/SignUpPage.tsx": {
-      "colors": 4,
+      "colors": 0,
       "sizes": 1,
       "fonts": 0
     },

@@ -13,6 +13,8 @@ import { TeaWeighControl } from '../shop/TeaWeighControl';
 import { SaveCollectionPicker } from '../shop/SaveCollectionPicker';
 import { TeaCup } from '../TeaCupIcon';
 import { mediaUrl } from '../../lib/mediaUrl';
+import { shopLeafPhoto } from '../../lib/photoPlaces';
+import type { TeaPhotoLook } from '../shop/TeaSaveTile';
 
 // One tea row everywhere a person's teas appear: teas for sale on a profile,
 // poured teas on a session, poured teas on a recap. It is the shop's own row
@@ -62,8 +64,14 @@ export function AskAboutTea({ name, ask, by, price }: {
   );
 }
 
+/** The dry leaf the shop's row shows for a tea, as the shop list reads it. */
+function leafOf(sale: InventoryItem): string | null {
+  const leaf = shopLeafPhoto(sale.image, sale.additionalImages);
+  return leaf ? mediaUrl(leaf) : null;
+}
+
 /** A real tea in the shop's row; for sale when `sale` carries the product. */
-export function SaleTeaRow({ identity, sale, href, count, onOpen, onTaste, ask, by, price }: {
+export function SaleTeaRow({ identity, sale, href, count, onOpen, onTaste, ask, by, price, photoLook }: {
   identity: RowIdentity;
   sale?: InventoryItem | null;
   href: string | null;
@@ -77,6 +85,8 @@ export function SaleTeaRow({ identity, sale, href, count, onOpen, onTaste, ask, 
   /** Who brought it, and its price for this gathering's guests (SessionTeaAsk). */
   by?: string;
   price?: { amount: number; currency: string; grams: number };
+  /** The shop list's look: the row on its plate, with the tea's dry leaf behind it when it has that photo. */
+  photoLook?: TeaPhotoLook;
 }) {
   const navigate = useNavigate();
   const shopPrice = useShopPrice();
@@ -92,6 +102,8 @@ export function SaleTeaRow({ identity, sale, href, count, onOpen, onTaste, ask, 
         onToggleSave={saveId ? () => toggleFavorite(saveId) : undefined}
         onOpen={onOpen ?? (href ? () => navigate(href) : undefined)}
         openLabel={`Open ${identity.name}`}
+        photoLook={photoLook}
+        photo={photoLook && sale ? leafOf(sale) : null}
         below={onTaste ? (
           <button type="button" data-testid="session-tea-taste"
             onClick={event => { event.stopPropagation(); onTaste(); }}
@@ -110,8 +122,25 @@ export function SaleTeaRow({ identity, sale, href, count, onOpen, onTaste, ask, 
   );
 }
 
+/** A typed name on the shop list's plate, so a list of plates reads as one; it opens its Wisdom page where it has one. */
+function NameTeaPlate({ tea, photoLook }: { tea: PublicSessionTea; photoLook: TeaPhotoLook }) {
+  const navigate = useNavigate();
+  const wisdom = tea.wisdom;
+  return (
+    <div data-testid="session-tea-row" data-tea-kind="name">
+      <TeaLedgerRow item={{ name: tea.name, year: '', type: '', origin: '' }} showType={false} saved={false} photoLook={photoLook}
+        mark={<TeaCup aria-hidden="true" className="h-5 w-5 text-tea-text-sec" strokeWidth={1.25} />}
+        onOpen={wisdom ? () => navigate(wisdom) : undefined} openLabel={`Open ${tea.name}`}
+        trailing={tea.ask ? <AskAboutTea name={tea.name} ask={tea.ask} /> : undefined} />
+    </div>
+  );
+}
+
 /** One poured tea, in the order it was poured. */
-export function SessionTeaRow({ tea, onOpen, onTaste }: { tea: PublicSessionTea; onOpen?: () => void; onTaste?: () => void }) {
+export function SessionTeaRow({ tea, onOpen, onTaste, photoLook }: {
+  tea: PublicSessionTea; onOpen?: () => void; onTaste?: () => void; photoLook?: TeaPhotoLook;
+}) {
+  if (tea.kind === 'name' && photoLook) return <NameTeaPlate tea={tea} photoLook={photoLook} />;
   if (tea.kind === 'name') {
     return (
       <div data-testid="session-tea-row" data-tea-kind="name" className="tea-ledger-row -mx-4 border-b border-tea-border px-4">
@@ -138,6 +167,7 @@ export function SessionTeaRow({ tea, onOpen, onTaste }: { tea: PublicSessionTea;
       ask={tea.offer ? undefined : tea.ask}
       by={tea.by}
       price={tea.offer ? undefined : tea.price}
+      photoLook={photoLook}
     />
   );
 }

@@ -4,6 +4,9 @@ import { Button } from '../../../../components/shared/Button';
 import type { Product } from '../../../types';
 import { PREPARATION_NEED_LABELS, deriveInventoryStage, preparationNeed, type IncomingInventorySummary } from '../domain';
 import { STOCK_GROUP_SWITCH } from '../config';
+import { useSearchParams } from 'react-router-dom';
+import { withParam } from '../helpers';
+import { teaPlace } from '../TeaPlace';
 import { isLow, isUnchecked } from '../phone/groupStock';
 import { PhoneTeaSheet } from '../phone/PhoneTeaSheet';
 import { QuickPhotoSheet } from './QuickPhotoSheet';
@@ -28,6 +31,39 @@ export function StockGroupSwitch({ value, onChange, placement }: { value: string
       const on = value === option.value;
       return <Button key={option.value} variant="plain" type="button" aria-pressed={on}
         onClick={() => onChange(on && option.value !== 'vendor' ? 'vendor' : option.value)}>{option.label}</Button>;
+    })}
+  </div>;
+}
+
+const STOCK_PLACES = [
+  { value: 'private', label: 'Private' },
+  { value: 'shop', label: 'Shop' },
+  { value: 'published', label: 'Published' },
+] as const;
+export type StockPlaceFilter = typeof STOCK_PLACES[number]['value'];
+
+/** The place Stock is narrowed to, read from the address (?place=private|shop|published). */
+export function readStockPlace(params: URLSearchParams): StockPlaceFilter | null {
+  const value = params.get('place');
+  return STOCK_PLACES.some(option => option.value === value) ? value as StockPlaceFilter : null;
+}
+
+/** Does a tea sit in the chosen place? No place chosen keeps every tea. */
+export function inStockPlace(product: Product, place: StockPlaceFilter | null): boolean {
+  return !place || teaPlace(product) === place;
+}
+
+/** Private · Shop · Published, three words that narrow Stock to one place
+ *  (Adrian, 2026-12-17: "only show stock in store vs personal"). Choosing the
+ *  open one again shows every tea. */
+export function StockPlaceSwitch({ placement }: { placement: 'bar' | 'line' | 'rail' }) {
+  const [params, setParams] = useSearchParams();
+  const value = readStockPlace(params);
+  return <div role="group" aria-label="Show teas in" className={`stock-group-switch stock-group-switch-${placement}`} data-testid={`stock-place-switch-${placement}`}>
+    {STOCK_PLACES.map(option => {
+      const on = value === option.value;
+      return <Button key={option.value} variant="plain" type="button" aria-pressed={on}
+        onClick={() => setParams(current => withParam(current, 'place', on ? null : option.value), { replace: true })}>{option.label}</Button>; // history: refine
     })}
   </div>;
 }

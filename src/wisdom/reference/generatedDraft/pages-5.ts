@@ -113,7 +113,7 @@ export const PART: readonly DraftReferencePage[] = [
     "slug": "yellow-label",
     "kind": "leaf_grade",
     "label": "Yellow Label",
-    "visibility": "draft",
+    "visibility": "public",
     "nativeName": "黄标",
     "parentId": "shou",
     "classOf": "shou",

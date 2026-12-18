@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-25T04:12:13.250Z",
+  "composedAt": "2026-12-16T15:34:26.177Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": 2009,
     "origin": "Fuding, Fujian, China",
     "stockGrams": 273,
-    "pricePerGramUsd": 0.24,
+    "pricePerGramUsd": 0.21,
     "tags": [
       "dried dates",
       "aged honey",
@@ -25,11 +25,18 @@
     "paragraphs": [
       {
         "layer": "place",
-        "text": "A cake of [Fuding white tea](fujian-white:definition) from 2009. Fuding is a hilly coastal city in the north-east of Fujian, by the Zhejiang border. Its white tea carries a protected origin name in China and is tied to Taimu Mountain. Like all white tea, the leaf was only [withered and dried](white:definition), never fixed or rolled, before it was pressed."
+        "label": "The place",
+        "text": "The leaf in this cake grew in [Fuding](fuding:where-it-is), a coastal city in the northeast corner of Fujian, closed in by mountains on three sides with the East China Sea to the east. Fuding is the place most often named as the home of white tea, and in 2009, the year this cake carries, Fuding white tea became a [protected origin name](fuding:on-a-label) in China, meaning leaf that both grew and was made inside the city. People value it as the place where [mountain meets sea](fuding:why-it-matters): terraced gardens sit on mid slopes with forest above them, in mild, misty air that drifts up the valleys from the coast, on acidic red and yellow earth. Many gardens there are grown with other plants and animals around the bushes, which the region now presents as a farming heritage of its own."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "Fuding's way of making white tea is a long natural wither with no frying and no rolling, and it is listed as [national cultural heritage](fuding:known-for) in China. Pressing white tea into a [cake](fujian-white:cakes) is a new habit by comparison. Cakes began in the 2000s and spread around 2010, because a cake is smaller and easier to keep and carry than loose leaf, so a cake from 2009 comes from the first years of that change."
       },
       {
         "layer": "age",
-        "text": "[Pressed white tea](fujian-white:cakes) was still new in 2009. Cakes began in that decade and spread around 2010, because a cake keeps and travels more easily than loose leaf. The year on a cake can mark when it was pressed rather than when it was picked. At seventeen years this cake is well past the seven of the trade's saying, [one year tea, three years medicine, seven years treasure](fujian-white:ageing). That is a saying, though, and no agreed number of years makes a white tea aged. As white tea ages, its liquor turns deeper and redder."
+        "label": "The years",
+        "text": "Seventeen years have passed since 2009. The trade has an old saying for white tea: [tea in its first year, medicine at three years and a treasure at seven](fujian-white:ageing). It is a saying and not a tested rule, and no agreed number of years makes a white tea aged, but by its own count this cake passed seven a decade ago."
       }
     ],
     "notice": {
@@ -38,18 +45,27 @@
       "text": "Jujube or dried dates, herbs and medicine, wood, honey and dried fruit, a deeper, redder liquor, a thicker, rounder body, and less lift in the scent than a young tea."
     },
     "missing": [
-      "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
-      "claimId": "fujian-white:definition",
+      "claimId": "fuding:where-it-is",
       "rev": 1
     },
     {
-      "claimId": "white:definition",
+      "claimId": "fuding:on-a-label",
+      "rev": 1
+    },
+    {
+      "claimId": "fuding:why-it-matters",
+      "rev": 1
+    },
+    {
+      "claimId": "fuding:known-for",
       "rev": 1
     },
     {
@@ -67,5 +83,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-25T04:13:11.144Z"
+  "approvedAt": "2026-12-16T15:34:52.807Z"
 }

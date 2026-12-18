@@ -6,6 +6,7 @@ import { installIntentPreload, registerRoutePreloads } from './lib/routePreload'
 import { teaTableOpen } from './lib/teaTable'; import { favouritesOpen } from './lib/favouritesOpen';
 import { Routes, Route, Navigate, useLocation, useNavigate, useParams, type Location } from 'react-router-dom';
 import { useRouteScroll } from './hooks/useRouteScroll';
+import { useFrontKey } from './lib/barFront';
 import { FollowRenamedPerson } from './pages/renamedPeople';
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import { TEA_REFERENCE_ROUTE_PATHS } from './wisdom/reference/previewMode';
@@ -437,6 +438,8 @@ const AppContent = () => {
   // are not in that enum, so without this they inherit the previous scrollY.
   // Back and Forward restore the entry's place instead (src/hooks/useRouteScroll.ts).
   useRouteScroll(location, !!backgroundLocation);
+  // The bar's Shop opens the shop fresh, filters cleared (barFront.ts).
+  const shopOpening = useFrontKey('/shop');
 
   // Update document title on section change
   useEffect(() => {
@@ -949,7 +952,7 @@ const AppContent = () => {
   }, [isFocusedShareRoute]);
 
   return (
-    <div className={`${isAdminRoute ? 'h-dvh overflow-hidden' : 'min-h-dvh overflow-x-clip'} bg-tea-bg text-tea-text relative selection:bg-tea-gold selection:text-tea-bg font-serif flex flex-col lg:flex-row transition-colors duration-300 pt-[env(safe-area-inset-top)]`}>
+    <div className={`${isAdminRoute ? 'h-dvh overflow-hidden' : 'min-h-dvh overflow-x-clip site-wall'} bg-tea-bg text-tea-text relative selection:bg-tea-gold selection:text-tea-bg font-serif flex flex-col lg:flex-row transition-colors duration-300 pt-[env(safe-area-inset-top)]`}>
 
       <div className="texture-overlay"></div>
       <div className="fixed inset-0 bg-gradient-radial from-transparent via-tea-bg/40 to-tea-surface/90 pointer-events-none z-0"></div>
@@ -1125,7 +1128,7 @@ const AppContent = () => {
                   <ErrorBoundary>
                     <Suspense fallback={<PageOutline />}>
                       <div className="w-full">
-                        <Shop teaInventory={teaInventory} teawareInventory={teawareInventory} onAddToCart={handleAddToCart} cartItemCount={cart.length} onCartClick={handleOpenCart} onAccountClick={handleOpenAccount} isLoading={inventoryLoading} isError={inventoryError} error={inventoryErrorObj} onRetry={refetchInventory} modalLocation={location} />
+                        <Shop key={shopOpening} teaInventory={teaInventory} teawareInventory={teawareInventory} onAddToCart={handleAddToCart} cartItemCount={cart.length} onCartClick={handleOpenCart} onAccountClick={handleOpenAccount} isLoading={inventoryLoading} isError={inventoryError} error={inventoryErrorObj} onRetry={refetchInventory} modalLocation={location} />
                       </div>
                     </Suspense>
                   </ErrorBoundary>

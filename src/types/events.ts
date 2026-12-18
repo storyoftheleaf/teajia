@@ -191,6 +191,10 @@ export interface EventAttendee {
   firstVisitBriefed?: boolean;
   cancellationNote?: string;
   denialMessage?: string;
+  /** Declined at a person's own table, still ahead, and not asked again yet: "I really should be there" is offered. */
+  mayAskAgain?: boolean;
+  /** The guest asked the host once more after a no. */
+  askedAgain?: boolean;
   source?: 'direct' | 'waitlist_notify' | 'public_page' | 'guest_invite';
   showInGuestList?: boolean;
   createdAt: string;

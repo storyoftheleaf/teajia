@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-12-16T00:34:26.212Z",
+  "composedAt": "2026-12-16T14:07:55.203Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,8 +11,11 @@
     "form": "Loose",
     "year": null,
     "origin": "Lincang, Yunnan, China",
+    "nameNotes": [
+      "The leaf comes from old trees in an area of Lincang where the trees are about 600 years old; it is not from one tree."
+    ],
     "stockGrams": 118,
-    "pricePerGramUsd": 1.23,
+    "pricePerGramUsd": 1.22,
     "tags": [
       "dark honey",
       "forest floor",
@@ -25,24 +28,19 @@
     "productId": "b05e2498-389d-4663-ba1f-46a0eb4c1b11",
     "paragraphs": [
       {
-        "layer": "lot",
-        "label": "The tree",
-        "text": "This red tea was picked from one [old tree](gushu:definition) in Lincang, a tree about 600 years old. An old tree gives only a little leaf each spring, so a lot from a single tree is small by nature."
-      },
-      {
         "layer": "grade",
-        "label": "The grade",
-        "text": "Gushu means old tree, and on a [red tea](gushu:on-ripe-and-red) it says the leaf was picked from old tea trees instead of plantation bushes. It names the trees, not a style, so it tells you where the leaf came from rather than how it was made. The line most often drawn is [100 years](gushu:age-and-plantation), and plantation tea is the other end: low, clipped bushes set in rows and planted for yield. Old trees give [little leaf](gushu:why-valued), so there is far less of a tea like this than of plantation red."
+        "label": "The tree",
+        "text": "The leaf is picked from old trees in an area of Lincang where the trees are about 600 years old. [Gushu](gushu:definition) means old tree: it says the leaf came from old tea trees rather than plantation bushes, and it names the trees, not a style of tea. The line for gushu is usually drawn at [100 years, or at 300 by stricter drinkers](gushu:age-and-plantation), so trees of about 600 years clear either one. A [study in Lincang](gushu:age-and-plantation-why) looked at what old trees change in the leaf."
       },
       {
-        "layer": "place",
+        "layer": "lot",
         "label": "The place",
-        "text": "The leaf comes from Lincang in Yunnan, a province that has made red tea since the late 1930s, when [Dian Hong](red:history) began. Lincang is also where a [2022 study](gushu:age-and-plantation-why) compared leaf from gardens over 100 years old with leaf from modern plantations at five sites, Bingdao among them. The old gardens' leaf had more free amino acids, 3.43% against 2.81%, and more caffeine, and the soil under the old trees was richer. That is some of the chemistry behind why drinkers seek out old trees."
+        "text": "The leaf comes from Lincang in Yunnan, a province that has made [red tea](red:history) since the late 1930s, when Dian Hong began."
       },
       {
         "layer": "type",
         "label": "The making",
-        "text": "The leaf was fully oxidised and then finished by traditional charcoal roasting, tan bei in Chinese, where most red tea is simply [dried with hot air](red:making) to end the change. While the leaf oxidises, its catechins join together into [theaflavins and thearubigins](red:making-why), the pigments that give the tea its colour. Thearubigins can make up as much as 60% of the dry weight of a black tea extract, and chemists still have not fully worked out what they are."
+        "text": "This is a [red tea](red:definition): the leaf was withered, rolled and [left to oxidise](red:making) until it turned reddish brown. Where most red tea is then dried with hot air, this lot was finished by charcoal roasting."
       }
     ],
     "notice": {
@@ -53,7 +51,6 @@
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
       "The year it was made: unlocks the age paragraph",
-      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
       "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
@@ -65,24 +62,16 @@
       "rev": 1
     },
     {
-      "claimId": "gushu:on-ripe-and-red",
-      "rev": 3
-    },
-    {
       "claimId": "gushu:age-and-plantation",
-      "rev": 1
-    },
-    {
-      "claimId": "gushu:why-valued",
-      "rev": 1
-    },
-    {
-      "claimId": "red:history",
       "rev": 1
     },
     {
       "claimId": "gushu:age-and-plantation-why",
       "rev": 2
+    },
+    {
+      "claimId": "red:definition",
+      "rev": 1
     },
     {
       "claimId": "red:making",
@@ -95,5 +84,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-12-16T01:23:59.863Z"
+  "approvedAt": "2026-12-16T14:08:18.149Z"
 }

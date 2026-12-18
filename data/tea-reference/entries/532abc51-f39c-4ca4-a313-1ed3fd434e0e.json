@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-25T15:42:42.265Z",
+  "composedAt": "2026-12-16T15:34:26.181Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": 2018,
     "origin": "Yunnan, China",
     "stockGrams": 100,
-    "pricePerGramUsd": 0.58,
+    "pricePerGramUsd": 0.56,
     "tags": [
       "wild herbs",
       "dried flowers",
@@ -25,12 +25,19 @@
     "productId": "532abc51-f39c-4ca4-a313-1ed3fd434e0e",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "A loose [Yunnan white](yunnan-white:definition) from 2018, picked from wild bush trees that grow in mixed forest rather than in managed gardens. Those trees give larger leaves, so this leaf was withered a little longer before drying. Nothing more was done to it: as with all [white tea](white:definition), the leaf was never heated to stop its change and never rolled."
+        "layer": "grade",
+        "label": "The tree",
+        "text": "This white tea from Yunnan carries [gushu](gushu:definition), old tree, in its Chinese name, which says the leaf came from old tea trees rather than plantation bushes. The line most often drawn for an [old tree](gushu:age-and-plantation) is 100 years, and these grow as full trees, where plantation tea comes from low, clipped bushes set in rows for yield and easy picking. [Old trees give little leaf](gushu:why-valued), so there is far less of it than plantation tea. A 2022 study in Lincang, Yunnan, compared leaf from gardens over 100 years old with plantation leaf at five sites and found the [old gardens’ leaf](gushu:age-and-plantation-why) richer in free amino acids and caffeine, with a lower ratio of polyphenols to amino acids, and their soil richer too."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "[Yunnan white](yunnan-white:definition) is white tea made from the province’s large-leaf tea plants, rather than the small and medium-leaf bush cultivars of Fujian, and it is mostly picked in spring. It follows [the white tea way](yunnan-white:making): the leaf is withered and then dried, never heated to stop its change and never rolled. The withering is done indoors or in shade rather than in hot midday sun, and the leaf is then dried by air, without the final low bake that Fujian white usually gets. Unlike Fuding white, it is mostly not sold by grade."
       },
       {
         "layer": "age",
-        "text": "It is eight years old. Yunnan white is [kept like Fujian white](yunnan-white:ageing), and some keep it for years, but there is no agreed view of how long it should age or how it compares with aged Fujian white. Some drinkers prefer it within its first few years."
+        "label": "The years",
+        "text": "Made in 2018, this tea has eight years behind it. Some keep [Yunnan white](yunnan-white:ageing) for years, as Fujian white is kept, though there is no agreed view of how long it should be kept or how it compares with aged Fujian white."
       }
     ],
     "notice": {
@@ -40,17 +47,35 @@
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
+      "claimId": "gushu:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "gushu:age-and-plantation",
+      "rev": 1
+    },
+    {
+      "claimId": "gushu:why-valued",
+      "rev": 1
+    },
+    {
+      "claimId": "gushu:age-and-plantation-why",
+      "rev": 2
+    },
+    {
       "claimId": "yunnan-white:definition",
       "rev": 1
     },
     {
-      "claimId": "white:definition",
+      "claimId": "yunnan-white:making",
       "rev": 1
     },
     {
@@ -64,5 +89,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-25T23:18:52.461Z"
+  "approvedAt": "2026-12-16T15:34:53.445Z"
 }

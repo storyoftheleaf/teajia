@@ -35,10 +35,13 @@ export function nameReadings(name: string | null | undefined): { first: string; 
 /**
  * After Save: where this tasting goes. The choice is the action (review
  * W1-10): one tap on a place shares it there, and Keep private writes
- * private and closes; Not now leaves things as they were. The score never
- * travels with a share; words and photographs only. The first share makes the
- * person's page, so the step asks once, there, how their name reads: the
- * first name unless they pick the full one (guest walk, 2026-12-16, C11).
+ * private and closes; Not now leaves things as they were. Sharing leads
+ * (Adrian, 2026-12-16: "we want more people to share"): it is the one gold
+ * button, Keep private is the small word under it, and nothing is shared
+ * without the tap. The score never travels with a share; words and
+ * photographs only. The first share makes the person's page, so the step
+ * says once, there, how their name will read: their name as given, with
+ * "First name only" as the smaller pick.
  */
 export function TastingShareStep({ productId, photographCount, onClose }: {
   productId: string;
@@ -46,7 +49,8 @@ export function TastingShareStep({ productId, photographCount, onClose }: {
   onClose: () => void;
 }) {
   const queryClient = useQueryClient();
-  const [choice, setChoice] = useState<Choice>('private');
+  // Nothing is picked until a tap: the share is offered first, and only a tap shares.
+  const [choice, setChoice] = useState<Choice | null>(null);
   const [state, setState] = useState<'idle' | 'sharing' | 'shared' | 'error'>('idle');
   const [message, setMessage] = useState('');
   // What the worker says it recorded, never what was asked for (A10-2): with
@@ -54,7 +58,8 @@ export function TastingShareStep({ productId, photographCount, onClose }: {
   // page share only, and the person is told so.
   const [onTable, setOnTable] = useState(false);
   const { user } = useAuth();
-  const [nameAs, setNameAs] = useState<'first' | 'full'>('first');
+  // The name as their page will carry it; the first name alone is the quieter pick (Adrian, 2026-12-16).
+  const [nameAs, setNameAs] = useState<'first' | 'full'>('full');
   // Asked only while the person has no page: a page that exists keeps its name.
   const mine = useQuery({ queryKey: ['family', 'share-step-page', productId], queryFn: () => familyApi.myTea(productId), staleTime: 0, retry: false });
   const readings = mine.data?.has_page === false ? nameReadings(user?.name) : null;
@@ -64,7 +69,6 @@ export function TastingShareStep({ productId, photographCount, onClose }: {
   // these words puts the tasting on the Tea Table (worker/src/teaTable.ts).
   const table = teaTableOpen();
   const options: Array<{ id: Choice; label: string }> = [
-    { id: 'private', label: 'Keep private' },
     { id: 'page', label: table ? 'On my page and the Tea Table' : 'On my page' },
     ...(photographCount > 0 ? [{ id: 'offered' as const, label: table ? 'On my page and the Tea Table, and offer my photographs to Teajia' : 'On my page, and offer my photographs to Teajia' }] : []),
   ];
@@ -114,23 +118,28 @@ export function TastingShareStep({ productId, photographCount, onClose }: {
     {state === 'shared'
       ? <p className={TYPOGRAPHY_CLASSES.bodyLight} role="status">{`${shareLine(table, onTable)}${choice === 'offered' ? ' Your photographs are offered to Teajia.' : ''}`}</p>
       : <>
-        {readings && <div className="tasting-share-name" role="group" aria-label="How your name reads">
-          <p className={TYPOGRAPHY_CLASSES.accountMeta}>Your name reads</p>
-          {(['first', 'full'] as const).map(as => <Button variant="plain" type="button" key={as} className="tap-target" aria-pressed={nameAs === as}
-            disabled={state === 'sharing'} onClick={() => setNameAs(as)}>{readings[as]}</Button>)}
-        </div>}
         <div className="tasting-share-options" role="group" aria-label="Where this tasting goes">
-          {options.map(option => <Button variant="plain" type="button" key={option.id} className="tap-target" aria-pressed={choice === option.id}
+          {options.map((option, index) => <Button variant="plain" type="button" key={option.id}
+            className={`tap-target ${index === 0 ? 'tasting-share-lead' : ''}`}
             disabled={state === 'sharing'} onClick={() => { void share(option.id); }}>
-            {state === 'sharing' && choice === option.id ? (option.id === 'private' ? 'Saving…' : 'Sharing…') : option.label}
+            {state === 'sharing' && choice === option.id ? 'Sharing…' : option.label}
           </Button>)}
         </div>
+        {readings && <div className="tasting-share-name" role="group" aria-label="How your name reads">
+          <p className={TYPOGRAPHY_CLASSES.accountMeta}>Shared as <span className="text-tea-text">{readings[nameAs]}</span></p>
+          <Button variant="plain" type="button" className="tap-target" aria-pressed={nameAs === 'first'}
+            disabled={state === 'sharing'} onClick={() => setNameAs(nameAs === 'first' ? 'full' : 'first')}>First name only</Button>
+        </div>}
       </>}
     {message && <p className={TYPOGRAPHY_CLASSES.accountMeta} role="alert">{message}</p>}
     <div className="tasting-share-actions">
       {state === 'shared'
         ? <Button variant="plain" type="button" className="tap-target tasting-share-primary" onClick={onClose}>Close</Button>
-        : <Button variant="plain" type="button" className="tap-target" onClick={onClose} disabled={state === 'sharing'}>Not now</Button>}
+        : <>
+          <Button variant="plain" type="button" className="tap-target tasting-share-quiet" disabled={state === 'sharing'}
+            onClick={() => { void share('private'); }}>{state === 'sharing' && choice === 'private' ? 'Saving…' : 'Keep private'}</Button>
+          <Button variant="plain" type="button" className="tap-target" onClick={onClose} disabled={state === 'sharing'}>Not now</Button>
+        </>}
     </div>
   </section>;
 }

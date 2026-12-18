@@ -128,6 +128,10 @@ export type HostTableGuest = {
   offer_until: string | null;
   /** A waiting guest whose offer of a seat ran out unclaimed (J9). */
   offer_lapsed: boolean;
+  /** The host said no and the guest asked once more, "I really should be there" (seatAskAgain.ts). */
+  asked_again: boolean;
+  /** The line the guest wrote with that second ask. Null when none. */
+  asked_again_note: string | null;
 };
 
 const PHONE_KEPT_FOR = new Set(['confirmed', 'requested', 'waitlist']);
@@ -138,7 +142,7 @@ export async function hostTableGuests(db: D1Database, table: Pick<OwnHostedTable
     SELECT id, full_name, status, plus_one, attended, created_at, notes, phone_number, photo_consent,
            CASE WHEN status = 'waitlist' AND claim_expires_at IS NOT NULL AND datetime(claim_expires_at) > datetime('now')
                 THEN claim_expires_at END AS offer_until,
-           offer_lapsed_at
+           offer_lapsed_at, asked_again_at, asked_again_note
       FROM event_attendees WHERE event_id = ? AND account_id = ?
      ORDER BY created_at ASC, id ASC
   `).bind(table.id, table.account_id).all<Record<string, unknown>>();
@@ -161,6 +165,8 @@ export async function hostTableGuests(db: D1Database, table: Pick<OwnHostedTable
     no_photographs: row.photo_consent === 0,
     offer_until: typeof row.offer_until === 'string' ? row.offer_until : null,
     offer_lapsed: row.status === 'waitlist' && typeof row.offer_lapsed_at === 'string',
+    asked_again: typeof row.asked_again_at === 'string',
+    asked_again_note: typeof row.asked_again_note === 'string' && row.asked_again_note.trim() ? row.asked_again_note.trim() : null,
   }));
 }
 
@@ -250,7 +256,8 @@ export function readTableChange(body: Record<string, unknown> | null, doors: Hos
  * as the write, so a yes that lands at the same moment cannot slip under it.
  * A new day or hour is read on the table's own clock, never on a day already
  * past, and the end moves with the start so the table keeps its length.
- * Nothing is sent to anyone: telling the guests is the host's to do.
+ * A new day or hour is told to every guest holding a seat (tableMoved.ts);
+ * nothing else here is sent to anyone.
  */
 export async function changeHostedTable(db: D1Database, table: OwnHostedTable, change: TableChange): Promise<TableChangeResult> {
   if (table.lifecycle_status !== 'published') {
@@ -278,6 +285,11 @@ export async function changeHostedTable(db: D1Database, table: OwnHostedTable, c
     const end = table.event_end_date ? Date.parse(table.event_end_date) : NaN;
     sets.push('event_date = ?');
     values.push(instant.toISOString());
+    // A real change of day or hour is stamped, so every guest holding a seat is told (tableMoved.ts).
+    if (instant.getTime() !== was) {
+      sets.push('moved_at = ?');
+      values.push(new Date().toISOString());
+    }
     if (Number.isFinite(was) && Number.isFinite(end)) {
       sets.push('event_end_date = ?');
       values.push(new Date(end + instant.getTime() - was).toISOString());

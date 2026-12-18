@@ -22,7 +22,7 @@ async function mockCatalog(page: Page) {
 }
 
 for (const width of [320, 390, 1280]) {
-  test(`photo placement and sign-up return at ${width}px`, async ({ page }) => {
+  test(`photo placement and sign-in return at ${width}px`, async ({ page }) => {
     // Six product pages opened cold, one after another, on a shared CI runner.
     test.slow();
     await mockCatalog(page);
@@ -39,15 +39,14 @@ for (const width of [320, 390, 1280]) {
         const placement = await add.evaluate(button => ({
           gallery: Boolean(button.closest('.alcove-gallery')),
           last: button.parentElement?.lastElementChild === button,
-          besidePhoto: Array.from(button.parentElement?.querySelectorAll('img') ?? []).some(img => {
-            const photo = img.getBoundingClientRect();
-            const add = button.getBoundingClientRect();
-            return photo.width > 0 && photo.right < add.left && photo.top < add.bottom && add.top < photo.bottom;
-          }),
+          thumbnails: button.parentElement?.querySelectorAll('img').length ?? 0,
           width: button.clientWidth,
           height: button.clientHeight,
         }));
-        expect(placement.gallery && placement.last && placement.besidePhoto).toBe(true);
+        // The tile closes the gallery's strip of small photos. A piece shows every
+        // photo there; a tea leads with its first, so a lone tea photo leaves the tile by itself.
+        expect(placement.gallery && placement.last).toBe(true);
+        expect(placement.thumbnails).toBe(product.additional_images.length + (product.type === 'Teaware' ? 1 : 0));
         expect(placement.width).toBe(placement.height);
         expect(placement.width).toBeGreaterThanOrEqual(44);
       } else {
@@ -64,7 +63,7 @@ for (const width of [320, 390, 1280]) {
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
       }
       await add.click();
-      await expect(page).toHaveURL(url => url.pathname === '/signup' && url.searchParams.get('returnTo') === href);
+      await expect(page).toHaveURL(url => url.pathname === '/signin' && url.searchParams.get('returnTo') === href);
     }
   });
 }

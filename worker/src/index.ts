@@ -25,6 +25,7 @@ import { afterSitRoutes, issueAfterSitLink } from './afterSitAccess';
 import { readHostTableRecap, readRecapChange, saveHostTableRecap } from './hostTableRecap';
 import { readHostTableReading, setHostTableReading } from './hostTableReading';
 import { teaRequestRoutes } from './teaRequests';
+import { mayAskAgainSql, seatAskAgainRoutes } from './seatAskAgain';
 import { seatKeepRoutes } from './seatKeep';
 import { mySeatsRoutes } from './mySeats';
 import { myNeedsYouRoutes } from './myNeedsYou';
@@ -32,6 +33,7 @@ import { pushDeviceRoutes } from './pushDevices';
 import { appSignInDone, appSignInError, appSignInReturn, exchangeAppSignIn, readAppSignIn } from './appSignIn';
 import { sendApns, type ApnsEnv } from './apnsPush';
 import { NEEDS_YOU_MAIL_CRON, sendNeedsYouMail } from './needsYouMail';
+import { sendTableMovedMail } from './tableMoved';
 import { readNeedsCost } from './needsCost';
 import { pourSitRoutes } from './pourSit';
 import { isNamedPourer, tablePourRoutes } from './tablePour';
@@ -145,7 +147,7 @@ import { COMPASS_COLUMNS, decodeCompassWrite as decodeCompassWriteCodec, type Co
 import { compassFieldPatch, readCompassFieldHints } from './compassFieldPatch';
 import { receiptHoldingTeaId } from './curateMergeLink';
 import { resolveShopFreightDefault } from './shippingRate';
-import { addPricingFields, lookupRateToUsd, accountFreightDefaults, freightDefaultsByAccount } from './productPricing'; import { fillBlankQuotes, withShelfPrices } from './collectionShelf'; import { collectionCartTeas, collectionLineTotal } from './collectionCart'; import { linkTeaDetail, linkTeaPhotos, loadPayLinkTeaLines, LINK_TEA_DETAIL_SQL, SHOWN_TEA_NAME_SQL, type PayLinkTeaLine } from './publicLinkTea';
+import { addPricingFields, lookupRateToUsd, accountFreightDefaults, freightDefaultsByAccount } from './productPricing'; import { fillBlankQuotes, withShelfPrices } from './collectionShelf'; import { collectionCartTeas, atLinkRate } from './collectionCart'; import { linkTeaDetail, linkTeaPhotos, loadPayLinkTeaLines, LINK_TEA_DETAIL_SQL, SHOWN_TEA_NAME_SQL, type PayLinkTeaLine } from './publicLinkTea';
 import { INWARD_BALI_LOT, INWARD_ORDERS_PAUSED_SQL, inwardOrdersPaused } from '../../shared/catalog/inwardOrders';
 import { checkNewProductPublication, checkProductPublication, openingStockKnownAt, publicationPatchFromColumns, writeProductPublication } from './productPublication';
 import { deductStockForPaidInvoice } from './orderLifecycle';
@@ -212,6 +214,7 @@ import {
 import { isoCurrencyCode, isUnrecordedCurrency } from '../../src/lib/currency';
 import { buildEventArticleDraft } from './eventArticleDraft';
 import { minimumOrderGrams, sellUnitOf } from '../../src/lib/teaPricing';
+import { shopLeafPhoto } from '../../src/lib/photoPlaces';
 import { readSessionServedTeas } from './sessionServedTeas';
 import {
   ARTICLE_PUBLICATION_REVIEW, ARTICLE_REVIEW_PROJECTION, commitArticlePublication, readArticleReview,
@@ -302,7 +305,7 @@ import { readTeaNeeds, teaNeedsRows, type TeaNeedsRow } from './needsYouRead';
 import { RouteRefusal, listFreightBills, listRoutes, removeRoute, saveRoute } from './shippingRoutes';
 import { teaPhotosFromOthers } from './teaPhotosFromOthers';
 import { serveCatalogTeaReading } from './catalogTeaReading';
-import { applyReviewedWordingFallback, hideUnconfirmedProvenance, reviewedDescription, serveWisdomWordingReview } from './wisdomWordingReview';
+import { applyReviewedWordingFallback, reviewedDescription, serveWisdomWordingReview } from './wisdomWordingReview';
 import { serveStockGalleryProposal } from './stockGalleryProposal';
 import { serveYixingOwnerReview } from './yixingOwnerReview';
 import { handleLibraryPreview, LIBRARY_PREVIEW_ORIGIN } from './libraryPreview';
@@ -4272,7 +4275,6 @@ const handleGetCatalog: Handler = async (request, env) => {
       piece_weight_g: p.piece_weight_g,
       is_available: (p.stock_grams || 0) > 0,
     };
-    hideUnconfirmedProvenance(out);
     if (trust_tier === 'verified' || trust_tier === 'partner') {
       out.wholesale_price = p.wholesale_price;
     }
@@ -14032,13 +14034,14 @@ const handleGetRSVP: Handler = async (_request, env, params) => {
             v.photos AS venue_photos,
             ${privateHostDoorSql(env)} AS door_open,
             ${personalAccountSql('a')} AS private_host,
+            ${mayAskAgainSql('ea', 'e', 'a')} AS may_ask_again,
             (a.public_enabled = 1 AND a.status = 'active') AS account_public, a.whatsapp_number AS host_whatsapp
      FROM event_attendees ea
      JOIN events e ON e.id = ea.event_id
      JOIN accounts a ON a.id = e.account_id
      LEFT JOIN venues v ON v.id = e.venue_id AND v.account_id = e.account_id
      WHERE ea.magic_token = ? AND ea.account_id = e.account_id AND ${approvedSeatSourceSql('e', 'ea')}`
-  ).bind(params.token).first();
+  ).bind(new Date().toISOString(), params.token).first();
 
   if (!attendee) return guestPageResponse({ error: 'RSVP not found' }, 404);
 
@@ -14142,6 +14145,9 @@ const handleGetRSVP: Handler = async (_request, env, params) => {
       plus_one_name: attendee.plus_one_name,
       access_tier: attendee.access_tier,
       status: attendee.status,
+      // A guest a person declined may ask that host once more (seatAskAgain.ts): whether they still may, and whether they have.
+      may_ask_again: Number(attendee.may_ask_again) === 1,
+      asked_again: Boolean(attendee.asked_again_at),
       magic_token: attendee.magic_token,
       photo_consent: attendee.photo_consent,
       // The guest's own choice about their first name among the others at the table, so the pass shows it as it stands.
@@ -16627,8 +16633,7 @@ async function pricedRequestLines(env: Env, accountId: string, items: Array<Reco
       quantity,
       quantity_unit: product?.type === 'Teaware' ? 'unit' as const : 'g' as const,
       price_at_sale: !product ? 0
-        : linkRate != null ? collectionLineTotal(linkRate, quantity) / quantity
-        : quoteNamedInquiryLine(item, product, name) / quantity,
+        : quoteNamedInquiryLine(item, linkRate != null ? atLinkRate(product, linkRate) : product, name) / quantity,
     };
   });
 }
@@ -17407,8 +17412,7 @@ const handleConvertInquiry: Handler = async (request, env, params) => {
         custom_name: `${name} (${inquiryPackingLabel({ ...item, category: product?.type === 'Teaware' ? 'ware' : item.category })})`,
         quantity,quantity_unit:product?.type==='Teaware'?'unit':'g',
         price_at_sale: !product ? 0
-          : linkRate(item) != null ? collectionLineTotal(linkRate(item)!, quantity) / quantity
-          : quoteInquiryLine(item, product) / quantity,
+          : quoteInquiryLine(item, linkRate(item) != null ? atLinkRate(product, linkRate(item)!) : product) / quantity,
       };
     });
   } catch (error) {
@@ -21930,18 +21934,43 @@ async function redeemEmailedCode(
   return consumed.meta?.changes ? 'ok' : 'invalid';
 }
 
+/**
+ * Whether a stored hash is a password somebody can type. An account made by an
+ * emailed code or by Google stores none (''), and a seat-only row stores
+ * 'JOIN_ONLY'; both sign in by code.
+ */
+function hasTypedPassword(storedHash: string | null | undefined): boolean {
+  const hash = String(storedHash ?? '');
+  return hash.startsWith('pbkdf2:') || /^[0-9a-f]{64}$/i.test(hash);
+}
+
 // POST /api/verify/request
 const handleVerifyRequest: Handler = async (request, env) => {
   const verifyIp = request.headers.get('CF-Connecting-IP') || 'unknown';
   const limited = await enforceDurableLimit(env.VERIFY_LIMITER, 'VERIFY_LIMITER', verifyIp);
   if (limited) return limited;
 
-  const body = await request.json().catch(() => ({})) as { contact?: string; purpose?: 'signin' | 'event'; method?: 'email' };
+  const body = await request.json().catch(() => ({})) as { contact?: string; purpose?: 'signin' | 'event'; method?: 'email'; password_first?: boolean };
   const contact = body.contact?.trim().toLowerCase() || '';
   const purpose = body.purpose || 'event';
   if (!contact) return json({ error: 'contact is required' }, 400);
   if (!['signin', 'event'].includes(purpose)) return json({ error: 'purpose must be signin or event' }, 400);
   if (body.method && body.method !== 'email') return json({ error: 'method must be email' }, 400);
+
+  // Someone who already signs in with a password is not sent a code they did
+  // not need (Adrian, 2026-12-16): the page asks "password first", and an
+  // address that has one is told so and sent nothing. Asking again without
+  // the flag sends the code, so both ways stay open. Sign-up already says
+  // when an address has an account, so this tells a stranger nothing new,
+  // and it sits behind the same limiter as the codes.
+  if (purpose === 'signin' && body.password_first === true) {
+    const holder = await env.DB.prepare(
+      `SELECT password_hash, email_verified_at FROM users WHERE lower(email) = lower(?) AND ${independentLogin} LIMIT 1`
+    ).bind(contact).first<{ password_hash: string | null; email_verified_at: string | null }>();
+    if (holder?.email_verified_at && hasTypedPassword(holder.password_hash)) {
+      return json({ success: true, password: true, retryable: true });
+    }
+  }
 
   const recent = await env.DB.prepare(
     `SELECT id, CAST(strftime('%s', 'now') AS INTEGER) - CAST(strftime('%s', created_at) AS INTEGER) AS age_seconds
@@ -27023,6 +27052,13 @@ async function listMyOrders(env: Env, userId: string, legacyAccountId: string) {
 }
 
 /** More of this tea in the shop now. Unknown stock reads as available; a line with no product is not. */
+/** The tea's dry-leaf photo, the one the shop's list lays behind its row, or null. */
+function orderLineLeafPhoto(line: Record<string, any>): string | null {
+  let more: string[] = [];
+  try { const parsed = JSON.parse(String(line.additional_images ?? '[]')); if (Array.isArray(parsed)) more = parsed.filter((url): url is string => typeof url === 'string'); } catch { /* none */ }
+  return shopLeafPhoto(line.image_url as string | null, more);
+}
+
 function orderLineAvailable(line: Record<string, any>): boolean {
   if (!line.product_id || line.product_name == null) return false;
   if (String(line.status ?? '') === 'Sold Out') return false;
@@ -27049,7 +27085,7 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
 
   const lineResult = await env.DB.prepare(
     `SELECT ili.id, ili.product_id, ili.custom_name, ili.quantity, ili.price_at_sale,ili.quantity_unit,
-            ${SHOWN_TEA_NAME_SQL} AS product_name,p.type,p.piece_weight_g,p.year,p.origin_country,p.origin_region,p.stock_grams,p.quantity_units,p.status
+            ${SHOWN_TEA_NAME_SQL} AS product_name,p.type,p.piece_weight_g,p.year,p.origin_country,p.origin_region,p.stock_grams,p.quantity_units,p.status,p.image_url,p.additional_images
      FROM invoice_line_items ili
      LEFT JOIN products p ON p.id = ili.product_id AND p.account_id = ili.account_id
      WHERE ili.invoice_id = ? AND ili.account_id = ?
@@ -27065,6 +27101,13 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
     line_total_usd: Number(line.quantity) * Number(line.price_at_sale),
     // Whether the shop has more of this tea now, so "Buy again" is honest on a tea that has gone.
     available: orderLineAvailable(line),
+    // What the shop's own row shows of a tea: its kind, year and place. Never its source.
+    type: (line.type as string | null) ?? null,
+    year: (line.year as string | number | null) ?? null,
+    origin_region: (line.origin_region as string | null) ?? null,
+    origin_country: (line.origin_country as string | null) ?? null,
+    // The dry leaf the shop's row lays behind a tea, so the order's rows wear the same plate.
+    leaf_photo: orderLineLeafPhoto(line),
   })) as Array<Record<string, any> & { id: string }>;
   const subtotal = items.reduce((sum, item) => sum + item.line_total_usd, 0);
   const shipping = Number(invoice.shipping_cost_usd || 0);
@@ -35562,6 +35605,7 @@ const routes: [string, string, Handler][] = [
     readPublic: sessionTeaReader,
   }),
   ...teaRequestRoutes<Env>({ requireHost: (request, env) => requireBundle(request, env, 'gather') }),
+  ...seatAskAgainRoutes<Env>(),
   ...seatKeepRoutes<Env>({ requireUser: requireAuthenticatedUser }),
   ...mySeatsRoutes<Env>({ requireUser: requireAuthenticatedUser }),
   ...myNeedsYouRoutes<Env>({ requireUser: requireAuthenticatedUser }),
@@ -36739,13 +36783,16 @@ const requestHandler = {
   },
 
   async scheduled(event: ScheduledEvent, env: Env, _ctx: ExecutionContext): Promise<void> {
-    // The five-minute tick writes Your Table's Needs you emails and phone alerts, and nothing else.
+    // The five-minute tick writes Your Table's Needs you emails and phone alerts, and tells guests of a table that moved; nothing else.
     if (event.cron === NEEDS_YOU_MAIL_CRON) {
       try {
         await sendNeedsYouMail(env.DB, (to, subject, html) => sendEmail(env, to, subject, html), env.APP_URL || 'https://www.teajia.com',
           new Date(), (device, note) => sendApns(env, device, note));
       }
       catch (error) { console.error('Needs you email tick failed', error); }
+      // A table whose day or hour changed: guests with no account hear by email on the same tick (tableMoved.ts).
+      try { await sendTableMovedMail(env.DB, (to, subject, html) => sendEmail(env, to, subject, html), env.APP_URL || 'https://www.teajia.com'); }
+      catch (error) { console.error('Table moved email tick failed', error); }
       return;
     }
     try { await retryKeptPhotoCleanup(env.DB, env.ATLAS_BUCKET); }

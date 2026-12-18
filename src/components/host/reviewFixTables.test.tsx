@@ -117,6 +117,13 @@ describe('package 8, tasting share (W1-10): the choice is the action', () => {
     expect(html).not.toMatch(/>Share<|>Done</);
   });
 
+  it('leads with the share, and nothing is picked before a tap (Adrian, 2026-12-16)', () => {
+    const html = render(<TastingShareStep productId="p" photographCount={0} onClose={() => undefined} />);
+    expect(html).toMatch(/tasting-share-lead[^>]*>On my page/);
+    expect(html).toMatch(/tasting-share-quiet[^>]*>Keep private/);
+    expect(html).not.toContain('aria-pressed="true"');
+  });
+
   it('offers the first name or the full name for a first share, and nothing to choose for one word (guest walk, C11)', () => {
     expect(nameReadings('Mei Guest')).toEqual({ first: 'Mei', full: 'Mei Guest' });
     expect(nameReadings('  Mei   Lin  Guest ')).toEqual({ first: 'Mei', full: 'Mei Lin Guest' });

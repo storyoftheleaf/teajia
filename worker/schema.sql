@@ -4819,3 +4819,12 @@ CREATE TABLE IF NOT EXISTS wisdom_entry_requests (
   PRIMARY KEY (account_id, product_id)
 );
 CREATE INDEX IF NOT EXISTS idx_wisdom_entry_requests_open ON wisdom_entry_requests(account_id, done_at);
+
+-- 0196_seat_asked_again.sql: a guest a person declined asks that host once more.
+ALTER TABLE event_attendees ADD COLUMN asked_again_at TEXT;
+ALTER TABLE event_attendees ADD COLUMN asked_again_note TEXT;
+
+-- 0197_table_moved.sql: a table's day or hour changed, and who has been told.
+ALTER TABLE events ADD COLUMN moved_at TEXT;
+ALTER TABLE event_attendees ADD COLUMN move_seen_at TEXT;
+ALTER TABLE event_attendees ADD COLUMN move_told_at TEXT;
