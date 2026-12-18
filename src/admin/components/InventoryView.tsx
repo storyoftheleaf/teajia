@@ -55,9 +55,9 @@ import { getThemeColor } from '../themeUtils';
 import { TastingEditorModal } from './TastingEditorModal';
 import { StockLedgerPanel } from './StockLedgerPanel';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
-import { moveTeaToSupplier, teaDropTarget } from './inventory/stock/teaDrag';
+import { StockLayoutChoice, SupplierFace, moveTeaToSupplier, teaDropTarget } from './inventory/stock/StockHeadParts';
 import { pushUndo, clearUndo } from '../../lib/undo';
-import { useStockKeys, editUndoLabel } from './inventory/stock/stockKeys'; import { StockLayoutChoice, SupplierFace } from './inventory/stock/StockHeadParts';
+import { useStockKeys, editUndoLabel } from './inventory/stock/stockKeys';
 import { teaShortCodeOf, useSupplierCodes } from '../hooks/useTeaShortCode';
 import { TeaDetailsModal } from './TeaDetailsModal';
 import { ContentLinksEditor } from './ContentLinksEditor';
@@ -232,7 +232,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   // cultivar" arrives here as sixty rows instead of sixty chips in a panel.
   const wisdomFilter = searchParams.get(INVENTORY_WISDOM_PARAM) || '';
   const navigate = useNavigate();
-  const compassEntries = useTeaCompassStore((s) => s.entries); const supplierCodes = useSupplierCodes();
+  const compassEntries = useTeaCompassStore((s) => s.entries); const supplierCodes = useSupplierCodes(); // codes for the phone rows
   const startNewCapture = useTeaCompassStore((s) => s.startNewCapture);
   const updateCompassEntry = useTeaCompassStore((s) => s.updateEntry);
   const { tastingJournal, tastingAccountId } = useCustomerAppStore(useShallow((s) => ({

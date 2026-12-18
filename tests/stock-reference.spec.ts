@@ -136,8 +136,8 @@ test('Stock reference cards resize and persist naming and photos, and continue a
   await page.getByRole('button', { name: 'Delete tea', exact: true }).click();
   const deleteDialog = page.getByRole('dialog', { name: 'Delete this tea?', exact: true });
   await expect(deleteDialog).toBeVisible();
-  await expect(deleteDialog.getByRole('button', { name: 'Delete permanently', exact: true })).toBeDisabled();
-  await deleteDialog.getByRole('button', { name: 'Cancel', exact: true }).click();
+  await expect(deleteDialog.getByRole('button', { name: 'Delete', exact: true })).toBeEnabled();
+  await deleteDialog.getByRole('button', { name: 'Keep it', exact: true }).click();
   await expect(deleteDialog).toHaveCount(0);
   const nameButton = row.getByRole('button', { name: 'Edit name for Cloud Oolong', exact: true });
   const nameBounds = (await nameButton.boundingBox())!;

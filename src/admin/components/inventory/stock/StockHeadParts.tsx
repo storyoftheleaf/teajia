@@ -1,6 +1,8 @@
 import { VendorFacePhotoButton } from '../../../../components/vendors/VendorFacePhotoButton';
 import type { Product } from '../../../types';
 
+export { moveTeaToSupplier, teaDropTarget } from './teaDrag';
+
 /** The supplier's face, small, before its name; drop a new picture on it to
  *  change it (Adrian, 2026-12-18). Nothing when the supplier has no card yet. */
 export function SupplierFace({ label, items, cardOf }: {
