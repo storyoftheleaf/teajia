@@ -97,7 +97,7 @@
 .hs-desk .hs-end { position: relative; z-index: 5; margin-top: calc(var(--hs-l) - var(--hs-tail)); padding: 0 0 calc(var(--hs-l) * 3) var(--teajia-sidebar-w, 0px); }
 
 /* ══ Phone ══ one long scroll that moves with the page. */
-.hs-ph { --hs-w: min(82vw, 420px); --hs-ratio: 3.1389; --hs-dim: .46; --hs-spot-size: 125% 21%; --hs-pool-size: 95% 13%; }
+.hs-ph { --hs-w: min(82vw, 420px); --hs-ratio: 2.8778; --hs-dim: .46; --hs-spot-size: 125% 21%; --hs-pool-size: 95% 13%; }
 .hs-ph .hs-house { padding: calc(var(--hs-l) * 3) var(--space-6) calc(var(--hs-l) * 2); }
 .hs-ph .hs-house .hs-entry { font-size: var(--fs-ui-24); line-height: calc(var(--hs-l) * 1.25); }
 .hs-ph .hs-scroll { margin: calc(var(--hs-top) + var(--hs-l)) auto 0; }

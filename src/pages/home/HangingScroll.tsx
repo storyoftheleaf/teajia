@@ -35,8 +35,9 @@ const DIR = '/home/scroll';
 type Sheet = { w: number; h: number; boxes: number[][] };
 /** Desktop: the paper just wider than the brushwork. */
 const NARROW: Sheet = { w: 812, h: 2110, boxes: [[118, 200, 670, 632], [173, 775, 693, 1235], [140, 1367, 638, 1845]] };
-/** Phone: one long sheet, each character most of the paper's width and centred on it, bare paper under the last for its words. */
-const LONG: Sheet = { w: 720, h: 2260, boxes: [[84, 170, 636, 602], [100, 752, 620, 1212], [111, 1362, 609, 1840]] };
+/** Phone: one long sheet, each character most of the paper's width and centred on it, bare paper under the last for its words.
+ *  The characters sit close (Adrian, 2026-12-18: "less space between the letters"): 94px of bare paper was taken out of each gap. */
+const LONG: Sheet = { w: 720, h: 2072, boxes: [[84, 170, 636, 602], [100, 658, 620, 1118], [111, 1174, 609, 1652]] };
 const midX = (s: Sheet) => s.boxes.map(b => ((b[0] + b[2]) / 2 / s.w) * 100);
 const midY = (s: Sheet) => s.boxes.map(b => ((b[1] + b[3]) / 2 / s.h) * 100);
 
@@ -149,11 +150,14 @@ const InkZi: React.FC<{ index: number; sheet: Sheet }> = ({ index, sheet }) => {
 // Desktop: where in the pinned track each character is written, and how far the scroll has been drawn up by then
 // (track position, share of its travel). It moves least while the first character is written, so that meaning
 // arrives just under the house.
-const SPANS = [[0.05, 0.28], [0.37, 0.61], [0.69, 0.92]];
-const PAN = [[0, 0], [0.28, 0.06], [0.62, 0.4], [0.93, 0.82], [1, 1]];
+// Adrian, 2026-12-18: start sooner and move from one character to the next sooner.
+const SPANS = [[0.01, 0.2], [0.29, 0.48], [0.57, 0.76]];
+const PAN = [[0, 0], [0.2, 0.06], [0.49, 0.4], [0.77, 0.82], [1, 1]];
 // Phone: a character starts to be written as its middle passes this share of the window's height, and is done here.
-const LIGHT_FROM = 0.57;
-const LIGHT_TO = 0.39;
+const LIGHT_FROM = 0.8;
+const LIGHT_TO = 0.6;
+/** How fast a calm hand writes: one character in about a second. */
+const WRITE = 1.05;
 const smooth = (v: number) => v * v * (3 - 2 * v);
 const panAt = (p: number) => {
   for (let k = 1; k < PAN.length; k++) if (p <= PAN[k][0]) { const [a, ya] = PAN[k - 1], [b, yb] = PAN[k]; return ya + ((yb - ya) * (p - a)) / (b - a); }
@@ -162,8 +166,8 @@ const panAt = (p: number) => {
 
 /** Lights the three characters from the scroll position. Each follows the scroll but never faster than a calm hand
  *  would write it, so a flick of the wheel still shows the strokes being laid. Desktop: a meaning arrives as its
- *  character starts and stays. Phone: a meaning is on the paper from when its character is written until the
- *  ghost under it starts to be written in its turn. */
+ *  character starts and stays. Phone: a meaning is on the paper from when its character is a third written until the
+ *  ghost under it is half written in its turn. */
 function useLighting(root: React.RefObject<HTMLDivElement | null>, layout: Layout, sheet: Sheet, reduced: boolean) {
   useEffect(() => {
     const host = root.current;
@@ -183,7 +187,7 @@ function useLighting(root: React.RefObject<HTMLDivElement | null>, layout: Layou
       means.forEach(el => {
         const i = Number(el.dataset.mean);
         const next = i < 2 ? Math.max(want[i + 1], cur[i + 1]) : 0;
-        say(el, `on${i}`, 'data-on', String(phone ? cur[i] > 0.42 && next < 0.04 : reduced || want[i] > 0.03));
+        say(el, `on${i}`, 'data-on', String(phone ? cur[i] > 0.3 && next < 0.5 : reduced || want[i] > 0.03));
         say(el, `now${i}`, 'data-now', String(reduced || i === now));
       });
       // The lamp moves on as soon as the next character starts. On the phone it also takes in the words beneath.
@@ -226,7 +230,7 @@ function useLighting(root: React.RefObject<HTMLDivElement | null>, layout: Layou
       last = now;
       const { want, pos, out } = targets();
       // With motion reduced a character is simply lit or not.
-      cur.forEach((c, i) => { cur[i] = reduced ? (want[i] >= 0.5 ? 1 : 0) : c + clamp(want[i] - c, -dt * 0.62, dt * 0.62); });
+      cur.forEach((c, i) => { cur[i] = reduced ? (want[i] >= 0.5 ? 1 : 0) : c + clamp(want[i] - c, -dt * WRITE, dt * WRITE); });
       put('--hs-pos', pos.toFixed(4));
       put('--hs-out', out.toFixed(3));
       apply(want);
@@ -412,7 +416,7 @@ const Phone: React.FC<{ signedIn: boolean }> = ({ signedIn }) => (
       <span aria-hidden className="hs-halo" />
       <CapTop />
       <CapBottom />
-      <Paper src={`${DIR}/scroll-long.webp`} sheet={LONG}>
+      <Paper src={`${DIR}/scroll-long-tight.webp`} sheet={LONG}>
         {FACETS.map((c, i) => <InkMeaning key={c.zi} index={i} sheet={LONG} />)}
       </Paper>
     </div>
