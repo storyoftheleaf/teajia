@@ -1345,8 +1345,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   const moveTea = useCallback((productId: string, groupKey: string) => moveTeaToSupplier({ productId, groupKey, groups: groupedProductsRef.current, teas: localProducts,
     save: (id, field, value) => handleProductUpdate(id, field, value, { throwOnError: true }), done: message => showToast(message, 'success') }).catch(() => undefined), [handleProductUpdate, localProducts, showToast]);
 
-  // Permanent delete, only reachable through the typed-"delete" confirmation.
-  // A confirmed delete removes the same row from the shared query cache.
+  // Permanent delete, after its Keep it / Delete confirmation; it leaves the shared query cache too.
   const handleConfirmDelete = useCallback(async () => {
     if (!deleteTarget) return;
     const { id, name } = deleteTarget;
