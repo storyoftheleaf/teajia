@@ -143,7 +143,7 @@ Warm espresso neutrals with cream ink and one antique bronze accent; a muted lea
 **Display:** Cormorant Garamond (300 to 500), warm and literary, for titles and card names.
 **Body and numerals:** Lora, for reading and for every price, weight and count, always lining figures on one baseline (old-style numerals are banned site-wide).
 **UI:** Plus Jakarta Sans, small and sparing: buttons, field text, true metadata labels.
-**Chinese:** Noto Serif SC; Ma Shan Zheng for calligraphic accents only.
+**Chinese:** Noto Serif SC; the brush hand (Yan Brush, Ma Shan Zheng fills; `--font-brush`) for calligraphic accents only.
 
 ### Hierarchy
 - **Page title** (Cormorant, clamp 32 to 48px, 1.12): one per page.
