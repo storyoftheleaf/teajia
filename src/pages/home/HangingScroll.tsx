@@ -1,8 +1,8 @@
 // The home page's closing section, "The house": the photographic hanging scroll Adrian approved (2026-12-16).
 // Desktop: the scroll in the middle of a strict grid, the house on its left, each meaning on its right level with
 // its character; the scroll is drawn slowly up past the window.
-// Phone: one long scroll that moves with the page. Each character waits as a grey ghost; as it reaches the light it
-// is written stroke by stroke and its meaning is written on the paper directly under it, centred, over the next ghost.
+// Phone: one long scroll, held in the window and drawn up one character at a time. Each character waits as a grey
+// ghost; the scroll stops on it while it is written stroke by stroke and its meaning is written on the paper directly under it, centred, over the next ghost.
 // The ending is the scroll's own ending on the same wall, under the bottom roller: the motto, a gold hairline, the
 // invitation (signed out only) and one line of links, all on the scroll's axis.
 // The sheets, brocade and rollers are photographs in /public/home/scroll; the ink is the photograph's own, laid back
@@ -147,26 +147,37 @@ const InkZi: React.FC<{ index: number; sheet: Sheet }> = ({ index, sheet }) => {
   );
 };
 
-// Desktop: where in the pinned track each character is written, and how far the scroll has been drawn up by then
-// (track position, share of its travel). It moves least while the first character is written, so that meaning
-// arrives just under the house.
-// Adrian, 2026-12-18: start sooner and move from one character to the next sooner.
-const SPANS = [[0.01, 0.2], [0.29, 0.48], [0.57, 0.76]];
+// Where in the pinned track each character is written, and how far the scroll has been drawn up by then
+// (track position, share of its travel). The first starts a little before the scroll is pinned, so the light is
+// already coming as it arrives (Adrian, 2026-12-18: "start coming in before it hits the bottom").
+// Desktop: it moves least while the first character is written, so that meaning arrives just under the house.
+const SPANS = [[-0.05, 0.17], [0.29, 0.48], [0.57, 0.76]];
 const PAN = [[0, 0], [0.2, 0.06], [0.49, 0.4], [0.77, 0.82], [1, 1]];
-// Phone: a character starts to be written as its middle passes this share of the window's height, and is done here.
+// Phone: the scroll stops on each character while it is written and its meaning is read, then moves on to the
+// next (Adrian, 2026-12-18: "it's not pausing so it's very easy to scroll through all three"). The holds are
+// where the travel does not change.
+const PH_SPANS = [[-0.08, 0.12], [0.36, 0.5], [0.7, 0.84]];
+const PH_PAN = [[0, 0], [0.2, 0], [0.33, 0.47], [0.56, 0.47], [0.68, 1], [1, 1]];
+// Phone with motion reduced: nothing is pinned; a character is lit as its middle passes this share of the window.
 const LIGHT_FROM = 0.8;
 const LIGHT_TO = 0.6;
 /** How fast a calm hand writes: one character in about a second. */
 const WRITE = 1.05;
 const smooth = (v: number) => v * v * (3 - 2 * v);
-const panAt = (p: number) => {
-  for (let k = 1; k < PAN.length; k++) if (p <= PAN[k][0]) { const [a, ya] = PAN[k - 1], [b, yb] = PAN[k]; return ya + ((yb - ya) * (p - a)) / (b - a); }
+/** The travel at track position p. With `ease` each stretch starts and ends gently, so the phone's scroll never
+ *  starts or stops a hold with a jolt; the desktop's travel runs straight from one stretch into the next. */
+const panAt = (pan: number[][], p: number, ease: boolean) => {
+  if (p <= 0) return 0;
+  for (let k = 1; k < pan.length; k++) if (p <= pan[k][0]) {
+    const [a, ya] = pan[k - 1], [b, yb] = pan[k], t = (p - a) / (b - a);
+    return ya + (yb - ya) * (ease ? smooth(t) : t);
+  }
   return 1;
 };
 
 /** Lights the three characters from the scroll position. Each follows the scroll but never faster than a calm hand
- *  would write it, so a flick of the wheel still shows the strokes being laid. Desktop: a meaning arrives as its
- *  character starts and stays. Phone: a meaning is on the paper from when its character is a third written until the
+ *  would write it, so a flick of the wheel still shows the strokes being laid. Both layouts pin the scroll and
+ *  draw it up past the window. Desktop: a meaning arrives as its character starts and stays. Phone: a meaning is on the paper from when its character is a third written until the
  *  ghost under it is half written in its turn. */
 function useLighting(root: React.RefObject<HTMLDivElement | null>, layout: Layout, sheet: Sheet, reduced: boolean) {
   useEffect(() => {
@@ -209,7 +220,7 @@ function useLighting(root: React.RefObject<HTMLDivElement | null>, layout: Layou
     }
     const targets = (): { want: number[]; pos: number; out: number } => {
       const vh = window.innerHeight;
-      if (phone) {
+      if (phone && reduced) {
         const want = zis.map(el => {
           const r = el.getBoundingClientRect();
           return clamp((LIGHT_FROM - (r.top + r.height / 2) / vh) / (LIGHT_FROM - LIGHT_TO));
@@ -218,9 +229,12 @@ function useLighting(root: React.RefObject<HTMLDivElement | null>, layout: Layou
       }
       if (!track) return { want: [0, 0, 0], pos: 0, out: 0 };
       const r = track.getBoundingClientRect();
-      const p = clamp(-r.top / Math.max(1, r.height - vh));
-      // Past the pinned track the whole wall moves on; the house, cut by the window's top, is let go.
-      return { want: SPANS.map(([a, b]) => clamp((p - a) / (b - a))), pos: panAt(p), out: clamp((vh - r.bottom) / 48) };
+      // Not clamped below: the first character starts before the track is pinned.
+      const p = Math.min(1, -r.top / Math.max(1, r.height - vh));
+      const spans = phone ? PH_SPANS : SPANS;
+      // Past the pinned track the whole wall moves on; the house, cut by the window's top, is let go over a third
+      // of the window, so the ending comes in under it rather than all at once.
+      return { want: spans.map(([a, b]) => clamp((p - a) / (b - a))), pos: panAt(phone ? PH_PAN : PAN, p, phone), out: clamp((vh - r.bottom) / (vh * 0.35)) };
     };
     let raf = 0;
     let last = performance.now();
@@ -412,13 +426,17 @@ const Desktop: React.FC<{ signedIn: boolean }> = ({ signedIn }) => (
 const Phone: React.FC<{ signedIn: boolean }> = ({ signedIn }) => (
   <div className="hs-ph">
     <House />
-    <div className="hs-scroll">
-      <span aria-hidden className="hs-halo" />
-      <CapTop />
-      <CapBottom />
-      <Paper src={`${DIR}/scroll-long-tight.webp`} sheet={LONG}>
-        {FACETS.map((c, i) => <InkMeaning key={c.zi} index={i} sheet={LONG} />)}
-      </Paper>
+    <div className="hs-track">
+      <div className="hs-stage">
+        <div className="hs-scroll">
+          <span aria-hidden className="hs-halo" />
+          <CapTop />
+          <CapBottom />
+          <Paper src={`${DIR}/scroll-long-tight.webp`} sheet={LONG}>
+            {FACETS.map((c, i) => <InkMeaning key={c.zi} index={i} sheet={LONG} />)}
+          </Paper>
+        </div>
+      </div>
     </div>
     <Ending signedIn={signedIn} />
   </div>
