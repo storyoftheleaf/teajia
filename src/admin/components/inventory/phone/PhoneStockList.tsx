@@ -352,8 +352,10 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
                   {/* Its photo, or a plus to add one (Adrian, 2026-12-18). */}
                   {onPhoto && !selectMode && <button type="button" data-testid="row-photo" onClick={() => onPhoto(p)}
                     aria-label={p.imageUrl ? `Photos of ${p.productName}` : `Add a photo of ${p.productName}`}
-                    className={`ml-4 inline-flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-md border border-tea-border ${p.imageUrl ? '' : 'border-dashed text-tea-text-dim'}`}>
-                    {p.imageUrl ? <img src={p.imageUrl} alt="" className="h-full w-full object-cover" loading="lazy" /> : <Plus size={12} aria-hidden="true" />}
+                    className="tap-target ml-2 shrink-0 justify-center">
+                    <span className={`inline-flex h-8 w-8 items-center justify-center overflow-hidden rounded-md border border-tea-border ${p.imageUrl ? '' : 'border-dashed text-tea-text-dim'}`}>
+                      {p.imageUrl ? <img src={p.imageUrl} alt="" className="h-full w-full object-cover" loading="lazy" /> : <Plus size={12} aria-hidden="true" />}
+                    </span>
                   </button>}
                   {/* No tick circle (Adrian, 2026-11-28): in select mode a tap ticks the
                       row, a ticked row is lit with its name in gold, and the name keeps
@@ -371,7 +373,7 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
                     }}
                     aria-expanded={selectMode ? undefined : isFocused}
                     aria-pressed={selectMode ? isSel : undefined}
-                    className={`${COLS} flex-1 min-w-0 ${onPhoto && !selectMode ? "pl-2" : "pl-4"} pr-3 text-left min-h-[46px] select-none [-webkit-touch-callout:none]`}
+                    className={`${COLS} flex-1 min-w-0 ${onPhoto && !selectMode ? "pl-1" : "pl-4"} pr-3 text-left min-h-[46px] select-none [-webkit-touch-callout:none]`}
                   >
                     <span className="min-w-0 py-1.5 pr-2">
                       <span className="flex min-w-0 items-baseline gap-1.5"><span className={`line-clamp-2 font-display text-ui-17 font-semibold leading-tight ${isFocused || isSel ? 'text-tea-gold' : 'text-tea-text'}`}>{p.productName}</span><span className="inline-flex shrink-0 items-center text-ui-11"><WrittenMark product={p} /></span></span>

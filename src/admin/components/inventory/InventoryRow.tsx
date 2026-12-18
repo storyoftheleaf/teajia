@@ -226,8 +226,10 @@ function InventoryRowBase(props: InventoryRowProps) {
                     onClick={(event) => { event.stopPropagation(); onQuickPhoto(product); }}
                     aria-label={product.imageUrl ? `Photos of ${displayName}` : `Add a photo of ${displayName}`}
                     title={product.imageUrl ? 'Photos' : 'Add a photo'}
-                    className={`stock-row-photo inline-flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-md border border-tea-border ${product.imageUrl ? 'hover:border-tea-gold' : 'border-dashed text-tea-text-dim hover:text-tea-gold'}`}>
-                    {product.imageUrl ? <img src={product.imageUrl} alt="" className="h-full w-full object-cover" loading="lazy" /> : <Plus size={12} aria-hidden="true" />}
+                    className="stock-row-photo group tap-target shrink-0 justify-center">
+                    <span className={`inline-flex h-9 w-9 items-center justify-center overflow-hidden rounded-md border border-tea-border ${product.imageUrl ? 'group-hover:border-tea-gold' : 'border-dashed text-tea-text-dim group-hover:text-tea-gold'}`}>
+                      {product.imageUrl ? <img src={product.imageUrl} alt="" className="h-full w-full object-cover" loading="lazy" /> : <Plus size={12} aria-hidden="true" />}
+                    </span>
                   </button>}
             <div className="stock-row-lines flex min-w-0 flex-col justify-center">
               {isEditMode ? (
