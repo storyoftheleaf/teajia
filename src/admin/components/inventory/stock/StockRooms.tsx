@@ -61,10 +61,10 @@ function RailEntry({ label, count, on, low, uncounted, flag, onClick, onFlag, on
     onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); event.stopPropagation(); onFlag?.(kind); } }}>{text}</span>;
   return <Button variant="plain" type="button" aria-pressed={on} onClick={onClick} onContextMenu={onMenu} data-room-entry={label}
     className={`stock-room-entry ${on ? 'bg-tea-surface' : 'hover:bg-tea-surface'}`}>
-    <span className="truncate font-display text-ui-17 leading-tight text-tea-text">{label}</span>
+    <span className="line-clamp-2 font-display text-ui-17 leading-tight text-tea-text">{label}</span>
     <span className="font-mono text-ui-12 tabular-nums text-tea-text-sec">{count}</span>
     {(low || uncounted) ? <span className="col-span-2 truncate text-ui-11 leading-snug text-tea-text-sec">
-      {low ? warn('low', String(low), 'text-tea-error', `${low} low`) : null}
+      {low ? warn('low', `${low} low`, 'text-tea-error') : null}
       {low && uncounted ? ' · ' : null}
       {uncounted ? warn('uncounted', `${uncounted} uncounted`, '') : null}
     </span> : null}
@@ -104,7 +104,9 @@ export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, a
   groupBy: string; onGroupBy: (value: string) => void; onMenu?: (event: MouseEvent, group: RoomGroup) => void; onCount?: () => void;
 }) {
   return <nav aria-label="Groups" data-testid="stock-rooms-rail" className="stock-rooms-rail custom-scrollbar">
+    <p className="stock-switch-label">Show</p>
     <StockPlaceSwitch placement="rail" />
+    <p className="stock-switch-label">Group by</p>
     <StockGroupSwitch placement="rail" value={groupBy} onChange={onGroupBy} />
     {onCount ? <Button variant="plain" type="button" onClick={onCount} data-testid="stock-count-start" title="Type what is on the shelf, press Enter, and the next tea is ready"
       className="stock-room-count text-ui-12 text-tea-text-sec hover:text-tea-text">Count these teas</Button> : null}

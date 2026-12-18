@@ -25,6 +25,8 @@ type Props = StockBrowseProps & {
   children?: ReactNode;
   /** The phone's one line of controls (Adrian, 2026-11-29): which teas, the
    *  children (the grouping), then search and view options as icons. */
+  /** The Private · Shop · Published switch is on screen, so the menu leaves those views out. */
+  placeSwitch?: boolean;
   phone?: { search: { value: string; onChange: (value: string) => void; label: string; extra?: ReactNode }; onView: () => void; leading?: ReactNode };
   /** Type, supplier and tasting only, for the phone's View options sheet. */
   sheet?: boolean;
@@ -37,6 +39,9 @@ const TASTING_LABELS: Record<string, string> = {
 };
 
 /** The choices that are hiding teas right now, in plain words, e.g. "Stock: Samples". */
+/** Views the Private · Shop · Published switch already covers, left out of the desktop Stock menu. */
+const PLACE_VIEWS = new Set(['Working', 'ForSale', 'Personal']);
+
 export function activeStockChoices(props: Pick<Props, 'tea' | 'type' | 'supplier' | 'view' | 'views' | 'tasting'>): string[] {
   const active: string[] = [];
   const view = props.views.find(choice => choice.value === props.view);
@@ -61,7 +66,7 @@ export function StockBrowseBar(props: Props) {
   </p>;
   const typeChoice = props.tea && <label><span>Type</span><select aria-label="Tea type" title={props.type || 'All types'} value={props.type} onChange={event => props.onType(event.target.value)}><option value="">All</option>{props.types.map(type => <option key={type} value={type}>{type}</option>)}</select></label>;
   const supplierChoice = <label><span>Supplier</span><select aria-label="Supplier" title={props.supplier || 'All suppliers'} value={props.supplier} onChange={event => props.onSupplier(event.target.value)}><option value="">All</option>{props.suppliers.map(name => <option key={name} value={name}>{name}</option>)}</select></label>;
-  const viewOptions = sections.map(section => <optgroup key={section} label={section}>{props.views.filter(view => viewSection(view.filter) === section).map(view => <option key={view.value} value={view.value}>{view.filter === 'All' ? 'All' : view.label}</option>)}</optgroup>);
+  const viewOptions = sections.map(section => <optgroup key={section} label={section}>{props.views.filter(view => viewSection(view.filter) === section && !(props.placeSwitch && PLACE_VIEWS.has(view.filter))).map(view => <option key={view.value} value={view.value}>{view.filter === 'All' ? 'All' : view.label}</option>)}</optgroup>);
   const tastingChoice = props.tea && <label><span>Tasting</span><select aria-label="Tasting status" value={props.tasting} onChange={event => props.onTasting(event.target.value)}><option value="">Any</option><option value="Untasted">To taste</option><option value="Tasted">Tasted</option><option value="HasProductTasting">Has profile</option><option value="NeedsProductTasting">Needs profile</option></select></label>;
   if (props.sheet) return <><div className="stock-browse-bar stock-browse-sheet">{typeChoice}{supplierChoice}{tastingChoice}</div>
     {props.onCards && <fieldset><legend className="text-ui-11 text-tea-text-dim">Layout</legend><div className="stock-view-segments"><Button variant="plain" type="button" aria-pressed={false} onClick={props.onCards}>Cards</Button><Button variant="plain" type="button" aria-pressed>Table</Button></div></fieldset>}</>;
