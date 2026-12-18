@@ -20,6 +20,8 @@
  * changed in Manage, whose editor rewrites the hold; this tool says so.
  */
 import { agentName, str } from './curateIntake';
+import { describeLineChange } from '../invoiceEdit';
+import { findInvoice, linesOf } from './invoiceLines';
 import type { ToolEnv, ToolHandler, ToolModule } from './registry';
 import { consumeTicket, INVALID_TICKET, issueTicket, previewEnvelope } from './tickets';
 
@@ -56,16 +58,6 @@ export function plannedLine(
   return { quantity, price };
 }
 
-async function findInvoice(env: ToolEnv, accountId: string, args: any): Promise<Row | null> {
-  const id = str(args?.invoice_id, 100);
-  const number = str(args?.invoice_number, 100);
-  if (!id && !number) return null;
-  return env.DB.prepare(
-    `SELECT id, invoice_number, status, payment_status, inventory_deducted, fulfillment_claim_token FROM invoices
-      WHERE account_id = ? AND ${id ? 'id = ?' : 'invoice_number = ?'} AND deleted_at IS NULL`,
-  ).bind(accountId, id ?? number).first<Row>();
-}
-
 async function refusal(env: ToolEnv, accountId: string, invoice: Row): Promise<Row | null> {
   const status = String(invoice.status ?? '');
   if (['Void', 'Cancelled'].includes(status)) return { error: 'invoice_void', note: 'This invoice is void. Change the live invoice instead.' };
@@ -74,6 +66,8 @@ async function refusal(env: ToolEnv, accountId: string, invoice: Row): Promise<R
   if (status === 'Pending' && !Number(invoice.inventory_deducted)) {
     return { error: 'invoice_holds_stock', note: 'This invoice holds stock for the buyer. Change its lines in Manage, Sales, with the pencil, which moves the hold too.' };
   }
+  const held = await env.DB.prepare('SELECT 1 FROM stock_holds WHERE invoice_id = ? AND account_id = ? LIMIT 1').bind(invoice.id, accountId).first<Row>();
+  if (held) return { error: 'invoice_holds_stock', note: 'This invoice holds stock for the buyer. Change its lines in Manage, Sales, with the pencil, which moves the hold too.' };
   const paid = await env.DB.prepare(
     `SELECT COALESCE(SUM(amount_usd), 0) AS paid FROM invoice_payments WHERE invoice_id = ? AND account_id = ? AND status = 'confirmed'`,
   ).bind(invoice.id, accountId).first<Row>();
@@ -86,12 +80,7 @@ async function refusal(env: ToolEnv, accountId: string, invoice: Row): Promise<R
 }
 
 async function lineOf(env: ToolEnv, accountId: string, invoiceId: string, args: any): Promise<{ line: Row | null; lines: Row[] }> {
-  const rows = (await env.DB.prepare(
-    `SELECT li.*, COALESCE(p.given_name, p.product_name, li.custom_name) AS name
-       FROM invoice_line_items li LEFT JOIN products p ON p.id = li.product_id
-      WHERE li.invoice_id = ? AND (li.account_id = ? OR li.account_id IS NULL)
-      ORDER BY li.rowid`,
-  ).bind(invoiceId, accountId).all<Row>()).results ?? [];
+  const rows = await linesOf(env, accountId, invoiceId);
   const lineId = str(args?.line_id, 100);
   const productId = str(args?.product_id, 100);
   const line = rows.find(l => lineId ? l.id === lineId : productId ? l.product_id === productId : false) ?? null;
@@ -158,6 +147,8 @@ const changeInvoiceLine: ToolHandler = async (env, auth, args) => {
   if (!ticket || ticket.userId !== auth.userId || ticket.invoiceId !== invoice.id || ticket.lineId !== line.id
     || ticket.quantity !== plan.quantity || ticket.price !== plan.price) return INVALID_TICKET;
 
+  // Never put back more than this invoice took out.
+  if (follows && difference < 0 && -difference > taken) return { error: 'more_than_taken', note: `This invoice took only ${taken} ${unit} out of stock, so the line cannot shrink by ${-difference}. Nothing was changed.` };
   if (follows && difference !== 0 && !env.stockMovements) return { error: 'stock_path_unavailable', note: 'Nothing was changed.' };
 
   const writeLine = (from: { quantity: number; price: number }, to: { quantity: number; price: number }) => env.DB.prepare(
@@ -172,21 +163,34 @@ const changeInvoiceLine: ToolHandler = async (env, auth, args) => {
   if (!Number(written.meta?.changes ?? 0)) return { error: 'invoice_changed_since_preview', note: 'Nothing was changed. Preview again.' };
 
   if (follows && difference !== 0) {
-    const product = await env.DB.prepare('SELECT stock_grams, quantity_units FROM products WHERE id = ? AND account_id = ?')
-      .bind(line.product_id, auth.accountId).first<Row>();
-    const current = Number((unit === 'unit' ? product?.quantity_units : product?.stock_grams) ?? 0);
-    const moved = await env.stockMovements!.apply({ accountId: auth.accountId, userId: auth.userId, email: auth.userEmail }, String(line.product_id), {
-      movement_type: difference > 0 ? 'sale' : 'return', unit, quantity: Math.abs(difference), balance: null, expected_balance: current,
-      idempotency_key: `change_invoice_line:${confirm}`, destination_product_id: null,
-      note: `${invoice.invoice_number} line changed from ${before.quantity} to ${plan.quantity} ${unit}, ${ticket.agent}`, batch_id: null,
-      source_invoice_id: String(invoice.id), source_invoice_number: String(invoice.invoice_number), source_compass_entry_id: null,
-    });
+    let moved: { status: number; value: unknown };
+    try {
+      const product = await env.DB.prepare('SELECT stock_grams, quantity_units FROM products WHERE id = ? AND account_id = ?')
+        .bind(line.product_id, auth.accountId).first<Row>();
+      const current = Number((unit === 'unit' ? product?.quantity_units : product?.stock_grams) ?? 0);
+      moved = await env.stockMovements!.apply({ accountId: auth.accountId, userId: auth.userId, email: auth.userEmail }, String(line.product_id), {
+        movement_type: difference > 0 ? 'sale' : 'return', unit, quantity: Math.abs(difference), balance: null, expected_balance: current,
+        idempotency_key: `change_invoice_line:${confirm}`, destination_product_id: null,
+        note: `${invoice.invoice_number} line changed from ${before.quantity} to ${plan.quantity} ${unit}, ${ticket.agent}`, batch_id: null,
+        source_invoice_id: String(invoice.id), source_invoice_number: String(invoice.invoice_number), source_compass_entry_id: null,
+      });
+    } catch (error) {
+      moved = { status: 500, value: { error: String((error as Error)?.message ?? error) } };
+    }
     if (moved.status >= 400) {
       // The stock could not follow (not enough on the shelf), so the line goes back as it was.
-      await writeLine(plan, old);
+      const restored = await writeLine(plan, old);
+      if (!Number(restored.meta?.changes ?? 0)) return { error: 'stock_not_moved_line_not_restored', detail: moved.value, note: `The stock did not move and the line could not be put back. Check ${invoice.invoice_number}.` };
       return { error: 'stock_not_moved', detail: moved.value, note: 'Nothing was changed: the stock could not follow the line.' };
     }
   }
+
+  // On the invoice's timeline with what it was before, as the editor writes it.
+  await env.DB.prepare(
+    'INSERT INTO activity_logs (id, action, details, user_email, entity_type, entity_id, account_id) VALUES (?, ?, ?, ?, ?, ?, ?)',
+  ).bind(crypto.randomUUID(), 'INVOICE_EDITED',
+    `Invoice ${invoice.invoice_number} edited: ${describeLineChange([line], [{ ...line, quantity: plan.quantity, price_at_sale: plan.price }], new Map(line.product_id ? [[String(line.product_id), String(line.name ?? '')]] : []))}, via change_invoice_line, ${ticket.agent}.`,
+    auth.userEmail ?? null, 'invoice', String(invoice.id), auth.accountId).run();
 
   return {
     committed: true,

@@ -87,4 +87,17 @@ describe('change_invoice_line', () => {
     expect(done.error).toBe('stock_not_moved');
     expect(s.line('l1')).toEqual({ quantity: 200, price_at_sale: 0.325 });
   });
+
+  it('refuses an invoice that holds stock, and writes the change on the timeline', async () => {
+    const held = seed({ deducted: 0, status: 'Pending' });
+    expect((await held.call({ invoice_number: 'TJB-15', product_id: 'cake', quantity: 357 })).error).toBe('invoice_holds_stock');
+    const s = seed();
+    s.db.sqlite.prepare(`INSERT INTO stock_holds (id, account_id, invoice_id, product_id, held_grams) VALUES ('h', ?, 'inv', 'cake', 200)`).run(ACCOUNT);
+    expect((await s.call({ invoice_number: 'TJB-15', product_id: 'cake', quantity: 357 })).error).toBe('invoice_holds_stock');
+    const t = seed();
+    const preview = await t.call({ invoice_number: 'TJB-15', product_id: 'dc', quantity: 30 });
+    await t.call({ invoice_number: 'TJB-15', product_id: 'dc', quantity: 30, confirm: preview.confirmation_token });
+    const log = t.db.sqlite.prepare(`SELECT details FROM activity_logs WHERE entity_id = 'inv' AND action = 'INVOICE_EDITED'`).get() as any;
+    expect(log.details).toContain('Mother Tree 50g at $1.70');
+  });
 });
