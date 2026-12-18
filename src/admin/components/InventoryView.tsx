@@ -884,8 +884,10 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     if (filterType === 'Samples') {
       return visibleCols.map((c) => c.key === 'stockGrams' ? { ...c, label: 'Quote' } : c.key === 'pricePerGramUSD' ? { ...c, label: 'Cost/g' } : c);
     }
-    return yearUnderName(rooms.rail ? colsBesideRail(visibleCols, winWidth, (inventoryGroupBy || 'vendor') === 'vendor') : visibleCols, isEditMode);
-  }, [isMobile, splitView, splitViewCols, visibleCols, unifiedLayout, inventoryCategory, filterType, rooms.rail !== null, winWidth, inventoryGroupBy, isEditMode]);
+    // Private teas are never sold, so a Retail column says nothing there (Adrian, 2026-12-18).
+    const placeCols = stockPlace === 'private' ? visibleCols.filter(c => c.key !== 'pricePerGramUSD') : visibleCols;
+    return yearUnderName(rooms.rail ? colsBesideRail(placeCols, winWidth, (inventoryGroupBy || 'vendor') === 'vendor') : placeCols, isEditMode);
+  }, [isMobile, splitView, splitViewCols, visibleCols, unifiedLayout, inventoryCategory, filterType, rooms.rail !== null, winWidth, inventoryGroupBy, isEditMode, stockPlace]);
   const renderSplitCols = useMemo(() => filterType === 'Samples'
     ? splitViewCols.map(col => col.key === 'stockGrams' ? { ...col, label: 'Quote' }
       : col.key === 'pricePerGramUSD' ? { ...col, label: 'Cost/g' } : col)
@@ -2388,7 +2390,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
               /><div className="heading-study-options-host">{adjustMenu}</div></>;
               return (<>
                 {phoneList ? <StockBrowseBar {...stockBrowse} phone={{ onView: () => setShowAdjust(true), search: { value: searchQuery, onChange: value => onSearchQueryChange?.(value), label: inventoryCategory === 'tea' ? 'Search stock' : 'Search teaware',
-                  extra: <SourceSuggestions sources={matchingVendorSuggestions} onPick={name => { onSearchQueryChange?.(''); setFilter('vendor', name); }} /> } }}><PhoneGroupSwitch value={phoneGroupBy} onChange={setPhoneGroupBy} />{adjustSheet}</StockBrowseBar> : <StockBrowseBar {...stockBrowse}>
+                  extra: <SourceSuggestions sources={matchingVendorSuggestions} onPick={name => { onSearchQueryChange?.(''); setFilter('vendor', name); }} /> } }}><PhoneGroupSwitch value={phoneGroupBy} onChange={setPhoneGroupBy} />{adjustSheet}</StockBrowseBar> : <StockBrowseBar {...stockBrowse} placeSwitch>
                   {!phoneList && <StockPlaceSwitch placement="bar" />}
                   {!phoneList && <StockGroupSwitch placement="bar" value={inventoryGroupBy || 'vendor'} onChange={setInventoryGroupBy} />}
                   <div className="heading-study-options-host">{adjustMenu}</div>
@@ -2978,7 +2980,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                             return (
                               <React.Fragment key={product.id}>
                                 {needHeading && <tr data-preparation-need={needHeading.need}><td colSpan={(splitView ? renderSplitCols : renderCols).length} className="border-b border-tea-border px-5 pb-2 pt-4 text-ui-12 text-tea-text-sec">{preparationHeadingText(needHeading)}</td></tr>}
-                                <InventoryRow priceMode={priceMode} onSavePricing={handleFormPricingUpdate} onQuickTaste={() => setPersonalTastingProduct(product)} onQuickJournal={() => navigate(`/account/journal?tea=${encodeURIComponent(product.id)}`)}
+                                <InventoryRow onQuickPhoto={rowEditing.editorExtras(product).onPhoto} priceMode={priceMode} onSavePricing={handleFormPricingUpdate} onQuickTaste={() => setPersonalTastingProduct(product)} onQuickJournal={() => navigate(`/account/journal?tea=${encodeURIComponent(product.id)}`)}
                                   product={product}
                                   globalIdx={globalIdx}
                                   isSelected={selectedIds.has(product.id)}
@@ -3079,7 +3081,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                         const globalIdx = idx;
                         return (
                           <React.Fragment key={product.id}>
-                            <InventoryRow priceMode={priceMode} draftIdentity={draftMode} canEditDraftName={canReviewDrafts} onSavePricing={handleFormPricingUpdate} onQuickTaste={() => setPersonalTastingProduct(product)} onQuickJournal={() => navigate(`/account/journal?tea=${encodeURIComponent(product.id)}`)}
+                            <InventoryRow onQuickPhoto={rowEditing.editorExtras(product).onPhoto} priceMode={priceMode} draftIdentity={draftMode} canEditDraftName={canReviewDrafts} onSavePricing={handleFormPricingUpdate} onQuickTaste={() => setPersonalTastingProduct(product)} onQuickJournal={() => navigate(`/account/journal?tea=${encodeURIComponent(product.id)}`)}
                               product={product}
                               globalIdx={globalIdx}
                               isSelected={selectedIds.has(product.id)}

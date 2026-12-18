@@ -56,6 +56,8 @@ export interface InventoryRowProps {
   isPanelOpen: boolean;
   /** What an unfinished tea still needs ("needs a cost"), shown beside its name. */
   needLabel?: string;
+  /** The small square before the name: the tea's photo, or a tap to add one. */
+  onQuickPhoto?: (product: Product) => void;
   isDropdownOpen: boolean;
   onRowClick: (productId: string, globalIdx: number, e: React.MouseEvent) => void;
   onLongPressSelect: (productId: string, globalIdx: number) => void;
@@ -85,7 +87,7 @@ function InventoryRowBase(props: InventoryRowProps) {
   const stockPhone = useStockPhone();
   const {
     product, globalIdx, isSelected, focusedCol, isEditMode, visibleCols, splitViewCols,
-    splitView, stickyFirstCol, alignLeft, legacyMobileLayout, costRateToUsd, shopFreightPerKgUsd, rowHeight, isPanelOpen, isDropdownOpen, needLabel,
+    splitView, stickyFirstCol, alignLeft, legacyMobileLayout, costRateToUsd, shopFreightPerKgUsd, rowHeight, isPanelOpen, isDropdownOpen, needLabel, onQuickPhoto,
     onRowClick, onLongPressSelect, onLongPressQuickEdit, onProductUpdate, onSelectionAwareUpdate,
     onOpenPanel, onToggleDropdown, onStockHistory, onStockMovement, onRestock, onDeleteRequest, showToast, onOpenSource, sampleOpen,
   } = props;
@@ -204,6 +206,8 @@ function InventoryRowBase(props: InventoryRowProps) {
               {!yearHasColumn && product.year && <span data-stock-inline-year className="num opacity-80">{product.year}</span>}
               <HouseNameField value={distinctGivenName(coded.name, product.givenName, product.year)} emptyLabel="Unnamed" aria={`House name for ${displayName}`} onSave={(val) => onProductUpdate(product.id, 'givenName', val)} className="text-ui-11" />
               <ItemCode code={coded.code} />
+              {/* The tea's code trails its other name; the name above stands on its own (Adrian, 2026-12-18). */}
+              {teaCode && <TeaCodeButton code={teaCode} name={displayName} onOpen={() => onOpenPanel(product)} />}
               {likedScore != null && <span aria-label={`Liked ${likedScore} of 10`} className="shrink-0 num text-tea-gold-lt">{likedScore}/10</span>}
             </span>;
         return (
@@ -213,7 +217,16 @@ function InventoryRowBase(props: InventoryRowProps) {
             className={`px-3 pt-[3px] pb-[5px] align-middle overflow-hidden ${stickyNameCls} ${fr}`}
             style={stickyFirstCol ? { backgroundColor: stickyNameBg } : undefined}
           >
-            <div className="flex flex-col justify-center">
+            <div className="flex min-w-0 items-center gap-2.5">
+            {/* A teeny square before the names: its photo if it has one, a tap to add one if not (Adrian, 2026-12-18). */}
+            {onQuickPhoto && !isEditMode && <button type="button" data-testid="row-photo"
+                    onClick={(event) => { event.stopPropagation(); onQuickPhoto(product); }}
+                    aria-label={product.imageUrl ? `Photos of ${displayName}` : `Add a photo of ${displayName}`}
+                    title={product.imageUrl ? 'Photos' : 'Add a photo'}
+                    className={`inline-flex h-6 w-6 shrink-0 items-center justify-center overflow-hidden rounded-md ${product.imageUrl ? '' : 'border border-dashed border-tea-border text-tea-text-sec hover:text-tea-gold'}`}>
+                    {product.imageUrl ? <img src={product.imageUrl} alt="" className="h-full w-full object-cover" loading="lazy" /> : <Plus size={10} aria-hidden="true" />}
+                  </button>}
+            <div className="flex min-w-0 flex-col justify-center">
               {isEditMode ? (
                 <div className="flex min-w-0 items-center gap-1">
                   <GhostInput value={displayName} onSave={(val) => saveField(product.id, 'productName', joinItemCode(coded.code, val))} className={`min-w-0 flex-1 ${nameWeightCls} ${nameTone}`} ariaLabel="Product name" />
@@ -236,7 +249,6 @@ function InventoryRowBase(props: InventoryRowProps) {
                 </div>
               ) : (
                 <span className="flex min-w-0 items-baseline">
-                  {teaCode && <TeaCodeButton code={teaCode} name={displayName} onOpen={() => onOpenPanel(product)} />}
                   <button
                     type="button"
                     onClick={(event) => {
@@ -256,6 +268,7 @@ function InventoryRowBase(props: InventoryRowProps) {
                 {needLabel ? <span className="flex min-w-0 items-baseline gap-1.5"><span data-testid="row-need" className="shrink-0 text-tea-gold">{needLabel} ·</span>{subtitle}</span> : subtitle}
               </span>
               {holdingLabel && <span className="text-ui-11 text-tea-text-sec leading-tight">{[holdingLabel, sampleAcquisitionLabel(product)].filter(Boolean).join(' · ')}</span>}
+            </div>
             </div>
           </td>
         );
@@ -285,7 +298,7 @@ function InventoryRowBase(props: InventoryRowProps) {
         <td key={colKey} id={cellId(colIndex)} className={`px-3 py-1 text-ui-13 text-tea-text-sec align-middle overflow-hidden ${fr}`}>
           {isEditMode
             ? <GhostInput id={ghostId(colIndex)} ariaLabel="Leaf form" value={product.form || ''} onSave={(val) => saveField(product.id, 'form', val)} className="font-sans text-ui-13 text-tea-text-sec truncate" />
-            : <span className="truncate block">{product.form || '—'}</span>}
+            : <span className="truncate block">{(product.form as string | undefined) === 'Loose Leaf' ? 'Loose' : product.form || '—'}</span>}
         </td>
       );
       case 'originRegion': return (
@@ -401,7 +414,7 @@ function InventoryRowBase(props: InventoryRowProps) {
           <td key={colKey} id={cellId(colIndex)} className={`px-3 py-1 text-ui-13 ${numCellAlign} num align-middle overflow-hidden ${fr} ${overrideTone}`}>
             {isEditMode
               ? <GhostInput id={ghostId(colIndex)} ariaLabel="Retail price per gram (USD)" value={sellingPrice?.toFixed(2) ?? ''} onSave={(val) => saveField(product.id, 'fixedRetailPriceUSD', val ? Number(val) : null)} type="number" align={numInputAlign} className={`num text-ui-13 ${overrideTone}`} />
-              : <span>{sellingPrice != null ? fmtNum(sellingPrice) : '—'}</span>}
+              : <span title={product.fixedRetailPriceUSD != null ? 'Price set by hand' : undefined}>{sellingPrice != null ? fmtNum(sellingPrice) : '—'}</span>}
           </td>
         );
       }
@@ -565,5 +578,6 @@ export const InventoryRow = React.memo(InventoryRowBase, (prev, next) =>
   prev.rowHeight === next.rowHeight &&
   prev.isPanelOpen === next.isPanelOpen &&
   prev.isDropdownOpen === next.isDropdownOpen &&
-  prev.needLabel === next.needLabel
+  prev.needLabel === next.needLabel &&
+  !!prev.onQuickPhoto === !!next.onQuickPhoto
 );

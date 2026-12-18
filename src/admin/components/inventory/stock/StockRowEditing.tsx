@@ -74,7 +74,7 @@ export function StockGroupFlags({ items }: { items: readonly Product[] }) {
   const uncounted = items.filter(isUnchecked).length;
   if (!low && !uncounted) return null;
   return <span className="stock-group-flags" data-testid="stock-group-flags">
-    {low > 0 && <span className="text-tea-gold" title={`${low} low`}>{low}</span>}
+    {low > 0 && <span className="text-tea-gold">{low} low</span>}
     {uncounted > 0 && <span>{uncounted} uncounted</span>}
   </span>;
 }
@@ -131,6 +131,8 @@ export function useStockRowEditing(o: RowEditingOptions) {
     const labels = new Map<string, string>();
     if (o.groupBy === 'stage' || o.category !== 'tea') return labels;
     for (const product of o.products) {
+      // A missing count is already the ring beside the stock number; no words for it (Adrian, 2026-12-18).
+      if (preparationNeed(product) === 'count') continue;
       const label = needLabelFor(product, o.incoming[product.id]);
       if (label) labels.set(product.id, label);
     }

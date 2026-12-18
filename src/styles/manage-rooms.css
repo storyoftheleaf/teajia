@@ -2982,6 +2982,7 @@
 .stock-view button[aria-label="Search inventory"],
 .stock-view [data-testid="inventory-purpose-row"] { border-color:transparent; }
 
+.stock-view [role="group"][aria-label="Show teas in"]>button[aria-pressed="true"]>span,
 .stock-view [role="group"][aria-label="Group teas by"]>button[aria-pressed="true"]>span { padding:var(--space-1) var(--space-2); border-radius:var(--radius-3xl); background:var(--tea-elevated); }
 
 @media (min-width:768px) {
@@ -3169,3 +3170,8 @@
 .logistics-map-count .logistics-map-gap { color:var(--lm-gap); }
 .logistics-map-wait { color:var(--lm-sec); font-family:var(--lm-fd); font-style:italic; font-size:var(--lm-px-20); }
 .logistics-map-page .lmx { max-width:1400px; }
+
+/* The words over the rail's two switches, and the rail's one action reading as one (Adrian, 2026-12-18). */
+.stock-switch-label { margin:0 var(--space-2) var(--space-1); font-size:var(--fs-ui-10); letter-spacing:.08em; text-transform:uppercase; color:var(--tea-text-dim); }
+.stock-rooms-rail .stock-room-count { color:var(--tea-gold); }
+.stock-rooms-rail .stock-room-count:hover { color:var(--tea-gold-lt); }
