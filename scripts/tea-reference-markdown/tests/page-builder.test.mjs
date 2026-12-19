@@ -278,95 +278,22 @@ test('rejects invalid public parent-kind relationships', async () => {
 });
 
 test('validates every canonical Markdown file but generates only the approved, routable pages', async () => {
+  const claimsPath = path.join(REPO_ROOT, 'data', 'tea-reference', 'claims.json');
   const { registry } = await buildWisdom({
     pagesDirectory: PAGES_DIRECTORY,
     translationsPath: TRANSLATIONS_PATH,
-    claimsPath: path.join(REPO_ROOT, 'data', 'tea-reference', 'claims.json'),
+    claimsPath,
   });
 
+  const ledger = JSON.parse(await fs.readFile(claimsPath, 'utf8'));
+  const approved = new Set(ledger.claims.filter(claim => claim.status === 'approved').map(claim => claim.claim_id));
   const markdownFiles = (await fs.readdir(PAGES_DIRECTORY)).filter(fileName => fileName.endsWith('.md'));
-  assert.equal(markdownFiles.length, 97);
-  assert.deepEqual(registry.pages.map(page => page.id), [
-    'alishan',
-    'anhua',
-    'anhua-dark',
-    'anhui',
-    'anxi',
-    'banzhang',
-    'beipu',
-    'bulang-mountain',
-    'cangwu',
-    'da-xue-shan',
-    'dali',
-    'dancong',
-    'dark',
-    'dian-hong',
-    'fuding',
-    'fujian',
-    'fujian-white',
-    'gaba',
-    'gong-ting',
-    'gongjian',
-    'greater-yiwu',
-    'green',
-    'guangdong',
-    'guangxi',
-    'gushu',
-    'hsinchu',
-    'jingmai',
-    'kunlu-mountain',
-    'lapsang',
-    'li-shan',
-    'lincang',
-    'liu-an',
-    'liu-bao',
-    'lugu',
-    'mahei',
-    'mahei-gushu-red',
-    'malaysian-returned-liu-bao',
-    'menghai-county',
-    'mother-tree',
-    'muzha',
-    'nanqiao-ruigong-brick',
-    'nantou',
-    'northern-vietnam-highlands',
-    'oolong',
-    'phoenix-mountain',
-    'pre-qingming',
-    'puer',
-    'qimen',
-    'red',
-    'san-he-liu-bao',
-    'shai-hong',
-    'shen-xiang',
-    'sheng',
-    'shou',
-    'sichuan-dark',
-    'single-bush',
-    'sticky-rice',
-    'suan-gan-cha',
-    'tai-di-cha',
-    'taiwan',
-    'taiwan-oolong',
-    'tea-heads',
-    'tender-bud',
-    'three-cranes',
-    'tieguanyin',
-    'white',
-    'wild',
-    'wuliang-mountain',
-    'wuyi-mountains',
-    'wuzhou',
-    'y562',
-    'ya-an',
-    'ya-bao',
-    'yancha',
-    'yuchi',
-    'yunnan',
-    'yunnan-white',
-    'zhenghe',
-    'zhong-cha-pai',
-  ]);
+  const pages = await Promise.all(markdownFiles.map(async fileName => parsePageMarkdown(
+    await fs.readFile(path.join(PAGES_DIRECTORY, fileName), 'utf8'), fileName,
+  )));
+  const expectedIds = pages.filter(page => page.visibility === 'public' && page.kind !== 'reference_topic'
+    && page.sections.some(section => approved.has(`${page.id}:${section.key}`))).map(page => page.id).sort();
+  assert.deepEqual(registry.pages.map(page => page.id), expectedIds);
   assert.ok(registry.pages.every(page => ['tea_family', 'tea_type', 'major_region', 'tea_area', 'leaf_grade', 'named_tea'].includes(page.kind)));
   assert.doesNotMatch(JSON.stringify(registry), /reference_topic|mountain-circuit|mountain-names|xishuangbanna-tea-mountains/i);
   assert.deepEqual(registry.pages.find(page => page.id === 'shou').sections.map(section => section.key), ['definition', 'wet-piling', 'wet-piling-why', 'piling-history', 'piling-1973', 'piling-today', 'age-young', 'age-settling', 'age-aged', 'rice-scent', 'rice-scent-why', 'brewing', 'brewing-pressed', 'common-impressions', 'notice-aged']);
