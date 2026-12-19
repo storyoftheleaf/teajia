@@ -14,8 +14,9 @@ import type { YoursStripNav } from './YoursStrip';
  * shop does not list opens from what the link carries, with no footer.
  * On a desktop it opens beside the left sidebar, which stays (Adrian, 2026-11-27).
  */
-export function LinkTeaPage({ item, onClose, footer, top, yoursLine, yoursNote, yoursNav, onAddToCart, onOpenCart, cartItemCount }: {
+export function LinkTeaPage({ item, onClose, footer, top, yoursLine, yoursNote, yoursNav, onAddToCart, onOpenCart, cartItemCount, sellerSlug }: {
   item: InventoryItem;
+  sellerSlug?: string | null;
   onAddToCart?: (item: InventoryItem, grams: number, totalUsd: number) => void;
   onClose: () => void;
   /** The shop's cart, opened from the shop's own bar. */
@@ -48,7 +49,7 @@ export function LinkTeaPage({ item, onClose, footer, top, yoursLine, yoursNote, 
       className="link-tea-page fixed inset-0 z-modal overflow-y-auto bg-tea-bg pb-nav-gap"
       data-testid="link-tea-page"
     >
-      <ProductPage onAddToCart={onAddToCart} onCartClick={onOpenCart} cartItemCount={cartItemCount} link={{ productKey: item.id, fallbackItem: item, top, yoursLine, yoursNote, yoursNav, footer, onBack: onClose }} />
+      <ProductPage onAddToCart={onAddToCart} onCartClick={onOpenCart} cartItemCount={cartItemCount} link={{ productKey: item.id, fallbackItem: item, sellerSlug, top, yoursLine, yoursNote, yoursNav, footer, onBack: onClose }} />
     </div>,
     document.body,
   );

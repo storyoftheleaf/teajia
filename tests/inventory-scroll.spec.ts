@@ -38,10 +38,22 @@ test.describe('Inventory page — scroll regression guard', () => {
   test.beforeEach(async ({ page }) => {
     await injectAuth(page);
     await mockInventoryApi(page);
+    // Keep background account reads off the worker so stub sessions stay signed in.
+    await page.route('**/api/platform/incidents', route => route.fulfill({ json: { incidents: [] } }));
+    await page.route('**/api/me/tea-chest/account', route => route.fulfill({ json: { account: null } }));
+    await page.route('**/api/me/needs-you', route => route.fulfill({
+      json: { waiting: 0, seat_offers: [], table_moves: [], guest_photos: [], tea_asks: [],
+        tagged: [], who_came: [], restock: [], article_offers: [], connect_asks: [] },
+    }));
   });
 
   test('preview currency retains its selected value with empty, delayed and restored rates', async ({ page }) => {
     await page.route('**/*', route => ['127.0.0.1', 'localhost'].includes(new URL(route.request().url()).hostname) ? route.fallback() : route.abort());
+    await page.addInitScript(() => {
+      if (!localStorage.getItem('teajia-storage')) {
+        localStorage.setItem('teajia-storage', JSON.stringify({ version: 6, state: { currency: 'USD', hasCurrencyPreference: true } }));
+      }
+    });
     let delayRates = false;
     let releaseRates: (() => void) | undefined;
     await page.route('**/api/rates', async route => {
@@ -128,7 +140,9 @@ test.describe('Inventory page — scroll regression guard', () => {
     // Stock opens by supplier since 2026-11-25; the stage groups are one click away.
     await expect(page.locator('[data-stock-group="Chen Family"]')).toBeVisible();
     await expect(page.locator('[data-testid^="inventory-stage-"]')).toHaveCount(0);
-    await page.locator('[data-testid^="stock-group-switch-"]:visible').getByRole('button', { name: 'Stage' }).click();
+    await page.getByTestId('inventory-primary-row').getByRole('button', { name: 'View options' }).click();
+    await page.getByRole('dialog', { name: 'View options' }).getByRole('combobox', { name: 'Group by' }).selectOption('stage');
+    await page.keyboard.press('Escape');
     await expect(page.getByTestId('inventory-stage-published')).toBeVisible();
 
     const firstTea = page.locator('tr[data-product-id="test-product-1"]');
@@ -165,7 +179,9 @@ test.describe('Inventory page — scroll regression guard', () => {
       has_open_incoming: true,
     });
 
-    await page.locator('[data-testid^="stock-group-switch-"]:visible').getByRole('button', { name: 'Stage' }).click();
+    await page.getByTestId('inventory-primary-row').getByRole('button', { name: 'View options' }).click();
+    await page.getByRole('dialog', { name: 'View options' }).getByRole('combobox', { name: 'Group by' }).selectOption('stage');
+    await page.keyboard.press('Escape');
     const stages = page.locator('[data-testid^="inventory-stage-"]');
     await expect(stages).toHaveCount(5);
     expect(await stages.evaluateAll(elements => elements.map(element => element.getAttribute('data-testid')))).toEqual([
@@ -191,11 +207,19 @@ test.describe('Inventory page — scroll regression guard', () => {
     await expect(page.locator('tr[data-product-id="test-product-2"]')).toHaveCount(0);
   });
 
-  test('navigation stays anchored while only the ledger scrolls horizontally', async ({ page }, testInfo) => {
+  test('desktop Stock controls and supplier sidebar stay anchored as the ledger scrolls', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name === 'Mobile Chrome', 'Drives the laptop ledger; the phone Stock cards are covered in stock-reference.spec.ts');
     test.skip(testInfo.project.name === 'chromium', 'Covered by named desktop and mobile projects');
+    await page.route('**/*', route => {
+      const { hostname } = new URL(route.request().url());
+      return ['127.0.0.1', 'localhost'].includes(hostname) ? route.fallback() : route.abort();
+    });
+    await page.route('**/api/products', route => route.fulfill({
+      json: MOCK_PRODUCTS.map((product, index) => index < 48
+        ? product
+        : { ...product, vendor: `Test supplier ${index}` }),
+    }));
     await page.goto('/admin/stock', { waitUntil: 'domcontentloaded' });
-    await page.waitForTimeout(1500);
 
     const primary = page.getByTestId('inventory-primary-row');
     const purpose = page.getByTestId('inventory-purpose-row');
@@ -203,27 +227,33 @@ test.describe('Inventory page — scroll regression guard', () => {
 
     await expect(primary).toBeVisible();
     await expect(purpose).toBeVisible();
+    const scrollHost = page.getByTestId('inventory-scroll');
+    const group = scrollHost.locator('[data-stock-group="Chen Family"]');
+    await group.getByRole('button', { name: 'Expand Chen Family', exact: true }).click();
     await expect(columns).toBeVisible();
     await expect(page.locator('[data-inventory-header-row]')).toHaveCount(3);
 
-    // Row one: the category, search, the shop, and the actions. Incoming lives in
-    // the actions menu and opens Purchases; prices, grouping, sorting and the
-    // shop preview currency live in View options.
+    const sidebar = page.getByRole('navigation', { name: 'Groups', exact: true });
     for (const name of ['Tea', 'Wares']) {
-      await expect(primary.getByText(name, { exact: true })).toBeVisible();
+      await expect(sidebar.getByRole('button', { name, exact: true })).toBeVisible();
     }
+    const path = primary.getByRole('navigation', { name: 'Where teas are on their path' });
+    for (const name of ['Private', 'Shop', 'Published']) {
+      await expect(path.getByRole('button', { name, exact: true })).toBeVisible();
+    }
+    await expect(path.getByRole('link', { name: 'Samples', exact: true })).toBeVisible();
     // Since the Stock and Tea chest switch (PR 760) the row says Stock and names the shop on hover.
     await expect(primary.locator('[title="Teajia Bali"]').first()).toBeVisible();
     await expect(primary.getByRole('button', { name: 'View options' })).toBeVisible();
     // Row two: the four independent browsing choices.
-    const operationRow = purpose;
     for (const name of ['Tea type', 'Supplier', 'Show teas', 'Tasting status']) {
-      await expect(operationRow.getByRole('combobox', { name, exact: true })).toBeVisible();
+      await expect(purpose.getByRole('combobox', { name, exact: true })).toBeVisible();
     }
     await primary.getByRole('button', { name: 'View options' }).click();
     const viewOptions = page.getByRole('dialog', { name: 'View options' });
     await viewOptions.getByText('Shop preview currency', { exact: true }).click();
     const previewCurrency = viewOptions.getByRole('combobox', { name: 'Currency for shop preview' });
+    await previewCurrency.selectOption('USD');
     await expect(previewCurrency).toHaveValue('USD');
     expect(await previewCurrency.locator('option').count()).toBeGreaterThan(1);
     await previewCurrency.selectOption('IDR');
@@ -233,70 +263,19 @@ test.describe('Inventory page — scroll regression guard', () => {
     await expect(primary.getByRole('button', { name: /search/i })).toBeVisible();
     await expect(primary.getByRole('button', { name: /inventory actions/i })).toBeVisible();
 
-    if (testInfo.project.name === 'Mobile Chrome') {
-      const row1Controls = [
-        primary.getByRole('button', { name: 'Tea', exact: true }),
-        primary.getByRole('button', { name: 'Wares', exact: true }),
-        primary.getByRole('button', { name: /search inventory/i }),
-        primary.getByRole('button', { name: 'Incoming', exact: true }),
-        primary.getByRole('combobox', { name: 'Select currency' }),
-        primary.getByRole('button', { name: /inventory actions/i }),
-      ];
-      const row2Controls = [
-        purpose.getByRole('button', { name: 'All', exact: true }),
-        purpose.getByRole('button', { name: 'Working', exact: true }),
-        purpose.getByRole('button', { name: 'Samples', exact: true }),
-        purpose.getByRole('button', { name: 'Personal', exact: true }),
-        purpose.getByRole('button', { name: /flagged views/i }),
-        purpose.getByRole('button', { name: /Adjust view/ }),
-      ];
-      const assertRowGeometry = async (row: typeof primary, controls: typeof row1Controls, extras: typeof row1Controls = []) => {
-        const rowBox = await row.boundingBox();
-        expect(rowBox).not.toBeNull();
-        const boxes = [];
-        const details = [];
-        for (const control of [...controls, ...extras]) {
-          const box = await control.boundingBox();
-          expect(box).not.toBeNull();
-          expect(box!.x).toBeGreaterThanOrEqual(rowBox!.x - 0.5);
-          expect(box!.x + box!.width).toBeLessThanOrEqual(Math.min(rowBox!.x + rowBox!.width + 0.5, 390.5));
-          if (controls.includes(control)) {
-            expect(box!.width).toBeGreaterThanOrEqual(tapFloor());
-            expect(box!.height).toBeGreaterThanOrEqual(tapFloor());
-            boxes.push(box!);
-            details.push(await control.evaluate(element => ({
-              className: element.getAttribute('class'),
-              inlineStyle: element.getAttribute('style'),
-              computedWidth: getComputedStyle(element).width,
-            })));
-          }
-        }
-        for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
-          const overlapX = Math.min(boxes[i].x + boxes[i].width, boxes[j].x + boxes[j].width) - Math.max(boxes[i].x, boxes[j].x);
-          const overlapY = Math.min(boxes[i].y + boxes[i].height, boxes[j].y + boxes[j].height) - Math.max(boxes[i].y, boxes[j].y);
-          expect(overlapX > 0 && overlapY > 0, `Targets ${i} ${JSON.stringify({ box: boxes[i], ...details[i] })} and ${j} ${JSON.stringify({ box: boxes[j], ...details[j] })} overlap`).toBe(false);
-        }
-      };
-      await assertRowGeometry(primary, row1Controls, [primary.locator('[title="Teajia Bali"]')]);
-      await assertRowGeometry(purpose, row2Controls);
-    }
-
-    for (const view of ['All', 'Shop stock', 'Samples', 'Personal', 'Needs writing']) {
+    for (const view of ['All', 'Samples', 'Needs writing']) {
       await expect(purpose.getByRole('combobox', { name: 'Show teas' }).locator('option', { hasText: new RegExp(`^${view}$`) })).toHaveCount(1);
     }
 
     await expect(primary.locator('xpath=ancestor::*[@data-testid="inventory-scroll"]')).toHaveCount(0);
     await expect(purpose.locator('xpath=ancestor::*[@data-testid="inventory-scroll"]')).toHaveCount(0);
-    await expect(columns).toHaveCSS('position', 'static');
 
-    const expectedColumns = testInfo.project.name === 'Mobile Chrome'
-      ? ['Product', 'Year', 'Stock', 'Retail', 'Type', 'Source', 'Origin', 'Leaf']
-      : ['Product', 'Stock', 'Retail', 'Type', 'Source', 'Origin', 'Leaf'];
+    const expectedColumns = ['Product', 'Stock', 'Retail', 'Type'];
     for (const label of expectedColumns) {
       await expect(columns.getByText(label, { exact: true })).toBeVisible();
     }
     // The year reads under each tea's name, so the laptop table has no Year column.
-    if (testInfo.project.name !== 'Mobile Chrome') await expect(columns.getByText('Year', { exact: true })).toHaveCount(0);
+    await expect(columns.getByText('Year', { exact: true })).toHaveCount(0);
 
     const initialRowHeight = await primary.evaluate(el => el.getBoundingClientRect().height);
     await primary.getByRole('button', { name: /search/i }).click();
@@ -311,99 +290,67 @@ test.describe('Inventory page — scroll regression guard', () => {
     await expect(search).toHaveValue('Mountain');
     await search.press('Escape');
 
-    if (testInfo.project.name === 'Mobile Chrome') {
-      await operationRow.getByRole('button', { name: /Adjust view/ }).click();
-      await expect(page.getByRole('dialog', { name: 'Adjust' })).toBeVisible();
-      for (const heading of ['Price', 'Group by', 'Sort by']) await expect(page.getByText(heading, { exact: true })).toBeVisible();
-      await page.getByRole('button', { name: 'Cost', exact: true }).first().click();
-      await page.keyboard.press('Escape');
-    } else {
-      // Price mode, grouping, ordering and its direction are one View options sheet.
-      await primary.getByRole('button', { name: 'View options' }).click();
-      const options = page.getByRole('dialog', { name: 'View options' });
-      await options.getByRole('button', { name: 'Cost', exact: true }).click();
-      await expect(options.getByRole('button', { name: 'Cost', exact: true })).toHaveAttribute('aria-pressed', 'true');
-      await expect(options.getByRole('combobox', { name: 'Group by' }).locator('option:checked')).toHaveText('Supplier');
-      const orderBy = options.getByRole('combobox', { name: 'Order by' });
-      for (const choice of ['Type', 'Name', 'Stock', 'Price/g', 'Cost', 'Cost/g', 'Year', 'Origin', 'Source']) {
-        await expect(orderBy.locator('option', { hasText: new RegExp(`^${choice.replace('/', '\\/')}$`) })).toHaveCount(1);
-      }
-      await orderBy.selectOption({ label: 'Name' });
-      await expect(orderBy.locator('option:checked')).toHaveText('Name');
-      await options.getByRole('button', { name: /^Descending/ }).click();
-      await expect(options.getByRole('button', { name: /^Descending/ })).toHaveAttribute('aria-pressed', 'true');
-      await expect(options.getByRole('button', { name: /^Ascending/ })).toHaveAttribute('aria-pressed', 'false');
-      await page.keyboard.press('Escape');
-      await expect(options).toHaveCount(0);
+    // Price mode, grouping, ordering and its direction are one View options sheet.
+    await primary.getByRole('button', { name: 'View options' }).click();
+    const options = page.getByRole('dialog', { name: 'View options' });
+    await options.getByRole('button', { name: 'Cost', exact: true }).click();
+    await expect(options.getByRole('button', { name: 'Cost', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await expect(options.getByRole('combobox', { name: 'Group by' }).locator('option:checked')).toHaveText('Supplier');
+    const orderBy = options.getByRole('combobox', { name: 'Order by' });
+    for (const choice of ['Type', 'Name', 'Stock', 'Price/g', 'Cost', 'Cost/g', 'Year', 'Origin', 'Source']) {
+      await expect(orderBy.locator('option', { hasText: new RegExp(`^${choice.replace('/', '\\/')}$`) })).toHaveCount(1);
     }
+    await orderBy.selectOption({ label: 'Name' });
+    await expect(orderBy.locator('option:checked')).toHaveText('Name');
+    await options.getByRole('button', { name: /^Descending/ }).click();
+    await expect(options.getByRole('button', { name: /^Descending/ })).toHaveAttribute('aria-pressed', 'true');
+    await expect(options.getByRole('button', { name: /^Ascending/ })).toHaveAttribute('aria-pressed', 'false');
+    await page.keyboard.press('Escape');
+    await expect(options).toHaveCount(0);
     const inventoryActions = primary.getByRole('button', { name: /inventory actions/i });
     await inventoryActions.click();
-    if (testInfo.project.name === 'Mobile Chrome') {
-      await expect(page.getByRole('dialog', { name: 'Inventory actions' })).toBeVisible();
-    } else {
-      await expect(inventoryActions).toHaveAttribute('aria-expanded', 'true');
-    }
+    await expect(inventoryActions).toHaveAttribute('aria-expanded', 'true');
     await page.keyboard.press('Escape');
-    // The phone's sheet leaves its full-screen overlay up while it slides
-    // away, and the hit-test below would land on that instead of the ledger.
-    await expect(page.getByRole('dialog', { name: 'Inventory actions' })).toHaveCount(0);
-    await expect(page.locator('.fixed.inset-0.z-modal.backdrop-blur-sm:visible')).toHaveCount(0);
+    await expect(page.getByRole('menu')).toHaveCount(0);
+    // Restore the full, supplier-grouped ledger after exercising search and options.
+    await page.getByRole('button', { name: 'Search inventory' }).click();
+    await search.clear();
+    await search.press('Escape');
 
-    const scrollHost = page.getByTestId('inventory-scroll');
-    const before = await Promise.all([primary, purpose, columns].map(row => row.evaluate(el => el.getBoundingClientRect().top)));
-    await scrollHost.evaluate(el => el.scrollTo({ top: 300, behavior: 'instant' as ScrollBehavior }));
-    await page.waitForTimeout(100);
-    const after = await Promise.all([primary, purpose, columns].map(row => row.evaluate(el => el.getBoundingClientRect().top)));
-    expect(Math.abs(after[0] - before[0])).toBeLessThan(1);
-    expect(Math.abs(after[1] - before[1])).toBeLessThan(1);
-    // The column names are the third pinned row: the list runs under them.
-    // Up to 2px, not 1: at rest the row sits under the card's 1px top border,
-    // pinned it sits at the scrollport's edge, one pixel higher.
-    expect(Math.abs(after[2] - before[2])).toBeLessThan(2);
-    // Not merely still in the tree at the same coordinates: a row of data
-    // has genuinely scrolled underneath it and it is what is on top there.
-    // Asked at the Product cell, because on a phone the row is wider than
-    // the screen and its own midpoint is off it.
-    const columnsBox = await columns.getByText('Product', { exact: true }).boundingBox();
-    const onTop = await page.evaluate(([x, y]) => {
-      const el = document.elementFromPoint(x, y);
-      return !!el?.closest('[data-testid="inventory-column-row"]');
-    }, [columnsBox!.x + columnsBox!.width / 2, columnsBox!.y + columnsBox!.height / 2] as [number, number]);
-    expect(onTop).toBe(true);
-    await shot(page, `${testInfo.project.name}-sticky-navigation`);
+    const heading = group.locator('.stock-group-head');
+    const column = group.getByRole('columnheader').filter({ has: page.getByRole('button', { name: /^Sort by Product/ }) });
+    const firstRow = group.locator('tbody tr').first();
+    const getTop = (locator: typeof primary) => locator.evaluate(el => el.getBoundingClientRect().top);
+    await expect(heading).toBeVisible();
+    const anchored = [primary, purpose, sidebar];
+    const initialTops = await Promise.all(anchored.map(getTop));
+    const rowTop = await getTop(firstRow);
 
-    if (testInfo.project.name === 'Mobile Chrome') {
-      // One scrollport for both axes, so the column row can stay pinned to the
-      // top while the ledger swipes sideways underneath it.
-      const ledger = scrollHost;
-      await expect(ledger).toHaveCSS('scrollbar-width', 'none');
+    await scrollHost.evaluate(el => { el.scrollTop = 200; });
+    await expect.poll(() => scrollHost.evaluate(el => el.scrollTop)).toBeGreaterThan(150);
+    await expect.poll(() => getTop(firstRow)).toBeLessThan(rowTop - 150);
+    expect(await Promise.all(anchored.map(getTop))).toEqual(initialTops);
+    expect(await sidebar.evaluate(el => el.scrollTop)).toBe(0);
+    const stickyTop = await scrollHost.evaluate(el => el.getBoundingClientRect().top + parseFloat(getComputedStyle(el).paddingTop));
+    expect(Math.abs(await getTop(heading) - stickyTop)).toBeLessThan(2);
+    const columnBox = (await column.boundingBox())!;
+    const headingBox = (await heading.boundingBox())!;
+    expect(Math.abs(columnBox.y - (headingBox.y + headingBox.height))).toBeLessThan(2);
+    expect(await column.evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+    })).toBe(true);
+    await shot(page, 'desktop-stock-sticky-controls');
 
-      const [primaryBeforeX, purposeBeforeX, productBeforeX] = await Promise.all([
-        primary.evaluate(el => el.getBoundingClientRect().left),
-        purpose.evaluate(el => el.getBoundingClientRect().left),
-        columns.getByText('Product', { exact: true }).evaluate(el => el.getBoundingClientRect().left),
-      ]);
-      await ledger.evaluate(el => { el.scrollLeft = 320; });
-      await page.waitForTimeout(100);
-      expect(await ledger.evaluate(el => el.scrollLeft)).toBeGreaterThan(100);
-      const [primaryAfterX, purposeAfterX, productAfterX] = await Promise.all([
-        primary.evaluate(el => el.getBoundingClientRect().left),
-        purpose.evaluate(el => el.getBoundingClientRect().left),
-        columns.getByText('Product', { exact: true }).evaluate(el => el.getBoundingClientRect().left),
-      ]);
-      expect(Math.abs(primaryAfterX - primaryBeforeX)).toBeLessThan(1);
-      expect(Math.abs(purposeAfterX - purposeBeforeX)).toBeLessThan(1);
-      expect(Math.abs(productAfterX - productBeforeX)).toBeLessThan(2);
+    const ledgerTop = await scrollHost.evaluate(el => el.scrollTop);
+    await sidebar.evaluate(el => { el.scrollTop = 200; });
+    await expect.poll(() => sidebar.evaluate(el => el.scrollTop)).toBeGreaterThan(100);
+    expect(await scrollHost.evaluate(el => el.scrollTop)).toBe(ledgerTop);
 
-      const bottomNav = page.getByTestId('bottom-tab-bar');
-      const [ledgerBox, bottomNavBox] = await Promise.all([ledger.boundingBox(), bottomNav.boundingBox()]);
-      expect(ledgerBox).not.toBeNull();
-      expect(bottomNavBox).not.toBeNull();
-      expect(ledgerBox!.y + ledgerBox!.height).toBeGreaterThan(bottomNavBox!.y);
+    // The desktop layout fits its columns beside the sidebar without lateral scrolling.
+    for (const viewport of [scrollHost, sidebar, page.locator('html')]) {
+      expect(await viewport.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
     }
-
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
-    expect(overflow).toBeLessThanOrEqual(1);
   });
 
   test('three-row inventory header keeps vendor and grouped context inline', async ({ page }, testInfo) => {
@@ -418,6 +365,8 @@ test.describe('Inventory page — scroll regression guard', () => {
     await page.goto('/admin/stock?batch=batch-1', { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(1000);
     await expect(page.getByTestId('inventory-primary-row').getByRole('button', { name: /Clear the batch filter/ })).toBeVisible();
+    await page.getByRole('button', { name: /Clear the batch filter/ }).click();
+    await expect(page).not.toHaveURL(/batch=/);
     await expect(page.locator('[data-testid="inventory-filter-banner"]')).toHaveCount(0);
 
     await page.getByTestId('inventory-primary-row').getByRole('button', { name: 'View options' }).click();
@@ -455,6 +404,7 @@ test.describe('Inventory page — scroll regression guard', () => {
     await expect(primary).toBeVisible();
     await expect(purpose).toBeVisible();
     await purpose.getByRole('combobox', { name: 'Show teas' }).selectOption({ label: 'All' });
+    await page.getByRole('button', { name: 'Expand Chen Family', exact: true }).click();
     await expect(page.getByTestId('inventory-column-row').first()).toBeVisible();
 
     if (testInfo.project.name === 'Desktop Chrome') {
@@ -531,7 +481,7 @@ test.describe('Inventory page — scroll regression guard', () => {
 
     await primary.getByRole('button', { name: /search inventory/i }).click();
     await search.fill('Oolong');
-    await primary.getByText('Wares', { exact: true }).click();
+    await page.getByRole('navigation', { name: 'Groups', exact: true }).getByRole('button', { name: 'Wares', exact: true }).click();
     await expect(primary.getByRole('textbox', { name: /search teaware/i })).toHaveValue('');
   });
 
@@ -541,16 +491,20 @@ test.describe('Inventory page — scroll regression guard', () => {
     await page.waitForTimeout(1500);
 
     const primary = page.getByTestId('inventory-primary-row');
-    // Edit is back in the top bar (2026-11-25); Done still lands after More.
-    await primary.getByTestId('inventory-edit').click();
+    await page.getByRole('button', { name: 'Expand Chen Family', exact: true }).click();
+    await primary.getByRole('button', { name: 'View options' }).click();
+    await page.getByTestId('inventory-edit').click();
 
     const done = page.getByTestId('inventory-done');
     const more = primary.getByRole('button', { name: 'Open inventory actions' });
-    const [doneLeft, moreRight] = await Promise.all([
-      done.evaluate(el => el.getBoundingClientRect().left),
-      more.evaluate(el => el.getBoundingClientRect().right),
-    ]);
-    expect(doneLeft).toBeGreaterThanOrEqual(moreRight);
+    // Measure both controls in the same frame as the menu closes.
+    await expect(done).toBeVisible();
+    await expect(more).toBeVisible();
+    await expect.poll(() => primary.evaluate(row => {
+      const done = row.querySelector('[data-testid="inventory-done"]')!;
+      const more = row.querySelector('[aria-label="Open inventory actions"]')!;
+      return done.getBoundingClientRect().left - more.getBoundingClientRect().right;
+    })).toBeGreaterThanOrEqual(0);
 
     const inlineTypes = page.getByTestId('inline-type-selector');
     const inlineTypeCount = await inlineTypes.count();

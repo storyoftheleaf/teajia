@@ -67,7 +67,7 @@ interface AlcoveCardProps {
   /** Admin-only: called to open the product tasting editor (writes to the product's own tasting field). */
   onEditProductTasting?: (item: InventoryItem) => void;
   /** Canonical public route, including store context on standalone pages. */
-  publicHref?: string;
+  publicHref?: string | null;
   availabilityContact?: { href: string; opensNewTab: boolean };
   /** Opens the order. The page bar's tan block is the only caller. */
   onOpenOrder?: () => void;
@@ -653,7 +653,7 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
         cup={item.category === 'tea' ? <TeaCup item={item} written={Boolean(tastingEntry)}
           onTaste={wisdomPilot?.externalReference || !onTaste ? undefined : () => onTaste(item, 'notes')}
           favourite={wisdomPilot?.externalReference || privatePreview ? undefined : <FavouriteButton productId={item.id} name={item.name} icon={<Heart aria-hidden="true" className="tea-cup__icon" size={18} strokeWidth={1.1} />} />}
-          share={wisdomPilot?.externalReference || privatePreview ? undefined : <Button variant="quiet" onClick={handleShare}><Share aria-hidden="true" className="tea-cup__icon" size={18} strokeWidth={1.1} />{shareCopied ? 'Copied' : 'Share'}</Button>} /> : undefined}
+          share={wisdomPilot?.externalReference || privatePreview || publicHref === null ? undefined : <Button variant="quiet" onClick={handleShare}><Share aria-hidden="true" className="tea-cup__icon" size={18} strokeWidth={1.1} />{shareCopied ? 'Copied' : 'Share'}</Button>} /> : undefined}
         reading={reading}
         related={<>{tableSection}{threadSection}</>}
         styleReference={<AlcoveWisdomStyleReferences listing={wisdomPassages} />}
