@@ -30,18 +30,17 @@ async function signIn(page: Page, bundle: Bundle, shipment: Shipment, account = 
       return route.fulfill({ json: { ok: true, ...shipment } });
     }
     const order = {
-      id: 'order-1', ...shipment, supplier_account_id: supplier.id, buyer_account_id: buyer.id,
-      supplier_name: supplier.name, buyer_name: buyer.name, item_count: 1,
+      id: 'order-1', ...shipment, buyer_account_id: buyer.id,
+      buyer_name: buyer.name, item_count: 1,
       shipped_at: '2026-12-04', created_at: '2026-12-01', received_at: shipment.status === 'received' ? '2026-12-06' : null,
       currency: 'USD', subtotal_amount: 24, shipping_amount: 6, total_amount: 30,
       carrier: 'DHL', tracking_number: 'TRACK-193',
-      invoice_id_supplier: shipment.invoiced ? 'supplier-invoice' : null,
       invoice_id_buyer: shipment.invoiced ? 'buyer-invoice' : null,
     };
     if (pathname === '/api/wholesale/orders') return route.fulfill({ json: { orders: [order] } });
     if (pathname === '/api/wholesale/orders/order-1') {
       return route.fulfill({
-        json: { order, buyer, supplier, items: [{ id: 'line-1', profile_name: 'Spring Oolong', grams: 250, unit_price_currency: 'USD', line_total: 24 }] },
+        json: { order, buyer, items: [{ id: 'line-1', profile_name: 'Spring Oolong', grams: 250, unit_price_currency: 'USD', line_total: 24 }] },
       });
     }
     return route.fulfill({ json: [] });
@@ -67,8 +66,9 @@ test('Stock and Sell operators complete separate actions on the same incoming wh
   await expect(stock.getByRole('heading', { name: 'Wholesale' })).toBeVisible();
   await expect(stock.getByRole('heading', { name: 'Sales' })).toHaveCount(0);
   await expect(stock.getByText('USD 30.00')).toHaveCount(0);
-  await stock.getByRole('button', { name: /Cloud Tea Farm/ }).click();
+  await stock.getByRole('button', { name: /Incoming order/ }).click();
   await expect(stock).toHaveURL(new RegExp(orderPath + '$'));
+  await expect(stock.getByText('Cloud Tea Farm')).toHaveCount(0);
   await expect(stock.getByText(/spring oolong/i)).toBeVisible();
   await expect(stock.getByText('250 g')).toBeVisible();
   await expect(stock.getByText('USD 24.00')).toHaveCount(0);
@@ -86,7 +86,7 @@ test('Stock and Sell operators complete separate actions on the same incoming wh
   const sellWrites = await signIn(sell, 'sell', shipment);
   await sell.goto(listPath);
   await expect(sell.getByText('Awaiting invoicing')).toBeVisible();
-  await sell.getByRole('button', { name: /Cloud Tea Farm/ }).click();
+  await sell.getByRole('button', { name: /Incoming order/ }).click();
   await expect(sell.getByRole('button', { name: 'Record stock receipt' })).toHaveCount(0);
   await sell.getByRole('button', { name: 'Confirm invoicing' }).click();
   expect(sellWrites).toEqual([]);

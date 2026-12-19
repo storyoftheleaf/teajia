@@ -64,7 +64,7 @@ interface OrderRowProps {
 /** One order as a line of the shared index: the day it was sent, who it is with, its total, and where it stands. */
 const OrderRow: React.FC<OrderRowProps> = ({ order, callerAccountId, hasSell, onClick }) => {
   const isBuyer = order.buyer_account_id === callerAccountId;
-  const partnerName = isBuyer ? order.supplier_name : order.buyer_name;
+  const partnerName = isBuyer ? order.supplier_name ?? 'Incoming order' : order.buyer_name;
   const when = order.submitted_at ?? order.created_at;
   const date = when ? new Date(when) : null;
   const dated = date && !isNaN(date.getTime()) ? date : null;
@@ -82,7 +82,7 @@ const OrderRow: React.FC<OrderRowProps> = ({ order, callerAccountId, hasSell, on
       word={dated ? undefined : TILE_ORDER}
       caption={dated ? dated.toLocaleDateString(undefined, { month: 'short' }) : ''}
       ground={isBuyer ? 'Sheng' : 'Oolong'}
-      lead={isBuyer ? 'Buying from' : 'Supplying to'}
+      lead={isBuyer ? (order.supplier_name ? 'Buying from' : 'Wholesale') : 'Supplying to'}
       name={partnerName}
       note={<>{order.item_count === 1 ? '1 tea' : `${order.item_count} teas`}{dateLabel && <><Dot />{dateLabel}</>}</>}
       figureUnder

@@ -480,6 +480,7 @@ export const WholesaleOrderDraft: React.FC = () => {
     setLoadError(false);
     try {
       const detail = await api.wholesale.getOrder(id);
+      if (!detail.supplier) throw new Error('Supplier access is required to edit a draft.');
       const draftItems = detail.items.map(it => {
         if (it.unit_price_amount == null || it.unit_price_currency == null) {
           throw new Error('The wholesale order is missing a line price.');

@@ -84,7 +84,7 @@ function currentStateSentence(
   supplier: WholesaleOrderDetail['supplier'],
   buyer: WholesaleOrderDetail['buyer'],
 ): React.ReactNode {
-  const supplierName = supplier.name;
+  const supplierName = supplier?.name ?? 'The supplier';
   const buyerName = buyer.name;
 
   switch (status) {
@@ -154,7 +154,7 @@ function currentStateSentence(
     case 'cancelled': {
       const cancelDate = formatDate(order.cancelled_at);
       const cancelledBy =
-        order.cancelled_by_account_id === supplier.id ? supplierName
+        supplier && order.cancelled_by_account_id === supplier.id ? supplierName
         : order.cancelled_by_account_id === buyer.id ? buyerName
         : 'a party';
       return (
@@ -812,10 +812,11 @@ function buildTimeline(
   showPrices: boolean,
 ): TimelineEvent[] {
   const events: TimelineEvent[] = [];
+  const supplierName = supplier?.name ?? 'The supplier';
 
   if (order.cancelled_at) {
     const cancelledBy =
-      order.cancelled_by_account_id === supplier.id ? supplier.name
+      supplier && order.cancelled_by_account_id === supplier.id ? supplier.name
       : order.cancelled_by_account_id === buyer.id ? buyer.name
       : 'A party';
     events.push({
@@ -839,7 +840,7 @@ function buildTimeline(
     const carrierPart = order.carrier ? ` with ${order.carrier}` : '';
     events.push({
       iso: order.shipped_at,
-      sentence: `${supplier.name} shipped this${carrierPart}.${trackingPart}`,
+      sentence: `${supplierName} shipped this${carrierPart}.${trackingPart}`,
 
     });
   }
@@ -850,7 +851,7 @@ function buildTimeline(
       : '';
     events.push({
       iso: order.confirmed_at,
-      sentence: `${supplier.name} confirmed.${shippingPart}`,
+      sentence: `${supplierName} confirmed.${shippingPart}`,
       note: showPrices ? order.supplier_notes : null,
     });
   }
@@ -858,7 +859,7 @@ function buildTimeline(
   if (order.replied_at) {
     events.push({
       iso: order.replied_at,
-      sentence: `${supplier.name} replied with adjustments.`,
+      sentence: `${supplierName} replied with adjustments.`,
       note: showPrices ? order.supplier_notes : null,
     });
   }
@@ -1017,6 +1018,7 @@ export const WholesaleOrderTimeline: React.FC = () => {
   if (!detail) return null;
 
   const { order, supplier, buyer, items } = detail;
+  const supplierName = supplier?.name ?? 'The supplier';
 
   const role: 'buyer' | 'supplier' =
     order.buyer_account_id === accountId ? 'buyer' : 'supplier';
@@ -1068,10 +1070,12 @@ export const WholesaleOrderTimeline: React.FC = () => {
           </p>
         )}
         <div className="space-y-1 text-ui-14">
-          <div className="flex gap-6">
-            <span className="text-tea-text-sec w-20 shrink-0">Supplier</span>
-            <span className="text-tea-text">{supplier.name}</span>
-          </div>
+          {supplier && (
+            <div className="flex gap-6">
+              <span className="text-tea-text-sec w-20 shrink-0">Supplier</span>
+              <span className="text-tea-text">{supplierName}</span>
+            </div>
+          )}
           <div className="flex gap-6">
             <span className="text-tea-text-sec w-20 shrink-0">Buyer</span>
             <span className="text-tea-text">{buyer.name}</span>
@@ -1128,7 +1132,7 @@ export const WholesaleOrderTimeline: React.FC = () => {
       )}
 
       {hasSell && isStuck && (
-        <BuyerStuckArea orderId={orderId!} supplierName={supplier.name} onTransitioned={load} />
+        <BuyerStuckArea orderId={orderId!} supplierName={supplierName} onTransitioned={load} />
       )}
 
       {/* Cancel text-link: pre-ship states, not when stuck area already shows */}
@@ -1155,7 +1159,7 @@ export const WholesaleOrderTimeline: React.FC = () => {
         <>
           <Divider />
           <div className="text-tea-text-sec text-ui-11 uppercase tracking-[0.1em] mb-3">
-            Note to {supplier.name}
+            Note to {supplierName}
           </div>
           <p className="font-body italic text-tea-text text-ui-15 leading-[1.65]">
             "{order.buyer_notes}"
@@ -1168,7 +1172,7 @@ export const WholesaleOrderTimeline: React.FC = () => {
         <>
           <Divider />
           <div className="text-tea-text-sec text-ui-11 uppercase tracking-[0.1em] mb-3">
-            {supplier.name}'s note
+            {supplierName}'s note
           </div>
           <p className="font-body italic text-tea-text text-ui-15 leading-[1.65]">
             "{order.supplier_notes}"
@@ -1207,7 +1211,7 @@ export const WholesaleOrderTimeline: React.FC = () => {
           <div className="space-y-3">
             {order.invoice_id_supplier && (
               <div className="flex items-baseline justify-between gap-4">
-                <span className="text-tea-text-sec text-ui-13">{supplier.name}'s outgoing invoice</span>
+                <span className="text-tea-text-sec text-ui-13">{supplierName}'s outgoing invoice</span>
                 <div className="flex items-baseline gap-4">
                   <span className="font-mono text-ui-12 text-tea-text-sec">{order.invoice_id_supplier}</span>
                   {/* No /admin/invoices/:id route yet, land in the orders list with the

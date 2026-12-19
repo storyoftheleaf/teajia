@@ -362,10 +362,14 @@ describe('wholesale money lands where the payment ledger can see it', () => {
     expect(beforeReceiptBody).toMatchObject({
       order: {
         status: 'shipped', total_amount: null, invoice_id_buyer: null, invoiced: false,
-        shipping_address: null, buyer_notes: null, supplier_notes: null,
+        shipping_address: null, buyer_notes: null,
       },
       items: [{ grams: 500, unit_price_amount: null, line_total: null }],
     });
+    // The source lock removes supplier fields entirely for non-curators.
+    expect(beforeReceiptBody).not.toHaveProperty('supplier');
+    expect(beforeReceiptBody.order).not.toHaveProperty('supplier_notes');
+    expect(beforeReceiptBody.order).not.toHaveProperty('supplier_account_id');
     expect(beforeReceiptBody.order).not.toHaveProperty('receive_claim_token');
     expect((await receive(db, seller)).status).toBe(403);
     expect((await invoice(db, seller)).status).toBe(409);

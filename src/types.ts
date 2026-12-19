@@ -1220,8 +1220,8 @@ export interface WholesaleOrder {
 
 /** Summary row from GET /api/wholesale/orders (list view). */
 export interface WholesaleOrderSummary extends WholesaleOrder {
-  supplier_name: string;
-  supplier_slug: string;
+  supplier_name?: string;
+  supplier_slug?: string;
   buyer_name: string;
   buyer_slug: string;
   item_count: number;
@@ -1230,7 +1230,8 @@ export interface WholesaleOrderSummary extends WholesaleOrder {
 /** Detail response from GET /api/wholesale/orders/:id. */
 export interface WholesaleOrderDetail {
   order: WholesaleOrder;
-  supplier: { id: string; name: string; slug: string; currency_default: string };
+  /** Omitted for staff without access to the source. */
+  supplier?: { id: string; name: string; slug: string; currency_default: string };
   buyer: { id: string; name: string; slug: string; currency_default: string };
   items: WholesaleOrderItem[];
 }
