@@ -213,7 +213,7 @@ export function TeaLedger({
             <a key={group.type} href={`#${teaTypeAnchor(group.type)}`}
               onClick={event => {
                 event.preventDefault();
-                document.getElementById(teaTypeAnchor(group.type))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                document.getElementById(teaTypeAnchor(group.type))?.scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
               }}>
               {group.type}
             </a>
