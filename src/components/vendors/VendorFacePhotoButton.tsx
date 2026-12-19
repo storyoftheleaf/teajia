@@ -4,6 +4,7 @@ import type { ApiRequestInit } from '../../lib/api';
 import { Button } from '../shared/Button';
 import { usePhotoEditor } from '../shared/usePhotoEditor';
 import { mediaUrl } from '../../lib/mediaUrl';
+import { ThumbImage } from '../shared/ThumbImage';
 import { saveVendorFace, useRefreshVendorFaces } from './vendorFaces';
 
 /**
@@ -66,7 +67,7 @@ export const VendorFacePhotoButton: React.FC<{
         onDrop={event => { const file = event.dataTransfer.files?.[0]; setOver(false); if (!file) return; event.preventDefault(); event.stopPropagation(); void takeFile(file); }}
         className={`tap-target justify-center rounded-full`}>
         <span className={`inline-flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border ${over ? 'border-tea-gold' : 'border-tea-border'} bg-tea-surface text-ui-13 text-tea-text-sec`}>
-          {saving ? <Loader2 size={14} className="animate-spin" /> : photoUrl ? <img src={mediaUrl(photoUrl)} alt="" className="h-full w-full object-cover" /> : vendorName.trim().charAt(0).toUpperCase()}
+          {saving ? <Loader2 size={14} className="animate-spin" /> : photoUrl ? <ThumbImage src={photoUrl} size={64} className="h-full w-full object-cover" /> : vendorName.trim().charAt(0).toUpperCase()}
         </span>
       </button>
       {photoEditor}
