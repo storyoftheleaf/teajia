@@ -7,6 +7,7 @@ import { StockCorpusSwitch } from './StockRowEditing';
 import { StockCountBar, teasOnScreen } from './StockCount';
 import { teaDropTarget } from './teaDrag';
 import { PointerMenu, type PointerMenuItem } from '../../../../components/shared/PointerMenu';
+import { ConfirmDialog } from '../../../../components/shared/ConfirmDialog';
 import { StockTeaRail } from './StockTeaRail';
 import type { TeaPageSection } from './TeaPage';
 import { useStepParam } from '../../../../hooks/useStepParam';
@@ -176,6 +177,9 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
   const [flag, setFlag] = useState<Flag | null>(null);
   const [menu, setMenu] = useState<Menu | null>(null);
   const [count, setCount] = useState<{ ids: string[]; from: number } | null>(null);
+  // A supplier taken off Stock (Adrian, 2026-12-19: "I might want to do that with some of the vendors"):
+  // its teas stay, with no supplier; the supplier's card in People is kept.
+  const [dropping, setDropping] = useState<RoomGroup | null>(null);
   // "Everything else" is a step of its own: Back returns to the short view.
   const [fullParam, setFull] = useStepParam('details');
   // A link from elsewhere (Sales, the Library, the command menu) came for the record itself: it opens whole.
@@ -195,14 +199,27 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
     event.stopPropagation();
     const supplier = group.items.find(product => product.vendor?.trim());
     setMenu({ x: event.clientX, y: event.clientY, label: group.label, items: supplier
-      ? [{ label: 'Rename', run: () => actions.rename(supplier) }, { label: 'Supplier details', run: () => actions.details(supplier) }]
+      ? [{ label: 'Rename', run: () => actions.rename(supplier) }, { label: 'Supplier details', run: () => actions.details(supplier) },
+        ...(actions.write ? [{ label: 'Delete supplier…', danger: true, run: () => setDropping(group) }] : [])]
       : [{ label: 'Assign a supplier', run: () => actions.assign([...group.items]) }] });
   } : undefined;
+  const dropSupplier = async (group: RoomGroup) => {
+    setDropping(null);
+    if (room === group.key) setRoom(null);
+    for (const tea of group.items) {
+      await actions?.write?.(tea.id, 'vendorId', null);
+      await actions?.write?.(tea.id, 'vendor', null);
+    }
+  };
 
   /** A right-click on a tea's line: the things done to one tea, without opening it first. */
   const teaMenu = actions?.open ? (event: MouseEvent) => {
-    const line = (event.target as Element).closest<HTMLElement>('tr[data-product-id]');
-    const id = line?.getAttribute('data-product-id');
+    // A supplier's band in the list answers a right-click as its rail line does.
+    const head = (event.target as Element).closest<HTMLElement>('[data-stock-group]>.stock-group-head');
+    const band = head ? groups.find(group => group.label === head.parentElement?.getAttribute('data-stock-group')) : undefined;
+    if (band && supplierMenu) { supplierMenu(event, band); return; }
+    const line = (event.target as Element).closest<HTMLElement>('tr[data-product-id], [data-tea-rail-head]');
+    const id = line?.getAttribute('data-product-id') ?? (line?.hasAttribute('data-tea-rail-head') ? actions.tea?.id : undefined);
     const tea = id ? groups.flatMap(group => group.items).find(product => product.id === id) : undefined;
     if (!line || !tea) return;
     event.preventDefault();
@@ -236,7 +253,10 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
   return {
     active, only, onMenu: teaMenu, full,
     closeFull: () => { setArrivedFor(null); if (fullParam) setFull(null); },
-    menu: <>{menu && <PointerMenu at={menu} label={menu.label} items={menu.items} onClose={() => setMenu(null)} testId="stock-room-menu" />}
+    menu: <>{dropping ? <ConfirmDialog isOpen title={`Delete ${dropping.label} from Stock?`} confirmText="Delete supplier" confirmVariant="danger"
+        message={`Its ${dropping.items.length === 1 ? 'tea stays' : `${dropping.items.length} teas stay`} in Stock with no supplier. The supplier's card in People is kept.`}
+        onConfirm={() => { void dropSupplier(dropping); }} onCancel={() => setDropping(null)} /> : null}
+      {menu && <PointerMenu at={menu} label={menu.label} items={menu.items} onClose={() => setMenu(null)} testId="stock-room-menu" />}
       {count && actions?.counted ? <StockCountBar key={count.ids[count.from] ?? 'count'} ids={count.ids} from={count.from} onCounted={actions.counted} onOpenTea={actions.open}
         find={id => groups.flatMap(group => group.items).find(product => product.id === id)} onClose={() => setCount(null)} /> : null}</>,
     rail: tea && actions?.open && actions.write ? <StockTeaRail tea={tea} back={groupBy === 'vendor' ? 'Suppliers' : groupBy === 'type' ? 'Kinds' : 'Stages'} order={(active ? groups.filter(group => group.key === active) : groups).flatMap(group => group.items)} onOpen={actions.open} onClose={() => actions.closeTea?.()}

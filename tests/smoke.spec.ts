@@ -76,7 +76,7 @@ test('shop bar keeps price and filters in its drawer, with Likes after the sort'
 
   await bar.getByRole('button', { name: /^Filters/ }).click();
   const barBox = await bar.boundingBox();
-  const savedBox = await bar.getByRole('button', { name: 'Only likes', exact: true }).boundingBox();
+  const savedBox = await bar.getByRole('button', { name: 'Only kept', exact: true }).boundingBox();
   const sortBox = await bar.getByRole('button', { name: 'Sort: Featured', exact: true }).boundingBox();
 
   expect(barBox).not.toBeNull();

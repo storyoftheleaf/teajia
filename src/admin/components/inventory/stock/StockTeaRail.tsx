@@ -86,7 +86,7 @@ export function StockTeaRail({ tea, back, supplierCode, order, onOpen, onClose, 
     ? <Button variant="plain" type="button" className="stock-tea-rail-act" onClick={run}>{icon}<span>{label}</span></Button> : null;
 
   return <aside aria-label={`${tea.productName}: quick details`} data-testid="stock-tea-rail" className="stock-rooms-rail stock-tea-rail custom-scrollbar">
-    <div className="stock-tea-rail-top">
+    <div className="stock-tea-rail-top" data-tea-rail-head="">
       <Button variant="plain" type="button" className="tap-target inline-flex items-center gap-1 text-ui-13 text-tea-text-sec hover:text-tea-text" onClick={onClose}>
         <ChevronLeft size={14} aria-hidden="true" />{back}
       </Button>
