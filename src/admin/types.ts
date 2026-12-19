@@ -246,6 +246,7 @@ export interface Invoice {
   website_order_reference?: string | null;
   fulfillment_method?: 'bali_pickup' | 'us_shipping' | null;
   shipping_quote_status?: 'requested' | 'confirmed' | null;
+  shipping_quote_revision?: number;
   notification_status?: string | null;
   notification_purpose?: string | null;
   fulfilled_at?: string | null;

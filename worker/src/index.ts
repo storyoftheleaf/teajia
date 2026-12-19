@@ -67,6 +67,7 @@ import { guestLinkSessions, withoutForeignGuestLinks, type GuestLinkCaller } fro
 import { createHostedTable, tableInstant, tableSlug, tableWallTime, type HostedTableDoor } from './hostTable';
 import { readGatheringTiming, setGatheringTiming } from './gatheringTiming';
 import { answerPourInvite, bringTea, dropTea, invitePourer, listPourers, offerTea, publicPourers, readMyPourings, readPourInvite, withdrawPourer } from './gatheringPourers';
+import { changeGuestPlusOne } from './guestPlusOne';
 import { changeHostedTable, hostTableGuests, markWhoCame, addGuestWhoCame, ownHostedTable, readTableChange, reviewHostedTableGuestBook, sayNoToGuest, SEAT_OF_A_GUEST_STILL_COMING, seatsTaken, seatsTakenSql, waitingGuest, type OwnHostedTable } from './hostTableGuests';
 import { approvedSeatSourceSql, createsCustomer, hasApprovedSeatSourceSql, linkDoorFullAnswer, looksUpByContact, photoConsentValue, seatContact, seatDoorRule, seatIdFromKey, seatKey, seatRequirement, seatStatusFor, usesSeatKey } from './seatRequest';
 import { guestNotesFor, saveGuestNote } from './hostGuestNotes';
@@ -5569,6 +5570,36 @@ function readPaymentInput(body: Record<string, unknown>): PaymentInputFields | {
   };
 }
 
+interface PriorInvoicePaymentRequest {
+  id: string;
+  amount_usd: number;
+  amount_original: number | null;
+  currency: string | null;
+  method_label: string | null;
+  reference: string | null;
+  note: string | null;
+  claimed_by: string;
+}
+
+function loadInvoicePaymentRequest(env: Env, invoice: LedgerInvoice, requestId: string) {
+  return env.DB.prepare(
+    `SELECT id,amount_usd,amount_original,currency,method_label,reference,note,claimed_by
+       FROM invoice_payments WHERE account_id=? AND invoice_id=? AND request_id=?`
+  ).bind(invoice.account_id, invoice.id, requestId).first<PriorInvoicePaymentRequest>();
+}
+
+function paymentRequestMatches(
+  prior: PriorInvoicePaymentRequest, fields: PaymentInputFields, amount: number | null, claimedBy: 'customer' | 'operator',
+) {
+  return prior.claimed_by === claimedBy
+    && (amount == null || Number(prior.amount_usd) === amount)
+    && prior.amount_original === fields.amountOriginal
+    && prior.currency === fields.currency
+    && prior.method_label === fields.methodLabel
+    && prior.reference === fields.reference
+    && prior.note === fields.note;
+}
+
 async function insertInvoicePayment(env: Env, args: {
   invoice: LedgerInvoice;
   fields: PaymentInputFields;
@@ -5597,18 +5628,9 @@ async function insertInvoicePayment(env: Env, args: {
   ).run();
   if (Number(written.meta?.changes || 0) > 0) return { id, inserted: true };
   if (args.requestId) {
-    const prior = await env.DB.prepare(
-      `SELECT id,amount_usd,amount_original,currency,method_label,reference,note
-       FROM invoice_payments WHERE account_id=? AND invoice_id=? AND request_id=?`
-    ).bind(args.invoice.account_id, args.invoice.id, args.requestId).first() as Record<string, any> | null;
+    const prior = await loadInvoicePaymentRequest(env, args.invoice, args.requestId);
     if (prior) {
-      const same = Number(prior.amount_usd) === args.amount
-        && (prior.amount_original ?? null) === (args.fields.amountOriginal ?? null)
-        && (prior.currency ?? null) === (args.fields.currency ?? null)
-        && (prior.method_label ?? null) === (args.fields.methodLabel ?? null)
-        && (prior.reference ?? null) === (args.fields.reference ?? null)
-        && (prior.note ?? null) === (args.fields.note ?? null);
-      if (!same) throw new Error('payment_request_conflict');
+      if (!paymentRequestMatches(prior, args.fields, args.amount, args.claimedBy)) throw new Error('payment_request_conflict');
       return { id: prior.id as string, inserted: false };
     }
   }
@@ -5645,6 +5667,18 @@ async function createCustomerPaymentClaim(
 ): Promise<Response> {
   const fields = readPaymentInput(body);
   if ('error' in fields) return restError(400, fields.error, 'invalid_payment_amount');
+  if (body.request_id != null && (typeof body.request_id !== 'string' || !/^[A-Za-z0-9_-]{8,128}$/.test(body.request_id))) {
+    return restError(400, 'request_id must be 8–128 URL-safe characters', 'invalid_request_id');
+  }
+  const requestId = typeof body.request_id === 'string' ? 'customer_claim_' + body.request_id : null;
+  const conflict = () => restError(409, 'Use the original transfer details to retry this report.', 'payment_request_conflict');
+  const reportResult = async (id: string, inserted: boolean) => {
+    const totals = await loadInvoiceLedgerTotals(env, [invoice.id]);
+    return json({ claim_id: id, claims_pending: totals.get(invoice.id)?.claims_pending ?? 0 }, inserted ? 201 : 200);
+  };
+  // A recorded report can be acknowledged even if the invoice has since been settled.
+  const prior = requestId ? await loadInvoicePaymentRequest(env, invoice, requestId) : null;
+  if (prior) return paymentRequestMatches(prior, fields, fields.amount, 'customer') ? reportResult(prior.id, false) : conflict();
 
   if (String(invoice.status || '') === 'Void') {
     return restError(409, 'This order has been cancelled', 'invoice_void');
@@ -5662,10 +5696,14 @@ async function createCustomerPaymentClaim(
   // A claim writes a report and nothing else. payment_status, payment_date,
   // payment_method and stock are all deliberately untouched: only an operator
   // confirming the transfer moves an invoice toward paid.
-  const claim = await insertInvoicePayment(env, {
-    invoice, fields, amount, claimedBy: 'customer', status: 'claimed',
-  });
-  const claimsPending = (ledger.get(invoice.id)?.claims_pending ?? 0) + 1;
+  let claim: { id: string; inserted: boolean };
+  try {
+    claim = await insertInvoicePayment(env, { invoice, fields, amount, claimedBy: 'customer', status: 'claimed', requestId });
+  } catch (error) {
+    if (error instanceof Error && error.message === 'payment_request_conflict') return conflict();
+    throw error;
+  }
+  if (!claim.inserted) return reportResult(claim.id, false);
 
   await finishAfterResponse(ctx, sendPaymentClaimEmail(env, {
     accountId: invoice.account_id,
@@ -5679,7 +5717,7 @@ async function createCustomerPaymentClaim(
     note: fields.note,
   }));
 
-  return json({ claim_id: claim.id, claims_pending: claimsPending }, 201);
+  return reportResult(claim.id, true);
 }
 
 // POST /api/orders/:ref/payment-claim — public, scoped by the tracking token
@@ -6847,6 +6885,11 @@ const handleUpdateInvoice: Handler = async (request, env, params, execution) => 
   } catch (error) {
     return invalidInvoiceResponse(error);
   }
+  const expectedQuoteRevision = body.expected_shipping_quote_revision;
+  if ('shipping_cost_usd' in body && expectedQuoteRevision !== undefined &&
+      (typeof expectedQuoteRevision !== 'number' || !Number.isSafeInteger(expectedQuoteRevision) || expectedQuoteRevision < 0)) {
+    return restError(400, 'Invalid shipping quote revision', 'invalid_shipping_quote_revision');
+  }
   delete body.account_id;
   delete body.shipping_quote_status;
   const invoice = await env.DB.prepare('SELECT id,status,sold_by_user_id,inventory_deducted,source_inquiry_id,fulfillment_method,shipping_quote_status,order_payment_deadline FROM invoices WHERE id=? AND account_id=?')
@@ -6904,7 +6947,12 @@ const handleUpdateInvoice: Handler = async (request, env, params, execution) => 
   const editClaim = lease.claimToken;
   const quoteChanged = Object.prototype.hasOwnProperty.call(body, 'shipping_cost_usd') &&
     (Number(body.shipping_cost_usd) !== Number(lease.invoice.shipping_cost_usd) || lease.invoice.shipping_quote_status === 'requested');
-  const quoteRevision = Number(lease.invoice.shipping_quote_revision ?? 0) + (quoteChanged ? 1 : 0);
+  const currentQuoteRevision = Number(lease.invoice.shipping_quote_revision ?? 0);
+  if (quoteChanged && expectedQuoteRevision !== undefined && currentQuoteRevision !== expectedQuoteRevision) {
+    await releaseInvoiceLinkLease(env, accountId, params.id, editClaim);
+    return restError(409, 'The shipping quote has changed. Review the current quote before saving a new amount.', 'shipping_quote_changed');
+  }
+  const quoteRevision = currentQuoteRevision + (quoteChanged ? 1 : 0);
   if (lease.invoice.status !== invoice.status || Number(lease.invoice.inventory_deducted) !== Number(invoice.inventory_deducted)) {
     await releaseInvoiceLinkLease(env, accountId, params.id, editClaim);
     return restError(409, 'Order changed before editing', 'invoice_edit_conflict');
@@ -14224,7 +14272,8 @@ function guestPageResponse(data: unknown, status = 200): Response {
 
 const handleUpdateRSVP: Handler = async (request, env, params, ctx) => {
   const attendee = await env.DB.prepare(
-    `SELECT ea.*, e.total_capacity, e.claim_window_minutes, e.id as eid
+    `SELECT ea.*, e.total_capacity, e.claim_window_minutes, e.id as eid,
+            e.status AS event_status, e.lifecycle_status, e.event_date, e.event_end_date, e.timezone
      FROM event_attendees ea
      JOIN events e ON e.id = ea.event_id AND e.account_id = ea.account_id
      WHERE ea.magic_token = ? AND ${approvedSeatSourceSql('e', 'ea')}`
@@ -14263,27 +14312,19 @@ const handleUpdateRSVP: Handler = async (request, env, params, ctx) => {
     return json(result);
   }
 
-  const plusOneUpdate = body.plus_one === undefined ? null : {
-    newPlusOne: body.plus_one ? 1 : 0,
-    oldPlusOne: (attendee.plus_one as number) || 0,
-  };
-
-  if (
-    plusOneUpdate
-    && plusOneUpdate.newPlusOne > plusOneUpdate.oldPlusOne
-    && attendee.status === 'confirmed'
-  ) {
-    const count = await env.DB.prepare(
-      `SELECT COALESCE(SUM(1 + plus_one), 0) as total
-       FROM event_attendees WHERE event_id = ? AND status = 'confirmed'`
-    ).bind(attendee.eid).first();
-
-    const confirmedTotal = (count?.total as number) || 0;
-    const totalCapacity = attendee.total_capacity as number;
-
-    if (confirmedTotal + 1 > totalCapacity) {
-      return json({ error: 'No capacity for plus one' }, 409);
-    }
+  if (body.plus_one !== undefined) {
+    if (attendee.status !== 'confirmed') return restError(409, 'This seat can no longer be changed here.', 'state_conflict');
+    const party = await changeGuestPlusOne(env.DB, {
+      attendeeId: String(attendee.id), accountId: String(attendee.account_id), eventId: String(attendee.eid),
+      add: Boolean(body.plus_one), name: typeof body.plus_one_name === 'string' ? body.plus_one_name || null : null,
+      session: {
+        event_date: attendee.event_date, event_end_date: attendee.event_end_date, timezone: attendee.timezone,
+        status: attendee.event_status, lifecycle_status: attendee.lifecycle_status,
+      },
+    });
+    if (party.tableClosed) return restError(409, 'This table is no longer taking companions.', 'event_not_reservable');
+    if (!party.saved) return json({ error: 'No capacity for plus one' }, 409);
+    if (party.released) await cascadeWaitlist(env, String(attendee.eid));
   }
 
   const attendeeAssignments: string[] = [];
@@ -14314,18 +14355,6 @@ const handleUpdateRSVP: Handler = async (request, env, params, ctx) => {
     await env.DB.prepare(
       `UPDATE event_attendees SET ${attendeeAssignments.join(', ')} WHERE id = ?`
     ).bind(...attendeeValues, attendee.id).run();
-  }
-
-  // Handle plus_one change
-  if (plusOneUpdate) {
-    await env.DB.prepare(
-      `UPDATE event_attendees SET plus_one = ?, plus_one_name = ? WHERE id = ?`
-    ).bind(plusOneUpdate.newPlusOne, body.plus_one_name || null, attendee.id).run();
-
-    // If removing plus one and there are waitlisted people, cascade
-    if (plusOneUpdate.newPlusOne < plusOneUpdate.oldPlusOne) {
-      await cascadeWaitlist(env, attendee.eid as string, (attendee.claim_window_minutes as number) || 60);
-    }
   }
 
   return json(result);
@@ -26602,7 +26631,7 @@ const handleCreatePurchaseOrder: Handler = async (request, env) => {
       if (prior.create_request_fingerprint !== fingerprint) return restError(409, 'Purchase request key was used for different details', 'purchase_request_conflict');
       if (PLACED_PURCHASE_STATUSES.has(body.status)) {
         const prepared = await place(prior.id);
-        return json({ id:prior.id, idempotent:true, ...prepared.value });
+        return json({ id:prior.id, idempotent:true, ...prepared.value }, prepared.status === 409 ? 409 : 200);
       }
       return json({ id: prior.id, idempotent: true, ...(body.status==='received'&&prior.status==='pending'&&!prior.receipt_id?{receipt_review_required:true,status:'pending'}:{}) });
     }
@@ -26639,7 +26668,7 @@ const handleCreatePurchaseOrder: Handler = async (request, env) => {
         if (raced.create_request_fingerprint !== fingerprint) return restError(409, 'Purchase request key was used for different details', 'purchase_request_conflict');
         if (PLACED_PURCHASE_STATUSES.has(body.status)) {
           const prepared = await place(raced.id);
-          return json({id: raced.id, idempotent: true, ...prepared.value});
+          return json({id: raced.id, idempotent: true, ...prepared.value}, prepared.status === 409 ? 409 : 200);
         }
         return json({ id: raced.id, idempotent: true, ...(body.status==='received'&&raced.status==='pending'&&!raced.receipt_id?{receipt_review_required:true,status:'pending'}:{}) });
       }
@@ -26655,7 +26684,7 @@ const handleCreatePurchaseOrder: Handler = async (request, env) => {
   }
   if (PLACED_PURCHASE_STATUSES.has(body.status)) {
     const prepared = await place(id);
-    return json({ id, ...prepared.value }, 201);
+    return json({ id, ...prepared.value }, prepared.status === 409 ? 409 : 201);
   }
   return json({ id }, 201);
 };
@@ -26740,13 +26769,31 @@ const handleUpdatePurchaseOrder: Handler = async (request, env, params) => {
     return exists ? json({ success: true }) : json({ error: 'Purchase order not found' }, 404);
   }
 
-  if (body.status && PLACED_PURCHASE_STATUSES.has(body.status)) {
-    const prior = await env.DB.prepare('SELECT status, receipt_id FROM purchase_orders WHERE id = ? AND account_id = ?')
-      .bind(params.id, accountId).first<{status: string; receipt_id: string | null}>();
+  const placementStatus = body.status && PLACED_PURCHASE_STATUSES.has(body.status) ? body.status : null;
+  const readPlacementState = () => env.DB.prepare(
+    `SELECT p.status, p.receipt_id, r.state AS receipt_state
+       FROM purchase_orders p LEFT JOIN inventory_receipts r ON r.id = p.receipt_id AND r.account_id = p.account_id
+      WHERE p.id = ? AND p.account_id = ?`
+  ).bind(params.id, accountId).first<{ status: string; receipt_id: string | null; receipt_state: string | null }>();
+  const terminalPlacement = (current: { status: string; receipt_state: string | null }) => {
+    if (current.status === 'cancelled' || current.receipt_state === 'cancelled') {
+      return restError(409, 'This purchase was cancelled.', 'purchase_cancelled');
+    }
+    if (current.status === 'received' || current.receipt_state === 'received') {
+      return restError(409, 'This purchase was already received.', 'purchase_received');
+    }
+    return null;
+  };
+
+  let placedByThisRequest = false;
+  if (placementStatus) {
+    const prior = await readPlacementState();
     if (!prior) return json({error: 'Purchase order not found'}, 404);
+    const conflict = terminalPlacement(prior);
+    if (conflict) return conflict;
     if (!prior.receipt_id && !PLACED_PURCHASE_STATUSES.has(prior.status)) {
       const prepared = await placePurchaseReceipt(
-        env, ctx, params.id, body.status, await canManageCurate(env, accountId, ctx.userId),
+        env, ctx, params.id, placementStatus, await canManageCurate(env, accountId, ctx.userId),
       );
       if (prepared.status >= 400) return json(prepared.value, prepared.status);
       // Older orders with an arrival proposal can still record that the
@@ -26756,16 +26803,30 @@ const handleUpdatePurchaseOrder: Handler = async (request, env, params) => {
       if (!prepared.value.receipt_id && !hasLegacyArrival) return json({
         ...prepared.value, error: 'Match the order lines before placing this purchase',
       }, 409);
+      placedByThisRequest = Boolean(prepared.value.receipt_id && !prepared.value.already_prepared);
     }
   }
-  const sets = cols.map(c => `${c} = ?`).join(', ');
+  // Receipt creation already set the status in its batch. In particular it can
+  // link an older movement and end as received without sending anything new.
+  const fields = placedByThisRequest ? cols.filter(column => column !== 'status') : cols;
+  if (!fields.length) return json({ success: true });
+  const sets = fields.map(c => `${c} = ?`).join(', ');
+  const stillPlaceable = placementStatus && !placedByThisRequest ? `AND status NOT IN ('cancelled', 'received')
+    AND NOT EXISTS (SELECT 1 FROM inventory_receipts r
+      WHERE r.id = purchase_orders.receipt_id AND r.account_id = purchase_orders.account_id
+        AND r.state IN ('cancelled', 'received'))` : '';
   const result = await env.DB.prepare(
-    `UPDATE purchase_orders SET ${sets}, updated_at = ? WHERE id = ? AND account_id = ?`
-  ).bind(...cols.map(c => (body as Record<string, any>)[c]), new Date().toISOString(), params.id, accountId).run();
+    `UPDATE purchase_orders SET ${sets}, updated_at = ? WHERE id = ? AND account_id = ? ${stillPlaceable}`
+  ).bind(...fields.map(c => (body as Record<string, any>)[c]), new Date().toISOString(), params.id, accountId).run();
 
-  // An id that is not this account's order changed nothing; saying success would
-  // let a screen report a send that never happened.
-  if (!(Number(result?.meta?.changes) > 0)) return json({ error: 'Purchase order not found' }, 404);
+  if (!result.meta.changes) {
+    if (placementStatus) {
+      const current = await readPlacementState();
+      const conflict = current && terminalPlacement(current);
+      if (conflict) return conflict;
+    }
+    return json({ error: 'Purchase order not found' }, 404);
+  }
 
   return json({ success: true });
 };
@@ -30099,7 +30160,7 @@ const handleGetPayAccess: Handler = async (request, env, params) => {
     // What happened to the invoice after it was sent: sendRecords.ts.
     if (link.invoice_id) {
       const invoiceId = link.invoice_id;
-      const bySender = await viewerIsSender(env, link.account_id, viewer?.userId ?? null, [contributor.user_id]);
+      const bySender = await viewerIsSender(env, link.account_id, viewer?.userId ?? null, [contributor.user_id], invoiceId);
       await recordLinkSignal(env, {
         accountId: link.account_id, link: { kind: 'invoice', invoiceId }, signal: 'opened',
         viewerUserId: viewer?.userId ?? null, visitorKey: await visitorKey(request, viewer?.userId ?? null, link.id), bySender,
@@ -31943,7 +32004,7 @@ const handlePublicLinkTeaOpened: Handler = async (request, env) => {
     await recordLinkSignal(env, {
       accountId: String(link.account_id), link: { kind: 'invoice', invoiceId: String(link.invoice_id) }, signal: 'tea_opened', productId,
       viewerUserId: viewer?.userId ?? null, visitorKey: await visitorKey(request, viewer?.userId ?? null, String(link.id)),
-      bySender: await viewerIsSender(env, String(link.account_id), viewer?.userId ?? null, [link.contributor_user_id]),
+      bySender: await viewerIsSender(env, String(link.account_id), viewer?.userId ?? null, [link.contributor_user_id], String(link.invoice_id)),
     });
   }
   return json({ ok: true });

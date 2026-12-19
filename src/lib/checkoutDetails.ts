@@ -19,11 +19,14 @@ export function emptyCheckoutDetails(isBaliStore: boolean): CheckoutDetails {
   return { name: '', contact: '', address: '', location: '', country: isBaliStore ? 'United States' : '', state: '', postcode: '', notes: '', delivery: 'international' };
 }
 
-/** Old saved forms and corrupt browser storage must not break guest checkout. */
-export function readCheckoutDetails(isBaliStore: boolean): CheckoutDetails {
+const checkoutDetailsKey = (buyerId: string | null) =>
+  'teajia_cartDetails_v2:' + (buyerId === null ? 'guest' : 'buyer:' + buyerId);
+
+/** The earlier storage key did not record who filled the form. */
+export function readCheckoutDetails(isBaliStore: boolean, buyerId: string | null): CheckoutDetails {
   const result = emptyCheckoutDetails(isBaliStore);
   try {
-    const saved = JSON.parse(localStorage.getItem('teajia_cartDetails') || 'null');
+    const saved = JSON.parse(localStorage.getItem(checkoutDetailsKey(buyerId)) || 'null');
     if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return result;
     for (const key of ['name', 'contact', 'location', 'country', 'state', 'postcode', 'notes'] as const) {
       if (typeof saved[key] === 'string') result[key] = saved[key];
@@ -37,6 +40,18 @@ export function readCheckoutDetails(isBaliStore: boolean): CheckoutDetails {
     } else result.delivery = 'international';
   } catch { /* Ordering remains available with blocked or corrupt storage. */ }
   return result;
+}
+
+export function writeCheckoutDetails(details: CheckoutDetails, buyerId: string | null) {
+  const { address: _privateAddress, ...savedDetails } = details;
+  const key = checkoutDetailsKey(buyerId);
+  try {
+    if (Object.entries(savedDetails).some(([field, value]) => field !== 'delivery' && value.trim())) {
+      localStorage.setItem(key, JSON.stringify(savedDetails));
+    } else {
+      localStorage.removeItem(key);
+    }
+  } catch { /* Storage is optional. It must not block an order. */ }
 }
 
 export function isUsDelivery(details: CheckoutDetails): boolean {

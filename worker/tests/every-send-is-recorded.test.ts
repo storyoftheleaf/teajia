@@ -95,6 +95,33 @@ describe('an invoice is recorded', () => {
     expect(record!.opens.times).toBe(1);
   });
 
+  it('keeps a former seller and named payee out of recipient invoice activity', async () => {
+    const db = seed();
+    const token = '5'.repeat(32);
+    db.sqlite.exec(`
+      INSERT INTO users (id, email, name, password_hash, role, session_version) VALUES
+        ('payee', 'payee@test.dev', 'Payee', 'x', 'user', 0), ('face', 'face@test.dev', 'Face', 'x', 'user', 0);
+      UPDATE invoices SET sold_by_user_id = 'daniel', payment_recipient_user_id = 'payee' WHERE id = 'inv';
+      INSERT INTO contributors (id, account_id, display_name, user_id, is_published)
+        VALUES ('face', 'shop', 'Face', 'face', 1);
+      INSERT INTO payment_share_links (id, account_id, contributor_id, invoice_id, token)
+        VALUES ('share', 'shop', 'face', 'inv', '${token}');
+    `);
+    for (const userId of ['daniel', 'payee', 'tia']) {
+      const jwt = await signedToken(SECRET, { sub: userId, email: `${userId}@test.dev`, role: 'user' });
+      const access = await worker.fetch(new Request(`https://app.test/api/public/people/face/pay-access?t=${token}`, {
+        headers: { Authorization: `Bearer ${jwt}` },
+      }), env(db), {} as never);
+      expect(access.status).toBe(200);
+      expect((await post(db, '/api/public/link-tea-opened', { kind: 'invoice', t: token, tea: 'liu-bao' }, userId)).status).toBe(200);
+    }
+    const record = await invoiceSendRecord({ DB: db } as never, 'shop', 'inv');
+    expect(record?.opens).toMatchObject({ times: 1, by_you: 2, signed_in: ['Tia'] });
+    expect(record?.teas[0].times_opened).toBe(1);
+    const summary = (await listSends({ DB: db } as never, 'shop', { kind: 'invoice' }))[0];
+    expect(summary).toMatchObject({ opened_times: 1, teas_opened: 1 });
+  });
+
   it('lists every send, newest first, with past sends included', async () => {
     const db = seed();
     const sends = await listSends({ DB: db } as never, 'shop');

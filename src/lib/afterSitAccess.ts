@@ -124,15 +124,17 @@ export async function lookupAfterSitRecap(credential: string, signInToken?: stri
  * the host marked them as come to a finished sit, else null (the seat page
  * keeps its own ending).
  */
-export async function afterSitFromSeat(seatToken: string) {
+export async function afterSitFromSeat(seatToken: string, signal: AbortSignal) {
   const response = await fetchWithTimeout(`${API_URL}/api/rsvp/${encodeURIComponent(seatToken)}/after-sit`, {
     method: 'POST',
     cache: 'no-store',
     credentials: 'omit',
     referrerPolicy: 'no-referrer',
     reportIncident: false,
+    signal,
   });
-  if (!response.ok) return null;
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error('The recap could not be loaded.');
   const data = await response.json() as { credential?: unknown };
   return typeof data.credential === 'string' && /^[a-f0-9]{64}$/.test(data.credential) ? data.credential : null;
 }

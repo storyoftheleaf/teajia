@@ -348,3 +348,59 @@ test('Stock shortcuts, smaller view menu and missing suppliers remain connected'
   await page.getByRole('button', { name: 'Tasting library', exact: true }).click();
   await expect(page).toHaveURL(/\/account\/journal$/);
 });
+
+for (const timing of ['visible', 'delayed'] as const) {
+  test('Stock closes a ' + timing + ' supplier sheet when the active shop changes', async ({ page, isMobile }) => {
+    test.skip(!isMobile, 'Exercises the phone supplier room.');
+    await page.setViewportSize({ width: timing === 'visible' ? 320 : 390, height: 844 });
+    const privateEmail = 'fixture-bali@example.test';
+    await prepare(page);
+    await page.route('**/api/products', route => {
+      const australia = route.request().headers()['x-teajia-account'] === 'acct-australia';
+      const name = australia ? 'Fixture Australia vendor' : 'Master Bo';
+      return route.fulfill({ json: MOCK_PRODUCTS.slice(0, 2).map(product => ({
+        ...product, vendor: name, vendor_id: australia ? 'fixture-australia' : 'bo',
+      })) });
+    });
+    let release!: () => void;
+    const held = new Promise<void>(resolve => { release = resolve; });
+    let requested = false;
+    await page.route('**/api/customers/bo', async route => {
+      const account = route.request().headers()['x-teajia-account'];
+      if (account !== 'acct-bali') return route.fulfill({ status: 404, json: {} });
+      requested = true;
+      if (timing === 'delayed') await held;
+      return route.fulfill({ json: { id: 'bo', name: 'Master Bo', email: privateEmail } }).catch(() => undefined);
+    });
+    try {
+      await page.goto('/admin/stock?fold=-', { waitUntil: 'domcontentloaded' });
+      await page.evaluate(async () => {
+        const { useAppStore } = await import('/src/lib/store.ts');
+        useAppStore.getState().setInventoryGroupBy('vendor');
+      });
+      await page.getByRole('button', { name: 'Supplier actions for Master Bo', exact: true }).click();
+      await page.getByRole('menuitem', { name: 'Supplier details', exact: true }).click();
+      const sheet = page.getByTestId('supplier-sheet');
+      await expect(sheet).toBeVisible();
+      if (timing === 'visible') await expect(sheet.getByText(privateEmail)).toBeVisible();
+      else await expect.poll(() => requested).toBe(true);
+
+      await page.evaluate(async () => {
+        const { setToken, hydrateAccountStateFromToken } = await import('/src/lib/api.ts');
+        const [header, payload, signature] = localStorage.getItem('teajia_token')!.split('.');
+        const claims = JSON.parse(atob(payload.replace(/-/g, '+').replace(/_/g, '/')));
+        claims.active_account_id = 'acct-australia';
+        claims.memberships.push({ account_id: 'acct-australia', account_name: 'Teajia Australia', role: 'owner' });
+        const encoded = btoa(JSON.stringify(claims)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+        setToken([header, encoded, signature].join('.'));
+        hydrateAccountStateFromToken();
+      });
+      release();
+      await expect(page.getByRole('region', { name: 'Fixture Australia vendor', exact: true })).toBeVisible();
+      await expect(sheet).toHaveCount(0);
+      await expect(page.getByText(privateEmail, { exact: true })).toHaveCount(0);
+    } finally {
+      release();
+    }
+  });
+}

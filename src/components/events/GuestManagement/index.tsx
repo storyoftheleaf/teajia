@@ -1,6 +1,8 @@
 import React, { useState, useRef, useEffect, Suspense, lazy } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
+import { Button } from '../../shared/Button';
+import { TYPOGRAPHY_CLASSES } from '../../../designTokens';
 import {
   useGuestManagement,
   useCancelRSVP,
@@ -65,10 +67,13 @@ const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: num
 
   // After the sit, a guest the host marked as come opens the same after-sit
   // page as a thank-you link: the teas to keep, a note, the Guest Book.
-  const { data: afterSitCredential, isPending: afterSitPending } = useQuery({
+  const { data: afterSitCredential, isPending: afterSitPending, isError: afterSitError, refetch: retryAfterSit } = useQuery({
     queryKey: ['guest-after-sit', magicToken],
-    queryFn: () => afterSitFromSeat(magicToken!).catch(() => null),
+    queryFn: ({ signal }) => afterSitFromSeat(magicToken!, signal),
     enabled: !!magicToken && isCompleted,
+    // The POST issues a link. A failed request can be retried by the guest.
+    retry: false,
+    refetchOnReconnect: false,
     staleTime: 10 * 60_000,
   });
 
@@ -91,7 +96,6 @@ const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: num
   const [showTasting, setShowTasting] = useState(true);
   const [notesValue, setNotesValue] = useState<string | null>(null);
   const [notesSaved, setNotesSaved] = useState(false);
-  const [plusOneValue, setPlusOneValue] = useState<boolean | null>(null);
   const [transitionBanner, setTransitionBanner] = useState<string | null>(null);
   const prevStatusRef = useRef<string | null>(null);
   const hasTriggeredBriefingRef = useRef(false);
@@ -122,14 +126,8 @@ const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: num
   // Show on first visit after confirmation if briefing cards exist, and only
   // before tea: nothing opens over the page while people are sitting.
   const hasBriefing = Array.isArray(data?.briefingCards) && data.briefingCards.length > 0;
-  const shouldShowBriefing =
-    !!data &&
-    moment === 'before' &&
-    !tableCancelled &&
-    data.attendee.status === 'confirmed' &&
-    !data.attendee.firstVisitBriefed &&
-    hasBriefing &&
-    !showBriefing; // hasn't been shown yet this session
+  const canShowBriefing = moment === 'before' && !tableCancelled && data?.attendee.status === 'confirmed';
+  const shouldShowBriefing = canShowBriefing && !data?.attendee.firstVisitBriefed && hasBriefing && !showBriefing;
 
   // Trigger briefing exactly once when the condition first becomes true.
   // Data is undefined on first mount, so this must re-evaluate when
@@ -200,12 +198,18 @@ const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: num
 
   // Initialize local notes/guest state from attendee data on first load
   const currentNotes = notesValue ?? (attendee.notes || '');
-  const currentPlusOne = plusOneValue ?? (attendee.plusOne ?? false);
+  const currentPlusOne = attendee.plusOne ?? false;
 
   const handleCancel = () => {
     cancelRSVP.mutate(undefined, {
       onSuccess: () => setShowCancelConfirm(false),
     });
+  };
+
+  const dismissCancellation = () => {
+    if (cancelRSVP.isPending) return;
+    cancelRSVP.reset();
+    setShowCancelConfirm(false);
   };
 
   const handleBriefingComplete = () => {
@@ -214,7 +218,7 @@ const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: num
   };
 
   // ---- STORY CARDS BRIEFING ----
-  if (showBriefing && briefingCards) {
+  if (canShowBriefing && showBriefing && briefingCards) {
     return (
       <StoryCardsBriefing
         cards={briefingCards}
@@ -242,6 +246,16 @@ const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: num
       <main className="page-bleed min-h-screen bg-tea-bg pb-nav">
         <Suspense fallback={null}><AfterSitContent credential={afterSitCredential} onAddToCart={onAddToCart} /></Suspense>
       </main>
+    );
+  }
+  if (isCompleted && afterSitError) {
+    return (
+      <div className="page-bleed min-h-screen bg-tea-bg px-6 py-6 pb-nav">
+        <div className="mx-auto flex max-w-xl flex-wrap items-center gap-2">
+          <p role="alert" className={TYPOGRAPHY_CLASSES.body}>Couldn’t open your recap.</p>
+          <Button variant="secondary" type="button" className="tap-target" onClick={() => void retryAfterSit()}>Try again</Button>
+        </div>
+      </div>
     );
   }
   if (isCompleted) {
@@ -304,9 +318,10 @@ const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: num
         claimError={claimSeat.error}
         showCancelConfirm={showCancelConfirm}
         onOpenCancelConfirm={() => setShowCancelConfirm(true)}
-        onCloseCancelConfirm={() => setShowCancelConfirm(false)}
+        onCloseCancelConfirm={dismissCancellation}
         onConfirmCancel={handleCancel}
         cancelPending={cancelRSVP.isPending}
+        cancelFailed={cancelRSVP.isError}
       />
     );
   }
@@ -325,11 +340,7 @@ const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: num
       guidelinesExpanded={guidelinesExpanded}
       onToggleGuidelines={() => setGuidelinesExpanded(!guidelinesExpanded)}
       currentPlusOne={currentPlusOne}
-      onTogglePlusOne={() => {
-        const next = !currentPlusOne;
-        setPlusOneValue(next);
-        updateGuests.mutate({ plusOne: next });
-      }}
+      onTogglePlusOne={() => updateGuests.mutate({ plusOne: !currentPlusOne })}
       updateGuestsPending={updateGuests.isPending}
       updateGuestsIsError={updateGuests.isError}
       updateGuestsError={updateGuests.error}
@@ -350,9 +361,10 @@ const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: num
       updateVisibilityError={updateGuestListVisibility.error}
       showCancelConfirm={showCancelConfirm}
       onOpenCancelConfirm={() => setShowCancelConfirm(true)}
-      onCloseCancelConfirm={() => setShowCancelConfirm(false)}
+      onCloseCancelConfirm={dismissCancellation}
       onConfirmCancel={handleCancel}
       cancelPending={cancelRSVP.isPending}
+      cancelFailed={cancelRSVP.isError}
     />
   );
 };

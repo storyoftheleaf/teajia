@@ -1,5 +1,5 @@
 import { describe, expect, it, vi, afterEach } from 'vitest';
-import { checkoutLocation, emptyCheckoutDetails, readCheckoutDetails, validateCheckoutDetails } from './checkoutDetails';
+import { checkoutLocation, emptyCheckoutDetails, readCheckoutDetails, validateCheckoutDetails, writeCheckoutDetails } from './checkoutDetails';
 import { formatUsShippingAddress, validateUsShippingAddress } from './usShippingAddress';
 
 afterEach(() => vi.unstubAllGlobals());
@@ -34,13 +34,27 @@ describe('guest delivery and reply details', () => {
   });
   it('normalizes old saved flagship delivery choices without assuming pickup', () => {
     vi.stubGlobal('localStorage', { getItem: () => JSON.stringify({ delivery: 'bali-delivery', country: 'Indonesia' }) });
-    expect(readCheckoutDetails(true)).toMatchObject({ country: 'United States', delivery: 'international' });
+    expect(readCheckoutDetails(true, null)).toMatchObject({ country: 'United States', delivery: 'international' });
   });
   it('ignores malformed saved field types and blocked browser storage', () => {
     vi.stubGlobal('localStorage', { getItem: () => JSON.stringify({ name: 42, contact: null, notes: [], delivery: 'free' }) });
-    expect(readCheckoutDetails(true)).toEqual(emptyCheckoutDetails(true));
+    expect(readCheckoutDetails(true, null)).toEqual(emptyCheckoutDetails(true));
     vi.stubGlobal('localStorage', { getItem: () => { throw new Error('blocked'); } });
-    expect(readCheckoutDetails(true)).toEqual(emptyCheckoutDetails(true));
+    expect(readCheckoutDetails(true, null)).toEqual(emptyCheckoutDetails(true));
+  });
+  it('keeps saved checkout details with the buyer that entered them', () => {
+    const saved = new Map([['teajia_cartDetails', JSON.stringify({ name: 'Unowned', contact: 'old@example.test' })]]);
+    vi.stubGlobal('localStorage', {
+      getItem: (key: string) => saved.get(key) ?? null,
+      setItem: (key: string, value: string) => saved.set(key, value),
+    });
+    expect(readCheckoutDetails(true, 'other-buyer')).toEqual(emptyCheckoutDetails(true));
+    writeCheckoutDetails({ ...customer, notes: 'Private checkout note' }, 'first-buyer');
+    expect(readCheckoutDetails(true, 'first-buyer')).toMatchObject({
+      name: customer.name, contact: customer.contact, notes: 'Private checkout note', address: '',
+    });
+    expect(readCheckoutDetails(true, 'other-buyer')).toEqual(emptyCheckoutDetails(true));
+    expect(readCheckoutDetails(true, null)).toEqual(emptyCheckoutDetails(true));
   });
   it('stores unambiguous postal lines and rejects invalid states and ZIPs', () => {
     expect(formatUsShippingAddress({ street: customer.address, city: customer.location, state: 'ca', postcode: '90012-1234' })).toBe('12 Test Lane Apt 3\nLos Angeles, CA 90012-1234\nUnited States');

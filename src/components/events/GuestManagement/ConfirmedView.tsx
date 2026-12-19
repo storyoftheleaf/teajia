@@ -50,6 +50,7 @@ interface ConfirmedViewProps {
   onCloseCancelConfirm: () => void;
   onConfirmCancel: () => void;
   cancelPending: boolean;
+  cancelFailed?: boolean;
 }
 
 const ConfirmedView: React.FC<ConfirmedViewProps> = ({
@@ -79,6 +80,7 @@ const ConfirmedView: React.FC<ConfirmedViewProps> = ({
   onCloseCancelConfirm,
   onConfirmCancel,
   cancelPending,
+  cancelFailed,
 }) => {
   const { attendee, event, guestInvites } = data;
   // A place given by its basics alone still reads as steps (src/lib/basicWay.ts).
@@ -399,6 +401,7 @@ const ConfirmedView: React.FC<ConfirmedViewProps> = ({
             onConfirm={onConfirmCancel}
             onClose={onCloseCancelConfirm}
             isPending={cancelPending}
+            failed={cancelFailed}
           />
         )}
       </div>

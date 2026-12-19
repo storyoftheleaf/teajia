@@ -40,6 +40,9 @@ test('one private order link selects split invoice items, balance and payment re
   expect(selections).toContain(null);
   expect(selections).toContain('split/child');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  await page.getByRole('button', { name: 'Sign in to keep this order' }).click();
+  await expect(page).toHaveURL(/\/signin\?/);
+  expect(new URL(page.url()).searchParams.get('returnTo')).toBe(`/order/${trackingToken}?invoice=split%2Fchild`);
 });
 
 for (const state of ['awaiting', 'confirmed', 'free', 'draft'] as const) {
@@ -68,3 +71,30 @@ for (const state of ['awaiting', 'confirmed', 'free', 'draft'] as const) {
     await block.screenshot({ path: testInfo.outputPath(`delivery-${state}.png`) });
   });
 }
+
+
+test('returning to a tracking tab refreshes the selected invoice and removes its pay link when cancelled', async ({ page }) => {
+  let cancelled = false;
+  const selected: Array<string | null> = [];
+  await page.route(`**/api/inquiries/${trackingToken}*`, route => {
+    selected.push(new URL(route.request().url()).searchParams.get('invoice'));
+    return route.fulfill({ json: {
+      ref_number: 'ORDER-001', invoice_id: 'split/child', invoice_number: 'TJ-002',
+      invoices, order: { ...invoices[1], status: cancelled ? 'Void' : 'Confirmed' },
+      created_at: '2026-11-19T00:00:00Z', currency: 'USD', items_json: '[]',
+      total_estimate_usd: 10, invoice_items: [],
+      payment: { total_usd: 10, paid_usd: 0, outstanding_usd: 10, has_methods: true, pay_url: '/pay/tea?amount=10', claims_pending: 0 },
+      journey: { stage: 'awaiting_payment', label: 'Awaiting payment', detail: null, at: null },
+    } });
+  });
+  await page.goto(`/order/${trackingToken}?invoice=split%2Fchild`);
+  await expect(page.getByTestId('order-pay-link')).toBeVisible();
+  cancelled = true;
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await expect(page.getByTestId('order-pay-link')).toHaveCount(0);
+  expect(selected.length).toBeGreaterThanOrEqual(2);
+  expect(selected).toEqual(selected.map(() => 'split/child'));
+});

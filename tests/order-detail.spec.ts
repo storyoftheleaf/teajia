@@ -114,3 +114,20 @@ test('zero shipping is displayed explicitly and email is the inquiry fallback', 
   await expect(page.getByTestId('shipping-total')).toContainText('$0.00');
   await expect(page.getByRole('link', { name: 'Ask about this order by email' })).toHaveAttribute('href', /mailto:orders@store\.test/);
 });
+
+
+test('returning to a released receipt clears the cached order', async ({ page }) => {
+  let released = false;
+  await page.route('**/api/me/orders/inv-a', route => route.fulfill(released
+    ? { status: 404, json: { error: 'Order not found' } }
+    : { json: detail }));
+  await page.goto('/account/orders/inv-a');
+  await expect(page.getByRole('heading', { name: 'Order A-001' })).toBeVisible();
+  released = true;
+  await page.evaluate(() => {
+    Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' });
+    document.dispatchEvent(new Event('visibilitychange', { bubbles: true }));
+  });
+  await expect(page.getByText('Order not found', { exact: true })).toBeVisible();
+  await expect(page.getByText('Oolong', { exact: true })).toHaveCount(0);
+});

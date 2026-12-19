@@ -6,7 +6,7 @@ import { productToInventoryItem } from '../../../utils';
 import { useShopPrice } from '../../../../components/shop/shopPrice';
 import { teaPurchaseQuote } from '../../../../lib/shopPurchase';
 import { effectivePurpose, onHandQuantity, type IncomingInventorySummary, type InventoryStage } from '../domain';
-import { fmtNum } from '../../../../utils/formatNumber';
+import { fmtNum, fmtStockGrams } from '../../../../utils/formatNumber';
 
 export function StockTeaCard({ product, stage, incoming, onOpen, onAction }: {
   product: Product;
@@ -20,6 +20,7 @@ export function StockTeaCard({ product, stage, incoming, onOpen, onAction }: {
   const isWare = product.type === 'Teaware';
   const isSample = effectivePurpose(product) !== 'working';
   const stock = onHandQuantity(product);
+  const stockLabel = isWare ? fmtNum(stock, 0) : fmtStockGrams(stock);
   const retail = product.fixedRetailPriceUSD ?? product.pricePerGramUSD;
   const low = !isWare && stock > 0 && stock <= product.lowStockThreshold;
   const item = productToInventoryItem(product);
@@ -39,10 +40,10 @@ export function StockTeaCard({ product, stage, incoming, onOpen, onAction }: {
     trailing={product.year ? <span className="stock-card-year">{product.year}</span> : undefined}
     meta={<TeaCardMeta primary={product.vendor || 'Source not recorded'} type={product.type} trailing={product.form && !isWare ? product.form : undefined} />}
     metrics={<>
-      <TeaCardMetric label={isWare ? 'Units' : 'On hand · g'}><strong className={low ? 'text-ui-16 text-tea-gold' : 'text-ui-16 text-tea-text'}>{product.stockKnownAt || isWare ? fmtNum(stock, 0) : 'Count'}</strong></TeaCardMetric>
+      <TeaCardMetric label={isWare ? 'Units' : 'On hand · g'}><strong className={low ? 'text-ui-16 text-tea-gold' : 'text-ui-16 text-tea-text'}>{product.stockKnownAt || isWare ? stockLabel : 'Count'}</strong></TeaCardMetric>
       <TeaCardMetric label={isWare ? 'Retail / piece' : 'Retail / g'}>{retail == null ? '—' : retail.toFixed(2)}</TeaCardMetric>
       {stage === 'incoming' && incoming?.hasOpenIncoming
-        ? <TeaCardMetric label="Coming · g">{fmtNum(incoming.remainingQuantity, 0)}</TeaCardMetric>
+        ? <TeaCardMetric label="Coming · g">{fmtStockGrams(incoming.remainingQuantity)}</TeaCardMetric>
         : !isSample && <TeaCardMetric label={quote ? `Buyer · ${quote.grams} g` : 'Buyer total'}>{buyerTotal}</TeaCardMetric>}
     </>}
     actions={<button type="button" className="stock-tea-open tap-target" onClick={() => onAction(product, stage)}>{action} <ArrowUpRight size={14} aria-hidden="true" /></button>}

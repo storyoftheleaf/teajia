@@ -169,6 +169,24 @@ describe('invoice payment ledger', () => {
     expect(payAmount(payment.pay_url)).toBe('35.00');
   });
 
+  it('reconciles a repeated customer report without another claim or payment', async () => {
+    const db = await seed();
+    const input = { amount: 20, method: 'Bank transfer', reference: 'Fixture reference', request_id: 'fixture-claim-retry' };
+    const results = await Promise.all([
+      claim(db, input, '203.0.113.45'),
+      claim(db, input, '203.0.113.46'),
+    ]);
+    expect(results.map(response => response.status).sort()).toEqual([200, 201]);
+    const [first, second] = await Promise.all(results.map(response => response.json() as Promise<{ claim_id: string }>));
+    expect(second.claim_id).toBe(first.claim_id);
+    expect(await trackedPayment(db)).toMatchObject({ claims_pending: 1, paid_usd: 0, outstanding_usd: 35 });
+    const changed = await claim(db, { ...input, reference: 'Different fixture reference' }, '203.0.113.45');
+    expect(changed.status).toBe(409);
+    const another = await claim(db, { ...input, request_id: 'separate-fixture-report' }, '203.0.113.45');
+    expect(another.status).toBe(201);
+    expect(await trackedPayment(db)).toMatchObject({ claims_pending: 2, paid_usd: 0, outstanding_usd: 35 });
+  });
+
   it('refuses a report above the balance and a report of nothing', async () => {
     const db = await seed();
     const tooMuch = await claim(db, { amount: 40 }, '203.0.113.3');

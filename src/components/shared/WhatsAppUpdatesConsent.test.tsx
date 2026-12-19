@@ -17,7 +17,7 @@ import { WhatsAppUpdatesConsent, updateEmailError, updateEmailForRequest } from 
 // Adrian, 2026-11-25: WhatsApp updates are agreed by default; unticked, the
 // customer may leave an email and the updates go there.
 const storage = (saved: Record<string, string>) => {
-  const values = new Map([['teajia_cartDetails', JSON.stringify(saved)]]);
+  const values = new Map([['teajia_cartDetails_v2:guest', JSON.stringify(saved)]]);
   vi.stubGlobal('localStorage', { getItem: (k: string) => values.get(k) ?? null, setItem: () => undefined, removeItem: () => undefined });
   vi.stubGlobal('sessionStorage', { getItem: () => null, setItem: () => undefined, removeItem: () => undefined });
 };

@@ -1,3 +1,5 @@
+import type { PaymentClaimInput, PaymentClaimResult } from './paymentClaimTypes';
+export type { PaymentClaimInput, PaymentClaimResult } from './paymentClaimTypes';
 import type { CellarItem, CellarPlacementRequest, PublicShelf, ShelfOfferInput, ShelfSettings } from './teaChestTypes';
 export type { CellarItem, CellarPlacementRequest, PublicShelf, PublicShelfItem, ShelfOfferInput, ShelfSettings, TeaChestAccount } from './teaChestTypes';
 import type { ShippingPaymentNotification } from './shippingNotification';
@@ -397,25 +399,6 @@ export interface RecordPaymentInput {
   method_label?: string;
   reference?: string;
   note?: string;
-}
-
-/**
- * Body of the two payment-claim endpoints. Every field is optional: an omitted
- * amount defaults to the whole outstanding balance. An amount above the balance
- * by more than a cent is refused.
- */
-export interface PaymentClaimInput {
-  invoice_id?: string;
-  amount?: number;
-  currency?: string;
-  method?: string;
-  reference?: string;
-  note?: string;
-}
-
-export interface PaymentClaimResult {
-  claim_id: string;
-  claims_pending: number;
 }
 
 export interface InquiryRecord {
@@ -3459,7 +3442,7 @@ export const api = {
       });
       if (!res.ok) {
         const error = await res.json().catch(() => null) as { error?: string } | null;
-        throw new Error(error?.error || 'That could not be sent. Please try again.');
+        throw new ApiError(error?.error || 'That could not be sent. Please try again.', res.status, error ?? undefined);
       }
       return res.json();
     },

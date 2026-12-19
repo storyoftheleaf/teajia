@@ -17,12 +17,12 @@ import { formatPersonalTeaMoney } from '../../lib/personalTeaMoney';
 import { Button } from './Button';
 import { Icons } from '../Icons';
 import { CartItemRow } from './CartItem';
-import { api } from '../../lib/api';
+import { api, getTokenClaims } from '../../lib/api';
 import { useMyTeaCredit } from '../../hooks/useMyTeaCredit';
 import { formatCredit, hostCreditApi, type TeaCreditUse } from '../../lib/hostCreditApi';
 import { receiptItems } from '../../lib/orderTrackingDomain';
 import { createHumanOrderRef, createInquiryPayloadKey, createTrackingToken, validateStoreCart } from '../../lib/publicCartDomain';
-import { checkoutLocation, isUsDelivery, readCheckoutDetails, validateCheckoutDetails, type CheckoutDetails, type DeliveryChoice, type ReplyChannel } from '../../lib/checkoutDetails';
+import { checkoutLocation, isUsDelivery, readCheckoutDetails, validateCheckoutDetails, writeCheckoutDetails, type CheckoutDetails, type DeliveryChoice, type ReplyChannel } from '../../lib/checkoutDetails';
 import { readRecentOrderRequests, rememberRecentOrderRequest, recentOrderRequestPath, type RecentOrderRequest } from '../../lib/recentOrderRequests';
 import { PhoneNumberInput } from './PhoneNumberInput';
 
@@ -84,9 +84,9 @@ const checkoutTile = (on: boolean) => `relative flex flex-col justify-center gap
 type PendingOrder = { ref: string; trackingToken: string; payloadKey: string; creditUserId?: string };
 type CreditChoice = { userId: string; storeSlug: string; requested: boolean };
 
-function readPendingOrder(): PendingOrder | null {
+function readPendingOrder(key: string): PendingOrder | null {
   try {
-    const pending = JSON.parse(sessionStorage.getItem(PENDING_KEY) || 'null');
+    const pending = JSON.parse(sessionStorage.getItem(key) || 'null');
     if (typeof pending?.payloadKey === 'string' && /^[A-Za-z0-9_-]{43}$/.test(pending.trackingToken) && /^TJ-\d{8}-[A-F0-9]{8}$/.test(pending.ref)) return pending;
   } catch { /* In-memory retry remains available. */ }
   return null;
@@ -107,9 +107,14 @@ async function requestCheckoutCredit(invoiceId: string, userId: string): Promise
   } catch { /* Checkout can complete while its separate credit request is unconfirmed. */ }
 }
 
-export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, cart, onRemoveItem, onUpdateQuantity, onUpdatePacks, onAddItem, isOpen, whatsappNumber, contactEmail, canBePaid, checkoutState = 'ready', onRetryStore, onClose }) => {
+export const PublicCart: React.FC<PublicCartProps> = props => {
+  const buyerId = useAppStore(state => state.activeUserId);
+  return <BuyerCart key={buyerId === null ? 'guest' : 'buyer:' + buyerId} {...props} buyerId={buyerId} />;
+};
+
+const BuyerCart: React.FC<PublicCartProps & { buyerId: string | null }> = ({ buyerId: activeUserId, storeSlug, storeName, cart, onRemoveItem, onUpdateQuantity, onUpdatePacks, onAddItem, isOpen, whatsappNumber, contactEmail, canBePaid, checkoutState = 'ready', onRetryStore, onClose }) => {
   const isBaliStore = storeSlug === 'teajia-bali';
-  const [details, setDetails] = useState(() => readCheckoutDetails(isBaliStore));
+  const [details, setDetails] = useState(() => readCheckoutDetails(isBaliStore, activeUserId));
   // Somewhere the shop does not ship to yet: the order goes to the shop as a
   // question on WhatsApp, and nothing is saved until the shop has answered.
   const [elsewhere, setElsewhere] = useState(false);
@@ -117,17 +122,19 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
   const account = useAppStore(state => state.authUser);
   const [whatsappConsent, setWhatsappConsent] = useState(WHATSAPP_UPDATES_DEFAULT);
   const [updateEmail, setUpdateEmail] = useState('');
-  const [replyChoice, setReplyChoice] = useState<'whatsapp' | 'website' | null>(() => (readCheckoutDetails(isBaliStore).contact.includes('@') ? 'website' : null));
+  const [replyChoice, setReplyChoice] = useState<'whatsapp' | 'website' | null>(() => (readCheckoutDetails(isBaliStore, activeUserId).contact.includes('@') ? 'website' : null));
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [checkoutError, setCheckoutError] = useState<string | null>(null);
   const [isPersisting, setIsPersisting] = useState(false);
   const [placedOrder, setPlacedOrder] = useState<SavedOrder | null>(null);
-  const [recentRequests, setRecentRequests] = useState(() => readRecentOrderRequests(storeSlug));
+  const [recentRequests, setRecentRequests] = useState(() => readRecentOrderRequests(storeSlug, undefined, activeUserId));
   const [copyStatus, setCopyStatus] = useState('');
   const [undoItem, setUndoItem] = useState<PublicCartItem | null>(null);
-  const [pendingOrder, setPendingOrder] = useState(readPendingOrder);
+  // Older pending entries have no reliable buyer scope and cannot be replayed safely.
+  const pendingKey = PENDING_KEY + ':' + JSON.stringify([storeSlug, activeUserId]);
+  const [pendingAttempt, setPendingAttempt] = useState(() => ({ key: pendingKey, order: readPendingOrder(pendingKey) }));
+  const pendingOrder = pendingAttempt.key === pendingKey ? pendingAttempt.order : readPendingOrder(pendingKey);
   const [isRetryingCredit, setIsRetryingCredit] = useState(false);
-  const activeUserId = useAppStore(state => state.activeUserId);
   const saving = useRef(false);
   const formRef = useRef<HTMLFormElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -208,16 +215,12 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
   }, [account, accountContact]);
 
   useEffect(() => {
-    if (isOpen) setRecentRequests(readRecentOrderRequests(storeSlug));
-  }, [isOpen, storeSlug]);
+    if (isOpen) setRecentRequests(readRecentOrderRequests(storeSlug, undefined, activeUserId));
+  }, [isOpen, storeSlug, activeUserId]);
 
   useEffect(() => {
-    const { address: _privateAddress, ...savedDetails } = details;
-    try {
-      if (Object.entries(savedDetails).some(([key, value]) => key !== 'delivery' && value.trim())) localStorage.setItem('teajia_cartDetails', JSON.stringify(savedDetails));
-      else localStorage.removeItem('teajia_cartDetails');
-    } catch { /* Storage is optional: it must never block an order. */ }
-  }, [details]);
+    writeCheckoutDetails(details, activeUserId);
+  }, [details, activeUserId]);
 
   useEffect(() => {
     if (!undoItem) return;
@@ -267,11 +270,17 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
     const usShippingPostcode = isUsDelivery(details) && deliveryAddress && /^\d{5}(-\d{4})?$/.test(postcode)
       ? postcode
       : undefined;
+    const sameBasket = () => {
+      const current = useAppStore.getState();
+      return current.publicCart === cart && current.activeUserId === activeUserId &&
+        (getTokenClaims()?.sub ?? null) === activeUserId;
+    };
     saving.current = true;
     setIsPersisting(true);
     setCheckoutError(null);
     try {
       const payloadKey = await payloadKeyWithAddress(cartKey, deliveryAddress);
+      if (!sameBasket()) return;
       const prior = pendingOrder?.payloadKey === payloadKey ? pendingOrder : null;
       const priorCredit = prior?.creditUserId === activeUserId;
       const wantsCredit = (explicitCreditChoice ?? priorCredit) && (creditAvailable > 0 || priorCredit);
@@ -283,10 +292,9 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
         payloadKey,
         creditUserId,
       };
-      setPendingOrder(identity);
-      try { sessionStorage.setItem(PENDING_KEY, JSON.stringify(identity)); } catch { /* Keep the identity in memory for retry. */ }
+      setPendingAttempt({ key: pendingKey, order: identity });
+      try { sessionStorage.setItem(pendingKey, JSON.stringify(identity)); } catch { /* Keep the identity in memory for retry. */ }
       const result = await api.inquiries.create({ tracking_token: identity.trackingToken, ref_number: identity.ref, store_slug: storeSlug, customer_name: details.name.trim(), customer_contact: contact, whatsapp_handoff: channel === 'whatsapp-chat', whatsapp_confirmation_consent: requestWhatsApp, update_email: channel === 'whatsapp' ? updateEmailForRequest(whatsappConsent, updateEmail) : undefined, customer_location: location, delivery_address: deliveryAddress || undefined, delivery_city: isBaliStore && isUsDelivery(details) ? details.location.trim() : undefined, delivery_state: isBaliStore && isUsDelivery(details) ? details.state.trim().toUpperCase() : undefined, pickup: details.delivery === 'bali-pickup' || undefined, us_shipping_postcode: usShippingPostcode, delivery_country: isUsDelivery(details) ? 'US' : undefined, notes: details.notes.trim() || undefined, items_json: JSON.stringify(cart), total_estimate_usd: subtotal, currency: orderCurrency, source: 'website', via: currentOrderVia() });
-      forgetOrderVia();
       const trackingUrl = `${window.location.origin}/order/${result.tracking_token}`;
       const savedItems: PublicCartItem[] = result.invoice_items
         ? receiptItems(cart, result.invoice_items).map(item => ({ ...item, storeSlug, storeName }))
@@ -309,17 +317,22 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
         subtotal: formatTotal(savedSubtotal), total: formatTotal(total),
       });
       const request: RecentOrderRequest = { trackingToken: result.tracking_token, reference: result.ref_number, storeSlug, createdAt: new Date().toISOString() };
-      const remembered = rememberRecentOrderRequest(request);
+      const remembered = rememberRecentOrderRequest(request, undefined, activeUserId);
+      try {
+        if (readPendingOrder(pendingKey)?.trackingToken === identity.trackingToken) sessionStorage.removeItem(pendingKey);
+      } catch { /* The saved receipt is still available when storage permits. */ }
+      if (!sameBasket()) return;
+      forgetOrderVia();
       setWhatsappConsent(WHATSAPP_UPDATES_DEFAULT);
       setPlacedOrder({ request, items: savedItems, total: formatTotal(total), message: orderMessage, remembered, invoiceNumber: result.invoice_number, paymentDeadline: result.checkout_payment_deadline ?? result.shipping_checkout?.payment_deadline ?? result.pickup_payment_deadline, shippingQuoteRequested: result.shipping_quote_requested, shippingTotal: shipping ? formatTotal(shipping.shipping_usd) : undefined, handoff: channel === 'whatsapp-chat', pickup: details.delivery === 'bali-pickup', viaWhatsApp: channel !== 'website', credit });
-      setPendingOrder(null);
+      setPendingAttempt({ key: pendingKey, order: null });
       setCreditChoice(null);
-      setRecentRequests(readRecentOrderRequests(storeSlug));
+      setRecentRequests(readRecentOrderRequests(storeSlug, undefined, activeUserId));
       setUndoItem(null);
       clearPublicCart();
-      try { sessionStorage.removeItem(PENDING_KEY); sessionStorage.removeItem('teajia_cartState'); } catch { /* Best effort. */ }
+      try { sessionStorage.removeItem('teajia_cartState'); } catch { /* Best effort. */ }
     } catch (error) {
-      setCheckoutError(error instanceof Error ? error.message : 'We could not save your request. Your basket is still here. Please retry.');
+      if (sameBasket()) setCheckoutError(error instanceof Error ? error.message : 'We could not save your request. Your basket is still here. Please retry.');
     } finally {
       saving.current = false;
       setIsPersisting(false);

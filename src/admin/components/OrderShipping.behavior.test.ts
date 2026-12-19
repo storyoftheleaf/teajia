@@ -12,7 +12,7 @@ async function save(next:Record<string,unknown>){await page.evaluate(value=>(win
 it('shows an accepted email request after saving the quote',async()=>{
  await save({state:'accepted',channel:'email',accepted_at:'2026-11-20T00:00:00Z'});
  await expect.poll(()=>page.getByText('Shipping payment request sent by email.',{exact:true}).count()).toBe(1);
- expect(await page.evaluate(()=>(window as any).shippingTest.calls())).toEqual([{shipping_cost_usd:8,shipping_destination:null,tracking_number:null}]);
+ expect(await page.evaluate(()=>(window as any).shippingTest.calls())).toEqual([{shipping_cost_usd:8,expected_shipping_quote_revision:0}]);
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
 });
 it('keeps a blocked WhatsApp request explicitly unsent after the quote is saved',async()=>{
@@ -33,4 +33,14 @@ it('keeps a pending Meta approval unsent and explains the automatic follow-up',a
  await save({state:'config_required',channel:'whatsapp',code:'whatsapp_template_pending'});
  await expect.poll(()=>page.getByText('Shipping saved. WhatsApp approval is pending; this request will send automatically after approval.',{exact:true}).count()).toBe(1);
  expect(await page.getByText('Shipping payment request sent by WhatsApp.',{exact:true}).count()).toBe(0);
+});
+
+
+it('saves tracking without writing a quote changed by another editor', async () => {
+ await page.evaluate(() => (window as any).shippingTest.mount({ state: 'accepted', channel: 'email' }, 8));
+ await page.getByLabel('Tracking number (optional)').fill('FIXTURE-TRACKING');
+ await page.evaluate(() => (window as any).shippingTest.receiveQuote(10, 1));
+ await page.getByRole('button', { name: 'Save shipping', exact: true }).click();
+ const calls = () => page.evaluate(() => (window as any).shippingTest.calls());
+ await expect.poll(calls).toEqual([{ tracking_number: 'FIXTURE-TRACKING' }]);
 });

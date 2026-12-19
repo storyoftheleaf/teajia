@@ -100,6 +100,11 @@ export function fmtNum(value: number | null, decimals = 2): string {
   });
 }
 
+/** Format measured stock grams without appending the unit. */
+export function fmtStockGrams(grams: number): string {
+  return Number.isFinite(grams) ? grams.toLocaleString('en-US', { maximumFractionDigits: 6 }) : '—';
+}
+
 /** Format grams: "100g", "1,250g" */
 export function fmtGrams(grams: number): string {
   return fmtNum(grams, 0) + 'g';
