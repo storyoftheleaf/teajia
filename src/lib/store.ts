@@ -181,6 +181,9 @@ interface AppState {
   shopSort: 'featured' | 'price_asc' | 'price_desc' | 'recent' | 'tasted';
   setShopSort: (sort: 'featured' | 'price_asc' | 'price_desc' | 'recent' | 'tasted') => void;
   shopSavedOnly: boolean;
+  /** The shop's tea list as rows or as squares (Adrian, 2026-12-19). */
+  shopTeaView: 'list' | 'squares';
+  setShopTeaView: (view: 'list' | 'squares') => void;
   setShopSavedOnly: (v: boolean) => void;
 
   // Recently Viewed
@@ -551,6 +554,8 @@ const createdAppStore = create<AppState>()(
       shopSort: 'featured',
       setShopSort: (sort) => set({ shopSort: sort }),
       shopSavedOnly: false,
+      shopTeaView: 'list',
+      setShopTeaView: (view) => set({ shopTeaView: view }),
       setShopSavedOnly: (v) => set({ shopSavedOnly: v }),
 
       // Recently Viewed
@@ -843,6 +848,7 @@ const createdAppStore = create<AppState>()(
         shopPriceWeight: state.shopPriceWeight,
         shopSort: state.shopSort,
         shopSavedOnly: state.shopSavedOnly,
+        shopTeaView: state.shopTeaView,
         upcomingEventsCount: state.upcomingEventsCount,
         cartLastAddedAt: state.cartLastAddedAt,
       }),
