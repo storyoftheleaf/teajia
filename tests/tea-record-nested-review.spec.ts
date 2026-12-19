@@ -1,5 +1,6 @@
 import { test, expect } from './fixtures';
 import { installCompassHarness, expectNoUnhandledCompassApi } from './helpers/compassHarness';
+import { openPart } from './helpers/teaRecord';
 
 const teaName = 'Nested review Shuixian';
 const tea = {
@@ -21,12 +22,12 @@ for (const [screen, width, height] of [['desktop', 1360, 900], ['phone', 390, 84
     });
     await page.route('**/api/curate/ar-create/status', route => route.fulfill({ json: { connected: true, paired: true, canSearch: true } }));
     await page.goto('/admin/compass?tab=library', { waitUntil: 'domcontentloaded' });
-    await page.getByRole('button', { name: `Edit details for ${teaName}`, exact: true }).click();
+    await page.getByRole('button', { name: `Add information for ${teaName}`, exact: true }).click();
     const details = page.getByRole('dialog', { name: 'Tea details', exact: true });
-    await details.getByRole('tab', { name: 'Notes', exact: true }).click();
+    await openPart(page, 'Description');
     const initialWrites = writes.length;
-    await details.getByRole('button', { name: 'Build this tea', exact: true }).click();
-    const workspace = page.getByRole('dialog', { name: 'Build this tea', exact: true });
+    await details.getByRole('button', { name: 'Integrate into description', exact: true }).click();
+    const workspace = page.getByRole('dialog', { name: 'Integrate into description', exact: true });
     await workspace.getByRole('button', { name: 'Link a talk from AR Create', exact: true }).click();
     const search = workspace.getByRole('textbox', { name: 'Find a talk', exact: true });
     await search.fill('Shuixian');
@@ -36,7 +37,7 @@ for (const [screen, width, height] of [['desktop', 1360, 900], ['phone', 390, 84
     await page.screenshot({ path: `/tmp/tea-review-controls-${screen}.png`, animations: 'disabled' });
     await workspace.getByRole('button', { name: 'Discard changes', exact: true }).click();
     await expect(workspace).not.toBeVisible();
-    await expect(details.getByRole('tab', { name: 'Notes', exact: true })).toBeVisible();
+    await expect(details.getByRole('region', { name: 'Your words', exact: true })).toBeVisible();
     expect(writes).toHaveLength(initialWrites);
     await expectNoUnhandledCompassApi(page);
   });

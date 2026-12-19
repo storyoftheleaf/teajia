@@ -1,7 +1,7 @@
 import { expect, test, type Page } from './fixtures';
 
 const endpoint = '/api/me/private-sits';
-const journey = '/account/journey';
+const journey = '/account/sits';
 const sitId = 'a-private-sit';
 const invite = '2'.repeat(64);
 
@@ -64,17 +64,23 @@ async function mockSits(page: Page, role: 'host' | 'guest') {
 }
 
 test('a person with no shop membership can start one private sit and open it again from Journey', async ({ page }) => {
+  // With hosted tables open, Journey's door is "Host a table" instead; a private
+  // sit starts from Journey only while that launch is off, as here.
+  await page.route(/\/src\/lib\/fewHosts\.ts(?:\?|$)/, route => route.fulfill({
+    contentType: 'application/javascript',
+    body: 'export const FEW_HOSTS_OPEN = false; export const fewHostsOpen = () => FEW_HOSTS_OPEN;',
+  }));
   await signedIn(page, 'host');
   const writes = await mockSits(page, 'host');
   await page.goto(journey);
   await page.getByRole('button', { name: 'Start a sit' }).click();
   await expect(page.getByRole('heading', { name: 'Tea sit' })).toBeVisible();
   await page.getByRole('button', { name: 'Invite someone' }).click();
-  await expect(page.getByRole('textbox', { name: 'Invitation link' })).toHaveValue(new RegExp(`sit-invite#${invite}$`));
+  await expect(page.getByRole('textbox', { name: 'Invitation link' })).toHaveValue(new RegExp(`sits/invite#${invite}$`));
   await page.getByRole('textbox', { name: 'Your private note' }).fill('Steam against the window.');
   await page.getByRole('button', { name: 'Save private note' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Note saved' })).toBeVisible();
-  await page.getByRole('link', { name: 'Back to Journey' }).click();
+  await page.getByRole('link', { name: 'Back to Your tables' }).click();
   await expect(page.getByRole('link', { name: 'Tea sit' })).toBeVisible();
   expect(writes).toEqual(['create']);
 });
@@ -82,10 +88,10 @@ test('a person with no shop membership can start one private sit and open it aga
 test('opening the invite does not join until a signed-in person accepts', async ({ page }) => {
   await signedIn(page, 'guest');
   const writes = await mockSits(page, 'guest');
-  await page.goto(`${journey}/sit-invite#${invite}`);
-  await expect(page.getByRole('button', { name: 'Join this sit' })).toBeVisible();
+  await page.goto(`${journey}/invite#${invite}`);
+  await expect(page.getByRole('button', { name: 'Join this table' })).toBeVisible();
   expect(writes).toEqual([]);
-  await page.getByRole('button', { name: 'Join this sit' }).click();
+  await page.getByRole('button', { name: 'Join this table' }).click();
   await expect(page).toHaveURL(new RegExp(`/sits/${sitId}$`));
   await expect(page.getByRole('heading', { name: 'Tea sit' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Invite someone' })).toHaveCount(0);
@@ -95,7 +101,7 @@ test('opening the invite does not join until a signed-in person accepts', async 
 test('the sit opens the existing private tasting editor for the tea it serves', async ({ page }) => {
   await signedIn(page, 'host');
   await mockSits(page, 'host');
-  await page.goto(`${journey}/sits/${sitId}`);
+  await page.goto(`${journey}/${sitId}`);
   await page.getByRole('button', { name: 'Edit sit details' }).click();
   await page.getByRole('textbox', { name: 'Tea', exact: true }).fill('Rock tea');
   await page.getByRole('button', { name: 'Save details' }).click();

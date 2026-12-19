@@ -9,9 +9,10 @@ describe('clearing a tea’s own freight rate', () => {
     // Own rate 84 yuan = $12/kg; cleared, it follows $10/kg.
     const preview = freightClearPreview({ ...tea, shippingRatePerKg: 84 }, rates, 10);
     expect(preview.ownPerKgUsd).toBeCloseTo(12, 6);
-    expect(preview.before).toBeCloseTo(0.1 * 3 + 0.012, 6);
-    expect(preview.after).toBeCloseTo(0.1 * 3 + 0.01, 6);
-    expect(clearPriceLine(preview)).toBe('$0.31 → $0.31 a gram');
+    // Rounded up to the cent, never down: $0.312 is $0.32 and $0.31 stays $0.31.
+    expect(preview.before).toBeCloseTo(0.32, 6);
+    expect(preview.after).toBeCloseTo(0.31, 6);
+    expect(clearPriceLine(preview)).toBe('$0.32 → $0.31 a gram');
   });
   it('keeps a typed zero as free freight, not as nothing said', () => {
     const preview = freightClearPreview({ ...tea, shippingRatePerKg: 0 }, rates, 10);

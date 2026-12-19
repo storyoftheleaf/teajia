@@ -58,6 +58,22 @@ describe('draft_invoice', () => {
     expect(await db.prepare('SELECT count(*) AS n FROM stock_ledger').first()).toEqual({ n: 0 });
   });
 
+  it('puts teaware on a draft by the piece, next to tea by the gram', async () => {
+    const { db, env } = setup();
+    db.exec(`INSERT INTO products (id, account_id, type, product_name, status, stock_grams, quantity_units) VALUES
+      ('pot', '${A}', 'Teaware', 'Heart Sutra Teapot', 'Active', 0, 1)`);
+    const mixed = [lines[0], { product_id: 'pot', grams: 1, price_per_gram_usd: 200 }];
+    const preview = await call(env, 'draft_invoice', { customer_name: 'Max', lines: mixed });
+    expect(preview.preview.total_usd).toBe(381.5);
+    const done = await call(env, 'draft_invoice', { customer_name: 'Max', lines: mixed, confirm: preview.confirmation_token });
+    expect(done).toMatchObject({ committed: true });
+    const items = await db.prepare('SELECT product_id, quantity_unit FROM invoice_line_items WHERE invoice_id = ? ORDER BY product_id').bind(done.invoice_id).all();
+    expect(items.results).toEqual([
+      { product_id: 'cake', quantity_unit: 'g' },
+      { product_id: 'pot', quantity_unit: 'unit' },
+    ]);
+  });
+
   it('refuses a line with no price, another shop\'s tea, and changed lines at confirm', async () => {
     const { env } = setup();
     expect(await call(env, 'draft_invoice', { customer_name: 'Tia', lines: [{ product_id: 'cake', grams: 10 }] }))

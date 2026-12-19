@@ -1,8 +1,11 @@
-import React, { useState, useCallback, useMemo } from 'react';
-import { QRCodeCanvas } from 'qrcode.react';
+import React, { useState, useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { createPortal } from 'react-dom';
+import { QRCodeSVG } from 'qrcode.react';
 import { Check, Printer } from 'lucide-react';
+import { printedCode, teaTagShortUrl } from '../lib/teaTagUrl';
+import './teaTags.css';
 
-interface LabelItem {
+export interface LabelItem {
   id: string;
   name: string;
   chineseName?: string;
@@ -19,6 +22,111 @@ interface SampleLabelSheetProps {
   qrBaseUrl?: string;
 }
 
+/** Each picked label as many times as asked, in the list's order. */
+export function labelsToPrint<T extends { id: string }>(items: readonly T[], picked: ReadonlySet<string>, counts: Readonly<Record<string, number>>): Array<{ key: string; item: T }> {
+  return items.filter(item => picked.has(item.id)).flatMap(item =>
+    Array.from({ length: Math.max(1, counts[item.id] ?? 1) }, (_, copy) => ({ key: `${item.id}:${copy}`, item })));
+}
+
+// ─── The tea tag layout ─────────────────────────────────────────────────────
+// Curate's printed tea tag, Clean 2, Side (Adrian, 2026-12-03): 38 x 17 mm,
+// 80 to an A4 sheet, the QR on the left, the whole name beside it and the
+// code under it. Measures: "Tea tags" in src/styles/tokens.css.
+
+/** One tea on a tag. `code` is the shop's own V number code the QR carries
+ *  (never a hand-typed vendor code, which can change); `shownCode` is the code
+ *  as Curate shows it, printed under the name. */
+export interface TeaTagLabel { id: string; name: string; code: string | null; shownCode?: string | null }
+
+export const TEA_TAGS_ACROSS = 5;
+export const TEA_TAGS_DOWN = 16;
+export const TEA_TAGS_PER_SHEET = TEA_TAGS_ACROSS * TEA_TAGS_DOWN;
+
+const tagNumber = (box: Element, name: string) => Number(getComputedStyle(box).getPropertyValue(name)) || 0;
+
+/** The whole text at the largest size that fits its box, a quarter point at a
+ *  time, never cut (Adrian, 2026-12-03: "I would rather have it be smaller so
+ *  that you don't have dot dot dot"). */
+function FitText({ text, className, largest, smallest, oneLine = false }: { text: string; className: string; largest: string; smallest: string; oneLine?: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [fonts, setFonts] = useState(false);
+  useEffect(() => { void document.fonts?.ready.then(() => setFonts(true)); }, []);
+  useLayoutEffect(() => {
+    const box = ref.current;
+    if (!box) return;
+    const top = tagNumber(box, largest), floor = tagNumber(box, smallest);
+    if (!top) return;
+    // Measured with whole lines: a trimmed line box overflows its own box by design.
+    box.style.setProperty('text-box', 'normal');
+    let size = top;
+    box.style.fontSize = `${size}pt`;
+    while (size > floor && ((!oneLine && box.scrollHeight > box.clientHeight) || box.scrollWidth > box.clientWidth)) {
+      size -= 0.25;
+      box.style.fontSize = `${size}pt`;
+    }
+    box.style.removeProperty('text-box');
+    box.dataset.pt = String(size);
+  }, [text, fonts, largest, smallest, oneLine]);
+  return <div ref={ref} className={className}>{text}</div>;
+}
+
+/** One printed tea tag, or nothing when the tea has no code yet. */
+export function TeaTag({ tea }: { tea: TeaTagLabel }) {
+  const url = teaTagShortUrl(tea.code);
+  if (!url) return null;
+  const [vendor, piece] = printedCode(tea.shownCode || tea.code || '');
+  // Level M is asked for; the QR library raises it to Q by itself whenever the
+  // address still fits version 2, which every code to V99T999 does.
+  return (
+    <div className="tea-tag" data-tag-code={tea.code} data-tag-url={url}>
+      <QRCodeSVG value={url} level="M" size={100} bgColor="white" fgColor="black" />
+      <div className="tea-tag-words">
+        <FitText className="tea-tag-name" text={tea.name} largest="--tag-name-largest" smallest="--tag-name-smallest" />
+        <FitText className="tea-tag-code" text={`${vendor} ${piece}`.trim()} largest="--tag-code-largest" smallest="--tag-code-smallest" oneLine />
+      </div>
+    </div>
+  );
+}
+
+/** Short cut marks in the sheet margin, one at the end of every cut. */
+function TagCutMarks({ rows }: { rows: number }) {
+  const at = (n: number, step: string, start: string) => `calc(var(${start}) + ${n} * var(${step}))`;
+  const marks: Array<{ className: string; style: React.CSSProperties }> = [];
+  for (let column = 0; column <= TEA_TAGS_ACROSS; column += 1) {
+    const left = at(column, '--tag-wide', '--tag-page-left');
+    marks.push(
+      { className: 'tea-tag-cut tea-tag-cut-v', style: { left, top: 'calc(var(--tag-page-top) - var(--tag-cut-off) - var(--tag-cut-long))' } },
+      { className: 'tea-tag-cut tea-tag-cut-v', style: { left, top: `calc(${at(rows, '--tag-tall', '--tag-page-top')} + var(--tag-cut-off))` } },
+    );
+  }
+  for (let row = 0; row <= rows; row += 1) {
+    const top = at(row, '--tag-tall', '--tag-page-top');
+    marks.push(
+      { className: 'tea-tag-cut tea-tag-cut-h', style: { top, left: 'calc(var(--tag-page-left) - var(--tag-cut-off) - var(--tag-cut-long))' } },
+      { className: 'tea-tag-cut tea-tag-cut-h', style: { top, left: `calc(${at(TEA_TAGS_ACROSS, '--tag-wide', '--tag-page-left')} + var(--tag-cut-off))` } },
+    );
+  }
+  return <>{marks.map((mark, index) => <span key={index} aria-hidden="true" {...mark} />)}</>;
+}
+
+/** The tags as A4 sheets, 80 to a page. */
+export function TeaTagPages({ tags }: { tags: ReadonlyArray<{ key: string; item: TeaTagLabel }> }) {
+  const printable = tags.filter(tag => teaTagShortUrl(tag.item.code));
+  const pages = Array.from({ length: Math.ceil(printable.length / TEA_TAGS_PER_SHEET) }, (_, page) => printable.slice(page * TEA_TAGS_PER_SHEET, (page + 1) * TEA_TAGS_PER_SHEET));
+  return <>{pages.map((page, index) => (
+    <div key={index} className="tea-tag-page" data-testid="tea-tag-page">
+      <TagCutMarks rows={Math.ceil(page.length / TEA_TAGS_ACROSS)} />
+      {page.map(({ key, item }) => <TeaTag key={key} tea={item} />)}
+    </div>
+  ))}</>;
+}
+
+/** What the printer gets: the sheets, alone, outside every scrolling panel. */
+export function TeaTagPrintRoot({ tags }: { tags: ReadonlyArray<{ key: string; item: TeaTagLabel }> }) {
+  if (typeof document === 'undefined') return null;
+  return createPortal(<div id="tea-tag-print-root"><TeaTagPages tags={tags} /></div>, document.body);
+}
+
 // 4-column removed: 4 × 2.625in = 10.5in which overflows 8.5in letter paper
 const COLUMN_OPTIONS = [2, 3] as const;
 // Avery 5160: 10 rows per sheet
@@ -26,11 +134,11 @@ const AVERY_ROWS_PER_SHEET = 10;
 
 function LabelCell({
   sample,
-  qrBaseUrl,
+  qrUrl,
   qrSize,
 }: {
   sample: LabelItem;
-  qrBaseUrl: string;
+  qrUrl: string;
   qrSize: number;
 }) {
   const typeLine = [sample.type, sample.year].filter(Boolean).join(' · ');
@@ -38,8 +146,8 @@ function LabelCell({
   return (
     <div className="label-cell">
       <div className="label-qr">
-        <QRCodeCanvas
-          value={`${qrBaseUrl}${sample.id}`}
+        <QRCodeSVG
+          value={qrUrl}
           size={qrSize}
           level="M"
           bgColor="#ffffff"
@@ -75,7 +183,7 @@ export const SampleLabelSheet: React.FC<SampleLabelSheetProps> = ({
   );
 
   const selected = useMemo(
-    () => samples.filter(s => selectedIds.has(s.id)),
+    () => labelsToPrint(samples, selectedIds, {}),
     [samples, selectedIds]
   );
 
@@ -153,7 +261,7 @@ export const SampleLabelSheet: React.FC<SampleLabelSheetProps> = ({
             background: transparent !important;
             border-radius: 0 !important;
           }
-          .label-qr canvas {
+          .label-qr svg {
             width: 0.7in !important;
             height: 0.7in !important;
           }
@@ -305,7 +413,7 @@ export const SampleLabelSheet: React.FC<SampleLabelSheetProps> = ({
       `}</style>
 
       {/* Controls — sticky within the scrollable container so they stay accessible during preview */}
-      <div className="print-hide sticky top-0 z-10 bg-tea-bg/98 backdrop-blur-sm border-b border-tea-border shadow-[0_4px_12px_rgba(0,0,0,0.3)]">
+      <div className="print-hide sticky top-[env(safe-area-inset-top)] z-10 bg-tea-bg/98 backdrop-blur-sm border-b border-tea-border shadow-[0_4px_12px_rgba(0,0,0,0.3)]">
         {/* Info row */}
         <div className="px-5 pt-4 pb-2">
           {showSetName && (
@@ -315,7 +423,7 @@ export const SampleLabelSheet: React.FC<SampleLabelSheetProps> = ({
           )}
           <div className="flex items-center gap-2 flex-wrap">
             <span className={`text-sm ${!hasSelection ? 'text-tea-gold/70' : 'text-tea-text'}`}>
-              {selected.length} of {samples.length} label{samples.length !== 1 ? 's' : ''} selected
+              {`${selected.length} of ${samples.length} label${samples.length !== 1 ? 's' : ''} selected`}
             </span>
             {hasSelection ? (
               <span className="text-xs text-tea-text-dim">
@@ -475,11 +583,11 @@ export const SampleLabelSheet: React.FC<SampleLabelSheetProps> = ({
               {/* Row groups: display:contents on screen keeps grid flow; break-inside:avoid on print */}
               {Array.from({ length: Math.ceil(selected.length / columns) }, (_, rowIdx) => (
                 <div key={rowIdx} className="label-row-group">
-                  {selected.slice(rowIdx * columns, (rowIdx + 1) * columns).map((sample) => (
+                  {selected.slice(rowIdx * columns, (rowIdx + 1) * columns).map(({ key, item }) => (
                     <LabelCell
-                      key={sample.id}
-                      sample={sample}
-                      qrBaseUrl={qrBaseUrl}
+                      key={key}
+                      sample={item}
+                      qrUrl={`${qrBaseUrl}${item.id}`}
                       qrSize={qrSize}
                     />
                   ))}

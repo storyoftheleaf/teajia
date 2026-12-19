@@ -1,5 +1,5 @@
 // Launch 4, slice K4, "Add your table"
-// (todo/plans/guests-and-tea-masters-launch-4-run.md, hard question 4).
+// (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-4-run.md, hard question 4).
 //
 // A table is a saved place in the host's own account (saved_locations, kept
 // from a table's way in by Launch 2's H8, worker/src/hostTableWay.ts). A tea
@@ -13,15 +13,29 @@
 
 export const TABLE_AREA_MAX = 80;
 
-export type YourTablePlace = { id: string; name: string; area_hint: string | null; is_table: boolean; shown?: boolean };
+export type YourTablePlace = {
+  id: string; name: string; area_hint: string | null; is_table: boolean; shown?: boolean;
+  /** The tea space's photograph, bare; index.ts signs it for the host before it leaves. */
+  photo_url?: string | null;
+};
 
 type Refused = { refused: { status: number; code: string; error: string } };
 const refuse = (code: string, error: string, status = 400): Refused => ({ refused: { status, code, error } });
 
+function spacePhoto(guide: unknown): string | null {
+  if (typeof guide !== 'string' || !guide) return null;
+  try {
+    const url = (JSON.parse(guide) as { space_image_url?: unknown })?.space_image_url;
+    return typeof url === 'string' && url ? url : null;
+  } catch {
+    return null;
+  }
+}
+
 /** The host’s saved places by name, every one of them (review A6-3), and which one is their table. Their own page only. */
 export async function readYourTable(db: D1Database, accountId: string): Promise<{ places: YourTablePlace[] }> {
   const rows = await db.prepare(
-    `SELECT id, name, area_hint, is_host_table, shown_on_spaces FROM saved_locations
+    `SELECT id, name, area_hint, is_host_table, shown_on_spaces, venue_guide FROM saved_locations
       WHERE account_id = ? ORDER BY name COLLATE NOCASE ASC, id ASC`,
   ).bind(accountId).all<Record<string, unknown>>();
   return {
@@ -32,6 +46,7 @@ export async function readYourTable(db: D1Database, accountId: string): Promise<
       is_table: Number(row.is_host_table) === 1,
       // On the tea spaces page (step 3), by its area only.
       shown: Number(row.is_host_table) === 1 && Number(row.shown_on_spaces) === 1,
+      photo_url: Number(row.is_host_table) === 1 ? spacePhoto(row.venue_guide) : null,
     })),
   };
 }
@@ -109,6 +124,67 @@ export async function undoYourTable(db: D1Database, accountId: string, placeId?:
   return readYourTable(db, accountId);
 }
 
+/** One of the account's tea spaces by id, or null when it is not one. */
+export async function findTeaSpace(db: D1Database, accountId: string, placeId: string): Promise<YourTablePlace | null> {
+  const row = await db.prepare(
+    'SELECT id, name, area_hint FROM saved_locations WHERE id = ? AND account_id = ? AND is_host_table = 1',
+  ).bind(placeId, accountId).first<{ id: string; name: string; area_hint: string | null }>();
+  return row ? { id: row.id, name: String(row.name ?? ''), area_hint: row.area_hint, is_table: true } : null;
+}
+
+/**
+ * The tea space a new table is made in (tea spaces, step 2), read before the
+ * table is made so a wrong id refuses the whole request. Absent or empty is
+ * no space, as before.
+ */
+export async function readNewTableSpace(db: D1Database, accountId: string, raw: unknown): Promise<{ place_id: string | null } | Refused> {
+  if (raw === undefined || raw === null || raw === '') return { place_id: null };
+  if (typeof raw !== 'string') return refuse('tea_space_place', 'Choose one of your tea spaces, or none.');
+  const space = await findTeaSpace(db, accountId, raw.trim());
+  return space ? { place_id: space.id } : refuse('tea_space_place', 'That is not one of your tea spaces.', 404);
+}
+
+/**
+ * The time zone of a tea space: the zone of the last table held there. A new
+ * table takes it instead of the zone of the device it is made on, so a host
+ * who sets up a table for home while travelling keeps home's hour (guest
+ * walk, 2026-12-16, C4). Null for a space no table has been held in yet.
+ */
+export async function teaSpaceTimeZone(db: D1Database, placeId: string): Promise<string | null> {
+  const row = await db.prepare(
+    `SELECT e.timezone FROM events e
+      WHERE e.location_id = ? AND e.timezone IS NOT NULL AND e.timezone != ''
+      ORDER BY e.created_at DESC, e.event_date DESC LIMIT 1`,
+  ).bind(placeId).first<{ timezone: string | null }>();
+  return row?.timezone?.trim() || null;
+}
+
+/**
+ * The photograph of a tea space, kept with its way in as the way's own
+ * "picture of the tea space" (`venue_guide.space_image_url`), under
+ * venue-guide/, so it is served private and signed (wayMedia.ts). Only the
+ * host sees it. A bare address of this account's venue-guide folder, or null
+ * to take it out.
+ */
+export async function setTeaSpacePhoto(db: D1Database, accountId: string, placeId: string, url: string | null):
+  Promise<{ ok: true } | Refused> {
+  const row = await db.prepare('SELECT venue_guide FROM saved_locations WHERE id = ? AND account_id = ? AND is_host_table = 1')
+    .bind(placeId, accountId).first<{ venue_guide: string | null }>();
+  if (!row) return refuse('tea_space_place', 'That is not one of your tea spaces.', 404);
+  let guide: Record<string, unknown> = {};
+  try {
+    const parsed = row.venue_guide ? JSON.parse(row.venue_guide) : null;
+    if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) guide = parsed;
+  } catch { /* an unreadable guide is started again */ }
+  if (!Array.isArray(guide.steps)) guide.steps = [];
+  if (url) guide.space_image_url = url;
+  else delete guide.space_image_url;
+  const empty = !(guide.steps as unknown[]).length && Object.keys(guide).every(key => key === 'steps');
+  await db.prepare(`UPDATE saved_locations SET venue_guide = ?, updated_at = datetime('now') WHERE id = ? AND account_id = ?`)
+    .bind(empty ? null : JSON.stringify(guide), placeId, accountId).run();
+  return { ok: true };
+}
+
 /**
  * Say which of the host's tea spaces a table is in (tea spaces, step 2), or
  * none (null). Only a tea space of the table's own account; anything else
@@ -121,11 +197,8 @@ export async function setTableTeaSpace(db: D1Database, table: { id: string; acco
   const placeId = typeof raw === 'string' ? raw.trim() : '';
   let space: YourTablePlace | null = null;
   if (placeId) {
-    const row = await db.prepare(
-      'SELECT id, name, area_hint FROM saved_locations WHERE id = ? AND account_id = ? AND is_host_table = 1',
-    ).bind(placeId, table.account_id).first<{ id: string; name: string; area_hint: string | null }>();
-    if (!row) return refuse('tea_space_place', 'That is not one of your tea spaces.', 404);
-    space = { id: row.id, name: String(row.name ?? ''), area_hint: row.area_hint, is_table: true };
+    space = await findTeaSpace(db, table.account_id, placeId);
+    if (!space) return refuse('tea_space_place', 'That is not one of your tea spaces.', 404);
   }
   await db.prepare(`UPDATE events SET location_id = ?, updated_at = datetime('now') WHERE id = ? AND account_id = ?`)
     .bind(space?.id ?? null, table.id, table.account_id).run();

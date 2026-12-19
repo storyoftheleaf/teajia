@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:50:50.896Z",
+  "composedAt": "2026-12-16T00:34:26.161Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,8 +11,11 @@
     "form": "Loose Leaf",
     "year": 1990,
     "origin": "Guangxi, Cangwu (liubao), China",
+    "nameNotes": [
+      "This tea is a Liu Bao, and Bamboo Leaf in the name is how it is wrapped: in bamboo leaf."
+    ],
     "stockGrams": 100,
-    "pricePerGramUsd": 1.66,
+    "pricePerGramUsd": 1.63,
     "tags": [
       "earthy",
       "woody"
@@ -22,43 +25,40 @@
     "productId": "7400ece7-a8ed-4328-b462-ac18178b9dfa",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "A loose [Liu Bao](liu-bao:definition) made in 1990 from leaf grown in Cangwu County, which came to us through the Guangzhou tea trade. That route is an old one. In the [river trade](liu-bao:nanyang-trade), the tea went by boat down to Wuzhou and on to Guangzhou, then out by sea to the Chinese miners and labourers of Southeast Asia."
+        "layer": "place",
+        "label": "The place",
+        "text": "This leaf comes from Cangwu, a county under [Wuzhou](guangxi:wuzhou-and-cangwu), the city in eastern Guangxi that anchors the Liu Bao trade. Liubao town, which gave the tea its name, lies in Cangwu, so this is the tea’s original home rather than one of the counties the making later spread to. Guangxi is known above all for [Liu Bao](guangxi:known-for-liu-bao), the one famous dark tea of the south, made for the hot, humid life of Chinese workers in Southeast Asia. Wuzhou sits near the Tropic of Cancer in a [warm, wet monsoon climate](guangxi:land-and-climate) of acidic soils, hills and forest, and the trade links that steady damp warmth to the slow way Liu Bao ages, because the microbes that shape a dark tea do well in it."
       },
       {
-        "layer": "place",
-        "text": "Cangwu is a county under [Wuzhou](guangxi:wuzhou-and-cangwu), in eastern Guangxi, and Liubao town, which gave the tea its name, lies inside it. The area is warm and wet, with acidic soils. The trade links that [steady damp warmth](guangxi:land-and-climate) to the slow ageing of Liu Bao, because the microbes that shape a dark tea thrive in it."
+        "layer": "type",
+        "label": "The making",
+        "text": "Liu Bao is a [dark tea](dark:definition): after its leaf is heated and rolled, it is left to change in warmth and moisture, which is why the trade calls it post fermented. The large, mature leaf is rolled gently because it is tough and breaks if it is worked hard, and then it is [piled](dark:making), so that warmth, moisture and microbes can darken it while the heap is turned to keep its heat in range. Drying stops that change and makes the tea stable enough to keep for decades. Liu Bao was one of the styles made for new markets in the Qing dynasty, when it went to the [tin mines of Southeast Asia](dark:history)."
       },
       {
         "layer": "age",
-        "text": "Like every dark tea, the leaf was piled after it was made so that warmth, moisture and microbes could darken and soften it, and then it was packed to age. Thirty-six years on, it is well past the ten years after which the trade counts a Liu Bao as [aged](liu-bao:age-aged). The way it was stored has shaped it as much as the years have."
+        "label": "The years",
+        "text": "This lot was made in 1990, which gives it thirty-six years. [Dark tea is made to be kept](dark:ageing), and the trade values it more as the years go on."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Liu Bao takes very hot or boiling water, because its leaf is dense and gives up its depth slowly. Rinse it once or twice and pour the rinse away. Use about 5 to 8 grams to 100 ml, start with steeps of five to fifteen seconds and add a few seconds each round; a good Liu Bao gives ten cups or more."
-    },
     "notice": {
       "layer": "notice",
-      "styleName": "aged Liu Bao",
-      "text": "A deep red, thick cup with woody, herbal and betel nut notes; tea several decades old is often described with ginseng and camphor."
+      "styleName": "dark tea",
+      "text": "A smooth, mellow cup with low bitterness and a deep red colour, often sweet and woody or earthy, sometimes with herbal or medicinal notes. A young dark tea can still smell of the pile or of storage; an aged one is usually redder, sweeter and thicker."
     },
     "missing": [
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
-      "claimId": "liu-bao:definition",
+      "claimId": "guangxi:wuzhou-and-cangwu",
       "rev": 1
     },
     {
-      "claimId": "liu-bao:nanyang-trade",
-      "rev": 2
-    },
-    {
-      "claimId": "guangxi:wuzhou-and-cangwu",
+      "claimId": "guangxi:known-for-liu-bao",
       "rev": 1
     },
     {
@@ -66,19 +66,27 @@
       "rev": 1
     },
     {
-      "claimId": "liu-bao:age-aged",
+      "claimId": "dark:definition",
       "rev": 1
     },
     {
-      "claimId": "liu-bao:brewing",
+      "claimId": "dark:making",
       "rev": 1
     },
     {
-      "claimId": "liu-bao:notice-aged",
+      "claimId": "dark:history",
+      "rev": 1
+    },
+    {
+      "claimId": "dark:ageing",
+      "rev": 1
+    },
+    {
+      "claimId": "dark:common-impressions",
       "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T04:16:56.080Z"
+  "approvedAt": "2026-12-16T00:36:28.281Z"
 }

@@ -16,6 +16,10 @@ it('preserves every original row and cell at every migration boundary and leaves
   let originalChangeCount: number;
   const { db } = oldShop((sqlite, version) => {
     versions.push(version);
+    if (version === '0168') {
+      const oldPour = sqlite.prepare("SELECT pour_action_id FROM event_tea_menu WHERE id = 'old-pour'").get();
+      expect(oldPour).toEqual({ pour_action_id: null });
+    }
     const changes = Number(sqlite.prepare('SELECT total_changes() AS n').get()!.n);
     if (version === '0127') originalChangeCount = changes;
     else expect(changes, version + ' performed a row write').toBe(originalChangeCount);
@@ -34,9 +38,11 @@ it('preserves every original row and cell at every migration boundary and leaves
   db.close();
   // 0137 and 0142 have no SQL file in the migration ledger; 0150 came from main
   // (practice lines), 0151 is taken on another branch, 0153 (vendor face
-  // originals) is schema only, and 0155 (short codes) writes no rows against this old shop.
+  // originals) is schema only, 0155 (short codes) writes no rows against this old shop,
+  // 0169 deletes only the receipt test supplier's rows, which it never had, and 0176
+  // clears mood and experience only on twelve live teas this old shop does not hold.
   expect(versions).toEqual(['0127', '0128', '0129', '0130', '0131', '0132', '0133', '0134',
-    '0135', '0136', '0138', '0139', '0140', '0141', '0143', '0144', '0145', '0146', '0147', '0148', '0149', '0150', '0152', '0153', '0155', '0156', '0157', '0158', '0159']);
+    '0135', '0136', '0138', '0139', '0140', '0141', '0143', '0144', '0145', '0146', '0147', '0148', '0149', '0150', '0152', '0153', '0155', '0156', '0157', '0158', '0159', '0160', '0161', '0162', '0163', '0164', '0165', '0166', '0167', '0168', '0169', '0170', '0171', '0172', '0173', '0174', '0175', '0176', '0177', '0178', '0179', '0180', '0181', '0182', '0183', '0184', '0185', '0186', '0187', '0188', '0189', '0190', '0191', '0192', '0193', '0194', '0195', '0196', '0197']);
 });
 
 describe.each([false, true])('older Tea Chest, switches open = %s', open => {
@@ -203,7 +209,7 @@ describe.each([true, false])('old public records with switches open=%s', open =>
       const call = publicCalls(shop, open);
       const read = await call('/api/me/your-table', 'GET', undefined, true);
       expect(read.status).toBe(open ? 200 : 404);
-      if (open) expect((await read.json() as any).places[0]).toEqual({ id: 'legacy-place-1', name: 'Garden 01', area_hint: null, is_table: false, shown: false });
+      if (open) expect((await read.json() as any).places[0]).toEqual({ id: 'legacy-place-1', name: 'Garden 01', area_hint: null, is_table: false, shown: false, photo_url: null });
       const save = await call('/api/me/your-table', 'PUT', { place_id: 'legacy-place-1', area_hint: 'North district' }, true);
       expect(save.status).toBe(open ? 200 : 404);
       const record = shop.sqlite.prepare("SELECT address, area_hint, is_host_table FROM saved_locations WHERE id = 'legacy-place-1'").get();
@@ -306,7 +312,7 @@ describe.each([false, true])('older sessions with switches open = %s', open => {
     } finally { sqlite.close(); }
   });
 
-  it('opens and edits an old private sit from Journey while preserving its tea and private note', async () => {
+  it('opens and edits an old private sit from Your sits while preserving its tea and private note', async () => {
     const { db, sqlite } = oldShop();
     try {
       const path = '/api/me/private-sits';
@@ -325,7 +331,7 @@ describe.each([false, true])('older sessions with switches open = %s', open => {
       const archiveRows = await (await call(path)).json();
       const tableRows = open ? await tables.json() : { tables: [] };
       const links = await renderSitArchive(open, archiveRows, tableRows);
-      expect(links).toContain('href="/account/journey/sits/legacy-sit"');
+      expect(links).toContain('href="/account/sits/legacy-sit"');
       if (open) {
         const table = await newTable.json() as { id: string };
         expect(tableRows).toMatchObject({ tables: [{ id: table.id, seats: 1, door: 'request' }] });

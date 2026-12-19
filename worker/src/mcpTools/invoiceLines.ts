@@ -38,17 +38,17 @@ export function splitAmounts(quantity: number, raw: unknown): number[] | null {
   return amounts.reduce((sum, a) => sum + a, 0) === quantity ? amounts : null;
 }
 
-async function findInvoice(env: Parameters<ToolHandler>[0], accountId: string, args: any): Promise<Row | null> {
+export async function findInvoice(env: Parameters<ToolHandler>[0], accountId: string, args: any): Promise<Row | null> {
   const id = str(args?.invoice_id, 100);
   const number = str(args?.invoice_number, 100);
   if (!id && !number) return null;
   return env.DB.prepare(
     `SELECT id, invoice_number, status, payment_status, inventory_deducted, fulfillment_claim_token FROM invoices
-      WHERE account_id = ? AND ${id ? 'id = ?' : 'invoice_number = ?'}`,
+      WHERE account_id = ? AND ${id ? 'id = ?' : 'invoice_number = ?'} AND deleted_at IS NULL`,
   ).bind(accountId, id ?? number).first<Row>();
 }
 
-async function linesOf(env: Parameters<ToolHandler>[0], accountId: string, invoiceId: string): Promise<Row[]> {
+export async function linesOf(env: Parameters<ToolHandler>[0], accountId: string, invoiceId: string): Promise<Row[]> {
   const rows = await env.DB.prepare(
     `SELECT li.rowid AS position, li.*, COALESCE(p.given_name, p.product_name, li.custom_name) AS name
        FROM invoice_line_items li LEFT JOIN products p ON p.id = li.product_id

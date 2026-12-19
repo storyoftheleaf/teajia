@@ -1,6 +1,5 @@
 
-import React, { useState, useMemo, useCallback, useEffect, useRef } from 'react';
-import { flushSync } from 'react-dom';
+import React, { useState, useMemo, useCallback, useEffect, useRef, useContext } from 'react';
 import { useLocation, useSearchParams, type Location } from 'react-router-dom';
 import { Icons } from './Icons';
 import { X } from 'lucide-react';
@@ -8,9 +7,9 @@ import { AddToSampleButton } from './samples/AddToSampleButton';
 import { resolveTermLabel, resolveTermIcon, TASTING_TAXONOMY, TERM_MAP, type TastingCategoryId } from '../data/tastingTaxonomy';
 import { getCommonTastingForType } from '../data/commonTastingByStyle';
 import { PageHeader } from './shared/PageHeader';
-import { Button } from './shared/Button';
 import { PageHeaderTabs } from './shared/PageHeaderTabs';
 import { useShopPrice } from './shop/shopPrice';
+import { ShopBar, ShopBarHeadContext, type ShopBarFilters } from './shop/ShopBar';
 import { InventoryItem } from '../types';
 import { TEA_TYPES as WISDOM_TEA_TYPES, findRegion, normalizeTeaType } from '../wisdom';
 import { SALE_ITEM_IDS } from '../data/curatedCollections';
@@ -52,6 +51,7 @@ interface TeaInventoryProps {
   adminProductMap?: Map<string, Product>;
   onAdminEdit?: (itemId: string) => void;
   modalLocation?: Location;
+  openPreview?: (item: InventoryItem) => void;
 }
 
 // Preferred display order for tea types, any types not listed here appear at the end.
@@ -130,7 +130,7 @@ function resolvedIncludes(item: TeaItem, categoryId: TastingCategoryId, termId: 
   return Boolean(common?.[categoryId]?.includes(termId));
 }
 
-export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCart, onCartClick, onAccountClick, cartItemCount = 0, hideHeader = false, showViewTabs = true, showShopRecommendations = false, isAdmin = false, adminProductMap, onAdminEdit, modalLocation }) => {
+export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCart, onCartClick, onAccountClick, cartItemCount = 0, hideHeader = false, showViewTabs = true, showShopRecommendations = false, isAdmin = false, adminProductMap, onAdminEdit, modalLocation, openPreview }) => {
   /**
    * The grid price, in the currency the reader chose.
    *
@@ -152,18 +152,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
   const [activeFeeling, setActiveFeeling] = useState<string | null>(null); // feeling term ID from taxonomy
   const [activeRegion, setActiveRegion] = useState<string | null>(null); // region ID from the wisdom base, or a written origin
   const [specialFilter, setSpecialFilter] = useState<'None' | 'Curated' | 'Sale' | 'Liked' | 'Tasted'>('None');
-  const [openFilter, setOpenFilter] = useState<'type' | 'place' | 'feeling' | 'sort' | null>(null);
   const [searchText, setSearchText] = useState<string>('');
-  const [shopSearchOpen, setShopSearchOpen] = useState(false);
-  const shopSearchButton = useRef<HTMLButtonElement>(null);
-
-  const closeShopSearch = () => {
-    flushSync(() => {
-      setSearchText('');
-      setShopSearchOpen(false);
-    });
-    shopSearchButton.current?.focus({ preventScroll: true });
-  };
   const [teaView, setTeaView] = useState<TeaShopView>('all');
   const [showPast, setShowPast] = useState(false);
   // Profile-level mood/flavor tag filters (URL params: ?mood=id,id2 and ?flavorTag=id,id2)
@@ -177,7 +166,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
   // she bought").
   const { teas: boughtTeas, byId: boughtById } = useMyBoughtTeas();
   const [boughtParams, setBoughtParams] = useSearchParams();
-  const boughtOnly = boughtParams.get('bought') === '1' && boughtTeas.length > 0;
+  const boughtOnly = !openPreview && boughtParams.get('bought') === '1' && boughtTeas.length > 0;
   const setBoughtOnly = (on: boolean) => {
     const next = new URLSearchParams(boughtParams);
     if (on) next.set('bought', '1'); else next.delete('bought');
@@ -190,7 +179,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
   const baseAvailable = useMemo(() => selectVisibleTeas(inventory), [inventory]);
   const baseCurated = useMemo(() => selectCuratedTeas(inventory), [inventory]);
   const basePast = useMemo(() => selectPastTeas(inventory), [inventory]);
-  const filterSource = boughtOnly
+  const filterSource = openPreview ? inventory : boughtOnly
     ? boughtShelf
     : showPast
     ? basePast
@@ -266,7 +255,8 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
   }, [filterSource]);
 
   // User Interaction State, persisted via Zustand store
-  const { favoriteTeas, toggleFavoriteTea, compareItems, recentlyViewed, shopPriceWeight, setShopPriceWeight, shopSort, setShopSort, shopSavedOnly, setShopSavedOnly } = useAppStore();
+  const { favoriteTeas, toggleFavoriteTea, compareItems, recentlyViewed, shopPriceWeight, setShopPriceWeight, shopSort, setShopSort, shopSavedOnly, setShopSavedOnly, shopTeaView, setShopTeaView } = useAppStore();
+  const savedOnly = !openPreview && shopSavedOnly;
   const userFavorites = useMemo(() => new Set(favoriteTeas), [favoriteTeas]);
   const [showCompare, setShowCompare] = useState(false);
 
@@ -287,11 +277,15 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
   const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const didHydrateFromUrl = useRef(false);
+  // The write-back below runs in the same pass as the hydration, before the seeded state
+  // lands; skipping that one pass keeps it from wiping the address it was seeded from.
+  const justHydrated = useRef(false);
 
   // One-way hydration: on first render, seed state from the URL.
   useEffect(() => {
     if (didHydrateFromUrl.current) return;
     didHydrateFromUrl.current = true;
+    justHydrated.current = true;
     const type = searchParams.get('type');
     const region = searchParams.get('region');
     const flavor = searchParams.get('flavor');
@@ -325,6 +319,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
   // location.pathname dep re-runs the sync once the modal closes back to /shop.
   useEffect(() => {
     if (!didHydrateFromUrl.current) return;
+    if (justHydrated.current) { justHydrated.current = false; return; }
     if (PRODUCT_PATH_RE.test(location.pathname)) return;
     const next = new URLSearchParams(searchParams);
     const flavorTerm = tastingFilter?.categoryId === 'flavor' ? tastingFilter.termId : null;
@@ -341,7 +336,8 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
     if (activeFlavorTags.length > 0) next.set('flavorTag', activeFlavorTags.join(','));
     else next.delete('flavorTag');
     if (next.toString() !== searchParams.toString()) {
-      setSearchParams(next, { replace: true });
+      // Keep what the link that brought the reader here said (a tea page's thread names its tea).
+      setSearchParams(next, { replace: true, state: location.state });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeType, activeRegion, activeFeeling, tastingFilter, activeMoodTags, activeFlavorTags, location.pathname]);
@@ -406,11 +402,11 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
         activeFlavorTags.some(f => (item.flavorTags ?? []).includes(f));
 
       // 5. Saved-only shop toggle
-      const matchSaved = !shopSavedOnly || userFavorites.has(item.id);
+      const matchSaved = !savedOnly || userFavorites.has(item.id);
 
       return matchSearch && matchType && matchFeeling && matchRegion && matchSpecial && matchTasting && matchMoodTags && matchFlavorTags && matchSaved;
     });
-  }, [filterSource, searchText, activeType, activeFeeling, activeRegion, specialFilter, userFavorites, tastingFilter, shopSavedOnly, activeMoodTags, activeFlavorTags]);
+  }, [filterSource, searchText, activeType, activeFeeling, activeRegion, specialFilter, userFavorites, tastingFilter, savedOnly, activeMoodTags, activeFlavorTags]);
 
   // Grouping & Sorting Logic
   const groupedInventory = useMemo(() => {
@@ -484,10 +480,69 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
     setActiveFlavorTags([]);
   };
 
+  /* The shop's one top bar (shop/ShopBar.tsx) is drawn here, with this list's
+     own controls; the shelves, cart and owner's view come from the page. */
+  const barHead = useContext(ShopBarHeadContext);
+  /* What this person's open order already holds of each tea, in grams: the row says so, and its Add reads "Add more". */
+  const publicCart = useAppStore(state => state.publicCart);
+  const gramsInOrder = useMemo(() => {
+    const grams = new Map<string, number>();
+    for (const line of publicCart) {
+      if (line.category !== 'tea') continue;
+      grams.set(line.id, (grams.get(line.id) ?? 0) + (line.quantityGrams || 0));
+    }
+    return grams;
+  }, [publicCart]);
+  const barFilters: ShopBarFilters = {
+    type: {
+      name: 'Type',
+      current: activeType === 'All' ? '' : activeType,
+      currentLabel: activeType,
+      changed: activeType !== 'All',
+      options: [{ id: '', label: 'All' }, ...teaTypes.map(type => ({ id: type, label: type }))],
+      pick: id => setActiveType(id || 'All'),
+    },
+    place: (availableRegions.length > 1 || activeRegion) ? {
+      name: 'Place',
+      current: activeRegion ?? '',
+      currentLabel: activeRegion ? regionLabel(activeRegion) : 'All',
+      changed: Boolean(activeRegion),
+      options: [{ id: '', label: 'All' }, ...availableRegions.map(region => ({ id: region.key, label: region.label }))],
+      pick: id => setActiveRegion(id || null),
+    } : undefined,
+    feeling: availableFeelings.length > 0 ? {
+      name: 'Feeling',
+      current: activeFeeling ?? '',
+      currentLabel: activeFeeling ? (FEELING_TERMS.find(f => f.id === activeFeeling)?.label || activeFeeling) : 'Any',
+      changed: Boolean(activeFeeling),
+      options: [{ id: '', label: 'Any' }, ...availableFeelings],
+      pick: id => setActiveFeeling(id || null),
+    } : undefined,
+    sort: {
+      name: 'Sort',
+      current: shopSort,
+      currentLabel: SORT_OPTIONS.find(o => o.id === shopSort)?.label || 'Featured',
+      changed: shopSort !== 'featured',
+      options: SORT_OPTIONS,
+      pick: id => setShopSort(id as typeof shopSort),
+    },
+    view: barHead && !openPreview ? {
+      name: 'View',
+      current: shopTeaView,
+      currentLabel: shopTeaView === 'squares' ? 'Squares' : 'List',
+      changed: false,
+      options: [{ id: 'list', label: 'List' }, { id: 'squares', label: 'Squares' }],
+      pick: id => setShopTeaView(id === 'squares' ? 'squares' : 'list'),
+    } : undefined,
+    saved: openPreview ? undefined : { on: shopSavedOnly, set: setShopSavedOnly },
+    bought: !openPreview && boughtTeas.length > 0 ? { on: boughtOnly, set: setBoughtOnly } : undefined,
+    search: { text: searchText, set: setSearchText },
+    weight: { value: shopPriceWeight === 100 ? 100 : 50, set: setShopPriceWeight },
+  };
+
   const handleTeaViewChange = (view: TeaShopView) => {
     setTeaView(view);
     setShowPast(false);
-    setOpenFilter(null);
   };
 
   const handleFinderChoose = (intent: TeaFinderIntent) => {
@@ -500,7 +555,6 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
     setActiveFlavorTags([]);
     setMoodFlavorOpen(false);
     setShopSavedOnly(false);
-    setOpenFilter(null);
     setShowPast(false);
 
     if (nextFilter?.categoryId === 'feeling') {
@@ -518,7 +572,8 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
   };
 
   return (
-    <div className="w-full pb-32 animate-[fadeIn_0.5s_ease-out]">
+    /* In the shop the list closes on its own line (TeaLedger), so no empty block follows it. */
+    <div className={`w-full ${barHead ? 'pb-4' : 'pb-32'}`}>
 
       {/* The swipe-between-teas card used to open here. Tapping a tea is a real
           navigation to the product page now, one address with one rendering, so
@@ -538,7 +593,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
               // panel as though it were a recommendation made to the reader.
               { id: 'Curated', label: 'On the Shelf' },
               { id: 'Sale', label: 'On Sale' },
-              { id: 'Liked', label: 'My Likes' },
+              { id: 'Liked', label: 'Kept' },
               { id: 'Tasted', label: 'Tasted' },
             ]}
             activeTab={specialFilter}
@@ -563,277 +618,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
          ) : (
            <>
 
-         {/* Sticky shop toolbar.
-             It rests on the underside of the page header rather than on the
-             top of the viewport. Sticking at 0 put it on the same line as the
-             header, which is also sticky and also full-bleed, so as soon as
-             the page moved the two bands occupied the same 110px and one was
-             drawn over the other: the tabs vanished behind Type / Place /
-             Featured. The header publishes its own measured height as
-             --page-header-h, and the fallback is 0 for any page that has no
-             header to sit under. */}
-         <div
-           data-testid="shop-toolbar"
-           className="sticky z-dropdown -mx-4 px-4 bg-tea-bg/95 backdrop-blur-sm border-b border-tea-border md:-mx-10 md:px-6 lg:-mx-4 lg:px-4"
-           style={{ top: 'calc(var(--page-header-h, 0px) + env(safe-area-inset-top, 0px))' }}
-         >
-           {/*
-             One control band, not three. Search, price weight and the filters
-             each owned a row of their own, which put 351px of chrome above the
-             first tea on a 900px screen. They are one row now, wrapping rather
-             than scrolling, so nothing is asked of the reader before the shop
-             is visible.
-           */}
-           <div className="flex flex-wrap items-center gap-x-5 gap-y-0 py-1">
-             {/* Filter group.
-                 Full width on a phone so its trailing edge IS the row's
-                 trailing edge, which is what lets the liked toggle pin itself
-                 to the far right of this line rather than floating after the
-                 last filter word. Natural width from sm up, where the whole
-                 band is one line already. */}
-             <div className="flex w-full items-center gap-3 sm:w-auto sm:shrink-0">
-               <button
-                 type="button"
-                 onClick={() => setOpenFilter(prev => prev === 'type' ? null : 'type')}
-                 className={`flex items-center gap-1.5 text-ui-10 uppercase tracking-[0.15em] min-h-tap shrink-0 transition-colors ${
-                   activeType !== 'All' ? 'text-tea-gold' : openFilter === 'type' ? 'text-tea-text' : 'text-tea-text-sec hover:text-tea-text'
-                 }`}
-               >
-                 <span>{activeType === 'All' ? 'Type' : activeType}</span>
-                 <Icons.ChevronDown className={`w-3 h-3 transition-transform ${openFilter === 'type' ? 'rotate-180' : ''}`} aria-hidden="true" />
-               </button>
-
-               {(availableRegions.length > 1 || activeRegion) && (
-                 <button
-                   type="button"
-                   onClick={() => setOpenFilter(prev => prev === 'place' ? null : 'place')}
-                   className={`flex items-center gap-1.5 text-ui-10 uppercase tracking-[0.15em] min-h-tap shrink-0 transition-colors ${
-                     activeRegion ? 'text-tea-gold' : openFilter === 'place' ? 'text-tea-text' : 'text-tea-text-sec hover:text-tea-text'
-                   }`}
-                 >
-                   <span>{activeRegion ? regionLabel(activeRegion) : 'Place'}</span>
-                   <Icons.ChevronDown className={`w-3 h-3 transition-transform ${openFilter === 'place' ? 'rotate-180' : ''}`} aria-hidden="true" />
-                 </button>
-               )}
-
-               {availableFeelings.length > 0 && (
-                 <button
-                   type="button"
-                   onClick={() => setOpenFilter(prev => prev === 'feeling' ? null : 'feeling')}
-                   className={`flex items-center gap-1.5 text-ui-10 uppercase tracking-[0.15em] min-h-tap shrink-0 transition-colors ${
-                     activeFeeling ? 'text-tea-gold' : openFilter === 'feeling' ? 'text-tea-text' : 'text-tea-text-sec hover:text-tea-text'
-                   }`}
-                 >
-                   <span>{activeFeeling ? (FEELING_TERMS.find(f => f.id === activeFeeling)?.label || activeFeeling) : 'Feeling'}</span>
-                   <Icons.ChevronDown className={`w-3 h-3 transition-transform ${openFilter === 'feeling' ? 'rotate-180' : ''}`} aria-hidden="true" />
-                 </button>
-               )}
-
-               <button
-                 type="button"
-                 onClick={() => setOpenFilter(prev => prev === 'sort' ? null : 'sort')}
-                 className={`flex items-center gap-1.5 text-ui-10 uppercase tracking-[0.15em] min-h-tap shrink-0 transition-colors ${
-                   shopSort !== 'featured' ? 'text-tea-gold' : openFilter === 'sort' ? 'text-tea-text' : 'text-tea-text-sec hover:text-tea-text'
-                 }`}
-               >
-                 <span>{SORT_OPTIONS.find(o => o.id === shopSort)?.label || 'Sort'}</span>
-                 <Icons.ChevronDown className={`w-3 h-3 transition-transform ${openFilter === 'sort' ? 'rotate-180' : ''}`} aria-hidden="true" />
-               </button>
-
-               {/* Saved, as a word. It was a bare heart, which read as a
-                   decoration rather than a control, and the tile on each tea
-                   says Save, not like. Same filter as before: on, it shows
-                   only the teas you saved; the word turns bronze while on. */}
-               <button
-                 type="button"
-                 onClick={() => setShopSavedOnly(!shopSavedOnly)}
-                 aria-pressed={shopSavedOnly}
-                 title={shopSavedOnly ? 'Showing saved teas only. Show all teas' : 'Show saved teas only'}
-                 className={`ml-auto flex min-h-tap shrink-0 items-center text-ui-10 uppercase tracking-[0.15em] transition-colors sm:ml-1 ${
-                   shopSavedOnly ? 'text-tea-gold' : 'text-tea-text-sec hover:text-tea-text'
-                 }`}
-               >
-                 Saved
-               </button>
-               {boughtTeas.length > 0 && (
-                 <button
-                   type="button"
-                   onClick={() => setBoughtOnly(!boughtOnly)}
-                   aria-pressed={boughtOnly}
-                   title={boughtOnly ? 'Showing the teas you bought. Show all teas' : 'Show the teas you bought'}
-                   className={`flex min-h-tap shrink-0 items-center text-ui-10 uppercase tracking-[0.15em] transition-colors ${
-                     boughtOnly ? 'text-tea-gold' : 'text-tea-text-sec hover:text-tea-text'
-                   }`}
-                   data-testid="shop-bought-toggle"
-                 >
-                   Bought
-                 </button>
-               )}
-             </div>
-
-             <div className={`flex w-full min-w-0 items-center pb-0.5 sm:w-auto sm:flex-1 sm:justify-end sm:pb-0 ${showViewTabs ? 'gap-4' : 'justify-between gap-2 sm:gap-4'}`}>
-               <div className={`flex min-w-0 flex-1 items-center ${showViewTabs ? 'sm:justify-end' : ''}`}>
-                 <div
-                   className={showViewTabs
-                     ? 'flex min-h-10 min-w-0 flex-1 items-center gap-2 rounded-md bg-tea-surface px-2 py-1.5 sm:max-w-[250px] sm:px-3'
-                     : 'tea-shop-search relative flex h-11 min-w-0 shrink-0 items-center overflow-clip rounded-md sm:max-w-[250px]'}
-                   data-testid={showViewTabs ? undefined : 'tea-shop-search'}
-                   data-open={showViewTabs ? undefined : shopSearchOpen}
-                 >
-                   {showViewTabs ? (
-                     <Icons.Search className="h-3.5 w-3.5 shrink-0 text-tea-text-dim" aria-hidden="true" />
-                   ) : !shopSearchOpen && (
-                     <Button
-                       variant="plain"
-                       ref={shopSearchButton}
-                       type="button"
-                       aria-label="Search teas"
-                       aria-expanded={shopSearchOpen}
-                       onClick={() => setShopSearchOpen(true)}
-                       className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-tea-text-sec hover:text-tea-text"
-                     >
-                       <Icons.Search className="h-4 w-4" aria-hidden="true" />
-                     </Button>
-                   )}
-                   {(showViewTabs || shopSearchOpen) && (
-                     <label className={showViewTabs ? 'contents' : 'tea-shop-search-entry relative flex h-full min-w-0 flex-1 items-center'}>
-                       <input
-                         type="search"
-                         value={searchText}
-                         onChange={e => setSearchText(e.target.value)}
-                         onKeyDown={e => {
-                           if (!showViewTabs && e.key === 'Escape') {
-                             e.preventDefault();
-                             closeShopSearch();
-                           }
-                         }}
-                         placeholder={showViewTabs ? 'Search teas' : ' '}
-                         aria-label="Search teas"
-                         className={`w-full min-w-0 flex-1 bg-transparent text-tea-text placeholder:text-tea-text-dim outline-none ${showViewTabs ? 'text-sm' : 'appearance-none !border-0 pl-3.5 text-ui-16 focus:!shadow-none focus:!outline-none [&::-webkit-search-cancel-button]:appearance-none'}`}
-                         style={{ fontFamily: 'var(--font-body)' }}
-                       />
-                       {!showViewTabs && (
-                         <span
-                           aria-hidden="true"
-                           className="tea-shop-search-prompt pointer-events-none absolute inset-y-0 left-3.5 flex items-center gap-2 whitespace-nowrap text-ui-16 text-tea-text-dim"
-                           style={{ fontFamily: 'var(--font-body)' }}
-                         >
-                           <Icons.Search className="h-4 w-4 shrink-0" />
-                           Search teas
-                         </span>
-                       )}
-                     </label>
-                   )}
-                   {!showViewTabs && shopSearchOpen && (
-                     <Button
-                       variant="plain"
-                       type="button"
-                       aria-label="Close tea search"
-                       onClick={closeShopSearch}
-                       className="tea-shop-search-close relative flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-tea-text-sec hover:text-tea-text"
-                     >
-                       <X className="h-3.5 w-3.5" aria-hidden="true" />
-                     </Button>
-                   )}
-                 </div>
-               </div>
-
-               <div className="flex items-center gap-1.5 shrink-0">
-                 <span className={`text-ui-10 uppercase tracking-[0.15em] text-tea-text-sec ${showViewTabs ? '' : 'hidden min-[375px]:inline'}`}>Price</span>
-                 <div role="group" aria-label="Price weight" className="flex items-center gap-0.5 border border-tea-border rounded-md overflow-hidden">
-                   {([50, 100] as const).map(g => (
-                     <button
-                       key={g}
-                       type="button"
-                       onClick={() => setShopPriceWeight(g)}
-                       className={`min-h-9 px-2.5 py-0.5 text-ui-10 uppercase tracking-wider transition-colors num ${
-                         shopPriceWeight === g
-                           ? 'bg-tea-gold/10 text-tea-gold'
-                           : 'text-tea-text-sec hover:text-tea-text'
-                       }`}
-                     >
-                       {g}g
-                     </button>
-                   ))}
-                 </div>
-               </div>
-             </div>
-           </div>
-
-           {/* Inline-expanding options, flush below the toolbar, pushes content down */}
-           {openFilter === 'type' && (
-              <div className="flex flex-wrap gap-1.5 pb-3 animate-[fadeIn_0.15s_ease-out]">
-                 <button
-                    onClick={() => { if ('vibrate' in navigator) navigator.vibrate?.(10); setActiveType('All'); setOpenFilter(null); }}
-                    className={`pill ${activeType === 'All' ? 'pill-active' : ''}`}
-                 >
-                    All
-                 </button>
-                 {teaTypes.map(t => (
-                    <button
-                       key={t}
-                       onClick={() => { if ('vibrate' in navigator) navigator.vibrate?.(10); setActiveType(prev => prev === t ? 'All' : t); setOpenFilter(null); }}
-                       className={`pill ${activeType === t ? 'pill-active' : ''}`}
-                    >
-                       {t}
-                    </button>
-                 ))}
-              </div>
-           )}
-           {openFilter === 'place' && (
-              <div className="flex flex-wrap gap-1.5 pb-3 animate-[fadeIn_0.15s_ease-out]">
-                 <button
-                    onClick={() => { if ('vibrate' in navigator) navigator.vibrate?.(10); setActiveRegion(null); setOpenFilter(null); }}
-                    className={`pill ${activeRegion === null ? 'pill-active' : ''}`}
-                 >
-                    All
-                 </button>
-                 {availableRegions.map(region => (
-                    <button
-                       key={region.key}
-                       onClick={() => { if ('vibrate' in navigator) navigator.vibrate?.(10); setActiveRegion(prev => prev === region.key ? null : region.key); setOpenFilter(null); }}
-                       className={`pill ${activeRegion === region.key ? 'pill-active' : ''}`}
-                    >
-                       {region.label}
-                    </button>
-                 ))}
-              </div>
-           )}
-           {openFilter === 'feeling' && (
-              <div className="flex flex-wrap gap-1.5 pb-3 animate-[fadeIn_0.15s_ease-out]">
-                 {activeFeeling && (
-                    <button
-                       onClick={() => { if ('vibrate' in navigator) navigator.vibrate?.(10); setActiveFeeling(null); setOpenFilter(null); }}
-                       className="pill"
-                    >
-                       Clear
-                    </button>
-                 )}
-                 {availableFeelings.map(f => (
-                    <button
-                       key={f.id}
-                       onClick={() => { if ('vibrate' in navigator) navigator.vibrate?.(10); setActiveFeeling(prev => prev === f.id ? null : f.id); setOpenFilter(null); }}
-                       className={`pill ${activeFeeling === f.id ? 'pill-active' : ''}`}
-                    >
-                       {f.label}
-                    </button>
-                 ))}
-              </div>
-           )}
-           {openFilter === 'sort' && (
-              <div className="flex flex-wrap gap-1.5 pb-3 animate-[fadeIn_0.15s_ease-out]">
-                 {SORT_OPTIONS.map(o => (
-                    <button
-                       key={o.id}
-                       onClick={() => { if ('vibrate' in navigator) navigator.vibrate?.(10); setShopSort(o.id); setOpenFilter(null); }}
-                       className={`pill ${shopSort === o.id ? 'pill-active' : ''}`}
-                    >
-                       {o.label}
-                    </button>
-                 ))}
-              </div>
-           )}
-         </div>
+         <ShopBar head={barHead} filters={barFilters} />
 
          {/* The region's own chip is gone. It existed because a region could
              only arrive from a product page and had no control of its own, so
@@ -1038,9 +823,10 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
              </div>
            ) : (
              <>
-             {shopSavedOnly && <SendAsCollection productIds={filteredInventory.map(item => item.id)} />}
+             {savedOnly && <SendAsCollection productIds={filteredInventory.map(item => item.id)} />}
              <TeaLedger
                groups={groupedInventory}
+               photoLook="leaf"
                activeType={activeType}
                specialFilter={specialFilter}
                tastingCounts={tastingCounts}
@@ -1048,11 +834,22 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
                formatPrice={shopPrice.symbolTotal}
                favoriteIds={userFavorites}
                showShopRecommendations={showShopRecommendations}
-               onToggleFavorite={handleFavoriteToggle}
-               onOpenProduct={openProduct}
-               boughtFor={item => { const tea = boughtById.get(item.id); return tea ? boughtAmount(tea) : null; }}
+               onToggleFavorite={openPreview ? undefined : handleFavoriteToggle}
+               onOpenProduct={openPreview ?? openProduct}
+               preview={Boolean(openPreview)}
+               boughtFor={openPreview ? undefined : item => { const tea = boughtById.get(item.id); return tea ? boughtAmount(tea) : null; }}
                onChooseAmount={onAddToCart ? item => setAmountItemId(item.id) : undefined}
                onAddToCart={onAddToCart ? handleAddWithFeedback : undefined}
+               shopList={Boolean(barHead) && !openPreview}
+               view={barHead && !openPreview ? { current: shopTeaView, set: setShopTeaView } : undefined}
+               inOrderFor={onAddToCart && !openPreview ? item => {
+                 const grams = gramsInOrder.get(item.id);
+                 return grams ? `In your order · ${grams}g` : null;
+               } : undefined}
+               onEnd={barHead && !savedOnly && barHead.tabs.some(tab => tab.id === 'teaware') ? {
+                 label: 'Teaware for pouring them',
+                 go: () => { barHead.onTab('teaware'); window.scrollTo({ top: 0 }); },
+               } : undefined}
              />
              </>
            )}
@@ -1068,7 +865,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
 
 
       {/* Floating Compare Button */}
-      {compareItems.length > 0 && (
+      {!openPreview && compareItems.length > 0 && (
         <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-sticky animate-[fadeIn_0.3s_ease-out]">
           <button
             onClick={() => setShowCompare(true)}
@@ -1093,7 +890,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
       )}
 
       {/* Compare Overlay */}
-      {showCompare && (
+      {!openPreview && showCompare && (
         <CompareView
           items={inventory.filter((item) => compareItems.includes(item.id))}
           onClose={() => setShowCompare(false)}

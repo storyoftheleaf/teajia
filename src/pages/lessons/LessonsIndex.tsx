@@ -12,16 +12,13 @@
  *   Lessons (here): Discover Your Tea, Six Foundations, Brewing by Tea Type,
  *     Three Journeys, Reading and Listening.
  *   Wisdom (/wisdom): The Tea Reference, and the Glossary at /wisdom/glossary.
- *   Room pieces, waiting for their sections: Six Tea Spaces and Playlists go
- *     to Tea house, Shared Wisdom (renamed) to Tea table. Until those pages
- *     take them, Tea Spaces and Shared Wisdom stay reachable to the owner at
- *     /read/lessons?v=spaces and ?v=wisdom, and Playlists was never built.
+ *   Room pieces: Six Tea Spaces moved to Tea spaces at /tea-houses/ideas,
+ *     Shared Wisdom was deleted (2026-12-02), and Playlists was never built.
  *
  * Built in the exact frame `ReadIndex.tsx` established (ImmersiveRoot, the
  * masthead, the two-column contents + sticky cover rail, the same reveal and
  * owner-draft behaviour). Every row answers to `lessonsLive.ts`: a visitor
- * sees live rows as links, soon rows as a title with no way in, and never a
- * draft. Photos: the page keeps StoryEditProvider slug="craft" on purpose, so
+ * sees live rows as links, and never a soon row or a draft (2026-12-15). Photos: the page keeps StoryEditProvider slug="craft" on purpose, so
  * every photograph Adrian already placed on Craft's covers stays where it is.
  */
 import React, { useMemo, useState } from 'react';
@@ -29,9 +26,12 @@ import { ReadShelves } from '../../components/shared/ReadShelves';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import {
-  C, F, ImmersiveRoot, useImmersiveChrome, useReveals, useReadingProgress,
+  C, F, ImmersiveRoot, ReadRoomBar, ReadRoomMasthead, useImmersiveChrome, useReveals, useReadingProgress,
   ProgressTrack, ACCENTS,
 } from '../read/immersive';
+import { READ_ROOMS, READ_ROOM_LABEL, readRoomCollapse } from '../read/readRoomFrame';
+
+const ROOM = READ_ROOMS.lessons;
 import { isArticleVisible, useIsReadOwner, useKnownReadOverrides } from '../read/publishGate';
 import type { ReadPublishOverrides } from '../read/articleLive';
 import { numberWord } from '../read/ReadIndex';
@@ -61,7 +61,9 @@ function lessonEffectiveState(item: LessonItem, states?: ReadPublishOverrides): 
   return state;
 }
 function lessonItemVisible(item: LessonItem, isOwner: boolean, states?: ReadPublishOverrides): boolean {
-  return isOwner || lessonEffectiveState(item, states) !== 'draft';
+  // A lesson not yet written is shown to nobody but its editors (Adrian,
+  // 2026-12-15): a visitor sees what can be opened and nothing else.
+  return isOwner || lessonEffectiveState(item, states) === 'live';
 }
 
 // ── Data ──────────────────────────────────────────────────────────────────
@@ -82,7 +84,7 @@ function buildLessonGroups(): LessonGroup[] {
       label: 'Practise',
       note: 'the kettle and the palate',
       items: [
-        { key: 'brew-by-type', rubric: 'guides', title: 'Brewing by Tea Type', dek: "Green, white, oolong, black, pu'er, yellow. Leaf, water, time." },
+        { key: 'brew-by-type', rubric: 'guides', title: 'Brewing by Tea Type', dek: "Green, white, oolong, red, dark, pu'er. Leaf, water, time.", href: '/read/lessons?v=brewing' },
         { key: 'journeys', rubric: 'guided', title: 'Three Journeys', dek: 'Guided tastings, step by step, to shape your palate.', href: '/read/lessons?v=journeys' },
       ],
     },
@@ -101,6 +103,11 @@ function buildLessonGroups(): LessonGroup[] {
 // second, hand-typed list. Exported for LessonsIndex.test.tsx.
 const LESSON_GROUPS_SEED = buildLessonGroups();
 export const LESSON_ROW_KEYS: string[] = LESSON_GROUPS_SEED.flatMap((g) => g.items.map((it) => it.key));
+
+/** One row of the contents by its key: the title and dek a lesson's own address shows while it is coming soon. */
+export function lessonRow(key: string): LessonItem | undefined {
+  return LESSON_GROUPS_SEED.flatMap((g) => g.items).find((it) => it.key === key);
+}
 
 // ── Index row. Three states, three renderings: `live` is a real link,
 // `draft` is unchanged (owner-only, dimmed, tagged), `soon` shows a title
@@ -134,16 +141,16 @@ const LessonRow: React.FC<{ item: LessonItem; state: LessonState; isOwner: boole
         <span style={{ display: 'block', fontFamily: F.display, fontSize: 'clamp(22px,2.4vw,27px)', lineHeight: 1.08, color: hoverable && hovered ? 'var(--tj-read-hover-ink)' : 'var(--tj-read-ink)', transition: 'color 240ms' }}>
           {item.title}
         </span>
-        <span style={{ display: 'block', fontFamily: F.body, fontStyle: 'italic', fontSize: 13, lineHeight: 1.45, color: C.dim, marginTop: 4 }}>
+        <span style={{ display: 'block', fontFamily: F.body, fontStyle: 'italic', fontSize: 'var(--fs-ui-13)', lineHeight: 1.45, color: C.dim, marginTop: 4 }}>
           {item.dek}
         </span>
       </span>
-      <span className="tj-craft-rubric" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 5, paddingTop: 6 }}>
-        <span style={{ fontFamily: F.ui, fontSize: 9, fontWeight: 500, letterSpacing: '0.18em', textTransform: 'uppercase', color: C.dim, whiteSpace: 'nowrap' }}>
+      <span className="tj-craft-rubric" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 5, paddingTop: '0.375rem' }}>
+        <span style={{ fontFamily: F.ui, fontSize: 'var(--fs-ui-11)', fontWeight: 500, letterSpacing: '0.18em', textTransform: 'uppercase', color: C.dim, whiteSpace: 'nowrap' }}>
           {rubricLabel}
         </span>
         {isDraft && (
-          <span style={{ fontFamily: F.mono, fontSize: 8.5, letterSpacing: '0.16em', textTransform: 'uppercase', color: C.gold, border: '1px solid rgb(var(--tj-read-gold-rgb) / 0.4)', borderRadius: 2, padding: '1px 5px', whiteSpace: 'nowrap' }}>
+          <span style={{ fontFamily: F.mono, fontSize: 'var(--fs-ui-11)', letterSpacing: '0.16em', textTransform: 'uppercase', color: C.gold, border: '1px solid rgb(var(--tj-read-gold-rgb) / 0.4)', borderRadius: 2, padding: '0.0625rem 0.3125rem', whiteSpace: 'nowrap' }}>
             Draft
           </span>
         )}
@@ -180,15 +187,15 @@ const LessonGroupBlock: React.FC<{ group: LessonGroup; isOwner: boolean; states:
   return (
     <div style={{ marginTop: 38 }}>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: 14, marginBottom: 4 }}>
-        <span style={{ fontFamily: F.ui, fontSize: 9.5, fontWeight: 500, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'var(--tj-read-dim)' }}>
+        <span style={{ fontFamily: F.ui, fontSize: 'var(--fs-ui-11)', fontWeight: 500, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'var(--tj-read-dim)' }}>
           {group.label}
         </span>
-        <span style={{ flex: 1, height: 1, background: 'rgb(var(--tj-read-gold-rgb) / 0.14)' }} />
-        <span style={{ fontFamily: F.mono, fontSize: 10, color: C.dim }}>
+        <span style={{ flex: 1, height: '0.0625rem', background: 'rgb(var(--tj-read-gold-rgb) / 0.14)' }} />
+        <span style={{ fontFamily: F.mono, fontSize: 'var(--fs-ui-11)', color: C.dim }}>
           {String(visible.length).padStart(2, '0')}
         </span>
       </div>
-      <p style={{ fontFamily: F.body, fontStyle: 'italic', fontSize: 12.5, lineHeight: 1.5, color: C.dim, margin: '0 0 6px' }}>
+      <p style={{ fontFamily: F.body, fontStyle: 'italic', fontSize: 'calc(var(--fs-ui-12) + 0.5px)', lineHeight: 1.5, color: C.dim, margin: '0 0 6px' }}>
         {group.note}
       </p>
       {visible.map((item) => (
@@ -210,7 +217,7 @@ const LessonGroupBlock: React.FC<{ group: LessonGroup; isOwner: boolean; states:
 type CoverSpec = { to: string; kicker: string; title: React.ReactNode; line: string; slot?: string; placeholder?: string };
 
 const COVERS: CoverSpec[] = [
-  { to: '/discover', kicker: 'Tool', title: <>Discover <span style={{ fontStyle: 'italic', color: C.gold }}>your tea</span></>, line: 'A few quiet questions, and a first tea to brew tonight.', slot: 'cover-discover', placeholder: '/home/standin-tea.webp' },
+  { to: '/discover', kicker: 'Tool', title: <>Discover <span style={{ fontStyle: 'italic', color: C.gold }}>your tea</span></>, line: 'A few quiet questions, and a first tea to brew tonight.', slot: 'cover-discover', placeholder: '/photos/lessons/cover-discover.webp' },
 ];
 
 const LeadCover: React.FC<{ cover: CoverSpec }> = ({ cover }) => {
@@ -223,7 +230,7 @@ const LeadCover: React.FC<{ cover: CoverSpec }> = ({ cover }) => {
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'flex-end',
-        minHeight: 'clamp(320px,40vw,400px)',
+        minHeight: 'clamp(20rem,40vw,25rem)',
         border: `1px solid ${hovered ? 'rgb(var(--tj-read-gold-rgb) / 0.5)' : 'rgb(var(--tj-read-gold-rgb) / 0.24)'}`,
         overflow: 'hidden',
         textDecoration: 'none',
@@ -247,14 +254,14 @@ const LeadCover: React.FC<{ cover: CoverSpec }> = ({ cover }) => {
       )}
       <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 64% 56% at 60% 28%, rgb(var(--tj-read-gold-rgb) / 0.10), transparent 64%)' }} />
       <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(0deg, rgb(var(--tj-read-bg-rgb) / 0.92), transparent 52%)' }} />
-      <div style={{ position: 'relative', padding: 'clamp(24px,3vw,32px)' }}>
-        <div style={{ fontFamily: F.mono, fontSize: 10, letterSpacing: '0.26em', textTransform: 'uppercase', color: C.gold, marginBottom: 14 }}>
+      <div style={{ position: 'relative', padding: 'clamp(1.5rem,3vw,2rem)' }}>
+        <div style={{ fontFamily: F.mono, fontSize: 'var(--fs-ui-11)', letterSpacing: '0.26em', textTransform: 'uppercase', color: C.gold, marginBottom: 14 }}>
           {cover.kicker}
         </div>
         <div style={{ fontFamily: F.display, fontWeight: 400, fontSize: 'clamp(34px,4.4vw,46px)', lineHeight: 0.98, color: 'var(--tj-read-cream)' }}>
           {cover.title}
         </div>
-        <div style={{ fontFamily: F.body, fontStyle: 'italic', fontSize: 14, lineHeight: 1.5, color: 'var(--tj-read-taupe)', marginTop: 14, maxWidth: 330 }}>
+        <div style={{ fontFamily: F.body, fontStyle: 'italic', fontSize: 'var(--fs-ui-14)', lineHeight: 1.5, color: 'var(--tj-read-taupe)', marginTop: 14, maxWidth: 330 }}>
           {cover.line}
         </div>
       </div>
@@ -273,7 +280,7 @@ const SecondaryCover: React.FC<{ to: string; kicker: string; title: React.ReactN
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'flex-end',
-        minHeight: 128,
+        minHeight: '8rem',
         border: `1px solid ${hovered ? 'rgb(var(--tj-read-gold-rgb) / 0.45)' : 'rgb(var(--tj-read-gold-rgb) / 0.18)'}`,
         overflow: 'hidden',
         textDecoration: 'none',
@@ -296,11 +303,11 @@ const SecondaryCover: React.FC<{ to: string; kicker: string; title: React.ReactN
         </div>
       )}
       <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(0deg, rgb(var(--tj-read-bg-rgb) / 0.86), transparent 64%)' }} />
-      <div style={{ position: 'relative', padding: '16px 18px' }}>
-        <div style={{ fontFamily: F.mono, fontSize: 8.5, letterSpacing: '0.22em', textTransform: 'uppercase', color: C.gold, marginBottom: 7 }}>
+      <div style={{ position: 'relative', padding: '1rem 1.125rem' }}>
+        <div style={{ fontFamily: F.mono, fontSize: 'var(--fs-ui-11)', letterSpacing: '0.22em', textTransform: 'uppercase', color: C.gold, marginBottom: 7 }}>
           {kicker}
         </div>
-        <div style={{ fontFamily: F.display, fontSize: 25, lineHeight: 1, color: 'var(--tj-read-cream)' }}>
+        <div style={{ fontFamily: F.display, fontSize: 'calc(var(--fs-ui-24) + 1px)', lineHeight: 1, color: 'var(--tj-read-cream)' }}>
           {title}
         </div>
       </div>
@@ -318,8 +325,8 @@ const SecondaryCover: React.FC<{ to: string; kicker: string; title: React.ReactN
 type SoonPanelSpec = { key: string; slot: string; placeholder: string; title: string; dek: string; /** focal point of the photo, as CSS object-position */ position?: string };
 
 const SOON_PANELS: SoonPanelSpec[] = [
-  { key: 'brew-by-type', slot: 'soon-brew', placeholder: '/home/standin-tea.webp', title: 'Brewing by Tea Type', dek: "Green, white, oolong, black, pu'er, yellow." },
-  { key: 'journeys', slot: 'soon-journeys', placeholder: '/craft/three-journeys.jpg', position: '50% 74%', title: 'Three Journeys', dek: 'Guided tastings, step by step, to shape your palate.' },
+  { key: 'brew-by-type', slot: 'soon-brew', placeholder: '/photos/lessons/soon-brew.webp', position: '50% 60%', title: 'Brewing by Tea Type', dek: "Green, white, oolong, red, dark, pu'er." },
+  { key: 'journeys', slot: 'soon-journeys', placeholder: '/photos/lessons/soon-journeys.webp', position: '50% 36%', title: 'Three Journeys', dek: 'Guided tastings, step by step, to shape your palate.' },
 ];
 
 const ComingSoonPanel: React.FC<Omit<SoonPanelSpec, 'key'>> = ({ slot, placeholder, position, title, dek }) => (
@@ -327,7 +334,7 @@ const ComingSoonPanel: React.FC<Omit<SoonPanelSpec, 'key'>> = ({ slot, placehold
     aria-label={`${title}, coming soon`}
     style={{
       position: 'relative',
-      minHeight: 150,
+      minHeight: '9.375rem',
       border: '1px solid rgb(var(--tj-read-gold-rgb) / 0.16)',
       overflow: 'hidden',
     }}
@@ -342,14 +349,14 @@ const ComingSoonPanel: React.FC<Omit<SoonPanelSpec, 'key'>> = ({ slot, placehold
       />
     </div>
     <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'rgb(var(--tj-read-bg-rgb) / 0.78)' }} />
-    <div style={{ position: 'relative', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '16px 18px' }}>
-      <div style={{ fontFamily: F.mono, fontSize: 9, letterSpacing: '0.22em', textTransform: 'uppercase', color: C.gold, marginBottom: 6 }}>
+    <div style={{ position: 'relative', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '1rem 1.125rem' }}>
+      <div style={{ fontFamily: F.mono, fontSize: 'var(--fs-ui-11)', letterSpacing: '0.22em', textTransform: 'uppercase', color: C.gold, marginBottom: 6 }}>
         Coming soon
       </div>
-      <div style={{ fontFamily: F.display, fontSize: 24, lineHeight: 1.06, color: 'var(--tj-read-cream)' }}>
+      <div style={{ fontFamily: F.display, fontSize: 'var(--fs-ui-24)', lineHeight: 1.06, color: 'var(--tj-read-cream)' }}>
         {title}
       </div>
-      <div style={{ fontFamily: F.body, fontStyle: 'italic', fontSize: 13, lineHeight: 1.4, color: 'var(--tj-read-taupe)', marginTop: 6, maxWidth: '58%' }}>
+      <div style={{ fontFamily: F.body, fontStyle: 'italic', fontSize: 'var(--fs-ui-13)', lineHeight: 1.4, color: 'var(--tj-read-taupe)', marginTop: 6, maxWidth: '58%' }}>
         {dek}
       </div>
     </div>
@@ -361,11 +368,7 @@ const ComingSoonPanel: React.FC<Omit<SoonPanelSpec, 'key'>> = ({ slot, placehold
 // The saturate rule is the homepage's own photo treatment ([&_img]:saturate-
 // [.85]), reapplied inline-style-fashion since these frames are built as
 // plain style objects rather than Tailwind classes. ────────────────────────
-const LESSONS_RESPONSIVE_STYLE = `
-  @media (max-width: 900px) {
-    .tj-craft-room { grid-template-columns: minmax(0,1fr) !important; gap: 48px !important; }
-    .tj-craft-rail { position: static !important; order: -1; }
-  }
+const LESSONS_RESPONSIVE_STYLE = `${readRoomCollapse('tj-craft-room', 'tj-craft-rail')}
   .tj-craft-photo img { filter: saturate(0.85); }
 `;
 
@@ -408,7 +411,7 @@ const LessonsIndex: React.FC = () => {
   );
 
   const piecesLabel = `${numberWord(liveCount)} ${liveCount === 1 ? 'piece' : 'pieces'}`;
-  const eyebrowLabel = soonCount > 0 ? `${piecesLabel} · ${numberWord(soonCount)} coming` : piecesLabel;
+  const eyebrowLabel = isOwner && soonCount > 0 ? `${piecesLabel} · ${numberWord(soonCount)} coming` : piecesLabel;
 
   // The rail shows only covers the viewer can open (a soon or draft row
   // never earns a photographed cover), lead first, in the order COVERS
@@ -434,32 +437,19 @@ const LessonsIndex: React.FC = () => {
       <style>{LESSONS_RESPONSIVE_STYLE}</style>
 
       {/* NAV: same chrome as the Read index, no back arrow, no owner toggle */}
-      <nav style={{ position: 'sticky', top: 0, zIndex: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: '13px clamp(18px,4vw,44px)', background: 'rgb(var(--tj-read-bg-rgb) / 0.72)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)', borderBottom: '1px solid rgb(var(--tj-read-gold-rgb) / 0.12)' }}>
-        <span style={{ fontFamily: F.display, fontWeight: 600, fontSize: 18, letterSpacing: '0.14em', textTransform: 'uppercase', color: C.ink }}>Teajia</span>
-        <span style={{ fontFamily: F.mono, fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: C.dim, whiteSpace: 'nowrap' }}>Read · Lessons</span>
-        <ProgressTrack progress={progress} />
-      </nav>
+      <ReadRoomBar room={ROOM.room} progress={progress} />
 
       <article style={{ position: 'relative', zIndex: 1 }}>
 
         <ReadShelves here="lessons" />
 
         {/* MASTHEAD */}
-        <header style={{ position: 'relative', maxWidth: 1240, margin: '0 auto', padding: 'clamp(54px,9vw,118px) clamp(24px,5vw,56px) clamp(34px,5vw,56px)', overflow: 'hidden' }}>
-          <div aria-hidden="true" style={{ position: 'absolute', top: '-12%', right: '-2%', fontFamily: F.cn, fontWeight: 200, fontSize: 'min(46vw,440px)', lineHeight: 1, color: 'rgb(var(--tj-read-gold-rgb) / 0.05)', pointerEvents: 'none', userSelect: 'none' }}>茶</div>
-          <div style={{ position: 'relative', maxWidth: 760 }}>
-            <div style={{ fontFamily: F.mono, fontSize: 11, letterSpacing: '0.42em', textTransform: 'uppercase', color: C.gold, marginBottom: 26 }}>
-              Lessons · {eyebrowLabel.toLowerCase()}
-            </div>
-            <h1 style={{ fontFamily: F.display, fontWeight: 500, fontSize: 'clamp(54px,10vw,124px)', lineHeight: 0.92, letterSpacing: '0.01em', color: 'var(--tj-read-cream)', margin: 0 }}>
-              The Work{' '}
-              <span style={{ fontStyle: 'italic', color: C.gold }}>of Tea</span>
-            </h1>
-            <p style={{ fontFamily: F.display, fontStyle: 'italic', fontWeight: 400, fontSize: 'clamp(19px,2.4vw,27px)', lineHeight: 1.45, color: 'var(--tj-read-taupe)', margin: '26px 0 0', maxWidth: 540 }}>
-              Everything I wish someone had given me when I started. Take what you need.
-            </p>
-          </div>
-        </header>
+        <ReadRoomMasthead
+          eyebrow={<>{ROOM.eyebrow} · {eyebrowLabel.toLowerCase()}</>}
+          title={ROOM.title}
+          italic={ROOM.italic}
+          lede={ROOM.lede}
+        />
 
         {/* WORKSHOP: two-column index + cover rail */}
         <div
@@ -468,7 +458,7 @@ const LessonsIndex: React.FC = () => {
           style={{
             maxWidth: 1240,
             margin: '0 auto',
-            padding: 'clamp(20px,3vw,40px) clamp(24px,5vw,56px) clamp(40px,6vw,80px)',
+            padding: 'clamp(1.25rem,3vw,2.5rem) clamp(1.5rem,5vw,3.5rem) clamp(2.5rem,6vw,5rem)',
             display: 'grid',
             gridTemplateColumns: 'minmax(0,1.55fr) minmax(0,1fr)',
             gap: 'clamp(36px,5vw,76px)',
@@ -478,15 +468,15 @@ const LessonsIndex: React.FC = () => {
           {/* LEFT: CONTENTS INDEX */}
           <section>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 16, marginBottom: 8 }}>
-              <span style={{ fontFamily: F.ui, fontSize: 10, fontWeight: 500, letterSpacing: '0.26em', textTransform: 'uppercase', color: C.dim }}>Contents</span>
-              <span style={{ flex: 1, height: 1, background: 'rgb(var(--tj-read-gold-rgb) / 0.18)' }} />
-              <span style={{ fontFamily: F.mono, fontSize: 10, letterSpacing: '0.1em', color: C.dim }}>{piecesLabel}</span>
+              <span style={READ_ROOM_LABEL}>Contents</span>
+              <span style={{ flex: 1, height: '0.0625rem', background: 'rgb(var(--tj-read-gold-rgb) / 0.18)' }} />
+              <span style={{ fontFamily: F.mono, fontSize: 'var(--fs-ui-11)', letterSpacing: '0.1em', color: C.dim }}>{piecesLabel}</span>
             </div>
             {groups.map((group) => (
               <LessonGroupBlock key={group.label} group={group} isOwner={isOwner} states={states} />
             ))}
             {!isOwner && visibleCount === 0 && (
-              <p style={{ fontFamily: F.display, fontStyle: 'italic', fontSize: 18, lineHeight: 1.55, color: C.dim, margin: '38px 2px 0', maxWidth: 460 }}>
+              <p style={{ fontFamily: F.display, fontStyle: 'italic', fontSize: 'var(--fs-ui-18)', lineHeight: 1.55, color: C.dim, margin: '38px 2px 0', maxWidth: 460 }}>
                 The lessons are being set up. Come back soon, the kettle is on.
               </p>
             )}
@@ -494,8 +484,8 @@ const LessonsIndex: React.FC = () => {
 
           {/* RIGHT: COVER RAIL (sticky) */}
           <aside className="tj-craft-rail" style={{ position: 'sticky', top: 88, display: railCovers.length > 0 ? 'block' : 'none' }}>
-            <div style={{ fontFamily: F.ui, fontSize: 10, fontWeight: 500, letterSpacing: '0.26em', textTransform: 'uppercase', color: C.dim, marginBottom: 18 }}>
-              Start here
+            <div style={{ ...READ_ROOM_LABEL, marginBottom: 18 }}>
+              {ROOM.rail}
             </div>
 
             {railCovers[0] && <LeadCover cover={railCovers[0]} />}
@@ -515,10 +505,9 @@ const LessonsIndex: React.FC = () => {
               </div>
             )}
 
-            {/* COMING SOON: an image of what will be built, then "coming
-                soon", never a link. */}
-            <div style={{ marginTop: 28 }}>
-              <div style={{ fontFamily: F.ui, fontSize: 10, fontWeight: 500, letterSpacing: '0.26em', textTransform: 'uppercase', color: C.dim, marginBottom: 14 }}>
+            {/* COMING SOON: what is being built, shown to its editors only. */}
+            {isOwner && <div style={{ marginTop: 28 }}>
+              <div style={{ fontFamily: F.ui, fontSize: 'var(--fs-ui-11)', fontWeight: 500, letterSpacing: '0.26em', textTransform: 'uppercase', color: C.dim, marginBottom: 14 }}>
                 Coming soon
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -536,11 +525,7 @@ const LessonsIndex: React.FC = () => {
                   );
                 })}
               </div>
-            </div>
-
-            <p style={{ fontFamily: F.display, fontStyle: 'italic', fontSize: 16, lineHeight: 1.5, color: C.dim, margin: '22px 2px 0' }}>
-              New pieces are set in type as they are finished. The contents hold them all.
-            </p>
+            </div>}
           </aside>
         </div>
 

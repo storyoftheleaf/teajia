@@ -33,10 +33,6 @@
         "text": "[Sheng](sheng:identity) is never given the quick fermentation of shou, so [it changes slowly in storage](sheng:aging), and the years it has been kept become part of its history. It was never pressed: a tight, large cake changes slowly, while [loose or small tea](sheng:pressing) changes sooner."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Young raw pu’er takes water a little off the boil, about 85 to 95°C, because hotter water draws out more of its bitterness; an aged one takes 95°C to boiling. A common start is about 7 grams to 100 ml and a quick rinse of a few seconds, then a first steep of ten to fifteen seconds, adding a few seconds each round. A good raw tea gives eight to ten cups or more."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged Sheng Pu’er",
@@ -63,10 +59,6 @@
     },
     {
       "claimId": "sheng:pressing",
-      "rev": 1
-    },
-    {
-      "claimId": "sheng:brewing",
       "rev": 1
     },
     {

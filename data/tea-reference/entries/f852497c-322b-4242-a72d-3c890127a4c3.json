@@ -31,10 +31,6 @@
         "text": "It is a rolled [oolong](oolong:definition), the partly oxidised tea that stands between green tea and red tea. Leaf rolled into balls is the common shape of [Taiwan oolong](taiwan-oolong:definition), whose plants and craft came over from Fujian."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Ball-rolled Taiwan oolong takes hot water, about 90 to 100°C, a fairly generous amount of leaf and short steeps; the balls open slowly and give many infusions. Roasted Dong Ding takes water from about 95°C to a full boil. Aged oolong takes very hot water, in a pot that holds its heat, clay above all. Oriental Beauty is the exception and takes cooler water, about 80 to 95°C."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "Taiwan oolong",
@@ -68,10 +64,6 @@
     },
     {
       "claimId": "taiwan-oolong:definition",
-      "rev": 1
-    },
-    {
-      "claimId": "taiwan-oolong:brewing",
       "rev": 1
     },
     {

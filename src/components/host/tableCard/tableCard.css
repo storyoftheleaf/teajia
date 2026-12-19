@@ -1,0 +1,300 @@
+/* The table card (TableCard.tsx): the tea space band look, the --tj-read-*
+   reader palette, one hairline weight, one easing. Sizes are --fs-ui-* steps. */
+
+:root { --htc-ease: cubic-bezier(0.16, 1, 0.3, 1); }
+
+.htc-card {
+  --htc-hair: rgb(var(--tj-read-gold-rgb) / 0.14);
+  --htc-keyline: rgb(var(--tj-read-gold-rgb) / 0.3);
+  --htc-tint: rgb(var(--tj-read-gold-rgb) / 0.16);
+  --htc-gold: var(--tj-gold, var(--tj-read-gold-default));
+  --htc-gold-lt: var(--tj-gold-lt, var(--tj-read-gold-lt-default));
+  position: relative;
+  border: 1px solid var(--htc-hair);
+  background: linear-gradient(170deg, var(--tj-read-card-from), var(--tj-read-card-to));
+  color: var(--tj-read-ink);
+}
+.htc-card button { color: inherit; text-align: left; }
+.htc-card :focus-visible { outline: 1px solid var(--htc-gold-lt); outline-offset: 3px; }
+
+/* ── The photograph and the words over it ─────────────────────────────── */
+.htc-photo { position: relative; height: var(--table-card-photo-h); overflow: hidden; }
+.htc-ph { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; filter: saturate(0.85); display: block; }
+.htc-drawn { background: linear-gradient(170deg, var(--tj-read-card-from), var(--tj-read-card-to)); }
+.htc-photo-drawing { position: absolute; inset: 44px 40px 72px; display: flex; align-items: center; }
+.htc-photo-drawing .tsb-dr, .htc-tile-drawing .tsb-dr { width: 100%; height: auto; }
+.htc-shade {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg,
+    rgb(var(--tj-read-bg-rgb) / 0.86) 0%, rgb(var(--tj-read-bg-rgb) / 0.45) 16%, rgb(var(--tj-read-bg-rgb) / 0.05) 36%,
+    rgb(var(--tj-read-bg-rgb) / 0.5) 58%, rgb(var(--tj-read-bg-rgb) / 0.96) 100%);
+}
+.htc-area {
+  position: absolute; top: 4px; left: 16px; width: 55%; height: var(--tap-min); display: flex; align-items: center;
+  background: none; border: 0; padding: 0;
+  font-family: var(--font-sans); font-size: var(--fs-ui-11); font-weight: 500; letter-spacing: 0.36em; text-transform: uppercase;
+  color: var(--htc-gold-lt);
+}
+.htc-area::placeholder { color: var(--htc-gold-lt); opacity: 0.75; }
+input.htc-area:focus { outline: none; border-bottom: 1px solid var(--htc-keyline); }
+.htc-other {
+  position: absolute; top: 4px; right: 6px; height: var(--tap-min); padding: 0 var(--space-2); display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--font-sans); font-size: var(--fs-ui-10); font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--tj-read-cream);
+}
+.htc-words { position: absolute; left: 16px; right: 16px; bottom: 10px; display: block; }
+.htc-name {
+  display: block; width: 100%; background: none; border: 0; padding: 0;
+  font-family: var(--font-display); font-weight: 500; font-size: var(--fs-ui-36); line-height: var(--lh-band-heading); letter-spacing: 0.01em;
+  color: var(--tj-read-cream); caret-color: var(--htc-gold-lt);
+}
+.htc-name::placeholder { font-style: italic; font-weight: 400; color: var(--htc-gold-lt); opacity: 0.85; }
+input.htc-name:focus { outline: none; }
+.htc-at { display: block; margin-top: 2px; font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-19); color: var(--tj-read-taupe); }
+
+/* ── The written lines ─────────────────────────────────────────────────── */
+.htc-line {
+  width: 100%; min-height: var(--table-card-line-h); display: grid; grid-template-columns: 30px minmax(0, 1fr) 16px; align-items: center; gap: 10px;
+  padding: var(--space-1) var(--space-4); border-top: 1px solid var(--htc-hair); background: none;
+}
+.htc-line-seats { display: block; padding-block: var(--space-3); }
+.htc-glyph { inline-size: 24px; block-size: 24px; display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.htc-glyph-door { inline-size: 28px; block-size: 26px; }
+.htc-glyph-moon svg { inline-size: 18px; block-size: 18px; }
+.htc-w { font-family: var(--font-display); font-size: var(--fs-ui-24); line-height: var(--lh-tight); color: var(--tj-read-cream); min-width: 0; }
+.htc-ask { font-style: italic; color: var(--htc-gold-lt); }
+.htc-w-tail { font-size: var(--fs-ui-18); color: var(--tj-read-taupe); }
+.htc-chev { inline-size: 12px; block-size: 12px; fill: none; stroke: var(--htc-gold); stroke-width: 1.2; transition: transform 500ms var(--htc-ease); }
+[aria-expanded="true"] > .htc-chev { transform: rotate(180deg); }
+.htc-other .htc-chev { stroke: var(--htc-gold-lt); }
+.htc-tray { padding: var(--space-1) var(--space-4) var(--space-4); }
+.htc-sun { fill: var(--htc-gold-lt); stroke: none; }
+
+/* ── The days, the hours, the doors ───────────────────────────────────── */
+.htc-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+.htc-day {
+  min-height: var(--table-card-day-h); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  border: 1px solid transparent; border-radius: 3px; background: none;
+  transition: background-color 300ms var(--htc-ease), border-color 300ms var(--htc-ease);
+}
+.htc-card .htc-day { text-align: center; }
+.htc-day-w { font-family: var(--font-sans); font-size: var(--fs-ui-9); letter-spacing: 0.14em; text-transform: uppercase; color: var(--tj-read-dim); }
+.htc-day-n { font-family: var(--font-display); font-size: var(--fs-ui-22); line-height: var(--lh-tight); color: var(--tj-read-ink); }
+.htc-day .htc-moon { inline-size: 11px; block-size: 11px; margin-top: 3px; }
+.htc-day[aria-pressed="true"], .htc-hour[aria-pressed="true"], .htc-door[aria-checked="true"] { border-color: var(--htc-gold); background: var(--htc-tint); }
+.htc-day[aria-pressed="true"] .htc-day-n, .htc-hour[aria-pressed="true"] b, .htc-door[aria-checked="true"] span { color: var(--tj-read-cream); }
+.htc-day[aria-pressed="true"] .htc-day-w { color: var(--htc-gold-lt); }
+.htc-moon-rim { fill: none; stroke: var(--htc-gold); stroke-width: 1; opacity: 0.7; vector-effect: non-scaling-stroke; }
+.htc-moon-lit { fill: var(--htc-gold-lt); stroke: none; }
+.htc-another {
+  position: relative; min-height: var(--tap-min); display: inline-flex; align-items: center; margin-top: 4px;
+  font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-18); color: var(--tj-read-taupe);
+  text-decoration: underline; text-decoration-color: var(--htc-keyline); text-underline-offset: 5px; cursor: pointer;
+}
+.htc-another input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; color-scheme: dark; }
+.htc-hours { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.htc-hour {
+  min-height: var(--space-12); display: flex; flex-direction: column; align-items: center; justify-content: center;
+  border: 1px solid var(--htc-hair); border-radius: 3px; background: none;
+  transition: background-color 300ms var(--htc-ease), border-color 300ms var(--htc-ease);
+}
+.htc-hour b { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-ui-20); line-height: var(--lh-tight); color: var(--tj-read-ink); }
+.htc-hour i { font-family: var(--font-display); font-size: var(--fs-ui-14); line-height: var(--lh-tight); color: var(--tj-read-dim); }
+.htc-doors { display: grid; gap: 8px; }
+.htc-door {
+  display: grid; grid-template-columns: 54px minmax(0, 1fr); align-items: center; gap: 14px; min-height: var(--table-card-door-h); padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
+  border: 1px solid var(--htc-hair); border-radius: 3px; background: none;
+  transition: background-color 400ms var(--htc-ease), border-color 400ms var(--htc-ease);
+}
+.htc-door .tsb-dr { inline-size: 54px; block-size: 50px; opacity: 0.75; }
+.htc-door[aria-checked="true"] .tsb-dr { opacity: 1; }
+.htc-door span { font-family: var(--font-display); font-size: var(--fs-ui-20); line-height: var(--lh-snug); color: var(--tj-read-ink); text-align: left; }
+.htc-door span i { display: block; margin-top: var(--space-1); font-size: var(--fs-ui-15); line-height: var(--lh-snug); color: var(--tj-read-taupe); }
+.htc-door-later { margin: 0; opacity: 0.5; }
+.htc-line-doors { display: block; padding-block: var(--space-3); }
+.htc-line-head { margin: 0 0 var(--space-2); font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-16); color: var(--tj-read-taupe); }
+.htc-seat-count { display: block; margin-top: var(--space-2); font-family: var(--font-display); font-size: var(--fs-ui-20); color: var(--tj-read-cream); }
+.htc-seat-n {
+  min-width: 1.2ch; max-width: 2.6ch; padding: 0; background: none; border: 0; border-bottom: 1px solid var(--htc-keyline); text-align: center;
+  font-family: var(--font-display); font-weight: 500; font-size: var(--fs-ui-28); color: var(--htc-gold-lt); caret-color: var(--htc-gold-lt);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.htc-card input.htc-seat-n:focus-visible { outline: none; box-shadow: none; animation: none; border-bottom-color: var(--htc-gold-lt); }
+.htc-round { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.htc-host-cup { display: inline-flex; align-items: flex-end; padding-right: var(--space-2); margin-right: var(--space-1); border-right: 1px solid var(--htc-hair); }
+.htc-cups .htc-cup-host { inline-size: 28px; block-size: 28px; }
+.htc-cup-host path:first-child { fill: var(--htc-gold); }
+
+/* The moon calendar: the month, its arrows, the new and full moon marked. */
+.htc-cal-head { display: grid; grid-template-columns: var(--tap-min) minmax(0, 1fr) var(--tap-min); align-items: center; margin-bottom: var(--space-2); }
+.htc-cal-month { text-align: center; font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-20); color: var(--tj-read-cream); }
+.htc-cal-step { display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; }
+.htc-card .htc-cal-step { text-align: center; }
+.htc-cal-step svg { inline-size: 12px; block-size: 12px; fill: none; stroke: var(--htc-gold-lt); stroke-width: 1.2; }
+.htc-cal-step:disabled { opacity: 0.3; }
+.htc-cal .htc-day-w { text-align: center; padding-bottom: var(--space-1); }
+.htc-cal .htc-day { position: relative; min-height: var(--table-card-cal-day-h); justify-content: flex-start; padding-top: var(--space-1); }
+.htc-day:disabled { opacity: 0.35; }
+.htc-day-full .htc-day-n, .htc-day-new .htc-day-n { color: var(--htc-gold-lt); }
+.htc-day-full .htc-moon { filter: drop-shadow(0 0 3px rgb(var(--tj-read-gold-rgb) / 0.7)); }
+.htc-day-new .htc-moon-rim { opacity: 1; stroke: var(--htc-gold-lt); }
+.htc-day-event { position: absolute; left: 0; right: 0; bottom: 3px; font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-12); line-height: var(--lh-tight); color: var(--htc-gold-lt); }
+
+/* ── The spaces ───────────────────────────────────────────────────────── */
+.htc-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-top: var(--space-3); }
+.htc-tile { position: relative; height: var(--table-card-tile-h); overflow: hidden; border: 1px solid var(--htc-hair); display: flex; align-items: flex-end; background: none; }
+.htc-tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(var(--tj-read-bg-rgb) / 0.1) 20%, rgb(var(--tj-read-bg-rgb) / 0.88) 100%); }
+.htc-tile[aria-pressed="true"] { border-color: var(--htc-gold-lt); }
+.htc-tile-drawing { position: absolute; inset: 14px 20px 34px; display: flex; align-items: center; }
+.htc-tile-name { position: relative; z-index: 1; padding: 0 var(--space-2) var(--space-2); font-family: var(--font-display); font-size: var(--fs-ui-19); line-height: var(--lh-tight); color: var(--tj-read-cream); }
+.htc-tile-owner { display: block; font-style: italic; font-size: var(--fs-ui-13); color: var(--tj-read-taupe); }
+.htc-tray-head { padding-top: var(--space-4); font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-15); color: var(--tj-read-taupe); }
+.htc-asks { padding: var(--space-2) var(--space-4) 0; font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-15); color: var(--htc-gold-lt); }
+
+/* ── The seats ────────────────────────────────────────────────────────── */
+.htc-seats { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: center; gap: 10px; }
+.htc-seats-mid { text-align: center; min-width: 0; }
+.htc-seats-cups { grid-column: 1 / -1; }
+.htc-cups { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; row-gap: 12px; }
+.htc-cups .tsb-dr { inline-size: 22px; block-size: 22px; flex: none; }
+.htc-sub { display: block; margin-top: var(--space-1); font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-16); color: var(--tj-read-taupe); }
+.htc-round {
+  width: var(--space-12); height: var(--space-12); border-radius: 50%; border: 1px solid var(--htc-keyline); background: none;
+  display: inline-flex; align-items: center; justify-content: center; transition: background-color 200ms ease, opacity 200ms ease;
+}
+.htc-card .htc-round { text-align: center; }
+.htc-round:active { background: var(--htc-tint); }
+.htc-round:disabled { opacity: 0.35; }
+.htc-round svg { inline-size: 16px; block-size: 16px; stroke: var(--htc-gold-lt); fill: none; stroke-width: 1.2; }
+.tsb-steam { stroke-dasharray: 16; stroke-dashoffset: 16; opacity: 0; }
+
+/* ── Sealed ───────────────────────────────────────────────────────────── */
+.htc-sealed-lines { padding: var(--space-1) var(--space-4) var(--space-3); }
+.htc-sealed-lines p {
+  display: flex; align-items: center; gap: 12px; margin: 0; padding: var(--space-2) 0; border-top: 1px solid var(--htc-hair);
+  font-family: var(--font-display); font-size: var(--fs-ui-22); line-height: var(--lh-snug); color: var(--tj-read-cream);
+}
+.htc-sealed-lines p:first-child { border-top: 0; }
+.htc-sealed-seats .htc-cups { justify-content: flex-start; flex: 0 1 auto; }
+.htc-sealed-seats span:last-child { font-style: italic; color: var(--tj-read-taupe); white-space: nowrap; }
+.htc-moon-word { margin-left: auto; white-space: nowrap; font-style: italic; font-size: var(--fs-ui-15); color: var(--htc-gold-lt); }
+.htc-cup-free { opacity: 0.35; }
+.steaming .htc-cup-free .tsb-steam { animation: none; }
+.htc-guest-doors { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: 0 var(--space-4) var(--space-4); position: relative; z-index: 1; }
+.htc-key { position: absolute; inset: 6px; inline-size: calc(100% - 12px); block-size: calc(100% - 12px); pointer-events: none; fill: none; stroke: var(--htc-gold-lt); stroke-width: 1; }
+.htc-key rect { vector-effect: non-scaling-stroke; }
+
+/* ── Motion: one easing, none under reduced motion ────────────────────── */
+@media (prefers-reduced-motion: no-preference) {
+  .htc-tray { animation: htc-tray 520ms var(--htc-ease) both; }
+  .htc-written { animation: htc-written 700ms var(--htc-ease) both; }
+  .htc-ph-in { animation: htc-fade 800ms var(--htc-ease) both; }
+  .htc-cup-new { animation: htc-cup 520ms var(--htc-ease) both; }
+  .steaming .tsb-steam { animation: htc-steam 3600ms ease-in-out infinite; }
+  .htc-key rect { stroke-dasharray: 1; stroke-dashoffset: 1; animation: htc-draw 1800ms var(--htc-ease) 300ms forwards; }
+  .htc-rise { animation: htc-rise 900ms var(--htc-ease) both; animation-delay: calc(var(--htc-i, 0) * 140ms + 200ms); }
+}
+@keyframes htc-tray { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@keyframes htc-written { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes htc-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes htc-cup { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
+@keyframes htc-steam { 0% { stroke-dashoffset: 16; opacity: 0; } 30% { opacity: 0.9; } 70% { stroke-dashoffset: 0; opacity: 0.6; } 100% { stroke-dashoffset: -16; opacity: 0; } }
+@keyframes htc-draw { to { stroke-dashoffset: 0; } }
+@keyframes htc-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* ── The page around the card ─────────────────────────────────────────── */
+.htc-page { max-width: 32rem; margin: 0 auto; padding: var(--space-4) var(--space-4) 0; }
+.htc-title { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-ui-40); line-height: 0.96; letter-spacing: 0.01em; color: var(--tj-read-cream); margin: 6px 8px 18px; }
+.htc-gi { font-style: italic; font-weight: 400; color: var(--tj-gold-lt, var(--tj-read-gold-lt-default)); }
+.htc-link {
+  display: block; width: 100%; min-height: var(--space-12); margin-top: 18px; padding: 0; text-align: left; background: none; border: 0;
+  border-bottom: 1px solid rgb(var(--tj-read-gold-rgb) / 0.3); overflow-wrap: anywhere;
+  font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-20); color: var(--tj-read-cream);
+}
+.htc-waiting { opacity: 0.45; }
+/* The name and the area are written on the photograph: a hairline, not a ring. */
+.htc-card input.htc-name:focus-visible, .htc-card input.htc-area:focus-visible { outline: none; box-shadow: none; }
+.htc-card input.htc-name:focus { border-bottom: 1px solid var(--htc-keyline); }
+
+/* ── The hour's end ─────────────────────────────────────────────────── */
+.htc-range .htc-line-head { margin-top: var(--space-1); }
+.htc-range-end { margin-top: var(--space-4); }
+.htc-ends { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* ── The plan (GatheringTiming.tsx): a few written lines, all optional ── */
+.htc-plan { display: grid; gap: var(--space-2); }
+.htc-moments { display: grid; margin: 0; padding: 0; list-style: none; }
+.htc-moment {
+  display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) var(--tap-min); gap: var(--space-2); align-items: center;
+  min-height: var(--space-12); border-bottom: 1px solid var(--htc-hair);
+}
+.htc-plan input { background: none; border: 0; padding: 0; color: var(--tj-read-ink); color-scheme: dark; min-height: var(--tap-min); }
+.htc-plan input:focus { outline: none; }
+.htc-plan input:focus-visible { box-shadow: 0 1px 0 var(--htc-gold-lt); animation: none; }
+.htc-clock {
+  position: relative; display: inline-flex; align-items: center; min-height: var(--tap-min); cursor: pointer;
+  font-family: var(--font-display); font-size: var(--fs-ui-20); color: var(--htc-gold-lt); font-variant-numeric: lining-nums tabular-nums;
+}
+.htc-clock-empty { font-style: italic; color: var(--tj-read-taupe); text-decoration: underline; text-decoration-color: rgb(var(--tj-read-gold-rgb) / 0.4); text-underline-offset: 5px; }
+.htc-plan .htc-clock input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.htc-clock:focus-within { box-shadow: 0 1px 0 var(--htc-gold-lt); }
+.htc-moment-words { font-family: var(--font-display); font-size: var(--fs-ui-20); }
+.htc-moment-words::placeholder { font-style: italic; color: var(--tj-read-taupe); }
+.htc-moment-off { display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; }
+.htc-moment-off svg { inline-size: 14px; block-size: 14px; stroke: var(--tj-read-taupe); fill: none; stroke-width: 1.2; }
+.htc-moment-add {
+  display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: var(--space-2); align-items: center; width: 100%;
+  min-height: var(--space-12); background: none; border: 0; border-bottom: 1px solid var(--htc-hair); padding: 0;
+  font-family: var(--font-display); font-size: var(--fs-ui-20); color: var(--htc-gold-lt);
+}
+.htc-moment-add i { color: var(--tj-read-taupe); }
+.htc-tick, .htc-plan-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); min-height: var(--space-12);
+  font-family: var(--font-display); font-size: var(--fs-ui-20); color: var(--tj-read-ink); cursor: pointer;
+}
+.htc-tick input { appearance: none; inline-size: var(--space-6); block-size: var(--space-6); min-height: 0; border: 1px solid var(--htc-keyline); border-radius: 3px; display: inline-grid; place-content: center; }
+.htc-plan .htc-tick input { min-height: 0; }
+.htc-tick input:checked { background: var(--htc-tint); border-color: var(--htc-gold-lt); }
+.htc-tick input:checked::after { content: ''; inline-size: 10px; block-size: 10px; border-radius: 2px; background: var(--htc-gold-lt); }
+
+/* ── Naming a tea space in the space tray ─────────────────────────────── */
+.htc-tile-write {
+  grid-column: 1 / -1; display: grid; gap: var(--space-2); padding: var(--space-3);
+  border: 1px solid var(--htc-gold-lt); background: var(--htc-tint);
+}
+.htc-tile-field {
+  min-height: var(--tap-min); background: none; border: 0; border-bottom: 1px solid var(--htc-keyline); padding: 0;
+  font-family: var(--font-display); font-size: var(--fs-ui-19); color: var(--tj-read-cream);
+}
+.htc-tile-field-name { font-size: var(--fs-ui-24); }
+.htc-tile-field::placeholder { font-style: italic; color: var(--tj-read-taupe); }
+.htc-card input.htc-tile-field:focus, .htc-card input.htc-tile-field:focus-visible { outline: none; box-shadow: none; animation: none; background: none; border-color: transparent; border-bottom-color: var(--htc-gold-lt); }
+.htc-tile-error { margin: 0; font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-15); color: var(--htc-gold-lt); }
+.htc-tile-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); }
+.htc-card .htc-tile-add { text-align: left; }
+
+/* ── Under the card: your tables, your spaces, the quiet doors ────────── */
+.htc-foot { margin-top: var(--space-8); }
+.htc-foot-head { margin: 0 0 var(--space-1); font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-18); color: var(--tj-read-taupe); }
+.htc-foot-list { margin: 0 0 var(--space-6); padding: 0; list-style: none; }
+.htc-foot-row {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-3); min-height: var(--space-12); padding: var(--space-2) 0;
+  border-bottom: 1px solid rgb(var(--tj-read-gold-rgb) / 0.14);
+  font-family: var(--font-display); font-size: var(--fs-ui-22); color: var(--tj-read-cream);
+}
+.htc-foot-row i { font-size: var(--fs-ui-16); color: var(--tj-read-taupe); }
+.htc-space-row { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: var(--space-3); align-items: center; padding: var(--space-2) 0; }
+.htc-space-ph { inline-size: 5rem; block-size: 3.75rem; object-fit: cover; display: block; border: 1px solid rgb(var(--tj-read-gold-rgb) / 0.14); }
+.htc-space-ph-drawn { display: flex; align-items: center; padding: 0 var(--space-1); }
+.htc-space-ph-drawn .tsb-dr { inline-size: 100%; block-size: auto; }
+.htc-space-words { display: grid; min-width: 0; font-family: var(--font-display); font-size: var(--fs-ui-22); line-height: var(--lh-snug); color: var(--tj-read-cream); }
+.htc-space-words i { font-size: var(--fs-ui-16); color: var(--tj-read-taupe); }
+.htc-space-words .htc-space-write { color: var(--tj-gold-lt, var(--tj-read-gold-lt-default)); text-decoration: underline; text-decoration-color: rgb(var(--tj-read-gold-rgb) / 0.4); text-underline-offset: 4px; }
+.htc-foot-doors { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
+.htc-foot-door {
+  min-height: var(--tap-min); padding: 0; background: none; border: 0; cursor: pointer;
+  font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-20); color: var(--tj-read-cream);
+  text-decoration: underline; text-decoration-color: rgb(var(--tj-read-gold-rgb) / 0.4); text-underline-offset: 6px;
+}
+.htc-foot-door:disabled { opacity: 0.5; }
+

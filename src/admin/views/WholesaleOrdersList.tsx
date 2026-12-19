@@ -2,7 +2,11 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api } from '../../lib/api';
 import { useAppStore, selectHasBundle } from '../../lib/store';
-import { TYPOGRAPHY_CLASSES } from '../../designTokens';
+import { CapsTabs } from '../../components/shared/CapsTabs';
+import { useStepParam } from '../../hooks/useStepParam';
+import { Figure, IndexFrame, IndexRow, Settled } from '../components/IndexRow';
+import { ActionWord, Trouble } from '../components/Sheet';
+import { Dot, NOTE, Waits } from '../components/sendType';
 import type { WholesaleOrderStatus, WholesaleOrderSummary } from '../../types';
 
 // ── WholesaleOrdersList: Surface 9 (index) per docs/NETWORK_UI_BRIEF.md ─────
@@ -10,7 +14,7 @@ import type { WholesaleOrderStatus, WholesaleOrderSummary } from '../../types';
 // /admin/network/wholesale
 // All orders where the caller is buyer or supplier.
 // Two filter dimensions: role (all / buyer / supplier) + state (open / closed).
-// Wine-list rhythm rows. No pills, no status badges, type and space only.
+// Rows in the shared index (IndexRow). No pills, no status badges, type and space only.
 // Sell bundle required.
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -33,47 +37,19 @@ function statusLabel(status: WholesaleOrderStatus): string {
   return status.toUpperCase();
 }
 
+/** Placeholder tile word for an order with no date; naming is Adrian's. */
+const TILE_ORDER = 'Order';
+
 function isClosedStatus(status: WholesaleOrderStatus): boolean {
   return status === 'received' || status === 'cancelled';
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Skeleton
-// ─────────────────────────────────────────────────────────────────────────────
-
 const SkeletonRow: React.FC = () => (
-  <div className="py-5 border-b border-tea-border animate-pulse">
-    <div className="h-[17px] w-2/3 bg-tea-surface rounded-[2px] mb-2" />
-    <div className="h-[12px] w-1/2 bg-tea-surface rounded-[2px] mb-2" />
-    <div className="h-[13px] w-2/5 bg-tea-surface rounded-[2px]" />
-  </div>
+  <li className="animate-pulse border-b border-tea-border px-3 py-4 last:border-b-0">
+    <div className="mb-2 h-4 w-2/3 rounded-md bg-tea-surface" />
+    <div className="h-3 w-1/2 rounded-md bg-tea-surface" />
+  </li>
 );
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Filter tab
-// ─────────────────────────────────────────────────────────────────────────────
-
-interface TabProps {
-  active: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-}
-
-const FilterTab: React.FC<TabProps> = ({ active, onClick, children }) => (
-  <button
-    type="button"
-    onClick={onClick}
-    className={`text-ui-14 transition-colors ${
-      active ? 'text-tea-gold' : 'text-tea-text-sec hover:text-tea-text'
-    }`}
-  >
-    {children}
-  </button>
-);
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Order row
-// ─────────────────────────────────────────────────────────────────────────────
 
 interface OrderRowProps {
   order: WholesaleOrderSummary;
@@ -81,19 +57,14 @@ interface OrderRowProps {
   onClick: () => void;
 }
 
+/** One order as a line of the shared index: the day it was sent, who it is with, its total, and where it stands. */
 const OrderRow: React.FC<OrderRowProps> = ({ order, callerAccountId, onClick }) => {
   const isBuyer = order.buyer_account_id === callerAccountId;
   const partnerName = isBuyer ? order.supplier_name : order.buyer_name;
-  const roleLabel = isBuyer ? 'Buying from' : 'Supplying to';
-
-  // Preview: first item name + overflow count
-  // WholesaleOrderSummary extends WholesaleOrder but doesn't carry item names,
-  // so we surface what we can from order metadata.
-  const dateLabel = formatDate(order.submitted_at ?? order.created_at);
-  const partnerLine = [
-    `${roleLabel} ${partnerName}`,
-    dateLabel,
-  ].filter(Boolean).join(' · ');
+  const when = order.submitted_at ?? order.created_at;
+  const date = when ? new Date(when) : null;
+  const dated = date && !isNaN(date.getTime()) ? date : null;
+  const dateLabel = formatDate(when);
 
   const totalLine = order.total_amount != null
     ? `${formatAmount(order.total_amount, order.currency)} total`
@@ -102,32 +73,21 @@ const OrderRow: React.FC<OrderRowProps> = ({ order, callerAccountId, onClick }) 
       : null;
 
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="w-full text-left py-5 border-b border-tea-border hover:bg-tea-surface/30 transition-colors group last:border-b-0"
-    >
-      {/* Tea name preview */}
-      <div className="font-display text-ui-17 text-tea-text leading-[1.3] mb-1">
-        {order.item_count === 1
-          ? `${order.item_count} tea`
-          : `${order.item_count} teas`}
-      </div>
-
-      {/* Role + partner + date */}
-      <div className="text-tea-text-sec text-ui-12 mb-1.5 leading-[1.5]">{partnerLine}</div>
-
-      {/* Total + status */}
-      {(totalLine || order.status) && (
-        <div className="flex items-baseline gap-2 flex-wrap text-ui-13 text-tea-text-sec">
-          {totalLine && <span className="font-mono">{totalLine}</span>}
-          {totalLine && order.status && <span aria-hidden>·</span>}
-          {order.status && (
-            <span className="text-ui-13 text-tea-text-sec">{statusLabel(order.status)}</span>
-          )}
-        </div>
-      )}
-    </button>
+    <IndexRow
+      day={dated ? String(dated.getDate()) : undefined}
+      word={dated ? undefined : TILE_ORDER}
+      caption={dated ? dated.toLocaleDateString(undefined, { month: 'short' }) : ''}
+      ground={isBuyer ? 'Sheng' : 'Oolong'}
+      lead={isBuyer ? 'Buying from' : 'Supplying to'}
+      name={partnerName}
+      note={<>{order.item_count === 1 ? '1 tea' : `${order.item_count} teas`}{dateLabel && <><Dot />{dateLabel}</>}</>}
+      figureUnder
+      figure={totalLine ? <Figure>{totalLine}</Figure> : undefined}
+      state={order.status
+        ? isClosedStatus(order.status) ? <Settled>{statusLabel(order.status)}</Settled> : <Waits>{statusLabel(order.status)}</Waits>
+        : undefined}
+      onToggle={onClick}
+    />
   );
 };
 
@@ -148,11 +108,13 @@ export const WholesaleOrdersList: React.FC<WholesaleOrdersListProps> = ({ embedd
   const accountId = useAppStore(s => s.activeAccountId ?? '');
   const navigate = useNavigate();
   const outerClass = embedded
-    ? 'px-4 md:px-6 max-w-[640px] mx-auto'
-    : 'px-4 md:px-6 pt-6 pb-nav-gap max-w-[640px] mx-auto';
+    ? 'mx-auto w-full max-w-6xl px-4 pb-nav-gap md:px-6'
+    : 'mx-auto w-full max-w-6xl px-4 pb-nav-gap pt-6 md:px-6';
 
-  const [roleFilter, setRoleFilter] = useState<RoleFilter>('all');
-  const [stateFilter, setStateFilter] = useState<StateFilter>('open');
+  const [roleParam, setRoleParam] = useStepParam('role', 'all');
+  const [stateParam, setStateParam] = useStepParam('state', 'open');
+  const roleFilter: RoleFilter = roleParam === 'buyer' || roleParam === 'supplier' ? roleParam : 'all';
+  const stateFilter: StateFilter = stateParam === 'closed' ? 'closed' : 'open';
   const [orders, setOrders] = useState<WholesaleOrderSummary[] | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -185,7 +147,7 @@ export const WholesaleOrdersList: React.FC<WholesaleOrdersListProps> = ({ embedd
   if (!hasSell) {
     return (
       <div className={outerClass}>
-        <p className="text-tea-text-sec italic text-ui-15 leading-[1.65]">
+        <p className={`${NOTE} text-ui-15`}>
           This page requires the Sell bundle. Ask your owner.
         </p>
       </div>
@@ -204,77 +166,54 @@ export const WholesaleOrdersList: React.FC<WholesaleOrdersListProps> = ({ embedd
 
   return (
     <div className={outerClass}>
-      {/* Header */}
-      <header className="mb-8">
-        <h1 className={`${TYPOGRAPHY_CLASSES.h2} text-tea-text mb-2`}>Wholesale</h1>
-        {subtitle && (
-          <p className="text-tea-text-sec italic text-ui-14 leading-[1.6]">{subtitle}</p>
+      <div className="max-w-[640px]">
+        <header className="flex flex-wrap items-baseline gap-x-4 pb-2 pt-6">
+          <h1 className="font-display text-ui-26 font-normal tracking-[0.02em] text-tea-text">Wholesale</h1>
+          {subtitle && <p className={`${NOTE} text-ui-13`}>{subtitle}</p>}
+        </header>
+
+        <div className="flex flex-wrap items-center justify-between gap-x-8 border-y border-tea-border">
+          <CapsTabs ariaLabel="Your role" active={roleFilter}
+            onChange={id => setRoleParam(id, { refine: true })} // history: refine
+            tabs={[{ id: 'all', label: 'All' }, { id: 'buyer', label: 'As buyer' }, { id: 'supplier', label: 'As supplier' }]} />
+          <CapsTabs ariaLabel="Open or closed" active={stateFilter}
+            onChange={id => setStateParam(id, { refine: true })} // history: refine
+            tabs={[{ id: 'open', label: 'Pending' }, { id: 'closed', label: 'Closed' }]} />
+        </div>
+
+        {error && <Trouble className="mt-4" onRetry={() => { void load(); }}>{error}</Trouble>}
+
+        {loading && orders === null && (
+          <IndexFrame className="mt-6 w-full">
+            <SkeletonRow />
+            <SkeletonRow />
+            <SkeletonRow />
+          </IndexFrame>
         )}
-      </header>
 
-      {/* Filter line */}
-      <div className="flex items-baseline gap-x-3 gap-y-2 flex-wrap mb-8">
-        {/* Role filters */}
-        <FilterTab active={roleFilter === 'all'} onClick={() => setRoleFilter('all')}>All</FilterTab>
-        <span className="text-tea-border" aria-hidden>·</span>
-        <FilterTab active={roleFilter === 'buyer'} onClick={() => setRoleFilter('buyer')}>As buyer</FilterTab>
-        <span className="text-tea-border" aria-hidden>·</span>
-        <FilterTab active={roleFilter === 'supplier'} onClick={() => setRoleFilter('supplier')}>As supplier</FilterTab>
+        {!loading && orders !== null && orders.length === 0 && (
+          <p className={`${NOTE} mt-6 text-ui-15`}>
+            No wholesale orders yet. Start one from a tea you carry, or from
+            the network catalog. The supplier sees it on submit.
+          </p>
+        )}
 
-        {/* Spacer */}
-        <span className="flex-1" aria-hidden />
+        {orders !== null && orders.length > 0 && (
+          <IndexFrame className="mt-6 w-full">
+            {orders.map(o => (
+              <OrderRow
+                key={o.id}
+                order={o}
+                callerAccountId={accountId}
+                onClick={() => navigate(`/admin/network/wholesale/${o.id}/timeline`)}
+              />
+            ))}
+          </IndexFrame>
+        )}
 
-        {/* State filters */}
-        <FilterTab active={stateFilter === 'open'} onClick={() => setStateFilter('open')}>Pending</FilterTab>
-        <span className="text-tea-border" aria-hidden>·</span>
-        <FilterTab active={stateFilter === 'closed'} onClick={() => setStateFilter('closed')}>Closed</FilterTab>
-      </div>
-
-      {/* Error */}
-      {error && (
-        <p className="text-tea-text-sec italic text-ui-14 mb-6 leading-[1.6]">{error}</p>
-      )}
-
-      {/* Skeletons */}
-      {loading && orders === null && (
-        <div>
-          <SkeletonRow />
-          <SkeletonRow />
-          <SkeletonRow />
+        <div className="mt-4">
+          <ActionWord onClick={() => navigate('/admin/network/wholesale/new')}>Start a new order →</ActionWord>
         </div>
-      )}
-
-      {/* Empty state */}
-      {!loading && orders !== null && orders.length === 0 && (
-        <p className="text-tea-text-sec italic text-ui-15 leading-[1.65]">
-          No wholesale orders yet. Start one from a tea you carry, or from
-          the network catalog. The supplier sees it on submit.
-        </p>
-      )}
-
-      {/* Order rows */}
-      {orders !== null && orders.length > 0 && (
-        <div>
-          {orders.map(o => (
-            <OrderRow
-              key={o.id}
-              order={o}
-              callerAccountId={accountId}
-              onClick={() => navigate(`/admin/network/wholesale/${o.id}/timeline`)}
-            />
-          ))}
-        </div>
-      )}
-
-      {/* Footer */}
-      <div className="mt-10 pt-4 border-t border-tea-border">
-        <button
-          type="button"
-          onClick={() => navigate('/admin/network/wholesale/new')}
-          className="text-ui-14 text-tea-text-sec hover:text-tea-gold transition-colors font-display tracking-[0.04em]"
-        >
-          Start a new order →
-        </button>
       </div>
     </div>
   );

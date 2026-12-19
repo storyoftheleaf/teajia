@@ -1,3 +1,4 @@
+import '../../../../styles/manage-rooms.css';
 import React from 'react';
 import { Button } from '../../../../components/shared/Button';
 
@@ -16,9 +17,11 @@ export type TeaPageSection = typeof TEA_PAGE_SECTIONS[number][0];
 
 export const teaSectionId = (section: TeaPageSection) => `tea-page-${section}`;
 
-/** The old room tabs, still sent by the Stock list's right-click menu, mapped to the part of the page they meant. */
+/** The old room tabs, still sent by the Stock list's right-click menu, mapped to the part of the page they meant;
+ *  a part's own name (sent by the Stock rail's short view) goes straight to it. */
 export const ROOM_TAB_TO_SECTION: Record<string, TeaPageSection> = {
   shelf: 'tea', details: 'tea', money: 'price', story: 'later', links: 'listed',
+  ...Object.fromEntries(TEA_PAGE_SECTIONS.map(([section]) => [section, section])),
 };
 
 export const sectionLabel = (section: TeaPageSection) =>
@@ -31,7 +34,7 @@ export function TeaJumpBar({ value, marked, onJump }: {
   onJump: (section: TeaPageSection) => void;
 }) {
   return <nav aria-label="Parts of this tea" data-testid="tea-page-jump" className="tea-page-jump">
-    {TEA_PAGE_SECTIONS.map(([id, label]) => <Button variant="plain" key={id} type="button" aria-current={value === id ? 'true' : undefined}
+    {TEA_PAGE_SECTIONS.map(([id, label]) => <Button variant="plain" key={id} type="button" data-section={id} aria-current={value === id ? 'true' : undefined}
       onClick={() => onJump(id)}>
       {label}{marked[id] && <span className="tea-page-mark"><span className="sr-only">, needs something</span></span>}
     </Button>)}
@@ -42,7 +45,7 @@ export function TeaSection({ section, title, aside, children }: {
   section: TeaPageSection; title?: string; aside?: React.ReactNode; children: React.ReactNode;
 }) {
   const name = title ?? sectionLabel(section);
-  return <section id={teaSectionId(section)} aria-label={name} className="tea-page-section">
+  return <section id={teaSectionId(section)} aria-label={name} data-section={section} className="tea-page-section">
     <div className="tea-page-head">
       <h4 className="font-display text-ui-22 text-admin-text leading-none">{name}</h4>
       {aside}
@@ -60,6 +63,24 @@ export function TeaLine({ label, children, className = '' }: { label: string; ch
 }
 
 export interface MissingItem { key: string; label: string; section: TeaPageSection }
+
+const MISSING_WORDS: Record<string, [string, TeaPageSection]> = {
+  classification: ['Choose the type', 'tea'], retail_price: ['Set a price', 'price'],
+  stock_amount: ['Count the stock', 'stock'], description: ['Write the description', 'later'],
+};
+
+/** What a tea still needs, each a jump to the part that fixes it: the panel's
+ *  "What's missing" and the Stock rail's short view read the same list.
+ *  `missing` is getTeaReadiness(product).missing. */
+export function teaMissingItems(product: { imageUrl?: string | null }, missing: readonly string[]): MissingItem[] {
+  const items: MissingItem[] = [];
+  if (!product.imageUrl) items.push({ key: 'photo', label: 'Add a photo', section: 'tea' });
+  for (const key of missing) {
+    const word = MISSING_WORDS[key];
+    if (word) items.push({ key, label: word[0], section: word[1] });
+  }
+  return items;
+}
 
 export function TeaMissing({ items, onJump }: { items: MissingItem[]; onJump: (section: TeaPageSection) => void }) {
   if (items.length === 0) return null;

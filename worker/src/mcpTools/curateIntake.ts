@@ -47,6 +47,7 @@ import { mergeProductTasting, readStoredTasting, tastingTermLabel, TASTING_TERM_
 import { tastingWithoutScores } from '../publicScores';
 import type { ToolAuth, ToolDefinition, ToolEnv, ToolHandler, ToolModule } from './registry';
 import { INVALID_TICKET, consumeTicket, issueTicket, previewEnvelope } from './tickets';
+import { wisdomEntryPrompt } from '../wisdomEntryPrompt';
 
 // ── Small readers ─────────────────────────────────────────────────────────────
 
@@ -457,7 +458,7 @@ function teaSummary(e: Record<string, any>) {
   const missing = teaMissing(e);
   return {
     id: e.id,
-    code: teaShortCode(e.vendor_code, e.vendor_tea_number),
+    code: teaShortCode(e.vendor_code, e.vendor_tea_number, e.category),
     name: e.name,
     vendor: e.vendor_name ?? null,
     vendor_id: e.vendor_id ?? null,
@@ -716,7 +717,10 @@ async function commitTeaWrite(env: ToolEnv, auth: ToolAuth, entryId: string, w: 
     const accepted = await env.curateReceipts.accept({ accountId: auth.accountId, userId: auth.userId, email: auth.userEmail }, arrival.id);
     const result = await accepted.json() as Record<string, unknown>;
     stock = accepted.ok
-      ? { received: true, product_id: result.product_id ?? null, ledger_id: result.ledger_id ?? null }
+      ? { received: true, product_id: result.product_id ?? null, ledger_id: result.ledger_id ?? null,
+          // A received purchase can be the door a new tea enters the shop by,
+          // so it carries the same entry prompt as create_tea and promote.
+          ...(typeof result.product_id === 'string' ? wisdomEntryPrompt(result.product_id, arrival.product_type) : {}) }
       : { received: false, arrival_id: arrival.id, error: result.error ?? 'arrival_acceptance_failed', note: 'The tea is saved and the arrival is waiting. Approve it with curate_approve_arrival.' };
   }
   const row = await entryById(env, auth, entryId);
@@ -744,7 +748,8 @@ async function commitTeaWrite(env: ToolEnv, auth: ToolAuth, entryId: string, w: 
 const typedCode = (vendor: string, account: string) => `(SELECT NULLIF(TRIM(vp.vendor_code), '') FROM curate_vendor_profiles vp WHERE vp.vendor_id = ${vendor} AND vp.account_id = ${account})`;
 const shortCode = (vendor: string, account: string) => `(SELECT sc.code FROM curate_vendor_short_codes sc WHERE sc.vendor_id = ${vendor} AND sc.account_id = ${account})`;
 const TEA_VENDOR = `COALESCE(NULLIF(tea_compass_entries.linked_customer_id, ''), NULLIF(tea_compass_entries.vendor_id, ''))`;
-const TEA_VENDOR_CODE = `COALESCE(${typedCode(TEA_VENDOR, 'tea_compass_entries.account_id')}, ${shortCode(TEA_VENDOR, 'tea_compass_entries.account_id')})`;
+/** A Curate tea's vendor code, read against a `tea_compass_entries` row in scope (also the invoice's eligible teas). */
+export const TEA_VENDOR_CODE = `COALESCE(${typedCode(TEA_VENDOR, 'tea_compass_entries.account_id')}, ${shortCode(TEA_VENDOR, 'tea_compass_entries.account_id')})`;
 const TEA_VENDOR_CODES_MATCH = `? IN (UPPER(${typedCode(TEA_VENDOR, 'tea_compass_entries.account_id')}), UPPER(${shortCode(TEA_VENDOR, 'tea_compass_entries.account_id')}))`;
 const VENDOR_CODE = `COALESCE(${typedCode('customers.id', 'customers.account_id')}, ${shortCode('customers.id', 'customers.account_id')})`;
 const VENDOR_CODES_MATCH = `? IN (UPPER(${typedCode('customers.id', 'customers.account_id')}), UPPER(${shortCode('customers.id', 'customers.account_id')}))`;
@@ -757,7 +762,7 @@ const toolFind: ToolHandler = async (env, auth, args) => {
   const code = q ? parseShortCode(q) : null;
   const like = q && !code ? `%${q.toLowerCase()}%` : null;
   const teaFilter = code
-    ? `AND ${TEA_VENDOR_CODES_MATCH}${code.tea != null ? ' AND vendor_tea_number = ?' : ''}`
+    ? `AND ${TEA_VENDOR_CODES_MATCH}${code.tea != null ? ` AND vendor_tea_number = ? AND COALESCE(category, 'tea') ${code.kind === 'O' ? "= 'teaware'" : "<> 'teaware'"}` : ''}`
     : like ? 'AND (LOWER(COALESCE(name, \'\')) LIKE ? OR LOWER(COALESCE(chinese_name, \'\')) LIKE ? OR LOWER(COALESCE(vendor_name, \'\')) LIKE ?)' : '';
   const teaBinds = code ? [code.vendor, ...(code.tea != null ? [code.tea] : [])] : like ? [like, like, like] : [];
   const teas = await env.DB.prepare(
@@ -1327,6 +1332,13 @@ export async function addTodo(env: ToolEnv, auth: ToolAuth, input: { text?: unkn
 /** Tick a to-do off for the app's existing Today list contract. */
 export async function markTodoDone(env: ToolEnv, auth: Pick<ToolAuth, 'accountId'>, todoId: string): Promise<boolean> {
   const r = await env.DB.prepare(`UPDATE curate_todos SET done_at = datetime('now') WHERE id = ? AND account_id = ? AND done_at IS NULL AND deleted_at IS NULL`)
+    .bind(todoId, auth.accountId).run();
+  return (r.meta?.changes ?? 0) > 0;
+}
+
+/** Undo a tick: the to-do is open again, as it was. */
+export async function markTodoOpen(env: ToolEnv, auth: Pick<ToolAuth, 'accountId'>, todoId: string): Promise<boolean> {
+  const r = await env.DB.prepare(`UPDATE curate_todos SET done_at = NULL WHERE id = ? AND account_id = ? AND done_at IS NOT NULL AND deleted_at IS NULL`)
     .bind(todoId, auth.accountId).run();
   return (r.meta?.changes ?? 0) > 0;
 }

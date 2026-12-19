@@ -1,4 +1,5 @@
 import type { FreightSourceKind } from '../lib/freightSource';
+import type { TeawareDetails } from '../types';
 import type { TeaType, TeaForm as WisdomTeaForm } from '../wisdom';
 
 // Non-tea categories (Teaware, Misc) plus the "type not yet set" sentinel are
@@ -81,6 +82,8 @@ export interface Product {
   lowStockThreshold: number;
   recheckStock?: boolean; // Flag to revisit stock count when unknown
   stockVerifiedAt?: string | null; // ISO timestamp of last physical stock verification
+  /** The day its writing was done to the schema (shared/needsYou/wisdomWrittenOn.json), or null. */
+  writtenOn?: string | null;
   description: string;
   tastingNotes: string[];
   imageUrl: string;
@@ -132,6 +135,8 @@ export interface Product {
   isCustomWisdom?: boolean; // True if manually edited
   showWisdom?: boolean; // Toggle to display on public card
   processingNotes?: string; // e.g. "Heavy charcoal roast over pine wood."
+  /** The narrowest kind under the type: aroma type, line or cultivar ("Zhi Lan Xiang, Jilong Kan line"). */
+  cultivar?: string;
   terroir?: string; // e.g. "High-altitude granite soils above 1200m, with dramatic day-night temperature swings."
   mood?: string; // e.g. "Grounding & Meditative"
   experience?: string; // e.g. "A deeply centering tea..."
@@ -142,6 +147,7 @@ export interface Product {
   capacityMl?: number; // Vessel capacity in ml
   teawareCategory?: 'pot' | 'cup' | 'tray' | 'storage' | 'accessory' | 'decorative';
   quantityUnits?: number; // Unit count (used instead of stockGrams for teaware)
+  teawareDetails?: TeawareDetails;
   moodTags?: string[];       // structured feeling/state term ids from taxonomy
   flavorTags?: string[];     // structured flavor term ids from taxonomy
   tasting?: TastingData;
@@ -357,6 +363,8 @@ export interface Customer {
   vendorCode?: string;
   /** The vendor's automatic V code (migration 0155); finds the vendor too. */
   vendorShortCode?: string;
+  /** The vendor's name in Chinese (migration 0035), as on their card or shop sign. */
+  chinese_name?: string;
   face_photo?: string;
   /** The whole photo the face was cut from, for reframing (migration 0153). */
   face_photo_original?: string;
@@ -385,3 +393,72 @@ export type {
   ArticleBlock,
   DbArticle,
 } from '../types';
+
+/** One invoice or collection link sent, in a list: worker/src/sendRecords.ts. */
+export interface SendSummary {
+  kind: 'invoice' | 'collection';
+  id: string;
+  title: string;
+  to: string | null;
+  sent_at: string | null;
+  live: boolean;
+  teas: number;
+  total_usd: number | null;
+  payment_status: string | null;
+  opened_times: number;
+  first_opened_at: string | null;
+  last_opened_at: string | null;
+  teas_opened: number;
+  counted_before: number;
+  orders: number;
+  /** A collection link's own address; an invoice's is minted when copied. */
+  link: string | null;
+  collection_id: string | null;
+  /** The invoice's status (Draft, Pending, Filled, Void); null for a link. */
+  status: string | null;
+  payment_reported: boolean;
+}
+
+/** One send in full: who, when, what, and what the person did with it. */
+export interface SendRecord {
+  kind: 'invoice' | 'collection';
+  id: string;
+  title: string;
+  to: string | null;
+  sent_at: string | null;
+  link: string | null;
+  live: boolean;
+  teas: Array<{
+    product_id: string | null;
+    name: string;
+    amount: string | null;
+    price_usd: number | null;
+    times_opened: number;
+    saved_by: string[];
+    tasted_by: Array<{ name: string; at: string | null }>;
+    ordered: boolean;
+  }>;
+  opens: {
+    times: number;
+    visitors: number;
+    first_at: string | null;
+    last_at: string | null;
+    signed_in: string[];
+    by_you: number;
+    counted_before: { times: number; last_at: string | null } | null;
+  };
+  kept_by: Array<{ name: string; at: string | null }>;
+  money: {
+    subtotal_usd: number;
+    discount_percent: number | null;
+    discount_usd: number;
+    shipping_usd: number;
+    total_usd: number;
+    paid_usd: number;
+    claimed_usd: number;
+    payment_status: string | null;
+    payments: Array<{ amount_usd: number; status: string; by: string; method: string | null; claimed_at: string | null; confirmed_at: string | null }>;
+  } | null;
+  orders: Array<{ id: string; invoice_number: string | null; created_at: string | null; status: string | null; payment_status: string | null; total_usd: number }>;
+  status: string | null;
+}

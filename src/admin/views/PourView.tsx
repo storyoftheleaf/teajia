@@ -4,39 +4,85 @@
 // can be named, placed and sent afterwards. The worker side is
 // worker/src/pourSit.ts.
 //
+// Given a table (`tableId`, the page at /account/host/:id?pour=1), the same page
+// pours into that table: the table is the sit, its teas are the table's own
+// tea list, and the shelves are the ones that host may pour from
+// (worker/src/tablePour.ts). There is no day to choose and nothing to send:
+// the table has its own page for that.
+//
 // Steps live in the address (CLAUDE.md, "Back and forward"): `tea` is the
 // number pad open on one tea, `sit` is the sit's own sheet. Day, kind, search
 // and order refine in place.
-import React, { useEffect, useMemo, useState } from 'react';
-import { Delete, Share2 } from 'lucide-react';
-import { API_URL, authedFetch } from '../../lib/api';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowDown, ArrowUp, Delete, Share2 } from 'lucide-react';
+import { moveKey } from '../../components/shared/useDragReorder';
+import { Link } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
+import { API_URL, ApiError, authedFetch } from '../../lib/api';
+import { notifyCommerceChanged } from '../../lib/refreshCommerce';
 import { mediaUrl } from '../../lib/mediaUrl';
-import { useAppStore } from '../../lib/store';
 import { TYPOGRAPHY_CLASSES, getTeaLedgerTones } from '../../designTokens';
 import { useTheme } from '../../context/ThemeContext';
 import { useStepParam } from '../../hooks/useStepParam';
 import { useAdminBack } from '../hooks/useAdminBack';
+import { selectIsOwnerTier, useAppStore } from '../../lib/store';
+import { PourersSheet } from '../components/PourersSheet';
+import { hostTableQueryKey } from '../../components/host/hostTableParts';
 import { BottomSheet } from '../../components/shared/BottomSheet';
 import { Button } from '../../components/shared/Button';
-import { addKey, byPrice, gramsOf, kindCounts, localDay, pricePerGram, matchesTea, namedKindsFrom, sitForDay, type NamedKind, type PourSit, type PourTea } from './pourPage';
+import { addKey, byPrice, gramsOf, groupCounts, leafPhotoOf, localDay, pricePerGram, matchesTea, namedKindsFrom, namedWithin, sitForDay, type NamedKind, type PouredTea, type PourGrouping, type PourSit, type PourTea } from './pourPage';
+// Fills the Wisdom data before this screen draws (wisdomData.ts).
+import '../../wisdom/reference/wisdomDataEager';
 
 type Place = { id: string; name: string; space: boolean; sat: boolean };
+type PendingAction = {
+  key: string; productId: string | null; label: string;
+} & (
+  { method: 'POST'; path: ''; padId: string; placeId: string; body: { grams: number | null; product_id?: string; name?: string; date?: string; timezone?: string; sit_id?: string } }
+  | { method: 'DELETE'; path: string; body: { pour_id?: string | null } }
+);
 
-const api = (path: string, init?: RequestInit) => authedFetch(`${API_URL}/api/admin/pour${path}`, { reportIncident: false, ...init });
-const send = (method: string, path: string, body?: unknown) =>
-  api(path, { method, headers: { 'Content-Type': 'application/json' }, body: body === undefined ? undefined : JSON.stringify(body) });
-const grams = (value: number | null) => (value === null ? '' : `${value} g`);
-
-export default function PourView() {
-  const accountId = useAppStore(state => state.activeAccountId);
-  return <PourShelf key={accountId} />;
+function readPendingAction(slot: string): PendingAction | null {
+  try {
+    return JSON.parse(sessionStorage.getItem(slot) ?? 'null') as PendingAction | null;
+  } catch {
+    return null;
+  }
 }
 
-function PourShelf() {
+/** The pour doors of the shop, or of one table of the host's own. */
+function pourDoors(tableId?: string) {
+  const base = tableId ? `/api/me/tables/${encodeURIComponent(tableId)}/pour` : '/api/admin/pour';
+  const api = (path: string, init?: RequestInit) => authedFetch(`${API_URL}${base}${path}`, { reportIncident: false, ...init });
+  const send = (method: string, path: string, body?: unknown, key?: string) =>
+    api(path, { method, headers: { 'Content-Type': 'application/json', ...(key ? { 'Idempotency-Key': key } : {}) },
+      body: body === undefined ? undefined : JSON.stringify(body) });
+  return { api, send };
+}
+type Doors = ReturnType<typeof pourDoors>;
+const grams = (value: number | null) => (value === null ? '' : `${value} g`);
+
+export default function PourView({ tableId }: { tableId?: string } = {}) {
+  const accountId = useAppStore(state => state.activeAccountId);
+  const userEmail = useAppStore(state => state.authUser?.email);
+  const slot = `teajia-pour:${JSON.stringify([userEmail, accountId, tableId])}`;
+  return <PourShelf key={slot} slot={slot} tableId={tableId} />;
+}
+
+function PourShelf({ tableId, slot }: { tableId?: string; slot: string }) {
+  const { api, send } = useMemo(() => pourDoors(tableId), [tableId]);
+  const tablePath = tableId ? `/account/host/${encodeURIComponent(tableId)}` : null;
+  const ownsShop = useAppStore(selectIsOwnerTier);
+  const queryClient = useQueryClient();
+  const [pourersOpen, setPourersOpen] = useStepParam('pourers');
   const today = useMemo(() => localDay(new Date()), []);
   const timezone = useMemo(() => Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC', []);
   const [day, setDay] = useStepParam('day', today);
   const [kind, setKind] = useStepParam('kind');
+  // The first screen by the shop's types or by supplier; a named kind (Liu Bao) is chosen inside a type.
+  const [byParam, setBy] = useStepParam('by', 'type');
+  const by: PourGrouping = byParam === 'supplier' && !tableId ? 'supplier' : 'type';
+  const [within, setWithin] = useStepParam('within');
   const [query, setQuery] = useStepParam('q');
   const { theme } = useTheme();
   const [order, setOrder] = useStepParam('order', 'price');
@@ -44,19 +90,39 @@ function PourShelf() {
   const [sheet, setSheet] = useStepParam('sit');
   // Opened from a tea space: the sit made or poured into here is placed there, unless it already has a place.
   const [placeId] = useStepParam('place');
-  const back = useAdminBack('/admin/pour');
+  // Opened from a session's own page: pours go into that session until another sit is chosen.
+  const [sessionId] = useStepParam('session');
+  const back = useAdminBack(tablePath ? `${tablePath}?pour=1` : '/admin/pour');
 
   const [teas, setTeas] = useState<PourTea[] | null>(null);
   const [sits, setSits] = useState<PourSit[]>([]);
   const [chosenSit, setChosenSit] = useState<string | null>(null);
+  // The tea just poured, said once on the sit: guests see the sit's teas in this order.
+  const [justPoured, setJustPoured] = useState<{ name: string; at: number } | null>(null);
   const [failed, setFailed] = useState('');
   const [busy, setBusy] = useState(false);
+  const saving = useRef(false);
+  const [pending, setPending] = useState(() => readPendingAction(slot));
+  const remember = (action: PendingAction | null) => {
+    setPending(action);
+    try {
+      if (action) sessionStorage.setItem(slot, JSON.stringify(action));
+      else sessionStorage.removeItem(slot);
+    } catch {
+      // The action stays available on this screen when browser storage is blocked.
+    }
+  };
 
   useEffect(() => {
     let live = true;
-    api('/teas').then(result => { if (live) setTeas(result.teas); }, () => { if (live) setFailed('The shelf could not be read.'); });
+    // A table answers with its shelves and itself in one read.
+    api(tableId ? '' : '/teas').then(result => {
+      if (!live) return;
+      setTeas(result.teas);
+      if (tableId && result.sit) setSits([result.sit]);
+    }, () => { if (live) setFailed('The shelf could not be read.'); });
     return () => { live = false; };
-  }, []);
+  }, [api, tableId]);
   // The kinds a family holds (Liu Bao inside Dark) come from the Wisdom Base, read after the shelf is showing.
   const [named, setNamed] = useState<NamedKind[]>([]);
   useEffect(() => {
@@ -67,60 +133,122 @@ function PourShelf() {
     return () => { live = false; };
   }, []);
   useEffect(() => {
+    if (tableId) return undefined;
     let live = true;
     setChosenSit(null);
     api(`/sits?date=${encodeURIComponent(day)}`).then(result => { if (live) setSits(result.sits); }, () => { if (live) setSits([]); });
     return () => { live = false; };
-  }, [day]);
+  }, [day, api, tableId]);
 
   const daySits = sits.filter(sit => sit.date.slice(0, 10) === day);
-  const sit = daySits.find(one => one.id === chosenSit) ?? sitForDay(sits, day);
+  const sit = tableId ? sits[0] ?? null : daySits.find(one => one.id === (chosenSit ?? sessionId)) ?? sitForDay(sits, day);
   const keep = (next: PourSit | null) => {
+    // The table's own page lists these teas: it reads them again when it is next opened.
+    if (tableId) void queryClient.invalidateQueries({ queryKey: hostTableQueryKey(tableId) });
     if (!next) return;
     setSits(current => (current.some(one => one.id === next.id) ? current.map(one => (one.id === next.id ? next : one)) : [next, ...current]));
     setChosenSit(next.id);
   };
-  const placed = async (next: PourSit): Promise<PourSit> => {
-    if (!placeId || next.place) return next;
-    return send('PUT', `/sits/${encodeURIComponent(next.id)}`, { place_id: placeId }).then(result => result.sit as PourSit, () => next);
+  const placed = async (next: PourSit, requestedPlace = placeId): Promise<PourSit> => {
+    if (!requestedPlace || next.place) return next;
+    return send('PUT', `/sits/${encodeURIComponent(next.id)}`, { place_id: requestedPlace }).then(result => result.sit as PourSit, () => next);
   };
   const guard = async (work: () => Promise<void>) => {
-    if (busy) return;
+    if (saving.current) return;
+    saving.current = true;
     setBusy(true);
     setFailed('');
-    try { await work(); } catch (reason) { setFailed(reason instanceof Error ? reason.message : 'That did not save. Try again.'); } finally { setBusy(false); }
+    try { await work(); } catch (reason) { setFailed(reason instanceof Error ? reason.message : 'That did not save. Try again.'); } finally { saving.current = false; setBusy(false); }
   };
 
+  // A type's tile wears its dry leaf under a light veil of the page; other tiles keep the type's colour wash.
+  const tileLook = (type: string | null): React.CSSProperties | undefined => {
+    if (!type) return undefined;
+    const photo = leafPhotoOf(type);
+    const wash = getTeaLedgerTones(type, theme).wash;
+    return photo
+      ? { backgroundImage: `linear-gradient(rgb(var(--tea-bg-rgb) / 0.22), rgb(var(--tea-bg-rgb) / 0.22)), url(${photo})`, backgroundSize: 'cover', backgroundPosition: 'center' }
+      : { backgroundImage: `linear-gradient(to bottom right, ${wash}, transparent 70%)` };
+  };
   const pouredTotal = Math.round((sit?.teas ?? []).reduce((sum, one) => sum + (one.grams ?? 0), 0) * 10) / 10;
-  const kinds = useMemo(() => kindCounts(teas ?? [], named), [teas, named]);
-  // The kinds are the first screen; a kind, or words in the search, opens the teas.
+  const kinds = useMemo(() => groupCounts(teas ?? [], by), [teas, by]);
+  // The groups are the first screen; a group, or words in the search, opens the teas.
   const inside = Boolean(kind) || Boolean(query.trim());
+  const inGroup = useMemo(() => (teas ?? []).filter(tea => matchesTea(tea, { by, group: kind }, '', named)), [teas, by, kind, named]);
+  const withinKinds = useMemo(() => (kind ? namedWithin(inGroup, named) : []), [kind, inGroup, named]);
   const shown = useMemo(() => {
-    const list = (teas ?? []).filter(tea => matchesTea(tea, kind, query, named));
+    const list = (teas ?? []).filter(tea => matchesTea(tea, { by, group: kind, within }, query, named));
     if (order === 'name') return [...list].sort((a, b) => a.name.localeCompare(b.name));
     return order === 'newest' ? list : byPrice(list);
-  }, [teas, kind, query, order, named]);
+  }, [teas, by, kind, within, query, order, named]);
   const tea = teaId === 'name' ? null : (teas ?? []).find(one => one.id === teaId) ?? null;
   const typedName = query.trim();
 
-  const pour = (weight: number | null) => guard(async () => {
-    const body = {
-      date: day, timezone, sit_id: sit?.id, grams: weight,
-      ...(tea ? { product_id: tea.id } : { name: typedName }),
-    };
-    const result = await send('POST', '', body);
-    keep(await placed(result.sit));
-    if (tea && weight !== null) {
-      const left = result.sit.teas.find((one: { id: string }) => one.id === result.poured)?.stock_grams;
-      setTeas(current => (current ?? []).map(one => (one.id === tea.id && typeof left === 'number' ? { ...one, stock_grams: left } : one)));
+  const submitAction = (action: PendingAction) => guard(async () => {
+    remember(action);
+    let result;
+    try {
+      result = await send(action.method, action.path, action.body, action.key);
+    } catch (reason) {
+      // A server refusal is final. A lost or incomplete response may hide a
+      // committed write, so hold the original request until it can be replayed.
+      if (reason instanceof ApiError && reason.status >= 400 && reason.status < 500 && ![408, 429].includes(reason.status)) remember(null);
+      throw reason;
     }
-    back();
+    remember(null);
+    if (action.productId) notifyCommerceChanged(undefined, false, [action.productId]);
+    if (action.method === 'POST') {
+      if (result.sit) keep(tableId ? result.sit : await placed(result.sit, action.placeId));
+      if (result.sit) setJustPoured({ name: action.label, at: (result.sit as PourSit).teas.length });
+      if (teaId === action.padId) back();
+    } else {
+      keep(result.sit);
+    }
+    // Read the shelf after acknowledgement: a replay can arrive after another
+    // pour or a take back, so the original serving may no longer be listed.
+    await api(tableId ? '' : '/teas').then(
+      fresh => setTeas(fresh.teas),
+      () => setFailed('Saved. The shelf could not be refreshed.'),
+    );
   });
-  const takeBack = (menuId: string) => guard(async () => {
-    const result = await send('DELETE', `/${encodeURIComponent(menuId)}`);
-    keep(result.sit);
-    setTeas((await api('/teas')).teas);
-  });
+  const pour = (weight: number | null) => {
+    if (pending || !teaId) return;
+    void submitAction({
+      key: crypto.randomUUID(), method: 'POST', path: '', padId: teaId, placeId, productId: tea?.id ?? null, label: tea?.name ?? typedName,
+      body: {
+        ...(tableId ? {} : { date: day, timezone, sit_id: sit?.id }), grams: weight,
+        ...(tea ? { product_id: tea.id } : { name: typedName }),
+      },
+    });
+  };
+  // Put a tea earlier or later in the order the sit drank them; guests' cards follow.
+  const move = (index: number, step: -1 | 1) => {
+    if (!sit || pending || tableId) return;
+    const ids = sit.teas.map(one => one.id);
+    const target = index + step;
+    if (target < 0 || target >= ids.length) return;
+    // moveKey places before the slot named, so one later is two slots on.
+    const order = moveKey(ids, ids[index], step === 1 ? index + 2 : target);
+    void guard(async () => keep((await send('PUT', `/sits/${encodeURIComponent(sit.id)}`, { order })).sit));
+  };
+  const takeBack = (poured: PouredTea) => {
+    if (pending) return;
+    void submitAction({
+      key: crypto.randomUUID(), method: 'DELETE', path: `/${encodeURIComponent(poured.id)}`,
+      body: { pour_id: poured.pour_id }, productId: poured.product_id, label: poured.name,
+    });
+  };
+  const padOpen = Boolean(teaId) && (Boolean(tea) || (teaId === 'name' && Boolean(typedName)));
+  const recovery = (compact = false) => pending && (
+    <div className="flex flex-wrap items-center justify-between gap-2" role="status">
+      <span className={TYPOGRAPHY_CLASSES.bodyLight}>
+        {busy ? 'Saving…' : 'Waiting for confirmation'}
+        {!compact && ` · ${pending.method === 'POST' ? 'Pour' : 'Take back'} ${pending.label}`}
+        {pending.method === 'POST' && pending.body.grams ? ` · ${pending.body.grams} g` : ''}
+      </span>
+      {!busy && <Button type="button" variant="secondary" className="tap-target" onClick={() => void submitAction(pending)}>Retry</Button>}
+    </div>
+  );
   const openSit = () => guard(async () => {
     if (!sit) keep(await placed((await send('POST', '/sits', { date: day, timezone })).sit));
     setSheet('open');
@@ -131,11 +259,20 @@ function PourShelf() {
       <div className="mx-auto flex w-full max-w-4xl flex-col gap-4 py-3">
         <header className="flex flex-wrap items-end justify-between gap-3">
           <h1 className={TYPOGRAPHY_CLASSES.h1}>Pour</h1>
-          <label className="flex items-center gap-2">
-            <span className={TYPOGRAPHY_CLASSES.label}>Day</span>
-            <input type="date" value={day} aria-label="Day of the sit" className="btn-field"
-              onChange={event => setDay(event.target.value || today, { refine: true })} />
-          </label>
+          {tablePath ? (
+            <Link to={tablePath} className="btn-secondary btn-sm tap-target">The table</Link>
+          ) : (
+            <div className="flex flex-wrap items-end gap-2">
+              {ownsShop && (
+                <Button type="button" variant="quiet" size="sm" className="tap-target" onClick={() => setPourersOpen('open')}>Who pours</Button>
+              )}
+              <label className="flex items-center gap-2">
+                <span className={TYPOGRAPHY_CLASSES.label}>Day</span>
+                <input type="date" value={day} aria-label="Day of the sit" className="btn-field"
+                  onChange={event => setDay(event.target.value || today, { refine: true })} />
+              </label>
+            </div>
+          )}
         </header>
 
         <section aria-label="This sit" className="rounded-md border border-tea-border bg-tea-surface p-3">
@@ -151,13 +288,20 @@ function PourShelf() {
                 </div>
               )}
             </div>
-            <Button type="button" variant={sit?.teas.length ? 'primary' : 'secondary'} className="tap-target" disabled={busy}
-              icon={<Share2 size={16} strokeWidth={1.75} aria-hidden />} onClick={openSit}>
-              Send this sit
-            </Button>
+            {!tableId && (
+              <Button type="button" variant={sit?.teas.length ? 'primary' : 'secondary'} className="tap-target" disabled={busy}
+                icon={<Share2 size={16} strokeWidth={1.75} aria-hidden />} onClick={openSit}>
+                Send this sit
+              </Button>
+            )}
           </div>
+          {sit && justPoured && sit.teas.some(one => one.name === justPoured.name) && (
+            <p role="status" className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-2`}>
+              {justPoured.name} is tea {justPoured.at} at this sit. Guests see the teas in this order.
+            </p>
+          )}
           {sit && sit.teas.length > 0 && (
-            <details className="mt-2">
+            <details className="mt-2" open={Boolean(justPoured) || undefined}>
               <summary className={`${TYPOGRAPHY_CLASSES.bodyLight} tap-target cursor-pointer text-tea-text-sec`}>
                 {sit.teas.length} {sit.teas.length === 1 ? 'tea' : 'teas'} poured{pouredTotal > 0 ? `, ${pouredTotal} g` : ''}
               </summary>
@@ -165,12 +309,20 @@ function PourShelf() {
               {sit.teas.map((poured, index) => (
                 <li key={poured.id} className="flex flex-wrap items-center gap-2 py-2">
                   <span className={`${TYPOGRAPHY_CLASSES.bodyLight} w-5 shrink-0 text-tea-text-sec`}>{index + 1}</span>
-                  <span className={`${TYPOGRAPHY_CLASSES.body} min-w-0 flex-1 break-words`}>{poured.name}</span>
+                  <span className={`${TYPOGRAPHY_CLASSES.body} min-w-32 flex-1 break-words`}>{poured.name}</span>
                   <span className={`${TYPOGRAPHY_CLASSES.mono} text-tea-text-sec`}>
                     {grams(poured.grams)}{poured.short ? ', more than the shelf held' : ''}
                   </span>
-                  <Button type="button" variant="quiet" size="sm" className="tap-target" disabled={busy || !poured.can_take_back}
-                    aria-label={`Take back ${poured.name}`} onClick={() => takeBack(poured.id)}>Take back</Button>
+                  {!tableId && sit.teas.length > 1 && (
+                    <span className="flex shrink-0 gap-1">
+                      <Button type="button" variant="quiet" size="sm" className="tap-target" disabled={busy || Boolean(pending) || index === 0}
+                        aria-label={`Move ${poured.name} earlier`} onClick={() => move(index, -1)}><ArrowUp size={16} aria-hidden /></Button>
+                      <Button type="button" variant="quiet" size="sm" className="tap-target" disabled={busy || Boolean(pending) || index === sit.teas.length - 1}
+                        aria-label={`Move ${poured.name} later`} onClick={() => move(index, 1)}><ArrowDown size={16} aria-hidden /></Button>
+                    </span>
+                  )}
+                  <Button type="button" variant="quiet" size="sm" className="tap-target" disabled={busy || Boolean(pending) || !poured.can_take_back}
+                    aria-label={`Take back ${poured.name}`} onClick={() => takeBack(poured)}>Take back</Button>
                   {!poured.can_take_back && (
                     <span className={`${TYPOGRAPHY_CLASSES.bodyLight} text-tea-text-sec`}>Stock access needed to take back</span>
                   )}
@@ -181,7 +333,8 @@ function PourShelf() {
           )}
         </section>
 
-        {failed && <p role="alert" className={TYPOGRAPHY_CLASSES.body}>{failed}</p>}
+        {!padOpen && !pending && failed && <p role="alert" className={TYPOGRAPHY_CLASSES.body}>{failed}</p>}
+        {!padOpen && recovery()}
 
         <div className="flex flex-col gap-2">
           <input type="search" value={query} placeholder="Find a tea" aria-label="Find a tea"
@@ -189,15 +342,24 @@ function PourShelf() {
         </div>
 
         {teas === null && !failed && <p role="status" className={TYPOGRAPHY_CLASSES.bodyLight}>Reading the shelf…</p>}
+        {!inside && !tableId && (
+          <div className="flex flex-wrap gap-1" role="group" aria-label="Open the shelf by">
+            <Button type="button" variant="chip" className="tap-target" aria-pressed={by === 'type'} onClick={() => setBy('type', { refine: true })}>Type</Button>
+            <Button type="button" variant="chip" className="tap-target" aria-pressed={by === 'supplier'} onClick={() => setBy('supplier', { refine: true })}>Supplier</Button>
+          </div>
+        )}
         {!inside && (
-          <ul className="-mx-3 grid grid-cols-2 gap-px border-y border-tea-border bg-tea-border sm:mx-0 sm:grid-cols-3 sm:border-x" aria-label="Kind of tea">
+          <ul className="-mx-3 grid grid-cols-3 gap-px border-y border-tea-border bg-tea-border sm:mx-0 sm:border-x" aria-label={by === 'supplier' ? 'Supplier' : 'Kind of tea'}>
             {kinds.map(one => (
               <li key={one.kind} className="min-w-0 bg-tea-bg">
                 <Button type="button" variant="plain" onClick={() => setKind(one.kind)}
-                  style={{ backgroundImage: `linear-gradient(to bottom right, ${getTeaLedgerTones(one.kind, theme).wash}, transparent 70%)` }}
-                  className="flex h-28 w-full flex-col justify-between p-3 text-left transition-colors active:bg-tea-elevated">
-                  <span className="break-words font-display text-ui-24 leading-tight text-tea-text">{one.kind}</span>
-                  <span className="text-ui-11 uppercase tracking-widest text-tea-text-sec">{one.count} {one.count === 1 ? 'tea' : 'teas'}</span>
+                  style={tileLook(by === 'type' ? one.kind : null)}
+                  className="group relative flex h-32 w-full items-center justify-center overflow-hidden p-1.5 transition-transform active:scale-[0.98] sm:h-40 sm:p-3">
+                  {/* The name sits in a small centred plate over the leaf, so it reads in either theme. */}
+                  <span className="relative flex max-w-full flex-col items-center gap-0.5 rounded-xl border border-tea-border bg-tea-bg/80 px-2.5 py-1.5 text-center backdrop-blur-sm transition-colors group-hover:border-tea-gold sm:gap-1 sm:px-4 sm:py-2">
+                    <span className="break-words font-display text-ui-20 leading-tight text-tea-text sm:text-ui-30">{one.kind}</span>
+                    <span className="text-ui-11 uppercase tracking-widest text-tea-text-sec">{one.count} {one.count === 1 ? 'tea' : 'teas'}</span>
+                  </span>
                 </Button>
               </li>
             ))}
@@ -207,9 +369,18 @@ function PourShelf() {
           <>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex min-w-0 flex-wrap items-center gap-2">
-                <Button type="button" variant="quiet" size="sm" className="tap-target" onClick={() => (kind ? back() : setQuery('', { refine: true }))}>All kinds</Button>
+                <Button type="button" variant="quiet" size="sm" className="tap-target" onClick={() => (kind ? back() : setQuery('', { refine: true }))}>{by === 'supplier' ? 'All suppliers' : 'All kinds'}</Button>
                 {kind && <h2 className={TYPOGRAPHY_CLASSES.h2}>{kind}</h2>}
               </div>
+              {withinKinds.length > 0 && (
+                <div className="flex basis-full flex-wrap gap-1" role="group" aria-label={`Inside ${kind}`}>
+                  <Button type="button" variant="chip" className="tap-target" aria-pressed={!within} onClick={() => setWithin('', { refine: true })}>All {kind}</Button>
+                  {withinKinds.map(one => (
+                    <Button key={one.kind} type="button" variant="chip" className="tap-target" aria-pressed={within === one.kind}
+                      onClick={() => setWithin(one.kind, { refine: true })}>{one.kind} · {one.count}</Button>
+                  ))}
+                </div>
+              )}
               <div className="flex flex-wrap gap-1" role="group" aria-label="Order">
                 <Button type="button" variant="chip" className="tap-target" aria-pressed={order !== 'name' && order !== 'newest'} onClick={() => setOrder('price', { refine: true })}>Price, low to high</Button>
                 <Button type="button" variant="chip" className="tap-target" aria-pressed={order === 'newest'} onClick={() => setOrder('newest', { refine: true })}>Newest</Button>
@@ -228,7 +399,7 @@ function PourShelf() {
                     <span className="flex min-w-0 flex-1 flex-col">
                       <span className="line-clamp-2 break-words font-display text-ui-20 leading-tight text-tea-text">{one.name}</span>
                       <span className="text-ui-11 text-tea-text-sec">
-                        {[one.year, one.sample ? 'sample' : null, `${one.stock_grams ?? 0} g`].filter(Boolean).join(' · ')}
+                        {[one.year, one.sample ? 'sample' : null, one.shelf === 'chest' ? 'your chest' : null, `${one.stock_grams ?? 0} g`].filter(Boolean).join(' · ')}
                       </span>
                     </span>
                     <span className={`${TYPOGRAPHY_CLASSES.mono} shrink-0 text-tea-text`}>{pricePerGram(one)}</span>
@@ -247,13 +418,16 @@ function PourShelf() {
         )}
       </div>
 
-      <NumberPad open={Boolean(teaId) && (Boolean(tea) || (teaId === 'name' && Boolean(typedName)))}
+      <NumberPad open={padOpen}
         name={tea ? tea.name : typedName}
         shelf={tea?.can_deduct ? `${tea.stock_grams ?? 0} g on the shelf` : undefined}
         canWeigh={!tea || tea.can_deduct === true}
-        busy={busy} onClose={back} onPour={pour} />
-      {sit && (
-        <SitSheet open={sheet === 'open'} sit={sit} busy={busy} onClose={back}
+        busy={busy || Boolean(pending)} onClose={back} onPour={pour}
+        recovery={recovery(pending?.method === 'POST' && pending.padId === teaId)}
+        error={pending ? '' : failed} />
+      {!tableId && ownsShop && <PourersSheet open={pourersOpen === 'open'} onClose={back} />}
+      {sit && !tableId && (
+        <SitSheet open={sheet === 'open'} sit={sit} busy={busy} onClose={back} api={api}
           onChange={change => guard(async () => keep((await send('PUT', `/sits/${encodeURIComponent(sit.id)}`, change)).sit))} />
       )}
     </div>
@@ -262,17 +436,27 @@ function PourShelf() {
 
 const KEYS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', 'back'] as const;
 
-function NumberPad({ open, name, shelf, canWeigh, busy, onClose, onPour }: {
+function NumberPad({ open, name, shelf, canWeigh, busy, onClose, onPour, recovery, error }: {
   open: boolean; name: string; shelf?: string; canWeigh: boolean; busy: boolean; onClose: () => void; onPour: (grams: number | null) => void;
+  recovery: React.ReactNode; error: string;
 }) {
   const [typed, setTyped] = useState('');
   useEffect(() => { if (open) setTyped(''); }, [open, name]);
   const weight = gramsOf(typed);
 
+  if (recovery) {
+    return (
+      <BottomSheet open={open} onOpenChange={next => { if (!next) onClose(); }} title={name} description={shelf}>
+        <div className="px-3 pb-2">{recovery}</div>
+      </BottomSheet>
+    );
+  }
+  const feedback = error && <p role="alert" className={`${TYPOGRAPHY_CLASSES.bodyLight} px-3 pb-2`}>{error}</p>;
   if (!canWeigh) {
     return (
       <BottomSheet open={open} onOpenChange={next => { if (!next) onClose(); }} title={name}
         description="Stock access is needed to deduct grams.">
+        {feedback}
         <Button type="button" className="tap-target" disabled={busy} onClick={() => onPour(null)}>Record without weight</Button>
       </BottomSheet>
     );
@@ -281,6 +465,7 @@ function NumberPad({ open, name, shelf, canWeigh, busy, onClose, onPour }: {
   return (
     <BottomSheet open={open} onOpenChange={next => { if (!next) onClose(); }} title={name} description={shelf}>
       <div className="-mx-2 flex flex-col sm:mx-auto sm:w-full sm:max-w-sm">
+        {feedback}
         <output aria-live="polite" aria-label="Weight in grams"
           className="flex h-20 items-baseline justify-end gap-2 px-6">
           <span className="font-sans text-6xl tabular-nums leading-[5rem] text-tea-text">{typed || '0'}</span>
@@ -308,8 +493,8 @@ function NumberPad({ open, name, shelf, canWeigh, busy, onClose, onPour }: {
   );
 }
 
-function SitSheet({ open, sit, busy, onClose, onChange }: {
-  open: boolean; sit: PourSit; busy: boolean; onClose: () => void; onChange: (change: Record<string, unknown>) => void;
+function SitSheet({ open, sit, busy, onClose, onChange, api }: {
+  open: boolean; sit: PourSit; busy: boolean; onClose: () => void; onChange: (change: Record<string, unknown>) => void; api: Doors['api'];
 }) {
   const [title, setTitle] = useState(sit.title);
   const [note, setNote] = useState(sit.note ?? '');
@@ -321,7 +506,7 @@ function SitSheet({ open, sit, busy, onClose, onChange }: {
     let live = true;
     api('/places').then(result => { if (live && Array.isArray(result?.places)) setPlaces(result.places); }, () => undefined);
     return () => { live = false; };
-  }, [open]);
+  }, [open, api]);
   const spaces = places.filter(place => place.space);
   const others = places.filter(place => !place.space);
   const link = sit.link ?? '';

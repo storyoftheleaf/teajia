@@ -99,3 +99,4 @@ export function teaHousePlace(city: string | null | undefined, country: string |
 export function teaHousePagePath(slug: string): string {
   return `/tea-houses/work/${encodeURIComponent(slug)}`;
 }
+

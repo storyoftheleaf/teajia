@@ -93,7 +93,7 @@ test.describe('closed, as the live site is', () => {
     await expect(page.getByTestId('practice-lines')).toHaveCount(0);
     await expect(page.getByText('With tea since')).toHaveCount(0);
     await page.goto('/account/profile');
-    await expect(page.getByRole('heading', { name: 'Your public profile' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'How others see you' })).toBeVisible();
     await expect(page.getByTestId('practice-lines')).toHaveCount(0);
     expect(practiceCalls).toEqual([]);
   });

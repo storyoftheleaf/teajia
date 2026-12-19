@@ -1,5 +1,5 @@
 /**
- * A10: the site and the worker disagree about a switch (todo/plans/review-prompts/astra-a10-open-then-close.md).
+ * A10: the site and the worker disagree about a switch (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/review-prompts/astra-a10-open-then-close.md).
  *
  * Opening a switch is one commit, but Pages and the worker deploy separately,
  * so for some minutes one is open and the other closed. Start the rig with the
@@ -56,7 +56,6 @@ const DOORS: Door[] = [
   { name: 'Tea Houses, work', switches: 'TEA_HOUSES', who: null, path: '/tea-houses/work' },
   { name: 'Tea Houses, a house', switches: 'TEA_HOUSES', who: null, path: '/tea-houses/work/l4-garden-house' },
   { name: 'Tea Houses, build', switches: 'TEA_HOUSES', who: null, path: '/tea-houses/build' },
-  { name: 'Tea Houses, visit', switches: 'TEA_HOUSES', who: null, path: '/tea-houses/visit' },
   { name: 'Manage, platform (owner)', switches: 'FEW_HOSTS, ANYONE_HOSTS', who: 'owner', path: '/admin/platform' },
   { name: 'Manage, settings (owner)', switches: 'HOST_CREDIT, TEA_HOUSES', who: 'owner', path: '/admin/account-settings' },
   { name: 'Manage, activity (owner)', switches: 'HOST_CREDIT', who: 'owner', path: '/admin/activity' },
@@ -96,11 +95,11 @@ test.describe(`half-open: site ${SITE_SET}, worker ${WORKER_SET}`, () => {
 
       const finalPath = new URL(page.url()).pathname;
       const notFound = await page.getByText('Page not found', { exact: true }).isVisible().catch(() => false);
-      // EmblemLoader (src/components/shared/EmblemLoader.tsx): the emblem alone, with no words beside it.
-      // Manage keeps an idle emblem in its layout, so there this check reads every page as loading; it is
-      // left to the screenshot there.
-      const loaderLeft = door.path.startsWith('/admin') ? false : await page.locator('[class*="min-h-[45vh]"]:has(svg)').evaluateAll(
-        nodes => nodes.some(n => (n as HTMLElement).offsetParent !== null && !(n as HTMLElement).innerText.trim()),
+      // A page still waiting shows its outline (PageShape in SectionSkeleton: role=status, aria-busy) or, for the
+      // few non-page waits, the emblem alone (EmblemLoader). Manage keeps an idle emblem in its layout, so there
+      // this check reads every page as loading; it is left to the screenshot there.
+      const loaderLeft = door.path.startsWith('/admin') ? false : await page.locator('[aria-busy="true"][role="status"], [class*="min-h-[45vh]"]:has(svg)').evaluateAll(
+        nodes => nodes.some(n => (n as HTMLElement).offsetParent !== null && (n.getAttribute('aria-busy') === 'true' || !(n as HTMLElement).innerText.trim())),
       ).catch(() => false);
       const text = (await page.locator('main').first().innerText().catch(() => '')) || (await page.locator('body').innerText());
       const errorMatch = text.match(ERROR_WORDS)?.[0] ?? null;
@@ -131,22 +130,13 @@ test.describe(`the doors, walked: site ${SITE_SET}, worker ${WORKER_SET}`, () =>
   const siteOpen = (name: string) => SITE_SET === 'all' || SITE_SET.includes(name);
   const workerOpen = (name: string) => WORKER_SET === 'all' || WORKER_SET.includes(name);
 
-  test('host: from Home to connecting an assistant (HOST_TOKENS)', async ({ page }, info) => {
+  // The page to make a table offers no assistant unasked, switch open or not
+  // (Adrian, 2026-12-15: "less is more on this page"); a host who holds a key still sees it.
+  test('host: the page to make a table offers no assistant (HOST_TOKENS)', async ({ page }) => {
     await signIn(page, 'host');
-    await page.goto('/');
+    await page.goto('/account/host');
     await settle(page);
-    const door = page.getByRole('link', { name: /Host a table/ }).first();
-    if (!siteOpen('HOST_TOKENS') || !(await door.waitFor({ timeout: 8000 }).then(() => true, () => false))) {
-      await page.goto('/account/host');
-      await settle(page);
-      await expect(page.getByRole('button', { name: 'Connect an assistant' })).toHaveCount(0);
-      return;
-    }
-    await task(page, 'A10 host: Home to a new assistant key', 3, async () => {
-      await door.click();
-      await page.getByRole('button', { name: 'Connect an assistant' }).click();
-      await settle(page);
-    }, info);
+    await expect(page.getByRole('button', { name: 'Connect an assistant' })).toHaveCount(0);
   });
 
   test('owner: from Manage to the Tea Table pieces (TEA_TABLE)', async ({ page }, info) => {

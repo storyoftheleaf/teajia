@@ -1,6 +1,8 @@
+import '../../../../styles/manage-rooms.css';
 import type { ReactNode } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { Button } from '../../../../components/shared/Button';
+import { ListControls } from '../../../../components/shared/ListControls';
 
 type Choice = { value: string; label: string };
 export type StockBrowseProps = {
@@ -21,8 +23,11 @@ export type StockBrowseProps = {
 };
 type Props = StockBrowseProps & {
   children?: ReactNode;
-  /** The phone's 8 October line: which teas and how many, then the children. */
-  phone?: { count: number };
+  /** The Private · Shop · Published switch is on screen, so the menu leaves those views out. */
+  placeSwitch?: boolean;
+  /** The phone's one line of controls (Adrian, 2026-11-29): which teas, the
+   *  children (the grouping), then search and view options as icons. */
+  phone?: { search: { value: string; onChange: (value: string) => void; label: string; extra?: ReactNode }; onView: () => void; leading?: ReactNode };
   /** Type, supplier and tasting only, for the phone's View options sheet. */
   sheet?: boolean;
   /** In the sheet: switch the phone to the Cards layout (the list is Table). */
@@ -32,6 +37,9 @@ type Props = StockBrowseProps & {
 const TASTING_LABELS: Record<string, string> = {
   Untasted: 'To taste', Tasted: 'Tasted', HasProductTasting: 'Has profile', NeedsProductTasting: 'Needs profile',
 };
+
+/** Views the Private · Shop · Published switch already covers, left out of the desktop Stock menu. */
+const PLACE_VIEWS = new Set(['Working', 'ForSale', 'Personal']);
 
 /** The choices that are hiding teas right now, in plain words, e.g. "Stock: Samples". */
 export function activeStockChoices(props: Pick<Props, 'tea' | 'type' | 'supplier' | 'view' | 'views' | 'tasting'>): string[] {
@@ -58,25 +66,25 @@ export function StockBrowseBar(props: Props) {
   </p>;
   const typeChoice = props.tea && <label><span>Type</span><select aria-label="Tea type" title={props.type || 'All types'} value={props.type} onChange={event => props.onType(event.target.value)}><option value="">All</option>{props.types.map(type => <option key={type} value={type}>{type}</option>)}</select></label>;
   const supplierChoice = <label><span>Supplier</span><select aria-label="Supplier" title={props.supplier || 'All suppliers'} value={props.supplier} onChange={event => props.onSupplier(event.target.value)}><option value="">All</option>{props.suppliers.map(name => <option key={name} value={name}>{name}</option>)}</select></label>;
-  const viewOptions = sections.map(section => <optgroup key={section} label={section}>{props.views.filter(view => viewSection(view.filter) === section).map(view => <option key={view.value} value={view.value}>{view.filter === 'All' ? 'All' : view.label}</option>)}</optgroup>);
+  const viewOptions = sections.map(section => <optgroup key={section} label={section}>{props.views.filter(view => viewSection(view.filter) === section && !(props.placeSwitch && PLACE_VIEWS.has(view.filter))).map(view => <option key={view.value} value={view.value}>{view.filter === 'All' ? 'All' : view.label}</option>)}</optgroup>);
   const tastingChoice = props.tea && <label><span>Tasting</span><select aria-label="Tasting status" value={props.tasting} onChange={event => props.onTasting(event.target.value)}><option value="">Any</option><option value="Untasted">To taste</option><option value="Tasted">Tasted</option><option value="HasProductTasting">Has profile</option><option value="NeedsProductTasting">Needs profile</option></select></label>;
   if (props.sheet) return <><div className="stock-browse-bar stock-browse-sheet">{typeChoice}{supplierChoice}{tastingChoice}</div>
     {props.onCards && <fieldset><legend className="text-ui-11 text-tea-text-dim">Layout</legend><div className="stock-view-segments"><Button variant="plain" type="button" aria-pressed={false} onClick={props.onCards}>Cards</Button><Button variant="plain" type="button" aria-pressed>Table</Button></div></fieldset>}</>;
   if (props.phone) {
     const current = props.views.find(view => view.value === props.view);
     const name = !current || current.filter === 'All' ? 'All' : current.label;
-    // The 8 October line: the view name and its count read as one word; the
-    // native menu sits over it, so the tap opens the phone's own picker.
-    return <><div data-testid="inventory-purpose-row" data-inventory-header-row className="static flex h-11 !min-h-0 w-full max-w-full items-center gap-2 px-3 border-b border-tea-border overflow-visible">
-      <label className="tap-target relative inline-flex min-w-0 items-center gap-1 font-display text-ui-17 font-medium leading-none text-tea-text">
+    // The view name reads as one word with a small arrow; the native menu sits
+    // over it, so the tap opens the phone's own picker. The count left this
+    // line (2026-11-29): the rail beside the list says how many.
+    return <><ListControls testId="inventory-purpose-row" leading={props.phone.leading} search={props.phone.search}
+      onView={props.phone.onView} viewChanged={active.length > 0} viewLabel="View options">
+      <label className="tap-target relative inline-flex min-w-0 shrink-0 items-center gap-1 pr-1 font-display text-ui-17 font-medium leading-none text-tea-text">
         <span className="truncate">{name}</span>
-        <span className="font-mono text-ui-11 text-tea-text-sec">{props.phone.count}</span>
         <ChevronDown size={14} className="shrink-0 text-tea-text-sec" aria-hidden="true" />
         <select aria-label="Show teas" value={props.view} onChange={event => props.onView(event.target.value)} className="absolute inset-0 h-full w-full cursor-pointer opacity-0">{viewOptions}</select>
       </label>
-      <span className="flex-1" />
       {props.children}
-    </div>{note}</>;
+    </ListControls>{note}</>;
   }
   return <><div className={`stock-browse-bar ${props.tea ? '' : 'stock-browse-teaware'}`} data-testid="inventory-purpose-row" data-inventory-header-row>
     {typeChoice}

@@ -15,8 +15,8 @@ export type MemberSit = {
 
 export type MemberSitScope = { accountId: string | null; userId: string };
 
-export const memberSitInvitePath = '/account/journey/sit-invite';
-export const memberSitPath = (id: string): string => '/account/journey/sits/' + encodeURIComponent(id);
+export const memberSitInvitePath = '/account/sits/invite';
+export const memberSitPath = (id: string): string => '/account/sits/' + encodeURIComponent(id);
 export const memberSitsKey = (scope: MemberSitScope) => ['member-private-sits', scope.userId, scope.accountId];
 
 export function useMemberSitScope(): MemberSitScope | null {

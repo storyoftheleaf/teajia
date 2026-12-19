@@ -2,18 +2,20 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { QUIET_LINK } from '../../../pages/wisdom/frame';
 import type { ProductReading } from '../productDetailFields';
-import { resolveTermLabel } from '../../../data/tastingTaxonomy';
 import { AlcoveSectionHeading } from './AlcoveSectionHeading';
+import { READING } from '../../shared/typeRoles';
 
 export function AlcoveAboutSection({
   reading, variant = 'card',
 }: { reading: ProductReading; variant?: 'card' | 'page' }) {
-  const { label, teaser, sections, brewing = [] } = reading;
+  const { label, teaser, sections } = reading;
   const populated = sections.filter(section => section.paragraphs?.length || section.links?.length);
-  if (!teaser && !populated.length && !brewing.length) return null;
+  if (!teaser && !populated.length) return null;
   const onPage = variant === 'page';
+  // No text-wrap: pretty here. Safari evens out every line of the paragraph, so
+  // on an iPhone the About text stopped well short of the right edge (Adrian, 2026-12-15).
   const paragraphClass = onPage
-    ? 'm-0 whitespace-pre-line font-body text-[16.5px] font-normal leading-[1.82] text-tea-text-sec [text-wrap:pretty] [&+p]:mt-3 lg:text-ui-17'
+    ? `${READING} m-0 whitespace-pre-line text-tea-text-sec [&+p]:mt-3`
     : 'm-0 whitespace-pre-line font-body text-ui-14 font-normal leading-[1.75] text-tea-text-sec [&+p]:mt-[9px]';
 
   /*
@@ -82,30 +84,16 @@ export function AlcoveAboutSection({
             ))}
             {section.links?.length ? (
               <ul className="flex flex-wrap items-center gap-x-4 gap-y-1">
-                {section.links.map(link => {
-                  const className = link.appearance === 'button' ? 'btn-secondary btn-sm tap-target' : `${QUIET_LINK} tap-target inline-flex items-center`;
-                  const text = link.appearance === 'button' ? link.name : link.name + ' →';
-                  return <li key={link.name}>
-                    {link.href?.startsWith('https://') ? <a className={className} href={link.href}>{text}</a>
-                      : link.href ? <Link className={className} to={link.href}>{text}</Link> : link.name}
-                  </li>;
-                })}
+                {section.links.map(link => <li key={link.name}>
+                  {link.href?.startsWith('https://') ? <a className={`${QUIET_LINK} tap-target`} href={link.href}>{link.name} →</a>
+                    : link.href ? <Link className={`${QUIET_LINK} tap-target inline-flex items-center`} to={link.href}>{link.name} →</Link> : link.name}
+                </li>)}
               </ul>
             ) : null}
           </div>
         ))}
       </div>
 
-      {brewing.length > 0 && (
-        <div className="mx-5 mt-3.5 grid grid-cols-[92px_1fr] items-start py-2.5">
-          <div className="pt-[3px] font-sans text-ui-9 uppercase tracking-[0.2em] text-tea-text-dim">
-            Brewing
-          </div>
-          <div className="font-body text-[13.5px] leading-[1.6] text-tea-text-sec">
-            {brewing.map(termId => resolveTermLabel(termId)).join(' · ')}
-          </div>
-        </div>
-      )}
     </section>
   );
 }

@@ -31,10 +31,6 @@
         "text": "The leaf is withered, rolled and left to oxidise until it turns reddish brown to copper. It then goes through a hot pan, [guo hong guo](lapsang:making), which stops the oxidation fast, and is rolled again while hot to shape the strip. In the traditional way it is dried over a fire of local pine in a [qinglou](lapsang:smoke), a wooden house of several floors with the fire at the bottom and the leaf on bamboo mats above, so the heat and smoke rise through it. The strongly smoked style was made for export. In China the name also covers gentler and unsmoked tea."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "In a cup or pot, use about 3 grams for 240 ml, with water at 90 to 100°C, and steep about two to five minutes, usually around three. Gongfu style, use about 5 grams in a 100 to 110 ml gaiwan or pot, with short steeps that grow a little longer each round. Too hot or too long and the smoke turns harsh and bitter and covers the tea."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "Lapsang Souchong",
@@ -77,10 +73,6 @@
     },
     {
       "claimId": "lapsang:smoke",
-      "rev": 1
-    },
-    {
-      "claimId": "lapsang:brewing",
       "rev": 1
     },
     {

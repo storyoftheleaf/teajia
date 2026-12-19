@@ -252,13 +252,19 @@ describe('public event page', () => {
         .run(id, name, phone, status, `token-${id}`, optIn, at);
     }
 
+    // The names are for the others at the table: the request carries a confirmed guest's own link.
     const response = await worker.fetch(
-      new Request('https://worker.test/api/events/cliff-tea/public'),
+      new Request('https://worker.test/api/events/cliff-tea/public?seat=token-guest-private'),
       { DB: db as any, JWT_SECRET } as any,
     );
     expect(response.status).toBe(200);
     // Opted in and confirmed only, oldest first. First names, as the page shows.
     expect((await response.json() as any).confirmed_names).toEqual(['Ama', 'Bo']);
+    // Anyone else with the link, and a guest still waiting, gets no names.
+    for (const query of ['', '?seat=token-guest-waiting']) {
+      const open = await worker.fetch(new Request(`https://worker.test/api/events/cliff-tea/public${query}`), { DB: db as any, JWT_SECRET } as any);
+      expect((await open.json() as any).confirmed_names).toEqual([]);
+    }
     db.close();
   });
 });
@@ -1494,6 +1500,11 @@ describe('Events Release 1 persisted route contracts', () => {
       const response = await worker.fetch(new Request('https://worker.test/api/events/cliff-tea/tea-menu'), { DB: db, TABLE_CARD_OPEN: 'true' } as any);
 
       expect(response.status).toBe(200);
+      const shopWriting = {
+        product_description: null, product_form: null, product_images: ['https://media.test/tea.jpg'],
+        lore: null, terroir: null, processing_notes: null, mood: null, experience: null, cultivar: null,
+        tasting: expect.anything(), variant_name: 'Public Tea',
+      };
       expect(await response.json()).toEqual([
         {
           id: 'menu-a',
@@ -1513,6 +1524,8 @@ describe('Events Release 1 persisted route contracts', () => {
           product_year: 2021,
           product_origin_region: 'Wuyi',
           product_origin_country: 'China',
+          // The shop's own writing, so the tea opens as the shop's page; never cost or vendor.
+          ...shopWriting,
         },
         {
           id: 'menu-revealed',
@@ -1532,6 +1545,8 @@ describe('Events Release 1 persisted route contracts', () => {
           product_year: 2021,
           product_origin_region: 'Wuyi',
           product_origin_country: 'China',
+          // The shop's own writing, so the tea opens as the shop's page; never cost or vendor.
+          ...shopWriting,
         },
       ]);
     } finally {
@@ -1543,7 +1558,6 @@ describe('Events Release 1 persisted route contracts', () => {
     ['inactive legacy status', `UPDATE events SET status = 'draft' WHERE id = 'event-a'`],
     ['draft lifecycle', `UPDATE events SET lifecycle_status = 'draft' WHERE id = 'event-a'`],
     ['private visibility', `UPDATE events SET public_visibility = 'private' WHERE id = 'event-a'`],
-    ['unlisted visibility', `UPDATE events SET public_visibility = 'unlisted' WHERE id = 'event-a'`],
     ['inactive account', `UPDATE accounts SET status = 'suspended' WHERE id = 'account-a'`],
     ['disabled public account', `UPDATE accounts SET public_enabled = 0 WHERE id = 'account-a'`],
   ])('hides public tea menus for %s', async (_label, mutation) => {
@@ -1553,6 +1567,19 @@ describe('Events Release 1 persisted route contracts', () => {
       const response = await worker.fetch(new Request('https://worker.test/api/events/cliff-tea/tea-menu'), { DB: db } as any);
       expect(response.status).toBe(404);
       expect(await response.json()).toEqual({ error: 'Event not found' });
+    } finally {
+      db.close();
+    }
+  });
+
+  // An invitation sent by link is an unlisted session: whoever holds the link
+  // sees its page, so they see its teas too (Bonsai Heart, 2026-12-02).
+  it('shows the tea menu to whoever holds an unlisted session\'s link', async () => {
+    const db = seedEventContractDb();
+    try {
+      db.exec(`UPDATE events SET public_visibility = 'unlisted' WHERE id = 'event-a'`);
+      const response = await worker.fetch(new Request('https://worker.test/api/events/cliff-tea/tea-menu'), { DB: db } as any);
+      expect(response.status).toBe(200);
     } finally {
       db.close();
     }

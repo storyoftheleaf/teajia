@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, ShoppingCart, MessageCircle } from 'lucide-react';
 import { buildOrderMessage, buildWhatsAppUrl } from '../../lib/whatsapp';
 import { api } from '../../lib/api';
+import { PhoneNumberInput } from '../shared/PhoneNumberInput';
 import {
   DEFAULT_STORE_SLUG,
   createHumanOrderRef,
@@ -302,14 +303,7 @@ export const SampleOrderModal: React.FC<SampleOrderModalProps> = ({
                       className="w-full px-3 py-2 min-h-tap bg-tea-surface border border-tea-border rounded-md text-tea-text text-sm placeholder:text-tea-text-dim/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50 focus:border-tea-gold/50 transition-colors"
                       style={{ fontFamily: 'var(--font-body)' }}
                     />
-                    <input
-                      type="tel"
-                      value={whatsapp}
-                      onChange={(e) => setWhatsapp(e.target.value)}
-                      placeholder="WhatsApp number (with country code)"
-                      className="w-full px-3 py-2 min-h-tap bg-tea-surface border border-tea-border rounded-md text-tea-text text-sm placeholder:text-tea-text-dim/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50 focus:border-tea-gold/50 transition-colors"
-                      style={{ fontFamily: 'var(--font-body)' }}
-                    />
+                    <PhoneNumberInput value={whatsapp} onChange={setWhatsapp} label="WhatsApp number" />
                     <input
                       type="text"
                       value={location}

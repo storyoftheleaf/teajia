@@ -22,7 +22,7 @@ export function KeepArticle({ articleId, className = '' }: { articleId: string; 
     enabled: open && authed,
     staleTime: 1000 * 60,
   });
-  const kept = !!data?.articles.some(article => article.id === articleId);
+  const kept = !!data?.articles?.some(article => article.id === articleId);
 
   const toggle = useMutation({
     mutationFn: (keep: boolean) => keep ? api.favourites.keepArticle(articleId) : api.favourites.unkeepArticle(articleId),

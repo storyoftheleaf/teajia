@@ -1,6 +1,6 @@
 # Tea Wisdom claims — the contract the pilot builds against
 
-Status: pilot contract v2, 2026-11-23 (after Fable review). Plan: [todo/plans/tea-wisdom-pilot-action-plan.md](../../todo/plans/tea-wisdom-pilot-action-plan.md). Types: [src/wisdom/reference/claims.ts](../../src/wisdom/reference/claims.ts).
+Status: pilot contract v2, 2026-11-23 (after Fable review). Plan: [todo/plans/tea-wisdom-pilot-action-plan.md](https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/tea-wisdom-pilot-action-plan.md). Types: [src/wisdom/reference/claims.ts](../../src/wisdom/reference/claims.ts).
 
 **Draft means off the site, not secret.** This repo is public. Draft pages, the claim ledger, withdrawn revision text and `data/tea-reference/private/` can all be read on GitHub. The ledger never holds source excerpts. Excerpts stay short (single table rows) in `translations.json`.
 
@@ -134,6 +134,10 @@ On a listing they appear only in the last block, labelled "Style reference", wit
 - `name_includes` means every value is in `nameTokens`. It is valid only together with `origin_includes`.
 - `name_any` means at least one value is in `nameTokens`, for a tea sold under two names (Lapsang Souchong, Zhengshan Xiaozhong). It is also valid only together with `origin_includes`.
 - `process_in_name` means at least one value is in `nameTokens`, for a way of making the tea that sellers put in its name (GABA). It names a process, never a place, so it needs `type` and is never combined with `origin_includes`. Added with Adrian's go-ahead, 2026-11-25.
+
+**A tea takes a family's words only when its name agrees (Adrian, 2026-11-30).** The record's type is a shop shelf; a word in the name can say more. Every `leaf_grade` and `named_tea` page states in its front matter where a tea it names sits (`class: <family or type id>`, `any` or `own`), from the research, and the build refuses a page without it. `teaPlacement()` in `src/wisdom/reference/teaPlacement.ts`, read by `listingFacts`, turns that into the facts every matcher uses: a tea of its own (Ya Bao, Suan Gan Cha) has no type for matching, so no family or type claim applies and its own page supplies "What people often notice"; a tea whose name puts it under another family than its record has no type either, and its entry is held until the research says which is right. Guard: `src/wisdom/reference/teaPlacement.test.ts` fails if any approved entry uses a family's claims for a tea that is not in it.
+
+**A place never names a style (Adrian, 2026-11-29).** A region makes more than one kind of tea, so a style page (Dian Hong, Tieguanyin, rock tea, Lapsang, Dancong, Liu Bao, Liu An) never applies from type and place alone: its `applies_when` also needs a `name_any` word the tea is actually sold under. Without one, the tea gets its type page (Red, Oolong, Dark) and its place pages, which describe what is known. Adrian: "The trap is you assume that certain areas only produce one type of tea." Only a category whose name is its place by definition (Anhua dark, Sichuan dark, Taiwan oolong, Fujian white, Yunnan white) may match on type and place, and it is listed in `PLACE_NAMED_STYLES` in `src/wisdom/reference/listingPassages.test.ts`, which fails on any other.
 
 The three pilot cases:
 

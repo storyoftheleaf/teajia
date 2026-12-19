@@ -1,13 +1,14 @@
-import type { RouteQuote } from '../../lib/curateStructuredFields';
+import type { FactSource, PlantKind, RouteQuote } from '../../lib/curateStructuredFields';
 import type { TastingData } from '../../types';
+import type { PhotoRoles } from '../../lib/photoPlaces';
 import type { Currency } from '../../admin/types';
 import {
   TEA_TYPES as WISDOM_TEA_TYPES,
   TEA_FORMS as WISDOM_TEA_FORMS,
   SEASONS as WISDOM_SEASONS,
   STORAGE_STYLES as WISDOM_STORAGE_STYLES,
-  REGION_NAMES,
-} from '../../wisdom';
+} from '../../wisdom/vocabulary';
+import { REGION_NAMES } from '../../wisdom/regions';
 
 export type TeaType = 'Green' | 'White' | 'Yellow' | 'Oolong' | 'Red' | 'Dark' | 'Sheng' | 'Shou' | 'Herbal' | 'Teaware';
 export type { TeaForm } from '../../wisdom';
@@ -135,6 +136,13 @@ export interface TeaCompassEntry {
   discountPercent?: number | null;
   quoteId?: string | null;
   routeQuotes?: RouteQuote[];
+  /** The plant and place, picked; each with who stands behind it (seller until checked). */
+  plantKind?: PlantKind | null;
+  plantKindSource?: FactSource | null;
+  plantAgeYears?: number | null;
+  plantAgeSource?: FactSource | null;
+  placeMountain?: string | null;
+  placeMountainSource?: FactSource | null;
 
   // Category
   category: CompassCategory;
@@ -165,6 +173,8 @@ export interface TeaCompassEntry {
   notes: string;
   tasting?: TastingData;
   photos: string[];
+  /** Which photo is the label, the dry leaf and the cup (src/lib/photoPlaces.ts); the rest are Other. */
+  photoRoles?: PhotoRoles | null;
   audioClips: { url: string; transcript?: string; timestamp: string }[];
 
   // Status & buying
@@ -216,18 +226,9 @@ export interface TeaCompassEntry {
   synced: boolean;
 }
 
-/** Durable sample identity. `isSample` is read only as a legacy fallback for
- * rows created before sample_state existed. */
-export function entryIsSample(entry: Pick<TeaCompassEntry, 'sampleState' | 'isSample'>): boolean {
-  return entry.sampleState != null || entry.isSample === true;
-}
-
-/** Shelf lifecycle is tasting evidence even when its notes have not been
- * published into the Curate taxonomy. */
-export function entryHasBeenTasted(entry: Pick<TeaCompassEntry, 'sampleState' | 'tasting'>): boolean {
-  return entry.sampleState === 'tasted' || Boolean(entry.tasting && Object.values(entry.tasting)
-    .some((value) => Array.isArray(value) ? value.length > 0 : value != null));
-}
+// The two tea facts every "needs you" rule reads live once, in shared/needsYou/.
+export { entryHasBeenTasted, entryIsSample } from '../../../shared/needsYou/teaFacts';
+import { entryHasBeenTasted, entryIsSample } from '../../../shared/needsYou/teaFacts';
 
 export function entryNeedsTasting(entry: Pick<TeaCompassEntry, 'sampleState' | 'isSample' | 'tasting' | 'status'>): boolean {
   return !entryHasBeenTasted(entry) && (entryIsSample(entry)
@@ -484,6 +485,16 @@ export function resolveVerdict(entry: Pick<TeaCompassEntry, 'verdict' | 'sampleV
 /** An entry is "tasted but not yet sorted", the triage review's working set. */
 export function isUntriaged(entry: Pick<TeaCompassEntry, 'verdict' | 'sampleVerdict' | 'tasting' | 'status'>): boolean {
   return entryHasTasting(entry) && !entry.verdict && !entry.sampleVerdict && entry.status !== 'pass';
+}
+
+/** A tea the shop has passed on (the Library's Rejected). */
+export function entryIsRejected(entry: Pick<TeaCompassEntry, 'decision' | 'status'>): boolean {
+  return entry.decision === 'passed_on' || entry.status === 'pass';
+}
+
+/** The patch that brings a rejected tea back, shared by the card and the record. */
+export function restoreRejectedPatch(entry: Pick<TeaCompassEntry, 'status'>): Partial<TeaCompassEntry> {
+  return { decision: 'considering', ...(entry.status === 'pass' ? { status: 'noted' as const } : {}) };
 }
 
 /** Display title for an entry anywhere a name is expected. Nameless entries

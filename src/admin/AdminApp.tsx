@@ -1,11 +1,13 @@
-import React, { useState, useEffect, useCallback, lazy, Suspense } from 'react';
+import '../styles/manage-rooms.css';
+import React, { useState, useEffect, useCallback, Suspense } from 'react';
+import { lazyPreload } from '../lib/lazyWithRetry';
+import { registerRoutePreloads } from '../lib/routePreload';
 import { tableCardOpen } from '../lib/tableCard';
 import { Routes, Route, Navigate, useNavigate, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { AlertTriangle } from 'lucide-react';
 import { usePullToRefresh } from '../hooks/usePullToRefresh';
 import { PullToRefreshIndicator } from '../components/shared/PullToRefreshIndicator';
-import { EmblemLoader } from '../components/shared/EmblemLoader';
-import { motion, AnimatePresence } from 'framer-motion';
+import { PageOutline } from '../components/shared/SectionSkeleton';
 import { useQueryClient } from '@tanstack/react-query';
 import {
   isConfigured,
@@ -20,129 +22,101 @@ import {
   ensureTokenRefreshed,
   shouldProactivelyRefreshToken,
 } from '../lib/api';
-import { Product } from './types';
+import { adminListDemand } from './adminListDemand';
 import { authPagePath } from '../lib/authNavigation';
 import { adminShellNeedsProducts } from './productQueries';
 import { adminAuthReturnTo } from './authNavigation';
 import { carryQuery } from './carryQuery';
+import { curateV2Target } from './curateV2Address';
 import { useAdminBack } from './hooks/useAdminBack';
 import { AdminHistoryBar } from './components/AdminHistoryBar';
 import { ManageRoomTabs } from '../components/ManageRoomTabs';
 
-import { useProducts, useRates } from './hooks/useAdminData';
+import { customersQueryOptions, useProducts, useRates } from './hooks/useAdminData';
 import { eventsListQueryOptions } from './hooks/useEventData';
 import { usePrivateQueryScope } from './hooks/usePrivateQueryScope';
 import { useAppStore } from './store';
 import { selectHasBundle, selectIsOwnerTier } from '../lib/store';
 
+// Suspense fallback for lazy route views. MUST carry `h-full`, it sits inside
+// the InventoryView height chain (CLAUDE.md), and a fallback without a definite
+// height collapses the inventory scroll container to 0px during the load frame.
+// The room shows in outline while its code arrives (PageOutline), the same
+// wait the app shell shows before it, so the two read as one.
+const ViewFallback = () => (
+  <div className="h-full">
+    <PageOutline />
+  </div>
+);
+
 // Import Components
-import { TeaTable } from './components/TeaTable';
-import { TeawareCatalog } from './components/TeawareCatalog';
 // Code-split (Wave 1): the three heaviest admin surfaces load on demand so the
 // admin shell isn't gated on a single ~1.8 MB download. Their route elements
-// are wrapped in Suspense via PageTransition below. Dashboard going lazy also
-// evicts recharts from the shell chunk. Follow-up lives in docs/tracks/08-platform-hardening.md.
-const InventoryView = lazy(() => import('./components/InventoryView').then((m) => ({ default: m.InventoryView })));
+// are wrapped in Suspense via AdminPage below. Dashboard going lazy also
+// evicts recharts from the shell chunk. Further splitting depends on measured bundle cost.
+const InventoryView = lazyPreload(() => import('./components/InventoryView').then((m) => ({ default: m.InventoryView })), ViewFallback);
 import { CartPanel } from '../components/shared/CartPanel';
 import { ToastProvider, useToast } from './components/Toast';
 import { CommandPalette } from './components/CommandPalette';
+import { UndoKey } from '../components/shared/UndoKey';
 import { ErrorBoundary } from './components/ErrorBoundary';
-const DashboardView = lazy(() => import('./components/DashboardView').then((m) => ({ default: m.DashboardView })));
 import { NoMembershipGate } from './components/NoMembershipGate';
 import { shouldShowNoMembershipGate } from './membershipGate';
-import { AccountSettingsView } from './views/AccountSettingsView';
-import { PlatformAdminView } from './views/PlatformAdminView';
-import { AccessView } from './views/AccessView';
-import { PlatformAccessView } from './views/PlatformAccessView';
-import { CurrencyRatesView } from './views/CurrencyRatesView';
-import { MCPTokensView } from './views/MCPTokensView';
-import { OAuthConsentView } from './views/OAuthConsentView';
-import { WisdomView } from './views/WisdomView';
-import CustomerNotesView from './views/CustomerNotesView';
+const AccountSettingsView = lazyPreload(() => import('./views/AccountSettingsView').then((m) => ({ default: m.AccountSettingsView })), ViewFallback);
+const PlatformAdminView = lazyPreload(() => import('./views/PlatformAdminView').then((m) => ({ default: m.PlatformAdminView })));
+const AccessView = lazyPreload(() => import('./views/AccessView').then((m) => ({ default: m.AccessView })));
+const PlatformAccessView = lazyPreload(() => import('./views/PlatformAccessView').then((m) => ({ default: m.PlatformAccessView })));
+const CurrencyRatesView = lazyPreload(() => import('./views/CurrencyRatesView').then((m) => ({ default: m.CurrencyRatesView })));
+const MCPTokensView = lazyPreload(() => import('./views/MCPTokensView').then((m) => ({ default: m.MCPTokensView })));
+const OAuthConsentView = lazyPreload(() => import('./views/OAuthConsentView').then((m) => ({ default: m.OAuthConsentView })));
+const WisdomView = lazyPreload(() => import('./views/WisdomView').then((m) => ({ default: m.WisdomView })));
+const CustomerNotesView = lazyPreload(() => import('./views/CustomerNotesView'));
 import { TEA_REFERENCE_PREVIEW_ENABLED } from '../wisdom/reference/previewMode';
-import { EventsManager } from './components/EventsManager';
-import { EventDetail } from './components/EventDetail';
-import { TastingEventsList } from './components/tasting/TastingEventsList';
-import { TastingEventForm } from './components/tasting/TastingEventForm';
-import { TastingControlRoom } from './components/tasting/TastingControlRoom';
-import { VenueManager } from './components/VenueManager';
-import { PeopleView } from './components/PeopleView';
-import { CustomerProfilePage } from './components/CustomerProfilePage';
-import { ActivityView } from './components/ActivityView';
+const EventsManager = lazyPreload(() => import('./components/EventsManager').then((m) => ({ default: m.EventsManager })), ViewFallback);
+const EventDetail = lazyPreload(() => import('./components/EventDetail').then((m) => ({ default: m.EventDetail })));
+const TastingEventsList = lazyPreload(() => import('./components/tasting/TastingEventsList').then((m) => ({ default: m.TastingEventsList })));
+const TastingEventForm = lazyPreload(() => import('./components/tasting/TastingEventForm').then((m) => ({ default: m.TastingEventForm })));
+const TastingControlRoom = lazyPreload(() => import('./components/tasting/TastingControlRoom').then((m) => ({ default: m.TastingControlRoom })));
+const VenueManager = lazyPreload(() => import('./components/VenueManager').then((m) => ({ default: m.VenueManager })));
+const PeopleView = lazyPreload(() => import('./components/PeopleView').then((m) => ({ default: m.PeopleView })), ViewFallback);
+const CustomerProfilePage = lazyPreload(() => import('./components/CustomerProfilePage').then((m) => ({ default: m.CustomerProfilePage })), ViewFallback);
+const ActivityView = lazyPreload(() => import('./components/ActivityView').then((m) => ({ default: m.ActivityView })), ViewFallback);
 // DraftsView (capture route) statically imports InventoryView, so it must also
 // be lazy, otherwise InventoryView is pulled back into the shell chunk through
 // it. Both then share a single on-demand InventoryView chunk.
-const CatalogTeaReading = lazy(() => import('./views/CatalogTeaReading'));
-const StockGalleryProposal = lazy(() => import('./views/StockGalleryProposal'));
-const PourView = lazy(() => import('./views/PourView'));
-const SessionCardPage = lazy(() => import('../pages/SessionCardPage'));
-const OwnerYixing = lazy(() => import('./views/yixing/OwnerYixing'));
-const DraftsView = lazy(() => import('./components/DraftsView').then((m) => ({ default: m.DraftsView })));
-import { IntakeWorkspace } from './views/IntakeWorkspace';
-import { CatalogView } from './views/CatalogView';
-import { PurchaseOrdersPage } from './views/PurchaseOrdersPage';
-import PeopleAuditView from './components/PeopleAuditView';
-const TeaCompass = lazy(() => import('../components/TeaCompass'));
+const CatalogTeaReading = lazyPreload(() => import('./views/CatalogTeaReading'));
+const StockGalleryProposal = lazyPreload(() => import('./views/StockGalleryProposal'));
+const PourView = lazyPreload(() => import('./views/PourView'));
+const SessionCardPage = lazyPreload(() => import('../pages/SessionCardPage'));
+const OwnerYixing = lazyPreload(() => import('./views/yixing/OwnerYixing'));
+const DraftsView = lazyPreload(() => import('./components/DraftsView').then((m) => ({ default: m.DraftsView })));
+const IntakeWorkspace = lazyPreload(() => import('./views/IntakeWorkspace').then((m) => ({ default: m.IntakeWorkspace })));
+const CatalogView = lazyPreload(() => import('./views/CatalogView').then((m) => ({ default: m.CatalogView })));
+const PurchaseOrdersPage = lazyPreload(() => import('./views/PurchaseOrdersPage').then((m) => ({ default: m.PurchaseOrdersPage })));
+const LogisticsMapPage = lazyPreload(() => import('./views/LogisticsMapPage').then((m) => ({ default: m.LogisticsMapPage })));
+const PeopleAuditView = lazyPreload(() => import('./components/PeopleAuditView'));
+const FairCapture = lazyPreload(() => import('../components/curate/fair/FairCapture'));
+const TeaCompass = lazyPreload(() => import('../components/TeaCompass'), ViewFallback);
 import type { CompassMode } from '../components/TeaCompass';
-// Curate version 2: a copy of TeaCompass being rebuilt to the new design at
-// /admin/compass/v2 (/admin/curate/v2 forwards there), on the same data. The live Curate above is untouched until
-// Adrian switches over; then the route points here and the old folder goes.
-const CurateV2 = lazy(() => import('../components/CurateV2'));
-import { VendorProfileView } from './views/VendorProfileView';
-import { ProductStoryView } from './views/ProductStoryView';
-import { PlatformAuditLogPage } from './views/PlatformAuditLogPage';
-import { MovementStockView } from './views/MovementStockView';
-import { MagazineView } from './views/MagazineView';
-import { ContributorsView } from './views/ContributorsView';
-import { CollectionsView } from './views/CollectionsView';
-import { CollectionEditView } from './views/CollectionEditView';
-import { InboundCollectionView } from './views/InboundCollectionView';
-import { CatalogBrowse } from './views/CatalogBrowse';
-import { NetworkLanding } from './views/NetworkLanding';
-import { PartnerListingEdit } from './views/PartnerListingEdit';
-import { SuggestionsInbox } from './views/SuggestionsInbox';
-import { WholesaleOrdersList } from './views/WholesaleOrdersList';
-import { WholesaleOrderDraft } from './views/WholesaleOrderDraft';
-import { WholesaleOrderTimeline } from './views/WholesaleOrderTimeline';
-import { AdoptionQueue } from './views/AdoptionQueue';
+import { CurateRedesignProvider, NEW_CURATE } from '../components/curate/curateRedesign';
+const VendorProfileView = lazyPreload(() => import('./views/VendorProfileView').then((m) => ({ default: m.VendorProfileView })));
+const ProductStoryView = lazyPreload(() => import('./views/ProductStoryView').then((m) => ({ default: m.ProductStoryView })));
+const PlatformAuditLogPage = lazyPreload(() => import('./views/PlatformAuditLogPage').then((m) => ({ default: m.PlatformAuditLogPage })));
+const MovementStockView = lazyPreload(() => import('./views/MovementStockView').then((m) => ({ default: m.MovementStockView })));
+const MagazineView = lazyPreload(() => import('./views/MagazineView').then((m) => ({ default: m.MagazineView })), ViewFallback);
+const ContributorsView = lazyPreload(() => import('./views/ContributorsView').then((m) => ({ default: m.ContributorsView })));
+const CollectionsView = lazyPreload(() => import('./views/CollectionsView').then((m) => ({ default: m.CollectionsView })));
+const CollectionEditView = lazyPreload(() => import('./views/CollectionEditView').then((m) => ({ default: m.CollectionEditView })));
+const SentView = lazyPreload(() => import('./views/SentView'));
+const InboundCollectionView = lazyPreload(() => import('./views/InboundCollectionView').then((m) => ({ default: m.InboundCollectionView })));
+const NetworkLanding = lazyPreload(() => import('./views/NetworkLanding').then((m) => ({ default: m.NetworkLanding })));
+const PartnerListingEdit = lazyPreload(() => import('./views/PartnerListingEdit').then((m) => ({ default: m.PartnerListingEdit })));
+const WholesaleOrderDraft = lazyPreload(() => import('./views/WholesaleOrderDraft').then((m) => ({ default: m.WholesaleOrderDraft })));
+const WholesaleOrderTimeline = lazyPreload(() => import('./views/WholesaleOrderTimeline').then((m) => ({ default: m.WholesaleOrderTimeline })));
 
-// Import Modals
-import { CsvImportModal } from './components/CsvImportModal';
-import { AddToCartModal } from './components/AddToCartModal';
-import { AddProductModal } from './components/AddProductModal';
-
-/** Curate version 2 at /admin/compass/v2: the same query params as the live
- *  Curate, kept on its own address. */
-const CurateV2WithMode: React.FC<{ onBack: () => void }> = ({ onBack }) => {
-  const [params] = useSearchParams();
-  const navigate = useNavigate();
-  const tab = params.get('tab');
-  const entryId = params.get('entry');
-  const capture = params.get('capture');
-  const sampleOrder = params.get('sampleOrder');
-  const sampleSetId = params.get('set');
-  const initialMode: CompassMode | undefined =
-    tab === 'buying' || tab === 'ledger' || tab === 'orders' ? 'buying' :
-    tab === 'sourcing' || tab === 'capture' || tab === 'samples' || tab === 'table' ? 'sourcing' :
-    tab === 'tasting' || tab === 'browse' || tab === 'library' || tab === 'teas' ? 'library' :
-    undefined;
-  return (
-    <CurateV2
-      onBack={onBack}
-      initialMode={initialMode}
-      initialEntryId={entryId || undefined}
-      initialCaptureOption={capture === 'teaware' ? 'teaware' : capture === 'tea' ? 'tea' : undefined}
-      initialSampleOrder={sampleOrder === 'manage' ? 'manage' : sampleOrder === 'open' ? 'open' : undefined}
-      initialSampleSetId={sampleSetId || undefined}
-      onSampleOrderRouteClose={() => {
-        const next = new URLSearchParams(params);
-        next.delete('sampleOrder');
-        next.delete('set');
-        navigate({ pathname: '/admin/compass/v2', search: next.toString() ? `?${next}` : '' }, { replace: true });
-      }}
-    />
-  );
-};
+// Only Stock and Capture can open the CSV importer. Keep its parser off the
+// critical path for every Manage room, including Stock until Import is tapped.
+const CsvImportModal = lazyPreload(() => import('./components/CsvImportModal').then(m => ({ default: m.CsvImportModal })));
 
 /** Reads ?tab= and ?entry= query params and passes them to TeaCompass */
 const CompassWithMode: React.FC<{ onBack: () => void }> = ({ onBack }) => {
@@ -172,7 +146,10 @@ const CompassWithMode: React.FC<{ onBack: () => void }> = ({ onBack }) => {
     capture === 'teaware' ? 'teaware' :
     capture === 'tea' ? 'tea' :
     undefined;
+  // Curate wears the redesign Adrian picked (2026-12-01): look B, the tinted
+  // card with its line of figures, and Waiting as the Library, guided.
   return (
+    <CurateRedesignProvider value={NEW_CURATE}>
     <TeaCompass
       onBack={onBack}
       initialMode={initialMode}
@@ -197,28 +174,33 @@ const CompassWithMode: React.FC<{ onBack: () => void }> = ({ onBack }) => {
         navigate({ pathname: '/admin/compass', search: next.toString() ? `?${next}` : '' }, { replace: true });
       }}
     />
+    </CurateRedesignProvider>
   );
 };
 
-// Suspense fallback for lazy route views. MUST carry `h-full`, it sits inside
-// the InventoryView height chain (CLAUDE.md), and a fallback without a definite
-// height collapses the inventory scroll container to 0px during the load frame.
-const ViewFallback = () => (
-  <div className="h-full flex items-center justify-center">
-    <EmblemLoader />
-  </div>
-);
+// Start loading a room when someone reaches for its link (routePreload.ts).
+// An idle browser can still have a busy connection loading the current room.
+const ADMIN_ROOM_PAGES: Array<[string, { preload: () => Promise<unknown> }]> = [
+  ['/admin/compass', TeaCompass], ['/admin/stock', InventoryView], ['/admin/capture', DraftsView],
+  ['/admin/activity', ActivityView], ['/admin/people', PeopleView], ['/admin/people/', CustomerProfilePage],
+  ['/admin/sent', SentView], ['/admin/events', EventsManager], ['/admin/events/', EventDetail], ['/admin/pour', PourView],
+  ['/admin/tasting-events', TastingEventsList], ['/admin/venues', VenueManager], ['/admin/magazine', MagazineView],
+  ['/admin/collections', CollectionsView], ['/admin/collections/', CollectionEditView], ['/admin/tasting-notes', CustomerNotesView],
+  ['/admin/wisdom', WisdomView], ['/admin/contributors', ContributorsView], ['/admin/account-settings', AccountSettingsView],
+  ['/admin/access', AccessView], ['/admin/audit', PeopleAuditView],
+  ['/admin/purchase-orders', PurchaseOrdersPage], ['/admin/intake', IntakeWorkspace], ['/admin/network', NetworkLanding],
+  ['/admin/vendors', VendorProfileView], ['/admin/catalog', CatalogView], ['/admin/mcp-tokens', MCPTokensView],
+];
 
-const PageTransition = ({ children }: { children: React.ReactNode }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 10 }}
-    animate={{ opacity: 1, y: 0 }}
-    exit={{ opacity: 0, y: -10 }}
-    transition={{ duration: 0.3, ease: "easeOut" }}
-    className="h-full"
-  >
+// Every admin page sits in this box. It does not fade or slide in: a page that
+// started invisible and slid up after its loader read on a phone as the
+// section loading a second time (Adrian, 2026-11-29), and a transform here
+// would also make fixed children (the Stock action rail, the loader) resolve
+// against this box instead of the screen.
+const AdminPage = ({ children }: { children: React.ReactNode }) => (
+  <div className="h-full">
     <Suspense fallback={<ViewFallback />}>{children}</Suspense>
-  </motion.div>
+  </div>
 );
 
 const ProtectedRoute = ({ hasAccess, isLoggingIn, children }: { hasAccess: boolean; isLoggingIn?: boolean; children: React.ReactNode }) => {
@@ -245,8 +227,8 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
 
   // Zustand Store
   const {
-    cart, isCartOpen, currency, isDevAdmin, cartDirection,
-    addToCart, clearCart, setIsCartOpen, setCurrency, toggleDevAdmin, setCart, openPurchaseOrder,
+    cart, isCartOpen, isDevAdmin,
+    clearCart, setIsCartOpen, toggleDevAdmin, setCart,
     memberships, activeAccountId, clearAccountState, platformRole,
   } = useAppStore();
 
@@ -280,15 +262,23 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
   const canUseNetwork = hasCatalogBundle || hasSellBundle || !!platformRole;
   const canUsePeople = hasSellBundle || hasGatherBundle || hasMembersBundle || hasStockBundle || hasPublishBundle;
 
-  // Warm the events list in the background as soon as the user enters admin.
-  // Warm only the current person's store; admin events never persist to disk.
+  // Start the destination's private list alongside its JS. The screen uses
+  // the same query, so a cold visit joins this read and a warm visit reuses it.
   const queryClient = useQueryClient();
   const privateScope = usePrivateQueryScope();
   const [scopeAccount, scopeUser, scopeRevision] = privateScope.key;
+  const list = adminListDemand(location.pathname, location.search);
   useEffect(() => {
-    if (!isMember || !hasGatherBundle || !privateScope.ready) return;
-    queryClient.prefetchQuery(eventsListQueryOptions([scopeAccount, scopeUser, scopeRevision]));
-  }, [isMember, hasGatherBundle, privateScope.ready, scopeAccount, scopeUser, scopeRevision, queryClient]);
+    if (!isMember || !privateScope.ready) return;
+    if (list === 'events' && hasGatherBundle) {
+      void queryClient.prefetchQuery(eventsListQueryOptions([scopeAccount, scopeUser, scopeRevision]));
+    } else if (list === 'customers' && canUsePeople) {
+      void queryClient.prefetchQuery(customersQueryOptions(scopeAccount, scopeUser));
+    }
+  }, [list, isMember, hasGatherBundle, canUsePeople, privateScope.ready, scopeAccount, scopeUser, scopeRevision, queryClient]);
+
+  // Every room's code is its own download, so Manage opens on the shell alone.
+  useEffect(() => registerRoutePreloads(ADMIN_ROOM_PAGES), []);
 
   // Listen for session expiry (401 responses clear the token in api.ts)
   useEffect(() => {
@@ -359,12 +349,8 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
 
   // Modals
   const [isImportOpen, setIsImportOpen] = useState(false);
-  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
-  const [editingProduct, setEditingProduct] = useState<Product | null>(null);
-  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [inventoryOptionsOpen, setInventoryOptionsOpen] = useState(false);
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
-  const [selectedProductForCart, setSelectedProductForCart] = useState<Product | null>(null);
 
   // Inventory category/search state is shared with the unified inventory header.
   const [inventoryCategory, setInventoryCategory] = useState<'tea' | 'teaware'>('tea');
@@ -385,7 +371,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
   const isLoggedIn = isAuthenticated || isDevAdmin;
   const needsProducts = adminShellNeedsProducts(location.pathname, {
     registry: isCartOpen, commandPalette: isCommandPaletteOpen,
-    createProduct: isCreateModalOpen || !!editingProduct, importProducts: isImportOpen,
+    importProducts: isImportOpen,
   });
   const { data: products = [], isLoading: productsLoading, isError: productsError, error: productsErrorObj,
     refetch: refetchProducts, refreshProducts, removeProduct } = useProducts({ enabled: isLoggedIn && needsProducts });
@@ -437,7 +423,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
     return (
       <div className="h-full min-h-0 flex flex-col bg-tea-bg">
         <main className="flex-1 min-h-0 overflow-auto">
-          <WisdomView />
+          <Suspense fallback={<ViewFallback />}><WisdomView /></Suspense>
         </main>
       </div>
     );
@@ -492,21 +478,6 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
     navigate('/');
   };
 
-  const openAddModal = (product: Product) => {
-    setSelectedProductForCart(product);
-    setIsAddModalOpen(true);
-  };
-
-  const handleAddToCart = (quantity: number) => {
-    if (selectedProductForCart) {
-      addToCart(selectedProductForCart, quantity);
-      setIsAddModalOpen(false);
-      setSelectedProductForCart(null);
-      setIsCartOpen(true);
-      showToast("Item added to registry", 'success');
-    }
-  };
-
   const handleRefresh = () => {
     if (needsProducts) refetchProducts();
     refetchRates();
@@ -540,36 +511,37 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
               {/* Member tools, all authenticated members */}
               <Route path="compass" element={
                 <ProtectedRoute hasAccess={hasCatalogBundle} isLoggingIn={!isLoggedIn}>
-                  <PageTransition>
+                  <AdminPage>
                     <CompassWithMode onBack={curateBack} />
-                  </PageTransition>
+                  </AdminPage>
                 </ProtectedRoute>
               } />
-              <Route path="compass/v2" element={
+              {/* Fair capture: a maker's card and bags, one tap each, sent to Curate imports. */}
+              <Route path="compass/fair" element={
                 <ProtectedRoute hasAccess={hasCatalogBundle} isLoggingIn={!isLoggedIn}>
-                  <PageTransition>
-                    <CurateV2WithMode onBack={curateBack} />
-                  </PageTransition>
+                  <FairCapture />
                 </ProtectedRoute>
               } />
-              <Route path="curate/v2" element={<Navigate to={carryQuery("/admin/compass/v2", location.search)} replace />} />
+              {/* Curate version 2 is gone; its old addresses land on the live Curate. */}
+              <Route path="compass/v2" element={<Navigate to={carryQuery(curateV2Target(location.search), location.search)} replace />} />
+              <Route path="curate/v2" element={<Navigate to={carryQuery(curateV2Target(location.search), location.search)} replace />} />
               <Route path="compass-playbook" element={
                 <ProtectedRoute hasAccess={hasCatalogBundle} isLoggingIn={!isLoggedIn}>
-                  <PageTransition>
+                  <AdminPage>
                     <CompassWithMode onBack={curateBack} />
-                  </PageTransition>
+                  </AdminPage>
                 </ProtectedRoute>
               } />
               <Route path="compass-current" element={
                 <ProtectedRoute hasAccess={hasCatalogBundle} isLoggingIn={!isLoggedIn}>
-                  <PageTransition>
+                  <AdminPage>
                     <CompassWithMode onBack={curateBack} />
-                  </PageTransition>
+                  </AdminPage>
                 </ProtectedRoute>
               } />
               <Route path="capture" element={
                 <ProtectedRoute hasAccess={hasCatalogBundle} isLoggingIn={!isLoggedIn}>
-                  <PageTransition>
+                  <AdminPage>
                     <DraftsView
                       showTeaReading={isOwnerTier}
                       products={products}
@@ -579,27 +551,28 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
                       onAddClick={() => navigate('/admin/compass?tab=library&bring=1')}
                       rates={rates}
                     />
-                  </PageTransition>
+                  </AdminPage>
                 </ProtectedRoute>
               } />
 
               {/* Member tools, events + samples open to all members */}
-              <Route path="pour" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><PageTransition><PourView /></PageTransition></ProtectedRoute>} />
-              <Route path="events" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><PageTransition><EventsManager /></PageTransition></ProtectedRoute>} />
-              <Route path="events/:id" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><PageTransition><EventDetail /></PageTransition></ProtectedRoute>} />
-              {tableCardOpen() && <Route path="events/:slug/card" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><SessionCardPage /></ProtectedRoute>} />}
-              <Route path="tasting-events" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><PageTransition><TastingEventsList /></PageTransition></ProtectedRoute>} />
-              <Route path="tasting-events/new" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><PageTransition><TastingEventForm /></PageTransition></ProtectedRoute>} />
-              <Route path="tasting-events/:sessionId" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><PageTransition><TastingControlRoom /></PageTransition></ProtectedRoute>} />
-              <Route path="tasting-events/:sessionId/live" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><PageTransition><TastingControlRoom /></PageTransition></ProtectedRoute>} />
-              <Route path="venues" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><PageTransition><VenueManager /></PageTransition></ProtectedRoute>} />
+              <Route path="pour" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><PourView /></AdminPage></ProtectedRoute>} />
+              <Route path="events" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><EventsManager /></AdminPage></ProtectedRoute>} />
+              <Route path="events/:id" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><EventDetail /></AdminPage></ProtectedRoute>} />
+              {tableCardOpen() && <Route path="events/:slug/card" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><SessionCardPage /></AdminPage></ProtectedRoute>} />}
+              <Route path="tasting-events" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><TastingEventsList /></AdminPage></ProtectedRoute>} />
+              <Route path="tasting-events/new" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><TastingEventForm /></AdminPage></ProtectedRoute>} />
+              <Route path="tasting-events/:sessionId" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><TastingControlRoom /></AdminPage></ProtectedRoute>} />
+              <Route path="tasting-events/:sessionId/live" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><TastingControlRoom /></AdminPage></ProtectedRoute>} />
+              <Route path="venues" element={<ProtectedRoute hasAccess={hasGatherBundle} isLoggingIn={!isLoggedIn}><AdminPage><VenueManager /></AdminPage></ProtectedRoute>} />
               <Route path="samples" element={<Navigate to={carryQuery("/admin/compass?sampleOrder=manage", location.search)} replace />} />
 
               {/* Operations: staff, admin, owner */}
-              <Route path="activity" element={<ProtectedRoute hasAccess={hasSellBundle} isLoggingIn={!isLoggedIn}><PageTransition><ActivityView products={products} canManageInventory={canManageInventory} /></PageTransition></ProtectedRoute>} />
+              <Route path="sent" element={<ProtectedRoute hasAccess={hasSellBundle} isLoggingIn={!isLoggedIn}><AdminPage><SentView /></AdminPage></ProtectedRoute>} />
+              <Route path="activity" element={<ProtectedRoute hasAccess={hasSellBundle} isLoggingIn={!isLoggedIn}><AdminPage><ActivityView products={products} canManageInventory={canManageInventory} /></AdminPage></ProtectedRoute>} />
               <Route path="activity-logs" element={<Navigate to={carryQuery("/admin/activity?tab=log", location.search)} replace />} />
-              <Route path="people" element={<ProtectedRoute hasAccess={canUsePeople} isLoggingIn={!isLoggedIn}><PageTransition><PeopleView userRole={userRole || 'user'} /></PageTransition></ProtectedRoute>} />
-              <Route path="people/:customerId" element={<ProtectedRoute hasAccess={canUsePeople} isLoggingIn={!isLoggedIn}><PageTransition><CustomerProfilePage /></PageTransition></ProtectedRoute>} />
+              <Route path="people" element={<ProtectedRoute hasAccess={canUsePeople} isLoggingIn={!isLoggedIn}><AdminPage><PeopleView userRole={userRole || 'user'} /></AdminPage></ProtectedRoute>} />
+              <Route path="people/:customerId" element={<ProtectedRoute hasAccess={canUsePeople} isLoggingIn={!isLoggedIn}><AdminPage><CustomerProfilePage /></AdminPage></ProtectedRoute>} />
               {/* Tags are one tab of People; the standalone page was a second door to the same screen. */}
               <Route path="contact-tags" element={<Navigate to={carryQuery("/admin/people?tab=tags", location.search)} replace />} />
 
@@ -607,7 +580,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
                   /admin/inventory redirects to it (query string preserved for ?panel= deep links). */}
               <Route path="stock" element={
                 <ProtectedRoute hasAccess={new URLSearchParams(location.search).get('view') === 'drafts' ? hasCatalogBundle : canManageInventory} isLoggingIn={!isLoggedIn}>
-                  <PageTransition>
+                  <AdminPage>
                     <InventoryView
                       canReviewDrafts={hasCatalogBundle}
                       products={products}
@@ -627,18 +600,20 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
                       externalShowOptions={inventoryOptionsOpen}
                       onOptionsToggle={setInventoryOptionsOpen}
                     />
-                  </PageTransition>
+                  </AdminPage>
                 </ProtectedRoute>
               } />
               <Route path="inventory" element={<Navigate to={carryQuery("/admin/stock", location.search)} replace />} />
-              <Route path="intake" element={<ProtectedRoute hasAccess={canManageInventory} isLoggingIn={!isLoggedIn}><PageTransition><IntakeWorkspace onRefresh={refetchProducts} rates={rates} /></PageTransition></ProtectedRoute>} />
-              <Route path="dashboard" element={<ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><PageTransition><DashboardView products={products} isLoading={loading} /></PageTransition></ProtectedRoute>} />
-              <Route path="vendors/:vendorId" element={<ProtectedRoute hasAccess={canManageInventory} isLoggingIn={!isLoggedIn}><PageTransition><VendorProfileView /></PageTransition></ProtectedRoute>} />
-              <Route path="products/:id/story" element={<ProtectedRoute hasAccess={hasCatalogBundle} isLoggingIn={!isLoggedIn}><PageTransition><ProductStoryView /></PageTransition></ProtectedRoute>} />
+              <Route path="intake" element={<ProtectedRoute hasAccess={canManageInventory} isLoggingIn={!isLoggedIn}><AdminPage><IntakeWorkspace onRefresh={refetchProducts} rates={rates} /></AdminPage></ProtectedRoute>} />
+              {/* Today folded into Your Table (Adrian, 2026-12-02). */}
+              <Route path="dashboard" element={<Navigate to={carryQuery("/account", location.search)} replace />} />
+              <Route path="vendors/:vendorId" element={<ProtectedRoute hasAccess={canManageInventory} isLoggingIn={!isLoggedIn}><AdminPage><VendorProfileView /></AdminPage></ProtectedRoute>} />
+              <Route path="products/:id/story" element={<ProtectedRoute hasAccess={hasCatalogBundle} isLoggingIn={!isLoggedIn}><AdminPage><ProductStoryView /></AdminPage></ProtectedRoute>} />
               {/* Purchases live in Curate (bringing tea in) and the audit in Settings
                   since 2026-09-29; both were People tabs. Same gates as before. */}
-              <Route path="purchase-orders" element={<ProtectedRoute hasAccess={isOwnerTier || hasStockBundle} isLoggingIn={!isLoggedIn}><PageTransition><PurchaseOrdersPage /></PageTransition></ProtectedRoute>} />
-              <Route path="audit" element={<ProtectedRoute hasAccess={isOwnerTier || hasMembersBundle} isLoggingIn={!isLoggedIn}><PageTransition><PeopleAuditView /></PageTransition></ProtectedRoute>} />
+              <Route path="purchase-orders" element={<ProtectedRoute hasAccess={isOwnerTier || hasStockBundle} isLoggingIn={!isLoggedIn}><AdminPage><PurchaseOrdersPage /></AdminPage></ProtectedRoute>} />
+              <Route path="purchase-orders/map" element={<ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><AdminPage><LogisticsMapPage /></AdminPage></ProtectedRoute>} />
+              <Route path="audit" element={<ProtectedRoute hasAccess={isOwnerTier || hasMembersBundle} isLoggingIn={!isLoggedIn}><AdminPage><PeopleAuditView /></AdminPage></ProtectedRoute>} />
               <Route path="team" element={<Navigate to={carryQuery("/admin/access", location.search)} replace />} />
               {/* The Manage list calls this room Members, so /admin/members is a
                   natural address to type. The page lives at /admin/access. */}
@@ -649,45 +624,45 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
                   page it shared a component with is untouched. Anyone holding the old
                   link lands on the checklist that reads live data instead. */}
               <Route path="launch-playbook" element={<Navigate to={carryQuery("/admin/account-settings", location.search)} replace />} />
-              <Route path="access" element={<ProtectedRoute hasAccess={hasMembersBundle} isLoggingIn={!isLoggedIn}><PageTransition><AccessView /></PageTransition></ProtectedRoute>} />
-              <Route path="access/platform" element={<ProtectedRoute hasAccess={!!platformRole} isLoggingIn={!isLoggedIn}><PageTransition><PlatformAccessView /></PageTransition></ProtectedRoute>} />
-              <Route path="currency" element={<ProtectedRoute hasAccess={!!platformRole} isLoggingIn={!isLoggedIn}><PageTransition><CurrencyRatesView /></PageTransition></ProtectedRoute>} />
-              <Route path="mcp-tokens" element={<ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><PageTransition><MCPTokensView /></PageTransition></ProtectedRoute>} />
-              <Route path="oauth-consent" element={<ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><PageTransition><OAuthConsentView /></PageTransition></ProtectedRoute>} />
+              <Route path="access" element={<ProtectedRoute hasAccess={hasMembersBundle} isLoggingIn={!isLoggedIn}><AdminPage><AccessView /></AdminPage></ProtectedRoute>} />
+              <Route path="access/platform" element={<ProtectedRoute hasAccess={!!platformRole} isLoggingIn={!isLoggedIn}><AdminPage><PlatformAccessView /></AdminPage></ProtectedRoute>} />
+              <Route path="currency" element={<ProtectedRoute hasAccess={!!platformRole} isLoggingIn={!isLoggedIn}><AdminPage><CurrencyRatesView /></AdminPage></ProtectedRoute>} />
+              <Route path="mcp-tokens" element={<ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><AdminPage><MCPTokensView /></AdminPage></ProtectedRoute>} />
+              <Route path="oauth-consent" element={<ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><AdminPage><OAuthConsentView /></AdminPage></ProtectedRoute>} />
               {/* A signed-in host who is not a shop owner connects their own assistant on the site's page instead. */}
-              <Route path="oauth-consent/:requestId" element={isLoggedIn && !isOwnerTier ? <HostConsentRedirect /> : <ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><PageTransition><OAuthConsentView /></PageTransition></ProtectedRoute>} />
-              <Route path="tasting-notes" element={<ProtectedRoute hasAccess={hasPublishBundle} isLoggingIn={!isLoggedIn}><PageTransition><CustomerNotesView /></PageTransition></ProtectedRoute>} />
+              <Route path="oauth-consent/:requestId" element={isLoggedIn && !isOwnerTier ? <HostConsentRedirect /> : <ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><AdminPage><OAuthConsentView /></AdminPage></ProtectedRoute>} />
+              <Route path="tasting-notes" element={<ProtectedRoute hasAccess={hasPublishBundle} isLoggingIn={!isLoggedIn}><AdminPage><CustomerNotesView /></AdminPage></ProtectedRoute>} />
               <Route path="catalog-review/teas/:groupId?" element={<ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><Suspense fallback={null}><CatalogTeaReading /></Suspense></ProtectedRoute>} />
               <Route path="stock/gallery-proposals/:stockId/:proposalId?" element={<ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><Suspense fallback={null}><StockGalleryProposal /></Suspense></ProtectedRoute>} />
               <Route path="yixing/*" element={<ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><Suspense fallback={null}><OwnerYixing /></Suspense></ProtectedRoute>} />
-              <Route path="wisdom" element={<ProtectedRoute hasAccess={hasPublishBundle} isLoggingIn={!isLoggedIn}><PageTransition><WisdomView /></PageTransition></ProtectedRoute>} />
+              <Route path="wisdom" element={<ProtectedRoute hasAccess={hasPublishBundle} isLoggingIn={!isLoggedIn}><AdminPage><WisdomView /></AdminPage></ProtectedRoute>} />
               {/* Network hub, single page with tabbed surfaces */}
-              <Route path="network" element={<ProtectedRoute hasAccess={canUseNetwork} isLoggingIn={!isLoggedIn}><PageTransition><NetworkLanding /></PageTransition></ProtectedRoute>} />
+              <Route path="network" element={<ProtectedRoute hasAccess={canUseNetwork} isLoggingIn={!isLoggedIn}><AdminPage><NetworkLanding /></AdminPage></ProtectedRoute>} />
               {/* Legacy destination routes redirect into the hub with their tab */}
               <Route path="network/catalog" element={<Navigate to={carryQuery("/admin/network?tab=catalog", location.search)} replace />} />
               <Route path="network/suggestions" element={<Navigate to={carryQuery("/admin/network?tab=suggestions", location.search)} replace />} />
               <Route path="network/wholesale" element={<Navigate to={carryQuery("/admin/network?tab=wholesale", location.search)} replace />} />
               <Route path="network/adoptions" element={<Navigate to={carryQuery("/admin/network?tab=adoptions", location.search)} replace />} />
               {/* Deep sub-pages keep their own URLs */}
-              <Route path="network/listings/:listingId" element={<ProtectedRoute hasAccess={canUseNetwork} isLoggingIn={!isLoggedIn}><PageTransition><PartnerListingEdit /></PageTransition></ProtectedRoute>} />
-              <Route path="network/wholesale/new" element={<ProtectedRoute hasAccess={hasSellBundle} isLoggingIn={!isLoggedIn}><PageTransition><WholesaleOrderDraft /></PageTransition></ProtectedRoute>} />
-              <Route path="network/wholesale/:orderId" element={<ProtectedRoute hasAccess={hasSellBundle} isLoggingIn={!isLoggedIn}><PageTransition><WholesaleOrderDraft /></PageTransition></ProtectedRoute>} />
-              <Route path="network/wholesale/:orderId/timeline" element={<ProtectedRoute hasAccess={hasSellBundle} isLoggingIn={!isLoggedIn}><PageTransition><WholesaleOrderTimeline /></PageTransition></ProtectedRoute>} />
-              <Route path="account-settings" element={<ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><PageTransition><AccountSettingsView /></PageTransition></ProtectedRoute>} />
-              <Route path="platform" element={<ProtectedRoute hasAccess={!!platformRole} isLoggingIn={!isLoggedIn}><PageTransition><PlatformAdminView /></PageTransition></ProtectedRoute>} />
-              <Route path="platform/audit-log" element={<ProtectedRoute hasAccess={!!platformRole} isLoggingIn={!isLoggedIn}><PageTransition><PlatformAuditLogPage /></PageTransition></ProtectedRoute>} />
-              <Route path="platform/all-stock" element={<ProtectedRoute hasAccess={!!platformRole} isLoggingIn={!isLoggedIn}><PageTransition><MovementStockView /></PageTransition></ProtectedRoute>} />
-              <Route path="magazine" element={<ProtectedRoute hasAccess={hasPublishBundle} isLoggingIn={!isLoggedIn}><PageTransition><MagazineView /></PageTransition></ProtectedRoute>} />
-              <Route path="contributors" element={<ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><PageTransition><ContributorsView /></PageTransition></ProtectedRoute>} />
-              <Route path="collections" element={<ProtectedRoute hasAccess={hasPublishBundle} isLoggingIn={!isLoggedIn}><PageTransition><CollectionsView /></PageTransition></ProtectedRoute>} />
-              <Route path="collections/inbound/:pubId" element={<ProtectedRoute hasAccess={hasPublishBundle} isLoggingIn={!isLoggedIn}><PageTransition><InboundCollectionView /></PageTransition></ProtectedRoute>} />
-              <Route path="collections/:id" element={<ProtectedRoute hasAccess={hasPublishBundle} isLoggingIn={!isLoggedIn}><PageTransition><CollectionEditView /></PageTransition></ProtectedRoute>} />
+              <Route path="network/listings/:listingId" element={<ProtectedRoute hasAccess={canUseNetwork} isLoggingIn={!isLoggedIn}><AdminPage><PartnerListingEdit /></AdminPage></ProtectedRoute>} />
+              <Route path="network/wholesale/new" element={<ProtectedRoute hasAccess={hasSellBundle} isLoggingIn={!isLoggedIn}><AdminPage><WholesaleOrderDraft /></AdminPage></ProtectedRoute>} />
+              <Route path="network/wholesale/:orderId" element={<ProtectedRoute hasAccess={hasSellBundle} isLoggingIn={!isLoggedIn}><AdminPage><WholesaleOrderDraft /></AdminPage></ProtectedRoute>} />
+              <Route path="network/wholesale/:orderId/timeline" element={<ProtectedRoute hasAccess={hasSellBundle} isLoggingIn={!isLoggedIn}><AdminPage><WholesaleOrderTimeline /></AdminPage></ProtectedRoute>} />
+              <Route path="account-settings" element={<ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><AdminPage><AccountSettingsView /></AdminPage></ProtectedRoute>} />
+              <Route path="platform" element={<ProtectedRoute hasAccess={!!platformRole} isLoggingIn={!isLoggedIn}><AdminPage><PlatformAdminView /></AdminPage></ProtectedRoute>} />
+              <Route path="platform/audit-log" element={<ProtectedRoute hasAccess={!!platformRole} isLoggingIn={!isLoggedIn}><AdminPage><PlatformAuditLogPage /></AdminPage></ProtectedRoute>} />
+              <Route path="platform/all-stock" element={<ProtectedRoute hasAccess={!!platformRole} isLoggingIn={!isLoggedIn}><AdminPage><MovementStockView /></AdminPage></ProtectedRoute>} />
+              <Route path="magazine" element={<ProtectedRoute hasAccess={hasPublishBundle} isLoggingIn={!isLoggedIn}><AdminPage><MagazineView /></AdminPage></ProtectedRoute>} />
+              <Route path="contributors" element={<ProtectedRoute hasAccess={isOwnerTier} isLoggingIn={!isLoggedIn}><AdminPage><ContributorsView /></AdminPage></ProtectedRoute>} />
+              <Route path="collections" element={<ProtectedRoute hasAccess={hasPublishBundle} isLoggingIn={!isLoggedIn}><AdminPage><CollectionsView /></AdminPage></ProtectedRoute>} />
+              <Route path="collections/inbound/:pubId" element={<ProtectedRoute hasAccess={hasPublishBundle} isLoggingIn={!isLoggedIn}><AdminPage><InboundCollectionView /></AdminPage></ProtectedRoute>} />
+              <Route path="collections/:id" element={<ProtectedRoute hasAccess={hasPublishBundle} isLoggingIn={!isLoggedIn}><AdminPage><CollectionEditView /></AdminPage></ProtectedRoute>} />
 
               {/* Legacy routes, redirect to new unified views */}
               <Route path="catalog" element={
                 activeMembership?.is_platform_account
                   ? <Navigate to={carryQuery("/admin/stock", location.search)} replace />
-                  : <ProtectedRoute hasAccess={hasCatalogBundle} isLoggingIn={!isLoggedIn}><PageTransition><CatalogView /></PageTransition></ProtectedRoute>
+                  : <ProtectedRoute hasAccess={hasCatalogBundle} isLoggingIn={!isLoggedIn}><AdminPage><CatalogView /></AdminPage></ProtectedRoute>
               } />
               <Route path="teaware" element={<Navigate to={carryQuery("/admin/stock", location.search)} replace />} />
               <Route path="personal" element={<Navigate to={carryQuery("/admin/stock", location.search)} replace />} />
@@ -723,25 +698,13 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
           showToast={showToast}
         />
 
-        <AddToCartModal
-          isOpen={isAddModalOpen}
-          onClose={() => setIsAddModalOpen(false)}
-          onConfirm={handleAddToCart}
-          product={selectedProductForCart}
-          currency={currency}
-          rates={rates}
-        />
+        {isImportOpen && (
+          <Suspense fallback={<ViewFallback />}>
+            <CsvImportModal isOpen onClose={() => setIsImportOpen(false)} onComplete={refetchProducts} />
+          </Suspense>
+        )}
 
-        <CsvImportModal isOpen={isImportOpen} onClose={() => setIsImportOpen(false)} onComplete={refetchProducts} />
-
-        <AddProductModal
-          isOpen={isCreateModalOpen || !!editingProduct}
-          onClose={() => { setIsCreateModalOpen(false); setEditingProduct(null); }}
-          initialData={editingProduct || undefined}
-          onSuccess={(id) => { if (id) reconcileProducts([id]); else refetchProducts(); setEditingProduct(null); setIsCreateModalOpen(false); }}
-          rates={rates}
-        />
-
+        <UndoKey say={showToast} />
         <CommandPalette onAddProduct={() => navigate('/admin/compass?tab=library&bring=1')} externalOpen={isCommandPaletteOpen} onOpenChange={setIsCommandPaletteOpen} />
 
       </main>

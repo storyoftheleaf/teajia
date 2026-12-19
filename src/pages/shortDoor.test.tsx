@@ -21,12 +21,12 @@ describe('the short door', () => {
   });
 
   it('keeps Continue with Google exactly as it was', () => {
-    expect(signUp).toContain('href={`${API_URL}/api/auth/google?return=${encodeURIComponent(authPagePath(\'signin\', destination))}`}');
+    expect(signUp).toContain('googleSignInHref(`${API_URL}/api/auth/google?return=${encodeURIComponent(authPagePath(\'signin\', destination))}`)');
     expect(signUp).toContain('Continue with Google');
   });
 
   it('asks for the phone where an order is first placed, which is already there', () => {
-    expect(source('../components/shared/PublicCart.tsx')).toContain("'Your WhatsApp number'");
+    expect(source('../components/shared/PublicCart.tsx')).toContain('label="Your WhatsApp number"');
   });
 
   it('sends a signed-out person back to the tasting, not only the tea', () => {

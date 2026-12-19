@@ -5,6 +5,7 @@ kind: leaf_grade
 label: Zhong Cha Pai
 native_name: 中茶牌
 parent: shou
+class: any
 visibility: public
 ---
 

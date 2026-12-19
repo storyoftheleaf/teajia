@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import taxonomy from '../../data/teajia-tasting-taxonomy.json';
-import { FAST_TASTING, applyFast, costPerGramUsd, currencyForNewPrice, linePriceFields, pieceWeightGrams, shownCurrency, orderLinePrice, quotedUnit, readFast, readLinePrice, tastingLine, todayItems, todaySections } from './curateV2Model';
-import type { ExchangeRate } from '../../admin/types';
+import { FAST_TASTING, applyFast, currencyForNewPrice, linePriceFields, pieceWeightGrams, shownCurrency, orderLinePrice, readFast, tastingLine } from './curateV2Model';
 import { createEmptyEntry, type TeaCompassEntry } from './types';
 
 const entry = (over: Partial<TeaCompassEntry>): TeaCompassEntry => ({
@@ -69,63 +68,7 @@ describe('applyFast', () => {
   });
 });
 
-describe('quotedUnit', () => {
-  it('reads the price the way the vendor said it', () => {
-    expect(quotedUnit({ category: 'tea', form: 'Cake' })).toBe('cake');
-    expect(quotedUnit({ category: 'tea', pricePerUnitGrams: 500 })).toBe('jin');
-    expect(quotedUnit({ category: 'tea', pricePerUnitGrams: 50 })).toBe('liang');
-    expect(quotedUnit({ category: 'tea', pricePerUnitGrams: 100 })).toBe('100 g');
-    expect(quotedUnit({ category: 'teaware' })).toBe('each');
-  });
-});
-
-describe('todayItems', () => {
-  it('asks for the one most pressing thing per tea, and nothing of a tea passed on', () => {
-    const items = todayItems([
-      entry({ id: 'a', name: 'Old oolong', priceAmount: undefined }),
-      entry({ id: 'b', priceAmount: 1200, tasting: { quality: 8 } }),
-      entry({ id: 'c', priceAmount: 300, sampleState: 'received', name: 'Li Shan' }),
-      entry({ id: 'd', priceAmount: 420, status: 'in_stock', name: 'Pasha' }),
-      entry({ id: 'e', name: 'Passed', decision: 'passed_on' }),
-    ]);
-    expect(items.map((i) => [i.entryId, i.action])).toEqual([
-      ['c', 'taste'], ['b', 'decide'], ['a', 'add-cost'], ['d', 'shelf'],
-    ]);
-  });
-});
-
-describe('todaySections', () => {
-  const now = Date.parse('2026-10-08T12:00:00.000Z');
-  it('sorts teas into the sections Today shows, with days on the way', () => {
-    const s = todaySections([
-      entry({ id: 'a', name: 'Sample', sampleState: 'received', priceAmount: 300 }),
-      entry({ id: 'b', priceAmount: 1200, tasting: { quality: 8 } }),
-      entry({ id: 'c', name: 'No cost', priceAmount: undefined }),
-      entry({ id: 'd', name: 'Arrived', priceAmount: 420, status: 'in_stock' }),
-      entry({ id: 'e', name: 'Coming', priceAmount: 260, status: 'incoming', vendorName: 'Wang', updatedAt: '2026-10-02T12:00:00.000Z' }),
-      entry({ id: 'f', name: 'Shelved', priceAmount: 420, status: 'in_stock', draftProductId: 'p1' }),
-    ], now);
-    expect(s.decide.map((i) => i.entryId)).toEqual(['a', 'b']);
-    expect(s.cost.map((i) => i.entryId)).toEqual(['c']);
-    expect(s.shelve.map((i) => i.entryId)).toEqual(['d']);
-    expect(s.onTheWay).toEqual([{ entryId: 'e', name: 'Coming', vendor: 'Wang', days: 6, ordering: false }]);
-  });
-});
-
-describe('readLinePrice', () => {
-  it('reads a price the way it is said at the table', () => {
-    expect(readLinePrice('Mengku 2018 ¥450/cake')).toMatchObject({ amount: 450, currency: 'Yuan', unit: 'cake', rest: 'Mengku 2018' });
-    expect(readLinePrice('Jingmai 380 a jin')).toMatchObject({ amount: 380, unit: 'jin', rest: 'Jingmai' });
-    expect(readLinePrice('Li Shan NT$1,800 per 150g')).toMatchObject({ amount: 1800, currency: 'NT', grams: 150, rest: 'Li Shan' });
-    expect(linePriceFields(readLinePrice('Li Shan NT$1,800 per 150g')!)).toEqual({ priceAmount: 1800, priceCurrency: 'NT', pricePerUnitGrams: 150 });
-    expect(readLinePrice('old oolong 120元一两')).toMatchObject({ amount: 120, currency: 'Yuan', unit: 'liang' });
-  });
-
-  it('never reads a year or a bare number as a price', () => {
-    expect(readLinePrice('Yiwu 2019 sheng')).toBeNull();
-    expect(readLinePrice('7572 Menghai')).toBeNull();
-  });
-
+describe('linePriceFields', () => {
   it('writes the fields Curate already uses', () => {
     expect(linePriceFields({ amount: 380, unit: 'jin', rest: '' })).toEqual({ priceAmount: 380, pricePerUnitGrams: 500 });
     expect(linePriceFields({ amount: 450, currency: 'Yuan', unit: 'cake', rest: '' })).toEqual({ priceAmount: 450, priceCurrency: 'Yuan', form: 'Cake' });
@@ -174,29 +117,12 @@ describe('the money shown beside a price nobody has entered', () => {
   });
 });
 
-describe('what a piece weighs, and what a gram cost', () => {
-  const rates: ExchangeRate[] = [
-    { currency: 'USD', rateToUSD: 1 },
-    { currency: 'Yuan', rateToUSD: 7 },
-    { currency: 'NT', rateToUSD: 30 },
-  ];
+describe('what a piece weighs', () => {
   it('a cake weighs only what was written on it', () => {
     expect(pieceWeightGrams({ form: 'Cake' })).toBeNull();
     expect(pieceWeightGrams({ form: 'Cake', pricePerUnitGrams: 200 })).toBe(200);
     expect(pieceWeightGrams({ form: 'Cake', packSizeGrams: 180 })).toBe(180);
     expect(pieceWeightGrams({ form: 'Loose', pricePerUnitGrams: 100 })).toBeNull();
-  });
-  it('ranks teas bought in different money by their dollars, not their bare numbers', () => {
-    const yuan = costPerGramUsd(entry({ priceAmount: 700, priceCurrency: 'Yuan', pricePerUnitGrams: 100, form: 'Loose' }), rates);
-    const nt = costPerGramUsd(entry({ priceAmount: 600, priceCurrency: 'NT', pricePerUnitGrams: 100, form: 'Loose' }), rates);
-    expect(yuan).toBeCloseTo(1, 10);
-    expect(nt).toBeCloseTo(0.2, 10);
-    expect(nt).toBeLessThan(yuan);
-  });
-  it('has no figure for a currency without a rate, a tea without a price, or teaware', () => {
-    expect(costPerGramUsd(entry({ priceAmount: 5, priceCurrency: 'HKD', pricePerUnitGrams: 100 }), rates)).toBe(Infinity);
-    expect(costPerGramUsd(entry({ priceAmount: undefined, pricePerUnitGrams: 100 }), rates)).toBe(Infinity);
-    expect(costPerGramUsd(entry({ category: 'teaware', priceAmount: 40, priceCurrency: 'USD', pricePerUnitGrams: 1 }), rates)).toBe(Infinity);
   });
 });
 

@@ -31,10 +31,6 @@
         "text": "At two years this leaf is young. Anhua tea is [kept for years](anhua-dark:ageing) and said to improve, though no agreed count of years marks it as aged; it asks only to be kept clean, dry and aired, away from mould and other smells."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "In a small pot or gaiwan, use water at the boil and start with a steep of about 15 to 30 seconds, a little longer each round. Pressed and aged Anhua tea is also commonly simmered in a pot."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "Anhua dark tea",
@@ -68,10 +64,6 @@
     },
     {
       "claimId": "anhua-dark:ageing",
-      "rev": 1
-    },
-    {
-      "claimId": "anhua-dark:brewing",
       "rev": 1
     },
     {

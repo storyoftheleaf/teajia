@@ -31,10 +31,6 @@
         "text": "Red tea has no tradition of [ageing](red:ageing). It is made to be drunk fresh, and sealed it is expected to keep for about three years at most. At forty-seven years, this leaf has lived far beyond the life the trade gives it."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Red tea takes water near the boil, about 90 to 100°C; hotter water draws out its aroma and flavour more fully, but its bitterness faster too. In a pot or mug, use about a rounded spoon of leaf for each cup and steep three to five minutes, less for broken leaf and a little less, and a little cooler, for a light, delicate tea. Left too long, it turns bitter and drying, because time and heat pull more tannins from the leaf."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "red tea",
@@ -60,10 +56,6 @@
     },
     {
       "claimId": "red:ageing",
-      "rev": 1
-    },
-    {
-      "claimId": "red:brewing",
       "rev": 1
     },
     {

@@ -35,6 +35,8 @@ import {
 } from './wisdomShared';
 import { EntryResearchSection } from './EntryResearchSection';
 import { WisdomPublicStateGate, WisdomRelatedMaterial } from './WisdomRelatedMaterial';
+// Fills the Wisdom data before this screen draws (wisdomData.ts).
+import '../../wisdom/reference/wisdomDataEager';
 
 function provenanceStatement(provenance: 'undisclosed' | 'partial' | 'stated'): string {
   switch (provenance) {
@@ -135,7 +137,6 @@ const NamedTeaPage: React.FC = () => {
         <Fact label="Country">{tea.country}</Fact>
         <Fact label="Province">{tea.region}</Fact>
         <Fact label="Collection">{tea.collection}</Fact>
-        <Fact label="Source">{tea.vendor}</Fact>
       </div>
 
       {history ? <NamedTeaHistory page={history} /> : (

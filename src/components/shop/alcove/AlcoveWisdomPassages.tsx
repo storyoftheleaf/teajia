@@ -1,17 +1,17 @@
 import React, { createContext, useContext, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import type {
   ListingFacts,
   ListingPassages,
   PublicClaim,
 } from '../../../wisdom/reference/claims';
 import type { PublicTeaReferencePage } from '../../../wisdom/reference/types';
-import { GENERATED_TEA_REFERENCE_REGISTRY } from '../../../wisdom/reference/generatedPages';
-import { GENERATED_CLAIMS } from '../../../wisdom/reference/generatedClaims';
-import { wisdomPageHref } from '../../../pages/wisdom/articleClaimUses';
+import { GENERATED_TEA_REFERENCE_REGISTRY } from '../../../wisdom/reference/wisdomData';
+import { GENERATED_CLAIMS } from '../../../wisdom/reference/wisdomData';
 import { passageAnchorId } from '../../../wisdom/reference/listingPassages';
 import type { ComposedEntry } from '../../../wisdom/reference/composedEntry';
-import { BODY, FIELD_GAP, LABEL, LINK } from '../../shared/typeRoles';
+import { BODY, LABEL, LABEL_GAP, READING } from '../../shared/typeRoles';
+import { teaPageLabel } from '../../../wisdom/reference/noticeHeading';
 
 /**
  * The claim set a listing reads, and the pilot preview's view switches.
@@ -33,7 +33,9 @@ export interface WisdomListingContextValue {
 }
 
 const WisdomListingContext = createContext<WisdomListingContextValue>({
-  claims: GENERATED_CLAIMS, publicPages: GENERATED_TEA_REFERENCE_REGISTRY.pages,
+  // Read when used: the data arrives after the page (wisdomData.ts).
+  get claims() { return GENERATED_CLAIMS; },
+  get publicPages() { return GENERATED_TEA_REFERENCE_REGISTRY.pages; },
 });
 
 export const WisdomListingProvider = WisdomListingContext.Provider;
@@ -77,11 +79,12 @@ export const AlcoveWisdomPassages: React.FC<{ listing: ListingPassages }> = ({ l
   if (listing.passages.length === 0) return null;
   return (
     <section
-      className="mx-4 mt-6 grid gap-6 border-t border-tea-border py-4"
+      // The same inset and rhythm as About this tea above it (Adrian, 2026-12-15: the spacing was off).
+      className="mx-5 mt-10 grid gap-9 border-t border-tea-border pt-9 pb-4 lg:mt-12 lg:gap-11"
       aria-label="From Tea Wisdom"
       data-wisdom-passages
     >
-      {listing.passages.map(({ claim, wisdomHref }) => (
+      {listing.passages.map(({ claim }) => (
         <article
           key={claim.claimId}
           id={passageAnchorId(claim.claimId)}
@@ -89,44 +92,27 @@ export const AlcoveWisdomPassages: React.FC<{ listing: ListingPassages }> = ({ l
           data-claim-id={claim.claimId}
           data-claim-rev={claim.rev ?? undefined}
         >
-          <h3 className={`${LABEL} ${FIELD_GAP} m-0 text-tea-text-dim`}>
-            {claim.axis === 'named_tea_history'
-              ? <Link to={wisdomHref} className={`${LINK} tap-target`} aria-label={`${claim.label} in Tea Wisdom`}>{claim.label}</Link>
-              : claim.label}
-          </h3>
-          <p className={`${BODY} m-0 whitespace-pre-line text-tea-text [overflow-wrap:anywhere]`}>{claim.text}</p>
+          <h2 className={`${LABEL} ${LABEL_GAP} m-0 text-tea-text-dim`}>{teaPageLabel(claim.label)}</h2>
+          <p className={`${READING} m-0 whitespace-pre-line text-tea-text-sec [overflow-wrap:anywhere]`}>{claim.text}</p>
           <TermsLine claim={claim} />
-          {/* Scope is an editing note for the Wisdom record, never shown to customers (Adrian, 2026-11-23). */}
-          {/* Trade knowledge is written in our own words and carries no citation. */}
-          {claim.sourceIds.length > 0 && (
-            <p className={`${BODY} m-0 mt-1 text-tea-text-dim`} data-citation-line>
-              Sources are listed in Wisdom.
-            </p>
-          )}
-          {claim.axis !== 'named_tea_history' && <Link to={wisdomHref} className={`${BODY} ${LINK} tap-target mt-1 inline-flex items-center text-tea-text-sec`}>
-            Read more in Wisdom
-          </Link>}
+          {/* The knowledge stays on the page where the reader is choosing (Adrian, 2026-12-15: a link under
+              every section takes them away to buy nothing). No Read more, no sources line, no scope. */}
         </article>
       ))}
     </section>
   );
 };
 
-/** The resolver selects a single style-level reference. Its evidence lives with its Wisdom entry. */
+/** The resolver selects a single style-level reference, kept on the page with no link away. */
 export const AlcoveWisdomStyleReferences: React.FC<{ listing: ListingPassages }> = ({ listing }) => {
-  const { publicPages } = useWisdomListing();
   const [claim] = listing.styleReferences;
   if (!claim) return null;
-  const page = publicPages?.find(entry => entry.id === claim.pageId);
-  const path = page ? wisdomPageHref(page.id, page.kind)
-    : !publicPages ? wisdomPageHref(claim.pageId, claim.appliesWhen.grade ? 'leaf_grade' : 'tea_type') : null;
   return (
-    <section className="mx-4 mt-8 grid gap-3 border-t border-tea-border py-4"
+    <section className="mx-5 mt-10 grid gap-3 border-t border-tea-border pt-9 pb-4 lg:mt-12"
       aria-labelledby="wisdom-style-reference-title" data-wisdom-style-references>
-      <h2 id="wisdom-style-reference-title" className={`${LABEL} m-0 text-tea-text-dim`}>{claim.label}</h2>
-      <p className={`${BODY} m-0 text-tea-text-sec [overflow-wrap:anywhere]`} data-claim-id={claim.claimId}>{claim.text}</p>
+      <h2 id="wisdom-style-reference-title" className={`${LABEL} m-0 text-tea-text-dim`}>{teaPageLabel(claim.label)}</h2>
+      <p className={`${READING} m-0 text-tea-text-sec [overflow-wrap:anywhere]`} data-claim-id={claim.claimId}>{claim.text}</p>
       {claim.scope && <p className={`${BODY} m-0 text-tea-text-sec`}>{claim.scope}</p>}
-      {path && <Link to={path + '#' + encodeURIComponent(claim.sectionKey)} className={`${LINK} tap-target`}>Read more in Wisdom</Link>}
     </section>
   );
 };

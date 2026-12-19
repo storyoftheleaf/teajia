@@ -1,7 +1,8 @@
 import { test, expect } from './fixtures';
 import { installCompassHarness, expectNoUnhandledCompassApi } from './helpers/compassHarness';
+import { openFilesAndHistory } from './helpers/teaRecord';
 
-for (const [tree, path] of [['Curate', '/admin/compass'], ['CurateV2', '/admin/compass/v2']] as const) {
+for (const [tree, path] of [['Curate', '/admin/compass']] as const) {
   test(`${tree} previews the chosen history entry without an automatic write`, async ({ page }, testInfo) => {
     await installCompassHarness(page, { compassEntries: [{ id: 'undo-tea', account_id: 'acct-bali', name: 'Sample for undo', category: 'tea', status: 'noted', photos: '[]', audio_clips: '[]', created_at: '2026-10-08T00:00:00Z', updated_at: '2026-10-08T00:00:00Z' }] });
     await page.route('**/api/curate/attachments?*', route => route.fulfill({ json: [] }));
@@ -12,9 +13,9 @@ for (const [tree, path] of [['Curate', '/admin/compass'], ['CurateV2', '/admin/c
       const input=route.request().postDataJSON();writes.push(input);
       return route.fulfill({ json: {confirmation_token:'chosen-token',preview:{changes:[{entity:'tea',id:'undo-tea',before:{name:'Sample for undo'},after:{name:'Old name'}}]}} });
     });
-    await page.goto(`${path}?${tree==='Curate'?'tab=library&':''}entry=undo-tea`);
-    if(tree==='CurateV2') await page.getByRole('button',{name:'Edit all fields',exact:true}).click();
-    else await page.getByRole('tablist',{name:'Tea workspace'}).getByRole('tab',{name:'Files',exact:true}).click();
+    await page.goto(`${path}?tab=library&entry=undo-tea`);
+    await page.getByTestId('library-entry-detail').filter({visible:true}).getByRole('region',{name:'Orders',exact:true}).scrollIntoViewIfNeeded();
+    await openFilesAndHistory(page);
     const tools=page.getByRole('region',{name:'Files and change history'}).filter({visible:true}).first();
     await tools.getByText('Change history (1)',{exact:true}).click();
     await tools.getByRole('button',{name:'Preview undo',exact:true}).click();

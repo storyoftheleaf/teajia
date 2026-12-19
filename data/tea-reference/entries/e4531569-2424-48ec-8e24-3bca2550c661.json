@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T04:08:43.613Z",
+  "composedAt": "2026-12-16T00:34:26.152Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,7 +11,7 @@
     "form": "Cake",
     "year": null,
     "origin": null,
-    "stockGrams": 400,
+    "stockGrams": 250,
     "pricePerGramUsd": 1.21,
     "tags": []
   },
@@ -20,17 +20,10 @@
     "paragraphs": [
       {
         "layer": "type",
-        "text": "A cake of [ripe pu’er](shou:definition): the leaf was fermented in a warm, damp heap before it was pressed. That way the tea can be drunk soon after it is made, while raw pu’er is usually left to age for years. In the [wet pile](shou:wet-piling), the heat comes from the microbes working on the leaf. The heap is covered to hold that heat in and turned about once a week to spread it and let air through. After one to two months the leaf is dried."
-      },
-      {
-        "layer": "type",
-        "text": "The method [came to Yunnan in 1973](shou:piling-1973), when a team of seven from the Kunming, Menghai and Xiaguan factories went to Guangzhou to learn it. Kunming found that Guangzhou’s warm water failed in its cooler, drier air and succeeded with cold water the next year. By 1975 Menghai’s way of piling had settled into the ripe pu’er made today."
+        "label": "The making",
+        "text": "This cake is [ripe pu’er](shou:definition), leaf fermented in a warm, damp heap before pressing, a method built to give in weeks what Hong Kong and Guangdong drinkers had known from raw pu’er kept for years. Yunnan learned it when a team from the Kunming, Menghai and Xiaguan factories [went to Guangzhou in 1973](shou:piling-1973), and by 1975 Menghai’s way of piling had settled into the ripe pu’er made today. In wet piling, sun-dried leaf is wetted and heaped so heat, moisture and microbes can work on it, and because the microbes make their own heat, the pile is covered, turned about once a week for air and kept below about 65°C so the leaf does not char. Researchers who [followed one pile](shou:wet-piling-why) found a bacterium, Bacillus, and a mould, Aspergillus, among its main residents, which is why ripe pu’er is called the work of a changing community. Guogai (锅盖) in the name means pot lid: the cake is pressed thick and domed, like the lid of a wok."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "From a cake, brick or tuo, ease a piece off along the edge with a pick rather than snapping it. Whole leaves give up their flavour steadily; broken ones release it all at once and cloud the cup. Ripe pu’er takes boiling water: fermented, tightly packed leaf needs full heat to open, and it does not scald the way green tea can. A common start is about 7 grams to 100 ml and one quick rinse, which wakes the leaf and carries off dust and any pile smell. Then short steeps that lengthen as the leaf opens, so the cup stays clear rather than heavy; it gives eight or more good cups."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "ripe pu’er",
@@ -39,6 +32,8 @@
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
       "The year it was made: unlocks the age paragraph",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -49,20 +44,16 @@
       "rev": 1
     },
     {
-      "claimId": "shou:wet-piling",
-      "rev": 2
-    },
-    {
       "claimId": "shou:piling-1973",
       "rev": 1
     },
     {
-      "claimId": "shou:brewing-pressed",
-      "rev": 1
+      "claimId": "shou:wet-piling",
+      "rev": 2
     },
     {
-      "claimId": "shou:brewing",
-      "rev": 1
+      "claimId": "shou:wet-piling-why",
+      "rev": 2
     },
     {
       "claimId": "shou:common-impressions",
@@ -71,5 +62,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T04:17:09.767Z"
+  "approvedAt": "2026-12-16T00:36:32.315Z"
 }

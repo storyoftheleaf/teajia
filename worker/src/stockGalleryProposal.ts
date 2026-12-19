@@ -109,6 +109,35 @@ async function stage(request: Request, bucket: R2Bucket, prefix: string, stockId
     previewPath: '/admin/stock/gallery-proposals/' + stockId + '/' + id }), created ? 201 : 200);
 }
 
+type PreviewGallery = { proposalId: string; photoCount: number };
+
+async function listPreviewGalleries(bucket: R2Bucket, prefix: string) {
+  const latest = new Map<string, PreviewGallery & { uploaded: number }>();
+  let cursor: string | undefined;
+  do {
+    const options = { prefix, cursor, include: ['customMetadata'] };
+    const page = await bucket.list(options);
+    for (const object of page.objects) {
+      const [stockId, proposalId, extra] = object.key.slice(prefix.length).split('/');
+      if (extra || !UUID.test(stockId) || !HASH.test(proposalId)) continue;
+      const uploaded = object.uploaded.getTime();
+      const previous = latest.get(stockId);
+      if (previous && (previous.uploaded > uploaded ||
+          (previous.uploaded === uploaded && previous.proposalId >= proposalId))) continue;
+      try {
+        const photos: unknown = JSON.parse(object.customMetadata?.slots ?? 'null');
+        if (!Array.isArray(photos) || photos.length < 1 || photos.length > MAX_PHOTOS) continue;
+        latest.set(stockId, { proposalId, photoCount: photos.length, uploaded });
+      } catch {
+        // An unreadable proposal leaves the last valid gallery available.
+      }
+    }
+    cursor = page.truncated ? page.cursor : undefined;
+  } while (cursor);
+  return Object.fromEntries([...latest].map(([stockId, { proposalId, photoCount }]) =>
+    [stockId, { proposalId, photoCount }]));
+}
+
 export async function serveStockGalleryProposal(
   request: Request, env: Env, getAccount: () => Promise<Scope | { error: Response }>,
 ) {
@@ -120,7 +149,14 @@ export async function serveStockGalleryProposal(
        AND (m.role='owner' OR u.platform_role='platform_owner')`,
   ).bind(scope.userId, scope.accountId).first();
   if (!member) return failure('Shop owner access required.', 403);
-  const [stockId, proposalId, slotNumber, ...extra] = new URL(request.url).pathname.slice(PREFIX.length).split('/');
+  const path = new URL(request.url).pathname.slice(PREFIX.length);
+  const accountPrefix = 'stock-gallery-proposals/' + scope.accountId + '/';
+  const bucket = env.ATLAS_BUCKET;
+  if (path === 'previews' && request.method === 'GET') {
+    if (!bucket) return failure('Private media storage unavailable.', 503);
+    return privateResponse(JSON.stringify(await listPreviewGalleries(bucket, accountPrefix)), 200);
+  }
+  const [stockId, proposalId, slotNumber, ...extra] = path.split('/');
   if (!UUID.test(stockId) || extra.length || (proposalId !== undefined && !HASH.test(proposalId))) return failure('Proposal unavailable.', 404);
   const row = await env.DB.prepare(
     `SELECT product_name, given_name, type, chinese_name, form, year, origin_region, origin_country,
@@ -128,9 +164,8 @@ export async function serveStockGalleryProposal(
             teaware_details FROM products WHERE id=? AND account_id=?`,
   ).bind(stockId, scope.accountId).first<StockBackgroundRow>();
   if (!row) return failure('Stock item unavailable.', 404);
-  const bucket = env.ATLAS_BUCKET;
   if (!bucket) return failure('Private media storage unavailable.', 503);
-  const prefix = 'stock-gallery-proposals/' + scope.accountId + '/' + stockId + '/';
+  const prefix = accountPrefix + stockId + '/';
   if (request.method === 'POST' && proposalId === undefined) return stage(request, bucket, prefix, stockId);
   if (proposalId === undefined && ['GET', 'HEAD'].includes(request.method)) {
     return privateResponse(request.method === 'HEAD' ? null : JSON.stringify({ stockId,

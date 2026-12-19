@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-26T04:44:19.013Z",
+  "composedAt": "2026-11-30T05:09:05.433Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,6 +11,9 @@
     "form": "Loose",
     "year": 2016,
     "origin": "Yunnan, China",
+    "leftOutNameWords": [
+      "Qing Mao"
+    ],
     "stockGrams": 150,
     "pricePerGramUsd": null,
     "tags": [
@@ -24,22 +27,18 @@
     "productId": "e62c0616-4f3a-415c-8b82-03316a6cfb08",
     "paragraphs": [
       {
-        "layer": "type",
-        "text": "A loose leaf [red tea](red:definition) from Yunnan, made in 2016. It is the fully oxidised tea that English calls black: once the leaf is broken, its own enzymes turn it from green to reddish brown. Red tea from this province is known as [Dian Hong](dian-hong:definition), made from Yunnan's large-leaf trees. The style dates from the war years: China was cut off from its eastern tea regions and needed a new red tea to sell abroad, so Feng Shaoqiu made a trial batch in Shunning, now Fengqing, in late 1938."
+        "layer": "age",
+        "text": "This loose [red tea](red:definition) comes from Yunnan and was made in 2016, so it is ten years old. That is unusual for the style, because red tea has [no tradition of ageing](red:ageing). The trade treats it as a tea you drink fresh."
       },
       {
-        "layer": "age",
-        "text": "At ten years old, this lot sits well outside the usual window. The trade drinks Yunnan red within its first one to three years and [keeps it for freshness](dian-hong:ageing) rather than for age, so a decade is well past what the style is kept for."
+        "layer": "type",
+        "text": "Red tea is what English calls black tea. The Chinese name comes from the red colour of the brewed cup, and the English name comes from the dark dry leaf. It is the fully oxidised tea. The leaf is [withered](red:making) until it goes soft, then rolled and bruised so its juices and enzymes meet. It is left in warm, damp air until it turns from green to reddish brown. Hot air dries it at the end, which stops the change and keeps the tea stable."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Dian Hong takes hot water, roughly 90 to 100°C. A common start is about 5 grams to 100 ml, with short steeps that lengthen slowly as the leaf opens."
-    },
     "notice": {
       "layer": "notice",
-      "styleName": "Dian Hong",
-      "text": "A full, sweet cup, often described as malty, with chocolate or cocoa and honey notes and sometimes something floral. The liquor runs golden to bright red, and a good grade has little bitterness."
+      "styleName": "red tea",
+      "text": "A sweet cup, often with honey, floral or fruity notes, malt in many, and a brisk strength in the stronger teas. The liquor runs red, bright to deep."
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
@@ -53,23 +52,19 @@
       "rev": 1
     },
     {
-      "claimId": "dian-hong:definition",
+      "claimId": "red:ageing",
       "rev": 1
     },
     {
-      "claimId": "dian-hong:ageing",
+      "claimId": "red:making",
       "rev": 1
     },
     {
-      "claimId": "dian-hong:brewing",
-      "rev": 1
-    },
-    {
-      "claimId": "dian-hong:common-impressions",
+      "claimId": "red:common-impressions",
       "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-26T04:48:21.433Z"
+  "approvedAt": "2026-11-30T05:22:31.036Z"
 }

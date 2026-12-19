@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:56:52.279Z",
+  "composedAt": "2026-12-16T15:34:26.127Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,36 +11,47 @@
     "form": "Cake",
     "year": 1999,
     "origin": "Wuzhou, Guangxi, China",
-    "stockGrams": null,
-    "pricePerGramUsd": null,
-    "tags": []
+    "stockGrams": 200,
+    "pricePerGramUsd": 2.54,
+    "tags": [
+      "clean earth",
+      "aged betel nut",
+      "subtle sweetness",
+      "smooth mineral"
+    ]
   },
   "entry": {
     "productId": "04b14fad-842b-4adc-8c7b-f99662eec0a7",
     "paragraphs": [
       {
         "layer": "grade",
-        "text": "A cake of [Liu Bao](liu-bao:definition) from 1999, made under [Three Cranes](three-cranes:definition), the trademark of Wuzhou Tea Factory, the largest maker of this [dark tea](dark:definition). The mark belongs to that one factory and names neither a grade of leaf nor a village. Around 1958 the same factory worked out [cold-water piling](liu-bao:making-factory): the leaf is wetted, heaped at a modest warmth and turned until it darkens, a steadier route than the farmhouse steaming that came before."
+        "label": "The grade",
+        "text": "This is a 1999 cake of [Liu Bao](liu-bao:definition) made under [Three Cranes](three-cranes:definition), also written San He, the trademark of Wuzhou Tea Factory. The mark belongs to that one factory, the largest maker of Liu Bao, and other makers do not use it. So the name on this cake tells you who made it, not the village or the grade of the leaf."
       },
       {
         "layer": "place",
-        "text": "The city stands in the east of Guangxi on the Guangdong border, where the Xi and Gui rivers meet. The tea takes its name from Liubao town in [Cangwu County](guangxi:wuzhou-and-cangwu), in the countryside under the city. The city itself was where leaf from the hills was gathered, finished and sent downriver on what the trade still calls the [old tea boat road](wuzhou:liu-bao-trade), to Guangzhou and then by sea to the Chinese workers of Southeast Asia."
+        "label": "The place",
+        "text": "Wuzhou is a city in the east of Guangxi, where the Xi and Gui rivers meet on the border with Guangdong. The tea is named for Liubao town in [Cangwu County](guangxi:wuzhou-and-cangwu), under the city, and Wuzhou was where it was gathered, finished and sent on, down the [old tea-boat road](wuzhou:liu-bao-trade) to Guangzhou and by sea to the Chinese communities of Malaya. Chinese miners in the tin mines there drank it [far from home](liu-bao:nanyang-trade), and the trade believed it eased the heat and damp of their work. By the Qing dynasty it was already counted among China's famous teas. The city sits near the Tropic of Cancer in a [warm, wet monsoon climate](guangxi:land-and-climate), and the trade links that damp, steady warmth to the slow way Liu Bao ages."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "The factory behind the Three Cranes mark worked out [cold-water piling](liu-bao:making-factory) around 1958: the leaf is wetted, heaped at a modest warmth and turned until it has darkened, a steadier route than the older farmhouse steaming. A 2022 study of Liu Bao piled this way in Cangwu found [polyphenols and free amino acids falling](liu-bao:making-factory-why) through the pile while theabrownin, a brown pigment, rose."
       },
       {
         "layer": "age",
-        "text": "At twenty-seven years this cake is well past the ten after which the trade counts a Liu Bao as [aged](liu-bao:age-aged). How it was stored matters as much as how long, and the trade does not agree whether such tea keeps improving for decades or peaks sooner."
+        "label": "The years",
+        "text": "Made in 1999, this cake is twenty-seven years old, far past the ten years after which the trade counts a Liu Bao as [aged](liu-bao:age-aged). How a Liu Bao was stored shapes it as much as how long, and the trade does not agree whether it keeps improving for decades or peaks sooner."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "From a brick, cake or basket, ease the leaf off along the edge or from the top with a pick rather than snapping it. Whole pieces give up their flavour steadily; crumbs release it all at once and cloud the cup. Liu Bao takes very hot or boiling water, because its leaf is dense and gives up its depth slowly. Rinse it once or twice and pour the rinse away. Use about 5 to 8 grams to 100 ml, start with steeps of five to fifteen seconds and add a few seconds each round; a good Liu Bao gives ten cups or more."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged Liu Bao",
       "text": "A deep red, thick cup with woody, herbal and betel nut notes; tea several decades old is often described with ginseng and camphor."
     },
     "missing": [
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -55,14 +66,6 @@
       "rev": 1
     },
     {
-      "claimId": "dark:definition",
-      "rev": 1
-    },
-    {
-      "claimId": "liu-bao:making-factory",
-      "rev": 1
-    },
-    {
       "claimId": "guangxi:wuzhou-and-cangwu",
       "rev": 1
     },
@@ -71,15 +74,23 @@
       "rev": 1
     },
     {
+      "claimId": "liu-bao:nanyang-trade",
+      "rev": 2
+    },
+    {
+      "claimId": "guangxi:land-and-climate",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-bao:making-factory",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-bao:making-factory-why",
+      "rev": 2
+    },
+    {
       "claimId": "liu-bao:age-aged",
-      "rev": 1
-    },
-    {
-      "claimId": "dark:brewing-pressed",
-      "rev": 1
-    },
-    {
-      "claimId": "liu-bao:brewing",
       "rev": 1
     },
     {
@@ -89,5 +100,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T04:17:03.490Z"
+  "approvedAt": "2026-12-16T15:34:45.950Z"
 }

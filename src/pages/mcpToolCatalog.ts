@@ -29,7 +29,7 @@ export const SHOP_TOOL_GROUPS: readonly ToolGroup[] = [
     tools: [
       'curate_add_tea', 'curate_suggest_teas', 'curate_list_suggestions', 'curate_pick_suggestions',
       'intake_start', 'intake_add_source', 'intake_add_items', 'intake_analyze', 'intake_ask', 'intake_answer',
-      'intake_get_draft', 'intake_update_item', 'intake_set_group_vendor', 'intake_finalize', 'create_tea',
+      'intake_list', 'intake_get_draft', 'intake_update_item', 'intake_set_group_vendor', 'intake_finalize', 'create_tea',
       'curate_upload_attachment', 'curate_list_attachments', 'curate_add_photo', 'curate_tea_photos', 'curate_drive_photo',
     ],
   },
@@ -38,7 +38,7 @@ export const SHOP_TOOL_GROUPS: readonly ToolGroup[] = [
     title: 'The tea card and its supplier',
     copy: 'Read and correct a tea, see what it is missing, keep the supplier, their contacts and their quotes.',
     tools: [
-      'curate_find', 'curate_get_tea', 'curate_update_tea', 'curate_whats_missing', 'curate_todo',
+      'tea_path', 'wisdom_entry_requests', 'curate_find', 'curate_get_tea', 'curate_update_tea', 'curate_whats_missing', 'curate_todo',
       'curate_correct', 'curate_history', 'curate_undo',
       'curate_get_vendor', 'curate_save_vendor', 'rename_supplier', 'set_supplier_photo',
       'upsert_vendor_contact', 'remove_vendor_contact', 'link_vendor', 'unlink_vendor', 'link_vendor_products',
@@ -79,7 +79,8 @@ export const SHOP_TOOL_GROUPS: readonly ToolGroup[] = [
     title: 'Add to Stock',
     copy: 'Make the Stock tea, count it, give its cost in its own currency, and price it.',
     tools: [
-      'curate_promote_tea', 'curate_stock', 'add_stock', 'remove_stock', 'count_stock',
+      'curate_promote_tea', 'curate_link_product', 'curate_stock', 'add_stock', 'remove_stock', 'count_stock', 'flag_recount',
+      'list_stock_places', 'move_stock_between_places', 'save_stock_place',
       'transfer_stock', 'list_transferable_accounts', 'update_tea_pricing', 'list_freight_rates', 'set_tea_freight_service', 'update_tea_catalog',
       'list_unstated_costs', 'set_cost_currency', 'set_low_stock_threshold', 'set_archive_status',
     ],
@@ -89,7 +90,7 @@ export const SHOP_TOOL_GROUPS: readonly ToolGroup[] = [
     title: 'Make it public',
     copy: 'Choose the photos, check what the Tea Wisdom Base already holds for it, and show the tea in the shop.',
     tools: [
-      'search_tea', 'get_tea', 'set_tea_image', 'add_tea_images', 'remove_tea_image', 'set_tea_visibility',
+      'search_tea', 'get_tea', 'upload_tea_gallery', 'set_tea_image', 'add_tea_images', 'remove_tea_image', 'set_tea_visibility',
       'wisdom_records_for_tea', 'search_wisdom', 'get_wisdom_entry',
     ],
   },
@@ -107,7 +108,7 @@ export const SHOP_TOOL_GROUPS: readonly ToolGroup[] = [
     title: 'Paid and sent',
     copy: 'Write the invoice, take the payment, send the parcel and say where it is.',
     tools: [
-      'record_sale', 'draft_invoice', 'list_invoices', 'get_invoice', 'update_invoice', 'split_invoice_line', 'release_invoice_keep', 'set_invoice_discount', 'void_invoice', 'fulfill_invoice',
+      'make_invoice', 'record_sale', 'draft_invoice', 'list_invoices', 'get_invoice', 'list_sends', 'get_send', 'update_invoice', 'split_invoice_line', 'change_invoice_line', 'release_invoice_keep', 'set_invoice_discount', 'void_invoice', 'fulfill_invoice', 'settle_stock_taken_by_hand',
       'mark_invoice_paid', 'record_payment', 'confirm_payment', 'list_payment_claims',
       'list_orders_in_process', 'set_order_tracking', 'sales_summary',
     ],
@@ -136,7 +137,7 @@ export const SHOP_TOOL_GROUPS: readonly ToolGroup[] = [
     copy: 'Open sessions, answer who is coming, and look after what is shown on the Tea Table.',
     tools: [
       'list_events', 'get_event', 'create_event', 'update_event', 'set_event_lifecycle',
-      'list_event_rsvps', 'record_event_rsvp', 'approve_event_rsvp',
+      'list_event_rsvps', 'record_event_rsvp', 'approve_event_rsvp', 'add_event_teas', 'set_event_host',
       'get_session_thanks', 'list_readings', 'set_session_reading',
       'hold_tea_table_piece', 'hide_tea_table_piece', 'set_tea_table_keep',
       'set_host_approval', 'stop_host', 'let_host_again',
@@ -177,15 +178,15 @@ export const HOST_TOOL_GROUP: ToolGroup = {
     'make_circle', 'put_table_in_circle', 'list_my_circles', 'list_my_favourites',
     'change_my_table', 'mark_who_came', 'get_guest_thanks_link', 'review_guest_book', 'set_table_way',
     'set_your_table', 'ask_guest_back', 'offer_article',
-    'list_my_tea_spaces', 'add_my_tea_space', 'set_table_tea_space',
+    'list_my_tea_spaces', 'add_my_tea_space', 'set_table_tea_space', 'set_my_tea_space_page',
   ],
 };
 
 /** Tools any signed-in person may use on their own seat and pieces. */
 export const PERSONAL_TOOL_GROUP: ToolGroup = {
   title: 'Anyone signed in',
-  copy: 'Read your own orders, Tea Chest and journal, give back a seat, keep a favourite, put a recap on the Tea Table or take a tasting off it, report a problem.',
-  tools: ['list_my_orders', 'list_my_tea_chest', 'list_my_journal', 'release_my_seat', 'set_my_favourite', 'set_my_recap_on_tea_table', 'take_my_tasting_off_tea_table', 'report', 'set_my_payment_details'],
+  copy: 'Keep what you share for AR Create and see what waits; offer a photograph of a tea to the shop or keep your words on it in your journal; read your own orders, Tea Chest and journal, give back a seat, keep a favourite, put a recap on the Tea Table or take a tasting off it, report a problem.',
+  tools: ['keep_this', 'list_kept', 'mark_kept_taken', 'offer_photograph', 'offer_tea_note', 'list_my_orders', 'buy_again', 'list_sessions', 'list_my_tea_chest', 'list_my_journal', 'release_my_seat', 'set_my_favourite', 'set_my_recap_on_tea_table', 'take_my_tasting_off_tea_table', 'report', 'set_my_payment_details'],
 };
 
 /** The read-only connector for shoppers, at MCP_PUBLIC_URL. */

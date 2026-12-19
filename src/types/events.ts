@@ -191,6 +191,10 @@ export interface EventAttendee {
   firstVisitBriefed?: boolean;
   cancellationNote?: string;
   denialMessage?: string;
+  /** Declined at a person's own table, still ahead, and not asked again yet: "I really should be there" is offered. */
+  mayAskAgain?: boolean;
+  /** The guest asked the host once more after a no. */
+  askedAgain?: boolean;
   source?: 'direct' | 'waitlist_notify' | 'public_page' | 'guest_invite';
   showInGuestList?: boolean;
   createdAt: string;
@@ -239,6 +243,12 @@ export interface TeaMenuItem {
   productName?: string;
   productType?: string;
   productImageUrl?: string;
+  // A shop tea's own facts and writing, so it opens as the shop's page (public menu only).
+  year?: string;
+  originCountry?: string;
+  form?: string;
+  images?: string[];
+  detail?: import('../components/shop/linkTeaItem').LinkTeaDetailFields;
 }
 
 // ============================================================
@@ -311,6 +321,19 @@ export interface JourneyImpression {
   teaName: string;
   eventTitle: string;
   date: string;
+  /** The tea's shop page, only when the shop shows it to anyone. */
+  teaPath?: string | null;
+  productId?: string | null;
+  /** The sit's own page, /event/:slug. */
+  eventSlug?: string | null;
+}
+
+/** A tea marked at a table, with where it opens. */
+export interface JourneyMarkedTea {
+  name: string;
+  teaPath?: string | null;
+  productId?: string | null;
+  eventSlug?: string | null;
 }
 
 export interface JourneyData {
@@ -412,6 +435,8 @@ export interface RSVPFormData {
   noPhotographs?: boolean;
   /** A random key kept by this browser per session, so a second tap finds the first seat. */
   seatKey?: string;
+  /** The pass's "Let this host tell me about future sits". Absent from the sheet. */
+  future_sits?: boolean;
 }
 
 export interface EventFormData {

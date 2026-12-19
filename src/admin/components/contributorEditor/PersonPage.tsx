@@ -9,7 +9,7 @@ import { EditorRow, EditorSheet, type SheetId } from './CardParts';
 // The person's page, as the person would fill it in. One card for the top of
 // the page and three rows for the rest, every label a plain question in the
 // second person. Shared by the shop's editor (/admin/contributors) and the
-// tea master's own screen (/account/profile), so a contributor and Adrian see
+// tea master's own screen (Your page, in /account/settings), so a contributor and Adrian see
 // the same words. Rules and the reasoning: docs/CONTRIBUTOR_EDITOR.md.
 
 export type PersonLink = { platform: ContributorLinkPlatform; value: string; qr_image_url?: string | null; label?: string | null };

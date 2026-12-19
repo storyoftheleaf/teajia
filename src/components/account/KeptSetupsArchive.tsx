@@ -1,3 +1,4 @@
+import { dayWords } from '../AccountPanel/ledger/ledgerParts';
 import { Link } from 'react-router-dom';
 import { useMutation } from '@tanstack/react-query';
 import { authedFetch } from '../../lib/api';
@@ -29,10 +30,10 @@ function Archive({ accountId, userId }: { accountId: string | null; userId: stri
   if (!query.data?.setups.length && !query.isError) return null;
 
   return (
-    <section id="saved-setups" aria-label="Saved setups" className="my-6 border-t border-tea-border pt-4">
-      <h2 className="h2 mb-3">Saved setups</h2>
+    <section id="saved-setups" aria-label="Kept sits" className="my-6 border-t border-tea-border pt-4">
+      <h2 className="h2 mb-3">Kept sits</h2>
       {query.isError ? (
-        <Button variant="quiet" type="button" onClick={() => void query.refetch()}>Retry saved setups</Button>
+        <Button variant="quiet" type="button" onClick={() => void query.refetch()}>Retry kept sits</Button>
       ) : (
         <ul className="divide-y divide-tea-border">
           {query.data?.setups.map(setup => (
@@ -40,13 +41,13 @@ function Archive({ accountId, userId }: { accountId: string | null; userId: stri
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h3 className="h3">{setup.event_title}</h3>
-                  <time dateTime={setup.event_date} className="text-ui-13 text-tea-text-sec">{setup.event_date.slice(0, 10)}</time>
+                  <time dateTime={setup.event_date} className="text-ui-13 text-tea-text-sec">{dayWords(setup.event_date.slice(0, 10))}</time>
                 </div>
                 <Button variant="quiet" type="button" disabled={remove.isPending}
-                  aria-label={'Remove saved setup for ' + setup.event_title}
-                  onClick={() => remove.mutate(setup.event_id)}>Remove save</Button>
+                  aria-label={'Remove kept sit for ' + setup.event_title}
+                  onClick={() => remove.mutate(setup.event_id)}>Remove</Button>
               </div>
-              <ul className="flex flex-wrap gap-x-3 gap-y-1 text-ui-14 text-tea-text-sec" aria-label="Teas in this setup">
+              <ul className="flex flex-wrap gap-x-3 gap-y-1 text-ui-14 text-tea-text-sec" aria-label="Teas at this sit">
                 {setup.teas.map(tea => {
                   const href = canRead ? keptSetupTastingHref(journal, setup.event_id, setup.teas, tea) : null;
                   return <li key={tea.id}>{href
@@ -60,7 +61,7 @@ function Archive({ accountId, userId }: { accountId: string | null; userId: stri
           ))}
         </ul>
       )}
-      {remove.isError && <p role="alert" className="text-ui-13 text-tea-text-sec">{remove.error instanceof Error ? remove.error.message : 'Could not remove the saved setup. Try again.'}</p>}
+      {remove.isError && <p role="alert" className="text-ui-13 text-tea-text-sec">{remove.error instanceof Error ? remove.error.message : 'Could not remove the kept sit. Try again.'}</p>}
     </section>
   );
 }

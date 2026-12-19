@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-25T15:43:32.731Z",
+  "composedAt": "2026-12-16T00:34:26.217Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -8,11 +8,11 @@
     "name": "Xiao Yuan Shou",
     "chineseName": "小圆熟饼",
     "type": "Shou Puer",
-    "form": "Cake",
+    "form": "Disc",
     "year": 1980,
     "origin": "Yunnan, China",
-    "stockGrams": 800,
-    "pricePerGramUsd": 0.95,
+    "stockGrams": 300,
+    "pricePerGramUsd": 0.91,
     "tags": [
       "dark honey",
       "smooth earth",
@@ -24,18 +24,16 @@
     "productId": "2a818fa4-8a3c-4dd2-baa3-f04795b0fc18",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "A [ripe pu’er](shou:definition) from 1980, made from Yunnan leaf and pressed into small, round cakes, the xiao yuan bing of its Chinese name. That year falls in the style’s first decade. In 1973 a team from the Kunming, Menghai and Xiaguan factories went to Guangzhou to [learn its wet piling](shou:piling-1973), and that same year Yunnan’s state factories brought the [fermenting pile](shou:wet-piling) into production."
+        "layer": "type",
+        "label": "The making",
+        "text": "These are small, round cakes of [ripe pu’er](shou:definition) from Yunnan, which is what the Chinese name xiao yuan bing describes. The leaf was fermented in a warm, damp pile before it was pressed: wetted and heaped so that heat, moisture and microbes could work on it, covered to hold in the heat the microbes make, and turned about once a week for one to two months. A [2025 study](shou:wet-piling-why) that followed such a pile found Bacillus, a bacterium, and Aspergillus, a mould, among the organisms doing that work."
       },
       {
         "layer": "age",
-        "text": "At forty-six years these cakes sit far past the ten years after which the trade counts a ripe pu’er as [aged](shou:age-aged). The leaf goes on changing slowly with the air and moisture around it, so the way these cakes were kept has shaped them as much as the years have."
+        "label": "The years",
+        "text": "The cakes were pressed in 1980, which sets them in the style’s first decade. Yunnan only [learned the pile](shou:piling-1973) in 1973, when a team of seven from the Kunming, Menghai and Xiaguan factories went to Guangzhou to study it, and Menghai’s method settled into the ripe pu’er made today by 1975, just five years before these were made. The pile was invented to give in weeks what Hong Kong and Guangzhou drinkers had known from [pu’er kept for years](shou:piling-history) on the caravan road and in merchants’ stores. These cakes have since had forty-six real years on top of that, well into what the trade counts as [aged ripe pu’er](shou:age-aged), where the leaf keeps changing slowly with the air around it and storage shapes it as much as the years do."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "From a cake, brick or tuo, ease a piece off along the edge with a pick rather than snapping it. Whole leaves give up their flavour steadily; broken ones release it all at once and cloud the cup. Ripe pu’er takes boiling water: fermented, tightly packed leaf needs full heat to open, and it does not scald the way green tea can. A common start is about 7 grams to 100 ml and one quick rinse, which wakes the leaf and carries off dust and any pile smell. Then short steeps that lengthen as the leaf opens, so the cup stays clear rather than heavy; it gives eight or more good cups."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged ripe pu’er",
@@ -43,6 +41,8 @@
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -53,23 +53,23 @@
       "rev": 1
     },
     {
-      "claimId": "shou:piling-1973",
-      "rev": 1
-    },
-    {
       "claimId": "shou:wet-piling",
       "rev": 2
     },
     {
+      "claimId": "shou:wet-piling-why",
+      "rev": 2
+    },
+    {
+      "claimId": "shou:piling-1973",
+      "rev": 1
+    },
+    {
+      "claimId": "shou:piling-history",
+      "rev": 2
+    },
+    {
       "claimId": "shou:age-aged",
-      "rev": 1
-    },
-    {
-      "claimId": "shou:brewing-pressed",
-      "rev": 1
-    },
-    {
-      "claimId": "shou:brewing",
       "rev": 1
     },
     {
@@ -79,5 +79,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-25T23:18:48.790Z"
+  "approvedAt": "2026-12-16T00:36:25.881Z"
 }

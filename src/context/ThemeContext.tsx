@@ -108,3 +108,9 @@ export const useTheme = () => {
   }
   return context;
 };
+
+/**
+ * Just the theme, for a shared part that only needs to pick its tones. Outside
+ * a ThemeProvider (a part rendered alone) it answers the default, dark.
+ */
+export const useThemeName = (): 'light' | 'dark' => useContext(ThemeContext)?.theme ?? 'dark';

@@ -1,11 +1,13 @@
 import React, { Suspense, lazy } from 'react';
 import { ChevronDown, Check, Save } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import type { GuestManagementData } from '../../../types/events';
 import { formatEventDate, formatTime } from './helpers';
 import EventCountdown from '../EventCountdown';
 import CalendarDownload from '../CalendarDownload';
 import CopyInviteLink from './CopyInviteLink';
 import CancelConfirmModal from './CancelConfirmModal';
+import { AskForATea } from '../AskForATea';
 import TastingDoor from './TastingDoor';
 import { anyoneHostsOpen } from '../../../lib/anyoneHosts';
 import { wayEndsAt } from '../../../lib/keptWay';
@@ -94,7 +96,7 @@ const ConfirmedView: React.FC<ConfirmedViewProps> = ({
   const planning = moment === 'before';
 
   return (
-    <div className="min-h-screen bg-tea-bg animate-[fadeIn_0.5s_ease-out]">
+    <div className="page-bleed min-h-screen bg-tea-bg animate-[fadeIn_0.5s_ease-out]">
       {statusBanner}
       <div className="max-w-xl mx-auto px-6 py-10">
         {/* Ticket card */}
@@ -125,12 +127,19 @@ const ConfirmedView: React.FC<ConfirmedViewProps> = ({
           </div>
         </div>
 
-        {/* Countdown */}
-        <EventCountdown eventDate={event.eventDate} className="mb-8" />
+        {/* Countdown. Once the table has ended (and the host has not yet saved who came) it no longer says "Session has begun". */}
+        {moment !== 'after' && <EventCountdown eventDate={event.eventDate} className="mb-8" />}
 
         {/* A tasting only: one button on the day, nothing otherwise (J8). */}
         {status === 'confirmed' && data.tasting && anyoneHostsOpen() && (
           <TastingDoor magicToken={attendee.magicToken} eventDate={event.eventDate} timezone={event.timezone} />
+        )}
+
+        {/* A tea the guest would like poured (Adrian, 2026-12-02); gone once the sit is over. */}
+        {planning && (
+          <div className="mb-10">
+            <AskForATea token={attendee.magicToken} hostName={event.host?.name} />
+          </div>
         )}
 
         {/* Calendar download */}
@@ -264,11 +273,11 @@ const ConfirmedView: React.FC<ConfirmedViewProps> = ({
           </div>
         )}
 
-        {/* Journey link */}
+        {/* The guest's own sits. Journey became Your sits (Adrian, 2026-12-02); /journey is the story of Teajia, not theirs. */}
         <div className="flex justify-center mb-8">
-          <a href="/journey" className="text-sm text-tea-text-sec hover:text-tea-gold transition-colors">
-            View your tea journey →
-          </a>
+          <Link to="/account/sits" className="text-sm text-tea-text-sec hover:text-tea-gold transition-colors">
+            Your sits →
+          </Link>
         </div>
 
         {/* Guest count toggle (plus one) */}
@@ -348,28 +357,20 @@ const ConfirmedView: React.FC<ConfirmedViewProps> = ({
 
         {/* Guest list opt-in toggle */}
         {planning && status === 'confirmed' && (
-          <div className="mb-8 p-5 bg-tea-surface border border-tea-border rounded-md">
-            <p className="text-ui-10 uppercase tracking-[0.2em] text-tea-text-sec mb-3">
-              Guest list
-            </p>
-            <label className="flex items-start gap-3 cursor-pointer group">
-              <input
-                type="checkbox"
-                checked={!!attendee.showInGuestList}
-                onChange={(e) => onToggleGuestListVisibility(e.target.checked)}
-                disabled={updateVisibilityPending}
-                className="mt-0.5 w-4 h-4 rounded-md border border-tea-border bg-tea-bg accent-tea-gold cursor-pointer"
-              />
-              <span className="text-xs text-tea-text-sec leading-relaxed group-hover:text-tea-text transition-colors">
-                Show my first name to other confirmed guests
-                <span className="block text-ui-10 text-tea-text-dim mt-0.5">
-                  {attendee.showInGuestList ? 'Your name is visible to other guests' : 'Only the host can see your name'}
-                </span>
-              </span>
-            </label>
-            {updateVisibilityPending && (
-              <span className="text-xs text-tea-text-dim mt-2 block">Updating...</span>
-            )}
+          <div className="mb-8">
+          <label className="flex min-h-tap cursor-pointer items-center gap-2.5 rounded-md border border-tea-border bg-tea-surface px-3 group" data-testid="guest-list-choice">
+            <input
+              type="checkbox"
+              checked={!!attendee.showInGuestList}
+              onChange={(e) => onToggleGuestListVisibility(e.target.checked)}
+              disabled={updateVisibilityPending}
+              className="w-4 h-4 shrink-0 rounded-md border border-tea-border bg-tea-bg accent-tea-gold cursor-pointer"
+            />
+            {/* One line (Adrian, 2026-12-16): the box says the state, so no second line repeats it. */}
+            <span className="min-w-0 text-ui-13 text-tea-text-sec group-hover:text-tea-text transition-colors">
+              Show my first name to other guests
+            </span>
+          </label>
             {updateVisibilityIsError && (
               <p className="text-ui-12 text-tea-error mt-2">
                 {(updateVisibilityError as Error)?.message || 'Could not update'}
@@ -378,7 +379,8 @@ const ConfirmedView: React.FC<ConfirmedViewProps> = ({
           </div>
         )}
 
-        {/* Cancel reservation */}
+        {/* Cancel reservation: only before the table begins (nothing asks a guest to plan once the sit has started) */}
+        {planning && (
         <div className="text-center pt-6 pb-12 border-t border-tea-border">
           <button
             onClick={onOpenCancelConfirm}
@@ -388,6 +390,7 @@ const ConfirmedView: React.FC<ConfirmedViewProps> = ({
             {personsTableWords ? "I can't come" : 'Cancel my reservation'}
           </button>
         </div>
+        )}
 
         {showCancelConfirm && (
           <CancelConfirmModal

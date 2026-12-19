@@ -17,7 +17,7 @@ slug: ${id}
 kind: ${kind}
 label: ${id} label
 parent: ${parent}
-visibility: ${visibility}
+${['leaf_grade', 'named_tea'].includes(kind) ? 'class: any\n' : ''}visibility: ${visibility}
 source_ids:
   - ${sourceId}
 ---

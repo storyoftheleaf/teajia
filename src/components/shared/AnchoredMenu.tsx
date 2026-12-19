@@ -80,6 +80,7 @@ export const AnchoredMenu: React.FC<AnchoredMenuProps> = ({
   const close = useCallback(() => setOpen(false), [setOpen]);
 
   const btnRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState<{ top: number; left: number } | null>(null);
 
   useLayoutEffect(() => {
@@ -92,12 +93,20 @@ export const AnchoredMenu: React.FC<AnchoredMenuProps> = ({
         VIEWPORT_PAD,
         Math.min(rawLeft, window.innerWidth - width - VIEWPORT_PAD)
       );
-      setPos({ top: r.bottom + GAP, left });
+      // Below the trigger, unless it would run off the bottom and there is more room above.
+      const height = panelRef.current?.offsetHeight ?? 0;
+      const below = r.bottom + GAP;
+      const above = r.top - GAP - height;
+      const top = height && below + height > window.innerHeight - VIEWPORT_PAD && above >= VIEWPORT_PAD ? above : below;
+      setPos(prev => (prev && prev.top === top && prev.left === left ? prev : { top, left }));
     };
     place();
+    // Once the panel is on the page its height is known: place it again.
+    const settle = requestAnimationFrame(place);
     window.addEventListener('resize', place);
     window.addEventListener('scroll', place, true);
     return () => {
+      cancelAnimationFrame(settle);
       window.removeEventListener('resize', place);
       window.removeEventListener('scroll', place, true);
     };
@@ -128,6 +137,7 @@ export const AnchoredMenu: React.FC<AnchoredMenuProps> = ({
             <>
               <div className="fixed inset-0 z-nav" onClick={close} />
               <motion.div
+                ref={panelRef}
                 role={role}
                 initial={{ opacity: 0, y: -4 }}
                 animate={{ opacity: 1, y: 0 }}

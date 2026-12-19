@@ -1,8 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { useNavigate } from 'react-router-dom';
-import { Package, Plus, Trash2, MapPin, X, Loader2, Store, ExternalLink, Pencil, Check, Star } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { Plus, Trash2, MapPin, X, Loader2, Store, ExternalLink, Pencil, Check, Star } from 'lucide-react';
 import { api, type CellarItem, type ChestSourceInput, type ShelfOfferInput } from '../../lib/api';
+import { tasteChestTeaPath } from '../../lib/teaChestTypes';
+import { buildPublicProductHref } from '../../lib/publicProductNavigation';
+import { linkTeaInventoryItem } from '../shop/linkTeaItem';
+import { LinkTeaPage } from '../shop/LinkTeaPage';
+import { useOpenLinkTea } from '../shop/useOpenLinkTea';
 import { useAppStore } from '../../lib/store';
 import { firstTableOpen } from '../../lib/firstTable';
 import { favouritesOpen } from '../../lib/favouritesOpen';
@@ -10,9 +15,12 @@ import { MY_FAVOURITES_KEY } from '../../lib/favouritesTypes';
 import { CellarOfferEditor } from './CellarOfferEditor';
 import { TeaChestStockLinks, useTeaChestStockAccount } from './TeaChestStockLinks';
 import { Button } from '../shared/Button';
+import { useStepParam } from '../../hooks/useStepParam';
+import { PhoneNumberInput } from '../shared/PhoneNumberInput';
 
 import { enteredNumber } from '../../admin/productUpdatePayload';
 import { formatPersonalTeaMoney, readPersonalTeaMoney } from '../../lib/personalTeaMoney';
+import { WhatThereIs, tableDoors } from '../teaTable/WhatThereIs';
 import { emptyMoneyFields, TeaChestMoneyFields } from './TeaChestMoneyFields';
 
 const chestField = 'min-w-0 rounded-md border border-tea-border bg-tea-bg px-3 py-2 text-ui-14 text-tea-text placeholder:text-tea-text-dim focus:border-tea-gold focus:outline-none';
@@ -27,6 +35,29 @@ function sourceLine(item: CellarItem): string | null {
   if (item.source?.kind === 'session') return item.source.eventTitle?.trim() ? `From ${item.source.eventTitle.trim()}` : 'From a session';
   if (item.source?.kind === 'bought') return 'Bought';
   return null;
+}
+
+const sourceLink = 'tap-target underline decoration-tea-border underline-offset-4 hover:text-tea-gold-lt';
+
+/** Where the tea came from, opening the order it was bought on or the sit it was poured at. */
+function ChestSource({ item, className }: { item: CellarItem; className: string }) {
+  const line = sourceLine(item);
+  if (!line) return null;
+  const source = item.source;
+  if (source?.kind === 'bought' && source.invoiceId) {
+    return <p className={className}><Link to={`/account/orders/${encodeURIComponent(source.invoiceId)}`} className={sourceLink}>{line}</Link></p>;
+  }
+  if (source?.kind === 'session' && source.eventSlug && source.eventTitle?.trim()) {
+    return <p className={className}>From <Link to={`/event/${encodeURIComponent(source.eventSlug)}`} className={sourceLink}>{source.eventTitle.trim()}</Link></p>;
+  }
+  return <p className={className}>{line}</p>;
+}
+
+/** The tea's name; a tea the shop shows opens the shop's own page over the chest. */
+function ChestTeaName({ item, onOpen }: { item: CellarItem; onOpen: (productId: string) => void }) {
+  const productId = item.publicProductId;
+  if (!productId) return <>{item.name}</>;
+  return <button type="button" onClick={() => onOpen(productId)} className="tap-target text-left hover:text-tea-gold-lt">{item.name}</button>;
 }
 
 function gramsLine(item: CellarItem): string {
@@ -108,6 +139,8 @@ export const CellarView: React.FC<CellarViewProps> = ({ embedded = false }) => {
   const qc = useQueryClient();
   const navigate = useNavigate();
   const tableOpen = firstTableOpen();
+  // A chest tea the shop shows opens the shop's own page over the chest (?tea=), and Back closes it.
+  const { openId: openTeaId, open: openTea, close: closeTea } = useOpenLinkTea();
   const favOpen = favouritesOpen();
   const stockAccount = useTeaChestStockAccount();
   const memberships = useAppStore(s => s.memberships);
@@ -123,7 +156,11 @@ export const CellarView: React.FC<CellarViewProps> = ({ embedded = false }) => {
   const [search, setSearch] = useState('');
   const [forSale, setForSale] = useState(false);
   const [offerId, setOfferId] = useState<string | null>(null);
-  const [adding, setAdding] = useState(false);
+  // Adding a tea is a step in the address (?add=1), so Your Table can open the
+  // form straight away and back closes it.
+  const [addStep, setAddStep] = useStepParam('add');
+  const adding = addStep === '1';
+  const setAdding = (open: boolean) => setAddStep(open ? '1' : null);
   const [placingId, setPlacingId] = useState<string | null>(null);
 
   // Inline edit of an existing item (name + grams).
@@ -187,7 +224,7 @@ export const CellarView: React.FC<CellarViewProps> = ({ embedded = false }) => {
 
   const createMut = useMutation({
     mutationFn: (payload: { name: string; grams: number; label: string; costAmount: number; costCurrency: string } & ChestSourceInput) => api.cellar.create(payload),
-    onSuccess: () => { setName(''); setGrams(''); setLabel(''); setSourceKind(''); setSourceFromName(''); setCostFields(emptyMoneyFields); setAdding(false); invalidate(); },
+    onSuccess: () => { setName(''); setGrams(''); setLabel(''); setSourceKind(''); setSourceFromName(''); setCostFields(emptyMoneyFields); setAddStep(null, { refine: true }); invalidate(); }, // history: refine (a saved tea closes the form in place, so back does not reopen it)
   });
   const removeMut = useMutation({
     mutationFn: (id: string) => api.cellar.remove(id),
@@ -267,11 +304,26 @@ export const CellarView: React.FC<CellarViewProps> = ({ embedded = false }) => {
     ?? 'a location';
 
   const layout = embedded ? 'py-6 space-y-5' : 'px-6 pt-6 pb-6 space-y-5';
+  // Open Stock and Open Sales are a shop-keeper's words: only someone who already
+  // keeps stock, or holds a shop, sees them. A buyer gets one quiet way in.
+  const keepsStock = Boolean(stockAccount.data?.account) || memberships.length > 0;
   const stockLinks = <TeaChestStockLinks
     account={stockAccount.data?.account}
     loading={stockAccount.isLoading}
     error={stockAccount.error}
+    keepsStock={keepsStock}
   />;
+  // The shop's own page for the open tea, from what the chest knows; the page reads the rest itself.
+  const openChestTea = openTeaId ? items.find(item => item.publicProductId === openTeaId) : undefined;
+  const teaPage = openChestTea && (
+    <LinkTeaPage
+      item={linkTeaInventoryItem({ productId: openTeaId, name: openChestTea.name, type: openChestTea.type, year: openChestTea.year, originRegion: openChestTea.origin })}
+      onClose={closeTea}
+      yoursLine="In your Tea Chest"
+      // The chest holds no cart: ordering more happens on the tea's own page in the shop.
+      footer={<Link to={buildPublicProductHref({ id: openTeaId })} className="btn-primary tap-target">{openChestTea.source?.kind === 'bought' ? 'Buy again' : 'Order'}</Link>}
+    />
+  );
   if (stockAccount.data?.account || (stockAccount.data?.account === null && items.length === 0 && !isLoading)) {
     return (
       <div className={layout}>
@@ -283,17 +335,17 @@ export const CellarView: React.FC<CellarViewProps> = ({ embedded = false }) => {
               {items.map(item => (
                 <li key={item.id} className="flex flex-wrap items-start gap-2 justify-between py-2">
                   <div className="min-w-0 break-words text-ui-14 text-tea-text">
-                    <p>{item.name}</p>
+                    <p><ChestTeaName item={item} onOpen={openTea} /></p>
                     {item.label && <p className="text-ui-12 text-tea-text-sec">{item.label}</p>}
                     {item.notes && <p className="text-ui-12 text-tea-text-sec">{item.notes}</p>}
-                    {tableOpen && sourceLine(item) && <p className="text-ui-12 text-tea-text-dim">{sourceLine(item)}</p>}
+                    {tableOpen && <ChestSource item={item} className="text-ui-12 text-tea-text-dim" />}
                   </div>
                   <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
                     <span className="shrink-0 text-ui-13 text-tea-text-sec">{tableOpen ? gramsLine(item) : `${item.grams} g`}</span>
                     {favouriteMark(item)}
                     {tableOpen && <button
                       type="button"
-                      onClick={() => navigate(`/account/journal?chest=${encodeURIComponent(item.id)}`)}
+                      onClick={() => navigate(tasteChestTeaPath(item.id))}
                       className="tap-target text-ui-12 text-tea-text-sec transition-colors hover:text-tea-text"
                     >
                       Taste this
@@ -304,6 +356,7 @@ export const CellarView: React.FC<CellarViewProps> = ({ embedded = false }) => {
             </ul>
           </section>
         )}
+        {teaPage}
       </div>
     );
   }
@@ -354,15 +407,7 @@ export const CellarView: React.FC<CellarViewProps> = ({ embedded = false }) => {
             className="w-full bg-tea-bg border border-tea-border rounded-md px-3 py-2 text-ui-13 text-tea-text placeholder:text-tea-text-dim focus:border-tea-gold focus:ring-2 focus:ring-tea-gold/30 focus:outline-none"
           />
           <div className="flex items-center gap-2">
-            <input
-              type="tel"
-              inputMode="tel"
-              value={whatsapp}
-              onChange={e => setWhatsapp(e.target.value)}
-              aria-label="Personal WhatsApp number"
-              placeholder="WhatsApp with country code"
-              className="min-w-0 flex-1 bg-tea-bg border border-tea-border rounded-md px-3 py-2 text-ui-13 text-tea-text placeholder:text-tea-text-dim focus:border-tea-gold focus:ring-2 focus:ring-tea-gold/30 focus:outline-none"
-            />
+            <PhoneNumberInput value={whatsapp} onChange={setWhatsapp} label="Personal WhatsApp number" className="min-w-0 flex-1" />
             <Button type="button" variant="secondary" size="sm"
               onClick={() => saveShelfMut.mutate({ title: shelfTitle, whatsapp })}
               disabled={saveShelfMut.isPending || !shelfDirty}
@@ -459,10 +504,7 @@ export const CellarView: React.FC<CellarViewProps> = ({ embedded = false }) => {
           </button>
         </div>
       ) : items.length === 0 ? (
-        <div className="flex flex-col items-center text-center py-10 text-tea-text-sec">
-          <Package size={28} className="text-tea-text-dim mb-2" />
-          <p className="text-ui-14">Your Tea Chest is empty.</p>
-        </div>
+        <div data-testid="tea-chest-onward"><WhatThereIs rooms={1} doors={tableDoors()} /></div>
       ) : visibleItems.length === 0 ? (
         <p className="text-ui-14 text-tea-text-sec">{search ? 'No teas match your filter.' : 'You have no teas for sale.'}</p>
       ) : (
@@ -519,13 +561,13 @@ export const CellarView: React.FC<CellarViewProps> = ({ embedded = false }) => {
               ) : (
               <div className="flex items-center justify-between gap-2">
                 <div className="min-w-0 flex-1">
-                  <div className="break-words text-ui-14 text-tea-text">{item.name}</div>
+                  <div className="break-words text-ui-14 text-tea-text"><ChestTeaName item={item} onOpen={openTea} /></div>
                   <div className="mt-0.5 break-words text-ui-12 text-tea-text-dim">
                     {[item.type, item.origin, item.year, item.label,
                       item.source?.kind !== 'session' && item.costAmount != null && item.costCurrency ? `Paid ${formatPersonalTeaMoney(item.costAmount, item.costCurrency)}` : null,
                     ].filter(Boolean).join(' · ')}
                   </div>
-                  {tableOpen && sourceLine(item) && <div className="mt-0.5 break-words text-ui-12 text-tea-text-dim">{sourceLine(item)}</div>}
+                  {tableOpen && <ChestSource item={item} className="m-0 mt-0.5 break-words text-ui-12 text-tea-text-dim" />}
                 </div>
                 <div className="flex shrink-0 items-center">
                   <span className="text-ui-13 text-tea-text-sec tabular-nums">{tableOpen ? gramsLine(item) : `${item.grams} g`}</span>
@@ -556,7 +598,7 @@ export const CellarView: React.FC<CellarViewProps> = ({ embedded = false }) => {
               <div className="mt-2 flex flex-wrap items-center gap-2">
                 {tableOpen && <button
                   type="button"
-                  onClick={() => navigate(`/account/journal?chest=${encodeURIComponent(item.id)}`)}
+                  onClick={() => navigate(tasteChestTeaPath(item.id))}
                   className="tap-target text-ui-12 text-tea-text-sec transition-colors hover:text-tea-text"
                 >
                   Taste this
@@ -651,6 +693,7 @@ export const CellarView: React.FC<CellarViewProps> = ({ embedded = false }) => {
           ))}
         </ul>
       )}
+      {teaPage}
     </div>
   );
 };

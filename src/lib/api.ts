@@ -6,17 +6,20 @@ import type { CustomerOrderDetail, TrackedOrder } from './orderTrackingTypes';
 import { createArticleApi } from './articlesApi';
 import { createHostingApi, createPlatformHostingApi, createTablesApi, type HostReach } from './hostingApi';
 import { createFavouritesApi } from './favouritesApi';
+import { createStockMovementsApi, createStockPlacesApi } from './stockPlacesApi';
 import { createCirclesApi } from './circlesApi';
 import { createHostTokensApi } from './hostTokensApi';
 import { fewHostsOpen } from './fewHosts';
 import { anyoneHostsOpen } from './anyoneHosts';
-export type { HostedTableCreated, HostedTableDetail, HostedTableDoor, HostedTableInput, HostedTableSummary, HostingStatus, HostReach } from './hostingApi';
+export type { HostedTableCreated, HostedTableDetail, HostedTableDoor, HostedTableInput, HostedTableSummary, HostingStatus, HostReach, SpaceAsk, SpaceAskState } from './hostingApi';
 import { createMemberRecordsApi, createCompassInviteApi } from './memberRecordsApi';
 export type { ReceivedTeaCard, PrivateSessionReflection } from './memberRecordsApi';
 import type { VendorProductSale } from './vendorSalesTypes';
 export type { VendorProductSale } from './vendorSalesTypes';
+import type { FreightBill } from './logisticsTypes';
 import type { LogisticsAddress, LogisticsAddressInput, LogisticsTracking, LogisticsService, LogisticsServiceInput, LogisticsOrder, LogisticsOrderInput, LogisticsShipment, LogisticsShipmentInput, LogisticsShipmentUpdate, LogisticsReceiveInput, StudioReceiptReferral, StudioReceiptReferralInput } from './logisticsTypes';
 import type { InventoryReceipt } from '../admin/types';
+import { requestPolicy, waitForRetry, READ_BUDGET_MS, TIMEOUT_RETRY_MAX } from './apiTransport';
 import { createServiceAvailabilityGuard, shouldReportServiceIncident } from './serviceAvailability';
 import type { ShippingRoute } from '../components/shared/routeFreight';
 import type { SupplierFreightBill, SupplierRenamePreview } from '../components/shared/supplierSheetTypes';
@@ -108,6 +111,9 @@ export interface EligibleSalesProduct {
   price_floor: number | null;
   grant_id: string | null;
   permission_reason: 'account_owner' | 'location_stock' | 'own_stock' | 'active_grant';
+  /** The tea's code, e.g. "V1T2", when it came from a Curate tea with a numbered vendor. */
+  short_code?: string | null;
+  vendor_name?: string | null;
 }
 export interface SalesSettlement {
   id: string;
@@ -341,32 +347,8 @@ export interface OrderJourney {
   at: string | null;
 }
 
-/**
- * One thing waiting on the tea master, from `GET /api/attention`.
- *
- * Four kinds in one list ordered by how long each has waited, so the surface
- * answers "who has waited longest" rather than "what exists". `href` is always
- * an app path, navigated with the router, never an absolute URL.
- */
-export interface AttentionItem {
-  kind: 'request' | 'unpriced' | 'claim' | 'unsent' | 'refund';
-  id: string;
-  /** Plain and human, and it names the person or the order. */
-  label: string;
-  /** How long it has waited. Lowercase, written to follow a comma. */
-  meta: string | null;
-  /** The sort key, ISO. A request waits from when it arrived, a claim from when
-   *  it was reported, an unsent order from when it was fully paid. */
-  waiting_since: string;
-  href: string;
-  /** What a person says back: the request reference or the order number. */
-  reference?: string | null;
-}
-
-export interface AttentionResponse {
-  items: AttentionItem[];
-  counts: { requests: number; unpriced: number; claims: number; unsent: number; refunds?: number };
-}
+export type { AttentionItem, AttentionResponse } from './attentionTypes';
+import type { AttentionResponse } from './attentionTypes';
 
 /**
  * One row of `invoice_payments`, the record of a single payment against an order.
@@ -643,7 +625,6 @@ export function getApiOrigin(): string {
 }
 
 export const API_URL = getApiOrigin();
-const REQUEST_TIMEOUT_MS = 30_000;
 
 // Public base URL for share links (collection links sent to recipients). These
 // must point at the deployed customer site, NOT wherever the admin happens to be
@@ -940,7 +921,7 @@ async function refreshTokenNow(): Promise<RefreshResult> {
   const token = getToken();
   if (!token) return 'rejected';
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+  const timeoutId = setTimeout(() => controller.abort(), READ_BUDGET_MS);
   try {
     const res = await fetch(`${API_URL}/api/auth/refresh`, {
       method: 'POST',
@@ -955,8 +936,13 @@ async function refreshTokenNow(): Promise<RefreshResult> {
     // Do NOT log the user out for a transient infrastructure error, keep the
     // existing token and let the next API call retry.
     if (res.status >= 500) return 'network_error';
-    if (!res.ok) return 'rejected'; // 4xx = token genuinely invalid/expired
-    const data = await res.json().catch(() => null);
+    // Only the refresh route's own 401 says the session is over (bad or
+    // long-expired token, deleted person, password changed). A rate limit or
+    // any other refusal is not a verdict on the session: keep the person in.
+    if (res.status === 401) return 'rejected';
+    if (!res.ok) return 'network_error';
+    // A stalled or truncated body is a transport failure, not a rejected token.
+    const data = await res.json();
     if (data?.token && typeof data.token === 'string') {
       // A different person may have signed in while this refresh was in flight.
       // Never install the old session's new token over that person's session.
@@ -996,43 +982,6 @@ function maybeScheduleBackgroundRefresh() {
   void ensureTokenRefreshed();
 }
 
-/** Fetch with an AbortController timeout.
- *
- *  Browsers throw a generic TypeError for any pre-response failure (DNS,
- *  CORS preflight rejection, offline, mixed-content). The .message is
- *  browser-specific and useless to surface in UI:
- *    - Safari (iOS / macOS): "Load failed"
- *    - Chrome:               "Failed to fetch"
- *    - Firefox:              "NetworkError when attempting to fetch resource"
- *  We rewrite all of those into a single clear message so the sign-in form
- *  (and every other call-site) shows something the user can act on.
- */
-// Transient network failures surface as a `fetch` TypeError (DNS hiccup, TLS
-// reset, momentary offline). In mainland China the most common cause is the
-// GFW resetting a Cloudflare connection mid-handshake, the API is reachable
-// only in short, jumpy windows. A single-shot request (or one fast retry) lands
-// in a block window and turns into a hard "couldn't reach the server" even
-// though the server is up. So we retry network errors several times with
-// exponential backoff + jitter, and, when the browser reports itself offline,
-// wait for the `online` event so the request fires the instant the connection
-// returns instead of burning the attempt on a guaranteed failure.
-// HTTP errors (4xx/5xx) are NOT retried, they come back as a resolved Response,
-// never a thrown TypeError, so they skip this path entirely.
-const NETWORK_RETRY_BACKOFF_MS = [600, 1800, 4000, 7000];
-
-// The GFW's other failure mode is a BLACKHOLED connection: no reset, the
-// request just hangs until our own abort fires. Those aborts used to surface
-// immediately as "Request timed out" with no second chance, the dominant
-// failure Adrian hit in China. Idempotent calls (GET/HEAD automatically, plus
-// writes that opt in via `retryTimeouts`, e.g. compass sync/delete which are
-// INSERT OR REPLACE / DELETE-by-id on the worker) now get a shorter
-// per-attempt budget and up to two fresh connections instead of one 30s hang.
-// Non-idempotent writes keep the old single-shot behavior, a timed-out
-// request may still have reached the server, and e.g. invoice creation must
-// not double-fire.
-const TIMEOUT_RETRY_MAX = 2;
-const TIMEOUT_RETRY_ATTEMPT_MS = 15_000;
-
 /** RequestInit plus transport behavior that must not leak into fetch(). */
 export interface ApiRequestInit extends RequestInit {
   retryTimeouts?: boolean;
@@ -1052,27 +1001,11 @@ export interface ApiRequestInit extends RequestInit {
 type ApiBackgroundOptions = Pick<ApiRequestInit, 'background' | 'expectedAuth'>;
 export type NetworkErrorKind = 'offline' | 'unstable' | 'slow';
 
-/** Resolve once the browser reports it's back online, or after `maxMs` elapses. */
-function waitForReconnect(maxMs: number): Promise<void> {
-  if (typeof window === 'undefined' || navigator.onLine !== false) return Promise.resolve();
-  return new Promise(resolve => {
-    let settled = false;
-    const finish = () => {
-      if (settled) return;
-      settled = true;
-      window.removeEventListener('online', finish);
-      clearTimeout(timer);
-      resolve();
-    };
-    const timer = setTimeout(finish, maxMs);
-    window.addEventListener('online', finish);
-  });
-}
-
 interface RequestIncidentContext {
   route: string;
   method: string;
   reportIncident: boolean;
+  read?: { deadline: number; controller: AbortController; signal?: AbortSignal | null };
 }
 
 const responseIncidentContext = new WeakMap<Response, RequestIncidentContext>();
@@ -1088,6 +1021,21 @@ function routeFromUrl(url: string): string {
 
 const serviceAvailability = createServiceAvailabilityGuard();
 
+// The shelf, search and capture screens can open the same list together.
+// Share only in-flight work. A successful write invalidates all pending lists
+// before its caller can refetch, even when an earlier read is still pending.
+const pendingLists = new Map<string, Promise<any>>();
+function sharedList(path: string, load: () => Promise<any>) {
+  const key = JSON.stringify([path, getToken(), useAppStore.getState().activeAccountId]);
+  const existing = pendingLists.get(key);
+  if (existing) return existing;
+  const pending = load().finally(() => {
+    if (pendingLists.get(key) === pending) pendingLists.delete(key);
+  });
+  pendingLists.set(key, pending);
+  return pending;
+}
+
 export async function fetchWithTimeout(url: string, options: ApiRequestInit = {}): Promise<Response> {
   const {
     background = false,
@@ -1098,37 +1046,46 @@ export async function fetchWithTimeout(url: string, options: ApiRequestInit = {}
     ...requestInit
   } = options;
   const method = (requestInit.method || 'GET').toUpperCase();
+  const { signal } = requestInit;
+  signal?.throwIfAborted();
   const blocked = serviceAvailability.blockedResponse(url);
   if (blocked) {
     responseIncidentContext.set(blocked, { route: routeFromUrl(url), method, reportIncident: false });
     return blocked;
   }
-  const retryTimeouts = retryTimeoutOption ?? (method === 'GET' || method === 'HEAD');
-  // When timeouts are retryable, fail each attempt fast and try a fresh
-  // connection; a blackholed socket never recovers by waiting longer.
-  const attemptTimeoutMs = timeoutMs ?? (retryTimeouts ? TIMEOUT_RETRY_ATTEMPT_MS : REQUEST_TIMEOUT_MS);
+  const { isRead, interactive, deadline, retryTimeouts, backoff, attemptTimeout } =
+    requestPolicy(method, background, retryTimeoutOption, timeoutMs);
   let timeoutRetries = 0;
   let lastErr: any;
-  for (let attempt = 0; attempt <= NETWORK_RETRY_BACKOFF_MS.length; attempt++) {
+  for (let attempt = 0; attempt <= backoff.length; attempt++) {
+    signal?.throwIfAborted();
     if (expectedAuth && !matchesExpectedAuth(expectedAuth)) {
       throw new Error('The signed-in person changed before this request could be sent.');
     }
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), attemptTimeoutMs);
+    const cancel = () => controller.abort(signal?.reason);
+    signal?.addEventListener('abort', cancel, { once: true });
+    const timeoutId = setTimeout(() => controller.abort(), attemptTimeout(attempt));
     try {
       const response = await fetch(url, { ...requestInit, signal: controller.signal });
+      if (!isRead && response.ok) pendingLists.clear();
       await serviceAvailability.observeResponse(url, response);
+      signal?.throwIfAborted();
       responseIncidentContext.set(response, {
         route: routeFromUrl(url),
         method,
         reportIncident,
+        read: interactive ? { deadline, controller, signal } : undefined,
       });
       return response;
     } catch (err: any) {
+      signal?.throwIfAborted();
       lastErr = err;
       // Our own timeout aborts share the AbortError name.
       const isTimeout = err?.name === 'AbortError';
-      if (isTimeout && (!retryTimeouts || timeoutRetries >= TIMEOUT_RETRY_MAX)) {
+      const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+      const remainingMs = deadline - Date.now();
+      if (isTimeout && (!retryTimeouts || timeoutRetries >= TIMEOUT_RETRY_MAX || remainingMs <= 300)) {
         const timeoutError = new Error('Request timed out. Please try again.');
         if (!background) await dispatchNetworkError(
           'slow', timeoutError, { route: routeFromUrl(url), method }, reportIncident,
@@ -1136,25 +1093,17 @@ export async function fetchWithTimeout(url: string, options: ApiRequestInit = {}
         throw timeoutError;
       }
       const isNetworkError = err?.name === 'TypeError';
-      if ((isNetworkError || isTimeout) && attempt < NETWORK_RETRY_BACKOFF_MS.length) {
+      if ((isNetworkError || isTimeout) && attempt < backoff.length && !(interactive && offline)) {
         clearTimeout(timeoutId);
-        if (isTimeout) {
-          // The old connection already burned 15s, retry near-immediately on
-          // a fresh one rather than adding backoff on top.
-          timeoutRetries++;
-          await new Promise(resolve => setTimeout(resolve, 300));
+        signal?.removeEventListener('abort', cancel);
+        // A timeout already spent time waiting on the old socket.
+        const delay = isTimeout ? 300 : Math.round(backoff[attempt] * (0.7 + Math.random() * 0.6));
+        if (delay < remainingMs) {
+          if (isTimeout) timeoutRetries++;
+          const reconnect = !isTimeout && offline && typeof window !== 'undefined';
+          await waitForRetry(reconnect ? Math.max(delay, 10_000) : delay, signal, reconnect);
           continue;
         }
-        const base = NETWORK_RETRY_BACKOFF_MS[attempt];
-        const delay = Math.round(base * (0.7 + Math.random() * 0.6)); // ±30% jitter
-        if (typeof navigator !== 'undefined' && navigator.onLine === false) {
-          // Flat offline: wait (capped) for the connection to return, then
-          // retry immediately rather than sleeping through a dead window.
-          await waitForReconnect(Math.max(delay, 10_000));
-        } else {
-          await new Promise(resolve => setTimeout(resolve, delay));
-        }
-        continue;
       }
       if (!background) {
         const kind: NetworkErrorKind = isTimeout
@@ -1162,9 +1111,9 @@ export async function fetchWithTimeout(url: string, options: ApiRequestInit = {}
           : typeof navigator !== 'undefined' && navigator.onLine === false
             ? 'offline'
             : 'unstable';
-        await dispatchNetworkError(
-          kind, err, { route: routeFromUrl(url), method }, reportIncident,
-        );
+        const notice = dispatchNetworkError(kind, err, { route: routeFromUrl(url), method }, reportIncident);
+        // A diagnostic probe can run while the reader is already able to retry.
+        if (!interactive) await notice;
       }
       if (isTimeout) {
         throw new Error('Request timed out. Please try again.');
@@ -1174,6 +1123,7 @@ export async function fetchWithTimeout(url: string, options: ApiRequestInit = {}
       }
       throw err;
     } finally {
+      signal?.removeEventListener('abort', cancel);
       clearTimeout(timeoutId);
     }
   }
@@ -1192,6 +1142,7 @@ export const NETWORK_ERROR_EVENT = 'teajia:network-error';
 export const NETWORK_RECOVERED_EVENT = 'teajia:network-recovered';
 let _lastNetworkErrorAt = 0;
 let _networkErrorActive = false;
+let _recoveryGeneration = 0;
 let _probeCache: { checkedAt: number; reachable: boolean } | null = null;
 let _probeInFlight: Promise<boolean> | null = null;
 const _incidentReportedAt = new Map<string, number>();
@@ -1238,13 +1189,16 @@ async function dispatchNetworkError(
   const now = Date.now();
   if (now - _lastNetworkErrorAt < 5000) return;
   _lastNetworkErrorAt = now;
-  const resolvedKind = kind !== 'offline' && await probeSiteReachability() ? 'slow' : kind;
+  const generation = _recoveryGeneration;
+  if (shouldReport) reportClientIncident(error, context);
+  const resolvedKind = kind === 'unstable' && await probeSiteReachability() ? 'slow' : kind;
+  if (generation !== _recoveryGeneration) return;
   _networkErrorActive = true;
   window.dispatchEvent(new CustomEvent(NETWORK_ERROR_EVENT, { detail: { kind: resolvedKind } }));
-  if (shouldReport) reportClientIncident(error, context);
 }
 
 function dispatchNetworkRecovered(): void {
+  _recoveryGeneration++;
   if (!_networkErrorActive) return;
   _networkErrorActive = false;
   window.dispatchEvent(new CustomEvent(NETWORK_RECOVERED_EVENT));
@@ -1274,22 +1228,44 @@ export function isTransientApiError(error: unknown): boolean {
   return /timed out|couldn.t reach the server|network|offline|failed to fetch/i.test(error.message);
 }
 
-export async function handleResponse(res: Response, requestToken?: string | null) {
-  const incidentContext = responseIncidentContext.get(res) ?? {
+function responseContext(res: Response): RequestIncidentContext {
+  return responseIncidentContext.get(res) ?? {
     route: routeFromUrl(res.url || '/unknown'),
     method: 'GET',
     reportIncident: true,
   };
-  let data: any;
+}
+
+async function readResponseData(res: Response, incidentContext: RequestIncidentContext) {
+  // fetch() resolves on headers. A body can still stall or be cancelled.
+  const read = incidentContext.read;
+  const cancel = () => read?.controller.abort(read.signal?.reason);
+  const timeout = read && setTimeout(() => read.controller.abort(), read.deadline - Date.now());
+  read?.signal?.addEventListener('abort', cancel, { once: true });
   try {
-    data = await res.json();
+    read?.signal?.throwIfAborted();
+    return await res.json();
   } catch {
+    read?.signal?.throwIfAborted();
+    if (read?.controller.signal.aborted) {
+      const error = new Error('Request timed out. Please try again.');
+      await dispatchNetworkError('slow', error, incidentContext, incidentContext.reportIncident);
+      throw error;
+    }
     const error = new ApiError(`Request failed (${res.status})`, res.status);
     if (res.status >= 500 && incidentContext.reportIncident) {
       reportClientIncident(error, incidentContext);
     }
     throw error;
+  } finally {
+    clearTimeout(timeout);
+    read?.signal?.removeEventListener('abort', cancel);
   }
+}
+
+export async function handleResponse(res: Response, requestToken?: string | null) {
+  const incidentContext = responseContext(res);
+  const data = await readResponseData(res, incidentContext);
   if (!res.ok) {
     // Detect account access denial, clear active account and prompt UI reload.
     // (401 refresh + retry is handled in authedFetch before this is called.)
@@ -1368,7 +1344,10 @@ async function authenticatedResponse(url: string, init: ApiRequestInit = {}): Pr
     // Read the body once here, the Response body stream can only be consumed
     // once, so we capture it before branching on the refresh result.
     let bodyData: any;
-    try { bodyData = JSON.parse(await res.text()); } catch { /* ignore */ }
+    try { bodyData = await readResponseData(res, responseContext(res)); } catch (error) {
+      // A malformed 401 may still need refresh. A cancelled read must stop here.
+      if (!(error instanceof ApiError)) throw error;
+    }
     const reason = bodyData?.code as string | undefined;
 
     // 'no_token' means the server got no Authorization header, a client-side
@@ -1385,14 +1364,13 @@ async function authenticatedResponse(url: string, init: ApiRequestInit = {}): Pr
         }
         // New token stored, retry ONCE with fresh auth headers.
         // The second call goes straight to handleResponse; there is no further
-        // retry (the retry itself throws on 401, which surfaces SESSION_EXPIRED
-        // correctly if the fresh token is also rejected).
-        const retryRes = await fetchWithTimeout(url, { ...init, headers: authHeadersFor(init.body, init.headers) });
-        if (retryRes.status === 401) {
-          clearToken(); window.dispatchEvent(new CustomEvent(SESSION_EXPIRED_EVENT));
-          throw new ApiError('Session expired', 401);
-        }
-        return retryRes;
+        // retry, and a 401 on it is thrown as an ordinary ApiError.
+        // The refresh route has just vouched for this session, so a 401 on the
+        // retry is this route refusing this request (a page that needs another
+        // kind of account, a passing database hiccup), never a dead session.
+        // Signing the person out here is what kept logging Adrian out of the
+        // site (2026-12-14): handleResponse surfaces the refusal instead.
+        return fetchWithTimeout(url, { ...init, headers: authHeadersFor(init.body, init.headers) });
       }
       if (refreshResult === 'rejected') {
         clearToken();
@@ -1809,14 +1787,10 @@ export const api = {
       personally_tasted: boolean;
     }> }> => authedFetch(`${API_URL}/api/inventory/summaries`),
   },
-  stockMovements: {
-    create: (productId: string, body: {
-      movement_type: 'receipt' | 'sale' | 'sample_use' | 'gift' | 'waste' | 'return' | 'recount' | 'transfer';
-      unit: 'g' | 'unit'; expected_balance: number; idempotency_key: string;
-      quantity?: number; balance?: number; destination_product_id?: string;
-      note?: string; batch_id?: string; source_invoice_id?: string; source_invoice_number?: string; source_compass_entry_id?: string;
-    }, options: Pick<ApiRequestInit, 'callerRefreshesCommerce'> = {}) => authedFetch(`${API_URL}/api/products/${productId}/movements`, { method: 'POST', body: JSON.stringify(body), retryTimeouts: true, ...options }),
-  },
+  stockMovements: createStockMovementsApi({ apiUrl: API_URL, authedFetch }),
+
+  stockPlaces: createStockPlacesApi({ apiUrl: API_URL, authedFetch }),
+
   // Working Feature Guide, admin-only internal build tracker.
   featureStatus: {
     /** Map of feature_id → { stage, works, tested, visual, notes, updated_at }. */
@@ -1840,11 +1814,11 @@ export const api = {
       });
       return handleResponse(res);
     },
-    signup: async (email: string, password: string, name: string, username?: string | null): Promise<PendingSignup> => {
+    signup: async (email: string, password: string, name: string, username?: string | null, emailUpdates?: boolean): Promise<PendingSignup> => {
       const res = await fetchWithTimeout(`${API_URL}/api/auth/signup`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password, name, username: username || undefined }),
+        body: JSON.stringify({ email, password, name, username: username || undefined, email_updates: emailUpdates }),
       });
       const result = await handleResponse(res) as { verification_required?: boolean; signup_token?: string };
       if (!result.verification_required || !result.signup_token) {
@@ -1899,7 +1873,7 @@ export const api = {
         body: JSON.stringify({ currentPassword, newPassword }),
       });
     },
-    updateProfile: async (data: { name?: string; email?: string; username?: string | null; phone?: string }) => {
+    updateProfile: async (data: { name?: string; email?: string; username?: string | null; phone?: string; email_code?: string }) => {
       return authedFetch(`${API_URL}/api/auth/profile`, {
         method: 'PUT',
         body: JSON.stringify(data),
@@ -1973,13 +1947,11 @@ export const api = {
 
   products: {
     get: async (id: string) => authedFetch(`${API_URL}/api/products/${encodeURIComponent(id)}`),
-    list: async () => {
-      return authedFetch(`${API_URL}/api/products`)
-    },
-    listPublic: async () => {
+    list: () => sharedList('products', () => authedFetch(`${API_URL}/api/products`)),
+    listPublic: () => sharedList('products/public', async () => {
       const res = await fetchWithTimeout(`${API_URL}/api/products/public`);
       return handleResponse(res);
-    },
+    }),
     // Lane F / Surface 3: published creators whose public tea selection
     // includes this product, each with their own "why" note. Public, no
     // auth -- same posture as listPublic above.
@@ -2102,7 +2074,7 @@ export const api = {
         body: JSON.stringify(data),
       });
     },
-    updateItems: async (id: string, data: { lineItems?: { product_id?: string | null; custom_name?: string | null; quantity: number; price_at_sale: number }[]; shipping_cost_usd?: number; customer_name?: string; notes?: string }) => {
+    updateItems: async (id: string, data: { lineItems?: { product_id?: string | null; custom_name?: string | null; quantity: number; price_at_sale: number }[]; shipping_cost_usd?: number; customer_name?: string; notes?: string; discount_percent?: number }) => {
       return authedFetch(`${API_URL}/api/invoices/${id}/items`, {
         method: 'PUT',
         body: JSON.stringify(data),
@@ -2286,6 +2258,7 @@ export const api = {
         body: JSON.stringify({ invoice_id: invoiceId }),
       });
     },
+    stockTakenByHand: (invoiceId: string): Promise<{ success: true; stock: { state: string } }> => authedFetch(`${API_URL}/api/rpc/stock-taken-by-hand`, { method: 'POST', body: JSON.stringify({ invoice_id: invoiceId }) }),
     cancelInvoice: async (invoiceId: string): Promise<{ success: true; refund_required: boolean }> => {
       return authedFetch(`${API_URL}/api/rpc/cancel-invoice`, {
         method: 'POST',
@@ -2463,6 +2436,8 @@ export const api = {
     save: async (id: string | null, data: Record<string, unknown>): Promise<ShippingRoute> =>
       authedFetch(`${API_URL}/api/shipping-routes${id ? `/${id}` : ''}`, { method: id ? 'PUT' : 'POST', body: JSON.stringify(data) }),
     remove: async (id: string): Promise<{ removed: boolean }> => authedFetch(`${API_URL}/api/shipping-routes/${id}`, { method: 'DELETE' }),
+    /** Every freight bill recorded on the account, newest first (the logistics map reads these). */
+    bills: async (): Promise<FreightBill[]> => authedFetch(`${API_URL}/api/freight-bills`),
   },
 
   /** The Supplier sheet: rename a supplier everywhere (preview, then apply) and read its freight bills. */
@@ -2593,11 +2568,12 @@ export const api = {
   uploadImageProgress: async (
     file: File | Blob,
     onProgress: (p: number) => void,
-    options?: { filename?: string },
+    options?: { filename?: string; person?: { id: string | null } },
   ): Promise<string> => {
     const formData = new FormData();
     const filename = options?.filename ?? (file instanceof File ? file.name : 'photo.jpg');
     formData.append('file', file, filename);
+    if (options?.person) { formData.append('for', 'person'); if (options.person.id) formData.append('person_id', options.person.id); } // kept under the person (worker/src/uploadImageKey.ts)
     // Use the same headers authedFetch sends (Authorization + X-Teajia-Account),
     // but NOT Content-Type, the browser sets the multipart boundary itself.
     // Network-level failures (timeout / connection reset) retry on a fresh
@@ -2824,8 +2800,9 @@ export const api = {
       const res = await fetchWithTimeout(`${API_URL}/api/events`);
       return handleResponse(res);
     },
-    getPublic: async (slug: string) => {
-      const res = await fetchWithTimeout(`${API_URL}/api/events/${slug}/public`);
+    /** `seat` is this device's own guest link for the table: with a confirmed seat the answer adds the first names at it. */
+    getPublic: async (slug: string, seat?: string | null) => {
+      const res = await fetchWithTimeout(`${API_URL}/api/events/${slug}/public${seat ? `?seat=${encodeURIComponent(seat)}` : ''}`);
       return handleResponse(res);
     },
     /** Fetch the public post-session recap for a completed event (no auth required). */
@@ -2952,12 +2929,16 @@ export const api = {
         // Only a tick on "Please, no photographs of me" is sent; silence stays silence.
         photo_consent: data.noPhotographs ? false : undefined,
         seat_key: data.seatKey || undefined,
+        // The pass's "Let this host tell me about future sits": sent only from the pass.
+        future_sits: typeof data.future_sits === 'boolean' ? data.future_sits : undefined,
       };
       return authedFetch(`${API_URL}/api/events/${slug}/rsvp`, {
         method: 'POST',
         body: JSON.stringify(body),
       });
     },
+    /** The signed-in account keeps a seat asked for without one (worker/src/seatKeep.ts). */
+    keep: async (token: string) => authedFetch(`${API_URL}/api/rsvp/${encodeURIComponent(token)}/keep`, { method: 'POST' }),
     get: async (token: string) => {
       const res = await fetchWithTimeout(`${API_URL}/api/rsvp/${token}`, {
         headers: { 'Content-Type': 'application/json' },
@@ -3067,11 +3048,11 @@ export const api = {
 
   // Verification codes power both event identity and passwordless sign-in.
   verify: {
-    requestCode: async (contact: string, purpose: 'signin' | 'event' = 'event') => {
+    requestCode: async (contact: string, purpose: 'signin' | 'event' = 'event', options: { passwordFirst?: boolean } = {}) => {
       const res = await fetchWithTimeout(`${API_URL}/api/verify/request`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contact, method: 'email', purpose }),
+        body: JSON.stringify({ contact, method: 'email', purpose, ...(options.passwordFirst ? { password_first: true } : {}) }),
       });
       return handleResponse(res);
     },
@@ -3267,6 +3248,9 @@ export const api = {
       authedFetch(`${API_URL}/api/curate/working-material`, { method: 'POST', body: JSON.stringify(body), retryTimeouts: false, timeoutMs: 120_000 }),
     todoDone: async (id: string) =>
       authedFetch(`${API_URL}/api/curate/todos/${id}/done`, { method: 'POST' }),
+    /** Undo a tick: the to-do is open again. */
+    todoUndo: async (id: string) =>
+      authedFetch(`${API_URL}/api/curate/todos/${id}/undo`, { method: 'POST' }),
     /** Share a capture card to known accounts and/or generate an invite link for external tasters */
     share: async (params: {
       entryId: string;
@@ -3418,6 +3402,7 @@ export const api = {
       });
       if (!res.ok) {
         const error = await res.json().catch(() => null) as { error?: string } | null;
+        if (res.status === 429) throw new Error('Too many tries in a short time. Your basket is still here. Wait a minute, then send it again.');
         throw new Error(error?.error || 'Your order request could not be saved. Please try again.');
       }
       const saved = await res.json();
@@ -3661,6 +3646,7 @@ export const api = {
     mainPage: async (slug: string) => handleResponse(await fetchWithTimeout(`${API_URL}/api/s/${encodeURIComponent(slug)}/tasting-excerpts`)),
     list: async (productId: string) => handleResponse(await fetchWithTimeout(`${API_URL}/api/products/${encodeURIComponent(productId)}/impressions`)),
   },
+  peopleFound: async (productId: string): Promise<{ found: { part: string; term: string }[] }> => handleResponse(await fetchWithTimeout(`${API_URL}/api/products/${encodeURIComponent(productId)}/people-found`)), // tastingFound.ts
 
   wisdomVerifications: {
     get: (accountId: string, entryKind: WisdomEntryKind, entryId: string): Promise<WisdomVerificationReceipt | null> =>
@@ -4252,8 +4238,8 @@ export const api = {
       const res = await fetchWithTimeout(`${API_URL}/api/public/c/${slug}`, {});
       return handleResponse(res);
     },
-    trackPublicView: async (slug: string): Promise<void> => {
-      await fetchWithTimeout(`${API_URL}/api/public/c/${slug}/view`, { method: 'POST' });
+    trackPublicView: async (slug: string): Promise<void> => { // signed in, it says who opened it (sendRecords.ts)
+      await (getToken() ? authedFetch(`${API_URL}/api/public/c/${slug}/view`, { method: 'POST', body: '{}', background: true }) : fetchWithTimeout(`${API_URL}/api/public/c/${slug}/view`, { method: 'POST' }));
     },
     /** Public, no auth. Recipient confirms their picks; creates a Draft invoice for the curator to review. */
     confirmPicks: async (
@@ -5197,8 +5183,22 @@ export const api = {
           is_owner: data?.viewer?.is_owner === true,
           request_status: data?.viewer?.request_status === 'approved' ? 'approved' : data?.viewer?.request_status === 'pending' ? 'pending' : null,
         },
-        invoice: data?.invoice ? { invoice_number: data.invoice.invoice_number ?? null, customer_name: typeof data.invoice.customer_name === 'string' ? data.invoice.customer_name : null, date: typeof data.invoice.date === 'string' ? data.invoice.date : null, outstanding_usd: Number(data.invoice.outstanding_usd || 0), settled: typeof data.invoice.outstanding_usd === 'number' && data.invoice.outstanding_usd <= 0, lines: Array.isArray(data.invoice.lines) ? data.invoice.lines : [], kept: data.invoice.kept === true, yours_to_send: data.invoice.yours_to_send === true, collection: data.invoice.collection?.path ? { title: String(data.invoice.collection.title || 'the collection'), path: String(data.invoice.collection.path) } : null, discount: data.invoice.discount?.percent ? { percent: Number(data.invoice.discount.percent), amount_usd: Number(data.invoice.discount.amount_usd), subtotal_usd: Number(data.invoice.discount.subtotal_usd) } : null, discount_editable: data.invoice.discount_editable === true } : null,
+        invoice: data?.invoice ? { invoice_number: data.invoice.invoice_number ?? null, customer_name: typeof data.invoice.customer_name === 'string' ? data.invoice.customer_name : null, date: typeof data.invoice.date === 'string' ? data.invoice.date : null, sent: typeof data.invoice.sent?.at === 'string' ? { at: data.invoice.sent.at, tracking_number: typeof data.invoice.sent.tracking_number === 'string' ? data.invoice.sent.tracking_number : null } : null, outstanding_usd: Number(data.invoice.outstanding_usd || 0), shipping_usd: data.invoice.shipping_usd, total_usd: data.invoice.total_usd, paid_usd: data.invoice.paid_usd, credit_usd: data.invoice.credit_usd, claims_pending: typeof data.invoice.claims_pending === 'number' ? data.invoice.claims_pending : 0, settled: typeof data.invoice.outstanding_usd === 'number' && data.invoice.outstanding_usd <= 0, paid: data.invoice.paid === true, lines: Array.isArray(data.invoice.lines) ? data.invoice.lines : [], kept: data.invoice.kept === true, yours_to_send: data.invoice.yours_to_send === true, id: typeof data.invoice.id === 'string' ? data.invoice.id : undefined, deletable: data.invoice.deletable === true, collection: data.invoice.collection?.path ? { title: String(data.invoice.collection.title || 'the collection'), path: String(data.invoice.collection.path) } : null, discount: data.invoice.discount?.percent ? { percent: Number(data.invoice.discount.percent), amount_usd: Number(data.invoice.discount.amount_usd), subtotal_usd: Number(data.invoice.discount.subtotal_usd) } : null, discount_editable: data.invoice.discount_editable === true } : null,
       };
+    },
+    // "I've paid" on an invoice's pay link: a report the shop then confirms.
+    // Needs no account; the link's own token is the permission.
+    reportPaidFromLink: async (slug: string, token: string): Promise<Partial<PaymentClaimResult> & { already?: boolean }> => {
+      const res = await fetchWithTimeout(`${API_URL}/api/public/people/${encodeURIComponent(slug)}/pay-access/paid`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token }),
+      });
+      if (!res.ok) {
+        const error = await res.json().catch(() => null) as { error?: string } | null;
+        throw new Error(error?.error || 'That could not be sent. Please try again.');
+      }
+      return res.json();
     },
     requestPayAccess: async (slug: string): Promise<{ status: 'pending' | 'approved'; grant_id: string }> => {
       return authedFetch(`${API_URL}/api/public/people/${encodeURIComponent(slug)}/pay-access/request`, { method: 'POST', body: '{}' });

@@ -27,10 +27,6 @@
         "text": "The label names only [Taiwan](taiwan:on-a-label). That places the leaf on the island and says nothing more: no mountain, no township, no cultivar. What it does carry is the island's own craft. [Oolong](oolong:definition) is the partly oxidised tea between green and red, and the island's trade is built on [rolled, bead-shaped oolong](taiwan:known-for) like this one."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Ball-rolled Taiwan oolong takes hot water, about 90 to 100°C, a fairly generous amount of leaf and short steeps; the balls open slowly and give many infusions. Roasted Dong Ding takes water from about 95°C to a full boil. Aged oolong takes very hot water, in a pot that holds its heat, clay above all. Oriental Beauty is the exception and takes cooler water, about 80 to 95°C."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged Taiwan oolong",
@@ -60,10 +56,6 @@
     },
     {
       "claimId": "taiwan:known-for",
-      "rev": 1
-    },
-    {
-      "claimId": "taiwan-oolong:brewing",
       "rev": 1
     },
     {

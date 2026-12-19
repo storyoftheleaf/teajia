@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-25T15:52:29.091Z",
+  "composedAt": "2026-12-16T15:34:26.163Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": 2001,
     "origin": "Yunnan, China",
     "stockGrams": 300,
-    "pricePerGramUsd": 0.68,
+    "pricePerGramUsd": 0.64,
     "tags": [
       "brighter sweetness",
       "lighter camphor",
@@ -24,18 +24,16 @@
     "productId": "59b97f02-2518-4e1c-82b8-155762bcc03a",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "An iron cake of [raw pu’er](sheng:identity) from 2001, made from sun-dried Yunnan [maocha](sheng:making) and pressed by a [hydraulic press](sheng:pressing) into a dense cake. Its leaf is lighter in color than that of its darker counterpart, the 2000 Dark Green Tie Bing. A cake pressed this tight changes slowly, so the years work on it gradually."
+        "layer": "type",
+        "label": "The making",
+        "text": "This is a cake of [raw pu’er](sheng:identity) from Yunnan, made in 2001: the branch of pu’er that skips the fermenting pile and changes over years. [It begins](sheng:making) as leaf from Yunnan’s large-leaf tea trees, picked, withered and fried in a wok to stop the leaf’s change. That heat stops most of the leaf’s own enzymes but not all, and because the leaf is dried in the sun rather than with hot air, the activity that survives is what lets the tea keep changing for years. The rough tea that comes out of this, maocha, is then [pressed](sheng:pressing). Pressing began so the tea could travel packed onto animals on the old trade routes, and it still decides how a tea ages, because a tight, large cake changes slowly and a loose or small one faster."
       },
       {
         "layer": "age",
-        "text": "At twenty-five years it has passed both lines the trade draws for [aged raw pu’er](sheng:ageing), ten years for some and twenty for many. Because the change happens slowly in storage, how a cake was kept is part of its [history](sheng:aging)."
+        "label": "The years",
+        "text": "Made in 2001, this cake is twenty-five years old. The trade does not agree where [aged raw pu’er](sheng:ageing) begins: some say ten years, and many wait for twenty or more, so this cake sits past both marks. Its years work through slow oxidation and through microbes, which is why heat and humidity decide how fast a raw pu’er changes. [Humid, warm stores](sheng:storage), the traditional storage of Hong Kong and Guangdong, change it quickly, while dry, cool stores such as Kunming’s change it slowly. Chinese medicine counts young raw pu’er as cold, and says that [years of slow change](sheng:ageing-tcm) turn that cold into a soft warmth."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Pry the leaf off a cake or brick in chunks with a pick or knife, from the surface and toward the centre, rather than crumbling it. A mix of larger pieces and smaller ones brews evenly. Young raw pu’er takes water a little off the boil, about 85 to 95°C, because hotter water draws out more of its bitterness; an aged one takes 95°C to boiling. A common start is about 7 grams to 100 ml and a quick rinse of a few seconds, then a first steep of ten to fifteen seconds, adding a few seconds each round. A good raw tea gives eight to ten cups or more."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged Sheng Pu’er",
@@ -43,6 +41,8 @@
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -65,16 +65,12 @@
       "rev": 1
     },
     {
-      "claimId": "sheng:aging",
+      "claimId": "sheng:storage",
       "rev": 1
     },
     {
-      "claimId": "sheng:brewing-pressed",
-      "rev": 1
-    },
-    {
-      "claimId": "sheng:brewing",
-      "rev": 1
+      "claimId": "sheng:ageing-tcm",
+      "rev": 2
     },
     {
       "claimId": "sheng:notice-aged",
@@ -82,6 +78,12 @@
     }
   ],
   "problems": [],
-  "unsupported": [],
-  "approvedAt": "2026-11-25T23:18:55.667Z"
+  "unsupported": [
+    {
+      "sentence": "This is a cake of raw pu’er from Yunnan, made in 2001: the branch of pu’er that skips the fermenting pile and changes over years instead of weeks.",
+      "words": "instead of weeks",
+      "why": "The claims say the ripe pile gives its change 'in weeks' and raw is aged for years, but nothing says raw pu'er changes 'instead of weeks'; mild extrapolation. The rest of the sentence is supported."
+    }
+  ],
+  "approvedAt": "2026-12-16T15:34:50.757Z"
 }

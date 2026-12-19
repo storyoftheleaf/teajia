@@ -6,7 +6,7 @@ test('complete tasting persists impression, independent senses, storage and reca
   await installCompassHarness(page);
   await openCompass(page);
   await page.getByPlaceholder('Tea name').filter({ visible: true }).fill('Complete tasting');
-  await page.getByRole('button', { name: /tasting profile/i }).click();
+  await page.getByTestId('curate-taste-button').filter({ visible: true }).click();
   const nav = page.getByRole('navigation', { name: 'Tasting sections' });
   const impression = page.getByRole('button', { name: 'Open your impression', exact: true });
   await impression.click();
@@ -46,7 +46,6 @@ test('complete tasting persists impression, independent senses, storage and reca
   await expect(nav.getByRole('button', { name: 'Texture', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('button', { name: 'Silky', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await nav.getByRole('button', { name: 'Leave tasting', exact: true }).click();
-  await page.getByRole('button', { name: 'Save and close', exact: true }).click();
   await expect(nav).toBeHidden();
   await expect.poll(() => page.evaluate(async () => {
     // @ts-expect-error Vite exposes source modules to this local browser fixture.
@@ -54,7 +53,7 @@ test('complete tasting persists impression, independent senses, storage and reca
     const state = useTeaCompassStore.getState();
     return state.getEntry(state.activeEntryId)?.tasting;
   })).toMatchObject({ quality: 8, impression: 'love', wantToPurchase: true, body: ['silky'], feeling: ['calming'], flavor: ['rose'], aroma: ['rose'], storageCharacter: 0, storageNotes: ['Musty'] });
-  await page.getByRole('button', { name: /tasting profile/i }).click();
+  await page.getByTestId('curate-taste-button').filter({ visible: true }).click();
   await impression.click();
   await expect(page.getByRole('button', { name: 'Love', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('button', { name: 'Want to purchase this', exact: true })).toHaveAttribute('aria-pressed', 'true');
@@ -122,26 +121,24 @@ test('clearing the sole saved impression can be saved and stays cleared on reope
   await installCompassHarness(page);
   await openCompass(page);
   await page.getByPlaceholder('Tea name').filter({ visible: true }).fill('Clear impression');
-  await page.getByRole('button', { name: /tasting profile/i }).click();
+  await page.getByTestId('curate-taste-button').filter({ visible: true }).click();
   const impression = page.getByRole('button', { name: 'Open your impression', exact: true });
   const nav = page.getByRole('navigation', { name: 'Tasting sections' });
   await impression.click();
   await page.getByRole('button', { name: 'Love', exact: true }).click();
   await nav.getByRole('button', { name: 'Leave tasting', exact: true }).click();
-  await page.getByRole('button', { name: 'Save and close', exact: true }).click();
   await expect(nav).toBeHidden();
-  await page.getByRole('button', { name: /tasting profile/i }).click();
+  await page.getByTestId('curate-taste-button').filter({ visible: true }).click();
   await impression.click();
   const love = page.getByRole('button', { name: 'Love', exact: true });
   await expect(love).toHaveAttribute('aria-pressed', 'true');
   await love.click();
   await expect(love).toHaveAttribute('aria-pressed', 'false');
   await expect(page.getByRole('button', { name: 'Save notes', exact: true })).toBeEnabled();
+  // Leaving saves by itself: no prompt.
   await nav.getByRole('button', { name: 'Leave tasting', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Save and close', exact: true })).toBeEnabled();
-  await page.getByRole('button', { name: 'Save and close', exact: true }).click();
   await expect(nav).toBeHidden();
-  await page.getByRole('button', { name: /tasting profile/i }).click();
+  await page.getByTestId('curate-taste-button').filter({ visible: true }).click();
   await impression.click();
   await expect(love).toHaveAttribute('aria-pressed', 'false');
   await expect(impression).not.toContainText('Love');
@@ -153,7 +150,7 @@ test('Save notes persists typed text and rating from the notes area', async ({ p
   await installCompassHarness(page);
   await openCompass(page);
   await page.getByPlaceholder('Tea name').filter({ visible: true }).fill('Notes save');
-  await page.getByRole('button', { name: /tasting profile/i }).click();
+  await page.getByTestId('curate-taste-button').filter({ visible: true }).click();
   await page.getByLabel('Your notes', { exact: true }).fill('A long, gentle finish.');
   const choices = page.getByRole('group', {name:'Your rating',exact:true});
   const boxes = await choices.getByRole('button').evaluateAll(nodes => nodes.map(node => {
@@ -179,7 +176,7 @@ test('throat feel, weight and persistence replace their previous choice', async 
   await installCompassHarness(page);
   await openCompass(page);
   await page.getByPlaceholder('Tea name').filter({visible:true}).fill('Single choices');
-  await page.getByRole('button',{name:/tasting profile/i}).click();
+  await page.getByTestId('curate-taste-button').filter({ visible: true }).click();
   await page.getByRole('navigation',{name:'Tasting sections'}).getByRole('button',{name:'Texture',exact:true}).click();
   for (const [name, first, second] of [
     ['Throat feel','Comfortable','Irritated'],
@@ -198,7 +195,7 @@ test('wheel names grow with the wheel while sense captions remain small', async 
   await page.setViewportSize({ width: 390, height: 844 });
   await installCompassHarness(page);
   await openCompass(page);
-  await page.getByRole('button', { name: /tasting profile/i }).click();
+  await page.getByTestId('curate-taste-button').filter({ visible: true }).click();
   await page.getByRole('navigation', { name: 'Tasting sections' }).getByRole('button', { name: 'Taste', exact: true }).click();
   await page.getByRole('button', { name: 'Explore Floral', exact: true }).focus();
   await page.keyboard.press('Enter');
@@ -222,7 +219,7 @@ test('the tasting bar shows all sections immediately and the site bar returns on
   await page.setViewportSize({ width: 390, height: 844 });
   await installCompassHarness(page);
   await openCompass(page);
-  await page.getByRole('button', { name: /tasting profile/i }).click();
+  await page.getByTestId('curate-taste-button').filter({ visible: true }).click();
   const site = page.getByTestId('bottom-tab-bar');
   const tasting = page.getByRole('navigation', { name: 'Tasting sections' });
   const seal = tasting.getByRole('button', { name: 'Leave tasting' });
@@ -264,12 +261,13 @@ test('the tasting bar shows all sections immediately and the site bar returns on
   await expect(site).toHaveClass(/tasting-site-reopen/);
   await expect(site).toHaveCSS('animation-name', 'tasting-capsule-open');
   expect(await site.evaluate(el => el.getAnimations().filter(a => a.playState === 'running').length)).toBe(0);
-  await page.getByRole('button', { name: /tasting profile/i }).click();
+  await page.getByTestId('curate-taste-button').filter({ visible: true }).click();
   await expect(site).not.toHaveClass(/tasting-site-reopen/);
   await page.getByRole('button', { name: 'Love', exact: true }).click();
   await seal.click();
-  await expect(page.getByRole('button', { name: 'Save and close', exact: true })).toBeVisible();
-  await expect(tasting).not.toHaveClass(/is-closing/);
+  // A changed tasting saves as it leaves, with no prompt in the way.
+  await expect(page.getByRole('button', { name: 'Save and close', exact: true })).toHaveCount(0);
+  await expect(tasting).toBeHidden();
 
 });
 
@@ -278,7 +276,7 @@ test('visible header Save works from Effect and preserves the same tasting', asy
   await installCompassHarness(page);
   await openCompass(page);
   await page.getByPlaceholder('Tea name').filter({visible:true}).fill('Header save review');
-  await page.getByRole('button',{name:/tasting profile/i}).click();
+  await page.getByTestId('curate-taste-button').filter({ visible: true }).click();
   const save=page.getByRole('button',{name:'Save tasting',exact:true});
   await expect(save).toBeVisible();
   await save.click();
@@ -309,7 +307,7 @@ test('reduced motion skips the restored bar sequence', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await installCompassHarness(page);
   await openCompass(page);
-  await page.getByRole('button', { name: /tasting profile/i }).click();
+  await page.getByTestId('curate-taste-button').filter({ visible: true }).click();
   const nav = page.getByRole('navigation', { name: 'Tasting sections' });
   await expect(nav.locator('.tasting-capsule-surface')).toHaveCSS('animation-name', 'none');
   await nav.getByRole('button', { name: 'Leave tasting' }).click();
@@ -352,5 +350,23 @@ test('editing a stock tasting profile saves the product without writing to the p
   });
   expect(personalJournal).toEqual([]);
   expect(journalWrites).toBe(0);
+  await expectNoUnhandledCompassApi(page);
+});
+
+test('a changed tasting saves when the tab is hidden or closed, without a tap', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await installCompassHarness(page);
+  await openCompass(page);
+  await page.getByPlaceholder('Tea name').filter({ visible: true }).fill('Left open');
+  await page.getByTestId('curate-taste-button').filter({ visible: true }).click();
+  await page.getByRole('button', { name: 'Open your impression', exact: true }).click();
+  await page.getByRole('button', { name: 'Love', exact: true }).click();
+  await page.evaluate(() => window.dispatchEvent(new Event('pagehide')));
+  await expect.poll(() => page.evaluate(async () => {
+    // @ts-expect-error Vite exposes source modules to this local browser fixture.
+    const { useTeaCompassStore } = await import('/src/lib/teaCompassStore.ts');
+    const state = useTeaCompassStore.getState();
+    return state.getEntry(state.activeEntryId)?.tasting?.impression;
+  })).toBe('love');
   await expectNoUnhandledCompassApi(page);
 });

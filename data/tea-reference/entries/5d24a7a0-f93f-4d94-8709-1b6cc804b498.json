@@ -32,10 +32,6 @@
         "text": "The leaf inside was made the ripe way. It was wetted and heaped in a [damp pile](shou:wet-piling), where microbes give off heat. The pile was covered to hold that heat in and turned about once a week to spread it and let air in, then dried after one to two months. The pile was developed to bring about, in weeks, the change that drinkers in Hong Kong and Guangdong knew from raw pu’er aged for years. That is why ripe pu’er is ready to drink soon after it is made."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Ripe pu’er takes boiling water: fermented, tightly packed leaf needs full heat to open, and it does not scald the way green tea can. A common start is about 7 grams to 100 ml and one quick rinse, which wakes the leaf and carries off dust and any pile smell. Then short steeps that lengthen as the leaf opens, so the cup stays clear rather than heavy; it gives eight or more good cups."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "ripe pu’er",
@@ -56,10 +52,6 @@
     {
       "claimId": "shou:wet-piling",
       "rev": 2
-    },
-    {
-      "claimId": "shou:brewing",
-      "rev": 1
     },
     {
       "claimId": "shou:common-impressions",

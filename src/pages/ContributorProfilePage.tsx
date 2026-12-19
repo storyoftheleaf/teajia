@@ -3,13 +3,14 @@ import { SaleTeaRow } from '../components/sessions/SessionTeaRow';
 import { ProfileSitRecaps } from '../components/people/ProfileSitRecaps';
 import { TopTeasSection } from '../components/people/TopTeasSection';
 import { PracticeLines } from '../components/people/PracticeLines';
-import { ServesAt } from '../components/people/ServesAt';
+import { ServesAt, ShownTeaSpaces } from '../components/people/ServesAt';
 import { topTeasOpen } from '../lib/topTeas';
 import { teaTableOpen } from '../lib/teaTable';
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { useQuery } from '@tanstack/react-query';
+import { TYPOGRAPHY_CLASSES } from '../designTokens';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { ContributorIdentityMark } from '../components/shared/ContributorIdentityMark';
 import { PersonTastingsSection, SoldOutLine } from '../components/people/PersonTastings';
 import { ReportPageLine } from '../components/people/ReportPageLine';
@@ -50,6 +51,7 @@ import type {
   ContributorArticleRef,
   ContributorFeaturedRef,
   ContributorLink,
+  ContributorListItem,
   ContributorProfile,
   ContributorPullQuote,
   ContributorTeaSelectionRef,
@@ -218,7 +220,9 @@ function Section({ id, children, testId }: { id?: string; children: ReactNode; t
 
 export default function ContributorProfilePage() {
   const { slug } = useParams<{ slug: string }>();
-  const { data, isLoading, isError, error, refetch } = useContributor(slug);
+  const { data, isLoading, isError, refetch } = useContributor(slug);
+  // The people list may already be in hand: its name paints at once while the page loads.
+  const listed = useQueryClient().getQueryData<ContributorListItem[]>(['contributors', 'public'])?.find(person => person.id === slug);
   const storeSlug = data?.personal_store_slug;
   const storeOffers = useQuery({
     queryKey: ['storefront', 'products', storeSlug],
@@ -263,6 +267,7 @@ export default function ContributorProfilePage() {
       <PeopleRoot>
         <div aria-label="Loading profile" className="mx-auto w-full max-w-2xl animate-pulse px-6 pt-6">
           <div className="h-[420px] w-full bg-tea-surface" />
+          {listed && <p className={`mt-10 ${TYPOGRAPHY_CLASSES.h2}`}>{listed.display_name}</p>}
           <div className="mt-10 h-4 w-32 bg-tea-surface" />
           <div className="mt-6 h-40 bg-tea-surface" />
         </div>
@@ -276,8 +281,11 @@ export default function ContributorProfilePage() {
         <PeopleNav eyebrow="People" progress={0} backTo="/people" />
         <div className="mx-auto flex min-h-[60vh] w-full max-w-2xl items-center justify-center px-6 text-center">
           <div>
-            <p role="alert" className="subtitle">{error instanceof Error ? error.message : 'This profile could not be loaded.'}</p>
-            <button type="button" onClick={() => refetch()} className="tap-target mt-5 text-ui-13 text-tea-gold hover:text-tea-gold-lt">Retry</button>
+            <p role="alert" className="subtitle">This page did not open.</p>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+              <button type="button" onClick={() => refetch()} className="tap-target text-ui-13 text-tea-gold hover:text-tea-gold-lt">Try again</button>
+              <Link to="/people" className="tap-target inline-flex items-center text-ui-13 text-tea-text-sec hover:text-tea-text">All the people</Link>
+            </div>
           </div>
         </div>
       </PeopleRoot>
@@ -355,7 +363,7 @@ export default function ContributorProfilePage() {
           </div>
         )}
         {moreTeas > 0 && (
-          <a href={teasHref} className="tap-target mt-1.5 inline-flex min-h-tap items-center font-sans text-[9.5px] uppercase tracking-[0.26em] text-tea-readgold hover:text-tea-gold-lt">
+          <a href={teasHref} className="tap-target mt-1.5 inline-flex min-h-tap items-center font-sans text-ui-11 uppercase tracking-[0.26em] text-tea-readgold hover:text-tea-gold-lt">
             See the whole {collection ? 'collection' : 'selection'}
           </a>
         )}
@@ -367,7 +375,7 @@ export default function ContributorProfilePage() {
     <PeopleRoot rootRef={rootRef} testId="creator-profile">
       <StickyChrome>
         {/* Canvas version 28: the person's name, small, in place of an issue number. Nothing on the page numbers them. */}
-        <PeopleNav eyebrow={data.display_name} eyebrowTone="sec" progress={progress} backTo="/people" />
+        <PeopleNav eyebrow={data.display_name} eyebrowTone="sec" progress={progress} backTo="/people" returns />
       </StickyChrome>
       <article className="relative z-[1] mx-auto w-full max-w-2xl pb-nav-gap-lg">
 
@@ -375,11 +383,13 @@ export default function ContributorProfilePage() {
         <header className={`${SIDE} pt-6`}>
           <Cover
             to={portrait ?? '#'}
+            external={Boolean(portrait)}
             image={portrait}
             imagePosition={portraitFocus}
             imageAlt={`Portrait of ${data.display_name}`}
             fallback={<ContributorIdentityMark name={data.display_name} />}
             height={420}
+            fadeTall
             testId="profile-cover"
             ariaLabel={`${data.display_name}, portrait`}
           >
@@ -388,7 +398,7 @@ export default function ContributorProfilePage() {
             {grantedWord && <p className="mt-2 font-sans text-ui-13 text-tea-text-sec" data-testid="profile-granted-word">{grantedWord}</p>}
             {/* Adrian, 2026-11-26: the word stays, with his line beside it. */}
             {grantedWord && data.page_tier === 'master' && <p className="mt-1 font-sans text-ui-13 text-tea-text-dim" data-testid="profile-master-line">The true master is one who is forever learning.</p>}
-            {data.chinese_name && <p className="mt-2 text-ui-22 leading-none tracking-[0.08em] text-tea-readgold" style={{ fontFamily: "'Ma Shan Zheng','Noto Serif SC',cursive" }}>{data.chinese_name}</p>}
+            {data.chinese_name && <p className="mt-2 text-ui-22 leading-none tracking-[0.08em] text-tea-readgold" style={{ fontFamily: 'var(--font-brush)' }}>{data.chinese_name}</p>}
             {coverLine && <Dek className="mt-3 max-w-[30ch] text-ui-14">{coverLine}</Dek>}
           </Cover>
           {showOffers && allOffersHref && (
@@ -427,9 +437,11 @@ export default function ContributorProfilePage() {
           {/* The hub: three cells at most, side by side, sharing the width. It
               stays: someone who came to pay should not have to scroll. */}
           {/* With tea since, what draws me, what I do: the practice, never a title. */}
-          <PracticeLines slug={data.id} />
+          <PracticeLines slug={data.id} name={data.display_name} />
           {/* "Serves at tables", a tap that opens where they serve (tea spaces, step 4). */}
           <ServesAt slug={data.id} className={`${SIDE} mt-3`} />
+          {/* Their shown tea spaces, each opening its own page. */}
+          <ShownTeaSpaces slug={data.id} className={`${SIDE} mt-3`} />
           <HubCells cells={cells} testId="profile-hub" />
           <ProfileSitRecaps slug={data.id} />
         </header>
@@ -499,7 +511,7 @@ export default function ContributorProfilePage() {
         {/* ── Closing ────────────────────────────────────────────────────── */}
         <footer data-reveal className={`${SIDE} pb-16 pt-14 text-center`}>
           {data.closing && <Dek className="text-ui-16">{data.closing}</Dek>}
-          <a href="/people" className={`tap-target inline-flex min-h-tap items-center font-sans text-[9.5px] uppercase tracking-[0.22em] text-tea-text-dim hover:text-tea-text ${data.closing ? 'mt-5' : ''}`}>All people</a>
+          <a href="/people" className={`tap-target inline-flex min-h-tap items-center font-sans text-ui-11 uppercase tracking-[0.22em] text-tea-text-dim hover:text-tea-text ${data.closing ? 'mt-5' : ''}`}>All people</a>
           {data.page_tier === 'family' && <ReportPageLine contributorId={data.id} />}
           <ReportLink targetKind="person" targetId={data.id} />
         </footer>

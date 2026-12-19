@@ -38,3 +38,17 @@ export function teaPurchaseQuote(item: InventoryItem, preferredGrams = 50) {
     wholePieceGrams: wholePiece?.grams,
   };
 }
+
+/**
+ * What an amount of a tea costs at a given rate a gram, priced exactly as the
+ * cart prices it: the shop's curve (one handling amount spread over the
+ * weight, none on whole pieces), rounded up to the whole dollar. An invoice
+ * line reads it with the seller's own rate, so an invoice and the shop agree.
+ * A rate of zero is a gift and costs nothing.
+ */
+export function teaAmountTotalUsd(item: InventoryItem, pricePerGram: number, grams: number): number {
+  if (pricePerGram === 0 || grams <= 0) return 0;
+  const sellUnit = sellUnitOf(item.form, item.pieceWeightG, item.soldInWholeUnits);
+  const wholePiece = sellUnit ?? wholePieceOf(item.form, item.pieceWeightG);
+  return Math.ceil(quoteGrams(pricePerGram, grams, { wholePieceGrams: wholePiece?.grams }).totalUsd);
+}

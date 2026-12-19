@@ -6,8 +6,10 @@ import type {
   InvoicePaymentRecord,
   RecordPaymentInput,
 } from '../types';
+import { MarkPaidButton } from '../../components/shared/MarkPaidButton';
 import { ConfirmModal } from './ConfirmModal';
 import { useToast } from './Toast';
+import { serverStampDate } from '../../lib/serverStamp';
 
 /**
  * Payments on an order: the three numbers, the reports a customer has sent in,
@@ -34,8 +36,8 @@ export const money = (value: unknown): string => MONEY.format(Number(value) || 0
 
 const when = (value?: string | null): string => {
   if (!value) return '';
-  const parsed = new Date(value.includes('T') || value.includes('Z') ? value : `${value.replace(' ', 'T')}Z`);
-  if (Number.isNaN(parsed.getTime())) return value;
+  const parsed = serverStampDate(value);
+  if (!parsed) return value;
   return parsed.toLocaleString(undefined, {
     year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit',
   });
@@ -114,33 +116,6 @@ export function describePaymentRow(row: Pick<InvoicePaymentRecord, 'status' | 'c
   }
   return { source, state: 'Awaiting confirmation', countsAsPaid: false, awaiting: true };
 }
-
-/**
- * The quiet marker on an order in the list. Uses the same voice as the "unpaid"
- * and "stock pending" words already in that row, because it means the same
- * thing: this order wants Adrian.
- *
- * It renders its own leading separator dot, so it belongs between two of those
- * words rather than at the end of the line.
- */
-export const OrderClaimsFlag: React.FC<{
-  payment?: InvoicePayment | null;
-  className?: string;
-}> = ({ payment, className = '' }) => {
-  const count = Number(payment?.claims_pending) || 0;
-  if (count < 1) return null;
-  const full = count === 1
-    ? 'The customer reported one payment. It is not confirmed yet.'
-    : `The customer reported ${count} payments. They are not confirmed yet.`;
-  return (
-    <>
-      <span className="text-tea-text-dim mx-1">·</span>
-      <span className={`text-tea-gold/90 ${className}`} title={full}>
-        {count} reported
-      </span>
-    </>
-  );
-};
 
 interface RecordFormProps {
   invoiceId?: string;
@@ -274,12 +249,14 @@ export interface OrderPaymentsPanelViewProps {
   onRequestConfirm: (row: InvoicePaymentRecord) => void;
   onReject: (row: InvoicePaymentRecord) => void;
   onRecord: (input: RecordPaymentInput) => void;
+  /** After Mark paid on this order. */
+  onMarkedPaid?: () => void;
   className?: string;
 }
 
 export const OrderPaymentsPanelView: React.FC<OrderPaymentsPanelViewProps> = ({
   payment, rows, mode, pendingRowId, recording, recordError, invoiceId,
-  onRetry, onRequestConfirm, onReject, onRecord, className = '', readOnly = false,
+  onRetry, onRequestConfirm, onReject, onRecord, onMarkedPaid, className = '', readOnly = false,
 }) => {
   const totals = orderPaymentTotals(payment);
   const claims = rows.filter((row) => row.status === 'claimed');
@@ -417,7 +394,12 @@ export const OrderPaymentsPanelView: React.FC<OrderPaymentsPanelViewProps> = ({
       )}
 
       {mode === 'ready' && !readOnly && (
-        totals.outstanding > 0 ? (
+        totals.outstanding > 0 ? (<>
+          {invoiceId && (
+            <div className="mt-4 flex justify-end border-t border-tea-border pt-4">
+              <MarkPaidButton invoiceId={invoiceId} onPaid={onMarkedPaid} />
+            </div>
+          )}
           <RecordPaymentForm
             invoiceId={invoiceId}
             outstanding={totals.outstanding}
@@ -426,7 +408,7 @@ export const OrderPaymentsPanelView: React.FC<OrderPaymentsPanelViewProps> = ({
             defaultAmount={defaultRecordAmount(payment)}
             onSubmit={onRecord}
           />
-        ) : (
+        </>) : (
           <p className="mt-4 pt-4 border-t border-tea-border text-ui-11 text-tea-text-sec">
             Nothing outstanding on this order.
           </p>
@@ -557,6 +539,7 @@ export const OrderPaymentsPanel: React.FC<OrderPaymentsPanelProps> = ({
         onRequestConfirm={setConfirming}
         onReject={(row) => rejectMutation.mutate(row)}
         onRecord={(input) => recordMutation.mutate(input)}
+        onMarkedPaid={settleCaches}
         className={className}
       />
       <ConfirmModal

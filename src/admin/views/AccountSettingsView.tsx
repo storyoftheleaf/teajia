@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ShippingRoutesSection } from '../components/settings/ShippingRoutesSection';
-import { CheckCircle2, Circle, Copy, ExternalLink, Loader2, Save, AlertTriangle, ArrowRight, RefreshCw } from 'lucide-react';
+import { DriveLine } from '../../components/curate/DriveLine';
+import { CheckCircle2, Circle, Copy, ExternalLink, Loader2, Save, AlertTriangle, ArrowRight, RefreshCw, ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { api } from '../../lib/api';
 import { useAppStore } from '../store';
@@ -160,7 +161,7 @@ export const AccountSettingsView: React.FC<AccountSettingsViewProps> = ({ embedd
 
   return (
     <div className="h-full overflow-y-auto">
-    <div className="px-4 md:px-6 pt-6 pb-nav-gap max-w-3xl mx-auto">
+    <div className="px-4 md:px-6 pt-6 pb-nav-gap max-w-3xl xl:max-w-6xl mx-auto">
       {!embedded && (
         <div className="mb-8">
           <h1 className={`${TYPOGRAPHY_CLASSES.h2} text-tea-text`}>
@@ -188,6 +189,11 @@ export const AccountSettingsView: React.FC<AccountSettingsViewProps> = ({ embedd
         </div>
       )}
 
+      {/* On a wide screen the shop's own settings stand on the left and the
+          rarer ones (photos, shipping, tea houses, keys, handing over) on the
+          right, so the page is half as long to look through. */}
+      <div className="xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] xl:items-start xl:gap-8">
+      <div className="min-w-0">
       <LaunchReadinessPanel
         account={account}
         audit={launchAudit}
@@ -372,6 +378,14 @@ export const AccountSettingsView: React.FC<AccountSettingsViewProps> = ({ embedd
           </div>
         )}
       </form>
+      </div>
+
+      <div className="min-w-0 xl:[&>*:first-child]:mt-0">
+      {/* Where Curate photos are copied (the Curate and Waiting plan, slice 5). */}
+      <section aria-labelledby="curate-photos-heading" className="mt-6 bg-tea-surface rounded-xl border border-tea-border p-5 space-y-3">
+        <h2 id="curate-photos-heading" className="label-caps text-tea-text-dim">Curate photos</h2>
+        <DriveLine />
+      </section>
 
       {/* How bought tea travels home (addresses, packing, rounding; no rates); saved row by row, outside the form above. */}
       <ShippingRoutesSection canEdit={canEdit} />
@@ -402,6 +416,8 @@ export const AccountSettingsView: React.FC<AccountSettingsViewProps> = ({ embedd
           <TransferOwnershipSection account={account} accountId={activeAccountId!} />
         </div>
       )}
+      </div>
+      </div>
     </div>
     </div>
   );
@@ -497,7 +513,7 @@ const LaunchReadinessPanel: React.FC<{
           ? 'Preview the public page and fix missing stock or contact before sharing.'
           : 'The shop cannot open until customers have somewhere to send payment.',
       action: canBePaid ? 'Open storefront' : 'Set up payment',
-      href: canBePaid ? storefrontUrl : '/account/profile',
+      href: canBePaid ? storefrontUrl : '/account/settings#your-page',
       external: canBePaid,
       checks: [
         { label: 'Public page enabled', done: !!account.public_enabled },
@@ -548,9 +564,6 @@ const LaunchReadinessPanel: React.FC<{
       <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
         <div className="min-w-0">
           <h2 className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text`}>Launch Center</h2>
-          <p className="text-ui-13 text-tea-text-sec leading-[1.6] mt-1 max-w-2xl">
-            Follow these steps before sharing this store with customers. The checks read live account data where the system can verify it. The full playbook gives operators the worksheet and linked setup path.
-          </p>
         </div>
         <div className="flex items-center gap-3 shrink-0">
           <div className="text-ui-12 text-tea-text-sec">
@@ -586,11 +599,19 @@ const LaunchReadinessPanel: React.FC<{
         </div>
       )}
 
-      <div className="divide-y divide-tea-border border-y border-tea-border">
-        {stages.map((stage, index) => (
-          <LaunchStageRow key={stage.id} stage={stage} index={index} />
-        ))}
-      </div>
+      {/* The six steps fold under one line, so the shop's own settings sit
+          one screen up rather than below a long checklist. */}
+      <details className="group border-y border-tea-border">
+        <summary className="tap-target flex w-full cursor-pointer list-none items-center justify-between py-3 [&::-webkit-details-marker]:hidden text-ui-13 text-tea-text-sec hover:text-tea-text">
+          <span>All {stages.length} launch steps</span>
+          <ChevronDown size={14} aria-hidden="true" className="transition-transform group-open:rotate-180" />
+        </summary>
+        <div className="divide-y divide-tea-border border-t border-tea-border">
+          {stages.map((stage, index) => (
+            <LaunchStageRow key={stage.id} stage={stage} index={index} />
+          ))}
+        </div>
+      </details>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_auto] gap-4">
         <div className="min-w-0">
@@ -1107,7 +1128,7 @@ export const OrderContactsSection: React.FC<OrderContactsSectionProps> = ({
       <a href="/admin/activity?tab=waiting" className={`${TYPOGRAPHY_CLASSES.link} tap-target text-tea-text underline underline-offset-4 hover:text-tea-gold-lt`}>
         Open order requests <ArrowRight size={14} aria-hidden="true" />
       </a>
-      <a href="/account/profile" className={`${TYPOGRAPHY_CLASSES.link} tap-target text-tea-text underline underline-offset-4 hover:text-tea-gold-lt`}>
+      <a href="/account/settings#your-page" className={`${TYPOGRAPHY_CLASSES.link} tap-target text-tea-text underline underline-offset-4 hover:text-tea-gold-lt`}>
         Set up payment methods <ArrowRight size={14} aria-hidden="true" />
       </a>
     </div>

@@ -35,6 +35,9 @@ export interface GlossaryTerm {
   videoClipId?: string; // YouTube embed ID
   deepDive?: GlossaryDeepDive;
   relatedLessonIds?: string[];
+  /** The term's own Wisdom page, where there is one ("/wisdom/grade/gushu"), so the glossary and the
+   *  Wisdom Base read as one taxonomy. Checked against the real pages by glossaryWisdom.test.ts. */
+  wisdomHref?: string;
 }
 
 export const GLOSSARY_CATEGORIES: Record<GlossaryCategory, { label: string; description: string }> = {
@@ -93,14 +96,6 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     definition: 'An informal Chinese brewing method where tea leaves are placed directly in a tall glass and repeatedly topped with hot water throughout the day. Named for its association with elderly Chinese tea drinkers.',
     relatedTerms: ['gongfu'],
     exampleUsage: 'Green tea brewed grandpa style is perfect for the office.',
-  },
-  {
-    id: 'western-brewing',
-    term: 'Western Brewing',
-    category: 'ceremony',
-    definition: 'A brewing style using larger vessels, lower leaf-to-water ratios, and longer steeping times. Common in European and American tea traditions.',
-    relatedTerms: ['gongfu'],
-    exampleUsage: 'Western brewing works well for robust black teas.',
   },
   {
     id: 'cold-brew',
@@ -223,6 +218,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   // Tea Types
   {
     id: 'green-tea',
+    wisdomHref: '/wisdom/family/green',
     term: 'Green Tea',
     chineseCharacters: '綠茶',
     category: 'tea-type',
@@ -232,6 +228,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'white-tea',
+    wisdomHref: '/wisdom/family/white',
     term: 'White Tea',
     chineseCharacters: '白茶',
     category: 'tea-type',
@@ -241,6 +238,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'oolong',
+    wisdomHref: '/wisdom/family/oolong',
     term: 'Oolong',
     pronunciation: 'oo-long',
     chineseCharacters: '烏龍',
@@ -259,6 +257,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'black-tea',
+    wisdomHref: '/wisdom/family/red',
     term: 'Black Tea',
     chineseCharacters: '紅茶',
     category: 'tea-type',
@@ -268,6 +267,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'puerh',
+    wisdomHref: '/wisdom/family/puer',
     term: 'Puerh',
     aliases: ['pu-erh', 'pu\'er', 'puer', 'pu erh'],
     pronunciation: 'poo-air',
@@ -287,6 +287,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'sheng',
+    wisdomHref: '/wisdom/type/sheng',
     term: 'Sheng Puerh',
     aliases: ['raw puerh', 'sheng pu-erh', 'sheng pu\'er'],
     pronunciation: 'shung',
@@ -298,6 +299,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'shou',
+    wisdomHref: '/wisdom/type/shou',
     term: 'Shou Puerh',
     aliases: ['ripe puerh', 'shou pu-erh', 'shou pu\'er'],
     pronunciation: 'show',
@@ -335,6 +337,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'heicha',
+    wisdomHref: '/wisdom/family/dark',
     term: 'Heicha',
     aliases: ['hei cha', 'dark tea'],
     pronunciation: 'hay-cha',
@@ -519,6 +522,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   // Origin
   {
     id: 'gushu',
+    wisdomHref: '/wisdom/grade/gushu',
     term: 'Gushu',
     aliases: ['gu shu', 'ancient tree tea'],
     pronunciation: 'goo-shoo',
@@ -530,6 +534,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'dancong',
+    wisdomHref: '/wisdom/type/dancong',
     term: 'Dancong',
     aliases: ['dan cong'],
     pronunciation: 'dahn-tsong',
@@ -541,6 +546,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'yancha',
+    wisdomHref: '/wisdom/type/yancha',
     term: 'Yancha',
     aliases: ['yan cha', 'rock tea', 'rock oolong'],
     pronunciation: 'yahn-cha',
@@ -576,6 +582,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
   },
   {
     id: 'wild-tea',
+    wisdomHref: '/wisdom/grade/wild',
     term: 'Wild Tea',
     chineseCharacters: '野生茶',
     category: 'origin',
@@ -631,6 +638,156 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     category: 'tea-type',
     definition: "A dark tea from Luxi, Qimen County, Anhui, packed in bamboo baskets; historically also called Liu'an tea.",
     relatedTerms: ['heicha'],
+  },
+  {
+    id: 'hui-tian',
+    term: 'Hui Tian',
+    aliases: ['huitian'],
+    pronunciation: 'hwei tyen',
+    chineseCharacters: '回甜',
+    category: 'tasting',
+    definition: 'A sweetness that rises in the mouth a little after you swallow. People often mean this when they say huigan.',
+    relatedTerms: ['huigan'],
+  },
+  {
+    id: 'sheng-jin',
+    term: 'Sheng Jin',
+    aliases: ['shengjin'],
+    pronunciation: 'shung jin',
+    chineseCharacters: '生津',
+    category: 'tasting',
+    definition: 'The mouth watering after a sip, a sign drinkers look for in a lively tea.',
+    relatedTerms: ['huigan'],
+  },
+  {
+    id: 'nai-pao',
+    term: 'Nai Pao',
+    aliases: ['naipao'],
+    pronunciation: 'nye pow',
+    chineseCharacters: '耐泡',
+    category: 'tasting',
+    definition: "How many infusions a leaf gives before it fades; the tea's patience.",
+  },
+  {
+    id: 'cha-yun',
+    term: 'Cha Yun',
+    aliases: ['chayun'],
+    pronunciation: 'chah yoon',
+    chineseCharacters: '茶韻',
+    category: 'tasting',
+    definition: 'The rhyme of a tea: its parts fitting together and lingering after the cup is gone.',
+    relatedTerms: ['yan-yun'],
+  },
+  {
+    id: 'yan-yun',
+    term: 'Yan Yun',
+    aliases: ['yanyun', 'rock rhyme'],
+    pronunciation: 'yen yoon',
+    chineseCharacters: '岩韻',
+    category: 'tasting',
+    definition: 'Rock rhyme, the deep and lasting character prized in Wuyi cliff tea.',
+    relatedTerms: ['yancha', 'cha-yun', 'yan-gu-hua-xiang'],
+  },
+  {
+    id: 'yan-gu-hua-xiang',
+    term: 'Yan Gu Hua Xiang',
+    pronunciation: 'yen goo hwa shyang',
+    chineseCharacters: '岩骨花香',
+    category: 'tasting',
+    definition: 'Rock bone, floral fragrance: the Wuyi ideal of a firm, mineral body carrying a flower scent.',
+    relatedTerms: ['yan-yun', 'yancha'],
+  },
+  {
+    id: 'zheng-yan',
+    term: 'Zheng Yan',
+    aliases: ['zhengyan'],
+    pronunciation: 'jung yen',
+    chineseCharacters: '正岩',
+    category: 'origin',
+    definition: 'True cliff tea, grown inside the protected core of the Wuyi Mountains.',
+    relatedTerms: ['ban-yan', 'zhou-cha', 'yancha'],
+  },
+  {
+    id: 'ban-yan',
+    term: 'Ban Yan',
+    aliases: ['banyan'],
+    pronunciation: 'bahn yen',
+    chineseCharacters: '半岩',
+    category: 'origin',
+    definition: 'Half cliff tea, grown just outside the Wuyi core.',
+    relatedTerms: ['zheng-yan', 'zhou-cha'],
+  },
+  {
+    id: 'zhou-cha',
+    term: 'Zhou Cha',
+    aliases: ['zhoucha'],
+    pronunciation: 'joe chah',
+    chineseCharacters: '洲茶',
+    category: 'origin',
+    definition: 'Wuyi tea grown on the flat land by the river, below the cliffs.',
+    relatedTerms: ['zheng-yan', 'ban-yan'],
+  },
+  {
+    id: 'mao-cha',
+    term: 'Mao Cha',
+    aliases: ['maocha'],
+    pronunciation: 'mao chah',
+    chineseCharacters: '毛茶',
+    category: 'processing',
+    definition: 'Rough tea: finished loose leaf before it is sorted, blended or pressed.',
+    relatedTerms: ['sheng'],
+  },
+  {
+    id: 'tai-di-cha',
+    wisdomHref: '/wisdom/grade/tai-di-cha',
+    term: 'Tai Di Cha',
+    aliases: ['taidi cha', 'taidicha'],
+    pronunciation: 'tie dee chah',
+    chineseCharacters: '台地茶',
+    category: 'origin',
+    definition: 'Terrace tea, from bushes planted close in rows and kept low, as opposed to old trees.',
+    relatedTerms: ['gushu'],
+  },
+  {
+    id: 'nei-fei',
+    term: 'Nei Fei',
+    aliases: ['neifei'],
+    pronunciation: 'nay fay',
+    chineseCharacters: '內飛',
+    category: 'equipment',
+    definition: "The small paper ticket pressed into the face of a pu'er cake, naming its maker or recipe.",
+    relatedTerms: ['puerh'],
+  },
+  {
+    id: 'jin-hua',
+    term: 'Jin Hua',
+    aliases: ['jinhua', 'golden flower', 'golden flowers'],
+    pronunciation: 'jin hwa',
+    chineseCharacters: '金花',
+    category: 'processing',
+    definition: 'Golden flower, the yellow mould Eurotium cristatum that blooms inside some dark teas and is prized there.',
+    relatedTerms: ['heicha'],
+  },
+  {
+    id: 'lao-cha-po',
+    term: 'Lao Cha Po',
+    aliases: ['laochapo'],
+    pronunciation: 'lao chah paw',
+    chineseCharacters: '老茶婆',
+    category: 'tea-type',
+    definition: 'Grandma tea: simple Liu Bao made from old, coarse leaves.',
+    relatedTerms: ['heicha'],
+  },
+  {
+    id: 'dian-hong',
+    wisdomHref: '/wisdom/type/dian-hong',
+    term: 'Dian Hong',
+    aliases: ['dianhong', 'yunnan red'],
+    pronunciation: 'dyen hong',
+    chineseCharacters: '滇紅',
+    category: 'tea-type',
+    definition: "Yunnan red tea, made from the province's big-leaf tea plant since the late 1930s.",
+    relatedTerms: ['black-tea'],
   },
 ];
 

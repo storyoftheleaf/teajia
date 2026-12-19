@@ -23,6 +23,19 @@ import type { Note, NoteVisibility } from '../../lib/notesStore';
 import type { TastingData, CustomerTasting } from '../../types';
 import { tastingWithoutScores } from '../../lib/tastingScores';
 import type { RecorderState } from '../../hooks/useVoiceRecorder';
+import '../../styles/voice-notes.css';
+
+/** "Today 14:12", "Yesterday 9:05", or "1 Dec 16:40". */
+export function noteWhen(createdAt: string, now = new Date()): string {
+  const at = new Date(createdAt);
+  if (Number.isNaN(at.getTime())) return '';
+  const time = at.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', hour12: false });
+  const days = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime()
+    - new Date(at.getFullYear(), at.getMonth(), at.getDate()).getTime()) / 86_400_000);
+  const day = days === 0 ? 'Today' : days === 1 ? 'Yesterday'
+    : at.toLocaleDateString(undefined, { day: 'numeric', month: 'short', ...(at.getFullYear() === now.getFullYear() ? {} : { year: 'numeric' }) });
+  return `${day} ${time}`;
+}
 
 // ── Audio recording helpers ──────────────────────────────────────────────────
 
@@ -106,12 +119,15 @@ const NoteCard: React.FC<{
   showAuthor: boolean;
   currentAuthorId: string;
   noteFont: string;
-}> = ({ note, showAuthor, currentAuthorId, noteFont }) => {
+  /** Two lines and an ellipsis under a small "when · Voice" line; a tap opens it in full. */
+  brief?: boolean;
+}> = ({ note, showAuthor, currentAuthorId, noteFont, brief = false }) => {
   const { updateNote, removeNote } = useNotesStore();
   const { addTasting } = useAppStore();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(note.text);
   const [converted, setConverted] = useState(false);
+  const [open, setOpen] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const isOwn = note.authorId === currentAuthorId;
   const isTasting = note.sourceType === 'tasting';
@@ -204,6 +220,10 @@ const NoteCard: React.FC<{
           </div>
         )}
 
+        {brief && !isTasting && (
+          <div className="note-brief-meta">{[noteWhen(note.createdAt), note.sourceType === 'voice' ? 'Voice' : 'Typed'].filter(Boolean).join(' · ')}</div>
+        )}
+
         {/* Content */}
         {isTasting && note.tastingSnapshot ? (
           <TastingArtifact snapshot={note.tastingSnapshot as TastingData} />
@@ -219,10 +239,14 @@ const NoteCard: React.FC<{
             className="w-full bg-transparent text-ui-13 text-tea-text resize-none outline-none focus-visible:ring-1 focus-visible:ring-tea-gold/40 rounded px-1 -mx-1"
             style={{ fontFamily: noteFont }}
           />
+        ) : brief && !open ? (
+          <button type="button" className="note-brief-words" aria-expanded={false} onClick={() => setOpen(true)} style={{ fontFamily: noteFont }}>
+            {note.text}
+          </button>
         ) : (
           <p
             onClick={startEdit}
-            className={`text-ui-13 text-tea-text leading-relaxed whitespace-pre-wrap ${
+            className={`${brief ? 'note-brief-full' : 'text-ui-13 leading-relaxed'} text-tea-text whitespace-pre-wrap ${
               isOwn && !isTasting ? 'cursor-text hover:text-tea-text' : ''
             }`}
             style={{ fontFamily: noteFont }}
@@ -308,6 +332,41 @@ interface NoteThreadProps {
    *  (the saved notes, lower down, so a growing list never pushes the form's
    *  decision down). Only the composer writes or syncs notes. */
   part?: 'all' | 'composer' | 'list';
+  /** Optional: set to a function that keeps what is typed in the box as a
+   *  note, so a Save elsewhere on the form can keep it (the redesign's Source). */
+  keepDraftRef?: React.MutableRefObject<(() => void) | null>;
+  /** Put the cursor in the writing box when it appears (opened by a "Type" tap). */
+  autoFocus?: boolean;
+  /** The list newest first (Source's notes at the foot of the card). */
+  newestFirst?: boolean;
+  /** Draw at most this many notes; the page offers the rest. */
+  limit?: number;
+  /** Each note two lines with an ellipsis, its time and Voice or Typed above it; a tap opens it in full. */
+  brief?: boolean;
+}
+
+/** The notes of one tea's thread: notes anchored to the entry and to the tea
+ *  merge into one, oldest first. NoteThread draws them; a page that counts
+ *  them (Source's "Show all") reads them here so both agree. */
+export function useThreadNotes({ teaKey, compassEntryId, hideTastingArtifacts = false }: { teaKey?: string; compassEntryId?: string; hideTastingArtifacts?: boolean }): Note[] {
+  const allNotes = useNotesStore(state => state.notes);
+  return useMemo(() => {
+    const seen = new Set<string>();
+    return allNotes.filter(n => {
+      if (n.deleted) return false;
+      if (hideTastingArtifacts && n.sourceType === 'tasting') return false;
+      const match = (teaKey && n.teaKey === teaKey) || (compassEntryId && n.compassEntryId === compassEntryId);
+      if (!match || seen.has(n.id)) return false;
+      seen.add(n.id);
+      return true;
+    });
+  }, [allNotes, teaKey, compassEntryId, hideTastingArtifacts]);
+}
+
+/** The notes a list draws: newest first when asked, then at most `limit`. */
+export function notesInOrder(notes: readonly Note[], newestFirst: boolean, limit?: number): Note[] {
+  const ordered = newestFirst ? [...notes].sort((a, b) => b.createdAt.localeCompare(a.createdAt)) : [...notes];
+  return limit != null ? ordered.slice(0, limit) : ordered;
 }
 
 type RecState = 'idle' | 'recording' | 'transcribing';
@@ -323,6 +382,11 @@ export const NoteThread: React.FC<NoteThreadProps> = ({
   larger = false,
   sans = false,
   part = 'all',
+  keepDraftRef,
+  autoFocus = false,
+  newestFirst = false,
+  limit,
+  brief = false,
 }) => {
   const noteFont = sans ? 'var(--font-sans)' : 'var(--font-body)';
   const textareaRows = larger ? 3 : compact ? 1 : 2;
@@ -330,7 +394,7 @@ export const NoteThread: React.FC<NoteThreadProps> = ({
   const inputText = 'text-ui-16';
   const micIconSize = larger ? 20 : 14;
   const micBtnExtra = larger ? 'tasting-voice-btn-large' : '';
-  const { addNote, notes: allNotes } = useNotesStore();
+  const { addNote } = useNotesStore();
   const { activeAccountId, activeUserId, activeAccount } = useAppStore();
 
   const scopeKey = `${activeUserId ?? 'guest'}:${activeAccountId ?? 'guest'}`;
@@ -370,18 +434,9 @@ export const NoteThread: React.FC<NoteThreadProps> = ({
   const accountId = activeAccountId ?? 'guest';
   const authorName = activeAccount?.name ?? 'You';
 
-  // Notes for this anchor: OR logic so compassEntryId notes + teaKey notes merge into one thread
-  const notes = useMemo(() => {
-    const seen = new Set<string>();
-    return allNotes.filter(n => {
-      if (n.deleted) return false;
-      if (hideTastingArtifacts && n.sourceType === 'tasting') return false;
-      const match = (teaKey && n.teaKey === teaKey) || (compassEntryId && n.compassEntryId === compassEntryId);
-      if (!match || seen.has(n.id)) return false;
-      seen.add(n.id);
-      return true;
-    });
-  }, [allNotes, teaKey, compassEntryId, hideTastingArtifacts]);
+  const threadNotes = useThreadNotes({ teaKey, compassEntryId, hideTastingArtifacts });
+  const notes = threadNotes;
+  const shownNotes = useMemo(() => notesInOrder(notes, newestFirst, limit), [notes, newestFirst, limit]);
 
   // Show attribution only when multiple unique authors exist
   const multipleAuthors = useMemo(() => {
@@ -409,6 +464,7 @@ export const NoteThread: React.FC<NoteThreadProps> = ({
     writeNote(draft, 'manual');
     setDraft('');
   }, [draft, writeNote]);
+  if (keepDraftRef && part !== 'list') keepDraftRef.current = submitDraft;
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submitDraft(); }
@@ -488,13 +544,14 @@ export const NoteThread: React.FC<NoteThreadProps> = ({
       {part !== 'composer' && notes.length > 0 && (
         <div className="flex flex-col gap-3">
           <AnimatePresence initial={false}>
-            {notes.map(note => (
+            {shownNotes.map(note => (
               <NoteCard
                 key={`${scopeKey}:${note.id}`}
                 note={note}
                 showAuthor={multipleAuthors}
                 currentAuthorId={authorId}
                 noteFont={noteFont}
+                brief={brief}
               />
             ))}
           </AnimatePresence>
@@ -507,6 +564,7 @@ export const NoteThread: React.FC<NoteThreadProps> = ({
         {recState !== 'recording' ? (
           <textarea
             ref={draftTextareaRef}
+            autoFocus={autoFocus}
             aria-label="Notes"
             value={draft}
             onChange={e => setDraft(e.target.value)}

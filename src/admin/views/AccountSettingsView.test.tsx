@@ -15,7 +15,7 @@ describe('order contact setup', () => {
     expect(html).toContain('Order email not set');
     expect(html).toContain('Business WhatsApp (optional)');
     expect(html).toContain('href="/admin/activity?tab=waiting"');
-    expect(html).toContain('href="/account/profile"');
+    expect(html).toContain('href="/account/settings#your-page"');
     expect(html).not.toContain('required=');
   });
   it('distinguishes entered contacts from verified email delivery and preserves view-only mode', () => {

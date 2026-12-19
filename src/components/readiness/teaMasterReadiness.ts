@@ -69,7 +69,7 @@ export interface ShopReadinessInput {
   orderCount: number;
 }
 
-const PROFILE_ROUTE = '/account/profile';
+const PROFILE_ROUTE = '/account/settings#your-page';
 const SHOP_SETTINGS_ROUTE = '/admin/account-settings';
 const SHOP_STOCK_ROUTE = '/admin/stock';
 const SHOP_ORDERS_ROUTE = '/admin/activity?tab=orders';

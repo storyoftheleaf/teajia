@@ -3,6 +3,7 @@ import { useMutation } from '@tanstack/react-query';
 import { Check } from 'lucide-react';
 import { api } from '../../lib/api';
 import type { ContactMethod } from '../../types/events';
+import { PhoneNumberInput } from '../shared/PhoneNumberInput';
 
 interface InterestCaptureProps {
   slug: string;
@@ -59,7 +60,7 @@ const InterestCapture: React.FC<InterestCaptureProps> = ({ slug, className = '' 
             <button
               key={m}
               type="button"
-              onClick={() => setMethod(m)}
+              onClick={() => { setMethod(m); setContact(''); }}
               className={`relative -mb-px pb-2 pt-1 transition-colors ${
                 isActive ? 'text-tea-text' : 'text-tea-text-sec hover:text-tea-text'
               }`}
@@ -106,15 +107,19 @@ const InterestCapture: React.FC<InterestCaptureProps> = ({ slug, className = '' 
           <span aria-hidden="true" className="text-tea-gold"> *</span>
           <span className="sr-only"> (required)</span>
         </label>
-        <input
-          id={`interest-contact-${slug}`}
-          type={method === 'email' ? 'email' : 'tel'}
-          value={contact}
-          onChange={(e) => setContact(e.target.value)}
-          placeholder={method === 'email' ? 'your@email.com' : '+1 555 123 4567'}
-          aria-required="true"
-          className="w-full px-3 py-2.5 bg-tea-surface border border-tea-border rounded-md text-tea-text text-ui-14 placeholder:text-tea-text-dim focus:outline-none focus:border-tea-gold/50 transition-colors"
-        />
+        {method === 'email' ? (
+          <input
+            id={`interest-contact-${slug}`}
+            type="email"
+            value={contact}
+            onChange={(e) => setContact(e.target.value)}
+            placeholder="your@email.com"
+            aria-required="true"
+            className="w-full px-3 py-2.5 bg-tea-surface border border-tea-border rounded-md text-tea-text text-ui-14 placeholder:text-tea-text-dim focus:outline-none focus:border-tea-gold/50 transition-colors"
+          />
+        ) : (
+          <PhoneNumberInput id={`interest-contact-${slug}`} value={contact} onChange={setContact} label="WhatsApp number" required />
+        )}
       </div>
 
       <button

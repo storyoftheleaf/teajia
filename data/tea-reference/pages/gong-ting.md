@@ -5,6 +5,7 @@ kind: leaf_grade
 label: Gong Ting
 native_name: 宫廷
 parent: shou
+class: shou
 visibility: public
 ---
 

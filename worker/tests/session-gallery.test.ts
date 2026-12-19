@@ -107,8 +107,8 @@ describe('session gallery', () => {
     const body = await read('viewer', links.viewer);
     expect(body).toEqual({
       photos: [
-        { id: grant.sam, alt_text: 'Photo of the tea setup', taker_first_name: null, own: false },
-        { id: grant.mei, alt_text: 'Photo of the tea setup', taker_first_name: 'Mei', own: false },
+        { id: grant.sam, alt_text: 'Photo of the table', taker_first_name: null, own: false },
+        { id: grant.mei, alt_text: 'Photo of the table', taker_first_name: 'Mei', own: false },
       ],
       can_add: true,
       waiting: false,

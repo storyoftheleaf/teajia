@@ -1,0 +1,16 @@
+{
+  "id": "gushu",
+  "name": "Gushu",
+  "chineseName": "古树",
+  "altNames": [
+    "Gu Shu",
+    "Old Tree",
+    "Ancient Tree",
+    "Old-tree"
+  ],
+  "appliesToTypes": [],
+  "description": "A word about the tree: leaf from old tea trees, usually a hundred years or more. Seen on raw, ripe and red tea from Yunnan.",
+  "holding": "marks",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

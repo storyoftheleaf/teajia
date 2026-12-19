@@ -124,7 +124,7 @@ test.describe('production Read delivery', () => {
   });
 
   test('renders live templates and lets a real editor preview a draft without a static draft asset', async ({}, testInfo) => {
-    for (const [href, token] of [['/read/ritual', undefined], ['/read/porcelain-and-tea', undefined], ['/read/history', ownerToken]] as const) {
+    for (const [href, token] of [['/read/leaf-to-liquor', undefined], ['/read/porcelain-and-tea', undefined], ['/read/history', ownerToken]] as const) {
       const { context, page } = await open(token);
       const errors: string[] = [];
       page.on('pageerror', error => errors.push(error.message));

@@ -197,6 +197,7 @@ and so on. The Hermes skill for this is in the i64os repo at
 | `curate_get_tea` | Everything about one tea: fields, price, tasting, every note and transcript, to-dos, its vendor | read |
 | `curate_whats_missing` | The list of gaps, cost first, each with a question ready to ask | read |
 | `curate_list_suggestions` | Teas waiting for Adrian's yes or no, grouped by who found them | read |
+| `whats_waiting` | What needs Adrian, said aloud: orders and payments first, then the Curate half in Waiting's own groups and order (samples to taste, costs, amounts, write-ups), what agents found, open to-dos and suppliers to reach. `kind: "teas"` asks for the Curate half alone. Needs `inventory:read` and Curate management; a sales-only key hears orders only. Read by `worker/src/needsYouRead.ts` through `shared/needsYou/` | read |
 | `curate_add_tea` | A tea Adrian tells you about. Name is enough; `bought` records a quantity and whether it is ordered, on the way or here | preview, confirm |
 | `curate_update_tea` | Fill or file anything on a tea: fields, price, tasting, score, structured facts, the transcript, a to-do | preview, confirm |
 | `curate_save_vendor` | Add a vendor (name is enough) or add to its card. Only what you pass changes | preview, confirm |
@@ -435,7 +436,7 @@ skipped and why.
 
 ## Drive: plain folders anyone can read
 
-Once Adrian connects Drive (a line on Curate Today), the shop copies every Curate
+Once Adrian connects Drive (Settings, "Curate photos"), the shop copies every Curate
 photo into his Google Drive, named in words, so he can edit a photo on his
 computer and an agent can read the folder without the app:
 

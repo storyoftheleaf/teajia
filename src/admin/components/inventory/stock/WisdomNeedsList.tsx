@@ -3,6 +3,8 @@ import { GENERATED_CLAIMS } from '../../../../wisdom/reference/generatedClaims';
 import { GENERATED_TEA_REFERENCE_PAGES } from '../../../../wisdom/reference/generatedPages';
 import { WHY, wisdomNeeds, type WisdomNeed } from '../../../../wisdom/reference/wisdomNeeds';
 import type { Product } from '../../../types';
+// Fills the Wisdom data before this screen draws (wisdomData.ts).
+import '../../../../wisdom/reference/wisdomDataEager';
 
 // What the Wisdom Base holds and still needs for this tea, read from its record
 // with the composer's own rules (docs/TEA_WISDOM_BASE.md). The shop sees only
@@ -11,7 +13,7 @@ import type { Product } from '../../../types';
 // Loaded lazily by the tea page so the Wisdom pages never weigh on the panel.
 
 const KIND: Record<WisdomNeed['kind'], string> = {
-  style: 'Style', place: 'Place', grade: 'Grade or mark', process: 'Process', producer: 'Producer', named: 'Named tea',
+  style: 'Style', place: 'Place', grade: 'Grade or mark', process: 'Process', producer: 'Producer', named: 'Named tea', name: 'Word in the name',
 };
 const STATE: Record<WisdomNeed['state'], string> = {
   written: 'Written', drafted: 'Drafted, not approved', record: 'Record only', missing: 'Not written',

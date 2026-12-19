@@ -9,6 +9,7 @@ import { internationalWhatsAppNumber } from '../../lib/whatsappContact';
 import { resolveContactChannels } from '../../lib/contact';
 import { useRates } from '../../admin/hooks/useAdminData';
 import { useShopPrice } from '../shop/shopPrice';
+import { useCartCatalogue } from '../../hooks/useCartCatalogue';
 import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';
 import { WHATSAPP_UPDATES_DEFAULT, WhatsAppUpdatesConsent, updateEmailError, updateEmailForRequest } from './WhatsAppUpdatesConsent';
 import { isoCurrencyCode } from '../../lib/currency';
@@ -18,11 +19,12 @@ import { Icons } from '../Icons';
 import { CartItemRow } from './CartItem';
 import { api } from '../../lib/api';
 import { useMyTeaCredit } from '../../hooks/useMyTeaCredit';
-import { formatCredit, hostCreditApi } from '../../lib/hostCreditApi';
-import { agreedItemForDisplay } from '../../lib/orderTrackingDomain';
+import { formatCredit, hostCreditApi, type TeaCreditUse } from '../../lib/hostCreditApi';
+import { receiptItems } from '../../lib/orderTrackingDomain';
 import { createHumanOrderRef, createInquiryPayloadKey, createTrackingToken, validateStoreCart } from '../../lib/publicCartDomain';
 import { checkoutLocation, isUsDelivery, readCheckoutDetails, validateCheckoutDetails, type CheckoutDetails, type DeliveryChoice, type ReplyChannel } from '../../lib/checkoutDetails';
 import { readRecentOrderRequests, rememberRecentOrderRequest, recentOrderRequestPath, type RecentOrderRequest } from '../../lib/recentOrderRequests';
+import { PhoneNumberInput } from './PhoneNumberInput';
 
 export interface PublicCartProps {
   storeSlug: string;
@@ -52,12 +54,11 @@ type SavedOrder = {
   shippingTotal?: string;
   shippingQuoteRequested?: boolean;
   handoff: boolean;
+  /** Collected in Bali: nothing is shipped, so the receipt must not talk about shipping. */
+  pickup: boolean;
   /** The customer chose WhatsApp (with or without a number), not email. */
   viaWhatsApp: boolean;
-  /** Launch 5: the tea credit the server held for this order, waiting for the shop. */
-  creditAsked?: string;
-  /** The host chose credit but it could not be held just now. */
-  creditMissed?: boolean;
+  credit?: { userId: string; invoiceId?: string; request?: TeaCreditUse };
 };
 
 const PENDING_KEY = 'teajia_pendingOrderRequest';
@@ -80,19 +81,39 @@ const checkoutTile = (on: boolean) => `relative flex flex-col justify-center gap
   on ? 'bg-tea-elevated text-tea-text shadow-[inset_0_-2px_0_rgb(var(--tea-gold-rgb))]' : 'bg-tea-surface text-tea-text-sec hover:text-tea-text'
 }`;
 
-/** A timed-out save can have succeeded. Retrying the same basket reuses its key,
- * including after a reload, instead of silently filing another request. */
-function requestIdentity(payloadKey: string) {
+type PendingOrder = { ref: string; trackingToken: string; payloadKey: string; creditUserId?: string };
+type CreditChoice = { userId: string; storeSlug: string; requested: boolean };
+
+function readPendingOrder(): PendingOrder | null {
   try {
     const pending = JSON.parse(sessionStorage.getItem(PENDING_KEY) || 'null');
-    if (pending?.payloadKey === payloadKey && /^[A-Za-z0-9_-]{43}$/.test(pending.trackingToken) && /^TJ-\d{8}-[A-F0-9]{8}$/.test(pending.ref)) return pending as { ref: string; trackingToken: string; payloadKey: string };
+    if (typeof pending?.payloadKey === 'string' && /^[A-Za-z0-9_-]{43}$/.test(pending.trackingToken) && /^TJ-\d{8}-[A-F0-9]{8}$/.test(pending.ref)) return pending;
   } catch { /* In-memory retry remains available. */ }
-  return { ref: createHumanOrderRef(), trackingToken: createTrackingToken(), payloadKey };
+  return null;
+}
+
+async function payloadKeyWithAddress(cartKey: string, address: string): Promise<string> {
+  if (!address) return cartKey;
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(address))).join(',');
+  return JSON.stringify([cartKey, digest]);
+}
+
+async function requestCheckoutCredit(invoiceId: string, userId: string): Promise<TeaCreditUse | undefined> {
+  const { activeAccountId, activeUserId } = useAppStore.getState();
+  if (activeUserId !== userId) return;
+  try {
+    const used = await hostCreditApi.useOnOrder(invoiceId, `checkout-${invoiceId}`, { accountId: activeAccountId, userId });
+    return used.request;
+  } catch { /* Checkout can complete while its separate credit request is unconfirmed. */ }
 }
 
 export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, cart, onRemoveItem, onUpdateQuantity, onUpdatePacks, onAddItem, isOpen, whatsappNumber, contactEmail, canBePaid, checkoutState = 'ready', onRetryStore, onClose }) => {
   const isBaliStore = storeSlug === 'teajia-bali';
   const [details, setDetails] = useState(() => readCheckoutDetails(isBaliStore));
+  // Somewhere the shop does not ship to yet: the order goes to the shop as a
+  // question on WhatsApp, and nothing is saved until the shop has answered.
+  const [elsewhere, setElsewhere] = useState(false);
+  const [elsewhereCountry, setElsewhereCountry] = useState('');
   const account = useAppStore(state => state.authUser);
   const [whatsappConsent, setWhatsappConsent] = useState(WHATSAPP_UPDATES_DEFAULT);
   const [updateEmail, setUpdateEmail] = useState('');
@@ -104,17 +125,34 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
   const [recentRequests, setRecentRequests] = useState(() => readRecentOrderRequests(storeSlug));
   const [copyStatus, setCopyStatus] = useState('');
   const [undoItem, setUndoItem] = useState<PublicCartItem | null>(null);
-  const pendingIdentity = useRef<ReturnType<typeof requestIdentity> | null>(null);
+  const [pendingOrder, setPendingOrder] = useState(readPendingOrder);
+  const [isRetryingCredit, setIsRetryingCredit] = useState(false);
+  const activeUserId = useAppStore(state => state.activeUserId);
   const saving = useRef(false);
   const formRef = useRef<HTMLFormElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const currency = useAppStore(s => s.currency);
   const setCurrency = useAppStore(s => s.setCurrency);
   const clearPublicCart = useAppStore(s => s.clearPublicCart);
+  // The basket is kept in the browser: price it again from today's catalogue each time it opens.
+  const repricePublicCart = useAppStore(s => s.repricePublicCart);
+  const catalogue = useCartCatalogue(storeSlug, isOpen && cart.length > 0);
+  const [repricedIds, setRepricedIds] = useState<string[]>([]);
+  useEffect(() => {
+    if (!catalogue) return;
+    const moved = repricePublicCart(catalogue);
+    if (moved.length) setRepricedIds(previous => [...new Set([...previous, ...moved])]);
+  }, [catalogue, repricePublicCart]);
   const { data: rates = [] } = useRates();
   const shopPrice = useShopPrice();
   const isFixedPackOrder = (placedOrder?.items ?? cart).some(item => item.exactPackPriceUsd != null);
   const channels = resolveContactChannels({ whatsappNumber: isFixedPackOrder ? undefined : whatsappNumber, email: contactEmail, message: '' });
+  const askElsewhere = isBaliStore && !!channels.whatsapp && !!whatsappNumber;
+  const elsewhereMessage = [
+    `Hi, I am in ${elsewhereCountry.trim() || 'another country'} and would like to order from ${storeName}:`,
+    ...cart.map(item => `- ${item.name}${item.category === 'tea' ? `, ${(item.packs ?? 1) > 1 ? `${item.packs} × ` : ''}${item.packGrams ?? item.quantityGrams} g` : ''}`),
+    'Can it be sent here?',
+  ].join('\n');
   const replyMode: 'whatsapp' | 'website' = replyChoice === 'website' || !channels.whatsapp ? 'website' : 'whatsapp';
   const channel: ReplyChannel = replyMode === 'website' ? 'website' : details.contact.trim() ? 'whatsapp' : 'whatsapp-chat';
   const subtotal = useMemo(() => cart.reduce((total, item) => total + item.totalPrice, 0), [cart]);
@@ -130,8 +168,32 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
   // The worker decides the amount; closed or signed out, nothing is asked.
   const teaCredit = useMyTeaCredit(isOpen ? storeSlug : undefined);
   const creditAvailable = teaCredit.data?.store_available ?? 0;
-  const offerCredit = creditAvailable > 0 && cart.some(item => item.category === 'tea');
-  const [useCredit, setUseCredit] = useState(false);
+  const [creditChoice, setCreditChoice] = useState<CreditChoice | null>(null);
+  const [addressedPayload, setAddressedPayload] = useState<{ cartKey: string; address: string; key: string } | null>(null);
+  const location = checkoutLocation(details);
+  const contact = channel === 'whatsapp-chat' ? '' : details.contact.trim();
+  const deliveryAddress = details.delivery === 'bali-pickup' ? '' : details.address.trim();
+  const cartKey = useMemo(() => createInquiryPayloadKey({
+    storeSlug, name: details.name, contact, location, notes: details.notes, cart, totalUsd: subtotal, currency: orderCurrency,
+  }), [storeSlug, details.name, contact, location, details.notes, cart, subtotal, orderCurrency]);
+  const pendingCreditForUser = !!activeUserId && pendingOrder?.creditUserId === activeUserId;
+  const currentPayload = !deliveryAddress ? cartKey
+    : addressedPayload?.cartKey === cartKey && addressedPayload.address === deliveryAddress ? addressedPayload.key : null;
+  const restoreCredit = pendingCreditForUser && pendingOrder.payloadKey === currentPayload;
+  const eligibleForCredit = teaCredit.enabled && !!activeUserId && cart.some(item => item.category === 'tea');
+  const offerCredit = eligibleForCredit && (creditAvailable > 0 || restoreCredit);
+  const explicitCreditChoice = creditChoice?.userId === activeUserId && creditChoice.storeSlug === storeSlug
+    ? creditChoice.requested : undefined;
+  const useCredit = explicitCreditChoice ?? restoreCredit;
+
+  useEffect(() => {
+    if (!pendingCreditForUser || !deliveryAddress) return;
+    let current = true;
+    payloadKeyWithAddress(cartKey, deliveryAddress).then(key => {
+      if (current) setAddressedPayload({ cartKey, address: deliveryAddress, key });
+    }).catch(() => { /* Submission still reports any fingerprint failure. */ });
+    return () => { current = false; };
+  }, [pendingCreditForUser, cartKey, deliveryAddress]);
 
   // A signed-in guest is not asked what the account already knows: her name, and the way to reach her
   // (email for a reply on the website, her saved number for WhatsApp). Both stay editable.
@@ -201,60 +263,57 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
     const validation = validateStoreCart(cart);
     if (!validation.ok || validation.storeSlug !== storeSlug) { setCheckoutError('Please review your basket. Each request must contain items from one shop.'); return; }
 
-    const location = checkoutLocation(details);
-    const contact = channel === 'whatsapp-chat' ? '' : details.contact.trim();
-    const deliveryAddress = details.delivery === 'bali-pickup' ? '' : details.address.trim();
     const postcode = details.postcode.trim();
     const usShippingPostcode = isUsDelivery(details) && deliveryAddress && /^\d{5}(-\d{4})?$/.test(postcode)
       ? postcode
       : undefined;
-    const cartKey = createInquiryPayloadKey({ storeSlug, name: details.name, contact, location, notes: details.notes, cart, totalUsd: subtotal, currency: orderCurrency });
     saving.current = true;
     setIsPersisting(true);
     setCheckoutError(null);
     try {
-      const addressDigest = deliveryAddress
-        ? new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(deliveryAddress))).join(',')
-        : '';
-      const payloadKey = addressDigest ? JSON.stringify([cartKey, addressDigest]) : cartKey;
-      const identity = pendingIdentity.current?.payloadKey === payloadKey ? pendingIdentity.current : requestIdentity(payloadKey);
-      pendingIdentity.current = identity;
+      const payloadKey = await payloadKeyWithAddress(cartKey, deliveryAddress);
+      const prior = pendingOrder?.payloadKey === payloadKey ? pendingOrder : null;
+      const priorCredit = prior?.creditUserId === activeUserId;
+      const wantsCredit = (explicitCreditChoice ?? priorCredit) && (creditAvailable > 0 || priorCredit);
+      const creditUserId = eligibleForCredit && activeUserId && wantsCredit ? activeUserId : undefined;
+      // The same checkout keeps both its order identity and the buyer's choice.
+      const identity: PendingOrder = {
+        ref: prior?.ref ?? createHumanOrderRef(),
+        trackingToken: prior?.trackingToken ?? createTrackingToken(),
+        payloadKey,
+        creditUserId,
+      };
+      setPendingOrder(identity);
       try { sessionStorage.setItem(PENDING_KEY, JSON.stringify(identity)); } catch { /* Keep the identity in memory for retry. */ }
       const result = await api.inquiries.create({ tracking_token: identity.trackingToken, ref_number: identity.ref, store_slug: storeSlug, customer_name: details.name.trim(), customer_contact: contact, whatsapp_handoff: channel === 'whatsapp-chat', whatsapp_confirmation_consent: requestWhatsApp, update_email: channel === 'whatsapp' ? updateEmailForRequest(whatsappConsent, updateEmail) : undefined, customer_location: location, delivery_address: deliveryAddress || undefined, delivery_city: isBaliStore && isUsDelivery(details) ? details.location.trim() : undefined, delivery_state: isBaliStore && isUsDelivery(details) ? details.state.trim().toUpperCase() : undefined, pickup: details.delivery === 'bali-pickup' || undefined, us_shipping_postcode: usShippingPostcode, delivery_country: isUsDelivery(details) ? 'US' : undefined, notes: details.notes.trim() || undefined, items_json: JSON.stringify(cart), total_estimate_usd: subtotal, currency: orderCurrency, source: 'website', via: currentOrderVia() });
       forgetOrderVia();
       const trackingUrl = `${window.location.origin}/order/${result.tracking_token}`;
-      const savedItems: PublicCartItem[] = result.invoice_items ? result.invoice_items.map(line => {
-        const original = cart.find(item => item.id === line.product_id && item.quantityGrams === line.quantity);
-        return { ...original, ...agreedItemForDisplay(line), variant: original?.variant || '', storeSlug, storeName };
-      }) : [...cart];
+      const savedItems: PublicCartItem[] = result.invoice_items
+        ? receiptItems(cart, result.invoice_items).map(item => ({ ...item, storeSlug, storeName }))
+        : [...cart];
       const savedSubtotal = result.total_estimate_usd ?? savedItems.reduce((sum, item) => sum + item.totalPrice, 0);
       const shipping = result.shipping_checkout ?? result.shipping_quote;
       const total = savedSubtotal + (shipping?.shipping_usd ?? 0);
-      // Launch 5: the host chose to use their credit. The order is saved first;
-      // the worker then works out and holds the amount for the owner's approval.
-      // Credit is never worth failing an order over.
-      let creditAsked: string | undefined;
-      let creditMissed = false;
-      if (offerCredit && useCredit && result.invoice_id && !result.idempotent) {
-        try {
-          const used = await hostCreditApi.useOnOrder(result.invoice_id, `checkout-${result.invoice_id}`);
-          creditAsked = formatCredit(used.request.amount, used.request.currency);
-        } catch { creditMissed = true; }
-      }
+      // An order replay can be the first chance to submit the credit choice.
+      // The credit route independently returns the same request for this invoice key.
+      const credit = creditUserId ? {
+        userId: creditUserId,
+        invoiceId: result.invoice_id,
+        request: result.invoice_id ? await requestCheckoutCredit(result.invoice_id, creditUserId) : undefined,
+      } : undefined;
       const orderMessage = buildOrderMessage({
         type: 'inquiry', ref: result.ref_number, invoiceNumber: result.invoice_number, trackingUrl,
         customerName: details.name.trim(), customerContact: contact, customerLocation: location,
         notes: details.notes.trim(), currency: orderCurrency,
-        items: savedItems.map(item => ({ name: item.name, variant: item.variant, quantity: item.packGrams ?? item.quantityGrams, packs: item.packs ?? 1, unit: item.category === 'tea' ? 'g' : ' pcs', price: formatTotal(item.totalPrice / (item.packs ?? 1)), total: formatTotal(item.totalPrice) })),
+        items: savedItems.map(item => ({ name: item.name, variant: item.variant?.trim().toLowerCase() === item.name.trim().toLowerCase() ? undefined : item.variant, quantity: item.packGrams ?? item.quantityGrams, packs: item.packs ?? 1, unit: item.category === 'tea' ? 'g' : ' pcs', price: formatTotal(item.totalPrice / (item.packs ?? 1)), total: formatTotal(item.totalPrice) })),
         subtotal: formatTotal(savedSubtotal), total: formatTotal(total),
       });
-      const message = creditAsked ? `${orderMessage}\n\nI asked to use ${creditAsked} of my tea credit on this order.`
-        : creditMissed ? `${orderMessage}\n\nI would like to use my tea credit on this order.` : orderMessage;
       const request: RecentOrderRequest = { trackingToken: result.tracking_token, reference: result.ref_number, storeSlug, createdAt: new Date().toISOString() };
       const remembered = rememberRecentOrderRequest(request);
       setWhatsappConsent(WHATSAPP_UPDATES_DEFAULT);
-      setPlacedOrder({ request, items: savedItems, total: formatTotal(total), message, remembered, invoiceNumber: result.invoice_number, paymentDeadline: result.checkout_payment_deadline ?? result.shipping_checkout?.payment_deadline ?? result.pickup_payment_deadline, shippingQuoteRequested: result.shipping_quote_requested, shippingTotal: shipping ? formatTotal(shipping.shipping_usd) : undefined, handoff: channel === 'whatsapp-chat', viaWhatsApp: channel !== 'website', creditAsked, creditMissed });
-      setUseCredit(false);
+      setPlacedOrder({ request, items: savedItems, total: formatTotal(total), message: orderMessage, remembered, invoiceNumber: result.invoice_number, paymentDeadline: result.checkout_payment_deadline ?? result.shipping_checkout?.payment_deadline ?? result.pickup_payment_deadline, shippingQuoteRequested: result.shipping_quote_requested, shippingTotal: shipping ? formatTotal(shipping.shipping_usd) : undefined, handoff: channel === 'whatsapp-chat', pickup: details.delivery === 'bali-pickup', viaWhatsApp: channel !== 'website', credit });
+      setPendingOrder(null);
+      setCreditChoice(null);
       setRecentRequests(readRecentOrderRequests(storeSlug));
       setUndoItem(null);
       clearPublicCart();
@@ -267,9 +326,28 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
     }
   };
 
+  const receiptCredit = placedOrder?.credit?.userId === activeUserId ? placedOrder?.credit : undefined;
+  const creditAmount = receiptCredit?.request && formatCredit(receiptCredit.request.amount, receiptCredit.request.currency);
+  const receiptMessage = (placedOrder?.message ?? '') + (receiptCredit?.request?.status === 'declined' ? ''
+    : creditAmount ? `\n\nI asked to use ${creditAmount} of my tea credit on this order.`
+      : receiptCredit ? '\n\nI would like to use my tea credit on this order.' : '');
+
+  const retryCredit = async () => {
+    if (isRetryingCredit || !receiptCredit?.invoiceId) return;
+    const { invoiceId, userId } = receiptCredit;
+    setIsRetryingCredit(true);
+    try {
+      const request = await requestCheckoutCredit(invoiceId, userId);
+      if (request) setPlacedOrder(order => order?.credit?.invoiceId === invoiceId
+        ? { ...order, credit: { userId, invoiceId, request } } : order);
+    } finally {
+      setIsRetryingCredit(false);
+    }
+  };
+
   const copyReceipt = async () => {
     if (!placedOrder) return;
-    try { await navigator.clipboard.writeText(placedOrder.message); setCopyStatus('Order details and tracking link copied.'); }
+    try { await navigator.clipboard.writeText(receiptMessage); setCopyStatus('Order details and tracking link copied.'); }
     catch { setCopyStatus('Could not copy. Open your order-status page and bookmark it instead.'); }
   };
 
@@ -302,10 +380,18 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
         <div role="status" className="space-y-2">
           <p className="font-display text-ui-26 leading-tight text-tea-text">{placedOrder.paymentDeadline
             ? 'Your order is reserved.' : `Your request is saved with ${storeName}.`}</p>
-          <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">{placedOrder.paymentDeadline ? 'Open your order to pay securely and follow its payment status.' : 'Your order request and draft invoice are saved. We’ll confirm your tea first; shipping is quoted and charged separately later.'}</p>
+          <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">{placedOrder.paymentDeadline ? 'Open your order to pay securely and follow its payment status.' : placedOrder.pickup ? 'Your order request and draft invoice are saved. We’ll confirm your tea, then arrange the pickup with you.' : 'Your order request and draft invoice are saved. We’ll confirm your tea first; shipping is quoted and charged separately later.'}</p>
           {placedOrder.invoiceNumber && <p className="num text-ui-13 text-tea-text-sec">{`Invoice ${placedOrder.invoiceNumber}`}</p>}
-          {placedOrder.creditMissed && <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">Your tea credit could not be set aside on this order just now. Mention it when you talk with the shop and they will help.</p>}
-          {placedOrder.creditAsked && <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">{`You asked to use ${placedOrder.creditAsked} of your tea credit. The shop will look it over and confirm it with you.`}</p>}
+          {receiptCredit && <div aria-live="polite">
+            {receiptCredit.request ? <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">
+              {receiptCredit.request.status === 'approved' ? `The shop approved ${creditAmount} of tea credit on this order.`
+                : receiptCredit.request.status === 'declined' ? 'The shop declined the tea credit request for this order.'
+                  : `You asked to use ${creditAmount} of your tea credit. The shop will look it over and confirm it with you.`}
+            </p> : <>
+              <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">We could not confirm your tea credit request. You can ask the shop about it.</p>
+              {receiptCredit.invoiceId && <Button type="button" variant="quiet" size="sm" disabled={isRetryingCredit} onClick={() => void retryCredit()}>{isRetryingCredit ? 'Checking your tea credit…' : 'Retry tea credit request'}</Button>}
+            </>}
+          </div>}
         </div>
         <div className="space-y-4">
           {placedOrder.items.map(item => <div key={lineKeyOf(item)} className="flex items-baseline justify-between gap-3">
@@ -325,7 +411,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
           </div>
           <p className="font-body text-ui-13 text-tea-text-sec">{placedOrder.paymentDeadline
             ? `Pay by ${new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Makassar' }).format(new Date(placedOrder.paymentDeadline))} Bali time to keep your reservation.`
-            : placedOrder.shippingQuoteRequested ? 'Pay for your tea first. Shipping is quoted and charged separately later.' : placedOrder.shippingTotal ? 'Shipping is quoted. We’ll confirm availability with you before payment.' : 'Shipping is arranged personally. No payment has been taken.'}</p>
+            : placedOrder.shippingQuoteRequested ? 'Pay for your tea first. Shipping is quoted and charged separately later.' : placedOrder.shippingTotal ? 'Shipping is quoted. We’ll confirm availability with you before payment.' : placedOrder.pickup ? 'Pickup is free. No payment has been taken.' : 'Shipping is arranged personally. No payment has been taken.'}</p>
         </div>
         {channels.whatsapp && placedOrder.viaWhatsApp && !placedOrder.paymentDeadline && <section className="space-y-2" aria-label="Discuss your saved order">
           <h3 className={`${T.h3} text-tea-text`}>{placedOrder.handoff ? 'One more step' : 'On WhatsApp'}</h3>
@@ -353,26 +439,39 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
           <fieldset disabled={isPersisting} className="min-w-0 space-y-7">
             <legend className="sr-only">Your tea selection and delivery details</legend>
             {isFixedPackOrder && <p className="mb-3 text-ui-13 text-tea-text-sec">Order from {storeName}</p>}
-            <div className="space-y-7 !mt-0">{cart.map(item => <CartItemRow key={lineKeyOf(item)} item={item} onRemove={removeItem} onUpdateQuantity={onUpdateQuantity} onUpdatePacks={onUpdatePacks} onNavigate={onClose} />)}</div>
+            <div className="space-y-7 !mt-0">{cart.map(item => <CartItemRow key={lineKeyOf(item)} item={item} priceChanged={repricedIds.includes(item.id)} onRemove={removeItem} onUpdateQuantity={onUpdateQuantity} onUpdatePacks={onUpdatePacks} onNavigate={onClose} />)}</div>
             {unavailable && <div role="status" className={`${T.bodyLight} text-tea-text bg-tea-surface p-3`}>
               <p>{paymentUnavailable ? 'This seller cannot accept payment right now.' : checkoutState === 'loading' ? 'Checking the shop’s ordering details…' : 'We could not check the shop. Your basket is safe.'}</p>
               {checkoutState === 'error' && onRetryStore && <button type="button" onClick={onRetryStore} className="checkout-text-action">Retry shop details</button>}
             </div>}
             <fieldset className="min-w-0 space-y-3">
               <legend className={`${T.h3} text-tea-text mb-3`}>Receiving</legend>
-              {isBaliStore && <div className="grid grid-cols-2 gap-1">
-                {DELIVERY_TILES.map(([value, main, sub]) => <label key={value} className={checkoutTile(details.delivery === value)}>
-                  <input type="radio" name="delivery" value={value} checked={details.delivery === value} onChange={() => { updateDetail('delivery', value); setErrors({}); }} className="absolute inset-0 m-0 w-full h-full opacity-0 cursor-pointer" />
+              {isBaliStore && <div className={`grid gap-1 ${askElsewhere ? 'grid-cols-3' : 'grid-cols-2'}`}>
+                {DELIVERY_TILES.map(([value, main, sub]) => <label key={value} className={checkoutTile(!elsewhere && details.delivery === value)}>
+                  <input type="radio" name="delivery" value={value} checked={!elsewhere && details.delivery === value} onChange={() => { setElsewhere(false); updateDetail('delivery', value); setErrors({}); }} className="absolute inset-0 m-0 w-full h-full opacity-0 cursor-pointer" />
                   <span className="font-body text-ui-15 leading-tight">{main}</span>{' '}<span className="font-body text-ui-12 leading-tight text-tea-text-sec">{sub}</span>
                 </label>)}
+                {askElsewhere && <label className={checkoutTile(elsewhere)}>
+                  <input type="radio" name="delivery" value="elsewhere" checked={elsewhere} onChange={() => { setElsewhere(true); setErrors({}); setCheckoutError(null); }} className="absolute inset-0 m-0 w-full h-full opacity-0 cursor-pointer" />
+                  <span className="font-body text-ui-15 leading-tight">Somewhere else</span>{' '}<span className="font-body text-ui-12 leading-tight text-tea-text-sec">ask us first</span>
+                </label>}
               </div>}
+              {elsewhere ? <div className="space-y-3">
+                <div className="space-y-1">
+                  <label className="block font-body text-ui-13 text-tea-text-sec" htmlFor="checkout-elsewhere-country">Where are you?</label>
+                  <input id="checkout-elsewhere-country" value={elsewhereCountry} onChange={event => setElsewhereCountry(event.target.value)} autoComplete="country-name" maxLength={80} placeholder="Country" className="w-full bg-tea-elevated px-3 py-3 font-body text-ui-15 text-tea-text" />
+                </div>
+                <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">We send to the United States today. Send us this order on WhatsApp and we will tell you what is possible where you are.</p>
+              </div> : <>
               {details.delivery !== 'bali-pickup' && field('location', details.delivery === 'bali-delivery' ? 'Your area in Bali' : details.delivery === 'indonesia' ? 'City and province' : isBaliStore && isUsDelivery(details) ? 'City' : isUsDelivery(details) ? 'City and state' : 'Town or city', { autoComplete: 'address-level2', placeholder: details.delivery === 'bali-delivery' ? 'e.g. Ubud or Canggu' : details.delivery === 'indonesia' ? 'e.g. Jakarta, DKI Jakarta' : undefined })}
               {details.delivery === 'international' && (isBaliStore ? <p className="font-body text-ui-13 text-tea-text-sec">United States only</p> : field('country', 'Country', { autoComplete: 'country-name' }))}
               {isBaliStore && isUsDelivery(details) && field('state', 'State (two-letter code)', { autoComplete: 'address-level1', maxLength: 2, placeholder: 'CA' })}
               {(details.delivery === 'indonesia' || details.delivery === 'international') && field('postcode', isUsDelivery(details) ? 'ZIP code' : 'Postcode (optional)', { autoComplete: 'postal-code' })}
               {details.delivery !== 'bali-pickup' && field('address', isBaliStore ? 'Street address and apartment' : 'Street address (optional)', { autoComplete: 'street-address', maxLength: 500 })}
               <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">{isFixedPackOrder ? 'The seller confirms your order before you pay. Shipping is quoted separately.' : details.delivery === 'bali-pickup' ? 'Pickup is free. If we can confirm your order now, you can pay right away.' : 'Pay for your tea first. Shipping is quoted and charged separately later.'}</p>
+              </>}
             </fieldset>
+            {!elsewhere && <>
             <fieldset className="space-y-3 min-w-0">
               <legend className={`${T.h3} text-tea-text mb-3`}>How we reply</legend>
               <div className={`grid gap-1 ${channels.whatsapp ? 'grid-cols-2' : 'grid-cols-1'}`}>
@@ -384,14 +483,22 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
               <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">{channel === 'whatsapp-chat' ? 'Save your order here, then send it to us from WhatsApp. No number needed; leave one below if you would rather we write first.' : channel === 'whatsapp' ? 'We’ll write to you at this number on WhatsApp.' : 'We’ll reply by email. No message app opens.'}</p>
             </fieldset>
             {offerCredit && <label className={checkoutTile(useCredit)}>
-              <input type="checkbox" name="use-tea-credit" checked={useCredit} onChange={event => setUseCredit(event.target.checked)} className="absolute inset-0 m-0 w-full h-full opacity-0 cursor-pointer" />
+              <input type="checkbox" name="use-tea-credit" checked={useCredit} onChange={event => { if (activeUserId) setCreditChoice({ userId: activeUserId, storeSlug, requested: event.target.checked }); }} className="absolute inset-0 m-0 w-full h-full opacity-0 cursor-pointer" />
               <span className="font-body text-ui-15 leading-tight">Use my tea credit on this order</span>{' '}
-              <span className="font-body text-ui-12 leading-tight text-tea-text-sec">{`You have ${formatCredit(creditAvailable)}. The shop approves it by hand.`}</span>
+              <span className="font-body text-ui-12 leading-tight text-tea-text-sec">{restoreCredit ? 'Your choice from the previous attempt is saved.' : `You have ${formatCredit(creditAvailable)}. The shop approves it by hand.`}</span>
             </label>}
             {field('name', 'Your name', { autoComplete: 'name' })}
-            {field('contact', replyMode === 'website' ? 'Your email address' : 'Your WhatsApp number', { type: replyMode === 'website' ? 'email' : 'tel', inputMode: replyMode === 'website' ? 'email' : 'tel', autoComplete: replyMode === 'website' ? 'email' : 'tel', placeholder: replyMode === 'website' ? 'you@example.com' : '+62… (optional)' })}
+            {replyMode === 'website'
+              ? field('contact', 'Your email address', { type: 'email', inputMode: 'email', autoComplete: 'email', placeholder: 'you@example.com' })
+              : <div className="space-y-1">
+                  <label className="block font-body text-ui-13 text-tea-text-sec" htmlFor="checkout-contact">Your WhatsApp number</label>
+                  <PhoneNumberInput id="checkout-contact" value={details.contact} onChange={whole => updateDetail('contact', whole)} label="Your WhatsApp number"
+                    invalid={!!errors.contact} describedBy={errors.contact ? 'checkout-contact-error' : undefined} />
+                  {errors.contact && <p id="checkout-contact-error" role="alert" className={`${T.bodyLight} text-tea-text`}>{errors.contact}</p>}
+                </div>}
             {channel === 'whatsapp' && <WhatsAppUpdatesConsent storeName={storeName} consent={whatsappConsent} onConsent={setWhatsappConsent} email={updateEmail} onEmail={value => { setUpdateEmail(value); setErrors(previous => ({ ...previous, updateEmail: '' })); }} error={errors.updateEmail} />}
             <details><summary className="checkout-text-action text-ui-13 cursor-pointer">Add a note (optional)</summary><label htmlFor="checkout-notes" className="sr-only">Order note</label><textarea id="checkout-notes" value={details.notes} onChange={event => updateDetail('notes', event.target.value)} className="checkout-input mt-2" rows={3} /></details>
+            </>}
           </fieldset>
         </form>}
         {recentRequests.length > 0 && <section aria-label="Recent requests" className="mt-8 flex flex-wrap items-baseline gap-x-3"><h3 className="font-body text-ui-13 text-tea-text-sec">Recent requests</h3>{recentRequests.map(request => <a key={request.trackingToken} href={recentOrderRequestPath(request)} onClick={onClose} className="checkout-text-action num text-ui-13 break-all">{request.reference}</a>)}</section>}
@@ -407,14 +514,16 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
       {checkoutError && <p role="alert" className="font-body text-ui-13 leading-snug text-tea-text bg-tea-elevated px-3 py-2">{checkoutError}</p>}
       {placedOrder?.paymentDeadline ? <a href={recentOrderRequestPath(placedOrder.request)} onClick={onClose} className="btn-primary btn-primary-lg w-full">View order and pay</a>
         : placedOrder ? channels.whatsapp && placedOrder.viaWhatsApp && !placedOrder.paymentDeadline
-        ? <a className="btn-primary btn-primary-lg w-full whitespace-nowrap" href={buildWhatsAppUrl(whatsappNumber!, placedOrder.message)} target="_blank" rel="noopener noreferrer">Discuss this order on WhatsApp</a>
+        ? <a className="btn-primary btn-primary-lg w-full whitespace-nowrap" href={buildWhatsAppUrl(whatsappNumber!, receiptMessage)} target="_blank" rel="noopener noreferrer">Discuss this order on WhatsApp</a>
         : <Button fullWidth onClick={onClose}>Continue browsing</Button> : cart.length > 0 ? <>
         <div className="flex items-center gap-4">
           <div className="flex flex-col gap-1 shrink-0">
             <span className="num text-ui-26 leading-none text-tea-text"><span className="sr-only">{cart.every(item => item.category === 'tea') ? 'Tea subtotal' : 'Tea & teaware subtotal'} </span>{formatTotal(subtotal)}</span>
-            <span className="font-body text-ui-11 leading-none text-tea-text-sec">{details.delivery === 'bali-pickup' ? 'Free pickup' : 'Shipping charged later'}</span>
+            <span className="font-body text-ui-11 leading-none text-tea-text-sec">{elsewhere ? 'We answer on WhatsApp' : details.delivery === 'bali-pickup' ? 'Free pickup' : 'Shipping charged later'}</span>
           </div>
-          <Button type="submit" form="checkout-form" fullWidth className="flex-1 min-w-0 whitespace-nowrap !px-4" loading={isPersisting} disabled={unavailable}>{isPersisting ? 'Saving request…' : 'Place order request'}</Button>
+          {elsewhere && askElsewhere
+            ? <a className="btn-primary btn-primary-lg flex-1 min-w-0 whitespace-nowrap" href={buildWhatsAppUrl(whatsappNumber!, elsewhereMessage)} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+            : <Button type="submit" form="checkout-form" fullWidth className="flex-1 min-w-0 whitespace-nowrap !px-4" loading={isPersisting} disabled={unavailable}>{isPersisting ? 'Saving request…' : 'Place order request'}</Button>}
         </div>
       </> : <Button variant="secondary" fullWidth onClick={onClose}>Continue browsing</Button>}
     </div></div>

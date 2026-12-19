@@ -6,6 +6,8 @@ label: Phoenix Mountain
 native_name: 凤凰山
 parent: none
 visibility: public
+source_ids:
+  - tea-shading-2022
 ---
 
 ## Where Phoenix Mountain is {#where-it-is}
@@ -15,6 +17,10 @@ Phoenix Mountain, Fenghuang Shan, is a mountain range in Fenghuang town, in Chao
 ## Mist, cool air and slow leaf {#mist-and-climate}
 
 People value the mountain for the weather the tea grows in. Cloud and mist sit on the upper slopes for much of the year, the light is soft, and the nights are cool. The bushes grow slowly in these conditions, and the trade links that slow growth to the thick leaf and the lasting scent prized in this tea. The higher the garden, the cooler it is, and the more a tea is expected to show what the trade calls mountain rhyme.
+
+## What mist does to the leaf {#mist-and-climate-why}
+
+Soft light works on tea the way a grower's shade cloth does. In a 2022 shading trial, leaf grown under 85 and 95% shade had more theanine, the amino acid behind a brothy sweetness, and fewer of the catechins behind bitterness. [cite:tea-shading-2022] Cloud on a high slope cuts the light the same way, and cool nights slow the growth further.
 
 ## Wudong and the other gardens {#wudong-and-villages}
 

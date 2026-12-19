@@ -66,7 +66,7 @@ test('the Source Notes microphone retries the same audio after reload and saves 
   await openCompass(page);
   await openTea();
   const notes = page.getByTestId('curate-notes-band').filter({ visible: true });
-  await notes.getByRole('button', { name: 'Tap to record a note', exact: true }).click();
+  await notes.getByRole('button', { name: 'Record a note', exact: true }).click();
   const stop = notes.getByRole('button', { name: 'Stop recording', exact: true });
   await expect(stop).toBeVisible();
   // Give the fake microphone a brief recording to encode.

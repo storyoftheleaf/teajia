@@ -51,6 +51,8 @@
   --font-serif: 'Lora', 'Lora Fallback', 'Noto Serif SC', Georgia, serif;
   --font-body: 'Lora', 'Lora Fallback', 'Noto Serif SC', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  /* Chinese names in a brush hand: the Yan brush draws traditional, Ma Shan Zheng fills simplified (Adrian, 2026-12-18). Built by scripts/build-brush-font.py. */
+  --font-brush: 'Yan Brush', 'Ma Shan Zheng Fill', 'Ma Shan Zheng', 'Noto Serif SC', cursive;
   /* The numeral face. Lora, the same face as body text, so a price reads as
      part of the line beside it. Its figures sit flat on the baseline. Named
      `mono` for history only, nothing here is monospaced. See FONT_STACKS in
@@ -103,6 +105,31 @@
   --fs-article-aside: clamp(17px, 2.1vw, 20px);    /* magazine italic asides and captions */
   --fs-article-heading: clamp(28px, 4.8vw, 54px);  /* magazine chapter headings */
   --fs-article-subheading: clamp(28px, 4.2vw, 42px);
+  /* The tea space bands (src/components/teaSpace/): Open a tea space and the
+     three ways in beside it. */
+  --fs-band-title: clamp(54px, 10vw, 124px);    /* the title set over the cover */
+  --fs-band-lede: clamp(19px, 2.4vw, 27px);     /* the italic line under it */
+  --fs-band-heading: clamp(30px, 3.4vw, 44px);  /* a band's own heading */
+  --fs-band-numeral: clamp(60px, 7.4vw, 100px); /* a step's italic numeral */
+  --fs-band-step: clamp(27px, 3vw, 40px);       /* a step's title */
+  --fs-band-body: clamp(15px, 1.25vw, 17px);    /* a band's words */
+  --fs-band-action: clamp(42px, 5.6vw, 76px);   /* the closing action's title */
+  --fs-band-row: 20px;                          /* a row title in a band list */
+  --fs-band-kicker: 11px;                       /* spaced gold capitals */
+  --ls-band-kicker: 0.42em;
+  --lh-band-heading: 1.06;
+  --lh-band-lede: 1.45;
+  --lh-band-body: 1.7;
+  --lh-band-list: 1.6;
+  --band-gutter: clamp(24px, 6vw, 112px);
+  --band-pad: clamp(64px, 9vw, 136px);
+  --band-cover-h: clamp(640px, 92vh, 880px);
+  --band-cover-short-h: clamp(520px, 72vh, 720px); /* a section front whose doors start on the first screen */
+  --band-split-h: clamp(460px, 48vw, 680px);
+  --band-photo-h: clamp(320px, 86vw, 420px);    /* a photo half on a phone */
+  --band-action-h: clamp(540px, 62vw, 720px);
+  --band-door-h: clamp(200px, 22vw, 260px);     /* a door card's picture */
+  --fs-band-door: clamp(22px, 2vw, 27px);       /* a door card's name */
 
   /* ---- Font size steps -------------------------------------------------
      The named pixel stops every `text-ui-N` utility reads, and Tailwind's
@@ -160,6 +187,10 @@
   --space-6: 24px;
   --space-8: 32px;
   --space-12: 48px;
+  /* The Tea details sheet: its row labels' column, a leaf's ringed mark, and the tea's column on a laptop. */
+  --tea-sheet-label-w: 4.75rem;
+  --tea-leaf-mark: 30px;
+  --tea-sheet-lead-w: 26rem;
 
   --capture-photo-height: calc(var(--space-8) * 2);
   --capture-photo-remove-size: calc(var(--space-4) + var(--space-1));
@@ -170,6 +201,8 @@
   --radius-md: 6px;
   --radius-lg: 8px;
   --radius-xl: 12px;
+  /* A pill: chips laid over photographs. */
+  --radius-round: 999px;
   --radius-2xl: 14px;
   --radius-3xl: 18px;
 
@@ -194,6 +227,91 @@
   --dur-emphasis: 500ms;   /* page transitions, colour mode */
   --ease-default: cubic-bezier(0.4, 0, 0.2, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ---- Logistics map (Purchases > Map) ------------------------------- */
+  /* Adrian, 2026-12-15: the Tea Lines' colours throughout (warm charcoal,
+     cream ink, orange gaps, one line colour per way of shipping), drawn as
+     the Blue-and-White Chart, on the globe. Read by src/admin/logisticsMap. */
+  --lm-bg: #161512;
+  --lm-sea: #12110f;
+  --lm-sea2: #1d1c18;
+  --lm-land: #22211c;
+  --lm-coast: #d8d0bf;
+  --lm-cobalt: #aba596;
+  --lm-panel: #1d1c18;
+  --lm-panel2: #22211c;
+  --lm-ink: #f1ebde;
+  --lm-sec: #aba596;
+  --lm-line: #35332c;
+  --lm-line2: #4a473e;
+  --lm-gap: #e9a36b;
+  --lm-gapbg: rgba(233, 163, 107, 0.07);
+  --lm-wash: rgba(241, 235, 222, 0.03);
+  --lm-scrim: rgba(10, 9, 7, 0.66);
+  --lm-air: #8ebcf0;
+  --lm-boat: #79cdb0;
+  --lm-suitcase: #ef8f6b;
+  --lm-hand: #e2c464;
+  --lm-post: #f1ebde;
+  --lm-none: #8d887b;
+  --lm-parcel: #d9bd6a;
+  --lm-fd: var(--font-display);
+  --lm-fb: var(--font-sans);
+  --lm-r: 6px;
+  --lm-z: 40;
+  /* The map's own sizes: its type on the chart and in its sheets. */
+  --lm-full: 100%;
+  --lm-lh-1: 1;
+  --lm-lh-1_05: 1.05;
+  --lm-lh-1_1: 1.1;
+  --lm-lh-1_4: 1.4;
+  --lm-lh-1_25: 1.25;
+  --lm-lh-0: 0;
+  --lm-px-1: 1px;
+  --lm-px-2: 2px;
+  --lm-px-4: 4px;
+  --lm-px-5: 5px;
+  --lm-px-6: 6px;
+  --lm-px-8: 8px;
+  --lm-px-10: 10px;
+  --lm-px-11: 11px;
+  --lm-px-11_5: 11.5px;
+  --lm-px-12: 12px;
+  --lm-px-12_5: 12.5px;
+  --lm-px-13: 13px;
+  --lm-px-14: 14px;
+  --lm-px-15: 15px;
+  --lm-px-16: 16px;
+  --lm-px-17: 17px;
+  --lm-px-18: 18px;
+  --lm-px-20: 20px;
+  --lm-px-21: 21px;
+  --lm-px-22: 22px;
+  --lm-px-24: 24px;
+  --lm-px-26: 26px;
+  --lm-px-28: 28px;
+  --lm-px-30: 30px;
+  --lm-px-40: 40px;
+  --lm-px-44: 44px;
+  --lm-px-46: 46px;
+  --lm-px-48: 48px;
+  --lm-px-52: 52px;
+  --lm-px-56: 56px;
+  --lm-px-72: 72px;
+  --lm-px-76: 76px;
+  --lm-px-36: 36px;
+  --lm-px-9: 9px;
+  --lm-px-440: 440px;
+  --lm-px-480: 480px;
+  --lm-title: clamp(32px, 5vw, 46px);
+  --lm-page-pad: 20px clamp(16px, 3vw, 40px) 40px;
+
+  /* ---- The hanging scroll (home's closing section) ---------------------- */
+  /* src/pages/home/HangingScroll.tsx: the entry for tea and jiā, a meaning's
+     word beside the scroll on desktop, and the invitation's line. */
+  --hs-fs-entry: 23px;
+  --hs-fs-title: clamp(36px, 3.2vw, 46px);
+  --hs-fs-invite: 29px;
 }
 
 /* Outdoor-legibility weight floor: text runs one step heavier than the bare
@@ -214,10 +332,16 @@
 .type-card-title      { font-family: var(--font-display); font-size: var(--fs-card-title); font-weight: var(--fw-medium); line-height: var(--lh-card-title); letter-spacing: 0.01em; color: var(--text-card-title); }
 .type-subtitle        { font-family: var(--font-body); font-size: var(--fs-subtitle); font-weight: var(--fw-medium); font-style: italic; line-height: var(--lh-subtitle); }
 .type-body            { font-family: var(--font-body); font-size: var(--fs-body); font-weight: var(--fw-medium); line-height: var(--lh-body); }
+/* Long reading on a tea's page: About this tea and the Wisdom under it (Adrian, 2026-12-15). */
+.type-reading         { font-family: var(--font-body); font-size: 16.5px; font-weight: 400; line-height: 1.82; }
+@media (min-width: 1024px) { .type-reading { font-size: var(--fs-ui-17); } }
 .type-small           { font-family: var(--font-body); font-size: var(--fs-small); font-weight: var(--fw-medium); line-height: var(--lh-small); }
 /* Home's door words: small and close-set on a phone so the photograph shows; body size beside it from lg. */
 .type-door-words      { font-family: var(--font-body); font-size: var(--fs-small); font-weight: var(--fw-medium); line-height: 1.375; }
 @media (min-width: 1024px) { .type-door-words { font-size: var(--fs-body); line-height: var(--lh-body); } }
+.type-door-title      { font-family: var(--font-display); font-size: clamp(30px, 3.1vw, 44px); font-weight: 300; line-height: 1.06; }
+.type-door-mark::after { content: '家'; font-family: var(--font-brush); font-size: 44px; line-height: 1; }
+@media (min-width: 1024px) { .type-door-mark::after { font-size: 60px; } }
 .type-label           { font-family: var(--font-sans); font-size: var(--fs-label); font-weight: var(--fw-medium); line-height: var(--lh-label); letter-spacing: var(--ls-label); text-transform: uppercase; }
 .type-nav             { font-family: var(--font-sans); font-size: var(--fs-nav); font-weight: var(--fw-medium); line-height: 1.4; letter-spacing: var(--ls-nav); text-transform: uppercase; }
 .type-link            { font-family: var(--font-sans); font-size: var(--fs-link); font-weight: var(--fw-medium); letter-spacing: 0.2px; }
@@ -240,9 +364,18 @@
    UI audit 2026-11-18). */
 :root {
   --tap-min: 44px;
+  /* The table card on Host a table (src/components/host/tableCard). */
+  --table-card-photo-h: 212px;
+  --table-card-line-h: 58px;
+  --table-card-day-h: 62px;
+  --table-card-cal-day-h: 64px;
+  --table-card-door-h: 68px;
+  --table-card-tile-h: 104px;
   --control-h-sm: 28px;
   --control-h: 32px;
   --control-h-lg: 36px;
+  /* Curate's slim gold Save, and a Curate card's one-line row. */
+  --control-h-slim: 34px;
   --radius-control: 4px;
 }
 @media (hover: hover) and (pointer: fine) {
@@ -272,6 +405,11 @@
      as TEXTURES.alcoveGrain in designTokens, held here so CSS can reach it. */
   --alcove-grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
+  /* The same grain pre-softened for the page's paper ground, which paints it
+     with background-blend-mode instead of a blended layer: flattened toward
+     mid-grey and made opaque, it is what the grain at 0.28 overlay looks like. */
+  --alcove-grain-ground: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='0.1' intercept='0.2'/%3E%3CfeFuncG type='linear' slope='0.1' intercept='0.2'/%3E%3CfeFuncB type='linear' slope='0.1' intercept='0.2'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
   /* The plaque's keyline: how far in it sits, its colour, and the ink of the
      tea's class, which is set into the line and so is the line's own colour,
      only strong enough to read. The desk plaque sets the inset wider. */
@@ -290,22 +428,33 @@
   /* Outdoor-legibility tuned: background lifted off near-black so reflected
      glare can't lift it past the text; muted tokens raised well above AA.
 
-     This ground is #22201c and stays there. It looks grey whenever the paper
-     and grain layers above it blend against nothing, and the fix for that is
-     in .paper-ground, not here: warming these tokens to compensate makes the
+     This ground is #1d1b18 (one step darker than the old #22201c, Adrian
+     2026-12-17: "I like the grey but with the glow maybe going slightly
+     darker"); the lamp glow over it is --site-wall-glow. It looks grey whenever the paper
+     and grain blend against nothing (Safari does that to a fixed layer on the
+     root background), and the fix for that is in .paper-ground, which now
+     paints this colour itself: warming these tokens to compensate makes the
      ground wrong everywhere else in the app. */
-  --tea-bg: #22201c;
-  --tea-bg-rgb: 34 32 28;
+  --tea-bg: #1d1b18;
+  --tea-bg-rgb: 29 27 24;
   --tea-surface: #322e29;
   --tea-surface-rgb: 50 46 41;
   /* One step BELOW the ground, not above it. The record card on a product page
      is a panel set INTO the page rather than lifted off it, which is what lets
      a keyline read as an edge instead of a shadow. There was no such token:
      every existing surface is lighter than --tea-bg. */
-  --tea-sunken: #1e1b17;
-  --tea-sunken-rgb: 30 27 23;
+  --tea-sunken: #191714;
+  --tea-sunken-rgb: 25 23 20;
   --tea-elevated: #423d36;
   --tea-elevated-rgb: 66 61 54;
+  /* The ledger's brown: the page's own warm grey taken a step warmer, between ground and surface (Adrian, 2026-12-17). */
+  --tea-ledger-rgb: 46 39 32;
+  /* A warm band laid across the page, a step above the ground: the Words leaf
+     of the Tea details sheet, where his words read as quotations (round 11). */
+  --tea-band: #2e2922;
+  /* The Ledger leaf is set into the page: a dark edge and a shadow inside it. */
+  --tea-well-edge: rgb(0 0 0 / 0.45);
+  --tea-well-shadow: inset 0 2px 7px rgb(0 0 0 / 0.5);
   --tea-text: #ede4d4;
   --tea-text-rgb: 237 228 212;
   /* Raised floor for outdoor / low-light legibility */
@@ -314,13 +463,13 @@
   /* Raised well above WCAG AA for outdoor legibility */
   --tea-text-dim: #b3a283;
   --tea-text-dim-rgb: 179 162 131;
-  --tea-gold: #a8874d;
-  --tea-gold-rgb: 168 135 77;
-  --tea-gold-lt: #bfa06a;
-  --tea-gold-lt-rgb: 191 160 106;
+  --tea-gold: #a58e63;
+  --tea-gold-rgb: 165 142 99;
+  --tea-gold-lt: #baa581;
+  --tea-gold-lt-rgb: 186 165 129;
   /* Warm gold pinned for text, keeps reading gold even if --tea-gold shifts toward aged brass */
-  --tea-readgold: #a8874d;
-  --tea-readgold-rgb: 168 135 77;
+  --tea-readgold: #a58e63;
+  --tea-readgold-rgb: 165 142 99;
   /* Derived from --tea-gold-rgb at canonical alpha, keeps border/glow in sync with accent */
   --tea-border: rgb(var(--tea-gold-rgb) / 0.14);
   --tea-accent-sub: rgb(var(--tea-gold-rgb) / 0.16);
@@ -353,6 +502,10 @@
   --tea-sunken-rgb: 234 224 208;
   --tea-elevated: #d5c8b4;
   --tea-elevated-rgb: 213 200 180;
+  --tea-ledger-rgb: 233 224 209;
+  --tea-band: #ece2d2;
+  --tea-well-edge: rgb(var(--tea-text-rgb) / 0.12);
+  --tea-well-shadow: inset 0 1px 4px rgb(var(--tea-text-rgb) / 0.12);
   --tea-text: #18130e;
   --tea-text-rgb: 24 19 14;
   /* Raised floor for outdoor legibility */
@@ -381,16 +534,16 @@
 /* Force dark tokens on any nested .dark wrapper (e.g. Journal, always dark) */
 :root.light .dark, .light .dark {
   color-scheme: dark;
-  --tea-bg: #22201c;
-  --tea-bg-rgb: 34 32 28;
+  --tea-bg: #1d1b18;
+  --tea-bg-rgb: 29 27 24;
   --tea-surface: #322e29;
   --tea-surface-rgb: 50 46 41;
   /* One step BELOW the ground, not above it. The record card on a product page
      is a panel set INTO the page rather than lifted off it, which is what lets
      a keyline read as an edge instead of a shadow. There was no such token:
      every existing surface is lighter than --tea-bg. */
-  --tea-sunken: #1e1b17;
-  --tea-sunken-rgb: 30 27 23;
+  --tea-sunken: #191714;
+  --tea-sunken-rgb: 25 23 20;
   --tea-elevated: #423d36;
   --tea-elevated-rgb: 66 61 54;
   --tea-text: #ede4d4;
@@ -399,12 +552,12 @@
   --tea-text-sec-rgb: 221 210 189;
   --tea-text-dim: #b3a283;
   --tea-text-dim-rgb: 179 162 131;
-  --tea-gold: #a8874d;
-  --tea-gold-rgb: 168 135 77;
-  --tea-gold-lt: #bfa06a;
-  --tea-gold-lt-rgb: 191 160 106;
-  --tea-readgold: #a8874d;
-  --tea-readgold-rgb: 168 135 77;
+  --tea-gold: #a58e63;
+  --tea-gold-rgb: 165 142 99;
+  --tea-gold-lt: #baa581;
+  --tea-gold-lt-rgb: 186 165 129;
+  --tea-readgold: #a58e63;
+  --tea-readgold-rgb: 165 142 99;
   --tea-border: rgb(var(--tea-gold-rgb) / 0.14);
   --tea-accent-sub: rgb(var(--tea-gold-rgb) / 0.16);
   --tea-keyline: rgb(var(--tea-gold-rgb) / 0.28);
@@ -467,6 +620,40 @@
   --tea-footer-band: #14100b;
   --tea-footer-ink: #cdc0a8;
   --tea-footer-ink-dim: #b3a283;
+  /* The line over the footer's photograph. */
+  --tea-footer-ink-bright: #efe6d4;
+  --footer-photo-h: 340px;
+  --footer-photo-fade: linear-gradient(to bottom, rgb(20 16 11 / 0.15) 0%, rgb(20 16 11 / 0.55) 55%, var(--tea-footer-band) 100%);
+  --footer-photo-h-desk: 460px;
+  /* Where the footer joins the page above it. A page whose end runs into the
+     footer names its own ground here (the tea page does, in the dark theme), and
+     the join becomes a slow darkening; everywhere else it is the band itself. */
+  --footer-join-from: var(--tea-footer-band);
+  --footer-join-depth: 200px;
+
+  /* The hanging scroll at the end of the home page (src/pages/home/HangingScroll.tsx),
+     the same in both themes: the night wall the photographs were taken against,
+     the lamp, the paper, the shade the room lays over it, and the brown and rust
+     of ink on it. rgb triplets; the caller keeps the alpha. */
+  --hs-wall-rgb: 20 14 9;
+  --hs-lamp-rgb: 255 206 150;
+  --hs-ink-rgb: 46 31 18;
+  --hs-rust-rgb: 128 74 32;
+  --hs-paper-rgb: 217 191 157;
+  --hs-sheet-rgb: 203 180 142;
+  --hs-shade-rgb: 126 100 72;
+  --hs-light-rgb: 255 236 200;
+  --hs-umber-rgb: 40 24 10;
+  /* The scroll's lamp, carried onto every public page's ground (dark only):
+     a warm light high on the wall, falling away to the grey. */
+  --site-wall-glow: radial-gradient(75% 60% at 50% 30%, rgb(var(--hs-lamp-rgb) / 0.09), rgb(var(--hs-lamp-rgb) / 0.03) 55%, transparent 100%);
+  --site-wall-grain-opacity: 0.05;
+  /* The hanging scroll's night wall comes in from the page instead of meeting it at an edge (Adrian, 2026-12-17:
+     "I still see the line"): the wall's top --hs-mask-h is masked from clear to whole on an eased curve, so the page's
+     own ground and glow show through and turn into the wall. */
+  --hs-mask-h: 14rem;
+  --hs-wall-mask: linear-gradient(to bottom, rgb(0 0 0 / 0) calc(var(--hs-mask-h) * 0), rgb(0 0 0 / 0.03) calc(var(--hs-mask-h) * 0.15), rgb(0 0 0 / 0.11) calc(var(--hs-mask-h) * 0.3), rgb(0 0 0 / 0.25) calc(var(--hs-mask-h) * 0.45), rgb(0 0 0 / 0.44) calc(var(--hs-mask-h) * 0.6), rgb(0 0 0 / 0.66) calc(var(--hs-mask-h) * 0.75), rgb(0 0 0 / 0.86) calc(var(--hs-mask-h) * 0.9), rgb(0 0 0 / 1) calc(var(--hs-mask-h) * 1));
+  --hs-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .85  0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
   /* The Read section's own palette, 2026-09-20. src/pages/read/immersive.tsx
      used to own these as literal hex in a `C` object, deliberately outside the
@@ -494,9 +681,9 @@
      which marks the key words in a large quote (Adrian, 2026-10-01). 11:1 on the ground. */
   --tj-read-voice: #d8c39b;
   --tj-read-dim: #8c7f6a; /* 4.83:1 on the ground, 4.50:1 on a card. Was #80735f, 4.09:1, until 2026-09-29. */
-  --tj-read-gold-default: #a8874d;
-  --tj-read-gold-lt-default: #c6a667;
-  --tj-read-gold-rgb: 168 135 77;
+  --tj-read-gold-default: #a58e63;
+  --tj-read-gold-lt-default: #c1ad8a;
+  --tj-read-gold-rgb: 165 142 99;
 
   /* The reader's recurring card and plate gradients (bordered inset panels,
      photo placeholders). Structural chrome, not art direction, so they follow
@@ -586,12 +773,12 @@
      panels read as the same material as the rest of the site, not a
      darker near-miss cousin. Update these in lockstep with the tea dark
      values if those change. */
-  --admin-bg:           #22201c;  /* = --tea-bg */
+  --admin-bg:           #1d1b18;  /* = --tea-bg */
   --admin-surface:      #322e29;  /* = --tea-surface */
   --admin-elevated:     #423d36;  /* = --tea-elevated (hover / active) */
   --admin-input-bg:     #4d473e;  /* one notch above elevated so inputs read raised, same warm family */
-  --admin-border:       rgb(168 135 77 / 0.14);  /* = --tea-border (gold-tinted, not cream) */
-  --admin-border-hover: rgb(168 135 77 / 0.24);
+  --admin-border:       rgb(165 142 99 / 0.14);  /* = --tea-border (gold-tinted, not cream) */
+  --admin-border-hover: rgb(165 142 99 / 0.24);
   --admin-text:         #ede4d4;  /* = --tea-text */
   --admin-text-sec:     #ddd2bd;  /* = --tea-text-sec */
   --admin-text-dim:     #b3a283;  /* = --tea-text-dim (raised above AA for outdoor legibility) */
@@ -826,6 +1013,14 @@ body {
   font-weight: 600;
 }
 
+/* Curate's Sample and Order choices (curate-directions.css): the secondary
+   button drawn as a slim hairline outline inside its full tap height. */
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buy .btn-secondary { min-height: var(--tap-min); padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; font-family: var(--font-sans); font-size: var(--fs-ui-12); font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--tea-text-sec); }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buy .btn-secondary::before,
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buy .btn-secondary::after { content: none; }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buy .btn-secondary > span { display: flex; align-items: center; justify-content: center; width: 100%; height: var(--cc-chrome); border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buy .btn-secondary[aria-pressed='true'] > span { background: var(--tea-accent-sub); color: var(--tea-gold-lt); }
+
 /* chip: a small outlined toggle. On by the same signals as a tab. */
 .btn-chip {
   height: var(--control-h-sm);
@@ -857,6 +1052,10 @@ body {
 /* Sizes */
 .btn-sm { height: var(--control-h-sm); padding: 0 var(--btn-pad-x-sm); font-size: var(--fs-button-sm); }
 .btn-lg, .btn-primary-lg { height: var(--control-h-lg); padding: 0 var(--btn-pad-x-lg); font-size: var(--fs-button-lg); }
+/* .btn-face: the visible face of a button whose 44px touch area is the wrapper
+   around it (a .tap-target button or link holding this span), so the face can
+   stay at its own height on a touch screen. */
+.btn-face { min-height: 0; }
 .btn-icon.btn-sm { width: var(--control-h-sm); padding: 0; }
 .btn-icon.btn-lg { width: var(--control-h-lg); padding: 0; }
 
@@ -902,7 +1101,9 @@ body {
 /* Source: the same compact controls and spacing from phone to laptop. */
 .curate-screen-nav { display: flex; min-height: var(--tap-min); align-items: center; padding-inline: var(--space-1); }
 .curate-screen-tabs {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) max-content;
+  /* The three screens share the row; Samples and Fair sit after them on the
+     same line, never wrapping onto a second. */
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: column; grid-auto-columns: max-content;
   flex: 1; min-width: 0; max-width: calc(var(--space-12) * 8); align-items: center;
 }
 .curate-screen-tabs .curate-compact-chrome { padding-inline: var(--space-1); gap: var(--space-1); white-space: nowrap; }
@@ -959,8 +1160,54 @@ body {
 .bottom-nav-bar .bottom-nav-word, .bottom-nav-bar .bottom-nav-menu, .bottom-nav-bar .bottom-nav-account, .bottom-nav-bar .bottom-nav-center { min-inline-size: 0; }
 .bottom-nav-word::after { content: ''; position: absolute; inset-block: 0; inset-inline: calc(var(--space-2) * -1.25); }
 .bottom-nav-spacer { display: block; flex: 1 1 0; min-inline-size: 0; }
-@media (max-width: 359px) {
-  .bottom-nav-bar { inset-inline: var(--space-1); }
+/* Where the capsule rests (Adrian, 2026-11-30: "fit on the iPhone
+   aesthetic"). On a phone with a home indicator it sits low, just clear of
+   the indicator, and a little in from the sides, so it floats inside the
+   screen's own rounded corners the way the system's bars do. Phones without
+   one keep the 12px it always had. Everything docked to it reads these two.
+   --vv-lift is how much of the foot Safari's toolbar is covering when iOS
+   leaves fixed bars under it (useBottomBarLift, src/lib/useKeyboardInset.ts);
+   0 everywhere else, so the bars rest exactly where they always did. */
+:root {
+  --bottom-nav-floor: calc(max(12px, calc(env(safe-area-inset-bottom, 0px) - 16px)) + var(--vv-lift, 0px));
+  --bottom-nav-side: 0.625rem;
+  /* The capsule's own height, stated once so what sits with it can match it. */
+  --bottom-nav-h: 52px;
+  /* The capsule's corner: half its height. */
+  --bottom-nav-cap-r: calc(var(--bottom-nav-h) / 2);
+  /* The bottom bar's upper storey on a phone (Adrian, 2026-12-07, "Dark
+     upper storey"): a shop page's order line, sitting
+     on the capsule as one object at its full width, in the price list's dark
+     ground. h: the storey at rest (one tap target tall, plus its keyline).
+     top: from the screen's foot to the top of the storey. --order-dock-h is
+     the order bar's measured height (ProductDetailLayout), which grows while
+     the price list is open. */
+  --nav-storey-h: calc(var(--tap-min) + 2 * var(--border-w));
+  /* The air between the upper bar and the navigation capsule. */
+  --nav-storey-gap: var(--space-2);
+  --nav-storey-top: calc(var(--bottom-nav-floor) + var(--bottom-nav-h) + var(--nav-storey-gap) + var(--order-dock-h, var(--nav-storey-h)));
+  /* The site footer's last line ends above the storey. */
+  --nav-storey-footer-pad: calc(clamp(28px, 4vw, 40px) + var(--nav-storey-top));
+  /* The upper bar's shadow reaches only upward, so it never washes over the
+     capsule below. */
+  --nav-storey-shadow: 0 -8px 24px -10px rgb(var(--tea-shadow-rgb) / 0.45);
+  /* Add fills the storey's right end; a little more air on the corner side. */
+  --nav-storey-add-pad: var(--space-4);
+  --nav-storey-add-pad-end: calc(var(--space-4) + var(--space-1));
+  /* The price list's ground, on the bar and in the catalogue popup: solid
+     enough that no line of the page reads through it. */
+  --commerce-price-ground: rgb(9 8 7 / 0.96);
+  /* The fade behind the bottom bars on a phone: how far above the highest
+     bar it starts. */
+  --edge-fade-reach: var(--space-6);
+}
+@media (max-width: 374px) {
+  :root { --nav-storey-add-pad: var(--space-3); --nav-storey-add-pad-end: var(--space-4); }
+}
+@media (max-width: 374px) { :root { --bottom-nav-side: 0.375rem; } }
+@media (max-width: 359px) { :root { --bottom-nav-side: var(--space-1); } }
+@media (min-width: 390px) {
+  :root { --bottom-nav-side: max(0.625rem, calc(env(safe-area-inset-bottom, 0px) / 2)); }
 }
 /* The Launch 4 words (HOME_BAR_OPEN) are longer: one size smaller under 340px
    wide, Adrian's call of 2026-11-26. The shape of the bar stays the same. */
@@ -971,4 +1218,50 @@ body {
   .bottom-nav-label { font-size: var(--fs-ui-15); }
   .bottom-nav-menu { padding-left: calc(var(--space-3) + var(--space-1) / 2); }
   .bottom-nav-account { padding-right: calc(var(--space-3) + var(--space-1) / 2); }
+}
+
+/* ═══ Tea tags (print measures) ═══
+   Curate's printed tea tag, Clean 2, Side (Adrian, 2026-12-03): 38 x 17 mm,
+   80 to an A4 sheet. Every length is a real millimetre and every type size a
+   real point, so the screen preview is what the printer lays down. The tag
+   prints black on white whatever the site's theme. Read by
+   src/samples/teaTags.css and by FitText in SampleLabelSheet.tsx. */
+:root {
+  --tag-wide: 38mm;
+  --tag-tall: 17mm;
+  --tag-qr: 12.5mm;            /* 25 squares of 0.5 mm */
+  --tag-edge: 2.25mm;          /* the QR's quiet zone, the tag's one margin */
+  --tag-code-gap: 0.9mm;       /* between the name and the code */
+  --tag-ink: black;
+  --tag-paper: white;
+  --tag-lead-name: 1.14;
+  --tag-lead-code: 1;
+  /* Type sizes in points. The whole name always prints: it shrinks a quarter
+     point at a time until it fits, never cut. The code is the tag's handle
+     ("this is how I refer to it", Adrian, 2026-12-03): large and heavy so it
+     reads at arm's length, smaller only when a long code needs the width. */
+  --tag-name-largest: 7.5;
+  --tag-name-smallest: 3.5;
+  --tag-code-largest: 10;
+  --tag-code-smallest: 7;
+  --tag-weight-name: 600;
+  --tag-weight-code: 800;
+  /* The A4 sheet: 5 across, 16 down, cut marks in the margin only. */
+  --tag-page-wide: 210mm;
+  --tag-page-tall: 297mm;
+  --tag-page-left: 10mm;
+  --tag-page-top: 12.5mm;
+  --tag-cut-long: 3mm;
+  --tag-cut-thin: 0.1mm;
+  --tag-cut-off: 2mm;          /* from the tag edge to the mark */
+}
+
+/* ═══ Fair capture ═══
+   The phone screen for samples at a tea fair (src/components/curate/fair/):
+   the bag code written over the camera, the round shutter, the kind chips. */
+:root {
+  --fair-code: 96px;
+  --fair-shutter: 96px;
+  --fair-side-button: 88px;
+  --fair-chip-h: 48px;
 }

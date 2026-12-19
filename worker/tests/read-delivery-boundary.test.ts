@@ -51,7 +51,7 @@ describe('Read delivery, verified at the API', () => {
 
   it('allows public paths, refuses unknown paths and unpublished paths', async () => {
     const db = database();
-    for (const [path, status] of [['/read/ritual', 204], ['/read/rock-remembers', 404], ['/read/unknown', 404]] as const) {
+    for (const [path, status] of [['/read/porcelain-and-tea', 204], ['/read/rock-remembers', 404], ['/read/unknown', 404]] as const) {
       const response = await request(db, `/api/read/access?path=${encodeURIComponent(path)}`);
       expect(response.status).toBe(status);
       privateResponse(response);

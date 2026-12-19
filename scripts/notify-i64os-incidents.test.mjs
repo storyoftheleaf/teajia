@@ -27,6 +27,16 @@ test('notification contains only compact changed count, severity totals, deploym
   assert.equal(message.includes('upstream_not_configured'), false);
 });
 
+test('queue path may name the branch the queue is kept on', () => {
+  const message = buildIncidentNotification({
+    changedCount: 1,
+    incidents,
+    deployment: 'dc846603',
+    repositoryPath: 'incident-queue:ops/incidents/OPEN.md',
+  });
+  assert.ok(message.endsWith('Queue: `incident-queue:ops/incidents/OPEN.md`'));
+});
+
 test('notifier is a no-op when endpoint or token is not configured', async () => {
   let calls = 0;
   const result = await notifyI64OS({ message: 'safe', endpoint: '', token: '', fetchImpl: async () => { calls += 1; } });

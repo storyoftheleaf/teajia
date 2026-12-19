@@ -13,18 +13,18 @@ describe('a refused shop opening', () => {
     expect(refusal).toEqual({
       message: 'Add a published payment method before opening the shop, so customers have somewhere to pay.',
       fix: 'Add a public payment method',
-      route: '/account/profile',
+      route: '/account/settings#your-page',
     });
   });
 
   it('separates an unpublished profile from a missing method, since they are fixed differently', () => {
     expect(storeOpeningRefusal(new ApiError('Publish your Tea Master profile first.', 409, {
       code: 'store_recipient_profile_unpublished',
-    }))).toMatchObject({ fix: 'Publish your host profile', route: '/account/profile' });
+    }))).toMatchObject({ fix: 'Publish your host profile', route: '/account/settings#your-page' });
 
     expect(storeOpeningRefusal(new ApiError('This store has no tea master to be paid.', 409, {
       code: 'store_has_no_payment_recipient',
-    }))).toMatchObject({ fix: 'Create your host profile', route: '/account/profile' });
+    }))).toMatchObject({ fix: 'Create your host profile', route: '/account/settings#your-page' });
   });
 
   it('reads the named gap when no code came back', () => {

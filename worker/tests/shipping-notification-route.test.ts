@@ -26,7 +26,9 @@ describe('shipping quote save notifications',()=>{
  it('requests only the shipping balance after tea was paid, without allocating stock twice',async()=>{
   const f=await fixture();expect((await f.request('/api/invoices/'+f.id+'/payments',{amount_usd:14,method_label:'Test tea payment'},true)).status).toBe(201);
   const stock=f.db.sqlite.prepare("SELECT stock_grams FROM products WHERE id='tea'").get()!.stock_grams;
-  await f.quote(8);expect(f.messages).toHaveLength(1);expect(f.messages[0].body.text).toContain('Total remaining balance: USD 8.00');
+  // Recording the tea payment tells the buyer it arrived; the quote is the second mail.
+  expect(f.messages).toHaveLength(1);expect(f.messages[0].body.subject).toContain('payment received');
+  await f.quote(8);expect(f.messages).toHaveLength(2);expect(f.messages[1].body.text).toContain('Total remaining balance: USD 8.00');
   expect(f.db.sqlite.prepare("SELECT stock_grams FROM products WHERE id='tea'").get()!.stock_grams).toBe(stock);
  });
  it('does not resend unchanged quotes, but a revised quote creates its own request',async()=>{const f=await fixture();await f.quote(8);await f.quote(8);expect(f.messages).toHaveLength(1);await f.quote(9);expect(f.messages).toHaveLength(2);expect(f.db.sqlite.prepare('SELECT shipping_quote_revision FROM invoices WHERE id=?').get(f.id)!.shipping_quote_revision).toBe(2);});

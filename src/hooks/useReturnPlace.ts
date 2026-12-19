@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { restoreWindowScroll } from '../lib/restoreWindowScroll';
 
 const KEY = 'teajia.returnPlace';
 
@@ -24,7 +25,7 @@ export function useReturnPlace(ready: boolean): void {
       if (!held || held.path !== window.location.pathname) return;
       window.sessionStorage.removeItem(KEY);
       const y = Number(held.y);
-      if (y > 0) window.requestAnimationFrame(() => window.scrollTo({ top: y }));
+      if (y > 0) return restoreWindowScroll(y);
     } catch { /* stay at the top */ }
   }, [ready]);
 }

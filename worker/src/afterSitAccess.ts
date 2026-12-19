@@ -1,3 +1,4 @@
+import { carrySeatContact } from './seatKeep';
 import { serveGuestBook } from './sessionGuestBook';
 import {
   reviewGuestBookPhotos, saveGuestBookEntryWithPhoto, serveGuestBookPhotos, serveOwnerGuestBookPhoto,
@@ -10,11 +11,13 @@ import { findPartyLink, findPartyRecap, issuePartyLink, revokePartyLinks, serveP
 import { approvedSeatSourceSql, attendeeIdentitySql } from './seatRequest';
 import { servedTeasOf } from './publicSessions';
 import type { PublicProductReader } from './sessionTeas';
-import { readableArticleFor } from './eventDomain';
+import { shownReadingFor } from './eventDomain';
 import { firstTableOpen } from '../../src/lib/firstTable';
 import { anyoneHostsOpen } from '../../src/lib/anyoneHosts';
 import { keptSessionTeaIds, keepSessionTea } from './chestKeep';
 import { journalTeasOf } from './sessionTasting';
+import { broughtTeasFor } from './gatheringPourers';
+import { sitDoors } from './sitDoors';
 
 type AfterSitEnv = { DB: D1Database; ATLAS_BUCKET?: R2Bucket; FIRST_TABLE_OPEN?: string; ANYONE_HOSTS_OPEN?: string };
 type LinkInput = GuestBookPhotoInput & { credential?: unknown; note?: unknown; photo?: unknown; teaId?: unknown; publicRecap?: unknown };
@@ -81,6 +84,76 @@ export function findEligibleSeat(db: D1Database, credentialHash: string) {
   ).bind(credentialHash).first<{
     id: string; title: string; event_date: string; account_id: string; host_note: string | null; teas_json: string;
   }>();
+}
+
+/** Another verified account already answers to the seat's email (bind: the caller's user id, or null). */
+const seatEmailHeldElsewhere = `NULLIF(trim(a.email), '') IS NOT NULL AND EXISTS (
+  SELECT 1 FROM users holder WHERE holder.email_verified_at IS NOT NULL
+    AND lower(trim(holder.email)) = lower(trim(a.email)) AND holder.id IS NOT ?)`;
+
+/**
+ * Who holds the seat behind a thank-you link, as the caller sees it:
+ * 'yours' when it is linked to the caller, 'taken' when another account holds
+ * it (linked, or answering to the seat's email), 'open' when nobody does. A
+ * guest who asked for her seat with a name and a WhatsApp number holds an
+ * open seat, and the thank-you link is her proof of it.
+ */
+export type AfterSitSeatHolder = 'yours' | 'taken' | 'open';
+
+async function seatBehindLink(db: D1Database, credentialHash: string, userId: string | null) {
+  const seat = await db.prepare(
+    `SELECT a.id, a.event_id, a.account_id, a.user_id, a.full_name,
+        CASE WHEN ${seatEmailHeldElsewhere} THEN 1 ELSE 0 END AS email_held
+     FROM after_sit_live_access l
+     JOIN event_attendees a ON a.id = l.attendee_id AND a.event_id = l.event_id AND a.account_id = l.account_id
+     ${eventJoins}
+     WHERE l.credential_hash = ? AND l.expires_at > unixepoch() AND ${guestSeat}`,
+  ).bind(userId, credentialHash).first<{
+    id: string; event_id: string; account_id: string; user_id: string | null; full_name: string | null; email_held: number;
+  }>();
+  if (!seat) return null;
+  const holder: AfterSitSeatHolder = userId && seat.user_id === userId ? 'yours'
+    : seat.user_id || Number(seat.email_held) === 1 ? 'taken' : 'open';
+  return { ...seat, holder };
+}
+
+/**
+ * The guest's own "keep this sit": the thank-you link proves this one seat, so
+ * a seat nobody holds yet is linked to the account the guest signed into. Only
+ * on her request, never over a seat another account holds, once (a second
+ * call is a no-op), and written to the activity log.
+ */
+export async function linkAfterSitSeat(db: D1Database, credentialHash: string, userId: string):
+  Promise<{ status: 200 | 404 | 409; body: Record<string, unknown> }> {
+  const seat = await seatBehindLink(db, credentialHash, userId);
+  if (!seat) return { status: 404, body: { error: 'This after-sit link is unavailable.' } };
+  if (seat.holder === 'yours') return { status: 200, body: { seat: 'yours' } };
+  if (seat.holder === 'taken') return { status: 409, body: { error: 'This seat is kept in another account.' } };
+  const second = await db.prepare(
+    `SELECT 1 AS held FROM event_attendees WHERE event_id = ? AND account_id = ? AND user_id = ? AND id <> ?`,
+  ).bind(seat.event_id, seat.account_id, userId, seat.id).first();
+  if (second) return { status: 409, body: { error: 'This account already holds a seat at this sit.' } };
+
+  const linked = await db.prepare(
+    `UPDATE event_attendees AS a SET user_id = ?
+     WHERE a.id = ? AND a.event_id = ? AND a.account_id = ? AND a.user_id IS NULL AND NOT (${seatEmailHeldElsewhere})`,
+  ).bind(userId, seat.id, seat.event_id, seat.account_id, userId).run();
+  if (!linked.meta?.changes) {
+    const again = await seatBehindLink(db, credentialHash, userId);
+    return again?.holder === 'yours'
+      ? { status: 200, body: { seat: 'yours' } }
+      : { status: 409, body: { error: 'This seat is kept in another account.' } };
+  }
+  await db.batch([
+    db.prepare(
+      `INSERT INTO activity_logs (id, action, details, user_email, entity_type, entity_id, account_id)
+       VALUES (?, 'AFTER_SIT_SEAT_LINKED', ?, (SELECT email FROM users WHERE id = ?), 'event_attendee', ?, ?)`,
+    ).bind(crypto.randomUUID(), JSON.stringify({ event_id: seat.event_id, user_id: userId, via: 'thank-you link' }),
+      userId, seat.id, seat.account_id),
+    // A new account from an email code has no name or number yet: the ones she gave for her seat.
+    ...carrySeatContact(db, seat.id, userId),
+  ]);
+  return { status: 200, body: { seat: 'yours' } };
 }
 
 /**
@@ -164,9 +237,32 @@ export function afterSitRoutes<E extends AfterSitEnv>(deps: Deps<E>): [string, s
     return privateResponse(await issuePartyLink(env.DB, host.accountId, eventId, attendeeId, body));
   };
 
-  const recap = withLink(async (request, env, hash) => {
-    const seat = await findEligibleSeat(env.DB, hash) ?? await findPartyRecap(env.DB, hash);
+  // The guest's own seat link (/m/<token>) after the sit: the seat's secret
+  // proves the guest, so it opens the same after-sit page a host's thank-you
+  // link does, for a seat the host marked as come to a finished sit. Anything
+  // else answers as unavailable and the seat page shows its own ending.
+  const fromSeat: Handler<E> = async (request, env, { token }) => {
+    const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+    const ipLimited = await deps.limit(request, env, `ip:${ip}`);
+    if (ipLimited) return privateResponse(ipLimited);
+    if (typeof token !== 'string' || token.length < 8 || token.length > 200) return unavailable();
+    // Each call adds a link beside the seat's others, so one seat link is limited on its own too.
+    const seatLimited = await deps.limit(request, env, `seat:${await hashAfterSitCredential(token)}`);
+    if (seatLimited) return privateResponse(seatLimited);
+    const seat = await env.DB.prepare(
+      `SELECT a.id, a.event_id, a.account_id FROM event_attendees a ${eventJoins}
+        WHERE a.magic_token = ? AND ${guestSeat}`,
+    ).bind(token).first<{ id: string; event_id: string; account_id: string }>();
     if (!seat) return unavailable();
+    const issued = await issueAfterSitLink(env.DB, { attendeeId: seat.id, eventId: seat.event_id, accountId: seat.account_id });
+    return issued ? json(issued) : unavailable();
+  };
+
+  const recap = withLink(async (request, env, hash) => {
+    const ownSeat = await findEligibleSeat(env.DB, hash);
+    const seat = ownSeat ?? await findPartyRecap(env.DB, hash);
+    if (!seat) return unavailable();
+    const userId = deps.optionalUser ? await deps.optionalUser(request, env) : null;
     const { id, title, event_date, account_id, host_note, teas_json } = seat;
     const teas = JSON.parse(teas_json) as RecapTea[];
 
@@ -182,19 +278,28 @@ export function afterSitRoutes<E extends AfterSitEnv>(deps: Deps<E>): [string, s
     ]);
     const paths = new Map(resolved.map(tea => [tea.id, 'href' in tea ? tea.href ?? null : null]));
     for (const tea of teas) tea.path = paths.get(tea.id) ?? null;
-    const reading = extra?.reading_article_id ? await readableArticleFor(env.DB, account_id, extra.reading_article_id) : null;
+    const reading = extra?.reading_article_id ? await shownReadingFor(env.DB, account_id, extra.reading_article_id) : null;
     const body: Record<string, unknown> = {
       event: { id, title, event_date }, host_note, teas,
       playlist_url: extra?.playlist_url ?? null,
       reading: reading ? { slug: reading.slug, title: reading.title } : null,
     };
+    // The same teas as the shop's own rows (year, type, place, price and the
+    // tea's page), as the sit link and the public recap show them.
+    // And the teas pourers brought, each with who brought it and, when offered, its price (gatheringPourers.ts).
+    const brought = await broughtTeasFor(env.DB, id);
+    // Where this sit leads on: the host's published page, the public recap when
+    // there is one, the shown tea space. Public facts only, and never who else came.
+    Object.assign(body, await sitDoors(env.DB, { id, account_id }));
+    if (resolved.length > 0 || brought.length > 0) body.served = [...resolved, ...brought];
     // J8: a tasting's recap offers to add notes written on paper, one journal link per tea that has a record.
     // Launch 3 only (A3): with its switch off no recap is a tasting.
     body.is_tasting = anyoneHostsOpen(env) && Number(extra?.is_tasting) === 1;
     if (body.is_tasting) body.journal_teas = await journalTeasOf(env.DB, account_id, id);
+    // Who holds the seat, so the page can offer to keep the sit in an account (a party link has no seat of its own).
+    if (ownSeat) body.seat = (await seatBehindLink(env.DB, hash, userId))?.holder ?? 'taken';
     if (firstTableOpen(env)) {
       body.thanks_ref = await thanksRefFor(env.DB, id, account_id);
-      const userId = deps.optionalUser ? await deps.optionalUser(request, env) : null;
       if (userId) {
         const kept = await keptSessionTeaIds(env.DB, userId, id);
         for (const tea of teas) tea.kept = kept.has(tea.id);
@@ -214,6 +319,15 @@ export function afterSitRoutes<E extends AfterSitEnv>(deps: Deps<E>): [string, s
       userId: actor.userId, credentialHash, teaId: body.teaId, readPublic: deps.readPublic?.(env),
     });
     return item ? json({ item }) : unavailable();
+  });
+
+  // POST /api/after-sit/claim { credential }: the signed-in guest keeps this
+  // sit in her account. The link proves the seat; linkAfterSitSeat decides.
+  const claimSeat = withLink(async (request, env, credentialHash) => {
+    const actor = await deps.requireUser(request, env);
+    if ('error' in actor) return privateResponse(actor.error);
+    const { status, body } = await linkAfterSitSeat(env.DB, credentialHash, actor.userId);
+    return json(body, status);
   });
 
   const setup = withLink(async (request, env, credentialHash, { action }) => {
@@ -311,7 +425,9 @@ export function afterSitRoutes<E extends AfterSitEnv>(deps: Deps<E>): [string, s
     ['DELETE', '/api/admin/events/:eventId/after-sit/:attendeeId', manage],
     ['POST', '/api/admin/events/:eventId/after-sit/:attendeeId/party', partyLink],
     ['POST', '/api/after-sit/recap', recap],
+    ['POST', '/api/rsvp/:token/after-sit', fromSeat],
     ['POST', '/api/after-sit/keep-tea', keepTea],
+    ['POST', '/api/after-sit/claim', claimSeat],
     ['POST', '/api/after-sit/setup', setup],
     ['POST', '/api/after-sit/guest-book', guestBook],
     ['POST', '/api/after-sit/gallery', gallery],

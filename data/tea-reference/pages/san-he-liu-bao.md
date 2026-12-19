@@ -5,6 +5,7 @@ kind: named_tea
 label: San He Liu Bao
 native_name: 三鹤六堡茶
 parent: none
+class: liu-bao
 visibility: public
 source_ids:
   - mofcom-three-cranes

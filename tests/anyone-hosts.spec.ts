@@ -35,6 +35,7 @@ import { join } from 'node:path';
 import type { Browser, BrowserContext, Page } from '@playwright/test';
 import { expect, stubBrowserServices, test } from './fixtures';
 import { endTheTable, ensureEditorialSteward, publishPeopleProfile } from './helpers/anyoneHostsSetup';
+import { expectTableSet, openDoors, writeTableCard } from './helpers/tableCard';
 
 const ON_URL = process.env.ANYONE_ON_URL ?? 'http://127.0.0.1:7861';
 const OFF_URL = process.env.ANYONE_OFF_URL ?? 'http://127.0.0.1:7862';
@@ -170,13 +171,9 @@ function tableDay(offset: number) {
 async function makeTable(page: Page, date: string, options: { time?: string; seats?: number; name?: string; door?: RegExp } = {}) {
   await page.goto('/account/host');
   await expect(page.getByRole('heading', { level: 1, name: 'Host a table' })).toBeVisible();
-  await page.locator('input[name=date]').fill(date);
-  await page.locator('input[name=time]').fill(options.time ?? '19:00');
-  if (options.seats) await page.locator('input[name=seats]').fill(String(options.seats));
-  if (options.name) await page.locator('input[name=name]').fill(options.name);
-  if (options.door) await page.getByRole('radio', { name: options.door }).check();
+  await writeTableCard(page, { date, time: options.time, seats: options.seats, name: options.name, door: options.door });
   await page.getByRole('button', { name: 'Make the table' }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Your table is ready' })).toBeVisible();
+  await expectTableSet(page);
   const link = await page.getByLabel('Table link').inputValue();
   const href = await page.getByRole('link', { name: 'Open the table’s page' }).getAttribute('href');
   const id = decodeURIComponent((href ?? '').split('/').pop() ?? '');
@@ -223,14 +220,15 @@ async function askForSeat(
   const guest = await newPerson(browser, size);
   if (options.as) await signIn(guest.page, options.as[0], options.as[1]);
   await guest.page.goto(path);
-  await guest.page.getByRole('button', { name: options.open }).click();
-  const sheet = guest.page.getByRole('dialog');
+  // The ask sits on the invitation itself (the pass, 2026-12-02); `open` names the old door.
+  void options.open;
+  const sheet = guest.page.getByTestId('pass-ask');
   await sheet.getByLabel('Your name').fill(options.name);
   // A signed-in guest keeps the email their account gives (that is what ties the seat to the account);
   // anyone else leaves a WhatsApp number.
   if (!options.as) {
     await sheet.getByRole('button', { name: 'WhatsApp', exact: true }).click();
-    await sheet.getByLabel('Country code').fill('+62');
+    await sheet.getByLabel('Country', { exact: true }).selectOption('ID');
     await sheet.getByLabel('WhatsApp number').fill(options.phone);
   }
   const sent = guest.page.waitForResponse(r => /\/api\/events\/[^/]+\/rsvp$/.test(r.url()) && r.request().method() === 'POST');
@@ -296,7 +294,7 @@ for (const size of SIZES) {
           await host.page.goto('/');
           const plate = host.page.getByRole('link', { name: /^Host a table/ });
           await expect(plate).toHaveCount(1);
-          await expect(plate.getByText('Free to host, and your record is yours.', { exact: true })).toBeVisible();
+          await expect(plate.getByText('A table of your own, in a space you choose.', { exact: true })).toBeVisible();
           await assertNoOverflow(host.page, 'Home');
           await plate.click();
           await expect(host.page).toHaveURL(/\/account\/host$/);
@@ -318,11 +316,12 @@ for (const size of SIZES) {
         await check(host, 'only the by-request door', `1-${tag}`, async () => {
           await host.page.goto('/account/host');
           await expect(host.page.getByRole('heading', { level: 1, name: 'Host a table' })).toBeVisible();
-          const doors = await host.page.locator('input[name=door]').evaluateAll(nodes => nodes.map(node => (node as HTMLInputElement).value));
+          const ways = await openDoors(host.page);
+          const doors = await ways.locator('[data-door]').evaluateAll(nodes => nodes.map(node => (node as HTMLElement).dataset.door));
           expect(doors, 'the doors offered').toEqual(['request']);
-          await expect(host.page.getByLabel('Anyone with the link has a seat')).toHaveCount(0);
+          await expect(host.page.getByRole('radio', { name: 'Anyone with the link has a seat' })).toHaveCount(0);
           await expect(host.page.getByText('People on Teajia can find it')).toHaveCount(0);
-          await expect(host.page.getByRole('radio', { name: 'I say yes to each guest' })).toBeChecked();
+          await expect(ways.getByRole('radio', { name: 'I say yes to each guest' })).toBeChecked();
         });
 
         let t1: Table | undefined;
@@ -362,8 +361,8 @@ for (const size of SIZES) {
             expect(answer.status(), 'the public answer').toBe(200);
             expectNoWayInAnswer(await answer.text(), `/api/events/${t1!.slug}/public`);
             await expectNoWay(stranger0.page);
-            await expect(stranger0.page.getByRole('button', { name: 'Request your seat' })).toBeVisible();
-            await expect(stranger0.page.getByTestId('session-host')).toHaveText(/Hosted by Joss/);
+            await expect(stranger0.page.getByTestId('pass-ask')).toBeVisible();
+            await expect(stranger0.page.getByTestId('session-host')).toHaveText(/Joss/);
             // Not a tasting, so the page does not call it one (J13 finding 4).
             await expect(stranger0.page.getByText(/private tasting/i)).toHaveCount(0);
             await assertNoOverflow(stranger0.page, 'public page');
@@ -705,7 +704,7 @@ for (const size of SIZES) {
         });
         await signIn(host.page, stranger!.email, PASSWORD);
         await check(host, 'the host sees nothing of it', `6-${tag}`, async () => {
-          for (const path of [`/account/host/${plain!.id}`, `/account/host/${plain!.id}?part=after`, '/account/host', '/account/journey']) {
+          for (const path of [`/account/host/${plain!.id}`, `/account/host/${plain!.id}?part=after`, '/account/host', '/account/sits']) {
             await host.page.goto(path);
             await host.page.waitForLoadState('networkidle');
             const body = await host.page.locator('body').innerText();
@@ -767,13 +766,11 @@ for (const size of SIZES) {
         });
         await check(late, 'no new seat: a new guest cannot ask', `7-${tag}`, async () => {
           await late.page.goto(plain!.path);
-          const door = late.page.getByRole('button', { name: /Request your seat|Join the waitlist/ });
-          if (await door.count() === 0) return; // no door offered is an answer too
-          await door.click();
-          const sheet = late.page.getByRole('dialog');
+          const sheet = late.page.getByTestId('pass-ask');
+          if (await sheet.count() === 0) return; // no door offered is an answer too
           await sheet.getByLabel('Your name').fill(`Late Guest ${RUN}${tag}`);
           await sheet.getByRole('button', { name: 'WhatsApp', exact: true }).click();
-          await sheet.getByLabel('Country code').fill('+62');
+          await sheet.getByLabel('Country', { exact: true }).selectOption('ID');
           await sheet.getByLabel('WhatsApp number').fill('81399900011');
           const sent = late.page.waitForResponse(r => /\/api\/events\/[^/]+\/rsvp$/.test(r.url()) && r.request().method() === 'POST');
           await sheet.getByRole('button', { name: /^(Request my seat|Join the waitlist)/ }).click();
@@ -867,7 +864,7 @@ for (const size of SIZES) {
         let sitPath = '';
         await check(old, 'set up: an old private sit on the old door', `9-${tag}`, async () => {
           await signIn(old.page, stranger!.email, PASSWORD, OFF_URL);
-          await old.page.goto(`${OFF_URL}/account/journey`);
+          await old.page.goto(`${OFF_URL}/account/sits`);
           await old.page.getByRole('button', { name: 'Start a sit' }).click();
           await expect(old.page.getByRole('heading', { name: 'Tea sit' })).toBeVisible();
           sitPath = new URL(old.page.url()).pathname;
@@ -899,9 +896,9 @@ for (const size of SIZES) {
         try {
           await signIn(now.page, stranger!.email, PASSWORD);
           await check(now, 'Journey lists the old sit beside the new tables', `9-${tag}`, async () => {
-            await now.page.goto('/account/journey');
+            await now.page.goto('/account/sits');
             const section = now.page.locator('section[aria-labelledby="member-sits-title"]');
-            await expect(section.getByRole('heading', { name: 'Sits and tables' })).toBeVisible();
+            await expect(section.getByRole('heading', { name: 'Tables', exact: true })).toBeVisible();
             const list = section.getByTestId('journey-sits-and-tables');
             await expect(list.getByRole('listitem')).toHaveCount(1 + 4);
             for (const table of [t1, tasting, plain, open]) {
@@ -911,9 +908,9 @@ for (const size of SIZES) {
           });
           await check(now, 'the old sit opens where it always did, unchanged', `9-${tag}`, async () => {
             const { oldSit } = readShared(w);
-            await now.page.goto('/account/journey');
+            await now.page.goto('/account/sits');
             await now.page.locator(`a[href$="/sits/${oldSit!.id}"]`).click();
-            await expect(now.page).toHaveURL(new RegExp(`/account/journey/sits/${oldSit!.id}$`));
+            await expect(now.page).toHaveURL(new RegExp(`/account/sits/${oldSit!.id}$`));
             await expect(now.page.getByRole('link', { name: 'View public recap' })).toBeVisible();
             await assertNoOverflow(now.page, 'the old sit');
           });
@@ -957,7 +954,7 @@ for (const size of SIZES) {
           await person.page.goto(`${OFF_URL}/`);
           await person.page.waitForLoadState('networkidle');
           await expect(person.page.getByRole('link', { name: /^Host a table/ })).toHaveCount(0);
-          await expect(person.page.getByText('Free to host, and your record is yours.')).toHaveCount(0);
+          await expect(person.page.getByText('A table of your own, in a space you choose.')).toHaveCount(0);
         });
         await check(person, 'the hosting answer gives no door and no table can be made', `10-${tag}`, async () => {
           const answer = await api(person.page, '/api/me/hosting', { base: OFF_URL });
@@ -966,9 +963,9 @@ for (const size of SIZES) {
           expect(made.status, `making a table with Launch 3 closed: ${made.text}`).toBeGreaterThanOrEqual(400);
         });
         await check(person, 'Journey is the old Journey: private sits and Start a sit', `10-${tag}`, async () => {
-          await person.page.goto(`${OFF_URL}/account/journey`);
+          await person.page.goto(`${OFF_URL}/account/sits`);
           const section = person.page.locator('section[aria-labelledby="member-sits-title"]');
-          await expect(section.getByRole('heading', { name: 'Private sits' })).toBeVisible();
+          await expect(section.getByRole('heading', { name: 'Private tables' })).toBeVisible();
           await expect(section.getByRole('button', { name: 'Start a sit' })).toBeVisible();
           await expect(section.getByRole('link', { name: 'Host a table' })).toHaveCount(0);
           await assertNoOverflow(person.page, 'old Journey');

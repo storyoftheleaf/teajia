@@ -16,12 +16,12 @@ export const SERVICE_GUIDANCE: Record<ServiceKey, {
   unsureAdvice: string;
 }> = {
   design: {
-    title: 'Tea House Design & Curation',
+    title: 'Open a tea space',
     interest: 'Space design or tea integration',
-    intro: 'A tea space can begin with a room, a menu, or a team. Choose what is closest to your situation. Nothing needs to be final yet.',
+    intro: 'A tea space can begin with a room, a sketch, or only the wish. Choose what is closest to your situation. Nothing needs to be final yet.',
     questions: [
       { id: 'startingPoint', prompt: 'Where are you in the process?', options: ['Exploring an idea', 'Planning a new space', 'Improving an existing space', 'Not sure yet'] },
-      { id: 'priority', prompt: 'What needs attention first?', options: ['The room and experience', 'Tea and teaware selection', 'Team training and operations', 'Not sure yet'] },
+      { id: 'priority', prompt: 'What is the space for?', options: ['Many people coming and going', 'Something social', 'Quiet and meditative', 'A mix of these', 'Not sure yet'] },
     ],
     unsureAdvice: 'Start with the people who will share tea there and the kind of welcome you want them to feel. The room, menu, and training can follow from that.',
   },

@@ -56,13 +56,15 @@ test('Stock reference cards resize and persist naming and photos, and continue a
     if (path === '/api/rates') return route.fulfill({ json: [{ currency: 'USD', rate_to_usd: 1 }, { currency: 'Yuan', rate_to_usd: 7 }] });
     if (path === '/api/compass/entries') return route.fulfill({ json: { entries: [] } });
     if (path === '/api/user/favorites') return route.fulfill({ json: { favorites: [] } });
+    // The ledger answers an object; a bare [] has an .entries method and breaks the recent lines.
+    if (path === '/api/stock-ledger') return route.fulfill({ json: { entries: [], total: 0 } });
     return route.fulfill({ json: [] });
   });
 
   await page.setViewportSize({ width: 767, height: 900 });
   // The 26 October card is no longer the phone's Table view (the 8 October list is);
   // the card study address still draws it, so its naming, photos and tasting stay covered.
-  await page.goto('/admin/stock?cardPolish=4');
+  await page.goto('/admin/stock?cardPolish=4&fold=-');
   const row = page.locator('tr[data-product-id="tea-reference"]');
   await expect(row.locator('.stock-record')).toBeVisible({ timeout: 15_000 });
   await expect(row.locator('.stock-record')).toHaveAttribute('data-card-polish', '4');
@@ -70,14 +72,15 @@ test('Stock reference cards resize and persist naming and photos, and continue a
   await page.setViewportSize({ width: 768, height: 900 });
   await expect(row.locator('.stock-record')).toHaveCount(0);
   await expect(page.getByTestId('inventory-column-row')).toBeVisible();
-  await expect(row.locator('[data-stock-column=productName] [data-stock-inline-year]')).toHaveCount(0);
-  await expect(row.locator('[data-stock-column=year]')).toContainText('2004');
+  // The year reads under the tea's name with its house name (Adrian, 2026-11-30), not in a column.
+  await expect(row.locator('[data-stock-column=productName] [data-stock-inline-year]')).toContainText('2004');
+  await expect(row.locator('[data-stock-column=year]')).toHaveCount(0);
   await expect(row.locator('[data-stock-column=stockGrams]')).toHaveCSS('text-align', 'right');
-  await expect(row.getByRole('button', { name: 'House name for Cloud Oolong', exact: true })).toHaveText('Unnamed');
-  const yearWidth = (await row.locator('[data-stock-column=year]').boundingBox())!.width;
+  await expect(row.getByRole('button', { name: 'House name for Cloud Oolong', exact: true })).toHaveText('add a name');
   const stockWidth = (await row.locator('[data-stock-column=stockGrams]').boundingBox())!.width;
-  expect((await row.locator('[data-stock-column=originRegion]').boundingBox())!.width).toBeGreaterThan(Math.max(yearWidth, stockWidth) * 2);
-  await expect(page.getByTestId('inventory-column-row').locator('th')).toHaveText(['Product', 'Type', 'Year', 'Origin', 'Stock', 'Ship $/kg', 'Retail', 'Source', 'Leaf']);
+  // Beside the supplier rail (768px up) Origin folds away below 1024, so the name takes the width.
+  expect((await row.locator('[data-stock-column=productName]').boundingBox())!.width).toBeGreaterThan(stockWidth * 2);
+  await expect(page.getByTestId('inventory-column-row').locator('th', { hasText: /^Year$/ })).toHaveCount(0);
   expect((await page.getByTestId('inventory-column-row').locator('th').last().boundingBox())!.x + (await page.getByTestId('inventory-column-row').locator('th').last().boundingBox())!.width).toBeLessThanOrEqual(768);
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(row.locator('.stock-record')).toBeVisible();
@@ -92,8 +95,9 @@ test('Stock reference cards resize and persist naming and photos, and continue a
   const viewBar = page.getByTestId('inventory-purpose-row');
   await expect(viewBar.getByRole('combobox')).toHaveCount(4);
   await expect(viewBar).not.toContainText('Flagged');
-  await viewBar.getByLabel('Show teas', { exact: true }).selectOption({ label: 'Shop stock' });
-  await expect(viewBar.getByLabel('Show teas', { exact: true })).toHaveValue('default-forsale');
+  // Shop stock moved to the Show switch (Private · Shop · Published); the menu keeps the rest.
+  await viewBar.getByLabel('Show teas', { exact: true }).selectOption({ label: 'Low stock' });
+  await expect(viewBar.getByLabel('Show teas', { exact: true })).toHaveValue('default-low-stock-action');
   await viewBar.getByLabel('Show teas', { exact: true }).selectOption({ label: 'All' });
   await page.getByRole('button', { name: 'View options', exact: true }).click();
   const viewSheet = page.getByRole('dialog', { name: 'View options', exact: true });
@@ -135,8 +139,8 @@ test('Stock reference cards resize and persist naming and photos, and continue a
   await page.getByRole('button', { name: 'Delete tea', exact: true }).click();
   const deleteDialog = page.getByRole('dialog', { name: 'Delete this tea?', exact: true });
   await expect(deleteDialog).toBeVisible();
-  await expect(deleteDialog.getByRole('button', { name: 'Delete permanently', exact: true })).toBeDisabled();
-  await deleteDialog.getByRole('button', { name: 'Cancel', exact: true }).click();
+  await expect(deleteDialog.getByRole('button', { name: 'Delete', exact: true })).toBeEnabled();
+  await deleteDialog.getByRole('button', { name: 'Keep it', exact: true }).click();
   await expect(deleteDialog).toHaveCount(0);
   const nameButton = row.getByRole('button', { name: 'Edit name for Cloud Oolong', exact: true });
   const nameBounds = (await nameButton.boundingBox())!;
@@ -172,9 +176,11 @@ test('Stock reference cards resize and persist naming and photos, and continue a
   await formSheet.getByLabel('Purchase cost · USD', { exact: true }).fill('5');
   await formSheet.getByLabel('Grams this cost bought', { exact: true }).fill('50');
   await expect(formSheet.getByText('On hand: 100 g.', { exact: true })).toBeVisible();
-  await expect(formSheet.locator('dl')).toContainText('$0.34');
-  await expect(formSheet.locator('dl')).toContainText('$120.11');
-  await expect(formSheet.locator('dl')).toContainText('$62.05');
+  // $0.10/g leaf ×3, plus 85 Yuan/kg freight at cost, not tripled (Adrian, 2026-11-27): $0.312/g,
+  // and a per-gram price always rounds up (Adrian, 2026-11-29): $0.32/g.
+  await expect(formSheet.locator('dl')).toContainText('$0.32');
+  await expect(formSheet.locator('dl')).toContainText('$114.24');
+  await expect(formSheet.locator('dl')).toContainText('$59.12');
   for (const width of [320, 390, 740]) {
     await page.setViewportSize({ width, height: 844 });
     const inputBounds = await formSheet.evaluate(root => ['Purchase cost · USD', 'Grams this cost bought'].map(label => {
@@ -240,7 +246,7 @@ test('Stock reference cards resize and persist naming and photos, and continue a
   await expect(photos.getByLabel('Take product photo')).toHaveAttribute('capture', 'environment');
   await expect(photos.getByLabel('Choose product photo')).not.toHaveAttribute('capture');
   const picker = page.waitForEvent('filechooser');
-  await photos.getByRole('button', { name: 'Photo library', exact: true }).click();
+  await photos.getByRole('button', { name: 'Add a photo', exact: true }).click();
   await (await picker).setFiles({ name: 'tea.png', mimeType: 'image/png', buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64') });
   // Every added photo opens in the one shared photo editor first (2026-11-25);
   // nothing uploads until it is saved there.

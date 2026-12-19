@@ -5,7 +5,7 @@
 /**
  * The Art of Tea: Read-section index.
  * "The Reading Room", magazine layout ported from the Claude Design mockup
- * (saved at docs/_design-import/tea-article-redesign/).
+ * (saved at docs/design/tea-article-redesign/).
  *
  * Two-column layout: LEFT = curated 14-piece contents index (4 themed groups);
  * RIGHT = sticky cover rail (lead cover + 2 secondary covers).
@@ -18,11 +18,16 @@ import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../../lib/api';
+import { hostArticlesOpen } from '../../lib/hostArticles';
+import { OFFER_A_PIECE_PATH } from '../start/startWays';
 import {
-  C, F, ImmersiveRoot, ProgressTrack,
+  C, F, ImmersiveRoot, ReadRoomBar, ReadRoomMasthead, ProgressTrack,
   useReadingProgress, useImmersiveChrome, useReveals,
   ACCENTS,
 } from './immersive';
+import { READ_ROOMS, READ_ROOM_GRID, READ_ROOM_LABEL, readRoomCollapse } from './readRoomFrame';
+
+const ROOM = READ_ROOMS.stories;
 import { isArticleVisible, useIsReadOwner, useReadPublishState } from './publishGate';
 import type { ReadPublishOverrides } from './articleLive';
 
@@ -46,15 +51,33 @@ export function numberWord(n: number): string {
 // meta the Pages function writes. A visitor sees only a piece marked live; the
 // owner sees every piece (drafts dimmed and tagged). Flip a piece live there,
 // and it publishes everywhere in one edit.
-type IndexItem = { rubric: string; title: string; dek: string; href: string };
+// `listed: false` keeps a row off a visitor's contents while its route stays
+// open: From Leaf to Liquor sits outside the publish map (articleLive.ts), so
+// this is how it waits until it is written (Adrian, 2026-12-04).
+type IndexItem = { rubric: string; title: string; dek: string; href: string; listed?: false };
+
+// May this audience see this row in the contents.
+const rowVisible = (item: IndexItem, isAdmin: boolean, states?: ReadPublishOverrides): boolean =>
+  (isAdmin || item.listed !== false) && isArticleVisible(item.href, isAdmin, states);
 type IndexGroup = { label: string; glyph: string; items: IndexItem[] };
 
 const INDEX_GROUPS: IndexGroup[] = [
   {
+    label: 'Conversations over tea',
+    glyph: '¶',
+    items: [
+      // The featured article leads the contents (Adrian, 2026-12-04).
+      { rubric: 'The Craft',    title: 'Porcelain and Tea',  dek: 'The world is tattered, but we are still mending it.', href: '/read/porcelain-and-tea' },
+      { rubric: 'Conversation', title: 'The Rock Remembers', dek: 'A Wuyi roaster on fire, patience and lineage.',               href: '/read/rock-remembers' },
+      { rubric: 'Conversation', title: 'Earth, Water, Fire', dek: 'A Jingdezhen potter on the vessels that hold tea.',           href: '/read/earth-water-fire' },
+      { rubric: 'A Tea House',  title: 'Quiet Hours',        dek: 'Building a Melbourne tea house, told in two voices.',         href: '/read/tea-house' },
+    ],
+  },
+  {
     label: 'The interactive issue',
     glyph: '◇',
     items: [
-      { rubric: 'The Art of Tea', title: 'From Leaf to Liquor', dek: 'How a single leaf becomes the six colours of tea.',            href: '/read/leaf-to-liquor' },
+      { rubric: 'The Art of Tea', title: 'From Leaf to Liquor', dek: 'How a single leaf becomes the six colours of tea.',            href: '/read/leaf-to-liquor', listed: false },
       { rubric: 'Ritual',    title: 'Seven Steeps',           dek: 'The same leaves, brewed seven ways, scroll to pour.',          href: '/read/ritual' },
       { rubric: 'Geography', title: 'A Map of Mountains',     dek: 'An interactive atlas of China’s tea terroir.',             href: '/read/atlas' },
       { rubric: 'History',   title: 'Ten Thousand Mornings',  dek: 'Five thousand years of tea, along one moving line.',           href: '/read/history' },
@@ -62,21 +85,11 @@ const INDEX_GROUPS: IndexGroup[] = [
     ],
   },
   {
-    label: 'Conversations over tea',
-    glyph: '¶',
-    items: [
-      { rubric: 'Conversation', title: 'The Rock Remembers', dek: 'A Wuyi roaster on fire, patience and lineage.',               href: '/read/rock-remembers' },
-      { rubric: 'Conversation', title: 'Earth, Water, Fire', dek: 'A Jingdezhen potter on the vessels that hold tea.',           href: '/read/earth-water-fire' },
-      { rubric: 'A Tea House',  title: 'Quiet Hours',        dek: 'Building a Melbourne tea house, told in two voices.',         href: '/read/tea-house' },
-      { rubric: 'The Craft',    title: 'Porcelain and Tea',  dek: 'The world is tattered, but we are still mending it.', href: '/read/porcelain-and-tea' },
-    ],
-  },
-  {
     label: 'Journeys & field notes',
     glyph: '∞',
     items: [
       { rubric: 'Field Notes', title: 'Before the Mist',          dek: 'A photo essay from a Yunnan spring dawn.',              href: '/read/before-the-mist' },
-      { rubric: 'First Person', title: 'The Long Way to the Cup',  dek: 'From Hong Kong to Bali, learning to taste.',           href: '/read/essay' },
+      { rubric: 'First Person', title: 'Just Leaf and Water',  dek: 'What tea teaches, from a father’s morning pu’er to a stained tea table.', href: '/read/essay' },
       { rubric: 'Field Notes', title: 'Two Rooms in Bali',         dek: 'Jackfruit wood, charcoal and bonsai light.',            href: '/read/field-notes' },
     ],
   },
@@ -124,7 +137,7 @@ const IndexRow: React.FC<{ item: IndexItem; draft?: boolean }> = ({ item, draft 
         </span>
       </span>
       <span className="tj-index-rubric" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 5, paddingTop: 6 }}>
-        <span style={{ fontFamily: F.ui, fontSize: 9, fontWeight: 500, letterSpacing: '0.18em', textTransform: 'uppercase', color: C.dim, whiteSpace: 'nowrap' }}>
+        <span style={{ fontFamily: F.ui, fontSize: 11, fontWeight: 500, letterSpacing: '0.18em', textTransform: 'uppercase', color: C.dim, whiteSpace: 'nowrap' }}>
           {item.rubric}
         </span>
         {draft && (
@@ -144,7 +157,7 @@ const IndexRow: React.FC<{ item: IndexItem; draft?: boolean }> = ({ item, draft 
 // (Publish / Unpublish), which overrides the map; a draft is whatever a
 // visitor would not be shown under it.
 const GroupBlock: React.FC<{ group: IndexGroup; isAdmin: boolean; states: ReadPublishOverrides }> = ({ group, isAdmin, states }) => {
-  const visible = group.items.filter((it) => isArticleVisible(it.href, isAdmin, states));
+  const visible = group.items.filter((it) => rowVisible(it, isAdmin, states));
   if (visible.length === 0) return null;
   return (
     <div style={{ marginTop: 38 }}>
@@ -152,16 +165,16 @@ const GroupBlock: React.FC<{ group: IndexGroup; isAdmin: boolean; states: ReadPu
         <span style={{ fontFamily: F.display, fontStyle: 'italic', fontSize: 24, color: C.gold, lineHeight: 1 }}>
           {group.glyph}
         </span>
-        <span style={{ fontFamily: F.ui, fontSize: 9.5, fontWeight: 500, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'var(--tj-read-dim)' }}>
+        <span style={{ fontFamily: F.ui, fontSize: 11, fontWeight: 500, letterSpacing: '0.24em', textTransform: 'uppercase', color: 'var(--tj-read-dim)' }}>
           {group.label}
         </span>
         <span style={{ flex: 1, height: 1, background: 'rgb(var(--tj-read-gold-rgb) / 0.14)' }} />
-        <span style={{ fontFamily: F.mono, fontSize: 10, color: C.dim }}>
+        <span style={{ fontFamily: F.mono, fontSize: 11, color: C.dim }}>
           {String(visible.length).padStart(2, '0')}
         </span>
       </div>
       {visible.map((item) => (
-        <IndexRow key={item.href} item={item} draft={isAdmin && !isArticleVisible(item.href, false, states)} />
+        <IndexRow key={item.href} item={item} draft={isAdmin && !rowVisible(item, false, states)} />
       ))}
     </div>
   );
@@ -199,7 +212,7 @@ const LeadCover: React.FC = () => {
         />
       </div>
       <div style={{ position: 'relative', padding: 'clamp(22px,3vw,30px)' }}>
-        <div style={{ fontFamily: F.mono, fontSize: 10, letterSpacing: '0.26em', textTransform: 'uppercase', color: C.gold, marginBottom: 14 }}>
+        <div style={{ fontFamily: F.mono, fontSize: 11, letterSpacing: '0.26em', textTransform: 'uppercase', color: C.gold, marginBottom: 14 }}>
           The Lead · Conversations over tea
         </div>
         <div style={{ fontFamily: F.display, fontWeight: 400, fontSize: 'clamp(34px,4.4vw,46px)', lineHeight: 0.98, color: 'var(--tj-read-cream)' }}>
@@ -280,12 +293,7 @@ const DraftCard: React.FC<{ label: string; title: string; dek: string }> = ({ la
 
 // ── Responsive media query for the two-column room layout ────────────────────
 // Inline styles can't express media queries, so we inject a scoped <style> tag.
-const ROOM_RESPONSIVE_STYLE = `
-  @media (max-width: 900px) {
-    .tj-room { grid-template-columns: 1fr !important; gap: 48px !important; }
-    .tj-rail { position: static !important; order: -1; }
-  }
-`;
+const ROOM_RESPONSIVE_STYLE = readRoomCollapse('tj-room', 'tj-rail');
 
 // ── Main component ────────────────────────────────────────────────────────────
 const ReadIndex: React.FC = () => {
@@ -313,7 +321,7 @@ const ReadIndex: React.FC = () => {
   const { states, settled } = useReadPublishState();
   const ready = isAdmin || settled;
   const allItems = INDEX_GROUPS.flatMap((g) => g.items);
-  const liveCount = allItems.filter((it) => isArticleVisible(it.href, false, states)).length;
+  const liveCount = allItems.filter((it) => rowVisible(it, false, states)).length;
   const shownCount = isAdmin ? allItems.length : liveCount;
   const piecesLabel = `${numberWord(shownCount)} ${shownCount === 1 ? 'piece' : 'pieces'}`;
   // May the current audience see the piece at this route. Used to gate the
@@ -334,53 +342,32 @@ const ReadIndex: React.FC = () => {
       <style>{ROOM_RESPONSIVE_STYLE}</style>
 
       {/* NAV, index variant: no back arrow, no owner toggle */}
-      <nav style={{ position: 'sticky', top: 0, zIndex: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: '13px clamp(18px,4vw,44px)', background: 'rgb(var(--tj-read-bg-rgb) / 0.72)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)', borderBottom: '1px solid rgb(var(--tj-read-gold-rgb) / 0.12)' }}>
-        <span style={{ fontFamily: F.display, fontWeight: 600, fontSize: 18, letterSpacing: '0.14em', textTransform: 'uppercase', color: C.ink }}>Teajia</span>
-        <span style={{ fontFamily: F.mono, fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: C.dim, whiteSpace: 'nowrap' }}>Read · The Art of Tea</span>
-        <ProgressTrack progress={progress} />
-      </nav>
+      <ReadRoomBar room={ROOM.room} progress={progress} />
 
       <article style={{ position: 'relative', zIndex: 1 }}>
 
         <ReadShelves here="stories" />
 
         {/* MASTHEAD */}
-        <header style={{ position: 'relative', maxWidth: 1240, margin: '0 auto', padding: 'clamp(54px,9vw,118px) clamp(24px,5vw,56px) clamp(34px,5vw,56px)', overflow: 'hidden' }}>
-          <div aria-hidden="true" style={{ position: 'absolute', top: '-12%', right: '-2%', fontFamily: F.cn, fontWeight: 200, fontSize: 'min(46vw,440px)', lineHeight: 1, color: 'rgb(var(--tj-read-gold-rgb) / 0.05)', pointerEvents: 'none', userSelect: 'none' }}>茶</div>
-          <div style={{ position: 'relative', maxWidth: 760 }}>
-            <div style={{ fontFamily: F.mono, fontSize: 11, letterSpacing: '0.42em', textTransform: 'uppercase', color: C.gold, marginBottom: 26 }}>
-              A reading room · {piecesLabel.toLowerCase()}
-            </div>
-            <h1 style={{ fontFamily: F.display, fontWeight: 500, fontSize: 'clamp(54px,10vw,124px)', lineHeight: 0.92, letterSpacing: '0.01em', color: 'var(--tj-read-cream)', margin: 0 }}>
-              The Art{' '}
-              <span style={{ fontStyle: 'italic', color: C.gold }}>of Tea</span>
-            </h1>
-            <p style={{ fontFamily: F.display, fontStyle: 'italic', fontWeight: 400, fontSize: 'clamp(19px,2.4vw,27px)', lineHeight: 1.45, color: 'var(--tj-read-taupe)', margin: '26px 0 0', maxWidth: 540 }}>
-              Long, slow pieces on the people and patience behind the world&rsquo;s oldest drink. Sit. The kettle is on.
-            </p>
-          </div>
-        </header>
+        <ReadRoomMasthead
+          eyebrow={<>{ROOM.eyebrow} · {piecesLabel.toLowerCase()}</>}
+          title={ROOM.title}
+          italic={ROOM.italic}
+          lede={ROOM.lede}
+        />
 
         {/* READING ROOM: two-column index + cover rail */}
         <div
           className="tj-room"
           data-reveal
-          style={{
-            maxWidth: 1240,
-            margin: '0 auto',
-            padding: 'clamp(20px,3vw,40px) clamp(24px,5vw,56px) clamp(40px,6vw,80px)',
-            display: 'grid',
-            gridTemplateColumns: 'minmax(0,1.55fr) minmax(0,1fr)',
-            gap: 'clamp(36px,5vw,76px)',
-            alignItems: 'start',
-          }}
+          style={READ_ROOM_GRID}
         >
           {/* LEFT: CONTENTS INDEX */}
           <section>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 16, marginBottom: 8 }}>
-              <span style={{ fontFamily: F.ui, fontSize: 10, fontWeight: 500, letterSpacing: '0.26em', textTransform: 'uppercase', color: C.dim }}>Contents</span>
+              <span style={READ_ROOM_LABEL}>Contents</span>
               <span style={{ flex: 1, height: 1, background: 'rgb(var(--tj-read-gold-rgb) / 0.18)' }} />
-              <span style={{ fontFamily: F.mono, fontSize: 10, letterSpacing: '0.1em', color: C.dim }}>{piecesLabel}</span>
+              <span style={{ fontFamily: F.mono, fontSize: 11, letterSpacing: '0.1em', color: C.dim }}>{piecesLabel}</span>
             </div>
             {ready && INDEX_GROUPS.map((group) => (
               <GroupBlock key={group.label} group={group} isAdmin={isAdmin} states={states} />
@@ -399,8 +386,8 @@ const ReadIndex: React.FC = () => {
               a visitor has no live featured pieces, the rail hides entirely so
               the page never shows a broken or empty feature. */}
           <aside className="tj-rail" style={{ position: 'sticky', top: 88, display: (placedStory || canSee('/read/porcelain-and-tea') || canSee('/read/legend') || canSee('/read/tea-house')) ? 'block' : 'none' }}>
-            <div style={{ fontFamily: F.ui, fontSize: 10, fontWeight: 500, letterSpacing: '0.26em', textTransform: 'uppercase', color: C.dim, marginBottom: 18 }}>
-              This issue
+            <div style={{ ...READ_ROOM_LABEL, marginBottom: 18 }}>
+              {ROOM.rail}
             </div>
 
             {placedStory && <Link to={`/article/${encodeURIComponent(placedStory.slug)}`}
@@ -446,9 +433,12 @@ const ReadIndex: React.FC = () => {
               )}
             </div>
 
-            <p style={{ fontFamily: F.display, fontStyle: 'italic', fontSize: 16, lineHeight: 1.5, color: C.dim, margin: '22px 2px 0' }}>
-              New pieces are set in type as they are finished. The index below holds them all.
-            </p>
+            {/* Home board, read-2: the contribute the magazine promises. */}
+            {hostArticlesOpen() && (
+              <Link to={OFFER_A_PIECE_PATH} className="tap-target" style={{ display: 'inline-block', fontFamily: F.display, fontStyle: 'italic', fontSize: 16, color: C.gold, margin: '22px 2px 0', textDecoration: 'none' }}>
+                Offer a piece
+              </Link>
+            )}
           </aside>
         </div>
 
@@ -457,9 +447,9 @@ const ReadIndex: React.FC = () => {
           <section style={{ position: 'relative', borderTop: '1px dashed rgb(var(--tj-read-gold-rgb) / 0.4)', background: 'var(--tj-read-bg)', backgroundImage: 'linear-gradient(rgb(var(--tj-read-gold-rgb) / 0.04) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--tj-read-gold-rgb) / 0.04) 1px, transparent 1px)', backgroundSize: '26px 26px' }}>
             <div style={{ maxWidth: 1240, margin: '0 auto', padding: 'clamp(40px,6vw,72px) clamp(24px,5vw,56px) clamp(48px,7vw,88px)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 8 }}>
-                <span style={{ fontFamily: F.mono, fontSize: 10, letterSpacing: '0.26em', textTransform: 'uppercase', color: C.gold }}>Owner only · Unpublished</span>
+                <span style={{ fontFamily: F.mono, fontSize: 11, letterSpacing: '0.26em', textTransform: 'uppercase', color: C.gold }}>Owner only · Unpublished</span>
                 <span style={{ flex: 1, borderTop: '1px dashed rgb(var(--tj-read-gold-rgb) / 0.3)' }} />
-                <span style={{ fontFamily: F.mono, fontSize: 10, letterSpacing: '0.1em', color: C.dim }}>Not on the public page</span>
+                <span style={{ fontFamily: F.mono, fontSize: 11, letterSpacing: '0.1em', color: C.dim }}>Not on the public page</span>
               </div>
               <h2 style={{ fontFamily: F.display, fontWeight: 400, fontStyle: 'italic', fontSize: 'clamp(28px,4vw,42px)', lineHeight: 1, color: 'var(--tj-read-dim)', margin: '0 0 8px' }}>
                 The Templates Room

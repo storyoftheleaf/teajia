@@ -7,6 +7,8 @@ native_name: 六堡茶
 parent: dark
 visibility: public
 source_ids:
+  - global-tea-hut-2017-12-p29
+  - liupao-piling-du-2022
 ---
 
 ## What Liu Bao is {#definition}
@@ -17,6 +19,10 @@ Liu Bao is a dark tea from Cangwu County, near Wuzhou in Guangxi, named for the 
 
 Liu Bao was made for a market far from home. Chinese miners and labourers in Malaya and across Southeast Asia drank it, above all in the tin mines, and the trade believed it eased the heat and damp of their work and settled the stomach; it was also a taste of home. The tea went by boat down the river to Wuzhou, on to Guangzhou, and out by sea. In the Qing dynasty it was already counted among China’s famous teas.
 
+## Tea for the tin mines {#nanyang-trade-history}
+
+Between about 1847 and 1880, the tin mines of Malaysia drew workers from Guangdong by the thousand. They brought Liu Bao with them to settle the stomach in the heat and damp of the mines, and because it tasted of home. Their thirst for it is what built Liu Bao's export trade. [cite:global-tea-hut-2017-12-p29]
+
 ## The farmhouse way {#making-traditional}
 
 The older, farmhouse way of making Liu Bao leans on steam and time. The leaf is steamed to soften it, then heaped damp so it darkens and loses its bitterness, and in most accounts it is steamed again before it is pressed. It is dried slowly over a wood or pine fire, which can leave a faint smoke and keeps the leaf sound enough to age. Then it is packed tight into bamboo baskets and rested in a cool, damp, dark store for one to three years before it is sold.
@@ -24,6 +30,10 @@ The older, farmhouse way of making Liu Bao leans on steam and time. The leaf is 
 ## The factory way {#making-factory}
 
 In the 1950s the Wuzhou tea factory worked out cold-water piling, around 1958: the leaf is wetted and heaped at a modest warmth and turned until it has darkened, a steadier route than the farmhouse steaming. Factory tea, too, is packed in baskets and aged before sale.
+
+## What piling does to the taste {#making-factory-why}
+
+A 2022 study by Du Jinjie and colleagues sampled Liu Bao made with cold-water piling in Cangwu County as it fermented. Tea polyphenols and free amino acids fell while theabrownin, a brown pigment, rose, and the taste moved from strong and irritant to mellow and smooth. [cite:liupao-piling-du-2022]
 
 ## How the trade fell and returned {#history}
 
@@ -47,7 +57,7 @@ Liu Bao that is several decades old is mostly stock that sat in Malaysia or Hong
 
 ## Brewing Liu Bao {#brewing}
 
-Liu Bao takes very hot or boiling water, because its leaf is dense and gives up its depth slowly. Rinse it once or twice and pour the rinse away. Use about 5 to 8 grams to 100 ml, start with steeps of five to fifteen seconds and add a few seconds each round; a good Liu Bao gives ten cups or more.
+Liu Bao takes water at a full rolling boil; cooler water gives a thin cup that tastes more of storage than of tea. Use about 5 to 7 grams to 100 ml, in a round clay pot or a gaiwan, and warm everything first. Rinse quickly, a few seconds, and give an aged or storage-scented Liu Bao a second rinse of up to 10 seconds. Start at 5 to 15 seconds and add 5 to 10 seconds each round, past a minute late in the session. Keep the kettle on the heat between pours, to keep the heat up. A well-stored old Liu Bao gives fifteen or twenty infusions. If a cup runs sour or heavy, pour faster or use less leaf.
 
 ## What people often notice {#common-impressions}
 

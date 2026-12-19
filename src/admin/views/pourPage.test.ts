@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addKey, byPrice, gramsOf, kindCounts, kindsOf, pricePerGram, matchesTea, namedKindsFrom, sitForDay, type PourSit, type PourTea } from './pourPage';
+import { addKey, byPrice, gramsOf, groupCounts, pricePerGram, matchesTea, namedKindsFrom, namedWithin, sitForDay, type PourSit, type PourTea } from './pourPage';
 
 const tea = (over: Partial<PourTea>): PourTea => ({
   id: 'x', name: 'A tea', product_name: null, chinese_name: null, type: 'Dark', classification: null, year: null,
@@ -44,16 +44,27 @@ describe('the kinds of tea', () => {
     tea({ id: 'f', name: 'Old basket', chinese_name: '六堡茶', type: 'MISSING_TYPE' }),
   ];
 
-  it('offers the types, then the named kinds the Wisdom Base holds, never a kind that repeats a type', () => {
-    expect(kindsOf(shelf, named)).toEqual(['Dark', 'Oolong', 'Shou Puer', 'Liu Bao', 'Wuyi rock tea']);
+  it('opens on the shop\'s types in the shop\'s order, never a named kind beside them', () => {
+    expect(groupCounts(shelf).map(one => one.kind)).toEqual(['Oolong', 'Dark', 'Shou', 'No type']);
   });
-  it('finds Liu Bao by either name and by its Chinese name', () => {
-    expect(shelf.filter(one => matchesTea(one, 'Liu Bao', '', named)).map(one => one.id)).toEqual(['a', 'b', 'f']);
-    expect(shelf.filter(one => matchesTea(one, 'Dark', '', named)).map(one => one.id)).toEqual(['a', 'b', 'c']);
+  it('puts the named kinds inside their type, never one that repeats the type', () => {
+    const dark = shelf.filter(one => matchesTea(one, { group: 'Dark' }, '', named));
+    expect(dark.map(one => one.id)).toEqual(['a', 'b', 'c']);
+    expect(namedWithin(dark, named)).toEqual([{ kind: 'Liu Bao', count: 2 }]);
+    expect(shelf.filter(one => matchesTea(one, { group: 'Dark', within: 'Liu Bao' }, '', named)).map(one => one.id)).toEqual(['a', 'b']);
+    expect(namedWithin(shelf.filter(one => one.id === 'e'), [...named, ...namedKindsFrom([{ kind: 'tea_type', label: 'Shou' }])])).toEqual([]);
+  });
+  it('finds Liu Bao by its Chinese name too', () => {
+    expect(shelf.filter(one => matchesTea(one, { within: 'Liu Bao' }, '', named)).map(one => one.id)).toEqual(['a', 'b', 'f']);
   });
   it('searches every word, in any name', () => {
-    expect(shelf.filter(one => matchesTea(one, '', 'returned bao', named)).map(one => one.id)).toEqual(['a']);
-    expect(shelf.filter(one => matchesTea(one, 'Oolong', 'liu', named))).toEqual([]);
+    expect(shelf.filter(one => matchesTea(one, {}, 'returned bao', named)).map(one => one.id)).toEqual(['a']);
+    expect(shelf.filter(one => matchesTea(one, { group: 'Oolong' }, 'liu', named))).toEqual([]);
+  });
+  it('opens by supplier, the most teas first and no supplier last', () => {
+    const bySupplier = [tea({ id: '1', vendor: 'Lao Zhang' }), tea({ id: '2', vendor: ' Lao  Zhang ' }), tea({ id: '3', vendor: 'Edward' }), tea({ id: '4' })];
+    expect(groupCounts(bySupplier, 'supplier')).toEqual([{ kind: 'Lao Zhang', count: 2 }, { kind: 'Edward', count: 1 }, { kind: 'Unknown supplier', count: 1 }]);
+    expect(bySupplier.filter(one => matchesTea(one, { by: 'supplier', group: 'Lao Zhang' }, '')).map(one => one.id)).toEqual(['1', '2']);
   });
 });
 
@@ -78,7 +89,7 @@ describe('inside a kind', () => {
     tea({ id: 'd', name: 'A white', type: 'White', price_per_gram: 1 }),
   ];
   it('counts the teas of each kind', () => {
-    expect(kindCounts(shelf)).toEqual([{ kind: 'Dark', count: 3 }, { kind: 'White', count: 1 }]);
+    expect(groupCounts(shelf)).toEqual([{ kind: 'White', count: 1 }, { kind: 'Dark', count: 3 }]);
   });
   it('puts the lowest price of a gram first and a tea with no price last', () => {
     expect(byPrice(shelf).map(one => one.id)).toEqual(['c', 'd', 'a', 'b']);

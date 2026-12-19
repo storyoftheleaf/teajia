@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import React from 'react';
 import { getStockTypeFinish } from '../../admin/themeUtils';
 
@@ -11,7 +12,9 @@ import { getStockTypeFinish } from '../../admin/themeUtils';
  *
  *   tea card      name with Scan at its right;
  *                 the band; the price
- *   capture card  Photo and Taste, the photos, the note box
+ *   capture card  Photo and Taste, the photos, the note box (the redesign's
+ *                 panel: the photo, its photos on it, with Record a note and
+ *                 Type beside it; the notes are read at the foot, under Save)
  *   decide card   status, then order draft, received sample and save tea; the order panel under it
  *   growing card  quality, tasting words and saved notes: everything that grows
  *                 sits below the decision, so it never pushes it down
@@ -58,6 +61,21 @@ export interface CaptureFlowLayoutProps {
   actions: React.ReactNode;
   buyPanel: React.ReactNode;
   outside?: React.ReactNode;
+  /**
+   * Optional: the redesign's one control panel (todo/ux-upgrade/curate-redesign.md,
+   * Source). Under the same top card: the photo with Record a note and Type on
+   * one row; the Reject and Want pair; Taste, Sample and Order (`actions`);
+   * the quality; the details fold, Share and `save`; then the notes.
+   */
+  panel?: boolean;
+  /** With `panel`: the Save button, at the right of the last row. */
+  save?: React.ReactNode;
+  /** With `panel`: where notes are written (curate/SourceNotes.tsx), the photo
+   *  inside it, in the photo and composer's row. */
+  sourceNotes?: React.ReactNode;
+  /** With `panel`: where notes are read, at the very foot under Save, so a
+   *  long list never pushes the form down (SourceNoteList). */
+  sourceNoteList?: React.ReactNode;
 }
 
 // The Library card clips its corners; the form's suggestion lists must not be clipped.
@@ -102,6 +120,35 @@ export function CaptureFlowLayout(props: CaptureFlowLayoutProps) {
 
           {props.afterIdentity}
 
+          {props.panel ? <>
+          <article className={CARD} style={cardStyle} data-testid="curate-cluster-capture" data-zone="capture" data-arrangement="panel">
+            <div className={`${ROW} curate-flow-notes curate-panel-note-row`} data-testid="curate-notes-band" data-zone="notes">
+              {props.sourceNotes ?? <>
+                <div className="shrink-0">{props.photo}</div>
+                <div className="min-w-0 flex-1">{props.composer}</div>
+              </>}
+            </div>
+            <div className="curate-intent-inline empty:hidden">{props.intent}</div>
+            <div className={`${ROW} curate-flow-buttons`} data-zone="decide">{props.decision}</div>
+            <div className={`${ROW} curate-flow-buttons`} data-testid="curate-cluster-decide">{props.actions}</div>
+          </article>
+          {props.buyPanel}
+          {props.recordTools}
+          <article className={`${CARD} curate-flow-record empty:hidden`} style={cardStyle} data-testid="curate-cluster-record" data-zone="record">
+            {props.tastingSummary && <div className="curate-flow-tasting-summary lg:hidden">{props.tastingSummary}</div>}
+            {!props.sourceNotes && props.list}
+          </article>
+          <div className="curate-flow-details" data-testid="curate-details-row">
+            <div className="min-w-0 flex-1">{props.details}</div>
+            {props.share}
+            {props.save}
+          </div>
+          {props.sourceNoteList && (
+            <article className={`${CARD} curate-flow-notes-list empty:hidden`} style={cardStyle} data-zone="notes-read">
+              {props.sourceNoteList}
+            </article>
+          )}
+          </> : <>
           <article className={CARD} style={cardStyle} data-testid="curate-cluster-capture" data-zone="capture">
             <div className={`${ROW} curate-flow-buttons grid gap-2 ${props.taste ? 'grid-cols-2' : 'grid-cols-1'}`}>
               <div className="min-w-0">{props.photo}</div>
@@ -137,6 +184,7 @@ export function CaptureFlowLayout(props: CaptureFlowLayoutProps) {
               {props.share}
             </div>
           )}
+          </>}
         </div>
       </section>
 

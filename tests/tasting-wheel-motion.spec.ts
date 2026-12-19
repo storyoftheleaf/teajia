@@ -8,7 +8,7 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
     await installCompassHarness(page);
     await openCompass(page);
     await page.getByPlaceholder('Tea name').filter({ visible: true }).fill('Wheel continuity');
-    await page.getByRole('button', { name: /tasting profile/i }).click();
+    await page.getByTestId('curate-taste-button').filter({ visible: true }).click();
     const nav = page.getByRole('navigation', { name: 'Tasting sections' });
     await nav.getByRole('button', { name: 'Taste', exact: true }).click();
     const activate = async (name: string) => {

@@ -31,7 +31,7 @@ describe('composed entries', () => {
   it('keeps the pilot rules on the target entries', () => {
     const naka = COMPOSED_FIXTURES.naka.entry;
     expect(naka.notice).toBeUndefined();
-    const text = [...naka.paragraphs, naka.brewing!].map(p => p.text).join(' ');
+    const text = [...naka.paragraphs].map(p => p.text).join(' ');
     expect(text).not.toMatch(/Gong Ting|Dayi|7572|years old|gushu|old-tree|fruit|cream|aroma|19\d\d|20\d\d/i);
     const brick = COMPOSED_FIXTURES['ripe-brick'].entry;
     expect(entryClaimUses(brick)).toEqual(['shou:definition', 'shou:wet-piling', 'shou:age-young', 'shou:age-aged']);

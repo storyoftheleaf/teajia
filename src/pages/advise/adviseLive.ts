@@ -26,14 +26,12 @@
 export type AdviseState = 'live' | 'soon' | 'draft';
 
 export const ADVISE_STATE: Record<string, AdviseState> = {
+  resort: 'live',
+  'home-room': 'live',
+  'conversation-studio': 'live',
+  'ceremonial-room': 'live',
+  'studio-shop': 'live',
   'for-your-space': 'live',
-  projects: 'soon',
-  'sourcing-collection': 'live',
-  'sourcing-space': 'live',
-  journeys: 'soon',
-  'open-sit': 'live',
-  'practice-setup': 'live',
-  'group-ceremonial': 'live',
-  'private-events': 'live',
-  sessions: 'soon', // AdviseIndex opens this row when the public events list has a session.
+  'tea-shop': 'live',
+  visit: 'soon', // AdviseIndex opens this row when tea spaces are open to visitors.
 };

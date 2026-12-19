@@ -50,7 +50,7 @@ test('a story photograph is framed in the shared photo editor', async ({ page },
   expect(await picture.evaluate(img => (img as HTMLElement).style.transform)).toBe('scale(1.4)');
 
   await page.getByTitle('Owner editing').click();
-  const edit = page.getByTestId('story-photo-edit');
+  const edit = page.getByRole('region', { name: 'Teajia', exact: true }).getByTestId('story-photo-edit');
   await expect(edit).toBeVisible();
   // The old tools are gone from the frame.
   await expect(page.locator('[data-focal-dot]')).toHaveCount(0);

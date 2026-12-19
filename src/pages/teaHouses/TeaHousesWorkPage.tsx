@@ -9,6 +9,7 @@ import { SectionSkeleton } from '../../components/shared/SectionSkeleton';
 import { LoadFailed } from '../../components/shared/LoadFailed';
 import { SiteNotFound } from '../../components/SiteNotFound';
 import { partView } from '../../lib/closedPart';
+import { WhatThereIs } from '../../components/teaTable/WhatThereIs';
 
 /**
  * Work, /tea-houses/work (Launch 4, K5 part two): the houses Adrian worked on,
@@ -51,10 +52,10 @@ export default function TeaHousesWorkPage() {
       </header>
       {query.isPending && <SectionSkeleton variant="grid" />}
       {view.state === 'failed' && <LoadFailed className="justify-center py-12" sentence="The houses could not be loaded just now." onRetry={view.retry} />}
+      {/* No house page is up: the tea spaces themselves, each a door to its own page. */}
       {query.isSuccess && houses.length === 0 && (
-        <div className="text-center py-12" data-testid="work-empty">
-          <p className={`${T.body} text-tea-text-sec`}>Nothing is shown here yet.</p>
-          <Link to="/tea-houses/visit" className={`${T.link} tap-target inline-flex items-center mt-3`}>Find a tea house to visit</Link>
+        <div className="px-4 text-left md:px-0" data-testid="work-empty">
+          <WhatThereIs people={false} rooms={Infinity} doors={[['/tea-houses', 'Visit a tea space']]} />
         </div>
       )}
       {houses.length > 0 && (

@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:53:14.811Z",
+  "composedAt": "2026-12-16T15:34:26.118Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,26 +11,29 @@
     "form": "Rolled",
     "year": null,
     "origin": "Taiwan",
-    "stockGrams": null,
-    "pricePerGramUsd": null,
-    "tags": []
+    "stockGrams": 300,
+    "pricePerGramUsd": 0.61,
+    "tags": [
+      "ripe stone fruit",
+      "honey",
+      "warm grain",
+      "mellow sweetness"
+    ]
   },
   "entry": {
     "productId": "77175e22-e6a2-445a-9f1d-c1bad425e0c9",
     "paragraphs": [
       {
-        "layer": "type",
-        "text": "A rolled [GABA oolong](gaba:definition) from Taiwan. GABA names a way of making tea rather than a plant or a place: the leaf is treated so that the finished tea holds far more of this amino acid than ordinary tea does. The fresh leaf first spends some hours [without oxygen](gaba:making), sealed in a chamber filled with nitrogen or emptied to a vacuum. Without air it turns its glutamic acid into GABA and cannot break it down again, so it builds up. After that it is made as any [oolong](oolong:definition) is: withered and tossed, fixed, rolled and dried."
+        "layer": "place",
+        "label": "The place",
+        "text": "This is a rolled GABA oolong from [Taiwan](taiwan:where-it-is), an island across the strait from mainland China whose tea plants and oolong craft both came from Fujian. The island is known above all for [rolled oolong](taiwan:known-for), much of it lightly oxidised. Taiwan’s tea research station took a Japanese method and adapted it to oolong, naming its version GABA oolong, and in Taiwan the trade name is Jiayelong. It spread among Taiwanese makers, and the island is now a main source of GABA tea sold abroad."
       },
       {
         "layer": "type",
-        "text": "The [method began in Japan](gaba:history) and is dated to 1987. Taiwan's tea research station later changed it and adapted it to oolong, and the island is now a main source of GABA tea sold abroad. The label names only [Taiwan](taiwan:on-a-label). That tells you the leaf was grown on the island and nothing more about its mountain, height or cultivar."
+        "label": "The making",
+        "text": "[GABA](gaba:definition) names a way of making tea, not a plant or a place: gamma-aminobutyric acid is an amino acid found in tea leaf, and the leaf is treated so the finished tea holds much more of it than ordinary tea. The fresh leaf is kept for some hours [without oxygen](gaba:making), in a chamber or drum filled with nitrogen or emptied to a vacuum, and there it turns its glutamic acid into GABA and cannot break it down again. Taiwan’s method alternates rounds without oxygen with rounds in air, and then the leaf is made as any oolong is: withered and tossed, fixed, rolled and dried. The figure most often given for calling a tea GABA tea is [at least 150 mg in every 100 grams](gaba:threshold) of dry tea. The method was [found in Japan](gaba:history) by Dr Tsushida and colleagues at the government tea research institute, and the finding is dated to 1987. It needs no special leaf, so ordinary oolong types serve."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "In a cup or pot, steep it for about two to five minutes. It is forgiving of small changes in water temperature and steeping time. It can also be cold-brewed, steeped for some hours in the fridge."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "gABA oolong",
@@ -38,11 +41,21 @@
     },
     "missing": [
       "The year it was made: unlocks the age paragraph",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
+    {
+      "claimId": "taiwan:where-it-is",
+      "rev": 1
+    },
+    {
+      "claimId": "taiwan:known-for",
+      "rev": 1
+    },
     {
       "claimId": "gaba:definition",
       "rev": 1
@@ -52,19 +65,11 @@
       "rev": 2
     },
     {
-      "claimId": "oolong:definition",
+      "claimId": "gaba:threshold",
       "rev": 1
     },
     {
       "claimId": "gaba:history",
-      "rev": 1
-    },
-    {
-      "claimId": "taiwan:on-a-label",
-      "rev": 1
-    },
-    {
-      "claimId": "gaba:brewing",
       "rev": 1
     },
     {
@@ -74,5 +79,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T04:16:52.345Z"
+  "approvedAt": "2026-12-16T15:34:45.164Z"
 }

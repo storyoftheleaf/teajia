@@ -1,11 +1,17 @@
 import { Section } from '../types';
 
+/** The Offerings section front: what Teajia offers and every way to take part (Adrian, 2026-12-07). */
+export const OFFERINGS_PATH = '/offerings';
+
+/** The pages inside Offerings, each under its own address. */
+const OFFERINGS_PAGES = ['/advise', '/consult', '/for-your-space', '/store-launch-playbook', '/discover'] as const;
+
 export const SECTION_TO_PATH: Record<Section, string> = {
   HOME: '/',
   // The historical MAGAZINE section now resolves to the unified Read experience.
   MAGAZINE: '/read',
   SHOP: '/shop',
-  OFFERINGS: '/advise',
+  OFFERINGS: OFFERINGS_PATH,
   EVENTS: '/events',
   YOUR_TABLE: '/account',
   ABOUT: '/about',
@@ -24,6 +30,7 @@ export function pathToSection(pathname: string): Section {
   for (const [path, section] of Object.entries(PATH_TO_SECTION)) {
     if (path !== '/' && pathname.startsWith(path + '/')) return section;
   }
+  if (OFFERINGS_PAGES.some(path => pathname === path || pathname.startsWith(path + '/'))) return 'OFFERINGS';
   return 'HOME';
 }
 

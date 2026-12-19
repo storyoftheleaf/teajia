@@ -7,9 +7,9 @@ for (const width of [320, 390, 1280]) {
     await installCompassHarness(page);
     await openCompass(page);
     await page.getByPlaceholder('Tea name').filter({ visible: true }).fill('Broad family tasting');
-    await page.getByRole('button', { name: /tasting profile/i }).click();
+    await page.getByTestId('curate-taste-button').filter({ visible: true }).click();
     const nav = page.getByRole('navigation', { name: 'Tasting sections' });
-    await page.getByRole('button', { name: 'Taste', exact: true }).filter({ visible: true }).click();
+    await page.getByLabel(/tasting sections/i).getByRole('button', { name: 'Taste', exact: true }).filter({ visible: true }).click();
     await page.getByRole('button', { name: 'Explore Floral', exact: true }).focus();
     await page.keyboard.press('Enter');
     const record = page.getByRole('button', { name: 'Record Floral', exact: true });
@@ -27,7 +27,6 @@ for (const width of [320, 390, 1280]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     if (width < 1024) await nav.getByRole('button', { name: 'Leave tasting', exact: true }).click();
     else await page.getByRole('button', { name: 'Close', exact: true }).click();
-    await page.getByRole('button', { name: 'Save and close', exact: true }).click();
     await expect(nav).toBeHidden();
     const saved = await page.evaluate(async () => {
       // @ts-expect-error Vite fixture module.
@@ -39,7 +38,7 @@ for (const width of [320, 390, 1280]) {
     expect(saved?.flavor ?? []).toEqual([]);
     expect(saved?.aroma ?? []).toEqual([]);
     expect(saved?.huiGanIntensity).toBeUndefined();
-    await page.getByRole('button', { name: /tasting profile/i }).click();
+    await page.getByTestId('curate-taste-button').filter({ visible: true }).click();
     await page.getByRole('button', { name: 'Open your impression', exact: true }).click();
     await page.getByRole('button', { name: 'Edit Floral', exact: true }).click();
     await expect(record).toHaveAttribute('aria-pressed', 'true');
@@ -54,7 +53,7 @@ test('Incense is offered as a Storage concern rather than a new flavor note', as
   await installCompassHarness(page);
   await openCompass(page);
   await page.getByPlaceholder('Tea name').filter({ visible: true }).fill('Legacy incense');
-  await page.getByRole('button', { name: /tasting profile/i }).click();
+  await page.getByTestId('curate-taste-button').filter({ visible: true }).click();
   const nav = page.getByRole('navigation', { name: 'Tasting sections' });
   await nav.getByRole('button', { name: 'Taste', exact: true }).click();
   await page.getByRole('button', { name: /^Explore Wood & resin/ }).focus();
@@ -69,7 +68,7 @@ test('Incense is offered as a Storage concern rather than a new flavor note', as
     const state = useTeaCompassStore.getState();
     state.updateEntry(state.activeEntryId, { tasting: { flavor: ['incense'] } });
   });
-  await page.getByRole('button', { name: /tasting profile/i }).click();
+  await page.getByTestId('curate-taste-button').filter({ visible: true }).click();
   await nav.getByRole('button', { name: 'Taste', exact: true }).click();
   await page.getByRole('button', { name: /^Explore Wood & resin/ }).focus();
   await page.keyboard.press('Enter');

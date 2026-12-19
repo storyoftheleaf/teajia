@@ -38,6 +38,14 @@ export interface PhoneTeaSheetProps {
   onMovementRecorded: (productId: string, afterBalance: number, unit: 'g' | 'unit') => void;
   /** Photo, Taste, Form and More, kept from the 26 October cards. */
   tools?: React.ReactNode;
+  /** Optional: the On the shelf line reads more than a number (a sum, a place word)
+   *  and says the result before Save. `saved` follows the recount. Left out, a number only. */
+  readCount?: {
+    read: (typed: string, product: Product) => { total: number; says: string } | { error: string };
+    saved?: (product: Product, typed: string) => void;
+  };
+  /** Optional: the open On the shelf line held by the caller (a step in the address). */
+  countStep?: { open: boolean; onChange: (open: boolean) => void };
 }
 
 /** A value that becomes its own input when tapped. Saves on Enter or leaving it, only if it changed. */
@@ -92,13 +100,13 @@ export const TapField: React.FC<{
 };
 
 export const PhoneTeaSheet: React.FC<PhoneTeaSheetProps> = ({
-  product, onClose, onOpenEditor, onOpenSource, onUpdate, onMovementRecorded, tools,
+  product, onClose, onOpenEditor, onOpenSource, onUpdate, onMovementRecorded, tools, readCount, countStep,
 }) => {
   const ware = isTeaware(product);
   const unit: 'g' | 'unit' = ware ? 'unit' : 'g';
   const unitWord = ware ? 'pc' : 'g';
   const current = onHand(product);
-  const [way, setWay] = useState<Way | null>(null);
+  const [way, setOwnWay] = useState<Way | null>(null);
   const [amount, setAmount] = useState('');
   const [why, setWhy] = useState<OutWhy>('sample_use');
   const [saving, setSaving] = useState(false);
@@ -107,8 +115,20 @@ export const PhoneTeaSheet: React.FC<PhoneTeaSheetProps> = ({
   const amountRef = useRef<HTMLInputElement>(null);
   const aboveKeyboard = useSheetAboveKeyboard();
 
+  // The count line can be a step the caller holds: opening and closing it go through the caller.
+  const setWay = (next: Way | null) => {
+    if (countStep && (next === 'count') !== (way === 'count')) countStep.onChange(next === 'count');
+    setOwnWay(next);
+  };
+  const stepOpen = countStep?.open;
+  useEffect(() => {
+    if (stepOpen === undefined) return;
+    if (stepOpen && way !== 'count') { setOwnWay('count'); setAmount(String(Math.round(current))); setError(''); }
+    if (!stepOpen && way === 'count') { setOwnWay(null); setError(''); }
+  }, [stepOpen]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // A different tea in the same sheet starts clean.
-  useEffect(() => { setWay(null); setAmount(''); setError(''); }, [product.id]);
+  useEffect(() => { if (countStep?.open) return; setOwnWay(null); setAmount(''); setError(''); }, [product.id]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (way) { amountRef.current?.focus(); amountRef.current?.select(); } }, [way]);
 
   const openWay = (w: Way) => {
@@ -119,7 +139,8 @@ export const PhoneTeaSheet: React.FC<PhoneTeaSheetProps> = ({
     if (w === 'out') setWhy('sample_use');
   };
 
-  const typed = Number(amount);
+  const reading = way === 'count' && readCount && amount.trim() !== '' ? readCount.read(amount, product) : null;
+  const typed = reading ? ('total' in reading ? reading.total : NaN) : Number(amount);
   const valid = amount.trim() !== '' && Number.isFinite(typed) && (way === 'count' ? typed >= 0 : typed > 0);
   const next = !way || !valid ? null : way === 'count' ? typed : current + (way === 'out' ? -typed : typed);
   const tooMuch = next != null && next < 0;
@@ -137,6 +158,7 @@ export const PhoneTeaSheet: React.FC<PhoneTeaSheetProps> = ({
         ...(way === 'count' ? { balance: typed } : { quantity: typed }),
       });
       onMovementRecorded(product.id, Number(result.after_balance), unit);
+      if (way === 'count' && readCount?.saved) readCount.saved(product, amount);
       setIdempotencyKey(crypto.randomUUID());
       setWay(null);
       setAmount('');
@@ -289,11 +311,12 @@ export const PhoneTeaSheet: React.FC<PhoneTeaSheetProps> = ({
             <input
               ref={amountRef}
               aria-label={way === 'count' ? 'What is on the shelf' : way === 'in' ? 'How much was added' : 'How much went out'}
-              inputMode="decimal"
+              inputMode={way === 'count' && readCount ? 'text' : 'decimal'}
+              autoComplete="off"
               value={amount}
               onChange={e => setAmount(e.target.value)}
               onKeyDown={e => { if (e.key === 'Escape') { setWay(null); setError(''); } }}
-              className="h-10 w-[4.5rem] rounded-md bg-tea-bg border border-tea-border focus:border-tea-gold outline-none px-2 text-right font-mono text-ui-17 tabular-nums text-tea-text"
+              className={`h-10 ${way === 'count' && readCount ? 'w-[6.5rem] min-w-0' : 'w-[4.5rem]'} rounded-md bg-tea-bg border border-tea-border focus:border-tea-gold outline-none px-2 text-right font-mono text-ui-17 tabular-nums text-tea-text`}
             />
             <span className="shrink-0">{unitWord}</span>
             <span className={`min-w-0 truncate text-ui-12 ${tooMuch ? 'text-tea-error' : 'text-tea-text-dim'}`}>
@@ -302,6 +325,12 @@ export const PhoneTeaSheet: React.FC<PhoneTeaSheetProps> = ({
             <button type="button" onClick={() => { setWay(null); setError(''); }} className="tap-target ml-auto shrink-0 px-1 text-ui-14 text-tea-text-sec hover:text-tea-text">Cancel</button>
             <button type="submit" disabled={!valid || tooMuch || saving} className="tap-target -mr-2 shrink-0 px-1 text-ui-14 text-tea-gold disabled:text-tea-text-dim">{saving ? 'Saving' : 'Save'}</button>
           </div>
+          {/* What a sum or a place word comes to, said before Save, under the line it was typed on. */}
+          {reading && (
+            <p data-testid="phone-count-says" className={`-mt-1 pb-2 text-ui-12 ${'error' in reading ? 'text-tea-error' : 'text-tea-text-dim'}`}>
+              {'error' in reading ? reading.error : reading.says}
+            </p>
+          )}
           {way === 'out' && (
             <div role="radiogroup" aria-label="Why it went out" className="flex items-center gap-2 pb-1 -mt-1 text-ui-14">
               {OUT_WHY.map(([r, word]) => (

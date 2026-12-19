@@ -1,9 +1,17 @@
 import { isDiscountLine } from './invoiceDiscount';
+import { boughtLineQuantityUnit } from './chestKeep';
 import { tastingJsonWithoutScores } from './publicScores';
 
 // What a private link (a /c/ collection, an invoice's pay page) may show about
 // each tea: the shop's own photographs and facts, so the link reads like a
 // part of the shop. Nothing here says what a tea cost or where it is stocked.
+
+/**
+ * The name a buyer reads for a tea, one rule for the invoice, the order page
+ * and the teas they kept: the given name the shop shows, else the filing name.
+ * Expects the products table as `p`.
+ */
+export const SHOWN_TEA_NAME_SQL = `COALESCE(NULLIF(TRIM(p.given_name), ''), p.product_name)`;
 
 /** The product's photos in shop order: the main one, then the others. At most four. */
 export function linkTeaPhotos(imageUrl: unknown, additionalImages: unknown): string[] {
@@ -81,8 +89,8 @@ export async function loadPayLinkTeaLines(
   accountId: string,
 ): Promise<PayLinkTeaLine[]> {
   const rows = await env.DB.prepare(
-    `SELECT li.product_id, li.quantity, li.price_at_sale, li.custom_name,
-            p.type, COALESCE(p.given_name, p.product_name) AS product_name,
+    `SELECT li.product_id, li.quantity, li.price_at_sale, li.custom_name, li.quantity_unit,
+            p.type, ${SHOWN_TEA_NAME_SQL} AS product_name,
             p.chinese_name, p.year, p.origin_region, p.origin_country, p.form,
             p.image_url, p.additional_images, p.description, ${LINK_TEA_DETAIL_SQL}
        FROM invoice_line_items li
@@ -96,13 +104,17 @@ export async function loadPayLinkTeaLines(
     const price = Number(row.price_at_sale) || 0;
     const name = String(row.custom_name || row.product_name || 'Tea').trim();
     const images = linkTeaPhotos(row.image_url, row.additional_images);
+    // A line counted in pieces reads as pieces: teaware, and a piece written
+    // by name with no stock record (a tray sold once), which keeps its unit
+    // on the line, not on a product.
+    const byPiece = boughtLineQuantityUnit(row) === 'unit';
     return {
       ...linkTeaDetail(row),
       description: typeof row.description === 'string' ? row.description : null,
       images,
       product_id: row.product_id ?? null,
       name,
-      type: row.type ?? null,
+      type: row.type ?? (byPiece ? 'Teaware' : null),
       chinese_name: row.chinese_name ?? null,
       year: row.year == null ? null : Number(row.year),
       origin_region: row.origin_region ?? null,
@@ -110,7 +122,7 @@ export async function loadPayLinkTeaLines(
       form: row.form ?? null,
       image_url: images[0] ?? null,
       quantity,
-      unit: row.type === 'Teaware' ? 'piece' : 'g',
+      unit: byPiece ? 'piece' : 'g',
       line_total_usd: Math.round(quantity * price * 100) / 100,
     };
   });

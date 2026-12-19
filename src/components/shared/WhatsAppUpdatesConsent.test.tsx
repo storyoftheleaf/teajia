@@ -2,10 +2,13 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+vi.mock('../../admin/hooks/useRates', () => ({ useRates: () => ({ data: [] }) }));
 vi.mock('../../admin/hooks/useAdminData', () => ({ useRates: () => ({ data: [] }) }));
 vi.mock('../../lib/api', () => ({ api: { inquiries: { create: vi.fn() } } }));
 // Tea credit (Launch 5) is closed here: nothing to offer at checkout.
 vi.mock('../../hooks/useMyTeaCredit', () => ({ useMyTeaCredit: () => ({ enabled: false, data: undefined, isLoading: false, isError: false }) }));
+// The order reads the catalogue to price its lines; this file is about the consent box.
+vi.mock('../../hooks/useCartCatalogue', () => ({ useCartCatalogue: () => undefined }));
 
 import { MemoryRouter } from 'react-router-dom';
 import { PublicCart } from './PublicCart';

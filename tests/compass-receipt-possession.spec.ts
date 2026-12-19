@@ -25,11 +25,14 @@ test('a measured free sample stays private and only confirmation changes Invento
     const entry = { ...createEmptyEntry('tea'), id: 'sample-entry', name: 'Free sample', vendorName: 'Fixture Supplier', sampleState: 'received', isSample: true, status: 'noted' };
     useTeaCompassStore.setState({ entries: [entry], pendingEntries: [], activeEntryId: 'sample-entry' });
   });
-  await page.getByRole('button', { name: 'Record received sample', exact: true }).filter({ visible: true }).click();
+  // Sample, then "It is here" (already in hand): weighing it is optional, and
+  // only a weight typed offers the receipt.
+  const sample = page.getByTestId('capture-action-footer').filter({ visible: true }).getByRole('button', { name: 'Sample', exact: true });
+  await sample.click();
   const quantity = page.getByRole('spinbutton', { name: 'Received quantity' });
   const review = page.getByRole('button', { name: 'Review sample receipt' });
   await expect(quantity).toHaveValue('');
-  await expect(review).toBeDisabled();
+  await expect(review).toHaveCount(0);
   await expect(page.getByLabel('Acquisition', { exact: true })).toHaveCount(0);
   await quantity.fill('10');
   await review.click();
@@ -47,13 +50,13 @@ test('a measured free sample stays private and only confirmation changes Invento
   expect(cancelled).toBe(true);
   expect(accepted).toBe(false);
 
-  await page.getByRole('button', { name: 'Record received sample', exact: true }).filter({ visible: true }).click();
-  await expect(quantity).toHaveValue('');
+  if (!(await quantity.isVisible())) await sample.click();
   await quantity.fill('10');
   await review.click();
   await confirmation.getByRole('button', { name: 'Record 10 g', exact: true }).click();
   expect(accepted).toBe(true);
   await expect(page.getByRole('link', { name: 'Open tea in Library' })).toHaveAttribute('href', '/admin/compass?tab=library&entry=sample-entry');
+  await expect(page.getByRole('link', { name: 'Waiting, under Samples to taste' })).toHaveAttribute('href', '/admin/compass?tab=library&show=waiting&group=taste');
 });
 
 test('Library possession filters use linked Inventory purpose, never legacy status', async ({ page }) => {
@@ -69,8 +72,9 @@ test('Library possession filters use linked Inventory purpose, never legacy stat
     useTeaCompassStore.setState({ entries: ['working', 'sample', 'personal', 'none'].map((id) => ({ ...createEmptyEntry('tea'), id, name: id, status: id === 'none' ? 'in_stock' : 'noted', synced: true })), pendingEntries: [] });
   });
   await page.getByRole('tab', { name: 'Library' }).click();
-  await page.getByRole('button', { name: /Filter/ }).click();
-  await page.getByLabel('Possession').selectOption('none');
+  await page.getByRole('button', { name: /^View and sort/ }).click();
+  await page.getByRole('button', { name: /More filters/ }).click();
+  await page.getByLabel('Kept as').selectOption('none');
   await page.getByRole('button', { name: 'Apply filters' }).click();
   await expect(page.locator('span:visible').filter({ hasText: /^none$/ })).toBeVisible();
   await expect(page.getByText('working', { exact: true })).toHaveCount(0);

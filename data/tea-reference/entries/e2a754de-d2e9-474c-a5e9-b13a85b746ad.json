@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-25T15:49:52.390Z",
+  "composedAt": "2026-12-16T15:34:26.144Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": 2016,
     "origin": "Lincang, Yunnan, China",
     "stockGrams": 280,
-    "pricePerGramUsd": 1.13,
+    "pricePerGramUsd": 1.1,
     "tags": [
       "distinct bitterness",
       "wild berry",
@@ -24,18 +24,16 @@
     "productId": "e2a754de-d2e9-474c-a5e9-b13a85b746ad",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "A cake of [raw pu’er](sheng:identity) from Lincang in Yunnan, made in 2016 from purple-leaf tea. The leaf was [sun-dried](sheng:making) as maocha and then pressed into a cake. Because it is never hot-air dried, some of the leaf’s own activity survives, and with no fast fermentation of the kind shou receives, the cake has been [changing slowly in storage](sheng:aging) ever since."
+        "layer": "type",
+        "label": "The making",
+        "text": "This cake of [raw pu'er](sheng:identity) comes from Lincang, in Yunnan, and was made in 2016. Raw means it was never given the fast fermentation that makes shou, so it changes slowly, year by year. The leaf was [fried in a wok and dried in the sun](sheng:making) into maocha, the rough tea, and because the wok heat leaves some of the leaf's own activity alive, the tea keeps changing after it is made. The maocha was then [pressed into a cake](sheng:pressing). How large and how tight a pressing is decides how fast a cake changes: a tight, large cake moves slowly, and a loose or small one faster."
       },
       {
         "layer": "age",
-        "text": "At ten years it sits where the trade begins to disagree: some count a raw pu’er as [aged](sheng:ageing) from ten years, while many wait for twenty or more. How far this cake has come depends on how it was pressed and kept, as well as on the years."
+        "label": "The years",
+        "text": "At ten years, this cake sits right at the line where the trade starts to argue about [aged raw pu'er](sheng:ageing). Some count a sheng as aged from ten years, while many wait for twenty or more. Over those years a raw pu'er moves in the cup from pale gold toward amber and then red, and the [way it is kept](sheng:aging) becomes part of each cake's own history. Chinese medicine counts [young raw pu'er as cold](sheng:ageing-tcm), and slow change over the years is said to turn that cold into a soft warmth."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Pry the leaf off a cake or brick in chunks with a pick or knife, from the surface and toward the centre, rather than crumbling it. A mix of larger pieces and smaller ones brews evenly. Young raw pu’er takes water a little off the boil, about 85 to 95°C, because hotter water draws out more of its bitterness; an aged one takes 95°C to boiling. A common start is about 7 grams to 100 ml and a quick rinse of a few seconds, then a first steep of ten to fifteen seconds, adding a few seconds each round. A good raw tea gives eight to ten cups or more."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged Sheng Pu’er",
@@ -43,6 +41,8 @@
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -57,7 +57,7 @@
       "rev": 1
     },
     {
-      "claimId": "sheng:aging",
+      "claimId": "sheng:pressing",
       "rev": 1
     },
     {
@@ -65,12 +65,12 @@
       "rev": 1
     },
     {
-      "claimId": "sheng:brewing-pressed",
+      "claimId": "sheng:aging",
       "rev": 1
     },
     {
-      "claimId": "sheng:brewing",
-      "rev": 1
+      "claimId": "sheng:ageing-tcm",
+      "rev": 2
     },
     {
       "claimId": "sheng:notice-aged",
@@ -79,5 +79,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-25T23:18:54.955Z"
+  "approvedAt": "2026-12-16T15:34:48.396Z"
 }

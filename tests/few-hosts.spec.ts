@@ -29,10 +29,13 @@ import { join } from 'node:path';
 import type { Browser, BrowserContext, Page } from '@playwright/test';
 import { expect, stubBrowserServices, test } from './fixtures';
 import { endTheTable } from './helpers/fewHostsClock';
+import { expectTableSet, writeTableCard } from './helpers/tableCard';
+
+test.skip(!process.env.FEW_HOSTS_STATE, 'Needs the offline fixture sandbox: set FEW_HOSTS_STATE and the rest (see the header).');
 
 const ON_URL = process.env.FEW_HOSTS_ON_URL ?? 'http://127.0.0.1:7797';
 const OFF_URL = process.env.FEW_HOSTS_OFF_URL ?? 'http://127.0.0.1:7798';
-const SHOT_DIR = process.env.FEW_HOSTS_SHOTS ?? '/tmp/claude-0/-home-claude/35661dde-1186-5f5b-8460-a19d4e6461f6/scratchpad/h13';
+const SHOT_DIR = process.env.FEW_HOSTS_SHOTS ?? join(tmpdir(), 'few-hosts-shots');
 
 const RUN = Date.now().toString(36).slice(-5);
 const ADDRESS = 'Jalan Hantu Teh 12, Ubud';
@@ -125,12 +128,9 @@ function dayWords(date: string) {
 async function makeTable(page: Page, date: string, options: { door?: 'link'; seats?: number } = {}) {
   await page.goto('/account/host');
   await expect(page.getByRole('heading', { level: 1, name: 'Host a table' })).toBeVisible();
-  await page.locator('input[name=date]').fill(date);
-  await page.locator('input[name=time]').fill('19:00');
-  if (options.seats) await page.locator('input[name=seats]').fill(String(options.seats));
-  if (options.door === 'link') await page.getByLabel('Anyone with the link has a seat').check();
+  await writeTableCard(page, { date, seats: options.seats, door: options.door === 'link' ? 'Anyone with the link has a seat' : undefined });
   await page.getByRole('button', { name: 'Make the table' }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Your table is ready' })).toBeVisible();
+  await expectTableSet(page);
   const link = await page.getByLabel('Table link').inputValue();
   const href = await page.getByRole('link', { name: 'Open the table’s page' }).getAttribute('href');
   const id = decodeURIComponent((href ?? '').split('/').pop() ?? '');
@@ -232,10 +232,10 @@ for (const size of SIZES) {
         const words = dayWords(tableDate);
         await expect(stranger.page.getByText(new RegExp(`${words.weekday} · ${words.rest}`, 'i'))).toBeVisible();
         await expect(stranger.page.getByText('7:00 PM')).toBeVisible();
-        await expect(stranger.page.getByTestId('session-host')).toHaveText(/Hosted by Ana/);
-        await expect(stranger.page.getByText(/6 of 6 seats open/i)).toBeVisible();
-        await expect(stranger.page.getByTestId('photographs-line')).toContainText('Photographs are sometimes taken at the table');
-        await expect(stranger.page.getByRole('button', { name: 'Request your seat' })).toBeVisible();
+        await expect(stranger.page.getByTestId('session-host')).toHaveText(/Ana/);
+        await expect(stranger.page.getByText(/0 of 6 seats taken/i)).toBeVisible();
+        await expect(stranger.page.getByTestId('share-link-row').first()).toContainText('Copy link');
+        await expect(stranger.page.getByTestId('pass-ask')).toBeVisible();
         await expectNoWay(stranger.page);
         // The area the host gave in step 1, and never the placeholder.
         expect(JSON.parse(publicText).area_hint, 'the public answer names the area').toBe(AREA);
@@ -256,14 +256,13 @@ for (const size of SIZES) {
       try {
         await signIn(guest.page, 'mei', 'mei');
         await guest.page.goto(table!.path);
-        await guest.page.getByRole('button', { name: 'Request your seat' }).click();
-        const sheet = guest.page.getByRole('dialog', { name: 'Request your seat' });
+        const sheet = guest.page.getByTestId('pass-ask');
         const name = `Mei Visitor ${RUN} ${tag}`;
         await sheet.getByLabel('Your name').fill(name);
         const change = sheet.getByRole('button', { name: 'Change' });
         if (await change.count()) await change.click();
         await sheet.getByRole('button', { name: 'WhatsApp', exact: true }).click();
-        await sheet.getByLabel('Country code').fill('+62');
+        await sheet.getByLabel('Country', { exact: true }).selectOption('ID');
         await sheet.getByLabel('WhatsApp number').fill('812345678');
         const sent = guest.page.waitForResponse(r => /\/api\/events\/[^/]+\/rsvp$/.test(r.url()) && r.request().method() === 'POST');
         await sheet.getByRole('button', { name: 'Request my seat' }).click();
@@ -271,18 +270,16 @@ for (const size of SIZES) {
         expect(response.status(), `the request answered: ${await response.text()}`).toBe(201);
         const { magic_token: token, status } = await response.json() as { magic_token: string; status: string };
         expect(status).toBe('requested');
-        await expect(sheet.getByRole('heading', { name: 'Request received.' })).toBeVisible();
-        await expect(sheet.getByText(/once your seat is confirmed/i)).toBeVisible();
-        await sheet.getByRole('button', { name: 'Done' }).click();
+        await expect(guest.page.getByText('The host will answer you, and this pass shows the answer.')).toBeVisible();
         updateShared(w, { guest: { name, token } });
 
         // The session's page now shows her own state and the way back to her page, not the form.
-        await expect(guest.page.getByTestId('my-seat')).toContainText('You asked for a seat');
-        await expect(guest.page.getByRole('link', { name: 'Open your page' })).toHaveAttribute('href', `/m/${token}`);
-        await expect(guest.page.getByRole('button', { name: 'Request your seat' })).toHaveCount(0);
+        await expect(guest.page.getByTestId('my-seat')).toContainText('Seat asked for');
+        await expect(guest.page.getByRole('link', { name: 'Open your pass' })).toHaveAttribute('href', `/m/${token}`);
+        await expect(guest.page.getByTestId('pass-ask')).toHaveCount(0);
         await guest.page.reload();
-        await expect(guest.page.getByTestId('my-seat')).toContainText('You asked for a seat');
-        await expect(guest.page.getByRole('button', { name: 'Request your seat' })).toHaveCount(0);
+        await expect(guest.page.getByTestId('my-seat')).toContainText('Seat asked for');
+        await expect(guest.page.getByTestId('pass-ask')).toHaveCount(0);
 
         // Their own page: waiting, and no way to the house.
         const answered = guest.page.waitForResponse(r => r.url().endsWith(`/api/rsvp/${token}`) && r.request().method() === 'GET');
@@ -366,8 +363,7 @@ for (const size of SIZES) {
           const person = await newPerson(browser, size);
           try {
             await person.page.goto(made.path);
-            await person.page.getByRole('button', { name: 'Reserve my seat' }).click();
-            const sheet = person.page.getByRole('dialog', { name: 'Reserve your seat' });
+            const sheet = person.page.getByTestId('pass-ask');
             const name = `Link Guest ${label} ${RUN}`;
             await sheet.getByLabel('Your name').fill(name);
             const sent = person.page.waitForResponse(r => /\/api\/events\/[^/]+\/rsvp$/.test(r.url()) && r.request().method() === 'POST');
@@ -376,7 +372,7 @@ for (const size of SIZES) {
             expect(response.status(), `the seat answered: ${await response.text()}`).toBe(201);
             const answer = await response.json() as { magic_token: string; status: string };
             expect(answer.status, 'a seat at once').toBe('confirmed');
-            await expect(sheet.getByTestId('seat-by-link-done').getByRole('heading', { name: 'You have a seat.' })).toBeVisible();
+            await expect(person.page.getByTestId('seat-by-link-done').getByRole('button', { name: 'Copy my link' })).toBeVisible();
             guests.push({ name, token: answer.magic_token });
             await assertClean(person);
           } finally { await person.context.close(); }

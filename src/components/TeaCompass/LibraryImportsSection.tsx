@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import React, { useEffect, useId, useRef, useState, type RefObject } from 'react';
 import type { CurateImportDetail } from '../../lib/api';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';

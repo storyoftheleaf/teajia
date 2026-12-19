@@ -17,7 +17,13 @@ export const teaTableApi = {
     if (show !== 'all') query.set('show', show);
     if (before) query.set('before', before);
     const tail = query.toString();
-    return handleResponse(await fetchWithTimeout(`${API_URL}/api/tea-table${tail ? `?${tail}` : ''}`, { signal, cache: 'no-store' }));
+    const body: Partial<TeaTablePage> | null = await handleResponse(await fetchWithTimeout(`${API_URL}/api/tea-table${tail ? `?${tail}` : ''}`, { signal, cache: 'no-store' }));
+    // A body without the two lists (an older Worker, a proxy's {}) reads as an empty table, never a crash.
+    return {
+      held: Array.isArray(body?.held) ? body.held : [],
+      items: Array.isArray(body?.items) ? body.items : [],
+      earlier: typeof body?.earlier === 'string' ? body.earlier : null,
+    };
   },
   /** What the caller kept, and which pieces are their own. */
   mine: (): Promise<TeaTableMine> => authedFetch(`${API_URL}/api/tea-table/me`),
@@ -41,7 +47,10 @@ export const teaTableApi = {
       authedFetch(`${API_URL}/api/admin/tea-table/recaps/${encodeURIComponent(eventId)}`, { method: on ? 'PUT' : 'DELETE' }),
   },
   manage: {
-    list: (): Promise<{ items: TeaTableManageItem[] }> => authedFetch(`${API_URL}/api/admin/tea-table`),
+    list: async (): Promise<{ items: TeaTableManageItem[] }> => {
+      const body: { items?: unknown } | null = await authedFetch(`${API_URL}/api/admin/tea-table`);
+      return { items: Array.isArray(body?.items) ? body.items as TeaTableManageItem[] : [] };
+    },
     hide: (kind: TeaTableKind, id: string, hidden: boolean): Promise<{ hidden: boolean }> =>
       authedFetch(`${API_URL}/api/admin/tea-table/hide`, { method: 'POST', body: JSON.stringify({ kind, id, hidden }) }),
   },

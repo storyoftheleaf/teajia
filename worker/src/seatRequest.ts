@@ -1,5 +1,5 @@
 // Taking a seat by name (Launch 2, slice H5:
-// todo/plans/guests-and-tea-masters-launch-2-run.md, hard question 8, "Astra,
+// https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md, hard question 8, "Astra,
 // H5: a seat by name").
 //
 // The decisions handleRSVP (worker/src/index.ts) takes before it writes, kept

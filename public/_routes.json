@@ -1,6 +1,7 @@
 {
   "version": 1,
   "include": [
+    "/",
     "/assets/*",
     "/read-assets/*",
     "/api/*",
@@ -10,12 +11,24 @@
     "/media/*",
     "/read",
     "/read/*",
+    "/wisdom",
+    "/tea-table",
+    "/tea-houses",
+    "/offerings",
+    "/events",
+    "/shop",
+    "/people",
     "/atlas",
     "/atlas/*",
     "/tea-atlas",
     "/tea-atlas/*",
     "/article/*",
     "/shop/product/*",
+    "/c/*",
+    "/event/*",
+    "/sit/*",
+    "/sits/casual/*",
+    "/people/*",
     "/sitemap-products.xml"
   ],
   "exclude": []

@@ -92,7 +92,7 @@ describe('one samples-only holdings reading for browser and agents',()=>{
   // tea_compass_entries the outer loop and re-reads every row in the account
   // per step: 142,009 rows for a page of 201 teas on a 300-tea shelf against
   // Miniflare's D1, against 4,755 pinned. Measured in
-  // todo/plans/curate-holdings-d1-reads-measurement.md; re-measure with
+  // https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/curate-holdings-d1-reads-measurement.md; re-measure with
   // worker/scripts/measure-holdings-rows.mjs before changing this line.
   const source=readFileSync(join(process.cwd(),'worker/src/curateHoldings.ts'),'utf8');
   expect(source).toContain('FROM family f JOIN tea_compass_entries e ON e.merged_into_id=f.id');

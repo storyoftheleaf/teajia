@@ -22,11 +22,12 @@ test('Read index lists live curated pieces without exposing drafts or queried ar
 
   await page.goto('/read');
 
-  // The published pieces: the four the curated register marks live, and
-  // From Leaf to Liquor, the flagship that is public by construction
-  // (isUngatedReadPath) and so is listed for everyone.
-  for (const href of ['/read/leaf-to-liquor', '/read/ritual', '/read/atlas', '/read/tasting', '/read/porcelain-and-tea']) {
-    await expect(page.locator(`a[href="${href}"]`).first()).toBeVisible();
+  // Porcelain and Tea is the one finished piece (Adrian, 2026-12-04). The
+  // rest wait until they are written; From Leaf to Liquor keeps its open
+  // route but leaves the contents.
+  await expect(page.locator('a[href="/read/porcelain-and-tea"]').first()).toBeVisible();
+  for (const href of ['/read/leaf-to-liquor', '/read/ritual', '/read/atlas', '/read/tasting']) {
+    await expect(page.locator(`a[href="${href}"]`)).toHaveCount(0);
   }
 
   // Draft curated pieces remain owner-only, and the retained article query is

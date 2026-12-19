@@ -27,10 +27,6 @@
         "text": "Dark tea is made to be kept, and the trade [values it more with age](dark:ageing). This one is thirty-six years old. How far it has changed depends on how it was stored. The trade does not agree on one way: some keep dark tea cool and dry for a slow, clean change, others warmer and more humid for a faster one."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Dark tea takes boiling water. Its leaf is mature and dense, so it gives up its flavour slowly and is hard to overbrew. Rinse it first with boiling water and pour that off within seconds: the rinse wakes the leaf and washes off dust and any stale smell from storage, and an old tea may take a second rinse. In a small pot use plenty of leaf, about 7 grams to 120 ml, then steep very briefly at first and a little longer each time; a good dark tea gives many cups."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "dark tea",
@@ -53,10 +49,6 @@
     },
     {
       "claimId": "dark:ageing",
-      "rev": 1
-    },
-    {
-      "claimId": "dark:brewing",
       "rev": 1
     },
     {

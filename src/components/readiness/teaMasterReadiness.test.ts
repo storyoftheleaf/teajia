@@ -70,13 +70,13 @@ describe('tea master readiness', () => {
   it('names the first unfinished step and where it is fixed', () => {
     const readiness = buildTeaMasterReadiness({ person: unstartedPerson, shop: openShop });
 
-    expect(readiness.nextStep).toMatchObject({ id: 'identity', route: '/account/profile' });
+    expect(readiness.nextStep).toMatchObject({ id: 'identity', route: '/account/settings#your-page' });
 
     const paymentsLeft = buildTeaMasterReadiness({
       person: { ...finishedPerson, publishedPaymentMethods: 0 },
       shop: openShop,
     });
-    expect(paymentsLeft.nextStep).toMatchObject({ id: 'payments', route: '/account/profile' });
+    expect(paymentsLeft.nextStep).toMatchObject({ id: 'payments', route: '/account/settings#your-page' });
   });
 
   it('reports complete only when nothing at all is left', () => {

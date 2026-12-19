@@ -1,0 +1,85 @@
+{
+  "status": "approved",
+  "composedAt": "2026-12-03T04:47:44.486Z",
+  "writer": "claude opus",
+  "checker": "claude opus",
+  "record": {
+    "id": "70a6a5ef-257f-4a5c-82a8-565ff9a749ea",
+    "name": "2015 An Cha",
+    "chineseName": "安茶",
+    "type": "Dark",
+    "form": "Bamboo basket",
+    "year": 2015,
+    "origin": "Qimen County, Anhui, China",
+    "stockGrams": 1,
+    "pricePerGramUsd": null,
+    "tags": []
+  },
+  "entry": {
+    "productId": "70a6a5ef-257f-4a5c-82a8-565ff9a749ea",
+    "paragraphs": [
+      {
+        "layer": "place",
+        "text": "An tea (安茶) comes from Qimen County in southern Anhui, where it is made around Luxi and Rongkou from the local Qimen bush, the same plant that gives [Keemun](anhui:keemun) red tea. Sellers also call it Liu An, which leads to some confusion. The name is said to come from the old Liu An way of making and trading the tea, and it has nothing to do with [Lu'an Guapian](anhui:lu-an-names), the green tea from that city."
+      },
+      {
+        "layer": "type",
+        "text": "An tea is a [Liu An basket tea](liu-an:definition), which makes it a [dark tea](dark:definition): after the leaf is made, it is left to change slowly in warmth and moisture. Spring leaf is first made much like a green tea. In autumn it is fired over charcoal, then spread on bamboo mats outdoors for one night to take the [night dew](liu-an:making) and gathered before sunrise. After that it is steamed soft, packed into small baskets lined with [bamboo leaf](liu-an:basket) and fired once more. For most of its history the tea went south to Guangdong, Hong Kong and Macau. War stopped its making in the 1930s and 1940s, and it only came back in the early 1990s, after tea people in Hong Kong sent an old basket to Anhui and asked for it to be made again. You can read more about this in [the southern trade](liu-an:southern-trade)."
+      },
+      {
+        "layer": "age",
+        "text": "Basket tea is sold only after it has rested for some years, commonly three, and it is [said to improve](liu-an:ageing) the longer it stays in its basket. This basket is from 2015."
+      }
+    ],
+    "notice": {
+      "layer": "notice",
+      "styleName": "aged Liu An",
+      "text": "A redder, browner liquor, the smoke gone, and the cup moving toward medicinal, woody and camphor notes, often with betel nut."
+    },
+    "missing": [
+      "A voice note from you on this lot",
+      "Photos"
+    ]
+  },
+  "claimUses": [
+    {
+      "claimId": "anhui:keemun",
+      "rev": 1
+    },
+    {
+      "claimId": "anhui:lu-an-names",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-an:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "dark:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-an:making",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-an:basket",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-an:southern-trade",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-an:ageing",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-an:notice-aged",
+      "rev": 1
+    }
+  ],
+  "problems": [],
+  "unsupported": [],
+  "approvedAt": "2026-12-03T05:29:42.507Z"
+}

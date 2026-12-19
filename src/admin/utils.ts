@@ -1,7 +1,7 @@
 import { Currency, ExchangeRate, Product, StoredCurrency } from './types';
 import type { InventoryItem } from '../types';
 import { fetchWithTimeout } from '../lib/api';
-import { SHOP_MARKUP_MULTIPLIER } from '../lib/markup';
+import { roundPriceUp, SHOP_MARKUP_MULTIPLIER } from '../lib/markup';
 import { isUnrecordedCurrency, isoCurrencyCode, rateToUsd } from '../lib/currency';
 
 /*
@@ -153,7 +153,7 @@ export const calculatePricing = (
      selling, which is the admin disagreeing with the shop about the same tea. */
   const rateToUSD = isUnrecordedCurrency(currency) ? 1 : rateToUsd(rates, currency);
   if (costAmount == null || !rateToUSD || rateToUSD <= 0) {
-    return { totalShipping: 0, costPerGramSource: 0, trueCostUSD: 0, suggestedRetailUSD: 0, rateUsed: 0 };
+    return { totalShipping: 0, costPerGramSource: 0, trueCostUSD: 0, suggestedRetailUSD: 0, rateUsed: 0, leafPerUnitUSD: 0, freightPerUnitUSD: 0 };
   }
 
   // 2. Calculate Total Cost in Source Currency
@@ -172,14 +172,19 @@ export const calculatePricing = (
   // productPricing.ts prices the shelf the same way.
   const goodsPerUnitUSD = quantity > 0 ? (costAmount / quantity) / rateToUSD : 0;
   const freightPerUnitUSD = trueCostUSD - goodsPerUnitUSD;
-  const suggestedRetailUSD = goodsPerUnitUSD * SHOP_MARKUP_MULTIPLIER + freightPerUnitUSD;
+  // Rounded up to the cent like the shelf (productPricing.ts), never down (Adrian, 2026-11-29).
+  const suggestedRetailUSD = roundPriceUp(goodsPerUnitUSD * SHOP_MARKUP_MULTIPLIER + freightPerUnitUSD);
 
   return {
     totalShipping,
     costPerGramSource: costPerUnitSource,
     trueCostUSD,
     suggestedRetailUSD,
-    rateUsed: rateToUSD
+    rateUsed: rateToUSD,
+    /** The leaf alone a gram in USD, the part the markup multiplies. */
+    leafPerUnitUSD: goodsPerUnitUSD,
+    /** Freight a gram in USD, passed on at cost. */
+    freightPerUnitUSD,
   };
 };
 
@@ -219,6 +224,7 @@ export const productToInventoryItem = (product: Product): InventoryItem => {
     experience: product.experience,
     additionalImages: product.additionalImages,
     material: product.material,
+    teawareDetails: product.teawareDetails,
     capacityMl: product.capacityMl,
     isFeatured: product.isFeatured,
     quantityUnits: product.quantityUnits,

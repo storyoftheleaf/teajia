@@ -139,8 +139,8 @@ describe('isArticleVisible', () => {
   });
 
   it('shows a live route to a visitor', () => {
-    expect(ARTICLE_LIVE['/read/ritual']).toBe(true);
-    expect(isArticleVisible('/read/ritual', false)).toBe(true);
+    expect(ARTICLE_LIVE['/read/porcelain-and-tea']).toBe(true);
+    expect(isArticleVisible('/read/porcelain-and-tea', false)).toBe(true);
   });
 
   it('shows every route to an owner, live or draft', () => {
@@ -286,16 +286,17 @@ describe('the "More from The Art of Tea" rail names only what a visitor can open
   });
 
   it('drops exactly the drafts, and keeps every live companion', () => {
-    // The pre-fix reading of /read/atlas's own rail, pinned. If a piece is
+    // /read/atlas's own rail, pinned, with Seven Steeps a draft since 2026-12-04. If a piece is
     // published later the expectation moves on purpose, and the test says so
     // rather than passing silently.
     const links: MoreLink[] = [
+      { to: '/read/porcelain-and-tea', kicker: '', title: 'Porcelain and Tea', blurb: '' },
       { to: '/read/ritual', kicker: '', title: 'Seven Steeps', blurb: '' },
       { to: '/read/history', kicker: '', title: 'Ten Thousand Mornings', blurb: '' },
       { to: '/read/leaf-to-liquor', kicker: '', title: 'From Leaf to Liquor', blurb: '' },
     ];
     expect(visibleMoreLinks(links, false).map((l) => l.to)).toEqual([
-      '/read/ritual',
+      '/read/porcelain-and-tea',
       '/read/leaf-to-liquor',
     ]);
   });

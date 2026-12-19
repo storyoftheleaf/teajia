@@ -6,6 +6,8 @@ import { ShopCurrencyPicker } from '../ShopCurrencyPicker';
 
 export interface TeaAmountListProps {
   item: InventoryItem;
+  /** The tea's name over the open list (the phone's ledge). */
+  title?: string;
   pricePerGram: number;
   maxGrams: number;
   selectedGrams?: number;
@@ -15,10 +17,17 @@ export interface TeaAmountListProps {
   formatRate?: (usdPerGram: number) => { value: string; unit: string };
   formatPlainTotal?: (usd: number) => string;
   inOrderLabel?: string;
+  /** What the shop has to say about stock before an amount is chosen, as one sentence. */
+  stockSentence?: string;
   onChoose: (grams: number) => void;
   onCustom: () => void;
   variant?: 'rail' | 'docked' | 'pinned' | 'picker';
   id?: string;
+  /**
+   * The seller's own list (an invoice): the shop's amounts plus a 5g sample,
+   * half a piece, two pieces and all that is left. Never set on the public shop.
+   */
+  seller?: boolean;
 }
 
 export interface TeaAmountCell {
@@ -38,6 +47,8 @@ export interface TeaAmountCell {
   perGram?: string;
   /** The same rate as figure and unit, for the list's two-line cell. */
   rate?: { value: string; unit: string };
+  /** The whole piece as it comes (a cake, a brick, one sealed box): boxed as the amount to buy (Adrian, 2026-12-17). */
+  whole?: boolean;
   /** What the amount is for, under its weight. Omitted for unusual sizes. */
   caption?: string;
   /** The weight this cell stands for, when it stands for a fixed one. */
@@ -50,7 +61,7 @@ export interface TeaAmountCell {
 /** Shared amount labels and quotes, also read by the product page's closed bar. */
 export function buildTeaAmountCells({
   item, pricePerGram, maxGrams, selectedGrams: grams, customMode = false,
-  formatPrice, formatPerGram, formatRate, formatPlainTotal, onChoose, onCustom,
+  formatPrice, formatPerGram, formatRate, formatPlainTotal, onChoose, onCustom, seller = false,
 }: TeaAmountListProps): TeaAmountCell[] {
   /* "One box", "two boxes". Sealed tea is counted, not weighed, so the strip
      says how many of the thing rather than how many grams, and the gram figure
@@ -68,21 +79,39 @@ export function buildTeaAmountCells({
   // Every figure a reader sees comes through here, so the ladder and the
   // add-to-order total can never drift apart. An admin override formats
   // against its own rate table and keeps that job.
+  const quoteAt = (g: number) => quoteGrams(pricePerGram, g, { wholePieceGrams: wholePiece?.grams });
   const priceFor = (g: number) =>
     formatPrice
       ? formatPrice(pricePerGram, g)
-      : fmtShopPrice(quoteGrams(pricePerGram, g, { wholePieceGrams: wholePiece?.grams }).totalUsd);
+      : fmtShopPrice(quoteAt(g).totalUsd);
 
   /* The same figure, without the currency's name on the front. Same curve,
      same call: this is priceFor with the label stripped, not a second way of
      working out what a weight costs. */
   const plainPriceFor = (g: number) =>
     formatPlainTotal
-      ? formatPlainTotal(quoteGrams(pricePerGram, g, { wholePieceGrams: wholePiece?.grams }).totalUsd)
+      ? formatPlainTotal(quoteAt(g).totalUsd)
       : priceFor(g);
 
   // Which sizes this tea shows, and what each costs, both from one place.
-  const sizeQuotes = offeredSizes(pricePerGram, maxGrams, { wholePieceGrams: wholePiece?.grams, unitGrams: sellUnit?.grams });
+  const shopQuotes = offeredSizes(pricePerGram, maxGrams, { wholePieceGrams: wholePiece?.grams, unitGrams: sellUnit?.grams });
+  // The seller's extra rungs, on the same quote so a figure never disagrees with the shop's.
+  const SELLER_CAPTION: Record<string, string> = {};
+  const sellerGrams: number[] = [];
+  if (seller) {
+    const add = (g: number, caption: string) => {
+      const grams = Math.round(g);
+      if (grams <= 0 || grams > maxGrams || shopQuotes.some(q => q.grams === grams) || sellerGrams.includes(grams)) return;
+      sellerGrams.push(grams);
+      SELLER_CAPTION[grams] = caption;
+    };
+    if (!sellUnit) add(5, 'a sample');
+    if (wholePiece && !sellUnit) add(wholePiece.grams / 2, `broken from the open ${wholePiece.label.toLowerCase()}`);
+    if (wholePiece) add(wholePiece.grams * 2, 'unbroken');
+    if (!sellUnit) add(Math.floor(maxGrams), 'all that is left');
+  }
+  const sizeQuotes = [...shopQuotes, ...sellerGrams.map(quoteAt)]
+    .sort((a, b) => a.grams - b.grams);
   const stripGrams = sizeQuotes.map(q => q.grams);
   const customActive = grams != null && (customMode || !stripGrams.includes(grams));
 
@@ -106,16 +135,23 @@ export function buildTeaAmountCells({
          take its key and its name, and React would be handed the same key
          twice down one strip. */
       const isWhole = wholePiece != null && q.grams === wholePiece.grams;
+      const sellerCaption = SELLER_CAPTION[q.grams];
+      const sellerLabel = !sellerCaption || !wholePiece ? null
+        : q.grams === Math.round(wholePiece.grams / 2) ? `Half a ${wholePiece.label.toLowerCase()}`
+        : q.grams === wholePiece.grams * 2 && !sellUnit ? `Two ${pluralUnit(wholePiece.label)}`
+        : null;
       // How many sealed units this rung is, for the teas that come that way.
       const units = sellUnit ? Math.round(q.grams / sellUnit.grams) : 0;
       return {
         key: isWhole ? 'whole-piece' : String(q.grams),
-        label: sellUnit
+        label: sellerLabel ?? (sellUnit
           ? unitLabel(units, sellUnit.label)
-          : isWhole ? `The ${wholePiece!.label.toLowerCase()}` : `${q.grams}g`,
+          : isWhole ? `The ${wholePiece!.label.toLowerCase()}` : `${q.grams}g`),
         sub: plainPriceFor(q.grams),
         subFull: priceFor(q.grams),
-        caption: sellUnit
+        caption: sellerCaption
+          ? (sellerLabel ? `${q.grams}g, ${sellerCaption}` : sellerCaption)
+          : sellUnit
           ? `${q.grams}g, sealed${units === 1 ? ', the smallest amount there is' : ''}`
           : isWhole
             ? `${q.grams}g, unbroken, keeps ageing`
@@ -123,6 +159,7 @@ export function buildTeaAmountCells({
         perGram: formatPerGram ? formatPerGram(q.perGramUsd) : undefined,
         rate: formatRate ? formatRate(q.perGramUsd) : undefined,
         chooseGrams: q.grams,
+        whole: isWhole || units === 1,
         active: !customActive && grams === q.grams,
         ariaLabel: isWhole
           ? `One whole ${wholePiece!.label.toLowerCase()}, ${q.grams} grams`
@@ -137,7 +174,7 @@ export function buildTeaAmountCells({
       subFull: customActive ? priceFor(grams!) : '',
       caption: sellUnit
         ? `more than four, in whole ${pluralUnit(sellUnit.label)}`
-        : 'any weight, priced on the same curve',
+        : 'any weight, same curve',
       active: customActive,
       ariaLabel: sellUnit ? 'A larger number of units' : 'Custom amount, including sample sizes',
       onSelect: onCustom,
@@ -147,14 +184,18 @@ export function buildTeaAmountCells({
 
 /** The existing list layout also renders the footer's counted teaware cells. */
 export function AmountCellList({
-  cells, wholePiece, variant = 'pinned', id, showCurrency, inOrderLabel, countedPieces,
+  cells, wholePiece, variant = 'pinned', id, showCurrency, inOrderLabel, stockSentence, countedPieces, title,
 }: {
+  /** The tea's name, set over the open list like its plaque (Adrian, 2026-12-17). */
+  title?: string;
   cells: TeaAmountCell[];
   wholePiece?: { label: string };
   variant?: TeaAmountListProps['variant'];
   id?: string;
   showCurrency?: boolean;
   inOrderLabel?: string;
+  /** What the shop has to say about stock before an amount is chosen, as one sentence. */
+  stockSentence?: string;
   countedPieces?: boolean;
 }) {
   const isRail = variant === 'rail';
@@ -188,7 +229,16 @@ export function AmountCellList({
           "How much" is gone from this row. The sentence under it named
           the same thing in words a reader can act on, so the caps
           label was a heading over a heading. */}
-      {(!countedPieces || showCurrency) && <div className="flex items-center justify-between gap-2 px-3.5 pb-2 pt-3">
+      {/* The phone's ledge: one quiet heading row over the columns, the tea's name
+          where a caption would be (Adrian, 2026-12-17, the Hairline ledge mockup). */}
+      {title && (
+        <div className="tea-amounts__head">
+          <p className="tea-amounts__title">{title}</p>
+          <span className="tea-amounts__col">{cells.find(cell => cell.rate)?.rate?.unit ?? ''}</span>
+          {showCurrency ? <ShopCurrencyPicker /> : <span />}
+        </div>
+      )}
+      {!title && (!countedPieces || showCurrency) && <div className="flex items-center justify-between gap-2 px-3.5 pb-2 pt-3">
         {/* Wraps rather than truncates. Cut off at "a lower pri..."
             the sentence loses the only word that says what happens. */}
         {/* True for loose leaf all the way up. For a tea that comes
@@ -207,6 +257,9 @@ export function AmountCellList({
           the weight onto the line already there rather than starting a
           second one, so this is a running total and the reader can
           watch it move when they press Add. */}
+      {stockSentence && (
+        <p className="m-0 px-3.5 pb-2 font-sans text-ui-12 leading-[1.4] text-tea-text-sec">{stockSentence}</p>
+      )}
       {inOrderLabel && (
         <p className="m-0 px-3.5 pb-2 font-sans text-ui-10 tracking-[0.02em] text-tea-gold-lt">
           {inOrderLabel} of this already in your order
@@ -217,6 +270,7 @@ export function AmountCellList({
           key={cell.key}
           type="button"
           data-active={cell.active}
+          data-whole={cell.whole || undefined}
           aria-pressed={cell.active}
           aria-label={cell.ariaLabel}
           onClick={() => {
@@ -295,5 +349,7 @@ export function TeaAmountList(props: TeaAmountListProps) {
     id={props.id}
     showCurrency={!!props.formatPlainTotal}
     inOrderLabel={props.inOrderLabel}
+    stockSentence={props.stockSentence}
+    title={props.title}
   />;
 }

@@ -1,6 +1,6 @@
 /**
  * The people list: who is on it, in which group, in what order.
- * Plan: todo/plans/teajia-family.md, "The people list" (Adrian, 2026-11-21).
+ * Plan: https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/teajia-family.md, "The people list" (Adrian, 2026-11-21).
  *
  * 1. No photograph, no place on the list. The person's page still answers at
  *    its own address; only the list leaves them out. A photograph placed on
@@ -15,7 +15,7 @@
  * 4. The owner's hand stays on it: a pin puts a person at the top of their
  *    group; the one-tap hide (family_hides) takes a page away altogether.
  *
- * 5. Who pours (quiet acknowledgement, todo/plans/guests-and-tea-masters.md):
+ * 5. Who pours (quiet acknowledgement, https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters.md):
  *    a plain yes when the person is publicly credited as a host, co-host or
  *    guest host on at least one session that has been completed. It is a yes
  *    or a no and nothing more: never a count, never a weight in the order,

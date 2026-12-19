@@ -31,10 +31,6 @@
         "text": "Made in 2018, the tea is now eight years old. That puts it in the stretch of about five to ten years in which [the smell of the pile](shou:age-settling) usually airs away."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Ripe pu’er takes boiling water: fermented, tightly packed leaf needs full heat to open, and it does not scald the way green tea can. A common start is about 7 grams to 100 ml and one quick rinse, which wakes the leaf and carries off dust and any pile smell. Then short steeps that lengthen as the leaf opens, so the cup stays clear rather than heavy; it gives eight or more good cups."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "ripe pu’er",
@@ -68,10 +64,6 @@
     },
     {
       "claimId": "shou:age-settling",
-      "rev": 1
-    },
-    {
-      "claimId": "shou:brewing",
       "rev": 1
     },
     {

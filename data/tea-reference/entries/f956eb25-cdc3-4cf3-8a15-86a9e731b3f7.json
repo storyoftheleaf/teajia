@@ -31,10 +31,6 @@
         "text": "At two years it is a young tea. In Taiwan's tradition of keeping [old tea](taiwan-oolong:ageing), those who give a figure for when an oolong becomes old put it between ten and thirty years."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "In a cup or pot, steep it for about two to five minutes. It is forgiving of small changes in water temperature and steeping time. It can also be cold-brewed, steeped for some hours in the fridge."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "gABA oolong",
@@ -72,10 +68,6 @@
     },
     {
       "claimId": "taiwan-oolong:ageing",
-      "rev": 1
-    },
-    {
-      "claimId": "gaba:brewing",
       "rev": 1
     },
     {

@@ -1,6 +1,13 @@
+import { listingNeedsEntryRefusal, readWisdomEntryRequests, requestWisdomEntry } from './wisdomEntryRequests';
+import { withVisitorAddress } from './visitorAddress';
+import { PUBLIC_PRODUCT_BASE_SQL, PUBLIC_PRODUCT_DETAIL_STATUS_SQL, PUBLIC_PRODUCT_LINK_SQL } from './publicProductSql';
 import { casualSitPublicationRoutes } from './casualSitPublications';
-import { EXPLICIT_INVOICE_ACCESS_SQL, invoiceKeptBy, keepInvoiceForUser, sendsInvoice } from './payInvoiceKeep';
-import { discountPercent, isDiscountLine, readInvoiceDiscount, writeInvoiceDiscount } from './invoiceDiscount';
+import { voidStockReturnStatements } from './voidStockReturn';
+import { stockUnitOf, isNegativeStockError } from './stockUnit';
+import { EXPLICIT_INVOICE_ACCESS_SQL, invoiceKeptBy, keepInvoiceForUser, keptTeasOfInvoice, nameKeeperFromInvoice, sendsInvoice } from './payInvoiceKeep';
+import { collectionSendRecord, invoiceSendRecord, listSends, recordLinkSignal, viewerIsSender, visitorKey } from './sendRecords';
+import { discountLinePercent, discountPercent, isDiscountLine, readInvoiceDiscount, writeInvoiceDiscount } from './invoiceDiscount';
+import { describeLineChange, planInvoiceDetailsEdit } from './invoiceEdit';
 import { listMyBoughtTeas } from './myBoughtTeas';
 import { freightRateWriteRefusal } from './freightRateDoor';
 import { publicSitRoutes, publishedSitRecap } from './publicSitConnections';
@@ -9,21 +16,41 @@ import type { PublicProductReader } from './sessionTeas';
 import {
   PERSONAL_SELLER_WAITING, PERSONAL_SELLER_WAITING_CODE, personalSellerApproved, personalSellerApprovedSql, setPersonalSellerApproval,
 } from './personalSellerApproval';
+import { catalogueItemsOnly, serverPricedItems } from './orderRequestDisplay';
+import { emailEscape, emailGreetingName, finishAfterResponse, formatMoney, fulfillmentEmailHtml } from './orderEmails';
 import { ORDER_NOTICE_ACCOUNT_SQL, orderNoticeRecipient, recordMissingSellerAddress, type OrderNoticeAccount } from './orderNoticeRecipient';
 import { servePrivateSubjectPhotos } from './privateSubjectPhotos';
 import { createMemberPrivateSitsHandler } from './memberPrivateSits';
 import { afterSitRoutes, issueAfterSitLink } from './afterSitAccess';
+import { readHostTableRecap, readRecapChange, saveHostTableRecap } from './hostTableRecap';
+import { readHostTableReading, setHostTableReading } from './hostTableReading';
+import { teaRequestRoutes } from './teaRequests';
+import { mayAskAgainSql, seatAskAgainRoutes } from './seatAskAgain';
+import { seatKeepRoutes } from './seatKeep';
+import { mySeatsRoutes } from './mySeats';
+import { myNeedsYouRoutes } from './myNeedsYou';
+import { pushDeviceRoutes } from './pushDevices';
+import { appSignInDone, appSignInError, appSignInReturn, exchangeAppSignIn, readAppSignIn } from './appSignIn';
+import { sendApns, type ApnsEnv } from './apnsPush';
+import { NEEDS_YOU_MAIL_CRON, sendNeedsYouMail } from './needsYouMail';
+import { sendTableMovedMail } from './tableMoved';
+import { readNeedsCost } from './needsCost';
 import { pourSitRoutes } from './pourSit';
+import { isNamedPourer, tablePourRoutes } from './tablePour';
 import { enteredTastingFlag, eventTastingId, eventTastingSessionId, holdsEventTastingSeat, joinEventTasting, memberFirstName } from './sessionTasting';
 import { boughtLineChestState, boughtLineQuantityUnit, keepBoughtLine, type BoughtOrder } from './chestKeep';
 import { firstTableOpen } from '../../src/lib/firstTable';
+import { teaShortCode } from '../../src/lib/shortCodes';
 import { createHostArticleHandlers, isHostArticleId } from './hostArticleOffers';
 import { favouritesRoutes } from './favourites';
+import { emailConsentErasureStatements, emailConsentRoutes, signupEmailConsentStatements } from './emailConsent';
 import { practiceColumnsRemoved, practiceLinesRoutes } from './practiceLines';
 import { servesAtRoutes } from './servesAt';
 import { setTeaSpaceShown, teaSpacesPageRoutes } from './teaSpacesPage';
+import { answerAsk, askForSpace, HOST_ASK_SQL, readOtherSpace, readOwnerAsks, spaceSaidYes, withdrawAsk } from './teaSpaceAsks';
+import { isSiteOwn, readShownSpace, readSpacePage, readSpacePageInput, saveSpacePage, spacePhotoKey, SPACE_PHOTOS_MAX } from './teaSpacePages';
 import { favouritesOpen } from '../../src/lib/favouritesOpen';
-import { teaTableRoutes } from './teaTable';
+import { setTeaTableRecap, teaTableRoutes } from './teaTable';
 import { knowThisTeaRoutes } from './knowThisTea';
 import { circlesRoutes, publicSeries, seriesForCopy } from './circles';
 import { hostTokensRoutes } from './hostTokens';
@@ -32,19 +59,22 @@ import { fewHostsOpen } from '../../src/lib/fewHosts';
 import { accountHostingStopped, anyoneMayHost, HOSTING_STOPPED_SAYS, hostApproved, hostDoorSql, hostDoorsFor, hostingStoppedSql, hostReachOf, hostStanding, isHostReach, listableHostedSessionSql, personalAccountSql, publicSessionHostSql, reachListedSessionSql, setHostApproval, setHostingStopped, setHostReach, type HostReach } from './hostApproval';
 import { HOST_TEA_MEDIA_KEY, isWalkthroughMedia, mayShowWalkthrough, sessionEndsAt, sessionHasEnded, sessionInstant as sessionStart, sessionMoment, type SessionTimes, WALKTHROUGH_MEDIA_CACHE } from './sessionWalkthrough';
 import { CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL, publicLeadHostSql } from './sessionHost';
+import { publishedPageOf } from './sitDoors';
 import { areaGivesAwayTheWay, isAreaRefusal, readTableArea } from './hostTableArea';
-import { signedWayPhotoUrl, signWayGuide, SIT_HOLDER, WAY_HOST, WAY_SIGNED_SECONDS, wayMediaVerdict } from './wayMedia';
+import { signedWayPhotoUrl, signWayGuide, SIT_HOLDER, WAY_HOST, WAY_MEDIA_ORIGIN, WAY_SIGNED_SECONDS, wayMediaVerdict, wayPhotoKey } from './wayMedia';
 import { MAX_WAY_FILM_BYTES, WAY_FILM_KEY, wayFilmExtension, wayFilmRange, wayFilmRefusal } from './wayFilm';
 import { guestLinkSessions, withoutForeignGuestLinks, type GuestLinkCaller } from './guestLinkHolders';
 import { createHostedTable, tableInstant, tableSlug, tableWallTime, type HostedTableDoor } from './hostTable';
-import { changeHostedTable, hostTableGuests, markWhoCame, ownHostedTable, readTableChange, reviewHostedTableGuestBook, sayNoToGuest, SEAT_OF_A_GUEST_STILL_COMING, seatsTaken, seatsTakenSql, waitingGuest, type OwnHostedTable } from './hostTableGuests';
+import { readGatheringTiming, setGatheringTiming } from './gatheringTiming';
+import { answerPourInvite, bringTea, dropTea, invitePourer, listPourers, offerTea, publicPourers, readMyPourings, readPourInvite, withdrawPourer } from './gatheringPourers';
+import { changeHostedTable, hostTableGuests, markWhoCame, addGuestWhoCame, ownHostedTable, readTableChange, reviewHostedTableGuestBook, sayNoToGuest, SEAT_OF_A_GUEST_STILL_COMING, seatsTaken, seatsTakenSql, waitingGuest, type OwnHostedTable } from './hostTableGuests';
 import { approvedSeatSourceSql, createsCustomer, hasApprovedSeatSourceSql, linkDoorFullAnswer, looksUpByContact, photoConsentValue, seatContact, seatDoorRule, seatIdFromKey, seatKey, seatRequirement, seatStatusFor, usesSeatKey } from './seatRequest';
 import { guestNotesFor, saveGuestNote } from './hostGuestNotes';
 import { hostRecord, hostRecordFileName, hostsAnyTable } from './hostRecord';
 import { advanceWaitingLists, cancelGuestSeat, NEXT_WAITLIST_POSITION_SQL, offerFreedSeats, offerNextAsMain, offerOn, offerShownUntil, recordSeatNotice, releaseSeats, seatNoticesFor, sessionHasBegun } from './waitingList';
 import { hostTableTeas, menuProductJoins, readTableTeas, saveTableTeas, searchTableTeas, shopTeaAddressColumns, shopTeaPath, tableTeaPhotoPrefix } from './hostTableTeas';
 import { guardGuideWrite, keepTableWay, readTableWay, readTableWayInput, saveTableWay, signWayForHost } from './hostTableWay';
-import { addTeaSpace, chooseYourTable, readYourTable, setTableTeaSpace, undoYourTable, withYourTable, yourTableAreaSql } from './yourTablePlace';
+import { addTeaSpace, chooseYourTable, findTeaSpace, readNewTableSpace, readYourTable, setTableTeaSpace, setTeaSpacePhoto, teaSpaceTimeZone, undoYourTable, withYourTable, yourTableAreaSql, type YourTablePlace } from './yourTablePlace';
 import { yourTablePlaceOpen } from '../../src/lib/yourTablePlace';
 import { teaHousesOpen } from '../../src/lib/teaHouses';
 import { launch4RouteClosed, openRoutes } from './launch4Closed';
@@ -56,9 +86,10 @@ import { serveOwnerSitPhotoPermission, servePublicRecapPhoto, serveRecapPhotoRev
 import { listKeptSetups } from './privateKeptSetups';
 import { eraseKeptSetup, queueKeptPhotoCleanupForUser, retryKeptPhotoCleanup, serveKeptSetupPhotos } from './privateKeptSetupPhotos';
 import { serveGuestBookReview } from './sessionGuestBook';
-import { attachPublicTeawareDetails } from './teawareDetails';
+import { attachPublicTeawareDetails, TEAWARE_TEXT_LIMIT } from './teawareDetails';
 import { refreshShippingWhatsAppApproval } from './shippingWhatsAppApproval';
 import { readOrderUpdateEmail } from './orderUpdateEmail';
+import { changeOnGiveBack, emailHostAboutSeat, type HostSeatChange } from './hostSeatEmail';
 import { isPersonalOffer, profileIsPersonalOfferSql } from './personalOfferNetwork';
 import { PERSONAL_OFFER_TAKEN, personalOfferTaken } from './personalOfferTaken';
 import { shippingNotificationReadiness, prepareShippingNotificationTarget, buildShippingQuoteNotificationInsert, getShippingQuoteNotificationStatus, processPendingShippingQuoteNotifications, type ShippingNotificationEnv } from './shippingQuoteNotifications';
@@ -79,6 +110,7 @@ import { isCuratedReadPath, isReadPathPublic } from '../../src/pages/read/articl
 import { attachStudioReferrals, hasOpenStudioReferral, referStudioLine, resolveStudioReferral, StudioReferralError, STUDIO_REFERRAL_MESSAGE, STUDIO_REFERRAL_OPEN } from './studioReceiptReferrals';
 import { LogisticsTrackingError, recordLogisticsTrackingUpdate } from './logisticsTracking';
 import { readLogistics, mutateLogistics, LogisticsError, type LogisticsAction } from './logistics';
+import { listMapFills, saveMapFill, MapFillError } from './logisticsMapFills';
 import { readPurchaseTracking } from './purchaseTracking';
 import type { CurateFinalizeMovement } from './curateImports';
 import { suppressVerificationNotifications, LIVE_VERIFICATION_POLICY } from './liveVerificationPolicy';
@@ -115,7 +147,7 @@ import { COMPASS_COLUMNS, decodeCompassWrite as decodeCompassWriteCodec, type Co
 import { compassFieldPatch, readCompassFieldHints } from './compassFieldPatch';
 import { receiptHoldingTeaId } from './curateMergeLink';
 import { resolveShopFreightDefault } from './shippingRate';
-import { addPricingFields, lookupRateToUsd, accountFreightDefaults, freightDefaultsByAccount } from './productPricing'; import { fillBlankQuotes, withShelfPrices } from './collectionShelf'; import { collectionCartTeas, collectionLineTotal } from './collectionCart'; import { linkTeaDetail, linkTeaPhotos, loadPayLinkTeaLines, LINK_TEA_DETAIL_SQL, type PayLinkTeaLine } from './publicLinkTea';
+import { addPricingFields, lookupRateToUsd, accountFreightDefaults, freightDefaultsByAccount } from './productPricing'; import { fillBlankQuotes, withShelfPrices } from './collectionShelf'; import { collectionCartTeas, atLinkRate } from './collectionCart'; import { linkTeaDetail, linkTeaPhotos, loadPayLinkTeaLines, LINK_TEA_DETAIL_SQL, SHOWN_TEA_NAME_SQL, type PayLinkTeaLine } from './publicLinkTea';
 import { INWARD_BALI_LOT, INWARD_ORDERS_PAUSED_SQL, inwardOrdersPaused } from '../../shared/catalog/inwardOrders';
 import { checkNewProductPublication, checkProductPublication, openingStockKnownAt, publicationPatchFromColumns, writeProductPublication } from './productPublication';
 import { deductStockForPaidInvoice } from './orderLifecycle';
@@ -127,7 +159,7 @@ import { CURATOR_FALLBACK_MARKUP } from './markup'; import { mentionNeedles } fr
 import { costNeedsCurrency, createMissingCost, currencyStated, stampCostCurrencySource, canonicalizeCostCurrency, COST_CURRENCY_REQUIRED, COST_REQUIRED_ON_CREATE } from './costCurrency';
 import { nameProductColumns } from './productDefaults';
 import { validateCurateContextPair } from './curateContextValidation';
-import { addTodo, markTodoDone, openTodos, pickSuggestions, waitingSuggestions } from './mcpTools/curateIntake';
+import { addTodo, markTodoDone, markTodoOpen, openTodos, pickSuggestions, TEA_VENDOR_CODE, waitingSuggestions } from './mcpTools/curateIntake';
 import { decryptSecret, encryptSecret } from './secretSeal';
 import { fileSaid } from './curateSaidFiling';
 import { driveConsentUrl, driveSeal, driveStatus, forgetDrive, saveDriveConsent, savePhotosToDrive, savePhotosToDriveQuietly } from './curateDrive';
@@ -166,6 +198,7 @@ import {
   type LedgerInvoice,
   type LedgerRecompute,
 } from './invoiceDomain';
+import { wholesaleCurrenciesMatch, wholesaleLineTotal } from '../../src/lib/wholesaleQuote';
 import {
   authorizeInvoiceLines,
   buildInvoiceReservationStatements,
@@ -178,9 +211,10 @@ import {
   canonicalCurrency,
   type AuthorizedInvoiceLine,
 } from './teaMasterSales';
-import { isoCurrencyCode } from '../../src/lib/currency';
+import { isoCurrencyCode, isUnrecordedCurrency } from '../../src/lib/currency';
 import { buildEventArticleDraft } from './eventArticleDraft';
 import { minimumOrderGrams, sellUnitOf } from '../../src/lib/teaPricing';
+import { shopLeafPhoto } from '../../src/lib/photoPlaces';
 import { readSessionServedTeas } from './sessionServedTeas';
 import {
   ARTICLE_PUBLICATION_REVIEW, ARTICLE_REVIEW_PROJECTION, commitArticlePublication, readArticleReview,
@@ -198,6 +232,7 @@ import {
   type ReservePartySeatsInput,
   type ReservePartySeatsResult,
   readableArticleFor,
+  shownReadingFor,
 } from './eventDomain';
 import { candidateToApi, impressionToApi, journalContainsExcerpt, parseCandidateInput, parseExcerptOffer } from './tastingNoteCuration';
 import {
@@ -257,7 +292,7 @@ import {
   INQUIRY_MAX_LOCATION, INQUIRY_MAX_NAME, INQUIRY_MAX_NOTE, INQUIRY_MAX_PHONE, INQUIRY_MAX_REF_NUMBER,
   INQUIRY_MAX_REFERRAL, INQUIRY_MAX_REQUEST_BYTES, INQUIRY_MAX_VISION, inquiryFieldTooLong,
   inquiryRequestFingerprint, isValidTrackingToken, NEWSLETTER_MAX_EMAIL, NEWSLETTER_MAX_REQUEST_BYTES,
-  normalizeCartInquiry, redactPublicInquiry, sha256Hex, withoutPausedLines,
+  normalizeCartInquiry, redactPublicInquiry, sha256Hex, unavailableLinesMessage, withoutPausedLines,
 } from './inquiryDomain';
 import { hasTeaAtlasTick, serveAtlas, withTeaAtlasTick } from './atlas';
 import { serveAtlasAdmin } from './atlasAdmin';
@@ -265,7 +300,10 @@ import { workerReleaseResponse, type WorkerReleaseEnv } from './workerRelease';
 import { handleCurateWorkspace } from './curateWorkspaceRoutes';
 import { validateCompassQuoteLink } from './curateQuotes';
 import { requireCurateManager, prepareCurateRecordedWrite } from './curateMutations';
-import { RouteRefusal, listRoutes, removeRoute, saveRoute } from './shippingRoutes';
+import { lockSource, sourceNeverShown } from './sourceLock';
+import { readTeaNeeds, teaNeedsRows, type TeaNeedsRow } from './needsYouRead';
+import { RouteRefusal, listFreightBills, listRoutes, removeRoute, saveRoute } from './shippingRoutes';
+import { teaPhotosFromOthers } from './teaPhotosFromOthers';
 import { serveCatalogTeaReading } from './catalogTeaReading';
 import { applyReviewedWordingFallback, reviewedDescription, serveWisdomWordingReview } from './wisdomWordingReview';
 import { serveStockGalleryProposal } from './stockGalleryProposal';
@@ -278,17 +316,26 @@ import { familyRetryTranscription, familyRoutes, familyTranscribe, type FamilyDe
 import { fileReport, openReports, resolveReport } from './sessionReports';
 import { anyoneHostsOpen } from '../../src/lib/anyoneHosts';
 import { articleWisdomClaimUseRoutes, moveClaimUsesWithBlocks, publicArticleClaimUses } from './articleWisdomClaimUses';
-import { applyFamilyProfileWrite, familyPageAllowsPay, familyPageRoutes, familyPageTierOf, pageWord } from './familyPages'; import { FAMILY_LAST_ACTIVE_COLUMN, FAMILY_PAGE_NOT_HIDDEN_SQL, QUOTE_TASTING_NOT_HIDDEN, personTastings } from './familyPersonTastings'; import { PEOPLE_LIST_COLUMNS, arrangePeopleList } from './peopleList'; import { familyMediaVerdict } from './familyMedia'; import { acknowledgementOpen } from './photographCredit';
+import { applyFamilyProfileWrite, familyPageAllowsPay, familyPageRoutes, familyPageTierOf, pageWord } from './familyPages'; import { FAMILY_LAST_ACTIVE_COLUMN, FAMILY_PAGE_NOT_HIDDEN_SQL, QUOTE_TASTING_NOT_HIDDEN, personTastingsFrom, personTastingsStatements, type PhotoRow, type ProductRow, type ShareRow } from './familyPersonTastings'; import { PEOPLE_LIST_COLUMNS, arrangePeopleList } from './peopleList'; import { FAMILY_FILM_KEY, familyMediaVerdict } from './familyMedia'; import { acknowledgementOpen } from './photographCredit';
 import { normalizeShelfWhatsApp } from '../../shared/shelfContact';
+import { passwordProblem } from '../../shared/passwordStrength';
 import { invoiceShortPath, parseInvoiceShortCode, shortLinkOrigin } from '../../shared/invoiceShortLink';
+import { UNDO_MESSAGES, UNDO_REASON, undoMovement, undoRefusal } from '../../shared/stockUndo';
+import { chooseInvoiceLinePlace, readInvoiceStockPlaces } from './invoiceStockPlaces';
 import { readPersonalTeaMoney } from '../../src/lib/personalTeaMoney';
-import { approvedShelfOfferSql, getOrderableShelfSlug, getPublicShelf, personalInventoryAccessSql, readOfferInput, recordedChestCostSql, shelfContactSql } from './personalShelf';
+import { approvedShelfOfferSql, getPublicShelf, orderableShelfSlugStatement, personalInventoryAccessSql, readOfferInput, recordedChestCostSql, shelfContactSql } from './personalShelf';
 import { decideSampleTastingRepeat, sampleTastingEditKey, type StoredSampleTasting } from './sampleTastingRepeat';
 import { pinCaptureApprovalPhoto, readCapturePhotoFrame, storeCapturePhotoFrame, validCapturePhotoFrame, approvedCapturePhoto, captureApproval, captureEntry, captureEntryAllowed, capturePhotoPath, capturePhotoResponse, loadCapturePhotoReview, prepareCaptureApproval, privateCapturePhoto, shopPhotoApprovalId, shopPhotoUrl, storeCapturePhoto, validCaptureEntryId, validCapturePhotoId } from './capturePhotos';
 import { commitEditorialPilot, editorialPilotDigest, isApprovedPilotProjection, PILOT_ISSUE_SLOT, readEditorialPilot } from './articleEditorialPilot';
 import { readStoryDraft, saveStoryDraft, publishStoryDraft, storyReviewDigest } from './storyContentPublication';
+import { countAtPlace, describeSplit, isRefusal, listStockPlaces, movementGuardFor, readStockSplit, shiftPlace, writeSplitStatements, type StockSplit } from './stockPlaces';
+import { stockPlaceRoutes } from './stockPlaceRoutes';
+import { guestWhatsAppUrl } from './guestWhatsApp';
+import { uploadImageKey } from './uploadImageKey';
+import { bumpPublicEdgeGeneration, publicEdgeRule, servePublicEdge } from './publicEdgeCache';
+import { peopleFound, type JournalRow } from './tastingFound';
 
-interface Env extends WorkerReleaseEnv, PayPalSandboxEnv, PayPalLiveEnv, ShippingNotificationEnv {
+interface Env extends WorkerReleaseEnv, PayPalSandboxEnv, PayPalLiveEnv, ShippingNotificationEnv, ApnsEnv {
   DB: D1Database;
   SHOP_PICKUP_ACCOUNT_ID?: string;
   SHOP_US_SHIPPING_ACCOUNT_ID?: string;
@@ -316,7 +363,6 @@ interface Env extends WorkerReleaseEnv, PayPalSandboxEnv, PayPalLiveEnv, Shippin
       | Array<{ name?: string; format?: string; data?: string; error?: string }>
     >;
   };
-  ADMIN_PASSWORD_HASH: string;
   JWT_SECRET: string;
   VERIFICATION_CODE_SECRET?: string;
   ANTHROPIC_API_KEY: string;
@@ -345,8 +391,9 @@ interface Env extends WorkerReleaseEnv, PayPalSandboxEnv, PayPalLiveEnv, Shippin
   // the inbound request origin when unset (correct for local dev on localhost).
   // → Register `${OAUTH_REDIRECT_ORIGIN}/api/auth/google/callback` in Google Cloud.
   OAUTH_REDIRECT_ORIGIN?: string;
+  // Shared with the site's API proxy; lets it say which visitor sent a request (visitorAddress.ts).
+  TEAJIA_PROXY_KEY?: string;
   // Optional — set to 'true' to enable hard-coded dev admin credentials
-  ENABLE_DEV_ADMIN?: string;
   // Optional — set to 'true' to echo verification codes in /api/verify/request
   // responses (local dev only; WhatsApp/email delivery is not built yet).
   // NEVER set in production: echoing the code lets anyone verify as any contact.
@@ -578,20 +625,6 @@ async function verifyTokenAllowingGrace(token: string, secret: string): Promise<
   }
 }
 
-// Simple bcrypt-style comparison using stored hash
-// Since Workers don't have bcrypt, we compare using a SHA-256 approach
-// The auth endpoint accepts the password and compares against stored hash
-async function checkPassword(password: string, storedHash: string): Promise<boolean> {
-  // For bcrypt hashes, we can't verify in Workers without a library.
-  // Instead, we'll use a SHA-256 comparison. The ADMIN_PASSWORD_HASH secret
-  // should be set to the SHA-256 hex of the password.
-  const encoder = new TextEncoder();
-  const data = encoder.encode(password);
-  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-  const hashHex = Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
-  return hashHex === storedHash;
-}
-
 function isAuthed(request: Request): string | null {
   const auth = request.headers.get('Authorization');
   if (!auth?.startsWith('Bearer ')) return null;
@@ -655,10 +688,19 @@ function fromHex(hex: string): string {
   return new TextDecoder().decode(bytes);
 }
 
-async function signOAuthState(secret: string, returnPath = '/signin'): Promise<string> {
+// A sign-in started in a browser carries that browser's own nonce, signed into
+// the state and handed back beside the token, so the site can refuse a token
+// from a Google sign-in somebody else started (a crafted callback link).
+const OAUTH_NONCE = /^[A-Za-z0-9_-]{16,64}$/;
+function oauthStateNonce(state: string): string | null {
+  const nonce = state.split('.')[2] ?? '';
+  return OAUTH_NONCE.test(nonce) ? nonce : null;
+}
+
+async function signOAuthState(secret: string, returnPath = '/signin', nonce?: string | null): Promise<string> {
   const ts = Date.now().toString(16);
   const ret = toHex(returnPath);
-  const payload = `${ts}.${ret}`;
+  const payload = nonce && OAUTH_NONCE.test(nonce) ? `${ts}.${ret}.${nonce}` : `${ts}.${ret}`;
   const key = await crypto.subtle.importKey(
     'raw', new TextEncoder().encode(secret),
     { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']
@@ -690,6 +732,8 @@ async function verifyOAuthState(state: string, secret: string): Promise<string |
   let path: string;
   try { path = fromHex(ret); } catch { return null; }
   if (path.startsWith('/curate-drive|')) return path;
+  // An app sign-in keeps its marker; appSignIn.ts validates the challenge and the return was already checked at the start.
+  if (readAppSignIn(path)) return path;
   return googleSignInPath(path);
 }
 
@@ -797,9 +841,16 @@ function publicStoreIdentitySql(alias: string): string {
                    AND m.role = 'owner' AND m.status = 'active')))`;
 }
 
-const PUBLIC_PRODUCT_BASE_SQL =
-  'p.is_public = 1 AND p.shown_in_shop = 1 AND p.personal_offer_withdrawn_at IS NULL';
-const PUBLIC_PRODUCT_DETAIL_STATUS_SQL = "p.status IN ('Active', 'Sold Out')";
+const PUBLIC_PRODUCT_SHOP_SLUG_SQL = '(SELECT shop.slug FROM accounts shop WHERE shop.id = p.account_id)';
+
+/** A product's public id and shop path from a row read with the two columns above; both null when it is not public. */
+function publicProductLink(row: Record<string, any>): { productId: string | null; teaPath: string | null } {
+  if (!row.product_id || Number(row.product_public) !== 1) return { productId: null, teaPath: null };
+  return {
+    productId: String(row.product_id),
+    teaPath: buildPublicProductHref({ id: String(row.product_id), slug: row.product_slug ?? null, account_slug: row.shop_slug ?? null }),
+  };
+}
 
 async function getPublicStoreIdentity(env: Env, slug: string) {
   try {
@@ -1196,10 +1247,10 @@ function buildStockMovementLedgerInsert(env: Env, args: {
   movementType: string; idempotencyKey: string; userEmail?: string | null; note?: string | null;
   batchId?: string | null; accountId: string; fingerprint: string; guard?: string | null;
   sourceInvoiceId?: string | null; sourceInvoiceNumber?: string | null; sourceCompassEntryId?: string | null;
-  inventoryReceiptLineId?: string | null;
+  inventoryReceiptLineId?: string | null; reason?: string | null;
 }) {
   const values = [args.id, args.productId, args.delta, args.balanceAfter, args.unit === 'g' ? 'gram' : 'unit',
-    args.movementType.toUpperCase(), args.movementType, args.idempotencyKey, args.sourceInvoiceId || null,
+    args.reason || args.movementType.toUpperCase(), args.movementType, args.idempotencyKey, args.sourceInvoiceId || null,
     args.sourceInvoiceNumber || null, args.userEmail || null, args.note || null, args.batchId || null, args.accountId,
     args.sourceCompassEntryId || null, args.inventoryReceiptLineId || null, args.fingerprint];
   if (args.guard) {
@@ -1561,7 +1612,7 @@ async function validateSessionToken(token: string, env: Env): Promise<Response |
   if (status !== 'valid') return restError(401, 'Unauthorized', `auth_${status}`);
   const claims = parseToken(token);
   if (!claims) return restError(401, 'Unauthorized', 'auth_invalid');
-  if (claims.sub === 'env-admin') return null;
+  if (claims.sub === 'env-admin') return restError(401, 'Unauthorized', 'auth_retired_admin');
   try {
     const user = await env.DB.prepare('SELECT session_version FROM users WHERE id = ?').bind(claims.sub).first()
       || await env.DB.prepare('SELECT platform_role FROM users WHERE id = ?').bind(claims.sub).first();
@@ -1597,16 +1648,13 @@ async function requireAdmin(request: Request, env: Env): Promise<Response | null
   const claims = parseToken(token);
   if (!claims) return json({ error: 'Unauthorized', reason: 'invalid' }, 401);
 
-  // The env-admin synthetic principal has no users row; trust its claim.
-  // Every other principal is re-validated against the DB so a demotion takes
-  // effect immediately rather than at token expiry.
-  let effectiveRole = claims.role;
-  if (claims.sub !== 'env-admin') {
-    const dbRole = await resolveDbUserRole(env, claims.sub);
-    if (dbRole === 'db_error') return json({ error: 'Auth check failed', reason: 'db_unavailable' }, 503);
-    // A missing user row means the account was deleted — fall through to 403.
-    effectiveRole = dbRole ?? '';
-  }
+  // Every principal is re-validated against the DB so a demotion takes effect
+  // immediately rather than at token expiry. Old 'env-admin' tokens never get
+  // here: validateSessionToken refuses them above.
+  const dbRole = await resolveDbUserRole(env, claims.sub);
+  if (dbRole === 'db_error') return json({ error: 'Auth check failed', reason: 'db_unavailable' }, 503);
+  // A missing user row means the account was deleted — fall through to 403.
+  const effectiveRole = dbRole ?? '';
 
   if (effectiveRole !== 'admin' && effectiveRole !== 'owner') {
     const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
@@ -1616,7 +1664,7 @@ async function requireAdmin(request: Request, env: Env): Promise<Response | null
   return null;
 }
 
-// Legacy SHA-256 — only used for env-admin env-var hash comparison
+// Legacy SHA-256 — only to verify (and upgrade) old user hashes in the DB
 async function hashPassword(password: string): Promise<string> {
   const encoder = new TextEncoder();
   const hashBuffer = await crypto.subtle.digest('SHA-256', encoder.encode(password));
@@ -1777,9 +1825,27 @@ async function invalidatePublicCatalogue(request:Request,env:Env){
  const wholesale=url.pathname.match(/^\/api\/wholesale\/orders\/([^/]+)/);
  if(wholesale){const order=await env.DB.prepare('SELECT supplier_account_id,buyer_account_id FROM wholesale_orders WHERE id=? AND (supplier_account_id=? OR buyer_account_id=?)').bind(wholesale[1],accountId,accountId).first() as any;if(order){accountIds.add(order.supplier_account_id);accountIds.add(order.buyer_account_id);}}
  if(url.pathname.startsWith('/api/rates')){const accounts=await env.DB.prepare("SELECT id FROM accounts WHERE status='active' LIMIT 1000").all();for(const account of accounts.results as any[])accountIds.add(account.id);}
- const paths:string[]=[];
- for(const id of accountIds){const account=await env.DB.prepare('SELECT slug FROM accounts WHERE id=?').bind(id).first() as any;if(account?.slug)paths.push(`/api/s/${encodeURIComponent(account.slug)}/products`);if(id===BALI_ACCOUNT_ID)paths.push('/api/products/public');}
- await Promise.all(paths.map(path=>cache.delete(edgeCacheKey(url.origin,path))));
+ await invalidatePublicCatalogueAccounts(url.origin, env, accountIds, cache);
+}
+
+async function invalidatePublicCatalogueAccounts(origin: string, env: Env, accountIds: Iterable<string>, cache: Cache) {
+  const paths: string[] = [];
+  for (const id of accountIds) {
+    const account = await env.DB.prepare('SELECT slug FROM accounts WHERE id = ?').bind(id).first<{ slug: string }>();
+    if (account?.slug) paths.push(`/api/s/${encodeURIComponent(account.slug)}/products`);
+    if (id === BALI_ACCOUNT_ID) paths.push('/api/products/public');
+  }
+  await Promise.all(paths.map(path => cache.delete(edgeCacheKey(origin, path))));
+}
+
+async function invalidatePouredCatalogue(request: Request, env: Env, accountId: string | null) {
+  const cache = (globalThis as { caches?: { default?: Cache } }).caches?.default;
+  if (!accountId || !cache) return;
+  try {
+    await invalidatePublicCatalogueAccounts(new URL(request.url).origin, env, [accountId], cache);
+  } catch (error) {
+    console.error('Catalogue invalidation failed after saved pour', error);
+  }
 }
 
 function swrJson(data: unknown, sMaxAge: number, swr: number, status = 200): Response {
@@ -1837,6 +1903,9 @@ function matchRoute(method: string, path: string, routes: [string, string, Handl
 // old user row remains for historical references and reserves its email.
 const independentLogin = 'NOT EXISTS (SELECT 1 FROM user_google_login_aliases alias WHERE alias.source_user_id = users.id)';
 
+// A well-formed hash of nothing anyone can type: same cost to check as a real one.
+const LOGIN_DECOY_HASH = `pbkdf2:100000:${'00'.repeat(16)}:${'00'.repeat(32)}`;
+
 const handleLogin: Handler = async (request, env) => {
   const body = await request.json() as { email?: string; identifier?: string; password?: string };
   // `identifier` is the preferred field (email or username); `email` kept for backwards compat.
@@ -1863,14 +1932,16 @@ const handleLogin: Handler = async (request, env) => {
     return json({ error: 'Too many login attempts. Please try again in a minute.' }, 429);
   }
 
-  const computedHash = await hashPassword(password);
-
   // Try DB-based auth (users table) — match on email OR username (case-insensitive)
   try {
     const user = await env.DB.prepare(
       `SELECT * FROM users WHERE (lower(email) = lower(?) OR lower(username) = lower(?)) AND ${independentLogin} LIMIT 1`
     ).bind(identifier, identifier).first();
-    const { verified: dbVerified, isLegacy } = await verifyPasswordHash(password, user?.password_hash as string ?? '');
+    const storedHash = (user?.password_hash as string) ?? '';
+    // An address with no account (or no password) is answered after the same
+    // work as a wrong password, so the wait does not say which addresses exist.
+    if (!storedHash.startsWith('pbkdf2:')) await verifyPasswordHash(password, LOGIN_DECOY_HASH);
+    const { verified: dbVerified, isLegacy } = await verifyPasswordHash(password, storedHash);
     if (user && dbVerified) {
       if (!user.email_verified_at) {
         return restError(403, 'Email verification is required before sign-in', 'email_verification_required');
@@ -1912,69 +1983,9 @@ const handleLogin: Handler = async (request, env) => {
     return json({ error: 'Sign-in is unavailable for a moment. Try again shortly.', code: 'signin_unavailable' }, 503);
   }
 
-  // Dev backdoor — only active when ENABLE_DEV_ADMIN=true
-  if (env.ENABLE_DEV_ADMIN === 'true' && identifier === 'aaa' && computedHash === '5c80565db6f29da0b01aa12522c37b32f121cbe47a861ef7f006cb22922dffa1') {
-    // Ensure user exists in DB for consistency, and ensure they have a
-    // membership in the Bali account with owner role.
-    try {
-      await env.DB.prepare(
-        "INSERT OR IGNORE INTO users (id, email, name, password_hash, role) VALUES ('dev-admin-aaa', 'aaa', 'Dev Admin', '5c80565db6f29da0b01aa12522c37b32f121cbe47a861ef7f006cb22922dffa1', 'owner')"
-      ).run();
-      await env.DB.prepare(
-        `INSERT OR IGNORE INTO account_members (id, account_id, user_id, role, joined_at, status)
-         VALUES (lower(hex(randomblob(16))), ?, 'dev-admin-aaa', 'owner', datetime('now'), 'active')`
-      ).bind(BALI_ACCOUNT_ID).run();
-    } catch { /* table may not exist yet */ }
-    const memberships = await loadMemberships(env, 'dev-admin-aaa');
-    const activeAccountId = memberships[0]?.account_id || BALI_ACCOUNT_ID;
-    const token = await createToken(env.JWT_SECRET, {
-      sub: 'dev-admin-aaa',
-      email: 'aaa',
-      role: 'owner',
-      name: 'Dev Admin',
-      memberships,
-      active_account_id: activeAccountId,
-      session_version: 0,
-    });
-    return json({
-      token,
-      user: { id: 'dev-admin-aaa', email: 'aaa', name: 'Dev Admin', role: 'owner' },
-      memberships,
-      active_account_id: activeAccountId,
-    });
-  }
-
-  // Fallback: check against env var hash (single admin)
-  const storedHash = env.ADMIN_PASSWORD_HASH?.trim();
-  if (storedHash && computedHash === storedHash) {
-    // env-admin is mapped to Bali for legacy single-tenant behaviour.
-    // Include account_kind and bundles so the frontend can render role-adaptive
-    // UI without a second fetch even when this legacy path is used.
-    const memberships: AccountMembership[] = [{
-      account_id: BALI_ACCOUNT_ID,
-      role: 'owner',
-      slug: 'teajia-bali',
-      account_name: 'Teajia Bali',
-      account_kind: 'platform',
-      bundles: [...ALL_BUNDLES],
-    }];
-    const token = await createToken(env.JWT_SECRET, {
-      sub: 'env-admin',
-      email: identifier,
-      role: 'admin',
-      name: 'Admin',
-      memberships,
-      active_account_id: BALI_ACCOUNT_ID,
-      session_version: 0,
-    });
-    return json({
-      token,
-      user: { id: 'env-admin', email: identifier, name: 'Admin', role: 'admin' },
-      memberships,
-      active_account_id: BALI_ACCOUNT_ID,
-    });
-  }
-
+  // The old shared admin password (ADMIN_PASSWORD_HASH, any username) and the
+  // dev "aaa" door were removed 2026-12-16: every sign-in is a person's own
+  // account. Local admin checks use the sandbox (sandbox/sandbox).
   console.warn(`[auth] failed login: ip=${loginIp} identifier=${identifier}`);
   // One sentence for both halves on purpose: saying which one was wrong tells
   // a stranger which emails and usernames have accounts here.
@@ -1987,14 +1998,15 @@ const handleLogin: Handler = async (request, env) => {
 const USERNAME_PATTERN = /^[a-zA-Z0-9_.-]{3,32}$/;
 
 const handleSignup: Handler = async (request, env) => {
-  const body = await request.json() as { email?: string; password?: string; name?: string; username?: string };
+  const body = await request.json() as { email?: string; password?: string; name?: string; username?: string; email_updates?: unknown };
   const email = body.email?.trim();
   const password = body.password;
   const name = body.name;
   const username = body.username?.trim() || null;
 
   if (!email || !password) return json({ error: 'Email and password required' }, 400);
-  if (password.length < 6) return json({ error: 'Password must be at least 6 characters' }, 400);
+  const weakSignup = passwordProblem(password, { email, username, name });
+  if (weakSignup) return json({ error: weakSignup, code: 'weak_password' }, 400);
   if (username !== null && !USERNAME_PATTERN.test(username)) {
     return json({ error: 'Username must be 3–32 chars, letters/numbers/._- only' }, 400);
   }
@@ -2030,6 +2042,10 @@ const handleSignup: Handler = async (request, env) => {
   await env.DB.prepare(
     'INSERT INTO users (id, email, username, name, password_hash, role) VALUES (?, ?, ?, ?, ?, ?)'
   ).bind(id, email, username, name || '', passwordHash, 'user').run();
+  // The sign-up box: Teajia's answer, kept with when and which words were shown.
+  if (typeof body.email_updates === 'boolean') {
+    await env.DB.batch(signupEmailConsentStatements(env.DB, id, body.email_updates, 'signup'));
+  }
 
   const code = generateVerificationCode();
   const codeHash = await signVerificationCode(code, env.VERIFICATION_CODE_SECRET || env.JWT_SECRET);
@@ -2043,6 +2059,7 @@ const handleSignup: Handler = async (request, env) => {
   if (!delivery.delivered && env.DEV_RETURN_VERIFY_CODES !== 'true') {
     await env.DB.batch([
       env.DB.prepare('DELETE FROM identity_email_verifications WHERE user_id = ?').bind(id),
+      ...emailConsentErasureStatements(env.DB, id),
       env.DB.prepare('DELETE FROM users WHERE id = ?').bind(id),
     ]);
     return restError(503, 'We could not send the verification code', 'verification_delivery_failed', { retryable: delivery.retryable });
@@ -2068,14 +2085,20 @@ const handleVerifySignupEmail: Handler = async (request, env) => {
        AND NOT EXISTS (SELECT 1 FROM user_google_login_aliases alias WHERE alias.source_user_id = u.id)
        AND v.expires_at > datetime('now') ORDER BY v.created_at DESC, v.rowid DESC LIMIT 1`
   ).bind(email).first();
-  if (!challenge || Number(challenge.failed_attempts) >= 3) return restError(401, 'Invalid or expired verification code', 'verification_invalid');
-  const signupTokenValid = await verifyVerificationCode(body.signup_token, challenge.client_nonce_hash as string, env.VERIFICATION_CODE_SECRET || env.JWT_SECRET);
+  if (!challenge) return restError(401, 'Invalid or expired verification code', 'verification_invalid');
+  const signupTokenValid = await verifyVerificationCode(String(body.signup_token), challenge.client_nonce_hash as string, env.VERIFICATION_CODE_SECRET || env.JWT_SECRET);
   if (!signupTokenValid) return restError(401, 'Invalid or expired verification code', 'verification_invalid');
-  const valid = await verifyVerificationCode(body.code, challenge.code_hash as string, env.VERIFICATION_CODE_SECRET || env.JWT_SECRET);
+  // The guess is counted before it is compared (spendCodeAttempt), so a burst
+  // of guesses from the browser that holds the signup token gets three, not
+  // as many as arrive together.
+  const attempts = await spendCodeAttempt(env.DB, 'identity_email_verifications', challenge.id as string);
+  if (attempts === null) return restError(401, 'Invalid or expired verification code', 'verification_invalid');
+  const valid = await verifyVerificationCode(String(body.code), challenge.code_hash as string, env.VERIFICATION_CODE_SECRET || env.JWT_SECRET);
   if (!valid) {
-    await env.DB.prepare(`UPDATE identity_email_verifications SET failed_attempts = failed_attempts + 1,
-      consumed_at = CASE WHEN failed_attempts + 1 >= 3 THEN datetime('now') ELSE consumed_at END WHERE id = ?`)
-      .bind(challenge.id).run();
+    if (attempts >= VERIFICATION_CODE_ATTEMPTS) {
+      await env.DB.prepare(`UPDATE identity_email_verifications SET consumed_at = ? WHERE id = ? AND consumed_at IS NULL`)
+        .bind(new Date().toISOString(), challenge.id).run();
+    }
     return restError(401, 'Invalid or expired verification code', 'verification_invalid');
   }
   const verifiedAt = new Date().toISOString();
@@ -2294,10 +2317,11 @@ const handleChangePassword: Handler = async (request, env) => {
 
   const { currentPassword, newPassword } = await request.json() as { currentPassword?: string; newPassword?: string };
   if (!newPassword) return json({ error: 'New password required' }, 400);
-  if (newPassword.length < 6) return json({ error: 'New password must be at least 6 characters' }, 400);
 
-  const user = await env.DB.prepare('SELECT id, password_hash FROM users WHERE id = ?').bind(claims.sub).first();
+  const user = await env.DB.prepare('SELECT id, email, username, name, password_hash FROM users WHERE id = ?').bind(claims.sub).first();
   if (!user) return json({ error: 'User not found' }, 404);
+  const weakChange = passwordProblem(newPassword, user as { email?: string; username?: string; name?: string });
+  if (weakChange) return json({ error: weakChange, code: 'weak_password' }, 400);
 
   // Google-linked accounts start with NO password_hash. Requiring the current
   // password unconditionally locked those users out twice over: they can't
@@ -2313,9 +2337,30 @@ const handleChangePassword: Handler = async (request, env) => {
   }
 
   const newHash = await hashPasswordPBKDF2(newPassword);
-  await env.DB.prepare('UPDATE users SET password_hash = ?, session_version = session_version + 1 WHERE id = ?').bind(newHash, claims.sub).run();
+  await env.DB.batch([
+    env.DB.prepare('UPDATE users SET password_hash = ?, session_version = session_version + 1 WHERE id = ?').bind(newHash, claims.sub),
+    // A reset link asked for before the change must not undo it.
+    env.DB.prepare('UPDATE password_reset_tokens SET used = 1 WHERE user_id = ? AND used = 0').bind(claims.sub),
+  ]);
 
-  return json({ ok: true, message: hasExisting ? 'Password changed successfully' : 'Password set successfully' });
+  // The change ends every session that was open, this one included. The
+  // person who just made it stays in: their device gets the one new session.
+  // Without this the page said "changed" and the next tap signed them out.
+  const fresh = await env.DB.prepare('SELECT email, username, name, role, platform_role, session_version FROM users WHERE id = ?').bind(claims.sub).first();
+  const memberships = await loadMemberships(env, claims.sub);
+  const keptSession = fresh ? await createToken(env.JWT_SECRET, {
+    sub: claims.sub,
+    email: fresh.email as string,
+    role: fresh.role as string,
+    platform_role: (fresh.platform_role as PlatformRole) ?? null,
+    name: fresh.name as string,
+    username: (fresh.username as string | null) ?? null,
+    memberships,
+    active_account_id: claims.active_account_id || memberships[0]?.account_id || null,
+    session_version: Number(fresh.session_version || 0),
+  }) : undefined;
+
+  return json({ ok: true, message: hasExisting ? 'Password changed successfully' : 'Password set successfully', ...(keptSession ? { token: keptSession } : {}) });
 };
 
 // ── Delete Account ──
@@ -2376,6 +2421,7 @@ const handleDeleteAccount: Handler = async (request, env) => {
     env.DB.prepare('DELETE FROM refresh_tokens WHERE user_id = ?').bind(claims.sub),
     env.DB.prepare("UPDATE mcp_tokens SET revoked_at = datetime('now') WHERE user_id = ? AND revoked_at IS NULL").bind(claims.sub),
     env.DB.prepare('DELETE FROM account_members WHERE user_id = ?').bind(claims.sub),
+    ...emailConsentErasureStatements(env.DB, claims.sub),
     env.DB.prepare('DELETE FROM users WHERE id = ?').bind(claims.sub),
   ]); } catch (error) {
     // The batch is one transaction, so nothing was removed. Older records
@@ -2425,11 +2471,28 @@ const handleUpdateProfile: Handler = async (request, env) => {
   const claims = parseToken(token);
   if (!claims) return json({ error: 'Invalid token' }, 401);
 
-  const { name, email, username, phone } = await request.json() as { name?: string; email?: string; username?: string | null; phone?: string };
+  const { name, email: typedEmail, username, phone, email_code } = await request.json() as { name?: string; email?: string; username?: string | null; phone?: string; email_code?: string };
 
-  if (email && email !== claims.email) {
-    const existing = await env.DB.prepare('SELECT id FROM users WHERE lower(email) = lower(?) AND id != ?').bind(email, claims.sub).first();
-    if (existing) return json({ error: 'Email already in use' }, 409);
+  // An email is who the site takes you for: the tasting journal, a seat and
+  // the next Google or code sign-in are all found by it. So a new address is
+  // taken only with the code that was emailed to it (/api/verify/request,
+  // purpose signin). Before 2026-12-16 any signed-in person could type anyone's
+  // address here and be handed a session in that name.
+  const email = typeof typedEmail === 'string' ? typedEmail.trim() : undefined;
+  let emailProven = false;
+  if (email !== undefined) {
+    const current = await env.DB.prepare('SELECT email FROM users WHERE id = ?').bind(claims.sub).first<{ email: string | null }>();
+    if (!current) return json({ error: 'User not found' }, 404);
+    if (email.toLowerCase() !== String(current.email ?? '').toLowerCase()) {
+      if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)) return restError(400, 'Enter a valid email address', 'validation_failed');
+      const existing = await env.DB.prepare('SELECT id FROM users WHERE lower(email) = lower(?) AND id != ?').bind(email, claims.sub).first();
+      if (existing) return json({ error: 'Email already in use' }, 409);
+      if (!email_code) return restError(403, 'Enter the code sent to your new email to change it.', 'email_code_required');
+      const redeemed = await redeemEmailedCode(env, email.toLowerCase(), 'signin', String(email_code));
+      if (redeemed === 'locked') return restError(429, 'Too many attempts. Please request a new code.', 'email_code_locked');
+      if (redeemed !== 'ok') return restError(400, 'That code is not right, or it has expired.', 'email_code_invalid');
+      emailProven = true;
+    }
   }
 
   // Normalize username: empty string → null (clear); trim otherwise.
@@ -2452,6 +2515,8 @@ const handleUpdateProfile: Handler = async (request, env) => {
   const binds: any[] = [];
   if (name !== undefined) { updates.push('name = ?'); binds.push(name); }
   if (email !== undefined) { updates.push('email = ?'); binds.push(email); }
+  // The new address is proven, and sessions on other devices end with the old one.
+  if (emailProven) updates.push("email_verified_at = datetime('now')", 'session_version = session_version + 1');
   if (normalizedUsername !== undefined) { updates.push('username = ?'); binds.push(normalizedUsername); }
   if (phone !== undefined) { updates.push('phone = ?'); binds.push(phone || null); }
 
@@ -2460,7 +2525,8 @@ const handleUpdateProfile: Handler = async (request, env) => {
   binds.push(claims.sub);
   await env.DB.prepare(`UPDATE users SET ${updates.join(', ')} WHERE id = ?`).bind(...binds).run();
 
-  const updatedUser = await env.DB.prepare('SELECT id, email, username, name, role, phone, admin_request_status, created_at, session_version FROM users WHERE id = ?').bind(claims.sub).first();
+  const updatedUser = await env.DB.prepare('SELECT id, email, username, name, role, phone, admin_request_status, created_at, session_version, platform_role FROM users WHERE id = ?').bind(claims.sub).first();
+  const { platform_role: updatedPlatformRole, ...publicUser } = updatedUser as Record<string, unknown>;
 
   // Issue fresh token with updated claims, preserving account context.
   const memberships = await loadMemberships(env, updatedUser!.id as string);
@@ -2471,14 +2537,15 @@ const handleUpdateProfile: Handler = async (request, env) => {
     sub: updatedUser!.id as string,
     email: updatedUser!.email as string,
     role: updatedUser!.role as string,
+    platform_role: (updatedPlatformRole as PlatformRole) ?? null,
     name: updatedUser!.name as string,
     username: (updatedUser!.username as string | null) ?? null,
     memberships,
     active_account_id: activeAccountId,
-    session_version: Number(updatedUser!.session_version || claims.session_version || 0),
+    session_version: Number(updatedUser!.session_version || 0),
   });
 
-  return json({ token: newToken, user: updatedUser });
+  return json({ token: newToken, user: publicUser });
 };
 
 // ── Request Admin Role ──
@@ -2576,6 +2643,7 @@ const handleDeleteUser: Handler = async (request, env, params) => {
     env.DB.prepare('UPDATE event_attendees SET user_id = NULL WHERE user_id = ?').bind(userId),
     env.DB.prepare('DELETE FROM customer_tasting_journal WHERE user_id = ?').bind(personJournalOwner(userId)),
     env.DB.prepare("UPDATE mcp_tokens SET revoked_at = datetime('now') WHERE user_id = ? AND revoked_at IS NULL").bind(userId),
+    ...emailConsentErasureStatements(env.DB, userId),
     env.DB.prepare('DELETE FROM users WHERE id = ?').bind(userId),
   ]);
   await eraseFamilyPhotoFiles(env.MEDIA_BUCKET, familyPhotoKeys);
@@ -2650,11 +2718,20 @@ const handleForgotPassword: Handler = async (request, env) => {
     message: 'If an account exists for that email, a reset link is on its way.',
   });
 
+  // Found the way sign-in finds it: typed with a capital or a trailing space,
+  // the address used to match nobody and the person waited for a link that was never sent.
   const user = await env.DB.prepare(
-    `SELECT id, email, name FROM users WHERE email = ? AND ${independentLogin}`
-  ).bind(email).first();
+    `SELECT id, email, name FROM users WHERE lower(email) = lower(?) AND ${independentLogin} LIMIT 1`
+  ).bind(String(email).trim()).first();
 
   if (!user) return genericResponse;
+
+  // Three links an hour to one person, whoever asks and from wherever, so the
+  // form cannot be used to fill someone's inbox. Counted from the stored rows.
+  const lately = await env.DB.prepare(
+    "SELECT COUNT(*) AS n FROM password_reset_tokens WHERE user_id = ? AND created_at > datetime('now', '-1 hour')"
+  ).bind(user.id).first<{ n: number }>();
+  if (Number(lately?.n || 0) >= 3) return genericResponse;
 
   // Generate a random reset token (expires in 1 hour)
   const resetToken = crypto.randomUUID().replace(/-/g, '') + crypto.randomUUID().replace(/-/g, '');
@@ -2694,19 +2771,22 @@ const handleForgotPassword: Handler = async (request, env) => {
 const handleResetPassword: Handler = async (request, env) => {
   const { token, newPassword } = await request.json() as { token?: string; newPassword?: string };
   if (!token || !newPassword) return json({ error: 'Token and new password required' }, 400);
-  if (newPassword.length < 6) return json({ error: 'Password must be at least 6 characters' }, 400);
 
   const resetRecord = await env.DB.prepare(
     "SELECT * FROM password_reset_tokens WHERE token = ? AND used = 0 AND expires_at > datetime('now')"
   ).bind(token).first();
 
   if (!resetRecord) return json({ error: 'Invalid or expired reset token' }, 400);
+  const resetUser = await env.DB.prepare('SELECT email, username, name FROM users WHERE id = ?').bind(resetRecord.user_id).first();
+  const weakReset = passwordProblem(newPassword, (resetUser ?? {}) as { email?: string; username?: string; name?: string });
+  if (weakReset) return json({ error: weakReset, code: 'weak_password' }, 400);
 
   const newHash = await hashPasswordPBKDF2(newPassword);
   await env.DB.batch([
     env.DB.prepare("UPDATE users SET password_hash = ?, email_verified_at = COALESCE(email_verified_at, datetime('now')), session_version = session_version + 1 WHERE id = ?").bind(newHash, resetRecord.user_id),
     env.DB.prepare("UPDATE account_members SET status = 'active', joined_at = COALESCE(joined_at, datetime('now')) WHERE user_id = ? AND status = 'invited'").bind(resetRecord.user_id),
-    env.DB.prepare('UPDATE password_reset_tokens SET used = 1 WHERE id = ?').bind(resetRecord.id),
+    // Every link still out for this person ends with the one that was used.
+    env.DB.prepare('UPDATE password_reset_tokens SET used = 1 WHERE user_id = ?').bind(resetRecord.user_id),
   ]);
 
   return json({ ok: true, message: 'Password has been reset successfully. You can now sign in.' });
@@ -2731,12 +2811,16 @@ const handleGoogleAuth: Handler = async (request, env) => {
   if (!env.GOOGLE_CLIENT_ID) return json({ error: 'Google OAuth not configured' }, 503);
   const url = new URL(request.url);
   const origin = url.origin;
-  const returnPath = googleSignInPath(url.searchParams.get('return'));
+  const webReturn = googleSignInPath(url.searchParams.get('return'));
+  // Inside the iPhone app the sheet carries a PKCE challenge (appSignIn.ts).
+  const appChallenge = url.searchParams.get('app_challenge');
+  const returnPath = appChallenge === null ? webReturn : appSignInReturn(appChallenge, webReturn);
+  if (returnPath === null) return json({ error: 'Bad app sign-in' }, 400);
   // Pin the redirect_uri to the Google-registered host. Using the raw inbound
   // `origin` makes requests routed through another host send an unregistered
   // redirect_uri, which Google rejects with `redirect_uri_mismatch`.
   const redirectUri = `${(env.OAUTH_REDIRECT_ORIGIN || origin).replace(/\/$/, '')}/api/auth/google/callback`;
-  const state = await signOAuthState(env.JWT_SECRET, returnPath);
+  const state = await signOAuthState(env.JWT_SECRET, returnPath, url.searchParams.get('nonce'));
   const params = new URLSearchParams({
     client_id: env.GOOGLE_CLIENT_ID,
     redirect_uri: redirectUri,
@@ -2777,7 +2861,8 @@ const handleGoogleCallback: Handler = async (request, env) => {
     if (!code) return errorRedirect('/admin', 'missing_params');
     return finishDriveConnect(request, env, code, returnPath);
   }
-  const errRedirect = (error: string) => errorRedirect(returnPath, error);
+  const app = readAppSignIn(returnPath);
+  const errRedirect = (error: string) => app ? appSignInError(error) : errorRedirect(returnPath, error);
   if (errorParam) return errRedirect(errorParam);
   if (!code) return errRedirect('missing_params');
 
@@ -2823,11 +2908,25 @@ const handleGoogleCallback: Handler = async (request, env) => {
     if (user) {
       // A verified email can attach a first Google login. It must not replace
       // an existing binding, including either subject in a linked pair.
+      // A row whose email was never proven (a sign-up nobody finished, a
+      // guest made by a join code) may have been started by someone else in
+      // this person's name. Google has now proven the address, so the row is
+      // theirs, and nothing the stranger holds comes with it: the password is
+      // dropped, sessions already out are ended, and the unfinished sign-up
+      // code is spent. A shop's invitation link is left working (it lives in
+      // password_reset_tokens). A row already proven keeps its password.
       const attached = await env.DB.prepare(
-        `UPDATE users SET google_id = ?, email_verified_at = COALESCE(email_verified_at, datetime('now'))
+        `UPDATE users SET google_id = ?,
+           password_hash = CASE WHEN email_verified_at IS NULL THEN '' ELSE password_hash END,
+           session_version = session_version + CASE WHEN email_verified_at IS NULL THEN 1 ELSE 0 END,
+           email_verified_at = COALESCE(email_verified_at, datetime('now'))
          WHERE id = ? AND google_id IS NULL AND ${independentLogin}`
       ).bind(gUser.id, user.id).run();
       if (!attached.meta.changes) return errRedirect('account_error');
+      if (!user.email_verified_at) {
+        await env.DB.prepare("UPDATE identity_email_verifications SET consumed_at = datetime('now') WHERE user_id = ? AND consumed_at IS NULL").bind(user.id).run();
+      }
+      user = await env.DB.prepare('SELECT * FROM users WHERE id = ?').bind(user.id).first() as any;
     }
   }
   if (!user) {
@@ -2859,8 +2958,10 @@ const handleGoogleCallback: Handler = async (request, env) => {
     session_version: Number(user.session_version || 0),
   });
 
+  if (app) return appSignInDone(env.JWT_SECRET, app.challenge, app.returnPath, token);
   const destination = new URL(returnPath, appOrigin);
-  destination.hash = new URLSearchParams({ oauth_token: token }).toString();
+  const nonce = oauthStateNonce(state);
+  destination.hash = new URLSearchParams({ oauth_token: token, ...(nonce ? { oauth_nonce: nonce } : {}) }).toString();
   return Response.redirect(destination.toString(), 302);
 };
 
@@ -3007,6 +3108,10 @@ const PUBLIC_FIELDS = [
   // it. The maker is deliberately absent, because the base resolves that from
   // the tea's own name and the shop does not store it.
   'cultivar',
+  // The plant and the place (mother tree, its age, the mountain). The page says
+  // them plainly as fact (Adrian trusts the grower, 2026-12-15); the _source
+  // columns ride along for the composer's records and are never shown.
+  'plant_kind', 'plant_kind_source', 'plant_age_years', 'plant_age_source', 'place_mountain', 'place_mountain_source',
 ] as const;
 
 function maskCountPendingCommerce(publicRow: Record<string, unknown>, accountId: unknown, product: Record<string, unknown>) {
@@ -3056,7 +3161,7 @@ const handleProductSitemap: Handler = async (_request, env) => {
   });
 };
 
-// GET /api/venues/public — publicly readable tea spaces for SpacesPage
+// GET /api/venues/public — publicly readable tea spaces
 const handleGetPublicVenues: Handler = async (_request, env) => {
   try {
     const [venuesResult, spacesResult] = await Promise.all([
@@ -3506,7 +3611,7 @@ const handleBulkCreateProducts: Handler = async (request, env) => {
   return json({ inserted: results.filter(row => row.status === 'inserted').length, replayed: results.filter(row => row.status === 'replayed').length, movements: newLines.filter(line => line.movementInput).length + replayBalances.length, skipped: results.filter(row => row.status === 'skipped').length, skippedNames: skipped, results });
 };
 
-const PRODUCT_CATALOG_UPDATE_COLUMNS = new Set([
+const PRODUCT_CATALOG_COLUMNS = [
   'product_name', 'given_name', 'chinese_name', 'type', 'form', 'origin', 'origin_country',
   'origin_region', 'year', 'harvest', 'altitude', 'cultivar', 'processing', 'format',
   'material', 'capacity_ml', 'teaware_category', 'description', 'notes', 'tags', 'moods',
@@ -3514,7 +3619,9 @@ const PRODUCT_CATALOG_UPDATE_COLUMNS = new Set([
   'terroir', 'mood', 'experience', 'image_url', 'additional_images', 'bag_photo_url',
   'piece_weight_g', 'sold_in_whole_units',
   'tea_key', 'source_compass_entry_id',
-]);
+];
+
+const PRODUCT_CATALOG_UPDATE_COLUMNS = new Set([...PRODUCT_CATALOG_COLUMNS, 'teaware_details']);
 
 const PRODUCT_STOCK_UPDATE_COLUMNS = new Set([
   'quantity_units', 'stock', 'stock_unit', 'stock_grams', 'low_stock_threshold', 'recheck_stock',
@@ -3541,7 +3648,7 @@ const PRODUCT_PUBLICATION_UPDATE_COLUMNS = new Set([
 const PRODUCT_VISIBILITY_UPDATE_COLUMNS = new Set(['shown_in_shop']);
 
 const PRODUCT_CREATE_COLUMNS = new Set([
-  ...PRODUCT_CATALOG_UPDATE_COLUMNS,
+  ...PRODUCT_CATALOG_COLUMNS,
   ...PRODUCT_STOCK_UPDATE_COLUMNS,
   ...PRODUCT_COMMERCIAL_UPDATE_COLUMNS,
   ...PRODUCT_PUBLICATION_UPDATE_COLUMNS,
@@ -3760,6 +3867,9 @@ async function applyProductUpdate(
     body.vendor_id = await resolveVendorId(env, body.vendor, body.origin_country, accountId);
   }
 
+  // "List anyway": Adrian's own way past the About this tea wait (worker/src/wisdomEntryRequests.ts).
+  const withoutEntry = body.without_entry === true;
+  delete body.without_entry;
   if (rejectUnknown) {
     const unknown = Object.keys(body).filter(k => !allowedColumns.has(k));
     if (unknown.length > 0) {
@@ -3796,6 +3906,26 @@ async function applyProductUpdate(
     return restError(409, 'Manage this public offer from its private Stock holding.', 'personal_offer_managed');
   }
 
+  if (allowedColumns === PRODUCT_CATALOG_UPDATE_COLUMNS && Object.hasOwn(body, 'teaware_details')) {
+    const patch = body.teaware_details;
+    const clay = patch?.clay_type;
+    if (Object.keys(body).length !== 1 || !patch || typeof patch !== 'object' || Array.isArray(patch)
+      || Object.keys(patch).length !== 1 || !Object.hasOwn(patch, 'clay_type')
+      || (clay !== null && (typeof clay !== 'string' || !clay.trim() || clay.trim().length > TEAWARE_TEXT_LIMIT))) {
+      return restError(400, 'Save just one clay choice, or clear it.', 'validation_failed');
+    }
+    const result = await env.DB.prepare(`UPDATE products
+      SET teaware_details = json_patch(CASE WHEN json_valid(teaware_details) THEN teaware_details ELSE '{}' END, ?)
+      WHERE id = ? AND account_id = ? AND type = 'Teaware' AND status <> 'Archived'
+        AND (status = 'Draft' OR is_public = 0 OR shown_in_shop = 0)`)
+      .bind(JSON.stringify({ clay_type: clay === null ? null : clay.trim() }), params.id, accountId).run();
+    if (!result.meta.changes) {
+      return restError(409, 'Clay can be changed here only for unpublished teaware.', 'unpublished_teaware_required');
+    }
+    await auditPlatformActingWrite(env, ctx, auditAction, 'product', params.id, { fields: ['teaware_details'] });
+    return json({ success: true });
+  }
+
   const publication = allowedColumns === PRODUCT_PUBLICATION_UPDATE_COLUMNS || allowedColumns === PRODUCT_VISIBILITY_UPDATE_COLUMNS
     ? await checkProductPublication(env, accountId, params.id, publicationPatchFromColumns(body), undefined,
       allowedColumns === PRODUCT_VISIBILITY_UPDATE_COLUMNS)
@@ -3804,6 +3934,11 @@ async function applyProductUpdate(
     const { error, code, details } = publication.refusal;
     return restError(409, error, code, details);
   }
+  // List in Shop waits for the tea's About this tea, the same rule set_tea_visibility keeps.
+  const entryRefusal = publication
+    ? await listingNeedsEntryRefusal(env, accountId, params.id, publicationPatchFromColumns(body), withoutEntry)
+    : null;
+  if (entryRefusal) return restError(409, entryRefusal.error, entryRefusal.code, entryRefusal.details);
   if (publication?.clearDraftVisibility) {
     body.is_public = 0;
     body.shown_in_shop = 0;
@@ -3963,6 +4098,35 @@ const handleUpdateProductVisibility: Handler = async (request, env, params) => {
   const ctx = await requireOwnerTier(request, env);
   if ('error' in ctx) return ctx.error;
   return applyProductUpdate(request, env, params, ctx, PRODUCT_VISIBILITY_UPDATE_COLUMNS, true, 'product.visibility_updated');
+};
+
+/** "Write it now": ask for a tea's About this tea (its Tea Wisdom entry) to be written. */
+const handleRequestWisdomEntry: Handler = async (request, env, params) => {
+  const ctx = await requireBundle(request, env, 'publish');
+  if ('error' in ctx) return ctx.error;
+  const owned = await env.DB.prepare('SELECT id FROM products WHERE id = ? AND account_id = ?').bind(params.id, ctx.accountId).first();
+  if (!owned) return json({ error: 'Product not found' }, 404);
+  const body = await request.json().catch(() => ({})) as { list_when_ready?: unknown };
+  const saved = await requestWisdomEntry(env, ctx.accountId, params.id, getUserEmail(request) || null, body.list_when_ready !== false);
+  return json({ request: saved });
+};
+
+/** The open "Write it now" requests, for the Stock page's listing part. */
+const handleGetWisdomEntryRequests: Handler = async (request, env) => {
+  const ctx = await requireBundle(request, env, 'stock');
+  if ('error' in ctx) return ctx.error;
+  const response = json(await readWisdomEntryRequests(env, ctx.accountId));
+  response.headers.set('Cache-Control', 'private, no-store');
+  return response;
+};
+
+/** Teas with stock and no cost yet, for Your Table's Your shop (needsCost.ts). */
+const handleGetNeedsCost: Handler = async (request, env) => {
+  const ctx = await requireBundle(request, env, 'sell');
+  if ('error' in ctx) return ctx.error;
+  const response = json(await readNeedsCost(env.DB, ctx.accountId));
+  response.headers.set('Cache-Control', 'private, no-store');
+  return response;
 };
 
 const handleGetInventorySummaries: Handler = async (request, env) => {
@@ -4126,6 +4290,8 @@ const handleGetCatalog: Handler = async (request, env) => {
 // A visitor only sees sessions they could open: the public event page's own
 // conditions (active, on a live public store), listed publicly rather than
 // unlisted, since this is a list and an unlisted event lives by its link.
+// `recap_published` says a finished sit has its public recap, so the tea's
+// page opens that instead of the invitation (the same gate /event/:slug/recap reads).
 const handleGetProductEvents: Handler = async (request, env, params) => {
   const ctx = await requireAccount(request, env);
   const anonymous = 'error' in ctx;
@@ -4137,7 +4303,8 @@ const handleGetProductEvents: Handler = async (request, env, params) => {
   const result = await env.DB.prepare(
     `SELECT e.id, e.slug, e.title, e.subtitle, e.event_date, e.event_end_date,
             e.location_name, e.status, e.flyer_image_url,
-            etm.custom_name, etm.brew_order
+            etm.custom_name, etm.brew_order,
+            CASE WHEN ${publishedSitRecap} THEN 1 ELSE 0 END AS recap_published
      FROM event_tea_menu etm
      JOIN events e ON e.id = etm.event_id
      JOIN accounts a ON a.id = e.account_id
@@ -4485,8 +4652,11 @@ const handleGetEligibleSalesProducts: Handler = async (request, env) => {
         p.owner_user_id AS owner_id,u.name AS owner_name,CASE WHEN p.type='Teaware' THEN COALESCE(p.quantity_units,0) ELSE p.stock_grams END AS physical_quantity,CASE WHEN p.type='Teaware' THEN 'unit' ELSE 'g' END AS quantity_unit,
         COALESCE((SELECT SUM(h.held_grams) FROM stock_holds h WHERE h.account_id=p.account_id AND h.product_id=p.id
           AND (h.expires_at IS NULL OR julianday(h.expires_at) > julianday('now'))),0) AS held_quantity,
-        sg.id AS grant_id,sg.price_floor
+        sg.id AS grant_id,sg.price_floor,
+        tea_compass_entries.vendor_tea_number,tea_compass_entries.category AS tea_category,
+        tea_compass_entries.vendor_name,${TEA_VENDOR_CODE} AS vendor_code
        FROM products p LEFT JOIN users u ON u.id=p.owner_user_id
+       LEFT JOIN tea_compass_entries ON tea_compass_entries.id=p.source_compass_entry_id AND tea_compass_entries.account_id=p.account_id
        LEFT JOIN sales_grants sg ON sg.id=(
          SELECT winner.id FROM sales_grants winner
          WHERE winner.account_id=p.account_id AND winner.product_id=p.id AND winner.seller_user_id=?
@@ -4512,6 +4682,9 @@ const handleGetEligibleSalesProducts: Handler = async (request, env) => {
         quantity_unit:row.quantity_unit,physical_quantity: physical, held_quantity: held, available_quantity: physical - held,
         price_floor: row.price_floor == null ? null : Number(row.price_floor),
         grant_id: row.grant_id ?? null, permission_reason: permission.reason,
+        // "V1T2", so the invoice can add a tea by its code (Adrian, 2026-11-29).
+        short_code: teaShortCode(row.vendor_code, row.vendor_tea_number == null ? null : Number(row.vendor_tea_number), row.tea_category),
+        vendor_name: row.vendor_name ?? null,
       }];
     });
     return json(eligible);
@@ -5082,7 +5255,14 @@ export interface JourneyInvoice {
   created_at: string | null;
   payment_date: string | null;
   fulfilled_at: string | null;
+  /** The buyer's own word that it reached them. */
+  buyer_received_at?: string | null;
   money: JourneyMoney;
+  /**
+   * The customer saved it from its pay link, which showed them the amount to
+   * send. A Draft so kept is an invoice to pay, not an order being put together.
+   */
+  kept_from_pay_link?: boolean;
 }
 
 export interface JourneyInput {
@@ -5092,7 +5272,12 @@ export interface JourneyInput {
   manualStatus: string | null;
   /** Null means the request has not been priced into an order yet. */
   invoice: JourneyInvoice | null;
+  /** The moment of reading, for the two weeks a sent order waits. Now when left out. */
+  now?: number;
 }
+
+/** A sent order nobody has said arrived closes by itself after this long (Adrian, 2026-12-16). */
+const SENT_ORDER_CLOSES_AFTER_MS = 14 * 24 * 60 * 60 * 1000;
 
 /**
  * The words the customer reads while they wait for tea they have paid for.
@@ -5141,16 +5326,21 @@ function journeyCopy(
       };
     case 'sent':
       return {
-        label: 'Fulfilled',
-        detail: 'The store has marked your order fulfilled. Follow the delivery or collection arrangements agreed with the store.',
+        // The buyer's words (Adrian, 2026-12-16). "Fulfilled" stays the shop's own word in Manage.
+        label: 'Sent',
+        detail: 'Your tea is on its way.',
       };
     case 'closed':
       // One stage, two truths. A cancelled order and a finished one are both
       // closed, and a customer must never read one as the other.
-      return cancelled
+      if (cancelled) return {
+        label: 'Order cancelled',
+        detail: 'This order has been cancelled. Write to us if that is not right.',
+      };
+      return input.invoice?.buyer_received_at
         ? {
-            label: 'Order cancelled',
-            detail: 'This order has been cancelled. Write to us if that is not right.',
+            label: 'Arrived',
+            detail: 'This order is finished. Thank you.',
           }
         : {
             label: 'Complete',
@@ -5184,8 +5374,9 @@ function journeyAt(stage: OrderJourneyStage, input: JourneyInput): string | null
     case 'paid':
       return paid ?? created ?? requested;
     case 'sent':
-    case 'closed':
       return sent ?? paid ?? created ?? requested;
+    case 'closed':
+      return toIsoTime(invoice.buyer_received_at ?? null) ?? sent ?? paid ?? created ?? requested;
   }
 }
 
@@ -5194,7 +5385,7 @@ function derivedStage(invoice: JourneyInvoice | null): OrderJourneyStage {
   if (!invoice) return 'received';
   if (String(invoice.status || '') === 'Void') return 'closed';
   if (invoice.fulfilled_at) return 'sent';
-  if (String(invoice.status || '') === 'Draft') return 'confirmed';
+  if (String(invoice.status || '') === 'Draft' && !invoice.kept_from_pay_link) return 'confirmed';
   const { total_usd: total, paid_usd: paid, outstanding_usd: outstanding } = invoice.money;
   // An order with no lines and no shipping has not been priced yet, whatever
   // the arithmetic says about its balance. Zero outstanding on zero total is
@@ -5210,6 +5401,13 @@ export function deriveOrderJourney(input: JourneyInput): OrderJourney {
   // Only ever forwards. A word set by hand can say the parcel left before the
   // system knows it; it can never say an order is earlier than the facts.
   if (manual && JOURNEY_RANK[manual] > JOURNEY_RANK[stage]) stage = manual;
+  // A sent order is finished once the buyer says it arrived, or two weeks
+  // after it was sent, so nothing depends on anyone remembering to say so.
+  if (stage === 'sent' && input.invoice) {
+    const sentAt = Date.parse(toIsoTime(input.invoice.fulfilled_at) ?? '');
+    const longAgo = Number.isFinite(sentAt) && (input.now ?? Date.now()) - sentAt >= SENT_ORDER_CLOSES_AFTER_MS;
+    if (input.invoice.buyer_received_at || longAgo) stage = 'closed';
+  }
 
   const holdExpired = input.invoice?.money.hold_expired && (stage === 'awaiting_payment' || stage === 'part_paid');
   const copy = holdExpired
@@ -5229,12 +5427,14 @@ export function deriveOrderJourney(input: JourneyInput): OrderJourney {
 
 /** One order as the journey needs it. The money arrives from the payment map. */
 export interface JourneyInvoiceRow {
+  account_id?: string | null;
   shipping_quote_status?: string | null;
   id: string;
   status: string | null;
   created_at: string | null;
   payment_date: string | null;
   fulfilled_at: string | null;
+  buyer_received_at?: string | null;
 }
 
 const NO_JOURNEY_MONEY: JourneyMoney = {
@@ -5275,6 +5475,7 @@ async function resolveOrderJourneys(
     }
   }
 
+  const kept = await invoicesKeptFromPayLink(env, invoices);
   for (const invoice of invoices) {
     const request = requests.get(invoice.id);
     journeys.set(invoice.id, deriveOrderJourney({
@@ -5286,11 +5487,34 @@ async function resolveOrderJourneys(
         created_at: invoice.created_at,
         payment_date: invoice.payment_date,
         fulfilled_at: invoice.fulfilled_at,
+        buyer_received_at: invoice.buyer_received_at ?? null,
         money: payments.get(invoice.id) ?? NO_JOURNEY_MONEY,
+        kept_from_pay_link: kept.has(invoice.id),
       },
     }));
   }
   return journeys;
+}
+
+/** Which of these invoices a customer saved from the invoice's own pay link. */
+async function invoicesKeptFromPayLink(
+  env: Env,
+  invoices: Array<{ id: string; account_id?: string | null }>,
+): Promise<Set<string>> {
+  const kept = new Set<string>();
+  const accountOf = new Map(invoices.map(invoice => [invoice.id, invoice.account_id ?? null]));
+  const ids = [...accountOf.keys()].filter(Boolean);
+  for (let start = 0; start < ids.length; start += 90) {
+    const chunk = ids.slice(start, start + 90);
+    const result = await env.DB.prepare(
+      `SELECT invoice_id, account_id FROM invoice_keep_grants WHERE invoice_id IN (${chunk.map(() => '?').join(', ')})`
+    ).bind(...chunk).all();
+    for (const row of (result.results ?? []) as Array<Record<string, any>>) {
+      const account = accountOf.get(row.invoice_id as string);
+      if (account == null || account === row.account_id) kept.add(row.invoice_id as string);
+    }
+  }
+  return kept;
 }
 
 // ── Payment ledger ───────────────────────────────────────────────────────────
@@ -5417,6 +5641,7 @@ async function createCustomerPaymentClaim(
   invoice: LedgerInvoice,
   body: Record<string, unknown>,
   who: { name: string | null; contact: string | null },
+  ctx?: ExecutionContext,
 ): Promise<Response> {
   const fields = readPaymentInput(body);
   if ('error' in fields) return restError(400, fields.error, 'invalid_payment_amount');
@@ -5442,7 +5667,7 @@ async function createCustomerPaymentClaim(
   });
   const claimsPending = (ledger.get(invoice.id)?.claims_pending ?? 0) + 1;
 
-  sendPaymentClaimEmail(env, {
+  await finishAfterResponse(ctx, sendPaymentClaimEmail(env, {
     accountId: invoice.account_id,
     invoiceNumber: invoice.invoice_number,
     customerName: who.name || invoice.customer_name || 'A customer',
@@ -5452,7 +5677,7 @@ async function createCustomerPaymentClaim(
     method: fields.methodLabel,
     reference: fields.reference,
     note: fields.note,
-  }).catch(() => { /* a mail failure must never fail the claim */ });
+  }));
 
   return json({ claim_id: claim.id, claims_pending: claimsPending }, 201);
 }
@@ -5460,7 +5685,7 @@ async function createCustomerPaymentClaim(
 // POST /api/orders/:ref/payment-claim — public, scoped by the tracking token
 // exactly as GET /api/inquiries/:ref is. Unauthenticated write, so it is rate
 // limited on the Cloudflare-set client IP.
-const handleCreateOrderPaymentClaim: Handler = async (request, env, params) => {
+const handleCreateOrderPaymentClaim: Handler = async (request, env, params, executionCtx) => {
   // CF-Connecting-IP is set by Cloudflare and cannot be spoofed by the client;
   // never fall back to X-Forwarded-For for a rate-limit key.
   const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
@@ -5487,7 +5712,7 @@ const handleCreateOrderPaymentClaim: Handler = async (request, env, params) => {
   return createCustomerPaymentClaim(env, invoice, body, {
     name: (inquiry.name as string | null) || invoice.customer_name,
     contact: (inquiry.email as string | null) || (inquiry.phone as string | null) || null,
-  });
+  }, executionCtx);
 };
 
 // Sandbox credentials are separate and cannot be used on a non-loopback request.
@@ -5576,7 +5801,7 @@ const handlePayPalLiveWebhook: Handler = async (request,env) => {
 
 // POST /api/me/orders/:id/payment-claim — signed in, scoped the way
 // handleGetMyOrders scopes: the same ownership predicate, no wider.
-const handleCreateMyOrderPaymentClaim: Handler = async (request, env, params) => {
+const handleCreateMyOrderPaymentClaim: Handler = async (request, env, params, executionCtx) => {
   const ctx=await customerOrderContext(request,env);
   if(!ctx)return json({error:'Sign in to view your orders'},401);
   const { accountId:legacyAccountId, userId } = ctx;
@@ -5597,7 +5822,7 @@ const handleCreateMyOrderPaymentClaim: Handler = async (request, env, params) =>
   return createCustomerPaymentClaim(env, invoice, body, {
     name: ctx.name || invoice.customer_name,
     contact: ctx.email || null,
-  });
+  }, executionCtx);
 };
 
 // ── Operator side of the ledger ──────────────────────────────────────────────
@@ -5641,7 +5866,7 @@ const handleGetInvoicePayments: Handler = async (request, env, params) => {
 
 // POST /api/invoices/:id/payments — the operator records money they have seen.
 // One step: the row lands confirmed, and the invoice is recomputed from it.
-const handleRecordInvoicePayment: Handler = async (request, env, params) => {
+const handleRecordInvoicePayment: Handler = async (request, env, params, executionCtx) => {
   const ctx = await requireBundle(request, env, 'sell');
   if ('error' in ctx) return ctx.error;
   const invoice = await loadLedgerInvoice(env, params.id, ctx.accountId);
@@ -5697,8 +5922,130 @@ const handleRecordInvoicePayment: Handler = async (request, env, params) => {
     `Payment of ${fields.amount.toFixed(2)} USD recorded on invoice ${invoice.invoice_number ?? invoice.id}`,
     { payment_id: paymentId, amount_usd: fields.amount, payment_status: result.payment_status },
   );
+  // The buyer hears that the money arrived, as they do when a report is confirmed.
+  await finishAfterResponse(executionCtx, sendPaymentConfirmedEmail(env, {
+    invoice, amountUsd: fields.amount, outstandingUsd: result.outstanding_usd, method: fields.methodLabel,
+  }));
   return json({ payment_id: paymentId, ...result, stock }, 201);
 };
+
+// POST /api/invoices/:id/mark-paid { request_id } — the seller's one tap.
+// Settles whatever is still owed, so the order reads paid: each report the
+// buyer sent that fits the balance is confirmed (oldest first), and what is
+// left after them lands as one confirmed operator payment. Re-sending the same
+// request after it landed changes nothing. Any seller, their own account only.
+const handleMarkInvoicePaid: Handler = async (request, env, params, executionCtx) => {
+  const ctx = await requireBundle(request, env, 'sell');
+  if ('error' in ctx) return ctx.error;
+  const body = await request.json().catch(() => ({})) as Record<string, unknown>;
+  return settleInvoiceAsPaid(env, ctx, params.id, body, executionCtx);
+};
+
+// The one settle, shared by Manage (above) and the seller's own pay link
+// (pay-access/mark-paid below).
+async function settleInvoiceAsPaid(
+  env: Env, ctx: AccountCtx, invoiceId: string, body: Record<string, unknown>, executionCtx?: ExecutionContext,
+): Promise<Response> {
+  const invoice = await loadLedgerInvoice(env, invoiceId, ctx.accountId);
+  if (!invoice) return restError(404, 'Invoice not found', 'invoice_not_found');
+  if (String(invoice.status || '') === 'Void') {
+    return restError(409, 'A void order cannot take a payment', 'invoice_void');
+  }
+  if (!(invoice.total_usd > 0)) return restError(409, 'This order has nothing to pay', 'nothing_owed');
+  const requestId = typeof body.request_id === 'string' ? body.request_id.trim() : '';
+  if (!/^[A-Za-z0-9_-]{8,128}$/.test(requestId)) {
+    return restError(400, 'request_id must be 8–128 URL-safe characters', 'invalid_request_id');
+  }
+
+  await reconcileLedgerWithColumn(env, invoice);
+  const totals = (await loadInvoiceLedgerTotals(env, [invoice.id])).get(invoice.id);
+  let owed = roundUsd(invoice.total_usd - (totals?.paid_usd ?? 0) - (totals?.credit_usd ?? 0));
+  let confirmedClaims = 0;
+  let confirmedUsd = 0;
+  let recordedUsd = 0;
+  let method: string | null = null;
+  if (owed > PAYMENT_EPSILON) {
+    const claims = ((await env.DB.prepare(
+      `SELECT id, amount_usd FROM invoice_payments
+        WHERE invoice_id = ? AND account_id = ? AND status = 'claimed'
+        ORDER BY claimed_at ASC, created_at ASC`
+    ).bind(invoice.id, ctx.accountId).all()).results ?? []) as Array<{ id: string; amount_usd: number }>;
+    const now = new Date().toISOString();
+    for (const claim of claims) {
+      const amount = roundUsd(Number(claim.amount_usd || 0));
+      if (!(amount > 0) || amount > owed + PAYMENT_EPSILON) continue;
+      const changed = Number((await env.DB.prepare(
+        `UPDATE invoice_payments SET status = 'confirmed', confirmed_by_user_id = ?, confirmed_at = ?
+          WHERE id = ? AND account_id = ? AND status = 'claimed'`
+      ).bind(ctx.userId, now, claim.id, ctx.accountId).run()).meta?.changes || 0) > 0;
+      if (!changed) continue;
+      confirmedClaims += 1;
+      confirmedUsd = roundUsd(confirmedUsd + amount);
+      owed = roundUsd(owed - amount);
+    }
+    if (owed > PAYMENT_EPSILON) {
+      const fields: PaymentInputFields = {
+        amount: owed, amountOriginal: null, currency: 'USD',
+        methodLabel: paymentTextField(body.method_label, PAYMENT_TEXT_LIMITS.method),
+        reference: null, note: 'Marked paid',
+      };
+      try {
+        const payment = await insertInvoicePayment(env, {
+          invoice, fields, amount: owed,
+          claimedBy: 'operator', status: 'confirmed', confirmedByUserId: ctx.userId, requestId,
+        });
+        if (payment.inserted) {
+          recordedUsd = owed;
+          method = fields.methodLabel;
+          // Two taps with different request ids can both read the same balance
+          // and both insert. Whoever sees the ledger above the total takes
+          // their own row back, so the order is never paid twice.
+          const after = (await loadInvoiceLedgerTotals(env, [invoice.id])).get(invoice.id);
+          // Only the later row steps back (by id), so one of two racing taps stays.
+          const earlier = settledUsd(after) > invoice.total_usd + PAYMENT_EPSILON
+            ? await env.DB.prepare(
+                `SELECT 1 FROM invoice_payments
+                  WHERE invoice_id = ? AND account_id = ? AND status = 'confirmed'
+                    AND claimed_by = 'operator' AND note = 'Marked paid' AND id < ? LIMIT 1`
+              ).bind(invoice.id, ctx.accountId, payment.id).first()
+            : null;
+          if (earlier) {
+            await env.DB.prepare(
+              `UPDATE invoice_payments SET status = 'rejected', confirmed_at = NULL
+                WHERE id = ? AND account_id = ? AND status = 'confirmed'`
+            ).bind(payment.id, ctx.accountId).run();
+            recordedUsd = 0;
+          }
+        }
+      } catch (error) {
+        if (/payment_request_conflict/i.test(String(error))) {
+          // The same tap already landed with a different balance: the order is settled.
+        } else if (/confirmed_payment_on_void_invoice/i.test(String(error))) {
+          return restError(409, 'A cancelled order cannot take payment', 'invoice_void');
+        } else throw error;
+      }
+    }
+  }
+
+  const result = await recomputeInvoicePaymentStatus(env, invoice);
+  await settleHostCredit(env, invoice.id);
+  const stock = result.payment_status === 'paid'
+    ? await applyConfirmedPaymentStock(env, invoice.id, ctx)
+    : { state: 'not_due' as const };
+  if (confirmedClaims > 0 || recordedUsd > 0) {
+    await auditInvoicePayment(
+      env, ctx, invoice, 'INVOICE_MARKED_PAID',
+      `Invoice ${invoice.invoice_number ?? invoice.id} marked paid`,
+      { confirmed_claims: confirmedClaims, recorded_usd: recordedUsd, payment_status: result.payment_status },
+    );
+    // The same receipt a confirmed report sends: until 2026-12-16 a buyer
+    // whose seller tapped Mark paid heard nothing at all.
+    await finishAfterResponse(executionCtx, sendPaymentConfirmedEmail(env, {
+      invoice, amountUsd: roundUsd(confirmedUsd + recordedUsd), outstandingUsd: result.outstanding_usd, method,
+    }));
+  }
+  return json({ success: true, changed: confirmedClaims > 0 || recordedUsd > 0, ...result, stock });
+}
 
 /**
  * Confirm or reject one payment row.
@@ -5714,6 +6061,7 @@ async function transitionInvoicePayment(
   env: Env,
   paymentId: string,
   next: 'confirmed' | 'rejected',
+  executionCtx?: ExecutionContext,
 ): Promise<Response> {
   const ctx = await requireBundle(request, env, 'sell');
   if ('error' in ctx) return ctx.error;
@@ -5768,22 +6116,22 @@ async function transitionInvoicePayment(
     // confirmed payment changes nothing, so it must not write again either.
     // A rejection is a conversation to have, not a template to send.
     if (next === 'confirmed') {
-      sendPaymentConfirmedEmail(env, {
+      await finishAfterResponse(executionCtx, sendPaymentConfirmedEmail(env, {
         invoice,
         amountUsd: Number(row.amount_usd || 0),
         outstandingUsd: result.outstanding_usd,
         method: (row.method_label as string | null) || null,
-      }).catch(() => { /* a mail failure must never fail the confirmation */ });
+      }));
     }
   }
   return json({ success: true, changed, payment_id: paymentId, status: next, ...result, stock });
 }
 
-const handleConfirmInvoicePayment: Handler = (request, env, params) =>
-  transitionInvoicePayment(request, env, params.id, 'confirmed');
+const handleConfirmInvoicePayment: Handler = (request, env, params, executionCtx) =>
+  transitionInvoicePayment(request, env, params.id, 'confirmed', executionCtx);
 
-const handleRejectInvoicePayment: Handler = (request, env, params) =>
-  transitionInvoicePayment(request, env, params.id, 'rejected');
+const handleRejectInvoicePayment: Handler = (request, env, params, executionCtx) =>
+  transitionInvoicePayment(request, env, params.id, 'rejected', executionCtx);
 
 // ── What needs Adrian ────────────────────────────────────────────────────────
 // One list, four kinds, oldest waiting first ACROSS the kinds rather than
@@ -5815,6 +6163,27 @@ export interface AttentionItem {
   href: string;
   /** What a person says back: the request reference or the order number. */
   reference: string | null;
+  /** Who it is about, as a plain name. */
+  person?: string;
+  /** The order it is about; for a claim `id` is the payment, so this is the order. */
+  invoice_id?: string | null;
+  invoice_number?: string | null;
+  /** Claim: the sum reported. Unsent: the sum received. Refund: still to refund. Request: the cart total. */
+  amount_usd?: number | null;
+  /** Refund only: what has gone back already. */
+  refunded_usd?: number;
+  /** Claim only: how they say they paid. */
+  method?: string | null;
+  /** The number to write back to on WhatsApp, as stored. */
+  whatsapp?: string | null;
+  /** The teas asked for or on the order, by name. */
+  teas?: string[];
+  /** Unpriced only: a line has no price (else it is a converted request still a draft). */
+  no_price?: boolean;
+  /** Unsent only: the order's stock has been taken, so it can be marked sent. */
+  stock_taken?: boolean;
+  /** Request only: what they wrote with it. */
+  message?: string | null;
 }
 
 /** Per kind. A list longer than this is not a list, it is a backlog. */
@@ -5858,6 +6227,45 @@ function attentionOrderRef(row: Record<string, any>): string {
   return String(row.invoice_number || '').trim() || 'an order';
 }
 
+/** The facts a Today row acts on and shows, beside its words. */
+function attentionFacts(row: Record<string, any>, extra: Partial<AttentionItem>): Partial<AttentionItem> {
+  return {
+    person: attentionPerson(row.customer_name),
+    invoice_number: (row.invoice_number as string | null) || null,
+    whatsapp: (row.customer_whatsapp as string | null) || null,
+    ...extra,
+  };
+}
+
+/** The tea names a cart request asked for, as the request stored them. */
+function inquiryTeaNames(itemsJson: unknown): string[] {
+  try {
+    const parsed = JSON.parse(String(itemsJson || '[]'));
+    if (!Array.isArray(parsed)) return [];
+    return parsed.map(item => String(item?.name ?? '').trim()).filter(Boolean);
+  } catch { return []; }
+}
+
+/** The teas on each order in the list, read once for all of them. */
+async function attachInvoiceTeas(env: Env, accountId: string, items: AttentionItem[]): Promise<void> {
+  const ids = Array.from(new Set(items.map(item => item.invoice_id).filter((id): id is string => !!id)));
+  if (ids.length === 0) return;
+  const rows = await env.DB.prepare(
+    `SELECT l.invoice_id, COALESCE(NULLIF(p.given_name, ''), p.product_name, l.custom_name) AS name
+       FROM invoice_line_items l LEFT JOIN products p ON p.id = l.product_id
+      WHERE l.account_id = ? AND l.invoice_id IN (${ids.map(() => '?').join(', ')})`
+  ).bind(accountId, ...ids).all();
+  const byInvoice = new Map<string, string[]>();
+  for (const row of (rows.results ?? []) as Array<Record<string, any>>) {
+    const name = String(row.name ?? '').trim();
+    if (!name) continue;
+    const names = byInvoice.get(String(row.invoice_id)) ?? [];
+    names.push(name);
+    byInvoice.set(String(row.invoice_id), names);
+  }
+  for (const item of items) if (item.invoice_id) item.teas = byInvoice.get(item.invoice_id) ?? [];
+}
+
 /** The one link ActivityView already builds for an order, line 250 of that file. */
 function attentionOrderHref(invoiceNumber: string | null): string {
   const ref = String(invoiceNumber || '').trim();
@@ -5884,7 +6292,7 @@ const handleGetAttention: Handler = async (request, env) => {
     // A request nobody has answered. `replied` and `closed` have been answered;
     // a converted one has become an order and belongs to the unpriced kind.
     env.DB.prepare(
-      `SELECT id, name, ref_number, created_at, COUNT(*) OVER () AS total_count
+      `SELECT id, name, phone, items, total_usd, message, ref_number, created_at, COUNT(*) OVER () AS total_count
          FROM inquiries
         WHERE account_id = ?
           AND converted_invoice_id IS NULL
@@ -5898,7 +6306,7 @@ const handleGetAttention: Handler = async (request, env) => {
     // A plain draft the operator is mid-composing does not nag, and a shipped
     // order is water under the bridge.
     env.DB.prepare(
-      `SELECT i.id, i.invoice_number, i.customer_name, i.status, i.created_at,
+      `SELECT i.id, i.invoice_number, i.customer_name, i.customer_whatsapp, i.status, i.created_at,
               EXISTS (SELECT 1 FROM invoice_line_items l
                        WHERE l.invoice_id = i.id AND COALESCE(l.price_at_sale, 0) <= 0) AS zero_line,
               COUNT(*) OVER () AS total_count
@@ -5922,7 +6330,7 @@ const handleGetAttention: Handler = async (request, env) => {
     // report is not a payment: this row has moved nothing.
     env.DB.prepare(
       `SELECT p.id, p.amount_usd, p.claimed_at, p.method_label,
-              i.invoice_number, i.customer_name,
+              i.id AS invoice_id, i.invoice_number, i.customer_name, i.customer_whatsapp,
               COUNT(*) OVER () AS total_count
          FROM invoice_payments p
          JOIN invoices i ON i.id = p.invoice_id
@@ -5936,7 +6344,8 @@ const handleGetAttention: Handler = async (request, env) => {
     // as paid and the order still shows up as waiting to be sent. It waits from
     // the moment the money landed, not from when it was ordered.
     env.DB.prepare(
-      `SELECT i.id, i.invoice_number, i.customer_name, i.created_at,
+      `SELECT i.id, i.invoice_number, i.customer_name, i.customer_whatsapp, i.created_at, i.inventory_deducted,
+              COALESCE(p.paid_usd, 0) AS paid_usd,
               COALESCE(p.last_paid_at, i.payment_date, i.created_at) AS paid_at,
               COUNT(*) OVER () AS total_count
          FROM invoices i
@@ -5968,9 +6377,9 @@ const handleGetAttention: Handler = async (request, env) => {
 
   const items: AttentionItem[] = [];
   const counts = { requests: 0, unpriced: 0, claims: 0, unsent: 0, refunds:0 };
-  const refunds=await env.DB.prepare(`SELECT id,invoice_number,customer_name,cancelled_at,created_at,COUNT(*) OVER() AS total_count FROM invoices WHERE account_id=? AND deleted_at IS NULL AND refund_required=1 ORDER BY COALESCE(cancelled_at,created_at) ASC LIMIT ?`).bind(accountId,ATTENTION_KIND_LIMIT).all();
+  const refunds=await env.DB.prepare(`SELECT id,invoice_number,customer_name,customer_whatsapp,cancelled_at,created_at,COUNT(*) OVER() AS total_count FROM invoices WHERE account_id=? AND deleted_at IS NULL AND refund_required=1 ORDER BY COALESCE(cancelled_at,created_at) ASC LIMIT ?`).bind(accountId,ATTENTION_KIND_LIMIT).all();
   counts.refunds=Number((refunds.results[0] as any)?.total_count||0);
-  for(const row of refunds.results as any[]){const since=toIsoTime(row.cancelled_at||row.created_at)??new Date().toISOString();items.push({kind:'refund',id:row.id,label:`Refund needed for ${attentionPerson(row.customer_name)} on ${attentionOrderRef(row)}`,meta:waitingPhrase(since),waiting_since:since,href:attentionOrderHref(row.invoice_number),reference:row.invoice_number});}
+  for(const row of refunds.results as any[]){const since=toIsoTime(row.cancelled_at||row.created_at)??new Date().toISOString();const totals=await invoiceRefundTotals(env,accountId,row.id);items.push({kind:'refund',id:row.id,label:`Refund needed for ${attentionPerson(row.customer_name)} on ${attentionOrderRef(row)}`,meta:waitingPhrase(since),waiting_since:since,href:attentionOrderHref(row.invoice_number),reference:row.invoice_number,...attentionFacts(row,{invoice_id:row.id,amount_usd:totals.refund_due_usd,refunded_usd:totals.refunded_usd})});}
   /** The window function's count survives the LIMIT; the row count would not. */
   const trueCount = (rows: Array<Record<string, any>>) =>
     rows.length === 0 ? 0 : Number(rows[0].total_count || rows.length);
@@ -5987,6 +6396,11 @@ const handleGetAttention: Handler = async (request, env) => {
       waiting_since: since,
       href: '/admin/activity?tab=inquiries',
       reference: (row.ref_number as string | null) || null,
+      person: attentionPerson(row.name),
+      whatsapp: (row.phone as string | null) || null,
+      amount_usd: row.total_usd == null ? null : Number(row.total_usd),
+      teas: inquiryTeaNames(row.items),
+      message: String(row.message ?? '').trim() || null,
     });
   }
 
@@ -6005,6 +6419,7 @@ const handleGetAttention: Handler = async (request, env) => {
       waiting_since: since,
       href: attentionOrderHref(row.invoice_number as string | null),
       reference: (row.invoice_number as string | null) || null,
+      ...attentionFacts(row, { invoice_id: String(row.id), no_price: Number(row.zero_line || 0) > 0 }),
     });
   }
 
@@ -6021,6 +6436,7 @@ const handleGetAttention: Handler = async (request, env) => {
       waiting_since: since,
       href: attentionOrderHref(row.invoice_number as string | null),
       reference: (row.invoice_number as string | null) || null,
+      ...attentionFacts(row, { invoice_id: String(row.invoice_id), amount_usd: Number(row.amount_usd || 0), method: (row.method_label as string | null) || null }),
     });
   }
 
@@ -6037,18 +6453,43 @@ const handleGetAttention: Handler = async (request, env) => {
       waiting_since: since,
       href: attentionOrderHref(row.invoice_number as string | null),
       reference: (row.invoice_number as string | null) || null,
+      ...attentionFacts(row, { invoice_id: String(row.id), amount_usd: Number(row.paid_usd || 0), stock_taken: Number(row.inventory_deducted || 0) > 0 }),
     });
   }
 
   // Across the kinds, not within them. Whoever has waited longest is first,
   // whatever kind of waiting it is.
   items.sort((left, right) => left.waiting_since.localeCompare(right.waiting_since));
-  return json({ items: items.slice(0, ATTENTION_TOTAL_LIMIT), counts });
+  await attachInvoiceTeas(env, accountId, items);
+  // The tea half is Curate's Waiting, read by the same rule, one line a group.
+  // Only for someone who manages Curate; a failed read says so and leaves the
+  // orders standing.
+  let teas: TeaNeedsRow[] | null = null;
+  let teasFailed = false;
+  if (await canManageCurate(env, accountId, ctx.userId)) {
+    try { teas = teaNeedsRows(await readTeaNeeds(env, accountId)); }
+    catch (error) { teasFailed = true; console.error('attention: tea needs read failed', error); }
+  }
+  return json({ items: items.slice(0, ATTENTION_TOTAL_LIMIT), counts, teas, ...(teasFailed ? { teas_failed: true } : {}) });
 };
 
 // ── Invoices ──
+/**
+ * The number the next invoice will carry, for the New Invoice sheet to show
+ * before it is saved (Adrian, 2026-12-06: "There'd be an invoice number so I
+ * could just reference it"). Read only: the number is still taken when the
+ * invoice is created, so another invoice saved first takes it.
+ */
+const handleNextInvoiceNumber: Handler = async (request, env) => {
+  const ctx = await requireBundle(request, env, 'sell');
+  if ('error' in ctx) return ctx.error;
+  const row = await env.DB.prepare('SELECT invoice_seq, invoice_prefix FROM accounts WHERE id = ?')
+    .bind(ctx.accountId).first<{ invoice_seq: number | null; invoice_prefix: string | null }>();
+  return json({ number: formatInvoiceNumber(row?.invoice_prefix ?? null, (Number(row?.invoice_seq) || 0) + 1) });
+};
+
 const handleGetInvoices: Handler = async (request, env) => {
-  const ctx = await requireAccount(request, env);
+  const ctx = await requireBundle(request, env, 'sell');
   if ('error' in ctx) return ctx.error;
   const { accountId } = ctx;
 
@@ -6247,8 +6688,19 @@ const handleFindCreatedInvoice: Handler = async (request, env, params) => {
   return row ? json(row) : restError(404, 'Invoice request not found', 'invoice_request_not_found');
 };
 
+// Which storage place each tea line comes from (worker/src/invoiceStockPlaces.ts).
+const handleGetInvoiceStockPlaces: Handler = async (request, env, params) => {
+  const ctx = await requireBundle(request, env, 'sell'); if ('error' in ctx) return ctx.error;
+  return readInvoiceStockPlaces(env.DB, ctx.accountId, params.id, json);
+};
+const handleChooseInvoiceLinePlace: Handler = async (request, env, params) => {
+  const ctx = await requireBundle(request, env, 'sell'); if ('error' in ctx) return ctx.error;
+  let body: unknown = {}; try { body = await request.json(); } catch { return json({ error: 'Send place_id' }, 400); }
+  return chooseInvoiceLinePlace(env.DB, ctx.accountId, params.id, params.lineId, body, json);
+};
+
 const handleGetInvoiceItems: Handler = async (request, env, params) => {
-  const ctx = await requireAccount(request, env);
+  const ctx = await requireBundle(request, env, 'sell');
   if ('error' in ctx) return ctx.error;
   const { accountId } = ctx;
 
@@ -6590,7 +7042,7 @@ const handleDeleteInvoice: Handler = async (request, env, params) => {
 };
 
 // ── RPC: Fulfill Invoice ──
-const handleFulfillInvoice: Handler = async (request, env) => {
+const handleFulfillInvoice: Handler = async (request, env, _params, executionCtx) => {
   const ctx = await requireBundle(request, env, 'sell');
   if ('error' in ctx) return ctx.error;
   const { accountId } = ctx;
@@ -6617,7 +7069,7 @@ const handleFulfillInvoice: Handler = async (request, env) => {
   const products = new Map<string, any>();
   for (const pid of productIds) {
     const p = await env.DB.prepare(
-      'SELECT id, stock_grams, low_stock_threshold, given_name, product_name, status, source_compass_entry_id,owner_user_id FROM products WHERE id = ? AND account_id = ?'
+      'SELECT id, type, stock_grams, quantity_units, low_stock_threshold, given_name, product_name, status, source_compass_entry_id,owner_user_id FROM products WHERE id = ? AND account_id = ?'
     ).bind(pid, accountId).first();
     if (p) products.set(pid as string, p);
   }
@@ -6633,7 +7085,7 @@ const handleFulfillInvoice: Handler = async (request, env) => {
       `SELECT COALESCE(SUM(held_grams),0) AS held FROM stock_holds
        WHERE account_id=? AND product_id=? AND invoice_id!=? AND (expires_at IS NULL OR julianday(expires_at) > julianday('now'))`
     ).bind(accountId, productId, invoice_id).first() as any;
-    const available = (product ? Number(product.stock_grams) || 0 : 0) - (Number(otherHolds?.held) || 0);
+    const available = stockUnitOf(product).onHand - (Number(otherHolds?.held) || 0);
     if (qty > available) {
       return json({
         error: 'insufficient_stock',
@@ -6697,34 +7149,36 @@ const handleFulfillInvoice: Handler = async (request, env) => {
 
   for (const [productId, qty] of quantities) {
     const product = products.get(productId);
-    const currentStock = product ? Number(product.stock_grams) || 0 : 0;
+    // Teaware moves whole pieces (quantity_units), tea moves grams.
+    const { pieces, column, unit, onHand: currentStock } = stockUnitOf(product);
     const newBalance = currentStock - qty;
     const threshold = product ? Number(product.low_stock_threshold) || 0 : 0;
 
     stmts.push(env.DB.prepare(
-      `UPDATE products SET stock_grams = CASE
-         WHEN stock_grams - COALESCE((SELECT SUM(held_grams) FROM stock_holds
+      `UPDATE products SET ${column} = CASE
+         WHEN COALESCE(${column}, 0) - COALESCE((SELECT SUM(held_grams) FROM stock_holds
            WHERE account_id=? AND product_id=? AND invoice_id!=?
              AND (expires_at IS NULL OR julianday(expires_at) > julianday('now'))),0) >= ?
-         THEN stock_grams - ? ELSE -1 END
+         THEN COALESCE(${column}, 0) - ? ELSE -1 END
        WHERE id = ? AND account_id = ?
          AND EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?)`
     ).bind(accountId, productId, invoice_id, qty, qty, productId, accountId, invoice_id, accountId, fulfillmentClaim));
 
     // Listing mirror — clamp to 0 (mirror the wholesale path's MAX(0, COALESCE(...))
     // pattern) so a mirror that drifted below the products row can't go negative.
-    stmts.push(
+    // Listings mirror grams only; teaware pieces are not mirrored.
+    if (!pieces) stmts.push(
       env.DB.prepare(
         `UPDATE product_listings SET stock_grams = MAX(0, COALESCE(stock_grams, 0) - ?), updated_at = datetime('now') WHERE id = ?
          AND EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?)`
       ).bind(qty, `list_${productId}`, invoice_id, accountId, fulfillmentClaim)
     );
     stmts.push(env.DB.prepare(
-      `INSERT INTO stock_ledger (id, product_id, delta, balance_after, reason, source_invoice_id, source_invoice_number, user_email, note, account_id)
-       SELECT ?, ?, ?, p.stock_grams, 'FULFILLMENT', ?, ?, ?, NULL, ? FROM products p
+      `INSERT INTO stock_ledger (id, product_id, delta, balance_after, movement_unit, reason, source_invoice_id, source_invoice_number, user_email, note, account_id)
+       SELECT ?, ?, ?, p.${column}, ?, 'FULFILLMENT', ?, ?, ?, NULL, ? FROM products p
        WHERE p.id=? AND p.account_id=?
          AND EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?)`
-    ).bind(crypto.randomUUID(), productId, -qty, invoice_id, invoice.invoice_number, userEmail, accountId,
+    ).bind(crypto.randomUUID(), productId, -qty, unit, invoice_id, invoice.invoice_number, userEmail, accountId,
       productId, accountId, invoice_id, accountId, fulfillmentClaim));
 
     if (newBalance <= 0 && product && product.status !== 'Sold Out') {
@@ -6736,7 +7190,7 @@ const handleFulfillInvoice: Handler = async (request, env) => {
         .bind(`list_${productId}`, invoice_id, accountId, fulfillmentClaim));
       stmts.push(env.DB.prepare(`INSERT INTO activity_logs (id, action, details, user_email, entity_type, entity_id, account_id)
         SELECT ?, 'PRODUCT_SOLD_OUT', ?, ?, 'product', ?, ? WHERE EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?)`)
-        .bind(crypto.randomUUID(), `${product.given_name || product.product_name} auto-archived (stock reached ${newBalance}g after fulfillment of ${invoice.invoice_number})`, userEmail, productId, accountId, invoice_id, accountId, fulfillmentClaim));
+        .bind(crypto.randomUUID(), `${product.given_name || product.product_name} auto-archived (stock reached ${newBalance}${pieces ? ' pieces' : 'g'} after fulfillment of ${invoice.invoice_number})`, userEmail, productId, accountId, invoice_id, accountId, fulfillmentClaim));
       // Set linked compass entry to depleted
       if (product.source_compass_entry_id) {
         stmts.push(
@@ -6782,7 +7236,7 @@ const handleFulfillInvoice: Handler = async (request, env) => {
   } catch (err: any) {
     console.error('handleFulfillInvoice batch failed:', err);
     await releaseClaim().catch(() => {});
-    if (/stock_grams cannot be negative/i.test(String(err?.message || err))) {
+    if (isNegativeStockError(err)) {
       return json({ error: 'insufficient_stock' }, 409);
     }
     return json({ error: 'Fulfillment failed — no changes were committed' }, 500);
@@ -6847,7 +7301,7 @@ const handleFulfillInvoice: Handler = async (request, env) => {
     }
   }
 
-  // Send order confirmation email to customer (non-blocking, best-effort).
+  // Send order confirmation email to customer (best-effort, finished after the answer).
   // invoices carries no email column, so the address comes from the linked
   // customer record. Without that link there is nobody to write to.
   const customerName  = (invoice as any).customer_name  as string | null;
@@ -6859,15 +7313,24 @@ const handleFulfillInvoice: Handler = async (request, env) => {
       : null);
   if (customerEmail && env.SENDER_EMAIL && !await suppressVerificationNotifications(env.DB,accountId)) {
     const invoiceNumber = (invoice as any).invoice_number as string;
-    const lineItems = (items.results as any[]).map(i => ({
-      name: i.product_name || i.given_name || i.custom_name || 'Item',
-      qty:  i.quantity_grams ? `${i.quantity_grams}g` : (i.quantity != null ? `x${i.quantity}` : ''),
-    }));
     // invoices has no total column: the amount is the sum of the lines plus shipping.
     const lineTotalUsd = (items.results as any[]).reduce(
       (sum, i) => sum + (Number(i.quantity) || 0) * (Number(i.price_at_sale) || 0), 0,
     );
-    const amountUsd = lineTotalUsd + (Number((invoice as any).shipping_cost_usd) || 0);
+    // The email reads the invoice as its pay page does: the teas under their
+    // own names, the discount apart, and the ledger's word on what has been paid.
+    const [emailLines, emailDiscount, ledgerInvoice, ledgerTotals, noticeAccount] = await Promise.all([
+      loadPayLinkTeaLines(env, invoice_id, accountId),
+      readInvoiceDiscount(env, accountId, invoice_id),
+      loadLedgerInvoice(env, invoice_id, accountId),
+      loadInvoiceLedgerTotals(env, [invoice_id]),
+      env.DB.prepare(ORDER_NOTICE_ACCOUNT_SQL).bind(accountId).first() as Promise<OrderNoticeAccount | null>,
+    ]);
+    const emailMoney = invoiceMoney(
+      ledgerInvoice?.total_usd ?? lineTotalUsd + (Number((invoice as any).shipping_cost_usd) || 0),
+      ledgerInvoice?.payment_status ?? ((invoice as any).payment_status as string | null),
+      ledgerTotals.get(invoice_id),
+    );
     const origin = appOrigin(env);
     // The order page at /order/:ref is keyed by the customer's tracking token,
     // which is stored only as a hash and cannot be rebuilt here. Their order
@@ -6884,14 +7347,20 @@ const handleFulfillInvoice: Handler = async (request, env) => {
       total_usd: lineTotalUsd,
       shipping_cost_usd: Number((invoice as any).shipping_cost_usd) || 0,
     }).catch(() => null);
-    sendEmail(env, customerEmail, `Your Teajia order ${invoiceNumber} is confirmed`, fulfillmentEmailHtml(
-      customerName || 'there',
-      invoiceNumber,
-      lineItems,
-      amountUsd,
+    await finishAfterResponse(executionCtx, sendEmail(env, customerEmail, `Your Teajia order ${invoiceNumber} is confirmed`, fulfillmentEmailHtml({
+      customerName: customerName || 'there',
+      orderRef: invoiceNumber,
+      lines: emailLines,
+      discount: emailDiscount?.discount_usd ? { percent: emailDiscount.percent, amountUsd: emailDiscount.discount_usd } : null,
+      shippingUsd: ledgerInvoice?.shipping_usd ?? 0,
+      totalUsd: emailMoney.total_usd,
+      paidUsd: emailMoney.paid_usd,
+      creditUsd: emailMoney.credit_usd,
+      outstandingUsd: emailMoney.outstanding_usd,
       orderUrl,
-      payment?.short_url ?? payment?.pay_url ?? null,
-    )).catch(() => { /* non-critical */ });
+      payUrl: payment?.short_url ?? payment?.pay_url ?? null,
+    // "Reply to this email" reaches the seller, by the order notice's own rule.
+    }), orderNoticeRecipient(noticeAccount, env.SENDER_EMAIL) || undefined));
   }
 
   return json({ success: true });
@@ -7205,7 +7674,9 @@ const handleShipInvoice: Handler = async (request, env) => {
   if (!priced || settledUsd(ledger.get(invoiceId)) < priced.total_usd - PAYMENT_EPSILON) {
     return restError(409, 'The current balance must be paid before shipping', 'balance_due');
   }
-  if (invoice.status !== 'Pending') return restError(409, 'The order is not ready to ship', 'not_ready_to_ship');
+  // A paid order whose stock is already out can ship from Draft too: an order
+  // recorded as paid by hand never passed through Pending (TJB-00009).
+  if (invoice.status !== 'Pending' && !(invoice.status === 'Draft' && invoice.inventory_deducted)) return restError(409, 'The order is not ready to ship', 'not_ready_to_ship');
   if (!invoice.inventory_deducted && priced.total_usd <= 0) {
     const freeStock = await deductStockForPaidInvoice(env, {
       accountId: ctx.accountId, invoiceId, actorUserId: ctx.userId,
@@ -7221,7 +7692,7 @@ const handleShipInvoice: Handler = async (request, env) => {
   const shippedAt = new Date().toISOString();
   const shipment=env.DB.prepare(
     `UPDATE invoices SET status='Filled',fulfilled_at=?,tracking_number=COALESCE(?,tracking_number)
-     WHERE id=? AND account_id=? AND status='Pending' AND inventory_deducted=1
+     WHERE id=? AND account_id=? AND status IN ('Draft','Pending') AND inventory_deducted=1
        AND COALESCE(shipping_quote_status,'confirmed')!='requested'
        AND fulfillment_claim_token IS NULL
        AND ${settledUsdSql('invoices')}
@@ -7244,6 +7715,23 @@ const handleRetryPaidStock: Handler = async (request, env) => {
   const invoiceId = String(body.invoice_id || '').trim();
   if (!invoiceId) return restError(400, 'invoice_id is required', 'invalid_invoice_id');
   const stock = await applyConfirmedPaymentStock(env, invoiceId, ctx);
+  if (stock.state === 'blocked') return json({ success: false, stock }, 409);
+  return json({ success: true, stock });
+};
+
+// The seller's word that a paid order's goods already left the shelf by hand.
+// Settles it like a paid order (ready to mark handed over) without taking stock twice.
+const handleStockTakenByHand: Handler = async (request, env) => {
+  const ctx = await requireBundle(request, env, 'stock');
+  if ('error' in ctx) return ctx.error;
+  const body = await request.json().catch(() => ({})) as { invoice_id?: string };
+  const invoiceId = String(body.invoice_id || '').trim();
+  if (!invoiceId) return restError(400, 'invoice_id is required', 'invalid_invoice_id');
+  const stock = await deductStockForPaidInvoice(env, {
+    accountId: ctx.accountId, invoiceId, actorUserId: ctx.userId,
+    actorRole: ctx.role, actorEmail: ctx.email ?? null, takenByHand: true,
+  });
+  if (stock.state === 'not_due') return restError(409, 'Only a fully paid order still waiting on its stock can be settled this way', 'not_due');
   if (stock.state === 'blocked') return json({ success: false, stock }, 409);
   return json({ success: true, stock });
 };
@@ -7291,21 +7779,16 @@ const handleVoidInvoice: Handler = async (request, env) => {
     for (const item of items.results as any[]) {
       if (!item.product_id) continue; // custom line items have no stock to restore
       const product = await env.DB.prepare(
-        'SELECT id, stock_grams, given_name, product_name, status, source_compass_entry_id FROM products WHERE id = ? AND account_id = ?'
-      ).bind(item.product_id, accountId).first();
-      const currentStock = product ? Number(product.stock_grams) || 0 : 0;
+        'SELECT id, type, stock_grams, quantity_units, given_name, product_name, status, source_compass_entry_id FROM products WHERE id = ? AND account_id = ?'
+      ).bind(item.product_id, accountId).first() as any;
       const qty = Number(item.quantity) || 0;
-      const newBalance = currentStock + qty;
-
-      stmts.push(
-        env.DB.prepare('UPDATE products SET stock_grams = stock_grams + ? WHERE id = ? AND account_id = ?')
-          .bind(qty, item.product_id, accountId)
-      );
-      stmts.push(buildListingStockDelta(env, item.product_id as string, qty));
-      stmts.push(buildStockLedgerEntry(
-        env, item.product_id as string, qty, newBalance, 'VOID',
-        userEmail, invoice_id, invoice.invoice_number as string, null, accountId
-      ));
+      // Grams for tea, whole pieces for teaware (worker/src/voidStockReturn.ts).
+      const restored = voidStockReturnStatements<D1PreparedStatement>(env.DB, {
+        accountId, product: product ?? { id: item.product_id }, quantity: qty,
+        invoiceId: invoice_id, invoiceNumber: invoice.invoice_number as string, userEmail, note: null, placeId: item.stock_place_id ?? null,
+      });
+      const newBalance = restored.balanceAfter;
+      stmts.push(...restored.statements);
 
       if (product && product.status === 'Sold Out' && newBalance > 0) {
         stmts.push(
@@ -7589,7 +8072,7 @@ const handleUpdateInvoiceItems: Handler = async (request, env, params) => {
   }
   const ALLOWED_ITEM_UPDATE_FIELDS = new Set([
     'lineItems', 'shipping_cost_usd', 'customer_name', 'customer_id', 'customer_whatsapp',
-    'display_currency', 'notes', 'source_event_id', 'customer_phone', 'customer_email',
+    'display_currency', 'notes', 'source_event_id', 'customer_phone', 'customer_email', 'discount_percent',
   ]);
   const updateKeys = Object.keys(body).filter(key => ALLOWED_ITEM_UPDATE_FIELDS.has(key));
   if (updateKeys.length === 0) return restError(400, 'No invoice changes provided', 'validation_failed');
@@ -7609,13 +8092,24 @@ const handleUpdateInvoiceItems: Handler = async (request, env, params) => {
     }
   }
   const hasCustomerIdUpdate = Object.prototype.hasOwnProperty.call(body, 'customer_id');
-  let lines: unknown = body.lineItems;
-  if (!hasReplacementLines) {
-    const existing = await env.DB.prepare(
-      'SELECT product_id, custom_name, quantity, price_at_sale FROM invoice_line_items WHERE invoice_id = ? AND account_id = ?'
-    ).bind(params.id, accountId).all();
-    lines = existing.results;
+  const existingLines = ((await env.DB.prepare(
+    'SELECT product_id, custom_name, quantity, price_at_sale FROM invoice_line_items WHERE invoice_id = ? AND account_id = ?'
+  ).bind(params.id, accountId).all()).results ?? []) as Array<Record<string, any>>;
+  // The discount is worked out from the teas' lines (invoiceDiscount.ts), so a
+  // line edit never carries the old discount amount over: it is written again
+  // afterwards at the percent asked for, or the percent the invoice had.
+  const hasDiscountUpdate = Object.prototype.hasOwnProperty.call(body, 'discount_percent');
+  const askedDiscount = hasDiscountUpdate ? discountPercent(body.discount_percent) : null;
+  if (hasDiscountUpdate && askedDiscount === null) {
+    return restError(400, 'Give a discount from 0 to 99.9 percent', 'discount_invalid');
   }
+  const keptDiscount = existingLines.find(line => isDiscountLine(line));
+  const discountBefore = keptDiscount ? discountLinePercent(keptDiscount) ?? 0 : 0;
+  const discountTarget = hasDiscountUpdate ? askedDiscount : hasReplacementLines && keptDiscount ? discountBefore : null;
+  let lines: unknown = hasReplacementLines && Array.isArray(body.lineItems)
+    ? (body.lineItems as Array<Record<string, unknown>>).filter(line => !isDiscountLine(line ?? {}))
+    : body.lineItems;
+  if (!hasReplacementLines) lines = existingLines.filter(line => !isDiscountLine(line));
 
   let input: RetailInvoiceInput;
   try {
@@ -7691,7 +8185,7 @@ const handleUpdateInvoiceItems: Handler = async (request, env, params) => {
   const updates: string[] = [];
   const vals: unknown[] = [];
   for (const key of updateKeys) {
-    if (key === 'lineItems') continue;
+    if (key === 'lineItems' || key === 'discount_percent') continue;
     updates.push(`${key} = ?`);
     vals.push(normalizedValues[key] ?? body[key] ?? null);
   }
@@ -7707,8 +8201,18 @@ const handleUpdateInvoiceItems: Handler = async (request, env, params) => {
     ).bind(...vals, params.id, accountId, invoice.status, editClaim));
   }
 
+  const lineChange = hasReplacementLines
+    ? describeLineChange(existingLines.filter(line => !isDiscountLine(line)), input.lineItems, await productNamesFor(env, accountId, [...existingLines, ...input.lineItems]))
+    : '';
+  const editWords = [
+    lineChange,
+    hasDiscountUpdate && askedDiscount !== discountBefore ? `discount ${discountBefore}% to ${askedDiscount}%` : '',
+    updateKeys.includes('shipping_cost_usd') && Number(input.shipping_cost_usd) !== Number(invoice.shipping_cost_usd ?? 0)
+      ? `shipping $${Number(invoice.shipping_cost_usd ?? 0).toFixed(2)} to $${Number(input.shipping_cost_usd).toFixed(2)}` : '',
+    updateKeys.includes('customer_name') && input.customer_name !== invoice.customer_name ? `name "${invoice.customer_name ?? ''}" to "${input.customer_name ?? ''}"` : '',
+  ].filter(Boolean);
   stmts.push(buildActivityLog(env, 'INVOICE_EDITED',
-    `Invoice ${invoice.invoice_number} edited.${hasReplacementLines ? ` ${input.lineItems.length} line items.` : ''}`,
+    `Invoice ${invoice.invoice_number} edited${editWords.length ? `: ${editWords.join('; ')}.` : '.'}`,
     userEmail, 'invoice', params.id, accountId));
 
   const releaseIndex = stmts.length;
@@ -7730,9 +8234,70 @@ const handleUpdateInvoiceItems: Handler = async (request, env, params) => {
     }
     return salesError(error);
   }
+  if (discountTarget !== null) {
+    const written = await writeInvoiceDiscount(env, accountId, params.id, discountTarget, String(invoice.status));
+    if (!written.ok) return restError(409, 'The lines were saved but the discount could not be written again. Open the invoice and save the discount.', 'discount_not_written');
+  }
   await ensureContactRelationship(env, accountId, hasCustomerIdUpdate ? input.customer_id : null, 'buyer', 'workflow', 'invoice', params.id);
   return json({ success: true });
 };
+
+/** Product names for the timeline's before-and-after words. */
+async function productNamesFor(env: Env, accountId: string, lines: Array<{ product_id?: string | null }>): Promise<Map<string, string>> {
+  const ids = [...new Set(lines.map(line => line.product_id).filter((id): id is string => !!id))].slice(0, 90);
+  if (ids.length === 0) return new Map();
+  const rows = await env.DB.prepare(
+    `SELECT id, COALESCE(NULLIF(given_name, ''), product_name) AS name FROM products WHERE account_id = ? AND id IN (${ids.map(() => '?').join(',')})`
+  ).bind(accountId, ...ids).all<{ id: string; name: string }>();
+  return new Map((rows.results ?? []).map(row => [row.id, row.name]));
+}
+
+// Correct an invoice's name, date or notes, on any invoice that is not void.
+const handleUpdateInvoiceDetails: Handler = async (request, env, params) => {
+  const ctx = await requireBundle(request, env, 'sell');
+  if ('error' in ctx) return ctx.error;
+  const { accountId } = ctx;
+  let body: Record<string, unknown>;
+  try {
+    body = await request.json() as Record<string, unknown>;
+  } catch (error) {
+    return invalidInvoiceResponse(error);
+  }
+  const invoice = await env.DB.prepare(
+    'SELECT invoice_number, customer_name, customer_id, notes, created_at, status FROM invoices WHERE id = ? AND account_id = ? AND deleted_at IS NULL'
+  ).bind(params.id, accountId).first<Record<string, any>>();
+  if (!invoice) return restError(404, 'Invoice not found', 'invoice_not_found');
+  const plan = planInvoiceDetailsEdit(invoice, body);
+  if (!plan.ok) return restError(400, plan.message, plan.error);
+  if (plan.sets.length === 0) return json({ success: true, changed: [] });
+  // A name fixed on the invoice is fixed on the customer too (Adrian,
+  // 2026-11-28, "Her name is Tiya"), when the customer was called what the
+  // invoice was: a customer named differently on purpose is left alone.
+  const newName = typeof body.customer_name === 'string' ? body.customer_name.trim() : '';
+  const customer = newName && invoice.customer_id ? await env.DB.prepare(
+    'SELECT id, name FROM customers WHERE id = ? AND account_id = ?'
+  ).bind(invoice.customer_id, accountId).first<{ id: string; name: string | null }>() : null;
+  const renameCustomer = !!customer && sameName(customer.name, invoice.customer_name) && !sameName(customer.name, newName);
+  const changes = renameCustomer ? [...plan.changes, 'customer record renamed too'] : plan.changes;
+  const statements = [
+    env.DB.prepare(`UPDATE invoices SET ${plan.sets.join(', ')} WHERE id = ? AND account_id = ? AND status = ?`)
+      .bind(...plan.values, params.id, accountId, invoice.status),
+    buildActivityLog(env, 'INVOICE_EDITED', `Invoice ${invoice.invoice_number} edited: ${changes.join('; ')}.`,
+      getUserEmail(request), 'invoice', params.id, accountId),
+  ];
+  if (renameCustomer) {
+    statements.push(env.DB.prepare('UPDATE customers SET name = ? WHERE id = ? AND account_id = ?').bind(newName, customer!.id, accountId));
+    statements.push(buildActivityLog(env, 'CUSTOMER_UPDATED', `Customer "${customer!.name ?? ''}" renamed "${newName}" from invoice ${invoice.invoice_number}.`,
+      getUserEmail(request), 'customer', customer!.id, accountId));
+  }
+  const results = await env.DB.batch(statements);
+  if (!Number(results[0]?.meta?.changes || 0)) return restError(409, 'Invoice changed before the edit could be applied', 'invoice_edit_conflict');
+  return json({ success: true, changed: changes, customer_renamed: renameCustomer });
+};
+
+function sameName(a: unknown, b: unknown): boolean {
+  return String(a ?? '').trim().toLowerCase() === String(b ?? '').trim().toLowerCase();
+}
 
 // ── RPC: Link Line Item to Product (with retroactive stock deduction if fulfilled) ──
 const handleLinkLineItem: Handler = async (request, env) => {
@@ -7942,7 +8507,7 @@ const handleGetStockLedger: Handler = async (request, env) => {
          LEFT JOIN products p ON sl.product_id = p.id
          LEFT JOIN batches b ON sl.batch_id = b.id
          WHERE sl.product_id = ? AND sl.account_id = ?
-         ORDER BY sl.created_at DESC LIMIT ? OFFSET ?`
+         ORDER BY sl.created_at DESC, sl.rowid DESC LIMIT ? OFFSET ?`
       ).bind(productId, accountId, limit, offset).all(),
       env.DB.prepare(
         `SELECT COUNT(*) as total FROM stock_ledger WHERE product_id = ? AND account_id = ?`
@@ -9292,9 +9857,8 @@ interface PersonCollectionRow {
  * the self write pass `live: false` so that renaming a collection that was
  * taken down republishes the same one instead of minting a second.
  */
-async function personCollectionForUser(env: Env, userId: string | null | undefined, options: { live: boolean } = { live: true }): Promise<PersonCollectionRow | null> {
-  if (!userId) return null;
-  const row = await env.DB.prepare(
+function personCollectionStatement(db: D1Database, userId: string, options: { live: boolean }): D1PreparedStatement {
+  return db.prepare(
     `SELECT c.id AS collection_id, cp.id AS publication_id, cp.slug, c.title, c.note, c.hero_image_url, cp.unpublished_at,
             (SELECT COUNT(*) FROM collection_items ci WHERE ci.collection_id = c.id) AS item_count
        FROM collections c
@@ -9305,7 +9869,10 @@ async function personCollectionForUser(env: Env, userId: string | null | undefin
         AND cp.target_id IN (SELECT id FROM contributors WHERE user_id = ?)
       ORDER BY (cp.unpublished_at IS NULL) DESC, cp.published_at DESC
       LIMIT 1`
-  ).bind(userId, userId, userId).first<Record<string, any>>();
+  ).bind(userId, userId, userId);
+}
+
+function personCollectionFrom(row: Record<string, any> | null | undefined): PersonCollectionRow | null {
   if (!row) return null;
   return {
     collection_id: String(row.collection_id),
@@ -9317,6 +9884,11 @@ async function personCollectionForUser(env: Env, userId: string | null | undefin
     item_count: Number(row.item_count || 0),
     unpublished_at: (row.unpublished_at as string | null) ?? null,
   };
+}
+
+async function personCollectionForUser(env: Env, userId: string | null | undefined, options: { live: boolean } = { live: true }): Promise<PersonCollectionRow | null> {
+  if (!userId) return null;
+  return personCollectionFrom(await personCollectionStatement(env.DB, userId, options).first<Record<string, any>>());
 }
 
 /**
@@ -11290,6 +11862,7 @@ function makePublicXrefHandler(tableName: string, fkColumn: string, sourceTable?
               p.shipping_rate_per_kg, p.freight_service_id, p.fixed_retail_price_usd,
               p.material, p.capacity_ml, p.teaware_category, p.quantity_units, p.piece_weight_g,
               p.tasting, p.tasting_source,
+              p.plant_kind, p.plant_age_years, p.place_mountain,
               (SELECT COUNT(*) > 0 FROM collection_items ci2
                  JOIN collections c2 ON c2.id = ci2.collection_id
                  JOIN collection_publications cp2 ON cp2.collection_id = c2.id
@@ -12184,27 +12757,9 @@ const handleUploadImage: Handler = async (request, env) => {
   const fileError = await validateUpload(file, 'image', MAX_IMAGE_BYTES);
   if (fileError) return fileError;
 
-  const productId = (formData.get('product_id') as string | null)?.trim() || '';
-  const slotRaw = (formData.get('slot') as string | null)?.trim() || '';
-  const allowedSlots = new Set(['main', '1', '2', 'bag']);
-
-  // Stable key path — only when both inputs are provided and well-formed.
-  let key: string;
-  const ext = safeUploadExtension(file.type);
-  if (productId && allowedSlots.has(slotRaw)) {
-    if (!/^[a-zA-Z0-9_-]+$/.test(productId)) {
-      return json({ error: 'Invalid product_id' }, 400);
-    }
-    // Verify the product belongs to this account before letting the caller
-    // overwrite an arbitrary R2 key.
-    const product = await env.DB.prepare(
-      'SELECT id FROM products WHERE id = ? AND account_id = ?'
-    ).bind(productId, accountId).first();
-    if (!product) return json({ error: 'Product not found' }, 404);
-    key = `accounts/${accountId}/products/${productId}/${slotRaw}.${ext}`;
-  } else {
-    key = `accounts/${accountId}/products/${crypto.randomUUID()}.${ext}`;
-  }
+  const placed = await uploadImageKey(env, accountId, formData, safeUploadExtension(file.type));
+  if ('error' in placed) return json({ error: placed.error }, placed.status);
+  const { key } = placed;
 
   await env.MEDIA_BUCKET.put(key, file.stream(), {
     httpMetadata: { contentType: file.type || 'image/jpeg' },
@@ -12703,28 +13258,47 @@ function privateHostDoorSql(env: Env): string {
   return `(NOT ${personalAccountSql('a')} OR ${sessionLinkHostSql(env)})`;
 }
 const PUBLIC_EVENT_DIRECT = "e.public_visibility IN ('public', 'unlisted')";
+// A table's own link opens while it is live and after its host has finished
+// it ('closed' with the table ended): the guests who sat come back to it from
+// Your sits and from the invitation they were sent. A cancelled one stays gone.
+const PUBLIC_EVENT_STILL_OPENS = "(e.status = 'active' OR (e.status = 'closed' AND e.lifecycle_status IN ('registration_closed', 'completed')))";
 const PUBLIC_EVENT_STORE = "e.public_visibility = 'public'";
 const PUBLIC_EVENT_DISCOVERY = "e.public_visibility = 'public' AND e.network_discovery = 1";
+
+/**
+ * A session's place when it is a tea space shown on Tea spaces: its id and
+ * name, never where it is. The space may be the host's own, in their personal
+ * account, while the session is the shop's; a shown space is public already.
+ */
+async function shownTeaSpaceOf(db: D1Database, locationId: string | null) {
+  if (!locationId) return null;
+  const space = await readShownSpace(db, locationId).catch(() => null);
+  // Its photographs are public with it; the table's card opens on the first.
+  return space ? { id: space.id, name: space.name, photos: space.photos } : null;
+}
 
 // The public answer names the place (location_name, area_hint) and never the
 // way to it: the address, the map link and the photographed way in are read
 // only by a confirmed guest, on their own page (handleGetRSVP's
 // projection). Guard: worker/tests/public-session-no-address.test.ts.
-const handleGetEventBySlug: Handler = async (_request, env, params) => {
+const handleGetEventBySlug: Handler = async (request, env, params) => {
   const event = await env.DB.prepare(
     `SELECT e.id, e.account_id, e.slug, e.title, e.subtitle, e.description, e.flyer_image_url, e.event_date, e.event_end_date,
             e.location_name, e.guidelines_text, e.total_capacity, e.timezone, e.status,
             e.session_flow, e.playlist_url, e.event_format, e.gathering_type, e.area_hint, e.mood_hints, e.created_at,
-            e.requires_approval, ${hostDoorSql('a', 'e', { anyoneHosts: fewHostsAnyoneHosts(env) })} AS door, e.venue_id, e.reading_article_id, e.host_user_id, e.contribution_kind, e.contribution_note,
+            e.requires_approval, ${hostDoorSql('a', 'e', { anyoneHosts: fewHostsAnyoneHosts(env) })} AS door, e.venue_id, e.location_id, e.reading_article_id, e.host_user_id, e.contribution_kind, e.contribution_note,
+            e.timing_kind, e.pourers_by,
             ${yourTableAreaSql(yourTableShown(env))},
             v.photos AS venue_photos,
             a.name AS account_name,
             a.location_country AS account_location_country,
-            ${personalAccountSql('a')} AS private_host, e.is_tasting
+            ${personalAccountSql('a')} AS private_host, e.is_tasting,
+            CASE WHEN ${publishedSitRecap} THEN 1 ELSE 0 END AS recap_published
      FROM events e
      JOIN accounts a ON a.id = e.account_id
      LEFT JOIN venues v ON v.id = e.venue_id AND v.account_id = e.account_id
-     WHERE e.slug = ? AND e.status = 'active'
+     WHERE e.slug = ?
+       AND ${PUBLIC_EVENT_STILL_OPENS}
        AND ${PUBLIC_EVENT_DIRECT} AND ${sessionLinkHostSql(env)}`
   ).bind(params.slug).first();
 
@@ -12742,14 +13316,24 @@ const handleGetEventBySlug: Handler = async (_request, env, params) => {
   const confirmedCount = Number(count?.accepted || 0);
   const offeredCount = Number(count?.offered || 0);
 
-  // First names of guests who opted in to the public guest list.
+  // First names at the table are for the others at it, never for anyone who
+  // holds the link (no public attendee lists): they are read only when the
+  // request carries a confirmed seat at this table (?seat=<the guest's link>).
   // Ordered by created_at: event_attendees has no updated_at, and never has,
   // in this repo or in production. Asking for it made this whole page 500.
-  const guestListRows = await env.DB.prepare(
-    `SELECT full_name FROM event_attendees
-     WHERE event_id = ? AND status = 'confirmed' AND show_in_guest_list = 1
-     ORDER BY created_at ASC LIMIT 20`
-  ).bind(event.id).all();
+  const seat = new URL(request.url).searchParams.get('seat');
+  const seated = seat
+    ? await env.DB.prepare(
+      `SELECT 1 FROM event_attendees WHERE event_id = ? AND magic_token = ? AND status = 'confirmed'`,
+    ).bind(event.id, seat).first()
+    : null;
+  const guestListRows = seated
+    ? await env.DB.prepare(
+      `SELECT full_name FROM event_attendees
+       WHERE event_id = ? AND status = 'confirmed' AND show_in_guest_list = 1
+       ORDER BY created_at ASC LIMIT 20`
+    ).bind(event.id).all()
+    : { results: [] as Record<string, unknown>[] };
   const confirmedNames = (guestListRows.results ?? []).map(
     (r) => (r.full_name as string).split(' ')[0]
   );
@@ -12772,17 +13356,22 @@ const handleGetEventBySlug: Handler = async (_request, env, params) => {
   const {
     account_id: _accountId, reading_article_id: readingId, host_user_id: hostUserId,
     private_host: privateHostFlag, venue_id: _venueId, id: eventId, is_tasting: tastingFlag,
-    contribution_kind: contributionKind, contribution_note: contributionNote, ...publicEvent
+    contribution_kind: contributionKind, contribution_note: contributionNote,
+    location_id: locationId, ...publicEvent
   } = withYourTable(event);
   // The contribution line opens with Launch 3; while it is closed the page answers as main does.
   const contribution = anyoneMayHost(env) ? { contribution_kind: contributionKind ?? null, contribution_note: contributionNote ?? null } : {};
   const privateHost = Number(privateHostFlag) === 1;
-  // A reading is shown only while it is still a published article of this shop.
-  const reading = readingId ? await readableArticleFor(env.DB, String(event.account_id), String(readingId)) : null;
+  // A reading is shown only while it is still published (the shop's own, or the one a host picked for their table).
+  const reading = readingId ? await shownReadingFor(env.DB, String(event.account_id), String(readingId)) : null;
   const host = await publicSessionHost(env, hostUserId ? String(hostUserId) : null, event);
   const pouring = hosts
     .filter(person => person.role === 'co_host' || person.role === 'guest_host')
-    .map(person => ({ name: person.display_name, path: `/people/${encodeURIComponent(person.slug)}` }));
+    .map(person => ({ name: person.display_name, path: `/people/${encodeURIComponent(person.slug)}` }) as { name: string; path: string | null });
+  // Those who said yes to a pour invite (gatheringPourers.ts), after anyone already named.
+  for (const pourer of await publicPourers(env.DB, String(event.id)).catch(() => [])) {
+    if (!pouring.some(person => person.name === pourer.name)) pouring.push(pourer);
+  }
 
   // Free, by contribution or a price is Launch 3's (J11): with its switch
   // off the public answer says nothing of it (A3).
@@ -12811,9 +13400,15 @@ const handleGetEventBySlug: Handler = async (_request, env, params) => {
     // Photographs of the house or table may be shown (Adrian, 2026-11-26); the
     // address, map link and the way-in steps stay with a confirmed guest.
     venue_photos: venuePhotos,
+    // The tea space it is held in, when that space is shown on Tea spaces:
+    // its own page carries the room's words and photographs, never where it is.
+    // A table at someone else's space carries no place of its own: the space whose owner said yes (teaSpaceAsks.ts).
+    tea_space: await shownTeaSpaceOf(env.DB, locationId ? String(locationId) : await spaceSaidYes(env.DB, String(eventId)).catch(() => null)),
     // Its circle or series by name, and a series' other sessions anyone may find (Launch 5, M4).
     // Only while circles are open; never an address, never a count.
     ...(await seriesAnswer(env, event)),
+    // Whether the finished table has a recap anyone may read, so the page links to one only then.
+    recap_published: Number(event.recap_published) === 1,
     confirmed_count: confirmedCount,
     offered_count: offeredCount,
     confirmed_names: confirmedNames,
@@ -12843,12 +13438,8 @@ async function publicSessionHost(
   env: Env, hostUserId: string | null, event: Record<string, unknown>,
 ): Promise<{ name: string; path: string | null } | null> {
   if (hostUserId) {
-    const page = await env.DB.prepare(
-      `SELECT c.id, c.display_name FROM contributors c
-        WHERE c.user_id = ? AND ${CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL}
-        ORDER BY c.id ASC LIMIT 1`
-    ).bind(hostUserId).first<{ id: string; display_name: string }>();
-    if (page) return { name: String(page.display_name), path: `/people/${encodeURIComponent(String(page.id))}` };
+    const page = await publishedPageOf(env.DB, hostUserId);
+    if (page) return { name: page.name, path: `/people/${encodeURIComponent(page.slug)}` };
     const person = await env.DB.prepare('SELECT name FROM users WHERE id = ?').bind(hostUserId).first<{ name: string | null }>();
     const first = String(person?.name ?? '').trim().split(/\s+/)[0];
     return { name: first || 'The host', path: null };
@@ -13080,7 +13671,18 @@ const handleListSignedInSessions: Handler = async (request, env) => {
   return response;
 };
 
-const handleRSVP: Handler = async (request, env, params) => {
+/** Email a table's host about one guest's seat change, after the answer when the worker can wait (worker/src/hostSeatEmail.ts). */
+async function tellHostAboutSeat(env: Env, ctx: ExecutionContext | undefined, seat: HostSeatChange): Promise<void> {
+  // Asks wait in Your Table and reach the host in one batched note
+  // (needsYouMail.ts), so sixteen asks are never sixteen emails (Adrian,
+  // 2026-12-15). Only a seat given back is still told on its own.
+  if (seat.change !== 'gave_back') return;
+  const told = emailHostAboutSeat(env.DB, (to, subject, html) => sendEmail(env, to, subject, html), env.APP_URL || 'https://www.teajia.com',
+    seat, { anyoneHosts: fewHostsAnyoneHosts(env) });
+  if (ctx?.waitUntil) ctx.waitUntil(told); else await told;
+}
+
+const handleRSVP: Handler = async (request, env, params, ctx) => {
   const rsvpIp = request.headers.get('CF-Connecting-IP') || 'unknown';
   const limited = await enforceDurableLimit(env.RSVP_LIMITER, 'RSVP_LIMITER', `${rsvpIp}:create`);
   if (limited) return limited;
@@ -13109,6 +13711,8 @@ const handleRSVP: Handler = async (request, env, params) => {
     photo_consent, notes, tea_preference, bringing_tea,
     show_in_guest_list,
   } = body;
+  // "Let this host tell me about future sits": kept only when the guest answered.
+  const futureSits = body.future_sits === true ? 1 : body.future_sits === false ? 0 : null;
 
   // Launch 2, slice H5: a by-link door seats a guest by name alone. The
   // decisions live in worker/src/seatRequest.ts; an older session (door NULL)
@@ -13275,7 +13879,7 @@ const handleRSVP: Handler = async (request, env, params) => {
         columns: [
           'customer_id', 'full_name', 'phone_number', 'email', 'plus_one', 'plus_one_name',
           'access_tier', 'magic_token', 'photo_consent', 'notes', 'tea_preference', 'bringing_tea',
-          'guest_requests', 'contact_method', 'source', 'show_in_guest_list', 'user_id',
+          'guest_requests', 'contact_method', 'source', 'show_in_guest_list', 'user_id', 'future_sits_ok',
         ],
         values: [
           customerNeedsCreation ? null : customerId,
@@ -13296,6 +13900,7 @@ const handleRSVP: Handler = async (request, env, params) => {
           'direct',
           show_in_guest_list ? 1 : 0,
           seatUserId,
+          futureSits,
         ],
       },
     });
@@ -13358,6 +13963,10 @@ const handleRSVP: Handler = async (request, env, params) => {
   }
 
   await buildActivityLog(env, 'rsvp_requested', `${full_name} ${answeredStatus === 'waitlist' ? 'asked to wait for a seat' : 'requested a seat'}`, null, 'event_attendee', attendeeId, accountId).run();
+  // The host hears by email each time a guest asks (Adrian, 2026-12-05).
+  if (answeredStatus === 'requested' || answeredStatus === 'waitlist') {
+    await tellHostAboutSeat(env, ctx, { eventId: String(event.id), accountId, attendeeId, change: answeredStatus === 'waitlist' ? 'waiting' : 'asked' });
+  }
 
   // If the user is authenticated and submitted a phone number they don't have
   // saved yet, persist it to their profile so future RSVPs pre-fill correctly.
@@ -13425,13 +14034,14 @@ const handleGetRSVP: Handler = async (_request, env, params) => {
             v.photos AS venue_photos,
             ${privateHostDoorSql(env)} AS door_open,
             ${personalAccountSql('a')} AS private_host,
-            (a.public_enabled = 1 AND a.status = 'active') AS account_public
+            ${mayAskAgainSql('ea', 'e', 'a')} AS may_ask_again,
+            (a.public_enabled = 1 AND a.status = 'active') AS account_public, a.whatsapp_number AS host_whatsapp
      FROM event_attendees ea
      JOIN events e ON e.id = ea.event_id
      JOIN accounts a ON a.id = e.account_id
      LEFT JOIN venues v ON v.id = e.venue_id AND v.account_id = e.account_id
      WHERE ea.magic_token = ? AND ea.account_id = e.account_id AND ${approvedSeatSourceSql('e', 'ea')}`
-  ).bind(params.token).first();
+  ).bind(new Date().toISOString(), params.token).first();
 
   if (!attendee) return guestPageResponse({ error: 'RSVP not found' }, 404);
 
@@ -13498,7 +14108,8 @@ const handleGetRSVP: Handler = async (_request, env, params) => {
             COALESCE(own.chinese_name, shop.chinese_name) AS chinese_name,
             COALESCE(own.type, shop.type) AS type,
             COALESCE(etm.photo_url, CASE WHEN ?3 = 1 THEN own.image_url END, shop.image_url) AS image_url,
-            COALESCE(own.description, shop.description) AS product_description
+            COALESCE(own.description, shop.description) AS product_description,
+            ${shopTeaAddressColumns()}
      FROM event_tea_menu etm
      ${menuProductJoins('etm', '?1')}
      WHERE etm.event_id = ?2 AND (etm.reveal_date IS NULL OR etm.reveal_date <= datetime('now'))
@@ -13518,8 +14129,14 @@ const handleGetRSVP: Handler = async (_request, env, params) => {
      FROM guest_invites WHERE parent_attendee_id = ?`
   ).bind(attendee.id).all();
 
+  // A person's table: a guest with a seat may write to the host on WhatsApp,
+  // on the number the host keeps on their own account, while the way is theirs.
+  const hostWhatsapp = showWay && Number(attendee.private_host) === 1 && typeof attendee.host_whatsapp === 'string'
+    ? attendee.host_whatsapp.trim() || null : null;
+
   return guestPageResponse({
     attendee: {
+      host_whatsapp: hostWhatsapp,
       id: attendee.id,
       full_name: attendee.full_name,
       phone_number: attendee.phone_number,
@@ -13528,8 +14145,13 @@ const handleGetRSVP: Handler = async (_request, env, params) => {
       plus_one_name: attendee.plus_one_name,
       access_tier: attendee.access_tier,
       status: attendee.status,
+      // A guest a person declined may ask that host once more (seatAskAgain.ts): whether they still may, and whether they have.
+      may_ask_again: Number(attendee.may_ask_again) === 1,
+      asked_again: Boolean(attendee.asked_again_at),
       magic_token: attendee.magic_token,
       photo_consent: attendee.photo_consent,
+      // The guest's own choice about their first name among the others at the table, so the pass shows it as it stands.
+      show_in_guest_list: Number(attendee.show_in_guest_list ?? 0) === 1 ? 1 : 0,
       notes: attendee.notes,
       tea_preference: attendee.tea_preference,
       bringing_tea: attendee.bringing_tea,
@@ -13572,7 +14194,12 @@ const handleGetRSVP: Handler = async (_request, env, params) => {
       host: sessionHost,
       private_host: Number(attendee.private_host) === 1,
     },
-    tea_menu: (menu.results as any[]).map(item => ({ ...item, product_description: reviewedDescription(item.product_id, item.product_description) })),
+    // A tea of Teajia's shop carries its shop page; a tea the host only named carries none.
+    tea_menu: (menu.results as any[]).map(({ shop_address, shop_store, ...item }) => ({
+      ...item,
+      product_description: reviewedDescription(item.product_id, item.product_description),
+      shop_path: shop_address ? shopTeaPath(String(shop_address), shop_store ? String(shop_store) : null) : null,
+    })),
     guest_invites: guestInvites.results,
   });
 };
@@ -13595,7 +14222,7 @@ function guestPageResponse(data: unknown, status = 200): Response {
   return response;
 }
 
-const handleUpdateRSVP: Handler = async (request, env, params) => {
+const handleUpdateRSVP: Handler = async (request, env, params, ctx) => {
   const attendee = await env.DB.prepare(
     `SELECT ea.*, e.total_capacity, e.claim_window_minutes, e.id as eid
      FROM event_attendees ea
@@ -13626,6 +14253,11 @@ const handleUpdateRSVP: Handler = async (request, env, params) => {
       keepInvitations: !anyoneHostsOpen(env),
     });
     if (!result) return restError(409, 'This seat can no longer be changed here.', 'state_conflict');
+    // The host hears by email when a guest gives a seat back (Adrian, 2026-12-05).
+    const change = changeOnGiveBack(attendee.status);
+    if (change) {
+      await tellHostAboutSeat(env, ctx, { eventId: attendee.eid as string, accountId: attendee.account_id as string, attendeeId: attendee.id as string, change });
+    }
     // Main answered a repeated cancel the same way, note and all.
     if (!anyoneHostsOpen(env) && update.cancellationNote !== undefined) return json({ ...result, cancellation_note: update.cancellationNote });
     return json(result);
@@ -14609,7 +15241,8 @@ const handleGetPendingAttendees: Handler = async (request, env) => {
             ea.created_at, ea.guest_requests, ea.notes, ea.access_tier,
             ea.customer_id, ea.contact_method, ea.magic_token, ea.photo_consent,
             ea.plus_one, ea.plus_one_name, ea.tea_preference,
-            e.id as event_id, e.title as event_title, e.event_date
+            e.id as event_id, e.title as event_title, e.event_date,
+            e.total_capacity as event_total_capacity, ${seatsTakenSql('e')} as event_seats_taken
      FROM event_attendees ea
      JOIN events e ON e.id = ea.event_id
      WHERE e.account_id = ? AND ea.status = 'requested'
@@ -15318,9 +15951,8 @@ const handleGetTeaMenu: Handler = async (request, env, params) => {
   return json(result.results);
 };
 
-// A shop's tea list shows for a public session only, as before. An approved
-// host's table is always unlisted and lives by its link, so its tea list
-// opens through the same door as its page (Launch 2, H2).
+// A session's tea list opens through the same door as its page: public or
+// unlisted, published, and the account's link door (Launch 2, H2).
 const handleGetPublicTeaMenu: Handler = async (_request, env, params) => {
   const event = await env.DB.prepare(
     `SELECT e.id, e.account_id, (a.public_enabled = 1 AND a.status = 'active') AS account_public
@@ -15329,8 +15961,9 @@ const handleGetPublicTeaMenu: Handler = async (_request, env, params) => {
      WHERE e.slug = ?
        AND e.status = 'active'
        AND e.lifecycle_status = 'published'
-       AND ((e.public_visibility = 'public' AND ${PUBLIC_EVENT_HOST})
-         OR (${PUBLIC_EVENT_DIRECT} AND ${personalAccountSql('a')} AND ${sessionLinkHostSql(env)}))`
+       -- Whoever can open the session's page by its link sees its teas,
+       -- an unlisted shop session too (the same door as handleGetEventBySlug).
+       AND ${PUBLIC_EVENT_DIRECT} AND ${sessionLinkHostSql(env)}`
   ).bind(params.slug).first();
   if (!event) return json({ error: 'Event not found' }, 404);
 
@@ -15357,6 +15990,7 @@ const handleGetPublicTeaMenu: Handler = async (_request, env, params) => {
        COALESCE(own.year, shop.year) AS product_year,
        COALESCE(own.origin_region, shop.origin_region) AS product_origin_region,
        COALESCE(own.origin_country, shop.origin_country) AS product_origin_country,
+       ${menuTeaDetailColumns()},
        ${shopTeaAddressColumns()}
      FROM event_tea_menu etm
      ${menuProductJoins('etm')}
@@ -15368,12 +16002,37 @@ const handleGetPublicTeaMenu: Handler = async (_request, env, params) => {
 
   // Year and place are for the card (Launch 5, M3); closed, the menu answers as before.
   const card = tableCardOpen(env);
-  return json((result.results || []).map(({ shop_address, shop_store, product_year, product_origin_region, product_origin_country, ...row }) => ({
-    ...row,
-    shop_path: shop_address ? shopTeaPath(String(shop_address), shop_store ? String(shop_store) : null) : null,
-    ...(card ? { product_year, product_origin_region, product_origin_country } : {}),
-  })));
+  return json((result.results || []).map(({ shop_address, shop_store, product_year, product_origin_region, product_origin_country, ...rest }) => {
+    const { row, detail } = splitMenuTeaDetail(rest);
+    return {
+      ...row,
+      shop_path: shop_address ? shopTeaPath(String(shop_address), shop_store ? String(shop_store) : null) : null,
+      ...(card ? { product_year, product_origin_region, product_origin_country } : {}),
+      // The shop's own writing and photographs, so the tea opens as the shop's page (publicLinkTea.ts).
+      ...(row.product_id ? {
+        product_description: detail.description ?? null,
+        product_form: detail.form ?? null,
+        product_images: linkTeaPhotos(row.product_image_url, detail.additional_images),
+        ...linkTeaDetail({ ...detail, variant_name: row.product_name }),
+      } : {}),
+    };
+  }));
 };
+
+/** The written fields of a menu tea, read only where the menu already names the product (own when public, else the shop's). */
+const MENU_TEA_DETAIL = ['description', 'form', 'additional_images', 'lore', 'terroir', 'processing_notes', 'mood', 'experience', 'cultivar', 'tasting'] as const;
+function menuTeaDetailColumns(): string {
+  return MENU_TEA_DETAIL.map(field => `COALESCE(CASE WHEN ?3 = 1 THEN own.${field} END, shop.${field}) AS detail_${field}`).join(',\n       ');
+}
+function splitMenuTeaDetail(rest: Record<string, unknown>) {
+  const row: Record<string, unknown> = {};
+  const detail: Record<string, any> = {};
+  for (const [key, value] of Object.entries(rest)) {
+    if (key.startsWith('detail_')) detail[key.slice(7)] = value;
+    else row[key] = value;
+  }
+  return { row, detail };
+}
 
 const handleUpsertTeaMenu: Handler = async (request, env, params) => {
   const ctx = await requireBundle(request, env, 'gather');
@@ -15937,12 +16596,15 @@ async function pricedRequestLines(env: Env, accountId: string, items: Array<Reco
     ).bind(accountId, ...linkIds, ...productIds).all() : Promise.resolve({ results: [] }),
     env.DB.prepare('SELECT currency,rate_to_usd FROM exchange_rates').all(),
   ]);
-  if ((productRows.results ?? []).length !== productIds.length) throw new Error('Store or items not found');
+  // A basket is kept in the browser, so it can hold a tea the shop has since
+  // sold out of or taken down. Say which one, so the reader can take it out.
+  const found = new Set(((productRows.results ?? []) as Array<Record<string, any>>)
+    .filter(row => !(sellerUserId && row.owner_user_id && row.owner_user_id !== sellerUserId)).map(row => String(row.id)));
+  if (found.size !== productIds.length) throw new Error(unavailableLinesMessage(items, found));
   const rates = new Map<string, number>((rateRows.results as any[]).map(row => [row.currency, row.rate_to_usd]));
   const freightDefaults = await accountFreightDefaults(env, accountId, rates);
   const products = new Map<string, Record<string, any>>();
   for (const row of (productRows.results ?? []) as Array<Record<string, any>>) {
-    if (sellerUserId && row.owner_user_id && row.owner_user_id !== sellerUserId) throw new Error('Store or items not found');
     const priced = addPricingFields(row, rates, freightDefaults);
     const currency = String(row.cost_currency || '').trim();
     if (row.fixed_retail_price_usd == null && (row.cost_amount == null || (currency && currency.toUpperCase() !== 'UNK' && !lookupRateToUsd(rates, currency)))) {
@@ -15966,14 +16628,26 @@ async function pricedRequestLines(env: Env, accountId: string, items: Array<Reco
     const linkRate = product && typeof item.collectionSlug === 'string' ? fromLinks.get(String(product.id))?.pricePerGram ?? null : null;
     return {
       product_id: product ? String(product.id) : null,
+      name: product ? name : null,
       custom_name: `${name} (${inquiryPackingLabel({ ...item, category: product?.type === 'Teaware' ? 'ware' : item.category })})`,
       quantity,
       quantity_unit: product?.type === 'Teaware' ? 'unit' as const : 'g' as const,
       price_at_sale: !product ? 0
-        : linkRate != null ? collectionLineTotal(linkRate, quantity) / quantity
-        : quoteInquiryLine(item, product) / quantity,
+        : quoteNamedInquiryLine(item, linkRate != null ? atLinkRate(product, linkRate) : product, name) / quantity,
     };
   });
+}
+
+/** The same quote, with the tea named in the refusal: a basket of five needs to know which one. */
+function quoteNamedInquiryLine(item: Record<string, any>, product: Record<string, any>, name: string): number {
+  try {
+    return quoteInquiryLine(item, product);
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : 'Could not price this request';
+    throw new Error(reason === 'Product price is unavailable'
+      ? `We cannot price ${name} right now. Take it out of your order to send the rest, or ask us about it.`
+      : `${name}: ${reason}`);
+  }
 }
 
 // POST /api/inquiries. An order request that began from a session's thank-you
@@ -16227,6 +16901,9 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
         return json({ error: error instanceof Error ? error.message : 'Could not price this request' }, 400);
       }
       const serverSubtotalUsd = roundUsd(lines.reduce((sum, line) => sum + line.quantity * line.price_at_sale, 0));
+      // The saved request, its order page and its emails show the shop's prices, not the basket's.
+      const pricedItemsJson = JSON.stringify(serverPricedItems(normalized.value.items as Array<Record<string, unknown>>, lines));
+      const buyerItemsJson = JSON.stringify(catalogueItemsOnly(normalized.value.items as Array<Record<string, unknown>>, lines));
       const shipping = null as { usd: number; packedGrams: number } | null;
       const pickup = pickupRequested && accountId === env.SHOP_PICKUP_ACCOUNT_ID && !deliveryAddress;
       const livePayPal = !personalSeller && accountId === env.PAYPAL_LIVE_ACCOUNT_ID && paypalLiveEnabled(request,env);
@@ -16312,7 +16989,7 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
              (id,account_id,name,email,phone,items,total_usd,currency,message,source,ref_number,
               tracking_token_hash,request_fingerprint,converted_invoice_id)
              VALUES (?,?,?,?,?,?,?,?,?,'website',?,?,?,?)`
-          ).bind(requestId, accountId, name, contact, customerPhone, normalized.value.itemsJson,
+          ).bind(requestId, accountId, name, contact, customerPhone, pricedItemsJson,
             serverSubtotalUsd, normalized.value.currency, requestMessage,
             normalized.value.refNumber, tokenHash, requestFingerprint, invoiceId),
           ...(whatsappRecipient && !checkout ? [buildCustomerOrderNotificationInsert(env.DB, {
@@ -16362,7 +17039,7 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
       }
       const emailSent = !checkout && await sendOrderRequestEmails(env, {
           accountId, source, customerName: name, contact, phone: customerPhone,
-          location: location || null, itemsJson: normalized.value.itemsJson,
+          location: location || null, itemsJson: pricedItemsJson, customerItemsJson: buyerItemsJson,
           totalUsd: serverSubtotalUsd, currency: normalized.value.currency,
           message: requestMessage, reference: normalized.value.refNumber,
           trackingToken: normalized.value.trackingToken,
@@ -16400,7 +17077,12 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
         normalized.value.refNumber, tokenHash, requestFingerprint,
       ).run();
       // Tell the store, and tell the customer. Best-effort: the order is saved
-      // either way, and a mail failure must never fail it.
+      // either way, and a mail failure must never fail it. The buyer's copy
+      // carries only the shop's own teas at the shop's prices; when the
+      // basket cannot be priced it carries no lines at all.
+      const buyerItemsJson = await pricedRequestLines(env, accountId, normalized.value.items as Array<Record<string, any>>, null)
+        .then(priced => JSON.stringify(catalogueItemsOnly(normalized.value.items as Array<Record<string, unknown>>, priced)))
+        .catch(() => '[]');
       const emailSent = await sendOrderRequestEmails(env, {
         accountId,
         source,
@@ -16409,6 +17091,7 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
         phone,
         location: location || null,
         itemsJson: normalized.value.itemsJson,
+        customerItemsJson: buyerItemsJson,
         totalUsd: normalized.value.totalUsd,
         currency: normalized.value.currency,
         message,
@@ -16484,6 +17167,7 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
     phone,
     location: null,
     itemsJson: itemsStr,
+    customerItemsJson: '[]',
     totalUsd,
     currency: currency,
     message,
@@ -16574,7 +17258,7 @@ const handleGetInquiryByRef: Handler = async (request, env, params, execution) =
       `SELECT id, account_id, invoice_number, shipping_cost_usd, shipping_destination,
               tracking_number, inventory_deducted, stock_exception, refund_required,
               fulfillment_method,shipping_quote_status,
-              cancelled_at, status, payment_status, display_currency, payment_date, fulfilled_at, created_at,
+              cancelled_at, status, payment_status, display_currency, payment_date, fulfilled_at, buyer_received_at, created_at,
               payment_recipient_user_id, sold_by_user_id
          FROM invoices WHERE id = ? AND account_id=? AND deleted_at IS NULL`
     ).bind(selectedInvoiceId, row.account_id).first() as Record<string, any> | null;
@@ -16598,7 +17282,9 @@ const handleGetInquiryByRef: Handler = async (request, env, params, execution) =
         created_at: (invoice.created_at as string | null) ?? null,
         payment_date: (invoice.payment_date as string | null) ?? null,
         fulfilled_at: (invoice.fulfilled_at as string | null) ?? null,
+        buyer_received_at: (invoice.buyer_received_at as string | null) ?? null,
         money: payment,
+        kept_from_pay_link: (await invoicesKeptFromPayLink(env, [{ id: invoice.id as string, account_id: invoice.account_id as string }])).has(invoice.id as string),
       };
       const notification = await env.DB.prepare(
         'SELECT state FROM order_whatsapp_outbox WHERE invoice_id=? AND account_id=?'
@@ -16726,8 +17412,7 @@ const handleConvertInquiry: Handler = async (request, env, params) => {
         custom_name: `${name} (${inquiryPackingLabel({ ...item, category: product?.type === 'Teaware' ? 'ware' : item.category })})`,
         quantity,quantity_unit:product?.type==='Teaware'?'unit':'g',
         price_at_sale: !product ? 0
-          : linkRate(item) != null ? collectionLineTotal(linkRate(item)!, quantity) / quantity
-          : quoteInquiryLine(item, product) / quantity,
+          : quoteInquiryLine(item, linkRate(item) != null ? atLinkRate(product, linkRate(item)!) : product) / quantity,
       };
     });
   } catch (error) {
@@ -16911,6 +17596,8 @@ function cellarSourceToApi(row: any) {
     fromName: row.source_from_name ?? null,
     eventId: row.source_event_id ?? null,
     eventTitle: row.source_event_title ?? null,
+    // The sit's own page (/event/:slug), for the Tea Chest's "From <sit>" link.
+    eventSlug: row.source_event_slug ?? null,
     invoiceId: row.source_invoice_id ?? null,
   };
 }
@@ -16955,6 +17642,8 @@ function ownedCellarItemToApi(row: any, favourites: boolean) {
     costCurrency: row.chest_cost_currency ?? null,
     shelfNeedsReview: !!row.shelf_published && (row.shelf_offer_name == null || row.shelf_offer_price_amount == null),
     source: cellarSourceToApi(row),
+    // The shop tea this chest tea is, only while the shop's public reader would open it (the list read sets it).
+    publicProductId: row.public_product_id ?? null,
     ...(favourites ? { favourite: row.favourite === 1 } : {}),
     shelfOffer: row.shelf_offer_name == null ? null : {
       name: row.shelf_offer_name,
@@ -16987,8 +17676,12 @@ const handleListCellar: Handler = async (request, env) => {
 /** A person's own Tea Chest, for the route above and the agent's list_my_tea_chest. */
 async function listMyTeaChest(env: Env, userId: string) {
   const { results } = await env.DB.prepare(
-    `SELECT c.*, e.title AS source_event_title FROM personal_cellar_items c
+    `SELECT c.*, e.title AS source_event_title, e.slug AS source_event_slug,
+            (CASE WHEN ${PUBLIC_PRODUCT_LINK_SQL} = 1 THEN p.id END) AS public_product_id
+     FROM personal_cellar_items c
      LEFT JOIN events e ON e.id = c.source_event_id
+     LEFT JOIN invoice_line_items bought ON bought.id = c.source_invoice_line_id AND bought.invoice_id = c.source_invoice_id
+     LEFT JOIN products p ON p.id = COALESCE(c.linked_product_id, bought.product_id)
      WHERE c.owner_user_id = ? ORDER BY c.created_at DESC`
   ).bind(userId).all();
   return (results as any[]).map(row => ownedCellarItemToApi(row, favouritesOpen(env)));
@@ -17299,24 +17992,26 @@ const handleDeclineCellarPlacement: Handler = async (request, env, params) => {
   return json({ ok: true });
 };
 
-async function personalInventoryAccount(db: D1Database, userId: string) {
-  return db.prepare(`
+const PERSONAL_INVENTORY_ACCOUNT_SQL = `
     SELECT a.id, a.slug, a.public_enabled, (a.personal_seller_approved_at IS NOT NULL) AS seller_approved
     FROM accounts a JOIN account_members m ON m.account_id = a.id AND m.user_id = a.personal_inventory_user_id
     WHERE a.personal_inventory_user_id = ? AND a.owner_user_id = a.personal_inventory_user_id AND a.status = 'active'
-      AND m.status = 'active' AND m.role = 'owner'
-  `).bind(userId).first<{ id: string; slug: string; public_enabled: number; seller_approved: number }>();
+      AND m.status = 'active' AND m.role = 'owner'`;
+
+async function personalInventoryAccount(db: D1Database, userId: string) {
+  return db.prepare(PERSONAL_INVENTORY_ACCOUNT_SQL).bind(userId).first<{ id: string; slug: string; public_enabled: number; seller_approved: number }>();
 }
 
-async function orderablePersonalStore(db: D1Database, userId: string) {
-  const account = await personalInventoryAccount(db, userId);
-  if (!account?.public_enabled || !account.seller_approved) return null;
-  const active = await db.prepare(`
-    SELECT 1 FROM products WHERE account_id = ? AND status = 'Active' AND is_public = 1 AND shown_in_shop = 1
-      AND CASE WHEN type = 'Teaware' THEN COALESCE(quantity_units, stock_grams, 0) ELSE stock_grams END > 0
-      AND personal_offer_withdrawn_at IS NULL LIMIT 1
-  `).bind(account.id).first();
-  return active ? account : null;
+/** The person's own store when it is open to orders, in one read (account, approval and an in-stock tea together). */
+function orderablePersonalStoreStatement(db: D1Database, userId: string): D1PreparedStatement {
+  return db.prepare(`${PERSONAL_INVENTORY_ACCOUNT_SQL}
+      AND a.public_enabled = 1 AND a.personal_seller_approved_at IS NOT NULL
+      AND EXISTS (
+        SELECT 1 FROM products WHERE account_id = a.id AND status = 'Active' AND is_public = 1 AND shown_in_shop = 1
+          AND CASE WHEN type = 'Teaware' THEN COALESCE(quantity_units, stock_grams, 0) ELSE stock_grams END > 0
+          AND personal_offer_withdrawn_at IS NULL
+      )
+    LIMIT 1`).bind(userId);
 }
 
 const handlePersonalInventoryAccount: Handler = async (request, env) => {
@@ -17728,7 +18423,7 @@ const handleSellerApproval: Handler = async (request, env, params) => {
   return json({ ok: true, may_sell: body.approved });
 };
 
-// ── Launch 2, a few hosts (todo/plans/guests-and-tea-masters-launch-2-run.md, slice H1) ──
+// ── Launch 2, a few hosts (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md, slice H1) ──
 // Two gates stand together: the switch (src/lib/fewHosts.ts) and the person's
 // host approval (hostApproval.ts). While the switch is closed every route here
 // answers 404, as if it did not exist. A signed-in person who may not host
@@ -17833,12 +18528,13 @@ const handleGetHosting: Handler = async (request, env) => {
     hostStanding(env.DB, ctx.userId),
     personalInventoryAccount(env.DB, ctx.userId),
   ]);
-  // doors: what this person may give a table, or null when they may not host yet.
-  // stopped is told to the person themself only, and only when true.
-  return json({
-    approved: standing.approved, account_id: account?.id ?? null,
-    doors: hostDoorsFor(standing, fewHostsAnyoneHosts(env)),
+  // Former hosts keep access to their own record after losing their doors.
+  const doors = hostDoorsFor(standing, fewHostsAnyoneHosts(env));
+  const recordOnly = !doors && await hostsAnyTable(env.DB, ctx.userId);
+  return hostTableJson({
+    approved: standing.approved, account_id: account?.id ?? null, doors,
     ...(standing.stopped ? { stopped: true } : {}),
+    ...(recordOnly ? { record_only: true } : {}),
   });
 };
 
@@ -17856,7 +18552,7 @@ function validTimeZone(zone: string): boolean {
 }
 
 function readHostedTableInput(body: Record<string, unknown> | null, doors: HostedTableDoor[]):
-  | { date: string; time: string; timezone: string; seats: number; door: HostedTableDoor; name: string | null }
+  | { date: string; time: string; timezone: string; seats: number; door: HostedTableDoor; name: string | null; past: boolean }
   | { refusal: Response } {
   const refuse = (message: string, code: string) => ({ refusal: restError(400, message, code) });
   if (!body) return refuse('Give a day and a time for the table.', 'hosted_table_invalid');
@@ -17890,7 +18586,7 @@ function readHostedTableInput(body: Record<string, unknown> | null, doors: Hoste
       return refuse(`Keep the table’s name under ${HOSTED_TABLE_NAME_MAX} characters.`, 'hosted_table_name');
     }
   }
-  return { date, time, timezone, seats, door: doorInput, name };
+  return { date, time, timezone, seats, door: doorInput, name, past: body.past === true };
 }
 
 // POST /api/me/tables {date, time, timezone, seats?, door?, name?}. An
@@ -17904,6 +18600,9 @@ const handleCreateHostedTable: Handler = async (request, env) => {
   // The area people are told (H13 finding 1): optional, never the address.
   const area = readTableArea(body);
   if (isAreaRefusal(area)) return restError(area.refused.status, area.refused.error, area.refused.code);
+  // How it runs, timetable or free flow (gatheringTiming.ts): optional.
+  const timing = readGatheringTiming(body?.timing, input.time);
+  if (timing && 'refused' in timing) return restError(timing.refused.status, timing.refused.error, timing.refused.code);
   // The by-link door is the approved host's (Adrian, 2026-11-26).
   if (host.stopped) return hostingStoppedAnswer('table');
   if (!host.doors.includes(input.door)) {
@@ -17915,19 +18614,58 @@ const handleCreateHostedTable: Handler = async (request, env) => {
     const givesAway = await areaGivesAwayTheWay(env.DB, account.id, null, area);
     if (givesAway) return restError(givesAway.refused.status, givesAway.refused.error, givesAway.refused.code);
   }
+  // Which of the host's tea spaces it is in (tea spaces, step 2), checked before the table is made.
+  const space = yourTableShown(env) ? await readNewTableSpace(env.DB, account.id, body?.place_id) : { place_id: null };
+  // Someone else's shown space (Adrian, 2026-12-05): the table waits for its owner's yes.
+  const otherSpace = 'refused' in space && space.refused.status === 404 && !input.past ? await readOtherSpace(env.DB, account.id, body?.place_id) : null;
+  if ('refused' in space && !otherSpace) return restError(space.refused.status, space.refused.error, space.refused.code);
+  // The table keeps its tea space's hour, not the hour of the device it was made on (C4).
+  const spaceId = otherSpace ? otherSpace.id : 'refused' in space ? null : space.place_id;
+  const spaceZone = spaceId ? await teaSpaceTimeZone(env.DB, spaceId) : null;
   const table = await createHostedTable(env.DB, {
-    ...input, area: area ?? null, accountId: account.id, hostUserId: host.userId, hostName: host.name, appOrigin: appOrigin(env),
+    ...input, ...(spaceZone && validTimeZone(spaceZone) ? { timezone: spaceZone } : {}),
+    area: otherSpace ? otherSpace.area : area ?? null, accountId: account.id, hostUserId: host.userId, hostName: host.name, appOrigin: appOrigin(env),
+    held: Boolean(otherSpace),
   });
   // The stub (hostTable.ts) returns null until slice H3 builds it.
   if (!table) return json({ error: 'Not built yet' }, 501);
   // A refusal from the table writer (a day already past, for one) is the
   // caller's to fix, never a server fault.
   if ('refused' in table) return restError(400, table.refused.error, table.refused.code);
+  if (otherSpace) {
+    const ask = await askForSpace(env.DB, otherSpace, { id: table.id, account_id: account.id }, host.userId);
+    return json({ ...table, space_ask: ask }, 201);
+  }
+  if (!('refused' in space) && space.place_id) await setTableTeaSpace(env.DB, { id: table.id, account_id: account.id }, { place_id: space.place_id });
+  if (timing) await setGatheringTiming(env.DB, { id: table.id, account_id: account.id }, timing, input);
   return json(table, 201);
 };
 
 // The caller's own hosted tables: their personal account, and they are its host.
 const OWN_HOSTED_TABLE_SQL = 'e.account_id = ? AND e.host_user_id = ?';
+
+// GET /api/me/space-asks: the tables other hosts asked to hold at the
+// caller's tea spaces, waiting on their yes. POST /api/me/space-asks/:id
+// {answer: 'yes' | 'no'}: yes opens the table, no keeps it shut.
+const handleSpaceAsks: Handler = async (request, env) => {
+  if (!yourTableShown(env)) return json({ error: 'Not found' }, 404);
+  const ctx = await requireAuthenticatedUser(request, env);
+  if ('error' in ctx) return ctx.error;
+  const account = await personalInventoryAccount(env.DB, ctx.userId);
+  return json({ asks: account ? await readOwnerAsks(env.DB, account.id) : [] });
+};
+
+const handleAnswerSpaceAsk: Handler = async (request, env, params) => {
+  if (!yourTableShown(env)) return json({ error: 'Not found' }, 404);
+  const ctx = await requireAuthenticatedUser(request, env);
+  if ('error' in ctx) return ctx.error;
+  const account = await personalInventoryAccount(env.DB, ctx.userId);
+  if (!account) return restError(404, 'That ask is not waiting on you.', 'tea_space_ask');
+  const body = await request.json().catch(() => null) as { answer?: unknown } | null;
+  const answered = await answerAsk(env.DB, account.id, params.id, body?.answer);
+  if ('refused' in answered) return restError(answered.refused.status, answered.refused.error, answered.refused.code);
+  return json({ ...answered, asks: await readOwnerAsks(env.DB, account.id) });
+};
 
 // GET /api/me/tables. The host's own tables, newest first.
 const handleListHostedTables: Handler = async (request, env) => {
@@ -17936,7 +18674,8 @@ const handleListHostedTables: Handler = async (request, env) => {
   const account = await personalInventoryAccount(env.DB, host.userId);
   if (!account) return json({ tables: [] });
   const { results } = await env.DB.prepare(`
-    SELECT e.id, e.slug, e.title, e.event_date, e.timezone, e.door, e.total_capacity AS seats, e.lifecycle_status, e.area_hint,
+    SELECT e.id, e.slug, e.title, e.event_date, e.timezone, e.door, e.total_capacity AS seats, e.lifecycle_status, e.area_hint, e.location_id AS space_id,
+           ${HOST_ASK_SQL},
            (SELECT COUNT(*) FROM event_attendees ea WHERE ea.event_id = e.id AND ea.account_id = e.account_id AND ea.status = 'confirmed') AS confirmed,
            (SELECT COUNT(*) FROM event_attendees ea WHERE ea.event_id = e.id AND ea.account_id = e.account_id AND ea.status = 'requested') AS requested,
            (SELECT COUNT(*) FROM event_attendees ea WHERE ea.event_id = e.id AND ea.account_id = e.account_id AND ea.status = 'waitlist') AS waitlist
@@ -17962,7 +18701,7 @@ const handleGetHostedTable: Handler = async (request, env, params) => {
   if (!account) return json({ error: 'Table not found' }, 404);
   const table = await env.DB.prepare(`
     SELECT e.id, e.slug, e.title, e.event_date, e.event_end_date, e.timezone, e.door, e.total_capacity AS seats, e.lifecycle_status,
-           e.requires_approval, e.public_visibility, e.area_hint, e.is_tasting
+           e.requires_approval, e.public_visibility, e.area_hint, e.is_tasting, e.timing_kind, e.pourers_by, e.session_flow, ${HOST_ASK_SQL}
       FROM events e
      WHERE e.id = ? AND ${OWN_HOSTED_TABLE_SQL}
   `).bind(params.id, account.id, host.userId).first<Record<string, unknown>>();
@@ -17997,6 +18736,30 @@ const handleGetHostedTable: Handler = async (request, env, params) => {
 // names them as its host. Anyone else, another host and the shop owner
 // included, gets the same 404.
 
+/**
+ * The shop whose shelf a host may pour from at their own table: Teajia's shop,
+ * for someone who runs its sessions (they see its prices) or a person its
+ * owner named as a pourer (they see names and weights only). Null for anyone else.
+ */
+async function tablePourShelf(env: Env, userId: string): Promise<{ accountId: string; priced: boolean } | null> {
+  const shop = await env.DB.prepare(
+    "SELECT id, kind FROM accounts WHERE is_platform_owner = 1 AND status = 'active' ORDER BY created_at ASC LIMIT 1",
+  ).first<{ id: string; kind: string | null }>();
+  if (!shop) return null;
+  const who = await env.DB.prepare(
+    `SELECT u.platform_role, m.role, m.permissions FROM users u
+       LEFT JOIN account_members m ON m.user_id = u.id AND m.account_id = ? AND m.status = 'active'
+      WHERE u.id = ?`,
+  ).bind(shop.id, userId).first<{ platform_role: string | null; role: string | null; permissions: string | null }>();
+  if (!who) return null;
+  const platform = who.platform_role === 'platform_owner' || who.platform_role === 'platform_admin';
+  const bundles = who.role !== null ? resolveBundles(who.role as never, (shop.kind ?? 'location') as never, who.permissions) : [];
+  // Running the shop's sessions opens its shelf; taking grams off it stays with those who may change its stock (pourSit.ts).
+  if (platform || bundles.includes('gather')) return { accountId: shop.id, priced: true };
+  // A person the owner named pours by weight: the naming is the owner's own word for exactly that.
+  return await isNamedPourer(env.DB, shop.id, userId) ? { accountId: shop.id, priced: false } : null;
+}
+
 async function requireOwnHostedTable(request: Request, env: Env, eventId: string) {
   const host = await requireFewHostsHost(request, env);
   if ('error' in host) return host;
@@ -18028,8 +18791,8 @@ function hostedTableGuestBookHandler(kind: 'notes' | 'photos'): Handler {
 const handleHostedTableGuestBook = hostedTableGuestBookHandler('notes');
 const handleHostedTableGuestBookPhotos = hostedTableGuestBookHandler('photos');
 
-// PUT /api/me/tables/:id {door?, seats?, area?}. Change how guests get a seat,
-// how many seats there are, or the area people are told, before the table happens.
+// PUT /api/me/tables/:id {door?, seats?, area?, date?, time?}. Change how guests get a seat,
+// how many seats there are, the area people are told, or the day and hour, before the table happens.
 const handleChangeHostedTable: Handler = async (request, env, params) => {
   const own = await requireOwnHostedTable(request, env, params.id);
   if ('error' in own) return own.error;
@@ -18045,6 +18808,101 @@ const handleChangeHostedTable: Handler = async (request, env, params) => {
   // More seats, or a new door, may free a seat for a guest waiting. Main
   // offered nothing here, so while Launch 3 is closed neither does this.
   if (anyoneHostsOpen(env)) await offerFreedSeats(env.DB, { eventId: own.table.id, accountId: own.table.account_id });
+  return hostTableJson({ ok: true });
+};
+
+// PUT /api/me/tables/:id/timing {timing: {kind, until, moments?, pourers_by?} | null}.
+// How the table runs, timetable or free flow (gatheringTiming.ts), read on the
+// table's own day and clock.
+const handleHostedTableTiming: Handler = async (request, env, params) => {
+  const own = await requireOwnHostedTable(request, env, params.id);
+  if ('error' in own) return own.error;
+  if (own.host.stopped) return hostingStoppedAnswer('change');
+  const row = await env.DB.prepare('SELECT event_date, timezone FROM events WHERE id = ? AND account_id = ?')
+    .bind(own.table.id, own.table.account_id).first<{ event_date: string; timezone: string | null }>();
+  const wall = row ? tableWallTime(row.event_date, row.timezone || 'UTC') : null;
+  if (!row || !wall) return json({ error: 'Table not found' }, 404);
+  const body = await request.json().catch(() => null) as Record<string, unknown> | null;
+  const timing = readGatheringTiming(body?.timing, wall.time);
+  if (timing && 'refused' in timing) return restError(timing.refused.status, timing.refused.error, timing.refused.code);
+  const set = await setGatheringTiming(env.DB, own.table, timing, { date: wall.date, timezone: row.timezone || 'UTC' });
+  if (set && 'refused' in set) return restError(set.refused.status, set.refused.error, set.refused.code);
+  return hostTableJson({ ok: true });
+};
+
+// The pour invite (gatheringPourers.ts): the host asks someone to share their
+// teas at the gathering, sees who said yes and when they will be there, and
+// may take an invite back.
+const handleHostedTablePourers: Handler = async (request, env, params) => {
+  const own = await requireOwnHostedTable(request, env, params.id);
+  if ('error' in own) return own.error;
+  if (request.method === 'POST') {
+    if (own.host.stopped) return hostingStoppedAnswer('change');
+    const body = await request.json().catch(() => null) as Record<string, unknown> | null;
+    await invitePourer(env.DB, own.table, own.host.userId, body?.name);
+  }
+  return hostTableJson({ pourers: await listPourers(env.DB, own.table) });
+};
+
+const handleWithdrawPourer: Handler = async (request, env, params) => {
+  const own = await requireOwnHostedTable(request, env, params.id);
+  if ('error' in own) return own.error;
+  const result = await withdrawPourer(env.DB, own.table, params.pourerId);
+  if ('refused' in result) return restError(result.refused.status, result.refused.error, result.refused.code);
+  return hostTableJson({ pourers: await listPourers(env.DB, own.table) });
+};
+
+// GET /api/me/pouring: the gatherings the caller said yes to pour at, still to come (Your place).
+const handleMyPourings: Handler = async (request, env) => {
+  const ctx = await requireAuthenticatedUser(request, env);
+  if ('error' in ctx) return ctx.error;
+  return hostTableJson({ pourings: await readMyPourings(env.DB, ctx.userId) });
+};
+
+// The teas a pourer brings: POST /api/me/pouring/:id/teas {name, cellar_item_id?},
+// DELETE .../teas/:teaId, PUT .../teas/:teaId/offer {offered, price_amount,
+// price_currency, price_grams, whatsapp}. Each answers with the caller's pourings.
+function pouringTeaHandler(act: (db: D1Database, userId: string, params: Record<string, string>, body: Record<string, unknown> | null) =>
+  Promise<{ ok: true } | { refused: { status: number; code: string; error: string } }>): Handler {
+  return async (request, env, params) => {
+    const ctx = await requireAuthenticatedUser(request, env);
+    if ('error' in ctx) return ctx.error;
+    const body = request.method === 'DELETE' ? null : await request.json().catch(() => null) as Record<string, unknown> | null;
+    const result = await act(env.DB, ctx.userId, params, body);
+    if ('refused' in result) return restError(result.refused.status, result.refused.error, result.refused.code);
+    return hostTableJson({ pourings: await readMyPourings(env.DB, ctx.userId) });
+  };
+}
+const handleBringTea = pouringTeaHandler((db, userId, params, body) => bringTea(db, userId, params.id, body));
+const handleDropTea = pouringTeaHandler((db, userId, params) => dropTea(db, userId, params.id, params.teaId));
+const handleOfferTea = pouringTeaHandler((db, userId, params, body) => offerTea(db, userId, params.id, params.teaId, body));
+
+// GET /api/pour/:token, the invite as its link shows it; POST .../answer, yes
+// with a window (signed in) or not this time. Never the address or the way in.
+const handlePourInvite: Handler = async (request, env, params) => {
+  const viewer = await optionalAuthenticatedUser(request, env);
+  const invite = await readPourInvite(env.DB, params.token, viewer?.userId ?? null);
+  if (!invite) return hostTableJson({ error: 'This invite is no longer open.' }, 404);
+  return hostTableJson({ invite });
+};
+
+const handleAnswerPourInvite: Handler = async (request, env, params) => {
+  const viewer = await optionalAuthenticatedUser(request, env);
+  const body = await request.json().catch(() => null) as Record<string, unknown> | null;
+  const result = await answerPourInvite(env.DB, params.token, viewer?.userId ?? null, body);
+  if ('refused' in result) return restError(result.refused.status, result.refused.error, result.refused.code);
+  const invite = await readPourInvite(env.DB, params.token, viewer?.userId ?? null);
+  return hostTableJson({ ok: true, status: result.status, invite });
+};
+
+// PUT /api/me/tables/:id/withdraw. The host takes back a table held for an
+// owner's yes at someone else's space, waiting or told not this time
+// (worker/src/teaSpaceAsks.ts withdrawAsk). Nothing is sent to anyone.
+const handleWithdrawHostedTable: Handler = async (request, env, params) => {
+  const own = await requireOwnHostedTable(request, env, params.id);
+  if ('error' in own) return own.error;
+  const result = await withdrawAsk(env.DB, own.table);
+  if ('refused' in result) return restError(result.refused.status, result.refused.error, result.refused.code);
   return hostTableJson({ ok: true });
 };
 
@@ -18165,6 +19023,36 @@ async function releaseHostedGuest(env: Env, table: OwnHostedTable,
   return hostTableJson({ ok: true, status: 'cancelled', seats_released: released.seats, offered: offered.length });
 }
 
+// GET, PUT /api/me/tables/:id/recap {words, publish}. The host's recap, written
+// on the table's own page. Publishing also offers it to the Tea Table, which
+// takes it only where its own rule allows (teaTable.ts RECAP_ELIGIBLE).
+const handleHostedTableRecap: Handler = async (request, env, params) => {
+  const own = await requireOwnHostedTable(request, env, params.id);
+  if ('error' in own) return own.error;
+  if (request.method === 'GET') return hostTableJson(await readHostTableRecap(env.DB, own.table));
+  const change = readRecapChange(await request.json().catch(() => null));
+  if ('refused' in change) return restError(change.refused.status, change.refused.error, change.refused.code);
+  const saved = await saveHostTableRecap(env.DB, own.table, change);
+  if ('refused' in saved) return restError(saved.refused.status, saved.refused.error, saved.refused.code);
+  await setTeaTableRecap(env.DB, own.table.account_id, own.host.userId, own.table.id, change.publish);
+  return hostTableJson(saved);
+};
+
+// GET, PUT /api/me/tables/:id/reading {article_id}. The piece a host asks
+// guests to read before coming; null takes it off. The invitation shows it.
+const handleHostedTableReading: Handler = async (request, env, params) => {
+  const own = await requireOwnHostedTable(request, env, params.id);
+  if ('error' in own) return own.error;
+  if (request.method === 'PUT') {
+    const body = await request.json().catch(() => null) as { article_id?: unknown } | null;
+    const wanted = body?.article_id;
+    if (wanted !== null && typeof wanted !== 'string') return restError(400, 'Choose a piece, or none.', 'hosted_table_reading');
+    const set = await setHostTableReading(env.DB, own.table, wanted);
+    if (!set) return restError(404, 'That piece is no longer published.', 'hosted_table_reading_gone');
+  }
+  return hostTableJson(await readHostTableReading(env.DB, own.table));
+};
+
 // PUT /api/me/tables/:id/came {attendee_ids}. Once the table has begun, the
 // host marks who came; the table is then finished, so thank-you links open.
 const handleHostMarksWhoCame: Handler = async (request, env, params) => {
@@ -18178,6 +19066,19 @@ const handleHostMarksWhoCame: Handler = async (request, env, params) => {
   const result = await markWhoCame(env.DB, own.table, ids as string[]);
   if ('refused' in result) return restError(result.refused.status, result.refused.error, result.refused.code);
   return hostTableJson({ ok: true });
+};
+
+// POST /api/me/tables/:id/guests {name, phone?}. After the table, the host adds
+// someone who came without a seat (hostTableGuests.ts addGuestWhoCame).
+const handleHostAddsGuestWhoCame: Handler = async (request, env, params) => {
+  const own = await requireOwnHostedTable(request, env, params.id);
+  if ('error' in own) return own.error;
+  const body = await request.json().catch(() => null) as { name?: unknown; phone?: unknown } | null;
+  const added = await addGuestWhoCame(env.DB, own.table, body ?? {});
+  if ('refused' in added) return restError(added.refused.status, added.refused.error, added.refused.code);
+  await buildActivityLog(env, 'attendee_added', `Host added ${String(body?.name ?? '').trim().slice(0, 80)} as came`,
+    getUserEmail(request), 'event_attendee', added.attendee_id, own.table.account_id).run();
+  return hostTableJson(added, 201);
 };
 
 // POST /api/me/tables/:id/guests/:attendeeId/thanks-link. The same after-sit
@@ -18290,6 +19191,17 @@ function yourTableShown(env: Env): boolean {
   return yourTablePlaceOpen(env) && fewHostsOpen(env);
 }
 
+// Each tea space's photograph leaves signed for the host alone, as the way's photographs do.
+async function signedYourTable<T extends { places: YourTablePlace[] }>(env: Env, answer: T): Promise<T> {
+  const exp = Math.floor(Date.now() / 1000) + WAY_SIGNED_SECONDS;
+  const places = await Promise.all(answer.places.map(async place => {
+    const key = wayPhotoKey(place.photo_url);
+    if (!key) return { ...place, photo_url: null };
+    return { ...place, photo_url: env.JWT_SECRET ? await signedWayPhotoUrl(env.JWT_SECRET, key, WAY_HOST, exp) : null };
+  }));
+  return { ...answer, places };
+}
+
 const handleYourTable: Handler = async (request, env) => {
   if (!yourTableShown(env)) return fewHostsClosed();
   const host = await requireFewHostsHost(request, env);
@@ -18300,15 +19212,58 @@ const handleYourTable: Handler = async (request, env) => {
     if (!own) return json({ error: 'Your account is unavailable.' }, 409);
     const added = await addTeaSpace(env.DB, own.id, await request.json().catch(() => null) as Record<string, unknown> | null);
     if ('refused' in added) return restError(added.refused.status, added.refused.error, added.refused.code);
-    return hostTableJson(added);
+    return hostTableJson(await signedYourTable(env, added));
   }
   const account = await personalInventoryAccount(env.DB, host.userId);
   if (!account) return hostTableJson({ places: [] });
-  if (request.method === 'GET') return hostTableJson(await readYourTable(env.DB, account.id));
-  if (request.method === 'DELETE') return hostTableJson(await undoYourTable(env.DB, account.id, new URL(request.url).searchParams.get('place_id')));
+  if (request.method === 'GET') return hostTableJson(await signedYourTable(env, await readYourTable(env.DB, account.id)));
+  if (request.method === 'DELETE') return hostTableJson(await signedYourTable(env, await undoYourTable(env.DB, account.id, new URL(request.url).searchParams.get('place_id'))));
   const chosen = await chooseYourTable(env.DB, account.id, await request.json().catch(() => null) as Record<string, unknown> | null);
   if ('refused' in chosen) return restError(chosen.refused.status, chosen.refused.error, chosen.refused.code);
-  return hostTableJson(chosen);
+  return hostTableJson(await signedYourTable(env, chosen));
+};
+
+// One photograph of a way in (a step, or a tea space), checked and put under
+// venue-guide/, so it is served private and short-lived (sessionWalkthrough.ts).
+async function storeWayPhoto(request: Request, env: Env, accountId: string, userId: string): Promise<{ key: string } | { error: Response }> {
+  const limited = await enforceDurableLimit(env.PROVIDER_LIMITER, 'PROVIDER_LIMITER', `${accountId}:${userId}:upload-flyer`);
+  if (limited) return { error: limited };
+  if (!env.MEDIA_BUCKET) return { error: json({ error: 'R2 media bucket not configured' }, 503) };
+  if (!(request.headers.get('Content-Type') || '').includes('multipart/form-data')) {
+    return { error: json({ error: 'Expected multipart/form-data' }, 400) };
+  }
+  const preReadError = validateContentLength(request, MAX_IMAGE_BYTES);
+  if (preReadError) return { error: preReadError };
+  const file = (await request.formData()).get('file') as File | null;
+  if (!file) return { error: json({ error: 'No file provided' }, 400) };
+  const fileError = await validateUpload(file, 'image', MAX_IMAGE_BYTES);
+  if (fileError) return { error: fileError };
+  const key = `accounts/${accountId}/venue-guide/${crypto.randomUUID()}.${safeUploadExtension(file.type)}`;
+  await env.MEDIA_BUCKET.put(key, file.stream(), { httpMetadata: { contentType: file.type } });
+  return { key };
+}
+
+// POST /api/me/your-table/:id/photo (multipart, one photograph already framed
+// in the shared photo editor) and DELETE to take it out: the photograph of one
+// of the host's tea spaces (tea spaces, step 2). Kept under venue-guide/, so it
+// is served private and signed for the host alone.
+const handleYourTeaSpacePhoto: Handler = async (request, env, params) => {
+  if (!yourTableShown(env)) return fewHostsClosed();
+  const host = await requireFewHostsHost(request, env);
+  if ('error' in host) return host.error;
+  const account = await personalInventoryAccount(env.DB, host.userId);
+  if (!account) return restError(404, 'That is not one of your tea spaces.', 'tea_space_place');
+  if (request.method === 'DELETE') {
+    const cleared = await setTeaSpacePhoto(env.DB, account.id, params.id, null);
+    if ('refused' in cleared) return restError(cleared.refused.status, cleared.refused.error, cleared.refused.code);
+    return hostTableJson(await signedYourTable(env, await readYourTable(env.DB, account.id)));
+  }
+  if (!(await findTeaSpace(env.DB, account.id, params.id))) return restError(404, 'That is not one of your tea spaces.', 'tea_space_place');
+  const stored = await storeWayPhoto(request, env, account.id, host.userId);
+  if ('error' in stored) return stored.error;
+  const set = await setTeaSpacePhoto(env.DB, account.id, params.id, `${WAY_MEDIA_ORIGIN}${stored.key}`);
+  if ('refused' in set) return restError(set.refused.status, set.refused.error, set.refused.code);
+  return hostTableJson(await signedYourTable(env, await readYourTable(env.DB, account.id)), 201);
 };
 
 // The way to the house, from the host's side (H8): GET and PUT
@@ -18363,7 +19318,60 @@ const handleYourTeaSpaceShown: Handler = async (request, env, params) => {
   const body = await request.json().catch(() => null) as { shown?: unknown } | null;
   const set = await setTeaSpaceShown(env.DB, account.id, params.id, body?.shown);
   if ('refused' in set) return restError(set.refused.status, set.refused.error, set.refused.code);
-  return hostTableJson(await readYourTable(env.DB, account.id));
+  return hostTableJson(await signedYourTable(env, await readYourTable(env.DB, account.id)));
+};
+
+// GET and PUT /api/me/your-table/:id/page {line, room, table, pour, photos,
+// keeper, keeper_links, teajia (the site's own people only)}:
+// the public page of one of the host's tea spaces, its words and photographs
+// in order, the first the cover (teaSpacePages.ts). POST
+// /api/me/your-table/:id/page/photos (multipart, one photograph already framed
+// in the shared photo editor) adds one to the end. Never the area or address.
+const handleYourTeaSpacePage: Handler = async (request, env, params) => {
+  if (!yourTableShown(env)) return fewHostsClosed();
+  const host = await requireFewHostsHost(request, env);
+  if ('error' in host) return host.error;
+  const account = await personalInventoryAccount(env.DB, host.userId);
+  if (!account) return restError(404, 'That is not one of your tea spaces.', 'tea_space_place');
+  const current = await readSpacePage(env.DB, account.id, params.id);
+  if ('refused' in current) return restError(current.refused.status, current.refused.error, current.refused.code);
+  // The space's own name and area ride along, so its page can be edited where it is read.
+  const place = await env.DB.prepare('SELECT name, area_hint, shown_on_spaces FROM saved_locations WHERE id = ? AND account_id = ?')
+    .bind(params.id, account.id).first<{ name: string | null; area_hint: string | null; shown_on_spaces: number | null }>();
+  const about = { name: place?.name ?? '', area: place?.area_hint || null };
+  const isShown = async () => Number((await env.DB.prepare('SELECT shown_on_spaces FROM saved_locations WHERE id = ? AND account_id = ?')
+    .bind(params.id, account.id).first<{ shown_on_spaces: number | null }>())?.shown_on_spaces) === 1;
+  if (request.method === 'GET') return hostTableJson({ page: current, shown: Number(place?.shown_on_spaces) === 1, ...about });
+  if (request.method === 'POST') {
+    if (current.photos.length >= SPACE_PHOTOS_MAX) return restError(400, `Up to ${SPACE_PHOTOS_MAX} photographs.`, 'tea_space_photos');
+    const limited = await enforceDurableLimit(env.PROVIDER_LIMITER, 'PROVIDER_LIMITER', `${account.id}:${host.userId}:upload-flyer`);
+    if (limited) return limited;
+    if (!env.MEDIA_BUCKET) return json({ error: 'R2 media bucket not configured' }, 503);
+    if (!(request.headers.get('Content-Type') || '').includes('multipart/form-data')) return json({ error: 'Expected multipart/form-data' }, 400);
+    const preReadError = validateContentLength(request, MAX_IMAGE_BYTES);
+    if (preReadError) return preReadError;
+    const file = (await request.formData()).get('file') as File | null;
+    if (!file) return json({ error: 'No file provided' }, 400);
+    const fileError = await validateUpload(file, 'image', MAX_IMAGE_BYTES);
+    if (fileError) return fileError;
+    const key = spacePhotoKey(account.id, safeUploadExtension(file.type));
+    await env.MEDIA_BUCKET.put(key, file.stream(), { httpMetadata: { contentType: file.type } });
+    const page = await saveSpacePage(env.DB, account.id, params.id, { ...current, photos: [...current.photos, `https://media.teajia.co/${key}`] });
+    return hostTableJson({ page, shown: await isShown(), ...about }, 201);
+  }
+  const body = await request.json().catch(() => null) as Record<string, unknown> | null;
+  const role = body?.teajia !== undefined
+    ? (await env.DB.prepare('SELECT platform_role FROM users WHERE id = ?').bind(host.userId).first<{ platform_role: string | null }>())?.platform_role
+    : null;
+  const next = readSpacePageInput(body, account.id, current, isSiteOwn(role));
+  if ('refused' in next) return restError(next.refused.status, next.refused.error, next.refused.code);
+  const page = await saveSpacePage(env.DB, account.id, params.id, next);
+  // Shown on the Tea spaces page, or taken off, in the same save.
+  if (body?.shown !== undefined) {
+    const set = await setTeaSpaceShown(env.DB, account.id, params.id, body.shown);
+    if ('refused' in set) return restError(set.refused.status, set.refused.error, set.refused.code);
+  }
+  return hostTableJson({ page, shown: await isShown(), ...about });
 };
 
 // PUT /api/me/tables/:id/space {place_id | null}: which of the host's tea
@@ -18389,21 +19397,9 @@ const handleKeepHostedTableWay: Handler = async (request, env, params) => {
 const handleHostedTableWayPhoto: Handler = async (request, env, params) => {
   const own = await requireOwnHostedTable(request, env, params.id);
   if ('error' in own) return own.error;
-  const limited = await enforceDurableLimit(env.PROVIDER_LIMITER, 'PROVIDER_LIMITER', `${own.table.account_id}:${own.host.userId}:upload-flyer`);
-  if (limited) return limited;
-  if (!env.MEDIA_BUCKET) return json({ error: 'R2 media bucket not configured' }, 503);
-  if (!(request.headers.get('Content-Type') || '').includes('multipart/form-data')) {
-    return json({ error: 'Expected multipart/form-data' }, 400);
-  }
-  const preReadError = validateContentLength(request, MAX_IMAGE_BYTES);
-  if (preReadError) return preReadError;
-  const file = (await request.formData()).get('file') as File | null;
-  if (!file) return json({ error: 'No file provided' }, 400);
-  const fileError = await validateUpload(file, 'image', MAX_IMAGE_BYTES);
-  if (fileError) return fileError;
-  // Under venue-guide/, so it is served private and short-lived (sessionWalkthrough.ts).
-  const key = `accounts/${own.table.account_id}/venue-guide/${crypto.randomUUID()}.${safeUploadExtension(file.type)}`;
-  await env.MEDIA_BUCKET.put(key, file.stream(), { httpMetadata: { contentType: file.type } });
+  const stored = await storeWayPhoto(request, env, own.table.account_id, own.host.userId);
+  if ('error' in stored) return stored.error;
+  const key = stored.key;
   const url = env.JWT_SECRET
     ? await signedWayPhotoUrl(env.JWT_SECRET, key, WAY_HOST, Math.floor(Date.now() / 1000) + WAY_SIGNED_SECONDS)
     : `https://media.teajia.co/${key}`;
@@ -19301,7 +20297,7 @@ const handleAcceptReceiptProposal: Handler = async (request, env, params) => {
 const RECEIPT_STATES = new Set(['planned', 'ordered', 'in_transit', 'partially_received', 'received', 'cancelled']);
 
 type MovementContext = { accountId: string; userId: string; email?: string | null };
-type MovementExtras = { statements?: D1PreparedStatement[]; statementFactory?: (guard: string) => D1PreparedStatement[]; inventoryReceiptLineId?: string | null; allowNewBatchId?: boolean };
+type MovementExtras = { statements?: D1PreparedStatement[]; statementFactory?: (guard: string) => D1PreparedStatement[]; inventoryReceiptLineId?: string | null; allowNewBatchId?: boolean; /** Ledger reason when it is not the movement type (an undo: shared/stockUndo.ts). */ reason?: string };
 
 async function replayStockMovement(env:Env,ctx:MovementContext,row:any,input:StockMovementInput){
  let destinationBalance:number|null=null;
@@ -19332,6 +20328,20 @@ async function applyStockMovement(env: Env, ctx: MovementContext, productId: str
   if (current !== input.expected_balance) return { status: 409, value: { error: 'Stock balance changed', current_balance: current } };
   const delta = movementDelta(input, current); const after = current + delta;
   if (after < 0) return { status: 409, value: { error: 'Stock movement would create a negative balance', current_balance: current } };
+  // A movement that names a place moves that place by the same amount
+  // (worker/src/stockPlaces.ts), in this batch, under this movement's guard.
+  let placeBefore: StockSplit | null = null; let placeAfter: StockSplit | null = null;
+  if (input.place_id) {
+    const places = await listStockPlaces(env.DB, ctx.accountId);
+    if (!places.some(place => place.id === input.place_id)) return { status: 404, value: { error: 'Stock place not found' } };
+    placeBefore = await readStockSplit(env.DB, ctx.accountId, productId, current, places);
+    const shifted = input.place_balance != null
+      ? countAtPlace(placeBefore, input.place_id, input.place_balance, input.unit)
+      : shiftPlace(placeBefore, input.place_id, delta, input.unit);
+    if (!isRefusal(shifted) && shifted.total !== after) return { status: 409, value: { error: 'Stock balance changed', current_balance: current } };
+    if (isRefusal(shifted)) return { status: 409, value: { error: shifted.message, code: shifted.error, place_amount: shifted.available ?? 0, current_balance: current } };
+    placeAfter = shifted;
+  }
 
   let destination: any = null; let destinationBefore = 0; let destinationAfter = 0;
   if (input.movement_type === 'transfer') {
@@ -19370,8 +20380,11 @@ async function applyStockMovement(env: Env, ctx: MovementContext, productId: str
     idempotencyKey: input.idempotency_key, sourceInvoiceId: input.source_invoice_id,
     sourceInvoiceNumber: input.source_invoice_number, userEmail: ctx.email, note: input.note,
     batchId: input.batch_id, accountId: ctx.accountId, sourceCompassEntryId: input.source_compass_entry_id,
-    inventoryReceiptLineId: extras.inventoryReceiptLineId, fingerprint, guard: movementGuard,
+    inventoryReceiptLineId: extras.inventoryReceiptLineId, fingerprint, guard: movementGuard, reason: extras.reason,
   }));
+  if (placeBefore && placeAfter) statements.push(...writeSplitStatements(env.DB,
+    { accountId: ctx.accountId, productId, email: ctx.email, note: input.note, ledgerId: id },
+    placeBefore, placeAfter, movementGuardFor(ctx.accountId, productId, movementGuard)));
   if (destination) {
     const destinationLedgerId = crypto.randomUUID();
     if (input.unit === 'g') statements.push(env.DB.prepare(`UPDATE product_listings SET stock_grams = ?, stock_known_at = ?, updated_at = datetime('now') WHERE legacy_product_id = ? AND account_id = ? AND EXISTS (SELECT 1 FROM products WHERE id = legacy_product_id AND account_id = product_listings.account_id AND stock_movement_guard = ?)`).bind(destinationAfter, knownAt, destination.id, ctx.accountId, movementGuard));
@@ -19393,7 +20406,7 @@ async function applyStockMovement(env: Env, ctx: MovementContext, productId: str
     if (raced && raced.product_id === productId && raced.movement_fingerprint === fingerprint) return { status: 200, value: await replayStockMovement(env,ctx,raced,input) };
     throw error;
   }
-  return { status: 201, value: { id, product_id: productId, movement_type: input.movement_type, delta, before_balance: current, after_balance: after, unit: input.unit, destination_product_id: destination?.id || null, destination_after_balance: destination ? destinationAfter : null } };
+  return { status: 201, value: { id, product_id: productId, movement_type: input.movement_type, delta, before_balance: current, after_balance: after, unit: input.unit, destination_product_id: destination?.id || null, destination_after_balance: destination ? destinationAfter : null, ...(placeAfter ? { place_id: input.place_id, stock_places: describeSplit(placeAfter, input.unit) } : {}) } };
 }
 
 const handleCreateStockMovement: Handler = async (request, env, params) => {
@@ -19403,6 +20416,36 @@ const handleCreateStockMovement: Handler = async (request, env, params) => {
   catch (error) { return json({ error: (error as Error).message }, 400); }
   try { const result = await applyStockMovement(env, ctx, params.id, input); return json(result.value, result.status); }
   catch (error) { console.error('Stock movement failed', error); return json({ error: 'Stock movement failed' }, 500); }
+};
+
+// Undo a stock change for a short while after it (shared/stockUndo.ts): the
+// same amount the other way, at the same place, through the one stock path.
+const handleUndoStockMovement: Handler = async (request, env, params) => {
+  const ctx = await requireBundle(request, env, 'stock'); if ('error' in ctx) return ctx.error;
+  const row = await env.DB.prepare('SELECT * FROM stock_ledger WHERE id = ? AND account_id = ?').bind(params.id, ctx.accountId).first() as any;
+  if (!row) return json({ error: 'Stock change not found' }, 404);
+  const idempotencyKey = `undo:${row.id}`;
+  const done = await env.DB.prepare('SELECT * FROM stock_ledger WHERE account_id = ? AND idempotency_key = ?').bind(ctx.accountId, idempotencyKey).first() as any;
+  if (done) return json({ id: done.id, undone_id: row.id, product_id: row.product_id, after_balance: Number(done.balance_after), already_applied: true });
+  const latest = await env.DB.prepare('SELECT id FROM stock_ledger WHERE account_id = ? AND product_id = ? ORDER BY created_at DESC, rowid DESC LIMIT 1').bind(ctx.accountId, row.product_id).first() as any;
+  const refusal = undoRefusal(row, Date.now(), latest?.id === row.id);
+  if (refusal) return json({ error: UNDO_MESSAGES[refusal], code: refusal }, 409);
+  const moved = await env.DB.prepare('SELECT DISTINCT from_place_id, to_place_id FROM stock_place_moves WHERE account_id = ? AND ledger_id = ?').bind(ctx.accountId, row.id).all();
+  const placeIds = [...new Set((moved.results || []).flatMap((move: any) => [move.from_place_id, move.to_place_id]).filter(Boolean))] as string[];
+  if (placeIds.length > 1) return json({ error: UNDO_MESSAGES.not_undoable, code: 'not_undoable' }, 409);
+  const back = undoMovement(row);
+  let input: StockMovementInput;
+  try {
+    input = decodeStockMovement({
+      ...back, unit: row.movement_unit === 'unit' ? 'unit' : 'g', expected_balance: Number(row.balance_after),
+      idempotency_key: idempotencyKey, note: `Undo of ${String(row.reason).toLowerCase().replace('_', ' ')} ${Number(row.delta) > 0 ? '+' : ''}${Number(row.delta)}`,
+      ...(placeIds[0] ? { place_id: placeIds[0] } : {}),
+    });
+  } catch (error) { return json({ error: (error as Error).message }, 400); }
+  try {
+    const result = await applyStockMovement(env, ctx, row.product_id, input, { reason: UNDO_REASON });
+    return json(result.status < 300 ? { ...result.value, undone_id: row.id } : result.value, result.status);
+  } catch (error) { console.error('Stock undo failed', error); return json({ error: 'Stock undo failed' }, 500); }
 };
 
 const handleListInventoryReceipts: Handler = async (request, env) => {
@@ -20051,17 +21094,13 @@ const handleApproveAttendee: Handler = async (request, env, params) => {
   const att = attendee as any;
   // The guest's own page link travels only to the owner and the session's host.
   const holdsLink = (await guestLinkSessions(env.DB, await guestLinkCaller(env, ctx), [String(att.event_id)])).has(String(att.event_id));
-  const ticketUrl = holdsLink && att.magic_token ? `/m/${att.magic_token}` : '';
-  const phone = att.phone_number as string | null;
-  const whatsappNotifyUrl = phone
-    ? (() => {
-        const digits = phone.replace(/\D/g, '');
-        const msg = ticketUrl
-          ? `Your seat at ${att.event_title} is confirmed! View your ticket: ${ticketUrl}`
-          : `Your seat at ${att.event_title} is confirmed!`;
-        return `https://wa.me/${digits}?text=${encodeURIComponent(msg)}`;
-      })()
-    : null;
+  const whatsappNotifyUrl = guestWhatsAppUrl({
+    answer: 'confirmed',
+    phone: att.phone_number as string | null,
+    eventTitle: String(att.event_title ?? ''),
+    origin: appOrigin(env),
+    magicToken: holdsLink ? (att.magic_token as string | null) : null,
+  });
 
   return json({ success: true, status: 'confirmed', approved_guests: approvedGuests, whatsapp_notify_url: whatsappNotifyUrl });
 };
@@ -20073,7 +21112,7 @@ const handleDenyAttendee: Handler = async (request, env, params) => {
   const { accountId } = ctx;
 
   const attendee = await env.DB.prepare(
-    `SELECT ea.id, ea.full_name, ea.event_id, e.claim_window_minutes FROM event_attendees ea
+    `SELECT ea.id, ea.full_name, ea.event_id, ea.phone_number, ea.magic_token, e.title AS event_title, e.claim_window_minutes FROM event_attendees ea
      JOIN events e ON e.id = ea.event_id
      WHERE ea.id = ? AND e.account_id = ?`
   ).bind(params.id, accountId).first() as any;
@@ -20109,7 +21148,18 @@ const handleDenyAttendee: Handler = async (request, env, params) => {
   ).run();
   if (!open) await offerNextAsMain(env.DB, { eventId: attendee.event_id as string, accountId });
 
-  return json({ success: true, status: 'denied' });
+  // The guest's own page link travels only to the owner and the session's host, as on approval.
+  const holdsLink = (await guestLinkSessions(env.DB, await guestLinkCaller(env, ctx), [String(attendee.event_id)])).has(String(attendee.event_id));
+  const whatsappNotifyUrl = guestWhatsAppUrl({
+    answer: 'denied',
+    phone: attendee.phone_number as string | null,
+    eventTitle: String(attendee.event_title ?? ''),
+    origin: appOrigin(env),
+    magicToken: holdsLink ? (attendee.magic_token as string | null) : null,
+    message: body.message ?? null,
+  });
+
+  return json({ success: true, status: 'denied', whatsapp_notify_url: whatsappNotifyUrl });
 };
 
 // PUT /api/admin/attendees/:id/waitlist
@@ -20827,27 +21877,139 @@ async function verifyVerificationCode(code: string, signatureHex: string, secret
   return crypto.subtle.verify('HMAC', await verificationHmacKey(secret), signature, new TextEncoder().encode(code));
 }
 
+const VERIFICATION_CODES_PER_HOUR = 5;
+const VERIFICATION_CODES_PER_DAY = 15;
+const VERIFICATION_CODE_ATTEMPTS = 3;
+
+/**
+ * Spend one of a code's three guesses, before the guess is looked at.
+ *
+ * The count used to be read, the code compared, and the count written back.
+ * Guesses sent at the same moment all read "0 so far" and were all compared,
+ * so three guesses was really as many as fit in one burst. Counting first, in
+ * one statement, means the fourth guess finds nothing to spend however the
+ * requests are timed. Returns how many have now been spent, or null when the
+ * code has none left (used, locked or not there).
+ */
+async function spendCodeAttempt(
+  db: D1Database,
+  table: 'verification_challenges' | 'identity_email_verifications',
+  challengeId: string,
+): Promise<number | null> {
+  const spent = await db.prepare(
+    `UPDATE ${table} SET failed_attempts = failed_attempts + 1
+     WHERE id = ? AND consumed_at IS NULL AND failed_attempts < ${VERIFICATION_CODE_ATTEMPTS}
+     RETURNING failed_attempts`
+  ).bind(challengeId).first<{ failed_attempts: number }>();
+  return spent ? Number(spent.failed_attempts) : null;
+}
+
+/**
+ * Check a code that was emailed by /api/verify/request, and use it up.
+ * 'ok' is answered once per code: the row is consumed in the same step.
+ */
+async function redeemEmailedCode(
+  env: Env, contact: string, purpose: 'signin' | 'event', code: string,
+): Promise<'ok' | 'invalid' | 'locked'> {
+  const challenge = await env.DB.prepare(
+    `SELECT id, code_hash, expires_at
+     FROM verification_challenges
+     WHERE contact_normalized = ? AND purpose = ? AND consumed_at IS NULL
+     ORDER BY created_at DESC LIMIT 1`
+  ).bind(contact, purpose).first<{ id: string; code_hash: string; expires_at: string }>();
+  if (!challenge || new Date(challenge.expires_at) <= new Date()) return 'invalid';
+  const attempts = await spendCodeAttempt(env.DB, 'verification_challenges', challenge.id);
+  if (attempts === null) return 'invalid';
+  const codeValid = await verifyVerificationCode(code, challenge.code_hash, env.VERIFICATION_CODE_SECRET || env.JWT_SECRET);
+  if (!codeValid) {
+    if (attempts < VERIFICATION_CODE_ATTEMPTS) return 'invalid';
+    await env.DB.prepare(
+      `UPDATE verification_challenges SET consumed_at = datetime('now') WHERE id = ? AND consumed_at IS NULL`
+    ).bind(challenge.id).run();
+    return 'locked';
+  }
+  const consumed = await env.DB.prepare(
+    `UPDATE verification_challenges SET consumed_at = datetime('now') WHERE id = ? AND consumed_at IS NULL`
+  ).bind(challenge.id).run();
+  return consumed.meta?.changes ? 'ok' : 'invalid';
+}
+
+/**
+ * Whether a stored hash is a password somebody can type. An account made by an
+ * emailed code or by Google stores none (''), and a seat-only row stores
+ * 'JOIN_ONLY'; both sign in by code.
+ */
+function hasTypedPassword(storedHash: string | null | undefined): boolean {
+  const hash = String(storedHash ?? '');
+  return hash.startsWith('pbkdf2:') || /^[0-9a-f]{64}$/i.test(hash);
+}
+
 // POST /api/verify/request
 const handleVerifyRequest: Handler = async (request, env) => {
   const verifyIp = request.headers.get('CF-Connecting-IP') || 'unknown';
   const limited = await enforceDurableLimit(env.VERIFY_LIMITER, 'VERIFY_LIMITER', verifyIp);
   if (limited) return limited;
 
-  const body = await request.json().catch(() => ({})) as { contact?: string; purpose?: 'signin' | 'event'; method?: 'email' };
+  const body = await request.json().catch(() => ({})) as { contact?: string; purpose?: 'signin' | 'event'; method?: 'email'; password_first?: boolean };
   const contact = body.contact?.trim().toLowerCase() || '';
   const purpose = body.purpose || 'event';
   if (!contact) return json({ error: 'contact is required' }, 400);
   if (!['signin', 'event'].includes(purpose)) return json({ error: 'purpose must be signin or event' }, 400);
   if (body.method && body.method !== 'email') return json({ error: 'method must be email' }, 400);
 
+  // Someone who already signs in with a password is not sent a code they did
+  // not need (Adrian, 2026-12-16): the page asks "password first", and an
+  // address that has one is told so and sent nothing. Asking again without
+  // the flag sends the code, so both ways stay open. Sign-up already says
+  // when an address has an account, so this tells a stranger nothing new,
+  // and it sits behind the same limiter as the codes.
+  if (purpose === 'signin' && body.password_first === true) {
+    const holder = await env.DB.prepare(
+      `SELECT password_hash, email_verified_at FROM users WHERE lower(email) = lower(?) AND ${independentLogin} LIMIT 1`
+    ).bind(contact).first<{ password_hash: string | null; email_verified_at: string | null }>();
+    if (holder?.email_verified_at && hasTypedPassword(holder.password_hash)) {
+      return json({ success: true, password: true, retryable: true });
+    }
+  }
+
   const recent = await env.DB.prepare(
-    `SELECT id FROM verification_challenges
+    `SELECT id, CAST(strftime('%s', 'now') AS INTEGER) - CAST(strftime('%s', created_at) AS INTEGER) AS age_seconds
+     FROM verification_challenges
      WHERE contact_normalized = ? AND purpose = ?
        AND created_at > datetime('now', '-60 seconds')
      ORDER BY created_at DESC LIMIT 1`
-  ).bind(contact, purpose).first();
+  ).bind(contact, purpose).first<{ id: string; age_seconds: number | null }>();
   if (recent) {
-    return json({ error: 'Please wait before requesting another code' }, 429);
+    // The window is 60 seconds from the last code; say how much of it is left.
+    const retryAfter = Math.min(60, Math.max(1, 60 - Math.max(0, Number(recent.age_seconds) || 0)));
+    return new Response(JSON.stringify({
+      error: `Please wait ${retryAfter} second${retryAfter === 1 ? '' : 's'} before requesting another code`,
+      retry_after: retryAfter,
+    }), { status: 429, headers: { 'Content-Type': 'application/json', 'Retry-After': String(retryAfter) } });
+  }
+
+  // One address is sent only so many codes. Each code allows three guesses, so
+  // without this a script asking every minute gets thousands of guesses a day
+  // at one person's sign-in, and fills their inbox while it does. The count
+  // is the stored challenges, so it holds across every isolate.
+  const sentLately = await env.DB.prepare(
+    `SELECT SUM(CASE WHEN created_at > datetime('now', '-1 hour') THEN 1 ELSE 0 END) AS last_hour,
+            COUNT(*) AS last_day,
+            CAST(strftime('%s', 'now') AS INTEGER) - CAST(strftime('%s', MIN(CASE WHEN created_at > datetime('now', '-1 hour') THEN created_at END)) AS INTEGER) AS oldest_hour_age
+     FROM verification_challenges
+     WHERE contact_normalized = ? AND purpose = ? AND created_at > datetime('now', '-1 day')`
+  ).bind(contact, purpose).first<{ last_hour: number | null; last_day: number | null; oldest_hour_age: number | null }>();
+  const hourFull = Number(sentLately?.last_hour || 0) >= VERIFICATION_CODES_PER_HOUR;
+  if (hourFull || Number(sentLately?.last_day || 0) >= VERIFICATION_CODES_PER_DAY) {
+    const retryAfter = hourFull ? Math.min(3600, Math.max(60, 3600 - Math.max(0, Number(sentLately?.oldest_hour_age) || 0))) : 3600;
+    return new Response(JSON.stringify({
+      error: hourFull
+        ? `Too many codes were sent to this address. Try again in ${Math.ceil(retryAfter / 60)} minutes.`
+        : 'Too many codes were sent to this address today. Try again tomorrow.',
+      code: 'too_many_codes',
+      retry_after: retryAfter,
+      retryable: false,
+    }), { status: 429, headers: { 'Content-Type': 'application/json', 'Retry-After': String(retryAfter) } });
   }
 
   let eventOwnerAccountId: string | null = null;
@@ -20902,37 +22064,28 @@ const handleVerifyConfirm: Handler = async (request, env) => {
   if (!contact || !body.code) return json({ error: 'contact and code are required' }, 400);
   if (!['signin', 'event'].includes(purpose)) return json({ error: 'purpose must be signin or event' }, 400);
 
-  const challenge = await env.DB.prepare(
-    `SELECT id, code_hash, expires_at, failed_attempts, consumed_at
-     FROM verification_challenges
-     WHERE contact_normalized = ? AND purpose = ? AND consumed_at IS NULL
-     ORDER BY created_at DESC LIMIT 1`
-  ).bind(contact, purpose).first();
   const genericError = { error: 'Invalid or expired verification code' };
-  if (!challenge || Number(challenge.failed_attempts) >= 3 || new Date(challenge.expires_at as string) <= new Date()) return json(genericError, 401);
-  const codeValid = await verifyVerificationCode(body.code, challenge.code_hash as string, env.VERIFICATION_CODE_SECRET || env.JWT_SECRET);
-  if (!codeValid) {
-    const nextFailedAttempts = Number(challenge.failed_attempts) + 1;
-    await env.DB.prepare(
-      `UPDATE verification_challenges
-       SET failed_attempts = failed_attempts + 1,
-           consumed_at = CASE WHEN failed_attempts + 1 >= 3 THEN datetime('now') ELSE consumed_at END
-       WHERE id = ? AND consumed_at IS NULL`
-    ).bind(challenge.id).run();
-    return nextFailedAttempts >= 3
-      ? json({ error: 'Too many attempts. Please request a new code.' }, 429)
-      : json(genericError, 401);
-  }
-  const consumed = await env.DB.prepare(
-    `UPDATE verification_challenges SET consumed_at = datetime('now')
-     WHERE id = ? AND code_hash = ? AND consumed_at IS NULL
-       AND expires_at > datetime('now') AND failed_attempts < 3`
-  ).bind(challenge.id, challenge.code_hash).run();
-  if (!consumed.meta?.changes) return json(genericError, 401);
+  const redeemed = await redeemEmailedCode(env, contact, purpose, String(body.code));
+  if (redeemed === 'locked') return json({ error: 'Too many attempts. Please request a new code.' }, 429);
+  if (redeemed !== 'ok') return json(genericError, 401);
 
   if (purpose === 'signin') {
-    const user = await env.DB.prepare(`SELECT id, email, username, name, role, platform_role, session_version, email_verified_at FROM users WHERE lower(email) = lower(?) AND ${independentLogin} LIMIT 1`).bind(contact).first();
-    if (!user) return json(genericError, 401);
+    let user = await env.DB.prepare(`SELECT id, email, username, name, role, platform_role, session_version, email_verified_at FROM users WHERE lower(email) = lower(?) AND ${independentLogin} LIMIT 1`).bind(contact).first();
+    // A code to an address with no account at all makes the account: the code
+    // proved the address, exactly as Google's verified email does. Someone
+    // arriving from an invoice types their email once, never a password
+    // (found 2026-11-28: the code was sent, then refused as "invalid").
+    // Any existing row for the address, verified or not, is left alone.
+    if (!user) {
+      const anyRow = await env.DB.prepare('SELECT 1 FROM users WHERE lower(email) = lower(?) LIMIT 1').bind(contact).first();
+      if (anyRow || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(contact)) return json(genericError, 401);
+      const id = crypto.randomUUID().replace(/-/g, '').slice(0, 32);
+      await env.DB.prepare(
+        "INSERT INTO users (id, email, username, name, password_hash, role, email_verified_at) VALUES (?, ?, NULL, '', '', 'user', datetime('now'))"
+      ).bind(id, contact).run();
+      user = await env.DB.prepare('SELECT id, email, username, name, role, platform_role, session_version, email_verified_at FROM users WHERE id = ?').bind(id).first();
+      if (!user) return json(genericError, 401);
+    }
     if (!user.email_verified_at) {
       return restError(403, 'Complete signup verification or password recovery first', 'email_verification_required');
     }
@@ -21996,6 +23149,16 @@ const PUBLIC_TASTING_EXCERPTS_FROM = `
   WHERE c.offered_at IS NOT NULL AND c.status = 'promoted' AND ${TASTING_LOT_IS_PUBLIC} AND ${QUOTE_TASTING_NOT_HIDDEN}
 `;
 
+// The taster's own page, for a published quote signed with their page's name.
+// Found from the journal's author, never from the byline: the byline only has
+// to agree, so a quote signed "A guest" or by a first name opens nobody's page.
+const EXCERPT_TASTER_PAGE_SQL = `(
+  SELECT c.id FROM contributors c
+   WHERE c.user_id = (SELECT tc.author_user_id FROM tasting_note_candidates tc WHERE tc.id = i.candidate_id)
+     AND lower(trim(c.display_name)) = lower(trim(i.attribution_name))
+     AND ${CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL}
+   ORDER BY c.id LIMIT 1)`;
+
 function tastingExcerptResponse(rows: Record<string, any>[]) {
   const response = json(rows.map(impressionToApi));
   response.headers.set('Cache-Control', 'no-store');
@@ -22004,15 +23167,28 @@ function tastingExcerptResponse(rows: Record<string, any>[]) {
 
 const handleGetProductImpressions: Handler = async (_request, env, params) => {
   const { results } = await env.DB.prepare(`
-    SELECT i.* ${PUBLIC_TASTING_EXCERPTS_FROM} AND i.product_id = ? AND i.show_on_listing = 1
+    SELECT i.*, ${EXCERPT_TASTER_PAGE_SQL} AS attribution_slug ${PUBLIC_TASTING_EXCERPTS_FROM} AND i.product_id = ? AND i.show_on_listing = 1
     ORDER BY i.published_at DESC, i.id
   `).bind(params.id).all<Record<string, any>>();
   return tastingExcerptResponse(results);
 };
 
+// Public: GET /api/products/:id/people-found. The taste words tasters of a public
+// tea keep choosing, two people at least, most found first, no counts (tastingFound.ts).
+const handleGetPeopleFound: Handler = async (_request, env, params) => {
+  const { results } = await env.DB.prepare(`
+    SELECT j.user_id, j.note, j.tasting
+    FROM customer_tasting_journal j
+    JOIN products p ON p.id = j.product_id
+    JOIN accounts a ON a.id = p.account_id
+    WHERE j.product_id = ? AND COALESCE(j.archived, 0) = 0 AND ${TASTING_LOT_IS_PUBLIC}
+  `).bind(params.id).all<JournalRow>();
+  return noStoreJson({ found: peopleFound(results ?? []) });
+};
+
 const handleGetMainPageTastingExcerpts: Handler = async (_request, env, params) => {
   const { results } = await env.DB.prepare(`
-    SELECT i.* ${PUBLIC_TASTING_EXCERPTS_FROM} AND a.slug = ? AND i.show_on_main_page = 1
+    SELECT i.*, ${EXCERPT_TASTER_PAGE_SQL} AS attribution_slug ${PUBLIC_TASTING_EXCERPTS_FROM} AND a.slug = ? AND i.show_on_main_page = 1
     ORDER BY i.published_at DESC, i.id
   `).bind(params.slug).all<Record<string, any>>();
   return tastingExcerptResponse(results);
@@ -23569,83 +24745,11 @@ async function sendEmail(
   }
 }
 
-function fulfillmentEmailHtml(
-  customerName: string,
-  orderRef: string,
-  lineItems: { name: string; qty: string }[],
-  amountUsd: number | null,
-  orderUrl: string,
-  payUrl: string | null = null,
-): string {
-  const rows = lineItems.map(i =>
-    `<tr><td style="padding:6px 0;border-bottom:1px solid #e8e0d4;font-size:14px;color:#3a2e24">${i.name}</td>` +
-    `<td style="padding:6px 0;border-bottom:1px solid #e8e0d4;font-size:14px;color:#7a6a56;text-align:right">${i.qty}</td></tr>`
-  ).join('');
-  const totalRow = amountUsd != null
-    ? `<tr><td style="padding:10px 0 0;font-size:14px;font-weight:bold;color:#3a2e24">Total</td>` +
-      `<td style="padding:10px 0 0;font-size:14px;font-weight:bold;color:#3a2e24;text-align:right">$${amountUsd.toFixed(2)}</td></tr>`
-    : '';
-  // Only rendered when the tea master this order is paid to has published
-  // transfer details. Without them there is no link and no button.
-  const payBlock = payUrl
-    ? `<p style="margin:0 0 24px">
-    <a href="${payUrl}" style="display:inline-block;padding:12px 24px;background:#a8874d;color:#f5f0eb;text-decoration:none;font-size:13px;letter-spacing:0.08em">
-      Pay for this order
-    </a>
-    <span style="font-size:12px;color:#9a8672;padding-left:12px">Reference ${orderRef}</span>
-  </p>`
-    : '';
-  return `<!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
-<body style="margin:0;padding:0;background:#f5f0eb;font-family:Georgia,serif">
-<table width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;margin:0 auto;padding:40px 24px">
-<tr><td>
-  <p style="font-size:22px;font-weight:bold;color:#3a2e24;margin:0 0 4px">Teajia</p>
-  <p style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#9a8672;margin:0 0 32px">Order Confirmation</p>
-  <p style="font-size:15px;color:#3a2e24;margin:0 0 8px">Hello ${customerName},</p>
-  <p style="font-size:14px;color:#7a6a56;line-height:1.6;margin:0 0 24px">
-    Your order <strong style="color:#3a2e24">${orderRef}</strong> has been confirmed. We'll be in touch shortly to arrange delivery.
-  </p>
-  <table width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e8e0d4;margin-bottom:24px">
-    ${rows}${totalRow}
-  </table>
-  ${payBlock}
-  <a href="${orderUrl}" style="display:inline-block;padding:12px 24px;background:#a8874d;color:#f5f0eb;text-decoration:none;font-size:13px;letter-spacing:0.08em">
-    View your orders
-  </a>
-  <p style="font-size:12px;color:#9a8672;margin-top:32px;line-height:1.6">
-    Questions? Reply to this email or message us on WhatsApp.<br>
-    — The Teajia Team
-  </p>
-</td></tr>
-</table>
-</body>
-</html>`;
-}
-
 // ── Order-request emails ─────────────────────────────────────────────────────
 // Two mails leave the shop the moment a customer sends an order request: one to
 // the store so nobody has to watch a screen for it, one to the customer so the
 // request does not vanish into a WhatsApp thread. Both are best-effort: a mail
 // failure must never fail the order.
-
-function emailEscape(value: unknown): string {
-  return String(value ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
-
-function formatMoney(amount: number, currency: string): string {
-  const safe = Number.isFinite(amount) ? amount : 0;
-  try {
-    return new Intl.NumberFormat('en-US', { style: 'currency', currency, maximumFractionDigits: 2 }).format(safe);
-  } catch {
-    return `${currency} ${safe.toFixed(2)}`;
-  }
-}
 
 interface OrderRequestLine {
   name: string;
@@ -23745,6 +24849,12 @@ function orderAcknowledgementEmailHtml(input: {
   const rows = orderRequestRows(input.lines, input.rate, input.currency);
   const totalRow = `<tr><td style="padding:10px 0 0;font-size:14px;font-weight:bold;color:#3a2e24">Total</td>` +
     `<td style="padding:10px 0 0;font-size:14px;font-weight:bold;color:#3a2e24;text-align:right">${emailEscape(formatMoney(input.totalUsd * input.rate, input.currency))}</td></tr>`;
+  // No table when there is no line the shop itself priced: nothing of the caller's is repeated.
+  const table = input.lines.length
+    ? `<table width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e8e0d4;margin-bottom:24px">
+    ${rows}${totalRow}
+  </table>`
+    : '';
   const track = input.trackingUrl
     ? `<a href="${emailEscape(input.trackingUrl)}" style="display:inline-block;padding:12px 24px;background:#a8874d;color:#f5f0eb;text-decoration:none;font-size:13px;letter-spacing:0.08em">
     Follow your order
@@ -23758,13 +24868,11 @@ function orderAcknowledgementEmailHtml(input: {
 <tr><td>
   <p style="font-size:22px;font-weight:bold;color:#3a2e24;margin:0 0 4px">${emailEscape(input.storeName)}</p>
   <p style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#9a8672;margin:0 0 32px">Order received</p>
-  <p style="font-size:15px;color:#3a2e24;margin:0 0 8px">Hello ${emailEscape(input.customerName)},</p>
+  <p style="font-size:15px;color:#3a2e24;margin:0 0 8px">Hello ${emailEscape(emailGreetingName(input.customerName))},</p>
   <p style="font-size:14px;color:#7a6a56;line-height:1.6;margin:0 0 24px">
     Your order request has reached us. The store will review availability, then reply with the total and delivery or pickup arrangements before payment is due.
   </p>
-  <table width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid #e8e0d4;margin-bottom:24px">
-    ${rows}${totalRow}
-  </table>
+  ${table}
   <p style="font-size:13px;color:#7a6a56;margin:0 0 24px">Your reference is <strong style="color:#3a2e24">${emailEscape(input.reference)}</strong>. Please quote it when you write to us.</p>
   ${track}
   <p style="font-size:12px;color:#9a8672;margin-top:32px;line-height:1.6">
@@ -23786,6 +24894,12 @@ async function sendOrderRequestEmails(env: Env, input: {
   phone: string | null;
   location: string | null;
   itemsJson: string;
+  /**
+   * The lines the buyer's own copy may carry: only teas the shop lists, named
+   * and priced by the worker (catalogueItemsOnly). The mail goes to whatever
+   * address the caller typed, so nothing the caller wrote is repeated in it.
+   */
+  customerItemsJson: string;
   totalUsd: number;
   currency: string;
   message: string | null;
@@ -23832,7 +24946,7 @@ async function sendOrderRequestEmails(env: Env, input: {
     if (input.phone) contactLines.push({ label: 'WhatsApp or phone', value: input.phone });
     if (input.location) contactLines.push({ label: 'Location', value: input.location });
 
-    const subject = `${storeName}: order request from ${input.customerName}, ${formatMoney(input.totalUsd * rate, displayCurrency)}`;
+    const subject = `${storeName}: order request from ${input.customerName.replace(/\s+/g, ' ')}, ${formatMoney(input.totalUsd * rate, displayCurrency)}`;
     storeDelivery = sendEmail(env, ownerRecipient, subject, inquiryNotificationEmailHtml({
       storeName,
       customerName: input.customerName,
@@ -23848,13 +24962,14 @@ async function sendOrderRequestEmails(env: Env, input: {
   }
 
   if (contactIsEmail) {
+    const customerLines = orderRequestLines(input.customerItemsJson);
     customerDelivery = sendEmail(env, input.contact, `${storeName}: we have your order ${input.reference}`, orderAcknowledgementEmailHtml({
       storeName,
       customerName: input.customerName,
-      lines,
+      lines: customerLines,
       rate,
       currency: displayCurrency,
-      totalUsd: input.totalUsd,
+      totalUsd: customerLines.reduce((sum, line) => sum + line.amountUsd, 0),
       reference: input.reference,
       // /order/:ref is keyed by the tracking token, which is the only value
       // that resolves there. The ref number does not.
@@ -23922,8 +25037,8 @@ function paymentClaimEmailHtml(input: {
 </html>`;
 }
 
-// Fire-and-forget from the claim handlers. Never throws: a mail failure must
-// not fail a report that is already saved.
+// Finished through finishAfterResponse by the claim handlers. A mail failure
+// must not fail a report that is already saved.
 async function sendPaymentClaimEmail(env: Env, input: {
   accountId: string;
   invoiceNumber: string | null;
@@ -23937,9 +25052,13 @@ async function sendPaymentClaimEmail(env: Env, input: {
 }): Promise<void> {
   if(await suppressVerificationNotifications(env.DB,input.accountId))return;
   if (!env.SENDER_EMAIL || !env.RESEND_API_KEY) return;
-  const account = await env.DB.prepare('SELECT name, contact_email FROM accounts WHERE id = ?')
-    .bind(input.accountId).first() as { name?: string | null; contact_email?: string | null } | null;
-  const recipient = (account?.contact_email || '').trim() || (env.SENDER_EMAIL || '').trim();
+  // The same rule as an order notice (orderNoticeRecipient.ts): a personal
+  // seller's report goes to that seller and never to Teajia's inbox, which
+  // would hand the buyer's name, contact and note to someone who is not
+  // their seller.
+  const account = await env.DB.prepare(ORDER_NOTICE_ACCOUNT_SQL)
+    .bind(input.accountId).first() as ({ name?: string | null } & OrderNoticeAccount) | null;
+  const recipient = orderNoticeRecipient(account, env.SENDER_EMAIL);
   if (!recipient) return;
   const storeName = account?.name || 'Teajia';
   // /admin/orders redirects to the activity page's orders tab, which reads
@@ -24009,8 +25128,8 @@ function paymentConfirmedEmailHtml(input: {
 }
 
 /**
- * Fire-and-forget from the confirm handler. Never throws: a mail failure must
- * never fail a confirmation that has already moved money on the order.
+ * Finished through finishAfterResponse by the confirm handler. A mail failure
+ * must never fail a confirmation that has already moved money on the order.
  *
  * Sends only when the customer has an email address. `invoices` carries no
  * email column, so it is resolved from the linked customer record, and failing
@@ -24026,8 +25145,8 @@ async function sendPaymentConfirmedEmail(env: Env, input: {
   if(await suppressVerificationNotifications(env.DB,input.invoice.account_id))return;
   if (!env.SENDER_EMAIL || !env.RESEND_API_KEY) return;
   const [account, customer, inquiry] = await Promise.all([
-    env.DB.prepare('SELECT name FROM accounts WHERE id = ?')
-      .bind(input.invoice.account_id).first() as Promise<{ name?: string | null } | null>,
+    env.DB.prepare(ORDER_NOTICE_ACCOUNT_SQL)
+      .bind(input.invoice.account_id).first() as Promise<({ name?: string | null } & OrderNoticeAccount) | null>,
     input.invoice.customer_id
       ? env.DB.prepare('SELECT name, email FROM customers WHERE id = ? AND account_id = ?')
         .bind(input.invoice.customer_id, input.invoice.account_id)
@@ -24056,6 +25175,8 @@ async function sendPaymentConfirmedEmail(env: Env, input: {
       // Their order history is the link that always resolves.
       ordersUrl: `${appOrigin(env)}/account/orders`,
     }),
+    // "Reply to this message" reaches the seller, by the order notice's own rule.
+    orderNoticeRecipient(account, env.SENDER_EMAIL) || undefined,
   );
 }
 
@@ -25162,7 +26283,7 @@ async function fetchPublicProductsForAccount(
               p.material, p.capacity_ml, p.teaware_category, p.teaware_details, p.quantity_units, p.piece_weight_g, p.sold_in_whole_units,
               p.personal_offer_pack_price_usd AS exact_pack_price_usd,
               p.tasting, p.tasting_source,
-              p.cultivar,
+              p.cultivar, p.plant_kind, p.plant_age_years, p.place_mountain,
               (SELECT COUNT(*) > 0 FROM collection_items ci
                  JOIN collections c ON c.id = ci.collection_id
                  JOIN collection_publications cp ON cp.collection_id = c.id
@@ -25548,6 +26669,38 @@ const handlePreparePurchaseReceipt:Handler=async(request,env,params)=>{
 // Read by anyone who buys stock; changed only by the owner, like the shop's
 // own freight rate on the same screen.
 
+const handleListFreightBills: Handler = async (request, env) => {
+  // The logistics map is the owner's alone (Adrian, 2026-12-15).
+  const ctx = await requireOwnerTier(request, env);
+  if ('error' in ctx) return ctx.error;
+  return json(await listFreightBills(env.DB, ctx.accountId));
+};
+
+// What the owner fills in on the logistics map: days, hubs, paperwork, answers
+// (Adrian, 2026-12-16). Owner only, like the map. Rates are not kept here.
+const handleListMapFills: Handler = async (request, env) => {
+  const ctx = await requireOwnerTier(request, env);
+  if ('error' in ctx) return ctx.error;
+  return json({ fills: await listMapFills(env, ctx.accountId) });
+};
+const handleSaveMapFill: Handler = async (request, env) => {
+  const ctx = await requireOwnerTier(request, env);
+  if ('error' in ctx) return ctx.error;
+  const body = await request.json().catch(() => ({})) as { key?: unknown; value?: unknown };
+  try { return json(await saveMapFill(env, ctx, body.key, body.value)); }
+  catch (e) { if (e instanceof MapFillError) return json({ error: e.message }, e.status); throw e; }
+};
+
+// Other people's public photographs of one of the shop's teas, for its Tea
+// details sheet; the owner picks which to bring onto the tea (Adrian, 2026-12-15).
+const handleTeaPhotosFromOthers: Handler = async (request, env, params) => {
+  const ctx = await requireOwnerTier(request, env);
+  if ('error' in ctx) return ctx.error;
+  const owned = await env.DB.prepare('SELECT 1 FROM products WHERE id = ? AND account_id = ?').bind(params.id, ctx.accountId).first();
+  if (!owned) return json({ error: 'Tea not found.' }, 404);
+  return json({ photos: await teaPhotosFromOthers(env.DB, ctx.accountId, params.id) });
+};
+
 const handleListShippingRoutes: Handler = async (request, env) => {
   const ctx = await requireBundle(request, env, 'stock');
   if ('error' in ctx) return ctx.error;
@@ -25780,6 +26933,54 @@ const handleGetMyBoughtTeas: Handler = async (request, env) => {
  * agent's list_my_orders both read through here, so an assistant sees exactly
  * the orders the page shows and no other.
  */
+/**
+ * The buy_again tool's read (home board, yourteas-1): one past order of the
+ * caller's own, the latest unless named, as lines with each tea's shop page
+ * and a WhatsApp message to the shop, ready for the buyer to send. Nothing is
+ * sent here: every order stays a personal conversation the buyer starts.
+ */
+async function myOrderAgain(env: Env, userId: string, legacyAccountId: string, orderId: string | null) {
+  const ownership = await loadMyOrderOwnership(env, userId, legacyAccountId);
+  const invoice = await env.DB.prepare(
+    `SELECT i.id, i.account_id, i.invoice_number, i.created_at, a.slug AS shop_slug, a.name AS shop_name, a.whatsapp_number
+       FROM invoices i JOIN accounts a ON a.id = i.account_id
+      WHERE i.deleted_at IS NULL AND ${ownership.predicate} ${orderId ? 'AND (i.id = ? OR i.invoice_number = ?)' : "AND i.status != 'Void' AND i.cancelled_at IS NULL"}
+      ORDER BY i.created_at DESC LIMIT 1`
+  ).bind(...ownership.bindings, ...(orderId ? [orderId, orderId] : [])).first<Record<string, any>>();
+  if (!invoice) return null;
+  const lines = await env.DB.prepare(
+    `SELECT ili.product_id, ili.custom_name, ili.quantity, ili.quantity_unit, ${SHOWN_TEA_NAME_SQL} AS product_name, p.type, p.piece_weight_g, (CASE WHEN ${PUBLIC_PRODUCT_BASE_SQL} AND ${PUBLIC_PRODUCT_DETAIL_STATUS_SQL} THEN 1 ELSE 0 END) AS is_public
+       FROM invoice_line_items ili
+       LEFT JOIN products p ON p.id = ili.product_id AND p.account_id = ili.account_id
+      WHERE ili.invoice_id = ? AND ili.account_id = ? ORDER BY ili.id`
+  ).bind(invoice.id, invoice.account_id).all<Record<string, any>>();
+  const site = (env.APP_URL || 'https://teajia.com').replace(/\/$/, '');
+  const items = (lines.results ?? []).map(line => {
+    const unit = boughtLineQuantityUnit(line);
+    const name = String(line.custom_name || line.product_name || 'Tea');
+    return {
+      name,
+      quantity: Number(line.quantity),
+      unit,
+      shop_page: line.product_id && Number(line.is_public) === 1
+        ? `${site}${buildPublicProductHref({ id: line.product_id, account_slug: invoice.shop_slug })}`
+        : null,
+    };
+  });
+  const message = [`Hi ${invoice.shop_name || 'Teajia'}, I'd like the same as my order ${invoice.invoice_number}:`,
+    ...items.map(item => `- ${item.name}, ${item.quantity}${item.unit === 'unit' ? ' pieces' : ' g'}`)].join('\n');
+  // The shop's number only when it carries its country code, the rule the shop's own contact links follow.
+  const number = internationalWhatsAppNumber(invoice.whatsapp_number);
+  return {
+    order: invoice.invoice_number as string,
+    ordered_on: invoice.created_at as string,
+    shop: invoice.shop_name as string,
+    items,
+    message,
+    whatsapp_link: number ? `https://wa.me/${number.slice(1)}?text=${encodeURIComponent(message)}` : null,
+  };
+}
+
 async function listMyOrders(env: Env, userId: string, legacyAccountId: string) {
   const ownership = await loadMyOrderOwnership(env, userId, legacyAccountId);
 
@@ -25787,7 +26988,7 @@ async function listMyOrders(env: Env, userId: string, legacyAccountId: string) {
     `SELECT i.id,i.account_id, i.invoice_number, i.status, i.display_currency, i.created_at,
             COALESCE(t.line_total, 0) as line_total,
             COALESCE(t.line_count, 0) as line_count,
-            i.shipping_cost_usd, i.payment_status, i.payment_date, i.fulfilled_at,
+            i.shipping_cost_usd, i.payment_status, i.payment_date, i.fulfilled_at, i.buyer_received_at,
             i.payment_recipient_user_id, i.sold_by_user_id,i.refund_required,i.cancelled_at,i.shipping_destination,i.tracking_number,i.shipping_quote_status
      FROM invoices i
      LEFT JOIN (
@@ -25823,10 +27024,12 @@ async function listMyOrders(env: Env, userId: string, legacyAccountId: string) {
   // than read again: one more query for the whole page, not one per order.
   const journeys = await resolveOrderJourneys(env, rows.map(row => ({
     id: row.id as string,
+    account_id: row.account_id as string | null,
     status: row.status as string | null,
     created_at: row.created_at as string | null,
     payment_date: row.payment_date as string | null,
     fulfilled_at: row.fulfilled_at as string | null,
+    buyer_received_at: row.buyer_received_at as string | null,
     shipping_quote_status: row.shipping_quote_status,
   })), payments);
 
@@ -25848,6 +27051,21 @@ async function listMyOrders(env: Env, userId: string, legacyAccountId: string) {
   return orders;
 }
 
+/** More of this tea in the shop now. Unknown stock reads as available; a line with no product is not. */
+/** The tea's dry-leaf photo, the one the shop's list lays behind its row, or null. */
+function orderLineLeafPhoto(line: Record<string, any>): string | null {
+  let more: string[] = [];
+  try { const parsed = JSON.parse(String(line.additional_images ?? '[]')); if (Array.isArray(parsed)) more = parsed.filter((url): url is string => typeof url === 'string'); } catch { /* none */ }
+  return shopLeafPhoto(line.image_url as string | null, more);
+}
+
+function orderLineAvailable(line: Record<string, any>): boolean {
+  if (!line.product_id || line.product_name == null) return false;
+  if (String(line.status ?? '') === 'Sold Out') return false;
+  const left = line.type === 'Teaware' ? line.quantity_units : line.stock_grams;
+  return left == null || Number(left) > 0;
+}
+
 const handleGetMyOrderDetail: Handler = async (request, env, params) => {
   const ctx=await customerOrderContext(request,env);
   if(!ctx)return json({error:'Sign in to view your orders'},401);
@@ -25855,7 +27073,7 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
   const ownership = await loadMyOrderOwnership(env, userId, legacyAccountId);
   const invoice = await env.DB.prepare(
     `SELECT i.id,i.account_id, i.invoice_number, i.status, i.created_at, i.payment_date,
-            i.fulfilled_at, i.display_currency, i.shipping_cost_usd, i.payment_status,
+            i.fulfilled_at, i.buyer_received_at, i.display_currency, i.shipping_cost_usd, i.payment_status,
             i.payment_recipient_user_id, i.sold_by_user_id,i.refund_required,i.cancelled_at,i.shipping_destination,i.tracking_number,i.shipping_quote_status
      FROM invoices i
      WHERE i.id = ? AND i.deleted_at IS NULL
@@ -25867,7 +27085,7 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
 
   const lineResult = await env.DB.prepare(
     `SELECT ili.id, ili.product_id, ili.custom_name, ili.quantity, ili.price_at_sale,ili.quantity_unit,
-            p.product_name,p.type,p.piece_weight_g,p.year,p.origin_country,p.origin_region
+            ${SHOWN_TEA_NAME_SQL} AS product_name,p.type,p.piece_weight_g,p.year,p.origin_country,p.origin_region,p.stock_grams,p.quantity_units,p.status,p.image_url,p.additional_images
      FROM invoice_line_items ili
      LEFT JOIN products p ON p.id = ili.product_id AND p.account_id = ili.account_id
      WHERE ili.invoice_id = ? AND ili.account_id = ?
@@ -25881,13 +27099,22 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
     quantity_unit:boughtLineQuantityUnit(line),
     unit_price_usd: Number(line.price_at_sale),
     line_total_usd: Number(line.quantity) * Number(line.price_at_sale),
+    // Whether the shop has more of this tea now, so "Buy again" is honest on a tea that has gone.
+    available: orderLineAvailable(line),
+    // What the shop's own row shows of a tea: its kind, year and place. Never its source.
+    type: (line.type as string | null) ?? null,
+    year: (line.year as string | number | null) ?? null,
+    origin_region: (line.origin_region as string | null) ?? null,
+    origin_country: (line.origin_country as string | null) ?? null,
+    // The dry leaf the shop's row lays behind a tea, so the order's rows wear the same plate.
+    leaf_photo: orderLineLeafPhoto(line),
   })) as Array<Record<string, any> & { id: string }>;
   const subtotal = items.reduce((sum, item) => sum + item.line_total_usd, 0);
   const shipping = Number(invoice.shipping_cost_usd || 0);
   const [account, payment] = await Promise.all([
     env.DB.prepare(
-      'SELECT whatsapp_number, contact_email FROM accounts WHERE id = ?'
-    ).bind(accountId).first() as Promise<{ whatsapp_number?: string | null; contact_email?: string | null } | null>,
+      'SELECT whatsapp_number, contact_email, slug FROM accounts WHERE id = ?'
+    ).bind(accountId).first() as Promise<{ whatsapp_number?: string | null; contact_email?: string | null; slug?: string | null } | null>,
     resolveInvoicePayment(env, {
       id: invoice.id as string,
       account_id: accountId,
@@ -25904,10 +27131,12 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
 
   const journeys = await resolveOrderJourneys(env, [{
     id: invoice.id as string,
+    account_id: invoice.account_id as string | null,
     status: invoice.status as string | null,
     created_at: invoice.created_at as string | null,
     payment_date: (invoice.payment_date as string | null) ?? null,
     fulfilled_at: (invoice.fulfilled_at as string | null) ?? null,
+    buyer_received_at: (invoice.buyer_received_at as string | null) ?? null,
     shipping_quote_status: invoice.shipping_quote_status,
   }], new Map([[invoice.id as string, payment]]));
 
@@ -25922,7 +27151,7 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
   }
 
   return json({
-    id: invoice.id,account_id:accountId,
+    id: invoice.id,account_id:accountId,shop_slug:account?.slug ?? null,
     invoice_number: invoice.invoice_number,
     payment,
     journey: journeys.get(invoice.id as string) ?? null,
@@ -26071,6 +27300,29 @@ const handleDecideHostCreditSpend: Handler = async (request, env, params) => {
   return restError(decision.error === 'not_found' ? 404 : 409, decision.message, `host_credit_${decision.error}`);
 };
 
+// POST /api/me/orders/:id/received: the buyer's one tap, "It arrived".
+// Their own word on their own sent order; it tells nobody and sends nothing.
+const handleMarkMyOrderReceived: Handler = async (request, env, params) => {
+  const ctx = await customerOrderContext(request, env);
+  if (!ctx) return json({ error: 'Sign in to view your orders' }, 401);
+  const ownership = await loadMyOrderOwnership(env, ctx.userId, ctx.accountId);
+  const invoice = await env.DB.prepare(
+    `SELECT i.id, i.account_id, i.status, i.fulfilled_at, i.buyer_received_at,
+            EXISTS(SELECT 1 FROM inquiries q WHERE q.converted_invoice_id = i.id AND LOWER(q.status) = 'shipped') AS said_sent
+       FROM invoices i WHERE i.id = ? AND i.deleted_at IS NULL AND ${ownership.predicate} LIMIT 1`,
+  ).bind(params.id, ...ownership.bindings).first() as Record<string, any> | null;
+  if (!invoice) return json({ error: 'Order not found' }, 404);
+  if (invoice.buyer_received_at) return json({ received_at: invoice.buyer_received_at });
+  if (String(invoice.status || '') === 'Void' || !(invoice.fulfilled_at || Number(invoice.said_sent) === 1)) {
+    return json({ error: 'This order has not been sent yet.' }, 409);
+  }
+  const receivedAt = new Date().toISOString();
+  await env.DB.prepare(
+    'UPDATE invoices SET buyer_received_at = ? WHERE id = ? AND account_id = ? AND buyer_received_at IS NULL',
+  ).bind(receivedAt, invoice.id, invoice.account_id).run();
+  return json({ received_at: receivedAt });
+};
+
 // POST /api/me/orders/:id/keep-in-chest { lineId }: the buyer's one tap.
 const handleKeepOrderLineInChest: Handler = async (request, env, params) => {
   if (!firstTableOpen(env)) return json({ error: 'Not found' }, 404);
@@ -26189,7 +27441,21 @@ const handleMemberSearch: Handler = async (request, env) => {
 // GET /api/me/journey — auth-based personal journey (no phone/magic-token required)
 const handleGetMyJourney: Handler = async (request, env) => {
   const ctx = await requireAccount(request, env);
-  if ('error' in ctx) return ctx.error;
+  if ('error' in ctx) {
+    // A plain account that belongs to no shop has no journey yet: an empty one, not "access denied".
+    const denied = ctx.error.status === 403
+      && (await ctx.error.clone().json().catch(() => null) as { code?: string } | null)?.code === 'account_access_denied';
+    if (denied) {
+      const person = await requireAuthenticatedUser(request, env);
+      if (!('error' in person)) {
+        return json({
+          hasLinkedCustomer: false, sessionsAttended: 0, totalTeas: 0, memberSince: null,
+          teaTypeMap: {}, regionMap: {}, favorites: [], impressions: [], seals: [], samples: [], compass: [], portrait: '',
+        });
+      }
+    }
+    return ctx.error;
+  }
   const { accountId, userId } = ctx;
 
   // Fetch user email (used as taster_id in sample tastings)
@@ -26212,7 +27478,6 @@ const handleGetMyJourney: Handler = async (request, env) => {
     regionMap: {} as Record<string, number>,
     favorites: [] as string[],
     impressions: [] as Array<{ text: string; teaName: string; eventTitle: string; date: string }>,
-    milestones: [] as string[],
     seals: [] as Array<{ eventId: string; title: string; date: string; flyerUrl: string | null }>,
     samples: [] as Array<Record<string, any>>,
     compass: [] as Array<Record<string, any>>,
@@ -26289,7 +27554,9 @@ const handleGetMyJourney: Handler = async (request, env) => {
   let teaTypeMap: Record<string, number> = {};
   let regionMap: Record<string, number> = {};
   let favorites: string[] = [];
-  let impressions: Array<{ text: string; teaName: string; eventTitle: string; date: string }> = [];
+  // The same marked teas with where each opens (Your tables links them); `favorites` stays the plain names.
+  let favoriteTeas: Array<{ name: string; productId: string | null; teaPath: string | null; eventSlug: string | null }> = [];
+  let impressions: Array<{ text: string; teaName: string; eventTitle: string; date: string; productId: string | null; teaPath: string | null; eventSlug: string | null }> = [];
   let totalTeas = 0;
 
   if (sessions.results.length > 0) {
@@ -26301,7 +27568,9 @@ const handleGetMyJourney: Handler = async (request, env) => {
               COALESCE(etm.custom_name, p.given_name, p.product_name) as tea_name,
               p.type,
               p.origin_region,
-              e.title as event_title, e.event_date
+              p.id as product_id, p.slug as product_slug,
+              ${PUBLIC_PRODUCT_LINK_SQL} as product_public, ${PUBLIC_PRODUCT_SHOP_SLUG_SQL} as shop_slug,
+              e.title as event_title, e.event_date, e.slug as event_slug
        FROM event_tasting_notes etn
        LEFT JOIN event_tea_menu etm ON etm.id = etn.tea_menu_id
        LEFT JOIN products p ON p.id = etm.product_id
@@ -26314,13 +27583,19 @@ const handleGetMyJourney: Handler = async (request, env) => {
     for (const n of notes.results as Record<string, any>[]) {
       if (n.type) teaTypeMap[n.type] = (teaTypeMap[n.type] || 0) + 1;
       if (n.origin_region) regionMap[n.origin_region] = (regionMap[n.origin_region] || 0) + 1;
-      if (n.is_favorite) favorites.push(n.tea_name || 'Unknown tea');
+      // Where the tea and the sit open: the tea only through the public reader's rule, the sit by its own page.
+      const links = { ...publicProductLink(n), eventSlug: (n.event_slug as string | null) || null };
+      if (n.is_favorite) {
+        favorites.push(n.tea_name || 'Unknown tea');
+        favoriteTeas.push({ name: n.tea_name || 'Unknown tea', ...links });
+      }
       if (n.impression) {
         impressions.push({
           text: n.impression,
           teaName: n.tea_name || 'Unknown tea',
           eventTitle: n.event_title,
           date: n.event_date,
+          ...links,
         });
       }
     }
@@ -26334,11 +27609,6 @@ const handleGetMyJourney: Handler = async (request, env) => {
     if (s.region) regionMap[s.region] = (regionMap[s.region] || 0) + 1;
     if (s.type) teaTypeMap[s.type] = (teaTypeMap[s.type] || 0) + 1;
   }
-
-  const milestoneMarks: Record<number, string> = { 1: '初', 3: '三', 5: '五', 7: '七', 10: '十', 20: '廿', 50: '半百' };
-  const milestones = Object.entries(milestoneMarks)
-    .filter(([count]) => sessionsAttended >= parseInt(count))
-    .map(([, mark]) => mark);
 
   // Portrait — deterministic summary sentence
   const topTypes = Object.entries(teaTypeMap).sort(([, a], [, b]) => b - a).slice(0, 2).map(([t]) => t.toLowerCase());
@@ -26361,8 +27631,8 @@ const handleGetMyJourney: Handler = async (request, env) => {
     teaTypeMap,
     regionMap,
     favorites,
+    favoriteTeas,
     impressions,
-    milestones,
     seals,
     samples,
     compass,
@@ -27810,7 +29080,7 @@ const handleGetPublicArticle: Handler = async (request, env, params) => {
 // A contributor is visible here when the profile is explicitly published,
 // OR the moment one of their own articles reaches status='published' -- the
 // auto-publish rule from the creator-profiles plan
-// (todo/plans/creator-profiles.md, Data changes #5). The plan's
+// (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/creator-profiles.md, Data changes #5). The plan's
 // implementation note points at the article-publish handler flipping
 // contributors.is_published in the same request; that handler is out of
 // this lane's file ownership (Lane B owns only these two handlers, per the
@@ -28079,12 +29349,12 @@ const handleListPublicContributors: Handler = async (request, env) => {
   return json({ contributors: arrangePeopleList(contributors, acknowledgementOpen(env)) });
 };
 
-async function publicPaymentAvailability(env: Env, contributorId: string): Promise<{
-  hasAnyMethod: boolean;
-  accounts: Array<{ slug: string; name: string }>;
-}> {
-  const [anyMethod, accountResult] = await Promise.all([
-    env.DB.prepare(
+type PublicPaymentAvailability = { hasAnyMethod: boolean; accounts: Array<{ slug: string; name: string }> };
+
+/** The two reads behind publicPaymentAvailability, for callers that send them inside one batch. */
+function publicPaymentAvailabilityStatements(db: D1Database, contributorId: string): [D1PreparedStatement, D1PreparedStatement] {
+  return [
+    db.prepare(
       `SELECT 1
          FROM payment_methods pm
         WHERE pm.contributor_id = ? AND pm.is_published = 1
@@ -28099,8 +29369,8 @@ async function publicPaymentAvailability(env: Env, contributorId: string): Promi
             )
           )
         LIMIT 1`
-    ).bind(contributorId).first(),
-    env.DB.prepare(
+    ).bind(contributorId),
+    db.prepare(
       `SELECT DISTINCT a.slug, a.name, ca.display_order
          FROM contributor_accounts ca
          JOIN accounts a ON a.id = ca.account_id
@@ -28111,15 +29381,23 @@ async function publicPaymentAvailability(env: Env, contributorId: string): Promi
         WHERE ca.contributor_id = ?
           AND a.public_enabled = 1 AND a.status = 'active'
         ORDER BY ca.display_order, a.name, a.slug`
-    ).bind(contributorId).all(),
-  ]);
+    ).bind(contributorId),
+  ];
+}
+
+function publicPaymentAvailabilityFrom(anyMethod: D1Result, accountResult: D1Result): PublicPaymentAvailability {
   return {
-    hasAnyMethod: Boolean(anyMethod),
-    accounts: (accountResult.results as Array<Record<string, any>>).map(account => ({
+    hasAnyMethod: (anyMethod.results?.length ?? 0) > 0,
+    accounts: ((accountResult.results ?? []) as Array<Record<string, any>>).map(account => ({
       slug: account.slug as string,
       name: account.name as string,
     })),
   };
+}
+
+async function publicPaymentAvailability(env: Env, contributorId: string): Promise<PublicPaymentAvailability> {
+  const [anyMethod, accounts] = await env.DB.batch(publicPaymentAvailabilityStatements(env.DB, contributorId));
+  return publicPaymentAvailabilityFrom(anyMethod, accounts);
 }
 
 const handleGetPublicContributor: Handler = async (request, env, params) => {
@@ -28131,36 +29409,24 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
   ).bind(slug).first() as Record<string, any> | null;
   if (!row) return json({ error: 'Contributor not found' }, 404);
 
-  // "Words": articles this person authored, published only. Each row
-  // carries the article's own pull_quote (if it has one) and a stable
-  // per-quote anchor derived from pull_quote_subject -- the plan's
-  // quote-<contributor_id> DOM id (Data changes #4) -- so a card in this
-  // list can link straight to the highlighted spot inside the article
-  // instead of just the top of the piece. Kept on the existing 'articles'
-  // key rather than a new 'words' key: the already-shipped page reads
-  // data.articles for its Words section today (ContributorProfilePage.tsx),
-  // and a second, parallel array with the same rows would just be a second
-  // thing to keep in sync.
-  const articlesRes = await env.DB.prepare(
+  // Every read below needs only the slug and the row, so they start together
+  // and are awaited where they are used: one round of D1 waits, not ten.
+  // Server-Timing names each read and when it finished, so a slow page says which read held it.
+  const started = Date.now();
+  const marks: string[] = [];
+  const timed = <T,>(name: string, read: Promise<T>): Promise<T> => read.then(value => { marks.push(`${name};dur=${Date.now() - started}`); return value; });
+  const subjectMatch = `%"${slug}"%`; const [nameNeedle, scriptNeedle] = mentionNeedles(row);
+  // The plain reads go to D1 as one batch: D1 answers one statement at a
+  // time per request, so nine separate reads cost nine round trips (about
+  // 250ms each from far away, 2026-12-16). One batch is one trip.
+  const articlesStmt = env.DB.prepare(
     `SELECT slug, title, subtitle, published_at, cover_image_url, pull_quote, pull_quote_subject, reading_time_mins
      FROM articles
      WHERE author_id = ? AND status = 'published'
      ORDER BY published_at DESC
      LIMIT 24`
-  ).bind(slug).all();
-  const words = (articlesRes.results as Array<Record<string, any>> ?? []).map(article => ({
-    slug: article.slug,
-    title: article.title,
-    subtitle: article.subtitle ?? null,
-    published_at: article.published_at,
-    cover_image_url: article.cover_image_url ?? null,
-    reading_time_mins: article.reading_time_mins ?? null,
-    pull_quote: article.pull_quote ?? null,
-    quote_anchor: article.pull_quote_subject ? `quote-${article.pull_quote_subject}` : null,
-  }));
-  const hasPublishedArticle = words.length > 0;
-
-  const pullQuotesRes = await env.DB.prepare(
+  ).bind(slug);
+  const pullQuotesStmt = env.DB.prepare(
     `SELECT pull_quote, author_id, published_at, slug AS article_slug, title AS article_title,
             subtitle AS article_subtitle, cover_image_url, reading_time_mins
      FROM articles
@@ -28170,16 +29436,8 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
        AND status = 'published'
      ORDER BY published_at DESC
      LIMIT 2`
-  ).bind(slug).all();
-  const pullQuotes = (pullQuotesRes.results as Array<Record<string, any>> ?? []).map(quote => ({
-    ...quote,
-    // pull_quote_subject === slug for every row this query can return, so
-    // the anchor is the same "jump to their spot" id on every entry.
-    quote_anchor: `quote-${slug}`,
-  }));
-
-  const subjectMatch = `%"${slug}"%`; const [nameNeedle, scriptNeedle] = mentionNeedles(row);
-  const featuredInRes = await env.DB.prepare(
+  ).bind(slug);
+  const featuredInStmt = env.DB.prepare(
     `SELECT slug, title, subtitle, author_id, published_at, cover_image_url, reading_time_mins,
             pull_quote, pull_quote_subject
      FROM articles
@@ -28187,30 +29445,15 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
        AND status = 'published' AND COALESCE(author_id, '') <> ?
      ORDER BY published_at DESC
      LIMIT 12`
-  ).bind(subjectMatch, nameNeedle, nameNeedle, nameNeedle, nameNeedle, scriptNeedle, scriptNeedle, scriptNeedle, slug).all();
-  // "Featured in" rows land on the passage about this person when the article
-  // quotes them, and on the top of the piece when it only names them.
-  const featuredIn = (featuredInRes.results as Array<Record<string, any>> ?? []).map(article => ({
-    slug: article.slug,
-    title: article.title,
-    subtitle: article.subtitle ?? null,
-    author_id: article.author_id ?? null,
-    published_at: article.published_at,
-    cover_image_url: article.cover_image_url ?? null,
-    reading_time_mins: article.reading_time_mins ?? null,
-    pull_quote: article.pull_quote_subject === slug ? (article.pull_quote ?? null) : null,
-    quote_anchor: article.pull_quote_subject === slug && article.pull_quote ? `quote-${slug}` : null,
-  }));
-
-  const hostAccount = await env.DB.prepare(
+  ).bind(subjectMatch, nameNeedle, nameNeedle, nameNeedle, nameNeedle, scriptNeedle, scriptNeedle, scriptNeedle, slug);
+  const hostAccountStmt = env.DB.prepare(
     `SELECT a.id, a.slug, a.name, a.tagline, a.public_shop_path, a.location_city, a.location_country
        FROM contributor_accounts ca JOIN accounts a ON a.id = ca.account_id
       WHERE ca.contributor_id = ? AND ca.is_host = 1
         AND a.kind = 'master' AND a.public_enabled = 1 AND a.status = 'active'
       ORDER BY ca.display_order, a.name LIMIT 1`
-  ).bind(slug).first() as Record<string, any> | null;
-
-  const productsRes = await env.DB.prepare(
+  ).bind(slug);
+  const productsStmt = env.DB.prepare(
     `SELECT DISTINCT p.id, p.product_name, p.given_name, p.chinese_name, p.image_url,
             a.slug AS account_slug,
             '/shop/product/' || COALESCE(p.slug, p.id) || '?store=' || a.slug AS public_path
@@ -28224,17 +29467,8 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
         AND p.status = 'Active' AND p.is_public = 1 AND p.shown_in_shop = 1
       ORDER BY ca.display_order, pl.updated_at DESC, p.product_name
       LIMIT 24`
-  ).bind(slug).all();
-
-  // Tea selection: profile_favorites (the notes-per-tea table the plan
-  // names for this) joined to a live, publicly purchasable listing of that
-  // tea profile -- same eligibility filters handleGetPublicProfileFavorites
-  // already applies (published tea, active/public/shown listing and
-  // product, public/active account) so nothing shown here can 404 on
-  // click. Simpler tie-break than that endpoint's full ranking (curated
-  // first, freshest listing next) since this is a compact embed, not the
-  // full favorites page -- five to eight teas per the plan's ceiling.
-  const teaSelectionRes = await env.DB.prepare(
+  ).bind(slug);
+  const teaSelectionStmt = env.DB.prepare(
     `WITH ranked AS (
        SELECT pf.tea_profile_id, pf.note, pf.position AS favorite_position,
               tp.slug AS tea_slug, tp.name AS tea_name, tp.image_url AS tea_image_url,
@@ -28271,7 +29505,148 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
       WHERE listing_rank = 1
       ORDER BY favorite_position
       LIMIT 8`
-  ).bind(slug).all();
+  ).bind(slug);
+  const hostingRowStmt = env.DB.prepare(
+    `SELECT e.slug, e.title, e.subtitle, e.event_date, e.location_name, e.flyer_image_url,
+            a.slug AS account_slug, a.name AS account_name
+       FROM event_contributors ec
+       JOIN events e ON e.id = ec.event_id AND e.account_id = ec.account_id
+       JOIN accounts a ON a.id = e.account_id
+      WHERE ec.contributor_id = ?
+        AND ec.is_public = 1
+        AND ec.role IN ('lead_host', 'co_host')
+        AND e.status = 'active'
+        AND e.lifecycle_status = 'published'
+        AND e.public_visibility = 'public'
+        AND e.event_date >= datetime('now')
+        AND a.public_enabled = 1 AND a.status = 'active'
+      ORDER BY e.event_date ASC
+      LIMIT 1`
+  ).bind(slug);
+  const associationsStmt = env.DB.prepare(
+    `SELECT a.id AS account_id, a.slug, a.name, a.kind AS account_kind,
+            a.tagline, a.public_shop_path, a.location_city, a.location_country,
+            ca.public_role, ca.is_host, ca.display_order
+       FROM contributor_accounts ca JOIN accounts a ON a.id = ca.account_id
+      WHERE ca.contributor_id = ? AND a.public_enabled = 1 AND a.status = 'active'
+      ORDER BY ca.display_order, a.name`
+  ).bind(slug);
+  const galleryStmt = env.DB.prepare(
+    `SELECT id, contributor_id, image_url, caption, focus, position
+       FROM contributor_gallery_images
+      WHERE contributor_id = ?
+      ORDER BY position ASC`
+  ).bind(slug);
+  // The person's own reads (shelf, Pay, store, tastings, collection, season)
+  // ride in the same batch, so the whole page is two trips: the row, then this.
+  const userId = row.user_id ? String(row.user_id) : null;
+  const today = new Date();
+  const month = today.getUTCMonth() + 1;
+  const day = today.getUTCDate();
+  const personStmts = userId ? [
+    orderableShelfSlugStatement(env.DB, userId),
+    orderablePersonalStoreStatement(env.DB, userId),
+    ...personTastingsStatements(env.DB, userId),
+    personCollectionStatement(env.DB, userId, { live: true }),
+  ] : [];
+  const seasonalStmts = row.location_line ? [env.DB.prepare(
+    `SELECT line, region
+     FROM seasonal_calendar
+     WHERE account_id = ?
+       AND ? LIKE '%' || region || '%'
+       AND month_start <= ? AND month_end >= ?
+       AND (day_start IS NULL OR day_start <= ?)
+       AND (day_end IS NULL OR day_end >= ?)
+     ORDER BY id DESC
+     LIMIT 1`
+  ).bind(row.account_id, row.location_line, month, month, day, day)] : [];
+  const readsP = timed('reads', env.DB.batch([
+    articlesStmt, pullQuotesStmt, featuredInStmt, hostAccountStmt, productsStmt, teaSelectionStmt, hostingRowStmt, associationsStmt, galleryStmt,
+    ...publicPaymentAvailabilityStatements(env.DB, slug),
+    ...seasonalStmts,
+    ...personStmts,
+  ]));
+  const articlesResP = readsP.then(r => r[0]);
+  const pullQuotesResP = readsP.then(r => r[1]);
+  const featuredInResP = readsP.then(r => r[2]);
+  const hostAccountP = readsP.then(r => (r[3].results?.[0] ?? null) as Record<string, unknown> | null);
+  const productsResP = readsP.then(r => r[4]);
+  const teaSelectionResP = readsP.then(r => r[5]);
+  const hostingRowP = readsP.then(r => (r[6].results?.[0] ?? null) as Record<string, unknown> | null);
+  const associationsResP = readsP.then(r => r[7]);
+  const galleryResP = readsP.then(r => r[8]);
+  const reads = await readsP;
+  const paymentAvailability = publicPaymentAvailabilityFrom(reads[9], reads[10]);
+  const seasonalRow = (row.location_line ? reads[11].results?.[0] ?? null : null) as Record<string, any> | null;
+  const personReads = reads.slice(9 + 2 + seasonalStmts.length);
+  const firstRow = <T,>(result: D1Result | undefined) => (result?.results?.[0] ?? null) as T | null;
+  const publicShelf = userId ? firstRow<{ shelf_slug: string }>(personReads[0])?.shelf_slug ?? null : null;
+  const personalAccount = userId ? firstRow<{ slug: string }>(personReads[1]) : null;
+  const tastings = userId ? personTastingsFrom(
+    (personReads[2].results ?? []) as ShareRow[], (personReads[3].results ?? []) as PhotoRow[], (personReads[4].results ?? []) as ProductRow[],
+    row.display_name as string | null, acknowledgementOpen(env),
+  ) : [];
+  const personCollection: Record<string, any> | null = userId ? personCollectionFrom(firstRow<Record<string, any>>(personReads[5])) : null;
+
+  // "Words": articles this person authored, published only. Each row
+  // carries the article's own pull_quote (if it has one) and a stable
+  // per-quote anchor derived from pull_quote_subject -- the plan's
+  // quote-<contributor_id> DOM id (Data changes #4) -- so a card in this
+  // list can link straight to the highlighted spot inside the article
+  // instead of just the top of the piece. Kept on the existing 'articles'
+  // key rather than a new 'words' key: the already-shipped page reads
+  // data.articles for its Words section today (ContributorProfilePage.tsx),
+  // and a second, parallel array with the same rows would just be a second
+  // thing to keep in sync.
+  const articlesRes = await articlesResP;
+  const words = (articlesRes.results as Array<Record<string, any>> ?? []).map(article => ({
+    slug: article.slug,
+    title: article.title,
+    subtitle: article.subtitle ?? null,
+    published_at: article.published_at,
+    cover_image_url: article.cover_image_url ?? null,
+    reading_time_mins: article.reading_time_mins ?? null,
+    pull_quote: article.pull_quote ?? null,
+    quote_anchor: article.pull_quote_subject ? `quote-${article.pull_quote_subject}` : null,
+  }));
+  const hasPublishedArticle = words.length > 0;
+
+  const pullQuotesRes = await pullQuotesResP;
+  const pullQuotes = (pullQuotesRes.results as Array<Record<string, any>> ?? []).map(quote => ({
+    ...quote,
+    // pull_quote_subject === slug for every row this query can return, so
+    // the anchor is the same "jump to their spot" id on every entry.
+    quote_anchor: `quote-${slug}`,
+  }));
+
+  const featuredInRes = await featuredInResP;
+  // "Featured in" rows land on the passage about this person when the article
+  // quotes them, and on the top of the piece when it only names them.
+  const featuredIn = (featuredInRes.results as Array<Record<string, any>> ?? []).map(article => ({
+    slug: article.slug,
+    title: article.title,
+    subtitle: article.subtitle ?? null,
+    author_id: article.author_id ?? null,
+    published_at: article.published_at,
+    cover_image_url: article.cover_image_url ?? null,
+    reading_time_mins: article.reading_time_mins ?? null,
+    pull_quote: article.pull_quote_subject === slug ? (article.pull_quote ?? null) : null,
+    quote_anchor: article.pull_quote_subject === slug && article.pull_quote ? `quote-${slug}` : null,
+  }));
+
+  const hostAccount = await hostAccountP as Record<string, any> | null;
+
+  const productsRes = await productsResP;
+
+  // Tea selection: profile_favorites (the notes-per-tea table the plan
+  // names for this) joined to a live, publicly purchasable listing of that
+  // tea profile -- same eligibility filters handleGetPublicProfileFavorites
+  // already applies (published tea, active/public/shown listing and
+  // product, public/active account) so nothing shown here can 404 on
+  // click. Simpler tie-break than that endpoint's full ranking (curated
+  // first, freshest listing next) since this is a compact embed, not the
+  // full favorites page -- five to eight teas per the plan's ceiling.
+  const teaSelectionRes = await teaSelectionResP;
   const teaSelection = (teaSelectionRes.results as Array<Record<string, any>> ?? []).map(tea => ({
     tea_profile_id: tea.tea_profile_id,
     why: tea.why ?? null,
@@ -28292,7 +29667,6 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
   // at. A collection this person curated (created or named as curator), still
   // active, with a live open publication. Newest publication wins. Absent
   // (null) when there is none, and the page falls back to the favorites list.
-  const personCollection: Record<string, any> | null = await personCollectionForUser(env, row.user_id as string | null, { live: true });
 
   // Hosting: the next upcoming, fully public event where this person is a
   // lead or co-host (event_contributors.is_public gates it separately from
@@ -28302,80 +29676,23 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
   // the account's own public gate. Absent (null), not an empty object, when
   // there is no such event -- matches host_account's existing
   // null-when-absent shape below rather than inventing a second convention.
-  const hostingRow = await env.DB.prepare(
-    `SELECT e.slug, e.title, e.subtitle, e.event_date, e.location_name, e.flyer_image_url,
-            a.slug AS account_slug, a.name AS account_name
-       FROM event_contributors ec
-       JOIN events e ON e.id = ec.event_id AND e.account_id = ec.account_id
-       JOIN accounts a ON a.id = e.account_id
-      WHERE ec.contributor_id = ?
-        AND ec.is_public = 1
-        AND ec.role IN ('lead_host', 'co_host')
-        AND e.status = 'active'
-        AND e.lifecycle_status = 'published'
-        AND e.public_visibility = 'public'
-        AND e.event_date >= datetime('now')
-        AND a.public_enabled = 1 AND a.status = 'active'
-      ORDER BY e.event_date ASC
-      LIMIT 1`
-  ).bind(slug).first() as Record<string, any> | null;
+  const hostingRow = await hostingRowP as Record<string, any> | null;
 
-  const associationsRes = await env.DB.prepare(
-    `SELECT a.id AS account_id, a.slug, a.name, a.kind AS account_kind,
-            a.tagline, a.public_shop_path, a.location_city, a.location_country,
-            ca.public_role, ca.is_host, ca.display_order
-       FROM contributor_accounts ca JOIN accounts a ON a.id = ca.account_id
-      WHERE ca.contributor_id = ? AND a.public_enabled = 1 AND a.status = 'active'
-      ORDER BY ca.display_order, a.name`
-  ).bind(slug).all();
+  const associationsRes = await associationsResP;
 
-  const galleryRes = await env.DB.prepare(
-    `SELECT id, contributor_id, image_url, caption, focus, position
-       FROM contributor_gallery_images
-      WHERE contributor_id = ?
-      ORDER BY position ASC`
-  ).bind(slug).all();
+  const galleryRes = await galleryResP;
   const galleryImages = (galleryRes.results as GalleryImageRow[] ?? []).map(projectPublicGalleryImage);
 
-  let seasonalLine: string | null = null;
-  if (row.location_line) {
-    const today = new Date();
-    const month = today.getUTCMonth() + 1;
-    const day = today.getUTCDate();
-    const seasonalRow = await env.DB.prepare(
-      `SELECT line, region
-       FROM seasonal_calendar
-       WHERE account_id = ?
-         AND ? LIKE '%' || region || '%'
-         AND month_start <= ? AND month_end >= ?
-         AND (day_start IS NULL OR day_start <= ?)
-         AND (day_end IS NULL OR day_end >= ?)
-       ORDER BY id DESC
-       LIMIT 1`
-    ).bind(row.account_id, row.location_line, month, month, day, day).first() as Record<string, any> | null;
-    if (seasonalRow) seasonalLine = seasonalRow.line as string;
-  }
+  const seasonalLine: string | null = seasonalRow ? seasonalRow.line as string : null;
 
   let publicLanguages: unknown = [];
   try { publicLanguages = row.languages ? JSON.parse(row.languages as string) : []; } catch { publicLanguages = []; }
   const publicLinks = parseStoredContributorLinks(row.links as string | null);
 
-  const [publicShelf, paymentAvailability, personalAccount] = await Promise.all([
-    getOrderableShelfSlug(env.DB, row.user_id as string | null).catch(error => {
-      if (/no such (?:table|column)/i.test(String(error))) return null;
-      throw error;
-    }),
-    publicPaymentAvailability(env, slug),
-    row.user_id ? orderablePersonalStore(env.DB, String(row.user_id)).catch(error => {
-      if (/no such (?:table|column)/i.test(String(error))) return null;
-      throw error;
-    }) : null,
-  ]);
-
   const effectivelyPublished = row.is_published === 1 || (!row.unpublished_at && hasPublishedArticle);
 
   // A person's page carries what they can take back, so no answer is kept (A4 review, finding 4).
-  return noStoreJson({
+  const response = noStoreJson({
     id: row.id,
     display_name: row.display_name,
     business_name: row.business_name ?? null,
@@ -28425,8 +29742,10 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
     // Pay shows for tea masters only; a page from before the family keeps its Pay.
     has_payment_methods: familyPageAllowsPay(familyPageTierOf(row.page_tier)) && paymentAvailability.hasAnyMethod,
     payment_accounts: familyPageAllowsPay(familyPageTierOf(row.page_tier)) ? paymentAvailability.accounts : [],
-    seasonal_line: seasonalLine, page_tier: familyPageTierOf(row.page_tier), tastings: await personTastings(env.DB, row.user_id as string | null, row.display_name as string | null, acknowledgementOpen(env)),
+    seasonal_line: seasonalLine, page_tier: familyPageTierOf(row.page_tier), tastings,
   });
+  response.headers.set('Server-Timing', marks.join(', '));
+  return response;
 };
 
 // Surface 3 / Lane F: "Selected by" on the public product page -- published
@@ -28722,6 +30041,15 @@ async function resolvePayAccess(
          FROM payment_share_links WHERE token = ? AND contributor_id = ?`
     ).bind(rawToken, contributor.id).first<PayShareLinkRow>();
   }
+  // An invoice's link asks for that invoice's money. Once the invoice is
+  // cancelled (void, and perhaps deleted after: only a void invoice can be)
+  // the link says so, and no longer hands out transfer details or an amount.
+  let cancelled = false;
+  if (link?.invoice_id) {
+    const state = await env.DB.prepare('SELECT status, deleted_at FROM invoices WHERE id = ? AND account_id = ?')
+      .bind(link.invoice_id, link.account_id).first<{ status: string | null; deleted_at: string | null }>();
+    cancelled = !state || Boolean(state.deleted_at) || state.status === 'Void';
+  }
   let grant: { id: string; status: 'pending' | 'approved' } | null = null;
   if (viewer) {
     grant = await env.DB.prepare(
@@ -28733,9 +30061,11 @@ async function resolvePayAccess(
     hasApprovedGrant: grant?.status === 'approved',
     hasValidLink: Boolean(link),
   });
-  const refusal = link?.invoice_id
-    ? checkoutPaymentRefusal((await loadCheckoutPaymentHolds(env, [link.invoice_id])).get(link.invoice_id))
-    : null;
+  const refusal = cancelled
+    ? { error: 'This order has been cancelled', code: 'invoice_void' }
+    : link?.invoice_id
+      ? checkoutPaymentRefusal((await loadCheckoutPaymentHolds(env, [link.invoice_id])).get(link.invoice_id))
+      : null;
   return { decision, link, grant, refusal };
 }
 
@@ -28759,12 +30089,22 @@ const handleGetPayAccess: Handler = async (request, env, params) => {
   const { decision, link, grant, refusal } = await resolvePayAccess(env, contributor, viewer, url.searchParams.get(PAY_LINK_PARAM));
   if (refusal) return json(refusal, 409);
 
-  let invoice: { invoice_number: string | null; customer_name: string | null; date: string | null; outstanding_usd: number; lines: PayLinkTeaLine[]; kept: boolean; yours_to_send: boolean; collection: { title: string; path: string } | null;
-    discount: { percent: number; amount_usd: number; subtotal_usd: number } | null; discount_editable: boolean } | null = null;
+  let invoice: { invoice_number: string | null; customer_name: string | null; date: string | null; sent: { at: string; tracking_number: string | null } | null; outstanding_usd: number; paid: boolean;
+    shipping_usd: number; total_usd: number; paid_usd: number; credit_usd: number; claims_pending: number; lines: PayLinkTeaLine[]; kept: boolean; yours_to_send: boolean; collection: { title: string; path: string } | null;
+    discount: { percent: number; amount_usd: number; subtotal_usd: number } | null; discount_editable: boolean; id?: string; deletable?: boolean } | null = null;
   if (link) {
     await env.DB.prepare(
       `UPDATE payment_share_links SET open_count = open_count + 1, last_opened_at = datetime('now') WHERE id = ?`
     ).bind(link.id).run();
+    // What happened to the invoice after it was sent: sendRecords.ts.
+    if (link.invoice_id) {
+      const invoiceId = link.invoice_id;
+      const bySender = await viewerIsSender(env, link.account_id, viewer?.userId ?? null, [contributor.user_id]);
+      await recordLinkSignal(env, {
+        accountId: link.account_id, link: { kind: 'invoice', invoiceId }, signal: 'opened',
+        viewerUserId: viewer?.userId ?? null, visitorKey: await visitorKey(request, viewer?.userId ?? null, link.id), bySender,
+      });
+    }
     if (viewer && viewer.userId !== contributor.user_id && grant?.status !== 'approved') {
       await env.DB.prepare(
         `INSERT INTO payment_access_grants (id, account_id, contributor_id, grantee_user_id, granted_via, invoice_id, status, approved_at)
@@ -28793,8 +30133,8 @@ const handleGetPayAccess: Handler = async (request, env, params) => {
           ? await sendsInvoice(env, link.account_id, ledgerInvoice.id, viewer.userId, contributor.user_id)
           : false;
         const discount = await readInvoiceDiscount(env, link.account_id, ledgerInvoice.id);
-        const written = await env.DB.prepare(`SELECT created_at FROM invoices WHERE id = ? AND account_id = ?`)
-          .bind(ledgerInvoice.id, link.account_id).first<{ created_at: string | null }>();
+        const written = await env.DB.prepare(`SELECT created_at, fulfilled_at, tracking_number FROM invoices WHERE id = ? AND account_id = ?`)
+          .bind(ledgerInvoice.id, link.account_id).first<{ created_at: string | null; fulfilled_at: string | null; tracking_number: string | null }>();
         // The collection these teas were chosen from, while its link is live.
         const collection = await env.DB.prepare(
           `SELECT c.title, cp.slug FROM invoices i
@@ -28806,11 +30146,29 @@ const handleGetPayAccess: Handler = async (request, env, params) => {
           invoice_number: ledgerInvoice.invoice_number,
           // Who it is to (first name only) and the day it was written; only this invoice's own link reaches here.
           customer_name: (ledgerInvoice.customer_name ?? '').trim().split(/\s+/)[0] || null, date: written?.created_at ?? null,
-          outstanding_usd: money.outstanding_usd, lines, kept, yours_to_send: yoursToSend,
+          // Once the order is sent, the link says so: the day and the carrier's number, for a buyer with no account.
+          sent: written?.fulfilled_at ? { at: written.fulfilled_at, tracking_number: written.tracking_number?.trim() || null } : null,
+          // Paid means money came and nothing is owed: a $0 invoice is not "paid".
+          outstanding_usd: money.outstanding_usd, paid: money.paid_usd > 0 && money.outstanding_usd <= 0, lines, kept, yours_to_send: yoursToSend,
+          // The sheet's own sums: teas and shipping make the total, and the
+          // total less what has come in is the amount the page asks for.
+          shipping_usd: ledgerInvoice.shipping_usd ?? 0, total_usd: money.total_usd,
+          paid_usd: money.paid_usd, credit_usd: money.credit_usd ?? 0,
+          // A report the buyer sent that the seller has not answered yet: the
+          // page says it is waiting, and does not offer "I've paid" again.
+          claims_pending: money.claims_pending,
           collection: collection ? { title: collection.title, path: `/c/${collection.slug}` } : null,
           // A discount the shop offered, and for the shop itself whether it can still change it.
           discount: discount?.percent ? { percent: discount.percent, amount_usd: discount.discount_usd, subtotal_usd: discount.subtotal_usd } : null,
           discount_editable: yoursToSend && Boolean(discount?.editable),
+          // The shop's own view: which invoice, and whether it can still be deleted
+          // (nothing paid or reported, not filled), the same rule as Everything sent.
+          ...(yoursToSend ? {
+            id: ledgerInvoice.id,
+            deletable: !['Void', 'Filled'].includes(String(ledgerInvoice.status || ''))
+              && String(ledgerInvoice.payment_status || 'unpaid') === 'unpaid'
+              && !(ledger.get(ledgerInvoice.id)?.paid_usd) && !(ledger.get(ledgerInvoice.id)?.claims_pending),
+          } : {}),
         };
       }
     }
@@ -28864,12 +30222,71 @@ const handleKeepPayInvoice: Handler = async (request, env, params) => {
   if (!contributor) return json({ error: 'Contributor not found' }, 404);
   const body = await request.json().catch(() => ({})) as { token?: unknown };
   const token = typeof body.token === 'string' ? body.token : null;
-  const { link } = await resolvePayAccess(env, contributor, auth, token);
+  const { link, refusal } = await resolvePayAccess(env, contributor, auth, token);
   if (!link?.invoice_id) return json({ error: 'This link has no invoice to keep' }, 404);
+  // The page of a cancelled invoice no longer opens, so there is nothing on it to save.
+  if (refusal?.code === 'invoice_void') return json(refusal, 409);
   const kept = await keepInvoiceForUser(env, link.account_id, link.invoice_id, auth, link.id, contributor.user_id);
   if (!kept.ok) return json({ error: kept.error, ...(kept.code ? { code: kept.code } : {}) }, kept.status);
-  return json({ ok: true, invoice_id: link.invoice_id, already: kept.already });
+  const keptTeas = await keptTeasOfInvoice(env, link.account_id, link.invoice_id);
+  // A new account with no name takes the first name the invoice was written to.
+  const name = kept.already ? null : await nameKeeperFromInvoice(env, link.account_id, link.invoice_id, auth.userId);
+  return json({ ok: true, invoice_id: link.invoice_id, already: kept.already, ...keptTeas, ...(name ? { name } : {}) });
 };
+
+// POST /api/public/people/:slug/pay-access/paid { token }
+// "I've paid" on an invoice's pay link (Adrian picked it, 2026-11-29): the
+// buyer says the money is sent, with no account. Only a holder of this
+// invoice's own link reaches it. It writes a report and nothing else, the
+// same claim the order page makes (createCustomerPaymentClaim), and a second
+// tap while one is waiting is the same report, not another.
+const handlePayLinkPaymentClaim: Handler = async (request, env, params, executionCtx) => {
+  const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+  if (!checkRateLimit(`payclaim:${ip}`, 6, 600000)) {
+    return restError(429, 'Too many payment reports. Try again shortly.', 'rate_limited');
+  }
+  const contributor = await loadPayContributor(env, params.slug);
+  if (!contributor) return json({ error: 'Not found' }, 404);
+  const body = await request.json().catch(() => ({})) as { token?: unknown };
+  const token = typeof body.token === 'string' ? body.token : null;
+  const viewer = await optionalAuthenticatedUser(request, env);
+  const { link } = await resolvePayAccess(env, contributor, viewer, token);
+  if (!link?.invoice_id) return json({ error: 'Not found' }, 404);
+  // The shop that sent it records money it sees arrive from Sales, not here.
+  if (viewer && await sendsInvoice(env, link.account_id, link.invoice_id, viewer.userId, contributor.user_id)) {
+    return json({ error: 'This is your own invoice', code: 'own_invoice' }, 403);
+  }
+  const invoice = await loadLedgerInvoice(env, link.invoice_id, link.account_id);
+  if (!invoice) return json({ error: 'Not found' }, 404);
+  const ledger = await loadInvoiceLedgerTotals(env, [invoice.id]);
+  if ((ledger.get(invoice.id)?.claims_pending ?? 0) > 0) return json({ already: true, claims_pending: ledger.get(invoice.id)?.claims_pending ?? 1 });
+  return createCustomerPaymentClaim(env, invoice, {}, {
+    name: viewer?.name || invoice.customer_name,
+    contact: viewer?.email ?? null,
+  }, executionCtx);
+};
+
+// Who may change an invoice from its own pay link: the same people Manage
+// lets do it there (requireBundle('sell')), reached without an account
+// header. The person the invoice names as its seller or payee, the page's own
+// contributor, the shop's owner, and staff who hold Sell. Being some other
+// member of the shop is not enough.
+async function sellsPayLinkInvoice(
+  env: Env, link: PayShareLinkRow, userId: string, contributorUserId: string | null,
+): Promise<boolean> {
+  if (!link.invoice_id) return false;
+  if (contributorUserId && contributorUserId === userId) return true;
+  const named = await env.DB.prepare(
+    `SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND (sold_by_user_id = ? OR payment_recipient_user_id = ?)`
+  ).bind(link.invoice_id, link.account_id, userId, userId).first();
+  if (named) return true;
+  const member = await env.DB.prepare(
+    `SELECT am.role, am.permissions, a.kind FROM account_members am JOIN accounts a ON a.id = am.account_id
+      WHERE am.account_id = ? AND am.user_id = ? AND am.status = 'active'`
+  ).bind(link.account_id, userId).first<{ role: 'owner' | 'staff' | 'viewer'; permissions: string | null; kind: string | null }>();
+  if (!member) return false;
+  return resolveBundles(member.role, (member.kind || 'location') as 'platform' | 'location' | 'master', member.permissions).includes('sell');
+}
 
 // POST /api/public/people/:slug/pay-access/discount { token, percent }
 // The shop's own view of an invoice's pay sheet offers a percent off
@@ -28883,7 +30300,7 @@ const handleSetPayInvoiceDiscount: Handler = async (request, env, params) => {
   const token = typeof body.token === 'string' ? body.token : null;
   const { link } = await resolvePayAccess(env, contributor, auth, token);
   if (!link?.invoice_id) return json({ error: 'This link has no invoice' }, 404);
-  if (!await sendsInvoice(env, link.account_id, link.invoice_id, auth.userId, contributor.user_id)) {
+  if (!await sellsPayLinkInvoice(env, link, auth.userId, contributor.user_id)) {
     return json({ error: 'Only the shop that sent this invoice can offer a discount' }, 403);
   }
   const percent = discountPercent(body.percent);
@@ -28897,6 +30314,32 @@ const handleSetPayInvoiceDiscount: Handler = async (request, env, params) => {
   return json({ ok: true, percent, discount_usd: written.discount_usd, total_usd: written.total_usd });
 };
 
+// POST /api/public/people/:slug/pay-access/mark-paid { token, request_id }
+// The shop that sent an invoice, signed in on its own pay link, marks it paid
+// in one tap: the same settle as Manage, in the invoice's own account.
+const handleMarkPayInvoicePaid: Handler = async (request, env, params, executionCtx) => {
+  const auth = await requireAuthenticatedUser(request, env);
+  if ('error' in auth) return auth.error;
+  const contributor = await loadPayContributor(env, params.slug);
+  if (!contributor) return json({ error: 'Contributor not found' }, 404);
+  const body = await request.json().catch(() => ({})) as Record<string, unknown>;
+  const token = typeof body.token === 'string' ? body.token : null;
+  const { link } = await resolvePayAccess(env, contributor, auth, token);
+  if (!link?.invoice_id) return json({ error: 'This link has no invoice' }, 404);
+  if (!await sellsPayLinkInvoice(env, link, auth.userId, contributor.user_id)) {
+    return json({ error: 'Only the shop that sent this invoice can mark it paid' }, 403);
+  }
+  const member = await env.DB.prepare(
+    `SELECT role FROM account_members WHERE account_id = ? AND user_id = ? AND status = 'active'`
+  ).bind(link.account_id, auth.userId).first<{ role: string }>();
+  const ctx: AccountCtx = {
+    accountId: link.account_id, userId: auth.userId, email: auth.email, name: auth.name,
+    role: member?.role === 'owner' || contributor.user_id === auth.userId ? 'owner' : 'staff',
+    bundles: [], isPlatform: false,
+  };
+  return settleInvoiceAsPaid(env, ctx, link.invoice_id, body, executionCtx);
+};
+
 function openPayShareUrl(env: Env, slug: string, token: string): string {
   return withShareToken(buildPayUrl(env, slug, null, 0, null, null), token);
 }
@@ -28906,7 +30349,11 @@ function openPayShareUrl(env: Env, slug: string, token: string): string {
 // open share link if one has been minted.
 const handleListMyPayAccess: Handler = async (request, env) => {
   const owned = await requireOwnContributor(request, env);
-  if ('error' in owned) return owned.error;
+  // No public profile means nobody has asked and there is no link: an empty table, not an error.
+  if ('error' in owned) {
+    if (owned.error.status === 409) return json({ pending: [], approved: [], share_link: null });
+    return owned.error;
+  }
   const [grants, link] = await Promise.all([
     env.DB.prepare(
       `SELECT g.id, g.status, g.granted_via, g.invoice_id, g.requested_at, g.approved_at,
@@ -30344,6 +31791,8 @@ const handleGetPublicCollection: Handler = async (_request, env, params) => {
   if (!collection || collection.status === 'archived') {
     return json({ error: 'No longer available' }, 410);
   }
+  // The maker's own page, only while it is published (the people-page rule), so their name can open it.
+  const curatorPage = await publishedPageOf(env.DB, collection.curator_user_id as string | null);
 
   // Account for WhatsApp deep link.
   const account = await env.DB.prepare(
@@ -30392,7 +31841,9 @@ const handleGetPublicCollection: Handler = async (_request, env, params) => {
       // The shop's photos ride along so the link looks like the shop. A tea's
       // shop address is given only when the tea is on the shop's shelf; a
       // private tea stays private.
-      const { additional_images, product_slug, in_shop, lore, terroir, processing_notes, mood, experience, cultivar, tasting, variant_name, ...rest } = i;
+      // How much is on the shelf stays with the shop: the link says only
+      // whether a tea can be had (out_of_stock), never the grams or pieces.
+      const { additional_images, product_slug, in_shop, lore, terroir, processing_notes, mood, experience, cultivar, tasting, variant_name, stock_grams: _grams, quantity_units: _pieces, ...rest } = i;
       return {
         ...rest,
         ...linkTeaDetail({ lore, terroir, processing_notes, mood, experience, cultivar, tasting, variant_name }),
@@ -30412,6 +31863,7 @@ const handleGetPublicCollection: Handler = async (_request, env, params) => {
       curator_display_name: collection.curator_user_id
         ? (collection.curator_display_name || collection.curator_user_name || null)
         : null,
+      curator_slug: curatorPage?.slug ?? null,
     },
     items: visibleItems,
     account: account ? { name: account.name, slug: account.slug ?? null, whatsapp_number: account.whatsapp_number } : null,
@@ -30420,15 +31872,107 @@ const handleGetPublicCollection: Handler = async (_request, env, params) => {
 };
 
 // Public — increment view_count (sessionStorage-guarded client call).
-const handlePublicCollectionView: Handler = async (_request, env, params) => {
+const handlePublicCollectionView: Handler = async (request, env, params) => {
   const pub = await env.DB.prepare(
-    `SELECT id, unpublished_at FROM collection_publications WHERE slug = ?`
-  ).bind(params.slug).first();
+    `SELECT cp.id, cp.unpublished_at, cp.target_type, cp.created_by_user_id, c.account_id
+       FROM collection_publications cp JOIN collections c ON c.id = cp.collection_id WHERE cp.slug = ?`
+  ).bind(params.slug).first<Record<string, any>>();
   if (!pub || pub.unpublished_at) return json({ ok: false }, 404);
   await env.DB.prepare(
     `UPDATE collection_publications SET view_count = view_count + 1 WHERE id = ?`
   ).bind(pub.id).run();
+  // A link sent to someone records who opened it and when (sendRecords.ts); the public shop's own shelf does not.
+  if (pub.target_type !== 'shop' && pub.target_type !== 'store') {
+    const viewer = await optionalAuthenticatedUser(request, env);
+    await recordLinkSignal(env, {
+      accountId: String(pub.account_id), link: { kind: 'collection', publicationId: String(pub.id) }, signal: 'opened',
+      viewerUserId: viewer?.userId ?? null, visitorKey: await visitorKey(request, viewer?.userId ?? null, String(pub.id)),
+      bySender: await viewerIsSender(env, String(pub.account_id), viewer?.userId ?? null, [pub.created_by_user_id]),
+    });
+  }
   return json({ ok: true });
+};
+
+// Public — a tea on a sent link was opened (sendRecords.ts). The page sends
+// which link it is on and the tea; the worker checks the tea is on that link
+// and never answers anything but ok, so it tells a stranger nothing.
+const handlePublicLinkTeaOpened: Handler = async (request, env) => {
+  const body = await request.json().catch(() => null) as Record<string, unknown> | null;
+  const str = (v: unknown, max = 200) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, max) : null);
+  const tea = str(body?.tea, 120);
+  if (!body || !tea) return json({ ok: true });
+  const viewer = await optionalAuthenticatedUser(request, env);
+  if (body.kind === 'collection') {
+    const slug = str(body.slug);
+    if (!slug) return json({ ok: true });
+    const pub = await env.DB.prepare(
+      `SELECT cp.id, cp.created_by_user_id, cp.target_type, c.account_id
+         FROM collection_publications cp JOIN collections c ON c.id = cp.collection_id
+         JOIN collection_items ci ON ci.collection_id = c.id AND ci.product_id = ?
+        WHERE cp.slug = ? AND cp.unpublished_at IS NULL`
+    ).bind(tea, slug).first<Record<string, any>>();
+    if (!pub || pub.target_type === 'shop' || pub.target_type === 'store') return json({ ok: true });
+    await recordLinkSignal(env, {
+      accountId: String(pub.account_id), link: { kind: 'collection', publicationId: String(pub.id) }, signal: 'tea_opened', productId: tea,
+      viewerUserId: viewer?.userId ?? null, visitorKey: await visitorKey(request, viewer?.userId ?? null, String(pub.id)),
+      bySender: await viewerIsSender(env, String(pub.account_id), viewer?.userId ?? null, [pub.created_by_user_id]),
+    });
+    return json({ ok: true });
+  }
+  if (body.kind === 'invoice') {
+    const token = str(body.t, 200);
+    if (!isShareTokenShaped(token)) return json({ ok: true });
+    const link = await env.DB.prepare(
+      `SELECT l.id, l.account_id, l.invoice_id, c.user_id AS contributor_user_id
+         FROM payment_share_links l JOIN contributors c ON c.id = l.contributor_id
+        WHERE l.token = ? AND l.invoice_id IS NOT NULL`
+    ).bind(token).first<Record<string, any>>();
+    if (!link) return json({ ok: true });
+    // The pay page names a second line of the same tea invoice-line-N, in the order the lines were written.
+    let productId: string | null = tea;
+    const lineIndex = /^invoice-line-(\d+)$/.exec(tea);
+    if (lineIndex) {
+      const lines = await loadPayLinkTeaLines(env, String(link.invoice_id), String(link.account_id));
+      productId = lines[Number(lineIndex[1])]?.product_id ?? null;
+    } else {
+      const on = await env.DB.prepare('SELECT 1 FROM invoice_line_items WHERE invoice_id = ? AND product_id = ? LIMIT 1')
+        .bind(link.invoice_id, tea).first();
+      if (!on) productId = null;
+    }
+    if (!productId) return json({ ok: true });
+    await recordLinkSignal(env, {
+      accountId: String(link.account_id), link: { kind: 'invoice', invoiceId: String(link.invoice_id) }, signal: 'tea_opened', productId,
+      viewerUserId: viewer?.userId ?? null, visitorKey: await visitorKey(request, viewer?.userId ?? null, String(link.id)),
+      bySender: await viewerIsSender(env, String(link.account_id), viewer?.userId ?? null, [link.contributor_user_id]),
+    });
+  }
+  return json({ ok: true });
+};
+
+// Manage — every invoice and collection link sent, and what happened to each (sendRecords.ts).
+const handleListSends: Handler = async (request, env) => {
+  const ctx = await requireBundle(request, env, 'sell');
+  if ('error' in ctx) return ctx.error;
+  const url = new URL(request.url);
+  const kind = url.searchParams.get('kind');
+  const sends = await listSends(env, ctx.accountId, {
+    kind: kind === 'invoice' || kind === 'collection' ? kind : undefined,
+    limit: Number(url.searchParams.get('limit')) || 50,
+    customer: url.searchParams.get('q'),
+  });
+  return json({ sends });
+};
+
+const handleGetSend: Handler = async (request, env, params) => {
+  const ctx = await requireBundle(request, env, 'sell');
+  if ('error' in ctx) return ctx.error;
+  const record = params.kind === 'invoice'
+    ? await invoiceSendRecord(env, ctx.accountId, params.id)
+    : params.kind === 'collection'
+      ? await collectionSendRecord(env, ctx.accountId, params.id)
+      : null;
+  if (!record) return json({ error: 'Not found' }, 404);
+  return json(record);
 };
 
 // ── Saved collections — a logged-in user's shelf of collections they've been
@@ -30499,10 +32043,12 @@ const handleListMyCollections: Handler = async (request, env) => {
   const list = (rows.results ?? []) as any[];
   const ids = list.map(r => r.id);
   const thumbMap = new Map<string, string[]>();
+  // What each one holds, so the Save picker can tick the collections a tea is already in.
+  const productMap = new Map<string, string[]>();
   if (ids.length) {
     const placeholders = ids.map(() => '?').join(',');
     const thumbRows = await env.DB.prepare(
-      `SELECT ci.collection_id, p.image_url
+      `SELECT ci.collection_id, ci.product_id, p.image_url
          FROM collection_items ci JOIN products p ON p.id = ci.product_id
         WHERE ci.collection_id IN (${placeholders})
         ORDER BY ci.collection_id, ci.position`
@@ -30510,6 +32056,7 @@ const handleListMyCollections: Handler = async (request, env) => {
     for (const r of (thumbRows.results ?? []) as any[]) {
       const arr = thumbMap.get(r.collection_id) ?? [];
       if (arr.length < 3 && r.image_url) { arr.push(r.image_url); thumbMap.set(r.collection_id, arr); }
+      productMap.set(r.collection_id, [...(productMap.get(r.collection_id) ?? []), r.product_id]);
     }
   }
 
@@ -30526,6 +32073,7 @@ const handleListMyCollections: Handler = async (request, env) => {
         ? (r.curator_display_name || r.curator_user_name || null) : null,
       item_count: r.item_count,
       thumbnails: thumbMap.get(r.id) ?? [],
+      product_ids: productMap.get(r.id) ?? [],
     })),
   });
 };
@@ -30660,6 +32208,67 @@ const handleMakeCollection: Handler = async (request, env) => {
   return json({ id, slug, item_count: teas.length, left_out: wanted.length - teas.length }, 201);
 };
 
+// A collection its maker may still change: one they made, on their shelf, not taken down.
+async function loadMadeCollection(request: Request, env: Env, collectionId: string): Promise<{ error: Response } | { userId: string; accountId: string }> {
+  const authErr = await requireAuth(request, env);
+  if (authErr) return { error: authErr };
+  const claims = parseToken(isAuthed(request)!);
+  if (!claims) return { error: json({ error: 'Invalid token' }, 401) };
+  const row = await env.DB.prepare(
+    `SELECT c.account_id, c.curator_user_id,
+            EXISTS (SELECT 1 FROM saved_collections sc WHERE sc.collection_id = c.id AND sc.user_id = ? AND sc.source = 'made') AS made
+       FROM collections c WHERE c.id = ? AND c.status != 'archived'`
+  ).bind(claims.sub, collectionId).first() as { account_id: string; curator_user_id: string | null; made: number } | null;
+  if (!row) return { error: json({ error: 'Collection not found' }, 404) };
+  if (row.curator_user_id !== claims.sub || !row.made) return { error: json({ error: 'Only the person who made this collection can change it' }, 403) };
+  return { userId: claims.sub, accountId: row.account_id };
+}
+
+// POST /api/me/collections/:id/items { product_id } — the maker puts one more shop
+// tea in a collection they made (the Save tile's picker). Adding a tea that is
+// already there changes nothing. The price stays blank, so the shop's own applies.
+const handleAddMadeCollectionItem: Handler = async (request, env, params) => {
+  const made = await loadMadeCollection(request, env, params.id);
+  if ('error' in made) return made.error;
+  const body = await request.json().catch(() => ({})) as { product_id?: unknown };
+  const productId = typeof body.product_id === 'string' ? body.product_id : '';
+  if (!productId) return json({ error: 'product_id required' }, 400);
+
+  const product = await env.DB.prepare(
+    `SELECT p.account_id FROM products p WHERE p.id = ? AND ${PUBLIC_REQUEST_PRODUCT}`
+  ).bind(productId).first() as { account_id: string } | null;
+  if (!product) return json({ error: 'This tea is not in the shop now' }, 404);
+  if (product.account_id !== made.accountId) return json({ error: 'Make a collection from one shop at a time' }, 400);
+
+  const held = await env.DB.prepare(
+    `SELECT COUNT(*) AS n, COALESCE(MAX(position), 0) AS last, COALESCE(SUM(product_id = ?), 0) AS has
+       FROM collection_items WHERE collection_id = ?`
+  ).bind(productId, params.id).first() as { n: number; last: number; has: number };
+  if (held.has) return json({ ok: true, added: false, item_count: held.n });
+  if (held.n >= MADE_COLLECTION_MAX_TEAS) return json({ error: `A collection holds up to ${MADE_COLLECTION_MAX_TEAS} teas` }, 400);
+
+  const now = new Date().toISOString();
+  await env.DB.batch([
+    env.DB.prepare(
+      `INSERT OR IGNORE INTO collection_items (id, collection_id, product_id, position, recommended_quantity, recommended_price_usd)
+       VALUES (?, ?, ?, ?, NULL, NULL)`
+    ).bind(newId('ci'), params.id, productId, held.last + 1),
+    env.DB.prepare(`UPDATE collections SET updated_at = ? WHERE id = ?`).bind(now, params.id),
+  ]);
+  return json({ ok: true, added: true, item_count: held.n + 1 }, 201);
+};
+
+// DELETE /api/me/collections/:id/items/:productId — the maker takes a tea out again.
+const handleRemoveMadeCollectionItem: Handler = async (request, env, params) => {
+  const made = await loadMadeCollection(request, env, params.id);
+  if ('error' in made) return made.error;
+  await env.DB.batch([
+    env.DB.prepare(`DELETE FROM collection_items WHERE collection_id = ? AND product_id = ?`).bind(params.id, params.productId),
+    env.DB.prepare(`UPDATE collections SET updated_at = ? WHERE id = ?`).bind(new Date().toISOString(), params.id),
+  ]);
+  return json({ ok: true });
+};
+
 // Public — recipient confirms their picks from a collection. No auth; link-gated
 // by slug. Creates a DRAFT invoice in the owning account, scoped via the
 // collection's account_id, so the operator reviews + sends it from Orders.
@@ -30691,12 +32300,12 @@ const handleConfirmCollectionPicks: Handler = async (request, env, params) => {
   if (!coll || coll.status === 'archived') return json({ error: 'No longer available' }, 410);
   const accountId = coll.account_id;
 
-  const body = await request.json() as {
+  const body = (await request.json().catch(() => null) ?? {}) as {
     picks?: Array<{ item_id?: string; quantity?: number | string; note?: string }>;
     contact_name?: string;
     contact_phone?: string;
   };
-  const picks = Array.isArray(body.picks) ? body.picks : [];
+  const picks = Array.isArray(body.picks) ? body.picks.filter(pick => pick && typeof pick === 'object') : [];
   if (picks.length === 0) return json({ error: 'No picks submitted' }, 400);
 
   // Resolve the recipient. Person/tag publications snapshot recipients_json as
@@ -30955,8 +32564,9 @@ const handleNetworkCatalog: Handler = async (request, env) => {
   // Build exchange rate map: currency -> rate_to_usd (i.e. 1 unit = N USD)
   const rates = new Map<string, number>();
   for (const r of ratesResult.results as any[]) {
-    rates.set(r.currency as string, r.rate_to_usd as number);
+    rates.set(canonicalCurrency(r.currency as string) ?? '', r.rate_to_usd as number);
   }
+  rates.set('USD', 1);
 
   const tierDefaultMargin: number = (tierDefaultResult.results[0] as any)?.default_margin_pct ?? 50;
 
@@ -31010,9 +32620,9 @@ const handleNetworkCatalog: Handler = async (request, env) => {
     // Currency conversion helper: convert an amount from fromCurrency to toCurrency via USD.
     // Returns null when a required rate is missing.
     const convert = (amount: number, fromCurrency: string, toCurrency: string): number | null => {
-      if (fromCurrency === toCurrency) return amount;
-      const fromRate = rates.get(fromCurrency); // units per USD
-      const toRate   = rates.get(toCurrency);   // units per USD
+      if (amount === 0 || wholesaleCurrenciesMatch(fromCurrency, toCurrency)) return amount;
+      const fromRate = rates.get(canonicalCurrency(fromCurrency) ?? '');
+      const toRate = rates.get(canonicalCurrency(toCurrency) ?? '');
       if (!fromRate || !toRate) return null;
       return (amount / fromRate) * toRate;
     };
@@ -31021,53 +32631,32 @@ const handleNetworkCatalog: Handler = async (request, env) => {
     let wholesalePricePerGramCaller: number | null = null;
     let fxUnavailable = false;
 
-    // Resolve the curator's retail per gram in the curator's display currency.
+    // A fixed retail price already has a unit. A cost-derived quote needs
+    // both the recorded quantity and the currency the supplier was paid in.
     if (p.curator_fixed_retail_usd != null) {
-      // fixed_retail_price_usd is already per-gram in USD. Convert to curator's currency.
-      const inCuratorCurrency = convert(p.curator_fixed_retail_usd as number, 'USD', curatorCurrency);
-      if (inCuratorCurrency === null) {
-        retailPricePerGramCurator = p.curator_fixed_retail_usd as number;
-        fxUnavailable = true;
-      } else {
-        retailPricePerGramCurator = inCuratorCurrency;
-      }
-    } else if (p.curator_cost_amount != null && p.curator_cost_amount > 0) {
-      // Cost-based: cost_per_gram (in cost_currency) * markup → retail in cost_currency.
-      // Then convert to curator currency for display. cost_amount is the total
-      // cost for quantity_purchased, the same shape addPricingFields divides
-      // out for the shop's own catalogue, so this must divide by it too before
-      // the markup is applied. A cake bought for 1,200 CNY as 2,000 g of leaf
-      // costs 0.6 CNY a gram, not 1,200: skipping the division here once
-      // quoted a network listing at 2,000 times its real price.
-      const costCurrency = (p.curator_cost_currency as string) || 'USD';
-      const markup = (p.curator_markup_multiplier as number) ?? CURATOR_FALLBACK_MARKUP;
+      retailPricePerGramCurator = convert(p.curator_fixed_retail_usd, 'USD', curatorCurrency);
+      fxUnavailable = retailPricePerGramCurator === null;
+    } else {
+      const costAmount = p.curator_cost_amount as number | null;
+      const costCurrency = p.curator_cost_currency as string | null;
       const quantityPurchased = p.curator_quantity_purchased as number | null;
-      // No recorded quantity means no honest per-gram cost to derive from;
-      // leave the price null rather than treating the total cost as per-gram.
-      if (quantityPurchased && quantityPurchased > 0) {
-        const costPerGramInCostCurrency = (p.curator_cost_amount as number) / quantityPurchased;
-        const retailInCostCurrency = costPerGramInCostCurrency * markup;
-        const converted = convert(retailInCostCurrency, costCurrency, curatorCurrency);
-        if (converted === null) {
-          retailPricePerGramCurator = retailInCostCurrency;
-          fxUnavailable = true;
-        } else {
-          retailPricePerGramCurator = converted;
+      if (costAmount != null && costAmount >= 0 && quantityPurchased && quantityPurchased > 0) {
+        if (costAmount === 0) {
+          // The recorded cost is a gift or sample. Zero does not need a rate.
+          retailPricePerGramCurator = 0;
+        } else if (costCurrency && !isUnrecordedCurrency(costCurrency)) {
+          const markup = (p.curator_markup_multiplier as number) ?? CURATOR_FALLBACK_MARKUP;
+          const retailInCostCurrency = (costAmount / quantityPurchased) * markup;
+          retailPricePerGramCurator = convert(retailInCostCurrency, costCurrency, curatorCurrency);
+          fxUnavailable = retailPricePerGramCurator === null;
         }
       }
     }
 
-    // Compute the caller's effective wholesale once retail is known.
-    //   wholesale = retail_in_curator_currency * (marginPct / 100)  → convert to caller currency
     if (retailPricePerGramCurator !== null) {
       const wholesaleInCuratorCurrency = retailPricePerGramCurator * (marginPct / 100);
-      const converted = convert(wholesaleInCuratorCurrency, curatorCurrency, callerCurrency);
-      if (converted === null) {
-        fxUnavailable = true;
-        wholesalePricePerGramCaller = wholesaleInCuratorCurrency;
-      } else {
-        wholesalePricePerGramCaller = converted;
-      }
+      wholesalePricePerGramCaller = convert(wholesaleInCuratorCurrency, curatorCurrency, callerCurrency);
+      fxUnavailable = wholesalePricePerGramCaller === null;
     }
 
     return {
@@ -31892,25 +33481,6 @@ async function loadWholesaleOrder(
   return { order };
 }
 
-// Helper: recompute subtotal_amount + total_amount from current line items.
-// Called after add/edit/remove items in a draft. Doesn't touch shipping_amount
-// (set by supplier on confirm).
-async function rebuildOrderTotals(env: Env, orderId: string, currency: string): Promise<{ subtotal: number; total: number }> {
-  const sumRow = await env.DB.prepare(
-    `SELECT COALESCE(SUM(line_total), 0) AS subtotal
-     FROM wholesale_order_items WHERE order_id = ?`
-  ).bind(orderId).first() as { subtotal: number };
-  const subtotal = Number(sumRow.subtotal || 0);
-  // total = subtotal + shipping_amount; we don't know shipping yet so keep
-  // total = subtotal until supplier confirms with a freight quote.
-  await env.DB.prepare(
-    `UPDATE wholesale_orders
-     SET subtotal_amount = ?, total_amount = ?, currency = ?, updated_at = datetime('now')
-     WHERE id = ?`
-  ).bind(subtotal, subtotal, currency, orderId).run();
-  return { subtotal, total: subtotal };
-}
-
 // POST /api/wholesale/orders
 // Body: {
 //   supplier_account_id: string,
@@ -31935,8 +33505,8 @@ const handleCreateWholesaleOrder: Handler = async (request, env) => {
     return json({ error: "You can't place a wholesale order with yourself." }, 400);
   }
 
-  const currency = typeof body.currency === 'string' ? body.currency.trim().toUpperCase() : '';
-  if (!currency) return json({ error: 'currency required' }, 400);
+  const currency = typeof body.currency === 'string' ? body.currency.trim() : '';
+  if (isUnrecordedCurrency(currency)) return json({ error: 'currency required' }, 400);
 
   // Verify supplier exists and isn't suspended
   const supplier = await env.DB.prepare(
@@ -31959,23 +33529,30 @@ const handleCreateWholesaleOrder: Handler = async (request, env) => {
   for (const it of items) {
     if (typeof it.supplier_listing_id !== 'string') return json({ error: 'item.supplier_listing_id required' }, 400);
     const grams = Number(it.grams);
-    const unitPrice = Number(it.unit_price_amount);
+    const unitPrice = it.unit_price_amount == null || String(it.unit_price_amount).trim() === ''
+      ? NaN : Number(it.unit_price_amount);
     if (!isFinite(grams) || grams <= 0) return json({ error: 'item.grams must be > 0' }, 400);
     if (!isFinite(unitPrice) || unitPrice < 0) return json({ error: 'item.unit_price_amount must be >= 0' }, 400);
-    const unitCur = typeof it.unit_price_currency === 'string' ? it.unit_price_currency.trim().toUpperCase() : '';
-    if (!unitCur) return json({ error: 'item.unit_price_currency required' }, 400);
+    const unitCur = typeof it.unit_price_currency === 'string' ? it.unit_price_currency.trim() : '';
+    if (!wholesaleCurrenciesMatch(unitCur, currency)) {
+      return json({ error: 'Every wholesale item must use the order currency.' }, 400);
+    }
+    const lineTotal = wholesaleLineTotal(grams, unitPrice);
+    if (!Number.isFinite(lineTotal)) return json({ error: 'Wholesale line amount is too large.' }, 400);
 
     const listing = await env.DB.prepare(
       `SELECT l.id, l.account_id, l.profile_id, l.status,
+              (SELECT type FROM tea_profiles WHERE id = l.profile_id) AS profile_type,
               EXISTS(SELECT 1 FROM products p
                 WHERE p.id = l.legacy_product_id AND p.account_id = l.account_id
                  AND ${INWARD_ORDERS_PAUSED_SQL}) AS orders_paused
        FROM product_listings l WHERE l.id = ?`
-    ).bind(it.supplier_listing_id).first() as { id: string; account_id: string; profile_id: string; status: string; orders_paused?: number } | null;
+    ).bind(it.supplier_listing_id).first() as { id: string; account_id: string; profile_id: string; status: string; profile_type: string | null; orders_paused?: number } | null;
     if (!listing) return json({ error: `item.supplier_listing_id '${it.supplier_listing_id}' not found` }, 404);
     if (listing.account_id !== supplierAccountId) {
       return json({ error: `item.supplier_listing_id '${it.supplier_listing_id}' does not belong to this supplier` }, 400);
     }
+    if (listing.profile_type === 'Teaware') return json({ error: 'Wholesale orders use tea by weight.' }, 400);
     if (listing.orders_paused) return json({ error: 'Ordering is paused while this tea is counted.' }, 409);
     if (listing.status !== 'active') {
       return json({ error: `Supplier listing '${it.supplier_listing_id}' is not active` }, 400);
@@ -31986,9 +33563,12 @@ const handleCreateWholesaleOrder: Handler = async (request, env) => {
       grams,
       unit_price_amount: unitPrice,
       unit_price_currency: unitCur,
-      line_total: grams * unitPrice,
+      line_total: lineTotal,
     });
   }
+
+  const subtotal = validatedItems.reduce((sum, item) => sum + item.line_total, 0);
+  if (!Number.isFinite(subtotal)) return json({ error: 'Wholesale subtotal is too large.' }, 400);
 
   // Insert order + items in one batch
   const orderId = crypto.randomUUID().replace(/-/g, '').slice(0, 32);
@@ -31996,11 +33576,12 @@ const handleCreateWholesaleOrder: Handler = async (request, env) => {
     env.DB.prepare(
       `INSERT INTO wholesale_orders
          (id, supplier_account_id, buyer_account_id, status, currency,
-          shipping_address, buyer_notes)
-       VALUES (?, ?, ?, 'draft', ?, ?, ?)`
+          shipping_address, buyer_notes, subtotal_amount, total_amount)
+       VALUES (?, ?, ?, 'draft', ?, ?, ?, ?, ?)`
     ).bind(orderId, supplierAccountId, buyerAccountId, currency,
            typeof body.shipping_address === 'string' ? body.shipping_address : null,
-           typeof body.buyer_notes === 'string' ? body.buyer_notes : null),
+           typeof body.buyer_notes === 'string' ? body.buyer_notes : null,
+           validatedItems.length ? subtotal : null, validatedItems.length ? subtotal : null),
     ...validatedItems.map(it =>
       env.DB.prepare(
         `INSERT INTO wholesale_order_items
@@ -32013,10 +33594,6 @@ const handleCreateWholesaleOrder: Handler = async (request, env) => {
   ];
   await env.DB.batch(stmts);
 
-  if (validatedItems.length > 0) {
-    await rebuildOrderTotals(env, orderId, currency);
-  }
-
   await logPlatformAction(
     env, 'wholesale.created', userId, email, 'wholesale_order', orderId,
     { supplier_account_id: supplierAccountId, currency, item_count: validatedItems.length }
@@ -32026,7 +33603,7 @@ const handleCreateWholesaleOrder: Handler = async (request, env) => {
 };
 
 // PUT /api/wholesale/orders/:id
-// Body: { shipping_address?, buyer_notes?, items? }
+// Body: { shipping_address?, buyer_notes?, currency?, items? }
 // Buyer edits a draft (or replied) order. Supplier may also edit confirmed-state
 // fields (carrier, tracking) via the transition endpoint, not here.
 // If items[] is provided, it REPLACES all current items (cleaner than per-item
@@ -32083,6 +33660,9 @@ const handleUpdateWholesaleOrder: Handler = async (request, env, params) => {
       return json({ error: 'Order limited to 30 items.' }, 400);
     }
 
+    const currency = typeof body.currency === 'string' ? body.currency.trim() : order.currency;
+    if (isUnrecordedCurrency(currency)) return json({ error: 'currency required' }, 400);
+
     type ValidatedItem = {
       supplier_listing_id: string;
       profile_id: string;
@@ -32095,23 +33675,30 @@ const handleUpdateWholesaleOrder: Handler = async (request, env, params) => {
     for (const it of body.items) {
       if (typeof it.supplier_listing_id !== 'string') return json({ error: 'item.supplier_listing_id required' }, 400);
       const grams = Number(it.grams);
-      const unitPrice = Number(it.unit_price_amount);
+      const unitPrice = it.unit_price_amount == null || String(it.unit_price_amount).trim() === ''
+        ? NaN : Number(it.unit_price_amount);
       if (!isFinite(grams) || grams <= 0) return json({ error: 'item.grams must be > 0' }, 400);
       if (!isFinite(unitPrice) || unitPrice < 0) return json({ error: 'item.unit_price_amount must be >= 0' }, 400);
-      const unitCur = typeof it.unit_price_currency === 'string' ? it.unit_price_currency.trim().toUpperCase() : '';
-      if (!unitCur) return json({ error: 'item.unit_price_currency required' }, 400);
+      const unitCur = typeof it.unit_price_currency === 'string' ? it.unit_price_currency.trim() : '';
+      if (!wholesaleCurrenciesMatch(unitCur, currency)) {
+        return json({ error: 'Every wholesale item must use the order currency.' }, 400);
+      }
+      const lineTotal = wholesaleLineTotal(grams, unitPrice);
+      if (!Number.isFinite(lineTotal)) return json({ error: 'Wholesale line amount is too large.' }, 400);
 
       const listing = await env.DB.prepare(
         `SELECT l.id, l.account_id, l.profile_id, l.status,
+              (SELECT type FROM tea_profiles WHERE id = l.profile_id) AS profile_type,
               EXISTS(SELECT 1 FROM products p
                 WHERE p.id = l.legacy_product_id AND p.account_id = l.account_id
                  AND ${INWARD_ORDERS_PAUSED_SQL}) AS orders_paused
        FROM product_listings l WHERE l.id = ?`
-      ).bind(it.supplier_listing_id).first() as { id: string; account_id: string; profile_id: string; status: string; orders_paused?: number } | null;
+      ).bind(it.supplier_listing_id).first() as { id: string; account_id: string; profile_id: string; status: string; profile_type: string | null; orders_paused?: number } | null;
       if (!listing) return json({ error: `Listing '${it.supplier_listing_id}' not found` }, 404);
       if (listing.account_id !== order.supplier_account_id) {
         return json({ error: `Listing '${it.supplier_listing_id}' is not from this order's supplier` }, 400);
       }
+      if (listing.profile_type === 'Teaware') return json({ error: 'Wholesale orders use tea by weight.' }, 400);
       if (listing.orders_paused) return json({ error: 'Ordering is paused while this tea is counted.' }, 409);
       if (listing.status !== 'active') {
         return json({ error: `Listing '${it.supplier_listing_id}' is not active` }, 400);
@@ -32120,10 +33707,16 @@ const handleUpdateWholesaleOrder: Handler = async (request, env, params) => {
         supplier_listing_id: listing.id,
         profile_id: listing.profile_id,
         grams, unit_price_amount: unitPrice, unit_price_currency: unitCur,
-        line_total: grams * unitPrice,
+        line_total: lineTotal,
       });
     }
 
+    const subtotal = validated.reduce((sum, item) => sum + item.line_total, 0);
+    if (!Number.isFinite(subtotal)) return json({ error: 'Wholesale subtotal is too large.' }, 400);
+    stmts.push(env.DB.prepare(
+      `UPDATE wholesale_orders SET currency = ?, subtotal_amount = ?, total_amount = ?,
+              updated_at = datetime('now') WHERE id = ?`
+    ).bind(currency, subtotal, subtotal, orderId));
     stmts.push(env.DB.prepare('DELETE FROM wholesale_order_items WHERE order_id = ?').bind(orderId));
     for (const it of validated) {
       stmts.push(env.DB.prepare(
@@ -32139,10 +33732,6 @@ const handleUpdateWholesaleOrder: Handler = async (request, env, params) => {
   if (stmts.length === 0) return json({ ok: true });
 
   await env.DB.batch(stmts);
-
-  if (itemsReplaced) {
-    await rebuildOrderTotals(env, orderId, order.currency);
-  }
 
   await logPlatformAction(env, 'wholesale.updated', userId, email,
     'wholesale_order', orderId, { items_replaced: itemsReplaced });
@@ -32209,6 +33798,16 @@ async function transitionWholesaleOrder(
     if (pending) return json({ error: 'Ordering is paused while this tea is counted.' }, 409);
   }
 
+  if ((to === 'submitted' && isBuyer && (order.status === 'draft' || order.status === 'replied'))
+    || (to === 'confirmed' && isSupplier && order.status === 'submitted')) {
+    const currencies = await env.DB.prepare(
+      'SELECT DISTINCT unit_price_currency FROM wholesale_order_items WHERE order_id = ?'
+    ).bind(orderId).all<{ unit_price_currency: string }>();
+    if (currencies.results.some(line => !wholesaleCurrenciesMatch(line.unit_price_currency, order.currency))) {
+      return json({ error: 'The line currencies do not match the order. Ask the buyer to review and resubmit the draft.' }, 409);
+    }
+  }
+
   // Validate the transition is legal AND the caller is the right party.
   // Each branch builds the appropriate UPDATE statement.
   if (to === 'submitted') {
@@ -32245,12 +33844,15 @@ async function transitionWholesaleOrder(
     if (order.status !== 'submitted') {
       return json({ error: `Cannot confirm from ${order.status}.` }, 400);
     }
-    const shippingAmount = body.shipping_amount !== undefined ? Number(body.shipping_amount) : 0;
-    if (!isFinite(shippingAmount) || shippingAmount < 0) {
+    const shippingInput = body.shipping_amount;
+    const shippingAmount = shippingInput == null || (typeof shippingInput === 'string' && !shippingInput.trim())
+      ? null : Number(shippingInput);
+    if (shippingAmount !== null && (!Number.isFinite(shippingAmount) || shippingAmount < 0)) {
       return json({ error: 'shipping_amount must be a number >= 0' }, 400);
     }
     const supplierNotes = typeof body.supplier_notes === 'string' ? body.supplier_notes : null;
-    const newTotal = (order.subtotal_amount || 0) + shippingAmount;
+    const newTotal = (order.subtotal_amount ?? 0) + (shippingAmount ?? 0);
+    if (!Number.isFinite(newTotal)) return json({ error: 'Wholesale total is too large.' }, 400);
     stmts.push(env.DB.prepare(
       `UPDATE wholesale_orders
        SET status = 'confirmed', confirmed_at = ?,
@@ -32463,8 +34065,8 @@ async function processReceiveSideEffects(
   }
 
   const wholesaleLines = (items.results as any[]).map(item => {
-    const grams = Math.max(1, Math.round(Number(item.grams) || 0));
-    const perGram = amountToUsd(Number(item.unit_price_amount) || 0, item.unit_price_currency, usdRates);
+    const grams = Number(item.grams);
+    const perGram = amountToUsd(Number(item.unit_price_amount), item.unit_price_currency, usdRates, 'unit-price');
     return {
       name: profileNames.get(String(item.profile_id)) || 'Wholesale tea',
       currency: String(item.unit_price_currency || ''),
@@ -32473,7 +34075,8 @@ async function processReceiveSideEffects(
       rateFound: perGram.rateFound,
     };
   });
-  const shipping = amountToUsd(Number(order.shipping_amount) || 0, order.currency, usdRates);
+  const shipping = order.shipping_amount == null
+    ? null : amountToUsd(Number(order.shipping_amount), order.currency, usdRates);
 
   // A currency with no rate would be invoiced at par, which is how a price in
   // rupiah becomes a bill in dollars. There is no safe way to guess it and no
@@ -32482,7 +34085,7 @@ async function processReceiveSideEffects(
   // So the receive is refused while somebody is here to fix it.
   const missing = [...new Set([
     ...wholesaleLines.filter(line => !line.rateFound).map(line => line.currency),
-    ...(shipping.rateFound ? [] : [String(order.currency || '')]),
+    ...(shipping && !shipping.rateFound ? [String(order.currency || '')] : []),
   ].filter(Boolean))];
   if (missing.length > 0) {
     return {
@@ -32494,7 +34097,7 @@ async function processReceiveSideEffects(
       ),
     };
   }
-  const shippingUsd = shipping.usd;
+  const shippingUsd = shipping?.usd ?? null;
 
   for (const [invoiceId, accountId, counterparty, prefix] of [
     [supplierInvoiceId, order.supplier_account_id, buyerAccount?.name || 'Wholesale buyer', supplierPrefix],
@@ -33383,6 +34986,12 @@ const handleCurateTodoDone: Handler = async (request, env, params) => {
   return (await markTodoDone(env, ctx, params.id)) ? json({ done: true }) : json({ error: 'Not found or already done' }, 404);
 };
 
+const handleCurateTodoUndo: Handler = async (request, env, params) => {
+  const ctx = await requireSourcing(request, env);
+  if ('error' in ctx) return ctx.error;
+  return (await markTodoOpen(env, ctx, params.id)) ? json({ done: false }) : json({ error: 'Not found or not done' }, 404);
+};
+
 /** What was said about a tea, split into parts for Adrian to tick. Writes nothing. */
 const handleFileSaid: Handler = async (request, env) => {
   const ctx = await requireBundle(request, env, 'catalog');
@@ -33488,7 +35097,7 @@ const handleDriveConnect: Handler = async (request, env) => {
   if (!env.GOOGLE_CLIENT_ID || !env.GOOGLE_CLIENT_SECRET) return json({ error: 'Google is not set up on this server' }, 503);
   if (!env.KEY_ENCRYPTION_SECRET) return json({ error: 'The server has no key to keep the Drive link safe' }, 503);
   const body = await request.json().catch(() => ({})) as { return?: string };
-  const back = typeof body.return === 'string' && body.return.startsWith('/') && !body.return.startsWith('//') ? body.return : '/admin/compass/v2';
+  const back = typeof body.return === 'string' && body.return.startsWith('/') && !body.return.startsWith('//') ? body.return : '/admin/account-settings';
   const state = await signOAuthState(env.JWT_SECRET, `/curate-drive|${ctx.accountId}|${ctx.userId}|${back}`);
   return json({ url: driveConsentUrl(env.GOOGLE_CLIENT_ID, driveRedirectUri(request, env), state, ctx.email) });
 };
@@ -33496,7 +35105,7 @@ const handleDriveConnect: Handler = async (request, env) => {
 async function finishDriveConnect(request: Request, env: Env, code: string, signed: string): Promise<Response> {
   const appOrigin = (env.APP_URL || 'https://www.teajia.com').replace(/\/$/, '');
   const [, accountId, userId, ...rest] = signed.split('|');
-  const back = rest.join('|') || '/admin/compass/v2';
+  const back = rest.join('|') || '/admin/account-settings';
   const sep = back.includes('?') ? '&' : '?';
   // The signed state names the shop; it must still be the same owner when Google sends them back.
   const member = await env.DB.prepare(`SELECT role FROM account_members WHERE account_id = ? AND user_id = ? AND status = 'active'`).bind(accountId, userId).first<{ role: string }>();
@@ -33573,6 +35182,7 @@ const routes: [string, string, Handler][] = [
   ['POST', '/api/auth/reset-password', handleResetPassword],
   ['GET', '/api/auth/google', handleGoogleAuth],
   ['GET', '/api/auth/google/callback', handleGoogleCallback],
+  ['POST', '/api/auth/app-exchange', (request, env) => exchangeAppSignIn(request, env.JWT_SECRET)],
   ['POST', '/api/incidents', handleCreateIncident],
 
   // Accounts / Multi-store
@@ -33686,6 +35296,7 @@ const routes: [string, string, Handler][] = [
   ['GET', '/api/products', handleGetProducts],
   ['GET', '/api/products/:id', handleGetProducts],
   ['GET', '/api/inventory/summaries', handleGetInventorySummaries],
+  ['GET', '/api/inventory/needs-cost', handleGetNeedsCost],
   ['POST', '/api/products', handleCreateProduct],
   ['POST', '/api/products/bulk', handleBulkCreateProducts],
   ['PUT', '/api/products/:id/catalog', handleUpdateProductCatalog],
@@ -33693,6 +35304,8 @@ const routes: [string, string, Handler][] = [
   ['PUT', '/api/products/:id/commercial', handleUpdateProductCommercial],
   ['PUT', '/api/products/:id/publication', handleUpdateProductPublication],
   ['PUT', '/api/products/:id/shown', handleUpdateProductVisibility],
+  ['POST', '/api/products/:id/wisdom-entry-request', handleRequestWisdomEntry],
+  ['GET', '/api/wisdom-entry-requests', handleGetWisdomEntryRequests],
   ['DELETE', '/api/products/:id', handleDeleteProduct],
   ['GET', '/api/products/:id/personal-offer', handlePersonalStockOffer],
   ['POST', '/api/products/:id/personal-offer', handlePersonalStockOffer],
@@ -33717,11 +35330,15 @@ const routes: [string, string, Handler][] = [
   ['GET', '/api/invoices', handleGetInvoices],
   ['POST', '/api/invoices', handleCreateInvoice],
   ['GET', '/api/invoices/create-requests/:key', handleFindCreatedInvoice],
+  ['GET', '/api/invoices/next-number', handleNextInvoiceNumber],
   ['GET', '/api/invoices/:id/items', handleGetInvoiceItems],
+  ['GET', '/api/invoices/:id/stock-places', handleGetInvoiceStockPlaces],
+  ['PUT', '/api/invoices/:id/items/:lineId/stock-place', handleChooseInvoiceLinePlace],
   ['GET', '/api/invoices/:id/payments', handleGetInvoicePayments],
   ['GET', '/api/invoices/:id/shipping-notification', handleGetShippingNotification],
   ['GET', '/api/public/shipping-notifications', async (_request, env) => json(await shippingNotificationReadiness(env.DB, env))],
   ['POST', '/api/invoices/:id/payments', handleRecordInvoicePayment],
+  ['POST', '/api/invoices/:id/mark-paid', handleMarkInvoicePaid],
   ['POST','/api/invoices/:id/refunds',handleRecordInvoiceRefund],
   ['POST', '/api/invoice-payments/:id/confirm', handleConfirmInvoicePayment],
   ['POST', '/api/invoice-payments/:id/reject', handleRejectInvoicePayment],
@@ -33807,6 +35424,9 @@ const routes: [string, string, Handler][] = [
   // Public collection pages — no auth, link-gated by slug.
   ['GET',  '/api/public/c/:slug', handleGetPublicCollection],
   ['POST', '/api/public/c/:slug/view', handlePublicCollectionView],
+  ['POST', '/api/public/link-tea-opened', handlePublicLinkTeaOpened],
+  ['GET', '/api/admin/sends', handleListSends],
+  ['GET', '/api/admin/sends/:kind/:id', handleGetSend],
   ['POST', '/api/public/c/:slug/confirm', handleConfirmCollectionPicks],
 
   // A logged-in user's saved/received collection shelf (cross-account, keyed on user id).
@@ -33814,15 +35434,19 @@ const routes: [string, string, Handler][] = [
   ['POST',   '/api/me/collections/save', handleSaveCollection],
   ['POST',   '/api/me/collections/received', handleReceiveCollection],
   ['POST',   '/api/me/collections/make', handleMakeCollection],
+  ['POST',   '/api/me/collections/:id/items', handleAddMadeCollectionItem],
+  ['DELETE', '/api/me/collections/:id/items/:productId', handleRemoveMadeCollectionItem],
   ['DELETE', '/api/me/collections/:id', handleUnsaveCollection],
 
   // Invoices — edit items
   ['PUT', '/api/invoices/:id/items', handleUpdateInvoiceItems],
+  ['PUT', '/api/invoices/:id/details', handleUpdateInvoiceDetails],
 
   // RPC
   ['POST', '/api/rpc/fulfill-invoice', handleFulfillInvoice],
   ['POST', '/api/rpc/ship-invoice', handleShipInvoice],
   ['POST', '/api/rpc/retry-paid-stock', handleRetryPaidStock],
+  ['POST', '/api/rpc/stock-taken-by-hand', handleStockTakenByHand],
   ['POST', '/api/rpc/cancel-invoice', handleCancelInvoice],
   ['POST', '/api/rpc/void-invoice', handleVoidInvoice],
   ['POST', '/api/rpc/split-invoice', handleSplitInvoice],
@@ -33879,6 +35503,10 @@ const routes: [string, string, Handler][] = [
 
   // Shipping routes
   ['GET', '/api/shipping-routes', handleListShippingRoutes],
+  ['GET', '/api/freight-bills', handleListFreightBills],
+  ['GET', '/api/logistics-map/fills', handleListMapFills],
+  ['PUT', '/api/logistics-map/fills', handleSaveMapFill],
+  ['GET', '/api/products/:id/photos-from-others', handleTeaPhotosFromOthers],
   ['POST', '/api/shipping-routes', handleSaveShippingRoute],
   ['PUT', '/api/shipping-routes/:id', handleSaveShippingRoute],
   ['DELETE', '/api/shipping-routes/:id', handleRemoveShippingRoute],
@@ -33976,6 +35604,12 @@ const routes: [string, string, Handler][] = [
     requireUser: requireAuthenticatedUser,
     readPublic: sessionTeaReader,
   }),
+  ...teaRequestRoutes<Env>({ requireHost: (request, env) => requireBundle(request, env, 'gather') }),
+  ...seatAskAgainRoutes<Env>(),
+  ...seatKeepRoutes<Env>({ requireUser: requireAuthenticatedUser }),
+  ...mySeatsRoutes<Env>({ requireUser: requireAuthenticatedUser }),
+  ...myNeedsYouRoutes<Env>({ requireUser: requireAuthenticatedUser }),
+  ...pushDeviceRoutes<Env>({ requireUser: requireAuthenticatedUser }),
   ...afterSitRoutes<Env>({
     requireHost: (request, env) => requireBundle(request, env, 'gather'),
     requireUser: requireAuthenticatedUser,
@@ -33987,7 +35621,25 @@ const routes: [string, string, Handler][] = [
       return 'error' in actor ? null : actor.userId;
     },
   }),
+  ...tablePourRoutes<Env>({
+    stockChanged: invalidatePouredCatalogue,
+    requireOwnTable: async (request, env, tableId) => {
+      const own = await requireOwnHostedTable(request, env, tableId);
+      if ('error' in own) return own;
+      const user = await env.DB.prepare('SELECT email FROM users WHERE id = ?').bind(own.host.userId).first<{ email: string | null }>();
+      return { host: { userId: own.host.userId, name: own.host.name, email: user?.email ?? null }, table: own.table };
+    },
+    shopShelf: tablePourShelf,
+    // Pourers are named on Teajia's own shop only (the shelf tablePourShelf reads), never on another account the caller happens to own.
+    requireShopOwner: async (request, env) => {
+      const owner = await requireOwnerTier(request, env);
+      if ('error' in owner) return owner;
+      const shop = await env.DB.prepare("SELECT 1 FROM accounts WHERE id = ? AND is_platform_owner = 1 AND status = 'active'").bind(owner.accountId).first();
+      return shop ? owner : { error: restError(403, 'Owner-tier access required for this action', 'owner_required') };
+    },
+  }),
   ...pourSitRoutes<Env>({
+    stockChanged: invalidatePouredCatalogue,
     requireHost: (request, env) => requireBundle(request, env, 'gather'),
     requireUser: requireAuthenticatedUser,
     limit: (_request, env, key) => enforceDurableLimit(env.AFTER_SIT_LIMITER, 'AFTER_SIT_LIMITER', 'after-sit:' + key),
@@ -34123,6 +35775,8 @@ const routes: [string, string, Handler][] = [
   ['DELETE', '/api/me/private-sits/:id/photos/:photoId', handleMemberPrivateSitPhotos],
   ['PUT', '/api/me/private-sits/:id/photos/:photoId/share', handleMemberPrivateSitPhotos],
   ...favouritesRoutes<Env>({ requireUser: requireAuthenticatedUser }),
+  ...emailConsentRoutes<Env>({ requireUser: requireAuthenticatedUser }),
+  ...stockPlaceRoutes<Env>({ requireStock: (request, env) => requireBundle(request, env, 'stock') }),
   ...practiceLinesRoutes<Env>({ optionalUser: optionalAuthenticatedUser, requireUser: requireAuthenticatedUser }),
   ...servesAtRoutes<Env>(),
   ...teaSpacesPageRoutes<Env>(),
@@ -34151,13 +35805,31 @@ const routes: [string, string, Handler][] = [
   // Launch 2, a few hosts: closed (404) until src/lib/fewHosts.ts opens.
   ['GET',    '/api/me/hosting', handleGetHosting],
   ['GET',    '/api/me/record', handleHostRecord],
+  ['GET',    '/api/me/space-asks', handleSpaceAsks],
+  ['POST',   '/api/me/space-asks/:id', handleAnswerSpaceAsk],
   ['GET',    '/api/me/tables', handleListHostedTables],
   ['POST',   '/api/me/tables', handleCreateHostedTable],
+  ['PUT',    '/api/me/tables/:id/timing', handleHostedTableTiming],
+  ['GET',    '/api/me/tables/:id/pourers', handleHostedTablePourers],
+  ['POST',   '/api/me/tables/:id/pourers', handleHostedTablePourers],
+  ['PUT',    '/api/me/tables/:id/pourers/:pourerId/withdraw', handleWithdrawPourer],
+  ['GET',    '/api/me/pouring', handleMyPourings],
+  ['POST',   '/api/me/pouring/:id/teas', handleBringTea],
+  ['DELETE', '/api/me/pouring/:id/teas/:teaId', handleDropTea],
+  ['PUT',    '/api/me/pouring/:id/teas/:teaId/offer', handleOfferTea],
+  ['GET',    '/api/pour/:token', handlePourInvite],
+  ['POST',   '/api/pour/:token/answer', handleAnswerPourInvite],
   ['GET',    '/api/me/tables/:id', handleGetHostedTable],
   ['PUT',    '/api/me/tables/:id', handleChangeHostedTable],
   ['PUT',    '/api/me/tables/:id/tasting', handleSetHostedTableTasting],
+  ['PUT',    '/api/me/tables/:id/withdraw', handleWithdrawHostedTable],
   ['POST',   '/api/me/tables/:id/again', handleSameTableAgain],
   ['PUT',    '/api/me/tables/:id/came', handleHostMarksWhoCame],
+  ['POST',   '/api/me/tables/:id/guests', handleHostAddsGuestWhoCame],
+  ['GET',    '/api/me/tables/:id/reading', handleHostedTableReading],
+  ['PUT',    '/api/me/tables/:id/reading', handleHostedTableReading],
+  ['GET',    '/api/me/tables/:id/recap', handleHostedTableRecap],
+  ['PUT',    '/api/me/tables/:id/recap', handleHostedTableRecap],
   ['PUT',    '/api/me/tables/:id/guests/:attendeeId/yes', handleHostSaysYes],
   ['PUT',    '/api/me/tables/:id/guests/:attendeeId/no', handleHostSaysNo],
   ['PUT',    '/api/me/tables/:id/guests/:attendeeId/release', handleHostReleasesSeat],
@@ -34184,6 +35856,11 @@ const routes: [string, string, Handler][] = [
   ['DELETE', '/api/me/your-table', handleYourTable],
   ['POST',   '/api/me/your-table', handleYourTable],
   ['PUT',    '/api/me/your-table/:id/shown', handleYourTeaSpaceShown],
+  ['GET',    '/api/me/your-table/:id/page', handleYourTeaSpacePage],
+  ['PUT',    '/api/me/your-table/:id/page', handleYourTeaSpacePage],
+  ['POST',   '/api/me/your-table/:id/page/photos', handleYourTeaSpacePage],
+  ['POST',   '/api/me/your-table/:id/photo', handleYourTeaSpacePhoto],
+  ['DELETE', '/api/me/your-table/:id/photo', handleYourTeaSpacePhoto],
   ['GET',    '/api/me/shelf', handleGetMyShelf],
   ['PUT',    '/api/me/shelf', handleUpdateMyShelf],
   ['POST',   '/api/me/cellar/:id/publish-shelf', handlePublishToShelf],
@@ -34269,6 +35946,7 @@ const routes: [string, string, Handler][] = [
   ['GET', '/api/curate/todos', handleListCurateTodos],
   ['POST', '/api/curate/todos', handleAddCurateTodo],
   ['POST', '/api/curate/todos/:id/done', handleCurateTodoDone],
+  ['POST', '/api/curate/todos/:id/undo', handleCurateTodoUndo],
   ['GET', '/api/inventory/receipts', handleListInventoryReceipts],
   ['POST', '/api/inventory/receipts', handleCreateInventoryReceipt],
   ['PUT', '/api/inventory/receipts/:id/state', handleUpdateInventoryReceiptState],
@@ -34276,6 +35954,7 @@ const routes: [string, string, Handler][] = [
   ['POST', '/api/inventory/receipt-lines/:id/receive', handleReceiveInventoryLine],
   ['POST', '/api/inventory/receipt-lines/:id/cancel-remaining', handleCancelInventoryLine],
   ['POST', '/api/products/:id/movements', handleCreateStockMovement],
+  ['POST', '/api/stock-movements/:id/undo', handleUndoStockMovement],
 
   // Notes — unified thread
   ['GET',  '/api/notes',              handleGetNotes],
@@ -34323,6 +36002,7 @@ const routes: [string, string, Handler][] = [
   ['PUT', '/api/admin/tasting-impressions/:id/placements', handleUpdateTastingExcerptPlacements],
   ['PUT', '/api/admin/tasting-impressions/:id/words', handleCorrectTastingExcerpt],
   ['GET', '/api/products/:id/impressions', handleGetProductImpressions],
+  ['GET', '/api/products/:id/people-found', handleGetPeopleFound],
   ['GET', '/api/s/:slug/tasting-excerpts', handleGetMainPageTastingExcerpts],
   ['GET', '/api/tea-discovery', handleGetTeaDiscovery],
   ['PUT', '/api/tea-discovery', handlePutTeaDiscovery],
@@ -34388,6 +36068,7 @@ const routes: [string, string, Handler][] = [
   ['GET', '/api/me/bought-teas', handleGetMyBoughtTeas],
   ['GET', '/api/me/orders/:id', handleGetMyOrderDetail],
   ['POST', '/api/me/orders/:id/keep-in-chest', handleKeepOrderLineInChest],
+  ['POST', '/api/me/orders/:id/received', handleMarkMyOrderReceived],
   ['GET', '/api/me/tea-credit', handleGetMyTeaCredit],
   ['POST', '/api/me/tea-credit/orders/:id/use', handleUseMyTeaCredit],
   ['GET', '/api/host-credit', handleListShopHostCredit],
@@ -34452,7 +36133,9 @@ const routes: [string, string, Handler][] = [
   ['GET', '/api/public/people/:slug/pay-access', handleGetPayAccess],
   ['POST', '/api/public/people/:slug/pay-access/request', handleRequestPayAccess],
   ['POST', '/api/public/people/:slug/pay-access/keep', handleKeepPayInvoice],
+  ['POST', '/api/public/people/:slug/pay-access/paid', handlePayLinkPaymentClaim],
   ['POST', '/api/public/people/:slug/pay-access/discount', handleSetPayInvoiceDiscount],
+  ['POST', '/api/public/people/:slug/pay-access/mark-paid', handleMarkPayInvoicePaid],
   ['GET', '/api/public/read/publish-state', handleGetReadPublishState],
   ['GET', '/api/read/access', handleReadAccess],
   ['POST', '/api/read/session', handleReadSession],
@@ -34884,7 +36567,7 @@ const requestHandler = {
         : 'not-step';
       // A film of the way in is read a part at a time: a phone will not play
       // one that cannot answer a byte range (wayFilm.ts).
-      const isFilm = WAY_FILM_KEY.test(key);
+      const isFilm = WAY_FILM_KEY.test(key) || FAMILY_FILM_KEY.test(key);
       const filmHead = isFilm && familyVerdict !== 'refused' && wayVerdict !== 'refused' && request.headers.has('Range') ? await env.MEDIA_BUCKET.head(key) : null;
       const filmRange = filmHead ? wayFilmRange(request.headers.get('Range'), filmHead.size) : null;
       const obj = familyVerdict === 'refused' || wayVerdict === 'refused' ? null
@@ -34935,6 +36618,8 @@ const requestHandler = {
         wholesale: { transition: (scope, orderId, body) => transitionWholesaleOrder(env, scope, orderId, body) },
         personal: {
           orders: (userId, accountId) => listMyOrders(env, userId, accountId),
+          orderAgain: (userId, accountId, orderId) => myOrderAgain(env, userId, accountId, orderId),
+          sessions: () => upcomingListedSessions(env, ['listed']),
           teaChest: (userId) => listMyTeaChest(env, userId),
           journal: (userId, email, accountId) => listMyJournal(env, email, userId, accountId),
         },
@@ -34970,6 +36655,7 @@ const requestHandler = {
             duplicateEvent(env, table.account_id, table.id, { slug, event_date: date }, { userId, preview }),
           setTasting: (table, userId, isTasting) => updateEvent(env, table.account_id, table.id, { is_tasting: isTasting }, userId),
           releaseGuest: (table, attendeeId, email, preview) => releaseHostedGuest(env, table, attendeeId, email, preview),
+          tellHostAboutSeat: seat => tellHostAboutSeat(env, ctx, seat),
           setHostingStopped: (auth, userId, stopped) => changeHostingStopped(env, userId, stopped, auth.userId, auth.userEmail),
           limitReport: () => limitSessionReport(request, env),
           sessionBySlug: slug => publicSessionIdBySlug(env, slug),
@@ -35080,7 +36766,12 @@ const requestHandler = {
     }
 
     try {
-      const response = await match.handler(request, env, match.params, ctx);
+      const edgeRule = publicEdgeRule(request.method, url, request);
+      const { handler, params } = match;
+      const response = edgeRule
+        ? await servePublicEdge(request, edgeRule, ctx, () => handler(request, env, params, ctx))
+        : await handler(request, env, params, ctx);
+      if (response.ok && request.method !== 'GET' && request.headers.has('Authorization')) await bumpPublicEdgeGeneration(url.origin);
       if(response.ok&&['POST','PUT','DELETE'].includes(request.method)&&/^\/api\/(products|inventory|compass|curate|rpc|invoices|invoice-payments|listings|wholesale|accounts|rates)(?:\/|$)/.test(url.pathname)){try{await invalidatePublicCatalogue(request,env);}catch(error){console.error('Catalogue invalidation failed after saved mutation',error);}}
       return cors(response, corsOrigin);
     } catch (err: any) {
@@ -35092,6 +36783,18 @@ const requestHandler = {
   },
 
   async scheduled(event: ScheduledEvent, env: Env, _ctx: ExecutionContext): Promise<void> {
+    // The five-minute tick writes Your Table's Needs you emails and phone alerts, and tells guests of a table that moved; nothing else.
+    if (event.cron === NEEDS_YOU_MAIL_CRON) {
+      try {
+        await sendNeedsYouMail(env.DB, (to, subject, html) => sendEmail(env, to, subject, html), env.APP_URL || 'https://www.teajia.com',
+          new Date(), (device, note) => sendApns(env, device, note));
+      }
+      catch (error) { console.error('Needs you email tick failed', error); }
+      // A table whose day or hour changed: guests with no account hear by email on the same tick (tableMoved.ts).
+      try { await sendTableMovedMail(env.DB, (to, subject, html) => sendEmail(env, to, subject, html), env.APP_URL || 'https://www.teajia.com'); }
+      catch (error) { console.error('Table moved email tick failed', error); }
+      return;
+    }
     try { await retryKeptPhotoCleanup(env.DB, env.ATLAS_BUCKET); }
     catch (error) { console.error('Private setup photo cleanup failed', error); }
     // The scheduled jobs share one allowance. Record approval before cleanup or
@@ -35341,10 +37044,49 @@ const protectedHandler = {
 
 // Production config requires the shared gate. Unit route fixtures without runtime
 // bindings retain their own local budgets; the deployed configuration is tested.
+/**
+ * Who may read a tea's source (vendor, supplier) in an answer: an owner or
+ * curate manager of the shop asked about, or platform staff. The private
+ * connector at /mcp checks its own token scopes per tool, on its own shop.
+ * Everyone else (the public, a shared link, a customer, another store) gets
+ * the answer with the source taken out. See sourceLock.ts.
+ */
+async function mayViewSource(request: Request, env: Env): Promise<boolean> {
+  const path = new URL(request.url).pathname;
+  if (sourceNeverShown(path)) return false;
+  if (path === '/mcp' || path.startsWith('/mcp/')) {
+    // The private connector's token may be a viewer's or a staff member's with
+    // read scopes, whose tools name vendors: decide by the token's own person.
+    const bearer = isAuthed(request)?.trim();
+    if (!bearer || !env.DB) return false;
+    const held = await env.DB.prepare(
+      `SELECT t.account_id, t.user_id, u.platform_role FROM mcp_tokens t JOIN users u ON u.id = t.user_id
+        WHERE t.token_hash = ? AND t.revoked_at IS NULL`
+    ).bind(await sha256Hex(bearer)).first<{ account_id: string; user_id: string; platform_role: string | null }>();
+    if (!held) return false;
+    if (held.platform_role === 'platform_owner' || held.platform_role === 'platform_admin') return true;
+    try { await requireCurateManager(env.DB, { accountId: held.account_id, userId: held.user_id }); return true; } catch { return false; }
+  }
+  const token = isAuthed(request);
+  if (!token || !env.DB) return false;
+  const ctx = await getActiveAccount(request, env);
+  if ('error' in ctx) return false;
+  if (ctx.isPlatform) return true;
+  try { await requireCurateManager(env.DB, { accountId: ctx.accountId, userId: ctx.userId }); return true; } catch { return false; }
+}
+
+const sourceLockedHandler = {
+  async fetch(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
+    const response = await protectedHandler.fetch(request, env, ctx);
+    return lockSource(response, () => mayViewSource(request, env));
+  },
+};
+
 export default {
-  fetch(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
-    if (!(env as any).SHARED_ALLOWANCE && (env as any).SHARED_ALLOWANCE_REQUIRED !== 'true') return protectedHandler.fetch(request, env, ctx);
-    return guardFetch(request, env, ctx, protectedHandler, { project: 'teajia', classify: classifyTeajiaRequest }).then(response => noteAgentRefusal(request, response, env.DB, ctx));
+  fetch(incoming: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
+    const request = withVisitorAddress(incoming, env.TEAJIA_PROXY_KEY);
+    if (!(env as any).SHARED_ALLOWANCE && (env as any).SHARED_ALLOWANCE_REQUIRED !== 'true') return sourceLockedHandler.fetch(request, env, ctx);
+    return guardFetch(request, env, ctx, sourceLockedHandler, { project: 'teajia', classify: classifyTeajiaRequest }).then(response => noteAgentRefusal(request, response, env.DB, ctx));
   },
   async scheduled(event: ScheduledEvent, env: Env, ctx: ExecutionContext): Promise<void> {
     if (!(env as any).SHARED_ALLOWANCE && (env as any).SHARED_ALLOWANCE_REQUIRED !== 'true') return protectedHandler.scheduled(event, env, ctx);

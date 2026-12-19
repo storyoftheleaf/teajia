@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from 'react';
 import { useAppStore } from '../../lib/store';
-import { useRates } from '../../admin/hooks/useAdminData';
+import { useRates } from '../../admin/hooks/useRates';
 import { formatCurrency } from '../../admin/utils';
 import type { Currency, ExchangeRate } from '../../admin/types';
 import { fmtShopPrice, fmtShopPricePerGram } from '../../utils/formatNumber';
@@ -42,7 +42,7 @@ import type { CostCurrency } from '../../types';
  * `useRates()`, which is `useQuery(['rates', account, user])` in
  * admin/hooks/useAdminData.ts. As of this writing:
  *
- *   TeaInventory, Shop, SharedCollection, AlcoveCard, TeawareAlcoveCard,
+ *   TeaInventory, Shop, SharedCollection, AlcoveCard,
  *   CompareView, CollectionTab, MyCollection, PublicCart, CartItem,
  *   ProductPage.
  *
@@ -162,13 +162,31 @@ export function useShopPrice(): ShopPrice {
 
   // USD needs no table, and an empty table is not a reason to invent a rate.
   const localised = currency !== 'USD' && rates.length > 0;
-  const code = localised ? currency : 'USD';
-  const quotedIn = localised && rateToUsd(rates, currency) !== null ? isoCurrencyCode(currency) : 'USD';
+  // The code names the money the figures are printed in. With no rate for the
+  // chosen currency they are printed in dollars, so the order and its WhatsApp
+  // message must say dollars too, not "in HKD" over a column of "$" figures.
+  const hasRate = localised && rateToUsd(rates, currency) !== null;
+  const code = hasRate ? currency : 'USD';
+  const quotedIn = hasRate ? isoCurrencyCode(currency) : 'USD';
   const symbol = CURRENCY_SYMBOLS[quotedIn as CostCurrency] ?? quotedIn;
 
-  const total = useCallback(
+  // One spelling for a price across the shop (Adrian, 2026-12-15): the short
+  // symbol touching the figure, "Rp554k" as "$30". The list wrote it that way
+  // while the tea page and the order total led with the code ("IDR 554k"), so
+  // one tea read as two prices on the way to the order.
+  const codedTotal = useCallback(
     (usd: number) => (localised ? formatCurrency(Math.ceil(usd), currency, rates) : fmtShopPrice(usd)),
     [localised, currency, rates],
+  );
+  const total = useCallback(
+    (usd: number) => {
+      const plain = stripCode(codedTotal(usd));
+      const lead = /^[~-]/.test(plain) ? plain[0] : '';
+      // A currency with no symbol of its own (AUD) keeps its code, set off by a space.
+      const glue = /^[A-Z]{3}$/.test(symbol) ? ' ' : '';
+      return lead + symbol + glue + plain.slice(lead.length);
+    },
+    [codedTotal, symbol],
   );
 
   // A rate needs its precision. formatCurrency rounds up and drops decimals,
@@ -188,16 +206,8 @@ export function useShopPrice(): ShopPrice {
     [total],
   );
 
-  // A leading "~" (a rate we do not hold) or minus stays in front of the
-  // symbol, because both change what the figure means.
-  const symbolTotal = useCallback(
-    (usd: number) => {
-      const plain = plainTotal(usd);
-      const lead = /^[~-]/.test(plain) ? plain[0] : '';
-      return lead + symbol + plain.slice(lead.length);
-    },
-    [plainTotal, symbol],
-  );
+  // `total` is already the symbol form; the name stays for the lists that ask for it.
+  const symbolTotal = total;
 
   const rate = useCallback(
     (usdPerGram: number) => ({

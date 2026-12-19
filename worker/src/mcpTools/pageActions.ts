@@ -333,6 +333,52 @@ const addMyTeaSpace = writeTool({
   result: body => ({ ok: true, ...spacesOf(body) }),
 });
 
+/** Links given as one string, a JSON list or separated by spaces or commas. */
+function linksOf(given: string): unknown {
+  try {
+    const list = JSON.parse(given);
+    if (Array.isArray(list)) return list;
+  } catch { /* not JSON: split it */ }
+  return given.split(/[\s,]+/).filter(Boolean);
+}
+
+// A tea space's own public page (Adrian, 2026-12-04): its look, what it is
+// for and whose it is, never where it is. Photographs are the space's own
+// uploads, or the site's own tea space photographs (/photos/tea-spaces/...).
+const setMyTeaSpacePage = writeTool({
+  name: 'set_my_tea_space_page', scope: 'catalog:write', available: yourTable,
+  description: 'Write the public page of one of your tea spaces (place_id from list_my_tea_spaces): one line on its look, two short answers (the room, the table), one quiet line a guest should know before coming (before: shoes off, no scent), its photographs in order (the first is the cover; your own uploads or /photos/tea-spaces/<name>.webp, or a short silent film /photos/tea-spaces/<name>.mp4 that plays in place of a photograph), and whether it shows on the Tea spaces page. When the space is a house of its own (a retreat, a tea house), keeper names that house and keeper_links gives up to three https links to its own site or Instagram; they show as whose space it is. teajia says what Teajia brought to the space (set it up, chose the tea and teaware, trained the staff, hosted), accepted only from Teajia’s own people. Never an area or address. Fields left out stay as they are.',
+  properties: {
+    place_id: string,
+    line: { type: ['string', 'null'], maxLength: 160 },
+    room: { type: ['string', 'null'], maxLength: 600 },
+    table: { type: ['string', 'null'], maxLength: 600 },
+    pour: { type: ['string', 'null'], maxLength: 600 },
+    before: { type: ['string', 'null'], maxLength: 200 },
+    photos: { type: 'array', items: { type: 'string' }, maxItems: 8 },
+    keeper: { type: ['string', 'null'], maxLength: 80 },
+    keeper_links: { type: 'array', items: { type: 'string' }, maxItems: 3 },
+    teajia: { type: ['string', 'null'], maxLength: 600 },
+    shown: { type: 'boolean' },
+  },
+  required: ['place_id'],
+  plan: async (env, auth, args) => {
+    const placeId = text(args.place_id);
+    const current = await run(env, auth, { method: 'GET', path: `/api/me/your-table/${seg(placeId)}/page` });
+    if (!current.ok) return refusalOf(current, 'tea_space_place');
+    const body: Body = {};
+    for (const field of ['line', 'room', 'table', 'pour', 'before', 'photos', 'keeper', 'keeper_links', 'teajia', 'shown']) if (args[field] !== undefined) body[field] = args[field];
+    // A client holding an older copy of this tool's schema sends the links as one string: read it as the list it means.
+    if (typeof body.keeper_links === 'string') body.keeper_links = linksOf(body.keeper_links);
+    if (!Object.keys(body).length) return { error: 'tea_space_words', message: 'Give at least one thing to change.' };
+    return {
+      step: { method: 'PUT', path: `/api/me/your-table/${seg(placeId)}/page`, body },
+      preview: { place_id: placeId, before: current.body.page, change: body, effect: 'Change this tea space’s public page. It never shows where the space is.' },
+    };
+  },
+  result: body => ({ ok: true, page: body.page, shown: body.shown }),
+});
+
 const setTableTeaSpace = writeTool({
   name: 'set_table_tea_space', scope: 'catalog:write', available: yourTable,
   description: 'Say which of your tea spaces one of your tables is in (place_id from list_my_tea_spaces), or none (place_id null). The table\'s address and way in stay as they are.',
@@ -494,7 +540,7 @@ const listTeaTable = readTool({
 
 const tools = [
   changeMyTable, markWhoCame, guestThanksLink, reviewGuestBook, setTableWay, setYourTable, askGuestBack, offerArticle,
-  listMyTeaSpaces, addMyTeaSpace, setTableTeaSpace,
+  listMyTeaSpaces, addMyTeaSpace, setMyTeaSpacePage, setTableTeaSpace,
   setHostReach, listReports, resolveReport, reviewArticleOffer, listTeaTable,
 ];
 

@@ -236,6 +236,8 @@ for (const size of SIZES) {
       expect(decisions).toEqual(['POST /api/host-credit/spend-requests/hcs_1/approve', 'POST /api/host-credit/invoices/big/approve']);
 
       // One host's lines are a step: back closes them.
+      // The hosts are a settled group, folded under their heading until it is pressed.
+      await section.getByRole('button', { name: /Hosts/ }).click();
       await section.getByRole('button', { name: /Rayi/ }).click();
       await expect(page).toHaveURL(/credit=host/);
       await expect(section.getByText('Where it came from')).toBeVisible();

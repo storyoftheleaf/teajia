@@ -1,0 +1,15 @@
+{
+  "id": "pre-qingming",
+  "name": "Pre-Qingming",
+  "chineseName": "明前",
+  "altNames": [
+    "Mingqian",
+    "Ming Qian",
+    "Before Qingming"
+  ],
+  "appliesToTypes": [],
+  "description": "A picking-time word: leaf picked before the Qingming festival in early spring. Mainly a green tea term, also seen on other teas.",
+  "holding": "marks",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

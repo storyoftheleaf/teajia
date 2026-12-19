@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-25T15:48:48.474Z",
+  "composedAt": "2026-12-16T15:34:26.136Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": 1980,
     "origin": "Yunnan, China",
     "stockGrams": 500,
-    "pricePerGramUsd": 0.95,
+    "pricePerGramUsd": 0.91,
     "tags": [
       "aged camphor",
       "dried longan",
@@ -24,18 +24,16 @@
     "productId": "d7e54fa3-7518-4400-8e6d-a5dee9f29b4f",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "A cake of [raw pu’er](sheng:identity) from Yunnan, pressed in 1980. Nobody recorded the garden its leaf came from. It was made as the 1980s began, the decade when collectors, led at first by Taiwan, started looking for [aged raw pu’er](sheng:history-modern)."
+        "layer": "type",
+        "label": "The making",
+        "text": "This cake of [raw pu'er](sheng:identity) was made in Yunnan in 1980. Raw means it skipped the fast fermentation that turns leaf into shou, so all of its change has come slowly, with time. The leaf was [fried in a wok and then dried in the sun](sheng:making), and since the wok heat does not stop all of the leaf's own activity, the tea can keep changing for years. The rough tea, maocha, was then [pressed into a cake](sheng:pressing), a shape that began so tea could travel on pack animals along the old trade routes."
       },
       {
-        "layer": "type",
-        "text": "Unlike shou, sheng is never put through [rapid fermentation](sheng:aging). It changes slowly in storage instead, so where a cake was kept is part of its history. [Heat and humidity](sheng:storage) set the pace, because the change comes partly from slow oxidation and partly from the work of microbes. The trade disagrees about when [aged](sheng:ageing) begins: some say ten years, many wait for twenty. At forty-six years, this cake is past either mark."
+        "layer": "age",
+        "label": "The years",
+        "text": "Forty-six years puts this cake well beyond where the trade starts calling a sheng [aged](sheng:ageing): some say ten years, and many wait for twenty or more. Over a span like that, raw pu'er moves in the cup from pale gold toward amber and then red. How fast it gets there depends on how tightly it was pressed and how it was stored, so the [decades this cake has been kept](sheng:aging) belong to its own history. It dates from the start of the decades when [collectors](sheng:history-modern), led at first by Taiwan, came looking for aged raw pu'er. Chinese medicine counts [young raw pu'er as cold](sheng:ageing-tcm), and years of slow change are said to turn that cold into a soft warmth."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Pry the leaf off a cake or brick in chunks with a pick or knife, from the surface and toward the centre, rather than crumbling it. A mix of larger pieces and smaller ones brews evenly. Young raw pu’er takes water a little off the boil, about 85 to 95°C, because hotter water draws out more of its bitterness; an aged one takes 95°C to boiling. A common start is about 7 grams to 100 ml and a quick rinse of a few seconds, then a first steep of ten to fifteen seconds, adding a few seconds each round. A good raw tea gives eight to ten cups or more."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged Sheng Pu’er",
@@ -43,6 +41,8 @@
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -53,15 +53,11 @@
       "rev": 1
     },
     {
-      "claimId": "sheng:history-modern",
+      "claimId": "sheng:making",
       "rev": 1
     },
     {
-      "claimId": "sheng:aging",
-      "rev": 1
-    },
-    {
-      "claimId": "sheng:storage",
+      "claimId": "sheng:pressing",
       "rev": 1
     },
     {
@@ -69,12 +65,16 @@
       "rev": 1
     },
     {
-      "claimId": "sheng:brewing-pressed",
+      "claimId": "sheng:aging",
       "rev": 1
     },
     {
-      "claimId": "sheng:brewing",
+      "claimId": "sheng:history-modern",
       "rev": 1
+    },
+    {
+      "claimId": "sheng:ageing-tcm",
+      "rev": 2
     },
     {
       "claimId": "sheng:notice-aged",
@@ -82,6 +82,12 @@
     }
   ],
   "problems": [],
-  "unsupported": [],
-  "approvedAt": "2026-11-25T23:18:54.658Z"
+  "unsupported": [
+    {
+      "sentence": "...and since the wok heat does not stop all of the leaf's own activity, the tea can keep changing for decades.",
+      "words": "keep changing for decades",
+      "why": "The making claim says the surviving activity lets the tea keep changing 'for years'; 'decades' is a longer span than any claim states."
+    }
+  ],
+  "approvedAt": "2026-12-16T15:34:47.379Z"
 }

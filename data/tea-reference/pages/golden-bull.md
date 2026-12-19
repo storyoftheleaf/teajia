@@ -5,6 +5,7 @@ kind: leaf_grade
 label: Golden Bull
 native_name: 金牛
 parent: shou
+class: shou
 visibility: draft
 ---
 

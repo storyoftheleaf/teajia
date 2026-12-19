@@ -11,7 +11,7 @@ interface ApprovalCardProps {
   onRefresh: () => void;
 }
 
-function timeAgo(dateStr: string): string {
+export function timeAgo(dateStr: string): string {
   try {
     const diff = Date.now() - new Date(dateStr).getTime();
     const mins = Math.floor(diff / 60000);
@@ -25,13 +25,28 @@ function timeAgo(dateStr: string): string {
   }
 }
 
-export const ApprovalCard: React.FC<ApprovalCardProps> = ({ attendee, onRefresh }) => {
-  const navigate = useNavigate();
+/**
+ * Answering one RSVP: approve (with how many of the guests asked for), move to
+ * the waitlist, or deny with an optional note. The card on an event and the
+ * sheet and row on Sales > Waiting all answer through this, so they make the
+ * same calls.
+ */
+export function useRsvpDecision(attendee: EventAttendee, onRefresh: () => void, options: { holdForMessage?: boolean } = {}) {
   const { showToast } = useToast();
   const [loading, setLoading] = useState<'approve' | 'deny' | 'waitlist' | null>(null);
   const [denyExpanded, setDenyExpanded] = useState(false);
   const [denyMessage, setDenyMessage] = useState('');
   const [whatsappNotifyUrl, setWhatsappNotifyUrl] = useState<string | null>(null);
+  const [answered, setAnswered] = useState<'approved' | 'denied' | null>(null);
+  // A card that shows the WhatsApp message stays open on it; a quick row moves on at once.
+  const settle = (answer: 'approved' | 'denied', url: string | undefined | null) => {
+    if (options.holdForMessage && url) {
+      setAnswered(answer);
+      setWhatsappNotifyUrl(url);
+    } else {
+      onRefresh();
+    }
+  };
 
   const requestedGuests = attendee.guestRequests?.length ?? 0;
   const maxGuests = requestedGuests;
@@ -48,9 +63,8 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({ attendee, onRefresh 
       const result: any = await api.events.approveAttendee(attendee.id, {
         approved_guests: approvedGuestCount,
       });
-      if (result?.whatsapp_notify_url) setWhatsappNotifyUrl(result.whatsapp_notify_url);
       showToast(`${attendee.fullName} approved`, 'success');
-      onRefresh();
+      settle('approved', result?.whatsapp_notify_url);
     } catch (err: any) {
       showToast(err.message || 'Failed to approve', 'error');
     } finally {
@@ -75,17 +89,39 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({ attendee, onRefresh 
   const handleDeny = async () => {
     setLoading('deny');
     try {
-      await api.events.denyAttendee(attendee.id, {
+      const result: any = await api.events.denyAttendee(attendee.id, {
         message: denyMessage.trim() || undefined,
       });
       showToast(`${attendee.fullName} denied`, 'info');
-      onRefresh();
+      settle('denied', result?.whatsapp_notify_url);
     } catch (err: any) {
       showToast(err.message || 'Failed to deny', 'error');
     } finally {
       setLoading(null);
     }
   };
+
+  /** The WhatsApp message was sent or put away: the list moves on. */
+  const done = () => {
+    setWhatsappNotifyUrl(null);
+    setAnswered(null);
+    onRefresh();
+  };
+
+  return {
+    loading, denyExpanded, setDenyExpanded, denyMessage, setDenyMessage, whatsappNotifyUrl, answered, done,
+    requestedGuests, maxGuests, approvedGuestCount, setApprovedGuestCount, isGolden, isReturning,
+    handleApprove, handleWaitlist, handleDeny,
+  };
+}
+
+export const ApprovalCard: React.FC<ApprovalCardProps> = ({ attendee, onRefresh }) => {
+  const navigate = useNavigate();
+  const {
+    loading, denyExpanded, setDenyExpanded, denyMessage, setDenyMessage, whatsappNotifyUrl, answered, done,
+    requestedGuests, maxGuests, approvedGuestCount, setApprovedGuestCount, isGolden, isReturning,
+    handleApprove, handleWaitlist, handleDeny,
+  } = useRsvpDecision(attendee, onRefresh, { holdForMessage: true });
 
   return (
     <motion.div
@@ -184,12 +220,14 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({ attendee, onRefresh 
             href={whatsappNotifyUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={done}
             className="flex items-center gap-1.5 text-xs bg-tea-leaf/10 text-tea-leaf hover:bg-tea-leaf/20 px-3 py-1.5 rounded transition-colors"
           >
             <Check size={11} />
-            Notify via WhatsApp
+            Tell them on WhatsApp
           </a>
-          <span className="text-ui-10 text-tea-text-dim">Approved</span>
+          <span className="text-ui-10 text-tea-text-dim">{answered === 'denied' ? 'Denied' : 'Approved'}</span>
+          <button type="button" onClick={done} className="tap-target text-ui-10 text-tea-text-sec hover:text-tea-text">Done</button>
         </div>
       ) : (
         <div className="flex items-center gap-2 flex-wrap pt-1">

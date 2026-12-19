@@ -43,6 +43,7 @@
  * was never Adrian's ("this didn't happen"). It is gone; do not restore it.
  */
 import type { ConversationSpec } from '../spec';
+import { SHOP_TEAWARE_PATH } from '../../../../lib/publicProductNavigation';
 import { shots, story } from './porcelainAndTea.story.ts';
 
 export const porcelainAndTea: ConversationSpec = {
@@ -65,6 +66,12 @@ export const porcelainAndTea: ConversationSpec = {
       { label: 'Portfolio', href: 'https://adrianrasmussen.com' },
     ],
   },
+  // The story names old cups, teapots, a gaiwan and a kettle, but none of
+  // them is a piece the shop sells: the shop listed no teaware on 2026-12-02
+  // (Teaware is paused, Shop.tsx) and the story names no tea by name. So the
+  // link goes to the shop's teaware section; when a mended cup or a teapot
+  // from his studio is listed, link it here by its own page instead.
+  shop: [{ label: 'Old tea ware in the shop', to: SHOP_TEAWARE_PATH }],
   share: { line: 'p4-l1', photo: shots.goldBowl },
   credit: [
     'His words were spoken in Mandarin in Wuyi, translated into English and lightly trimmed.',
@@ -74,5 +81,7 @@ export const porcelainAndTea: ConversationSpec = {
     { to: '/read/rock-remembers', kicker: 'Conversation', title: 'The Rock Remembers', blurb: 'A Wuyi roaster on fire, patience and lineage.' },
     { to: '/read/ritual', kicker: 'Ritual', title: 'Seven Steeps', blurb: 'The same leaves, brewed seven ways, scroll to pour.' },
     { to: '/read/tasting', kicker: 'Tasting', title: 'The Vocabulary of Taste', blurb: 'A turning flavour wheel and a tasting radar.' },
+    { to: '/read/essay', kicker: 'First Person', title: 'Just Leaf and Water', blurb: 'What tea teaches, from a father’s morning pu’er to a stained tea table.' },
+    { to: '/read/lessons', kicker: 'Lessons', title: 'The practice', blurb: 'Discover your tea, then the practice, one step at a time.' },
   ],
 };

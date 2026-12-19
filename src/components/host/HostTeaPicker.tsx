@@ -12,6 +12,7 @@ import { Button } from '../shared/Button';
 import { usePhotoEditor } from '../shared/usePhotoEditor';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { api } from '../../lib/api';
+import { useSettled } from '../../hooks/useSettled';
 import type {
   HostedTableDetail, HostedTableTea, HostedTableTeaInput, HostedTableTeaMatch, HostedTableTeaSource,
 } from '../../lib/hostingApi';
@@ -30,16 +31,6 @@ const asInput = (tea: HostedTableTea): HostedTableTeaInput => ({
   id: tea.id, source: sourceOf(tea), product_id: tea.product_id, name: tea.name ?? '', from: tea.from ?? null, photo_url: tea.photo_url ?? null,
 });
 const matchDetail = (match: HostedTableTeaMatch) => [match.year, match.type].filter(Boolean).join(' · ');
-
-/** What the host has typed, settled for a moment, so the search is not asked on every key. */
-function useSettled(value: string, ms = 250) {
-  const [settled, setSettled] = useState(value);
-  useEffect(() => {
-    const timer = window.setTimeout(() => setSettled(value), ms);
-    return () => window.clearTimeout(timer);
-  }, [value, ms]);
-  return settled;
-}
 
 export function HostTeaPicker({ tableId, detail }: HostTablePartProps) {
   const queryClient = useQueryClient();

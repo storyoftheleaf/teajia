@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-26T04:44:57.370Z",
+  "composedAt": "2026-12-16T15:34:26.203Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": 1998,
     "origin": "Menghai, Yunnan, China",
     "stockGrams": 180,
-    "pricePerGramUsd": 1.22,
+    "pricePerGramUsd": 1.19,
     "tags": [
       "aged sweetness",
       "camphor",
@@ -24,32 +24,40 @@
     "productId": "cf2eda17-a788-4f83-8800-37fcd8adb818",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "A [tuo](sheng:pressing) of [raw pu’er](sheng:identity) pressed at the Menghai factory in 1998 and graded Jia Ji, Grade A, for leaf above the factory’s standard production. Menghai was one of the [state factories](sheng:history) that made pu’er to set recipes after 1949. The tuo is a small bowl shape, first pressed so tea packed well for the old trade routes, and a small piece like this ages faster than a large, tight cake."
+        "layer": "place",
+        "label": "The place",
+        "text": "This raw pu'er comes from Menghai, in Yunnan, and was pressed in 1998. Buyers [value Menghai](menghai-county:why-people-value-it) for its trees above all: its old gardens grow in and beside living forest, in a warm, wet climate, and many of the trees there are centuries old. The county is not one community either. The [Bulang people](menghai-county:peoples) are credited as some of the first to grow tea here, Hani families tend Nannuo today, and Lahu villagers planted most of the old gardens of Mengsong, so each mountain inside Menghai has its own character."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "As [raw pu'er](sheng:identity), this tea was never given the fast fermentation that makes shou. The leaf was [fried in a wok and dried in the sun](sheng:making) into maocha, the rough tea, and because the wok heat leaves some of the leaf's own activity alive, the tea goes on changing for years. The maocha was then pressed into a [tuo](sheng:pressing), the small bowl shape. Pressing began so tea could travel well on pack animals along the old trade routes, and the shape and tightness of a pressing also decide how quickly a tea changes in storage."
       },
       {
         "layer": "age",
-        "text": "The shop’s notes record it as aged in warm storage. Heat and humidity decide how fast raw pu’er changes, so a [warm store](sheng:storage) moves it along quickly. The trade does not agree where [aged raw pu’er](sheng:ageing) begins: some count from ten years, many wait for twenty or more. This tuo is past both marks, and the notes place it between young sheng and fully aged."
+        "label": "The years",
+        "text": "Made in 1998, this tuo has had twenty-eight years to change. The trade does not agree where [aged raw pu'er](sheng:ageing) begins: some count from ten years, while many wait for twenty or more, and this tea is past both marks. Over that kind of span a raw pu'er moves in the cup from pale gold toward amber and then red. Since sheng changes slowly in storage rather than in a pile, the [years it has been kept](sheng:aging) are part of this tuo's own history."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Pry the leaf off a cake or brick in chunks with a pick or knife, from the surface and toward the centre, rather than crumbling it. A mix of larger pieces and smaller ones brews evenly. Young raw pu’er takes water a little off the boil, about 85 to 95°C, because hotter water draws out more of its bitterness; an aged one takes 95°C to boiling. A common start is about 7 grams to 100 ml and a quick rinse of a few seconds, then a first steep of ten to fifteen seconds, adding a few seconds each round. A good raw tea gives eight to ten cups or more."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged Sheng Pu’er",
       "text": "A smoother, thicker, sweeter cup with woody, herbal and camphor notes and something of dried dates or dark fruit."
     },
     "missing": [
-      "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
-      "claimId": "sheng:pressing",
+      "claimId": "menghai-county:why-people-value-it",
+      "rev": 2
+    },
+    {
+      "claimId": "menghai-county:peoples",
       "rev": 1
     },
     {
@@ -57,11 +65,11 @@
       "rev": 1
     },
     {
-      "claimId": "sheng:history",
+      "claimId": "sheng:making",
       "rev": 1
     },
     {
-      "claimId": "sheng:storage",
+      "claimId": "sheng:pressing",
       "rev": 1
     },
     {
@@ -69,11 +77,7 @@
       "rev": 1
     },
     {
-      "claimId": "sheng:brewing-pressed",
-      "rev": 1
-    },
-    {
-      "claimId": "sheng:brewing",
+      "claimId": "sheng:aging",
       "rev": 1
     },
     {
@@ -83,5 +87,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-26T04:48:21.746Z"
+  "approvedAt": "2026-12-16T15:34:55.629Z"
 }

@@ -1,5 +1,6 @@
 import { expect, type Page } from '@playwright/test';
 import { fulfillHoldings } from './curateHoldings';
+import type { Bundle } from '../../src/types';
 
 const enc = (s: string) => Buffer.from(s).toString('base64url');
 const memberships = [{ account_id: 'acct-bali', account_name: 'Teajia Bali', role: 'owner', slug: 'teajia-bali' }];
@@ -16,7 +17,13 @@ const purchaseOrdersByPage = new WeakMap<Page, Array<Record<string, any>>>();
 const matches = (match: RequestMatch, key: string) => (typeof match === 'string' ? match === key : match.test(key));
 export const COMPASS_TOKEN = `${enc(JSON.stringify({ alg: 'HS256', typ: 'JWT' }))}.${enc(JSON.stringify({ sub: 'test-admin-uid', email: 'admin@teajia.com', name: 'Test Admin', role: 'owner', platform_role: 'platform_owner', exp: Math.floor(Date.now() / 1000) + 86400, active_account_id: 'acct-bali', memberships }))}.test`;
 
-export async function installCompassHarness(page: Page, options?: { sampleCart?: unknown[]; preserveSamplesOnNavigation?: boolean; preserveSampleCartOnNavigation?: boolean; compassSyncLoseResponses?: number; contextEmpty?: boolean; contextFailOnce?: boolean; contextJourneyFailOnce?: boolean; contextVisitFailOnce?: boolean; products?: unknown[]; compassEntries?: unknown[]; contextByAccount?: Record<string, { journeys: unknown[]; visits: unknown[] }>; contextAfterInitial?: { journeys: unknown[]; visits: unknown[] }; contextDelayByAccount?: Record<string, number>; customers?: Array<Record<string, any>>; todos?: unknown[]; agentSuggestions?: unknown[]; pendingReceipts?: unknown[]; inventoryReceipts?: Array<Record<string, any>>; chineseName?: string | null; chineseNameFails?: boolean; rates?: unknown[]; saidParts?: unknown[]; drive?: Record<string, unknown>; purchaseOrders?: Array<Record<string, any>>; imports?: unknown[]; failRequests?: Array<{ match: RequestMatch; times?: number }>; delayRequests?: Array<{ match: RequestMatch; ms: number }>; sampleHoldings?: Array<{ entryId: string; portions: Array<{ id: string; grams: number | null; status?: string; name?: string }> }> }) {
+export async function installCompassHarness(page: Page, options?: { staffBundles?: Bundle[]; sampleCart?: unknown[]; preserveSamplesOnNavigation?: boolean; preserveSampleCartOnNavigation?: boolean; compassSyncLoseResponses?: number; contextEmpty?: boolean; contextFailOnce?: boolean; contextJourneyFailOnce?: boolean; contextVisitFailOnce?: boolean; products?: unknown[]; compassEntries?: unknown[]; contextByAccount?: Record<string, { journeys: unknown[]; visits: unknown[] }>; contextAfterInitial?: { journeys: unknown[]; visits: unknown[] }; contextDelayByAccount?: Record<string, number>; customers?: Array<Record<string, any>>; todos?: unknown[]; agentSuggestions?: unknown[]; pendingReceipts?: unknown[]; inventoryReceipts?: Array<Record<string, any>>; chineseName?: string | null; chineseNameFails?: boolean; rates?: unknown[]; saidParts?: unknown[]; drive?: Record<string, unknown>; purchaseOrders?: Array<Record<string, any>>; imports?: unknown[]; failRequests?: Array<{ match: RequestMatch; times?: number }>; delayRequests?: Array<{ match: RequestMatch; ms: number }>; sampleHoldings?: Array<{ entryId: string; portions: Array<{ id: string; grams: number | null; status?: string; name?: string }> }> }) {
+  const staffBundles = options?.staffBundles;
+  const viewerMemberships = staffBundles ? [{ ...memberships[0], role: 'staff', bundles: staffBundles }] : memberships;
+  const viewer = { id: 'test-admin-uid', email: 'admin@teajia.com', name: 'Test Admin', role: staffBundles ? 'user' : 'owner', memberships: viewerMemberships, active_account_id: 'acct-bali' };
+  const token = staffBundles
+    ? `${COMPASS_TOKEN.split('.')[0]}.${enc(JSON.stringify({ ...viewer, sub: viewer.id, exp: Math.floor(Date.now() / 1000) + 86400 }))}.test`
+    : COMPASS_TOKEN;
   unhandledByPage.set(page, []);
   requestCounts.set(page, new Map());
   createdCustomersByPage.set(page, []);
@@ -80,7 +87,7 @@ export async function installCompassHarness(page: Page, options?: { sampleCart?:
     if (!preserveSamplesOnNavigation || !hasBooted) localStorage.removeItem('teajia-samples');
     sessionStorage.setItem('compass-harness-booted', '1');
   }, {
-    token: COMPASS_TOKEN,
+    token,
     items: options?.sampleCart ?? [],
     preserveSamplesOnNavigation: options?.preserveSamplesOnNavigation ?? false,
     preserveSampleCartOnNavigation: options?.preserveSampleCartOnNavigation ?? false,
@@ -105,6 +112,15 @@ export async function installCompassHarness(page: Page, options?: { sampleCart?:
     }
     // The Stock panel asks whether this person has a personal tea chest.
     if (requestKey === 'GET /api/me/tea-chest/account') return route.fulfill({ json: { account: null } });
+    // The person icon's dot (PR 993) asks what waits on the signed-in person; nothing does here.
+    if (requestKey === 'GET /api/me/needs-you') return route.fulfill({ json: { waiting: 0, seat_offers: [], guest_photos: [], tea_asks: [] } });
+    // A tea in stock asks for guests' sit photos that name it; none here.
+    if (route.request().method() === 'GET' && /^\/api\/products\/[^/]+\/photos-from-others$/.test(path)) {
+      return route.fulfill({ json: { photos: [] } });
+    }
+    // The site search (GlobalSearch) reads the spaces and people lists.
+    if (requestKey === 'GET /api/tea-spaces') return route.fulfill({ json: { houses: [], spaces: [] } });
+    if (requestKey === 'GET /api/people') return route.fulfill({ json: { contributors: [] } });
     if (requestKey === 'GET /api/curate/ar-create/status') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ connected: false }) });
     if (requestKey === 'GET /api/curate/ar-create/links') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ links: [] }) });
     if (options?.contextFailOnce && requestKey === 'POST /api/curate/journeys' && counts.get(requestKey) === 1) {
@@ -143,6 +159,10 @@ export async function installCompassHarness(page: Page, options?: { sampleCart?:
         return route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: 'Compass sync response was lost' }) });
       }
       return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ syncedIds: (body.entries ?? []).map(entry => entry.id) }) });
+    }
+    // A tea opened in Stock shows its last stock changes; these tests record none.
+    if (requestKey === 'GET /api/stock-ledger') {
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ entries: [], total: 0 }) });
     }
     if (requestKey === 'GET /api/customers') {
       return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(customers.map(shapeCustomer)) });
@@ -299,6 +319,7 @@ export async function installCompassHarness(page: Page, options?: { sampleCart?:
       return route.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify({ added: true, todo_id: `todo-created-${counts.get(requestKey)}`, text: input.text ?? '' }) });
     }
     if (/^\/api\/curate\/todos\/[^/]+\/done$/.test(path) && route.request().method() === 'POST') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ done: true }) });
+    if (/^\/api\/curate\/todos\/[^/]+\/undo$/.test(path) && route.request().method() === 'POST') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ done: false }) });
     if (requestKey === 'POST /api/curate/said/file') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ parts: options?.saidParts ?? [] }) });
     if (requestKey === 'POST /api/curate/capture-photo' || requestKey === 'POST /api/upload-image') { uploads += 1; return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ url: `https://img.test/upload-${uploads}.jpg` }) }); }
     if (requestKey === 'POST /api/curate/drive/save') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ copied: 2, teas: 1 }) });
@@ -415,9 +436,9 @@ export async function installCompassHarness(page: Page, options?: { sampleCart?:
     }
     const responses: Record<string, unknown> = {
       'GET /api/curate/attachments': [], 'GET /api/curate/history': { history: [] },
-      'GET /api/auth/me': { id: 'test-admin-uid', email: 'admin@teajia.com', name: 'Test Admin', role: 'owner', memberships, active_account_id: 'acct-bali' },
-      'POST /api/auth/refresh': { token: COMPASS_TOKEN },
-      'GET /api/accounts/me': { memberships, active_account_id: 'acct-bali' },
+      'GET /api/auth/me': viewer,
+      'POST /api/auth/refresh': { token },
+      'GET /api/accounts/me': { memberships: viewerMemberships, active_account_id: 'acct-bali' },
       'GET /api/accounts/acct-bali': { id: 'acct-bali', name: 'Teajia Bali', slug: 'teajia-bali', default_currency: 'USD' },
       'GET /api/accounts/acct-empty': { id: 'acct-empty', name: 'Empty Test Account', slug: 'empty-test', default_currency: 'USD' },
       'GET /api/products': options?.products ?? [], 'GET /api/rates': options?.rates ?? [{ currency: 'USD', rate_to_usd: 1, last_updated: new Date().toISOString() }],
@@ -454,6 +475,8 @@ export async function installCompassHarness(page: Page, options?: { sampleCart?:
       'PUT /api/curate/visits/visit-created': { id: 'visit-created', account_id: 'acct-bali', journey_id: 'journey-created', vendor_id: 'vendor-chen', vendor_name: 'Chen Family', place: 'Dali' },
       'DELETE /api/curate/visits/visit-created': { success: true },
     };
+    // A seat page asks once whether the sit has a thank-you link; these fixtures have none.
+    if (route.request().method() === 'POST' && /^\/api\/rsvp\/[^/]+\/after-sit$/.test(path)) return route.fulfill({ status: 404, contentType: 'application/json', body: '{}' });
     if (!(requestKey in responses)) {
       const diagnostic = requestKey;
       unhandledByPage.get(page)?.push(diagnostic);
@@ -509,11 +532,4 @@ export async function expectNoUnhandledCompassApi(page: Page) {
 export async function openCompass(page: Page, form?: 'classic') {
   await page.goto(form ? `/admin/compass?form=${form}` : '/admin/compass', { waitUntil: 'domcontentloaded' });
   await expect(page.getByRole('tab', { name: 'Source', exact: true })).toHaveAttribute('aria-selected', 'true', { timeout: 15_000 });
-}
-
-/** Opens Curate v2 (the rebuilt Curate) on a tab the route can name: today, table, teas or orders. */
-export async function openCurateV2(page: Page, tab: 'today' | 'table' | 'teas' | 'orders' = 'today') {
-  await page.goto(`/admin/compass/v2${tab === 'today' ? '' : `?tab=${tab}`}`, { waitUntil: 'domcontentloaded' });
-  const label = { today: 'Today', table: 'Table', teas: 'Teas', orders: 'Orders' }[tab];
-  await expect(page.getByRole('tab', { name: label, exact: true })).toHaveAttribute('aria-selected', 'true', { timeout: 15_000 });
 }

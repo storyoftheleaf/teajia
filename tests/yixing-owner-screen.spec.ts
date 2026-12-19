@@ -179,29 +179,6 @@ test('the owner reads a named clay suggestion beside the pot, and a denial remov
   await expect(page.getByText(zini.summary, { exact: true })).toHaveCount(1);
 });
 
-test('the Pot 04 listing reads its inscription and opens a possible clay without confirming it', async ({ page }) => {
-  const target = { ...potWithLead, id: 'pots-04', listing: { name: 'Inscribed Hexagonal Teapot' } };
-  const dated = { ...pot, listing: { ...pot.listing, age_estimate: 'Circa 1980s', dating_basis: 'Supplier catalogue' } };
-  const writes: string[] = [];
-  await mockOwnerBoard(page, { pots: [target, dated], writes });
-  const listing = base + '/' + target.id + '/listing';
-  await page.goto(listing);
-  await expect(page.getByText('長樂 (Chánglè), “lasting joy”', { exact: true })).toBeVisible();
-  await expect(page.getByText('Date', { exact: true })).toHaveCount(0);
-  await expect(page.getByText(/Most of our teapots have been used/)).toBeAttached();
-  const possible = page.getByRole('region', { name: 'Possible clay' });
-  await expect(possible.getByText(/Yixing, in Jiangsu/)).toBeVisible();
-  await expect(possible.getByText('The clay of this pot is unconfirmed.')).toBeVisible();
-  await possible.getByRole('link', { name: 'Duanni', exact: true }).click();
-  await expect(page).toHaveURL(/\/wisdom\?pot=pots-04&from=listing#clay-duanni$/);
-  await page.getByRole('link', { name: /Back to Example with a clay lead/ }).first().click();
-  await expect(page).toHaveURL(url => url.pathname === listing);
-  await page.goto(base + '/' + dated.id + '/listing');
-  await expect(page.getByText(/Circa 1980s/)).toBeVisible();
-  await expect(page.getByText('Supplier catalogue', { exact: true })).toBeVisible();
-  expect(writes).toEqual([]);
-});
-
 test('a supplied clay lead can be denied, undone and approved across reloads', async ({ page }) => {
   await mockOwnerBoard(page);
   await page.goto(base + '/' + potWithLead.id);
@@ -350,4 +327,20 @@ test('shape library compares protected references with the current pot and prese
   await expect(page.getByRole('region', { name: /Compare with/ })).toHaveCount(0);
   await page.getByRole('link', { name: /Back to Yixing Wisdom/ }).click();
   await expect(page.getByRole('link', { name: 'Shape Library', exact: true })).toBeVisible();
+});
+
+test('Pot 04 alone shows its inscription without a general care statement', async ({ page }) => {
+  const target = { ...pot, id: 'pots-04', listing: { ...pot.listing, mark: 'Earlier reading' } };
+  const other = { ...pot, listing: { ...pot.listing, mark: 'Other stamp' } };
+  const writes: string[] = [];
+  await mockOwnerBoard(page, { pots: [target, other], writes });
+  await page.goto(base + '/pots-04/listing');
+  const inscription = page.getByText('長樂 (Chánglè), “lasting joy”', { exact: true });
+  await expect(inscription).toBeVisible();
+  await expect(page.getByText(/Earlier reading|Previous use & care|Most of our teapots/)).toHaveCount(0);
+  await page.goto(base + '/' + other.id + '/listing');
+  await expect(page.getByText('Other stamp', { exact: true })).toBeVisible();
+  await expect(inscription).toHaveCount(0);
+  await expect(page.getByText(/Previous use & care|Most of our teapots/)).toHaveCount(0);
+  expect(writes).toEqual([]);
 });

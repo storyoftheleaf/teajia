@@ -1,3 +1,4 @@
+import { guestSignInPath } from '../../../lib/authNavigation';
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Button } from '../../shared/Button';
@@ -46,7 +47,7 @@ const TastingDoor: React.FC<TastingDoorProps> = ({ magicToken, eventDate, timezo
   async function open() {
     if (!hasToken()) {
       const back = `${location.pathname}?${OPEN_PARAM}=${OPEN_VALUE}`;
-      navigate(`/signin?returnTo=${encodeURIComponent(back)}`);
+      navigate(guestSignInPath(back));
       return;
     }
     setOpening(true);

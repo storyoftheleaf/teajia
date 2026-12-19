@@ -10,7 +10,7 @@
  * ╚══════════════════════════════════════════════════════════════════╝
  */
 
-import { normalizeTeaType, NON_TEA_TYPES, type TeaType as WisdomTeaType } from './wisdom';
+import { normalizeTeaType, NON_TEA_TYPES, type TeaType as WisdomTeaType } from './wisdom/vocabulary';
 
 // ─────────────────────────────────────────────────────────────
 // 1. TYPOGRAPHY
@@ -38,7 +38,7 @@ import { normalizeTeaType, NON_TEA_TYPES, type TeaType as WisdomTeaType } from '
  *                Still keyed as `mono` throughout for history; nothing on
  *                this site is set in an actual monospace.
  *
- *   CHINESE   : Noto Serif SC (body), Ma Shan Zheng (calligraphy)
+ *   CHINESE   : Noto Serif SC (body), Yan Brush + Ma Shan Zheng (calligraphy, --font-brush)
  *                Chinese product names and tea card watermarks.
  */
 
@@ -70,7 +70,7 @@ export const FONT_STACKS = {
   // The `.num` helper and the `font-mono` utility both resolve here.
   mono:    ['Lora', 'Georgia', 'serif'],
   chinese: ['Noto Serif SC', 'serif'],
-  chineseCalligraphy: ['Ma Shan Zheng', 'cursive'],
+  chineseCalligraphy: ['Yan Brush', 'Ma Shan Zheng Fill', 'Ma Shan Zheng', 'Noto Serif SC', 'cursive'],
 } as const;
 
 export const TYPE_SCALE = {
@@ -350,11 +350,11 @@ export const COLORS = {
     text:      '#ede4d4',                  // Primary text, cream white
     textSec:   '#cdc0a8',                  // Secondary text: RAISED floor for outdoor legibility (was #b5a892)
     textDim:   '#80735f',                  // Dimmed text, labels, captions
-    gold:      '#a8874d',                  // Structural accent, primary buttons, active borders, focus rings
-    goldLt:    '#bfa06a',                  // Light gold, hover states, highlights
-    readGold:  '#a8874d',                  // Reading gold, pinned for text (type token names, eyebrow markers, inline code, hover links)
-    border:    'rgba(168,135,77,0.08)',    // Subtle gold borders, derived from tea-gold-rgb @ 8%
-    accentSub: 'rgba(168,135,77,0.10)',    // Subtle gold backgrounds, derived from tea-gold-rgb @ 10%
+    gold:      '#a58e63',                  // Structural accent, primary buttons, active borders, focus rings
+    goldLt:    '#baa581',                  // Light gold, hover states, highlights
+    readGold:  '#a58e63',                  // Reading gold, pinned for text (type token names, eyebrow markers, inline code, hover links)
+    border:    'rgba(165,142,99,0.08)',    // Subtle gold borders, derived from tea-gold-rgb @ 8%
+    accentSub: 'rgba(165,142,99,0.10)',    // Subtle gold backgrounds, derived from tea-gold-rgb @ 10%
     error:     '#c46a5a',                  // Warm terracotta, reds that read on espresso (was #8a3a32 oxblood)
     leaf:      '#5a6e5a',                  // Success only, never decorative
   },
@@ -399,17 +399,17 @@ type ColorSet = { card: string; vivid: string };
 // error. 'Teaware' and 'Misc' are the wisdom base's NON_TEA_TYPES, not teas,
 // but the same product records carry them.
 export const TEA_TYPE_COLORS: Record<WisdomTeaType | typeof NON_TEA_TYPES[number], ColorSet> = {
-  Green:   { card: '#859F85', vivid: '#86efac' },
-  Yellow:  { card: '#D4C586', vivid: '#fde047' },
-  White:   { card: '#D6D3CD', vivid: '#e5e5e5' },
-  Oolong:  { card: '#C4A484', vivid: '#6ee7b7' },
-  Red:     { card: '#A67B70', vivid: '#fda4af' },
-  Dark:    { card: '#8B8C89', vivid: '#a8a29e' },
-  Shou:    { card: '#5C544E', vivid: '#78716c' },
-  Sheng:   { card: '#98A67B', vivid: '#bef264' },
-  Herbal:  { card: '#BFA09E', vivid: '#f9a8d4' },
-  Teaware: { card: '#C4A484', vivid: '#fdba74' },
-  Misc:    { card: '#737373', vivid: '#a3a3a3' },
+  Green:   { card: '#859F85', vivid: '#a3ad7a' },
+  Yellow:  { card: '#D4C586', vivid: '#cdb769' },
+  White:   { card: '#D6D3CD', vivid: '#d3cab4' },
+  Oolong:  { card: '#C4A484', vivid: '#c2854a' },
+  Red:     { card: '#A67B70', vivid: '#c07257' },
+  Dark:    { card: '#8B8C89', vivid: '#a3806a' },
+  Shou:    { card: '#5C544E', vivid: '#a06a63' },
+  Sheng:   { card: '#98A67B', vivid: '#b3a561' },
+  Herbal:  { card: '#BFA09E', vivid: '#b88d8c' },
+  Teaware: { card: '#C4A484', vivid: '#a87f68' },
+  Misc:    { card: '#737373', vivid: '#958d80' },
 };
 
 export type TeaType = keyof typeof TEA_TYPE_COLORS;
@@ -422,7 +422,8 @@ const resolveColorKey = (type: string): TeaType => (normalizeTeaType(type) ?? ty
 export const getTeaColor = (type: string): string =>
   TEA_TYPE_COLORS[resolveColorKey(type)]?.card ?? '#737373';
 
-/** Get the vivid/illustration color for a tea type. Accepts any historical dialect. */
+/** The type's mark colour: muted, from what each tea brews or looks like (Adrian,
+ *  2026-12-15: the stock mint "is not tea colors"). Accepts any historical dialect. */
 export const getTeaVividColor = (type: string): string =>
   TEA_TYPE_COLORS[resolveColorKey(type)]?.vivid ?? '#a3a3a3';
 
@@ -520,7 +521,7 @@ export const ALCOVE_COLORS = {
   body:          '#b5a892',   // --tea-text-sec
   bodyHighlight: '#ede4d4',   // --tea-text
   note:          '#b5a892',   // --tea-text-sec
-  accent:        '#a8874d',   // --tea-gold
+  accent:        '#a58e63',   // --tea-gold
   muted:         '#80735f',   // --tea-text-dim
   mutedDark:     '#80735f',   // --tea-text-dim
   success:       '#5A6E5A',   // --tea-green
@@ -1038,7 +1039,7 @@ export const SURFACE_TREATMENTS = {
  * Color contrast targets:
  *   Dark mode:  #ede4d4 on #18130e = 13.3:1 (AAA)
  *               #b5a892 on #18130e = 6.7:1  (AA)
- *               #a8874d on #18130e = 5.2:1  (AA)
+ *               #a58e63 on #18130e = 5.8:1  (AA)
  *   Light mode: #18130e on #f4ece0 = 13.3:1 (AAA)
  *               #5e5342 on #f4ece0 = 6.1:1  (AA)
  *               #8e6d2e on #f4ece0 = 4.7:1  (AA for large text)

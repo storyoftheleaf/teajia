@@ -7,6 +7,8 @@ native_name: 正山小种
 parent: red
 visibility: public
 source_ids:
+  - global-tea-hut-2017-06-p33
+  - souchong-smoking-stages-2024
 ---
 
 ## What Lapsang Souchong is {#definition}
@@ -16,6 +18,14 @@ Zhengshan Xiaozhong is the red tea of Tongmu, in the Wuyi mountains of northern 
 ## Smoked and unsmoked {#smoke}
 
 The traditional tea is dried over a fire of local pine, and the pine smoke gives it its main aroma, with longan fruit said to sit in the same note. The work is done in a qinglou, a wooden house of several floors with the fire at the bottom and the leaf on bamboo mats above, so the heat and smoke rise through the leaf. The strongly smoked style was made for export and never took hold in China. An unsmoked Tongmu red tea now sits beside it, built up from about 2005 and made widely for the Chinese market. Cheap Lapsang from outside Tongmu is often flavoured or smoked by a shortcut rather than made in a qinglou.
+
+## Smoke by accident {#smoke-history}
+
+Homes in Tongmu were short of room, so tea was withered in the loft above the pine fires used for cooking and warmth. The smoke rose through the rafters into the leaf, and what began as necessity became the style. [cite:global-tea-hut-2017-06-p33]
+
+## What the pine smoke leaves behind {#smoke-why}
+
+A 2024 study in Food Chemistry: X made Souchong black tea with smoke added at different stages and compared it with traditional Lapsang. Guaiacol, nerolidol, beta-caryophyllene and alpha-terpineol, all known for woody or smoky smells, stood out in the traditional tea. Smoke added only at the drying stage, with a special fuel rod in place of pinewood, gave the same compounds at significantly lower levels and a softer smell. How much smoke a Lapsang carries is a matter of how and when it is made. [cite:souchong-smoking-stages-2024]
 
 ## How Lapsang is made {#making}
 
@@ -31,7 +41,7 @@ Lapsang has no recognised tradition of long ageing, and no category of decades-o
 
 ## Brewing Lapsang {#brewing}
 
-In a cup or pot, use about 3 grams for 240 ml, with water at 90 to 100°C, and steep about two to five minutes, usually around three. Gongfu style, use about 5 grams in a 100 to 110 ml gaiwan or pot, with short steeps that grow a little longer each round. Too hot or too long and the smoke turns harsh and bitter and covers the tea.
+Use about 5 grams to 100 ml in a gaiwan or small pot, with water around 90 to 95°C. It needs no rinse. Pour from a little height and pour out fast, 5 to 10 seconds for the first few steeps, then a little longer each round, for six to eight infusions. Too hot or too long and the smoke turns harsh and bitter and covers the tea, so if a cup bites, pour faster first.
 
 ## What people often notice {#common-impressions}
 

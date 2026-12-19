@@ -1,3 +1,4 @@
+import '../../../styles/manage-rooms.css';
 import React from 'react';
 import { createPortal } from 'react-dom';
 import { Pencil, Eye, Star, FlaskConical, Share2, Receipt, Layers, Archive, X as XIcon, Loader2, NotebookPen, BookOpen, FilePenLine, Link2, MoreHorizontal } from 'lucide-react';
@@ -154,9 +155,8 @@ export const InventoryActionRail: React.FC<InventoryActionRailProps> = ({
     );
   }
   // Portal to document.body so the rail's `position: fixed` resolves against the
-  // viewport, NOT against an ancestor. The admin shell wraps pages in a
-  // framer-motion PageTransition (a `transform`), and the InventoryView root is
-  // `overflow-hidden` for its height chain. A transformed/overflow ancestor would
+  // viewport, NOT against an ancestor. The InventoryView root is
+  // `overflow-hidden` for its height chain, and a transformed/overflow ancestor would
   // otherwise become the containing block and clip the rail off-screen.
   return createPortal(
     <div

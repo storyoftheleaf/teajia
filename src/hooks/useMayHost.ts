@@ -18,9 +18,7 @@ export function useSignedIn(): boolean {
   return Boolean(useSyncExternalStore(subscribeToToken, currentSignInToken, currentSignInToken));
 }
 
-/** Launch 3 entry points share the server's decision about available hosting doors. */
-export function useMayHost() {
-  const open = hostedTablesOpen();
+export function useHostingStatus(open: boolean) {
   const token = useSyncExternalStore(subscribeToToken, currentSignInToken, currentSignInToken);
   const userId = useAppStore(state => state.activeUserId);
   const canCheck = open && Boolean(token && userId);
@@ -31,8 +29,15 @@ export function useMayHost() {
     staleTime: 60_000,
     retry: false,
   });
+  return { hosting: canCheck && isSuccess ? data : undefined, signedIn: Boolean(token) };
+}
+
+/** Launch 3 entry points share the server's decision about available hosting doors. */
+export function useMayHost() {
+  const open = hostedTablesOpen();
+  const { hosting, signedIn } = useHostingStatus(open);
   return {
-    mayHost: canCheck && isSuccess && Array.isArray(data?.doors) && data.doors.length > 0,
-    showSignIn: open && !token,
+    mayHost: Array.isArray(hosting?.doors) && hosting.doors.length > 0,
+    showSignIn: open && !signedIn,
   };
 }

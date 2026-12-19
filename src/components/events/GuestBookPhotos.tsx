@@ -22,7 +22,7 @@ export function GuestBookEntries({ notes, photos, credential, identity, cacheKey
 }) {
   const [page, setPage] = useState(0);
   const entries = groupGuestBookEntries(notes, photos);
-  if (!entries.length) return <p className="mt-2 text-ui-13 text-tea-text-sec">No entries have been included yet.</p>;
+  if (!entries.length) return null;
   const currentPage = Math.min(page, Math.ceil(entries.length / PAGE_SIZE) - 1);
 
   return (
@@ -66,7 +66,7 @@ export function GuestBookPhotoPicker({ choices, chosen, onChoose, disabled, cred
           onChange={event => onChoose(event.target.value)} disabled={disabled}>
           <option value="">No photo</option>
           {choices.map((photo, index) => <option key={photo.id} value={photo.id}>
-            {photo.tea_name || 'Whole setup'} · {index + 1}
+            {photo.tea_name || 'The whole sit'} · {index + 1}
           </option>)}
         </select>
       </label>

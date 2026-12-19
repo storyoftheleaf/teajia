@@ -1,7 +1,7 @@
 import {describe,expect,it} from 'vitest';
 import {fallbackShopFreightDefault,shopFreightDefaultFrom,shippingRateUsdFor,shopRateInCurrency} from './shippingRate';
 import {rateToUsd} from './currency';
-import {curateShelfPreview,orderLanded} from '../components/curate/curatePricing';
+import {curateShelfPreview} from '../components/curate/curatePricing';
 import {formPricingPreview} from '../admin/components/inventory/stock/formPricingModel';
 const account={default_shipping_rate_per_kg:85,default_shipping_rate_currency:'Yuan'};
 describe('unknown freight conversion stays unknown',()=>{
@@ -38,10 +38,6 @@ describe('unknown freight conversion stays unknown',()=>{
   expect(shopFreightDefaultFrom({...account,default_shipping_rate_per_kg:0},()=>null).perKgUsd).toBe(0);
   expect(shippingRateUsdFor(0,null,null)).toBe(0);
   expect(shopRateInCurrency(0,null)).toBe(0);
- });
- it('preserves all-teaware landed totals without requiring shop FX',()=>{
-  const tx={currency:'USD' as const,items:[{id:'cup',name:'Synthetic cup',currency:'USD' as const,type:'Teaware',quantityUnits:1,pricePerUnit:40,priceIsPerGram:false,addedAt:''}]};
-  expect(orderLanded(tx,[{currency:'USD',rateToUSD:1}],null)?.landedUsd).toBe(40);
  });
  it('preserves teaware zero freight when the shop FX is missing',()=>{
   const preview=curateShelfPreview({costAmount:40,grams:1,currency:'USD',rates:[{currency:'USD',rateToUSD:1}],shopFreightPerKgUsd:null,isTeaware:true});

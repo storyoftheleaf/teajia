@@ -1,8 +1,9 @@
 import React from 'react';
 import { Bookmark } from 'lucide-react';
 import type { EventAttendee, TeaEvent } from '../../../types/events';
-import { formatEventDate } from './helpers';
+import { formatEventDate, formatTime } from './helpers';
 import HostedByFoot from './HostedByFoot';
+import { AskForATea } from '../AskForATea';
 
 interface RequestedViewProps {
   attendee: EventAttendee;
@@ -11,7 +12,7 @@ interface RequestedViewProps {
 
 const RequestedView: React.FC<RequestedViewProps> = ({ attendee, event }) => {
   return (
-    <div className="min-h-screen bg-tea-bg animate-[fadeIn_0.5s_ease-out] pb-nav">
+    <div className="page-bleed min-h-screen bg-tea-bg animate-[fadeIn_0.5s_ease-out] pb-nav">
       <div className="max-w-xl mx-auto px-6 py-10">
         {event.flyerImageUrl && (
           <div className="mb-8 rounded-md overflow-hidden border border-tea-border">
@@ -27,6 +28,8 @@ const RequestedView: React.FC<RequestedViewProps> = ({ attendee, event }) => {
             {formatEventDate(event.eventDate, event.timezone)}
           </p>
           <h1 className="font-serif text-2xl text-tea-text mb-2">{event.title}</h1>
+          {/* The hour too, as the confirmed and waiting-list passes say it: this is the page the guest keeps while they wait. */}
+          <p className="text-sm text-tea-gold" data-testid="requested-time">{formatTime(event.eventDate, event.timezone)}</p>
           {event.areaHint && (
             <p className="text-sm text-tea-text-sec mt-1">{event.areaHint}</p>
           )}
@@ -36,8 +39,8 @@ const RequestedView: React.FC<RequestedViewProps> = ({ attendee, event }) => {
           <div className="w-10 h-10 rounded-full bg-tea-gold/10 flex items-center justify-center mx-auto mb-5">
             <span className="text-xl font-serif text-tea-gold">茶</span>
           </div>
-          <p className="font-serif text-lg text-tea-text mb-3 leading-snug">
-            Your request has been received.
+          <p className="font-serif text-lg text-tea-text mb-3 leading-snug" data-testid="requested-line">
+            {attendee.askedAgain ? `${event.host?.name?.trim().split(/\s+/)[0] || 'The host'} has your message.` : 'Your request has been received.'}
           </p>
           <p className="text-sm text-tea-text-sec leading-relaxed max-w-xs mx-auto">
             {event.privateHost
@@ -75,6 +78,10 @@ const RequestedView: React.FC<RequestedViewProps> = ({ attendee, event }) => {
               </ul>
             </div>
           )}
+        </div>
+
+        <div className="mt-6">
+          <AskForATea token={attendee.magicToken} hostName={event.host?.name} />
         </div>
 
         {/* Bookmark hint */}

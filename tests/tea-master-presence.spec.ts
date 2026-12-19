@@ -60,6 +60,7 @@ async function mock(page: Page) {
     if (path === '/api/s/tanaka-tea-house/products' || path === '/api/s/tanaka-tea-house/events') return route.fulfill({ json: [] });
     if (path === '/api/events/sbx-kyoto-tasting-fixture/public') return route.fulfill({ json: event });
     if (path === '/api/events/sbx-kyoto-tasting-fixture/tea-menu') return route.fulfill({ json: [] });
+    if (path === '/api/products/public/product-1') return route.fulfill({ json: product });
     if (path === '/api/products/public') return route.fulfill({ json: [product] });
     if (path.endsWith('/impressions') || path === '/api/tasting-journal') return route.fulfill({ json: [] });
     if (path === '/api/products/public/product-1/selected-by') return route.fulfill({ json: { selected_by: [
@@ -185,7 +186,7 @@ test.describe('the tea master\'s own page', () => {
     await signIn(page);
     const puts = await mock(page);
     await page.goto('/account/profile');
-    await expect(page.getByRole('heading', { name: 'Your public profile' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'How others see you' })).toBeVisible();
 
     // The last line lives in Your story. Who taught me is no longer asked,
     // but whatever was written there is kept and sent back untouched.
@@ -195,7 +196,7 @@ test.describe('the tea master\'s own page', () => {
     await expect(page.getByText('44/200')).toBeVisible();
     await last.fill('Stay for the second steep.');
     await page.getByRole('button', { name: 'Done' }).click();
-    await page.getByRole('button', { name: /^Save/ }).first().click();
+    await page.locator('#your-page').getByRole('button', { name: /^Save/ }).first().click();
     await expect.poll(() => puts.find(put => put.path === '/api/me/public-profile')).toBeTruthy();
     const saved = puts.find(put => put.path === '/api/me/public-profile')!.body as Record<string, unknown>;
     expect(saved.closing).toBe('Stay for the second steep.');

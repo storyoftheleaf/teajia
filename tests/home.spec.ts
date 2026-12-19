@@ -1,5 +1,5 @@
 /**
- * The home page, as swapped in on 2026-09-22 (src/pages/HomeV2Page.tsx).
+ * The home page, as swapped in on 2026-09-22 (src/pages/home/HomePage.tsx).
  *
  * Runs on every configured project (Desktop Chrome and Mobile Chrome), so the
  * four floor checks hold at 390 wide as well as 1280: no horizontal overflow,
@@ -23,11 +23,12 @@ const TEA = {
   quantity_units: null, tasting: {}, tasting_source: null, piece_weight_g: null, cultivar: null,
 };
 
-async function open(page: Page, consoleErrors: string[]) {
+async function open(page: Page, consoleErrors: string[], articles: unknown[] = []) {
   page.on('console', msg => { if (msg.type() === 'error') consoleErrors.push(msg.text()); });
   page.on('pageerror', err => consoleErrors.push(err.message));
   await page.route('**/api/products/public**', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify([TEA]) }));
   await page.route('**/api/story-content/**', route => route.fulfill({ status: 200, contentType: 'application/json', body: '{}' }));
+  await page.route(/\/api\/articles\?/, route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(articles) }));
   await page.route('**/api/rates**', route => route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }));
   await page.goto('/');
   await page.waitForLoadState('domcontentloaded');
@@ -54,22 +55,59 @@ test('home renders clean: no overflow, no crash, no 404, no console errors', asy
 
 test('home carries its three movements and the tea on the table', async ({ page }) => {
   await open(page, []);
-  // The opener's four lines are links, and Start here goes to the Start Here page.
-  for (const name of ['Source your tea.', 'Discover the stories.', 'Deepen your practice.', 'Create the spaces to share.']) {
-    await expect(page.getByRole('link', { name })).toBeVisible();
+  // The opener's four doors are links (src/pages/home/homeDoors.ts), and New to Teajia? Get Started goes to the Start Here page.
+  const doors = page.getByTestId('home-four-doors');
+  for (const [accent, href] of [['Discover', '/read'], ['Source', '/shop'], ['Deepen', null], ['Create', null]] as const) {
+    const door = doors.getByRole('link', { name: new RegExp(`^${accent}\\b`) });
+    await expect(door).toBeVisible();
+    if (href) await expect(door).toHaveAttribute('href', href);
   }
-  await expect(page.getByRole('link', { name: 'New here? Start here' })).toHaveAttribute('href', '/start');
+  await expect(page.getByRole('link', { name: 'New to Teajia? Get Started', exact: true })).toHaveAttribute('href', '/offerings');
   // The plates: the piece, the tea from the mocked catalogue with its price for 50 g, the consult.
   await expect(page.getByRole('heading', { name: 'Porcelain and Tea' })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Bamboo Leaf Old Tea', exact: true })).toBeVisible();
   // The year sits in the tea's own year slot, never in its name (splitNameYear).
   await expect(page.getByText('50 g ·')).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Twenty years in tea culture.' })).toBeVisible();
-  // The house: the name split into tea and jiā, three characters, three facets, the way to stay.
-  await expect(page.getByText('one sound, three pillars')).toBeVisible();
-  for (const zi of ['佳', '家', '嘉']) await expect(page.getByText(zi, { exact: true })).toBeVisible();
-  for (const title of ['Excellence', 'Home', 'Celebration']) await expect(page.getByText(title, { exact: true }).first()).toBeVisible();
-  await expect(page.getByLabel('Email address')).toBeVisible();
+  // The house, the hanging scroll: it loads only as it comes near, so go to the page's end first.
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  const house = page.getByRole('region', { name: 'The house' });
+  await expect(house.getByText('one sound, three pillars')).toBeVisible();
+  // The name split into tea and jiā, three characters, three meanings, the motto, the way to stay and the ways on.
+  for (const zi of ['佳', '家', '嘉']) await expect(house.getByText(zi, { exact: true })).toHaveCount(1);
+  for (const title of ['Excellence', 'Home', 'Celebration']) await expect(house.getByText(title, { exact: true })).toHaveCount(1);
+  await expect(house.getByText('Live in the present.')).toBeAttached();
+  await expect(house.getByLabel('Email address')).toBeVisible();
+  const more = house.getByRole('navigation', { name: 'More from Teajia' });
+  for (const [name, href] of [['tables', '/events'], ['people', '/people'], ['tea spaces', '/tea-houses'], ['about', '/about'], ['contact', 'mailto:hello@teajia.com']]) {
+    await expect(more.getByRole('link', { name, exact: true })).toHaveAttribute('href', href);
+  }
+});
+
+test('the house email field subscribes and says so', async ({ page }) => {
+  let sent: unknown = null;
+  await page.route('**/api/newsletter**', async route => { sent = route.request().postDataJSON(); await route.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }); });
+  await open(page, []);
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  const house = page.getByRole('region', { name: 'The house' });
+  const field = house.getByLabel('Email address');
+  await field.fill('not an email');
+  await house.getByRole('button', { name: 'Subscribe' }).click();
+  await expect(house.getByText('please enter a valid email.')).toBeVisible();
+  await field.fill('reader@example.com');
+  await house.getByRole('button', { name: 'Subscribe' }).click();
+  await expect(house.getByText("you're on the list.")).toBeVisible();
+  expect(JSON.stringify(sent)).toContain('reader@example.com');
+});
+
+test('the magazine plate shows Porcelain and Tea, the featured piece, even when newer stories are published', async ({ page }) => {
+  // Adrian, 2026-12-04 (PR 843): Porcelain and Tea is the featured article site-wide.
+  await open(page, [], [
+    { slug: 'older-story', title: 'An Older Story', subtitle: 'From last spring.', status: 'published', cover_image_url: null, published_at: '2026-10-01T00:00:00Z' },
+    { slug: 'first-flush', title: 'The First Flush', subtitle: 'A spring picking in Wuyi.', status: 'published', cover_image_url: null, published_at: '2026-11-30T00:00:00Z' },
+  ]);
+  await expect(page.getByRole('heading', { name: 'Porcelain and Tea' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /The First Flush/ })).toHaveCount(0);
 });
 
 test('home does not hijack a manual scroll', async ({ page }) => {

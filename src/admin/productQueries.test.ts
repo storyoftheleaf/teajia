@@ -13,7 +13,7 @@ const deferred = <T,>() => {
 
 describe('admin product demand', () => {
   it('loads shell consumers and open overlays, but not unrelated pages', () => {
-    for (const route of ['stock', 'inventory', 'capture', 'activity', 'dashboard']) {
+    for (const route of ['stock', 'inventory', 'capture', 'activity']) {
       expect(adminShellNeedsProducts(`/admin/${route}`)).toBe(true);
     }
     for (const route of ['compass', 'people', 'currency', 'account-settings', 'events', 'access', 'wisdom']) {

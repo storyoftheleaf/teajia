@@ -48,13 +48,14 @@ export function TastingExcerptOffer({ productId, entryId, privateSentence }: {
   return (
     <>
       {offer.isError && (
-        <div className="mt-[var(--space-3)]">
+        <div className="mx-4 mt-[var(--space-3)]">
           <p role="alert" className={TYPOGRAPHY_CLASSES.accountMeta}>Could not load the excerpt offer.</p>
           <button type="button" className="btn-secondary btn-sm" onClick={() => void offer.refetch()}>Retry</button>
         </div>
       )}
-      {offer.isSuccess && (
-        <div className="mt-[var(--space-4)] border-t border-tea-border pt-[var(--space-3)]">
+      {/* Only with something under the heading (an offer made, or saved words to offer), inside the sheet's own side margin. */}
+      {offer.isSuccess && (offer.data || privateSentence.trim()) && (
+        <div className="mx-4 mt-[var(--space-4)] border-t border-tea-border pt-[var(--space-3)]">
           <h3 className={TYPOGRAPHY_CLASSES.h3}>Offer an excerpt</h3>
           {offer.data ? (
             <div className="mt-[var(--space-2)] grid gap-[var(--space-2)]">

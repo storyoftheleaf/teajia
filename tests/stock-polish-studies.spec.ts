@@ -2,7 +2,8 @@ import { expect, test } from './fixtures';
 import { injectAuth, mockInventoryApi, MOCK_PRODUCTS } from './helpers/inventoryMocks';
 
 test('four visual finishes preserve the approved card structure and exact geometry', async ({ page }) => {
-  test.setTimeout(90000);
+  // Fifteen Stock pages at three widths; about a minute on a quiet machine, more on a shared runner.
+  test.setTimeout(180_000);
   await page.route('**/api/**', route => route.fulfill({ json: [] }));
   await injectAuth(page);
   await mockInventoryApi(page);

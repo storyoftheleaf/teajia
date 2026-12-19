@@ -4,12 +4,23 @@ import type { TeaCompassEntry } from './types';
 
 export type LibraryInlineField = 'name' | 'year' | 'priceAmount' | 'pricePerUnitGrams';
 
+const YEARISH = /^(?:18|19|20)\d{2}s?$/;
+
+/** A quoted age that is itself a year or decade (2006, 1980s). Any other words
+ *  ("mother tree about 300 years old") are not the tea's year and never show as it
+ *  (Adrian, 2026-12-15: "the year should be the age of the tea"). */
+function quotedYear(entry: TeaCompassEntry): string | undefined {
+  const quoted = entry.ageQuoted?.trim();
+  return quoted && YEARISH.test(quoted) ? quoted : undefined;
+}
+
 export function libraryIdentity(entry: TeaCompassEntry) {
   const prefix = entry.name.match(/^((?:18|19|20)\d{2}s?)\s+(.+)$/);
+  const quoted = quotedYear(entry);
   return {
     name: prefix ? prefix[2] : entry.name,
-    year: entry.ageQuoted || (entry.year != null ? String(entry.year) : prefix?.[1]) || '',
-    inferredYear: !entry.ageQuoted && entry.year == null ? prefix?.[1] : undefined,
+    year: quoted || (entry.year != null ? String(entry.year) : prefix?.[1]) || '',
+    inferredYear: !quoted && entry.year == null ? prefix?.[1] : undefined,
   };
 }
 
@@ -21,8 +32,10 @@ export function libraryInlinePatch(entry: TeaCompassEntry, field: LibraryInlineF
     return { name: value, ...(identity.inferredYear ? { ageQuoted: identity.inferredYear } : {}) };
   }
   if (field === 'year') {
-    if (value && !/^(?:18|19|20)\d{2}s?$/.test(value)) throw new Error('Use a year or decade, such as 2008 or 1980s.');
-    return { year: value && !value.endsWith('s') ? Number(value) : undefined, ageQuoted: value.endsWith('s') ? value : null, ...(identity.inferredYear ? { name: identity.name } : {}) };
+    if (value && !YEARISH.test(value)) throw new Error('Use a year or decade, such as 2008 or 1980s.');
+    // A decade is kept as the quoted age; a quoted age in other words is left alone.
+    const ageQuoted = value.endsWith('s') ? { ageQuoted: value } : quotedYear(entry) ? { ageQuoted: null } : {};
+    return { year: value && !value.endsWith('s') ? Number(value) : undefined, ...ageQuoted, ...(identity.inferredYear ? { name: identity.name } : {}) };
   }
   if (!value) return { [field]: undefined };
   const number = Number(value);
@@ -52,4 +65,9 @@ export function libraryCardAmounts(entry: TeaCompassEntry, displayCurrency: stri
 export function libraryChosen(entry: TeaCompassEntry, purchaseState?: LibraryPurchaseState) {
   return entry.decision === 'selected' || ['incoming', 'in_stock', 'depleted'].includes(entry.status)
     || (!!purchaseState && ['ordered', 'partially_received', 'received'].includes(purchaseState.status));
+}
+
+/** The pair's Want stands lit for a chosen tea and for one already on a draft order. */
+export function libraryWanted(entry: TeaCompassEntry, purchaseState?: LibraryPurchaseState) {
+  return libraryChosen(entry, purchaseState) || !!purchaseState?.draftTransactionId;
 }

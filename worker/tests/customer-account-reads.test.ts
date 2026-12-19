@@ -136,6 +136,8 @@ describe('customer account reads', () => {
     expect(journey.sessionsAttended).toBe(1);
     expect(journey.totalTeas).toBe(1);
     expect(journey.teaTypeMap).toMatchObject({ Yancha: 1 });
+    // Your sits shows no marks for how often someone came (gamification, Adrian, 2026-12-02).
+    expect(journey).not.toHaveProperty('milestones');
   });
 
   it('reads a sample tasting through the set it belongs to', async () => {

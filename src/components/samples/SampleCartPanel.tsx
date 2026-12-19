@@ -12,7 +12,9 @@ import { useTeaCompassStore } from '../../lib/teaCompassStore';
 import { hydrateCompassEntries } from '../../lib/teaCompassSync';
 import { useAppStore } from '../../lib/store';
 
-const GRAM_PRESETS = [5, 10, 15, 25, 50];
+/** The amounts a Sample list row asks the supplier for (also the redesign's "Ask for one"). */
+export const SAMPLE_LIST_GRAMS = [5, 10, 15, 25, 50];
+const GRAM_PRESETS = SAMPLE_LIST_GRAMS;
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 

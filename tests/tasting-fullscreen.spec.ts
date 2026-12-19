@@ -7,12 +7,12 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 768
     await installCompassHarness(page);
     await openCompass(page);
     await page.getByPlaceholder('Tea name').filter({ visible: true }).fill('Full screen tasting');
-    await page.getByRole('button', { name: /tasting profile/i }).click();
+    await page.getByTestId('curate-taste-button').filter({ visible: true }).click();
     const surface = page.locator('.tasting-session-surface');
     await expect(surface).toBeVisible();
     const box = await surface.boundingBox();
     expect(box).toMatchObject({ x: 0, y: 0, width: viewport.width, height: viewport.height });
-    await page.getByRole('button', { name: 'Taste', exact: true }).filter({ visible: true }).click();
+    await page.getByLabel(/tasting sections/i).getByRole('button', { name: 'Taste', exact: true }).filter({ visible: true }).click();
     await page.getByRole('button', { name: 'Explore The five tastes', exact: true }).focus();
     await page.keyboard.press('Enter');
     const savory = page.getByRole('button', { name: 'Savory (umami)', exact: true });
@@ -35,7 +35,6 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 1024, height: 768
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({ path: `test-results/tasting-fullscreen-${viewport.width}.png`, fullPage: true });
     await page.getByRole('button', { name: 'Close', exact: true }).click();
-    await page.getByRole('button', { name: 'Save and close', exact: true }).click();
     await expect(surface).toHaveCount(0);
     await expectNoUnhandledCompassApi(page);
   });

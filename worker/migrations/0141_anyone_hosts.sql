@@ -1,4 +1,4 @@
--- Launch 3, anyone can host (todo/plans/guests-and-tea-masters-launch-3-run.md, slice J1).
+-- Launch 3, anyone can host (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-3-run.md, slice J1).
 -- Columns only. No existing row is changed.
 
 -- Adrian stops one host by hand: no new table and no new seat. Guests already

@@ -21,3 +21,14 @@ test('the prompt carries the page rules and says when the research note is missi
   assert.match(prompt, /RULE-ONE/);
   assert.match(prompt, /research note behind the page is missing/);
 });
+
+test('an entry names the words nobody could explain, so leaving them out is not held', () => {
+  const entry = { kind: 'entry', groupLabel: 'Qing Mao Hong Cha', groupMeta: 'Red', paragraphs: ['Hong cha is red tea.'] };
+  assert.match(judgePrompt({ ...entry, leftOut: ['Qing Mao'] }, { pages: '', voice: '' }, null), /left out on purpose \(Adrian, 2026-11-30\): Qing Mao\./);
+  assert.doesNotMatch(judgePrompt(entry, { pages: '', voice: '' }, null), /left out on purpose/);
+});
+
+test('an entry carries what the name words mean, from the record', () => {
+  const entry = { kind: 'entry', groupLabel: 'Bamboo Leaf Old Tea', groupMeta: 'Dark', paragraphs: ['It is wrapped in bamboo leaf.'], nameNotes: ['Bamboo Leaf in the name is how this tea is wrapped: in bamboo leaf.'] };
+  assert.match(judgePrompt(entry, { pages: '', voice: '' }, null), /which count as fact: Bamboo Leaf in the name is how this tea is wrapped/);
+});

@@ -33,10 +33,6 @@
         "text": "Green tea is made to be drunk within a year or two, and there is no tradition of [keeping it for decades](green:ageing). At eighty-eight years this one sits far outside what the type promises. What it has become depends on how it was kept over those years, and the record does not say."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Green tea takes water well below the boil, about 80°C, a little cooler for the youngest leaf and a little warmer for older, larger leaf. Boiling water draws out bitterness and dries the cup. A common start is about 2 grams of leaf to 100 ml, in a glass or a small gaiwan, with short steeps of half a minute to two minutes, and the same leaf can be brewed a few times."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "green tea",
@@ -63,10 +59,6 @@
     },
     {
       "claimId": "green:ageing",
-      "rev": 1
-    },
-    {
-      "claimId": "green:brewing",
       "rev": 1
     },
     {

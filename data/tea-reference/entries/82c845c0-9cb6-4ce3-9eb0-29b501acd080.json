@@ -31,10 +31,6 @@
         "text": "It was made as [ripe pu’er](shou:definition) in 2006 and kept loose rather than pressed, thirty-three years after Yunnan’s state factories brought the [wet-pile method](shou:wet-piling) into production. The pile is wetted, heaped and covered to hold the heat its microbes give off, then turned to let air in, so that in weeks the leaf reaches a change that raw pu’er only finds over years of keeping."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Ripe pu’er takes boiling water: fermented, tightly packed leaf needs full heat to open, and it does not scald the way green tea can. A common start is about 7 grams to 100 ml and one quick rinse, which wakes the leaf and carries off dust and any pile smell. Then short steeps that lengthen as the leaf opens, so the cup stays clear rather than heavy; it gives eight or more good cups."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged ripe pu’er",
@@ -61,10 +57,6 @@
     {
       "claimId": "shou:wet-piling",
       "rev": 2
-    },
-    {
-      "claimId": "shou:brewing",
-      "rev": 1
     },
     {
       "claimId": "shou:notice-aged",

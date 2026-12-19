@@ -1,38 +1,47 @@
-import React, { useState, useEffect, useMemo, useCallback, lazy, Suspense } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef, lazy, Suspense } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { useLocation, useSearchParams, type Location } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams, type Location } from 'react-router-dom';
+import { normalizeTeaType } from '../wisdom';
+import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import { resolveTermLabel } from '../data/tastingTaxonomy';
 import { PRODUCT_PATH_RE } from '../hooks/useProductModalRoute';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { Check, ChevronDown } from 'lucide-react';
 import { InventoryItem, Account } from '../types';
 import { CollectionTab } from './shop/CollectionTab';
-import { CurrencySelect } from './shop/CurrencySelect';
+import { ShopBar, ShopBarHeadContext, type ShopBarHead } from './shop/ShopBar';
 import { TeaInventory } from './TeaInventory';
 import { TeawareCatalog } from './TeawareCatalog';
-import { PageHeader } from './shared/PageHeader';
-import { PageHeaderTabs } from './shared/PageHeaderTabs';
 import { Icons } from './Icons';
 import { STARTER_TEA_SETS, STARTER_TEAWARE_SETS } from '../constants';
-import { AnchoredMenu } from './shared/AnchoredMenu';
-import { SectionSkeleton } from './shared/SectionSkeleton';
+import { ShopRowsOutline } from './shared/sectionOutlines';
 import { resolvePublicSetItems } from './shop/setContents';
 import { SetLedger } from './shop/SetLedger';
 import { useShopPrice } from './shop/shopPrice';
 import { quoteForDisplay } from '../lib/teaPricing';
 import { useAdminOverlay } from '../hooks/useAdminOverlay';
 import { useScrollRestoration } from '../hooks/useScrollRestoration';
-import { useRates } from '../admin/hooks/useAdminData';
+import { MY_COLLECTIONS_KEY, useCollectionProductIds, useMyCollections } from '../hooks/useMyCollections';
+import { useProducts, useRates } from '../admin/hooks/useAdminData';
 import { ToastProvider } from '../admin/components/Toast';
-import { useAppStore } from '../lib/store';
+import { selectIsOwnerTier, useAppStore } from '../lib/store';
 import { fetchNetworkStores } from '../lib/storefrontApi';
+import { resolveInventoryStoreSlug } from '../lib/publicProductNavigation';
+import { productToInventoryItem } from '../admin/utils';
+import { useStockGalleryCovers } from './shop/useStockGalleryPreviews';
 
 import type { StarterSet } from '../types';
 import type { Product } from '../admin/types';
 import { api } from '../lib/api';
 import { buildProductUpdatePayload } from '../admin/productUpdatePayload';
 
+/** Two names for the same kind of tea ("Shou Puer", "Shou") are one thread. */
+function sameKind(a: string, b: string): boolean {
+  const kind = (type: string) => (normalizeTeaType(type) ?? type).trim().toLowerCase();
+  return kind(a) === kind(b);
+}
+
+const UnpublishedShop = lazy(() => import('./shop/UnpublishedShop'));
 const AddProductModal = lazy(() => import('../admin/components/AddProductModal').then(m => ({ default: m.AddProductModal })));
 const ProductEditPanel = lazy(() => import('../admin/components/ProductEditPanel').then(m => ({ default: m.ProductEditPanel })));
 
@@ -58,16 +67,19 @@ const ALL_TABS = [
   { id: 'tea', label: 'Tea' },
   { id: 'teaware', label: 'Teaware' },
   { id: 'sets', label: 'Sets' },
-  { id: 'collection', label: 'Liked' },
+  // "Kept", the same word as the first row of the Keep sheet (Adrian, 2026-12-05).
+  { id: 'collection', label: 'Kept' },
 ];
 
-// Teaware and Sets are paused until there is something to put in them
-// (Adrian, 2026-09-28; the reminder to bring them back is in TODO.md). They
-// are hidden, not deleted, and the browser test server shows them so the
-// specs that cover them keep running.
-const PAUSED_TABS = new Set(['teaware', 'sets']);
+// Sets is paused until there is something to put in it (Adrian, 2026-09-28;
+// the reminder to bring it back is in TODO.md). Teaware came back on
+// 2026-12-04 ("also teaware needs to be shown"). Sets is hidden, not deleted,
+// and the browser test server shows it so the specs that cover it keep running.
+const PAUSED_TABS = new Set(['sets']);
 const SHOW_PAUSED_TABS = import.meta.env.VITE_SHOP_SHOW_PAUSED_TABS === '1';
 const TABS = SHOW_PAUSED_TABS ? ALL_TABS : ALL_TABS.filter(tab => !PAUSED_TABS.has(tab.id));
+const PREVIEW_TABS = ALL_TABS.filter(tab => tab.id === 'tea' || tab.id === 'teaware');
+const EMPTY_PRODUCTS: Product[] = [];
 
 export const Shop: React.FC<ShopProps> = ({
   teaInventory,
@@ -89,13 +101,14 @@ export const Shop: React.FC<ShopProps> = ({
      pressed Back landed on Tea and lost their place. Written with replace, so
      switching tabs never adds a history step of its own. */
   const [activeTab, setActiveTabState] = useState<ShopTab>(() => {
-    const fromUrl = new URLSearchParams(window.location.search).get('tab');
+    const params = new URLSearchParams(window.location.search);
+    const fromUrl = params.get('tab');
     const known = fromUrl === 'teaware' || fromUrl === 'sets' || fromUrl === 'collection';
-    return known && TABS.some(tab => tab.id === fromUrl) ? fromUrl : 'tea';
+    const tabs = params.get('visibility') === 'unpublished' ? PREVIEW_TABS : TABS;
+    return known && tabs.some(tab => tab.id === fromUrl) ? fromUrl : 'tea';
   });
   const [isAddingToCart, setIsAddingToCart] = useState<Record<string, boolean>>({});
   const [addedProductId, setAddedProductId] = useState<string | null>(null);
-  const [storePickerOpen, setStorePickerOpen] = useState(false);
   // The page scrolls on the window, not on a container. The list used to sit in
   // an overflow-y-auto div that never actually scrolled (nothing capped its
   // height), which made it the scrollport for the sticky filter band: the band
@@ -119,6 +132,12 @@ export const Shop: React.FC<ShopProps> = ({
       return next;
     }, { replace: true });
   }, [setSearchParams]);
+  // A link to a shelf from inside the shop ("Your collections" in the Save
+  // picker) changes the address without remounting: follow it.
+  const urlTab = searchParams.get('tab');
+  useEffect(() => {
+    if (urlTab === 'collection') setActiveTabState('collection');
+  }, [urlTab]);
   const urlStore = searchParams.get('store');
   useEffect(() => {
     if (urlStore && urlStore !== shopStoreSlug) {
@@ -140,6 +159,8 @@ export const Shop: React.FC<ShopProps> = ({
    */
   const threadOrigin = searchParams.get('origin');
   const threadType = searchParams.get('type');
+  // ?type= may name several types, comma-separated (the quiz's "Teas to try").
+  const threadTypes = threadType ? threadType.split(',').map(t => t.trim().toLowerCase()).filter(Boolean) : [];
   const threadFlavor = searchParams.get('flavor');
   const threadFeel = searchParams.get('feel');
   const thread = threadOrigin ?? threadType ?? threadFlavor ?? threadFeel;
@@ -147,29 +168,24 @@ export const Shop: React.FC<ShopProps> = ({
   const threadLabel = threadOrigin
     ? `From ${threadOrigin}`
     : threadType
-      ? `${threadType} tea`
+      ? `${threadType.split(',').map(t => t.trim()).filter(Boolean).join(' or ')} tea`
       : threadFlavor
         ? resolveTermLabel(threadFlavor)
         : threadFeel
           ? resolveTermLabel(threadFeel)
           : '';
 
-  const clearThread = () => {
+  const withoutThread = (() => {
     const next = new URLSearchParams(searchParams);
     for (const key of ['origin', 'type', 'flavor', 'feel']) next.delete(key);
-    setSearchParams(next, { replace: true });
-  };
-
-  const threadedTea = useMemo(() => {
-    if (!thread) return teaInventory;
-    return teaInventory.filter(item => {
-      if (threadOrigin && !(item.origin ?? '').toLowerCase().includes(threadOrigin.toLowerCase())) return false;
-      if (threadType && (item.type ?? '').toLowerCase() !== threadType.toLowerCase()) return false;
-      if (threadFlavor && !(item.tasting?.flavor ?? []).includes(threadFlavor)) return false;
-      if (threadFeel && !(item.tasting?.feeling ?? []).includes(threadFeel)) return false;
-      return true;
-    });
-  }, [teaInventory, thread, threadOrigin, threadType, threadFlavor, threadFeel]);
+    const rest = next.toString();
+    return rest ? `?${rest}` : '';
+  })();
+  const navigate = useNavigate();
+  // A tea page's "Follow the thread" link says which tea it came from and the words it showed.
+  const threadState = (useLocation().state ?? null) as { threadFrom?: { id?: string; name: string }; threadLabel?: string } | null;
+  const threadFrom = threadState?.threadFrom;
+  const threadHeading = threadState?.threadLabel ?? threadLabel;
 
   // Product URLs are handled by real routing now: grid taps push
   // /shop/product/:id with background state (modal over this component) and
@@ -217,15 +233,130 @@ export const Shop: React.FC<ShopProps> = ({
   const { favoriteTeas, toggleFavoriteTea } = useAppStore();
   const savedSetIds = useMemo(() => new Set(favoriteTeas), [favoriteTeas]);
 
+  // The Saved shelf's collections: the person's own shelf of them, and the one
+  // they picked in the bar's drawer, which narrows Saved to that collection's teas.
+  const signedIn = useAppStore(state => Boolean(state.authUser));
+  const queryClient = useQueryClient();
+  const myCollections = useMyCollections();
+  const linkedCollections = useMemo(
+    () => myCollections.filter((row): row is typeof row & { slug: string } => Boolean(row.slug)),
+    [myCollections],
+  );
+  const [savedCollectionSlug, setSavedCollectionSlug] = useState<string | null>(null);
+  const [makingCollection, setMakingCollection] = useState(false);
+  const savedCollection = linkedCollections.find(row => row.slug === savedCollectionSlug) ?? null;
+  const collectionProductIds = useCollectionProductIds(savedCollection?.slug ?? null);
+
   // Admin overlay state
   const { isAdmin, productMap, refetchProducts } = useAdminOverlay();
+  const sessionReady = useAppStore(state => state.isSessionReady && Boolean(state.authUser));
+  const ownerTier = useAppStore(selectIsOwnerTier);
+  const accountSlug = useAppStore(state => state.memberships.find(member => member.account_id === state.activeAccountId)?.slug
+    ?? state.activeAccount?.slug);
+  const canReview = sessionReady && (isAdmin || ownerTier) && accountSlug === resolveInventoryStoreSlug(searchParams, shopStoreSlug);
+  const showUnpublished = canReview && searchParams.get('visibility') === 'unpublished';
+  const unpublishedStock = useProducts({ enabled: showUnpublished });
+  const selectedDraft = showUnpublished ? searchParams.get('draft') : null;
+  const tabs = showUnpublished ? PREVIEW_TABS : TABS;
+  const browseTab = tabs.some(tab => tab.id === activeTab) ? activeTab : 'tea';
+  const unpublishedProducts = useMemo(() => (unpublishedStock.data ?? EMPTY_PRODUCTS).filter(product =>
+    product.status !== 'Archived' && (product.status === 'Draft' || !product.isPublic || !product.shownInShop)),
+  [unpublishedStock.data]);
+  const coverIds = useMemo(() => unpublishedProducts
+    .filter(product => (product.type === 'Teaware') === (browseTab === 'teaware'))
+    .map(product => product.id), [unpublishedProducts, browseTab]);
+  const covers = useStockGalleryCovers(showUnpublished, coverIds);
+  const previewInventory = useMemo(() => {
+    const tea: InventoryItem[] = [];
+    const teaware: InventoryItem[] = [];
+    for (const product of unpublishedProducts) {
+      const item = {
+        ...productToInventoryItem(product),
+        name: product.givenName || product.productName,
+        subcategory: product.teawareCategory,
+        image: covers[product.id] || product.imageUrl || '',
+        tastingSource: product.tastingSource,
+        isCurated: product.isCurated,
+        moodTags: product.moodTags,
+        flavorTags: product.flavorTags,
+        cost_price: '',
+      };
+      (item.category === 'ware' ? teaware : tea).push(item);
+    }
+    return { tea, teaware };
+  }, [unpublishedProducts, covers]);
+  const browseTea = showUnpublished ? previewInventory.tea : teaInventory;
+  const browseTeaware = showUnpublished ? previewInventory.teaware : teawareInventory;
+  const browseLoading = showUnpublished ? unpublishedStock.isPending : isLoading;
+  const browseError = showUnpublished ? unpublishedStock.isError : isError;
+  const browseRetry = showUnpublished ? () => { void unpublishedStock.refetch(); } : onRetry;
+  // The owner's preview keeps the server's own words. A visitor does not get
+  // "Request failed (503)" or a limiter's "Too many requests" as the reason
+  // the shop is empty: an answer from the server that is not the teas reads
+  // as one plain sentence, and a connection fault keeps its own.
+  const browseErrorMessage = showUnpublished ? unpublishedStock.error?.message
+    : error && typeof (error as { status?: unknown }).status === 'number'
+      ? 'The shop is not answering right now. Please try again in a moment.'
+      : error?.message;
+  const threadedTea = useMemo(() => {
+    if (!thread) return browseTea;
+    return browseTea.filter(item => {
+      // "Other shou puer" means the others: the tea the reader came from is not among them.
+      if (threadFrom?.id && item.id === threadFrom.id) return false;
+      if (threadOrigin && !(item.origin ?? '').toLowerCase().includes(threadOrigin.toLowerCase())) return false;
+      // Compare the named kinds, so "Shou Puer" and "Shou" are the same thread (the shelf's own
+      // type filter rewrites ?type= to the shorter name, which left one tea of sixteen).
+      if (threadTypes.length && !threadTypes.some(type => sameKind(type, item.type ?? ''))) return false;
+      if (threadFlavor && !(item.tasting?.flavor ?? []).includes(threadFlavor)) return false;
+      if (threadFeel && !(item.tasting?.feeling ?? []).includes(threadFeel)) return false;
+      return true;
+    });
+  }, [browseTea, thread, threadOrigin, threadType, threadFlavor, threadFeel, threadFrom?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const browseScroll = useRef<number | null>(null);
+  useEffect(() => {
+    if (selectedDraft) window.scrollTo(0, 0);
+    else if (showUnpublished && browseScroll.current !== null) {
+      window.scrollTo(0, browseScroll.current);
+      browseScroll.current = null;
+    }
+  }, [selectedDraft, showUnpublished]);
+
+  const setReviewMode = (unpublished: boolean) => {
+    const next = new URLSearchParams(searchParams);
+    if (unpublished) next.set('visibility', 'unpublished');
+    else next.delete('visibility');
+    next.delete('draft');
+    const nextTabs = unpublished ? PREVIEW_TABS : TABS;
+    if (!nextTabs.some(tab => tab.id === activeTab)) {
+      next.delete('tab');
+      setActiveTabState('tea');
+    }
+    browseScroll.current = null;
+    setSearchParams(next, { replace: true });
+  };
+  const openDraft = (draftId: string | null) => {
+    const next = new URLSearchParams(searchParams);
+    if (draftId) {
+      browseScroll.current = window.scrollY;
+      next.set('draft', draftId);
+    } else next.delete('draft');
+    setSearchParams(next, { replace: !draftId });
+  };
+  const openPreview = showUnpublished ? (item: InventoryItem) => openDraft(item.id) : undefined;
   const { data: rates = [] } = useRates();
-  const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+  const [editing, setEditing] = useState<{ product: Product; draft: boolean } | null>(null);
+  const editingProduct = editing && (editing.draft ? selectedDraft === editing.product.id : isAdmin)
+    ? editing.product
+    : null;
+  const editDraft = (product: Product) => {
+    if (selectedDraft === product.id) setEditing({ product, draft: true });
+  };
   const [showCreateModal, setShowCreateModal] = useState(false);
 
   const handleAdminEdit = (itemId: string) => {
     const product = productMap.get(itemId);
-    if (product) setEditingProduct(product);
+    if (product) setEditing({ product, draft: false });
   };
 
   const handleAddToCart = (item: InventoryItem, qty: number, total: number) => {
@@ -333,96 +464,45 @@ export const Shop: React.FC<ShopProps> = ({
     </div>
   );
 
+  /* The one top bar (shop/ShopBar.tsx). The head is built here and the shelf
+     that is showing draws the bar with its own controls; with no shelf on the
+     page (Saved, loading, an error) the page draws it itself. */
+  const savedTeaIds = useMemo(
+    () => favoriteTeas.filter(id => teaInventory.some(item => item.id === id)),
+    [favoriteTeas, teaInventory],
+  );
+  const barHead: ShopBarHead | null = selectedDraft ? null : {
+    tabs,
+    activeTab: browseTab,
+    onTab: tabId => setActiveTab(tabId as ShopTab),
+    review: canReview ? { unpublished: showUnpublished, set: setReviewMode } : undefined,
+    cart: showUnpublished || !onCartClick ? undefined : { count: cartItemCount ?? 0, open: onCartClick },
+    stores: networkStores.length > 1 ? {
+      options: networkStores.map(store => ({ id: store.slug, label: store.location_city || store.name })),
+      active: shopStoreSlug || 'teajia-bali',
+      label: activeStoreLabel,
+      pick: slug => setShopStoreSlug(slug === 'teajia-bali' ? null : slug),
+    } : undefined,
+    saved: {
+      options: [{ id: '', label: 'All kept' }, ...linkedCollections.map(row => ({ id: row.slug, label: row.title }))],
+      active: savedCollection?.slug ?? '',
+      pick: slug => { setSavedCollectionSlug(slug || null); setMakingCollection(false); },
+      make: signedIn && savedTeaIds.length > 0 ? () => { setSavedCollectionSlug(null); setMakingCollection(true); } : undefined,
+    },
+  };
+  const teaShelfShown = !browseError && !(browseLoading && browseTea.length === 0) && browseTab === 'tea';
+  const wareShelfShown = !browseError && !(browseLoading && browseTeaware.length === 0) && browseTab === 'teaware';
+
+  // No fade in: after the loader, a page rising from nothing read as the
+  // section loading again (Adrian, 2026-11-29).
   return (
-    <div className="flex flex-col flex-1 bg-tea-bg animate-[fadeIn_0.5s_ease-out]">
+    <ShopBarHeadContext.Provider value={barHead}>
+    <div className="flex flex-col flex-1">
       <Helmet>
         <title>Shop · Teajia</title>
         <meta name="description" content="Browse curated fine teas and teaware. Oolongs, pu-erh, greens, whites, and handmade vessels, sourced directly from farmers and artisans." />
       </Helmet>
-      <PageHeader
-        title="Shop"
-        subtitle="Sourced by hand, one lot at a time."
-        gutter="mx-3 md:mx-4"
-        onCartClick={onCartClick}
-        /* No magnifier and no table on this header. The shop's own body carries
-           a search field forty pixels below this row, and the navigation at the
-           foot of the screen carries both search and the table, so drawing them
-           here is the same door three times and it costs the currency control
-           the room to be seen. The order stays: it is the only one of the three
-           the shop itself is about. */
-        showSearch={false}
-        cartItemCount={cartItemCount}
-        rightContent={
-          <div className="flex items-center gap-1">
-            <CurrencySelect />
-            {networkStores.length > 1 ? (
-              <AnchoredMenu
-                align="right"
-                width={180}
-                className="!bg-tea-elevated"
-                role="listbox"
-                open={storePickerOpen}
-                onOpenChange={setStorePickerOpen}
-                trigger={(props) => (
-                  <button
-                    {...props}
-                    type="button"
-                    aria-label={`Choose store, currently ${activeStoreLabel}`}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-ui-12 text-tea-text-sec hover:text-tea-text hover:bg-tea-accent-sub transition-colors"
-                  >
-                    <Icons.Location className="w-3.5 h-3.5 text-tea-text-sec" />
-                    <span className="tracking-wide">{activeStoreLabel}</span>
-                    <ChevronDown className={`w-3 h-3 transition-transform ${storePickerOpen ? 'rotate-180' : ''}`} />
-                  </button>
-                )}
-              >
-                {(close) => (
-                  <>
-                    {networkStores.map(store => {
-                      const isActive = store.slug === (shopStoreSlug || 'teajia-bali');
-                      return (
-                        <button
-                          type="button"
-                          key={store.slug}
-                          role="option"
-                          aria-selected={isActive}
-                          onClick={() => {
-                            setShopStoreSlug(store.slug === 'teajia-bali' ? null : store.slug);
-                            close();
-                          }}
-                          className={`w-full text-left px-3 py-2 flex items-center gap-2.5 text-ui-13 transition-colors ${
-                            isActive
-                              ? 'text-tea-text bg-tea-accent-sub'
-                              : 'text-tea-text hover:bg-tea-accent-sub'
-                          }`}
-                        >
-                          <Icons.Location className="w-3.5 h-3.5 shrink-0 text-tea-text-dim" />
-                          <div className="flex-1 min-w-0">
-                            <div className="truncate text-ui-13">{store.location_city || store.name}</div>
-                            {store.location_country && (
-                              <div className="text-ui-10 text-tea-text-dim truncate">{store.location_country}</div>
-                            )}
-                          </div>
-                          {isActive && <Check className="w-3.5 h-3.5 text-tea-gold shrink-0" aria-hidden="true" />}
-                        </button>
-                      );
-                    })}
-                  </>
-                )}
-              </AnchoredMenu>
-            ) : null}
-          </div>
-        }
-      >
-        <PageHeaderTabs
-          tabs={TABS}
-          activeTab={activeTab}
-          onChange={(tabId) => setActiveTab(tabId as ShopTab)}
-          fit
-          hairlines={false}
-          gutter="mx-3 md:mx-4"
-        />
-      </PageHeader>
+      <h1 className="sr-only">Shop</h1>
 
       {/* Content */}
       {/*
@@ -434,24 +514,35 @@ export const Shop: React.FC<ShopProps> = ({
           mobile: bottom-[calc(56px+env(safe-area-inset-bottom,0px)+12px)]
           desktop: bottom-4 right-4
       */}
-      <div className="flex-1 max-w-[1400px] mx-auto w-full">
-        {isLoading && !isError && (
-          (activeTab === 'tea' && teaInventory.length === 0) ||
-          (activeTab === 'teaware' && teawareInventory.length === 0)
+      {selectedDraft && (
+        <Suspense fallback={<ShopRowsOutline />}>
+          <UnpublishedShop products={unpublishedProducts}
+            pending={unpublishedStock.isPending} failed={unpublishedStock.isError}
+            onRetry={() => { void unpublishedStock.refetch(); }}
+            draftId={selectedDraft} openDraft={openDraft} onEdit={editDraft} />
+        </Suspense>
+      )}
+      <div className={selectedDraft ? 'hidden' : 'flex-1 max-w-[1400px] mx-auto w-full'}
+        role={showUnpublished ? 'region' : undefined}
+        aria-label={showUnpublished ? 'Unpublished shop preview' : undefined}>
+        {barHead && !teaShelfShown && !wareShelfShown && <ShopBar head={barHead} />}
+        {browseLoading && !browseError && (
+          (browseTab === 'tea' && browseTea.length === 0) ||
+          (browseTab === 'teaware' && browseTeaware.length === 0)
         ) && (
-          <SectionSkeleton variant="shop" />
+          <ShopRowsOutline />
         )}
 
-        {isError && (
+        {browseError && (
           <div className="flex flex-col items-center text-center max-w-sm mx-auto py-20 px-6 animate-[fadeIn_0.5s_ease-out]">
             <Icons.AlertCircle className="w-7 h-7 text-tea-error" strokeWidth={1.25} />
-            <h3 className="font-display text-ui-17 text-tea-text mt-4">Unable to load teas</h3>
+            <h3 className="font-display text-ui-17 text-tea-text mt-4">{showUnpublished ? 'Unable to load unpublished items' : 'Unable to load teas'}</h3>
             <p className="text-ui-12 text-tea-text-sec leading-relaxed mt-2 mb-6">
-              {error?.message || 'We couldn\'t reach the server. Please check your connection and try again.'}
+              {browseErrorMessage || 'We couldn\'t reach the server. Please check your connection and try again.'}
             </p>
-            {onRetry && (
+            {browseRetry && (
               <button
-                onClick={onRetry}
+                onClick={browseRetry}
                 className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-tea-border text-tea-text-sec hover:text-tea-text hover:bg-tea-accent-sub transition-colors text-xs"
               >
                 Try again
@@ -460,59 +551,75 @@ export const Shop: React.FC<ShopProps> = ({
           </div>
         )}
 
-        {!isError && activeTab === 'collection' && (
+        {!browseError && browseTab === 'collection' && (
           <CollectionTab
             inventory={collectionInventory}
             onAddToCart={onAddToCart}
             modalLocation={modalLocation}
+            collection={savedCollection ? { title: savedCollection.title, productIds: collectionProductIds } : undefined}
+            newCollectionFrom={makingCollection ? savedTeaIds : undefined}
+            onCollectionMade={() => { void queryClient.invalidateQueries({ queryKey: MY_COLLECTIONS_KEY }); }}
+            onNewCollectionClosed={() => setMakingCollection(false)}
           />
         )}
 
-        {thread && activeTab === 'tea' && (
-          <div className="mx-auto mb-4 flex w-full max-w-[1200px] items-center gap-3 px-4">
-            <span className="font-sans text-ui-10 uppercase tracking-[0.2em] text-tea-text-dim">Following</span>
-            <button
-              type="button"
-              onClick={clearThread}
-              className="tap-target inline-flex min-h-[36px] items-center gap-2 bg-tea-gold/8 px-3 font-sans text-ui-12 text-tea-text transition-colors hover:bg-tea-gold/6"
-              aria-label={`Stop following ${threadLabel}`}
-            >
-              <span>{threadLabel}</span>
-              <span aria-hidden="true" className="text-tea-text-sec">&times;</span>
-            </button>
-            <span className="font-sans text-ui-11 tabular-nums text-tea-text-dim">
-              {threadedTea.length} {threadedTea.length === 1 ? 'tea' : 'teas'}
-            </span>
-          </div>
+        {thread && browseTab === 'tea' && (
+          /* Following a thread from a tea page (Adrian, 2026-12-16: "I don't know how to clear out
+             of there and it's too high to the top"): a plain heading for what is shown, a way back
+             to the tea it came from, and a way to see every tea, all in the reading column. */
+          <section aria-label={`Following ${threadHeading}`} className="mx-auto mb-6 mt-6 grid w-full max-w-[1200px] gap-3 px-4 lg:mt-8">
+            {threadFrom && (
+              <button type="button" onClick={() => navigate(-1)} className="btn-quiet btn-sm justify-self-start">
+                <Icons.Back className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="min-w-0 truncate">Back to {threadFrom.name}</span>
+              </button>
+            )}
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-tea-border pb-3">
+              <div className="grid gap-1">
+                <span className={`${TYPOGRAPHY_CLASSES.label} text-tea-gold`}>Following the thread</span>
+                <h2 className="m-0 font-display text-ui-28 font-normal leading-tight text-tea-text">{threadHeading}</h2>
+                <span className="font-sans text-ui-13 tabular-nums text-tea-text-sec">
+                  {threadedTea.length} {threadedTea.length === 1 ? 'tea' : 'teas'}
+                </span>
+              </div>
+              <Link to={{ search: withoutThread }} className="btn-secondary btn-sm" aria-label={`Stop following ${threadHeading} and show every tea`}>
+                Show every tea
+              </Link>
+            </div>
+          </section>
         )}
 
-        {!isError && !(isLoading && teaInventory.length === 0) && activeTab === 'tea' && (
+        {teaShelfShown && (
           <TeaInventory
+            // Leaving a thread starts the shelf's own filters afresh from the address.
+            key={thread ? 'thread' : 'all'}
             inventory={threadedTea}
-            onAddToCart={onAddToCart}
+            onAddToCart={showUnpublished ? undefined : onAddToCart}
+            openPreview={openPreview}
             hideHeader
             showViewTabs={false}
-            showShopRecommendations
-            isAdmin={isAdmin}
+            showShopRecommendations={!showUnpublished}
+            isAdmin={!showUnpublished && isAdmin}
             adminProductMap={productMap}
             onAdminEdit={handleAdminEdit}
             modalLocation={modalLocation}
           />
         )}
 
-        {!isError && !(isLoading && teawareInventory.length === 0) && activeTab === 'teaware' && (
+        {wareShelfShown && (
           <TeawareCatalog
-            externalInventory={teawareInventory}
-            onAddToCart={onAddToCart}
+            externalInventory={browseTeaware}
+            onAddToCart={showUnpublished ? undefined : onAddToCart}
+            openPreview={openPreview}
             hideHeader
-            isAdmin={isAdmin}
+            isAdmin={!showUnpublished && isAdmin}
             adminProductMap={productMap}
             onAdminEdit={handleAdminEdit}
             modalLocation={modalLocation}
           />
         )}
 
-        {!isError && activeTab === 'sets' && renderSets()}
+        {!browseError && browseTab === 'sets' && renderSets()}
 
         {/* Recently Viewed was two strips, one here and one inside the tea
             list, both rendering at once on the tea tab. Both are gone: with no
@@ -521,7 +628,6 @@ export const Shop: React.FC<ShopProps> = ({
             Worth restoring when the products carry images. */}
       </div>
 
-      {/* Cart access is now handled by the global CartIndicator in App.tsx */}
 
 
 
@@ -546,7 +652,11 @@ export const Shop: React.FC<ShopProps> = ({
             <ProductEditPanel
               product={editingProduct}
               rates={rates}
-              onClose={() => { setEditingProduct(null); refetchProducts(); }}
+              onClose={() => {
+                setEditing(null);
+                refetchProducts();
+                if (showUnpublished) void unpublishedStock.refetch();
+              }}
               onSaveField={async (id, field, value) => {
                 // Persist FIRST. The panel treats a supplied onUpdate as the
                 // whole save path and does not fall back to its own writer, so
@@ -555,12 +665,13 @@ export const Shop: React.FC<ShopProps> = ({
                 const payload = buildProductUpdatePayload(field, value);
                 if (payload) await api.products.updateByDomain(id, payload);
                 // Then reflect it, so the field does not snap back on re-render.
-                setEditingProduct(prev => (prev && prev.id === id ? { ...prev, [field]: value } : prev));
+                setEditing(prev => prev?.product.id === id ? { ...prev, product: { ...prev.product, [field]: value } } : prev);
               }}
             />
           </Suspense>
         </ToastProvider>
       )}
     </div>
+    </ShopBarHeadContext.Provider>
   );
 };

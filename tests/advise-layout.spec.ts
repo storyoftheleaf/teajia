@@ -2,24 +2,16 @@ import { expect, test, type Page } from './fixtures';
 
 async function openAdvise(page: Page) {
   await page.goto('/advise', { waitUntil: 'domcontentloaded' });
-  await expect(page.getByRole('heading', { name: 'The Spaces to Share' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Open a\s*tea space/ })).toBeVisible();
 }
 
-test('shows the three services and the sub-ledger, live rows linked and soon rows not', async ({ page }) => {
+test('shows the five steps and links the other ways inside Your tea space', async ({ page }) => {
   await openAdvise(page);
-
-  await expect(page.getByRole('heading', { name: 'The Spaces to Share' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Tea House Design & Curation', exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Tea Curation & Sourcing', exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Sessions & Guidance', exact: true })).toBeVisible();
-
-  await expect(page.getByRole('link', { name: /For Your Space/i })).toHaveAttribute('href', '/for-your-space');
-
-  await expect(page.getByLabel('Selected Projects, coming soon')).toBeVisible();
-  await expect(page.getByLabel('Sourcing Journeys, coming soon')).toBeVisible();
-  await expect(page.getByLabel('Upcoming Sessions, coming soon')).toBeVisible();
-  await expect(page.locator('a[href="/advise?v=projects"]')).toHaveCount(0);
-  await expect(page.locator('a[href="/events"]')).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'How a space comes together' })).toBeVisible();
+  await expect(page.getByText('We bring what it needs to reach its goal.')).toBeVisible();
+  await expect(page.getByRole('link', { name: /Tea for your business/i }).first()).toHaveAttribute('href', '/for-your-space');
+  await expect(page.getByRole('link', { name: /Open a tea shop/i }).first()).toHaveAttribute('href', '/store-launch-playbook');
+  await expect(page.getByRole('link', { name: /Visit a tea space/i })).toHaveAttribute('href', '/tea-houses');
 });
 
 test('stays within mobile width and leaves the locked bottom bar unchanged', async ({ page }) => {
@@ -31,20 +23,26 @@ test('stays within mobile width and leaves the locked bottom bar unchanged', asy
   await expect(bottomBar).toBeVisible();
   await expect(bottomBar.getByRole('button', { name: 'Read' })).toBeVisible();
   await expect(bottomBar.getByRole('button', { name: 'Craft' })).toHaveCount(0);
-  await expect(bottomBar.getByRole('button', { name: 'Advise' })).toHaveAttribute('aria-current', 'page');
+  // Advise sits under Offerings (2026-12-07; under Tea spaces before that).
+  await expect(bottomBar.getByRole('button', { name: 'Advise' })).toHaveCount(0);
+  await expect(bottomBar.getByRole('button', { name: 'Offerings' })).toHaveAttribute('aria-current', 'page');
   await expect(bottomBar.getByRole('button', { name: 'Shop' })).toBeVisible();
-});
-
-test('opens the inquiry form with the sourcing interest pre-ticked from a sub-ledger row', async ({ page }) => {
-  await openAdvise(page);
-  await page.getByText('For a Collection', { exact: true }).click();
-  await expect(page.getByLabel('Your name')).toBeVisible();
-  await page.getByRole('button', { name: 'Tell us more (optional)' }).click();
-  await expect(page.getByLabel('Tea sourcing')).toBeChecked();
 });
 
 test('the lead cover opens the inquiry form', async ({ page }) => {
   await openAdvise(page);
   await page.getByRole('button', { name: 'Start a conversation', exact: true }).click();
   await expect(page.getByLabel('Your name')).toBeVisible();
+  await expect(page.getByText('What is the space for?')).toBeVisible();
+});
+
+test('on a desk each step band halves, the picture and the words swapping sides', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await openAdvise(page);
+  const sides = await page.locator('.tsb-run > .tsb-split').evaluateAll(bands => bands.slice(0, 5).map(band => {
+    const words = band.querySelector('.tsb-words')!.getBoundingClientRect();
+    const media = band.querySelector('.tsb-media')!.getBoundingClientRect();
+    return media.left < words.left ? 'picture-left' : 'picture-right';
+  }));
+  expect(sides).toEqual(['picture-left', 'picture-right', 'picture-left', 'picture-right', 'picture-left']);
 });

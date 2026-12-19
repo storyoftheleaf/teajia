@@ -1,10 +1,12 @@
-// Phase 1 of todo/plans/tea-wisdom-composed-entry.md: two hand-composed
+// Phase 1 of https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/tea-wisdom-composed-entry.md: two hand-composed
 // target entries on live Teajia records (read 2026-11-23 from
 // /api/products/public/:id). Every sentence rests on a Wisdom claim or on the
 // record's own fields; nothing is read from the name. Dev-only preview.
 import type { InventoryItem } from '../../../types';
 import type { ComposedEntry } from '../../../wisdom/reference/composedEntry';
 import { NAKA_LIVE_ITEM } from './fixtureProducts';
+// Fills the Wisdom data before this screen draws (wisdomData.ts).
+import '../../../wisdom/reference/wisdomDataEager';
 
 export interface ComposedFixture {
   slug: 'naka' | 'ripe-brick';
@@ -53,7 +55,6 @@ export const COMPOSED_FIXTURES: Record<ComposedFixture['slug'], ComposedFixture>
         { layer: 'type', text: 'This leaf was made into [ripe pu’er](shou:definition): heaped warm and damp in a [fermenting pile](shou:wet-piling), then pressed into a cake, so it drinks dark and soft now rather than after years of waiting.' },
         { layer: 'lot', text: 'Lahu families in Naka also make bamboo-tube tea, packing fresh leaf into bamboo and roasting it over the fire, a local way noted since the Qing period. This cake is a pressed ripe tea, made the other way.' },
       ],
-      brewing: { layer: 'brewing', text: 'Ease a piece off the cake along its edge with a pick rather than snapping it. Use boiling water, about 7 grams to 100 ml, one quick rinse, then short steeps that lengthen as the leaf opens.' },
       missing: ['The year it was pressed: unlocks the age paragraph', 'A voice note on where you found it', 'Photos of the cake and the leaf'],
     },
   },
@@ -68,7 +69,6 @@ export const COMPOSED_FIXTURES: Record<ComposedFixture['slug'], ComposedFixture>
         { layer: 'lot', text: 'A brick of [ripe pu’er](shou:definition) pressed in Yunnan in 1990, which spent the decades since in Guangzhou’s tea trade. That puts it in the style’s first two decades: the [wet-pile method](shou:wet-piling) only reached production in 1973.' },
         { layer: 'age', text: 'At thirty-six years the [smell of the pile](shou:age-young) is long gone, and the tea has settled into what the trade counts as [aged ripe pu’er](shou:age-aged). Storage shapes it as much as the years do.' },
       ],
-      brewing: { layer: 'brewing', text: 'Ease a piece off the brick along its edge with a pick rather than snapping it. Use boiling water, about 7 grams to 100 ml, one quick rinse, then short steeps that lengthen as the leaf opens. Old ripe tea like this gives eight or more good cups.' },
       notice: { layer: 'notice', styleName: 'aged ripe pu’er', text: 'A smooth, deep cup with a dark red liquor and woody, date-like or medicinal notes, which the trade calls aged aroma.' },
       missing: ['A voice note on how it drank for you', 'Photos of the brick and the liquor'],
     },

@@ -1,6 +1,7 @@
 # Teajia Design System
 
 > **The values live in [`src/styles/tokens.css`](../src/styles/tokens.css)**, the master style file. This document describes it; if the two disagree, the file wins. Buttons are one of seven classes there: `btn-primary`, `btn-secondary`, `btn-quiet`, `btn-icon`, `btn-tab`, `btn-chip`, `btn-field` (map: [docs/design/master-style-2026-11-19/BUTTON-MAP.md](design/master-style-2026-11-19/BUTTON-MAP.md)).
+> Size modifiers: `btn-sm`, `btn-lg`, and `btn-face` (the visible face inside a `tap-target` button or link that supplies the 44px touch area, so the face keeps its own height).
 
 A portable, self-contained spec for the Teajia visual language. Paste this whole document into a design tool (Claude Design, Figma, v0, etc.) to generate or evaluate a canonical page. Different page types compose these rules differently — the **rules are universal, the layouts vary**.
 
@@ -42,13 +43,17 @@ Run `npm run dev:test` and open `/preview/tea-ui/` on the local server. The refe
 | Use | Import | Examples in the app |
 |---|---|---|
 | Tea on a list or order | [`TeaCard`, `TeaCardTitle`, `TeaCardMetric`](../src/components/tea/TeaCard.tsx) | [Library](../src/components/TeaCompass/BrowseCard.tsx), [Purchase Tracking](../src/admin/components/inventory/PurchaseTrackingView.tsx) |
-| Tea identity at the top of a detail panel | [`TeaPanelSummary`](../src/components/tea/TeaPanelSummary.tsx) | [Stock](../src/admin/components/ProductEditPanel.tsx), [Library](../src/components/TeaCompass/CompassEntryDetailPanel.tsx) |
+| Tea identity as a framed card at the top of an admin panel | [`TeaPanelSummary`](../src/components/tea/TeaPanelSummary.tsx) | [Shipments](../src/admin/components/inventory/LogisticsShipmentCard.tsx) |
 | Main selection beside a compact quantity | [`TeaCardControlRow`](../src/components/tea/TeaCard.tsx) with `tea-card-control` on both controls | Supplier order |
 | A tasting or a more detailed continuation | [`TastingSession`](../src/components/tasting/TastingSession.tsx) and the [shared impression fields](../src/components/tasting/YourImpression.tsx) | Curate, the personal journal, and tea sessions |
 
 Start with the shared component and supply the fields and actions needed by the screen. Keep the name prominent, facts grouped together, and actions aligned. A detail panel puts the name, supplier or alternate name, and relevant context together before the editable sections. Form controls that sit on the same row share a height. Give a long selector the flexible column and a short quantity the compact one.
 
 Check the actual screen at 390 × 844 and desktop in both themes. Try long tea names, missing data, and disabled actions. The Playwright test [`tea-ui-reference.spec.ts`](../tests/tea-ui-reference.spec.ts) checks that the reference opens the actual card, detail sheet, and full tasting.
+
+### Tasting: tightened, never stripped
+
+The tasting is tightened, never stripped (tasting map of 2026-11-11). Leave these exactly alone: the four-section capsule with the centre seal as the way out, the wheel (lazy loading with "Try again", independent taste and aroma, the recap reveal that does not replay), the Texture and Effect vocabulary, the Storage character rail, the close prompt (an unchanged tea closes in one tap), Save staying open after saving, guest honesty ("Saved on this device only", with the account invitation after saving, not before), sample grams used once per opening, and the fast sheet's six one-tap questions.
 
 ---
 
@@ -66,11 +71,11 @@ All colors are stored as CSS variables that switch with mode. Components referen
 | `--tea-text` | `#ede4d4` | Primary text — cream white |
 | `--tea-text-sec` | `#cdc0a8` | Secondary text — **raised floor** for outdoor / low-light legibility (was `#b5a892`) |
 | `--tea-text-dim` | `#80735f` | Dimmed text — eyebrow labels, helper text, meta |
-| `--tea-gold` | `#a8874d` | **Structural** accent — primary buttons, active borders, focus rings, dots, button fills |
-| `--tea-gold-lt` | `#bfa06a` | Light gold — hover states only |
-| `--tea-readgold` | `#a8874d` | **Reading** gold — pinned for text. Type token names, eyebrow `§` markers, inline code, hover links |
-| `--tea-border` | `rgb(var(--tea-gold-rgb) / 0.08)` ≈ `rgba(168,135,77,0.08)` | Subtle gold borders — derived from tea-gold so they shift with accent palette |
-| `--tea-accent-sub` | `rgb(var(--tea-gold-rgb) / 0.10)` ≈ `rgba(168,135,77,0.10)` | Subtle gold backgrounds — pill backgrounds, focus glows |
+| `--tea-gold` | `#a58e63` | **Structural** accent — primary buttons, active borders, focus rings, dots, button fills |
+| `--tea-gold-lt` | `#baa581` | Light gold — hover states only |
+| `--tea-readgold` | `#a58e63` | **Reading** gold — pinned for text. Type token names, eyebrow `§` markers, inline code, hover links |
+| `--tea-border` | `rgb(var(--tea-gold-rgb) / 0.08)` ≈ `rgba(165,142,99,0.08)` | Subtle gold borders — derived from tea-gold so they shift with accent palette |
+| `--tea-accent-sub` | `rgb(var(--tea-gold-rgb) / 0.10)` ≈ `rgba(165,142,99,0.10)` | Subtle gold backgrounds — pill backgrounds, focus glows |
 | `--tea-leaf` | `#5A6E5A` | Success — never decorative |
 | `--tea-error` | `#c46a5a` | Error — **warm terracotta**, reads on espresso (was `#8a3a32` oxblood — too dim on brown) |
 
@@ -127,6 +132,8 @@ The split exists so structural accent can shift toward aged brass (or another to
 | UI sans | Plus Jakarta Sans | 300/400/500/600 | Buttons, tags, metadata, dense UI |
 | Mono | Plus Jakarta Sans 500 + `tabular-nums` | 500 | Prices, weights, codes, tabular numerics. **Rebound from IBM Plex Mono** — clean geometric numerals, no dotted zero, still column-aligns. |
 | Chinese | Noto Serif SC | 200/400/700 | Chinese product names |
+
+**Numbers are always lining figures (Adrian, banned for good 2026-12-15).** Cormorant and Lora draw old-style figures by default, where 3, 4, 5, 7 and 9 drop below the line; never use them for a number. `body` sets `lining-nums` and `'lnum' 1` and everything inherits it. Never ask for `oldstyle-nums` or `'onum'`, and never write the CSS `font:` shorthand (it resets both, which is how the tea page's year fell back to old-style); write `font-size`, `line-height` and `font-family` separately. `font: inherit` is fine. Guard: `src/styles/liningFigures.test.ts`.
 
 ### Type scale
 
@@ -224,6 +231,10 @@ The mobile bottom tab bar (52px + safe-area-inset-bottom) overlaps page content 
 | `bottom-nav-gap` | Fixed/absolute element 1rem above nav |
 
 On `lg+`, all of these reset to 0/standard — no `lg:` override needed.
+
+Behind the bars on a phone, one fixed layer (`.edge-fade`, in `App.tsx`) brings the page's own ground up from the screen's foot to 24px above the highest bar, so text scrolling under the capsule (and the bar's upper storey, where there is one) stops reading through. Never add a second fade or a backdrop of your own to a bottom bar.
+
+The bar's upper storey (`.nav-storey`, Adrian 2026-12-07, "Dark upper storey"): on a tea page the order line (keep, share, amount, total, Add as a gold field in the storey's right end), nothing else (the shop list's search and filters are in its top bar only; Adrian 2026-12-15 took the duplicate off the bottom). It is a second capsule of the navigation's exact shape (Adrian 2026-12-08: "they need to have the same shape as the other bars"), 8px above it, in the price list's dark ground; the navigation capsule is never reshaped. Every other page has the capsule alone, unchanged. Anything new for that place goes into the one storey; never a second bar above the capsule.
 
 ---
 
@@ -1664,4 +1675,3 @@ Part II is not a closed list. It's the set of recipes we've crystallized so far.
 ---
 
 > Universal rules (Part I). Concrete recipes (Part II). One visual language.
-

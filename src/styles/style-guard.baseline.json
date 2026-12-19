@@ -1,19 +1,19 @@
 {
   "master": "src/styles/tokens.css",
   "totals": {
-    "colors": 1571,
-    "sizes": 1605,
-    "fonts": 788
+    "colors": 1331,
+    "sizes": 1364,
+    "fonts": 667
   },
   "files": {
     "index.html": {
-      "colors": 10,
+      "colors": 8,
       "sizes": 1,
-      "fonts": 4
+      "fonts": 2
     },
     "src/App.tsx": {
       "colors": 0,
-      "sizes": 2,
+      "sizes": 1,
       "fonts": 0
     },
     "src/admin/components/AddProductModal.tsx": {
@@ -211,11 +211,6 @@
       "sizes": 5,
       "fonts": 0
     },
-    "src/admin/views/WholesaleOrdersList.tsx": {
-      "colors": 0,
-      "sizes": 3,
-      "fonts": 0
-    },
     "src/atlas/AtlasIndex.tsx": {
       "colors": 0,
       "sizes": 1,
@@ -266,66 +261,6 @@
       "sizes": 1,
       "fonts": 0
     },
-    "src/components/curate/AgentInbox.tsx": {
-      "colors": 0,
-      "sizes": 1,
-      "fonts": 0
-    },
-    "src/components/CurateV2/BrowseCard.tsx": {
-      "colors": 1,
-      "sizes": 1,
-      "fonts": 0
-    },
-    "src/components/CurateV2/CuratePrimitives.tsx": {
-      "colors": 0,
-      "sizes": 1,
-      "fonts": 0
-    },
-    "src/components/CurateV2/LedgerPdf.tsx": {
-      "colors": 13,
-      "sizes": 6,
-      "fonts": 11
-    },
-    "src/components/CurateV2/LedgerView.tsx": {
-      "colors": 0,
-      "sizes": 2,
-      "fonts": 0
-    },
-    "src/components/curate/PhotoCapture.tsx": {
-      "colors": 2,
-      "sizes": 4,
-      "fonts": 0
-    },
-    "src/components/CurateV2/SessionReview.tsx": {
-      "colors": 0,
-      "sizes": 3,
-      "fonts": 0
-    },
-    "src/components/CurateV2/TeaFace.tsx": {
-      "colors": 0,
-      "sizes": 0,
-      "fonts": 2
-    },
-    "src/components/CurateV2/TeaTagSheet.tsx": {
-      "colors": 10,
-      "sizes": 0,
-      "fonts": 5
-    },
-    "src/components/CurateV2/VendorHistory.tsx": {
-      "colors": 1,
-      "sizes": 0,
-      "fonts": 0
-    },
-    "src/components/CurateV2/index.tsx": {
-      "colors": 0,
-      "sizes": 1,
-      "fonts": 0
-    },
-    "src/components/LearnCurriculum.tsx": {
-      "colors": 0,
-      "sizes": 1,
-      "fonts": 0
-    },
     "src/components/LeftSidebar.tsx": {
       "colors": 2,
       "sizes": 1,
@@ -351,11 +286,6 @@
       "sizes": 1,
       "fonts": 0
     },
-    "src/components/Shop.tsx": {
-      "colors": 0,
-      "sizes": 1,
-      "fonts": 0
-    },
     "src/components/SinglePageRenderer.tsx": {
       "colors": 19,
       "sizes": 35,
@@ -364,11 +294,6 @@
     "src/components/SiteMenu.tsx": {
       "colors": 0,
       "sizes": 1,
-      "fonts": 0
-    },
-    "src/components/StoryModal.tsx": {
-      "colors": 0,
-      "sizes": 2,
       "fonts": 0
     },
     "src/components/TeaCompass/CaptureCard.tsx": {
@@ -394,16 +319,6 @@
     "src/components/TeaCompass/SessionReview.tsx": {
       "colors": 0,
       "sizes": 3,
-      "fonts": 0
-    },
-    "src/components/TeaCompass/TeaTagSheet.tsx": {
-      "colors": 10,
-      "sizes": 0,
-      "fonts": 5
-    },
-    "src/components/TeaCompass/VendorHistory.tsx": {
-      "colors": 1,
-      "sizes": 0,
       "fonts": 0
     },
     "src/components/TeaCompass/index.tsx": {
@@ -451,6 +366,16 @@
       "sizes": 12,
       "fonts": 7
     },
+    "src/components/curate/AgentInbox.tsx": {
+      "colors": 0,
+      "sizes": 1,
+      "fonts": 0
+    },
+    "src/components/curate/PhotoCapture.tsx": {
+      "colors": 2,
+      "sizes": 4,
+      "fonts": 0
+    },
     "src/components/events/AvailabilityBadge.tsx": {
       "colors": 0,
       "sizes": 1,
@@ -474,26 +399,11 @@
     "src/components/people/immersive.tsx": {
       "colors": 0,
       "sizes": 3,
-      "fonts": 1
+      "fonts": 0
     },
     "src/components/profile/PayAccessPanel.tsx": {
       "colors": 0,
       "sizes": 3,
-      "fonts": 0
-    },
-    "src/components/reader/BreathPacer.tsx": {
-      "colors": 0,
-      "sizes": 1,
-      "fonts": 0
-    },
-    "src/components/reader/InfographicCircle.tsx": {
-      "colors": 7,
-      "sizes": 0,
-      "fonts": 0
-    },
-    "src/components/reader/StackedCards.tsx": {
-      "colors": 0,
-      "sizes": 2,
       "fonts": 0
     },
     "src/components/samples/SampleCartPanel.tsx": {
@@ -524,11 +434,6 @@
     "src/components/shared/CartItem.tsx": {
       "colors": 0,
       "sizes": 3,
-      "fonts": 0
-    },
-    "src/components/shared/HapticSlider.tsx": {
-      "colors": 0,
-      "sizes": 2,
       "fonts": 0
     },
     "src/components/shared/InProcess.tsx": {
@@ -573,7 +478,7 @@
     },
     "src/components/shop/AlcoveCard.tsx": {
       "colors": 2,
-      "sizes": 1,
+      "sizes": 0,
       "fonts": 0
     },
     "src/components/shop/AlcoveModal.tsx": {
@@ -583,7 +488,7 @@
     },
     "src/components/shop/CollectionTab.tsx": {
       "colors": 0,
-      "sizes": 2,
+      "sizes": 1,
       "fonts": 0
     },
     "src/components/shop/SetLedger.tsx": {
@@ -611,11 +516,6 @@
       "sizes": 1,
       "fonts": 0
     },
-    "src/components/shop/TeawareAlcoveCard.tsx": {
-      "colors": 2,
-      "sizes": 1,
-      "fonts": 0
-    },
     "src/components/shop/TeawareCartControl.tsx": {
       "colors": 0,
       "sizes": 1,
@@ -623,8 +523,8 @@
     },
     "src/components/shop/alcove/AlcoveAboutSection.tsx": {
       "colors": 0,
-      "sizes": 1,
-      "fonts": 5
+      "sizes": 0,
+      "fonts": 3
     },
     "src/components/shop/alcove/AlcoveCarouselShell.tsx": {
       "colors": 0,
@@ -648,15 +548,10 @@
     },
     "src/components/shop/alcove/AlcoveIdentityHeader.tsx": {
       "colors": 0,
-      "sizes": 2,
-      "fonts": 0
-    },
-    "src/components/shop/alcove/AlcoveModals.tsx": {
-      "colors": 0,
       "sizes": 1,
       "fonts": 0
     },
-    "src/components/shop/alcove/AlcoveOriginLine.tsx": {
+    "src/components/shop/alcove/AlcoveModals.tsx": {
       "colors": 0,
       "sizes": 1,
       "fonts": 0
@@ -676,40 +571,15 @@
       "sizes": 1,
       "fonts": 0
     },
-    "src/components/storefront/Storefront.tsx": {
-      "colors": 0,
-      "sizes": 0,
-      "fonts": 1
-    },
     "src/components/tasting/AppearanceZone.tsx": {
       "colors": 0,
       "sizes": 0,
       "fonts": 3
     },
-    "src/components/tasting/BodyZone.tsx": {
-      "colors": 0,
-      "sizes": 0,
-      "fonts": 1
-    },
     "src/components/tasting/ColorSwatches.tsx": {
       "colors": 0,
       "sizes": 2,
       "fonts": 0
-    },
-    "src/components/tasting/FlavorSplit.tsx": {
-      "colors": 0,
-      "sizes": 4,
-      "fonts": 2
-    },
-    "src/components/tasting/NotesPanel.tsx": {
-      "colors": 0,
-      "sizes": 1,
-      "fonts": 0
-    },
-    "src/components/tasting/StateZone.tsx": {
-      "colors": 0,
-      "sizes": 2,
-      "fonts": 1
     },
     "src/components/tasting/TastingCard.tsx": {
       "colors": 24,
@@ -731,11 +601,6 @@
       "sizes": 4,
       "fonts": 0
     },
-    "src/components/tasting/ThroatZone.tsx": {
-      "colors": 0,
-      "sizes": 3,
-      "fonts": 0
-    },
     "src/components/tasting/approvedWheel/TeaWheel.js": {
       "colors": 281,
       "sizes": 1,
@@ -743,12 +608,12 @@
     },
     "src/components/tasting/approvedWheel/approved-wheel.css": {
       "colors": 209,
-      "sizes": 99,
+      "sizes": 76,
       "fonts": 38
     },
     "src/components/tasting/connected-sensations.css": {
       "colors": 0,
-      "sizes": 5,
+      "sizes": 4,
       "fonts": 2
     },
     "src/context/ThemeContext.tsx": {
@@ -773,13 +638,13 @@
     },
     "src/pages/ArticlePage.tsx": {
       "colors": 50,
-      "sizes": 29,
+      "sizes": 28,
       "fonts": 86
     },
     "src/pages/ContributorProfilePage.tsx": {
       "colors": 0,
       "sizes": 1,
-      "fonts": 3
+      "fonts": 1
     },
     "src/pages/ContributorsIndexPage.tsx": {
       "colors": 0,
@@ -796,29 +661,9 @@
       "sizes": 1,
       "fonts": 0
     },
-    "src/pages/ForYourSpacePage.tsx": {
-      "colors": 0,
-      "sizes": 1,
-      "fonts": 4
-    },
-    "src/pages/HomeV2Page.tsx": {
-      "colors": 0,
-      "sizes": 4,
-      "fonts": 2
-    },
     "src/pages/ImmersiveArticlePage.tsx": {
       "colors": 1,
       "sizes": 0,
-      "fonts": 0
-    },
-    "src/pages/PalettePreviewPage.tsx": {
-      "colors": 175,
-      "sizes": 20,
-      "fonts": 28
-    },
-    "src/pages/PassportPage.tsx": {
-      "colors": 0,
-      "sizes": 1,
       "fonts": 0
     },
     "src/pages/ProfilePaymentPage.tsx": {
@@ -826,45 +671,20 @@
       "sizes": 3,
       "fonts": 0
     },
-    "src/pages/SignInPage.tsx": {
-      "colors": 4,
-      "sizes": 0,
-      "fonts": 0
-    },
     "src/pages/SignUpPage.tsx": {
-      "colors": 4,
-      "sizes": 1,
-      "fonts": 0
-    },
-    "src/pages/SpacesPage.tsx": {
-      "colors": 0,
-      "sizes": 0,
-      "fonts": 3
-    },
-    "src/pages/StartHerePage.tsx": {
       "colors": 0,
       "sizes": 1,
-      "fonts": 0
-    },
-    "src/pages/TabStyleDemo.tsx": {
-      "colors": 3,
-      "sizes": 0,
       "fonts": 0
     },
     "src/pages/advise/AdviseIndex.tsx": {
       "colors": 0,
-      "sizes": 17,
-      "fonts": 27
+      "sizes": 6,
+      "fonts": 5
     },
-    "src/pages/lessons/LessonsHub.tsx": {
+    "src/pages/home/HomePage.tsx": {
       "colors": 0,
       "sizes": 1,
       "fonts": 0
-    },
-    "src/pages/lessons/LessonsIndex.tsx": {
-      "colors": 0,
-      "sizes": 6,
-      "fonts": 12
     },
     "src/pages/read/AtlasMapOfMountains.tsx": {
       "colors": 12,
@@ -891,11 +711,6 @@
       "sizes": 10,
       "fonts": 8
     },
-    "src/pages/read/EssayLongWayToCup.tsx": {
-      "colors": 5,
-      "sizes": 16,
-      "fonts": 9
-    },
     "src/pages/read/FieldNotesTwoRoomsBali.tsx": {
       "colors": 13,
       "sizes": 29,
@@ -921,15 +736,10 @@
       "sizes": 13,
       "fonts": 13
     },
-    "src/pages/read/PlateRow.tsx": {
-      "colors": 0,
-      "sizes": 5,
-      "fonts": 5
-    },
     "src/pages/read/ReadIndex.tsx": {
       "colors": 6,
-      "sizes": 5,
-      "fonts": 11
+      "sizes": 2,
+      "fonts": 6
     },
     "src/pages/read/ReadNotFound.tsx": {
       "colors": 0,
@@ -938,7 +748,7 @@
     },
     "src/pages/read/RitualSevenSteeps.tsx": {
       "colors": 34,
-      "sizes": 30,
+      "sizes": 29,
       "fonts": 19
     },
     "src/pages/read/RockRemembers.tsx": {
@@ -963,12 +773,12 @@
     },
     "src/pages/read/conversation/byline.css": {
       "colors": 0,
-      "sizes": 3,
+      "sizes": 2,
       "fonts": 4
     },
     "src/pages/read/conversation/conversation.css": {
       "colors": 0,
-      "sizes": 38,
+      "sizes": 17,
       "fonts": 27
     },
     "src/pages/read/conversation/pieces/porcelainAndTea.story.ts": {
@@ -978,22 +788,37 @@
     },
     "src/pages/read/immersive.tsx": {
       "colors": 5,
-      "sizes": 9,
+      "sizes": 8,
       "fonts": 11
     },
     "src/pages/read/publishControl.css": {
       "colors": 0,
-      "sizes": 6,
+      "sizes": 4,
       "fonts": 5
+    },
+    "src/pages/read/readRoomFrame.tsx": {
+      "colors": 0,
+      "sizes": 3,
+      "fonts": 4
     },
     "src/pages/read/storyEdit.tsx": {
       "colors": 0,
       "sizes": 7,
       "fonts": 4
     },
+    "src/pages/start/startWays.ts": {
+      "colors": 0,
+      "sizes": 1,
+      "fonts": 0
+    },
     "src/pages/wisdom/LineageTree.tsx": {
       "colors": 0,
       "sizes": 4,
+      "fonts": 0
+    },
+    "src/pages/wisdom/WisdomRoom.tsx": {
+      "colors": 0,
+      "sizes": 1,
       "fonts": 0
     },
     "src/pages/wisdom/frame.tsx": {
@@ -1008,7 +833,7 @@
     },
     "src/samples/SampleLabelSheet.tsx": {
       "colors": 17,
-      "sizes": 12,
+      "sizes": 4,
       "fonts": 10
     },
     "src/samples/SampleSetCreator.tsx": {
@@ -1017,9 +842,14 @@
       "fonts": 0
     },
     "src/styles/card-utilities.css": {
-      "colors": 176,
-      "sizes": 630,
-      "fonts": 19
+      "colors": 170,
+      "sizes": 196,
+      "fonts": 15
+    },
+    "src/styles/manage-rooms.css": {
+      "colors": 4,
+      "sizes": 361,
+      "fonts": 4
     },
     "src/styles/reader-animations.css": {
       "colors": 4,
@@ -1028,7 +858,7 @@
     },
     "src/styles/tailwind.css": {
       "colors": 13,
-      "sizes": 12,
+      "sizes": 9,
       "fonts": 2
     }
   }

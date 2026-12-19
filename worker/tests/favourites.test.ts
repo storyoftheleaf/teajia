@@ -58,7 +58,7 @@ async function favourites(user: string) {
   expect(response.status).toBe(200);
   return response.json() as Promise<{
     articles: Array<{ id: string; path: string }>;
-    shop_teas: Array<{ id: string; path: string }>;
+    shop_teas: Array<{ id: string; path: string; name?: string }>;
     chest_teas: Array<{ id: string }>;
   }>;
 }
@@ -80,6 +80,11 @@ describe('favourites', () => {
     const keys = JSON.stringify(mine).match(/"[a-z_]+":/g) ?? [];
     expect(keys.filter(key => /count|total|number|keeps/i.test(key))).toEqual([]);
     expect(Object.keys(mine).sort()).toEqual(['articles', 'chest_teas', 'shop_teas']);
+  });
+
+  it('calls a kept tea by the name the shop shows', async () => {
+    database.exec("UPDATE products SET given_name = 'Quiet Cliff' WHERE id = 'tea-shown'");
+    expect((await favourites('reader')).shop_teas[0].name).toBe('Quiet Cliff');
   });
 
   it('keeps and takes off an article, both idempotent', async () => {

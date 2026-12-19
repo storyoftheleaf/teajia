@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:54:48.928Z",
+  "composedAt": "2026-12-16T15:34:26.104Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,26 +11,29 @@
     "form": "Rolled",
     "year": null,
     "origin": "Taiwan",
-    "stockGrams": null,
-    "pricePerGramUsd": null,
-    "tags": []
+    "stockGrams": 110,
+    "pricePerGramUsd": 0.61,
+    "tags": [
+      "tropical fruit",
+      "toasted rice",
+      "floral honey",
+      "mild astringency"
+    ]
   },
   "entry": {
     "productId": "3530cfd4-b2d2-4381-bf7d-1492e418cac3",
     "paragraphs": [
       {
         "layer": "place",
-        "text": "A rolled oolong from [Taiwan](taiwan:on-a-label). The label says only that the leaf grew on the island; it names no mountain or township. The island's tea, and the craft of making oolong, came across the strait with [settlers from Fujian](taiwan:history), and rolled oolong is still what its [tea trade](taiwan:known-for) is built on."
+        "label": "The place",
+        "text": "This is a rolled GABA oolong from [Taiwan](taiwan:where-it-is), an island across the strait from mainland China. Its tea plants and the craft of oolong both came from Fujian with settlers. A tall range runs down its middle and east, and most tea gardens sit on the sheltered western side, in a warm, wet climate. The island is known above all for [rolled oolong](taiwan:known-for), much of it lightly oxidised, and GABA oolong grew out of that same craft."
       },
       {
         "layer": "type",
-        "text": "What sets this tea apart is how the fresh leaf was treated. [GABA tea](gaba:definition) names a method, not a plant or a place. Before the usual making, the leaf is held for some hours [without oxygen](gaba:making), in a sealed chamber of nitrogen or a vacuum. In that state it turns its glutamic acid into GABA, an amino acid, and cannot break it down again, so the finished tea holds much more of it than ordinary leaf. After that it is withered, tossed, fixed, rolled and dried like any [oolong](oolong:definition). The method began in Japan, where the finding is dated to 1987, and [the island's tea research station](gaba:history) later adapted it to oolong, alternating spells without oxygen with spells in air. The island is now a main source of GABA tea sold abroad."
+        "label": "The making",
+        "text": "[GABA](gaba:definition) names a way of making tea, not a plant or a place: gamma-aminobutyric acid is an amino acid already in tea leaf, and the leaf is treated so the finished tea carries much more of it than ordinary tea does. To get there, the fresh leaf spends hours [without oxygen](gaba:making), in a sealed drum or chamber filled with nitrogen or pumped to a vacuum. Starved of oxygen, the leaf turns its glutamic acid into GABA and cannot break it down again, so it builds up. Taiwan’s method alternates rounds without oxygen with rounds in air, and then the leaf is made as an oolong in the usual way: withered and tossed, fixed, rolled and dried. The figure most often given for calling a tea GABA tea is at least [150 mg in every 100 grams](gaba:threshold) of dry tea. The method was found in Japan, where Dr Tsushida and colleagues at the government tea research institute dated the finding to 1987. [Taiwan’s tea research station](gaba:history) then changed the method and adapted it to oolong, and Taiwan is now a main source of GABA tea sold abroad, under the trade name Jiayelong. The method needs no special leaf, since ordinary oolong types serve."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "In a cup or pot, steep it for about two to five minutes. It is forgiving of small changes in water temperature and steeping time. It can also be cold-brewed, steeped for some hours in the fridge."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "gABA oolong",
@@ -38,17 +41,15 @@
     },
     "missing": [
       "The year it was made: unlocks the age paragraph",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
-      "claimId": "taiwan:on-a-label",
-      "rev": 1
-    },
-    {
-      "claimId": "taiwan:history",
+      "claimId": "taiwan:where-it-is",
       "rev": 1
     },
     {
@@ -64,15 +65,11 @@
       "rev": 2
     },
     {
-      "claimId": "oolong:definition",
+      "claimId": "gaba:threshold",
       "rev": 1
     },
     {
       "claimId": "gaba:history",
-      "rev": 1
-    },
-    {
-      "claimId": "gaba:brewing",
       "rev": 1
     },
     {
@@ -82,5 +79,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T04:16:56.643Z"
+  "approvedAt": "2026-12-16T15:34:44.432Z"
 }

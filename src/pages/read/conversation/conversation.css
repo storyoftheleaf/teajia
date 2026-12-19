@@ -211,8 +211,11 @@
 }
 .tj-conv-credit p { margin: 0; text-wrap: balance; }
 .tj-conv-credit p + p { font-style: italic; color: var(--tj-read-dim); margin-top: 6px; }
-.tj-conv-credit p.tj-conv-credit-links { font-style: normal; display: flex; justify-content: center; flex-wrap: wrap; gap: 0 22px; margin-top: 10px; font-size: 15px; }
+.tj-conv-credit .tj-conv-credit-links { font-style: normal; display: flex; justify-content: center; flex-wrap: wrap; gap: 0 22px; margin-top: 10px; font-size: 15px; }
 .tj-conv-credit-links a { color: var(--tj-read-taupe); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; transition: color 200ms; }
+.tj-conv-credit-person { display: flex; flex-direction: column; align-items: center; margin-top: 30px; }
+.tj-conv-credit-person .tj-conv-credit-links { margin-top: 2px; }
+.tj-conv-credit-role { font-style: italic; font-size: var(--fs-ui-15); color: var(--tj-read-dim); margin-top: 4px; }
 .tj-conv-credit-links a:hover, .tj-conv-credit-links a:focus-visible { color: var(--tj-gold-lt, var(--tj-read-gold-lt-default)); }
 
 .tj-conv-follow { max-width: var(--conv-col); margin-top: 18px; }
@@ -350,17 +353,6 @@
   color: var(--tj-gold, var(--tj-read-gold-default));
 }
 
-/* ── The site's menus step back while the reader moves down ─────────────── */
-html[data-tj-reading='quiet'] [data-testid='left-sidebar'] { opacity: 0.12; }
-html[data-tj-reading='quiet'] [data-testid='left-sidebar']:hover,
-html[data-tj-reading='quiet'] [data-testid='left-sidebar']:focus-within { opacity: 1; }
-html[data-tj-reading='quiet'] [data-testid='bottom-tab-bar'] { translate: 0 calc(100% + 24px); opacity: 0; pointer-events: none; }
-[data-testid='left-sidebar'] { transition: opacity 500ms ease, width 300ms; }
-[data-testid='bottom-tab-bar'] { transition: translate 300ms ease, opacity 300ms ease, transform 200ms; }
-@media (prefers-reduced-motion: reduce) {
-  [data-testid='left-sidebar'], [data-testid='bottom-tab-bar'] { transition: none; }
-}
-
 /* The telling that opens the story sits under the intro, in its size and tone. */
 .tj-conv-intro-told { font-size: clamp(19px, 2.3vw, 23px); line-height: 1.7; color: var(--tj-read-ink); margin: 1em 0 0; }
 .tj-conv-closing { margin-top: var(--conv-s2); }
@@ -412,4 +404,26 @@ html[data-tj-reading='quiet'] [data-testid='bottom-tab-bar'] { translate: 0 calc
 @media (max-width: 700px) {
   .tj-conv[data-form="story"] .tj-conv-intro-text,
   .tj-conv[data-form="story"] .tj-conv-intro-told { line-height: 1.65; }
+}
+
+/* ── Films: their own films, played where their moment falls ──────────────
+   Watch, on the cover, takes the reader to the film in the story and plays it there. */
+.tj-conv-cover-watch {
+  align-self: flex-start; margin-top: clamp(20px, 3vw, 32px);
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-3); border-radius: 999px;
+  font-family: var(--font-body); font-size: var(--fs-small); letter-spacing: 0.02em;
+  color: var(--tj-read-cream);
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--tj-read-cream) 28%, transparent);
+  cursor: pointer;
+}
+.tj-conv-cover-watch:hover, .tj-conv-cover-watch:focus-visible { border-color: var(--tj-gold, var(--tj-read-gold-default)); }
+.tj-conv-cover-watch-mark { font-size: var(--fs-label); color: var(--tj-gold, var(--tj-read-gold-default)); }
+.tj-conv-film { scroll-margin-top: 80px; }
+.tj-conv-film > div:first-child { border-radius: 2px; }
+.tj-conv-film-caption { display: flex; flex-direction: column; gap: 6px; }
+.tj-conv-film-name {
+  font-style: normal; font-size: var(--fs-meta); letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--tj-read-dim);
 }

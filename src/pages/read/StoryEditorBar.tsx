@@ -116,7 +116,7 @@ const StoryEditorBar: React.FC<StoryEditorBarProps> = ({ corner = false, inBar =
   const {
     isOwner, editing, setEditing, previewVisitor, setPreviewVisitor,
     dirty, saving, canPublish, publish, versions, refreshVersions, restore,
-    frames, photos,
+    frames, photos, photoOpen,
   } = useStoryEdit();
   const [showHistory, setShowHistory] = useState(false);
   const [showGaps, setShowGaps] = useState(false);
@@ -129,7 +129,7 @@ const StoryEditorBar: React.FC<StoryEditorBarProps> = ({ corner = false, inBar =
     return () => clearTimeout(t);
   }, [toast]);
 
-  if (!isOwner) return null;
+  if (!isOwner || photoOpen) return null;
 
   const status = saving ? 'saving…' : dirty ? 'unsaved draft' : 'draft saved';
   const emptyFrames = frames.filter((f) => !photos[f.slot]);

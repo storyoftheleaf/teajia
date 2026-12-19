@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { SqliteD1, seedIdentity } from './helpers/sqliteD1';
 import { combineToolModules } from '../src/mcpTools/registry';
 import { curationTools, __testables } from '../src/mcpTools/curation';
@@ -63,7 +63,7 @@ function readAdditional(sqlite: SqliteD1, productId: string): string | null {
 describe('module registration', () => {
   it('folds into the registry with every def answered by a handler', () => {
     const { defs, handlers } = combineToolModules([curationTools]);
-    expect(defs.length).toBe(9);
+    expect(defs.length).toBe(10);
     for (const def of defs) expect(typeof handlers[def.name]).toBe('function');
   });
 
@@ -71,7 +71,7 @@ describe('module registration', () => {
     const byName = Object.fromEntries(curationTools.defs.map(d => [d.name, d.scope]));
     expect(byName.list_collections).toBe('inventory:read');
     for (const name of ['create_collection', 'add_tea_to_collection', 'remove_tea_from_collection',
-      'publish_collection', 'unpublish_collection', 'set_tea_image', 'add_tea_images', 'remove_tea_image']) {
+      'publish_collection', 'unpublish_collection', 'set_tea_image', 'add_tea_images', 'upload_tea_gallery', 'remove_tea_image']) {
       expect(byName[name]).toBe('catalog:write');
     }
   });
@@ -397,5 +397,145 @@ describe('collections and the shop', () => {
       const listed = await call(sqlite, 'list_collections', { collection_id: 'col_feat' });
       expect(listed.collections[0].is_featured_collection).toBe(true);
     } finally { sqlite.close(); }
+  });
+});
+
+describe('copy_to_shop', () => {
+  // A tiny real jpeg header is enough: the copy checks the first bytes.
+  const JPEG = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 0x10, 0x4a, 0x46, 0x49, 0x46]);
+  const bucket = () => {
+    const puts: string[] = [];
+    return { puts, put: async (key: string) => { puts.push(key); } };
+  };
+  const callWith = (sqlite: SqliteD1, media: unknown, name: string, args: any): Promise<AnyResult> =>
+    curationTools.handlers[name]({ DB: sqlite, MEDIA_BUCKET: media } as any, auth(), args) as Promise<AnyResult>;
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('warns that a photo off the shop\'s storage will not show', async () => {
+    const sqlite = makeDb();
+    try {
+      seedProduct(sqlite, { id: 'p1' });
+      const preview = await call(sqlite, 'set_tea_image', { product_id: 'p1', image_url: 'https://raw.githubusercontent.com/x/y/z.jpg' });
+      expect(preview.preview.warning).toContain('copy_to_shop');
+      const onShop = await call(sqlite, 'set_tea_image', { product_id: 'p1', image_url: 'https://media.teajia.co/a.jpg' });
+      expect(onShop.preview.warning).toBeUndefined();
+    } finally { sqlite.close(); }
+  });
+
+  it('keeps a copy on the shop and gives the tea that address', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JPEG, { headers: { 'Content-Type': 'image/jpeg' } })));
+    const sqlite = makeDb();
+    const media = bucket();
+    try {
+      seedProduct(sqlite, { id: 'p1', additional: JSON.stringify(['https://media.teajia.co/old.jpg']) });
+      const args = { product_id: 'p1', image_url: 'https://raw.githubusercontent.com/x/y/leaf.jpg', copy_to_shop: true };
+      const preview = await callWith(sqlite, media, 'add_tea_images', args);
+      expect(preview.preview.copy_to_shop).toBeTruthy();
+      const done = await callWith(sqlite, media, 'add_tea_images', { ...args, confirm: preview.confirmation_token });
+      expect(done.committed).toBe(true);
+      expect(media.puts).toHaveLength(1);
+      expect(media.puts[0]).toMatch(/^accounts\/acc-curation\/products\/p1\/.+\.jpg$/);
+      const list = JSON.parse(readAdditional(sqlite, 'p1') as string);
+      expect(list[0]).toBe('https://media.teajia.co/old.jpg');
+      expect(list[1]).toMatch(/^https:\/\/media\.teajia\.co\/accounts\/acc-curation\/products\/p1\//);
+    } finally { sqlite.close(); }
+  });
+
+  it('writes nothing when the link is not a photo', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('<html>', { headers: { 'Content-Type': 'image/jpeg' } })));
+    const sqlite = makeDb();
+    const media = bucket();
+    try {
+      seedProduct(sqlite, { id: 'p1', image: 'https://media.teajia.co/main.jpg' });
+      const args = { product_id: 'p1', image_url: 'https://raw.githubusercontent.com/x/y/page.jpg', copy_to_shop: true };
+      const preview = await callWith(sqlite, media, 'set_tea_image', args);
+      const done = await callWith(sqlite, media, 'set_tea_image', { ...args, confirm: preview.confirmation_token });
+      expect(done.error).toBe('photo_not_copied');
+      expect(media.puts).toHaveLength(0);
+      const row = sqlite.sqlite.prepare('SELECT image_url FROM products WHERE id = ?').get('p1') as any;
+      expect(row.image_url).toBe('https://media.teajia.co/main.jpg');
+    } finally { sqlite.close(); }
+  });
+});
+
+
+describe('native MCP gallery upload', () => {
+  it('previews an exact tea and ordered JPEGs, then fills empty slots only once', async () => {
+    const db = makeDb();
+    try {
+      const productId = '00000000-1111-4222-8333-444444444444';
+      seedProduct(db, { id: productId, name: 'Example tea' });
+      const put = vi.fn(async () => undefined);
+      const upload = (args: unknown, caller = auth()) => curationTools.handlers.upload_tea_gallery(
+        { DB: db, MEDIA_BUCKET: { put } } as any, caller, args,
+      ) as Promise<AnyResult>;
+      const files = [
+        { filename: 'wide.jpg', image_base64: Buffer.from([255, 216, 255, 10, 255, 217]).toString('base64') },
+        { filename: 'detail.jpg', image_base64: Buffer.from([255, 216, 255, 20, 255, 217]).toString('base64') },
+      ];
+      const args = { product_id: productId, photos: files };
+      expect(await upload(args, auth({ accountId: OTHER_ACCOUNT }))).toEqual({ error: 'product_not_found' });
+      expect(await upload({ ...args, product_id: productId.slice(0, 8) })).toEqual({ error: 'exact_stock_id_required' });
+      const first = await upload(args);
+      expect(first.preview.photos).toEqual([{ filename: 'wide.jpg', slot: 1 }, { filename: 'detail.jpg', slot: 2 }]);
+      expect(put).not.toHaveBeenCalled();
+      expect(await upload({ ...args, photos: [...files].reverse(), confirm: first.confirmation_token }))
+        .toEqual({ error: 'gallery_files_changed_since_preview' });
+      expect(put).not.toHaveBeenCalled();
+
+      const next = await upload(args);
+      const result = await upload({ ...args, confirm: next.confirmation_token });
+      expect(result.committed).toBe(true);
+      expect(result.additional_images).toHaveLength(1);
+      expect(JSON.parse(readAdditional(db, productId)!)).toEqual(result.additional_images);
+      expect(put).toHaveBeenCalledTimes(2);
+      expect((await upload(args)).error).toBe('existing_gallery_requires_review');
+      expect(put).toHaveBeenCalledTimes(2);
+    } finally {
+      db.close();
+    }
+  });
+
+  it('preserves photos saved by another operator after preview', async () => {
+    const db = makeDb();
+    try {
+      const id = '00000000-1111-4222-8333-444444444444';
+      seedProduct(db, { id });
+      const put = vi.fn(async () => undefined);
+      const upload = (args: unknown) => curationTools.handlers.upload_tea_gallery(
+        { DB: db, MEDIA_BUCKET: { put } } as any, auth(), args,
+      ) as Promise<AnyResult>;
+      const args = { product_id: id, photos: [{ filename: 'wide.jpg', image_base64: '/9j//9k=' }] };
+      const pending = await upload(args);
+      expect(pending.confirmation_token).toBeDefined();
+      db.sqlite.prepare("UPDATE products SET image_url = '/images/other.jpg' WHERE id = ?").run(id);
+      expect(await upload({ ...args, confirm: pending.confirmation_token })).toEqual({ error: 'existing_gallery_requires_review' });
+      expect(put).not.toHaveBeenCalled();
+    } finally {
+      db.close();
+    }
+  });
+
+  it('leaves the newer gallery and audit log intact if Stock changes while media is written', async () => {
+    const db = makeDb();
+    try {
+      const id = '00000000-1111-4222-8333-444444444444';
+      seedProduct(db, { id });
+      const put = vi.fn(async () => {
+        db.sqlite.prepare("UPDATE products SET image_url = '/images/newer.jpg' WHERE id = ?").run(id);
+      });
+      const upload = (args: unknown) => curationTools.handlers.upload_tea_gallery(
+        { DB: db, MEDIA_BUCKET: { put } } as any, auth(), args,
+      ) as Promise<AnyResult>;
+      const args = { product_id: id, photos: [{ filename: 'wide.jpg', image_base64: '/9j//9k=' }] };
+      const pending = await upload(args);
+      expect(await upload({ ...args, confirm: pending.confirmation_token })).toEqual({ error: 'gallery_changed_since_preview' });
+      expect(db.sqlite.prepare('SELECT image_url, additional_images FROM products WHERE id = ?').get(id))
+        .toMatchObject({ image_url: '/images/newer.jpg', additional_images: '[]' });
+      expect(db.sqlite.prepare("SELECT COUNT(*) AS total FROM activity_logs WHERE action = 'PRODUCT_GALLERY_UPLOAD_MCP'").get())
+        .toMatchObject({ total: 0 });
+    } finally {
+      db.close();
+    }
   });
 });

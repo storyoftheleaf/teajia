@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { canonicalUrlFor, isTeaAtlasPath, isMcpPageRequest, isWorkerProxyPath, MCP_PAGE_META, onRequest, readPublishStatesAtEdge, resetReadStatesCacheForTests, resolveStaticReadMeta, STATIC_META } from './_middleware';
+import { absoluteMediaUrl, canonicalUrlFor, collectionMeta, DOOR_META, homeShellBody, eventMeta, sharedLinkMeta, isTeaAtlasPath, isMcpPageRequest, isWorkerProxyPath, MCP_PAGE_META, onRequest, readPublishStatesAtEdge, resetReadStatesCacheForTests, resolveStaticReadMeta, STATIC_META } from './_middleware';
 import { ARTICLE_LIVE, isReadPathPublic, isUngatedReadPath } from '../src/pages/read/articleLive';
 
 describe('Pages protocol proxy', () => {
@@ -67,8 +67,8 @@ describe('draft /read/ meta stays out of crawler-facing head', () => {
   });
 
   it('keeps a live article route\'s real meta', () => {
-    const meta = resolveStaticReadMeta('/read/ritual');
-    expect(meta?.title).toBe(STATIC_META['/read/ritual'].title);
+    const meta = resolveStaticReadMeta('/read/porcelain-and-tea');
+    expect(meta?.title).toBe(STATIC_META['/read/porcelain-and-tea'].title);
   });
 
   it('leaves /read/leaf-to-liquor alone: not in ARTICLE_LIVE, never gated', () => {
@@ -140,8 +140,8 @@ describe('a draft does not claim its own URL as canonical', () => {
   });
 
   it('leaves a live page pointing at itself', () => {
-    const meta = resolveStaticReadMeta('/read/ritual');
-    expect(canonicalUrlFor(meta!, '/read/ritual')).toBe('https://www.teajia.com/read/ritual');
+    const meta = resolveStaticReadMeta('/read/porcelain-and-tea');
+    expect(canonicalUrlFor(meta!, '/read/porcelain-and-tea')).toBe('https://www.teajia.com/read/porcelain-and-tea');
   });
 
   it('leaves the homepage as the bare origin', () => {
@@ -358,5 +358,161 @@ describe('teajia.com/mcp is a page for people and an endpoint for clients', () =
     await onRequest({ request: req({ method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' }), env: { WORKER_ORIGIN: 'https://worker.example' }, next } as any);
     expect(next).not.toHaveBeenCalled();
     expect((upstream.mock.calls[0] as unknown as [Request])[0].url).toBe('https://worker.example/mcp');
+  });
+});
+
+describe('links people send one another preview as themselves', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const origin = new URL('https://worker.example');
+
+  it('a pay link and a tea sit say what they are, and name nobody', () => {
+    expect(sharedLinkMeta('/people/tiya-abc/pay')?.title).toBe('Pay by link');
+    expect(sharedLinkMeta('/sit/AB12')?.title).toBe('A tea sit · Teajia');
+    expect(sharedLinkMeta('/sits/casual/a-sit')?.title).toBe('A tea sit · Teajia');
+    for (const path of ['/people/tiya-abc', '/people/tiya-abc/favorites', '/sit', '/']) {
+      expect(sharedLinkMeta(path), path).toBeNull();
+    }
+  });
+
+  it('a collection carries its own title, note and picture', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json({
+      collection: { title: 'Teas for Tiya', note: 'Three rock teas.', hero_image_url: 'https://media.teajia.co/c/hero.jpg' },
+      items: [{ image_url: null }], account: { name: 'Teajia' },
+    })));
+    expect(await collectionMeta('teas-for-tiya', origin)).toEqual({
+      title: 'Teas for Tiya', description: 'Three rock teas.', image: 'https://www.teajia.com/api/media/c/hero.jpg',
+    });
+  });
+
+  it('a collection with no note says how many teas and who chose them', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json({
+      collection: { title: 'Spring', curator_display_name: 'Adrian' },
+      items: [{ image_url: 'https://example.com/a.jpg' }, {}], account: null,
+    })));
+    expect(await collectionMeta('spring', origin)).toEqual({
+      title: 'Spring', description: '2 teas chosen by Adrian.', image: 'https://example.com/a.jpg',
+    });
+  });
+
+  it('a session shows its title and flyer, and a missing one falls back to the site', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json({ title: 'Saturday rock tea', subtitle: 'Four Wuyi teas', flyer_image_url: 'https://example.com/f.jpg', location_name: 'My house' })));
+    expect(await eventMeta('sat', origin)).toEqual({ title: 'Saturday rock tea · Teajia', description: 'Four Wuyi teas', image: 'https://example.com/f.jpg' });
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json({ error: 'Event not found' }, { status: 404 })));
+    expect(await eventMeta('gone', origin)).toBeNull();
+    expect(await collectionMeta('gone', origin)).toBeNull();
+  });
+});
+
+describe('Home for a crawler that runs no script', () => {
+  it('carries the headline, the line under it and the four doors, not "Loading"', () => {
+    const html = homeShellBody();
+    expect(html).toContain('<h1>Tea deepens with what you bring to the table and what you leave behind.</h1>');
+    expect(html).toContain('Tea is a living art.');
+    expect([...html.matchAll(/<a href="[^"]+">(\w+)<\/a>/g)].map(m => m[1])).toEqual(['Discover', 'Source', 'Deepen', 'Create']);
+    expect(html).not.toContain('Loading');
+  });
+});
+
+describe('a public door previews as itself, not as Home', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('is routed to a Function, or its preview never runs', async () => {
+    const routes = JSON.parse((await import('node:fs')).readFileSync(new URL('../public/_routes.json', import.meta.url), 'utf8'));
+    const covered = (path: string) => routes.include.some((rule: string) => rule === path || (rule.endsWith('/*') && path.startsWith(rule.slice(0, -1))));
+    for (const path of Object.keys(DOOR_META)) expect(covered(path), path).toBe(true);
+  });
+
+  it('names its own address, title and line', async () => {
+    const seen: Record<string, string> = {};
+    vi.stubGlobal('HTMLRewriter', class {
+      private handlers: Array<{ element: (el: unknown) => void }> = [];
+      on(_selector: string, handler: { element: (el: unknown) => void }) { this.handlers.push(handler); return this; }
+      transform(response: Response) {
+        const tags: Array<Record<string, string>> = [{ tagName: 'title' }, { tagName: 'link', rel: 'canonical' }, { tagName: 'meta', property: 'og:url' }, { tagName: 'meta', property: 'og:title' }, { tagName: 'meta', name: 'description' }];
+        for (const tag of tags) {
+          const el = {
+            tagName: tag.tagName,
+            getAttribute: (k: string) => tag[k] ?? null,
+            setAttribute: (_k: string, v: string) => { seen[tag.property || tag.name || tag.rel || tag.tagName] = v; },
+            setInnerContent: (v: string) => { seen.title = v; },
+          };
+          for (const h of this.handlers) h.element(el);
+        }
+        return response;
+      }
+    });
+    const next = vi.fn(async () => new Response('<head></head>', { headers: { 'Content-Type': 'text/html' } }));
+    await onRequest({ request: new Request('https://www.teajia.com/wisdom', { headers: { 'user-agent': 'WhatsApp/2.23' } }), env: { WORKER_ORIGIN: 'https://worker.example' }, next } as any);
+    expect(seen.title).toBe('The Tea Wisdom Base · Teajia');
+    expect(seen['og:title']).toBe('The Tea Wisdom Base · Teajia');
+    expect(seen['og:url']).toBe('https://www.teajia.com/wisdom');
+    expect(seen.canonical).toBe('https://www.teajia.com/wisdom');
+    expect(seen.description).toBe(DOOR_META['/wisdom'].description);
+  });
+
+  it('keeps Lessons out of the draft rule that guards Read pieces', () => {
+    // /read/lessons is a shelf, not a piece: it is in no publish map, so the
+    // Read lookup alone would answer a crawler with "Not found".
+    expect(DOOR_META['/read/lessons'].title).toBe('Lessons · Teajia');
+    expect(resolveStaticReadMeta('/read/lessons')).toBeNull();
+  });
+});
+
+describe('the picture a chat app is pointed at', () => {
+  it('is a whole address, even when the tea stores a path on this site', () => {
+    expect(absoluteMediaUrl('/photos/shop-teas/wild-bulang-1990-bowl.webp')).toBe('https://www.teajia.com/photos/shop-teas/wild-bulang-1990-bowl.webp');
+    expect(absoluteMediaUrl('https://media.teajia.co/a/b.jpg')).toBe('https://www.teajia.com/api/media/a/b.jpg');
+    expect(absoluteMediaUrl('https://example.test/x.jpg')).toBe('https://example.test/x.jpg');
+    expect(absoluteMediaUrl(undefined)).toBeUndefined();
+  });
+});
+
+describe("a tea's link preview says what its own page opens on", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  async function previewOf(product: Record<string, unknown>): Promise<string> {
+    const append = vi.fn();
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json(product)));
+    vi.stubGlobal('HTMLRewriter', class {
+      on(selector: string, handler: { element: (element: { append: typeof append }) => void }) {
+        if (selector === 'head') handler.element({ append });
+        return this;
+      }
+      transform(response: Response) { return response; }
+    });
+    await onRequest({
+      request: new Request('https://www.teajia.com/shop/product/a-tea', { headers: { 'User-Agent': 'WhatsApp/2.23' } }),
+      env: { WORKER_ORIGIN: 'https://worker.example' },
+      next: async () => new Response('<head></head>', { headers: { 'Content-Type': 'text/html' } }),
+    } as any);
+    const [markup] = append.mock.calls[0] as [string];
+    return JSON.parse(markup.replace(/^.*?>|<\/script>$/g, '')).description;
+  }
+
+  const WILD_BULANG = 'fc9ec2cd-cb1d-4607-9c8f-12f71752b69f';
+
+  it('uses the first sentence of the tea’s composed entry, not a stock sentence', async () => {
+    const description = await previewOf({ id: WILD_BULANG, product_name: 'Wild Bulang Mountain 1990', type: 'Sheng Puer', origin_region: 'Bulang Mountain', origin_country: 'China', description: null });
+    expect(description).toBe('This loose raw pu’er was picked in 1990 from wild tea trees on Bulang Mountain.');
+    expect(description).not.toContain('curated by Teajia');
+  });
+
+  it('falls back to the shop’s own words, then to a plain line with no dash', async () => {
+    expect(await previewOf({ id: 'no-entry', product_name: 'Inward', type: 'Dark', description: 'Public introduction' })).toBe('Public introduction');
+    expect(await previewOf({ id: 'no-entry', product_name: 'Inward', type: 'Dark', origin_country: 'China' })).toBe('Inward, Dark tea from China.');
+    expect(await previewOf({ id: 'no-entry', product_name: 'Old Cup', type: 'Teaware' })).toBe('Old Cup, teaware from Teajia.');
+  });
+
+  it('never says more than the page: every opener is the start of its approved entry, and none says where a tea was bought', async () => {
+    const { GENERATED_ENTRY_OPENERS } = await import('../src/wisdom/reference/generatedEntryOpeners');
+    const { GENERATED_ENTRIES } = await import('../src/wisdom/reference/generatedEntries');
+    const openers = Object.entries(GENERATED_ENTRY_OPENERS);
+    expect(openers.length).toBe(Object.keys(GENERATED_ENTRIES).length);
+    for (const [id, opener] of openers) {
+      const plain = GENERATED_ENTRIES[id].paragraphs[0].text.replace(/\[([^\]]+)\]\([a-z0-9-]+:[a-z0-9-]+\)/g, '$1').replace(/\s+/g, ' ').trim();
+      expect(plain.startsWith(opener)).toBe(true);
+      expect(opener).toMatch(/[.!?]$/);
+      expect(opener).not.toMatch(/—|\b(vendor|supplier|wholesaler|bought from|sourced from)\b/i);
+    }
   });
 });

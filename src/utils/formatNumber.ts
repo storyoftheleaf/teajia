@@ -8,6 +8,8 @@
  * for a uniform visual treatment.
  */
 
+import { roundPriceUp } from '../lib/markup';
+
 /**
  * ── The record-currency formatters ──────────────────────────────────────────
  *
@@ -47,7 +49,7 @@
  * reaches for a name that reads like the default way to print a total is not
  * making the decision the rename exists to force, and a deprecation comment is
  * not a guard any more than the original comment was. Round ten moved the six
- * (four in admin/DashboardView, one each in the two admin-overlay files) and
+ * (four in admin/components/today/ShopToday, one each in the two admin-overlay files) and
  * deleted the alias.
  *
  * If you are writing a price a customer will read, use `useShopPrice` from
@@ -76,8 +78,9 @@ export function fmtShopPrice(amount: number): string {
  * down the column. Cents here, whole dollars everywhere a reader actually pays.
  */
 export function fmtShopPricePerGram(amount: number): string {
-  const cents = Math.ceil(amount * 100) / 100;
-  return '$' + fmtNum(cents, 2) + '/g';
+  // roundPriceUp, not a bare ceil: 0.55 * 100 is 55.00000000000001 in floating
+  // point, and a bare ceil read an exact 55 cents as 56.
+  return '$' + fmtNum(roundPriceUp(amount), 2) + '/g';
 }
 
 /** Record-currency price-per-gram: "$0.85/g". Books, ledgers, invoices only. */

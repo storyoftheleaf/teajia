@@ -1,0 +1,54 @@
+import { test, expect } from './fixtures';
+import { installCompassHarness, openCompass } from './helpers/compassHarness';
+import { openPart } from './helpers/teaRecord';
+
+test.use({ hasTouch: true });
+
+const entryId = 'whose-tea-phone';
+const source = { id: entryId, name: 'Chen Nian Mu Shu Dancong', given_name: 'Jilong Kan Mother Tree Dancong', chinese_name: '陳年母樹單丛', category: 'tea', type: 'Oolong', form: 'Loose', year: 2006, status: 'noted', photos: '[]', audio_clips: '[]', price_amount: 450, price_currency: 'Yuan', price_per_unit_grams: 250, created_at: '2026-12-15T00:00:00Z', updated_at: '2026-12-15T00:00:00Z' };
+
+async function current(page: import('@playwright/test').Page) {
+  return page.evaluate(async id => {
+    // @ts-expect-error Vite source import in browser fixture.
+    const { useTeaCompassStore } = await import('/src/lib/teaCompassStore.ts');
+    return useTeaCompassStore.getState().getEntry(id);
+  }, entryId);
+}
+
+test('phone: Tea details picks the vendor by face, the type and the grade from their lists', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 851 });
+  await installCompassHarness(page, { compassEntries: [source] });
+  await openCompass(page);
+  await page.getByRole('tab', { name: 'Library', exact: true }).click();
+  await page.getByTestId(`library-entry-${entryId}`).filter({ visible: true }).getByRole('button', { name: `Add information for ${source.name}`, exact: true }).click();
+  const detail = page.getByTestId('library-entry-detail').filter({ visible: true });
+  await expect(detail.getByTestId('tea-record-top')).toBeVisible();
+  // Tea details opens full height and the bottom bar steps away while it is open.
+  await expect(page.getByTestId('bottom-tab-bar')).toBeHidden();
+  if (process.env.SHOT) await page.screenshot({ path: `${process.env.SHOT}-top.png` });
+
+  // The faces open above the Tea details sheet and a tap saves the vendor.
+  await openPart(page, 'Price');
+  await detail.getByTestId('whose-tea-button').tap();
+  await expect(page.getByRole('dialog', { name: 'Whose tea is it?', exact: true })).toBeVisible();
+  await page.getByTestId('vendor-face-option').first().tap();
+  await expect(page.getByRole('dialog', { name: 'Whose tea is it?', exact: true })).toHaveCount(0);
+  await expect.poll(async () => (await current(page))?.vendorName).toBe('Chen Family');
+  await expect(detail.getByTestId('whose-tea-button')).toContainText('Chen Family');
+
+  // Type comes from the list.
+  await detail.getByTestId('tea-record-type').tap();
+  await page.getByRole('dialog', { name: 'Type' }).getByRole('button', { name: 'Red', exact: true }).tap();
+  await expect.poll(async () => (await current(page))?.type).toBe('Red');
+
+  // Grade is picked from the Wisdom Base's grades for the type, never typed.
+  await detail.getByTestId('tea-record-grade').tap();
+  const grades = page.getByRole('dialog', { name: 'Grade' });
+  await expect(grades).toBeVisible();
+  await page.goBack();
+  await expect(grades).toHaveCount(0);
+  if (process.env.SHOT) await page.screenshot({ path: `${process.env.SHOT}-picked.png` });
+  await page.keyboard.press('Escape');
+  await expect(detail).toHaveCount(0);
+  await expect(page.getByTestId('bottom-tab-bar')).toBeVisible();
+});

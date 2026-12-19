@@ -77,7 +77,7 @@ const DRAFT_TITLES: string[] = [];
 const MOVED_TITLES = ['Seven Steeps', 'Porcelain and Tea', 'The Vocabulary of Taste', 'The Tea Reference', 'The Glossary', 'Water Before Leaf', 'The Pot That Remembers', 'Playlists', 'Six Tea Spaces', 'Shared Wisdom'];
 
 const LIVE_HREFS = ['/discover'];
-const SOON_HREFS = ['/read/lessons?v=course', '/read/lessons?v=journeys', '/read/lessons?v=reading'];
+const SOON_HREFS = ['/read/lessons?v=course', '/read/lessons?v=brewing', '/read/lessons?v=journeys', '/read/lessons?v=reading'];
 
 describe('LessonsIndex, visitor', () => {
   const html = (() => { signOut(); return render(); })();
@@ -91,9 +91,9 @@ describe('LessonsIndex, visitor', () => {
     }
   });
 
-  it('shows the coming-soon lessons, but links none of them', () => {
+  it('shows no lesson that is not written yet', () => {
     for (const title of SOON_TITLES) {
-      expect(html, `expected to find "${title}"`).toContain(title);
+      expect(html, `did not expect to find "${title}"`).not.toContain(title);
     }
     for (const href of SOON_HREFS) {
       expect(html, `did not expect a link to "${href}" for a visitor`).not.toContain(`href="${href}"`);
@@ -110,22 +110,23 @@ describe('LessonsIndex, visitor', () => {
     for (const title of MOVED_TITLES) expect(html, `did not expect "${title}"`).not.toContain(title);
   });
 
-  it('keeps the piece count, coming labels, and publish visibility', () => {
+  it('keeps the piece count and says nothing of what is coming', () => {
     expect(html).toContain('one piece');
-    expect(html).toContain('four coming');
-    expect(html).toContain('coming soon');
+    expect(html).not.toContain('four coming');
+    expect(html.toLowerCase()).not.toContain('coming soon');
     expect(html).not.toContain('N°');
     expect(html).toContain('class="tj-craft-row"');
   });
 
-  it('renders the two Coming soon panels', () => {
-    expect(html).toContain('Brewing by Tea Type, coming soon');
-    expect(html).toContain('Three Journeys');
-  });
 });
 
 describe('LessonsIndex, the owner', () => {
   const html = (() => { signInAsOwner(); return render(); })();
+
+  it('sees the two Coming soon panels', () => {
+    expect(html).toContain('Brewing by Tea Type, coming soon');
+    expect(html).toContain('four coming');
+  });
 
   it('sees every row: live and soon', () => {
     for (const title of [...LIVE_TITLES, ...SOON_TITLES, ...DRAFT_TITLES]) {

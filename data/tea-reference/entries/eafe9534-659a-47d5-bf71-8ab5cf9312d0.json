@@ -1,0 +1,92 @@
+{
+  "status": "approved",
+  "composedAt": "2026-12-16T15:34:26.205Z",
+  "writer": "claude opus",
+  "checker": "claude opus",
+  "record": {
+    "id": "eafe9534-659a-47d5-bf71-8ab5cf9312d0",
+    "name": "Shuixian Dancong",
+    "chineseName": null,
+    "type": "Oolong",
+    "form": null,
+    "year": null,
+    "origin": "Phoenix Mountain, Chaozhou, Guangdong, China",
+    "stockGrams": 4845,
+    "pricePerGramUsd": 0.3,
+    "tags": []
+  },
+  "entry": {
+    "productId": "eafe9534-659a-47d5-bf71-8ab5cf9312d0",
+    "paragraphs": [
+      {
+        "layer": "type",
+        "label": "The strain",
+        "text": "Shuixian is the old local tea plant of Phoenix Mountain, and every named Dancong bush was first chosen from among its plants. The [old tea of the mountain](dancong:history) was called bird-beak tea, and later Shuixian. A named [Dancong](dancong:name) is now mostly grown from cuttings of one chosen bush and sold under that line’s name, while a Shuixian is the mountain’s own plant, the stock those lines came from."
+      },
+      {
+        "layer": "place",
+        "label": "The place",
+        "text": "This tea grew above 400 metres on [Phoenix Mountain](phoenix-mountain:where-it-is), Fenghuang Shan, the range in Chao’an near Chaozhou in eastern Guangdong. Tea grows on its slopes from the foothills up to about 1,100 metres. People value the mountain for its weather: [cloud and mist](phoenix-mountain:mist-and-climate) sit on the upper slopes for much of the year, the light is soft and the nights are cool, so the bushes grow slowly. The mountain is also known for [old trees](phoenix-mountain:old-trees) left unpruned for hundreds of years, though most of what is sold today comes from bushes grown from them."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "This lot was roasted three times. In [Dancong making](dancong:making), the leaf is withered in the sun, shaken and rested in rounds to bruise its edges, fixed at high heat, rolled into long twisted strips and dried, then roasted again as it is refined, sometimes over more than one round, with charcoal as the traditional fire. The roast is one of the main differences between one Dancong and another."
+      },
+      {
+        "layer": "age",
+        "label": "The years",
+        "text": "After its roasting, this tea was kept for about nine years. [Chen nian](dancong:aged), aged, on a Dancong means tea kept for years after it was made rather than sold in its first season, and a well-roasted Dancong is made to keep. In those years the fire of the roast settles back into the leaf. How many years it takes for a Dancong to count as aged is not agreed."
+      }
+    ],
+    "notice": {
+      "layer": "notice",
+      "styleName": "Phoenix Dancong",
+      "text": "Flowers above all, a sweetness that comes back after swallowing, a high scent that lasts, honey, often ripe fruit such as peach, and what the trade calls mountain rhyme, shan yun; a liquor from golden to orange-red or amber."
+    },
+    "missing": [
+      "The year it was made: unlocks the age paragraph",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
+      "A voice note from you on this lot",
+      "Photos"
+    ]
+  },
+  "claimUses": [
+    {
+      "claimId": "dancong:history",
+      "rev": 1
+    },
+    {
+      "claimId": "dancong:name",
+      "rev": 1
+    },
+    {
+      "claimId": "phoenix-mountain:where-it-is",
+      "rev": 1
+    },
+    {
+      "claimId": "phoenix-mountain:mist-and-climate",
+      "rev": 1
+    },
+    {
+      "claimId": "phoenix-mountain:old-trees",
+      "rev": 1
+    },
+    {
+      "claimId": "dancong:making",
+      "rev": 1
+    },
+    {
+      "claimId": "dancong:aged",
+      "rev": 1
+    },
+    {
+      "claimId": "dancong:common-impressions",
+      "rev": 1
+    }
+  ],
+  "problems": [],
+  "unsupported": [],
+  "approvedAt": "2026-12-16T15:34:55.983Z"
+}

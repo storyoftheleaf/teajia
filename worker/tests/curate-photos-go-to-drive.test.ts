@@ -98,7 +98,7 @@ describe("connecting the shop's Drive", () => {
     fakeGoogle();
     const back = await connect(env);
     expect(back.status).toBe(302);
-    expect(back.headers.get('Location')).toBe('https://app.test/admin/compass/v2?drive=connected');
+    expect(back.headers.get('Location')).toBe('https://app.test/admin/account-settings?drive=connected');
     const row = db.sqlite.prepare('SELECT * FROM curate_drive_links').get() as R;
     expect(row.google_email).toBe('adrian@gmail.test');
     expect(row.refresh_token_encrypted).not.toContain('rt-secret-1');

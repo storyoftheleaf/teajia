@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-23T12:52:38.096Z",
+  "composedAt": "2026-12-16T00:34:26.166Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,26 +11,24 @@
     "form": "Loose",
     "year": "1980s",
     "origin": "Yunnan, China",
-    "stockGrams": 1000,
-    "pricePerGramUsd": 0.76,
+    "stockGrams": 549,
+    "pricePerGramUsd": 0.73,
     "tags": []
   },
   "entry": {
     "productId": "3603a079-0aa8-4acd-958f-307322b037e5",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "These are pieces of [ripe pu’er](shou:definition) cakes from the 1980s, made from Yunnan leaf and broken over the years, now sold loose. The cakes date from the style’s first two decades: Yunnan’s state factories only brought the [wet-pile method](shou:wet-piling) into production in 1973, heaping damp leaf so its own warmth could ferment it in weeks."
+        "layer": "type",
+        "label": "The making",
+        "text": "This is [ripe pu’er](shou:definition) from Yunnan, pressed into round cakes in the 1980s and now sold as pieces broken from those cakes. Its leaf was fermented in a warm, damp pile before pressing. The heat in that pile comes from the microbes themselves, so it is covered to hold the warmth in, turned about once a week to let air through, and kept below about 65°C so the leaf does not char. When researchers [followed a pile](shou:wet-piling-why) through a 2025 study, they found Bacillus, a bacterium, and Aspergillus, a mould, among the main workers breaking the leaf down. Being pieces rather than a whole cake changes the shape of this tea, and nothing else about it."
       },
       {
         "layer": "age",
-        "text": "At forty-one years the tea sits well within what the trade counts as [aged ripe pu’er](shou:age-aged). The leaf keeps changing slowly with the air and moisture around it, so storage has shaped these pieces as much as time has."
+        "label": "The years",
+        "text": "These cakes were pressed in the style’s first two decades, because Yunnan’s factories only [learned the pile in 1973](shou:piling-1973), and Menghai’s method had settled into the ripe pu’er made today by 1975. About forty years on, the tea sits well inside what the trade counts as [aged ripe pu’er](shou:age-aged). The leaf goes on changing slowly with the air and moisture around it, which is why the way a tea is kept matters as much as its age. No ginseng goes into the tea: the ginseng in its name is a character that grew in it over four decades of slow ageing in the cake."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Ripe pu’er takes boiling water: fermented, tightly packed leaf needs full heat to open, and it does not scald the way green tea can. A common start is about 7 grams to 100 ml and one quick rinse, which wakes the leaf and carries off dust and any pile smell. Then short steeps that lengthen as the leaf opens, so the cup stays clear rather than heavy; it gives eight or more good cups."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged ripe pu’er",
@@ -38,6 +36,8 @@
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -52,11 +52,15 @@
       "rev": 2
     },
     {
-      "claimId": "shou:age-aged",
+      "claimId": "shou:wet-piling-why",
+      "rev": 2
+    },
+    {
+      "claimId": "shou:piling-1973",
       "rev": 1
     },
     {
-      "claimId": "shou:brewing",
+      "claimId": "shou:age-aged",
       "rev": 1
     },
     {
@@ -66,5 +70,6 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-23T13:13:02.619Z"
+  "fixedBy": "Opus 5.5, checker flags fixed by hand 2026-12-16",
+  "approvedAt": "2026-12-16T00:36:27.197Z"
 }

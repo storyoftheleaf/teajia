@@ -16,6 +16,13 @@ export interface Recommendation {
   to: string;
 }
 
+/** The shop's own types for each family, so "Teas to try" opens only those teas. */
+const FLAVOR_TYPES: Record<string, string> = {
+  light: 'Green,White',
+  roasted: 'Oolong',
+  deep: 'Shou Puer,Sheng Puer,Shou,Sheng,Dark',
+};
+
 const FLAVOR_FAMILY: Record<string, string> = {
   light: 'green & white teas',
   roasted: 'roasted oolongs',
@@ -67,7 +74,7 @@ export function recommend(profile: TeaDiscoveryProfile, observed?: ObservedPalat
       : flavor === 'unsure'
         ? 'Not sure yet? Start broad and let your palate decide.'
         : `Because you’re drawn to ${family}.`,
-    to: '/shop',
+    to: FLAVOR_TYPES[flavor] ? `/shop?${new URLSearchParams({ type: FLAVOR_TYPES[flavor] })}` : '/shop',
   });
 
   // 3. Practice, ties into the deepening loop; framed by how they brew today.

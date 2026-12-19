@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:52:50.411Z",
+  "composedAt": "2026-12-16T15:34:26.158Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,51 +11,61 @@
     "form": "Loose",
     "year": 2023,
     "origin": "Taiwan",
-    "stockGrams": null,
-    "pricePerGramUsd": null,
-    "tags": []
+    "stockGrams": 100,
+    "pricePerGramUsd": 0.38,
+    "tags": [
+      "honey",
+      "ripe peach",
+      "muscatel",
+      "light citrus"
+    ]
   },
   "entry": {
     "productId": "0bc826ca-79b8-43b1-ae9f-605c016435eb",
     "paragraphs": [
       {
         "layer": "place",
-        "text": "A [red tea](red:definition) made in 2023 on [Taiwan](taiwan:on-a-label). Red tea is the fully oxidised tea that English calls black. The record names only the island, not a mountain or township, so where on it the garden lies is not known. The island is known above all for [oolong](taiwan:known-for), and it [turned to black tea](taiwan:history) under Japanese rule, when red tea was first made at [Yuchi](red:history) near Sun Moon Lake."
+        "label": "The place",
+        "text": "This red tea was grown in Taiwan and made in 2023. Its name calls it Gaoshan, [high mountain](taiwan:known-for), the word the island's trade uses for tea grown above about 1,000 metres, where cool air, fog and short hours of direct sun slow the leaf as it grows. A tall range runs down the middle and east of [Taiwan](taiwan:where-it-is), with many peaks above 2,000 metres, and most gardens sit on its sheltered western side, where the climate is warm and wet and the higher gardens stay in cloud and mist for much of the day. The island's [high mountain areas](taiwan:areas) lie mostly in Nantou, Chiayi and Taichung."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "Taiwan is known above all for oolong, but its [red tea](red:definition), the tea English calls black, has a history of its own. It dates from the [Japanese period](red:history), at Yuchi near Sun Moon Lake. The leaf is [withered, rolled and left to oxidise](red:making) in warm, damp air until it turns reddish brown, and the maker judges each batch by smell and colour before hot air dries it and ends the change."
       },
       {
         "layer": "age",
-        "text": "Red tea has no tradition of [ageing](red:ageing). Sealed, it keeps its quality for about a year and a half to three years. At three years this tea sits at the far end of that span, so it is one to drink now rather than to keep."
+        "label": "The years",
+        "text": "This tea was made in 2023. Red tea has [no tradition of ageing](red:ageing): it is made to be drunk in its first years."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Red tea takes water near the boil, about 90 to 100°C; hotter water draws out its aroma and flavour more fully, but its bitterness faster too. In a pot or mug, use about a rounded spoon of leaf for each cup and steep three to five minutes, less for broken leaf and a little less, and a little cooler, for a light, delicate tea. Left too long, it turns bitter and drying, because time and heat pull more tannins from the leaf."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "red tea",
       "text": "A sweet cup, often with honey, floral or fruity notes, malt in many, and a brisk strength in the stronger teas. The liquor runs red, bright to deep."
     },
     "missing": [
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
-      "claimId": "red:definition",
-      "rev": 1
-    },
-    {
-      "claimId": "taiwan:on-a-label",
-      "rev": 1
-    },
-    {
       "claimId": "taiwan:known-for",
       "rev": 1
     },
     {
-      "claimId": "taiwan:history",
+      "claimId": "taiwan:where-it-is",
+      "rev": 1
+    },
+    {
+      "claimId": "taiwan:areas",
+      "rev": 1
+    },
+    {
+      "claimId": "red:definition",
       "rev": 1
     },
     {
@@ -63,11 +73,11 @@
       "rev": 1
     },
     {
-      "claimId": "red:ageing",
+      "claimId": "red:making",
       "rev": 1
     },
     {
-      "claimId": "red:brewing",
+      "claimId": "red:ageing",
       "rev": 1
     },
     {
@@ -76,6 +86,12 @@
     }
   ],
   "problems": [],
-  "unsupported": [],
-  "approvedAt": "2026-11-27T04:16:50.592Z"
+  "unsupported": [
+    {
+      "sentence": "Red tea has no tradition of ageing: it is made to be drunk in the years soon after it is picked, not put away for decades.",
+      "words": "it is made to be drunk in the years soon after it is picked, not put away for decades",
+      "why": "The claim says red tea has no tradition of ageing, is drunk fresh and keeps about 1.5 to 3 years; 'made to be drunk in the years soon after' and 'not put away for decades' go beyond it."
+    }
+  ],
+  "approvedAt": "2026-12-16T15:34:50.063Z"
 }

@@ -73,9 +73,9 @@ test.describe('Curate compact sourcing canvas', () => {
     // still fails here.
     expect(canvasBox!.height).toBeLessThanOrEqual(800);
 
-    const decisionChrome = canvas.getByTestId('curate-decision-control').locator('[data-decision-rail]').first();
-    expect((await decisionChrome.boundingBox())!.height).toBeLessThanOrEqual(36);
-    const decisionTargets = canvas.getByRole('radio');
+    // The decision is the one Reject and Want pair; each word is a full tap target.
+    const decisionTargets = canvas.getByTestId('curate-decision-pair').getByRole('button');
+    await expect(decisionTargets).toHaveCount(2);
     for (const target of await decisionTargets.all()) {
       expect((await target.boundingBox())!.height).toBeGreaterThanOrEqual(tapFloor());
     }
@@ -171,34 +171,28 @@ test.describe('Curate compact sourcing canvas', () => {
     await expect(done).toBeEnabled();
     await expect(done).toHaveAttribute('data-visual-state', 'primary');
 
-    const selectedDecision = canvas.getByRole('radio', { name: 'Considering' });
-    await selectedDecision.click();
-    await expect(selectedDecision.locator('[data-selected-marker]')).toBeVisible();
+    // The answer is said in words under the pair, never by colour alone.
+    const pair = canvas.getByTestId('curate-decision-pair');
+    const want = pair.getByRole('button', { name: 'Want', exact: true });
+    await want.click();
+    await expect(want).toHaveAttribute('aria-pressed', 'true');
+    await expect(pair.getByText(/Wanted\./)).toBeVisible();
     await expect(canvas.getByTestId('gram-current-value')).toHaveCount(0);
   });
 
   test('fills the complete selected decision segment without inset gaps', async ({ page }) => {
     const canvas = page.locator('[data-curate-source]:visible');
-    const decision = canvas.getByTestId('curate-decision-control');
-    const considering = decision.getByRole('radio', { name: 'Considering' });
-    await considering.click();
-
-    const selectedSurface = considering.locator('[data-selected-surface]');
-    await expect(selectedSurface).toBeVisible();
-    const [controlBox, targetBox, surfaceBox] = await Promise.all([
-      decision.boundingBox(),
-      considering.boundingBox(),
-      selectedSurface.boundingBox(),
-    ]);
+    const decision = canvas.getByRole('group', { name: 'Want or reject this tea' });
+    const want = decision.getByRole('button', { name: 'Want', exact: true });
+    await want.click();
+    await expect(want).toHaveAttribute('aria-pressed', 'true');
+    const [controlBox, targetBox] = await Promise.all([decision.boundingBox(), want.boundingBox()]);
     expect(controlBox).not.toBeNull();
     expect(targetBox).not.toBeNull();
-    expect(surfaceBox).not.toBeNull();
-    expect(Math.abs(surfaceBox!.x - targetBox!.x)).toBeLessThanOrEqual(1);
-    expect(Math.abs(surfaceBox!.y - targetBox!.y)).toBeLessThanOrEqual(1);
-    expect(Math.abs(surfaceBox!.width - targetBox!.width)).toBeLessThanOrEqual(1);
-    expect(Math.abs(surfaceBox!.height - targetBox!.height)).toBeLessThanOrEqual(1);
+    // The pressed word fills its half of the pair, top to bottom.
     expect(targetBox!.y - controlBox!.y).toBeLessThanOrEqual(1);
     expect(controlBox!.y + controlBox!.height - (targetBox!.y + targetBox!.height)).toBeLessThanOrEqual(1);
+    expect(controlBox!.x + controlBox!.width - (targetBox!.x + targetBox!.width)).toBeLessThanOrEqual(1);
   });
 
   test('uses compact painted controls without shrinking touch targets', async ({ page }) => {
@@ -221,7 +215,7 @@ test.describe('Curate compact sourcing canvas', () => {
     const canvas = page.locator('[data-curate-source]:visible');
     const year = canvas.getByTestId('curate-year-control');
     const type = canvas.getByTestId('curate-type-control');
-    const decision = canvas.getByTestId('curate-decision-control');
+    const decision = canvas.getByTestId('curate-decision-pair');
     const buying = canvas.getByTestId('curate-cluster-buying');
     const tasting = canvas.getByTestId('curate-cluster-tasting');
 
@@ -234,8 +228,7 @@ test.describe('Curate compact sourcing canvas', () => {
     expect(await year.evaluate((element) => getComputedStyle(element).borderRadius))
       .toBe(await type.evaluate((element) => getComputedStyle(element).borderRadius));
 
-    await expect(decision).toHaveAttribute('data-visual-control', 'segmented');
-    await expect(decision.locator('[aria-checked="false"]')).toHaveCount(3);
+    await expect(decision.locator('[aria-pressed="false"]')).toHaveCount(2);
     await expect(buying.getByTestId('capture-action-footer')).toHaveCount(0);
     await expect(tasting.getByTestId('capture-action-footer')).toBeVisible();
   });
@@ -272,11 +265,9 @@ test.describe('Curate compact sourcing canvas', () => {
     const workflow = canvas.getByTestId('curate-primary-workflow');
     await expect(workflow).toBeVisible();
 
-    const decision = workflow.getByTestId('curate-decision-control');
-    await expect(decision).toHaveAttribute('data-visual-control', 'segmented');
-    await expect(decision.getByRole('radio', { name: 'Considering' })).toBeVisible();
-    await expect(decision.getByRole('radio', { name: 'Selected' })).toBeVisible();
-    await expect(decision.getByRole('radio', { name: 'Passed on' })).toBeVisible();
+    const decision = workflow.getByTestId('curate-decision-pair');
+    await expect(decision.getByRole('button', { name: 'Reject', exact: true })).toBeVisible();
+    await expect(decision.getByRole('button', { name: 'Want', exact: true })).toBeVisible();
   });
 
   test('keeps Journey, Scan, and Photo in one compact Teaware context band', async ({ page }) => {
@@ -382,7 +373,7 @@ test.describe('Curate compact sourcing canvas', () => {
     const canvas = await openTeawareCanvas(page);
     const canvasRegion = page.getByTestId('curate-desktop-canvas');
 
-    await expect(canvasRegion.getByTestId('curate-decision-control')).toBeVisible();
+    await expect(canvasRegion.getByTestId('curate-decision-pair')).toBeVisible();
     const footer = canvasRegion.getByTestId('capture-action-footer').filter({ visible: true });
     await expect(footer).toBeVisible();
     await expect(footer.getByRole('button', { name: 'Buy', exact: true })).toBeVisible();
@@ -403,7 +394,7 @@ test.describe('Curate compact sourcing canvas', () => {
     const canvasBox = await canvas.boundingBox();
     expect(canvasBox).not.toBeNull();
     expect(canvasBox!.width).toBeLessThanOrEqual(768);
-    await expect(canvas.getByTestId('curate-decision-control')).toBeVisible();
+    await expect(canvas.getByTestId('curate-decision-pair')).toBeVisible();
     await expect(canvas.getByTestId('curate-cluster-identity')).toBeVisible();
     await expect(canvas.getByTestId('curate-cluster-buying')).toBeVisible();
     await expect(canvas.getByTestId('curate-cluster-tasting')).toBeVisible();

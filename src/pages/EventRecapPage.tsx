@@ -7,6 +7,8 @@ import { usePublicSitRecap } from '../lib/publicSitRecap';
 import { REVOCABLE_QUERY } from '../lib/revocableQuery';
 import { PlaylistSection } from '../components/events/PlaylistSection';
 import { SitRecap } from '../components/sessions/SitRecap';
+import { HostTableBar } from '../components/events/HostTableBar';
+import { SITE_TITLE } from '../lib/siteMeta';
 
 // /event/:slug/recap. The recap is ordered by tea (components/sessions/SitRecap.tsx).
 // The older public recap payload still carries the playlist and the notes the
@@ -59,7 +61,7 @@ const EventRecapPage: React.FC = () => {
   useEffect(() => {
     if (!recap.data) return;
     document.title = `${recap.data.title}: Recap · Teajia`;
-    return () => { document.title = 'Teajia · A Home for Tea'; };
+    return () => { document.title = SITE_TITLE; };
   }, [recap.data]);
 
   if (recap.isPending) {
@@ -92,9 +94,11 @@ const EventRecapPage: React.FC = () => {
   const extra = legacy.data?.post_session;
   const sharedNotes = Array.isArray(extra?.shared_tasting_notes) ? extra.shared_tasting_notes : [];
   return (
-    <div className="min-h-screen bg-tea-bg pb-nav-gap-lg lg:pb-12">
+    <div className="page-bleed min-h-screen bg-tea-bg pb-nav-gap-lg lg:pb-12">
       {/* Phone: reach past the page frame so each block runs edge to edge. */}
       <div className="-mx-4 max-w-2xl px-6 pt-6 pb-nav-gap sm:mx-auto">
+        {/* The host on their own recap: the same strip as on the table's page. */}
+        <HostTableBar slug={slug} ended />
         <SitRecap recap={recap.data} />
         {(sharedNotes.length > 0 || extra?.playlist_url) && <div className="mt-12">
           {sharedNotes.length > 0 && <SharedNotesSection notes={sharedNotes} />}

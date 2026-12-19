@@ -627,6 +627,18 @@
       "mouthfeel_liquor": "Smooth and medium-bodied with a very fragrant and lasting finish. The liquor is often a deeper golden-yellow."
     }
   },
+  "jilong-kan": {
+    "description": "'Chicken Coop'. A Phoenix Dancong line named, as many are, for the shape of its tree, said to look like a chicken coop. Chaozhou's own tea standard (T/CZTTBZ 002-2021) gives Jilong Kan Zhi Lan Xiang as its example of this kind of name: the tree's shape, then the aroma type, here Zhi Lan Xiang, orchid.",
+    "plantType": "",
+    "environment": "",
+    "processing": "",
+    "oxidation": "",
+    "roasting": "",
+    "versatility": "",
+    "distribution": null,
+    "expressions": null,
+    "sensory": null
+  },
   "jin-xuan": {
     "description": "'Golden Lily'. A celebrated modern cultivar developed by Taiwan's TRES in 1981, it is famous for its distinct, natural 'nai xiang' or 'milk fragrance'. This creamy, buttery, and smooth profile, combined with its high yield and adaptability, has made Jin Xuan one of the most popular and beloved teas in Taiwan and beyond.",
     "plantType": "Vigorous, adaptable, high-yielding bush with distinctive round, thick leaves (Camellia sinensis var. sinensis).",
@@ -1814,6 +1826,18 @@
       "flavor": "Elegant, sweet, and intensely floral with a clean mineral backbone and a very long, fragrant aftertaste.",
       "mouthfeel_liquor": "Silky, smooth, and vibrant with a characteristic cooling sensation in the throat. The liquor is a very clear, pale gold."
     }
+  },
+  "zhuangyuan-hong": {
+    "description": "'Zhuangyuan red'. A Wuyi named bush (mingcong), so its tea is a rock oolong; the hong belongs to the bush's name and does not make it a red tea. It takes its name from Zhuangyuan Ridge, on the path to Shuilian Dong, where it was first grown. A shrub with medium-sized leaves that sprouts late, picked in early May, rare, and usually given a medium roast.",
+    "plantType": "",
+    "environment": "",
+    "processing": "",
+    "oxidation": "",
+    "roasting": "",
+    "versatility": "",
+    "distribution": null,
+    "expressions": null,
+    "sensory": null
   },
   "zi-juan": {
     "description": "'Purple Juan'. A unique and modern Yunnan cultivar developed from a natural purple-leaf mutation of the Da Ye (Assamica) varietal. Its most striking feature is its deep purple leaves, buds, and stems, a result of a very high concentration of anthocyanins. The finished tea has a distinct flavor profile, often with berry-like and slightly medicinal notes.",

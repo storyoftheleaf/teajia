@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-23T12:51:32.089Z",
+  "composedAt": "2026-12-16T04:31:14.520Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,8 +11,8 @@
     "form": "Loose Leaf",
     "year": null,
     "origin": "Northern Vietnam highlands, on the Yunnan border, Vietnam",
-    "stockGrams": 2000,
-    "pricePerGramUsd": 0.29,
+    "stockGrams": 1000,
+    "pricePerGramUsd": 0.27,
     "tags": [
       "mineral",
       "woody",
@@ -23,37 +23,64 @@
     "productId": "bb692acb-b4a0-4114-afa8-c9644140eb5f",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "This loose ripe pu’er comes from the highlands of northern Vietnam, near the Yunnan border. Ripe pu’er is made by fermenting tea leaves in a damp pile, a process called [wet piling](shou:wet-piling)."
+        "layer": "place",
+        "label": "The place",
+        "text": "This loose ripe tea comes from the [northern Vietnam highlands](northern-vietnam-highlands:where-it-is), the mountain provinces along the border with China, where gardens mostly sit above about 1,000 metres in a cool, misty range. The region is known for [Shan Tuyet](northern-vietnam-highlands:old-trees), snow mountain, a family of large-leaf trees named for the fine white down on their buds, many of them old and looked after by Mông and Dao communities. The highlands share those large-leaf trees, the mountain climate and the forest setting with the [Yunnan hills just over the border](northern-vietnam-highlands:beside-yunnan), which is why the trade sets this leaf beside pu’er while it stays its own tea from its own country."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "The leaf was made in the [ripe pu’er](shou:definition) way, by [wet piling](shou:wet-piling): wetted and heaped so the warmth of its own microbes ferments it, turned about once a week, and dried after one to two months. Ripe tea from the highlands, mostly made in Ha Giang, [is often described](northern-vietnam-highlands:ripe-tea) as fermented to a medium depth. Because many keep the pu’er name for leaf grown in Yunnan, some call a tea like this [a Vietnamese dark tea made in the pu’er style](northern-vietnam-highlands:on-a-label)."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Ripe pu’er takes boiling water: fermented, tightly packed leaf needs full heat to open, and it does not scald the way green tea can. A common start is about 7 grams to 100 ml and one quick rinse, which wakes the leaf and carries off dust and any pile smell. Then short steeps that lengthen as the leaf opens, so the cup stays clear rather than heavy; it gives eight or more good cups."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "ripe pu’er",
       "text": "A smooth, sweet cup with earthy or woody notes. A young ripe tea can carry a faint smell of the pile, which fades with airing or in the first steeps."
     },
     "missing": [
-      "A Wisdom entry for its place, or a more specific origin",
       "The year it was made: unlocks the age paragraph",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
+      "claimId": "northern-vietnam-highlands:where-it-is",
+      "rev": 1
+    },
+    {
+      "claimId": "northern-vietnam-highlands:old-trees",
+      "rev": 1
+    },
+    {
+      "claimId": "northern-vietnam-highlands:beside-yunnan",
+      "rev": 1
+    },
+    {
+      "claimId": "shou:definition",
+      "rev": 1
+    },
+    {
       "claimId": "shou:wet-piling",
       "rev": 2
     },
     {
-      "claimId": "shou:brewing",
+      "claimId": "northern-vietnam-highlands:ripe-tea",
+      "rev": 1
+    },
+    {
+      "claimId": "northern-vietnam-highlands:on-a-label",
+      "rev": 1
+    },
+    {
+      "claimId": "shou:common-impressions",
       "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-24T06:28:55.878Z"
+  "approvedAt": "2026-12-16T04:31:14.914Z"
 }

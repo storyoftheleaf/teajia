@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { PurchaseOrder } from '../../lib/api';
-import type { LedgerTransaction } from '../../lib/ledgerStore';
-import { isVendorOrder, mergeOrders, shopOrderIsSpend, shopOrderOf, shopOrderTotals, vendorOrderRows } from './shopOrders';
+import { shopOrderIsSpend, shopOrderOf, shopOrderTotals } from './shopOrders';
 
 /** A row as the shop's table holds it (worker/schema.sql purchase_orders). */
 const row = (over: Partial<PurchaseOrder> & { id: string }): PurchaseOrder => ({
@@ -14,11 +13,6 @@ const curateLines = JSON.stringify([
   { name: 'Mengku Laobanzhang', type: 'Sheng', form: 'Cake', year: 2019, quantity: 2, pricePerUnit: 1200, priceIsPerGram: false, currency: 'Yuan', compass_entry_id: 'e1', quantity_grams: 714, line_total: 2400 },
   { name: 'Jingmai Mao Cha', type: 'Sheng', quantity: 200, pricePerUnit: 4.5, priceIsPerGram: true, currency: 'Yuan' },
 ]);
-
-const tx = (over: Partial<LedgerTransaction> & { id: string }): LedgerTransaction => ({
-  direction: 'purchase', counterpartyName: 'Wang Laoshi', counterpartyId: 'vendor-wang', items: [], photos: [], status: 'confirmed',
-  currency: 'Yuan', createdAt: '2026-10-08T05:00:00.000Z', updatedAt: '2026-10-08T05:00:00.000Z', ...over,
-});
 
 describe('reading an order the shop holds', () => {
   it('reads Curate\'s lines: pieces and grams, each priced in its own money', () => {
@@ -73,37 +67,5 @@ describe('reading an order the shop holds', () => {
     expect(shopOrderIsSpend(shopOrderOf(row({ id: 'a', status: 'pending' })))).toBe(false);
     expect(shopOrderIsSpend(shopOrderOf(row({ id: 'b', status: 'cancelled' })))).toBe(false);
     expect(shopOrderIsSpend(shopOrderOf(row({ id: 'c', status: 'confirmed' })))).toBe(true);
-  });
-});
-
-describe('this device\'s orders and the shop\'s, together', () => {
-  it('a fresh device (nothing local) shows the shop\'s order', () => {
-    const rows = mergeOrders([], [shopOrderOf(row({ id: 'po-1', items_json: curateLines }))]);
-    expect(rows).toHaveLength(1);
-    expect(rows[0].kind).toBe('shop');
-  });
-
-  it('a local order and the shop\'s record of it are one row, and it is the local one', () => {
-    const rows = mergeOrders([tx({ id: 'local-1', purchaseOrderId: 'po-1' })], [shopOrderOf(row({ id: 'po-1' })), shopOrderOf(row({ id: 'po-other' }))]);
-    expect(rows.map((r) => (r.kind === 'local' ? r.tx.id : r.order.id)).sort()).toEqual(['local-1', 'po-other']);
-  });
-
-  it('newest first, whichever side an order came from', () => {
-    const rows = mergeOrders(
-      [tx({ id: 'local-mid', updatedAt: '2026-10-05T00:00:00.000Z' }), tx({ id: 'local-new', updatedAt: '2026-10-09T00:00:00.000Z' })],
-      [shopOrderOf(row({ id: 'shop-old', created_at: '2026-10-01T00:00:00.000Z' })), shopOrderOf(row({ id: 'shop-newer', created_at: '2026-10-07T00:00:00.000Z' }))],
-    );
-    expect(rows.map((r) => (r.kind === 'local' ? r.tx.id : r.order.id))).toEqual(['local-new', 'shop-newer', 'local-mid', 'shop-old']);
-  });
-
-  it('a vendor\'s orders: by id or by name in any case, the shop\'s and this device\'s, one row per order', () => {
-    const vendor = { id: 'vendor-wang', name: 'Wang Laoshi' };
-    const rows = vendorOrderRows(
-      [tx({ id: 'l1', purchaseOrderId: 'po-1' }), tx({ id: 'l2', counterpartyId: undefined, counterpartyName: 'wang laoshi' }), tx({ id: 'l3', counterpartyId: 'vendor-li', counterpartyName: 'Li' }), tx({ id: 'l4', direction: 'sale' })],
-      [shopOrderOf(row({ id: 'po-1' })), shopOrderOf(row({ id: 'po-2', vendor_id: null, vendor_name: 'WANG LAOSHI' })), shopOrderOf(row({ id: 'po-3', vendor_id: 'vendor-li', vendor_name: 'Li' }))],
-      vendor,
-    );
-    expect(rows.map((r) => (r.kind === 'local' ? r.tx.id : r.order.id)).sort()).toEqual(['l1', 'l2', 'po-2']);
-    expect(isVendorOrder({ counterpartyId: 'x', counterpartyName: 'Someone' }, vendor)).toBe(false);
   });
 });

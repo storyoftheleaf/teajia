@@ -1,11 +1,14 @@
 // Launch 4, slice K4, "Add your table"
-// (todo/plans/guests-and-tea-masters-launch-4-run.md, hard question 4).
+// (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-4-run.md, hard question 4).
 //
 // On the host's own page: name saved places as tea spaces (several since 2026-11-27), add one, or undo one.
+// Since 2026-12-15 a new tea space is named inside the table card's space tray
+// (TableCard's NameSpaceTile); here, under the card, are the spaces a host
+// already has, each with its page, pour link and undo. With none, nothing shows.
 // The place stays private. Guests looking at a session there see the area the
 // host writes here, never the address or the way in. Choosing is a step in the
 // address (?your-table=choose), so back closes the chooser.
-import { useState, type FormEvent } from 'react';
+import { useState, type FormEvent, useEffect } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Button } from '../shared/Button';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
@@ -16,7 +19,8 @@ import { PART_QUERY, partView } from '../../lib/closedPart';
 import { LoadFailed } from '../shared/LoadFailed';
 import type { YourTableAnswer, YourTablePlace } from '../../lib/hostingApi';
 import { hostSmallText, hostText } from './hostTableParts';
-import { PourLink } from './PourLink';
+import { SpacePourLink } from './PourLink';
+import { TeaSpaceCard } from './TeaSpacePageEditor';
 
 const AREA_MAX = 80;
 const fieldClass = 'btn-field block min-h-tap w-full min-w-0';
@@ -27,13 +31,11 @@ export function YourTablePlaceSection() {
   const key = ['your-table', user?.email] as const;
   const [step, setStep] = useStepParam('your-table');
   const answer = useQuery({ queryKey: key, queryFn: () => api.hosting.yourTable(), ...PART_QUERY });
+  // The host's tables, as their page already reads them: a tea space pours into the one that sits there today.
+  const tables = useQuery({ queryKey: ['host-tables-last', user?.email], queryFn: () => api.tables.list(), retry: false, staleTime: 0 });
   const view = partView(answer);
   const settle = (next: YourTableAnswer) => queryClient.setQueryData(key, next);
   const undo = useMutation({ mutationFn: (placeId: string) => api.hosting.undoYourTable(placeId), retry: false, onSuccess: settle });
-  const show = useMutation({
-    mutationFn: ({ placeId, shown }: { placeId: string; shown: boolean }) => api.hosting.showTeaSpace(placeId, shown),
-    retry: false, onSuccess: settle,
-  });
 
   const places = answer.data?.places ?? [];
   // A host may have several tea spaces (tea spaces, step 2, 2026-11-27).
@@ -41,12 +43,16 @@ export function YourTablePlaceSection() {
   const others = places.filter(place => !place.is_table);
   const choosing = step === 'choose' && others.length > 0;
   const adding = step === 'add';
+  // Opened from the table card's "Add your own space": bring the form into view.
+  useEffect(() => { if (adding) document.getElementById('your-tea-space')?.scrollIntoView({ block: 'start' }); }, [adding]);
   // Not open on the worker yet: the part is not offered (A10-3).
   if (view.state === 'closed') return null;
+  // Nothing to show yet: the card's space tray is where a first one is named.
+  if (answer.data && !places.length && !choosing && !adding) return null;
 
   return (
-    <section aria-labelledby="your-table-heading" className="mt-8 space-y-3 border-t border-tea-border pt-4" data-testid="your-table">
-      <h2 id="your-table-heading" className={TYPOGRAPHY_CLASSES.h2}>Your tea space</h2>
+    <section id="your-tea-space" aria-labelledby="your-table-heading" className="mb-6 space-y-3" data-testid="your-table">
+      <h2 id="your-table-heading" className="htc-foot-head">{spaces.length > 1 ? 'Your tea spaces' : 'Your tea space'}</h2>
       {answer.isPending && <p className={hostSmallText} role="status">Opening your places…</p>}
       {view.state === 'failed' && <LoadFailed sentence="Could not open your places just now." onRetry={view.retry} />}
       {answer.data && !choosing && !adding && (
@@ -55,19 +61,10 @@ export function YourTablePlaceSection() {
             <ul className="space-y-2" data-testid="your-table-chosen">
               {spaces.map(space => (
                 <li key={space.id} className="space-y-1" data-testid="tea-space">
-                  <p className={hostText}>{space.name} is your tea space.</p>
-                  <p className={hostSmallText}>
-                    People looking at your sessions there see only “{space.area_hint ?? 'your tea space'}”. The address and the way in stay with guests you say yes to.
-                  </p>
-                  {/* Tea spaces, step 3: off the tea spaces page until the host turns it on, and then by its area only. */}
-                  <label className={`${hostSmallText} flex min-h-tap items-center gap-2`}>
-                    <input type="checkbox" className="accent-tea-gold" checked={space.shown === true}
-                      disabled={show.isPending} data-testid="tea-space-shown"
-                      onChange={event => show.mutate({ placeId: space.id, shown: event.target.checked })} />
-                    Show it on the tea spaces page, by its area only
-                  </label>
+                  {/* Its public page is written where it is read (2026-12-04): this opens it. */}
+                  <TeaSpaceCard placeId={space.id} name={space.name} area={space.area_hint} />
                   <div className="flex flex-wrap items-center gap-2">
-                    <PourLink placeId={space.id} />
+                    <SpacePourLink placeId={space.id} tables={tables.data?.tables} />
                     <Button type="button" variant="quiet" className="tap-target" disabled={undo.isPending} onClick={() => undo.mutate(space.id)}>
                       {undo.isPending && undo.variables === space.id ? 'Undoing…' : 'Undo'}
                     </Button>
@@ -76,23 +73,15 @@ export function YourTablePlaceSection() {
               ))}
             </ul>
           ) : (
-            <p className={hostText}>
-              {places.length
-                ? 'Name one of your places as your tea space, or add a new one. It stays private: people see only the area you write.'
-                : 'Add your tea space by its name and the area it is in. People see only the area you write.'}
-            </p>
+            <p className={hostText}>Name one of your places as your tea space. People see only the area you write.</p>
           )}
           {undo.isError && <p className={hostSmallText} role="alert">Could not undo. Try again in a moment.</p>}
-          {show.isError && <p className={hostSmallText} role="alert">Could not change the tea spaces page. Try again in a moment.</p>}
           <div className="flex flex-wrap items-center gap-2">
             {others.length > 0 && (
               <Button type="button" variant="secondary" className="tap-target" onClick={() => setStep('choose')}>
                 {spaces.length ? 'Choose another place' : 'Add your tea space'}
               </Button>
             )}
-            <Button type="button" variant={others.length > 0 ? 'quiet' : 'secondary'} className="tap-target" onClick={() => setStep('add')} data-testid="tea-space-add">
-              Add a new tea space
-            </Button>
           </div>
         </div>
       )}

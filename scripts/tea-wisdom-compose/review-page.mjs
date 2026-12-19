@@ -117,7 +117,6 @@ textarea{font:inherit;width:100%;box-sizing:border-box;min-height:64px;padding:8
       } else {
         if (item.label) box.append(el('p', { class: 'sec' }, item.label));
         item.paragraphs.forEach(t => box.append(withTerms(t)));
-        if (item.brewing) box.append(el('p', { class: 'sec' }, typeof item.brewing === 'string' ? item.brewing : 'Brewing: from the style kit'));
       }
       if (item.judge) box.append(el('p', { class: 'src' }, 'Judge: ' + item.judge));
       item.flags.forEach(f => box.append(el('p', { class: 'flag' }, f)));

@@ -42,6 +42,7 @@ CREATE TABLE IF NOT EXISTS accounts (
     -- worker/src/shippingRate.ts and migration 0009.
     default_shipping_rate_per_kg REAL,
     default_shipping_rate_currency TEXT,
+    default_freight_service_id TEXT,
     -- BYOK: per-account OpenAI API key. Encrypted with AES-GCM in the worker
     -- via KEY_ENCRYPTION_SECRET (see migration 065). Plaintext is never stored.
     openai_api_key_encrypted TEXT,
@@ -100,6 +101,12 @@ CREATE TABLE IF NOT EXISTS products (
     type TEXT NOT NULL,
     classification TEXT,
     cultivar TEXT,
+    plant_kind TEXT CHECK (plant_kind IS NULL OR plant_kind IN ('mother_tree', 'single_bush', 'old_tree', 'wild', 'garden')),
+    plant_kind_source TEXT CHECK (plant_kind_source IS NULL OR plant_kind_source IN ('seller', 'checked')),
+    plant_age_years INTEGER CHECK (plant_age_years IS NULL OR plant_age_years > 0),
+    plant_age_source TEXT CHECK (plant_age_source IS NULL OR plant_age_source IN ('seller', 'checked')),
+    place_mountain TEXT,
+    place_mountain_source TEXT CHECK (place_mountain_source IS NULL OR place_mountain_source IN ('seller', 'checked')),
     form TEXT,
     given_name TEXT,
     chinese_name TEXT,
@@ -328,6 +335,7 @@ CREATE TABLE IF NOT EXISTS invoices (
     payment_date TEXT,
     payment_method TEXT,
     fulfilled_at TEXT,
+    buyer_received_at TEXT,                  -- the buyer's own word that it arrived
     fulfillment_claim_token TEXT,
     fulfillment_claimed_at TEXT,
     sold_by_user_id TEXT REFERENCES users(id),
@@ -1104,6 +1112,13 @@ CREATE TABLE IF NOT EXISTS tea_compass_entries (
   discount_percent REAL CHECK (discount_percent IS NULL OR discount_percent BETWEEN 0 AND 100),
   quote_id TEXT REFERENCES curate_quotes(id),
   route_quotes TEXT,
+  plant_kind TEXT CHECK (plant_kind IS NULL OR plant_kind IN ('mother_tree', 'single_bush', 'old_tree', 'wild', 'garden')),
+  plant_kind_source TEXT CHECK (plant_kind_source IS NULL OR plant_kind_source IN ('seller', 'checked')),
+  plant_age_years INTEGER CHECK (plant_age_years IS NULL OR plant_age_years > 0),
+  plant_age_source TEXT CHECK (plant_age_source IS NULL OR plant_age_source IN ('seller', 'checked')),
+  place_mountain TEXT,
+  place_mountain_source TEXT CHECK (place_mountain_source IS NULL OR place_mountain_source IN ('seller', 'checked')),
+  photo_roles TEXT,
   journey_id TEXT,
   visit_id TEXT,
   import_item_id TEXT,
@@ -3246,6 +3261,7 @@ ALTER TABLE inventory_receipt_lines ADD COLUMN source_movement_id TEXT REFERENCE
 CREATE UNIQUE INDEX IF NOT EXISTS idx_receipt_source_movement_once ON inventory_receipt_lines(account_id,source_movement_id) WHERE source_movement_id IS NOT NULL;
 
 ALTER TABLE invoice_line_items ADD COLUMN quantity_unit TEXT CHECK(quantity_unit IN ('g','unit'));
+ALTER TABLE invoice_line_items ADD COLUMN stock_place_id TEXT; -- 0172: the storage place the line's tea is taken from
 
 ALTER TABLE products ADD COLUMN clay_type TEXT;
 ALTER TABLE products ADD COLUMN material_note TEXT;
@@ -4288,28 +4304,37 @@ CREATE TABLE IF NOT EXISTS curate_vendor_short_codes (
 CREATE INDEX IF NOT EXISTS idx_compass_vendor_tea_number
   ON tea_compass_entries(account_id, vendor_tea_number);
 
--- From now on: a new tea with a vendor takes the next number for that
--- vendor, and its vendor gets a V code if it has none.
+-- Migration 0164: a new vendor takes the lowest free V number.
+CREATE VIEW IF NOT EXISTS curate_used_vendor_numbers AS
+SELECT account_id, CAST(substr(code, 2) AS INTEGER) AS n
+  FROM curate_vendor_short_codes
+ WHERE UPPER(code) GLOB 'V[1-9]*' AND substr(code, 2) NOT GLOB '*[^0-9]*'
+UNION
+SELECT account_id, CAST(substr(TRIM(vendor_code), 2) AS INTEGER) AS n
+  FROM curate_vendor_profiles
+ WHERE UPPER(TRIM(vendor_code)) GLOB 'V[1-9]*' AND substr(TRIM(vendor_code), 2) NOT GLOB '*[^0-9]*';
+
+-- A new tea with a vendor takes the next number for that vendor (objects
+-- count on their own, migration 0167), and its
+-- vendor gets the lowest free V code if it has none.
 CREATE TRIGGER short_code_tea_insert AFTER INSERT ON tea_compass_entries
 WHEN NEW.vendor_tea_number IS NULL AND NEW.account_id IS NOT NULL
  AND COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')) IS NOT NULL
 BEGIN
   INSERT INTO curate_code_counters (account_id, scope, last_number)
-  VALUES (NEW.account_id, 'tea:' || COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')), 1)
+  VALUES (NEW.account_id, (CASE WHEN NEW.category = 'teaware' THEN 'object:' ELSE 'tea:' END) || COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')), 1)
   ON CONFLICT(account_id, scope) DO UPDATE SET last_number = last_number + 1;
   UPDATE tea_compass_entries SET vendor_tea_number = (
     SELECT last_number FROM curate_code_counters
      WHERE account_id = NEW.account_id
-       AND scope = 'tea:' || COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')))
+       AND scope = (CASE WHEN NEW.category = 'teaware' THEN 'object:' ELSE 'tea:' END) || COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')))
    WHERE id = NEW.id;
-  INSERT INTO curate_code_counters (account_id, scope, last_number)
-  SELECT NEW.account_id, 'vendor', 1
-   WHERE NOT EXISTS (SELECT 1 FROM curate_vendor_short_codes c
-                      WHERE c.vendor_id = COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')))
-  ON CONFLICT(account_id, scope) DO UPDATE SET last_number = last_number + 1;
   INSERT OR IGNORE INTO curate_vendor_short_codes (vendor_id, account_id, code)
   SELECT COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')), NEW.account_id,
-         'V' || (SELECT last_number FROM curate_code_counters WHERE account_id = NEW.account_id AND scope = 'vendor')
+         'V' || COALESCE(
+           (SELECT 1 WHERE NOT EXISTS (SELECT 1 FROM curate_used_vendor_numbers WHERE account_id = NEW.account_id AND n = 1)),
+           (SELECT MIN(u.n) + 1 FROM curate_used_vendor_numbers u WHERE u.account_id = NEW.account_id
+               AND NOT EXISTS (SELECT 1 FROM curate_used_vendor_numbers v WHERE v.account_id = NEW.account_id AND v.n = u.n + 1)))
    WHERE NOT EXISTS (SELECT 1 FROM curate_vendor_short_codes c
                       WHERE c.vendor_id = COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')));
 END;
@@ -4324,36 +4349,57 @@ WHEN NEW.account_id IS NOT NULL
  AND NEW.vendor_tea_number IS OLD.vendor_tea_number
 BEGIN
   INSERT INTO curate_code_counters (account_id, scope, last_number)
-  VALUES (NEW.account_id, 'tea:' || COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')), 1)
+  VALUES (NEW.account_id, (CASE WHEN NEW.category = 'teaware' THEN 'object:' ELSE 'tea:' END) || COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')), 1)
   ON CONFLICT(account_id, scope) DO UPDATE SET last_number = last_number + 1;
   UPDATE tea_compass_entries SET vendor_tea_number = (
     SELECT last_number FROM curate_code_counters
      WHERE account_id = NEW.account_id
-       AND scope = 'tea:' || COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')))
+       AND scope = (CASE WHEN NEW.category = 'teaware' THEN 'object:' ELSE 'tea:' END) || COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')))
    WHERE id = NEW.id;
-  INSERT INTO curate_code_counters (account_id, scope, last_number)
-  SELECT NEW.account_id, 'vendor', 1
-   WHERE NOT EXISTS (SELECT 1 FROM curate_vendor_short_codes c
-                      WHERE c.vendor_id = COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')))
-  ON CONFLICT(account_id, scope) DO UPDATE SET last_number = last_number + 1;
   INSERT OR IGNORE INTO curate_vendor_short_codes (vendor_id, account_id, code)
   SELECT COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')), NEW.account_id,
-         'V' || (SELECT last_number FROM curate_code_counters WHERE account_id = NEW.account_id AND scope = 'vendor')
+         'V' || COALESCE(
+           (SELECT 1 WHERE NOT EXISTS (SELECT 1 FROM curate_used_vendor_numbers WHERE account_id = NEW.account_id AND n = 1)),
+           (SELECT MIN(u.n) + 1 FROM curate_used_vendor_numbers u WHERE u.account_id = NEW.account_id
+               AND NOT EXISTS (SELECT 1 FROM curate_used_vendor_numbers v WHERE v.account_id = NEW.account_id AND v.n = u.n + 1)))
    WHERE NOT EXISTS (SELECT 1 FROM curate_vendor_short_codes c
                       WHERE c.vendor_id = COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')));
 END;
 
--- A new vendor contact, or a contact newly tagged vendor, gets its V code.
+-- A piece moved between tea and teaware takes the next number on its new
+-- side (Adrian, 2026-11-29: objects count apart from teas), unless the same
+-- write set the number itself (an undo), and not in the same write that moved
+-- its vendor (that trigger already numbered it on the right side).
+CREATE TRIGGER short_code_tea_category_change AFTER UPDATE OF category ON tea_compass_entries
+WHEN NEW.account_id IS NOT NULL
+ AND COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')) IS NOT NULL
+ AND (COALESCE(NEW.category, 'tea') = 'teaware') IS NOT (COALESCE(OLD.category, 'tea') = 'teaware')
+ AND COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, ''))
+     IS COALESCE(NULLIF(OLD.linked_customer_id, ''), NULLIF(OLD.vendor_id, ''))
+ AND NEW.vendor_tea_number IS OLD.vendor_tea_number
+BEGIN
+  INSERT INTO curate_code_counters (account_id, scope, last_number)
+  VALUES (NEW.account_id, (CASE WHEN NEW.category = 'teaware' THEN 'object:' ELSE 'tea:' END) || COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')), 1)
+  ON CONFLICT(account_id, scope) DO UPDATE SET last_number = last_number + 1;
+  UPDATE tea_compass_entries SET vendor_tea_number = (
+    SELECT last_number FROM curate_code_counters
+     WHERE account_id = NEW.account_id
+       AND scope = (CASE WHEN NEW.category = 'teaware' THEN 'object:' ELSE 'tea:' END) || COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')))
+   WHERE id = NEW.id;
+END;
+
+-- A new vendor contact, or a contact newly tagged vendor, gets the lowest free V code.
 CREATE TRIGGER short_code_vendor_insert AFTER INSERT ON customers
 WHEN NEW.account_id IS NOT NULL AND (NEW.type = 'supplier'
   OR EXISTS (SELECT 1 FROM json_each(CASE WHEN json_valid(NEW.tags) THEN NEW.tags ELSE '[]' END) WHERE value = 'vendor'))
  AND NOT EXISTS (SELECT 1 FROM curate_vendor_short_codes c WHERE c.vendor_id = NEW.id)
 BEGIN
-  INSERT INTO curate_code_counters (account_id, scope, last_number) VALUES (NEW.account_id, 'vendor', 1)
-  ON CONFLICT(account_id, scope) DO UPDATE SET last_number = last_number + 1;
   INSERT OR IGNORE INTO curate_vendor_short_codes (vendor_id, account_id, code)
   VALUES (NEW.id, NEW.account_id,
-          'V' || (SELECT last_number FROM curate_code_counters WHERE account_id = NEW.account_id AND scope = 'vendor'));
+          'V' || COALESCE(
+            (SELECT 1 WHERE NOT EXISTS (SELECT 1 FROM curate_used_vendor_numbers WHERE account_id = NEW.account_id AND n = 1)),
+            (SELECT MIN(u.n) + 1 FROM curate_used_vendor_numbers u WHERE u.account_id = NEW.account_id
+                AND NOT EXISTS (SELECT 1 FROM curate_used_vendor_numbers v WHERE v.account_id = NEW.account_id AND v.n = u.n + 1))));
 END;
 
 CREATE TRIGGER short_code_vendor_tagged AFTER UPDATE OF tags, type ON customers
@@ -4361,11 +4407,33 @@ WHEN NEW.account_id IS NOT NULL AND (NEW.type = 'supplier'
   OR EXISTS (SELECT 1 FROM json_each(CASE WHEN json_valid(NEW.tags) THEN NEW.tags ELSE '[]' END) WHERE value = 'vendor'))
  AND NOT EXISTS (SELECT 1 FROM curate_vendor_short_codes c WHERE c.vendor_id = NEW.id)
 BEGIN
-  INSERT INTO curate_code_counters (account_id, scope, last_number) VALUES (NEW.account_id, 'vendor', 1)
-  ON CONFLICT(account_id, scope) DO UPDATE SET last_number = last_number + 1;
   INSERT OR IGNORE INTO curate_vendor_short_codes (vendor_id, account_id, code)
   VALUES (NEW.id, NEW.account_id,
-          'V' || (SELECT last_number FROM curate_code_counters WHERE account_id = NEW.account_id AND scope = 'vendor'));
+          'V' || COALESCE(
+            (SELECT 1 WHERE NOT EXISTS (SELECT 1 FROM curate_used_vendor_numbers WHERE account_id = NEW.account_id AND n = 1)),
+            (SELECT MIN(u.n) + 1 FROM curate_used_vendor_numbers u WHERE u.account_id = NEW.account_id
+                AND NOT EXISTS (SELECT 1 FROM curate_used_vendor_numbers v WHERE v.account_id = NEW.account_id AND v.n = u.n + 1))));
+END;
+-- Migration 0166: a merged or deleted vendor gives its V number back.
+CREATE TRIGGER IF NOT EXISTS short_code_vendor_merged AFTER UPDATE OF merged_into_id, deleted_at ON customers
+WHEN NEW.merged_into_id IS NOT NULL OR NEW.deleted_at IS NOT NULL
+BEGIN
+  DELETE FROM curate_vendor_short_codes WHERE vendor_id = NEW.id;
+END;
+
+CREATE TRIGGER IF NOT EXISTS short_code_vendor_unmerged AFTER UPDATE OF merged_into_id, deleted_at ON customers
+WHEN NEW.merged_into_id IS NULL AND NEW.deleted_at IS NULL
+ AND (OLD.merged_into_id IS NOT NULL OR OLD.deleted_at IS NOT NULL)
+ AND NEW.account_id IS NOT NULL AND (NEW.type = 'supplier'
+  OR EXISTS (SELECT 1 FROM json_each(CASE WHEN json_valid(NEW.tags) THEN NEW.tags ELSE '[]' END) WHERE value = 'vendor'))
+ AND NOT EXISTS (SELECT 1 FROM curate_vendor_short_codes c WHERE c.vendor_id = NEW.id)
+BEGIN
+  INSERT OR IGNORE INTO curate_vendor_short_codes (vendor_id, account_id, code)
+  VALUES (NEW.id, NEW.account_id,
+          'V' || COALESCE(
+            (SELECT 1 WHERE NOT EXISTS (SELECT 1 FROM curate_used_vendor_numbers WHERE account_id = NEW.account_id AND n = 1)),
+            (SELECT MIN(u.n) + 1 FROM curate_used_vendor_numbers u WHERE u.account_id = NEW.account_id
+                AND NOT EXISTS (SELECT 1 FROM curate_used_vendor_numbers v WHERE v.account_id = NEW.account_id AND v.n = u.n + 1))));
 END;
 -- 0149_host_credit_fills_and_request_keys.sql
 CREATE TABLE IF NOT EXISTS host_credit_fills (
@@ -4529,3 +4597,234 @@ WHERE NOT EXISTS (SELECT 1 FROM pay_invoice_keeps k WHERE k.account_id = a.accou
     WHERE r.account_id = a.account_id AND r.invoice_id = a.invoice_id AND r.action = 'pay_invoice.released'
       AND json_extract(r.details, '$.keep_id') = a.id
   );
+
+-- Email about tea: the person's answers and when they gave them (migration 0161).
+ALTER TABLE users ADD COLUMN email_updates_consent INTEGER CHECK (email_updates_consent IN (0, 1));
+ALTER TABLE users ADD COLUMN email_updates_consent_at TEXT;
+CREATE TABLE IF NOT EXISTS user_email_hosts (
+  user_id      TEXT NOT NULL,
+  host_user_id TEXT NOT NULL,
+  allowed      INTEGER NOT NULL CHECK (allowed IN (0, 1)),
+  decided_at   TEXT NOT NULL,
+  PRIMARY KEY (user_id, host_user_id)
+);
+CREATE INDEX IF NOT EXISTS idx_user_email_hosts_host ON user_email_hosts (host_user_id, allowed);
+CREATE TABLE IF NOT EXISTS email_consent_log (
+  id              TEXT PRIMARY KEY,
+  user_id         TEXT NOT NULL,
+  host_user_id    TEXT,
+  consent         INTEGER NOT NULL CHECK (consent IN (0, 1)),
+  source          TEXT NOT NULL CHECK (source IN ('signup', 'signup-google', 'signup-code', 'account')),
+  wording_version TEXT NOT NULL,
+  created_at      TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_email_consent_log_user ON email_consent_log (user_id, created_at);
+-- 0162_link_signals.sql
+CREATE TABLE IF NOT EXISTS link_signals (
+  id             TEXT PRIMARY KEY,
+  account_id     TEXT NOT NULL,
+  link_kind      TEXT NOT NULL CHECK (link_kind IN ('invoice', 'collection')),
+  invoice_id     TEXT,
+  publication_id TEXT,
+  signal         TEXT NOT NULL CHECK (signal IN ('opened', 'tea_opened')),
+  product_id     TEXT,
+  viewer_user_id TEXT,
+  visitor_key    TEXT NOT NULL,
+  by_sender      INTEGER NOT NULL DEFAULT 0 CHECK (by_sender IN (0, 1)),
+  created_at     TEXT NOT NULL DEFAULT (datetime('now')),
+  CHECK ((link_kind = 'invoice' AND invoice_id IS NOT NULL) OR (link_kind = 'collection' AND publication_id IS NOT NULL))
+);
+CREATE INDEX IF NOT EXISTS idx_link_signals_invoice ON link_signals(invoice_id, created_at) WHERE invoice_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_link_signals_publication ON link_signals(publication_id, created_at) WHERE publication_id IS NOT NULL;
+CREATE INDEX IF NOT EXISTS idx_link_signals_account ON link_signals(account_id, created_at);
+
+-- 0163_stock_places.sql
+CREATE TABLE IF NOT EXISTS stock_places (
+  id          TEXT PRIMARY KEY,
+  account_id  TEXT NOT NULL,
+  name        TEXT NOT NULL,
+  position    INTEGER NOT NULL DEFAULT 0,
+  archived_at TEXT,
+  created_at  TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at  TEXT NOT NULL DEFAULT (datetime('now')),
+  -- Where the place is (migration 0194): a region from shared/shipRegions.ts.
+  region      TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_stock_places_account ON stock_places(account_id, position);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_stock_places_account_name
+  ON stock_places(account_id, lower(name)) WHERE archived_at IS NULL;
+
+CREATE TABLE IF NOT EXISTS product_stock_places (
+  account_id TEXT NOT NULL,
+  product_id TEXT NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+  place_id   TEXT NOT NULL REFERENCES stock_places(id) ON DELETE CASCADE,
+  amount     REAL NOT NULL CHECK (amount >= 0),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (product_id, place_id)
+);
+CREATE INDEX IF NOT EXISTS idx_product_stock_places_account ON product_stock_places(account_id, product_id);
+
+CREATE TABLE IF NOT EXISTS stock_place_moves (
+  id            TEXT PRIMARY KEY,
+  account_id    TEXT NOT NULL,
+  product_id    TEXT NOT NULL,
+  from_place_id TEXT,
+  to_place_id   TEXT,
+  amount        REAL NOT NULL,
+  ledger_id     TEXT,
+  note          TEXT,
+  user_email    TEXT,
+  created_at    TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_stock_place_moves_product ON stock_place_moves(account_id, product_id, created_at);
+
+-- Pour action receipts (migration 0168).
+-- Schema only. Older servings keep a NULL pour_action_id and can still be taken back.
+-- A receipt survives a take back, including when a later serving reuses a planned row.
+CREATE TABLE IF NOT EXISTS pour_actions (
+  id TEXT PRIMARY KEY,
+  account_id TEXT NOT NULL,
+  actor_id TEXT NOT NULL,
+  scope TEXT NOT NULL,
+  request_key TEXT NOT NULL,
+  fingerprint TEXT NOT NULL,
+  event_id TEXT NOT NULL,
+  menu_id TEXT NOT NULL,
+  stock_account_id TEXT,
+  UNIQUE (account_id, actor_id, scope, request_key)
+);
+
+ALTER TABLE event_tea_menu ADD COLUMN pour_action_id TEXT;
+
+-- 0177: how a gathering runs (worker/src/gatheringTiming.ts).
+ALTER TABLE events ADD COLUMN timing_kind TEXT CHECK (timing_kind IN ('timetable', 'free_flow'));
+ALTER TABLE events ADD COLUMN pourers_by TEXT;
+
+-- 0178: the pour invite (worker/src/gatheringPourers.ts).
+CREATE TABLE IF NOT EXISTS gathering_pourers (
+  id TEXT PRIMARY KEY,
+  event_id TEXT NOT NULL,
+  event_account_id TEXT NOT NULL,
+  token TEXT NOT NULL UNIQUE,
+  invited_by_user_id TEXT NOT NULL,
+  invited_name TEXT,
+  user_id TEXT,
+  status TEXT NOT NULL DEFAULT 'invited' CHECK (status IN ('invited', 'yes', 'no', 'withdrawn')),
+  arrive_from TEXT,
+  arrive_until TEXT,
+  needs TEXT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  answered_at TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_gathering_pourers_event ON gathering_pourers(event_id, event_account_id);
+CREATE INDEX IF NOT EXISTS idx_gathering_pourers_user ON gathering_pourers(user_id);
+
+-- 0179: the teas a pourer brings (worker/src/gatheringPourers.ts).
+CREATE TABLE IF NOT EXISTS gathering_pourer_teas (
+  id TEXT PRIMARY KEY,
+  pourer_id TEXT NOT NULL,
+  event_id TEXT NOT NULL,
+  cellar_item_id TEXT,
+  name TEXT NOT NULL,
+  offered INTEGER NOT NULL DEFAULT 0 CHECK (offered IN (0, 1)),
+  price_amount REAL,
+  price_currency TEXT,
+  price_grams REAL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_gathering_pourer_teas_pourer ON gathering_pourer_teas(pourer_id);
+CREATE INDEX IF NOT EXISTS idx_gathering_pourer_teas_event ON gathering_pourer_teas(event_id);
+ALTER TABLE gathering_pourers ADD COLUMN whatsapp TEXT;
+
+-- 0181: a Curate tea's plant and place follow it to its shop record.
+CREATE TRIGGER IF NOT EXISTS curate_plant_place_to_product
+AFTER UPDATE OF plant_kind, plant_kind_source, plant_age_years, plant_age_source, place_mountain, place_mountain_source ON tea_compass_entries
+BEGIN
+  UPDATE products SET
+    plant_kind = NEW.plant_kind, plant_kind_source = NEW.plant_kind_source,
+    plant_age_years = NEW.plant_age_years, plant_age_source = NEW.plant_age_source,
+    place_mountain = NEW.place_mountain, place_mountain_source = NEW.place_mountain_source
+  WHERE account_id = NEW.account_id AND (source_compass_entry_id = NEW.id OR id = NEW.draft_product_id);
+END;
+
+-- 0186: a Curate tea's vendor follows it to its shop record.
+CREATE TRIGGER IF NOT EXISTS curate_vendor_to_product
+AFTER UPDATE OF vendor_id, linked_customer_id ON tea_compass_entries
+WHEN COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')) IS NOT NULL
+ AND COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, ''))
+     IS NOT COALESCE(NULLIF(OLD.linked_customer_id, ''), NULLIF(OLD.vendor_id, ''))
+BEGIN
+  UPDATE products SET
+    updated_at = datetime('now'),
+    vendor_id = COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')),
+    vendor = COALESCE((SELECT c.name FROM customers c WHERE c.id = COALESCE(NULLIF(NEW.linked_customer_id, ''), NULLIF(NEW.vendor_id, '')) AND c.account_id = NEW.account_id), vendor)
+  WHERE account_id = NEW.account_id
+    AND (source_compass_entry_id = NEW.id OR id = NEW.draft_product_id)
+    AND (vendor_id IS NULL OR vendor_id = '' OR vendor_id = COALESCE(NULLIF(OLD.linked_customer_id, ''), NULLIF(OLD.vendor_id, '')));
+END;
+
+-- Transit inbox for Adrian's shares, and the trace of AR Create hand-overs (migration 0190, worker/src/keptInbox.ts).
+CREATE TABLE IF NOT EXISTS kept_inbox (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  account_id TEXT,
+  kind TEXT NOT NULL CHECK (kind IN ('words', 'chat', 'photo', 'film', 'link')),
+  words TEXT,
+  media_url TEXT,
+  about_json TEXT NOT NULL DEFAULT '[]',
+  said_where TEXT,
+  said_at TEXT,
+  kept_by_token TEXT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  taken_at TEXT,
+  ar_source_id TEXT,
+  ar_source_hash TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_kept_inbox_waiting ON kept_inbox(user_id, taken_at, created_at);
+
+CREATE TABLE IF NOT EXISTS ar_handoffs (
+  id TEXT PRIMARY KEY,
+  account_id TEXT NOT NULL,
+  user_id TEXT NOT NULL,
+  teajia_kind TEXT NOT NULL,
+  teajia_id TEXT NOT NULL,
+  ar_source_id TEXT NOT NULL,
+  ar_source_hash TEXT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_ar_handoffs_teajia ON ar_handoffs(teajia_kind, teajia_id);
+CREATE INDEX IF NOT EXISTS idx_ar_handoffs_source ON ar_handoffs(ar_source_id);
+
+-- Migration 0191: what the owner fills in on the logistics map (not rates).
+CREATE TABLE IF NOT EXISTS logistics_map_fills (
+  account_id TEXT NOT NULL,
+  fill_key TEXT NOT NULL,
+  value_json TEXT NOT NULL,
+  updated_by TEXT,
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (account_id, fill_key)
+);
+-- A film a member photograph carries: a YouTube id or a file beside it (migration 0192, worker/src/familyPhotoStore.ts).
+ALTER TABLE member_photographs ADD COLUMN film_youtube_id TEXT;
+ALTER TABLE member_photographs ADD COLUMN film_key TEXT;
+
+-- 0193: "Write it now" requests for a tea's About this tea (Tea Wisdom entry).
+CREATE TABLE IF NOT EXISTS wisdom_entry_requests (
+  account_id TEXT NOT NULL,
+  product_id TEXT NOT NULL,
+  requested_by TEXT,
+  requested_at TEXT NOT NULL DEFAULT (datetime('now')),
+  list_when_ready INTEGER NOT NULL DEFAULT 1,
+  done_at TEXT,
+  PRIMARY KEY (account_id, product_id)
+);
+CREATE INDEX IF NOT EXISTS idx_wisdom_entry_requests_open ON wisdom_entry_requests(account_id, done_at);
+
+-- 0196_seat_asked_again.sql: a guest a person declined asks that host once more.
+ALTER TABLE event_attendees ADD COLUMN asked_again_at TEXT;
+ALTER TABLE event_attendees ADD COLUMN asked_again_note TEXT;
+
+-- 0197_table_moved.sql: a table's day or hour changed, and who has been told.
+ALTER TABLE events ADD COLUMN moved_at TEXT;
+ALTER TABLE event_attendees ADD COLUMN move_seen_at TEXT;
+ALTER TABLE event_attendees ADD COLUMN move_told_at TEXT;

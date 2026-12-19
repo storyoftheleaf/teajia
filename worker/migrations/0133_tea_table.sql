@@ -1,4 +1,4 @@
--- Launch 4, the Tea Table (todo/plans/guests-and-tea-masters-launch-4-run.md,
+-- Launch 4, the Tea Table (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-4-run.md,
 -- slice K-C, the part that waited on Q6; Adrian said yes on 2026-11-26).
 -- Columns and tables only; no existing row is touched.
 

@@ -31,10 +31,6 @@
         "text": "Seventy-six years is far past the year or two that green tea is usually kept. The sources describe no tradition of [ageing green tea](green:ageing), and the type promises nothing over time, so how this tea was kept counts for more than its years."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Green tea takes water well below the boil, about 80°C, a little cooler for the youngest leaf and a little warmer for older, larger leaf. Boiling water draws out bitterness and dries the cup. A common start is about 2 grams of leaf to 100 ml, in a glass or a small gaiwan, with short steeps of half a minute to two minutes, and the same leaf can be brewed a few times."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "green tea",
@@ -64,10 +60,6 @@
     },
     {
       "claimId": "green:ageing",
-      "rev": 1
-    },
-    {
-      "claimId": "green:brewing",
       "rev": 1
     },
     {

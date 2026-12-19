@@ -1,3 +1,143 @@
+## 2026-12-04: A tea space is written on its own page
+
+Adrian: "It should look basically how it's gonna look for the public." A space's owner now edits it on its own page, `/tea-houses/space/:id`. The line and the three answers are written where they show and saved on leaving them. Photographs can be dropped onto the page or picked several at once, each opened in the one photo editor (crop, centre, zoom, straighten) and saved at 1600 pixels on the long edge. A bar over the page shows it on Tea spaces or takes it off, and "See it as a guest" shows the plain page. The hosting page shows each space as a small card that opens it. `WayStepPhoto` takes drops everywhere and several photographs with `many`. The owner's answer (`GET /api/me/your-table/:id/page`) now carries the space's name and area.
+
+## 2026-12-04: Tea spaces are rooms with their own pages, never where they are
+
+Adrian: "This will never show the location, just how beautiful the place is. A little bit around the design aesthetic, the concept, and it can link to whose space it is." `/tea-houses` is now a walk through rooms: one band per shown space with its cover photograph, name, one line on its look and "A space of" its owner, each opening the space's own page at `/tea-houses/space/:id` (cover, the room, the table, how tea is poured here, more photographs, whose it is, "Ask for a seat"). The placeholder house is gone, and the page ends on "Make a space of your own" before the three rows of doors. An owner writes the page under Your tea space on `/account/host`: photographs through the one photo editor, the line and three answers, and "Show it on Tea spaces". The public answer (`GET /api/tea-spaces`, `GET /api/tea-spaces/:id`) carries its area (Adrian: "It's the area, not the point") and never an address or map link. The Tea Table has a cover, the spaces where tables are set, and closes on "Take a seat"; its show chips wait until there are twelve pieces. Migration `0173_tea_space_pages.sql` is schema only. Agent tool: `set_my_tea_space_page`. Guards: `worker/tests/tea-spaces-page.test.ts`, `tests/tea-house-portfolio.spec.ts`, `tests/your-table-place.spec.ts`.
+
+## 2026-11-29: Sales is a book and a sheet, like Everything sent
+
+Adrian, shown the Sales design and its ten improvements: yes, build it. Sales (`/admin/activity`: Waiting, Orders, Wholesale, Ledger) is now set in the hand of Everything sent: a framed index of rows with the shop's tile, and the chosen thing written out as a sheet beside it on a wide screen and under its row on a phone. Every function is where it was or one tap nearer; nothing calls a new endpoint.
+
+- Waiting: words to jump by (Tea credit, Pending orders, RSVPs, Inquiries) with counts; Approve on an RSVP's row in one tap; the RSVP's sheet with guest slots, Approve, Waitlist and Deny with its note, and the event's other waiting RSVPs; what is settled in Tea credit (Absorbed by the shop, Hosts) folded under its heading.
+- Orders: one list in place of a table and a second set of phone cards; orders with a reported payment lead under "Awaiting confirmation"; the invoice opens as a sheet with the next move in a band at the top (Accept & Make Order, Mark Shipped, Fulfill no-charge order) and a reported payment's Confirm and Reject above the items; tea names and the customer lead to Stock and People. Ship, edit, split, void, delete and the pay link moved from icons on the row into the sheet.
+- Wholesale and Ledger: the same rows; the Ledger says "Removed 40 g" and "Added 2,000 g" over before and after, tea names lead to Stock, Reactivate is a word on the row. Which of Archive, Log and Stock Ledger is showing is now a step in the address (`sub`), and the log's kind and search, Wholesale's two filters and the inquiry filter are refinements kept in the address.
+- One line for a failure everywhere in Sales: the sentence and "Try again" (`Trouble`).
+
+Shared parts: `IndexRow.tsx` and `Sheet.tsx` in `src/admin/components/`; `SentIndexRow` and `SendSheet` are now callers of them, and `CapsTabs` takes a `count`.
+
+Placeholders, for Adrian to name: the tile words (`TILE_ORDER`, `TILE_RSVP`, `TILE_INQUIRY`, `TILE_CREDIT`, `TILE_HOST`, `TILE_NO_DATE`, marked in the code), "Tonight" on an RSVP for an event today (`TODAY_MARK`), and "On this sheet" in the list of an event's other RSVPs (`ON_THIS_SHEET`).
+
+## 2026-11-29: Stock's supplier list from iPad width, and the phone rail in his order
+
+Adrian: "if I want Hangjia to be lower and Lydia to be higher, I can move them around." From 768 px wide (an iPad) the supplier list stands beside the Stock table instead of only from 1280 px; below 1280 px the table drops Source and Leaf, and below 1024 px Origin too. On the phone, holding a supplier on the left rail for a moment lifts it, and dragging sets its place; the order is kept on that phone for each way of grouping, and groups not yet moved follow, biggest first. A tap still opens the group and a quick swipe still scrolls. "Never counted" now reads "uncounted". The hold-and-drag is the shared `useDragReorder`.
+
+## 2026-11-29: Objects are numbered apart from teas
+
+Adrian: "they should get object instead of tea ... if it's not for T, it doesn't belong in the T section." Objects (teaware) in Curate are numbered apart from teas: a vendor's teas read V13T1, V13T2, its objects V13O1, V13O2, each with its own counter. A piece moved between tea and teaware takes the next number on its new side. Objects already numbered as teas took object numbers, oldest first (migration `0167_objects_numbered_apart.sql`). "V13O2" finds an object on the site and for the agent.
+
+## 2026-11-29: Everything sent is a book and a sheet
+
+Adrian, shown three redesigns after "Look at the shop page... Your styling here is completely different": "Option C is great." Orders › Sent (`SentView.tsx`) is now a slim index on the left and the chosen send written out beside it as the invoice reads (`SendSheet.tsx`); on a phone the sheet opens under its row. A row (`SentIndexRow.tsx`) is the shop's tile with the kind over the date, the name in the display face with its number after it, what the person did in italic, and the figure with the state of the money at the right. A state that waits on the seller is upright gold capitals and a settled one an italic sentence, so they differ by shape as well as colour. Every function stays: the four totals, the kinds, search, Show removed, Looks like a copy, the earlier-views note, Copy link, WhatsApp, Open, Edit and Remove, and the open send as a step in the address. The record (`SendRecordPanel.tsx`) is set the same way wherever it shows. Shared parts: the shop's tabs became `CapsTabs`, and `TeaSaveTile` takes a `caption`. The sheet has a `nextMove` slot above its actions for the coming Confirm received / Remind / Paid. "Link" in the tile stands in for "Collection link" until Adrian settles the word.
+
+## 2026-11-29: Everything sent looks like the shop and the invoice
+
+Adrian: "Your look and your contrast is a bit too much across everything and actually doesn't match the styling on the rest of the site... it needs to feel like it was built by the same designer." The layout and every action on Orders › Sent (`SentView.tsx`) and the record under each card (`SendRecordPanel.tsx`) stay; the look is now the shop's. A card carries the name in the display face, the kind in small capitals leading the line beneath as on a shop row, the amount in the numeral face, and its states as plain words behind a small dot: filled when something happened, an open ring when it has not yet, gold when it wants you, the text colour when it is settled. The four totals are one hairline-divided band with small-capital labels. The coloured icon tiles, the coloured pills and the red Remove are gone (the confirm still warns). The `.tone-mark` part and its `--tea-ok` and `--tea-warn-ink` tokens had no other user and are deleted.
+
+## 2026-11-29: A merged vendor gives its number back
+
+Adrian: "make sure that we are not skipping around numbers." Two duplicate cards were merged (V24 Lao Tong Zhi into V36 Lao Tongzhi Puer; V35 Jingpintang into V17 Lao Zhang, whose four teas are now V17T11 to V17T14). A merged or deleted vendor now gives its V number back so the next new vendor fills the hole (migration `0166_merged_vendor_frees_number.sql`); an archived one keeps it, and an undone merge takes the lowest free number.
+
+## 2026-11-29: Huang Wei keeps V1, HangJia takes V27
+
+"V1" named two vendors: HangJia held V1 underneath, and Huang Wei showed V1 only because it was typed by hand over his own V27. Adrian chose Huang Wei keeps V1 (his teas stay V1T1 to V1T8) and HangJia takes V27 (its teas are shelf teas, so no tea code changes). Migration `0165_huang_wei_keeps_v1.sql` swaps the two rows in `curate_vendor_short_codes` and clears Huang Wei's typed V1, each step guarded by the current value.
+
+## 2026-11-29: A new vendor takes the lowest free number, and Stock shows vendor numbers
+
+Adrian: "make sure all of the tea shops have a vendor number... make sure there's no holes earlier in the list." A new vendor now takes the lowest V number nobody holds (migration `0164_vendor_lowest_free_number.sql`, view `curate_used_vendor_numbers`), instead of the next one after the highest ever handed out. A number still held, archived vendors included, or typed by hand on a vendor page is never given again, so one code means one vendor. Tea numbers within a vendor still only count up. Stock's phone supplier lines now show the vendor's code and face like the Library (`useSupplierCards`, finding the card by link or, for shelf teas that carry only the name, by a name that belongs to one card).
+
+## 2026-11-29: Everything sent reads at a glance and can be acted on
+
+Adrian: "I would like this to feel like a super high-end design... there should be a way to delete similar or not needed directly from here. Also a way to copy the links to forward them... The one color thing does not actually work for understandability." Orders › Sent (`/admin/sent`, `SentView.tsx`) is now one card per send with an icon for its kind, the amount, and coloured marks for what happened (opened, paid, waiting on payment, payment reported, teas looked at, orders), with totals at the top (sent, opened, paid, owed). Each card copies its link, sends it on WhatsApp (to the customer's number on an invoice), opens it, edits it, and removes it: a collection link is taken down, an unpaid invoice is voided and leaves the list; one with money on it cannot be removed here. A send that matches a newer one (same kind, title, person and teas) is marked as a copy. Removed ones are hidden unless asked for. The marks are a new shared part, `.tone-mark` (`--tea-ok`, `--tea-warn-ink`, measured in `tokens.css`), also used in the record under each card.
+
+## 2026-11-28: Curate version 2 is gone, and its old links land in Curate
+
+Everything version 2 did that the live Curate lacked now lives in Waiting, Settings and the tea's own page, so the second Curate at `/admin/compass/v2` is deleted (Adrian, 2026-11-28, yes to all). An old link still works: Today opens Waiting, Table opens Source, Teas and Vendors open the Library, Orders opens Buying, and a tea named in the link stays named.
+
+## 2026-11-28: The Stock panel shows where the tea is
+
+A Stock tea's panel did not say what the tea still needed; only its Library page did. The panel now shows the same line of steps, worked out by the same rule, so the two can never disagree (Adrian, 2026-11-28, yes to all). A step done in the Library opens it; a step done on the panel says "Fill it in here". After a sample is recorded, the line also links to Waiting, under Samples to taste.
+
+## 2026-11-28: Shares and imports wait in Waiting, and the number leaves the Library tab
+
+A tea another shop shared with you sat in its own block at the top of the Library, and the Library tab carried a count of them. An import with teas still to confirm sat under Source. Both are now groups in Waiting (Adrian, 2026-11-28, yes to all): "Shared with you", one line a share with "Take it" or "Not now", and "Imports to finish", one line an import saying how many teas are left to confirm, with Continue. The tab says only "Library". Shares and imports are not yet counted on Today or by `whats_waiting`.
+
+## 2026-11-28: One arrival sheet, and nothing approved unseen
+
+"Receive" on an order used to approve every tea on it without showing them, and Waiting's Review sent you to Source. Both now open one sheet (Adrian, 2026-11-28, yes to all) that shows each tea that came, with the supplier and what came ("Wang · 357 g"), and lets you approve or reject each on its own; a rejected arrival stays on record. The tea's own page opens the same sheet. Back closes it (`?arrival=` in the address). An order is marked received once none of its teas is left waiting. Part: `src/components/curate/ArrivalReview.tsx`. Slice 10 of the Curate and Waiting plan.
+
+## 2026-11-28: Waiting is one line a tea, with one action
+
+Waiting showed every tea as a full Library card. Each tea is now one line (Adrian, 2026-11-28, yes to all): its photo, its name, the supplier, its code and the one fact the step needs ("40 g sample", "Scored 8", "No cost yet"), and one action: Taste, Want or Reject, Add to Stock, Count, Add cost, Write it up. Want and Reject save in place with Undo. A tea you tap stays where it was and says its next step ("Next: Chosen, not in Stock yet"), so you can carry one tea along without hunting for it; the list re-sorts when you leave Waiting. On a computer the list is at most 720 wide. Parts: `src/components/curate/LibraryWaiting.tsx`, `WaitingRow.tsx`. Slice 9 of the Curate and Waiting plan.
+
+## 2026-11-28: Today shows Curate's Waiting, one line a group
+
+The Manage Today page kept its own list of teas with no cost or bag weight, a second rule beside Waiting's, linking only to Stock. It is gone. Under the orders, Today now shows "In Curate": one line for each Waiting group with something in it, its title and the first few names ("Samples to taste: Old Bush Shui Xian, 2019 Liu Bao and others"), with no counts. Each line opens Waiting scrolled to that group (`&group=` in the address). The lines come from `GET /api/attention`, read by the same rule as Waiting and your agent (`worker/src/needsYouRead.ts`), only for someone who manages Curate; if that read fails, Today says so once and the orders still show. Slice 8 of the Curate and Waiting plan.
+
+## 2026-11-28: Your agent hears the Curate half of what is waiting
+
+Asked what is waiting, an agent heard only orders and payments. `whats_waiting` now goes on, after the orders, with the teas in Waiting's own groups and order (for example "Samples to taste: ten teas"), what agents found, open to-dos and suppliers to reach, read from the shop's rows through the same rule the Library uses (`worker/src/needsYouRead.ts`, `shared/needsYou/`). `kind: "teas"` asks for the Curate half alone. A key with sales only, or someone who does not manage Curate, still hears orders only. Slice 7 of the Curate and Waiting plan.
+
+## 2026-11-28: The Google Drive line lives in Settings
+
+Connecting the shop's Google Drive, where every Curate photo is copied, was only possible from Curate version 2, and after Google the worker sent the owner back there. The line now sits in Settings under "Curate photos" (`src/components/curate/DriveLine.tsx`, moved out of `CurateV2/`), and Google returns there. When the link breaks, Waiting shows one row, "Google Drive needs connecting again", that opens Settings; otherwise Waiting says nothing about Drive. Slice 5 of the Curate and Waiting plan.
+
+## 2026-11-28: What agents found, the to-dos and suppliers to reach are in Waiting
+
+Only Curate version 2 showed what an agent left. Waiting in the live Curate now holds three more groups (Adrian, 2026-11-28, yes to the plan): "Found for you", one row per find, whose Pick opens the find (`?find=` in the address, so Back closes it); "To do", where Done leaves the row in place with Undo (`POST /api/curate/todos/:id/undo`, new) and "+ A to-do" adds one; and "Suppliers to reach", every supplier with a tea still in the Library, not rejected, and no WeChat, WhatsApp or phone, each opening the supplier's page. Version 2 showed only the first three suppliers. If what agents left cannot be read, Waiting says so once and the tea groups still show. Parts: `src/components/curate/WaitingFromOthers.tsx`, `shared/needsYou/suppliersToReach.ts`. Slice 4 of the Curate and Waiting plan.
+
+## 2026-11-28: Waiting catches Stock teas with no Library card, and the bag weight
+
+A tea made in Stock by bulk intake or `create_tea` had no Library card, so its missing amount, cost and write-up never reached Waiting; only the Today page asked for a missing cost. Waiting now lists such a tea, once, under the step it needs, as a row whose one action opens it in Stock (`StockOnlyWaitingRow`). A Stock tea with a cost but no weight bought (so no price can come from it) now waits under "In Stock, what did it cost?" with "How much that cost bought"; teaware is never asked a weight, and a typed 0 cost is still an answer. The rule is `stockOnlyTea()` and the cost step in `shared/needsYou/`. Slice 3 of the Curate and Waiting plan.
+
+## 2026-11-28: Each tea space has a photograph, and a table is made in one
+
+The last two pieces of tea spaces step 2 (`todo/plans/tea-spaces.md`). On the host page each tea space takes one photograph, framed in the shared photo editor (`WayStepPhoto`, `freeShape`). It is kept as the space's own "picture of the tea space" in its way in (`saved_locations.venue_guide.space_image_url`, under `venue-guide/`), so it is private and signed for the host alone, never on the tea spaces page or any public answer. `POST` and `DELETE /api/me/your-table/:id/photo`, `setTeaSpacePhoto` in `worker/src/yourTablePlace.ts`. Making a table now asks which tea space it is in when the host has more than one, starting from the last table's, and the area follows the space; with one it is chosen, with none the table is made as before. `POST /api/me/tables` takes `place_id`, checked before the table is made. No migration. Guards: `worker/tests/tea-space-photo.test.ts`, `tests/your-table-place.spec.ts`.
+## 2026-11-28: One "needs you" rule, shared by the site and the worker
+
+Adrian said yes to every recommendation in the Curate and Waiting plan. As its slice 2, the rule that decides what waits on him (each tea once, under its next step) moved from `src/components/curate/teaPath.ts` to `shared/needsYou/`, with its own plain input shapes so the worker can read it too: `teaFacts.ts` (sampled, tasted), `teaPath.ts`, `kinds.ts` (group titles and order) and `needsYou.ts`. The Library reads it through `src/components/curate/libraryWaiting.ts`. Nothing on screen changes. Tests under `shared/` now run in `npm run test:src`; before, CI never ran them.
+
+## 2026-11-28: Each tea's stock is split by where it is kept
+
+Adrian: "Split stock based on where it is stored, but just have one number." A tea still has one stock number, the one the shop sells from. Behind it, each shop now has its own storage places (a studio, a house, the shop), and the stock panel in Manage shows "Where it is kept": how much is at each place and what is not placed yet, typed in on a phone and saved in one tap. The split always adds up to the total: a sale that names no place comes off stock not placed yet first, then the first place. A movement in the panel can name a place, and a recount there counts that place. The connector's `count_stock`, `add_stock` and `remove_stock` take a `place`, and `list_stock_places`, `move_stock_between_places` and `save_stock_place` read and change the split. Customers never see it. Migration `0163_stock_places.sql` (schema only), `worker/src/stockPlaces.ts`, `shared/stockSplit.ts`, `StockPlacesSection.tsx`.
+
+## 2026-11-28: The house line says Create
+
+Home's house line now reads "Honor the past. Live in the present. Create for the future.", Adrian's choice over Build.
+
+## 2026-11-28: A payment is confirmed in Your Table, where the invoice sits
+
+Adrian: "understand what the function is, and then figure out how to make it way better." The Invoices section of Your Table now leads with the sum still to come, then each waiting invoice by the person's name with its amount, age and whether the sent link was opened (read from the send records). A buyer's "I've sent payment" shows what they said they sent on the row with "Confirm received", which asks once ("Has $262.35 arrived?") before it counts. On the page a row opens in place, kept in the address as `/account?invoice=<id>`, with the same three parts Sales shows on an order: the pay link (send on WhatsApp, copy), what happened to the send, and the payments with Record payment; Edit invoice and the whole order are one tap from there. Money received in the last seven days shows as a quiet line under the list. Nothing is sent by the site. No new route: it reads `GET /api/invoices`, `GET /api/admin/sends` and the invoice's payments, and writes through the existing confirm and record routes. Where Your Table opens as the overlay, a row still goes to Sales. `NeedsAttention` had no other caller and is gone. The words ("Invoices", "still to come", "Confirm received", "Yes, received", "Whole order") are placeholders for Adrian to name. Files: `src/components/AccountPanel/InvoicesSection.tsx`, `InvoiceInPlace.tsx`, `invoicesWaiting.ts`, `LaunchpadView.tsx`, `index.tsx`, `primitives.tsx`.
+
+## 2026-11-28: Invoices waiting for payment sit in Your Table
+
+Adrian: "When I receive the payment, where do I mark it as received? Inside of your table should be all of this." Your Table now lists, for anyone who sells, every invoice still owed money: number, name and amount, a buyer who pressed "I've sent payment" first. A row opens that invoice in Sales, now kept in the address as `/admin/activity?invoice=<id>`, where Edit, Record payment and what was sent sit together; "All invoices" opens Sales. A name corrected on an invoice now renames the customer record too, when the customer carried the old name. The section's word "Invoices" is a placeholder for Adrian to name. Files: `src/components/AccountPanel/invoicesWaiting.ts`, `LaunchpadView.tsx`, `OrdersView.tsx`, the details route in `worker/src/index.ts`.
+
+## 2026-11-28: Every invoice and collection link keeps a record of what happened to it
+
+Adrian: "Make sure all these invoices and sample sending things are getting saved, monitored and recorded, they're great sources for data." The send itself was already kept (invoices with their lines, discount and pay link; collection links with their teas and quoted prices). What was missing is what the person did with it. `link_signals` (migration `0162_link_signals.sql`, schema only) now records each opening of a pay link or collection link and of each tea on it, with the signed-in person when there is one, a per-link hash to tell visitors apart otherwise, and the shop's own looks marked apart. `worker/src/sendRecords.ts` reads it back with saves (`user_favorites`, `saved_collections`, the invoice kept to an account), tastings (`customer_tasting_journal`), orders from the link (`source_publication_id`, or a cart whose lines carry the link's `collectionSlug`) and payments (`invoice_payments`), so nothing is copied. Past sends such as TJB-00007 and Daniel's samples are in it from their own rows, with their older open counter kept. Manage shows it on the order panel, under each link a collection was sent by (`SendRecordPanel.tsx`), and in one list of everything the account has sent, newest first (Orders › Sent, `/admin/sent`, `SentView.tsx`; each seller sees their own); the connector has `list_sends` and `get_send`; `GET /api/admin/sends`.
+
+## 2026-11-28: Invoices are easy to fix
+
+Adrian: "It's not very easy for me to edit mistakes... Her name is Tiya." Invoices live in Manage, Sales (`/admin/activity`). The pencil on any invoice that is not void, on the row, in the phone card's menu or in the invoice panel, opens the invoice editor (`EditOrderModal.tsx`, a bottom sheet on a phone, kept in the address as `?edit=<id>`). The name, date and notes can be corrected at any time (`PUT /api/invoices/:id/details`, `worker/src/invoiceEdit.ts`); lines, prices, the discount percent and shipping while nothing has been paid or sent. A line edit writes the discount again from the new lines, so it never keeps an old amount. Every save goes on the invoice's timeline with what it was before. The pay link is the invoice's own token, so it keeps working. It is account-scoped, so it works for any account that sells. Guard: `worker/tests/invoice-editor.test.ts`.
+
+## 2026-11-28: Sign-up asks once about email, and the account keeps the answer
+
+Adrian: sign-up should keep the person's email and carry a box, ticked by default, that lets "the site and specific [hosts] they decide on" email them about orders and other tea things. Sign-up (email or "Continue with Google") now shows one box, "Teajia and the hosts I choose may email me about teas and tables." It opens ticked, except for visitors from the EU, the EEA, the UK and Switzerland, where a box ticked in advance is not consent and it opens empty (`emailConsentTickedFor` in `src/lib/emailConsent.ts`, read from Cloudflare's country). Emails about a person's own orders never ask this. The answer is kept on `users.email_updates_consent` with its time, and every answer, with where it was given and the version of the words shown, in `email_consent_log`. The box crosses Google in the tab (`src/lib/emailConsentApi.ts`) and is kept only when the person has not answered before. Account settings has an Email section: Teajia's box, and a box for each host whose table the person has sat at (`user_email_hosts`, off until they tick it). Senders ask `mayEmailAboutTea` (`worker/src/emailConsent.ts`). Migration `0160_email_consent.sql` (schema only). The words are placeholders for Adrian to confirm.
+
+## 2026-11-28: Library Waiting tells the truth and lives in the address
+
+Waiting in the Library said "Nothing is waiting on you" while Stock was still loading and when the Stock read failed. It now says "Reading Stock…" while loading, and when the read fails it says so with Try again (the shared `LoadFailed`). Its dot waits for a full read. The Library's tabs (All, To taste, Chosen, Waiting, Rejected) are now `?show=` in the address through `useStepParam`, so Waiting can be linked to and browser Back leaves it. Slice 1 of `https://github.com/storyoftheleaf/teajia/blob/50123511214471a5b13cdd1550418893f7d5db92/todo/plans/curate-waiting-consolidation.md`. Checks: `BrowseView.scope.test.tsx`, `tests/compass-library.spec.ts`.
+
+## 2026-11-28: Homepage search text and the shifts that match it
+
+From Adrian's brief, now `docs/HOMEPAGE_SEARCH_TEXT.md`: the title is "Teajia · Tea Culture, Rare Tea and Tea House Design" and the description "Tea is a living art. Learn from lasting teachings, shop and source fine teas old and new, keep your tea chest and journal, and create your tea space.", pasted exactly into `src/lib/siteMeta.ts`, `index.html` and the manifest; the preview picture's line is "Tea is a living art." Home shows the description under its headline; the doors run Discover, Source, Deepen, Create with his words; the three plates carry the labels From the magazine, On the shelf and Tea house design, the last with Work with us and Ideas for your own space side by side; the houses and the tables follow the plates; Host a table adds "Keep your tasting journal and tea chest here too." Locked for six weeks, then read in Search Console.
+
+## 2026-11-28: The link preview says what Home says
+
+Adrian, on a WhatsApp preview of teajia.com: "I don't think this is up to date." It read "Teajia · A Home for Tea", a list ("Ancient teas, teaware, tea spaces and the stories behind them") and a picture saying "The Art of Tea", which is now the Read magazine's name. The preview now carries Home's own two lines, the ones he kept on 2026-11-27: "Teajia · A home for tea" and "Tea deepens with what you bring to the table and what you leave behind. Source, study and share with those who gather around the leaf.", with a new picture (`public/share/teajia.png`, the mark in the middle so a square crop keeps it, drawn by `npm run share:site`). The words live once in `src/lib/siteMeta.ts` (tab title, Home, manifest, edge; `src/lib/siteMeta.test.ts` holds index.html to them); they are a placeholder until he picks. Links people send each other no longer preview as the homepage: a collection shows its own title, note and picture, a session its title and flyer, and a pay link or a tea sit says what it is and names nobody, kept out of search with `noindex` (`functions/_middleware.ts`). The site's Instagram links pointed at two addresses that no longer open; they now go to @the.teajia.
+
 ## 2026-11-27: Invoice links are short
 
 Adrian: "The invoice link is really big." Every place that hands out an invoice's pay link (the admin's copy and WhatsApp buttons, the order email, `get_invoice` and `draft_invoice`, and "Copy the link" on the shop's own view of the invoice) now gives `teajia.com/i/TJB-00007-c6c1e92016bf`: the invoice number and the first twelve characters of its share token. Opening it asks the worker (`GET /api/public/invoice-links/:code`) for the long link, worked out from the invoice at that moment, so the amount is what is owed now, and `functions/i/[code].ts` redirects there; the pay page is unchanged. Both halves must match one invoice, and the full token never appears in the short link. Old long links keep working. `pay_url` stays the long form the site's own pages read; the short one is `short_url`. Guard: `worker/tests/a-short-invoice-link-opens-the-pay-page.test.ts`.
@@ -85,7 +225,6 @@ Adrian removed Craft as a section and kept everything in it, choosing "Read: Sto
 
 `set_my_payment_details` (`worker/src/mcpTools/paymentDetails.ts`, `sales:write`) saves pasted bank or Wise details on the caller's OWN profile, the same row the profile's paste box writes, so their invoices get a pay link. The preview hides all but the last four digits of each number, the ticket keeps only a hash of the paste (the confirm sends it again), and the audit row records fields, never values. Pasting again under the same label replaces that row. Guard: `worker/tests/payment-details-tool.test.ts`.
 
-
 ## 2026-11-27: Bringing a tea in, step 1: where each tea is, and what is waiting for you
 
 The first of five steps agreed with Adrian on the board "Bringing a tea in" (one Bring in door, one tea card, one waiting list). It only reads what is already stored and writes nothing.
@@ -95,7 +234,6 @@ The first of five steps agreed with Adrian on the board "Bringing a tea in" (one
 - **The write-up step reads the Wisdom Base.** It shows "Wisdom pages needed: N" or "Entry ready to write" from `wisdomNeeds()`, the same check as the Wisdom Base fold in Stock (`src/components/curate/useWisdomWriteup.ts`, pages loaded only when needed). With pages missing, its button opens the tea in Stock where the fold lists them.
 - **Past the write-up** (the tea system map's gap 1, Adrian's yes 2026-11-27): the path carries on with Priced, Main photo, On the site (public, shown in the shop and Active) and Tea Wisdom entry (an approved entry in `GENERATED_ENTRIES`, loaded late by `src/components/curate/useWisdomEntryIds.ts`; the step is left out until it has loaded, and teaware has none). Price, photo and going public stay Adrian's choice per tea, so only one of them reaches Waiting: "Public, no Tea Wisdom entry yet".
 - The rules are one function, `teaPath` / `libraryWaiting` in `src/components/curate/teaPath.ts`, tested in `teaPath.test.ts`.
-
 
 ## 2026-11-27: Price links for agents
 
@@ -238,11 +376,9 @@ The people editor (portrait, gallery, QR) and the photographs on the Read storie
 
 New shipping quotes can queue the customer’s existing private payment link through consented WhatsApp, otherwise email. Duplicate saves do not resend. A revised quote creates a new request; stale quotes, free shipping, settled balances and closed orders are suppressed. Encrypted link targets and a durable outbox keep delivery failures visible and retry safe. The shipping panel shows send status separately from the saved quote. Activation requires the dedicated shipping switch and approved WhatsApp template.
 
-
 ## 2026-11-19: US checkout with tea paid first
 
 The flagship checkout collects a full US address or an explicitly arranged Bali pickup. Confirmed stock can proceed to PayPal immediately, with verified server receipts and payment notifications confirming the ledger automatically. Orders needing review retain the 24-hour window after acceptance. Shipping is quoted and charged separately later on the same private order page; dispatch requires a confirmed quote and paid balance. Sandbox receipts remain isolated from live payments. No outbound shipping rate or carrier label is assumed.
-
 
 The form the owner uses standing in a shop is reorganised into small cards in the Library's language and ordered as a sitting goes: where, the tea, its cost, capture, then the decision. With a price typed, everything through Buy, Sample, Done fits one phone screen. Photos stay visible on the form and on the tea's Library card. Sample now opens the Buy panel set to a sample; tasting has its own Taste button. Buy's panel opens under the button it was tapped from. The header rows and the microphone stay in place while scrolling. The earlier form is kept at `/admin/compass?form=classic`.
 
@@ -271,7 +407,6 @@ Removed the returning-sweetness control, Taste count and Taste recap entry. Earl
 ## 2026-10-28: Record broad flavor families in the existing tasting flow
 
 Exploring the existing wheel no longer leaves beginners needing a flower or a sensory channel: Record Floral saves the family alone. Specific notes remain optional and do not automatically record their parent. Saved families appear in the impression recap and reopen for editing. Taste qualities explain resemblance versus sip sweetness, display Savory (umami), and keep Salty directly available. Returning sweetness distinguishes unrecorded, explicit Not noticed and legacy unspecified strength. Incense is offered as an unwanted Storage note rather than a flavor suggestion; existing records remain intact. No database migration or separate flavor-wheel screen is involved.
-
 
 The full-transcript model now selects indexed original passages instead of retyping quotations. Each chosen ID resolves to its exact source text and UTF-16 offsets, including repeated identical remarks; unknown IDs fail the review. Lossless passage spans preserve every character/newline and bound long lines without splitting surrogate pairs. Working-material inference allows up to 40 seconds per call within the existing full-review deadline; other AI calls keep their 20-second limit. 44 focused tests and Worker typecheck pass. Source/account/hash guards and explicit acceptance remain unchanged.
 
@@ -510,11 +645,9 @@ Pre-audit history not fully reconstructed. Refer to git history for work before 
 
 **Maintenance:** Append new entries at the top of the relevant month. Check completed work off in its track and record the shipped outcome here.
 
-
 ### Connected tea review workspace
 
 Build this tea now brings source passage review, AI details and an editable description into one responsive workspace. AR passages can be used for previews before linking. One explicit Save accepted changes action retains the selected source links and accepted fields in the same tea; discarding performs no tea or link writes. Preview verifies AR read ownership and exact excerpt provenance.
-
 
 ### Installed AI connection for tea previews
 

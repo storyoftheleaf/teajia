@@ -5,7 +5,8 @@ import React, { useState, useEffect, useLayoutEffect, useMemo, useRef, useCallba
 import { motion, AnimatePresence, useSpring, useMotionValue } from 'framer-motion';
 import { Story, LayoutVariant, ContentType } from '../types';
 import { Icons } from './Icons';
-import { SinglePageRenderer, PageData, videoPlayerRegistry } from './SinglePageRenderer';
+import { SinglePageRenderer, PageData } from './SinglePageRenderer';
+import { videoPlayerRegistry } from './shared/VideoEmbed';
 import ArticleColophon from './reader/ArticleColophon';
 import { useImagePreloader } from '../context/ImagePreloaderContext';
 

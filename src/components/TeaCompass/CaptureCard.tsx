@@ -1,8 +1,11 @@
+import '../../styles/manage-rooms.css';
 import { useCaptureSave } from '../curate/useCaptureSave';
 import { TeaCup } from '../TeaCupIcon';
 import { TeawareSheets } from '../curate/TeawareSheets';
 import { CaptureFlowLayout } from '../curate/CaptureFlowLayout';
 import { BUY_GRAM_CHIPS } from '../curate/samplePreset';
+import { quoteWeightsFor } from '../curate/curateRedesign';
+import { CapturePanelActions, CapturePanelDecision, CapturePanelSample, CapturePanelSave, useCapturePanel } from '../curate/CapturePanelParts';
 import { CapturePurchaseResult } from '../curate/CapturePurchaseResult';
 import { StructuredTeaFields } from './StructuredTeaFields';
 import { useTeaSupplier } from '../curate/TeaSourcingConnections';
@@ -13,7 +16,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, BookOpen, Camera, Check, ChevronDown, ChevronLeft, ChevronRight, Droplets, Loader2, Minus, Plus, Sparkles } from 'lucide-react';
 import Fuse from 'fuse.js';
 import { useTeaCompassStore, entryHasContent } from '../../lib/teaCompassStore';
-import { useRates, useShopFreightDefault } from '../../admin/hooks/useAdminData';
+import { useRates, useNewTeaFreight } from '../../admin/hooks/useAdminData';
 import { ensureCompassEncounterSaved } from '../../lib/teaCompassSync';
 import { useAppStore } from '../../lib/store';
 import { useNotesStore } from '../../lib/notesStore';
@@ -33,6 +36,7 @@ import { api } from '../../lib/api';
 import { VendorStrip } from './VendorStrip';
 import { PricingRow } from './PricingRow';
 import { NoteThread, type NoteThreadVoiceRecorder } from '../shared/NoteThread';
+import { SourceNoteList, SourceNotes } from '../curate/SourceNotes';
 import { useLedgerStore } from '../../lib/ledgerStore';
 import { BottomSheet, SheetOption } from '../shared/BottomSheet';
 import { TastingSession } from '../tasting/TastingSession';
@@ -130,7 +134,7 @@ function RetailPricePreview({
   oneLine?: boolean;
 }) {
   const { data: rates } = useRates();
-  const shopFreight = useShopFreightDefault();
+  const shopFreight = useNewTeaFreight();
   const sym = CURRENCY_SYMBOLS[currency] || currency;
   const preview = curateShelfPreview({
     costAmount, grams, currency, rates, shopFreightPerKgUsd: shopFreight.perKgUsd,
@@ -246,6 +250,8 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
   const [recordedSample, setRecordedSample] = useState<CurateReceiptProposal | null>(null);
   const [receiptError, setReceiptError] = useState('');
   const flowLayout = (layout ?? layoutFromAddress()) === 'flow';
+  // The redesign: Source as one control panel; Save keeps a typed note. Off, the form is today's.
+  const { redesign, panelOn, keepNoteRef } = useCapturePanel(flowLayout, entryId);
   const focusSample = flowLayout && receiptProposal?.purpose === 'sample' && receiptProposal.acquisition_kind === 'free_sample';
   // 'flow' only: a field or picker in a band sits straight on the card, with
   // its own word as the placeholder (no caption above it). See the 'flow'
@@ -753,6 +759,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
     if (onReturnToLibrary) onReturnToLibrary();
     else onCommit?.();
   }, onSaveStateChange);
+  const saveWithNote = () => { keepNoteRef.current?.(); return handleCommit(); };
 
   // ── Guard: entry must exist (after all hooks) ─────────────────────────
 
@@ -823,7 +830,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
   // ── Populate actionRef for parent-rendered action bar ───────────────────
   if (actionRef) {
     actionRef.current = {
-      save: handleCommit,
+      save: panelOn ? saveWithNote : handleCommit,
       openTasting: openTastingOverlay,
       toggleBuy: toggleBuyPicker,
       openSample: openSamplePicker,
@@ -1213,7 +1220,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
   // ── Pieces shared by both layouts ('classic' and 'flow') and both forms.
   // Each piece is the same element in either order: same handlers, test ids
   // and labels. Only where it sits changes.
-  const decisionControl = (
+  const decisionControl = redesign?.pair ? <CapturePanelDecision entry={entry} redesign={redesign} update={update} /> : (
         <DecisionControl value={entry.decision} onChange={(decision) => update({ decision })} />
   );
   const contextChips = (
@@ -1235,7 +1242,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
               <VendorStrip
                 vendorName={linkedSupplier.name ?? entry.vendorName}
                 vendorId={entry.vendorId}
-                vendorDetails={entry.vendorDetails}
+                vendorDetails={entry.vendorDetails} list={entry.category === 'teaware' ? 'teaware' : 'tea'}
                 onVendorSelect={handleVendorSelect}
                 onClear={handleVendorClear}
                 onDetailsChange={handleVendorDetailsChange}
@@ -1257,7 +1264,8 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
               photos={entry.photos}
               onRemovePhoto={(i) => updateEntry(entryId, { photos: entry.photos.filter((_, idx) => idx !== i) })}
               variant="strip"
-              {...(flowLayout ? { scanTarget: scanSlot, stripTarget: stripSlot } : {})}
+              {...(flowLayout ? { scanTarget: scanSlot, stripTarget: panelOn ? undefined : stripSlot } : {})}
+              iconButton={panelOn}
             />
   );
   const noteThread = (part: 'all' | 'composer' | 'list') => (
@@ -1269,14 +1277,13 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
           sans
           part={part}
           voiceRecorder={part === 'composer' ? voiceRecorder : undefined}
+          keepDraftRef={panelOn && part === 'composer' ? keepNoteRef : undefined}
         />
   );
-  const notesThread = (
-    <>
-        <FieldLabel>Notes</FieldLabel>
-        {noteThread('all')}
-    </>
-  );
+  // The redesign's panel: notes are written beside the photo and read at the foot of the card.
+  const sourceNotes = panelOn ? <SourceNotes compassEntryId={entry.id} teaKey={entry.teaKey ?? undefined} photo={photoCapture} voiceRecorder={voiceRecorder} keepDraftRef={keepNoteRef} /> : undefined;
+  const sourceNoteList = panelOn ? <SourceNoteList compassEntryId={entry.id} teaKey={entry.teaKey ?? undefined} /> : undefined;
+  const notesThread = <><FieldLabel>Notes</FieldLabel>{noteThread('all')}</>;
   const intentBar = (
           <IntentBar entry={entry} onApply={(updates) => update(updates as Record<string, unknown>)} />
   );
@@ -1294,9 +1301,14 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
             onShare={onShare}
             variant="supplier"
             secondLine={encounterContext}
+            beforeSave={panelOn ? () => keepNoteRef.current?.() : undefined} autosaves={panelOn}
           />
   );
 
+  // The redesign's Source rows 8 and 9 (curate/CapturePanelParts.tsx).
+  const panelSave = <CapturePanelSave error={captureSave.error} busy={captureSave.busy} disabled={!entryHasContent(entry)} teaware={entry.category === 'teaware'} onSave={() => void saveWithNote()} />;
+  const panelActions = (withTaste: boolean) => <CapturePanelActions withTaste={withTaste} tasted={!!hasTasting} quality={entry.tasting?.quality} pickerId={purchasePickerId}
+    buyOpen={showBuyPicker ? buyMode : null} onTaste={openTastingOverlay} onSample={openSamplePicker} onOrder={toggleBuyPicker} />;
   // ── Teaware card layout ──────────────────────────────────────────────
   if (isTeaware) {
     const hasTeawareName = (entry.name || '').trim().length > 0;
@@ -1482,7 +1494,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
           onDone={handleCommit}
           doneEnabled={entryHasContent(entry)}
           saving={captureSave.busy}
-          saveError={captureSave.error}
+          saveError={panelOn ? undefined : captureSave.error}
           buyExpanded={showBuyPicker}
           purchasePickerId={purchasePickerId}
         />
@@ -1502,8 +1514,8 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
           band={<>{teawareCategoryButton}{teawareMaterialButton}{teawareEraButton}</>}
           subBand={<>{teawareOriginField}{teawareCapacityField}</>} subBandTestId="curate-teaware-provenance-row"
           purchase={teawarePurchaseInner} sheets={teawareSheets}
-          photo={photoCapture} composer={noteThread('composer')} list={noteThread('list')} intent={intentBar}
-          decision={decisionControl} actions={teawareActionFooter(true)} buyPanel={<>{teawareReceiptError}{renderTeawarePurchaseSection()}</>}
+          photo={photoCapture} composer={noteThread('composer')} list={noteThread('list')} intent={intentBar} sourceNotes={sourceNotes} sourceNoteList={sourceNoteList}
+          decision={decisionControl} actions={panelOn ? panelActions(false) : teawareActionFooter(true)} buyPanel={<>{teawareReceiptError}{renderTeawarePurchaseSection()}</>} panel={panelOn} save={panelSave} details={panelOn ? <span /> : undefined}
         />
       );
     }
@@ -1733,6 +1745,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
         <div className="space-y-1 lg:space-y-2">
           <PricingRow
             showQuoteLabels={flowLayout}
+            weights={redesign?.weightsOnSlider ? quoteWeightsFor(entry.form) : undefined}
             priceAmount={entry.priceAmount}
             priceCurrency={entry.priceCurrency}
             onPriceChange={(priceAmount) => update({ priceAmount })}
@@ -1920,7 +1933,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
         onSample={primaryLast ? openSamplePicker : openTastingOverlay}
         doneEnabled={entryHasContent(entry)}
           saving={captureSave.busy}
-          saveError={captureSave.error}
+          saveError={panelOn ? undefined : captureSave.error}
         buyExpanded={showBuyPicker}
         purchasePickerId={purchasePickerId}
       />
@@ -1973,7 +1986,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
               className="overflow-hidden"
             >
               <div className={flowLayout ? 'curate-flow-buy-body' : 'rounded-xl bg-tea-gold/[0.07] px-3 py-2.5 space-y-2'}>
-                {buyMode === 'sample' ? (
+                {buyMode === 'sample' && panelOn && !receiptProposal ? <CapturePanelSample entry={entry} grams={buyingQty} onGrams={setBuyingQty} onItIsHere={() => update({ sampleState: 'received', isSample: true })} /> : buyMode === 'sample' ? (
                   <label className="curate-support flex flex-wrap items-center gap-2 text-tea-text-sec">
                     <span>Received quantity</span>
                     <input type="number" aria-label="Received quantity" min="0" step={measureSampleInGrams ? 'any' : 1} value={Number.isFinite(buyingQty) && buyingQty > 0 ? buyingQty : ''}
@@ -2079,7 +2092,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
 
                 </>}
 
-                <button
+                {!(buyMode === 'sample' && panelOn && !receiptProposal && !(buyingQty > 0)) && <button
                   type="button"
                   onClick={handleAddToLedger}
                   disabled={receiptBusy || (buyMode === 'sample' && !(buyingQty > 0))}
@@ -2087,7 +2100,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
                   data-curate-action
                 >
                   {saveAcquisitionLabel}
-                </button>
+                </button>}
               </div>
             </motion.div>
           )}
@@ -2133,10 +2146,10 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
         backToLibrary={backToLibrary} supplierHeader={supplierHeader} vendorStrip={vendorStripBlock} nameInput={teaNameInput}
         band={<>{originField}{typeButton}{yearField}</>}
         purchase={teaPurchaseInner} sheets={typeSheet} afterIdentity={<>{duplicateNudge}{extractionConfirmation}</>}
-        photo={photoCapture} taste={tasteButton(true)} tastingSummary={qualityRow && <>{qualityRow}{tastingLine}</>} composer={noteThread('composer')} list={noteThread('list')} intent={intentBar}
+        photo={photoCapture} taste={tasteButton(true)} tastingSummary={qualityRow && <>{qualityRow}{tastingLine}</>} composer={noteThread('composer')} list={noteThread('list')} intent={intentBar} sourceNotes={sourceNotes} sourceNoteList={sourceNoteList}
         details={<>{teaDetailsWith(<div className="flex">{chineseNameField}</div>, true)}{storageSection}</>}
-        decision={decisionControl} actions={teaActionFooter(true)} buyPanel={teaBuySection} share={<CaptureShareButton onShare={onShare} />}
-        outside={<>{teaReceiptError}{tastingOverlay}</>}
+        decision={decisionControl} actions={panelOn ? panelActions(true) : teaActionFooter(true)} buyPanel={teaBuySection} share={<CaptureShareButton onShare={onShare} />}
+        outside={<>{teaReceiptError}{tastingOverlay}</>} panel={panelOn} save={panelSave}
       />
     );
   }

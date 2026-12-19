@@ -22,7 +22,7 @@ function TextField({ label, value, multiline = false, onCommit }: {
   useEffect(() => { setDraft(value ?? ''); }, [value]);
   const commit = () => { if (draft !== (value ?? '')) onCommit(draft); };
   return <label htmlFor={id} className="block min-w-0 space-y-1">
-    <span className={`${T.label} text-tea-text-sec`}>{label}</span>
+    <span className="text-ui-12 text-tea-text-sec">{label}</span>
     {multiline
       ? <textarea id={id} value={draft} rows={4} className={`${inputClass} resize-y`} onChange={event => setDraft(event.target.value)} onBlur={commit} />
       : <input id={id} value={draft} className={inputClass} onChange={event => setDraft(event.target.value)} onBlur={commit} />}
@@ -35,7 +35,7 @@ function NumberField({ label, value, onCommit }: { label: string; value?: number
   const [error, setError] = useState('');
   useEffect(() => { setDraft(String(value ?? '')); }, [value]);
   return <label htmlFor={id} className="block min-w-0 space-y-1">
-    <span className={`${T.label} text-tea-text-sec`}>{label}</span>
+    <span className="text-ui-12 text-tea-text-sec">{label}</span>
     <input id={id} type="number" min="0" step="any" inputMode="decimal" className={inputClass} value={draft}
       onChange={event => setDraft(event.target.value)} onBlur={() => {
         const next = draft.trim() === '' ? undefined : Number(draft);
@@ -46,7 +46,10 @@ function NumberField({ label, value, onCommit }: { label: string; value?: number
   </label>;
 }
 
-export function RecordVoice({ entryId, compact = false }: { entryId: string; compact?: boolean }) {
+/** `line`: the one talk line on Tea details, a full row that says what it does
+ *  (Adrian, 2026-12-15: "make it easy for me to talk into it"). What is said is
+ *  saved exactly as said, as a voice note on the tea. */
+export function RecordVoice({ entryId, compact = false, line = false }: { entryId: string; compact?: boolean; line?: boolean }) {
   const userId = useAppStore(s => s.activeUserId) ?? 'guest';
   const accountId = useAppStore(s => s.activeAccountId) ?? 'guest';
   const context = `curate:${userId}:${accountId}:${entryId}`;
@@ -56,40 +59,48 @@ export function RecordVoice({ entryId, compact = false }: { entryId: string; com
   }, context, userId);
   const { handlePress } = voice;
   useEffect(() => { if (takeRecordRequest(entryId)) handlePress(); }, [entryId, handlePress]);
-  return <div className={compact ? 'contents' : 'space-y-2'}>
-    <div className="flex flex-wrap items-center gap-3">
-      <button type="button" className="tap-target min-h-tap inline-flex items-center gap-2 text-ui-12 text-tea-text-sec"
-        aria-label="Record a note" aria-pressed={voice.state === 'recording'} disabled={voice.state === 'transcribing' || voice.state === 'error'} onClick={voice.handlePress}>
-        <Mic size={14} />{voice.state === 'recording' ? 'Stop recording' : voice.state === 'transcribing' ? 'Transcribing…' : compact ? 'Record' : 'Record a note'}
+  return <div className={compact || line ? 'contents' : 'space-y-2'}>
+    <div className={line ? 'tea-talk-line' : 'flex flex-wrap items-center gap-3'}>
+      <button type="button" className={line ? 'tea-talk-line__button tap-target' : 'tap-target min-h-tap inline-flex items-center gap-2 text-ui-12 text-tea-text-sec'}
+        aria-label={line ? undefined : 'Record a note'} aria-pressed={voice.state === 'recording'} disabled={voice.state === 'transcribing' || voice.state === 'error'} onClick={voice.handlePress}>
+        <Mic size={line ? 18 : 14} />{line
+          ? <span>{voice.state === 'recording' ? 'Listening… tap to save' : voice.state === 'transcribing' ? 'Writing it down…' : 'Talk about this tea'}</span>
+          : voice.state === 'recording' ? 'Stop recording' : voice.state === 'transcribing' ? 'Transcribing…' : compact ? 'Record' : 'Record a note'}
       </button>
       {voice.state === 'error' && !voice.pendingRecording && <button type="button" className="tap-target min-h-tap text-ui-12 text-tea-gold" onClick={() => void voice.discardPending()}>Try recording again</button>}
       {voice.pendingRecording && <button type="button" className="tap-target min-h-tap text-ui-12 text-tea-gold" disabled={voice.state === 'transcribing'} onClick={() => void voice.retryPending()}>Retry transcript</button>}
       {voice.pendingRecording && <button type="button" className="tap-target min-h-tap text-ui-12 text-tea-text-sec" disabled={voice.state === 'transcribing'} onClick={() => void voice.discardPending()}>Discard recording</button>}
     </div>
     {voice.errorMessage && <p role="alert" className="text-ui-12 text-tea-text-sec">{voice.errorMessage}</p>}
-    {!compact && <p className="text-ui-11 text-tea-text-dim">Recordings join the same source material used in Source and Library.</p>}
+    {!compact && !line && <p className="text-ui-11 text-tea-text-dim">Recordings join the same source material used in Source and Library.</p>}
   </div>;
 }
 
-type RecordFieldSection = 'all' | 'identity' | 'description' | 'notes' | 'quote' | 'provenance' | 'attributes';
-export function TeaRecordFields({ entry, onChange, section = 'all', flat = false }: { entry: TeaCompassEntry; onChange: (patch: Partial<TeaCompassEntry>) => void; section?: RecordFieldSection; flat?: boolean }) {
+type RecordFieldSection = 'all' | 'identity' | 'description' | 'notes' | 'quote' | 'provenance' | 'attributes' | 'origin';
+/** `givenName`: on Tea details the attributes start with the shop's own name
+ *  for the tea in place of the Chinese name (Adrian, 2026-11-29). */
+export function TeaRecordFields({ entry, onChange, section = 'all', flat = false, givenName }: { entry: TeaCompassEntry; onChange: (patch: Partial<TeaCompassEntry>) => void; section?: RecordFieldSection; flat?: boolean; givenName?: { value: string; onCommit: (text: string) => void } }) {
   const Group = flat ? 'section' : 'details';
   const Heading = flat ? 'h3' : 'summary';
   const show = (value: RecordFieldSection) => section === 'all' || section === value;
+  // Origin alone: where the names, type, form and grade are picked above it (Tea details).
+  if (section === 'origin') return <TextField label="Origin" value={entry.originRegion} onCommit={originRegion => onChange({ originRegion })} />;
   return <section aria-label="Edit tea record" className="space-y-4 min-w-0">
     {(show('identity') || section === 'attributes') && <><div className={section === 'attributes' ? 'grid grid-cols-2 gap-3' : 'grid grid-cols-1 sm:grid-cols-2 gap-3'}>
       {section !== 'attributes' && <TextField label="Tea name" value={entry.name} onCommit={name => onChange({ name })} />}
-      <TextField label="Chinese name" value={entry.chineseName} onCommit={chineseName => onChange({ chineseName })} />
+      {section === 'attributes' && givenName
+        ? <TextField label="Given name" value={givenName.value} onCommit={givenName.onCommit} />
+        : <TextField label="Chinese name" value={entry.chineseName} onCommit={chineseName => onChange({ chineseName })} />}
       {section !== 'attributes' && <TextField label="Source" value={entry.vendorName} onCommit={vendorName => onChange({ vendorName, vendorId: undefined, linkedCustomerId: undefined, vendorDetails: undefined })} />}
       <TextField label="Origin" value={entry.originRegion} onCommit={originRegion => onChange({ originRegion })} />
     </div>
     <div className="grid grid-cols-2 gap-3">
       {section !== 'attributes' && <NumberField label="Year" value={entry.year} onCommit={year => onChange({ year })} />}
-      {entry.category === 'tea' && <label className="block min-w-0 space-y-1"><span className={`${T.label} text-tea-text-sec`}>Tea type</span>
+      {entry.category === 'tea' && <label className="block min-w-0 space-y-1"><span className="text-ui-12 text-tea-text-sec">Tea type</span>
         <select className={inputClass} value={entry.type ?? ''} onChange={event => onChange({ type: event.target.value as TeaCompassEntry['type'] || undefined })}>
           <option value="">Not recorded</option>{TEA_TYPES.map(type => <option key={type} value={type}>{type}</option>)}
         </select></label>}
-      {entry.category === 'tea' && <label className="block min-w-0 space-y-1"><span className={`${T.label} text-tea-text-sec`}>Form</span>
+      {entry.category === 'tea' && <label className="block min-w-0 space-y-1"><span className="text-ui-12 text-tea-text-sec">Form</span>
         <select className={inputClass} value={entry.form ?? ''} onChange={event => onChange({ form: event.target.value as TeaCompassEntry['form'] || undefined })}>
           <option value="">Not recorded</option>{TEA_FORMS.map(form => <option key={form} value={form}>{form}</option>)}
         </select></label>}
@@ -101,7 +112,7 @@ export function TeaRecordFields({ entry, onChange, section = 'all', flat = false
       <Heading className={`${T.label} ${flat ? 'mb-2' : 'cursor-pointer min-h-tap'}`}>Quoted price</Heading>
       <div className="grid grid-cols-2 gap-3 pb-3">
         <NumberField label="Quoted amount" value={entry.priceAmount} onCommit={priceAmount => onChange({ priceAmount })} />
-        <label className="block min-w-0 space-y-1"><span className={`${T.label} text-tea-text-sec`}>Currency</span><select className={inputClass} value={entry.priceCurrency} onChange={event => onChange({ priceCurrency: event.target.value as Currency })}>
+        <label className="block min-w-0 space-y-1"><span className="text-ui-12 text-tea-text-sec">Currency</span><select className={inputClass} value={entry.priceCurrency} onChange={event => onChange({ priceCurrency: event.target.value as Currency })}>
           {['Yuan', 'USD', 'NT', 'HKD', 'IDR', 'JPY', 'MYR', 'UNK'].map(currency => <option key={currency} value={currency}>{currency}</option>)}
         </select></label>
         {entry.category === 'tea' && <NumberField label="Price basis (g)" value={entry.pricePerUnitGrams} onCommit={pricePerUnitGrams => onChange({ pricePerUnitGrams })} />}

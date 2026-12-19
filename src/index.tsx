@@ -1,7 +1,10 @@
+// The UX preview answers its own API calls; it must be in place before anything fetches.
+import './pages/preview/uxCurateStock/installStub';
 import { shouldRetryQuery } from './lib/serviceAvailability';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
+import { PageLinks } from './lib/pageLinks';
 import { QueryClient } from '@tanstack/react-query';
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 import { createSyncStoragePersister } from '@tanstack/query-sync-storage-persister';
@@ -15,6 +18,9 @@ import { shouldPersistQueryKey } from './lib/queryPersistence';
 import { COMMERCE_CHANGED_EVENT, refreshCommerceQueries, type CommerceChange } from './lib/refreshCommerce';
 import { captureOrderViaFromLocation } from './lib/orderVia';
 import { sweepEndedWays } from './lib/keptWay';
+import { startStoreProductFetch } from './lib/storefrontApi';
+import { resolveInventoryStoreSlug } from './lib/publicProductNavigation';
+import { useAppStore } from './lib/store';
 import './styles/tailwind.css';
 import './styles/card-utilities.css';
 
@@ -22,6 +28,18 @@ captureAfterSitCredential();
 // A way in kept on this phone leaves once its session has ended, on any visit
 // to the site, not only when a guest page is opened again (src/lib/keptWay.ts).
 void sweepEndedWays();
+
+// A tea's page opened from a link asks for its tea now, alongside the page's
+// code, so the outline gives way to the tea a second or so sooner.
+(() => {
+  const match = /^\/shop\/product\/([^/]+)\/?$/.exec(window.location.pathname);
+  if (!match) return;
+  try {
+    const address = decodeURIComponent(match[1]);
+    const store = resolveInventoryStoreSlug(new URLSearchParams(window.location.search), useAppStore.getState().shopStoreSlug);
+    startStoreProductFetch(store, address);
+  } catch { /* a malformed address: the page reports it */ }
+})();
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -87,6 +105,7 @@ root.render(
         }}
       >
         <BrowserRouter>
+          <PageLinks />
           {LibraryPreviewPage && window.location.pathname === '/dev/library-preview'
             ? <ThemeProvider><React.Suspense fallback={<p>Loading Library preview…</p>}><LibraryPreviewPage /></React.Suspense></ThemeProvider>
             : <App />}

@@ -23,11 +23,11 @@ async function openRecord(page: Page) {
   await installCompassHarness(page, { compassEntries: [source] });
   await openCompass(page);
   await page.getByRole('tab', { name: 'Library', exact: true }).click();
-  await page.getByTestId(`library-entry-${entryId}`).filter({ visible: true }).getByRole('button', { name: `Edit details for ${source.name}`, exact: true }).click();
+  await page.getByTestId(`library-entry-${entryId}`).filter({ visible: true }).getByRole('button', { name: `Add information for ${source.name}`, exact: true }).click();
   await expect(page.getByTestId('library-entry-detail').filter({ visible: true })).toBeVisible();
   await openRecordSection(page, 'Source material'); // Build this tea lives on the Notes tab
-  await page.getByTestId('library-entry-detail').filter({ visible: true }).getByRole('button', { name: 'Build this tea', exact: true }).click();
-  return page.getByRole('dialog', { name: 'Build this tea', exact: true }).getByTestId('tea-description-review');
+  await page.getByTestId('library-entry-detail').filter({ visible: true }).getByRole('button', { name: 'Integrate into description', exact: true }).click();
+  return page.getByRole('dialog', { name: 'Integrate into description', exact: true }).getByTestId('tea-description-review');
 }
 const proposal = (body: any) => ({ description: generated, baseDescription: source.description, citations: [{ sourceId: body.sources[0].id, quote: body.sources[0].text }] });
 
@@ -52,7 +52,7 @@ test('phone description proposal stays editable and saves only after explicit ac
   await page.screenshot({ path: '/tmp/tea-record-description-phone-proposal.png', fullPage: true, animations: 'disabled' });
   await review.getByRole('checkbox', { name: 'Save this description', exact: true }).check();
   expect((await current(page))?.description).toBe(source.description);
-  await page.getByRole('dialog', { name: 'Build this tea', exact: true }).getByRole('button', { name: 'Save accepted changes', exact: true }).click();
+  await page.getByRole('dialog', { name: 'Integrate into description', exact: true }).getByRole('button', { name: 'Save accepted changes', exact: true }).click();
   await expect.poll(async () => (await current(page))?.description).toBe('Reviewed spring tea with a mineral finish.');
   expect(await current(page)).toMatchObject({ id: entryId, notes: source.notes, year: source.year, type: source.type, priceAmount: source.price_amount });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);

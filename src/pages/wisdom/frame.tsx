@@ -294,7 +294,8 @@ export function wisdomSections(previewEnabled: boolean): WisdomSection[] {
   return [
     { id: 'overview', label: 'Overview', path: '/wisdom' },
     { id: 'cultivars', label: 'Plants', path: '/wisdom/cultivars' },
-    ...(previewEnabled ? [{ id: 'types', label: 'Types', path: '/wisdom/types' }] : []),
+    // Tea Types sits second, at the top of the hierarchy (family > type > tea), in every build (2026-12-02).
+    { id: 'types', label: 'Types', path: '/wisdom/types' },
     { id: 'regions', label: previewEnabled ? 'Origins' : 'Regions', path: '/wisdom/regions' },
     { id: 'producers', label: 'Producers', path: '/wisdom/producers' },
     { id: 'marks', label: 'Marks', path: '/wisdom/marks' },
@@ -304,7 +305,7 @@ export function wisdomSections(previewEnabled: boolean): WisdomSection[] {
   ];
 }
 
-/** The active build's holdings. Normal development, tests and production retain the established seven. */
+/** The active build's holdings: Tea Types is in every build since 2026-12-02; the preview only renames Regions to Origins. */
 export const WISDOM_SECTIONS: WisdomSection[] = wisdomSections(
   TEA_REFERENCE_PREVIEW_ENABLED,
 );

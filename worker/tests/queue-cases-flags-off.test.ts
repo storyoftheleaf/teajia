@@ -180,7 +180,7 @@ describe('case 5: saying no to a waiting guest who holds a live offer', () => {
     setOffer('w1', Date.now() + 10 * 60_000);
     const answer = await admin('w1/deny');
     expect(answer.status).toBe(200);
-    expect(await answer.json()).toEqual({ success: true, status: 'denied' });
+    expect(await answer.json()).toEqual({ success: true, status: 'denied', whatsapp_notify_url: null });
     expect(guestRow('w1')).toMatchObject({ status: 'denied', claim_expires_at: null });
     expect(offered()).toEqual(['w2']);
   });

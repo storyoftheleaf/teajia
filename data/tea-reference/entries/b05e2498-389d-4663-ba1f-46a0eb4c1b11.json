@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-25T15:42:34.392Z",
+  "composedAt": "2026-12-16T14:07:55.203Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,8 +11,11 @@
     "form": "Loose",
     "year": null,
     "origin": "Lincang, Yunnan, China",
+    "nameNotes": [
+      "The leaf comes from old trees in an area of Lincang where the trees are about 600 years old; it is not from one tree."
+    ],
     "stockGrams": 118,
-    "pricePerGramUsd": 1.25,
+    "pricePerGramUsd": 1.22,
     "tags": [
       "dark honey",
       "forest floor",
@@ -25,57 +28,61 @@
     "productId": "b05e2498-389d-4663-ba1f-46a0eb4c1b11",
     "paragraphs": [
       {
+        "layer": "grade",
+        "label": "The tree",
+        "text": "The leaf is picked from old trees in an area of Lincang where the trees are about 600 years old. [Gushu](gushu:definition) means old tree: it says the leaf came from old tea trees rather than plantation bushes, and it names the trees, not a style of tea. The line for gushu is usually drawn at [100 years, or at 300 by stricter drinkers](gushu:age-and-plantation), so trees of about 600 years clear either one. A [study in Lincang](gushu:age-and-plantation-why) looked at what old trees change in the leaf."
+      },
+      {
         "layer": "lot",
-        "text": "A [red tea](red:definition) from Lincang. Its maker, Shangming Private Reserve Tea, labels it single-tree ancient wild red: leaf from one tree over 600 years old, fully oxidised, then finished by charcoal roasting, a [final drying](dian-hong:making) over heat that fixes the leaf once oxidation is done."
+        "label": "The place",
+        "text": "The leaf comes from Lincang in Yunnan, a province that has made [red tea](red:history) since the late 1930s, when Dian Hong began."
       },
       {
         "layer": "type",
-        "text": "Lincang, in the south-west of Yunnan, holds Fengqing County, the home of [Dian Hong](dian-hong:definition), the red tea made from the province's large-leaf trees. Red tea from [old trees](dian-hong:old-tree-and-sun-dried) is a newer branch sold under the Yunnan red name. There is no agreed standard for it, and the trade has not settled whether it belongs to Dian Hong at all."
+        "label": "The making",
+        "text": "This is a [red tea](red:definition): the leaf was withered, rolled and [left to oxidise](red:making) until it turned reddish brown. Where most red tea is then dried with hot air, this lot was finished by charcoal roasting."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Dian Hong takes hot water, roughly 90 to 100°C. A common start is about 5 grams to 100 ml, with short steeps that lengthen slowly as the leaf opens."
-    },
     "notice": {
       "layer": "notice",
-      "styleName": "Dian Hong",
-      "text": "A full, sweet cup, often described as malty, with chocolate or cocoa and honey notes and sometimes something floral. The liquor runs golden to bright red, and a good grade has little bitterness."
+      "styleName": "red tea",
+      "text": "A sweet cup, often with honey, floral or fruity notes, malt in many, and a brisk strength in the stronger teas. The liquor runs red, bright to deep."
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
       "The year it was made: unlocks the age paragraph",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
+      "claimId": "gushu:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "gushu:age-and-plantation",
+      "rev": 1
+    },
+    {
+      "claimId": "gushu:age-and-plantation-why",
+      "rev": 2
+    },
+    {
       "claimId": "red:definition",
       "rev": 1
     },
     {
-      "claimId": "dian-hong:making",
+      "claimId": "red:making",
       "rev": 1
     },
     {
-      "claimId": "dian-hong:definition",
-      "rev": 1
-    },
-    {
-      "claimId": "dian-hong:old-tree-and-sun-dried",
-      "rev": 1
-    },
-    {
-      "claimId": "dian-hong:brewing",
-      "rev": 1
-    },
-    {
-      "claimId": "dian-hong:common-impressions",
+      "claimId": "red:common-impressions",
       "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-25T23:18:52.033Z"
+  "approvedAt": "2026-12-16T14:08:18.149Z"
 }

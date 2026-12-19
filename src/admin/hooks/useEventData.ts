@@ -7,6 +7,9 @@ import { TeaEvent, EventAttendee, EventNotification, TeaMenuItem, TastingNote, G
 export interface PendingAttendee extends EventAttendee {
   eventTitle: string;
   eventDate: string;
+  /** The event's seats and how many are taken now (the host's own count, seatsTakenSql). */
+  eventSeats?: number;
+  eventSeatsTaken?: number;
 }
 
 const STALE_TIME = 1000 * 60 * 5; // 5 minutes
@@ -116,7 +119,9 @@ export const useAttendees = (eventId: string) => {
   const query = useQuery({
     queryKey: ['event-attendees', eventId, ...scope.key],
     staleTime: STALE_TIME,
-    refetchOnWindowFocus: false,
+    refetchOnWindowFocus: true,
+    // Who is going, live while the session is open (Adrian, 2026-12-15).
+    refetchInterval: 15_000,
     enabled: !!eventId && scope.ready,
     queryFn: async () => {
       const data = await api.events.getAttendees(eventId);
@@ -193,6 +198,8 @@ export const usePendingAttendees = () => {
         createdAt: a.created_at,
         eventTitle: a.event_title,
         eventDate: a.event_date,
+        eventSeats: a.event_total_capacity != null ? Number(a.event_total_capacity) : undefined,
+        eventSeatsTaken: a.event_seats_taken != null ? Number(a.event_seats_taken) : undefined,
       })) as PendingAttendee[];
     },
   });

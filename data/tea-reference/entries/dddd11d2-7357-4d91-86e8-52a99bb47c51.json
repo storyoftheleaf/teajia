@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-23T12:56:33.887Z",
+  "composedAt": "2026-12-16T04:31:00.078Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": null,
     "origin": "Mengsong, Menghai, Yunnan, China",
     "stockGrams": 714,
-    "pricePerGramUsd": 0.21,
+    "pricePerGramUsd": 0.18,
     "tags": [
       "dark floral",
       "smooth sweetness",
@@ -25,23 +25,85 @@
     "productId": "dddd11d2-7357-4d91-86e8-52a99bb47c51",
     "paragraphs": [
       {
+        "layer": "grade",
+        "label": "The tree",
+        "text": "[Gushu](gushu:definition) means old tree, and on this cake it says the leaf came from old tea trees rather than plantation bushes. The line most often drawn is 100 years, while plantation tea is low, clipped bushes set in rows from about the 1970s and planted for yield. Old trees give little leaf, so there is far less of it, which is part of [why the trade values it](gushu:why-valued). A [2022 study in Lincang](gushu:age-and-plantation-why) found leaf from gardens over 100 years old carried more free amino acids than plantation leaf, 3.43% against 2.81%, and more caffeine too."
+      },
+      {
         "layer": "place",
-        "text": "Naka is a village in [Mengsong](menghai-county:mengsong-naka), one of Menghai County’s tea-growing areas. This tea is a ripe pu’er pressed into a cake."
+        "label": "The place",
+        "text": "[Naka](menghai-county:mengsong-naka) is a Lahu village in Mengsong, in Menghai County in Xishuangbanna, on the eastern side of Huazhu Liangzi mountain at about 1,660 metres. Its leaf is the tea most tied to the Mengsong name, and the village keeps more than 600 mu of continuous old gardens (a mu is about 667 square metres). In Mengsong as a whole, most of the old gardens were [planted by Lahu villagers](menghai-county:peoples). Like Menghai’s other old gardens, they are [left to grow tall](menghai-county:old-gardens), with little pruning and little or no fertiliser or spray. Menghai here is the county where the leaf grew, [not Menghai Tea Factory](menghai-county:county-and-factory)."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "The leaf was made into [ripe pu’er](shou:definition) by [wet piling](shou:wet-piling), heaped damp so heat and microbes ferment it, and then pressed into a cake. [On a ripe pu’er](gushu:on-ripe-and-red), gushu says the leaf that went into that pile came from old trees. The pile works the leaf so heavily that what carries through is the quality of the leaf that went in, which is why the trees behind a ripe tea matter."
       }
     ],
+    "notice": {
+      "layer": "notice",
+      "styleName": "ripe pu’er",
+      "text": "A smooth, sweet cup with earthy or woody notes. A young ripe tea can carry a faint smell of the pile, which fades with airing or in the first steeps."
+    },
     "missing": [
       "The year it was made: unlocks the age paragraph",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
+      "claimId": "gushu:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "gushu:age-and-plantation",
+      "rev": 1
+    },
+    {
+      "claimId": "gushu:why-valued",
+      "rev": 1
+    },
+    {
+      "claimId": "gushu:age-and-plantation-why",
+      "rev": 2
+    },
+    {
       "claimId": "menghai-county:mengsong-naka",
+      "rev": 1
+    },
+    {
+      "claimId": "menghai-county:peoples",
+      "rev": 1
+    },
+    {
+      "claimId": "menghai-county:old-gardens",
+      "rev": 1
+    },
+    {
+      "claimId": "menghai-county:county-and-factory",
+      "rev": 1
+    },
+    {
+      "claimId": "shou:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "shou:wet-piling",
+      "rev": 2
+    },
+    {
+      "claimId": "gushu:on-ripe-and-red",
+      "rev": 3
+    },
+    {
+      "claimId": "shou:common-impressions",
       "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-24T06:28:55.415Z"
+  "approvedAt": "2026-12-16T04:31:15.433Z"
 }

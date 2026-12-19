@@ -51,7 +51,7 @@ export async function serveKeptSetupPhotos(
   const kept = await db.prepare(
     `SELECT teas_json FROM private_kept_setups WHERE ${ownedSetup}`
   ).bind(...binds).first<{ teas_json: string }>();
-  if (!kept) return response({ error: 'Saved setup not found.' }, 404);
+  if (!kept) return response({ error: 'Kept sit not found.' }, 404);
 
   if (id) {
     const photo = await db.prepare(
@@ -85,7 +85,7 @@ export async function serveKeptSetupPhotos(
     // photo to a tea the host subsequently recorded for this exact session.
     const current = await readSessionServedTeas(db, scope.accountId, eventId);
     if (!current.results.some(tea => tea.id === teaId)) {
-      return response({ error: 'That tea is not part of this saved setup.' }, 400);
+      return response({ error: 'That tea is not part of this kept sit.' }, 400);
     }
   }
 
@@ -111,7 +111,7 @@ export async function serveKeptSetupPhotos(
     persisted = Boolean(added.meta?.changes);
     const photo = await readPhoto();
     return photo ? response(photo, persisted ? 201 : 200)
-      : response({ error: 'This setup is missing or has reached its photo limit.' }, 409);
+      : response({ error: 'This sit is missing or has reached its photo limit.' }, 409);
   } finally {
     if (!persisted) {
       await db.prepare('INSERT OR IGNORE INTO private_kept_photo_cleanup (object_key) VALUES (?)').bind(key).run();

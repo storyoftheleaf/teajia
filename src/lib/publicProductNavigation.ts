@@ -1,5 +1,8 @@
 export const DEFAULT_PUBLIC_STORE_SLUG = 'teajia-bali';
 
+/** The shop's teaware section: the Teaware tab of /shop, which Shop.tsx reads from `tab`. */
+export const SHOP_TEAWARE_PATH = '/shop?tab=teaware';
+
 type PublicProductLinkSource = {
   id?: unknown;
   slug?: unknown;

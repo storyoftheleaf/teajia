@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 
-// Launch 4, favourites in three kinds (todo/plans/guests-and-tea-masters-launch-4-run.md, K3).
+// Launch 4, favourites in three kinds (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-4-run.md, K3).
 // At 390 by 844 with mocked routes. Favourites are closed until Adrian ships
 // Launch 4; with VITE_FAVOURITES_OPEN=true on the site these walk the open
 // page, and without it they prove nothing of it appears.
@@ -103,11 +103,12 @@ async function expectNoCountsOrOverflow(page: Page) {
 test.describe('favourites, open', () => {
   test.skip(!favouritesOpen, 'Favourites are closed; run with VITE_FAVOURITES_OPEN=true');
 
-  test('an empty page says one plain sentence and links to Read and the shop', async ({ page }) => {
+  test('an empty page links to Read and the shop and says nothing about being empty', async ({ page }) => {
     await prepare(page, { articles: [], shopTeas: [], chest: {} });
     await page.goto('/account/favourites');
-    await expect(page.getByRole('heading', { level: 1, name: 'Favourites' })).toBeVisible();
-    await expect(page.getByText('Nothing kept yet.')).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: 'Kept teas' })).toBeVisible();
+    await expect(page.getByTestId('favourites-onward')).toBeVisible();
+    await expect(page.getByText('Nothing kept yet.')).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'Read' }).first()).toHaveAttribute('href', '/read');
     await expect(page.getByRole('link', { name: 'the shop' })).toHaveAttribute('href', '/shop');
     for (const heading of ['Articles', 'Teas at the shop', 'Teas in my Tea Chest']) {
@@ -157,7 +158,7 @@ test.describe('favourites, open', () => {
     await articles.getByRole('button', { name: `Take ${ARTICLE.title} off` }).click();
     await expect(page.getByRole('heading', { name: 'Articles' })).toHaveCount(0);
     expect(state.articles).toEqual([]);
-    await expect(page.getByText('Nothing kept yet.')).toBeVisible();
+    await expect(page.getByTestId('favourites-onward')).toBeVisible();
   });
 
   test('the paged reader carries Keep in its top bar too', async ({ page }) => {
@@ -215,7 +216,7 @@ test.describe('favourites, closed', () => {
   test('no page, no Keep and no favourite mark appear', async ({ page }) => {
     await prepare(page, { articles: [], shopTeas: [], chest: {} });
     await page.goto('/account/favourites');
-    await expect(page.getByRole('heading', { level: 1, name: 'Favourites' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { level: 1, name: 'Kept teas' })).toHaveCount(0);
 
     await page.goto(`/article/${ARTICLE.slug}`);
     await expect(page.getByTestId('immersive-article')).toBeVisible();

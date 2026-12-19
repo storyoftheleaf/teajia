@@ -24,10 +24,10 @@ test.describe('Shared record source assistant', () => {
     await installCompassHarness(page, { compassEntries: [{ id: teaId, name: 'Assistant tea', category: 'tea', status: 'noted', notes: 'Spring 2019 from Yiwu; 120 yuan per cake. Vendor says excellent and old trees.', photos: '[]', audio_clips: '[]', price_currency: 'Yuan', created_at: '2026-10-21T00:00:00Z', updated_at: '2026-10-21T00:00:00Z' }], saidParts: parts });
     await openCompass(page);
     await page.getByRole('tab', { name: 'Library', exact: true }).click();
-    await page.getByRole('button', { name: 'Edit details for Assistant tea', exact: true }).click();
+    await page.getByRole('button', { name: 'Add information for Assistant tea', exact: true }).click();
     await openRecordSection(page, 'Source material'); // Build this tea lives on the Notes tab
-    await page.getByTestId('library-entry-detail').filter({ visible: true }).getByRole('button', { name: 'Build this tea', exact: true }).click();
-    const assistant = page.getByRole('dialog', { name: 'Build this tea', exact: true }).getByTestId('tea-record-assistant');
+    await page.getByTestId('library-entry-detail').filter({ visible: true }).getByRole('button', { name: 'Integrate into description', exact: true }).click();
+    const assistant = page.getByRole('dialog', { name: 'Integrate into description', exact: true }).getByTestId('tea-record-assistant');
     // Finding details is one fold-out under Public description since the
     // working-material redesign; the material to review is open above it.
     await openFillDetails(assistant);
@@ -54,7 +54,7 @@ test.describe('Shared record source assistant', () => {
       return useTeaCompassStore.getState().getEntry(id)?.synced;
     }, teaId)).toBe(true);
     await apply.click();
-    await expect(page.getByRole('dialog', { name: 'Build this tea', exact: true })).not.toBeVisible();
+    await expect(page.getByRole('dialog', { name: 'Integrate into description', exact: true })).not.toBeVisible();
     const saved = await page.evaluate(async id => {
       // @ts-expect-error Vite source import in browser test.
       const { useTeaCompassStore } = await import('/src/lib/teaCompassStore.ts');
@@ -68,10 +68,10 @@ test.describe('Shared record source assistant', () => {
     await installCompassHarness(page, { compassEntries: [{ id: teaId, name: 'Assistant tea', category: 'tea', status: 'noted', notes: 'Original source details. '.repeat(210), photos: '[]', audio_clips: '[]', created_at: '2026-10-21T00:00:00Z', updated_at: '2026-10-21T00:00:00Z' }], saidParts: [] });
     await openCompass(page);
     await page.getByRole('tab', { name: 'Library', exact: true }).click();
-    await page.getByRole('button', { name: 'Edit details for Assistant tea', exact: true }).click();
+    await page.getByRole('button', { name: 'Add information for Assistant tea', exact: true }).click();
     await openRecordSection(page, 'Source material'); // Build this tea lives on the Notes tab
-    await page.getByTestId('library-entry-detail').filter({ visible: true }).getByRole('button', { name: 'Build this tea', exact: true }).click();
-    const assistant = page.getByRole('dialog', { name: 'Build this tea', exact: true }).getByTestId('tea-record-assistant');
+    await page.getByTestId('library-entry-detail').filter({ visible: true }).getByRole('button', { name: 'Integrate into description', exact: true }).click();
+    const assistant = page.getByRole('dialog', { name: 'Integrate into description', exact: true }).getByTestId('tea-record-assistant');
     await openFillDetails(assistant);
     await expect(assistant.getByRole('button', { name: 'Find tea details', exact: true })).toBeDisabled();
     await assistant.getByRole('textbox', { name: 'Excerpt to review', exact: true }).fill('Original source details.');

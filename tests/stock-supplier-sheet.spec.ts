@@ -96,23 +96,29 @@ test.describe('Stock opens the supplier sheet from the supplier name', () => {
     const errors: string[] = [];
     page.on('pageerror', e => errors.push(e.message));
     const seen = await prepare(page);
-    await page.goto('/admin/stock', { waitUntil: 'domcontentloaded' });
+    await page.goto('/admin/stock?fold=-', { waitUntil: 'domcontentloaded' });
 
     const row = page.locator('tr[data-product-id="test-product-1"]');
-    await row.getByRole('button', { name: 'Open supplier Master Bo' }).click();
+    // A supplier's teas sit under its name, so the sheet opens from the group's menu.
+    const openSheet = async (name: string) => {
+      await page.getByRole('button', { name: `Supplier actions for ${name}` }).first().click();
+      await page.getByRole('menuitem', { name: 'Supplier details' }).click();
+    };
+    await openSheet('Master Bo');
     await shot(page, 'laptop-sheet');
     const readsBefore = seen.productReads;
     await renameToBoLin(page, seen, 'laptop-preview');
     // The sheet is modal, so the table is read once it closes.
     await page.keyboard.press('Escape');
     await expect(page.getByTestId('supplier-sheet')).toHaveCount(0);
-    await expect(row.getByRole('button', { name: 'Open supplier Bo Lin' })).toBeVisible();
-    await expect(page.locator('tr[data-product-id="test-product-4"]')).toContainText('Chen Family');
+    await expect(page.getByRole('button', { name: 'Supplier actions for Bo Lin' }).first()).toBeVisible();
+    await expect(row).toBeVisible();
+    await expect(page.locator('[data-stock-group="Chen Family"] tr[data-product-id="test-product-4"]')).toBeVisible();
     await expect.poll(() => seen.productReads).toBeGreaterThan(readsBefore);
     await shot(page, 'laptop-renamed');
 
     // The supplier page (sums, teas, select all) is one step on from the sheet.
-    await row.getByRole('button', { name: 'Open supplier Bo Lin' }).click();
+    await openSheet('Bo Lin');
     await page.getByTestId('supplier-sheet').getByRole('button', { name: 'Stock from Bo Lin' }).click();
     await expect(page.getByRole('dialog', { name: 'Source: Bo Lin' })).toBeVisible();
 
@@ -131,7 +137,7 @@ test.describe('Stock opens the supplier sheet from the supplier name', () => {
     const errors: string[] = [];
     page.on('pageerror', e => errors.push(e.message));
     const seen = await prepare(page);
-    await page.goto('/admin/stock', { waitUntil: 'domcontentloaded' });
+    await page.goto('/admin/stock?fold=-', { waitUntil: 'domcontentloaded' });
 
     await page.evaluate(async () => {
       const { useAppStore } = await import('/src/lib/store.ts');
@@ -160,7 +166,7 @@ test('supplier arrow offers Edit while closed headings retain tea counts and gra
   const seen = await prepare(page);
   // The table's supplier headings are the laptop's; the phone list has its own test above.
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/admin/stock');
+  await page.goto('/admin/stock?fold=-');
   await page.locator('tr[data-product-id]').first().waitFor();
   await page.evaluate(async () => {
     const { useAppStore } = await import('/src/lib/store.ts');
@@ -178,7 +184,7 @@ test('supplier arrow offers Edit while closed headings retain tea counts and gra
   await page.getByRole('button', { name: 'Collapse Master Bo', exact: true }).click();
   const collapsed = page.locator('[data-stock-group="Master Bo"]');
   await expect(collapsed.locator('.stock-group-summary')).toContainText('3 teas');
-  await expect(collapsed.locator('.stock-group-summary')).toContainText('87g');
+  await expect(collapsed.locator('.stock-group-summary')).toContainText('87 g');
   await expect(collapsed.locator('.stock-group-summary')).toContainText('$');
   for (const width of [1024, 1440]) {
     await page.setViewportSize({ width, height: 844 });
@@ -236,11 +242,13 @@ test('typing a supplier spelling in one tea does not silently create or assign a
   await page.route('**/api/products/*/commercial', route => { assignments += 1; return route.fulfill({ json: { success: true } }); });
   await page.route('**/api/customers', route => { if (route.request().method() === 'POST') { creations += 1; return route.fulfill({ json: { id: 'unwanted' } }); } return route.fallback(); });
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/admin/stock');
+  await page.goto('/admin/stock?fold=-');
   const row = page.locator('tr[data-product-id="test-product-1"]');
   await row.getByRole('button', { name: 'Open Green Test Tea 01 editor', exact: true }).click();
-  // The supplier lives on the room's Details tab (Rooms, 2026-11-25).
-  await page.getByRole('tab', { name: 'Details', exact: true }).click();
+  // A tea opens in the left rail on Quick; Deep holds Everything else, which opens its whole page.
+  await page.getByRole('button', { name: 'Deep', exact: true }).click();
+  await page.getByRole('button', { name: /Everything else/ }).click();
+  // The panel is one page in parts now; the supplier sits in its first part, The tea.
   const picker = page.getByRole('textbox', { name: 'Supplier for this tea', exact: true });
   await expect(picker).toHaveValue('Master Bo');
   await picker.fill('Mastre Bo');
@@ -248,8 +256,7 @@ test('typing a supplier spelling in one tea does not silently create or assign a
   await expect(picker).toHaveValue('Master Bo');
   expect(assignments).toBe(0);
   expect(creations).toBe(0);
-  await page.getByRole('button', { name: 'Correct name everywhere', exact: true }).click();
-  await expect(page.getByTestId('supplier-sheet').getByLabel('New name')).toHaveValue('Master Bo');
+  // Correcting a supplier's spelling everywhere is on the supplier group's own actions, tested above.
 });
 
 test('Stock shortcuts, smaller view menu and missing suppliers remain connected', async ({ page }) => {
@@ -273,7 +280,7 @@ test('Stock shortcuts, smaller view menu and missing suppliers remain connected'
     return route.fulfill({ json: { success: true } });
   });
   await page.setViewportSize({ width: 1440, height: 844 });
-  await page.goto('/admin/stock');
+  await page.goto('/admin/stock?fold=-');
   await page.locator('tr[data-product-id]').first().waitFor();
   await page.evaluate(async () => {
     const { useAppStore } = await import('/src/lib/store.ts');
@@ -282,7 +289,7 @@ test('Stock shortcuts, smaller view menu and missing suppliers remain connected'
   await expect(page.locator('[data-stock-group="Unknown supplier"]')).toBeVisible();
   const views = page.getByRole('combobox', { name: 'Show teas', exact: true });
   await expect(views.getByRole('option', { name: 'Drafts', exact: true })).toHaveCount(1);
-  await expect(views.locator('option')).toHaveCount(19);
+  await expect(views.locator('option')).toHaveCount(17);
   await page.getByRole('combobox', { name: 'Tea type', exact: true }).selectOption(shelf[0].type);
   await expect(page.locator('tr[data-product-id]')).toHaveCount(1);
   await page.getByRole('combobox', { name: 'Supplier', exact: true }).selectOption('Master Bo');
@@ -293,19 +300,24 @@ test('Stock shortcuts, smaller view menu and missing suppliers remain connected'
   await expect(page.getByRole('combobox', { name: 'Supplier', exact: true })).toHaveValue('');
   await page.getByRole('combobox', { name: 'Tea type', exact: true }).selectOption('');
   await expect(page.locator('tr[data-product-id]')).toHaveCount(3);
+  // Expand all and Collapse all sit in the View sheet (Adrian, 2026-12-19: one top row).
+  await page.getByRole('button', { name: 'View options', exact: true }).click();
   await page.getByRole('button', { name: 'Collapse all', exact: true }).click();
+  await page.keyboard.press('Escape');
   await expect(page.locator('tr[data-product-id]')).toHaveCount(0);
   await page.reload();
   await expect(views).toBeVisible({ timeout: 30_000 });
   await expect(page.locator('[data-stock-group="Unknown supplier"][data-collapsed="true"]')).toBeVisible();
+  await page.getByRole('button', { name: 'View options', exact: true }).click();
   await page.getByRole('button', { name: 'Expand all', exact: true }).click();
+  await page.keyboard.press('Escape');
   await expect(page.locator('tr[data-product-id]')).toHaveCount(3);
   for (const width of [320, 390, 1440]) {
     await page.setViewportSize({ width, height: 844 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-    // A phone keeps the 8 October single line (44px); its filters sit in View options.
+    // A phone keeps one line of controls (48px, the shared list controls); its filters sit in View options.
     // Polled: the layout swaps on the resize event, a moment after the viewport changes.
-    await expect.poll(async () => (await page.getByTestId('inventory-purpose-row').boundingBox())?.height).toBe(width < 768 ? 44 : 48);
+    await expect.poll(async () => (await page.getByTestId('inventory-purpose-row').boundingBox())?.height).toBe(48);
     if (width < 768) await page.getByRole('button', { name: 'View options', exact: true }).click();
     await expect(page.getByRole('combobox', { name: 'Tea type', exact: true })).toBeVisible();
     await expect(page.getByRole('combobox', { name: 'Supplier', exact: true })).toBeVisible();

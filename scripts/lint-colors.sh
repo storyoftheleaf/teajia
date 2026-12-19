@@ -87,7 +87,7 @@ fi
 #    Excluded by path, the regex can't see JSX conditionals, so these documented
 #    cases would false-positive forever:
 #      - Active-tab underlines toggled via ternaries (COLOR_RULES allows gold on
-#        active state): TeaInventory, TaxonomyChipPicker, EventForm/BasicInfoSection,
+#        active state): TeaInventory, EventForm/BasicInfoSection,
 #        EventForm/CreateWizard, PlatformAccessView, TeaCompass capture-option tabs.
 #      - Intentional gold-emphasis surfaces (badge-like, not dividers):
 #        GlobalSearch header, AdminApp impersonation banner.
@@ -97,7 +97,6 @@ fi
 GOLD_DIVIDER_VIOLATIONS=$(grep -rn --include='*.tsx' --include='*.ts' \
   -P '(?<!focus:)(?<!hover:)(?<!active:)border-(t|b) border-tea-gold' "$SRC_DIR" 2>/dev/null \
   | grep -v 'src/components/TeaInventory.tsx' \
-  | grep -v 'src/admin/components/tasting/TaxonomyChipPicker.tsx' \
   | grep -v 'src/admin/components/EventForm/sections/BasicInfoSection.tsx' \
   | grep -v 'src/admin/components/EventForm/CreateWizard.tsx' \
   | grep -v 'src/admin/views/PlatformAccessView.tsx' \
@@ -419,7 +418,7 @@ EMDASH_ENFORCED_PATHS='^src/admin/|^src/pages/|^src/components/|^src/lib/|^src/u
 # Anything else on an enforced path fails. A new exception means adding a shape
 # here and saying what it is, which is the point: it should cost a sentence.
 EMDASH_ALLOWED_SHAPES="[\"'\`]${EMDASH}[\"'\`]|>${EMDASH}<|\[[^]]{0,16}${EMDASH}[^]]{0,16}\]"
-EMDASH_ALLOWED_PARSERS='^src/components/SinglePageRenderer\.tsx:[0-9]+:.*(split|join)\(|^src/components/(TeaCompass|CurateV2)/import/importEvidence(\.test)?\.ts:'
+EMDASH_ALLOWED_PARSERS='^src/components/SinglePageRenderer\.tsx:[0-9]+:.*(split|join)\(|^src/components/TeaCompass/import/importEvidence(\.test)?\.ts:'
 
 EMDASH_PATH_BLOCKING=$(printf '%s\n' "$EMDASH_ALL" \
   | grep -E "$EMDASH_ENFORCED_PATHS" \

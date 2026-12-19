@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-25T15:40:57.381Z",
+  "composedAt": "2026-12-16T15:34:26.185Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": 1999,
     "origin": "Menghai, Yunnan, China",
     "stockGrams": 520,
-    "pricePerGramUsd": 0.68,
+    "pricePerGramUsd": 0.64,
     "tags": [
       "dried dates",
       "dark chocolate",
@@ -25,30 +25,55 @@
     "productId": "5a356849-7aa1-469e-b36e-07806d92c9ef",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "7572 is a [ripe pu’er](shou:definition) recipe of the Menghai Tea Factory, and its number says what it is: a 1975 formula, grade 7 leaf, factory number 2. This cake was [wet piled](shou:wet-piling) and pressed in 1999, twenty-four years after [Menghai’s own piling method](shou:piling-1973) settled into the ripe pu’er made today. It arrived without its original paper wrapper."
+        "layer": "grade",
+        "label": "The grade",
+        "text": "This is a ripe pu’er cake made in 1999 to [7572](7572:definition), a recipe mark that names one blend of ripe pu’er first made by Menghai Tea Factory in the mid 1970s. It is the recipe other ripe cakes are most often measured against. [The four digits are a code](7572:reading-the-number): 75 stands for 1975, the year the recipe was first made, 7 is the leaf grade that makes up most of the blend, on a scale that runs from 1 for the tender tip to 9 for big, coarse leaf, and 2 is Menghai’s factory code. So the number names a [whole blend, not a rank of quality](7572:recipe-not-quality), and the 75 is the recipe’s year, not the cake’s."
+      },
+      {
+        "layer": "place",
+        "label": "The place",
+        "text": "The leaf comes from [Menghai](menghai-county:county-and-factory), the county in Yunnan. Menghai Tea Factory sits in the county, is part of the Dayi group, and blends leaf from several of the county’s mountains into its recipes."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "As [ripe pu’er](shou:definition), the leaf was fermented in a warm, damp pile before it was pressed, so that weeks could do what years of keeping did for raw pu’er. In [wet piling](shou:wet-piling), sun-dried leaf is wetted and heaped, and the microbes in it make their own heat; the pile is covered, turned about once a week to let air in, and kept below about 65°C so the leaf does not char. The recipe and the method grew up together. [In 1973](shou:piling-1973) a team of seven from the Kunming, Menghai and Xiaguan factories went to Guangzhou to learn the pile, and by 1975, the year in the number, Menghai’s method had settled into the ripe pu’er made today."
       },
       {
         "layer": "age",
-        "text": "At twenty-seven years it sits well inside what the trade counts as [aged ripe pu’er](shou:age-aged). The leaf is still changing slowly with the air and moisture around it, so where it has been kept matters as much as how long."
+        "label": "The years",
+        "text": "Pressed in 1999, this cake is twenty-seven years old, well into what the trade counts as [aged ripe pu’er](shou:age-aged) after ten years and more. Past that point the leaf keeps changing slowly with the air and moisture around it, which is why the trade counts where a cake has spent its years as much as how many it has."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "From a cake, brick or tuo, ease a piece off along the edge with a pick rather than snapping it. Whole leaves give up their flavour steadily; broken ones release it all at once and cloud the cup. Ripe pu’er takes boiling water: fermented, tightly packed leaf needs full heat to open, and it does not scald the way green tea can. A common start is about 7 grams to 100 ml and one quick rinse, which wakes the leaf and carries off dust and any pile smell. Then short steeps that lengthen as the leaf opens, so the cup stays clear rather than heavy; it gives eight or more good cups."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged ripe pu’er",
       "text": "A smooth, deep cup with woody, date-like or medicinal notes, which the trade calls aged aroma."
     },
     "missing": [
-      "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
+    {
+      "claimId": "7572:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "7572:reading-the-number",
+      "rev": 1
+    },
+    {
+      "claimId": "7572:recipe-not-quality",
+      "rev": 1
+    },
+    {
+      "claimId": "menghai-county:county-and-factory",
+      "rev": 1
+    },
     {
       "claimId": "shou:definition",
       "rev": 1
@@ -66,19 +91,17 @@
       "rev": 1
     },
     {
-      "claimId": "shou:brewing-pressed",
-      "rev": 1
-    },
-    {
-      "claimId": "shou:brewing",
-      "rev": 1
-    },
-    {
       "claimId": "shou:notice-aged",
       "rev": 1
     }
   ],
   "problems": [],
-  "unsupported": [],
-  "approvedAt": "2026-11-25T23:18:49.065Z"
+  "unsupported": [
+    {
+      "sentence": "The leaf comes from Menghai, the county in Yunnan that gave the factory and the recipe their name.",
+      "words": "that gave the factory and the recipe their name",
+      "why": "No claim says the county named the factory or the recipe; this is read from the shared word Menghai. The recipe is named 7572, and Menghai only appears in it as the factory code 2."
+    }
+  ],
+  "approvedAt": "2026-12-17T05:39:41.654Z"
 }

@@ -52,6 +52,8 @@ export interface PublicTeaReferencePage {
   label: string;
   nativeName?: string;
   parentId?: string;
+  /** Where a tea this word names sits: a family or type id, `any`, or `own` (under no family). Name-word pages only. */
+  classOf?: string;
   sourceIds: readonly string[];
   sections: readonly PublicTeaReferencePageSection[];
 }

@@ -134,6 +134,22 @@ export async function shrinkForCard(env: PhotoEnv, photo: { bytes: Uint8Array; t
   return { ...photo, framed: 'as_sent' };
 }
 
+/**
+ * Scale a picture for its slot, write it to the shop's storage and return the
+ * address the app's own upload route returns, so every view that already
+ * rewrites media addresses shows it the same way. `folder` puts it under a
+ * product (accounts/<account>/products/<folder>/). The file is written before
+ * any row names it: an unreferenced file is harmless, a row pointing at no
+ * file is a blank photo.
+ */
+export async function storeOnShop(env: PhotoEnv, bucket: R2Bucket, accountId: string, photo: { bytes: Uint8Array; type: string }, slot: Slot, folder?: string):
+  Promise<{ url: string; framed: 'face' | 'centre' | 'scaled' | 'as_sent'; type: string }> {
+  const stored = await shrinkForCard(env, photo, slot);
+  const key = `accounts/${accountId}/products/${folder ? `${folder}/` : ''}${crypto.randomUUID()}.${EXTENSIONS[stored.type] ?? 'jpg'}`;
+  await bucket.put(key, stored.bytes, { httpMetadata: { contentType: stored.type } });
+  return { url: `https://media.teajia.co/${key}?v=${Date.now()}`, framed: stored.framed, type: stored.type };
+}
+
 async function currentPhotos(env: ToolEnv, auth: ToolAuth, vendorId: string) {
   return env.DB.prepare('SELECT face_photo, storefront_photo, business_card_photo FROM customers WHERE id = ? AND account_id = ?')
     .bind(vendorId, auth.accountId).first<Record<PhotoColumn, string | null>>();
@@ -163,12 +179,8 @@ async function toolSetSupplierPhoto(rawEnv: ToolEnv, auth: ToolAuth, args: any):
       return { error: 'photo_changed_since_preview', message: `The ${SLOT_WORDS[t.slot]} on the card changed after the preview. Nothing was changed; preview again.` };
     }
 
-    const stored = await shrinkForCard(env, photo, t.slot);
-    const key = `accounts/${auth.accountId}/products/${crypto.randomUUID()}.${EXTENSIONS[stored.type] ?? 'jpg'}`;
-    await env.MEDIA_BUCKET.put(key, stored.bytes, { httpMetadata: { contentType: stored.type } });
-    // The address the app's own upload route returns, so every view that
-    // already rewrites media addresses shows this one the same way.
-    const url = `https://media.teajia.co/${key}?v=${Date.now()}`;
+    const stored = await storeOnShop(env, env.MEDIA_BUCKET, auth.accountId, photo, t.slot);
+    const url = stored.url;
     const after: Record<string, any> = { ...before, [column]: url, updated_at: new Date().toISOString() };
     // A new face replaces the whole photo the old one was cut from
     // (migration 0153), so reframing opens on this picture, not the old one.

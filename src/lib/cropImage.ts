@@ -1,3 +1,4 @@
+import { applyAdjust, isAdjusted, type PhotoAdjust } from './photoAdjust';
 // Produces a framed JPEG from an unchanged source image and a pixel crop area.
 // Defaults to square; 2:3 and 3:2 keep exact proportions, and any other shape
 // (a story frame's 4:5, say) keeps its long edge at the output size.
@@ -17,6 +18,8 @@ export interface SquarePhotoFrame {
   areaPercent: PixelCrop;
   /** Missing on older frames means square. */
   aspect?: number;
+  /** Light and colour, from the editor's Adjust dials. Missing means untouched. */
+  adjust?: PhotoAdjust;
 }
 
 const OUTPUT_SIZE = 1600;
@@ -44,7 +47,7 @@ export function framedOutputSize(size: number, aspect: number): { width: number;
 export async function cropToSquareBlob(
   imageSrc: string,
   pixelCrop: PixelCrop,
-  options?: { size?: number; quality?: number; rotation?: number; aspect?: number },
+  options?: { size?: number; quality?: number; rotation?: number; aspect?: number; adjust?: PhotoAdjust },
 ): Promise<Blob> {
   const size = options?.size ?? OUTPUT_SIZE;
   const quality = options?.quality ?? QUALITY;
@@ -97,6 +100,12 @@ export async function cropToSquareBlob(
     width,
     height,
   );
+
+  if (isAdjusted(options?.adjust)) {
+    const pixels = ctx.getImageData(0, 0, width, height);
+    applyAdjust(pixels.data, options.adjust);
+    ctx.putImageData(pixels, 0, 0);
+  }
 
   return new Promise<Blob>((resolve, reject) => {
     canvas.toBlob(

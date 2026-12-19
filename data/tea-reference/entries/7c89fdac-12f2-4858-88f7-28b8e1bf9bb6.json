@@ -33,10 +33,6 @@
         "text": "Unlike shou, it was never hurried through a fast fermentation. Its change has come slowly in [storage](sheng:aging), year by year, so the places it was kept are part of its history. Its year also puts it at the start of the decade when collectors, led at first by Taiwan, began [looking for aged raw pu’er](sheng:history-modern)."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Pry the leaf off a cake or brick in chunks with a pick or knife, from the surface and toward the centre, rather than crumbling it. A mix of larger pieces and smaller ones brews evenly. Young raw pu’er takes water a little off the boil, about 85 to 95°C, because hotter water draws out more of its bitterness; an aged one takes 95°C to boiling. A common start is about 7 grams to 100 ml and a quick rinse of a few seconds, then a first steep of ten to fifteen seconds, adding a few seconds each round. A good raw tea gives eight to ten cups or more."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged Sheng Pu’er",
@@ -63,14 +59,6 @@
     },
     {
       "claimId": "sheng:history-modern",
-      "rev": 1
-    },
-    {
-      "claimId": "sheng:brewing-pressed",
-      "rev": 1
-    },
-    {
-      "claimId": "sheng:brewing",
       "rev": 1
     },
     {

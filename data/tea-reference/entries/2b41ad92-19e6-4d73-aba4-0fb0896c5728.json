@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:59:48.583Z",
+  "composedAt": "2026-12-16T15:34:26.121Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,36 +11,42 @@
     "form": "Loose",
     "year": 1990,
     "origin": "Cangwu, Guangxi, China",
-    "stockGrams": null,
-    "pricePerGramUsd": null,
-    "tags": []
+    "stockGrams": 2100,
+    "pricePerGramUsd": 0.39,
+    "tags": [
+      "earthy sweetness",
+      "dried plum",
+      "betel nut",
+      "light camphor"
+    ]
   },
   "entry": {
     "productId": "2b41ad92-19e6-4d73-aba4-0fb0896c5728",
     "paragraphs": [
       {
         "layer": "place",
-        "text": "This is loose [Liu Bao](liu-bao:definition) from Cangwu, the county of Wuzhou in eastern Guangxi where the style began. The tea takes its name from [Liubao town](cangwu:where-it-is), in the county's northern hills. Like every [dark tea](dark:definition), its leaf was piled after it was made, so that warmth, moisture and microbes would darken and soften it before it was packed away to age."
+        "label": "The place",
+        "text": "This loose [Liu Bao](liu-bao:definition) was made in 1990 from leaf grown in [Cangwu](cangwu:where-it-is), the county of Wuzhou in eastern Guangxi where the style began. Its tea grows in the hill country of the north, around Liubao town, which gave the tea its name. The town sits among forested mountains in a warm, wet monsoon climate, where mist and cloud keep the bushes in a good deal of shade on acidic red earth, and the trade points to that [damp, shaded setting](cangwu:land-and-climate) as the reason local leaf suits Liu Bao. For a long time the tea left by water, down the Xijiang through Wuzhou to Guangzhou and out to Southeast Asia, a route called the [tea boat road](cangwu:tea-boat-road). Chinese miners in Malaya drank it against the heat and damp of the tin mines, which is why Liu Bao was long drunk more in Malaysia and Singapore than in China."
       },
       {
-        "layer": "place",
-        "text": "It was made in 1990, a lean time for the county. Boats had once carried the tea down the Xijiang through Wuzhou to Guangzhou and on to Southeast Asia, along what the trade calls the [tea boat road](cangwu:tea-boat-road). That river trade had broken down in the war years, and by the early 1990s [very few gardens](cangwu:decline-and-return) in the county were still worked. Interest came back only in the 2000s, and Liu Bao became a protected origin in 2011."
+        "layer": "type",
+        "label": "The making",
+        "text": "Liu Bao is a [dark tea](dark:definition): after the leaf is made, it is heaped so that warmth, moisture and microbes turn it darker, then packed and left to age. The older [farmhouse way](liu-bao:making-traditional) steams the leaf, heaps it damp and dries it slowly over a wood fire before packing it tight into bamboo baskets. Around 1958 the Wuzhou tea factory worked out [cold-water piling](liu-bao:making-factory), a steadier route in which wetted leaf is heaped at a modest warmth and turned until it darkens. Either way, the tea rests in baskets before it is sold."
       },
       {
         "layer": "age",
-        "text": "At thirty-six years it is far past the ten after which the trade counts a Liu Bao as [aged](liu-bao:age-aged). How it was stored matters as much as how long it has waited, and the trade does not agree whether a tea like this keeps improving for decades or peaks sooner."
+        "label": "The years",
+        "text": "The year this leaf was made is a quiet moment in the county’s story: by the early 1990s [very few tea gardens](cangwu:decline-and-return) in Cangwu were still worked, and interest only returned in the 2000s. At thirty-six years, the tea is well past the ten years after which the trade counts a Liu Bao as [aged](liu-bao:age-aged), and where it spent those years matters as much as how many there were."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Liu Bao takes very hot or boiling water, because its leaf is dense and gives up its depth slowly. Rinse it once or twice and pour the rinse away. Use about 5 to 8 grams to 100 ml, start with steeps of five to fifteen seconds and add a few seconds each round; a good Liu Bao gives ten cups or more."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged Liu Bao",
       "text": "A deep red, thick cup with woody, herbal and betel nut notes; tea several decades old is often described with ginseng and camphor."
     },
     "missing": [
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -55,11 +61,23 @@
       "rev": 1
     },
     {
-      "claimId": "dark:definition",
+      "claimId": "cangwu:land-and-climate",
       "rev": 1
     },
     {
       "claimId": "cangwu:tea-boat-road",
+      "rev": 1
+    },
+    {
+      "claimId": "dark:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-bao:making-traditional",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-bao:making-factory",
       "rev": 1
     },
     {
@@ -71,15 +89,17 @@
       "rev": 1
     },
     {
-      "claimId": "liu-bao:brewing",
-      "rev": 1
-    },
-    {
       "claimId": "liu-bao:notice-aged",
       "rev": 1
     }
   ],
   "problems": [],
-  "unsupported": [],
-  "approvedAt": "2026-11-27T04:17:19.287Z"
+  "unsupported": [
+    {
+      "sentence": "For most of its history the tea left by water, down the Xijiang through Wuzhou to Guangzhou and out to Southeast Asia, a route called the tea boat road.",
+      "words": "For most of its history",
+      "why": "The claim says only that tea left the mountains by water along the tea boat road; it does not say this held for most of the tea's history (the river trade is said to have broken down from the late 1930s)."
+    }
+  ],
+  "approvedAt": "2026-12-16T15:34:45.550Z"
 }

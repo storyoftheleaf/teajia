@@ -24,28 +24,22 @@ test('vendor people, contact channels, addresses and quote lines stay structured
   await page.goto('/admin/vendors/vendor-1');
   const vendor = page.getByTestId('curate-vendor-fields');
   await vendor.locator('summary').click();
-  await expect(vendor.getByLabel('Contact 1 value')).toHaveValue('kate@example.com');
-  await expect(vendor.getByLabel('Contact 2 value')).toHaveValue('info@example.com');
-  await vendor.getByLabel('Vendor code').fill('LKY');
+  // The vendor page edits its contacts and vendor code in the card above, so this
+  // fold holds only the extra people and addresses, and never sends the contacts back.
+  await expect(vendor.getByLabel('Contact 1 value')).toHaveCount(0);
+  await expect(vendor.getByLabel('Vendor code')).toHaveCount(0);
   await vendor.getByRole('button', { name: 'Add contact person', exact: true }).click();
   await vendor.getByLabel('Person 1 name').fill('Kate Ng');
   await vendor.getByLabel('Person 1 title').fill('Assistant Sales & Marketing Manager');
-  await vendor.getByRole('button', { name: 'Add contact channel', exact: true }).click();
-  await vendor.getByLabel('Contact 3 channel').selectOption('fax');
-  await vendor.getByLabel('Contact 3 value').fill('+852 1234 5678');
-  await vendor.getByLabel('Contact 3 person').selectOption({ label: 'Kate Ng' });
-  await vendor.getByRole('button', { name: 'Add contact channel', exact: true }).click();
-  await vendor.getByLabel('Contact 4 channel').selectOption('facebook');
-  await vendor.getByLabel('Contact 4 value').fill('facebook.com/lamkieyuen');
   await vendor.getByRole('button', { name: 'Add address', exact: true }).click();
   await vendor.getByLabel('Address 1 label').fill('Office');
   await vendor.getByLabel('Address 1 address').fill('Queen’s Road');
   await vendor.getByLabel('Address 1 city').fill('Hong Kong');
   await vendor.getByRole('button', { name: 'Save vendor details', exact: true }).click();
   await expect(vendor.getByRole('status')).toHaveText('Vendor details saved');
-  expect(vendorWrites[0]).toMatchObject({ vendor_code: 'LKY', contacts_mode: 'replace', contact_people: [{ name: 'Kate Ng', title: 'Assistant Sales & Marketing Manager' }], addresses: [{ label: 'Office', address: 'Queen’s Road', city: 'Hong Kong' }] });
-  expect(vendorWrites[0].contacts.slice(0, 2)).toEqual(legacy);
-  expect(vendorWrites[0].contacts[2]).toMatchObject({ channel: 'fax', handle: '+852 1234 5678', person_id: vendorWrites[0].contact_people[0].id });
+  expect(vendorWrites[0]).toMatchObject({ contact_people: [{ name: 'Kate Ng', title: 'Assistant Sales & Marketing Manager' }], addresses: [{ label: 'Office', address: 'Queen’s Road', city: 'Hong Kong' }] });
+  for (const key of ['contacts', 'contacts_mode', 'vendor_code']) expect(vendorWrites[0]).not.toHaveProperty(key);
+  expect(profile.contacts).toEqual(legacy);
 
   const quotes = page.getByTestId('curate-quotes-panel');
   await quotes.locator('summary').first().click();

@@ -28,11 +28,3 @@ The Meizhan cultivar adapts to a range of growing conditions but produces its mo
 ## Processing
 
 Medium oxidation with traditional charcoal roasting. Meizhan cultivar responds well to aging due to its naturally robust leaf structure. Twenty years of post-roast transformation have deepened the flavor profile significantly.
-
-## Mood
-
-quiet bloom
-
-## Experience
-
-The plum note is subtle but unmistakable. It sits behind the roast and the grain, surfacing in the aftertaste rather than the first impression. A tea that reveals itself slowly across many steepings.

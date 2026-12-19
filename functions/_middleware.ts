@@ -31,7 +31,10 @@
 // nothing but that object and a pure function, so importing it here adds
 // nothing else to the bundle.
 import { reviewedLotProse } from '../src/wisdom/reference/namedTeaLots';
+import { GENERATED_ENTRY_OPENERS } from '../src/wisdom/reference/generatedEntryOpeners';
 import { isCuratedReadPath, isReadPathPublic, type ReadPublishOverrides } from '../src/pages/read/articleLive';
+import { HOME_HEADLINE, SITE_DESCRIPTION, SITE_PREVIEW_IMAGE_PATH, sectionTitle } from '../src/lib/siteMeta';
+import { homeDoorsLaunchFour } from '../src/pages/home/homeDoors';
 
 interface Meta {
   title: string;
@@ -47,7 +50,7 @@ interface Meta {
 }
 
 const SITE = 'https://www.teajia.com';
-const DEFAULT_IMAGE = `${SITE}/og-image.png`;
+const DEFAULT_IMAGE = `${SITE}${SITE_PREVIEW_IMAGE_PATH}`;
 
 // Per-page meta for the hand-coded /read/* story pages. Titles/descriptions
 // taken verbatim from each story component. Add a line here when a new story
@@ -89,8 +92,8 @@ export const STATIC_META: Record<string, Meta> = {
     description: 'A Yixing zisha teapot essay: the clay, the seasoning, and the patina of years.',
   },
   '/read/essay': {
-    title: 'The Long Way to the Cup · Teajia',
-    description: 'A personal essay on growing up surrounded by tea without tasting it, and the journey that brought it home.',
+    title: 'Just Leaf and Water · Teajia',
+    description: 'Adrian Rasmussen on what tea teaches, from his father’s morning pu’er to a stained tea table.',
   },
   '/read/field-notes': {
     title: 'Two Rooms in Bali · Teajia',
@@ -120,6 +123,44 @@ export const STATIC_META: Record<string, Meta> = {
     title: 'Quiet Hours · Teajia',
     description: 'How a homesick cup and reclaimed timber became a tea house at the far end of the world.',
   },
+};
+
+/**
+ * The public doors a person is most likely to paste: each with the name its
+ * own page gives the browser tab and the line the page opens on. Until
+ * 2026-12-16 these previewed as the homepage AND named the homepage as their
+ * own address (og:url and the canonical link), so a share on a site that
+ * follows og:url opened Home instead of the page that was shared. A door with
+ * no line of its own keeps the site's. Each path is also in
+ * public/_routes.json, or this never runs for it.
+ */
+export const DOOR_META: Record<string, Meta> = {
+  '/read/lessons': {
+    title: 'Lessons · Teajia',
+    description: 'Everything I wish someone had given me when I started. Take what you need.',
+  },
+  '/wisdom': {
+    title: 'The Tea Wisdom Base · Teajia',
+    description: 'What a tea is, held once, true regardless of who stocks it.',
+  },
+  '/tea-table': {
+    title: 'The Tea Table · Teajia',
+    description: 'What people made here, over tea.',
+  },
+  '/tea-houses': {
+    title: 'Tea spaces · Teajia',
+    description: 'Rooms made for sitting with tea, in homes and in tea houses.',
+  },
+  '/offerings': {
+    title: 'Offerings · Teajia',
+    description: 'Choose the way in that meets you where you are.',
+  },
+  '/people': {
+    title: 'The People of Tea · Teajia',
+    description: 'The people who pour, pick and teach. Each page is theirs, in their own words.',
+  },
+  '/events': { title: sectionTitle('EVENTS'), description: SITE_DESCRIPTION },
+  '/shop': { title: sectionTitle('SHOP'), description: SITE_DESCRIPTION },
 };
 
 // What a crawler gets instead of a draft's own meta, for any /read/ path that
@@ -309,12 +350,15 @@ const CRAWLER_RE =
 // Media URLs are stored canonically as https://media.teajia.co/<key>, but that
 // hostname no longer resolves — serve through the site's /api/media proxy
 // (mirrors src/lib/mediaUrl.ts).
-function absoluteMediaUrl(url?: string): string | undefined {
+export function absoluteMediaUrl(url?: string): string | undefined {
   if (!url) return undefined;
   const MEDIA_HOST_PREFIX = 'https://media.teajia.co/';
   if (url.startsWith(MEDIA_HOST_PREFIX)) {
     return `${SITE}/api/media/${url.slice(MEDIA_HOST_PREFIX.length)}`;
   }
+  // A picture kept on the site itself is stored as a path ("/photos/…"), and
+  // a chat app cannot fetch a path: it needs the whole address.
+  if (url.startsWith('/') && !url.startsWith('//')) return `${SITE}${url}`;
   return url;
 }
 
@@ -349,9 +393,14 @@ async function productMeta(id: string, workerOrigin: URL, path: string): Promise
 
     const isTeaware = p.type === 'Teaware';
     const origin = [p.origin_region, p.origin_country].filter(Boolean).join(', ');
+    // What the tea's own page opens on, in the page's order: its composed
+    // entry speaks first there (AlcoveCard), then the shop's own words. Only
+    // a tea with neither gets the plain line. None of these can name where
+    // the shop bought a tea: the public record carries no such field and the
+    // entry is the text already printed on the public page.
     const description = (
-      p.description || reviewedLotProse(p.id || id, 'lore', p.lore) ||
-      (isTeaware ? `${name} — teaware from Teajia.` : `${name} — ${p.type || ''} tea${origin ? ` from ${origin}` : ''}, curated by Teajia.`)
+      GENERATED_ENTRY_OPENERS[p.id || id] || p.description || reviewedLotProse(p.id || id, 'lore', p.lore) ||
+      (isTeaware ? `${name}, teaware from Teajia.` : `${name}, ${[p.type, 'tea'].filter(Boolean).join(' ')}${origin ? ` from ${origin}` : ''}.`)
     ).slice(0, 300);
     const image = absoluteMediaUrl(p.image_url);
     const soldOut = (p.stock_grams ?? 0) <= 0;
@@ -389,6 +438,90 @@ async function productMeta(id: string, workerOrigin: URL, path: string): Promise
       // script element early.
       jsonLd: JSON.stringify(jsonLd).replace(/</g, '\\u003c'),
     };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Links people send one another: a pay link, a tea sit. Until 2026-11-28 each
+ * previewed as the homepage. These say what the link is and nothing more: no
+ * names, amounts or teas, because the edge cannot tell who is looking, and an
+ * invoice may be any seller's, so none of them says Teajia sold it.
+ */
+export function sharedLinkMeta(path: string): Meta | null {
+  if (/^\/people\/[^/]+\/pay$/.test(path)) {
+    // The same address is an invoice's pay page and a contributor's "Pay" page.
+    return { title: 'Pay by link', description: 'What this is for, and how to pay.' };
+  }
+  if (/^\/sit\/[^/]+$/.test(path) || /^\/sits\/casual\/[^/]+$/.test(path)) {
+    return { title: 'A tea sit · Teajia', description: 'The teas poured at this sit, shared by its host.' };
+  }
+  return null;
+}
+
+export function isLinkGatedPath(path: string): boolean {
+  return sharedLinkMeta(path) !== null || /^\/c\/[^/]+$/.test(path);
+}
+
+const escapeHtml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/**
+ * Home's own words for a crawler that runs no script, which otherwise reads
+ * only "Loading Teajia…" (Adrian's homepage brief, item 10). The headline, the
+ * line under it and the four doors, from the same parts the page draws them
+ * from; the app replaces it as it starts.
+ */
+export function homeShellBody(): string {
+  const doors = homeDoorsLaunchFour()
+    .map(door => `<li><a href="${escapeHtml(door.to)}">${escapeHtml(door.accent)}</a> ${escapeHtml(door.words)}</li>`)
+    .join('');
+  return `<main><h1>${escapeHtml(HOME_HEADLINE)}</h1><p>${escapeHtml(SITE_DESCRIPTION)}</p><nav aria-label="Homepage destinations"><ul>${doors}</ul></nav></main>`;
+}
+
+/** A collection sent to someone: its own title, note and picture. */
+/**
+ * A collection's public read takes about three seconds (2026-11-28, measured
+ * live), so the 2.5 s the product lookup uses let every collection preview
+ * fall back to the homepage. Only crawlers wait for this, and chat apps give
+ * a preview longer than that.
+ */
+const SHARED_LINK_LOOKUP_MS = 6000;
+
+export async function collectionMeta(slug: string, workerOrigin: URL): Promise<Meta | null> {
+  try {
+    const res = await fetch(new URL(`/api/public/c/${encodeURIComponent(slug)}`, workerOrigin), {
+      signal: AbortSignal.timeout(SHARED_LINK_LOOKUP_MS),
+    });
+    if (!res.ok) return null;
+    const body = (await res.json()) as {
+      collection?: { title?: string; note?: string | null; hero_image_url?: string | null; curator_display_name?: string | null };
+      items?: { image_url?: string | null }[];
+      account?: { name?: string } | null;
+    };
+    const c = body?.collection;
+    if (!c?.title) return null;
+    const from = c.curator_display_name || body.account?.name;
+    const count = body.items?.length ?? 0;
+    const fallback = `${count > 0 ? `${count} ${count === 1 ? 'tea' : 'teas'}` : 'Teas'} chosen${from ? ` by ${from}` : ''}.`;
+    const image = absoluteMediaUrl(c.hero_image_url || body.items?.find((item) => item.image_url)?.image_url || undefined);
+    return { title: c.title, description: (c.note?.trim() || fallback).slice(0, 300), image };
+  } catch {
+    return null;
+  }
+}
+
+/** A session's own page: its title, its first lines and its flyer. Never the place. */
+export async function eventMeta(slug: string, workerOrigin: URL): Promise<Meta | null> {
+  try {
+    const res = await fetch(new URL(`/api/events/${encodeURIComponent(slug)}/public`, workerOrigin), {
+      signal: AbortSignal.timeout(SHARED_LINK_LOOKUP_MS),
+    });
+    if (!res.ok) return null;
+    const e = (await res.json()) as { title?: string; subtitle?: string | null; description?: string | null; flyer_image_url?: string | null };
+    if (!e?.title) return null;
+    const description = (e.subtitle || e.description || 'A tea session on Teajia.').slice(0, 200);
+    return { title: `${e.title} · Teajia`, description, image: absoluteMediaUrl(e.flyer_image_url || undefined) };
   } catch {
     return null;
   }
@@ -501,6 +634,15 @@ export const onRequest: PagesFunction<Env> = async (context) => {
   // Only consider GET navigations to HTML; let assets/api pass straight through.
   if (request.method !== 'GET') return next();
 
+  // Home for a crawler: its words in place of the loading line.
+  if (path === '/') {
+    if (!CRAWLER_RE.test(request.headers.get('user-agent') || '')) return next();
+    const shell = await next();
+    if (!(shell.headers.get('content-type') || '').includes('text/html')) return shell;
+    const body = homeShellBody();
+    return new HTMLRewriter().on('#app-loading', { element(el) { el.setInnerContent(body, { html: true }); } }).transform(shell);
+  }
+
   // Tea Atlas (docs/TEA_ATLAS.md): a private library the edge cannot tell
   // readers apart for, since the session lives in the browser. So every
   // visitor gets the same shell with a 404 status: nothing indexes it,
@@ -523,7 +665,7 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     const workerOrigin = configuredWorkerOrigin(context.env.WORKER_ORIGIN);
     if (workerOrigin) readStates = await readPublishStatesAtEdge(workerOrigin);
   }
-  let meta: Meta | null = mcpPage ? MCP_PAGE_META : resolveStaticReadMeta(path, readStates);
+  let meta: Meta | null = mcpPage ? MCP_PAGE_META : DOOR_META[path] ?? resolveStaticReadMeta(path, readStates);
 
   // Dynamic DB-backed article — only pay the API call for crawlers.
   if (!meta && path.startsWith('/article/')) {
@@ -550,6 +692,20 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     }
   }
 
+  if (!meta) meta = sharedLinkMeta(path);
+
+  // A collection or a session, fetched for crawlers only, like products.
+  const collectionSlug = path.match(/^\/c\/([^/]+)$/)?.[1];
+  const eventSlug = path.match(/^\/event\/([^/]+)$/)?.[1];
+  if (!meta && (collectionSlug || eventSlug) && CRAWLER_RE.test(request.headers.get('user-agent') || '')) {
+    const workerOrigin = configuredWorkerOrigin(context.env.WORKER_ORIGIN);
+    if (workerOrigin) {
+      meta = collectionSlug
+        ? await collectionMeta(decodeURIComponent(collectionSlug), workerOrigin)
+        : await eventMeta(decodeURIComponent(eventSlug as string), workerOrigin);
+    }
+  }
+
   // Nothing to inject — serve the SPA shell unchanged.
   if (!meta) return next();
 
@@ -570,5 +726,14 @@ export const onRequest: PagesFunction<Env> = async (context) => {
       },
     });
   }
-  return rewriter.transform(response);
+  const rewritten = rewriter.transform(response);
+  // Link-gated pages (an invoice, a sit, a collection sent to someone) are
+  // previewed for whoever holds the link and kept out of search indexes, as
+  // their own pages already say once the app loads.
+  if (isLinkGatedPath(path)) {
+    const headers = new Headers(rewritten.headers);
+    headers.set('X-Robots-Tag', 'noindex, nofollow');
+    return new Response(rewritten.body, { status: rewritten.status, headers });
+  }
+  return rewritten;
 };

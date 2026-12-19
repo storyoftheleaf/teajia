@@ -32,10 +32,6 @@
         "text": "Where a given oolong sits in that range is set in the making. The leaf is withered until it is soft enough to handle, then [tossed in rounds](oolong:making) with rests between them: the knocking bruises its edges so they begin to oxidise, and the rests let the change spread slowly inward. High heat stops it at the point the maker wants, and the leaf is rolled and dried. How far it oxidises and how hard it is then [roasted](oolong:oxidation-and-roast) are two separate choices, and roasting lowers the moisture so the tea keeps."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Oolong is most often brewed gongfu style, in a small gaiwan or clay pot with plenty of leaf and short steeps, and it stands many rounds. A common start is about 4 to 6 grams to 100 ml, with a first steep of roughly 5 to 15 seconds and 5 to 10 seconds more each round. Light, green-style oolong takes water a little off the boil, about 90 to 95°C; heavily oxidised, roasted and aged oolong takes water at a full boil. Many people pour a quick first rinse to wake tightly rolled leaf. In a larger pot, use less leaf and steep for a few minutes."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "oolong",
@@ -59,10 +55,6 @@
     },
     {
       "claimId": "oolong:oxidation-and-roast",
-      "rev": 1
-    },
-    {
-      "claimId": "oolong:brewing",
       "rev": 1
     },
     {

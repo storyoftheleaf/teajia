@@ -1,5 +1,4 @@
 import { API_URL, authedBlobFetch, authedFetch, type ApiRequestInit } from '../../../lib/api';
-import type { TeawareDetails } from '../../../types';
 
 export const BASE = '/admin/yixing';
 export const KINDS = ['clay', 'color', 'shape'] as const;
@@ -12,8 +11,7 @@ export type Entry = {
 export type Pot = {
   id: string; name: string; observation: string; clayLead?: { label: string; note: string };
   comparisonIds: string[]; photos: { role: string; sha256: string; originalSha256: string }[];
-  listing: { name: string; form?: string; mark?: string; description?: string }
-    & Pick<TeawareDetails, 'age_estimate' | 'dating_basis'>;
+  listing: { name: string; form?: string; mark?: string; description?: string };
 };
 export type ShapeEvidence = {
   formId: string; asset: string; chinese: string; pinyin: string; title: string; recordUrl: string;

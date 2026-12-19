@@ -1,3 +1,4 @@
+import '../../../styles/manage-rooms.css';
 import React, { useId, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';

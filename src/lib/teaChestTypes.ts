@@ -11,6 +11,8 @@ export interface CellarItem {
   placementStatus: 'private' | 'requested' | 'placed';
   placementAccountId?: string | null;
   linkedProductId?: string | null;
+  /** The shop tea this is, only while the shop shows it to anyone: its name opens the shop's page. */
+  publicProductId?: string | null;
   label?: string | null;
   costAmount?: number | null;
   costCurrency?: string | null;
@@ -36,6 +38,8 @@ export interface CellarSource {
   fromName?: string | null;
   eventId?: string | null;
   eventTitle?: string | null;
+  /** The sit's own page, /event/:slug. */
+  eventSlug?: string | null;
   invoiceId?: string | null;
 }
 
@@ -92,3 +96,9 @@ export interface PublicShelf {
   contributor_slug?: string | null;
   items: PublicShelfItem[];
 }
+
+/** Where a tea you own is added: the Tea Chest, with its add form open. */
+export const ADD_CHEST_TEA_PATH = '/account/cellar?add=1';
+
+/** A Tea Chest tea written up in the journal. */
+export const tasteChestTeaPath = (id: string) => `/account/journal?chest=${encodeURIComponent(id)}`;

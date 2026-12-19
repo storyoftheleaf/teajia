@@ -26,3 +26,4 @@ test('only approved entries whose claims still hold reach the shop, without the 
   assert.match(rendered, /"missing":\[\]/);
   assert.equal(renderGeneratedEntries({}).includes('= {};'), true);
 });
+

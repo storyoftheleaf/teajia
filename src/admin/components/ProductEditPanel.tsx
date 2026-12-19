@@ -1,12 +1,14 @@
+import '../../styles/manage-rooms.css';
 import { CapturePhotoImage, getStockCapturePhotoId, useCapturePhotoUrl } from '../../components/curate/CapturePhotoImage';
 import { VendorFace } from '../../components/vendors/VendorFace';
 import { VendorFaceSheet, VendorFacesButton } from '../../components/vendors/VendorFaceSheet';
 import { toFaceVendor } from '../../components/vendors/vendorFaces';
+import { pickerListFor, useSupplierKinds } from '../../components/vendors/supplierKinds';
 import { capturePhotoApi } from '../../lib/capturePhotoApi';
 import { enteredYear } from '../enteredYear';
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import type { TeaAction } from './inventory/phone/PhoneTeaHeader';
-import { ROOM_TAB_TO_SECTION, TeaJumpBar, TeaLine, TeaMissing, TeaSection, sectionLabel, teaSectionId, type MissingItem, type TeaPageSection } from './inventory/stock/TeaPage';
+import { ROOM_TAB_TO_SECTION, teaMissingItems, TeaJumpBar, TeaLine, TeaMissing, TeaSection, sectionLabel, teaSectionId, type MissingItem, type TeaPageSection } from './inventory/stock/TeaPage';
 import { fmtNum } from '../../utils/formatNumber';
 import { Button } from '../../components/shared/Button';
 import { useQueryClient } from '@tanstack/react-query';
@@ -17,6 +19,7 @@ import {
   Camera, Upload, Crop, Download, MoreHorizontal, Trash2, Wand2, Mic, Square, Package, ArrowRight,
 } from 'lucide-react';
 import { refreshCommerceQueries } from '../../lib/refreshCommerce';
+import { SHOP_MARKUP_MULTIPLIER } from '../../lib/markup';
 import { api } from '../../lib/api';
 import { SquareCropModal } from '../../components/shared/SquareCropModal';
 import { useAppStore } from '../store';
@@ -33,7 +36,8 @@ import { CollectionPill } from './collections/CollectionPill';
 import { AutocompleteInput } from '../../components/TeaCompass/AutocompleteInput';
 import { buildVarietyDataMap, getTeaVarietySuggestions } from '../../data/teaVarieties';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
-import { sharedTeaRecordId, sharedTeaRecordHref } from '../../lib/sharedTeaRecord';
+import { sharedTeaRecordId, sharedTeaRecordHref, type StockRecordPart } from '../../lib/sharedTeaRecord';
+import { StockPathLine } from '../../components/curate/StockPathLine';
 import { hydrateCompassEntries } from '../../lib/teaCompassSync';
 import { useLedgerStore } from '../../lib/ledgerStore';
 import { addTeaToDraftOrder } from '../../components/curate/orderBuy';
@@ -44,8 +48,9 @@ import { useShopFreightDefault, teaFallbackFreightUsd } from '../hooks/useAdminD
 import { TeaFreight } from './inventory/stock/TeaFreight';
 import { getThemeColor } from '../themeUtils';
 import { INVENTORY_TEA_TYPES } from '../../wisdom';
-import { effectivePurpose, getTeaReadiness } from './inventory/domain';
+import { getTeaReadiness } from './inventory/domain';
 import { StockListingReview } from './inventory/StockListingReview';
+import { TeaPlaceSwitch } from './inventory/TeaPlace';
 import { StockOfferSource } from './inventory/StockPersonalOffer';
 import { shippingRatesHref } from './inventory/logisticsLinks';
 import {
@@ -276,10 +281,15 @@ export const GhostSelect = ({ value, onSave, options, className = '', ariaLabel,
   );
 };
 
-export const VendorPicker = ({ value, onChange, productId, className }: {
+export const VendorPicker = ({ value, onChange, productId, className, product }: {
   value: string; onChange: (name: string) => void; productId?: string; className?: string;
+  /** The product being given a supplier: a piece lists teaware sellers, a tea tea sellers (private tea adds the cabinet's). */
+  product?: Pick<Product, 'type' | 'inventoryPurpose' | 'isSample' | 'isPersonal'>;
 }) => {
-  const { data: customers = [], refetch: refetchCustomers } = useCustomers();
+  const { data: allCustomers = [], refetch: refetchCustomers } = useCustomers();
+  const kinds = useSupplierKinds();
+  const { list, cabinet } = pickerListFor(product);
+  const customers = useMemo(() => kinds.filter(allCustomers, list, { cabinet, keep: value }), [kinds, allCustomers, list, cabinet, value]);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState(value);
   const [vendorError, setVendorError] = useState('');
@@ -321,7 +331,7 @@ export const VendorPicker = ({ value, onChange, productId, className }: {
     return () => document.removeEventListener('mousedown', handler);
   }, []);
 
-  const isNew = query.trim() && !vendors.some(v => v.toLowerCase() === query.trim().toLowerCase());
+  const isNew = query.trim() && !allCustomers.some(c => c.tags?.includes('vendor') && c.name.toLowerCase() === query.trim().toLowerCase());
 
   const handleSelectVendor = async (name: string) => {
     if (/\p{Script=Han}/u.test(name)) { setVendorError('Use an English supplier name. Keep Chinese in the supplier’s Chinese name field.'); return; }
@@ -329,7 +339,7 @@ export const VendorPicker = ({ value, onChange, productId, className }: {
     onChange(name);
     setOpen(false);
     if (!name) return;
-    let vendorCustomer = customers.find(c => c.name.toLowerCase() === name.toLowerCase());
+    let vendorCustomer = allCustomers.find(c => c.name.toLowerCase() === name.toLowerCase());
     if (!vendorCustomer) {
       try {
         const created = await api.customers.create({ name, tags: ['vendor'] });
@@ -1021,6 +1031,9 @@ export interface ProductEditPanelProps {
   publicationProblem?: string | null;
   /** Open the focused Shop listing review when arriving from a Stock card. */
   openListingReview?: boolean;
+  /** Open at this part of the page, from a link (`?part=`): `story` puts the
+   *  cursor in the Introduction, where the write-up is typed. */
+  openPart?: StockRecordPart | null;
   listingReturnTo?: string;
   onListingReviewOpened?: () => void;
   /** The row's own tools (list in shop, Photo, Taste, next step), shown on the Shelf tab. */
@@ -1059,6 +1072,7 @@ const ProductEditPanelImpl: React.FC<ProductEditPanelProps> = ({
   canShowWhileCountPending,
   publicationProblem,
   openListingReview = false,
+  openPart = null,
   listingReturnTo,
   onListingReviewOpened,
   shelfTools,
@@ -1077,7 +1091,24 @@ const ProductEditPanelImpl: React.FC<ProductEditPanelProps> = ({
     root.scrollTo({ top: Math.max(0, top), behavior });
   }, []);
   const jumpTo = useCallback((target: TeaPageSection) => { setSection(target); scrollToSection(target, 'smooth'); }, [scrollToSection]);
+  // Published on the Place switch opens the listing review, which keeps the shop's gates.
+  const [placePublish, setPlacePublish] = useState(false);
   useEffect(() => { if (openListingReview) setSection('listed'); }, [openListingReview]);
+  // A link that names a part opens the tea there; "Write it up" lands in the
+  // Introduction with the cursor in it (Adrian, 2026-12-16: it used to open a
+  // page that cannot be written on).
+  useEffect(() => {
+    if (!openPart || !product?.id) return;
+    const timer = window.setTimeout(() => {
+      if (openPart !== 'story') { jumpTo(openPart); return; }
+      const root = scrollRef.current;
+      const story = root?.querySelector<HTMLElement>('#tea-section-story');
+      if (!root || !story) return;
+      root.scrollTo({ top: Math.max(0, story.getBoundingClientRect().top - root.getBoundingClientRect().top + root.scrollTop - 72), behavior: 'smooth' });
+      story.querySelector<HTMLTextAreaElement>('textarea')?.focus({ preventScroll: true });
+    }, 60);
+    return () => window.clearTimeout(timer);
+  }, [openPart, product?.id, jumpTo]);
   useEffect(() => {
     const show = (event: Event) => {
       const target = ROOM_TAB_TO_SECTION[(event as CustomEvent<string>).detail];
@@ -1114,16 +1145,7 @@ const ProductEditPanelImpl: React.FC<ProductEditPanelProps> = ({
   }, '') || '';
 
   /* What this tea still needs, each one a jump to the part that fixes it. */
-  const missingItems: MissingItem[] = [];
-  if (product && !product.imageUrl) missingItems.push({ key: 'photo', label: 'Add a photo', section: 'tea' });
-  const missingWords: Record<string, [string, TeaPageSection]> = {
-    classification: ['Choose the type', 'tea'], retail_price: ['Set a price', 'price'],
-    stock_amount: ['Count the stock', 'stock'], description: ['Write the description', 'later'],
-  };
-  for (const key of readiness?.missing ?? []) {
-    const word = missingWords[key];
-    if (word) missingItems.push({ key, label: word[0], section: word[1] });
-  }
+  const missingItems: MissingItem[] = product ? teaMissingItems(product, readiness?.missing ?? []) : [];
   const missingMarks: Partial<Record<TeaPageSection, boolean>> = {};
   for (const item of missingItems) missingMarks[item.section] = true;
 
@@ -1389,7 +1411,7 @@ const ProductEditPanelImpl: React.FC<ProductEditPanelProps> = ({
         aria-labelledby={titleId}
         aria-hidden={!product}
         style={{ backgroundColor: 'var(--admin-bg)', willChange: 'transform', ['--panel-right' as any]: `${rightOffset}px` }}
-        className={`fixed inset-0 md:inset-auto md:right-[var(--panel-right)] md:top-0 md:bottom-0 md:w-[360px] lg:w-[420px] xl:w-[440px] z-modal flex flex-col transition-transform duration-300 ease-out ${product ? 'translate-x-0 pointer-events-auto panel-sidebar' : 'translate-x-full pointer-events-none invisible'}`}
+        className={`fixed inset-0 md:inset-auto md:right-[var(--panel-right)] md:top-0 md:bottom-0 md:w-[360px] lg:w-[420px] xl:w-[440px] z-modal flex flex-col transition-transform duration-150 ease-out ${product ? 'translate-x-0 pointer-events-auto panel-sidebar' : 'translate-x-full pointer-events-none invisible'}`}
       >
         {product && (<>
           {/* Header, Row 1: Nav. Sits on the panel bg with a single hairline border. */}
@@ -1496,8 +1518,9 @@ const ProductEditPanelImpl: React.FC<ProductEditPanelProps> = ({
                 <TeaLine label="Region"><GhostInput ariaLabel="Region" placeholder="Add" align="right" value={product.originRegion || ''} onSave={(val) => persistField(product.id, 'originRegion', val)} /></TeaLine>
               </div>
               <TeaLine label="From">
-                <VendorPicker value={product.vendor || ''} productId={product.id} onChange={(val) => handleUpdate(product.id, 'vendor', val)} className="w-full bg-transparent border-0 text-right text-ui-15 text-admin-text outline-none" />
+                <VendorPicker value={product.vendor || ''} productId={product.id} product={product} onChange={(val) => handleUpdate(product.id, 'vendor', val)} className="w-full bg-transparent border-0 text-right text-ui-15 text-admin-text outline-none" />
               </TeaLine>
+              {sharedRecordId && <StockPathLine product={product} entryId={sharedRecordId} />}
               <div className="tea-page-note flex flex-wrap gap-x-4 gap-y-1">
                 {product.vendor && (onCorrectSupplierName
                   ? <button type="button" className="tap-target text-tea-gold" onClick={() => onCorrectSupplierName(product)}>Correct the supplier name everywhere</button>
@@ -1567,16 +1590,24 @@ const ProductEditPanelImpl: React.FC<ProductEditPanelProps> = ({
                       />
                       <span className="text-ui-12 text-admin-text-dim">/ g</span>
                     </TeaLine>
-                    {calc && <div className="tea-page-note">
+                    {!calc && product.costAmount != null && !(product.quantityPurchased > 0) && <div className="tea-page-note">
+                      No price yet: say how many grams that cost bought, in For a batch of above.
+                    </div>}
+                    {calc && <div className="tea-page-note" data-testid="price-sums">
                       {overrideBelowCost && <span className="text-tea-error">Below what it cost you. </span>}
-                      Cost and freight, times 3, comes to <span className="font-mono text-admin-text-sec">${calc.suggestedRetailUSD.toFixed(2)} / g</span>
-                      {hasOverride ? '. ' : ', which is what the shop charges. '}
+                      {/* The sum the shop prices by, in one line (Adrian, 2026-11-27: leaf times 3, freight at cost). */}
+                      <span className="font-mono text-admin-text-sec tabular-nums">
+                        {`Leaf $${calc.leafPerUnitUSD.toFixed(3)} × ${SHOP_MARKUP_MULTIPLIER} + shipping $${calc.freightPerUnitUSD.toFixed(3)} = $${calc.suggestedRetailUSD.toFixed(2)} / g`}
+                      </span>
+                      {hasOverride ? '. You set your own price, which wins. ' : ', which is what the shop charges. '}
                       <button type="button" aria-expanded={breakdownOpen} className="tap-target text-tea-gold" onClick={() => setBreakdownOpen(!breakdownOpen)}>{breakdownOpen ? 'Hide the sums' : 'Show the sums'}</button>
                       {breakdownOpen && <div className="mt-2 space-y-1.5">
-                        <div className="flex justify-between"><span>Source cost / g</span><span className="text-admin-text tabular-nums">{calc.costPerGramSource.toFixed(3)} {product.costCurrency || '-'}</span></div>
+                        <div className="flex justify-between"><span>Leaf cost a gram</span><span className="text-admin-text tabular-nums">{(product.costAmount! / (product.quantityPurchased || 1)).toFixed(3)} {product.costCurrency || '-'}</span></div>
                         <div className="flex justify-between"><span>Exchange rate</span><span className="text-admin-text tabular-nums">{calc.rateUsed}</span></div>
-                        <div className="flex justify-between"><span>True cost (USD)</span><span className="text-admin-text tabular-nums">${calc.trueCostUSD.toFixed(3)} / g</span></div>
-                        <div className="flex justify-between"><span>3× markup</span><span className="text-admin-text tabular-nums">${calc.suggestedRetailUSD.toFixed(2)} / g</span></div>
+                        <div className="flex justify-between"><span>Leaf a gram in dollars</span><span className="text-admin-text tabular-nums">${calc.leafPerUnitUSD.toFixed(3)}</span></div>
+                        <div className="flex justify-between"><span>Times {SHOP_MARKUP_MULTIPLIER}</span><span className="text-admin-text tabular-nums">${(calc.leafPerUnitUSD * SHOP_MARKUP_MULTIPLIER).toFixed(3)}</span></div>
+                        <div className="flex justify-between"><span>Shipping a gram, at cost (see Shipping)</span><span className="text-admin-text tabular-nums">+ ${calc.freightPerUnitUSD.toFixed(3)}</span></div>
+                        <div className="flex justify-between"><span>Price a gram, rounded up</span><span className="text-admin-text tabular-nums">${calc.suggestedRetailUSD.toFixed(2)}</span></div>
                       </div>}
                     </div>}
                   </>;
@@ -1625,7 +1656,8 @@ const ProductEditPanelImpl: React.FC<ProductEditPanelProps> = ({
             <TeaSection section="listed" title="Where it's listed">
               <StockListingReview key={`${activeAccountId}:${product.id}`}
                 product={product} entryId={sharedRecordId}
-                openRequested={openListingReview} onOpenHandled={onListingReviewOpened} returnTo={listingReturnTo}
+                openRequested={openListingReview || placePublish}
+                onOpenHandled={() => { setPlacePublish(false); onListingReviewOpened?.(); }} returnTo={listingReturnTo}
                 canList={canList} canPublish={canPublish} isOwner={isOwnerTier} problem={publicationProblem}
                 canShowWhileCountPending={canShowWhileCountPending}
                 applyWording={text => persistField(product.id, 'description', text)}
@@ -1636,17 +1668,14 @@ const ProductEditPanelImpl: React.FC<ProductEditPanelProps> = ({
                   await refreshCommerceQueries(panelQueryClient, undefined, { changedProductIds: [product.id] });
                 }}
               />
-              <TeaLine label="Purpose">
-                <div role="group" aria-label="Inventory purpose" className="flex flex-wrap justify-end gap-1.5">
-                  {(['working', 'sample', 'personal'] as const).map((purpose) => (
-                    <Button key={purpose} type="button" variant="chip" size="sm"
-                      aria-label={`${purpose[0].toUpperCase()}${purpose.slice(1)} purpose`}
-                      aria-pressed={effectivePurpose(product) === purpose}
-                      onClick={() => handleUpdate(product.id, 'inventoryPurpose', purpose)}>
-                      {purpose === 'working' ? 'Shop stock' : purpose === 'sample' ? 'Sample' : 'Personal'}
-                    </Button>
-                  ))}
-                </div>
+              <TeaLine label="Place">
+                <TeaPlaceSwitch product={product} count={onRecount ? trigger => onRecount(product, trigger) : undefined}
+                  write={async change => {
+                    if (change.field !== 'shownInShop' || onSaveField || onUpdate) return persistField(product.id, change.field, change.value);
+                    await api.products.updateShown(product.id, change.value);
+                    await refreshCommerceQueries(panelQueryClient, undefined, { changedProductIds: [product.id] });
+                  }}
+                  publish={async () => setPlacePublish(true)} />
               </TeaLine>
               <div className="tea-page-switches">
                 {([

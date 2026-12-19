@@ -1,5 +1,6 @@
 // Which approved Wisdom claims a shop listing may show, and in what order.
 // Contract: docs/_notes/tea-wisdom-claims.md, "What a listing may match on".
+import { isExtraDepth } from './depths';
 import type { PublicTeaReferencePage } from './types';
 import { wisdomPageHref } from '../../pages/wisdom/articleClaimUses';
 import {
@@ -14,6 +15,12 @@ import {
 
 /** Axes that never appear on a listing, whatever a ledger entry says. */
 const NEVER_ON_A_LISTING: ReadonlySet<ClaimAxis> = new Set(['maker_history', 'terminology']);
+/**
+ * Care sections (how to keep or brew a kind of tea) are never a tea's passage: they are about a fresh tea in
+ * general, not this one, and on an aged lot they read as wrong (Adrian, 2026-12-15: "Keeping Dancong" told
+ * to rest a fresh roast for months, on a 2006 tea). The composer tells a tea's years from its age bands.
+ */
+const CARE_SECTIONS: ReadonlySet<string> = new Set(['ageing', 'storage', 'keeping', 'brewing']);
 
 export const EMPTY_LISTING_PASSAGES: ListingPassages = Object.freeze({
   passages: Object.freeze([]) as readonly ListingPassage[],
@@ -108,7 +115,7 @@ const GRID_FIELD: Partial<Record<ClaimAxis, ListingPassage['gridField']>> = {
   process: 'type',
 };
 
-/** Where "Read more in Wisdom" goes for a claim. */
+/** Where a claim lives in Wisdom (read by the tea link map and composed entries; the listing itself shows no link). */
 export function wisdomHrefFor(claim: Pick<PublicClaim, 'axis' | 'pageId' | 'sectionKey'>): string {
   const anchor = `#${encodeURIComponent(claim.sectionKey)}`;
   const page = encodeURIComponent(claim.pageId);
@@ -176,6 +183,8 @@ export function resolveListingPassages(
   const candidates = live
     .filter(claim => claim.listingEligible && claim.axis !== 'named_tea_history'
       && !NEVER_ON_A_LISTING.has(claim.axis)
+      && !CARE_SECTIONS.has(claim.sectionKey)
+      && !isExtraDepth(claim.sectionKey)
       && LISTING_AXIS_ORDER.includes(claim.axis)
       && appliesTo(claim.appliesWhen, facts))
     .sort(compareForListing);
@@ -189,7 +198,7 @@ export function resolveListingPassages(
 
   // One style reference only: the most specific that applies (grade > place > type > form).
   const styleReferences = live
-    .filter(claim => claim.axis === 'sensory_observation' && appliesTo(claim.appliesWhen, facts))
+    .filter(claim => claim.axis === 'sensory_observation' && !isExtraDepth(claim.sectionKey) && appliesTo(claim.appliesWhen, facts))
     .sort((left, right) => (styleSpecificity(right) - styleSpecificity(left)) || codePointCompare(left.claimId, right.claimId))
     .slice(0, 1);
 

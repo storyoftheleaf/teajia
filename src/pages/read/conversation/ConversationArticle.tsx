@@ -29,8 +29,9 @@ import {
   allBlocks, photoCount, readingMinutes, shareCardFor, turnStarts,
 } from './spec';
 import './conversation.css';
-import { ConversationByline } from './Byline';
+import { BylineName, ConversationByline } from './Byline';
 import { GlossaryScope, TermStyle, storyTermLinker } from '../../../components/reader/GlossaryTerms';
+import { VideoEmbed } from '../../../components/shared/VideoEmbed';
 
 // ── Photographs ──────────────────────────────────────────────────────────────
 const Photo: React.FC<{ spec: ConversationSpec; shot: Shot; aspect?: string; fill?: boolean }> = ({ spec, shot, aspect = '4/5', fill }) => (
@@ -43,6 +44,26 @@ const Photo: React.FC<{ spec: ConversationSpec; shot: Shot; aspect?: string; fil
     defaultPhoto={{ url: spec.images + shot.file, x: shot.x, y: shot.y }}
   />
 );
+
+// ── Films ────────────────────────────────────────────────────────────────────
+/** The film a Watch button asked for, so that film starts where it sits in the story. */
+const FilmCtx = createContext<{ playing: string | null; watch: (video: string) => void }>({ playing: null, watch: () => {} });
+
+const prefersLessMotion = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
+/** One of their films, played in place, with a sentence of theirs from it underneath. */
+const Film: React.FC<{ block: Extract<Block, { kind: 'film' }> }> = ({ block }) => {
+  const { playing } = useContext(FilmCtx);
+  return (
+    <figure data-reveal="photo" className="tj-conv-figure tj-conv-film" id={`film-${block.video}`}>
+      <VideoEmbed videoId={block.video} title={block.name} play={playing === block.video} />
+      <figcaption className="tj-conv-caption tj-conv-film-caption">
+        <Rich field={block.id} text={block.text} as="span" />
+        <span className="tj-conv-film-name">{block.name}{block.length ? ` · ${block.length}` : ''}</span>
+      </figcaption>
+    </figure>
+  );
+};
 
 // ── Speakers ─────────────────────────────────────────────────────────────────
 type Speakers = { author: string; subject: string; starts: Set<string>; named: boolean };
@@ -149,6 +170,8 @@ const BlockView: React.FC<{ spec: ConversationSpec; block: Block | Block[] }> = 
           </div>
         </figure>
       );
+    case 'film':
+      return <Film block={b} />;
     case 'glyph':
       return (
         <section data-reveal="text" className="tj-conv-col">
@@ -197,32 +220,6 @@ function useCurrentPart(count: number): number {
   return current;
 }
 
-/**
- * While the reader moves down through the piece, the site's own menus step
- * back: the left rail fades nearly away and the phone's bottom bar slides out.
- * Any scroll up brings both back at once, and so does reaching the end, so the
- * menus are always one small gesture away. Only these pages do this; the
- * attribute is removed when the reader leaves.
- */
-function useQuietChrome() {
-  useEffect(() => {
-    const root = document.documentElement;
-    let lastY = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      const nearEnd = y + window.innerHeight > document.documentElement.scrollHeight - window.innerHeight * 1.2;
-      if (y < 400 || nearEnd || y < lastY - 6) delete root.dataset.tjReading;
-      else if (y > lastY + 6) root.dataset.tjReading = 'quiet';
-      lastY = y;
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      delete root.dataset.tjReading;
-    };
-  }, []);
-}
-
 // ── Cover and byline ─────────────────────────────────────────────────────────
 /** The hook in the story form, the dek otherwise: the words under the title on either cover. */
 const CoverWords: React.FC<{ spec: ConversationSpec }> = ({ spec }) => (spec.form === 'story' && spec.hook
@@ -250,6 +247,18 @@ const TypesetCover: React.FC<{ spec: ConversationSpec }> = ({ spec }) => (
   </header>
 );
 
+/** Watch, on the cover: takes the reader to the film in the story and plays it there. */
+const CoverWatch: React.FC<{ spec: ConversationSpec }> = ({ spec }) => {
+  const { watch } = useContext(FilmCtx);
+  const film = spec.coverFilm!;
+  return (
+    <button type="button" className="tj-conv-cover-watch tap-target" onClick={() => watch(film.video)}>
+      <span aria-hidden="true" className="tj-conv-cover-watch-mark">▶</span>
+      {film.label}
+    </button>
+  );
+};
+
 const Cover: React.FC<{ spec: ConversationSpec }> = ({ spec }) => (!spec.portrait ? <TypesetCover spec={spec} /> : (
   <header className="tj-cover-dissolve tj-conv-cover">
     <div className="tj-cover-photo tj-conv-cover-photo" style={{ background: 'linear-gradient(155deg,var(--tj-read-empty-from) 0%,var(--tj-read-bg) 80%)' }}>
@@ -273,6 +282,7 @@ const Cover: React.FC<{ spec: ConversationSpec }> = ({ spec }) => (!spec.portrai
             <EditableText field="dek-2" as="span" multiline>{spec.dek}</EditableText>
           </p>
         )}
+      {spec.coverFilm && <CoverWatch spec={spec} />}
     </div>
   </header>
 ));
@@ -322,7 +332,6 @@ const ConversationArticle: React.FC<{ spec: ConversationSpec }> = ({ spec }) => 
   const rootRef = useReveals([]);
   const progress = useReadingProgress();
   const current = useCurrentPart(spec.parts.length);
-  useQuietChrome();
   // The run of Adrian's telling that opens the piece joins his intro.
   const firstOther = spec.opening.findIndex((b) => b.kind !== 'n');
   const leadingTold = (firstOther === -1 ? spec.opening : spec.opening.slice(0, firstOther)) as Extract<Block, { kind: 'n' }>[];
@@ -334,6 +343,15 @@ const ConversationArticle: React.FC<{ spec: ConversationSpec }> = ({ spec }) => 
   // What the Share button puts on its card: the piece's own title, the line it
   // names, said by its subject, over the object it names.
   const share = useMemo<ReadShare>(() => shareCardFor(spec), [spec]);
+  const [playing, setPlaying] = useState<string | null>(null);
+  const films = useMemo(() => ({
+    playing,
+    watch: (video: string) => {
+      const el = document.getElementById(`film-${video}`);
+      if (el) { revealFrom(el); el.scrollIntoView({ behavior: prefersLessMotion() ? 'auto' : 'smooth', block: 'center' }); }
+      setPlaying(video);
+    },
+  }), [playing]);
   const fieldTermIds = useMemo(() => {
     if (spec.form !== 'story') return undefined;
     const linkText = storyTermLinker();
@@ -346,7 +364,7 @@ const ConversationArticle: React.FC<{ spec: ConversationSpec }> = ({ spec }) => 
     if (spec.hook) record('hook', spec.hook);
     record('intro-2', spec.intro);
     allBlocks(spec).forEach((block) => {
-      if (block.kind === 'q' || block.kind === 'a' || block.kind === 'n' || block.kind === 'line' || block.kind === 'on-photo') {
+      if (block.kind === 'q' || block.kind === 'a' || block.kind === 'n' || block.kind === 'line' || block.kind === 'on-photo' || block.kind === 'film') {
         record(block.id, block.text);
         if (block.kind === 'line' && block.follow) record(block.follow.id, block.follow.text);
       } else if (block.kind === 'photos' && block.caption) {
@@ -373,6 +391,7 @@ const ConversationArticle: React.FC<{ spec: ConversationSpec }> = ({ spec }) => 
     <StoryEditProvider slug={spec.slug}>
       <ReadShareContext.Provider value={share}>
       <SpeakerCtx.Provider value={speakers}>
+      <FilmCtx.Provider value={films}>
         <ImmersiveRoot rootRef={rootRef}>
           <Helmet><title>{spec.pageTitle}</title></Helmet>
           {/* Owner editing is switched off on these pieces (Adrian, 2026-09-30: "I won't
@@ -431,17 +450,35 @@ const ConversationArticle: React.FC<{ spec: ConversationSpec }> = ({ spec }) => 
             <PublishControl />
             <footer className="tj-conv-credit">
               {spec.credit.map((line) => <p key={line}>{line}</p>)}
-              <p className="tj-conv-credit-links">
-                {spec.author.links.map((l) => (l.href.startsWith('/')
-                  ? <Link key={l.href} to={l.href}>{l.label}</Link>
-                  : <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>))}
-              </p>
+              {spec.shop && spec.shop.length > 0 && (
+                <nav className="tj-conv-credit-links" aria-label="In the shop">
+                  {spec.shop.map((l) => <Link key={l.to} to={l.to}>{l.label}</Link>)}
+                </nav>
+              )}
+              {/* Who the piece is with and by, each under their own name: the
+                  person it is with opens their page, the author's links sit
+                  under the author's name (Adrian, 2026-12-16). */}
+              {spec.subject.href && (
+                <div className="tj-conv-credit-person" data-testid="credit-subject">
+                  <span className="tj-conv-byline-name"><BylineName person={spec.subject} /></span>
+                  <span className="tj-conv-credit-role">{spec.subject.role}</span>
+                </div>
+              )}
+              <div className="tj-conv-credit-person" data-testid="credit-author">
+                <span className="tj-conv-byline-name">{spec.author.name}</span>
+                <span className="tj-conv-credit-links">
+                  {spec.author.links.map((l) => (l.href.startsWith('/')
+                    ? <Link key={l.href} to={l.href}>{l.label}</Link>
+                    : <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>))}
+                </span>
+              </div>
             </footer>
 
             <MoreFooter links={spec.next} publishControl={false} />
           </article>
           </GlossaryScope>
         </ImmersiveRoot>
+      </FilmCtx.Provider>
       </SpeakerCtx.Provider>
       </ReadShareContext.Provider>
       <StoryEditorBar inBar />

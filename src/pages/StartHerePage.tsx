@@ -1,120 +1,187 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
+import { useStepParam } from '../hooks/useStepParam';
+import { motion, useReducedMotion } from 'framer-motion';
 import { LogoEmblem } from '../components/Logos/LogoEmblem';
+import { TYPOGRAPHY_CLASSES } from '../designTokens';
+import { OFFERINGS_FRONT, ROMAN_LOWER, WAY_COVER_PHOTO, START_WAYS, wayCardHeight, wayCardSpan, type StartWay } from './start/startWays';
+import { BandImage, CoverBand, TeaSpaceRoot } from '../components/teaSpace/TeaSpaceBands';
+import { useTeaSpaceRooms } from '../components/teaSpace/useTeaSpaceRooms';
+import { BAR_WORDS } from '../components/navSections';
+import { OFFERINGS_PATH } from '../lib/routes';
+import { mediaUrl } from '../lib/mediaUrl';
+import { PhotoCard, PHOTO_CARD_IMG } from '../components/shared/PhotoCard';
+import { teaSpacePath } from './teaHouses/teaSpacePath';
+import EditablePhoto from './read/EditablePhoto';
+import StoryEditorBar from './read/StoryEditorBar';
+import { StoryEditProvider, useLiveStoryEdit } from './read/storyEdit';
 
-interface Path {
-  label: string;
-  desc: string;
-  route: string;
-}
+/** One slot per photo file, so a photo dropped on a cover changes it wherever the page shows it. */
+const slotOf = (photo: string) => photo.replace(/^\//, '').replace(/\.[a-z]+$/, '');
+/** "50% 30%" as the frame's focal point. */
+const pointOf = (position?: string) => {
+  const [x, y] = (position ?? '').match(/[\d.]+(?=%)/g)?.map(Number) ?? [];
+  return { x: (x ?? 50) / 100, y: (y ?? 50) / 100 };
+};
 
-const PATHS: Path[] = [
-  {
-    label: 'Discover your tea',
-    desc: 'A few questions to find where you fit',
-    route: '/discover',
-  },
-  {
-    label: 'New to tea',
-    desc: 'Discover what tea really is',
-    route: '/read/lessons',
-  },
-  {
-    label: 'I have a practice',
-    desc: 'Deepen your knowledge and find your next tea',
-    route: '/shop',
-  },
-  {
-    label: 'I want to open a space',
-    desc: 'Get the infrastructure to build your tea house',
-    route: '/advise',
-  },
-  {
-    label: 'Tea for my business',
-    desc: 'Integrate tea into your hotel, studio, or retreat',
-    route: '/for-your-space',
-  },
-  {
-    label: 'Hosts & Professionals',
-    desc: 'Professional tools for sourcing, stock, and events',
-    route: '/admin',
-  },
-  {
-    label: 'The Magazine',
-    desc: 'Read, learn, and contribute to the conversation',
-    route: '/read',
-  },
-];
+/**
+ * Offerings, the section front at /offerings (Adrian, 2026-12-07: "offerings
+ * to not just what people can hire, but it can also be how people can engage
+ * with the site... the new to this start here type thing"). It is the Start
+ * Here page he chose from a clickable sketch (2026-11-29), now a bar word:
+ * his seven ways in, each a photograph. Choosing one opens its own space: the
+ * card's picture grows into the cover, and under it sit the real pages that
+ * way leads to. The open way lives in the address (?way=), so back and
+ * forward walk between the gathering and a space. /start leads here.
+ *
+ * The front opens on the work: the cover photograph is a space Teajia set up
+ * (Intaaya first, read from its tea space record), with its name leading to
+ * the space's own page.
+ */
 
-export const StartHerePage: React.FC = () => {
-  const navigate = useNavigate();
+/** A way's own address inside Offerings. */
+const wayPath = (id: string) => `${OFFERINGS_PATH}?way=${id}`;
+/** The cover when no work is shown. */
+const FALLBACK_COVER = '/start/open-a-space-cover.webp';
 
+const EASE = [0.2, 0.7, 0.1, 1] as const;
+const KICKER = 'label-caps text-tea-gold';
+const FOCUS = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50 focus-visible:ring-offset-2 focus-visible:ring-offset-tea-bg';
+
+/** A way's photograph. Editable on the way's own cover; on the gathering's cards (links) it only shows. */
+const Photo: React.FC<{ way: StartWay; className: string; imgClassName?: string; editable?: boolean }> = ({ way, className, imgClassName = '', editable = false }) => (
+  <motion.span layoutId={`start-photo-${way.id}`} className={`block overflow-hidden bg-tea-surface ${className}`} transition={{ duration: 0.85, ease: EASE }}>
+    <EditablePhoto slot={slotOf(way.photo)} alt={way.title} fill readOnly={!editable} placeholderBg="var(--tea-surface)"
+      defaultPhoto={{ url: way.photo, ...pointOf(way.position) }} imgClassName={`saturate-[.85] ${imgClassName}`} />
+  </motion.span>
+);
+
+const Gathering: React.FC<{ still: boolean }> = ({ still }) => {
+  const { work, settled } = useTeaSpaceRooms();
+  const shown = work.find(space => space.photos[0]);
   return (
-    <div className="min-h-screen flex flex-col items-center pb-nav-gap-lg">
-      <Helmet>
-        <title>Start Here · Teajia</title>
-        <meta name="description" content="Find your path into Teajia, whether you're new to tea, building a practice, or running a business." />
-      </Helmet>
+  <>
+  <CoverBand
+    short
+    kicker={OFFERINGS_FRONT.kicker}
+    title={BAR_WORDS.offerings}
+    lede={OFFERINGS_FRONT.lede}
+    media={shown
+      ? <BandImage src={mediaUrl(shown.photos[0])} alt={`${shown.name}, a tea space set up by Teajia`} position="50% 40%" eager testId="offerings-cover" />
+      : settled ? <BandImage src={FALLBACK_COVER} position="50% 45%" eager testId="offerings-cover" /> : <span />}
+    credit={shown && (
+      <Link to={teaSpacePath(shown.id)} data-testid="offerings-work">
+        {[shown.name, shown.area].filter(Boolean).join(' · ')}
+      </Link>
+    )}
+  />
+  <div className="mx-auto flex max-w-[1180px] flex-col items-center px-5 pt-10 sm:px-10 lg:pt-14">
+    <motion.div animate={still ? undefined : { rotate: 360 }} transition={{ duration: 80, ease: 'linear', repeat: Infinity }}>
+      <LogoEmblem size={44} color="var(--tea-gold)" />
+    </motion.div>
+    <h2 className="type-door-title mt-5 text-center text-tea-text" style={{ textWrap: 'balance' }}>{OFFERINGS_FRONT.ask}</h2>
 
-      {/* Header */}
-      <div className="flex flex-col items-center pt-12 pb-10 px-6 text-center max-w-2xl">
-        <LogoEmblem
-          size={48}
-          color="var(--tea-gold)"
-          className="opacity-70 mb-6"
-        />
-        <p className="label-caps text-tea-text-dim mb-3">Start here</p>
-        <h1 className="h1 mb-3">
-          Where would you like to begin?
-        </h1>
-        <p className="subtitle">
-          No tea masters here. Six ways in, choose the one that meets you where you are.
-        </p>
-      </div>
+    <nav aria-label="Ways in" className="mt-8 grid w-full grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {START_WAYS.map((way, index) => (
+        <motion.div
+          key={way.id}
+          className={wayCardSpan(index)}
+          initial={still ? false : { opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: EASE, delay: 0.15 + index * 0.07 }}
+        >
+          <PhotoCard
+            to={wayPath(way.id)}
+            heightClass={wayCardHeight(index)}
+            photo={<Photo way={way} className="absolute inset-0 -z-20" imgClassName={PHOTO_CARD_IMG} />}
+            numeral={ROMAN_LOWER[index]}
+            title={way.title}
+            line={way.line}
+          />
+        </motion.div>
+      ))}
+    </nav>
+  </div>
+  </>
+  );
+};
 
-      {/* Numbered steps list */}
-      <div className="w-full max-w-2xl px-4 grid grid-cols-1 md:grid-cols-2 gap-3">
-        {PATHS.map((path, idx) => (
-          <button
-            key={path.route}
-            onClick={() => navigate(path.route)}
-            className="group relative flex flex-col justify-between text-left bg-tea-surface border border-tea-border rounded-xl p-5 transition-colors duration-200 hover:border-tea-gold/40 hover:bg-tea-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50 focus-visible:ring-offset-1"
-            style={{ minHeight: '108px' }}
-          >
-            <div className="flex-1">
-              <p className="label-caps text-tea-readgold mb-2">
-                {String(idx + 1).padStart(2, '0')}
-              </p>
-              <p className="font-display text-ui-16 text-tea-text leading-snug mb-1.5" style={{ fontWeight: 400 }}>
-                {path.label}
-              </p>
-              <p className="font-body text-ui-13 text-tea-text-sec leading-relaxed">
-                {path.desc}
-              </p>
-            </div>
-            <div className="mt-3 flex justify-end">
-              <svg
-                width="14"
-                height="14"
-                viewBox="0 0 14 14"
-                fill="none"
-                className="text-tea-text-dim opacity-0 group-hover:opacity-60 -translate-x-1 group-hover:translate-x-0 transition-all duration-200"
-                aria-hidden="true"
-              >
-                <path
-                  d="M2 7h10M9 3.5L12.5 7 9 10.5"
-                  stroke="currentColor"
-                  strokeWidth="1.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-            </div>
-          </button>
+const Space: React.FC<{ way: StartWay; still: boolean }> = ({ way, still }) => {
+  // While Adrian edits the photos, a row is a plain box, so a tap on its picture edits it instead of leaving.
+  const editingPhotos = useLiveStoryEdit();
+  const Row = editingPhotos ? 'div' : Link;
+  const index = START_WAYS.indexOf(way);
+  const next = START_WAYS[(index + 1) % START_WAYS.length];
+  const rise = (step: number) => ({
+    initial: still ? false as const : { opacity: 0, y: 16 },
+    animate: { opacity: 1, y: 0 },
+    transition: { duration: 0.8, ease: EASE, delay: 0.45 + step * 0.09 },
+  });
+  return (
+    <div>
+      <section aria-labelledby="start-space-title" className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
+        <Photo way={way} editable className={`relative ${WAY_COVER_PHOTO}`} />
+        <div className="flex flex-col justify-center px-6 py-8 sm:px-10 lg:px-16 lg:py-10">
+          <motion.div {...rise(0)}>
+            <Link to={OFFERINGS_PATH} className={`label-caps tap-target !justify-start inline-flex items-center gap-3 text-tea-text-sec transition-colors duration-300 before:h-px before:w-6 before:bg-current before:transition-all before:duration-500 hover:text-tea-gold hover:before:w-10 ${FOCUS}`}>All ways in</Link>
+          </motion.div>
+          <motion.p {...rise(1)} className={`${KICKER} mt-5`}>{BAR_WORDS.offerings} · {ROMAN_LOWER[index]}</motion.p>
+          <motion.h1 {...rise(2)} id="start-space-title" className="type-door-title mt-3 text-tea-text" style={{ textWrap: 'balance' }}>{way.title}</motion.h1>
+          <motion.p {...rise(3)} className={`${TYPOGRAPHY_CLASSES.body} mt-3 max-w-[46ch] text-tea-text-sec`}>{way.lede}</motion.p>
+          <motion.div {...rise(4)} className="mt-6">
+            <Link to={way.to} className="btn-secondary">{way.action}</Link>
+          </motion.div>
+        </div>
+      </section>
+
+      <nav aria-label={way.title} className="mx-auto max-w-[1180px] px-6 pb-10 pt-6 sm:px-10">
+        {way.things.filter(thing => thing.open?.() ?? true).map((thing, step) => (
+          <motion.div key={thing.title} {...rise(5 + step)}>
+            <Row to={thing.to} className={`group grid grid-cols-[1.75rem_minmax(0,1fr)_6rem] items-center gap-x-3 border-b border-tea-border py-5 lg:grid-cols-[2.5rem_minmax(0,1fr)_9.5rem] lg:py-6 ${FOCUS}`}>
+              <span aria-hidden="true" className="font-display text-ui-18 italic text-tea-gold">{ROMAN_LOWER[step]}</span>
+              <span className="min-w-0">
+                <span className="type-door-title block text-tea-text transition-colors duration-300 group-hover:text-tea-gold">{thing.title}</span>
+                <span className="type-door-words mt-1 block break-words text-tea-text-sec">{thing.line}</span>
+              </span>
+              <span aria-hidden={editingPhotos ? undefined : true} className="relative block aspect-square w-full overflow-hidden bg-tea-surface lg:aspect-[4/3]">
+                <EditablePhoto slot={slotOf(thing.photo)} alt={thing.title} fill compact placeholderBg="var(--tea-surface)" defaultPhoto={{ url: thing.photo }}
+                  imgClassName="saturate-[.85] transition-transform duration-1000 ease-out group-hover:scale-110 motion-reduce:transform-none" />
+              </span>
+            </Row>
+          </motion.div>
         ))}
+      </nav>
+
+      <div className="bg-tea-elevated">
+        <div className="mx-auto flex max-w-[1180px] flex-wrap items-baseline justify-between gap-4 px-6 py-10 sm:px-10">
+          <span className={KICKER}>Or another way in</span>
+          <Link to={wayPath(next.id)} className={`type-door-title tap-target text-tea-text transition-colors duration-300 hover:text-tea-gold ${FOCUS}`}>{next.title}</Link>
+        </div>
       </div>
     </div>
+  );
+};
+
+export const StartHerePage: React.FC = () => {
+  const [wayId] = useStepParam('way');
+  const still = useReducedMotion() ?? false;
+  const way = START_WAYS.find(candidate => candidate.id === wayId) ?? null;
+
+  // A newly opened space starts at its cover, and the gathering at its top.
+  React.useLayoutEffect(() => { window.scrollTo(0, 0); }, [way]);
+
+  return (
+    <StoryEditProvider slug="start">
+    <TeaSpaceRoot testId="offerings-page" revealDeps={[way?.id]} padNav>
+      <Helmet>
+        <title>{way ? `${way.title} · ${BAR_WORDS.offerings} · Teajia` : `${BAR_WORDS.offerings} · Teajia`}</title>
+        <meta name="description" content="Find your path into Teajia, whether you're new to tea, building a practice, or running a business." />
+      </Helmet>
+      {way ? <Space key={way.id} way={way} still={still} /> : <Gathering key="gathering" still={still} />}
+    </TeaSpaceRoot>
+    <StoryEditorBar corner />
+    </StoryEditProvider>
   );
 };
 

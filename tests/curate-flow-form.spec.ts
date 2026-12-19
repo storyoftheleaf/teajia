@@ -20,9 +20,9 @@ test.describe('Curate Source form, default layout', () => {
   const button = (page: import('@playwright/test').Page, name: string) =>
     page.getByRole('button', { name, exact: true }).filter({ visible: true }).first();
 
-  // Considering, Selected and Passed on are one radio group.
-  const status = (page: import('@playwright/test').Page, name: string) =>
-    page.getByRole('radio', { name, exact: true }).filter({ visible: true }).first();
+  // The decision is one Reject and Want pair (the Curate redesign); neither lit is no answer yet.
+  const pair = (page: import('@playwright/test').Page) =>
+    page.getByRole('group', { name: 'Want or reject this tea' }).filter({ visible: true }).first();
 
   test('an unmatched tea name leaves the type control tappable', async ({ page }) => {
     await openCompass(page);
@@ -35,32 +35,34 @@ test.describe('Curate Source form, default layout', () => {
 
   test('with a price typed, capture and the decision are on the first screen', async ({ page }) => {
     await fill(page);
-    for (const name of ['Considering', 'Selected', 'Passed on']) {
-      await expect(status(page, name)).toBeInViewport({ ratio: 1 });
+    for (const name of ['Reject', 'Want']) {
+      await expect(pair(page).getByRole('button', { name, exact: true })).toBeInViewport({ ratio: 1 });
     }
-    for (const name of ['Draft supplier order', 'Record received sample']) {
+    for (const name of ['Draft supplier order', 'Sample']) {
       await expect(button(page, name)).toBeInViewport({ ratio: 1 });
     }
     await expect(page.getByRole('button', { name: 'Save tea', exact: true }).filter({ visible: true }).first()).toBeInViewport({ ratio: 1 });
     await expect(page.getByRole('button', { name: /photo/i }).filter({ visible: true }).first()).toBeInViewport({ ratio: 1 });
     await expect(page.getByRole('button', { name: /^Taste/ }).filter({ visible: true }).first()).toBeInViewport({ ratio: 1 });
-    await expect(page.getByPlaceholder('Impressions or vendor story…').filter({ visible: true })).toBeInViewport({ ratio: 1 });
+    await expect(button(page, 'Record a note')).toBeInViewport({ ratio: 1 });
   });
 
-  test('the decision comes after the tea and its notes box, with Save tea last', async ({ page }) => {
+  test('the decision comes after the tea and its notes, with Save tea last', async ({ page }) => {
     await fill(page);
     const y = async (locator: import('@playwright/test').Locator) => (await locator.boundingBox())!.y;
     const x = async (locator: import('@playwright/test').Locator) => (await locator.boundingBox())!.x;
     const name = await y(page.getByPlaceholder('Tea name').filter({ visible: true }));
-    const notes = await y(page.getByPlaceholder('Impressions or vendor story…').filter({ visible: true }));
-    const decision = await y(status(page, 'Considering'));
+    const notes = await y(button(page, 'Record a note'));
+    const decision = await y(pair(page));
     const buy = button(page, 'Draft supplier order');
     const done = page.getByRole('button', { name: 'Save tea', exact: true }).filter({ visible: true }).first();
     expect(name).toBeLessThan(notes);
     expect(notes).toBeLessThan(decision);
     expect(decision).toBeLessThan(await y(buy));
-    expect(await x(buy)).toBeLessThan(await x(button(page, 'Record received sample')));
-    expect(await x(button(page, 'Record received sample'))).toBeLessThan(await x(done));
+    // Taste, Sample and Order on one row, then Save on the last.
+    expect(await x(button(page, 'Taste'))).toBeLessThan(await x(button(page, 'Sample')));
+    expect(await x(button(page, 'Sample'))).toBeLessThan(await x(buy));
+    expect(await y(buy)).toBeLessThan(await y(done));
   });
 
   test('saving a tasting keeps the decision in place and the rating editable', async ({ page }) => {
@@ -72,7 +74,6 @@ test.describe('Curate Source form, default layout', () => {
     await page.getByRole('button', { name: 'Open your impression', exact: true }).click();
     await page.getByRole('button', { name: 'Love', exact: true }).click();
     await page.getByRole('button', { name: 'Leave tasting', exact: true }).click();
-    await page.getByRole('button', { name: 'Save and close', exact: true }).click();
 
     const rating = page.getByRole('radiogroup', { name: 'Quality rating' });
     await expect(rating).toBeVisible();
@@ -91,17 +92,15 @@ test.describe('Curate Source form, default layout', () => {
     await button(page, 'Love').click();
     await button(page, 'Rate 8 out of 10').click();
     await page.getByRole('button', { name: /^(Leave tasting|Close)$/ }).filter({ visible: true }).click();
-    await button(page, 'Save and close').click();
 
     const summary = page.getByTestId('curate-taste-button').filter({ visible: true });
-    await expect(summary.getByText('Tasting · 8/10', { exact: true })).toBeVisible();
+    await expect(summary.getByText('Tasting 8/10', { exact: true })).toBeVisible();
     await expect(page.getByRole('radiogroup', { name: 'Quality rating' }).filter({ visible: true })).toHaveCount(0);
     await expect(button(page, 'Save tea')).toBeInViewport();
-    await button(page, 'Choose preset weight').click();
-    await page.getByRole('dialog', { name: 'Quoted weight' }).getByRole('button', { name: '300 g', exact: true }).click();
+    // A weight is one tap on the slider's marks.
+    await button(page, '500 grams').click();
     // The typed weight, not the slider beside it that shares its name.
-    await expect(page.getByRole('spinbutton', { name: 'Grams', exact: true }).filter({ visible: true })).toHaveValue('300');
-    await expect(page.getByRole('dialog', { name: 'Quoted weight' })).toHaveCount(0);
+    await expect(page.getByRole('spinbutton', { name: 'Grams', exact: true }).filter({ visible: true })).toHaveValue('500');
     await page.screenshot({ path: info.outputPath('desktop-source.png') });
   });
 
@@ -111,9 +110,11 @@ test.describe('Curate Source form, default layout', () => {
     await expect(page.getByLabel('Purchase quantity').filter({ visible: true })).toBeInViewport();
   });
 
-  test('Record sample asks for the measured amount without a purchase form', async ({ page }) => {
+  test('Sample in hand needs no weight, offers the optional weighing, and no purchase form', async ({ page }) => {
     await fill(page);
-    await button(page, 'Record received sample').click();
+    await button(page, 'Sample').click();
+    await button(page, 'It is here').click();
+    await expect(page.getByText('Sample in hand. Taste it when you like; it never has to be weighed.').filter({ visible: true })).toBeVisible();
     const quantity = page.getByLabel('Received quantity').filter({ visible: true });
     await expect(quantity).toBeInViewport();
     await expect(quantity).toHaveValue('');

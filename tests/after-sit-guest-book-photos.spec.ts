@@ -103,7 +103,7 @@ test('Guest Book submits one consented entry, retries it in place, and withdraws
   await openGuestBook(page, state);
   const book = page.getByRole('region', { name: 'Guest Book', exact: true });
   const entry = book.getByRole('region', { name: 'Your Guest Book entry' });
-  const submit = entry.getByRole('button', { name: 'Send for review' });
+  const submit = entry.getByRole('button', { name: 'Send to the host' });
 
   await entry.getByLabel('Note (optional)').fill(note);
   await entry.getByLabel('Saved photo (optional)').selectOption(firstPhoto);
@@ -125,7 +125,8 @@ test('Guest Book submits one consented entry, retries it in place, and withdraws
   await entry.getByRole('button', { name: 'Edit entry' }).click();
   await expect(entry.getByLabel('Saved photo (optional)')).toHaveCount(0);
   await entry.getByRole('textbox', { name: 'Note', exact: true }).fill(note + ' Thank you.');
-  await entry.getByRole('checkbox', { name: /Share this entry with the host/ }).check();
+  // Without a new photo there is nothing to tick, and no small print: the button says where it goes.
+  await expect(entry.getByText(/Sending shares this entry with the host/)).toHaveCount(0);
   await submit.click();
   await expect(entry.getByRole('button', { name: 'Edit entry' })).toBeVisible();
   expect(state.submissions[2]).toEqual({ note: note + ' Thank you.', teaId: null, publicRecap: false });
@@ -135,7 +136,8 @@ test('Guest Book submits one consented entry, retries it in place, and withdraws
   state.note.status = 'included';
   state.grants[0].status = 'included';
   await page.reload();
-  await expect(page.getByText('Open the personal link from your host.', { exact: false })).toBeVisible();
+  // The thank-you link is held for this tab (afterSitAccess.ts), so a reload stays on the same sit.
+  await expect(book).toBeVisible();
   await page.goto(`/after-sit#${credential}`);
   const published = book.getByRole('list', { name: 'Entries from session guests' }).getByRole('listitem');
   await expect(published).toHaveCount(1);

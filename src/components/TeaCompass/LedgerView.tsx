@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import { Button } from '../shared/Button';
 import React, { useState, useMemo, useCallback, useRef, useEffect } from 'react';
 import { isoCurrencyCode } from '../../lib/currency';
@@ -6,6 +7,8 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { confirmPurchase, recordPurchase } from '../curate/placeOrder';
 import { useLibraryPurchases } from '../../lib/libraryPurchaseState';
+import { useCurateRedesign } from '../curate/curateRedesign';
+import { useArrivalStep } from '../curate/ArrivalReview';
 import { ensureCompassEncounterSaved } from '../../lib/teaCompassSync';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -32,6 +35,7 @@ import { useLedgerStore } from '../../lib/ledgerStore';
 import type { LedgerTransaction, LedgerLineItem } from '../../lib/ledgerStore';
 import type { Currency } from '../../admin/types';
 import { selectHasBundle, useAppStore } from '../../lib/store';
+import { orderTagIds, TAG_LIST_HREF, useTeaTagList } from '../curate/teaTagList';
 import { api } from '../../lib/api';
 import { compressImage } from '../../lib/imageCompressor';
 import { useRates } from '../../admin/hooks/useAdminData';
@@ -83,16 +87,30 @@ const LineItemRow: React.FC<{
   const [receiving, setReceiving] = useState(false);
   const [receiveError, setReceiveError] = useState('');
   const receivingRef = useRef(false);
+  // The redesign: a Receive with an arrival waiting for a yes opens the one
+  // arrival sheet on that line ("Nothing is approved unseen"); with none
+  // waiting it records the arrival, as today.
+  const redesign = useCurateRedesign();
+  const arrival = useArrivalStep();
+  const arrivalWaiting = !!item.compassEntryId && (purchases.receiptProposals ?? []).some(receipt => receipt.compass_entry_id === item.compassEntryId && receipt.status === 'pending');
+  const receiveTap = () => { if (redesign && item.compassEntryId && arrivalWaiting) arrival.open({ kind: 'tea', entryId: item.compassEntryId }); else void receive(); };
   const tx = useLedgerStore(s => s.transactions.find(transaction => transaction.id === txId));
-  const pendingReceipt = readOnly ? purchases.receiptProposals.find(receipt => receipt.status === 'pending'
-    && receipt.compass_entry_id === item.compassEntryId
-    && (receipt.idempotency_key === `order:${tx?.purchaseOrderId}:${item.compassEntryId}`
-      || receipt.idempotency_key === `ledger:${txId}:${item.compassEntryId}`)) : undefined;
-  const linkedReceipt = readOnly && tx?.purchaseOrderReceiptId
-    ? purchases.receipts.find(receipt => receipt.id === tx.purchaseOrderReceiptId && receipt.state !== 'cancelled')
+  const receiptId = readOnly ? tx?.purchaseOrderReceiptId : undefined;
+  const linkedReceipt = receiptId
+    ? purchases.receipts.find(receipt => receipt.id === receiptId && receipt.state !== 'cancelled')
     : undefined;
-  const incomingLine = item.productId ? linkedReceipt?.lines.find(line => item.purchaseReceiptLineId
-    ? line.id === item.purchaseReceiptLineId : line.product_id === item.productId) : undefined;
+  const { purchaseReceiptLineId, productId } = item;
+  // A saved line identifies the purchase even on older orders without a product ID.
+  const incomingLine = purchaseReceiptLineId
+    ? linkedReceipt?.lines.find(line => line.id === purchaseReceiptLineId)
+    : productId ? linkedReceipt?.lines.find(line => line.product_id === productId) : undefined;
+  const receiptLineUnavailable = Boolean(receiptId && (purchaseReceiptLineId || productId) && !incomingLine);
+  const pendingReceipt = readOnly && !receiptLineUnavailable
+    ? purchases.receiptProposals.find(receipt => receipt.status === 'pending'
+      && receipt.compass_entry_id === item.compassEntryId
+      && (receipt.idempotency_key === `order:${tx?.purchaseOrderId}:${item.compassEntryId}`
+        || receipt.idempotency_key === `ledger:${txId}:${item.compassEntryId}`))
+    : undefined;
   const incomingQuantity = incomingLine ? Math.max(0, incomingLine.expected_quantity - incomingLine.received_quantity - incomingLine.cancelled_quantity) : 0;
   const quantityToReceive = pendingReceipt?.quantity ?? incomingQuantity;
   const unitToReceive = pendingReceipt?.unit ?? incomingLine?.unit;
@@ -167,6 +185,7 @@ const LineItemRow: React.FC<{
       receiptEta: linkedReceipt?.eta,
     }) : undefined;
     const progress = !readOnly ? 'Draft'
+      : receiptLineUnavailable ? 'Receipt unavailable'
       : quantityToReceive > 0 ? (incomingLine?.received_quantity ? 'Part received' : 'Awaiting arrival')
       : incomingLine?.received_quantity ? 'Received' : 'Ordered';
     return (
@@ -209,7 +228,7 @@ const LineItemRow: React.FC<{
         </>}
         actions={<>
           <div className="min-w-0 flex-1 py-1.5 text-ui-11 text-tea-text-sec">
-            {readOnly && !incomingLine && receiptText && <p>{receiptText}</p>}
+            {readOnly && !incomingLine && !receiptLineUnavailable && receiptText && <p>{receiptText}</p>}
             {arrivalTiming && <p className="mt-0.5 text-tea-text-dim">{arrivalTiming}</p>}
             {quantityToReceive > 0 && checkingRoute && <p role="status">Checking receipt route…</p>}
             {quantityToReceive > 0 && routeUnavailable && canReceive && <p>Open the supplier order to check its receipt route.</p>}
@@ -218,7 +237,7 @@ const LineItemRow: React.FC<{
           {readOnly && canReceive && quantityToReceive > 0 && routedArrival && (
             <Link className="btn-primary tap-target" to={routedArrival.href}>{routedArrival.label}</Link>
           )}
-          {readOnly && canReceiveDirectly && quantityToReceive > 0 && <button type="button" disabled={receiving} onClick={() => void receive()} className="tap-target text-tea-text font-medium disabled:opacity-50">{receiving ? 'Recording arrival…' : `Receive ${quantityToReceive.toLocaleString()}${unitToReceive === 'g' ? 'g' : ' pieces'}`}</button>}
+          {readOnly && canReceiveDirectly && quantityToReceive > 0 && <button type="button" disabled={receiving} onClick={receiveTap} className="tap-target text-tea-text font-medium disabled:opacity-50">{receiving ? 'Recording arrival…' : `Receive ${quantityToReceive.toLocaleString()}${unitToReceive === 'g' ? 'g' : ' pieces'}`}</button>}
         </>}
       >
         {receiveError && <p role="alert" className="py-1 text-ui-12 text-tea-text-sec">{receiveError}</p>}
@@ -251,7 +270,7 @@ const LineItemRow: React.FC<{
             </p>
           )}
           {readOnly && receiptText && <p className="mt-1 text-ui-11 text-tea-text-sec">{receiptText}</p>}
-          {canReceiveDirectly && quantityToReceive > 0 && <button type="button" disabled={receiving} onClick={() => void receive()} className="mt-1 min-h-tap text-left text-ui-12 text-tea-gold disabled:opacity-50">{receiving ? 'Recording arrival…' : `Receive ${quantityToReceive.toLocaleString()}${unitToReceive === 'g' ? 'g' : ' pieces'}`}</button>}
+          {canReceiveDirectly && quantityToReceive > 0 && <button type="button" disabled={receiving} onClick={receiveTap} className="mt-1 min-h-tap text-left text-ui-12 text-tea-gold disabled:opacity-50">{receiving ? 'Recording arrival…' : `Receive ${quantityToReceive.toLocaleString()}${unitToReceive === 'g' ? 'g' : ' pieces'}`}</button>}
           {receiveError && <p role="alert" className="mt-1 text-ui-12 text-tea-text-sec">{receiveError}</p>}
           {(item.type || item.form || item.year) && (
             <p className="text-tea-text-dim text-ui-10 num mt-0.5">
@@ -485,7 +504,7 @@ const TransactionCard: React.FC<{
   const removeTransaction = useLedgerStore((s) => s.removeTransaction);
   const [justConfirmed, setJustConfirmed] = useState(false);
   const [pdfLoading, setPdfLoading] = useState(false);
-  const [showTagSheet, setShowTagSheet] = useState(false);
+  const navigate = useNavigate();
   const [showPurchaseActions, setShowPurchaseActions] = useState(false);
 
   const handleSharePdf = useCallback(async () => {
@@ -765,8 +784,10 @@ const TransactionCard: React.FC<{
         {showPurchaseActions && <>
           <TransactionPhotos txId={tx.id} photos={tx.photos || []} inOrderActions />
           {tx.items.some(item => item.compassEntryId) && <SheetOption label="Print tea tags" leading={<Tag size={17} aria-hidden="true" />} onSelect={() => {
+            // The order's teas join the one list of tags to print, and it opens.
             setShowPurchaseActions(false);
-            setShowTagSheet(true);
+            useTeaTagList.getState().add(useAppStore.getState().activeAccountId || 'guest', orderTagIds(tx));
+            navigate(TAG_LIST_HREF);
           }} />}
           {tx.items.length > 0 && <SheetOption label="Share as PDF" leading={<Share2 size={17} aria-hidden="true" />} onSelect={() => {
             setShowPurchaseActions(false);
@@ -778,18 +799,9 @@ const TransactionCard: React.FC<{
           }} />
         </>}
       </BottomSheet>
-
-      {/* Tag sheet overlay */}
-      {showTagSheet && (
-        <React.Suspense fallback={null}>
-          <LazyTeaTagSheet transaction={tx} onClose={() => setShowTagSheet(false)} />
-        </React.Suspense>
-      )}
     </div>
   );
 };
-
-const LazyTeaTagSheet = React.lazy(() => import('./TeaTagSheet'));
 
 // ─── Filter Tabs ────────────────────────────────────────────────────────────
 
@@ -815,6 +827,8 @@ export const LedgerView: React.FC<LedgerViewProps> = ({ embedded, onOpenEntry, s
   // All transactions expanded by default
   const [collapsedIds, setCollapsedIds] = useState<Set<string>>(new Set());
   const [filter, setFilter] = useState<LedgerFilter>('all');
+  // The redesign's question 7: Orders holds supplier orders only, with one way to start one.
+  const ordersOnly = !!useCurateRedesign()?.ordersOnly;
 
   const counts = useMemo(() => ({
     all: transactions.length,
@@ -850,8 +864,20 @@ export const LedgerView: React.FC<LedgerViewProps> = ({ embedded, onOpenEntry, s
     { value: 'all', label: 'All', count: counts.all },
     { value: 'draft', label: 'Drafts', count: counts.draft },
     { value: 'purchase', label: 'Purchases', count: counts.purchase },
-    { value: 'sale', label: 'Sales', count: counts.sale },
+    ...(ordersOnly ? [] : [{ value: 'sale' as const, label: 'Sales', count: counts.sale }]),
   ];
+
+  if (transactions.length === 0 && ordersOnly) {
+    return (
+      <div className="flex flex-col items-center justify-center gap-6 py-14 animate-[fadeIn_0.4s_ease-out]">
+        <p className="text-ui-13 text-tea-text-sec text-center">No orders yet. Tap Order on a tea.</p>
+        <button onClick={() => openPurchaseOrder()} className="btn-primary btn-primary-lg w-full max-w-xs flex">
+          <ShoppingBag size={14} />
+          Purchase Order Builder
+        </button>
+      </div>
+    );
+  }
 
   if (transactions.length === 0) {
     return (
@@ -940,8 +966,14 @@ export const LedgerView: React.FC<LedgerViewProps> = ({ embedded, onOpenEntry, s
         </AnimatePresence>
       </div>
 
+      {ordersOnly && <div className="pt-4 border-t border-tea-border lg:hidden">
+        <button onClick={() => openPurchaseOrder()} className="btn-primary btn-primary-lg w-full flex">
+          <ShoppingBag size={14} />
+          Purchase Order Builder
+        </button>
+      </div>}
       {/* Quick create buttons */}
-      <div className="flex flex-col gap-2 pt-4 border-t border-tea-border lg:hidden">
+      {!ordersOnly && <div className="flex flex-col gap-2 pt-4 border-t border-tea-border lg:hidden">
         <div className="flex gap-2">
           <button
             onClick={() => {
@@ -969,7 +1001,7 @@ export const LedgerView: React.FC<LedgerViewProps> = ({ embedded, onOpenEntry, s
           <ShoppingBag size={14} />
           Full Purchase Order Builder
         </button>
-      </div>
+      </div>}
     </div>
   );
 };

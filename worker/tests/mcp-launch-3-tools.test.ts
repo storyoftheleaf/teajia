@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import worker from '../src/index';
 import { sha256Hex } from '../src/inquiryDomain';
 import { SqliteD1, seedIdentity, signedToken } from './helpers/sqliteD1';
@@ -37,7 +37,7 @@ function run(path: string, bearer: string, method: string, body?: unknown, actor
       },
       batch: async (statements: { inner: ReturnType<SqliteD1['prepare']> }[]) => db.batch(statements.map(s => s.inner)),
     },
-    JWT_SECRET: SECRET,
+    JWT_SECRET: SECRET, RESEND_API_KEY: 'k', SENDER_EMAIL: 'tables@test.dev',
     FEW_HOSTS_OPEN: String(fewHosts),
     ANYONE_HOSTS_OPEN: String(anyoneHosts),
     PROVIDER_LIMITER: { limit: async () => ({ success: true }) },
@@ -122,7 +122,7 @@ beforeEach(async () => {
   guests('web');
 });
 
-afterEach(() => db.close());
+afterEach(() => { vi.unstubAllGlobals(); db.close(); });
 
 describe('Launch 3 MCP tools', () => {
   it.each([
@@ -167,6 +167,22 @@ describe('Launch 3 MCP tools', () => {
     expect(seatState('agent')).toEqual(seatState('web'));
     // A by-request table: the freed seat sends the waiting guest back to asking, never offers it (J13 finding 1).
     expect(seatState('agent')).toEqual([{ status: 'cancelled', offered: 0 }, { status: 'requested', offered: 0 }]);
+  });
+
+  it('emails the host when a guest gives a seat back over MCP, as the guest page does', async () => {
+    const sent: Array<{ to: string; subject: string }> = [];
+    vi.stubGlobal('fetch', async (url: string, init: RequestInit) => {
+      if (String(url).includes('resend')) sent.push(JSON.parse(String(init.body)));
+      return new Response('{}', { status: 200 });
+    });
+    const ticket = await preview('guest', 'release_my_seat', { attendee_id: 'seat-agent' });
+    expect(sent).toHaveLength(0);
+    await confirm('guest', 'release_my_seat', ticket);
+    await route('guest', '/api/rsvp/magic-web', 'PUT', { cancel: true });
+    expect(sent).toEqual([
+      expect.objectContaining({ to: 'host@test.dev', subject: 'guest gave back a seat at Tea table' }),
+      expect.objectContaining({ to: 'host@test.dev', subject: 'guest gave back a seat at Tea table' }),
+    ]);
   });
 
   it('lets an unapproved host release a confirmed guest with the same waiting list result as the route', async () => {

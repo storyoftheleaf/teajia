@@ -1,0 +1,345 @@
+/* The tea space bands (TeaSpaceBands.tsx). Sizes are the --fs-band-* and
+   --band-* tokens in src/styles/tokens.css; colours the --tj-read-* reader
+   palette, so light mode repaints. One hairline weight throughout. */
+
+/* The ground, type and cover live in teaSpaceCover.css, which a page's loading outline shares. */
+
+/* ── Bands ────────────────────────────────────────────────────────────── */
+.tsb-band { position: relative; border-top: 1px solid var(--tsb-hair); }
+.tsb-drawn,
+.tsb-media-drawn { background: linear-gradient(170deg, var(--tj-read-card-from), var(--tj-read-card-to)); }
+.tsb-band-in { padding-top: calc(var(--band-pad) * 0.78); padding-bottom: calc(var(--band-pad) * 0.78); }
+.tsb-centered { text-align: center; }
+.tsb-centered .tsb-line { margin-left: auto; margin-right: auto; }
+.tsb-dr-path { max-width: 640px; margin: 2.4em auto 0; }
+
+.tsb-split { display: grid; grid-template-columns: minmax(0, 1fr); }
+.tsb-words {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: calc(var(--band-pad) * 0.6) var(--band-gutter) calc(var(--band-pad) * 0.54);
+}
+.tsb-numbered { grid-template-columns: auto minmax(0, 1fr); column-gap: 0.3em; align-items: start; }
+.tsb-numeral {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: var(--fs-band-numeral);
+  line-height: 0.78;
+  color: var(--tsb-gold);
+  padding-right: 0.12em;
+}
+.tsb-media { position: relative; overflow: hidden; }
+.tsb-media-photo { height: var(--band-photo-h); }
+.tsb-media-drawn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 1px solid var(--tsb-hair);
+  padding: calc(var(--band-pad) * 0.6) var(--band-gutter);
+}
+.tsb-drawing { width: 100%; max-width: 420px; }
+.tsb-drawing-wide { max-width: 560px; }
+.tsb-drawing-small { max-width: 200px; }
+
+/* ── Lists ────────────────────────────────────────────────────────────── */
+.tsb-list { list-style: none; margin: 1.6em 0 0; padding: 0; border-top: 1px solid var(--tsb-hair); }
+.tsb-list li {
+  padding: 0.95em 0;
+  border-bottom: 1px solid var(--tsb-hair);
+  font-family: var(--font-body);
+  font-size: var(--fs-band-body);
+  line-height: var(--lh-band-list);
+  color: var(--tj-read-taupe);
+}
+.tsb-list li.tsb-list-numbered { display: grid; grid-template-columns: 2.2em minmax(0, 1fr); align-items: baseline; }
+.tsb-list-n {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--fs-ui-24);
+  line-height: 1em;
+  color: var(--tsb-gold);
+}
+
+.tsb-way-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-band-row);
+  line-height: var(--lh-band-heading);
+  color: var(--tj-read-cream);
+  margin: 0;
+}
+
+/* ── Doors (BandDoors): picture cards, the whole card the link ───────── */
+.tsb-doors {
+  list-style: none;
+  margin: 1.8em 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 2.2em 1.6em;
+}
+.tsb-door { display: block; color: inherit; text-decoration: none; }
+.tsb-door:focus-visible { outline: 1px solid var(--tsb-gold); outline-offset: 6px; }
+.tsb-door-pic {
+  position: relative;
+  display: block;
+  height: var(--band-door-h);
+  overflow: hidden;
+  border: 1px solid var(--tsb-hair);
+}
+.tsb-door-pic img {
+  filter: saturate(0.85);
+  transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.tsb-door:hover .tsb-door-pic img { transform: scale(1.03); }
+.tsb-door-drawn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(170deg, var(--tj-read-card-from), var(--tj-read-card-to));
+}
+.tsb-door-drawing { display: flex; align-items: center; justify-content: center; inline-size: 72%; block-size: 62%; }
+.tsb-door-drawing > .tsb-dr { inline-size: 100%; block-size: 100%; }
+.tsb-door-title {
+  display: block;
+  margin-top: 0.8em;
+  font-family: var(--font-display);
+  font-size: var(--fs-band-door);
+  line-height: var(--lh-band-heading);
+  color: var(--tj-read-cream);
+  transition: color 600ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.tsb-door:hover .tsb-door-title { color: var(--tsb-gold-lt); }
+
+/* ── Rows (BandRows): short records between hairlines ─────────────────── */
+.tsb-rows { list-style: none; margin: 1.6em 0 0; padding: 0; border-top: 1px solid var(--tsb-hair); }
+.tsb-rows > li { padding-block: 1.1em; padding-inline: 0; border-bottom: 1px solid var(--tsb-hair); }
+.tsb-names {
+  list-style: none;
+  margin: 0.5em 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em 1.6em;
+  font-family: var(--font-body);
+  font-size: var(--fs-band-body);
+  line-height: var(--lh-band-list);
+  color: var(--tj-read-taupe);
+}
+.tsb-meta {
+  font-family: var(--font-body);
+  font-size: var(--fs-band-body);
+  line-height: var(--lh-band-list);
+  color: var(--tj-read-taupe);
+  margin: 0.3em 0 0;
+}
+.tsb-meta a { color: inherit; text-decoration: underline; text-decoration-color: var(--tsb-hair); text-underline-offset: 4px; }
+.tsb-meta a:hover { color: var(--tj-read-cream); }
+.tsb-way-title a { color: inherit; text-decoration: none; }
+.tsb-way-title a:hover { color: var(--tsb-gold-lt); }
+.tsb-dim { color: var(--tj-read-dim); }
+
+/* ── Drawings: one stroke, crisp at any size ──────────────────────────── */
+.tsb-dr {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke: var(--tsb-gold);
+  stroke-width: 1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+  shape-rendering: geometricPrecision;
+}
+.tsb-dr * { vector-effect: non-scaling-stroke; }
+.tsb-dr .tsb-dash { stroke-dasharray: 2.5 3.5; opacity: 0.75; }
+.tsb-dr .tsb-node { fill: var(--tj-read-card-to); }
+.tsb-dr text {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--fs-ui-15);
+  fill: var(--tsb-gold-lt);
+  stroke: none;
+}
+.tsb-glyph { width: 34px; }
+.tsb-plans {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2em 2.4em;
+  width: 100%;
+  max-width: 420px;
+}
+.tsb-plan > .tsb-dr { padding: 0 6%; box-sizing: border-box; }
+.tsb-plan-label {
+  font-family: var(--font-sans);
+  font-size: var(--fs-ui-11);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--tsb-gold);
+  text-align: center;
+  margin-top: 0.9em;
+}
+
+/* ── Closing action ───────────────────────────────────────────────────── */
+.tsb-action { overflow: hidden; background: var(--tj-read-bg); }
+.tsb-action-photo,
+.tsb-action-shade { position: absolute; left: 0; right: 0; top: 0; height: var(--band-action-h); }
+.tsb-action-shade {
+  pointer-events: none;
+  background: linear-gradient(0deg,
+    var(--tj-read-bg) 0%,
+    rgb(var(--tj-read-bg-rgb) / 0.58) 26%,
+    rgb(var(--tj-read-bg-rgb) / 0.02) 56%,
+    rgb(var(--tj-read-bg-rgb) / 0.16) 100%);
+}
+.tsb-action-corner {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--band-pad) * 0.4);
+  right: var(--band-gutter);
+  width: 74px;
+  pointer-events: none;
+}
+.tsb-action-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+  min-height: var(--band-action-h);
+  padding-bottom: calc(var(--band-pad) * 0.6);
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+}
+.tsb-action-control { cursor: pointer; }
+.tsb-action-control:focus-visible { outline: 1px solid var(--tsb-gold); outline-offset: -12px; }
+.tsb-action-title {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--fs-band-action);
+  line-height: 0.98;
+  color: var(--tj-read-cream);
+  margin-top: 0.36em;
+}
+.tsb-action-title .tsb-gi { transition: color 600ms cubic-bezier(0.16, 1, 0.3, 1); }
+.tsb-action-control:hover .tsb-gi { color: var(--tsb-gold-lt); }
+.tsb-action-line {
+  display: block;
+  font-family: var(--font-body);
+  font-style: italic;
+  font-size: var(--fs-band-body);
+  line-height: var(--lh-band-lede);
+  color: var(--tj-read-taupe);
+  margin-top: 1.1em;
+  max-width: 26em;
+}
+.tsb-action-more { position: relative; z-index: 1; padding-bottom: var(--band-pad); }
+
+/* A tea space read top to bottom (TeaSpacePage, round five): each part's
+   photographs under its words, edge to edge on a phone. */
+.tsp-walk-photos {
+  margin: var(--space-6) calc(16px - var(--band-gutter)) 0;
+}
+@media (min-width: 768px) {
+  .tsp-walk-photos { margin: var(--space-6) 0 0; max-width: 48rem; }
+}
+
+/* The sits held at a space (TeaSpacePage "Sits here"): the Tea table's own pieces, the first with no gap above. */
+.tsp-sits { margin-top: var(--space-6); max-width: 48rem; }
+.tsp-sits > :first-child { padding-top: 0; }
+
+/* A tea space's other photographs (TeaSpacePage): two across on a phone, three on desktop. */
+.tsp-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tsp-gallery li { aspect-ratio: 4 / 5; overflow: hidden; background: transparent; }
+/* Two across on a phone: an odd count opens with one wide photograph, so no cell is left empty. */
+@media (max-width: 899px) {
+  /* A room is its photograph first on a phone, then its words. */
+  .tsb-split-photo-first > .tsb-media { order: -1; }
+  .tsp-gallery li:first-child:nth-last-child(odd) { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+}
+
+/* Whose space it is and Host here, side by side on desktop, one band. */
+.tsp-people { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(var(--band-pad) * 0.5) var(--band-gutter); }
+.tsp-people .tsb-heading { margin-top: 0.4em; }
+.tsp-gallery-photo { position: relative; }
+/* The owner's Edit photo button, over the photograph it edits. */
+.tsp-photo-edit { position: absolute; z-index: 3; top: var(--space-3); right: var(--space-3); }
+
+/* The owner writes on the page itself (TeaSpacePage): the same type, a faint
+   hairline under each line so it reads as writable, nothing boxed. */
+.tsp-edit, .tsp-edit-lede {
+  display: block;
+  inline-size: 100%;
+  margin: 0;
+  padding: 0 0 0.2em;
+  border: 0;
+  border-block-end: 1px dashed currentColor;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  resize: none;
+  overflow: hidden;
+}
+.tsp-edit:focus, .tsp-edit-lede:focus { outline: none; border-block-end-style: solid; border-block-end-color: var(--tea-gold); }
+.tsp-edit::placeholder, .tsp-edit-lede::placeholder { color: inherit; opacity: 0.55; }
+.tsp-owner-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding-block: var(--space-2);
+  border-block-end: 1px solid var(--tea-border);
+}
+.tsp-edit-photo { position: relative; }
+.tsp-edit-photo-tools {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  background: var(--tea-bg);
+}
+.tsp-gallery .tsb-img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+
+/* ── Desktop: each split band halves, sides swap band by band ─────────── */
+@media (min-width: 900px) {
+  .tsb-split { grid-template-columns: 1fr 1fr; min-height: var(--band-split-h); }
+  .tsb-run > .tsb-split:nth-child(odd) > .tsb-media { order: -1; border-right: 1px solid var(--tsb-hair); }
+  .tsb-run > .tsb-split:nth-child(even) > .tsb-media { border-left: 1px solid var(--tsb-hair); }
+  .tsb-media-photo { height: auto; }
+  .tsb-media-drawn { border-top: 0; }
+  .tsb-words {
+    align-content: center;
+    padding: var(--band-pad) calc(var(--band-gutter) * 0.9);
+  }
+  .tsb-words-in { max-width: 30rem; }
+  .tsb-action-corner { width: 110px; }
+  .tsp-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tsp-gallery li:only-child { grid-column: 1 / -1; aspect-ratio: 2 / 1; }
+  .tsp-gallery:has(> li:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tsp-people { grid-template-columns: 1fr 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tsb-action-title .tsb-gi { transition: none; }
+  .tsb-door-pic img, .tsb-door-title { transition: none; }
+  .tsb-door:hover .tsb-door-pic img { transform: none; }
+}

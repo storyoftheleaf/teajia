@@ -5,24 +5,23 @@ const CART_ITEM = { id: 'compass-tea-1', name: '1998 Dong Ding', chineseName: '�
 
 test.describe('Sample workflows remain reachable outside the capture method row', () => {
   test.afterEach(async ({ page }) => expectNoUnhandledCompassApi(page));
-  test('opens the contextual empty Sample list from Source and restores focus', async ({ page }) => {
+  test('an empty Sample list has no header button and still opens from its address', async ({ page }) => {
     await installCompassHarness(page);
     await openCompass(page);
-    const trigger = page.getByRole('button', { name: 'Sample list (0)' }).first();
-    await trigger.click();
+    // The pill shows only while the list has teas in it (Adrian, 2026-11-29).
+    await expect(page.getByRole('button', { name: /^Sample list \(/ })).toHaveCount(0);
+    await page.goto('/admin/compass?sampleOrder=open', { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('dialog', { name: 'Samples workspace' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Sample list', exact: true })).toBeVisible();
+    // One Samples sheet (the redesign's Q8): the list on top, its batches under it.
+    await expect(page.getByRole('heading', { name: 'Samples', exact: true })).toBeVisible();
+    await expect(page.getByRole('dialog', { name: 'Samples workspace' }).getByText('Sample batches', { exact: true })).toBeVisible();
     await expect(page.getByText('Your Sample list is empty', { exact: true }).filter({ visible: true })).toBeVisible();
     await page.getByRole('button', { name: 'Capture tea' }).click();
     await expect(page.getByRole('dialog', { name: 'Samples workspace' })).toBeHidden();
     await expect(page.getByPlaceholder('Tea name').filter({ visible: true })).toBeFocused();
-    await trigger.click();
+    await page.goto('/admin/compass?sampleOrder=open', { waitUntil: 'domcontentloaded' });
     await page.getByRole('button', { name: 'Browse Library' }).click();
     await expect(page.getByRole('tab', { name: 'Library', exact: true })).toHaveAttribute('aria-selected', 'true');
-    await page.getByRole('tab', { name: 'Source', exact: true }).click();
-    await trigger.click();
-    await page.getByRole('button', { name: 'Close Samples workspace' }).click();
-    await expect(trigger).toBeFocused();
   });
 
   test('/admin/samples and linked set query open visible sample management UI', async ({ page }) => {
@@ -32,8 +31,8 @@ test.describe('Sample workflows remain reachable outside the capture method row'
     await page.getByRole('button', { name: 'Save as sample batch' }).click();
     const setId = await page.evaluate(() => JSON.parse(localStorage.getItem('teajia-samples') || '{}').state.sampleSets[0].id);
     await page.goto(`/admin/samples?set=${encodeURIComponent(setId)}`);
+    // A link to a batch opens that batch in the Samples sheet.
     await expect(page.getByRole('dialog', { name: 'Samples workspace' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Sample batches' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Batch details' })).toBeVisible();
     await page.getByRole('button', { name: 'Close Samples workspace' }).click();
     await expect(page.getByRole('dialog', { name: 'Samples workspace' })).toBeHidden();
@@ -45,7 +44,6 @@ test.describe('Sample workflows remain reachable outside the capture method row'
     await openCompass(page);
     await page.getByRole('button', { name: 'Sample list (1)' }).first().click();
     await page.getByRole('button', { name: 'Save as sample batch' }).click();
-    await page.getByRole('button', { name: 'View Sample batches' }).click();
     await page.getByRole('dialog', { name: 'Samples workspace' }).getByRole('button', { name: /Sample list —/ }).click();
     const labels = page.getByRole('button', { name: 'Print labels' });
     await labels.click();
@@ -99,8 +97,8 @@ test.describe('Sample workflows remain reachable outside the capture method row'
     await page.getByRole('tab', { name: 'Library', exact: true }).click();
     await page.getByRole('button', { name: /To taste/ }).click();
     await page.getByRole('button', { name: 'Library Click Batch' }).click();
+    // A link to a batch opens that batch in the Samples sheet.
     await expect(page.getByRole('dialog', { name: 'Samples workspace' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Sample batches' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Batch details' })).toBeVisible();
     await page.getByRole('button', { name: 'Close Samples workspace' }).click();
     await expect(page.getByRole('dialog', { name: 'Samples workspace' })).toBeHidden();
@@ -128,7 +126,7 @@ test.describe('Sample workflows remain reachable outside the capture method row'
 
     await page.goto('/admin/samples', { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('dialog', { name: 'Samples workspace' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Sample batches' })).toBeVisible();
+    await expect(page.getByRole('dialog', { name: 'Samples workspace' }).getByText('Sample batches', { exact: true })).toBeVisible();
   });
 
   test('saving a sample list links the same requested batch into the Library tasting queue', async ({ page }, testInfo) => {
@@ -143,11 +141,10 @@ test.describe('Sample workflows remain reachable outside the capture method row'
     await page.getByRole('button', { name: 'Close Samples workspace' }).click();
     await page.getByRole('tab', { name: 'Library', exact: true }).click();
     await page.getByRole('button', { name: /To taste/ }).click();
-    // The tea joins the tasting queue; its sample state rides in the card's Choose
-    // title since the 2026-10-25 card (the card itself reads Chosen / Choose).
+    // The tea joins the tasting queue; its sample state is the quiet line under the card's Reject and Want.
     const card = page.getByTestId('library-entry-compass-tea-1').filter({ visible: true });
     await expect(card).toBeVisible();
-    await expect(card.locator('.library-ribbon-sample')).toHaveAttribute('title', /Sample requested/);
+    await expect(card.getByTestId('library-card-pair')).toContainText('Sample requested');
     const setName = await page.evaluate(async () => {
       // @ts-expect-error Vite source modules are available in Playwright.
       const { useTeaCompassStore } = await import('/src/lib/teaCompassStore.ts');
@@ -155,11 +152,10 @@ test.describe('Sample workflows remain reachable outside the capture method row'
       return { setId: linked.sampleSetId, decision: linked.decision, verdict: linked.verdict, status: linked.status };
     });
     expect(setName).toMatchObject({ decision: 'selected', verdict: 'love', status: 'noted' });
-    // The batch is opened from Curate's own Sample list, the card no longer links it:
-    // Sample list, then its batches, then this batch.
-    await page.getByRole('button', { name: /^Sample list \(/ }).first().click();
+    // The batch is opened from Curate's one Samples sheet: its pill stays while
+    // a batch is kept, even with the list empty, and the batches sit under the list.
+    await page.getByRole('button', { name: 'Sample list (0)' }).first().click();
     await expect(page.getByRole('dialog', { name: 'Samples workspace' })).toBeVisible();
-    await page.getByRole('button', { name: 'View Sample batches' }).click();
     await page.getByRole('dialog', { name: 'Samples workspace' }).getByRole('button', { name: /^Sample list — / }).click();
     await expect(page.getByRole('button', { name: 'Batch details' })).toBeVisible();
     const status = page.locator('button[title="Click to change status"]').filter({ visible: true });
@@ -295,7 +291,6 @@ test.describe('Sample workflows remain reachable outside the capture method row'
     expect(historical, 'Saved sample must remain available to the historical sample tools').toMatchObject({
       name: '1998 Dong Ding', chineseName: '凍頂', type: 'Oolong', compassEntryId: 'compass-tea-1', tastings: [],
     });
-    await page.getByRole('button', { name: 'View Sample batches' }).click();
     await page.getByRole('dialog', { name: 'Samples workspace' }).getByRole('button', { name: /Sample list —/ }).click();
     await page.getByRole('button', { name: 'Open in Curate to taste' }).click();
     await expect(page).toHaveURL(/\/admin\/compass\?entry=compass-tea-1/);
@@ -306,8 +301,7 @@ test.describe('Sample workflows remain reachable outside the capture method row'
     await openCompass(page);
     await page.getByRole('button', { name: 'Sample list (1)' }).first().click();
     await page.getByRole('button', { name: 'Save as sample batch' }).click();
-    await page.getByRole('button', { name: 'View Sample batches' }).click();
-    await expect(page.getByRole('heading', { name: 'Sample batches', exact: true })).toBeVisible();
+    await expect(page.getByRole('dialog', { name: 'Samples workspace' }).getByText('Sample batches', { exact: true })).toBeVisible();
     await page.getByRole('dialog', { name: 'Samples workspace' }).getByRole('button', { name: /Sample list —/ }).click();
     await page.getByRole('button', { name: 'Batch details' }).click();
     await expect(page.getByRole('button', { name: 'Sourcing', exact: true })).toBeVisible();

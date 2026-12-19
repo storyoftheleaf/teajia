@@ -114,10 +114,14 @@ export function AskAboutATea({ onAsk }: { onAsk: () => void }) {
   const { isAuthenticated } = useAuth();
   const location = useLocation();
   if (!isAuthenticated) {
+    // Before sign-in, one line says what asking does (home board, deepen-3).
     return (
-      <Link to={authPagePath('signin', `${location.pathname}?ask=1`)} className="btn-secondary btn-sm tap-target" data-testid="know-this-tea-ask">
-        Ask about a tea
-      </Link>
+      <>
+        <Link to={authPagePath('signin', `${location.pathname}?ask=1`)} className="btn-secondary btn-sm tap-target" data-testid="know-this-tea-ask">
+          Ask about a tea
+        </Link>
+        <span className="text-ui-13 text-tea-text-sec">Send a photo of a tea you can't name, and the people here help name it.</span>
+      </>
     );
   }
   return (

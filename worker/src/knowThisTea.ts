@@ -6,7 +6,7 @@
  * A signed-in person puts one photograph of a tea they cannot name on the
  * table, with a line about where they got it. It sits in the table's time
  * order like every other piece (teaTable.ts reads it through
- * readTableQuestions), and is never held or kept: those tables name their
+ * tableQuestionsRead), and is never held or kept: those tables name their
  * kinds, and a question is not one of them.
  *
  * Privacy, the whole of it:
@@ -26,7 +26,7 @@
  * served by /api/media only while the question is on the table (familyMedia.ts).
  */
 import { checkPhoto, sameShape } from './familyRoutes';
-import { isTeaTablePlatformOwner } from './teaTable';
+import { isTeaTablePlatformOwner, type TableRead } from './teaTable';
 import { QUESTION_PHOTO_KEY_PREFIX } from './familyMedia';
 import { teaTableOpen } from '../../src/lib/teaTable';
 import { KNOW_THIS_TEA_LIMITS, KNOW_THIS_TEA_MOST, knowThisTeaOpen } from '../../src/lib/knowThisTea';
@@ -143,8 +143,8 @@ function toQuestion(row: QuestionRow): TeaTableQuestion {
 
 // ── Reading ─────────────────────────────────────────────────────────────────
 
-/** Questions on the table, newest first, for teaTable.ts to merge into its time order. */
-export async function readTableQuestions(db: D1Database, filter: { before?: { at: string; key: string | null } | null; limit: number }): Promise<TeaTableQuestion[]> {
+/** Questions on the table, newest first, as a read teaTable.ts sends in its one batch and merges into its time order. */
+export function tableQuestionsRead(db: D1Database, filter: { before?: { at: string; key: string | null } | null; limit: number }): TableRead<TeaTableQuestion> {
   const binds: unknown[] = [];
   let before = '';
   // The Tea Table's cursor (teaTable.ts, TeaTableCursor): older moments, and at the same moment a lower key.
@@ -152,10 +152,10 @@ export async function readTableQuestions(db: D1Database, filter: { before?: { at
     before = " AND (datetime(q.asked_at) < datetime(?) OR (datetime(q.asked_at) = datetime(?) AND ('question:' || q.id) < ?))";
     binds.push(filter.before.at, filter.before.at, filter.before.key);
   } else if (filter.before) { before = ' AND datetime(q.asked_at) < datetime(?)'; binds.push(filter.before.at); }
-  const { results } = await db.prepare(
+  const statement = db.prepare(
     `${QUESTION_SELECT} WHERE ${QUESTION_SHOWING}${before} ORDER BY datetime(q.asked_at) DESC, ('question:' || q.id) DESC LIMIT ?`,
-  ).bind(...binds, filter.limit).all<QuestionRow>();
-  return (results ?? []).map(toQuestion);
+  ).bind(...binds, filter.limit);
+  return { statement, pieces: rows => (rows as QuestionRow[]).map(toQuestion) };
 }
 
 async function readQuestionRow(db: D1Database, id: string): Promise<QuestionRow | null> {

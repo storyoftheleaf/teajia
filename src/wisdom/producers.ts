@@ -34,12 +34,14 @@ function containsWholeToken(candidate: string, key: string): boolean {
 
 interface Named { name: string; chineseName?: string; altNames: string[] }
 
+/** Every name an entry answers to: its name, Chinese name and alternates. */
+export const aliasesOf = (entry: { name: string; chineseName?: string; altNames?: readonly string[] }): string[] =>
+  [entry.name, entry.chineseName, ...(entry.altNames ?? [])].filter((alias): alias is string => Boolean(alias?.trim()));
+
 /** One alias index shape, reused for all three entities rather than written three times. */
 function buildIndex<T extends Named>(entries: T[]): Array<{ key: string; entry: T }> {
   return entries
-    .flatMap(entry => [entry.name, entry.chineseName, ...entry.altNames]
-      .filter((alias): alias is string => Boolean(alias))
-      .map(alias => ({ key: matchKey(alias), entry })))
+    .flatMap(entry => aliasesOf(entry).map(alias => ({ key: matchKey(alias), entry })))
     .filter(alias => longEnough(alias.key))
     .sort((left, right) => right.key.length - left.key.length);
 }

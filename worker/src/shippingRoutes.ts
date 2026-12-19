@@ -81,6 +81,18 @@ export async function learnFromBills(db: D1Database, accountId: string, mode: Ro
   return { bills: same.length, per_kg: Math.round((total / weight) * 100) / 100, currency: money };
 }
 
+/** One freight bill as recorded (curate_freight_costs), newest first, for the logistics map. */
+export interface FreightBillRow { leg: string; mode: string | null; total_amount: number; currency: string; weight_kg: number | null; transit_days: number | null; observed_on: string }
+
+/** The account's recent freight bills: what each leg actually cost, and how long it took when that was said. */
+export async function listFreightBills(db: D1Database, accountId: string): Promise<FreightBillRow[]> {
+  const { results } = await db.prepare(
+    `SELECT leg, mode, total_amount, currency, weight_kg, transit_days, observed_on FROM curate_freight_costs
+      WHERE account_id = ? ORDER BY observed_on DESC, created_at DESC LIMIT 50`,
+  ).bind(accountId).all<FreightBillRow>();
+  return results ?? [];
+}
+
 export async function saveRoute(db: D1Database, accountId: string, id: string | null, body: Record<string, unknown>): Promise<ShippingRouteRow> {
   let fields = routeFields(body, id !== null);
   if (id) {

@@ -13,10 +13,10 @@ import type { PublicProduct } from '../types';
  * almost every reader sees. The endpoint differs between the two paths; the
  * shape it returns does not.
  */
-export const usePublicProducts = (enabled = true) => {
+export const usePublicProducts = (enabled: boolean | 'cached' = true) => {
   return useQuery({
     queryKey: ['products', 'public'],
-    enabled,
+    enabled: enabled === 'cached' ? query => query.state.data !== undefined : enabled,
     queryFn: async (): Promise<PublicProduct[]> => {
       const data = await api.products.listPublic();
       return (data || []).map(normalizeProduct);

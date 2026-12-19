@@ -14,7 +14,7 @@ function getSupportedMimeType(): string {
 
 /**
  * Shared voice capture primitive used by the tasting flow's silent press-and-hold
- * (on the NOTE tab) and the NotesPanel's explicit record button. Transcription
+ * (on the NOTE tab). Transcription
  * is routed through `api.transcribeAudio`; on success we call onTranscribed
  * with the trimmed text.
  */

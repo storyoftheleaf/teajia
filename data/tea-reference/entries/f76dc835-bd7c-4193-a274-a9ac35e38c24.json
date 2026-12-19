@@ -32,10 +32,6 @@
         "text": "It is made in four steps, each with a reason. The fresh leaf is [withered](red:making) until it goes soft enough to work, then rolled and bruised so its juices meet its own enzymes. It is left in warm, damp air while it turns from green to reddish brown, the change the Chinese trade calls fermentation. Drying with hot air ends that change and keeps the leaf stable."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Red tea takes water near the boil, about 90 to 100°C; hotter water draws out its aroma and flavour more fully, but its bitterness faster too. In a pot or mug, use about a rounded spoon of leaf for each cup and steep three to five minutes, less for broken leaf and a little less, and a little cooler, for a light, delicate tea. Left too long, it turns bitter and drying, because time and heat pull more tannins from the leaf."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "red tea",
@@ -55,10 +51,6 @@
     },
     {
       "claimId": "red:making",
-      "rev": 1
-    },
-    {
-      "claimId": "red:brewing",
       "rev": 1
     },
     {

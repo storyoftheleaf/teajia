@@ -9,7 +9,7 @@
  * that this palette does not participate in the site theme: it now does.
  *
  * `C` keeps its shape. Seventeen article files, plus the editing chrome
- * (StoryEditorBar, EditablePhoto, PlateRow, storyEdit), read `C.bg`, `C.gold`,
+ * (StoryEditorBar, EditablePhoto, storyEdit), read `C.bg`, `C.gold`,
  * `C.ink` and so on unchanged. What changed is what each entry resolves to:
  * every field below is now a CSS custom property reference (`--tj-read-*`,
  * declared in card-utilities.css), with the dark value pinned to the exact
@@ -76,6 +76,9 @@ import { Link, useLocation } from 'react-router-dom';
 import { isArticleVisible, useIsReadOwner, useReadPublishState } from './publishGate';
 import type { ReadPublishOverrides } from './articleLive';
 import PublishControl from './PublishControl';
+import { C, F, S, ImmersiveRoot, ProgressTrack, ReadRoomBar, ReadRoomMasthead } from './readRoomFrame';
+// The frame of a Read page lives in readRoomFrame.tsx so a page's loading outline can draw it without this file.
+export { C, F, S, ImmersiveRoot, ProgressTrack, ReadRoomBar, ReadRoomMasthead };
 
 // The share sheet is the magazine's own, loaded only when someone asks for it,
 // so a reader who never shares never downloads it.
@@ -83,65 +86,8 @@ const SharePanel = React.lazy(() =>
   import('../../components/article/SharePanel').then((m) => ({ default: m.SharePanel })),
 );
 
-// ─── Palette ─────────────────────────────────────────────────────────────────
-// Every field is a CSS custom property reference now, declared in
-// card-utilities.css under `--tj-read-*`. The dark value behind each one is
-// the design's exact literal, unchanged; the light value is drawn from the
-// site's own light tokens, so switching into light mode repaints the reader
-// instead of leaving it stranded dark. `gold` / `goldLt` keep the accent-tweak
-// variable (`--tj-gold` / `--tj-gold-lt`, set by applyAccent) as the first
-// fallback tier, so a per-article accent still overrides theme; the
-// `--tj-read-gold-default` / `-lt-default` pair underneath IS theme-aware and
-// is what a page shows once that override is absent.
-export const C = {
-  bg: 'var(--tj-read-bg)',
-  ink: 'var(--tj-read-ink)',
-  cream: 'var(--tj-read-cream)',
-  warm: 'var(--tj-read-warm)',
-  taupe: 'var(--tj-read-taupe)',
-  dim: 'var(--tj-read-dim)',
-  gold: 'var(--tj-gold, var(--tj-read-gold-default))',
-  goldLt: 'var(--tj-gold-lt, var(--tj-read-gold-lt-default))',
-} as const;
+export const ACCENTS = ['#a58e63', '#b06a3c', '#6f8f6a', '#9a5246'] as const;
 
-/**
- * The reader's faces, read from the site's own tokens rather than spelled out
- * here. Seventeen articles import this, and until now four of them also wrote
- * a font name inline instead of coming through it, which is the same
- * hand-copying that left two prices asking for a font the site never loaded.
- *
- * `mono` is no longer a monospace. The reader used to set its furniture (the
- * kicker, the running head, the section markers, the colophon, the map
- * altitudes) in a real typewriter, and that is now the same small-capital face
- * as every other label on the site. The key keeps its name because seventeen
- * files call it; the face it returns is what changed.
- */
-export const F = {
-  display: 'var(--font-display)',
-  body: 'var(--font-body)',
-  ui: 'var(--font-sans)',
-  mono: 'var(--font-sans)',
-  cn: "'Noto Serif SC',serif",
-} as const;
-
-/**
- * The reader's type sizes by role, read from src/styles/tokens.css (the
- * master style file). Change --fs-article-body there and every story's
- * paragraphs follow.
- */
-export const S = {
-  body: 'var(--fs-article-body)',
-  lead: 'var(--fs-article-lead)',
-  aside: 'var(--fs-article-aside)',
-  heading: 'var(--fs-article-heading)',
-  subheading: 'var(--fs-article-subheading)',
-} as const;
-
-export const ACCENTS = ['#a8874d', '#b06a3c', '#6f8f6a', '#9a5246'] as const;
-
-// Grain SVG data-URI (matches the mockup's fractal-noise overlay).
-const grainUri =
-  "data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E";
 
 export function grainCss(baseFreq = '0.8', size = 120): React.CSSProperties {
   const uri = `data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='${baseFreq}' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E`;
@@ -344,43 +290,6 @@ export function useImmersiveChrome(accent: string) {
   }, [accent]);
 }
 
-// ─── Root wrapper ────────────────────────────────────────────────────────────
-export const ImmersiveRoot: React.FC<{ children: React.ReactNode; rootRef?: React.Ref<HTMLDivElement> }> = ({
-  children,
-  rootRef,
-}) => (
-  <div
-    ref={rootRef}
-    className="tj-immersive"
-    style={{
-      position: 'relative',
-      background: C.bg,
-      color: C.ink,
-      fontFamily: F.body,
-      // `clip` (not `hidden`) contains horizontal overflow WITHOUT making this a
-      // scroll container, `overflow-x: hidden` silently kills `position: sticky`
-      // for every descendant (e.g. the Reading Room's cover rail). Same visual.
-      overflowX: 'clip',
-      minHeight: '100vh',
-    }}
-  >
-    {/* fixed grain texture */}
-    <div
-      aria-hidden="true"
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 2,
-        pointerEvents: 'none',
-        opacity: 0.05,
-        mixBlendMode: 'overlay',
-        backgroundImage: `url("${grainUri}")`,
-        backgroundSize: '170px',
-      }}
-    />
-    {children}
-  </div>
-);
 
 // ─── Share ───────────────────────────────────────────────────────────────────
 // One button, two places: the right end of the top bar, and the close of the
@@ -503,7 +412,8 @@ export const ImmersiveNav: React.FC<{
     aria-label="Article"
     style={{
       position: 'sticky',
-      top: 0,
+      // Below the clock on an iPhone, where the status strip sits (App.tsx).
+      top: 'env(safe-area-inset-top, 0px)',
       zIndex: 20,
       display: 'flex',
       alignItems: 'center',
@@ -539,19 +449,6 @@ export const ImmersiveNav: React.FC<{
   </nav>
 );
 
-export const ProgressTrack: React.FC<{ progress: number }> = ({ progress }) => (
-  <div style={{ position: 'absolute', left: 0, bottom: 0, height: 2, width: '100%', background: 'rgb(var(--tj-read-gold-rgb) / 0.08)' }}>
-    <div
-      style={{
-        height: '100%',
-        width: `${progress}%`,
-        background: 'var(--tea-gold)',
-        opacity: 0.55,
-        transition: 'width 90ms linear',
-      }}
-    />
-  </div>
-);
 
 // ─── Chapter head ────────────────────────────────────────────────────────────
 // The section break every long read uses (chosen 2026-09-29, option A of three

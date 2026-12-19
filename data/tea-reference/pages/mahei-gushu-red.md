@@ -5,6 +5,7 @@ kind: named_tea
 label: Mahei Gushu Red
 native_name: 麻黑古树红茶
 parent: none
+class: red
 visibility: public
 source_ids:
   - teajia-mahei-red

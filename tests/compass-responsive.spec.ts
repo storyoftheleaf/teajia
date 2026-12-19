@@ -1,3 +1,4 @@
+import { librarySearch } from './helpers/libraryView';
 import { test, expect, tapFloor } from './fixtures';
 import { expectNoUnhandledCompassApi, installCompassHarness, openCompass } from './helpers/compassHarness';
 
@@ -24,7 +25,6 @@ test.describe('Curate responsive preservation', () => {
       screenTabs.getByRole('tab', { name: 'Source', exact: true }),
       screenTabs.getByRole('tab', { name: 'Library', exact: true }),
       screenTabs.getByRole('tab', { name: 'Orders', exact: true }),
-      screenTabs.getByRole('button', { name: 'Sample list (0)' }),
       newEntry,
     ];
     for (const action of actions) {
@@ -49,9 +49,8 @@ test.describe('Curate responsive preservation', () => {
     await expect(methods.getByRole('tab', { name: 'Teaware', exact: true })).toBeVisible();
     await expect(methods.getByRole('tab', { name: 'Import', exact: true })).toBeVisible();
     await expect(methods.getByRole('tab', { name: 'Samples', exact: true })).toHaveCount(0);
-    const sampleList = page.getByRole('button', { name: 'Sample list (0)' }).first();
-    await expect(sampleList).toBeVisible();
-    expect(await sampleList.evaluate((element) => getComputedStyle(element).whiteSpace)).toBe('nowrap');
+    // An empty Sample list has no header button; it shows as a pill once it has teas.
+    await expect(page.getByRole('button', { name: /^Sample list \(/ })).toHaveCount(0);
 
     const headerActions = [
       page.getByRole('button', { name: 'Back', exact: true }),
@@ -61,7 +60,6 @@ test.describe('Curate responsive preservation', () => {
       methods.getByRole('tab', { name: 'Tea', exact: true }),
       methods.getByRole('tab', { name: 'Teaware', exact: true }),
       methods.getByRole('tab', { name: 'Import', exact: true }),
-      sampleList,
       page.getByRole('button', { name: 'Record voice note', exact: true }),
     ];
     const viewportWidth = page.viewportSize()!.width;
@@ -86,10 +84,17 @@ test.describe('Curate responsive preservation', () => {
       source.getByRole('button', { name: /^Category:/ }),
       source.getByRole('button', { name: 'Decrease quantity', exact: true }),
       source.getByRole('button', { name: 'Increase quantity', exact: true }),
-      source.getByRole('button', { name: 'Save piece', exact: true }),
+      source.getByRole('button', { name: 'Save teaware', exact: true }),
     ]) {
-      const box = await action.boundingBox();
-      expect(box?.height).toBeGreaterThanOrEqual(tapFloor());
+      // A slim painted control keeps its full tap height in an absolute ::after (look B's Save).
+      const height = await action.evaluate(element => {
+        const box = element.getBoundingClientRect().height;
+        const after = getComputedStyle(element, '::after');
+        if (after.content === 'none' || after.position !== 'absolute') return box;
+        const reach = (value: string) => Math.max(0, -parseFloat(value) || 0);
+        return box + reach(after.top) + reach(after.bottom);
+      });
+      expect(height).toBeGreaterThanOrEqual(tapFloor());
     }
   });
 
@@ -139,8 +144,16 @@ test.describe('Curate responsive preservation', () => {
 
   test('Library search resists mobile zoom and visible row actions keep 44px hit areas', async ({ page }) => {
     await openCompass(page);
+    // Search shows once there is something to search.
+    await page.evaluate(async () => {
+      // @ts-expect-error Vite source imports.
+      const { useTeaCompassStore } = await import('/src/lib/teaCompassStore.ts');
+      // @ts-expect-error Vite source imports.
+      const { createEmptyEntry } = await import('/src/components/TeaCompass/types.ts');
+      useTeaCompassStore.setState({ entries: [{ ...createEmptyEntry('tea'), id: 'search-entry', name: 'Search entry', synced: true }] });
+    });
     await page.getByRole('tab', { name: 'Library', exact: true }).click();
-    const search = page.getByPlaceholder('Search Library').filter({ visible: true });
+    const search = await librarySearch(page);
     expect(parseFloat(await search.evaluate((element) => getComputedStyle(element).fontSize))).toBeGreaterThanOrEqual(16);
     const firstRow = page.locator('[data-testid^="library-entry-"]').first();
     for (const action of await firstRow.locator('[data-library-action]').all()) {

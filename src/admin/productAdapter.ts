@@ -2,11 +2,22 @@ import { inwardOrdersPaused } from '../../shared/catalog/inwardOrders';
 import { inventoryTeaType } from '../wisdom/vocabulary';
 import type { Product } from './types';
 import { storedRatePerKg } from '../lib/shippingRate';
+import WRITTEN_ON from '../../shared/needsYou/wisdomWrittenOn.json';
 
 export function normalizeAdminProductTastingSource(value: unknown): Product['tastingSource'] | undefined {
   return value === 'owner' || value === 'community' || value === 'source' || value === 'common'
     ? value
     : undefined;
+}
+
+
+function mapTeawareDetails(value: unknown): Product['teawareDetails'] {
+  if (typeof value === 'string') {
+    try { value = JSON.parse(value); }
+    catch { return undefined; }
+  }
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return undefined;
+  return value as Product['teawareDetails'];
 }
 
 export function mapAdminProduct(p: any): Product {
@@ -80,6 +91,7 @@ export function mapAdminProduct(p: any): Product {
         isCustomWisdom: !!p.is_custom_wisdom,
         showWisdom: p.show_wisdom == null ? true : !!p.show_wisdom,
         processingNotes: p.processing_notes || '',
+        cultivar: p.cultivar || '',
         terroir: p.terroir || '',
         mood: p.mood || '',
         moodTags: Array.isArray(p.mood_tags) ? p.mood_tags : (() => { try { return JSON.parse(p.mood_tags || '[]'); } catch { return []; } })(),
@@ -87,12 +99,14 @@ export function mapAdminProduct(p: any): Product {
         experience: p.experience || '',
         recheckStock: !!p.recheck_stock,
         stockVerifiedAt: p.stock_verified_at || null,
+        writtenOn: (WRITTEN_ON as Record<string, string>)[p.id] ?? null,
         tasting: p.tasting && typeof p.tasting === 'object' ? p.tasting : undefined,
         tastingSource: normalizeAdminProductTastingSource(p.tasting_source),
         sourceCompassEntryId: p.source_compass_entry_id || undefined,
         material: p.material || undefined,
         capacityMl: p.capacity_ml == null ? undefined : Number(p.capacity_ml),
         teawareCategory: p.teaware_category || undefined,
+        teawareDetails: p.type === 'Teaware' ? mapTeawareDetails(p.teaware_details) : undefined,
         quantityUnits: p.quantity_units == null ? undefined : Number(p.quantity_units),
   }) as Product;
 }

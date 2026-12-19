@@ -231,6 +231,66 @@ describe('invoice payment ledger', () => {
     expect(settled.recipient_name).toBe('Adrian');
   });
 
+  it('marks an order paid in one tap: the fitting report confirmed, the rest recorded, once', async () => {
+    const db = await seed();
+    await claim(db, { amount: 20, method: 'Wise' }, '203.0.113.20');
+    const marked = await admin(db, `/api/invoices/${INVOICE}/mark-paid`, {
+      method: 'POST', body: { request_id: 'mark-paid-request-1' },
+    });
+    expect(marked.status).toBe(200);
+    const body = await marked.json() as any;
+    expect(body.payment_status).toBe('paid');
+    expect(body.paid_usd).toBe(35);
+    expect(body.outstanding_usd).toBe(0);
+    expect(body.claims_pending).toBe(0);
+    const rows = db.sqlite.prepare(
+      'SELECT amount_usd, status, claimed_by FROM invoice_payments ORDER BY amount_usd DESC'
+    ).all() as any[];
+    expect(rows).toEqual([
+      { amount_usd: 20, status: 'confirmed', claimed_by: 'customer' },
+      { amount_usd: 15, status: 'confirmed', claimed_by: 'operator' },
+    ]);
+
+    // The same tap again, or a second tap, counts nothing twice.
+    const again = await admin(db, `/api/invoices/${INVOICE}/mark-paid`, {
+      method: 'POST', body: { request_id: 'mark-paid-request-1' },
+    });
+    expect((await again.json() as any).paid_usd).toBe(35);
+    const other = await admin(db, `/api/invoices/${INVOICE}/mark-paid`, {
+      method: 'POST', body: { request_id: 'mark-paid-request-2' },
+    });
+    expect((await other.json() as any).changed).toBe(false);
+    expect((db.sqlite.prepare('SELECT COUNT(*) AS n FROM invoice_payments').get() as any).n).toBe(2);
+  });
+
+  it('marks paid from the seller\'s own pay link, and refuses anyone else', async () => {
+    const db = await seed();
+    db.sqlite.prepare(
+      `INSERT INTO payment_share_links (id, account_id, contributor_id, invoice_id, token)
+       VALUES ('psl-a', ?, 'tea-master', ?, 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')`
+    ).run(ACCOUNT, INVOICE);
+    const asSeller = await signedToken(SECRET, {
+      sub: OWNER, email: `${OWNER}@test.dev`, name: OWNER, active_account_id: ACCOUNT, platform_role: null,
+    });
+    const post = (bearer: string) => worker.fetch(new Request('https://worker.test/api/public/people/tea-master/pay-access/mark-paid', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${bearer}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa', request_id: 'pay-link-mark-1' }),
+    }), env(db));
+
+    seedIdentity(db, { userId: 'stranger', accountId: 'account-b', role: 'owner' });
+    const stranger = await signedToken(SECRET, {
+      sub: 'stranger', email: 'stranger@test.dev', name: 'stranger', active_account_id: 'account-b', platform_role: null,
+    });
+    expect((await post(stranger)).status).toBe(403);
+    expect(storedInvoice(db).payment_status).toBe('unpaid');
+
+    const response = await post(asSeller);
+    expect(response.status).toBe(200);
+    expect((await response.json() as any).payment_status).toBe('paid');
+    expect(storedInvoice(db).payment_status).toBe('paid');
+  });
+
   it('counts a payment once however many times it is confirmed', async () => {
     const db = await seed();
     await claim(db, { amount: 20 }, '203.0.113.9');

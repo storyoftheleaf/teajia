@@ -1,4 +1,6 @@
 
+import { invoicesTable } from './invoicesWaiting';
+import { LedgerView } from './ledger/LedgerView';
 import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Sun, Moon, Loader2 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -37,6 +39,8 @@ import { Button } from '../shared/Button';
 import { useStepParam } from '../../hooks/useStepParam';
 import { hasTeaCredit, useMyTeaCredit } from '../../hooks/useMyTeaCredit';
 import { historyIndex } from '../../admin/components/adminHistory';
+import { usePrivateQueryScope } from '../../admin/hooks/usePrivateQueryScope';
+import { WhatThereIs, tableDoors } from '../teaTable/WhatThereIs';
 
 interface AccountPanelProps {
   onClose: () => void;
@@ -430,16 +434,23 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
   // One read, two answers: what is still pending, and whether this shop has ever
   // taken an order at all. The second is a setup question and the first is a
   // daily one, but asking twice would be two calls for one list.
+  const invoiceScope = usePrivateQueryScope();
+  const canReadInvoices = invoiceScope.ready && canSell;
   const invoiceCountsQuery = useQuery({
-    queryKey: ['panel-invoice-counts'],
-    enabled: isStaff,
+    queryKey: ['panel-invoice-counts', ...invoiceScope.key],
+    enabled: canReadInvoices,
     staleTime: 1000 * 60 * 2,
     queryFn: async () => {
       const invoices = await api.invoices.list(200) as any[];
-      return { total: invoices.length, pending: invoices.filter(i => i.status === 'Pending').length };
+      return {
+        total: invoices.length,
+        pending: invoices.filter(i => i.status === 'Pending').length,
+        table: invoicesTable(invoices),
+      };
     },
   });
-  const pendingCount = invoiceCountsQuery.data?.pending ?? 0;
+  const invoiceCounts = canReadInvoices ? invoiceCountsQuery.data : undefined;
+  const pendingCount = invoiceCounts?.pending ?? 0;
 
   // What needs Adrian: the four kinds of waiting work, gathered server-side
   // and already ordered oldest first. Only ever fetched for a reader who can
@@ -525,9 +536,9 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
       hasContact: Boolean(shopAccount.whatsapp_number || shopAccount.contact_email),
       sellableProductCount: shopStockQuery.data ?? 0,
       isPublicEnabled: Boolean(shopAccount.public_enabled),
-      orderCount: invoiceCountsQuery.data?.total ?? 0,
+      orderCount: invoiceCounts?.total ?? 0,
     };
-  }, [canOperateCurrentTable, shopAccountQuery.data, shopStockQuery.data, invoiceCountsQuery.data]);
+  }, [canOperateCurrentTable, shopAccountQuery.data, shopStockQuery.data, invoiceCounts]);
 
   const teaMasterReadiness = useMemo<TeaMasterReadiness | null>(() => {
     // Nothing is claimed before it is measured: a half-answered read looks the
@@ -588,7 +599,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
 
   const headerTitle =
     panelView === 'location-switcher' ? 'Switch table' :
-    panelView === 'events' ? 'Sessions' :
+    panelView === 'events' ? 'Tables' :
     panelView === 'signin' ? 'Sign In' :
     panelView === 'signup' ? 'Create Account' :
     panelView === 'journal' ? 'Tasting Journal' :
@@ -700,7 +711,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
       <div
         ref={focusTrapRef}
         className={asPage
-          ? 'bg-tea-bg flex flex-col min-h-full'
+          ? 'page-bleed bg-tea-bg flex flex-col min-h-full'
           : 'fixed inset-0 sidebar-inset bg-tea-bg z-panel-modal flex flex-col'}
         data-testid={asPage ? 'your-table-page' : undefined}
         style={asPage ? undefined : {
@@ -810,7 +821,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
               <div className="px-6 pt-6 pb-6 animate-[fadeIn_0.25s_ease-out] space-y-1">
                 <div className="mb-4">
                   <p className="label-caps text-tea-text-dim mb-2">
-                    {activeAccount?.name || 'Sessions'} · {new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+                    {activeAccount?.name || 'Tables'} · {new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
                   </p>
                   <h2 className="h2">
                     Gather <em className="text-tea-gold italic">around tea.</em>
@@ -848,9 +859,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
                     ))}
                   </div>
                 ) : displayedEvents.length === 0 ? (
-                  <p className="font-body italic text-ui-15 text-tea-text-sec py-10 text-center">
-                    {eventListFilter === 'past' ? 'No past sessions yet.' : eventListFilter === 'open' ? 'No open seats right now.' : 'No upcoming gatherings at this table.'}
-                  </p>
+                  <WhatThereIs sits={2} rooms={2} doors={tableDoors()} testId="your-table-tables-onward" />
                 ) : (
                   <div>
                     {displayedEvents.map((ev, i) => {
@@ -989,7 +998,34 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
             {/* MAIN: Launchpad for any authenticated tier (member, staff, owner).
                 Tier gates which tiles appear inside LaunchpadView. ReaderView
                 still handles the signed-out case below. */}
-            {panelView === 'main' && auth.isAuthenticated && (
+            {panelView === 'main' && auth.isAuthenticated && asPage && (
+              <LedgerView
+                user={auth.user}
+                avatarDataUrl={avatarDataUrl}
+                onAvatarClick={handleAvatarClick}
+                hasManageRoom={isTokenScopedToAccount(activeAccountId) && manageNav.hasTableRoom}
+                manageEntryPath={manageNav.tableItems[0]?.path ?? '/admin/collections'}
+                manageRooms={manageNav.tableItems.filter(item => item.id !== 'settings')}
+                isPlatformOwner={auth.isAdmin}
+                siteProblemCount={siteProblemCount}
+                canReadAtlas={canReadAtlas}
+                membershipsCount={memberships.length}
+                invoicesTable={invoiceCounts?.table ?? null}
+                attentionItems={attentionItems}
+                readiness={teaMasterReadiness}
+                payAccess={payAccessQuery.data ?? null}
+                payAccessBusy={payAccessMutation.isPending}
+                teaCredit={teaCredit}
+                onApprovePayAccess={id => payAccessMutation.mutate({ id, decision: 'approve' })}
+                onDeclinePayAccess={id => payAccessMutation.mutate({ id, decision: 'decline' })}
+                lastTasting={tastingJournal[0] ?? null}
+                dispositionName={dispositionName}
+                onOpenLocationSwitcher={() => setPanelView('location-switcher')}
+                onSignOut={handleSignOut}
+              />
+            )}
+
+            {panelView === 'main' && auth.isAuthenticated && !asPage && (
               <LaunchpadView
                 user={auth.user}
                 avatarDataUrl={avatarDataUrl}
@@ -1005,6 +1041,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
                 canReadAtlas={canReadAtlas}
                 membershipsCount={memberships.length}
                 pendingInvoiceCount={pendingCount}
+                invoicesTable={invoiceCounts?.table ?? null}
                 todayEventCount={todayEventCount}
                 inboundUnreadCount={inboundUnreadCount}
                 journalLastAt={tastingJournal[0]?.createdAt ?? null}

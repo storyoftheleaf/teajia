@@ -1,0 +1,83 @@
+{
+  "status": "approved",
+  "composedAt": "2026-12-16T00:34:26.141Z",
+  "writer": "claude opus",
+  "checker": "claude opus",
+  "record": {
+    "id": "11a44249-4f24-450c-919f-ca5730788630",
+    "name": "Ya Bao Cake",
+    "chineseName": "芽苞",
+    "type": "White",
+    "form": "Cake",
+    "year": null,
+    "origin": null,
+    "stockGrams": 1580,
+    "pricePerGramUsd": 0.61,
+    "tags": []
+  },
+  "entry": {
+    "productId": "11a44249-4f24-450c-919f-ca5730788630",
+    "paragraphs": [
+      {
+        "layer": "grade",
+        "label": "The tree",
+        "text": "These buds come from wild trees growing scattered through the forests of south-west Yunnan, not from rows in a garden. The tree itself is [not always the ordinary tea plant](ya-bao:which-plant): it may be Camellia crassicolumna, a wild relative of tea, or Camellia taliensis, the wild Dali tea, or a wild form of the Yunnan large-leaf tea plant. The plant also decides the [caffeine](ya-bao:caffeine). Camellia taliensis does contain it, and a [2022 study](ya-bao:caffeine-why) measured 1.93% caffeine in the leaf of Camellia crassicolumna, though that was leaf and not the winter bud."
+      },
+      {
+        "layer": "grade",
+        "label": "The grade",
+        "text": "[Ya bao](ya-bao:definition) means bud pod, the fat, tightly closed winter bud of the tree, picked before it opens. Where an ordinary tea bud is slender, this one is a sheaf of buds nested inside each other, like a bamboo shoot or a hop cone, that would have grown into a shoot of four or five leaves. That is why ya bao counts as a tea of its own: it is a different part of the plant, and sometimes a different plant altogether. The [name tells you](ya-bao:what-it-tells) you have winter buds from wild Yunnan trees, and nothing about the village or the age of the trees."
+      },
+      {
+        "layer": "grade",
+        "label": "The making",
+        "text": "The buds form in late winter and are [picked once a year](ya-bao:how-made-and-sold), in the first weeks of the year, usually January or February. After picking they are simply dried in the sun, with nothing else done to them. This lot was then pressed into a cake rather than sold as loose buds."
+      }
+    ],
+    "notice": {
+      "layer": "notice",
+      "styleName": "Ya Bao",
+      "text": "A pale liquor with a sweet scent. Pine needles and resin come first for most people, then fruit such as apricot, peach or berries. The cup is gentle, seldom bitter, and the buds hold up to a great many infusions."
+    },
+    "missing": [
+      "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
+      "A voice note from you on this lot",
+      "Photos"
+    ]
+  },
+  "claimUses": [
+    {
+      "claimId": "ya-bao:which-plant",
+      "rev": 1
+    },
+    {
+      "claimId": "ya-bao:caffeine",
+      "rev": 1
+    },
+    {
+      "claimId": "ya-bao:caffeine-why",
+      "rev": 2
+    },
+    {
+      "claimId": "ya-bao:definition",
+      "rev": 2
+    },
+    {
+      "claimId": "ya-bao:what-it-tells",
+      "rev": 2
+    },
+    {
+      "claimId": "ya-bao:how-made-and-sold",
+      "rev": 2
+    },
+    {
+      "claimId": "ya-bao:common-impressions",
+      "rev": 1
+    }
+  ],
+  "problems": [],
+  "unsupported": [],
+  "approvedAt": "2026-12-16T00:36:25.053Z"
+}

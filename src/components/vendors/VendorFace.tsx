@@ -9,6 +9,9 @@ import { vendorInitials } from './vendorFaces';
  *
  * `shape="round"` is the small avatar beside a name; `shape="tile"` is the big
  * square used in the face grids, where the face is the thing being read.
+ *
+ * `label` replaces the initials with a short word, such as the supplier's
+ * code (V40). With a photo it sits as a small tag on the face's lower edge.
  */
 export const VendorFace: React.FC<{
   name: string;
@@ -16,7 +19,8 @@ export const VendorFace: React.FC<{
   size?: number;
   shape?: 'round' | 'tile';
   className?: string;
-}> = ({ name, photo, size = 40, shape = 'round', className = '' }) => {
+  label?: string;
+}> = ({ name, photo, size = 40, shape = 'round', className = '', label }) => {
   const tile = shape === 'tile';
   const box = tile ? undefined : { width: size, height: size };
   return (
@@ -25,18 +29,21 @@ export const VendorFace: React.FC<{
       style={box}
     >
       {photo ? (
-        <img src={mediaUrl(photo)} alt={name} className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+        <>
+          <img src={mediaUrl(photo)} alt={name} className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
+          {label && <span className="absolute inset-x-0 bottom-0 bg-tea-bg/80 text-center text-ui-10 leading-tight text-tea-text tabular-nums">{label}</span>}
+        </>
       ) : (
         <span
           className="absolute inset-0 flex items-center justify-center font-display text-tea-bg"
           style={{
             background: 'var(--tea-gold-solid)',
-            fontSize: tile ? 'clamp(18px, 6vw, 32px)' : Math.max(10, Math.round(size * 0.32)),
+            fontSize: tile ? 'clamp(18px, 6vw, 32px)' : Math.max(10, Math.round(size * (label && label.length > 2 ? 0.3 : 0.32))),
             letterSpacing: '0.04em',
           }}
           aria-hidden="true"
         >
-          {vendorInitials(name)}
+          {label ?? vendorInitials(name)}
         </span>
       )}
     </span>

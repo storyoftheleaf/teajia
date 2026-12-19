@@ -71,6 +71,9 @@ interface Ctx {
   usedImages: string[];
   // mobile bottom edit-sheet: open it for a given field
   openSheet: (field: string, value: string, multiline: boolean, label?: string) => void;
+  /** A photo's editor or focus is open: the owner bar steps aside so it never covers it. */
+  photoOpen: boolean;
+  setPhotoOpen: (open: boolean) => void;
 }
 
 const StoryEditCtx = createContext<Ctx | null>(null);
@@ -79,6 +82,17 @@ export function useStoryEdit(): Ctx {
   const c = useContext(StoryEditCtx);
   if (!c) throw new Error('useStoryEdit must be used inside <StoryEditProvider>');
   return c;
+}
+
+/** The story's edit state, or null on a page with no story around it. */
+export function useStoryEditOptional(): Ctx | null {
+  return useContext(StoryEditCtx);
+}
+
+/** True while the owner is editing this page's photos and words (not previewing as a visitor). */
+export function useLiveStoryEdit(): boolean {
+  const c = useContext(StoryEditCtx);
+  return !!c && c.isOwner && c.editing && !c.previewVisitor;
 }
 
 export const StoryEditProvider: React.FC<{ slug: string; children: React.ReactNode }> = ({ slug, children }) => {
@@ -101,6 +115,7 @@ export const StoryEditProvider: React.FC<{ slug: string; children: React.ReactNo
   const writeTail = useRef<Promise<unknown>>(Promise.resolve());
   const [versions, setVersions] = useState<{ id: string; label: string | null; created_at: string }[]>([]);
   const [frames, setFrames] = useState<{ slot: string; label: string }[]>([]);
+  const [photoOpen, setPhotoOpen] = useState(false);
   const [sheet, setSheet] = useState<{ field: string; value: string; multiline: boolean; label?: string } | null>(null);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -244,6 +259,7 @@ export const StoryEditProvider: React.FC<{ slug: string; children: React.ReactNo
       ...Object.values(draft.photos || {}).map((p) => p.url),
     ])),
     openSheet,
+    photoOpen, setPhotoOpen,
   };
 
   return (

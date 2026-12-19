@@ -1,4 +1,4 @@
--- Launch 4, quiet acknowledgement (todo/plans/guests-and-tea-masters.md,
+-- Launch 4, quiet acknowledgement (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters.md,
 -- "Quiet acknowledgement"). One column only. No existing row is changed:
 -- every photograph already taken reads 0, so no name is shown until its
 -- photographer says yes.

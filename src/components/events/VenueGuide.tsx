@@ -1,5 +1,5 @@
 // The way to the house, for a guest with a phone in one hand (Launch 2, slice
-// H8: todo/plans/guests-and-tea-masters-launch-2-run.md, "Sol, H8").
+// H8: https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md, "Sol, H8").
 //
 // One step at a time, filling a tall card: the step's photograph or film
 // behind a large numeral and the line, or the numeral and the line alone where

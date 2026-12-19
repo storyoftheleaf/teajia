@@ -14,3 +14,25 @@ describe('resolveContactChannels', () => {
     expect(CONTACT_UNAVAILABLE).toMatch(/not configured/i);
   });
 });
+
+describe('a Contact link that says what it is about', () => {
+  it('carries the words in the address and reads them back', async () => {
+    const { contactPath, contactAbout } = await import('./contact');
+    const path = contactPath("Yan Jinwen's classes");
+    expect(path).toBe("/contact?about=Yan%20Jinwen's%20classes");
+    expect(contactAbout(path.slice(path.indexOf('?')))).toBe("Yan Jinwen's classes");
+  });
+
+  it('is the plain Contact page with nothing to carry, and keeps the words short', async () => {
+    const { contactPath, contactAbout } = await import('./contact');
+    expect(contactPath('  ')).toBe('/contact');
+    expect(contactAbout('')).toBeNull();
+    expect(contactAbout(`?about=${'a'.repeat(200)}`)).toHaveLength(80);
+  });
+
+  it('never starts a note to Teajia about a seat: that is the host\'s to give', async () => {
+    const { contactAbout } = await import('./contact');
+    expect(contactAbout('?about=a%20seat%20at%20a%20table')).toBeNull();
+    expect(contactAbout('?about=Seats%20on%20Friday')).toBeNull();
+  });
+});

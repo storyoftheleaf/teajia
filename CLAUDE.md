@@ -12,11 +12,14 @@ last_reviewed: 2026-11-03
 # Teajia — flagship e-commerce + content platform
 
 > **The pillar:** [docs/PILLAR.md](docs/PILLAR.md) is what this site is and how it works in one read; keep it true in the same commit that changes the shape of the site.
-> **Documentation hub:** start at [docs/INDEX.md](docs/INDEX.md). Architecture in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Current state in [docs/STATE_OF_THE_SITE.md](docs/STATE_OF_THE_SITE.md). What's next in [docs/CONSOLIDATED_DIRECTION.md](docs/CONSOLIDATED_DIRECTION.md) (the single directional list; per-track build queues in [docs/tracks/](docs/tracks/)). What shipped in [docs/CHANGELOG.md](docs/CHANGELOG.md).
+> **Planning:** [Direction](docs/CONSOLIDATED_DIRECTION.md) owns the build sequence. The [document guide](docs/INDEX.md) routes new information, and [Where things live](docs/STRUCTURE.md) gives every file one home. [Launch Validation](docs/LAUNCH_VALIDATION.md) owns real-use evidence.
 
 ## The Wisdom Base is one place (Adrian, 2026-11-27)
 All tea knowledge (types, places, grades, marks, processes, producers, named teas) lives in the one Wisdom Base at /wisdom: the records in `data/tea-wisdom-source/` and the written pages in `data/tea-reference/pages/`, joined by shared id. Never start a second library, store or set of pages for it. Before posting or composing a tea, check what it needs in the Wisdom Base and write that first. How: [docs/TEA_WISDOM_BASE.md](docs/TEA_WISDOM_BASE.md#one-wisdom-base-two-layers-read-this-before-adding-anything). A new tea's path from Curate to its entry, step by step with each agent's model and never-list: [docs/agents/TEA-WISDOM-AGENTS.md](docs/agents/TEA-WISDOM-AGENTS.md), run with `/tea-wisdom`.
 Run `node scripts/tea-wisdom-compose/needs.mjs` (or read the Wisdom Base list on the tea in Curate) before composing.
+
+## A new tea, package to shop
+Adrian sends the package, the cost and his words; the one checklist (three names, vendor by face, price, Wisdom, his note, photos, publish) is [docs/agents/NEW-TEA.md](docs/agents/NEW-TEA.md). Add what each new tea teaches.
 
 ## The tea system map
 How a tea moves from Curate to the shop, the invoice and after the cup, with each step's screen, tools, owner doc and gaps: [docs/agents/TEA-SYSTEM-MAP.md](docs/agents/TEA-SYSTEM-MAP.md). Change its row in the same commit as any change to a step.
@@ -41,10 +44,13 @@ Anywhere a person adds a photo, it opens in the shared editor first (`usePhotoEd
 2. Open the PR as a draft and run `.claude/skills/review-pr/SKILL.md` while CI runs: a fresh reviewer checks the change against [CODING_STANDARDS.md](CODING_STANDARDS.md), commits its own fixes, and the body carries the **Merge danger** section (CI's `merge-danger` check refuses a PR without one).
 3. Mark it ready, turn on auto-merge, subscribe to the PR, and start the next piece of work. Never sit waiting on checks.
 4. A flaky or slow check is fixed the day it is seen (split a lane, fix or delete the test), never rerun by hand or skipped.
-A one-way door (row-rewriting migration, customer messages, money or payments, deleted files) waits for Adrian's `owner-approved` label: never add it yourself, never merge it.
+A one-way door (row-rewriting migration, customer messages, a price a customer sees or pays or the payment flow, deleted files; a change a revert fully undoes that moves no customer price today is two-way, Adrian 2026-12-15) waits for Adrian's `owner-approved` label: never add it yourself, never merge it.
 
 ## What this is
 Professional tea infrastructure — sourcing, inventory, education, events, and multi-store management. This is NOT a wellness app, a traditional social network, or a franchise. Adrian's curation is the engine, and the point is bringing people together over tea, not keeping them active on a screen. WhatsApp checkout is intentional — every order is a personal conversation. The app never asks during a tea session: it sends nothing, prompts nothing and shows nothing to scroll while people are sitting. A photo is one tap. A tasting is the one kind of session where writing is the point, and the host chooses it. (Adrian, 2026-11-26; this replaces "never during".)
+
+## A tea's source is locked to its curator (Adrian, 2026-12-15)
+A tea's vendor or supplier is never shown to anyone but the owner or curate manager of the shop that owns it: not on public pages, the Wisdom Base, shared links, invoices, customers, sellers carrying the tea, other stores or the public connector. The hard block is `worker/src/sourceLock.ts` (every worker answer loses vendor*/supplier* keys unless that viewer asks); public field lists leave it out too. Guard: `worker/tests/source-lock.test.ts`.
 
 ## No fine print (Adrian, 2026-11-27)
 A page never carries a small-print paragraph: no disclaimers, no "this page does not…", no notes explaining how the page works or who keeps it up to date. Nobody reads them and they make the page heavier. If something must be said, say it once in the page's own words where it matters, or leave it out.
@@ -70,7 +76,8 @@ A page never carries a small-print paragraph: no disclaimers, no "this page does
 - **Every style value** (colours, font sizes by role, spacing, corners, control heights, shadows, motion, the seven button variants) → `src/styles/tokens.css`, the master style file. Change it there; `tailwind.config.ts` and `designTokens.ts` only point at it. Guard: `src/styles/masterStyleFile.test.ts`.
 - **Types** → `src/types.ts` (global), `src/admin/types.ts` (admin)
 - **Multi-store plan** → `docs/MULTI_STORE_PLAN.md`
-- **Product strategy** → `docs/VISION.md`, `docs/CONSOLIDATED_DIRECTION.md`
+- **Product strategy** → `docs/PILLAR.md`, `docs/CONSOLIDATED_DIRECTION.md`
+- **What a first visit downloads, and how to keep it instant** → `docs/claude/speed.md`
 - **Detail behind every rule below** → `docs/claude/` (one file per area, linked from each section). Open the file when the task touches that area.
 
 ## Voice transcription uses AR Create's shared word library
@@ -94,6 +101,9 @@ Read that file before touching pricing, cost, currency, freight or any product I
 - **Exchange rates:** `exchange_rates` in D1 is the only table, refreshed daily, retried hourly, never emptied. A missing rate is never 1 — decline and show a dash. Currency aliases (CNY = `Yuan`, TWD = `NT`) live once in `src/lib/currency.ts`; canonicalise, never uppercase.
 - **Markup:** `SHOP_MARKUP_MULTIPLIER` in `worker/src/markup.ts` = 3. A default is read at use time, never copied into rows. No bare `2.5` in `worker/src` outside `markup.ts`.
 - Every product INSERT names the money columns (or goes through `nameProductColumns`) — the table defaults are wrong.
+
+## Correct an invoice in place (Adrian, 2026-12-18)
+"If I shift something about the invoice, don't recreate an invoice, just modify it." The customer may already hold its link. Change lines with `change_invoice_line` (amount, price or whole-line price; stock follows), `split_invoice_line` or `set_invoice_discount`; never void it and make a new one.
 
 ## Nothing entered is NULL. Anything entered is the number, zero included.
 Admin edits pass through `enteredNumber()`; imported cells through `enteredCostCell()` (both in `src/admin/productUpdatePayload.ts`). Never `Number(x) || 0`, `x ? Number(x) : null` or `?? 0` on money. A stored 0 must render as 0.
@@ -147,10 +157,10 @@ When Adrian says **"ship"**, follow [the Teajia release handoff](docs/claude/dep
 `/mcp` (scoped tokens, preview/confirm on every write) and `/mcp/public` (read-only). New tools go in `worker/src/mcpTools/` as a module, not into `mcp.ts`. Confirmation tickets come only from `mcpTools/tickets.ts`. Local sessions get the token via `npm run claude`.
 
 ## Open work
-See `docs/CONSOLIDATED_DIRECTION.md` (single directional list) and `docs/tracks/` (per-track build queues) for the build sequence, and `docs/MULTI_STORE_PLAN.md` for multi-tenancy rollout.
+Use [Direction](docs/CONSOLIDATED_DIRECTION.md) to select work and [intake](TODO.md) for new observations. When work is built, superseded or abandoned, close its planning entry in the same change. Follow [Keep the plan current](docs/INDEX.md#keep-the-plan-current-as-part-of-the-work) for remaining release or human checks, historical evidence and safe removal of old briefs.
 
 ## Layout and buttons — [docs/claude/layout.md](docs/claude/layout.md)
-- Desktop rail and mobile bottom bar carry the same words from `src/components/navSections.ts` (with every switch on since 2026-11-27: Read, Tea table, Tea spaces, Shop; Adrian chose "tea spaces" over "tea house": a tea house holds one or more tea spaces, and anyone can own a space) — keep them in sync. Craft is no longer a section (Adrian, 2026-11-27): Read holds three shelves, Stories (`/read`), Lessons (`/read/lessons`, what Craft became) and Wisdom (`/wisdom`, glossary at `/wisdom/glossary`). Manage rooms come from `src/components/manageNav.ts` only.
+- Desktop rail and mobile bottom bar carry the same words from `src/components/navSections.ts` (Read, Tea table, Offerings, Shop; Adrian, 2026-12-07: Offerings took the place of Tea spaces, whose page `/tea-houses` now sits under Tea table. Offerings at `/offerings` is what Teajia offers and every way to take part; no label says "Work with". He chose "tea spaces" over "tea house": a tea house holds one or more tea spaces, and anyone can own a space) — keep them in sync. Craft is no longer a section (Adrian, 2026-11-27): Read holds three shelves, Stories (`/read`), Lessons (`/read/lessons`, what Craft became) and Wisdom (`/wisdom`, glossary at `/wisdom/glossary`). Manage rooms come from `src/components/manageNav.ts` only.
 - Back top-left; Cancel bottom-left; primary action on the right; close X top-right on centred modals, top-left on panels. Never below `text-tea-text-sec`.
 
 ## Back and forward: every admin place is in the address (Adrian, 2026-11-25)
@@ -161,13 +171,13 @@ Browser back and forward must work everywhere, and nobody gets stuck. Detail: [d
 - Guard: `src/admin/guards/historySteps.test.ts`. Browser check: `tests/admin-history.spec.ts`.
 
 ## DO NOT build
-Streak trackers, gamification, engagement notifications, algorithmic recommendations, a Facebook-style social network (see "The Tea Table" below for what is allowed), auto-replenish subscriptions.
+Streak trackers, gamification, engagement notifications, algorithmic recommendations, a Facebook-style social network (see "The Tea Table" below for what is allowed), auto-replenish subscriptions. Also not built (Adrian, November 2026): a franchise kit, tiers, badges or ratings of tea houses, self-serve house sign-up, a price calculator or a map with pins; ranks or levels for hosts, public attendee lists, following a host, credit for anything but tea a guest bought, public sales figures, or an application form to become a host.
 
-**One exception, order only (Adrian, 2026-11-21).** The people list may place the people who use the site most nearer the top of "The family". Position is the whole of it: no badges, counts, streaks, nudges or notifications, and no wording that says why anyone sits where they do. The method lives in `worker/src/peopleList.ts`; the plan is `todo/plans/teajia-family.md`, "The people list".
+**One exception, order only (Adrian, 2026-11-21).** The people list may place the people who use the site most nearer the top of "The family". Position is the whole of it: no badges, counts, streaks, nudges or notifications, and no wording that says why anyone sits where they do. The method lives in `worker/src/peopleList.ts`.
 
-**The Tea Table: a curated, classy social page (Adrian, 2026-11-26; in force, and this replaces the old "no social feeds" line).** Adrian: "It can have a little bit of a social feed... a classy social feed, like curated, not like Facebook... We don't want to make this a traditional social network but some of the aspects that work can be integrated... it doesn't seem like a cheesy social network. That's not the main feature. The main feature is more bringing people together over tea." So: one public page shows, newest first, what people have chosen to put on the tea table: shared tastings with their words and photographs, and published session recaps. It shows what has happened, not what is coming. A host, or Adrian for the whole table, may hold a piece at the top for a while by hand, and anyone may keep a piece to their own favourites, with the number of keeps shown to nobody but Adrian in Manage. Nothing rises by itself: no ranking, scores, streaks, algorithmic recommendations or engagement notifications. A person can take their own item off and the owner can hide any item. The test for anything added here is his: does it bring people to a table, and would it look cheesy. **Which social parts beyond these are wanted (a way to show appreciation, replies, following a host) is his to name one by one; build none of them until he has named it.** The plan is `todo/plans/tea-table.md`; the section map is `docs/SECTIONS.md`.
+**The Tea Table: a curated, classy social page (Adrian, 2026-11-26; in force, and this replaces the old "no social feeds" line).** Adrian: "It can have a little bit of a social feed... a classy social feed, like curated, not like Facebook... We don't want to make this a traditional social network but some of the aspects that work can be integrated... it doesn't seem like a cheesy social network. That's not the main feature. The main feature is more bringing people together over tea." So: one public page shows, newest first, what people have chosen to put on the tea table: shared tastings with their words and photographs, and published session recaps. It shows what has happened, not what is coming. A host, or Adrian for the whole table, may hold a piece at the top for a while by hand, and anyone may keep a piece to their own favourites, with the number of keeps shown to nobody but Adrian in Manage. Nothing rises by itself: no ranking, scores, streaks, algorithmic recommendations or engagement notifications. A person can take their own item off and the owner can hide any item. The test for anything added here is his: does it bring people to a table, and would it look cheesy. **Which social parts beyond these are wanted (a way to show appreciation, replies, following a host) is his to name one by one; build none of them until he has named it.** The public section map is in [SECTIONS.md](docs/SECTIONS.md).
 
-**Third exception, quiet acknowledgement (Adrian, 2026-11-26).** Active people may be acknowledged only through things one person gives another: a host's thank-you, being quoted by name, "photograph by", "poured with", and the word on a page that Adrian grants by hand. No numbers, no levels, no titles for volume, and nothing that nudges. Plain lines worked out by the site, such as "Pours at tables" for someone who has hosted, are welcome: Adrian, 2026-11-27, "The more automated the better." A host's standing may decide how widely their sessions are shown, by Adrian's hand, and that standing is never displayed. The plan is `todo/plans/guests-and-tea-masters.md`, "Quiet acknowledgement".
+**Third exception, quiet acknowledgement (Adrian, 2026-11-26).** Active people may be acknowledged only through things one person gives another: a host's thank-you, being quoted by name, "photograph by", "poured with", and the word on a page that Adrian grants by hand. No numbers, no levels, no titles for volume, and nothing that nudges. Plain lines worked out by the site, such as "Pours at tables" for someone who has hosted, are welcome: Adrian, 2026-11-27, "The more automated the better." A host's standing may decide how widely their sessions are shown, by Adrian's hand, and that standing is never displayed. See the [Pillar](docs/PILLAR.md) for the member and host journeys.
 
 ## NEVER change without explicit confirmation
 - Navigation links, tab labels, or routing in `src/components/BottomTabBar.tsx` or any nav component — ask first, do not assume.

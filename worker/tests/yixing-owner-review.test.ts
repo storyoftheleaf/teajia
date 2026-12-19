@@ -90,6 +90,45 @@ describe('personal Yixing pot review', () => {
     expect(objects.size).toBe(2);
   });
 
+  it('returns reviewed copy and a short clay list only for the linked private Stock row', async () => {
+    const { call, db, objects } = setup();
+    const id = '31700000-0000-4000-8000-000000000002';
+    const other = '31700000-0000-4000-8000-000000000003';
+    const insert = db.sqlite.prepare(
+      "INSERT INTO products (id, account_id, product_name, type, status, is_public, shown_in_shop) VALUES (?, ?, 'Pot', 'Teaware', 'Draft', 0, 0)"
+    );
+    insert.run(id, account);
+    insert.run(other, account);
+    objects.set(prefix + 'stock-draft-links.json', JSON.stringify({ [id]: 'pots-02' }));
+    objects.set(prefix + 'board.json', JSON.stringify({
+      ...board,
+      pots: [{
+        id: 'pots-02',
+        listing: { description: 'Reviewed description.', form: 'Reviewed form', mark: 'Reviewed mark' },
+        comparisonIds: ['clay-hongni', 'clay-zini'],
+        clayLead: { label: 'Possible Hongni', note: 'Warm clay. Zhuni is another possibility.' },
+      }],
+      reference: { entries: [
+        { id: 'clay-hongni', kind: 'clay', name: 'Hongni · 红泥' },
+        { id: 'clay-zini', kind: 'clay', name: 'Zini · 紫泥' },
+        { id: 'clay-zhuni', kind: 'clay', name: 'Zhuni · 朱泥' },
+      ] },
+    }));
+    const path = base + '/draft/' + id;
+    const response = await call(path);
+    expect(response.status).toBe(200);
+    expect(response.headers.get('Cache-Control')).toContain('no-store');
+    expect(await response.json()).toEqual({
+      description: 'Reviewed description.', form: 'Reviewed form', mark: 'Reviewed mark',
+      clayChoices: ['Hongni', 'Zhuni'], clayReason: 'Warm clay. Zhuni is another possibility.',
+    });
+    expect(await (await call(base + '/draft/' + other)).json()).toBeNull();
+    expect((await call(path, null)).status).toBe(401);
+    expect((await call(path, 'second-owner')).status).toBe(403);
+    db.sqlite.prepare("UPDATE products SET status = 'Active', is_public = 1, shown_in_shop = 1 WHERE id = ?").run(id);
+    expect(await (await call(path)).json()).toBeNull();
+  });
+
   it('projects only approved board fields and persists independent, revision-checked choices', async () => {
     const { call } = setup();
     expect(await (await call(base)).json()).toEqual({ pots: board.pots, reference: board.reference, version: 1, decisions: {} });

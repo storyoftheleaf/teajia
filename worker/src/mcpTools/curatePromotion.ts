@@ -3,6 +3,7 @@ import { issueTicket, consumeTicket, previewEnvelope, INVALID_TICKET } from './t
 import { requireCurateManager, type CurateGuard } from '../curateMutations';
 import { loadPromotableCompassEntry, promoteCompassEntry, promotionRowGuard, promotionCapture, CompassPromotionError } from '../curatePromotion';
 import { compassVendorId } from '../curateReceiptProduct';
+import { wisdomEntryPrompt } from '../wisdomEntryPrompt';
 import { sha256Hex } from '../inquiryDomain';
 
 type Row = Record<string, any>;
@@ -45,7 +46,7 @@ export const curatePromotionTools:ToolModule={
     if(!valid?.valid) return {error:'stale_preview',message:'The tea, vendor or inventory identity changed. Preview again.'};
     try {
       const {status,...result}=await promoteCompassEntry(env.DB,auth.accountId,ticket.entry,{auth,guards:ticket.guards,agent:ticket.agent,key:await sha256Hex(String(args.confirm))});
-      return {committed:true,...result};
+      return {committed:true,...result,...wisdomEntryPrompt(result.id,(result.product as {type?:string|null}|null)?.type)};
     } catch(error) {
       if(error instanceof CompassPromotionError && error.status===409) return {error:'stale_preview',message:'The tea, vendor or inventory identity changed. Preview again.'};
       throw error;

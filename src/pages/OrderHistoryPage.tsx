@@ -1,3 +1,4 @@
+import { WhatThereIs, tableDoors } from '../components/teaTable/WhatThereIs';
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -10,12 +11,13 @@ import { formatOrderAmount } from '../lib/orderMoney';
 import { PayOrderAction } from '../components/shared/PayOrderAction';
 import { ReportPaymentAction } from '../components/shared/ReportPaymentAction';
 import { OrderJourneyStatus } from '../components/shared/OrderJourneyStatus';
-import { normalizeJourney, showsPaymentActions } from '../components/shared/orderJourneyDomain';
+import { normalizeJourney, offersOrderPayment } from '../components/shared/orderJourneyDomain';
 import { SampleHistorySection } from './SampleHistoryPage';
+import { serverStampDate } from '../lib/serverStamp';
 
 function formatDate(iso: string): string {
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return iso;
+  const d = serverStampDate(iso);
+  if (!d) return iso;
   return d.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
@@ -73,12 +75,11 @@ export default function OrderHistoryPage() {
       )}
 
       {!isLoading && !isError && orders.length === 0 && (
-        <div className="rounded border border-tea-border bg-tea-surface p-8 text-center">
-          <Icons.Clock className="w-8 h-8 text-tea-gold/40 mx-auto mb-3" />
-          <p className={`${TYPOGRAPHY_CLASSES.body} text-tea-text mb-1`}>No orders yet</p>
-          <p className="text-ui-13 text-tea-text-sec max-w-xs mx-auto">
+        <div data-testid="orders-onward">
+          <p className="text-ui-14 text-tea-text-sec">
             Orders placed while signed in appear here. For an earlier guest order, use its private tracking link.
           </p>
+          <WhatThereIs rooms={1} doors={tableDoors()} />
         </div>
       )}
 
@@ -88,7 +89,7 @@ export default function OrderHistoryPage() {
             // Same derived stage the detail page reads, so a customer moving
             // between the two never sees the order described two ways.
             const journey = normalizeJourney(order.journey);
-            const offersPayment = order.status !== 'Draft' && order.status !== 'Void' && showsPaymentActions(journey, order.payment);
+            const offersPayment = offersOrderPayment(order.status, journey, order.payment);
             return (
             <li key={order.id}>
               <button

@@ -1,4 +1,6 @@
-import ExcelJS from 'exceljs';
+// ExcelJS is about a megabyte: it loads only when a workbook is read, never
+// with Manage itself.
+import type ExcelJS from 'exceljs';
 import { strFromU8, Unzip, UnzipInflate } from 'fflate';
 
 export const XLSX_INTAKE_LIMITS = Object.freeze({
@@ -187,7 +189,8 @@ export async function parseXlsxIntake(bytes: ArrayBuffer): Promise<IntakeRow[]> 
   const preflight = preflightXlsxZip(immutableBytes.buffer);
   validateActualZipExpansion(immutableBytes, preflight);
 
-  const workbook = new ExcelJS.Workbook();
+  const { default: Excel } = await import('exceljs');
+  const workbook = new Excel.Workbook();
   await workbook.xlsx.load(immutableBytes as unknown as Buffer);
 
   if (workbook.worksheets.length === 0) throw new Error('Workbook contains no worksheets.');

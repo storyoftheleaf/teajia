@@ -13,11 +13,16 @@ import { fmtNum } from '../../../utils/formatNumber';
 import { productToInventoryItem } from '../../utils';
 import type { Product } from '../../types';
 import { ShopIntroductionReview } from './ShopIntroductionReview';
+import { TeaLine } from './stock/TeaPage';
 import { StockPublication, stockPublicationState } from './StockPublication';
 import { StockPersonalOffer } from './StockPersonalOffer';
 import { useTeaChestStockAccount } from '../../../components/AccountPanel/TeaChestStockLinks';
 import { useAppStore } from '../../../lib/store';
 import { effectivePurpose } from './domain';
+import { useListingEntry } from './useListingEntry';
+import { useQueryClient } from '@tanstack/react-query';
+import { wisdomEntryApi } from '../../../lib/wisdomEntryApi';
+import { refreshCommerceQueries } from '../../../lib/refreshCommerce';
 
 type PublicationProps = Omit<ComponentProps<typeof StockPublication>, 'product'>;
 
@@ -52,12 +57,12 @@ function StandardStockListingReview({ product, entryId, applyWording, openReques
     }
   }, [openRequested, onOpenHandled]);
   const status = stockPublicationState(product, publication.canPublish);
-  return <section aria-label="Shop publication" className="mx-3 mb-3">
-    <TeaCard teaType={product.type}
-      title={<TeaCardTitle>Shop listing</TeaCardTitle>}
-      meta={<TeaCardMeta primary={status} />}
-      actions={<Button type="button" size="sm" onClick={() => setOpen(true)}>Review listing</Button>}
-    />
+  // One of the tea page's own rows, like On the shelf and Change, never a card of its own.
+  return <section aria-label="Shop publication">
+    <TeaLine label="Shop listing">
+      <span className="text-admin-text">{status}</span>
+      <Button type="button" variant="quiet" size="sm" onClick={() => setOpen(true)}>Review listing</Button>
+    </TeaLine>
     <Modal isOpen={open} onClose={() => setOpen(false)} title="Review listing" className="!max-w-4xl">
       {returnTo && <div className="px-3 py-2">
         <Link className="btn-quiet btn-sm" to={returnTo}><ArrowLeft size={16} aria-hidden="true" />Back to tea decision</Link>
@@ -88,6 +93,12 @@ function ListingContents({ product, entryId, applyWording, publication }: {
     ? [...new Set([quote.grams, ...offeredSizes(retail, item.stock_g, quote).map(q => q.grams)])].sort((a, b) => a - b)
     : [];
   const status = stockPublicationState(product, publication.canPublish);
+  const entry = useListingEntry(product.id, product.type);
+  const queryClient = useQueryClient();
+  const listAnyway = async (gate: 'isPublic' | 'shownInShop' | 'status') => {
+    await wisdomEntryApi.listWithoutEntry(product.id, gate);
+    await refreshCommerceQueries(queryClient, undefined, { changedProductIds: [product.id] });
+  };
 
   return <div className="mx-auto max-w-4xl px-3 pb-3">
     <TeaCard teaType={product.type} testId="stock-listing-review"
@@ -106,7 +117,7 @@ function ListingContents({ product, entryId, applyWording, publication }: {
           <strong data-testid="listing-buyer-total" className="break-words text-ui-16 text-tea-text">{quote ? price.total(quote.totalUsd) : warePrice ?? 'Unavailable'}</strong>
         </TeaCardMetric>
       </>}
-      actions={<StockPublication product={product} {...publication} />}
+      actions={<StockPublication product={product} {...publication} entry={entry} listAnyway={listAnyway} />}
     >
       <div className="space-y-4 px-3 py-3">
         {quote && <p className="text-ui-13 text-tea-text-sec">

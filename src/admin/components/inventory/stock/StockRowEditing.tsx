@@ -1,15 +1,19 @@
+import '../../../../styles/manage-rooms.css';
 import { useCallback, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Button } from '../../../../components/shared/Button';
 import type { Product } from '../../../types';
 import { PREPARATION_NEED_LABELS, deriveInventoryStage, preparationNeed, type IncomingInventorySummary } from '../domain';
 import { STOCK_GROUP_SWITCH } from '../config';
+import { Link, useSearchParams } from 'react-router-dom';
+import { withParam } from '../helpers';
+import { teaPlace } from '../TeaPlace';
 import { isLow, isUnchecked } from '../phone/groupStock';
 import { PhoneTeaSheet } from '../phone/PhoneTeaSheet';
 import { QuickPhotoSheet } from './QuickPhotoSheet';
 import { stockNextStepLabel, useStockNextStep } from './StockCardSections';
 
 // The rooms' pieces, passed on so InventoryView has one line to import them from.
-export { ROOMS_MIN_WIDTH, useStockRooms } from './StockRooms';
+export { ROOMS_MIN_WIDTH, colsBesideRail, yearUnderName, photoBesideName, useStockRooms } from './StockRooms';
 export { RoomShelfTools } from './RoomTabs';
 
 // Stock as a list you change where you read it (Adrian, 2026-11-25): grouped by
@@ -19,7 +23,7 @@ export { RoomShelfTools } from './RoomTabs';
 
 /** Supplier · Type · Stage, three words beside the filters. Choosing the open
  *  one again goes back to Supplier, the page's starting point. */
-export function StockGroupSwitch({ value, onChange, placement }: { value: string; onChange: (value: string) => void; placement: 'bar' | 'line' | 'rail' }) {
+export function StockGroupSwitch({ value, onChange, placement }: { value: string; onChange: (value: string) => void; placement: 'bar' | 'line' }) {
   // Above the groups when the page stands as rooms; beside the filters on a
   // narrower laptop; its own line under them on a phone.
   return <div role="group" aria-label="Group teas by" className={`stock-group-switch stock-group-switch-${placement}`} data-testid={`stock-group-switch-${placement}`}>
@@ -31,14 +35,60 @@ export function StockGroupSwitch({ value, onChange, placement }: { value: string
   </div>;
 }
 
+const STOCK_PLACES = [
+  { value: 'private', label: 'Private' },
+  { value: 'shop', label: 'Shop' },
+  { value: 'published', label: 'Published' },
+] as const;
+export type StockPlaceFilter = typeof STOCK_PLACES[number]['value'];
+
+/** The place Stock is narrowed to, read from the address (?place=private|shop|published). */
+export function readStockPlace(params: URLSearchParams): StockPlaceFilter | null {
+  const value = params.get('place');
+  return STOCK_PLACES.some(option => option.value === value) ? value as StockPlaceFilter : null;
+}
+
+/** Does a tea sit in the chosen place? No place chosen keeps every tea. */
+export function inStockPlace(product: Product, place: StockPlaceFilter | null): boolean {
+  return !place || teaPlace(product) === place;
+}
+
+/** Private · Shop · Published, three words that narrow Stock to one place
+ *  (Adrian, 2026-12-17: "only show stock in store vs personal"). Choosing the
+ *  open one again shows every tea. The 'path' placement is the far left of
+ *  Stock's top row (2026-12-19), with Samples first: it opens Curate's Library
+ *  until its teas sit in this grid. 'line' is the phone's own line. */
+export function StockPlaceSwitch({ placement }: { placement: 'line' | 'path' }) {
+  const [params, setParams] = useSearchParams();
+  const value = readStockPlace(params);
+  const path = placement === 'path';
+  const words = STOCK_PLACES.map(option => {
+    const on = value === option.value;
+    return <Button key={option.value} variant="plain" type="button" aria-pressed={on} className={path ? 'stock-path-word' : undefined}
+      onClick={() => setParams(current => withParam(current, 'place', on ? null : option.value), { replace: true })}>{option.label}</Button>; // history: refine
+  });
+  if (path) return <nav aria-label="Where teas are on their path" className="stock-path-words" data-testid="stock-path-words">
+    <Link to="/admin/compass?tab=library" className="stock-path-word">Samples</Link>{words}
+  </nav>;
+  return <div role="group" aria-label="Show teas in" className="stock-group-switch stock-group-switch-line" data-testid="stock-place-switch-line">{words}</div>;
+}
+
+/** Tea | Wares at the head of the supplier list (Adrian, 2026-12-19): each side
+ *  has its own suppliers, so the switch sits with them. */
+export function StockCorpusSwitch({ value, onChange }: { value: 'tea' | 'teaware'; onChange: (value: 'tea' | 'teaware') => void }) {
+  return <div role="group" aria-label="Tea or wares" className="stock-group-switch stock-group-switch-rail" data-testid="stock-corpus-switch">
+    {([['tea', 'Tea'], ['teaware', 'Wares']] as const).map(([key, label]) => <Button key={key} variant="plain" type="button" aria-pressed={value === key} onClick={() => onChange(key)}>{label}</Button>)}
+  </div>;
+}
+
 /** The group line's warnings: how many are low and how many were never counted. */
 export function StockGroupFlags({ items }: { items: readonly Product[] }) {
   const low = items.filter(isLow).length;
   const uncounted = items.filter(isUnchecked).length;
   if (!low && !uncounted) return null;
   return <span className="stock-group-flags" data-testid="stock-group-flags">
-    {low > 0 && <span className="text-tea-gold" title={`${low} low`}>{low}</span>}
-    {uncounted > 0 && <span>{uncounted} never counted</span>}
+    {low > 0 && <span className="text-tea-gold">{low} low</span>}
+    {uncounted > 0 && <span>{uncounted} uncounted</span>}
   </span>;
 }
 
@@ -94,6 +144,8 @@ export function useStockRowEditing(o: RowEditingOptions) {
     const labels = new Map<string, string>();
     if (o.groupBy === 'stage' || o.category !== 'tea') return labels;
     for (const product of o.products) {
+      // A missing count is already the ring beside the stock number; no words for it (Adrian, 2026-12-18).
+      if (preparationNeed(product) === 'count') continue;
       const label = needLabelFor(product, o.incoming[product.id]);
       if (label) labels.set(product.id, label);
     }

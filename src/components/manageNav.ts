@@ -1,8 +1,12 @@
 import type { ComponentType } from 'react';
 import type { IconProps } from '@phosphor-icons/react';
-import {
-  CalendarBlank, Receipt, AddressBook, BookOpen, Package, Compass, GearSix,
-} from '@phosphor-icons/react';
+import { CalendarBlank } from '@phosphor-icons/react/dist/csr/CalendarBlank';
+import { Receipt } from '@phosphor-icons/react/dist/csr/Receipt';
+import { AddressBook } from '@phosphor-icons/react/dist/csr/AddressBook';
+import { BookOpen } from '@phosphor-icons/react/dist/csr/BookOpen';
+import { Package } from '@phosphor-icons/react/dist/csr/Package';
+import { Compass } from '@phosphor-icons/react/dist/csr/Compass';
+import { GearSix } from '@phosphor-icons/react/dist/csr/GearSix';
 import { useAuth } from '../hooks/useAuth';
 import { useAppStore, selectHasBundle, selectIsOwnerTier } from '../lib/store';
 import { ADMIN_CONNECTION_ROUTES, getVisibleAdminItemIds } from './navigationConnections';
@@ -39,8 +43,9 @@ export interface ManageNav {
   /** Every room the signed-in person may open, Settings included. */
   items: ManageItem[];
   /**
-   * Today, the owner's overview (the old Dashboard). It is not a room: the word
-   * Manage at the top of the column opens it. Null for anyone its route refuses.
+   * Today, the owner's overview (the old Dashboard), now part of Your Table
+   * (Adrian, 2026-12-02). It is not a room: the word Manage at the top of the
+   * column opens it. Null for anyone but the owner tier, who alone sees it.
    */
   today: { label: string; path: string } | null;
   /** True when there is at least one room to show. */
@@ -72,7 +77,8 @@ export interface ManageListFlags {
   hasStock?: boolean;
 }
 
-export const TODAY_PATH = '/admin/dashboard';
+/** Today lives on Your Table since 2026-12-02; /admin/dashboard redirects here. */
+export const TODAY_PATH = '/account';
 
 /**
  * Every Manage room before the gates, as a pure function so the one-word guard
@@ -95,6 +101,10 @@ export function buildManageItems(f: ManageListFlags): ManageItem[] {
         ...(owner || f.hasStock ? [{ id: 'purchases', path: '/admin/purchase-orders', label: 'Purchases' }] : []),
         // The network catalog: carrying other houses' teas into this shop.
         { id: 'network', path: '/admin/network?tab=catalog', label: 'Network' },
+        // Teajia Bali's teas at wholesale prices, for a partner shop to source.
+        // It sat under Stock as "Tea Glossary", a name the Wisdom Base already
+        // uses; sourcing is Curate's work (site map, 2026-12-02).
+        ...(f.hasCatalog ? [{ id: 'catalog', path: '/admin/catalog', label: 'Teajia Catalog' }] : []),
       ],
     },
     // The shelf.
@@ -105,7 +115,6 @@ export function buildManageItems(f: ManageListFlags): ManageItem[] {
             // Teas still being written up before they go on the shelf (was
             // "Capture", a second word for the capturing Curate does).
             { id: 'drafts', path: '/admin/capture', label: 'Drafts' },
-            { id: 'catalog', path: '/admin/catalog', label: 'Tea Glossary' },
           ]
         : undefined,
     },
@@ -178,7 +187,7 @@ export function useManageNav(): ManageNav {
 
   return {
     items,
-    // The dashboard route admits the owner tier and nobody else.
+    // Today's part of Your Table shows to the owner tier and nobody else.
     today: isOwnerTier ? { label: 'Today', path: TODAY_PATH } : null,
     hasManageRoom: auth.isAuthenticated && (items.length > 0 || canCreateCollections),
     hasSettingsRoute: items.some(item => item.id === 'settings'),

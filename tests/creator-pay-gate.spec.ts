@@ -101,11 +101,12 @@ test.describe('the pay gate', () => {
     await expect(sheet).toContainText('For tea bought at Tanaka Tea House');
     await expect(sheet).toContainText('Two ways. Both come straight to me.');
     await expect(sheet).toContainText(KENJI_BANK_DETAIL);
-    // Canvas version 25: a divider per method, plain rows under it, no labels beside the values.
+    // A divider per method; each part of a bank detail is its own short row (Name, Account) with its own copy.
     await expect(sheet.getByRole('heading', { name: 'Bank transfer' })).toBeVisible();
-    await expect(sheet.getByRole('heading', { name: 'Payment link' })).toBeVisible();
-    await expect(sheet.getByRole('button', { name: 'Copy recipient name' })).toBeVisible();
-    await expect(sheet.getByRole('button', { name: 'Copy Bank transfer (Kyoto) details' })).toBeVisible();
+    // Each method is a region named by its kind, headed by the method's own name.
+    await expect(sheet.getByRole('region', { name: 'Payment link' }).getByRole('heading', { name: 'Pay online' })).toBeVisible();
+    await expect(sheet.getByRole('button', { name: 'Copy name' })).toBeVisible();
+    await expect(sheet.getByRole('button', { name: 'Copy all' })).toBeVisible();
     await expect(sheet.getByRole('link', { name: /Open Pay online/ })).toHaveAttribute('href', 'https://example.com/pay/tanaka-tea-house');
     await expect(sheet).toContainText('Card or wallet, any currency.');
     const open = sheet.getByRole('link', { name: /Open Pay online/ });
@@ -113,7 +114,7 @@ test.describe('the pay gate', () => {
     expect(openStyle).toMatchObject({ bottom: '1px', top: '0px', caps: 'none' });
     expect(openStyle.height).toBeGreaterThanOrEqual(tapFloor());
     const sheetText = await sheet.innerText();
-    for (const label of ['Recipient', 'Account', 'Choose a transfer method', 'External transfer', 'Share this payment page', 'Pay · ']) expect(sheetText).not.toContain(label);
+    for (const label of ['Recipient', 'Choose a transfer method', 'External transfer', 'Share this payment page', 'Pay · ']) expect(sheetText).not.toContain(label);
     await expect(page.getByTestId('pay-gate')).toHaveCount(0);
     expect(await noHorizontalOverflow(page)).toBe(true);
     expect(meaningfulErrors(errors), 'console errors on the sheet').toHaveLength(0);
@@ -137,6 +138,16 @@ test.describe('the pay gate', () => {
     await mockCreatorApi(page, { viewer: 'stranger' });
     await page.goto('/people/kenji-tanaka/pay?t=00000000000000000000000000000000');
     await expect(page.getByTestId('pay-gate')).toBeVisible();
+    expect(await page.locator('body').innerText()).not.toContain('0092');
+  });
+
+  test('an invoice link with a wrong key says the link is not opening, and whom to ask', async ({ page }) => {
+    await mockCreatorApi(page, { viewer: 'stranger' });
+    await page.goto('/people/kenji-tanaka/pay?amount=40.00&currency=USD&reference=00001&t=00000000000000000000000000000000');
+    const refusal = page.getByTestId('pay-link-not-opening');
+    await expect(refusal).toContainText('This invoice link is not opening');
+    await expect(refusal).toContainText('Ask Kenji to send it again.');
+    await expect(page.getByTestId('pay-gate')).toHaveCount(0);
     expect(await page.locator('body').innerText()).not.toContain('0092');
   });
 });

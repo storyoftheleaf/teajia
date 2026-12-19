@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-24T07:01:10.367Z",
+  "composedAt": "2026-12-16T04:31:00.075Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,8 +11,8 @@
     "form": "Loose",
     "year": 1993,
     "origin": "Yunnan, China",
-    "stockGrams": 2000,
-    "pricePerGramUsd": 0.31,
+    "stockGrams": 1445,
+    "pricePerGramUsd": 0.28,
     "tags": []
   },
   "entry": {
@@ -20,21 +20,25 @@
     "paragraphs": [
       {
         "layer": "named",
-        "text": "Y562 is the export code for a loose [ripe pu’er](shou:definition) from Yunnan, which drinkers nicknamed the [“little black box”](y562:little-black-box) after its carton. The Jixing mark on the front shows a tiger coming downhill. The box was made to carry the province’s [own brand](y562:export-trade). Much of Yunnan’s loose pu’er once travelled in bulk, and in Japan importers repacked it under their own labels. In 1980 Yunnan brought packaging and tea export designers together to change that, so Y562 carried Chinese lettering on the front and “Superior Yunnan Pu-erh Tea” on the back."
+        "label": "The strain",
+        "text": "Y562 is the export code for a loose [ripe pu’er](shou:definition) from Yunnan, nicknamed the [little black box](y562:little-black-box) after its carton. Jixing is the brand mark on its front, a tiger coming downhill that designer Tang Zheng drew from [an openwork jade tiger pendant](y562:designers). The box came out of [a 1980 effort](y562:export-trade) to let Yunnan’s tea reach shop counters abroad under the province’s own brand. Its companion in the range was Y671, the little yellow box."
       },
       {
         "layer": "named",
-        "text": "Tang Zheng drew the tiger from an openwork jade pendant, and Yin Huize framed the lettering with patterns taken from Chinese lacquerware. The two took cartons painted by hand to the spring [Canton Fair](y562:designers), and buyers ordered from those samples. Pu’er magazine describes the [original blend](y562:original-blend) as grades five and six of ripe tea from Menghai Tea Factory. Its yellow box companion, Y671, used grades six and seven from Kunming Tea Factory."
+        "label": "The grade",
+        "text": "Pu’er magazine describes the [original Y562 blend](y562:original-blend) as grades five and six of ripe tea from Menghai Tea Factory. Those numbers say how the leaf was sorted for the blend, and the yellow box used grades six and seven from Kunming Tea Factory instead."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "The leaf went through [wet piling](shou:wet-piling), heaped warm and damp so its own microbes could work on it for one to two months before it was dried. A team from the Kunming, Menghai and Xiaguan factories [learned the pile in Guangzhou in 1973](shou:piling-1973), and by 1975 Menghai’s method had settled into the ripe pu’er made today. This tea is from 1993, which puts it in the style’s third decade."
       },
       {
         "layer": "age",
-        "text": "This box dates from 1993, twenty years after Yunnan’s state factories brought the [wet pile](shou:wet-piling) into production, which places it in the style’s third decade. At thirty-three years it counts as [aged ripe pu’er](shou:age-aged). The leaf keeps changing with the air and moisture around it, so its storage has shaped it as much as its age."
+        "label": "The years",
+        "text": "At thirty-three years, it is well past the ten after which a ripe pu’er counts as [aged](shou:age-aged). The leaf keeps changing slowly with the air and moisture around it, so the way a tea spent its years shapes it as much as their number."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Ripe pu’er takes boiling water: fermented, tightly packed leaf needs full heat to open, and it does not scald the way green tea can. A common start is about 7 grams to 100 ml and one quick rinse, which wakes the leaf and carries off dust and any pile smell. Then short steeps that lengthen as the leaf opens, so the cup stays clear rather than heavy; it gives eight or more good cups."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged ripe pu’er",
@@ -42,6 +46,8 @@
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -56,11 +62,11 @@
       "rev": 1
     },
     {
-      "claimId": "y562:export-trade",
+      "claimId": "y562:designers",
       "rev": 1
     },
     {
-      "claimId": "y562:designers",
+      "claimId": "y562:export-trade",
       "rev": 1
     },
     {
@@ -72,11 +78,11 @@
       "rev": 2
     },
     {
-      "claimId": "shou:age-aged",
+      "claimId": "shou:piling-1973",
       "rev": 1
     },
     {
-      "claimId": "shou:brewing",
+      "claimId": "shou:age-aged",
       "rev": 1
     },
     {
@@ -86,5 +92,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-25T14:03:25.929Z"
+  "approvedAt": "2026-12-16T04:31:15.173Z"
 }

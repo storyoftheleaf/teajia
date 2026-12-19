@@ -1,12 +1,12 @@
 
-// Tea type vocabulary lives in the shared wisdom base (src/wisdom) — re-exported
-// here so existing consumers keep working without importing from ../wisdom
-// directly. Do not redeclare this list.
-import { NON_TEA_TYPES, type TeaType } from './wisdom';
+// Tea type vocabulary lives in the shared wisdom base (src/wisdom), re-exported here so
+// existing consumers keep working without importing from ../wisdom. Do not redeclare it.
+import { NON_TEA_TYPES, type TeaType } from './wisdom/vocabulary';
 import type { NoteEntry } from './lib/noteEntries';
+import type { PlantFacts } from './lib/plantFacts';
 export type { NoteEntry } from './lib/noteEntries';
 import type { FamilyPageTier, FamilyPersonTasting } from './lib/familyContract';
-export { TEA_TYPES, type TeaType, NON_TEA_TYPES } from './wisdom';
+export { TEA_TYPES, type TeaType, NON_TEA_TYPES } from './wisdom/vocabulary';
 
 export interface TastingData {
   // Section 1: Sensation (temperature, weight, texture)
@@ -706,7 +706,7 @@ export interface CartItem {
    * line without one simply goes untinted.
    */
   type?: string;
-  image?: string; collectionSlug?: string; linkQuoted?: boolean; // from that collection link; when it quoted a price, that price with no handling amount
+  image?: string; collectionSlug?: string; linkQuoted?: boolean; // from that collection link; when it quoted a price, that rate on the shop's ladder
 }
 
 // Unified Inventory Type
@@ -732,7 +732,7 @@ export interface TeawareDetails {
   is_yixing?: boolean;
 }
 
-export interface InventoryItem {
+export interface InventoryItem extends PlantFacts {
   ordersPaused?: boolean;
   teawareDetails?: TeawareDetails;
   id: string;
@@ -817,7 +817,7 @@ export interface InventoryItem {
 // Public-safe product type (no cost/vendor fields)
 export type PublicProductType = TeaType | typeof NON_TEA_TYPES[number];
 
-export interface PublicProduct {
+export interface PublicProduct extends PlantFacts {
   ordersPaused?: boolean;
   teawareDetails?: TeawareDetails;
   id: string;
@@ -1251,6 +1251,7 @@ export interface WholesaleOrderCreateBody {
 
 /** Body for PUT /api/wholesale/orders/:id. */
 export interface WholesaleOrderUpdateBody {
+  currency?: string; // applied with replacement items
   shipping_address?: string | null;
   buyer_notes?: string | null;
   items?: Array<{
@@ -1504,7 +1505,7 @@ export interface SavedCollectionRow {
   hero_image_url?: string | null;
   curator_display_name?: string | null;
   item_count: number;
-  thumbnails: string[];
+  thumbnails: string[]; product_ids?: string[]; // product_ids: the teas it holds, in order
 }
 
 export interface CollectionItem {
@@ -1579,7 +1580,7 @@ export interface PublicCollectionResponse {
     title: string;
     note?: string | null;
     hero_image_url?: string | null;
-    curator_display_name?: string | null;
+    curator_display_name?: string | null; curator_slug?: string | null; // slug: the maker's page, only while published
   };
   items: PublicCollectionItem[];
   account: { name: string; slug?: string | null; whatsapp_number?: string | null } | null;

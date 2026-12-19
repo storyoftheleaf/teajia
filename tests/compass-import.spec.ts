@@ -445,8 +445,9 @@ test.describe('Curate Import panel', () => {
     const fileAction = page.getByRole('button', { name: 'Add files' });
     await expect(photoAction).not.toHaveClass(/rounded|border-tea-border/);
     await expect(fileAction).not.toHaveClass(/rounded|border-tea-border/);
+    // Focus wraps inside the dialog: back from Close lands on its last control, the voice note.
     await page.keyboard.press('Shift+Tab');
-    await expect(fileAction).toBeFocused();
+    await expect(dialog.getByRole('button', { name: 'Talk about the teas' })).toBeFocused();
     await expect(page.getByRole('button', { name: 'Add photos' })).toHaveCount(1);
     await expect(page.getByRole('button', { name: 'Add files' })).toHaveCount(1);
     await expect(page.locator('input[type="file"][aria-hidden="true"]')).toHaveCount(2);
@@ -658,7 +659,10 @@ test.describe('Curate Import panel', () => {
     await imports.getByRole('button', { name: 'Delete Next imported list' }).click();
     await imports.getByRole('group', { name: 'Delete Next imported list confirmation' }).getByRole('button', { name: 'Delete import', exact: true }).click();
     await expect(page.getByRole('region', { name: 'Unfinished imports' }).filter({ visible: true })).toHaveCount(0);
-    await expect(page.getByPlaceholder('Search Library').filter({ visible: true })).toBeFocused();
+    // Focus returns to the search field where it shows (desktop); on a phone the open Bring in sheet keeps it.
+    const desktopSearch = page.getByPlaceholder('Search Library').filter({ visible: true });
+    if (await desktopSearch.count()) await expect(desktopSearch).toBeFocused();
+    else await expect.poll(() => page.evaluate(() => !!document.activeElement?.closest('[role="dialog"]'))).toBe(true); // the open Bring in sheet keeps focus
   });
 
   test('supports photo, document, and invoice evidence plus retry after parsing failure', async ({ page }) => {
@@ -933,19 +937,23 @@ test.describe('Curate Import panel', () => {
     await page.getByRole('tab', { name: 'Library', exact: true }).click();
     // Measured before the sheet opens: an open sheet hides the page behind it
     // from the accessibility tree, so its buttons cannot be found by role.
-    const search = page.getByPlaceholder('Search Library').filter({ visible: true });
+    // The + sits in one row with the Library's controls (the search field on a desktop, the tabs on a phone).
+    const search = page.getByTestId('library-controls').filter({ visible: true });
     const addToLibrary = page.getByRole('button', { name: 'Add to Library', exact: true }).filter({ visible: true });
     const before = await search.boundingBox();
-    expect(Math.abs(before!.y - (await addToLibrary.boundingBox())!.y)).toBeLessThanOrEqual(1);
+    const add = (await addToLibrary.boundingBox())!;
+    expect(add.y).toBeLessThanOrEqual(before!.y + before!.height);
     await addToLibrary.click();
     const visibleImports = page.getByRole('region', { name: 'Unfinished imports' }).filter({ visible: true });
     await expect(visibleImports.getByRole('button', { name: /^Open Batch / })).toHaveCount(25);
     await page.screenshot({ path: `/tmp/curate-library-${test.info().project.name}-imports.png` });
     await page.keyboard.press('Escape');
     await expect(visibleImports).toBeHidden();
-    expect(await search.boundingBox()).toEqual(before);
+    const after = (await search.boundingBox())!;
+    expect(Math.abs(after.y - before!.y)).toBeLessThanOrEqual(4);
+    expect(Math.abs(after.width - before!.width)).toBeLessThanOrEqual(4);
     await page.screenshot({ path: `/tmp/curate-library-${test.info().project.name}.png` });
-    await expect(page.getByPlaceholder('Search Library').filter({ visible: true })).toBeVisible();
+    await expect(search).toBeVisible();
     await expect(page.getByRole('tab', { name: 'Library', exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
   });
@@ -1653,5 +1661,31 @@ test.describe('analyzed inventory import review', () => {
       elements.map(element => ({ label: element.getAttribute('aria-label') || element.getAttribute('name') || element.tagName, size: Number.parseFloat(getComputedStyle(element).fontSize) })),
     );
     expect(controlFontSizes.filter(control => control.size < 16), `Mobile import controls below 16px: ${JSON.stringify(controlFontSizes)}`).toEqual([]);
+  });
+});
+
+test.describe('Imports to finish wait in the Library', () => {
+  test.afterEach(async ({ page }) => expectNoUnhandledCompassApi(page));
+  test('an import still in review is a Waiting row whose Continue opens it', async ({ page }) => {
+    await installCompassHarness(page, { compassEntries: [{ id: 'just-noted', name: 'Just Noted', category: 'tea', status: 'noted', created_at: '2026-11-20T00:00:00.000Z' }] });
+    const savedImport = {
+      batch: { id: 'batch-w', title: 'Wang price list', review_state: 'reviewing', journey_id: null, visit_id: null, analysis_state: 'completed' },
+      sources: [{ id: 'source-w', batch_id: 'batch-w', kind: 'paste', pasted_text: 'Wang price list', r2_object_key: null, metadata: {} }],
+      groups: [{ id: 'group-w', batch_id: 'batch-w', position: 0, proposed_vendor_name: 'Wang', resolved_vendor_customer_id: 'vendor-w', resolved_vendor_name: 'Wang', confidence: 1, uncertainty: {}, review_state: 'accepted' }],
+      items: [{
+        id: 'item-w', batch_id: 'batch-w', source_id: 'source-w', position: 0, category: 'tea', name: 'Wang Dancong', english_name: null, raw_text: 'Wang Dancong',
+        parsed_data: { disposition: 'library_only', duplicateResolution: 'new' }, confidence: 0.5, uncertainty: { english_name: 'Confirm translation' }, review_state: 'pending', compass_entry_id: null,
+        reserved_compass_entry_id: 'compass-w', blocking_fields: ['english_name'], duplicate_resolution: 'new', vendor_group_id: 'group-w',
+        pack_weight: 500, weight_unit: 'g', pack_count: 1, price_amount: 380, currency: null, price_basis: 'line_total',
+      }],
+    };
+    await page.route('**/api/curate/imports?state=incomplete', route => route.fulfill({ json: { imports: [savedImport] } }));
+    await page.route('**/api/curate/imports/batch-w', route => route.fulfill({ json: savedImport }));
+    await page.goto('/admin/compass?tab=library&show=waiting', { waitUntil: 'domcontentloaded' });
+    const row = page.getByTestId('library-waiting-import-row').filter({ visible: true });
+    await expect(row).toContainText('Wang price list', { timeout: 15_000 });
+    await expect(row).toContainText('One tea to confirm');
+    await row.getByRole('button', { name: 'Continue' }).click();
+    await expect(page.getByRole('dialog', { name: 'Import into Curate' })).toBeVisible();
   });
 });

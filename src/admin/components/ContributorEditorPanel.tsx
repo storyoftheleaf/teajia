@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { api } from '../../lib/api';
 import { familyApi } from '../../lib/familyApi';
@@ -17,7 +17,7 @@ import { ACTION, LABEL, LINE_SANS, Line, Prose, QUESTION, QUIET } from './contri
 import { GALLERY_IMAGE_LIMIT } from './contributorEditor/GalleryPlace';
 import { EditorRow, EditorSheet, type SheetId } from './contributorEditor/CardParts';
 import { MISSING_BEGINNINGS, personPageParts, tidyLinks, type PersonValue } from './contributorEditor/PersonPage';
-import { imagesFrom } from './contributorEditor/photoUpload';
+import { imagesFrom, personPhotoUploader, PhotoUploadContext } from './contributorEditor/photoUpload';
 
 // The shop's contributor editor: the same card and rows a tea master sees on
 // their own page (PersonPage), plus the two rows only the shop sees, Shops and
@@ -416,6 +416,8 @@ export const ContributorEditorPanel: React.FC<Props> = ({ contributor, onClose, 
     take(files);
   };
 
+  // Their portrait, face and gallery are kept under this person, not among the shop's product photos.
+  const uploadPersonPhoto = useMemo(() => personPhotoUploader(persistedContributor?.id ?? null), [persistedContributor?.id]);
   const pending = persistedContributor?.has_pending_draft === true;
   const published = persistedContributor?.is_published === 1;
   const slug = persistedContributor?.id ?? form.id ?? '';
@@ -478,7 +480,7 @@ export const ContributorEditorPanel: React.FC<Props> = ({ contributor, onClose, 
   });
 
   return (
-    <>
+    <PhotoUploadContext.Provider value={uploadPersonPhoto}>
       <div className="fixed inset-0 z-drawer bg-tea-bg/80" aria-hidden onClick={saving ? undefined : onClose} />
       <aside
         ref={dialogRef}
@@ -671,6 +673,6 @@ export const ContributorEditorPanel: React.FC<Props> = ({ contributor, onClose, 
           </div>
         )}
       </aside>
-    </>
+    </PhotoUploadContext.Provider>
   );
 };

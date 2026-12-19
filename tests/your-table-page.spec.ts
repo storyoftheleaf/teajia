@@ -2,8 +2,8 @@ import type { Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 import { primaryNav } from './helpers/navigation';
 
-// Launch 4, Your Table as a page (todo/plans/guests-and-tea-masters-launch-4-run.md,
-// K8; todo/plans/your-table.md). At 390 by 844 and on the desk, with mocked
+// Launch 4, Your Table as a page (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-4-run.md,
+// K8; https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/your-table.md). At 390 by 844 and on the desk, with mocked
 // routes. The page is closed until Adrian says yes at the gate: with
 // VITE_YOUR_TABLE_PAGE_OPEN=true on the site these walk the page and each of
 // its views once; without it they prove /account is the overlay it was.
@@ -105,7 +105,7 @@ test.describe('Your Table as a page, open', () => {
   test.skip(!pageOpen, 'Your Table is not a page yet; run with VITE_YOUR_TABLE_PAGE_OPEN=true');
 
   for (const size of SIZES) {
-    test(`${size.name}: the glyph opens /account as a page, the tiles keep their words under quiet headings, back leaves`, async ({ page }) => {
+    test(`${size.name}: the glyph opens /account as a page, the Ledger shows what is yours, back leaves`, async ({ page }) => {
       await prepare(page, size);
       await page.goto('/shop');
       await tapGlyph(page);
@@ -115,14 +115,15 @@ test.describe('Your Table as a page, open', () => {
       await expect(table.getByRole('heading', { level: 1, name: 'Your Table' })).toBeVisible();
       // Not the overlay: nothing is laid over the page.
       await expect(page.locator('.z-panel-modal')).toHaveCount(0);
-      for (const heading of ['On your table', 'Your tea', 'Your path', 'Your page', 'Your tea houses']) {
-        await expect(table.getByRole('heading', { name: heading, exact: true })).toBeVisible();
-      }
-      // Every tile keeps its word, once.
-      for (const word of ['journal', 'sessions', 'remember', 'Tea Chest', 'discover', 'profile', 'orders', 'journey', 'switch']) {
-        await expect(table.getByRole('button', { name: new RegExp(`^${word}`) })).toHaveCount(1);
-      }
-      await expect(page.getByTestId('table-group-tea').getByRole('button')).toHaveCount(3);
+      const ledger = page.getByTestId('your-table-ledger');
+      await expect(ledger.getByRole('heading', { name: 'Yours', exact: true })).toBeVisible();
+      // The journal shows the last tasting itself, not a word for it.
+      await expect(ledger.locator('[data-block="journal"]').getByText('Quiet Oolong')).toBeVisible();
+      // A member who sells nothing and hosts nothing has no column of work.
+      await expect(ledger.locator('[data-column="needs"]')).toHaveCount(0);
+      // The Tea Chest opens from its own block; the foot keeps Settings.
+      await expect(ledger.getByTestId('ledger-door-tea-chest')).toHaveCount(1);
+      await expect(ledger.locator('[data-block="foot"]').getByRole('link', { name: 'Settings', exact: true })).toHaveCount(1);
       await noSideScroll(page);
       await page.goBack();
       await expect(page).toHaveURL(/\/shop$/);
@@ -130,20 +131,18 @@ test.describe('Your Table as a page, open', () => {
 
     test(`${size.name}: sessions and the table switcher are addresses of their own, and back walks them`, async ({ page }) => {
       await prepare(page, size);
-      await page.goto('/account');
+      await page.goto('/account/sessions');
       const table = page.getByTestId('your-table-page');
-      await table.getByRole('button', { name: /^sessions/ }).click();
-      await expect(page).toHaveURL(/\/account\/sessions$/);
-      await expect(table.getByRole('heading', { level: 1, name: 'Sessions' })).toBeVisible();
+      await expect(table.getByRole('heading', { level: 1, name: 'Tables' })).toBeVisible();
       await table.getByRole('button', { name: 'Past', exact: true }).click();
       await expect(page).toHaveURL(/\/account\/sessions\?when=past$/);
-      await expect(table.getByText('No past sessions yet.')).toBeVisible();
+      await expect(table.getByText('No past tables yet.')).toHaveCount(0);
       await page.goBack();
       await expect(page).toHaveURL(/\/account\/sessions$/);
       await table.getByRole('button', { name: 'Back' }).click();
       await expect(page).toHaveURL(/\/account$/);
 
-      await table.getByRole('button', { name: /^switch/ }).click();
+      await table.getByRole('button', { name: 'All your tables', exact: true }).click();
       await expect(page).toHaveURL(/\/account\/tea-houses$/);
       await expect(table.getByRole('heading', { level: 1, name: 'Switch table' })).toBeVisible();
       await expect(table.getByRole('button', { name: /^Second Table/ })).toBeVisible();
@@ -155,10 +154,17 @@ test.describe('Your Table as a page, open', () => {
     test(`${size.name}: journal and Tea Chest open their own pages, and each tasting says where it is`, async ({ page }) => {
       const state = await prepare(page, size);
       await page.goto('/account');
-      await page.getByTestId('your-table-page').getByRole('button', { name: /^Tea Chest/ }).click();
+      const ledger = page.getByTestId('your-table-ledger');
+      await ledger.getByTestId('ledger-door-tea-chest').click();
       await expect(page).toHaveURL(/\/account\/cellar$/);
       await page.goBack();
-      await page.getByTestId('your-table-page').getByRole('button', { name: /^journal/ }).click();
+      // The Add line opens the Tea Chest with its form ready, and back closes it.
+      await ledger.locator('[data-block="add"]').getByRole('link', { name: 'A tea you own', exact: true }).click();
+      await expect(page).toHaveURL(/\/account\/cellar\?add=1$/);
+      await expect(page.getByPlaceholder('Tea name')).toBeVisible();
+      await page.goBack();
+      await expect(ledger.locator('[data-block="tea-chest"]').getByRole('link', { name: 'Add', exact: true })).toBeVisible();
+      await ledger.locator('[data-block="journal"]').getByRole('link', { name: 'Write', exact: true }).click();
       await expect(page).toHaveURL(/\/account\/journal$/);
 
       const lines = page.getByTestId('journal-share-line');

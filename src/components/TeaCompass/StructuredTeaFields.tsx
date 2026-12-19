@@ -42,7 +42,7 @@ type RouteDraft = { id: string; mode: string; label: string; amount: string; cur
 const newRoute = (): RouteDraft => ({ id: crypto.randomUUID(), mode: '', label: '', amount: '', currency: '', basis: '', quantity: '', priceKind: '', destination: '' });
 
 /** Tea-specific facts stay here; vendor, order, freight and quote facts are read from shared records. */
-export function StructuredTeaFields({ entry, onChange, routeOnly = false, flat = false, leading }: { entry: StructuredTeaEntry; onChange: (patch: Partial<StructuredTeaEntry>) => void; routeOnly?: boolean; flat?: boolean; tightTop?: boolean; leading?: React.ReactNode; bare?: boolean }) {
+export function StructuredTeaFields({ entry, onChange, routeOnly = false, flat = false, leading, gradePicked = false }: { entry: StructuredTeaEntry; onChange: (patch: Partial<StructuredTeaEntry>) => void; routeOnly?: boolean; flat?: boolean; tightTop?: boolean; leading?: React.ReactNode; bare?: boolean; /** The grade is picked from the Wisdom list above (Tea details), so it is not typed here. */ gradePicked?: boolean }) {
   const [detailsOpen, setDetailsOpen] = useState(false);
   const { quoteLine } = useTeaSupplierQuote(entry);
   const [draft, setDraft] = useState<RouteDraft | null>(null);
@@ -88,14 +88,13 @@ export function StructuredTeaFields({ entry, onChange, routeOnly = false, flat =
       {leading}
       {!routeOnly && <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <Field label="Quoted age" value={entry.ageQuoted} onCommit={value => onChange({ ageQuoted: value as string | null })} />
-        <Field label="Grade" value={entry.grade} onCommit={value => onChange({ grade: value as string | null })} />
+        {!gradePicked && <Field label="Grade" value={entry.grade} onCommit={value => onChange({ grade: value as string | null })} />}
         <Field label="Pack weight (g)" value={entry.packSizeGrams} number minimum={0} onCommit={value => onChange({ packSizeGrams: value as number | null })} />
         <Field label="Pack description" value={entry.packSizeLabel} onCommit={value => onChange({ packSizeLabel: value as string | null })} />
         {!quoteLine && <Field label="Vendor item number" value={entry.vendorItemNumber} onCommit={value => onChange({ vendorItemNumber: value as string | null })} />}
 
       </div>}
       {!routeOnly && <>
-        <p className="text-ui-12 text-tea-text-sec">Pack weight is per cake, can or piece. The quoted weight above is what the supplier price covers.</p>
         <TeaSourcingConnections entry={entry} />
 
       </>}

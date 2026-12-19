@@ -1,3 +1,6 @@
+import '../../styles/manage-rooms.css';
+import { useCurateRedesign } from '../curate/curateRedesign';
+import { listenForLeave } from '../curate/useAutosaveOnLeave';
 import React, { useState, useCallback, useRef, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
@@ -131,6 +134,17 @@ interface TastingSessionProps {
    * it passes its scope here. With none, the session is exactly as before.
    */
   className?: string;
+  /**
+   * Optional: one row under the top bar once the tasting is saved, where
+   * "Saved" shows (Curate's "Do you want it?"). Nothing shows during the
+   * tasting. `wantToPurchase` is the impression's "Want to purchase this".
+   */
+  endQuestion?: (context: { wantToPurchase: boolean }) => React.ReactNode;
+  /**
+   * Optional: each new number asks the session to close, as its X does, so
+   * a browser Back that left the tasting still asks to save changes.
+   */
+  closeRequest?: number;
 }
 
 const TeaLeafRating: React.FC<{ rating: number }> = ({ rating }) => (
@@ -188,7 +202,7 @@ function tastingFingerprint(value: unknown): string {
 
 export const TastingSession: React.FC<TastingSessionProps> = ({
   item, onClose, onSave, onAfterSave, adminMode = false, initialData, showVerdict = false, onOrderTea, onCreatePO, onWriteDescription, writeDraftReview = false,
-  detailsPanel, startOnDetails = false, startOnWheel = false, sequence, className, privatePhotographs, previewOnly = false,
+  detailsPanel, startOnDetails = false, startOnWheel = false, sequence, className, privatePhotographs, previewOnly = false, endQuestion, closeRequest,
 }) => {
   const { updateTasting, upsertTastingByProductId, activeAccountId, activeUserId, activeAccount, tastingJournal, favoriteTeas, toggleFavoriteTea } = useAppStore();
   const { addNote } = useNotesStore();
@@ -256,6 +270,9 @@ export const TastingSession: React.FC<TastingSessionProps> = ({
   useScrollLock(true);
 
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
+  const hasSavedReview = !!(guestTasting || onOrderTea || onCreatePO || onWriteDescription);
+  // New Curate (Adrian, 2026-11-29): "Saved" itself opens the saved tasting, no extra row.
+  const savedOpensReview = !!useCurateRedesign() && hasSavedReview;
   const [savedEntryId, setSavedEntryId] = useState<string | null>(null);
 
   // Live draft review (admin + teaKey only): Mode 3 async collaborative tasting
@@ -318,7 +335,9 @@ export const TastingSession: React.FC<TastingSessionProps> = ({
   // Cleanup draft on unmount if session was abandoned (not saved)
   useEffect(() => {
     return () => {
-      if (savedStateRef.current !== 'saved') {
+      // Closing under the tasting (a route change, browser back) keeps it.
+      const keeping = autosaveRef.current();
+      if (!keeping && savedStateRef.current !== 'saved') {
         discardReviewDraft(draftReviewRef.current, id => api.teaReviews.remove(id));
       }
       if (draftDebounceRef.current) clearTimeout(draftDebounceRef.current);
@@ -385,14 +404,29 @@ export const TastingSession: React.FC<TastingSessionProps> = ({
     phase === 'tasting' &&
     tastingFingerprint(tastingData) !== baselineRef.current;
 
+  // Leaving saves (Adrian, 2026-12-08: "When you leave the tasting page it
+  // should auto save rather than ask"). The prompt is kept for the one case a
+  // save cannot happen by itself: a sourcing tasting still waiting on its
+  // verdict, or a save that just failed.
   const requestExit = useCallback((action: () => void, continues = false) => {
     if (saveState === 'saving') return;
     if (!isDirty) { action(); return; }
     pendingExit.current = { action, continues };
+    if (canSave) { void saveAndCloseRef.current(); return; }
+    // Nothing worth keeping (no notes, nothing changed from an empty start).
+    if (!(verdictRequired && verdict === null) && !hasNotes && !changedExisting) { finishExitRef.current(); return; }
     setClosePrompt(true);
-  }, [isDirty, saveState]);
+  }, [isDirty, saveState, canSave, verdictRequired, verdict, hasNotes, changedExisting]);
+  const saveAndCloseRef = useRef<() => Promise<void>>(async () => {});
+  const finishExitRef = useRef<() => void>(() => {});
 
   const handleCloseRequest = useCallback(() => requestExit(onClose), [requestExit, onClose]);
+  const lastCloseRequest = useRef(closeRequest);
+  useEffect(() => {
+    if (closeRequest === lastCloseRequest.current) return;
+    lastCloseRequest.current = closeRequest;
+    handleCloseRequest();
+  }, [closeRequest, handleCloseRequest]);
   const cancelExit = useCallback(() => {
     pendingExit.current = null;
     setClosePrompt(false);
@@ -402,6 +436,13 @@ export const TastingSession: React.FC<TastingSessionProps> = ({
     cancelExit();
     action();
   }, [cancelExit, onClose]);
+  finishExitRef.current = finishExit;
+  // The prompt's Discard is the one way to leave without keeping the work.
+  const discardedRef = useRef(false);
+  const discardAndExit = useCallback(() => {
+    discardedRef.current = true;
+    finishExit();
+  }, [finishExit]);
 
   useEffect(() => {
     const handleKey = (event: KeyboardEvent) => {
@@ -415,7 +456,8 @@ export const TastingSession: React.FC<TastingSessionProps> = ({
     return () => window.removeEventListener('keydown', handleKey);
   }, [handleCloseRequest, closePrompt, cancelExit]);
 
-  const handleSave = useCallback(async (): Promise<boolean> => {
+  const saveInFlightRef = useRef(false);
+  const saveNow = useCallback(async (): Promise<boolean> => {
     if (!canSave) return false;
     const identity = item.journalRecord ?? (recordIdentity.current ??= {
       id: crypto.randomUUID(),
@@ -505,6 +547,13 @@ export const TastingSession: React.FC<TastingSessionProps> = ({
     if (onWriteDescription) setDescriptionDraft(generateDescription(tastingData));
     return true;
   }, [previewOnly, personalTasting, isAuthenticated, item, tastingData, verdict, wouldBuy, onSave, onAfterSave, adminMode, activeAccountId, activeUserId, activeAccount, canSave, onWriteDescription, freshReason, upsertTastingByProductId, favoriteTeas, toggleFavoriteTea]);
+  // One save at a time, whoever asks (Save, the prompt, or leaving), so a leave
+  // during a Save never sends a second copy.
+  const handleSave = useCallback(async (): Promise<boolean> => {
+    if (saveInFlightRef.current) return false;
+    saveInFlightRef.current = true;
+    try { return await saveNow(); } finally { saveInFlightRef.current = false; }
+  }, [saveNow]);
 
   // After an explicit Save, a signed-in person is offered the Share step once. Keep private is its default.
   const handleSaveThenShare = useCallback(async () => {
@@ -519,9 +568,24 @@ export const TastingSession: React.FC<TastingSessionProps> = ({
   // landing on the confirmation screen the person was already trying to leave.
   const handleSaveAndClose = useCallback(async () => {
     const saved = await handleSave();
-    if (!saved) { cancelExit(); return; }
+    // A failed save stays on the tasting with the prompt open, so nothing is lost.
+    if (!saved) { setClosePrompt(true); return; }
     finishExit();
-  }, [handleSave, cancelExit, finishExit]);
+  }, [handleSave, finishExit]);
+  saveAndCloseRef.current = handleSaveAndClose;
+
+  // Leaving without a tap saves too: the tab closing, the app going to the
+  // background, browser back or forward, or the screen closing under it.
+  const autosaveRef = useRef<() => boolean>(() => false);
+  autosaveRef.current = () => {
+    if (saveInFlightRef.current) return true;
+    // Read live, not from this render: a Save that just finished has moved the baseline.
+    const dirty = phase === 'tasting' && tastingFingerprint(latestData.current) !== baselineRef.current;
+    if (discardedRef.current || !dirty || !canSave) return false;
+    void handleSave();
+    return true;
+  };
+  useEffect(() => listenForLeave(() => { autosaveRef.current(); }), []);
 
   // Account, Search, and Menu use the same save path as the tasting controls.
   const dismissHandlerRef = useRef<() => void>(null!);
@@ -616,17 +680,19 @@ export const TastingSession: React.FC<TastingSessionProps> = ({
         </button>}
         </div>
         <div className="tasting-save-control" role="group" aria-label="Save tasting controls" data-pending={isDirty && canSave && silentVoice.state === 'idle'}>
-        <button type="button" className="tasting-heading-save tap-target" aria-label={saveState === 'saving' ? 'Saving tasting' : saveState === 'saved' ? 'Tasting saved' : 'Save tasting'} disabled={saveState === 'saving' || saveState === 'saved' || silentVoice.state !== 'idle'} onClick={() => {
+        <button type="button" className="tasting-heading-save tap-target" aria-label={saveState === 'saving' ? 'Saving tasting' : saveState === 'saved' ? (savedOpensReview ? 'Tasting saved, open it' : 'Tasting saved') : 'Save tasting'} disabled={saveState === 'saving' || (saveState === 'saved' && !savedOpensReview) || silentVoice.state !== 'idle'} onClick={() => {
+          if (saveState === 'saved' && savedOpensReview) { setPhase('saved'); return; }
           if (canSave) { setShowSaveGuidance(false); void handleSaveThenShare(); }
           else { setPhase('tasting'); setShowNote(true); setShowSaveGuidance(true); }
         }}>{saveState === 'saving' ? <Loader2 size={14} className="animate-spin" aria-hidden="true" /> : null}{saveState === 'saved' ? 'Saved' : saveState === 'saving' ? 'Saving' : saveState === 'error' ? 'Retry' : 'Save'}</button>
         </div>
         </div>
-        {saveState === 'saved' && (guestTasting || onOrderTea || onCreatePO || onWriteDescription) && <div className="tasting-heading-tools"><button type="button" className="tap-target" onClick={() => setPhase('saved')}>Review saved tasting</button></div>}
+        {saveState === 'saved' && hasSavedReview && !savedOpensReview && <div className="tasting-heading-tools"><button type="button" className="tap-target" onClick={() => setPhase('saved')}>Review saved tasting</button></div>}
         {detailsPanel && <div className="tasting-heading-tools">
           <button type="button" className="tap-target" onClick={() => setPhase(phase === 'details' ? 'tasting' : 'details')}>{phase === 'details' ? 'Tasting' : 'Tea details'}</button>
         </div>}
       </div>
+      {endQuestion && saveState === 'saved' && <div className="tasting-end-question mx-auto w-full max-w-xl px-4" data-testid="tasting-end-question">{endQuestion({ wantToPurchase: !!wouldBuy })}</div>}
       {sequence && sequence.count > 1 && (
         <div className="mx-auto w-full max-w-xl px-4">
           <TastingSequenceNav
@@ -1067,7 +1133,9 @@ export const TastingSession: React.FC<TastingSessionProps> = ({
                 Save this tasting?
               </h2>
               <p className="mt-2 text-ui-13 leading-relaxed text-tea-text-sec">
-                {canSave
+                {saveState === 'error'
+                  ? 'This tasting could not be saved just now.'
+                  : canSave
                   ? 'You have changes that are not saved yet.'
                   : 'You have changes that are not saved yet, and this tasting still needs a verdict before it can be saved.'}
               </p>
@@ -1083,7 +1151,7 @@ export const TastingSession: React.FC<TastingSessionProps> = ({
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
-                    onClick={finishExit}
+                    onClick={discardAndExit}
                     className="tap-target min-h-tap px-3 text-ui-13 font-medium text-tea-text-sec transition-colors hover:text-tea-text"
                   >
                     Discard

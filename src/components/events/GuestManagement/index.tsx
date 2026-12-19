@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import {
   useGuestManagement,
   useCancelRSVP,
-  useClaimSeat,
+  useAskHostAgain, useClaimSeat,
   useMarkBriefed,
   useUpdateRSVPNotes,
   useUpdateApprovedGuests,
@@ -19,23 +19,27 @@ import WaitlistView from './WaitlistView';
 import CancelledView from './CancelledView';
 import PostEventView from './PostEventView';
 import ConfirmedView from './ConfirmedView';
+import { afterSitFromSeat } from '../../../lib/afterSitAccess';
+import type { InventoryItem } from '../../../types';
 import { forgetWay, readKeptWay, sweepEndedWays, type KeptWay } from '../../../lib/keptWay';
 import { sessionCancelled, sessionMoment, type SessionMoment } from '../../../../shared/sessionEnd';
 
 const VenueGuide = lazy(() => import('../VenueGuide'));
+const AfterSitContent = lazy(() => import('../../../pages/AfterSitPage').then(page => ({ default: page.AfterSitContent })));
 
 // ----------------------------------------------------------------
 // GuestManagement - thin status router.
 // Owns all state + hooks; per-status views are presentational and
 // receive data + mutation callbacks as props.
 // ----------------------------------------------------------------
-const GuestManagement: React.FC = () => {
+const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: number, totalUsd: number) => void }> = ({ onAddToCart }) => {
   const { magicToken } = useParams<{ magicToken: string }>();
   const navigate = useNavigate();
 
   const { data, isLoading, isError, error, fetchStatus } = useGuestManagement(magicToken || '');
   const cancelRSVP = useCancelRSVP(magicToken || '');
   const claimSeat = useClaimSeat(magicToken || '');
+  const askAgain = useAskHostAgain(magicToken || '');
   const markBriefed = useMarkBriefed(magicToken || '');
   const updateNotes = useUpdateRSVPNotes(magicToken || '');
   const updateGuests = useUpdateApprovedGuests(magicToken || '');
@@ -57,6 +61,15 @@ const GuestManagement: React.FC = () => {
     },
     enabled: !!magicToken && isCompleted,
     staleTime: 60_000,
+  });
+
+  // After the sit, a guest the host marked as come opens the same after-sit
+  // page as a thank-you link: the teas to keep, a note, the Guest Book.
+  const { data: afterSitCredential, isPending: afterSitPending } = useQuery({
+    queryKey: ['guest-after-sit', magicToken],
+    queryFn: () => afterSitFromSeat(magicToken!).catch(() => null),
+    enabled: !!magicToken && isCompleted,
+    staleTime: 10 * 60_000,
   });
 
   // The way in kept on this phone (H8). Opening any guest page removes what
@@ -138,7 +151,7 @@ const GuestManagement: React.FC = () => {
     || (isError && !(error instanceof ApiError));
   if (!data && keptWay && offline) {
     return (
-      <main className="min-h-screen bg-tea-bg px-4 pt-8 pb-nav" data-kept-way>
+      <main className="page-bleed min-h-screen bg-tea-bg px-4 pt-8 pb-nav" data-kept-way>
         <div className="mx-auto max-w-lg">
           {keptWay.title && <h1 className="h1 mb-2">{keptWay.title}</h1>}
           <p className="body-light mb-6" role="status">No signal. This is the way in, kept on this phone.</p>
@@ -154,7 +167,7 @@ const GuestManagement: React.FC = () => {
   // ---- Loading ----
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-tea-bg flex items-center justify-center">
+      <div className="page-bleed min-h-screen bg-tea-bg flex items-center justify-center">
         <div className="text-center animate-pulse">
           <div className="w-12 h-12 rounded-full bg-tea-gold/10 mx-auto mb-4" />
           <div className="h-3 w-40 bg-tea-text-sec/10 rounded-md mx-auto" />
@@ -165,7 +178,7 @@ const GuestManagement: React.FC = () => {
 
   if (isError || !data) {
     return (
-      <div className="min-h-screen bg-tea-bg flex items-center justify-center px-6">
+      <div className="page-bleed min-h-screen bg-tea-bg flex items-center justify-center px-6">
         <div className="text-center max-w-md">
           <h1 className="h1 mb-4">Reservation not found</h1>
           <p className="body-light mb-8">
@@ -221,6 +234,16 @@ const GuestManagement: React.FC = () => {
   }
 
   // ---- POST-EVENT ----
+  if (isCompleted && afterSitPending) {
+    return <div className="page-bleed min-h-screen bg-tea-bg" aria-busy="true" />;
+  }
+  if (isCompleted && afterSitCredential) {
+    return (
+      <main className="page-bleed min-h-screen bg-tea-bg pb-nav">
+        <Suspense fallback={null}><AfterSitContent credential={afterSitCredential} onAddToCart={onAddToCart} /></Suspense>
+      </main>
+    );
+  }
   if (isCompleted) {
     return (
       <PostEventView
@@ -239,7 +262,7 @@ const GuestManagement: React.FC = () => {
     <div
       role="status"
       aria-live="polite"
-      className={`sticky top-0 z-10 px-4 py-3 text-center text-xs font-medium animate-[fadeIn_0.4s_ease-out] border-b border-tea-border ${
+      className={`sticky top-[env(safe-area-inset-top)] z-10 px-4 py-3 text-center text-xs font-medium animate-[fadeIn_0.4s_ease-out] border-b border-tea-border ${
         transitionBanner === 'confirmed'
           ? 'bg-tea-gold/10 text-tea-text'
           : 'bg-tea-elevated text-tea-text-sec'
@@ -258,7 +281,14 @@ const GuestManagement: React.FC = () => {
 
   // ---- DENIED ----
   if (status === 'denied') {
-    return <DeniedView attendee={attendee} event={event} statusBanner={statusBanner} />;
+    return (
+      <DeniedView attendee={attendee} event={event} statusBanner={statusBanner}
+        askAgain={{
+          send: note => askAgain.mutate(note),
+          sending: askAgain.isPending,
+          failed: askAgain.isError ? 'That did not go through. Try again in a moment.' : null,
+        }} />
+    );
   }
 
   // ---- WAITLISTED ----

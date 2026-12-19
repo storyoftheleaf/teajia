@@ -91,9 +91,14 @@ test('phone Source draft, confirmation and explicit receipt preserve one tea ide
   const receive = page.getByRole('button', { name: 'Receive 250g', exact: true });
   await expect(receive).toBeVisible();
   await page.screenshot({ path: '/tmp/library-ledger-phone-before-receive.png', fullPage: true, animations: 'disabled' });
-  await receive.evaluate((button: HTMLButtonElement) => { button.click(); button.click(); });
+  // Receive opens the one arrival sheet: nothing is approved unseen. A double tap on Approve accepts once.
+  await receive.click();
+  const arrival = page.getByTestId('arrival-review').filter({ visible: true });
+  await arrival.getByRole('button', { name: 'Approve', exact: true }).evaluate((button: HTMLButtonElement) => { button.click(); button.click(); });
   await expect.poll(() => shop.accepted()).toBe(1);
   expect(shop.holding.stock_grams).toBe(250);
+  await page.keyboard.press('Escape');
+  await expect(arrival).toHaveCount(0);
   await expect(receive).toHaveCount(0);
   await expect(page.getByText('250g received · 0g due', { exact: true }).filter({ visible: true })).toBeVisible();
   expect((await ledgerState(page)).transactions[0].items[0]).toMatchObject({ compassEntryId: entryId, productId, quantityGrams: 250 });

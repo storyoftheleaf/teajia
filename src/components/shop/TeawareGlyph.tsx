@@ -91,6 +91,17 @@ const VESSELS = {
 
 export type Vessel = keyof typeof VESSELS;
 
+/**
+ * The round clay pot as a line drawing: the same traced outline, for the gold
+ * line drawings (src/components/teaSpace/drawings.tsx), so every teapot on the
+ * site is the one pot, true to scale beside its cups. Units match the glyph:
+ * the body is about 19 wide, the pot stands on y 37.5.
+ */
+export const TEAPOT_LINE = {
+  paths: [...VESSELS.teapot.fill, ...VESSELS.teapot.stroke.map(([d]) => d)],
+  circles: VESSELS.teapot.circle,
+} as const;
+
 /** Which drawing a piece wears, read from its category and its name. */
 export function teawareVesselFor(item: Pick<InventoryItem, 'name' | 'subcategory'>): Vessel | null {
   const words = `${item.subcategory || ''} ${item.name || ''}`.toLowerCase();

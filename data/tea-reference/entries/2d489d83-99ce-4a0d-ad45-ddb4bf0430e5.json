@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:52:30.084Z",
+  "composedAt": "2026-12-16T14:07:55.212Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -10,9 +10,12 @@
     "type": "Oolong",
     "form": "Rolled",
     "year": 2004,
-    "origin": "Wuyi Mountains, Fujian, China",
+    "origin": "Taiwan, Taiwan",
+    "nameNotes": [
+      "This tea is Meizhan, the Fujian cultivar known above all as a Wuyi rock tea bush, taken to Taiwan and grown there; the Taiwan growers rolled it and made it as a tea of its own, not as rock tea."
+    ],
     "stockGrams": 900,
-    "pricePerGramUsd": 1.13,
+    "pricePerGramUsd": 1.1,
     "tags": [
       "plum blossom",
       "toasted grain",
@@ -25,66 +28,60 @@
     "paragraphs": [
       {
         "layer": "lot",
-        "text": "A [Meizhan](yancha:meizhan) [oolong](oolong:definition) made in 2004, partly oxidised to a medium degree and finished with a [charcoal roast](yancha:making), the roast that dries the leaf so it keeps. Meizhan is a Fujian cultivar that came from Anxi and is also made in the Wuyi way, though it is less famous than Rougui and Shui Xian and is not one of the four famous bushes."
+        "label": "The strain",
+        "text": "Meizhan is a Fujian cultivar, known above all as a Wuyi rock tea bush. This one was taken to Taiwan and grown there, and the Taiwan growers did something different with it: they rolled the leaf and made it as an oolong of its own, not as rock tea."
       },
       {
         "layer": "place",
-        "text": "The leaf comes from the [Wuyi Mountains](wuyi-mountains:where-it-is), on Fujian's border with Jiangxi. Here bushes grow slowly in thin, stony soil on ledges and in ravines, under heavy rain and frequent fog. The record names no [zone](wuyi-mountains:zones), so it does not say how close to the rocky core of the range this tea grew."
+        "label": "The place",
+        "text": "[Taiwan](taiwan:where-it-is) is an island off the coast of Fujian, and its tea came from Fujian, so a Fujian cultivar growing there follows the island's own history. A [bare Taiwan](taiwan:on-a-label) tells you the leaf grew on the island, not on which mountain or at what height."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "The leaf is rolled, which is how most of the island's oolong is shaped: [Taiwan's trade](taiwan:known-for) is built on rolled, bead-shaped oolong. It was made in 2004, and the making is what sets it apart from the rock tea its cultivar is known for."
       },
       {
         "layer": "age",
-        "text": "Twenty-two years have passed since it was made. Roasted Wuyi tea is the kind [kept for years](yancha:ageing), and its keeping depends on staying sealed and dry, because damp is what turns stored leaf back toward going green, the main fault of age."
+        "label": "The years",
+        "text": "The tea is twenty-two years old. Taiwan has a tradition of keeping oolong for years, called [lao cha](taiwan-oolong:ageing), old tea. No standard says how many years make an oolong old; those who give a figure put it between ten and thirty years, and twenty-two sits well inside that range."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Wuyi tea is usually brewed gongfu style with water at or near the boil, about 95 to 100°C, and about 5 to 8 grams of leaf in a 100 to 120 ml gaiwan, a third to a half full. A quick rinse, poured off at once, is common. Steeps start short, about 5 to 20 seconds, and grow a few seconds longer each round, and good rock tea gives seven steeps or more. In a larger pot, use about 2 to 5 grams for 250 to 350 ml and steep two to three minutes."
-    },
     "notice": {
       "layer": "notice",
-      "styleName": "aged Wuyi rock tea",
-      "text": "A smoother, thicker liquor with less sharpness, the roast softened and the high aroma faded."
+      "styleName": "aged Taiwan oolong",
+      "text": "A smooth, mellow, thick cup with little astringency, often plum or prune, sometimes something like medicinal herbs or ginseng, and an amber to red-brown liquor."
     },
     "missing": [
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
-      "claimId": "yancha:meizhan",
+      "claimId": "taiwan:where-it-is",
       "rev": 1
     },
     {
-      "claimId": "oolong:definition",
+      "claimId": "taiwan:on-a-label",
       "rev": 1
     },
     {
-      "claimId": "yancha:making",
+      "claimId": "taiwan:known-for",
       "rev": 1
     },
     {
-      "claimId": "wuyi-mountains:where-it-is",
+      "claimId": "taiwan-oolong:ageing",
       "rev": 1
     },
     {
-      "claimId": "wuyi-mountains:zones",
-      "rev": 1
-    },
-    {
-      "claimId": "yancha:ageing",
-      "rev": 1
-    },
-    {
-      "claimId": "yancha:brewing",
-      "rev": 1
-    },
-    {
-      "claimId": "yancha:notice-aged",
+      "claimId": "taiwan-oolong:notice-aged",
       "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T04:17:04.795Z"
+  "approvedAt": "2026-12-16T14:08:17.490Z"
 }

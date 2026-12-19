@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:57:49.248Z",
+  "composedAt": "2026-12-16T15:34:26.156Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,26 +11,35 @@
     "form": "Cake",
     "year": 1998,
     "origin": "Yunnan, China",
-    "stockGrams": null,
-    "pricePerGramUsd": null,
-    "tags": []
+    "stockGrams": 357,
+    "pricePerGramUsd": 0.52,
+    "tags": [
+      "clean earth",
+      "aged sweetness",
+      "dried dates",
+      "smooth wood",
+      "lasting finish"
+    ]
   },
   "entry": {
     "productId": "477098ab-4de2-40b6-be44-9b33cc72d0ee",
     "paragraphs": [
       {
         "layer": "grade",
-        "text": "A cake of ripe pu’er from Yunnan leaf, made in 1998 and sold under the [Zhong Cha mark](zhong-cha-pai:definition), the brand of the China National Tea Corporation. The mark names who sold the tea, not how fine the leaf is. From the late 1980s the larger factories moved to their own names and newer, smaller makers took up the label, so on a cake from this decade the year of making says more than the wrapper does."
+        "label": "The grade",
+        "text": "This is a ripe pu’er cake from Yunnan, made in 1998. [Zhong Cha Pai](zhong-cha-pai:definition) means the Zhong Cha brand, the mark of the China National Tea Corporation. It is a brand rather than a grade, so it tells you whose name the tea went out under, not how fine or coarse the leaf is. Until the 1980s the big state factories made pu’er for the company; from the late 1980s they moved to their own names, and [newer and smaller makers took up the mark](zhong-cha-pai:era). On a cake from 1998, the year tells you more than the brand does."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "The leaf was made into [ripe pu’er](shou:definition): fermented in a warm, damp pile before it was pressed, so that weeks in the pile could do the work that years of keeping did for raw pu’er. In [wet piling](shou:wet-piling), sun-dried leaf is wetted and heaped, and the microbes in it make their own heat. The pile is covered to keep that heat in, turned about once a week to let air through, and kept below about 65°C so the leaf does not char. A 2025 study of a pile found [Bacillus, a bacterium, and Aspergillus, a mould](shou:wet-piling-why), among the organisms doing that work."
       },
       {
         "layer": "age",
-        "text": "Leaf for [ripe pu’er](shou:definition) is heaped warm and damp in a [fermenting pile](shou:wet-piling) before it is pressed. Yunnan’s factories brought that method into production in 1973, which puts 1998 in the style’s third decade. At twenty-eight years this cake is well past the ten years the trade counts as [aged ripe pu’er](shou:age-aged). The leaf keeps changing slowly with the air and moisture around it, so storage has shaped it as much as the years have."
+        "label": "The years",
+        "text": "At twenty-eight years old, this cake belongs to the style’s third decade. [Yunnan learned the pile](shou:piling-1973) in 1973, when a team of seven from the Kunming, Menghai and Xiaguan factories went to Guangzhou to study it, and by 1975 Menghai’s method had settled into the ripe pu’er made today. [Past ten years](shou:age-aged), a ripe pu’er keeps changing slowly with the air and moisture around it, which is why the trade counts where a cake has spent its years as much as how many it has."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "From a cake, brick or tuo, ease a piece off along the edge with a pick rather than snapping it. Whole leaves give up their flavour steadily; broken ones release it all at once and cloud the cup. Ripe pu’er takes boiling water: fermented, tightly packed leaf needs full heat to open, and it does not scald the way green tea can. A common start is about 7 grams to 100 ml and one quick rinse, which wakes the leaf and carries off dust and any pile smell. Then short steeps that lengthen as the leaf opens, so the cup stays clear rather than heavy; it gives eight or more good cups."
-    },
     "notice": {
       "layer": "notice",
       "styleName": "aged ripe pu’er",
@@ -38,6 +47,8 @@
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -45,6 +56,10 @@
   "claimUses": [
     {
       "claimId": "zhong-cha-pai:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "zhong-cha-pai:era",
       "rev": 1
     },
     {
@@ -56,15 +71,15 @@
       "rev": 2
     },
     {
+      "claimId": "shou:wet-piling-why",
+      "rev": 2
+    },
+    {
+      "claimId": "shou:piling-1973",
+      "rev": 1
+    },
+    {
       "claimId": "shou:age-aged",
-      "rev": 1
-    },
-    {
-      "claimId": "shou:brewing-pressed",
-      "rev": 1
-    },
-    {
-      "claimId": "shou:brewing",
       "rev": 1
     },
     {
@@ -74,5 +89,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T04:17:10.097Z"
+  "approvedAt": "2026-12-16T15:34:49.734Z"
 }

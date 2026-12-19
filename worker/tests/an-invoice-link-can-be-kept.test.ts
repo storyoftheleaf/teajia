@@ -99,6 +99,47 @@ describe('Save to my account keeps the invoice', () => {
     expect(await again.json()).toMatchObject({ ok: true, already: true });
   });
 
+  it('gives an account with no name the first name on the invoice, and never changes a name it has', async () => {
+    const db = seed();
+    db.sqlite.exec("UPDATE invoices SET customer_name = 'Nora Walker' WHERE id = 'inv-1'; UPDATE users SET name = '' WHERE id = 'tia-user'");
+    const body = await (await as(db, 'tia-user', KEEP, { token: TOKEN })).json() as any;
+    expect(body.name).toBe('Nora');
+    const nameOf = (id: string) => (db.sqlite.prepare('SELECT name FROM users WHERE id = ?').get(id) as any).name;
+    expect(nameOf('tia-user')).toBe('Nora');
+    // Keeping again writes nothing and says nothing about a name.
+    expect((await (await as(db, 'tia-user', KEEP, { token: TOKEN })).json() as any).name).toBeUndefined();
+
+    const named = seed();
+    named.sqlite.exec("UPDATE invoices SET customer_name = 'Nora Walker' WHERE id = 'inv-1'");
+    expect((await (await as(named, 'tia-user', KEEP, { token: TOKEN })).json() as any).name).toBeUndefined();
+    expect((named.sqlite.prepare("SELECT name FROM users WHERE id = 'tia-user'").get() as any).name).toBe('tia-user');
+  });
+
+  it('says on the link itself that the order was sent, with the day and the tracking number, account or not', async () => {
+    const db = seed();
+    const read = async () => (await (await as(db, null, `/api/public/people/kenji-tanaka/pay-access?t=${TOKEN}`)).json() as any).invoice.sent;
+    expect(await read()).toBeNull();
+    db.sqlite.exec("UPDATE invoices SET fulfilled_at = '2026-12-15T04:00:00.000Z', tracking_number = ' JNE-4471 ' WHERE id = 'inv-1'");
+    expect(await read()).toEqual({ at: '2026-12-15T04:00:00.000Z', tracking_number: 'JNE-4471' });
+    db.sqlite.exec("UPDATE invoices SET tracking_number = NULL WHERE id = 'inv-1'");
+    expect(await read()).toEqual({ at: '2026-12-15T04:00:00.000Z', tracking_number: null });
+  });
+
+  it('names every tea on the invoice, counted stock or not, and says which line cannot be kept', async () => {
+    const db = seed();
+    db.sqlite.prepare(`INSERT INTO products (id, account_id, type, product_name, given_name) VALUES
+      ('p-white', 'acc-one', 'White', 'Old tree white', NULL), ('p-red', 'acc-one', 'Black', 'Mountain red', NULL)`).run();
+    db.sqlite.prepare(`INSERT INTO invoice_line_items (id, account_id, invoice_id, product_id, custom_name, quantity, price_at_sale) VALUES
+      ('l1', 'acc-one', 'inv-1', 'p-white', NULL, 50, 0.5), ('l2', 'acc-one', 'inv-1', 'p-red', NULL, 50, 0.5),
+      ('l3', 'acc-one', 'inv-1', NULL, 'Old tray', 1, 20)`).run();
+    const body = await (await as(db, 'tia-user', KEEP, { token: TOKEN })).json() as any;
+    expect(body.teas).toEqual([{ product_id: 'p-white', name: 'Old tree white' }, { product_id: 'p-red', name: 'Mountain red' }]);
+    expect(body.not_kept).toEqual(['Old tray']);
+    const again = await (await as(db, 'tia-user', KEEP, { token: TOKEN })).json() as any;
+    expect(again.already).toBe(true);
+    expect(again.teas).toHaveLength(2);
+  });
+
   it('lists and opens the saved invoice while leaving the shop customer record unchanged', async () => {
     const db = seed('cust-tia', null, 'migrations');
     db.sqlite.exec(`INSERT INTO invoices (id, account_id, invoice_number, customer_id, status)
@@ -110,6 +151,23 @@ describe('Save to my account keeps the invoice', () => {
     expect(customerOf(db)).toEqual({ customer_id: 'cust-tia', user_id: null });
     expect(await orderIds(db, 'tia-user')).toEqual(['buyer-order', 'inv-1']);
     expect((await as(db, 'tia-user', '/api/me/orders/inv-1')).status).toBe(200);
+  });
+
+  it('a Draft kept from its pay link reads as awaiting payment in the account, not as being put together', async () => {
+    const db = seed(null, null, 'migrations');
+    db.sqlite.exec(`INSERT INTO products (id, account_id, type, product_name, status, cost_currency, cost_amount, fixed_retail_price_usd)
+        VALUES ('p-1', 'acc-one', 'Oolong', 'Dong Ding', 'Active', 'Yuan', 10, 0.5);
+      INSERT INTO invoice_line_items (id, account_id, invoice_id, product_id, quantity, price_at_sale, quantity_unit)
+        VALUES ('l-1', 'acc-one', 'inv-1', 'p-1', 100, 0.5, 'g');
+      INSERT INTO customers (id, account_id, name, user_id) VALUES ('owned-customer', 'acc-one', 'Tia', 'tia-user');
+      INSERT INTO invoices (id, account_id, invoice_number, customer_id, status)
+        VALUES ('being-made', 'acc-one', 'TJB-00009', 'owned-customer', 'Draft');
+      INSERT INTO invoice_line_items (id, account_id, invoice_id, product_id, quantity, price_at_sale, quantity_unit)
+        VALUES ('l-2', 'acc-one', 'being-made', 'p-1', 50, 0.5, 'g');`);
+    expect((await as(db, 'tia-user', KEEP, { token: TOKEN })).status).toBe(200);
+    const list = await (await as(db, 'tia-user', '/api/me/orders')).json() as { orders: { id: string; journey: { stage: string; label: string } }[] };
+    const stage = Object.fromEntries(list.orders.map(order => [order.id, order.journey?.label]));
+    expect(stage).toEqual({ 'inv-1': 'Awaiting payment', 'being-made': 'Order confirmed' });
   });
 
   it('recognizes independent ownership without creating a releasable save', async () => {

@@ -208,7 +208,7 @@ test('a guest excerpt requires approval and an independent public placement', as
   await page.goto(productPath);
   const feelingNote = page.getByRole('textbox', { name: 'Your experience with this tea' });
   await expect(feelingNote).toHaveCount(0);
-  await page.getByRole('group', { name: 'Your tea actions' }).getByRole('button', { name: 'Add your tasting', exact: true }).click();
+  await page.getByTestId('tea-cup').getByRole('button', { name: 'Taste', exact: true }).click();
   const overlay = page.locator('[data-tasting-session-overlay]');
   await expect(overlay.getByRole('button', { name: 'All tastings', exact: true })).toHaveCount(0);
   const photos = overlay.getByRole('group', { name: 'Your photographs' });
@@ -257,16 +257,13 @@ test('a guest excerpt requires approval and an independent public placement', as
   await expect(page.getByRole('button', { name: 'Show on listing' })).toHaveAttribute('aria-pressed', 'true');
   expect(state.placements).toEqual([{ show_on_listing: true }]);
   await showPublic('listing', true);
-  const journalSection = page.getByRole('region', { name: 'From the tasting journal' });
+  // Guest words sit in the notes after the facts (Folio, Adrian 2026-12-17); the shop's
+  // taste words close the facts box in "In the cup" (Adrian, 2026-12-15).
+  const journalSection = page.getByRole('region', { name: 'Notes' }).getByRole('group', { name: 'From the tasting journal' });
   const provenance = page.getByRole('region', { name: 'Provenance' });
-  const descriptorBox = page.getByRole('region', { name: 'Taste', exact: true }).locator('.alcove-record');
+  const descriptorBox = page.getByTestId('tea-cup');
   await expect(descriptorBox.getByText('Honey', { exact: true })).toBeVisible();
-  await expect(descriptorBox.getByRole('region', { name: 'From the tasting journal' })).toHaveCount(0);
-  const box = await descriptorBox.boundingBox();
-  const journal = await journalSection.boundingBox();
-  expect(journal!.y).toBeGreaterThan(box!.y + box!.height);
-  // The journal sits after the story, under "What people often notice"
-  // (Adrian, 2026-11-24), so it follows the facts box.
+  await expect(descriptorBox.getByRole('group', { name: 'From the tasting journal' })).toHaveCount(0);
   const expectJournalAfterFacts = async () => {
     await expect(provenance).toBeVisible();
     const factsElement = await provenance.elementHandle();
@@ -291,7 +288,7 @@ test('a guest excerpt requires approval and an independent public placement', as
   await showPublic('listing', false);
   await showPublic('homepage', true);
   await page.goto(productPath);
-  await page.getByRole('group', { name: 'Your tea actions' }).getByRole('button', { name: 'Add your tasting', exact: true }).click();
+  await page.getByTestId('tea-cup').getByRole('button', { name: 'Your taste', exact: true }).click();
   await page.getByRole('button', { name: 'Withdraw offer' }).click();
   await expect(page.getByRole('button', { name: 'Send for approval' })).toBeVisible();
   await showPublic('homepage', false);
@@ -303,7 +300,11 @@ test('a guest excerpt requires approval and an independent public placement', as
 test('a failed private star rolls the pressed state back beside its section', async ({ page }) => {
   await setup(page, { failStar: true });
   await page.goto('/account/journal');
-  await page.locator('button.w-full.text-left').filter({ hasText: 'Spring Sencha' }).click();
+  // Open the card, not the tea: on a phone the tea's name fills the middle of the card and opens the tea's page.
+  const card = page.locator('button.w-full.text-left').filter({ hasText: 'Spring Sencha' });
+  await expect(card).toBeVisible();
+  const box = (await card.boundingBox())!;
+  await card.click({ position: { x: box.width - 6, y: box.height - 6 } });
   await page.getByRole('textbox', { name: 'Note for this tasting' }).fill('Long mineral finish');
   await page.getByRole('button', { name: 'Star this note for private review' }).click();
   await expect(page.getByRole('button', { name: 'Star this note for private review' })).toHaveAttribute('aria-pressed', 'false');

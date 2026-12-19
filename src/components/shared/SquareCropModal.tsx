@@ -1,11 +1,20 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { Button } from './Button';
 import * as Dialog from '@radix-ui/react-dialog';
 import Cropper, { Area } from 'react-easy-crop';
-import { Check, Image as ImageIcon, Loader2, RectangleHorizontal, RectangleVertical, RotateCw, Ruler, Square, X, ZoomIn } from 'lucide-react';
+import { Check, Contrast, Droplets, Image as ImageIcon, Loader2, RectangleHorizontal, RectangleVertical, RotateCw, Ruler, Square, Sun, Thermometer, X, ZoomIn } from 'lucide-react';
 import { cropToSquareBlob, fileOrUrlToObjectUrl, type SquarePhotoFrame } from '../../lib/cropImage';
 import { clampPhotoFrameCrop, photoFrameSize } from '../../lib/photoFrameGeometry';
 import { faceFramePercent, findFace } from '../../lib/faceFrame';
+import { adjustFilterValues, isAdjusted, NO_ADJUST, type PhotoAdjust } from '../../lib/photoAdjust';
+
+/** Light and colour, after Straighten and Enlarge, the order a phone's editor uses. */
+const ADJUST_DIALS = [
+  { key: 'light', label: 'Light', Icon: Sun },
+  { key: 'contrast', label: 'Contrast', Icon: Contrast },
+  { key: 'warmth', label: 'Warmth', Icon: Thermometer },
+  { key: 'colour', label: 'Colour', Icon: Droplets },
+] as const;
 
 interface SquareCropModalProps {
   isOpen: boolean;
@@ -104,7 +113,9 @@ export const SquareCropModal: React.FC<SquareCropModalProps> = ({
   const [straighten, setStraighten] = useState(0);
   const rotation = turns + straighten;
   /** Which of the two the ruler adjusts. Straighten first: a crooked picture is the thing most worth fixing. */
-  const [dial, setDial] = useState<'rotate' | 'zoom'>('rotate');
+  const [dial, setDial] = useState<'rotate' | 'zoom' | keyof PhotoAdjust>('rotate');
+  const [adjust, setAdjust] = useState<PhotoAdjust>(NO_ADJUST);
+  const filterId = `photo-adjust-${useId().replace(/[^a-zA-Z0-9]/g, '')}`;
   const [natural, setNatural] = useState({ width: 0, height: 0 });
   const [viewport, setViewport] = useState({ width: 0, height: 0 });
   const [viewportNode, setViewportNode] = useState<HTMLDivElement | null>(null);
@@ -183,6 +194,7 @@ export const SquareCropModal: React.FC<SquareCropModalProps> = ({
     const angle = initialFrame?.rotation ?? 0;
     const base = Math.round(angle / 90) * 90;
     setTurns(base); setStraighten(angle - base);
+    setAdjust({ ...NO_ADJUST, ...initialFrame?.adjust });
     setDial('rotate');
     setCroppedAreaPixels(null);
     croppedAreaPixelsRef.current = null;
@@ -267,9 +279,9 @@ export const SquareCropModal: React.FC<SquareCropModalProps> = ({
       const blob = await cropToSquareBlob(imageSrc, pixels, {
         size: outputSize,
         quality: outputQuality,
-        rotation, aspect,
+        rotation, aspect, adjust,
       });
-      await onConfirm(blob, { crop, zoom, rotation: ((rotation % 360) + 360) % 360, areaPercent: areaPercentRef.current, aspect });
+      await onConfirm(blob, { crop, zoom, rotation: ((rotation % 360) + 360) % 360, areaPercent: areaPercentRef.current, aspect, ...(isAdjusted(adjust) ? { adjust } : {}) });
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Failed to save crop');
       setSaving(false);
@@ -282,6 +294,7 @@ export const SquareCropModal: React.FC<SquareCropModalProps> = ({
     setCrop({ x: 0, y: 0 });
     setZoom(1);
     setTurns(0); setStraighten(0);
+    setAdjust(NO_ADJUST);
   };
 
   const handleRotate = () => {
@@ -289,7 +302,7 @@ export const SquareCropModal: React.FC<SquareCropModalProps> = ({
   };
 
   const controlsOff = !imageSrc || !imageLoaded || saving;
-  const changed = zoom !== 1 || rotation !== 0 || crop.x !== 0 || crop.y !== 0;
+  const changed = zoom !== 1 || rotation !== 0 || crop.x !== 0 || crop.y !== 0 || isAdjusted(adjust);
   if (!isOpen) return null;
 
   return <Dialog.Root open={isOpen} onOpenChange={open => { if (!open && !saving) onClose(); }}><Dialog.Portal>
@@ -297,7 +310,7 @@ export const SquareCropModal: React.FC<SquareCropModalProps> = ({
       <div className="bg-tea-bg border border-tea-border rounded-xl w-full max-w-lg shadow-2xl relative flex flex-col max-h-[90vh]">
         <div className="flex items-center gap-2 border-b border-tea-border py-1 pl-5 pr-2">
           <Dialog.Title asChild><h3 className="flex-1 text-base font-serif text-tea-text">{title}</h3></Dialog.Title>
-          {changed && <Button type="button" variant="quiet" size="sm" className="crop-reset" onClick={handleReset} disabled={saving || !imageSrc || !!error} title="Reset zoom, position and rotation">Reset</Button>}
+          {changed && <Button type="button" variant="quiet" size="sm" className="crop-reset" onClick={handleReset} disabled={saving || !imageSrc || !!error} title="Reset zoom, position, rotation, light and colour">Reset</Button>}
           <Button type="button" variant="icon" onClick={handleRotate} disabled={saving || !imageSrc || !imageLoaded} aria-label="Rotate 90° clockwise" title="Turn a quarter">
             <RotateCw size={18} aria-hidden="true" />
           </Button>
@@ -307,6 +320,10 @@ export const SquareCropModal: React.FC<SquareCropModalProps> = ({
             until the picture reports its size, then the picture itself, so a
             failed load can never leave a blank box. */}
         <div ref={setViewportNode} className="relative w-full aspect-square bg-black/60 overflow-hidden">
+          {/* The Adjust dials' preview: the same colour matrix the saved picture gets. */}
+          <svg aria-hidden="true" width="0" height="0" className="absolute">
+            <filter id={filterId} colorInterpolationFilters="sRGB"><feColorMatrix type="matrix" values={adjustFilterValues(adjust)} /></filter>
+          </svg>
           {imageSrc && frameSize.width > 0 && (
             <Cropper
               image={imageSrc}
@@ -326,6 +343,7 @@ export const SquareCropModal: React.FC<SquareCropModalProps> = ({
               onCropAreaChange={onCropComplete}
               initialCroppedAreaPercentages={initialFrame?.areaPercent}
               onMediaLoaded={() => setImageLoaded(true)}
+              style={isAdjusted(adjust) ? { mediaStyle: { filter: `url(#${filterId})` } } : undefined}
             />
           )}
           {(error || loadError || !imageSrc || !imageLoaded) && (
@@ -372,6 +390,11 @@ export const SquareCropModal: React.FC<SquareCropModalProps> = ({
             <Button type="button" variant="icon" className="crop-value" aria-pressed={dial === 'zoom'} aria-label="Enlarge" title="Enlarge" disabled={controlsOff} onClick={() => setDial('zoom')}>
               {zoom > 1 ? <span>{zoom.toFixed(1)}×</span> : <ZoomIn size={18} aria-hidden="true" />}
             </Button>
+            {ADJUST_DIALS.map(({ key, label, Icon }) => (
+              <Button key={key} type="button" variant="icon" className="crop-value" aria-pressed={dial === key} aria-label={label} title={label} disabled={controlsOff} onClick={() => setDial(key)}>
+                {Math.abs(adjust[key]) > 0.001 ? <span>{Math.round(adjust[key] * 100)}</span> : <Icon size={18} aria-hidden="true" />}
+              </Button>
+            ))}
           </div>
           <div className="crop-dial-stack">
             <CropDial
@@ -381,6 +404,10 @@ export const SquareCropModal: React.FC<SquareCropModalProps> = ({
                 setCrop(point => clampPhotoFrameCrop(point, bounds, zoom, turns + value, aspect));
               }} />
             <CropDial label="Zoom" hidden={dial !== 'zoom'} value={zoom} min={1} max={4} step={0.01} perTick={0.05} snapTo={1} disabled={controlsOff || !!error} onChange={changeZoom} />
+            {ADJUST_DIALS.map(({ key, label }) => (
+              <CropDial key={key} label={label} hidden={dial !== key} value={adjust[key]} min={-1} max={1} step={0.01} perTick={0.05} snapTo={0} disabled={controlsOff || !!error}
+                onChange={value => setAdjust(previous => ({ ...previous, [key]: value }))} />
+            ))}
           </div>
           {onViewOriginal && <div className="flex flex-wrap items-center justify-between gap-2 px-5 pb-2">
             <p className="text-ui-10 text-tea-text-sec">Original kept.</p>

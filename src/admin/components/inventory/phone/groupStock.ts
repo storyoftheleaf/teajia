@@ -28,7 +28,7 @@ export type PhoneStockGroup = {
   unchecked: number;
 };
 
-const NO_SUPPLIER = 'Unknown supplier';
+export const NO_SUPPLIER = 'Unknown supplier';
 const NO_KIND = 'No kind recorded';
 
 export function isTeaware(product: Product): boolean {
@@ -56,11 +56,29 @@ export function isUnchecked(product: Product): boolean {
   return onHand(product) > 0 && !product.stockVerifiedAt;
 }
 
+/**
+ * Wants counting: flagged for a recount, on the shelf and never counted (what
+ * Stock calls uncounted), or on sale with no amount entered at all. A tea
+ * counted once (Stock's count mode, the Recount sheet, count_stock) is off the
+ * list; an archived one never shows, and a draft or sold-out tea with nothing
+ * on the books has nothing to count. Today asks this; Stock's "uncounted" is its core.
+ */
+export function needsCount(product: Product): boolean {
+  if (product.status === 'Archived') return false;
+  if (product.recheckStock || isUnchecked(product)) return true;
+  return product.status === 'Active' && !product.stockKnownAt && onHand(product) === 0;
+}
+
 type IncomingMap = Readonly<Record<string, IncomingInventorySummary>>;
+
+/** A supplier's name with its spaces tidied, or the no-supplier label. Shared with the pour page's shelf. */
+export function supplierLabel(vendor: string | null | undefined): string {
+  return (vendor || '').trim().replace(/\s+/g, ' ') || NO_SUPPLIER;
+}
 
 function rawLabel(product: Product, by: PhoneGroupBy, incoming?: IncomingMap): string {
   if (by === 'stage') return INVENTORY_STAGE_LABELS[deriveInventoryStage(product, incoming?.[product.id])];
-  if (by === 'vendor') return (product.vendor || '').trim().replace(/\s+/g, ' ') || NO_SUPPLIER;
+  if (by === 'vendor') return supplierLabel(product.vendor);
   if (by === 'type') return (product.type || '').trim().replace(/\s+/g, ' ') || NO_KIND;
   return 'All';
 }

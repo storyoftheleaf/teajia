@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { mediaUrl } from '../../lib/mediaUrl';
+import { Icons } from '../../components/Icons';
 import { recapPath } from '../../lib/publicSitConnections';
 import { teaTableOpen } from '../../lib/teaTable';
 import { teaTableApi } from '../../lib/teaTableApi';
@@ -10,12 +11,14 @@ import { teaTableKey, type TeaTableItem } from '../../lib/teaTableContract';
 import { teaHousesOpen } from '../../lib/teaHouses';
 import { useTeaHouseWork } from '../../lib/teaHousesApi';
 import { teaHousePagePath } from '../../lib/teaHousesContract';
-import { housesDoor, tableDoor } from '../../components/navSections';
+import { homeDoorsLaunchFour } from './homeDoors';
+import EditablePhoto from '../read/EditablePhoto';
+import { useLiveStoryEdit } from '../read/storyEdit';
 
 /**
  * Home's Launch 4 parts (slice K7 of
- * todo/plans/guests-and-tea-masters-launch-4-run.md; the order is in
- * todo/plans/guests-and-tea-masters.md, "Home"). HomeV2Page shows them only
+ * https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-4-run.md; the order is in
+ * https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters.md, "Home"). HomePage shows them only
  * with HOME_BAR_OPEN on; closed, Home is exactly as it was.
  *
  * Each strip is shown only when it has something real, and is never filled
@@ -30,57 +33,86 @@ export const HOME_LINES_TODAY = [
   { accent: 'Create', rest: ' the spaces to share.', to: '/advise' },
 ] as const;
 
-/**
- * The four doors with the new bar (Adrian, 2026-11-27): today's four words,
- * each with a few plain words beside it, in bar order. Each goes where its
- * bar word goes (navSections.ts), so Deepen follows tableDoor() and Create
- * follows housesDoor(), which is Advise until Tea Houses opens (4.20).
- */
-export function homeDoorsLaunchFour() {
-  return [
-    { accent: 'Discover', words: 'stories, craft and tea wisdom', to: '/read' },
-    { accent: 'Deepen', words: 'sit at a table, taste, share what you found', to: tableDoor() },
-    { accent: 'Create', words: 'a tea house, or a table of your own', to: housesDoor() },
-    { accent: 'Source', words: 'fine tea and teaware, found by hand', to: '/shop' },
-  ];
-}
+export { homeDoorsLaunchFour } from './homeDoors';
+
+/** The site's own home photographs, named once: the plates in HomePage and the door pictures below both use them. */
+export const HOME_PHOTO = {
+  bowl: '/home/porcelain-bowl.webp',
+  pots: '/home/teapots-sepia.webp',
+  pour: '/home/pour-hands.webp',
+} as const;
+
+/** The small picture beside each door, by its word: Adrian's own photographs, one a door (2026-11-29). */
+const DOOR_PICTURE: Record<string, { url: string; x?: number; y?: number } | undefined> = {
+  Discover: { url: '/photos/home/door-discover.webp' },
+  Source: { url: '/photos/home/door-source.webp' },
+  Deepen: { url: '/photos/home/door-deepen.webp' },
+  Create: { url: '/photos/home/door-create.webp' },
+};
 
 /**
- * The four doors under the opener, in place of today's four lines, with the
- * new bar on. On a phone they sit two by two, the few words in the small
- * size, so the photograph of the table shows on the first screen (Adrian,
- * 2026-11-27). From lg they stack as one list beside the photograph. Each
- * door is at least two lines tall, so the 44px floor adds no gap.
+ * The four doors as the page's contents (Adrian chose this direction,
+ * 2026-11-29): under the opener, one row a door, numbered, each with its few
+ * words and a small picture. One column on a phone, two from lg. The number
+ * is drawn by a counter, so a door's text stays its word and its words.
  */
-export const HomeFourDoors: React.FC = () => (
-  <nav aria-label="Homepage destinations" data-testid="home-four-doors" className="mt-6 grid grid-cols-2 gap-x-5 gap-y-3 lg:mt-8 lg:flex lg:flex-col lg:items-start lg:gap-[var(--space-1)]">
-    {homeDoorsLaunchFour().map(door => (
-      <Link
-        key={door.accent}
-        to={door.to}
-        className="group tap-target !items-start !justify-start flex-col min-w-0 max-w-full rounded-md py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/40 focus-visible:ring-offset-2 focus-visible:ring-offset-tea-bg"
-      >
-        <span className={`${TYPOGRAPHY_CLASSES.body} font-medium tracking-[0.015em] text-tea-gold`}>{door.accent}</span>{' '}
-        <span className={`type-door-words mt-0.5 lg:mt-0 break-words tracking-[0.015em] text-tea-text-sec underline decoration-tea-gold/0 underline-offset-[4px] transition-all duration-300 group-hover:text-tea-text group-hover:decoration-tea-gold/30`}>{door.words}</span>
-      </Link>
-    ))}
+export const HomeFourDoors: React.FC<{ className?: string }> = ({ className = '' }) => {
+  // While Adrian edits the page's photos, a door is a plain row, so a tap on its picture edits it instead of leaving.
+  const editingPhotos = useLiveStoryEdit();
+  return (
+  <nav aria-label="Homepage destinations" data-testid="home-four-doors" className={`grid grid-cols-1 lg:grid-cols-2 lg:gap-x-14 [counter-reset:door] ${className}`}>
+    {homeDoorsLaunchFour().map(door => {
+      const picture = DOOR_PICTURE[door.accent];
+      const Row = editingPhotos ? 'div' : Link;
+      return (
+        <Row
+          key={door.accent}
+          to={door.to}
+          data-glide
+          className="group grid grid-cols-[1.75rem_minmax(0,1fr)_5.25rem] lg:grid-cols-[2.25rem_minmax(0,1fr)_7.5rem] items-center gap-x-3 border-b border-tea-border py-5 lg:py-7 [counter-increment:door] before:content-[counter(door,lower-roman)] before:font-display before:italic before:text-ui-18 before:text-tea-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/40 focus-visible:ring-offset-2 focus-visible:ring-offset-tea-bg"
+        >
+          <span className="min-w-0">
+            <span data-glide="title" className="type-door-title block text-tea-text transition-colors duration-300 group-hover:text-tea-gold">{door.accent}</span>{' '}
+            <span className="type-door-words mt-1 block break-words text-tea-text-sec">{door.words}</span>
+          </span>
+          <span
+            aria-hidden={editingPhotos ? undefined : true}
+            className={`relative aspect-square w-full overflow-hidden bg-tea-surface ${picture ? 'block' : "type-door-mark flex items-center justify-center text-tea-gold"}`}
+          >
+            {picture && (
+              <EditablePhoto slot={`door-${door.accent.toLowerCase()}`} alt={`${door.accent} door`} fill compact placeholderBg="var(--tea-surface)" defaultPhoto={picture} imgClassName="saturate-[.85]" />
+            )}
+          </span>
+        </Row>
+      );
+    })}
   </nav>
-);
-
-/** Where the consult plate leads with the new bar: Tea Houses once its pages are open, otherwise the consult as today. */
-export function consultPlatePath(): string {
-  return teaHousesOpen() ? housesDoor() : '/advise';
-}
+  );
+};
 
 const STRIP_LINK = 'group block min-w-0 rounded-md border border-tea-border bg-tea-surface p-4 hover:border-tea-gold focus-visible:outline-tea-gold';
 
-/** The door beside "Host a table": the sessions coming up, at tables and tea houses. */
-export const ComeToATable: React.FC<{ edge: string }> = ({ edge }) => (
-  <div className={`${edge} mt-8 px-6 sm:px-10`} data-testid="home-come-to-a-table">
-    <Link to="/events" className={STRIP_LINK}>
-      <h2 className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text group-hover:text-tea-gold`}>Come to a table</h2>
-      <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-1 italic text-tea-text-sec`}>The sessions coming up, at tables and tea houses.</p>
-    </Link>
+/**
+ * The two ways to a table, set as type on a hairline rather than as boxes
+ * (they read as empty form fields): a title, its one italic line, and the
+ * arrow that says it goes somewhere. HomePage sets the pair side by side.
+ */
+export const TABLE_DOOR = 'group flex min-w-0 items-start justify-between gap-4 border-t border-tea-border py-5 focus-visible:outline-tea-gold';
+
+export const TableDoorArrow: React.FC = () => (
+  <Icons.Next aria-hidden="true" className="mt-1.5 h-4 w-4 shrink-0 text-tea-text-dim transition-transform duration-300 group-hover:translate-x-1 group-hover:text-tea-gold-lt" />
+);
+
+/** The door beside "Host a table": the tables coming up, in homes and tea spaces. */
+export const ComeToATable: React.FC = () => (
+  <div data-testid="home-come-to-a-table" className="min-w-0">
+  <Link to="/events" className={TABLE_DOOR}>
+    <div className="min-w-0">
+      <h2 className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text group-hover:text-tea-gold-lt`}>Come to a table</h2>
+      <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-1 italic text-tea-text-sec`}>The tables coming up, in homes and tea spaces.</p>
+    </div>
+    <TableDoorArrow />
+  </Link>
   </div>
 );
 

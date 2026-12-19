@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:51:49.423Z",
+  "composedAt": "2026-12-16T00:36:01.790Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -9,10 +9,13 @@
     "chineseName": "莲花肉桂",
     "type": "Oolong",
     "form": "Loose",
-    "year": null,
+    "year": 2009,
     "origin": "Wuyi Mountains, Fujian, China",
-    "stockGrams": 300,
-    "pricePerGramUsd": 0.58,
+    "nameNotes": [
+      "Lotus is the name the maker gave this Rougui."
+    ],
+    "stockGrams": 50,
+    "pricePerGramUsd": 0.55,
     "tags": [
       "cinnamon bark",
       "charcoal",
@@ -26,28 +29,38 @@
     "paragraphs": [
       {
         "layer": "type",
-        "text": "Rougui, cassia in Chinese, is a [Wuyi cultivar](yancha:rougui) that dates from the Qing dynasty and is now one of the most widely planted teas in the range. It is made as [rock tea](yancha:definition), with the leaf twisted into long, thin strips rather than rolled into balls."
+        "label": "The strain",
+        "text": "Lotus is the name the maker gave this [Rougui](yancha:rougui), a Wuyi cultivar named for the cinnamon bark its finished tea calls to mind. Rougui dates from the Qing dynasty and is now planted widely across Wuyi. This lot was made in 2009 as [Wuyi rock tea](yancha:definition), the oolong only the Wuyi area may sell under that name, with its leaf twisted into long thin strips rather than rolled into balls."
       },
       {
         "layer": "place",
-        "text": "The leaf comes from the [Wuyi Mountains](wuyi-mountains:where-it-is), on the border of northern Fujian and Jiangxi. The mountains hold in warm air from the sea, so rain is heavy and fog is common, and the bushes grow in [thin, stony soil](wuyi-mountains:nature) on ledges and between rocks, where the ground drains fast. The label names no zone, so it does not say how close to the [true rock core](wuyi-mountains:zones) this tea grew."
+        "label": "The place",
+        "text": "The Wuyi Mountains are steep, wet and misty, and they hold in warm air from the sea, so rain is heavy and fog lingers through the year. The bushes grow in [thin, stony soil](wuyi-mountains:nature) in ravines, on ledges and between rocks, where the ground drains fast and growth is slow."
       },
       {
-        "layer": "lot",
-        "text": "This lot was given a heavy [charcoal roast](yancha:making) in stages over several sessions. That is how the craft works: rounds over charcoal with rests of weeks or months between them, rather than one pass, so the tea dries and keeps."
+        "layer": "type",
+        "label": "The aroma",
+        "text": "Rougui carries its scent in its name, and researchers have taken that cinnamon note apart. A 2026 study [found two compounds](yancha:rougui-why), benzenepropanal and alpha terpineol, doing most of the work, while linalool, a floral compound, softened the cinnamon effect when it sat beside them. So the tea’s cinnamon is its own thing and differs from true cinnamon bark, which owes much of its smell to cinnamaldehyde."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "This lot was given a heavy charcoal roast in stages over several sessions, which is how Wuyi tea is [finished](yancha:making): over charcoal, in rounds with rests of weeks or months between them, with heavy, mature leaf taking the stronger fire. Rougui takes that kind of heat well. A 2021 study of twelve Wuyi teas showed that the [fire changes the leaf’s chemistry](yancha:making-why), cutting catechins and free amino acids while total polyphenols stayed much the same."
+      },
+      {
+        "layer": "age",
+        "label": "The years",
+        "text": "Seventeen years have passed since this Rougui was made. Medium and full roast rock tea is the kind [kept for years](yancha:ageing), and the heavier the roast, the longer it holds, which suits a heavily roasted lot like this one. Over that time the edge of the fire settles into the leaf."
       }
     ],
-    "brewing": {
-      "layer": "brewing",
-      "text": "Wuyi tea is usually brewed gongfu style with water at or near the boil, about 95 to 100°C, and about 5 to 8 grams of leaf in a 100 to 120 ml gaiwan, a third to a half full. A quick rinse, poured off at once, is common. Steeps start short, about 5 to 20 seconds, and grow a few seconds longer each round, and good rock tea gives seven steeps or more. In a larger pot, use about 2 to 5 grams for 250 to 350 ml and steep two to three minutes."
-    },
     "notice": {
       "layer": "notice",
-      "styleName": "Wuyi rock tea",
-      "text": "Roast and stone fruit, a mineral, rocky texture and a long, sweet, mouth-watering finish. Light roast is bright and floral, medium roast fruity and rounded, full roast charcoal, wood and roasted nuts. Da Hong Pao is often floral, Rougui spicy with cinnamon, young Shui Xian sweet and smooth, and old-bush Shui Xian woody and mossy."
+      "styleName": "aged Wuyi rock tea",
+      "text": "A smoother, thicker liquor with less sharpness, the roast softened and the high aroma faded."
     },
     "missing": [
-      "The year it was made: unlocks the age paragraph",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -59,10 +72,6 @@
     },
     {
       "claimId": "yancha:definition",
-      "rev": 1
-    },
-    {
-      "claimId": "wuyi-mountains:where-it-is",
       "rev": 1
     },
     {
@@ -78,15 +87,16 @@
       "rev": 1
     },
     {
-      "claimId": "yancha:brewing",
+      "claimId": "yancha:ageing",
       "rev": 1
     },
     {
-      "claimId": "yancha:common-impressions",
+      "claimId": "yancha:notice-aged",
       "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T04:16:56.345Z"
+  "fixedBy": "Opus 5.5, checker flags fixed by hand 2026-12-16",
+  "approvedAt": "2026-12-16T00:36:31.788Z"
 }

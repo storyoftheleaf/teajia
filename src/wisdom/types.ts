@@ -133,6 +133,8 @@ export interface Cultivar {
   developedYear?: number;
   /** Breeding lineage, e.g. "TRES-2022 x Tainung #80". */
   parentage?: string;
+  /** The name in English, as its description opens: "Orchid Fragrance". */
+  meaning?: string;
 }
 
 /** The prose about a cultivar. Lives in stories/, fetched when a reader asks. */
@@ -221,8 +223,6 @@ export interface NamedTea {
   country?: string;
   /** The collection it came from, when a write-up names one. */
   collection?: string;
-  /** The thread back to where it was obtained. */
-  vendor?: string;
   /** How much of the composition the record actually states. */
   provenance: 'undisclosed' | 'partial' | 'stated';
   /** The naming practice this belongs to. */

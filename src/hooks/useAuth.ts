@@ -14,6 +14,8 @@ import {
   type PendingSignup,
 } from '../lib/api';
 import { useAppStore, type AuthUser } from '../lib/store';
+import { finishHeldSignupEmailConsent } from '../lib/emailConsentApi';
+import { forgetPushDevice } from '../lib/phonePush';
 
 export type { AuthUser };
 
@@ -95,7 +97,7 @@ interface UseAuthReturn {
    *  authenticated API calls before the server has validated the stored token. */
   isSessionReady: boolean;
   login: (identifier: string, password: string) => Promise<void>;
-  signup: (email: string, password: string, name: string, username?: string | null) => Promise<PendingSignup>;
+  signup: (email: string, password: string, name: string, username?: string | null, emailUpdates?: boolean) => Promise<PendingSignup>;
   verifySignup: (pending: PendingSignup, code: string) => Promise<void>;
   resendSignup: (pending: PendingSignup) => Promise<PendingSignup>;
   redeemJoinCode: (data: { code: string; first_name: string; email: string }) => Promise<{ session_id: string; session_title: string | null; is_new_user: boolean }>;
@@ -127,18 +129,11 @@ export function useAuth(): UseAuthReturn {
       if (isSameSessionActor(actor)) {
         setUser({ email: data.email, username: data.username ?? null, name: data.name, role: data.role, phone: data.phone ?? null, canCreateCollections: Boolean(data.can_create_collections) });
       }
-    } catch (err: any) {
-      // Only clear the session when the server explicitly rejected the token.
-      // Transient issues (offline, CORS hiccup, timeout, 5xx) used to boot
-      // the user out here, now we keep the local session and let
-      // handleResponse's silent-refresh flow decide. The SESSION_EXPIRED
-      // event is what actually triggers clearing, centrally.
-      const msg = typeof err?.message === 'string' ? err.message : '';
-      const explicitAuthFailure = /\b(401|unauthorized|invalid token|expired)\b/i.test(msg);
-      if (explicitAuthFailure && isSameSessionActor(actor)) {
-        clearToken();
-        setUser(null);
-      }
+    } catch {
+      // api.ts is the one judge: it clears the token only when the refresh
+      // route rejects it. Matching words in an error message here used to
+      // sign people out after a refresh that merely timed out.
+      if (!hasToken() && isSameSessionActor(actor)) setUser(null);
       // Otherwise keep the current user, the token is still there and
       // another sync/api call may succeed once the network recovers.
     } finally {
@@ -151,6 +146,8 @@ export function useAuth(): UseAuthReturn {
 
   const completeSignIn = useCallback((token: string) => {
     establishSession(token);
+    // Google sign-in ends here: the sign-up page's email box, if it was left.
+    finishHeldSignupEmailConsent();
     setIsSessionReady(false);
     void checkSession();
   }, [checkSession]);
@@ -177,12 +174,8 @@ export function useAuth(): UseAuthReturn {
         if (!cancelled && isSameSessionActor(actor)) {
           setUser({ email: data.email, username: data.username ?? null, name: data.name, role: data.role, phone: data.phone ?? null, canCreateCollections: Boolean(data.can_create_collections) });
         }
-      } catch (err: any) {
-        const msg = typeof err?.message === 'string' ? err.message : '';
-        if (isSameSessionActor(actor) && /\b(401|unauthorized|invalid token|expired)\b/i.test(msg)) {
-          clearToken();
-          setUser(null);
-        }
+      } catch {
+        if (isSameSessionActor(actor) && !hasToken()) setUser(null);
       } finally {
         if (!cancelled) setIsLoading(false);
         if (!cancelled && isSameSessionActor(actor)) setIsSessionReady(true);
@@ -225,8 +218,8 @@ export function useAuth(): UseAuthReturn {
     establishSession(result.token);
   }, []);
 
-  const signup = useCallback(async (email: string, password: string, name: string, username?: string | null) => {
-    return api.auth.signup(email, password, name, username);
+  const signup = useCallback(async (email: string, password: string, name: string, username?: string | null, emailUpdates?: boolean) => {
+    return api.auth.signup(email, password, name, username, emailUpdates);
   }, []);
 
   const verifySignup = useCallback(async (pending: PendingSignup, code: string) => {
@@ -248,6 +241,7 @@ export function useAuth(): UseAuthReturn {
   }, []);
 
   const logout = useCallback(() => {
+    forgetPushDevice();
     resetSessionBootstrap();
     clearToken();
     useAppStore.getState().clearAccountState();

@@ -7,15 +7,18 @@ vi.mock('../../lib/teaCompassStore', async (loadOriginal) => {
   const original = await loadOriginal<typeof import('../../lib/teaCompassStore')>();
   return { ...original, useTeaCompassStore: Object.assign((selector?: (state: any) => unknown) => selector ? selector(fixture.state) : fixture.state, original.useTeaCompassStore) };
 });
+vi.mock('../../admin/hooks/useRates', () => ({ useRates: () => ({ data: [] }) }));
 vi.mock('../../admin/hooks/useAdminData', () => ({ useRates: () => ({ data: [] }), useCustomers: () => ({ data: [{ id: 'supplier-1', name: 'Renamed shared supplier' }] }) }));
 vi.mock('../../lib/libraryPurchaseState', () => ({ useLibraryPurchases: () => ({ stateFor: () => ({ status: 'none', quantities: [] }), isLoading: false, isError: false }) }));
 vi.mock('./BrowseCard', () => ({ BrowseCard: ({ entry }: { entry: { name: string } }) => <div>{entry.name}</div> }));
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
 import { createEmptyEntry } from './types';
 import { BrowseView } from './BrowseView';
-const render = () => renderToStaticMarkup(<MemoryRouter><BrowseView onEditEntry={() => {}} onNewCapture={() => {}} onOpenDetail={() => {}} /></MemoryRouter>);
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+let show = '';
+const render = () => renderToStaticMarkup(<QueryClientProvider client={new QueryClient()}><MemoryRouter initialEntries={[show ? `/admin/compass?tab=library&show=${show}` : '/admin/compass?tab=library']}><BrowseView onEditEntry={() => {}} onNewCapture={() => {}} onOpenDetail={() => {}} /></MemoryRouter></QueryClientProvider>);
 
-beforeEach(() => { fixture.state = { ...useTeaCompassStore.getState(), entries: [], browseFilter: 'all', browseLayout: 'list', hydrationStatus: 'ready' }; });
+beforeEach(() => { show = ''; fixture.state = { ...useTeaCompassStore.getState(), entries: [], browseLayout: 'list', hydrationStatus: 'ready' }; });
 describe('Library active record scope', () => {
   it('keeps transferred acquisitions discoverable in All alongside unlinked encounters', () => {
     fixture.state.entries = [
@@ -25,11 +28,11 @@ describe('Library active record scope', () => {
     const markup = render();
     expect(markup).toContain('Received encounter');
     expect(markup).toContain('Promoted encounter');
-    expect(markup).toContain('Recent'); // Transfer-only view remains in View & sort.
+    expect(markup).toContain('aria-label="View and sort"'); // Transferred stays in the View sheet.
     expect(markup).toContain('aria-label="All 2"');
   });
   it('keeps untasted received samples in the queue even after product linking', () => {
-    fixture.state.browseFilter = 'to_taste';
+    show = 'to_taste';
     fixture.state.entries = [
       { ...createEmptyEntry(), id: 'sample', name: 'Sample ready to taste', sampleState: 'received' },
       { ...createEmptyEntry(), id: 'moved', name: 'Transferred sample', sampleState: 'received', draftProductId: 'product-2' },
@@ -43,7 +46,7 @@ describe('Library active record scope', () => {
 
 describe('Library supplier organization', () => {
   it.each(['all', 'to_taste', 'selected'])('groups %s by supplier, merges spelling whitespace/case, and keeps unknown suppliers last', (filter) => {
-    fixture.state.browseFilter = filter;
+    show = filter;
     fixture.state.browseSort = 'name';
     fixture.state.entries = [
       { ...createEmptyEntry(), id: '1', name: 'Zebra tea', vendorName: ' Huang   Wei ', decision: 'selected', sampleState: 'received' },
@@ -76,7 +79,7 @@ describe('Library supplier organization', () => {
 
 describe('Library workflow decisions', () => {
   it('keeps rejected records separate even when ordered, and counts chat orders as chosen', () => {
-    fixture.state.browseFilter = 'selected';
+    show = 'selected';
     fixture.state.entries = [
       { ...createEmptyEntry(), id: 'chat-order', name: 'Chat order', status: 'incoming' },
       { ...createEmptyEntry(), id: 'rejected', name: 'Rejected order', status: 'incoming', decision: 'passed_on' },
@@ -87,11 +90,25 @@ describe('Library workflow decisions', () => {
     expect(markup).not.toContain('Rejected order');
     expect(markup).not.toContain('Unconfirmed draft');
     expect(markup).toContain('aria-label="Chosen 1"');
-    expect(markup).toContain('aria-label="Rejected 1"');
+    show = 'rejected';
+    const rejected = render();
+    expect(rejected).toContain('Rejected order');
+    expect(rejected).not.toContain('Chat order');
   });
   it('uses the shared supplier name instead of the captured name', () => {
     fixture.state.entries = [{ ...createEmptyEntry(), id: '1', name: 'Linked tea', linkedCustomerId: 'supplier-1', vendorName: 'Old name' }];
     expect(render()).toContain('aria-label="Renamed shared supplier"');
     expect(render()).not.toContain('Old name');
+  });
+});
+
+describe('Library Waiting tells the truth', () => {
+  it('opens from the address and never says nothing is waiting while Stock is still being read', () => {
+    show = 'waiting';
+    fixture.state.entries = [{ ...createEmptyEntry(), id: 'sample', name: 'Sample to taste', sampleState: 'received' }];
+    const markup = render();
+    expect(markup).toContain('aria-pressed="true" aria-label="Waiting');
+    expect(markup).toContain('Reading Stock');
+    expect(markup).not.toContain('Nothing is waiting on you.');
   });
 });

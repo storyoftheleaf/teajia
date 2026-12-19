@@ -285,7 +285,7 @@ test('validates every canonical Markdown file but generates only the approved, r
   });
 
   const markdownFiles = (await fs.readdir(PAGES_DIRECTORY)).filter(fileName => fileName.endsWith('.md'));
-  assert.equal(markdownFiles.length, 85);
+  assert.equal(markdownFiles.length, 97);
   assert.deepEqual(registry.pages.map(page => page.id), [
     'alishan',
     'anhua',
@@ -306,10 +306,12 @@ test('validates every canonical Markdown file but generates only the approved, r
     'fujian-white',
     'gaba',
     'gong-ting',
+    'gongjian',
     'greater-yiwu',
     'green',
     'guangdong',
     'guangxi',
+    'gushu',
     'hsinchu',
     'jingmai',
     'kunlu-mountain',
@@ -323,30 +325,41 @@ test('validates every canonical Markdown file but generates only the approved, r
     'mahei-gushu-red',
     'malaysian-returned-liu-bao',
     'menghai-county',
+    'mother-tree',
     'muzha',
     'nanqiao-ruigong-brick',
     'nantou',
     'northern-vietnam-highlands',
     'oolong',
     'phoenix-mountain',
+    'pre-qingming',
     'puer',
     'qimen',
     'red',
     'san-he-liu-bao',
+    'shai-hong',
+    'shen-xiang',
     'sheng',
     'shou',
     'sichuan-dark',
+    'single-bush',
+    'sticky-rice',
+    'suan-gan-cha',
+    'tai-di-cha',
     'taiwan',
     'taiwan-oolong',
     'tea-heads',
+    'tender-bud',
     'three-cranes',
     'tieguanyin',
     'white',
+    'wild',
     'wuliang-mountain',
     'wuyi-mountains',
     'wuzhou',
     'y562',
     'ya-an',
+    'ya-bao',
     'yancha',
     'yuchi',
     'yunnan',
@@ -356,7 +369,7 @@ test('validates every canonical Markdown file but generates only the approved, r
   ]);
   assert.ok(registry.pages.every(page => ['tea_family', 'tea_type', 'major_region', 'tea_area', 'leaf_grade', 'named_tea'].includes(page.kind)));
   assert.doesNotMatch(JSON.stringify(registry), /reference_topic|mountain-circuit|mountain-names|xishuangbanna-tea-mountains/i);
-  assert.deepEqual(registry.pages.find(page => page.id === 'shou').sections.map(section => section.key), ['definition', 'wet-piling', 'piling-history', 'piling-1973', 'piling-today', 'age-young', 'age-settling', 'age-aged', 'brewing', 'brewing-pressed', 'common-impressions', 'notice-aged']);
+  assert.deepEqual(registry.pages.find(page => page.id === 'shou').sections.map(section => section.key), ['definition', 'wet-piling', 'wet-piling-why', 'piling-history', 'piling-1973', 'piling-today', 'age-young', 'age-settling', 'age-aged', 'rice-scent', 'rice-scent-why', 'brewing', 'brewing-pressed', 'common-impressions', 'notice-aged']);
   const y562 = registry.pages.find(page => page.id === 'y562');
   assert.deepEqual(y562.sections.map(section => section.key), ['little-black-box', 'export-trade', 'designers', 'original-blend']);
   assert.ok(y562.sections.every(section => section.sourceIds.length > 0));
@@ -401,4 +414,11 @@ test('keeps translation provenance complete and private for every cited Chinese 
       }
     }
   }
+});
+
+test('a page for a word in a tea name must say where the tea sits (Adrian, 2026-11-30)', () => {
+  const grade = classLine => `---\nid: word\nslug: word\nkind: leaf_grade\nlabel: Word\nparent: none\n${classLine}visibility: public\n---\n\n## What it means {#definition}\n\nA word.\n`;
+  assert.throws(() => parsePageMarkdown(grade(''), 'word.md'), /must say where the tea sits/);
+  assert.equal(parsePageMarkdown(grade('class: own\n'), 'word.md').classOf, 'own');
+  assert.throws(() => parsePageMarkdown(grade('class: Not An Id\n'), 'word.md'), /invalid class/);
 });

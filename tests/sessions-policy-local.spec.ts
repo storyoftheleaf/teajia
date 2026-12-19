@@ -74,7 +74,7 @@ test('approved Sessions and member policy through real local Worker and D1', asy
     await archive.getByRole('button', { name: 'Save reflection', exact: true }).click();
     await expect(archive.getByText('Revised in my private archive', { exact: true })).toBeVisible();
     const freshMember = await open(memberToken);
-    await freshMember.goto('/account/journey');
+    await freshMember.goto('/account/sits');
     await expect(freshMember.getByRole('region', { name: 'Private session archive' }).getByText('Revised in my private archive')).toBeVisible();
 
     const hostPrivate = await request.get('/api/rsvp/policy-attendee-token/reflection', { headers: headers(hostToken) });

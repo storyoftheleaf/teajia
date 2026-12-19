@@ -7,7 +7,7 @@ test('tasting controls stay usable while the wheel download is held',async({page
  const gate=new Promise<void>(resolve=>{release=resolve});
  await page.route('**/approvedWheel/TeaWheel.js*',async route=>{await gate;await route.continue()});
  await openCompass(page);
- await page.getByRole('button',{name:/tasting profile/i}).click();
+ await page.getByTestId('curate-taste-button').filter({ visible: true }).click();
  await expect(page.getByRole('button',{name:'Save tasting',exact:true})).toBeVisible();
  await expect(page.getByRole('button',{name:'Close',exact:true})).toBeVisible();
  const nav=page.getByRole('navigation',{name:'Tasting sections'});

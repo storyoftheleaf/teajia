@@ -5,7 +5,8 @@ kind: leaf_grade
 label: Yellow Label
 native_name: 黄标
 parent: shou
-visibility: draft
+class: shou
+visibility: public
 ---
 
 ## What Yellow Label means {#definition}

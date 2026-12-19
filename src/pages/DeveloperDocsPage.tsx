@@ -1,6 +1,6 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft } from '@phosphor-icons/react';
+import { ArrowLeft } from '@phosphor-icons/react/dist/csr/ArrowLeft';
 import { useAuth } from '../hooks/useAuth';
 import { MarkdownView } from '../components/shared/MarkdownView';
 
@@ -49,7 +49,7 @@ function classify(path: string): { group: string; title: string } {
     .replace(/\bCsv\b/g, 'CSV');
 
   if (path.startsWith('/docs/_archive/')) return { group: 'Archive', title };
-  if (path.startsWith('/docs/_audit/') || /AUDIT|FRICTION|REVIEW|FINDINGS/i.test(file)) return { group: 'Audits', title };
+  if (path.startsWith('/docs/audits/') || /AUDIT|FRICTION|REVIEW|FINDINGS/i.test(file)) return { group: 'Audits', title };
   if (path.startsWith('/docs/plan/') || /_PLAN\.md$|PLAN\.md$/i.test(file)) return { group: 'Plans', title };
   if (path.startsWith('/docs/brief/') || /BRIEF|PERSONAS|SPRINT|STRATEGY|PRIORITIES/i.test(file)) return { group: 'Briefs', title };
   if (/STATE_OF_THE_SITE|ROADMAP|CHANGELOG/i.test(file)) return { group: 'Roadmap & State', title };
@@ -124,7 +124,7 @@ export default function DeveloperDocsPage() {
   if (activeDoc) {
     return (
       <div className="min-h-dvh bg-tea-bg pb-nav-gap-lg">
-        <div className="sticky top-0 z-10 bg-tea-bg/95 backdrop-blur-sm border-b border-tea-border">
+        <div className="sticky top-[env(safe-area-inset-top)] z-10 bg-tea-bg/95 backdrop-blur-sm border-b border-tea-border">
           <div className="max-w-[760px] mx-auto px-6 lg:px-8 py-3 flex items-center gap-3">
             <button
               onClick={() => setActive(null)}

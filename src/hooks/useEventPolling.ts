@@ -1,3 +1,4 @@
+import { askHostAgain } from '../lib/seatAskAgainApi';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../lib/api';
 import {
@@ -97,6 +98,8 @@ function mapAttendee(a: any): EventAttendee {
     firstVisitBriefed: a.first_visit_briefed != null ? !!a.first_visit_briefed : undefined,
     cancellationNote: a.cancellation_note || undefined,
     denialMessage: a.denial_message || undefined,
+    mayAskAgain: a.may_ask_again === true,
+    askedAgain: a.asked_again === true,
     source: a.source || undefined,
     showInGuestList: a.show_in_guest_list != null ? !!a.show_in_guest_list : undefined,
     // Computed from customer record
@@ -114,6 +117,7 @@ function mapTeaMenuItem(m: any): TeaMenuItem {
     id: m.id,
     eventId: m.event_id,
     productId: m.product_id || undefined,
+    shopPath: typeof m.shop_path === 'string' && m.shop_path.startsWith('/shop/') ? m.shop_path : undefined,
     customName: m.custom_name || undefined,
     customDescription: m.custom_description || undefined,
     revealDate: m.reveal_date || undefined,
@@ -236,6 +240,16 @@ export function useClaimSeat(token: string) {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['guest-management', token] });
     },
+  });
+}
+
+/** "I really should be there": a guest a person declined asks that host once more, with an optional line (worker/src/seatAskAgain.ts). */
+export function useAskHostAgain(token: string) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (note: string) => askHostAgain(token, note),
+    retry: false,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['guest-management', token] }),
   });
 }
 

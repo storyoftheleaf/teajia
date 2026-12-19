@@ -31,6 +31,16 @@ export const DOOR_WORDS: Record<HostedTableDoor, string> = {
   open: 'People on Teajia can find it, and I say yes to each guest',
 };
 
+/** What each way means for a guest, said once under it on the table's card. */
+export const DOOR_HAPPENS: Record<HostedTableDoor, string> = {
+  request: 'Guests ask for a seat. You say yes or no to each.',
+  link: 'Whoever has the link writes their name and is seated.',
+  open: 'People on Teajia can find the table and ask. You say yes to each.',
+};
+
+/** Under the by-link way, until Teajia approves the host. */
+export const DOOR_LATER = 'Opens once Teajia approves you as a host.';
+
 export function doorWords(door: HostedTableDetail['table']['door']): string {
   return door === 'link' || door === 'open' ? DOOR_WORDS[door] : DOOR_WORDS.request;
 }
@@ -57,16 +67,39 @@ export function tableHasBegun(eventDate: string, now = Date.now()): boolean {
 }
 
 /** A WhatsApp link to one guest, only when they gave a phone number. */
-export function guestWhatsApp(guest: Pick<HostedTableGuest, 'phone'>): string | null {
+export function guestWhatsApp(guest: Pick<HostedTableGuest, 'phone'>, text?: string): string | null {
   const digits = guest.phone?.replace(/\D/g, '') ?? '';
-  return digits.length >= 6 ? `https://wa.me/${digits}` : null;
+  if (digits.length < 6) return null;
+  return text ? `https://wa.me/${digits}?text=${encodeURIComponent(text)}` : `https://wa.me/${digits}`;
 }
 
-export interface TableLink { key: 'recap' | 'tea-table' | 'card'; to: string; label: string }
+/** The words that go with a guest's thank-you link, the same in WhatsApp and in an email. */
+export function thanksMessage(title: string, link: string): string {
+  return `Thank you for sitting at ${title}. Here is a place to keep the sit: ${link}`;
+}
 
 /**
- * Where a table's own page leads on (review U1-2, U1-14): the recap in Manage, the Tea Table, and
- * the card to print. One tap each from the page of the table, shown only when the part's own switch
+ * How a thank-you is sent, as the invitation is: WhatsApp to the guest's own number when they gave one,
+ * else an email the host addresses themselves (the guest's email is never handed to the host).
+ */
+export function thanksSends(guest: Pick<HostedTableGuest, 'phone'>, title: string, link: string) {
+  const text = thanksMessage(title, link);
+  return {
+    whatsapp: guestWhatsApp(guest, text),
+    email: `mailto:?subject=${encodeURIComponent(`Thank you for sitting at ${title}`)}&body=${encodeURIComponent(text)}`,
+  };
+}
+
+/** The host's own page for one table, where the recap's Back returns to. */
+export function hostTablePath(tableId: string): string {
+  return `/account/host/${encodeURIComponent(tableId)}`;
+}
+
+export interface TableLink { key: 'page' | 'recap' | 'tea-table' | 'card'; to: string; label: string }
+
+/**
+ * Where a table's own page leads on (review U1-2, U1-14): the page guests see, the recap in Manage,
+ * the Tea Table, and the card to print. One tap each from the page of the table, shown only when the part's own switch
  * is open and the person can use the place (Manage and the card are the shop owner's).
  */
 export function tableLinks(
@@ -74,6 +107,10 @@ export function tableLinks(
   open: { isAdmin: boolean; teaTable: boolean; card: boolean },
 ): TableLink[] {
   const links: TableLink[] = [];
+  // A table still held as a draft has no page yet.
+  if (table.slug && table.lifecycle_status !== 'draft') {
+    links.push({ key: 'page', to: `/event/${encodeURIComponent(table.slug)}`, label: 'See the table’s page' });
+  }
   if (open.isAdmin) {
     links.push({
       key: 'recap',
