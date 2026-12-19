@@ -106,7 +106,7 @@ const TableCardPage: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-tea-bg flex items-center justify-center">
+      <div className="page-bleed min-h-screen bg-tea-bg flex items-center justify-center">
         <div className="text-center animate-pulse">
           <div className="w-12 h-12 rounded-full bg-tea-gold/10 mx-auto mb-4" />
           <div className="h-3 w-32 bg-tea-text-sec/10 rounded-md mx-auto" />
@@ -117,7 +117,7 @@ const TableCardPage: React.FC = () => {
 
   if (isError || !data) {
     return (
-      <div className="min-h-screen bg-tea-bg flex items-center justify-center px-6">
+      <div className="page-bleed min-h-screen bg-tea-bg flex items-center justify-center px-6">
         <div className="text-center max-w-sm">
           <h1 className="font-serif text-2xl text-tea-text mb-3">Table not found</h1>
           <p className="text-sm text-tea-text-sec mb-6">
@@ -145,7 +145,7 @@ const TableCardPage: React.FC = () => {
   ].filter(Boolean) as string[];
 
   return (
-    <div className="min-h-screen bg-tea-bg pb-nav">
+    <div className="page-bleed min-h-screen bg-tea-bg pb-nav">
       <div className="max-w-md mx-auto">
 
         {/* Photo */}

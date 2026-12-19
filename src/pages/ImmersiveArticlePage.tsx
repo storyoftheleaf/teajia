@@ -39,8 +39,8 @@ export default function ImmersiveArticlePage() {
 
   const teaReferences = useArticleTeaReferences(article, true);
 
-  if (isLoading) return <div className="min-h-[100dvh] bg-tea-bg" data-testid="immersive-loading" />;
-  if (isError || !article) return <div className="min-h-[100dvh] bg-tea-bg flex items-center justify-center text-tea-text-dim">Article not found</div>;
+  if (isLoading) return <div className="page-bleed min-h-[100dvh] bg-tea-bg" data-testid="immersive-loading" />;
+  if (isError || !article) return <div className="page-bleed min-h-[100dvh] bg-tea-bg flex items-center justify-center text-tea-text-dim">Article not found</div>;
 
   // Fresh per render and walked in block order: a tea term links where it
   // first appears in the story and nowhere after.

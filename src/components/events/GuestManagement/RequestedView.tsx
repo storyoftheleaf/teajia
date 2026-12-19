@@ -12,7 +12,7 @@ interface RequestedViewProps {
 
 const RequestedView: React.FC<RequestedViewProps> = ({ attendee, event }) => {
   return (
-    <div className="min-h-screen bg-tea-bg animate-[fadeIn_0.5s_ease-out] pb-nav">
+    <div className="page-bleed min-h-screen bg-tea-bg animate-[fadeIn_0.5s_ease-out] pb-nav">
       <div className="max-w-xl mx-auto px-6 py-10">
         {event.flyerImageUrl && (
           <div className="mb-8 rounded-md overflow-hidden border border-tea-border">

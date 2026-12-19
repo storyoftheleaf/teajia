@@ -19,7 +19,7 @@ export default function CellarPage() {
   if (!authed) return null;
 
   return (
-    <main className="min-h-screen bg-tea-bg pb-nav-gap-lg">
+    <main className="page-bleed min-h-screen bg-tea-bg pb-nav-gap-lg">
       <div className="mx-auto max-w-3xl px-4 pt-6 md:px-6">
         <button
           onClick={() => navigate(-1)}

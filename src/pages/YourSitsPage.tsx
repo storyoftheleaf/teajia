@@ -82,7 +82,7 @@ export default function YourSitsPage() {
   const nothingYet = seats.isSuccess && past.length === 0 && record.isSuccess && impressions.length === 0 && marked.length === 0;
 
   return (
-    <div className="min-h-screen bg-tea-bg">
+    <div className="page-bleed min-h-screen bg-tea-bg">
       <div className="max-w-3xl mx-auto px-4 md:px-6 pt-6 pb-nav-gap">
         <button type="button" onClick={back} className="btn-quiet tap-target" aria-label="Back">
           <ArrowLeft size={14} /> Back

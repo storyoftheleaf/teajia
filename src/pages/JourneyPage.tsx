@@ -363,7 +363,7 @@ const JourneyPage: React.FC = () => {
 
   if (showVerify || !verifiedContact) {
     return (
-      <div className="min-h-screen bg-tea-bg">
+      <div className="page-bleed min-h-screen bg-tea-bg">
         {/* Brand story, visible before verification */}
         <JourneyEditorial onVerify={() => setShowVerify(true)} />
         <Suspense fallback={null}>
@@ -379,7 +379,7 @@ const JourneyPage: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-tea-bg flex items-center justify-center">
+      <div className="page-bleed min-h-screen bg-tea-bg flex items-center justify-center">
         <div className="text-center animate-pulse">
           <div className="w-12 h-12 rounded-full bg-tea-gold/10 mx-auto mb-4" />
           <div className="h-3 w-40 bg-tea-text-sec/10 rounded-xl mx-auto" />
@@ -390,7 +390,7 @@ const JourneyPage: React.FC = () => {
 
   if (!journey) {
     return (
-      <div className="min-h-screen bg-tea-bg flex items-center justify-center px-6">
+      <div className="page-bleed min-h-screen bg-tea-bg flex items-center justify-center px-6">
         <div className="flex flex-col items-center text-center max-w-sm mx-auto py-20 px-6">
           <p className="h3 mb-2">No journey found</p>
           <p className="text-ui-12 text-tea-text-dim leading-relaxed">
@@ -402,7 +402,7 @@ const JourneyPage: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-tea-bg animate-[fadeIn_0.4s_ease-out]">
+    <div className="page-bleed min-h-screen bg-tea-bg animate-[fadeIn_0.4s_ease-out]">
       <div className="max-w-3xl mx-auto px-4 md:px-6 pt-12 pb-nav-gap">
 
         {/* Header */}

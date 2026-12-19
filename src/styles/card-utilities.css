@@ -7241,3 +7241,24 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 .pointer-menu > .pointer-menu-back { color: var(--tea-text); }
 .pointer-menu kbd, .shortcut-key { font-family: var(--font-mono); font-size: var(--fs-ui-11); color: var(--tea-text-sec); }
 .shortcut-key { min-width: 1.5rem; padding: 0 var(--space-1); border-radius: var(--radius-sm); background: var(--tea-elevated); text-align: center; }
+
+/* The page's side buffer, and pages whose background reaches both edges.
+   Main keeps a buffer at the sides so words never touch the glass; a page
+   that paints its own ground (Your Table, Sessions, a person's page) used to
+   sit inside that buffer, so its background stopped short of the edges and
+   left a strip of the site's ground either side (Adrian, 2026-12-19: "I don't
+   mind a buffer, but the background should span from one side to another").
+   `.main-pad` is the buffer; `.page-bleed` on a page's outer box pulls its
+   background, and everything it paints, out to both edges; the page keeps
+   its own buffer inside. With no buffer on main it does nothing. */
+.main-pad { --main-pad-x: 1rem; padding-left: var(--main-pad-x); padding-right: var(--main-pad-x); }
+@media (min-width: 768px) { .main-pad { --main-pad-x: 1.5rem; } }
+.main-pad-desk { --main-pad-x: 0px; padding-left: var(--main-pad-x); padding-right: var(--main-pad-x); }
+@media (min-width: 1024px) { .main-pad, .main-pad-desk { --main-pad-x: 2.5rem; } }
+.page-bleed {
+  margin-left: calc(-1 * var(--main-pad-x, 0px));
+  margin-right: calc(-1 * var(--main-pad-x, 0px));
+}
+/* Inside a bled page the edges are already reached, so a bled part within
+   it (the page header) stays put. */
+.page-bleed > * { --main-pad-x: 0px; }

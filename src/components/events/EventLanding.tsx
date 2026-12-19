@@ -464,7 +464,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-tea-bg flex items-center justify-center px-6" role="status">
+      <div className="page-bleed min-h-screen bg-tea-bg flex items-center justify-center px-6" role="status">
         <div className="text-center max-w-xs">
           <span className="sr-only">Loading event</span>
           <div className="animate-pulse">
@@ -483,7 +483,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
 
   if (isError || !event) {
     return (
-      <div className="min-h-screen bg-tea-bg flex items-center justify-center px-6">
+      <div className="page-bleed min-h-screen bg-tea-bg flex items-center justify-center px-6">
         <div className="flex flex-col items-center text-center max-w-sm mx-auto py-20 px-6">
           <h1 className="h2 mb-3">Event not found</h1>
           <p className="text-ui-12 text-tea-text-dim leading-relaxed mb-6">

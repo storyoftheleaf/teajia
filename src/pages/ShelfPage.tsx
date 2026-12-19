@@ -59,7 +59,7 @@ export default function ShelfPage() {
   const canOrder = items.some(item => shelfWhatsAppHref(data, item));
 
   return (
-    <div className="min-h-screen bg-tea-bg">
+    <div className="page-bleed min-h-screen bg-tea-bg">
       <div className="max-w-screen-xl mx-auto px-5 pt-8 pb-nav-gap">
         <header className="mb-6">
           <h1 className={`${T.h1} break-words`}>{heading}</h1>

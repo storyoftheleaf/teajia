@@ -256,7 +256,7 @@ const EventsPage: React.FC = () => {
 
   return (
     <div
-      className="min-h-screen bg-tea-bg pb-nav-gap-lg"
+      className="page-bleed min-h-screen bg-tea-bg pb-nav-gap-lg"
       style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
     >
       <PageHeader title="Tables" />

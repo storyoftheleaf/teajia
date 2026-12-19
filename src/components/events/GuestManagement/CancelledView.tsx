@@ -17,7 +17,7 @@ const CancelledView: React.FC<CancelledViewProps> = ({ attendee, event, tableCan
     // The table is not happening. Its own page is closed with it, so the way
     // out is home, and nothing here asks the guest to do anything.
     return (
-      <div className="min-h-screen bg-tea-bg flex items-center justify-center px-6 pb-nav animate-[fadeIn_0.5s_ease-out]">
+      <div className="page-bleed min-h-screen bg-tea-bg flex items-center justify-center px-6 pb-nav animate-[fadeIn_0.5s_ease-out]">
         <div className="text-center max-w-md" role="status">
           <h1 className="h1 mb-4">This table is cancelled</h1>
           <p className="body-light mb-2">
@@ -34,7 +34,7 @@ const CancelledView: React.FC<CancelledViewProps> = ({ attendee, event, tableCan
   }
 
   return (
-    <div className="min-h-screen bg-tea-bg flex items-center justify-center px-6 animate-[fadeIn_0.5s_ease-out]">
+    <div className="page-bleed min-h-screen bg-tea-bg flex items-center justify-center px-6 animate-[fadeIn_0.5s_ease-out]">
       <div className="text-center max-w-md">
         <h1 className="h1 mb-4">Reservation cancelled</h1>
         <p className="body-light mb-8">

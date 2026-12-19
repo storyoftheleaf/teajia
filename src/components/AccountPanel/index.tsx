@@ -711,7 +711,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
       <div
         ref={focusTrapRef}
         className={asPage
-          ? 'bg-tea-bg flex flex-col min-h-full'
+          ? 'page-bleed bg-tea-bg flex flex-col min-h-full'
           : 'fixed inset-0 sidebar-inset bg-tea-bg z-panel-modal flex flex-col'}
         data-testid={asPage ? 'your-table-page' : undefined}
         style={asPage ? undefined : {
