@@ -3334,3 +3334,17 @@ tr[draggable="true"]:active { cursor:grabbing; }
 .stock-rooms [data-stock-group][data-collapsed="true"] .stock-group-main-toggle { flex-wrap:nowrap; align-items:center; min-width:0; }
 .stock-rooms [data-stock-group][data-collapsed="true"] .stock-group-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; font-size:var(--fs-ui-20); }
 .stock-rooms [data-stock-group][data-collapsed="true"] .stock-group-summary { margin-left:auto !important; }
+/* The seller's photo runs the full height of the folded row, flush to the box's
+   left edge, tinted warm and quiet so it sits with the ledger; it lifts to true
+   colour on hover (Adrian, 2026-12-19: "10 but tint it so it looks more classy"). */
+.stock-rooms [data-stock-group]>.stock-group-head:has(>.stock-group-face) { padding-left:0; }
+.stock-rooms [data-stock-group] .stock-group-face { align-self:stretch; }
+.stock-rooms [data-stock-group] .stock-group-face>button { min-height:0; block-size:100%; padding:0; border-radius:0; }
+.stock-rooms [data-stock-group] .stock-group-face>button>span { position:relative; width:calc(var(--space-1) * 12); block-size:100%; border:0; border-radius:0; background:rgb(var(--tea-sunken-rgb)); }
+.stock-rooms [data-stock-group][data-collapsed="true"] .stock-group-face { margin-block:calc(var(--space-2) * -1); }
+.stock-rooms [data-stock-group][data-collapsed="true"] .stock-group-face>button>span { height:calc(100% + var(--space-2) * 2); }
+.stock-rooms [data-stock-group] .stock-group-face img { filter:grayscale(.45) sepia(.3) brightness(.8) contrast(1.05); transition:filter var(--dur-standard) var(--ease-default); }
+.stock-rooms [data-stock-group] .stock-group-face>button>span::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, transparent 55%, rgb(var(--tea-sunken-rgb) / .85)); pointer-events:none; }
+.stock-rooms [data-stock-group]>.stock-group-head:hover .stock-group-face img { filter:none; }
+.stock-rooms [data-stock-group]:not([data-collapsed="true"])>.stock-group-head:has(>.stock-group-face) { padding-top:0; padding-bottom:0; }
+.stock-rooms [data-stock-group]:not([data-collapsed="true"]) .stock-group-face>button>span { width:calc(var(--space-1) * 16); }
