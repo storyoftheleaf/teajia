@@ -1,6 +1,6 @@
 /**
  * Launch 2, slices H10 and H5, on a phone, with mocked routes
- * (todo/plans/guests-and-tea-masters-launch-2-run.md, "Sol, H10" and hard
+ * (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md, "Sol, H10" and hard
  * question 8): a session's page says who it is hosted by and who is pouring,
  * says in one line that photographs may be taken, lets a guest say "please
  * not me", and at a by-link door seats a guest by name and hands them their
@@ -97,8 +97,8 @@ test('asks nothing about photographs and lets the guest send the invitation on',
   await bring.getByLabel('Bringing someone?').fill('Lin Wu');
   await expect(bring).toContainText('Seats are limited, so Lin claims their own seat here. Their seat is not held until they claim it.');
   await noSideScroll(page);
-  // A guest at the table is seen by name by the other confirmed guests.
-  expect(sent[0].show_in_guest_list).toBe(true);
+  // A new seat starts off the first-name list; the guest turns it on, on their pass.
+  expect(sent[0].show_in_guest_list).toBeUndefined();
   // A by-request door asks for no browser key; contact tells guests apart there.
   expect(sent[0]).not.toHaveProperty('seat_key');
 });

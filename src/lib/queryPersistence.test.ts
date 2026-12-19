@@ -17,4 +17,12 @@ describe('query disk persistence', () => {
     expect(shouldPersistQueryKey(['products', 'public'])).toBe(true);
     expect(shouldPersistQueryKey(['events', 'public', 'search'])).toBe(true);
   });
+
+  it('keeps the stores a return visit paints first, and nothing personal or revocable beside them', () => {
+    expect(shouldPersistQueryKey(['network', 'stores'])).toBe(true);
+    for (const key of [
+      ['tea-table', 'page', 'all', null], ['tea-table', 'home'], ['tea-table', 'me'], ['tea-houses', 'work'], ['tea-spaces'],
+      ['main-tasting-excerpts', 'teajia-bali'], ['network', 'adoption-queue'], ['story-content', 'porcelain-and-tea', 'published'],
+    ]) expect(shouldPersistQueryKey(key)).toBe(false);
+  });
 });

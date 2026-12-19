@@ -64,3 +64,42 @@ export function dialCountryFor(dial: string, region?: string | null): DialCountr
   const matches = DIAL_COUNTRIES.filter(country => country.dial === dial);
   return matches.find(country => country.region === region) ?? matches[0] ?? null;
 }
+
+// The time zones of the listed countries, so a table's own zone names its
+// country. A zone not here (or one two countries share) names none.
+const ZONE_REGIONS: Record<string, string> = {
+  'Asia/Jakarta': 'ID', 'Asia/Pontianak': 'ID', 'Asia/Makassar': 'ID', 'Asia/Jayapura': 'ID',
+  'Australia/Sydney': 'AU', 'Australia/Melbourne': 'AU', 'Australia/Brisbane': 'AU', 'Australia/Perth': 'AU',
+  'Australia/Adelaide': 'AU', 'Australia/Darwin': 'AU', 'Australia/Hobart': 'AU',
+  'Europe/Vienna': 'AT', 'Europe/Brussels': 'BE',
+  'America/Sao_Paulo': 'BR', 'America/Manaus': 'BR', 'America/Bahia': 'BR', 'America/Fortaleza': 'BR', 'America/Recife': 'BR',
+  'America/Toronto': 'CA', 'America/Vancouver': 'CA', 'America/Edmonton': 'CA', 'America/Winnipeg': 'CA',
+  'America/Halifax': 'CA', 'America/St_Johns': 'CA', 'America/Regina': 'CA',
+  'Asia/Shanghai': 'CN', 'Asia/Urumqi': 'CN', 'Europe/Prague': 'CZ', 'Europe/Copenhagen': 'DK', 'Europe/Helsinki': 'FI',
+  'Europe/Paris': 'FR', 'Europe/Berlin': 'DE', 'Europe/Athens': 'GR', 'Asia/Hong_Kong': 'HK',
+  'Asia/Kolkata': 'IN', 'Asia/Calcutta': 'IN', 'Europe/Dublin': 'IE', 'Asia/Jerusalem': 'IL', 'Europe/Rome': 'IT',
+  'Asia/Tokyo': 'JP', 'Asia/Seoul': 'KR', 'Asia/Kuala_Lumpur': 'MY', 'Asia/Kuching': 'MY',
+  'America/Mexico_City': 'MX', 'America/Cancun': 'MX', 'America/Monterrey': 'MX', 'America/Tijuana': 'MX',
+  'Europe/Amsterdam': 'NL', 'Pacific/Auckland': 'NZ', 'Europe/Oslo': 'NO', 'Asia/Manila': 'PH', 'Europe/Warsaw': 'PL',
+  'Europe/Lisbon': 'PT', 'Atlantic/Madeira': 'PT', 'Atlantic/Azores': 'PT',
+  'Europe/Moscow': 'RU', 'Asia/Yekaterinburg': 'RU', 'Asia/Novosibirsk': 'RU', 'Asia/Vladivostok': 'RU',
+  'Asia/Singapore': 'SG', 'Africa/Johannesburg': 'ZA', 'Europe/Madrid': 'ES', 'Atlantic/Canary': 'ES',
+  'Europe/Stockholm': 'SE', 'Europe/Zurich': 'CH', 'Asia/Taipei': 'TW', 'Asia/Bangkok': 'TH', 'Europe/Istanbul': 'TR',
+  'Europe/Kyiv': 'UA', 'Europe/Kiev': 'UA', 'Asia/Dubai': 'AE', 'Europe/London': 'GB',
+  'America/New_York': 'US', 'America/Chicago': 'US', 'America/Denver': 'US', 'America/Los_Angeles': 'US',
+  'America/Phoenix': 'US', 'America/Anchorage': 'US', 'Pacific/Honolulu': 'US', 'America/Detroit': 'US',
+  'Asia/Ho_Chi_Minh': 'VN', 'Asia/Saigon': 'VN',
+};
+
+/**
+ * The country a table is in, for the phone field of its seat form: the shop's
+ * own country when it names one (a code or a name), else the country of the
+ * table's time zone. Null when neither names a listed country.
+ */
+export function dialCountryForTable(table: { country?: string | null; timezone?: string | null }): DialCountry | null {
+  const named = table.country?.trim().toLowerCase();
+  const byName = named ? DIAL_COUNTRIES.find(country => country.region.toLowerCase() === named || country.name.toLowerCase() === named) : undefined;
+  if (byName) return byName;
+  const region = table.timezone ? ZONE_REGIONS[table.timezone.trim()] : undefined;
+  return DIAL_COUNTRIES.find(country => country.region === region) ?? null;
+}

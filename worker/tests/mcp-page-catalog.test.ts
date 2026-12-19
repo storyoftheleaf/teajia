@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { mcpToolNames, publicMcpToolNames } from '../src/mcp';
 import { allCatalogTools, PUBLIC_TOOLS } from '../../src/pages/mcpToolCatalog';
+import { ATLAS_TOOL_NAMES } from '../src/mcpTools/atlasRead';
 
 /*
  * The /mcp page lists what a connected assistant can do. Before 2026-11-27 it
@@ -16,9 +17,13 @@ describe('the /mcp page names every connector tool, and only those', () => {
     expect(listed.filter((name) => !real.has(name))).toEqual([]);
   });
 
-  it('leaves out no tool the worker has', () => {
-    const shown = new Set(listed);
+  it('leaves out no tool the worker has, except the private library\'s, which no public page names', () => {
+    const shown = new Set<string>([...listed, ...ATLAS_TOOL_NAMES]);
     expect([...real].filter((name) => !shown.has(name))).toEqual([]);
+  });
+
+  it('never names the private library\'s tools', () => {
+    expect(listed.filter(name => (ATLAS_TOOL_NAMES as readonly string[]).includes(name))).toEqual([]);
   });
 
   it('names each tool once', () => {

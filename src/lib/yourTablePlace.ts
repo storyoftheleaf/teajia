@@ -1,5 +1,5 @@
 // Launch 4, slice K4, "Add your table"
-// (todo/plans/guests-and-tea-masters-launch-4-run.md, hard question 4).
+// (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-4-run.md, hard question 4).
 //
 // One switch for everything K4 adds: a host naming one of their saved places
 // as their table, and the public pages of their sessions there describing it

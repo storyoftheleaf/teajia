@@ -1,4 +1,4 @@
-// Launch 2, slice H5 (todo/plans/guests-and-tea-masters-launch-2-run.md, hard
+// Launch 2, slice H5 (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md, hard
 // question 8 and "Astra, H5: a seat by name"). A by-link door seats a guest by
 // name alone; a by-request door still asks for a phone or an email; an older
 // session behaves as before. The nine cases of the brief, one describe each.

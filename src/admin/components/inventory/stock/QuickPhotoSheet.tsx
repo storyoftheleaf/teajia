@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, type DragEvent } from 'react';
 import { Camera, ImagePlus } from 'lucide-react';
 import { BottomSheet } from '../../../../components/shared/BottomSheet';
 import { TYPOGRAPHY_CLASSES as T } from '../../../../designTokens';
@@ -7,7 +7,7 @@ import { api } from '../../../../lib/api';
 import { mediaUrl } from '../../../../lib/mediaUrl';
 import type { Product } from '../../../types';
 import type { SaveField } from './MiniPageSheets';
-import { firstPhotoSlot, photoFieldUpdate, type PhotoSlot } from './quickPhotoModel';
+import { firstPhotoSlot, photoFieldUpdate, reorderPhotos, type PhotoSlot } from './quickPhotoModel';
 import { usePhotoEditor } from '../../../../components/shared/usePhotoEditor';
 import { looksLikePhoto } from '../../../../components/vendors/facePhotoFile';
 
@@ -17,22 +17,55 @@ const slotLabel = (slot: PhotoSlot) => slot === 'main' ? 'Main photo' : `Photo $
 
 export function QuickPhotoSheet({ product, onSave, onClose }: QuickPhotoSheetProps) {
   const owner = useAppStore(selectIsOwnerTier);
-  const [replaceSlot, setReplaceSlot] = useState<PhotoSlot | null>(null);
+  const [replaceSlot, setReplaceSlotState] = useState<PhotoSlot | null>(null);
+  // Read when the file arrives, so Replace can open the picker in the same tap.
+  const replaceRef = useRef<PhotoSlot | null>(null);
+  const setReplaceSlot = (slot: PhotoSlot | null) => { replaceRef.current = slot; setReplaceSlotState(slot); };
   const [pending, setPending] = useState<PendingPhoto | null>(null);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState('');
   const [error, setError] = useState<string | null>(null);
   const busyRef = useRef(false);
   const latestProduct = useRef(product);
-  latestProduct.current = product;
+  if (latestProduct.current.id !== product.id) latestProduct.current = product;
+  const [, redraw] = useState(0);
+  const shown = latestProduct.current;
   const camera = useRef<HTMLInputElement>(null);
   const library = useRef<HTMLInputElement>(null);
-  const autoSlot = firstPhotoSlot(product);
+  const autoSlot = firstPhotoSlot(shown);
   const chosenSlot = replaceSlot || autoSlot;
-  const existing = ([['main', product.imageUrl], ['1', product.additionalImages?.[0]], ['2', product.additionalImages?.[1]]] as const).filter(([, url]) => Boolean(url));
+  const existing = ([['main', shown.imageUrl], ['1', shown.additionalImages?.[0]], ['2', shown.additionalImages?.[1]]] as const).filter(([, url]) => Boolean(url));
+  // Drag a photo onto another to put it there (Adrian, 2026-12-18); the first is the main one.
+  const [dragFrom, setDragFrom] = useState<number | null>(null);
+  const [dragOver, setDragOver] = useState<number | null>(null);
+  async function movePhoto(from: number, to: number) {
+    if (from === to || busyRef.current) return;
+    const next = reorderPhotos(latestProduct.current, from, to);
+    busyRef.current = true; setBusy(true); setError(null); setStatus('Saving the order…');
+    try {
+      await onSave('imageUrl', next.imageUrl);
+      await onSave('additionalImages', next.additionalImages);
+      latestProduct.current = { ...latestProduct.current, imageUrl: next.imageUrl ?? '', additionalImages: next.additionalImages }; redraw(n => n + 1);
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'The new order could not be saved. Try again.');
+    } finally { busyRef.current = false; setBusy(false); setStatus(''); }
+  }
+  // Photos dropped from the computer anywhere on the sheet are added one after
+  // another, HEIC included, each through the photo editor (Adrian, 2026-12-18).
+  async function dropFiles(event: DragEvent) {
+    const files = [...(event.dataTransfer.files ?? [])].filter(looksLikePhoto);
+    if (!files.length) return;
+    event.preventDefault();
+    if (busyRef.current || pending) return;
+    setReplaceSlot(null); // a drop adds; it never replaces a photo picked earlier
+    for (let i = 0; i < files.length; i++) {
+      if (!firstPhotoSlot(latestProduct.current)) { setError('Three photos is the most; replace one to change it.'); break; }
+      if (!await choose(files[i], i < files.length - 1)) break;
+    }
+  }
 
-  async function persist(candidate: PendingPhoto) {
-    if (busyRef.current) return;
+  async function persist(candidate: PendingPhoto, keepOpen = false): Promise<boolean> {
+    if (busyRef.current) return false;
     busyRef.current = true; setBusy(true); setError(null); setPending(candidate);
     let next = candidate;
     try {
@@ -49,21 +82,26 @@ export function QuickPhotoSheet({ product, onSave, onClose }: QuickPhotoSheetPro
       if (!next.replace && occupied?.trim()) throw new Error('That photo slot has just been filled. Choose another photo slot before trying again.');
       const update = photoFieldUpdate(current, next.slot, next.url!);
       await onSave(update.field, update.value);
-      setPending(null); onClose();
+      // The sheet keeps what it saved, so the next dropped photo lands in the next place.
+      latestProduct.current = { ...current, [update.field]: update.value }; redraw(n => n + 1);
+      setPending(null); if (!keepOpen) onClose();
+      return true;
     } catch (reason) {
       setPending(next);
       setError(reason instanceof Error ? reason.message : 'The photo could not be saved. Try again.');
+      return false;
     } finally { busyRef.current = false; setBusy(false); setStatus(''); }
   }
   const { editPhoto, photoEditor } = usePhotoEditor();
-  async function choose(picked?: File) {
-    if (!picked || !chosenSlot || busyRef.current) return;
+  async function choose(picked?: File, keepOpen = false): Promise<boolean> {
+    const slot = replaceRef.current || firstPhotoSlot(latestProduct.current);
+    if (!picked || !slot || busyRef.current) return false;
     if (camera.current) camera.current.value = '';
     if (library.current) library.current.value = '';
-    if (!looksLikePhoto(picked)) { setError('Choose a photo file.'); return; }
+    if (!looksLikePhoto(picked)) { setError('Choose a photo file.'); return false; }
     const file = await editPhoto(picked, { title: 'Product photo' });
-    if (!file) return;
-    void persist({ file, slot: chosenSlot, replace: replaceSlot !== null });
+    if (!file) return false;
+    return persist({ file, slot, replace: replaceRef.current !== null }, keepOpen);
   }
   function discardPending() {
     setPending(null); setError(null);
@@ -72,7 +110,7 @@ export function QuickPhotoSheet({ product, onSave, onClose }: QuickPhotoSheetPro
   }
   const pickerDisabled = busy || Boolean(pending) || !chosenSlot;
   return <BottomSheet open title="Photos" description={product.givenName || product.productName} onOpenChange={open => { if (!open && !busyRef.current) onClose(); }}>
-    <div className="stock-mini-sheet space-y-3 px-2 pb-3 text-tea-text">
+    <div className="stock-mini-sheet space-y-3 px-2 pb-3 text-tea-text" onDragOver={event => { if (event.dataTransfer.types.includes('Files')) event.preventDefault(); }} onDrop={event => void dropFiles(event)}>
       {replaceSlot && <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-tea-border bg-tea-accent-sub px-3">
         <p className={`${T.link} text-tea-text-sec`}>Replacing {slotLabel(replaceSlot).toLowerCase()}</p>
         <button type="button" disabled={busy || Boolean(pending)} onClick={() => setReplaceSlot(null)} className={`${T.link} min-h-tap px-2 text-tea-gold disabled:opacity-50`}>Cancel replacement</button>
@@ -80,25 +118,37 @@ export function QuickPhotoSheet({ product, onSave, onClose }: QuickPhotoSheetPro
       {photoEditor}
       <input ref={camera} type="file" accept="image/*" capture="environment" className="hidden" aria-label="Take product photo" onChange={event => void choose(event.target.files?.[0])} />
       <input ref={library} type="file" accept="image/*" className="hidden" aria-label="Choose product photo" onChange={event => void choose(event.target.files?.[0])} />
-      <div className="grid grid-cols-1 gap-2">
-        <button type="button" disabled={pickerDisabled} onClick={() => camera.current?.click()} className={`${T.nav} flex min-h-14 items-center justify-center gap-3 rounded-xl cta-solid px-4 py-3 disabled:opacity-50`}><Camera size={20} />Take photo</button>
-        <button type="button" disabled={pickerDisabled} onClick={() => library.current?.click()} className={`${T.nav} flex min-h-14 items-center justify-center gap-3 rounded-xl border border-tea-border bg-tea-surface px-4 py-3 disabled:opacity-50`}><ImagePlus size={20} />Photo library</button>
+      {/* The photos first and large: what is already there is what he looks at (Adrian, 2026-12-18). */}
+      {existing.length > 0 && <div className="quick-photo-grid" data-testid="quick-photo-grid">
+        {existing.map(([slot, url], index) => <figure key={slot}
+          className={`quick-photo-tile${dragFrom === index ? ' is-dragging' : ''}${dragOver === index && dragFrom !== index ? ' is-over' : ''}`}
+          draggable={!busy && !pending && existing.length > 1}
+          onDragStart={event => { setDragFrom(index); event.dataTransfer.effectAllowed = 'move'; event.dataTransfer.setData('text/plain', String(index)); }}
+          onDragOver={event => { if (dragFrom === null) return; event.preventDefault(); setDragOver(index); }}
+          onDragLeave={() => setDragOver(current => current === index ? null : current)}
+          onDrop={event => { if (dragFrom === null) return; event.preventDefault(); event.stopPropagation(); const from = dragFrom; setDragFrom(null); setDragOver(null); void movePhoto(from, index); }}
+          onDragEnd={() => { setDragFrom(null); setDragOver(null); }}>
+          <img src={mediaUrl(url!)} alt={slotLabel(slot)} draggable={false} />
+          <figcaption>
+            <span>{index === 0 ? 'Main' : index + 1}</span>
+            <button type="button" disabled={busy || Boolean(pending)} aria-label={`Replace ${slotLabel(slot).toLowerCase()}`} aria-pressed={replaceSlot === slot}
+              onClick={() => { setReplaceSlot(slot); setError(null); library.current?.click(); }} className="btn-quiet btn-sm">Replace</button>
+          </figcaption>
+        </figure>)}
+      </div>}
+      {existing.length > 1 && <p className={`${T.link} text-tea-text-dim`}>Drag a photo to change the order. The first one leads.</p>}
+      <div className="flex flex-wrap items-center gap-2">
+        <button type="button" disabled={pickerDisabled} onClick={() => library.current?.click()} className="btn-secondary btn-sm inline-flex items-center gap-1.5"><ImagePlus size={14} aria-hidden="true" />Add a photo</button>
+        <button type="button" disabled={pickerDisabled} onClick={() => camera.current?.click()} className="btn-quiet btn-sm inline-flex items-center gap-1.5"><Camera size={14} aria-hidden="true" />Take one</button>
+        {!autoSlot && !replaceSlot && <span className={`${T.link} text-tea-text-sec`}>Three photos is the most; replace one to change it.</span>}
       </div>
-      {!replaceSlot && <p className={`${T.link} text-tea-text-sec`}>{autoSlot ? `Adds to ${slotLabel(autoSlot).toLowerCase()}. Existing photos stay unchanged.` : 'All three product photo slots are full. Choose a photo below to replace.'}</p>}
       {busy && <p role="status" className={`${T.link} text-tea-text-sec`}>{status}</p>}
       {error && <p role="alert" className={`${T.link} text-tea-text-sec`}>{error}</p>}
       {pending && !busy && <div className="space-y-2 rounded-xl border border-tea-border bg-tea-surface p-3">
         <p className={`${T.link} break-words text-tea-text-sec`}>{pending.file.name} is ready to retry.</p>
-        <div className="flex flex-wrap gap-2"><button type="button" onClick={() => void persist(pending)} className={`${T.nav} min-h-tap rounded-md cta-solid px-4 py-2`}>Retry saving photo</button><button type="button" onClick={discardPending} className={`${T.link} min-h-tap rounded-md border border-tea-border px-4 py-2`}>Choose another</button></div>
+        <div className="flex flex-wrap gap-2"><button type="button" onClick={() => void persist(pending)} className="btn-primary btn-sm">Retry saving photo</button><button type="button" onClick={discardPending} className="btn-quiet btn-sm">Choose another</button></div>
       </div>}
       {owner && !pending && !busy && <a className="btn-quiet btn-sm" href={'/admin/stock/gallery-proposals/' + encodeURIComponent(product.id)}>Stage private gallery</a>}
-      {existing.length > 0 && <div className="space-y-2">
-        {existing.map(([slot, url]) => <div key={slot} className="flex min-w-0 items-center gap-3 rounded-xl border border-tea-border bg-tea-surface p-2">
-          <img src={mediaUrl(url!)} alt={slotLabel(slot)} className="h-16 w-16 shrink-0 rounded-md object-cover" />
-          <span className={`${T.link} min-w-0 flex-1 text-tea-text-sec`}>{slotLabel(slot)}</span>
-          <button type="button" disabled={busy || Boolean(pending)} aria-label={`Replace ${slotLabel(slot).toLowerCase()}`} aria-pressed={replaceSlot === slot} onClick={() => { setReplaceSlot(slot); setError(null); }} className={`${T.link} min-h-tap shrink-0 rounded-md border border-tea-border px-3 text-tea-gold disabled:opacity-50`}>Replace</button>
-        </div>)}
-      </div>}
     </div>
   </BottomSheet>;
 }

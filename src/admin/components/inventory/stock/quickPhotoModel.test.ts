@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { firstPhotoSlot, photoFieldUpdate } from './quickPhotoModel';
+import { firstPhotoSlot, photoFieldUpdate, reorderPhotos } from './quickPhotoModel';
 const product = { imageUrl: '', additionalImages: [] as string[], bagPhotoUrl: 'bag.jpg' };
 describe('quick product photo slots', () => {
   it('uses main then the first empty additional slot', () => {
@@ -17,5 +17,12 @@ describe('quick product photo slots', () => {
     expect(photoFieldUpdate(source, 'main', 'new.jpg')).toEqual({ field: 'imageUrl', value: 'new.jpg' });
     expect(source.additionalImages).toEqual(['one.jpg', 'two.jpg', 'legacy.jpg']);
     expect(source.bagPhotoUrl).toBe('bag.jpg');
+  });
+});
+
+describe('reorderPhotos', () => {
+  it('moves a photo and makes the first one the main photo', () => {
+    expect(reorderPhotos({ imageUrl: 'a.jpg', additionalImages: ['b.jpg', 'c.jpg'] }, 2, 0)).toEqual({ imageUrl: 'c.jpg', additionalImages: ['a.jpg', 'b.jpg'] });
+    expect(reorderPhotos({ imageUrl: 'a.jpg', additionalImages: ['b.jpg'] }, 0, 1)).toEqual({ imageUrl: 'b.jpg', additionalImages: ['a.jpg'] });
   });
 });

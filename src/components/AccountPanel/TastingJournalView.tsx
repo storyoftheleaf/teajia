@@ -1,7 +1,8 @@
 
 import React, { useMemo, useState, useEffect, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Pencil, Sparkles } from 'lucide-react';
+import { Pencil } from 'lucide-react';
+import { WhatThereIs, tableDoors } from '../teaTable/WhatThereIs';
 import { Icons } from '../Icons';
 import { useAppStore } from '../../lib/store';
 import { entryEvent } from '../../lib/tastingAccessors';
@@ -315,13 +316,10 @@ export const TastingJournalView: React.FC<TastingJournalViewProps> = ({ onBack, 
     return (
       <div className="animate-[fadeIn_0.3s_ease-out]">
         <BackButton onClick={onBack} />
-        <div className="flex flex-col items-center text-center max-w-sm mx-auto py-20 px-6">
-          <Sparkles size={28} strokeWidth={1.25} className="text-tea-text-dim" />
-          <h3 className="font-display text-ui-17 text-tea-text mt-4">No teas yet</h3>
-          <p className="text-ui-12 text-tea-text-sec leading-relaxed mt-2">
-            The teas you taste will show up here. Come back to write what you noticed.
-          </p>
-        </div>
+        <p className="text-ui-14 text-tea-text-sec leading-relaxed">
+          The teas you taste will show up here.
+        </p>
+        <WhatThereIs rooms={1} doors={tableDoors()} />
       </div>
     );
   }

@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:52:15.226Z",
+  "composedAt": "2026-12-16T00:36:01.785Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": null,
     "origin": "Wuyi Mountains, Fujian, China",
     "stockGrams": 10,
-    "pricePerGramUsd": 1.48,
+    "pricePerGramUsd": 1.45,
     "tags": [
       "deep mineral",
       "roasted walnut",
@@ -26,15 +26,18 @@
     "paragraphs": [
       {
         "layer": "type",
-        "text": "Muyun Da Hong Pao is a [Wuyi rock tea](yancha:definition), the oolong of the Wuyi Mountains in northern Fujian, where the bushes grow among rock on ledges and terraces in cliff country. The name [Da Hong Pao](yancha:da-hong-pao), Big Red Robe, began with six mother trees on a cliff at Jiulongke, and picking from them stopped in 2006. What is sold under the name today is tea from Qidan, the cultivar grown from cuttings of those trees, or more often a blend of several Wuyi cultivars."
-      },
-      {
-        "layer": "lot",
-        "text": "This leaf was twisted into long strips and given a heavy roast over charcoal, the way Wuyi tea is finished: in [several rounds](yancha:making) with rests of weeks or months between them, not in one pass. The roast dries the tea so it keeps, and the maker matches its strength to the leaf."
+        "label": "The strain",
+        "text": "[Da Hong Pao](yancha:da-hong-pao), Big Red Robe, began with six old bushes on a cliff at Jiulongke in Wuyi, the mother trees, and picking from them stopped in 2006. Today the name is carried by tea from Qidan, the cultivar grown from cuttings of those bushes, and by commercial Da Hong Pao, which is usually a blend of several Wuyi cultivars. The name itself has [two stories](yancha:da-hong-pao-history). One reads it from the purple red of the mother trees’ spring buds, and a folk tale tells of a scholar who fell ill on the road to the capital exam, was given tea by a Tianxin Temple monk, and later hung an imperial red robe on the bushes. A monk carved the name into the cliff in 1927. In this tea’s own name, Muyun (母韵) means mother’s charm: yun is the word drinkers use for the character a tea leaves in the mouth after it is swallowed."
       },
       {
         "layer": "place",
-        "text": "The label names the Wuyi Mountains without a zone or a pit, so it does not say how close to the [true rock core](wuyi-mountains:zones) the bushes grew. The trade sorts Wuyi tea by that distance, from the stony core out through the half rock ring to the river banks."
+        "label": "The place",
+        "text": "This is [Wuyi rock tea](yancha:definition), the oolong of the mountains around Wuyishan City in northern Fujian, a range listed as a UNESCO World Heritage site in 1999. The mountains hold in warm air from the sea, so rain is heavy and fog is common through the year. The bushes grow in [thin, stony soil](wuyi-mountains:nature) in ravines, on ledges and between rocks, where the ground drains fast and mist settles on the slopes, and that hard ground is why they grow slowly."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "The leaf was twisted into long strips and given a heavy charcoal roast in the traditional Wuyi way, in [several rounds](yancha:making) with rests of weeks or months between them rather than in one pass. The fire dries the leaf so that it keeps, and the roaster matches it to the leaf, giving heavy, mature leaf the stronger fire. Of the [roast levels](yancha:roast-levels) Wuyi tea is labelled by, the full roast is the one that keeps the longest. A 2021 study of 12 Wuyi teas found that roasting [lowers catechins and free amino acids](yancha:making-why) while leaving total polyphenols much the same, so the fire changes the leaf’s chemistry and not only its dryness."
       }
     ],
     "notice": {
@@ -44,17 +47,23 @@
     },
     "missing": [
       "The year it was made: unlocks the age paragraph",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
+      "claimId": "yancha:da-hong-pao",
+      "rev": 1
+    },
+    {
       "claimId": "yancha:definition",
       "rev": 1
     },
     {
-      "claimId": "yancha:da-hong-pao",
+      "claimId": "wuyi-mountains:nature",
       "rev": 1
     },
     {
@@ -62,7 +71,7 @@
       "rev": 1
     },
     {
-      "claimId": "wuyi-mountains:zones",
+      "claimId": "yancha:roast-levels",
       "rev": 1
     },
     {
@@ -72,5 +81,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T04:16:57.591Z"
+  "approvedAt": "2026-12-16T00:36:28.838Z"
 }

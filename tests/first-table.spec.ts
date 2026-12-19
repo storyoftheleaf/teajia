@@ -1,6 +1,6 @@
 /**
  * Launch 1, "the first table": the whole journey, seen as a stranger would see it.
- * (todo/plans/guests-and-tea-masters-launch-1-run.md, "Sonnet, S11".)
+ * (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-1-run.md, "Sonnet, S11".)
  *
  * Runs against the offline fixture sandbox, never the live shop:
  *   API   http://127.0.0.1:8787  (FIRST_TABLE_OPEN on, worker/sandbox/first-table-fixture.mjs)
@@ -303,7 +303,7 @@ for (const size of SIZES) {
       await page.goto('/account/cellar');
       await chestLoaded;
       // Wait for the rows (or the empty line) to draw, so the absences below mean something.
-      await expect(page.getByText('Private', { exact: true }).first().or(page.getByText('Your Tea Chest is empty.'))).toBeVisible();
+      await expect(page.getByText('Private', { exact: true }).first().or(page.getByTestId('tea-chest-onward'))).toBeVisible();
       await expect(page.getByRole('heading', { name: /Tea Chest/ }).or(page.getByText('Add tea you own')).first()).toBeVisible();
       await expect(page.getByRole('button', { name: 'Taste this' })).toHaveCount(0);
       await expect(page.getByText(`From ${SESSION_TITLE}`)).toHaveCount(0);

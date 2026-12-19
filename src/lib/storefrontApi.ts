@@ -100,6 +100,8 @@ export function normalizeProduct(p: any): PublicProduct {
     moodTags: Array.isArray(p.mood_tags) ? p.mood_tags : [],
     flavorTags: Array.isArray(p.flavor_tags) ? p.flavor_tags : [],
     cultivar: p.cultivar || null,
+    plantKind: typeof p.plant_kind === 'string' ? p.plant_kind : null,
+    plantAgeYears: typeof p.plant_age_years === 'number' && p.plant_age_years > 0 ? p.plant_age_years : null,
   };
 }
 
@@ -127,8 +129,36 @@ export async function fetchStoreProducts(slug: string): Promise<InventoryItem[]>
   return raw.map(normalizeProduct).map(publicProductToInventoryItem);
 }
 
+/**
+ * A tea's page opened from a shared link asks for its tea as the site starts,
+ * not after the page's code has arrived (about a second and a half sooner on
+ * a first visit). `startStoreProductFetch` begins the request; the page's own
+ * `fetchStoreProduct` then takes that answer once instead of asking again.
+ */
+const startedProductFetches = new Map<string, { request: Promise<InventoryItem | null>; at: number }>();
+/** An early answer the page never took (a warm grid row served it) is not reused later. */
+const STARTED_FETCH_LIFE_MS = 30_000;
+
+export function startStoreProductFetch(slug: string, address: string): void {
+  const key = `${slug}\n${address}`;
+  if (startedProductFetches.has(key)) return;
+  const request = requestStoreProduct(slug, address);
+  request.catch(() => undefined);
+  startedProductFetches.set(key, { request, at: Date.now() });
+}
+
 /** Product links also resolve previously published records with no stock. */
 export async function fetchStoreProduct(slug: string, address: string): Promise<InventoryItem | null> {
+  const key = `${slug}\n${address}`;
+  const started = startedProductFetches.get(key);
+  if (started) {
+    startedProductFetches.delete(key);
+    if (Date.now() - started.at < STARTED_FETCH_LIFE_MS) return started.request;
+  }
+  return requestStoreProduct(slug, address);
+}
+
+async function requestStoreProduct(slug: string, address: string): Promise<InventoryItem | null> {
   const product = encodeURIComponent(address);
   const endpoint = slug === 'teajia-bali'
     ? `/api/products/public/${product}`

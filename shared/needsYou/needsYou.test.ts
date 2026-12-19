@@ -30,7 +30,18 @@ describe('needsYou', () => {
   it('a Stock tea with no Library card shows its gaps once', () => {
     expect(groups([stockOnlyTea('bulk', { stockGrams: 0, status: 'Draft', costAmount: null })])).toEqual({ amount: ['bulk'] });
     expect(groups([stockOnlyTea('bulk', { stockGrams: 200, status: 'Draft', costAmount: null })])).toEqual({ cost: ['bulk'] });
-    expect(groups([stockOnlyTea('pot', { stockGrams: 0, quantityUnits: 1, type: 'Teaware', status: 'Draft', costAmount: 90, description: 'A pot.' })])).toEqual({});
+    expect(groups([stockOnlyTea('pot', { stockGrams: 0, quantityUnits: 1, type: 'Teaware', status: 'Draft', costAmount: 90, description: 'A pot.' })])).toEqual({ priced: ['pot'] });
+  });
+
+  it('a tea in Stock waits until it is live on the shop (Adrian, 2026-12-16)', () => {
+    const written = { stockGrams: 100, status: 'Draft', costAmount: 10, quantityPurchased: 100, description: 'Words.' };
+    const chosen = { entry: { ...tasted, decision: 'selected' } };
+    expect(groups([tea('t', { ...chosen, stock: written, wisdomEntry: false })])).toEqual({ entry: ['t'] });
+    expect(groups([tea('t', { ...chosen, stock: written, wisdomEntry: true })])).toEqual({ priced: ['t'] });
+    expect(groups([tea('t', { ...chosen, stock: { ...written, pricePerGramUSD: 0.5 }, wisdomEntry: true })])).toEqual({ photo: ['t'] });
+    expect(groups([tea('t', { ...chosen, stock: { ...written, pricePerGramUSD: 0.5, imageUrl: 'x' }, wisdomEntry: true })])).toEqual({ public: ['t'] });
+    const live = { ...written, pricePerGramUSD: 0.5, imageUrl: 'x', status: 'Active', isPublic: true, shownInShop: true };
+    expect(groups([tea('t', { ...chosen, stock: live, wisdomEntry: true })])).toEqual({});
   });
 
   it('never asks a sample to be weighed', () => {

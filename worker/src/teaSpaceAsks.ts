@@ -80,6 +80,26 @@ export async function answerAsk(db: D1Database, ownerAccountId: string, askId: s
   return { ok: true, status: answer };
 }
 
+/** The host takes back a table still shut at someone else's space: an ask
+ *  waiting on the owner is withdrawn, and a table asked for or told "not this
+ *  time" is called off, so it never sits in the host's list as a draft
+ *  forever. A table the owner said yes to is open and is not this door's. */
+export async function withdrawAsk(db: D1Database, table: { id: string; account_id: string }):
+  Promise<{ ok: true } | Refused> {
+  const ask = await db.prepare(`SELECT id, status FROM tea_space_asks WHERE event_id = ? AND event_account_id = ?`)
+    .bind(table.id, table.account_id).first<{ id: string; status: SpaceAskState }>();
+  if (!ask || (ask.status !== 'asked' && ask.status !== 'no')) {
+    return refuse('tea_space_ask_withdraw', 'Only a table still waiting on a space’s owner, or told not this time, can be taken back.', 409);
+  }
+  await db.batch([
+    db.prepare(`UPDATE tea_space_asks SET status = 'withdrawn', answered_at = COALESCE(answered_at, datetime('now'))
+      WHERE id = ? AND status IN ('asked', 'no')`).bind(ask.id),
+    db.prepare(`UPDATE events SET lifecycle_status = 'cancelled', status = 'closed', updated_at = datetime('now')
+      WHERE id = ? AND account_id = ? AND lifecycle_status = 'draft'`).bind(table.id, table.account_id),
+  ]);
+  return { ok: true };
+}
+
 /** The shown space a table was said yes to, for its public page, or null. */
 export async function spaceSaidYes(db: D1Database, eventId: string): Promise<string | null> {
   const row = await db.prepare(`SELECT a.space_id FROM tea_space_asks a

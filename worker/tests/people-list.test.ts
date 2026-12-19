@@ -5,7 +5,7 @@ import { arrangePeopleList, PEOPLE_LIST_SHOP_PICK_WEIGHT, PEOPLE_LIST_WINDOW_DAY
 import { MIGRATIONS_DIR } from './helpers/migratedSqlite';
 import { SqliteD1, seedIdentity, signedToken } from './helpers/sqliteD1';
 
-// The people list (todo/plans/teajia-family.md, "The people list", Adrian 2026-11-21):
+// The people list (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/teajia-family.md, "The people list", Adrian 2026-11-21):
 // no photograph, no place; This season, Founding members, The family; the
 // family in a quiet order; the owner can pin. Driven through worker.fetch
 // against a real SQLite database built from worker/schema.sql.

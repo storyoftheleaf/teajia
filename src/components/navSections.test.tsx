@@ -18,11 +18,13 @@ vi.mock('../lib/store', () => ({
 }));
 vi.mock('../hooks/useAuth', () => ({ useAuth: () => ({ isAdmin: false, isAuthenticated: false, user: null }) }));
 vi.mock('../lib/useSiteIncidents', () => ({ useSiteProblemCount: () => 0 }));
+vi.mock('../hooks/useNeedsYouWaiting', () => ({ useNeedsYouWaiting: () => false }));
 vi.mock('../context/ThemeContext', () => ({ useTheme: () => ({ theme: 'light' }) }));
 vi.mock('../samples/sampleCartStore', () => ({ useSampleCartStore: (select: (s: { items: unknown[] }) => unknown) => select({ items: [] }) }));
 vi.mock('./manageNav', () => ({
   useManageNav: () => ({ items: [], today: null, canCreateCollections: false, hasManageRoom: false }),
   isManagePathActive: () => false,
+  TODAY_PATH: '/account',
 }));
 
 import { BottomTabBar } from './BottomTabBar';
@@ -85,7 +87,7 @@ describe('with the new bar off, today less Craft', () => {
     expect(html).not.toContain('href="/craft"');
     expect(html).toContain('href="/read"');
     expect(html).toContain('href="/people"');
-    expect(html).toContain('href="/spaces"');
+    expect(html).toContain('href="/tea-houses"');
   });
 
   it('lights the same words for the same places as before', () => {
@@ -99,7 +101,7 @@ describe('with the new bar off, today less Craft', () => {
     const html = renderToStaticMarkup(
       <MemoryRouter><SiteMenu isOpen onClose={() => {}} onSearchClick={() => {}} onCartClick={() => {}} /></MemoryRouter>,
     );
-    for (const href of ['/events', '/people', '/spaces', '/wisdom', '/about']) expect(html).toContain(`href="${href}"`);
+    for (const href of ['/events', '/people', '/tea-houses', '/wisdom', '/about']) expect(html).toContain(`href="${href}"`);
     expect(html).not.toContain('Open a tea space');
   });
 
@@ -143,7 +145,7 @@ describe('with the new bar on', () => {
   it('read lights on all three shelves; table on sessions, people and the tea spaces; offerings on its front and its pages', () => {
     for (const path of ['/read', '/wisdom', '/wisdom/cultivars', '/wisdom/glossary', '/article/x']) expect(litBar(bar(path, 'MAGAZINE'))).toEqual(['Read']);
     for (const path of ['/tea-table', '/events', '/event/a', '/people/bo']) expect(litBar(bar(path, 'EVENTS'))).toEqual(['Tea table']);
-    for (const path of ['/tea-houses', '/tea-houses/visit', '/tea-houses/space/a', '/spaces', '/find-a-table']) expect(litBar(bar(path, 'HOME'))).toEqual(['Tea table']);
+    for (const path of ['/tea-houses', '/tea-houses/visit', '/tea-houses/space/a', '/spaces']) expect(litBar(bar(path, 'HOME'))).toEqual(['Tea table']);
     for (const path of ['/offerings', '/start', '/advise', '/consult', '/for-your-space', '/store-launch-playbook', '/discover']) expect(litBar(bar(path, 'OFFERINGS'))).toEqual(['Offerings']);
     expect(litBar(bar('/shop', 'SHOP'))).toEqual(['Shop']);
   });
@@ -152,6 +154,13 @@ describe('with the new bar on', () => {
     const html = rail();
     expect(html).not.toContain('href="/people"');
     expect(html).not.toContain('href="/spaces"');
+  });
+
+  it('the person is the last thing on the rail, and there is no separate manage word (Adrian, 2026-12-19)', () => {
+    const html = rail();
+    const buttons = html.match(/<button[^>]*aria-label="[^"]*"/g) ?? [];
+    expect(buttons.at(-1)).toContain('aria-label="Your Table"');
+    expect(html).not.toMatch(/>Manage</);
   });
 
   it('the phone menu shrinks to search, cart, about and opening a tea space', () => {
@@ -185,7 +194,9 @@ describe('with the new bar on', () => {
     const lit = (path: string, search: string) => words.filter(w => barSectionActive(w, path, 'EVENTS', search)).map(w => w.id);
     expect(lit('/people/adrian/pay', '?reference=TJB-1&tea=abc')).toEqual(['shop']);
     expect(lit('/c/tias-teas', '?tea=abc')).toEqual(['shop']);
-    expect(lit('/people/adrian/pay', '?reference=TJB-1')).toEqual(['table']);
+    // An invoice or pay page is the shop's, with or without a tea open (Adrian, 2026-12-16).
+    expect(lit('/people/adrian/pay', '?reference=TJB-1')).toEqual(['shop']);
+    expect(lit('/people/adrian/pay', '')).toEqual(['shop']);
     expect(lit('/people/adrian', '?tea=abc')).toEqual(['table']);
   });
 });

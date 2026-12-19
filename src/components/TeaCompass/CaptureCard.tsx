@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import { useCaptureSave } from '../curate/useCaptureSave';
 import { TeaCup } from '../TeaCupIcon';
 import { TeawareSheets } from '../curate/TeawareSheets';
@@ -1238,7 +1239,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
               <VendorStrip
                 vendorName={linkedSupplier.name ?? entry.vendorName}
                 vendorId={entry.vendorId}
-                vendorDetails={entry.vendorDetails}
+                vendorDetails={entry.vendorDetails} list={entry.category === 'teaware' ? 'teaware' : 'tea'}
                 onVendorSelect={handleVendorSelect}
                 onClear={handleVendorClear}
                 onDetailsChange={handleVendorDetailsChange}

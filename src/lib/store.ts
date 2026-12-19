@@ -1,10 +1,12 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { CartItem as AdminCartItem, Currency, Product } from '../admin/types';
-import { Account, AccountMembership, CartItem as PublicCartItem, CustomerTasting, PlatformRole } from '../types';
+import { Account, AccountMembership, CartItem as PublicCartItem, CustomerTasting, InventoryItem, PlatformRole } from '../types';
+import { cartPricingOf, catalogueCanPrice } from './cartPricing';
 import type { TeaDiscoveryProfile } from '../components/TeaDiscovery/types';
 import { canAddToStoreCart } from './publicCartDomain';
-import { minimumOrderGrams, quoteGrams } from './teaPricing';
+import { firstVisitCurrency } from './firstVisitCurrency';
+import { minimumOrderGrams, quoteGrams, warePieceUsd } from './teaPricing';
 import { capTastingJournal } from './tastingJournalCap';
 import { matchesEventTastingEntry } from './tastingAccessors';
 import { listenForOtherTabJournal } from './tastingJournalTabs';
@@ -17,7 +19,7 @@ import { setPendingFavorite } from './favoriteEdits';
  * the curve folds a handling fee into everything except an unbroken piece, so
  * the shop quoted $42 for 200g and the cart stored $40, and a second add or a
  * quantity change silently rewrote a correct total into a wrong one. Teaware is
- * priced per piece and has no curve, so it keeps the multiplication.
+ * priced per piece and has no curve: each piece at its whole-dollar price.
  */
 /**
  * What one pack of this tea costs, at that pack's weight.
@@ -28,10 +30,9 @@ import { setPendingFavorite } from './favoriteEdits';
  * what quietly turned a two-pack order into a one-pack price.
  */
 function packTotal(item: PublicCartItem, packGrams: number): number {
-  if (item.category !== 'tea') return item.pricePerGram * packGrams;
-  // A tea from a collection link that quoted its own price keeps that rate, to
-  // the cent, exactly as the order prices it (worker/src/collectionCart.ts).
-  if (item.collectionSlug && item.linkQuoted) return Math.round(item.pricePerGram * packGrams * 100) / 100;
+  if (item.category !== 'tea') return warePieceUsd(item.pricePerGram) * packGrams;
+  // A tea from a collection link that quoted its own rate is priced on the
+  // same ladder as the shop, as the order prices it (worker/src/collectionCart.ts).
   return Math.ceil(quoteGrams(item.pricePerGram, packGrams, { wholePieceGrams: item.wholePieceGrams }).totalUsd);
 }
 
@@ -136,6 +137,13 @@ interface AppState {
   /** Sets the PACK size on a line, leaving the number of packs alone. */
   updatePublicCartQuantity: (key: string, grams: number) => void;
   clearPublicCart: () => void;
+  /**
+   * Prices every line again from the shop's catalogue as it stands now, and
+   * answers with the ids of the teas whose line total moved. The basket lives
+   * in the browser, so without this a line keeps the price of the day it was
+   * added while the order is charged at today's.
+   */
+  repricePublicCart: (catalogue: InventoryItem[]) => string[];
   setIsPublicCartOpen: (isOpen: boolean) => void;
 
   // Global Settings
@@ -173,6 +181,9 @@ interface AppState {
   shopSort: 'featured' | 'price_asc' | 'price_desc' | 'recent' | 'tasted';
   setShopSort: (sort: 'featured' | 'price_asc' | 'price_desc' | 'recent' | 'tasted') => void;
   shopSavedOnly: boolean;
+  /** The shop's tea list as rows or as squares (Adrian, 2026-12-19). */
+  shopTeaView: 'list' | 'squares';
+  setShopTeaView: (view: 'list' | 'squares') => void;
   setShopSavedOnly: (v: boolean) => void;
 
   // Recently Viewed
@@ -216,6 +227,8 @@ interface AppState {
   savedViews: InventoryViewConfig[];
   activeViewId: string | null;
   inventoryGroupBy: string | null;
+  /** Your usual take-out amounts in grams, shown as chips under Took out in Change stock. */
+  pourPresets: number[];
   inventorySortConfig: { key: string; direction: 'asc' | 'desc' }[];
   inventoryPriceMode: 'cost' | 'retail';
   /** Mobile swipe-table per-column pixel widths, keyed by column key. Persisted
@@ -228,6 +241,7 @@ interface AppState {
   deleteView: (viewId: string) => void;
   setActiveView: (viewId: string | null) => void;
   setInventoryGroupBy: (groupBy: string | null) => void;
+  setPourPresets: (grams: number[]) => void;
   setInventorySortConfig: (sortConfig: { key: string; direction: 'asc' | 'desc' }[]) => void;
   setInventoryPriceMode: (mode: 'cost' | 'retail') => void;
 
@@ -471,15 +485,36 @@ const createdAppStore = create<AppState>()(
         })),
 
       clearPublicCart: () => set({ publicCart: [] }),
+      repricePublicCart: (catalogue) => {
+        const moved = new Set<string>();
+        set((state) => {
+          const byId = new Map(catalogue.map((entry) => [entry.id, entry]));
+          const repriced = state.publicCart.map((line) => {
+            const entry = byId.get(line.id);
+            // A tea from a link that quoted its own price keeps that price; a
+            // tea the catalogue no longer lists or prices is the order's to refuse.
+            if (!entry || (line.collectionSlug && line.linkQuoted) || !catalogueCanPrice(entry)) return line;
+            const next = withPacking({ ...line, ...cartPricingOf(entry) }, packSizeOf(line), packCountOf(line));
+            if (Math.abs(next.totalPrice - line.totalPrice) < 0.005 && next.quantityGrams === line.quantityGrams) return line;
+            moved.add(line.id);
+            return next;
+          });
+          return moved.size ? { publicCart: repriced } : state;
+        });
+        return [...moved];
+      },
       setIsPublicCartOpen: (isOpen) => set({ isPublicCartOpen: isOpen }),
 
       // Global Settings
       currency: 'USD',
       hasCurrencyPreference: false,
       setCurrency: (currency) => set({ currency, hasCurrencyPreference: true }),
+      // Until a person picks a currency, the shop quotes by where they are,
+      // the same on every page: rupiah in Indonesia, dollars anywhere else.
+      // It used to turn on the first page opened (home kept dollars for good,
+      // a tea link gave rupiah), so one tea had two prices (2026-12-15).
       initializeShopCurrency: (storeSlug) => set((state) => state.hasCurrencyPreference ? state : {
-        currency: storeSlug === 'teajia-bali' ? 'IDR' : state.currency,
-        hasCurrencyPreference: true,
+        currency: storeSlug === 'teajia-bali' ? firstVisitCurrency() : state.currency,
       }),
 
       // Admin State
@@ -517,6 +552,8 @@ const createdAppStore = create<AppState>()(
       shopSort: 'featured',
       setShopSort: (sort) => set({ shopSort: sort }),
       shopSavedOnly: false,
+      shopTeaView: 'list',
+      setShopTeaView: (view) => set({ shopTeaView: view }),
       setShopSavedOnly: (v) => set({ shopSavedOnly: v }),
 
       // Recently Viewed
@@ -643,6 +680,7 @@ const createdAppStore = create<AppState>()(
       savedViews: [],
       activeViewId: null,
       inventoryGroupBy: 'vendor',
+      pourPresets: [5, 10, 20],
       inventorySortConfig: [...DEFAULT_INVENTORY_SORT_CONFIG],
       inventoryPriceMode: 'retail' as 'cost' | 'retail',
       inventoryMobileColWidths: {},
@@ -671,6 +709,7 @@ const createdAppStore = create<AppState>()(
         })),
       setActiveView: (viewId) => set({ activeViewId: viewId }),
       setInventoryGroupBy: (groupBy) => set({ inventoryGroupBy: groupBy }),
+      setPourPresets: (grams) => set({ pourPresets: grams }),
       setInventorySortConfig: (sortConfig) => set({ inventorySortConfig: sortConfig }),
       setInventoryPriceMode: (mode) => set({ inventoryPriceMode: mode }),
 
@@ -769,7 +808,11 @@ const createdAppStore = create<AppState>()(
         // the old implicit "stage groups" default, never a choice, so it moves to
         // the new default; Stage and None are now explicit, remembered values.
         const inventoryGroupBy = saved?.inventoryGroupBy == null ? current.inventoryGroupBy : saved.inventoryGroupBy;
-        return { ...current, ...saved, inventoryGroupBy, hasCurrencyPreference: !!saved?.currency };
+        // Only a picked currency is a preference. Storage written before the
+        // pick was saved holds the default every page wrote; a third currency
+        // there can only have been chosen, dollars and rupiah cannot be told.
+        const pickedCurrency = saved?.hasCurrencyPreference ?? (!!saved?.currency && saved.currency !== 'USD' && saved.currency !== 'IDR');
+        return { ...current, ...saved, inventoryGroupBy, hasCurrencyPreference: pickedCurrency };
       },
       partialize: (state) => ({
         cart: state.cart,
@@ -777,6 +820,7 @@ const createdAppStore = create<AppState>()(
         cartVendorName: state.cartVendorName,
         publicCart: state.publicCart,
         currency: state.currency,
+        hasCurrencyPreference: state.hasCurrencyPreference,
         aiPromptTemplate: state.aiPromptTemplate,
         favoriteTeas: state.favoriteTeas,
         tastingJournal: state.tastingJournal,
@@ -787,6 +831,7 @@ const createdAppStore = create<AppState>()(
         savedViews: state.savedViews,
         activeViewId: state.activeViewId,
         inventoryGroupBy: state.inventoryGroupBy,
+        pourPresets: state.pourPresets,
         inventorySortConfig: state.inventorySortConfig,
         inventoryPriceMode: state.inventoryPriceMode,
         inventoryMobileColWidths: state.inventoryMobileColWidths,
@@ -801,6 +846,7 @@ const createdAppStore = create<AppState>()(
         shopPriceWeight: state.shopPriceWeight,
         shopSort: state.shopSort,
         shopSavedOnly: state.shopSavedOnly,
+        shopTeaView: state.shopTeaView,
         upcomingEventsCount: state.upcomingEventsCount,
         cartLastAddedAt: state.cartLastAddedAt,
       }),

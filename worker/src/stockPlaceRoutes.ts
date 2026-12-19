@@ -37,7 +37,7 @@ export function stockPlaceRoutes<E extends { DB: D1Database }>(deps: Deps<E>): [
   const update: Handler<E> = async (request, env, params) => {
     const ctx = await deps.requireStock(request, env); if ('error' in ctx) return ctx.error;
     const body = await readBody(request) ?? {};
-    const result = await updateStockPlace(env.DB, ctx.accountId, params.id, { name: body.name, position: body.position, archived: body.archived });
+    const result = await updateStockPlace(env.DB, ctx.accountId, params.id, { name: body.name, position: body.position, archived: body.archived, region: body.region });
     return privateJson(result.value, result.status);
   };
 

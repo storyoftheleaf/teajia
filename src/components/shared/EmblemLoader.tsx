@@ -5,8 +5,11 @@ import { LogoEmblem } from '../Logos/LogoEmblem';
 export const EMBLEM_BREATH_MS = 1900;
 
 /**
- * EmblemLoader, the app's loading indicator: the brand emblem, slowly
- * breathing (fading + gently scaling) in and out.
+ * EmblemLoader: the brand emblem, slowly breathing (fading + gently scaling)
+ * in and out. Pages no longer wait behind it: a page change shows the
+ * outline of what is coming instead (PageOutline in SectionSkeleton; Adrian,
+ * 2026-12-15, "watching the logo spin makes the site feel slow"). It is kept
+ * for the few waits that are not a page, such as the cart and the photo editor.
  *
  * Opening a section often passes through more than one wait in a row: the
  * app shell's code, then the section's code, then the section's own data.

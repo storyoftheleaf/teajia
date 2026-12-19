@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import { RecordTools } from './RecordTools';
 import { hydrateCompassEntries } from '../../lib/teaCompassSync';
 import { StructuredTeaFields } from './StructuredTeaFields';
@@ -39,7 +40,7 @@ import { useSampleUse } from './sampleUse';
 import { saveCurateTasting } from '../../lib/curateTastingSave';
 import { tastingToOpenWith } from '../tasting/tastingOpenData';
 import { curateShelfPreview } from './curatePricing';
-import { useRates, useShopFreightDefault } from '../../admin/hooks/useAdminData';
+import { useRates, useNewTeaFreight } from '../../admin/hooks/useAdminData';
 
 type ParseableField = 'type' | 'form' | 'year' | 'season' | 'storage' | 'region';
 
@@ -110,7 +111,7 @@ function RetailPricePreview({
   currency: string;
 }) {
   const { data: rates } = useRates();
-  const shopFreight = useShopFreightDefault();
+  const shopFreight = useNewTeaFreight();
   const sym = CURRENCY_SYMBOLS[currency] || currency;
   const preview = curateShelfPreview({
     costAmount, grams, currency, rates, shopFreightPerKgUsd: shopFreight.perKgUsd,
@@ -799,6 +800,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSwitchToLed
             vendorName={entry.vendorName}
             vendorId={entry.vendorId}
             vendorDetails={entry.vendorDetails}
+            list={entry.category === 'teaware' ? 'teaware' : 'tea'}
             onVendorSelect={handleVendorSelect}
             onClear={handleVendorClear}
             onDetailsChange={handleVendorDetailsChange}

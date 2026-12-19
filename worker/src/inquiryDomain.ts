@@ -1,4 +1,4 @@
-import { quoteGrams, sellUnitOf, wholePieceOf } from '../../src/lib/teaPricing';
+import { quoteGrams, sellUnitOf, warePieceUsd, wholePieceOf } from '../../src/lib/teaPricing';
 import { canonicalCurrency, isoCurrencyCode } from '../../src/lib/currency';
 
 const TRACKING_TOKEN_PATTERN = /^[A-Za-z0-9_-]{32,128}$/;
@@ -44,7 +44,8 @@ export function quoteInquiryLine(item: Record<string, any>, product: Record<stri
   if (rawPrice == null) throw new Error('Product price is unavailable');
   const price = Number(rawPrice);
   if (!Number.isFinite(price) || price < 0) throw new Error('Product price is unavailable');
-  if (isWare) return price * packing.packGrams * packing.packs;
+  // A piece is charged at the whole-dollar figure the shop shows for it.
+  if (isWare) return warePieceUsd(price) * packing.packGrams * packing.packs;
   const unit = sellUnitOf(product.form ?? undefined, product.piece_weight_g ?? undefined, Boolean(product.sold_in_whole_units));
   if (unit && packing.packGrams % unit.grams !== 0) throw new Error('This tea must be ordered in whole units');
   const whole = unit ?? wholePieceOf(product.form ?? undefined, product.piece_weight_g ?? undefined);
@@ -188,6 +189,11 @@ export function normalizeCartInquiry(body: Record<string, unknown>): CartInquiry
   if (!refNumber) return { ok: false, error: 'Order reference is required' };
   const refNumberError = inquiryFieldTooLong('Order reference', refNumber, INQUIRY_MAX_REF_NUMBER);
   if (refNumberError) return { ok: false, error: refNumberError };
+  // The reference is printed in the subject of the mail the shop sends to
+  // whatever address the caller gave. It is a code the site makes
+  // (TJ-20261216-1A2B3C4D), so it is held to a code's letters: no spaces, no
+  // links, nothing a stranger could use to write that subject line themselves.
+  if (!/^[A-Za-z0-9_-]+$/.test(refNumber)) return { ok: false, error: 'Order reference is not valid' };
 
   const totalUsd = Number(body.total_estimate_usd ?? body.total_usd);
   if (!Number.isFinite(totalUsd) || totalUsd < 0) {
@@ -263,6 +269,27 @@ export function normalizeCartInquiry(body: Record<string, unknown>): CartInquiry
       currency,
     },
   };
+}
+
+/**
+ * What to say when a basket names a tea the shop no longer offers.
+ *
+ * The basket lives in the reader's browser, so a tea can sell out or be taken
+ * down between the day it was added and the day the order is sent. Refusing
+ * with "Store or items not found" left them with a basket that failed every
+ * time and no way to tell which line to take out.
+ */
+export function unavailableLinesMessage(items: unknown[], offeredIds: ReadonlySet<string>): string {
+  const names = [...new Set(items
+    .filter((item): item is Record<string, unknown> => !!item && typeof item === 'object')
+    .filter(item => item.custom !== true && typeof item.id === 'string' && !offeredIds.has(item.id))
+    .map(item => String(item.name ?? '').trim().slice(0, INQUIRY_MAX_ITEM_NAME))
+    .filter(Boolean))];
+  if (names.length === 0) return 'A tea in your order is no longer offered here. Take it out and send the rest.';
+  const listed = names.length === 1 ? names[0] : `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}`;
+  return names.length === 1
+    ? `${listed} is no longer offered here. Take it out of your order and send the rest.`
+    : `${listed} are no longer offered here. Take them out of your order and send the rest.`;
 }
 
 /** The product ids among these lines. Custom lines contribute none. */

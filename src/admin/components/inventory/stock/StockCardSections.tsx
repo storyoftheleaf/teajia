@@ -1,6 +1,10 @@
+import '../../../../styles/manage-rooms.css';
 import { Fragment, useCallback, useMemo, useState } from 'react';
 import { useNavigate, type SetURLSearchParams } from 'react-router-dom';
-import { readInventoryFold, withInventoryFold } from '../helpers';
+import { INVENTORY_FOLD_PARAM, readInventoryFold, withInventoryFold } from '../helpers';
+
+/** The address word for "every group open", where folded is the default. */
+const ALL_OPEN = '-';
 import { StockTeaCard } from './StockTeaCard';
 import { deriveInventoryStage, effectivePurpose, preparationHeadingText, preparationHeadings, type IncomingInventorySummary, type InventoryStage } from '../domain';
 import type { InventoryCategory, InventoryProductGroup } from '../types';
@@ -82,13 +86,34 @@ export function StockCardSections({ groups, category, incomingByProductId, onOpe
   );
 }
 
-/** Group folding remains encoded in the inventory address for reload and browser history. */
-export function useStockGroupFolds(searchParams: URLSearchParams, setSearchParams: SetURLSearchParams) {
-  const collapsedGroups = useMemo(() => readInventoryFold(searchParams), [searchParams]);
+/**
+ * Group folding remains encoded in the inventory address for reload and browser
+ * history. A laptop's Stock grouped by supplier opens with every supplier folded
+ * to its one line (Adrian, 2026-12-18: "too large of a scroll to find what
+ * you're looking for"; all 253 teas open was about 24 screens). A supplier opens
+ * from its heading or the rail, and a search shows its teas open. Once anything
+ * is folded or opened by hand the address holds it ("-" for all open), so reload
+ * and back keep that shape.
+ */
+export function useStockGroupFolds(searchParams: URLSearchParams, setSearchParams: SetURLSearchParams, defaults: {
+  foldsByDefault: boolean; searching: boolean; groups: ReadonlyArray<{ key: string }> | null | undefined;
+}) {
+  const { foldsByDefault, searching, groups } = defaults;
+  const foldUnset = !searchParams.has(INVENTORY_FOLD_PARAM);
+  const collapsedGroups = useMemo(
+    () => foldsByDefault && foldUnset && !searching && groups ? new Set(groups.map(group => group.key)) : readInventoryFold(searchParams),
+    [foldsByDefault, foldUnset, searching, groups, searchParams],
+  );
+  const setFolds = useCallback((next: ReadonlySet<string>) => setSearchParams(params => {
+    const folded = new Set([...next].filter(key => key !== ALL_OPEN));
+    const written = withInventoryFold(params, folded);
+    if (folded.size === 0 && foldsByDefault) written.set(INVENTORY_FOLD_PARAM, ALL_OPEN);
+    return written;
+  }, { replace: true }), [foldsByDefault, setSearchParams]); // history: refine
   const toggleCollapsedGroup = useCallback((groupKey: string) => {
     const next = new Set(collapsedGroups);
     if (next.has(groupKey)) next.delete(groupKey); else next.add(groupKey);
-    setSearchParams(params => withInventoryFold(params, next), { replace: true });
-  }, [collapsedGroups, setSearchParams]);
-  return [collapsedGroups, toggleCollapsedGroup] as const;
+    setFolds(next);
+  }, [collapsedGroups, setFolds]);
+  return [collapsedGroups, toggleCollapsedGroup, setFolds] as const;
 }

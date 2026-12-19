@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T04:14:13.007Z",
+  "composedAt": "2026-12-16T14:07:55.208Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -9,10 +9,13 @@
     "chineseName": "乌龙",
     "type": "Oolong",
     "form": "Rolled",
-    "year": 1981,
-    "origin": "Wuyi Mountains, Fujian, China",
+    "year": 2004,
+    "origin": "Taiwan, Taiwan",
+    "nameNotes": [
+      "This tea is Meizhan, the Fujian cultivar known above all as a Wuyi rock tea bush, taken to Taiwan and grown there; the Taiwan growers rolled it and made it as a tea of its own, not as rock tea."
+    ],
     "stockGrams": 75,
-    "pricePerGramUsd": 1.86,
+    "pricePerGramUsd": 1.82,
     "tags": [
       "plum blossom",
       "toasted grain",
@@ -25,66 +28,60 @@
     "paragraphs": [
       {
         "layer": "lot",
-        "text": "This leaf is [Meizhan](yancha:meizhan), a Fujian cultivar that came from Anxi and is also made in the Wuyi Mountains, where this tea grew. It is less famous than Rougui and Shui Xian and sits outside the four famous bushes. The lot was taken to medium oxidation, the middle ground of a [partly oxidised](oolong:definition) tea, and finished with a traditional [charcoal roast](yancha:making), which dries the leaf so it keeps."
+        "label": "The strain",
+        "text": "Meizhan is a Fujian cultivar, known above all as a Wuyi rock tea bush. This lot comes from plants taken to Taiwan and grown there. The Taiwan growers rolled the leaf and made it as a tea of its own, not as rock tea, so what you have here is a Fujian cultivar given a Taiwanese making."
       },
       {
         "layer": "place",
-        "text": "The [Wuyi Mountains](wuyi-mountains:where-it-is) run along the border of northern Fujian and Jiangxi. The range is steep, wet and misty, and its bushes grow in [thin, stony soil](wuyi-mountains:nature) on ledges and between rocks, where the ground drains fast. A record that names only Wuyi does not say how close to the [scenic core](wuyi-mountains:zones) the leaf grew."
+        "label": "The place",
+        "text": "[Taiwan](taiwan:where-it-is) lies off the coast of Fujian across the strait, and its tea came from Fujian, which is why a Fujian cultivar is at home there. A [bare Taiwan](taiwan:on-a-label) says the leaf grew on the island and leaves the height and the exact place open."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "The leaf is rolled into the shape that [Taiwan's oolong trade](taiwan:known-for) is built on. It was made in 2004."
       },
       {
         "layer": "age",
-        "text": "A [medium roast](yancha:roast-levels) is the kind of Wuyi tea made to be kept for years. What it asks of its keeper is dry, sealed storage, since damp is the main fault of stored rock tea and can turn it [green again](yancha:ageing)."
+        "label": "The years",
+        "text": "Made in 2004, the tea has now kept twenty-two years. Taiwan has a long habit of keeping oolong, called [lao cha](taiwan-oolong:ageing), old tea. There is no agreed number of years that makes an oolong old, but those who name one say ten to thirty, and this tea falls within it."
       }
     ],
     "notice": {
       "layer": "notice",
-      "styleName": "aged Wuyi rock tea",
-      "text": "A smoother, thicker liquor with less sharpness, the roast softened and the high aroma faded."
+      "styleName": "aged Taiwan oolong",
+      "text": "A smooth, mellow, thick cup with little astringency, often plum or prune, sometimes something like medicinal herbs or ginseng, and an amber to red-brown liquor."
     },
     "missing": [
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
-      "claimId": "yancha:meizhan",
+      "claimId": "taiwan:where-it-is",
       "rev": 1
     },
     {
-      "claimId": "oolong:definition",
+      "claimId": "taiwan:on-a-label",
       "rev": 1
     },
     {
-      "claimId": "yancha:making",
+      "claimId": "taiwan:known-for",
       "rev": 1
     },
     {
-      "claimId": "wuyi-mountains:where-it-is",
+      "claimId": "taiwan-oolong:ageing",
       "rev": 1
     },
     {
-      "claimId": "wuyi-mountains:nature",
-      "rev": 1
-    },
-    {
-      "claimId": "wuyi-mountains:zones",
-      "rev": 1
-    },
-    {
-      "claimId": "yancha:roast-levels",
-      "rev": 1
-    },
-    {
-      "claimId": "yancha:ageing",
-      "rev": 1
-    },
-    {
-      "claimId": "yancha:notice-aged",
+      "claimId": "taiwan-oolong:notice-aged",
       "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T04:17:11.241Z"
+  "approvedAt": "2026-12-16T14:08:17.842Z"
 }

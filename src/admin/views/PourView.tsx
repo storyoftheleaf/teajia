@@ -31,6 +31,8 @@ import { hostTableQueryKey } from '../../components/host/hostTableParts';
 import { BottomSheet } from '../../components/shared/BottomSheet';
 import { Button } from '../../components/shared/Button';
 import { addKey, byPrice, gramsOf, groupCounts, leafPhotoOf, localDay, pricePerGram, matchesTea, namedKindsFrom, namedWithin, sitForDay, type NamedKind, type PouredTea, type PourGrouping, type PourSit, type PourTea } from './pourPage';
+// Fills the Wisdom data before this screen draws (wisdomData.ts).
+import '../../wisdom/reference/wisdomDataEager';
 
 type Place = { id: string; name: string; space: boolean; sat: boolean };
 type PendingAction = {

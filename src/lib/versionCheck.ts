@@ -1,5 +1,5 @@
 // Self-heal for a stale build. Fetches the deployed version.json and, when the
-// server's buildId no longer matches the one baked into this bundle, purges the
+// server's buildId no longer matches the one this page was loaded with, purges the
 // stale service-worker precache and reloads. Keeps a long-open tab (or a page
 // left on an old build behind a stale cache) from silently drifting behind
 // production.
@@ -17,6 +17,18 @@ import { clearStaleAppCaches } from './recoverFromChunkError';
 // had reloaded into one build, the next deploy landed inside 30 seconds, and
 // the tap on Read was refused its reload.
 const RELOAD_KEY = 'versionReloadAt';
+
+/**
+ * The build this page was loaded with, from the `<meta name="teajia-build">`
+ * that vite.config.ts writes into index.html. It is read from the page, not
+ * baked into a script: a stamp inside the entry script changed that script on
+ * every build, and with it the name of every file that imports it (396 of 456
+ * on 2026-12-15), so each deploy carried forward a fresh copy of almost the
+ * whole site and burned the Cloudflare request allowance. Empty in dev.
+ */
+export function thisBuild(): string {
+  return globalThis.document?.querySelector?.('meta[name="teajia-build"]')?.getAttribute('content') || '';
+}
 const RELOAD_COOLDOWN = 30_000;
 
 /** True when this very build already reloaded a moment ago and is still here. */
@@ -24,14 +36,14 @@ function reloadedFromThisBuildJustNow(now: number, serverBuild?: string): boolea
   const [at, from] = (sessionStorage.getItem(RELOAD_KEY) || '').split(':');
   if (now - Number(at || '0') >= RELOAD_COOLDOWN) return false;
   // An entry without a build (the old format) is treated as this build.
-  if (!from || from === __BUILD_ID__) return true;
+  if (!from || from === thisBuild()) return true;
   // Going back to the build we just left (an edge still serving the old
   // version while a deploy spreads) would bounce between two builds.
   return serverBuild !== undefined && from === serverBuild;
 }
 
 function markReload(now: number) {
-  sessionStorage.setItem(RELOAD_KEY, `${now}:${__BUILD_ID__}`);
+  sessionStorage.setItem(RELOAD_KEY, `${now}:${thisBuild()}`);
 }
 
 let lastCheck = 0;
@@ -57,7 +69,8 @@ async function check() {
   lastCheck = now;
   try {
     const data = await readBuild(now);
-    if (data.buildId && data.buildId !== __BUILD_ID__) {
+    const current = thisBuild();
+    if (current && data.buildId && data.buildId !== current) {
       // Already reloaded for a version mismatch a moment ago and still stale?
       // Stop, don't loop; the shipped chunk-error recovery + next real visit
       // will converge.
@@ -95,7 +108,8 @@ export async function reloadIntoNewerBuild(): Promise<boolean> {
     const now = Date.now();
     if (reloadedFromThisBuildJustNow(now)) return false;
     const data = await readBuild(now);
-    if (!data.buildId || data.buildId === __BUILD_ID__) return false;
+    const current = thisBuild();
+    if (!current || !data.buildId || data.buildId === current) return false;
     if (reloadedFromThisBuildJustNow(now, data.buildId)) return false;
     markReload(now);
     reloading = true;

@@ -32,3 +32,14 @@ describe('the words a table is written in', () => {
     expect(moonWord(new Date(Date.UTC(2026, 0, 18, 20)))).toBe('new moon');
   });
 });
+
+describe('a table time is read on the table clock', () => {
+  it('reads a wall time without an offset in the table zone, whoever looks', async () => {
+    const { tableClock } = await import('./tableWords');
+    expect(tableClock('2026-12-19T16:00:00', 'Asia/Makassar').time).toBe('16:00');
+  });
+  it('the guest pass says the hour as the invitation does, with the zone', async () => {
+    const { formatTime } = await import('../components/events/GuestManagement/helpers');
+    expect(formatTime('2026-12-19T16:00:00', 'Asia/Makassar')).toBe('4:00 in the afternoon, Bali time');
+  });
+});

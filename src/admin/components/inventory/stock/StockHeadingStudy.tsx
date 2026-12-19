@@ -1,3 +1,4 @@
+import '../../../../styles/manage-rooms.css';
 import { useState } from 'react';
 import { BottomSheet } from '../../../../components/shared/BottomSheet';
 import { ChevronDown } from 'lucide-react';

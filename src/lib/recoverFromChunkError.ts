@@ -29,7 +29,19 @@ async function reportChunkRecovery(): Promise<void> {
   ]);
 }
 
+// A service worker update or cache lookup can hang on a weak phone connection.
+// The reload that follows must never wait on it: an unbounded wait here left
+// the iPhone app on a blank screen after a deploy (2026-12-15).
+const CACHE_CLEAR_LIMIT_MS = 2_000;
+
 export async function clearStaleAppCaches(): Promise<void> {
+  await Promise.race([
+    clearCaches(),
+    new Promise<void>(resolve => setTimeout(resolve, CACHE_CLEAR_LIMIT_MS)),
+  ]);
+}
+
+async function clearCaches(): Promise<void> {
   try {
     if ('serviceWorker' in navigator) {
       const regs = await navigator.serviceWorker.getRegistrations();

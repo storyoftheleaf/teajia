@@ -6,6 +6,7 @@ label: Northern Vietnam highlands
 native_name:
 parent: none
 visibility: public
+source_ids:
 ---
 
 ## Where the northern highlands are {#where-it-is}

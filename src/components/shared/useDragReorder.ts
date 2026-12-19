@@ -11,7 +11,7 @@ const HOLD_MS = 350;
 const SLOP_PX = 8;
 
 /** Where each line's middle sat when the line lifted: the lines slide while it moves, so they are not measured again. */
-type Held = { key: string; x: number; y: number; pointer: number; el: HTMLElement; mids?: number[]; scroll?: number };
+type Held = { key: string; x: number; y: number; pointer: number; el: HTMLElement; mids?: number[]; boxes?: DOMRect[]; scroll?: number };
 
 /** Moves `key` to the insertion point `to` (0 = before the first line). */
 export function moveKey(keys: readonly string[], key: string, to: number): string[] {
@@ -36,8 +36,11 @@ export function inSavedOrder<T>(items: readonly T[], keyOf: (item: T) => string,
  * Drag to reorder a list of lines. Spread `itemProps(key)` on each line; the
  * lines must share one parent. `onReorder` gets every key in the new order.
  */
-export function useDragReorder(keys: readonly string[], onReorder: (next: string[]) => void) {
-  const [drag, setDrag] = useState<{ key: string; over: number; dy: number; height: number } | null>(null);
+export function useDragReorder(keys: readonly string[], onReorder: (next: string[]) => void, { layout = 'list' }: {
+  /** `grid`: tiles that wrap (photos); the held tile follows the finger both ways and the others slide to their new places. */
+  layout?: 'list' | 'grid';
+} = {}) {
+  const [drag, setDrag] = useState<{ key: string; over: number; dx: number; dy: number; height: number } | null>(null);
   const dragRef = useRef(drag);
   dragRef.current = drag;
   const held = useRef<Held | null>(null);
@@ -66,10 +69,25 @@ export function useDragReorder(keys: readonly string[], onReorder: (next: string
   const measure = (now: Held) => {
     const parent = now.el.parentElement;
     const lines = parent ? Array.from(parent.querySelectorAll<HTMLElement>(':scope > [data-reorder-key]')) : [];
-    now.mids = lines.map(line => { const box = line.getBoundingClientRect(); return box.top + box.height / 2; });
+    now.boxes = lines.map(line => line.getBoundingClientRect());
+    now.mids = now.boxes.map(box => box.top + box.height / 2);
     now.scroll = parent?.scrollTop ?? 0;
   };
-  const insertionAt = (now: Held, y: number): number => {
+  const insertionAt = (now: Held, y: number, x = 0): number => {
+    if (layout === 'grid') {
+      // The tile nearest the finger: before it when the finger is on its first half.
+      const boxes = now.boxes ?? [];
+      let best = 0; let bestDistance = Infinity;
+      boxes.forEach((box, index) => {
+        const distance = Math.hypot(x - (box.left + box.width / 2), y - (box.top + box.height / 2));
+        if (distance < bestDistance) { bestDistance = distance; best = index; }
+      });
+      const box = boxes[best];
+      const from = keys.indexOf(now.key);
+      const after = box ? x > box.left + box.width / 2 : false;
+      const to = best + (after ? 1 : 0);
+      return best === from ? from : to > from ? Math.max(to, from + 1) : to;
+    }
     const scrolled = (now.el.parentElement?.scrollTop ?? 0) - (now.scroll ?? 0);
     return (now.mids ?? []).filter(mid => y + scrolled > mid).length;
   };
@@ -90,7 +108,15 @@ export function useDragReorder(keys: readonly string[], onReorder: (next: string
   /** The lifted line rides with the finger; the lines it passes step aside by its height. */
   const lineStyle = (key: string): CSSProperties | undefined => {
     if (!drag) return settling ? { transition: 'none' } : undefined;
-    if (key === drag.key) return { transform: `translateY(${drag.dy}px)`, position: 'relative', zIndex: 2 };
+    if (key === drag.key) return { transform: layout === 'grid' ? `translate(${drag.dx}px, ${drag.dy}px) scale(1.06)` : `translateY(${drag.dy}px)`, position: 'relative', zIndex: 2 };
+    if (layout === 'grid') {
+      // Each tile slides to the place it will take in the new order.
+      const boxes = held.current?.boxes;
+      const next = moveKey(keys, drag.key, drag.over);
+      const from = keys.indexOf(key); const to = next.indexOf(key);
+      const a = boxes?.[from]; const b = boxes?.[to];
+      return a && b && from !== to ? { transform: `translate(${b.left - a.left}px, ${b.top - a.top}px)` } : undefined;
+    }
     const index = keys.indexOf(key);
     const from = keys.indexOf(drag.key);
     const to = drag.over > from ? drag.over - 1 : drag.over;
@@ -116,7 +142,7 @@ export function useDragReorder(keys: readonly string[], onReorder: (next: string
           if (!now) return;
           measure(now);
           try { now.el.setPointerCapture(now.pointer); } catch { /* the pointer already left */ }
-          setDrag({ key: now.key, over: keys.indexOf(now.key), dy: 0, height: now.el.getBoundingClientRect().height });
+          setDrag({ key: now.key, over: keys.indexOf(now.key), dx: 0, dy: 0, height: now.el.getBoundingClientRect().height });
           try { navigator.vibrate?.(8); } catch { /* no vibration here */ }
         }, HOLD_MS);
       },
@@ -127,7 +153,7 @@ export function useDragReorder(keys: readonly string[], onReorder: (next: string
           if (Math.hypot(event.clientX - now.x, event.clientY - now.y) > SLOP_PX) { clearTimer(); held.current = null; }
           return;
         }
-        setDrag({ ...dragRef.current, over: insertionAt(now, event.clientY), dy: event.clientY - now.y });
+        setDrag({ ...dragRef.current, over: insertionAt(now, event.clientY, event.clientX), dx: event.clientX - now.x, dy: event.clientY - now.y });
       },
       onPointerUp: () => end(true),
       onPointerCancel: () => end(false),

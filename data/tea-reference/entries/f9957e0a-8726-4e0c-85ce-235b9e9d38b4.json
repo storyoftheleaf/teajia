@@ -1,0 +1,92 @@
+{
+  "status": "approved",
+  "composedAt": "2026-12-16T15:34:26.201Z",
+  "writer": "claude opus",
+  "checker": "claude opus",
+  "record": {
+    "id": "f9957e0a-8726-4e0c-85ce-235b9e9d38b4",
+    "name": "Liao Fu Wan Yan AAA",
+    "chineseName": "廖福万言AAA",
+    "type": "Dark",
+    "form": "Loose",
+    "year": 1980,
+    "origin": "Northern Vietnam wild tea trees, on the Yunnan border, Vietnam",
+    "stockGrams": 550,
+    "pricePerGramUsd": 1.38,
+    "tags": [
+      "deep aged wood",
+      "medicinal herbs",
+      "dark sweetness",
+      "cooling finish",
+      "lasting body"
+    ]
+  },
+  "entry": {
+    "productId": "f9957e0a-8726-4e0c-85ce-235b9e9d38b4",
+    "paragraphs": [
+      {
+        "layer": "lot",
+        "label": "The tree",
+        "text": "This dark tea was picked from wild tea trees in northern Vietnam, along the border with Yunnan, and made in 1980. The leaf was never pressed into a brick or cake and has stayed loose."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "[Dark tea](dark:definition) is tea whose leaf, after it is heated and rolled, is left to change in warmth and moisture, where microbes and the leaf’s own chemistry slowly darken it. Because that change comes after the leaf is made, the trade calls it post-fermented. Most dark tea shares [four steps](dark:making): a kill-green to stop the leaf’s own enzymes, a gentle rolling so the large, mature leaf does not break, a pile in which warmth and moisture do the darkening, and a drying that stops the change and makes the tea stable enough to keep. It was first made as [border tea](dark:why) for people far from where tea grows, and while much of it was pressed to survive months on the road, some is still sold loose, as this one is."
+      },
+      {
+        "layer": "age",
+        "label": "The years",
+        "text": "Forty-six years have passed since this tea was made. Dark tea is [made to be kept](dark:ageing), and the trade values it more as the years go on. How fast it changes depends on how it is stored, and the trade does not agree on one way: some keep it cool and dry for a slow, clean change, and others warmer and more humid for a faster, deeper one. Each style sets its own measure of when a dark tea counts as aged."
+      }
+    ],
+    "notice": {
+      "layer": "notice",
+      "styleName": "dark tea",
+      "text": "A smooth, mellow cup with low bitterness and a deep red colour, often sweet and woody or earthy, sometimes with herbal or medicinal notes. A young dark tea can still smell of the pile or of storage; an aged one is usually redder, sweeter and thicker."
+    },
+    "missing": [
+      "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
+      "A voice note from you on this lot",
+      "Photos"
+    ]
+  },
+  "claimUses": [
+    {
+      "claimId": "dark:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "dark:making",
+      "rev": 1
+    },
+    {
+      "claimId": "dark:why",
+      "rev": 1
+    },
+    {
+      "claimId": "dark:ageing",
+      "rev": 1
+    },
+    {
+      "claimId": "dark:common-impressions",
+      "rev": 1
+    }
+  ],
+  "problems": [],
+  "unsupported": [
+    {
+      "sentence": "This dark tea was picked from wild tea trees in northern Vietnam, in the hills along the border with Yunnan, and made in 1980.",
+      "words": "in the hills along the border",
+      "why": "The origin field says 'on the Yunnan border'; hills are not stated."
+    },
+    {
+      "sentence": "It was first made as border tea for people far from where tea grows, and while most of it was pressed to survive months on the road, some is still sold loose, as this one is.",
+      "words": "most of it was pressed",
+      "why": "The claim lists bricks, cakes, logs or baskets and says only that some is still sold loose; it gives no proportion."
+    }
+  ],
+  "approvedAt": "2026-12-16T15:34:55.310Z"
+}

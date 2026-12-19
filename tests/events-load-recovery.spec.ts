@@ -13,7 +13,7 @@ const event = {
 const calendarAPI = /\/api\/events$/;
 const eventPath = `/event/${event.slug}?source=invitation`;
 const seatToken = 'fixture-confirmed-seat';
-const confirmation = 'If your details match an RSVP, check the email address on file for its private link.';
+const confirmation = 'If your details match a seat, check the email address on file for its private link.';
 
 async function stubApp(page: Page) {
   await page.route('**/api/**', route => {
@@ -48,7 +48,7 @@ test('the calendar shows loading, failure and recovered sessions as distinct sta
   });
   await page.goto('/events');
   await expect(page.getByText('Loading sessions', { exact: true })).toBeAttached();
-  await expect(page.getByText('No upcoming sessions')).toHaveCount(0);
+  await expect(page.getByText('No table is open right now')).toHaveCount(0);
 
   releaseFailure();
   await expect(page.getByRole('alert')).toHaveText('Could not load sessions.');
@@ -56,7 +56,7 @@ test('the calendar shows loading, failure and recovered sessions as distinct sta
   expect((await retry.boundingBox())?.height).toBeGreaterThanOrEqual(tapFloor());
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   await page.screenshot({ path: testInfo.outputPath('failed-calendar.png') });
-  await expect(page.getByText('No upcoming sessions')).toHaveCount(0);
+  await expect(page.getByText('No table is open right now')).toHaveCount(0);
   await expect(page.getByRole('link', { name: 'Enter its code' })).toHaveAttribute('href', '/join');
 
   await retry.click();
@@ -70,13 +70,19 @@ test('the calendar shows loading, failure and recovered sessions as distinct sta
   await expect(page.getByRole('button', { name: 'Find my seat' })).toBeVisible();
 });
 
-test('a genuinely empty calendar keeps both tab empty states', async ({ page }) => {
+test('a genuinely empty calendar says nothing about being empty, on either address', async ({ page }) => {
   await stubApp(page);
   await page.route(calendarAPI, route => route.fulfill({ json: [] }));
   await page.goto('/events');
-  await expect(page.getByText('No upcoming sessions')).toBeVisible();
-  await page.getByRole('button', { name: 'Past', exact: true }).click();
-  await expect(page.getByText('No past sessions yet')).toBeVisible();
+  // A seat is the host's to give: a quiet page never sends anyone to Teajia for one.
+  await expect(page.getByRole('link', { name: 'Enter its code' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Ask for a seat' })).toHaveCount(0);
+  await expect(page.getByText('No table is open right now')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Past', exact: true })).toHaveCount(0);
+  await page.goto('/events?show=past');
+  await expect(page.getByRole('link', { name: 'Enter its code' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Ask for a seat' })).toHaveCount(0);
+  await expect(page.getByText('No past tables yet')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Try again' })).toHaveCount(0);
 });
 
@@ -90,8 +96,8 @@ test('a full session invite supports private guest RSVP recovery and the confirm
   });
   await page.goto(eventPath);
   await page.getByRole('button', { name: 'Find my seat' }).click();
-  const recovery = page.getByRole('dialog', { name: 'Find my RSVP' });
-  const find = recovery.getByRole('button', { name: 'Find my RSVP' });
+  const recovery = page.getByRole('dialog', { name: 'Find my seat' });
+  const find = recovery.getByRole('button', { name: 'Find my seat' });
   await recovery.getByLabel('Phone number', { exact: true }).fill('+621234567890');
   await find.click();
   await expect(recovery.getByRole('status')).toHaveText(confirmation);
@@ -133,15 +139,17 @@ test('a verified account lookup opens the seat only when it returns a token', as
   const initialLookup = page.waitForResponse(`**/api/events/${event.slug}/find-rsvp`);
   await page.goto(eventPath);
   await initialLookup;
-  await page.getByRole('button', { name: 'Find my seat' }).click();
-  const recovery = page.getByRole('dialog', { name: 'Find my RSVP' });
-  await expect(recovery.getByText('Looking up RSVP for')).toBeVisible();
-  const find = recovery.getByRole('button', { name: 'Find my RSVP' });
-  await find.click();
-  await expect(recovery.getByRole('alert')).toHaveText('Something went wrong. Please try again.');
+  // Signed in, Find my seat asks the account in the one tap. An account with no
+  // seat here gets the sheet, which says so and asks for the number or email used.
+  const findMySeat = page.getByRole('button', { name: 'Find my seat' });
+  await findMySeat.click();
+  const recovery = page.getByRole('dialog', { name: 'Find my seat' });
+  await expect(recovery.getByText('No seat here under fixture@example.com')).toBeVisible();
   await expect(page).toHaveURL(eventPath);
 
-  await find.click();
+  await recovery.getByRole('button', { name: 'Close' }).first().click();
+  await expect(recovery).toBeHidden();
+  await findMySeat.click();
   await expect(page).toHaveURL(`/m/${seatToken}`);
   await expect(page.getByText('Your seat is confirmed')).toBeVisible();
 });

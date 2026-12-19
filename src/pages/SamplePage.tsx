@@ -263,7 +263,7 @@ const SamplePage: React.FC = () => {
   const extraPhotos = sample.photos && sample.photos.length > 1 ? sample.photos.slice(1) : [];
 
   return (
-    <div className="min-h-screen bg-tea-bg text-tea-text">
+    <div className="page-bleed min-h-screen bg-tea-bg text-tea-text">
       <div className="max-w-2xl mx-auto px-4 md:px-6 pt-6 pb-nav-gap">
         {/* Back + admin edit toggle */}
         <div className="flex items-center justify-between mb-8">

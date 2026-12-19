@@ -153,9 +153,9 @@ const setupSteps = [
     publicCopy: 'The storefront should answer what is available, where this store is based, and how to ask for it.',
     adminCopy: 'Open the public page and test it as a first-time customer before sharing the link.',
     adminHref: null,
-    publicHref: '/find-a-table',
+    publicHref: '/shop',
     action: 'Open storefront',
-    publicAction: 'See public stores',
+    publicAction: 'See the shop',
   },
   {
     id: 'sale',

@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { Loader2, Plus, X as XIcon, BookOpen } from 'lucide-react';
 import { api } from '../../../lib/api';
+import { removeProductFromCollection } from '../../../lib/collectionItems';
 import type { CollectionListRow } from '../../../types';
 
 interface ProductCollectionsSectionProps {
@@ -66,13 +67,8 @@ export const ProductCollectionsSection: React.FC<ProductCollectionsSectionProps>
     if (busy) return;
     setBusy(true);
     try {
-      // Fetch detail to find item id for this product (no direct endpoint).
-      const detail = await api.collections.get(collection.id);
-      const item = detail.items.find(i => i.product_id === productId);
-      if (item) {
-        await api.collections.removeItem(collection.id, item.id);
-        invalidate();
-      }
+      await removeProductFromCollection(collection.id, productId);
+      invalidate();
     } finally { setBusy(false); }
   };
 

@@ -1,8 +1,10 @@
 import { useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowLeft } from '@phosphor-icons/react';
+import { ArrowLeft } from '@phosphor-icons/react/dist/csr/ArrowLeft';
 import { useParams } from 'react-router-dom';
 import { PublicFavoritesCollection } from '../components/profile/PublicFavoritesCollection';
+import { visiblePublicFavorites } from '../components/profile/profileDomain';
+import { WhatThereIs } from '../components/teaTable/WhatThereIs';
 import { CopyPublicLinkButton } from '../components/profile/ProfileShareLinks';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import { api } from '../lib/api';
@@ -27,6 +29,7 @@ export default function ProfileFavoritesPage() {
         <div className="mt-5"><CopyPublicLinkButton value={shareUrl} label="public favorites link" /></div>
       </header>
       <div className="mt-12"><PublicFavoritesCollection contributorName={contributor.display_name} favorites={favorites} /></div>
+      {visiblePublicFavorites(favorites).length === 0 && <WhatThereIs rooms={1} />}
     </main>
   );
 }

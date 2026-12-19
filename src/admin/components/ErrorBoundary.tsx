@@ -2,6 +2,8 @@ import React from 'react';
 import { recoverAndReload } from '../../lib/recoverFromChunkError';
 import { isChunkLoadError, reloadIntoNewerBuild } from '../../lib/versionCheck';
 
+const RELOAD_WAIT_MS = 6_000;
+
 interface Props {
   children: React.ReactNode;
 }
@@ -31,16 +33,19 @@ export class ErrorBoundary extends React.Component<Props, State> {
       void reloadIntoNewerBuild().then((reloaded) => {
         if (!reloaded) this.setState({ reloading: false });
       });
+      // A reload that has not left the page in a few seconds is not coming:
+      // show the screen with its button rather than an empty page.
+      window.setTimeout(() => this.setState({ reloading: false }), RELOAD_WAIT_MS);
     }
   }
 
   render() {
     if (this.state.hasError && this.state.reloading) {
-      return <div className="min-h-screen bg-tea-bg" aria-busy="true" />;
+      return <div className="page-bleed min-h-screen bg-tea-bg" aria-busy="true" />;
     }
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-screen bg-tea-bg text-tea-text items-center justify-center p-6">
+        <div className="page-bleed flex min-h-screen bg-tea-bg text-tea-text items-center justify-center p-6">
           <div className="bg-tea-surface border border-tea-border p-8 rounded-xl max-w-md w-full shadow-2xl text-center">
             <h2 className="text-xl font-serif text-tea-text mb-2">Something went wrong</h2>
             <p className="text-tea-text-sec text-sm mb-6">

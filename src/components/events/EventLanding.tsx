@@ -1,8 +1,10 @@
+import { dialCountryForTable } from '../../lib/dialCodes';
 import React, { useState, lazy, Suspense, useEffect, useMemo } from 'react';
 import { usableSeat } from '../../lib/mySeat';
 import { Link, useParams, useNavigate, useLocation } from 'react-router-dom';
 import { TableGuestCard } from '../host/tableCard/TableCard';
-import { tableClock } from '../../lib/tableWords';
+import { flowMoments, tableClock } from '../../lib/tableWords';
+import { GatheringTimingShown } from '../host/tableCard/GatheringTiming';
 import { buildWhatsAppUrl } from '../../lib/whatsapp';
 import { mediaUrl } from '../../lib/mediaUrl';
 import { useQuery } from '@tanstack/react-query';
@@ -11,6 +13,7 @@ import { api, hasToken } from '../../lib/api';
 import { anyoneHostsOpen } from '../../lib/anyoneHosts';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { useAppStore } from '../../lib/store';
+import { useAuth } from '../../hooks/useAuth';
 import { useParallax } from '../../hooks/useParallax';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import type { SessionDoor, TeaEvent, TeaMenuItem } from '../../types/events';
@@ -22,7 +25,7 @@ import EventCountdown from './EventCountdown';
 import { ReportLink } from '../shared/ReportLink';
 import { yourTableLine } from '../../lib/yourTablePlace';
 import { SessionSeriesLine } from './SessionSeriesLine';
-import { sessionClock } from '../../../shared/sessionClock';
+import { sessionClock, zoneIfElsewhere } from '../../../shared/sessionClock';
 import { sessionHasEnded } from '../../../shared/sessionEnd';
 import { SITE_TITLE } from '../../lib/siteMeta';
 import type { InventoryItem } from '../../types';
@@ -33,6 +36,7 @@ import { SaleTeaRow, SessionTeaRow } from '../sessions/SessionTeaRow';
 import { ShareLinkRow } from '../shared/ShareLinkRow';
 import { InvitationPass, SeatDots, seatsTakenWords } from './InvitationPass';
 import { YourPass } from './YourPass';
+import { HostTableBar } from './HostTableBar';
 import { AskForATea } from './AskForATea';
 import { teaSpacePath } from '../../pages/teaHouses/teaSpacePath';
 import { isBandFilm } from '../teaSpace/TeaSpaceBands';
@@ -245,7 +249,12 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
 
   const { data: event, isLoading, isError, error } = useQuery<PublicEvent>({
     queryKey: ['event-public', slug],
-    queryFn: () => api.events.getPublic(slug!),
+    // First names at the table come only with a confirmed seat taken on this device.
+    queryFn: () => {
+      let seat: string | null = null;
+      try { seat = localStorage.getItem(`teajia_rsvp_${slug}`); } catch { /* private mode */ }
+      return api.events.getPublic(slug!, seat);
+    },
     enabled: !!slug,
   });
 
@@ -296,6 +305,25 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
     navigate(`${location.pathname}${search ? `?${search}` : ''}${location.hash}`, { replace: true });
   }, [location.pathname, location.search, location.hash, navigate]);
   const [showFindRSVP, setShowFindRSVP] = useState(false);
+  // "Find my seat", signed in: the account is asked in the one tap and its seat's page opens (C13).
+  // Only an account that holds no seat here gets the sheet, which then asks for the number or email used.
+  const { user: signedInUser } = useAuth();
+  const [findingSeat, setFindingSeat] = useState(false);
+  const [accountTried, setAccountTried] = useState<string | null>(null);
+  const findMySeat = () => {
+    if (findingSeat) return;
+    if (!slug || !hasToken()) { setAccountTried(null); setShowFindRSVP(true); return; }
+    setFindingSeat(true);
+    api.rsvp.findByAccount(slug)
+      .then((found: { magic_token?: string | null } | null) => {
+        const token = typeof found?.magic_token === 'string' ? found.magic_token.trim() : '';
+        if (token) { navigate(`/m/${encodeURIComponent(token)}`); return; }
+        setAccountTried(signedInUser?.email || signedInUser?.name || 'your account');
+        setShowFindRSVP(true);
+      })
+      .catch(() => { setAccountTried(null); setShowFindRSVP(true); })
+      .finally(() => setFindingSeat(false));
+  };
   const [guidelinesExpanded, setGuidelinesExpanded] = useState(false);
   const [loadingTooLong, setLoadingTooLong] = useState(false);
 
@@ -381,7 +409,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
   // Asked again when the seat sheet closes, so a request just sent shows at once.
   const [seatLookups, setSeatLookups] = useState(0);
 
-  // Back from "Keep this sit in your account": the seat asked for on this
+  // Back from "Keep this sit": the seat asked for on this
   // device becomes the account's (worker/src/seatKeep.ts), once.
   useEffect(() => {
     const params = new URLSearchParams(location.search);
@@ -436,7 +464,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-tea-bg flex items-center justify-center px-6" role="status">
+      <div className="page-bleed min-h-screen bg-tea-bg flex items-center justify-center px-6" role="status">
         <div className="text-center max-w-xs">
           <span className="sr-only">Loading event</span>
           <div className="animate-pulse">
@@ -455,7 +483,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
 
   if (isError || !event) {
     return (
-      <div className="min-h-screen bg-tea-bg flex items-center justify-center px-6">
+      <div className="page-bleed min-h-screen bg-tea-bg flex items-center justify-center px-6">
         <div className="flex flex-col items-center text-center max-w-sm mx-auto py-20 px-6">
           <h1 className="h2 mb-3">Event not found</h1>
           <p className="text-ui-12 text-tea-text-dim leading-relaxed mb-6">
@@ -507,6 +535,8 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
   // A person's own table rather than a shop's session (the public answer's private_host).
   const privateHost = ev.private_host === true;
 
+  // The tea space's first still, the table's picture when the host gave none (Adrian, 2026-12-15).
+  const spaceStill = (ev.tea_space?.photos as unknown[] | undefined)?.map(String).find(url => !isBandFilm(url));
   const { date: formattedDate, time: formattedTime, day: formattedDay } = formatEventDate(eventDate, ev.timezone);
   // A session whose time has passed takes no more seats, even before anyone
   // marks it closed: the worker already refuses the booking, so the page must
@@ -541,7 +571,12 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
     const myToken: string | null = myAttendee ? (myAttendee.magic_token || myAttendee.magicToken || null) : null;
     // A person's table shows the card its host wrote (Adrian, 2026-12-05).
     const clock = tableClock(eventDate, ev.timezone ?? null);
-    const spaceStill = (ev.tea_space?.photos as unknown[] | undefined)?.map(String).find(url => !isBandFilm(url));
+    // How it runs, when the host said (gatheringTiming.ts): its kind and its close on the table's clock.
+    const timingKind: 'timetable' | 'free_flow' | null = ev.timing_kind === 'timetable' || ev.timing_kind === 'free_flow' ? ev.timing_kind : null;
+    const endDate: string | null = ev.event_end_date ?? ev.eventEndDate ?? null;
+    const timing = timingKind && endDate
+      ? { flow: timingKind, start: clock.time, until: tableClock(endDate, ev.timezone ?? null).time, moments: flowMoments(ev.session_flow ?? ev.sessionFlow) }
+      : null;
     const cardSpace = teaSpace
       ? { id: teaSpace.id, name: teaSpace.name, cover: spaceStill ? mediaUrl(spaceStill) : photo }
       : null;
@@ -560,7 +595,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
                 {showWaitlist && <p className="subtitle mb-4">The table is full. Ask for a place on the waiting list.</p>}
                 <Suspense fallback={null}>
                   <RSVPFormSheet slug={slug} onClose={() => undefined}
-                    accountLocationCountry={(event as any).account_location_country}
+                    accountLocationCountry={(event as any).account_location_country} timezone={ev.timezone}
                     requiresApproval={!isInstantConfirm} door={door} title={ev.title}
                     inline={{
                       waitlist: showWaitlist,
@@ -573,7 +608,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
                 </Suspense>
                 <p className="mt-4 text-center text-ui-13 text-tea-text-sec">
                   Asked already?{' '}
-                  <button onClick={() => setShowFindRSVP(true)} className="tap-target font-semibold text-tea-readgold hover:text-tea-gold-lt">Find my seat</button>
+                  <button onClick={findMySeat} disabled={findingSeat} data-testid="find-my-seat" className="tap-target font-semibold text-tea-readgold hover:text-tea-gold-lt">Find my seat</button>
                 </p>
               </>
             ) : (
@@ -632,9 +667,11 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
             </button>
           )}
 
+          {slug && <HostTableBar slug={slug} ended={false} />}
           {privateHost && door ? (
             <>
-              <TableGuestCard title={event.title} area={areaHint ?? ''} space={cardSpace} date={clock.date} time={clock.time}
+              <TableGuestCard title={event.title} area={areaHint ?? ''} space={cardSpace} date={clock.date} time={clock.time} until={endDate ? tableClock(endDate, ev.timezone ?? null).time : ''}
+                zone={zoneIfElsewhere(eventDate, ev.timezone)}
                 seats={capacity ?? 0} taken={Math.max(0, (capacity ?? 0) - seatsRemaining)} door={door}>
                 {(canRSVP || showWaitlist) && !myAttendee && (
                   <a href="#table-join" className="btn-primary tap-target">{showWaitlist ? 'Join the waiting list' : 'Join'}</a>
@@ -647,6 +684,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
                   <Link to={teaSpacePath(teaSpace.id)} className="btn-quiet tap-target" data-testid="table-see-space">See the space</Link>
                 )}
               </TableGuestCard>
+              {timing && <GatheringTimingShown {...timing} />}
               <p className="mt-3 text-center text-ui-13 text-tea-text-sec">
                 {hostName && <span data-testid="session-host">Hosted by {sessionHost ? <PersonName person={sessionHost} /> : hostName}</span>}
                 {pouring.length > 0 && (
@@ -700,7 +738,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
           )}
 
           {/* Once the seat is asked for: how the sit goes. The teas show to everyone, as the shop's own rows. */}
-          {myAttendee && flow.length > 0 && (
+          {myAttendee && flow.length > 0 && !(privateHost && timing?.flow === 'timetable') && (
             <section className="mt-10" aria-labelledby="how-it-goes" data-testid="how-it-goes">
               <h2 id="how-it-goes" className="label-caps text-tea-gold">How the sit goes</h2>
               <ol className="mt-4 border-l border-tea-border pl-5">
@@ -732,24 +770,25 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
         </div>
         {showFindRSVP && slug && (
           <Suspense fallback={null}>
-            <FindRSVPSheet slug={slug} onClose={() => setShowFindRSVP(false)} />
+            <FindRSVPSheet slug={slug} accountTried={accountTried} onClose={() => setShowFindRSVP(false)} openOn={dialCountryForTable({ country: (event as any).account_location_country, timezone: ev.timezone })} />
           </Suspense>
         )}
       </div>
     );
   }
 
+  const heroPhoto = flyerImageUrl || (spaceStill ? mediaUrl(spaceStill) : undefined);
   return (
     <div className={`min-h-screen bg-tea-bg ${reducedMotion ? '' : 'animate-[fadeIn_0.5s_ease-out]'}`}>
-      {/* Hero, flyer image or gradient fallback */}
+      {/* Hero: the flyer, else the tea space's photograph, else a gradient */}
       <div ref={heroRef} className="relative w-full pb-6">
-        {flyerImageUrl ? (
+        {heroPhoto ? (
           <div className="w-full overflow-hidden" style={{ maxHeight: '70vh' }}>
             <div style={{ transform: `translateY(${reducedMotion ? 0 : parallaxOffset}px)` }}>
               <div style={{ minHeight: '50vh', maxHeight: '75vh' }}>
                 <img
-                  src={flyerImageUrl}
-                  alt={event.title}
+                  src={heroPhoto}
+                  alt={flyerImageUrl ? event.title : teaSpace?.name ?? event.title}
                   fetchPriority="high"
                   className="w-full h-full object-cover"
                   style={{ minHeight: '50vh', maxHeight: '75vh', objectFit: 'cover' }}
@@ -810,6 +849,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
 
       {/* Content, editorial reader chrome */}
       <div className="max-w-2xl mx-auto px-4 md:px-6 pt-12 pb-nav-gap">
+        {slug && <HostTableBar slug={slug} ended={isCompleted} />}
         {/* Title block */}
         <div className="text-center mb-10">
           {isCancelled && (
@@ -1061,12 +1101,12 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
 
           {!myAttendee && (canRSVP || showWaitlist) && (
             <p className="text-center text-ui-12 text-tea-text-sec py-2">
-              Already registered?{' '}
+              Asked already?{' '}
               <button
-                onClick={() => setShowFindRSVP(true)}
+                onClick={findMySeat} disabled={findingSeat} data-testid="find-my-seat"
                 className="tap-target text-tea-readgold hover:text-tea-gold-lt transition-colors font-semibold"
               >
-                Find my RSVP
+                Find my seat
               </button>
             </p>
           )}
@@ -1074,8 +1114,15 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
           {/* Closed / archived, recap link + interest capture */}
           {showInterestOnly && (
             <div className="max-w-xs mx-auto space-y-5">
+              {/* Your own seat at a finished sit: the way back to your teas, photographs and note. */}
+              {isCompleted && !isCancelled && myAttendee?.status === 'confirmed' && (myAttendee.magic_token || myAttendee.magicToken) && (
+                <Link to={`/m/${encodeURIComponent(myAttendee.magic_token || myAttendee.magicToken)}`}
+                  className="btn-secondary tap-target w-full" data-testid="my-after-sit">
+                  After the sit
+                </Link>
+              )}
               {/* Recap link, shown for completed events */}
-              {isClosed && slug && (
+              {isClosed && ev.recap_published === true && slug && (
                 <button
                   onClick={() => navigate(`/event/${slug}/recap`)}
                   className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md border border-tea-border text-tea-text-sec text-xs font-semibold hover:text-tea-text hover:bg-tea-accent-sub transition-colors group"
@@ -1200,14 +1247,14 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
       {/* RSVP Form Sheet */}
       {showRSVP && slug && (
         <Suspense fallback={null}>
-          <RSVPFormSheet slug={slug} onClose={() => { setShowRSVP(false); setSeatLookups(n => n + 1); }} accountLocationCountry={(event as any).account_location_country} requiresApproval={!isInstantConfirm} door={door} title={ev.title} />
+          <RSVPFormSheet slug={slug} onClose={() => { setShowRSVP(false); setSeatLookups(n => n + 1); }} accountLocationCountry={(event as any).account_location_country} timezone={ev.timezone} requiresApproval={!isInstantConfirm} door={door} title={ev.title} />
         </Suspense>
       )}
 
       {/* Find RSVP Sheet */}
       {showFindRSVP && slug && (
         <Suspense fallback={null}>
-          <FindRSVPSheet slug={slug} onClose={() => setShowFindRSVP(false)} />
+          <FindRSVPSheet slug={slug} accountTried={accountTried} onClose={() => setShowFindRSVP(false)} openOn={dialCountryForTable({ country: (event as any).account_location_country, timezone: ev.timezone })} />
         </Suspense>
       )}
     </div>

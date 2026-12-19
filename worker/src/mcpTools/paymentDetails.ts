@@ -17,7 +17,7 @@
 import { sha256Hex } from '../inquiryDomain';
 import { familyPageAllowsPay, familyPageTierOf } from '../familyPages';
 import { agentName, str } from './curateIntake';
-import type { ToolHandler, ToolModule } from './registry';
+import type { ToolEnv, ToolHandler, ToolModule } from './registry';
 import { consumeTicket, INVALID_TICKET, issueTicket, previewEnvelope } from './tickets';
 
 type Row = Record<string, any>;
@@ -65,6 +65,21 @@ export function maskDigits(text: string): string {
     const digits = run.replace(/\D/g, '');
     return digits.length <= 4 ? run : `${'•'.repeat(4)}${digits.slice(-4)}`;
   });
+}
+
+/** What keeps this person's pay links closed, in the words to tell them, or null when nothing does.
+ * A pay link opens only on a published profile that has a published method, so both are named. */
+export async function payLinkGap(env: ToolEnv, userId: string): Promise<string | null> {
+  const rows = await Promise.resolve(env.DB.prepare(
+    `SELECT c.is_published, (SELECT COUNT(*) FROM payment_methods pm WHERE pm.contributor_id = c.id AND pm.is_published = 1) AS methods
+       FROM contributors c WHERE c.user_id = ?`,
+  ).bind(userId).all<Row>()).catch(() => ({ results: [] as Row[] }));
+  const list = rows.results ?? [];
+  if (list.length === 0) return 'No pay link yet: make your profile first, then save payment details on it.';
+  const open = list.filter(row => Number(row.is_published) === 1);
+  if (open.length === 0) return 'Publish your page so the pay link can open.';
+  if (!open.some(row => Number(row.methods) > 0)) return 'No pay link yet: save payment details with set_my_payment_details.';
+  return null;
 }
 
 const setMyPaymentDetails: ToolHandler = async (env, auth, args) => {
@@ -139,13 +154,17 @@ const setMyPaymentDetails: ToolHandler = async (env, auth, args) => {
     ).bind(crypto.randomUUID(), contributor.id, id, auth.userId, methodId ? 'updated' : 'created',
       JSON.stringify(changed), JSON.stringify({ ...snapshot, position: null, via: `mcp:${ticket.agent}` })),
   ]);
+  const published = Number(contributor.is_published) === 1;
   return {
     committed: true,
     payment_method_id: id,
     label,
     recipient_name: recipientName,
     replaced_existing: Boolean(methodId),
-    note: 'Your pay links can open now. An invoice made before this gets its link the next time it is read.',
+    pay_links_open: published,
+    note: published
+      ? 'Your pay links can open now. An invoice made before this gets its link the next time it is read.'
+      : 'Saved. Publish your page so the pay link can open: it stays closed until then.',
   };
 };
 

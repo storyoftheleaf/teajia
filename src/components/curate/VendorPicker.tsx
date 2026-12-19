@@ -1,9 +1,11 @@
+import '../../styles/manage-rooms.css';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { api, hasToken } from '../../lib/api';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
 import { VendorFace } from '../vendors/VendorFace';
 import { VendorFaceSheet, VendorFacesButton } from '../vendors/VendorFaceSheet';
 import { toFaceVendor, vendorFacePhoto } from '../vendors/vendorFaces';
+import { useSupplierKinds, type SupplierList } from '../vendors/supplierKinds';
 
 interface VendorPickerProps {
   /**
@@ -17,6 +19,8 @@ interface VendorPickerProps {
   onCancel?: () => void;
   autoFocus?: boolean;
   placeholder?: string;
+  /** Tea sellers for a tea (the default), teaware sellers for a piece (Adrian, 2026-12-18). */
+  list?: SupplierList;
 }
 
 interface Vendor { id?: string; name: string; photo?: string }
@@ -34,12 +38,16 @@ export const isVendorTagged = (tags: unknown): boolean => {
  * vendors. A known vendor is one tap. A new one is created as a real vendor
  * record (a customer tagged vendor) in one tap.
  */
-export const VendorPicker: React.FC<VendorPickerProps> = ({ onPick, onCancel, autoFocus = true, placeholder = 'Search vendors' }) => {
+export const VendorPicker: React.FC<VendorPickerProps> = ({ onPick, onCancel, autoFocus = true, placeholder = 'Search vendors', list = 'tea' }) => {
   const entries = useTeaCompassStore((s) => s.entries);
   const pendingEntries = useTeaCompassStore((s) => s.pendingEntries);
-  const [shopVendors, setShopVendors] = useState<Vendor[]>([]);
+  const [allShopVendors, setShopVendors] = useState<Vendor[]>([]);
   // Every shop vendor as a face, for picking by sight (Adrian, 2026-11-23).
-  const [faceRows, setFaceRows] = useState<ReturnType<typeof toFaceVendor>[]>([]);
+  const [allFaceRows, setFaceRows] = useState<ReturnType<typeof toFaceVendor>[]>([]);
+  // Only this list's sellers: tea sellers never clog a piece's list, or the other way.
+  const kinds = useSupplierKinds({ enabled: hasToken(), entries });
+  const shopVendors = useMemo(() => kinds.filter(allShopVendors, list), [kinds, allShopVendors, list]);
+  const faceRows = useMemo(() => kinds.filter(allFaceRows, list), [kinds, allFaceRows, list]);
   const [facesOpen, setFacesOpen] = useState(false);
   const [query, setQuery] = useState('');
   // "New vendor…" with nothing typed: the same input becomes the name field.
@@ -105,7 +113,7 @@ export const VendorPicker: React.FC<VendorPickerProps> = ({ onPick, onCancel, au
     // A name the shop already has (in any case) is that vendor: one tap on it,
     // never a second record for the same person.
     const key = name.toLowerCase();
-    const known = [...shopVendors, ...recent].find((v) => v.id && v.name.trim().toLowerCase() === key);
+    const known = [...allShopVendors, ...recent].find((v) => v.id && v.name.trim().toLowerCase() === key);
     if (known) {
       onPick(known.id, known.name);
       return;

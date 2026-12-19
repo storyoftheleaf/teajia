@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import React, { useCallback, useState } from 'react';
 import { Check, ChevronDown, Minus, Plus, Ruler } from 'lucide-react';
 import type { Currency } from '../../admin/types';

@@ -1,6 +1,7 @@
 import { hasProductName, isIncomingOnly, needsPublicationReview, publicationRefusal } from '../../../lib/productPublication';
 import { retailValueFor } from '../../lib/inventoryMetrics';
 import type { InventoryPurpose, Product } from '../../types';
+import { isLowStock } from '../../../../shared/lowStock';
 
 export type TeaReadinessMissing =
   | 'description'
@@ -13,7 +14,7 @@ export type TeaReadiness = {
   missing: TeaReadinessMissing[];
 };
 
-type PurposeFields = Pick<Product, 'inventoryPurpose' | 'isSample' | 'isPersonal'>;
+export type PurposeFields = Pick<Product, 'inventoryPurpose' | 'isSample' | 'isPersonal'>;
 
 /** Canonical purpose wins; legacy flags provide deterministic compatibility. */
 export function effectivePurpose(product: PurposeFields): InventoryPurpose {
@@ -351,7 +352,7 @@ export function deriveInventoryFacets(
     productDescriptionPresent: writing.description,
     writingState,
     incomingReplenishment: quantity > 0 && incomingSummary.hasOpenIncoming && incomingSummary.remainingQuantity > 0,
-    lowStock: quantity <= product.lowStockThreshold,
+    lowStock: isLowStock(product),
     soldOut: product.status === 'Sold Out',
     missingReadinessInformation: readiness.missing,
     effectivePublication: getEffectivePublication(product),

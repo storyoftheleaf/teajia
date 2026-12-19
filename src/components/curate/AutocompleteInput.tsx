@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { X } from 'lucide-react';
 

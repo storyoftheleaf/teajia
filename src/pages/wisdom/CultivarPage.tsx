@@ -38,6 +38,8 @@ import {
 import { WisdomPublicStateGate, WisdomRelatedMaterial } from './WisdomRelatedMaterial';
 import { LineageTree, isCultivar, nameOf, readLineage } from './LineageTree';
 import { EntryResearchSection } from './EntryResearchSection';
+import { ReferenceTeas } from './ReferenceFactSections';
+import { useTeasOfRecord } from './useTeasOfRecord';
 
 const titleCase = (value: string) =>
   value.replace(/\b[a-z]/g, letter => letter.toUpperCase()).replace(/\bAnd\b/g, 'and');
@@ -47,6 +49,7 @@ const titleCase = (value: string) =>
 const CultivarPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const cultivar = findCultivarById(id);
+  const teas = useTeasOfRecord('cultivar', cultivar?.id);
   const { story, loading } = useCultivarStory(cultivar ? id : undefined);
 
   const lineage = useMemo(() => (cultivar ? readLineage(cultivar) : null), [cultivar]);
@@ -171,20 +174,21 @@ const CultivarPage: React.FC = () => {
       {/* The rail is the largest block on a plant's page, so leaving it on the
           page tone left the top half of the entry reading as one flat field
           however many bands sat under it. */}
-      <div className={`${SPACE.section} ${GROUND} py-6`}>
-        <LineageTree cultivar={cultivar} />
-      </div>
+      {/* A plant with no recorded parentage and no descendants has no rail to draw. */}
+      {lineage && (lineage.kind !== 'none' || lineage.children.length > 0) && (
+        <div className={`${SPACE.section} ${GROUND} py-6`}>
+          <LineageTree cultivar={cultivar} />
+        </div>
+      )}
 
-      {/* The account. Prose, so it waits for the corpus. */}
-      <section className={`${SPACE.section} ${GROUND} py-6`}>
+      {/* The account. Prose, so it waits for the corpus. A plant with no
+          account written has no such section: the page goes straight on to
+          where it grows (Adrian, 2026-12-16: a page never announces what it
+          lacks). */}
+      {(loading || story) && <section className={`${SPACE.section} ${GROUND} py-6`}>
         <SectionHead label="The plant" />
         <div className={AXIS_INDENT}>
           {loading && <ProseSkeleton lines={4} />}
-          {!loading && !story && (
-            <p className={`${FACT_CLASS} text-tea-text-dim ${MEASURE}`}>
-              No written account is held for this plant yet.
-            </p>
-          )}
           {story && <p className={`${FACT_CLASS} text-tea-text ${MEASURE}`}>{story.description}</p>}
         </div>
         {story && (
@@ -193,7 +197,7 @@ const CultivarPage: React.FC = () => {
             <Fact label="Versatility">{story.versatility}</Fact>
           </div>
         )}
-      </section>
+      </section>}
 
       {/* Where it grows.
 
@@ -255,18 +259,13 @@ const CultivarPage: React.FC = () => {
         {story?.environment && <p className={`${FACT} ${MEASURE} ${AXIS_INDENT} mt-6`}>{story.environment}</p>}
       </section>
 
-      {/* The sensory footprint. */}
-      <section className={`${SPACE.section} ${GROUND} py-6`}>
+      {/* The sensory footprint, when one is written. */}
+      {(loading || story?.sensory) && <section className={`${SPACE.section} ${GROUND} py-6`}>
         <SectionHead label="In the cup" />
         {loading && (
           <div className={AXIS_INDENT}>
             <ProseSkeleton lines={3} />
           </div>
-        )}
-        {!loading && !story?.sensory && (
-          <p className={`${FACT_CLASS} text-tea-text-dim ${MEASURE} ${AXIS_INDENT}`}>
-            No sensory record is held for this plant yet.
-          </p>
         )}
         {story?.sensory && (
           <>
@@ -275,7 +274,7 @@ const CultivarPage: React.FC = () => {
             <Fact label="Mouthfeel and liquor">{story.sensory.mouthfeel_liquor}</Fact>
           </>
         )}
-      </section>
+      </section>}
 
       {/* The named teas made from this plant. An expression family is a proper
           name of four or five words, so it is set as a name, never as caps.
@@ -310,7 +309,7 @@ const CultivarPage: React.FC = () => {
       )}
 
       {/* Growing and making. */}
-      {(loading || story) && (
+      {(loading || (story && (story.processing || story.oxidation || story.roasting))) && (
         <section className={`${SPACE.section} ${GROUND} py-6`}>
           <SectionHead label="Grown and made" />
           {loading && (
@@ -328,20 +327,8 @@ const CultivarPage: React.FC = () => {
         </section>
       )}
 
-      {/* The reverse link the design doc promises, done honestly. Products are
-          not available to the reference and must never be copied into it, so
-          this says what is true and points at the shop rather than inventing a
-          list of teas attributed to the plant. */}
-      <section className={`${SPACE.section} ${GROUND} py-6`}>
-        <SectionHead label="In the shop" />
-        <p className={`${FACT} ${MEASURE} ${AXIS_INDENT}`}>
-          The reference does not hold what any shop stocks, so nothing on sale is currently attributed to this plant.{' '}
-          <Link to="/shop" className={QUIET_LINK}>
-            Browse the shop
-          </Link>{' '}
-          and look for {cultivar.name} by name.
-        </p>
-      </section>
+      {/* The teas made from this plant, read the way the tea's own page reads its plant. */}
+      <ReferenceTeas products={teas} />
 
       <EntryResearchSection
         entryKind="cultivar"

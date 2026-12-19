@@ -28,8 +28,10 @@ import { AnchoredMenu } from '../../components/shared/AnchoredMenu';
 import { Button } from '../../components/shared/Button';
 import { VendorFaceGallery } from '../../components/vendors/VendorFaceGallery';
 import { toFaceVendor, vendorFacePhoto } from '../../components/vendors/vendorFaces';
+import { useSupplierListTabs } from '../../components/vendors/SupplierListTabs';
 
 import { LAYOUT_KEY, readLayout, type SourcesLayout } from './sourcesLayout';
+import { PageOutline } from '../../components/shared/SectionSkeleton';
 
 /** List or faces: the same vendors, read as rows or picked out by sight. */
 const LayoutToggle: React.FC<{ layout: SourcesLayout; onChange: (next: SourcesLayout) => void }> = ({ layout, onChange }) => (
@@ -414,11 +416,11 @@ export const SourcesView = () => {
     return map;
   }, [customers, allProducts]);
 
+  const vendorCards = useMemo(() => customers.filter(c => c.tags?.includes('vendor')), [customers]);
+  const { shown: listedCards, tabs: sellerTabs } = useSupplierListTabs(vendorCards);
   const allSources: SourceRow[] = useMemo(() => {
-    return customers
-      .filter(c => c.tags?.includes('vendor'))
-      .map(c => ({ ...c, teaCount: teaCountMap[c.id] || 0 }));
-  }, [customers, teaCountMap]);
+    return listedCards.map(c => ({ ...c, teaCount: teaCountMap[c.id] || 0 }));
+  }, [listedCards, teaCountMap]);
 
   // A vendor "needs info" when there's no way to reach it yet, the signature of
   // one started in person (a name, maybe a photo) but not finished.
@@ -433,7 +435,7 @@ export const SourcesView = () => {
 
   // Fuse search
   const fuse = useMemo(() => new Fuse(allSources, {
-    keys: ['name', 'company', 'country', 'email'],
+    keys: ['name', 'chinese_name', 'vendorShortCode', 'vendorCode', 'company', 'country', 'email'],
     threshold: 0.3,
     ignoreLocation: true,
   }), [allSources]);
@@ -872,7 +874,7 @@ export const SourcesView = () => {
   };
 
   if (isLoading) {
-    return <div className="p-12 text-center text-tea-text-sec font-serif italic"><Loader2 className="animate-spin inline mr-2" /> Loading sources...</div>;
+    return <PageOutline />;
   }
 
   return (
@@ -950,7 +952,7 @@ export const SourcesView = () => {
           <Users size={14} className="text-tea-gold shrink-0 ml-1" />
           <span className="text-ui-11 text-tea-text-sec uppercase tracking-[0.08em] shrink-0">
             {processedSources.length}
-          </span>
+          </span>{sellerTabs}
 
           {incompleteCount > 0 && (
             <button
@@ -1086,7 +1088,7 @@ export const SourcesView = () => {
         <div className="px-4 md:px-8 py-3 flex items-center gap-4 flex-wrap">
           <span className="label-caps text-tea-text-dim shrink-0">
             {isEditMode ? 'CLICK CELLS TO EDIT' : `${processedSources.length} VENDORS`}
-          </span>
+          </span>{sellerTabs}
 
           {incompleteCount > 0 && (
             <button

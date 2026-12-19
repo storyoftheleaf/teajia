@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import React, { useCallback, useEffect, useState } from 'react';
 import { MapPin, ChevronRight } from 'lucide-react';
 import type { CurateJourney, CurateVisit } from './types';

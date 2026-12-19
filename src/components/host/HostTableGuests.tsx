@@ -62,6 +62,11 @@ export function HostTableGuests({ tableId, detail }: HostTablePartProps) {
   );
 }
 
+/** What the host reads on a guest who asked once more after a no: "I really should be there", and their line. */
+export function askedAgainLine(note: string | null | undefined): string {
+  return note?.trim() ? `Asks again: “${note.trim()}”` : 'Asks again.';
+}
+
 function offerTime(at: string): string {
   const parsed = Date.parse(at);
   if (!Number.isFinite(parsed)) return at;
@@ -82,6 +87,9 @@ function GuestRow({ guest, open, byLink, busy, onAnswer, onRelease }: {
         {guest.full_name}{guest.plus_one ? ` and ${guest.plus_one} more` : ''}
       </p>
       {guest.note && <p className={hostSmallText}>{guest.note}</p>}
+      {guest.asked_again && guest.status === 'requested' && (
+        <p className={`${hostSmallText} text-tea-text`} data-host-asked-again>{askedAgainLine(guest.asked_again_note)}</p>
+      )}
       {guest.no_photographs && <p className={hostSmallText}>Please, no photographs of me</p>}
       {guest.status === 'waitlist' && (
         <p className={hostSmallText}>

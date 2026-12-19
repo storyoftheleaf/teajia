@@ -5,7 +5,7 @@ import { Button } from '../../shared/Button';
 import {
   useGuestManagement,
   useCancelRSVP,
-  useClaimSeat,
+  useAskHostAgain, useClaimSeat,
   useMarkBriefed,
   useUpdateRSVPNotes,
   useUpdateApprovedGuests,
@@ -40,6 +40,7 @@ const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: num
   const { data, isLoading, isError, error, fetchStatus } = useGuestManagement(magicToken || '');
   const cancelRSVP = useCancelRSVP(magicToken || '');
   const claimSeat = useClaimSeat(magicToken || '');
+  const askAgain = useAskHostAgain(magicToken || '');
   const markBriefed = useMarkBriefed(magicToken || '');
   const updateNotes = useUpdateRSVPNotes(magicToken || '');
   const updateGuests = useUpdateApprovedGuests(magicToken || '');
@@ -147,7 +148,7 @@ const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: num
     || (isError && !(error instanceof ApiError));
   if (!data && keptWay && offline) {
     return (
-      <main className="min-h-screen bg-tea-bg px-4 pt-8 pb-nav" data-kept-way>
+      <main className="page-bleed min-h-screen bg-tea-bg px-4 pt-8 pb-nav" data-kept-way>
         <div className="mx-auto max-w-lg">
           {keptWay.title && <h1 className="h1 mb-2">{keptWay.title}</h1>}
           <p className="body-light mb-6" role="status">No signal. This is the way in, kept on this phone.</p>
@@ -163,7 +164,7 @@ const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: num
   // ---- Loading ----
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-tea-bg flex items-center justify-center">
+      <div className="page-bleed min-h-screen bg-tea-bg flex items-center justify-center">
         <div className="text-center animate-pulse">
           <div className="w-12 h-12 rounded-full bg-tea-gold/10 mx-auto mb-4" />
           <div className="h-3 w-40 bg-tea-text-sec/10 rounded-md mx-auto" />
@@ -174,7 +175,7 @@ const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: num
 
   if (isError || !data) {
     return (
-      <div className="min-h-screen bg-tea-bg flex items-center justify-center px-6">
+      <div className="page-bleed min-h-screen bg-tea-bg flex items-center justify-center px-6">
         <div className="text-center max-w-md">
           <h1 className="h1 mb-4">Reservation not found</h1>
           <p className="body-light mb-8">
@@ -237,11 +238,11 @@ const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: num
 
   // ---- POST-EVENT ----
   if (isCompleted && afterSitPending) {
-    return <div className="min-h-screen bg-tea-bg" aria-busy="true" />;
+    return <div className="page-bleed min-h-screen bg-tea-bg" aria-busy="true" />;
   }
   if (isCompleted && afterSitCredential) {
     return (
-      <main className="min-h-screen bg-tea-bg px-6 pb-nav">
+      <main className="page-bleed min-h-screen bg-tea-bg pb-nav">
         <Suspense fallback={null}><AfterSitContent key={magicToken} credential={afterSitCredential} seatToken={magicToken} onAddToCart={onAddToCart} /></Suspense>
       </main>
     );
@@ -293,7 +294,14 @@ const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: num
 
   // ---- DENIED ----
   if (status === 'denied') {
-    return <DeniedView attendee={attendee} event={event} statusBanner={statusBanner} />;
+    return (
+      <DeniedView attendee={attendee} event={event} statusBanner={statusBanner}
+        askAgain={{
+          send: note => askAgain.mutate(note),
+          sending: askAgain.isPending,
+          failed: askAgain.isError ? 'That did not go through. Try again in a moment.' : null,
+        }} />
+    );
   }
 
   // ---- WAITLISTED ----

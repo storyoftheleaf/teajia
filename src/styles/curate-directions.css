@@ -240,20 +240,6 @@ html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-guided
 /* Rows that are not teas: the face at the left, the one action in gold at the right. */
 html[data-curate-dir='B'][data-curate-wait='4'] .library-waiting .library-tea-card:not(.library-guided-card) .tea-card-action-row :is(button:not(.btn-quiet), a) { color: var(--tea-gold-lt); }
 
-/* Tea panel: the pair, the figures and the six actions as hairline rows. */
-html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-pair-row { margin-inline: calc(var(--space-4) * -1); padding: 0; border-block: var(--border-w) solid var(--tea-border); }
-html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-pair-row .decision-pair-line { padding-inline: var(--space-4); border-top: var(--border-w) solid var(--tea-border); }
-html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-figures { gap: 0; margin: 0 calc(var(--space-4) * -1); padding: 0; border-top: 0; border-bottom: var(--border-w) solid var(--tea-border); }
-html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-figures > * { padding: var(--space-3) var(--space-2) var(--space-3) var(--space-4); }
-html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-figures > * + * { border-inline-start: var(--border-w) solid var(--tea-border); }
-html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-figures span { order: -1; margin: 0 0 var(--space-1); font-size: var(--fs-ui-10); letter-spacing: var(--cd-caps-space); text-transform: uppercase; color: var(--tea-gold-lt); }
-html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-figures strong { font-family: var(--font-display); font-size: var(--fs-ui-22); font-variant-numeric: lining-nums tabular-nums; }
-html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-actions { gap: 0; margin-inline: calc(var(--space-4) * -1); padding: 0; border-bottom: var(--border-w) solid var(--tea-border); }
-html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-actions > * { min-height: var(--space-12); border: 0; border-radius: 0; background: transparent; }
-html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-actions > :nth-child(3n + 2),
-html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-actions > :nth-child(3n + 3) { border-inline-start: var(--border-w) solid var(--tea-border); }
-html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-actions > :nth-child(n + 4) { border-top: var(--border-w) solid var(--tea-border); }
-html[data-curate-dir='B'] .tea-panel-one-page .tea-record-tabs > button { flex: 1; justify-content: center; }
 
 /* Tasting: the question in gold capitals, then three equal words. */
 html[data-curate-dir='B'] .tasting-end-question { padding-inline: 0; }
@@ -292,47 +278,14 @@ html[data-curate-dir='B'] [data-form-layout='flow'] [data-testid='capture-action
 html[data-curate-dir='B'] .library-workspace .supplier-line { background: var(--cd-ground-1); }
 html[data-curate-dir='B'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-workbar { background: var(--cd-ground-2); }
 html[data-curate-dir='B'] .library-tea-card[data-testid^='library-entry-'] .library-tea-actions { background: var(--cd-ground-1); }
-/* Tea panel: the answer, the figures, the six actions. */
-html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-pair-row { background: var(--cd-ground-1); }
-html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-figures { background: var(--cd-ground-type); }
-html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-actions { background: var(--cd-ground-2); }
 /* Tasting: the question and its three words. */
 html[data-curate-dir='B'] .tasting-end-question > div > span { background: var(--cd-ground-2); }
 html[data-curate-dir='B'] .tasting-end-question > div > div { background: var(--cd-ground-1); }
 
-/* ═══ B. Tea panel, with the feel of A's cards ═════════════════════════════
-   Sizes step down from the name to the small labels, and each family does one
-   job: the display serif for the name, figures and headings, the italic serif
-   for the quiet facts, the sans for words you tap (Adrian, 2026-11-29). */
-html[data-curate-dir='B'] .tea-panel-one-page .tea-summary-title { font-family: var(--font-display); font-size: var(--fs-ui-30); line-height: var(--lh-tight); }
-html[data-curate-dir='B'] .tea-panel-one-page .tea-summary-meta { font-family: var(--font-serif); font-style: italic; font-size: var(--fs-ui-15); color: var(--tea-text-sec); }
+/* ═══ B. Tea panel ═════════════════════════════════════════════════════════
+   The Tea details sheet is drawn as cards (card-utilities.css, .tea-sheet). */
 /* "Next: Want it?" says what the pair right under it already asks, so it is not drawn. */
 html[data-curate-dir='B'][data-curate-wait] .tea-panel-one-page .tea-path-lead[data-next='decide'] { display: none; }
-html[data-curate-dir='B'] .tea-panel-one-page .tea-summary-plain { padding-bottom: var(--space-3); }
-/* Any other next step: a small gold word, then the step in the display serif. */
-html[data-curate-dir='B'] .tea-panel-one-page .tea-path-lead { margin: 0 calc(var(--space-4) * -1); padding-inline: var(--space-4); border-top: var(--border-w) solid var(--tea-border); background: var(--cd-ground-2); }
-html[data-curate-dir='B'] .tea-panel-one-page .tea-path-now { font-family: var(--font-display); font-size: var(--fs-ui-18); }
-html[data-curate-dir='B'] .tea-panel-one-page .tea-path-next-word { margin-inline-end: var(--space-2); font-family: var(--font-sans); font-size: var(--fs-ui-10); font-weight: 500; letter-spacing: var(--cd-caps-space); text-transform: uppercase; color: var(--tea-gold-lt); }
-/* The figures: the number large in the display serif, its label small above. */
-html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-figures strong { font-size: var(--fs-ui-22); font-weight: 500; white-space: nowrap; overflow-wrap: normal; }
-html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-figures small { font-family: var(--font-sans); font-size: var(--fs-ui-10); white-space: nowrap; }
-html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-figures > * { padding-inline: var(--space-4) var(--space-1); }
-html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-figures span { font-size: var(--fs-ui-9); }
-/* The six actions read as A's do: plain words in the sans, not capitals. */
-html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-actions > button { font-family: var(--font-sans); font-size: var(--fs-ui-13); font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--tea-text-sec); }
-/* Tea, Notes, Orders, Files: headings in the display serif; where you are is the word in gold. */
-html[data-curate-dir='B'] .tea-panel-one-page .tea-record-tabs > button { font-family: var(--font-display); font-size: var(--fs-ui-18); letter-spacing: 0; text-transform: none; border-bottom-color: transparent; }
-html[data-curate-dir='B'] .tea-panel-one-page .tea-record-tabs > button[aria-selected='true'] { color: var(--tea-gold); font-weight: 600; border-bottom-color: transparent; }
-html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-section > h3 { font-family: var(--font-display); font-size: var(--fs-ui-24); font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--tea-text); }
-html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-section { margin-inline: calc(var(--space-4) * -1); padding-inline: var(--space-4); }
-/* Scan and Photo are one pair: the same height, the same hairline frame, on the heading's own line. */
-html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-section > h3 { display: flex; align-items: center; min-height: var(--tap-min); margin-bottom: 0; }
-html[data-curate-dir='B'] .tea-panel-one-page .tea-panel-section > h3 + div:has([data-testid='curate-photo-slot']) { margin-top: calc(var(--tap-min) * -1); margin-bottom: var(--space-3); padding-inline-start: 40%; }
-html[data-curate-dir] .tea-panel-one-page .tea-panel-section [aria-label='Scan label'] { padding: 0; margin: 0; }
-html[data-curate-dir] .tea-panel-one-page .tea-panel-section [aria-label='Scan label'] > .curate-compact-chrome { box-sizing: border-box; height: var(--tap-min); min-height: var(--tap-min); max-height: var(--tap-min); padding-inline: var(--space-3); border-radius: var(--radius-control); font-size: var(--fs-ui-13); }
-html[data-curate-dir] .tea-panel-one-page .tea-panel-section [data-testid='curate-photo-slot'] { box-sizing: border-box; border-radius: var(--radius-control); background: transparent; }
-html[data-curate-dir] .tea-panel-one-page .tea-panel-section [data-testid='curate-photo-slot'] > button { block-size: 100%; font-size: var(--fs-ui-13); }
-html[data-curate-dir='B'] .tea-panel-one-page .tea-record-tabs > button > span[aria-hidden='true'] { display: none; }
 
 /* Each thing its own object (Adrian, 2026-11-29: "I can't tell where one
    ends and the next one begins"). In B's Library and in Waiting a tea is one

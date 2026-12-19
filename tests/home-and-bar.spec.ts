@@ -129,9 +129,9 @@ test('the phone menu: today\'s rows, or the short list with the new bar', async 
   await page.getByTestId('bottom-tab-bar').getByRole('button', { name: 'Menu' }).click();
   const menu = page.getByTestId('site-menu');
   await expect(menu).toBeVisible();
-  const rows = barOn() ? ['Open a tea space', 'Cart', 'About'] : ['Sessions', 'People', 'Places', 'Tea Wisdom', 'Cart', 'About'];
+  const rows = barOn() ? ['Open a tea space', 'Cart', 'About'] : ['Tables', 'People', 'Places', 'Tea Wisdom', 'Cart', 'About'];
   for (const row of rows) await expect(menu.getByText(row, { exact: true })).toBeVisible();
-  if (barOn()) for (const gone of ['Sessions', 'People', 'Places', 'Tea Wisdom']) await expect(menu.getByText(gone, { exact: true })).toHaveCount(0);
+  if (barOn()) for (const gone of ['Tables', 'People', 'Places', 'Tea Wisdom']) await expect(menu.getByText(gone, { exact: true })).toHaveCount(0);
   await noHorizontalOverflow(page, 'menu');
 });
 
@@ -199,9 +199,12 @@ test('old Craft addresses open where each piece went', async ({ page }) => {
 });
 
 test('old addresses keep working', async ({ page }) => {
-  for (const path of ['/advise', '/tea-houses', '/spaces', '/find-a-table', '/people', '/events', '/wisdom', '/wisdom/glossary']) {
+  for (const path of ['/advise', '/tea-houses', '/people', '/events', '/wisdom', '/wisdom/glossary']) {
     await page.goto(path);
     await expect(page).toHaveURL(new RegExp(`${path.replace(/\//g, '\\/')}(\\?.*)?$`));
     await expect(page.getByRole('heading', { name: '404', exact: true })).toHaveCount(0);
   }
+  // The old Places page is retired into Tea spaces (Adrian, 2026-12-16).
+  await page.goto('/spaces');
+  await expect(page).toHaveURL(/\/tea-houses(\?.*)?$/);
 });

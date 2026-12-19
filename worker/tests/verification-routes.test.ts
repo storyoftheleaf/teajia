@@ -12,6 +12,13 @@ class VerificationDb {
     const statement = {
       bind: (...input: any[]) => { values = input; return statement; },
       first: async () => {
+        // One guess is counted before the code is compared (spendCodeAttempt).
+        if (normalized.startsWith('update verification_challenges set failed_attempts')) {
+          const row = this.challenges.find(item => item.id === values[0] && !item.consumed_at && item.failed_attempts < 3);
+          if (!row) return null;
+          row.failed_attempts += 1;
+          return { failed_attempts: row.failed_attempts };
+        }
         if (normalized.includes('from verification_challenges')) return this.challenges.filter(row => row.contact_normalized === values[0] && row.purpose === values[1]).sort((a, b) => b.created_at.localeCompare(a.created_at))[0] || null;
         if (normalized.includes('from users where lower(email)')) return values[0] === this.user.email ? { ...this.user, session_version: 0 } : null;
         if (normalized.includes('select session_version from users where id')) return { session_version: 0 };
@@ -33,14 +40,8 @@ class VerificationDb {
           this.challenges.push({ id: values[0], contact_normalized: values[1], purpose: values[2], code_hash: values[3], expires_at: values[4], failed_attempts: 0, delivered_at: values[5], consumed_at: null, created_at: new Date().toISOString() });
           return { success: true, meta: { changes: 1 } };
         }
-        if (normalized.startsWith('update verification_challenges') && normalized.includes('failed_attempts = failed_attempts + 1')) {
-          const row = this.challenges.find(item => item.id === values[0] && !item.consumed_at);
-          if (!row) return { success: true, meta: { changes: 0 } };
-          row.failed_attempts += 1; if (row.failed_attempts >= 3) row.consumed_at = new Date().toISOString();
-          return { success: true, meta: { changes: 1 } };
-        }
         if (normalized.startsWith('update verification_challenges') && normalized.includes('set consumed_at')) {
-          const row = this.challenges.find(item => item.id === values[0] && !item.consumed_at && item.code_hash === values[1] && new Date(item.expires_at) > new Date() && item.failed_attempts < 3);
+          const row = this.challenges.find(item => item.id === values[0] && !item.consumed_at);
           if (!row) return { success: true, meta: { changes: 0 } }; row.consumed_at = new Date().toISOString(); return { success: true, meta: { changes: 1 } };
         }
         return { success: true, meta: { changes: 0 } };

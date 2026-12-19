@@ -13,6 +13,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { claimImpact } from '../tea-reference-markdown/lib/claim-impact.mjs';
 import { readJson, reviewItems } from './lib/review-items.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -29,6 +30,16 @@ const items = (await reviewItems(ROOT, { scopes, pages: args.pages ? new Set(arg
 const claimItems = items.filter(item => item.kind === 'claim');
 const entryItems = items.filter(item => item.kind === 'entry');
 const WENT_UP = args.mode === 'went-up';
+
+if (!WENT_UP && claimItems.length) {
+  const reference = path.join(ROOT, 'data', 'tea-reference');
+  const { claims } = await readJson(path.join(reference, 'claims.json'));
+  const claimIds = new Set(claimItems.map(item => item.key));
+  const impact = await claimImpact(claims.filter(claim => claimIds.has(claim.claim_id)), path.join(reference, 'entries'));
+  for (const item of claimItems) {
+    item.dependentEntries = impact.get(item.key).map(({ title, revisions }) => ({ title, revisions }));
+  }
+}
 
 const run = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, '');
 const data = { run, wentUp: WENT_UP, items: [...claimItems, ...entryItems] };
@@ -114,6 +125,15 @@ textarea{font:inherit;width:100%;box-sizing:border-box;min-height:64px;padding:8
         const s = el('p', { class: 'src' }); s.append('Sources: '); if (!item.sources.length) s.append('trade knowledge, no citation');
         item.sources.forEach((src, i) => { if (i) s.append('; '); if (src.url) { const a = el('a', { href: src.url, target: '_blank', rel: 'noopener' }, src.title || src.publisher); s.append(a); } else s.append(src.title || src.publisher); });
         box.append(s);
+        if (item.dependentEntries?.length) {
+          const impact = el('p', { class: 'before' });
+          const entries = item.dependentEntries.map(entry => {
+            const revisions = entry.revisions.map(rev => rev === null ? 'unpinned' : 'rev ' + rev).join(', ');
+            return entry.title + ' (' + revisions + ')';
+          });
+          impact.append(el('b', {}, 'Approved tea entries using this claim: '), entries.join(', '));
+          box.append(impact);
+        }
       } else {
         if (item.label) box.append(el('p', { class: 'sec' }, item.label));
         item.paragraphs.forEach(t => box.append(withTerms(t)));

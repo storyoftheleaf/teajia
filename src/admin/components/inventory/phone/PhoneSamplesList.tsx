@@ -1,3 +1,4 @@
+import '../../../../styles/manage-rooms.css';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown, ChevronRight, X as XIcon } from 'lucide-react';
 import { api } from '../../../../lib/api';

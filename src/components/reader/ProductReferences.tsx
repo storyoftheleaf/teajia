@@ -118,10 +118,11 @@ export function ProductReferenceList({ label, references, className = '', client
       <ul className="space-y-1.5">
         {references.map(({ id, name, detail, href }) => {
           const props = {
+            'data-glide': true,
             onClick: (event: React.MouseEvent) => event.stopPropagation(),
             className: 'tap-target group inline-flex max-w-full flex-wrap items-baseline gap-x-2 font-serif text-ui-13 leading-snug text-tea-text hover:text-tea-gold transition-colors',
             children: <>
-              <span className="min-w-0 max-w-full break-words italic">{name}</span>
+              <span className="min-w-0 max-w-full break-words italic" data-glide="title">{name}</span>
               {detail && (
                 <>
                   <span className="text-tea-text-dim">&middot;</span>

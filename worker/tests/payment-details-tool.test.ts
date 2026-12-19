@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { SqliteD1 } from './helpers/sqliteD1';
-import { maskDigits, paymentDetailsTools } from '../src/mcpTools/paymentDetails';
+import { maskDigits, payLinkGap, paymentDetailsTools } from '../src/mcpTools/paymentDetails';
 import type { ToolAuth, ToolEnv } from '../src/mcpTools/registry';
 
 /** The profile's paste box as an agent tool: own profile only, numbers kept out of previews and tickets. */
@@ -68,6 +68,21 @@ describe('set_my_payment_details', () => {
   it('needs the caller\'s own profile', async () => {
     const { env } = setup();
     expect(await call(env, { details: PASTE }, auth('u2'))).toMatchObject({ error: 'profile_required' });
+  });
+
+  it('says the page must be published when it is not, and names what is missing', async () => {
+    const { db, env } = setup();
+    expect(await payLinkGap(env, 'u1')).toBe('No pay link yet: save payment details with set_my_payment_details.');
+    db.exec("UPDATE contributors SET is_published = 0 WHERE id = 'c1'");
+    expect(await payLinkGap(env, 'u1')).toBe('Publish your page so the pay link can open.');
+    const preview = await call(env, { details: PASTE, label: 'Wise' });
+    const done = await call(env, { details: PASTE, label: 'Wise', confirm: preview.confirmation_token });
+    expect(done.pay_links_open).toBe(false);
+    expect(done.note).toContain('Publish your page');
+    expect(await payLinkGap(env, 'u1')).toBe('Publish your page so the pay link can open.');
+    db.exec("UPDATE contributors SET is_published = 1 WHERE id = 'c1'");
+    expect(await payLinkGap(env, 'u1')).toBeNull();
+    expect(await payLinkGap(env, 'u2')).toMatch(/make your profile first/);
   });
 
   it('masks long digit runs only', () => {

@@ -57,6 +57,37 @@ export function agreedItemForDisplay(item: AgreedOrderItem) {
   };
 }
 
+/**
+ * The saved order's lines for the receipt, each joined to the basket line it
+ * came from.
+ *
+ * The shop answers with what it saved: its own price for each line, and a name
+ * that carries the pack in brackets ("Ya Bao Cake (50 g)") for the invoice. The
+ * receipt and the WhatsApp message state the pack themselves, so the basket's
+ * plain name is kept. Each basket line is claimed once: 2 x 25 g and one 50 g
+ * of the same tea weigh the same, and matching on tea and weight alone gave
+ * both saved lines the first line's packing.
+ */
+export function receiptItems<T extends { id: string; name: string; quantityGrams: number; variant?: string; packGrams?: number; packs?: number }>(
+  basket: readonly T[],
+  saved: readonly AgreedOrderItem[],
+) {
+  const unclaimed = [...basket];
+  const sameLine = (item: T, line: AgreedOrderItem) => item.id === line.product_id && item.quantityGrams === Number(line.quantity);
+  // The saved name ends with the pack it was priced at, which tells two lines of one weight apart.
+  const samePack = (item: T, line: AgreedOrderItem) => {
+    const size = item.packGrams ?? item.quantityGrams;
+    return new RegExp(`\\(${(item.packs ?? 1) > 1 ? `${item.packs} × ` : ''}${size} (g|pcs)\\)$`).test(line.name);
+  };
+  return saved.map(line => {
+    const exact = unclaimed.findIndex(item => sameLine(item, line) && samePack(item, line));
+    const at = exact >= 0 ? exact : unclaimed.findIndex(item => sameLine(item, line));
+    const original = at >= 0 ? unclaimed.splice(at, 1)[0] : undefined;
+    const agreed = agreedItemForDisplay(line);
+    return { ...original, ...agreed, name: original?.name ?? agreed.name, variant: original?.variant || '' };
+  });
+}
+
 /** Original intent remains evidence; the accepted invoice is what is sold. */
 export function orderDisplayItems(inquiry: {
   items_json?: string;

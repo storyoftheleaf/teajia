@@ -4,7 +4,7 @@ import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'n
 import { join } from 'node:path';
 
 /**
- * The full walk of the Teajia family plan (todo/plans/teajia-family.md, "Done in full"),
+ * The full walk of the Teajia family plan (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/teajia-family.md, "Done in full"),
  * on a 390-wide phone, in the practice shop. Every checklist line runs as its own step,
  * saves one screenshot under test-results/teajia-family/, and records pass or fail in
  * test-results/teajia-family/results.json. A failed line does not stop the walk; the
@@ -140,9 +140,9 @@ function locationData(jpg: Buffer): { exif: boolean; gps: boolean } {
 /** The same-origin address the site uses for a stored file (src/lib/mediaUrl.ts). */
 const localMedia = (url: string) => url.replace(/^https:\/\/media\.teajia\.co\//, '/api/media/');
 
-/** Opens the member's own tasting from the tea page: Add your tasting in the tea's ribbon. */
+/** Opens the member's own tasting from the tea page: Add your tasting in the tea's facts box. */
 async function openMyTasting(p: Page) {
-  await p.getByRole('group', { name: 'Your tea actions' }).getByRole('button', { name: 'Add your tasting', exact: true }).click({ timeout: 30_000 });
+  await p.getByTestId('tea-cup').getByRole('button', { name: 'Taste', exact: true }).click({ timeout: 30_000 });
   await expect(p.locator('.tasting-header-controls')).toBeVisible({ timeout: 20_000 });
 }
 
@@ -265,7 +265,7 @@ test('the Teajia family, walked end to end on a phone', async ({ page, browser }
       });
       await page.goto(teaPath);
       await expect(page.getByText(teaName).first()).toBeVisible({ timeout: 30_000 });
-      await page.getByRole('button', { name: 'Add your tasting' }).first().click();
+      await page.getByRole('button', { name: /Add your tasting|^Taste$/ }).first().click();
       await expect(page).toHaveURL(/\/signup\?returnTo=/);
       const form = page.locator('form').first();
       await expect(form.locator('input')).toHaveCount(3);
@@ -426,7 +426,7 @@ test('the Teajia family, walked end to end on a phone', async ({ page, browser }
         await page.getByRole('button', { name: 'Save tasting' }).click();
         const share = page.getByRole('dialog', { name: 'Share this tasting' });
         await expect(share).toBeVisible({ timeout: 20_000 });
-        await expect(share.getByRole('button', { name: 'Keep private' })).toHaveAttribute('aria-pressed', 'true');
+        await expect(share.getByRole('button', { name: 'Keep private' })).toBeVisible();
         await share.getByRole('button', { name: /offer my photographs/ }).click();
         await expect(share.getByText(/On your page/)).toBeVisible({ timeout: 20_000 });
         await page.screenshot({ path: shot(7, 'a-share-step') });

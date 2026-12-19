@@ -6,6 +6,7 @@ import { SearchBox } from './SearchBox';
 import { PublicLink, WisdomDetailPanel, WisdomPanelNav, WisdomRoving } from './WisdomDetailPanel';
 import type { WisdomUsage } from './usage';
 import { nodeTypeForHolding, type WisdomNodeIdentity } from './relations';
+import { isTyping } from '../../../lib/shortcuts';
 import {
   ALL_FOLDED,
   AT_BLOCK,
@@ -791,8 +792,7 @@ export const WisdomBrowser: React.FC<Props> = ({
     if (!selected) return;
     const handler = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
-      const typing = !!target && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
-      if (typing) return;
+      if (isTyping(target)) return;
       if (target?.closest('[data-wisdom-roving]')) return;
       if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') { step(-1); event.preventDefault(); }
       else if (event.key === 'ArrowDown' || event.key === 'ArrowRight') { step(1); event.preventDefault(); }

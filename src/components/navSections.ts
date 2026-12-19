@@ -73,7 +73,7 @@ export function teaSpacesDoor(): string | null {
 }
 
 const READ_LIGHTS = ['/read', '/article', '/craft', '/learn', '/wisdom', '/magazine'] as const;
-const TABLE_LIGHTS = ['/tea-table', '/tea-feed', '/events', '/event', '/people', '/sits', '/session', '/tea-houses', '/spaces', '/find-a-table'] as const;
+const TABLE_LIGHTS = ['/tea-table', '/tea-feed', '/events', '/event', '/people', '/sits', '/session', '/tea-houses', '/spaces'] as const;
 const OFFERINGS_LIGHTS = [OFFERINGS_PATH, '/start', '/advise', '/consult', '/for-your-space', '/store-launch-playbook', '/discover'] as const;
 
 function launchFour(): readonly BarSection[] {
@@ -97,16 +97,18 @@ function under(pathname: string, prefix: string): boolean {
 /**
  * A tea opened from a shared link (an invoice sheet or a collection, with
  * ?tea=) is the shop's own tea page, so the bar lights Shop there, exactly as
- * it does in the shop (Adrian, 2026-11-27).
+ * it does in the shop (Adrian, 2026-11-27). An invoice or pay page is the
+ * shop's too, whether or not a tea is open on it: it lights Shop, not Tea
+ * table, although its address sits under /people (Adrian, 2026-12-16).
  */
-function linkTeaOpen(pathname: string, search: string): boolean {
-  if (!new URLSearchParams(search).get('tea')) return false;
-  return under(pathname, '/c') || /^\/people\/[^/]+\/pay\/?$/.test(pathname);
+function shopOverLink(pathname: string, search: string): boolean {
+  if (/^\/people\/[^/]+\/pay\/?$/.test(pathname)) return true;
+  return Boolean(new URLSearchParams(search).get('tea')) && under(pathname, '/c');
 }
 
 /** Whether a word is lit at this address. */
 export function barSectionActive(item: BarSection, pathname: string, activeSection: Section, search = ''): boolean {
-  if (linkTeaOpen(pathname, search)) return item.id === 'shop';
+  if (shopOverLink(pathname, search)) return item.id === 'shop';
   if (item.lights) return item.lights.some(prefix => under(pathname, prefix));
   if (item.path) return pathname.startsWith(item.path);
   return activeSection === item.section;

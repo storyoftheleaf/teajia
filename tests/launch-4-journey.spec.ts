@@ -373,7 +373,7 @@ function hostJourneys() {
       expect(changes).toEqual(['PUT', 'DELETE']);
       await page.goForward();
       await expect(page).toHaveURL(/\/tea-table$/);
-      await expect(page.getByTestId('tea-table-empty')).toBeVisible();
+      await expect(page.getByTestId('tea-table-empty')).toHaveCount(0);
       await expect(piece).toHaveCount(0);
       await audit(page, 'Host: read the Tea Table after withdrawal');
     });

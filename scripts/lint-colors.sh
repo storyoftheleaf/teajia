@@ -87,7 +87,7 @@ fi
 #    Excluded by path, the regex can't see JSX conditionals, so these documented
 #    cases would false-positive forever:
 #      - Active-tab underlines toggled via ternaries (COLOR_RULES allows gold on
-#        active state): TeaInventory, TaxonomyChipPicker, EventForm/BasicInfoSection,
+#        active state): TeaInventory, EventForm/BasicInfoSection,
 #        EventForm/CreateWizard, PlatformAccessView, TeaCompass capture-option tabs.
 #      - Intentional gold-emphasis surfaces (badge-like, not dividers):
 #        GlobalSearch header, AdminApp impersonation banner.
@@ -97,7 +97,6 @@ fi
 GOLD_DIVIDER_VIOLATIONS=$(grep -rn --include='*.tsx' --include='*.ts' \
   -P '(?<!focus:)(?<!hover:)(?<!active:)border-(t|b) border-tea-gold' "$SRC_DIR" 2>/dev/null \
   | grep -v 'src/components/TeaInventory.tsx' \
-  | grep -v 'src/admin/components/tasting/TaxonomyChipPicker.tsx' \
   | grep -v 'src/admin/components/EventForm/sections/BasicInfoSection.tsx' \
   | grep -v 'src/admin/components/EventForm/CreateWizard.tsx' \
   | grep -v 'src/admin/views/PlatformAccessView.tsx' \

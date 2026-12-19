@@ -1,3 +1,4 @@
+import '../../../styles/manage-rooms.css';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { refreshCommerceQueries } from '../../../lib/refreshCommerce';

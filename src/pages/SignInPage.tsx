@@ -7,6 +7,7 @@ import { authPagePath, authReturnTo } from '../lib/authNavigation';
 import {
   clearSitOAuthReturn, holdSitOAuthReturn, readSitOAuthReturn, readSitSignInReturn, sitOAuthReturn,
 } from '../lib/sitSignInReturn';
+import { googleSignInHref } from '../lib/googleSignInNonce';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import { useHeldTitle } from '../hooks/useHeldTitle';
 import { clearInvoiceJoinReturn, invoiceJoinReturn, keepTeaserFor } from '../lib/keepTeaser';
@@ -14,6 +15,7 @@ import { KeepTeaserHead } from '../components/auth/KeepTeaserHead';
 import { SIGNUP_EMAIL_CONSENT_LABEL } from '../lib/emailConsent';
 import { emailConsentApi, holdSignupEmailConsent, useSignupEmailConsent } from '../lib/emailConsentApi';
 import { EmailConsentBox } from '../components/shared/EmailConsentBox';
+import { GoogleDoor } from '../components/auth/GoogleDoor';
 
 const inputClass = "w-full bg-tea-surface border border-tea-border rounded-md min-h-tap px-3 py-2 text-ui-16 text-tea-text focus:border-tea-gold focus:ring-2 focus:ring-tea-gold/30 focus:outline-none transition-colors placeholder-tea-text-dim";
 const labelClass = `${TYPOGRAPHY_CLASSES.label} block text-tea-text-sec mb-1`;
@@ -48,11 +50,18 @@ export default function SignInPage() {
   const [password, setPassword] = useState('');
   const [code, setCode] = useState('');
   const [codeSent, setCodeSent] = useState(false);
-  // Sent here by an invoice's "Log in to save": the page shows the teas, and
+  // Sent here by an invoice's "Log in to keep": the page shows the teas, and
   // starts on the emailed code, which signs in a returning person and makes
   // the account for a new one, with one box and no password.
   const [keeping] = useState(() => keepTeaserFor(destination));
-  const [passwordMode, setPasswordMode] = useState(!keeping);
+  const [passwordMode, setPasswordMode] = useState(!keeping && searchParams.get('method') !== 'code');
+  // How the page picks between the two (Adrian, 2026-12-16). It opens on the
+  // password from a plain sign-in and on the emailed code from Keep or
+  // ?method=code. On the code side the first press asks the worker "password
+  // first": an address that already has a password gets the password box and
+  // no email, with "Email me a code instead" under it; any other address is
+  // sent its code at once, as before.
+  const [passwordOffered, setPasswordOffered] = useState(false);
   // A newcomer from an invoice joins here, so the sign-up box comes with them.
   const emailUpdates = useSignupEmailConsent();
   const [showPassword, setShowPassword] = useState(false);
@@ -124,7 +133,7 @@ export default function SignInPage() {
     }
   };
 
-  const handleCodeRequest = async (e?: React.FormEvent<HTMLFormElement>) => {
+  const handleCodeRequest = async (e?: React.FormEvent<HTMLFormElement>, codeOnly = false) => {
     e?.preventDefault();
     if (inFlight.current) return;
     const contact = e ? submitted(e).identifier : identifier.trim();
@@ -134,8 +143,13 @@ export default function SignInPage() {
     setRequestRetryable(false);
     setLoading(true);
     try {
-      await api.verify.requestCode(contact, 'signin');
-      setCodeSent(true);
+      const answer = await api.verify.requestCode(contact, 'signin', { passwordFirst: !codeOnly && !passwordOffered });
+      if (answer?.password === true) {
+        setPasswordOffered(true);
+        setPasswordMode(true);
+      } else {
+        setCodeSent(true);
+      }
     } catch (err: unknown) {
       const message = (err as Error)?.message || 'Could not send code. Try again.';
       // Not configured is permanent until the shop sets up email, so the
@@ -167,8 +181,8 @@ export default function SignInPage() {
   };
 
   return (
-    <div className="w-full max-w-sm mx-auto px-5 pt-6 sm:pt-10 pb-nav-gap">
-      {keeping ? <KeepTeaserHead keeping={keeping} className="mb-5" /> : (
+    <div className={`w-full max-w-sm mx-auto px-5 ${keeping ? 'pt-4' : 'pt-6'} sm:pt-10 pb-nav-gap`}>
+      {keeping ? <KeepTeaserHead keeping={keeping} className="mb-3" /> : (
       <header className="mb-5">
         <h1 className={`${TYPOGRAPHY_CLASSES.h2} text-tea-text`}>Sign in</h1>
         <p className={`${TYPOGRAPHY_CLASSES.bodyLight} text-tea-text-sec mt-1`}>Welcome back.</p>
@@ -176,27 +190,20 @@ export default function SignInPage() {
       </header>
       )}
 
-      {keeping && <div className="mb-4" data-testid="signin-email-consent">
+      {keeping && <div className="mb-3" data-testid="signin-email-consent">
         <EmailConsentBox id="signin-email-updates" checked={emailUpdates.checked} onChange={emailUpdates.choose} label={SIGNUP_EMAIL_CONSENT_LABEL} />
       </div>}
 
-      <a
-        href={`${API_URL}/api/auth/google?return=${encodeURIComponent(authPagePath('signin', googleReturn))}`}
+      <GoogleDoor
+        href={googleSignInHref(`${API_URL}/api/auth/google?return=${encodeURIComponent(authPagePath('signin', googleReturn))}`)}
         onClick={() => {
           if (sitReturn) holdSitOAuthReturn(googleReturn, sitReturn);
           if (keeping) holdSignupEmailConsent(emailUpdates.checked);
         }}
-        className="flex min-h-tap w-full items-center justify-center gap-3 rounded-md border border-tea-border bg-tea-surface px-3 py-2 text-ui-14 text-tea-text transition-colors hover:bg-tea-elevated"
       >
-            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-              <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z" fill="#4285F4" />
-              <path d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z" fill="#34A853" />
-              <path d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z" fill="#FBBC05" />
-              <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 7.29C4.672 5.163 6.656 3.58 9 3.58z" fill="#EA4335" />
-            </svg>
         Continue with Google
-      </a>
-      <div className="my-4 flex items-center gap-3" aria-hidden="true">
+      </GoogleDoor>
+      <div className="my-2.5 flex items-center gap-3" aria-hidden="true">
         <div className="h-px flex-1 bg-tea-border" />
         <span className="text-ui-12 text-tea-text-dim">or</span>
         <div className="h-px flex-1 bg-tea-border" />
@@ -204,7 +211,8 @@ export default function SignInPage() {
 
       <form onSubmit={passwordMode ? handlePasswordSubmit : (codeSent ? handleCodeConfirm : handleCodeRequest)} className="space-y-3" aria-busy={loading}>
         <div>
-          <label className={labelClass} htmlFor="signin-identifier">{passwordMode ? 'Email or Username' : 'Email address'}</label>
+          {/* From Keep the box names itself, so the form stands one line shorter. */}
+          <label className={keeping ? 'sr-only' : labelClass} htmlFor="signin-identifier">{passwordMode && !passwordOffered ? 'Email or Username' : 'Email address'}</label>
           <input
             id="signin-identifier" name="identifier" type={passwordMode ? 'text' : 'email'}
             value={identifier}
@@ -212,20 +220,22 @@ export default function SignInPage() {
               setIdentifier(e.target.value);
               setError('');
               if (codeSent && !passwordMode) { setCodeSent(false); setCode(''); }
+              // Another address has not been asked about yet.
+              if (passwordOffered) { setPasswordOffered(false); setPasswordMode(false); setPassword(''); }
             }}
             autoComplete={passwordMode ? 'username' : 'email'} autoCapitalize="none" spellCheck={false}
-            className={inputClass} placeholder={passwordMode ? 'email or username' : 'you@example.com'} required
+            className={inputClass} placeholder={passwordMode && !passwordOffered ? 'email or username' : keeping ? 'Email address' : 'you@example.com'} required
             aria-invalid={Boolean(error)} aria-describedby={error ? 'signin-error' : undefined}
           />
         </div>
         {passwordMode && (
           <div>
-            <label className={labelClass} htmlFor="signin-password">Password</label>
+            <label className={labelClass} htmlFor="signin-password">{passwordOffered ? 'Your password for this email' : 'Password'}</label>
             <div className="relative">
               <input
                 id="signin-password" name="password" type={showPassword ? 'text' : 'password'} value={password}
                 onChange={e => { setPassword(e.target.value); setError(''); }}
-                className={`${inputClass} pr-12`} autoComplete="current-password" required
+                className={`${inputClass} pr-12`} autoComplete="current-password" required autoFocus={passwordOffered}
                 aria-invalid={Boolean(error)} aria-describedby={error ? 'signin-error' : undefined}
               />
               <button type="button" onClick={() => setShowPassword(v => !v)}
@@ -270,10 +280,13 @@ export default function SignInPage() {
       </form>
 
       <div className="flex flex-wrap items-center justify-between gap-x-3">
-        <button type="button" onClick={() => {
-          setPasswordMode(value => !value); setCodeSent(false); setCode(''); setError(''); setForgotOpen(false);
+        <button type="button" data-testid="signin-other-way" disabled={loading} onClick={() => {
+          setCodeSent(false); setCode(''); setError(''); setForgotOpen(false);
+          // Offered the password and wanting the code after all: send it now, to the address already typed.
+          if (passwordMode && passwordOffered) { setPasswordMode(false); void handleCodeRequest(undefined, true); return; }
+          setPasswordMode(value => !value);
         }} className="tap-target min-h-tap text-ui-13 text-tea-text-sec transition-colors hover:text-tea-text">
-          {passwordMode ? 'Use email code instead' : 'Use password instead'}
+          {passwordMode ? (passwordOffered ? 'Email me a code instead' : 'Use email code instead') : 'Use password instead'}
         </button>
         {passwordMode && (
           <button type="button" aria-expanded={forgotOpen} aria-controls="password-recovery" onClick={() => {
@@ -309,7 +322,8 @@ export default function SignInPage() {
           )}
         </section>
       )}
-      <div className="mt-3 border-t border-tea-border pt-2">
+      {/* From Keep the emailed code makes the account, so there is no second door to offer. */}
+      {!keeping && <div className="mt-3 border-t border-tea-border pt-2">
         <button type="button" onClick={() => {
           if (sitReturn) holdSitOAuthReturn(googleReturn, sitReturn);
           navigate(authPagePath('signup', googleReturn));
@@ -317,7 +331,7 @@ export default function SignInPage() {
           className="min-h-tap w-full text-center text-ui-13 text-tea-text-sec transition-colors hover:text-tea-text">
           New to Teajia? <span className="underline decoration-tea-border underline-offset-4">Create an account</span>
         </button>
-      </div>
+      </div>}
     </div>
   );
 }

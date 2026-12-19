@@ -12,7 +12,7 @@
 // is used until someone researches which is right. Read by listingFacts, so the shop,
 // the composer and the needs check all follow the one rule.
 import { findMarkById, matchNamedIn } from '../producers';
-import { GENERATED_TEA_REFERENCE_PAGES } from './generatedPages';
+import { GENERATED_TEA_REFERENCE_PAGES } from './wisdomData';
 
 export interface PlacementPage {
   id: string;
@@ -77,4 +77,17 @@ export function teaPlacement(
   ));
   if (conflict) return { conflict };
   return recordType === undefined ? {} : { type: recordType };
+}
+
+/**
+ * The grades a tea of this type can be given: the Wisdom Base's grade pages
+ * (leaf_grade) used across types (`any`) or under this type's family. A grade is
+ * picked from these, never typed (Adrian, 2026-12-15: "we're trying to categorize
+ * these ... not places that I can just type a random thing that won't match").
+ * A new grade is a new Wisdom page first. A tea of its own (`own`) is not a grade.
+ */
+export function gradeChoices<P extends PlacementPage>(type: string | null | undefined, pages: readonly P[]): P[] {
+  return pages.filter(page => page.kind === 'leaf_grade' && page.classOf && page.classOf !== 'own'
+    && (page.classOf === 'any' || (!!type && typesOfClass(page.classOf, pages).includes(type))))
+    .sort((a, b) => (a.classOf === 'any' ? 1 : 0) - (b.classOf === 'any' ? 1 : 0) || a.label.localeCompare(b.label));
 }

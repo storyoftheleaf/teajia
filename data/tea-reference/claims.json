@@ -773,6 +773,155 @@
       "withdrawn": null
     },
     {
+      "claim_id": "dancong:aged",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "phoenix mountain"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "dancong",
+          "cong",
+          "duck",
+          "ya"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "陈年",
+          "pinyin": "chénnián",
+          "gloss": "aged, kept for years"
+        },
+        {
+          "original": "陈香",
+          "pinyin": "chénxiāng",
+          "gloss": "aged aroma"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Chen nian, aged Dancong",
+          "text": "Chen nian, aged, on a Dancong means tea kept for years after it was made, not sold in its first season. Dancong is roasted well enough to keep. Over the years the high flower scent settles, the cup turns rounder and sweeter, and an aged aroma, chen xiang, comes in. How many years that takes is not agreed.",
+          "approved_at": "2026-12-15",
+          "reason": "Adrian, 2026-12-15 14:09 ('So far this is looking great') on the merged Dancong proof, thread Create a tea writing schema. From the Dancong thread's draft, trimmed: no keeping practice, no unsourced storage figures.",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "dancong:aged-why",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "phoenix mountain"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "dancong",
+          "cong",
+          "duck",
+          "ya"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "What the years change in oolong leaf: the 2021 storage study.",
+          "text": "A 2021 study measured the compounds in oolong kept for different lengths of time. As the years went on, most of the plain catechins fell, along with tannins, flavonols and amino acids, while fatty acids and organic acids rose; the gallated catechins and caffeine stayed much as they were. Less of what grips and dries the mouth, and a little more soft acidity, is what a drinker meets as a rounder, mellower cup.",
+          "approved_at": "2026-12-15",
+          "reason": "Adrian, 2026-12-15 14:09 ('So far this is looking great') on the merged Dancong proof, thread Create a tea writing schema. Molecules 2021 (Hong et al., PMC8658923) abstract: with storage time nongalloylated catechins, tannins, flavonols, amino acids declined; fatty and organic acids rose; galloylated catechins and caffeine stable.",
+          "evidence_ids": [
+            "EVIDENCE-8DF569B6E0A9823E2510894D"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "dancong:aged-tcm",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "phoenix mountain"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "dancong",
+          "cong",
+          "duck",
+          "ya"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "What Chinese medicine says of aged oolong",
+          "text": "Chinese medicine sorts tea by how it sits in the body, from cooling to warming, judged by long use rather than measured. By that tradition, roasting and years move an oolong toward the warm side, which is why aged oolong is the one reached for in the cold months.",
+          "approved_at": "2026-12-15",
+          "reason": "Adrian, 2026-12-15 14:09 ('So far this is looking great') on the merged Dancong proof, thread Create a tea writing schema. Told as the tradition of Chinese medicine (nature judged by long use, not measured), never as a finding.",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "dancong:notice-aged",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "phoenix mountain"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "dancong",
+          "cong",
+          "duck",
+          "ya"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "What people often notice in aged Dancong",
+          "text": "A smoother, rounder cup with less bite, a sweetness that stays, the flower scent quieter but still there under it, wood or dried fruit, and a deeper amber liquor.",
+          "approved_at": "2026-12-15",
+          "reason": "Adrian, 2026-12-15 14:09 ('So far this is looking great') on the merged Dancong proof, thread Create a tea writing schema. From the Dancong thread's draft.",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
       "claim_id": "dancong:aromas",
       "basis": "trade_knowledge",
       "axis": "type",
@@ -798,7 +947,7 @@
         }
       ],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -807,6 +956,114 @@
           "text": "Dancong is sorted and sold by its aroma type, named for a flower, fruit or spice the scent recalls. The scent comes from the bush and the making, not from anything added: an orchid or almond Dancong names a smell, not an ingredient. The trade speaks of the ten aroma types. Nine names turn up in every full list: Huangzhi, yellow sprig; Zhilan, orchid; Milan, honey orchid; Yulan, magnolia; Xingren, almond; Jianghua, ginger flower; Guihua, osmanthus; Yelai, night-blooming flower; and Rougui, cinnamon. The tenth is most often jasmine.",
           "approved_at": "2026-11-25",
           "reason": "Adrian approved the Phoenix Dancong kit 2026-11-25",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Phoenix Dancong style kit",
+          "text": "A Dancong's scent is named for the flower, fruit or spice it recalls, never for anything added: an orchid or almond Dancong names a smell, not an ingredient. The name describes the tea rather than defines it, since the scent itself comes from the strain, the slope and the making. The trade speaks of ten. Nine turn up in every full list: Huangzhi, yellow sprig; Zhilan, orchid; Milan, honey orchid; Yulan, magnolia; Xingren, almond; Jianghua, ginger flower; Guihua, osmanthus; Yelai, night-blooming flower; and Rougui, cinnamon. The tenth is most often jasmine.",
+          "approved_at": "2026-12-15",
+          "reason": "Adrian, 2026-12-15 14:09 ('So far this is looking great') on the merged Dancong proof, thread Create a tea writing schema. Rewritten: a scent is a descriptor, not how Dancong is sold (Adrian 13:32); the ten names unchanged.",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "dancong:aromas-why",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "phoenix mountain"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "dancong",
+          "cong",
+          "duck",
+          "ya"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 2,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Where a Dancong's flower scent comes from: the 2020 study of nine kinds.",
+          "text": "No flower is added. A 2020 study of nine kinds of Fenghuang Dancong found 122 aroma compounds in the leaf. Geraniol, nerol and dehydrolinalool, compounds also found in flowers, were among the main ones behind the scent, and linalool and its oxides ran through most of the teas. A handful, nerolidol and linalool oxide among them, did most to set one kind apart from another. So a Dancong's flower is the leaf's own chemistry, and each strain strikes its own balance.",
+          "approved_at": "2026-12-15",
+          "reason": "Adrian, 2026-12-15 14:09 ('So far this is looking great') on the merged Dancong proof, thread Create a tea writing schema. PLoS ONE 2020 (Li and Wang, PMC7751878) abstract: 122 volatiles in nine Dancong types; dehydrolinalool, geraniol, nerol main contributors; nerolidol, linalool oxide I among the differentiators.",
+          "evidence_ids": [
+            "EVIDENCE-6125650EFD16CABA18B3079F",
+            "EVIDENCE-43C5F1CC0FAA92D15191D6DA",
+            "EVIDENCE-F6B9286F104BA6D873C991F0"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Where a Dancong's flower scent comes from: the 2020 study of nine kinds.",
+          "text": "In a 2020 study of nine kinds of Fenghuang Dancong, some aroma compounds ran through most of the teas, and a handful did most to set one kind apart from another. So a Dancong's flower is the leaf's own chemistry, and each strain strikes its own balance.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
+          "evidence_ids": [
+            "EVIDENCE-6125650EFD16CABA18B3079F",
+            "EVIDENCE-43C5F1CC0FAA92D15191D6DA",
+            "EVIDENCE-F6B9286F104BA6D873C991F0"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "dancong:zhi-lan-xiang",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Oolong",
+        "origin_includes": [
+          "phoenix mountain"
+        ],
+        "name_includes": [
+          "zhi",
+          "lan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "芝兰香",
+          "pinyin": "zhīlánxiāng",
+          "gloss": "orchid aroma"
+        },
+        {
+          "original": "八仙",
+          "pinyin": "bāxiān",
+          "gloss": "eight immortals"
+        },
+        {
+          "original": "鸡笼刊",
+          "pinyin": "jīlóngkān",
+          "gloss": "chicken-coop cover"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Zhi Lan Xiang, the orchid scent of Dancong",
+          "text": "Zhi Lan Xiang, orchid fragrance, is one of the ten scents and one of the most praised: likened to wild orchid, quiet, clear and long rather than loud. Ba Xian, eight immortals, is the strain most often named for it. Other strains share the scent under their own names, among them Jilong Kan, chicken coop, named for the shape of its old tree.",
+          "approved_at": "2026-12-15",
+          "reason": "Adrian, 2026-12-15 14:09 ('So far this is looking great') on the merged Dancong proof, thread Create a tea writing schema. From the Dancong thread's draft; 'line' made 'strain', aroma type said as scent; Jilong Kan as a Zhi Lan Xiang strain per the Chaozhou standard T/CZTTBZ 002-2021.",
           "evidence_ids": []
         }
       ],
@@ -1092,6 +1349,46 @@
           "text": "Dancong means single bush: the leaf of one bush picked and made on its own, never mixed with others. The bushes are chosen from the old Phoenix Shuixian plants of the mountain. Today a named Dancong is mostly grown from cuttings or grafts of a chosen bush, so one name no longer means one tree, though some very old trees are still made on their own.",
           "approved_at": "2026-11-25",
           "reason": "Adrian approved the Phoenix Dancong kit 2026-11-25",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "dancong:mother-tree",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "phoenix mountain"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "dancong",
+          "cong",
+          "duck",
+          "ya"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "母树",
+          "pinyin": "mǔshù",
+          "gloss": "mother tree"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Mu shu, mother tree",
+          "text": "Mu shu, mother tree, is the original tree a Dancong strain was taken from. Since most named Dancong today grows from cuttings or grafts of one chosen tree, a whole grove can share one mother, and the word says the leaf came from that first tree rather than from its younger offspring. A mother tree gives little leaf, which is why the word is prized.",
+          "approved_at": "2026-12-15",
+          "reason": "Adrian, 2026-12-15 14:09 ('So far this is looking great') on the merged Dancong proof, thread Create a tea writing schema. From the Dancong thread's draft; restates dancong:name and phoenix-mountain:old-trees (little leaf, younger offspring).",
           "evidence_ids": []
         }
       ],
@@ -5895,7 +6192,7 @@
       "attribution": null,
       "terms": [],
       "status": "approved",
-      "current_rev": 1,
+      "current_rev": 2,
       "revisions": [
         {
           "rev": 1,
@@ -5904,6 +6201,15 @@
           "text": "Before 1949, pu’er already reached Hong Kong and Guangzhou red in the cup. Leaf was packed damp into bamboo baskets, the caravan journey could take a year, and merchants kept the tea for years more before selling it. When faster transport brought fresher tea in the 1950s, those drinkers missed the old taste, and the trade set out to hurry it. In Macau and Hong Kong, Lu Zhuxun sprinkled leaf with water to speed its change. From 1959 the Guangdong tea company in Guangzhou developed a faster fermentation, often blending Yunnan leaf with Guangdong leaf. Yunnan had its own beginnings too: dampening leaf for its pressed jin cha, and in 1958 a steam method at Xiaguan that cut fermentation to about fifteen days.",
           "approved_at": "2026-11-23",
           "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Trade history before 1973",
+          "text": "Before 1949, pu’er already reached Hong Kong and Guangzhou red in the cup: the caravan journey could take a year, and merchants kept the tea for years more. When faster transport brought fresher tea in the 1950s, those drinkers missed the old taste. In Macau and Hong Kong, Lu Zhuxun sprinkled leaf with water to speed its change. From 1959 the Guangdong tea company in Guangzhou developed a faster fermentation, often blending Yunnan leaf with Guangdong leaf. Yunnan had its own beginnings too, and in 1958 a steam method at Xiaguan cut fermentation to about fifteen days.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
           "evidence_ids": []
         }
       ],
@@ -10501,6 +10807,35 @@
       "withdrawn": null
     },
     {
+      "claim_id": "phoenix-mountain:mist-and-climate-why",
+      "basis": "trade_knowledge",
+      "axis": "place",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "phoenix mountain"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "What mist and soft light do to tea leaf",
+          "text": "Soft light works on tea the way a grower's shade cloth does. In a 2022 shading trial, leaf grown under 85 and 95% shade had more theanine, the amino acid behind a brothy sweetness, and fewer of the catechins behind bitterness. Cloud on a high slope cuts the light the same way, and cool nights slow the growth further.",
+          "approved_at": "2026-12-15",
+          "reason": "Adrian, 2026-12-15 14:09 ('So far this is looking great') on the merged Dancong proof. Chen et al., IJMS 2022 (PMC9696345) abstract: shading increased theanine and caffeine, decreased epicatechin and epigallocatechin. The cloud comparison is the page's own reasoning.",
+          "evidence_ids": [
+            "EVIDENCE-F4A21463550ECEE9BEDD388F"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
       "claim_id": "phoenix-mountain:wudong-and-villages",
       "basis": "trade_knowledge",
       "axis": "place",
@@ -11172,9 +11507,19 @@
           "gloss": "mark number; the trade word for a recipe code"
         }
       ],
-      "status": "draft",
-      "current_rev": null,
-      "revisions": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "7572",
+          "text": "7572 is a recipe mark, a four-digit number that names one blend of ripe pu’er first made by Menghai Tea Factory in the mid 1970s. It is the ripe recipe the trade names most often, and other ripe cakes are often described by how they compare with it. Buyers look for it because it stands for a plain, reliable idea of what ripe pu’er should be.",
+          "approved_at": "2026-12-17",
+          "reason": "Approved by Adrian in the writing thread, 2026-12-17 05:39 UTC (\"approve both of these\")",
+          "evidence_ids": []
+        }
+      ],
       "withdrawn": null
     },
     {
@@ -11187,9 +11532,19 @@
       },
       "attribution": null,
       "terms": [],
-      "status": "draft",
-      "current_rev": null,
-      "revisions": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "7572",
+          "text": "The digits are a code. The first two, 75, stand for 1975, the year the recipe was first made. The third, 7, is the leaf grade that makes up most of the blend, on a scale that runs from 1, the smallest buds, to 9, the largest leaves. The last, 2, is the factory code for Menghai. The same layout is used on other numbered recipes, which is why a ripe cake and its sheng companion can share the first two digits.",
+          "approved_at": "2026-12-17",
+          "reason": "Approved by Adrian in the writing thread, 2026-12-17 05:39 UTC (\"approve both of these\")",
+          "evidence_ids": []
+        }
+      ],
       "withdrawn": null
     },
     {
@@ -11202,9 +11557,19 @@
       },
       "attribution": null,
       "terms": [],
-      "status": "draft",
-      "current_rev": null,
-      "revisions": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "7572",
+          "text": "The 75 is the year of the recipe, not the year of the cake. A 7572 pressed in 2010 and one pressed in 2023 carry the same number, so the year of pressing has to come from the wrapper or the batch record. The number also does not say how old the tea is, how it was stored, or whether it is a good example of the recipe. Young cakes can still taste of piling, while well stored older ones have settled and softened, so two cakes with the same number can drink quite differently.",
+          "approved_at": "2026-12-17",
+          "reason": "Approved by Adrian in the writing thread, 2026-12-17 05:39 UTC (\"approve both of these\")",
+          "evidence_ids": []
+        }
+      ],
       "withdrawn": null
     },
     {
@@ -11217,9 +11582,19 @@
       },
       "attribution": null,
       "terms": [],
-      "status": "draft",
-      "current_rev": null,
-      "revisions": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "7572",
+          "text": "Although the number carries a leaf grade, 7572 is not a quality grade like Gong Ting. It names a whole blend, and the 7 describes the main body of the leaf, not how fine or valuable the tea is. A ripe tea of smaller leaf is not a better 7572, and a cake sold as 7572 shows the factory’s recipe, not a mark of rank.",
+          "approved_at": "2026-12-17",
+          "reason": "Approved by Adrian in the writing thread, 2026-12-17 05:39 UTC (\"approve both of these\")",
+          "evidence_ids": []
+        }
+      ],
       "withdrawn": null
     },
     {
@@ -15441,9 +15816,19 @@
           "gloss": "yellow label; a name taken from the label colour"
         }
       ],
-      "status": "draft",
-      "current_rev": null,
-      "revisions": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "yellow-label",
+          "text": "Yellow Label is a name taken from the colour of the label on a pu’er cake or its wrapper. It is not the mark of one maker. Cakes sold as yellow label come from different factories and different years, in both ripe and raw tea, and in several cake forms. The colour alone does not say who made the tea, what leaf went into it or how old it is. For those, the maker, the recipe number and the year on the wrapper are what to read.",
+          "approved_at": "2026-12-17",
+          "reason": "Approved by Adrian in the writing thread, 2026-12-17 05:39 UTC (\"approve both of these\")",
+          "evidence_ids": []
+        }
+      ],
       "withdrawn": null
     },
     {
@@ -16324,6 +16709,52 @@
       "withdrawn": null
     },
     {
+      "claim_id": "gushu:age-and-plantation-why",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "gushu"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "古树",
+          "pinyin": "gǔ shù",
+          "gloss": "old tree"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 2,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Why an old tree tastes different: the 2022 Lincang comparison of old gardens and plantations.",
+          "text": "A 2022 study in Lincang, Yunnan, compared tea leaf from gardens over 100 years old with leaf from modern plantations at five sites, Bingdao among them. The old gardens' leaf had more free amino acids, the compounds behind a brothy sweetness: 3.43% against 2.81%. Its ratio of tea polyphenols to free amino acids was lower, 9.08 against 10.74, and tea science reads a lower ratio as less bitter and sweeter. The old leaf also had more caffeine, and the old gardens' soil was richer. That is the chemistry under what drinkers say of gushu: fuller and sweeter.",
+          "approved_at": "2026-12-15",
+          "reason": "Adrian said push, 2026-12-15 10:17 (thread Create a tea writing schema). Every figure is in Yang et al., BMC Plant Biology 2022 (PMC9097118), abstract and Table 1: free amino acids 3.43% vs 2.81%, polyphenol to amino acid ratio 9.08 vs 10.74, more caffeine and richer soil in gardens over 100 years old at five Lincang sites. The closing line only joins that chemistry to what drinkers say.",
+          "evidence_ids": [
+            "EVIDENCE-D9D746804FE08026DAF5B0C6",
+            "EVIDENCE-5134300D72D15BB42CF00BBF"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Why an old tree tastes different: the 2022 Lincang comparison of old gardens and plantations.",
+          "text": "A 2022 study in Lincang, Yunnan, compared tea leaf from gardens over 100 years old with leaf from modern plantations at five sites, Bingdao among them. The old gardens' leaf had more free amino acids, the compounds behind a brothy sweetness, and a lower ratio of tea polyphenols to free amino acids, which tea science reads as less bitter and sweeter. The old leaf also had more caffeine, and the old gardens' soil was richer. That is the chemistry under what drinkers say of gushu: fuller and sweeter.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
+          "evidence_ids": [
+            "EVIDENCE-D9D746804FE08026DAF5B0C6",
+            "EVIDENCE-5134300D72D15BB42CF00BBF"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
       "claim_id": "gushu:why-valued",
       "basis": "trade_knowledge",
       "axis": "grade",
@@ -17117,6 +17548,42 @@
       "withdrawn": null
     },
     {
+      "claim_id": "wild:ye-fang",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "wild"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "野放",
+          "pinyin": "yěfàng",
+          "gloss": "let go wild; planted trees left untended"
+        },
+        {
+          "original": "野生",
+          "pinyin": "yěshēng",
+          "gloss": "wild"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Ye fang on a wild tea's label",
+          "text": "Some bags say ye fang, “let go wild.” It names tea trees that people planted and then left untended for years, with grasses growing up between them. It is not ye sheng, which is tea from trees that came up on their own in the forest, though in English both are often sold as wild.",
+          "approved_at": "2026-12-11",
+          "reason": "Adrian approved Wild Bulang Mountain 1990's write-up naming ye fang, 2026-12-11 (thread: Correct Wild Bulang 1990 to sheng)",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
       "claim_id": "shou:rice-scent",
       "basis": "sourced",
       "axis": "sensory_observation",
@@ -17145,6 +17612,1302 @@
           "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Every specific is in the research note: 2-AP as the scent of fragrant rice and pandan (agreed 4 of 4), its popcorn-like description from the 2-AP reviews, and the 2025 30-day pile study seeing it build up late as a main source of popcorn and roasted notes. The closing line only says the rice smell 'can' come from the pile, which is as far as the research goes, and 'with nothing added' keeps it apart from herb-scented sticky rice pu'er.",
           "evidence_ids": [
             "EVIDENCE-E9ADAA567C30C6A67C96FD7C"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "shou:rice-scent-why",
+      "basis": "sourced",
+      "axis": "sensory_observation",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Shou",
+        "grade": "sticky-rice"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "糯米香",
+          "pinyin": "nuòmǐ xiāng",
+          "gloss": "sticky rice scent"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Why ripe pu'er can smell of sticky rice: 2-acetyl-1-pyrroline and the pile.",
+          "text": "The smell is mostly one molecule, 2-acetyl-1-pyrroline, the main scent of fragrant rice, also found in pandan leaf and popcorn. It forms in the Maillard reaction, when 1-pyrroline, made from the amino acids proline and ornithine, meets the breakdown products of sugars under heat. A ripe pu’er pile is a warm, damp mass of leaf, and a 2025 study that followed one for 30 days found the compound building up in its later stages. So the rice scent can come from the pile with nothing added.",
+          "approved_at": "2026-12-15",
+          "reason": "Adrian said push, 2026-12-15 10:17 (thread Create a tea writing schema). The compound, its place in fragrant rice, pandan and popcorn, and its Maillard formation from proline- and ornithine-derived 1-pyrroline with sugar breakdown products are in the 2017 Food Chemistry review (PubMed 28490108); its late build-up in a 30-day ripe pile is in the 2025 Microorganisms study already cited on this page. The close says only 'can come from the pile'.",
+          "evidence_ids": [
+            "EVIDENCE-E9ADAA567C30C6A67C96FD7C",
+            "EVIDENCE-20D8F057FA95571426728745"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "dancong:mother-tree-history",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "phoenix mountain"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "dancong",
+          "cong",
+          "duck",
+          "ya"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "宋种",
+          "pinyin": "sòngzhǒng",
+          "gloss": "of the Song"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The Song Zhong legend and the mountain's old trees",
+          "text": "The mountain tells one story about its oldest trees. The last Song emperor, Zhao Bing, a boy fleeing the Mongols in 1278, is said to have come through Chaozhou thirsty and been revived by tea from a tree here, which he named Song Cha, Song tea; the trees grown from it were called Song Zhong, of the Song. The records put the boy at sea with his fleet, so it is a legend, but the name Song Zhong is still in use. More than 3,000 old tea trees stand on the mountain today, many of them 200 to 400 years old.",
+          "approved_at": "2026-12-15",
+          "reason": "Adrian, 2026-12-15 14:30 ('Okay, let's ship these') on the five chip kinds, thread Create a tea writing schema. History chip; legend told as legend (Rishi Tea), old-tree count from Wikipedia, Phoenix Mountain (Chaozhou).",
+          "evidence_ids": [
+            "EVIDENCE-79D84092FA38865C2B2573A5"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "bulang-mountain:known-for-why",
+      "basis": "sourced",
+      "axis": "place",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "bulang mountain"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 2,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Bitter and sweet, measured",
+          "text": "A 2019 study in the Journal of Zhejiang University Science B compared sun-dried pu'er from three kinds of old Bulang tree, Laomaner, Laobanzhang and other Bulang tea. Laomaner had the most polyphenols, 102.1 mg/g, and the least caffeine, 27.3 mg/g. Laobanzhang ran the other way, with 88.0 mg/g of polyphenols and 38.1 mg/g of caffeine. Within one mountain, the two compounds behind bitterness and astringency did not rise together.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Journal of Zhejiang University Science B 2019-07).",
+          "evidence_ids": [
+            "EVIDENCE-F5CE84937D82C1B1048C5DD3"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Bitter and sweet, measured",
+          "text": "A 2019 study in the Journal of Zhejiang University Science B compared sun-dried pu'er from three kinds of old Bulang tree, Laomaner, Laobanzhang and other Bulang tea. Laomaner had more polyphenols and less caffeine, and Laobanzhang ran the other way. Within one mountain, the two compounds behind bitterness and astringency did not rise together.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
+          "evidence_ids": [
+            "EVIDENCE-F5CE84937D82C1B1048C5DD3"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "dian-hong:making-why",
+      "basis": "sourced",
+      "axis": "process",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "yunnan"
+        ],
+        "type": "Red",
+        "name_any": [
+          "dian",
+          "dianhong"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "What the leaf does while it is made",
+          "text": "A 2024 study in Food Chemistry: X followed a large-leaf black tea, the assamica cultivar Yunkang 10, through withering and fermentation. Fragrant compounds such as linalool oxides, geraniol and methyl salicylate rose, giving rose and honey notes, while 80 grassy-smelling volatiles fell and 24 new compounds appeared. Catechins decreased, and theaflavins rose at first and then declined. The red leaf is a different chemistry from the green one it started as.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Food Chemistry: X 2024-10-16).",
+          "evidence_ids": [
+            "EVIDENCE-317F214DD9A6BCD69B41227D"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "greater-yiwu:history-history",
+      "basis": "trade_knowledge",
+      "axis": "place",
+      "listing_eligible": true,
+      "applies_when": {},
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The six mountains and a legend",
+          "text": "English Wikipedia lists the Six Great Tea Mountains as Gedeng, Yiwu, Mangzhi, Manzhuan, Yibang and Youle, and notes the list has been changed or given differently over time. A Qing record of Pu'er prefecture is said to explain the oldest names as six items Zhuge Liang left in the hills, a tale to be read as legend. It also says a large pumpkin-ribbed pressed shape was made for the Qing emperors from the best Yiwu leaf.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (English Wikipedia None, English Wikipedia None, English Wikipedia None).",
+          "evidence_ids": [
+            "EVIDENCE-6EBB4DA993E3F2B3D286DB5A"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "guangxi:hengzhou-jasmine-history",
+      "basis": "trade_knowledge",
+      "axis": "place",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "guangxi"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "China's jasmine capital",
+          "text": "Hengzhou is known in the tea trade and the press as China's capital of jasmine flowers. Chinese Wikipedia puts its jasmine tea at about 80 percent of China's output, the first in the country, and notes that it also scents tea made elsewhere into jasmine tea. Such shares move from year to year and with what is counted, so read it as a scale, not an exact figure.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source.",
+          "evidence_ids": [
+            "EVIDENCE-EF3E121D027FCC7AC43195AE"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "lapsang:smoke-why",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Red",
+        "origin_includes": [
+          "wuyi mountains"
+        ],
+        "name_any": [
+          "lapsang",
+          "zhengshan"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "What the pine smoke leaves behind",
+          "text": "A 2024 study in Food Chemistry: X made Souchong black tea with smoke added at different stages and compared it with traditional Lapsang. Guaiacol, nerolidol, beta-caryophyllene and alpha-terpineol, all known for woody or smoky smells, stood out in the traditional tea. Smoke added only at the drying stage, with a special fuel rod in place of pinewood, gave the same compounds at significantly lower levels and a softer smell. How much smoke a Lapsang carries is a matter of how and when it is made.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Food Chemistry: X 2024-12-29).",
+          "evidence_ids": [
+            "EVIDENCE-6B15F345472A3A63DF551D44"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "lincang:common-character-why",
+      "basis": "sourced",
+      "axis": "place",
+      "listing_eligible": true,
+      "applies_when": {},
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Does origin leave a mark?",
+          "text": "Lincang is a large place, and its origin does leave a mark. A 2024 study in Foods looked at 53 pu'er leaf samples from three Yunnan areas, Jinggu, Ning'er and Bangdong in Lincang, at three tree ages. Stable carbon and nitrogen isotopes and 25 elements differed with origin, and the area could be told apart every time using just six of them. Tree age mattered less. It measured chemistry, not taste, so it shows that origin is real, not what the tea tastes like.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Foods (MDPI) 2024-02-02, Foods (MDPI) 2024-02-02).",
+          "evidence_ids": [
+            "EVIDENCE-BE590F343000FA710CFB138B"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "liu-bao:making-factory-why",
+      "basis": "sourced",
+      "axis": "process",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "guangxi"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "liubao",
+          "liupao"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 2,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "What piling changes",
+          "text": "In a 2022 study of Liu Bao piling, Du Jinjie and colleagues sampled tea made with cold-water piling in Cangwu County as it fermented. Tea polyphenols, thearubigin (the red pigment of black tea), free amino acids and flavonoids fell, while theabrownin, a brown pigment, rose. The taste moved from strong and irritant to mellow and smooth. Theabrownin extracts from the 40 and 60 day samples also scavenged free radicals in the lab better than the 20 day sample.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source.",
+          "evidence_ids": [
+            "EVIDENCE-DDE65D2733D262E27C2F8FCC"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "What piling changes",
+          "text": "A 2022 study by Du Jinjie and colleagues sampled Liu Bao made with cold-water piling in Cangwu County as it fermented. Tea polyphenols and free amino acids fell while theabrownin, a brown pigment, rose, and the taste moved from strong and irritant to mellow and smooth.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
+          "evidence_ids": [
+            "EVIDENCE-DDE65D2733D262E27C2F8FCC"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "menghai-county:ripe-origins-history",
+      "basis": "trade_knowledge",
+      "axis": "place",
+      "listing_eligible": true,
+      "applies_when": {},
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "A factory before a name",
+          "text": "Sources disagree on dates. Chinese Wikipedia says the Fohai experimental tea factory, forerunner of Menghai Tea Factory, was founded in 1940, that wet-pile fermentation tests began in 1964 and a basic process was finished in 1966. English Wikipedia says Menghai and Kunming first developed wo dui, the wet piling, in 1973, with mass production of ripe tea from 1975. Either way, the work on ripe tea came decades after the factory began.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Chinese Wikipedia None, Chinese Wikipedia None, English Wikipedia None).",
+          "evidence_ids": [
+            "EVIDENCE-82D63DD77B6FB343677C886E"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "oolong:making-why",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Oolong"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "What shaking does",
+          "text": "A 2016 study in the Journal of Food and Drug Analysis followed an oolong through its rounds of shaking. After each shake the main catechins fell, then climbed back to their starting level before the next one. Aroma compounds such as trans-beta-ocimene and indole rose after the second or third shaking. The slow rhythm of shaking and rest leaves a measurable pattern in the leaf, not only a habit of the craft.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Journal of Food and Drug Analysis 2016-04-12).",
+          "evidence_ids": [
+            "EVIDENCE-741C62F27E911582672232EE"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "oolong:families-why",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Oolong"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Same making, different leaf",
+          "text": "A 2016 study in SpringerPlus compared oolong from Yunnan and Fujian. The two differed in sensory scores, caffeine and catechin content, which the authors take to mean the leaf itself was different. Yet their volatile aroma compounds were so alike that statistical analysis could not tell them apart, and they stood apart from green, black and pu'er. The authors read this as the same oolong making giving a consistent aroma from different leaves.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (SpringerPlus 2016-05-10).",
+          "evidence_ids": [
+            "EVIDENCE-B1FC216970CF4FDE25A6204A"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "red:common-impressions-mind",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Red"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Smelling black tea under pressure",
+          "text": "In a 2018 study in the Journal of Physiological Anthropology, 18 healthy young volunteers did a series of arithmetic tasks while smelling Darjeeling, Assam or plain warm water on separate days. After 30 minutes of the mental load, salivary chromogranin-A, a stress marker, was lower with either tea aroma than with water. It tested scent, not drinking, in a small group, so it says little about a cup. Still, the smell of tea alone changed a measured stress response.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Journal of Physiological Anthropology 2018-01-24).",
+          "evidence_ids": [
+            "EVIDENCE-927BE4C72A8A3672A0C5BF1A"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "shou:wet-piling-why",
+      "basis": "sourced",
+      "axis": "process",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Shou"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 2,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Who lives in the pile",
+          "text": "The pile is a living mass, and researchers have counted who is in it. A 2025 study in Microorganisms followed a pu'er pile across 15 time points and found Bacillus, a bacterium, and Aspergillus, a mould, among its dominant genera. Six strains isolated from the pile, mainly those two, broke down polysaccharides and proteins in the lab. A 2016 PLOS ONE study found fungal diversity drops and bacterial diversity rises during fermentation. Ripe pu'er is the work of a changing community.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Microorganisms 2025-08-08, PLoS ONE 2016-06-23).",
+          "evidence_ids": [
+            "EVIDENCE-99884FA18BB2DBEDA0E5C319"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Who lives in the pile",
+          "text": "A 2025 study in Microorganisms followed a pu'er pile across 15 time points and found Bacillus, a bacterium, and Aspergillus, a mould, among its dominant genera. Strains isolated from the pile, mainly those two, broke down polysaccharides and proteins in the lab. A 2016 PLOS ONE study found fungal diversity drops and bacterial diversity rises during fermentation.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
+          "evidence_ids": [
+            "EVIDENCE-99884FA18BB2DBEDA0E5C319"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "xishuangbanna-tea-mountains:living-culture-why",
+      "basis": "sourced",
+      "axis": "place",
+      "listing_eligible": true,
+      "applies_when": {},
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "What old tea gardens shelter",
+          "text": "Old tea gardens do ecological work. A 2023 study in the Journal of Ethnobiology and Ethnomedicine compared the ancient gardens of Jingmai, in neighbouring Lancang County just outside Xishuangbanna, with monoculture ones. The ancient gardens had 136 plant species to 29, and the study credits the Bulang and Dai peoples, who domesticated and managed these trees over generations, and their traditional care.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Journal of Ethnobiology and Ethnomedicine 2023-07-01, Journal of Ethnobiology and Ethnomedicine 2023-07-01).",
+          "evidence_ids": [
+            "EVIDENCE-073B9A7A812A56A935617AE9"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "ya-bao:caffeine-why",
+      "basis": "sourced",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "ya-bao"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 2,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Does the plant have caffeine?",
+          "text": "Buds of Camellia crassicolumna are reported to have no caffeine, but its leaf tells a different story. A 2022 study in Foods ran HPLC, a method that separates and measures a leaf's compounds, on 38 C. crassicolumna accessions from Wenshan, Yunnan. Caffeine and theobromine made up over 95% of its purine alkaloids, at 1.93% and 1.83% of leaf dry weight. That was leaf, from one site, not winter buds, so a bud may differ.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Foods (MDPI) 2022-02-22).",
+          "evidence_ids": [
+            "EVIDENCE-8450CC542F3495A70819B571"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Does the plant have caffeine?",
+          "text": "Buds of Camellia crassicolumna are reported to have no caffeine, but its leaf tells a different story. A 2022 study in Foods measured leaf from 38 C. crassicolumna accessions from Wenshan, Yunnan, and found caffeine at 1.93% of leaf dry weight. That was leaf, from one site, not winter buds, so a bud may differ.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
+          "evidence_ids": [
+            "EVIDENCE-8450CC542F3495A70819B571"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "yancha:roast-levels-why",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "wuyi mountains"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "yancha",
+          "rock",
+          "rougui",
+          "meizhan",
+          "pao",
+          "xian",
+          "zhuangyuan"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 2,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Roast and the smell of baking",
+          "text": "The nutty, toasted note of a roasted tea comes partly from Maillard reactions, the same browning between amino acids and sugars that colours bread crust. A 2024 study in Foods followed Qidan, a Wuyi cultivar, through roasting and detected 92 aroma-active compounds. Products of that browning, among them 2-methylbutanal, 3-methylbutanal and 2-methylpyrazine, rose as roasting time grew. Roast level on a label is partly a measure of how far that browning has gone.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Foods (MDPI) 2024-05-22).",
+          "evidence_ids": [
+            "EVIDENCE-138E6BF5CFCF951E4606F6BD"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Roast and the smell of baking",
+          "text": "The nutty, toasted note of a roasted tea comes partly from Maillard reactions, the same browning between amino acids and sugars that colours bread crust. A 2024 study in Foods followed Qidan, a Wuyi cultivar, through roasting and detected 92 aroma-active compounds. Products of that browning rose as roasting time grew. Roast level on a label is partly a measure of how far that browning has gone.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
+          "evidence_ids": [
+            "EVIDENCE-138E6BF5CFCF951E4606F6BD"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "yunnan:geographic-frame-why",
+      "basis": "sourced",
+      "axis": "place",
+      "listing_eligible": true,
+      "applies_when": {},
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Tea trees, read by their genes",
+          "text": "Yunnan's large-leaf tea, var. assamica, has been looked at closely by geneticists. A 2024 study in Plant Diversity read 16 DNA markers across 469 ancient trees from 26 Yunnan populations. The trees fell into three gene pools that matched where they grow, and the authors suggest Chinese Assam tea was domesticated separately in three of them: Puer, Lincang and Xishuangbanna. So the province's tea has more than one root.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Plant Diversity 2024-03).",
+          "evidence_ids": [
+            "EVIDENCE-BF6825EEF9857817ABCC9727"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "liu-bao:nanyang-trade-history",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "guangxi"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "liubao",
+          "liupao"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Tea for the tin mines",
+          "text": "Between about 1847 and 1880, the tin mines of Malaysia drew workers from Guangdong by the thousand. They brought Liu Bao with them to settle the stomach in the heat and damp of the mines, and because it tasted of home. Their thirst for it is what built Liu Bao's export trade.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
+          "evidence_ids": [
+            "EVIDENCE-4654BE661CDCCFC88C8A7FB1"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "dancong:history-tcm",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "phoenix mountain"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "dancong",
+          "cong",
+          "duck",
+          "ya"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "What the old Bird Beak tea was for",
+          "text": "On Phoenix Mountain people drank tea from the old Bird Beak trees as a remedy as much as a drink: to quench thirst, clear the head, help digestion, loosen phlegm and ease a cough.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
+          "evidence_ids": [
+            "EVIDENCE-80B9310848F6D1F14AFFF9A0"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "yancha:history-history",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "wuyi mountains"
+        ],
+        "type": "Oolong",
+        "name_any": [
+          "yancha",
+          "rock",
+          "rougui",
+          "meizhan",
+          "pao",
+          "xian",
+          "zhuangyuan"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "How Yuan Mei changed his mind",
+          "text": "In 1786 the poet Yuan Mei came to Wuyi disliking its tea, which he found tasted like medicine. The monks there served it in tiny cups from a tiny pot and had him smell it first, then sip slowly. He left a convert.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
+          "evidence_ids": [
+            "EVIDENCE-0AA5283DA3A51D05E51B2F93"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "lapsang:smoke-history",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Red",
+        "origin_includes": [
+          "wuyi mountains"
+        ],
+        "name_any": [
+          "lapsang",
+          "zhengshan"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Smoke by accident",
+          "text": "Homes in Tongmu were short of room, so tea was withered in the loft above the pine fires used for cooking and warmth. The smoke rose through the rafters into the leaf, and what began as necessity became the style.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
+          "evidence_ids": [
+            "EVIDENCE-F812DDAC3174A78AF144321F"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "bulang-mountain:people-thought",
+      "basis": "trade_knowledge",
+      "axis": "place",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "bulang mountain"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Pa'aileng's gift",
+          "text": "The Bulang tell of their ancestor Pa'aileng deciding what to leave his people. Cattle die and gold is spent, so he left them tea trees, which keep giving for generations.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
+          "evidence_ids": [
+            "EVIDENCE-3B8C8D072F8126D7337AEACF"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "sheng:common-impressions-mind",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Sheng"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Three mouths",
+          "text": "At Lao Man'e, a village known for very bitter tea, the advice is to sip. The Chinese character for tasting, pin, is written as three mouths: take one cup in several small sips and give the bitterness time to turn.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
+          "evidence_ids": [
+            "EVIDENCE-337B85578E607A076DBCB744"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "sheng:ageing-tcm",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Sheng"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 2,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "From cold to warm",
+          "text": "Chinese medicine counts young raw pu'er as cold and bitter. Years of slow change are said to turn that cold into a soft warmth, and well aged tea was at times kept as a medicine.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
+          "evidence_ids": [
+            "EVIDENCE-61BD2B0BE08E147F8A59453B"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "From cold to warm",
+          "text": "Chinese medicine counts young raw pu'er as cold and bitter. Years of slow change are said to turn that cold into a soft warmth.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
+          "evidence_ids": [
+            "EVIDENCE-61BD2B0BE08E147F8A59453B"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "dian-hong:history-history",
+      "basis": "trade_knowledge",
+      "axis": "process",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "yunnan"
+        ],
+        "type": "Red",
+        "name_any": [
+          "dian",
+          "dianhong"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The first batch to London",
+          "text": "In 1938 the first batch of Yunnan red tea went out through Hong Kong to London and sold at once for high prices. Dian Hong is a young style from a very old tea region.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
+          "evidence_ids": [
+            "EVIDENCE-08615F010F08D6430BF7ADA4"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "dian-hong:definition-tcm",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "yunnan"
+        ],
+        "type": "Red",
+        "name_any": [
+          "dian",
+          "dianhong"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Yang to pu'er's yin",
+          "text": "In Chinese medicine terms Dian Hong is yang: bright, warming and quick to move the qi. Aged pu'er from the same big-leaf trees is its yin partner, slower and softer.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
+          "evidence_ids": [
+            "EVIDENCE-A8A14A5B1D64363EB2E0F477"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "mother-tree:definition",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "mother-tree"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "母树",
+          "pinyin": "mǔshù",
+          "gloss": "mother tree"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "What mother tree means",
+          "text": "Mother tree, mu shu, is the first plant a line of tea was taken from. Many named teas are no longer grown from seed but from cuttings or grafts of one chosen plant, so a whole slope can share one mother. On a tea, the words say the leaf was picked from that first plant itself, not from its younger offspring.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian asked for every plant kind to have its own permanent Wisdom page, 2026-12-16 (thread: Create a tea writing schema)",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "mother-tree:where",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "mother-tree"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Where the word is used",
+          "text": "Two teas use it most. In Phoenix Dancong, each named strain goes back to one chosen bush on Phoenix Mountain, and a few of those first trees, some of them hundreds of years old, are still picked and made on their own. In Wuyi, Da Hong Pao began with six old bushes on a cliff at Jiulongke; picking from them stopped in 2006, so a tea sold as from those mother trees today deserves doubt.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian asked for every plant kind to have its own permanent Wisdom page, 2026-12-16 (thread: Create a tea writing schema)",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "mother-tree:why-valued",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "mother-tree"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Why it is prized",
+          "text": "There is only one of it. A mother tree is usually old and gives little leaf, so a lot from it is small by nature. Its cup is the oldest form of a plant that may now grow across a whole mountain.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian asked for every plant kind to have its own permanent Wisdom page, 2026-12-16 (thread: Create a tea writing schema)",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "single-bush:definition",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "single-bush"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "单株",
+          "pinyin": "dānzhū",
+          "gloss": "single plant"
+        },
+        {
+          "original": "单丛",
+          "pinyin": "dāncóng",
+          "gloss": "single bush"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "What single bush means",
+          "text": "Single bush means the leaf of one bush was picked and made on its own, never mixed with leaf from other bushes. It is where Phoenix Dancong got its name: dancong means single bush. Today a named Dancong is mostly picked from many bushes of one strain, all grown from cuttings, so the name tells the strain. A tea from one bush alone is called dan zhu, single plant.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian asked for every plant kind to have its own permanent Wisdom page, 2026-12-16 (thread: Create a tea writing schema)",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "single-bush:why-valued",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "single-bush"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Why one bush stands apart",
+          "text": "One bush has its own age, slope and soil, and nothing evens it out in the making. A lot from it is as large as one picking of one plant, so it is small, and it is not the same from year to year.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian asked for every plant kind to have its own permanent Wisdom page, 2026-12-16 (thread: Create a tea writing schema)",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "tai-di-cha:definition",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "tai-di-cha"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "台地茶",
+          "pinyin": "táidìchá",
+          "gloss": "terrace tea; garden bushes"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "What garden bushes means",
+          "text": "Garden bushes, tai di cha in Chinese, terrace tea, are low tea plants set close in rows on terraces and kept clipped to about waist height, planted for yield and easy picking. In Yunnan most were planted from about the 1970s. They are the other end of the range from gushu, old trees left to grow tall.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian asked for every plant kind to have its own permanent Wisdom page, 2026-12-16 (thread: Create a tea writing schema)",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "tai-di-cha:reading",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "tai-di-cha"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Reading the word",
+          "text": "Garden does not mean poor tea. Most of the world's fine green, oolong and red tea is picked from garden bushes, where the care of the garden and the making decide the cup. In pu'er, where the age of the tree is prized, the word marks the plain end of the range.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian asked for every plant kind to have its own permanent Wisdom page, 2026-12-16 (thread: Create a tea writing schema)",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "shen-xiang:definition",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "shen-xiang"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "参香",
+          "pinyin": "shēn xiāng",
+          "gloss": "ginseng aroma"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 2,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "What ginseng aroma means on a tea",
+          "text": "Shen xiang, ginseng aroma, is one of the names the old-tea trade gives to the scent of tea kept a long time: dry, rooty and faintly bittersweet, like a sliced ginseng root. It names a scent, not an ingredient. No ginseng goes into the tea.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian asked for the ginseng aroma of the two 1970s teas (V1T13, V1T14) to lead, 2026-12-16 (thread: Fix why new teas skip the writing structure); excerpts checked word for word against the fetched abstract (Foods 2025).",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "What ginseng aroma means on a tea",
+          "text": "Shen xiang, ginseng aroma, is one of the names the old-tea trade gives to the scent of tea kept a long time: dry, rooty and faintly bittersweet, like a sliced ginseng root. It is an aroma and a flavour at once, met in the steam and then again in the mouth. It names a quality, not an ingredient. No ginseng goes into the tea.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "shen-xiang:where",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "shen-xiang"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 2,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Where you meet it",
+          "text": "The word belongs to aged tea. Sellers of old pu'er, raw and ripe, and of Liu Bao kept for decades use it beside the other scents of age, such as camphor, dates and old wood. Young tea does not have it: it comes only with many years of dry keeping.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian asked for the ginseng aroma of the two 1970s teas (V1T13, V1T14) to lead, 2026-12-16 (thread: Fix why new teas skip the writing structure); excerpts checked word for word against the fetched abstract (Foods 2025).",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "Where you meet it",
+          "text": "The word belongs to aged tea. Sellers of old pu'er, raw and ripe, of Liu Bao and of Liu An kept for decades use it beside the other scents of age, such as camphor, dates and old wood. Young tea does not have it: it comes only with many years of dry keeping.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "shen-xiang:where-why",
+      "basis": "sourced",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "shen-xiang"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 2,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "What the years do to the scent",
+          "text": "A 2025 study in Foods followed raw pu'er from one maker kept between 7 and 21 years. Its aroma moved from fruity and floral towards smoky and fragrant as the years went on, and the researchers named the compounds behind each stage, among them methoxybenzenes such as 1,2,3-trimethoxybenzene for the later, fragrant scent. No study yet names ginseng itself; what the lab shows is the slow turn from fresh leaf to the scents of age that ginseng aroma belongs to.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian asked for the ginseng aroma of the two 1970s teas (V1T13, V1T14) to lead, 2026-12-16 (thread: Fix why new teas skip the writing structure); excerpts checked word for word against the fetched abstract (Foods 2025).",
+          "evidence_ids": [
+            "EVIDENCE-27792F0886D3A1618D7BDB52",
+            "EVIDENCE-0A9C415FA0FA18689FEDBA13"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "What the years do to the scent",
+          "text": "A 2025 study in Foods followed raw pu'er from one maker kept between 7 and 21 years. Its aroma moved from fruity and floral towards smoky and fragrant as the years went on. No study yet names ginseng itself. What the lab shows is the slow turn from fresh leaf to the scents of age that ginseng aroma belongs to.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
+          "evidence_ids": [
+            "EVIDENCE-27792F0886D3A1618D7BDB52",
+            "EVIDENCE-0A9C415FA0FA18689FEDBA13"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "shen-xiang:taste",
+      "basis": "sourced",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "shen-xiang"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "In the cup",
+          "text": "Tea people who drink old pu'er describe what the decades leave behind in the same breath: ginseng, Chinese herbs, sandalwood and mushroom, in a dark, rich cup that has lost the bitterness and pucker of young tea. The ginseng is in the smell of the steam, and it carries into the mouth as a sweet, rooty, slightly medicinal taste that stays after the sip. The Taiwanese tea teacher Huang Chanfang explains why the cup changes this way: over the years the leaf's cell walls break down and give up their sugars and scented oils, so the tea grows sweeter, smoother and more fragrant.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
+          "evidence_ids": [
+            "EVIDENCE-D75CD715E4EF55C5AF85829E",
+            "EVIDENCE-D6C9A29779D98B88632E90D2",
+            "EVIDENCE-4EBF7A5E33245A1EFC9C64B3"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "shen-xiang:infusions",
+      "basis": "sourced",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "shen-xiang"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Across the steeps",
+          "text": "A very old tea does not show itself all at once. At a 2007 tasting of a Liu An basket from the late 1940s, the first steeps were muddled and a little astringent, and only by the eighth or ninth did the astringency fade and the tea come clear. Most drinkers there found a hint of Chinese medicine or ginseng in its aroma. With old tea the ginseng often comes forward once the early steeps have opened the leaf, and lingers on into the last.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
+          "evidence_ids": [
+            "EVIDENCE-3982A7F6EA8D76DED7E7FC31",
+            "EVIDENCE-5ADB3C41B178E79D7ABC13A3"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "shen-xiang:where-history",
+      "basis": "sourced",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "shen-xiang"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Hong Kong's ginseng teas",
+          "text": "Hong Kong drank pu'er every day for a century, and its merchants learned which teas the years rewarded. Chen Ganbang, a pu'er lover from Hong Kong, writes that ripe pu'er from 1992, brought out of the city's damp underground stores and left to recover, brews with a ginseng fragrance, and that lightly piled ripe cakes of the 1990s aged towards the herbs, plum and ginseng of old raw tea. The same merchants sold their longest-kept loose tea under names of their own, such as Zhen Cang, collector's treasure.",
+          "approved_at": "2026-12-16",
+          "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
+          "evidence_ids": [
+            "EVIDENCE-6D272391AFD21C2783F726CF",
+            "EVIDENCE-87B34ADDB34568CB04DCDEDE",
+            "EVIDENCE-2EF24952B7D7977B16590579"
           ]
         }
       ],

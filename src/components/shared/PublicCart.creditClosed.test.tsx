@@ -10,6 +10,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const state = vi.hoisted(() => ({ open: false }));
 vi.mock('../../lib/hostCredit', () => ({ hostCreditOpen: () => state.open }));
+vi.mock('../../admin/hooks/useRates', () => ({ useRates: () => ({ data: [] }) }));
 vi.mock('../../admin/hooks/useAdminData', () => ({ useRates: () => ({ data: [] }) }));
 vi.mock('../../lib/api', async importOriginal => ({
   ...(await importOriginal<typeof import('../../lib/api')>()),

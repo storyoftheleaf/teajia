@@ -1,5 +1,5 @@
 // Who may host their own table (Launch 2, "a few hosts":
-// todo/plans/guests-and-tea-masters-launch-2-run.md, hard questions 2 and 3).
+// https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md, hard questions 2 and 3).
 // Copied in shape from personalSellerApproval.ts. Adrian approves a host by
 // hand. The mark lives on the person (users.host_approved_at), so it can be
 // given before they open anything, and is copied onto their personal account
@@ -53,7 +53,7 @@ export function publicSessionHostSql(account: string, options: { anyoneHosts?: b
 
 export type HostDoor = 'request' | 'link' | 'open';
 
-// ── Launch 3, anyone can host (todo/plans/guests-and-tea-masters-launch-3-run.md,
+// ── Launch 3, anyone can host (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-3-run.md,
 // slice J1: the contract). Adrian, 2026-11-26:
 //
 // - Anyone signed in can host, from their own private account (made on first

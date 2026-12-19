@@ -4,7 +4,7 @@
  * steps to make it feel even more elite.").
  *
  * One page language for Open a tea space (/advise) and the three ways in
- * beside it (/for-your-space, /store-launch-playbook, /tea-houses/visit): a
+ * beside it (/for-your-space, /store-launch-playbook): a
  * full-bleed photograph with the title set over it, then edge-to-edge bands
  * that alternate photograph and line drawing, each step with a large italic
  * numeral, and a full-bleed closing action. On desktop a split band halves,
@@ -28,6 +28,9 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ACCENTS, ImmersiveRoot, useImmersiveChrome, useReveals } from '../../pages/read/immersive';
 import './teaSpace.css';
+import { BandImage, BandKicker, Titled } from './CoverBand';
+// The cover, its photograph and its type live in CoverBand.tsx, shared with the loading outlines.
+export { BandImage, BandKicker, CoverBand, isBandFilm } from './CoverBand';
 
 /** The page around the bands: the reader's ground, grain and reveal. */
 export const TeaSpaceRoot: React.FC<{
@@ -46,89 +49,6 @@ export const TeaSpaceRoot: React.FC<{
     </ImmersiveRoot>
   );
 };
-
-/** Spaced gold capitals over a heading. */
-export const BandKicker: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <span className="tsb-kicker">{children}</span>
-);
-
-/** A title with its italic gold end: "Open a" + "tea space". */
-const Titled: React.FC<{ title: string; italic?: string }> = ({ title, italic }) => (
-  <>
-    {title}
-    {italic && <>{' '}<em className="tsb-gi">{italic}</em></>}
-  </>
-);
-
-/** A short silent film (.mp4 or .webm) in place of a photograph. */
-export const isBandFilm = (src: string) => /\.(mp4|webm)(\?.*)?$/i.test(src);
-
-/**
- * A photograph at the bands' one grade, or a short film when `src` is one
- * (Adrian, 2026-12-06: the Hidden Treasure walk-in): silent and looping like a
- * moving photograph, held on its first frame for people who ask for less motion.
- */
-export const BandImage: React.FC<{ src: string; position?: string; alt?: string; eager?: boolean; testId?: string }> = ({ src, position, alt = '', eager, testId }) => (
-  isBandFilm(src) ? (
-    <video
-      src={src}
-      data-testid={testId}
-      aria-label={alt || undefined}
-      aria-hidden={alt ? undefined : true}
-      autoPlay={!(typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)}
-      muted
-      loop
-      playsInline
-      preload={eager ? 'auto' : 'metadata'}
-      className="tsb-img"
-      style={position ? { objectPosition: position } : undefined}
-    />
-  ) : <img
-    src={src}
-    data-testid={testId}
-    alt={alt}
-    loading={eager ? 'eager' : 'lazy'}
-    decoding="async"
-    className="tsb-img"
-    style={position ? { objectPosition: position } : undefined}
-  />
-);
-
-/**
- * The cover: the photograph is the whole top of the page with the title set
- * over it. `media` takes another frame in place of `src` (the owner's
- * editable photo on /advise); `back` sits top-left over the photograph.
- */
-export const CoverBand: React.FC<{
-  src?: string;
-  position?: string;
-  media?: React.ReactNode;
-  kicker?: React.ReactNode;
-  title: string;
-  italic?: string;
-  lede?: React.ReactNode;
-  back?: React.ReactNode;
-  /** Slides the photograph up under a sticky bar above it. */
-  underBar?: boolean;
-  /** A shorter cover, for a section front whose doors start on the first screen. */
-  short?: boolean;
-  /** One line under the lede saying what the photograph is, with its link. */
-  credit?: React.ReactNode;
-}> = ({ src, position, media, kicker, title, italic, lede, back, underBar, short, credit }) => (
-  <section className={`tsb-cover${underBar ? ' tsb-cover-under-bar' : ''}${short ? ' tsb-cover-short' : ''}`}>
-    <div className="tsb-cover-photo" aria-hidden={media ? undefined : true}>
-      {media ?? (src && <BandImage src={src} position={position} eager />)}
-    </div>
-    <div className="tsb-cover-shade" aria-hidden="true" />
-    {back && <div className="tsb-cover-back">{back}</div>}
-    <header className="tsb-wrap tsb-cover-words" data-reveal="text">
-      {kicker && <BandKicker>{kicker}</BandKicker>}
-      <h1 className="tsb-title"><Titled title={title} italic={italic} /></h1>
-      {lede && <p className="tsb-lede">{lede}</p>}
-      {credit && <p className="tsb-meta tsb-cover-credit">{credit}</p>}
-    </header>
-  </section>
-);
 
 /**
  * A band of its own: plain ground or the drawn (card) ground, a hairline on

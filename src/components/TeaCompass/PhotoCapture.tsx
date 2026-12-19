@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import { selectIsOwnerTier, useAppStore } from '../../lib/store';
 import { CapturePhotoApproval } from '../curate/CapturePhotoApproval';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
@@ -14,6 +15,7 @@ import { compressImage } from '../../lib/imageCompressor';
 import { SquareCropModal } from '../shared/SquareCropModal';
 import { BottomSheet, SheetOption } from '../shared/BottomSheet';
 import { Button } from '../shared/Button';
+import { useDragReorder } from '../shared/useDragReorder';
 
 export interface ExtractedTeaData {
   name?: string;
@@ -62,6 +64,13 @@ interface PhotoCaptureProps {
    *  the photo spot itself, each with its frame tap and corner X, then the
    *  camera to add another. Pass no `stripTarget`. */
   iconButton?: boolean;
+  /** With `iconButton`: hold a photo and drag it to set the order; the tiles
+   *  slide as it moves (Adrian, 2026-12-15: "I just drag and drop them for the
+   *  order, and when I drop them, you see the actual image moving"). */
+  onReorder?: (urls: string[]) => void;
+  /** With `iconButton`: the photos as a plate, the first large and the next two
+   *  beside it, the rest in threes below (the Tea details sheet, round 11). */
+  plate?: boolean;
 }
 
 interface PendingPreview {
@@ -137,12 +146,16 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
   onViewerClose,
   pickerRef,
   iconButton = false,
+  onReorder,
+  plate = false,
 }) => {
   const canScan = useAppStore(selectIsOwnerTier);
   const split = scanTarget !== undefined;
   // The viewer carries its own controls (add a photo; edit and delete where the
   // form can remove one) in the 'flow' form and in the Library's viewer.
   const viewerOnly = variant === 'viewer';
+  const photoTaken = (url: string) => onPhotoTaken(url);
+  const reorder = useDragReorder((photos ?? []).filter(Boolean), next => onReorder?.(next), { layout: 'grid' });
   const viewerTools = split || viewerOnly;
   const uploadPhoto = useCapturePhotoUpload(entryId);
   const isLg = size === 'lg';
@@ -411,13 +424,13 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
         const blob = await (await fetch(dataUrl)).blob();
         const file = new File([blob], 'capture.jpg', { type: 'image/jpeg' });
         const url = await uploadPhoto(file);
-        if (url) onPhotoTaken(url);
+        if (url) photoTaken(url);
       } catch { /* connection still down, fields are applied, photo lost this round */ }
     })();
   };
 
   const handleApply = () => {
-    if (capturedImageUrl) onPhotoTaken(capturedImageUrl);
+    if (capturedImageUrl) photoTaken(capturedImageUrl);
     else if (capturedDataUrl) retryUploadFromDataUrl(capturedDataUrl);
     if (extractedPreview) onExtracted(extractedPreview);
     closeScanner();
@@ -429,7 +442,7 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
   // bag + leaves is a complete-enough capture on its own, no name required.
   const handleUsePhotoOnly = () => {
     if (capturedImageUrl) {
-      onPhotoTaken(capturedImageUrl);
+      photoTaken(capturedImageUrl);
       setJustExtracted(true);
     } else if (capturedDataUrl) {
       retryUploadFromDataUrl(capturedDataUrl);
@@ -460,7 +473,7 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
       const imageUrl = await uploadPhoto(compressedFile).catch(() => null);
 
       if (imageUrl) {
-        onPhotoTaken(imageUrl);
+        photoTaken(imageUrl);
         if (onPhotoReplaced) onPhotoReplaced(localUrl, imageUrl);
         setPendingPreviews((prev) => prev.filter((p) => p.localUrl !== localUrl));
         URL.revokeObjectURL(localUrl);
@@ -869,7 +882,7 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
     <>
           {validPhotos.map((url, i) =>
             url === skipUrl ? null : (
-              <div key={url} className="relative shrink-0">
+              <div key={url} className="relative shrink-0" {...(onReorder && iconButton ? reorder.itemProps(url) : {})}>
                 <button
                   type="button"
                   onClick={(event) => {
@@ -1144,7 +1157,7 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
   // framed on a tap with its corner X to delete it, then the camera to add
   // another (before the first photo, the camera alone). No second strip.
   const photoButton = iconButton ? (
-    <span className="capture-photo-tiles" data-testid="curate-photo-strip">
+    <span className={`capture-photo-tiles${onReorder ? ' capture-photo-tiles--order' : ''}${plate ? ' capture-photo-tiles--plate' : ''}`} data-testid="curate-photo-strip" data-dragging={reorder.dragging ? 'true' : undefined}>
       {renderThumbs(null, null)}
       <button type="button" onClick={() => fileInputRef.current?.click()} className="btn-icon tap-target capture-photo-add" aria-label={addPhotoLabel} title={addPhotoLabel} data-testid="curate-photo-slot">
         <Camera size={btnIcon} strokeWidth={1.5} />

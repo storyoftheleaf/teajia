@@ -3,7 +3,7 @@ import { ChevronDown } from 'lucide-react';
 import { Icons } from '../Icons';
 import { Button } from '../shared/Button';
 import { PhoneNumberInput } from '../shared/PhoneNumberInput';
-import { INQUIRY_OPTIONS, InquiryFormData } from '../../types/advise';
+import { INQUIRY_OPTIONS, NOTE_TOPICS, InquiryFormData } from '../../types/advise';
 import { useScrollLock } from '../../hooks/useScrollLock';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
@@ -13,12 +13,33 @@ import {
   SERVICE_GUIDANCE, buildInquiryVision, guidanceAdvice, restoreGuidanceAnswers, serviceForInterest,
   type GuidanceAnswers, type ServiceKey,
 } from './serviceGuidance';
+import { InquiryNote } from './InquiryNote';
 
 interface InquiryFormProps {
   isOpen: boolean;
   onClose: () => void;
   preselect?: string;
+  /** A note to Teajia (the contact page): what it is about, the words, who it is from. Drawn by InquiryNote. */
+  note?: boolean;
+  /** On a note, the other ways to reach Teajia, shown at its top for anyone who would rather use their own app. */
+  elsewhere?: React.ReactNode;
+  /** On a note, the words it opens with when nothing is written yet ("About classes with Yan Jinwen: "). */
+  opening?: string;
 }
+
+/** What InquiryNote draws from; the form keeps the draft, the checks and the sending. */
+export interface InquiryNoteProps {
+  data: InquiryFormData;
+  set: (patch: Partial<InquiryFormData>) => void;
+  toggleTopic: (topic: string) => void;
+  errors: Record<string, string>;
+  submitting: boolean;
+  /** The line shown when a send did not arrive. */
+  failure: React.ReactNode;
+  elsewhere?: React.ReactNode;
+}
+
+const isNoteTopic = (value: string) => (NOTE_TOPICS as readonly string[]).includes(value);
 
 function emptyInquiry(preselect?: string): InquiryFormData {
   return {
@@ -68,7 +89,7 @@ export function inquiryMailto(data: InquiryFormData): string {
   return `mailto:hello@teajia.com?subject=${encodeURIComponent(`Tea inquiry from ${data.name}`)}&body=${encodeURIComponent(body)}`;
 }
 
-export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, preselect }) => {
+export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, preselect, note, elsewhere, opening }) => {
   const [formData, setFormData] = useState<InquiryFormData>(() => emptyInquiry(preselect));
   const [service, setService] = useState<ServiceKey | null>(() => serviceForInterest(preselect));
   const [guidanceAnswers, setGuidanceAnswers] = useState<GuidanceAnswers>({});
@@ -114,11 +135,12 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, prese
           ? draft.guidanceService as ServiceKey : null;
         const chosenService = serviceForInterest(preselect) ?? savedService
           ?? restoredForm.interests.map(interest => serviceForInterest(interest)).find(Boolean) ?? null;
-        setFormData(restoredForm);
-        setService(chosenService);
-        setGuidanceAnswers(draft?.guidanceService === chosenService ? restoreGuidanceAnswers(draft.guidanceAnswers, chosenService) : {});
+        // A note has its own topics and no service: a draft from the services form keeps only its words.
+        setFormData(note ? { ...restoredForm, interests: restoredForm.interests.filter(isNoteTopic), vision: restoredForm.vision || opening || '' } : restoredForm);
+        setService(note ? null : chosenService);
+        setGuidanceAnswers(!note && draft?.guidanceService === chosenService ? restoreGuidanceAnswers(draft.guidanceAnswers, chosenService) : {});
       } catch {
-        setFormData(emptyInquiry(preselect));
+        setFormData(note && opening ? { ...emptyInquiry(preselect), vision: opening } : emptyInquiry(preselect));
         setService(serviceForInterest(preselect));
         setGuidanceAnswers({});
       }
@@ -207,7 +229,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, prese
     if (!formData.name.trim()) newErrors.name = 'Name is required';
     if (!formData.email.trim()) newErrors.email = 'Email is required';
     const vision = buildInquiryVision(service, guidanceAnswers, formData.vision);
-    if (!vision) newErrors.vision = 'Choose a service or add a short note';
+    if (!vision) newErrors.vision = note ? 'A few words first' : 'Choose a service or add a short note';
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
       return;
@@ -254,6 +276,29 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, prese
 
   if (!isOpen) return null;
 
+  const failure = deliveryError && (
+    <div role="alert" className="mb-4 text-ui-14 leading-relaxed text-tea-text-sec">
+      Your message was not delivered. {draftSaved ? 'Your draft is saved on this device; ' : 'This browser could not save your draft; '}retry below or{' '}
+      <a className="text-tea-text underline underline-offset-4 hover:text-tea-gold" href={inquiryMailto({ ...formData, vision: buildInquiryVision(service, guidanceAnswers, formData.vision) })}>
+        email hello@teajia.com
+      </a>.
+    </div>
+  );
+
+  const noteForm = note && (
+    <form onSubmit={handleSubmit} noValidate className="animate-[fadeIn_0.3s_ease-out]">
+      <InquiryNote
+        data={formData}
+        set={patch => setFormData(prev => ({ ...prev, ...patch }))}
+        toggleTopic={toggleInterest}
+        errors={errors}
+        submitting={submitting}
+        failure={failure}
+        elsewhere={elsewhere}
+      />
+    </form>
+  );
+
   return (
     <div
       ref={overlayRef}
@@ -262,12 +307,12 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, prese
     >
       <div
         ref={focusTrapRef}
-        onTouchStart={handleSheetTouchStart}
-        onTouchMove={handleSheetTouchMove}
-        onTouchEnd={handleSheetTouchEnd}
+        onTouchStart={note ? undefined : handleSheetTouchStart}
+        onTouchMove={note ? undefined : handleSheetTouchMove}
+        onTouchEnd={note ? undefined : handleSheetTouchEnd}
         className={`
-          w-full md:max-w-[620px] md:rounded-xl rounded-t-xl
-          max-h-[90vh] md:max-h-[85vh] overflow-y-auto overscroll-contain
+          w-full md:max-w-[620px] md:rounded-xl
+          ${note ? 'h-dvh md:h-auto' : 'rounded-t-xl max-h-[90vh]'} md:max-h-[85vh] overflow-y-auto overscroll-contain
           bg-tea-bg
           transition-all ${reducedMotion ? '' : 'duration-250 ease-out'}
           ${isVisible
@@ -277,17 +322,25 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, prese
         `}
         style={{ transform: isVisible ? `translateY(${sheetDragY}px)` : undefined }}
       >
-        {/* Mobile drag handle */}
-        <div className="md:hidden sheet-drag-handle flex justify-center pt-3 pb-2 cursor-grab active:cursor-grabbing">
+        {/* Mobile drag handle. A note opens full height on a phone, a page of its own with Back (Adrian, 2026-12-15). */}
+        <div className={`${note ? 'hidden' : 'md:hidden'} sheet-drag-handle flex justify-center pt-3 pb-2 cursor-grab active:cursor-grabbing`}>
           <div className="w-10 h-1 bg-tea-border rounded-full" />
         </div>
 
-        {/* Close button */}
-        <div className="sticky top-0 z-10 flex justify-end p-4 pb-0 bg-tea-bg">
+        {/* Close. A note on a phone gets Back top-left (it fills the screen); centred modals keep the X top-right. */}
+        {note && (
+          <div className="sticky top-0 z-10 flex items-center bg-tea-bg px-3 pt-[max(0.75rem,env(safe-area-inset-top))] md:hidden">
+            <button type="button" onClick={handleClose} className="flex min-h-tap items-center gap-1 pr-3 font-body text-ui-16 text-tea-text-sec transition-colors hover:text-tea-text">
+              <Icons.Back className="h-5 w-5" aria-hidden="true" />
+              Back
+            </button>
+          </div>
+        )}
+        <div className={note ? 'sticky top-0 z-10 hidden h-0 justify-end pr-3 md:flex' : 'sticky top-0 z-10 flex justify-end p-4 pb-0 bg-tea-bg'}>
           <button
             onClick={handleClose}
-            className="p-2 min-w-tap min-h-tap flex items-center justify-center rounded-full hover:bg-tea-surface transition-colors"
-            aria-label="Close inquiry form"
+            className={`p-2 min-w-tap min-h-tap flex items-center justify-center rounded-full hover:bg-tea-surface transition-colors ${note ? 'mt-3 shrink-0 bg-tea-bg' : ''}`}
+            aria-label={note ? 'Close' : 'Close inquiry form'}
           >
             <Icons.Close className="w-5 h-5 text-tea-text-sec" />
           </button>
@@ -300,7 +353,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, prese
                 Thank you. I'll be in touch soon.
               </p>
             </div>
-          ) : (
+          ) : note ? noteForm : (
             <form onSubmit={handleSubmit} className="animate-[fadeIn_0.3s_ease-out]">
               <h2 className={`${TYPOGRAPHY_CLASSES.h2} mb-2 text-tea-text`}>Find a place to begin.</h2>
               <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mb-7 text-tea-text-sec`}>A few choices help us make the first conversation useful. “Not sure yet” is a good answer.</p>
@@ -462,14 +515,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, prese
               </div>
 
               <div className="mt-8">
-                {deliveryError && (
-                  <div role="alert" className="mb-4 text-ui-14 leading-relaxed text-tea-text-sec">
-                    Your message was not delivered. {draftSaved ? 'Your draft is saved on this device; ' : 'This browser could not save your draft; '}retry below or{' '}
-                    <a className="text-tea-text underline underline-offset-4 hover:text-tea-gold" href={inquiryMailto({ ...formData, vision: buildInquiryVision(service, guidanceAnswers, formData.vision) })}>
-                      email hello@teajia.com
-                    </a>.
-                  </div>
-                )}
+                {failure}
                 <Button type="submit" variant="primary" fullWidth loading={submitting} disabled={submitting}>
                   {deliveryError ? 'Retry' : 'Send'}
                 </Button>

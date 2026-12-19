@@ -24,11 +24,11 @@ import { knowThisTeaErasureStatements, knowThisTeaPhotoKeys } from './knowThisTe
 /** The storage keys of every photograph the person added to the family. */
 export async function familyPhotoKeysForUser(db: D1Database, userId: string): Promise<string[]> {
   const { results } = await db.prepare(
-    'SELECT full_key, small_key FROM member_photographs WHERE author_user_id = ?',
-  ).bind(userId).all<{ full_key: string; small_key: string }>();
+    'SELECT full_key, small_key, film_key FROM member_photographs WHERE author_user_id = ?',
+  ).bind(userId).all<{ full_key: string; small_key: string; film_key: string | null }>();
   // Their "Does anyone know this tea?" photographs go too.
   const questions = await knowThisTeaPhotoKeys(db, userId);
-  return [...(results ?? []).flatMap(row => [row.full_key, row.small_key]), ...questions].filter(Boolean);
+  return [...(results ?? []).flatMap(row => [row.full_key, row.small_key, row.film_key]), ...questions].filter((key): key is string => Boolean(key));
 }
 
 /** Statements to run before the person's journal and user row are deleted. */

@@ -1,3 +1,4 @@
+import { useWisdomData } from '../wisdom/reference/wisdomData';
 import React, { useEffect, useMemo, useState, useCallback } from 'react';
 import { useParams, useNavigate, useLocation, Link, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -12,7 +13,7 @@ import { cultivarPath, resolveLineage } from '../components/wisdom/TeaLineage';
 import type { TeaReferenceProduct } from '../components/wisdom/TeaReference';
 import type { TastingItem } from '../components/tasting/TastingSession';
 import { lazyWithRetry } from '../lib/lazyWithRetry';
-import { EmblemLoader } from '../components/shared/EmblemLoader';
+import { TeaOutline } from '../components/shared/SectionSkeleton';
 import type { InventoryItem } from '../types';
 import type { Product } from '../admin/types';
 import { useAppStore } from '../lib/store';
@@ -89,6 +90,8 @@ const PUBLISHED_CURRENCY = 'USD';
  * commerce bar fixed above the bottom nav.
  */
 export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartClick, cartItemCount = 0, link }) => {
+  // Wisdom data arrives after the page (wisdomData.ts); draw again when it does.
+  useWisdomData();
   // Named :id for the route, but it now carries the readable address on new
   // links and a legacy UUID on old ones. The resolver accepts either.
   const { id: routeParam } = useParams<{ id: string }>();
@@ -260,9 +263,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
 
   if (!item && (checkingSeller || linkedProduct.isLoading || (!link && Boolean(routeKey) && isBoughtLoading))) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center">
-        <EmblemLoader />
-      </div>
+      <TeaOutline />
     );
   }
 
@@ -543,7 +544,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
       </ProductDetailPageContext.Provider>
 
       {/* Tasting session (customers) */}
-      <React.Suspense fallback={<EmblemLoader />}>
+      <React.Suspense fallback={null}>
         <AnimatePresence>
           {tastingItem && (
             <TastingSession

@@ -1428,7 +1428,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
   // ── Screen 3: All Samples ────────────────────────────────────────────
 
   const renderAllSamples = () => (
-    <div className="min-h-screen bg-tea-bg text-tea-text">
+    <div className="page-bleed min-h-screen bg-tea-bg text-tea-text">
       <div className="flex items-center gap-2 px-3 pt-3 pb-2"
         style={{ borderBottom: '1px solid var(--tea-accent-sub)' }}>
         <button

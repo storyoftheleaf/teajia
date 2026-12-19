@@ -33,3 +33,17 @@ describe('joining from Add your tasting', () => {
     expect(tastingReturnPath('/shop/product/x', '?taste=1')).toBe('/shop/product/x?taste=1');
   });
 });
+
+describe('guestSignInPath', () => {
+  it('opens sign-in on the emailed code and keeps the way back', async () => {
+    const { guestSignInPath } = await import('./authNavigation');
+    const url = new URL(guestSignInPath('/event/x?rsvp=1'), 'https://teajia.com');
+    expect(url.pathname).toBe('/signin');
+    expect(url.searchParams.get('method')).toBe('code');
+    expect(url.searchParams.get('returnTo')).toBe('/event/x?rsvp=1');
+  });
+  it('drops an unsafe way back but still asks for the code', async () => {
+    const { guestSignInPath } = await import('./authNavigation');
+    expect(guestSignInPath('//evil.com')).toBe('/signin?method=code');
+  });
+});

@@ -41,8 +41,10 @@ function dayOf(value: string | null): string {
 }
 
 /**
- * `onlyWithKeys`: for a person who no longer hosts. The section shows only
- * while they still hold a key, so they can disconnect it; otherwise nothing.
+ * `onlyWithKeys`: the section shows only while the person holds a key, so they
+ * can disconnect it, or when the address asks for it (`?assistant=new`);
+ * otherwise nothing. The page to make a table never offers it unasked
+ * (Adrian, 2026-12-15: "less is more on this page").
  */
 export function HostAssistantSection({ onlyWithKeys = false }: { onlyWithKeys?: boolean } = {}) {
   const { user } = useAuth();
@@ -54,7 +56,7 @@ export function HostAssistantSection({ onlyWithKeys = false }: { onlyWithKeys?: 
   const refresh = () => queryClient.invalidateQueries({ queryKey: key });
   const list = tokens.data?.tokens ?? [];
   const stopping = step.startsWith(OFF) ? list.find(token => token.id === step.slice(OFF.length)) : undefined;
-  if (onlyWithKeys && list.length === 0) return null;
+  if (onlyWithKeys && list.length === 0 && !step) return null;
   // Not open on the worker yet: the part is not offered (A10-3).
   if (view.state === 'closed') return null;
 

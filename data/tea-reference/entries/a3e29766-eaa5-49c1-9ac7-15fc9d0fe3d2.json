@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:50:56.566Z",
+  "composedAt": "2026-12-16T00:34:26.172Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,23 +12,26 @@
     "year": "1990s",
     "origin": "Guangxi, China",
     "stockGrams": 550,
-    "pricePerGramUsd": 0.35,
+    "pricePerGramUsd": 0.33,
     "tags": []
   },
   "entry": {
     "productId": "a3e29766-eaa5-49c1-9ac7-15fc9d0fe3d2",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "A loose [Liu Bao](liu-bao:definition) from the 1990s, kept in Guangzhou and stored the old way. It was not pressed into cakes. The leaf was [packed into bamboo baskets](liu-bao:making-traditional) lined with bamboo leaves, and the basket lets the tea breathe, so it goes on changing through the decades it rests."
+        "layer": "place",
+        "label": "The place",
+        "text": "[Liu Bao](liu-bao:definition) takes its name from Liubao, a town in [Cangwu County](guangxi:wuzhou-and-cangwu), which sits under Wuzhou in eastern Guangxi. Wuzhou lies near the Tropic of Cancer, in a warm, wet monsoon climate with acidic soil and forested hills all around. The trade links that [damp, steady warmth](guangxi:land-and-climate) to the slow way Liu Bao ages, because the microbes that shape a dark tea do well in it. The tea was made for a market far from home: [Chinese miners and labourers](liu-bao:nanyang-trade) in Malaya drank it, and it went down the river to Wuzhou and Guangzhou before going out by sea."
       },
       {
-        "layer": "place",
-        "text": "Liu Bao is the [dark tea](dark:definition) of [Guangxi](guangxi:where-it-is), named for Liubao town in Cangwu County, near Wuzhou. Its leaf is piled after it is made, so warmth, moisture and microbes can slowly change it. The region's [warm, wet climate](guangxi:land-and-climate) is part of the reason it is made here: the trade links that steady damp to the slow ageing the style is kept for."
+        "layer": "type",
+        "label": "The making",
+        "text": "In the older [farmhouse way](liu-bao:making-traditional), the leaf is steamed, heaped damp until it darkens, dried slowly over a wood or pine fire, then packed tight into bamboo baskets. Around 1958 the Wuzhou tea factory worked out [cold water piling](liu-bao:making-factory), where the heap is wetted and turned at a modest warmth, and its tea goes into baskets as well. The large basket in this tea's name is that packing. The leaf stays loose instead of being pressed into cakes, in a bamboo basket lined with bamboo leaves that can hold as much as fifty kilograms, and the basket lets the tea breathe while the bamboo slowly lends it something of its own."
       },
       {
         "layer": "age",
-        "text": "At over thirty years, this lot is well past the ten the trade needs before it counts a Liu Bao as [aged](liu-bao:age-aged), and how a tea was stored matters as much as how long. Guangzhou has long been part of the style's story. The tea went by boat down the river to Wuzhou, on to Guangzhou, and out by sea to the Chinese workers of the [Southeast Asian tin mines](liu-bao:nanyang-trade)."
+        "label": "The years",
+        "text": "This lot dates from the 1990s and is stored in Guangzhou. After about ten years the trade counts a Liu Bao as [aged](liu-bao:age-aged), and where it was kept matters as much as how long. Liu Bao this old is hard to date, so the trade [reads its age](liu-bao:old-stock) from the basket, the labels and the papers packed with it, and the place a lot was stored gives it a character of its own."
       }
     ],
     "notice": {
@@ -37,6 +40,8 @@
       "text": "A deep red, thick cup with woody, herbal and betel nut notes; tea several decades old is often described with ginseng and camphor."
     },
     "missing": [
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -47,15 +52,7 @@
       "rev": 1
     },
     {
-      "claimId": "liu-bao:making-traditional",
-      "rev": 1
-    },
-    {
-      "claimId": "dark:definition",
-      "rev": 1
-    },
-    {
-      "claimId": "guangxi:where-it-is",
+      "claimId": "guangxi:wuzhou-and-cangwu",
       "rev": 1
     },
     {
@@ -63,12 +60,24 @@
       "rev": 1
     },
     {
+      "claimId": "liu-bao:nanyang-trade",
+      "rev": 2
+    },
+    {
+      "claimId": "liu-bao:making-traditional",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-bao:making-factory",
+      "rev": 1
+    },
+    {
       "claimId": "liu-bao:age-aged",
       "rev": 1
     },
     {
-      "claimId": "liu-bao:nanyang-trade",
-      "rev": 2
+      "claimId": "liu-bao:old-stock",
+      "rev": 1
     },
     {
       "claimId": "liu-bao:notice-aged",
@@ -77,5 +86,6 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T04:17:18.952Z"
+  "fixedBy": "Opus 5.5, checker flags fixed by hand 2026-12-16",
+  "approvedAt": "2026-12-16T00:36:29.898Z"
 }

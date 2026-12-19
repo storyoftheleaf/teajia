@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '../../hooks/useAuth';
 import { familyApi } from '../../lib/familyApi';
 import { REVOCABLE_QUERY } from '../../lib/revocableQuery';
-import type { FamilyAuthor, FamilyMyTea, FamilyPhotograph, FamilyPhotographFrame, FamilyPhotographShape, FamilySharedPhotograph, FamilyTeaPhotographs } from '../../lib/familyContract';
+import type { FamilyAuthor, FamilyFilm, FamilyMyTea, FamilyPhotograph, FamilyPhotographFrame, FamilyPhotographShape, FamilySharedPhotograph, FamilyTeaPhotographs } from '../../lib/familyContract';
 
 /**
  * One photograph in the row under the plaque. The reader's own and other
@@ -22,6 +22,8 @@ export interface TeaRowPhotograph {
   frame: FamilyPhotographFrame | null;
   /** True for the signed-in reader's own photograph. */
   mine: boolean;
+  /** The film this photograph is the still of, when it carries one. */
+  film?: FamilyFilm | null;
   /** Who to credit in the zoom. Null on the reader's own. */
   author: FamilyAuthor | null;
   /** "Photograph by <first name>", only when the photographer allowed it. Null otherwise. */
@@ -86,12 +88,12 @@ export function buildTeaRow(
 ): TeaRowPhotograph[] {
   const mine = (p: FamilyPhotograph): TeaRowPhotograph => ({
     id: p.id, small_url: p.small_url, full_url: p.full_url, width: p.small_width, height: p.small_height, shape: p.shape ?? 'square', frame: p.frame ?? null,
-    mine: true, shareState: p.share_state, author: null, photographBy: null, creditNameShown: p.credit_name_shown === true,
+    film: p.film ?? null, mine: true, shareState: p.share_state, author: null, photographBy: null, creditNameShown: p.credit_name_shown === true,
     isCover: p.id === coverId, isLead: shared.lead?.id === p.id,
   });
   const theirs = (p: FamilySharedPhotograph): TeaRowPhotograph => ({
     id: p.id, small_url: p.small_url, full_url: p.full_url, width: p.small_width, height: p.small_height, shape: p.shape ?? 'square', frame: p.frame ?? null,
-    mine: false, author: p.author ?? null, isCover: false, isLead: shared.lead?.id === p.id,
+    film: p.film ?? null, mine: false, author: p.author ?? null, isCover: false, isLead: shared.lead?.id === p.id,
     photographBy: creditOf(p),
   });
   const ownIds = new Set(own.map(p => p.id));

@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import { Button } from '../shared/Button';
 import { validAcquisitionQuantity } from './acquisitionPricing';
 import React, { useState, useMemo, useCallback, useRef, useEffect } from 'react';

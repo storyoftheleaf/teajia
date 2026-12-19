@@ -62,6 +62,7 @@ export const GlossaryScope: React.FC<{
           definition={state.term.definition}
           pronunciation={state.term.pronunciation}
           chineseCharacters={state.term.chineseCharacters}
+          wisdomHref={state.term.wisdomHref}
           anchor={state.anchor}
           onDismiss={close}
         />

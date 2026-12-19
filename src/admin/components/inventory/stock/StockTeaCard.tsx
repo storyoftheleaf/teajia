@@ -1,3 +1,4 @@
+import '../../../../styles/manage-rooms.css';
 import { ArrowUpRight } from 'lucide-react';
 import { TeaCard, TeaCardMeta, TeaCardMetric, TeaCardTitle } from '../../../../components/tea/TeaCard';
 import type { Product } from '../../../types';

@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import React, { useCallback, useEffect, useState } from 'react';
 import type { CurateJourney, CurateVisit } from './types';
 import { JourneyVisitSheet } from './JourneyVisitSheet';

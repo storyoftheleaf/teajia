@@ -51,7 +51,7 @@ const RES = {
   sizes: [
     /\b(?:min-)?height\s*:\s*[^;{}\n'"`,]*?\d+(?:\.\d+)?px/g,
     /\bpadding(?:-[a-z]+)?\s*:\s*[^;{}\n'"`,]*?[1-9]\d*(?:\.\d+)?px/g,
-    /\b(?:minHeight|height|padding(?:Top|Bottom|Left|Right|Inline|Block|Horizontal|Vertical)?)\s*:\s*(?:['"`][^'"`\n]*\d+px|[1-9]\d*\b)/g,
+    /(?<![\w-])(?:minHeight|height|padding(?:Top|Bottom|Left|Right|Inline|Block|Horizontal|Vertical)?)\s*:\s*(?:['"`][^'"`\n]*\d+px|[1-9]\d*\b)/g,
     /(?<![\w-])(?:h|min-h|p|px|py|pt|pb|pl|pr|ps|pe)-\[\d+(?:\.\d+)?(?:px|rem)\]/g,
   ],
   fonts: [

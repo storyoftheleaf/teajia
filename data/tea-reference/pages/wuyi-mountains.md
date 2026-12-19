@@ -6,6 +6,7 @@ label: Wuyi Mountains
 native_name: 武夷山
 parent: none
 visibility: public
+source_ids:
 ---
 
 ## Where the Wuyi Mountains are {#where-it-is}

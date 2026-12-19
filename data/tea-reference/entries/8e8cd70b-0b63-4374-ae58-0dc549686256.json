@@ -1,0 +1,103 @@
+{
+  "status": "approved",
+  "composedAt": "2026-12-16T00:34:26.135Z",
+  "writer": "claude opus",
+  "checker": "claude opus",
+  "record": {
+    "id": "8e8cd70b-0b63-4374-ae58-0dc549686256",
+    "name": "XWT-LB5 Organic Liu Bao, Grade 5",
+    "chineseName": "有机六堡茶5",
+    "type": "Dark",
+    "form": "Loose Leaf",
+    "year": null,
+    "origin": "Wuzhou, Guangxi, China",
+    "stockGrams": 440,
+    "pricePerGramUsd": 0.33,
+    "tags": []
+  },
+  "entry": {
+    "productId": "8e8cd70b-0b63-4374-ae58-0dc549686256",
+    "paragraphs": [
+      {
+        "layer": "place",
+        "label": "The place",
+        "text": "This Liu Bao comes from [Wuzhou](wuzhou:on-a-label), the city in eastern Guangxi whose tea area takes in Cangwu County, where the town of Liubao gave the tea its name. The city stands [where the Xi and Gui rivers meet](wuzhou:where-it-is), right on the border with Guangdong, and it was the port where leaf from the hills was [gathered, finished and sent on](wuzhou:liu-bao-trade) by boat to Guangzhou and then by sea to the Chinese communities of Southeast Asia. The country around it sits near the Tropic of Cancer in a [warm, wet monsoon climate](guangxi:land-and-climate), and the trade links that steady damp warmth to the slow way Liu Bao ages, because the microbes that shape a dark tea do well in it."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "Liu Bao is a [dark tea](liu-bao:definition), so after the leaf is made it is piled, letting warmth, moisture and microbes darken it before it is packed and left to age. In the 1950s the Wuzhou tea factory worked out [cold water piling](liu-bao:making-factory), wetting the leaf and heaping it at a modest warmth until it darkens, a steadier route than the older [farmhouse way](liu-bao:making-traditional) of steaming the leaf, heaping it damp and drying it slowly over a wood or pine fire. A 2022 study of cold water piling in Cangwu found [theabrownin](liu-bao:making-factory-why), a brown pigment, rising through the fermentation while polyphenols and free amino acids fell."
+      },
+      {
+        "layer": "age",
+        "label": "The years",
+        "text": "This lot is loose leaf and has been aged ten years. Liu Bao was first made for [Chinese miners and labourers](liu-bao:nanyang-trade) in Malaya and across Southeast Asia, and Guangxi is known above all for it as a dark tea the trade [values for how it ages](guangxi:known-for-liu-bao). Output had fallen very low by the end of the 1980s, and a lot of this age comes from the trade Wuzhou has since [rebuilt](wuzhou:history) as a large local industry, with new plantings and a regional brand."
+      }
+    ],
+    "notice": {
+      "layer": "notice",
+      "styleName": "Liu Bao",
+      "text": "A sweet, smooth cup, woody and herbal, which the trade sums up as red, thick, aged and mellow. The note most often named is betel nut, faint in younger tea and clearer with age."
+    },
+    "missing": [
+      "The year it was made: unlocks the age paragraph",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
+      "A voice note from you on this lot",
+      "Photos"
+    ]
+  },
+  "claimUses": [
+    {
+      "claimId": "wuzhou:on-a-label",
+      "rev": 1
+    },
+    {
+      "claimId": "wuzhou:where-it-is",
+      "rev": 1
+    },
+    {
+      "claimId": "wuzhou:liu-bao-trade",
+      "rev": 1
+    },
+    {
+      "claimId": "guangxi:land-and-climate",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-bao:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-bao:making-factory",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-bao:making-traditional",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-bao:making-factory-why",
+      "rev": 2
+    },
+    {
+      "claimId": "liu-bao:nanyang-trade",
+      "rev": 2
+    },
+    {
+      "claimId": "guangxi:known-for-liu-bao",
+      "rev": 1
+    },
+    {
+      "claimId": "wuzhou:history",
+      "rev": 1
+    },
+    {
+      "claimId": "liu-bao:common-impressions",
+      "rev": 1
+    }
+  ],
+  "problems": [],
+  "unsupported": [],
+  "approvedAt": "2026-12-16T00:36:33.414Z"
+}

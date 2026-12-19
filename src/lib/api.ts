@@ -19,6 +19,7 @@ import { createMemberRecordsApi, createCompassInviteApi } from './memberRecordsA
 export type { ReceivedTeaCard, PrivateSessionReflection } from './memberRecordsApi';
 import type { VendorProductSale } from './vendorSalesTypes';
 export type { VendorProductSale } from './vendorSalesTypes';
+import type { FreightBill } from './logisticsTypes';
 import type { LogisticsAddress, LogisticsAddressInput, LogisticsTracking, LogisticsService, LogisticsServiceInput, LogisticsOrder, LogisticsOrderInput, LogisticsShipment, LogisticsShipmentInput, LogisticsShipmentUpdate, LogisticsReceiveInput, StudioReceiptReferral, StudioReceiptReferralInput } from './logisticsTypes';
 import type { InventoryReceipt } from '../admin/types';
 import { requestPolicy, waitForRetry, READ_BUDGET_MS, TIMEOUT_RETRY_MAX } from './apiTransport';
@@ -850,7 +851,11 @@ async function refreshTokenNow(): Promise<RefreshResult> {
     // Do NOT log the user out for a transient infrastructure error, keep the
     // existing token and let the next API call retry.
     if (res.status >= 500) return 'network_error';
-    if (!res.ok) return 'rejected'; // 4xx = token genuinely invalid/expired
+    // Only the refresh route's own 401 says the session is over (bad or
+    // long-expired token, deleted person, password changed). A rate limit or
+    // any other refusal is not a verdict on the session: keep the person in.
+    if (res.status === 401) return 'rejected';
+    if (!res.ok) return 'network_error';
     // A stalled or truncated body is a transport failure, not a rejected token.
     const data = await res.json();
     if (data?.token && typeof data.token === 'string') {
@@ -1821,7 +1826,7 @@ export const api = {
         body: JSON.stringify({ currentPassword, newPassword }),
       });
     },
-    updateProfile: async (data: { name?: string; email?: string; username?: string | null; phone?: string }) => {
+    updateProfile: async (data: { name?: string; email?: string; username?: string | null; phone?: string; email_code?: string }) => {
       return authedFetch(`${API_URL}/api/auth/profile`, {
         method: 'PUT',
         body: JSON.stringify(data),
@@ -2384,6 +2389,8 @@ export const api = {
     save: async (id: string | null, data: Record<string, unknown>): Promise<ShippingRoute> =>
       authedFetch(`${API_URL}/api/shipping-routes${id ? `/${id}` : ''}`, { method: id ? 'PUT' : 'POST', body: JSON.stringify(data) }),
     remove: async (id: string): Promise<{ removed: boolean }> => authedFetch(`${API_URL}/api/shipping-routes/${id}`, { method: 'DELETE' }),
+    /** Every freight bill recorded on the account, newest first (the logistics map reads these). */
+    bills: async (): Promise<FreightBill[]> => authedFetch(`${API_URL}/api/freight-bills`),
   },
 
   /** The Supplier sheet: rename a supplier everywhere (preview, then apply) and read its freight bills. */
@@ -2746,8 +2753,9 @@ export const api = {
       const res = await fetchWithTimeout(`${API_URL}/api/events`);
       return handleResponse(res);
     },
-    getPublic: async (slug: string) => {
-      const res = await fetchWithTimeout(`${API_URL}/api/events/${slug}/public`);
+    /** `seat` is this device's own guest link for the table: with a confirmed seat the answer adds the first names at it. */
+    getPublic: async (slug: string, seat?: string | null) => {
+      const res = await fetchWithTimeout(`${API_URL}/api/events/${slug}/public${seat ? `?seat=${encodeURIComponent(seat)}` : ''}`);
       return handleResponse(res);
     },
     /** Fetch the public post-session recap for a completed event (no auth required). */
@@ -2993,11 +3001,11 @@ export const api = {
 
   // Verification codes power both event identity and passwordless sign-in.
   verify: {
-    requestCode: async (contact: string, purpose: 'signin' | 'event' = 'event') => {
+    requestCode: async (contact: string, purpose: 'signin' | 'event' = 'event', options: { passwordFirst?: boolean } = {}) => {
       const res = await fetchWithTimeout(`${API_URL}/api/verify/request`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ contact, method: 'email', purpose }),
+        body: JSON.stringify({ contact, method: 'email', purpose, ...(options.passwordFirst ? { password_first: true } : {}) }),
       });
       return handleResponse(res);
     },
@@ -3353,6 +3361,7 @@ export const api = {
       });
       if (!res.ok) {
         const error = await res.json().catch(() => null) as { error?: string } | null;
+        if (res.status === 429) throw new ApiError('Too many tries in a short time. Your basket is still here. Wait a minute, then send it again.', res.status);
         throw new ApiError(error?.error || 'Your order request could not be saved. Please try again.', res.status);
       }
       const saved = await res.json();
@@ -3596,6 +3605,7 @@ export const api = {
     mainPage: async (slug: string) => handleResponse(await fetchWithTimeout(`${API_URL}/api/s/${encodeURIComponent(slug)}/tasting-excerpts`)),
     list: async (productId: string) => handleResponse(await fetchWithTimeout(`${API_URL}/api/products/${encodeURIComponent(productId)}/impressions`)),
   },
+  peopleFound: async (productId: string): Promise<{ found: { part: string; term: string }[] }> => handleResponse(await fetchWithTimeout(`${API_URL}/api/products/${encodeURIComponent(productId)}/people-found`)), // tastingFound.ts
 
   wisdomVerifications: {
     get: (accountId: string, entryKind: WisdomEntryKind, entryId: string): Promise<WisdomVerificationReceipt | null> =>
@@ -5152,7 +5162,7 @@ export const api = {
           is_owner: data?.viewer?.is_owner === true,
           request_status: data?.viewer?.request_status === 'approved' ? 'approved' : data?.viewer?.request_status === 'pending' ? 'pending' : null,
         },
-        invoice: data?.invoice ? { invoice_number: data.invoice.invoice_number ?? null, customer_name: typeof data.invoice.customer_name === 'string' ? data.invoice.customer_name : null, date: typeof data.invoice.date === 'string' ? data.invoice.date : null, outstanding_usd: Number(data.invoice.outstanding_usd || 0), settled: typeof data.invoice.outstanding_usd === 'number' && data.invoice.outstanding_usd <= 0, paid: data.invoice.paid === true, lines: Array.isArray(data.invoice.lines) ? data.invoice.lines : [], kept: data.invoice.kept === true, yours_to_send: data.invoice.yours_to_send === true, id: typeof data.invoice.id === 'string' ? data.invoice.id : undefined, deletable: data.invoice.deletable === true, collection: data.invoice.collection?.path ? { title: String(data.invoice.collection.title || 'the collection'), path: String(data.invoice.collection.path) } : null, discount: data.invoice.discount?.percent ? { percent: Number(data.invoice.discount.percent), amount_usd: Number(data.invoice.discount.amount_usd), subtotal_usd: Number(data.invoice.discount.subtotal_usd) } : null, discount_editable: data.invoice.discount_editable === true } : null,
+        invoice: data?.invoice ? { invoice_number: data.invoice.invoice_number ?? null, customer_name: typeof data.invoice.customer_name === 'string' ? data.invoice.customer_name : null, date: typeof data.invoice.date === 'string' ? data.invoice.date : null, sent: typeof data.invoice.sent?.at === 'string' ? { at: data.invoice.sent.at, tracking_number: typeof data.invoice.sent.tracking_number === 'string' ? data.invoice.sent.tracking_number : null } : null, outstanding_usd: Number(data.invoice.outstanding_usd || 0), shipping_usd: data.invoice.shipping_usd, total_usd: data.invoice.total_usd, paid_usd: data.invoice.paid_usd, credit_usd: data.invoice.credit_usd, claims_pending: typeof data.invoice.claims_pending === 'number' ? data.invoice.claims_pending : 0, settled: typeof data.invoice.outstanding_usd === 'number' && data.invoice.outstanding_usd <= 0, paid: data.invoice.paid === true, lines: Array.isArray(data.invoice.lines) ? data.invoice.lines : [], kept: data.invoice.kept === true, yours_to_send: data.invoice.yours_to_send === true, id: typeof data.invoice.id === 'string' ? data.invoice.id : undefined, deletable: data.invoice.deletable === true, collection: data.invoice.collection?.path ? { title: String(data.invoice.collection.title || 'the collection'), path: String(data.invoice.collection.path) } : null, discount: data.invoice.discount?.percent ? { percent: Number(data.invoice.discount.percent), amount_usd: Number(data.invoice.discount.amount_usd), subtotal_usd: Number(data.invoice.discount.subtotal_usd) } : null, discount_editable: data.invoice.discount_editable === true } : null,
       };
     },
     // "I've paid" on an invoice's pay link: a report the shop then confirms.

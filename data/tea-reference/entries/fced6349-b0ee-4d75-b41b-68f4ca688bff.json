@@ -1,0 +1,74 @@
+{
+  "status": "approved",
+  "composedAt": "2026-12-16T15:34:26.160Z",
+  "writer": "claude opus",
+  "checker": "claude opus",
+  "record": {
+    "id": "fced6349-b0ee-4d75-b41b-68f4ca688bff",
+    "name": "Gaba High Mountain",
+    "chineseName": "",
+    "type": "Oolong",
+    "form": null,
+    "year": 2025,
+    "origin": "China",
+    "stockGrams": 200,
+    "pricePerGramUsd": 0.39,
+    "tags": []
+  },
+  "entry": {
+    "productId": "fced6349-b0ee-4d75-b41b-68f4ca688bff",
+    "paragraphs": [
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "Gaba High Mountain is a [GABA oolong](gaba:definition) made in China in 2025. GABA names a way of making tea rather than a plant or a place: the leaf is treated so that the finished tea holds much more gamma-aminobutyric acid, an amino acid already present in tea leaf, than ordinary tea does. To get there, the fresh leaf spends some hours [without oxygen](gaba:making), sealed in a chamber filled with nitrogen or drawn to a vacuum, where it turns its glutamic acid into GABA and cannot break it down again, before it is made into oolong in the usual way. The method [began in Japan](gaba:history) in 1987, with Dr Tsushida and his colleagues at the government tea research institute, and Taiwan's tea research station later adapted it to oolong; the figure most often given for calling a tea GABA tea is [150 milligrams in every 100 grams](gaba:threshold) of dry leaf, though no standard document behind it is quoted."
+      },
+      {
+        "layer": "age",
+        "label": "The years",
+        "text": "This lot was made in 2025, so it is one year old. The oolong people put away for years is the well-made, [well-roasted kind](oolong:ageing), such as Wuyi rock tea, traditional Tieguanyin and roasted Taiwan oolong, while light, green-style oolong is a tea to drink fresh. There are no agreed ages at which an oolong counts as aged."
+      }
+    ],
+    "notice": {
+      "layer": "notice",
+      "styleName": "gABA oolong",
+      "text": "Ripe, dried or stewed fruit such as apricot, honeyed sweetness, a smooth, round body, and little bitterness or astringency; often brown sugar or roasted grain, sometimes wood or spice, and a light fruity sourness."
+    },
+    "missing": [
+      "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
+      "A voice note from you on this lot",
+      "Photos"
+    ]
+  },
+  "claimUses": [
+    {
+      "claimId": "gaba:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "gaba:making",
+      "rev": 2
+    },
+    {
+      "claimId": "gaba:history",
+      "rev": 1
+    },
+    {
+      "claimId": "gaba:threshold",
+      "rev": 1
+    },
+    {
+      "claimId": "oolong:ageing",
+      "rev": 1
+    },
+    {
+      "claimId": "gaba:common-impressions",
+      "rev": 1
+    }
+  ],
+  "problems": [],
+  "unsupported": [],
+  "approvedAt": "2026-12-16T15:34:50.419Z"
+}

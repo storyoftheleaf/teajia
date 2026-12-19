@@ -1,5 +1,5 @@
 // A few hosts: one approved host and one finished hosted table, for every
-// Launch 2 worker to reuse (todo/plans/guests-and-tea-masters-launch-2-run.md,
+// Launch 2 worker to reuse (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md,
 // slice H1).
 //
 // Fabricated data only, for the offline fixture shop.

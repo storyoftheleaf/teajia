@@ -20,7 +20,7 @@
     "paragraphs": [
       {
         "layer": "grade",
-        "text": "This is [An tea](liu-an:definition), one of the names sellers use for Liu An basket tea, and the seller calls it [wild](wild:definition). That word is used loosely on tea. Truly wild tea comes from trees that grew up by themselves in forest and were never planted or tended, and very little of it ever reaches the market. More often the word means a garden that was planted and then left alone for years, which the trade calls huang ye, wild grown tea. The label on its own does not tell you which of the two you are holding."
+        "text": "This is [An tea](liu-an:definition), one of the names for Liu An basket tea, and its leaf is [wild](wild:definition): it grew on bushes left to grow on their own, never planted in rows or tended."
       },
       {
         "layer": "place",
@@ -77,13 +77,9 @@
     {
       "claimId": "liu-an:ageing",
       "rev": 1
-    },
-    {
-      "claimId": "liu-an:common-impressions",
-      "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-12-03T05:29:42.737Z"
+  "approvedAt": "2026-12-15T10:25:02.597Z"
 }

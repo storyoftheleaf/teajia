@@ -1,0 +1,50 @@
+name: Live site catch-up
+
+# Every merge to main must reach teajia.com. Cloudflare Pages builds main by
+# itself, but it drops a build when a newer commit lands, so on 2026-12-16 eight
+# merges in 40 minutes left the live site on an old build the whole time (PRs
+# 1045, 1047 and 1048 were merged and not live). This run waits for the site to
+# show main's newest commit; if it still does not after 15 minutes, it publishes
+# that commit itself through deploy-frontend.yml.
+#
+# One run at a time and never cancelled: a run that is waiting keeps its clock,
+# so a long run of merges still reaches the site within about 20 minutes.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: live-catch-up
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  wait:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      behind: ${{ steps.watch.outputs.behind }}
+      ref: ${{ steps.watch.outputs.ref }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+
+      - id: watch
+        run: node scripts/live-catch-up.mjs --wait-minutes 15
+        env:
+          SITE: https://www.teajia.com
+
+  publish:
+    needs: wait
+    if: needs.wait.outputs.behind == 'true'
+    uses: ./.github/workflows/deploy-frontend.yml
+    with:
+      ref: ${{ needs.wait.outputs.ref }}
+    secrets: inherit

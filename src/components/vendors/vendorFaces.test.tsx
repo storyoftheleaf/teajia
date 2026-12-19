@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { describe, expect, it } from 'vitest';
-import { fileNameWords, filterFaceVendors, orderFaceVendors, suggestVendorForFile, toFaceVendor, vendorFacePhoto, vendorInitials } from './vendorFaces';
+import { faceVendorLine, fileNameWords, filterFaceVendors, orderFaceVendors, suggestVendorForFile, toFaceVendor, vendorFacePhoto, vendorInitials } from './vendorFaces';
 import { VendorFace } from './VendorFace';
 import { VendorFaceGallery } from './VendorFaceGallery';
 
@@ -30,6 +30,16 @@ describe('vendor faces', () => {
     expect(filterFaceVendors(vendors, '林').map(v => v.id)).toEqual(['2']);
     expect(filterFaceVendors(vendors, 'taiwan').map(v => v.id)).toEqual(['2']);
     expect(filterFaceVendors(vendors, '  ')).toHaveLength(2);
+  });
+
+  it('finds a vendor by V code and shows the Chinese name under the face', () => {
+    const pin = toFaceVendor({ id: '34', name: 'Pin Zhi Jia', chinese_name: '品之家', country: 'China', vendor_short_code: 'V34' });
+    const song = toFaceVendor({ id: '33', name: 'Song Shang Pin', chinese_name: '宋上品', company: 'Song Shang Pin', vendorCode: 'V33' });
+    expect(pin.code).toBe('V34');
+    expect(filterFaceVendors([pin, song], 'v34').map(v => v.id)).toEqual(['34']);
+    expect(filterFaceVendors([pin, song], 'V3')).toHaveLength(0);
+    expect(faceVendorLine(pin)).toBe('品之家 · China');
+    expect(faceVendorLine(song)).toBe('宋上品');
   });
 
   it('puts the vendors with a photo first, each group in name order', () => {

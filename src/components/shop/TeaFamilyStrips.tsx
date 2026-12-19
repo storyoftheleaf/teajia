@@ -49,6 +49,7 @@ export function TeaPhotographRow({
     height: p.height,
     shape: p.shape,
     frame: p.frame,
+    film: p.film ?? null,
     alt: p.mine ? `Your photograph of ${teaName}` : p.photographBy ? `${teaName}, photographed by ${p.photographBy}` : `${teaName}, from the family`,
   });
   const shown = showAll ? photographs : photographs.slice(0, ROW_LIMIT);

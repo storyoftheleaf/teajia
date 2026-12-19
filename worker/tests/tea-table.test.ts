@@ -159,6 +159,30 @@ describe('the consent gate', () => {
     expect(keys(await table(env))).toEqual([]);
   });
 
+  it('carries the first six photographs still shown, oldest first, and none hidden or removed', async () => {
+    const { env, db } = setup();
+    const photo = db.sqlite.prepare(`INSERT INTO member_photographs (id, account_id, product_id, author_user_id,
+        journal_entry_id, full_key, small_key, full_bytes, small_bytes, full_width, full_height, small_width, small_height,
+        share_state, shop_use, created_at, updated_at, shape, removed_by_member_at)
+      VALUES (?, ?, 'tea-a', 'member-one', 'journal-one', ?, ?, 10, 5, 2000, 1500, 480, 360, ?, 'none', ?, ?, 'square', ?)`);
+    // Eight more, one second apart; photo-b and photo-c share a moment, so the id breaks the tie.
+    const more: Array<[string, string, string, string | null]> = [
+      ['photo-h', 'page', '2026-11-12 10:00:08', null], ['photo-c', 'page', '2026-11-12 10:00:02', null],
+      ['photo-b', 'offered', '2026-11-12 10:00:02', null], ['photo-d', 'page', '2026-11-12 10:00:03', null],
+      ['photo-hidden', 'page', '2026-11-12 10:00:04', null], ['photo-removed', 'page', '2026-11-12 10:00:05', '2026-11-13'],
+      ['photo-private', 'page', '2026-11-12 10:00:06', null], ['photo-e', 'page', '2026-11-12 10:00:07', null],
+      ['photo-g', 'page', '2026-11-12 10:00:09', null],
+    ];
+    for (const [id, state, at, removed] of more) photo.run(id, SHOP, `${id}/full.jpg`, `${id}/small.jpg`, state, at, at, removed);
+    db.sqlite.prepare(`INSERT INTO family_hides (account_id, target_kind, target_id, hidden_by) VALUES (?, 'photograph', 'photo-hidden', 'owner')`).run(SHOP);
+    await shareToTable(env);
+    // Sharing the tasting shares its photographs; the member then keeps one back.
+    db.sqlite.prepare(`UPDATE member_photographs SET share_state = 'private' WHERE id = 'photo-private'`).run();
+    const [item] = (await table(env)).items;
+    expect(item.photographs.map((p: any) => p.id)).toEqual(['photo-1', 'photo-b', 'photo-c', 'photo-d', 'photo-e', 'photo-h']);
+    expect(item.photographs[1]).toMatchObject({ small_url: 'https://media.teajia.co/photo-b/small.jpg', small_width: 480, shape: 'square', frame: null });
+  });
+
   it('never shows a later sitting, a note written later, or a photograph taken later', async () => {
     const { env, db } = setup();
     await shareToTable(env);
@@ -538,6 +562,24 @@ describe('every piece, once', () => {
     expect(new Set(seen).size).toBe(30);
   });
 
+  it('fills the first page to twenty when the newest pieces are the held ones', async () => {
+    const { db, env } = setup();
+    recaps(db, 27, i => `2026-11-${String(10 + i).padStart(2, '0')} 09:00:00`);
+    for (let i = 21; i < 27; i += 1) {
+      db.sqlite.prepare(`INSERT INTO tea_table_holds (item_kind, item_id, held_by, held_until)
+        VALUES ('recap', ?, 'platform-owner', datetime('now', '+3 days'))`).run(`bulk-${i}`);
+    }
+    const first: any = await table(env);
+    expect(first.held.map((item: any) => item.id)).toEqual(['bulk-26', 'bulk-25', 'bulk-24', 'bulk-23', 'bulk-22', 'bulk-21']);
+    expect(first.items).toHaveLength(20);
+    expect(first.items[0].id).toBe('bulk-20');
+    expect(first.earlier).toBeTruthy();
+    const second: any = await table(env, `?before=${encodeURIComponent(first.earlier)}`);
+    expect(second.held).toEqual([]);
+    expect(second.items.map((item: any) => item.id)).toEqual(['bulk-00']);
+    expect(second.earlier).toBeNull();
+  });
+
   it('refuses a cursor that is not one', async () => {
     const { env } = setup();
     expect((await call(env, null, '/api/tea-table?before=2026-11-20%2009%3A00%3A00~nothing')).status).toBe(400);
@@ -578,5 +620,64 @@ describe('closed', () => {
         expect(response.headers.get('Cache-Control')).toBe(absent.headers.get('Cache-Control'));
       }
     }
+  });
+});
+
+describe('a tea space page grows from use', () => {
+  it('lists the sits held at a space that are on the table, set there or at it on its owner\'s yes', async () => {
+    const { db, env } = setup();
+    db.sqlite.exec(`INSERT INTO saved_locations (id, account_id, name, address) VALUES ('space-1', '${SHOP}', 'The garden room', 'x'),
+      ('space-2', '${SHOP}', 'The hall', 'x')`);
+    db.sqlite.prepare(`UPDATE events SET location_id = 'space-1' WHERE id = 'event-1'`).run();
+    const atSpace = async (space: string) => (await ok(env, null, `/api/tea-spaces/${space}/sits`)).sits.map((sit: any) => sit.slug);
+    expect(await atSpace('space-1')).toEqual([]);
+    expect((await putRecap(env, HOST)).status).toBe(200);
+    expect((await putRecap(env, OTHER_HOST, 'event-2')).status).toBe(200);
+    expect(await atSpace('space-1')).toEqual(['autumn-sit']);
+    db.sqlite.prepare(`INSERT INTO tea_space_asks (id, space_id, space_account_id, event_id, event_account_id, host_user_id, status)
+      VALUES ('ask-1', 'space-1', '${SHOP}', 'event-2', '${OTHER}', 'other-host', 'yes')`).run();
+    expect((await atSpace('space-1')).sort()).toEqual(['autumn-sit', 'other-sit']);
+    expect(await atSpace('space-2')).toEqual([]);
+    await ok(env, PLATFORM, '/api/admin/tea-table/hide', { method: 'POST', body: { kind: 'recap', id: 'event-1', hidden: true } });
+    expect(await atSpace('space-1')).toEqual(['other-sit']);
+  });
+});
+
+describe('a tea page shows the sits it was poured at', () => {
+  it('lists only sits on the table that poured this tea, and loses one its host or the owner takes away', async () => {
+    const { db, env } = setup();
+    db.sqlite.exec(`INSERT INTO event_tea_menu (id, event_id, product_id, account_id) VALUES
+      ('menu-1', 'event-1', 'tea-a', '${SHOP}'), ('menu-draft', 'event-draft', 'tea-a', '${SHOP}')`);
+    const withTea = async (tea: string) => (await ok(env, null, `/api/products/${tea}/sits`)).sits.map((sit: any) => sit.slug);
+    // Published but not put on the table by its host: not here either.
+    expect(await withTea('tea-a')).toEqual([]);
+    expect((await putRecap(env, HOST)).status).toBe(200);
+    expect((await putRecap(env, OTHER_HOST, 'event-2')).status).toBe(200);
+    expect(await withTea('tea-a')).toEqual(['autumn-sit']);
+    expect(await withTea('tea-b')).toEqual([]);
+    // A tea taken out of the shop says nothing about where it was poured.
+    db.sqlite.prepare(`UPDATE products SET is_public = 0 WHERE id = 'tea-a'`).run();
+    expect(await withTea('tea-a')).toEqual([]);
+    db.sqlite.prepare(`UPDATE products SET is_public = 1 WHERE id = 'tea-a'`).run();
+    // A tea the menu has not revealed yet is not said to have been poured.
+    db.sqlite.prepare(`UPDATE event_tea_menu SET reveal_date = '2999-01-01' WHERE id = 'menu-1'`).run();
+    expect(await withTea('tea-a')).toEqual([]);
+    db.sqlite.prepare(`UPDATE event_tea_menu SET reveal_date = NULL WHERE id = 'menu-1'`).run();
+    await ok(env, PLATFORM, '/api/admin/tea-table/hide', { method: 'POST', body: { kind: 'recap', id: 'event-1', hidden: true } });
+    expect(await withTea('tea-a')).toEqual([]);
+  });
+
+  it('carries no vendor or supplier word and no guest', async () => {
+    const { db, env } = setup();
+    db.sqlite.exec(`INSERT INTO event_tea_menu (id, event_id, product_id, account_id) VALUES ('menu-1', 'event-1', 'tea-a', '${SHOP}')`);
+    expect((await putRecap(env, HOST)).status).toBe(200);
+    const text = JSON.stringify(await ok(env, null, '/api/products/tea-a/sits'));
+    expect(text).toContain('autumn-sit');
+    expect(text).not.toMatch(/vendor|supplier|attendee|guest|email/i);
+  });
+
+  it('answers an empty list while the Tea table is closed', async () => {
+    const { env } = setup();
+    expect(await ok({ ...env, TEA_TABLE_OPEN: 'false' }, null, '/api/products/tea-a/sits')).toEqual({ sits: [] });
   });
 });

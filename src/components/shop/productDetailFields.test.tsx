@@ -3,7 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import type { InventoryItem } from '../../types';
 import { AlcoveAboutSection } from './alcove/AlcoveAboutSection';
-import { productGallery, teaReading, teawareFacts, teawareReading } from './productDetailFields';
+import { definingFigure, plantFigure, productGallery, teaIntroduction, teaReading, teawareFacts, teawareReading } from './productDetailFields';
 
 const item: InventoryItem = {
   id: 'test', category: 'tea', type: 'Shou', name: 'Test', variant: '', year: '', origin: '',
@@ -22,20 +22,47 @@ describe('product fields on the page and quick view', () => {
     }
     expect(card).toContain('Style aroma reference');
     expect(card).toContain('Introduction text');
-    expect(teaReading(tea, 'page').introduction).toBe('Introduction text');
-    expect(page).not.toContain('Introduction text');
+    // The box line is built from records; the description stays whole in About this tea.
+    expect(teaReading(tea, 'page').introduction).toBeUndefined();
+    expect(page).toContain('Introduction text');
     expect(page).not.toContain('Cited style detail');
     expect(productGallery(tea, 'card').allImages).toHaveLength(3);
     expect(productGallery(tea, 'page').allImages).toHaveLength(4);
   });
 
-  it('opens on supported detail and leaves a name-and-type-only listing without a lead', () => {
+  it('opens on the kind of tea, its place and plant, from the records', () => {
     expect(teaReading({ ...item, name: 'Test', description: 'Test.' }, 'page').introduction).toBeUndefined();
     expect(teaReading({ ...item, description: '', form: 'Loose Leaf', origin: 'Wuzhou, Guangxi' }, 'page').introduction)
-      .toBe('Loose leaf from Wuzhou, Guangxi.');
-    const tea = teaReading({ ...item, description: 'A small hollow tuo.\n\nThe longer account.' }, 'page');
-    expect(tea.introduction).toBe('A small hollow tuo.');
-    expect(tea.sections[0].paragraphs).toEqual(['The longer account.']);
+      .toBe('Shou, a pu’er from Wuzhou in Guangxi.');
+    expect(teaReading({ ...item, form: 'Cake', origin: 'Menghai, Yunnan, China' }, 'page').introduction)
+      .toBe('Shou, a pu’er cake from Menghai in Yunnan.');
+    expect(teaReading({ ...item, type: '', description: '', form: 'Loose Leaf', origin: 'Wuzhou, Guangxi' }, 'page').introduction)
+      .toBe('This tea comes from Wuzhou in Guangxi.');
+    // The plant is said plainly, never as someone's word (Adrian, 2026-12-15).
+    expect(teaReading({ ...item, type: 'Sheng Puer', description: '', form: 'Loose Leaf', origin: 'Bulang Mountain, China', plantKind: 'wild' }, 'page').introduction)
+      .toBe('Harvested from wild trees: Sheng Puer from Bulang Mountain.');
+    // Adrian, 2026-12-15: say what kind of tea it is first, place the mountain in Chaozhou,
+    // and say what the words of the name mean. A description's claim never reaches the box.
+    const dancong: InventoryItem = { ...item, type: 'Oolong', variant: 'Jilong Kan Mother Tree Dancong', form: 'Loose Leaf',
+      origin: 'Phoenix Mountain, Chaozhou, China', plantKind: 'mother_tree', plantAgeYears: 300,
+      cultivar: 'Jilong Kan (鸡笼刊), Zhi Lan Xiang aroma type', description: 'Made in 2006 and kept dry in Guangzhou ever since.' };
+    // Adrian, 2026-12-15: Phoenix said once, the tree is the Jilong Kan mother tree itself,
+    // and the line opens on the most defining fact, then widens: tree › aroma type › kind › family › place.
+    // The aroma type describes the scent and closes the line; it is not a rung.
+    // The tree's age is the figure beside the year, never said again in the line (Adrian's 300-twice note).
+    expect(teaReading(dancong, 'page').introduction).toBe('Picked from the Jilong Kan (chicken coop) mother tree itself: '
+      + 'Dancong, an oolong from Phoenix Mountain in Chaozhou, with a Zhi Lan Xiang (orchid fragrance) scent.');
+    expect(teaReading({ ...dancong, plantKind: 'old_tree', plantAgeYears: undefined }, 'page').introduction)
+      .toBe('Picked from old trees (gushu): Dancong, an oolong from Phoenix Mountain in Chaozhou. '
+        + 'Its strain is Jilong Kan (chicken coop), with a Zhi Lan Xiang (orchid fragrance) scent.');
+    expect(teaReading(dancong, 'page').sections[0].paragraphs).toEqual(['Made in 2006 and kept dry in Guangzhou ever since.']);
+  });
+
+  it('sets the defining plant beside the year', () => {
+    expect(plantFigure({ plantKind: 'wild' })).toEqual({ value: 'Wild', label: 'trees', to: '/wisdom/grade/wild', words: 'wild trees', rung: 'old trees' });
+    expect(plantFigure({ plantKind: 'mother_tree', plantAgeYears: 300 })).toEqual({ value: '300', label: 'year mother tree', to: '/wisdom/grade/mother-tree', words: 'mother tree', rung: 'one plant' });
+    expect(plantFigure({ plantKind: 'garden' })).toBeUndefined();
+    expect(plantFigure({})).toBeUndefined();
   });
 
   it('leads the object facts with its form, capacity and condition', () => {
@@ -83,5 +110,29 @@ describe('product fields on the page and quick view', () => {
     expect(page).toContain('Clay history text');
     expect(page).toContain('/shop?type=Oolong&amp;store=fixture-shop');
     expect(page).not.toContain('Flavor &amp; Aroma Profile');
+  });
+
+  it('picks the second figure from the ladder: plant, aroma, strain, grade, pressed piece, never loose leaf', () => {
+    const tea = { variant: '', name: 'Qishi Niandai Gong Ting Pu\'er', chineseName: '七十年代宮廷普洱', form: 'Loose Leaf' };
+    expect(definingFigure(tea)).toMatchObject({ value: 'Gong Ting', label: 'grade', rung: 'grade' });
+    expect(definingFigure({ ...tea, cultivar: 'Zhi Lan Xiang aroma type' })).toMatchObject({ label: 'aroma', rung: 'aroma' });
+    expect(definingFigure({ ...tea, cultivar: 'Zhi Lan Xiang aroma type', plantKind: 'wild' })).toMatchObject({ rung: 'old trees' });
+    expect(definingFigure({ variant: '', name: 'Plain', form: 'Loose Leaf' })).toBeUndefined();
+    // The ginseng aroma in the name outranks the grade (Adrian, 2026-12-16: "the ginseng is the interesting aspect").
+    expect(definingFigure({ ...tea, chineseName: '七十年代蔘香宮廷普洱' }))
+      .toMatchObject({ value: 'Ginseng', label: 'aroma', to: '/wisdom/grade/shen-xiang', rung: 'aroma' });
+    expect(teaReading({ ...item, ...tea, type: 'Shou Puer', description: '', chineseName: '七十年代蔘香宮廷普洱' }, 'page').introduction)
+      .toBe('Shou Puer, with a ginseng aroma.');
+    // With no place, the aroma closes the line instead of leaving the box to the old rows.
+    expect(teaReading({ ...item, type: 'Shou Puer', description: '', cultivar: 'Zhi Lan Xiang aroma type' }, 'page').introduction)
+      .toMatch(/^Shou.*with a Zhi Lan Xiang \(orchid fragrance\) scent\.$/);
+    expect(definingFigure({ variant: '', name: 'Plain', form: 'Cake', pieceWeightG: 357 })).toMatchObject({ value: '357 g', label: 'cake', rung: 'piece' });
+  });
+});
+
+describe('the line under the year', () => {
+  it('never says "tea tea" when the family is itself named a tea', () => {
+    const line = teaIntroduction({ ...item, type: 'Dark', name: 'Inward', variant: 'Liu Bao', origin: 'Cangwu, Guangxi', origin_region: 'Cangwu, Guangxi', origin_country: 'China' } as InventoryItem);
+    expect(line).not.toMatch(/\btea tea\b/);
   });
 });

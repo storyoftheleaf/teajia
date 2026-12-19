@@ -49,7 +49,7 @@ const MICRO_LABEL = 'font-sans text-ui-10 uppercase tracking-[0.2em]';
  *
  * Vertical placement stays in CSS (`.cart-toast` in card-utilities.css), where
  * a `:has(.nav-storey)` rule already lifts the band clear of the bottom bar's
- * upper storey (a tea page's order bar, the shop's search line) on a phone.
+ * upper storey (a shop page's order bar) on a phone.
  */
 export const CartToast: React.FC<CartToastProps> = ({
   itemName,
@@ -96,7 +96,7 @@ export const CartToast: React.FC<CartToastProps> = ({
         <motion.div
           role="status"
           aria-live="polite"
-          className="cart-toast fixed z-toast bottom-nav-gap lg:bottom-8 lg:left-auto lg:right-8 lg:w-[380px] pointer-events-none"
+          className="cart-toast fixed z-toast lg:bottom-8 lg:left-auto lg:right-8 lg:w-[380px] pointer-events-none"
           initial={{ y: 12, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 8, opacity: 0 }}

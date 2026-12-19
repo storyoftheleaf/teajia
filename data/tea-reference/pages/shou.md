@@ -7,8 +7,11 @@ native_name: 熟普洱
 parent: puer
 visibility: public
 source_ids:
-  - pu-erh-pile-microbiome-2025
   - white2tea-ripe-puer
+  - pu-erh-pile-multiomics-2025
+  - pu-erh-microbiome-metabolites-2016
+  - pu-erh-pile-microbiome-2025
+  - two-ap-foods-review-2017
 ---
 
 ## What ripe pu’er is {#definition}
@@ -19,9 +22,13 @@ Ripe pu’er is pu’er whose leaf is fermented in a warm, damp pile before it i
 
 Ripe pu’er is made by fermenting tea leaves in a damp pile, a process called wet piling. [cite:white2tea-ripe-puer] Sun-dried leaf is wetted and heaped so that heat, moisture and microbes can work on it. The heat comes from the microbes themselves, so the pile is covered to hold it in, then turned about once a week to spread it and let air in. It is kept below about 65°C, because hotter than that the leaf starts to char. After one to two months the leaf is dried. Yunnan’s state factories brought the method into production in 1973, after a joint team studied faster piling in Guangdong.
 
-## How piling came to be {#piling-history}
+## What happens in the pile {#wet-piling-why}
 
-Before 1949, pu’er already reached Hong Kong and Guangzhou red in the cup. Leaf was packed damp into bamboo baskets, the caravan journey could take a year, and merchants kept the tea for years more before selling it. When faster transport brought fresher tea in the 1950s, those drinkers missed the old taste, and the trade set out to hurry it. In Macau and Hong Kong, Lu Zhuxun sprinkled leaf with water to speed its change. From 1959 the Guangdong tea company in Guangzhou developed a faster fermentation, often blending Yunnan leaf with Guangdong leaf. Yunnan had its own beginnings too: dampening leaf for its pressed jin cha, and in 1958 a steam method at Xiaguan that cut fermentation to about fifteen days.
+A 2025 study in Microorganisms followed a pu'er pile across 15 time points and found Bacillus, a bacterium, and Aspergillus, a mould, among its dominant genera. Strains isolated from the pile, mainly those two, broke down polysaccharides and proteins in the lab. A 2016 PLOS ONE study found fungal diversity drops and bacterial diversity rises during fermentation. [cite:pu-erh-pile-multiomics-2025] [cite:pu-erh-microbiome-metabolites-2016]
+
+## The first attempts at piling {#piling-history}
+
+Before 1949, pu’er already reached Hong Kong and Guangzhou red in the cup: the caravan journey could take a year, and merchants kept the tea for years more. When faster transport brought fresher tea in the 1950s, those drinkers missed the old taste. In Macau and Hong Kong, Lu Zhuxun sprinkled leaf with water to speed its change. From 1959 the Guangdong tea company in Guangzhou developed a faster fermentation, often blending Yunnan leaf with Guangdong leaf. Yunnan had its own beginnings too, and in 1958 a steam method at Xiaguan cut fermentation to about fifteen days.
 
 ## Yunnan learns the pile {#piling-1973}
 
@@ -46,6 +53,10 @@ After ten years or more, a well-kept ripe pu’er grows smooth and deep, with wo
 ## A sticky rice scent {#rice-scent}
 
 A ripe pu’er can smell of cooked sticky rice with nothing added to it. The scent of fragrant rice and pandan leaf comes mostly from one compound, 2-acetyl-1-pyrroline, which some tasters call popcorn-like. A 2025 study that followed a ripe pu’er wet pile for 30 days found that same compound building up in the later stages, as a main source of the pile’s popcorn and roasted notes. [cite:pu-erh-pile-microbiome-2025] So the rice smell can come from the pile itself.
+
+## Why it smells of sticky rice {#rice-scent-why}
+
+The smell is mostly one molecule, 2-acetyl-1-pyrroline, the main scent of fragrant rice, also found in pandan leaf and popcorn. It forms in the Maillard reaction, when 1-pyrroline, made from the amino acids proline and ornithine, meets the breakdown products of sugars under heat. [cite:two-ap-foods-review-2017] A ripe pu’er pile is a warm, damp mass of leaf, and a 2025 study that followed one for 30 days found the compound building up in its later stages. [cite:pu-erh-pile-microbiome-2025] So the rice scent can come from the pile with nothing added.
 
 ## Brewing ripe pu’er {#brewing}
 

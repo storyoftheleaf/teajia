@@ -56,7 +56,7 @@ test('a stranger joins from Add your tasting with three fields, lands in the tas
   try {
     // 1. Signed out, the invitation is still on the tea.
     await page.goto(teaPath);
-    await page.getByRole('button', { name: 'Add your tasting' }).first().click();
+    await page.getByRole('button', { name: /Add your tasting|^Taste$/ }).first().click();
     await expect(page).toHaveURL(/\/signup\?returnTo=/);
     expect(decodeURIComponent(page.url())).toContain('taste=1');
 

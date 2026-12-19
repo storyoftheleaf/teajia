@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import worker from '../src/index';
 import { SqliteD1, seedIdentity } from './helpers/sqliteD1';
 
-// Lane B of todo/plans/creator-profiles.md: the public contributor API
+// Lane B of https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/creator-profiles.md: the public contributor API
 // (/api/people, /api/people/:slug). Covers every field this lane added --
 // business_name, typed links, gallery, words + quote anchor, hosting, tea
 // selection -- plus the auto-publish rule and the still-unpublished 404.

@@ -10,8 +10,13 @@ export function styleInGeneral(styleName: string): string {
 
 const NOTICE_IN = /^what people often notice in\s+(.+)$/i;
 
+/** The X of a "What people often notice in X" label, or null when the label is not one. */
+export function noticeSubject(label: string): string | null {
+  return label.trim().match(NOTICE_IN)?.[1]?.trim() || null;
+}
+
 /** A Wisdom label shown on a tea's page; a "What people often notice in X" label becomes "X in general". */
 export function teaPageLabel(label: string): string {
-  const match = label.trim().match(NOTICE_IN);
-  return match ? styleInGeneral(match[1]) : label;
+  const subject = noticeSubject(label);
+  return subject ? styleInGeneral(subject) : label;
 }

@@ -5,9 +5,9 @@ import { useStepParam } from '../hooks/useStepParam';
 import { motion, useReducedMotion } from 'framer-motion';
 import { LogoEmblem } from '../components/Logos/LogoEmblem';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
-import { ROMAN_LOWER, START_WAYS, type StartWay } from './start/startWays';
+import { OFFERINGS_FRONT, ROMAN_LOWER, WAY_COVER_PHOTO, START_WAYS, wayCardHeight, wayCardSpan, type StartWay } from './start/startWays';
 import { BandImage, CoverBand, TeaSpaceRoot } from '../components/teaSpace/TeaSpaceBands';
-import { useTeaSpaceRooms } from '../components/teaSpace/TeaSpaceRooms';
+import { useTeaSpaceRooms } from '../components/teaSpace/useTeaSpaceRooms';
 import { BAR_WORDS } from '../components/navSections';
 import { OFFERINGS_PATH } from '../lib/routes';
 import { mediaUrl } from '../lib/mediaUrl';
@@ -64,9 +64,9 @@ const Gathering: React.FC<{ still: boolean }> = ({ still }) => {
   <>
   <CoverBand
     short
-    kicker="Start here"
+    kicker={OFFERINGS_FRONT.kicker}
     title={BAR_WORDS.offerings}
-    lede="Choose the way in that meets you where you are."
+    lede={OFFERINGS_FRONT.lede}
     media={shown
       ? <BandImage src={mediaUrl(shown.photos[0])} alt={`${shown.name}, a tea space set up by Teajia`} position="50% 40%" eager testId="offerings-cover" />
       : settled ? <BandImage src={FALLBACK_COVER} position="50% 45%" eager testId="offerings-cover" /> : <span />}
@@ -80,21 +80,20 @@ const Gathering: React.FC<{ still: boolean }> = ({ still }) => {
     <motion.div animate={still ? undefined : { rotate: 360 }} transition={{ duration: 80, ease: 'linear', repeat: Infinity }}>
       <LogoEmblem size={44} color="var(--tea-gold)" />
     </motion.div>
-    <h2 className="type-door-title mt-5 text-center text-tea-text" style={{ textWrap: 'balance' }}>Where would you like to begin?</h2>
+    <h2 className="type-door-title mt-5 text-center text-tea-text" style={{ textWrap: 'balance' }}>{OFFERINGS_FRONT.ask}</h2>
 
     <nav aria-label="Ways in" className="mt-8 grid w-full grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {START_WAYS.map((way, index) => (
         <motion.div
           key={way.id}
-          // The first way, and a last one left alone on its row, take the full width.
-          className={index === 0 || (index === START_WAYS.length - 1 && (START_WAYS.length - 1) % 3 === 1) ? 'sm:col-span-2 lg:col-span-3' : ''}
+          className={wayCardSpan(index)}
           initial={still ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: EASE, delay: 0.15 + index * 0.07 }}
         >
           <PhotoCard
             to={wayPath(way.id)}
-            heightClass={index === 0 ? 'h-56 lg:h-64' : 'h-56'}
+            heightClass={wayCardHeight(index)}
             photo={<Photo way={way} className="absolute inset-0 -z-20" imgClassName={PHOTO_CARD_IMG} />}
             numeral={ROMAN_LOWER[index]}
             title={way.title}
@@ -122,7 +121,7 @@ const Space: React.FC<{ way: StartWay; still: boolean }> = ({ way, still }) => {
   return (
     <div>
       <section aria-labelledby="start-space-title" className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
-        <Photo way={way} editable className="relative h-[52vh] min-h-[18rem] lg:order-2 lg:h-[86vh]" />
+        <Photo way={way} editable className={`relative ${WAY_COVER_PHOTO}`} />
         <div className="flex flex-col justify-center px-6 py-8 sm:px-10 lg:px-16 lg:py-10">
           <motion.div {...rise(0)}>
             <Link to={OFFERINGS_PATH} className={`label-caps tap-target !justify-start inline-flex items-center gap-3 text-tea-text-sec transition-colors duration-300 before:h-px before:w-6 before:bg-current before:transition-all before:duration-500 hover:text-tea-gold hover:before:w-10 ${FOCUS}`}>All ways in</Link>

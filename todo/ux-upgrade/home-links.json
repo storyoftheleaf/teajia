@@ -403,13 +403,13 @@
        "whoText": "Drafted, waiting on your words. Talk them and I put them in place of the draft."
       },
       {
-       "t": "Three place lists (/tea-houses/visit, /spaces, /find-a-table) as one",
+       "t": "Two place lists (/tea-houses/visit, /spaces) as one",
        "who": "draft",
        "id": "create-4",
-       "today": "There are three separate lists of places to visit.",
+       "today": "There are two separate lists of places to visit (Find a table folded into Tea spaces on 2026-12-15).",
        "after": "There is one list of places.",
-       "head": "One list of places instead of three",
-       "detail": "Places to visit live in three separate lists: /tea-houses/visit, /spaces and /find-a-table. A visitor can't tell which is the real one. I would draft one list that replaces all three, for you to see before it goes live.",
+       "head": "One list of places instead of two",
+       "detail": "Places to visit live in two separate lists: /tea-houses/visit and /spaces. A visitor can't tell which is the real one. I would draft one list that replaces both, for you to see before it goes live.",
        "whoText": "I draft it once you say yes to having one list."
       },
       {

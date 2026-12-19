@@ -153,7 +153,7 @@ export const calculatePricing = (
      selling, which is the admin disagreeing with the shop about the same tea. */
   const rateToUSD = isUnrecordedCurrency(currency) ? 1 : rateToUsd(rates, currency);
   if (costAmount == null || !rateToUSD || rateToUSD <= 0) {
-    return { totalShipping: 0, costPerGramSource: 0, trueCostUSD: 0, suggestedRetailUSD: 0, rateUsed: 0 };
+    return { totalShipping: 0, costPerGramSource: 0, trueCostUSD: 0, suggestedRetailUSD: 0, rateUsed: 0, leafPerUnitUSD: 0, freightPerUnitUSD: 0 };
   }
 
   // 2. Calculate Total Cost in Source Currency
@@ -180,7 +180,11 @@ export const calculatePricing = (
     costPerGramSource: costPerUnitSource,
     trueCostUSD,
     suggestedRetailUSD,
-    rateUsed: rateToUSD
+    rateUsed: rateToUSD,
+    /** The leaf alone a gram in USD, the part the markup multiplies. */
+    leafPerUnitUSD: goodsPerUnitUSD,
+    /** Freight a gram in USD, passed on at cost. */
+    freightPerUnitUSD,
   };
 };
 

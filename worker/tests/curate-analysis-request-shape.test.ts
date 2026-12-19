@@ -6,9 +6,12 @@ import {
   AnalysisProviderError,
   analysisProviderFailure,
   buildAnalysisProviderBody,
+  countUnionParameters,
   CURATE_IMPORT_ANALYSIS_DEFAULT_MODEL,
   sanitizedProviderDetail,
+  STRUCTURED_OUTPUT_UNION_LIMIT,
 } from '../src/curateAnalysisProvider';
+import { IMPORT_ANALYSIS_OUTPUT_SCHEMA } from '../src/curateImportAnalysis';
 
 /**
  * The analysis request must fit the model it is sent to.
@@ -56,6 +59,21 @@ describe('the analysis request is built against the model it is sent to', () => 
     expect(request).not.toHaveProperty('output_config');
     expect(request).not.toHaveProperty('temperature');
     expect(promptOf(request)).toContain(ANALYSIS_JSON_ONLY_INSTRUCTION);
+  });
+});
+
+describe('a schema the provider would refuse is sent in words', () => {
+  it('counts anyOf and array types as union parameters', () => {
+    expect(countUnionParameters({ type: 'object', properties: { a: { anyOf: [{ type: 'string' }, { type: 'null' }] }, b: { type: ['number', 'null'] }, c: { type: 'string' } } })).toBe(2);
+  });
+
+  it('never sends the import schema as output_config while it is over the limit, and puts it in the prompt', () => {
+    expect(countUnionParameters(IMPORT_ANALYSIS_OUTPUT_SCHEMA)).toBeGreaterThan(STRUCTURED_OUTPUT_UNION_LIMIT);
+    const request = buildAnalysisProviderBody({ model: CURATE_IMPORT_ANALYSIS_DEFAULT_MODEL, maxTokens: 8192, prompt: 'READ THIS', media: [], schema: IMPORT_ANALYSIS_OUTPUT_SCHEMA });
+    expect(request).not.toHaveProperty('output_config');
+    expect(request).not.toHaveProperty('temperature');
+    expect(promptOf(request)).toContain(ANALYSIS_JSON_ONLY_INSTRUCTION);
+    expect(promptOf(request)).toContain('JSON_SCHEMA=');
   });
 });
 

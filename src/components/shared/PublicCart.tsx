@@ -10,6 +10,7 @@ import { internationalWhatsAppNumber } from '../../lib/whatsappContact';
 import { resolveContactChannels } from '../../lib/contact';
 import { useRates } from '../../admin/hooks/useAdminData';
 import { useShopPrice } from '../shop/shopPrice';
+import { useCartCatalogue } from '../../hooks/useCartCatalogue';
 import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';
 import { WHATSAPP_UPDATES_DEFAULT, WhatsAppUpdatesConsent, updateEmailError, updateEmailForRequest } from './WhatsAppUpdatesConsent';
 import { isoCurrencyCode } from '../../lib/currency';
@@ -20,7 +21,7 @@ import { CartItemRow } from './CartItem';
 import { api, ApiError, getTokenClaims } from '../../lib/api';
 import { useMyTeaCredit } from '../../hooks/useMyTeaCredit';
 import { formatCredit, hostCreditApi, type TeaCreditUse } from '../../lib/hostCreditApi';
-import { agreedItemForDisplay } from '../../lib/orderTrackingDomain';
+import { receiptItems } from '../../lib/orderTrackingDomain';
 import { createHumanOrderRef, createInquiryPayloadKey, createTrackingToken, matchesPendingGuestBuyer, validateStoreCart } from '../../lib/publicCartDomain';
 import { checkoutDetailsStorageKey, checkoutLocation, isUsDelivery, readCheckoutDetails, validateCheckoutDetails, type CheckoutDetails, type DeliveryChoice, type ReplyChannel } from '../../lib/checkoutDetails';
 import { readRecentOrderRequests, rememberRecentOrderRequest, recentOrderRequestPath, type RecentOrderRequest } from '../../lib/recentOrderRequests';
@@ -56,6 +57,8 @@ type SavedOrder = {
   shippingTotal?: string;
   shippingQuoteRequested?: boolean;
   handoff: boolean;
+  /** Collected in Bali: nothing is shipped, so the receipt must not talk about shipping. */
+  pickup: boolean;
   /** The customer chose WhatsApp (with or without a number), not email. */
   viaWhatsApp: boolean;
   credit?: { userId: string; invoiceId?: string; request?: TeaCreditUse };
@@ -146,6 +149,10 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
   const detailKey = checkoutDetailsStorageKey(activeUserId);
   const pendingKey = pendingOrderStorageKey(storeSlug, activeUserId);
   const [details, setDetails] = useState(() => readCheckoutDetails(isBaliStore, activeUserId));
+  // Somewhere the shop does not ship to yet: the order goes to the shop as a
+  // question on WhatsApp, and nothing is saved until the shop has answered.
+  const [elsewhere, setElsewhere] = useState(false);
+  const [elsewhereCountry, setElsewhereCountry] = useState('');
   const account = useAppStore(state => state.authUser);
   const [replyChoice, setReplyChoice] = useState<'whatsapp' | 'website' | null>(() => (readCheckoutDetails(isBaliStore, activeUserId).contact.includes('@') ? 'website' : null));
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -173,11 +180,26 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
   const currency = useAppStore(s => s.currency);
   const setCurrency = useAppStore(s => s.setCurrency);
   const clearPublicCart = useAppStore(s => s.clearPublicCart);
+  // The basket is kept in the browser: price it again from today's catalogue each time it opens.
+  const repricePublicCart = useAppStore(s => s.repricePublicCart);
+  const catalogue = useCartCatalogue(storeSlug, isOpen && cart.length > 0);
+  const [repricedIds, setRepricedIds] = useState<string[]>([]);
+  useEffect(() => {
+    if (!catalogue) return;
+    const moved = repricePublicCart(catalogue);
+    if (moved.length) setRepricedIds(previous => [...new Set([...previous, ...moved])]);
+  }, [catalogue, repricePublicCart]);
   const { data: rates = [] } = useRates();
   const shopPrice = useShopPrice();
   const isFixedPackOrder = (placedOrder?.items ?? cart).some(item => item.exactPackPriceUsd != null);
   const channels = resolveContactChannels({ whatsappNumber: isFixedPackOrder ? undefined : whatsappNumber, email: contactEmail, message: '' });
   const receiptWhatsApp = placedOrder?.whatsappNumber;
+  const askElsewhere = isBaliStore && !!channels.whatsapp && !!whatsappNumber;
+  const elsewhereMessage = [
+    `Hi, I am in ${elsewhereCountry.trim() || 'another country'} and would like to order from ${storeName}:`,
+    ...cart.map(item => `- ${item.name}${item.category === 'tea' ? `, ${(item.packs ?? 1) > 1 ? `${item.packs} × ` : ''}${item.packGrams ?? item.quantityGrams} g` : ''}`),
+    'Can it be sent here?',
+  ].join('\n');
   const replyMode: 'whatsapp' | 'website' = replyChoice === 'website' || !channels.whatsapp ? 'website' : 'whatsapp';
   const channel: ReplyChannel = replyMode === 'website' ? 'website' : details.contact.trim() ? 'whatsapp' : 'whatsapp-chat';
   const subtotal = useMemo(() => cart.reduce((total, item) => total + item.totalPrice, 0), [cart]);
@@ -355,10 +377,9 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
         via,
       }, activeUserId);
       const trackingUrl = `${window.location.origin}/order/${result.tracking_token}`;
-      const savedItems: PublicCartItem[] = result.invoice_items ? result.invoice_items.map(line => {
-        const original = cart.find(item => item.id === line.product_id && item.quantityGrams === line.quantity);
-        return { ...original, ...agreedItemForDisplay(line), variant: original?.variant || '', storeSlug, storeName };
-      }) : [...cart];
+      const savedItems: PublicCartItem[] = result.invoice_items
+        ? receiptItems(cart, result.invoice_items).map(item => ({ ...item, storeSlug, storeName }))
+        : [...cart];
       const savedSubtotal = result.total_estimate_usd ?? savedItems.reduce((sum, item) => sum + item.totalPrice, 0);
       const shipping = result.shipping_checkout ?? result.shipping_quote;
       const total = savedSubtotal + (shipping?.shipping_usd ?? 0);
@@ -373,7 +394,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
         type: 'inquiry', ref: result.ref_number, invoiceNumber: result.invoice_number, trackingUrl,
         customerName: details.name.trim(), customerContact: contact, customerLocation: location,
         notes: details.notes.trim(), currency: orderCurrency,
-        items: savedItems.map(item => ({ name: item.name, variant: item.variant, quantity: item.packGrams ?? item.quantityGrams, packs: item.packs ?? 1, unit: item.category === 'tea' ? 'g' : ' pcs', price: formatTotal(item.totalPrice / (item.packs ?? 1)), total: formatTotal(item.totalPrice) })),
+        items: savedItems.map(item => ({ name: item.name, variant: item.variant?.trim().toLowerCase() === item.name.trim().toLowerCase() ? undefined : item.variant, quantity: item.packGrams ?? item.quantityGrams, packs: item.packs ?? 1, unit: item.category === 'tea' ? 'g' : ' pcs', price: formatTotal(item.totalPrice / (item.packs ?? 1)), total: formatTotal(item.totalPrice) })),
         subtotal: formatTotal(savedSubtotal), total: formatTotal(total),
       });
       const request: RecentOrderRequest = { trackingToken: result.tracking_token, reference: result.ref_number, storeSlug, createdAt: new Date().toISOString() };
@@ -382,7 +403,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
       if (!isCurrentBasket()) return;
       if (via && currentOrderVia() === via) forgetOrderVia();
       setEditedUpdates(null);
-      setPlacedOrder({ request, storeName, whatsappNumber: channels.whatsapp ? whatsappNumber : undefined, items: savedItems, total: formatTotal(total), message: orderMessage, remembered, invoiceNumber: result.invoice_number, paymentDeadline: result.checkout_payment_deadline ?? result.shipping_checkout?.payment_deadline ?? result.pickup_payment_deadline, shippingQuoteRequested: result.shipping_quote_requested, shippingTotal: shipping ? formatTotal(shipping.shipping_usd) : undefined, handoff: channel === 'whatsapp-chat', viaWhatsApp: channel !== 'website', credit });
+      setPlacedOrder({ request, storeName, whatsappNumber: channels.whatsapp ? whatsappNumber : undefined, items: savedItems, total: formatTotal(total), message: orderMessage, remembered, invoiceNumber: result.invoice_number, paymentDeadline: result.checkout_payment_deadline ?? result.shipping_checkout?.payment_deadline ?? result.pickup_payment_deadline, shippingQuoteRequested: result.shipping_quote_requested, shippingTotal: shipping ? formatTotal(shipping.shipping_usd) : undefined, handoff: channel === 'whatsapp-chat', pickup: details.delivery === 'bali-pickup', viaWhatsApp: channel !== 'website', credit });
       setPendingAttempt({ key: pendingKey, value: null });
       setCreditChoice(null);
       setRecentRequests(readRecentOrderRequests(storeSlug, undefined, activeUserId));
@@ -480,7 +501,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
         <div role="status" className="space-y-2">
           <p className="font-display text-ui-26 leading-tight text-tea-text">{placedOrder.paymentDeadline
             ? 'Your order is reserved.' : `Your request is saved with ${placedOrder.storeName}.`}</p>
-          <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">{placedOrder.paymentDeadline ? 'Open your order to pay securely and follow its payment status.' : 'Your order request and draft invoice are saved. We’ll confirm your tea first; shipping is quoted and charged separately later.'}</p>
+          <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">{placedOrder.paymentDeadline ? 'Open your order to pay securely and follow its payment status.' : placedOrder.pickup ? 'Your order request and draft invoice are saved. We’ll confirm your tea, then arrange the pickup with you.' : 'Your order request and draft invoice are saved. We’ll confirm your tea first; shipping is quoted and charged separately later.'}</p>
           {placedOrder.invoiceNumber && <p className="num text-ui-13 text-tea-text-sec">{`Invoice ${placedOrder.invoiceNumber}`}</p>}
           {receiptCredit && <div aria-live="polite">
             {receiptCredit.request ? <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">
@@ -511,7 +532,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
           </div>
           <p className="font-body text-ui-13 text-tea-text-sec">{placedOrder.paymentDeadline
             ? `Pay by ${new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Makassar' }).format(new Date(placedOrder.paymentDeadline))} Bali time to keep your reservation.`
-            : placedOrder.shippingQuoteRequested ? 'Pay for your tea first. Shipping is quoted and charged separately later.' : placedOrder.shippingTotal ? 'Shipping is quoted. We’ll confirm availability with you before payment.' : 'Shipping is arranged personally. No payment has been taken.'}</p>
+            : placedOrder.shippingQuoteRequested ? 'Pay for your tea first. Shipping is quoted and charged separately later.' : placedOrder.shippingTotal ? 'Shipping is quoted. We’ll confirm availability with you before payment.' : placedOrder.pickup ? 'Pickup is free. No payment has been taken.' : 'Shipping is arranged personally. No payment has been taken.'}</p>
         </div>
         {receiptWhatsApp && placedOrder.viaWhatsApp && !placedOrder.paymentDeadline && <section className="space-y-2" aria-label="Discuss your saved order">
           <h3 className={`${T.h3} text-tea-text`}>{placedOrder.handoff ? 'One more step' : 'On WhatsApp'}</h3>
@@ -539,26 +560,39 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
           <fieldset disabled={isPersisting} className="min-w-0 space-y-7">
             <legend className="sr-only">Your tea selection and delivery details</legend>
             {isFixedPackOrder && <p className="mb-3 text-ui-13 text-tea-text-sec">Order from {storeName}</p>}
-            <div className="space-y-7 !mt-0">{cart.map(item => <CartItemRow key={lineKeyOf(item)} item={item} onRemove={removeItem} onUpdateQuantity={onUpdateQuantity} onUpdatePacks={onUpdatePacks} onNavigate={onClose} />)}</div>
+            <div className="space-y-7 !mt-0">{cart.map(item => <CartItemRow key={lineKeyOf(item)} item={item} priceChanged={repricedIds.includes(item.id)} onRemove={removeItem} onUpdateQuantity={onUpdateQuantity} onUpdatePacks={onUpdatePacks} onNavigate={onClose} />)}</div>
             {unavailable && <div role="status" className={`${T.bodyLight} text-tea-text bg-tea-surface p-3`}>
               <p>{paymentUnavailable ? 'This seller cannot accept payment right now.' : checkoutState === 'loading' ? 'Checking the shop’s ordering details…' : 'We could not check the shop. Your basket is safe.'}</p>
               {checkoutState === 'error' && onRetryStore && <button type="button" onClick={onRetryStore} className="checkout-text-action">Retry shop details</button>}
             </div>}
             <fieldset className="min-w-0 space-y-3">
               <legend className={`${T.h3} text-tea-text mb-3`}>Receiving</legend>
-              {isBaliStore && <div className="grid grid-cols-2 gap-1">
-                {DELIVERY_TILES.map(([value, main, sub]) => <label key={value} className={checkoutTile(details.delivery === value)}>
-                  <input type="radio" name="delivery" value={value} checked={details.delivery === value} onChange={() => { updateDetail('delivery', value); setErrors({}); }} className="absolute inset-0 m-0 w-full h-full opacity-0 cursor-pointer" />
+              {isBaliStore && <div className={`grid gap-1 ${askElsewhere ? 'grid-cols-3' : 'grid-cols-2'}`}>
+                {DELIVERY_TILES.map(([value, main, sub]) => <label key={value} className={checkoutTile(!elsewhere && details.delivery === value)}>
+                  <input type="radio" name="delivery" value={value} checked={!elsewhere && details.delivery === value} onChange={() => { setElsewhere(false); updateDetail('delivery', value); setErrors({}); }} className="absolute inset-0 m-0 w-full h-full opacity-0 cursor-pointer" />
                   <span className="font-body text-ui-15 leading-tight">{main}</span>{' '}<span className="font-body text-ui-12 leading-tight text-tea-text-sec">{sub}</span>
                 </label>)}
+                {askElsewhere && <label className={checkoutTile(elsewhere)}>
+                  <input type="radio" name="delivery" value="elsewhere" checked={elsewhere} onChange={() => { setElsewhere(true); setErrors({}); setCheckoutError(null); }} className="absolute inset-0 m-0 w-full h-full opacity-0 cursor-pointer" />
+                  <span className="font-body text-ui-15 leading-tight">Somewhere else</span>{' '}<span className="font-body text-ui-12 leading-tight text-tea-text-sec">ask us first</span>
+                </label>}
               </div>}
+              {elsewhere ? <div className="space-y-3">
+                <div className="space-y-1">
+                  <label className="block font-body text-ui-13 text-tea-text-sec" htmlFor="checkout-elsewhere-country">Where are you?</label>
+                  <input id="checkout-elsewhere-country" value={elsewhereCountry} onChange={event => setElsewhereCountry(event.target.value)} autoComplete="country-name" maxLength={80} placeholder="Country" className="w-full bg-tea-elevated px-3 py-3 font-body text-ui-15 text-tea-text" />
+                </div>
+                <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">We send to the United States today. Send us this order on WhatsApp and we will tell you what is possible where you are.</p>
+              </div> : <>
               {details.delivery !== 'bali-pickup' && field('location', details.delivery === 'bali-delivery' ? 'Your area in Bali' : details.delivery === 'indonesia' ? 'City and province' : isBaliStore && isUsDelivery(details) ? 'City' : isUsDelivery(details) ? 'City and state' : 'Town or city', { autoComplete: 'address-level2', placeholder: details.delivery === 'bali-delivery' ? 'e.g. Ubud or Canggu' : details.delivery === 'indonesia' ? 'e.g. Jakarta, DKI Jakarta' : undefined })}
               {details.delivery === 'international' && (isBaliStore ? <p className="font-body text-ui-13 text-tea-text-sec">United States only</p> : field('country', 'Country', { autoComplete: 'country-name' }))}
               {isBaliStore && isUsDelivery(details) && field('state', 'State (two-letter code)', { autoComplete: 'address-level1', maxLength: 2, placeholder: 'CA' })}
               {(details.delivery === 'indonesia' || details.delivery === 'international') && field('postcode', isUsDelivery(details) ? 'ZIP code' : 'Postcode (optional)', { autoComplete: 'postal-code' })}
               {details.delivery !== 'bali-pickup' && field('address', isBaliStore ? 'Street address and apartment' : 'Street address (optional)', { autoComplete: 'street-address', maxLength: 500 })}
               <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">{isFixedPackOrder ? 'The seller confirms your order before you pay. Shipping is quoted separately.' : details.delivery === 'bali-pickup' ? 'Pickup is free. If we can confirm your order now, you can pay right away.' : 'Pay for your tea first. Shipping is quoted and charged separately later.'}</p>
+              </>}
             </fieldset>
+            {!elsewhere && <>
             <fieldset className="space-y-3 min-w-0">
               <legend className={`${T.h3} text-tea-text mb-3`}>How we reply</legend>
               <div className={`grid gap-1 ${channels.whatsapp ? 'grid-cols-2' : 'grid-cols-1'}`}>
@@ -585,6 +619,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
                 </div>}
             {channel === 'whatsapp' && <WhatsAppUpdatesConsent storeName={storeName} consent={whatsappConsent} onConsent={whatsappConsent => editUpdates({ whatsappConsent })} email={updateEmail} onEmail={updateEmail => { editUpdates({ updateEmail }); setErrors(previous => ({ ...previous, updateEmail: '' })); }} error={errors.updateEmail} />}
             <details><summary className="checkout-text-action text-ui-13 cursor-pointer">Add a note (optional)</summary><label htmlFor="checkout-notes" className="sr-only">Order note</label><textarea id="checkout-notes" value={details.notes} onChange={event => updateDetail('notes', event.target.value)} className="checkout-input mt-2" rows={3} /></details>
+            </>}
           </fieldset>
         </form>}
         {recentRequests.length > 0 && <section aria-label="Recent requests" className="mt-8 flex flex-wrap items-baseline gap-x-3"><h3 className="font-body text-ui-13 text-tea-text-sec">Recent requests</h3>{recentRequests.map(request => <a key={request.trackingToken} href={recentOrderRequestPath(request)} onClick={onClose} className="checkout-text-action num text-ui-13 break-all">{request.reference}</a>)}</section>}
@@ -605,9 +640,11 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
         <div className="flex items-center gap-4">
           <div className="flex flex-col gap-1 shrink-0">
             <span className="num text-ui-26 leading-none text-tea-text"><span className="sr-only">{cart.every(item => item.category === 'tea') ? 'Tea subtotal' : 'Tea & teaware subtotal'} </span>{formatTotal(subtotal)}</span>
-            <span className="font-body text-ui-11 leading-none text-tea-text-sec">{details.delivery === 'bali-pickup' ? 'Free pickup' : 'Shipping charged later'}</span>
+            <span className="font-body text-ui-11 leading-none text-tea-text-sec">{elsewhere ? 'We answer on WhatsApp' : details.delivery === 'bali-pickup' ? 'Free pickup' : 'Shipping charged later'}</span>
           </div>
-          <Button type="submit" form="checkout-form" fullWidth className="flex-1 min-w-0 whitespace-nowrap !px-4" loading={isPersisting} disabled={unavailable}>{isPersisting ? 'Saving request…' : 'Place order request'}</Button>
+          {elsewhere && askElsewhere
+            ? <a className="btn-primary btn-primary-lg flex-1 min-w-0 whitespace-nowrap" href={buildWhatsAppUrl(whatsappNumber!, elsewhereMessage)} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+            : <Button type="submit" form="checkout-form" fullWidth className="flex-1 min-w-0 whitespace-nowrap !px-4" loading={isPersisting} disabled={unavailable}>{isPersisting ? 'Saving request…' : 'Place order request'}</Button>}
         </div>
       </> : <Button variant="secondary" fullWidth onClick={onClose}>Continue browsing</Button>}
     </div></div>

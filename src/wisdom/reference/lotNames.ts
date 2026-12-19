@@ -58,6 +58,41 @@ const LOT_NAMES = new Map<string, readonly LotName[]>([
     source: 'Adrian, 2026-12-03 ("This is a puck shape", 100 g, "no hole")',
   }]],
   ['ebdcf8c9-57e9-4e4b-bab0-683f1776792f', [{ word: 'Sheng Cha Essence', source: 'Not found in research; Adrian does not know, 2026-11-30' }]],
+  ['2d489d83-99ce-4a0d-ad45-ddb4bf0430e5', [{
+    word: 'Golden Nectar',
+    note: 'This tea is Meizhan, the Fujian cultivar known above all as a Wuyi rock tea bush, taken to Taiwan and grown there; the Taiwan growers rolled it and made it as a tea of its own, not as rock tea.',
+    source: 'Adrian, 2026-12-16',
+  }]],
+  ['7871ff39-1980-4edc-b5cb-edebf5a62232', [{
+    word: 'Golden Nectar',
+    note: 'This tea is Meizhan, the Fujian cultivar known above all as a Wuyi rock tea bush, taken to Taiwan and grown there; the Taiwan growers rolled it and made it as a tea of its own, not as rock tea.',
+    source: 'Adrian, 2026-12-16',
+  }]],
+  ['b05e2498-389d-4663-ba1f-46a0eb4c1b11', [{
+    word: '600 Year',
+    note: 'The leaf comes from old trees in an area of Lincang where the trees are about 600 years old; it is not from one tree.',
+    source: 'Adrian, 2026-12-16',
+  }]],
+  ['78bdc812-b5da-47fb-88a9-b8d9cb69ad3a', [{
+    word: 'Muyun',
+    note: 'Muyun (\u6bcd\u97f5) in the name means mother\u2019s charm: yun is the word drinkers use for the character a tea leaves in the mouth after it is swallowed.',
+    source: 'Reading of the Chinese name, told to Adrian 2026-12-17',
+  }]],
+  ['8c24430b-49d5-4c9d-9ea8-2d353057e2b9', [{
+    word: 'Ruigong',
+    note: 'Ruigong (\u745e\u8d21) in the name means auspicious tribute, after the pu\u2019er Yunnan once sent to the Qing court; jin zhuan (\u91d1\u7816) means gold brick. The tribute word is a name of praise, not a record of where this brick went.',
+    source: 'Reading of the Chinese name, told to Adrian 2026-12-17',
+  }]],
+  ['e4531569-2424-48ec-8e24-3bca2550c661', [{
+    word: 'Guogai',
+    note: 'Guogai (\u9505\u76d6) in the name means pot lid: the cake is pressed thick and domed, like the lid of a wok.',
+    source: 'Adrian, 2026-12-17 ("I think one means potlid")',
+  }]],
+  ['c93e6e5a-cd4a-40a4-97e9-15fba5f6e251', [{
+    word: 'Dragon',
+    note: 'Dragon in the name, \u9f99\u997c (dragon cake), is the dragon written on the cake itself.',
+    source: 'Adrian, 2026-12-17 ("Dragon is just what\u2019s written on the cake")',
+  }]],
 ]);
 
 const namesOf = (productId?: string | null) => (productId ? LOT_NAMES.get(productId) ?? [] : []);

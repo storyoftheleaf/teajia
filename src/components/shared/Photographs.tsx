@@ -1,11 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useInRouterContext, useNavigate, useSearchParams } from 'react-router-dom';
 import { createPortal } from 'react-dom';
-import { RectangleHorizontal, RectangleVertical, Square, X } from 'lucide-react';
+import { Play, RectangleHorizontal, RectangleVertical, Square, X } from 'lucide-react';
 import { Button } from './Button';
 import { SquareCropModal } from './SquareCropModal';
 import { PHOTO_ACTION } from './photoWords';
-import type { FamilyPhotographFrame } from '../../lib/familyContract';
+import { VideoEmbed } from './VideoEmbed';
+import { mediaUrl } from '../../lib/mediaUrl';
+import type { FamilyFilm, FamilyPhotographFrame } from '../../lib/familyContract';
 import { aspectOfShape, framedPicture, photographShape, shapeOfAspect, type PhotographShape } from '../../lib/photographShape';
 
 // The two parts every family photograph is shown with, wherever it appears:
@@ -26,6 +28,8 @@ export interface ZoomPhotograph {
   shape?: PhotographShape | null;
   /** The part of the picture its author framed. The middle when nothing was framed. */
   frame?: FamilyPhotographFrame | null;
+  /** A film this photograph is the still of: the thumbnail carries a play mark and the zoom plays it. */
+  film?: FamilyFilm | null;
 }
 
 /** The picture, placed so the part its author framed fills the shape; turned when they straightened it. */
@@ -58,7 +62,32 @@ export function PhotographThumb({ photo, size = 'row', onOpen, testId, label, cl
       className={['tap-target photo-thumb', className].filter(Boolean).join(' ')}
     >
       <FramedImage photo={photo} src={photo.smallSrc} lazy />
+      {photo.film && <FilmMark />}
     </Button>
+  );
+}
+
+/** The quiet play mark on a still that opens a film. Nothing else is written on a photograph. */
+export function FilmMark() {
+  return (
+    <span className="photo-film-mark" data-testid="photograph-film-mark" aria-hidden="true">
+      <Play className="h-4 w-4" fill="currentColor" />
+    </span>
+  );
+}
+
+/**
+ * A photograph's film, played where the picture would open: a YouTube film
+ * through the one player (VideoEmbed, privacy-enhanced), a file film as the
+ * page's own player with the photograph as its poster.
+ */
+export function PhotographFilm({ film, poster, title }: { film: FamilyFilm; poster: string; title: string }) {
+  if (film.kind === 'youtube') {
+    return <VideoEmbed videoId={film.id} title={title} play className="photo-zoom__film" />;
+  }
+  return (
+    <video src={mediaUrl(film.url)} poster={poster} controls autoPlay playsInline preload="metadata"
+      className="photo-zoom__film photo-zoom__film--file" aria-label={title} data-testid="photograph-zoom-film" />
   );
 }
 
@@ -142,10 +171,14 @@ function ZoomView({ photo, onClose, children }: PhotographZoomProps) {
       <Button variant="icon" type="button" ref={closeRef} onClick={onClose} aria-label="Close" className="tap-target photo-zoom__close">
         <X className="h-5 w-5" aria-hidden="true" />
       </Button>
-      <figure className="photo-zoom__figure" data-shape={photographShape(photo.shape)}>
-        <div className="photo-zoom__picture">
-          <FramedImage photo={photo} src={photo.fullSrc} testId="photograph-zoom-image" />
-        </div>
+      <figure className="photo-zoom__figure" data-shape={photo.film ? 'film' : photographShape(photo.shape)}>
+        {photo.film ? (
+          <PhotographFilm film={photo.film} poster={photo.fullSrc} title={photo.alt} />
+        ) : (
+          <div className="photo-zoom__picture">
+            <FramedImage photo={photo} src={photo.fullSrc} testId="photograph-zoom-image" />
+          </div>
+        )}
         {children && <figcaption className="photo-zoom__under">{children}</figcaption>}
       </figure>
     </div>,

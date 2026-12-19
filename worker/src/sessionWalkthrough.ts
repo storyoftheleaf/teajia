@@ -1,5 +1,5 @@
 // The way to the house (Launch 2, slice H7:
-// todo/plans/guests-and-tea-masters-launch-2-run.md, hard question 4).
+// https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md, hard question 4).
 //
 // The walkthrough is the address, the map link, the photographed way in
 // (events.venue_guide) and the venue's photographs. It is shown to a guest

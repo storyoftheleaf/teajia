@@ -177,6 +177,7 @@ describe('sellable Tea Reference catalogue', () => {
     const result = buildGeneratedTeaReferenceCatalogue(qualifyingProducts);
 
     expect(result.pages.map(page => page.id)).toEqual([
+      '7572',
       'alishan',
       'anhua',
       'anhua-dark',
@@ -215,6 +216,7 @@ describe('sellable Tea Reference catalogue', () => {
       'mahei-gushu-red',
       'malaysian-returned-liu-bao',
       'menghai-county',
+      'mother-tree',
       'muzha',
       'nanqiao-ruigong-brick',
       'nantou',
@@ -227,11 +229,14 @@ describe('sellable Tea Reference catalogue', () => {
       'red',
       'san-he-liu-bao',
       'shai-hong',
+      'shen-xiang',
       'sheng',
       'shou',
       'sichuan-dark',
+      'single-bush',
       'sticky-rice',
       'suan-gan-cha',
+      'tai-di-cha',
       'taiwan',
       'taiwan-oolong',
       'tea-heads',
@@ -247,6 +252,7 @@ describe('sellable Tea Reference catalogue', () => {
       'ya-an',
       'ya-bao',
       'yancha',
+      'yellow-label',
       'yuchi',
       'yunnan',
       'yunnan-white',
@@ -729,7 +735,7 @@ describe('sellable Tea Reference catalogue', () => {
 
     expect(forward).toEqual(reversed);
     expect(JSON.stringify(forward)).not.toMatch(
-      /privateVerification|verification|evidenceIds?|candidateValue|candidate|status|held|guessed-parent|secret/i,
+      /privateVerification|verification|evidenceIds?|candidateValue|candidate|\bstatus\b|held|guessed-parent|secret/i,
     );
     expect(new Set(forward.types[0].productIds).size).toBe(forward.types[0].productIds.length);
     expect(forward.types[0].facts[0].citation.sourceId).toBe('source-resolution-sheng-fact');

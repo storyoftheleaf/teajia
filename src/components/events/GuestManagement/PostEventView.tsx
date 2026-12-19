@@ -27,6 +27,7 @@ const PostEventView: React.FC<PostEventViewProps> = ({
 }) => {
   const { attendee, event } = data;
   const didAttend = attendee.attended === true;
+  const waitingOnHost = !didAttend && attendee.status === 'confirmed' && attendee.attended == null;
   const canLeaveNotes = didAttend && attendee.status === 'confirmed' &&
     (event.lifecycleStatus ?? event.status) === 'completed' && data.teaMenu.length > 0;
 
@@ -74,15 +75,24 @@ const PostEventView: React.FC<PostEventViewProps> = ({
   );
 
   return (
-    <div className="min-h-screen bg-tea-bg animate-[fadeIn_0.5s_ease-out] pb-nav">
+    <div className="page-bleed min-h-screen bg-tea-bg animate-[fadeIn_0.5s_ease-out] pb-nav">
       <div className="max-w-xl mx-auto px-6 py-10">
         <div className="text-center mb-10">
           <p className="text-ui-10 uppercase tracking-[0.3em] text-tea-text-sec mb-4">
             {formatEventDate(event.eventDate, event.timezone)}
           </p>
           <h1 className="font-serif text-3xl text-tea-text mb-2">{event.title}</h1>
-          <p className="text-sm text-tea-text-sec">Session Complete</p>
+          <p className="text-sm text-tea-text-sec">{didAttend ? 'Thank you for coming' : 'This table has ended'}</p>
         </div>
+
+        {/* A guest with a seat whom the host has not yet saved as having come
+            lands here, not on the after-sit page. Say what is still to open,
+            so this does not read as the whole of what the sit left them. */}
+        {waitingOnHost && (
+          <p className="mb-10 text-center text-sm text-tea-text-sec leading-relaxed" data-testid="after-waits-on-host">
+            Your host is closing the table. The teas to keep, the photographs and the Guest Book open on this same link once they have.
+          </p>
+        )}
 
         {/* Session Recap, only for attendees who were present */}
         {didAttend && (
@@ -162,11 +172,6 @@ const PostEventView: React.FC<PostEventViewProps> = ({
           </Suspense>
         </div>
 
-        <div className="text-center pt-10 pb-12">
-          <p className="text-ui-10 uppercase tracking-[0.3em] text-tea-text-sec/50">
-            Thank you for attending
-          </p>
-        </div>
       </div>
     </div>
   );

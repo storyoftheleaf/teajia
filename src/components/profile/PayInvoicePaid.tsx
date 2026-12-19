@@ -10,7 +10,11 @@ import { Button } from '../shared/Button';
  * so, and the seller sees "Payment reported, check it" on Everything sent. It
  * is a report, never a confirmation: the words never say the money arrived.
  */
-export const PayInvoicePaid: React.FC<{ slug: string; token: string; seller: string; amountLabel: string | null }> = ({ slug, token, seller, amountLabel }) => {
+export const PayInvoicePaid: React.FC<{
+  slug: string; token: string; seller: string; amountLabel: string | null;
+  /** The buyer already said so and the seller has not answered: the page waits, and does not ask again. */
+  pending?: boolean;
+}> = ({ slug, token, seller, amountLabel, pending = false }) => {
   const [state, setState] = React.useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const send = async () => {
     setState('sending');
@@ -21,6 +25,14 @@ export const PayInvoicePaid: React.FC<{ slug: string; token: string; seller: str
       setState('error');
     }
   };
+  if (pending && state !== 'sent') {
+    return (
+      <div role="status" className="mt-4 flex items-start gap-3 rounded-md border border-tea-border bg-tea-elevated px-4 py-4" data-testid="pay-paid-waiting">
+        <Check size={18} aria-hidden className="mt-0.5 flex-shrink-0 text-tea-gold" />
+        <p className="text-ui-14 text-tea-text">You said you paid. Waiting for {seller} to confirm.</p>
+      </div>
+    );
+  }
   if (state === 'sent') {
     return (
       <div role="status" className="mt-4 flex items-start gap-3 rounded-md border border-tea-border bg-tea-elevated px-4 py-4" data-testid="pay-paid-sent">

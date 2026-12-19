@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-12-03T05:01:59.941Z",
+  "composedAt": "2026-12-16T15:34:26.091Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -17,24 +17,27 @@
     "nameNotes": [
       "Thousand-Year in the name follows the Chinese name; it is the seller’s own description, not a measured age."
     ],
-    "stockGrams": 0,
-    "pricePerGramUsd": null,
+    "stockGrams": 100,
+    "pricePerGramUsd": 1.72,
     "tags": []
   },
   "entry": {
     "productId": "2086d7ce-1a33-4230-977d-1f3f9880f09e",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "This is a [red tea](red:definition) from Yunnan, made in 2024. The thousand years in its name come straight from its Chinese name. They are the seller's own description, not an age anyone has measured."
-      },
-      {
         "layer": "grade",
-        "text": "Wild is the seller's word too, and the trade uses it loosely. [Truly wild tea](wild:definition) comes from trees that grew up by themselves in forest and were never planted or tended, and very little of it reaches the market. Much of what is sold as wild comes from gardens that were planted and then left alone for years, which the trade calls huang ye, wild-grown tea. The label on its own doesn't tell you which of the two you are holding."
+        "label": "The tree",
+        "text": "This red tea was picked from [wild](wild:definition) tea trees in Yunnan and made in 2024. Wild, ye sheng in Chinese, names trees that came up by themselves in the forest and were never planted or tended, and very little of their leaf ever reaches the market. It is a different thing from [ye fang](wild:ye-fang), \"let go wild\", which names trees people planted and then left alone for years with grass growing up between them, though in English both are often sold under the one word."
       },
       {
         "layer": "type",
-        "text": "Red tea is what English calls black tea, and the Chinese name follows the red colour of the brewed cup. It is fully oxidised, and [each step of the making](red:making) has its reason. The leaf is withered until it goes soft enough to work, then rolled and bruised so its juices and enzymes meet. It rests in warm, damp air until it turns reddish brown, and hot air dries it to stop the change. Red tea has [no tradition of ageing](red:ageing), so this is a tea to drink fresh. Sealed, it keeps its quality for about a year and a half to three years."
+        "label": "The making",
+        "text": "The leaf was made into [red tea](red:definition), the tea English calls black; the Chinese name follows the red of the brewed cup. Red tea in Yunnan has a short history next to Fujian's: by the trade's own telling it began in the Wuyi mountains in the seventeenth century, while Yunnan's own, [Dian Hong](red:history), dates from the late 1930s. The fresh leaf is [withered](red:making) until it goes soft, rolled and bruised so its juices and enzymes meet, left to oxidise in warm, damp air while the maker judges it by smell and colour, then dried with hot air to end the change."
+      },
+      {
+        "layer": "age",
+        "label": "The years",
+        "text": "This tea was made in 2024. Red tea has [no tradition of ageing](red:ageing): it is made to be drunk in its first years."
       }
     ],
     "notice": {
@@ -44,17 +47,27 @@
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
+      "claimId": "wild:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "wild:ye-fang",
+      "rev": 1
+    },
+    {
       "claimId": "red:definition",
       "rev": 1
     },
     {
-      "claimId": "wild:definition",
+      "claimId": "red:history",
       "rev": 1
     },
     {
@@ -71,6 +84,12 @@
     }
   ],
   "problems": [],
-  "unsupported": [],
-  "approvedAt": "2026-12-03T05:29:41.011Z"
+  "unsupported": [
+    {
+      "sentence": "Red tea has no tradition of ageing: it is made to be drunk in the years soon after it is picked, not put away for decades.",
+      "words": "it is made to be drunk in the years soon after it is picked, not put away for decades",
+      "why": "The claim says red tea has no tradition of ageing, is drunk fresh and keeps about 1.5 to 3 years; 'made to be drunk in the years soon after' and 'not put away for decades' go beyond it."
+    }
+  ],
+  "approvedAt": "2026-12-16T15:34:43.465Z"
 }

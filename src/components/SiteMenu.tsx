@@ -29,9 +29,9 @@ interface SiteLink {
 }
 
 const SITE_LINKS: SiteLink[] = [
-  { id: 'sessions', label: 'Sessions', path: '/events' },
+  { id: 'sessions', label: 'Tables', path: '/events' },
   { id: 'people', label: 'People', path: '/people' },
-  { id: 'places', label: 'Places', path: '/spaces' },
+  { id: 'places', label: 'Places', path: '/tea-houses' },
   { id: 'wisdom', label: 'Tea Wisdom', path: '/wisdom' },
 ];
 
@@ -152,6 +152,15 @@ export const SiteMenu: React.FC<SiteMenuProps> = ({ isOpen, onClose, onSearchCli
                 aria-current={isActive('/about') ? 'page' : undefined}
               >
                 About
+              </Link>
+              <Link
+                to="/privacy"
+                onClick={onClose}
+                className={`${ROW_CLASS} ${isActive('/privacy') ? ROW_ACTIVE : ROW_IDLE}`}
+                style={isActive('/privacy') ? ACTIVE_GLOW : undefined}
+                aria-current={isActive('/privacy') ? 'page' : undefined}
+              >
+                Privacy
               </Link>
 
             </div>

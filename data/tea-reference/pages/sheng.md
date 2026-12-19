@@ -7,8 +7,10 @@ native_name: 生普洱
 parent: puer
 visibility: public
 source_ids:
-  - marshaln-young-puer-2013
+  - global-tea-hut-2017-05-p17
+  - global-tea-hut-2021-07-p27
   - teaguardian-raw-cooked-puer
+  - marshaln-young-puer-2013
 ---
 
 ## What sheng means {#identity}
@@ -51,6 +53,10 @@ Under about three to five years a raw pu’er is young. Its cup is pale, yellow-
 
 With years, a well-kept raw pu’er turns from pale gold toward amber and then red in the cup, and its bitterness and astringency soften as it grows smoother and sweeter. How fast depends on how it is pressed and stored. The trade does not agree where aged begins: some say ten years, many wait for twenty or more.
 
+## Cold when young, warm when old {#ageing-tcm}
+
+Chinese medicine counts young raw pu'er as cold and bitter. Years of slow change are said to turn that cold into a soft warmth. [cite:global-tea-hut-2017-05-p17]
+
 ## Brewing raw pu’er {#brewing}
 
 Use about 6 to 7 grams to 100 ml in a gaiwan or small clay pot. Young raw pu’er takes water a little off the boil, about 85 to 95°C, because full heat pulls its bitterness forward; aged raw pu’er takes a full boil. Rinse once for 5 to 10 seconds and pour it away. Start with steeps of 5 to 10 seconds and add about 5 seconds each round, but watch the third to fifth: as pressed leaf comes apart it can get stronger, so hold the time there. A good raw pu’er gives ten infusions or more, with late steeps of a minute or longer. If it turns harsh, pour sooner before you touch the temperature. Aged raw pu’er wants the pot warmed right through, a rinse or two and a clay pot that holds its heat, and it often opens up after the first few cups.
@@ -62,6 +68,10 @@ Ease the leaf off a cake or brick with a pick, sliding it between the layers fro
 ## What people often notice {#common-impressions}
 
 In young raw pu’er, a bitter, drying bite that turns into a returning sweetness, a feel in the throat that makes the mouth water, and fresh, floral or fruity notes such as apricot or plum. Tea kept in humid storage can carry a damp, earthy storage taste.
+
+## Three mouths {#common-impressions-mind}
+
+At Lao Man'e, a village known for very bitter tea, the advice is to sip. The Chinese character for tasting, pin, is written as three mouths: take one cup in several small sips and give the bitterness time to turn. [cite:global-tea-hut-2021-07-p27]
 
 ## What people often notice in aged raw pu’er {#notice-aged}
 

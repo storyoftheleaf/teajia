@@ -53,7 +53,7 @@ function ReflectionEditor({ token, accountId, userId, seatScoped, returnTo, onSa
   return (
     <section aria-label="Private reflection" className="mt-6 border-t border-tea-border pt-4">
       <h2 className="h2 text-tea-text mb-2">Private reflection</h2>
-      {!userId ? (
+      {!userId || !accountId ? (
         <Link to="/signin" state={{ sitReturn: { path: returnTo } }} className="tap-target inline-flex text-ui-13 text-tea-text-sec">
           Sign in to keep a private reflection
         </Link>
@@ -67,7 +67,7 @@ function ReflectionEditor({ token, accountId, userId, seatScoped, returnTo, onSa
               maxLength={12000} rows={4} className="mt-2 block w-full rounded-md border border-tea-border bg-tea-surface p-3 text-ui-14 text-tea-text" />
           </label>
           <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-            <Link to="/account/sits" className="tap-target text-ui-13 text-tea-text-sec">Your sits</Link>
+            <Link to="/account/sits" className="tap-target text-ui-13 text-tea-text-sec">Your tables</Link>
             <Button variant="plain" type="button" onClick={save} disabled={saving} className="tap-target btn-primary">{saving ? 'Saving…' : 'Save reflection'}</Button>
           </div>
           {feedback && <p role="status" className="mt-2 text-ui-13 text-tea-text-sec">{feedback}</p>}

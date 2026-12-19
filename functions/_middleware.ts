@@ -31,8 +31,9 @@
 // nothing but that object and a pure function, so importing it here adds
 // nothing else to the bundle.
 import { reviewedLotProse } from '../src/wisdom/reference/namedTeaLots';
+import { GENERATED_ENTRY_OPENERS } from '../src/wisdom/reference/generatedEntryOpeners';
 import { isCuratedReadPath, isReadPathPublic, type ReadPublishOverrides } from '../src/pages/read/articleLive';
-import { HOME_HEADLINE, SITE_DESCRIPTION, SITE_PREVIEW_IMAGE_PATH } from '../src/lib/siteMeta';
+import { HOME_HEADLINE, SITE_DESCRIPTION, SITE_PREVIEW_IMAGE_PATH, sectionTitle } from '../src/lib/siteMeta';
 import { homeDoorsLaunchFour } from '../src/pages/home/homeDoors';
 import { readAssetHeaders, readPathAccessStatus } from './readAssetDelivery';
 
@@ -123,6 +124,44 @@ export const STATIC_META: Record<string, Meta> = {
     title: 'Quiet Hours · Teajia',
     description: 'How a homesick cup and reclaimed timber became a tea house at the far end of the world.',
   },
+};
+
+/**
+ * The public doors a person is most likely to paste: each with the name its
+ * own page gives the browser tab and the line the page opens on. Until
+ * 2026-12-16 these previewed as the homepage AND named the homepage as their
+ * own address (og:url and the canonical link), so a share on a site that
+ * follows og:url opened Home instead of the page that was shared. A door with
+ * no line of its own keeps the site's. Each path is also in
+ * public/_routes.json, or this never runs for it.
+ */
+export const DOOR_META: Record<string, Meta> = {
+  '/read/lessons': {
+    title: 'Lessons · Teajia',
+    description: 'Everything I wish someone had given me when I started. Take what you need.',
+  },
+  '/wisdom': {
+    title: 'The Tea Wisdom Base · Teajia',
+    description: 'What a tea is, held once, true regardless of who stocks it.',
+  },
+  '/tea-table': {
+    title: 'The Tea Table · Teajia',
+    description: 'What people made here, over tea.',
+  },
+  '/tea-houses': {
+    title: 'Tea spaces · Teajia',
+    description: 'Rooms made for sitting with tea, in homes and in tea houses.',
+  },
+  '/offerings': {
+    title: 'Offerings · Teajia',
+    description: 'Choose the way in that meets you where you are.',
+  },
+  '/people': {
+    title: 'The People of Tea · Teajia',
+    description: 'The people who pour, pick and teach. Each page is theirs, in their own words.',
+  },
+  '/events': { title: sectionTitle('EVENTS'), description: SITE_DESCRIPTION },
+  '/shop': { title: sectionTitle('SHOP'), description: SITE_DESCRIPTION },
 };
 
 // What a crawler gets instead of a draft's own meta, for any /read/ path that
@@ -270,12 +309,15 @@ const CRAWLER_RE =
 // Media URLs are stored canonically as https://media.teajia.co/<key>, but that
 // hostname no longer resolves — serve through the site's /api/media proxy
 // (mirrors src/lib/mediaUrl.ts).
-function absoluteMediaUrl(url?: string): string | undefined {
+export function absoluteMediaUrl(url?: string): string | undefined {
   if (!url) return undefined;
   const MEDIA_HOST_PREFIX = 'https://media.teajia.co/';
   if (url.startsWith(MEDIA_HOST_PREFIX)) {
     return `${SITE}/api/media/${url.slice(MEDIA_HOST_PREFIX.length)}`;
   }
+  // A picture kept on the site itself is stored as a path ("/photos/…"), and
+  // a chat app cannot fetch a path: it needs the whole address.
+  if (url.startsWith('/') && !url.startsWith('//')) return `${SITE}${url}`;
   return url;
 }
 
@@ -310,9 +352,14 @@ async function productMeta(id: string, workerOrigin: URL, path: string): Promise
 
     const isTeaware = p.type === 'Teaware';
     const origin = [p.origin_region, p.origin_country].filter(Boolean).join(', ');
+    // What the tea's own page opens on, in the page's order: its composed
+    // entry speaks first there (AlcoveCard), then the shop's own words. Only
+    // a tea with neither gets the plain line. None of these can name where
+    // the shop bought a tea: the public record carries no such field and the
+    // entry is the text already printed on the public page.
     const description = (
-      p.description || reviewedLotProse(p.id || id, 'lore', p.lore) ||
-      (isTeaware ? `${name} — teaware from Teajia.` : `${name} — ${p.type || ''} tea${origin ? ` from ${origin}` : ''}, curated by Teajia.`)
+      GENERATED_ENTRY_OPENERS[p.id || id] || p.description || reviewedLotProse(p.id || id, 'lore', p.lore) ||
+      (isTeaware ? `${name}, teaware from Teajia.` : `${name}, ${[p.type, 'tea'].filter(Boolean).join(' ')}${origin ? ` from ${origin}` : ''}.`)
     ).slice(0, 300);
     const image = absoluteMediaUrl(p.image_url);
     const soldOut = (p.stock_grams ?? 0) <= 0;
@@ -601,7 +648,7 @@ export const onRequest: PagesFunction<Env> = async (context) => {
 
   const editionPath = /^\/article\/[^/]+$/.test(path);
   let withdrawn = false;
-  let meta: Meta | null = mcpPage ? MCP_PAGE_META : resolveStaticReadMeta(path);
+  let meta: Meta | null = mcpPage ? MCP_PAGE_META : DOOR_META[path] ?? resolveStaticReadMeta(path);
   if (curated) {
     const decision = await readPathAccessStatus(path, context.env.WORKER_ORIGIN, null);
     withdrawn = decision !== 204;

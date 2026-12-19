@@ -165,6 +165,9 @@ jobs:
       - name: Open pages survive a deploy
         run: node --test scripts/carry-previous-assets.test.mjs
 
+      - name: Live site catch-up
+        run: node --test scripts/live-catch-up.test.mjs
+
       - name: Color rules
         run: npm run lint:colors
 

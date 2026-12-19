@@ -1,5 +1,6 @@
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { CuratorNotesChoice, curatorCandidates, setCuratorNote } from './CuratorNotesChoice';
 import { AlcoveCharacterBand } from '../shop/alcove/AlcoveCharacterBand';
@@ -51,12 +52,27 @@ describe("Curator's notes choice", () => {
     expect(markup).toContain('Teajia, curator');
   });
 
-  it('on the tea page the chosen note opens the facts box', () => {
+  it('on the tea page the chosen note stands above the facts, signed with his name and page', () => {
     const item = { id: 'lot', tastingSource: 'owner', tasting: setCuratorNote(tasting, 'mine', true) } as never;
-    const markup = renderToStaticMarkup(<AlcoveCharacterBand part="lot" item={item} legacyNotes={[]} />);
+    const markup = renderToStaticMarkup(<MemoryRouter><AlcoveCharacterBand part="lot" item={item} legacyNotes={[]} /></MemoryRouter>);
     expect(markup).toContain('data-testid="own-tasting"');
     expect(markup).toContain('Picked from one old tree above the village.');
-    expect(markup).toContain('Teajia, curator');
+    expect(markup).toContain('Adrian Rasmussen');
+    expect(markup).toContain('href="/people/adrian-rasmussen"');
     expect(markup).not.toContain('data-testid="curator-notes"');
   });
+
+  it('a long note folds to three lines with Read more, and guest quotes fold after the first', () => {
+    const chosen = setCuratorNote(tasting, 'mine', true);
+    const notes = (chosen.notes ?? []).map(note => typeof note !== 'string' && note.id === 'mine' ? { ...note, text: 'A long pour. '.repeat(30) } : note);
+    const item = { id: 'lot', tastingSource: 'owner', tasting: { ...chosen, notes } } as never;
+    const guests = [1, 2, 3].map(n => ({ id: 'g' + n, productId: 'lot', text: 'Guest words ' + n, attributionName: 'Guest ' + n, attributionDetail: null, publishedAt: '2026-12-01' }));
+    const markup = renderToStaticMarkup(<MemoryRouter><AlcoveCharacterBand part="lot" item={item} legacyNotes={[]} impressions={guests} /></MemoryRouter>);
+    expect(markup).toContain('line-clamp-3');
+    expect(markup).toContain('Read more');
+    expect(markup).toContain('Guest words 1');
+    expect(markup).not.toContain('Guest words 2');
+    expect(markup).toContain('More notes (2)');
+  });
 });
+

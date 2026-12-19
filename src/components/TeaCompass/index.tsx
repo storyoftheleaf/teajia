@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import { useReconcileReceivedSampleDrafts } from '../../lib/libraryPurchaseState';
 import type { WaitingIntake } from '../curate/LibraryWaiting.tsx';
 import { buildImportReviewModel } from './import/importReviewDomain';
@@ -109,6 +110,8 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
   const activeEntryId = useTeaCompassStore((s) => s.activeEntryId);
   const setActiveEntry = useTeaCompassStore((s) => s.setActiveEntry);
   const startNewCapture = useTeaCompassStore((s) => s.startNewCapture);
+  const setLastVendor = useTeaCompassStore((s) => s.setLastVendor);
+  const lastVendorName = useTeaCompassStore((s) => s.lastVendorName);
   const discardEntry = useTeaCompassStore((s) => s.discardEntry);
   const updateEntry = useTeaCompassStore((s) => s.updateEntry);
   const getEntry = useTeaCompassStore((s) => s.getEntry);
@@ -1513,12 +1516,13 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
       <ArCreatePairing />
       <ArTranscriptHandoff />
 
-      <BottomSheet open={mode === 'library' && !!tastingSelectedEntryId} onOpenChange={open => { if (!open) selectLibraryRecord(null); }} title="Tea details" large className="library-details-sheet">
+      <BottomSheet open={mode === 'library' && !!tastingSelectedEntryId} onOpenChange={open => { if (!open) selectLibraryRecord(null); }} title="Tea details" large full slim className="library-details-sheet">
         {tastingSelectedEntryId && <CompassEntryDetailPanel embedded entryId={tastingSelectedEntryId} onClose={() => selectLibraryRecord(null)} onAcquire={openLibraryAcquisition}
           onOpenInventory={(productId) => navigate(`/admin/stock?panel=${encodeURIComponent(productId)}`)}
           onShare={hasToken() ? (id) => { setActiveEntry(id); setShareModalOpen(true); } : undefined} />}
       </BottomSheet>
       <BringInSheet open={libraryAddOpen} onOpenChange={setLibraryAddOpen} onImport={beginNewImport}
+        onPickVendor={vendor => setLastVendor(vendor?.id ?? null, vendor?.name ?? null)} lastVendorName={lastVendorName ?? undefined}
         onNewTea={kind => { pendingCaptureAction.current = kind; handleNewCapture(); }} onNewTeaware={kind => { pendingCaptureAction.current = kind; handleNewCapture('teaware'); }}>
         <LibraryImportsSection embedded imports={importAccountId === activeAccountId ? importDetails : []} busyImportId={busyLibraryImportId}
           errorByImportId={libraryImportErrors} focusRequest={libraryDeleteFocusRequest} fallbackFocusRef={visibleSearchInputRef}

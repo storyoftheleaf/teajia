@@ -289,13 +289,19 @@ describe('public event page', () => {
         .run(id, name, phone, status, `token-${id}`, optIn, at);
     }
 
+    // The names are for the others at the table: the request carries a confirmed guest's own link.
     const response = await worker.fetch(
-      new Request('https://worker.test/api/events/cliff-tea/public'),
+      new Request('https://worker.test/api/events/cliff-tea/public?seat=token-guest-private'),
       { DB: db as any, JWT_SECRET } as any,
     );
     expect(response.status).toBe(200);
     // Opted in and confirmed only, oldest first. First names, as the page shows.
     expect((await response.json() as any).confirmed_names).toEqual(['Ama', 'Bo']);
+    // Anyone else with the link, and a guest still waiting, gets no names.
+    for (const query of ['', '?seat=token-guest-waiting']) {
+      const open = await worker.fetch(new Request(`https://worker.test/api/events/cliff-tea/public${query}`), { DB: db as any, JWT_SECRET } as any);
+      expect((await open.json() as any).confirmed_names).toEqual([]);
+    }
     db.close();
   });
 });

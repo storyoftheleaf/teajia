@@ -2,22 +2,19 @@ import { useEffect, useMemo } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, getTokenClaims } from '../../lib/api';
 import { useAppStore } from '../../lib/store';
-import { ExchangeRate, Customer } from '../types';
+import { Customer } from '../types';
 import { shopFreightDefaultFrom, type ShopFreightDefault } from '../../lib/shippingRate';
 import { rateToUsd } from '../../lib/currency';
-import { loadLastKnownRates, saveLastKnownRates } from '../lastKnownRates';
+import { useLogisticsServices } from '../../components/shared/useLogisticsServices';
+import { freightFor, serviceRatesFromRows, type ServiceRow } from '../../lib/freightSource';
 import { mapAdminProduct } from '../productAdapter';
 import { createProductReconciler } from '../productQueries';
+import { paintShelfSnapshot, shelfSnapshotKey, writeShelfSnapshot } from '../shelfSnapshot';
 import { registerShelfReconciler } from '../../lib/refreshCommerce';
-export { normalizeAdminProductTastingSource } from '../productAdapter';
+import { useAccountQueryScope, useRates } from './useRates';
 
-const useAccountQueryScope = () => {
-  const activeAccountId = useAppStore((state) => state.activeAccountId);
-  return {
-    accountScope: activeAccountId ?? 'no-account',
-    userScope: getTokenClaims()?.sub ?? 'anonymous',
-  };
-};
+export { useRates };
+export { normalizeAdminProductTastingSource } from '../productAdapter';
 
 // Fetch Products
 export const useProducts = (options?: { enabled?: boolean }) => {
@@ -29,13 +26,23 @@ export const useProducts = (options?: { enabled?: boolean }) => {
     refetchOnWindowFocus: false,
     queryFn: async () => (await api.products.list() || []).map(mapAdminProduct),
   };
-  const query = useQuery({ ...queryOptions, enabled: options?.enabled ?? true });
+  const enabled = options?.enabled ?? true;
+  const query = useQuery({ ...queryOptions, enabled });
+  const scopeIsCurrent = useMemo(() => () => (useAppStore.getState().activeAccountId ?? 'no-account') === accountScope
+    && (getTokenClaims()?.sub ?? 'anonymous') === userScope, [accountScope, userScope]);
   const reconciler = useMemo(() => createProductReconciler(
     client, ['products', accountScope, userScope],
     async id => mapAdminProduct(await api.products.get(id)),
-    () => (useAppStore.getState().activeAccountId ?? 'no-account') === accountScope
-      && (getTokenClaims()?.sub ?? 'anonymous') === userScope,
-  ), [client, accountScope, userScope]);
+    scopeIsCurrent,
+  ), [client, accountScope, userScope, scopeIsCurrent]);
+  // Stock paints this browser's last list while the full read runs (src/admin/shelfSnapshot.ts).
+  const snapshotKey = userScope === 'anonymous' ? null : shelfSnapshotKey(accountScope, userScope);
+  useEffect(() => {
+    if (enabled && snapshotKey) void paintShelfSnapshot(client, ['products', accountScope, userScope], snapshotKey, scopeIsCurrent);
+  }, [enabled, snapshotKey, client, accountScope, userScope, scopeIsCurrent]);
+  useEffect(() => {
+    if (snapshotKey && query.isSuccess && query.data && !query.isPlaceholderData && scopeIsCurrent()) writeShelfSnapshot(snapshotKey, query.data, query.dataUpdatedAt);
+  }, [snapshotKey, query.isSuccess, query.data, query.dataUpdatedAt, query.isPlaceholderData, scopeIsCurrent]);
   // A write that names its teas refreshes just those rows of this shelf.
   useEffect(() => registerShelfReconciler(['products', accountScope, userScope], reconciler.refresh), [reconciler, accountScope, userScope]);
   return { ...query,
@@ -72,56 +79,6 @@ export const useProducts = (options?: { enabled?: boolean }) => {
  * this through `useShopPrice`. See the note in src/components/shop/shopPrice.ts
  * before changing either.
  */
-export const useRates = () => {
-  const { accountScope, userScope } = useAccountQueryScope();
-  return useQuery({
-    queryKey: ['rates', accountScope, userScope],
-    queryFn: async () => {
-      try {
-        const data = await api.rates.list();
-        const live = (data || []).map((r: any) => ({
-          currency: r.currency,
-          rateToUSD: Number(r.rate_to_usd),
-          // Carried so a surface can say how old the number is. The shop
-          // converts its freight rate through this on every request.
-          lastUpdated: r.last_updated ?? null,
-        })).filter((r: ExchangeRate) => Number.isFinite(r.rateToUSD) && r.rateToUSD > 0) as ExchangeRate[];
-        if (live.length > 0) {
-          saveLastKnownRates(live);
-          return live;
-        }
-        // An empty table is not an answer worth adopting over a real one.
-        return loadLastKnownRates();
-      } catch {
-        return loadLastKnownRates();
-      }
-    },
-    // Matched to the worker's daily refresh. There is nothing to gain by asking
-    // more often than the table changes, and a session open across the daily
-    // boundary should still pick the new rate up, so: one hour of cache on a
-    // number that moves once a day.
-    // A persisted successful [] is not a usable rate reading. Refetch it on
-    // mount too; initialDataUpdatedAt only covers the separate memory fallback.
-    staleTime: query => Array.isArray(query.state.data) && query.state.data.length === 0 ? 0 : 1000 * 60 * 60,
-    initialData: () => {
-      const remembered = loadLastKnownRates();
-      // An empty initial value is considered fresh for staleTime too, which
-      // prevents a first-time shopper from fetching any exchange rates.
-      return remembered.length > 0 ? remembered : undefined;
-    },
-    // The remembered rates are for the first paint, not for the hour. Without
-    // this React Query dates them "now", and the hour above covers them: a
-    // browser that has never read the table holds an EMPTY list as fresh data
-    // and does not ask. Measured on 2026-09-21 against the live site with a
-    // brand-new browser: zero requests to the rates endpoint on the home page
-    // and on the shop, nothing cached, so a first-time visitor had no currency
-    // to choose from until something else evicted the query. Dating the memory
-    // at zero asks straight away and only paints from it meanwhile. It is
-    // also why the anchored-navigation test in inventory-scroll.spec.ts was
-    // "known failing": a cold Playwright browser is that first-time visitor.
-    initialDataUpdatedAt: 0,
-  });
-};
 
 /**
  * The shop's freight rate, resolved to USD against live rates.
@@ -160,7 +117,24 @@ export const useShopFreightDefault = (): ShopFreightDefault => {
     },
   });
 
-  return shopFreightDefaultFrom(account, lookup);
+  return { ...shopFreightDefaultFrom(account, lookup), defaultServiceId: (account as { default_freight_service_id?: string | null } | null)?.default_freight_service_id ?? null };
+};
+
+/**
+ * The freight a new tea will be priced with, USD a kilo, before it has a Stock
+ * record: the shop's default service when one is named (Adrian, 2026-12-15:
+ * the boat unless he quotes air), else the shop rate. The same rule the shelf
+ * prices by (src/lib/freightSource.ts), so Curate's preview at the stand and
+ * the shop's price agree.
+ */
+export const useNewTeaFreight = (form?: string | null): ShopFreightDefault => {
+  const shop = useShopFreightDefault();
+  const { data: rates } = useRates();
+  const { data } = useLogisticsServices();
+  if (!shop.defaultServiceId || !data) return shop;
+  const services = serviceRatesFromRows((data.services ?? []) as ServiceRow[], currency => rateToUsd(rates, currency));
+  const answer = freightFor({ form }, { shopPerKgUsd: shop.perKgUsd, services, shipments: {}, defaultServiceId: shop.defaultServiceId });
+  return answer.source === 'service' ? { ...shop, perKgUsd: answer.perKgUsd } : shop;
 };
 
 /**
@@ -198,6 +172,7 @@ export const customersQueryOptions = (accountScope: string, userScope: string) =
         // Short code shown by the vendor's name: V1, or one typed on the vendor page.
         vendorCode: c.vendor_code || c.vendor_short_code || undefined,
         vendorShortCode: c.vendor_short_code || undefined,
+        chinese_name: c.chinese_name || undefined,
         face_photo_original: c.face_photo_original || undefined,
         storefront_photo: c.storefront_photo || undefined,
         business_card_photo: c.business_card_photo || undefined,

@@ -1,0 +1,98 @@
+{
+  "status": "approved",
+  "composedAt": "2026-12-16T00:36:01.769Z",
+  "writer": "claude opus",
+  "checker": "claude opus",
+  "record": {
+    "id": "fc9ec2cd-cb1d-4607-9c8f-12f71752b69f",
+    "name": "Wild Bulang Mountain 1990",
+    "chineseName": "布朗山野放生普洱散茶",
+    "type": "Sheng Puer",
+    "form": "Loose Leaf",
+    "year": 1990,
+    "origin": "Bulang Mountain, China",
+    "stockGrams": 130,
+    "pricePerGramUsd": 0.92,
+    "tags": []
+  },
+  "entry": {
+    "productId": "fc9ec2cd-cb1d-4607-9c8f-12f71752b69f",
+    "paragraphs": [
+      {
+        "layer": "grade",
+        "label": "The tree",
+        "text": "This loose raw pu’er was picked in 1990 from wild tea trees on Bulang Mountain. Its Chinese name calls them [ye fang](wild:ye-fang), let go wild: trees that people planted and then left untended for years, with grasses growing up between them."
+      },
+      {
+        "layer": "place",
+        "label": "The place",
+        "text": "[Bulang Mountain](bulang-mountain:where-it-is) lies in the south of Menghai County in Xishuangbanna, next to the border with Myanmar, and covers roughly one thousand square kilometres of villages and slopes. It takes its name from the [Bulang people](bulang-mountain:people), who have grown and drunk tea here for a very long time, and Lao Man’e is often counted among their oldest villages at about fourteen hundred years. Hani villages such as the Banzhang settlements share the same mountains. A 2019 study of sun dried leaf from [old Bulang trees](bulang-mountain:known-for-why) found that the leaf chemistry did not move in step from one village to the next, so even within the mountain the leaf differs."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "The leaf was made as [raw pu’er](sheng:identity), the branch that skips ripe pu’er’s fast fermentation. It was fried in a wok to [kill the green](sheng:making), rolled and dried in the sun, and because that heat stops much of the leaf’s enzymes but not all, and the leaf is never hot air dried afterwards, what survives lets the tea keep changing for years. This lot was never pressed, so it has aged as loose rough tea rather than as a cake."
+      },
+      {
+        "layer": "age",
+        "label": "The years",
+        "text": "Thirty-six years have passed since this leaf was made. Raw pu’er ages through slow oxidation and the work of microbes, so [heat and humidity decide how fast it changes](sheng:storage), and a 2025 study found that it [changes in steps](sheng:ageing-why), with turning points in the third and eighth years. Many in the trade wait for twenty years or more before they call a raw pu’er [aged](sheng:ageing), and this leaf is well past that line. It was also made in the years when collectors first came looking for aged raw pu’er, before buyers turned to [named mountains and old trees](sheng:history-modern)."
+      }
+    ],
+    "notice": {
+      "layer": "notice",
+      "styleName": "aged Sheng Pu’er",
+      "text": "A smoother, thicker, sweeter cup with woody, herbal and camphor notes and something of dried dates or dark fruit."
+    },
+    "missing": [
+      "A voice note from you on this lot",
+      "Photos"
+    ]
+  },
+  "claimUses": [
+    {
+      "claimId": "wild:ye-fang",
+      "rev": 1
+    },
+    {
+      "claimId": "bulang-mountain:where-it-is",
+      "rev": 1
+    },
+    {
+      "claimId": "bulang-mountain:people",
+      "rev": 1
+    },
+    {
+      "claimId": "bulang-mountain:known-for-why",
+      "rev": 2
+    },
+    {
+      "claimId": "sheng:identity",
+      "rev": 1
+    },
+    {
+      "claimId": "sheng:making",
+      "rev": 1
+    },
+    {
+      "claimId": "sheng:storage",
+      "rev": 1
+    },
+    {
+      "claimId": "sheng:ageing",
+      "rev": 1
+    },
+    {
+      "claimId": "sheng:history-modern",
+      "rev": 1
+    },
+    {
+      "claimId": "sheng:notice-aged",
+      "rev": 1
+    }
+  ],
+  "problems": [],
+  "unsupported": [],
+  "fixedBy": "Opus 5.5, checker flags fixed by hand 2026-12-16",
+  "approvedAt": "2026-12-16T00:36:32.883Z"
+}

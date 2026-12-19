@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { GLOSSARY_TERMS, GLOSSARY_CATEGORIES, GlossaryTerm, GlossaryCategory } from '../data/glossary';
+import { Link } from 'react-router-dom';
 import { Icons } from './Icons';
 
 interface TeaGlossaryProps {
@@ -204,11 +205,11 @@ export const TeaGlossary: React.FC<TeaGlossaryProps> = ({
                       <div className="flex items-start justify-between gap-2 mb-2">
                         <div className="flex-1 min-w-0">
                           <div className="flex items-baseline gap-2 flex-wrap">
-                            <h3 className="text-base font-serif text-tea-text leading-tight">
+                            <h2 className="text-base font-serif text-tea-text leading-tight">
                               {term.term}
-                            </h3>
+                            </h2>
                             {term.chineseCharacters && (
-                              <span className="text-tea-gold/50 text-ui-13 font-serif">
+                              <span className="text-tea-text-dim text-ui-13 font-serif">
                                 {term.chineseCharacters}
                               </span>
                             )}
@@ -219,7 +220,7 @@ export const TeaGlossary: React.FC<TeaGlossaryProps> = ({
                             </p>
                           )}
                         </div>
-                        <span className="text-ui-9 uppercase tracking-[0.15em] text-tea-text-sec font-sans flex-shrink-0 mt-1">
+                        <span className="text-ui-11 uppercase tracking-[0.12em] text-tea-text-sec font-sans flex-shrink-0 mt-1">
                           {GLOSSARY_CATEGORIES[term.category].label}
                         </span>
                       </div>
@@ -270,6 +271,14 @@ export const TeaGlossary: React.FC<TeaGlossaryProps> = ({
                             <p className="text-tea-text/60 text-ui-13 italic">
                               "{term.exampleUsage}"
                             </p>
+                          )}
+
+                          {/* The term's own Wisdom page: the glossary and the Wisdom Base are one taxonomy */}
+                          {term.wisdomHref && (
+                            <Link to={term.wisdomHref} onClick={(e) => e.stopPropagation()}
+                              className="inline-block text-tea-gold text-ui-13 font-sans hover:text-tea-gold-lt transition-colors">
+                              Read in Wisdom
+                            </Link>
                           )}
 
                           {/* Related Terms */}
