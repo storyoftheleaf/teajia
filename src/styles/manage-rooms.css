@@ -3322,3 +3322,15 @@ tr[draggable="true"]:active { cursor:grabbing; }
 .stock-path-word[aria-pressed="true"]::after { content:''; position:absolute; inset-inline:0; bottom:calc(var(--space-1) * -1.5); border-bottom:var(--border-w) solid var(--tea-gold); }
 @media (max-width:1279px) { .stock-path-words { gap:var(--space-4); } .stock-path-word { font-size:var(--fs-ui-18); } }
 .stock-rooms-rail [data-testid="stock-corpus-switch"] { margin:0 var(--space-1) var(--space-3); }
+/* Folded suppliers read as one box: each supplier one row about 46 tall,
+   hairline between, face, name, V code, the summary to the right
+   (Adrian, 2026-12-19, look A). An opened supplier keeps its own box. */
+.stock-rooms [data-stock-group][data-collapsed="true"] { margin-bottom:0; border-bottom-width:0; border-radius:0; }
+.stock-rooms [data-stock-group][data-collapsed="true"]+[data-stock-group][data-collapsed="true"] { margin-top:0; }
+.stock-rooms [data-stock-group][data-collapsed="true"]:not([data-stock-group][data-collapsed="true"]+[data-stock-group]) { border-top-left-radius:var(--radius-lg); border-top-right-radius:var(--radius-lg); }
+.stock-rooms [data-stock-group][data-collapsed="true"]:not(:has(+[data-stock-group][data-collapsed="true"])) { margin-bottom:var(--space-4); border-bottom-width:var(--border-w); border-bottom-left-radius:var(--radius-lg); border-bottom-right-radius:var(--radius-lg); }
+.stock-rooms [data-stock-group][data-collapsed="true"]+[data-stock-group][data-collapsed="true"]>.stock-group-head { box-shadow:inset 0 var(--border-w) 0 rgb(var(--tea-gold-rgb) / .14); }
+.stock-rooms [data-stock-group][data-collapsed="true"]>.stock-group-head { position:static; min-height:0; padding-top:var(--space-2); padding-bottom:var(--space-2); background:rgb(var(--tea-sunken-rgb) / .9) !important; border-bottom:0 !important; }
+.stock-rooms [data-stock-group][data-collapsed="true"] .stock-group-main-toggle { flex-wrap:nowrap; align-items:center; min-width:0; }
+.stock-rooms [data-stock-group][data-collapsed="true"] .stock-group-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; font-size:var(--fs-ui-20); }
+.stock-rooms [data-stock-group][data-collapsed="true"] .stock-group-summary { margin-left:auto !important; }
