@@ -12,6 +12,7 @@ import type { TeaPageSection } from './TeaPage';
 import { useStepParam } from '../../../../hooks/useStepParam';
 import { ThumbImage } from '../../../../components/shared/ThumbImage';
 import { Layers, Leaf, UserRound } from 'lucide-react';
+import { STOCK_GROUP_SWITCH } from '../config';
 
 // Stock as rooms (Adrian, 2026-11-25): on a laptop the groups stand in a room of
 // their own on the left, the chosen group's teas fill the middle, and the open
@@ -111,15 +112,12 @@ function RailEntry({ label, code, face, amount, share, count, on, low, uncounted
 
 type Menu = { x: number; y: number; label: string; items: readonly PointerMenuItem[] };
 
-/** The left room: every group by name, with its count and what needs attention. */
 /** How the list is arranged, as three small icons where "All teas" stood (Adrian, 2026-12-19:
- *  "a little toggle ... the icon bar to arrange by type, which looks like a leaf"). */
-const ARRANGE = [
-  { value: 'vendor', label: 'By supplier', icon: UserRound },
-  { value: 'type', label: 'By type', icon: Leaf },
-  { value: 'stage', label: 'By stage', icon: Layers },
-] as const;
+ *  "a little toggle ... the icon bar to arrange by type, which looks like a leaf"). The options
+ *  are the page's own STOCK_GROUP_SWITCH; only the icons are added here. */
+const ARRANGE_ICON = { vendor: UserRound, type: Leaf, stage: Layers } as const;
 
+/** The left room: every group by name, with its count and what needs attention. */
 export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, allLabel, groupBy, onGroupBy, onMenu, onCount, onMoveTea, codeOf, photoOf, corpus }: {
   groups: readonly RoomGroup[]; value: string | null; flag: Flag | null; total: number; allLabel: string;
   onChange: (key: string | null) => void; onFlag: (key: string, flag: Flag) => void;
@@ -142,8 +140,8 @@ export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, a
   return <nav aria-label="Groups" data-testid="stock-rooms-rail" className="stock-rooms-rail custom-scrollbar">
     {corpus ? <StockCorpusSwitch value={corpus.value} onChange={corpus.onChange} /> : null}
     {onGroupBy ? <div role="group" aria-label="Arrange by" className="stock-room-arrange" data-testid="stock-room-arrange">
-      {ARRANGE.map(({ value: by, label, icon: Icon }) => <Button key={by} variant="plain" type="button" aria-pressed={groupBy === by} aria-label={label} title={label}
-        onClick={() => { onChange(null); if (groupBy !== by) onGroupBy(by); }}><Icon size={16} aria-hidden="true" /></Button>)}
+      {STOCK_GROUP_SWITCH.map(({ value: by, label }) => { const Icon = ARRANGE_ICON[by]; return <Button key={by} variant="plain" type="button" aria-pressed={groupBy === by} aria-label={`By ${label.toLowerCase()}`} title={`By ${label.toLowerCase()}`}
+        onClick={() => { onChange(null); if (groupBy !== by) onGroupBy(by); }}><Icon size={16} aria-hidden="true" /></Button>; })}
       {/* The whole list again, when one group is chosen: the count of everything, as a button. */}
       <Button variant="plain" type="button" aria-pressed={value === null} onClick={() => onChange(null)} className="stock-room-arrange-all" title={allLabel}>
         {faces ? shelfText(onShelf(groups.flatMap(group => group.items))) : total}</Button>
