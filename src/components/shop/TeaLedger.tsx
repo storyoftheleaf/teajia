@@ -230,30 +230,30 @@ export function TeaLedger({
     <div className={`flex flex-col${shopList ? ' tea-ledger-shop' : ''}`}>
       {shopList && (headed && groups.length > 1 || view) && (
         <div className="tea-ledger-jump-row">
-      {headed && groups.length > 1 && (
-        /* Every type in reach from the top: one tap brings its heading up (Adrian, 2026-12-19). */
-        <nav aria-label="Tea types" className="tea-ledger-jump">
-          {groups.map(group => (
-            <a key={group.type} href={`#${teaTypeAnchor(group.type)}`}
-              onClick={event => {
-                event.preventDefault();
-                document.getElementById(teaTypeAnchor(group.type))?.scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
-              }}>
-              {group.type}
-            </a>
-          ))}
-        </nav>
-      )}
-      {view && (
-        /* Rows or squares, beside the types (Adrian, 2026-12-19). */
-        <div role="group" aria-label="View" className="tea-ledger-view">
-          {(['list', 'squares'] as const).map(option => (
-            <button key={option} type="button" aria-pressed={view.current === option} onClick={() => view.set(option)}>
-              {option === 'list' ? 'List' : 'Squares'}
-            </button>
-          ))}
-        </div>
-      )}
+        {headed && groups.length > 1 && (
+          /* Every type in reach from the top: one tap brings its heading up (Adrian, 2026-12-19). */
+          <nav aria-label="Tea types" className="tea-ledger-jump">
+            {groups.map(group => (
+              <a key={group.type} href={`#${teaTypeAnchor(group.type)}`}
+                onClick={event => {
+                  event.preventDefault();
+                  document.getElementById(teaTypeAnchor(group.type))?.scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+                }}>
+                {group.type}
+              </a>
+            ))}
+          </nav>
+        )}
+        {view && (
+          /* Rows or squares, beside the types (Adrian, 2026-12-19). */
+          <div role="group" aria-label="View" className="tea-ledger-view">
+            {(['list', 'squares'] as const).map(option => (
+              <button key={option} type="button" aria-pressed={view.current === option} onClick={() => view.set(option)}>
+                {option === 'list' ? 'List' : 'Squares'}
+              </button>
+            ))}
+          </div>
+        )}
         </div>
       )}
       {groups.map(group => {
