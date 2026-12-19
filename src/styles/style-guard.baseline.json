@@ -2,8 +2,8 @@
   "master": "src/styles/tokens.css",
   "totals": {
     "colors": 1331,
-    "sizes": 1365,
-    "fonts": 670
+    "sizes": 1364,
+    "fonts": 669
   },
   "files": {
     "index.html": {
@@ -476,11 +476,6 @@
       "sizes": 1,
       "fonts": 0
     },
-    "src/components/shared/teaPlate.ts": {
-      "colors": 0,
-      "sizes": 1,
-      "fonts": 0
-    },
     "src/components/shop/AlcoveCard.tsx": {
       "colors": 2,
       "sizes": 0,
@@ -681,11 +676,6 @@
       "sizes": 1,
       "fonts": 0
     },
-    "src/pages/StartHerePage.tsx": {
-      "colors": 0,
-      "sizes": 1,
-      "fonts": 0
-    },
     "src/pages/advise/AdviseIndex.tsx": {
       "colors": 0,
       "sizes": 6,
@@ -694,7 +684,7 @@
     "src/pages/home/HomePage.tsx": {
       "colors": 0,
       "sizes": 1,
-      "fonts": 2
+      "fonts": 0
     },
     "src/pages/read/AtlasMapOfMountains.tsx": {
       "colors": 12,
@@ -748,7 +738,7 @@
     },
     "src/pages/read/ReadIndex.tsx": {
       "colors": 6,
-      "sizes": 3,
+      "sizes": 2,
       "fonts": 8
     },
     "src/pages/read/ReadNotFound.tsx": {
@@ -798,18 +788,28 @@
     },
     "src/pages/read/immersive.tsx": {
       "colors": 5,
-      "sizes": 10,
-      "fonts": 14
+      "sizes": 8,
+      "fonts": 11
     },
     "src/pages/read/publishControl.css": {
       "colors": 0,
       "sizes": 4,
       "fonts": 5
     },
+    "src/pages/read/readRoomFrame.tsx": {
+      "colors": 0,
+      "sizes": 3,
+      "fonts": 4
+    },
     "src/pages/read/storyEdit.tsx": {
       "colors": 0,
       "sizes": 7,
       "fonts": 4
+    },
+    "src/pages/start/startWays.ts": {
+      "colors": 0,
+      "sizes": 1,
+      "fonts": 0
     },
     "src/pages/wisdom/LineageTree.tsx": {
       "colors": 0,

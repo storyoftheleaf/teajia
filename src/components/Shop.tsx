@@ -14,7 +14,7 @@ import { TeaInventory } from './TeaInventory';
 import { TeawareCatalog } from './TeawareCatalog';
 import { Icons } from './Icons';
 import { STARTER_TEA_SETS, STARTER_TEAWARE_SETS } from '../constants';
-import { SectionSkeleton } from './shared/SectionSkeleton';
+import { ShopRowsOutline } from './shared/sectionOutlines';
 import { resolvePublicSetItems } from './shop/setContents';
 import { SetLedger } from './shop/SetLedger';
 import { useShopPrice } from './shop/shopPrice';
@@ -515,7 +515,7 @@ export const Shop: React.FC<ShopProps> = ({
           desktop: bottom-4 right-4
       */}
       {selectedDraft && (
-        <Suspense fallback={<SectionSkeleton variant="shop" />}>
+        <Suspense fallback={<ShopRowsOutline />}>
           <UnpublishedShop products={unpublishedProducts}
             pending={unpublishedStock.isPending} failed={unpublishedStock.isError}
             onRetry={() => { void unpublishedStock.refetch(); }}
@@ -530,7 +530,7 @@ export const Shop: React.FC<ShopProps> = ({
           (browseTab === 'tea' && browseTea.length === 0) ||
           (browseTab === 'teaware' && browseTeaware.length === 0)
         ) && (
-          <SectionSkeleton variant="shop" />
+          <ShopRowsOutline />
         )}
 
         {browseError && (

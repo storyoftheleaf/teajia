@@ -183,3 +183,20 @@ export const START_WAYS: StartWay[] = [
 
 /** Lower-case roman numerals for the ways and their rows. */
 export const ROMAN_LOWER = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii'] as const;
+
+/** The Offerings front's own words, read by the page and by its loading outline so both say the same. */
+export const OFFERINGS_FRONT = {
+  kicker: 'Start here',
+  lede: 'Choose the way in that meets you where you are.',
+  ask: 'Where would you like to begin?',
+} as const;
+
+/** The first way, and a last one left alone on its row, take the full width. */
+export const wayCardSpan = (index: number) =>
+  index === 0 || (index === START_WAYS.length - 1 && (START_WAYS.length - 1) % 3 === 1) ? 'sm:col-span-2 lg:col-span-3' : '';
+
+/** The first way's card stands taller than the rest. */
+export const wayCardHeight = (index: number) => (index === 0 ? 'h-56 lg:h-64' : 'h-44');
+
+/** A way's own cover photograph: most of a phone's screen, the right half of a laptop's. */
+export const WAY_COVER_PHOTO = 'h-[52vh] min-h-[18rem] lg:order-2 lg:h-[86vh]';

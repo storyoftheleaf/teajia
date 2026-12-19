@@ -8,6 +8,7 @@ import { fetchStore, fetchStoreProducts, fetchStoreEvents } from '../../lib/stor
 import { TeaInventory } from '../TeaInventory';
 import { TeawareCatalog } from '../TeawareCatalog';
 import { SectionSkeleton } from '../shared/SectionSkeleton';
+import { ShopRowsOutline } from '../shared/sectionOutlines';
 import { Icons } from '../Icons';
 import { api } from '../../lib/api';
 import { CONTACT_UNAVAILABLE, resolveContactChannels } from '../../lib/contact';
@@ -308,7 +309,7 @@ const StorefrontShopSection: React.FC<StorefrontShopSectionProps> = ({
   const [pane, setPane] = useState<'tea' | 'teaware'>('tea');
 
   if (isLoading) {
-    return <SectionSkeleton variant="shop" />;
+    return <ShopRowsOutline />;
   }
 
   if (isError) {
