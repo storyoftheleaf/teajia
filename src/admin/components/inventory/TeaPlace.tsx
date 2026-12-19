@@ -54,27 +54,29 @@ export function needsCountBeforePublishing(product: Pick<Product, 'type' | 'stoc
   return product.type !== 'Teaware' && !product.stockVerifiedAt && teaPlace(product) === 'shop';
 }
 
-function countedOn(at: string): string {
+export function countedOn(at: string): string {
   const d = new Date(at);
   return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
 const LABEL: Record<Exclude<TeaPlace, 'sample'>, string> = { private: 'Private', shop: 'Shop', published: 'Published' };
 
-export function TeaPlaceSwitch({ product, write, publish, count }: {
+export function TeaPlaceSwitch({ product, write, publish, count, countLine = true }: {
   product: PlaceFields & Pick<Product, 'id' | 'type' | 'stockVerifiedAt'>;
   write: (change: PlaceWrite) => Promise<void>;
   /** Opens the listing review, where the shop's own gates put the tea live. */
   publish: () => Promise<void>;
   /** Opens the count, which records the day and where the tea is kept. */
   count?: (trigger: HTMLElement) => void;
+  /** False where the count already stands beside the stock (the Stock tea rail). */
+  countLine?: boolean;
 }) {
   const busy = useRef(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState('');
   const place = teaPlace(product);
   const uncounted = needsCountBeforePublishing(product);
-  const showCount = place !== 'private' && place !== 'sample' && product.type !== 'Teaware';
+  const showCount = countLine && place !== 'private' && place !== 'sample' && product.type !== 'Teaware';
   const places = useQuery({
     queryKey: stockPlacesKey(product.id),
     queryFn: () => api.stockPlaces.forProduct(product.id),
