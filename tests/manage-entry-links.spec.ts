@@ -63,7 +63,7 @@ test('a saved sale finds a past session by title on click and fresh entry', asyn
   await expect(page.getByText('Unrelated tea', { exact: true })).toBeVisible();
 });
 
-test('the sales ledger opens the exact Stock record across renamed products and reload', async ({ page }) => {
+test('the sales ledger opens the exact Stock record across renamed products and reload', async ({ page, isMobile }) => {
   await seedRecords(page);
   await page.goto('/admin/activity?tab=ledger');
   await expect(page.getByText('Unavailable tea', { exact: true }).filter({ visible: true })).toBeVisible();
@@ -76,8 +76,10 @@ test('the sales ledger opens the exact Stock record across renamed products and 
   await page.reload();
   await expect(record).toBeVisible();
   await record.getByRole('button', { name: 'Close product panel' }).click();
-  await expect(page).toHaveURL(url => !url.searchParams.has('panel'));
+  // Closing the whole page returns to the tea in the left rail; its own close leaves the tea.
   await expect(record).toHaveCount(0);
+  if (!isMobile) await page.getByTestId('stock-tea-rail').getByRole('button', { name: 'Close', exact: true }).click();
+  await expect(page).toHaveURL(url => !url.searchParams.has('panel'));
 
   await page.goto('/admin/stock?panel=outside-current-stock');
   await expect(page.getByRole('button', { name: 'View options', exact: true })).toBeVisible();

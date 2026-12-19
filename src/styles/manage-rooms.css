@@ -3258,34 +3258,46 @@ tr[draggable="true"]:active { cursor:grabbing; }
 .stock-rooms-rail.stock-tea-rail { width:24rem; background:rgb(var(--tea-ledger-rgb)); padding:var(--space-2) var(--space-4) var(--space-6); }
 @media (max-width:1279px) { .stock-rooms-rail.stock-tea-rail { width:20rem; } }
 .stock-tea-rail-top { display:flex; align-items:center; gap:var(--space-1); margin-block-end:var(--space-2); }
-.stock-tea-rail-lead { display:block; inline-size:100%; aspect-ratio:16/9; border-radius:var(--radius-md); overflow:hidden; }
-.stock-tea-rail-lead img, .stock-tea-rail-thumbs img { inline-size:100%; block-size:100%; object-fit:cover; }
-.stock-tea-rail-thumbs { display:flex; flex-wrap:wrap; gap:var(--space-1); margin-block:var(--space-1) var(--space-3); }
-.stock-tea-rail-thumbs button { padding:0; min-inline-size:0; }
-.stock-tea-rail-thumbs button>span { display:grid; place-items:center; inline-size:var(--space-12); aspect-ratio:1; border-radius:var(--radius-md); overflow:hidden; }
+/* One row of photos: a small square, the others smaller beside it (Adrian, 2026-12-19). */
+.stock-tea-rail-photos { display:flex; flex-wrap:wrap; align-items:flex-end; gap:var(--space-1); margin-block:var(--space-1) var(--space-2); }
+.stock-tea-rail-lead, .stock-tea-rail-thumb { display:grid; place-items:center; padding:0; aspect-ratio:1; border-radius:var(--radius-md); overflow:hidden; }
+.stock-tea-rail-lead { inline-size:calc(var(--space-12) * 1.5); }
+.stock-tea-rail-thumb { inline-size:var(--space-12); }
+.stock-tea-rail-lead img, .stock-tea-rail-thumb img { inline-size:100%; block-size:100%; object-fit:cover; }
 .stock-tea-rail-add { border:var(--border-w) dashed var(--tea-border); color:var(--tea-text-sec); }
-.stock-tea-rail-name { font-family:var(--font-display); font-size:var(--fs-ui-26); font-weight:500; line-height:1.15; color:var(--tea-text); text-wrap:balance; }
-.stock-tea-rail-lines { margin-block-start:var(--space-3); }
-.stock-tea-rail-line { display:flex; align-items:flex-start; justify-content:space-between; gap:var(--space-3); min-block-size:var(--tap-min); padding-block:var(--space-1); border-bottom:var(--border-w) solid var(--tea-border); }
+.stock-tea-rail-name { font-family:var(--font-display); font-size:var(--fs-ui-22); font-weight:500; line-height:1.2; color:var(--tea-text); text-wrap:balance; }
+.stock-tea-rail-lines { margin-block-start:var(--space-2); }
+.stock-tea-rail-line { display:flex; align-items:flex-start; justify-content:space-between; gap:var(--space-3); min-block-size:var(--tap-min); padding-block:0; border-bottom:var(--border-w) solid var(--tea-border); }
 .stock-tea-rail-line .stock-switch-label { margin:0; flex-shrink:0; line-height:var(--tap-min); }
-.stock-tea-rail-value { font-family:var(--font-display); font-size:var(--fs-ui-19); color:var(--tea-text); text-align:right; font-variant-numeric:lining-nums tabular-nums; }
+.stock-tea-rail-value { font-family:var(--font-display); font-size:var(--fs-ui-17); color:var(--tea-text); text-align:right; font-variant-numeric:lining-nums tabular-nums; }
 .stock-tea-rail-all { display:flex; align-items:center; justify-content:center; gap:var(--space-1); inline-size:100%; min-block-size:var(--tap-min); margin-block-start:var(--space-4); border:var(--border-w) solid var(--tea-border); border-radius:var(--radius-round); color:var(--tea-text); }
 .stock-tea-rail-all:hover { border-color:var(--tea-gold); }
 .stock-tea-rail-name [data-testid="written-mark"] { font-size:var(--fs-ui-14); vertical-align:middle; }
-.stock-tea-rail-sub { margin-block-start:var(--space-1); font-family:var(--font-display); font-size:var(--fs-ui-16); color:var(--tea-text-sec); font-variant-numeric:lining-nums; }
 .stock-tea-rail-missing { display:flex; flex-wrap:wrap; gap:var(--space-1); margin-block-start:var(--space-3); }
 .stock-tea-rail-missing button { display:inline-flex; align-items:center; gap:var(--space-1); min-block-size:var(--space-8); padding-inline:var(--space-3); border:var(--border-w) solid var(--tea-border); border-radius:var(--radius-round); font-size:var(--fs-ui-12); color:var(--tea-gold-lt); }
 .stock-tea-rail-missing button:hover { border-color:var(--tea-gold); }
-.stock-tea-rail-acts { display:grid; grid-template-columns:repeat(auto-fit, minmax(0, 1fr)); gap:var(--space-1); margin-block-start:var(--space-4); }
-.stock-tea-rail-act { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--space-1); min-block-size:calc(var(--space-12) + var(--space-2)); border:var(--border-w) solid var(--tea-border); border-radius:var(--radius-md); font-size:var(--fs-ui-12); color:var(--tea-text-sec); text-decoration:none; }
+.stock-tea-rail-acts { display:grid; grid-template-columns:repeat(auto-fit, minmax(0, 1fr)); gap:var(--space-1); margin-block-start:var(--space-2); }
+.stock-tea-rail-act { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--space-1); min-block-size:var(--space-12); border:var(--border-w) solid var(--tea-border); border-radius:var(--radius-md); font-size:var(--fs-ui-12); color:var(--tea-text-sec); text-decoration:none; }
 .stock-tea-rail-act svg { color:var(--tea-gold); }
 .stock-tea-rail-act:hover { border-color:var(--tea-gold); color:var(--tea-text); }
 .stock-tea-rail-right { display:flex; flex-direction:column; align-items:flex-end; min-inline-size:0; }
 /* Values typed over in place: the input wears the line's own type (Adrian, 2026-12-18). */
-.stock-tea-rail-name, .stock-tea-rail-sub { display:flex; align-items:baseline; gap:var(--space-2); }
+.stock-tea-rail-name { display:flex; align-items:baseline; gap:var(--space-2); }
 .stock-tea-rail .stock-tea-rail-edit { font:inherit; color:inherit; line-height:inherit; }
-.stock-tea-rail-money { display:inline-flex; align-items:baseline; justify-content:flex-end; gap:var(--space-1); max-inline-size:calc(var(--space-12) * 3); font-family:var(--font-display); font-size:var(--fs-ui-19); color:var(--tea-text); font-variant-numeric:lining-nums tabular-nums; }
+/* Typing never moves anything: the underline is always there, only its colour changes. */
+.stock-tea-rail .stock-tea-rail-edit, .stock-tea-rail .stock-tea-rail-edit:hover, .stock-tea-rail .stock-tea-rail-edit:focus { border-bottom:var(--border-w) solid transparent; }
+.stock-tea-rail .stock-tea-rail-edit:hover { border-bottom-color:var(--tea-border); }
+.stock-tea-rail .stock-tea-rail-edit:focus { border-bottom-color:var(--tea-gold); }
+.stock-tea-rail-side { margin-block-start:var(--space-2); }
+.stock-tea-rail-side > button { flex:1; }
+.stock-tea-rail-story { display:grid; gap:var(--space-1); margin-block-start:var(--space-3); }
+.stock-tea-rail-story .stock-switch-label { margin:0; }
+.stock-tea-rail-line .stock-tea-rail-edit { text-align:right; }
+.stock-tea-rail-money { display:inline-flex; align-items:baseline; justify-content:flex-end; gap:var(--space-1); max-inline-size:calc(var(--space-12) * 3); font-family:var(--font-display); font-size:var(--fs-ui-17); color:var(--tea-text); font-variant-numeric:lining-nums tabular-nums; }
 .stock-tea-rail-money .stock-tea-rail-edit { text-align:right; }
+/* The leaf word beside the kind takes its own width, so "Loose Leaf" is never cut. */
+.stock-tea-rail-select + span { flex:none; inline-size:auto; }
+.stock-tea-rail-select + span .stock-tea-rail-edit { field-sizing:content; min-inline-size:4ch; }
 .stock-tea-rail-select { appearance:none; background:transparent; border:0; color:inherit; font:inherit; font-size:var(--fs-ui-16); text-align:right; cursor:pointer; min-height:var(--tap-min); }
 .stock-tea-rail-select option { background:var(--tea-surface); color:var(--tea-text); }
 .stock-rail-order { display:grid; gap:var(--space-2); padding:var(--space-3) 0; border-block:1px solid var(--tea-border); }
@@ -3299,4 +3311,3 @@ tr[draggable="true"]:active { cursor:grabbing; }
 .stock-rail-order-new input { flex:1; min-inline-size:0; min-height:var(--tap-min); background:transparent; border:0; border-bottom:1px solid var(--tea-border); color:var(--tea-text); font-size:var(--fs-ui-13); outline:none; }
 .stock-rail-order-new input:focus { border-bottom-color:var(--tea-gold); }
 .stock-tea-rail-note { font-size:var(--fs-ui-12); color:var(--tea-text-sec); font-variant-numeric:lining-nums tabular-nums; }
-.stock-tea-rail-recent { margin-block-start:var(--space-4); }

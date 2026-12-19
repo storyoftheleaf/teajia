@@ -245,7 +245,8 @@ test('typing a supplier spelling in one tea does not silently create or assign a
   await page.goto('/admin/stock?fold=-');
   const row = page.locator('tr[data-product-id="test-product-1"]');
   await row.getByRole('button', { name: 'Open Green Test Tea 01 editor', exact: true }).click();
-  // A tea opens in the left rail first; Everything else opens its whole page.
+  // A tea opens in the left rail on Quick; Deep holds Everything else, which opens its whole page.
+  await page.getByRole('button', { name: 'Deep', exact: true }).click();
   await page.getByRole('button', { name: /Everything else/ }).click();
   // The panel is one page in parts now; the supplier sits in its first part, The tea.
   const picker = page.getByRole('textbox', { name: 'Supplier for this tea', exact: true });
