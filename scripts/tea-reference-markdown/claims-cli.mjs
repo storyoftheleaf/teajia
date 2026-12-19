@@ -23,9 +23,9 @@ for (let index = 0; index < rest.length; index += 2) {
   options[flag.slice(2)] = rest[index + 1];
 }
 
-const ledger = JSON.parse(await fs.readFile(CLAIMS_PATH, 'utf8'));
-const impact = () => reportClaimImpact({
-  ledger,
+const readLedger = async () => JSON.parse(await fs.readFile(CLAIMS_PATH, 'utf8'));
+const impact = async () => reportClaimImpact({
+  ledger: await readLedger(),
   claimId,
   entriesDirectory: path.join(REPO_ROOT, 'data', 'tea-reference', 'entries'),
 });
@@ -40,9 +40,11 @@ if (command === 'impact') {
   const legacyMarks = command === 'import-legacy'
     ? parseMarksCsv(await fs.readFile(path.join(REPO_ROOT, 'data', 'tea-wisdom-source', 'marks.csv'), 'utf8'))
     : undefined;
+  const report = command === 'approve' || command === 'withdraw' ? await impact() : null;
+  const ledger = await readLedger();
   const today = new Date().toISOString().slice(0, 10);
   const next = applyClaimCommand({ ledger, sourcePages, provenance: document, command, claimId, options, today, legacyMarks });
-  if (command === 'approve' || command === 'withdraw') console.log(await impact());
+  if (report) console.log(report);
   await fs.writeFile(CLAIMS_PATH, `${JSON.stringify(next, null, 2)}\n`);
   console.log(`${command} ${claimId}: done. Run npm run tea-reference:pages, then commit claims.json with the regenerated files.`);
 }
