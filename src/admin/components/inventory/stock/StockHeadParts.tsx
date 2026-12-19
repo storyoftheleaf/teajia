@@ -20,6 +20,12 @@ export function supplierCodeOf(label: string, items: readonly { vendorId?: strin
   return cardOf?.(label, items.find(product => product.vendorId)?.vendorId)?.code;
 }
 
+/** The supplier's face photo, for places that show it without the drop-to-change button (the rail). */
+export function supplierPhotoOf(label: string, items: readonly { vendorId?: string }[],
+  cardOf: ((name: string, vendorId: string | undefined) => { photo?: string } | null) | undefined): string | undefined {
+  return cardOf?.(label, items.find(product => product.vendorId)?.vendorId)?.photo;
+}
+
 export function SupplierCode({ label, items, cardOf }: {
   label: string; items: readonly Product[];
   cardOf: (name: string, vendorId: string | undefined) => { code?: string } | null;
