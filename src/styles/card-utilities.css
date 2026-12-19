@@ -3889,8 +3889,16 @@ body:has(.commerce-dock) .site-footer {
    The corner is 16px rather than the bar's 26px because this band is a single
    short row rather than a control strip; a full pill on a 56px-tall object
    turns the ends into semicircles and pushes the text off centre. */
+/* Adrian, 2026-12-19: "you're adding it too high up... look at what the cart
+   looks like on the other areas". On a phone the band now stands exactly where
+   a tea page's order bar stands, one small gap above the navigation, in that
+   bar's ledger brown and round capsule ends. */
 @media (width < 1024px) {
-  .cart-toast { inset-inline: var(--bottom-nav-side); }
+  .cart-toast {
+    inset-inline: var(--bottom-nav-side);
+    bottom: calc(var(--bottom-nav-floor) + var(--bottom-nav-h) + var(--nav-storey-gap));
+  }
+  .cart-toast-band { border-radius: var(--bottom-nav-cap-r); box-shadow: var(--nav-storey-shadow); }
 }
 
 .cart-toast-band {
@@ -3899,8 +3907,8 @@ body:has(.commerce-dock) .site-footer {
   /* The same keyline the navigation and the order bar draw, so the three
      objects that share this corner of the phone share an edge. */
   border: 1px solid var(--tea-keyline);
-  border-radius: 16px;
-  background: rgb(9 8 7 / 0.9);
+  border-radius: 26px;
+  background: rgb(var(--tea-ledger-rgb) / 0.97);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   box-shadow:
@@ -4579,6 +4587,140 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   content: '';
   position: absolute;
   inset: calc(-1 * var(--plate-pad)) 0 0;
+}
+
+/* The public shop's own list (Adrian, 2026-12-19: "I love this tea list ...
+   but it just doesn't sit together perfectly"; he chose all fifteen changes
+   from before and after pictures). A type's teas share one tray that runs
+   edge to edge with a hairline between teas, not loose plates with gaps; the
+   tile stays square whatever the row holds; the place reads in the shop's
+   serif; only Add keeps a box; words over a leaf keep a halo of the ground. */
+.tea-ledger-shop .tea-ledger-row[data-photo-look] {
+  --plate-gap: 0px;
+  --plate-inset: 0px;
+}
+.tea-ledger-shop .tea-ledger-underlay {
+  border-radius: 0;
+  box-shadow: inset 0 -1px 0 rgb(var(--tea-text-rgb) / 0.06);
+}
+@media (min-width: 768px) {
+  .tea-ledger-shop .tea-ledger-tray > .tea-ledger-row:first-child .tea-ledger-underlay {
+    border-top-left-radius: var(--radius-md);
+    border-top-right-radius: var(--radius-md);
+  }
+  .tea-ledger-shop .tea-ledger-tray > .tea-ledger-row:last-child .tea-ledger-underlay {
+    border-bottom-left-radius: var(--radius-md);
+    border-bottom-right-radius: var(--radius-md);
+    box-shadow: none;
+  }
+}
+.tea-ledger-shop .tea-ledger-row[data-photo-look] .tea-save-tile {
+  align-self: center;
+  width: var(--row-hold);
+  height: var(--row-hold);
+}
+.tea-save-tile-bare .tea-save-tile-action {
+  flex: 1;
+  height: auto;
+  padding-bottom: 0;
+}
+.tea-save-tile-bare .tea-save-tile-action::before {
+  display: none;
+}
+.tea-ledger-shop .tea-ledger-head {
+  padding-top: var(--space-6);
+}
+.tea-ledger-shop .tea-ledger-jump + .tea-ledger-head {
+  padding-top: var(--space-4);
+}
+.tea-ledger-shop .tea-ledger-head h2 {
+  font-size: var(--fs-ui-24);
+  line-height: 1.1;
+}
+@media (max-width: 639px) {
+  .tea-ledger-shop .tea-ledger-head-words {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+}
+.tea-ledger-shop .tea-ledger-identity h3 {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.tea-ledger-shop .tea-ledger-place {
+  font-family: var(--font-display);
+  font-size: var(--fs-ui-15);
+  font-style: italic;
+  letter-spacing: 0;
+}
+.tea-ledger-shop .tea-ledger-pick {
+  font-style: normal;
+  font-weight: 400;
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  color: var(--tea-gold-lt);
+}
+.tea-ledger-shop .tea-weigh-steps button {
+  border-color: transparent;
+}
+.tea-ledger-shop .tea-weigh-price {
+  border-color: rgb(var(--tea-gold-rgb) / 0.5);
+}
+.tea-ledger-shop .tea-ledger-row[data-has-photo="true"] .tea-ledger-identity {
+  text-shadow: 0 0 8px rgb(var(--tea-bg-rgb) / 0.95), 0 0 3px rgb(var(--tea-bg-rgb) / 0.9);
+}
+/* Every type in reach from the top of the list, wrapping rather than scrolling sideways. */
+.tea-ledger-jump {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-4);
+  border-bottom: var(--border-w) solid rgb(var(--tea-gold-rgb) / 0.2);
+  padding-block: var(--space-1);
+}
+.tea-ledger-jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  font-family: var(--font-display);
+  font-size: var(--fs-ui-17);
+  color: var(--tea-text-sec);
+  transition: color 160ms ease;
+}
+.tea-ledger-jump a:hover,
+.tea-ledger-jump a:focus-visible {
+  color: var(--tea-gold-lt);
+}
+/* The list ends on a line of its own, then leads on, instead of an empty block. */
+.tea-ledger-end {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-12) var(--space-8);
+  text-align: center;
+}
+.tea-ledger-end-count {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-ui-11);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tea-text-dim);
+}
+.tea-ledger-end-link {
+  min-height: var(--tap-min);
+  font-family: var(--font-display);
+  font-size: var(--fs-ui-20);
+  font-style: italic;
+  color: var(--tea-text-sec);
+  transition: color 160ms ease;
+}
+.tea-ledger-end-link:hover,
+.tea-ledger-end-link:focus-visible {
+  color: var(--tea-gold-lt);
 }
 
 /* Name and origin sit together, centred on the save tile beside them.

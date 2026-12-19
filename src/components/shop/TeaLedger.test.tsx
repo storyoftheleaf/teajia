@@ -158,3 +158,60 @@ describe('a place nobody recorded', () => {
     expect(renderLedger(item({ origin: 'Unknown' }))).not.toContain('Unknown');
   });
 });
+
+describe('TeaLedger as the shop list (Adrian, 2026-12-19)', () => {
+  const shopLedger = (products: InventoryItem[], inOrder?: string) => renderToStaticMarkup(
+    <TeaLedger
+      groups={[{ type: 'Oolong', items: products }, { type: 'Red', items: [item({ id: 'red-1', name: 'Red One', type: 'Red' })] }]}
+      activeType="All"
+      specialFilter="None"
+      tastingCounts={new Map()}
+      priceWeight={50}
+      formatPrice={price => `$${price.toFixed(2)}`}
+      favoriteIds={new Set()}
+      onToggleFavorite={() => {}}
+      onOpenProduct={() => {}}
+      onAddToCart={() => {}}
+      onChooseAmount={() => {}}
+      shopList
+      inOrderFor={product => (inOrder && product.id === 'tea-1' ? inOrder : null)}
+      onEnd={{ label: 'Teaware for pouring them', go: () => {} }}
+    />,
+  );
+
+  it('jumps between types, counts in words, joins a type in one tray and closes the list', () => {
+    const html = shopLedger([item(), item({ id: 'tea-2', name: 'Second' })]);
+    expect(html).toContain('aria-label="Tea types"');
+    expect(html).toContain('href="#shop-type-oolong"');
+    expect(html).toContain('id="shop-type-oolong"');
+    expect(html).toContain('2 teas');
+    expect(html).toContain('1 tea<');
+    expect(html.match(/tea-ledger-tray/g)).toHaveLength(2);
+    expect(html).toContain('That is all 3 teas');
+    expect(html).toContain('Teaware for pouring them');
+  });
+
+  it('leaves the tile to the year: no kind word under a heading that already names it', () => {
+    const html = shopLedger([item()]);
+    expect(html).not.toContain('tea-save-tile-word');
+    expect(html).toContain('tea-save-tile-bare');
+    expect(shopLedger([item({ year: '2009' })])).toContain('>2009</span>');
+  });
+
+  it('says a tea is already in the order and its Add reads Add more', () => {
+    const html = shopLedger([item()], 'In your order · 50g');
+    expect(html).toContain('In your order · 50g');
+    expect(html).toContain('>Add more<');
+  });
+
+  it('names the last of the stock where one amount is all that is left', () => {
+    expect(shopLedger([item({ stock_g: 10 })])).toContain('Last 10g');
+  });
+
+  it('skips a sentence that only repeats the place and keeps the next one', () => {
+    const wide = item({ terroir: 'Wuyi Mountains, Fujian province. The rocky cliffs hold the roots.' } as Partial<InventoryItem>);
+    const html = shopLedger([wide]);
+    expect(html).not.toContain('Fujian province.');
+    expect(html).toContain('The rocky cliffs hold the roots.');
+  });
+});

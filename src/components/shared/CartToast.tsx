@@ -96,7 +96,7 @@ export const CartToast: React.FC<CartToastProps> = ({
         <motion.div
           role="status"
           aria-live="polite"
-          className="cart-toast fixed z-toast bottom-nav-gap lg:bottom-8 lg:left-auto lg:right-8 lg:w-[380px] pointer-events-none"
+          className="cart-toast fixed z-toast lg:bottom-8 lg:left-auto lg:right-8 lg:w-[380px] pointer-events-none"
           initial={{ y: 12, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 8, opacity: 0 }}

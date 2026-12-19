@@ -47,7 +47,20 @@ interface TeaLedgerProps {
   actsOn?: (item: InventoryItem) => boolean;
   /** How a row shows its tea's photo; absent, no row shows one. */
   photoLook?: TeaPhotoLook;
+  /**
+   * The public shop's own list (Adrian, 2026-12-19, "it doesn't sit together"):
+   * a row of type names to jump between, each type's teas joined in one tray
+   * running edge to edge, the tile left for the year alone, and a closing line.
+   */
+  shopList?: boolean;
+  /** "In your order · 50g" on a tea already in the person's order; its Add then reads "Add more". */
+  inOrderFor?: (item: InventoryItem) => string | null;
+  /** Where the closing line leads ("Teaware for pouring them"). */
+  onEnd?: { label: string; go: () => void };
 }
+
+/** The id a type's heading carries, so the jump row can bring it into view. */
+export const teaTypeAnchor = (type: string) => `shop-type-${type.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 
 /**
  * A tea's origin arrives as one comma-joined string ("Mahei, Yiwu,
@@ -85,13 +98,26 @@ function curatorLine(item: TeaLedgerIdentity): string {
   // again what the origin line above it already says, so it is passed over.
   const words = (value: string) => value.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
   const place = new Set(words(item.origin || ''));
-  const restatesOrigin = (line: string) => place.size > 0 && words(line).every(word => place.has(word));
-  const source = [item.terroir, item.processingNotes, item.description]
-    .map(v => (v || '').trim())
-    .find(line => line && !restatesOrigin(line));
-  if (!source) return '';
-  const end = source.search(/[.!?](\s|$)/);
-  return end === -1 ? source : source.slice(0, end + 1);
+  // "Wuyi Mountains, Fujian province." and "Phoenix Mountain, Chaozhou, Guangdong." still
+  // only say where (Adrian, 2026-12-19: the middle column echoed the place line): a place
+  // word ("province") or one finer place name beside the origin's own words is no news.
+  const placeWords = new Set(['province', 'county', 'city', 'region', 'prefecture', 'district', 'area', 'village', 'mountain', 'mountains', 'of', 'the', 'in', 'from']);
+  const restatesOrigin = (line: string) => {
+    if (place.size === 0) return false;
+    const unknown = words(line).filter(word => !place.has(word) && !placeWords.has(word));
+    if (unknown.length === 0) return true;
+    // One extra word may stay only when it is itself a place name, written with a capital.
+    const names = new Set((line.match(/\p{Lu}[\p{L}\p{N}]*/gu) ?? []).map(word => word.toLowerCase()));
+    return unknown.length === 1 && words(line).length <= 5 && names.has(unknown[0]);
+  };
+  // Sentence by sentence: a terroir that opens "Wuyi Mountains, Fujian." and then
+  // says something about the rock gives the row that second sentence.
+  const sentences = (value: string) => value.match(/[^.!?]+[.!?]*(\s+|$)/g)?.map(part => part.trim()).filter(Boolean) ?? [];
+  for (const field of [item.terroir, item.processingNotes, item.description]) {
+    const line = sentences((field || '').trim()).find(sentence => !restatesOrigin(sentence));
+    if (line) return line;
+  }
+  return '';
 }
 
 /**
@@ -130,74 +156,112 @@ export function TeaLedger({
   onTaste,
   actsOn,
   photoLook,
+  shopList,
+  inOrderFor,
+  onEnd,
 }: TeaLedgerProps) {
+  const renderRow = (item: InventoryItem) => {
+    const isFavorite = favoriteIds.has(item.id);
+    const acts = actsOn ? actsOn(item) : true;
+    const linkOptions = weighOptionsFor?.(item);
+    const purchase = linkOptions ? (linkOptions.length ? linkOptions[0] : null) : teaPurchaseQuote(item, priceWeight);
+    const stockG = item.stock_g ?? 0;
+    const showType = activeType !== 'All' || specialFilter !== 'None';
+    const soldOut = item.category === 'tea' && stockG <= 0;
+
+    const tastingCount = tastingCounts.get(item.id) || 0;
+    /* Only leaves: a photo not known to be the dry leaf is not shown at all. */
+    const leaf = photoLook ? shopLeafPhoto(item.image, item.additionalImages) : null;
+    const inOrder = inOrderFor?.(item) ?? null;
+
+    return (
+      <TeaLedgerRow
+        key={item.id}
+        item={item}
+        showType={showType}
+        saved={isFavorite}
+        onToggleSave={acts && onToggleFavorite ? event => onToggleFavorite(item.id, event) : undefined}
+        collectId={acts && onToggleFavorite ? item.id : undefined}
+        onOpen={() => onOpenProduct(item)}
+        tastingCount={tastingCount}
+        bought={boughtFor?.(item)}
+        inOrder={inOrder}
+        kindless={shopList}
+        photoLook={photoLook}
+        photo={leaf}
+        recommended={showShopRecommendations && !!purchase && SHOP_RECOMMENDATIONS.has(item.id)}
+        trailing={purchase ? (
+          <TeaWeighControl item={item} preferredGrams={priceWeight} formatPrice={formatPrice}
+            onAddToCart={onAddToCart} onChooseAmount={onChooseAmount} options={linkOptions} onTaste={acts ? onTaste : undefined}
+            addWord={inOrder ? 'Add more' : undefined} lastOfStock={shopList} />
+        ) : (
+          <span className="text-ui-11 uppercase tracking-[0.1em] text-tea-text-dim">
+            {preview ? 'Unpublished' : item.ordersPaused ? 'Ordering paused' : soldOut ? 'Sold out' : 'Unavailable'}
+          </span>
+        )}
+      />
+    );
+  };
+  const headed = activeType === 'All' && specialFilter === 'None';
+  const teaCount = groups.reduce((sum, group) => sum + group.items.length, 0);
   return (
-    <div className="flex flex-col">
+    <div className={`flex flex-col${shopList ? ' tea-ledger-shop' : ''}`}>
+      {shopList && headed && groups.length > 1 && (
+        /* Every type in reach from the top: one tap brings its heading up (Adrian, 2026-12-19). */
+        <nav aria-label="Tea types" className="tea-ledger-jump">
+          {groups.map(group => (
+            <a key={group.type} href={`#${teaTypeAnchor(group.type)}`}
+              onClick={event => {
+                event.preventDefault();
+                document.getElementById(teaTypeAnchor(group.type))?.scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+              }}>
+              {group.type}
+            </a>
+          ))}
+        </nav>
+      )}
       {groups.map(group => {
         return (
           <Fragment key={group.type}>
-            {activeType === 'All' && specialFilter === 'None' && (
-              <div className="flex items-baseline justify-between gap-4 pt-5 first:pt-2 pb-2">
-                <div className="flex min-w-0 items-baseline gap-3">
+            {headed && (
+              <div id={shopList ? teaTypeAnchor(group.type) : undefined}
+                className={`tea-ledger-head flex items-baseline justify-between gap-4 pt-5 first:pt-2 pb-2${shopList ? ' scroll-mt-28' : ''}`}>
+                <div className="tea-ledger-head-words flex min-w-0 items-baseline gap-3">
                   <h2 className="font-display text-ui-26 font-normal tracking-[0.02em] text-tea-text">
                     {group.type}
                   </h2>
                   {TYPE_NOTES[group.type] && (
-                    <p className="hidden truncate font-body text-ui-13 italic leading-snug text-tea-text-sec sm:block">
+                    <p className={`${shopList ? '' : 'hidden sm:block '}truncate font-body text-ui-13 italic leading-snug text-tea-text-sec`}>
                       {TYPE_NOTES[group.type]}
                     </p>
                   )}
                 </div>
-                <span className="num text-ui-11 text-tea-text-dim tabular-nums">
-                  {String(group.items.length).padStart(2, '0')}
+                <span className="num shrink-0 text-ui-11 text-tea-text-dim tabular-nums">
+                  {shopList
+                    ? `${group.items.length} ${group.items.length === 1 ? 'tea' : 'teas'}`
+                    : String(group.items.length).padStart(2, '0')}
                 </span>
               </div>
             )}
-            {activeType === 'All' && specialFilter === 'None' && (
-              <div className="-mx-4 px-4 h-px bg-tea-gold/20" aria-hidden="true" />
+            {headed && (
+              <div className="tea-ledger-head-rule -mx-4 px-4 h-px bg-tea-gold/20" aria-hidden="true" />
             )}
 
-            {group.items.map(item => {
-              const isFavorite = favoriteIds.has(item.id);
-              const acts = actsOn ? actsOn(item) : true;
-              const linkOptions = weighOptionsFor?.(item);
-              const purchase = linkOptions ? (linkOptions.length ? linkOptions[0] : null) : teaPurchaseQuote(item, priceWeight);
-              const stockG = item.stock_g ?? 0;
-              const showType = activeType !== 'All' || specialFilter !== 'None';
-              const soldOut = item.category === 'tea' && stockG <= 0;
-
-              const tastingCount = tastingCounts.get(item.id) || 0;
-              /* Only leaves: a photo not known to be the dry leaf is not shown at all. */
-              const leaf = photoLook ? shopLeafPhoto(item.image, item.additionalImages) : null;
-
-              return (
-                <TeaLedgerRow
-                  key={item.id}
-                  item={item}
-                  showType={showType}
-                  saved={isFavorite}
-                  onToggleSave={acts && onToggleFavorite ? event => onToggleFavorite(item.id, event) : undefined}
-                  collectId={acts && onToggleFavorite ? item.id : undefined}
-                  onOpen={() => onOpenProduct(item)}
-                  tastingCount={tastingCount}
-                  bought={boughtFor?.(item)}
-                  photoLook={photoLook}
-                  photo={leaf}
-                  recommended={showShopRecommendations && !!purchase && SHOP_RECOMMENDATIONS.has(item.id)}
-                  trailing={purchase ? (
-                    <TeaWeighControl item={item} preferredGrams={priceWeight} formatPrice={formatPrice}
-                      onAddToCart={onAddToCart} onChooseAmount={onChooseAmount} options={linkOptions} onTaste={acts ? onTaste : undefined} />
-                  ) : (
-                    <span className="text-ui-11 uppercase tracking-[0.1em] text-tea-text-dim">
-                      {preview ? 'Unpublished' : item.ordersPaused ? 'Ordering paused' : soldOut ? 'Sold out' : 'Unavailable'}
-                    </span>
-                  )}
-                />
-              );
-            })}
+            {/* In the shop a type's teas share one tray, so the list reads as sets, not loose cards. */}
+            {shopList
+              ? <div className="tea-ledger-tray">{group.items.map(renderRow)}</div>
+              : group.items.map(renderRow)}
           </Fragment>
         );
       })}
+      {shopList && onEnd && teaCount > 0 && (
+        <div className="tea-ledger-end">
+          <p className="tea-ledger-end-count">That is all {teaCount} {teaCount === 1 ? 'tea' : 'teas'}</p>
+          <button type="button" onClick={onEnd.go} className="tea-ledger-end-link">
+            {onEnd.label} <span aria-hidden="true">&rarr;</span>
+          </button>
+        </div>
+      )}
     </div>
   );
 }
@@ -224,6 +288,10 @@ interface TeaLedgerRowProps {
   mark?: ReactNode;
   /** "You bought 150g": a third line on a tea the person has bought. */
   bought?: string | null;
+  /** "In your order · 50g": a tea already in the person's open order. */
+  inOrder?: string | null;
+  /** The tile holds the year alone: the type is already the heading above (the shop list). */
+  kindless?: boolean;
   /** The tile's word in place of Save (an invoice line's "Remove"). */
   tileAction?: string;
   /** The shop tea this row saves, so holding Save offers the person's collections. */
@@ -237,7 +305,7 @@ interface TeaLedgerRowProps {
 }
 
 /** The shop's tea row, shared verbatim with Library; actions belong to the caller. */
-export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tastingCount = 0, recommended, trailing, selected, expanded, openLabel, headingId, label, mark, bought, tileAction, below, collectId, photoLook, photo }: TeaLedgerRowProps) {
+export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tastingCount = 0, recommended, trailing, selected, expanded, openLabel, headingId, label, mark, bought, inOrder, kindless, tileAction, below, collectId, photoLook, photo }: TeaLedgerRowProps) {
   const { theme } = useTheme();
   const rowTones = getTeaLedgerTones(item.type, theme);
   const origin = splitOrigin(item.origin || '');
@@ -300,7 +368,8 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
           savedColor={rowTones.savedBg}
           onToggle={onToggleSave}
           mark={mark}
-          type={item.type}
+          type={kindless ? null : item.type}
+          kindless={kindless}
           actionLabel={tileAction}
           collectId={collectId}
         />
@@ -322,9 +391,9 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
               </span>
             )}
           </div>
-          <div className="flex min-w-0 items-center font-sans text-ui-12 tracking-[0.02em] text-tea-text-sec">
+          <div className="tea-ledger-place flex min-w-0 items-center font-sans text-ui-12 tracking-[0.02em] text-tea-text-sec">
             {recommended && (
-              <span className="shrink-0 font-medium text-tea-text">
+              <span className="tea-ledger-pick shrink-0 font-medium text-tea-text">
                 Adrian’s pick
                 {(leading || origin.near) && <span className="px-1.5 text-tea-text-dim" aria-hidden="true">&middot;</span>}
               </span>
@@ -345,6 +414,9 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
             )}
             </span>
           </div>
+          {inOrder && (
+            <p className="tea-ledger-in-order truncate font-sans text-ui-12 tracking-[0.02em] text-tea-gold" data-testid="tea-ledger-in-order">{inOrder}</p>
+          )}
           {bought && (
             <p className="truncate font-sans text-ui-12 tracking-[0.02em] text-tea-gold" data-testid="tea-ledger-bought">{bought}</p>
           )}

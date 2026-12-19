@@ -62,6 +62,10 @@ interface TeaWeighControlProps {
   onStep?: (option: WeighOption) => void;
   /** A caller's own word under the price, where Taste sits (a bought tea's Tea Chest word on its order). */
   under?: ReactNode;
+  /** The Add box's word in place of "Add" and the price ("Add more", once the tea is in the order). */
+  addWord?: string;
+  /** Where one amount is all the stock left, the weight says so ("Last 10g"), in the steps' own place. */
+  lastOfStock?: boolean;
 }
 
 /**
@@ -70,7 +74,7 @@ interface TeaWeighControlProps {
  * through the amounts while the price follows. Tapping the weight opens the
  * full amount list, for a size the steps do not reach.
  */
-export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart, onChooseAmount, href, count, options: given, onTaste, onStep, under }: TeaWeighControlProps) {
+export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart, onChooseAmount, href, count, options: given, onTaste, onStep, under, addWord, lastOfStock }: TeaWeighControlProps) {
   const options = useMemo(() => given ?? weighOptions(item), [given, item]);
   const [ownIndex, setIndex] = useState(() => startingIndex(options, preferredGrams));
   // A caller that keeps the amount itself (onStep) is the amount: read it each
@@ -112,6 +116,7 @@ export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart
   const stepsShown = !href && item.exactPackPriceUsd == null && (options.length > 1 || !!onChooseAmount);
   // With one amount neither step can move: they stand aside, the weight stays.
   const stepsIdle = atMin && atMax;
+  const lastOfIt = lastOfStock && stepsIdle && !href && item.category === 'tea' && (item.stock_g ?? 0) <= current.grams;
 
   return (
     // 92px on a phone, what its widest line (the steps either side of Weigh)
@@ -129,7 +134,7 @@ export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart
       ) : <button
         type="button"
         disabled={!onAddToCart && !onChooseAmount}
-        aria-label={onAddToCart ? `Add ${current.grams}g of ${item.name} to cart` : `${item.name}, ${current.label ?? `${current.grams}g`} for ${priceText}`}
+        aria-label={onAddToCart ? `${addWord ? 'Add another' : 'Add'} ${current.grams}g of ${item.name} to cart${addWord ? `, ${priceText}` : ''}` : `${item.name}, ${current.label ?? `${current.grams}g`} for ${priceText}`}
         aria-haspopup={!onAddToCart && onChooseAmount ? 'dialog' : undefined}
         title={onAddToCart ? 'Add to cart' : undefined}
         onClick={event => {
@@ -146,6 +151,9 @@ export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart
       >
         {added ? (
           <span className="text-ui-12 text-tea-gold-lt" aria-live="polite">Added</span>
+        ) : addWord && onAddToCart ? (
+          /* The tea is already in the order: the box says so, and the price returns once it leaves. */
+          <span className="text-ui-12 text-tea-gold-lt">{addWord}</span>
         ) : stepsShown ? (
           <>
             {onAddToCart && <span className="text-ui-11 text-tea-text-sec">Add</span>}
@@ -188,7 +196,7 @@ export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart
             onKeyDown={stopKeys}
             className={`group ${countClass}`}
           >
-            <span className="num text-ui-12 tabular-nums text-tea-text-sec underline decoration-tea-border underline-offset-4 transition-colors group-enabled:group-hover:text-tea-gold-lt">{weightText}</span>
+            <span className="num whitespace-nowrap text-ui-12 tabular-nums text-tea-text-sec underline decoration-tea-border underline-offset-4 transition-colors group-enabled:group-hover:text-tea-gold-lt">{lastOfIt ? `Last ${weightText}` : weightText}</span>
           </button>}
           <button type="button" aria-label="Weigh more" disabled={atMax} onClick={step(1)} onKeyDown={stopKeys} className={`${stepClass} text-tea-gold-lt enabled:hover:border-tea-gold ${stepsIdle ? 'invisible' : ''}`}>
             +
