@@ -31,7 +31,7 @@ import { TEA_TYPES, TEA_FORMS, STORAGE_STYLES, REGION_NAMES, countryForRegion } 
 import type { TeaType, TeaForm, TeawareCategory, TeawareMaterial, TeawareEra, YixingClayType, VendorDetails, TeaCompassEntry } from './types';
 import { entryIsSample } from './types';
 import { acquisitionDraftLine, acquisitionUsesUnits, validAcquisitionQuantity } from './acquisitionPricing';
-import { clearSampleReceiptAttempt, keepSampleReceiptAttempt, readSampleReceiptAttempt, type SampleReceiptScope } from '../curate/sampleReceiptAttempt';
+import { clearSampleReceiptAttempt, keepSampleReceiptAttempt, readSampleReceiptAttempt, sampleScopeForEntry } from '../curate/sampleReceiptAttempt';
 import { DEFAULT_GRAMS, TEAWARE_CATEGORIES, TEAWARE_MATERIALS, TEAWARE_ERAS, YIXING_CLAY_TYPES, MATERIAL_ORIGIN_DEFAULT, generateTeaKey } from './types';
 import { hasToken } from '../../lib/api';
 import { AutocompleteInput } from './AutocompleteInput';
@@ -117,9 +117,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
   const transactions = useLedgerStore((s) => s.transactions);
   const activeAccountId = useAppStore((state) => state.activeAccountId);
   const activeUserId = useAppStore((state) => state.activeUserId);
-  const sampleReceiptScope: SampleReceiptScope | null = activeAccountId && activeUserId
-    ? { accountId: activeAccountId, userId: activeUserId, entryId }
-    : null;
+  const sampleReceiptScope = sampleScopeForEntry(activeAccountId, activeUserId, entryId);
 
   // The note thread (NoteThread) stores notes in the notes store, not on the
   // entry. Subscribe to the count for this entry so the Done button's readiness

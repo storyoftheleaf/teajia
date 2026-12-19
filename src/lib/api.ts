@@ -1300,9 +1300,7 @@ async function authenticatedResponse(url: string, init: ApiRequestInit = {}): Pr
           throw new Error('The signed-in person changed before this request could be retried.');
         }
         // New token stored, retry ONCE with fresh auth headers.
-        // The second call goes straight to handleResponse; there is no further
-        // retry (the retry itself throws on 401, which surfaces SESSION_EXPIRED
-        // correctly if the fresh token is also rejected).
+        // Only the refresh endpoint can revoke the session. A route may refuse a valid login.
         const retryToken = getToken();
         const retryHeaders = authHeadersFor(init.body, init.headers);
         if (getTokenClaims(requestToken)?.sub !== getTokenClaims(retryToken)?.sub ||
@@ -1311,11 +1309,9 @@ async function authenticatedResponse(url: string, init: ApiRequestInit = {}): Pr
         }
         const retryRes = await fetchWithTimeout(url, { ...init, headers: retryHeaders });
         if (retryRes.status === 401) {
-          if (getToken() === retryToken) {
-            clearToken();
-            window.dispatchEvent(new CustomEvent(SESSION_EXPIRED_EVENT));
-          }
-          throw new ApiError('Session expired', 401);
+          if (getToken() !== retryToken) throw new DOMException('The active session changed.', 'AbortError');
+          const refusal = await retryRes.json().catch(() => null);
+          throw new ApiError(refusal?.error || 'Access denied', 401, refusal);
         }
         retriedResponseToken.set(retryRes, retryToken);
         return retryRes;

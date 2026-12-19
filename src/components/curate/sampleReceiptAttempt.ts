@@ -44,3 +44,7 @@ export function clearSampleReceiptAttempt(scope: SampleReceiptScope) {
   inMemory.delete(key);
   try { sessionStorage.removeItem(key); } catch { /* storage may be unavailable */ }
 }
+
+export function sampleScopeForEntry(accountId: string | null, userId: string | null, entryId: string): SampleReceiptScope | null {
+  return accountId && userId ? { accountId, userId, entryId } : null;
+}

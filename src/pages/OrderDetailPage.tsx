@@ -101,7 +101,7 @@ function BuyerOrderDetail({ id, userId }: { id: string; userId: string }) {
     onSuccess: () => { void queryClient.invalidateQueries({ queryKey: ['me', 'orders'] }); },
   });
 
-  if (!authed) return null;
+  if (!isCurrentBuyer()) return null;
 
   const order = query.data;
   const isMissing = order === null;

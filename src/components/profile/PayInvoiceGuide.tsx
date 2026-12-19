@@ -1,3 +1,4 @@
+import { applyFavoriteEdits, pendingFavorites } from '../../lib/favoriteEdits';
 import { Button } from '../shared/Button';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -60,7 +61,6 @@ export function useInvoiceKeep({ slug, token, signedIn, kept, lines, yoursToSend
   yoursToSend?: boolean;
 }): { keep: () => void; notKept: string | null } {
   const [search, setSearch] = useSearchParams();
-  const mergeFavorites = useAppStore(s => s.mergeFavorites);
   const [notKept, setNotKept] = useState<string | null>(null);
   const queryClient = useQueryClient();
   const busy = useRef(false);
@@ -81,7 +81,8 @@ export function useInvoiceKeep({ slug, token, signedIn, kept, lines, yoursToSend
         const current = useAppStore.getState();
         if (!userId || current.activeUserId !== userId || current.activeAccountId !== accountId) return;
         // Every tea on the invoice joins Favourites, not only the one that was tapped.
-        mergeFavorites(result.teas.map(tea => tea.product_id));
+        const saved = [...new Set([...current.favoriteTeas, ...result.teas.map(tea => tea.product_id)])];
+        useAppStore.setState({ favoriteTeas: applyFavoriteEdits(saved, pendingFavorites({ userId, accountId })) });
         setNotKept(result.not_kept.length ? notKeptLine(result.not_kept) : null);
         // A new account with no name took the first name on the invoice: greet them by it now.
         const person = useAppStore.getState().authUser;
