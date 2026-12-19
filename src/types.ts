@@ -1227,10 +1227,9 @@ export interface WholesaleOrderSummary extends WholesaleOrder {
   item_count: number;
 }
 
-/** Detail response from GET /api/wholesale/orders/:id. */
+/** GET /api/wholesale/orders/:id omits the supplier for staff without source access. */
 export interface WholesaleOrderDetail {
   order: WholesaleOrder;
-  /** Omitted for staff without access to the source. */
   supplier?: { id: string; name: string; slug: string; currency_default: string };
   buyer: { id: string; name: string; slug: string; currency_default: string };
   items: WholesaleOrderItem[];
