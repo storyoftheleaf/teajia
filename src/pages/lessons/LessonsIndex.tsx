@@ -29,7 +29,7 @@ import {
   C, F, ImmersiveRoot, ReadRoomBar, ReadRoomMasthead, useImmersiveChrome, useReveals, useReadingProgress,
   ProgressTrack, ACCENTS,
 } from '../read/immersive';
-import { READ_ROOMS, readRoomCollapse } from '../read/readRoomFrame';
+import { READ_ROOMS, READ_ROOM_LABEL, readRoomCollapse } from '../read/readRoomFrame';
 
 const ROOM = READ_ROOMS.lessons;
 import { isArticleVisible, useIsReadOwner, useKnownReadOverrides } from '../read/publishGate';
@@ -468,7 +468,7 @@ const LessonsIndex: React.FC = () => {
           {/* LEFT: CONTENTS INDEX */}
           <section>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 16, marginBottom: 8 }}>
-              <span style={{ fontFamily: F.ui, fontSize: 'var(--fs-ui-11)', fontWeight: 500, letterSpacing: '0.26em', textTransform: 'uppercase', color: C.dim }}>Contents</span>
+              <span style={READ_ROOM_LABEL}>Contents</span>
               <span style={{ flex: 1, height: '0.0625rem', background: 'rgb(var(--tj-read-gold-rgb) / 0.18)' }} />
               <span style={{ fontFamily: F.mono, fontSize: 'var(--fs-ui-11)', letterSpacing: '0.1em', color: C.dim }}>{piecesLabel}</span>
             </div>
@@ -484,7 +484,7 @@ const LessonsIndex: React.FC = () => {
 
           {/* RIGHT: COVER RAIL (sticky) */}
           <aside className="tj-craft-rail" style={{ position: 'sticky', top: 88, display: railCovers.length > 0 ? 'block' : 'none' }}>
-            <div style={{ fontFamily: F.ui, fontSize: 'var(--fs-ui-11)', fontWeight: 500, letterSpacing: '0.26em', textTransform: 'uppercase', color: C.dim, marginBottom: 18 }}>
+            <div style={{ ...READ_ROOM_LABEL, marginBottom: 18 }}>
               {ROOM.rail}
             </div>
 

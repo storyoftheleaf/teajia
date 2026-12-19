@@ -3,7 +3,7 @@
   "totals": {
     "colors": 1331,
     "sizes": 1364,
-    "fonts": 669
+    "fonts": 667
   },
   "files": {
     "index.html": {
@@ -739,7 +739,7 @@
     "src/pages/read/ReadIndex.tsx": {
       "colors": 6,
       "sizes": 2,
-      "fonts": 8
+      "fonts": 6
     },
     "src/pages/read/ReadNotFound.tsx": {
       "colors": 0,

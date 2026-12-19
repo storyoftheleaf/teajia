@@ -25,7 +25,7 @@ import {
   useReadingProgress, useImmersiveChrome, useReveals,
   ACCENTS,
 } from './immersive';
-import { READ_ROOMS, READ_ROOM_GRID, readRoomCollapse } from './readRoomFrame';
+import { READ_ROOMS, READ_ROOM_GRID, READ_ROOM_LABEL, readRoomCollapse } from './readRoomFrame';
 
 const ROOM = READ_ROOMS.stories;
 import { isArticleVisible, useIsReadOwner, useReadPublishState } from './publishGate';
@@ -365,7 +365,7 @@ const ReadIndex: React.FC = () => {
           {/* LEFT: CONTENTS INDEX */}
           <section>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 16, marginBottom: 8 }}>
-              <span style={{ fontFamily: F.ui, fontSize: 11, fontWeight: 500, letterSpacing: '0.26em', textTransform: 'uppercase', color: C.dim }}>Contents</span>
+              <span style={READ_ROOM_LABEL}>Contents</span>
               <span style={{ flex: 1, height: 1, background: 'rgb(var(--tj-read-gold-rgb) / 0.18)' }} />
               <span style={{ fontFamily: F.mono, fontSize: 11, letterSpacing: '0.1em', color: C.dim }}>{piecesLabel}</span>
             </div>
@@ -386,7 +386,7 @@ const ReadIndex: React.FC = () => {
               a visitor has no live featured pieces, the rail hides entirely so
               the page never shows a broken or empty feature. */}
           <aside className="tj-rail" style={{ position: 'sticky', top: 88, display: (placedStory || canSee('/read/porcelain-and-tea') || canSee('/read/legend') || canSee('/read/tea-house')) ? 'block' : 'none' }}>
-            <div style={{ fontFamily: F.ui, fontSize: 11, fontWeight: 500, letterSpacing: '0.26em', textTransform: 'uppercase', color: C.dim, marginBottom: 18 }}>
+            <div style={{ ...READ_ROOM_LABEL, marginBottom: 18 }}>
               {ROOM.rail}
             </div>
 
