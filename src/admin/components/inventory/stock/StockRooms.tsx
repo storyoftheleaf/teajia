@@ -135,6 +135,8 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
   onMenu?: (event: MouseEvent) => void; menu: ReactNode;
   /** The full details are open over the list ("Everything else"). */
   full: boolean;
+  /** Close Everything else and return to the tea's short view beside the list. */
+  closeFull?: () => void;
 } {
   const [room, setRoom] = useState<string | null>(null);
   const [flag, setFlag] = useState<Flag | null>(null);
@@ -143,7 +145,7 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
   // "Everything else" is a step of its own: Back returns to the short view.
   const [fullParam, setFull] = useStepParam('details');
   // A link from elsewhere (Sales, the Library, the command menu) came for the record itself: it opens whole.
-  const [arrivedFor] = useState(() => new URLSearchParams(window.location.search).get('panel'));
+  const [arrivedFor, setArrivedFor] = useState(() => new URLSearchParams(window.location.search).get('panel'));
   const open = on && !!groups && !!actions?.tea;
   useEffect(() => { if (!open && fullParam) setFull(null, { refine: true }); }, [open, fullParam, setFull]); // history: refine
   if (!on || !groups) return { active: null, rail: null, only: null, menu: null, full: false };
@@ -199,6 +201,7 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
   const all = (tab?: TeaPageSection) => { setFull('1'); if (tab) window.setTimeout(() => window.dispatchEvent(new CustomEvent(ROOM_TAB_EVENT, { detail: tab })), 60); };
   return {
     active, only, onMenu: teaMenu, full,
+    closeFull: () => { setArrivedFor(null); if (fullParam) setFull(null); },
     menu: <>{menu && <PointerMenu at={menu} label={menu.label} items={menu.items} onClose={() => setMenu(null)} testId="stock-room-menu" />}
       {count && actions?.counted ? <StockCountBar key={count.ids[count.from] ?? 'count'} ids={count.ids} from={count.from} onCounted={actions.counted} onOpenTea={actions.open}
         find={id => groups.flatMap(group => group.items).find(product => product.id === id)} onClose={() => setCount(null)} /> : null}</>,

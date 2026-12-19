@@ -3259,7 +3259,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
       <ProductEditPanel
         product={rooms.rail && !rooms.full ? null : livePanelProduct}
         rates={rates}
-        onClose={() => { setPanelProduct(null); setListingReviewProductId(null); }}
+        onClose={() => { setListingReviewProductId(null); if (rooms.full && rooms.closeFull) rooms.closeFull(); else setPanelProduct(null); }}
         onUpdate={handleProductUpdate}
         onSaveField={(id,field,value)=>handleProductUpdate(id,field,value,{throwOnError:true})}
         products={panelGroup ? panelGroup.products : processedProducts}
