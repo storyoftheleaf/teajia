@@ -3,7 +3,7 @@ import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
 import { Button } from '../../../../components/shared/Button';
 import type { Product } from '../../../types';
 import { isLow, isUnchecked } from '../phone/groupStock';
-import { StockGroupSwitch, StockPlaceSwitch } from './StockRowEditing';
+import { StockCorpusSwitch } from './StockRowEditing';
 import { StockCountBar, teasOnScreen } from './StockCount';
 import { teaDropTarget } from './teaDrag';
 import { PointerMenu, type PointerMenuItem } from '../../../../components/shared/PointerMenu';
@@ -43,6 +43,8 @@ export interface RoomActions {
   write?: (id: string, field: keyof Product, value: unknown) => Promise<void>;
   /** A supplier's V number, shown after its name on the rail. */
   supplierCode?: (group: RoomGroup) => string | null | undefined;
+  /** Tea or Wares, switched at the head of the list (each has its own suppliers). */
+  corpus?: { value: 'tea' | 'teaware'; onChange: (value: 'tea' | 'teaware') => void };
 }
 
 /** "low" or "never counted": the two warnings a group carries, each a filter. */
@@ -100,18 +102,19 @@ function RailEntry({ label, code, count, on, low, uncounted, flag, onClick, onFl
 type Menu = { x: number; y: number; label: string; items: readonly PointerMenuItem[] };
 
 /** The left room: every group by name, with its count and what needs attention. */
-export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, allLabel, groupBy, onGroupBy, onMenu, onCount, onMoveTea, codeOf }: {
+export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, allLabel, groupBy, onMenu, onCount, onMoveTea, codeOf, corpus }: {
   groups: readonly RoomGroup[]; value: string | null; flag: Flag | null; total: number; allLabel: string;
   onChange: (key: string | null) => void; onFlag: (key: string, flag: Flag) => void;
   groupBy: string; onGroupBy: (value: string) => void; onMenu?: (event: MouseEvent, group: RoomGroup) => void; onCount?: () => void;
   onMoveTea?: (productId: string, groupKey: string) => void;
   codeOf?: (group: RoomGroup) => string | null | undefined;
+  corpus?: RoomActions['corpus'];
 }) {
+  // The path (Samples, Private, Shop, Published) sits in the top row and
+  // grouping lives in View (Adrian, 2026-12-19: "I wanna be getting into the
+  // supplier sooner"), so the list starts with Tea | Wares and the suppliers.
   return <nav aria-label="Groups" data-testid="stock-rooms-rail" className="stock-rooms-rail custom-scrollbar">
-    <p className="stock-switch-label">Show</p>
-    <StockPlaceSwitch placement="rail" />
-    <p className="stock-switch-label">Group by</p>
-    <StockGroupSwitch placement="rail" value={groupBy} onChange={onGroupBy} />
+    {corpus ? <StockCorpusSwitch value={corpus.value} onChange={corpus.onChange} /> : null}
     <RailEntry label={allLabel} count={total} on={value === null} onClick={() => onChange(null)} />
     {groups.map(group => <RailEntry key={group.key} label={group.label} code={groupBy === 'vendor' ? codeOf?.(group) : null} count={group.items.length} on={value === group.key}
       low={group.items.filter(isLow).length} uncounted={group.items.filter(isUnchecked).length}
@@ -210,6 +213,6 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
       onChange={key => { setRoom(key); setFlag(null); setCount(null); }}
       onCount={actions?.counted ? () => setCount({ ids: countOrder(), from: 0 }) : undefined}
       onFlag={(key, kind) => { setFlag(active === key && flag === kind ? null : kind); setRoom(key); setCount(null); }}
-      groupBy={groupBy} onGroupBy={onGroupBy} onMenu={supplierMenu} onMoveTea={actions?.moveTea} codeOf={actions?.supplierCode} />,
+      groupBy={groupBy} onGroupBy={onGroupBy} onMenu={supplierMenu} onMoveTea={actions?.moveTea} codeOf={actions?.supplierCode} corpus={actions?.corpus} />,
   };
 }

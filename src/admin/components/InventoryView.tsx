@@ -9,7 +9,7 @@ import { PhoneTeaTools, phoneCardStudy } from './inventory/stock/PhoneTeaTools';
 import { SupplierActionsMenu } from './inventory/stock/SupplierActionsMenu';
 import { StockCardSections, useStockLayout, useStockGroupFolds } from './inventory/stock/StockCardSections';
 import { Button } from '../../components/shared/Button';
-import { AssignSupplierButton, StockGroupFlags, StockGroupSwitch, StockPlaceSwitch, inStockPlace, readStockPlace, useStockRowEditing, ROOMS_MIN_WIDTH, colsBesideRail, yearUnderName, photoBesideName, useStockRooms, RoomShelfTools } from './inventory/stock/StockRowEditing';
+import { AssignSupplierButton, StockGroupFlags, StockGroupSwitch, StockPathWords, StockPlaceSwitch, inStockPlace, readStockPlace, useStockRowEditing, ROOMS_MIN_WIDTH, colsBesideRail, yearUnderName, photoBesideName, useStockRooms, RoomShelfTools } from './inventory/stock/StockRowEditing';
 import { StockViewOptions } from './inventory/stock/StockViewOptions';
 import { UnknownSupplierSheet } from './inventory/stock/UnknownSupplierSheet';
 import { formPricingPreview } from './inventory/stock/formPricingModel';
@@ -825,7 +825,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   const phoneList = isMobile && !isEditMode && !glossaryMode && filterType !== 'Pending' && !draftMode && (stockLayout !== 'cards' || filterType === 'Samples') && !phoneCardStudy();
   const cardLayout = !phoneList && stockLayout === 'cards' && !isEditMode && !draftMode && filterType !== 'Samples' && filterType !== 'Pending' && !glossaryMode;
   const [phoneGroupBy, setPhoneGroupByState] = useState<PhoneGroupBy>(readPhoneGroupBy);
-  const rooms = useStockRooms(!isMobile && winWidth >= ROOMS_MIN_WIDTH && !cardLayout && !isEditMode && !glossaryMode && filterType !== 'Pending' && filterType !== 'Samples', groupedProducts, processedProducts.length, inventoryCategory === 'teaware' ? 'All wares' : 'All teas', inventoryGroupBy || 'vendor', setInventoryGroupBy, { rename: p => renameSupplier(p), details: p => stableOpenSupplier(p), assign: items => setUnknownSupplierProducts(items), open: p => stableOpenPanel(p), recount: (p, from) => stableStockRecount(p, from), photo: p => rowEditing.editorExtras(p).onPhoto(p), taste: p => rowEditing.editorExtras(p).onTaste(p), counted: (id, after, unit) => handleMovementRecorded(id, after, unit), moveTea: (id, key) => { void moveTea(id, key); }, tea: panelProduct && (localProducts.find(p => p.id === panelProduct.id) ?? panelProduct), closeTea: () => setPanelProduct(null), share: () => setShareToNetworkOpen(true), write: (id, field, value) => handleProductUpdate(id, field, value, { throwOnError: true }), supplierCode: g => supplierCodeOf(g.label, g.items, supplierCard), remove: p => { setDeleteTarget({ id: p.id, name: p.givenName || p.productName }); setDeleteInput(''); }, sale: p => { setSaleTeaId(p.id); setInvoiceFromInventoryOpen(true); } });
+  const rooms = useStockRooms(!isMobile && winWidth >= ROOMS_MIN_WIDTH && !cardLayout && !isEditMode && !glossaryMode && filterType !== 'Pending' && filterType !== 'Samples', groupedProducts, processedProducts.length, inventoryCategory === 'teaware' ? 'All wares' : 'All teas', inventoryGroupBy || 'vendor', setInventoryGroupBy, { rename: p => renameSupplier(p), details: p => stableOpenSupplier(p), assign: items => setUnknownSupplierProducts(items), open: p => stableOpenPanel(p), recount: (p, from) => stableStockRecount(p, from), photo: p => rowEditing.editorExtras(p).onPhoto(p), taste: p => rowEditing.editorExtras(p).onTaste(p), counted: (id, after, unit) => handleMovementRecorded(id, after, unit), moveTea: (id, key) => { void moveTea(id, key); }, tea: panelProduct && (localProducts.find(p => p.id === panelProduct.id) ?? panelProduct), closeTea: () => setPanelProduct(null), share: () => setShareToNetworkOpen(true), write: (id, field, value) => handleProductUpdate(id, field, value, { throwOnError: true }), supplierCode: g => supplierCodeOf(g.label, g.items, supplierCard), remove: p => { setDeleteTarget({ id: p.id, name: p.givenName || p.productName }); setDeleteInput(''); }, sale: p => { setSaleTeaId(p.id); setInvoiceFromInventoryOpen(true); }, corpus: onCategoryChange ? { value: inventoryCategory === 'teaware' ? 'teaware' : 'tea', onChange: onCategoryChange } : undefined });
   // A laptop's Stock opens with every supplier folded to one line (useStockGroupFolds).
   const [collapsedGroups, toggleCollapsedGroup, setFolds] = useStockGroupFolds(searchParams, setSearchParams, {
     foldsByDefault: !isMobile && !cardLayout && (inventoryGroupBy || 'vendor') === 'vendor', searching: !!searchQuery?.trim(), groups: groupedProducts,
@@ -2203,7 +2203,9 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
       priceMode={priceMode} onPriceModeChange={setPriceMode}
 
       columns={isMobile ? undefined : activeColumnDefs.map(col => ({ key: col.key, label: col.label, checked: inventoryColumns.includes(col.key), disabled: 'alwaysVisible' in col && col.alwaysVisible }))}
-      onColumnChange={toggleInventoryColumn}
+      onColumnChange={toggleInventoryColumn} onEdit={phoneList || isEditMode ? undefined : () => { setIsEditMode(true); setShowAdjust(false); }}
+      layout={!phoneList && !isMobile && filterType !== 'Pending' && !glossaryMode && filterType !== 'Samples' && !draftMode ? { cards: cardLayout, onChoose: chooseStockLayout } : undefined}
+      fold={!phoneList && !cardLayout && groupedProducts && groupedProducts.length > 0 ? { folded: groupedProducts.every(group => collapsedGroups.has(group.key)), onToggle: () => setFolds(groupedProducts.every(group => collapsedGroups.has(group.key)) ? new Set() : new Set([...collapsedGroups, ...groupedProducts.map(group => group.key)])) } : undefined}
       filters={phoneList ? <StockBrowseBar {...stockBrowse} sheet onCards={filterType === 'Samples' ? undefined : () => { chooseStockLayout('cards'); setShowAdjust(false); }} /> : undefined}
       previewCurrency={{ value: currency, options: rates.map(rate => rate.currency).concat(rates.some(rate => rate.currency === currency) ? [] : [currency]), onChange: value => setCurrency(value as typeof currency) }}
     />;
@@ -2228,10 +2230,11 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
             >
               {/* Back and Forward sit on this row (2026-11-29), so adminHistory.ts keeps the shell's row off Stock. */}
               <AdminHistoryArrows size={phoneList ? 22 : 18} />
-              <div className="flex items-end gap-2 md:gap-4 shrink-0">
+              {!phoneList && <StockPathWords />}
+              {!rooms.rail && <div className="flex items-end gap-2 md:gap-4 shrink-0">
                 <button type="button" aria-pressed={inventoryCategory === 'tea'} onClick={() => onCategoryChange?.('tea')} className={corpusBtn(inventoryCategory === 'tea')}>Tea</button>
                 <button type="button" aria-pressed={inventoryCategory === 'teaware'} onClick={() => onCategoryChange?.('teaware')} className={corpusBtn(inventoryCategory === 'teaware')}>Wares</button>
-              </div>
+              </div>}
               {mobileSearchExpanded && !phoneList ? (
                 <div className="relative flex flex-1 min-w-0 items-center gap-2">
                   <Search size={15} className="shrink-0 text-tea-text-sec" aria-hidden="true" />
@@ -2358,13 +2361,10 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
 
                     {/* Mobile keeps Add in the action sheet so this row retains
                         six non-overlapping 44px targets at 390px. */}
-                    {!isEditMode && <Button variant="plain" data-testid="inventory-edit" type="button" onClick={() => setIsEditMode(true)} aria-pressed={false} className="tap-target !hidden md:!inline-flex items-center gap-1 text-tea-gold hover:text-tea-gold-lt"><Pencil size={15} aria-hidden="true" /><span className="font-mono text-ui-11 uppercase tracking-[0.08em]">Edit</span></Button>}
                     <button type="button" onClick={onAddClick} aria-label="Add new tea" className="tap-target !hidden md:!inline-flex items-center gap-1 text-tea-gold hover:text-tea-gold-lt"><Plus size={18} /><span className="font-mono text-ui-11 uppercase tracking-[0.08em]">Add</span></button>
                     {!isEditMode && <button type="button" data-testid="stock-quick-sale" onClick={() => setInvoiceFromInventoryOpen(true)} className="tap-target !hidden md:!inline-flex items-center gap-1 text-tea-gold hover:text-tea-gold-lt"><Receipt size={15} aria-hidden="true" /><span className="font-mono text-ui-11 uppercase tracking-[0.08em]">Quick sale</span></button>}
 
-                    {!phoneList && !isMobile && filterType !== 'Pending' && !glossaryMode && filterType !== 'Samples' && !draftMode && <StockLayoutChoice top cards={cardLayout} onChoose={chooseStockLayout} />}
-                    {!phoneList && <button type="button" onClick={() => setShowAdjust(true)} aria-label="View options" title="Arrange Stock" aria-haspopup="dialog" aria-expanded={showAdjust} className="tap-target text-tea-text-sec hover:text-tea-text"><SlidersHorizontal size={18} aria-hidden="true" /></button>}
-                    {!phoneList && !cardLayout && groupedProducts && groupedProducts.length > 0 && <button type="button" data-testid="stock-fold-all" className="tap-target inline-flex items-center gap-1 text-tea-gold hover:text-tea-gold-lt" onClick={() => setFolds(groupedProducts.every(group => collapsedGroups.has(group.key)) ? new Set() : new Set([...collapsedGroups, ...groupedProducts.map(group => group.key)]))}>{groupedProducts.every(group => collapsedGroups.has(group.key)) ? <ChevronsDown size={15} aria-hidden="true" /> : <ChevronsUp size={15} aria-hidden="true" />}<span className="font-mono text-ui-11 uppercase tracking-[0.08em]">{groupedProducts.every(group => collapsedGroups.has(group.key)) ? 'Expand all' : 'Collapse all'}</span></button>}
+                    {!phoneList && <button type="button" onClick={() => setShowAdjust(true)} aria-label="View options" title="Arrange Stock" aria-haspopup="dialog" aria-expanded={showAdjust} className="tap-target inline-flex items-center text-tea-gold hover:text-tea-gold-lt"><span className="font-mono text-ui-11 uppercase tracking-[0.08em]">View</span></button>}
                     {/* overflow */}
                     <button type="button" onClick={() => setShowOptions(!showOptions)} aria-label="Open inventory actions" aria-expanded={showOptions} className="tap-target text-tea-text-sec hover:text-tea-text"><MoreHorizontal size={18} /></button>
 
@@ -2396,9 +2396,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
               return (<>
                 {phoneList ? <StockBrowseBar {...stockBrowse} phone={{ onView: () => setShowAdjust(true), search: { value: searchQuery, onChange: value => onSearchQueryChange?.(value), label: inventoryCategory === 'tea' ? 'Search stock' : 'Search teaware',
                   extra: <SourceSuggestions sources={matchingVendorSuggestions} onPick={name => { onSearchQueryChange?.(''); setFilter('vendor', name); }} /> } }}><PhoneGroupSwitch value={phoneGroupBy} onChange={setPhoneGroupBy} />{adjustSheet}</StockBrowseBar> : <StockBrowseBar {...stockBrowse} placeSwitch>
-                  {!phoneList && <StockPlaceSwitch placement="bar" />}
                   {!phoneList && <StockGroupSwitch placement="bar" value={inventoryGroupBy || 'vendor'} onChange={setInventoryGroupBy} />}
-                  <div className="heading-study-options-host">{adjustMenu}</div>
+                  {adjustSheet}
                 </StockBrowseBar>}
                 {!phoneList && <StockPlaceSwitch placement="line" />}
                 {!phoneList && <StockGroupSwitch placement="line" value={inventoryGroupBy || 'vendor'} onChange={setInventoryGroupBy} />}</>

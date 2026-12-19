@@ -155,7 +155,7 @@ test.skip(({ isMobile }) => isMobile, 'Drives the laptop ledger; the phone Stock
 
 test.beforeEach(async ({ page }) => {
   await install(page);
-  await page.goto('/admin/stock');
+  await page.goto('/admin/stock?fold=-');
   await expect(page.getByText('Cloud Oolong')).toBeVisible({ timeout: 15_000 });
 });
 

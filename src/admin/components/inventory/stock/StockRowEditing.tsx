@@ -4,7 +4,7 @@ import { Button } from '../../../../components/shared/Button';
 import type { Product } from '../../../types';
 import { PREPARATION_NEED_LABELS, deriveInventoryStage, preparationNeed, type IncomingInventorySummary } from '../domain';
 import { STOCK_GROUP_SWITCH } from '../config';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { withParam } from '../helpers';
 import { teaPlace } from '../TeaPlace';
 import { isLow, isUnchecked } from '../phone/groupStock';
@@ -65,6 +65,32 @@ export function StockPlaceSwitch({ placement }: { placement: 'bar' | 'line' | 'r
       return <Button key={option.value} variant="plain" type="button" aria-pressed={on}
         onClick={() => setParams(current => withParam(current, 'place', on ? null : option.value), { replace: true })}>{option.label}</Button>; // history: refine
     })}
+  </div>;
+}
+
+/** The path a tea walks, on the far left of Stock's top row (Adrian,
+ *  2026-12-19: "these could be on the far left where Tea and Wares are"):
+ *  Samples, then Private, Shop and Published. Samples opens Curate's Library
+ *  until its teas sit in this grid; the three places narrow the list, and
+ *  choosing the open one again shows every tea. */
+export function StockPathWords() {
+  const [params, setParams] = useSearchParams();
+  const value = readStockPlace(params);
+  return <nav aria-label="Where teas are on their path" className="stock-path-words" data-testid="stock-path-words">
+    <Link to="/admin/compass?tab=library" className="stock-path-word">Samples</Link>
+    {STOCK_PLACES.map(option => {
+      const on = value === option.value;
+      return <Button key={option.value} variant="plain" type="button" aria-pressed={on} className="stock-path-word"
+        onClick={() => setParams(current => withParam(current, 'place', on ? null : option.value), { replace: true })}>{option.label}</Button>; // history: refine
+    })}
+  </nav>;
+}
+
+/** Tea | Wares at the head of the supplier list (Adrian, 2026-12-19): each side
+ *  has its own suppliers, so the switch sits with them. */
+export function StockCorpusSwitch({ value, onChange }: { value: 'tea' | 'teaware'; onChange: (value: 'tea' | 'teaware') => void }) {
+  return <div role="group" aria-label="Tea or wares" className="stock-group-switch stock-group-switch-rail" data-testid="stock-corpus-switch">
+    {([['tea', 'Tea'], ['teaware', 'Wares']] as const).map(([key, label]) => <Button key={key} variant="plain" type="button" aria-pressed={value === key} onClick={() => onChange(key)}>{label}</Button>)}
   </div>;
 }
 

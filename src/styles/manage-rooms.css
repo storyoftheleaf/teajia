@@ -3311,3 +3311,14 @@ tr[draggable="true"]:active { cursor:grabbing; }
 .stock-rail-order-new input { flex:1; min-inline-size:0; min-height:var(--tap-min); background:transparent; border:0; border-bottom:1px solid var(--tea-border); color:var(--tea-text); font-size:var(--fs-ui-13); outline:none; }
 .stock-rail-order-new input:focus { border-bottom-color:var(--tea-gold); }
 .stock-tea-rail-note { font-size:var(--fs-ui-12); color:var(--tea-text-sec); font-variant-numeric:lining-nums tabular-nums; }
+
+/* The path a tea walks, far left of Stock's top row (Adrian, 2026-12-19):
+   Samples, Private, Shop, Published in the display face, the open one in full
+   ink with a gold line under it, the rest quieter. */
+.stock-path-words { display:flex; align-items:baseline; gap:var(--space-6); flex-shrink:0; }
+.stock-path-word { position:relative; padding:0; background:none; border:0; font-family:var(--font-display); font-size:var(--fs-ui-20); font-weight:500; line-height:1; color:var(--tea-text-sec); white-space:nowrap; }
+.stock-path-word:hover { color:var(--tea-text); }
+.stock-path-word[aria-pressed="true"] { color:var(--tea-text); }
+.stock-path-word[aria-pressed="true"]::after { content:''; position:absolute; inset-inline:0; bottom:calc(var(--space-1) * -1.5); border-bottom:var(--border-w) solid var(--tea-gold); }
+@media (max-width:1279px) { .stock-path-words { gap:var(--space-4); } .stock-path-word { font-size:var(--fs-ui-18); } }
+.stock-rooms-rail [data-testid="stock-corpus-switch"] { margin:0 var(--space-1) var(--space-3); }
