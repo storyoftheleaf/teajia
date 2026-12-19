@@ -208,6 +208,48 @@ describe('wholesale money lands where the payment ledger can see it', () => {
     return wholesaleRequest(db, `/${ORDER}/transition`, 'POST', { to: 'invoiced' }, BUYER, userId);
   }
 
+  it('rejects a stale tab after another buyer draft save', async () => {
+    const db = await seedShippedOrder();
+    db.sqlite.prepare("UPDATE wholesale_orders SET status = 'draft', updated_at = datetime('now') WHERE id = ?").run(ORDER);
+    const read = () => db.sqlite.prepare('SELECT updated_at, buyer_notes, status FROM wholesale_orders WHERE id = ?')
+      .get(ORDER) as { updated_at: string; buyer_notes: string; status: string };
+    const old = read().updated_at;
+    const save = (buyer_notes: string, expected_updated_at: string) =>
+      wholesaleRequest(db, `/${ORDER}`, 'PUT', { buyer_notes, expected_updated_at });
+    const saved = await save('Current note', old);
+    expect(saved.status).toBe(200);
+    const latest = read().updated_at;
+    expect.soft(latest).not.toEqual(old);
+    expect.soft(await saved.json()).toMatchObject({ updated_at: latest });
+    expect.soft((await save('Stale note', old)).status).toBe(409);
+    const staleSubmit = await wholesaleRequest(db, `/${ORDER}/transition`, 'POST', { to: 'submitted', expected_updated_at: old });
+    expect.soft(staleSubmit.status).toBe(409);
+    expect(read()).toEqual({ updated_at: latest, buyer_notes: 'Current note', status: 'draft' });
+  });
+
+  it('confirms both Sell invoice pairs when received orders share a short reference', async () => {
+    const db = await seedShippedOrder();
+    const first = '1234abcd-received-one';
+    const second = '1234abcd-received-two';
+    db.sqlite.prepare(`INSERT INTO wholesale_orders
+      (id,supplier_account_id,buyer_account_id,status,currency,received_at)
+      VALUES (?, ?, ?, 'received', 'IDR', '2026-08-20T00:00:00Z'),
+             (?, ?, ?, 'received', 'IDR', '2026-08-20T00:00:00Z')`)
+      .run(first, SUPPLIER, BUYER, second, SUPPLIER, BUYER);
+    const add = db.sqlite.prepare(`INSERT INTO wholesale_order_items
+      (id,order_id,supplier_listing_id,profile_id,grams,unit_price_amount,unit_price_currency,line_total)
+      VALUES (?, ?, 'listing-supplier', 'profile-1', 25, 20000, 'IDR', 500000)`);
+    add.run('collision-line-a', first);
+    add.run('collision-line-b', second);
+    const confirm = (id: string) => wholesaleRequest(db, `/${id}/transition`, 'POST', { to: 'invoiced' });
+    expect((await confirm(first)).status).toBe(200);
+    const other = await confirm(second);
+    expect.soft(other.status, await other.text()).toBe(200);
+    expect(db.sqlite.prepare('SELECT COUNT(*) count FROM invoices').get()).toEqual({ count: 4 });
+    expect(db.sqlite.prepare('SELECT COUNT(*) count FROM stock_ledger').get()).toEqual({ count: 0 });
+    expect(await (await confirm(second)).json()).toMatchObject({ invoiced: true, idempotent: true });
+  });
+
   it.each([
     ['CNY', 'Yuan', 100, 1.8, undefined, 180, 7.1],
     ['AUD', 'AUD', 1000, 0.27, 0, 270, 1.5],

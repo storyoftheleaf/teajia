@@ -33683,16 +33683,17 @@ const handleCreateWholesaleOrder: Handler = async (request, env) => {
 
   // Insert order + items in one batch
   const orderId = crypto.randomUUID().replace(/-/g, '').slice(0, 32);
+  const revision = new Date().toISOString();
   const stmts: D1PreparedStatement[] = [
     env.DB.prepare(
       `INSERT INTO wholesale_orders
          (id, supplier_account_id, buyer_account_id, status, currency,
-          shipping_address, buyer_notes, subtotal_amount, total_amount)
-       VALUES (?, ?, ?, 'draft', ?, ?, ?, ?, ?)`
+          shipping_address, buyer_notes, subtotal_amount, total_amount, updated_at)
+       VALUES (?, ?, ?, 'draft', ?, ?, ?, ?, ?, ?)`
     ).bind(orderId, supplierAccountId, buyerAccountId, currency,
            typeof body.shipping_address === 'string' ? body.shipping_address : null,
            typeof body.buyer_notes === 'string' ? body.buyer_notes : null,
-           validatedItems.length ? subtotal : null, validatedItems.length ? subtotal : null),
+           validatedItems.length ? subtotal : null, validatedItems.length ? subtotal : null, revision),
     ...validatedItems.map(it =>
       env.DB.prepare(
         `INSERT INTO wholesale_order_items
@@ -33710,7 +33711,7 @@ const handleCreateWholesaleOrder: Handler = async (request, env) => {
     { supplier_account_id: supplierAccountId, currency, item_count: validatedItems.length }
   );
 
-  return json({ order_id: orderId }, 201);
+  return json({ order_id: orderId, updated_at: revision }, 201);
 };
 
 // PUT /api/wholesale/orders/:id
@@ -33736,11 +33737,16 @@ const handleUpdateWholesaleOrder: Handler = async (request, env, params) => {
     return json({ error: 'Only the buyer can edit this order.' }, 403);
   }
   if (order.status !== 'draft' && order.status !== 'replied') {
-    return json({ error: `Order is ${order.status} — not editable.` }, 400);
+    return restError(400, `Order is ${order.status} — not editable.`, 'wholesale_state_changed');
   }
 
   let body: any;
   try { body = await request.json(); } catch { return json({ error: 'Invalid JSON body' }, 400); }
+  const conflict = () => restError(409, 'The wholesale order changed. Refresh and try again.', 'wholesale_state_changed');
+  if (body.expected_updated_at !== undefined && body.expected_updated_at !== order.updated_at) return conflict();
+
+  const previousTime = Date.parse(toIsoTime(order.updated_at) ?? '');
+  const revision = new Date(Number.isFinite(previousTime) ? Math.max(Date.now(), previousTime + 1) : Date.now()).toISOString();
 
   const stmts: D1PreparedStatement[] = [];
   const updates: string[] = [];
@@ -33756,8 +33762,8 @@ const handleUpdateWholesaleOrder: Handler = async (request, env, params) => {
   }
 
   if (updates.length > 0) {
-    updates.push("updated_at = datetime('now')");
-    binds.push(orderId);
+    updates.push('updated_at = ?');
+    binds.push(revision, orderId);
     stmts.push(env.DB.prepare(
       `UPDATE wholesale_orders SET ${updates.join(', ')} WHERE id = ?`
     ).bind(...binds));
@@ -33826,8 +33832,8 @@ const handleUpdateWholesaleOrder: Handler = async (request, env, params) => {
     if (!Number.isFinite(subtotal)) return json({ error: 'Wholesale subtotal is too large.' }, 400);
     stmts.push(env.DB.prepare(
       `UPDATE wholesale_orders SET currency = ?, subtotal_amount = ?, total_amount = ?,
-              updated_at = datetime('now') WHERE id = ?`
-    ).bind(currency, subtotal, subtotal, orderId));
+              updated_at = ? WHERE id = ?`
+    ).bind(currency, subtotal, subtotal, revision, orderId));
     stmts.push(env.DB.prepare('DELETE FROM wholesale_order_items WHERE order_id = ?').bind(orderId));
     for (const it of validated) {
       stmts.push(env.DB.prepare(
@@ -33840,19 +33846,19 @@ const handleUpdateWholesaleOrder: Handler = async (request, env, params) => {
     }
   }
 
-  if (stmts.length === 0) return json({ ok: true });
+  if (stmts.length === 0) return json({ ok: true, updated_at: order.updated_at });
 
   try {
     await env.DB.batch([wholesaleStatusAssertion(env, order), ...stmts]);
   } catch (error) {
-    if (/malformed JSON/i.test(String(error))) return json({ error: 'The wholesale order changed. Refresh and try again.' }, 409);
+    if (/malformed JSON/i.test(String(error))) return conflict();
     throw error;
   }
 
   await logPlatformAction(env, 'wholesale.updated', userId, email,
     'wholesale_order', orderId, { items_replaced: itemsReplaced });
 
-  return json({ ok: true });
+  return json({ ok: true, updated_at: revision });
 };
 
 // POST /api/wholesale/orders/:id/transition
@@ -33925,6 +33931,9 @@ async function transitionWholesaleOrder(
   // Each branch builds the appropriate UPDATE statement.
   if (to === 'submitted') {
     if (!isBuyer) return json({ error: 'Only the buyer can submit.' }, 403);
+    if (body.expected_updated_at !== undefined && body.expected_updated_at !== order.updated_at) {
+      return restError(409, 'The wholesale order changed. Refresh and try again.', 'wholesale_state_changed');
+    }
     if (order.status !== 'draft' && order.status !== 'replied') {
       return json({ error: `Cannot submit from ${order.status}.` }, 400);
     }
@@ -34044,7 +34053,7 @@ async function transitionWholesaleOrder(
         && (to === 'received' || (to === 'invoiced' && wholesaleIsInvoiced(latest.order)))) {
         return json({ ok: true, status: 'received', invoiced: wholesaleIsInvoiced(latest.order), idempotent: true });
       }
-      return json({ error: 'The wholesale order or stock changed. Refresh and try again.' }, 409);
+      return restError(409, 'The wholesale order or stock changed. Refresh and try again.', 'wholesale_state_changed');
     }
     if (to === 'received' && /cannot be negative/i.test(String(error))) {
       return json({ error: 'Supplier stock is insufficient for this receipt' }, 409);
@@ -34294,14 +34303,16 @@ async function prepareWholesaleInvoices(
     [supplierInvoiceId, order.supplier_account_id, buyerAccount?.name || 'Wholesale buyer', supplierPrefix],
     [buyerInvoiceId, order.buyer_account_id, supplierAccount?.name || 'Wholesale supplier', buyerPrefix],
   ] as Array<[string, string, string, string]>) {
+    const shortNumber = `${prefix}-WS-${orderShortId}`;
+    const fullNumber = `${prefix}-WS-${order.id.toUpperCase()}`;
     stmts.push(env.DB.prepare(
       `INSERT INTO invoices
          (account_id, id, invoice_number, customer_name, display_currency,
           shipping_cost_usd, status, inventory_deducted, fulfilled_at, payment_status, notes)
-       VALUES (?, ?, ?, ?, ?, ?, 'Filled', 1, datetime(?), 'unpaid', ?)`
+       SELECT ?, ?, CASE WHEN EXISTS (SELECT 1 FROM invoices WHERE account_id = ? AND invoice_number = ?)
+         THEN ? ELSE ? END, ?, ?, ?, 'Filled', 1, datetime(?), 'unpaid', ?`
     ).bind(
-      accountId, invoiceId,
-      `${prefix}-WS-${orderShortId}`,
+      accountId, invoiceId, accountId, shortNumber, fullNumber, shortNumber,
       counterparty,
       order.currency,
       shippingUsd,

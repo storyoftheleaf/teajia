@@ -3385,8 +3385,8 @@ export const api = {
       });
       if (!res.ok) {
         const error = await res.json().catch(() => null) as { error?: string } | null;
-        if (res.status === 429) throw new Error('Too many tries in a short time. Your basket is still here. Wait a minute, then send it again.');
-        throw new Error(error?.error || 'Your order request could not be saved. Please try again.');
+        if (res.status === 429) throw new ApiError('Too many tries in a short time. Your basket is still here. Wait a minute, then send it again.', res.status);
+        throw new ApiError(error?.error || 'Your order request could not be saved. Please try again.', res.status);
       }
       const saved = await res.json();
       notifyCommerceChanged(useAppStore.getState().activeAccountId);
@@ -4047,7 +4047,7 @@ export const api = {
     /** POST /api/wholesale/orders, buyer creates a draft. */
     createOrder: async (
       body: import('../types').WholesaleOrderCreateBody,
-    ): Promise<{ order_id: string }> => {
+    ): Promise<{ order_id: string; updated_at: string }> => {
       return authedFetch(`${API_URL}/api/wholesale/orders`, {
         method: 'POST',
         body: JSON.stringify(body),
@@ -4072,8 +4072,8 @@ export const api = {
     /** PUT /api/wholesale/orders/:id, buyer edits draft (or replied). */
     updateOrder: async (
       orderId: string,
-      patch: import('../types').WholesaleOrderUpdateBody,
-    ): Promise<{ ok: true }> => {
+      patch: import('../types').WholesaleOrderUpdateBody & { expected_updated_at?: string },
+    ): Promise<{ ok: true; updated_at: string }> => {
       return authedFetch(`${API_URL}/api/wholesale/orders/${orderId}`, {
         method: 'PUT',
         body: JSON.stringify(patch),
@@ -4083,7 +4083,7 @@ export const api = {
     /** POST /api/wholesale/orders/:id/transition, single dispatch for status changes. */
     transition: async (
       orderId: string,
-      transition: import('../types').WholesaleTransitionBody,
+      transition: import('../types').WholesaleTransitionBody & { expected_updated_at?: string },
     ): Promise<{ ok: true; status: string; invoiced?: boolean }> => {
       return authedFetch(`${API_URL}/api/wholesale/orders/${orderId}/transition`, {
         method: 'POST',

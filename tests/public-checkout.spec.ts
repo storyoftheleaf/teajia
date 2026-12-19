@@ -372,6 +372,90 @@ test.describe('guest public checkout', () => {
     expect(requests[0]).toMatchObject({ customer_location: 'Los Angeles, CA 90012, United States', delivery_country: 'US', delivery_city: 'Los Angeles', delivery_state: 'CA', us_shipping_postcode: '90012' });
   });
 
+  test('recovers the saved request when an edited retry follows a lost reply', async ({ page }) => {
+    await prepare(page);
+    await beginOrder(page);
+    await fillUsAddress(page);
+    const attempts: SubmittedRequest[] = [];
+    await page.route('**/api/inquiries', async route => {
+      const request = route.request().postDataJSON() as SubmittedRequest;
+      attempts.push(request);
+      if (attempts.length === 1) return json(route, { error: 'Could not save your request. Please retry.' }, 502);
+      if (request.tracking_token === attempts[0].tracking_token) return json(route, { error: 'Tracking token conflict' }, 409);
+      return json(route, { success: true, ref_number: request.ref_number, tracking_token: request.tracking_token });
+    });
+    await page.route('**/api/inquiries/*', route => json(route, {
+      ref_number: attempts[0].ref_number, created_at: '2026-12-20T08:00:00Z', invoice_id: 'saved-invoice', items_json: '[]',
+    }));
+    const place = page.getByRole('button', { name: 'Place order request', exact: true });
+    await place.click();
+    await expect(page.getByRole('alert')).toContainText('Could not save your request');
+    await page.getByText('Add a note (optional)', { exact: true }).click();
+    await page.getByRole('textbox', { name: 'Order note' }).fill('Edited after our response was lost');
+    await place.click();
+    await expect(page).toHaveURL(new RegExp('/order/' + attempts[0].tracking_token + '$'));
+    expect(attempts).toHaveLength(2);
+    expect(attempts[1].tracking_token).toBe(attempts[0].tracking_token);
+    expect(attempts[1].ref_number).toBe(attempts[0].ref_number);
+    expect(await savedCart(page)).toHaveLength(1);
+  });
+
+  test('starts a new request for a different guest after an interrupted checkout', async ({ page }) => {
+    const requests = await prepare(page, { failFirst: true });
+    await beginOrder(page);
+    await fillUsAddress(page);
+    const place = page.getByRole('button', { name: 'Place order request', exact: true });
+    await place.click();
+    await expect(page.getByRole('alert')).toContainText('Could not save your request');
+    await page.getByLabel('Your name', { exact: true }).fill('Another Guest');
+    await page.getByLabel('Your email address', { exact: true }).fill('another-buyer@example.test');
+    await place.click();
+    await expect(page.getByRole('region', { name: 'Order request confirmation' })).toBeVisible();
+    expect(requests).toHaveLength(2);
+    expect(requests[1].tracking_token).not.toBe(requests[0].tracking_token);
+  });
+
+  test('restores WhatsApp opt-out and an update email after failed checkout and reload', async ({ page }) => {
+    const requests = await prepare(page, { failFirst: true });
+    await page.goto('/shop', { waitUntil: 'domcontentloaded' });
+    await openCart(page);
+    await page.getByLabel('Your name', { exact: true }).fill('Guest Customer');
+    await fillUsAddress(page);
+    await page.getByRole('radio', { name: 'WhatsApp', exact: true }).check();
+    await page.getByLabel('Your WhatsApp number', { exact: true }).fill('+628111234567');
+    const consent = page.getByRole('checkbox', { name: /Send me order and shipping payment updates/ });
+    const updates = page.getByLabel('Email for order updates (optional)', { exact: true });
+    await consent.uncheck();
+    await updates.fill('guest-updates@example.test');
+    const place = page.getByRole('button', { name: 'Place order request', exact: true });
+    await place.click();
+    await expect(page.getByRole('alert')).toContainText('Could not save your request');
+    expect(requests[0]).toMatchObject({ whatsapp_confirmation_consent: false, update_email: 'guest-updates@example.test' });
+    const stored = await page.evaluate(() => Object.entries(sessionStorage)
+      .filter(([key]) => key.startsWith('teajia_pendingOrderRequest:')).map(([, value]) => value).join(''));
+    expect(stored).not.toContain('12 Test Lane');
+    expect(stored).not.toContain('+628111234567');
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await openCart(page);
+    await expect(page.getByRole('radio', { name: 'WhatsApp', exact: true })).toBeChecked();
+    await expect(consent).not.toBeChecked();
+    await expect(updates).toHaveValue('guest-updates@example.test');
+    const name = page.getByLabel('Your name', { exact: true });
+    await name.fill('Replacement Guest');
+    await expect(updates).toHaveCount(0);
+    await name.fill('Guest Customer');
+    await expect(updates).toHaveValue('guest-updates@example.test');
+    await expect(page.getByLabel('Street address and apartment', { exact: true })).toHaveValue('');
+    await fillUsAddress(page);
+    await place.click();
+    await expect(page.getByRole('region', { name: 'Order request confirmation' })).toBeVisible();
+    expect(requests[1]).toMatchObject({
+      tracking_token: requests[0].tracking_token,
+      whatsapp_confirmation_consent: false,
+      update_email: 'guest-updates@example.test',
+    });
+  });
+
   test('keeps the basket after a failed save and reuses its private token after reload', async ({ page }) => {
     const requests = await prepare(page, { failFirst: true });
     await beginOrder(page);
