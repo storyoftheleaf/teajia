@@ -71,6 +71,36 @@ const reviewedWording = Object.fromEntries(wordingPackets.flatMap(({ id }) => {
   return [[id, text]];
 }));
 
+// Each style of tea (a tea_type page: Wuyi rock tea, Liu Bao, Dancong) and the names
+// that place a tea in it: its own label, and the named teas its page gives a section of
+// their own (Da Hong Pao and Rougui on the rock tea page). The shop list's square shows
+// the style when a tea has no year (Adrian, 2026-12-19: "oolong is actually yancha").
+// Small on purpose, so the shop list never loads the whole Wisdom Base for it.
+const slugOf = text => text.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const teaStyles = built.registry.pages
+  .filter(page => page.kind === 'tea_type')
+  .map(page => {
+    const inner = /\(([^)]+)\)/.exec(page.label)?.[1]?.trim();
+    const outer = page.label.replace(/\s*\([^)]*\)\s*/g, ' ').trim();
+    // A one-word style is called by that word ("Yancha", "Dancong", "GABA"); "Liu Bao" keeps its two.
+    const oneWord = /^[a-z]+$/.test(page.slug) ? page.slug : undefined;
+    const asWritten = oneWord && new RegExp(`\\b${oneWord}\\b`, 'i').exec(page.label)?.[0];
+    const word = oneWord ? (asWritten && asWritten !== oneWord ? asWritten : oneWord.charAt(0).toUpperCase() + oneWord.slice(1)) : outer;
+    // A section named for a tea (Rougui, Mi Lan Xiang) and not a plain word: "Grades" and
+    // "Pressing" are written in lower case (grade, pressed) in the page's own prose, a tea's name never is.
+    const prose = page.sections.map(section => section.text).join(' ');
+    const named = page.sections
+      .filter(section => section.key === slugOf(section.label) && section.label.split(' ').length <= 3
+        && section.label.split(' ').every(part => /^[A-Z]/.test(part))
+        // "Meizhan ... is also made as Wuyi rock tea": also is not only, so the name alone does not place it.
+        && !/\balso made as\b/.test(section.text)
+        && !new RegExp(`\\b${section.label.toLowerCase().replace(/(ing|es|s)$/, '')}`).test(prose))
+      .map(section => section.label);
+    const names = [...new Set([outer, ...(inner ? [inner] : []), ...(oneWord ? [oneWord] : []), ...named])];
+    return { id: page.id, parent: page.parentId, word, names, ...(page.nativeName ? { nativeName: page.nativeName } : {}) };
+  })
+  .sort((left, right) => left.id.localeCompare(right.id));
+
 const outputs = [
   ['generatedPages.ts', renderGeneratedRegistry(built.registry)],
   ...renderGeneratedClaims(built.claims),
@@ -81,6 +111,7 @@ const outputs = [
   [path.join(REPO_ROOT, 'worker/src/wisdomWordingEntries.json'), JSON.stringify(reviewedWording, null, 2) + '\n'],
   [path.join(REPO_ROOT, 'shared/needsYou/wisdomEntryIds.json'), JSON.stringify(Object.keys(entries).sort(), null, 2) + '\n'],
   [path.join(REPO_ROOT, 'shared/needsYou/wisdomWrittenOn.json'), JSON.stringify(writtenOn, null, 2) + '\n'],
+  [path.join(REPO_ROOT, 'shared/teaStyles.json'), JSON.stringify(teaStyles, null, 2) + '\n'],
 ];
 
 for (const [fileName, output] of outputs) {

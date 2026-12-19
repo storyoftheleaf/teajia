@@ -1,5 +1,6 @@
 import { Fragment, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { Leaf } from 'lucide-react';
+import { teaStyleWord } from '../../../shared/teaStyle';
 import { TeaSaveTile, type TeaPhotoLook } from './TeaSaveTile';
 import { shopLeafPhoto } from '../../lib/photoPlaces';
 import { getTeaLedgerTones } from '../../designTokens';
@@ -267,7 +268,7 @@ export function TeaLedger({
 }
 
 export type TeaLedgerIdentity = Pick<InventoryItem, 'name' | 'year' | 'type' | 'origin'>
-  & Partial<Pick<InventoryItem, 'description' | 'terroir' | 'processingNotes'>>;
+  & Partial<Pick<InventoryItem, 'description' | 'terroir' | 'processingNotes' | 'chineseName'>>;
 
 interface TeaLedgerRowProps {
   item: TeaLedgerIdentity;
@@ -306,6 +307,8 @@ interface TeaLedgerRowProps {
 
 /** The shop's tea row, shared verbatim with Library; actions belong to the caller. */
 export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tastingCount = 0, recommended, trailing, selected, expanded, openLabel, headingId, label, mark, bought, inOrder, kindless, tileAction, below, collectId, photoLook, photo }: TeaLedgerRowProps) {
+  /* The shop list's square: with no year, the style the tea's name places it in (Yancha for a Rougui), else only its Keep. */
+  const styleWord = kindless && !item.year && mark == null ? teaStyleWord({ name: item.name, chineseName: item.chineseName, type: item.type }) : null;
   const { theme } = useTheme();
   const rowTones = getTeaLedgerTones(item.type, theme);
   const origin = splitOrigin(item.origin || '');
@@ -368,8 +371,8 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
           savedColor={rowTones.savedBg}
           onToggle={onToggleSave}
           mark={mark}
-          type={kindless ? null : item.type}
-          kindless={kindless}
+          type={kindless ? styleWord : item.type}
+          kindless={kindless && !styleWord}
           actionLabel={tileAction}
           collectId={collectId}
         />

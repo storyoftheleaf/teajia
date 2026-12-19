@@ -304,7 +304,7 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
        nothing shows through above the bar on an iPhone. */
     <div
       data-testid="shop-bar"
-      className={`sticky ${head ? 'z-sticky' : 'z-dropdown'} -mx-4 border-b border-tea-border bg-tea-bg px-4 md:-mx-10 md:px-6 lg:-mx-4 lg:px-4`}
+      className={`sticky ${head ? 'z-sticky' : 'z-dropdown'} shop-bar-bleed border-b border-tea-border bg-tea-bg`}
       style={{ top: 'calc(var(--page-header-h, 0px) + env(safe-area-inset-top, 0px))' }}
     >
       <div className="flex h-12 items-center gap-x-1">
