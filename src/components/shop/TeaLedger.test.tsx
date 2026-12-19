@@ -216,8 +216,32 @@ describe('TeaLedger as the shop list (Adrian, 2026-12-19)', () => {
   });
 });
 
-describe('TeaLedger as squares (Adrian, 2026-12-19: "you are losing a lot of function")', () => {
-  it('keeps Add, the amounts, Keep and the style word in every square', () => {
+describe('TeaLedger as squares (Adrian, 2026-12-19: one price, Add opens the amount list)', () => {
+  const squares = (tea: InventoryItem, onChooseAmount = () => {}) => renderToStaticMarkup(
+    <TeaLedger
+      groups={[{ type: tea.type, items: [tea] }]}
+      activeType="All"
+      specialFilter="None"
+      tastingCounts={new Map()}
+      priceWeight={50}
+      formatPrice={price => `$${price.toFixed(2)}`}
+      favoriteIds={new Set()}
+      onToggleFavorite={() => {}}
+      onOpenProduct={() => {}}
+      onAddToCart={() => {}}
+      onChooseAmount={onChooseAmount}
+      shopList
+      view={{ current: 'squares', set: () => {} }}
+    />,
+  );
+
+  it('prices a cake as the whole cake', () => {
+    const html = squares(item({ name: 'Ya Bao', form: 'Cake', pieceWeightG: 150, stock_g: 600 } as Partial<InventoryItem>));
+    expect(html).toContain('Cake · 150g');
+    expect(html).toContain('aria-haspopup="dialog"');
+  });
+
+  it('keeps Add, Keep and the style word in every square', () => {
     const html = renderToStaticMarkup(
       <TeaLedger
         groups={[{ type: 'Oolong', items: [item({ name: 'Amitabha Rougui' })] }]}
@@ -238,7 +262,8 @@ describe('TeaLedger as squares (Adrian, 2026-12-19: "you are losing a lot of fun
     expect(html).toContain('data-tea-square');
     expect(html).not.toContain('tea-ledger-tray');
     expect(html).toContain('Yancha');
-    expect(html).toMatch(/aria-label="Add [^"]*Amitabha Rougui/);
+    expect(html).toMatch(/aria-label="Add Amitabha Rougui: choose an amount"/);
+    expect(html).toContain('50g');
     expect(html).toContain('Keep');
     expect(html).toMatch(/aria-pressed="true"[^>]*>Squares/);
   });

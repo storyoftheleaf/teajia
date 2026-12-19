@@ -5,6 +5,7 @@ import { TeaSaveTile, type TeaPhotoLook } from './TeaSaveTile';
 import { shopLeafPhoto } from '../../lib/photoPlaces';
 import { getTeaLedgerTones } from '../../designTokens';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
+import { sellUnitOf, wholePieceOf } from '../../lib/teaPricing';
 import { TeaWeighControl, type WeighOption } from './TeaWeighControl';
 import { useTheme } from '../../context/ThemeContext';
 import type { InventoryItem } from '../../types';
@@ -200,7 +201,10 @@ export function TeaLedger({
           inOrder={inOrder}
           bought={boughtFor?.(item)}
           recommended={showShopRecommendations && !!purchase && SHOP_RECOMMENDATIONS.has(item.id)}
-          trailing={trailing}
+          priceWeight={priceWeight}
+          formatPrice={formatPrice}
+          onAdd={onChooseAmount ?? (onAddToCart ? (tea, quote) => onAddToCart(tea, quote.grams, quote.totalUsd) : undefined)}
+          closed={purchase ? null : trailing}
         />
       );
     }
@@ -495,55 +499,85 @@ interface TeaSquareProps {
   inOrder?: string | null;
   bought?: string | null;
   recommended?: boolean;
-  trailing: ReactNode;
+  priceWeight: number;
+  formatPrice: (price: number) => string;
+  /** Add: opens the tea page's amount list, where any amount is chosen. */
+  onAdd?: (item: InventoryItem, quote: { grams: number; totalUsd: number }) => void;
+  /** What stands in the price's place when the tea cannot be bought (sold out, paused). */
+  closed: ReactNode;
+}
+
+/** Upright columns of a Chinese name, read right to left, evenly filled (3 + 3, never 4 + 2). */
+function hanColumns(name: string): string[][] {
+  const parts = name.replace(/\s+/g, '').match(/\d+|[A-Za-z]+\d*|./gu) ?? [];
+  const cols = parts.length <= 4 ? 1 : parts.length <= 8 ? 2 : 3;
+  const per = Math.ceil(parts.length / cols);
+  return Array.from({ length: cols }, (_, index) => parts.slice(index * per, (index + 1) * per));
 }
 
 /**
- * The shop list as squares (Adrian, 2026-12-19, look A): the tea's own photo
- * square, its name and place under it, and the row's own controls, so any
- * amount can still be chosen and added. A tea with no photo shows its year, or
- * the style its name places it in, on its plate. Keep sits on the square.
+ * The shop list as squares (Adrian, 2026-12-19): each tea a framed print, its
+ * photo (or its Chinese name in the brush hand), the year or style and Keep on
+ * one line, the name and place, and one price: the whole piece for a cake or
+ * brick, otherwise the shop's chosen weight. Add opens the tea page's own
+ * amount list, so any amount is still one tap away.
  */
-function TeaSquare({ item, saved, onToggleSave, collectId, onOpen, inOrder, bought, recommended, trailing }: TeaSquareProps) {
+function TeaSquare({ item, saved, onToggleSave, collectId, onOpen, inOrder, bought, recommended, priceWeight, formatPrice, onAdd, closed }: TeaSquareProps) {
   const { theme } = useTheme();
   const tones = getTeaLedgerTones(item.type, theme);
   const origin = splitOrigin(item.origin || '');
-  const place = [origin.near, origin.mid].filter(Boolean).join(' · ');
+  const placeParts = [origin.near, origin.mid].filter(Boolean);
   const styleWord = item.year ? null : teaStyleWord({ name: item.name, chineseName: item.chineseName, type: item.type });
   const photo = item.image || null;
+  const piece = sellUnitOf(item.form, item.pieceWeightG, item.soldInWholeUnits) ?? wholePieceOf(item.form, item.pieceWeightG);
+  const quote = closed ? null : teaPurchaseQuote(item, piece?.grams ?? priceWeight);
+  const stock = Math.floor(item.stock_g ?? 0);
+  const amount = !quote ? '' : piece && quote.grams === piece.grams ? `${piece.label} · ${piece.grams}g`
+    : quote.grams >= stock && quote.grams < (piece?.grams ?? priceWeight) ? `Last ${quote.grams}g` : `${quote.grams}g`;
+  const han = !photo && item.chineseName ? hanColumns(item.chineseName) : null;
   return (
     <div className="tea-square" data-tea-square>
-      <div className="tea-square-photo" style={{ background: tones.markBg }}>
+      <div className="tea-square-photo">
         <button type="button" onClick={onOpen} aria-label={`View ${item.name}`} className="tea-square-open">
-          {photo
-            ? <img src={photo} alt="" loading="lazy" decoding="async" draggable={false} />
-            : <span className="tea-square-word">{item.year || styleWord || ''}</span>}
+          {photo ? <img src={photo} alt="" loading="lazy" decoding="async" draggable={false} />
+            : han ? (
+              <span className="tea-square-han" lang="zh" aria-hidden="true">
+                {han.map((column, index) => <span key={index}>{column.join('')}</span>)}
+              </span>
+            ) : <span className="tea-square-word">{styleWord || item.type}</span>}
         </button>
-        <span className="tea-square-tile">
-          <TeaSaveTile
-            glass
-            year={photo ? item.year : null}
-            name={item.name}
-            saved={saved}
-            background={tones.markBg}
-            savedColor={tones.savedBg}
-            onToggle={onToggleSave}
-            type={photo ? styleWord : null}
-            kindless={!(photo && (item.year || styleWord))}
-            collectId={collectId}
-          />
-        </span>
       </div>
-      <button type="button" onClick={onOpen} className="tea-square-name">{item.name}</button>
-      {(recommended || place) && (
-        <p className="tea-square-place">
-          {recommended && <span className="tea-ledger-pick">Adrian’s pick{place ? ' · ' : ''}</span>}
-          {place}
-        </p>
-      )}
-      {inOrder && <p className="tea-ledger-in-order font-sans text-ui-12 tracking-[0.02em] text-tea-gold" data-testid="tea-ledger-in-order">{inOrder}</p>}
-      {bought && <p className="font-sans text-ui-12 tracking-[0.02em] text-tea-gold">{bought}</p>}
-      <div className="tea-square-buy">{trailing}</div>
+      <div className="tea-square-eyebrow">
+        <span className="tea-square-year">{item.year || styleWord || ''}</span>
+        {onToggleSave && (
+          <span className="tea-square-keep">
+            <TeaSaveTile kindless name={item.name} saved={saved} background="transparent" savedColor={tones.savedBg} onToggle={onToggleSave} collectId={collectId} />
+          </span>
+        )}
+      </div>
+      <div className="tea-square-text">
+        <button type="button" onClick={onOpen} className="tea-square-name">{item.name}</button>
+        {(recommended || placeParts.length > 0) && (
+          <p className="tea-square-place">
+            {recommended && <span className="tea-ledger-pick">Adrian’s pick</span>}
+            {placeParts.map(part => <span key={part}>{part}</span>)}
+          </p>
+        )}
+      </div>
+      <p className="tea-square-status" data-testid={inOrder ? 'tea-ledger-in-order' : undefined}>{inOrder || bought || ''}</p>
+      <div className="tea-square-buy">
+        {quote ? (
+          <>
+            <span className="tea-square-price">{formatPrice(quote.totalUsd)}</span>
+            <span className="tea-square-amount">{amount}</span>
+            {onAdd && (
+              <button type="button" className="tea-square-add" aria-haspopup="dialog" aria-label={`Add ${item.name}: choose an amount`} onClick={() => onAdd(item, quote)}>
+                {inOrder ? 'Add more' : 'Add'}
+              </button>
+            )}
+          </>
+        ) : <span className="tea-square-closed">{closed}</span>}
+      </div>
       {collectId && <div data-save-slot />}
     </div>
   );
