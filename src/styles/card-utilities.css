@@ -4721,6 +4721,15 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .tea-ledger-view button:hover { color: var(--tea-text); }
 .tea-ledger-view button[aria-pressed="true"] { color: var(--tea-gold); border-bottom-color: var(--tea-gold); }
 
+/* The amount list on a phone: the tea page's ledge in its own brown, running
+   down behind the bottom bar, which floats over it (Adrian, 2026-12-19). */
+.tea-amount-sheet {
+  background: rgb(var(--tea-ledger-rgb));
+  border-inline: 0;
+  border-bottom: 0;
+  border-radius: var(--bottom-nav-cap-r) var(--bottom-nav-cap-r) 0 0;
+}
+
 /* The list as squares (Adrian, 2026-12-19). Each tea is a framed print on the
    list's own plate: photo, then year and Keep, name and place, a line for
    "In your order", and one price with Add. Every line of a row shares the
@@ -7283,6 +7292,7 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
    size. Collect is an icon at the left, then the amount and its rate, the
    total, and Add. Open, the amounts unfold upward as ruled rows. */
 @media (max-width: 1023px) {
+  .tea-amount-sheet { --ledge-num: var(--fs-ui-16); --ledge-caps: var(--fs-ui-10); --ledge-word: var(--fs-ui-14); --ledge-pad: var(--space-6); }
   .commerce-dock[data-tea-product-order] {
     --ledge-num: var(--fs-ui-16);
     --ledge-caps: var(--fs-ui-10);
@@ -7351,59 +7361,59 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
   /* Open: one line per amount in four columns (amount, its words, the rate,
      the total) under one quiet heading row (Adrian, 2026-12-17: the Hairline
      ledge mockup "looks much better"). */
-  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] {
+  :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] {
     --ledge-cols: 3.25rem minmax(0, 1fr) 3.5rem 3rem;
     padding: 0 var(--ledge-pad);
     border-block-end: var(--border-w) solid var(--tea-keyline);
   }
   /* The heading row is the list's plaque: a darker band, the name a size up (Adrian, 2026-12-17). */
-  .commerce-dock[data-tea-product-order] .tea-amounts__head {
+  :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) .tea-amounts__head {
     display: grid; grid-template-columns: minmax(0, 1fr) 3.5rem 3rem; align-items: center; column-gap: var(--space-3);
     margin-inline: calc(-1 * var(--ledge-pad)); padding: var(--space-3) var(--ledge-pad);
     background: rgb(var(--tea-bg-rgb) / 0.45);
     border-block-end: var(--border-w) solid var(--tea-keyline);
   }
-  .commerce-dock[data-tea-product-order] .tea-amounts__head + button { border-block-start: 0; }
-  .commerce-dock[data-tea-product-order] .tea-amounts__title {
+  :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) .tea-amounts__head + button { border-block-start: 0; }
+  :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) .tea-amounts__title {
     padding: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     font-size: var(--fs-ui-17); font-weight: var(--fw-medium); color: var(--tea-text);
   }
-  .commerce-dock[data-tea-product-order] .tea-amounts__col {
+  :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) .tea-amounts__col {
     font-family: var(--font-sans); font-size: var(--fs-ui-9); letter-spacing: 0.14em; text-transform: uppercase;
     color: var(--tea-text-dim); text-align: end; white-space: nowrap;
   }
-  .commerce-dock[data-tea-product-order] .tea-amounts__head > :last-child { justify-self: end; }
-  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button {
+  :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) .tea-amounts__head > :last-child { justify-self: end; }
+  :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button {
     position: relative; display: grid; grid-template-columns: var(--ledge-cols); align-items: baseline; column-gap: var(--space-3);
     min-block-size: var(--tap-min); padding: var(--space-3) 0 0;
     border-color: var(--tea-keyline); background: none; box-shadow: none;
   }
-  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button > span:first-child { display: contents; }
-  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button[data-active='true']::before {
+  :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button > span:first-child { display: contents; }
+  :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button[data-active='true']::before {
     content: ''; position: absolute; inset-inline-start: calc(-1 * var(--ledge-pad)); inset-block: -1px 0; inline-size: 2px; background: var(--tea-gold);
   }
-  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button > span:first-child > span:first-child,
-  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button > span:last-child {
+  :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button > span:first-child > span:first-child,
+  :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button > span:last-child {
     font-family: var(--font-display); font-size: var(--fs-ui-18); font-weight: var(--fw-normal); line-height: 1;
     font-variant-numeric: lining-nums tabular-nums; color: var(--tea-text);
   }
-  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button > span:first-child > span + span {
+  :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button > span:first-child > span + span {
     min-inline-size: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     font-family: var(--font-display); font-size: var(--ledge-word); text-transform: none; letter-spacing: 0.01em; color: var(--tea-text-sec);
   }
   /* "Other amount" and "The cake" are words, not figures: they take the first two columns. */
-  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button:is([data-whole], :last-child) { grid-template-columns: auto minmax(0, 1fr) 3.5rem 3rem; }
-  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button:last-child > span:first-child > span + span { grid-column: 2 / 4; }
-  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button > span:nth-child(2) { inline-size: auto; text-align: end; }
-  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button > span:nth-child(2) > span:first-child {
+  :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button:is([data-whole], :last-child) { grid-template-columns: auto minmax(0, 1fr) 3.5rem 3rem; }
+  :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button:last-child > span:first-child > span + span { grid-column: 2 / 4; }
+  :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button > span:nth-child(2) { inline-size: auto; text-align: end; }
+  :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button > span:nth-child(2) > span:first-child {
     font-family: var(--font-sans); font-size: var(--fs-ui-12); color: var(--tea-text-sec); font-variant-numeric: lining-nums tabular-nums;
   }
-  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button > span:nth-child(2) > span + span { display: none; }
-  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button > span:last-child { inline-size: auto; text-align: end; }
-  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button[data-active='true'] > span:first-child > span,
-  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button[data-active='true'] > span:nth-child(2) > span:first-child,
-  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button[data-active='true'] > span:last-child { color: var(--tea-gold-lt); }
-  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > p {
+  :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button > span:nth-child(2) > span + span { display: none; }
+  :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button > span:last-child { inline-size: auto; text-align: end; }
+  :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button[data-active='true'] > span:first-child > span,
+  :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button[data-active='true'] > span:nth-child(2) > span:first-child,
+  :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button[data-active='true'] > span:last-child { color: var(--tea-gold-lt); }
+  :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > p {
     padding-inline: 0; font-family: var(--font-display); font-size: var(--ledge-word); color: var(--tea-text-sec);
   }
 }
@@ -7423,7 +7433,7 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 }
 .tea-amounts__title + div { padding-inline: 0; }
 @media (max-width: 1023px) {
-  .commerce-dock[data-tea-product-order] [role='group'][aria-label='Amount'] > button[data-whole] {
+  :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button[data-whole] {
     outline-offset: 0; margin-inline: calc(-1 * var(--space-3)); padding-inline: var(--space-3);
     inline-size: calc(100% + 2 * var(--space-3));
   }
