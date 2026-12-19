@@ -29,6 +29,9 @@ import {
   C, F, ImmersiveRoot, ReadRoomBar, ReadRoomMasthead, useImmersiveChrome, useReveals, useReadingProgress,
   ProgressTrack, ACCENTS,
 } from '../read/immersive';
+import { READ_ROOMS, READ_ROOM_LABEL, readRoomCollapse } from '../read/readRoomFrame';
+
+const ROOM = READ_ROOMS.lessons;
 import { isArticleVisible, useIsReadOwner, useKnownReadOverrides } from '../read/publishGate';
 import type { ReadPublishOverrides } from '../read/articleLive';
 import { numberWord } from '../read/ReadIndex';
@@ -365,11 +368,7 @@ const ComingSoonPanel: React.FC<Omit<SoonPanelSpec, 'key'>> = ({ slot, placehold
 // The saturate rule is the homepage's own photo treatment ([&_img]:saturate-
 // [.85]), reapplied inline-style-fashion since these frames are built as
 // plain style objects rather than Tailwind classes. ────────────────────────
-const LESSONS_RESPONSIVE_STYLE = `
-  @media (max-width: 900px) {
-    .tj-craft-room { grid-template-columns: minmax(0,1fr) !important; gap: 48px !important; }
-    .tj-craft-rail { position: static !important; order: -1; }
-  }
+const LESSONS_RESPONSIVE_STYLE = `${readRoomCollapse('tj-craft-room', 'tj-craft-rail')}
   .tj-craft-photo img { filter: saturate(0.85); }
 `;
 
@@ -438,7 +437,7 @@ const LessonsIndex: React.FC = () => {
       <style>{LESSONS_RESPONSIVE_STYLE}</style>
 
       {/* NAV: same chrome as the Read index, no back arrow, no owner toggle */}
-      <ReadRoomBar room="Lessons" progress={progress} />
+      <ReadRoomBar room={ROOM.room} progress={progress} />
 
       <article style={{ position: 'relative', zIndex: 1 }}>
 
@@ -446,10 +445,10 @@ const LessonsIndex: React.FC = () => {
 
         {/* MASTHEAD */}
         <ReadRoomMasthead
-          eyebrow={<>Lessons · {eyebrowLabel.toLowerCase()}</>}
-          title="The Work"
-          italic="of Tea"
-          lede={<>Everything I wish someone had given me when I started. Take what you need.</>}
+          eyebrow={<>{ROOM.eyebrow} · {eyebrowLabel.toLowerCase()}</>}
+          title={ROOM.title}
+          italic={ROOM.italic}
+          lede={ROOM.lede}
         />
 
         {/* WORKSHOP: two-column index + cover rail */}
@@ -469,7 +468,7 @@ const LessonsIndex: React.FC = () => {
           {/* LEFT: CONTENTS INDEX */}
           <section>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 16, marginBottom: 8 }}>
-              <span style={{ fontFamily: F.ui, fontSize: 'var(--fs-ui-11)', fontWeight: 500, letterSpacing: '0.26em', textTransform: 'uppercase', color: C.dim }}>Contents</span>
+              <span style={READ_ROOM_LABEL}>Contents</span>
               <span style={{ flex: 1, height: '0.0625rem', background: 'rgb(var(--tj-read-gold-rgb) / 0.18)' }} />
               <span style={{ fontFamily: F.mono, fontSize: 'var(--fs-ui-11)', letterSpacing: '0.1em', color: C.dim }}>{piecesLabel}</span>
             </div>
@@ -485,8 +484,8 @@ const LessonsIndex: React.FC = () => {
 
           {/* RIGHT: COVER RAIL (sticky) */}
           <aside className="tj-craft-rail" style={{ position: 'sticky', top: 88, display: railCovers.length > 0 ? 'block' : 'none' }}>
-            <div style={{ fontFamily: F.ui, fontSize: 'var(--fs-ui-11)', fontWeight: 500, letterSpacing: '0.26em', textTransform: 'uppercase', color: C.dim, marginBottom: 18 }}>
-              Start here
+            <div style={{ ...READ_ROOM_LABEL, marginBottom: 18 }}>
+              {ROOM.rail}
             </div>
 
             {railCovers[0] && <LeadCover cover={railCovers[0]} />}

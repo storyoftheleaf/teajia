@@ -6,7 +6,7 @@ import { usePrivateQueryScope } from '../../admin/hooks/usePrivateQueryScope';
 import { API_URL, authedFetch } from '../../lib/api';
 import { canonicalYixingClay, TEAWARE_CLAY_CHOICES } from '../../wisdom/teawareClay';
 import { Button } from '../shared/Button';
-import { SectionSkeleton } from '../shared/SectionSkeleton';
+import { ShopRowsOutline } from '../shared/sectionOutlines';
 import { ProductDetailContent } from './AlcoveCard';
 import { ProductDetailPageContext } from './ProductDetailLayout';
 import { useStockGalleryPhotos } from './useStockGalleryPreviews';
@@ -186,7 +186,7 @@ function UnpublishedDetail({ product, onBack, onEdit, onSaved }: {
 }
 
 export default function UnpublishedShop({ products, pending, failed, onRetry, draftId, openDraft, onEdit }: Props) {
-  if (pending) return <SectionSkeleton variant="shop" />;
+  if (pending) return <ShopRowsOutline />;
   if (failed) return <div role="alert" className="mx-4 my-6 text-tea-text">
     <p>We couldn’t load the unpublished item.</p>
     <Button type="button" variant="secondary" size="sm" onClick={onRetry}>Try again</Button>

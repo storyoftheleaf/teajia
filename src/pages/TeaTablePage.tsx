@@ -27,6 +27,8 @@ import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from '../lib/siteMeta';
 import { useContributors } from '../hooks/useContributor';
 import { SitPiece, TastingPiece, quietLink } from '../components/teaTable/TablePieces';
 import { WhatThereIs } from '../components/teaTable/WhatThereIs';
+import { TeaTablePieceOutline } from '../components/shared/sectionOutlines';
+import { TEA_TABLE_FRONT } from '../lib/teaTable';
 
 // The Tea Table (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/tea-table.md; the rule is "The Tea Table" in
 // CLAUDE.md). What people chose to put on the table, newest first: sits their
@@ -202,8 +204,8 @@ export default function TeaTablePage() {
     <TeaSpaceRoot testId="tea-table-page" revealDeps={[pieces, rooms.length, people.length]} padNav>
       <div className="mx-auto max-w-3xl px-4 pt-10 md:px-6 lg:pt-16">
         <header>
-          <h1 className="font-display text-ui-48 leading-none text-tea-text">The Tea Table</h1>
-          <p className={`${TYPOGRAPHY_CLASSES.body} mt-3 text-tea-text-sec`}>What people made here, over tea.</p>
+          <h1 className="font-display text-ui-48 leading-none text-tea-text">{TEA_TABLE_FRONT.title}</h1>
+          <p className={`${TYPOGRAPHY_CLASSES.body} mt-3 text-tea-text-sec`}>{TEA_TABLE_FRONT.line}</p>
         </header>
 
         {questions && questionId ? <QuestionPage id={questionId} onBack={() => setQuestion(null)} /> : questions && asking ? (
@@ -220,7 +222,7 @@ export default function TeaTablePage() {
           ))}
         </div>}
 
-        {page.isPending && <p role="status" className="mt-8 text-ui-14 text-tea-text-sec">Opening the table…</p>}
+        {page.isPending && <div role="status" aria-label="Opening the table"><TeaTablePieceOutline /></div>}
         {view.state === 'failed' && <LoadFailed className="mt-8" sentence="Could not open the Tea Table." onRetry={view.retry} />}
         {data && data.held.length > 0 && (
           <section aria-label="Held at the top for now" data-testid="tea-table-held">

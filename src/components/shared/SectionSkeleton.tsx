@@ -6,7 +6,7 @@ import { TeaPageOutline } from './TeaPageOutline';
 import { ShimmerBar } from './ShimmerBar';
 
 interface SectionSkeletonProps {
-  variant?: 'grid' | 'list' | 'hero' | 'shop' | 'magazine' | 'page' | 'tea' | 'article';
+  variant?: 'grid' | 'list' | 'hero' | 'magazine' | 'page' | 'tea' | 'article';
 }
 
 /** A paragraph in outline: full lines and a short last one. */
@@ -75,23 +75,6 @@ const SkeletonCard: React.FC = () => (
   </div>
 );
 
-/** Shop product card skeleton, matches the list accordion layout */
-const ShopCardSkeleton: React.FC = () => (
-  <div className="flex items-center py-3 px-2 gap-3 border-b border-tea-border animate-pulse">
-    <div className="flex-1 min-w-0 flex flex-col gap-1.5">
-      <ShimmerBar className="h-5 w-2/5" />
-      <div className="flex items-center gap-2">
-        <ShimmerBar className="h-3 w-10" />
-        <ShimmerBar className="h-3 w-20" />
-      </div>
-    </div>
-    <div className="flex items-center gap-3 shrink-0">
-      <ShimmerBar className="h-4 w-14" />
-      <ShimmerBar className="h-5 w-5 rounded-full" />
-    </div>
-  </div>
-);
-
 /** Magazine article card skeleton, matches the 2-column grid card layout */
 const MagazineCardSkeleton: React.FC = () => (
   <div className="flex flex-col gap-2 animate-pulse">
@@ -145,26 +128,6 @@ export const SectionSkeleton: React.FC<SectionSkeletonProps> = ({ variant = 'gri
             </div>
             <ShimmerBar className="h-4 w-16 flex-shrink-0" />
           </div>
-        ))}
-      </motion.div>
-    );
-  }
-
-  if (variant === 'shop') {
-    return (
-      <motion.div
-        className="px-4 pt-4"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0, filter: 'blur(4px)' }}
-        transition={{ duration: 0.25 }}
-      >
-        <div className="flex items-center justify-between mb-4">
-          <ShimmerBar className="h-3 w-20" />
-        </div>
-        <ShimmerBar className="h-3 w-16 mb-2" />
-        {Array.from({ length: 6 }).map((_, i) => (
-          <ShopCardSkeleton key={i} />
         ))}
       </motion.div>
     );

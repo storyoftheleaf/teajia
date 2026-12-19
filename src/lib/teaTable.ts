@@ -14,6 +14,9 @@
 // open state sets it to 'true'.
 export const TEA_TABLE_OPEN = true;
 
+/** The Tea Table's own title and line, read by its page and its loading outline. */
+export const TEA_TABLE_FRONT = { title: 'The Tea Table', line: 'What people made here, over tea.' } as const;
+
 type Env = { TEA_TABLE_OPEN?: string } | null | undefined;
 
 /** Whether the Tea Table is open, on the site or in the worker. */

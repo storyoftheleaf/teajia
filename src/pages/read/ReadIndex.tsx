@@ -25,6 +25,9 @@ import {
   useReadingProgress, useImmersiveChrome, useReveals,
   ACCENTS,
 } from './immersive';
+import { READ_ROOMS, READ_ROOM_GRID, READ_ROOM_LABEL, readRoomCollapse } from './readRoomFrame';
+
+const ROOM = READ_ROOMS.stories;
 import { isArticleVisible, useIsReadOwner, useReadPublishState } from './publishGate';
 import type { ReadPublishOverrides } from './articleLive';
 
@@ -290,12 +293,7 @@ const DraftCard: React.FC<{ label: string; title: string; dek: string }> = ({ la
 
 // ── Responsive media query for the two-column room layout ────────────────────
 // Inline styles can't express media queries, so we inject a scoped <style> tag.
-const ROOM_RESPONSIVE_STYLE = `
-  @media (max-width: 900px) {
-    .tj-room { grid-template-columns: 1fr !important; gap: 48px !important; }
-    .tj-rail { position: static !important; order: -1; }
-  }
-`;
+const ROOM_RESPONSIVE_STYLE = readRoomCollapse('tj-room', 'tj-rail');
 
 // ── Main component ────────────────────────────────────────────────────────────
 const ReadIndex: React.FC = () => {
@@ -344,7 +342,7 @@ const ReadIndex: React.FC = () => {
       <style>{ROOM_RESPONSIVE_STYLE}</style>
 
       {/* NAV, index variant: no back arrow, no owner toggle */}
-      <ReadRoomBar room="The Art of Tea" progress={progress} />
+      <ReadRoomBar room={ROOM.room} progress={progress} />
 
       <article style={{ position: 'relative', zIndex: 1 }}>
 
@@ -352,30 +350,22 @@ const ReadIndex: React.FC = () => {
 
         {/* MASTHEAD */}
         <ReadRoomMasthead
-          eyebrow={<>A reading room · {piecesLabel.toLowerCase()}</>}
-          title="The Art"
-          italic="of Tea"
-          lede={<>Long, slow pieces on the people and patience behind the world&rsquo;s oldest drink. Sit. The kettle is on.</>}
+          eyebrow={<>{ROOM.eyebrow} · {piecesLabel.toLowerCase()}</>}
+          title={ROOM.title}
+          italic={ROOM.italic}
+          lede={ROOM.lede}
         />
 
         {/* READING ROOM: two-column index + cover rail */}
         <div
           className="tj-room"
           data-reveal
-          style={{
-            maxWidth: 1240,
-            margin: '0 auto',
-            padding: 'clamp(20px,3vw,40px) clamp(24px,5vw,56px) clamp(40px,6vw,80px)',
-            display: 'grid',
-            gridTemplateColumns: 'minmax(0,1.55fr) minmax(0,1fr)',
-            gap: 'clamp(36px,5vw,76px)',
-            alignItems: 'start',
-          }}
+          style={READ_ROOM_GRID}
         >
           {/* LEFT: CONTENTS INDEX */}
           <section>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 16, marginBottom: 8 }}>
-              <span style={{ fontFamily: F.ui, fontSize: 11, fontWeight: 500, letterSpacing: '0.26em', textTransform: 'uppercase', color: C.dim }}>Contents</span>
+              <span style={READ_ROOM_LABEL}>Contents</span>
               <span style={{ flex: 1, height: 1, background: 'rgb(var(--tj-read-gold-rgb) / 0.18)' }} />
               <span style={{ fontFamily: F.mono, fontSize: 11, letterSpacing: '0.1em', color: C.dim }}>{piecesLabel}</span>
             </div>
@@ -396,8 +386,8 @@ const ReadIndex: React.FC = () => {
               a visitor has no live featured pieces, the rail hides entirely so
               the page never shows a broken or empty feature. */}
           <aside className="tj-rail" style={{ position: 'sticky', top: 88, display: (placedStory || canSee('/read/porcelain-and-tea') || canSee('/read/legend') || canSee('/read/tea-house')) ? 'block' : 'none' }}>
-            <div style={{ fontFamily: F.ui, fontSize: 11, fontWeight: 500, letterSpacing: '0.26em', textTransform: 'uppercase', color: C.dim, marginBottom: 18 }}>
-              This issue
+            <div style={{ ...READ_ROOM_LABEL, marginBottom: 18 }}>
+              {ROOM.rail}
             </div>
 
             {placedStory && <Link to={`/article/${encodeURIComponent(placedStory.slug)}`}

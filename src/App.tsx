@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect, useRef, useCallback, Suspense } from 'react';
 import { googleSignInWasStartedHere } from './lib/googleSignInNonce';
 import { PageOutline, TeaOutline, ArticleOutline } from './components/shared/SectionSkeleton';
+import { LessonsOutline, OfferingsOutline, ReadStoriesOutline, ShopOutline, TeaTableOutline } from './components/shared/sectionOutlines';
 import { lazyPreload, lazyWithRetry } from './lib/lazyWithRetry';
 import { installIntentPreload, registerRoutePreloads } from './lib/routePreload';
 import { teaTableOpen } from './lib/teaTable'; import { favouritesOpen } from './lib/favouritesOpen';
@@ -16,7 +17,7 @@ const LibraryPreviewAuthorize = lazyWithRetry(() => import('./pages/LibraryPrevi
 const AdminApp = lazyPreload(() => import('./admin/AdminApp'), PageOutline);
 const MediaViewer = lazyWithRetry(() => import('./components/MediaViewer').then(m => ({ default: m.MediaViewer })));
 const Reader = lazyWithRetry(() => import('./components/Reader').then(m => ({ default: m.Reader })));
-const Shop = lazyPreload(() => import('./components/Shop').then(m => ({ default: m.Shop })), PageOutline);
+const Shop = lazyPreload(() => import('./components/Shop').then(m => ({ default: m.Shop })), ShopOutline);
 // The real product page for cold loads of /shop/product/:id. Grid taps open
 // the same URL as a modal over the shop instead (background-location routing).
 const ProductPage = lazyPreload(() => import('./pages/ProductPage'), TeaOutline);
@@ -78,7 +79,7 @@ const PrivateSubjectPhotos = lazyWithRetry(() => import('./components/events/Pri
 const MemberSitPage = lazyWithRetry(() => import('./pages/MemberSitPage').then(module => ({ default: module.MemberSitPage })));
 const MemberSitInvitePage = lazyWithRetry(() => import('./pages/MemberSitPage').then(module => ({ default: module.MemberSitInvitePage })));
 const EventRecapPage = lazyWithRetry(() => import('./pages/EventRecapPage'));
-const TeaTablePage = lazyPreload(() => import('./pages/TeaTablePage'), PageOutline);
+const TeaTablePage = lazyPreload(() => import('./pages/TeaTablePage'), TeaTableOutline);
 const GuestManagement = lazyWithRetry(() => import('./components/events/GuestManagement'));
 const ResetPasswordPage = lazyWithRetry(() => import('./pages/ResetPasswordPage'));
 const OrderStatusPage = lazyWithRetry(() => import('./pages/OrderStatusPage'));
@@ -134,12 +135,12 @@ const TeaTagScanPage = lazyWithRetry(() => import('./pages/TeaTagScanPage'));
 const ShelfPage = lazyWithRetry(() => import('./pages/ShelfPage'));
 const EventsPage = lazyWithRetry(() => import('./pages/EventsPage'));
 const ForYourSpacePage = lazyWithRetry(() => import('./pages/ForYourSpacePage'));
-const StartHerePage = lazyWithRetry(() => import('./pages/StartHerePage'));
+const StartHerePage = lazyPreload(() => import('./pages/StartHerePage'), OfferingsOutline);
 const DiscoverPage = lazyWithRetry(() => import('./pages/DiscoverPage'));
 const ArticlePage = lazyWithRetry(() => import('./pages/ArticlePage'));
 const ImmersiveArticlePage = lazyWithRetry(() => import('./pages/ImmersiveArticlePage'));
 // Immersive long-reads (espresso + gold scrolling articles) for the Read section.
-const ReadIndex = lazyPreload(() => import('./pages/read/ReadIndex'), PageOutline);
+const ReadIndex = lazyPreload(() => import('./pages/read/ReadIndex'), ReadStoriesOutline);
 const LeafToLiquor = lazyWithRetry(() => import('./pages/read/LeafToLiquor'));
 const RockRemembers = lazyWithRetry(() => import('./pages/read/RockRemembers'));
 const EarthWaterFire = lazyWithRetry(() => import('./pages/read/EarthWaterFire'));
@@ -172,7 +173,7 @@ const WisdomHomePage = import.meta.env.MODE === 'tea-reference-preview'
 const GlossaryPage = lazyWithRetry(() => import('./pages/wisdom/GlossaryPage'));
 const ChipKindPage = lazyWithRetry(() => import('./pages/wisdom/ChipKindPage'));
 const CraftMoved = lazyWithRetry(() => import('./pages/CraftMoved'));
-const LessonsHub = lazyPreload(() => import('./pages/lessons/LessonsHub'), PageOutline);
+const LessonsHub = lazyPreload(() => import('./pages/lessons/LessonsHub'), LessonsOutline);
 const CultivarIndexPage = lazyWithRetry(() => import('./pages/wisdom/CultivarIndexPage'));
 const CultivarPage = lazyWithRetry(() => import('./pages/wisdom/CultivarPage'));
 const ProducerIndexPage = lazyWithRetry(() => import('./pages/wisdom/ProducerIndexPage'));
@@ -333,7 +334,7 @@ const AppContent = () => {
     const off = registerRoutePreloads([
       ['/shop', Shop, true], ['/shop/product', ProductPage], ['/read', ReadIndex, true],
       ['/read/lessons', LessonsHub], ['/wisdom', WisdomHomePage, true], ['/tea-houses', TeaHousesOverviewPage, true],
-      ['/tea-table', TeaTablePage], ...YOUR_TABLE_PATHS.map(path => [path, AccountPanel, true] as const), ['/advise', AdvisePage], ['/admin', AdminApp],
+      ['/tea-table', TeaTablePage, true], [OFFERINGS_PATH, StartHerePage, true], ...YOUR_TABLE_PATHS.map(path => [path, AccountPanel, true] as const), ['/advise', AdvisePage], ['/admin', AdminApp],
     ]);
     const stop = installIntentPreload();
     return () => { off(); stop(); };
@@ -1039,7 +1040,7 @@ const AppContent = () => {
                 } />
                 {/* Immersive long-reads, espresso + gold scrolling articles for the Read section. */}
                 <Route path="/read" element={
-                  <ErrorBoundary><Suspense fallback={<PageOutline />}><ReadIndex /></Suspense></ErrorBoundary>
+                  <ErrorBoundary><Suspense fallback={<ReadStoriesOutline />}><ReadIndex /></Suspense></ErrorBoundary>
                 } />
                 <Route path="/read/leaf-to-liquor" element={
                   <ErrorBoundary><Suspense fallback={<ArticleOutline />}><LeafToLiquor /></Suspense></ErrorBoundary>
@@ -1125,7 +1126,7 @@ const AppContent = () => {
                     (Adrian, 2026-11-27). Old Craft addresses land where each
                     piece went (src/pages/CraftMoved.tsx). */}
                 <Route path="/read/lessons" element={
-                  <ErrorBoundary><Suspense fallback={<PageOutline />}>
+                  <ErrorBoundary><Suspense fallback={<LessonsOutline />}>
                     <LessonsHub />
                   </Suspense></ErrorBoundary>
                 } />
@@ -1134,7 +1135,7 @@ const AppContent = () => {
                 <Route path="/learn" element={<Navigate to="/read/lessons" replace />} />
                 <Route path="/shop" element={
                   <ErrorBoundary>
-                    <Suspense fallback={<PageOutline />}>
+                    <Suspense fallback={<ShopOutline />}>
                       <div className="w-full">
                         <Shop key={shopOpening} teaInventory={teaInventory} teawareInventory={teawareInventory} onAddToCart={handleAddToCart} cartItemCount={cart.length} onCartClick={handleOpenCart} onAccountClick={handleOpenAccount} isLoading={inventoryLoading} isError={inventoryError} error={inventoryErrorObj} onRetry={refetchInventory} modalLocation={location} />
                       </div>
@@ -1172,7 +1173,7 @@ const AppContent = () => {
                 <Route path="/start" element={<Navigate to={{ pathname: OFFERINGS_PATH, search: location.search }} replace />} />
                 <Route path={OFFERINGS_PATH} element={
                   <ErrorBoundary>
-                    <Suspense fallback={<PageOutline />}>
+                    <Suspense fallback={<OfferingsOutline />}>
                       <StartHerePage />
                     </Suspense>
                   </ErrorBoundary>
@@ -1310,7 +1311,7 @@ const AppContent = () => {
                   {WisdomPilotPreview && <Route path="/preview/wisdom-pilot/*" element={<ErrorBoundary><Suspense fallback={null}><WisdomPilotPreview /></Suspense></ErrorBoundary>} />}
                 </>)}
                 <Route path="/events" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><EventsPage /></Suspense></ErrorBoundary>} />
-                {teaTableOpen() && <Route path="/tea-table" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><TeaTablePage /></Suspense></ErrorBoundary>} />}
+                {teaTableOpen() && <Route path="/tea-table" element={<ErrorBoundary><Suspense fallback={<TeaTableOutline />}><TeaTablePage /></Suspense></ErrorBoundary>} />}
                 <Route path="/tea-feed" element={<Navigate to={teaTableOpen() ? '/tea-table' : '/'} replace />} />
                 <Route path="/event/:slug" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><EventLanding onAddToCart={handleAddToCart} /></Suspense></ErrorBoundary>} />
                 <Route path="/sits/casual/:slug" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><CasualSitRecapPage /></Suspense></ErrorBoundary>} />
