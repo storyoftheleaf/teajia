@@ -2857,6 +2857,11 @@
 
 .stock-layout-actions button:focus-visible, .stock-tea-open:focus-visible { outline:1px solid var(--tea-gold); outline-offset:2px; }
 
+/* In the top bar, Cards / Table read as small words beside Edit and Add (Adrian, 2026-12-18). */
+.stock-view .stock-layout-actions.stock-layout-top { gap:var(--space-2); padding:0; background:none; }
+.stock-view .stock-layout-actions.stock-layout-top button { min-height:var(--tap-min); height:auto; padding:0 var(--space-1); border-radius:0; background:none; font-family:var(--font-mono); font-size:var(--fs-ui-11); text-transform:uppercase; letter-spacing:0.08em; color:var(--tea-text-dim); }
+.stock-view .stock-layout-actions.stock-layout-top button[aria-pressed='true'] { color:var(--tea-text); background:none; }
+
 .stock-card-sections { display:grid; gap:16px; padding:8px 12px 28px; }
 
 .stock-card-section-heading { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:4px 12px; padding:3px 2px 6px; border-bottom:1px solid var(--tea-border); }
@@ -3276,5 +3281,22 @@ tr[draggable="true"]:active { cursor:grabbing; }
 .stock-tea-rail-act svg { color:var(--tea-gold); }
 .stock-tea-rail-act:hover { border-color:var(--tea-gold); color:var(--tea-text); }
 .stock-tea-rail-right { display:flex; flex-direction:column; align-items:flex-end; min-inline-size:0; }
+/* Values typed over in place: the input wears the line's own type (Adrian, 2026-12-18). */
+.stock-tea-rail-name, .stock-tea-rail-sub { display:flex; align-items:baseline; gap:var(--space-2); }
+.stock-tea-rail .stock-tea-rail-edit { font:inherit; color:inherit; line-height:inherit; }
+.stock-tea-rail-money { display:inline-flex; align-items:baseline; justify-content:flex-end; gap:var(--space-1); max-inline-size:calc(var(--space-12) * 3); font-family:var(--font-display); font-size:var(--fs-ui-19); color:var(--tea-text); font-variant-numeric:lining-nums tabular-nums; }
+.stock-tea-rail-money .stock-tea-rail-edit { text-align:right; }
+.stock-tea-rail-select { appearance:none; background:transparent; border:0; color:inherit; font:inherit; font-size:var(--fs-ui-16); text-align:right; cursor:pointer; min-height:var(--tap-min); }
+.stock-tea-rail-select option { background:var(--tea-surface); color:var(--tea-text); }
+.stock-rail-order { display:grid; gap:var(--space-2); padding:var(--space-3) 0; border-block:1px solid var(--tea-border); }
+.stock-rail-order-amounts { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:var(--space-1); }
+.stock-rail-order-amounts button { display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:var(--tap-min); padding:var(--space-1); border:1px solid var(--tea-border); border-radius:var(--radius-md); font-size:var(--fs-ui-12); color:var(--tea-text-sec); font-variant-numeric:lining-nums tabular-nums; }
+.stock-rail-order-amounts button[aria-pressed='true'] { border-color:var(--tea-gold); color:var(--tea-text); }
+.stock-rail-order-invoices { display:grid; gap:var(--space-1); }
+.stock-rail-order-invoices > button { display:flex; align-items:center; gap:var(--space-3); min-height:var(--tap-min); padding:0 var(--space-2); border-radius:var(--radius-md); background:var(--tea-elevated); font-size:var(--fs-ui-13); color:var(--tea-text); text-align:left; font-variant-numeric:lining-nums tabular-nums; }
+.stock-rail-order-invoices > button:hover { color:var(--tea-gold); }
+.stock-rail-order-new { display:flex; align-items:center; gap:var(--space-2); }
+.stock-rail-order-new input { flex:1; min-inline-size:0; min-height:var(--tap-min); background:transparent; border:0; border-bottom:1px solid var(--tea-border); color:var(--tea-text); font-size:var(--fs-ui-13); outline:none; }
+.stock-rail-order-new input:focus { border-bottom-color:var(--tea-gold); }
 .stock-tea-rail-note { font-size:var(--fs-ui-12); color:var(--tea-text-sec); font-variant-numeric:lining-nums tabular-nums; }
 .stock-tea-rail-recent { margin-block-start:var(--space-4); }
