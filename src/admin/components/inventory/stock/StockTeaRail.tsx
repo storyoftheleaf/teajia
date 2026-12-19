@@ -3,7 +3,7 @@ import { useState, type MouseEvent, type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Button } from '../../../../components/shared/Button';
 import { TeaCup } from '../../../../components/TeaCupIcon';
-import { TeaPlaceSwitch, type PlaceWrite } from '../TeaPlace';
+import { TeaPlaceSwitch, countedOn, type PlaceWrite } from '../TeaPlace';
 import { CountFreshness } from '../CountFreshness';
 import { WrittenMark } from '../WrittenMark';
 import { HouseNameField, moneyMark } from '../phone/SampleDecide';
@@ -43,8 +43,6 @@ export function StockTeaRail({ tea, back, supplierCode, order, onOpen, onClose, 
   onPhoto?: (tea: Product) => void;
   onRecount?: (tea: Product, from: HTMLElement) => void;
   onTaste?: (tea: Product) => void;
-  /** The quick invoice, with this tea on it. */
-  onInvoice?: () => void;
   /** The share sheet, with this tea in it. */
   onShare?: () => void;
   onWrite: (id: string, field: keyof Product, value: unknown) => Promise<void>;
@@ -66,7 +64,7 @@ export function StockTeaRail({ tea, back, supplierCode, order, onOpen, onClose, 
   const [side, setSide] = useStepParam('side');
   const deep = side === 'deep';
   // Last counted, in words: no stock history here (Adrian, 2026-12-19: "We can just have a simple last counted").
-  const counted = tea.stockVerifiedAt ? `Counted ${new Date(tea.stockVerifiedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}` : 'Never counted';
+  const counted = tea.stockVerifiedAt ? `Counted ${countedOn(tea.stockVerifiedAt)}` : 'Never counted';
   // Every value shown here is typed over in place (Adrian, 2026-12-18: "All the things that are displaying should be editable").
   const save = (field: keyof Product) => (value: unknown) => onWrite(tea.id, field, value);
   const edit = (field: keyof Product, value: string | number | null | undefined, label: string, type: 'text' | 'number' = 'text', placeholder = '') =>
@@ -105,8 +103,8 @@ export function StockTeaRail({ tea, back, supplierCode, order, onOpen, onClose, 
     <h2 className="stock-tea-rail-name"><span className="min-w-0 flex-1">{edit('productName', tea.productName, 'Name')}</span> <WrittenMark product={tea} /></h2>
 
     <div role="group" aria-label="Quick or deep" className="stock-group-switch stock-group-switch-rail stock-tea-rail-side">
-      <Button variant="plain" type="button" aria-pressed={!deep} onClick={() => setSide(null)}>Quick</Button>
-      <Button variant="plain" type="button" aria-pressed={deep} onClick={() => setSide('deep')}>Deep</Button>
+      <Button variant="plain" type="button" className="tap-target" aria-pressed={!deep} onClick={() => setSide(null)}>Quick</Button>
+      <Button variant="plain" type="button" className="tap-target" aria-pressed={deep} onClick={() => setSide('deep')}>Deep</Button>
     </div>
 
     {deep ? <>

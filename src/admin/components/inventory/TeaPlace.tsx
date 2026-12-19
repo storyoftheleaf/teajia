@@ -54,7 +54,7 @@ export function needsCountBeforePublishing(product: Pick<Product, 'type' | 'stoc
   return product.type !== 'Teaware' && !product.stockVerifiedAt && teaPlace(product) === 'shop';
 }
 
-function countedOn(at: string): string {
+export function countedOn(at: string): string {
   const d = new Date(at);
   return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 }
