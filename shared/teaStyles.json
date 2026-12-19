@@ -1,0 +1,177 @@
+[
+  {
+    "id": "anhua-dark",
+    "parent": "dark",
+    "word": "Anhua dark tea",
+    "names": [
+      "Anhua dark tea"
+    ],
+    "nativeName": "安化黑茶"
+  },
+  {
+    "id": "dancong",
+    "parent": "oolong",
+    "word": "Dancong",
+    "names": [
+      "Phoenix Dancong",
+      "dancong",
+      "Zhi Lan Xiang",
+      "Ya Shi Xiang",
+      "Mi Lan Xiang"
+    ],
+    "nativeName": "凤凰单丛"
+  },
+  {
+    "id": "dian-hong",
+    "parent": "red",
+    "word": "Dian Hong",
+    "names": [
+      "Dian Hong",
+      "Yunnan red"
+    ],
+    "nativeName": "滇红"
+  },
+  {
+    "id": "fujian-white",
+    "parent": "white",
+    "word": "Fujian white",
+    "names": [
+      "Fujian white"
+    ],
+    "nativeName": "福建白茶"
+  },
+  {
+    "id": "gaba",
+    "parent": "oolong",
+    "word": "GABA",
+    "names": [
+      "GABA oolong",
+      "gaba"
+    ],
+    "nativeName": "佳葉龍茶"
+  },
+  {
+    "id": "lapsang",
+    "parent": "red",
+    "word": "Lapsang",
+    "names": [
+      "Lapsang Souchong",
+      "Zhengshan Xiaozhong",
+      "lapsang"
+    ],
+    "nativeName": "正山小种"
+  },
+  {
+    "id": "liu-an",
+    "parent": "dark",
+    "word": "Liu An",
+    "names": [
+      "Liu An"
+    ],
+    "nativeName": "六安篓茶"
+  },
+  {
+    "id": "liu-bao",
+    "parent": "dark",
+    "word": "Liu Bao",
+    "names": [
+      "Liu Bao"
+    ],
+    "nativeName": "六堡茶"
+  },
+  {
+    "id": "shai-hong",
+    "parent": "red",
+    "word": "Shai Hong",
+    "names": [
+      "Shai Hong",
+      "sun-dried red"
+    ],
+    "nativeName": "晒红"
+  },
+  {
+    "id": "sheng",
+    "parent": "puer",
+    "word": "Sheng",
+    "names": [
+      "Sheng Pu’er",
+      "sheng"
+    ],
+    "nativeName": "生普洱"
+  },
+  {
+    "id": "shou",
+    "parent": "puer",
+    "word": "Shou",
+    "names": [
+      "Shou",
+      "ripe pu’er",
+      "shou"
+    ],
+    "nativeName": "熟普洱"
+  },
+  {
+    "id": "sichuan-dark",
+    "parent": "dark",
+    "word": "Sichuan border tea",
+    "names": [
+      "Sichuan border tea"
+    ],
+    "nativeName": "南路边茶"
+  },
+  {
+    "id": "taiwan-oolong",
+    "parent": "oolong",
+    "word": "Taiwan oolong",
+    "names": [
+      "Taiwan oolong",
+      "Dong Ding",
+      "Baozhong",
+      "Oriental Beauty"
+    ],
+    "nativeName": "台灣烏龍茶"
+  },
+  {
+    "id": "tea-heads",
+    "parent": "puer",
+    "word": "Tea heads",
+    "names": [
+      "Tea heads"
+    ],
+    "nativeName": "老茶头"
+  },
+  {
+    "id": "tieguanyin",
+    "parent": "oolong",
+    "word": "Tieguanyin",
+    "names": [
+      "Tieguanyin",
+      "tieguanyin"
+    ],
+    "nativeName": "铁观音"
+  },
+  {
+    "id": "yancha",
+    "parent": "oolong",
+    "word": "Yancha",
+    "names": [
+      "Wuyi rock tea",
+      "yancha",
+      "Da Hong Pao",
+      "Rougui",
+      "Shui Xian",
+      "Zhuangyuan Hong"
+    ],
+    "nativeName": "武夷岩茶"
+  },
+  {
+    "id": "yunnan-white",
+    "parent": "white",
+    "word": "Yunnan white",
+    "names": [
+      "Yunnan white",
+      "Moonlight White"
+    ],
+    "nativeName": "云南白茶"
+  }
+]

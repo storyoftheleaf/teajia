@@ -3889,6 +3889,23 @@ body:has(.commerce-dock) .site-footer {
    The corner is 16px rather than the bar's 26px because this band is a single
    short row rather than a control strip; a full pill on a 56px-tall object
    turns the ends into semicircles and pushes the text off centre. */
+/* The shop's top bar runs edge to edge of the page, whatever shelf is open, so it
+   never changes width or moves when Tea, Teaware or Kept is tapped (Adrian,
+   2026-12-19). Its words sit in the page's own 1400px column and gutter. The
+   shelves sit centred in the page, so half the page width either side of the
+   parent's centre is the page's edge. */
+.shop-bar-bleed {
+  --bleed-side: 0px;
+  --bleed-pad: 1rem;
+  --bleed-w: calc(100vw - var(--bleed-side));
+  width: var(--bleed-w);
+  max-width: none;
+  margin-inline: calc(50% - var(--bleed-w) / 2);
+  padding-inline: calc(max(0px, (var(--bleed-w) - 2 * var(--bleed-pad) - 1400px) / 2) + var(--bleed-pad));
+}
+@media (min-width: 768px) { .shop-bar-bleed { --bleed-pad: 1.5rem; } }
+@media (min-width: 1024px) { .shop-bar-bleed { --bleed-side: var(--teajia-sidebar-w, 0px); --bleed-pad: 2.5rem; } }
+
 /* Adrian, 2026-12-19: "you're adding it too high up... look at what the cart
    looks like on the other areas". On a phone the band now stands exactly where
    a tea page's order bar stands, one small gap above the navigation, in that
