@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { BookOpen, Check, Pencil, Plus } from 'lucide-react';
+import { Check, Pencil, Plus } from 'lucide-react';
 import { BottomSheet } from '../../../components/shared/BottomSheet';
 import { AnchoredMenu } from '../../../components/shared/AnchoredMenu';
 import { useIsWide } from '../../../hooks/useIsWide';
@@ -34,7 +34,8 @@ export const CollectionPill: React.FC<CollectionPillProps> = ({ productId }) => 
     enabled: !!productId,
   });
   const names = (inCollections ?? []).filter(c => c.status !== 'archived').map(c => c.title);
-  const label = names.length === 0 ? 'Collection' : names.length === 1 ? names[0] : `In ${names.length}`;
+  // The names as words, like every other line on a tea (Adrian, 2026-12-19: "names as words"; the icon pill read as odd).
+  const label = names.length ? names.join(' · ') : 'Add';
 
   const button = (props: { ref?: React.Ref<HTMLButtonElement>; onClick: () => void }) => (
     <button
@@ -43,11 +44,10 @@ export const CollectionPill: React.FC<CollectionPillProps> = ({ productId }) => 
       onClick={props.onClick}
       aria-haspopup="menu"
       aria-expanded={open}
-      title={names.length ? names.join(', ') : 'Add to a collection'}
-      className={`admin-pill ${names.length ? 'admin-pill-on' : ''} tap-target`}
+      aria-label={names.length ? `Collections: ${names.join(', ')}` : 'Add to a collection'}
+      className="tap-target min-w-0 text-right font-display text-ui-17 text-tea-text transition-colors hover:text-tea-gold"
     >
-      <BookOpen size={10} className={names.length ? 'text-tea-gold' : ''} aria-hidden="true" />
-      <span className="max-w-[140px] truncate">{label}</span>
+      {label}
     </button>
   );
 
