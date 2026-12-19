@@ -3339,8 +3339,8 @@ tr[draggable="true"]:active { cursor:grabbing; }
    colour on hover (Adrian, 2026-12-19: "10 but tint it so it looks more classy"). */
 .stock-rooms [data-stock-group]>.stock-group-head:has(>.stock-group-face) { padding-left:0; }
 .stock-rooms [data-stock-group] .stock-group-face { align-self:stretch; }
-.stock-rooms [data-stock-group] .stock-group-face>button { min-height:0; height:100%; padding:0; border-radius:0; }
-.stock-rooms [data-stock-group] .stock-group-face>button>span { position:relative; width:calc(var(--space-1) * 12); height:100%; border:0; border-radius:0; background:rgb(var(--tea-sunken-rgb)); }
+.stock-rooms [data-stock-group] .stock-group-face>button { min-height:0; block-size:100%; padding:0; border-radius:0; }
+.stock-rooms [data-stock-group] .stock-group-face>button>span { position:relative; width:calc(var(--space-1) * 12); block-size:100%; border:0; border-radius:0; background:rgb(var(--tea-sunken-rgb)); }
 .stock-rooms [data-stock-group][data-collapsed="true"] .stock-group-face { margin-block:calc(var(--space-2) * -1); }
 .stock-rooms [data-stock-group][data-collapsed="true"] .stock-group-face>button>span { height:calc(100% + var(--space-2) * 2); }
 .stock-rooms [data-stock-group] .stock-group-face img { filter:grayscale(.45) sepia(.3) brightness(.8) contrast(1.05); transition:filter var(--dur-standard) var(--ease-default); }
