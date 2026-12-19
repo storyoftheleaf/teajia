@@ -149,13 +149,16 @@ async function chooseMovement(page: Page, label: string) {
   await page.getByRole('group', { name: 'Movement type' }).getByRole('button', { name: act, exact: true }).click();
   if (why) await page.getByRole('group', { name: 'Why' }).getByRole('button', { name: why, exact: true }).click();
 }
+// A tea opens in the left rail (PR 1143), not a dialog on the right.
+const teaRail = (page: Page) => page.getByRole('complementary', { name: 'Cloud Oolong: quick details' });
+const closeRail = (page: Page) => teaRail(page).getByRole('button', { name: 'Close', exact: true }).click();
 const record = (page: Page) => page.getByRole('dialog', { name: /^Change stock/ }).locator('button[type="submit"]');
 
 test.skip(({ isMobile }) => isMobile, 'Drives the laptop ledger; the phone Stock cards are covered in stock-reference.spec.ts');
 
 test.beforeEach(async ({ page }) => {
   await install(page);
-  await page.goto('/admin/stock');
+  await page.goto('/admin/stock?fold=-');
   await expect(page.getByText('Cloud Oolong')).toBeVisible({ timeout: 15_000 });
 });
 
@@ -170,14 +173,14 @@ test('only the rendered product-name words open the editor', async ({ page }) =>
   expect(linkBox!.width).toBeLessThan(cellBox!.width - 12);
 
   await nameCell.click({ position: { x: cellBox!.width - 4, y: 8 } });
-  // A plain click on the row opens the tea's room on the right (Rooms, 2026-11-25),
+  // A plain click on the row opens the tea in the left rail (PR 1143),
   // never the link's own target; selecting is Cmd/Ctrl-click.
-  await expect(page.getByRole('dialog', { name: 'Cloud Oolong' })).toBeVisible();
-  await page.getByRole('button', { name: 'Close product panel' }).click();
-  await expect(page.getByRole('dialog', { name: 'Cloud Oolong' })).toHaveCount(0);
+  await expect(teaRail(page)).toBeVisible();
+  await closeRail(page);
+  await expect(teaRail(page)).toHaveCount(0);
 
   await nameLink.click();
-  await expect(page.getByRole('dialog', { name: 'Cloud Oolong' })).toBeVisible();
+  await expect(teaRail(page)).toBeVisible();
 });
 
 test('opening the product editor keeps the stock row typography and density unchanged', async ({ page }) => {
@@ -198,7 +201,7 @@ test('opening the product editor keeps the stock row typography and density unch
 
   const before = await readMetrics();
   await nameLink.click();
-  await expect(page.getByRole('dialog', { name: 'Cloud Oolong' })).toBeVisible();
+  await expect(teaRail(page)).toBeVisible();
   await expect.poll(readMetrics).toEqual(before);
 });
 
@@ -231,11 +234,11 @@ test('the usable stock button opens adjustment while cell padding opens the row 
 
   await stockCell.click({ position: { x: 4, y: cellBox!.height / 2 } });
   await expect(page.getByRole('dialog', { name: 'Change stock: Cloud Oolong' })).toHaveCount(0);
-  // A plain click on the row opens the tea's room on the right (Rooms, 2026-11-25),
+  // A plain click on the row opens the tea in the left rail (PR 1143),
   // never the link's own target; selecting is Cmd/Ctrl-click.
-  await expect(page.getByRole('dialog', { name: 'Cloud Oolong' })).toBeVisible();
-  await page.getByRole('button', { name: 'Close product panel' }).click();
-  await expect(page.getByRole('dialog', { name: 'Cloud Oolong' })).toHaveCount(0);
+  await expect(teaRail(page)).toBeVisible();
+  await closeRail(page);
+  await expect(teaRail(page)).toHaveCount(0);
 
   await stockLink.click();
   await expect(page.getByRole('dialog', { name: 'Change stock: Cloud Oolong' })).toBeVisible();
@@ -243,8 +246,10 @@ test('the usable stock button opens adjustment while cell padding opens the row 
 
 test('only the rendered supplier words open the supplier sheet, and its stock link opens a closeable source panel without leaving Stock', async ({ page }) => {
   // Grouped by supplier, the name heads its box and the rows carry no Source column; by Type each row names its supplier.
-  const groupSwitch = page.getByRole('group', { name: 'Group teas by' });
-  if (await groupSwitch.count()) await groupSwitch.first().getByRole('button', { name: 'Type', exact: true }).click();
+  await page.evaluate(async () => {
+    const { useAppStore } = await import('/src/lib/store.ts');
+    useAppStore.getState().setInventoryGroupBy('type');
+  });
   const row = page.locator('tr[data-product-id="tea-1"]');
   const sourceLink = row.getByRole('button', { name: 'Open supplier Cloud Mountain' });
   const sourceCell = sourceLink.locator('xpath=..');
@@ -256,11 +261,11 @@ test('only the rendered supplier words open the supplier sheet, and its stock li
 
   await sourceCell.click({ position: { x: cellBox!.width - 4, y: cellBox!.height / 2 } });
   await expect(page.getByRole('dialog', { name: 'Source: Cloud Mountain' })).toHaveCount(0);
-  // A plain click on the row opens the tea's room on the right (Rooms, 2026-11-25),
+  // A plain click on the row opens the tea in the left rail (PR 1143),
   // never the link's own target; selecting is Cmd/Ctrl-click.
-  await expect(page.getByRole('dialog', { name: 'Cloud Oolong' })).toBeVisible();
-  await page.getByRole('button', { name: 'Close product panel' }).click();
-  await expect(page.getByRole('dialog', { name: 'Cloud Oolong' })).toHaveCount(0);
+  await expect(teaRail(page)).toBeVisible();
+  await closeRail(page);
+  await expect(teaRail(page)).toHaveCount(0);
 
   await sourceLink.click();
   await expect(page.getByTestId('supplier-sheet')).toBeVisible();
@@ -274,12 +279,12 @@ test('only the rendered supplier words open the supplier sheet, and its stock li
 
 test('the tea name and selection-rail Edit both open the full product editor', async ({ page }) => {
   await page.getByRole('button', { name: 'Open Cloud Oolong editor' }).click();
-  await expect(page.getByRole('dialog', { name: 'Cloud Oolong' })).toBeVisible();
+  await expect(teaRail(page)).toBeVisible();
 
-  await page.getByRole('button', { name: 'Close product panel' }).click();
+  await closeRail(page);
   await page.locator('tr[data-product-id="tea-1"]').dispatchEvent('click', { metaKey: true });
   await page.getByRole('toolbar', { name: 'Selection actions' }).getByRole('button', { name: 'Edit', exact: true }).click();
-  await expect(page.getByRole('dialog', { name: 'Cloud Oolong' })).toBeVisible();
+  await expect(teaRail(page)).toBeVisible();
 });
 
 test('normal stock interaction opens explicit movement actions and previews before/after', async ({ page }) => {
@@ -313,7 +318,8 @@ test('stock adjustment opens as a compact task with the note line and the latest
 
   expect(box).not.toBeNull();
   expect(viewport).not.toBeNull();
-  expect(box!.height).toBeLessThan(viewport!.height - 80);
+  // The wide two-column panel (PR 1119) is at most 640px tall and always leaves the page around it.
+  expect(box!.height).toBeLessThanOrEqual(Math.min(640, viewport!.height - 48));
   expect(box!.width).toBeLessThanOrEqual(viewport!.width - 24);
   await expect(dialog.getByRole('group', { name: 'Movement type' })).toBeVisible();
   // One note line; the reference only for what came in; the latest few changes beside, the whole ledger behind All history.
@@ -450,7 +456,8 @@ test('quick edit opens Recount and full product edit opens movements without abs
   await page.getByRole('button', { name: 'Close stock movement' }).click();
 
   await page.getByRole('button', { name: 'Open Cloud Oolong editor' }).click();
-  await page.locator('[role="dialog"][aria-hidden="false"]').getByRole('button', { name: 'Change stock for Cloud Oolong' }).click();
+  // The tea opens in the left rail (PR 1143); its stock number opens Change stock.
+  await page.getByRole('complementary', { name: 'Cloud Oolong: quick details' }).getByRole('button', { name: /^88 g/ }).click();
   await expect(page.getByRole('dialog', { name: 'Change stock: Cloud Oolong' })).toBeVisible();
   expect(absoluteStockWrites).toHaveLength(0);
 });

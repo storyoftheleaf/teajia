@@ -4,7 +4,7 @@ import { Button } from '../../../../components/shared/Button';
 import type { Product } from '../../../types';
 import { PREPARATION_NEED_LABELS, deriveInventoryStage, preparationNeed, type IncomingInventorySummary } from '../domain';
 import { STOCK_GROUP_SWITCH } from '../config';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { withParam } from '../helpers';
 import { teaPlace } from '../TeaPlace';
 import { isLow, isUnchecked } from '../phone/groupStock';
@@ -23,7 +23,7 @@ export { RoomShelfTools } from './RoomTabs';
 
 /** Supplier · Type · Stage, three words beside the filters. Choosing the open
  *  one again goes back to Supplier, the page's starting point. */
-export function StockGroupSwitch({ value, onChange, placement }: { value: string; onChange: (value: string) => void; placement: 'bar' | 'line' | 'rail' }) {
+export function StockGroupSwitch({ value, onChange, placement }: { value: string; onChange: (value: string) => void; placement: 'bar' | 'line' }) {
   // Above the groups when the page stands as rooms; beside the filters on a
   // narrower laptop; its own line under them on a phone.
   return <div role="group" aria-label="Group teas by" className={`stock-group-switch stock-group-switch-${placement}`} data-testid={`stock-group-switch-${placement}`}>
@@ -55,16 +55,29 @@ export function inStockPlace(product: Product, place: StockPlaceFilter | null): 
 
 /** Private · Shop · Published, three words that narrow Stock to one place
  *  (Adrian, 2026-12-17: "only show stock in store vs personal"). Choosing the
- *  open one again shows every tea. */
-export function StockPlaceSwitch({ placement }: { placement: 'bar' | 'line' | 'rail' }) {
+ *  open one again shows every tea. The 'path' placement is the far left of
+ *  Stock's top row (2026-12-19), with Samples first: it opens Curate's Library
+ *  until its teas sit in this grid. 'line' is the phone's own line. */
+export function StockPlaceSwitch({ placement }: { placement: 'line' | 'path' }) {
   const [params, setParams] = useSearchParams();
   const value = readStockPlace(params);
-  return <div role="group" aria-label="Show teas in" className={`stock-group-switch stock-group-switch-${placement}`} data-testid={`stock-place-switch-${placement}`}>
-    {STOCK_PLACES.map(option => {
-      const on = value === option.value;
-      return <Button key={option.value} variant="plain" type="button" aria-pressed={on}
-        onClick={() => setParams(current => withParam(current, 'place', on ? null : option.value), { replace: true })}>{option.label}</Button>; // history: refine
-    })}
+  const path = placement === 'path';
+  const words = STOCK_PLACES.map(option => {
+    const on = value === option.value;
+    return <Button key={option.value} variant="plain" type="button" aria-pressed={on} className={path ? 'stock-path-word' : undefined}
+      onClick={() => setParams(current => withParam(current, 'place', on ? null : option.value), { replace: true })}>{option.label}</Button>; // history: refine
+  });
+  if (path) return <nav aria-label="Where teas are on their path" className="stock-path-words" data-testid="stock-path-words">
+    <Link to="/admin/compass?tab=library" className="stock-path-word">Samples</Link>{words}
+  </nav>;
+  return <div role="group" aria-label="Show teas in" className="stock-group-switch stock-group-switch-line" data-testid="stock-place-switch-line">{words}</div>;
+}
+
+/** Tea | Wares at the head of the supplier list (Adrian, 2026-12-19): each side
+ *  has its own suppliers, so the switch sits with them. */
+export function StockCorpusSwitch({ value, onChange }: { value: 'tea' | 'teaware'; onChange: (value: 'tea' | 'teaware') => void }) {
+  return <div role="group" aria-label="Tea or wares" className="stock-group-switch stock-group-switch-rail" data-testid="stock-corpus-switch">
+    {([['tea', 'Tea'], ['teaware', 'Wares']] as const).map(([key, label]) => <Button key={key} variant="plain" type="button" aria-pressed={value === key} onClick={() => onChange(key)}>{label}</Button>)}
   </div>;
 }
 

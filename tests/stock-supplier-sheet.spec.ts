@@ -300,12 +300,17 @@ test('Stock shortcuts, smaller view menu and missing suppliers remain connected'
   await expect(page.getByRole('combobox', { name: 'Supplier', exact: true })).toHaveValue('');
   await page.getByRole('combobox', { name: 'Tea type', exact: true }).selectOption('');
   await expect(page.locator('tr[data-product-id]')).toHaveCount(3);
+  // Expand all and Collapse all sit in the View sheet (Adrian, 2026-12-19: one top row).
+  await page.getByRole('button', { name: 'View options', exact: true }).click();
   await page.getByRole('button', { name: 'Collapse all', exact: true }).click();
+  await page.keyboard.press('Escape');
   await expect(page.locator('tr[data-product-id]')).toHaveCount(0);
   await page.reload();
   await expect(views).toBeVisible({ timeout: 30_000 });
   await expect(page.locator('[data-stock-group="Unknown supplier"][data-collapsed="true"]')).toBeVisible();
+  await page.getByRole('button', { name: 'View options', exact: true }).click();
   await page.getByRole('button', { name: 'Expand all', exact: true }).click();
+  await page.keyboard.press('Escape');
   await expect(page.locator('tr[data-product-id]')).toHaveCount(3);
   for (const width of [320, 390, 1440]) {
     await page.setViewportSize({ width, height: 844 });
