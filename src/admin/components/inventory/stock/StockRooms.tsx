@@ -10,6 +10,7 @@ import { PointerMenu, type PointerMenuItem } from '../../../../components/shared
 import { StockTeaRail } from './StockTeaRail';
 import type { TeaPageSection } from './TeaPage';
 import { useStepParam } from '../../../../hooks/useStepParam';
+import { ThumbImage } from '../../../../components/shared/ThumbImage';
 
 // Stock as rooms (Adrian, 2026-11-25): on a laptop the groups stand in a room of
 // their own on the left, the chosen group's teas fill the middle, and the open
@@ -43,6 +44,8 @@ export interface RoomActions {
   write?: (id: string, field: keyof Product, value: unknown) => Promise<void>;
   /** A supplier's V number, shown after its name on the rail. */
   supplierCode?: (group: RoomGroup) => string | null | undefined;
+  /** A supplier's face photo, at the left edge of its rail line. */
+  supplierPhoto?: (group: RoomGroup) => string | null | undefined;
   /** Tea or Wares, switched at the head of the list (each has its own suppliers). */
   corpus?: { value: 'tea' | 'teaware'; onChange: (value: 'tea' | 'teaware') => void };
 }
@@ -77,8 +80,10 @@ export function photoBesideName<T extends { key: string; label: string; defaultW
 /** The open tea's room listens for this to show one of its tabs. */
 export const ROOM_TAB_EVENT = 'stock-room-tab';
 
-function RailEntry({ label, code, count, on, low, uncounted, flag, onClick, onFlag, onMenu, onDropTea }: {
-  label: string; code?: string | null; count: number; on: boolean; low?: number; uncounted?: number; flag?: Flag | null;
+function RailEntry({ label, code, face, count, on, low, uncounted, flag, onClick, onFlag, onMenu, onDropTea }: {
+  label: string; code?: string | null;
+  /** undefined: no face column. null or '': the column stays, empty, so the names line up. */
+  face?: string | null; count: number; on: boolean; low?: number; uncounted?: number; flag?: Flag | null;
   onClick: () => void; onFlag?: (flag: Flag) => void; onMenu?: (event: MouseEvent) => void; onDropTea?: (productId: string) => void;
 }) {
   // A warning is its own small button inside the line: it opens the group
@@ -88,7 +93,8 @@ function RailEntry({ label, code, count, on, low, uncounted, flag, onClick, onFl
     onClick={event => { event.stopPropagation(); onFlag?.(kind); }}
     onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); event.stopPropagation(); onFlag?.(kind); } }}>{text}</span>;
   return <Button variant="plain" type="button" aria-pressed={on} onClick={onClick} onContextMenu={onMenu} data-room-entry={label} {...(onDropTea ? teaDropTarget(onDropTea) : {})}
-    className={`stock-room-entry ${on ? 'bg-tea-surface' : 'hover:bg-tea-surface'}`}>
+    className={`stock-room-entry${face !== undefined ? ' stock-room-entry--face' : ''} ${on ? 'bg-tea-surface' : 'hover:bg-tea-surface'}`}>
+    {face !== undefined ? <span className="stock-room-face" aria-hidden="true">{face ? <ThumbImage src={face} size={48} alt="" /> : null}</span> : null}
     <span className="line-clamp-2 font-display text-ui-17 leading-tight text-tea-text">{label}{code ? <span className="stock-room-code"> {code}</span> : null}</span>
     <span className="font-mono text-ui-12 tabular-nums text-tea-text-sec">{count}</span>
     {(low || uncounted) ? <span className="col-span-2 truncate text-ui-11 leading-snug text-tea-text-sec">
@@ -102,21 +108,24 @@ function RailEntry({ label, code, count, on, low, uncounted, flag, onClick, onFl
 type Menu = { x: number; y: number; label: string; items: readonly PointerMenuItem[] };
 
 /** The left room: every group by name, with its count and what needs attention. */
-export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, allLabel, groupBy, onMenu, onCount, onMoveTea, codeOf, corpus }: {
+export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, allLabel, groupBy, onMenu, onCount, onMoveTea, codeOf, photoOf, corpus }: {
   groups: readonly RoomGroup[]; value: string | null; flag: Flag | null; total: number; allLabel: string;
   onChange: (key: string | null) => void; onFlag: (key: string, flag: Flag) => void;
   groupBy: string; onMenu?: (event: MouseEvent, group: RoomGroup) => void; onCount?: () => void;
   onMoveTea?: (productId: string, groupKey: string) => void;
   codeOf?: (group: RoomGroup) => string | null | undefined;
+  photoOf?: (group: RoomGroup) => string | null | undefined;
   corpus?: RoomActions['corpus'];
 }) {
+  // Suppliers carry their face at the left edge, like the bands (Adrian, 2026-12-19, side bar 1).
+  const faces = groupBy === 'vendor' && !!photoOf;
   // The path (Samples, Private, Shop, Published) sits in the top row and
   // grouping lives in View (Adrian, 2026-12-19: "I wanna be getting into the
   // supplier sooner"), so the list starts with Tea | Wares and the suppliers.
   return <nav aria-label="Groups" data-testid="stock-rooms-rail" className="stock-rooms-rail custom-scrollbar">
     {corpus ? <StockCorpusSwitch value={corpus.value} onChange={corpus.onChange} /> : null}
-    <RailEntry label={allLabel} count={total} on={value === null} onClick={() => onChange(null)} />
-    {groups.map(group => <RailEntry key={group.key} label={group.label} code={groupBy === 'vendor' ? codeOf?.(group) : null} count={group.items.length} on={value === group.key}
+    <RailEntry label={allLabel} face={faces ? null : undefined} count={total} on={value === null} onClick={() => onChange(null)} />
+    {groups.map(group => <RailEntry key={group.key} label={group.label} code={groupBy === 'vendor' ? codeOf?.(group) : null} face={faces ? photoOf?.(group) ?? null : undefined} count={group.items.length} on={value === group.key}
       low={group.items.filter(isLow).length} uncounted={group.items.filter(isUnchecked).length}
       flag={value === group.key ? flag : null}
       onClick={() => onChange(value === group.key && !flag ? null : group.key)}
@@ -213,6 +222,6 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
       onChange={key => { setRoom(key); setFlag(null); setCount(null); }}
       onCount={actions?.counted ? () => setCount({ ids: countOrder(), from: 0 }) : undefined}
       onFlag={(key, kind) => { setFlag(active === key && flag === kind ? null : kind); setRoom(key); setCount(null); }}
-      groupBy={groupBy} onMenu={supplierMenu} onMoveTea={actions?.moveTea} codeOf={actions?.supplierCode} corpus={actions?.corpus} />,
+      groupBy={groupBy} onMenu={supplierMenu} onMoveTea={actions?.moveTea} codeOf={actions?.supplierCode} photoOf={actions?.supplierPhoto} corpus={actions?.corpus} />,
   };
 }
