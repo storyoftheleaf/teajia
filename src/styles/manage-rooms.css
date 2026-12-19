@@ -3258,7 +3258,7 @@ tr[draggable="true"]:active { cursor:grabbing; }
   /* The supplier's face before its name. */
   .stock-view [data-stock-group]>.stock-group-menu-head:has(>.stock-group-face) { grid-template-columns:auto minmax(0,1fr) minmax(var(--tap-min),auto); align-items:center; column-gap:var(--space-2); }
   /* Each supplier's head stays on top while its teas scroll under it, the column words just below (Adrian, 2026-12-18). */
-  .stock-rooms { --stock-head-h:calc(var(--space-12) + var(--space-2)); }
+  .stock-rooms { --stock-head-h:calc(var(--tap-min) + 2 * var(--space-2) + 2 * var(--border-w)); }
   .stock-rooms [data-stock-group]>.stock-group-head { position:sticky; top:0; z-index:3; min-height:var(--stock-head-h); box-sizing:border-box; background:linear-gradient(rgb(var(--tea-sunken-rgb) / .75), rgb(var(--tea-sunken-rgb) / .75)), var(--tea-surface) !important; }
   .stock-rooms .stock-group-columns th { top:var(--stock-head-h); }
 }
@@ -3346,8 +3346,8 @@ tr[draggable="true"]:active { cursor:grabbing; }
 .stock-rooms [data-stock-group]:not([data-stock-group]+[data-stock-group]) { border-top-width:var(--border-w); border-top-left-radius:var(--radius-lg); border-top-right-radius:var(--radius-lg); }
 .stock-rooms [data-stock-group]:not(:has(+[data-stock-group])) { margin-bottom:var(--space-4); border-bottom-width:var(--border-w); border-bottom-left-radius:var(--radius-lg); border-bottom-right-radius:var(--radius-lg); }
 .stock-rooms [data-stock-group]+[data-stock-group]>.stock-group-head { box-shadow:inset 0 var(--border-w) 0 rgb(var(--tea-gold-rgb) / .14); }
-.stock-rooms [data-stock-group]>.stock-group-head { min-height:0; padding-top:var(--space-2); padding-bottom:var(--space-2); background:rgb(var(--tea-sunken-rgb) / .9) !important; }
-.stock-rooms [data-stock-group][data-collapsed="true"]>.stock-group-head { position:static; border-bottom:0 !important; }
+.stock-rooms [data-stock-group]>.stock-group-head { padding-top:var(--space-2); padding-bottom:var(--space-2); background:linear-gradient(rgb(var(--tea-sunken-rgb) / .9), rgb(var(--tea-sunken-rgb) / .9)), var(--tea-surface) !important; }
+.stock-rooms [data-stock-group][data-collapsed="true"]>.stock-group-head { position:static; min-height:0; border-bottom:0 !important; }
 .stock-rooms [data-stock-group] .stock-group-main-toggle { flex-wrap:nowrap; align-items:center; min-width:0; }
 .stock-rooms [data-stock-group] .stock-group-name { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; font-size:var(--fs-ui-20); }
 .stock-rooms [data-stock-group] .stock-group-summary { margin-left:auto !important; }

@@ -42,12 +42,14 @@ export interface AgreedOrderItem {
   quantity_unit?: 'g' | 'unit';
   unit_price_usd: number;
   line_total_usd: number;
+  reorder_path?: string | null;
 }
 
 export function agreedItemForDisplay(item: AgreedOrderItem) {
   return {
     id: item.product_id || item.id,
     lineKey: item.id,
+    ...(item.reorder_path ? { reorderPath: item.reorder_path } : {}),
     name: item.name,
     category: item.quantity_unit === 'unit' ? 'ware' as const : 'tea' as const,
     quantityGrams: Number(item.quantity),

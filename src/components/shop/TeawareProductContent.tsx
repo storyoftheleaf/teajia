@@ -14,7 +14,7 @@ import { productGallery, productIdentity, teawareFacts, teawareReading } from '.
 
 interface TeawareProductContentProps {
   item: InventoryItem;
-  publicHref?: string;
+  publicHref?: string | null;
   availabilityContact?: { href: string; opensNewTab: boolean };
   onAddToCart?: (item: InventoryItem, qty: number, total: number) => void;
   privatePreview?: { countKnown: boolean };
@@ -90,7 +90,7 @@ export function TeawareProductContent({
       actions={{ productId: item.id, label: 'Your teaware actions' }}
       facts={teawareFacts(item)}
       factsTitle="The Piece"
-      order={privatePreview && !privatePreview.countKnown ? undefined : order}
+      order={publicHref === null || (privatePreview && !privatePreview.countKnown) ? undefined : order}
       privatePreview={Boolean(privatePreview)}
       reading={teawareReading(item, store)}
       soldOut={!units && (!privatePreview || privatePreview.countKnown)}

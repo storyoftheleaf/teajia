@@ -16572,6 +16572,12 @@ const PUBLIC_REQUEST_PRODUCT = `p.is_public = 1 AND p.shown_in_shop = 1 AND p.st
   AND NOT ${INWARD_ORDERS_PAUSED_SQL}
   AND (p.personal_offer_source_id IS NULL OR (p.personal_offer_withdrawn_at IS NULL AND p.stock_grams > 0))`;
 
+const BUY_AGAIN_PRODUCT_SQL = `(${PUBLIC_REQUEST_PRODUCT}
+  AND p.personal_offer_withdrawn_at IS NULL
+  AND CASE WHEN p.type = 'Teaware' THEN COALESCE(p.quantity_units, p.stock_grams, 0)
+           ELSE COALESCE(p.stock_grams, 0) END > 0
+  AND EXISTS (SELECT 1 FROM accounts shop WHERE shop.id = p.account_id AND ${publicStoreIdentitySql('shop')}))`;
+
 async function pausedInwardProductIds(env: Env, accountId: string, productIds: string[]): Promise<Set<string>> {
   if (productIds.length === 0) return new Set();
   const { results } = await env.DB.prepare(
@@ -17252,7 +17258,7 @@ const handleGetInquiryByRef: Handler = async (request, env, params, execution) =
   // The request is already in hand here, so no second query finds it.
   let journeyInvoice: JourneyInvoice | null = null;
   let order: Record<string, unknown> | null = null;
-  let invoiceItems:unknown[]=[];let refundTotals:Record<string,unknown>={};
+  let invoiceItems: Awaited<ReturnType<typeof currentInvoiceItems>> = [];let refundTotals:Record<string,unknown>={};
   if (selectedInvoiceId) {
     const invoice = await env.DB.prepare(
       `SELECT id, account_id, invoice_number, shipping_cost_usd, shipping_destination,
@@ -17315,9 +17321,19 @@ const handleGetInquiryByRef: Handler = async (request, env, params, execution) =
       at: toIsoTime(row.created_at),
     };
   }
+  const reorder = selectedInvoiceId && order && order.status !== 'Draft' && order.status !== 'Void'
+    ? await env.DB.prepare(`SELECT p.id, p.slug, a.slug AS shop_slug
+        FROM invoice_line_items l JOIN products p ON p.id = l.product_id AND p.account_id = l.account_id
+        JOIN accounts a ON a.id = p.account_id
+       WHERE l.invoice_id = ? AND l.account_id = ? AND ${BUY_AGAIN_PRODUCT_SQL}`)
+      .bind(selectedInvoiceId, row.account_id).all<{ id: string; slug: string | null; shop_slug: string | null }>()
+    : null;
+  const reorderPaths = new Map(reorder?.results
+    .filter(product => product.shop_slug)
+    .map(product => [product.id, buildPublicProductHref(product, product.shop_slug)]));
   return json({ ...redactPublicInquiry(row), payment, journey, order, invoices,
     contact: { whatsapp: row.store_whatsapp_number || null,email:row.store_contact_email||null },
-    invoice_items:invoiceItems,...refundTotals,
+    invoice_items: invoiceItems.map(item => ({ ...item, reorder_path: item.product_id ? reorderPaths.get(item.product_id) ?? null : null })),...refundTotals,
     invoice_id: order?.invoice_id ?? null,
     invoice_number: order?.invoice_number ?? null,
     shipping_destination: order?.shipping_destination ?? null,
@@ -17644,6 +17660,10 @@ function ownedCellarItemToApi(row: any, favourites: boolean) {
     source: cellarSourceToApi(row),
     // The shop tea this chest tea is, only while the shop's public reader would open it (the list read sets it).
     publicProductId: row.public_product_id ?? null,
+    publicProductShopSlug: row.public_product_id ? row.product_shop_slug ?? null : null,
+    reorderPath: row.product_reorderable && row.product_shop_slug
+      ? buildPublicProductHref({ id: row.public_product_id, slug: row.product_slug, account_slug: row.product_shop_slug })
+      : null,
     ...(favourites ? { favourite: row.favourite === 1 } : {}),
     shelfOffer: row.shelf_offer_name == null ? null : {
       name: row.shelf_offer_name,
@@ -17677,7 +17697,9 @@ const handleListCellar: Handler = async (request, env) => {
 async function listMyTeaChest(env: Env, userId: string) {
   const { results } = await env.DB.prepare(
     `SELECT c.*, e.title AS source_event_title, e.slug AS source_event_slug,
-            (CASE WHEN ${PUBLIC_PRODUCT_LINK_SQL} = 1 THEN p.id END) AS public_product_id
+            (CASE WHEN ${PUBLIC_PRODUCT_LINK_SQL} = 1 THEN p.id END) AS public_product_id,
+            ${BUY_AGAIN_PRODUCT_SQL} AS product_reorderable, p.slug AS product_slug,
+            ${PUBLIC_PRODUCT_SHOP_SLUG_SQL} AS product_shop_slug
      FROM personal_cellar_items c
      LEFT JOIN events e ON e.id = c.source_event_id
      LEFT JOIN invoice_line_items bought ON bought.id = c.source_invoice_line_id AND bought.invoice_id = c.source_invoice_id
@@ -27051,19 +27073,11 @@ async function listMyOrders(env: Env, userId: string, legacyAccountId: string) {
   return orders;
 }
 
-/** More of this tea in the shop now. Unknown stock reads as available; a line with no product is not. */
 /** The tea's dry-leaf photo, the one the shop's list lays behind its row, or null. */
 function orderLineLeafPhoto(line: Record<string, any>): string | null {
   let more: string[] = [];
   try { const parsed = JSON.parse(String(line.additional_images ?? '[]')); if (Array.isArray(parsed)) more = parsed.filter((url): url is string => typeof url === 'string'); } catch { /* none */ }
   return shopLeafPhoto(line.image_url as string | null, more);
-}
-
-function orderLineAvailable(line: Record<string, any>): boolean {
-  if (!line.product_id || line.product_name == null) return false;
-  if (String(line.status ?? '') === 'Sold Out') return false;
-  const left = line.type === 'Teaware' ? line.quantity_units : line.stock_grams;
-  return left == null || Number(left) > 0;
 }
 
 const handleGetMyOrderDetail: Handler = async (request, env, params) => {
@@ -27085,7 +27099,8 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
 
   const lineResult = await env.DB.prepare(
     `SELECT ili.id, ili.product_id, ili.custom_name, ili.quantity, ili.price_at_sale,ili.quantity_unit,
-            ${SHOWN_TEA_NAME_SQL} AS product_name,p.type,p.piece_weight_g,p.year,p.origin_country,p.origin_region,p.stock_grams,p.quantity_units,p.status,p.image_url,p.additional_images
+            ${SHOWN_TEA_NAME_SQL} AS product_name,p.type,p.piece_weight_g,p.year,p.origin_country,p.origin_region,p.image_url,p.additional_images,
+            ${BUY_AGAIN_PRODUCT_SQL} AS can_reorder
      FROM invoice_line_items ili
      LEFT JOIN products p ON p.id = ili.product_id AND p.account_id = ili.account_id
      WHERE ili.invoice_id = ? AND ili.account_id = ?
@@ -27100,7 +27115,7 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
     unit_price_usd: Number(line.price_at_sale),
     line_total_usd: Number(line.quantity) * Number(line.price_at_sale),
     // Whether the shop has more of this tea now, so "Buy again" is honest on a tea that has gone.
-    available: orderLineAvailable(line),
+    available: invoice.status !== 'Void' && Number(line.can_reorder) === 1,
     // What the shop's own row shows of a tea: its kind, year and place. Never its source.
     type: (line.type as string | null) ?? null,
     year: (line.year as string | number | null) ?? null,
@@ -30089,7 +30104,7 @@ const handleGetPayAccess: Handler = async (request, env, params) => {
   const { decision, link, grant, refusal } = await resolvePayAccess(env, contributor, viewer, url.searchParams.get(PAY_LINK_PARAM));
   if (refusal) return json(refusal, 409);
 
-  let invoice: { invoice_number: string | null; customer_name: string | null; date: string | null; sent: { at: string; tracking_number: string | null } | null; outstanding_usd: number; paid: boolean;
+  let invoice: { invoice_number: string | null; shop_slug: string | null; shop_name: string | null; customer_name: string | null; date: string | null; sent: { at: string; tracking_number: string | null } | null; outstanding_usd: number; paid: boolean;
     shipping_usd: number; total_usd: number; paid_usd: number; credit_usd: number; claims_pending: number; lines: PayLinkTeaLine[]; kept: boolean; yours_to_send: boolean; collection: { title: string; path: string } | null;
     discount: { percent: number; amount_usd: number; subtotal_usd: number } | null; discount_editable: boolean; id?: string; deletable?: boolean } | null = null;
   if (link) {
@@ -30133,8 +30148,8 @@ const handleGetPayAccess: Handler = async (request, env, params) => {
           ? await sendsInvoice(env, link.account_id, ledgerInvoice.id, viewer.userId, contributor.user_id)
           : false;
         const discount = await readInvoiceDiscount(env, link.account_id, ledgerInvoice.id);
-        const written = await env.DB.prepare(`SELECT created_at, fulfilled_at, tracking_number FROM invoices WHERE id = ? AND account_id = ?`)
-          .bind(ledgerInvoice.id, link.account_id).first<{ created_at: string | null; fulfilled_at: string | null; tracking_number: string | null }>();
+        const written = await env.DB.prepare(`SELECT i.created_at, i.fulfilled_at, i.tracking_number, a.slug AS shop_slug, a.name AS shop_name FROM invoices i LEFT JOIN accounts a ON a.id = i.account_id WHERE i.id = ? AND i.account_id = ?`)
+          .bind(ledgerInvoice.id, link.account_id).first<{ created_at: string | null; fulfilled_at: string | null; tracking_number: string | null; shop_slug: string | null; shop_name: string | null }>();
         // The collection these teas were chosen from, while its link is live.
         const collection = await env.DB.prepare(
           `SELECT c.title, cp.slug FROM invoices i
@@ -30144,6 +30159,8 @@ const handleGetPayAccess: Handler = async (request, env, params) => {
         ).bind(ledgerInvoice.id, link.account_id).first<{ title: string; slug: string }>();
         invoice = {
           invoice_number: ledgerInvoice.invoice_number,
+          shop_slug: written?.shop_slug ?? null,
+          shop_name: written?.shop_name ?? null,
           // Who it is to (first name only) and the day it was written; only this invoice's own link reaches here.
           customer_name: (ledgerInvoice.customer_name ?? '').trim().split(/\s+/)[0] || null, date: written?.created_at ?? null,
           // Once the order is sent, the link says so: the day and the carrier's number, for a buyer with no account.

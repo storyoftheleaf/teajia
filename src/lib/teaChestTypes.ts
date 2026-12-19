@@ -13,6 +13,8 @@ export interface CellarItem {
   linkedProductId?: string | null;
   /** The shop tea this is, only while the shop shows it to anyone: its name opens the shop's page. */
   publicProductId?: string | null;
+  publicProductShopSlug?: string | null;
+  reorderPath?: string | null;
   label?: string | null;
   costAmount?: number | null;
   costCurrency?: string | null;

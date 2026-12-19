@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { api, type OrderJourney } from '../../lib/api';
 import { useAppStore } from '../../lib/store';
-import { useMyBoughtTeas, type BoughtTea } from '../../lib/myBoughtTeas';
+import { boughtTeaHref, useMyBoughtTeas, type BoughtTea } from '../../lib/myBoughtTeas';
 import { useInventory } from '../../context/InventoryContext';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
 import { buildPublicProductHref, DEFAULT_PUBLIC_STORE_SLUG } from '../../lib/publicProductNavigation';
@@ -63,7 +63,7 @@ const stateWords = (now: Now) => STATE_WORDS[now.kind === 'order' ? now.stage : 
 const boughtAsNow = (tea: BoughtTea): NowTea => ({
   key: tea.product_id,
   name: tea.tea.name,
-  href: buildPublicProductHref({ id: tea.product_id }, DEFAULT_PUBLIC_STORE_SLUG),
+  href: boughtTeaHref(tea),
   image: tea.tea.image_url || null,
   grams: tea.unit === 'g' ? tea.last_quantity : null,
 });

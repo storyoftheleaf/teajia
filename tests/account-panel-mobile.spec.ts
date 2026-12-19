@@ -291,20 +291,23 @@ test.describe('Account Panel — mobile audit', () => {
   });
 
   test('the manage door follows the JWT-confirmed active account across a switch', async ({ page }) => {
-    let releaseSwitch: (() => void) | undefined;
-    const switchStarted = new Promise<void>(resolve => { releaseSwitch = resolve; });
+    let confirmMemberSwitch!: () => void;
+    const memberSwitchPending = new Promise<void>(resolve => { confirmMemberSwitch = resolve; });
+    const memberToken = switchToken(SWITCH_ACCOUNT_B);
     let bSwitchCount = 0;
     await page.route('**/api/accounts/switch', async route => {
       const targetAccountId = route.request().postDataJSON()?.account_id as string;
       if (targetAccountId === SWITCH_ACCOUNT_B) {
         bSwitchCount += 1;
-        if (bSwitchCount === 1) await switchStarted;
+        if (bSwitchCount === 1) await memberSwitchPending;
       }
-      const bBundles = targetAccountId === SWITCH_ACCOUNT_B && bSwitchCount > 1 ? ['sell'] : [];
+      const token = targetAccountId === SWITCH_ACCOUNT_B && bSwitchCount === 1
+        ? memberToken
+        : switchToken(targetAccountId, targetAccountId === SWITCH_ACCOUNT_B ? ['sell'] : []);
       await route.fulfill({
         status: 200,
         contentType: 'application/json',
-        body: JSON.stringify({ token: switchToken(targetAccountId, bBundles), active_account_id: targetAccountId }),
+        body: JSON.stringify({ token, active_account_id: targetAccountId }),
       });
     });
     await page.route('**/api/accounts/acct-*', route => {
@@ -321,28 +324,36 @@ test.describe('Account Panel — mobile audit', () => {
       });
     });
     await injectSwitchAuth(page);
-    await goto(page, '/');
-    await openPanel(page);
+    // The switch starts once the app's own controls render. Navigation does
+    // not need to wait for unrelated resources or a fixed hydration delay.
+    await page.goto('/', { waitUntil: 'commit' });
+    await primaryNav(page).getByRole('button', { name: 'Your Table' }).click();
 
-    const orders = page.locator('[data-block="manage"]');
-    await expect(orders).toBeVisible();
+    const manageDoor = page.locator('[data-block="manage"]');
+    await expect(manageDoor).toBeVisible();
     await page.getByRole('button', { name: /switch table/i }).click();
-    await page.getByRole('option', { name: /Member Table/i }).click();
-
-    await expect(orders).toHaveCount(0);
-    releaseSwitch?.();
+    try {
+      await Promise.all([
+        page.waitForRequest('**/api/accounts/switch'),
+        page.getByRole('option', { name: /Member Table/i }).click(),
+      ]);
+      await expect(manageDoor).toHaveCount(0);
+    } finally {
+      confirmMemberSwitch();
+    }
+    await expect.poll(() => page.evaluate(() => localStorage.getItem('teajia_token'))).toBe(memberToken);
     await expect(page.getByRole('button', { name: /switch table.*Member Table/i })).toBeVisible();
-    await expect(orders).toHaveCount(0);
+    await expect(manageDoor).toHaveCount(0);
 
     await page.getByRole('button', { name: /switch table/i }).click();
     await page.getByRole('option', { name: /Owner Table/i }).click();
     await expect(page.getByRole('button', { name: /switch table.*Owner Table/i })).toBeVisible();
-    await expect(orders).toBeVisible();
+    await expect(manageDoor).toBeVisible();
 
     await page.getByRole('button', { name: /switch table/i }).click();
     await page.getByRole('option', { name: /Member Table/i }).click();
     await expect(page.getByRole('button', { name: /switch table.*Member Table/i })).toBeVisible();
-    await expect(orders).toBeVisible();
+    await expect(manageDoor).toBeVisible();
   });
 });
 
