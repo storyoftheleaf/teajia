@@ -80,10 +80,12 @@ export function photoBesideName<T extends { key: string; label: string; defaultW
 /** The open tea's room listens for this to show one of its tabs. */
 export const ROOM_TAB_EVENT = 'stock-room-tab';
 
-function RailEntry({ label, code, face, count, on, low, uncounted, flag, onClick, onFlag, onMenu, onDropTea }: {
+function RailEntry({ label, code, face, amount, share, count, on, low, uncounted, flag, onClick, onFlag, onMenu, onDropTea }: {
   label: string; code?: string | null;
   /** undefined: no face column. null or '': the column stays, empty, so the names line up. */
-  face?: string | null; count: number; on: boolean; low?: number; uncounted?: number; flag?: Flag | null;
+  face?: string | null;
+  /** What is on the shelf ("538 g"), shown in place of the count, and its share of the biggest supplier's (0 to 1) as a quiet bar. */
+  amount?: string; share?: number; count: number; on: boolean; low?: number; uncounted?: number; flag?: Flag | null;
   onClick: () => void; onFlag?: (flag: Flag) => void; onMenu?: (event: MouseEvent) => void; onDropTea?: (productId: string) => void;
 }) {
   // A warning is its own small button inside the line: it opens the group
@@ -94,14 +96,15 @@ function RailEntry({ label, code, face, count, on, low, uncounted, flag, onClick
     onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); event.stopPropagation(); onFlag?.(kind); } }}>{text}</span>;
   return <Button variant="plain" type="button" aria-pressed={on} onClick={onClick} onContextMenu={onMenu} data-room-entry={label} {...(onDropTea ? teaDropTarget(onDropTea) : {})}
     className={`stock-room-entry${face !== undefined ? ' stock-room-entry--face' : ''} ${on ? 'bg-tea-surface' : 'hover:bg-tea-surface'}`}>
-    {face !== undefined ? <span className="stock-room-face" aria-hidden="true">{face ? <ThumbImage src={face} size={48} alt="" /> : null}</span> : null}
+    {face !== undefined ? <span className="stock-room-face" aria-hidden="true">{face ? <ThumbImage src={face} size={24} alt="" /> : null}</span> : null}
     <span className="line-clamp-2 font-display text-ui-17 leading-tight text-tea-text">{label}{code ? <span className="stock-room-code"> {code}</span> : null}</span>
-    <span className="font-mono text-ui-12 tabular-nums text-tea-text-sec">{count}</span>
+    <span className="stock-room-amount font-mono text-ui-12 tabular-nums text-tea-text-sec">{amount ?? count}</span>
     {(low || uncounted) ? <span className="col-span-2 truncate text-ui-11 leading-snug text-tea-text-sec">
       {low ? warn('low', `${low} low`, 'text-tea-gold-lt') : null}
       {low && uncounted ? ' · ' : null}
       {uncounted ? warn('uncounted', `${uncounted} uncounted`, '') : null}
     </span> : null}
+    {share !== undefined ? <span className="stock-room-bar" aria-hidden="true"><i style={{ inlineSize: `${Math.round(share * 100)}%` }} /></span> : null}
   </Button>;
 }
 
@@ -117,15 +120,21 @@ export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, a
   photoOf?: (group: RoomGroup) => string | null | undefined;
   corpus?: RoomActions['corpus'];
 }) {
-  // Suppliers carry their face at the left edge, like the bands (Adrian, 2026-12-19, side bar 1).
+  // Side bar 5 (Adrian, 2026-12-19): each supplier's small face, name and what is
+  // on its shelf, with a quiet bar for its share of the biggest supplier's.
   const faces = groupBy === 'vendor' && !!photoOf;
+  const onShelf = (items: readonly Product[]) => items.reduce((sum, product) => sum + (product.type === 'Teaware' ? Number(product.quantityUnits) || 0 : Number(product.stockGrams) || 0), 0);
+  const wares = groups.length > 0 && groups.every(group => group.items.every(product => product.type === 'Teaware'));
+  const shelfText = (n: number) => `${Math.round(n).toLocaleString('en-US')}${wares ? '' : ' g'}`;
+  const biggest = faces ? Math.max(1, ...groups.map(group => onShelf(group.items))) : 1;
   // The path (Samples, Private, Shop, Published) sits in the top row and
   // grouping lives in View (Adrian, 2026-12-19: "I wanna be getting into the
   // supplier sooner"), so the list starts with Tea | Wares and the suppliers.
   return <nav aria-label="Groups" data-testid="stock-rooms-rail" className="stock-rooms-rail custom-scrollbar">
     {corpus ? <StockCorpusSwitch value={corpus.value} onChange={corpus.onChange} /> : null}
-    <RailEntry label={allLabel} face={faces ? null : undefined} count={total} on={value === null} onClick={() => onChange(null)} />
-    {groups.map(group => <RailEntry key={group.key} label={group.label} code={groupBy === 'vendor' ? codeOf?.(group) : null} face={faces ? photoOf?.(group) ?? null : undefined} count={group.items.length} on={value === group.key}
+    <RailEntry label={allLabel} face={faces ? null : undefined} amount={faces ? shelfText(onShelf(groups.flatMap(group => group.items))) : undefined} count={total} on={value === null} onClick={() => onChange(null)} />
+    {groups.map(group => <RailEntry key={group.key} label={group.label} code={groupBy === 'vendor' ? codeOf?.(group) : null} face={faces ? photoOf?.(group) ?? null : undefined}
+      amount={faces ? shelfText(onShelf(group.items)) : undefined} share={faces ? onShelf(group.items) / biggest : undefined} count={group.items.length} on={value === group.key}
       low={group.items.filter(isLow).length} uncounted={group.items.filter(isUnchecked).length}
       flag={value === group.key ? flag : null}
       onClick={() => onChange(value === group.key && !flag ? null : group.key)}

@@ -1757,15 +1757,20 @@
 }
 
 .stock-room-entry { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; align-content:center; column-gap:var(--space-2); width:100%; min-height:var(--tap-min); padding:calc(var(--space-1) * 1.5) var(--space-3); border-radius:var(--radius-md); text-align:left; }
-/* Side bar 1 (Adrian, 2026-12-19): each supplier's face flush at the line's left edge, like the bands,
-   tinted until hovered, tight to the name ("Tighten up around the photo"). */
-.stock-room-entry--face { grid-template-columns:calc(var(--space-1) * 10) minmax(0,1fr) auto; grid-template-rows:1fr auto; align-content:stretch; align-items:center; column-gap:calc(var(--space-1) * 1.5); min-height:calc(var(--space-1) * 12); padding:0 var(--space-3) 0 0; border-radius:0; overflow:hidden; box-shadow:inset 0 calc(var(--border-w) * -1) 0 rgb(var(--tea-gold-rgb) / .1); }
-.stock-room-entry--face>.col-span-2 { grid-column:2 / 4; align-self:start; padding-bottom:calc(var(--space-1) * 1.5); }
-.stock-room-entry--face:has(>.col-span-2)>span:is(:nth-child(2),:nth-child(3)) { align-self:end; }
-.stock-room-face { grid-row:1 / span 2; align-self:stretch; block-size:100%; background:rgb(var(--tea-sunken-rgb)); }
-.stock-room-face>img { display:block; width:100%; block-size:100%; object-fit:cover; filter:grayscale(.45) sepia(.3) brightness(.8) contrast(1.05); transition:filter var(--dur-standard) var(--ease-default); }
+/* Side bar 5 (Adrian, 2026-12-19): small round face tight to the name, what is on the shelf at the right,
+   and a quiet bar for the supplier's share of the biggest shelf ("Tighten up around the photo"). */
+.stock-room-entry--face { grid-template-columns:calc(var(--space-1) * 5.5) minmax(0,1fr) auto; grid-template-areas:"face name amt" ". warn warn" ". bar bar"; align-items:center; column-gap:calc(var(--space-1) * 1.5); row-gap:calc(var(--space-1) / 2); padding:calc(var(--space-1) * 1.5) var(--space-2); }
+.stock-room-entry--face>.stock-room-face { grid-area:face; }
+.stock-room-entry--face>.line-clamp-2 { grid-area:name; display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; -webkit-line-clamp:unset; }
+.stock-room-entry--face>.stock-room-amount { grid-area:amt; font-family:var(--font-sans); font-variant-numeric:lining-nums tabular-nums; }
+.stock-room-face:empty { background:transparent; }
+.stock-room-entry--face>.col-span-2 { grid-area:warn; }
+.stock-room-face { display:block; inline-size:calc(var(--space-1) * 5.5); block-size:calc(var(--space-1) * 5.5); border-radius:var(--radius-round); overflow:hidden; background:rgb(var(--tea-sunken-rgb)); }
+.stock-room-face>img { display:block; inline-size:100%; block-size:100%; object-fit:cover; filter:grayscale(.45) sepia(.3) brightness(.8) contrast(1.05); transition:filter var(--dur-standard) var(--ease-default); }
 .stock-room-entry--face:hover .stock-room-face>img,
 .stock-room-entry--face[aria-pressed="true"] .stock-room-face>img { filter:none; }
+.stock-room-bar { grid-area:bar; display:block; block-size:calc(var(--border-w) * 3); border-radius:var(--radius-round); background:rgb(var(--tea-gold-rgb) / .12); overflow:hidden; }
+.stock-room-bar>i { display:block; block-size:100%; border-radius:inherit; background:rgb(var(--tea-gold-rgb) / .6); }
 
 @media (min-width:768px) {
   .stock-browse-bar { display:flex; flex-wrap:wrap; align-items:center; gap:4px 24px; max-width:none; }
