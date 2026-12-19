@@ -60,6 +60,8 @@ describe('the module contract', () => {
     for (const read of ['list_articles', 'get_article', 'list_sample_sets', 'list_samples', 'get_sample']) {
       expect(scopeOf(read)).toBe('inventory:read');
     }
+    // Draft citation links follow the same owner-tier publishing boundary.
+    expect(scopeOf('list_wisdom_article_uses')).toBe('catalog:write');
     // Publishing happens under Adrian's byline, so it is owner-tier.
     for (const write of ['create_article_draft', 'update_article_draft', 'set_article_published', 'draft_article_from_event']) {
       expect(scopeOf(write)).toBe('catalog:write');

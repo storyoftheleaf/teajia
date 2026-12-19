@@ -1100,7 +1100,7 @@ const defs: ToolDefinition[] = [
   },
   {
     name: 'list_wisdom_article_uses',
-    scope: 'inventory:read',
+    scope: 'catalog:write',
     description: 'List this account’s draft and published articles using the selected Wisdom claims, with their cited revisions and block indexes.',
     inputSchema: {
       type: 'object',

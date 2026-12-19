@@ -67,7 +67,7 @@ the block index for the generated cover, and saves the citations and source
 trace with the draft. From the article editor, the existing claim history
 shows whether a cited revision now needs review.
 
-The account-scoped `list_wisdom_article_uses` connector read returns article
+The owner-scoped `list_wisdom_article_uses` connector read returns article
 titles, publication states, and revision references for the requested claims.
 Run `npm run tea-reference:claims:impact -- <claimId> --include-articles`
 to include those references in the private Atelier report. This uses the
