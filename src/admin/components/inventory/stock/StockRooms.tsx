@@ -105,7 +105,7 @@ type Menu = { x: number; y: number; label: string; items: readonly PointerMenuIt
 export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, allLabel, groupBy, onMenu, onCount, onMoveTea, codeOf, corpus }: {
   groups: readonly RoomGroup[]; value: string | null; flag: Flag | null; total: number; allLabel: string;
   onChange: (key: string | null) => void; onFlag: (key: string, flag: Flag) => void;
-  groupBy: string; onGroupBy: (value: string) => void; onMenu?: (event: MouseEvent, group: RoomGroup) => void; onCount?: () => void;
+  groupBy: string; onMenu?: (event: MouseEvent, group: RoomGroup) => void; onCount?: () => void;
   onMoveTea?: (productId: string, groupKey: string) => void;
   codeOf?: (group: RoomGroup) => string | null | undefined;
   corpus?: RoomActions['corpus'];
@@ -213,6 +213,6 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
       onChange={key => { setRoom(key); setFlag(null); setCount(null); }}
       onCount={actions?.counted ? () => setCount({ ids: countOrder(), from: 0 }) : undefined}
       onFlag={(key, kind) => { setFlag(active === key && flag === kind ? null : kind); setRoom(key); setCount(null); }}
-      groupBy={groupBy} onGroupBy={onGroupBy} onMenu={supplierMenu} onMoveTea={actions?.moveTea} codeOf={actions?.supplierCode} corpus={actions?.corpus} />,
+      groupBy={groupBy} onMenu={supplierMenu} onMoveTea={actions?.moveTea} codeOf={actions?.supplierCode} corpus={actions?.corpus} />,
   };
 }
