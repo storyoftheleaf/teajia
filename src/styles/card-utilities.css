@@ -3889,8 +3889,16 @@ body:has(.commerce-dock) .site-footer {
    The corner is 16px rather than the bar's 26px because this band is a single
    short row rather than a control strip; a full pill on a 56px-tall object
    turns the ends into semicircles and pushes the text off centre. */
+/* Adrian, 2026-12-19: "you're adding it too high up... look at what the cart
+   looks like on the other areas". On a phone the band now stands exactly where
+   a tea page's order bar stands, one small gap above the navigation, in that
+   bar's ledger brown and round capsule ends. */
 @media (width < 1024px) {
-  .cart-toast { inset-inline: var(--bottom-nav-side); }
+  .cart-toast {
+    inset-inline: var(--bottom-nav-side);
+    bottom: calc(var(--bottom-nav-floor) + var(--bottom-nav-h) + var(--nav-storey-gap));
+  }
+  .cart-toast-band { border-radius: var(--bottom-nav-cap-r); box-shadow: var(--nav-storey-shadow); }
 }
 
 .cart-toast-band {
@@ -3899,8 +3907,8 @@ body:has(.commerce-dock) .site-footer {
   /* The same keyline the navigation and the order bar draw, so the three
      objects that share this corner of the phone share an edge. */
   border: 1px solid var(--tea-keyline);
-  border-radius: 16px;
-  background: rgb(9 8 7 / 0.9);
+  border-radius: 26px;
+  background: rgb(var(--tea-ledger-rgb) / 0.97);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   box-shadow:
