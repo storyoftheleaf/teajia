@@ -3343,7 +3343,7 @@ tr[draggable="true"]:active { cursor:grabbing; }
 .stock-rooms [data-stock-group]>.stock-group-head:has(>.stock-group-face) { padding-left:0; }
 .stock-rooms [data-stock-group] .stock-group-face { align-self:stretch; margin-block:calc(var(--space-2) * -1); }
 .stock-rooms [data-stock-group] .stock-group-face>button { min-height:0; block-size:100%; padding:0; border-radius:0; }
-.stock-rooms [data-stock-group] .stock-group-face>button>span { position:relative; width:calc(var(--space-1) * 12); block-size:calc(100% + var(--space-2) * 2); border:0; border-radius:0; background:rgb(var(--tea-sunken-rgb)); }
+.stock-rooms [data-stock-group] .stock-group-face>button>span { position:relative; width:calc(var(--space-1) * 12); block-size:100%; border:0; border-radius:0; background:rgb(var(--tea-sunken-rgb)); }
 .stock-rooms [data-stock-group] .stock-group-face img { filter:grayscale(.45) sepia(.3) brightness(.8) contrast(1.05); transition:filter var(--dur-standard) var(--ease-default); }
 .stock-rooms [data-stock-group] .stock-group-face>button>span::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg, transparent 55%, rgb(var(--tea-sunken-rgb) / .85)); pointer-events:none; }
 .stock-rooms [data-stock-group]>.stock-group-head:hover .stock-group-face img { filter:none; }
