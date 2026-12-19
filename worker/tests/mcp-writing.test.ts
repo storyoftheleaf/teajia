@@ -84,6 +84,31 @@ describe('article writes name their account', () => {
     expect(row.author_id).toBe('usr_adrian');
   });
 
+  it('previews and saves AR Create Wisdom citations with their body block after the cover', async () => {
+    const use = { block_index: 0, claim_id: 'menghai-county:mengsong-naka', rev_used: 1, use_kind: 'prose' };
+    const args = { title: 'Naka Field Notes', body: [{ type: 'paragraph', text: 'Naka is in Mengsong.' }],
+      ar_source_id: 'source-naka', wisdom_claim_uses: [use] };
+    const preview = await tools.create_article_draft(env, auth, args);
+    expect(preview.preview.wisdom_claim_uses).toEqual([use]);
+    const confirmed = await tools.create_article_draft(env, auth, { confirm: preview.confirmation_token, wisdom_claim_uses: [] });
+    const result = db.prepare('SELECT account_id, block_index, claim_id, rev_used, use_kind FROM article_wisdom_claim_uses WHERE article_id = ?')
+      .bind(confirmed.article.id).first();
+    expect(result).toEqual({ ...use, account_id: ACCOUNT, block_index: 1 });
+    const owner = await tools.list_wisdom_article_uses(env, auth, { claim_ids: [use.claim_id] });
+    expect(owner.articles).toEqual([{ id: confirmed.article.id, title: args.title, status: 'draft', claim_uses: [{ ...use, block_index: 1 }] }]);
+    const other = await tools.list_wisdom_article_uses(env, otherShop, { claim_ids: [use.claim_id] });
+    expect(other.articles).toEqual([]);
+  });
+
+  it('refuses an unknown Wisdom claim revision before offering an approval ticket', async () => {
+    const result = await tools.create_article_draft(env, auth, {
+      title: 'Naka', body: [{ type: 'paragraph', text: 'Naka is in Mengsong.' }],
+      wisdom_claim_uses: [{ block_index: 0, claim_id: 'menghai-county:mengsong-naka', rev_used: 999, use_kind: 'prose' }],
+    });
+    expect(result).toEqual(expect.objectContaining({ error: 'unavailable_wisdom_claim' }));
+    expect(result.confirmation_token).toBeUndefined();
+  });
+
   it('composes a cover from the title so the piece has one everywhere', async () => {
     const created = await run('create_article_draft', auth, {
       title: 'A Week On The Mountain', subtitle: 'Notes from Yiwu',

@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { reportClaimImpact } from '../lib/claim-impact.mjs';
 
 const cli = new URL('../claims-cli.mjs', import.meta.url);
 const ledger = new URL('../../../data/tea-reference/claims.json', import.meta.url);
@@ -29,4 +30,20 @@ test('the Wisdom review includes dependent entry names and their revisions on th
   const html = await fs.readFile(output, 'utf8');
   const payload = JSON.parse(html.match(/<script id="data" type="application\/json">(.*?)<\/script>/s)[1]);
   assert.deepEqual(payload.items[0].dependentEntries, [{ title: 'Naka Gushu', revisions: [1] }]);
+});
+
+test('the private impact report traces journal draft revisions alongside tea entry citations', async () => {
+  const database = JSON.parse(await fs.readFile(ledger));
+  const claimId = 'menghai-county:mengsong-naka';
+  const report = await reportClaimImpact({
+    ledger: database,
+    claimId,
+    entriesDirectory: new URL('../../../data/tea-reference/entries', import.meta.url).pathname,
+    articles: [{ id: 'article-test', title: 'The Naka Field Notes', status: 'draft',
+      claim_uses: [{ claim_id: claimId, rev_used: 1 }, { claim_id: '7572:definition', rev_used: 1 }] }],
+  });
+  assert.match(report, /Naka Gushu.*rev 1/);
+  assert.match(report, /1 journal article uses this claim/);
+  assert.match(report, /The Naka Field Notes .*rev 1/);
+  assert.doesNotMatch(report, /7572/);
 });

@@ -120,6 +120,7 @@ textarea{font:inherit;width:100%;box-sizing:border-box;min-height:64px;padding:8
     for (const item of items) {
       const box = el('div', { class: 'item' });
       if (item.kind === 'claim') {
+        box.id = 'claim=' + item.key;
         box.append(el('h3', {}, item.label)); box.append(withTerms(item.text));
         if (item.before) { const b = el('p', { class: 'before' }); b.append(el('b', {}, 'Live now: '), item.before); box.append(b); }
         const s = el('p', { class: 'src' }); s.append('Sources: '); if (!item.sources.length) s.append('trade knowledge, no citation');
@@ -144,6 +145,13 @@ textarea{font:inherit;width:100%;box-sizing:border-box;min-height:64px;padding:8
     }
     stack.append(card);
   }
+  const openClaim = () => {
+    let target;
+    try { target = document.getElementById(decodeURIComponent(window.location.hash.slice(1))); } catch { return; }
+    target?.scrollIntoView({ block: 'start' });
+  };
+  openClaim();
+  window.addEventListener('hashchange', openClaim);
   if (!db) return;
   try { db.collection(coll).onSnapshot(snap => { for (const doc of (snap.docs || [])) { const d = doc.data(); const c = controls.get(d.item); if (!c) continue; c.ok.setAttribute('aria-pressed', String(d.choice === 'approve')); c.back.setAttribute('aria-pressed', String(d.choice === 'send_back')); c.note.hidden = d.choice !== 'send_back'; c.ruleRow.hidden = d.choice !== 'send_back'; c.rule.checked = !!d.rule; if (document.activeElement !== c.note) c.note.value = d.note || ''; c.state.textContent = d.choice === 'approve' ? 'Approved.' : 'Sent back.'; } }); } catch {}
 })();
