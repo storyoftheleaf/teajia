@@ -66,13 +66,8 @@ export const ProductCollectionsSection: React.FC<ProductCollectionsSectionProps>
     if (busy) return;
     setBusy(true);
     try {
-      // Fetch detail to find item id for this product (no direct endpoint).
-      const detail = await api.collections.get(collection.id);
-      const item = detail.items.find(i => i.product_id === productId);
-      if (item) {
-        await api.collections.removeItem(collection.id, item.id);
-        invalidate();
-      }
+      await api.collections.removeProduct(collection.id, productId);
+      invalidate();
     } finally { setBusy(false); }
   };
 
