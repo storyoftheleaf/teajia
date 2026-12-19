@@ -305,7 +305,7 @@ it('a missing catalogue rate cannot become a USD line or earn credit', async () 
       items: [{ id: 'tea', name: 'Tea', category: 'tea', storeSlug: 'shop', quantityGrams: 50, packGrams: 25, packs: 2, pricePerGram: 20, totalPrice: 1000 }],
     }
   });
-  expect(result).toMatchObject({ status: 400, data: { error: 'Product price is unavailable' } });
+  expect(result).toMatchObject({ status: 400, data: { error: expect.stringMatching(/^We cannot price .+ right now\./) } });
   expect(rows('SELECT id FROM invoices')).toHaveLength(3);
   expect(ledger()).toEqual([]);
 });

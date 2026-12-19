@@ -58,6 +58,10 @@ function match(references: ClayReference[], label: string) {
   return references.find(ref => ref.labels.some(alias => normalized(alias) === label));
 }
 
+export function canonicalYixingClay(value: string): string | undefined {
+  return match(yixingReferences, normalized(value.replace(/^possibly\s+/i, '')))?.labels[0];
+}
+
 export function stockClayReading(item: Pick<InventoryItem, 'material' | 'teawareDetails'>) {
   const material = normalized(item.material || '');
   const recorded = item.teawareDetails?.clay_type?.trim();

@@ -45,6 +45,37 @@ async function post(db: unknown, path: string, body: unknown, env: Record<string
 
 afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
+describe('the page asks "password first" before a code is sent', () => {
+  const codes = (db: SqliteD1) => (db.sqlite.prepare('SELECT COUNT(*) AS n FROM verification_challenges').get() as { n: number }).n;
+
+  it('tells an address that has a password so, and sends it no code', async () => {
+    const db = await shopWithOwner();
+    const asked = await post(db, '/api/verify/request', { contact: 'Owner@teajia.test', purpose: 'signin', password_first: true }, { DEV_RETURN_VERIFY_CODES: 'true' });
+    expect(asked).toEqual({ status: 200, body: { success: true, password: true, retryable: true } });
+    expect(codes(db)).toBe(0);
+  });
+
+  it('still sends the code when the person asks for it instead', async () => {
+    const db = await shopWithOwner();
+    const asked = await post(db, '/api/verify/request', { contact: 'owner@teajia.test', purpose: 'signin' }, { DEV_RETURN_VERIFY_CODES: 'true' });
+    expect(asked.status).toBe(202);
+    expect(asked.body.password).toBeUndefined();
+    expect(codes(db)).toBe(1);
+  });
+
+  it('sends the code at once to an address with no password, or with no account', async () => {
+    const db = await shopWithOwner();
+    // An account made by an emailed code or by Google stores no password.
+    db.sqlite.prepare("UPDATE users SET password_hash = '' WHERE id = 'owner'").run();
+    for (const contact of ['owner@teajia.test', 'stranger@teajia.test']) {
+      const asked = await post(db, '/api/verify/request', { contact, purpose: 'signin', password_first: true }, { DEV_RETURN_VERIFY_CODES: 'true' });
+      expect(asked.status).toBe(202);
+      expect(asked.body.password).toBeUndefined();
+    }
+    expect(codes(db)).toBe(2);
+  });
+});
+
 describe('password sign-in', () => {
   it('lets the right password in on the first request, by email or by username', async () => {
     const db = await shopWithOwner();
@@ -146,6 +177,9 @@ describe('email code sign-in', () => {
     // Signing in again with a new code finds the same account, never a second one.
     const again = await post(db, '/api/verify/request', { contact: 'tia@example.test', purpose: 'signin' }, { DEV_RETURN_VERIFY_CODES: 'true' });
     expect(again.status).toBe(429); // the 60-second wait applies to the newcomer too
+    expect(again.body.retry_after).toBeGreaterThan(0);
+    expect(again.body.retry_after).toBeLessThanOrEqual(60);
+    expect(again.body.error).toMatch(/^Please wait \d+ seconds? before requesting another code$/);
     expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM users WHERE lower(email) = ?').get('tia@example.test')).toEqual({ n: 1 });
   });
 

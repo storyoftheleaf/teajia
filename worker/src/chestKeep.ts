@@ -4,7 +4,7 @@
 // for: a tea poured for them at a session (from the after-sit thank-you), and
 // a tea line of an order they bought. Nothing is invented on the way in: a tea
 // kept from a session holds 0 grams and no cost, because none was held and no
-// cost was stated. See todo/plans/guests-and-tea-masters-launch-1-run.md.
+// cost was stated. See https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-1-run.md.
 
 import { TEA_TYPES } from '../../src/wisdom/vocabulary';
 import { findEligibleSeat } from './afterSitAccess';

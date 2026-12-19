@@ -17,6 +17,7 @@ import type { VendorDetails } from './types';
 import { VendorFace } from '../vendors/VendorFace';
 import { VendorFaceSheet, VendorFacesButton } from '../vendors/VendorFaceSheet';
 import { toFaceVendor } from '../vendors/vendorFaces';
+import { useSupplierKinds, type SupplierList } from '../vendors/supplierKinds';
 import { usePhotoEditor } from '../shared/usePhotoEditor';
 
 /* ── Location parsing ───────────────────────────────────────
@@ -73,6 +74,8 @@ interface VendorStripProps {
   onLinkedCustomerChange?: (customerId: string | undefined) => void;
   /** Hide the contact icon, use when onDetailsChange is a no-op and would silently drop edits */
   showContactMenu?: boolean;
+  /** Tea sellers (the default) or teaware sellers in the list and faces (Adrian, 2026-12-18). */
+  list?: SupplierList;
 }
 
 /* ── Helpers ────────────────────────────────────────────── */
@@ -96,6 +99,7 @@ export const VendorStrip: React.FC<VendorStripProps> = ({
   // Off by default (Adrian, 2026-11-23): the bar is for choosing a vendor;
   // contacts, photos and addresses are edited on the vendor's own page.
   showContactMenu = false,
+  list = 'tea',
 }) => {
   const [pickerOpen, setPickerOpen] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
@@ -113,7 +117,11 @@ export const VendorStrip: React.FC<VendorStripProps> = ({
   // Opening the faces fetches the list again, so a face added a moment ago
   // (on another device, or on the vendor's page) shows straight away.
   useEffect(() => { if (facesOpen) void customers.refetch(); }, [facesOpen]); // eslint-disable-line react-hooks/exhaustive-deps
-  const faceVendors = useMemo(() => vendors.map(vendor => toFaceVendor(vendor)), [vendors]);
+  // Only this list's sellers are offered; matching a typed name still reads them all.
+  const curateEntries = useTeaCompassStore(state => state.entries);
+  const kinds = useSupplierKinds({ enabled: !!accountId && !!userId && hasToken(), entries: curateEntries });
+  const listed = useMemo(() => kinds.filter(vendors, list, { keep: vendorName }), [kinds, vendors, list, vendorName]);
+  const faceVendors = useMemo(() => listed.map(vendor => toFaceVendor(vendor)), [listed]);
   const photoByName = useMemo(() => new Map(faceVendors.map(v => [v.name.toLowerCase(), v.photo])), [faceVendors]);
   const [newName, setNewName] = useState('');
   const [geoState, setGeoState] = useState<'idle' | 'loading' | 'done' | 'error'>('idle');
@@ -587,7 +595,7 @@ export const VendorStrip: React.FC<VendorStripProps> = ({
                         rows.push({ id: v.id || undefined, name: v.name, isRecent: true });
                       }
                     }
-                    for (const v of vendors) {
+                    for (const v of listed) {
                       if (!seen.has(v.name) && (!q || v.name.toLowerCase().includes(q))) {
                         seen.add(v.name);
                         rows.push({ id: v.id, name: v.name });

@@ -8,12 +8,15 @@ import { Section } from '../types';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAppStore, selectHasBundle, selectIsOwnerTier } from '../lib/store';
 import { useAuth } from '../hooks/useAuth';
+import { useNeedsYouWaiting } from '../hooks/useNeedsYouWaiting';
 import { useSiteProblemCount } from '../lib/useSiteIncidents';
 import { ADMIN_BAR_TABS, type AdminTab } from './adminBarTabs';
 import { barSections, barSectionActive, type BarSection } from './navSections';
 import { homeBarOpen } from '../lib/homeBar';
+import { barTapScrollsOnly, reopenFront } from '../lib/barFront';
 import { useManageNav } from './manageNav';
 import { barShowsBack } from './barSide';
+import { useBottomBarLift } from '../lib/useKeyboardInset';
 
 
 
@@ -61,6 +64,8 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
     observer.observe(document.body, { childList: true });
     return () => observer.disconnect();
   }, []);
+  // Keeps this bar, the upper storey and the edge fade above Safari's toolbar.
+  useBottomBarLift();
   const navigate = useNavigate();
   const location = useLocation();
   // Derive admin route state from location, same value as the `isAdminRoute` prop,
@@ -79,6 +84,8 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
   const auth = useAuth();
   // Owner only: the person glyph turns terracotta while something needs fixing.
   const siteProblems = useSiteProblemCount(auth.isAdmin);
+  // Something waits on the person: a seat offered, an ask at their table (Your Table's Needs you).
+  const needsYou = useNeedsYouWaiting();
   const isAdmin = auth.isAdmin;
   // Which set of tabs someone gets is a question about what they may do here,
   // not about the global account type. Every invited shop owner carries the
@@ -183,20 +190,22 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
         onClick={() => {
           if ('vibrate' in navigator) { navigator.vibrate?.(10); }
           onMenuClose?.();
-          if (section.path) {
-            if (location.pathname.startsWith(section.path)) {
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            } else {
-              onAccountClose?.();
-              navigate(section.path);
-            }
-            return;
-          }
-          if (section.section === activeSection) {
+          // A word always opens its front page, filters cleared; only on that
+          // front already does it scroll to the top (barFront.ts).
+          const front = section.path ?? sectionToPath(section.section);
+          const overTea = Boolean((location.state as { background?: unknown } | null)?.background);
+          if (barTapScrollsOnly(front, location.pathname, location.search, overTea)) {
             window.scrollTo({ top: 0, behavior: 'smooth' });
             return;
           }
-          onNavigate(section.section);
+          if (!section.path && section.section !== activeSection) {
+            onNavigate(section.section);
+            return;
+          }
+          onAccountClose?.();
+          reopenFront(front);
+          navigate(front);
+          requestAnimationFrame(() => window.scrollTo({ top: 0 }));
         }}
         className="bottom-nav-word flex-none h-full flex items-center justify-center relative z-[1] transition-all duration-200 group focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tea-gold/50 focus-visible:outline-none select-none"
         style={{ WebkitTouchCallout: 'none', WebkitUserSelect: 'none', touchAction: 'manipulation' }}
@@ -347,12 +356,13 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
             className="relative flex-none h-full flex items-center justify-end bottom-nav-account before:content-[''] before:absolute before:inset-y-0 before:right-0 before:-left-4 group focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tea-gold/50 focus-visible:outline-none select-none transition-colors duration-300"
             style={{ WebkitTouchCallout: 'none', WebkitUserSelect: 'none', touchAction: 'manipulation' }}
             title={siteProblems > 0 ? `Your Table, ${siteProblems} to fix` : 'Your Table'}
-            aria-label={siteProblems > 0 ? `Your Table, ${siteProblems} site problem${siteProblems === 1 ? '' : 's'} to fix` : 'Your Table'}
+            aria-label={siteProblems > 0 ? `Your Table, ${siteProblems} site problem${siteProblems === 1 ? '' : 's'} to fix` : needsYou ? 'Your Table, something needs you' : 'Your Table'}
+            data-preload={sectionToPath('YOUR_TABLE')}
             aria-pressed={isAccountOpen}
           >
             <AccountMark className={`w-5 h-5 transition-colors duration-300 pointer-events-none ${isAccountOpen || inBack ? 'text-tea-gold' : siteProblems > 0 ? 'text-tea-error' : 'text-tea-text-sec group-hover:text-tea-text'}`} />
-            {upcomingEventsCount > 0 && (
-              <span className="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-tea-gold pointer-events-none" />
+            {(upcomingEventsCount > 0 || needsYou) && (
+              <span className="absolute top-2 right-2 w-1.5 h-1.5 rounded-full bg-tea-gold pointer-events-none" data-testid="needs-you-dot" />
             )}
           </button>
 

@@ -47,6 +47,9 @@
  */
 import type { ToolAuth, ToolDefinition, ToolEnv, ToolHandler, ToolModule } from './registry';
 import { INVALID_TICKET as BAD_TICKET, PENDING_TTL_MS, consumeTicket as consumeShared, issueTicket } from './tickets';
+import { readAgentPhoto } from './curatePhotos';
+import { sha256Hex } from '../inquiryDomain';
+import { looksLikeImage, storeOnShop } from './supplierPhoto';
 
 
 // Tiers that count as account ownership. Mirrors OWNER_TIERS in mcp.ts, which
@@ -80,8 +83,10 @@ type Ticket =
   | { kind: 'curation:remove_tea_from_collection'; accountId: string; userEmail: string; collectionId: string; productIds: string[] }
   | { kind: 'curation:publish_collection'; accountId: string; userId: string; userEmail: string; collectionId: string }
   | { kind: 'curation:unpublish_collection'; accountId: string; userEmail: string; collectionId: string }
-  | { kind: 'curation:set_tea_image'; accountId: string; userEmail: string; productId: string; imageUrl: string | null }
-  | { kind: 'curation:add_tea_images'; accountId: string; userEmail: string; productId: string; imageUrls: string[]; expectedRaw: string | null }
+  | { kind: 'curation:set_tea_image'; accountId: string; userEmail: string; productId: string; imageUrl: string | null; copy?: boolean }
+  | { kind: 'curation:add_tea_images'; accountId: string; userEmail: string; productId: string; imageUrls: string[]; expectedRaw: string | null; copy?: boolean }
+  | { kind: 'curation:upload_tea_gallery'; accountId: string; userEmail: string; productId: string;
+      imageUrl: string | null; additional: string | null; hashes: string[] }
   | { kind: 'curation:remove_tea_image'; accountId: string; userEmail: string; productId: string; imageUrl: string; expectedRaw: string | null };
 
 
@@ -133,6 +138,31 @@ function readImageUrl(value: unknown): { url: string } | { error: string } {
   if (/^https?:\/\/\S+$/i.test(url)) return { url };
   return { error: `image_url_must_be_http_https_or_root_relative: ${url.slice(0, 60)}` };
 }
+
+/* ── keeping a photo on the shop's own storage ──────────────────────────────
+ *
+ * The site shows photos only from its own storage (media.teajia.co) or its
+ * own files (root-relative), so a link anywhere else is saved and never seen.
+ * An agent that has a photo Adrian sent (a picture in the chat, put on GitHub
+ * or shared from Drive) passes copy_to_shop: the photo is fetched, checked to
+ * be the picture it says it is, scaled to fit 1600 px as a storefront photo
+ * is, and stored under the tea, and that address is what the tea keeps. The
+ * file is written before the row, as set_supplier_photo does: an unreferenced
+ * file is harmless, a row pointing at no file is a blank photo.
+ */
+function onShopStorage(url: string): boolean {
+  return url.startsWith('/') || /^https:\/\/media\.teajia\.co\//i.test(url);
+}
+
+async function keepOnShop(env: ToolEnv, accountId: string, productId: string, url: string): Promise<string> {
+  if (onShopStorage(url)) return url;
+  if (!env.MEDIA_BUCKET) throw new Error('The shop could not reach its photo storage. Nothing was changed.');
+  const photo = await readAgentPhoto({ image_url: url });
+  if (!looksLikeImage(photo.bytes, photo.type)) throw new Error(`That link is not the picture it says it is: ${url.slice(0, 80)}`);
+  return (await storeOnShop(env, env.MEDIA_BUCKET, accountId, photo, 'storefront', productId)).url;
+}
+
+const OFF_SHOP_WARNING = 'The site shows photos only from media.teajia.co or its own /photos files. Call again with copy_to_shop: true to keep a copy on the shop, or this photo will not show.';
 
 /* ── row lookup ──────────────────────────────────────────────────────────── */
 
@@ -734,10 +764,12 @@ const setTeaImage: ToolHandler = async (env, auth, args) => {
   const product = await resolveProduct(env, auth.accountId, productId);
   if ('error' in product) return { error: product.error, ...(product.candidates ? { candidates: product.candidates } : {}) };
 
+  const copy = args?.copy_to_shop === true && imageUrl != null && !onShopStorage(imageUrl);
+
   if (!confirm) {
     const token = await issueTicket(env, {
       kind: 'curation:set_tea_image', accountId: auth.accountId, userEmail: auth.userEmail,
-      productId: product.id, imageUrl,
+      productId: product.id, imageUrl, copy,
     }, auth.tokenId);
     return {
       preview: {
@@ -747,6 +779,8 @@ const setTeaImage: ToolHandler = async (env, auth, args) => {
         new_image_url: imageUrl,
         clearing,
         note: 'This replaces the primary photo only. The extra photos in additional_images are untouched.',
+        ...(copy ? { copy_to_shop: 'The photo is fetched and kept on the shop\'s own storage on confirm; the tea keeps that address.' } : {}),
+        ...(imageUrl && !copy && !onShopStorage(imageUrl) ? { warning: OFF_SHOP_WARNING } : {}),
       },
       confirmation_token: token,
       expires_in_seconds: PENDING_TTL_MS / 1000,
@@ -756,18 +790,25 @@ const setTeaImage: ToolHandler = async (env, auth, args) => {
   const ticket = await consumeShared<Ticket, 'curation:set_tea_image'>(env, confirm, 'curation:set_tea_image', auth);
   if (!ticket || ticket.kind !== 'curation:set_tea_image' || ticket.productId !== product.id) return BAD_TICKET;
 
+  let finalUrl = ticket.imageUrl;
+  if (ticket.copy && finalUrl) {
+    try { finalUrl = await keepOnShop(env, ticket.accountId, ticket.productId, finalUrl); }
+    catch (e) { return { error: 'photo_not_copied', message: e instanceof Error ? e.message : String(e) }; }
+  }
+
   await env.DB.batch([
     env.DB.prepare(
       "UPDATE products SET image_url = ?, updated_at = datetime('now') WHERE id = ? AND account_id = ?"
-    ).bind(ticket.imageUrl, ticket.productId, ticket.accountId),
-    profileImageMirror(env, ticket.productId, { image_url: ticket.imageUrl }),
-    auditStmt(env, 'PRODUCT_IMAGE_SET_MCP', { image_url: ticket.imageUrl, previous: product.image_url }, ticket, 'product', ticket.productId, ticket.accountId),
+    ).bind(finalUrl, ticket.productId, ticket.accountId),
+    profileImageMirror(env, ticket.productId, { image_url: finalUrl }),
+    auditStmt(env, 'PRODUCT_IMAGE_SET_MCP', { image_url: finalUrl, previous: product.image_url, ...(finalUrl !== ticket.imageUrl ? { copied_from: ticket.imageUrl } : {}) }, ticket, 'product', ticket.productId, ticket.accountId),
   ]);
 
   return {
     committed: true, action: 'set_tea_image',
     product_id: ticket.productId, product: productLabel(product),
-    image_url: ticket.imageUrl,
+    image_url: finalUrl,
+    ...(finalUrl !== ticket.imageUrl ? { copied_from: ticket.imageUrl } : {}),
   };
 };
 
@@ -804,11 +845,13 @@ const addTeaImages: ToolHandler = async (env, auth, args) => {
   const existingList = parsed.list;
   const toAdd = incoming.filter(url => !existingList.some(have => sameImage(have, url)));
   const nextList = [...existingList, ...toAdd];
+  const copy = args?.copy_to_shop === true;
+  const offShop = toAdd.filter(url => !onShopStorage(url));
 
   if (!confirm) {
     const token = await issueTicket(env, {
       kind: 'curation:add_tea_images', accountId: auth.accountId, userEmail: auth.userEmail,
-      productId: product.id, imageUrls: toAdd, expectedRaw: product.additional_images,
+      productId: product.id, imageUrls: toAdd, expectedRaw: product.additional_images, copy,
     }, auth.tokenId);
     return {
       preview: {
@@ -818,6 +861,8 @@ const addTeaImages: ToolHandler = async (env, auth, args) => {
         will_add: toAdd,
         already_present: incoming.filter(url => !toAdd.includes(url)),
         resulting_additional_images: nextList,
+        ...(copy && offShop.length ? { copy_to_shop: 'These photos are fetched and kept on the shop\'s own storage on confirm; the tea keeps those addresses.' } : {}),
+        ...(!copy && offShop.length ? { warning: OFF_SHOP_WARNING } : {}),
       },
       confirmation_token: token,
       expires_in_seconds: PENDING_TTL_MS / 1000,
@@ -842,21 +887,113 @@ const addTeaImages: ToolHandler = async (env, auth, args) => {
     return { committed: true, action: 'add_tea_images', product_id: product.id, added: [], added_count: 0, additional_images: existingList };
   }
 
-  const serialized = JSON.stringify(nextList);
+  let added = ticket.imageUrls;
+  if (ticket.copy) {
+    try {
+      added = [];
+      for (const url of ticket.imageUrls) added.push(await keepOnShop(env, ticket.accountId, ticket.productId, url));
+    } catch (e) { return { error: 'photo_not_copied', message: e instanceof Error ? e.message : String(e) }; }
+  }
+  const finalList = [...existingList, ...added];
+  const serialized = JSON.stringify(finalList);
   await env.DB.batch([
     env.DB.prepare(
       "UPDATE products SET additional_images = ?, updated_at = datetime('now') WHERE id = ? AND account_id = ?"
     ).bind(serialized, ticket.productId, ticket.accountId),
     profileImageMirror(env, ticket.productId, { canonical_photos: serialized }),
-    auditStmt(env, 'PRODUCT_IMAGES_ADD_MCP', { added: ticket.imageUrls, count: nextList.length }, ticket, 'product', ticket.productId, ticket.accountId),
+    auditStmt(env, 'PRODUCT_IMAGES_ADD_MCP', { added, count: finalList.length, ...(ticket.copy ? { copied_from: ticket.imageUrls } : {}) }, ticket, 'product', ticket.productId, ticket.accountId),
   ]);
 
   return {
     committed: true, action: 'add_tea_images',
     product_id: ticket.productId, product: productLabel(product),
-    added: ticket.imageUrls, added_count: ticket.imageUrls.length,
-    additional_images: nextList,
+    added, added_count: added.length,
+    additional_images: finalList,
   };
+};
+
+const uploadTeaGallery: ToolHandler = async (env, auth, args) => {
+  const productId = optionalText(args?.product_id);
+  if (!productId || !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(productId)) {
+    return { error: 'exact_stock_id_required' };
+  }
+  const files: unknown = args?.photos;
+  if (!Array.isArray(files) || files.length < 1 || files.length > 3) return { error: 'one_to_three_photos_required' };
+  const product = await env.DB.prepare(
+    "SELECT id, given_name, product_name, image_url, additional_images FROM products WHERE id = ? AND account_id = ? AND status <> 'Archived' AND type <> 'Teaware'"
+  ).bind(productId, auth.accountId).first<ProductRow>();
+  if (!product) return { error: 'product_not_found' };
+  const extras = parseImageArray(product.additional_images);
+  if ('error' in extras) return extras;
+  if (product.image_url?.trim() || extras.list.length) return { error: 'existing_gallery_requires_review' };
+  if (!env.MEDIA_BUCKET) return { error: 'photo_storage_unavailable' };
+
+  const accepted: { filename: string; hash: string; photo: Awaited<ReturnType<typeof readAgentPhoto>> }[] = [];
+  for (const file of files) {
+    const filename = file?.filename;
+    const image = file?.image_base64;
+    if (typeof filename !== 'string' || !/^[a-z0-9_. -]{1,100}\.jpe?g$/i.test(filename)
+      || typeof image !== 'string' || image.length > 8 * 1024 * 1024) {
+      return { error: 'plain_jpeg_filename_and_bytes_required' };
+    }
+    try {
+      const photo = await readAgentPhoto({ image_base64: image, mime_type: 'image/jpeg' });
+      if (!looksLikeImage(photo.bytes, photo.type) || photo.bytes.at(-2) !== 0xff || photo.bytes.at(-1) !== 0xd9) {
+        return { error: 'invalid_jpeg', filename };
+      }
+      const hash = await sha256Hex(image.replace(/\s+/g, ''));
+      if (accepted.some(item => item.hash === hash || item.filename === filename)) return { error: 'duplicate_gallery_photo' };
+      accepted.push({ filename, hash, photo });
+    } catch {
+      return { error: 'invalid_jpeg', filename };
+    }
+  }
+  const hashes = await Promise.all(accepted.map(item => sha256Hex(item.filename + '\n' + item.hash)));
+  const confirm = optionalText(args?.confirm);
+  if (!confirm) {
+    const token = await issueTicket(env, {
+      kind: 'curation:upload_tea_gallery', accountId: auth.accountId, userEmail: auth.userEmail,
+      productId, imageUrl: product.image_url, additional: product.additional_images, hashes,
+    }, auth.tokenId);
+    return {
+      preview: { action: 'upload_tea_gallery', product: { id: productId, name: productLabel(product), product_name: product.product_name },
+        photos: accepted.map((item, index) => ({ filename: item.filename, slot: index + 1 })) },
+      confirmation_token: token, expires_in_seconds: PENDING_TTL_MS / 1000,
+    };
+  }
+
+  const ticket = await consumeShared<Ticket, 'curation:upload_tea_gallery'>(env, confirm, 'curation:upload_tea_gallery', auth);
+  if (!ticket || ticket.productId !== productId) return BAD_TICKET;
+  if (JSON.stringify(ticket.hashes) !== JSON.stringify(hashes)) return { error: 'gallery_files_changed_since_preview' };
+  if (ticket.imageUrl !== product.image_url || ticket.additional !== product.additional_images) {
+    return { error: 'gallery_changed_since_preview' };
+  }
+
+  const urls: string[] = [];
+  for (const item of accepted) {
+    urls.push((await storeOnShop(env, env.MEDIA_BUCKET, auth.accountId, item.photo, 'storefront', productId)).url);
+  }
+  const extrasJson = JSON.stringify(urls.slice(1));
+  // Guard the gallery, profile mirror, and activity log in the same D1 batch.
+  // The new media URLs are unique to this attempt.
+  const installed = 'EXISTS (SELECT 1 FROM products WHERE id = ? AND account_id = ? AND image_url = ? AND additional_images = ?)';
+  const installedArgs = [productId, auth.accountId, urls[0], extrasJson];
+  const results = await env.DB.batch([
+    env.DB.prepare(
+      "UPDATE products SET image_url = ?, additional_images = ?, updated_at = datetime('now') WHERE id = ? AND account_id = ? AND status <> 'Archived' AND image_url IS ? AND additional_images IS ?"
+    ).bind(urls[0], extrasJson, productId, auth.accountId, ticket.imageUrl, ticket.additional),
+    env.DB.prepare(
+      `UPDATE tea_profiles SET image_url = ?, canonical_photos = ?, updated_at = datetime('now')
+       WHERE id = ? AND ${installed}`
+    ).bind(urls[0], extrasJson, `prof_${productId}`, ...installedArgs),
+    env.DB.prepare(
+      `INSERT INTO activity_logs (id, action, details, user_email, entity_type, entity_id, account_id)
+       SELECT ?, 'PRODUCT_GALLERY_UPLOAD_MCP', ?, ?, 'product', ?, ? WHERE ${installed}`
+    ).bind(crypto.randomUUID(), JSON.stringify({ photos: accepted.map((item, i) => ({ filename: item.filename, url: urls[i] })) }),
+      auth.userEmail, productId, auth.accountId, ...installedArgs),
+  ]);
+  if (!results[0].meta.changes) return { error: 'gallery_changed_since_preview' };
+  return { committed: true, product_id: productId, image_url: urls[0], additional_images: urls.slice(1) };
 };
 
 const removeTeaImage: ToolHandler = async (env, auth, args) => {
@@ -942,6 +1079,7 @@ const removeTeaImage: ToolHandler = async (env, auth, args) => {
 /* ── definitions ─────────────────────────────────────────────────────────── */
 
 const CONFIRM_ARG = { type: 'string', description: 'Confirmation token from the preview response. Omit on the first call.' };
+const COPY_TO_SHOP_ARG = { type: 'boolean', description: 'true to fetch a photo that is not on media.teajia.co and keep a copy on the shop\'s own storage, so the page can show it. The site shows no other host.' };
 
 const defs: ToolDefinition[] = [
   {
@@ -1038,12 +1176,13 @@ const defs: ToolDefinition[] = [
   {
     name: 'set_tea_image',
     scope: 'catalog:write',
-    description: 'Set a tea\'s primary photo — the one the shop and every listing shows. Takes a URL that is already hosted (upload the file first via the admin, then pass the returned https://media.teajia.co/... URL). Pass image_url as null to clear the photo. The extra photos are untouched. Two-step preview/confirm.',
+    description: 'Set a tea\'s primary photo — the one the shop and every listing shows. Takes a photo URL: one on media.teajia.co or root-relative as it is, or any https photo (a GitHub raw link, a Drive link shared to anyone) with copy_to_shop: true, which keeps a copy on the shop\'s storage. Pass image_url as null to clear the photo. The extra photos are untouched. Two-step preview/confirm.',
     inputSchema: {
       type: 'object',
       properties: {
         product_id: { type: 'string', description: 'Product id from search_tea/get_tea.' },
         image_url: { type: ['string', 'null'], description: 'https:// or root-relative URL of the photo. null clears the primary photo.' },
+        copy_to_shop: COPY_TO_SHOP_ARG,
         confirm: CONFIRM_ARG,
       },
       required: ['product_id', 'image_url'],
@@ -1053,18 +1192,42 @@ const defs: ToolDefinition[] = [
   {
     name: 'add_tea_images',
     scope: 'catalog:write',
-    description: 'Add extra photos to a tea, appended after the ones it already has. URLs only, already hosted. Photos the tea already has are reported and skipped. Never replaces the existing set. Two-step preview/confirm.',
+    description: 'Add extra photos to a tea, appended after the ones it already has. URLs on media.teajia.co or root-relative as they are; any other https photo with copy_to_shop: true, which keeps a copy on the shop\'s storage. Photos the tea already has are reported and skipped. Never replaces the existing set. Two-step preview/confirm.',
     inputSchema: {
       type: 'object',
       properties: {
         product_id: { type: 'string', description: 'Product id from search_tea/get_tea.' },
         image_urls: { type: 'array', items: { type: 'string' }, description: 'https:// or root-relative photo URLs to append. Use this or image_url.' },
         image_url: { type: 'string', description: 'A single photo URL, for the common case.' },
+        copy_to_shop: COPY_TO_SHOP_ARG,
         confirm: CONFIRM_ARG,
       },
       required: ['product_id'],
     },
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  },
+  {
+    name: 'upload_tea_gallery',
+    scope: 'catalog:write',
+    description: 'Upload one to three prepared JPEGs as an ordered gallery to an exact Stock tea with no existing gallery. Preview first, then resend the same files in the same order with the confirmation token. Only the photo fields change.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        product_id: { type: 'string', description: 'Exact Stock UUID.' },
+        photos: {
+          type: 'array', minItems: 1, maxItems: 3,
+          items: {
+            type: 'object',
+            properties: { filename: { type: 'string' }, image_base64: { type: 'string' } },
+            required: ['filename', 'image_base64'],
+            additionalProperties: false,
+          },
+        },
+        confirm: CONFIRM_ARG,
+      },
+      required: ['product_id', 'photos'],
+      additionalProperties: false,
+    },
   },
   {
     name: 'remove_tea_image',
@@ -1092,6 +1255,7 @@ const handlers: Record<string, ToolHandler> = {
   unpublish_collection: unpublishCollection,
   set_tea_image: setTeaImage,
   add_tea_images: addTeaImages,
+  upload_tea_gallery: uploadTeaGallery,
   remove_tea_image: removeTeaImage,
 };
 

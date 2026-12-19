@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { Check, Info, Plus, X, Moon, Zap, Focus, Wind } from 'lucide-react';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';

@@ -255,7 +255,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
   }, [filterSource]);
 
   // User Interaction State, persisted via Zustand store
-  const { favoriteTeas, toggleFavoriteTea, compareItems, recentlyViewed, shopPriceWeight, setShopPriceWeight, shopSort, setShopSort, shopSavedOnly, setShopSavedOnly } = useAppStore();
+  const { favoriteTeas, toggleFavoriteTea, compareItems, recentlyViewed, shopPriceWeight, setShopPriceWeight, shopSort, setShopSort, shopSavedOnly, setShopSavedOnly, shopTeaView, setShopTeaView } = useAppStore();
   const savedOnly = !openPreview && shopSavedOnly;
   const userFavorites = useMemo(() => new Set(favoriteTeas), [favoriteTeas]);
   const [showCompare, setShowCompare] = useState(false);
@@ -277,11 +277,15 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
   const location = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
   const didHydrateFromUrl = useRef(false);
+  // The write-back below runs in the same pass as the hydration, before the seeded state
+  // lands; skipping that one pass keeps it from wiping the address it was seeded from.
+  const justHydrated = useRef(false);
 
   // One-way hydration: on first render, seed state from the URL.
   useEffect(() => {
     if (didHydrateFromUrl.current) return;
     didHydrateFromUrl.current = true;
+    justHydrated.current = true;
     const type = searchParams.get('type');
     const region = searchParams.get('region');
     const flavor = searchParams.get('flavor');
@@ -315,6 +319,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
   // location.pathname dep re-runs the sync once the modal closes back to /shop.
   useEffect(() => {
     if (!didHydrateFromUrl.current) return;
+    if (justHydrated.current) { justHydrated.current = false; return; }
     if (PRODUCT_PATH_RE.test(location.pathname)) return;
     const next = new URLSearchParams(searchParams);
     const flavorTerm = tastingFilter?.categoryId === 'flavor' ? tastingFilter.termId : null;
@@ -331,7 +336,8 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
     if (activeFlavorTags.length > 0) next.set('flavorTag', activeFlavorTags.join(','));
     else next.delete('flavorTag');
     if (next.toString() !== searchParams.toString()) {
-      setSearchParams(next, { replace: true });
+      // Keep what the link that brought the reader here said (a tea page's thread names its tea).
+      setSearchParams(next, { replace: true, state: location.state });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeType, activeRegion, activeFeeling, tastingFilter, activeMoodTags, activeFlavorTags, location.pathname]);
@@ -477,6 +483,16 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
   /* The shop's one top bar (shop/ShopBar.tsx) is drawn here, with this list's
      own controls; the shelves, cart and owner's view come from the page. */
   const barHead = useContext(ShopBarHeadContext);
+  /* What this person's open order already holds of each tea, in grams: the row says so, and its Add reads "Add more". */
+  const publicCart = useAppStore(state => state.publicCart);
+  const gramsInOrder = useMemo(() => {
+    const grams = new Map<string, number>();
+    for (const line of publicCart) {
+      if (line.category !== 'tea') continue;
+      grams.set(line.id, (grams.get(line.id) ?? 0) + (line.quantityGrams || 0));
+    }
+    return grams;
+  }, [publicCart]);
   const barFilters: ShopBarFilters = {
     type: {
       name: 'Type',
@@ -510,6 +526,14 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
       options: SORT_OPTIONS,
       pick: id => setShopSort(id as typeof shopSort),
     },
+    view: barHead && !openPreview ? {
+      name: 'View',
+      current: shopTeaView,
+      currentLabel: shopTeaView === 'squares' ? 'Squares' : 'List',
+      changed: false,
+      options: [{ id: 'list', label: 'List' }, { id: 'squares', label: 'Squares' }],
+      pick: id => setShopTeaView(id === 'squares' ? 'squares' : 'list'),
+    } : undefined,
     saved: openPreview ? undefined : { on: shopSavedOnly, set: setShopSavedOnly },
     bought: !openPreview && boughtTeas.length > 0 ? { on: boughtOnly, set: setBoughtOnly } : undefined,
     search: { text: searchText, set: setSearchText },
@@ -548,7 +572,8 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
   };
 
   return (
-    <div className="w-full pb-32">
+    /* In the shop the list closes on its own line (TeaLedger), so no empty block follows it. */
+    <div className={`w-full ${barHead ? 'pb-4' : 'pb-32'}`}>
 
       {/* The swipe-between-teas card used to open here. Tapping a tea is a real
           navigation to the product page now, one address with one rendering, so
@@ -568,7 +593,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
               // panel as though it were a recommendation made to the reader.
               { id: 'Curated', label: 'On the Shelf' },
               { id: 'Sale', label: 'On Sale' },
-              { id: 'Liked', label: 'My Likes' },
+              { id: 'Liked', label: 'Kept' },
               { id: 'Tasted', label: 'Tasted' },
             ]}
             activeTab={specialFilter}
@@ -801,6 +826,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
              {savedOnly && <SendAsCollection productIds={filteredInventory.map(item => item.id)} />}
              <TeaLedger
                groups={groupedInventory}
+               photoLook="leaf"
                activeType={activeType}
                specialFilter={specialFilter}
                tastingCounts={tastingCounts}
@@ -814,6 +840,16 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
                boughtFor={openPreview ? undefined : item => { const tea = boughtById.get(item.id); return tea ? boughtAmount(tea) : null; }}
                onChooseAmount={onAddToCart ? item => setAmountItemId(item.id) : undefined}
                onAddToCart={onAddToCart ? handleAddWithFeedback : undefined}
+               shopList={Boolean(barHead) && !openPreview}
+               view={barHead && !openPreview ? { current: shopTeaView, set: setShopTeaView } : undefined}
+               inOrderFor={onAddToCart && !openPreview ? item => {
+                 const grams = gramsInOrder.get(item.id);
+                 return grams ? `In your order · ${grams}g` : null;
+               } : undefined}
+               onEnd={barHead && !savedOnly && barHead.tabs.some(tab => tab.id === 'teaware') ? {
+                 label: 'Teaware for pouring them',
+                 go: () => { barHead.onTab('teaware'); window.scrollTo({ top: 0 }); },
+               } : undefined}
              />
              </>
            )}

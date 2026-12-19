@@ -1,29 +1,35 @@
 import { Helmet } from 'react-helmet-async';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { BAR_WORDS } from '../../components/navSections';
+import { TEA_SPACES_TITLE } from '../../lib/teaHouses';
 import { Icons } from '../../components/Icons';
 import {
   ActionBand, Band, BandDrawing, BandImage, BandKicker, BandLine, BandPhoto, BandRun, CoverBand, SplitBand, TeaSpaceRoot,
 } from '../../components/teaSpace/TeaSpaceBands';
-import { KettleDrawing, TeaTableDrawing, TwoCupsDrawing } from '../../components/teaSpace/drawings';
+import { TeaTableDrawing, TwoCupsDrawing } from '../../components/teaSpace/drawings';
 import {
   SpaceOwnerBar, SpacePhotoEditButton, SpacePhotos, SpaceWords, useSpacePhotoEdit, useTeaSpaceOwner,
 } from '../../components/host/TeaSpacePageEditor';
 import { LoadFailed } from '../../components/shared/LoadFailed';
-import { EmblemLoader } from '../../components/shared/EmblemLoader';
+import { PhotoSheet } from '../../components/teaTable/PhotoSheet';
+import { isBandFilm } from '../../components/teaSpace/TeaSpaceBands';
+import { PageOutline } from '../../components/shared/SectionSkeleton';
 import { useSignedIn } from '../../hooks/useMayHost';
 import { mediaUrl } from '../../lib/mediaUrl';
 import { yourTablePlaceOpen } from '../../lib/yourTablePlace';
-import { keeperLinkLabel, useTeaSpace, type PublicTeaSpace } from '../../lib/teaHousesApi';
+import { isTeajiaWork, keeperLinkLabel, photosByPart, useSitsAtSpace, useTeaSpace, type PublicTeaSpace } from '../../lib/teaHousesApi';
+import { SitPiece } from '../../components/teaTable/TablePieces';
 
 /**
  * One tea space's own page, /tea-houses/space/:id (Adrian, 2026-12-04): "This
  * will never show the location, just how beautiful the place is. A little bit
  * around the design aesthetic, the concept, and it can link to whose space it
  * is." The cover photograph with its name and one line on its look; then the
- * owner's three answers, each beside one of their photographs (the room, the
- * table, how tea is poured here); the rest of the photographs; whose space it
- * is; and a seat. Its area shows ("It's the area, not the point"); never an
+ * owner's answers, each beside one of their photographs (the room and the
+ * table; how tea is poured belongs to each sit, not the space: Adrian,
+ * 2026-12-15, "It can change every time"); the rest of the photographs; what
+ * a guest should know before coming; the sits held here that are on the Tea
+ * table, so the page grows from use; whose space it is; and a way to host here. Its area shows ("It's the area, not the point"); never an
  * address or a map, which stay with guests the host says yes to.
  *
  * Its owner edits it here, on the page as people will see it (Adrian,
@@ -38,13 +44,13 @@ import { keeperLinkLabel, useTeaSpace, type PublicTeaSpace } from '../../lib/tea
 const ANSWERS = [
   { key: 'room', kicker: 'The room', drawing: <TeaTableDrawing />, hint: 'What it is made of, the light, what you see from where you sit.' },
   { key: 'table', kicker: 'The table', drawing: <TwoCupsDrawing />, hint: 'The table itself, and what is always on it.' },
-  { key: 'pour', kicker: 'How tea is poured here', drawing: <KettleDrawing />, hint: 'The way a sit goes in this room.' },
 ] as const;
 
 export default function TeaSpacePage() {
   const { id = '' } = useParams();
   const [params] = useSearchParams();
   const query = useTeaSpace(id);
+  const sits = useSitsAtSpace(id).data?.sits ?? [];
   const signedIn = useSignedIn();
   const owner = useTeaSpaceOwner(id, signedIn);
   const editing = owner.owned && params.get('as') !== 'guest';
@@ -57,15 +63,15 @@ export default function TeaSpacePage() {
   const back = (
     <Link to="/tea-houses" className="tap-target flex items-center gap-2 px-3 font-sans text-ui-13 text-tea-text-sec transition-colors duration-200 hover:text-tea-text">
       <Icons.ChevronLeft className="h-4 w-4" aria-hidden="true" />
-      {BAR_WORDS.houses}
+      {TEA_SPACES_TITLE}
     </Link>
   );
 
-  if (query.isPending || (signedIn && owner.answer.isPending)) return <EmblemLoader />;
+  if (query.isPending || (signedIn && owner.answer.isPending)) return <PageOutline />;
   if (!space) {
     return (
       <TeaSpaceRoot testId="tea-space-page" padNav>
-        <Helmet><title>{`${BAR_WORDS.houses} · Teajia`}</title></Helmet>
+        <Helmet><title>{`${TEA_SPACES_TITLE} · Teajia`}</title></Helmet>
         <Band heading="This space is not shown just now" centered>
           <LoadFailed sentence="Its owner may have taken it off for a while, or it could not be opened just now." onRetry={() => { void query.refetch(); }} />
           <p className="tsb-meta"><Link to="/tea-houses" className="tap-target inline-flex items-center underline underline-offset-4">Every tea space</Link></p>
@@ -82,7 +88,8 @@ export default function TeaSpacePage() {
   // in a row.
   const beside = rest.slice(0, answered.length);
   const after = rest.slice(answered.length);
-  const closing = after[after.length - 1] ?? cover ?? '/photos/tea-houses/cover.webp';
+  // Read top to bottom every photograph has its part, so the closing seat takes the cover, far from it.
+  const closing = (editing ? after[after.length - 1] : undefined) ?? cover ?? '/photos/tea-houses/cover.webp';
   const more = after.slice(0, -1);
   const served = space.served_by;
   // A space that is a house of its own (Adrian, 2026-12-06: the Intaaya
@@ -90,12 +97,13 @@ export default function TeaSpacePage() {
   // account's person; and no one else hosts at it from here.
   const keeper = space.keeper ?? null;
   const keeperLinks = space.keeper_links ?? [];
-  const hostHere = !owner.owned && !keeper && yourTablePlaceOpen();
+  const work = isTeajiaWork(space);
+  const hostHere = !owner.owned && !work && yourTablePlaceOpen();
 
   return (
     <TeaSpaceRoot testId="tea-space-page" revealDeps={[space.id, editing]} padNav>
       <Helmet>
-        <title>{`${space.name} · ${BAR_WORDS.houses} · Teajia`}</title>
+        <title>{`${space.name} · ${TEA_SPACES_TITLE} · Teajia`}</title>
         {space.line && <meta name="description" content={space.line} />}
       </Helmet>
 
@@ -109,7 +117,7 @@ export default function TeaSpacePage() {
             <SpacePhotoEditButton editor={photoEdit} url={cover} label="the cover photograph" />
           </>
         ) : undefined}
-        kicker={space.area ? `A tea space · ${space.area}` : 'A tea space'}
+        kicker={[work ? 'Set up by Teajia' : 'A tea space', space.area].filter(Boolean).join(' · ')}
         title={space.name}
         lede={editing
           ? <SpaceWords owner={owner} field="line" value={space.line} label="One line on its look" max={160}
@@ -124,7 +132,26 @@ export default function TeaSpacePage() {
         </Band>
       )}
 
-      {answered.length > 0 && (
+      {!editing && <SpaceWalk space={space} parts={answered} photos={rest} />}
+
+      {editing && (
+        <Band testId="tea-space-edit-before">
+          <h2 className="tsb-kicker">Before you come</h2>
+          <SpaceWords owner={owner} field="before" value={space.before ?? null} label="Before you come" max={200}
+            placeholder="What is always true here: shoes off, no scent." className="tsb-line" testId="tea-space-edit-before-words" />
+        </Band>
+      )}
+
+      {sits.length > 0 && (
+        <Band testId="tea-space-sits">
+          <h2 className="tsb-kicker">Sits here</h2>
+          <div className="tsp-sits">
+            {sits.map(item => <SitPiece key={item.id} item={item} />)}
+          </div>
+        </Band>
+      )}
+
+      {editing && answered.length > 0 && (
         <BandRun>
           {answered.map((answer, i) => (
             <SplitBand
@@ -148,7 +175,7 @@ export default function TeaSpacePage() {
         </BandRun>
       )}
 
-      {more.length > 0 && (
+      {editing && more.length > 0 && (
         <Band label={`More of ${space.name}`} testId="tea-space-more">
           <ul className="tsp-gallery" aria-label={`Photographs of ${space.name}`}>
             {more.map(url => (
@@ -167,7 +194,7 @@ export default function TeaSpacePage() {
         </Band>
       )}
 
-      {(keeper || served || hostHere) && (
+      {(keeper || served) && (
         <Band label={`Whose space ${space.name} is`} testId="tea-space-people">
           <div className="tsp-people">
             {keeper ? (
@@ -181,6 +208,14 @@ export default function TeaSpacePage() {
                     </a>
                   </p>
                 ))}
+                {served && (
+                  <p className="tsb-meta" data-testid="tea-space-served-by">
+                    Set up by{' '}
+                    <Link to={`/people/${encodeURIComponent(served.slug)}`} className="tap-target inline-flex items-center underline underline-offset-4">
+                      {served.name}
+                    </Link>
+                  </p>
+                )}
               </div>
             ) : served && (
               <div data-testid="tea-space-owner">
@@ -193,31 +228,88 @@ export default function TeaSpacePage() {
                 </p>
               </div>
             )}
-            {hostHere && (
-              <div data-testid="tea-space-host-here">
-                <BandKicker>Host here</BandKicker>
-                <h2 className="tsb-heading">Pour at this space</h2>
-                <p className="tsb-meta">
-                  <Link to={`/account/host?space=${encodeURIComponent(id)}`} className="tap-target inline-flex items-center underline underline-offset-4">
-                    Host a table here
-                  </Link>
-                </p>
-                <p className="tsb-meta">It opens once {served?.name ?? 'its owner'} says yes.</p>
-              </div>
-            )}
           </div>
         </Band>
       )}
 
-      <ActionBand
-        src={mediaUrl(closing)}
-        title="Ask for a"
-        italic="seat"
-        line="The next sits, and how to ask for one."
-        to="/events"
-        testId="tea-space-seat"
-      />
+      {work ? (
+        <ActionBand
+          src={mediaUrl(closing)}
+          kicker={<>{BAR_WORDS.offerings}</>}
+          title="Open a"
+          italic="tea space"
+          line="A tea space of your own, set up the same way."
+          to="/advise"
+          testId="tea-space-work"
+        />
+      ) : hostHere ? (
+        <ActionBand
+          src={mediaUrl(closing)}
+          title="Host a table"
+          italic="here"
+          line={`Set a sit at ${space.name}. It opens once ${served?.name ?? 'its owner'} says yes.`}
+          to={`/account/host?space=${encodeURIComponent(id)}`}
+          testId="tea-space-host-here"
+        />
+      ) : (
+        <ActionBand
+          src={mediaUrl(closing)}
+          title="Sit at the"
+          italic="tea table"
+          line="What people have poured, photographed and kept."
+          to="/tea-table"
+          testId="tea-space-seat"
+        />
+      )}
       {photoEdit.photoEditor}
     </TeaSpaceRoot>
+  );
+}
+
+type Part = (typeof ANSWERS)[number];
+
+/**
+ * The space read top to bottom (Adrian, 2026-12-15, round five "The plate and
+ * the walk-through"): each part's words
+ * with its own photographs right under them, then where it is. Every
+ * photograph sits with the words about what it shows; none shows on its own.
+ */
+function SpaceWalk({ space, parts, photos }: { space: PublicTeaSpace; parts: readonly Part[]; photos: string[] }) {
+  const stills = photos.filter(src => !isBandFilm(src));
+  const shared = photosByPart(stills, parts.length);
+  return (
+    <>
+      {parts.map((part, index) => (
+        <Band key={part.key} testId={`tea-space-part-${part.key}`}>
+          <h2 className="tsb-kicker">{part.kicker}</h2>
+          <BandLine>{space[part.key]}</BandLine>
+          {shared[index].length > 0 && (
+            <div className="tsp-walk-photos">
+              <PhotoSheet photos={shared[index].map(src => ({ id: src, src: mediaUrl(src), alt: `${part.kicker}, ${space.name}` }))}
+                label={`${part.kicker}, ${space.name}`} />
+            </div>
+          )}
+        </Band>
+      ))}
+      {parts.length === 0 && stills.length > 0 && (
+        <Band label={`Photographs of ${space.name}`} testId="tea-space-more">
+          <div className="tsp-walk-photos">
+            <PhotoSheet photos={stills.map(src => ({ id: src, src: mediaUrl(src), alt: space.name }))} label={`Photographs of ${space.name}`} />
+          </div>
+        </Band>
+      )}
+      {space.area && (
+        <Band testId="tea-space-where">
+          <h2 className="tsb-kicker">Where</h2>
+          <p className="tsb-heading">{space.area}</p>
+        </Band>
+      )}
+      {space.before && (
+        <Band testId="tea-space-before">
+          <h2 className="tsb-kicker">Before you come</h2>
+          <BandLine>{space.before}</BandLine>
+        </Band>
+      )}
+    </>
   );
 }

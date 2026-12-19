@@ -39,8 +39,8 @@ for (const viewport of ['phone', 'desktop'] as const) {
     });
     await page.goto(`/admin/compass?tab=library&entry=${entryId}`, { waitUntil: 'domcontentloaded' });
     await openRecordSection(page, 'Source material'); // Build this tea lives on the Notes tab
-    await page.getByTestId('library-entry-detail').getByRole('button', { name: 'Build this tea', exact: true }).click();
-    const workspace = page.getByRole('dialog', { name: 'Build this tea', exact: true });
+    await page.getByTestId('library-entry-detail').getByRole('button', { name: 'Integrate into description', exact: true }).click();
+    const workspace = page.getByRole('dialog', { name: 'Integrate into description', exact: true });
     const initialWrites = writes.length;
     await workspace.getByRole('button', { name: 'Link a talk from AR Create', exact: true }).click();
     await workspace.getByRole('textbox', { name: 'Find a talk', exact: true }).fill('Aged tea');

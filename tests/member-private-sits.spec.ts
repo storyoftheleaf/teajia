@@ -80,7 +80,7 @@ test('a person with no shop membership can start one private sit and open it aga
   await page.getByRole('textbox', { name: 'Your private note' }).fill('Steam against the window.');
   await page.getByRole('button', { name: 'Save private note' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Note saved' })).toBeVisible();
-  await page.getByRole('link', { name: 'Back to Your sits' }).click();
+  await page.getByRole('link', { name: 'Back to Your tables' }).click();
   await expect(page.getByRole('link', { name: 'Tea sit' })).toBeVisible();
   expect(writes).toEqual(['create']);
 });
@@ -89,9 +89,9 @@ test('opening the invite does not join until a signed-in person accepts', async 
   await signedIn(page, 'guest');
   const writes = await mockSits(page, 'guest');
   await page.goto(`${journey}/invite#${invite}`);
-  await expect(page.getByRole('button', { name: 'Join this sit' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Join this table' })).toBeVisible();
   expect(writes).toEqual([]);
-  await page.getByRole('button', { name: 'Join this sit' }).click();
+  await page.getByRole('button', { name: 'Join this table' }).click();
   await expect(page).toHaveURL(new RegExp(`/sits/${sitId}$`));
   await expect(page.getByRole('heading', { name: 'Tea sit' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Invite someone' })).toHaveCount(0);

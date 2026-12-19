@@ -40,6 +40,7 @@ import { useStepParam } from '../../hooks/useStepParam';
 import { hasTeaCredit, useMyTeaCredit } from '../../hooks/useMyTeaCredit';
 import { historyIndex } from '../../admin/components/adminHistory';
 import { usePrivateQueryScope } from '../../admin/hooks/usePrivateQueryScope';
+import { WhatThereIs, tableDoors } from '../teaTable/WhatThereIs';
 
 interface AccountPanelProps {
   onClose: () => void;
@@ -598,7 +599,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
 
   const headerTitle =
     panelView === 'location-switcher' ? 'Switch table' :
-    panelView === 'events' ? 'Sessions' :
+    panelView === 'events' ? 'Tables' :
     panelView === 'signin' ? 'Sign In' :
     panelView === 'signup' ? 'Create Account' :
     panelView === 'journal' ? 'Tasting Journal' :
@@ -710,7 +711,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
       <div
         ref={focusTrapRef}
         className={asPage
-          ? 'bg-tea-bg flex flex-col min-h-full'
+          ? 'page-bleed bg-tea-bg flex flex-col min-h-full'
           : 'fixed inset-0 sidebar-inset bg-tea-bg z-panel-modal flex flex-col'}
         data-testid={asPage ? 'your-table-page' : undefined}
         style={asPage ? undefined : {
@@ -820,7 +821,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
               <div className="px-6 pt-6 pb-6 animate-[fadeIn_0.25s_ease-out] space-y-1">
                 <div className="mb-4">
                   <p className="label-caps text-tea-text-dim mb-2">
-                    {activeAccount?.name || 'Sessions'} · {new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+                    {activeAccount?.name || 'Tables'} · {new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
                   </p>
                   <h2 className="h2">
                     Gather <em className="text-tea-gold italic">around tea.</em>
@@ -858,9 +859,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
                     ))}
                   </div>
                 ) : displayedEvents.length === 0 ? (
-                  <p className="font-body italic text-ui-15 text-tea-text-sec py-10 text-center">
-                    {eventListFilter === 'past' ? 'No past sessions yet.' : eventListFilter === 'open' ? 'No open seats right now.' : 'No upcoming gatherings at this table.'}
-                  </p>
+                  <WhatThereIs sits={2} rooms={2} doors={tableDoors()} testId="your-table-tables-onward" />
                 ) : (
                   <div>
                     {displayedEvents.map((ev, i) => {

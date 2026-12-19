@@ -29,11 +29,3 @@ Tongmu village, Wuyi Mountains, Fujian. The birthplace of all red tea. In 1920 t
 ## Processing
 
 Traditional Tongmu Zhengshan Xiaozhong processing from the early Republican era. Pine-smoked over local pine wood, which was the standard method before modern production began emphasizing the unsmoked style. A century of aging has entirely absorbed the smoke character into the body of the tea.
-
-## Mood
-
-time collapsed
-
-## Experience
-
-The smoke is gone. What a century leaves behind is dark sweetness, ancient wood, and a body that coats the mouth like honey dissolved in mineral water. There is no astringency, no sharpness, nothing to push against. It simply arrives and stays.

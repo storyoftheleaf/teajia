@@ -2,9 +2,12 @@
 // (api.stockMovements) and where it is kept, the shop's own places and one
 // tea's split (api.stockPlaces, worker/src/stockPlaces.ts).
 
+/** The query key for one tea's split between places, shared by every reader. */
+export const stockPlacesKey = (productId: string) => ['stock_places', productId] as const;
+
 /** One tea's stock split by place, as the worker reads it: the total, each place, and what is not placed yet. */
 export interface StockPlacesSplit { total: number; unit: 'g' | 'pieces'; places: Array<{ id: string; name: string; amount: number }>; not_placed: number }
-export interface StockPlace { id: string; name: string; position: number }
+export interface StockPlace { id: string; name: string; position: number; region?: string | null }
 
 interface StockPlacesApiDependencies {
   apiUrl: string;
@@ -43,7 +46,7 @@ export function createStockPlacesApi({ apiUrl, authedFetch }: StockPlacesApiDepe
   return {
     list: (): Promise<{ places: StockPlace[] }> => authedFetch(`${apiUrl}/api/stock-places`),
     create: (name: string): Promise<{ place: StockPlace }> => authedFetch(`${apiUrl}/api/stock-places`, json('POST', { name })),
-    update: (id: string, patch: { name?: string; position?: number; archived?: boolean }) =>
+    update: (id: string, patch: { name?: string; position?: number; archived?: boolean; region?: string | null }) =>
       authedFetch(`${apiUrl}/api/stock-places/${encodeURIComponent(id)}`, json('PUT', patch)),
     forProduct: (productId: string): Promise<{ product_id: string; stock_places: StockPlacesSplit }> =>
       authedFetch(`${apiUrl}/api/products/${encodeURIComponent(productId)}/stock-places`),

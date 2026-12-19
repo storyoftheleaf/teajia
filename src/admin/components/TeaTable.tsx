@@ -7,6 +7,7 @@ import { TEA_TYPES } from '../../wisdom';
 import { formatCurrency } from '../utils';
 import { getThemeColor } from '../themeUtils';
 import { TeaDetailsModal } from './TeaDetailsModal';
+import { isLowStock } from '../../../shared/lowStock';
 
 const ROW_HEIGHT = 36;
 
@@ -310,7 +311,7 @@ export const TeaTable: React.FC<TeaTableProps> = ({
                       }}
                     >
                         {sortedProducts.map(product => {
-                            const isLowStock = product.stockGrams < product.lowStockThreshold;
+                            const lowStock = isLowStock(product);
                             const dotColor = getThemeColor(product.type);
 
                             return (
@@ -366,7 +367,7 @@ export const TeaTable: React.FC<TeaTableProps> = ({
 
                                     {isAdmin && (
                                         <td className="px-4 align-middle overflow-hidden text-right">
-                                            <span className={`num text-xs inline-flex items-center gap-1 justify-end ${product.inTransit ? 'text-tea-gold font-medium' : isLowStock ? 'text-tea-gold font-medium' : 'text-tea-text-sec'}`}>
+                                            <span className={`num text-xs inline-flex items-center gap-1 justify-end ${product.inTransit ? 'text-tea-gold font-medium' : lowStock ? 'text-tea-gold font-medium' : 'text-tea-text-sec'}`}>
                                                 {product.inTransit && <Package size={10} className="text-tea-gold" />}
                                                 {Math.round(product.stockGrams)}g
                                             </span>

@@ -59,9 +59,11 @@ Decide the door:
 
 - **One-way door** if the change runs a D1 migration with `UPDATE`, `DELETE`
   or `INSERT` on existing rows, sends email or WhatsApp or any message to
-  customers, changes money, pricing or payment flow, or deletes stored files
-  or images.
-- **Two-way door** otherwise: reverting the merge undoes it.
+  customers, changes a price a customer sees or pays or the payment flow, or
+  deletes stored files or images.
+- **Two-way door** otherwise: a revert fully undoes it and it moves no price a
+  customer sees or pays today. It merges on green. Say in Blast radius which
+  prices you checked (Adrian, 2026-12-15).
 
 Blast radius is one plain sentence: who notices if it's wrong, and how fast.
 

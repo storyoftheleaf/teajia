@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import { useCaptureSave } from '../curate/useCaptureSave';
 import { TeaCup } from '../TeaCupIcon';
 import { TeawareSheets } from '../curate/TeawareSheets';
@@ -15,7 +16,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, BookOpen, Camera, Check, ChevronDown, ChevronLeft, ChevronRight, Droplets, Loader2, Minus, Plus, Sparkles } from 'lucide-react';
 import Fuse from 'fuse.js';
 import { useTeaCompassStore, entryHasContent } from '../../lib/teaCompassStore';
-import { useRates, useShopFreightDefault } from '../../admin/hooks/useAdminData';
+import { useRates, useNewTeaFreight } from '../../admin/hooks/useAdminData';
 import { ensureCompassEncounterSaved } from '../../lib/teaCompassSync';
 import { useAppStore } from '../../lib/store';
 import { useNotesStore } from '../../lib/notesStore';
@@ -133,7 +134,7 @@ function RetailPricePreview({
   oneLine?: boolean;
 }) {
   const { data: rates } = useRates();
-  const shopFreight = useShopFreightDefault();
+  const shopFreight = useNewTeaFreight();
   const sym = CURRENCY_SYMBOLS[currency] || currency;
   const preview = curateShelfPreview({
     costAmount, grams, currency, rates, shopFreightPerKgUsd: shopFreight.perKgUsd,
@@ -1241,7 +1242,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
               <VendorStrip
                 vendorName={linkedSupplier.name ?? entry.vendorName}
                 vendorId={entry.vendorId}
-                vendorDetails={entry.vendorDetails}
+                vendorDetails={entry.vendorDetails} list={entry.category === 'teaware' ? 'teaware' : 'tea'}
                 onVendorSelect={handleVendorSelect}
                 onClear={handleVendorClear}
                 onDetailsChange={handleVendorDetailsChange}

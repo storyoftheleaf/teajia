@@ -1,3 +1,4 @@
+import { isDiscountLine } from './invoiceDiscount';
 import { claimInvoiceLinkLease, releaseInvoiceLinkLease } from './invoiceDomain';
 
 /** A pay-link save and an existing ownership relationship are independent. */
@@ -91,6 +92,25 @@ export async function keepInvoiceForUser(
   }
 }
 
+/**
+ * The first person to keep an invoice is the person it was written to, so an
+ * account with no name takes the first name on the invoice (Adrian,
+ * 2026-12-16: the invoice said "To Nora" and the account it made greeted her
+ * by her email address). A name the person already has is never changed.
+ * Returns the name given, or null when nothing was written.
+ */
+export async function nameKeeperFromInvoice(env: Db, accountId: string, invoiceId: string, userId: string): Promise<string | null> {
+  const invoice = await env.DB.prepare('SELECT customer_name FROM invoices WHERE id = ? AND account_id = ?')
+    .bind(invoiceId, accountId).first<{ customer_name: string | null }>();
+  const first = (invoice?.customer_name ?? '').trim().split(/\s+/)[0] ?? '';
+  // A name, not an address or a number someone typed in the name box.
+  if (!first || first.length > 40 || /[@\d]/.test(first)) return null;
+  const written = await env.DB.prepare(
+    `UPDATE users SET name = ? WHERE id = ? AND TRIM(COALESCE(name, '')) = ''`
+  ).bind(first, userId).run();
+  return written.meta.changes === 1 ? first : null;
+}
+
 /** Whether this invoice is already in the signed-in person's orders. */
 export async function invoiceKeptBy(env: Db, accountId: string, invoiceId: string, userId: string): Promise<boolean> {
   const row = await env.DB.prepare(
@@ -129,4 +149,32 @@ export async function releaseInvoiceKeep(
       .bind(accountId, keep.invoiceId, keep.id),
   ]);
   return released.meta.changes === 1;
+}
+
+export type KeptTeas = {
+  /** Every line that names a shop product, once each: these join the person's favourites. */
+  teas: Array<{ product_id: string; name: string }>;
+  /** Lines with no product behind them (written by name), which cannot be kept as a tea. */
+  not_kept: string[];
+};
+
+/** What keeping an invoice keeps: a line on a shop product, counted stock or not. */
+export async function keptTeasOfInvoice(env: Db, accountId: string, invoiceId: string): Promise<KeptTeas> {
+  const rows = await env.DB.prepare(
+    `SELECT li.product_id, li.custom_name, li.price_at_sale, COALESCE(p.given_name, p.product_name) AS product_name, p.type
+       FROM invoice_line_items li
+       LEFT JOIN products p ON p.id = li.product_id
+      WHERE li.invoice_id = ? AND (li.account_id = ? OR li.account_id IS NULL)
+      ORDER BY li.rowid ASC`
+  ).bind(invoiceId, accountId).all();
+  const teas = new Map<string, { product_id: string; name: string }>();
+  const notKept: string[] = [];
+  for (const row of (rows.results ?? []) as Array<Record<string, any>>) {
+    if (isDiscountLine(row)) continue;
+    const name = String(row.custom_name || row.product_name || 'Tea').trim();
+    if (row.product_id && row.product_name) {
+      if (!teas.has(row.product_id)) teas.set(row.product_id, { product_id: String(row.product_id), name });
+    } else if (!notKept.includes(name)) notKept.push(name);
+  }
+  return { teas: [...teas.values()], not_kept: notKept };
 }

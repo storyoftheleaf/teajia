@@ -1,6 +1,6 @@
 /**
  * Launch 5, M4, circles and series, at phone size, with mocked routes
- * (todo/plans/guests-and-tea-masters-launch-5-run.md, package M4).
+ * (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-5-run.md, package M4).
  *
  * On their own page, a host makes a circle, names it, puts one of their own
  * tables in it and takes it out again. Making one is a step in the address,
@@ -69,7 +69,8 @@ async function openHostPage(page: Page) {
     return route.fulfill({ json: {} });
   });
   await page.goto('/account/host');
-  await expect(page.getByRole('heading', { name: 'Circles and series', level: 2 })).toBeVisible();
+  // With none yet, the door to make one is a quiet line under the card.
+  await expect(page.getByRole('button', { name: 'Make a circle or series' })).toBeVisible();
   return state;
 }
 
@@ -77,7 +78,7 @@ test('a host makes a circle, puts a table in it and takes it out', async ({ page
   const state = await openHostPage(page);
   const section = page.getByTestId('host-circles');
 
-  await section.getByRole('button', { name: 'Make a circle or series' }).click();
+  await page.getByRole('button', { name: 'Make a circle or series' }).click();
   await expect(page).toHaveURL(/[?&]circle=new/);
   // Back closes the form: it is a step in the address.
   await page.goBack();

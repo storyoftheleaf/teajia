@@ -1,4 +1,4 @@
-// Launch 2, slice H9 (todo/plans/guests-and-tea-masters-launch-2-run.md,
+// Launch 2, slice H9 (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md,
 // "Sol, H9"): the host's private guest book. A note is the table's host's
 // alone: not another host's, not a co-host's, not the shop owner's, never on
 // the guest's own page, and read or written by no worker file but one.

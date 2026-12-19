@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import { canonicalCurrency, currencyInText } from '../../lib/currency';
 import { CURRENCY_LABELS } from './PricingRow';
 import React, { useCallback, useEffect, useRef, useState } from 'react';

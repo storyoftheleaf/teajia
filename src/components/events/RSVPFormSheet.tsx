@@ -3,13 +3,14 @@ import { X, LogIn } from 'lucide-react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { api } from '../../lib/api';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { authPagePath } from '../../lib/authNavigation';
+import { guestSignInPath } from '../../lib/authNavigation';
 import { useScrollLock } from '../../hooks/useScrollLock';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { useAuth } from '../../hooks/useAuth';
 import type { RSVPFormData, ContactMethod, RSVPResponse, SessionDoor } from '../../types/events';
 import { seatKeyFor } from '../../lib/seatKey';
 import { PhoneNumberInput } from '../shared/PhoneNumberInput';
+import { dialCountryForTable } from '../../lib/dialCodes';
 import { Button } from '../shared/Button';
 import { ShareLinkRow } from '../shared/ShareLinkRow';
 import { anyoneHostsOpen } from '../../lib/anyoneHosts';
@@ -18,6 +19,8 @@ interface RSVPFormSheetProps {
   slug: string;
   onClose: () => void;
   accountLocationCountry?: string;
+  /** The table's time zone: with the shop's country, it says which country the phone field opens on. */
+  timezone?: string | null;
   requiresApproval?: boolean;
   /** A hosted table's door. At 'link' a name is enough and the seat is the guest's at once. */
   door?: SessionDoor;
@@ -37,7 +40,7 @@ interface RSVPFormSheetProps {
   };
 }
 
-const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLocationCountry, requiresApproval = true, door = null, title, inline }) => {
+const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLocationCountry, timezone, requiresApproval = true, door = null, title, inline }) => {
   const byLink = door === 'link';
   const [seatKey] = useState(() => seatKeyFor(slug));
   const [copied, setCopied] = useState(false);
@@ -76,8 +79,9 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
     contactMethod: defaultContact,
     guests: [],
     notes: '',
-    // A guest at the table is seen by the others at it: their first name, to confirmed guests.
-    show_in_guest_list: true,
+    // A new seat starts off the first-name list the other confirmed guests read;
+    // the guest turns it on, on their pass (guest walk, 2026-12-16, C3).
+    show_in_guest_list: false,
   }));
   // "Let this host tell me about future sits", asked on the pass only. Unticked sends no.
   const [futureSits, setFutureSits] = useState(false);
@@ -93,7 +97,7 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
       }));
       setPhone(prev => prev || (user.phone ?? '').replace(/\s+/g, ''));
     }
-  }, [user?.email, user?.phone]);
+  }, [user?.email, user?.phone, user?.name]);
 
   // Sync combined phone number whenever parts change
   useEffect(() => {
@@ -216,7 +220,7 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
     } catch { /* Sign-in remains available when storage is unavailable. */ }
     const params = new URLSearchParams(location.search);
     params.set('rsvp', '1');
-    navigate(authPagePath('signin', `${location.pathname}?${params}${location.hash}`));
+    navigate(guestSignInPath(`${location.pathname}?${params}${location.hash}`));
   };
 
   const contactValue =
@@ -316,6 +320,7 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
                   {formData.contactMethod === 'whatsapp' ? (
                     <div>
                       <PhoneNumberInput id="rsvp-phone" value={phone} onChange={setPhone} label="WhatsApp number"
+                        openOn={dialCountryForTable({ country: accountLocationCountry, timezone })}
                         required={contactRequired} invalid={contactRequired && contactValue.trim().length === 0} />
                       <button
                         type="button"
@@ -366,7 +371,7 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
       <form ref={formRef} onSubmit={handleSubmit} className="space-y-5" noValidate data-testid="pass-ask">
         {isAuthenticated && user && (
           <p className="flex flex-wrap items-center gap-x-2 text-ui-14 text-tea-text-sec" data-testid="pass-signed-in">
-            <span>Signed in as <span className="text-tea-text">{user.name}</span>.</span>
+            <span>Signed in as <span className="text-tea-text">{user.name?.trim() || user.email}</span>.</span>
             <button type="button" onClick={() => logout()} className="tap-target text-tea-gold underline underline-offset-4 hover:text-tea-gold-lt">
               Not you? Log out
             </button>
@@ -522,7 +527,7 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
                 <div className="flex items-center gap-2.5 px-3 py-2.5 bg-tea-gold/8 border border-tea-gold/20 rounded-md">
                   <div className="w-1.5 h-1.5 rounded-full bg-tea-gold shrink-0" />
                   <p className="text-ui-12 text-tea-text-sec">
-                    Signed in as <span className="text-tea-text">{user.name}</span>
+                    Signed in as <span className="text-tea-text">{user.name?.trim() || user.email}</span>
                   </p>
                 </div>
               ) : (

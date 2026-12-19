@@ -6,6 +6,7 @@ label: Wuzhou
 native_name: 梧州
 parent: guangxi
 visibility: public
+source_ids:
 ---
 
 ## Where Wuzhou is {#where-it-is}

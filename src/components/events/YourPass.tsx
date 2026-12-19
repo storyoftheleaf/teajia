@@ -5,7 +5,8 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ShareLinkRow } from '../shared/ShareLinkRow';
-import { authPagePath } from '../../lib/authNavigation';
+import { guestSignInPath } from '../../lib/authNavigation';
+import { holdKeepTeaser } from '../../lib/keepTeaser';
 
 const SEAT_WORDS: Record<string, string> = {
   confirmed: 'Your seat is held',
@@ -62,6 +63,23 @@ export function YourPass({ status, name, token, inviteUrl, title, signedIn, ownL
         </Link>
       )}
 
+      {!signedIn && (
+        // A guest who asked with only a name and a number becomes a guest for good with
+        // one emailed code: her name and number come with the seat (Adrian, 2026-12-13).
+        <div className="flex flex-col gap-3 rounded-md border border-tea-border p-4" data-testid="keep-sit-invite">
+          <p className="label-caps text-tea-gold">Keep this sit</p>
+          <p className="text-ui-14 text-tea-text-sec">
+            Your email is all it takes, no password. The teas, your photos and your words from this table stay with you,
+            and the next table already knows your name.
+          </p>
+          <Link to={guestSignInPath(`${location.pathname}?keep=1`)} className="btn-primary tap-target w-full justify-center"
+            // The sign-in page is headed by the seat she is keeping, not "Welcome back" (guest walk, C8).
+            onClick={() => holdKeepTeaser({ path: location.pathname, from: '', teas: [], what: { seatAt: title } })}>
+            Keep this sit
+          </Link>
+        </div>
+      )}
+
       <div className="rounded-md border border-dashed border-tea-border p-4" data-testid="bring-someone">
         <label htmlFor="pass-friend" className="label-caps text-tea-text-sec">Bringing someone?</label>
         <input id="pass-friend" type="text" value={friend} maxLength={60} autoComplete="off"
@@ -74,15 +92,6 @@ export function YourPass({ status, name, token, inviteUrl, title, signedIn, ownL
         <ShareLinkRow url={inviteUrl} message={message} className="mt-2" />
       </div>
 
-      {!signedIn && (
-        <p className="text-center text-ui-14 text-tea-text-sec">
-          <Link to={authPagePath('signin', `${location.pathname}?keep=1`)}
-            className="tap-target text-tea-gold underline underline-offset-4 hover:text-tea-gold-lt">
-            Keep this sit in your account
-          </Link>
-          {' '}so the teas and your photos stay with you after it.
-        </p>
-      )}
       {children}
     </div>
   );

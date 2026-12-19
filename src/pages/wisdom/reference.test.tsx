@@ -26,7 +26,7 @@ import ProducerPage from './ProducerPage';
 import RegionIndexPage from './RegionIndexPage';
 import RegionPage from './RegionPage';
 import StyleIndexPage from './StyleIndexPage';
-import WisdomHomePage, { TOTAL_ENTRIES, readableDate } from './WisdomHomePage';
+import WisdomHomePage, { TOTAL_ENTRIES } from './WisdomHomePage';
 import PreviewWisdomHomePage, {
   previewWisdomHomeHoldings,
   searchPreviewWisdomHome,
@@ -35,6 +35,9 @@ import TeaFamilyPage from './TeaFamilyPage';
 import TeaTypeIndexPage from './TeaTypeIndexPage';
 import TeaTypePage from './TeaTypePage';
 import ReferenceFactSections from './ReferenceFactSections';
+import { teaIsOfRecord } from './useTeasOfRecord';
+import { resolveRecord } from '../../wisdom/productIdentity';
+import { publicProductToInventoryItem } from '../../lib/adapters';
 import {
   PAGE,
   PREVIEW_PAGE,
@@ -44,7 +47,7 @@ import {
   sectionForPath,
   wisdomSections,
 } from './wisdomShared';
-import { DATASET_BUILT, DATASET_PAGES, DATASET_RECORDS, DATASET_VERSION } from './datasetStamp';
+import { DATASET_PAGES, DATASET_RECORDS } from './datasetStamp';
 import { tidyName } from './LineageTree';
 import { AUTHORSHIP } from '../../wisdom/authorship';
 import { NAMING_TRADITIONS, REGIONS, regionElevationPresentation } from '../../wisdom';
@@ -71,8 +74,8 @@ import { PREVIEW_PLACE_LEVELS } from './previewOriginMetadata';
 
 const LONG_HANDOFF_TOKEN = 'sourceword'.repeat(20);
 
-const render = (path: string) => {
-  const client = createReferenceQueryClient();
+const render = (path: string, products?: PublicProduct[]) => {
+  const client = createReferenceQueryClient(products);
   return renderToString(
     <QueryClientProvider client={client}>
       <HelmetProvider>
@@ -984,8 +987,11 @@ describe('the foot of a page', () => {
     }
   });
 
-  it('says the scope once, on the front door', () => {
-    expect(render('/wisdom')).toContain('Nothing in the reference is account scoped');
+  it('carries no small print on the front door either (Adrian, 2026-11-27: no fine print)', () => {
+    const html = render('/wisdom').replace(/<!-- -->/g, '');
+    expect(html).not.toContain('account scoped');
+    expect(html).not.toContain('Cite it as');
+    expect(html).not.toContain('published records in all');
   });
 });
 
@@ -1015,22 +1021,6 @@ describe('public editorial privacy', () => {
       expect(html).not.toMatch(/>Holding</);
       expect(html).not.toMatch(/private hold|hold reason|held because/i);
     }
-  });
-});
-
-describe('what the base is, as of when', () => {
-  it('states the version, the build date and a citation on the front door', () => {
-    // React writes comment separators between adjacent text nodes, so the
-    // rendered sentence is matched by its parts rather than as one string.
-    const html = render('/wisdom').replace(/<!-- -->/g, '');
-    expect(html).toContain(`Version ${DATASET_VERSION}`);
-    expect(html).toContain(`built ${readableDate(DATASET_BUILT)}`);
-    expect(html).toContain('Cite it as');
-  });
-
-  it('reads an ISO date as a date a person would write', () => {
-    expect(readableDate('2026-07-27')).toBe('27 July 2026');
-    expect(readableDate('2026-01-01')).toBe('1 January 2026');
   });
 });
 
@@ -1304,11 +1294,50 @@ describe('a mark and its producer', () => {
   });
 });
 
-describe('a cultivar is not a dead end', () => {
-  it('says what the reference does not know about the shop, and points at it', () => {
-    const html = render('/wisdom/cultivar/jin-xuan');
-    expect(html).toContain('nothing on sale is currently attributed to this plant');
-    expect(html).toContain('href="/shop"');
+describe('a plant, a mark and a style list their teas', () => {
+  const tea = (overrides: Partial<PublicProduct>): PublicProduct => ({ ...previewProducts[0], ...overrides });
+
+  it('lists the teas made from a plant, on sale and sold out, and no longer sends the reader to the shop', () => {
+    const html = render('/wisdom/cultivar/jin-xuan', [
+      tea({ id: 'milk-oolong', slug: 'milk-oolong', type: 'Oolong', givenName: 'Milk Oolong', productName: 'Alishan Jin Xuan', cultivar: 'jin-xuan' }),
+      tea({ id: 'old-jin-xuan', type: 'Oolong', givenName: 'Old Jin Xuan', productName: 'Old Jin Xuan', cultivar: 'Jin Xuan', status: 'Sold Out' }),
+      tea({ id: 'other', givenName: 'Another tea', productName: 'Another tea' }),
+    ]);
+    expect(html).toContain('Available teas');
+    expect(html).toContain('Milk Oolong');
+    expect(html).toContain('Previously offered');
+    expect(html).toContain('Old Jin Xuan');
+    expect(html).not.toContain('Another tea');
+    expect(html).not.toContain('nothing on sale is currently attributed to this plant');
+    expect(html).not.toContain('href="/shop"');
+  });
+
+  it('shows nothing about teas when the shop holds none of the plant', () => {
+    const html = render('/wisdom/cultivar/jin-xuan', [tea({ id: 'other', givenName: 'Another tea', productName: 'Another tea' })]);
+    expect(html).not.toContain('Available teas');
+    expect(html).not.toContain('Previously offered');
+    expect(html).not.toContain('No matching tea');
+  });
+
+  it('lists a mark\'s teas, read from the tea\'s own name as its page reads it', () => {
+    const cake = tea({ id: 'cake-7572', type: 'Shou', givenName: '2005 Menghai 7572 Ripe Cake', productName: '2005 Menghai 7572 Ripe Cake' });
+    expect(teaIsOfRecord(cake, 'mark', '7572')).toBe(true);
+    expect(teaIsOfRecord(tea({}), 'mark', '7572')).toBe(false);
+    expect(teaIsOfRecord({ ...cake, type: 'Teaware' }, 'mark', '7572')).toBe(false);
+    const html = render('/wisdom/mark/7572', [cake, tea({ id: 'other', givenName: 'Another tea', productName: 'Another tea' })]);
+    expect(html).toContain('Available teas');
+    expect(html).toContain('2005 Menghai 7572 Ripe Cake');
+    expect(html).not.toContain('Another tea');
+    expect(render('/wisdom/mark/7572', [])).not.toContain('Available teas');
+  });
+
+  it('lists a style\'s teas', () => {
+    const mandarin = tea({ id: 'xqg', type: 'Shou', givenName: 'Xiao Qing Gan mandarin puerh', productName: 'Xiao Qing Gan mandarin puerh' });
+    const style = resolveRecord(publicProductToInventoryItem(mandarin)).style;
+    expect(style).toBeTruthy();
+    const html = render(`/wisdom/style/${style!.id}`, [mandarin]);
+    expect(html).toContain('Available teas');
+    expect(html).toContain('Xiao Qing Gan mandarin puerh');
   });
 });
 
@@ -1389,40 +1418,25 @@ describe('a cold arrival on one entry', () => {
   });
 });
 
-describe('two counts on the front door', () => {
-  it('names what each one counts instead of printing them side by side', () => {
-    const html = render('/wisdom').replace(/<!-- -->/g, '');
-    expect(html).toContain(`${DATASET_RECORDS} published records in all`);
-    expect(html).toContain(`${DATASET_PAGES} published entries with a page in the static Wisdom Base`);
-    expect(html).toContain(`${DATASET_RECORDS - DATASET_PAGES} tea variety names carried as data only`);
-  });
-
+describe('the page count and the download', () => {
   it('keeps the page count and the holding totals from drifting apart', () => {
-    // The table above the stamp sums to TOTAL_ENTRIES; the export counts the
-    // same records as DATASET_PAGES. If a holding is added to one and not the
-    // other, the front door starts contradicting itself again in public.
+    // The front door's table sums to TOTAL_ENTRIES; the export counts the same
+    // records as DATASET_PAGES. If a holding is added to one and not the
+    // other, the page and the download disagree in public.
     expect(DATASET_PAGES).toBe(TOTAL_ENTRIES);
     expect(DATASET_RECORDS).toBeGreaterThan(DATASET_PAGES);
   });
 });
 
 describe('a column that is empty on half its rows', () => {
-  it('says why once, above the list, rather than on every bare row', () => {
+  it('leaves the cell bare, with no paragraph above the list explaining it', () => {
     const html = render('/wisdom/regions');
-    expect(html).toContain('remaining entries keep only the location details');
-    expect(html).toContain('not that it is inapplicable');
+    expect(html).not.toContain('remaining entries keep only the location details');
+    expect(html).not.toContain('An elevation is recorded for');
     // 94 of the 182 places carry no altitude. The absent-cell device is for a
     // scarce absence; at this density it would be the loudest thing on screen.
     const notRecorded = html.match(/Not recorded/g) ?? [];
     expect(notRecorded.length).toBeLessThan(5);
-  });
-
-  it('counts what is recorded rather than printing a number that rots', () => {
-    const elevation = REGIONS.filter(region => regionElevationPresentation(region)).length;
-    const province = REGIONS.filter(region => region.province).length;
-    expect(elevation).toBeLessThan(REGIONS.length);
-    const html = render('/wisdom/regions').replace(/<!-- -->/g, '');
-    expect(html).toContain(`An elevation is recorded for ${elevation} of these places and a province for ${province}`);
   });
 });
 

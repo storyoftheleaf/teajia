@@ -7,20 +7,43 @@ import type { TeaEvent } from '../types/events';
 import { PageHeader } from '../components/shared/PageHeader';
 import { Button } from '../components/shared/Button';
 import { useStepParam } from '../hooks/useStepParam';
-import { teaTableApi } from '../lib/teaTableApi';
-import { teaTableOpen } from '../lib/teaTable';
 import { recapPath } from '../lib/publicSitConnections';
+import { sessionClock } from '../../shared/sessionClock';
+import { SitPiece } from '../components/teaTable/TablePieces';
+import { WhatThereIs, tableDoors, useSitsOnTheTable } from '../components/teaTable/WhatThereIs';
+
+/** With no table ahead, this many of the newest sits lead as whole pieces. */
+const LEAD_SITS = 3;
 
 // ── Date helpers ─────────────────────────────────────────────────────────────
-function formatDate(dateStr: string) {
+// The table's own clock, the one the invitation shows (shared/sessionClock.ts).
+// The list used to print the viewer's clock with no name, so a guest abroad
+// read one hour here and another on the invitation.
+function formatDate(dateStr: string, timeZone?: string) {
+  const clock = sessionClock(dateStr, timeZone);
   const d = new Date(dateStr);
-  return {
-    day:   d.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase(),
-    num:   d.getDate(),
-    month: d.toLocaleDateString('en-US', { month: 'short' }).toUpperCase(),
-    full:  d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }),
-    time:  d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true }),
+  const zone = clock && timeZone ? timeZone : undefined;
+  const part = (options: Intl.DateTimeFormatOptions) => {
+    try { return new Intl.DateTimeFormat('en-US', { timeZone: zone, ...options }).format(d); }
+    catch { return new Intl.DateTimeFormat('en-US', options).format(d); }
   };
+  return {
+    num:   part({ day: 'numeric' }),
+    month: part({ month: 'short' }).toUpperCase(),
+    time:  clock?.hour ?? part({ hour: 'numeric', minute: '2-digit', hour12: true }),
+    // Named only when it is not the viewer's own clock.
+    zone:  clock && viewerClockDiffers(d, timeZone) ? clock.zone : null,
+  };
+}
+
+function viewerClockDiffers(at: Date, timeZone?: string): boolean {
+  if (!timeZone) return false;
+  try {
+    const wall = (zone?: string) => new Intl.DateTimeFormat('en-US', { timeZone: zone, dateStyle: 'short', timeStyle: 'short' }).format(at);
+    return wall(timeZone) !== wall();
+  } catch {
+    return false;
+  }
 }
 
 // ── List row card (§8, divide-y list rows) ──────────────────────────────────
@@ -33,7 +56,7 @@ interface EventRowProps {
 
 const EventRow: React.FC<EventRowProps> = React.memo(({ event, isPast, to }) => {
   const navigate = useNavigate();
-  const { num, month, time } = formatDate(event.eventDate);
+  const { num, month, time, zone } = formatDate(event.eventDate, event.timezone);
   const seats = event.seatsRemaining ?? (event.totalCapacity - (event.confirmedCount ?? 0));
   const isFull = !isPast && seats <= 0;
 
@@ -54,7 +77,8 @@ const EventRow: React.FC<EventRowProps> = React.memo(({ event, isPast, to }) => 
         >
           {num}
         </span>
-        <span className="text-ui-10 text-tea-text-dim mt-1">{time}</span>
+        <span className="num text-ui-10 text-tea-text-dim mt-1 whitespace-nowrap">{time}</span>
+        {zone && <span className="text-ui-10 text-tea-text-dim whitespace-nowrap">{zone}</span>}
       </div>
 
       {/* Body column */}
@@ -195,22 +219,7 @@ const EventsPage: React.FC = () => {
 
   // Past sessions are the ones with a published recap, read from the Tea
   // Table's own list, and each opens its recap (home board, events-3).
-  const { data: recapPage } = useQuery({
-    queryKey: ['tea-table', 'page', 'sessions', null],
-    queryFn: ({ signal }) => teaTableApi.page('sessions', null, signal),
-    enabled: teaTableOpen(),
-    staleTime: 5 * 60_000,
-    retry: false,
-  });
-  const recaps = useMemo(() => {
-    const items = [...(recapPage?.held ?? []), ...(recapPage?.items ?? [])];
-    const seen = new Set<string>();
-    return items.flatMap(item => {
-      if (item.kind !== 'recap' || seen.has(item.slug)) return [];
-      seen.add(item.slug);
-      return [item];
-    });
-  }, [recapPage]);
+  const recaps = useSitsOnTheTable();
 
   const { upcoming, past, recapSlugs } = useMemo(() => {
     const now = Date.now();
@@ -232,28 +241,46 @@ const EventsPage: React.FC = () => {
     return { upcoming: up, past: pastRows, recapSlugs };
   }, [events, recaps]);
 
-  const visible = filter === 'upcoming' ? upcoming : past;
-  const isPastView = filter === 'past';
+  // Adrian, 2026-12-16: "if you go to tables upcoming and there's nothing
+  // upcoming, that's kind of sad... This is not an event calendar." With no
+  // table ahead there is nothing to switch between, so the tab row and any
+  // empty sentence go, and the page opens on what happened: the newest sits
+  // as they stand on the Tea table, the rest of the past tables as rows, then
+  // the rooms and the people. `?show=past` still opens, on the same page.
+  const settled = !isPending && !isError;
+  const quiet = settled && upcoming.length === 0;
+  const isPastView = filter === 'past' || quiet;
+  const led = quiet ? recaps.slice(0, LEAD_SITS) : [];
+  const ledSlugs = new Set(led.map(item => item.slug));
+  const visible = (isPastView ? past : upcoming).filter(ev => !ledSlugs.has(ev.slug));
 
   return (
     <div
-      className="min-h-screen bg-tea-bg pb-nav-gap-lg"
+      className="page-bleed min-h-screen bg-tea-bg pb-nav-gap-lg"
       style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
     >
-      <PageHeader title="Sessions" />
+      <PageHeader title="Tables" />
 
       <div className="px-4 md:px-6 lg:px-10 max-w-3xl mx-auto">
         {/* Filter tabs */}
-        <div className="mb-2">
-          <FilterTabs
-            active={filter}
-            onChange={setFilter}
-            counts={{ upcoming: upcoming.length, past: past.length }}
-          />
-        </div>
+        {!quiet && (
+          <div className="mb-2">
+            <FilterTabs
+              active={filter}
+              onChange={setFilter}
+              counts={{ upcoming: upcoming.length, past: past.length }}
+            />
+          </div>
+        )}
+
+        {led.length > 0 && (
+          <section aria-label="Tables that happened" data-testid="sessions-happened">
+            {led.map(item => <SitPiece key={item.slug} item={item} />)}
+          </section>
+        )}
 
         {/* List */}
-        <div className="divide-y divide-tea-border">
+        <div className={`divide-y divide-tea-border ${led.length > 0 && visible.length > 0 ? 'mt-10' : ''}`}>
           {isPending ? (
             <div role="status">
               <span className="sr-only">Loading sessions</span>
@@ -270,20 +297,6 @@ const EventsPage: React.FC = () => {
                 Try again
               </Button>
             </div>
-          ) : visible.length === 0 ? (
-            <div className="flex flex-col items-center text-center max-w-sm mx-auto py-20 px-6">
-              <p
-                className="text-ui-17 text-tea-text mb-2"
-                style={{ fontFamily: 'var(--font-display)' }}
-              >
-                {isPastView ? 'No past sessions yet' : 'No upcoming sessions'}
-              </p>
-              <p className="text-ui-12 text-tea-text-dim leading-relaxed">
-                {isPastView
-                  ? 'Past sessions will appear here once they have wrapped.'
-                  : 'New events are announced through the Teajia community. Check back soon.'}
-              </p>
-            </div>
           ) : (
             visible.map((ev) => (
               <EventRow key={ev.slug} event={ev} isPast={isPastView}
@@ -292,10 +305,17 @@ const EventsPage: React.FC = () => {
           )}
         </div>
 
+        {/* Nothing ahead, or nothing behind: the rooms where tables are set and who pours. */}
+        {settled && (quiet || visible.length === 0) && <WhatThereIs testId="sessions-what-there-is" doors={tableDoors()} />}
+
+        {/* A seat is the host's to give, on a table's own invitation, never
+            Teajia's (Adrian, 2026-12-16). A quiet day's ways forward are the
+            tables that happened and the doors above. */}
+
         {/* The join screen takes the six-digit code a host reads out at a
             session. It had no door; this is it. */}
         <p className="mt-10 text-center text-ui-13 text-tea-text-sec">
-          At a session?{' '}
+          At a table?{' '}
           <Link to="/join" className="inline-block py-3 -my-3 text-tea-gold hover:text-tea-gold-lt transition-colors">
             Enter its code
           </Link>

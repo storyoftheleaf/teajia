@@ -108,7 +108,7 @@ Replace line 164 with "Built behind `HOME_BAR_OPEN` (off). With it on, Home says
 M8. Lines 43 and 156, Favourites, and missing switches in the section map.
 Current: nothing says that Know this tea, top teas, host articles, circles, tea credit, host key and the card for the table exist. SECTIONS describes only Launch 4's Tea Table, Houses, Your Table, Manage.
 True now: Launch 5's parts sit in these sections: "Does anyone know this tea?" on the Tea Table (KNOW_THIS_TEA_OPEN); tea credit under Your Table, `/account/tea-credit`, and Manage, Sales, Waiting (HOST_CREDIT_OPEN); circles and the host's key on `/account/host` (CIRCLES_OPEN, HOST_TOKENS_OPEN); the printed card at `/admin/events/:slug/card` (TABLE_CARD_OPEN, src/admin/AdminApp.tsx:587); top teas on a host's page (TOP_TEAS_OPEN); article offers in Publish (HOST_ARTICLES_OPEN, src/admin/views/MagazineView.tsx:47).
-Missing. Add a short "Launch 5 and the rest" section, one line per switch, with the opening order from todo/plans/guests-and-tea-masters-review-run.md, and add `/account/tea-credit`, `/account/host` and `/admin/events/:slug/card` rows to the route table at lines 175-204.
+Missing. Add a short "Launch 5 and the rest" section, one line per switch, with the opening order from https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-review-run.md, and add `/account/tea-credit`, `/account/host` and `/admin/events/:slug/card` rows to the route table at lines 175-204.
 
 ---------------------------------------------------------------------
 docs/STATE_OF_THE_SITE.md

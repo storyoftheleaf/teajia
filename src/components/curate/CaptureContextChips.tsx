@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import React, { useMemo } from 'react';
 import { entryHasDeliberateInput, useTeaCompassStore } from '../../lib/teaCompassStore';
 import type { CompassCategory } from './types';

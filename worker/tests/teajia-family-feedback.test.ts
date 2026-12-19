@@ -3,7 +3,7 @@ import worker from '../src/index';
 import { SqliteD1, seedIdentity, signedToken } from './helpers/sqliteD1';
 import { csvCell, feedbackFromRow, sheetRange, sheetCsv } from '../src/familyFeedback';
 
-// Teajia family, stage 6 (todo/plans/teajia-family.md): what the shop reads of
+// Teajia family, stage 6 (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/teajia-family.md): what the shop reads of
 // its members' notes, the day sheet, and described reports. Driven through
 // worker.fetch against a real SQLite database built from worker/schema.sql.
 

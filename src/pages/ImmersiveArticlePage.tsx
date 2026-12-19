@@ -14,6 +14,8 @@ import { KeepArticle } from '../components/article/KeepArticle';
 import { favouritesOpen } from '../lib/favouritesOpen';
 import { GlossaryScope, TermStyle, storyTermLinker } from '../components/reader/GlossaryTerms';
 import { ArticleWisdomLinks } from './wisdom/ArticleWisdomLinks';
+import Footer, { FooterOpening } from '../components/shared/Footer';
+import { READ_SHELVES } from '../components/navSections';
 import '../styles/reader-animations.css';
 
 export default function ImmersiveArticlePage() {
@@ -37,8 +39,8 @@ export default function ImmersiveArticlePage() {
 
   const teaReferences = useArticleTeaReferences(article, true);
 
-  if (isLoading) return <div className="min-h-[100dvh] bg-tea-bg" data-testid="immersive-loading" />;
-  if (isError || !article) return <div className="min-h-[100dvh] bg-tea-bg flex items-center justify-center text-tea-text-dim">Article not found</div>;
+  if (isLoading) return <div className="page-bleed min-h-[100dvh] bg-tea-bg" data-testid="immersive-loading" />;
+  if (isError || !article) return <div className="page-bleed min-h-[100dvh] bg-tea-bg flex items-center justify-center text-tea-text-dim">Article not found</div>;
 
   // Fresh per render and walked in block order: a tea term links where it
   // first appears in the story and nowhere after.
@@ -82,6 +84,11 @@ export default function ImmersiveArticlePage() {
         </article>
       </GlossaryScope>
       <ArticleWisdomLinks uses={article.wisdom_claim_uses} />
+      {/* The way on. The app's own footer is not drawn on /article (routes.ts files it under Home),
+          so the piece ends on the footer itself, opened by Read's three shelves as a tea's page is
+          opened by its threads. Plain links, no picked pieces. */}
+      <FooterOpening label="Read" links={READ_SHELVES.map(shelf => ({ label: shelf.label, to: shelf.path }))} />
+      <Footer />
       {shareOpen && <SharePanel page={null} article={article} onClose={() => setShareOpen(false)} />}
     </div>
   );

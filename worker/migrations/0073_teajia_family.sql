@@ -1,6 +1,6 @@
 -- Teajia family, stage 1: storage for member photographs and what the shop
 -- does with them. New tables only. No existing row is read, changed or added.
--- Plan: todo/plans/teajia-family.md.
+-- Plan: https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/teajia-family.md.
 --
 -- Notes under a tasting are already dated: customer_tasting_journal keeps one
 -- row per person per tea, and its `tastings` column is the dated list of

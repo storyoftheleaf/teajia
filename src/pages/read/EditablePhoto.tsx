@@ -28,7 +28,9 @@ import { api } from '../../lib/api';
 import { useStoryEditOptional, type PhotoVal } from './storyEdit';
 import { shrinkImage, isTouch } from './imageUtils';
 import * as Dialog from '@radix-ui/react-dialog';
-import { SquareCropModal } from '../../components/shared/SquareCropModal';
+import { lazyWithRetry } from '../../lib/lazyWithRetry';
+import { EmblemLoader } from '../../components/shared/EmblemLoader';
+const SquareCropModal = lazyWithRetry(() => import('../../components/shared/SquareCropModal'));
 import { FocusPicker, cssToFocus, focusToCss } from '../../components/shared/FocusPicker';
 import { Button } from '../../components/shared/Button';
 import type { SquarePhotoFrame } from '../../lib/cropImage';
@@ -303,18 +305,20 @@ const EditablePhoto: React.FC<Props> = ({
           </button>
         </div>
       )}
-      {liveEdit && photo && (
-        <SquareCropModal
-          isOpen={framing}
-          source={photo.original ?? photo.url}
-          title="Edit photo"
-          initialFrame={photo.frame ?? null}
-          allowAspectSelection={fill}
-          frameAspect={fill ? openShape : ratioOf(aspect)}
-          layer="takeover"
-          onClose={() => setFraming(false)}
-          onConfirm={saveFramed}
-        />
+      {liveEdit && photo && framing && (
+        <React.Suspense fallback={<EmblemLoader />}>
+          <SquareCropModal
+            isOpen={framing}
+            source={photo.original ?? photo.url}
+            title="Edit photo"
+            initialFrame={photo.frame ?? null}
+            allowAspectSelection={fill}
+            frameAspect={fill ? openShape : ratioOf(aspect)}
+            layer="takeover"
+            onClose={() => setFraming(false)}
+            onConfirm={saveFramed}
+          />
+        </React.Suspense>
       )}
 
       {liveEdit && photo && focusing && (

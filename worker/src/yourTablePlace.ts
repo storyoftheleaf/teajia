@@ -1,5 +1,5 @@
 // Launch 4, slice K4, "Add your table"
-// (todo/plans/guests-and-tea-masters-launch-4-run.md, hard question 4).
+// (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-4-run.md, hard question 4).
 //
 // A table is a saved place in the host's own account (saved_locations, kept
 // from a table's way in by Launch 2's H8, worker/src/hostTableWay.ts). A tea
@@ -142,6 +142,21 @@ export async function readNewTableSpace(db: D1Database, accountId: string, raw: 
   if (typeof raw !== 'string') return refuse('tea_space_place', 'Choose one of your tea spaces, or none.');
   const space = await findTeaSpace(db, accountId, raw.trim());
   return space ? { place_id: space.id } : refuse('tea_space_place', 'That is not one of your tea spaces.', 404);
+}
+
+/**
+ * The time zone of a tea space: the zone of the last table held there. A new
+ * table takes it instead of the zone of the device it is made on, so a host
+ * who sets up a table for home while travelling keeps home's hour (guest
+ * walk, 2026-12-16, C4). Null for a space no table has been held in yet.
+ */
+export async function teaSpaceTimeZone(db: D1Database, placeId: string): Promise<string | null> {
+  const row = await db.prepare(
+    `SELECT e.timezone FROM events e
+      WHERE e.location_id = ? AND e.timezone IS NOT NULL AND e.timezone != ''
+      ORDER BY e.created_at DESC, e.event_date DESC LIMIT 1`,
+  ).bind(placeId).first<{ timezone: string | null }>();
+  return row?.timezone?.trim() || null;
 }
 
 /**

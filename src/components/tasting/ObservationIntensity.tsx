@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { SlidersHorizontal } from 'lucide-react';
 import type { TastingData } from '../../types';

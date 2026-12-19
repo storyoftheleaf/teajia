@@ -1,5 +1,5 @@
 // The host's page for one table (Launch 2, slice H4:
-// todo/plans/guests-and-tea-masters-launch-2-run.md, "Sol, H4").
+// https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md, "Sol, H4").
 //
 // Everything here starts from ownHostedTable: the session must sit in the
 // caller's own personal account and name the caller as its host_user_id.
@@ -14,6 +14,7 @@ import { approvedSeatSourceSql } from './seatRequest';
 import { serveGuestBookReview } from './sessionGuestBook';
 import { reviewGuestBookPhotos } from './sessionGuestBookPhotos';
 import { isAreaRefusal, readTableArea } from './hostTableArea';
+import { tableInstant } from './hostTable';
 
 export type HostedTableDoor = 'request' | 'link' | 'open';
 
@@ -127,6 +128,10 @@ export type HostTableGuest = {
   offer_until: string | null;
   /** A waiting guest whose offer of a seat ran out unclaimed (J9). */
   offer_lapsed: boolean;
+  /** The host said no and the guest asked once more, "I really should be there" (seatAskAgain.ts). */
+  asked_again: boolean;
+  /** The line the guest wrote with that second ask. Null when none. */
+  asked_again_note: string | null;
 };
 
 const PHONE_KEPT_FOR = new Set(['confirmed', 'requested', 'waitlist']);
@@ -137,7 +142,7 @@ export async function hostTableGuests(db: D1Database, table: Pick<OwnHostedTable
     SELECT id, full_name, status, plus_one, attended, created_at, notes, phone_number, photo_consent,
            CASE WHEN status = 'waitlist' AND claim_expires_at IS NOT NULL AND datetime(claim_expires_at) > datetime('now')
                 THEN claim_expires_at END AS offer_until,
-           offer_lapsed_at
+           offer_lapsed_at, asked_again_at, asked_again_note
       FROM event_attendees WHERE event_id = ? AND account_id = ?
      ORDER BY created_at ASC, id ASC
   `).bind(table.id, table.account_id).all<Record<string, unknown>>();
@@ -160,6 +165,8 @@ export async function hostTableGuests(db: D1Database, table: Pick<OwnHostedTable
     no_photographs: row.photo_consent === 0,
     offer_until: typeof row.offer_until === 'string' ? row.offer_until : null,
     offer_lapsed: row.status === 'waitlist' && typeof row.offer_lapsed_at === 'string',
+    asked_again: typeof row.asked_again_at === 'string',
+    asked_again_note: typeof row.asked_again_note === 'string' && row.asked_again_note.trim() ? row.asked_again_note.trim() : null,
   }));
 }
 
@@ -195,7 +202,8 @@ export async function sayNoToGuest(db: D1Database, table: Pick<OwnHostedTable, '
 }
 
 /** area: the public line naming where the table is (hostTableArea.ts); null clears it. */
-export type TableChange = { door?: HostedTableDoor; seats?: number; area?: string | null };
+/** `when` is the new day and hour, on the table's own clock (guest walk, 2026-12-16, C12). */
+export type TableChange = { door?: HostedTableDoor; seats?: number; area?: string | null; when?: { date: string; time: string } };
 export type TableChangeResult =
   | { ok: true }
   | { refused: { status: number; code: string; error: string } };
@@ -229,7 +237,14 @@ export function readTableChange(body: Record<string, unknown> | null, doors: Hos
   const area = readTableArea(body);
   if (isAreaRefusal(area)) return area;
   if (area !== undefined) change.area = area;
-  if (change.door === undefined && change.seats === undefined && change.area === undefined) {
+  if (body.date !== undefined || body.time !== undefined) {
+    const date = typeof body.date === 'string' ? body.date.trim() : '';
+    const time = typeof body.time === 'string' ? body.time.trim() : '';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return refuse(400, 'hosted_table_date', 'Give the day as a date.');
+    if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(time)) return refuse(400, 'hosted_table_time', 'Give the time as hours and minutes.');
+    change.when = { date, time };
+  }
+  if (change.door === undefined && change.seats === undefined && change.area === undefined && !change.when) {
     return refuse(400, 'hosted_table_change', 'Say what to change.');
   }
   return change;
@@ -239,6 +254,10 @@ export function readTableChange(body: Record<string, unknown> | null, doors: Hos
  * Change the door or the seats of a table that has not happened yet. Seats
  * never go below the seats already taken: the guard is in the same statement
  * as the write, so a yes that lands at the same moment cannot slip under it.
+ * A new day or hour is read on the table's own clock, never on a day already
+ * past, and the end moves with the start so the table keeps its length.
+ * A new day or hour is told to every guest holding a seat (tableMoved.ts);
+ * nothing else here is sent to anyone.
  */
 export async function changeHostedTable(db: D1Database, table: OwnHostedTable, change: TableChange): Promise<TableChangeResult> {
   if (table.lifecycle_status !== 'published') {
@@ -258,6 +277,23 @@ export async function changeHostedTable(db: D1Database, table: OwnHostedTable, c
   if (change.area !== undefined) {
     sets.push('area_hint = ?');
     values.push(change.area);
+  }
+  if (change.when) {
+    const instant = tableInstant(change.when.date, change.when.time, table.timezone || 'UTC');
+    if ('refused' in instant) return refuse(400, instant.refused.code, instant.refused.error);
+    const was = Date.parse(table.event_date);
+    const end = table.event_end_date ? Date.parse(table.event_end_date) : NaN;
+    sets.push('event_date = ?');
+    values.push(instant.toISOString());
+    // A real change of day or hour is stamped, so every guest holding a seat is told (tableMoved.ts).
+    if (instant.getTime() !== was) {
+      sets.push('moved_at = ?');
+      values.push(new Date().toISOString());
+    }
+    if (Number.isFinite(was) && Number.isFinite(end)) {
+      sets.push('event_end_date = ?');
+      values.push(new Date(end + instant.getTime() - was).toISOString());
+    }
   }
   const result = await db.prepare(`
     UPDATE events SET ${sets.join(', ')}, updated_at = datetime('now')
@@ -301,4 +337,45 @@ export async function markWhoCame(db: D1Database, table: OwnHostedTable, attende
       WHERE id = ? AND account_id = ? AND lifecycle_status = 'registration_closed'`).bind(table.id, table.account_id),
   ]);
   return { ok: true } as const;
+}
+
+/**
+ * Someone came who never took a seat through the link (asked on WhatsApp, a
+ * friend at the door). Once the table has ended the host adds them by name,
+ * with the number they use, as a guest who came, so they get the same
+ * thank-you link as everyone else (Adrian, 2026-12-15: "it's not giving me an
+ * option as the creator to be then sending this to people"). The number is
+ * only for the host's own send; a second guest with the same number is refused.
+ */
+export async function addGuestWhoCame(db: D1Database, table: OwnHostedTable, input: { name?: unknown; phone?: unknown }, now = new Date()) {
+  if (sessionMoment({ event_date: table.event_date, event_end_date: table.event_end_date, timezone: table.timezone }, now.getTime()) !== 'after') {
+    return refuse(409, 'hosted_table_not_ended', 'Add who came once the table has ended.');
+  }
+  if (!['published', 'registration_closed', 'completed'].includes(table.lifecycle_status)) {
+    return refuse(409, 'hosted_table_closed', 'This table can no longer be marked.');
+  }
+  const name = typeof input.name === 'string' ? input.name.trim().slice(0, 80) : '';
+  if (!name) return refuse(400, 'hosted_table_guest_name', 'Write their name.');
+  const typed = typeof input.phone === 'string' ? input.phone.trim().slice(0, 32) : '';
+  if (typed && (!/^\+?[0-9 ()-]{6,32}$/.test(typed) || typed.replace(/\D/g, '').length < 6)) {
+    return refuse(400, 'hosted_table_guest_phone', 'Write the number with its country code, or leave it out.');
+  }
+  // Spaces and dashes are not a different number: one form is stored and compared.
+  const phone = typed ? typed.replace(/[ ()-]/g, '') : null;
+  if (phone) {
+    const held = await db.prepare(
+      `SELECT 1 FROM event_attendees WHERE event_id = ? AND REPLACE(REPLACE(REPLACE(REPLACE(phone_number, ' ', ''), '-', ''), '(', ''), ')', '') = ?`,
+    ).bind(table.id, phone).first();
+    if (held) return refuse(409, 'hosted_table_guest_known', 'Someone at this table already has that number.');
+  }
+  const id = crypto.randomUUID();
+  const token = [...crypto.getRandomValues(new Uint8Array(24))].map(byte => byte.toString(16).padStart(2, '0')).join('');
+  // INSERT OR IGNORE: a second tap with the same number lands on the unique
+  // (event, number) and is told so, never a failure.
+  const inserted = await db.prepare(
+    `INSERT OR IGNORE INTO event_attendees (id, event_id, account_id, full_name, phone_number, status, attended, magic_token, source)
+     VALUES (?, ?, ?, ?, ?, 'confirmed', 1, ?, 'host_added')`,
+  ).bind(id, table.id, table.account_id, name, phone, token).run();
+  if (!inserted.meta?.changes) return refuse(409, 'hosted_table_guest_known', 'Someone at this table already has that number.');
+  return { ok: true as const, attendee_id: id };
 }

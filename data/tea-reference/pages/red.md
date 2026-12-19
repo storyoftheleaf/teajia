@@ -7,6 +7,7 @@ native_name: 红茶
 parent: none
 visibility: public
 source_ids:
+  - black-tea-aroma-stress-2018
 ---
 
 ## What red tea is {#definition}
@@ -40,3 +41,7 @@ Chinese red tea brews well gongfu: about 5 grams to 100 ml in a gaiwan, with wat
 ## What people often notice {#common-impressions}
 
 A sweet cup, often with honey, floral or fruity notes, malt in many, and a brisk strength in the stronger teas. The liquor runs red, bright to deep.
+
+## Smelling black tea under pressure {#common-impressions-mind}
+
+In a 2018 study in the Journal of Physiological Anthropology, 18 healthy young volunteers did a series of arithmetic tasks while smelling Darjeeling, Assam or plain warm water on separate days. After 30 minutes of the mental load, salivary chromogranin-A, a stress marker, was lower with either tea aroma than with water. It tested scent, not drinking, in a small group, so it says little about a cup. Still, the smell of tea alone changed a measured stress response. [cite:black-tea-aroma-stress-2018]

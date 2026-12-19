@@ -7,11 +7,18 @@ native_name: 滇红
 parent: red
 visibility: public
 source_ids:
+  - global-tea-hut-2017-02-p3
+  - global-tea-hut-2017-08-p21
+  - black-tea-assamica-processing-metabolomics-2024
 ---
 
 ## What Dian Hong is {#definition}
 
 Dian Hong is red tea from Yunnan, made from the province’s large-leaf tea trees. Its home is Fengqing County in Lincang, in the south-west of the province, and it is also made in other parts of Lincang and in Menghai, Pu’er, Baoshan and Dehong. Golden buds through the dry leaf are the mark of the style.
+
+## Yang to pu'er's yin {#definition-tcm}
+
+In Chinese medicine terms Dian Hong is yang: bright, warming and quick to move the qi. Aged pu'er from the same big-leaf trees is its yin partner, slower and softer. [cite:global-tea-hut-2017-02-p3]
 
 ## Why the large leaf matters {#large-leaf}
 
@@ -21,9 +28,17 @@ Yunnan’s large-leaf trees give a plump leaf with many buds, and a strong cup. 
 
 When the war cut China off from its eastern tea regions, the country needed a new red tea to sell abroad, and the national tea company looked to Yunnan’s large leaf. Feng Shaoqiu reached Shunning, now Fengqing, in late 1938 and made a trial batch from one bud and two leaves. An experimental factory followed there in 1939, the start of today’s Fengqing factory. For decades nearly all Dian Hong went abroad; it was sold widely at home only from the 1980s.
 
+## The first batch to London {#history-history}
+
+In 1938 the first batch of Yunnan red tea went out through Hong Kong to London and sold at once for high prices. Dian Hong is a young style from a very old tea region. [cite:global-tea-hut-2017-08-p21]
+
 ## How Dian Hong is made {#making}
 
 Dian Hong follows the steps of every red tea: the leaf is withered, then rolled to break its cells so oxidation can begin, then left to oxidise until it turns from green to reddish brown, and then dried with heat, which fixes it and keeps the leaf golden. It is then sorted into grades. There are two broad kinds: gongfu, whole or strip leaf, and broken. The gongfu grades use one bud with one to three leaves, and teas of buds alone, sold as golden bud or golden needle, sit at the top. A grade name says nothing about where the leaf grew or how old the trees were.
+
+## What the leaf does while it is made {#making-why}
+
+A 2024 study in Food Chemistry: X followed a large-leaf black tea, the assamica cultivar Yunkang 10, through withering and fermentation. Fragrant compounds such as linalool oxides, geraniol and methyl salicylate rose, giving rose and honey notes, while 80 grassy-smelling volatiles fell and 24 new compounds appeared. Catechins decreased, and theaflavins rose at first and then declined. The red leaf is a different chemistry from the green one it started as. [cite:black-tea-assamica-processing-metabolomics-2024]
 
 ## Old-tree and sun-dried red {#old-tree-and-sun-dried}
 

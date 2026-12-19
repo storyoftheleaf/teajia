@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Tea Wisdom composer (phase 2 of todo/plans/tea-wisdom-composed-entry.md).
+// Tea Wisdom composer (phase 2 of https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/tea-wisdom-composed-entry.md).
 //
 // Writes one draft entry per tea from the public record and the Wisdom claims
 // that match it, with Claude on this Mac (Opus writes the story, Opus checks it). Drafts
 // land in data/tea-reference/entries/<productId>.json for Adrian to approve.
 // Nothing is written to the shop.
 //
-//   node scripts/tea-wisdom-compose/compose.mjs --products <public-products.json> [--type Shou] [--ids a,b] [--limit 3]
+//   node scripts/tea-wisdom-compose/compose.mjs --products <public-products.json> [--type Shou] [--ids a,b] [--limit 3] [--exchange <dir>]
 //
 // The product list is read from a file (fetch it once with curl from
 // https://www.teajia.com/api/products/public). Each tea costs two model calls;
@@ -24,6 +24,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const ENTRIES = path.join(ROOT, 'data', 'tea-reference', 'entries');
 const RULES = JSON.parse(await fs.readFile(path.join(ROOT, 'scripts', 'tea-wisdom-compose', 'rules.json'), 'utf8'));
 const STYLE = await fs.readFile(path.join(ROOT, 'docs', 'PRODUCT_DESCRIPTION_STYLE.md'), 'utf8');
+// The schema: six ladders, three depths, the span, each ladder's style (Adrian, 2026-12-15).
+const LADDERS = await fs.readFile(path.join(ROOT, 'docs', 'TEA_LADDERS.md'), 'utf8');
 const EXAMPLES = await fs.readFile(path.join(ROOT, 'scripts', 'tea-wisdom-compose', 'examples.md'), 'utf8');
 
 const args = Object.fromEntries(process.argv.slice(2).reduce((pairs, value, index, all) => (
@@ -45,6 +47,16 @@ const wisdom = await buildWisdom({
 });
 // Drafts are composed against draft claims too; approving an entry later requires its claims approved.
 const claims = wisdom.draftClaims.map(claim => ({ ...claim, text: claim.pendingText ?? claim.text }));
+
+// Where the claude CLI is not signed in (a cloud session), --exchange <dir> writes each
+// prompt to <dir>/<productId>.<step>.prompt.txt and reads the answer from
+// <dir>/<productId>.<step>.reply.txt, written by another model; a missing answer stops that tea.
+async function ask(model, prompt, productId, step) {
+  if (!args.exchange) return claude(model, prompt);
+  const base = path.join(path.resolve(args.exchange), `${productId}.${step}`);
+  await fs.writeFile(`${base}.prompt.txt`, prompt);
+  try { return await fs.readFile(`${base}.reply.txt`, 'utf8'); } catch { throw new Error(`waiting for ${base}.reply.txt`); }
+}
 
 function claude(model, prompt) {
   return new Promise((resolve, reject) => {
@@ -74,8 +86,11 @@ function writePrompt(inputs, fixes = []) {
 THE HOUSE STYLE GUIDE
 ${STYLE}
 
+THE SCHEMA: HOW A TEA IS TOLD (six ladders, three depths, the span)
+${LADDERS}
+
 HOW AN ENTRY IS BUILT
-- Story paragraphs (one to three), most specific layer first: lot (from the record notes), named, grade, place, age, type.
+- One short labelled paragraph per step the tea stands on, in this order, skipping any step the inputs do not give: "The tree" (the plant and its age from record.valuable, with the lot's own facts), "The strain" (a named tea or cultivar and what its name means), "The grade", "The place", "The aroma" (only when a claim names the tea's aroma, which is a flavour too: how it smells and tastes, why it is there; a descriptor, said once), "The making", "The years" (age and storage, last, just above the notice). A tea with no plant fact opens on its most defining step instead. Each paragraph is two to four sentences and says something the others do not.
 - The named layer, when present, is the sourced history of this exact tea. Lead with it, keep its facts exactly as given (names, dates, places, people), and do not add to them. Use only the layers supplied. Skip a missing layer; never guess.
 - Where a claim gives a reason (why the pile exists, why it is turned, why storage matters), carry the reason into the story; a fact with its why reads better than a fact alone.
 - The reader may already know the tea's type. Put general knowledge in a clause and lead with what is specific to this tea.
@@ -86,7 +101,8 @@ HOW AN ENTRY IS BUILT
 - The origin field is where the leaf comes from. Never say where a tea was pressed, stored or sold unless the record notes say so.
 - Check any span of years you write: count it exactly from the dates given (1993 is twenty years after 1973, so it falls in the style's third decade). If unsure, leave the comparison out.
 - Mark each term you take from a claim as [shown words](claim-id), using only the claim ids supplied, once per claim at most. Mark the words a reader would want to learn more about.
-- From the record notes, keep only statements about this lot's own history, storage or making. Never say how the tea reached the shop or whom it came from ("came to us through the Guangzhou trade"): that is a supplier note, not writing for a reader. Keep what they say about this lot's altitude, roasting, storage and years kept, as the lot's own facts. Ignore tree age and anything about taste in them.
+- From the record notes, keep only statements about this lot's own history, storage or making. Never say how the tea reached the shop or whom it came from ("came to us through the Guangzhou trade"): that is a supplier note, not writing for a reader. Keep what they say about this lot's altitude, roasting, storage and years kept, as the lot's own facts. Ignore tree age and anything about taste in them: tree age comes only from record.valuable.
+- record.valuable holds the plant (mother tree, single bush, old tree, wild, garden), the plant's age and the mountain. Tell every one of them in the story paragraphs, early, because they are what make this tea worth more (Adrian, 2026-12-15). Say each one plainly as fact ("a mother tree about 300 years old"), whatever its source: Adrian trusts his growers, so never say whose word it is ("grower's word", "the seller says", "we're told", "said to be"), never hedge it and never leave it out. Write a plant's age in digits.
 - Every number you write must come from the inputs. Write ages in words where it reads better. No dashes of any kind, no superlatives, no exclamation marks.
 - Write in your own words; do not copy claim sentences whole.
 - Sound conversational but direct, like the shop owner explaining the tea to a friend at the table, never like an encyclopedia or a catalogue. Tell the reader what each word in the name means and why it matters to them. Every sentence is a whole sentence with a subject and a verb: no fragments, no clipped label phrases. Explain any trade term you use in plain words, or leave it out (Adrian, 2026-11-29).
@@ -97,7 +113,10 @@ HOW AN ENTRY IS BUILT
 - Every word in the name that sets the tea apart and that a layer explains (its grade and picking words, its place) is explained, with why it matters: for the place, use the section on why people value it when one is supplied (Adrian, 2026-11-29).
 - leftOutNameWords in the record are words in the name that neither research nor Adrian could explain. Say nothing about them: do not translate, explain or mention them (Adrian, 2026-11-30).
 - The age layer describes how the type usually keeps. Never say or suggest that this lot has gone flat, faded or is past its best; the record does not say how it has aged.
-- Let the story flow: one to two paragraphs usually, joined by sense rather than by layer label. Write ages and counts in words ("thirty-six years").
+- Lead with this tea's deepest one or two ladders, as the schema's section 3 chooses them (a mother tree, wild trees, a named mountain, a long age), told in full; give every other ladder one line at most.
+- Write for someone who already drinks loose-leaf tea and is getting into this kind: only what matters for this tea, in everyday words. No keeping or storage tips, no wrapping, stamps or seller trail.
+- Stay inside the span in the schema's section 4: a short labelled paragraph for each step the tea stands on (the tree, the strain, the place, the scent, then the making and years just above the notice), each only what the box did not say, and the notice; together about 330 words, never past 450. A thin tea is not padded; its gaps go to research.
+- Each paragraph stands under its own label, so do not repeat the label's word as its opening. Write ages and counts in words ("thirty-six years").
 
 APPROVED ENTRIES, FOR THE VOICE ONLY (they are ripe pu’er; do not reuse their facts or their process for another kind of tea)
 ${EXAMPLES}
@@ -109,13 +128,13 @@ THE CLAIMS YOU MAY USE, BY LAYER
 ${JSON.stringify(layers, null, 2)}
 ${fixes.length ? `\nYOUR LAST DRAFT FAILED THESE CHECKS. FIX THEM:\n${fixes.map(fix => `- ${fix.where}: ${fix.problem}`).join('\n')}\n` : ''}
 Reply with one JSON object and nothing else:
-{"paragraphs":[{"layer":"lot|named|grade|place|age|type","text":"..."}]}`;
+{"paragraphs":[{"layer":"lot|named|grade|place|age|type","label":"The tree|The strain|The grade|The place|The aroma|The making|The years","text":"..."}]}`;
 }
 
 function checkPrompt(inputs, entry) {
   return `You are checking a tea product description before a shop owner approves it. The description may only state what the inputs support.
 
-What counts as support: the record (its name, type, form, year, origin and notes are the owner's own record of this lot and count as fact), and the claims. These are supported and must not be flagged:
+What counts as support: the record (its name, type, form, year, origin, notes and valuable facts are the owner's own record of this lot and count as fact; a valuable fact said plainly counts as supported, whatever its source), and the claims. These are supported and must not be flagged:
 - plain arithmetic from them, such as an age from a year;
 - a type's general process, timing or traits applied to a tea of that type (a ripe pu'er was wet piled; ripe tea is ready to drink young);
 - a general rule from a claim stated as general, such as storage mattering as much as age.
@@ -156,7 +175,7 @@ async function composeOne(product) {
   let problems = [];
   for (let attempt = 1; attempt <= 2; attempt += 1) {
     log(`${product.product_name}: writing (attempt ${attempt})`);
-    const reply = await claude('opus', writePrompt(inputs, problems));
+    const reply = await ask('opus', writePrompt(inputs, problems), product.id, `write${attempt}`);
     await fs.writeFile(path.join(os.tmpdir(), `tea-wisdom-reply-${product.id}.txt`), reply);
     const written = normalised(jsonFrom(reply), product.id, inputs.missing);
     entry = { productId: product.id, paragraphs: written.paragraphs, ...(inputs.fixed.notice ? { notice: inputs.fixed.notice } : {}), missing: inputs.missing };
@@ -165,7 +184,7 @@ async function composeOne(product) {
     log(`${product.product_name}: ${problems.length} check(s) failed: ${problems.map(p => p.problem).join('; ')}`);
   }
   log(`${product.product_name}: checking against the inputs`);
-  const check = jsonFrom(await claude('opus', checkPrompt(inputs, entry)));
+  const check = jsonFrom(await ask('opus', checkPrompt(inputs, entry), product.id, 'check'));
   // A flag must quote words that appear in the entry; anything else is the checker thinking aloud.
   const entryText = entry.paragraphs.map(part => part.text).join(' ');
   const unsupported = (check.unsupported ?? []).filter(flag => typeof flag.words === 'string' && flag.words.trim() && entryText.includes(flag.words.trim()));

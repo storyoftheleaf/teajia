@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:50:07.876Z",
+  "composedAt": "2026-12-16T00:34:26.177Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,8 +11,8 @@
     "form": "Loose Leaf",
     "year": "1990s",
     "origin": "Wuzhou, Guangxi, China",
-    "stockGrams": 600,
-    "pricePerGramUsd": 0.38,
+    "stockGrams": 629,
+    "pricePerGramUsd": 0.36,
     "tags": []
   },
   "entry": {
@@ -20,15 +20,23 @@
     "paragraphs": [
       {
         "layer": "named",
-        "text": "San He means Three Cranes, the [trademark](three-cranes:definition) of Wuzhou Tea Factory. The birds on it come from Hegang Tower, which stands beside the works. The factory opened for the export trade in 1953 and registered the [Three Cranes mark](san-he-liu-bao:three-cranes) in October 1991. This [Liu Bao](liu-bao:definition) comes from that same decade."
+        "label": "The strain",
+        "text": "San He means [Three Cranes](san-he-liu-bao:three-cranes), and the factory traces the birds to Hegang Tower, which stands beside its works. Three Cranes is the [trademark of Wuzhou Tea Factory](three-cranes:definition), so the name tells you who made the tea rather than a grade or a village. The works opened for the export trade in 1953, and the factory registered the mark in October 1991."
+      },
+      {
+        "layer": "place",
+        "label": "The place",
+        "text": "[Wuzhou](wuzhou:where-it-is) stands in the east of Guangxi, on the border with Guangdong, where the Xi and Gui rivers meet. [Liu Bao](liu-bao:definition) is named for Liubao, a town in Cangwu County under the city, and Wuzhou was where leaf from the hills was [gathered, finished and sent on](wuzhou:liu-bao-trade) by boat to Guangzhou and out to the Chinese communities of Malaya. The city lies near the Tropic of Cancer, and the trade links its [damp, steady warmth](guangxi:land-and-climate) to the slow way Liu Bao ages in cool storehouses."
       },
       {
         "layer": "named",
-        "text": "The factory has its own way of working the leaf. Since 1958 it has used [cold-water piling](san-he-liu-bao:cold-water-piling): workers moisten the leaves and heap them to ferment, and the method has been taught from one technician to the next on shift. After fermentation the tea rests in a [brick-and-timber warehouse](san-he-liu-bao:aging-warehouse), begun the year the factory opened, where porous wooden boards help keep moisture and temperature steady."
+        "label": "The making",
+        "text": "The factory dates its [cold water piling](san-he-liu-bao:cold-water-piling) to 1958: workers moisten the leaf and heap it so it ferments. A [2022 study of Liu Bao piling](san-he-liu-bao:cold-water-piling-why) in Cangwu found polyphenols, thearubigin and flavonoids falling as the brown pigment theabrownin rose. The tea then rests in [handwoven bamboo baskets](san-he-liu-bao:basket-weavers) from a network of village weavers, a weave that holds its shape and lets air pass through."
       },
       {
         "layer": "age",
-        "text": "The shop records Guangzhou as one of the places this tea was stored. At thirty-one years it is well past the ten after which the trade counts a Liu Bao as [aged](liu-bao:age-aged), and how it was kept matters as much as how long."
+        "label": "The years",
+        "text": "This lot dates from the 1990s and is now about thirty years old, and Guangzhou was one of the places it was stored. At the factory, tea rests after fermentation in a [brick and timber warehouse](san-he-liu-bao:aging-warehouse) begun in 1953, whose porous wooden boards help moderate moisture and temperature. After about ten years the trade counts a Liu Bao as [aged](liu-bao:age-aged), and how a tea was kept matters as much as how long."
       }
     ],
     "notice": {
@@ -37,17 +45,23 @@
       "text": "A deep red, thick cup with woody, herbal and betel nut notes; tea several decades old is often described with ginseng and camphor."
     },
     "missing": [
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
+      "claimId": "san-he-liu-bao:three-cranes",
+      "rev": 1
+    },
+    {
       "claimId": "three-cranes:definition",
       "rev": 1
     },
     {
-      "claimId": "san-he-liu-bao:three-cranes",
+      "claimId": "wuzhou:where-it-is",
       "rev": 1
     },
     {
@@ -55,7 +69,19 @@
       "rev": 1
     },
     {
+      "claimId": "wuzhou:liu-bao-trade",
+      "rev": 1
+    },
+    {
+      "claimId": "guangxi:land-and-climate",
+      "rev": 1
+    },
+    {
       "claimId": "san-he-liu-bao:cold-water-piling",
+      "rev": 1
+    },
+    {
+      "claimId": "san-he-liu-bao:basket-weavers",
       "rev": 1
     },
     {
@@ -73,5 +99,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T04:17:02.565Z"
+  "approvedAt": "2026-12-16T00:36:30.420Z"
 }

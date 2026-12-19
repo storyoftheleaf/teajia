@@ -1,3 +1,4 @@
+import { dayWords } from '../AccountPanel/ledger/ledgerParts';
 import { useRef } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from 'react-router-dom';
@@ -11,7 +12,7 @@ import { api, type HostedTableSummary } from '../../lib/api';
 import { fewHostsOpen } from '../../lib/fewHosts';
 import { HostRecordDownload } from '../host/HostRecordDownload';
 
-// Launch 3, slice J3 (todo/plans/guests-and-tea-masters-launch-3-run.md, hard
+// Launch 3, slice J3 (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-3-run.md, hard
 // question 1). While anyone may host (both switches open), the door that made
 // a private sit makes a hosted table instead: it leads to the host's own
 // "Host a table" page (/account/host, Launch 2), a by-request table with one
@@ -114,10 +115,13 @@ function SitsArchive({ scope }: { scope: MemberSitScope }) {
     staleTime: 60_000,
   });
   const entries = journeyEntries(archive.data?.sits ?? [], tablesOpen ? tables.data?.tables ?? [] : []);
+  const { mayHost } = useMayHost();
+  // Someone with no table of their own and no door to host one has no "Tables" block: the heading would stand over nothing.
+  if (tablesOpen && entries.length === 0 && !mayHost && !hosting?.record_only && !archive.isError) return null;
   return (
     <section className="my-6 border-y border-tea-border py-4" aria-labelledby="member-sits-title">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="member-sits-title" className="h2">{tablesOpen ? 'Sits and tables' : 'Private sits'}</h2>
+        <h2 id="member-sits-title" className="h2">{tablesOpen ? 'Tables' : 'Private tables'}</h2>
         {tablesOpen ? <HostTableDoor /> : <StartSit scope={scope} />}
         {hosting?.record_only && <HostRecordDownload />}
       </div>
@@ -136,7 +140,7 @@ function SitsArchive({ scope }: { scope: MemberSitScope }) {
                     <span className="text-ui-16">{memberSitTitle(entry.sit)}</span>
                     {entry.sit.tea && <span className="block text-ui-13 text-tea-text-sec">{entry.sit.tea.name}</span>}
                   </span>
-                  <time className="text-ui-13 text-tea-text-sec" dateTime={entry.day}>{entry.day}</time>
+                  <time className="text-ui-13 text-tea-text-sec" dateTime={entry.day}>{dayWords(entry.day)}</time>
                 </Link>
               ) : (
                 <Link to={hostedTablePath(entry.table.id)} className="flex min-h-tap flex-wrap items-center justify-between gap-x-3 gap-y-1 hover:text-tea-gold">
@@ -144,7 +148,7 @@ function SitsArchive({ scope }: { scope: MemberSitScope }) {
                     <span className="text-ui-16">{entry.table.title}</span>
                     <span className="block text-ui-13 text-tea-text-sec">{tableGuests(entry.table)}</span>
                   </span>
-                  <time className="text-ui-13 text-tea-text-sec" dateTime={entry.day}>{entry.day}</time>
+                  <time className="text-ui-13 text-tea-text-sec" dateTime={entry.day}>{dayWords(entry.day)}</time>
                 </Link>
               )}
             </li>

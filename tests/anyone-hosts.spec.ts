@@ -294,7 +294,7 @@ for (const size of SIZES) {
           await host.page.goto('/');
           const plate = host.page.getByRole('link', { name: /^Host a table/ });
           await expect(plate).toHaveCount(1);
-          await expect(plate.getByText('Free to host, and your record is yours.', { exact: true })).toBeVisible();
+          await expect(plate.getByText('A table of your own, in a space you choose.', { exact: true })).toBeVisible();
           await assertNoOverflow(host.page, 'Home');
           await plate.click();
           await expect(host.page).toHaveURL(/\/account\/host$/);
@@ -898,7 +898,7 @@ for (const size of SIZES) {
           await check(now, 'Journey lists the old sit beside the new tables', `9-${tag}`, async () => {
             await now.page.goto('/account/sits');
             const section = now.page.locator('section[aria-labelledby="member-sits-title"]');
-            await expect(section.getByRole('heading', { name: 'Sits and tables' })).toBeVisible();
+            await expect(section.getByRole('heading', { name: 'Tables', exact: true })).toBeVisible();
             const list = section.getByTestId('journey-sits-and-tables');
             await expect(list.getByRole('listitem')).toHaveCount(1 + 4);
             for (const table of [t1, tasting, plain, open]) {
@@ -954,7 +954,7 @@ for (const size of SIZES) {
           await person.page.goto(`${OFF_URL}/`);
           await person.page.waitForLoadState('networkidle');
           await expect(person.page.getByRole('link', { name: /^Host a table/ })).toHaveCount(0);
-          await expect(person.page.getByText('Free to host, and your record is yours.')).toHaveCount(0);
+          await expect(person.page.getByText('A table of your own, in a space you choose.')).toHaveCount(0);
         });
         await check(person, 'the hosting answer gives no door and no table can be made', `10-${tag}`, async () => {
           const answer = await api(person.page, '/api/me/hosting', { base: OFF_URL });
@@ -965,7 +965,7 @@ for (const size of SIZES) {
         await check(person, 'Journey is the old Journey: private sits and Start a sit', `10-${tag}`, async () => {
           await person.page.goto(`${OFF_URL}/account/sits`);
           const section = person.page.locator('section[aria-labelledby="member-sits-title"]');
-          await expect(section.getByRole('heading', { name: 'Private sits' })).toBeVisible();
+          await expect(section.getByRole('heading', { name: 'Private tables' })).toBeVisible();
           await expect(section.getByRole('button', { name: 'Start a sit' })).toBeVisible();
           await expect(section.getByRole('link', { name: 'Host a table' })).toHaveCount(0);
           await assertNoOverflow(person.page, 'old Journey');

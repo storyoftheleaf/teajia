@@ -104,7 +104,7 @@ export default function McpPage() {
   const rest = SHOP_TOOL_GROUPS.filter((group) => !group.step);
 
   return (
-    <div className="min-h-[100dvh] bg-tea-bg text-tea-text">
+    <div className="page-bleed min-h-[100dvh] bg-tea-bg text-tea-text">
       <Helmet>
         <title>{`${TITLE} · Teajia`}</title>
         <meta name="description" content={DESCRIPTION} />

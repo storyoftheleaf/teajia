@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-23T12:54:26.427Z",
+  "composedAt": "2026-12-16T00:34:26.174Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,20 +11,22 @@
     "form": "Loose Leaf",
     "year": "1990s",
     "origin": "Yunnan, China",
-    "stockGrams": 1000,
-    "pricePerGramUsd": 0.22,
+    "stockGrams": 819,
+    "pricePerGramUsd": 0.2,
     "tags": []
   },
   "entry": {
     "productId": "6876236c-bcc5-49d8-b918-5c5db02ca2a5",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "Loose [ripe pu’er](shou:definition) from Yunnan, made in the 1990s and stored in Guangzhou. It was never pressed into a cake or brick, so air moves freely through the leaf and it ages along a more even path."
+        "layer": "type",
+        "label": "The making",
+        "text": "This is [ripe pu’er](shou:definition) from Yunnan, made in the 1990s and kept as loose leaf rather than pressed into a cake. Its leaf was wetted and heaped in a covered [damp pile](shou:wet-piling), where the microbes living in it made their own heat, and the pile was turned about once a week to spread that heat and let air in. It was kept below about 65°C, because hotter than that the leaf starts to char, and after one to two months it was dried. The pile exists because Hong Kong and Guangdong drinkers wanted, in weeks, the cup they knew from raw pu’er aged for years. Yunnan learned the method in 1973, when [a team of seven](shou:piling-1973) from the Kunming, Menghai and Xiaguan factories went to Guangzhou to study it, and by 1975 Menghai’s way had settled into the ripe pu’er made today."
       },
       {
         "layer": "age",
-        "text": "The leaf was fermented in a covered [wet pile](shou:wet-piling), a method Yunnan’s state factories brought into production in 1973 to give in weeks what raw pu’er took years to reach. At thirty-one years it is well past the decade that marks [aged ripe pu’er](shou:age-aged), and it keeps changing slowly with the air and moisture around it, which is why storage counts as much as the years."
+        "label": "The years",
+        "text": "This lot was stored in Guangzhou, the same city where Yunnan’s factories first learned the pile, and it has had about thirty-one years since it was made. That puts it well past the ten years after which the trade counts a ripe pu’er as [aged](shou:age-aged). Because it stayed loose, more air moves through the leaf than through a pressed cake. The leaf keeps changing slowly with the air and moisture around it, which is why where a ripe pu’er was kept matters as much as how long."
       }
     ],
     "notice": {
@@ -34,6 +36,8 @@
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -48,6 +52,10 @@
       "rev": 2
     },
     {
+      "claimId": "shou:piling-1973",
+      "rev": 1
+    },
+    {
       "claimId": "shou:age-aged",
       "rev": 1
     },
@@ -58,5 +66,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-23T13:13:02.728Z"
+  "approvedAt": "2026-12-16T00:36:28.019Z"
 }

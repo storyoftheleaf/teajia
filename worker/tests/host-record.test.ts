@@ -1,4 +1,4 @@
-// Launch 2, slice H11 (todo/plans/guests-and-tea-masters-launch-2-run.md,
+// Launch 2, slice H11 (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md,
 // "Free, and your record is yours"): the host's record is one JSON file of
 // their own tables, the names guests gave, teas poured and their private
 // lines. Never another host's, never a guest's contact, never an address.

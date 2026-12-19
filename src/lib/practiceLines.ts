@@ -1,5 +1,5 @@
 // A person's page says their practice, not a title (Adrian, 2026-11-26;
-// todo/plans/guests-and-tea-masters-launch-4-run.md, part of K6 and K8).
+// https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-4-run.md, part of K6 and K8).
 //
 // Three optional lines on a person's page, each answered in one tap or one
 // line, asked in place on their own page and never as a form:
@@ -94,6 +94,10 @@ export const PRACTICE_WORDS = {
     field: 'What you do with tea',
     shown: (keys: readonly PracticeDoing[]) => keys.map(practiceDoingWords).join('. ') + '.',
   },
+  // Under the lines of someone who teaches, on their page: it opens the
+  // Contact page with their name carried (Adrian, 2026-12-16). Teajia answers;
+  // the person's own contact is theirs to add under Reach me.
+  classes: 'Write to Teajia about my classes',
   // The three lines together, named for a screen reader on the person's page.
   sectionLabel: 'My practice',
   // On the person's own profile in Your Table, over the three lines.

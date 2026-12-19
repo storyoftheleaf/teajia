@@ -69,3 +69,24 @@ test('failed security lookup offers retry without guessing connected or verified
   await expect(security.getByText('Not verified', { exact: true })).toBeVisible();
   await expect(page.getByLabel('Current password', { exact: true })).toBeVisible();
 });
+
+test('a new email is saved only with the code sent to it', async ({ page }) => {
+  await setup(page);
+  const sent: unknown[] = [];
+  const saved: unknown[] = [];
+  await page.route('**/api/verify/request', async route => { sent.push(route.request().postDataJSON()); await route.fulfill({ status: 202, contentType: 'application/json', body: JSON.stringify({ success: true }) }); });
+  await page.route('**/api/auth/profile', async route => { saved.push(route.request().postDataJSON()); await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true }) }); });
+  await page.goto('/account/settings');
+  await page.getByRole('textbox', { name: 'Email', exact: true }).fill('new.reader@example.com');
+  await page.getByRole('button', { name: 'Save changes' }).click();
+  const code = page.getByLabel('Code sent to new.reader@example.com');
+  await expect(code).toBeVisible();
+  expect(sent).toEqual([{ contact: 'new.reader@example.com', method: 'email', purpose: 'signin' }]);
+  expect(saved).toEqual([]);
+  await code.fill('246810');
+  await page.route('**/api/auth/me', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ...member, email: 'new.reader@example.com' }) }));
+  await page.getByRole('button', { name: 'Save changes' }).click();
+  await expect(page.getByText('Changes saved.')).toBeVisible();
+  expect(saved).toEqual([{ email: 'new.reader@example.com', email_code: '246810' }]);
+  await expect(code).not.toBeVisible();
+});

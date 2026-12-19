@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:52:50.676Z",
+  "composedAt": "2026-12-16T00:34:26.220Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": 1920,
     "origin": "Wuyi Mountains, Fujian, China",
     "stockGrams": 100,
-    "pricePerGramUsd": 4.27,
+    "pricePerGramUsd": 4.23,
     "tags": [
       "dried longan",
       "ancient wood",
@@ -25,16 +25,24 @@
     "productId": "b742891e-c6b5-46b7-877b-e7b68391b51d",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "This is a [Zhengshan Xiaozhong](lapsang:definition), the [red tea](red:definition) of Tongmu village in the Wuyi Mountains, dated 1920. It was pine smoked the traditional way of the early Republican era. In that way the leaf dries over a fire of local pine in a [qinglou](lapsang:smoke), a wooden house of several floors with the fire at the bottom and the leaf on bamboo mats above, so the heat and smoke rise through it."
+        "layer": "type",
+        "label": "The strain",
+        "text": "Zhengshan Xiaozhong is the [red tea of Tongmu](lapsang:definition), and its name means true mountain small kind. Zhengshan, true mountain, names the Tongmu core, while tea made the same way outside it is called waishan, outer mountain. Lapsang Souchong is the Western name, and it comes from Fuzhou speech, where it is given as the word for [pine wood](lapsang:history-history)."
       },
       {
         "layer": "place",
-        "text": "Tongmu sits on the high northern edge of the [Wuyi range](wuyi-mountains:two-teas), close to the Jiangxi border, in forested country that is now protected. It is the village usually given as the [birthplace of black tea](fujian:history). Its tea first reached Europe through Dutch and then British trade, under names such as [Bohea and Souchong](lapsang:history)."
+        "label": "The place",
+        "text": "This leaf comes from Tongmu village, on the [high northern edge](wuyi-mountains:two-teas) of the Wuyi Mountains near the Jiangxi border, in forested country that is now protected. Tongmu is widely called the birthplace of Chinese red tea, and [Fujian's own history](fujian:history) gives Lapsang as the first of them. The range is [steep, wet and misty](wuyi-mountains:nature), and its tea bushes grow slowly in thin, stony soil where the ground drains fast and the mist settles on the slopes."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "This lot was dried over a fire of [local pine](lapsang:smoke), which was the standard way in its day, long before an unsmoked Tongmu red tea was built up from about 2005. The work is done in a qinglou, a wooden house of several floors with the fire at the bottom and the leaf on bamboo mats above, so the heat and smoke rise through the leaf. In the traditional way the leaf also passes through a [hot pan](lapsang:making), guo hong guo, which stops the oxidation fast before it is rolled again while hot. The pine fire leaves compounds such as [guaiacol and nerolidol](lapsang:smoke-why) in the finished tea, at levels that depend on how and when the smoke is added."
       },
       {
         "layer": "age",
-        "text": "At a hundred and six years, this tea stands outside any named tradition. Lapsang has no recognised [tradition of long ageing](lapsang:ageing), and no category of red tea aged for decades is described."
+        "label": "The years",
+        "text": "Made in 1920, this tea is now one hundred and six years old. Lapsang has [no recognised tradition](lapsang:ageing) of long ageing, and the trade describes no category of decades old red tea, so a lot this old sits outside any of its usual bands. It comes from the long stretch when Tongmu's smoked tea was made for buyers abroad, after [Dutch and then British trade](lapsang:history) had carried it to Europe under names such as Bohea and Souchong."
       }
     ],
     "notice": {
@@ -43,6 +51,8 @@
       "text": "The smoke softer and further back, with dried fruit coming forward."
     },
     "missing": [
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -50,14 +60,6 @@
   "claimUses": [
     {
       "claimId": "lapsang:definition",
-      "rev": 1
-    },
-    {
-      "claimId": "red:definition",
-      "rev": 1
-    },
-    {
-      "claimId": "lapsang:smoke",
       "rev": 1
     },
     {
@@ -69,11 +71,27 @@
       "rev": 1
     },
     {
-      "claimId": "lapsang:history",
+      "claimId": "wuyi-mountains:nature",
+      "rev": 1
+    },
+    {
+      "claimId": "lapsang:smoke",
+      "rev": 1
+    },
+    {
+      "claimId": "lapsang:making",
+      "rev": 1
+    },
+    {
+      "claimId": "lapsang:smoke-why",
       "rev": 1
     },
     {
       "claimId": "lapsang:ageing",
+      "rev": 1
+    },
+    {
+      "claimId": "lapsang:history",
       "rev": 1
     },
     {
@@ -83,5 +101,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T04:17:05.411Z"
+  "approvedAt": "2026-12-16T00:36:30.690Z"
 }

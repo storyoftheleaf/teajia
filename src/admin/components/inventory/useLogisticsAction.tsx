@@ -1,3 +1,4 @@
+import '../../../styles/manage-rooms.css';
 import React, { useState } from 'react';
 import type { LogisticsMutation } from './LogisticsControls';
 

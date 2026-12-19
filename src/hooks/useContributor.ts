@@ -75,7 +75,7 @@ export const useContributor = (slug: string | undefined) => {
         hosting: data.hosting && typeof data.hosting.slug === 'string' ? data.hosting : null,
         accounts: arrayOf(data.accounts),
         shelf_slug: typeof data.shelf_slug === 'string' ? data.shelf_slug : null,
-        // The public contributor API may set this from getOrderableShelfSlug(DB, row.user_id).
+        // The public contributor API may set this from orderableShelfSlugStatement(DB, row.user_id).
         // The earlier shelf_slug only identifies a grant and cannot enable offer discovery.
         orderable_shelf_slug: typeof data.orderable_shelf_slug === 'string' ? data.orderable_shelf_slug : null,
         personal_store_slug: typeof data.personal_store_slug === 'string' ? data.personal_store_slug : undefined,
@@ -96,9 +96,11 @@ export const useContributor = (slug: string | undefined) => {
 // The card grid needs the image, the two names, the role, and the two facts
 // the filter row reads (host, writer).
 
-export const useContributors = () => {
+/** `wanted` false holds the read until it is needed (site search reads it only once open). */
+export const useContributors = (wanted = true) => {
   return useQuery({
     queryKey: ['contributors', 'public'],
+    enabled: wanted,
     queryFn: async (): Promise<ContributorListItem[]> => {
       const data = await api.people.list();
       const rows = arrayOf<Record<string, any>>(data?.contributors);

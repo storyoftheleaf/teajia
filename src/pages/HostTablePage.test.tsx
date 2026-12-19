@@ -22,7 +22,7 @@ it('explains hosting to a signed-out visitor before any sign-in', () => {
   expect(html).toContain('Host a table');
   expect(html).toMatch(/Invite your guests/);
   expect(html).toMatch(/recap/);
-  expect(html).toContain('Hosting is free, and your record is yours to keep.');
+  expect(html).not.toContain('your record');
   expect(html).not.toContain('—');
 });
 

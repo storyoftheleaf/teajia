@@ -43,7 +43,7 @@ const ShareCardPage: React.FC = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-tea-bg flex items-center justify-center">
+      <div className="page-bleed min-h-screen bg-tea-bg flex items-center justify-center">
         <div className="text-center animate-pulse">
           <div className="w-12 h-12 rounded-full bg-tea-gold/10 mx-auto mb-4" />
           <div className="h-3 w-32 bg-tea-text-sec/10 rounded-md mx-auto" />
@@ -54,7 +54,7 @@ const ShareCardPage: React.FC = () => {
 
   if (isError || !invite) {
     return (
-      <div className="min-h-screen bg-tea-bg flex items-center justify-center px-6">
+      <div className="page-bleed min-h-screen bg-tea-bg flex items-center justify-center px-6">
         <div className="text-center max-w-sm">
           <h1 className="font-serif text-2xl text-tea-text mb-3">Link not found</h1>
           <p className="text-sm text-tea-text-sec mb-6">
@@ -75,7 +75,7 @@ const ShareCardPage: React.FC = () => {
 
   if (claimed) {
     return (
-      <div className="min-h-screen bg-tea-bg flex items-center justify-center px-6">
+      <div className="page-bleed min-h-screen bg-tea-bg flex items-center justify-center px-6">
         <div className="text-center max-w-sm">
           <div className="w-14 h-14 rounded-full bg-tea-gold/10 flex items-center justify-center mx-auto mb-5">
             <Check size={22} className="text-tea-gold" strokeWidth={1.5} />
@@ -113,7 +113,7 @@ const ShareCardPage: React.FC = () => {
   const isLoggedIn = hasToken();
 
   return (
-    <div className="min-h-screen bg-tea-bg">
+    <div className="page-bleed min-h-screen bg-tea-bg">
       <div className="max-w-md mx-auto px-6 py-12 pb-12">
 
         {/* Header */}

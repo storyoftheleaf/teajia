@@ -7,6 +7,8 @@ parent: yunnan
 visibility: draft
 source_ids:
   - ctma-xishuangbanna-twelve-mountains-2025
+  - jingmai-ancient-teagardens-jee-2023
+  - jingmai-bulang-dai-jee-2023
 ---
 
 ## A regional grouping {#regional-grouping}
@@ -20,3 +22,8 @@ One contemporary grouping names Youle, Gedeng, Yibang, Mangzhi, Manzhuan, Yiwu, 
 ## Living tea culture {#living-culture}
 
 Tea in Xishuangbanna is inseparable from the knowledge and daily work of communities including Bulang, Hani, and Dai peoples. Trade routes, tribute history, cultivation, processing, and contemporary protection efforts all contribute to the region’s place in Pu’er culture. [cite:ctma-xishuangbanna-twelve-mountains-2025]
+
+## What old tea gardens shelter {#living-culture-why}
+
+Old tea gardens do ecological work. A 2023 study in the Journal of Ethnobiology and Ethnomedicine compared the ancient gardens of Jingmai, in neighbouring Lancang County just outside Xishuangbanna, with monoculture ones. The ancient gardens had 136 plant species to 29, and the study credits the Bulang and Dai peoples, who domesticated and managed these trees over generations, and their traditional care. [cite:jingmai-ancient-teagardens-jee-2023] [cite:jingmai-bulang-dai-jee-2023]
+

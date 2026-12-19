@@ -1,5 +1,6 @@
+import { PUBLIC_PRODUCT_LINK_SQL } from './publicProductSql';
 /**
- * The Tea Table (Launch 4, K1 and K2; plan todo/plans/tea-table.md; the rule
+ * The Tea Table (Launch 4, K1 and K2; plan https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/tea-table.md; the rule
  * is "The Tea Table" in CLAUDE.md). One public page of what people chose to
  * put on the table, newest first: shared tastings with their words and
  * photographs, and published session recaps. Nothing rises by itself.
@@ -43,12 +44,13 @@
  * answer carries it, and the public stream is the same for everyone.
  */
 import { FAMILY_PAGE_NOT_HIDDEN_SQL, PHOTO_NOT_HIDDEN, TASTING_NOT_HIDDEN, wordsFromSittings } from './familyPersonTastings';
+import { filmOfRow } from './familyMedia';
 import { formalSessionCardColumns, publishedSitRecap, sessionCards, type SessionCardRow } from './publicSitConnections';
 import { isFamilyPhotographShape, readFamilyPhotographFrame, type FamilyPersonPhotograph } from '../../src/lib/familyContract';
 import { recapPath } from '../../src/lib/publicSitConnections';
 import { teaTableOpen } from '../../src/lib/teaTable';
 import { withdrawTastingShare } from './tastingWithdrawal';
-import { ownQuestionKeys, questionsOpen, readTableQuestions } from './knowThisTea';
+import { ownQuestionKeys, questionsOpen, tableQuestionsRead } from './knowThisTea';
 import {
   TEA_TABLE_HOLD_DAYS, TEA_TABLE_SHOWS, teaTableKey, teaTableMoment,
   type TeaTableItem, type TeaTableKind, type TeaTableManageItem, type TeaTableMine, type TeaTablePage,
@@ -109,9 +111,11 @@ const held = (kind: TeaTableKind, id: string) => `EXISTS (SELECT 1 FROM tea_tabl
  */
 export type TeaTableCursor = { at: string; key: string | null };
 type Filter = {
-  before?: TeaTableCursor | null; hold?: 'only'; ids?: string[];
-  /** Pieces already shown at the top as held, left out of the list below. */
-  except?: Array<{ kind: TeaTableKind; id: string }>; limit: number;
+  before?: TeaTableCursor | null; hold?: 'only'; ids?: string[]; limit: number;
+  /** Only sits held at this tea space: set there, or at it on its owner's yes (teaSpaceAsks.ts). */
+  space?: string;
+  /** Only sits this tea was poured at: on the sit's menu and already revealed there. */
+  tea?: string;
 };
 
 function where(kind: TeaTableKind, column: string, id: string, filter: Filter, binds: unknown[]): string {
@@ -127,8 +131,17 @@ function where(kind: TeaTableKind, column: string, id: string, filter: Filter, b
     }
   }
   if (filter.hold === 'only') parts.push(held(kind, id));
-  const except = (filter.except ?? []).filter(item => item.kind === kind).map(item => item.id);
-  if (except.length) { parts.push(`${id} NOT IN (${except.map(() => '?').join(',')})`); binds.push(...except); }
+  if (filter.space) {
+    parts.push(`(e.location_id = ? OR EXISTS (SELECT 1 FROM tea_space_asks ask
+      WHERE ask.event_id = e.id AND ask.event_account_id = e.account_id AND ask.space_id = ? AND ask.status = 'yes'))`);
+    binds.push(filter.space, filter.space);
+  }
+  if (filter.tea) {
+    parts.push(`EXISTS (SELECT 1 FROM event_tea_menu poured
+      WHERE poured.event_id = e.id AND poured.account_id = e.account_id AND poured.product_id = ?
+        AND (poured.reveal_date IS NULL OR datetime(poured.reveal_date) <= datetime('now')))`);
+    binds.push(filter.tea);
+  }
   if (filter.ids) { parts.push(`${id} IN (${filter.ids.map(() => '?').join(',') || 'NULL'})`); binds.push(...filter.ids); }
   return parts.map(part => ` AND ${part}`).join('');
 }
@@ -170,11 +183,11 @@ export function wordsOnTheTable(raw: unknown, sittingsAtShare: string | null, at
 type TastingRow = {
   id: string; at: string; sittings: string | null; tastings: string | null; author: string; product_id: string;
   page_id: string; person: string | null; tea: string | null; chinese_name: string | null; slug: string | null;
-  type: string | null; account_slug: string;
+  type: string | null; account_slug: string; photos: string | null;
 };
 type PhotoRow = {
-  journal_entry_id: string; id: string; small_key: string; full_key: string; small_width: number; small_height: number;
-  shape: string | null; frame: string | null;
+  id: string; small_key: string; full_key: string; small_width: number; small_height: number;
+  shape: string | null; frame: string | null; film_youtube_id?: string | null; film_key?: string | null;
 };
 
 function frameOf(text: string | null) {
@@ -182,41 +195,64 @@ function frameOf(text: string | null) {
   try { return readFamilyPhotographFrame(JSON.parse(text)) ?? null; } catch { return null; }
 }
 
-async function readTastings(db: D1Database, filter: Filter): Promise<TeaTableTasting[]> {
+/**
+ * The photographs ride in the same query as their tastings (one trip to D1, not
+ * two; docs/claude/speed.md): the first six the member had shared by the moment
+ * the tasting went on the table.
+ */
+const TASTING_PHOTOS = `(
+  SELECT json_group_array(json_object(
+    'id', x.id, 'small_key', x.small_key, 'full_key', x.full_key, 'small_width', x.small_width,
+    'small_height', x.small_height, 'shape', x.shape, 'frame', x.frame,
+    'film_youtube_id', x.film_youtube_id, 'film_key', x.film_key))
+  FROM (
+    SELECT p.id, p.small_key, p.full_key, p.small_width, p.small_height, p.shape, p.frame, p.film_youtube_id, p.film_key
+      FROM member_photographs p
+     WHERE p.author_user_id = s.author_user_id AND p.product_id = s.product_id
+       AND p.share_state IN ('page', 'offered') AND p.removed_by_member_at IS NULL AND ${PHOTO_NOT_HIDDEN}
+       AND datetime(p.created_at) <= datetime(s.tea_table_at)
+     ORDER BY p.created_at, p.id LIMIT 6
+  ) x)`;
+
+function photographsOf(raw: string | null): FamilyPersonPhotograph[] {
+  let photos: unknown;
+  try { photos = JSON.parse(raw ?? '[]'); } catch { return []; }
+  if (!Array.isArray(photos)) return [];
+  return (photos as PhotoRow[]).map(photo => ({
+    id: photo.id, small_url: MEDIA_PREFIX + photo.small_key, full_url: MEDIA_PREFIX + photo.full_key,
+    small_width: Number(photo.small_width), small_height: Number(photo.small_height),
+    shape: isFamilyPhotographShape(photo.shape) ? photo.shape : 'square', frame: frameOf(photo.frame),
+    film: filmOfRow(photo),
+  }));
+}
+
+/**
+ * A read made ready but not yet sent: its statement and how its rows become
+ * pieces. Every read of one request goes to D1 in one batch (`runReads`),
+ * because D1 answers a request's queries one after another even when they are
+ * awaited side by side (docs/claude/speed.md).
+ */
+export type TableRead<T> = { statement: D1PreparedStatement; pieces: (rows: unknown[]) => T[] };
+
+async function runReads<T>(db: D1Database, reads: Array<TableRead<T>>): Promise<T[][]> {
+  if (!reads.length) return [];
+  const answers = await db.batch(reads.map(read => read.statement));
+  return reads.map((read, index) => read.pieces(answers[index]?.results ?? []));
+}
+
+function tastingsRead(db: D1Database, filter: Filter): TableRead<TeaTableTasting> {
   const binds: unknown[] = [];
   const conditions = where('tasting', 's.tea_table_at', 's.journal_entry_id', filter, binds);
-  const { results } = await db.prepare(
+  const statement = db.prepare(
     `SELECT s.journal_entry_id AS id, s.tea_table_at AS at, s.tea_table_sittings AS sittings, j.tastings,
             s.author_user_id AS author, s.product_id, c.id AS page_id, c.display_name AS person,
-            COALESCE(NULLIF(p.given_name, ''), p.product_name) AS tea, p.chinese_name, p.slug, p.type, a.slug AS account_slug
+            COALESCE(NULLIF(p.given_name, ''), p.product_name) AS tea, p.chinese_name, p.slug, p.type, a.slug AS account_slug,
+            ${TASTING_PHOTOS} AS photos
      ${TASTING_FROM}
      WHERE ${TASTING_ON_TABLE} AND COALESCE(NULLIF(p.given_name, ''), p.product_name) IS NOT NULL${conditions}
      ORDER BY datetime(s.tea_table_at) DESC, s.journal_entry_id DESC LIMIT ?`,
-  ).bind(...binds, filter.limit).all<TastingRow>();
-  const rows = results ?? [];
-  if (!rows.length) return [];
-  const ids = rows.map(row => row.id);
-  const photos = await db.prepare(
-    `SELECT s.journal_entry_id, p.id, p.small_key, p.full_key, p.small_width, p.small_height, p.shape, p.frame
-       FROM member_tasting_shares s
-       JOIN member_photographs p ON p.author_user_id = s.author_user_id AND p.product_id = s.product_id
-      WHERE s.journal_entry_id IN (${ids.map(() => '?').join(',')})
-        AND p.share_state IN ('page', 'offered') AND p.removed_by_member_at IS NULL AND ${PHOTO_NOT_HIDDEN}
-        AND datetime(p.created_at) <= datetime(s.tea_table_at)
-      ORDER BY p.created_at, p.id`,
-  ).bind(...ids).all<PhotoRow>();
-  const pictures = new Map<string, FamilyPersonPhotograph[]>();
-  for (const photo of photos.results ?? []) {
-    const list = pictures.get(photo.journal_entry_id) ?? [];
-    if (list.length >= 6) continue;
-    list.push({
-      id: photo.id, small_url: MEDIA_PREFIX + photo.small_key, full_url: MEDIA_PREFIX + photo.full_key,
-      small_width: Number(photo.small_width), small_height: Number(photo.small_height),
-      shape: isFamilyPhotographShape(photo.shape) ? photo.shape : 'square', frame: frameOf(photo.frame),
-    });
-    pictures.set(photo.journal_entry_id, list);
-  }
-  return rows.filter(row => row.tea).map(row => ({
+  ).bind(...binds, filter.limit);
+  return { statement, pieces: rows => (rows as TastingRow[]).filter(row => row.tea).map(row => ({
     kind: 'tasting' as const,
     id: row.id,
     at: row.at,
@@ -226,22 +262,22 @@ async function readTastings(db: D1Database, filter: Filter): Promise<TeaTableTas
       path: `/shop/product/${encodeURIComponent(row.slug || row.product_id)}?store=${encodeURIComponent(row.account_slug)}`,
     },
     words: wordsOnTheTable(row.tastings, row.sittings, row.at),
-    photographs: pictures.get(row.id) ?? [],
-  }));
+    photographs: photographsOf(row.photos),
+  })) };
 }
 
 type RecapRow = SessionCardRow & { id: string; at: string };
 
-async function readRecaps(db: D1Database, filter: Filter): Promise<TeaTableRecap[]> {
+function recapsRead(db: D1Database, filter: Filter): TableRead<TeaTableRecap> {
   const binds: unknown[] = [];
   const conditions = where('recap', 'e.tea_table_at', 'e.id', filter, binds);
-  const { results } = await db.prepare(
+  const statement = db.prepare(
     `SELECT e.id, e.tea_table_at AS at, ${formalSessionCardColumns}, a.name AS host
        FROM events e JOIN accounts a ON a.id = e.account_id
       WHERE ${RECAP_ON_TABLE}${conditions}
       ORDER BY datetime(e.tea_table_at) DESC, e.id DESC LIMIT ?`,
-  ).bind(...binds, filter.limit).all<RecapRow>();
-  return (sessionCards(results ?? [], false) as Array<ReturnType<typeof sessionCards>[number] & { id: string; at: string }>).map(card => ({
+  ).bind(...binds, filter.limit);
+  return { statement, pieces: rows => (sessionCards(rows as RecapRow[], false) as Array<ReturnType<typeof sessionCards>[number] & { id: string; at: string }>).map(card => ({
     kind: 'recap' as const,
     id: card.id,
     at: card.at,
@@ -252,7 +288,7 @@ async function readRecaps(db: D1Database, filter: Filter): Promise<TeaTableRecap
     writing: card.writing,
     teas: card.teas.map(tea => tea.name),
     tea_type: card.teas[0]?.type ?? null,
-  }));
+  })) };
 }
 
 const second = (at: string) => Math.floor(teaTableMoment(at).getTime() / 1000);
@@ -268,12 +304,12 @@ const newestFirst = (a: TeaTableStreamItem, b: TeaTableStreamItem) => {
 const cursorAfter = (item: TeaTableStreamItem) =>
   `${teaTableMoment(item.at).toISOString().slice(0, 19).replace('T', ' ')}~${teaTableKey(item)}`;
 
-async function readBoth(db: D1Database, show: TeaTableShow, filter: Filter): Promise<TeaTableItem[]> {
-  const [tastings, recaps] = await Promise.all([
-    show === 'sessions' ? [] : readTastings(db, filter),
-    show === 'tastings' ? [] : readRecaps(db, filter),
-  ]);
-  return [...tastings, ...recaps].sort(newestFirst);
+/** The tastings and recaps a view shows, as reads to send (none for the kind the view leaves out). */
+function bothReads(db: D1Database, show: TeaTableShow, filter: Filter): Array<TableRead<TeaTableItem>> {
+  return [
+    ...(show === 'sessions' ? [] : [tastingsRead(db, filter)]),
+    ...(show === 'tastings' ? [] : [recapsRead(db, filter)]),
+  ];
 }
 
 /**
@@ -285,11 +321,19 @@ async function readBoth(db: D1Database, show: TeaTableShow, filter: Filter): Pro
  * they are never held, and page by the same cursor.
  */
 export async function readTeaTable(db: D1Database, show: TeaTableShow, before: TeaTableCursor | null, questions = false): Promise<TeaTablePage> {
-  const heldItems = (await readBoth(db, show, { hold: 'only', limit: MOST_HELD })).slice(0, MOST_HELD);
-  const [pieces, asked] = await Promise.all([
-    readBoth(db, show, { before, except: heldItems, limit: PAGE + 1 }),
-    questions && show === 'all' ? readTableQuestions(db, { before, limit: PAGE + 1 }) : Promise.resolve([]),
-  ]);
+  // The held pieces, the page and the questions go to D1 in one batch
+  // (docs/claude/speed.md): the page reads MOST_HELD more of each kind and
+  // leaves the held ones out here.
+  const heldReads = bothReads(db, show, { hold: 'only', limit: MOST_HELD });
+  const pageReads = bothReads(db, show, { before, limit: PAGE + 1 + MOST_HELD });
+  const questionReads: Array<TableRead<TeaTableStreamItem>> = questions && show === 'all' ? [tableQuestionsRead(db, { before, limit: PAGE + 1 })] : [];
+  const answers = await runReads<TeaTableStreamItem>(db, [...heldReads, ...pageReads, ...questionReads]);
+  const held = (answers.slice(0, heldReads.length).flat() as TeaTableItem[]).sort(newestFirst);
+  const read = answers.slice(heldReads.length, heldReads.length + pageReads.length).flat() as TeaTableItem[];
+  const asked = answers.slice(heldReads.length + pageReads.length).flat();
+  const heldItems = held.slice(0, MOST_HELD);
+  const heldKeys = new Set(heldItems.map(teaTableKey));
+  const pieces = read.filter(item => !heldKeys.has(teaTableKey(item)));
   const rest: TeaTableStreamItem[] = [...pieces, ...asked].sort(newestFirst);
   const items = rest.slice(0, PAGE);
   return {
@@ -302,12 +346,38 @@ export async function readTeaTable(db: D1Database, show: TeaTableShow, before: T
 /** Pieces still on the table, by kind and id, in the order given. A withdrawn or hidden one is simply missing. */
 async function readByIds(db: D1Database, keys: Array<{ kind: TeaTableKind; id: string }>): Promise<TeaTableItem[]> {
   const ids = (kind: TeaTableKind) => keys.filter(key => key.kind === kind).map(key => key.id);
-  const [tastings, recaps] = await Promise.all([
-    ids('tasting').length ? readTastings(db, { ids: ids('tasting'), limit: MOST_KEPT }) : [],
-    ids('recap').length ? readRecaps(db, { ids: ids('recap'), limit: MOST_KEPT }) : [],
+  const answers = await runReads<TeaTableItem>(db, [
+    ...(ids('tasting').length ? [tastingsRead(db, { ids: ids('tasting'), limit: MOST_KEPT })] : []),
+    ...(ids('recap').length ? [recapsRead(db, { ids: ids('recap'), limit: MOST_KEPT })] : []),
   ]);
-  const found = new Map([...tastings, ...recaps].map(item => [teaTableKey(item), item]));
+  const found = new Map(answers.flat().map(item => [teaTableKey(item), item]));
   return keys.flatMap(key => found.get(teaTableKey(key)) ?? []);
+}
+
+/** The most sits a tea space's page shows. */
+const MOST_AT_SPACE = 6;
+
+/**
+ * The sits held at one tea space that are on the Tea table, newest first
+ * (Adrian, 2026-12-15: a space's page should grow from use). Only what is
+ * already public on the table: a recap its host put there, never hidden.
+ */
+export async function readSitsAtSpace(db: D1Database, spaceId: string): Promise<TeaTableRecap[]> {
+  const [recaps] = await runReads<TeaTableRecap>(db, [recapsRead(db, { space: spaceId, limit: MOST_AT_SPACE })]);
+  return recaps;
+}
+
+/**
+ * The sits one tea was poured at that are on the Tea table, newest first, for
+ * the tea's own page. The same public recaps the table shows, nothing more:
+ * a recap its host took off, or the owner hid, is gone from here too.
+ */
+export async function readSitsWithTea(db: D1Database, productId: string): Promise<TeaTableRecap[]> {
+  // Only for a tea whose page opens for anyone: a draft or hidden tea says nothing about where it was poured.
+  const open = await db.prepare(`SELECT ${PUBLIC_PRODUCT_LINK_SQL} AS open FROM products p WHERE p.id = ?`).bind(productId).first<{ open: number }>();
+  if (Number(open?.open) !== 1) return [];
+  const [recaps] = await runReads<TeaTableRecap>(db, [recapsRead(db, { tea: productId, limit: MOST_AT_SPACE })]);
+  return recaps;
 }
 
 export async function teaTablePiece(db: D1Database, kind: TeaTableKind, id: string) {
@@ -524,6 +594,18 @@ export function teaTableRoutes<E extends TeaTableEnv>(deps: TeaTableDeps<E>): [s
     return json(await readTeaTable(env.DB, showParam as TeaTableShow, before, questionsOpen(env)));
   };
 
+  // GET /api/tea-spaces/:id/sits: the sits held at a tea space that are on the table.
+  const atSpace: Handler<E> = async (_request, env, params) => {
+    if (!teaTableOpen(env)) return json({ sits: [] });
+    return json({ sits: await readSitsAtSpace(env.DB, String(params.id ?? '')) });
+  };
+
+  // GET /api/products/:id/sits: the sits a tea was poured at that are on the table.
+  const withTea: Handler<E> = async (_request, env, params) => {
+    if (!teaTableOpen(env)) return json({ sits: [] });
+    return json({ sits: await readSitsWithTea(env.DB, String(params.id ?? '')) });
+  };
+
   // GET /api/tea-table/me: the caller's kept pieces, and which pieces are theirs to take off.
   const mine: Handler<E> = async (request, env) => {
     const person = await signedIn(request, env);
@@ -651,6 +733,8 @@ export function teaTableRoutes<E extends TeaTableEnv>(deps: TeaTableDeps<E>): [s
 
   return [
     ['GET', '/api/tea-table', list],
+    ['GET', '/api/tea-spaces/:id/sits', atSpace],
+    ['GET', '/api/products/:id/sits', withTea],
     ['GET', '/api/tea-table/me', mine],
     ['PUT', '/api/tea-table/keeps/:kind/:id', keep(true)],
     ['DELETE', '/api/tea-table/keeps/:kind/:id', keep(false)],

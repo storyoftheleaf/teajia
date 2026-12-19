@@ -7,6 +7,7 @@ vi.mock('../../lib/teaCompassStore', async (loadOriginal) => {
   const original = await loadOriginal<typeof import('../../lib/teaCompassStore')>();
   return { ...original, useTeaCompassStore: Object.assign((selector?: (state: any) => unknown) => selector ? selector(fixture.state) : fixture.state, original.useTeaCompassStore) };
 });
+vi.mock('../../admin/hooks/useRates', () => ({ useRates: () => ({ data: [] }) }));
 vi.mock('../../admin/hooks/useAdminData', () => ({ useRates: () => ({ data: [] }), useCustomers: () => ({ data: [{ id: 'supplier-1', name: 'Renamed shared supplier' }] }) }));
 vi.mock('../../lib/libraryPurchaseState', () => ({ useLibraryPurchases: () => ({ stateFor: () => ({ status: 'none', quantities: [] }), isLoading: false, isError: false }) }));
 vi.mock('./BrowseCard', () => ({ BrowseCard: ({ entry }: { entry: { name: string } }) => <div>{entry.name}</div> }));

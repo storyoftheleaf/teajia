@@ -25,6 +25,7 @@ const KEEPS_THE_WHOLE_PHOTO: Record<string, string> = {
   'src/components/tasting/TastingPhotographRow.tsx': 'tasting photos keep the original and are framed with PhotographCrop',
   'src/admin/components/contributorEditor/GalleryPlace.tsx': 'contributor pages keep the original with a frame',
   'src/admin/components/EventForm/sections/BasicInfoSection.tsx': 'EditForm passes the picked file through editPhoto',
+  'src/components/curate/fair/FairCapture.tsx': 'fair capture: bags and cards are import evidence the analysis reads whole',
   'src/admin/views/IntakeWorkspace.tsx': 'intake: the analysis reads the whole photo',
   'src/admin/views/StockGalleryProposal.tsx': 'the reading is made from the whole photo',
 };

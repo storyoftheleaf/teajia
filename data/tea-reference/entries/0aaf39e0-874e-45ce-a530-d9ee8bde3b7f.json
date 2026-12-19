@@ -24,7 +24,7 @@
       },
       {
         "layer": "grade",
-        "text": "When a seller calls a tea [wild](wild:definition), the word can mean two things. It can mean trees that grew up in the forest and were never planted or tended, or a planted garden that was left alone for years. The trade calls the second kind huang ye. The word on the label is the seller's, so on its own it does not tell you which kind of garden this leaf came from."
+        "text": "This leaf is [wild](wild:definition): it grew on bushes left to grow on their own, not clipped and tended in rows."
       },
       {
         "layer": "age",
@@ -69,13 +69,9 @@
     {
       "claimId": "liu-an:ageing",
       "rev": 1
-    },
-    {
-      "claimId": "liu-an:common-impressions",
-      "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-12-03T05:29:40.755Z"
+  "approvedAt": "2026-12-15T10:25:00.930Z"
 }

@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
  */
 
 const reload = vi.fn();
+const THIS_BUILD = 'this-build';
 
 function memoryStorage() {
   const map = new Map<string, string>();
@@ -24,6 +25,9 @@ beforeEach(() => {
   vi.stubGlobal('sessionStorage', memoryStorage());
   vi.stubGlobal('navigator', { onLine: true });
   vi.stubGlobal('window', { location: { reload } });
+  vi.stubGlobal('document', {
+    querySelector: (sel: string) => (sel === 'meta[name="teajia-build"]' ? { getAttribute: () => THIS_BUILD } : null),
+  });
 });
 afterEach(() => vi.unstubAllGlobals());
 
@@ -54,7 +58,7 @@ describe('reloadIntoNewerBuild', () => {
   });
 
   it('does not reload when the server is on this same build', async () => {
-    serverBuild(__BUILD_ID__);
+    serverBuild(THIS_BUILD);
     const { reloadIntoNewerBuild } = await load();
     expect(await reloadIntoNewerBuild()).toBe(false);
     expect(reload).not.toHaveBeenCalled();
@@ -62,7 +66,7 @@ describe('reloadIntoNewerBuild', () => {
 
   it('does not reload twice inside the cooldown, so it cannot loop', async () => {
     serverBuild('a-newer-build');
-    sessionStorage.setItem('versionReloadAt', `${Date.now()}:${__BUILD_ID__}`);
+    sessionStorage.setItem('versionReloadAt', `${Date.now()}:${THIS_BUILD}`);
     const { reloadIntoNewerBuild } = await load();
     expect(await reloadIntoNewerBuild()).toBe(false);
     expect(reload).not.toHaveBeenCalled();
@@ -76,7 +80,7 @@ describe('reloadIntoNewerBuild', () => {
     const { reloadIntoNewerBuild } = await load();
     expect(await reloadIntoNewerBuild()).toBe(true);
     expect(reload).toHaveBeenCalledTimes(1);
-    expect(sessionStorage.getItem('versionReloadAt')).toMatch(new RegExp(`:${__BUILD_ID__}$`));
+    expect(sessionStorage.getItem('versionReloadAt')).toMatch(new RegExp(`:${THIS_BUILD}$`));
   });
 
   it('does not bounce back to the build it just reloaded from', async () => {
@@ -93,5 +97,29 @@ describe('reloadIntoNewerBuild', () => {
     const { reloadIntoNewerBuild } = await load();
     expect(await reloadIntoNewerBuild()).toBe(false);
     expect(reload).not.toHaveBeenCalled();
+  });
+});
+
+it('offers recovery if even the version check stalls', async () => {
+  const { reloadIntoNewerBuild } = await load();
+  vi.useFakeTimers();
+  try {
+    vi.stubGlobal('fetch', (_url: string, { signal }: RequestInit) =>
+      new Promise((_resolve, reject) => signal?.addEventListener('abort', () => reject(signal.reason))));
+    const recovery = reloadIntoNewerBuild();
+    await vi.advanceTimersByTimeAsync(3_000);
+    expect(await Promise.race([recovery, Promise.resolve('still waiting')])).toBe(false);
+    expect(reload).not.toHaveBeenCalled();
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
+describe('the build stamp', () => {
+  it('stays out of the scripts, so an unchanged file keeps its name between builds', async () => {
+    const { readFileSync } = await import('node:fs');
+    const config = readFileSync(new URL('../../vite.config.ts', import.meta.url), 'utf8');
+    expect(config).not.toMatch(/__BUILD_ID__\s*:/);
+    expect(config).toMatch(/name: 'teajia-build'/);
   });
 });

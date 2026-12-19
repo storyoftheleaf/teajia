@@ -1,5 +1,6 @@
 import { test, expect } from './fixtures';
 import { installCompassHarness, openCompass } from './helpers/compassHarness';
+import { openPart } from './helpers/teaRecord';
 
 test('tea details read shared supplier, exact shipment and store facts after reload', async ({ page }, info) => {
   test.setTimeout(60_000);
@@ -18,18 +19,20 @@ test('tea details read shared supplier, exact shipment and store facts after rel
     // Select a saved fixture through the app's existing library/editor controls.
     await page.getByRole('tab',{name:'Library',exact:true}).filter({visible:true}).click();
     await page.getByRole('button',{name:`Add information for ${entry.name}`,exact:true}).click();
-    await page.getByRole('tab',{name:'Tea',exact:true}).filter({visible:true}).click();
-    // The tea's facts are in the record's Tea section, on the one page.
-    const details=page.getByTestId('library-entry-detail').filter({visible:true}).getByRole('region',{name:'Tea',exact:true});
-    const sourcing=details.locator('[aria-label="Connected sourcing"]');
-    await expect(sourcing).toContainText(company);
-    await expect(sourcing).toContainText('Sea');
-    await expect(sourcing).toContainText('Courier');
-    await expect(sourcing).toContainText('SEA-123');
-    await expect(sourcing).not.toContainText('WRONG-TEA');
-    await expect(sourcing).toContainText(`${freight} CNY / kg`);
-    await expect(sourcing).toContainText('Item Q-42');
-    await expect(sourcing).toContainText('Quoted discount: 5%');
+    // The supplier, shipment and store facts are in the record's Price part.
+    await openPart(page,'Price');
+    const details=page.getByTestId('library-entry-detail').filter({visible:true}).getByRole('region',{name:'Price',exact:true});
+    // Supplier, order, arrival, freight and quote each read their shared record (no copy on the tea).
+    await expect(details).toContainText('Shared supplier');
+    await expect(details).not.toContainText('Old supplier snapshot');
+    await expect(details).toContainText('Sea');
+    await expect(details).toContainText('By courier');
+    await expect(details).toContainText('SEA-123');
+    await expect(details).not.toContainText('WRONG-TEA');
+    // The freight is on the price tag at the top of the sheet.
+    await expect(page.getByTestId('tea-price-tag').filter({visible:true})).toContainText(`${freight} CNY/kg`);
+    await expect(details).toContainText('Item Q-42');
+    await expect(details).toContainText('Discount 5%');
     for(const label of ['Shop name','Shipping method','Pu-erh processing','Discount (%)','Vendor item number']) await expect(details.getByRole('textbox',{name:label,exact:true})).toHaveCount(0);
     await expect(details.locator('details, summary')).toHaveCount(0);
     await page.screenshot({path:info.outputPath(`connected-details-${width}.png`),animations:'disabled'});
@@ -37,9 +40,9 @@ test('tea details read shared supplier, exact shipment and store facts after rel
   }
   company='Updated shared shop';freight=55;
   await page.reload();
-  const refreshed=page.getByTestId('library-entry-detail').filter({visible:true}).getByRole('region',{name:'Tea',exact:true});
-  await expect(refreshed).toContainText('Updated shared shop');
-  await expect(refreshed).toContainText('55 CNY / kg');
+  await openPart(page,'Price');
+  const refreshed=page.getByTestId('library-entry-detail').filter({visible:true}).getByRole('region',{name:'Price',exact:true});
+  await expect(page.getByTestId('tea-price-tag').filter({visible:true})).toContainText('55 CNY/kg');
   await openCompass(page);
   await page.evaluate(async id => {
     // @ts-expect-error Local Vite test module; no production browser state is changed.

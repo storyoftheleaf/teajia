@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { mediaUrl } from '../../lib/mediaUrl';
+import { Icons } from '../../components/Icons';
 import { recapPath } from '../../lib/publicSitConnections';
 import { teaTableOpen } from '../../lib/teaTable';
 import { teaTableApi } from '../../lib/teaTableApi';
@@ -10,15 +11,14 @@ import { teaTableKey, type TeaTableItem } from '../../lib/teaTableContract';
 import { teaHousesOpen } from '../../lib/teaHouses';
 import { useTeaHouseWork } from '../../lib/teaHousesApi';
 import { teaHousePagePath } from '../../lib/teaHousesContract';
-import { housesDoor } from '../../components/navSections';
 import { homeDoorsLaunchFour } from './homeDoors';
 import EditablePhoto from '../read/EditablePhoto';
 import { useLiveStoryEdit } from '../read/storyEdit';
 
 /**
  * Home's Launch 4 parts (slice K7 of
- * todo/plans/guests-and-tea-masters-launch-4-run.md; the order is in
- * todo/plans/guests-and-tea-masters.md, "Home"). HomeV2Page shows them only
+ * https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-4-run.md; the order is in
+ * https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters.md, "Home"). HomePage shows them only
  * with HOME_BAR_OPEN on; closed, Home is exactly as it was.
  *
  * Each strip is shown only when it has something real, and is never filled
@@ -35,7 +35,7 @@ export const HOME_LINES_TODAY = [
 
 export { homeDoorsLaunchFour } from './homeDoors';
 
-/** The site's own home photographs, named once: the plates in HomeV2Page and the door pictures below both use them. */
+/** The site's own home photographs, named once: the plates in HomePage and the door pictures below both use them. */
 export const HOME_PHOTO = {
   bowl: '/home/porcelain-bowl.webp',
   pots: '/home/teapots-sepia.webp',
@@ -68,10 +68,11 @@ export const HomeFourDoors: React.FC<{ className?: string }> = ({ className = ''
         <Row
           key={door.accent}
           to={door.to}
+          data-glide
           className="group grid grid-cols-[1.75rem_minmax(0,1fr)_5.25rem] lg:grid-cols-[2.25rem_minmax(0,1fr)_7.5rem] items-center gap-x-3 border-b border-tea-border py-5 lg:py-7 [counter-increment:door] before:content-[counter(door,lower-roman)] before:font-display before:italic before:text-ui-18 before:text-tea-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/40 focus-visible:ring-offset-2 focus-visible:ring-offset-tea-bg"
         >
           <span className="min-w-0">
-            <span className="type-door-title block text-tea-text transition-colors duration-300 group-hover:text-tea-gold">{door.accent}</span>{' '}
+            <span data-glide="title" className="type-door-title block text-tea-text transition-colors duration-300 group-hover:text-tea-gold">{door.accent}</span>{' '}
             <span className="type-door-words mt-1 block break-words text-tea-text-sec">{door.words}</span>
           </span>
           <span
@@ -89,20 +90,29 @@ export const HomeFourDoors: React.FC<{ className?: string }> = ({ className = ''
   );
 };
 
-/** Where the consult plate leads with the new bar: Tea Houses once its pages are open, otherwise the consult as today. */
-export function consultPlatePath(): string {
-  return teaHousesOpen() ? housesDoor() : '/advise';
-}
-
 const STRIP_LINK = 'group block min-w-0 rounded-md border border-tea-border bg-tea-surface p-4 hover:border-tea-gold focus-visible:outline-tea-gold';
 
-/** The door beside "Host a table": the sessions coming up, at tables and tea houses. */
-export const ComeToATable: React.FC<{ edge: string }> = ({ edge }) => (
-  <div className={`${edge} mt-8 px-6 sm:px-10`} data-testid="home-come-to-a-table">
-    <Link to="/events" className={STRIP_LINK}>
-      <h2 className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text group-hover:text-tea-gold`}>Come to a table</h2>
-      <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-1 italic text-tea-text-sec`}>The sessions coming up, at tables and tea houses.</p>
-    </Link>
+/**
+ * The two ways to a table, set as type on a hairline rather than as boxes
+ * (they read as empty form fields): a title, its one italic line, and the
+ * arrow that says it goes somewhere. HomePage sets the pair side by side.
+ */
+export const TABLE_DOOR = 'group flex min-w-0 items-start justify-between gap-4 border-t border-tea-border py-5 focus-visible:outline-tea-gold';
+
+export const TableDoorArrow: React.FC = () => (
+  <Icons.Next aria-hidden="true" className="mt-1.5 h-4 w-4 shrink-0 text-tea-text-dim transition-transform duration-300 group-hover:translate-x-1 group-hover:text-tea-gold-lt" />
+);
+
+/** The door beside "Host a table": the tables coming up, in homes and tea spaces. */
+export const ComeToATable: React.FC = () => (
+  <div data-testid="home-come-to-a-table" className="min-w-0">
+  <Link to="/events" className={TABLE_DOOR}>
+    <div className="min-w-0">
+      <h2 className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text group-hover:text-tea-gold-lt`}>Come to a table</h2>
+      <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-1 italic text-tea-text-sec`}>The tables coming up, in homes and tea spaces.</p>
+    </div>
+    <TableDoorArrow />
+  </Link>
   </div>
 );
 

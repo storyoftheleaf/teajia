@@ -1,4 +1,4 @@
-import { ArrowRight } from '@phosphor-icons/react';
+import { ArrowRight } from '@phosphor-icons/react/dist/csr/ArrowRight';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { visiblePublicFavorites } from './profileDomain';
 import type { ProfileFavorite } from './types';
@@ -10,18 +10,11 @@ interface PublicFavoritesCollectionProps {
   compact?: boolean;
 }
 
-export function PublicFavoritesCollection({ contributorName, favorites, compact = false }: PublicFavoritesCollectionProps) {
+export function PublicFavoritesCollection({ favorites, compact = false }: PublicFavoritesCollectionProps) {
   const visible = visiblePublicFavorites(favorites);
 
-  if (visible.length === 0) {
-    return (
-      <div className="border-y border-tea-border py-10">
-        <p className={`${TYPOGRAPHY_CLASSES.subtitle} max-w-[44ch] text-tea-text-sec`}>
-          {contributorName} has not published a favorites selection yet.
-        </p>
-      </div>
-    );
-  }
+  // No selection published: the block is not drawn.
+  if (visible.length === 0) return null;
 
   const shown = compact ? visible.slice(0, 4) : visible;
   return (

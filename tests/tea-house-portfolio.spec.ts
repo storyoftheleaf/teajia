@@ -89,7 +89,7 @@ test.describe('the tea house portfolio, open', () => {
     await prepare(page);
     await page.goto('/tea-houses/work/somewhere-else');
     await expect(page.getByText('This house has no page here.')).toBeVisible();
-    await expect(page.getByRole('link', { name: 'Visit a tea space' })).toHaveAttribute('href', '/tea-houses/visit');
+    await expect(page.getByRole('link', { name: 'Visit a tea space' })).toHaveAttribute('href', '/tea-houses');
   });
 
   test('Work lists the houses in his order, each opening its page, with nothing counted', async ({ page }) => {
@@ -112,29 +112,15 @@ test.describe('the tea house portfolio, open', () => {
     await expect(page).toHaveURL(/\/tea-houses\/work$/);
   });
 
-  test('Work with nothing shown says one sentence and points to Visit', async ({ page }) => {
+  test('Work with no house page says nothing about it and points to Visit', async ({ page }) => {
     await prepare(page);
     await page.route(/\/api\/tea-houses\/work$/, route => route.fulfill({ headers: CORS, json: { houses: [] } }));
     await page.goto('/tea-houses/work');
-    await expect(page.getByTestId('work-empty')).toContainText('Nothing is shown here yet.');
+    await expect(page.getByText('Nothing is shown here yet.')).toHaveCount(0);
+    await expect(page.getByTestId('work-empty').getByRole('link', { name: 'Visit a tea space' })).toHaveAttribute('href', '/tea-houses');
     await expect(page.getByTestId('work-house')).toHaveCount(0);
   });
 
-  test('Visit links a house to its portfolio page only when it has one', async ({ page }) => {
-    await prepare(page);
-    await page.route(/\/api\/network\/stores$/, route => route.fulfill({ headers: CORS, json: [
-      { id: 'a', slug: 'ubud-house', name: 'Ubud House', tagline: null, location_city: 'Ubud', location_country: 'Indonesia', cover_image_url: null, logo_url: null, next_session: null },
-      { id: 'b', slug: 'cedar-room', name: 'Cedar Room', tagline: null, location_city: 'Taipei', location_country: 'Taiwan', cover_image_url: null, logo_url: null, next_session: null },
-    ] }));
-    await page.goto('/tea-houses/visit');
-    const links = page.getByTestId('house-portfolio-link');
-    await expect(links).toHaveCount(1);
-    await expect(links.first()).toHaveAttribute('href', '/tea-houses/work/ubud-house');
-    // The place itself opens its house page where it has one, and the host's page otherwise.
-    await expect(page.getByRole('link', { name: /^Ubud House/ })).toHaveAttribute('href', '/tea-houses/work/ubud-house');
-    await expect(page.getByRole('link', { name: /^Cedar Room/ })).toHaveAttribute('href', '/store/cedar-room');
-    await noHorizontalOverflow(page);
-  });
 });
 
 // Tea spaces, step 3: the bar word's page is one page of spaces.
@@ -149,8 +135,8 @@ test.describe('the tea spaces page', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Tea spaces' })).toBeVisible();
     await expect(page.getByTestId('tea-houses-overview')).not.toContainText(/placeholder/i);
     await expect(page.getByTestId('tea-spaces-space')).toHaveCount(0);
-    await expect(page.getByTestId('tea-spaces-make-own')).toHaveAttribute('href', '/account/host');
-    await expect(page.getByRole('link', { name: 'Visit a tea space' })).toHaveAttribute('href', '/tea-houses/visit');
+    await expect(page.getByTestId('tea-spaces-make-own')).toHaveAttribute('href', '/advise');
+    await expect(page.getByRole('link', { name: 'Visit a tea space' })).toHaveCount(0);
     await noHorizontalOverflow(page);
   });
 
@@ -158,7 +144,7 @@ test.describe('the tea spaces page', () => {
     await prepare(page);
     const garden = {
       id: 's1', name: 'The garden room', area: 'Penestanan', line: 'A low table by a window onto the garden.', room: 'Plaster walls and one scroll.',
-      table: 'Old elm, oiled.', pour: null, photos: ['/photos/tea-spaces/hall-arch.webp', '/photos/tea-spaces/hall-table.webp'],
+      table: 'Old elm, oiled.', pour: null, before: 'Shoes off at the door.', photos: ['/photos/tea-spaces/hall-arch.webp', '/photos/tea-spaces/hall-table.webp'],
       served_by: { name: 'Mei Lin', slug: 'mei-lin' },
     };
     await page.route(/\/api\/tea-spaces$/, route => route.fulfill({ headers: CORS, json: {
@@ -166,6 +152,12 @@ test.describe('the tea spaces page', () => {
       spaces: [garden],
     } }));
     await page.route(/\/api\/tea-spaces\/s1$/, route => route.fulfill({ headers: CORS, json: { space: garden } }));
+    // The sits held here that are on the Tea table, so the page grows from use.
+    await page.route(/\/api\/tea-spaces\/s1\/sits$/, route => route.fulfill({ headers: CORS, json: { sits: [{
+      kind: 'recap', id: 'event-1', at: '2026-11-24 18:00:00', slug: 'autumn-sit', title: 'Autumn sit',
+      session_date: '2026-11-20T18:00:00Z', host: 'Mei Lin', writing: 'We poured three oolongs by the window.', teas: ['Dancong'], tea_type: 'Oolong',
+    }] } }));
+    await page.route(/\/api\/public\/sit-recaps\/autumn-sit$/, route => route.fulfill({ status: 404, headers: CORS, json: { error: 'Not found' } }));
     await page.goto('/tea-houses');
     const house = page.getByTestId('tea-spaces-house');
     await expect(house.getByRole('link', { name: 'Ubud House' })).toHaveAttribute('href', '/tea-houses/work/ubud-house');
@@ -184,21 +176,27 @@ test.describe('the tea spaces page', () => {
     await expect(own.getByRole('heading', { name: 'The room' })).toBeVisible();
     await expect(own.getByRole('heading', { name: 'The table' })).toBeVisible();
     await expect(own.getByRole('heading', { name: 'How tea is poured here' })).toHaveCount(0);
+    await expect(own.getByTestId('tea-space-before')).toContainText('Shoes off at the door.');
+    await expect(own.getByTestId('tea-space-sits').getByRole('link', { name: 'Autumn sit' })).toHaveAttribute('href', '/event/autumn-sit/recap');
     await expect(own.getByTestId('tea-space-owner').getByRole('link')).toHaveAttribute('href', '/people/mei-lin');
-    await expect(own.getByTestId('tea-space-seat')).toHaveAttribute('href', '/events');
+    await expect(own.getByTestId('tea-space-host-here')).toHaveAttribute('href', '/account/host?space=s1');
     await noHorizontalOverflow(page);
     await page.goBack();
     await expect(page).toHaveURL(/\/tea-houses$/);
   });
 
-  test('every door in the three rows opens its page', async ({ page }) => {
+  test('every door in the two rows opens its page', async ({ page }) => {
     await prepare(page);
     await page.route(/\/api\/tea-spaces$/, route => route.fulfill({ headers: CORS, json: { houses: [], spaces: [] } }));
     await page.goto('/tea-houses');
     const rows = page.getByTestId('tea-spaces-row');
-    await expect(rows).toHaveCount(3);
-    await expect(rows.nth(1).getByRole('link', { name: 'Ideas for your own space' })).toHaveAttribute('href', '/tea-houses/ideas');
-    await expect(rows.nth(2).getByRole('link', { name: 'Open a tea space' })).toHaveAttribute('href', '/advise');
+    // Visit folded into this page (Adrian's pick 1B, 2026-12-16): two rows.
+    await expect(rows).toHaveCount(2);
+    await expect(rows.nth(0).getByRole('link', { name: 'Ideas for your own space' })).toHaveAttribute('href', '/tea-houses/ideas');
+    // The second row is Offerings: the section's front, then its pages (2026-12-07).
+    await expect(rows.nth(1).getByRole('heading', { name: 'Offerings' })).toBeVisible();
+    await expect(rows.nth(1).getByRole('link', { name: 'All ways in' })).toHaveAttribute('href', '/offerings');
+    await expect(rows.nth(1).getByRole('link', { name: 'Open a tea space' })).toHaveAttribute('href', '/advise');
     await expect(page.getByTestId('tea-spaces-cover')).toBeVisible();
   });
 

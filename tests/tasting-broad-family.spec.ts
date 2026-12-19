@@ -27,7 +27,6 @@ for (const width of [320, 390, 1280]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     if (width < 1024) await nav.getByRole('button', { name: 'Leave tasting', exact: true }).click();
     else await page.getByRole('button', { name: 'Close', exact: true }).click();
-    await page.getByRole('button', { name: 'Save and close', exact: true }).click();
     await expect(nav).toBeHidden();
     const saved = await page.evaluate(async () => {
       // @ts-expect-error Vite fixture module.

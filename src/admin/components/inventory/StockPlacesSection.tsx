@@ -1,9 +1,15 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Loader2, Plus } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { Button } from '../../../components/shared/Button';
 import { api } from '../../../lib/api';
-import type { StockPlacesSplit } from '../../../lib/stockPlacesApi';
+import { selectIsOwnerTier, useAppStore } from '../../../lib/store';
+import { stockPlacesKey, type StockPlacesSplit } from '../../../lib/stockPlacesApi';
+import { useCustomers } from '../../hooks/useAdminData';
+import { LANES } from '../../logisticsMap/lanes';
+import { optionLine, teaReach } from '../../logisticsMap/teaReach';
+import { HOLDING_REGIONS, regionFromCountry, shipRegion } from '../../../../shared/shipRegions';
 
 /**
  * Where a tea's stock is kept: the shop's one number, split privately between
@@ -11,10 +17,18 @@ import type { StockPlacesSplit } from '../../../lib/stockPlacesApi';
  * total is not changed here: whatever is not given a place reads as "not
  * placed yet", and a split larger than the total is refused.
  */
-export const stockPlacesKey = (productId: string) => ['stock_places', productId] as const;
+export { stockPlacesKey };
 
-export const StockPlacesSection: React.FC<{ productId: string; total: number; unit: 'g' | 'unit' }> = ({ productId, total, unit }) => {
+export const StockPlacesSection: React.FC<{ productId: string; total: number; unit: 'g' | 'unit'; vendorId?: string }> = ({ productId, total, unit, vendorId }) => {
   const queryClient = useQueryClient();
+  // Where each place is in the world, which names the lanes that leave it.
+  const placeList = useQuery({ queryKey: ['stock_places', 'list'], queryFn: () => api.stockPlaces.list(), staleTime: 60_000 });
+  const regionOf = useMemo(() => new Map((placeList.data?.places ?? []).map(place => [place.id, place.region ?? null])), [placeList.data]);
+  const { data: customers = [] } = useCustomers();
+  const seller = useMemo(() => {
+    const contact = vendorId ? customers.find(c => c.id === vendorId) : undefined;
+    return contact ? { name: contact.name, region: regionFromCountry(contact.country, contact.city)?.id ?? null } : null;
+  }, [customers, vendorId]);
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: stockPlacesKey(productId),
     queryFn: () => api.stockPlaces.forProduct(productId),
@@ -22,6 +36,7 @@ export const StockPlacesSection: React.FC<{ productId: string; total: number; un
   const split: StockPlacesSplit | undefined = data?.stock_places;
   const [amounts, setAmounts] = useState<Record<string, string>>({});
   const [names, setNames] = useState<Record<string, string>>({});
+  const [regions, setRegions] = useState<Record<string, string>>({});
   const [editingNames, setEditingNames] = useState(false);
   const [newPlace, setNewPlace] = useState('');
   const [saving, setSaving] = useState(false);
@@ -35,6 +50,7 @@ export const StockPlacesSection: React.FC<{ productId: string; total: number; un
     setAmounts(Object.fromEntries(split.places.map(place => [place.id, String(place.amount)])));
     setNames(Object.fromEntries(split.places.map(place => [place.id, place.name])));
   }, [split]);
+  useEffect(() => { setRegions(Object.fromEntries([...regionOf].map(([id, region]) => [id, region ?? '']))); }, [regionOf]);
 
   const typed = useMemo(() => (split?.places ?? []).map(place => ({ place_id: place.id, amount: Number(amounts[place.id] ?? place.amount) })), [split, amounts]);
   const placed = typed.reduce((sum, row) => sum + (Number.isFinite(row.amount) ? row.amount : 0), 0);
@@ -80,7 +96,9 @@ export const StockPlacesSection: React.FC<{ productId: string; total: number; un
   const saveNames = () => run(async () => {
     for (const place of split?.places ?? []) {
       const name = (names[place.id] ?? '').trim();
-      if (name && name !== place.name) await api.stockPlaces.update(place.id, { name });
+      const region = regions[place.id] ?? '';
+      const patch = { ...(name && name !== place.name ? { name } : {}), ...(region !== (regionOf.get(place.id) ?? '') ? { region: region || null } : {}) };
+      if (Object.keys(patch).length) await api.stockPlaces.update(place.id, patch);
     }
     setEditingNames(false);
     await queryClient.invalidateQueries({ queryKey: ['stock_places'] });
@@ -97,7 +115,7 @@ export const StockPlacesSection: React.FC<{ productId: string; total: number; un
         <h3 className="text-ui-12 text-tea-text-sec">Where it is kept</h3>
         {!!split?.places.length && (
           <Button variant="plain" type="button" onClick={() => setEditingNames(value => !value)} className="tap-target text-ui-12 text-tea-text-sec hover:text-tea-text">
-            {editingNames ? 'Done with names' : 'Edit names'}
+            {editingNames ? 'Done with places' : 'Edit places'}
           </Button>
         )}
       </div>
@@ -112,11 +130,17 @@ export const StockPlacesSection: React.FC<{ productId: string; total: number; un
               {editingNames ? (
                 <>
                   <input aria-label={`Name of ${place.name}`} value={names[place.id] ?? ''} onChange={event => setNames(current => ({ ...current, [place.id]: event.target.value }))} className="admin-input min-w-0 flex-1" />
+                  <select aria-label={`Where ${place.name} is`} value={regions[place.id] ?? ''} onChange={event => setRegions(current => ({ ...current, [place.id]: event.target.value }))} className="admin-input">
+                    <option value="">Where is it?</option>
+                    {HOLDING_REGIONS.map(region => <option key={region.id} value={region.id}>{region.name}</option>)}
+                  </select>
                   <Button variant="plain" type="button" disabled={saving} onClick={() => void retire(place.id)} className="tap-target text-ui-12 text-tea-text-sec hover:text-tea-text">Remove</Button>
                 </>
               ) : (
                 <>
-                  <label htmlFor={`place-${place.id}`} className="min-w-0 flex-1 text-ui-13 text-tea-text">{place.name}</label>
+                  <label htmlFor={`place-${place.id}`} className="min-w-0 flex-1 text-ui-13 text-tea-text">{place.name}{' '}
+                    <span className="text-ui-12 text-tea-text-sec">{shipRegion(regionOf.get(place.id))?.name ?? ''}</span>
+                  </label>
                   <span className="inline-flex items-center gap-1">
                     <input
                       id={`place-${place.id}`}
@@ -142,7 +166,7 @@ export const StockPlacesSection: React.FC<{ productId: string; total: number; un
           )}
           {editingNames ? (
             <div className="flex justify-end">
-              <Button type="button" loading={saving} onClick={() => void saveNames()} className="tap-target">Save names</Button>
+              <Button type="button" loading={saving} onClick={() => void saveNames()} className="tap-target">Save places</Button>
             </div>
           ) : changed && (
             <div className="flex justify-end">
@@ -158,8 +182,61 @@ export const StockPlacesSection: React.FC<{ productId: string; total: number; un
             </form>
           )}
           {error && <p role="alert" className="text-ui-12 text-tea-error">{error}</p>}
+          {split && !editingNames && <WhereItCanGo split={split} regionOf={regionOf} seller={seller} word={word} onPlace={() => setEditingNames(true)} />}
         </div>
       )}
     </section>
+  );
+};
+
+/**
+ * Where this tea can go from where it physically is: for each place a buyer
+ * can be, every way the lanes allow, from a place holding it or from its
+ * seller. Each line opens its lane on the logistics map.
+ */
+const WhereItCanGo: React.FC<{
+  split: StockPlacesSplit;
+  regionOf: Map<string, string | null>;
+  seller: { name: string; region: string | null } | null;
+  word: string;
+  onPlace: () => void;
+}> = ({ split, regionOf, seller, word, onPlace }) => {
+  // The logistics map is the owner's (AdminApp route): others read the line without the link.
+  const ownerTier = useAppStore(selectIsOwnerTier);
+  const result = teaReach({
+    held: split.places.map(place => ({ name: place.name, amount: place.amount, region: regionOf.get(place.id) ?? null })),
+    notPlaced: split.not_placed,
+    seller,
+    lanes: LANES,
+  });
+  return (
+    <div aria-label="Where it can go" className="mt-3 border-t border-tea-border pt-3 space-y-2">
+      <h3 className="text-ui-12 text-tea-text-sec">Where it can go</h3>
+      {result.unplacedPlaces.length > 0 && (
+        <p className="text-ui-12 text-tea-text-sec">
+          Say where {result.unplacedPlaces.join(' and ')} {result.unplacedPlaces.length === 1 ? 'is' : 'are'}, so {result.unplacedPlaces.length === 1 ? 'its' : 'their'} tea finds its lanes.{' '}
+          <Button variant="plain" type="button" onClick={onPlace} className="tap-target underline">Edit places</Button>
+        </p>
+      )}
+      {result.notPlaced > 0 && split.places.length > 0 && <p className="text-ui-12 text-tea-text-sec">{result.notPlaced}{word} has no place yet, so it cannot be sent from anywhere.</p>}
+      {result.reach.map(({ dest, options }) => (
+        <div key={dest.id} className="text-ui-13">
+          <div className="text-tea-text">{dest.name}</div>
+          {options.length ? options.map(option => {
+            const lane = option.lanes[option.lanes.length - 1];
+            const from = option.kind === 'held' ? `From ${(option.at ?? []).map(place => `${place.name} ${place.amount}${word}`).join(', ')}` : option.kind === 'seller' ? `Seller posts it from ${option.from}` : `Seller in ${option.from}, through Bali`;
+            return (
+              <p key={`${option.kind}-${option.from}-${lane.id}`} className="text-ui-12 text-tea-text-sec">
+                {ownerTier ? <Link to={`/admin/purchase-orders/map?lane=${encodeURIComponent(lane.id)}`} className="text-tea-text underline decoration-tea-border underline-offset-2">
+                  {from}
+                </Link> : <span className="text-tea-text">
+                  {from}
+                </span>}{' · '}{optionLine(option)}
+              </p>
+            );
+          }) : <p className="text-ui-12 text-tea-text-sec">No way charted from where this tea is.</p>}
+        </div>
+      ))}
+    </div>
   );
 };

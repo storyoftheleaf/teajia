@@ -1,13 +1,14 @@
-import type { RouteQuote } from '../../lib/curateStructuredFields';
+import type { FactSource, PlantKind, RouteQuote } from '../../lib/curateStructuredFields';
 import type { TastingData } from '../../types';
+import type { PhotoRoles } from '../../lib/photoPlaces';
 import type { Currency } from '../../admin/types';
 import {
   TEA_TYPES as WISDOM_TEA_TYPES,
   TEA_FORMS as WISDOM_TEA_FORMS,
   SEASONS as WISDOM_SEASONS,
   STORAGE_STYLES as WISDOM_STORAGE_STYLES,
-  REGION_NAMES,
-} from '../../wisdom';
+} from '../../wisdom/vocabulary';
+import { REGION_NAMES } from '../../wisdom/regions';
 
 export type TeaType = 'Green' | 'White' | 'Yellow' | 'Oolong' | 'Red' | 'Dark' | 'Sheng' | 'Shou' | 'Herbal' | 'Teaware';
 export type { TeaForm } from '../../wisdom';
@@ -135,6 +136,13 @@ export interface TeaCompassEntry {
   discountPercent?: number | null;
   quoteId?: string | null;
   routeQuotes?: RouteQuote[];
+  /** The plant and place, picked; each with who stands behind it (seller until checked). */
+  plantKind?: PlantKind | null;
+  plantKindSource?: FactSource | null;
+  plantAgeYears?: number | null;
+  plantAgeSource?: FactSource | null;
+  placeMountain?: string | null;
+  placeMountainSource?: FactSource | null;
 
   // Category
   category: CompassCategory;
@@ -165,6 +173,8 @@ export interface TeaCompassEntry {
   notes: string;
   tasting?: TastingData;
   photos: string[];
+  /** Which photo is the label, the dry leaf and the cup (src/lib/photoPlaces.ts); the rest are Other. */
+  photoRoles?: PhotoRoles | null;
   audioClips: { url: string; transcript?: string; timestamp: string }[];
 
   // Status & buying

@@ -28,7 +28,7 @@ export function withParam(params: URLSearchParams, key: string, value: string | 
   return next;
 }
 
-const INVENTORY_FOLD_PARAM = 'fold';
+export const INVENTORY_FOLD_PARAM = 'fold';
 
 /** Folded lifecycle headings live in the address so reload/back restores the ledger shape. */
 export function readInventoryFold(params: URLSearchParams): Set<string> {

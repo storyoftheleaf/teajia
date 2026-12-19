@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef, lazy, Suspense } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { useLocation, useSearchParams, type Location } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams, type Location } from 'react-router-dom';
+import { normalizeTeaType } from '../wisdom';
+import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import { resolveTermLabel } from '../data/tastingTaxonomy';
 import { PRODUCT_PATH_RE } from '../hooks/useProductModalRoute';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -12,7 +14,7 @@ import { TeaInventory } from './TeaInventory';
 import { TeawareCatalog } from './TeawareCatalog';
 import { Icons } from './Icons';
 import { STARTER_TEA_SETS, STARTER_TEAWARE_SETS } from '../constants';
-import { SectionSkeleton } from './shared/SectionSkeleton';
+import { ShopRowsOutline } from './shared/sectionOutlines';
 import { resolvePublicSetItems } from './shop/setContents';
 import { SetLedger } from './shop/SetLedger';
 import { useShopPrice } from './shop/shopPrice';
@@ -32,6 +34,12 @@ import type { StarterSet } from '../types';
 import type { Product } from '../admin/types';
 import { api } from '../lib/api';
 import { buildProductUpdatePayload } from '../admin/productUpdatePayload';
+
+/** Two names for the same kind of tea ("Shou Puer", "Shou") are one thread. */
+function sameKind(a: string, b: string): boolean {
+  const kind = (type: string) => (normalizeTeaType(type) ?? type).trim().toLowerCase();
+  return kind(a) === kind(b);
+}
 
 const UnpublishedShop = lazy(() => import('./shop/UnpublishedShop'));
 const AddProductModal = lazy(() => import('../admin/components/AddProductModal').then(m => ({ default: m.AddProductModal })));
@@ -59,8 +67,8 @@ const ALL_TABS = [
   { id: 'tea', label: 'Tea' },
   { id: 'teaware', label: 'Teaware' },
   { id: 'sets', label: 'Sets' },
-  // "Likes", the same word as the first row of the Save sheet (Adrian, 2026-12-05).
-  { id: 'collection', label: 'Likes' },
+  // "Kept", the same word as the first row of the Keep sheet (Adrian, 2026-12-05).
+  { id: 'collection', label: 'Kept' },
 ];
 
 // Sets is paused until there is something to put in it (Adrian, 2026-09-28;
@@ -167,11 +175,17 @@ export const Shop: React.FC<ShopProps> = ({
           ? resolveTermLabel(threadFeel)
           : '';
 
-  const clearThread = () => {
+  const withoutThread = (() => {
     const next = new URLSearchParams(searchParams);
     for (const key of ['origin', 'type', 'flavor', 'feel']) next.delete(key);
-    setSearchParams(next, { replace: true });
-  };
+    const rest = next.toString();
+    return rest ? `?${rest}` : '';
+  })();
+  const navigate = useNavigate();
+  // A tea page's "Follow the thread" link says which tea it came from and the words it showed.
+  const threadState = (useLocation().state ?? null) as { threadFrom?: { id?: string; name: string }; threadLabel?: string } | null;
+  const threadFrom = threadState?.threadFrom;
+  const threadHeading = threadState?.threadLabel ?? threadLabel;
 
   // Product URLs are handled by real routing now: grid taps push
   // /shop/product/:id with background state (modal over this component) and
@@ -276,17 +290,28 @@ export const Shop: React.FC<ShopProps> = ({
   const browseLoading = showUnpublished ? unpublishedStock.isPending : isLoading;
   const browseError = showUnpublished ? unpublishedStock.isError : isError;
   const browseRetry = showUnpublished ? () => { void unpublishedStock.refetch(); } : onRetry;
-  const browseErrorMessage = showUnpublished ? unpublishedStock.error?.message : error?.message;
+  // The owner's preview keeps the server's own words. A visitor does not get
+  // "Request failed (503)" or a limiter's "Too many requests" as the reason
+  // the shop is empty: an answer from the server that is not the teas reads
+  // as one plain sentence, and a connection fault keeps its own.
+  const browseErrorMessage = showUnpublished ? unpublishedStock.error?.message
+    : error && typeof (error as { status?: unknown }).status === 'number'
+      ? 'The shop is not answering right now. Please try again in a moment.'
+      : error?.message;
   const threadedTea = useMemo(() => {
     if (!thread) return browseTea;
     return browseTea.filter(item => {
+      // "Other shou puer" means the others: the tea the reader came from is not among them.
+      if (threadFrom?.id && item.id === threadFrom.id) return false;
       if (threadOrigin && !(item.origin ?? '').toLowerCase().includes(threadOrigin.toLowerCase())) return false;
-      if (threadTypes.length && !threadTypes.includes((item.type ?? '').toLowerCase())) return false;
+      // Compare the named kinds, so "Shou Puer" and "Shou" are the same thread (the shelf's own
+      // type filter rewrites ?type= to the shorter name, which left one tea of sixteen).
+      if (threadTypes.length && !threadTypes.some(type => sameKind(type, item.type ?? ''))) return false;
       if (threadFlavor && !(item.tasting?.flavor ?? []).includes(threadFlavor)) return false;
       if (threadFeel && !(item.tasting?.feeling ?? []).includes(threadFeel)) return false;
       return true;
     });
-  }, [browseTea, thread, threadOrigin, threadType, threadFlavor, threadFeel]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [browseTea, thread, threadOrigin, threadType, threadFlavor, threadFeel, threadFrom?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const browseScroll = useRef<number | null>(null);
   useEffect(() => {
@@ -459,7 +484,7 @@ export const Shop: React.FC<ShopProps> = ({
       pick: slug => setShopStoreSlug(slug === 'teajia-bali' ? null : slug),
     } : undefined,
     saved: {
-      options: [{ id: '', label: 'All likes' }, ...linkedCollections.map(row => ({ id: row.slug, label: row.title }))],
+      options: [{ id: '', label: 'All kept' }, ...linkedCollections.map(row => ({ id: row.slug, label: row.title }))],
       active: savedCollection?.slug ?? '',
       pick: slug => { setSavedCollectionSlug(slug || null); setMakingCollection(false); },
       make: signedIn && savedTeaIds.length > 0 ? () => { setSavedCollectionSlug(null); setMakingCollection(true); } : undefined,
@@ -472,7 +497,7 @@ export const Shop: React.FC<ShopProps> = ({
   // section loading again (Adrian, 2026-11-29).
   return (
     <ShopBarHeadContext.Provider value={barHead}>
-    <div className="flex flex-col flex-1 bg-tea-bg">
+    <div className="flex flex-col flex-1">
       <Helmet>
         <title>Shop · Teajia</title>
         <meta name="description" content="Browse curated fine teas and teaware. Oolongs, pu-erh, greens, whites, and handmade vessels, sourced directly from farmers and artisans." />
@@ -490,7 +515,7 @@ export const Shop: React.FC<ShopProps> = ({
           desktop: bottom-4 right-4
       */}
       {selectedDraft && (
-        <Suspense fallback={<SectionSkeleton variant="shop" />}>
+        <Suspense fallback={<ShopRowsOutline />}>
           <UnpublishedShop products={unpublishedProducts}
             pending={unpublishedStock.isPending} failed={unpublishedStock.isError}
             onRetry={() => { void unpublishedStock.refetch(); }}
@@ -505,7 +530,7 @@ export const Shop: React.FC<ShopProps> = ({
           (browseTab === 'tea' && browseTea.length === 0) ||
           (browseTab === 'teaware' && browseTeaware.length === 0)
         ) && (
-          <SectionSkeleton variant="shop" />
+          <ShopRowsOutline />
         )}
 
         {browseError && (
@@ -539,25 +564,35 @@ export const Shop: React.FC<ShopProps> = ({
         )}
 
         {thread && browseTab === 'tea' && (
-          <div className="mx-auto mb-4 flex w-full max-w-[1200px] items-center gap-3 px-4">
-            <span className="font-sans text-ui-10 uppercase tracking-[0.2em] text-tea-text-dim">Following</span>
-            <button
-              type="button"
-              onClick={clearThread}
-              className="tap-target inline-flex min-h-[36px] items-center gap-2 bg-tea-gold/8 px-3 font-sans text-ui-12 text-tea-text transition-colors hover:bg-tea-gold/6"
-              aria-label={`Stop following ${threadLabel}`}
-            >
-              <span>{threadLabel}</span>
-              <span aria-hidden="true" className="text-tea-text-sec">&times;</span>
-            </button>
-            <span className="font-sans text-ui-11 tabular-nums text-tea-text-dim">
-              {threadedTea.length} {threadedTea.length === 1 ? 'tea' : 'teas'}
-            </span>
-          </div>
+          /* Following a thread from a tea page (Adrian, 2026-12-16: "I don't know how to clear out
+             of there and it's too high to the top"): a plain heading for what is shown, a way back
+             to the tea it came from, and a way to see every tea, all in the reading column. */
+          <section aria-label={`Following ${threadHeading}`} className="mx-auto mb-6 mt-6 grid w-full max-w-[1200px] gap-3 px-4 lg:mt-8">
+            {threadFrom && (
+              <button type="button" onClick={() => navigate(-1)} className="btn-quiet btn-sm justify-self-start">
+                <Icons.Back className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="min-w-0 truncate">Back to {threadFrom.name}</span>
+              </button>
+            )}
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-tea-border pb-3">
+              <div className="grid gap-1">
+                <span className={`${TYPOGRAPHY_CLASSES.label} text-tea-gold`}>Following the thread</span>
+                <h2 className="m-0 font-display text-ui-28 font-normal leading-tight text-tea-text">{threadHeading}</h2>
+                <span className="font-sans text-ui-13 tabular-nums text-tea-text-sec">
+                  {threadedTea.length} {threadedTea.length === 1 ? 'tea' : 'teas'}
+                </span>
+              </div>
+              <Link to={{ search: withoutThread }} className="btn-secondary btn-sm" aria-label={`Stop following ${threadHeading} and show every tea`}>
+                Show every tea
+              </Link>
+            </div>
+          </section>
         )}
 
         {teaShelfShown && (
           <TeaInventory
+            // Leaving a thread starts the shelf's own filters afresh from the address.
+            key={thread ? 'thread' : 'all'}
             inventory={threadedTea}
             onAddToCart={showUnpublished ? undefined : onAddToCart}
             openPreview={openPreview}
@@ -593,7 +628,6 @@ export const Shop: React.FC<ShopProps> = ({
             Worth restoring when the products carry images. */}
       </div>
 
-      {/* Cart access is now handled by the global CartIndicator in App.tsx */}
 
 
 

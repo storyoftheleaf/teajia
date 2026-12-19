@@ -1,0 +1,91 @@
+{
+  "status": "approved",
+  "composedAt": "2026-12-16T15:34:26.167Z",
+  "writer": "claude opus",
+  "checker": "claude opus",
+  "record": {
+    "id": "3a059abf-e7fe-4ceb-9e4d-0850f99068bf",
+    "name": "Liao Fu Wild",
+    "chineseName": "廖福野生茶",
+    "type": "Dark",
+    "form": "Loose",
+    "year": 1980,
+    "origin": "Northern Vietnam wild tea trees, on the Yunnan border, Vietnam",
+    "stockGrams": 190,
+    "pricePerGramUsd": 0.62,
+    "tags": [
+      "wild herbs",
+      "deep earth",
+      "betel nut",
+      "forest sweetness",
+      "strong cooling"
+    ]
+  },
+  "entry": {
+    "productId": "3a059abf-e7fe-4ceb-9e4d-0850f99068bf",
+    "paragraphs": [
+      {
+        "layer": "grade",
+        "label": "The tree",
+        "text": "This loose dark tea was made in 1980 from the leaf of wild tea trees in northern Vietnam, on the border with Yunnan. [Wild](wild:definition) here means trees that grew up by themselves in forest and were never planted or tended."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "The leaf was made into a [dark tea](dark:definition), the kind whose leaf, after it is heated and rolled, is left to change in warmth and moisture, where microbes and the leaf’s own chemistry slowly darken it. Most dark tea shares [four steps](dark:making), each with a reason. The leaf is heated first to stop its own enzymes from browning it, then rolled gently, because the large, mature leaf used for dark tea is tough and breaks if it is worked hard. It is then piled, and the heap is turned to keep its heat in range while the darkening happens. Last, it is dried, which stops the change and makes the tea stable enough to keep. Dark tea was first made for people who lived far from where tea grows, and much of it was pressed for the road, but [some is still sold loose](dark:why), as this one is."
+      },
+      {
+        "layer": "age",
+        "label": "The years",
+        "text": "Made in 1980, this tea is now forty-six years old. Dark tea is made to be kept, and the trade values it more as the years go on. How fast it changes depends on how it is stored, and the trade does not agree on one way: some keep it [cool and dry](dark:ageing) for a slow, clean change, others warmer and more humid for a faster, deeper one. Each style sets its own measure of when a tea counts as aged, and this one has had forty-six years to change."
+      }
+    ],
+    "notice": {
+      "layer": "notice",
+      "styleName": "dark tea",
+      "text": "A smooth, mellow cup with low bitterness and a deep red colour, often sweet and woody or earthy, sometimes with herbal or medicinal notes. A young dark tea can still smell of the pile or of storage; an aged one is usually redder, sweeter and thicker."
+    },
+    "missing": [
+      "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
+      "A voice note from you on this lot",
+      "Photos"
+    ]
+  },
+  "claimUses": [
+    {
+      "claimId": "wild:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "dark:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "dark:making",
+      "rev": 1
+    },
+    {
+      "claimId": "dark:why",
+      "rev": 1
+    },
+    {
+      "claimId": "dark:ageing",
+      "rev": 1
+    },
+    {
+      "claimId": "dark:common-impressions",
+      "rev": 1
+    }
+  ],
+  "problems": [],
+  "unsupported": [
+    {
+      "sentence": "Very little tea from trees like these ever reaches the market, which is what sets this leaf apart before any making begins.",
+      "words": "Very little tea from trees like these ever reaches the market, which is what sets this leaf apart",
+      "why": "The claim says very little truly wild tea reaches the market, but nothing establishes this lot as truly wild, so applying it and saying it sets this leaf apart is unsupported."
+    }
+  ],
+  "approvedAt": "2026-12-16T15:34:51.479Z"
+}

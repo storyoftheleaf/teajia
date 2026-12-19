@@ -17,6 +17,23 @@ export function needsAutosave(entryId: string): boolean {
 }
 
 /**
+ * The ways a person leaves without a tap: the tab closing, browser back or
+ * forward, the app going to the background. Calls `onLeave` for each; returns
+ * the cleanup. Shared by every autosave (Curate teas, the tasting).
+ */
+export function listenForLeave(onLeave: () => void): () => void {
+  const onHidden = () => { if (document.visibilityState === 'hidden') onLeave(); };
+  window.addEventListener('pagehide', onLeave);
+  window.addEventListener('popstate', onLeave);
+  document.addEventListener('visibilitychange', onHidden);
+  return () => {
+    window.removeEventListener('pagehide', onLeave);
+    window.removeEventListener('popstate', onLeave);
+    document.removeEventListener('visibilitychange', onHidden);
+  };
+}
+
+/**
  * Save the tea as the person leaves it (Adrian, 2026-12-04: "When I leave, it
  * should autosave. So you don't have to click save unless you're swiping
  * back."): another tab or screen, browser or swipe back, the panel closing,
@@ -38,14 +55,9 @@ export function useAutosaveOnLeave(entryId: string, enabled: boolean, beforeSave
       inFlight.add(entryId);
       ensureCompassEncounterSaved(entryId).catch(() => undefined).finally(() => inFlight.delete(entryId));
     };
-    const onHidden = () => { if (document.visibilityState === 'hidden') save(); };
-    window.addEventListener('pagehide', save);
-    window.addEventListener('popstate', save);
-    document.addEventListener('visibilitychange', onHidden);
+    const stopListening = listenForLeave(save);
     return () => {
-      window.removeEventListener('pagehide', save);
-      window.removeEventListener('popstate', save);
-      document.removeEventListener('visibilitychange', onHidden);
+      stopListening();
       // The card closing, or another tea taking its place, is leaving this one.
       save();
     };

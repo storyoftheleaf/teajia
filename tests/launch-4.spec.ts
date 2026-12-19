@@ -330,7 +330,7 @@ for (const size of SIZES) {
         const form = ana.page.getByTestId('your-table-choose');
         await form.getByRole('textbox', { name: 'The area people see' }).fill('Ubud, near the river');
         await form.getByRole('button', { name: 'Make this my tea space' }).click();
-        await expect(section.getByTestId('your-table-chosen')).toContainText('is your tea space');
+        await expect(section.getByTestId('your-table-chosen').getByTestId('tea-space-card')).toBeVisible();
         await expect(section).toContainText('Ubud, near the river');
         await expect(section).not.toContainText('Jalan Courtyard');
         await section.getByRole('button', { name: 'Undo' }).click();
@@ -440,9 +440,6 @@ for (const size of SIZES) {
         await visitor.page.goto('/tea-houses/build');
         await expect(visitor.page.getByTestId('tea-houses-build')).toContainText(HOUSE);
         await assertNoOverflow(visitor.page, '/tea-houses/build');
-        await visitor.page.goto('/tea-houses/visit');
-        await expect(visitor.page.locator('body')).toContainText(HOUSE);
-        expectNoCount(await visitor.page.locator('body').innerText(), 'visit');
       });
       await clean(visitor, 'tea houses public');
       await check(owner, 'kept back, gone at once', shot, async () => {

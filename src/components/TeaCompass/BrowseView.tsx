@@ -1,3 +1,4 @@
+import '../../styles/manage-rooms.css';
 import { CapturePhotoImage } from '../curate/CapturePhotoImage';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Search, X, Trash2 } from 'lucide-react';
@@ -15,6 +16,7 @@ import { saveCurateTasting } from '../../lib/curateTastingSave';
 import { LibrarySupplierActions } from './LibrarySupplierActions';
 import { librarySupplierGroups, libraryEntryChosen, libraryEntryRejected } from './librarySupplierGroups';
 import { useRates, useCustomers } from '../../admin/hooks/useAdminData';
+import { useSupplierCodes } from '../../admin/hooks/useTeaShortCode';
 import { rateToUsd } from '../../lib/currency';
 import { useLibraryPurchases } from '../../lib/libraryPurchaseState';
 import { readLibraryPricePreference, libraryEntryTransferred, type LibraryPricePreference } from './libraryPriceDisplay';
@@ -26,7 +28,7 @@ import { LibraryFilterSheet } from './LibraryFilterSheet';
 import { libraryWaiting } from '../curate/libraryWaiting';
 import { useAgentLists } from '../curate/AgentInbox';
 import { useDriveBroken } from '../curate/WaitingFromOthers';
-import { LibraryWaiting, type WaitingIntake } from '../curate/LibraryWaiting';
+import { LibraryWaiting, type WaitingIntake } from '../curate/LibraryWaiting.tsx';
 import type { TeaCardGuideStep } from '../tea/TeaCard';
 import { nextOrderFacts } from '../curate/nextOrder';
 import { useLedgerStore } from '../../lib/ledgerStore';
@@ -287,7 +289,7 @@ export const BrowseView: React.FC<BrowseViewProps> = ({ onEditEntry, onNewCaptur
   // the person"). Face, else storefront, else business card, else initials.
   const supplierPhotos = useMemo(() => new Map(suppliers.map(supplier => [supplier.id, vendorFacePhoto(supplier)])), [suppliers]);
   // Short codes (Adrian, 2026-11-27): V1 by the vendor, V1T12 on the tea.
-  const supplierCodes = useMemo(() => new Map(suppliers.filter(supplier => supplier.vendorCode).map(supplier => [supplier.id, supplier.vendorCode!])), [suppliers]);
+  const supplierCodes = useSupplierCodes();
   const entryVendorCode = useCallback((entry: TeaCompassEntry) => supplierCodes.get(entry.linkedCustomerId || entry.vendorId || '') ?? null, [supplierCodes]);
   const supplierShortCodes = useMemo(() => new Map(suppliers.filter(supplier => supplier.vendorShortCode).map(supplier => [supplier.id, supplier.vendorShortCode!])), [suppliers]);
   const resolvedEntries = useMemo(() => {

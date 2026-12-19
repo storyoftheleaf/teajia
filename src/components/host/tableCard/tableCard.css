@@ -63,6 +63,7 @@ input.htc-name:focus { outline: none; }
 .htc-glyph-moon svg { inline-size: 18px; block-size: 18px; }
 .htc-w { font-family: var(--font-display); font-size: var(--fs-ui-24); line-height: var(--lh-tight); color: var(--tj-read-cream); min-width: 0; }
 .htc-ask { font-style: italic; color: var(--htc-gold-lt); }
+.htc-w-tail { font-size: var(--fs-ui-18); color: var(--tj-read-taupe); }
 .htc-chev { inline-size: 12px; block-size: 12px; fill: none; stroke: var(--htc-gold); stroke-width: 1.2; transition: transform 500ms var(--htc-ease); }
 [aria-expanded="true"] > .htc-chev { transform: rotate(180deg); }
 .htc-other .htc-chev { stroke: var(--htc-gold-lt); }
@@ -113,10 +114,16 @@ input.htc-name:focus { outline: none; }
 .htc-line-doors { display: block; padding-block: var(--space-3); }
 .htc-line-head { margin: 0 0 var(--space-2); font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-16); color: var(--tj-read-taupe); }
 .htc-seat-count { display: block; margin-top: var(--space-2); font-family: var(--font-display); font-size: var(--fs-ui-20); color: var(--tj-read-cream); }
-.htc-seat-count b { font-weight: 500; font-size: var(--fs-ui-28); color: var(--htc-gold-lt); }
+.htc-seat-n {
+  min-width: 1.2ch; max-width: 2.6ch; padding: 0; background: none; border: 0; border-bottom: 1px solid var(--htc-keyline); text-align: center;
+  font-family: var(--font-display); font-weight: 500; font-size: var(--fs-ui-28); color: var(--htc-gold-lt); caret-color: var(--htc-gold-lt);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.htc-card input.htc-seat-n:focus-visible { outline: none; box-shadow: none; animation: none; border-bottom-color: var(--htc-gold-lt); }
+.htc-round { touch-action: manipulation; -webkit-user-select: none; user-select: none; }
 .htc-host-cup { display: inline-flex; align-items: flex-end; padding-right: var(--space-2); margin-right: var(--space-1); border-right: 1px solid var(--htc-hair); }
 .htc-cups .htc-cup-host { inline-size: 28px; block-size: 28px; }
-.htc-cup-host path:first-child { fill: rgb(var(--tj-read-gold-rgb) / 0.35); }
+.htc-cup-host path:first-child { fill: var(--htc-gold); }
 
 /* The moon calendar: the month, its arrows, the new and full moon marked. */
 .htc-cal-head { display: grid; grid-template-columns: var(--tap-min) minmax(0, 1fr) var(--tap-min); align-items: center; margin-bottom: var(--space-2); }
@@ -126,13 +133,12 @@ input.htc-name:focus { outline: none; }
 .htc-cal-step svg { inline-size: 12px; block-size: 12px; fill: none; stroke: var(--htc-gold-lt); stroke-width: 1.2; }
 .htc-cal-step:disabled { opacity: 0.3; }
 .htc-cal .htc-day-w { text-align: center; padding-bottom: var(--space-1); }
-.htc-cal .htc-day { min-height: var(--table-card-cal-day-h); }
+.htc-cal .htc-day { position: relative; min-height: var(--table-card-cal-day-h); justify-content: flex-start; padding-top: var(--space-1); }
 .htc-day:disabled { opacity: 0.35; }
 .htc-day-full .htc-day-n, .htc-day-new .htc-day-n { color: var(--htc-gold-lt); }
-.htc-day-full .htc-moon { inline-size: 13px; block-size: 13px; filter: drop-shadow(0 0 3px rgb(var(--tj-read-gold-rgb) / 0.7)); }
-.htc-day-new .htc-moon { inline-size: 13px; block-size: 13px; }
+.htc-day-full .htc-moon { filter: drop-shadow(0 0 3px rgb(var(--tj-read-gold-rgb) / 0.7)); }
 .htc-day-new .htc-moon-rim { opacity: 1; stroke: var(--htc-gold-lt); }
-.htc-day-event { font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-12); line-height: var(--lh-tight); color: var(--htc-gold-lt); }
+.htc-day-event { position: absolute; left: 0; right: 0; bottom: 3px; font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-12); line-height: var(--lh-tight); color: var(--htc-gold-lt); }
 
 /* ── The spaces ───────────────────────────────────────────────────────── */
 .htc-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding-top: var(--space-3); }
@@ -209,3 +215,86 @@ input.htc-name:focus { outline: none; }
 /* The name and the area are written on the photograph: a hairline, not a ring. */
 .htc-card input.htc-name:focus-visible, .htc-card input.htc-area:focus-visible { outline: none; box-shadow: none; }
 .htc-card input.htc-name:focus { border-bottom: 1px solid var(--htc-keyline); }
+
+/* ── The hour's end ─────────────────────────────────────────────────── */
+.htc-range .htc-line-head { margin-top: var(--space-1); }
+.htc-range-end { margin-top: var(--space-4); }
+.htc-ends { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+/* ── The plan (GatheringTiming.tsx): a few written lines, all optional ── */
+.htc-plan { display: grid; gap: var(--space-2); }
+.htc-moments { display: grid; margin: 0; padding: 0; list-style: none; }
+.htc-moment {
+  display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) var(--tap-min); gap: var(--space-2); align-items: center;
+  min-height: var(--space-12); border-bottom: 1px solid var(--htc-hair);
+}
+.htc-plan input { background: none; border: 0; padding: 0; color: var(--tj-read-ink); color-scheme: dark; min-height: var(--tap-min); }
+.htc-plan input:focus { outline: none; }
+.htc-plan input:focus-visible { box-shadow: 0 1px 0 var(--htc-gold-lt); animation: none; }
+.htc-clock {
+  position: relative; display: inline-flex; align-items: center; min-height: var(--tap-min); cursor: pointer;
+  font-family: var(--font-display); font-size: var(--fs-ui-20); color: var(--htc-gold-lt); font-variant-numeric: lining-nums tabular-nums;
+}
+.htc-clock-empty { font-style: italic; color: var(--tj-read-taupe); text-decoration: underline; text-decoration-color: rgb(var(--tj-read-gold-rgb) / 0.4); text-underline-offset: 5px; }
+.htc-plan .htc-clock input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.htc-clock:focus-within { box-shadow: 0 1px 0 var(--htc-gold-lt); }
+.htc-moment-words { font-family: var(--font-display); font-size: var(--fs-ui-20); }
+.htc-moment-words::placeholder { font-style: italic; color: var(--tj-read-taupe); }
+.htc-moment-off { display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; }
+.htc-moment-off svg { inline-size: 14px; block-size: 14px; stroke: var(--tj-read-taupe); fill: none; stroke-width: 1.2; }
+.htc-moment-add {
+  display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: var(--space-2); align-items: center; width: 100%;
+  min-height: var(--space-12); background: none; border: 0; border-bottom: 1px solid var(--htc-hair); padding: 0;
+  font-family: var(--font-display); font-size: var(--fs-ui-20); color: var(--htc-gold-lt);
+}
+.htc-moment-add i { color: var(--tj-read-taupe); }
+.htc-tick, .htc-plan-row {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); min-height: var(--space-12);
+  font-family: var(--font-display); font-size: var(--fs-ui-20); color: var(--tj-read-ink); cursor: pointer;
+}
+.htc-tick input { appearance: none; inline-size: var(--space-6); block-size: var(--space-6); min-height: 0; border: 1px solid var(--htc-keyline); border-radius: 3px; display: inline-grid; place-content: center; }
+.htc-plan .htc-tick input { min-height: 0; }
+.htc-tick input:checked { background: var(--htc-tint); border-color: var(--htc-gold-lt); }
+.htc-tick input:checked::after { content: ''; inline-size: 10px; block-size: 10px; border-radius: 2px; background: var(--htc-gold-lt); }
+
+/* ── Naming a tea space in the space tray ─────────────────────────────── */
+.htc-tile-write {
+  grid-column: 1 / -1; display: grid; gap: var(--space-2); padding: var(--space-3);
+  border: 1px solid var(--htc-gold-lt); background: var(--htc-tint);
+}
+.htc-tile-field {
+  min-height: var(--tap-min); background: none; border: 0; border-bottom: 1px solid var(--htc-keyline); padding: 0;
+  font-family: var(--font-display); font-size: var(--fs-ui-19); color: var(--tj-read-cream);
+}
+.htc-tile-field-name { font-size: var(--fs-ui-24); }
+.htc-tile-field::placeholder { font-style: italic; color: var(--tj-read-taupe); }
+.htc-card input.htc-tile-field:focus, .htc-card input.htc-tile-field:focus-visible { outline: none; box-shadow: none; animation: none; background: none; border-color: transparent; border-bottom-color: var(--htc-gold-lt); }
+.htc-tile-error { margin: 0; font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-15); color: var(--htc-gold-lt); }
+.htc-tile-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); }
+.htc-card .htc-tile-add { text-align: left; }
+
+/* ── Under the card: your tables, your spaces, the quiet doors ────────── */
+.htc-foot { margin-top: var(--space-8); }
+.htc-foot-head { margin: 0 0 var(--space-1); font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-18); color: var(--tj-read-taupe); }
+.htc-foot-list { margin: 0 0 var(--space-6); padding: 0; list-style: none; }
+.htc-foot-row {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-3); min-height: var(--space-12); padding: var(--space-2) 0;
+  border-bottom: 1px solid rgb(var(--tj-read-gold-rgb) / 0.14);
+  font-family: var(--font-display); font-size: var(--fs-ui-22); color: var(--tj-read-cream);
+}
+.htc-foot-row i { font-size: var(--fs-ui-16); color: var(--tj-read-taupe); }
+.htc-space-row { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: var(--space-3); align-items: center; padding: var(--space-2) 0; }
+.htc-space-ph { inline-size: 5rem; block-size: 3.75rem; object-fit: cover; display: block; border: 1px solid rgb(var(--tj-read-gold-rgb) / 0.14); }
+.htc-space-ph-drawn { display: flex; align-items: center; padding: 0 var(--space-1); }
+.htc-space-ph-drawn .tsb-dr { inline-size: 100%; block-size: auto; }
+.htc-space-words { display: grid; min-width: 0; font-family: var(--font-display); font-size: var(--fs-ui-22); line-height: var(--lh-snug); color: var(--tj-read-cream); }
+.htc-space-words i { font-size: var(--fs-ui-16); color: var(--tj-read-taupe); }
+.htc-space-words .htc-space-write { color: var(--tj-gold-lt, var(--tj-read-gold-lt-default)); text-decoration: underline; text-decoration-color: rgb(var(--tj-read-gold-rgb) / 0.4); text-underline-offset: 4px; }
+.htc-foot-doors { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
+.htc-foot-door {
+  min-height: var(--tap-min); padding: 0; background: none; border: 0; cursor: pointer;
+  font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-20); color: var(--tj-read-cream);
+  text-decoration: underline; text-decoration-color: rgb(var(--tj-read-gold-rgb) / 0.4); text-underline-offset: 6px;
+}
+.htc-foot-door:disabled { opacity: 0.5; }
+

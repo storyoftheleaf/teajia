@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ApiError, hasToken } from '../lib/api';
 import { Icons } from '../components/Icons';
 import { Button } from '../components/shared/Button';
@@ -8,10 +8,12 @@ import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import { historyIndex } from '../admin/components/adminHistory';
 import { formatCredit, hostCreditApi, type CreditLineStatus, type HostCreditBalanceView, type HostCreditLine, type OwnCreditOrder, type OwnSpendRequest } from '../lib/hostCreditApi';
 import { hostCreditOpen } from '../lib/hostCredit';
+import { fewHostsOpen } from '../lib/fewHosts';
 import { TEA_CREDIT_PATH, hasTeaCredit, useMyTeaCredit } from '../hooks/useMyTeaCredit';
 import { isNotHereYet } from '../lib/closedPart';
 import { SiteNotFound } from '../components/SiteNotFound';
 import { LoadFailed } from '../components/shared/LoadFailed';
+import { serverStampDate } from '../lib/serverStamp';
 
 // Launch 5, M1: a host's own tea credit, in Your Table. What is earned,
 // waiting, held and ready to use, and the sessions it came from. Credit is in
@@ -32,9 +34,8 @@ const ASK_WORD: Record<OwnSpendRequest['status'], string> = {
 };
 
 function formatDay(iso: string | null): string {
-  if (!iso) return '';
-  const d = new Date(iso.includes('T') ? iso : `${iso.replace(' ', 'T')}Z`);
-  if (Number.isNaN(d.getTime())) return '';
+  const d = serverStampDate(iso);
+  if (!d) return '';
   return d.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
@@ -71,13 +72,18 @@ export const CreditBalanceCard: React.FC<{ balance: HostCreditBalanceView; showS
 };
 
 const LineRow: React.FC<{ line: HostCreditLine; showShop: boolean }> = ({ line, showShop }) => {
-  const from = [line.event_title ? `From ${line.event_title}` : 'From a session you hosted', showShop ? line.shop_name : null, formatDay(line.created_at)]
-    .filter(Boolean).join(' · ');
+  const table = line.event_title ? `From ${line.event_title}` : 'From a table you hosted';
+  const rest = [showShop ? line.shop_name : null, formatDay(line.created_at)].filter(Boolean).join(' · ');
+  // The host's own page for the table, only for a table that page opens (one hosted from their own account).
+  const tableTo = line.own_table && line.event_id && fewHostsOpen() ? `/account/host/${encodeURIComponent(line.event_id)}` : null;
   return (
     <li className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1 rounded-md border border-tea-border bg-tea-surface px-3.5 py-3">
       <div className="min-w-0 flex-1">
         <div className="font-serif text-ui-16 text-tea-text break-words">{line.tea_name || 'Tea'}</div>
-        <div className="text-ui-12 text-tea-text-sec mt-0.5 break-words">{from}</div>
+        <div className="text-ui-12 text-tea-text-sec mt-0.5 break-words">
+          {tableTo ? <Link to={tableTo} className="tap-target underline decoration-tea-border underline-offset-4 hover:text-tea-gold-lt">{table}</Link> : table}
+          {rest && ` · ${rest}`}
+        </div>
       </div>
       <div className="text-right shrink-0">
         <div className="num text-ui-14 text-tea-text">{formatCredit(line.credit_amount, line.credit_currency)}</div>
@@ -164,7 +170,7 @@ export default function TeaCreditPage() {
       <header className="mb-6">
         <h1 className={`${TYPOGRAPHY_CLASSES.h2} text-tea-text mb-2`}>Tea credit</h1>
         <p className="text-ui-14 leading-relaxed text-tea-text-sec">
-          When a guest orders tea from a session you hosted, a share comes back to you as credit. It is for tea from the shop, kept for as long as you like.
+          When a guest orders tea from a table you hosted, a share comes back to you as credit. It is for tea from the shop, kept for as long as you like.
         </p>
       </header>
 

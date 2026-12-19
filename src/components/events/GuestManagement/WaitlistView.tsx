@@ -47,7 +47,7 @@ const WaitlistView: React.FC<WaitlistViewProps> = ({
 
   if (hasClaimOffer) {
     return (
-      <div className="min-h-screen bg-tea-bg animate-[fadeIn_0.5s_ease-out] pb-nav">
+      <div className="page-bleed min-h-screen bg-tea-bg animate-[fadeIn_0.5s_ease-out] pb-nav">
         <div className="max-w-xl mx-auto px-6 py-10">
           <div className="text-center mb-8">
             <p className="text-ui-10 uppercase tracking-[0.3em] text-tea-gold mb-4 animate-pulse">
@@ -105,7 +105,7 @@ const WaitlistView: React.FC<WaitlistViewProps> = ({
   }
 
   return (
-    <div className="min-h-screen bg-tea-bg animate-[fadeIn_0.5s_ease-out] pb-nav">
+    <div className="page-bleed min-h-screen bg-tea-bg animate-[fadeIn_0.5s_ease-out] pb-nav">
       <div className="max-w-xl mx-auto px-6 py-10">
         <div className="text-center mb-8">
           <h1 className="font-serif text-2xl text-tea-text mb-3">{event.title}</h1>

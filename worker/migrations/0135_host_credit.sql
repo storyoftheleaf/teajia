@@ -1,5 +1,5 @@
 -- Launch 5, M1: tea credit for hosts
--- (todo/plans/guests-and-tea-masters-launch-5-run.md, hard question 1, and
+-- (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-5-run.md, hard question 1, and
 -- "Credit is held securely"). Columns and new tables only. No existing row is
 -- changed, and order_session_sources is left exactly as Launch 1 made it.
 

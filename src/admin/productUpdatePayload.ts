@@ -127,10 +127,12 @@ export function buildProductUpdatePayload(field: keyof Product, value: any): Rec
     case 'soldInWholeUnits': return { sold_in_whole_units: value ? 1 : 0 };
     case 'originCountry': return { origin_country: value };
     case 'vendor': return { vendor: value };
+    case 'vendorId': return { vendor_id: value ?? null };
     case 'type': return { type: typeof value === 'string' ? inventoryTeaType(value) : value };
     case 'status': return { status: value };
     case 'imageUrl': return { image_url: value };
     case 'processingNotes': return { processing_notes: value };
+    case 'cultivar': return { cultivar: value || null };
     case 'terroir': return { terroir: value };
     case 'isPersonal': return { is_personal: value ? 1 : 0 };
     case 'canReorder': return { can_reorder: value ? 1 : 0 };

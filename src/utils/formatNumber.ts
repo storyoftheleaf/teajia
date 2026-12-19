@@ -8,6 +8,8 @@
  * for a uniform visual treatment.
  */
 
+import { roundPriceUp } from '../lib/markup';
+
 /**
  * ── The record-currency formatters ──────────────────────────────────────────
  *
@@ -76,8 +78,9 @@ export function fmtShopPrice(amount: number): string {
  * down the column. Cents here, whole dollars everywhere a reader actually pays.
  */
 export function fmtShopPricePerGram(amount: number): string {
-  const cents = Math.ceil(amount * 100) / 100;
-  return '$' + fmtNum(cents, 2) + '/g';
+  // roundPriceUp, not a bare ceil: 0.55 * 100 is 55.00000000000001 in floating
+  // point, and a bare ceil read an exact 55 cents as 56.
+  return '$' + fmtNum(roundPriceUp(amount), 2) + '/g';
 }
 
 /** Record-currency price-per-gram: "$0.85/g". Books, ledgers, invoices only. */

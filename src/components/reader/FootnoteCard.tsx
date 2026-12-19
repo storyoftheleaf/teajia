@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
-import { X } from '@phosphor-icons/react';
+import { Link } from 'react-router-dom';
+import { X } from '@phosphor-icons/react/dist/csr/X';
 
 export interface FootnoteAnchor { left: number; top: number; bottom: number; width: number }
 
@@ -11,6 +12,8 @@ interface FootnoteCardProps {
   pronunciation?: string;
   chineseCharacters?: string;
   imageUrl?: string;
+  /** The term's own Wisdom page, opened from the card ("Read in Wisdom"). */
+  wisdomHref?: string;
   /** The tapped word's box in viewport coordinates; the card sits under it,
    *  or above it when there is no room below. */
   anchor: FootnoteAnchor;
@@ -35,6 +38,7 @@ const FootnoteCard: React.FC<FootnoteCardProps> = ({
   pronunciation,
   chineseCharacters,
   imageUrl,
+  wisdomHref,
   anchor,
   onDismiss,
 }) => {
@@ -115,6 +119,7 @@ const FootnoteCard: React.FC<FootnoteCardProps> = ({
         </div>
         {pronunciation && <div className="mt-0.5 font-body text-ui-13 italic text-tea-text-sec">{pronunciation}</div>}
         <p className="mt-2 font-body text-ui-15 leading-relaxed text-tea-text">{definition}</p>
+        {wisdomHref && <Link to={wisdomHref} onClick={onDismiss} className="mt-2 inline-block font-body text-ui-13 text-tea-gold hover:text-tea-gold-lt">Read in Wisdom</Link>}
       </div>
       <button
         type="button"

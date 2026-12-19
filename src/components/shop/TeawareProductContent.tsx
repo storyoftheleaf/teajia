@@ -1,3 +1,4 @@
+import { useWisdomData } from '../../wisdom/reference/wisdomData';
 import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { teawareOrderSizes, teawareRemaining, teawareUnitPrice } from '../../lib/teawareOrder';
@@ -24,6 +25,8 @@ const keepPieceMode = () => {};
 export function TeawareProductContent({
   item, publicHref, availabilityContact, onAddToCart, privatePreview,
 }: TeawareProductContentProps) {
+  // Wisdom data arrives after the page (wisdomData.ts); draw again when it does.
+  useWisdomData();
   const navigate = useNavigate();
   const { search } = useLocation();
   const { favoriteTeas, toggleFavoriteTea, shopStoreSlug } = useAppStore();
@@ -81,6 +84,7 @@ export function TeawareProductContent({
   return (
     <ProductDetailLayout
       identity={{ ...productIdentity(item),
+        ...(privatePreview && item.teawareDetails?.is_yixing === true ? { typeLabel: 'Yixing' } : {}),
         onNavigateSource: () => navigate(`/admin/people?tab=sources&search=${encodeURIComponent(item.supplier ?? '')}`) }}
       gallery={productGallery(item, 'page')}
       actions={{ productId: item.id, label: 'Your teaware actions' }}

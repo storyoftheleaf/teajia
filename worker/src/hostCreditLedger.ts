@@ -1,5 +1,5 @@
 // Launch 5, M1: tea credit for hosts, as a ledger.
-// (todo/plans/guests-and-tea-masters-launch-5-run.md, hard question 1 and
+// (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-5-run.md, hard question 1 and
 // "Credit is held securely", and the M1 audit of order history.)
 //
 // The rule, Adrian's (2026-11-26): a host earns credit in tea worth a share of
@@ -632,7 +632,12 @@ const LINE_SELECT = `
          COALESCE(e.amount, p.amount) AS credit_amount, p.currency AS credit_currency,
          e.created_at AS earned_at, r.created_at AS reversed_at, p.created_at,
          i.status AS invoice_status, i.invoice_number, p.invoice_id, p.host_user_id, p.source_inquiry_id,
-         ${CLOSED_FILL_SQL('p')} AS closed_fill
+         ${CLOSED_FILL_SQL('p')} AS closed_fill,
+         /* The table is one this host hosts from their own account, the tables /account/host/:id opens. */
+         EXISTS (SELECT 1 FROM events own JOIN accounts home ON home.id = own.account_id
+                  WHERE own.id = p.event_id AND own.host_user_id = p.host_user_id
+                    AND home.personal_inventory_user_id = p.host_user_id
+                    AND home.owner_user_id = p.host_user_id AND home.status = 'active') AS own_table
     FROM host_credit_entries p
     LEFT JOIN host_credit_entries e ON e.kind = 'earned' AND e.invoice_line_id = p.invoice_line_id
     LEFT JOIN host_credit_entries r ON r.kind = 'reversed' AND r.reverses_entry_id = e.id
@@ -660,7 +665,7 @@ function lineView(row: Record<string, any>): HostCreditLineView {
  * credited line. Reads only rows whose host is this user. No buyer is named.
  */
 export async function readOwnHostCredit(db: D1Database, userId: string): Promise<{
-  balances: Array<Omit<HostCreditBalance, 'host_user_id'>>; lines: HostCreditLineView[];
+  balances: Array<Omit<HostCreditBalance, 'host_user_id'>>; lines: Array<HostCreditLineView & { own_table: boolean }>;
   requests: HostCreditOwnRequest[]; orders: HostCreditOwnOrder[];
 }> {
   await reconcileHostCredit(db, { hostUserId: userId });
@@ -682,7 +687,8 @@ export async function readOwnHostCredit(db: D1Database, userId: string): Promise
   ).bind(userId).all<Record<string, any>>();
   return {
     balances,
-    lines: results.map(lineView),
+    // own_table: the host's own page for this table opens (their tea credit page links it); the shop's list does not carry it.
+    lines: results.map(row => ({ ...lineView(row), own_table: Number(row.own_table) === 1 })),
     requests: requests.map(row => ({
       id: row.id, account_id: row.account_id, shop_name: row.shop_name ?? null, invoice_id: row.invoice_id,
       invoice_number: row.invoice_number ?? null, amount: Number(row.amount), currency: row.currency,

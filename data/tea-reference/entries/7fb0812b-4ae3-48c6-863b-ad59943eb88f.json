@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-25T15:42:19.249Z",
+  "composedAt": "2026-12-16T15:34:26.191Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": 2001,
     "origin": "Yunnan, China",
     "stockGrams": 250,
-    "pricePerGramUsd": 0.68,
+    "pricePerGramUsd": 0.64,
     "tags": [
       "clean earth",
       "walnut",
@@ -24,12 +24,14 @@
     "productId": "7fb0812b-4ae3-48c6-863b-ad59943eb88f",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "A [ripe pu’er](shou:definition) cake from Yunnan, made in 2001. Its name, Qi Zi Bing, means seven sons cake, after the traditional packing of seven cakes to a bamboo tong. The leaf was fermented in a [wet pile](shou:wet-piling), heaped warm and damp and turned so the microbes could work through it, then pressed into this cake."
+        "layer": "type",
+        "label": "The making",
+        "text": "This cake of [ripe pu’er](shou:definition) was made in Yunnan in 2001, from leaf fermented in a warm, damp pile before it was pressed. Before 1949, pu’er reached Hong Kong and Guangzhou only after a caravan journey that could take a year, and merchants kept it for years more, so when faster transport brought fresher tea in the 1950s, those drinkers [missed the old, long-kept tea](shou:piling-history). The pile was developed to give them that in weeks, which is why a ripe cake is ready soon after it is made. In [wet piling](shou:wet-piling), sun-dried leaf is wetted and heaped, and the microbes in it make their own heat, so the heap is covered, turned about once a week to let air through, and kept below about 65°C so the leaf does not char. A 2025 study that followed a pile across 15 time points found a bacterium, Bacillus, and a mould, Aspergillus, among the [main life in the heap](shou:wet-piling-why), and strains of both broke down the leaf’s polysaccharides and proteins in the lab."
       },
       {
         "layer": "age",
-        "text": "That puts it in the style’s third decade, twenty-eight years after Yunnan’s factories brought the pile into production in 1973. At twenty-five years it sits well past the ten that mark [aged ripe pu’er](shou:age-aged), and the leaf is still changing slowly with the air and moisture around it. That is why storage shapes it as much as the years do."
+        "label": "The years",
+        "text": "The method is young. In 1973 a team of seven from the Kunming, Menghai and Xiaguan factories went to the Guangzhou tea factory to [learn its piling](shou:piling-1973), and by 1975 Menghai’s way had settled into the ripe pu’er made today. Made in 2001, this cake came twenty-eight years after that trip, in the style’s third decade. At twenty-five years old it is well past the ten years after which the trade counts a ripe pu’er as [aged](shou:age-aged), and its leaf goes on changing slowly with the air and moisture around it, so the way a cake has been kept shapes it as much as the years themselves."
       }
     ],
     "notice": {
@@ -39,6 +41,8 @@
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -49,8 +53,20 @@
       "rev": 1
     },
     {
+      "claimId": "shou:piling-history",
+      "rev": 2
+    },
+    {
       "claimId": "shou:wet-piling",
       "rev": 2
+    },
+    {
+      "claimId": "shou:wet-piling-why",
+      "rev": 2
+    },
+    {
+      "claimId": "shou:piling-1973",
+      "rev": 1
     },
     {
       "claimId": "shou:age-aged",
@@ -63,5 +79,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-25T23:18:49.387Z"
+  "approvedAt": "2026-12-16T15:34:54.202Z"
 }

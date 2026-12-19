@@ -112,6 +112,15 @@ export async function installCompassHarness(page: Page, options?: { staffBundles
     }
     // The Stock panel asks whether this person has a personal tea chest.
     if (requestKey === 'GET /api/me/tea-chest/account') return route.fulfill({ json: { account: null } });
+    // The person icon's dot (PR 993) asks what waits on the signed-in person; nothing does here.
+    if (requestKey === 'GET /api/me/needs-you') return route.fulfill({ json: { waiting: 0, seat_offers: [], guest_photos: [], tea_asks: [] } });
+    // A tea in stock asks for guests' sit photos that name it; none here.
+    if (route.request().method() === 'GET' && /^\/api\/products\/[^/]+\/photos-from-others$/.test(path)) {
+      return route.fulfill({ json: { photos: [] } });
+    }
+    // The site search (GlobalSearch) reads the spaces and people lists.
+    if (requestKey === 'GET /api/tea-spaces') return route.fulfill({ json: { houses: [], spaces: [] } });
+    if (requestKey === 'GET /api/people') return route.fulfill({ json: { contributors: [] } });
     if (requestKey === 'GET /api/curate/ar-create/status') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ connected: false }) });
     if (requestKey === 'GET /api/curate/ar-create/links') return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ links: [] }) });
     if (options?.contextFailOnce && requestKey === 'POST /api/curate/journeys' && counts.get(requestKey) === 1) {
@@ -150,6 +159,10 @@ export async function installCompassHarness(page: Page, options?: { staffBundles
         return route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ error: 'Compass sync response was lost' }) });
       }
       return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ syncedIds: (body.entries ?? []).map(entry => entry.id) }) });
+    }
+    // A tea opened in Stock shows its last stock changes; these tests record none.
+    if (requestKey === 'GET /api/stock-ledger') {
+      return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ entries: [], total: 0 }) });
     }
     if (requestKey === 'GET /api/customers') {
       return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(customers.map(shapeCustomer)) });
@@ -462,6 +475,8 @@ export async function installCompassHarness(page: Page, options?: { staffBundles
       'PUT /api/curate/visits/visit-created': { id: 'visit-created', account_id: 'acct-bali', journey_id: 'journey-created', vendor_id: 'vendor-chen', vendor_name: 'Chen Family', place: 'Dali' },
       'DELETE /api/curate/visits/visit-created': { success: true },
     };
+    // A seat page asks once whether the sit has a thank-you link; these fixtures have none.
+    if (route.request().method() === 'POST' && /^\/api\/rsvp\/[^/]+\/after-sit$/.test(path)) return route.fulfill({ status: 404, contentType: 'application/json', body: '{}' });
     if (!(requestKey in responses)) {
       const diagnostic = requestKey;
       unhandledByPage.get(page)?.push(diagnostic);

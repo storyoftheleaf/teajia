@@ -14,6 +14,8 @@ import { applyRevisionOverrides, revisionOverrideStore } from '../preview/wisdom
 import type { DraftClaim, DraftReferencePage, PublicClaim, PublicTeaReferenceSource } from '../../wisdom/reference/claims';
 import { GENERATED_CLAIMS } from '../../wisdom/reference/generatedClaims';
 import { GENERATED_TEA_REFERENCE_REGISTRY } from '../../wisdom/reference/generatedPages';
+// Fills the Wisdom data before this screen draws (wisdomData.ts).
+import '../../wisdom/reference/wisdomDataEager';
 
 export const WISDOM_PILOT_PREVIEW = import.meta.env.DEV || import.meta.env.MODE === 'tea-reference-preview';
 

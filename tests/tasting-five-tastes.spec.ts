@@ -45,7 +45,6 @@ for (const width of [320, 390, 1280]) {
     await page.mouse.click(point.x, point.y);
     await expect(sweet).toHaveAttribute('aria-pressed', 'false');
     await page.getByRole('button', { name: 'Close', exact: true }).click();
-    await page.getByRole('button', { name: 'Save and close', exact: true }).click();
     await page.getByTestId('curate-taste-button').filter({ visible: true }).click();
     await page.getByRole('button', { name: 'Open your impression', exact: true }).click();
     await page.getByRole('button', { name: 'Edit Savory (umami)', exact: true }).click();

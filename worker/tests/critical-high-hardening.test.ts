@@ -36,6 +36,9 @@ describe('critical and high hardening contracts', () => {
               return state.verification && state.user ? { ...state.verification, ...state.user, user_id: state.user.id } : null;
             }
             if (normalized.includes('from users where lower(email)')) return state.user;
+            if (normalized.startsWith('update identity_email_verifications set failed_attempts')) {
+              return state.verification.consumed_at ? null : { failed_attempts: ++state.verification.failed_attempts };
+            }
             return null;
           },
           async all() { const row = await this.first(); return { results: row == null ? [] : [row] }; },
@@ -106,7 +109,7 @@ describe('critical and high hardening contracts', () => {
   });
 
   it('drains recording expiry in pages and keeps failed rows retryable', () => {
-    expect(wrangler).toContain('crons = ["0 * * * *"]');
+    expect(wrangler).toMatch(/crons = \["0 \* \* \* \*"/);
     expect(source).toMatch(/for \(let page = 0; page < 10; page \+= 1\)/);
     expect(source).toContain('Private recording expiry cleanup summary');
   });

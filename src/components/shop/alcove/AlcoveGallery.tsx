@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { mediaUrl } from '../../../lib/mediaUrl';
 
 interface AlcoveGalleryProps {
@@ -11,6 +12,8 @@ interface AlcoveGalleryProps {
   addPhoto?: React.ReactNode;
   /** Thumbnails that follow the shop's own in the same strip, before the add tile. */
   trailing?: React.ReactNode;
+  /** Where the small photos go instead of beside the large one: a tea's row under its facts on a laptop (Folio, 2026-12-17). Tapping one shows it in the large place; the row never moves. */
+  thumbsInto?: HTMLElement | null;
 }
 
 export const AlcoveGallery: React.FC<AlcoveGalleryProps> = ({
@@ -22,6 +25,7 @@ export const AlcoveGallery: React.FC<AlcoveGalleryProps> = ({
   featured = false,
   addPhoto,
   trailing,
+  thumbsInto,
 }) => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   if (allImages.length === 0) return null;
@@ -71,58 +75,48 @@ export const AlcoveGallery: React.FC<AlcoveGalleryProps> = ({
 
 
   if (layout === 'page' && squarePage) {
-    const selectedIndex = selectedImage === null ? -1 : imageUrls.indexOf(selectedImage);
-    const mobileIndex = Math.max(0, selectedIndex);
+    // First photo larger, every photo small beside it (Adrian, 2026-12-16, look 2).
+    // The small photos stay where they are (Adrian, 2026-12-18: "the images should
+    // stay where they are and not keep on swapping"): tapping one shows it in the
+    // large place and marks it, and nothing in the row moves. The large one tapped
+    // opens full size. Photos are shown as taken; the writing leads the page.
+    const leadIndex = Math.max(0, selectedImage === null ? 0 : imageUrls.indexOf(selectedImage));
+    const leadUrl = imageUrls[leadIndex];
+    const thumbs = imageUrls.length > 1 ? imageUrls : [];
+    const hasSide = thumbs.length > 0 || Boolean(addPhoto) || Boolean(trailing);
+    const side = (
+      <div role="group" aria-label="Photo thumbnails" className="alcove-page-gallery-thumbnails alcove-page-lead__side">
+        {thumbs.map((url, index) => (
+          <button
+            key={`${index}-${url}`}
+            type="button"
+            className={`alcove-thumb-btn alcove-page-lead__thumb${index === leadIndex ? ' alcove-page-lead__thumb--showing' : ''}`}
+            aria-label={`Show photo ${index + 1} of ${imageUrls.length} in the large place`}
+            aria-pressed={index === leadIndex}
+            onClick={() => setSelectedImage(url)}
+          >
+            <img src={url} alt="" loading="lazy" className="alcove-thumb-img !opacity-100" />
+          </button>
+        ))}
+        {trailing}
+        {addPhoto}
+      </div>
+    );
 
     return (
       <div className="alcove-gallery px-3 pt-3">
-        <div role="group" aria-label="Product gallery" className="alcove-page-gallery-hero grid min-w-0 grid-cols-1 gap-3 md:grid-cols-2">
-          {imageUrls.map((url, index) => {
-            const isDesktopHero = index < 2;
-            const isMobileHero = index === mobileIndex;
-            if (!isDesktopHero && !isMobileHero) return null;
-
-            return (
-              <button
-                key={index}
-                type="button"
-                className={`alcove-thumb-btn-single !aspect-square !h-auto min-w-0 ${isMobileHero ? '' : '!hidden'} ${isDesktopHero ? 'md:!block' : 'md:!hidden'}`}
-                onClick={() => onExpandImage(url)}
-                aria-label={imageUrls.length === 1 && itemName
-                  ? `View ${itemName} larger`
-                  : `View ${itemName ? itemName + ' ' : ''}image ${index + 1} larger`}
-              >
-                <img src={url} alt={altFor(index)} loading="lazy" className="alcove-thumb-img !opacity-100" />
-              </button>
-            );
-          })}
-        </div>
-
-        {(imageUrls.length > 1 || addPhoto || trailing) && (
-          <div
-            role="group"
-            aria-label="Photo thumbnails"
-            className={`alcove-page-gallery-thumbnails mt-3 flex flex-wrap justify-center gap-2 ${!addPhoto && !trailing && imageUrls.length <= 2 ? 'md:hidden' : ''}`}
+        <div role="group" aria-label="Product gallery" className={`alcove-page-lead ${hasSide && !thumbsInto ? 'alcove-page-lead--with-side' : ''}`}>
+          <button
+            type="button"
+            className="alcove-thumb-btn-single !aspect-square !h-auto min-w-0"
+            onClick={() => onExpandImage(leadUrl)}
+            aria-label={itemName ? `View ${itemName} larger` : 'View photo larger'}
           >
-            {imageUrls.map((url, index) => (
-              <button
-                key={index}
-                type="button"
-                className={`alcove-thumb-btn !flex-none !w-[var(--space-12)] ${index < 2 && (!addPhoto || imageUrls.length > 2) ? 'md:hidden' : ''} ${index === mobileIndex ? 'ring-1 ring-tea-gold md:ring-0' : ''}`}
-                aria-label={`View photo ${index + 1} of ${imageUrls.length}`}
-                aria-current={index === mobileIndex || undefined}
-                onClick={() => {
-                  if (window.matchMedia('(min-width: 768px)').matches) onExpandImage(url);
-                  else setSelectedImage(url);
-                }}
-              >
-                <img src={url} alt="" loading="lazy" className="alcove-thumb-img !opacity-100" />
-              </button>
-            ))}
-            {trailing}
-            {addPhoto}
-          </div>
-        )}
+            <img src={leadUrl} alt={altFor(leadIndex)} className="alcove-thumb-img !opacity-100" />
+          </button>
+          {hasSide && !thumbsInto && side}
+          {hasSide && thumbsInto && createPortal(side, thumbsInto)}
+        </div>
       </div>
     );
   }

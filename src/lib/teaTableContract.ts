@@ -1,5 +1,5 @@
 // The Tea Table's answers, shared by the worker (worker/src/teaTable.ts) and
-// the site (src/pages/TeaTablePage.tsx). Plan: todo/plans/tea-table.md.
+// the site (src/pages/TeaTablePage.tsx). Plan: https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/tea-table.md.
 //
 // Nothing here carries a score, a count, a rank or anyone's user id. The only
 // numbers are a photograph's own width and height. The number of keeps lives

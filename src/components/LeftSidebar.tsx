@@ -1,19 +1,21 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { AccountMark } from './AccountMark';
 import { Icons } from './Icons';
 import { LogoEmblem } from './Logos';
 import { Section } from '../types';
+import { sectionToPath } from '../lib/routes';
+import { barTapScrollsOnly, reopenFront } from '../lib/barFront';
 import { useTheme } from '../context/ThemeContext';
 import { useAuth } from '../hooks/useAuth';
 import { useSiteProblemCount } from '../lib/useSiteIncidents';
 import { useAppStore } from '../lib/store';
 import type { SidebarRoom } from '../lib/store';
-import { Stack, SunHorizon } from '@phosphor-icons/react';
+import { Stack } from '@phosphor-icons/react/dist/csr/Stack';
 import { SampleIcon } from './Icons';
 import { useSampleCartStore } from '../samples/sampleCartStore';
-import { useManageNav, isManagePathActive, type ManageItem } from './manageNav';
+import { useManageNav, isManagePathActive, TODAY_PATH, type ManageItem } from './manageNav';
 import { barSections, barSectionActive } from './navSections';
 import { homeBarOpen } from '../lib/homeBar';
 
@@ -22,20 +24,21 @@ import { homeBarOpen } from '../lib/homeBar';
 //
 // Every visitor sees the rail alone: the four words, then the foot (search,
 // the person, the bag, People, Places). It is the whole navigation and has to
-// read as complete. Someone who may manage the shop gets one more word at the
-// very bottom of the same rail, under a hairline. While Manage is the room,
-// a drawer of room buttons, one wide, stands beside the rail, stacked up from
-// that word, and the word itself takes the drawer's tone so the two read as
-// one shape rather than a second rail. Nothing the visitor sees moves.
+// read as complete. The person sits at the very bottom of the rail and opens
+// Your Table. For someone who may manage the shop it is Manage as well: it
+// stands under a hairline and brings a drawer of room buttons, one wide, out
+// beside the rail, stacked up from it (Adrian, 2026-12-19, the person and
+// Manage became one). Nothing the visitor sees moves.
 //
 // A room's own screens (Publish's Collections, Wisdom...) are no longer listed
 // here: they are tabs across the top of the page (ManageRoomTabs), so the left
 // edge never grows a third column. `sidebarCollapsed` now means "the drawer is
-// put away"; pressing the word manage again while standing in Manage puts it
-// away or brings it back. The canvas: outputs/sidebar-directions-2026-11-25.
+// put away"; pressing the person again on Your Table puts it
+// away. The canvas: outputs/sidebar-directions-2026-11-25.
 
 // 60px rail: "manage", the widest one-line word, sits inside it with room;
-// "tea table" and "tea spaces" go on two close lines (Adrian, 2026-11-27).
+// "tea table" goes on two close lines (Adrian, 2026-11-27); "offerings", one
+// long word, is set a size down (2026-12-07).
 // 56px drawer: a small glyph over each room's word, "sessions" and
 // "settings" the widest (Adrian, 2026-11-27, flush, slim).
 const RAIL_WIDTH_REM = 3.75;
@@ -118,10 +121,14 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
   // Manage; the foot is glyphs and public rooms now.
   const manageItems: ManageItem[] = manageNav.items.length > 0 ? manageNav.items : curatorItems;
   const hasManageRoom = auth.isAuthenticated && manageItems.length > 0;
-  const today = manageNav.today;
-  const isTodayActive = today ? isManagePathActive(today.path, currentPath) : false;
   const here = (path: string) => isManagePathActive(path, currentPath, location.search);
-  const room: SidebarRoom = hasManageRoom ? sidebarRoom : 'browse';
+  // On an admin address the drawer is open from the first paint, not one
+  // effect later, or the page lays out under it and then jumps right.
+  // Your Table is where Manage starts (the person at the rail's foot opens
+  // both), so standing on it counts as being in the workshop.
+  const onYourTable = activeSection === 'YOUR_TABLE' || currentPath === TODAY_PATH || currentPath.startsWith(`${TODAY_PATH}/`);
+  const inManage = isAdminRoute || onYourTable;
+  const room: SidebarRoom = hasManageRoom ? (inManage ? 'manage' : sidebarRoom) : 'browse';
   const showPanel = hasManageRoom && room === 'manage';
 
   // The aside is the rail alone (3.75rem) or the rail plus the open drawer
@@ -129,7 +136,7 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
   // (`.sidebar-inset`), and App.tsx reads it for the main column's margin.
   const drawerOpen = showPanel && !sidebarCollapsed;
   const asideWidth = drawerOpen ? `${RAIL_WIDTH_REM + DRAWER_WIDTH_REM}rem` : `${RAIL_WIDTH_REM}rem`;
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.style.setProperty('--teajia-sidebar-w', asideWidth);
   }, [asideWidth]);
 
@@ -148,8 +155,9 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
     : 'Sign in';
 
   // ── Render ────────────────────────────────────────────────────────────────
-  const railWord = (active: boolean) =>
-    `font-display text-ui-14 lowercase tracking-[0.04em] leading-none transition-colors duration-200 ${
+  // A long single word ("offerings") is set a size down with no added spacing, so it keeps air inside the 60px rail.
+  const railWord = (active: boolean, long = false) =>
+    `font-display ${long ? 'text-ui-13 tracking-normal' : 'text-ui-14 tracking-[0.04em]'} lowercase leading-none transition-colors duration-200 ${
       active ? 'text-tea-gold font-semibold' : 'text-tea-text-sec hover:text-tea-text'
     }`;
   // Active is decided here, not appended after: the stylesheet orders
@@ -194,27 +202,34 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
         <nav className="flex flex-col items-center gap-[18px] mt-9" aria-label="Browse">
           {browseItems.map(item => {
             const isActive = !isAdminRoute && barSectionActive(item, currentPath, activeSection, location.search);
-            const onClick = () => {
+            // A word always opens its front page, filters cleared; only on
+            // that front already does it scroll to the top (barFront.ts).
+            const onClick = (event: React.MouseEvent) => {
               if (hasManageRoom) setSidebarRoom('browse');
-              if (item.path) {
-                if (currentPath === item.path) window.scrollTo({ top: 0, behavior: 'smooth' });
-                return;
-              }
-              if (!item.section) return;
-              if (!isAdminRoute && item.section === activeSection) {
+              const front = item.path ?? sectionToPath(item.section);
+              const overTea = Boolean((location.state as { background?: unknown } | null)?.background);
+              if (barTapScrollsOnly(front, currentPath, location.search, overTea)) {
+                event.preventDefault();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
                 return;
               }
-              onNavigate(item.section);
+              if (!item.path && (isAdminRoute || item.section !== activeSection)) {
+                onNavigate(item.section);
+                return;
+              }
+              reopenFront(front);
+              if (!item.path) navigate(front);
+              requestAnimationFrame(() => window.scrollTo({ top: 0 }));
             };
             // `rail-stacked` sets a two-word label on two lines held close
             // ("tea" over "table"), so it fits the rail and reads as one word.
+            const long = !item.label.includes(' ') && item.label.length > 8;
             return item.path ? (
-              <Link key={item.id} to={item.path} onClick={onClick} className={`nav-rail-word rail-stacked ${railWord(isActive)}`} style={isActive ? activeGlow : undefined}>
+              <Link key={item.id} to={item.path} onClick={onClick} className={`nav-rail-word rail-stacked ${railWord(isActive, long)}`} style={isActive ? activeGlow : undefined}>
                 {item.label}
               </Link>
             ) : (
-              <button key={item.id} onClick={onClick} className={`nav-rail-word rail-stacked ${railWord(isActive)}`} style={isActive ? activeGlow : undefined}>
+              <button key={item.id} data-preload={sectionToPath(item.section)} onClick={onClick} className={`nav-rail-word rail-stacked ${railWord(isActive, long)}`} style={isActive ? activeGlow : undefined}>
                 {item.label}
               </button>
             );
@@ -224,8 +239,8 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
 
         <div className="flex-1" />
 
-        {/* The foot: the three controls the mobile bar also carries, as the
-            same glyphs it uses (search, the person, the bag), then the two
+        {/* The foot: search and the bag, the glyphs the mobile bar also
+            carries (the person sits last, below), then the two
             public rooms the four words do not cover. Light and dark live in
             the Your Table header; Settings is a Manage room like any other. */}
         <nav className="flex flex-col items-center gap-[18px]" aria-label="Utilities">
@@ -234,15 +249,6 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
               <circle cx="11" cy="11" r="7" />
               <line x1="16.5" y1="16.5" x2="22" y2="22" />
             </svg>
-          </button>
-          <button
-            onClick={onAccountClick}
-            className={`nav-rail-word ${footGlyph(activeSection === 'YOUR_TABLE')}${siteProblems > 0 && activeSection !== 'YOUR_TABLE' ? ' !text-tea-error' : ''}`}
-            title={siteProblems > 0 ? `Your Table, ${siteProblems} to fix` : 'Your Table'}
-            aria-label={siteProblems > 0 ? `Your Table, ${siteProblems} site problem${siteProblems === 1 ? '' : 's'} to fix` : 'Your Table'}
-          >
-            <AccountMark className="w-5 h-5" />
-            <span className="sr-only">{accountMetaLine}</span>
           </button>
           <button
             onClick={onCartClick}
@@ -270,44 +276,46 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
               <Link to="/people" className={`nav-rail-word ${footWord(currentPath.startsWith('/people'))}`} title="People">
                 People
               </Link>
-              <Link to="/spaces" className={`nav-rail-word ${footWord(currentPath === '/spaces')}`} title="Places">
+              <Link to="/tea-houses" className={`nav-rail-word ${footWord(currentPath === '/tea-houses')}`} title="Places">
                 Places
               </Link>
             </>
           )}
         </nav>
 
-        {/* Manage: the one word only shop staff see, last on the rail. Open,
-            it wears the drawer's tone and reaches the rail's edge, so the word
-            and the drawer beside it are one shape. */}
-        {hasManageRoom && (
-          <>
-            <span className="block w-5 h-px bg-tea-border mt-6 mb-3 shrink-0" aria-hidden="true" />
-            <button
-              type="button"
-              onClick={() => {
-                // Standing in Manage with the drawer out, the word puts it
-                // away; anywhere else it brings the drawer out (and from the
-                // shop, walks to the first room).
-                if (room === 'manage' && isAdminRoute && !sidebarCollapsed) {
-                  toggleSidebarCollapsed();
-                  return;
-                }
-                setSidebarRoom('manage');
-                if (sidebarCollapsed) toggleSidebarCollapsed();
-                const door = today?.path ?? manageItems[0]?.path;
-                if (!isAdminRoute && door) navigate(door);
-              }}
-              aria-pressed={room === 'manage'}
-              aria-expanded={drawerOpen}
-              aria-controls="manage-drawer"
-              data-open={drawerOpen ? 'true' : undefined}
-              className={`nav-manage-word ${railWord(room === 'manage')}`}
-            >
-              Manage
-            </button>
-          </>
-        )}
+        {/* The person, all the way at the bottom left: Your Table, and for
+            the people who run a shop, Manage too (Adrian, 2026-12-19: "the
+            person should be all the way bottom left on the desktop and that
+            essentially is the manage"). For them it sits under a hairline,
+            opens Your Table and brings the rooms out beside it; pressed again
+            on Your Table with the rooms out, it puts them away, and in a room
+            with them away it brings them back. It is lit in any Manage room.
+            Everyone else
+            gets Your Table alone. */}
+        {hasManageRoom && <span className="block w-5 h-px bg-tea-border mt-6 mb-3 shrink-0" aria-hidden="true" />}
+        <button
+          type="button"
+          data-preload={sectionToPath('YOUR_TABLE')}
+          onClick={() => {
+            if (!hasManageRoom) { onAccountClick?.(); return; }
+            if (onYourTable && drawerOpen) { toggleSidebarCollapsed(); return; }
+            // In a room with the rooms put away, bring them back where you stand.
+            if (isAdminRoute && !drawerOpen) { setSidebarRoom('manage'); if (sidebarCollapsed) toggleSidebarCollapsed(); return; }
+            setSidebarRoom('manage');
+            if (sidebarCollapsed) toggleSidebarCollapsed();
+            if (!onYourTable) onAccountClick?.();
+          }}
+          aria-expanded={hasManageRoom ? drawerOpen : undefined}
+          aria-controls={hasManageRoom ? 'manage-drawer' : undefined}
+          data-open={drawerOpen ? 'true' : undefined}
+          className={`nav-rail-word nav-manage-word ${hasManageRoom ? '' : 'mt-[18px] '}${footGlyph(onYourTable || (hasManageRoom && isAdminRoute))}${siteProblems > 0 && !onYourTable ? ' !text-tea-error' : ''}`}
+          style={onYourTable ? activeGlow : undefined}
+          title={siteProblems > 0 ? `Your Table, ${siteProblems} to fix` : hasManageRoom ? 'Your Table and Manage' : 'Your Table'}
+          aria-label={siteProblems > 0 ? `Your Table, ${siteProblems} site problem${siteProblems === 1 ? '' : 's'} to fix` : 'Your Table'}
+        >
+          <AccountMark className="w-5 h-5" />
+          <span className="sr-only">{accountMetaLine}</span>
+        </button>
       </div>
 
       {/* ── The drawer: the rooms, one wide, stacked up from the word ─── */}
@@ -326,15 +334,6 @@ export const LeftSidebar: React.FC<LeftSidebarProps> = ({
           >
             <div className="nav-drawer-list">
             <span className="nav-drawer-label">Manage</span>
-            {today && (
-              <>
-                <Link to={today.path} className="nav-room" aria-current={isTodayActive ? 'page' : undefined}>
-                  <span className="nav-room-mark"><SunHorizon className="nav-room-glyph" size={17} weight="light" aria-hidden="true" /></span>
-                  <span className="nav-room-word">{today.label}</span>
-                </Link>
-                <span className="nav-drawer-rule" aria-hidden="true" />
-              </>
-            )}
             {manageItems.map(item => {
               const isActive = here(item.path) || (item.children?.some(c => here(c.path)) ?? false);
               return (

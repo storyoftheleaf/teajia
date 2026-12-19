@@ -324,7 +324,11 @@ export function createSampleRepository(options: {
       snapshot.sampleSetTombstones,
     )) return { status: 'stale' };
     const active = store.getState().reconcileRemote(accountId, samples, sampleSets);
-    if (active && options.remote === undefined) await hydrateCompassEntries(accountId).catch(() => {});
+    // useCompassSync already hydrates Compass alongside boot. Only writes
+    // or a later standalone sync require another authoritative read.
+    if (active && options.remote === undefined && (!hydrateFirst || wroteRemote)) {
+      await hydrateCompassEntries(accountId).catch(() => {});
+    }
     return { status: active ? 'synced' : 'stale' };
   }
 

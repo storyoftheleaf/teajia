@@ -73,7 +73,7 @@ describe('actual Worker pricing and invoice refusal with synthetic SQLite', () =
       const sequence = db.sqlite.prepare("SELECT invoice_seq FROM accounts WHERE id='shop'").get();
       const response = await request(db, '/api/inquiries', payload());
       expect(response.status).toBe(400);
-      expect(await response.json()).toMatchObject({ error: 'Product price is unavailable' });
+      expect(await response.json()).toMatchObject({ error: expect.stringMatching(/^We cannot price .+ right now\./) });
       expect(effects(db)).toEqual(before);
       expect(db.sqlite.prepare("SELECT invoice_seq FROM accounts WHERE id='shop'").get()).toEqual(sequence);
       expect(fetch).not.toHaveBeenCalled();

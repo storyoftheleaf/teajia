@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import worker from '../src/index';
 import { SqliteD1, seedIdentity, signedToken } from './helpers/sqliteD1';
 
-// Teajia family, stage 3 (todo/plans/teajia-family.md): a page for anyone.
+// Teajia family, stage 3 (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/teajia-family.md): a page for anyone.
 // Driven through worker.fetch against a real SQLite database built from
 // worker/schema.sql.
 
@@ -72,6 +72,19 @@ function addMethod(db: SqliteD1, contributorId: string) {
 }
 
 describe('a page is made on the first share', () => {
+  it('names a new page by the first name when the share step says so, and never renames a page that exists (guest walk, C11)', async () => {
+    const { db, env } = setup();
+    const before = await (await call(env, MEMBER, '/api/family/teas/tea-a/mine')).json() as any;
+    expect(before.has_page).toBe(false);
+    const shared = await (await call(env, MEMBER, '/api/family/teas/tea-a/share', { method: 'PUT', body: { share_state: 'page', name_as: 'first' } })).json() as any;
+    expect(shared).toMatchObject({ page_id: 'mei', page_created: true });
+    expect(db.sqlite.prepare(`SELECT display_name FROM contributors WHERE user_id = 'member-one'`).get()).toEqual({ display_name: 'Mei' });
+    expect((await (await call(env, MEMBER, '/api/family/teas/tea-a/mine')).json() as any).has_page).toBe(true);
+    // A later share with the other choice leaves the name as it is.
+    await call(env, MEMBER, '/api/family/teas/tea-a/share', { method: 'PUT', body: { share_state: 'page', name_as: 'full' } });
+    expect(db.sqlite.prepare(`SELECT display_name FROM contributors WHERE user_id = 'member-one'`).get()).toEqual({ display_name: 'Mei' });
+  });
+
   it('makes a live family page the first time a member shares, with no review', async () => {
     const { env, db } = setup();
     expect(pageOf(db, 'member-one')).toBeUndefined();

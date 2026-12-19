@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:59:09.454Z",
+  "composedAt": "2026-12-16T15:34:26.134Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,24 +11,32 @@
     "form": "Cake",
     "year": "1980s",
     "origin": "Yiwu, Yunnan, China",
-    "stockGrams": null,
-    "pricePerGramUsd": null,
-    "tags": []
+    "stockGrams": 700,
+    "pricePerGramUsd": 0.52,
+    "tags": [
+      "light honey",
+      "floral earth",
+      "smooth sweetness",
+      "gentle camphor"
+    ]
   },
   "entry": {
     "productId": "1db0a71d-7259-4333-a5b3-985dbe546eb7",
     "paragraphs": [
       {
         "layer": "place",
-        "text": "This cake's leaf comes from [Yiwu](greater-yiwu:where-it-is), in the north of Mengla County in Xishuangbanna, east of the Lancang River. It is one of the old Six Famous Tea Mountains, and its town has long been where tea from the surrounding villages is gathered and processed."
-      },
-      {
-        "layer": "age",
-        "text": "The cake dates from the 1980s. At about forty-one years, it sits well inside what the trade counts as [aged ripe pu’er](shou:age-aged). The leaf keeps changing slowly with the air and moisture around it, so how it was kept matters as much as how long."
+        "label": "The place",
+        "text": "This ripe cake was made in the 1980s from leaf of [Yiwu](greater-yiwu:where-it-is), in the north of Mengla County, the eastern county of Xishuangbanna in southern Yunnan. Yiwu sits on the east side of the Lancang River, the upper Mekong, and it is one of the old Six Famous Tea Mountains. Yiwu town has long been where tea from the villages around it is gathered and made, and some of those villages, such as Mahei, Mansa and Luoshuidong, still have old trees growing."
       },
       {
         "layer": "type",
-        "text": "The leaf was made into [ripe pu’er](shou:definition). It was heaped warm and damp so that it could be drunk soon after making instead of after years of waiting, then pressed into a cake. Yunnan's factories first brought [wet piling](shou:wet-piling) into production in 1973, so this tea comes from the method's first two decades."
+        "label": "The making",
+        "text": "The leaf was made into [ripe pu'er](shou:definition), fermented in a warm, damp pile before it was pressed. The pile was developed to give, in weeks, the dark cup that drinkers in Hong Kong and Guangdong knew from raw pu'er kept for years. A cake from the 1980s was made in the style's first two decades. In the pile, sun-dried leaf is [wetted and heaped](shou:wet-piling) so that heat, moisture and microbes work on it, covered to keep in the heat the microbes make, turned about once a week and kept below about 65°C so the leaf does not char."
+      },
+      {
+        "layer": "age",
+        "label": "The years",
+        "text": "At about forty years, this cake is far past the ten years after which the trade counts a ripe pu'er as [aged](shou:age-aged). The leaf keeps changing slowly with the air and moisture around it, so where a ripe pu'er spends its years shapes it as much as how many there are."
       }
     ],
     "notice": {
@@ -37,6 +45,8 @@
       "text": "A smooth, deep cup with woody, date-like or medicinal notes, which the trade calls aged aroma."
     },
     "missing": [
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -47,11 +57,11 @@
       "rev": 1
     },
     {
-      "claimId": "shou:age-aged",
+      "claimId": "shou:definition",
       "rev": 1
     },
     {
-      "claimId": "shou:definition",
+      "claimId": "shou:piling-1973",
       "rev": 1
     },
     {
@@ -59,11 +69,21 @@
       "rev": 2
     },
     {
+      "claimId": "shou:age-aged",
+      "rev": 1
+    },
+    {
       "claimId": "shou:notice-aged",
       "rev": 1
     }
   ],
   "problems": [],
-  "unsupported": [],
-  "approvedAt": "2026-11-27T04:17:16.997Z"
+  "unsupported": [
+    {
+      "sentence": "Yunnan learned it late: a team of seven from the Kunming, Menghai and Xiaguan factories went to Guangzhou to study wet piling in 1973...",
+      "words": "Yunnan learned it late",
+      "why": "No claim calls Yunnan's adoption late; the claims give dates (Guangdong from 1959, Xiaguan steam method 1958, Yunnan team 1973) but not that judgement."
+    }
+  ],
+  "approvedAt": "2026-12-16T15:34:47.061Z"
 }

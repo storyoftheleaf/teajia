@@ -1,5 +1,5 @@
 // The host's private guest book (Launch 2, slice H9:
-// todo/plans/guests-and-tea-masters-launch-2-run.md, "Sol, H9").
+// https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md, "Sol, H9").
 //
 // One private line per guest, kept by the table's host and read by that host
 // alone. It is never joined into a guest's page, a public or recap answer, an

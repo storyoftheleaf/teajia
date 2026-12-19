@@ -2,7 +2,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import type { InventoryItem } from '../../types';
-import { TeaLedger, TeaLedgerRow } from './TeaLedger';
+import { TeaLedger, TeaLedgerRow, splitOrigin } from './TeaLedger';
 import { TeaWeighControl, startingIndex, weighOptions } from './TeaWeighControl';
 
 vi.mock('../../context/ThemeContext', () => ({
@@ -55,10 +55,10 @@ describe('TeaLedger year favorite control', () => {
   it('keeps an unknown year usable and renders the complete, wrapping title', () => {
     const html = renderLedger(item());
 
-    expect(html).toContain('aria-label="Save A Very Long Tea Name That Must Wrap Without Being Cut Off"');
+    expect(html).toContain('aria-label="Keep A Very Long Tea Name That Must Wrap Without Being Cut Off"');
     expect(html).toContain('aria-pressed="false"');
-    expect(html).toContain('title="Save tea"');
-    expect(html).toContain('>Save</span>');
+    expect(html).toContain('title="Keep this tea"');
+    expect(html).toContain('>Keep</span>');
     expect(html).toContain('>Oolong</span>');
     expect(html).toContain('A Very Long Tea Name That Must Wrap Without Being Cut Off');
     expect(html).not.toContain('line-clamp-2');
@@ -79,10 +79,10 @@ describe('TeaLedger year favorite control', () => {
   it('keeps the year visible when saved, with no owner Edit on the list (it lives on the tea page)', () => {
     const html = renderLedger(item({ year: '1998' }));
 
-    expect(html).toContain('aria-label="Unsave A Very Long Tea Name That Must Wrap Without Being Cut Off"');
+    expect(html).toContain('aria-label="Stop keeping A Very Long Tea Name That Must Wrap Without Being Cut Off"');
     expect(html).toContain('aria-pressed="true"');
-    expect(html).toContain('title="Saved. Click to unsave"');
-    expect(html).toContain('Saved</span>');
+    expect(html).toContain('title="Kept. Click to stop keeping"');
+    expect(html).toContain('Kept</span>');
     expect(html).toContain('1998');
     expect(html).not.toContain('aria-label="Edit ');
     expect(html).not.toContain('line-clamp-2');
@@ -145,5 +145,126 @@ describe('catalogue quantity chooser', () => {
     p.groups[0].items = [{ ...chooserItem, stock_g: 0 }];
     const html = renderToStaticMarkup(<TeaLedger {...p} />);
     expect(html).not.toContain('Choose amount for');
+  });
+});
+
+describe('a place nobody recorded', () => {
+  it('reads the stored word Unknown as no place at all', () => {
+    expect(splitOrigin('Unknown')).toEqual({ near: '', mid: '' });
+    expect(splitOrigin('Jingdezhen, Unknown')).toEqual({ near: 'Jingdezhen', mid: '' });
+    expect(splitOrigin('Wuyi Mountains, Fujian, China')).toEqual({ near: 'Wuyi Mountains', mid: 'Fujian' });
+  });
+  it('prints nothing for it on a shop row', () => {
+    expect(renderLedger(item({ origin: 'Unknown' }))).not.toContain('Unknown');
+  });
+});
+
+describe('TeaLedger as the shop list (Adrian, 2026-12-19)', () => {
+  const shopLedger = (products: InventoryItem[], inOrder?: string) => renderToStaticMarkup(
+    <TeaLedger
+      groups={[{ type: 'Oolong', items: products }, { type: 'Red', items: [item({ id: 'red-1', name: 'Red One', type: 'Red' })] }]}
+      activeType="All"
+      specialFilter="None"
+      tastingCounts={new Map()}
+      priceWeight={50}
+      formatPrice={price => `$${price.toFixed(2)}`}
+      favoriteIds={new Set()}
+      onToggleFavorite={() => {}}
+      onOpenProduct={() => {}}
+      onAddToCart={() => {}}
+      onChooseAmount={() => {}}
+      shopList
+      inOrderFor={product => (inOrder && product.id === 'tea-1' ? inOrder : null)}
+      onEnd={{ label: 'Teaware for pouring them', go: () => {} }}
+    />,
+  );
+
+  it('jumps between types, counts in words, joins a type in one tray and closes the list', () => {
+    const html = shopLedger([item(), item({ id: 'tea-2', name: 'Second' })]);
+    expect(html).toContain('aria-label="Tea types"');
+    expect(html).toContain('href="#shop-type-oolong"');
+    expect(html).toContain('id="shop-type-oolong"');
+    expect(html).toContain('2 teas');
+    expect(html).toContain('1 tea<');
+    expect(html.match(/tea-ledger-tray/g)).toHaveLength(2);
+    expect(html).toContain('That is all 3 teas');
+    expect(html).toContain('Teaware for pouring them');
+  });
+
+  it('leaves the tile to the year: no kind word under a heading that already names it', () => {
+    const html = shopLedger([item()]);
+    expect(html).not.toContain('tea-save-tile-word');
+    expect(html).toContain('tea-save-tile-bare');
+    expect(shopLedger([item({ year: '2009' })])).toContain('>2009</span>');
+  });
+
+  it('says a tea is already in the order and its Add reads Add more', () => {
+    const html = shopLedger([item()], 'In your order · 50g');
+    expect(html).toContain('In your order · 50g');
+    expect(html).toContain('>Add more<');
+  });
+
+  it('names the last of the stock where one amount is all that is left', () => {
+    expect(shopLedger([item({ stock_g: 10 })])).toContain('Last 10g');
+  });
+
+  it('skips a sentence that only repeats the place and keeps the next one', () => {
+    const wide = item({ terroir: 'Wuyi Mountains, Fujian province. The rocky cliffs hold the roots.' } as Partial<InventoryItem>);
+    const html = shopLedger([wide]);
+    expect(html).not.toContain('Fujian province.');
+    expect(html).toContain('The rocky cliffs hold the roots.');
+  });
+});
+
+describe('TeaLedger as squares (Adrian, 2026-12-19: one price, Add opens the amount list)', () => {
+  const squares = (tea: InventoryItem, onChooseAmount = () => {}) => renderToStaticMarkup(
+    <TeaLedger
+      groups={[{ type: tea.type, items: [tea] }]}
+      activeType="All"
+      specialFilter="None"
+      tastingCounts={new Map()}
+      priceWeight={50}
+      formatPrice={price => `$${price.toFixed(2)}`}
+      favoriteIds={new Set()}
+      onToggleFavorite={() => {}}
+      onOpenProduct={() => {}}
+      onAddToCart={() => {}}
+      onChooseAmount={onChooseAmount}
+      shopList
+      view={{ current: 'squares', set: () => {} }}
+    />,
+  );
+
+  it('prices a cake as the whole cake', () => {
+    const html = squares(item({ name: 'Ya Bao', form: 'Cake', pieceWeightG: 150, stock_g: 600 } as Partial<InventoryItem>));
+    expect(html).toContain('Cake · 150g');
+    expect(html).toContain('aria-haspopup="dialog"');
+  });
+
+  it('keeps Add, Keep and the style word in every square', () => {
+    const html = renderToStaticMarkup(
+      <TeaLedger
+        groups={[{ type: 'Oolong', items: [item({ name: 'Amitabha Rougui' })] }]}
+        activeType="All"
+        specialFilter="None"
+        tastingCounts={new Map()}
+        priceWeight={50}
+        formatPrice={price => `$${price.toFixed(2)}`}
+        favoriteIds={new Set()}
+        onToggleFavorite={() => {}}
+        onOpenProduct={() => {}}
+        onAddToCart={() => {}}
+        onChooseAmount={() => {}}
+        shopList
+        view={{ current: 'squares', set: () => {} }}
+      />,
+    );
+    expect(html).toContain('data-tea-square');
+    expect(html).not.toContain('tea-ledger-tray');
+    expect(html).toContain('Yancha');
+    expect(html).toMatch(/aria-label="Add Amitabha Rougui: choose an amount"/);
+    expect(html).toContain('50g');
+    expect(html).toContain('Keep');
+    expect(html).toMatch(/aria-pressed="true"[^>]*>Squares/);
   });
 });

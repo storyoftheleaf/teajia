@@ -28,13 +28,20 @@ import { CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL } from './sessionHost';
 
 export const SPACE_LINE_MAX = 160;
 export const SPACE_ANSWER_MAX = 600;
+/** What a guest should know before coming: one quiet line. */
+export const SPACE_BEFORE_MAX = 200;
 export const SPACE_PHOTOS_MAX = 8;
 export const SPACE_KEEPER_MAX = 80;
 export const SPACE_LINKS_MAX = 3;
 const MEDIA_ORIGIN = 'https://media.teajia.co/';
 const SITE_PHOTO = /^\/photos\/tea-spaces\/[a-z0-9-]+\.(webp|jpg|jpeg|png|mp4|webm)$/;
 
-export type TeaSpaceWords = { line: string | null; room: string | null; table: string | null; pour: string | null };
+/**
+ * `before` is what is always true for a guest arriving (shoes off, no scent):
+ * the one thing about pouring that belongs to the space, not to each sit
+ * (Adrian, 2026-12-15).
+ */
+export type TeaSpaceWords = { line: string | null; room: string | null; table: string | null; pour: string | null; before: string | null };
 export type TeaSpacePage = TeaSpaceWords & {
   photos: string[];
   /** The house this space belongs to, when it is a house of its own ("Intaaya"), and its own links. */
@@ -87,7 +94,7 @@ function photosOf(value: unknown): string[] {
 }
 
 type Row = {
-  line: string | null; room: string | null; table_words: string | null; pour: string | null; photos: string | null;
+  line: string | null; room: string | null; table_words: string | null; pour: string | null; before_words: string | null; photos: string | null;
   keeper: string | null; keeper_links: string | null; teajia: string | null;
 };
 const pageOf = (row: Row | null | undefined): TeaSpacePage => ({
@@ -95,12 +102,13 @@ const pageOf = (row: Row | null | undefined): TeaSpacePage => ({
   room: clean(row?.room) || null,
   table: clean(row?.table_words) || null,
   pour: clean(row?.pour) || null,
+  before: clean(row?.before_words) || null,
   photos: photosOf(row?.photos),
   keeper: clean(row?.keeper) || null,
   keeper_links: photosOf(row?.keeper_links).map(keeperLink).filter((url): url is string => url !== null),
   teajia: clean(row?.teajia) || null,
 });
-const PAGE_COLUMNS = 'line, room, table_words, pour, photos, keeper, keeper_links, teajia';
+const PAGE_COLUMNS = 'line, room, table_words, pour, before_words, photos, keeper, keeper_links, teajia';
 
 async function ownSpace(db: D1Database, accountId: string, placeId: string): Promise<boolean> {
   const row = await db.prepare('SELECT id FROM saved_locations WHERE id = ? AND account_id = ? AND is_host_table = 1')
@@ -123,7 +131,7 @@ export function readSpacePageInput(
   const next: TeaSpacePage = { ...current };
   if (body?.teajia !== undefined && !siteOwn) return refuse('tea_space_teajia', 'Only Teajia writes what Teajia brought.', 403);
   const words: Array<[keyof TeaSpaceWords | 'keeper' | 'teajia', number]> = [
-    ['line', SPACE_LINE_MAX], ['room', SPACE_ANSWER_MAX], ['table', SPACE_ANSWER_MAX], ['pour', SPACE_ANSWER_MAX],
+    ['line', SPACE_LINE_MAX], ['room', SPACE_ANSWER_MAX], ['table', SPACE_ANSWER_MAX], ['pour', SPACE_ANSWER_MAX], ['before', SPACE_BEFORE_MAX],
     ['keeper', SPACE_KEEPER_MAX], ['teajia', SPACE_ANSWER_MAX],
   ];
   for (const [field, max] of words) {
@@ -155,19 +163,19 @@ export function readSpacePageInput(
 /** Save a space's page as given. */
 export async function saveSpacePage(db: D1Database, accountId: string, placeId: string, page: TeaSpacePage): Promise<TeaSpacePage> {
   await db.prepare(
-    `INSERT INTO tea_space_pages (place_id, account_id, line, room, table_words, pour, photos, keeper, keeper_links, teajia, updated_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
+    `INSERT INTO tea_space_pages (place_id, account_id, line, room, table_words, pour, before_words, photos, keeper, keeper_links, teajia, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))
      ON CONFLICT(place_id) DO UPDATE SET line = excluded.line, room = excluded.room, table_words = excluded.table_words,
-       pour = excluded.pour, photos = excluded.photos, keeper = excluded.keeper, keeper_links = excluded.keeper_links,
+       pour = excluded.pour, before_words = excluded.before_words, photos = excluded.photos, keeper = excluded.keeper, keeper_links = excluded.keeper_links,
        teajia = excluded.teajia, updated_at = excluded.updated_at
      WHERE tea_space_pages.account_id = excluded.account_id`,
-  ).bind(placeId, accountId, page.line, page.room, page.table, page.pour, JSON.stringify(page.photos),
+  ).bind(placeId, accountId, page.line, page.room, page.table, page.pour, page.before, JSON.stringify(page.photos),
     page.keeper, JSON.stringify(page.keeper_links), page.teajia).run();
   return page;
 }
 
 const PUBLIC_SPACES_SQL = `
-  SELECT sl.id, sl.name, sl.area_hint, p.line, p.room, p.table_words, p.pour, p.photos, p.keeper, p.keeper_links, p.teajia,
+  SELECT sl.id, sl.name, sl.area_hint, p.line, p.room, p.table_words, p.pour, p.before_words, p.photos, p.keeper, p.keeper_links, p.teajia,
          (SELECT u.platform_role FROM users u WHERE u.id = a.personal_inventory_user_id) AS owner_role,
          (SELECT c.display_name FROM contributors c WHERE c.user_id = a.personal_inventory_user_id
              AND ${CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL} ORDER BY c.id LIMIT 1) AS host_name,

@@ -7,7 +7,7 @@ import { REPO_ROOT } from './sourceFiles.testkit';
 //
 // Library Waiting, the Manage Today page and the agent's whats_waiting each
 // used to decide for themselves what a tea still needed, so one tea got
-// different answers (todo/plans/curate-waiting-consolidation.md). Now each
+// different answers (https://github.com/storyoftheleaf/teajia/blob/50123511214471a5b13cdd1550418893f7d5db92/todo/plans/curate-waiting-consolidation.md). Now each
 // reads the one rule. Today's own list ("Teas waiting on an answer",
 // teaQuestions) is gone; a second rule for a tea's next step must not return.
 

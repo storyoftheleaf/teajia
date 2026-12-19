@@ -2,12 +2,12 @@
   "meta": {
     "name": "Teajia Tea Wisdom Base",
     "version": "1.0.0",
-    "generatedAt": "2026-12-03",
+    "generatedAt": "2026-12-15",
     "license": "CC BY 4.0, see LICENSE.txt",
     "homepage": "https://teajia.com",
     "contact": "hello@teajia.com",
     "counts": {
-      "cultivars": 80,
+      "cultivars": 81,
       "regions": 185,
       "teaVarieties": 316,
       "producers": 10,
@@ -1068,7 +1068,7 @@
       "id": "phoenix-mountain",
       "name": "Phoenix Mountain",
       "country": "China",
-      "province": null,
+      "province": "Guangdong",
       "altitude": null,
       "climate": null
     },
@@ -2537,6 +2537,27 @@
         "flavor": "Aromatic, slightly spicy, with a unique floral sweetness.",
         "mouthfeel_liquor": "Smooth and medium-bodied with a very fragrant and lasting finish. The liquor is often a deeper golden-yellow."
       },
+      "authorshipRung": "drafted"
+    },
+    {
+      "id": "jilong-kan",
+      "name": "Jilong Kan",
+      "chineseName": "鸡笼刊",
+      "altNames": [],
+      "originCountry": "China",
+      "originRegion": "Phoenix Mountain (Guangdong)",
+      "developedYear": null,
+      "parentage": null,
+      "description": "'Chicken Coop'. A Phoenix Dancong line named, as many are, for the shape of its tree, said to look like a chicken coop. Chaozhou's own tea standard (T/CZTTBZ 002-2021) gives Jilong Kan Zhi Lan Xiang as its example of this kind of name: the tree's shape, then the aroma type, here Zhi Lan Xiang, orchid.",
+      "plantType": null,
+      "environment": null,
+      "processing": null,
+      "oxidation": null,
+      "roasting": null,
+      "versatility": null,
+      "distribution": null,
+      "expressions": null,
+      "sensory": null,
       "authorshipRung": "drafted"
     },
     {
@@ -7801,6 +7822,9 @@
         "Huang ye",
         "Huangye",
         "荒野",
+        "Ye fang",
+        "Yefang",
+        "野放",
         "Wild-grown"
       ],
       "appliesToTypes": [],
@@ -7881,7 +7905,6 @@
       "form": "Loose",
       "region": "Yunnan",
       "country": "China",
-      "vendor": "HangJia",
       "provenance": "undisclosed",
       "tradition": "Chinese private-collection naming",
       "description": "This tea arrived already named by the private mainland-China collection that stored it. The province is known but the mountain, village and vintage are unrecorded; the name marks what the tea meant to the collector who kept it, not a growing origin."
@@ -7895,7 +7918,6 @@
       "form": "Brick",
       "region": "Yunnan",
       "country": "China",
-      "vendor": "HangJia",
       "provenance": "undisclosed",
       "tradition": "undocumented export or trade-route naming",
       "description": "Named for a possible French-market, French Indochina export, or French storage history that is not documented. Production is placed in Yunnan, but the route the tea traveled, its mountain, village and vintage are unrecorded."
@@ -7910,7 +7932,6 @@
       "type": "Oolong",
       "form": "Loose",
       "country": "China",
-      "vendor": "HangJia",
       "provenance": "undisclosed",
       "tradition": "Chinese private-collection naming",
       "description": "Galaxy (Yin He) means silver river, the Chinese name for the Milky Way, a cosmic name given to an oolong whose terroir and vintage are unrecorded; only the country of production is stated."
@@ -7924,7 +7945,6 @@
       "form": "Loose",
       "region": "Yunnan",
       "country": "China",
-      "vendor": "HangJia",
       "provenance": "undisclosed",
       "tradition": "Chinese private-collection naming",
       "description": "Named for a quality the collector found in the cup beyond ordinary flavor. Mountain, village and vintage are unrecorded."
@@ -7960,7 +7980,6 @@
       "form": "Loose",
       "region": "Yunnan",
       "country": "China",
-      "vendor": "HangJia",
       "provenance": "undisclosed",
       "tradition": "Chinese private-collection naming",
       "description": "Carries a Buddhist-resonant name chosen by whoever stored it. Mountain, village and vintage are unrecorded."
@@ -7976,7 +7995,6 @@
       "form": "Loose",
       "region": "Yunnan",
       "country": "China",
-      "vendor": "HangJia",
       "provenance": "undisclosed",
       "tradition": "Chinese private-collection naming",
       "description": "Qi yuan carries the sense of a destined, unexpected encounter. The collector who stored it named it for the circumstance of finding it, not for its origin, which is unrecorded beyond the Yunnan province."
@@ -8004,7 +8022,6 @@
       "form": "Loose",
       "region": "Yunnan",
       "country": "China",
-      "vendor": "HangJia",
       "provenance": "undisclosed",
       "tradition": "Chinese private-collection naming, paired naming",
       "description": "The younger half of a paired new and old naming with Old Rainbow, from the same undocumented source. Mountain, village and vintage are unrecorded."
@@ -8018,7 +8035,6 @@
       "form": "Loose",
       "region": "Yunnan",
       "country": "China",
-      "vendor": "HangJia",
       "provenance": "undisclosed",
       "tradition": "Chinese private-collection naming, paired naming",
       "description": "The aged half of the Rainbow pair, from the same source as New Rainbow. Mountain, village and vintage are unrecorded."
@@ -8030,7 +8046,6 @@
       "type": "Oolong",
       "form": "Loose",
       "country": "China",
-      "vendor": "HangJia",
       "provenance": "undisclosed",
       "tradition": "anonymous or packaging-only naming",
       "description": "Known only by the orange box it arrived in. No Chinese name, cultivar, origin or vintage is recorded; the tea's sole identity is its container and the word master printed on it."
@@ -8044,7 +8059,6 @@
       "form": "Loose",
       "region": "Yunnan",
       "country": "China",
-      "vendor": "HangJia",
       "provenance": "undisclosed",
       "tradition": "Chinese private-collection naming",
       "description": "A bold personal name within the same private collection as Courage, Wisdom and Mercy. Mountain, village and vintage are unrecorded."
@@ -8071,7 +8085,6 @@
       "form": "Cake",
       "region": "Yunnan",
       "country": "China",
-      "vendor": "HangJia",
       "provenance": "undisclosed",
       "tradition": "Chinese private-collection naming",
       "description": "Whether the name refers to a brand, a maker's tribute, or a quality grade is undocumented. Mountain, village and vintage are unrecorded beyond the Yunnan province."
@@ -8085,7 +8098,6 @@
       "form": "Loose",
       "region": "Yunnan",
       "country": "China",
-      "vendor": "HangJia",
       "provenance": "undisclosed",
       "tradition": "Chinese private-collection naming",
       "description": "The most direct of the personal names in this private collection, given by whoever stored and kept this sheng. Mountain, village and vintage are unrecorded."
@@ -8099,7 +8111,6 @@
       "form": "Loose",
       "region": "Yunnan",
       "country": "China",
-      "vendor": "HangJia",
       "provenance": "undisclosed",
       "tradition": "Chinese private-collection naming",
       "description": "Carries the True Love name as a younger shou companion to the sheng of the same name. The write-up treats the two as likely connected in source, but that link, along with mountain, village and vintage, is undocumented."
@@ -8112,7 +8123,6 @@
       "type": "Oolong",
       "form": "Loose",
       "country": "China",
-      "vendor": "HangJia",
       "provenance": "undisclosed",
       "tradition": "Chinese private-collection naming",
       "description": "An oolong named for the impression it made on whoever kept it. Terroir, cultivar and vintage are entirely unrecorded; only the country of production is stated."
@@ -8126,7 +8136,6 @@
       "form": "Loose",
       "region": "Yunnan",
       "country": "China",
-      "vendor": "HangJia",
       "provenance": "undisclosed",
       "tradition": "Chinese private-collection naming",
       "description": "Named by the collector who stored it for a quality the tea seemed to carry beyond flavor. Origin beyond the Yunnan province and vintage are unrecorded."
@@ -8159,7 +8168,6 @@
       "form": "Cake",
       "region": "Yunnan",
       "country": "China",
-      "vendor": "Yunan Fam",
       "provenance": "partial",
       "tradition": "Chinese proverbial tea-naming (an aging-potential aphorism used across pu-erh and white tea culture)",
       "description": "A phrase used across Chinese tea culture meaning the older, the more fragrant, applied here as the tea's name to signal it was made and stored with long aging in mind. The exact garden and vintage are unrecorded."
@@ -8175,7 +8183,6 @@
       "form": "Cake",
       "region": "Yunnan",
       "country": "China",
-      "vendor": "Yunan Fam",
       "provenance": "partial",
       "tradition": "Chinese poetic tea-naming (named for the feeling of origin rather than a technical specification)",
       "description": "Named for the high-altitude, mist-shrouded forests it evokes rather than a specific garden. The write-up describes this as the Chinese tradition of naming a tea for the feeling of its origin; the exact garden and vintage are unrecorded."

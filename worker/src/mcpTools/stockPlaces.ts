@@ -16,6 +16,7 @@ import {
   createStockPlace, describeSplit, findPlace, isRefusal, listStockPlaces, moveBetween, namePlace, readProductStock,
   readStockSplit, saveProductSplit, updateStockPlace, type PlaceRef,
 } from '../stockPlaces';
+import { HOLDING_REGIONS, shipRegion } from '../../../shared/shipRegions';
 import type { ToolAuth, ToolDefinition, ToolEnv, ToolModule } from './registry';
 import { consumeTicket, INVALID_TICKET, issueTicket, previewEnvelope, type TicketPayload } from './tickets';
 
@@ -35,6 +36,8 @@ interface SavePlaceTicket extends TicketPayload {
   name: string;
   position: number;
   archive: boolean;
+  /** undefined keeps it; null clears it. */
+  region?: string | null;
 }
 
 const NOT_PLACED = new Set(['not placed', 'not placed yet', 'unplaced', 'none', '']);
@@ -47,11 +50,11 @@ const isNotPlaced = (v: unknown) => v === undefined || v === null || (typeof v =
 async function toolListStockPlaces(env: ToolEnv, auth: ToolAuth, args: any): Promise<unknown> {
   const places = await listStockPlaces(env.DB, auth.accountId);
   const productId = text(args?.product_id, 80);
-  if (!productId) return { places: places.map(place => ({ id: place.id, name: place.name })) };
+  if (!productId) return { places: places.map(place => ({ id: place.id, name: place.name, region: place.region ?? null })) };
   const stock = await readProductStock(env.DB, auth.accountId, productId);
   if (!stock) return { error: 'not_found', message: 'No tea with that id in this shop. Find it with search_tea.' };
   const split = await readStockSplit(env.DB, auth.accountId, productId, stock.total, places);
-  return { places: places.map(place => ({ id: place.id, name: place.name })), product: { id: productId, name: stock.name }, stock_places: describeSplit(split, stock.unit) };
+  return { places: places.map(place => ({ id: place.id, name: place.name, region: place.region ?? null })), product: { id: productId, name: stock.name }, stock_places: describeSplit(split, stock.unit) };
 }
 
 async function toolMoveStockBetweenPlaces(env: ToolEnv, auth: ToolAuth, args: any): Promise<unknown> {
@@ -119,13 +122,20 @@ async function toolSaveStockPlace(env: ToolEnv, auth: ToolAuth, args: any): Prom
   if (confirm) {
     const t = await consumeTicket<SavePlaceTicket, 'save_stock_place'>(env, confirm, 'save_stock_place', auth);
     if (!t) return INVALID_TICKET;
-    const result = await updateStockPlace(env.DB, auth.accountId, t.placeId, t.archive ? { archived: true } : { name: t.name, position: t.position });
+    const result = await updateStockPlace(env.DB, auth.accountId, t.placeId, t.archive ? { archived: true } : { name: t.name, position: t.position, region: t.region });
     if (result.status >= 400) return { error: 'save_refused', message: String((result.value as any).error) };
     return { committed: true, action: 'save_stock_place', ...result.value };
   }
   const places = await listStockPlaces(env.DB, auth.accountId);
   const place = findPlace(places, args?.place);
   if (!place) return { error: 'unknown_place', message: 'Name one of the shop\'s places (list_stock_places). A new place is made by moving or counting stock there.' };
+  let region: string | null | undefined;
+  if (args?.region !== undefined) {
+    const found = args.region === null || args.region === '' ? null : shipRegion(args.region);
+    if (found === null && args.region !== null && args.region !== '') return { error: 'unknown_region', message: `region is one of ${HOLDING_REGIONS.map(r => r.id).join(', ')}, or empty to clear it.` };
+    if (found && !found.holds) return { error: 'unknown_region', message: `Tea is not kept in ${found.name}. region is one of ${HOLDING_REGIONS.map(r => r.id).join(', ')}.` };
+    region = found ? found.id : null;
+  }
   const archive = args?.retire === true;
   const name = text(args?.rename_to, 60) ?? place.name;
   const position = args?.position === undefined ? place.position : Number(args.position);
@@ -135,12 +145,12 @@ async function toolSaveStockPlace(env: ToolEnv, auth: ToolAuth, args: any): Prom
     const rows = await env.DB.prepare('SELECT COUNT(*) AS n FROM product_stock_places WHERE account_id = ? AND place_id = ? AND amount > 0').bind(auth.accountId, place.id).first<{ n: number }>();
     held = Number(rows?.n ?? 0);
   }
-  const token = await issueTicket<SavePlaceTicket>(env, { kind: 'save_stock_place', accountId: auth.accountId, placeId: place.id, name, position, archive }, auth.tokenId);
+  const token = await issueTicket<SavePlaceTicket>(env, { kind: 'save_stock_place', accountId: auth.accountId, placeId: place.id, name, position, archive, region }, auth.tokenId);
   return previewEnvelope({
     action: 'save_stock_place',
     read_back: archive
       ? `Retire ${place.name}.${held ? ` ${held} tea${held === 1 ? '' : 's'} kept there will read as not placed yet; their totals do not change.` : ''}`
-      : `${name !== place.name ? `Rename ${place.name} to ${name}` : `Keep ${place.name}`}${position !== place.position ? `, listed at position ${position}` : ''}.`,
+      : `${name !== place.name ? `Rename ${place.name} to ${name}` : `Keep ${place.name}`}${position !== place.position ? `, listed at position ${position}` : ''}${region !== undefined && region !== (place.region ?? null) ? (region ? `, kept in ${shipRegion(region)!.name}` : ', where it is not said') : ''}.`,
     place: { id: place.id, name: place.name },
   }, token);
 }
@@ -178,13 +188,14 @@ const defs: ToolDefinition[] = [
   {
     name: 'save_stock_place',
     scope: 'stock:write',
-    description: 'Rename a storage place, change its place in the shop\'s order (0 is first; sales that name no place come off the first place once stock not placed yet runs out), or retire it (its stock then reads as not placed yet; no total changes). Two steps: preview, then confirm after Adrian said yes.',
+    description: 'Rename a storage place, say where in the world it is (region: bali, australia, china, hongkong or taiwan; it names the shipping lanes that leave it), change its place in the shop\'s order (0 is first; sales that name no place come off the first place once stock not placed yet runs out), or retire it (its stock then reads as not placed yet; no total changes). Two steps: preview, then confirm after Adrian said yes.',
     inputSchema: {
       type: 'object',
       properties: {
         place: { type: 'string', description: 'The place\'s current name or id.' },
         rename_to: { type: 'string' },
         position: { type: 'integer', minimum: 0 },
+        region: { type: 'string', description: 'Where the place is: bali, australia, china, hongkong or taiwan. Empty clears it.' },
         retire: { type: 'boolean' },
         confirm: { type: 'string' },
       },

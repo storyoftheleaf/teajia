@@ -61,7 +61,7 @@ describe('the tea spaces page', () => {
     const page = await send('/api/tea-spaces');
     const text = await page.clone().text();
     expect((await page.json()).spaces).toEqual([
-      { id: 'garden', name: 'The garden room', area: 'Ubud, near the market', line: null, room: null, table: null, pour: null, photos: [],
+      { id: 'garden', name: 'The garden room', area: 'Ubud, near the market', line: null, room: null, table: null, pour: null, before: null, photos: [],
         keeper: null, keeper_links: [], teajia: null, served_by: { name: 'Mei Lin', slug: 'mei-lin' } },
     ]);
     for (const secret of ['Jalan', 'maps.example', 'by the river', 'The tea room', 'Not Yet House']) {
@@ -91,7 +91,7 @@ describe('the tea spaces page', () => {
   it('a space’s own page: words and photographs by its owner, shown only once turned on, its area but never the point', async () => {
     const write = await send('/api/me/your-table/garden/page', { method: 'PUT', user: 'mei', body: {
       line: 'A low table by a window onto the garden.', room: 'Plaster walls, one scroll.', table: 'Old elm.', pour: 'Gongfu, slowly.',
-      photos: ['/photos/tea-spaces/hall-arch.webp'], shown: true,
+      before: 'Shoes off at the door, no scent please.', photos: ['/photos/tea-spaces/hall-arch.webp'], shown: true,
     } });
     expect(write.status, await write.clone().text()).toBe(200);
     expect(await write.json()).toMatchObject({ shown: true, name: 'The garden room', area: 'Ubud, near the market', page: { line: 'A low table by a window onto the garden.', photos: ['/photos/tea-spaces/hall-arch.webp'] } });
@@ -100,7 +100,7 @@ describe('the tea spaces page', () => {
     const text = await one.clone().text();
     expect((await one.json()).space).toEqual({
       id: 'garden', name: 'The garden room', area: 'Ubud, near the market', line: 'A low table by a window onto the garden.', room: 'Plaster walls, one scroll.',
-      table: 'Old elm.', pour: 'Gongfu, slowly.', photos: ['/photos/tea-spaces/hall-arch.webp'],
+      table: 'Old elm.', pour: 'Gongfu, slowly.', before: 'Shoes off at the door, no scent please.', photos: ['/photos/tea-spaces/hall-arch.webp'],
       keeper: null, keeper_links: [], teajia: null, served_by: { name: 'Mei Lin', slug: 'mei-lin' },
     });
     for (const secret of ['Jalan', 'maps.example']) expect(text).not.toContain(secret);

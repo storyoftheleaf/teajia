@@ -29,8 +29,6 @@ test('mobile tasting capsule keeps all sections reachable and preserves storage 
   await expect(page.getByRole('button', { name: 'Musty', exact: true })).toHaveAttribute('aria-pressed', 'true');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await nav.getByRole('button', { name: 'Leave tasting' }).click();
-  await expect(page.getByRole('button', { name: 'Save and close', exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Save and close', exact: true }).click();
   await expect(nav).toBeHidden();
   await expect.poll(() => page.evaluate(async () => {
     // @ts-expect-error Vite exposes source modules in the local browser fixture.

@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-25T15:47:42.299Z",
+  "composedAt": "2026-12-16T15:34:26.147Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": 2006,
     "origin": "Lincang, Yunnan, China",
     "stockGrams": 650,
-    "pricePerGramUsd": 0.8,
+    "pricePerGramUsd": 0.77,
     "tags": [
       "distinct bitterness",
       "wild berry",
@@ -25,11 +25,18 @@
     "paragraphs": [
       {
         "layer": "lot",
-        "text": "A cake of purple-leaf tea from Lincang, in Yunnan. The leaf was sun-dried into [maocha](sheng:making), the rough tea of the first making, and then compressed into cake form."
+        "label": "The place",
+        "text": "This cake of [raw pu’er](sheng:identity) was made in 2006 from leaf grown in Lincang, in Yunnan. Raw pu’er is the branch that is never put through ripe pu’er’s fast fermentation, so everything it becomes, it becomes slowly,."
       },
       {
         "layer": "type",
-        "text": "As [raw pu’er](sheng:identity), it was never given the quick fermentation that makes shou. The leaf is fried to stop most of its enzymes but never hot-air dried, so some of that activity survives, and this is what lets the cake keep [changing in storage](sheng:aging) for years. [Pressing](sheng:pressing) began so tea could travel well on the old trade routes. It also sets how fast a tea ages: a tight, large cake changes slowly, and a loose or small one changes faster."
+        "label": "The making",
+        "text": "The leaf comes from Yunnan’s large-leaf tea trees. It is withered, then fried in a wok to [kill the green](sheng:making), and that heat stops most of the leaf’s own enzymes but not all. Because the leaf is never hot-air dried afterwards, the activity that survives is what lets the tea keep changing for years. It is rolled and dried in the sun into maocha, the rough tea that is then [pressed into a cake](sheng:pressing). Pressing began so the tea could travel on pack animals, and it still decides how a tea ages: a tight, large cake changes slowly and a loose or small one faster."
+      },
+      {
+        "layer": "age",
+        "label": "The years",
+        "text": "Twenty years have passed since this cake was made. Raw pu’er ages partly through slow oxidation and partly through the work of microbes, so heat and humidity decide [how fast it changes](sheng:storage). That is why the years a cake has spent, and where, belong to [its own history](sheng:aging) rather than to a promise of quality. The trade does not agree where [aged begins](sheng:ageing): some say ten years, and many wait for twenty or more, which is where this cake now stands. Chinese medicine counts young raw pu’er as cold, and tells of years of slow change [turning that cold](sheng:ageing-tcm) into a soft warmth."
       }
     ],
     "notice": {
@@ -39,21 +46,19 @@
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
-      "claimId": "sheng:making",
-      "rev": 1
-    },
-    {
       "claimId": "sheng:identity",
       "rev": 1
     },
     {
-      "claimId": "sheng:aging",
+      "claimId": "sheng:making",
       "rev": 1
     },
     {
@@ -61,11 +66,33 @@
       "rev": 1
     },
     {
+      "claimId": "sheng:storage",
+      "rev": 1
+    },
+    {
+      "claimId": "sheng:aging",
+      "rev": 1
+    },
+    {
+      "claimId": "sheng:ageing",
+      "rev": 1
+    },
+    {
+      "claimId": "sheng:ageing-tcm",
+      "rev": 2
+    },
+    {
       "claimId": "sheng:notice-aged",
       "rev": 1
     }
   ],
   "problems": [],
-  "unsupported": [],
-  "approvedAt": "2026-11-25T23:18:54.379Z"
+  "unsupported": [
+    {
+      "sentence": "Raw pu’er is the branch that is never put through ripe pu’er’s fast fermentation, so everything it becomes, it becomes slowly, on the shelf.",
+      "words": "on the shelf",
+      "why": "No claim or record field says how or where this cake was kept; the claims say only that sheng changes gradually during storage, and storage conditions vary."
+    }
+  ],
+  "approvedAt": "2026-12-16T15:34:48.750Z"
 }

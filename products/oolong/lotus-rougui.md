@@ -29,11 +29,3 @@ Wuyi Mountains, Fujian. The rocky, mineral-dense growing areas between Wuyi's sa
 ## Processing
 
 Wuyi yancha processing with heavy charcoal roast. Rougui responds well to intense roasting, and the cinnamon character becomes more pronounced with heat. The strip-rolled leaf is roasted in stages over multiple sessions.
-
-## Mood
-
-bold warmth
-
-## Experience
-
-The cinnamon hits immediately and does not apologize. It is warm and slightly sharp, then the mineral base rises to meet it. The throat feel is thick and the warmth spreads through the chest. Not a subtle tea. Best for drinkers who want something that announces itself.

@@ -52,6 +52,9 @@ export interface CustomerOrderDetail {
   created_at: string;
   payment_date: string | null;
   fulfilled_at: string | null;
+  /** Where the shop is sending it and the carrier's number, once the shop wrote them. */
+  shipping_destination?: string | null;
+  tracking_number?: string | null;
   refund_required?: boolean;
   refunded_usd?: number;
   refund_due_usd?: number;
@@ -64,6 +67,15 @@ export interface CustomerOrderDetail {
     quantity_unit?: 'g' | 'unit';
     unit_price_usd: number;
     line_total_usd: number;
+    /** The shop has more of this tea now. */
+    available?: boolean;
+    /** What the shop's own row shows of the tea: kind, year and place. */
+    type?: string | null;
+    year?: string | number | null;
+    origin_region?: string | null;
+    origin_country?: string | null;
+    /** The tea's dry-leaf photo, laid behind its row as the shop's list does. */
+    leaf_photo?: string | null;
     /** Launch 1, only while it is open: the Tea Chest row this line became, and whether one tap may add it. */
     chest_item_id?: string | null;
     can_keep?: boolean;

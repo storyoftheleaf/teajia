@@ -1,4 +1,4 @@
-// Launch 3, slice J3 (todo/plans/guests-and-tea-masters-launch-3-run.md, hard
+// Launch 3, slice J3 (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-3-run.md, hard
 // question 1): while anyone may host, the door that made a private sit makes
 // a hosted table (the Launch 2 "Host a table" page, by request), and Journey
 // lists the old private sits beside the person's hosted tables. With the
@@ -73,7 +73,7 @@ test('while anyone may host, the sit door makes a table by request and Journey l
   await page.goto(journey);
 
   const section = page.locator('section[aria-labelledby="member-sits-title"]');
-  await expect(section.getByRole('heading', { name: 'Sits and tables' })).toBeVisible();
+  await expect(section.getByRole('heading', { name: 'Tables', exact: true })).toBeVisible();
   await expect(section.getByRole('button', { name: 'Download my record' })).toHaveCount(0);
   await expect(section.getByRole('button', { name: 'Start a sit' })).toHaveCount(0);
   const list = section.getByTestId('journey-sits-and-tables');
@@ -82,9 +82,9 @@ test('while anyone may host, the sit door makes a table by request and Journey l
   // Newest first: the table in December, then the old sit in November.
   await expect(items.nth(0)).toContainText("Friday at Bo's table");
   await expect(items.nth(0)).toContainText('1 guest coming, 2 asking');
-  await expect(items.nth(0)).toContainText('2026-12-11');
+  await expect(items.nth(0)).toContainText('Fri 11 Dec');
   await expect(items.nth(1)).toContainText('Morning by the window');
-  await expect(items.nth(1)).toContainText('2026-11-20');
+  await expect(items.nth(1)).toContainText('20 Nov');
   await expect(list.getByRole('link', { name: /Friday at Bo's table/ })).toHaveAttribute('href', '/account/host/table-1');
   await noSidewaysScroll(page);
 
@@ -98,7 +98,7 @@ test('while anyone may host, the sit door makes a table by request and Journey l
   await section.getByRole('link', { name: 'Host a table' }).click();
   await expect(page).toHaveURL(/\/account\/host$/);
   await expect(page.getByRole('heading', { name: 'Host a table' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Download my record' })).toHaveCount(1);
+  await expect(page.getByRole('button', { name: 'Keep a copy of your record' })).toHaveCount(1);
   await expect(page.getByRole('radio', { name: 'I say yes to each guest' })).toBeChecked();
   await expect(page.getByRole('radio', { name: 'Anyone with the link has a seat' })).toHaveCount(0);
   await noSidewaysScroll(page);
@@ -127,7 +127,7 @@ test('a stopped host can download their record from Journey and cannot make a ta
 
   await page.goto('/account/host');
   await expect(page.getByText(/New tables are paused/)).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Download my record' })).toHaveCount(1);
+  await expect(page.getByRole('button', { name: 'Keep a copy of your record' })).toHaveCount(1);
 });
 
 test('with the Launch 3 switch off, Journey keeps the private sit door and lists sits only', async ({ page }) => {
@@ -136,7 +136,7 @@ test('with the Launch 3 switch off, Journey keeps the private sit door and lists
   const asked = await mockApi(page, { approved: true, account_id: 'bo-chest', doors: ['request', 'link'] });
   await page.goto(journey);
   const section = page.locator('section[aria-labelledby="member-sits-title"]');
-  await expect(section.getByRole('heading', { name: 'Private sits' })).toBeVisible();
+  await expect(section.getByRole('heading', { name: 'Private tables' })).toBeVisible();
   await expect(section.getByRole('button', { name: 'Start a sit' })).toBeVisible();
   await expect(section.getByRole('link', { name: 'Host a table' })).toHaveCount(0);
   await expect(section.getByTestId('journey-sits-and-tables').getByRole('listitem')).toHaveCount(1);

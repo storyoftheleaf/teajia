@@ -8,8 +8,8 @@ const flags = vi.hoisted(() => ({ table: false, houses: false }));
 vi.mock('../../lib/teaTable', () => ({ teaTableOpen: () => flags.table }));
 vi.mock('../../lib/teaHouses', () => ({ teaHousesOpen: () => flags.houses }));
 
-import { FromTheTeaTable, HomeFourDoors, TeaHousesStrip, consultPlatePath, homeDoorsLaunchFour } from './HomeLaunchFour';
-import { housesDoor, tableDoor } from '../../components/navSections';
+import { FromTheTeaTable, HomeFourDoors, TeaHousesStrip, homeDoorsLaunchFour } from './HomeLaunchFour';
+import { tableDoor } from '../../components/navSections';
 
 const recap = (id: string) => ({ kind: 'recap' as const, id, at: '2026-11-20', slug: `s-${id}`, title: `Session ${id}`, session_date: '2026-11-19', host: 'Mei', writing: '', teas: [], tea_type: null });
 
@@ -44,14 +44,12 @@ it('shows the houses only while the portfolio is open and has some', () => {
   expect(html).toContain('href="/tea-houses/work/moon"');
 });
 
-it('the four doors lead where the bar words lead, and the consult plate leads to Tea Houses once open', () => {
-  expect(homeDoorsLaunchFour().map(door => door.to)).toEqual(['/read', '/shop', tableDoor(), housesDoor()]);
-  expect(homeDoorsLaunchFour().map(door => door.to)).toEqual(['/read', '/shop', '/events', '/advise']);
-  expect(consultPlatePath()).toBe('/advise');
+it('the four doors lead where the bar words lead: Create opens Offerings', () => {
+  expect(homeDoorsLaunchFour().map(door => door.to)).toEqual(['/read', '/shop', tableDoor(), '/offerings']);
+  expect(homeDoorsLaunchFour().map(door => door.to)).toEqual(['/read', '/shop', '/events', '/offerings']);
   flags.table = true;
   flags.houses = true;
-  expect(homeDoorsLaunchFour().map(door => door.to)).toEqual(['/read', '/shop', '/tea-table', '/tea-houses']);
-  expect(consultPlatePath()).toBe('/tea-houses');
+  expect(homeDoorsLaunchFour().map(door => door.to)).toEqual(['/read', '/shop', '/tea-table', '/offerings']);
 });
 
 it('the four doors carry their words, in the order the line under the headline names them, with no em dash', () => {

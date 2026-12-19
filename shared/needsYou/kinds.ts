@@ -1,6 +1,7 @@
 // Every group of "needs you" once: its title and its place in the list.
 
-export type WaitingGroupId = 'arrival' | 'taste' | 'decide' | 'stock' | 'amount' | 'cost' | 'writeup' | 'entry';
+export type WaitingGroupId = 'arrival' | 'taste' | 'decide' | 'stock' | 'amount' | 'cost' | 'writeup' | 'entry'
+  | 'priced' | 'photo' | 'public';
 
 export const GROUP_TITLES: Record<WaitingGroupId, string> = {
   arrival: 'Arrivals to approve',
@@ -10,10 +11,13 @@ export const GROUP_TITLES: Record<WaitingGroupId, string> = {
   amount: 'In Stock, how much is there?',
   cost: 'In Stock, what did it cost?',
   writeup: 'To write up',
-  entry: 'Public, no Tea Wisdom entry yet',
+  entry: 'About this tea to write',
+  priced: 'To price',
+  photo: 'Needs photos',
+  public: 'Ready to publish',
 };
 
-export const GROUP_ORDER: readonly WaitingGroupId[] = ['arrival', 'taste', 'decide', 'stock', 'amount', 'cost', 'writeup', 'entry'];
+export const GROUP_ORDER: readonly WaitingGroupId[] = ['arrival', 'taste', 'decide', 'stock', 'amount', 'cost', 'writeup', 'entry', 'priced', 'photo', 'public'];
 
 /** The groups that are not one tea's next step: what someone left, and
  *  housekeeping. Arrivals stay first; these sit around the tea groups. */

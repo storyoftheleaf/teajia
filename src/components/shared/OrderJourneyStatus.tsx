@@ -14,6 +14,12 @@ export interface OrderJourneyStatusProps {
   variant?: 'full' | 'inline';
   /** Payment controls, so they read as what follows from the stage. */
   children?: React.ReactNode;
+  /**
+   * The stage's one move, set beside it (a sent order's "It arrived"). The
+   * stage then reads on one line, its word and its day, with the move on the
+   * right; the sentence under it is left out, since the word already says it.
+   */
+  aside?: React.ReactNode;
   className?: string;
 }
 
@@ -36,6 +42,7 @@ export const OrderJourneyStatus: React.FC<OrderJourneyStatusProps> = ({
   journey,
   variant = 'full',
   children,
+  aside,
   className,
 }) => {
   const known = hasJourney(journey);
@@ -62,7 +69,18 @@ export const OrderJourneyStatus: React.FC<OrderJourneyStatusProps> = ({
 
   return (
     <div data-testid="order-journey" className={`space-y-4 ${className || ''}`.trim()}>
-      {known && (
+      {known && aside && (
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
+          <p className="flex min-w-0 flex-wrap items-baseline gap-x-2.5">
+            <span data-testid="order-journey-label" className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text`}>{journey.label}</span>
+            {dateline && (
+              <time dateTime={journey.at ?? undefined} data-testid="order-journey-date" className="text-ui-13 lining-nums text-tea-text-sec">{dateline}</time>
+            )}
+          </p>
+          <div className="shrink-0">{aside}</div>
+        </div>
+      )}
+      {known && !aside && (
         <div className="space-y-1.5">
           <p data-testid="order-journey-label" className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text`}>
             {journey.label}

@@ -1,3 +1,4 @@
+/// <reference types="vitest" />
 import path from 'path';
 import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -56,8 +57,9 @@ export default defineConfig(({ command, mode }) => {
     : '';
   return {
     base: '/',
+    // Wisdom data loads after a tea page draws; unit tests start with it here.
+    test: { setupFiles: ['./tests/helpers/wisdomDataReady.ts'] },
     define: {
-      __BUILD_ID__: JSON.stringify(BUILD_ID),
       __API_SAME_ORIGIN__: JSON.stringify(Boolean(apiProxyTarget)),
     },
     server: {
@@ -189,6 +191,15 @@ export default defineConfig(({ command, mode }) => {
         manifest: false,
       }),
       {
+        // The build stamp goes in the page, never in a script: a stamp in the
+        // entry script renames every chunk that imports it on every build
+        // (src/lib/versionCheck.ts thisBuild()).
+        name: 'teajia-build-meta',
+        transformIndexHtml() {
+          return [{ tag: 'meta', attrs: { name: 'teajia-build', content: BUILD_ID }, injectTo: 'head-prepend' }];
+        },
+      },
+      {
         name: 'copy-cloudflare-files',
         writeBundle() {
           for (const file of ['_redirects', '_headers']) {
@@ -213,7 +224,10 @@ export default defineConfig(({ command, mode }) => {
     build: {
       manifest: true,
       outDir: 'dist',
-      sourcemap: 'hidden',
+      // No source maps in dist: 'hidden' still wrote every .js.map into the
+      // deployed site, where anyone could read all of src with its comments,
+      // and comments quote vendors by name (worker/tests/source-lock.test.ts).
+      sourcemap: false,
       minify: 'terser',
       terserOptions: {
         compress: {

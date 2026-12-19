@@ -4,6 +4,7 @@ import type { ApiRequestInit } from '../../lib/api';
 import { Button } from '../shared/Button';
 import { usePhotoEditor } from '../shared/usePhotoEditor';
 import { mediaUrl } from '../../lib/mediaUrl';
+import { ThumbImage } from '../shared/ThumbImage';
 import { saveVendorFace, useRefreshVendorFaces } from './vendorFaces';
 
 /**
@@ -18,21 +19,27 @@ export const VendorFacePhotoButton: React.FC<{
   vendorName: string;
   hasFace: boolean;
   onSaved?: (url: string) => void;
-  /** `word` is a labelled button; `badge` is the small camera on a face tile. */
-  look?: 'word' | 'badge' | 'inline';
+  /** `word` is a labelled button; `badge` is the small camera on a face tile;
+   *  `avatar` is the face itself, small, that takes a photo dropped on it. */
+  look?: 'word' | 'badge' | 'inline' | 'avatar';
+  /** For `avatar`: the face shown now. */
+  photoUrl?: string;
   expectedAuth?: ApiRequestInit['expectedAuth'];
   className?: string;
-}> = ({ vendorId, vendorName, hasFace, onSaved, look = 'word', className = '', expectedAuth }) => {
+}> = ({ vendorId, vendorName, hasFace, onSaved, look = 'word', className = '', expectedAuth, photoUrl }) => {
   const input = useRef<HTMLInputElement>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const refresh = useRefreshVendorFaces();
   const { editPhoto, photoEditor } = usePhotoEditor({ outputSize: 800, title: `${vendorName}'s face`, confirmLabel: 'Save face' });
 
+  const [over, setOver] = useState(false);
   const pick = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
     event.target.value = '';
-    if (!file) return;
+    if (file) await takeFile(file);
+  };
+  const takeFile = async (file: File) => {
     const framed = await editPhoto(file);
     if (!framed) return;
     setSaving(true);
@@ -50,6 +57,22 @@ export const VendorFacePhotoButton: React.FC<{
 
   const photo = look === 'inline' ? 'photo' : 'face photo';
   const label = saving ? 'Saving photo…' : (hasFace ? 'Change ' : 'Add ') + photo;
+  if (look === 'avatar') return (
+    <span className={`inline-flex shrink-0 ${className}`}>
+      <input ref={input} type="file" accept="image/*" className="hidden" onChange={pick} aria-hidden="true" tabIndex={-1} />
+      <button type="button" onClick={event => { event.stopPropagation(); input.current?.click(); }} disabled={saving}
+        aria-label={`${label}: ${vendorName}`} title={error || `${label}, or drop a photo here`} data-testid="supplier-face"
+        onDragOver={event => { if (!event.dataTransfer.types.includes('Files')) return; event.preventDefault(); event.stopPropagation(); setOver(true); }}
+        onDragLeave={() => setOver(false)}
+        onDrop={event => { const file = event.dataTransfer.files?.[0]; setOver(false); if (!file) return; event.preventDefault(); event.stopPropagation(); void takeFile(file); }}
+        className={`tap-target justify-center rounded-full`}>
+        <span className={`inline-flex h-8 w-8 items-center justify-center overflow-hidden rounded-full border ${over ? 'border-tea-gold' : 'border-tea-border'} bg-tea-surface text-ui-13 text-tea-text-sec`}>
+          {saving ? <Loader2 size={14} className="animate-spin" /> : photoUrl ? <ThumbImage src={photoUrl} size={64} className="h-full w-full object-cover" /> : vendorName.trim().charAt(0).toUpperCase()}
+        </span>
+      </button>
+      {photoEditor}
+    </span>
+  );
   return (
     <span className={`inline-flex flex-col items-start ${className}`}>
       <input ref={input} type="file" accept="image/*" className="hidden" onChange={pick} aria-hidden="true" tabIndex={-1} />

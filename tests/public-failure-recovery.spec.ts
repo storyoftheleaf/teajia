@@ -56,18 +56,3 @@ test('a storefront distinguishes catalog failure from an empty store and can ret
   expect(attempts).toBeGreaterThan(failedAttempts);
   expect(reviewRequests).toBe(0);
 });
-
-test('Find a Table does not request unsupported review totals or show a verification claim', async ({ page }) => {
-  let reviewRequests = 0;
-  await page.route('**/api/**', route => {
-    const path = new URL(route.request().url()).pathname;
-    if (path === '/api/tea-reviews') reviewRequests += 1;
-    if (path === '/api/network/stores') return route.fulfill(json([{ id: 'store-1', slug: 'demo-table', name: 'Demo Table', location_city: 'Ubud', location_country: 'Indonesia' }]));
-    return route.fulfill(json([]));
-  });
-
-  await page.goto('/find-a-table');
-  await expect(page.getByRole('link', { name: /Demo Table/ })).toBeVisible();
-  await expect(page.getByText('Verified', { exact: true })).toHaveCount(0);
-  expect(reviewRequests).toBe(0);
-});

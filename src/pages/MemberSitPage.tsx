@@ -3,7 +3,7 @@ import { useState, type ReactNode } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { hasToken } from '../lib/api';
-import { authPagePath } from '../lib/authNavigation';
+import { guestSignInPath } from '../lib/authNavigation';
 import {
   isMemberSitScopeCurrent, memberSitInvitePath, memberSitPath, memberSitRequest, memberSitsKey, memberSitTitle,
   useMemberSitScope, type MemberSit, type MemberSitScope,
@@ -17,9 +17,9 @@ const pendingInviteStorageKey = 'teajia_pending_private_sit_invite';
 
 function SitFrame({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-screen bg-tea-bg">
+    <div className="page-bleed min-h-screen bg-tea-bg">
       <div className="max-w-3xl mx-auto px-4 pt-6 pb-nav-gap">
-        <Link to={yourSits} className="btn-quiet btn-sm">Back to Your sits</Link>
+        <Link to={yourSits} className="btn-quiet btn-sm">Back to Your tables</Link>
         {children}
       </div>
     </div>
@@ -37,7 +37,7 @@ export function MemberSitPage(extras: SitExtras) {
   return (
     <SitFrame>
       {!token ? (
-        <div className="mt-4"><Link to={authPagePath('signin', id ? memberSitPath(id) : yourSits)} className="btn-primary">Sign in to open this sit</Link></div>
+        <div className="mt-4"><Link to={guestSignInPath(id ? memberSitPath(id) : yourSits)} className="btn-primary">Sign in to open this table</Link></div>
       ) : scope && id ? (
         <SitDetail key={JSON.stringify([scope.userId, scope.accountId, id])} id={id} scope={scope} {...extras} />
       ) : (
@@ -85,7 +85,7 @@ function SitDetail({ id, scope, renderPhotos }: SitExtras & { id: string; scope:
         </div>
       )}
       <p className="mt-3 text-ui-14 text-tea-text-sec">
-        {sit.role === 'host' ? 'Only you and people who join can see this sit.' : 'Only the host and people who joined can see this sit.'}
+        {sit.role === 'host' ? 'Only you and people who join can see this table.' : 'Only the host and people who joined can see this table.'}
       </p>
       {sit.role === 'host' && <SitInvitation path={path} scope={scope} pending={sit.invitePending} onChange={invitePending => patch({ invitePending })} />}
       {sit.role === 'host' && <MemberSitPublication sit={sit} scope={scope} />}
@@ -235,8 +235,8 @@ export function MemberSitInvitePage() {
         <p className="text-ui-14 text-tea-text-sec mt-2">Open the invitation link you received.</p>
       ) : !signedIn ? (
         <>
-          <p className="text-ui-14 text-tea-text-sec my-2">Sign in to accept and keep this private sit in Your sits.</p>
-          <Link to={authPagePath('signin', memberSitInvitePath)} className="btn-primary" onClick={() => {
+          <p className="text-ui-14 text-tea-text-sec my-2">Sign in to accept and keep this private table in Your tables.</p>
+          <Link to={guestSignInPath(memberSitInvitePath)} className="btn-primary" onClick={() => {
             try { sessionStorage.setItem(pendingInviteStorageKey, token); } catch { /* The original link can be opened again. */ }
           }}>Sign in to join</Link>
         </>
@@ -263,9 +263,9 @@ function AcceptSitInvite({ token, scope }: { token: string; scope: MemberSitScop
   });
   return (
     <>
-      <p className="text-ui-14 text-tea-text-sec my-2">Join to see this sit and save it to Your sits.</p>
+      <p className="text-ui-14 text-tea-text-sec my-2">Join to see this table and save it to Your tables.</p>
       <Button type="button" variant="primary" disabled={accept.isPending} onClick={() => accept.mutate()}>
-        {accept.isPending ? 'Joining…' : 'Join this sit'}
+        {accept.isPending ? 'Joining…' : 'Join this table'}
       </Button>
       {accept.isError && <p className="text-ui-13 text-tea-text-sec mt-2" role="alert">Couldn’t join. This invitation may have expired or already been used.</p>}
     </>

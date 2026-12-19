@@ -164,17 +164,6 @@ export const EntryAuthorship: React.FC<{ id: string }> = () => null;
 
 export const HoldingAuthorship: React.FC<{ noun: string; className?: string }> = () => null;
 
-/**
- * The scope of the whole reference, said once on the front door. Nothing here
- * is a shop's, and a reader who has read that sentence on /wisdom does not need
- * it again at the foot of all 300-odd entries.
- */
-export const ScopeNote: React.FC<{ className?: string }> = ({ className = '' }) => (
-  <p className={`${FOOTNOTE} ${className}`}>
-    Nothing in the reference is account scoped. Every entry is true of the tea, not of any shop.
-  </p>
-);
-
 // ─── The invitation ──────────────────────────────────────────────────────────
 
 /**

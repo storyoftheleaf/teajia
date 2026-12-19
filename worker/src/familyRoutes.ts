@@ -1,6 +1,6 @@
 /**
  * Teajia family, stage 1: the upload door and what the shop does with what
- * comes through it. Plan: todo/plans/teajia-family.md.
+ * comes through it. Plan: https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/teajia-family.md.
  *
  * Three kinds of caller:
  * - a signed-in member (any account, or none): their own photographs of a
@@ -33,13 +33,14 @@ import {
   isFamilyPhotographShape, readFamilyPhotographFrame, type FamilyPhotographFrame, type FamilyPhotographShape,
 } from '../../src/lib/familyContract';
 import { inspectJpeg } from './familyJpeg';
+import { storeMemberPhotograph } from './familyPhotoStore';
 import { teaTableSittings } from './teaTable';
 import { withdrawTastingShare } from './tastingWithdrawal';
 import { PHOTO_TASTING_NOT_HIDDEN } from './familyPersonTastings';
 import { teaTableOpen } from '../../src/lib/teaTable';
 import { ensureFamilyPage } from './familyPages';
 import { describeReports, familyFeedbackRoutes } from './familyFeedback';
-import { signPhotograph } from './familyMedia';
+import { filmOfRow, signPhotograph } from './familyMedia';
 import { acknowledgementOpen, photographBy } from './photographCredit';
 import { yourTablePageOpen } from '../../src/lib/yourTablePage';
 import { fixTeaVoiceText, hasTeaVoiceProvider, transcribeTeaVoice, TeaVoiceTranscriptionError, type TeaVoiceEnvironment } from './curateVoiceTranscription';
@@ -134,6 +135,7 @@ type PhotoRow = {
   small_width: number; small_height: number; share_state: FamilyShareState; offered_at: string | null;
   shop_use: FamilyOfferedPhotograph['shop_use']; removed_by_member_at: string | null; created_at: string;
   shape?: string | null; frame?: string | null; credit_name_shown?: number | null;
+  film_youtube_id?: string | null; film_key?: string | null;
 };
 
 /** The photographer said yes to "photograph by <first name>". Absent or anything else is no. */
@@ -153,7 +155,7 @@ function ownPhoto(row: PhotoRow): FamilyPhotograph {
     full_url: mediaUrl(row.full_key), small_url: mediaUrl(row.small_key),
     full_width: Number(row.full_width), full_height: Number(row.full_height),
     small_width: Number(row.small_width), small_height: Number(row.small_height),
-    share_state: row.share_state, shape: shapeOf(row), frame: frameOf(row), credit_name_shown: nameShown(row), created_at: row.created_at,
+    share_state: row.share_state, shape: shapeOf(row), frame: frameOf(row), credit_name_shown: nameShown(row), film: filmOfRow(row), created_at: row.created_at,
   };
 }
 
@@ -164,6 +166,7 @@ function photoParts(row: AuthoredRow) {
     id: row.id, full_url: mediaUrl(row.full_key), small_url: mediaUrl(row.small_key),
     full_width: Number(row.full_width), full_height: Number(row.full_height),
     small_width: Number(row.small_width), small_height: Number(row.small_height), shape: shapeOf(row), frame: frameOf(row),
+    film: filmOfRow(row),
   };
 }
 
@@ -412,38 +415,12 @@ export function familyRoutes<E extends FamilyEnv>(deps: FamilyDeps<E>): [string,
     if (before.today >= FAMILY_PHOTOS_PER_DAY) return dayFull();
 
     const journal = await journalFor(env.DB, person, product.id);
-    const id = crypto.randomUUID();
-    const base = `family-photos/${product.account_id}/${product.id}/${id}`;
-    const fullKey = `${base}-full.jpg`;
-    const smallKey = `${base}-small.jpg`;
-    const metadata = { customMetadata: { author_user_id: person.userId }, httpMetadata: { contentType: FAMILY_PHOTO_TYPE } };
-    await env.MEDIA_BUCKET.put(fullKey, full.bytes, metadata);
-    await env.MEDIA_BUCKET.put(smallKey, small.bytes, metadata);
-
-    // The limits are checked again inside the insert, so two photographs sent
-    // at once cannot both take the sixth place.
-    let changes = 0;
-    try {
-      const result = await env.DB.prepare(
-        `INSERT INTO member_photographs
-           (id, account_id, product_id, author_user_id, journal_entry_id, page, full_key, small_key,
-            full_bytes, small_bytes, full_width, full_height, small_width, small_height)
-         SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14
-          WHERE (SELECT COUNT(*) FROM member_photographs WHERE author_user_id = ?4 AND product_id = ?3 AND removed_by_member_at IS NULL) < ?15
-            AND (SELECT COUNT(*) FROM member_photographs WHERE author_user_id = ?4 AND created_at >= datetime('now', '-1 day')) < ?16`,
-      ).bind(
-        id, product.account_id, product.id, person.userId, journal?.id ?? null, page, fullKey, smallKey,
-        full.file.size, small.file.size, full.width, full.height, small.width, small.height,
-        FAMILY_PHOTOS_PER_TEA, FAMILY_PHOTOS_PER_DAY,
-      ).run();
-      changes = Number(result.meta?.changes ?? 0);
-    } finally {
-      if (!changes) {
-        await env.MEDIA_BUCKET.delete(fullKey);
-        await env.MEDIA_BUCKET.delete(smallKey);
-      }
-    }
-    if (!changes) {
+    const id = await storeMemberPhotograph({ DB: env.DB, MEDIA_BUCKET: env.MEDIA_BUCKET }, {
+      accountId: product.account_id, productId: product.id, authorUserId: person.userId, journalEntryId: journal?.id ?? null, page,
+      full: { bytes: full.bytes, width: full.width, height: full.height },
+      small: { bytes: small.bytes, width: small.width, height: small.height },
+    });
+    if (!id) {
       const after = await photoCounts(env.DB, person.userId, product.id);
       return after.onTea >= FAMILY_PHOTOS_PER_TEA ? teaFull() : dayFull();
     }
@@ -456,7 +433,8 @@ export function familyRoutes<E extends FamilyEnv>(deps: FamilyDeps<E>): [string,
     const person = await deps.requireAuthenticatedUser(request, env);
     if ('error' in person) return person.error;
     if (!validId(params.productId)) return refuse(404, 'This tea is not in the shop.', 'product_not_found');
-    const [photos, cover, journal] = await Promise.all([
+    const [page, photos, cover, journal] = await Promise.all([
+      env.DB.prepare('SELECT 1 FROM contributors WHERE user_id = ? LIMIT 1').bind(person.userId).first(),
       env.DB.prepare(
         `SELECT * FROM member_photographs
           WHERE author_user_id = ? AND product_id = ? AND removed_by_member_at IS NULL
@@ -479,6 +457,8 @@ export function familyRoutes<E extends FamilyEnv>(deps: FamilyDeps<E>): [string,
       photographs,
       cover_photograph_id: cover?.photograph_id ?? null,
       tasting_share_state: journal ? (journal.share_state ?? 'private') : null,
+      // No page yet: the first share makes one, and the share step asks once how the name reads.
+      has_page: Boolean(page),
       remaining: Math.max(0, FAMILY_PHOTOS_PER_TEA - photographs.length),
     });
   };
@@ -690,7 +670,8 @@ export function familyRoutes<E extends FamilyEnv>(deps: FamilyDeps<E>): [string,
       photographsUpdated = Number(results[toTeaTable ? 2 : 1].meta?.changes ?? 0);
     }
     // The first share makes the person's page (family, live without review); later ones leave it as it is.
-    const page = state === 'private' ? null : await ensureFamilyPage(env.DB, person);
+    // How the name reads on a page made now (the share step asks once; the first name unless they chose the full one).
+    const page = state === 'private' ? null : await ensureFamilyPage(env.DB, person, body.name_as === 'first' ? 'first' : 'full');
     return json({
       product_id: product.id, journal_entry_id: journal.id, share_state: state, photographs_updated: photographsUpdated,
       on_tea_table: toTeaTable,

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { GENERATED_DRAFT_CLAIMS, GENERATED_DRAFT_PAGES } from '../reference/generatedDraftClaims';
 import type { PublicClaim } from '../reference/claims';
-import { ageBand, composeInputs, entryProblems, styleName, yearOf } from './composeInputs';
+import { ageBand, composeInputs, entryProblems, styleName, valuableFacts, yearOf } from './composeInputs';
 
 const pages = GENERATED_DRAFT_PAGES;
 
@@ -162,6 +162,22 @@ describe('composeInputs for any kit', () => {
     expect(ids(mlx.layers.type)).toContain('dancong:mi-lan-xiang');
     expect(ids(mlx.layers.type)).not.toContain('dancong:ya-shi-xiang');
     expect(mlx.fixed.claimIds).toEqual(['dancong:common-impressions']);
+  });
+
+  it('says what people notice in the variety itself when its section carries a notice, never in it alone', () => {
+    const mlxSection = claims.find(claim => claim.claimId === 'dancong:mi-lan-xiang')!;
+    const variety = { ...mlxSection, claimId: 'dancong:notice-mi-lan-xiang', sectionKey: 'notice-mi-lan-xiang', text: 'Honey and orchid.' } as PublicClaim;
+    const withVariety = [...claims, variety];
+    const mlx = { id: 'mlx', product_name: 'Mi Lan Xiang Dancong', type: 'Oolong', form: 'Loose', year: null, origin_region: 'Phoenix Mountain, Guangdong', origin_country: 'China' };
+    const inputs = composeInputs(mlx, withVariety, { thisYear: 2026, pages });
+    expect(inputs.fixed.claimIds).toEqual(['dancong:notice-mi-lan-xiang']);
+    // Says what kind of thing the variety is, for a reader who would take it for a name.
+    expect(inputs.fixed.notice?.styleName).toBe('Mi Lan Xiang Phoenix Dancong');
+    const headed = [...claims, { ...variety, label: 'What people often notice in honey-orchid Dancong' } as PublicClaim];
+    expect(composeInputs(mlx, headed, { thisYear: 2026, pages }).fixed.notice?.styleName).toBe('honey-orchid Dancong');
+    expect(ids(inputs.layers.type)).not.toContain('dancong:notice-mi-lan-xiang');
+    const ysx = composeInputs({ ...mlx, id: 'ysx', product_name: 'Ya Shi Xiang Dancong' }, withVariety, { thisYear: 2026, pages });
+    expect(ysx.fixed.claimIds).toEqual(['dancong:common-impressions']);
   });
 
   it('gives a Fujian white cake the Fujian kit, and a Yunnan white the Yunnan one', () => {
@@ -342,5 +358,36 @@ describe('composeInputs', () => {
     expect(entryProblems({ productId: 'brick', missing: [], paragraphs: [{ layer: 'lot', text: 'A brick from 1990.' }], notice: { layer: 'notice', styleName: 'aged ripe pu’er', text: 'People often find it smooth.' } }, inputs)
       .map(problem => problem.problem)).toContain('the notice speaks of this lot ("it", "this"); describe the style instead');
     expect(entryProblems({ productId: 'brick', missing: [], paragraphs: [{ layer: 'lot', text: 'A [ripe pu’er](shou:definition) brick from 1990, kept in Guangzhou.' }] }, inputs)).toEqual([]);
+  });
+
+  it('tells one labelled step per paragraph, in order', () => {
+    const inputs = composeInputs(brick, claims, { thisYear: 2026, pages });
+    const steps = (...labels: string[]) => entryProblems({ productId: 'brick', missing: [], paragraphs: labels.map(label => ({ layer: 'lot', label, text: 'A brick from 1990.' })) }, inputs).map(problem => problem.problem);
+    expect(steps('The place', 'The years')).toEqual([]);
+    expect(steps('The years', 'The place').some(problem => problem.startsWith('steps out of order'))).toBe(true);
+    expect(steps('The place', 'Its story').some(problem => problem.startsWith('label "Its story"'))).toBe(true);
+  });
+
+  it('holds the schema: plain facts, no keeping tips, within the span', () => {
+    const inputs = composeInputs(brick, claims, { thisYear: 2026, pages });
+    const say = (text: string) => entryProblems({ productId: 'brick', missing: [], paragraphs: [{ layer: 'lot', text }] }, inputs).map(problem => problem.problem);
+    expect(say('A brick from 1990, the grower’s word.')).toContain('"the grower’s word": say it plainly, Adrian trusts the grower');
+    expect(say('A brick from 1990, said to be from old trees.').some(problem => problem.includes('said to be'))).toBe(true);
+    expect(say('A brick from 1990. Keep it in a sealed jar.').some(problem => problem.includes('no keeping'))).toBe(true);
+    expect(say(Array.from({ length: 460 }, () => 'brick').join(' ')).some(problem => problem.includes('words; About this tea stays within 200 to 450'))).toBe(true);
+  });
+});
+
+describe('valuable facts are always told', () => {
+  const pages = [{ id: 'phoenix-mountain', kind: 'major_region', label: 'Phoenix Mountain' }] as const;
+  it('reads plant kind, age and mountain with the source of each', () => {
+    const facts = valuableFacts({ id: 'x', product_name: 'X', plant_kind: 'mother_tree', plant_age_years: 300, place_mountain: 'phoenix-mountain', place_mountain_source: 'checked' }, pages);
+    expect(facts.map(fact => [fact.ladder, fact.source])).toEqual([['plant', 'seller'], ['plant', 'seller'], ['place', 'checked']]);
+    expect(facts[0].mustSay.test('the mother tree on the slope')).toBe(true);
+    expect(facts[1].mustSay.test('about 300 years old')).toBe(true);
+    expect(facts[2].mustSay.test('grown on Phoenix Mountain')).toBe(true);
+  });
+  it('reads nothing when the record holds nothing', () => {
+    expect(valuableFacts({ id: 'x', product_name: 'X', plant_kind: 'shrub' }, pages)).toEqual([]);
   });
 });

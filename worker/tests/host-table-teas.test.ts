@@ -1,4 +1,4 @@
-// Launch 2, slice H6 (todo/plans/guests-and-tea-masters-launch-2-run.md,
+// Launch 2, slice H6 (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-2-run.md,
 // "Sol, H6" and hard question 7), with Contract B of audit A2.
 //
 // A host lists teas on their own table: a tea of Teajia's shop first, a tea

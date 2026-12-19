@@ -28,6 +28,14 @@ export function authPagePath(mode: 'signin' | 'signup', returnTo?: unknown): str
   return `/${mode}${safe ? `?${new URLSearchParams({ returnTo: safe })}` : ''}`;
 }
 
+/** The sign-in door a guest meets from an invitation, a seat or an after page:
+ * it opens on the emailed code (one box, no password), like the pay-link door. */
+export function guestSignInPath(returnTo?: unknown): string {
+  const safe = safeAuthReturnTo(returnTo);
+  const params = new URLSearchParams(safe ? { returnTo: safe, method: 'code' } : { method: 'code' });
+  return `/signin?${params}`;
+}
+
 /** The tea page and the wish to open the tasting there, so joining from "Add your tasting"
  * brings the person back to the tasting and not only to the tea. */
 export function tastingReturnPath(pathname: string, search: string): string {

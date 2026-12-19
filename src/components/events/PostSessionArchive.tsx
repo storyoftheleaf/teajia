@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Music, Image, MessageCircle, ExternalLink, BookOpen } from 'lucide-react';
 import { TeaLeafIcon } from '../Icons';
 import { Modal } from '../shared/Modal';
@@ -63,10 +64,10 @@ const PostSessionArchive: React.FC<PostSessionArchiveProps> = ({
                       {item.productType}
                     </span>
                   )}
-                  {item.productId ? (
-                    <a href={`/shop/product/${encodeURIComponent(item.productId)}`} className="font-serif text-base text-tea-text hover:text-tea-gold mt-0.5 block transition-colors">
+                  {item.shopPath || item.productId ? (
+                    <Link to={item.shopPath || `/shop/product/${encodeURIComponent(item.productId!)}`} className="font-serif text-base text-tea-text hover:text-tea-gold mt-0.5 block transition-colors">
                       {item.customName || item.productName}
-                    </a>
+                    </Link>
                   ) : (
                     <h5 className="font-serif text-base text-tea-text mt-0.5">{item.customName || item.productName}</h5>
                   )}

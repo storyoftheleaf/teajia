@@ -5,7 +5,7 @@ import { GENERATED_TEA_REFERENCE_PAGES } from './generatedPages';
 import { GENERATED_CLAIMS } from './generatedClaims';
 import { listingFacts } from './listingFacts';
 import { kitPagesFor } from './teaMatching';
-import { namePagesFor, teaPlacement, typesOfClass } from './teaPlacement';
+import { namePagesFor, teaPlacement, typesOfClass, gradeChoices } from './teaPlacement';
 
 const pages = GENERATED_TEA_REFERENCE_PAGES;
 const kitIds = new Set<string>(pages.filter(page => page.kind === 'tea_family' || page.kind === 'tea_type').map(page => page.id));
@@ -75,5 +75,20 @@ describe('approved entries follow the hierarchy', () => {
 describe('name pages', () => {
   it('find a grade word by its other spellings', () => {
     expect(namePagesFor(['Yabao loose buds'], pages).map(page => page.id)).toContain('ya-bao');
+  });
+});
+
+describe('gradeChoices', () => {
+  const pages = [
+    { id: 'puer', kind: 'tea_family', label: 'Pu’er' },
+    { id: 'shou', kind: 'tea_type', label: 'Shou', parentId: 'puer' },
+    { id: 'gushu', kind: 'leaf_grade', label: 'Gushu', classOf: 'any' },
+    { id: 'gong-ting', kind: 'leaf_grade', label: 'Gong Ting', classOf: 'shou' },
+    { id: 'ya-bao', kind: 'leaf_grade', label: 'Ya Bao', classOf: 'own' },
+  ];
+  it('offers the grades of the tea\'s family first, then those used across types, never a tea of its own', () => {
+    expect(gradeChoices('Shou', pages).map(page => page.id)).toEqual(['gong-ting', 'gushu']);
+    expect(gradeChoices('Oolong', pages).map(page => page.id)).toEqual(['gushu']);
+    expect(gradeChoices(undefined, pages).map(page => page.id)).toEqual(['gushu']);
   });
 });

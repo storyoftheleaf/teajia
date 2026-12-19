@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import type { TeaMenuItem } from '../../types/events';
 
 interface TeaMenuPreviewProps {
@@ -21,7 +22,9 @@ function isRevealed(item: TeaMenuItem, eventDate: string): boolean {
     return now >= new Date(item.revealDate);
   }
 
-  return false;
+  // No reveal date: the invitation already names this tea to anyone with the
+  // link, so the guest's own pass names it too (they look it up before coming).
+  return true;
 }
 
 const TeaMenuPreview: React.FC<TeaMenuPreviewProps> = ({ teaMenu, eventDate, className = '' }) => {
@@ -53,7 +56,10 @@ const TeaMenuPreview: React.FC<TeaMenuPreviewProps> = ({ teaMenu, eventDate, cla
                         </span>
                       </div>
                       <h4 className="font-display text-ui-16 text-tea-text">
-                        {item.customName || item.productName}
+                        {/* A shop tea opens the shop's own page; a tea the host only named stays text. */}
+                        {item.shopPath
+                          ? <Link to={item.shopPath} className="tap-target inline-flex items-center underline decoration-tea-border underline-offset-4 hover:text-tea-gold">{item.customName || item.productName}</Link>
+                          : (item.customName || item.productName)}
                       </h4>
                     </div>
                     <span className="text-tea-gold/30 font-display text-2xl leading-none shrink-0">

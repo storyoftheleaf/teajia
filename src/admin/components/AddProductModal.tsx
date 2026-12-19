@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { VendorFace } from '../../components/vendors/VendorFace';
 import { VendorFaceSheet, VendorFacesButton } from '../../components/vendors/VendorFaceSheet';
 import { toFaceVendor } from '../../components/vendors/vendorFaces';
+import { pickerListFor, useSupplierKinds } from '../../components/vendors/supplierKinds';
 import { X, Save, Layers, Edit, Loader2, UserCheck, RefreshCw, Tag, Globe, FileText, Image as ImageIcon, Upload, Trash2, Star, ChevronDown, Compass, ExternalLink } from 'lucide-react';
 import { api } from '../../lib/api';
 import { Currency, Product, ExchangeRate, ProductType } from '../types';
@@ -79,12 +80,18 @@ const VendorPicker = ({
   value,
   onChange,
   className,
+  product,
 }: {
   value: string;
   onChange: (name: string) => void;
   className?: string;
+  /** The tea or piece being added: its sellers only (`supplierKinds.ts`). */
+  product: { type: string; isPersonal?: boolean };
 }) => {
-  const { data: customers = [], refetch: refetchCustomers } = useCustomers();
+  const { data: allCustomers = [], refetch: refetchCustomers } = useCustomers();
+  const kinds = useSupplierKinds();
+  const { list, cabinet } = pickerListFor(product);
+  const customers = useMemo(() => kinds.filter(allCustomers, list, { cabinet, keep: value }), [kinds, allCustomers, list, cabinet, value]);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState(value);
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -141,7 +148,7 @@ const VendorPicker = ({
     return () => document.removeEventListener('mousedown', handler);
   }, []);
 
-  const isNew = query.trim() && !vendors.some(v => v.toLowerCase() === query.trim().toLowerCase());
+  const isNew = query.trim() && !allCustomers.some(c => c.tags?.includes('vendor') && c.name.toLowerCase() === query.trim().toLowerCase());
 
   const createVendor = async (name: string) => {
     try {
@@ -157,7 +164,7 @@ const VendorPicker = ({
   };
 
   const addVendorTag = async (name: string) => {
-    const existing = customers.find(c => c.name.toLowerCase() === name.toLowerCase());
+    const existing = allCustomers.find(c => c.name.toLowerCase() === name.toLowerCase());
     if (existing && !existing.tags?.includes('vendor')) {
       try {
         await api.customers.update(existing.id, {
@@ -174,7 +181,7 @@ const VendorPicker = ({
     setOpen(false);
     if (!name) return;
 
-    const existing = customers.find(c => c.name.toLowerCase() === name.toLowerCase());
+    const existing = allCustomers.find(c => c.name.toLowerCase() === name.toLowerCase());
     if (!existing) {
       setPendingVendor(name);
       setConfirmOpen(true);
@@ -1203,6 +1210,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({ isOpen, onClos
               <div>
                 <label className={labelStyle}>Source</label>
                 <VendorPicker
+                  product={formData}
                   value={formData.vendor}
                   onChange={(name) => setFormData(prev => ({ ...prev, vendor: name }))}
                   className={inputStyle}

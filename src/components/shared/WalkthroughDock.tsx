@@ -1,6 +1,13 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, ArrowLeft, X, CheckCircle, Warning, Eye, CaretUp, CaretDown } from '@phosphor-icons/react';
+import { ArrowRight } from '@phosphor-icons/react/dist/csr/ArrowRight';
+import { ArrowLeft } from '@phosphor-icons/react/dist/csr/ArrowLeft';
+import { X } from '@phosphor-icons/react/dist/csr/X';
+import { CheckCircle } from '@phosphor-icons/react/dist/csr/CheckCircle';
+import { Warning } from '@phosphor-icons/react/dist/csr/Warning';
+import { Eye } from '@phosphor-icons/react/dist/csr/Eye';
+import { CaretUp } from '@phosphor-icons/react/dist/csr/CaretUp';
+import { CaretDown } from '@phosphor-icons/react/dist/csr/CaretDown';
 import { useWalkthrough, type StepVerdict } from '../../lib/walkthroughStore';
 
 /**

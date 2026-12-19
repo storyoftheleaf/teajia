@@ -2,11 +2,13 @@
 
 > Before you start: read [the handoff](TEA-WISDOM-HANDOFF.md) for what is open right now. This chain is step 7 of [the tea system map](TEA-SYSTEM-MAP.md).
 
-How a tea that has just gone public gets its Tea Wisdom entry, and every Wisdom page it needs, without any agent deciding where anything goes. Approved by Adrian on 2026-11-27 ([process page](https://claude.ai/artifact/8N9HcPPeDqHmfUbZbLdT21)). The rule this serves is in [CLAUDE.md](../../CLAUDE.md#the-wisdom-base-is-one-place-adrian-2026-11-27): one Wisdom Base, records plus pages, joined by id. The storage is described in [TEA_WISDOM_BASE.md](../TEA_WISDOM_BASE.md#one-wisdom-base-two-layers-read-this-before-adding-anything).
+How a new tea gets its Tea Wisdom entry before it goes on the shop (Adrian, 2026-12-16: a tea is told through the schema first; `set_tea_visibility` refuses one with no entry), and every Wisdom page it needs, without any agent deciding where anything goes. Approved by Adrian on 2026-11-27 ([process page](https://claude.ai/artifact/8N9HcPPeDqHmfUbZbLdT21)). The rule this serves is in [CLAUDE.md](../../CLAUDE.md#the-wisdom-base-is-one-place-adrian-2026-11-27): one Wisdom Base, records plus pages, joined by id. The storage is described in [TEA_WISDOM_BASE.md](../TEA_WISDOM_BASE.md#one-wisdom-base-two-layers-read-this-before-adding-anything).
 
-The chain is run by the `/tea-wisdom` command (`.claude/commands/tea-wisdom.md`), only when Adrian asks. An Opus judge approves pages and entries in Adrian's place, against his written rules, and holds back only what it is not sure of (Adrian, 2026-11-27: approving everything himself is not the right workflow). Adrian's part is the few held items, a "what went up" page he reads when he likes, and "push". His corrections become rules, so the judge and every writer improve together.
+The chain is run by the `/tea-wisdom` command (`.claude/commands/tea-wisdom.md`), only when Adrian asks. A tap of **Write it now** on a tea's listing in Stock is him asking: it leaves a request that `wisdom_entry_requests` on the connector lists (to_write, then ready_to_list), and for that tea his tap is also his "push" and his word to put it on the shop once its entry has shipped (Adrian, 2026-12-16: "easy to activate and write it out rather than waiting forever"). The scheduled writing run reads those requests first. An Opus judge approves pages and entries in Adrian's place, against his written rules, and holds back only what it is not sure of (Adrian, 2026-11-27: approving everything himself is not the right workflow). Adrian's part is the few held items, a "what went up" page he reads when he likes, and "push". His corrections become rules, so the judge and every writer improve together.
 
 ## The rules every step keeps
+
+0. **The schema decides how a tea is told.** Every page and entry follows [TEA_LADDERS.md](../TEA_LADDERS.md) (six ladders, depths per rung: line, paragraph, why, plus the chip kinds: + science, ☯ Chinese medicine, ❦ history, ◎ mind, ✦ thought; the 300 to 450 word span; each ladder's style) and the listing schema in [PRODUCT_DESCRIPTION_STYLE.md](../PRODUCT_DESCRIPTION_STYLE.md#the-listing-part-by-part-the-schema). The composer reads both; `entryProblems` refuses an entry that leaves out a valuable fact, hedges one ("grower's word"), gives keeping tips or passes 450 words. A thin tea is never padded: its missing rungs are step 2's research list, deepest-value first.
 
 1. **Nothing is invented.** No fact, date, year, cost, price, altitude or grade that the tea's record or an approved claim does not give. A fact that is missing goes into a Wisdom page first, never straight into an entry.
 2. **No agent reads facts out of the tea's name.** A place or an age is used only when the record holds it; the name may confirm a recorded place, but never supply one. A grade or mark in the name (Palace Grade is Gong Ting) counts only when the shared matcher finds it (`gradeIdsIn` in `src/wisdom/reference/teaMatching.ts`, which the check and the composer both use), never by an agent's own reading.
@@ -58,7 +60,7 @@ A page's id is always the id of its record. If the record row does not exist (st
 
 **Kits come only through this chain (Adrian, 2026-11-27).** A type or style kit is drafted here, by `/tea-wisdom`, when the check reports it missing, and it stops at Adrian's review like any page. No separate session, folder or batch writes kits. The 15 approved kits on main are the models; the sections every kit has are in [the kit template](../../todo/plans/tea-wisdom-all-teas.md#the-kit-template).
 
-**Read first:** this file; [WISDOM_PAGE_STYLE.md](../WISDOM_PAGE_STYLE.md), the rules for how every page reads, which grow from Adrian's review notes; one approved page of the same kind (`shou.md` for a style, `banzhang.md` for a place, `y562.md` for a named tea); [the claims contract](../_notes/tea-wisdom-claims.md).
+**Read first:** this file; [TEA_LADDERS.md](../TEA_LADDERS.md) sections 2 and 5 (every section is written at three depths, a line, a paragraph and a geeky why with its compound, number or study); [WISDOM_PAGE_STYLE.md](../WISDOM_PAGE_STYLE.md), the rules for how every page reads, which grow from Adrian's review notes; one approved page of the same kind (`shou.md` for a style, `banzhang.md` for a place, `y562.md` for a named tea); [the claims contract](../_notes/tea-wisdom-claims.md).
 
 **Research method.** It used to live in the vault at `Teajia/Research/tea-wisdom/HOW-TO-RESEARCH.md`; this section now holds it.
 
@@ -121,7 +123,7 @@ Run this once the drafted pages and composed entries are all in (steps 2, 4 and 
 
 ## Step 4. Write the entry (Opus)
 
-- **Run:** `node scripts/tea-wisdom-compose/compose.mjs --products <file> --ids <id>`. It reads the record, the approved claims that match it, [PRODUCT_DESCRIPTION_STYLE.md](../PRODUCT_DESCRIPTION_STYLE.md), `rules.json` and `examples.md`, and writes `data/tea-reference/entries/<productId>.json`.
+- **Run:** `node scripts/tea-wisdom-compose/compose.mjs --products <file> --ids <id>`. It reads the record (with its plant, plant age and mountain from Curate), the approved claims that match it, [PRODUCT_DESCRIPTION_STYLE.md](../PRODUCT_DESCRIPTION_STYLE.md), [TEA_LADDERS.md](../TEA_LADDERS.md), `rules.json` and `examples.md`, and writes `data/tea-reference/entries/<productId>.json`. It leads with the tea's deepest one or two ladders.
 - Each tea takes two or three Opus calls, about 3 minutes.
 - **Never** hand-edit an entry's text to add a fact.
 

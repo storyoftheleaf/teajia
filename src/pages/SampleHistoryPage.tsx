@@ -1,3 +1,4 @@
+import { WhatThereIs, tableDoors } from '../components/teaTable/WhatThereIs';
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -57,12 +58,11 @@ export function SampleHistorySection({ embedded = false }: { embedded?: boolean 
       )}
 
       {!isLoading && !isError && samples.length === 0 && (
-        <div className="rounded border border-tea-border bg-tea-surface p-8 text-center">
-          <Icons.Leaf className="w-8 h-8 text-tea-gold/40 mx-auto mb-3" />
-          <p className="text-ui-16 text-tea-text mb-1">No samples yet</p>
-          <p className="text-ui-12 text-tea-text-sec max-w-xs mx-auto">
+        <div data-testid="samples-onward">
+          <p className="text-ui-14 text-tea-text-sec">
             Samples Teajia curates for you will appear here once they're sent.
           </p>
+          <WhatThereIs rooms={1} doors={tableDoors()} />
         </div>
       )}
 

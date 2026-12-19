@@ -1,5 +1,5 @@
 -- Teajia family: the shape a photograph is shown in.
--- Plan: todo/plans/teajia-family.md (changes of 2026-11-20).
+-- Plan: https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/teajia-family.md (changes of 2026-11-20).
 --
 -- Every photograph is shown square unless its author picks upright (2:3) or
 -- across (3:2) from the zoom. The stored file is never changed; this is only

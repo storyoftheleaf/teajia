@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:55:27.466Z",
+  "composedAt": "2026-12-16T15:34:26.175Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,24 +11,37 @@
     "form": "Rolled",
     "year": 2019,
     "origin": "Li Shan, Taiwan",
-    "stockGrams": null,
-    "pricePerGramUsd": null,
-    "tags": []
+    "stockGrams": 150,
+    "pricePerGramUsd": 0.61,
+    "tags": [
+      "crisp floral",
+      "alpine mineral",
+      "sweet pear",
+      "lingering butter"
+    ]
   },
   "entry": {
     "productId": "9fd4470c-41fe-482b-88c0-d867afe2eeb8",
     "paragraphs": [
       {
-        "layer": "place",
-        "text": "This [oolong](oolong:definition) comes from [Li Shan](li-shan:where-it-is), Pear Mountain, a high area in the middle of Taiwan whose tea gardens are the highest on the island, at roughly 1,800 to 2,500 metres. Most places put it in [Heping District, Taichung](li-shan:taichung-or-nantou). Tea came to these slopes late, in the last decades of the twentieth century, and by the 1990s Li Shan counted as one of the island's main [high mountain tea](li-shan:history) names."
+        "layer": "grade",
+        "label": "The tree",
+        "text": "This is a rolled [Taiwan oolong](taiwan-oolong:definition) from Li Shan, made in 2019 from wild tea. Its Chinese name says ye sheng, the word for [wild](wild:definition) tea, which comes from plants that grew up by themselves. The trade keeps that word apart from [ye fang](wild:ye-fang), “let go wild”, which names a planted garden left alone for years with grasses growing up between the bushes."
       },
       {
         "layer": "place",
-        "text": "Cold shapes the leaf at this height. Nights are cool and [mist and cloud](li-shan:why-people-value-it) sit on the slopes, so the leaves grow slowly, and the cold allows fewer harvests in a year. The usual tea of the area is lightly oxidised and rolled into balls, the way most [Taiwan oolong](taiwan-oolong:definition) is made."
+        "label": "The place",
+        "text": "[Li Shan](li-shan:where-it-is), Pear Mountain, is a high mountain area in the middle of Taiwan on the Central Cross-Island Highway, in Heping District of Taichung, and its gardens are the highest on the island, at roughly 1,800 to 2,500 metres. People [value it for cold](li-shan:why-people-value-it): the nights are cool, mist and cloud sit on the slopes, the sun reaches the leaf for only short spells, and frost or snow can come in winter, so the leaf grows slowly and the cold allows only a few harvests a year on steep, hard ground. The orchards came first, since [pear, peach and apple trees](li-shan:history) were planted after the highway opened, and tea went in among them in the last decades of the twentieth century. By the 1990s Li Shan counted as one of Taiwan’s main high mountain tea names."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "Oolong reached Taiwan with settlers from Fujian, who brought the plants and the craft, and most of the island’s oolong is rolled into tight balls, as this one is. In the 1860s it was sold abroad as Formosa Oolong, and in the late twentieth century, as more of it was drunk at home, [high mountain oolong](taiwan-oolong:history) came to the front of the island’s tea."
       },
       {
         "layer": "age",
-        "text": "This lot is from 2019, which makes it seven years old. That is still young by the measure of [lao cha](taiwan-oolong:ageing), Taiwan's tradition of keeping oolong for years, where those who give a figure put old tea at somewhere between ten and thirty years."
+        "label": "The years",
+        "text": "At seven years old, this tea sits at the start of Taiwan’s tradition of keeping oolong, called [lao cha](taiwan-oolong:ageing), old tea. No standard says how many years make an oolong old, and those who give a figure put it between ten and thirty. An oolong kept this way goes on changing slowly with the years."
       }
     ],
     "notice": {
@@ -37,13 +50,23 @@
       "text": "In light high mountain tea: a sweet, floral cup, often creamy or buttery, with little bitterness and a long sweet aftertaste. In roasted Dong Ding: caramel, ripe fruit, nuts and a toasted aroma. In Baozhong: floral notes and a clear, bright liquor. In Oriental Beauty: ripe fruit and honey, with little bitterness."
     },
     "missing": [
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
     {
-      "claimId": "oolong:definition",
+      "claimId": "taiwan-oolong:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "wild:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "wild:ye-fang",
       "rev": 1
     },
     {
@@ -51,7 +74,7 @@
       "rev": 1
     },
     {
-      "claimId": "li-shan:taichung-or-nantou",
+      "claimId": "li-shan:why-people-value-it",
       "rev": 1
     },
     {
@@ -59,11 +82,7 @@
       "rev": 1
     },
     {
-      "claimId": "li-shan:why-people-value-it",
-      "rev": 1
-    },
-    {
-      "claimId": "taiwan-oolong:definition",
+      "claimId": "taiwan-oolong:history",
       "rev": 1
     },
     {
@@ -76,6 +95,17 @@
     }
   ],
   "problems": [],
-  "unsupported": [],
-  "approvedAt": "2026-11-27T04:17:00.055Z"
+  "unsupported": [
+    {
+      "sentence": "This is a rolled Taiwan oolong from Li Shan, made in 2019 from wild tea.",
+      "words": "made in 2019 from wild tea",
+      "why": "The record only has 'Wild' in the name; the wild claim says the word on a label is the seller's and does not say whether a tea is truly wild, so stating the tea is from wild tea is beyond support."
+    },
+    {
+      "sentence": "Its Chinese name says ye sheng, the word for wild tea, which comes from plants that grew up by themselves rather than being set out in rows and tended.",
+      "words": "rather than being set out in rows and tended",
+      "why": "'Set out in rows' appears in no claim; the claims say wild trees came up by themselves in forest and were never planted or tended. It also presents the name's word as describing this lot."
+    }
+  ],
+  "approvedAt": "2026-12-16T15:34:52.483Z"
 }

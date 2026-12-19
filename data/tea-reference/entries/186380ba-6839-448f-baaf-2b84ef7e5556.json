@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-29T12:13:46.407Z",
+  "composedAt": "2026-12-16T00:34:26.186Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -19,16 +19,24 @@
     "productId": "186380ba-6839-448f-baaf-2b84ef7e5556",
     "paragraphs": [
       {
-        "layer": "named",
-        "text": "[Mahei](mahei-gushu-red:tea-name) is a village in Yiwu, in the north of Mengla County in Xishuangbanna, east of the Lancang River. The area is one of the old [Six Famous Tea Mountains](greater-yiwu:where-it-is), and its main town has long gathered and processed leaf from the hamlets around it. Old trees still grow in Mahei, and a stretch of the old [Tea Horse Road](mahei:village-road-and-harvest) runs through it. A label with only the area's name can cover many places, so naming Mahei too gives you a [label you can check](greater-yiwu:on-a-label)."
+        "layer": "grade",
+        "label": "The tree",
+        "text": "The [name reads](mahei-gushu-red:tea-name) as a place, a kind of tree and a style: Mahei, gushu and hong cha. [Gushu](gushu:definition) means old tree, and it tells you this leaf came from old tea trees rather than plantation bushes. The line most often drawn for an old tree is [100 years](gushu:age-and-plantation), and these grow as full trees, unlike the low, clipped bushes set in rows on terraces from about the 1970s. Old trees give [little leaf](gushu:why-valued), so there is far less of it, and a [2022 study](gushu:age-and-plantation-why) found leaf from gardens over 100 years old had more free amino acids, 3.43% against 2.81%, and more caffeine than plantation leaf."
       },
       {
-        "layer": "grade",
-        "text": "[Gushu](gushu:definition) means old tree: the leaf came from old tea trees rather than plantation bushes, the low clipped rows planted on terraces for yield from about the 1970s. The line is most often drawn at a hundred years, though [where it falls](gushu:age-and-plantation) isn't settled. An old tree gives little leaf each year, which is [why there is so little of it](gushu:why-valued). On this tea, the word tells you about the trees, not about [how the leaf was made](gushu:on-ripe-and-red)."
+        "layer": "place",
+        "label": "The place",
+        "text": "Mahei is a village in [Yiwu](greater-yiwu:where-it-is), in the north of Mengla County in Xishuangbanna, on the east side of the Lancang River, the upper Mekong. Yiwu is one of the old Six Famous Tea Mountains, and Mahei is one of the villages around the town where old trees still grow. A section of the old [Tea Horse Road](mahei:village-road-and-harvest) passes through the village, and in spring the harvest there takes many hands."
       },
       {
         "layer": "type",
-        "text": "It was made as red tea, which English calls black tea: the leaf is [fully oxidised](red:definition), so once its cells are broken, its own enzymes turn it from green to reddish brown. This is the 2025 picking."
+        "label": "The making",
+        "text": "This leaf was made into [red tea](red:definition), the tea English calls black tea. On a red tea, [gushu hong cha](gushu:on-ripe-and-red) simply means red tea made from old tree leaf instead of plantation leaf. The leaf is [withered, rolled](red:making), left to oxidise in warm, damp air until it turns reddish brown, and then dried with hot air to end the change. That oxidation is what builds the [theaflavins and thearubigins](red:making-why), the pigments that give the tea its colour."
+      },
+      {
+        "layer": "age",
+        "label": "The years",
+        "text": "This is a 2025 picking, so it is about a year old. Red tea has [no tradition of ageing](red:ageing): it is a tea made to be drunk fresh, and this one is still in its first years."
       }
     ],
     "notice": {
@@ -37,6 +45,8 @@
       "text": "A sweet cup, often with honey, floral or fruity notes, malt in many, and a brisk strength in the stronger teas. The liquor runs red, bright to deep."
     },
     "missing": [
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -44,18 +54,6 @@
   "claimUses": [
     {
       "claimId": "mahei-gushu-red:tea-name",
-      "rev": 1
-    },
-    {
-      "claimId": "greater-yiwu:where-it-is",
-      "rev": 1
-    },
-    {
-      "claimId": "mahei:village-road-and-harvest",
-      "rev": 1
-    },
-    {
-      "claimId": "greater-yiwu:on-a-label",
       "rev": 1
     },
     {
@@ -71,11 +69,31 @@
       "rev": 1
     },
     {
+      "claimId": "gushu:age-and-plantation-why",
+      "rev": 2
+    },
+    {
+      "claimId": "greater-yiwu:where-it-is",
+      "rev": 1
+    },
+    {
+      "claimId": "mahei:village-road-and-harvest",
+      "rev": 1
+    },
+    {
+      "claimId": "red:definition",
+      "rev": 1
+    },
+    {
       "claimId": "gushu:on-ripe-and-red",
       "rev": 3
     },
     {
-      "claimId": "red:definition",
+      "claimId": "red:making",
+      "rev": 1
+    },
+    {
+      "claimId": "red:ageing",
       "rev": 1
     },
     {
@@ -85,5 +103,6 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-29T14:37:20.612Z"
+  "fixedBy": "Opus 5.5, checker flags fixed by hand 2026-12-16",
+  "approvedAt": "2026-12-16T00:36:25.332Z"
 }

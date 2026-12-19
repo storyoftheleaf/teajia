@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-12-03T04:48:10.756Z",
+  "composedAt": "2026-12-16T04:31:00.071Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -12,7 +12,7 @@
     "year": 1990,
     "origin": "Yunnan, China",
     "stockGrams": 500,
-    "pricePerGramUsd": 0.82,
+    "pricePerGramUsd": 0.8,
     "tags": [
       "mineral",
       "woody",
@@ -23,16 +23,14 @@
     "productId": "28436463-2272-4f68-83e1-b6d86f798be2",
     "paragraphs": [
       {
-        "layer": "lot",
-        "text": "This brick was made in 1990 from Yunnan leaf."
+        "layer": "type",
+        "label": "The making",
+        "text": "This brick is [ripe pu’er](shou:definition), pressed in Yunnan in 1990 from leaf that was first fermented in a warm, damp pile. In [wet piling](shou:wet-piling) the heat comes from the microbes themselves, so the heap is covered, turned about once a week to let air in, and kept below about 65°C so the leaf does not char. Yunnan only [learned the pile in 1973](shou:piling-1973), when a team of seven from the Kunming, Menghai and Xiaguan factories went to Guangzhou to study it, and by 1975 Menghai’s method had settled into the ripe pu’er made today. A 1990 brick comes from the style’s first two decades."
       },
       {
         "layer": "age",
-        "text": "It sits well past the ten-year mark the trade uses for [aged ripe pu’er](shou:age-aged). The leaf keeps changing slowly with the air and moisture around it, which is why storage matters as much as the years: clean, dry keeping is what lets a ripe pu’er age well."
-      },
-      {
-        "layer": "type",
-        "text": "[Ripe pu’er](shou:definition) is fermented in a warm, damp pile before it is pressed, so it is ready to drink soon after it is made, while raw pu’er is usually aged for years. In [wet piling](shou:wet-piling), sun-dried leaf is wetted and heaped so heat, moisture and microbes can work on it, and the pile is turned about once a week to spread the heat and let air in. Yunnan’s state factories only brought the method into production in 1973, after a [team from Kunming, Menghai and Xiaguan](shou:piling-1973) went to the Guangzhou tea factory to learn it."
+        "label": "The years",
+        "text": "At thirty-six years, this brick has spent the decades since its pressing in Guangzhou’s tea trade. After ten years or more a ripe pu’er counts as [aged](shou:age-aged), and the leaf keeps changing slowly with the air and moisture around it. That is why where a brick spent its years shapes it as much as how many there were."
       }
     ],
     "notice": {
@@ -42,15 +40,13 @@
     },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
   },
   "claimUses": [
-    {
-      "claimId": "shou:age-aged",
-      "rev": 1
-    },
     {
       "claimId": "shou:definition",
       "rev": 1
@@ -64,11 +60,15 @@
       "rev": 1
     },
     {
+      "claimId": "shou:age-aged",
+      "rev": 1
+    },
+    {
       "claimId": "shou:notice-aged",
       "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-12-03T05:29:41.261Z"
+  "approvedAt": "2026-12-16T04:31:14.609Z"
 }

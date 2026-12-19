@@ -1,6 +1,6 @@
 {
   "status": "approved",
-  "composedAt": "2026-11-27T03:51:25.807Z",
+  "composedAt": "2026-12-16T00:34:26.189Z",
   "writer": "claude opus",
   "checker": "claude opus",
   "record": {
@@ -11,8 +11,8 @@
     "form": "Brick",
     "year": 2009,
     "origin": "Menghai, Yunnan, China",
-    "stockGrams": 1750,
-    "pricePerGramUsd": 0.28,
+    "stockGrams": 1500,
+    "pricePerGramUsd": 0.25,
     "tags": [
       "aged sweetness",
       "clean earth",
@@ -26,15 +26,23 @@
     "paragraphs": [
       {
         "layer": "named",
-        "text": "[Nanqiao](nanqiao-ruigong-brick:nanqiao-name) was once the name of the county around Mengzhe in southern Yunnan. Menghai County Nanqiao Tea Company, founded in February 2004, kept that old name for itself. The China Tea Marketing Association lists Che Fo Nan as its brand and records that its teas went to Hong Kong, Taiwan and Southeast Asia. Ruigong bricks reached that trade: at a Malaysian tea fair in 2022, the exhibitor Quanyuxuan offered five of them together at stall 27, listed as [ripe tea from 2008](nanqiao-ruigong-brick:malaysian-tea-fair), a year older than this one."
+        "label": "The strain",
+        "text": "[Nanqiao](nanqiao-ruigong-brick:nanqiao-name) was once the name of the county around Mengzhe in southern Yunnan, and Menghai County Nanqiao Tea Company, founded in February 2004, kept that old place name. The company’s brand is Che Fo Nan, and it sold its teas in Hong Kong, Taiwan and Southeast Asia. Ruigong (瑞贡) in the name means auspicious tribute, after the pu’er Yunnan once sent to the Qing court, and jin zhuan (金砖) means gold brick; on a label today the tribute word is a name of praise, not a record of where this brick went."
+      },
+      {
+        "layer": "place",
+        "label": "The place",
+        "text": "The leaf comes from Menghai County. On a label, [Menghai](menghai-county:county-and-factory) can mean the county where the leaf grew or Menghai Tea Factory, which sits in the county, and the two are not the same. Here it names the county, and the maker is Nanqiao, a separate company. Buyers seek out [Menghai](menghai-county:why-people-value-it) for its trees, its old gardens growing in and beside living forest in a warm, wet climate."
       },
       {
         "layer": "type",
-        "text": "This brick holds leaf from [Menghai County](menghai-county:county-and-factory), made into [ripe pu’er](shou:definition) in 2009. The leaf was heaped warm and damp in a [fermenting pile](shou:wet-piling) and turned so that air could reach it, all to give in weeks the dark cup that raw pu’er takes years to reach. Yunnan’s state factories brought that method into production in 1973, so this brick comes from the style’s fourth decade."
+        "label": "The making",
+        "text": "This brick is [ripe pu’er](shou:definition), so its leaf was fermented in a warm, damp pile before it was pressed. The pile was developed to give, in weeks, what Hong Kong and Guangdong drinkers knew from raw pu’er aged for years. In [wet piling](shou:wet-piling), sun dried leaf is wetted and heaped, and the microbes in it make their own heat, so the pile is covered, turned about once a week and kept below about 65°C so the leaf will not char. Menghai’s factory was part of the [team of seven](shou:piling-1973) that went to Guangzhou in 1973 to learn the method, and by 1975 Menghai’s way had settled into the ripe pu’er made today."
       },
       {
         "layer": "age",
-        "text": "At seventeen years it is well past the ten that the trade counts as [aged ripe pu’er](shou:age-aged). The leaf keeps changing slowly with the air and moisture around it, which is why the way it has been kept matters as much as its years."
+        "label": "The years",
+        "text": "It was pressed in 2009, which gives it seventeen years. That puts it past the ten years after which the trade counts a ripe pu’er as [aged](shou:age-aged). The leaf keeps changing slowly with the air and moisture around it, which is why where a brick like this was kept matters as much as how long."
       }
     ],
     "notice": {
@@ -43,6 +51,8 @@
       "text": "A smooth, deep cup with woody, date-like or medicinal notes, which the trade calls aged aroma."
     },
     "missing": [
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
       "A voice note from you on this lot",
       "Photos"
     ]
@@ -61,12 +71,20 @@
       "rev": 1
     },
     {
+      "claimId": "menghai-county:why-people-value-it",
+      "rev": 2
+    },
+    {
       "claimId": "shou:definition",
       "rev": 1
     },
     {
       "claimId": "shou:wet-piling",
       "rev": 2
+    },
+    {
+      "claimId": "shou:piling-1973",
+      "rev": 1
     },
     {
       "claimId": "shou:age-aged",
@@ -79,5 +97,5 @@
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-11-27T04:17:01.991Z"
+  "approvedAt": "2026-12-16T00:36:29.349Z"
 }

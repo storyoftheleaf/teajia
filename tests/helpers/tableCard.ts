@@ -8,11 +8,12 @@ export async function openDoors(page: Page) {
   return page.getByRole('group', { name: 'How guests get a seat' });
 }
 
+/** The seats are typed into the number, the quick way a host reaches a large table. */
 export async function setSeats(page: Page, seats: number) {
-  const fewer = page.getByRole('button', { name: 'One seat fewer' });
-  const more = page.getByRole('button', { name: 'One seat more' });
-  while (await fewer.isEnabled()) await fewer.click();
-  for (let n = 1; n < seats; n += 1) await more.click();
+  const number = page.getByTestId('table-card-seats-number');
+  await number.fill(String(seats));
+  await number.press('Enter');
+  await expect(number).toHaveValue(String(seats));
 }
 
 export async function writeTableCard(page: Page, card: {

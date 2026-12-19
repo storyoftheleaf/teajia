@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
 import { api } from '../lib/api';
+import { passwordProblem, PASSWORD_HINT, PASSWORD_MIN_LENGTH } from '../../shared/passwordStrength';
 import { authPagePath } from '../lib/authNavigation';
 import { Icons } from '../components/Icons';
 
@@ -26,8 +27,9 @@ const ResetPasswordPage: React.FC = () => {
       setError('Invalid reset link. Please request a new one from your administrator.');
       return;
     }
-    if (newPassword.length < 6) {
-      setError('Password must be at least 6 characters.');
+    const weak = passwordProblem(newPassword);
+    if (weak) {
+      setError(weak);
       return;
     }
     if (newPassword !== confirmPassword) {
@@ -105,11 +107,11 @@ const ResetPasswordPage: React.FC = () => {
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
             className={inputClass}
-            placeholder="Min 6 characters"
+            placeholder={`At least ${PASSWORD_MIN_LENGTH} characters`}
             required
             autoFocus
           />
-          <p className="text-ui-12 text-tea-text-dim mt-1">Must be at least 6 characters.</p>
+          <p className="text-ui-12 text-tea-text-dim mt-1">{PASSWORD_HINT}</p>
         </div>
         <div>
           <label className={labelClass}>Confirm new password</label>

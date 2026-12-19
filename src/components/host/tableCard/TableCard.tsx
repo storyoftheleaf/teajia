@@ -5,14 +5,14 @@
 // open their choices in place. Sealed, the same card is the table as made.
 // Design: Fable's option 1, "The card writes itself"
 // (project files host-table-facelift/options.md).
-import { useId, useState, type ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useId, useRef, useState, type FormEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
 import { DoorDrawing, SeatCup, TeaTableDrawing } from '../../teaSpace/drawings';
 import { mediaUrl } from '../../../lib/mediaUrl';
 import type { HostedTableDoor } from '../../../lib/hostingApi';
 import {
-  WARM_HOURS, WEEKDAY_WORDS, clockWords, dayValue, dayWords, hourWords, monthWeeks, monthWords, moonEvent, moonPhase, moonWord, readDay, seatWords,
+  TABLE_LENGTHS, WARM_HOURS, WEEKDAY_WORDS, clockPlus, clockWords, dayValue, dayWords, hourWords, monthWeeks, rangeWords, monthWords, moonEvent, moonPhase, moonWord, readDay, seatWords,
 } from '../../../lib/tableWords';
+import { PlanTray, planWords, readyMoments, type GatheringTimingValue } from './GatheringTiming';
 import { DOOR_HAPPENS, DOOR_LATER, DOOR_WORDS } from '../hostTableParts';
 import { useTeaSpaceOwner } from '../TeaSpacePageEditor';
 import { isBandFilm } from '../../teaSpace/TeaSpaceBands';
@@ -34,7 +34,7 @@ export interface TableCardSpace {
   theirs?: boolean;
   owner?: string | null;
 }
-export type TableCardTray = 'space' | 'day' | 'time';
+export type TableCardTray = 'space' | 'day' | 'time' | 'flow';
 
 const SEATS_MIN = 1;
 const SEATS_MAX = 40;
@@ -46,6 +46,23 @@ function useSpaceCover(space: TableCardSpace | undefined): string | null {
   if (first) return mediaUrl(first);
   return space?.photo_url ?? null;
 }
+
+/** The hour line's words and its quieter tail: "4:00 to 6:00" and "in the afternoon". */
+function hourLine(start: string, until: string): [string, string, string] {
+  if (!start) return ['', 'What hour?', ''];
+  const words = until ? rangeWords(start, until) : hourWords(start);
+  // One part of the day, at the end, becomes the tail; across midday the words stay whole.
+  const parts = words.match(/ (in the|at) [a-z]+/g) ?? [];
+  const only = parts.length === 1 ? parts[0] : '';
+  return only && words.endsWith(only) ? [words.slice(0, -only.length), 'What hour?', only.trim()] : [words, 'What hour?', ''];
+}
+
+/** The plan: a few written lines. */
+const PlanGlyph = () => (
+  <svg className="tsb-dr htc-glyph" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M3 7 H5 M3 12 H5 M3 17 H5 M8 7 H21 M8 12 H21 M8 17 H16" />
+  </svg>
+);
 
 const Chevron = () => (
   <svg className="htc-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4 L6 8 L10 4" /></svg>
@@ -177,23 +194,156 @@ export function WarmHours({ value, onChange }: { value: string; onChange: (time:
   );
 }
 
-/** The seats as cups, one fewer and one more; `least` keeps it above the seats already taken. */
+/**
+ * The hour with its end (Adrian, 2026-12-15: "you don't have start and end
+ * time"): it begins at one of the warm hours, and ends after one of the usual
+ * lengths, or at any time typed. Picking a start gives two hours until the end
+ * is chosen.
+ */
+export function HourRange({ start, until, onStart, onUntil }: {
+  start: string; until: string; onStart: (time: string) => void; onUntil: (time: string) => void;
+}) {
+  const lengths = start ? TABLE_LENGTHS.map(length => ({ ...length, at: clockPlus(start, length.minutes) })).filter(length => length.at) : [];
+  return (
+    <div className="htc-range">
+      <p className="htc-line-head">It begins at</p>
+      <WarmHours value={start} onChange={onStart} />
+      {start && (
+        <>
+          <p className="htc-line-head htc-range-end">and ends at</p>
+          <div className="htc-hours htc-ends" role="group" aria-label="It ends at">
+            {lengths.map(length => (
+              <button key={length.minutes} type="button" className="htc-hour" aria-pressed={until === length.at} onClick={() => onUntil(length.at)}>
+                <b>{clockWords(length.at)}</b><i>{length.word}</i>
+              </button>
+            ))}
+          </div>
+          <label className="htc-another">
+            another time
+            <input type="time" name="until" value={until} min={start} aria-label="Another end time" onChange={event => event.target.value && onUntil(event.target.value)} />
+          </label>
+        </>
+      )}
+    </div>
+  );
+}
+
+/** A tea space of the host's own, named where the space is chosen: its name and the area people see. */
+function NameSpaceTile({ onAdd }: { onAdd: (space: { name: string; area: string }) => Promise<void> }) {
+  const [writing, setWriting] = useState(false);
+  const [name, setName] = useState('');
+  const [area, setArea] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+  if (!writing) {
+    return (
+      <button type="button" className="htc-tile htc-drawn htc-tile-add" data-testid="table-card-add-space" onClick={() => setWriting(true)}>
+        <span className="htc-tile-drawing"><TeaTableDrawing /></span>
+        <span className="htc-tile-name">Name your tea space</span>
+      </button>
+    );
+  }
+  const keep = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (busy || !name.trim() || !area.trim()) return;
+    setBusy(true);
+    setError('');
+    try {
+      await onAdd({ name: name.trim(), area: area.trim() });
+    } catch (failed) {
+      setError((failed as Error).message || 'That did not keep. Try again.');
+      setBusy(false);
+    }
+  };
+  return (
+    <form className="htc-tile-write" onSubmit={keep} data-testid="table-card-space-form">
+      <input className="htc-tile-field htc-tile-field-name" name="space-name" value={name} maxLength={80} placeholder="Its name" aria-label="Its name"
+        autoFocus onChange={event => setName(event.target.value)} />
+      <input className="htc-tile-field" name="space-area" value={area} maxLength={80} placeholder="The area people see" aria-label="The area people see"
+        onChange={event => setArea(event.target.value)} />
+      {error && <p className="htc-tile-error" role="alert">{error}</p>}
+      <span className="htc-tile-actions">
+        <button type="button" className="btn-quiet tap-target" onClick={() => { setWriting(false); setError(''); }}>Cancel</button>
+        <button type="submit" className="btn-secondary tap-target" disabled={busy || !name.trim() || !area.trim()}>{busy ? 'Keeping…' : 'Keep this space'}</button>
+      </span>
+    </form>
+  );
+}
+
+/**
+ * Press and hold: one step at once, then steps that quicken, so forty seats is
+ * a moment's hold rather than forty taps. Lets go on release or leaving the button.
+ */
+function useHoldRepeat(step: () => void) {
+  const timer = useRef<number | null>(null);
+  const stepRef = useRef(step);
+  stepRef.current = step;
+  const stop = () => {
+    if (timer.current !== null) window.clearTimeout(timer.current);
+    timer.current = null;
+  };
+  useEffect(() => stop, []);
+  const start = () => {
+    stop();
+    // A button that disables itself at the limit stops hearing the release.
+    window.addEventListener('pointerup', stop, { once: true });
+    stepRef.current();
+    let wait = 360;
+    const again = () => {
+      stepRef.current();
+      wait = Math.max(50, wait * 0.78);
+      timer.current = window.setTimeout(again, wait);
+    };
+    timer.current = window.setTimeout(again, wait);
+  };
+  return {
+    onPointerDown: (event: PointerEvent<HTMLButtonElement>) => { if (event.button === 0) start(); },
+    onPointerUp: stop, onPointerLeave: stop, onPointerCancel: stop,
+    // A keyboard press is one step; the pointer already stepped on its own.
+    onClick: (event: MouseEvent<HTMLButtonElement>) => { if (event.detail === 0) stepRef.current(); },
+    onContextMenu: (event: MouseEvent<HTMLButtonElement>) => event.preventDefault(),
+  };
+}
+
+/**
+ * The seats as cups: hold the minus or plus to run, or tap the number and type
+ * it. `least` keeps it above the seats already taken. The host's own cup is
+ * always there, filled: a host always has a seat.
+ */
 export function CupSeats({ value, onChange, least = SEATS_MIN }: { value: number; onChange: (seats: number) => void; least?: number }) {
   const [grew, setGrew] = useState(false);
+  const [typed, setTyped] = useState<string | null>(null);
   const floor = Math.max(SEATS_MIN, least);
+  const latest = useRef(value);
+  latest.current = value;
+  const fewer = useHoldRepeat(() => { setGrew(false); onChange(Math.max(floor, latest.current - 1)); });
+  const more = useHoldRepeat(() => { setGrew(true); onChange(Math.min(SEATS_MAX, latest.current + 1)); });
+  const settle = () => {
+    if (typed === null) return;
+    const n = Number.parseInt(typed, 10);
+    if (Number.isFinite(n)) { setGrew(false); onChange(Math.min(SEATS_MAX, Math.max(floor, n))); }
+    setTyped(null);
+  };
   return (
     <div className="htc-seats">
       <span className="htc-seats-cups"><CupRow seats={value} freshLast={grew} /></span>
-      <button type="button" className="htc-round tap-target" aria-label="One seat fewer" disabled={value <= floor}
-        onClick={() => { setGrew(false); onChange(Math.max(floor, value - 1)); }}>
+      <button type="button" className="htc-round tap-target" aria-label="One seat fewer, hold for more" disabled={value <= floor} {...fewer}>
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13" /></svg>
       </button>
       <span className="htc-seats-mid">
-        <span className="htc-seat-count" aria-live="polite"><b>{value}</b> {value === 1 ? 'seat' : 'seats'} for guests</span>
+        <span className="htc-seat-count">
+          <input className="htc-seat-n" type="text" inputMode="numeric" pattern="[0-9]*" name="seats" maxLength={2}
+            aria-label="Seats for guests" data-testid="table-card-seats-number"
+            value={typed ?? String(value)} size={Math.max(1, (typed ?? String(value)).length)}
+            onFocus={event => { setTyped(String(value)); event.target.select(); }}
+            onChange={event => setTyped(event.target.value.replace(/\D/g, ''))}
+            onBlur={settle}
+            onKeyDown={event => { if (event.key === 'Enter') { event.currentTarget.blur(); } }} />
+          {' '}<span aria-live="polite">{value === 1 ? 'seat' : 'seats'} for guests</span>
+        </span>
         <span className="htc-sub">and your own cup, the first</span>
       </span>
-      <button type="button" className="htc-round tap-target" aria-label="One seat more" disabled={value >= SEATS_MAX}
-        onClick={() => { setGrew(true); onChange(Math.min(SEATS_MAX, value + 1)); }}>
+      <button type="button" className="htc-round tap-target" aria-label="One seat more, hold for more" disabled={value >= SEATS_MAX} {...more}>
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M8 3V13" /></svg>
       </button>
     </div>
@@ -289,14 +439,16 @@ function Tray({ children }: { children: ReactNode }) {
  * The card while the host writes it. One tray is open at a time; choosing
  * closes it, and choosing a day opens the hour when none is set yet.
  */
-export function TableCardEditor({ value, onChange, spaces, otherSpaces = [], doors, open, onOpen, addSpaceTo }: {
+export function TableCardEditor({ value, onChange, spaces, otherSpaces = [], doors, open, onOpen, onAddSpace, timing, onTiming }: {
   value: TableCardValue; onChange: (next: Partial<TableCardValue>) => void;
+  /** The end of the hour and the plan (GatheringTiming.tsx); both show when these are given. */
+  timing?: GatheringTimingValue; onTiming?: (next: Partial<GatheringTimingValue>) => void;
   spaces: TableCardSpace[]; doors: HostedTableDoor[];
   /** Other people's shown spaces; a table at one waits on its owner's yes. */
   otherSpaces?: TableCardSpace[];
   open: TableCardTray | null; onOpen: (tray: TableCardTray | null) => void;
-  /** Where a host writes a tea space of their own, shown among the spaces. */
-  addSpaceTo?: string;
+  /** Keeps a tea space of the host's own, named in the space tray; resolves with its id. */
+  onAddSpace?: (space: { name: string; area: string }) => Promise<string>;
 }) {
   const space = [...spaces, ...otherSpaces].find(s => s.id === value.spaceId);
   const pick = (s: TableCardSpace) => (
@@ -310,18 +462,21 @@ export function TableCardEditor({ value, onChange, spaces, otherSpaces = [], doo
     setWritten(tray);
     onOpen(then);
   };
-  const line = (tray: TableCardTray, glyph: ReactNode, words: string, ask: string) => (
+  // A line's words, with a quieter tail where the words have one ("4:00 to 6:00" and "in the afternoon").
+  const line = (tray: TableCardTray, glyph: ReactNode, words: string, ask: string, tail = '') => (
     <button type="button" className="htc-line" aria-expanded={open === tray} onClick={() => onOpen(open === tray ? null : tray)}
       data-testid={`table-card-${tray}`}>
       {glyph}
-      <span key={words || ask} className={`htc-w${words ? (written === tray ? ' htc-written' : '') : ' htc-ask'}`}>{words || ask}</span>
+      <span key={words || ask} className={`htc-w${words ? (written === tray ? ' htc-written' : '') : ' htc-ask'}`}>
+        {words || ask}{words && tail && <i className="htc-w-tail"> {tail}</i>}
+      </span>
       <Chevron />
     </button>
   );
   return (
     <div className="htc-card" data-testid="table-card">
       <CardTop value={value} space={space} editing onChange={onChange} open={open} onOpen={onOpen}
-        canSwitch={spaces.length > 0 || otherSpaces.length > 0 || Boolean(addSpaceTo)} />
+        canSwitch={spaces.length > 0 || otherSpaces.length > 0 || Boolean(onAddSpace)} />
       {space?.theirs && (
         <p className="htc-asks" data-testid="table-card-asks">Opens once {space.owner || 'the space’s owner'} says yes.</p>
       )}
@@ -330,11 +485,11 @@ export function TableCardEditor({ value, onChange, spaces, otherSpaces = [], doo
           <div className="htc-tiles">
             {spaces.map(pick)}
             <SpaceTile space={null} picked={value.spaceId === ''} onPick={() => choose('space', { spaceId: '' })} />
-            {addSpaceTo && (
-              <Link to={addSpaceTo} className="htc-tile htc-drawn htc-tile-add" data-testid="table-card-add-space">
-                <span className="htc-tile-drawing"><TeaTableDrawing /></span>
-                <span className="htc-tile-name">Add your own space</span>
-              </Link>
+            {onAddSpace && (
+              <NameSpaceTile onAdd={async named => {
+                const id = await onAddSpace(named);
+                choose('space', { spaceId: id, area: named.area });
+              }} />
             )}
           </div>
           {otherSpaces.length > 0 && (
@@ -347,8 +502,34 @@ export function TableCardEditor({ value, onChange, spaces, otherSpaces = [], doo
       )}
       {line('day', <DayGlyph date={value.date} />, value.date ? dayWords(value.date) : '', 'Which day?')}
       {open === 'day' && <Tray><MoonCalendar value={value.date} onChange={date => choose('day', { date }, value.time ? null : 'time')} /></Tray>}
-      {line('time', <SunGlyph time={value.time} />, value.time ? hourWords(value.time) : '', 'What hour?')}
-      {open === 'time' && <Tray><WarmHours value={value.time} onChange={time => choose('time', { time })} /></Tray>}
+      {line('time', <SunGlyph time={value.time} />, ...hourLine(value.time, timing?.until ?? ''))}
+      {open === 'time' && (
+        <Tray>
+          {timing && onTiming ? (
+            <HourRange start={value.time} until={timing.until}
+              onStart={time => {
+                onChange({ time });
+                // Two hours until the end is chosen; an end before the new start moves with it.
+                if (!timing.until || timing.until <= time) onTiming({ until: clockPlus(time, 120) || '' });
+              }}
+              onUntil={until => { onTiming({ until }); setWritten('time'); onOpen(null); }} />
+          ) : <WarmHours value={value.time} onChange={time => choose('time', { time })} />}
+        </Tray>
+      )}
+      {timing && onTiming && (
+        <button type="button" className="htc-line" aria-expanded={open === 'flow'} data-testid="table-card-flow"
+          onClick={() => {
+            if (open === 'flow') { onOpen(null); return; }
+            // Opened with nothing written, the plan starts from a few ready lines.
+            if (!timing.moments.length && !timing.flow) onTiming({ moments: readyMoments(value.time, timing.until) });
+            onOpen('flow');
+          }}>
+          <PlanGlyph />
+          <span className={`htc-w${planWords(timing) ? '' : ' htc-ask'}`}>{planWords(timing) || 'A plan, if you like'}</span>
+          <Chevron />
+        </button>
+      )}
+      {timing && onTiming && open === 'flow' && <Tray><PlanTray value={timing} start={value.time} onChange={onTiming} /></Tray>}
       <div className="htc-line htc-line-seats"><CupSeats value={value.seats} onChange={seats => onChange({ seats })} /></div>
       <div className="htc-line htc-line-doors" data-testid="table-card-door">
         <p className="htc-line-head">Who gets a seat</p>
@@ -359,13 +540,13 @@ export function TableCardEditor({ value, onChange, spaces, otherSpaces = [], doo
 }
 
 /** The card as made: nothing to edit, a gold keyline drawn round it once, the cups steaming. */
-export function TableCardSealed({ value, space }: { value: TableCardValue; space?: TableCardSpace }) {
+export function TableCardSealed({ value, space, until = '' }: { value: TableCardValue; space?: TableCardSpace; until?: string }) {
   return (
     <div className="htc-card htc-sealed" data-testid="table-card-sealed">
       <CardTop value={value} space={space} editing={false} />
       <div className="htc-sealed-lines">
         {value.date && <p><DayGlyph date={value.date} />{dayWords(value.date)}</p>}
-        {value.time && <p><SunGlyph time={value.time} />{hourWords(value.time)}</p>}
+        {value.time && <p><SunGlyph time={value.time} />{rangeWords(value.time, until)}</p>}
         <p className="htc-sealed-seats"><CupRow seats={value.seats} steaming /><span>{seatWords(value.seats)}</span></p>
         <p><DoorDrawing kind={value.door} className="htc-glyph htc-glyph-door" />{DOOR_WORDS[value.door]}</p>
       </div>
@@ -379,8 +560,12 @@ export function TableCardSealed({ value, space }: { value: TableCardValue; space
  * space's photograph, the day with its moon, the hour, a cup for each seat
  * that fills as guests join, and the doors. Nothing to edit.
  */
-export function TableGuestCard({ title, area, space, date, time, seats, taken, door, children }: {
+export function TableGuestCard({ title, area, space, date, time, until = '', zone = '', seats, taken, door, children }: {
   title: string; area: string;
+  /** The table's zone in words ("Bali time"), given only when the guest's own clock reads another hour; '' otherwise. */
+  zone?: string;
+  /** When it ends, on the table's clock; '' when the host gave no end. */
+  until?: string;
   /** The shown tea space it is set in, with its cover; never where it is. */
   space: { id: string; name: string; cover: string | null } | null;
   date: string; time: string; seats: number; taken: number; door: HostedTableDoor;
@@ -397,7 +582,7 @@ export function TableGuestCard({ title, area, space, date, time, seats, taken, d
       <CardTop value={value} space={shownSpace} editing={false} areaTestId="session-area" />
       <div className="htc-sealed-lines">
         {date && <p><DayGlyph date={date} />{dayWords(date)}{moon && <span className="htc-moon-word">{moon} moon</span>}</p>}
-        {time && <p><SunGlyph time={time} />{hourWords(time)}</p>}
+        {time && <p><SunGlyph time={time} />{rangeWords(time, until)}{zone && `, ${zone}`}</p>}
         <p className="htc-sealed-seats" data-testid="table-guest-seats">
           <CupRow seats={seats} taken={taken} steaming />
           <span>{free === 0 ? 'The table is full' : free === seats ? seatWords(seats) : `${seatWords(free)} left`}</span>

@@ -5,7 +5,8 @@
  * The one number is the tea's total; the places only divide it.
  */
 
-export interface StockPlace { id: string; name: string; position: number }
+/** region: where the place is (shared/shipRegions.ts), naming the lanes that leave it; null until said. */
+export interface StockPlace { id: string; name: string; position: number; region?: string | null }
 export interface PlacedAmount { place_id: string; name: string; amount: number }
 export interface StockSplit { total: number; places: PlacedAmount[]; not_placed: number }
 export type SplitRefusal = { error: 'place_short' | 'over_total' | 'unknown_place' | 'bad_amount'; message: string; available?: number };

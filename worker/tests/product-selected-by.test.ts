@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import worker from '../src/index';
 import { SqliteD1 } from './helpers/sqliteD1';
 
-// Lane F / Surface 3 of todo/plans/creator-profiles.md: GET
+// Lane F / Surface 3 of https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/creator-profiles.md: GET
 // /api/products/public/:id/selected-by -- published creators whose public
 // tea selection (profile_favorites) includes this product, each with their
 // own "why" note. Public, no auth. Mirrors the eligibility chain
