@@ -1178,16 +1178,15 @@ export interface WholesaleOrderItem {
   buyer_listing_id: string | null;   // null until received
   profile_id: string;
   grams: number;
-  unit_price_amount: number;
-  unit_price_currency: string;
-  line_total: number;
+  unit_price_amount: number | null;
+  unit_price_currency: string | null;
+  line_total: number | null;
   // Joined when fetched via getOrder
   profile_name?: string;
   profile_slug?: string;
   profile_image?: string | null;
 }
 
-/** The order envelope. Mirrors the wholesale_orders table. */
 export interface WholesaleOrder {
   id: string;
   supplier_account_id: string;
@@ -1204,6 +1203,7 @@ export interface WholesaleOrder {
   supplier_notes: string | null;
   invoice_id_supplier: string | null;
   invoice_id_buyer: string | null;
+  invoiced?: boolean;
   submitted_at: string | null;
   replied_at: string | null;
   confirmed_at: string | null;
@@ -1220,17 +1220,17 @@ export interface WholesaleOrder {
 
 /** Summary row from GET /api/wholesale/orders (list view). */
 export interface WholesaleOrderSummary extends WholesaleOrder {
-  supplier_name: string;
-  supplier_slug: string;
+  supplier_name?: string;
+  supplier_slug?: string;
   buyer_name: string;
   buyer_slug: string;
   item_count: number;
 }
 
-/** Detail response from GET /api/wholesale/orders/:id. */
+/** GET /api/wholesale/orders/:id omits the supplier for staff without source access. */
 export interface WholesaleOrderDetail {
   order: WholesaleOrder;
-  supplier: { id: string; name: string; slug: string; currency_default: string };
+  supplier?: { id: string; name: string; slug: string; currency_default: string };
   buyer: { id: string; name: string; slug: string; currency_default: string };
   items: WholesaleOrderItem[];
 }

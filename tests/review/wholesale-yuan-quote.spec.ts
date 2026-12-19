@@ -95,9 +95,12 @@ for (const freight of ['pending', 'free'] as const) {
       await supplierPage.getByRole('button', { name: 'Confirm', exact: true }).click();
       await expect(supplierPage.getByRole('heading', { name: /^WHOLESALE ORDER.*SHIPPED$/i })).toBeVisible();
       await page.reload();
-      await page.getByRole('button', { name: 'Mark as received', exact: true }).click();
-      await page.getByRole('button', { name: 'Confirm', exact: true }).click();
+      await page.getByRole('button', { name: 'Record stock receipt', exact: true }).click();
+      await page.getByRole('button', { name: 'Confirm stock receipt', exact: true }).click();
       await expect(page.getByRole('heading', { name: /^WHOLESALE ORDER.*RECEIVED$/i })).toBeVisible();
+      await page.getByRole('button', { name: 'Confirm invoicing', exact: true }).click();
+      await page.getByRole('button', { name: 'Create invoices', exact: true }).click();
+      await expect(page.getByRole('button', { name: 'Open →' })).toBeVisible();
       const received = await call(page, buyer, apiPath);
       expect(received.body.order).toMatchObject({
         shipping_amount: freight === 'free' ? 0 : null,

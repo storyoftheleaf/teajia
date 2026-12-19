@@ -29,7 +29,7 @@ export interface WholesaleOrderUpdateBody {
 /** Body for POST /api/wholesale/orders/:id/transition. */
 export interface WholesaleTransitionBody {
   expected_updated_at?: string;
-  to: 'submitted' | 'replied' | 'confirmed' | 'shipped' | 'received' | 'cancelled';
+  to: 'submitted' | 'replied' | 'confirmed' | 'shipped' | 'received' | 'invoiced' | 'cancelled';
   shipping_amount?: number;     // confirmed
   tracking_number?: string;     // shipped
   carrier?: string;             // shipped

@@ -39,45 +39,51 @@ test('a lost wholesale receipt acknowledgement reconciles once with the same two
   const address = '/admin/network/wholesale/' + order + '/timeline';
   await page.goto(address, { waitUntil: 'domcontentloaded' });
   await expect(page.getByRole('heading', { name: /^WHOLESALE ORDER.*SHIPPED$/i })).toBeVisible({ timeout: 30_000 });
-  await page.getByRole('button', { name: 'Mark as received', exact: true }).click();
-  const confirm = page.getByRole('button', { name: 'Confirm', exact: true });
-  let sent = 0;
+  const sent = { received: 0, invoiced: 0 };
   await page.route('**' + path, async route => {
     if (route.request().method() !== 'POST') return route.continue();
-    expect(route.request().postDataJSON()).toEqual({ to: 'received' });
-    sent++;
-    if (sent > 1) return route.continue();
+    const { to } = route.request().postDataJSON() as { to: keyof typeof sent };
+    expect(route.request().postDataJSON()).toEqual({ to });
+    if (++sent[to] > 1) return route.continue();
     const response = await route.fetch();
     expect(response.status(), await response.text()).toBe(200);
     return route.fulfill({
-      status: 502, json: { error: 'Fixture wholesale receipt acknowledgement lost' },
+      status: 502, json: { error: 'Fixture wholesale acknowledgement lost' },
       headers: { 'Access-Control-Allow-Origin': REVIEW_SITE },
     });
   });
 
-  const submit = async () => {
-    const [reply] = await Promise.all([
-      page.waitForResponse(response => new URL(response.url()).pathname === path && response.request().method() === 'POST'),
-      confirm.click(),
-    ]);
-    return reply;
+  const recover = async (action: keyof typeof sent, start: string, label: string) => {
+    await page.getByRole('button', { name: start, exact: true }).click();
+    const confirm = page.getByRole('button', { name: label, exact: true });
+    const submit = async () => {
+      const [reply] = await Promise.all([
+        page.waitForResponse(response => new URL(response.url()).pathname === path && response.request().method() === 'POST'),
+        confirm.click(),
+      ]);
+      expect(reply.request().postDataJSON()).toEqual({ to: action });
+      return reply;
+    };
+    expect((await submit()).status()).toBe(502);
+    await expect(confirm).toBeEnabled();
+    const done = await call(page, buyer, orderPath);
+    expect(done.status, JSON.stringify(done.body)).toBe(200);
+    const id = action === 'received' ? null : expect.any(String);
+    expect(done.body.order).toMatchObject({
+      status: 'received', shipping_amount: 0, invoice_id_buyer: id, invoice_id_supplier: id,
+    });
+    const replay = await submit();
+    expect(replay.status()).toBe(200);
+    expect(await replay.json()).toMatchObject({ status: 'received', idempotent: true });
+    await expect(confirm).toHaveCount(0);
+    expect(sent[action]).toBe(2);
+    return done.body.order;
   };
-  expect((await submit()).status()).toBe(502);
-  await expect(confirm).toBeEnabled();
-  const done = await call(page, buyer, orderPath);
-  expect(done.status, JSON.stringify(done.body)).toBe(200);
-  const { invoice_id_buyer, invoice_id_supplier } = done.body.order;
-  expect(done.body.order).toMatchObject({
-    status: 'received', shipping_amount: 0, invoice_id_buyer: expect.any(String), invoice_id_supplier: expect.any(String),
-  });
-  expect(invoice_id_buyer).not.toBe(invoice_id_supplier);
-
-  const replay = await submit();
-  expect(replay.status()).toBe(200);
-  expect(await replay.json()).toMatchObject({ status: 'received', idempotent: true });
+  await recover('received', 'Record stock receipt', 'Confirm stock receipt');
   await expect(page.getByRole('heading', { name: /^WHOLESALE ORDER.*RECEIVED$/i })).toBeVisible();
-  await expect(confirm).toHaveCount(0);
-  expect(sent).toBe(2);
+  const { invoice_id_buyer, invoice_id_supplier } = await recover('invoiced', 'Confirm invoicing', 'Create invoices');
+  expect(invoice_id_buyer).not.toBe(invoice_id_supplier);
+  await expect(page.getByText(invoice_id_buyer, { exact: true })).toBeVisible();
   for (const person of [buyer, supplier]) {
     const detail = await call(page, person, orderPath);
     expect(detail.status).toBe(200);
@@ -125,11 +131,11 @@ test('two wholesale receipts and repeat lines reach the same Stock holding', asy
   for (const [tab, order] of [[page, first], [otherTab, second]] as const) {
     await tab.goto('/admin/network/wholesale/' + order.id + '/timeline', { waitUntil: 'domcontentloaded' });
     await expect(tab.getByRole('heading', { name: /^WHOLESALE ORDER.*SHIPPED$/i })).toBeVisible({ timeout: 30_000 });
-    await tab.getByRole('button', { name: 'Mark as received', exact: true }).click();
+    await tab.getByRole('button', { name: 'Record stock receipt', exact: true }).click();
   }
-  await page.getByRole('button', { name: 'Confirm', exact: true }).click();
+  await page.getByRole('button', { name: 'Confirm stock receipt', exact: true }).click();
   await expect(page.getByRole('heading', { name: /^WHOLESALE ORDER.*RECEIVED$/i })).toBeVisible();
-  const retry = otherTab.getByRole('button', { name: 'Confirm', exact: true });
+  const retry = otherTab.getByRole('button', { name: 'Confirm stock receipt', exact: true });
   await otherTab.route('**' + second.path + '/transition', async route => {
     if (route.request().method() !== 'POST') return route.continue();
     return route.fulfill({ status: 409, headers: { 'Access-Control-Allow-Origin': REVIEW_SITE }, json: {
@@ -140,6 +146,11 @@ test('two wholesale receipts and repeat lines reach the same Stock holding', asy
   await expect(otherTab.getByRole('alert')).toContainText('Stock changed while this receipt was being prepared');
   await retry.click();
   await expect(otherTab.getByRole('heading', { name: /^WHOLESALE ORDER.*RECEIVED$/i })).toBeVisible();
+  for (const tab of [page, otherTab]) {
+    await tab.getByRole('button', { name: 'Confirm invoicing', exact: true }).click();
+    await tab.getByRole('button', { name: 'Create invoices', exact: true }).click();
+    await expect(tab.getByRole('button', { name: 'Open →' })).toBeVisible();
+  }
   const invoices = new Set<string>();
   const listings = new Set<string>();
   for (const order of [first, second]) {

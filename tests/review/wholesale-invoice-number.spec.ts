@@ -21,9 +21,12 @@ test('legacy short reference overlap still lets both wholesale invoices open', a
     const path = `/api/wholesale/orders/${orderId}`;
     await page.goto(`/admin/network/wholesale/${orderId}/timeline`, { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('heading', { name: /^WHOLESALE ORDER.*SHIPPED$/i })).toBeVisible({ timeout: 30_000 });
-    await page.getByRole('button', { name: 'Mark as received', exact: true }).click();
-    await page.getByRole('button', { name: 'Confirm', exact: true }).click();
+    await page.getByRole('button', { name: 'Record stock receipt', exact: true }).click();
+    await page.getByRole('button', { name: 'Confirm stock receipt', exact: true }).click();
     await expect(page.getByRole('heading', { name: /^WHOLESALE ORDER.*RECEIVED$/i })).toBeVisible({ timeout: 20_000 });
+    await page.getByRole('button', { name: 'Confirm invoicing', exact: true }).click();
+    await page.getByRole('button', { name: 'Create invoices', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Open →' })).toBeVisible();
     const detail = await call(page, buyer, path);
     const { invoice_id_buyer: own, invoice_id_supplier: opposite } = detail.body.order;
     const invoices = await call(page, buyer, '/api/invoices');

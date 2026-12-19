@@ -26,15 +26,21 @@ it('receives both wholesale orders when their short invoice references would mat
     });
     const secret = 'fixture-wholesale-reference';
     const token = await signedToken(secret, { sub: buyer.userId, email: buyer.email, active_account_id: buyer.accountId });
-    const receive = (id: string) => worker.fetch(new Request(`https://fixture.test/api/wholesale/orders/${id}/transition`, {
+    const receive = (id: string, to: 'received' | 'invoiced' = 'received') => worker.fetch(new Request(`https://fixture.test/api/wholesale/orders/${id}/transition`, {
       method: 'POST', headers: { Authorization: `Bearer ${token}`, 'X-Teajia-Account': buyer.accountId, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ to: 'received' }),
+      body: JSON.stringify({ to }),
     }), { DB: db as never, JWT_SECRET: secret } as never);
     const first = await receive(orders[0]);
     expect(first.status, await first.text()).toBe(200);
+    expect(db.sqlite.prepare('SELECT COUNT(*) AS total FROM invoices').get()).toEqual({ total: 0 });
+    const firstInvoice = await receive(orders[0], 'invoiced');
+    expect(firstInvoice.status, await firstInvoice.text()).toBe(200);
     const beforeSecond = db.sqlite.prepare('SELECT id, invoice_number FROM invoices ORDER BY id').all();
     const second = await receive(orders[1]);
     expect(second.status, await second.text()).toBe(200);
+    expect(db.sqlite.prepare('SELECT COUNT(*) AS total FROM invoices').get()).toEqual({ total: 2 });
+    const secondInvoice = await receive(orders[1], 'invoiced');
+    expect(secondInvoice.status, await secondInvoice.text()).toBe(200);
     expect(db.sqlite.prepare('SELECT id, invoice_number FROM invoices ORDER BY id').all()).toEqual(expect.arrayContaining(beforeSecond));
     for (const accountId of [buyer.accountId, supplier.accountId]) {
       const invoices = db.sqlite.prepare('SELECT invoice_number FROM invoices WHERE account_id = ?').all(accountId);

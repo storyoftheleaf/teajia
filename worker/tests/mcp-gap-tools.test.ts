@@ -48,17 +48,17 @@ async function makeDb(opts: { scopes?: string[]; platformOwner?: boolean } = {})
   return db;
 }
 
-async function rpc(db: SqliteD1, method: string, params: Record<string, unknown>) {
+async function rpc(db: SqliteD1, method: string, params: Record<string, unknown>, token = TOKEN) {
   const response = await worker.fetch(new Request('https://worker.test/mcp', {
     method: 'POST',
-    headers: { Authorization: `Bearer ${TOKEN}`, 'Content-Type': 'application/json' },
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
   }), { DB: new AsyncD1(db), APP_URL: 'https://www.teajia.com' } as any, { waitUntil() {}, passThroughOnException() {} } as any);
   return await response.json() as any;
 }
 
-async function call(db: SqliteD1, name: string, args: Record<string, unknown> = {}) {
-  const body = await rpc(db, 'tools/call', { name, arguments: args });
+async function call(db: SqliteD1, name: string, args: Record<string, unknown> = {}, token = TOKEN) {
+  const body = await rpc(db, 'tools/call', { name, arguments: args }, token);
   if (body.error) return { rpcError: body.error } as any;
   const text = body.result?.content?.[0]?.text ?? '{}';
   try { return JSON.parse(text); } catch { return { text }; }
@@ -121,6 +121,87 @@ describe('requests from people', () => {
     const db = await makeDb();
     expect(await call(db, 'list_wholesale_orders')).toMatchObject({ orders: [], count: 0 });
     expect(await call(db, 'move_wholesale_order', { order_id: 'nope', to: 'shipped' })).toMatchObject({ error: 'not_found' });
+  });
+
+  it('keeps wholesale receipt and invoicing separate for live Stock and Sell grants', async () => {
+    const db = await makeDb();
+    const supplierAccount = 'wholesale-supplier';
+    const makeKey = async (userId: string, accountId: string, bundles: string[], scopes: string[]) => {
+      const token = `tjmcp_${userId}_wholesale`;
+      const identity = seedIdentity(db, { userId, accountId, role: 'staff', bundles });
+      db.sqlite.prepare(`INSERT INTO mcp_tokens
+        (id, account_id, user_id, user_email, label, token_hash, token_prefix, scopes, creator_tier)
+        VALUES (?, ?, ?, ?, 'wholesale', ?, ?, ?, 'staff')`)
+        .run(userId, accountId, userId, identity.email, await tokenHash(token), token.slice(0, 8), JSON.stringify(scopes));
+      return token;
+    };
+    const stock = await makeKey('buyer-stock', SHOP, ['stock'], ['stock:write', 'sales:read']);
+    const sell = await makeKey('buyer-sell', SHOP, ['sell'], ['sales:write']);
+    const viewer = await makeKey('buyer-unrelated', SHOP, ['publish'], ['inventory:read', 'sales:read']);
+    const supplying = await makeKey('supplier-staff', supplierAccount, ['stock', 'sell'], ['stock:write', 'sales:write']);
+    db.sqlite.exec(`
+      INSERT INTO products (id, account_id, type, product_name, stock_grams, status)
+        VALUES ('supplier-tea', '${supplierAccount}', 'Red', 'Spring tea', 1000, 'Active');
+      INSERT INTO tea_profiles (id, slug, originated_by_account_id, curated_by_account_id, name, type, status)
+        VALUES ('wholesale-profile', 'spring-tea', '${supplierAccount}', '${supplierAccount}', 'Spring tea', 'Red', 'published');
+      INSERT INTO product_listings (id, account_id, profile_id, legacy_product_id, stock_grams, status)
+        VALUES ('supplier-list', '${supplierAccount}', 'wholesale-profile', 'supplier-tea', 1000, 'active');
+      INSERT INTO wholesale_orders (id, supplier_account_id, buyer_account_id, status, currency, subtotal_amount, shipping_amount, total_amount)
+        VALUES ('wholesale', '${supplierAccount}', '${SHOP}', 'shipped', 'USD', 20, 5, 25);
+      INSERT INTO wholesale_order_items (id, order_id, supplier_listing_id, profile_id, grams, unit_price_amount, unit_price_currency, line_total)
+        VALUES ('wholesale-line', 'wholesale', 'supplier-list', 'wholesale-profile', 100, 0.2, 'USD', 20);
+    `);
+    const ref = { order_id: 'wholesale' };
+    const list = await rpc(db, 'tools/list', {}, stock);
+    expect(list.result.tools.map((tool: { name: string }) => tool.name)).toContain('receive_wholesale_order');
+    expect(list.result.tools.map((tool: { name: string }) => tool.name)).not.toContain('get_wholesale_order');
+    expect(await call(db, 'get_wholesale_order', ref, stock)).toMatchObject({ error: 'not_available' });
+    expect(await call(db, 'list_wholesale_orders', {}, stock)).toMatchObject({ error: 'not_available' });
+    expect(await call(db, 'get_incoming_wholesale', ref, viewer)).toMatchObject({ error: 'not_available' });
+    const incoming = await call(db, 'get_incoming_wholesale', ref, stock);
+    expect(incoming).toMatchObject({
+      order: { id: 'wholesale', status: 'shipped' },
+      items: [{ id: 'wholesale-line', tea_name: 'Spring tea', grams: 100 }],
+    });
+    expect(incoming.order).not.toHaveProperty('total_amount');
+    expect(incoming.order).not.toHaveProperty('invoice_id_buyer');
+    expect(incoming.items[0]).not.toHaveProperty('unit_price_amount');
+    expect(await call(db, 'get_incoming_wholesale', ref, supplying)).toMatchObject({ error: 'not_found' });
+    expect(await call(db, 'receive_wholesale_order', ref, supplying)).toMatchObject({ error: 'buyer_required' });
+    expect(await call(db, 'receive_wholesale_order', ref, sell)).toMatchObject({ error: 'insufficient_mcp_scope' });
+    expect(await call(db, 'move_wholesale_order', { ...ref, to: 'received' }, sell)).toMatchObject({ error: 'insufficient_mcp_scope' });
+    expect(await call(db, 'move_wholesale_order', { ...ref, to: 'invoiced' }, sell)).toMatchObject({ error: 'stock_receipt_required' });
+
+    const receipt = await call(db, 'receive_wholesale_order', ref, stock);
+    const secondReceipt = await call(db, 'receive_wholesale_order', ref, stock);
+    expect(receipt.preview).toMatchObject({ from_status: 'shipped', to_status: 'received', items: [{ grams: 100 }] });
+    const stockGrams = () => db.sqlite.prepare("SELECT stock_grams FROM products WHERE id = 'supplier-tea'").get();
+    const invoices = () => db.sqlite.prepare('SELECT payment_status FROM invoices').all();
+    expect(stockGrams()).toEqual({ stock_grams: 1000 });
+    expect(await call(db, 'receive_wholesale_order', { confirm: receipt.confirmation_token }, stock))
+      .toMatchObject({ committed: true, status: 'received', invoiced: false });
+    expect(await call(db, 'receive_wholesale_order', { confirm: receipt.confirmation_token }, stock))
+      .toMatchObject({ error: 'invalid_or_expired_confirmation_token' });
+    expect(await call(db, 'receive_wholesale_order', { confirm: secondReceipt.confirmation_token }, stock))
+      .toMatchObject({ committed: true, status: 'received', invoiced: false, idempotent: true });
+    expect(stockGrams()).toEqual({ stock_grams: 900 });
+    expect(invoices()).toEqual([]);
+    expect(await call(db, 'move_wholesale_order', { ...ref, to: 'invoiced' }, stock)).toMatchObject({ error: 'insufficient_mcp_scope' });
+    expect(await call(db, 'move_wholesale_order', { ...ref, to: 'invoiced' }, supplying)).toMatchObject({ error: 'buyer_required' });
+
+    const invoicing = await call(db, 'move_wholesale_order', { ...ref, to: 'invoiced' }, sell);
+    const secondInvoicing = await call(db, 'move_wholesale_order', { ...ref, to: 'invoiced' }, sell);
+    expect(invoicing.preview).toMatchObject({ from_status: 'received', to_status: 'received', invoiced: true, read_back: expect.stringContaining('two unpaid invoices') });
+    expect(invoices()).toEqual([]);
+    expect(await call(db, 'move_wholesale_order', { confirm: invoicing.confirmation_token }, sell))
+      .toMatchObject({ committed: true, status: 'received', invoiced: true });
+    expect(await call(db, 'move_wholesale_order', { confirm: invoicing.confirmation_token }, sell))
+      .toMatchObject({ error: 'invalid_or_expired_confirmation_token' });
+    expect(await call(db, 'move_wholesale_order', { confirm: secondInvoicing.confirmation_token }, sell))
+      .toMatchObject({ committed: true, status: 'received', invoiced: true, idempotent: true });
+    expect(stockGrams()).toEqual({ stock_grams: 900 });
+    expect(invoices()).toEqual([{ payment_status: 'unpaid' }, { payment_status: 'unpaid' }]);
+    expect(await call(db, 'move_wholesale_order', { ...ref, to: 'invoiced' }, sell)).toMatchObject({ error: 'already_invoiced' });
   });
 });
 
