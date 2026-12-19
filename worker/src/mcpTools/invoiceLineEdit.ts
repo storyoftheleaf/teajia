@@ -23,6 +23,8 @@
  * already handles.
  */
 import { describeLineChange } from '../invoiceEdit';
+import { roundUsd as money } from '../invoiceDomain';
+import { resolvePaymentRecipientUserId } from '../teaMasterSales';
 import { discountAmount, discountLinePercent, isDiscountLine } from '../invoiceDiscount';
 import { discountLineName } from '../../../shared/invoiceDiscountLine';
 import { agentName, str } from './curateIntake';
@@ -38,23 +40,24 @@ type EditTicket = {
   invoiceId: string;
   lineVersions: string[];
   stockTaken: boolean;
+  sellerId: string | null;
+  shippingUsd: number;
   stockChecks: StockCheck[];
   lines: DraftLine[];
   agent: string;
 };
 
 type StockCheck = { id: string; unit: 'g' | 'unit'; before: number };
-const money = (n: number) => Math.round(n * 100) / 100;
 const lineVersion = `json_array(li.rowid, li.id, li.product_id, li.custom_name, li.quantity,
   li.price_at_sale, li.quantity_unit, li.stock_owner_user_id, li.sales_grant_id,
-  li.owner_share_type, li.owner_share_value)`;
+  li.owner_share_type, li.owner_share_value, li.stock_place_id)`;
 
 async function findInvoice(env: ToolEnv, accountId: string, args: any): Promise<Row | null> {
   const id = str(args?.invoice_id, 100);
   const number = str(args?.invoice_number, 100);
   if (!id && !number) return null;
   return env.DB.prepare(
-    `SELECT id, invoice_number, status, payment_status, inventory_deducted, fulfillment_claim_token
+    `SELECT id, invoice_number, status, payment_status, inventory_deducted, fulfillment_claim_token, sold_by_user_id, shipping_cost_usd
        FROM invoices WHERE account_id = ? AND deleted_at IS NULL AND ${id ? 'id = ?' : 'invoice_number = ?'}`,
   ).bind(accountId, id ?? number).first<Row>();
 }
@@ -91,7 +94,7 @@ function asDraftLine(row: Row): DraftLine {
  * change and removal applied, then the added lines. Each change or removal
  * names its line by line_id, or by product_id (the first line of that tea).
  */
-export function planLines(existing: Row[], args: any): { lines: DraftLine[] } | { error: string; note?: string; index?: number } {
+export function planLines(existing: Row[], args: any): { lines: DraftLine[]; retainedIds: string[] } | { error: string; note?: string; index?: number } {
   const teas = existing.filter(row => !isDiscountLine(row));
   const pick = (ref: Row | undefined, used: Set<string>) => {
     const lineId = str(ref?.line_id, 100);
@@ -138,13 +141,14 @@ export function planLines(existing: Row[], args: any): { lines: DraftLine[] } | 
   }
 
   if (!removed.size && !changed.size && !added.length) return { error: 'nothing_to_change', note: 'Give add, change or remove.' };
+  const retained = teas.filter(row => !removed.has(row.id));
   const lines = [
-    ...teas.filter(row => !removed.has(row.id)).map(row => changed.get(row.id) ?? asDraftLine(row)),
+    ...retained.map(row => changed.get(row.id) ?? asDraftLine(row)),
     ...added,
   ];
   if (!lines.length) return { error: 'invoice_would_be_empty', note: 'To cancel the whole invoice, use void_invoice.' };
   if (lines.length > 50) return { error: 'too_many_lines' };
-  return { lines };
+  return { lines, retainedIds: retained.map(row => String(row.id)) };
 }
 
 /** Each tea's change in amount, from the lines before to the lines after. Pieces with no stock record are left out. */
@@ -184,7 +188,7 @@ function describe(lines: DraftLine[], names: Map<string, Row>) {
   }));
 }
 
-const total = (lines: DraftLine[]) => money(lines.reduce((sum, line) => sum + line.grams * line.pricePerGramUsd, 0));
+const lineSum = (lines: DraftLine[]) => lines.reduce((sum, line) => sum + line.grams * line.pricePerGramUsd, 0);
 
 const editInvoiceLines: ToolHandler = async (env, auth, args) => {
   const invoice = await findInvoice(env, auth.accountId, args);
@@ -210,7 +214,12 @@ const editInvoiceLines: ToolHandler = async (env, auth, args) => {
     return { id, unit: unitOf(product), before: stockOf(product) };
   });
 
-  const authorized = await authorizeDraftLines(env, auth, plan.lines);
+  const sellerId: string | null = invoice.sold_by_user_id ?? null;
+  const shippingUsd = Number(invoice.shipping_cost_usd);
+  const subtotalAfter = lineSum(plan.lines);
+  const discount = discountAmount(money(subtotalAfter), discountPercent);
+  const totalAfter = money(subtotalAfter - discount + shippingUsd);
+  const authorized = await authorizeDraftLines(env, auth, plan.lines, sellerId);
   if (!Array.isArray(authorized)) return authorized;
 
   const confirm = str(args?.confirm, 100);
@@ -223,7 +232,7 @@ const editInvoiceLines: ToolHandler = async (env, auth, args) => {
     if (short) return { error: 'not_enough_stock', note: `${short.item} has ${short.now} ${short.unit} in stock.` };
     const ticket: EditTicket = {
       kind: 'invoice:edit_lines', accountId: auth.accountId, userId: auth.userId, invoiceId: String(invoice.id),
-      lineVersions, stockTaken, stockChecks, lines: plan.lines, agent: agentName(args),
+      lineVersions, stockTaken, stockChecks, sellerId, shippingUsd, lines: plan.lines, agent: agentName(args),
     };
     const token = await issueTicket(env, ticket, auth.tokenId);
     return previewEnvelope({
@@ -231,8 +240,8 @@ const editInvoiceLines: ToolHandler = async (env, auth, args) => {
       invoice: { id: invoice.id, invoice_number: invoice.invoice_number, status: invoice.status },
       lines_now: describe(before, products),
       lines_after: describe(plan.lines, products),
-      total_now_usd: total(before),
-      total_after_usd: total(plan.lines),
+      total_now_usd: money(lineSum(rows.map(asDraftLine)) + shippingUsd),
+      total_after_usd: totalAfter,
       ...(discountPercent ? { discount: `${discountPercent}% kept and worked out again on the new lines` } : {}),
       stock: stockTaken ? (stock.length ? stock : 'No tea changes amount, so stock does not move.') : 'This invoice has not taken stock, so stock does not move.',
       note: 'The pay link stays the same link and shows the new lines. Nothing is sent to the customer.',
@@ -241,6 +250,7 @@ const editInvoiceLines: ToolHandler = async (env, auth, args) => {
 
   const ticket = await consumeTicket<EditTicket, 'invoice:edit_lines'>(env, confirm, 'invoice:edit_lines', auth);
   if (!ticket || ticket.userId !== auth.userId || ticket.invoiceId !== invoice.id
+    || ticket.sellerId !== sellerId || ticket.shippingUsd !== shippingUsd
     || ticket.stockTaken !== stockTaken || JSON.stringify(ticket.lineVersions) !== JSON.stringify(lineVersions)
     || JSON.stringify(ticket.stockChecks) !== JSON.stringify(stockChecks)
     || JSON.stringify(ticket.lines) !== JSON.stringify(plan.lines)) return INVALID_TICKET;
@@ -255,6 +265,7 @@ const editInvoiceLines: ToolHandler = async (env, auth, args) => {
     `UPDATE invoices SET fulfillment_claim_token = ?, fulfillment_claimed_at = datetime('now')
        WHERE id = ? AND account_id = ? AND status = 'Draft' AND deleted_at IS NULL AND inventory_deducted = ?
          AND fulfillment_claim_token IS NULL AND COALESCE(payment_status, '') != 'paid'
+         AND sold_by_user_id IS ? AND COALESCE(shipping_cost_usd, 0) = ?
          AND (SELECT COALESCE(SUM(amount_usd), 0) FROM invoice_payments
                WHERE invoice_id = invoices.id AND account_id = invoices.account_id AND status = 'confirmed') <= 0
          AND (SELECT COUNT(*) FROM invoice_line_items
@@ -272,7 +283,7 @@ const editInvoiceLines: ToolHandler = async (env, auth, args) => {
              OR COALESCE(CASE WHEN p.type = 'Teaware' THEN p.quantity_units ELSE p.stock_grams END, 0)
                   <> json_extract(wanted.value, '$.before')
          )`,
-  ).bind(claimToken, invoice.id, auth.accountId, stockTaken ? 1 : 0, lineVersions.length,
+  ).bind(claimToken, invoice.id, auth.accountId, stockTaken ? 1 : 0, sellerId, shippingUsd, lineVersions.length,
     JSON.stringify(lineVersions), JSON.stringify(stockChecks))];
 
   const stock: Row[] = [];
@@ -299,19 +310,23 @@ const editInvoiceLines: ToolHandler = async (env, auth, args) => {
   }
 
   statements.push(env.DB.prepare(
-    `DELETE FROM invoice_line_items WHERE invoice_id = ? AND (account_id = ? OR account_id IS NULL) AND ${guard}`,
-  ).bind(invoice.id, auth.accountId, ...guardValues));
-  for (const line of authorized) {
+    `DELETE FROM invoice_line_items WHERE invoice_id = ? AND (account_id = ? OR account_id IS NULL)
+       AND id NOT IN (SELECT value FROM json_each(?)) AND ${guard}`,
+  ).bind(invoice.id, auth.accountId, JSON.stringify(plan.retainedIds), ...guardValues));
+  for (const [index, line] of authorized.entries()) {
     statements.push(env.DB.prepare(
       `INSERT INTO invoice_line_items
          (id, account_id, invoice_id, product_id, custom_name, quantity, price_at_sale, stock_owner_user_id, sales_grant_id,
           owner_share_type, owner_share_value, quantity_unit)
-       SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE ${guard}`,
-    ).bind(crypto.randomUUID(), auth.accountId, invoice.id, line.product_id, line.custom_name ?? null, line.quantity,
+       SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ? WHERE ${guard}
+       ON CONFLICT(id) DO UPDATE SET quantity = excluded.quantity, price_at_sale = excluded.price_at_sale,
+         quantity_unit = excluded.quantity_unit, stock_owner_user_id = excluded.stock_owner_user_id,
+         sales_grant_id = excluded.sales_grant_id, owner_share_type = excluded.owner_share_type,
+         owner_share_value = excluded.owner_share_value`,
+    ).bind(plan.retainedIds[index] ?? crypto.randomUUID(), auth.accountId, invoice.id, line.product_id, line.custom_name ?? null, line.quantity,
       line.price_at_sale, line.stock_owner_user_id, line.sales_grant_id, line.owner_share_type, line.owner_share_value,
       line.quantity_unit ?? 'g', ...guardValues));
   }
-  const discount = discountAmount(total(plan.lines), discountPercent);
   if (discount > 0) {
     statements.push(env.DB.prepare(
       `INSERT INTO invoice_line_items (id, account_id, invoice_id, product_id, custom_name, quantity, price_at_sale)
@@ -329,8 +344,8 @@ const editInvoiceLines: ToolHandler = async (env, auth, args) => {
   ).bind(claimToken, `Invoice ${invoice.invoice_number} edited via MCP, ${ticket.agent}${change ? `: ${change}` : ''}.`,
     auth.userEmail, invoice.id, auth.accountId, ...guardValues));
   statements.push(env.DB.prepare(
-    'UPDATE invoices SET fulfillment_claim_token = NULL, fulfillment_claimed_at = NULL WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?',
-  ).bind(...guardValues));
+    'UPDATE invoices SET payment_recipient_user_id = ?, fulfillment_claim_token = NULL, fulfillment_claimed_at = NULL WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?',
+  ).bind(resolvePaymentRecipientUserId(authorized), ...guardValues));
 
   try {
     const results = await env.DB.batch(statements);
@@ -349,7 +364,7 @@ const editInvoiceLines: ToolHandler = async (env, auth, args) => {
   return {
     committed: true,
     invoice_number: invoice.invoice_number,
-    total_usd: money(total(plan.lines) - discount),
+    total_usd: totalAfter,
     pay_url: payUrl,
     stock,
     done,

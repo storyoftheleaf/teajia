@@ -138,6 +138,7 @@ export interface ToolEnv {
   curateReceipts?: CurateReceiptService;
   inventoryReceipts?: InventoryReceiptService;
   stockMovements?: StockMovementService;
+  invoiceSellerContext?: (accountId: string, sellerId: string) => Promise<{ actorUserId: string; actorRole: string }>;
   wholesale?: WholesaleService;
   personal?: PersonalService;
   /** An invoice's pay link, from resolveInvoicePayment in index.ts. Null when there is none to give. */

@@ -4422,7 +4422,7 @@ function salesError(error: unknown): Response {
   return restError(503, 'Sales dependency unavailable', 'sales_dependency_unavailable');
 }
 
-async function invoiceSellerAuthorizationContext(env: Env, accountId: string, invoice: Record<string, any>) {
+export async function invoiceSellerAuthorizationContext(env: Env, accountId: string, invoice: Record<string, any>) {
   const sellerUserId = String(invoice.sold_by_user_id || '');
   if (!sellerUserId) throw new SalesInvariantError(409, 'invoice_seller_snapshot_missing');
   try {
@@ -36213,6 +36213,7 @@ const requestHandler = {
           teaChest: (userId) => listMyTeaChest(env, userId),
           journal: (userId, email, accountId) => listMyJournal(env, email, userId, accountId),
         },
+        invoiceSellerContext: (accountId, sellerId) => invoiceSellerAuthorizationContext(env, accountId, { sold_by_user_id: sellerId }),
         // draft_invoice's pay link: the same one the admin's Share pay link gives.
         invoicePayLinks: {
           payUrl: async (accountId, invoiceId) => {

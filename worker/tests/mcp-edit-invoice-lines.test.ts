@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import worker, { prepareInvoiceStockMovement } from '../src/index';
+import worker, { invoiceSellerAuthorizationContext, prepareInvoiceStockMovement } from '../src/index';
 import { SqliteD1 } from './helpers/sqliteD1';
 import { priceLinkTools } from '../src/mcpTools/priceLinks';
 import { invoiceLineEditTools, planLines, stockDifferences } from '../src/mcpTools/invoiceLineEdit';
@@ -18,6 +18,7 @@ function setup() {
   openDatabases.push(db);
   db.exec(`INSERT INTO accounts (id, slug, name) VALUES ('${A}', 'shop-a', 'Shop A')`);
   db.exec("INSERT INTO users (id, name, email, password_hash) VALUES ('u1', 'Owner', 'u1@example.invalid', 'x')");
+  db.sqlite.prepare("INSERT INTO account_members (account_id, user_id, role) VALUES (?, 'u1', 'owner')").run(A);
   db.exec(`INSERT INTO products (id, account_id, type, product_name, status, stock_grams) VALUES
     ('brick', '${A}', 'Shou Puer', '1990s Brick', 'Active', 590),
     ('lb4', '${A}', 'Dark', 'Liu Bao Grade 4', 'Active', 440),
@@ -26,6 +27,7 @@ function setup() {
     VALUES ('fixture-seller', '${A}', 'u1', 'Fixture seller', 1)`);
   const env = {
     DB: db as unknown as D1Database,
+    invoiceSellerContext: (accountId: string, sellerId: string) => invoiceSellerAuthorizationContext({ DB: db } as any, accountId, { sold_by_user_id: sellerId }),
     invoicePayLinks: { payUrl: async (_a: string, id: string) => `https://shop.example/pay?invoice=${id}` },
     stockMovements: {
       apply: async () => { throw new Error('The invoice must reconcile stock in its edit batch'); },
@@ -90,6 +92,41 @@ describe('edit_invoice_lines', () => {
     expect(typeof preview.preview.stock).toBe('string');
     expect((await edit(env, { ...args, confirm: preview.confirmation_token })).committed).toBe(true);
     expect(movements(db)).toEqual([]);
+  });
+
+  it('keeps each line and its chosen stock place, including duplicate lines of the same tea', async () => {
+    const { db, env } = setup();
+    const number = await draft(env, false);
+    const original = db.sqlite.prepare('SELECT id, invoice_id FROM invoice_line_items').get() as { id: string; invoice_id: string };
+    db.sqlite.prepare("UPDATE invoice_line_items SET stock_place_id = 'shop' WHERE id = ?").run(original.id);
+    db.sqlite.prepare(`INSERT INTO invoice_line_items (id, account_id, invoice_id, product_id, quantity, price_at_sale, stock_place_id)
+      VALUES ('another-brick', ?, ?, 'brick', 8, 0.30, 'house')`).run(A, original.invoice_id);
+    const args = { invoice_number: number, change: [{ line_id: 'another-brick', price_per_gram_usd: 0.25 }],
+      add: [{ name: 'Tea tin', pieces: 1, price_per_piece_usd: 4 }] };
+    const preview = await edit(env, args);
+    expect((await edit(env, { ...args, confirm: preview.confirmation_token })).committed).toBe(true);
+    expect(db.sqlite.prepare("SELECT id, price_at_sale, stock_place_id FROM invoice_line_items WHERE product_id = 'brick' ORDER BY rowid").all()).toEqual([
+      { id: original.id, price_at_sale: 0.38, stock_place_id: 'shop' },
+      { id: 'another-brick', price_at_sale: 0.25, stock_place_id: 'house' },
+    ]);
+  });
+
+  it('retains a newer stock-place choice made as the confirmation writes', async () => {
+    const { db, env } = setup();
+    const number = await draft(env, false);
+    const args = { invoice_number: number, add: [{ name: 'Bag', pieces: 1, price_per_piece_usd: 2 }] };
+    const first = await edit(env, args);
+    const batch = db.batch.bind(db);
+    db.batch = statements => {
+      if (statements.length > 3) db.exec("UPDATE invoice_line_items SET stock_place_id = 'house' WHERE product_id = 'brick'");
+      return batch(statements);
+    };
+    expect(await edit(env, { ...args, confirm: first.confirmation_token })).toMatchObject({ error: 'invoice_changed_since_preview' });
+    expect(lineRows(db)).toHaveLength(1);
+    db.batch = batch;
+    const fresh = await edit(env, args);
+    expect((await edit(env, { ...args, confirm: fresh.confirmation_token })).committed).toBe(true);
+    expect(db.sqlite.prepare("SELECT stock_place_id FROM invoice_line_items WHERE product_id = 'brick'").get()).toEqual({ stock_place_id: 'house' });
   });
 
   it('refuses short stock, paid invoices and an invoice changed after the preview', async () => {
@@ -171,6 +208,7 @@ describe('edit_invoice_lines', () => {
 
     const args = { invoice_number: number, add: [{ product_id: 'lb4', grams: 12, price_per_gram_usd: 0.15 }] };
     const preview = await edit(env, args);
+    expect(preview.preview).toMatchObject({ total_now_usd: 5.13, total_after_usd: 6.75 });
     const batch = db.batch.bind(db);
     db.batch = statements => {
       const result = batch(statements);

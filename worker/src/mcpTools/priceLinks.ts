@@ -84,10 +84,13 @@ function actorRole(auth: ToolAuth) {
 }
 
 /** The shop's own line check (prices, grants, owners), shared with edit_invoice_lines. */
-export async function authorizeDraftLines(env: ToolEnv, auth: ToolAuth, lines: DraftLine[]) {
+export async function authorizeDraftLines(env: ToolEnv, auth: ToolAuth, lines: DraftLine[], sellerId?: string | null) {
   try {
+    if (sellerId && !env.invoiceSellerContext) return { error: 'sales_authorization_unavailable' };
+    const seller = sellerId ? await env.invoiceSellerContext!(auth.accountId, sellerId)
+      : { actorUserId: auth.userId, actorRole: actorRole(auth) };
     return await authorizeInvoiceLines(env, {
-      accountId: auth.accountId, actorUserId: auth.userId, actorRole: actorRole(auth),
+      accountId: auth.accountId, ...seller,
       lines: lines.map(line => ({ product_id: line.productId, custom_name: line.customName ?? null, quantity: line.grams, price_at_sale: line.pricePerGramUsd, ...(line.customName ? { quantity_unit: 'unit' as const } : {}) })),
     });
   } catch (error) {

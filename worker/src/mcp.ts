@@ -157,6 +157,7 @@ type Env = {
   wholesale?: WholesaleService;
   personal?: PersonalService;
   invoicePayLinks?: ToolEnv['invoicePayLinks'];
+  invoiceSellerContext?: ToolEnv['invoiceSellerContext'];
   hostSeats?: HostSeatService;
   launch3?: Launch3Services;
   pageRoutes?: import('./mcpTools/registry').PageRouteService;
