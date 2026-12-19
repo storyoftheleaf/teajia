@@ -215,3 +215,31 @@ describe('TeaLedger as the shop list (Adrian, 2026-12-19)', () => {
     expect(html).toContain('The rocky cliffs hold the roots.');
   });
 });
+
+describe('TeaLedger as squares (Adrian, 2026-12-19: "you are losing a lot of function")', () => {
+  it('keeps Add, the amounts, Keep and the style word in every square', () => {
+    const html = renderToStaticMarkup(
+      <TeaLedger
+        groups={[{ type: 'Oolong', items: [item({ name: 'Amitabha Rougui' })] }]}
+        activeType="All"
+        specialFilter="None"
+        tastingCounts={new Map()}
+        priceWeight={50}
+        formatPrice={price => `$${price.toFixed(2)}`}
+        favoriteIds={new Set()}
+        onToggleFavorite={() => {}}
+        onOpenProduct={() => {}}
+        onAddToCart={() => {}}
+        onChooseAmount={() => {}}
+        shopList
+        view={{ current: 'squares', set: () => {} }}
+      />,
+    );
+    expect(html).toContain('data-tea-square');
+    expect(html).not.toContain('tea-ledger-tray');
+    expect(html).toContain('Yancha');
+    expect(html).toMatch(/aria-label="Add [^"]*Amitabha Rougui/);
+    expect(html).toContain('Keep');
+    expect(html).toMatch(/aria-pressed="true"[^>]*>Squares/);
+  });
+});

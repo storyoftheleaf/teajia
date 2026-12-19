@@ -255,7 +255,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
   }, [filterSource]);
 
   // User Interaction State, persisted via Zustand store
-  const { favoriteTeas, toggleFavoriteTea, compareItems, recentlyViewed, shopPriceWeight, setShopPriceWeight, shopSort, setShopSort, shopSavedOnly, setShopSavedOnly } = useAppStore();
+  const { favoriteTeas, toggleFavoriteTea, compareItems, recentlyViewed, shopPriceWeight, setShopPriceWeight, shopSort, setShopSort, shopSavedOnly, setShopSavedOnly, shopTeaView, setShopTeaView } = useAppStore();
   const savedOnly = !openPreview && shopSavedOnly;
   const userFavorites = useMemo(() => new Set(favoriteTeas), [favoriteTeas]);
   const [showCompare, setShowCompare] = useState(false);
@@ -526,6 +526,14 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
       options: SORT_OPTIONS,
       pick: id => setShopSort(id as typeof shopSort),
     },
+    view: barHead && !openPreview ? {
+      name: 'View',
+      current: shopTeaView,
+      currentLabel: shopTeaView === 'squares' ? 'Squares' : 'List',
+      changed: false,
+      options: [{ id: 'list', label: 'List' }, { id: 'squares', label: 'Squares' }],
+      pick: id => setShopTeaView(id === 'squares' ? 'squares' : 'list'),
+    } : undefined,
     saved: openPreview ? undefined : { on: shopSavedOnly, set: setShopSavedOnly },
     bought: !openPreview && boughtTeas.length > 0 ? { on: boughtOnly, set: setBoughtOnly } : undefined,
     search: { text: searchText, set: setSearchText },
@@ -833,6 +841,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
                onChooseAmount={onAddToCart ? item => setAmountItemId(item.id) : undefined}
                onAddToCart={onAddToCart ? handleAddWithFeedback : undefined}
                shopList={Boolean(barHead) && !openPreview}
+               view={barHead && !openPreview ? { current: shopTeaView, set: setShopTeaView } : undefined}
                inOrderFor={onAddToCart && !openPreview ? item => {
                  const grams = gramsInOrder.get(item.id);
                  return grams ? `In your order · ${grams}g` : null;

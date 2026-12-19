@@ -52,6 +52,8 @@ export interface ShopBarFilters {
   place?: ShopBarChoice;
   feeling?: ShopBarChoice;
   sort: ShopBarChoice;
+  /** Rows or squares (Adrian, 2026-12-19). */
+  view?: ShopBarChoice;
   saved?: ShopBarToggle;
   bought?: ShopBarToggle;
   search: { text: string; set: (text: string) => void };
@@ -192,7 +194,7 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
   }, [drawer]);
 
   const review = head?.review;
-  const choices = [filters?.type, filters?.place, filters?.feeling, filters?.sort, ware?.category, ware?.view]
+  const choices = [filters?.type, filters?.place, filters?.feeling, filters?.sort, filters?.view, ware?.category, ware?.view]
     .filter((choice): choice is ShopBarChoice => Boolean(choice));
   const narrowed = choices.filter(choice => choice.changed).length
     + (filters?.saved?.on ? 1 : 0) + (filters?.bought?.on ? 1 : 0) + (review?.unpublished ? 1 : 0);
