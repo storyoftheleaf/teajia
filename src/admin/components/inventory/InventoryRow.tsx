@@ -1,5 +1,6 @@
 import '../../../styles/manage-rooms.css';
 import { mediaUrl } from '../../../lib/mediaUrl';
+import { ThumbImage } from '../../../components/shared/ThumbImage';
 import { WrittenMark } from './WrittenMark';
 import { CountFreshness } from './CountFreshness';
 import type { FormPricingChanges } from './stock/FormPricingSheet';
@@ -155,7 +156,7 @@ function InventoryRowBase(props: InventoryRowProps) {
                     title={product.imageUrl ? 'Photos' : 'Add a photo'}
                     className="stock-row-photo group tap-target shrink-0 justify-center">
                     <span className={`inline-flex h-9 w-9 items-center justify-center overflow-hidden rounded-md border border-tea-border ${product.imageUrl ? 'group-hover:border-tea-gold' : 'border-dashed text-tea-text-dim group-hover:text-tea-gold'}`}>
-                      {product.imageUrl ? <img src={mediaUrl(product.imageUrl)} alt="" className="h-full w-full object-cover" loading="lazy" /> : <Plus size={12} aria-hidden="true" />}
+                      {product.imageUrl ? <ThumbImage src={product.imageUrl} size={48} className="h-full w-full object-cover" /> : <Plus size={12} aria-hidden="true" />}
                     </span>
                   </button> : null;
   /** A typed number, or null when the field was emptied: never zero for "nobody said". */
