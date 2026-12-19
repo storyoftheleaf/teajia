@@ -17,7 +17,7 @@ const pendingInviteStorageKey = 'teajia_pending_private_sit_invite';
 
 function SitFrame({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-screen bg-tea-bg">
+    <div className="page-bleed min-h-screen bg-tea-bg">
       <div className="max-w-3xl mx-auto px-4 pt-6 pb-nav-gap">
         <Link to={yourSits} className="btn-quiet btn-sm">Back to Your tables</Link>
         {children}

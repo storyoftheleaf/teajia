@@ -35,7 +35,7 @@ const DeniedView: React.FC<DeniedViewProps> = ({ attendee, event, statusBanner, 
   const noteId = useId();
   const hostFirst = event.host?.name?.trim().split(/\s+/)[0] || 'the host';
   return (
-    <div className="min-h-screen bg-tea-bg animate-[fadeIn_0.5s_ease-out] pb-nav">
+    <div className="page-bleed min-h-screen bg-tea-bg animate-[fadeIn_0.5s_ease-out] pb-nav">
       {statusBanner}
       <div className="max-w-md mx-auto px-6 py-16">
         {/* Event context */}

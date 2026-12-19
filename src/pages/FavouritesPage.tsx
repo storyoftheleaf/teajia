@@ -129,7 +129,7 @@ function OpenFavouritesPage() {
   const busy = (kind: Kind, id: string) => takeOff.isPending && takeOff.variables?.kind === kind && takeOff.variables.id === id;
 
   return (
-    <main data-testid="favourites-page" className="min-h-screen bg-tea-bg pb-nav-gap-lg">
+    <main data-testid="favourites-page" className="page-bleed min-h-screen bg-tea-bg pb-nav-gap-lg">
       <div className="mx-auto max-w-3xl px-4 pt-6 md:px-6">
         <button
           type="button"

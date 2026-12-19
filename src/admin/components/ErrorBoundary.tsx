@@ -41,11 +41,11 @@ export class ErrorBoundary extends React.Component<Props, State> {
 
   render() {
     if (this.state.hasError && this.state.reloading) {
-      return <div className="min-h-screen bg-tea-bg" aria-busy="true" />;
+      return <div className="page-bleed min-h-screen bg-tea-bg" aria-busy="true" />;
     }
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-screen bg-tea-bg text-tea-text items-center justify-center p-6">
+        <div className="page-bleed flex min-h-screen bg-tea-bg text-tea-text items-center justify-center p-6">
           <div className="bg-tea-surface border border-tea-border p-8 rounded-xl max-w-md w-full shadow-2xl text-center">
             <h2 className="text-xl font-serif text-tea-text mb-2">Something went wrong</h2>
             <p className="text-tea-text-sec text-sm mb-6">

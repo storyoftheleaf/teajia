@@ -24,6 +24,7 @@ vi.mock('../samples/sampleCartStore', () => ({ useSampleCartStore: (select: (s: 
 vi.mock('./manageNav', () => ({
   useManageNav: () => ({ items: [], today: null, canCreateCollections: false, hasManageRoom: false }),
   isManagePathActive: () => false,
+  TODAY_PATH: '/account',
 }));
 
 import { BottomTabBar } from './BottomTabBar';
@@ -153,6 +154,13 @@ describe('with the new bar on', () => {
     const html = rail();
     expect(html).not.toContain('href="/people"');
     expect(html).not.toContain('href="/spaces"');
+  });
+
+  it('the person is the last thing on the rail, and there is no separate manage word (Adrian, 2026-12-19)', () => {
+    const html = rail();
+    const buttons = html.match(/<button[^>]*aria-label="[^"]*"/g) ?? [];
+    expect(buttons.at(-1)).toContain('aria-label="Your Table"');
+    expect(html).not.toMatch(/>Manage</);
   });
 
   it('the phone menu shrinks to search, cart, about and opening a tea space', () => {

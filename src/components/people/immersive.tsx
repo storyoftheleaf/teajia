@@ -38,7 +38,7 @@ const PEOPLE_STYLES = `
 
 export function PeopleRoot({ children, rootRef, testId }: { children: ReactNode; rootRef?: React.Ref<HTMLDivElement>; testId?: string }) {
   return (
-    <div ref={rootRef} className="relative min-h-screen bg-tea-bg font-body text-tea-text [overflow-x:clip]" data-testid={testId}>
+    <div ref={rootRef} className="page-bleed relative min-h-screen bg-tea-bg font-body text-tea-text [overflow-x:clip]" data-testid={testId}>
       <style>{PEOPLE_STYLES}</style>
       {children}
     </div>
