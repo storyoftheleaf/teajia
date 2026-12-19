@@ -309,8 +309,9 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
     >
       <div className="flex h-12 items-center gap-x-1">
         {head && (
-          <div role="tablist" aria-label="Shop shelves" className="flex h-11 min-w-0 overflow-hidden rounded-md border border-tea-border">
-            {head.tabs.map((tab, index) => {
+          /* Plain words with a gold line under the open shelf, not a boxed button group (Adrian, 2026-12-19). */
+          <div role="tablist" aria-label="Shop shelves" className="flex h-11 min-w-0 overflow-hidden">
+            {head.tabs.map(tab => {
               const on = tab.id === head.activeTab;
               return (
                 <button
@@ -319,8 +320,8 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
                   role="tab"
                   aria-selected={on}
                   onClick={() => head.onTab(tab.id)}
-                  className={`min-w-0 shrink-0 px-0.5 text-ui-11 uppercase tracking-[0.02em] transition-colors min-[360px]:px-1.5 min-[390px]:tracking-[0.08em] sm:px-4 lg:px-6 ${index > 0 ? 'border-l border-tea-border' : ''} ${
-                    on ? 'bg-tea-gold/10 text-tea-gold' : 'text-tea-text-sec hover:text-tea-text'
+                  className={`min-w-0 shrink-0 border-b px-0.5 text-ui-11 uppercase tracking-[0.02em] transition-colors min-[360px]:px-1.5 min-[390px]:tracking-[0.08em] sm:px-4 lg:px-6 ${
+                    on ? 'border-tea-gold text-tea-gold' : 'border-transparent text-tea-text-sec hover:text-tea-text'
                   }`}
                 >
                   {tab.label}
@@ -344,7 +345,7 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
             <Icons.Filter className="h-4 w-4" aria-hidden="true" />
           </DrawerMark>
         )}
-        {/* A keylined chip with a chevron, so it reads as something to press. */}
+        {/* Plain words with a chevron, so it reads as something to press without a second box beside the tabs. */}
         <button
           type="button"
           aria-label={`Prices in ${currency}${filters ? `, for ${filters.weight.value} grams` : ''}`}
@@ -353,8 +354,8 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
           className="group ml-0.5 inline-flex h-11 shrink-0 items-center"
         >
           <span
-            className={`num inline-flex h-8 items-center gap-1 rounded-md border px-1.5 text-ui-11 uppercase tracking-[0.04em] transition-colors sm:px-2.5 ${
-              drawer === 'price' ? 'border-tea-gold bg-tea-gold/10 text-tea-gold' : 'border-tea-border text-tea-text group-hover:border-tea-gold'
+            className={`num inline-flex h-8 items-center gap-1 px-1.5 text-ui-11 uppercase tracking-[0.04em] transition-colors sm:px-2.5 ${
+              drawer === 'price' ? 'text-tea-gold' : 'text-tea-text group-hover:text-tea-gold-lt'
             }`}
           >
             <span>{currency}{filters ? <span className="hidden min-[360px]:inline">{` · ${filters.weight.value}g`}</span> : null}</span>

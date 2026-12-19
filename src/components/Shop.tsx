@@ -497,7 +497,7 @@ export const Shop: React.FC<ShopProps> = ({
   // section loading again (Adrian, 2026-11-29).
   return (
     <ShopBarHeadContext.Provider value={barHead}>
-    <div className="flex flex-col flex-1 bg-tea-bg">
+    <div className="flex flex-col flex-1">
       <Helmet>
         <title>Shop · Teajia</title>
         <meta name="description" content="Browse curated fine teas and teaware. Oolongs, pu-erh, greens, whites, and handmade vessels, sourced directly from farmers and artisans." />

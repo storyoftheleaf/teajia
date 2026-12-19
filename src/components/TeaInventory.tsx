@@ -483,6 +483,16 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
   /* The shop's one top bar (shop/ShopBar.tsx) is drawn here, with this list's
      own controls; the shelves, cart and owner's view come from the page. */
   const barHead = useContext(ShopBarHeadContext);
+  /* What this person's open order already holds of each tea, in grams: the row says so, and its Add reads "Add more". */
+  const publicCart = useAppStore(state => state.publicCart);
+  const gramsInOrder = useMemo(() => {
+    const grams = new Map<string, number>();
+    for (const line of publicCart) {
+      if (line.category !== 'tea') continue;
+      grams.set(line.id, (grams.get(line.id) ?? 0) + (line.quantityGrams || 0));
+    }
+    return grams;
+  }, [publicCart]);
   const barFilters: ShopBarFilters = {
     type: {
       name: 'Type',
@@ -554,7 +564,8 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
   };
 
   return (
-    <div className="w-full pb-32">
+    /* In the shop the list closes on its own line (TeaLedger), so no empty block follows it. */
+    <div className={`w-full ${barHead ? 'pb-4' : 'pb-32'}`}>
 
       {/* The swipe-between-teas card used to open here. Tapping a tea is a real
           navigation to the product page now, one address with one rendering, so
@@ -821,6 +832,15 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
                boughtFor={openPreview ? undefined : item => { const tea = boughtById.get(item.id); return tea ? boughtAmount(tea) : null; }}
                onChooseAmount={onAddToCart ? item => setAmountItemId(item.id) : undefined}
                onAddToCart={onAddToCart ? handleAddWithFeedback : undefined}
+               shopList={Boolean(barHead) && !openPreview}
+               inOrderFor={onAddToCart && !openPreview ? item => {
+                 const grams = gramsInOrder.get(item.id);
+                 return grams ? `In your order · ${grams}g` : null;
+               } : undefined}
+               onEnd={barHead && !savedOnly && barHead.tabs.some(tab => tab.id === 'teaware') ? {
+                 label: 'Teaware for pouring them',
+                 go: () => { barHead.onTab('teaware'); window.scrollTo({ top: 0 }); },
+               } : undefined}
              />
              </>
            )}

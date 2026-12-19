@@ -25,6 +25,8 @@ interface TeaSaveTileProps {
   collectId?: string;
   /** Set on a row that lays a photo under itself: the tile turns to dark glass over it. */
   glass?: boolean;
+  /** The year alone: with no year the tile holds only its Keep, never the kind (the shop list, whose heading names it). */
+  kindless?: boolean;
 }
 
 /** "Shou Puer" and "Dark Tea" are "Shou" and "Dark" in the tile: one word, so the box keeps its width. */
@@ -34,13 +36,14 @@ function tileTypeWord(type?: string | null): string {
 }
 
 /** The date and action share a single compact tile and a single tap target. */
-export function TeaSaveTile({ year, name, saved, background, savedColor, onToggle, mark, type, caption, actionLabel, collectId, glass }: TeaSaveTileProps) {
+export function TeaSaveTile({ year, name, saved, background, savedColor, onToggle, mark, type, caption, actionLabel, collectId, glass, kindless }: TeaSaveTileProps) {
   const [animateSave, setAnimateSave] = useState(false);
   // A mark given as a word is set as the kind is: small, on one line.
   const word = year ? '' : typeof mark === 'string' ? mark : mark ? '' : tileTypeWord(type);
   const size = word ? ' tea-save-tile-word' : String(year ?? '').length > 4 ? ' tea-save-tile-year-long' : '';
-  const date = <span className={`tea-save-tile-year${size}`}>{mark ?? (year || word || '—')}</span>;
-  const look = glass ? ' tea-save-tile-glass' : '';
+  const bare = kindless && !year && mark == null;
+  const date = bare ? null : <span className={`tea-save-tile-year${size}`}>{mark ?? (year || word || '—')}</span>;
+  const look = `${glass ? ' tea-save-tile-glass' : ''}${bare ? ' tea-save-tile-bare' : ''}`;
   if (!onToggle) {
     return (
       <span className={`tea-save-tile${look}`} style={{ backgroundColor: background }}>

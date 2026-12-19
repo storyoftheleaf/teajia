@@ -4581,6 +4581,140 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   inset: calc(-1 * var(--plate-pad)) 0 0;
 }
 
+/* The public shop's own list (Adrian, 2026-12-19: "I love this tea list ...
+   but it just doesn't sit together perfectly"; he chose all fifteen changes
+   from before and after pictures). A type's teas share one tray that runs
+   edge to edge with a hairline between teas, not loose plates with gaps; the
+   tile stays square whatever the row holds; the place reads in the shop's
+   serif; only Add keeps a box; words over a leaf keep a halo of the ground. */
+.tea-ledger-shop .tea-ledger-row[data-photo-look] {
+  --plate-gap: 0px;
+  --plate-inset: 0px;
+}
+.tea-ledger-shop .tea-ledger-underlay {
+  border-radius: 0;
+  box-shadow: inset 0 -1px 0 rgb(var(--tea-text-rgb) / 0.06);
+}
+@media (min-width: 768px) {
+  .tea-ledger-shop .tea-ledger-tray > .tea-ledger-row:first-child .tea-ledger-underlay {
+    border-top-left-radius: var(--radius-md);
+    border-top-right-radius: var(--radius-md);
+  }
+  .tea-ledger-shop .tea-ledger-tray > .tea-ledger-row:last-child .tea-ledger-underlay {
+    border-bottom-left-radius: var(--radius-md);
+    border-bottom-right-radius: var(--radius-md);
+    box-shadow: none;
+  }
+}
+.tea-ledger-shop .tea-ledger-row[data-photo-look] .tea-save-tile {
+  align-self: center;
+  width: var(--row-hold);
+  height: var(--row-hold);
+}
+.tea-save-tile-bare .tea-save-tile-action {
+  flex: 1;
+  height: auto;
+  padding-bottom: 0;
+}
+.tea-save-tile-bare .tea-save-tile-action::before {
+  display: none;
+}
+.tea-ledger-shop .tea-ledger-head {
+  padding-top: var(--space-6);
+}
+.tea-ledger-shop .tea-ledger-jump + .tea-ledger-head {
+  padding-top: var(--space-4);
+}
+.tea-ledger-shop .tea-ledger-head h2 {
+  font-size: var(--fs-ui-24);
+  line-height: 1.1;
+}
+@media (max-width: 639px) {
+  .tea-ledger-shop .tea-ledger-head-words {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+}
+.tea-ledger-shop .tea-ledger-identity h3 {
+  overflow: visible;
+  text-overflow: clip;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.tea-ledger-shop .tea-ledger-place {
+  font-family: var(--font-display);
+  font-size: var(--fs-ui-15);
+  font-style: italic;
+  letter-spacing: 0;
+}
+.tea-ledger-shop .tea-ledger-pick {
+  font-style: normal;
+  font-weight: 400;
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  color: var(--tea-gold-lt);
+}
+.tea-ledger-shop .tea-weigh-steps button {
+  border-color: transparent;
+}
+.tea-ledger-shop .tea-weigh-price {
+  border-color: rgb(var(--tea-gold-rgb) / 0.5);
+}
+.tea-ledger-shop .tea-ledger-row[data-has-photo="true"] .tea-ledger-identity {
+  text-shadow: 0 0 8px rgb(var(--tea-bg-rgb) / 0.95), 0 0 3px rgb(var(--tea-bg-rgb) / 0.9);
+}
+/* Every type in reach from the top of the list, wrapping rather than scrolling sideways. */
+.tea-ledger-jump {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-4);
+  border-bottom: var(--border-w) solid rgb(var(--tea-gold-rgb) / 0.2);
+  padding-block: var(--space-1);
+}
+.tea-ledger-jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-min);
+  font-family: var(--font-display);
+  font-size: var(--fs-ui-17);
+  color: var(--tea-text-sec);
+  transition: color 160ms ease;
+}
+.tea-ledger-jump a:hover,
+.tea-ledger-jump a:focus-visible {
+  color: var(--tea-gold-lt);
+}
+/* The list ends on a line of its own, then leads on, instead of an empty block. */
+.tea-ledger-end {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-12) var(--space-8);
+  text-align: center;
+}
+.tea-ledger-end-count {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--fs-ui-11);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--tea-text-dim);
+}
+.tea-ledger-end-link {
+  min-height: var(--tap-min);
+  font-family: var(--font-display);
+  font-size: var(--fs-ui-20);
+  font-style: italic;
+  color: var(--tea-text-sec);
+  transition: color 160ms ease;
+}
+.tea-ledger-end-link:hover,
+.tea-ledger-end-link:focus-visible {
+  color: var(--tea-gold-lt);
+}
+
 /* Name and origin sit together, centred on the save tile beside them.
    space-between used to pin them to the tile's top and bottom edges,
    which opened a 21px gap between two lines that belong to each other. */
