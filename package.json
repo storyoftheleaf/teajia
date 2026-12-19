@@ -48,6 +48,7 @@
     "tea-reference:capture:diversity-preview": "node scripts/tea-reference-capture/cli.mjs --allowlist scripts/tea-reference-capture/source-diversity-allowlist.json --output outputs/tea-reference-capture/source-diversity",
     "tea-reference:pages": "node scripts/tea-reference-markdown/build-pages.mjs",
     "tea-reference:pages:check": "node scripts/tea-reference-markdown/build-pages.mjs --check",
+    "tea-reference:claims:impact": "node scripts/tea-reference-markdown/claims-cli.mjs impact",
     "tea-reference:claims:approve": "node scripts/tea-reference-markdown/claims-cli.mjs approve",
     "tea-reference:claims:withdraw": "node scripts/tea-reference-markdown/claims-cli.mjs withdraw",
     "tea-reference:claims:import-legacy": "node scripts/tea-reference-markdown/claims-cli.mjs import-legacy",
@@ -93,6 +94,7 @@
     "zustand": "^5.0.11"
   },
   "devDependencies": {
+    "@mnstry/atelier": "0.4.0",
     "@playwright/test": "^1.55.0",
     "@types/node": "^22.14.0",
     "@types/papaparse": "^5.3.14",

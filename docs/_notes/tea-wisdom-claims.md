@@ -30,7 +30,11 @@ Build failures:
 
 A page with no approved claims is omitted from the public registry. A public page's `sourceIds` are the union of its approved claims' citations.
 
-### Commands (each one is a reviewed commit)
+### Commands
+
+- `npm run tea-reference:claims:impact -- <claimId>` lists the approved composed tea entries that cite the claim and the revision each uses. Atelier traces existing Teajia identifiers locally. Run this before approving or withdrawing a claim. The command does not edit the ledger. Approval and withdrawal also print this list before writing. The generated Wisdom Review page shows the same dependencies before the approval controls for any claim in the review.
+
+Commit ledger changes and regenerated files together for review.
 
 - `npm run tea-reference:claims:approve -- <claimId> --reason "<why>"` appends the cleaned Markdown text as a new revision with `origin: "approved"` and makes it current. If `axis`, `applies_when`, `listing_eligible` or `scope` changed, the same command records the change: a metadata change always requires a new revision.
 - `npm run tea-reference:claims:withdraw -- <claimId> --reason "<why>"` sets `status: withdrawn` and records `withdrawn`.
