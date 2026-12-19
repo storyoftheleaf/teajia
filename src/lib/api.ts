@@ -4167,13 +4167,6 @@ export const api = {
         method: 'DELETE',
       });
     },
-    /** Take one tea out of a collection by the tea's own id (finds its line first). */
-    removeProduct: async (id: string, productId: string): Promise<{ ok: true }> => {
-      const detail: import('../types').CollectionDetail = await authedFetch(`${API_URL}/api/collections/${id}`);
-      const item = detail.items.find(i => i.product_id === productId);
-      if (!item) return { ok: true };
-      return authedFetch(`${API_URL}/api/collections/${id}/items/${item.id}`, { method: 'DELETE' });
-    },
     reorderItem: async (id: string, itemId: string, direction: 'up' | 'down'): Promise<{ ok: true }> => {
       return authedFetch(`${API_URL}/api/collections/${id}/items/${itemId}`, {
         method: 'PUT',

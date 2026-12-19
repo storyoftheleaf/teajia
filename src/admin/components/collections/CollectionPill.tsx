@@ -6,6 +6,7 @@ import { BottomSheet } from '../../../components/shared/BottomSheet';
 import { AnchoredMenu } from '../../../components/shared/AnchoredMenu';
 import { useIsWide } from '../../../hooks/useIsWide';
 import { api } from '../../../lib/api';
+import { removeProductFromCollection } from '../../../lib/collectionItems';
 import type { CollectionListRow } from '../../../types';
 
 interface CollectionPillProps {
@@ -132,7 +133,7 @@ const CollectionChecklist: React.FC<{ productId: string; close: () => void }> = 
     queryClient.setQueryData<{ collections: CollectionListRow[] }>(['product-collections', productId], old => ({
       collections: inIt ? (old?.collections ?? []).filter(x => x.id !== c.id) : [...(old?.collections ?? []), c],
     }));
-    void run(c.id, () => (inIt ? api.collections.removeProduct(c.id, productId) : api.collections.addItems(c.id, [productId])));
+    void run(c.id, () => (inIt ? removeProductFromCollection(c.id, productId) : api.collections.addItems(c.id, [productId])));
   };
   const startEdit = (c: CollectionListRow) => {
     setEditing(c.id);

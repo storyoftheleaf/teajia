@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { Loader2, Plus, X as XIcon, BookOpen } from 'lucide-react';
 import { api } from '../../../lib/api';
+import { removeProductFromCollection } from '../../../lib/collectionItems';
 import type { CollectionListRow } from '../../../types';
 
 interface ProductCollectionsSectionProps {
@@ -66,7 +67,7 @@ export const ProductCollectionsSection: React.FC<ProductCollectionsSectionProps>
     if (busy) return;
     setBusy(true);
     try {
-      await api.collections.removeProduct(collection.id, productId);
+      await removeProductFromCollection(collection.id, productId);
       invalidate();
     } finally { setBusy(false); }
   };
