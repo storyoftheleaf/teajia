@@ -563,7 +563,6 @@ export const WholesaleOrderDraft: React.FC = () => {
     }
     setSaveStatus('saving');
     setSubmitError(null);
-    setSubmitError(null);
 
     const body = {
       shipping_address: shippingAddress || null,
