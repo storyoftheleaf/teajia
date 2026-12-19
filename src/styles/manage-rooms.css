@@ -1757,6 +1757,13 @@
 }
 
 .stock-room-entry { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; align-content:center; column-gap:var(--space-2); width:100%; min-height:var(--tap-min); padding:calc(var(--space-1) * 1.5) var(--space-3); border-radius:var(--radius-md); text-align:left; }
+/* Arrange by, where "All teas" stood (Adrian, 2026-12-19): three small icons, the chosen one gold, and the whole count at the right. */
+.stock-room-arrange { display:flex; align-items:center; gap:calc(var(--space-1) / 2); margin-block-end:var(--space-1); padding:0 var(--space-1); }
+.stock-room-arrange>button { display:inline-flex; align-items:center; justify-content:center; inline-size:calc(var(--space-1) * 8); min-height:calc(var(--space-1) * 8); border-radius:var(--radius-md); color:var(--tea-text-sec); }
+.stock-room-arrange>button:hover { color:var(--tea-text); background:var(--tea-surface); }
+.stock-rooms-rail .stock-room-arrange>button[aria-pressed="true"]:not(.stock-room-arrange-all) { color:var(--tea-gold-lt) !important; background:var(--tea-surface); }
+.stock-room-arrange>.stock-room-arrange-all { inline-size:auto; margin-inline-start:auto; padding:0 var(--space-2); font-size:var(--fs-ui-12); font-variant-numeric:lining-nums tabular-nums; }
+.stock-room-arrange>.stock-room-arrange-all[aria-pressed="true"] { color:var(--tea-text); }
 /* Side bar 5 (Adrian, 2026-12-19): small round face tight to the name, what is on the shelf at the right,
    and a quiet bar for the supplier's share of the biggest shelf ("Tighten up around the photo"). */
 .stock-room-entry--face { grid-template-columns:calc(var(--space-1) * 5.5) minmax(0,1fr) auto; grid-template-areas:"face name amt" ". warn warn" ". bar bar"; align-items:center; column-gap:calc(var(--space-1) * 1.5); row-gap:calc(var(--space-1) / 2); padding:calc(var(--space-1) * 1.5) var(--space-2); }
@@ -3286,6 +3293,8 @@ tr[draggable="true"]:active { cursor:grabbing; }
 .stock-tea-rail-value { font-family:var(--font-display); font-size:var(--fs-ui-17); color:var(--tea-text); text-align:right; font-variant-numeric:lining-nums tabular-nums; }
 .stock-tea-rail-all { display:flex; align-items:center; justify-content:center; gap:var(--space-1); inline-size:100%; min-block-size:var(--tap-min); margin-block-start:var(--space-4); border:var(--border-w) solid var(--tea-border); border-radius:var(--radius-round); color:var(--tea-text); }
 .stock-tea-rail-all:hover { border-color:var(--tea-gold); }
+.stock-tea-rail-delete { display:block; margin:var(--space-6) auto 0; min-block-size:var(--tap-min); color:var(--tea-text-sec); font-size:var(--fs-ui-12); }
+.stock-tea-rail-delete:hover { color:var(--tea-text); text-decoration:underline; }
 .stock-tea-rail-name [data-testid="written-mark"] { font-size:var(--fs-ui-14); vertical-align:middle; }
 .stock-tea-rail-missing { display:flex; flex-wrap:wrap; gap:var(--space-1); margin-block-start:var(--space-3); }
 .stock-tea-rail-missing button { display:inline-flex; align-items:center; gap:var(--space-1); min-block-size:var(--space-8); padding-inline:var(--space-3); border:var(--border-w) solid var(--tea-border); border-radius:var(--radius-round); font-size:var(--fs-ui-12); color:var(--tea-gold-lt); }

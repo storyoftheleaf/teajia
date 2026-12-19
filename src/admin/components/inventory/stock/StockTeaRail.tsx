@@ -29,7 +29,7 @@ import { mediaUrl } from '../../../../lib/mediaUrl';
  * Quick | Deep switch: Quick holds what is changed day to day, Deep the names,
  * origin and story, with Everything else for the rest. The list never moves.
  */
-export function StockTeaRail({ tea, back, supplierCode, order, onOpen, onClose, onAll, onPhoto, onRecount, onTaste, onShare, onWrite }: {
+export function StockTeaRail({ tea, back, supplierCode, order, onOpen, onClose, onAll, onPhoto, onRecount, onTaste, onShare, onWrite, onRemove }: {
   tea: Product;
   /** What the rail held before, named on the way back. */
   back: string;
@@ -46,6 +46,8 @@ export function StockTeaRail({ tea, back, supplierCode, order, onOpen, onClose, 
   /** The share sheet, with this tea in it. */
   onShare?: () => void;
   onWrite: (id: string, field: keyof Product, value: unknown) => Promise<void>;
+  /** Delete this tea, after the page's own confirmation (Adrian, 2026-12-19: "a good way to delete"). */
+  onRemove?: (tea: Product) => void;
 }) {
   const code = useTeaShortCode(tea);
   const at = order.findIndex(product => product.id === tea.id);
@@ -146,6 +148,7 @@ export function StockTeaRail({ tea, back, supplierCode, order, onOpen, onClose, 
         {line('Supplier', tea.vendor ? <>{tea.vendor}{supplierCode ? <span className="stock-room-code"> {supplierCode}</span> : null}</> : 'Choose', () => onAll('tea'))}
         {line('Collections', <CollectionPill productId={tea.id} />)}
       </div>
+      {onRemove ? <Button variant="plain" type="button" className="stock-tea-rail-delete" onClick={() => onRemove(tea)}>Delete this {ware ? 'piece' : 'tea'}…</Button> : null}
     </>}
   </aside>;
 }

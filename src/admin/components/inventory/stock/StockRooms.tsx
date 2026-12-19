@@ -11,6 +11,7 @@ import { StockTeaRail } from './StockTeaRail';
 import type { TeaPageSection } from './TeaPage';
 import { useStepParam } from '../../../../hooks/useStepParam';
 import { ThumbImage } from '../../../../components/shared/ThumbImage';
+import { Layers, Leaf, UserRound } from 'lucide-react';
 
 // Stock as rooms (Adrian, 2026-11-25): on a laptop the groups stand in a room of
 // their own on the left, the chosen group's teas fill the middle, and the open
@@ -111,10 +112,18 @@ function RailEntry({ label, code, face, amount, share, count, on, low, uncounted
 type Menu = { x: number; y: number; label: string; items: readonly PointerMenuItem[] };
 
 /** The left room: every group by name, with its count and what needs attention. */
-export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, allLabel, groupBy, onMenu, onCount, onMoveTea, codeOf, photoOf, corpus }: {
+/** How the list is arranged, as three small icons where "All teas" stood (Adrian, 2026-12-19:
+ *  "a little toggle ... the icon bar to arrange by type, which looks like a leaf"). */
+const ARRANGE = [
+  { value: 'vendor', label: 'By supplier', icon: UserRound },
+  { value: 'type', label: 'By type', icon: Leaf },
+  { value: 'stage', label: 'By stage', icon: Layers },
+] as const;
+
+export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, allLabel, groupBy, onGroupBy, onMenu, onCount, onMoveTea, codeOf, photoOf, corpus }: {
   groups: readonly RoomGroup[]; value: string | null; flag: Flag | null; total: number; allLabel: string;
   onChange: (key: string | null) => void; onFlag: (key: string, flag: Flag) => void;
-  groupBy: string; onMenu?: (event: MouseEvent, group: RoomGroup) => void; onCount?: () => void;
+  groupBy: string; onGroupBy?: (value: string) => void; onMenu?: (event: MouseEvent, group: RoomGroup) => void; onCount?: () => void;
   onMoveTea?: (productId: string, groupKey: string) => void;
   codeOf?: (group: RoomGroup) => string | null | undefined;
   photoOf?: (group: RoomGroup) => string | null | undefined;
@@ -132,7 +141,14 @@ export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, a
   // supplier sooner"), so the list starts with Tea | Wares and the suppliers.
   return <nav aria-label="Groups" data-testid="stock-rooms-rail" className="stock-rooms-rail custom-scrollbar">
     {corpus ? <StockCorpusSwitch value={corpus.value} onChange={corpus.onChange} /> : null}
-    <RailEntry label={allLabel} face={faces ? null : undefined} amount={faces ? shelfText(onShelf(groups.flatMap(group => group.items))) : undefined} count={total} on={value === null} onClick={() => onChange(null)} />
+    {onGroupBy ? <div role="group" aria-label="Arrange by" className="stock-room-arrange" data-testid="stock-room-arrange">
+      {ARRANGE.map(({ value: by, label, icon: Icon }) => <Button key={by} variant="plain" type="button" aria-pressed={groupBy === by} aria-label={label} title={label}
+        onClick={() => { onChange(null); if (groupBy !== by) onGroupBy(by); }}><Icon size={16} aria-hidden="true" /></Button>)}
+      {/* The whole list again, when one group is chosen: the count of everything, as a button. */}
+      <Button variant="plain" type="button" aria-pressed={value === null} onClick={() => onChange(null)} className="stock-room-arrange-all" title={allLabel}>
+        {faces ? shelfText(onShelf(groups.flatMap(group => group.items))) : total}</Button>
+    </div>
+    : <RailEntry label={allLabel} face={faces ? null : undefined} amount={faces ? shelfText(onShelf(groups.flatMap(group => group.items))) : undefined} count={total} on={value === null} onClick={() => onChange(null)} />}
     {groups.map(group => <RailEntry key={group.key} label={group.label} code={groupBy === 'vendor' ? codeOf?.(group) : null} face={faces ? photoOf?.(group) ?? null : undefined}
       amount={faces ? shelfText(onShelf(group.items)) : undefined} share={faces ? onShelf(group.items) / biggest : undefined} count={group.items.length} on={value === group.key}
       low={group.items.filter(isLow).length} uncounted={group.items.filter(isUnchecked).length}
@@ -226,11 +242,11 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
       {count && actions?.counted ? <StockCountBar key={count.ids[count.from] ?? 'count'} ids={count.ids} from={count.from} onCounted={actions.counted} onOpenTea={actions.open}
         find={id => groups.flatMap(group => group.items).find(product => product.id === id)} onClose={() => setCount(null)} /> : null}</>,
     rail: tea && actions?.open && actions.write ? <StockTeaRail tea={tea} back={groupBy === 'vendor' ? 'Suppliers' : groupBy === 'type' ? 'Kinds' : 'Stages'} order={(active ? groups.filter(group => group.key === active) : groups).flatMap(group => group.items)} onOpen={actions.open} onClose={() => actions.closeTea?.()}
-      supplierCode={teaGroup && groupBy === 'vendor' ? actions.supplierCode?.(teaGroup) : null} onAll={all} onPhoto={actions.photo} onRecount={actions.recount} onTaste={actions.taste} onShare={actions.share} onWrite={actions.write} />
+      supplierCode={teaGroup && groupBy === 'vendor' ? actions.supplierCode?.(teaGroup) : null} onAll={all} onPhoto={actions.photo} onRecount={actions.recount} onTaste={actions.taste} onShare={actions.share} onWrite={actions.write} onRemove={actions.remove} />
     : <StockRoomsRail groups={listed} value={active} flag={active ? flag : null} total={total} allLabel={allLabel}
       onChange={key => { setRoom(key); setFlag(null); setCount(null); }}
       onCount={actions?.counted ? () => setCount({ ids: countOrder(), from: 0 }) : undefined}
       onFlag={(key, kind) => { setFlag(active === key && flag === kind ? null : kind); setRoom(key); setCount(null); }}
-      groupBy={groupBy} onMenu={supplierMenu} onMoveTea={actions?.moveTea} codeOf={actions?.supplierCode} photoOf={actions?.supplierPhoto} corpus={actions?.corpus} />,
+      groupBy={groupBy} onGroupBy={onGroupBy} onMenu={supplierMenu} onMoveTea={actions?.moveTea} codeOf={actions?.supplierCode} photoOf={actions?.supplierPhoto} corpus={actions?.corpus} />,
   };
 }
