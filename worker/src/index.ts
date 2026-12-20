@@ -8216,7 +8216,7 @@ const handleUpdateInvoiceItems: Handler = async (request, env, params) => {
   if (hasReplacementLines) {
     let authorized: AuthorizedInvoiceLine[];
     let expiresAt: string | null = null;
-    let previousLines: Array<{ id: string; product_id: string | null; stock_place_id: string | null }>;
+    let previousLines: Array<{ id: string; product_id: string | null; stock_place_id: string | null; has_pending_credit: number }>;
     try {
       const seller = invoice.sold_by_user_id
         ? await invoiceSellerAuthorizationContext(env, accountId, invoice)
@@ -8226,7 +8226,10 @@ const handleUpdateInvoiceItems: Handler = async (request, env, params) => {
       });
       // Read the chosen places while holding the same lease as the line replace.
       const previous = await env.DB.prepare(
-        'SELECT id, product_id, stock_place_id FROM invoice_line_items WHERE invoice_id = ? AND account_id = ?'
+        `SELECT li.id, li.product_id, li.stock_place_id,
+           EXISTS (SELECT 1 FROM host_credit_entries h WHERE h.account_id = li.account_id
+             AND h.invoice_id = li.invoice_id AND h.invoice_line_id = li.id AND h.kind = 'pending') AS has_pending_credit
+         FROM invoice_line_items li WHERE li.invoice_id = ? AND li.account_id = ?`
       ).bind(params.id, accountId).all<(typeof previousLines)[number]>();
       previousLines = previous.results ?? [];
       if (invoice.status === 'Pending') {
@@ -8254,13 +8257,15 @@ const handleUpdateInvoiceItems: Handler = async (request, env, params) => {
           ? sameTea[0] : undefined;
       const retained = prior && !retainedIds.has(prior.id) ? prior : undefined;
       if (retained) retainedIds.add(retained.id);
+      // Pending credit belongs to the old line. Retain its stock location but let the replacement earn independently.
+      const replacementId = retained && !retained.has_pending_credit ? retained.id : crypto.randomUUID();
       stmts.push(env.DB.prepare(
         `INSERT INTO invoice_line_items
          (id,account_id,invoice_id,product_id,custom_name,quantity,price_at_sale,stock_owner_user_id,sales_grant_id,owner_share_type,owner_share_value,quantity_unit,stock_place_id)
          SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
          WHERE EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND status = ?
            AND inventory_deducted = 0 AND fulfillment_claim_token = ?)`
-      ).bind(retained?.id ?? crypto.randomUUID(), accountId, params.id, item.product_id ?? null, item.custom_name ?? null,
+      ).bind(replacementId, accountId, params.id, item.product_id ?? null, item.custom_name ?? null,
         item.quantity, item.price_at_sale, item.stock_owner_user_id, item.sales_grant_id, item.owner_share_type,
         item.owner_share_value, item.quantity_unit ?? 'g', retained?.stock_place_id ?? null, params.id, accountId, invoice.status, editClaim));
     }

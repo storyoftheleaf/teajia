@@ -1203,7 +1203,7 @@ export async function handleResponse(res: Response, initialToken?: string | null
     const deniedAccountId = data?.details?.account_id;
     if (res.status === 403 && typeof deniedAccountId === 'string' && requestToken &&
         getToken() === requestToken && isTokenScopedToAccount(deniedAccountId)) {
-      if (data.code === 'account_access_denied') recoverRejectedAccess(requestToken, deniedAccountId);
+      if (data?.code === 'account_access_denied') recoverRejectedAccess(requestToken, deniedAccountId);
       if (data.code === 'insufficient_bundle') {
         const membership = getTokenClaims(requestToken)?.memberships?.find(member => member.account_id === deniedAccountId);
         const deniedBundle = membership?.bundles?.find(bundle => bundle === data.details.required_bundle);
