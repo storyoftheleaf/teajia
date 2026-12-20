@@ -6048,6 +6048,18 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .alcove-page-lead__thumb, .alcove-page-lead__side > .product-photo-add.btn-secondary {
   inline-size: 100%; max-inline-size: none; block-size: auto; min-block-size: 0; aspect-ratio: 1 / 1; flex: none;
 }
+/* A full row of small photos on a phone: the add tile becomes one line of words
+   under them, not a lone tile over an empty band (Adrian, 2026-12-20). */
+.product-photo-add__words { display: none; }
+@media (max-width: 47.99rem) {
+  .alcove-page-lead__side > .product-photo-add--line.btn-secondary {
+    grid-column: 1 / -1; justify-self: start; inline-size: auto; aspect-ratio: auto;
+    min-block-size: var(--tap-min); padding: 0; border: 0; background: transparent; color: var(--tea-gold);
+  }
+  .alcove-page-lead__side > .product-photo-add--line.btn-secondary:hover { background: transparent; color: var(--tea-gold-lt); }
+  .product-photo-add--line .product-photo-add__tile { display: none; }
+  .product-photo-add--line .product-photo-add__words { display: inline; font-size: var(--fs-ui-13); letter-spacing: normal; text-transform: none; font-weight: var(--fw-normal); }
+}
 .alcove-page-lead__thumb--showing { outline: var(--border-w) solid var(--tea-gold); outline-offset: calc(var(--border-w) * -1); }
 @media (min-width: 48rem) {
   .alcove-page-lead--with-side { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; }
@@ -7249,21 +7261,18 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
   .tea-opener__mark { grid-column: 3; grid-row: 1; }
 }
 @media (prefers-reduced-motion: reduce) { .tea-opener__mark { transition: none; } }
-/* The one place a note opens (look B, in look C's box, Adrian 2026-12-16): a box of its own,
-   apart from the reading, with its kind and Close on top, its own title, then the words.
-   The chip that opened it fills as a pill in the same colour, so the two read as one. */
+/* A note opens right under its own chip, accordion style (Adrian, 2026-12-20), in a box
+   of its own apart from the reading (look C's box, 2026-12-16); the chip above names it. */
 .tea-opener__body {
-  margin-top: var(--space-2); padding: var(--space-3) var(--space-4) var(--space-4);
+  margin-block: 0 var(--space-3); padding: var(--space-3) var(--space-4) var(--space-4);
   border: var(--border-w) solid var(--tea-keyline); border-radius: var(--radius-lg);
   background: var(--tea-surface); animation: tea-opener-in 220ms ease;
 }
 @media (min-width: 64rem) { .tea-opener__body { padding: var(--space-4) var(--space-6) var(--space-6); } }
-.tea-opener__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.tea-opener__foot { display: flex; justify-content: flex-end; margin-block-end: calc(var(--space-2) * -1); }
 .tea-opener__close { min-block-size: var(--tap-min); padding-inline-start: var(--space-4); border: 0; background: transparent; color: var(--tea-text-dim); font-family: var(--font-sans); font-size: var(--fs-ui-12); cursor: pointer; }
 .tea-opener__close:hover { color: var(--tea-text); }
 .tea-opener__close:focus-visible { outline: 2px solid var(--tea-gold); outline-offset: 2px; border-radius: 2px; }
-.tea-opener__title { margin: 0 0 var(--space-2); font-family: var(--font-display); font-weight: 400; font-size: var(--fs-ui-24); line-height: 1.2; color: var(--tea-text); text-wrap: balance; }
-@media (min-width: 64rem) { .tea-opener__title { font-size: var(--fs-ui-26); } }
 @keyframes tea-opener-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .tea-opener__body { animation: none; } }
 /* The written entry on a laptop: each part's heading in the margin to its left (Folio, 2026-12-16). */

@@ -114,8 +114,14 @@ export function ProductDetailLayout({
   const emptyGallery = !hasShopPhotos && !hasMemberPhotos;
   // "Add picture" is for anyone, never only a buyer: someone sitting at a
   // table may be drinking a tea they do not own (Adrian, 2026-12-16).
+  // On a phone the small photos sit five across. When they fill their row, a tile
+  // alone on the next would leave an empty band, so the add tile becomes one line
+  // of words there (Adrian, 2026-12-20: "should shrink to text"). Wider, it stays a tile.
+  const leadStrip = hasShopPhotos && Boolean(gallery.squarePage) && !gallery.featured;
+  const stripTiles = (gallery.allImages.length > 1 ? gallery.allImages.length : 0) + (joinStrip ? photos.row.length : 0);
+  const addAsLine = leadStrip && stripTiles > 0 && stripTiles % 5 === 0;
   const addPhoto = !hasProductActions ? undefined : (
-    <Button variant="secondary" size="sm" type="button" className={emptyGallery ? 'shrink-0' : 'product-photo-add'}
+    <Button variant="secondary" size="sm" type="button" className={emptyGallery ? 'shrink-0' : `product-photo-add${addAsLine ? ' product-photo-add--line' : ''}`}
       aria-label={emptyGallery ? 'Add picture' : 'Add your photo'}
       title={emptyGallery ? undefined : 'Add your photo'} disabled={upload.isPending} onClick={() => {
         if (isAuthenticated) input.current?.click();
@@ -123,7 +129,10 @@ export function ProductDetailLayout({
         else navigate(authPagePath('signin', pathname + search + hash));
       }}>
       {/* The tile says what it is for, so it never reads as "more photos". */}
-      {emptyGallery ? '+ Add picture' : <span className="flex flex-col items-center gap-1"><Icons.Plus aria-hidden="true" /><span aria-hidden="true" className="text-ui-11 font-normal normal-case tracking-normal">Your photo</span></span>}
+      {emptyGallery ? '+ Add picture' : <>
+        <span className="product-photo-add__tile flex flex-col items-center gap-1"><Icons.Plus aria-hidden="true" /><span aria-hidden="true" className="text-ui-11 font-normal normal-case tracking-normal">Your photo</span></span>
+        {addAsLine && <span aria-hidden="true" className="product-photo-add__words">+ Add your own photo</span>}
+      </>}
     </Button>
   );
   // The family's photographs join the shop's thumbnails in one strip, the add

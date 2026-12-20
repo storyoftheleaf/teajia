@@ -23,6 +23,11 @@ const SPOKEN: Record<CountAge, string> = {
   never: 'Never counted',
 };
 
+/** A tea never counted that shows no grams: its amount is unknown, so it reads "?", never 0 g. */
+export function unknownAmount(product: Pick<Product, 'type' | 'stockVerifiedAt' | 'stockGrams'>): boolean {
+  return product.type !== 'Teaware' && !product.stockVerifiedAt && !(Number(product.stockGrams) > 0);
+}
+
 export function CountFreshness({ product }: { product: Pick<Product, 'type' | 'stockVerifiedAt'> }) {
   if (product.type === 'Teaware') return null;
   const age = countAge(product.stockVerifiedAt);

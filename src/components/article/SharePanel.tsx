@@ -13,6 +13,9 @@ export type ShareArticle = Pick<DbArticle, 'id' | 'title' | 'subtitle' | 'slug'>
   image?: string;
   /** The person's own line for the cover card; '==phrase==' is set in bronze. */
   line?: { text: string; who?: string };
+  /** A tea's framed name, as its page opens (Folio): the card becomes the tea's
+   *  photo with this plate resting on its lower part (Adrian, 2026-12-20, look C). */
+  plate?: { kind?: string; pinyin?: string; chinese?: string; year?: string };
 };
 
 // Restored from MagazinePageReader (commit 3dae784^). Adapted to the new
@@ -255,8 +258,148 @@ function wrapText(ctx: CanvasRenderingContext2D, text: string, maxWidth: number)
 /** 'portrait' is the 4:5 card a reader saves or sends; 'landscape' is the 1200×630 picture a chat app shows under a pasted link. */
 export type ShareCardFormat = 'portrait' | 'landscape';
 
+/**
+ * A tea's card: its photo fills the card in true colour, darkening only toward
+ * the foot so the framed name can rest there, drawn like the tea page's Folio
+ * top: the type and the year cut into the frame line, the name, its pinyin in
+ * capitals, the characters faint, and the wordmark under it.
+ */
+async function renderPlateCard(article: ShareArticle, format: ShareCardFormat): Promise<HTMLCanvasElement> {
+  const plate = article.plate ?? {};
+  const wide = format === 'landscape';
+  const W = wide ? 1200 : 800, H = wide ? 630 : 1000;
+  const canvas = document.createElement('canvas');
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext('2d')!;
+  const root = getComputedStyle(document.documentElement);
+  const bg = root.getPropertyValue('--tea-bg').trim();
+  const text = root.getPropertyValue('--tea-text').trim();
+  const gold = root.getPropertyValue('--tea-gold').trim();
+  const bgRgb = (root.getPropertyValue('--tea-bg-rgb').trim() || '29 27 24').replace(/\s+/g, ', ');
+  const shade = (a: number) => `rgba(${bgRgb}, ${a})`;
+  const goldLight = root.getPropertyValue('--tea-gold-lt').trim() || gold;
+  const displayFam = root.getPropertyValue('--font-display').trim() || "'Cormorant Garamond', Georgia, serif";
+  const sansFam = root.getPropertyValue('--font-sans').trim() || "'Plus Jakarta Sans', system-ui, sans-serif";
+  const spaced = (px: string) => { if ('letterSpacing' in ctx) (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = px; };
+
+  await Promise.all([
+    document.fonts.load(`400 56px ${displayFam}`, article.title),
+    document.fonts.load(`500 18px ${sansFam}`, 'ABC'),
+    plate.chinese ? document.fonts.load(`400 26px ${displayFam}`, plate.chinese) : Promise.resolve([]),
+  ]).catch(() => undefined);
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+  const photo = article.image ? await loadImage(article.image) : null;
+  if (photo) {
+    // Cover the card, centred: the photo is never stretched or re-lit.
+    const sc = Math.max(W / photo.naturalWidth, H / photo.naturalHeight);
+    const pw = photo.naturalWidth * sc, ph = photo.naturalHeight * sc;
+    ctx.drawImage(photo, (W - pw) / 2, (H - ph) / 2, pw, ph);
+    const fade = ctx.createLinearGradient(0, 0, 0, H);
+    fade.addColorStop(0.35, shade(0));
+    fade.addColorStop(0.72, shade(0.92));
+    fade.addColorStop(1, shade(0.96));
+    ctx.fillStyle = fade;
+    ctx.fillRect(0, 0, W, H);
+  }
+
+  // The plate: measured first, then set above the wordmark.
+  const PAD = wide ? 64 : 44;
+  const boxW = W - PAD * 2;
+  const inner = boxW - 56;
+  ctx.font = `400 ${wide ? 50 : 56}px ${displayFam}`;
+  const allTitle = wrapText(ctx, article.title, inner);
+  const titleLines = allTitle.slice(0, 2);
+  if (allTitle.length > 2) titleLines[1] = truncate(titleLines[1] + ' ' + allTitle[2], Math.max(8, titleLines[1].length));
+  const titleSize = wide ? 50 : 56, titleLh = Math.round(titleSize * 1.1);
+  ctx.font = `500 ${wide ? 17 : 18}px ${sansFam}`;
+  spaced('3px');
+  const pinyinAll = plate.pinyin ? wrapText(ctx, plate.pinyin.toUpperCase(), inner) : [];
+  const pinyinLines = pinyinAll.slice(0, 2);
+  if (pinyinAll.length > 2) pinyinLines[1] = truncate(pinyinLines[1] + ' ' + pinyinAll[2], Math.max(8, pinyinLines[1].length));
+  spaced('0px');
+  const pinyinLh = 30;
+  const chinese = plate.chinese ? Array.from(plate.chinese.replace(/\s+/g, '')).slice(0, Math.floor(inner / 40)).join('') : '';
+  const boxH = 48 + titleLines.length * titleLh + (pinyinLines.length ? 16 + pinyinLines.length * pinyinLh : 0) + (chinese ? 46 : 0) + 40;
+  const markH = wide ? 28 : 32;
+  const boxBottom = H - PAD - markH - 28;
+  const boxTop = boxBottom - boxH;
+  const cx = W / 2;
+
+  // The frame line, broken where the type and the year cut into it.
+  ctx.font = `500 ${wide ? 17 : 18}px ${sansFam}`;
+  spaced('3px');
+  const kind = plate.kind ? plate.kind.toUpperCase() : '';
+  const year = plate.year ? plate.year.toUpperCase() : '';
+  const kindW = kind ? ctx.measureText(kind).width : 0;
+  const yearW = year ? ctx.measureText(year).width : 0;
+  const L = PAD, R = W - PAD, gap = 12, inset = 26;
+  ctx.strokeStyle = gold;
+  ctx.globalAlpha = 0.6;
+  ctx.lineWidth = 1.5;
+  const seg = (x1: number, y1: number, x2: number, y2: number) => { ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); };
+  ctx.beginPath();
+  if (kind) { seg(L, boxTop, L + inset - gap, boxTop); seg(L + inset + kindW + gap, boxTop, R, boxTop); } else seg(L, boxTop, R, boxTop);
+  if (year) { seg(L, boxBottom, R - inset - yearW - gap, boxBottom); seg(R - inset + gap, boxBottom, R, boxBottom); } else seg(L, boxBottom, R, boxBottom);
+  seg(L, boxTop, L, boxBottom);
+  seg(R, boxTop, R, boxBottom);
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'left';
+  if (kind) { ctx.fillStyle = gold; ctx.fillText(kind, L + inset, boxTop + 1); }
+  if (year) { ctx.fillStyle = goldLight; ctx.fillText(year, R - inset - yearW, boxBottom + 1); }
+  spaced('0px');
+  ctx.textBaseline = 'alphabetic';
+
+  ctx.textAlign = 'center';
+  let y = boxTop + 48;
+  ctx.font = `400 ${titleSize}px ${displayFam}`;
+  ctx.fillStyle = text;
+  for (const l of titleLines) { y += titleLh; ctx.fillText(l, cx, y - titleLh * 0.22); }
+  if (pinyinLines.length) {
+    y += 16;
+    ctx.font = `500 ${wide ? 17 : 18}px ${sansFam}`;
+    spaced('3px');
+    ctx.fillStyle = goldLight;
+    for (const l of pinyinLines) { y += pinyinLh; ctx.fillText(l, cx, y - 8); }
+    spaced('0px');
+  }
+  if (chinese) {
+    y += 46;
+    ctx.font = `400 26px ${displayFam}, serif`;
+    spaced('14px');
+    ctx.fillStyle = text;
+    ctx.globalAlpha = 0.22;
+    ctx.fillText(chinese, cx + 7, y - 10);
+    ctx.globalAlpha = 1;
+    spaced('0px');
+  }
+
+  // The wordmark, in the site's gold.
+  const mark = await loadImage('/logos/wordmark.svg');
+  if (mark) {
+    const mw = Math.round(markH * (mark.naturalWidth / mark.naturalHeight || 2.5));
+    const tint = document.createElement('canvas');
+    tint.width = mw * 2; tint.height = markH * 2;
+    const t = tint.getContext('2d')!;
+    t.drawImage(mark, 0, 0, tint.width, tint.height);
+    t.globalCompositeOperation = 'source-in';
+    t.fillStyle = gold;
+    t.fillRect(0, 0, tint.width, tint.height);
+    ctx.drawImage(tint, cx - mw / 2, H - PAD - markH, mw, markH);
+  } else {
+    ctx.font = `400 22px ${displayFam}`;
+    ctx.fillStyle = gold;
+    ctx.fillText('teajia', cx, H - PAD - 6);
+  }
+  ctx.textAlign = 'left';
+  return canvas;
+}
+
 async function renderPosterToCanvas(comp: ShareComposition, article: ShareArticle, format: ShareCardFormat = 'portrait'): Promise<HTMLCanvasElement> {
   await document.fonts.ready;
+  if (article.plate && comp.type === 'cover') return renderPlateCard(article, format);
   const wide = format === 'landscape';
   const W = wide ? 1200 : 800, H = wide ? 630 : 1000, PAD = 52;
   const canvas = document.createElement('canvas');
@@ -470,6 +613,10 @@ export interface SharePanelProps {
   article: ShareArticle;
   onClose: () => void;
   returnFocusTo?: HTMLElement | null;
+  /** What is shared, when it is not this page's own address (a tea, a collection, a sit). */
+  url?: string;
+  /** Something other than a piece of Read: no "This page" and "The article", and the words name Teajia. */
+  notAPiece?: boolean;
 }
 
 /**
@@ -482,7 +629,7 @@ export async function renderShareCard(article: ShareArticle, format: ShareCardFo
   return new Promise((res) => canvas.toBlob(res, format === 'landscape' ? 'image/jpeg' : 'image/png', 0.9));
 }
 
-export function SharePanel({ page, article, onClose, returnFocusTo }: SharePanelProps) {
+export function SharePanel({ page, article, onClose, returnFocusTo, url, notAPiece = false }: SharePanelProps) {
   const dialogRef = useFocusTrap<HTMLDivElement>(true);
   const checking = usePublicationChecking();
   const activeShare = useRef<symbol | null>(null);
@@ -524,8 +671,11 @@ export function SharePanel({ page, article, onClose, returnFocusTo }: SharePanel
     if (statusTimer.current) clearTimeout(statusTimer.current);
   }, []);
 
-  const shareUrl = window.location.href;
-  const shareText = `${article.title}${article.subtitle ? ` · ${article.subtitle}` : ''} · Teajia Journal`;
+  const shareUrl = url ?? window.location.href;
+  // A piece of the journal names the journal; anything else on the site, Teajia.
+  const shareText = `${article.title}${article.subtitle ? ` · ${article.subtitle}` : ''} · ${notAPiece ? 'Teajia' : 'Teajia Journal'}`;
+  // "This page" and "The article" only mean something inside a piece.
+  const scoped = !notAPiece;
   const articleId = article.slug ?? article.id;
 
   // An operating-system share response can arrive after this sheet or its
@@ -680,7 +830,7 @@ export function SharePanel({ page, article, onClose, returnFocusTo }: SharePanel
       onClick={dismiss}
       role="dialog"
       aria-modal="true"
-      aria-label="Share article"
+      aria-label={notAPiece ? `Share ${article.title}` : 'Share article'}
       data-testid="share-panel"
       style={{ position: 'fixed', inset: 0, zIndex: 200, background: 'rgba(10,7,4,0.85)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}
     >
@@ -699,10 +849,12 @@ export function SharePanel({ page, article, onClose, returnFocusTo }: SharePanel
           <button type="button" onClick={dismiss} aria-label="Close" className="btn-icon btn-sm">✕</button>
         </div>
 
-        <div style={{ display: 'flex', padding: '0 18px', borderBottom: `1px solid ${T.border}` }}>
-          <ShareTab active={effectiveScope === 'page'} disabled={!page} onClick={() => setScope('page')} label="This page" sub={shortPageLabel(page)} />
-          <ShareTab active={effectiveScope === 'article'} onClick={() => setScope('article')} label="The article" sub={article.title} />
-        </div>
+        {scoped && (
+          <div style={{ display: 'flex', padding: '0 18px', borderBottom: `1px solid ${T.border}` }}>
+            <ShareTab active={effectiveScope === 'page'} disabled={!page} onClick={() => setScope('page')} label="This page" sub={shortPageLabel(page)} />
+            <ShareTab active={effectiveScope === 'article'} onClick={() => setScope('article')} label="The article" sub={article.title} />
+          </div>
+        )}
 
         <div style={{ flex: '0 1 auto', padding: '18px 18px 8px', display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: 0, overflow: 'hidden' }}>
           <div style={{

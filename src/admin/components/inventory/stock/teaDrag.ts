@@ -1,4 +1,5 @@
 import type { DragEvent } from 'react';
+import { moveKey } from '../../../../components/shared/useDragReorder';
 
 // Drag a tea onto another supplier (Adrian, 2026-12-18: "drag and drop teas
 // from one supplier to a different one if I'm organizing them"). A row starts
@@ -56,4 +57,51 @@ export async function moveTeaToSupplier(o: {
   await o.save(tea.id, 'vendorId', group.items.find(item => item.vendorId)?.vendorId ?? null);
   await o.save(tea.id, 'vendor', name);
   o.done(`${tea.givenName || tea.productName} is now with ${group.label}`);
+}
+
+// Drag a supplier's line in the side bar up or down, and it stays there
+// (Adrian, 2026-12-20: "drag and drop the order of the different people ...
+// so I can put my most relevant ones where they go"). The order is kept on
+// this device; suppliers never placed follow, biggest shelf first.
+const SELLER_DRAG = 'application/x-teajia-seller';
+const SELLER_ORDER = 'teajia-stock-seller-order';
+const SELLER_OVER = 'seller-drop-over';
+
+export function savedSellerOrder(): string[] {
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(SELLER_ORDER) ?? '[]');
+    return Array.isArray(saved) ? saved.filter((key): key is string => typeof key === 'string') : [];
+  } catch { return []; }
+}
+
+/** Move `dragged` to just before `target` in what is shown, and keep the whole shown order (the shared `moveKey`). */
+export function moveSeller(shown: readonly string[], dragged: string, target: string): string[] {
+  const next = moveKey(shown, dragged, Math.max(0, shown.indexOf(target)));
+  try { localStorage.setItem(SELLER_ORDER, JSON.stringify(next)); } catch { /* private mode: the order lasts this visit */ }
+  return next;
+}
+
+/** On a supplier's rail line: it can be picked up, and another supplier dropped on it goes just above it. */
+export function sellerDragProps(key: string, onPlace: (dragged: string, target: string) => void) {
+  const carriesSeller = (event: DragEvent) => event.dataTransfer.types.includes(SELLER_DRAG);
+  return {
+    draggable: true,
+    onDragStart: (event: DragEvent<HTMLElement>) => { event.dataTransfer.setData(SELLER_DRAG, key); event.dataTransfer.effectAllowed = 'move'; },
+    onDragOver: (event: DragEvent<HTMLElement>) => {
+      if (!carriesSeller(event)) return;
+      event.preventDefault();
+      event.dataTransfer.dropEffect = 'move';
+      event.currentTarget.classList.add(SELLER_OVER);
+    },
+    onDragLeave: (event: DragEvent<HTMLElement>) => {
+      if (!event.currentTarget.contains(event.relatedTarget as Node | null)) event.currentTarget.classList.remove(SELLER_OVER);
+    },
+    onDrop: (event: DragEvent<HTMLElement>) => {
+      event.currentTarget.classList.remove(SELLER_OVER);
+      const dragged = event.dataTransfer.getData(SELLER_DRAG);
+      if (!dragged) return;
+      event.preventDefault();
+      onPlace(dragged, key);
+    },
+  };
 }
