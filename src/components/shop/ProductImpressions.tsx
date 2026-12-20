@@ -39,7 +39,7 @@ export const ProductImpressions: React.FC<{ impressions: ProductImpression[]; fo
     <div className="grid gap-[var(--space-3)]">
       {shown.map(impression => (
         <figure key={impression.id} className="min-w-0">
-          <blockquote className={`${TYPOGRAPHY_CLASSES.subtitle} break-words italic text-tea-text`}>
+          <blockquote className={`${TYPOGRAPHY_CLASSES.subtitle} whitespace-pre-line break-words italic text-tea-text`}>
             &ldquo;{impression.text}&rdquo;
           </blockquote>
           <figcaption className={`${TYPOGRAPHY_CLASSES.accountMeta} mt-[var(--space-1)] flex min-w-0 items-center gap-[var(--space-1)] text-tea-text-sec`}>

@@ -236,7 +236,8 @@ import {
   readableArticleFor,
   shownReadingFor,
 } from './eventDomain';
-import { candidateToApi, impressionToApi, journalContainsExcerpt, parseCandidateInput, parseExcerptOffer } from './tastingNoteCuration';
+import { submitTastingExcerptOffer, TASTING_LOT_IS_PUBLIC } from './tastingExcerptOffer';
+import { candidateToApi, impressionToApi, parseCandidateInput, parseExcerptOffer } from './tastingNoteCuration';
 import {
   approveTastingExcerptOffer, correctApprovedExcerpt, dismissTastingExcerptOffer, listTastingExcerptCandidates,
   loadApprovedExcerpt, offeredWords, readExcerptPlacements, readExcerptWords, setTastingExcerptPlacements, type ExcerptStatus,
@@ -23156,54 +23157,8 @@ const handleOfferTastingExcerpt: Handler = async (request, env, params) => {
   try { input = parseExcerptOffer(await request.json()); }
   catch { return json({ error: 'Excerpt and byline are required' }, 400); }
 
-  // The saved product ID identifies the exact lot and its shop. Guests may
-  // taste a public lot while their journal is scoped to another account.
-  const journal = await env.DB.prepare(`
-    SELECT j.id, p.account_id, j.product_id, j.note, j.tasting, j.personal_note, j.tastings
-    FROM customer_tasting_journal j
-    JOIN products p ON p.id = j.product_id
-    JOIN accounts a ON a.id = p.account_id
-    WHERE j.id = ? AND j.user_id = ? AND COALESCE(j.archived, 0) = 0
-      AND (j.account_id = p.account_id OR (${TASTING_LOT_IS_PUBLIC}))
-  `).bind(params.id, user.email).first<Record<string, any>>();
-  if (!journal) return json({ error: 'Exact-lot journal entry not found' }, 404);
-  if (!journalContainsExcerpt(journal, params.noteKey, input.excerpt)) {
-    return json({ error: 'Select an excerpt from the saved note' }, 422);
-  }
-
-  const now = new Date().toISOString();
-  await env.DB.prepare(`
-    INSERT INTO tasting_note_candidates
-      (id, account_id, journal_entry_id, note_key, product_id, author_user_id,
-       source_text, status, attribution_name, offered_at, created_at, updated_at)
-    SELECT ?, p.account_id, j.id, ?, j.product_id, ?, ?, 'starred', ?, ?, ?, ?
-    FROM customer_tasting_journal j
-    JOIN products p ON p.id = j.product_id
-    JOIN accounts a ON a.id = p.account_id
-    WHERE j.id = ? AND j.user_id = ? AND p.account_id = ? AND j.product_id = ?
-      AND COALESCE(j.archived, 0) = 0
-      AND (j.account_id = p.account_id OR (${TASTING_LOT_IS_PUBLIC}))
-      AND j.note IS ? AND j.tasting IS ? AND j.personal_note IS ? AND j.tastings IS ?
-    ON CONFLICT(author_user_id, journal_entry_id, note_key) DO UPDATE SET
-      product_id = excluded.product_id, account_id = excluded.account_id,
-      source_text = excluded.source_text, source_tasting = NULL, status = 'starred',
-      edited_text = NULL, attribution_name = excluded.attribution_name, attribution_detail = NULL,
-      offered_at = excluded.offered_at, updated_at = excluded.updated_at,
-      promoted_at = NULL, promoted_by = NULL, dismissed_at = NULL, dismissed_by = NULL
-    WHERE tasting_note_candidates.offered_at IS NULL
-  `).bind(crypto.randomUUID(), params.noteKey, user.userId, input.excerpt, input.byline, now, now, now,
-    journal.id, user.email, journal.account_id, journal.product_id,
-    journal.note, journal.tasting, journal.personal_note, journal.tastings).run();
-
-  const offer = await env.DB.prepare(`
-    SELECT * FROM tasting_note_candidates
-    WHERE account_id = ? AND product_id = ? AND journal_entry_id = ? AND note_key = ?
-      AND author_user_id = ? AND offered_at IS NOT NULL
-  `).bind(journal.account_id, journal.product_id, journal.id, params.noteKey, user.userId).first<Record<string, any>>();
-  if (!offer || offer.source_text !== input.excerpt || offer.attribution_name !== input.byline) {
-    return json({ error: 'The note changed or already has an offer. Withdraw an existing offer before replacing it.' }, 409);
-  }
-  return json(candidateToApi(offer));
+  const result = await submitTastingExcerptOffer(env.DB, user, { journalId: params.id, noteKey: params.noteKey, ...input });
+  return json(result.body, result.status);
 };
 
 const handleWithdrawTastingExcerptOffer: Handler = async (request, env, params) => {
@@ -23331,11 +23286,6 @@ const handleCorrectTastingExcerpt: Handler = async (request, env, params) => {
   const outcome = await correctApprovedExcerpt(env.DB, ctx.accountId, params.id, words);
   return json(outcome.body, outcome.status);
 };
-
-const TASTING_LOT_IS_PUBLIC = `
-  p.is_public = 1 AND p.shown_in_shop = 1 AND p.status IN ('Active', 'Sold Out')
-  AND a.status = 'active' AND a.public_enabled = 1
-`;
 
 const PUBLIC_TASTING_EXCERPTS_FROM = `
   FROM product_impressions i

@@ -90,6 +90,7 @@ import { siteProblemTools } from './mcpTools/siteProblems';
 import { offerPhotographTools } from './mcpTools/offerPhotograph';
 import { keptInboxTools } from './mcpTools/keptInbox';
 import { offerTeaNoteTools } from './mcpTools/offerTeaNote';
+import { offerTastingExcerptTools } from './mcpTools/offerTastingExcerpt';
 import { peopleRequestTools } from './mcpTools/peopleRequests';
 import { agentChangeTools, UNDO_COLUMNS, UNDO_TRACKED_TOOLS } from './mcpTools/agentChanges';
 import { getWisdomEntry, searchWisdom, WISDOM_PUBLIC_DEFS, wisdomRecordTools } from './mcpTools/wisdomRecords';
@@ -7520,6 +7521,7 @@ const TOOL_MODULES: ToolModule[] = [
   offerPhotographTools,
   keptInboxTools,
   offerTeaNoteTools,
+  offerTastingExcerptTools,
   siteProblemTools,
   peopleRequestTools,
   agentChangeTools,

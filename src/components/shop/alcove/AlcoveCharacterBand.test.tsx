@@ -1,6 +1,7 @@
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
+import { MemoryRouter } from 'react-router-dom';
 import { AlcoveCharacterBand } from './AlcoveCharacterBand';
 import type { ProductResearchResolution } from '../../../wisdom/productResearch';
 import { resolveProductResearch } from '../../../wisdom/productResearch';
@@ -30,6 +31,18 @@ describe('AlcoveCharacterBand tasting attribution', () => {
     expect(published).not.toMatch(/Withdrawn text|Another lot/);
     expect(render([])).not.toMatch(/From the tasting journal|Withdrawn text/);
   });
+  it('preserves paragraph breaks and links a published tasting author', () => {
+    const markup = renderToStaticMarkup(<MemoryRouter><AlcoveCharacterBand verifiedOnly
+      item={{ id: 'lot' } as never} legacyNotes={[]} impressions={[{
+        id: 'excerpt', productId: 'lot', text: 'First paragraph.\n\nSecond paragraph.',
+        attributionName: 'Tea Author', attributionSlug: 'tea-author',
+        attributionDetail: null, publishedAt: '2026-12-20',
+      }]} /></MemoryRouter>);
+    expect(markup).toMatch(/<blockquote class="[^"]*whitespace-pre-line[^"]*">“First paragraph\.\n\nSecond paragraph\.”<\/blockquote>/);
+    expect(markup).toContain('href="/people/tea-author"');
+    expect(markup).toContain('Tea Author');
+  });
+
   it('labels common imported potential without attributing it to Adrian', () => {
     const markup = renderToStaticMarkup(<AlcoveCharacterBand
       item={{ tasting: { flavor: ['honey'] }, tastingSource: 'common' } as never}

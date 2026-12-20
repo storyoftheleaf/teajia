@@ -122,16 +122,29 @@ export function parseExcerptOffer(value: unknown) {
   return { excerpt, byline };
 }
 
-export function journalContainsExcerpt(row: Record<string, any>, noteKey: string, excerpt: string) {
+function excerptSources(row: Record<string, any>) {
   const notes: Pick<JournalNote, 'noteKey' | 'text'>[] = journalRowToNotes(row, new Map());
   const sittings = parseJson(row.tastings);
   if (Array.isArray(sittings)) {
     for (const sitting of sittings) {
-      const text = sitting?.tasting?.voiceNote;
-      if (typeof sitting?.id === 'string' && typeof text === 'string') {
-        notes.push({ noteKey: sitting.id, text });
+      if (typeof sitting?.id !== 'string') continue;
+      const { voiceNote, notes: written } = sitting?.tasting ?? {};
+      if (typeof voiceNote === 'string') notes.push({ noteKey: sitting.id, text: voiceNote });
+      if (Array.isArray(written)) {
+        for (const raw of written) {
+          const text = typeof raw === 'string' ? raw : raw?.text;
+          if (typeof text === 'string' && text.trim()) notes.push({ noteKey: sitting.id, text: text.trim() });
+        }
       }
     }
   }
-  return notes.some(note => note.noteKey === noteKey && note.text.includes(excerpt));
+  return notes;
+}
+
+export function journalContainsExcerpt(row: Record<string, any>, noteKey: string, excerpt: string) {
+  return excerptSources(row).some(note => note.noteKey === noteKey && note.text.includes(excerpt));
+}
+
+export function journalHasExactNote(row: Record<string, any>, noteKey: string, words: string) {
+  return excerptSources(row).some(note => note.noteKey === noteKey && note.text === words);
 }
