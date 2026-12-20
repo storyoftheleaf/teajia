@@ -1,5 +1,7 @@
 import { getTeaColor } from '../../designTokens';
 import type { InventoryItem } from '../../types';
+import { mediaUrl } from '../../lib/mediaUrl';
+import type { ShareCard } from '../shared/CardShare';
 import { plantPageHref } from '../../lib/plantFacts';
 import { stockClayReading } from '../../wisdom/teawareClay';
 import { resolveLineage, resolveRecord } from '../../wisdom/productIdentity';
@@ -39,6 +41,13 @@ export function productIdentity(item: InventoryItem) {
     chineseCharacters: (item.chineseName ?? '').replace(/[0-9A-Za-z\s]/g, ''),
     typeColor: getTeaColor(item.type),
   };
+}
+
+/** The card a tea or a piece of teaware is shared with: its first photo, its name, and what it is. */
+export function productShareCard(item: InventoryItem): ShareCard {
+  const { chineseCharacters, typeLabel, teaType } = productIdentity(item);
+  const subtitle = [chineseCharacters, typeLabel || teaType, item.year].filter(Boolean).join(' · ');
+  return { title: item.name, subtitle: subtitle || undefined, image: mediaUrl(item.image) || undefined, kicker: 'Teajia · Shop', slug: item.slug || item.id };
 }
 
 export function productGallery(item: InventoryItem, surface: 'card' | 'page') {

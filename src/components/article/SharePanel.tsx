@@ -470,6 +470,10 @@ export interface SharePanelProps {
   article: ShareArticle;
   onClose: () => void;
   returnFocusTo?: HTMLElement | null;
+  /** What is shared, when it is not this page's own address (a tea, a collection, a sit). */
+  url?: string;
+  /** Something other than a piece of Read: no "This page" and "The article", and the words name Teajia. */
+  notAPiece?: boolean;
 }
 
 /**
@@ -482,7 +486,7 @@ export async function renderShareCard(article: ShareArticle, format: ShareCardFo
   return new Promise((res) => canvas.toBlob(res, format === 'landscape' ? 'image/jpeg' : 'image/png', 0.9));
 }
 
-export function SharePanel({ page, article, onClose, returnFocusTo }: SharePanelProps) {
+export function SharePanel({ page, article, onClose, returnFocusTo, url, notAPiece = false }: SharePanelProps) {
   const dialogRef = useFocusTrap<HTMLDivElement>(true);
   const checking = usePublicationChecking();
   const activeShare = useRef<symbol | null>(null);
@@ -524,8 +528,11 @@ export function SharePanel({ page, article, onClose, returnFocusTo }: SharePanel
     if (statusTimer.current) clearTimeout(statusTimer.current);
   }, []);
 
-  const shareUrl = window.location.href;
-  const shareText = `${article.title}${article.subtitle ? ` · ${article.subtitle}` : ''} · Teajia Journal`;
+  const shareUrl = url ?? window.location.href;
+  // A piece of the journal names the journal; anything else on the site, Teajia.
+  const shareText = `${article.title}${article.subtitle ? ` · ${article.subtitle}` : ''} · ${notAPiece ? 'Teajia' : 'Teajia Journal'}`;
+  // "This page" and "The article" only mean something inside a piece.
+  const scoped = !notAPiece;
   const articleId = article.slug ?? article.id;
 
   // An operating-system share response can arrive after this sheet or its
@@ -680,7 +687,7 @@ export function SharePanel({ page, article, onClose, returnFocusTo }: SharePanel
       onClick={dismiss}
       role="dialog"
       aria-modal="true"
-      aria-label="Share article"
+      aria-label={notAPiece ? `Share ${article.title}` : 'Share article'}
       data-testid="share-panel"
       style={{ position: 'fixed', inset: 0, zIndex: 200, background: 'rgba(10,7,4,0.85)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}
     >
@@ -699,10 +706,12 @@ export function SharePanel({ page, article, onClose, returnFocusTo }: SharePanel
           <button type="button" onClick={dismiss} aria-label="Close" className="btn-icon btn-sm">✕</button>
         </div>
 
-        <div style={{ display: 'flex', padding: '0 18px', borderBottom: `1px solid ${T.border}` }}>
-          <ShareTab active={effectiveScope === 'page'} disabled={!page} onClick={() => setScope('page')} label="This page" sub={shortPageLabel(page)} />
-          <ShareTab active={effectiveScope === 'article'} onClick={() => setScope('article')} label="The article" sub={article.title} />
-        </div>
+        {scoped && (
+          <div style={{ display: 'flex', padding: '0 18px', borderBottom: `1px solid ${T.border}` }}>
+            <ShareTab active={effectiveScope === 'page'} disabled={!page} onClick={() => setScope('page')} label="This page" sub={shortPageLabel(page)} />
+            <ShareTab active={effectiveScope === 'article'} onClick={() => setScope('article')} label="The article" sub={article.title} />
+          </div>
+        )}
 
         <div style={{ flex: '0 1 auto', padding: '18px 18px 8px', display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: 0, overflow: 'hidden' }}>
           <div style={{

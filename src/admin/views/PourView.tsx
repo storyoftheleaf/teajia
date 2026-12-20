@@ -14,6 +14,7 @@
 // number pad open on one tea, `sit` is the sit's own sheet. Day, kind, search
 // and order refine in place.
 import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCardShare } from '../../components/shared/CardShare';
 import { ArrowDown, ArrowUp, Delete, Share2 } from 'lucide-react';
 import { moveKey } from '../../components/shared/useDragReorder';
 import { Link, useLocation } from 'react-router-dom';
@@ -555,6 +556,8 @@ function SitSheet({ open, sit, busy, onClose, onChange, api }: {
     try { await navigator.clipboard.writeText(link); setCopied(true); } catch { setCopied(false); }
   };
   const canShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
+  const shareTarget = useMemo(() => link ? { card: { title: sit.title, kicker: 'Teajia · A tea sit' }, url: link } : null, [link, sit.title]);
+  const { share } = useCardShare(open ? shareTarget : null, { inSheet: true });
 
   return (
     <BottomSheet open={open} onOpenChange={next => { if (!next) onClose(); }} title="Send this sit" large>
@@ -604,7 +607,7 @@ function SitSheet({ open, sit, busy, onClose, onChange, api }: {
                   onClick={() => { setCopied(false); onChange({ link: false }); }}>Turn off link</Button>
                 {canShare && (
                   <Button type="button" variant="secondary" className="tap-target" disabled={busy}
-                    onClick={() => { void navigator.share({ title: sit.title, url: link }).catch(() => undefined); }}>Share</Button>
+                    onClick={() => { if (shareTarget) void share(shareTarget); }}>Share</Button>
                 )}
                 <Button type="button" className="tap-target" disabled={busy} onClick={copy}>{copied ? 'Copied' : 'Copy link'}</Button>
               </>
