@@ -12,6 +12,28 @@ function seed(){const db=new SqliteD1();databases.push(db);seedIdentity(db,{user
  INSERT INTO invoice_line_items(id,account_id,invoice_id,custom_name,quantity,price_at_sale,quantity_unit) VALUES('line-2','shop','owned','Tea tin',1,5,'unit');`);return db;}
 async function get(db:SqliteD1,id?:string,user='buyer'){const token=await signedToken(secret,{sub:user,email:`${user}@test.dev`,name:user,active_account_id:user==='buyer'?'buyer-home':'other-home'});return worker.fetch(new Request(`https://app.test/api/me/orders${id?`/${id}`:''}`,{headers:{Authorization:`Bearer ${token}`}}),{DB:db,JWT_SECRET:secret} as never,{} as never);}
 describe('customer order history across stores',()=>{
+ it('keeps the receipt readable but only offers an available tea from its selling shop', async () => {
+   const db = seed();
+   db.sqlite.exec(`
+     UPDATE accounts SET slug='original-shop', public_enabled=1, status='active' WHERE id='shop';
+     UPDATE products SET is_public=1, shown_in_shop=1, status='Active' WHERE id='tea';
+   `);
+   async function readReceipt(available: boolean) {
+     const response = await get(db, 'owned');
+     expect(response.status).toBe(200);
+     expect(await response.json()).toMatchObject({
+       shop_slug: 'original-shop',
+       items: [{ name: 'Oolong', available }, { name: 'Tea tin', available: false }],
+     });
+   }
+   await readReceipt(true);
+   db.sqlite.exec("UPDATE products SET stock_grams=0 WHERE id='tea'");
+   await readReceipt(false);
+   db.sqlite.exec("UPDATE products SET stock_grams=100, shown_in_shop=0 WHERE id='tea'");
+   await readReceipt(false);
+   db.sqlite.exec("UPDATE products SET shown_in_shop=1 WHERE id='tea'; UPDATE accounts SET public_enabled=0 WHERE id='shop'");
+   await readReceipt(false);
+ });
  it('returns only owned lines, actual selling-store contacts and agreed units without seller membership',async()=>{const db=seed();const r=await get(db,'owned');expect(r.status).toBe(200);const detail=await r.json() as any;expect(detail).toMatchObject({id:'owned',account_id:'shop',subtotal_amount_usd:13,shipping_amount_usd:3,total_amount_usd:16,contact:{whatsapp:'+62800',email:'orders@store.test'}});expect(detail.items.map((line:any)=>[line.name,line.quantity,line.quantity_unit,line.line_total_usd])).toEqual([['Oolong',2,'g',8],['Tea tin',1,'unit',5]]);const list=await (await get(db)).json() as any;expect(list.orders.map((row:any)=>row.id).sort()).toEqual(['draft','owned','void']);});
  it('calls a tea by the name the invoice and the shop show',async()=>{const db=seed();db.sqlite.exec("UPDATE products SET given_name='Quiet Cliff' WHERE id='tea'");const detail=await(await get(db,'owned')).json() as any;expect(detail.items.map((line:any)=>line.name)).toEqual(['Quiet Cliff','Tea tin']);});
  it.each(['draft','void'])('keeps the linked %s visible',async id=>{expect((await get(seed(),id)).status).toBe(200);});
