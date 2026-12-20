@@ -2,7 +2,7 @@ import React, { useId, useMemo, useState } from 'react';
 import type { PublicClaim } from '../../../wisdom/reference/claims';
 import { entrySegments, type ComposedEntry, type ComposedParagraph } from '../../../wisdom/reference/composedEntry';
 import { CHIP_KINDS, chipKindOf, depthOf, entryOpeners } from '../../../wisdom/reference/depths';
-import { LABEL, LABEL_GAP, READING } from '../../shared/typeRoles';
+import { LABEL_GAP, READING, SMALL_CAPS } from '../../shared/typeRoles';
 import { styleInGeneral } from '../../../wisdom/reference/noticeHeading';
 
 /** What opens under each paragraph, once per claim across the entry, in reading order. */
@@ -34,7 +34,7 @@ const Paragraph: React.FC<{
   const opened = openers.find(claim => claim.claimId === openId);
   return (
     <div className="tea-entry__part grid min-w-0 gap-1">
-      {paragraph.label && <h2 className={`${LABEL} ${LABEL_GAP} m-0 text-tea-text-dim`}>{paragraph.label}</h2>}
+      {paragraph.label && <h2 className={`${SMALL_CAPS} ${LABEL_GAP} m-0 text-tea-text-dim`}>{paragraph.label}</h2>}
       <p className={`${READING} m-0 [overflow-wrap:anywhere] ${className}`} data-entry-layer={paragraph.layer}>
         {entrySegments(paragraph.text).map((segment, index) => <React.Fragment key={index}>{segment.text}</React.Fragment>)}
       </p>

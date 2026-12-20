@@ -93,6 +93,12 @@
   --fs-label: 12.5px;          /* uppercase tags and metadata */
   --lh-label: 1.4;
   --ls-label: 0.08em;
+  /* Small capitals in Lora for the small words that name a place or a part of
+     a tea (Adrian, 2026-12-20, picked option 2 one size up: shop place lines,
+     tea page labels). */
+  --fs-small-caps: 17px;
+  --fs-small-caps-line: 16.5px;
+  --ls-small-caps: 0.08em;
   --fs-nav: 13px;            /* uppercase nav words */
   --ls-nav: 0.06em;
   --fs-sidebar: 17px;        /* desktop rail section names */
@@ -351,6 +357,7 @@
 .type-door-title      { font-family: var(--font-display); font-size: clamp(32px, 3.2vw, 46px); font-weight: var(--fw-medium); line-height: 1.06; }
 .type-door-mark::after { content: '家'; font-family: var(--font-brush); font-size: 44px; line-height: 1; }
 @media (min-width: 1024px) { .type-door-mark::after { font-size: 60px; } }
+.type-small-caps      { font-family: var(--font-body); font-size: var(--fs-small-caps); font-weight: var(--fw-medium); line-height: var(--lh-label); letter-spacing: var(--ls-small-caps); text-transform: lowercase; font-variant-caps: small-caps; font-style: normal; }
 .type-label           { font-family: var(--font-sans); font-size: var(--fs-label); font-weight: var(--fw-semibold); line-height: var(--lh-label); letter-spacing: var(--ls-label); text-transform: uppercase; }
 .type-nav             { font-family: var(--font-sans); font-size: var(--fs-nav); font-weight: var(--fw-semibold); line-height: 1.4; letter-spacing: var(--ls-nav); text-transform: uppercase; }
 .type-link            { font-family: var(--font-sans); font-size: var(--fs-link); font-weight: var(--fw-medium); letter-spacing: 0.2px; }

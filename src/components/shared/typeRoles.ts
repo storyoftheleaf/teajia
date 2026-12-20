@@ -75,6 +75,13 @@ export const READING = 'type-reading';
 export const LABEL = 'font-sans text-ui-11 uppercase tracking-[0.08em]';
 
 /**
+ * Small capitals in Lora: the small word that names a place or a part of a
+ * tea (Adrian, 2026-12-20: "Lora small caps one size bigger"). Sizes live in
+ * tokens.css (.type-small-caps).
+ */
+export const SMALL_CAPS = 'type-small-caps';
+
+/**
  * The numeral face. Deliberately not a fifth size.
  *
  * Round four's buy cluster ran mono at 11, 15 and 20, none of which was
