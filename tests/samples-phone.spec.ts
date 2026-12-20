@@ -213,6 +213,7 @@ test.describe('Samples on the laptop', () => {
     await page.getByRole('combobox', { name: 'Show teas' }).selectOption({ label: 'Samples' });
     // One list: no separate "Curate samples" block, and the columns say what a sample holds.
     await expect(page.getByText('Curate samples')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Expand Boyuan Tea Shop', exact: true }).click();
     await expect(page.getByRole('columnheader', { name: /Quote/ })).toBeVisible();
     await expect(page.getByRole('columnheader', { name: /Cost\/g/ })).toBeVisible();
     const rows = page.locator('tr[data-sample]');
@@ -231,8 +232,9 @@ test.describe('Samples on the laptop', () => {
     await expect(aged).toContainText('Yunnan');
     // 900 Yuan for 357 g at 7.2 Yuan a dollar is $0.35 a gram.
     await expect(aged).toContainText('0.35');
-    // No house name yet: a thin "Unnamed", typed in place.
-    await expect(aged.getByRole('button', { name: 'House name for 1958 Aged Raw' })).toHaveText('Unnamed');
+    // Hovering a row without a house name reveals the inline naming action.
+    await aged.hover();
+    await expect(aged.getByRole('button', { name: 'House name for 1958 Aged Raw' })).toHaveText('add a name');
     await expect(page.getByText(/0 items/i)).toHaveCount(0);
     await shot(page, 'laptop');
     await aged.getByRole('button', { name: 'Open 1958 Aged Raw editor' }).click();

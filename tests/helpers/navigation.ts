@@ -16,7 +16,7 @@ export function primaryNav(page: Page): Locator {
 
 /** Opens Your Table from whichever navigation this width is showing. */
 export async function openYourTable(page: Page): Promise<void> {
-  const trigger = primaryNav(page).locator('button[title="Your Table"], button[aria-label="Your Table"]').first();
+  const trigger = primaryNav(page).locator('button[title="Your Table"], button[aria-label="Your Table"], button[aria-label^="Your Table, "]').first();
   await expect(trigger).toBeVisible();
   await trigger.click();
 }

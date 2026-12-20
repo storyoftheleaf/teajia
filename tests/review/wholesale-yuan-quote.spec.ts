@@ -122,6 +122,7 @@ for (const freight of ['pending', 'free'] as const) {
         await row.getByRole('button', { name: /^Open/ }).click();
         await expect.soft(openedBy).toHaveURL(new RegExp('[?&]invoice=' + id + '(?:&|$)'));
         const invoice = openedBy.getByRole('article', { name: 'Order details' });
+        await expect(invoice).toBeVisible({ timeout: 30_000 });
         await expect.soft(invoice.getByText(tea, { exact: true }).first()).toBeVisible();
         expect((await call(openedBy, openedBy === page ? buyer : supplier, path)).status).toBe(200);
       }

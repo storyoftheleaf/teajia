@@ -127,7 +127,8 @@ test.describe('guest public checkout', () => {
     await expect(chooser).toBeVisible();
     expect(await savedCart(page)).toEqual([]);
     await expect(chooser.getByRole('button', { pressed: true })).toHaveCount(0);
-    await expect(chooser).toContainText('Quantity provides a lower price.');
+    await expect(chooser).toContainText('per gram');
+    await chooser.getByRole('combobox', { name: 'Currency for every price on this page' }).selectOption('IDR');
     await expect(chooser.getByTestId('amount-total-100')).toHaveText('272k');
     expect(await chooser.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
     await page.screenshot({ path: testInfo.outputPath('catalogue-quantity-picker.png'), animations: 'disabled' });
@@ -141,7 +142,7 @@ test.describe('guest public checkout', () => {
     await openCart(page);
     await expect(page.locator('.cart-toast')).toHaveCount(0);
     await expect(page.getByRole('combobox', { name: 'Currency', exact: true })).toHaveValue('IDR');
-    await expect(page.locator('#checkout-form')).toContainText('IDR 272k');
+    await expect(page.locator('#checkout-form')).toContainText('Rp272k');
     await expect(page.getByRole('button', { name: 'Close cart', exact: true })).toBeInViewport({ ratio: 1 });
     await expect.poll(() => page.getByRole('button', { name: 'Close cart', exact: true }).evaluate(element => {
       let opacity = 1;
@@ -237,6 +238,7 @@ test.describe('guest public checkout', () => {
   test('shows the saved US shipping charge and delivered total before bank transfer', async ({ page }) => {
     const requests = await prepare(page, { whatsapp: false, usShipping: true, canonicalPrice: 16 });
     await beginOrder(page, false);
+    await page.getByRole('combobox', { name: 'Currency', exact: true }).selectOption('IDR');
     await page.getByRole('radio', { name: 'US shipping charged separately later' }).check();
     await fillUsAddress(page);
     await page.getByLabel('ZIP code', { exact: true }).fill('90012');
@@ -244,9 +246,9 @@ test.describe('guest public checkout', () => {
     await page.getByRole('button', { name: 'Place order request', exact: true }).click();
     const receipt = page.getByRole('region', { name: 'Order request confirmation' });
     await expect(receipt).toContainText('US shipping');
-    await expect(receipt).toContainText('IDR 96k');
+    await expect(receipt).toContainText('Rp96k');
     await expect(receipt).toContainText('Total with shipping');
-    await expect(receipt).toContainText('IDR 352k');
+    await expect(receipt).toContainText('Rp352k');
     await expect(page.getByRole('link', { name: 'View order and pay' })).toHaveAttribute('href', `/order/${requests[0].tracking_token}`);
     expect(requests[0]).toMatchObject({ us_shipping_postcode: '90012', delivery_address: '12 Test Lane' });
   });
@@ -257,6 +259,7 @@ test.describe('guest public checkout', () => {
     const opener = page.getByRole('button', { name: 'Choose amount for Moonlight White', exact: true });
     await opener.click();
     const chooser = page.getByRole('dialog', { name: 'Moonlight White', exact: true });
+    await expect(chooser.getByTestId('amount-total-100')).toBeVisible();
     const prices = await chooser.locator('[data-testid^="amount-total-"]').evaluateAll(nodes => nodes.map(node => [node.getAttribute('data-testid'), node.textContent]));
     await page.keyboard.press('Escape');
     await expect(chooser).toHaveCount(0);
@@ -264,13 +267,16 @@ test.describe('guest public checkout', () => {
     expect(await savedCart(page)).toEqual([]);
     await page.getByRole('button', { name: 'View Moonlight White', exact: true }).click();
     await expect(page).toHaveURL(/\/shop\/product\//);
-    await page.locator('.alcove-dock-strip button[aria-expanded]').click();
+    // Wide layouts show the amounts in the order ledger without a toggle.
+    if (page.viewportSize()!.width < 1200) {
+      await page.getByRole('button', { name: /^Change amount, currently/ }).click();
+    }
     const productList = page.getByRole('group', { name: 'Amount', exact: true });
     await expect(productList).toBeVisible();
     expect(await productList.locator('[data-testid^="amount-total-"]').evaluateAll(nodes => nodes.map(node => [node.getAttribute('data-testid'), node.textContent]))).toEqual(prices);
   });
 
-  test('the product order toast shares the phone dock and navigation edges', async ({ page }) => {
+  test('the product order toast aligns with navigation above a full-width phone dock', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 850 });
     await prepare(page, { emptyCart: true });
     await page.goto('/shop');
@@ -284,11 +290,11 @@ test.describe('guest public checkout', () => {
       const edges = await page.locator('.bottom-nav-bar, .commerce-dock, .cart-toast-band').evaluateAll(elements =>
         elements.map(element => {
           const { left, right } = element.getBoundingClientRect();
-          return [left, window.innerWidth - right];
+          return [element.matches('.commerce-dock'), left, window.innerWidth - right];
         }),
       );
-      expect(edges, `shared bottom surface insets at ${width}px`).toEqual([
-        [inset, inset], [inset, inset], [inset, inset],
+      expect(edges, `bottom surface insets at ${width}px`).toEqual([
+        [true, 0, 0], [false, inset, inset], [false, inset, inset],
       ]);
     }
   });
@@ -398,7 +404,10 @@ test.describe('guest public checkout', () => {
     await expect(page.getByRole('radio', { name: 'US shipping charged separately later', exact: true })).toBeChecked();
     await expect(page.getByText('United States only', { exact: true })).toBeVisible();
     await expect(page.getByLabel('Country', { exact: true })).toHaveCount(0);
-    await expect(page.getByRole('radio')).toHaveCount(4);
+    await expect(page.locator('input[name=delivery]')).toHaveCount(3);
+    await expect(page.getByRole('radio', { name: 'Pickup by arrangement in Bali' })).not.toBeChecked();
+    await expect(page.getByRole('radio', { name: 'Somewhere else ask us first' })).not.toBeChecked();
+    await expect(page.locator('input[name=reply-channel]')).toHaveCount(2);
     await page.getByRole('button', { name: 'Place order request', exact: true }).click();
     expect(requests).toHaveLength(0);
     await expect(page.getByText('Enter a valid US ZIP code.', { exact: true })).toBeVisible();
