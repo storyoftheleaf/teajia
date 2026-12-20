@@ -151,7 +151,7 @@ Use these named patterns directly, not arbitrary `text-Npx` combinations.
 | `h3` | Lora 500, 19px × 0.88, line-height 1.35 | Section / card titles |
 | `subtitle` | Lora 400 italic, 17px, line-height 1.4 | Page subtitles (when *descriptive*) |
 | `body` | Lora 400, 17px, line-height 1.7 | Article prose |
-| `bodyLight` | Lora 300, 15px, line-height 1.65 | Captions, secondary descriptions |
+| `bodyLight` | Lora 400, 15px, line-height 1.65 | Captions, secondary descriptions |
 | `label` | Plus Jakarta Sans 400, 11px, uppercase, tracking 1.2px | **Eyebrow labels, status pills, metadata** |
 | `nav` | Plus Jakarta Sans 400, 12px, uppercase, tracking 1px | Section markers |
 | `link` | Plus Jakarta Sans 400, 14px, tracking 0.2px | Inline link/button text |

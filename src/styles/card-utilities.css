@@ -2351,7 +2351,7 @@ input[type="number"]::-webkit-outer-spin-button {
    the gold the way a printed label sets a second colour. */
 .plate-ink { color: var(--tea-text); }
 .plate-ink-sec { color: var(--tea-text-sec); }
-.plate-ink-han { color: rgb(var(--tea-text-rgb) / 0.62); font-weight: 300; }
+.plate-ink-han { color: rgb(var(--tea-text-rgb) / 0.62); font-weight: 400; }
 /* Look B (Adrian, 2026-12-15): the characters set small between two hairlines, like a seal line. */
 .plate-han-rule { display: flex; align-items: center; justify-content: center; gap: var(--space-3); }
 .plate-han-rule::before, .plate-han-rule::after { content: ""; flex: none; inline-size: var(--space-6); block-size: var(--border-w); background: var(--tea-keyline); }
