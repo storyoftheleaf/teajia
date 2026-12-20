@@ -2,7 +2,7 @@ import '../../../styles/manage-rooms.css';
 import { mediaUrl } from '../../../lib/mediaUrl';
 import { ThumbImage } from '../../../components/shared/ThumbImage';
 import { WrittenMark } from './WrittenMark';
-import { CountFreshness } from './CountFreshness';
+import { CountFreshness, unknownAmount } from './CountFreshness';
 import type { FormPricingChanges } from './stock/FormPricingSheet';
 import { StockMobileRecord, useStockPhone } from './stock/StockMobileRecord';
 import React, { useLayoutEffect, useRef } from 'react';
@@ -359,7 +359,7 @@ function InventoryRowBase(props: InventoryRowProps) {
               className={`tap-target flex-col justify-center w-full max-w-full ${alignLeft ? 'items-start' : 'items-end'} ${numCellAlign} num text-ui-13 hover:text-tea-gold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-tea-gold/50 rounded transition-colors ${stockTone}`}
             >
               {/* How current the count is sits beside the number it is about (Adrian, 2026-12-17). */}
-              <span className="inline-flex items-center gap-1.5">{isOut ? 0 : Number(Number(product.stockGrams).toFixed(2))}<CountFreshness product={product} /></span>
+              <span className="inline-flex items-center gap-1.5">{/* Nothing counted yet is unknown, not zero (Adrian, 2026-12-20: "don't put zero grams, just question mark"). */}{unknownAmount(product) ? '?' : isOut ? 0 : Number(Number(product.stockGrams).toFixed(2))}<CountFreshness product={product} /></span>
             </button>
           </td>
         );

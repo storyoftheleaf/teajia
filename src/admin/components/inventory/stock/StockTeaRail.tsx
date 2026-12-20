@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Button } from '../../../../components/shared/Button';
 import { TeaCup } from '../../../../components/TeaCupIcon';
 import { TeaPlaceSwitch, countedOn, type PlaceWrite } from '../TeaPlace';
-import { CountFreshness } from '../CountFreshness';
+import { CountFreshness, unknownAmount } from '../CountFreshness';
 import { WrittenMark } from '../WrittenMark';
 import { HouseNameField, moneyMark } from '../phone/SampleDecide';
 import { CollectionPill } from '../../collections/CollectionPill';
@@ -150,7 +150,7 @@ export function StockTeaRail({ tea, back, supplierCode, order, onOpen, onClose, 
       <div className="stock-tea-rail-lines">
         {!ware && line('Place', <TeaPlaceSwitch product={tea} countLine={false} write={(change: PlaceWrite) => onWrite(tea.id, change.field, change.value)} publish={async () => onAll('listed')} />)}
         {pieceWord ? line(pieceWord, <span className="stock-tea-rail-money">{edit('pieceWeightG', tea.pieceWeightG ?? null, `${pieceWord} weight`, 'number', 'Weight')}<span className="text-ui-12 text-tea-text-sec">g</span></span>) : null}
-        {line('Stock', <span className="inline-flex items-center gap-1.5">{amount} {unit}{piece ? <span className="text-tea-text-sec">· {pieces(Number(tea.stockGrams) || 0)}</span> : null}<CountFreshness product={tea} /></span>, onRecount ? event => onRecount(tea, event.currentTarget) : undefined, [ware ? '' : counted, keptAt].filter(Boolean).join(' · ') || undefined)}
+        {line('Stock', <span className="inline-flex items-center gap-1.5">{unknownAmount(tea) ? '?' : <>{amount} {unit}{piece ? <span className="text-tea-text-sec">· {pieces(Number(tea.stockGrams) || 0)}</span> : null}</>}<CountFreshness product={tea} /></span>, onRecount ? event => onRecount(tea, event.currentTarget) : undefined, [ware ? '' : counted, keptAt].filter(Boolean).join(' · ') || undefined)}
         {line('Price', <span className="stock-tea-rail-money">$<GhostInput key={`${tea.id}-price`} value={selling == null ? '' : selling.toFixed(2)} onSave={value => onWrite(tea.id, 'fixedRetailPriceUSD', value === '' ? null : Number(value))}
           ariaLabel={`Price per ${unit} for ${tea.productName}`} type="number" align="right" placeholder="Set" className="stock-tea-rail-edit" /><span className="text-ui-12 text-tea-text-sec">/{unit}</span></span>, undefined,
           piece && selling != null && !ware ? `${fmtShopPrice(quoteGrams(selling, piece, { wholePieceGrams: piece }).totalUsd)} / ${pieceName}` : undefined)}
