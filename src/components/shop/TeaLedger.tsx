@@ -450,7 +450,7 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
             <span className="whitespace-nowrap">{origin.near}</span>
             {origin.mid && (
               <>
-                <span className="px-1.5 text-tea-text-dim">&middot;</span><wbr />
+                <span className="px-1.5 text-tea-text-dim">&middot;</span>
                 <span className="whitespace-nowrap">{origin.mid}</span>
               </>
             )}

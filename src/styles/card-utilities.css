@@ -4671,20 +4671,15 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   white-space: normal;
   overflow-wrap: break-word;
 }
+/* The shop's place line stays one quiet line of Lora italic; the tea page's
+   labels take the small capitals (Adrian, 2026-12-20, picked 3: small capitals
+   broke the place onto two lines in the narrow row). */
 .tea-ledger-shop .tea-ledger-place {
   font-family: var(--font-body);
-  font-size: var(--fs-small-caps-line);
-  font-weight: var(--fw-medium);
-  font-style: normal;
-  letter-spacing: var(--ls-small-caps);
-  text-transform: lowercase;
-  font-variant-caps: small-caps;
+  font-size: var(--fs-ui-15);
+  font-style: italic;
+  letter-spacing: 0;
 }
-/* The place reads whole: in Lora small capitals (2026-12-20) a long place wraps
-   to a second line instead of being cut short. */
-.tea-ledger-shop .tea-ledger-place { flex-wrap: wrap; }
-.tea-ledger-shop .tea-ledger-place .uppercase { text-transform: lowercase; }
-.tea-ledger-shop .tea-ledger-place > .truncate { white-space: normal; overflow: visible; text-overflow: clip; }
 .tea-ledger-shop .tea-ledger-pick {
   font-family: var(--font-body);
   font-style: normal;

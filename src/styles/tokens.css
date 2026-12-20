@@ -94,10 +94,9 @@
   --lh-label: 1.4;
   --ls-label: 0.08em;
   /* Small capitals in Lora for the small words that name a place or a part of
-     a tea (Adrian, 2026-12-20, picked option 2 one size up: shop place lines,
-     tea page labels). */
+     a tea (Adrian, 2026-12-20, picked option 2 one size up: tea page
+     labels; the shop place line stays Lora italic). */
   --fs-small-caps: 17px;
-  --fs-small-caps-line: 16.5px;
   --ls-small-caps: 0.08em;
   --fs-nav: 13px;            /* uppercase nav words */
   --ls-nav: 0.06em;
