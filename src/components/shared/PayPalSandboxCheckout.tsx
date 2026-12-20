@@ -2,10 +2,12 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { API_URL, fetchWithTimeout } from '../../lib/api';
 import { Button } from './Button';
+import { useCheckoutHoldExpired } from './useCheckoutHoldExpired';
 
 interface PayPalSandboxCheckoutProps {
   trackingToken: string;
   invoiceId?: string;
+  paymentDeadlineMs?: number;
   onConfirmed: () => void;
 }
 
@@ -28,7 +30,8 @@ async function sandboxRequest<T>(url: string, body?: Record<string, string>): Pr
 }
 
 /** This control exists only when the local API explicitly enables sandbox checkout. */
-export const PayPalSandboxCheckout: React.FC<PayPalSandboxCheckoutProps> = ({ trackingToken, invoiceId, onConfirmed }) => {
+export const PayPalSandboxCheckout: React.FC<PayPalSandboxCheckoutProps> = ({ trackingToken, invoiceId, paymentDeadlineMs = NaN, onConfirmed }) => {
+  const holdExpired = useCheckoutHoldExpired(paymentDeadlineMs);
   const [searchParams, setSearchParams] = useSearchParams();
   const [config, setConfig] = useState<SandboxConfig | null>(null);
   const [state, setState] = useState<CheckoutState>('idle');
@@ -89,7 +92,7 @@ export const PayPalSandboxCheckout: React.FC<PayPalSandboxCheckoutProps> = ({ tr
   }, [config?.enabled, returnedOrder, verify]);
 
   const start = async () => {
-    if (state === 'creating' || state === 'verifying') return;
+    if (state === 'creating' || state === 'verifying' || holdExpired || paymentDeadlineMs <= Date.now()) return;
     setState('creating'); setError(null);
     try {
       const result = await sandboxRequest<{ order_id: string; approval_url: string }>(endpoint, invoiceId ? { invoice_id: invoiceId } : {});
@@ -97,13 +100,18 @@ export const PayPalSandboxCheckout: React.FC<PayPalSandboxCheckoutProps> = ({ tr
       if (approval.protocol !== 'https:' || !['sandbox.paypal.com', 'www.sandbox.paypal.com'].includes(approval.hostname)) {
         throw new Error('The test checkout did not return a PayPal sandbox link.');
       }
+      if (!mounted.current) return;
+      if (paymentDeadlineMs <= Date.now()) {
+        setState('idle');
+        return;
+      }
       window.location.assign(approval.href);
     } catch (cause) {
       if (mounted.current) { setError(cause instanceof Error ? cause.message : 'The test checkout could not be opened.'); setState('error'); }
     }
   };
 
-  if (!config?.enabled) return null;
+  if (!config?.enabled || (holdExpired && !returnedOrder && state !== 'completed')) return null;
   const hasBalance = typeof config.outstanding_usd === 'number' && Number.isFinite(config.outstanding_usd) && config.outstanding_usd > 0;
   if (!hasBalance && !returnedOrder && state !== 'completed') return null;
   const busy = state === 'creating' || state === 'verifying';

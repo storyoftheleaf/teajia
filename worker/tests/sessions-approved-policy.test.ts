@@ -225,6 +225,11 @@ describe('private session reflections', () => {
       expect((await request(db, path, 'host')).status).toBe(404);
       expect((await request(db, path, 'peer')).status).toBe(404);
       expect((await request(db, path, 'guest', 'b')).status).toBe(404);
+      // A guest opens the seat in the host's shop even with another shop selected.
+      const seatPath = path + '?scope=seat';
+      expect(await (await request(db, seatPath, 'guest', 'b')).json()).toMatchObject({ reflection: 'My private reflection' });
+      expect((await request(db, seatPath, 'peer', 'b')).status).toBe(404);
+      expect((await request(db, seatPath, 'host', 'a', { reflection: 'Host overwrite' }, 'PUT')).status).toBe(403);
       const archive = await request(db, '/api/me/session-reflections', 'guest');
       expect((await archive.json() as any).reflections).toEqual([
         expect.objectContaining({ attendee_id: 'rsvp', reflection: 'My private reflection', title: 'Private RSVP origin' }),
@@ -233,8 +238,18 @@ describe('private session reflections', () => {
       expect(await hostArchive.json()).toEqual({ reflections: [] });
       expect((await request(db, '/api/me/session-reflections/rsvp', 'host', 'a', { reflection: 'Host overwrite' }, 'PUT')).status).toBe(404);
       expect((await request(db, '/api/me/session-reflections/rsvp', 'guest', 'a', { reflection: 'Revised privately' }, 'PUT')).status).toBe(200);
+      const personalArchive = '/api/me/session-reflections?scope=person';
+      const personalEntry = '/api/me/session-reflections/rsvp?scope=person';
+      expect((await request(db, personalArchive)).status).toBe(401);
+      const guestArchive = await request(db, personalArchive, 'guest', 'b');
+      expect(guestArchive.headers.get('Cache-Control')).toBe('private, no-store');
+      expect(await guestArchive.json()).toMatchObject({ reflections: [{ reflection: 'Revised privately' }] });
+      expect(await (await request(db, personalArchive, 'peer', 'a')).json()).toEqual({ reflections: [] });
+      expect((await request(db, personalEntry, 'host', 'a', { reflection: 'Other person' }, 'PUT')).status).toBe(404);
+      expect((await request(db, personalEntry, 'guest', 'b', { reflection: 'Revised from the archive' }, 'PUT')).status).toBe(200);
+      expect(await (await request(db, seatPath, 'guest', 'b')).json()).toMatchObject({ reflection: 'Revised from the archive' });
       const hostAttendees = await request(db, '/api/admin/events/event-a/attendees', 'host');
-      expect(JSON.stringify(await hostAttendees.json())).not.toContain('privately');
+      expect(JSON.stringify(await hostAttendees.json())).not.toContain('Revised from the archive');
       expect(db.sqlite.prepare('SELECT count(*) AS n FROM private_session_reflections').get()).toEqual({ n: 1 });
       expect(db.sqlite.prepare('SELECT count(*) AS n FROM customer_tasting_journal').get()).toEqual({ n: 0 });
       expect(db.sqlite.prepare('SELECT count(*) AS n FROM event_tasting_notes').get()).toEqual({ n: 0 });

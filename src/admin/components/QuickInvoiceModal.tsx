@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo, useRef, useLayoutEffect } from 're
 import { useSearchParams } from 'react-router-dom';
 import { X, FileDown, Loader2, RotateCcw, Phone, Mail, MessageCircle, AtSign, Send, Lock, Hash, MessagesSquare, ChevronDown } from 'lucide-react';
 import Fuse from 'fuse.js';
-import { api, ApiError, AUTH_TOKEN_CHANGED_EVENT, isTokenScopedToAccount } from '../../lib/api';
+import { api, ApiError, AUTH_TOKEN_CHANGED_EVENT, getTokenClaims, isTokenScopedToAccount } from '../../lib/api';
 import type { EligibleSalesProduct } from '../../lib/api';
 import { useAppStore } from '../../lib/store';
 import { isStoredTeaType } from '../../wisdom/vocabulary';
@@ -27,6 +27,7 @@ import { discountLinePercent } from '../../../shared/invoiceDiscountLine';
 import { effectivePurpose } from './inventory/domain';
 
 interface QuickLineItem {
+  previousLineId?: string;
   localId: string;
   name: string;
   productId?: string;
@@ -65,6 +66,10 @@ function writePendingInvoiceKey(accountId: string, key: string | null): void {
     if (key) localStorage.setItem(pendingInvoiceKeyName(accountId), key);
     else localStorage.removeItem(pendingInvoiceKeyName(accountId));
   } catch { /* The in-memory key still protects retries in this tab. */ }
+}
+
+function clearPendingInvoiceKey(accountId: string, key: string | null): void {
+  if (key && readPendingInvoiceKey(accountId) === key) writePendingInvoiceKey(accountId, null);
 }
 
 export type QuickInvoiceEligibilityStatus = 'loading' | 'ready' | 'error';
@@ -247,6 +252,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
 }) => {
   const { data: rates = [] } = useRates();
   const activeAccountId = useAppStore(state => state.activeAccountId);
+  const activeUserId = useAppStore(state => state.activeUserId);
 
   const [customers, setCustomers] = useState<any[]>([]);
   const [customerQuery, setCustomerQuery] = useState('');
@@ -290,10 +296,23 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
   const [salesValidationError, setSalesValidationError] = useState<string | null>(null);
   const [tokenRevision, setTokenRevision] = useState(0);
   const eligibilityRequestRef = useRef(0);
+  const draftViewRevision = useRef(0);
+
+  // A new editor or authenticated scope must ignore completions from the previous view.
+  useLayoutEffect(() => () => { draftViewRevision.current += 1; }, [activeAccountId, activeUserId, isOpen]);
+
+  const captureDraftView = () => {
+    const view = draftViewRevision.current;
+    const userId = getTokenClaims()?.sub ?? null;
+    return () => draftViewRevision.current === view
+      && useAppStore.getState().activeAccountId === activeAccountId
+      && isTokenScopedToAccount(activeAccountId, userId);
+  };
 
   const nameInputRefs = useRef<Record<string, HTMLInputElement | null>>({});
   const latestAddedItemId = useRef<string | null>(null);
 
+  const tokenScoped = isTokenScopedToAccount(activeAccountId);
   const scopedEligibleProducts = eligibilityAccountId === activeAccountId ? eligibleProducts : [];
   const scopedEligibilityStatus: QuickInvoiceEligibilityStatus = eligibilityAccountId === activeAccountId
     ? eligibilityStatus
@@ -330,6 +349,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
   useEffect(() => {
     if (!isOpen) return;
     savedInvoiceRef.current = null;
+    setSaving(false);
     setSavedInvoice(null);
     setCreationUnconfirmed(false);
     pendingPayloadRef.current = null;
@@ -375,15 +395,16 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
   }, [isOpen]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
-    if (!isOpen || !activeAccountId) return;
+    if (!isOpen || !activeAccountId || !tokenScoped) return;
     const key = readPendingInvoiceKey(activeAccountId);
     setPendingCreateKey(key);
+    setRecoveringCreate(Boolean(key));
     if (!key) return;
     let cancelled = false;
-    setRecoveringCreate(true);
+    const inDraftView = captureDraftView();
     api.invoices.findCreateRequest(key).then(found => {
-      if (cancelled) return;
-      writePendingInvoiceKey(activeAccountId, null);
+      if (cancelled || !inDraftView()) return;
+      clearPendingInvoiceKey(activeAccountId, key);
       setPendingCreateKey(null);
       const saved = { invoiceNumber: found.invoice_number, share: null };
       savedInvoiceRef.current = saved;
@@ -391,12 +412,12 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
       onSuccess();
       showToast(`Invoice ${found.invoice_number} was saved.`, 'success');
     }).catch(() => {
-      if (!cancelled) setCreationUnconfirmed(true);
+      if (!cancelled && inDraftView()) setCreationUnconfirmed(true);
     }).finally(() => {
-      if (!cancelled) setRecoveringCreate(false);
+      if (!cancelled && inDraftView()) setRecoveringCreate(false);
     });
     return () => { cancelled = true; };
-  }, [isOpen, activeAccountId, recoveryRevision]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [isOpen, activeAccountId, activeUserId, tokenScoped, recoveryRevision]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const loadEligibleProducts = async (accountId: string | null) => {
     const requestId = ++eligibilityRequestRef.current;
@@ -524,6 +545,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
       setSalesValidationError(null);
       setLineItems(rows.filter(row => discountLinePercent(row) === null).map(row => ({
         localId: crypto.randomUUID(),
+        previousLineId: row.id,
         name: row.product_id ? (row.given_name || row.product_name || row.custom_name || '') : (row.custom_name || ''),
         productId: row.product_id ?? undefined,
         quantity: Number(row.quantity),
@@ -558,6 +580,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
   };
   // Closing the sheet takes its places out of the address too.
   const close = () => {
+    draftViewRevision.current += 1;
     setSearchParams(current => {
       const out = new URLSearchParams(current);
       ['invoice_by', 'invoice_shelf', 'invoice_kind', 'invoice_open', 'invoice_more'].forEach(key => out.delete(key));
@@ -633,15 +656,22 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
     }
     const linkedValidation = validateQuickInvoiceLinkedItems(lineItems.filter(item => !item.saved), scopedEligibilityStatus, verifiedEligibleProducts);
     if (linkedValidation) { sendTab?.close(); setSalesValidationError(linkedValidation); showToast(linkedValidation, 'error'); return; }
+    const inDraftView = captureDraftView();
+    if (!inDraftView()) { sendTab?.close(); return; }
     setSaving(true);
     try {
       const payload = buildPayload();
       await api.invoices.updateItems(opened.id, {
-        lineItems: payload.lineItems, shipping_cost_usd: shipping, notes,
+        lineItems: payload.lineItems.map((line, index) => ({
+          ...line, previous_line_id: lineItems[index].previousLineId,
+        })),
+        shipping_cost_usd: shipping, notes,
         ...(customerQuery.trim() && customerQuery.trim() !== opened.customer_name ? { customer_name: customerQuery.trim() } : {}),
       });
+      if (!inDraftView()) { sendTab?.close(); return; }
       onSuccess();
       const share = await api.invoices.mintPayLink(opened.id).catch(() => null);
+      if (!inDraftView()) { sendTab?.close(); return; }
       if (thenSend && share) {
         const href = `https://wa.me/${(share.customer_whatsapp || typedWhatsapp || '').replace(/[^0-9]/g, '')}?text=${encodeURIComponent(invoiceMessage(share.url))}`;
         if (sendTab) sendTab.location.href = href; else window.location.href = href;
@@ -653,9 +683,9 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
       setReadyToSend({ number: opened.invoice_number, to: customerQuery.trim() || opened.customer_name, url: share?.url ?? null, whatsapp: share?.customer_whatsapp ?? null, totalUsd: total, error: share ? null : 'The pay link could not be made.' });
     } catch (err) {
       sendTab?.close();
-      showToast(`Invoice ${opened.invoice_number} could not be saved: ${err instanceof Error ? err.message : 'unknown error'}`, 'error');
+      if (inDraftView()) showToast(`Invoice ${opened.invoice_number} could not be saved: ${err instanceof Error ? err.message : 'unknown error'}`, 'error');
     } finally {
-      setSaving(false);
+      if (inDraftView()) setSaving(false);
     }
   };
 
@@ -685,7 +715,8 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
       showToast(linkedValidation, 'error');
       return;
     }
-    if (!activeAccountId) return;
+    const inDraftView = captureDraftView();
+    if (!activeAccountId || !inDraftView()) { sendTab?.close(); return; }
     const payload = retry ? pendingPayloadRef.current! : buildPayload();
     const key = retry ? pendingCreateKey! : crypto.randomUUID();
     pendingPayloadRef.current = payload;
@@ -697,9 +728,10 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
     try {
       created = await api.invoices.create(payload.invoice, payload.lineItems, key);
     } catch (err: any) {
+      if (!inDraftView()) { sendTab?.close(); return; }
       const confirmedRefusal = err instanceof ApiError && err.status >= 400 && err.status < 500 && err.status !== 408 && err.status !== 429;
       if (confirmedRefusal) {
-        writePendingInvoiceKey(activeAccountId, null);
+        clearPendingInvoiceKey(activeAccountId, key);
         setPendingCreateKey(null);
         pendingPayloadRef.current = null;
         pendingPdfRef.current = null;
@@ -712,7 +744,8 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
       setSaving(false);
       return;
     }
-    writePendingInvoiceKey(activeAccountId, null);
+    if (!inDraftView()) { sendTab?.close(); return; }
+    clearPendingInvoiceKey(activeAccountId, key);
     setPendingCreateKey(null);
     setCreationUnconfirmed(false);
 
@@ -727,7 +760,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
     }));
     const saved: SavedInvoice = {
       invoiceNumber: created.invoice_number,
-      share: () => generatePdf(created.invoice_number, payload.invoice.customer_name, pdfItems, pdfSnapshot),
+      share: () => generatePdf(created.invoice_number, payload.invoice.customer_name, pdfItems, pdfSnapshot, inDraftView),
     };
     savedInvoiceRef.current = saved;
     setSavedInvoice(saved);
@@ -738,12 +771,14 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
       const to = payload.invoice.customer_name;
       try {
         const share = await api.invoices.mintPayLink(created.id ?? '');
+        if (!inDraftView()) { sendTab?.close(); return; }
         const href = `https://wa.me/${(share.customer_whatsapp || typedWhatsapp || '').replace(/[^0-9]/g, '')}?text=${encodeURIComponent(invoiceMessage(share.url))}`;
         if (sendTab) sendTab.location.href = href; else window.location.href = href;
         setSaving(false);
         close();
       } catch (err) {
         sendTab?.close();
+        if (!inDraftView()) return;
         setReadyToSend({ number: created.invoice_number, to, url: null, whatsapp: null, totalUsd: null, error: err instanceof Error ? err.message : 'The pay link could not be made.' });
         setSaving(false);
       }
@@ -757,38 +792,44 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
     }
     try {
       await saved.share?.();
-      close();
+      if (inDraftView()) close();
     } catch (err: any) {
+      if (!inDraftView()) return;
       const message = err?.name === 'AbortError'
         ? 'Sharing was cancelled.'
         : `PDF or sharing failed: ${err?.message || 'Unknown error'}`;
       setShareError(message);
       showToast(`Invoice ${created.invoice_number} was saved. ${message}`, 'error');
     } finally {
-      setSaving(false);
+      if (inDraftView()) setSaving(false);
     }
   };
 
   const retryShare = async () => {
     const saved = savedInvoiceRef.current;
-    if (!saved?.share || saving) return;
+    const inDraftView = captureDraftView();
+    if (!saved?.share || saving || !inDraftView()) return;
     setSaving(true);
     setShareError(null);
     try {
       await saved.share();
-      close();
+      if (inDraftView()) close();
     } catch (err: any) {
+      if (!inDraftView()) return;
       const message = err?.name === 'AbortError'
         ? 'Sharing was cancelled.'
         : `PDF or sharing failed: ${err?.message || 'Unknown error'}`;
       setShareError(message);
       showToast(`Invoice ${saved.invoiceNumber} was saved. ${message}`, 'error');
     } finally {
-      setSaving(false);
+      if (inDraftView()) setSaving(false);
     }
   };
 
-  const generatePdf = async (invoiceNumber: string, customerName: string, items: InvoiceDisplayItem[], snapshot: { currency: Currency; shipping: number; notes: string }) => {
+  const generatePdf = async (
+    invoiceNumber: string, customerName: string, items: InvoiceDisplayItem[],
+    snapshot: { currency: Currency; shipping: number; notes: string }, inDraftView: () => boolean,
+  ) => {
     const { pdf } = await import('@react-pdf/renderer');
     const { InvoicePdfDocument } = await import('./InvoicePdf');
     const doc = React.createElement(InvoicePdfDocument, {
@@ -801,6 +842,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
       notes: snapshot.notes || undefined,
     });
     const blob = await pdf(doc as any).toBlob();
+    if (!inDraftView()) return;
     const fileName = `teajia-invoice-${invoiceNumber}.pdf`.replace(/\s+/g, '-');
     if (navigator.share && navigator.canShare?.({ files: [new File([blob], fileName, { type: 'application/pdf' })] })) {
       await navigator.share({ files: [new File([blob], fileName, { type: 'application/pdf' })], title: 'Teajia Invoice' });
@@ -1099,7 +1141,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
         </div>
 
         {/* Foot: the words line, the total and Send, under the thumb */}
-        <footer className="shrink-0 border-t border-tea-border bg-tea-bg px-4 pt-1 pb-[max(0.625rem,env(safe-area-inset-bottom))]" data-testid="invoice-foot">
+        <footer className="shrink-0 border-t border-tea-border bg-tea-bg px-4 pt-1 pb-nav-gap" data-testid="invoice-foot">
           <InvoiceWordsLine
             teas={eligibleSuggestions}
             prefix={prefix}
@@ -1117,7 +1159,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
               ) : <>
                 <Button variant="quiet" size="sm" disabled={recoveringCreate} onClick={() => setRecoveryRevision(revision => revision + 1)}>Check again</Button>
                 <Button variant="quiet" size="sm" disabled={recoveringCreate} onClick={() => {
-                  if (activeAccountId) writePendingInvoiceKey(activeAccountId, null);
+                  if (activeAccountId) clearPendingInvoiceKey(activeAccountId, pendingCreateKey);
                   setPendingCreateKey(null);
                   setCreationUnconfirmed(false);
                 }}>Start new invoice</Button>

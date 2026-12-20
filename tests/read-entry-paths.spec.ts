@@ -31,8 +31,8 @@ test.beforeEach(async ({ page }) => {
 
 test('retired magazine archive is no longer a public route', async ({ page }) => {
   await page.goto('/magazine-archive');
-  await expect(page.getByRole('heading', { name: '404' })).toBeVisible();
-  await expect(page.getByText('Page not found')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Page not found', exact: true })).toBeVisible();
+  await expect(page.getByText('404', { exact: true })).toBeVisible();
 });
 
 test('published D1 articles remain available after archive retirement', async ({ page }) => {

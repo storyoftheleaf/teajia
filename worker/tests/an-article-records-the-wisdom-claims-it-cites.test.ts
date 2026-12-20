@@ -30,7 +30,7 @@ function setup() {
     `INSERT INTO articles (id, account_id, title, slug, status, blocks) VALUES (?, ?, ?, ?, ?, ?)`,
   ).run(id, account, `Title ${id}`, slug, status, BLOCKS);
   article('grade-draft', SHOP, 'draft', 'what-a-ripe-puer-leaf-grade-can-tell-you');
-  article('grade-live', SHOP, 'published', 'a-published-grade-piece');
+  article('grade-live', SHOP, 'draft', 'a-published-grade-piece');
   article('elsewhere', OTHER, 'draft');
   return { db, env: { DB: db as any, JWT_SECRET: SECRET } };
 }
@@ -102,11 +102,13 @@ describe('article Wisdom claim uses', () => {
   it('serves a draft’s uses to its editor and never to a signed-out reader', async () => {
     const { env } = setup();
     await call(env, 'PUT', '/api/admin/articles/grade-draft/wisdom-claim-uses', EDITOR, { uses: USES });
-    await call(env, 'PUT', '/api/admin/articles/grade-live/wisdom-claim-uses', EDITOR, { uses: [
+    const reviewed = await call(env, 'PUT', '/api/admin/articles/grade-live/wisdom-claim-uses', EDITOR, { uses: [
       USES[1],
       { ...USES[1], claim_id: 'menghai-county:scope' },
       { ...USES[1], claim_id: 'menghai-county:unpublished' },
     ] });
+    const approval = await reviewed.json() as { review_digest: string };
+    expect((await call(env, 'POST', '/api/admin/articles/grade-live/publish', EDITOR, approval)).status).toBe(200);
 
     const admin = await (await call(env, 'GET', '/api/admin/wisdom-claim-uses?page_id=gong-ting', EDITOR)).json() as any;
     expect(admin.articles.map((article: any) => [article.id, article.status])).toEqual([

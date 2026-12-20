@@ -37,7 +37,7 @@ export function PayInvoiceTeas({ lines, invoiceNumber = null, onAddToCart, disco
   sums?: InvoiceSums | null;
   outstandingUsd?: number;
   /** A tea was saved: the invoice goes into their account, through joining when they are signed out. Left out for the shop that sent it. */
-  onSave?: () => void;
+  onSave?: (productId: string) => void;
   onAddToCart?: (item: InventoryItem, grams: number, totalUsd: number) => void;
   /** The sending shop's percent box, drawn in the discount's own line. */
   discountEditor?: ReactNode;
@@ -146,8 +146,12 @@ export function PayInvoiceTeas({ lines, invoiceNumber = null, onAddToCart, disco
           const productId = byId.get(id)?.line.product_id;
           if (!productId) return;
           const saving = !favoriteTeas.includes(productId);
+          if (saving && !signedIn && onSave) {
+            onSave(productId);
+            return;
+          }
           toggleFavoriteTea(productId);
-          if (saving) onSave?.();
+          if (saving) onSave?.(productId);
         }}
         onOpenProduct={card => {
           const row = byId.get(card.id);

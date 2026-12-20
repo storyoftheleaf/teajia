@@ -1,9 +1,12 @@
+import type { CurateImportSourceKind, CurateImportSource, CurateImportItem, CurateImportItemUpdate, CurateImportBatch, CurateImportVendorGroup, CurateImportFinalizeResult, CurateImportDetail, IntakeCommitPlan } from './curateImportTypes';
+export type * from './curateImportTypes';
+import type { FavoriteScope } from './favoriteEdits';
 import type { CellarItem, CellarPlacementRequest, PublicShelf, ShelfOfferInput, ShelfSettings } from './teaChestTypes';
 export type { CellarItem, CellarPlacementRequest, PublicShelf, PublicShelfItem, ShelfOfferInput, ShelfSettings, TeaChestAccount } from './teaChestTypes';
 import type { ShippingPaymentNotification } from './shippingNotification';
 export type { FavouriteArticle, FavouriteChestTea, FavouriteShopTea, MyFavourites } from './favouritesTypes';
 import type { CustomerOrderDetail, TrackedOrder } from './orderTrackingTypes';
-import { createArticleApi } from './articlesApi';
+import { articleEditorRequest, createArticleApi, editorialRequestUrl, type ArticleEditorScope } from './articlesApi';
 import { createHostingApi, createPlatformHostingApi, createTablesApi, type HostReach } from './hostingApi';
 import { createFavouritesApi } from './favouritesApi';
 import { createStockMovementsApi, createStockPlacesApi } from './stockPlacesApi';
@@ -153,120 +156,6 @@ export interface InvoiceAttribution {
   }>;
 }
 
-export type CurateImportSourceKind = 'wechat' | 'invoice' | 'vendor_list' | 'photo' | 'file' | 'paste';
-export type CurateImportDisposition = 'received' | 'in_transit' | 'library_only';
-export type CurateImportInventoryPurpose = 'working' | 'sample' | 'personal';
-export type CurateImportProvenanceState = 'source_fact' | 'canonical_match' | 'ai_interpretation' | 'user_edit' | 'not_present' | 'uncertain';
-export type CurateImportValidationState = 'source_fact' | 'ai_interpretation' | 'canonical_match' | 'validated' | 'not_present' | 'uncertain';
-export type CurateImportCanonicalField =
-  | 'originalName' | 'englishName' | 'chineseName' | 'category' | 'type' | 'classification' | 'cultivar' | 'producer' | 'form' | 'year'
-  | 'originCountry' | 'originRegion' | 'description' | 'processingNotes' | 'tasting' | 'tastingSource' | 'packWeight' | 'weightUnit' | 'packCount' | 'priceAmountExact'
-  | 'currency' | 'priceBasis' | 'lineCostExact' | 'unitCostExact' | 'totalQuantityGrams' | 'totalUnits'
-  | 'disposition' | 'inventoryPurpose' | 'vendorResolution' | 'identityResolution' | 'holdingResolution';
-export type CurateImportVendorResolution =
-  | { kind: 'existing'; vendorId: string; vendorName: string | null }
-  | { kind: 'new'; vendorName: string }
-  | { kind: 'unresolved'; vendorName: string | null }
-  | null;
-export type CurateImportIdentityResolution = { kind: 'existing'; compassEntryId: string } | { kind: 'new' } | { kind: 'unresolved' };
-export type CurateImportHoldingResolution = { kind: 'existing'; productId: string } | { kind: 'new' } | { kind: 'unresolved' } | null;
-export interface CurateImportCanonicalRecord {
-  sourceId?: string | null; sourceItemId?: string | null; evidenceRefs?: string[]; sourceExcerpt?: string | null; sourceLanguage?: string | null;
-  englishName?: string | null; originalName?: string | null; chineseName?: string | null; category?: 'tea' | 'teaware';
-  type?: string | null; classification?: string | null; cultivar?: string | null; producer?: string | null; form?: string | null; year?: number | null;
-  originCountry?: string | null; originRegion?: string | null; description?: string | null; processingNotes?: string | null;
-  tasting?: TastingData | null; tastingSource?: 'source' | 'common' | null;
-  packWeight?: number | null; weightUnit?: 'g' | 'kg' | 'count' | null; packCount?: number | null;
-  priceAmount?: number | string | null; priceAmountExact?: string | null; currency?: string | null;
-  priceBasis?: 'per_pack' | 'line_total' | 'unknown'; lineCost?: number | null; lineCostExact?: string | null;
-  unitCost?: number | null; unitCostExact?: string | null; totalQuantityGrams?: number | null; totalUnits?: number | null;
-  disposition?: CurateImportDisposition | null; inventoryPurpose?: CurateImportInventoryPurpose | null;
-  vendorResolution?: CurateImportVendorResolution; identityResolution?: CurateImportIdentityResolution; holdingResolution?: CurateImportHoldingResolution;
-  provenance?: Partial<Record<CurateImportCanonicalField, CurateImportProvenanceState>>;
-  fieldProvenance?: Partial<Record<CurateImportCanonicalField, CurateImportProvenanceState>>;
-  validation?: Partial<Record<CurateImportCanonicalField | 'translation' | 'nameTranslation' | 'price' | 'priceAmount' | 'quantity' | 'acquisitionState' | 'acquired', CurateImportValidationState>>;
-  confidence?: Partial<Record<CurateImportCanonicalField | 'translation' | 'materialIdentity', number | 'not_present' | 'uncertain'>> | number | null;
-  uncertainty?: Partial<Record<CurateImportCanonicalField | 'translation' | 'materialIdentity', string>>;
-  blockingFields?: string[];
-  duplicateResolution?: 'new' | 'matched' | 'unresolved' | null;
-  proposedCompassEntryId?: string | null; proposedProductId?: string | null;
-  acquired?: boolean | null;
-}
-export interface CurateImportAnnotation {
-  kind: 'supplier' | 'shipping_or_fee' | 'heading' | 'note' | 'subtotal' | 'total' | 'ignored_duplicate';
-  sourceId?: string | null; sourceExcerpt?: string | null; label?: string | null; amountExact?: string | null; currency?: string | null;
-}
-export type LookupStatus = 'loading' | 'ready' | 'empty' | 'error';
-export interface LookupState<T> { status: LookupStatus; options: T[]; error: string | null }
-export interface CurateImportSource {
-  id: string; batch_id: string; kind: CurateImportSourceKind;
-  pasted_text: string | null; r2_object_key: string | null; metadata: Record<string, unknown>;
-  analysis_status?: 'pending' | 'analyzed' | 'reference_only' | 'failed';
-  analysis_error?: string | null;
-  reference_metadata?: { references?: string[] };
-}
-export interface CurateImportItem {
-  id: string; batch_id: string; source_id: string | null; position: number; category: 'tea' | 'teaware';
-  name: string | null; raw_text: string | null; parsed_data: CurateImportCanonicalRecord & Record<string, unknown>;
-  confidence: number | null; uncertainty: Record<string, unknown>;
-  review_state: 'pending' | 'reviewing' | 'accepted' | 'merged' | 'abandoned';
-  compass_entry_id: string | null; reserved_compass_entry_id: string;
-  vendor_group_id?: string | null;
-  original_name?: string | null; english_name?: string | null; chinese_name?: string | null;
-  pack_weight?: number | null; weight_unit?: 'g' | 'kg' | 'count' | null; pack_count?: number | null;
-  price_amount?: number | null; currency?: string | null; price_basis?: 'per_pack' | 'line_total' | 'unknown';
-  price_amount_exact?: string | null;
-  total_quantity_grams?: number | null; total_units?: number | null; line_cost?: number | null; unit_cost?: number | null;
-  line_cost_exact?: string | null; unit_cost_exact?: string | null;
-  blocking_fields?: string[]; manually_corrected_fields?: string[];
-  proposed_compass_entry_id?: string | null; proposed_product_id?: string | null;
-  acquired?: boolean | null; duplicate_resolution?: 'new' | 'matched' | 'unresolved' | null;
-  disposition?: CurateImportDisposition | null;
-}
-export type CurateImportReviewedField = 'vendor' | 'identity' | 'englishName' | 'packWeight' | 'weightUnit' | 'packCount' | 'priceBasis' | 'priceAmount' | 'currency' | 'disposition' | 'inventoryPurpose' | 'acquired';
-export type CurateImportItemUpdate = Partial<CurateImportItem> & { reviewed_fields?: CurateImportReviewedField[] };
-export interface CurateImportBatch {
-  id: string; title: string; review_state: 'pending' | 'reviewing' | 'completed' | 'abandoned';
-  journey_id: string | null; visit_id: string | null;
-  analysis_state?: 'pending' | 'analyzing' | 'complete' | 'completed' | 'failed' | null;
-  analysis_overview?: string | null; analysis_language?: string | null; analysis_version?: string | null;
-  analysis_model?: string | null; analysis_error?: string | null; completed_at?: string | null;
-  analysis_annotations?: CurateImportAnnotation[];
-  analysis_annotations_json?: string | null;
-  intake_state?: Record<string, unknown> | null;
-  intake_revision?: number;
-}
-export interface CurateImportVendorGroup {
-  id: string; batch_id: string; position: number; proposed_vendor_name: string | null;
-  resolved_vendor_customer_id: string | null; resolved_vendor_name?: string | null;
-  confidence?: number | null; vendor_confidence?: number | null; uncertainty: Record<string, unknown>;
-}
-export interface CurateImportFinalizeResult {
-  batch?: CurateImportBatch;
-  batchId?: string; idempotencyKey?: string;
-  journey: { id: string; name: string } | null;
-  receipts: Array<{ id: string; groupId: string; vendorId: string; vendorName: string; [key: string]: unknown }>;
-  items: Array<{ id: string; compassEntryId: string; productId: string | null; movementId: string | null; identityDisposition: 'created' | 'reused'; holdingDisposition: 'created' | 'reused' | null }>;
-}
-export interface CurateImportDetail { batch: CurateImportBatch; sources: CurateImportSource[]; items: CurateImportItem[]; groups: CurateImportVendorGroup[] }
-
-export interface IntakeCommitPlan {
-  id: string;
-  account_id: string;
-  batch_id: string | null;
-  status: 'pending' | 'completed';
-  products: Record<string, any>[];
-  purchase_records: Array<{
-    vendor_name: string;
-    items_json: string;
-    total_usd?: number;
-    display_currency?: string;
-    status?: string;
-    notes?: string;
-    idempotency_key?: string;
-  }>;
-}
-
 export interface AdminEventPostSession extends Record<string, unknown> {
   id: string | null;
   event_id: string;
@@ -406,6 +295,7 @@ export interface RecordPaymentInput {
  */
 export interface PaymentClaimInput {
   invoice_id?: string;
+  request_id?: string;
   amount?: number;
   currency?: string;
   method?: string;
@@ -657,11 +547,11 @@ export function currentSignInToken(): string | null {
 function getToken(): string | null {
   try {
     if (typeof localStorage !== 'undefined') {
-      const fromLocal = localStorage.getItem('teajia_token');
+      const fromLocal = localStorage.getItem(AUTH_TOKEN_STORAGE_KEY);
       if (fromLocal) return fromLocal;
     }
     if (typeof sessionStorage !== 'undefined') {
-      return sessionStorage.getItem('teajia_token');
+      return sessionStorage.getItem(AUTH_TOKEN_STORAGE_KEY);
     }
   } catch {
     // iOS private mode and vitest/node have no durable storage.
@@ -670,31 +560,44 @@ function getToken(): string | null {
 }
 
 export const AUTH_TOKEN_CHANGED_EVENT = 'teajia:auth-token-changed';
+export const AUTH_TOKEN_STORAGE_KEY = 'teajia_token';
+let authSessionRevision = 0;
+let latestAccountSwitch = 0;
+type RejectedAccess = { token: string; accountId: string; bundles: Bundle[] | null };
+let rejectedAccess: RejectedAccess | null = null;
+
+export function observeExternalAuthChange() {
+  authSessionRevision++;
+}
 
 function announceTokenChange() {
   if (typeof window !== 'undefined') window.dispatchEvent(new Event(AUTH_TOKEN_CHANGED_EVENT));
 }
 
-export function setToken(token: string) {
+export function setToken(token: string, refreshing = false) {
+  rejectedAccess = null;
+  if (!refreshing) authSessionRevision++;
   // Persist to localStorage so sessions survive browser restarts and deploys.
   // iOS Safari private mode / strict ITP can throw on localStorage.setItem, so
   // fall back to sessionStorage so the session at least survives the tab.
   try {
-    localStorage.setItem('teajia_token', token);
-    sessionStorage.removeItem('teajia_token');
+    localStorage.setItem(AUTH_TOKEN_STORAGE_KEY, token);
+    sessionStorage.removeItem(AUTH_TOKEN_STORAGE_KEY);
   } catch {
     try {
-      sessionStorage.setItem('teajia_token', token);
+      sessionStorage.setItem(AUTH_TOKEN_STORAGE_KEY, token);
     } catch { /* storage fully blocked, session cannot be persisted */ }
   }
-  _invalidateClaimsCache();
+  decodedClaims = undefined;
   announceTokenChange();
 }
 
 export function clearToken() {
-  try { localStorage.removeItem('teajia_token'); } catch { /* ignore */ }
-  try { sessionStorage.removeItem('teajia_token'); } catch { /* ignore */ }
-  _invalidateClaimsCache();
+  rejectedAccess = null;
+  authSessionRevision++;
+  try { localStorage.removeItem(AUTH_TOKEN_STORAGE_KEY); } catch { /* ignore */ }
+  try { sessionStorage.removeItem(AUTH_TOKEN_STORAGE_KEY); } catch { /* ignore */ }
+  decodedClaims = undefined;
   announceTokenChange();
 }
 
@@ -748,27 +651,20 @@ export function hasToken(): boolean {
 // ── Decoded-claims cache ──────────────────────────────────────────────────
 // Decoding the JWT payload on every request (authHeaders is called for every
 // authenticated fetch) is wasteful. We cache the decoded object in module
-// scope and invalidate it whenever the token changes (setToken / clearToken /
-// after a successful refresh). The cache is keyed implicitly, any token
-// change calls _invalidateClaimsCache() so the next getDecodedClaims() call
-// re-decodes from the new token.
-let _cachedClaims: Record<string, unknown> | null = null;
-
-function _invalidateClaimsCache() {
-  _cachedClaims = null;
-}
+// scope and key it by the token itself, which another tab may update.
+let decodedClaims: { token: string; claims: Record<string, unknown> } | undefined;
 
 /** Return decoded JWT claims from the module-level cache (or decode on first call). */
 function getDecodedClaims(): Record<string, unknown> | null {
-  if (_cachedClaims !== null) return _cachedClaims;
   const token = getToken();
   if (!token) return null;
+  if (decodedClaims?.token === token) return decodedClaims.claims;
   try {
     const [, payload] = token.split('.');
     if (!payload) return null;
-    const decoded = JSON.parse(atob(payload.replace(/-/g, '+').replace(/_/g, '/'))) as Record<string, unknown>;
-    _cachedClaims = decoded;
-    return decoded;
+    const claims = JSON.parse(b64decodeUtf8(payload)) as Record<string, unknown>;
+    decodedClaims = { token, claims };
+    return claims;
   } catch {
     return null;
   }
@@ -912,7 +808,26 @@ async function updateProductByDomain(id: string, data: Record<string, any>) {
 // 'refreshed'    , new token issued and stored; retry the original call
 // 'rejected'     , server explicitly rejected the token (non-2xx); log out
 // 'network_error', couldn't reach the refresh endpoint; keep existing token
-type RefreshResult = 'refreshed' | 'rejected' | 'network_error';
+// 'stale_membership', the reply still carries access the server already denied
+type RefreshResult = 'refreshed' | 'rejected' | 'network_error' | 'stale_membership';
+
+function keepsRejectedAccess(previousToken: string, newToken: string): boolean {
+  if (rejectedAccess?.token !== previousToken) return false;
+  const { accountId, bundles } = rejectedAccess;
+  const claims = getTokenClaims(newToken);
+  const membership = claims?.memberships?.find(member => member.account_id === accountId);
+  if (!bundles) return claims?.active_account_id === accountId || !!membership;
+  return Boolean(membership?.bundles?.some(bundle => bundles.includes(bundle)));
+}
+
+function removeRejectedAccess(memberships: AccountMembership[], rejection: RejectedAccess | null): AccountMembership[] {
+  if (!rejection) return memberships;
+  const { accountId, bundles } = rejection;
+  if (!bundles) return memberships.filter(membership => membership.account_id !== accountId);
+  return memberships.map(membership => membership.account_id === accountId
+    ? { ...membership, bundles: membership.bundles?.filter(bundle => !bundles.includes(bundle)) }
+    : membership);
+}
 
 let inFlightRefresh: Promise<RefreshResult> | null = null;
 let lastRefreshAttemptAt = 0;
@@ -947,7 +862,8 @@ async function refreshTokenNow(): Promise<RefreshResult> {
       // A different person may have signed in while this refresh was in flight.
       // Never install the old session's new token over that person's session.
       if (getToken() !== token) return 'network_error';
-      setToken(data.token);
+      if (keepsRejectedAccess(token, data.token)) return 'stale_membership';
+      setToken(data.token, true);
       // Refresh the Zustand store so memberships stay aligned with the JWT.
       try { hydrateAccountStateFromToken(); } catch { /* ignore */ }
       return 'refreshed';
@@ -989,7 +905,7 @@ export interface ApiRequestInit extends RequestInit {
   background?: boolean;
   reportIncident?: boolean;
   /** Stops an offline retry or 401 refresh from sending a person's queued body under another session. */
-  expectedAuth?: { accountId: string | null; userId: string };
+  expectedAuth?: { accountId: string | null; userId: string; allowUnselectedAccount?: boolean };
   /**
    * The caller refreshes the dependent commerce queries itself, with the changed
    * rows already reconciled, so authedFetch does not broadcast a second, full
@@ -1009,6 +925,7 @@ interface RequestIncidentContext {
 }
 
 const responseIncidentContext = new WeakMap<Response, RequestIncidentContext>();
+const retriedResponseToken = new WeakMap<Response, string | null>();
 
 function routeFromUrl(url: string): string {
   try {
@@ -1133,9 +1050,6 @@ export async function fetchWithTimeout(url: string, options: ApiRequestInit = {}
 
 /** Custom event name dispatched when a 401 response indicates session expiry. */
 export const SESSION_EXPIRED_EVENT = 'teajia:session-expired';
-
-/** Dispatched when the server rejects the active account (e.g., membership revoked). */
-export const ACCOUNT_MISMATCH_EVENT = 'teajia:account-mismatch';
 
 /** Dispatched on a foreground transport failure. Debounced to 5s. */
 export const NETWORK_ERROR_EVENT = 'teajia:network-error';
@@ -1263,18 +1177,38 @@ async function readResponseData(res: Response, incidentContext: RequestIncidentC
   }
 }
 
-export async function handleResponse(res: Response, requestToken?: string | null) {
+function recoverRejectedAccess(token: string, accountId: string, bundle?: Bundle) {
+  const previous = rejectedAccess?.token === token && rejectedAccess.accountId === accountId ? rejectedAccess : null;
+  if (previous && (!previous.bundles || (bundle && previous.bundles.includes(bundle)))) return;
+  const rejection = { token, accountId, bundles: bundle ? [...(previous?.bundles ?? []), bundle] : null };
+  rejectedAccess = rejection;
+  const store = useAppStore.getState();
+  if (store.activeAccountId === accountId) {
+    store.setMemberships(removeRejectedAccess(store.memberships, rejection));
+    if (!bundle) store.setActiveAccountId(null);
+  }
+  // A renewal already in flight can have read memberships before the change.
+  void ensureTokenRefreshed().then(result => {
+    if (result === 'stale_membership' && rejectedAccess === rejection && getToken() === token) {
+      return ensureTokenRefreshed();
+    }
+  });
+}
+
+export async function handleResponse(res: Response, initialToken?: string | null) {
+  const requestToken = retriedResponseToken.get(res) ?? initialToken;
   const incidentContext = responseContext(res);
   const data = await readResponseData(res, incidentContext);
   if (!res.ok) {
-    // Detect account access denial, clear active account and prompt UI reload.
-    // (401 refresh + retry is handled in authedFetch before this is called.)
-    if (res.status === 403 && data?.code === 'account_access_denied') {
-      try {
-        useAppStore.getState().setActiveAccountId(null);
-        useAppStore.getState().setActiveAccount(null);
-      } catch { /* ignore */ }
-      window.dispatchEvent(new CustomEvent(ACCOUNT_MISMATCH_EVENT));
+    const deniedAccountId = data?.details?.account_id;
+    if (res.status === 403 && typeof deniedAccountId === 'string' && requestToken &&
+        getToken() === requestToken && isTokenScopedToAccount(deniedAccountId)) {
+      if (data?.code === 'account_access_denied') recoverRejectedAccess(requestToken, deniedAccountId);
+      if (data.code === 'insufficient_bundle') {
+        const membership = getTokenClaims(requestToken)?.memberships?.find(member => member.account_id === deniedAccountId);
+        const deniedBundle = membership?.bundles?.find(bundle => bundle === data.details.required_bundle);
+        if (deniedBundle) recoverRejectedAccess(requestToken, deniedAccountId, deniedBundle);
+      }
     }
     const message = typeof data?.error === 'string' && data.error.length < 200
       ? data.error
@@ -1293,9 +1227,10 @@ export async function handleResponse(res: Response, requestToken?: string | null
   // Adopt any sliding-refresh token the server stapled onto the response
   // (currently /api/auth/me does this). Keeps the client JWT fresh without
   // an extra round-trip.
-  if (requestToken && getToken() === requestToken && data && typeof data === 'object' && typeof data.refreshed_token === 'string') {
+  if (requestToken && getToken() === requestToken && data && typeof data === 'object' &&
+      typeof data.refreshed_token === 'string' && !keepsRejectedAccess(requestToken, data.refreshed_token)) {
     try {
-      setToken(data.refreshed_token);
+      setToken(data.refreshed_token, true);
       hydrateAccountStateFromToken();
     } catch { /* ignore */ }
   }
@@ -1337,7 +1272,9 @@ function authHeadersFor(body: BodyInit | null | undefined, additional?: HeadersI
 }
 
 async function authenticatedResponse(url: string, init: ApiRequestInit = {}): Promise<Response> {
-  const opts: ApiRequestInit = { ...init, headers: authHeadersFor(init.body, init.headers) };
+  const requestToken = getToken();
+  const headers = authHeadersFor(init.body, init.headers);
+  const opts: ApiRequestInit = { ...init, headers };
   const res = await fetchWithTimeout(url, opts);
 
   if (res.status === 401 && hasToken()) {
@@ -1354,7 +1291,7 @@ async function authenticatedResponse(url: string, init: ApiRequestInit = {}): Pr
     // bug, not an expired session. Refreshing would be pointless and could
     // falsely fire SESSION_EXPIRED.
     if (reason !== 'auth_no_token') {
-      if (init.expectedAuth && !matchesExpectedAuth(init.expectedAuth)) {
+      if (getToken() !== requestToken || (init.expectedAuth && !matchesExpectedAuth(init.expectedAuth))) {
         throw new Error('The signed-in person changed before this request could be retried.');
       }
       const refreshResult = await ensureTokenRefreshed();
@@ -1363,16 +1300,23 @@ async function authenticatedResponse(url: string, init: ApiRequestInit = {}): Pr
           throw new Error('The signed-in person changed before this request could be retried.');
         }
         // New token stored, retry ONCE with fresh auth headers.
-        // The second call goes straight to handleResponse; there is no further
-        // retry, and a 401 on it is thrown as an ordinary ApiError.
-        // The refresh route has just vouched for this session, so a 401 on the
-        // retry is this route refusing this request (a page that needs another
-        // kind of account, a passing database hiccup), never a dead session.
-        // Signing the person out here is what kept logging Adrian out of the
-        // site (2026-12-14): handleResponse surfaces the refusal instead.
-        return fetchWithTimeout(url, { ...init, headers: authHeadersFor(init.body, init.headers) });
+        // Only the refresh endpoint can revoke the session. A route may refuse a valid login.
+        const retryToken = getToken();
+        const retryHeaders = authHeadersFor(init.body, init.headers);
+        if (getTokenClaims(requestToken)?.sub !== getTokenClaims(retryToken)?.sub ||
+            headers['x-teajia-account'] !== retryHeaders['x-teajia-account']) {
+          throw new DOMException('The active session changed before this request could be retried.', 'AbortError');
+        }
+        const retryRes = await fetchWithTimeout(url, { ...init, headers: retryHeaders });
+        if (retryRes.status === 401) {
+          if (getToken() !== retryToken) throw new DOMException('The active session changed.', 'AbortError');
+          const refusal = await retryRes.json().catch(() => null);
+          throw new ApiError(refusal?.error || 'Access denied', 401, refusal);
+        }
+        retriedResponseToken.set(retryRes, retryToken);
+        return retryRes;
       }
-      if (refreshResult === 'rejected') {
+      if (refreshResult === 'rejected' && getToken() === requestToken) {
         clearToken();
         window.dispatchEvent(new CustomEvent(SESSION_EXPIRED_EVENT));
       }
@@ -1545,8 +1489,7 @@ function b64decodeUtf8(b64: string): string {
   return new TextDecoder().decode(bytes);
 }
 
-export function getTokenClaims(): TokenClaims | null {
-  const token = getToken();
+export function getTokenClaims(token = getToken()): TokenClaims | null {
   if (!token) return null;
   try {
     const [, payload] = token.split('.');
@@ -1569,7 +1512,7 @@ function matchesExpectedAuth(scope: NonNullable<ApiRequestInit['expectedAuth']>)
   if (scope.accountId) return isTokenScopedToAccount(scope.accountId, scope.userId);
   const claims = getTokenClaims();
   return Boolean(claims?.sub === scope.userId && !claims.active_account_id &&
-    useAppStore.getState().activeAccountId === null);
+    (scope.allowUnselectedAccount || useAppStore.getState().activeAccountId === null));
 }
 
 /**
@@ -1577,26 +1520,32 @@ function matchesExpectedAuth(scope: NonNullable<ApiRequestInit['expectedAuth']>)
  * Safe to call multiple times. Returns the parsed claims (or null).
  */
 export function hydrateAccountStateFromToken(): TokenClaims | null {
-  const claims = getTokenClaims();
+  const token = getToken();
+  const claims = getTokenClaims(token);
   if (!claims) return null;
+  const rejection = rejectedAccess?.token === token ? rejectedAccess : null;
   try {
     const store = useAppStore.getState();
     const rawMemberships = Array.isArray(claims.memberships) ? claims.memberships : [];
     // Normalize: older JWTs may contain 'name' instead of 'account_name'
-    const memberships = rawMemberships.map((m: any) => ({
+    const memberships = removeRejectedAccess(rawMemberships, rejection).map((m: any) => ({
       ...m,
       account_name: m.account_name || m.name || '',
     }));
+    const guestFavorites = store.activeUserId === null && store.activeAccountId === null ? store.favoriteTeas : [];
     store.setActiveUserId(claims.sub);
     store.setMemberships(memberships);
     store.setPlatformRole(claims.platform_role ?? null);
-    if (claims.active_account_id) {
+    if (rejection && !rejection.bundles) {
+      store.setActiveAccountId(null);
+    } else if (claims.active_account_id) {
       store.setActiveAccountId(claims.active_account_id);
     } else if (memberships.length === 1) {
       store.setActiveAccountId(memberships[0].account_id);
     } else if (memberships.length === 0) {
       store.setActiveAccountId(null);
     }
+    for (const id of guestFavorites) store.setFavoriteTea(id, true);
   } catch { /* ignore */ }
   return claims;
 }
@@ -2074,7 +2023,7 @@ export const api = {
         body: JSON.stringify(data),
       });
     },
-    updateItems: async (id: string, data: { lineItems?: { product_id?: string | null; custom_name?: string | null; quantity: number; price_at_sale: number }[]; shipping_cost_usd?: number; customer_name?: string; notes?: string; discount_percent?: number }) => {
+    updateItems: async (id: string, data: { lineItems?: { previous_line_id?: string; product_id?: string | null; custom_name?: string | null; quantity: number; price_at_sale: number }[]; shipping_cost_usd?: number; customer_name?: string; notes?: string; discount_percent?: number }) => {
       return authedFetch(`${API_URL}/api/invoices/${id}/items`, {
         method: 'PUT',
         body: JSON.stringify(data),
@@ -2998,7 +2947,7 @@ export const api = {
       return handleResponse(res);
     },
     findByAccount: async (slug: string) => {
-      const token = localStorage.getItem('teajia_token') || sessionStorage.getItem('teajia_token');
+      const token = localStorage.getItem(AUTH_TOKEN_STORAGE_KEY) || sessionStorage.getItem(AUTH_TOKEN_STORAGE_KEY);
       const res = await fetchWithTimeout(`${API_URL}/api/events/${slug}/find-rsvp`, {
         method: 'POST',
         headers: {
@@ -3142,10 +3091,11 @@ export const api = {
   compass: {
     saveEncounter: (id: string, payload: { entry: CompassWrite; notes: Record<string, unknown>[]; sessions: Record<string, unknown>[]; changes?: Record<string, unknown> }, options: ApiBackgroundOptions = {}): Promise<{ syncedIds: string[]; noteIds: string[]; sessionIds: string[] }> =>
       authedFetch(`${API_URL}/api/compass/entries/${encodeURIComponent(id)}/save`, { ...options, method: 'POST', body: JSON.stringify(payload), retryTimeouts: true }),
-    listReceiptProposals: async (params: { status?: 'pending' | 'accepted' | 'rejected'; compass_entry_id?: string } = {}): Promise<{ proposals: CurateReceiptProposal[] }> => {
+    listReceiptProposals: async (params: { status?: 'pending' | 'accepted' | 'rejected' | 'all'; compass_entry_id?: string; idempotency_key?: string } = {}): Promise<{ proposals: CurateReceiptProposal[] }> => {
       const query = new URLSearchParams();
       if (params.status) query.set('status', params.status);
       if (params.compass_entry_id) query.set('compass_entry_id', params.compass_entry_id);
+      if (params.idempotency_key) query.set('idempotency_key', params.idempotency_key);
       const result = await authedFetch(`${API_URL}/api/curate/receipt-proposals?${query}`);
       return { proposals: Array.isArray(result) ? result : result.pending ?? result.proposals ?? [] };
     },
@@ -3394,19 +3344,24 @@ export const api = {
       source: 'whatsapp' | 'email' | 'copy' | 'website';
       /** Launch 1: the session thank-you this order began from (src/lib/orderVia.ts). */
       via?: string;
-    }): Promise<{ id: string; ref_number: string; tracking_token: string; source: string; success: true; invoice_id?: string; invoice_number?: string; idempotent?: true; email_sent?: boolean; shipping_quote_requested?: boolean; shipping_quote?: { packed_grams: number; shipping_usd: number }; checkout_payment_deadline?: string; pickup_payment_deadline?: string; shipping_checkout?: { packed_grams: number; shipping_usd: number; payment_deadline: string }; invoice_items?: import('./orderTrackingDomain').AgreedOrderItem[]; total_estimate_usd?: number }> => {
+    }, expectedUserId?: string | null): Promise<{ id: string; ref_number: string; tracking_token: string; source: string; success: true; invoice_id?: string; invoice_number?: string; idempotent?: true; email_sent?: boolean; shipping_quote_requested?: boolean; shipping_quote?: { packed_grams: number; shipping_usd: number }; checkout_payment_deadline?: string; pickup_payment_deadline?: string; shipping_checkout?: { packed_grams: number; shipping_usd: number; payment_deadline: string }; invoice_items?: import('./orderTrackingDomain').AgreedOrderItem[]; total_estimate_usd?: number }> => {
+      const token = getToken();
+      if (expectedUserId !== undefined && (getTokenClaims(token)?.sub ?? null) !== expectedUserId) {
+        throw new Error('The signed-in person changed before this order could be sent.');
+      }
+      const accountId = useAppStore.getState().activeAccountId;
       const res = await fetchWithTimeout(`${API_URL}/api/inquiries`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', ...(getToken() ? { Authorization: `Bearer ${getToken()}` } : {}) },
+        headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
         body: JSON.stringify(data),
       });
       if (!res.ok) {
         const error = await res.json().catch(() => null) as { error?: string } | null;
-        if (res.status === 429) throw new Error('Too many tries in a short time. Your basket is still here. Wait a minute, then send it again.');
-        throw new Error(error?.error || 'Your order request could not be saved. Please try again.');
+        if (res.status === 429) throw new ApiError('Too many tries in a short time. Your basket is still here. Wait a minute, then send it again.', res.status);
+        throw new ApiError(error?.error || 'Your order request could not be saved. Please try again.', res.status);
       }
       const saved = await res.json();
-      notifyCommerceChanged(useAppStore.getState().activeAccountId);
+      notifyCommerceChanged(accountId);
       return saved;
     },
 
@@ -3459,22 +3414,22 @@ export const api = {
       });
       if (!res.ok) {
         const error = await res.json().catch(() => null) as { error?: string } | null;
-        throw new Error(error?.error || 'That could not be sent. Please try again.');
+        throw new ApiError(error?.error || 'That could not be sent. Please try again.', res.status, error ?? undefined);
       }
       return res.json();
     },
   },
 
   favorites: {
-    get: async (): Promise<{ favorites: string[] }> => {
-      return authedFetch(`${API_URL}/api/user/favorites`)
-    },
-    put: async (favorites: string[]): Promise<{ ok: boolean }> => {
-      return authedFetch(`${API_URL}/api/user/favorites`, {
+    get: (expectedAuth: FavoriteScope, signal: AbortSignal): Promise<{ favorites: string[] }> =>
+      authedFetch(`${API_URL}/api/user/favorites`, { expectedAuth, signal, background: true }),
+    set: (id: string, saved: boolean, expectedAuth: FavoriteScope, signal: AbortSignal): Promise<{ ok: boolean }> =>
+      authedFetch(`${API_URL}/api/user/favorites/${encodeURIComponent(id)}`, {
         method: 'PUT',
-        body: JSON.stringify({ favorites }),
-      });
-    },
+        body: JSON.stringify({ saved }),
+        expectedAuth,
+        signal,
+      }),
   },
 
   // ── Samples ──
@@ -3482,7 +3437,7 @@ export const api = {
     // Public: get a single sample (source info stripped for non-admin)
     get: async (id: string) => {
       const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-      const token = typeof localStorage !== 'undefined' && localStorage.getItem('teajia_token');
+      const token = typeof localStorage !== 'undefined' && localStorage.getItem(AUTH_TOKEN_STORAGE_KEY);
       if (token) headers['Authorization'] = `Bearer ${token}`;
       const res = await fetchWithTimeout(`${API_URL}/api/samples/${id}`, { headers });
       return handleResponse(res);
@@ -3490,7 +3445,7 @@ export const api = {
     // Public: get all samples in a set
     getSet: async (setId: string) => {
       const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-      const token = typeof localStorage !== 'undefined' && localStorage.getItem('teajia_token');
+      const token = typeof localStorage !== 'undefined' && localStorage.getItem(AUTH_TOKEN_STORAGE_KEY);
       if (token) headers['Authorization'] = `Bearer ${token}`;
       const res = await fetchWithTimeout(`${API_URL}/api/samples/set/${setId}`, { headers });
       return handleResponse(res);
@@ -3502,7 +3457,7 @@ export const api = {
       options: ApiBackgroundOptions = {},
     ): Promise<SampleTastingApiRow> => {
       const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-      const token = typeof localStorage !== 'undefined' && localStorage.getItem('teajia_token');
+      const token = typeof localStorage !== 'undefined' && localStorage.getItem(AUTH_TOKEN_STORAGE_KEY);
       if (token) headers['Authorization'] = `Bearer ${token}`;
       const res = await fetchWithTimeout(`${API_URL}/api/samples/${sampleId}/tastings`, {
         ...options,
@@ -3738,8 +3693,11 @@ export const api = {
   // Returns PUBLIC_FIELDS products from the platform-owner account. Used by
   // the colophon components on public content pages.
   publicXref: {
-    articles: async (articleId: string) => {
-      const res = await fetchWithTimeout(`${API_URL}/api/public/xref/articles/${encodeURIComponent(articleId)}/products`);
+    articles: async (articleId: string, signal?: AbortSignal) => {
+      // The cross-reference endpoint has a public cache. A fresh address
+      // verifies the current links even when a formerly public tea was removed.
+      const url = editorialRequestUrl(`${API_URL}/api/public/xref/articles/${encodeURIComponent(articleId)}/products`, true);
+      const res = await fetchWithTimeout(url, { cache: 'no-store', signal });
       if (!res.ok) return [];
       return handleResponse(res);
     },
@@ -3765,11 +3723,25 @@ export const api = {
       return authedFetch(`${API_URL}/api/accounts/me`)
     },
     switch: async (accountId: string): Promise<{ token: string }> => {
+      const sessionToken = getToken();
+      const actor = getTokenClaims(sessionToken);
+      if (!sessionToken || !actor) throw new ApiError('Sign in to switch tables', 401);
+      const revision = authSessionRevision;
+      const switchId = ++latestAccountSwitch;
+      const expectedAuth = { userId: actor.sub, accountId: actor.active_account_id ?? null, allowUnselectedAccount: true };
+      const isCurrent = () => revision === authSessionRevision && switchId === latestAccountSwitch && matchesExpectedAuth(expectedAuth);
       const data = await authedFetch(`${API_URL}/api/accounts/switch`, {
         method: 'POST',
         body: JSON.stringify({ account_id: accountId }),
+        expectedAuth,
+      }).catch(error => {
+        if (!isCurrent()) throw new DOMException('The active session changed during the table switch', 'AbortError');
+        throw error;
       });
-      if (data?.token) setToken(data.token);
+      if (!isCurrent()) throw new DOMException('The active session changed during the table switch', 'AbortError');
+      if (typeof data?.token !== 'string') throw new Error('The table switch did not return a session');
+      if (keepsRejectedAccess(sessionToken, data.token)) throw new DOMException('The table is no longer available', 'AbortError');
+      setToken(data.token);
       return data;
     },
     get: async (id: string): Promise<Account> => {
@@ -4064,7 +4036,7 @@ export const api = {
     /** POST /api/wholesale/orders, buyer creates a draft. */
     createOrder: async (
       body: import('../types').WholesaleOrderCreateBody,
-    ): Promise<{ order_id: string }> => {
+    ): Promise<{ order_id: string; updated_at: string }> => {
       return authedFetch(`${API_URL}/api/wholesale/orders`, {
         method: 'POST',
         body: JSON.stringify(body),
@@ -4090,7 +4062,7 @@ export const api = {
     updateOrder: async (
       orderId: string,
       patch: import('../types').WholesaleOrderUpdateBody,
-    ): Promise<{ ok: true }> => {
+    ): Promise<{ ok: true; updated_at: string }> => {
       return authedFetch(`${API_URL}/api/wholesale/orders/${orderId}`, {
         method: 'PUT',
         body: JSON.stringify(patch),
@@ -4634,6 +4606,9 @@ export const api = {
     journey: async () => {
       return authedFetch(`${API_URL}/api/me/journey`);
     },
+    sitTeas: async () => {
+      return authedFetch(`${API_URL}/api/me/journey?view=sit-teas`);
+    },
     orders: async (): Promise<{
       orders: Array<{
         id: string;
@@ -4650,14 +4625,14 @@ export const api = {
         refund_due_usd?: number;
       }>;
     }> => {
-      const res = await fetchWithTimeout(`${API_URL}/api/me/orders`, { headers: authHeaders() });
+      const res = await fetchWithTimeout(`${API_URL}/api/me/orders`, { headers: authHeaders(), cache: 'no-store' });
       return handleResponse(res);
     },
     order: async (id: string): Promise<CustomerOrderDetail & {
       payment: InvoicePayment | null;
       journey: OrderJourney | null;
     }> => {
-      const res = await fetchWithTimeout(`${API_URL}/api/me/orders/${encodeURIComponent(id)}`, { headers: authHeaders() });
+      const res = await fetchWithTimeout(`${API_URL}/api/me/orders/${encodeURIComponent(id)}`, { headers: authHeaders(), cache: 'no-store' });
       return handleResponse(res);
     },
     /** Launch 1: put one tea line of this paid order into the buyer's Tea Chest. Same row on a repeat. */
@@ -5214,8 +5189,9 @@ export const api = {
     listAdminContributors: async (): Promise<{ contributors: AdminContributor[] }> => {
       return authedFetch(`${API_URL}/api/admin/contributors`)
     },
-    listContributorOptions: async (): Promise<{ contributors: ContributorOption[] }> => {
-      return authedFetch(`${API_URL}/api/admin/contributor-options`)
+    listContributorOptions: async (expectedAuth?: ArticleEditorScope): Promise<{ contributors: ContributorOption[] }> => {
+      const url = `${API_URL}/api/admin/contributor-options`;
+      return authedFetch(expectedAuth ? editorialRequestUrl(url) : url, articleEditorRequest(expectedAuth));
     },
     createContributor: async (data: ContributorWrite): Promise<{ contributor: AdminContributor }> => {
       return authedFetch(`${API_URL}/api/admin/contributors`, {

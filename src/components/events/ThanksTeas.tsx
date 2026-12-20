@@ -24,13 +24,13 @@ export function ThanksTeas({ teas, served, thanksRef, onAddToCart }: {
     <section aria-labelledby="after-sit-teas" className="border-t border-tea-border pt-3">
       <h2 id="after-sit-teas" className={TYPOGRAPHY_CLASSES.h2}>Teas served</h2>
       {served?.length ? (
-        <SessionTeas teas={served} onAddToCart={onAddToCart} onOpenTea={() => rememberOrderVia(thanksRef)} />
+        <SessionTeas privateRecap teas={served} onAddToCart={onAddToCart} onOpenTea={() => rememberOrderVia(thanksRef)} />
       ) : (
         <ul className={`${TYPOGRAPHY_CLASSES.body} mt-2 grid gap-1`}>
           {teas.map(tea => (
             <li key={tea.id} className="min-w-0 break-words">
               {tea.path ? (
-                <Link className={TYPOGRAPHY_CLASSES.link} to={withOrderVia(tea.path, thanksRef)}
+                <Link className={TYPOGRAPHY_CLASSES.link} to={withOrderVia(tea.path, thanksRef)} state={{ fromSit: true }}
                   onClick={() => rememberOrderVia(thanksRef)}>{tea.name}</Link>
               ) : tea.name}
             </li>

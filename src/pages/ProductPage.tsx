@@ -98,7 +98,12 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
   const { id: routeParam } = useParams<{ id: string }>();
   const routeKey = link?.productKey ?? routeParam;
   const navigate = useNavigate();
-  const backToBuyerOrder = useLocation().state?.backToBuyerOrder === true;
+  const { state } = useLocation();
+  const backToBuyerOrder = state?.backToBuyerOrder === true || state?.fromReceipt === true;
+  // The preceding history entry holds the private sit or receipt details.
+  const backText = link ? undefined
+    : state?.fromSit === true ? 'Back to sit'
+    : state?.fromReceipt === true ? 'Back to receipt' : backToBuyerOrder ? 'Back' : undefined;
   const [searchParams, setSearchParams] = useSearchParams();
   const persistedStoreSlug = useAppStore(state => state.shopStoreSlug);
   const requestedStoreSlug = searchParams.get('store')?.trim();
@@ -126,7 +131,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
   const checkingSeller = scopedListing && !linkedProduct.isFetchedAfterMount && !linkedProduct.isError;
   // A tea the person bought says so on top of its page, and a private one the
   // shop does not list still opens from what their order carries.
-  const { byId: boughtById } = useMyBoughtTeas();
+  const { byId: boughtById, isLoading: isBoughtLoading } = useMyBoughtTeas();
   const boughtRecord = !link && routeKey ? boughtById.get(routeKey) : undefined;
   const boughtFallback = boughtRecord && (boughtRecord.shop_slug ?? DEFAULT_PUBLIC_STORE_SLUG) === activeStore ? boughtRecord : undefined;
   const sellerListing = sellerScopedLink && linkedProduct.isFetchedAfterMount && !linkedProduct.isError
@@ -140,7 +145,17 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
     ? (linkListing ?? link.fallbackItem)
     : browseItem ?? (checkingSeller ? null : publicListing ?? privatePurchase);
   const bought = item ? boughtById.get(item.id) : undefined;
-  const yoursLine = link ? link.yoursLine : bought ? boughtTopLine(bought) : undefined;
+  const yoursLine = link ? link.yoursLine : state?.fromSit ? 'Poured at this sit' : bought ? boughtTopLine(bought) : undefined;
+  const sitTeas: string[] = state?.fromSit && Array.isArray(state.sitTeas)
+    ? state.sitTeas.filter((path: unknown) => typeof path === 'string' && path.startsWith('/shop/product/')) : [];
+  const sitPosition = sitTeas.findIndex(path => path.split('?')[0] === window.location.pathname &&
+    new URLSearchParams(path.split('?')[1]).get('store') === searchParams.get('store'));
+  const visitSitTea = (index: number) => navigate(sitTeas[index], { replace: true, state });
+  const sitNav = sitPosition < 0 ? undefined : {
+    index: sitPosition + 1, count: sitTeas.length,
+    onPrev: sitPosition > 0 ? () => visitSitTea(sitPosition - 1) : undefined,
+    onNext: sitPosition + 1 < sitTeas.length ? () => visitSitTea(sitPosition + 1) : undefined,
+  };
   const productStore = useQuery({
     queryKey: ['storefront', 'store', activeStore],
     queryFn: () => fetchStore(activeStore),
@@ -221,10 +236,10 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
     if (!wantsTasting || !isAuthenticated || item?.category !== 'tea') return;
     const next = new URLSearchParams(searchParams);
     next.delete('taste');
-    setSearchParams(next, { replace: true });
+    setSearchParams(next, { replace: true, state });
     setTastingOpensOnNotes(true);
     setTastingItem(item);
-  }, [wantsTasting, isAuthenticated, item, searchParams, setSearchParams]);
+  }, [wantsTasting, isAuthenticated, item, searchParams, setSearchParams, state]);
 
   // Tasting-term cross-reference: send the reader into the filtered shop.
   const handleTermClick = useCallback((termId: string, categoryId: string) => {
@@ -257,7 +272,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
     else if (routeKey) void linkedProduct.refetch();
   };
 
-  if (!item && (checkingSeller || linkedProduct.isLoading)) {
+  if (!item && (checkingSeller || linkedProduct.isLoading || (!link && Boolean(routeKey) && isBoughtLoading))) {
     return (
       <TeaOutline />
     );
@@ -287,8 +302,8 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
         <p className="text-sm text-tea-text-sec mb-8 max-w-md">
           This product could not be found. It may have been removed or the link may be incorrect.
         </p>
-        {backToBuyerOrder
-          ? <button type="button" className="btn-primary btn-primary-lg tap-target" onClick={() => navigate(-1)}>Back</button>
+        {backText
+          ? <button type="button" onClick={() => navigate(-1)} className="btn-primary btn-lg">{backText}</button>
           : <Link to={shopHref} className="btn-primary btn-primary-lg">Back to Shop</Link>}
       </div>
     );
@@ -522,9 +537,10 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
       <ProductDetailPageContext.Provider value={{
         shopHref: sellerStore ? `/store/${encodeURIComponent(sellerStore.slug)}` : shopHref,
         shopName: sellerStore?.name, crumbType: sellerStore ? null : crumbType, selectedBy, onCartClick, cartItemCount,
-        onBack: link?.onBack ?? (backToBuyerOrder ? () => navigate(-1) : undefined),
+        onBack: link?.onBack ?? (backText ? () => navigate(-1) : undefined),
+        backText,
         underNav: yoursLine
-          ? <YoursStrip line={yoursLine} note={link?.yoursNote?.text} noteBy={link?.yoursNote?.by} nav={link?.yoursNav} />
+          ? <YoursStrip line={yoursLine} note={link?.yoursNote?.text} noteBy={link?.yoursNote?.by} nav={link?.yoursNav ?? sitNav} />
           : link?.top,
       }}>
         <ProductDetailContent

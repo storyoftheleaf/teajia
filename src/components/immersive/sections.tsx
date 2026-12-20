@@ -1,5 +1,6 @@
 // src/components/immersive/sections.tsx
 import React, { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import type { ArticleBlock } from '../../types';
 import { ScrollHighlightText } from './ScrollHighlightText';
 import type { TermSegment } from '../../lib/glossaryTerms';
@@ -45,8 +46,8 @@ export function CoverSection({ title, subtitle, image, kicker, variant, mark }: 
         style={{ background: 'radial-gradient(circle at 50% 30%, #2c2924, var(--tea-bg))' }}
       >
         {mark && <div className="font-display text-tea-gold leading-none text-ui-34 md:text-[44px] mb-8 opacity-90">{mark}</div>}
-        <h1 className="font-display text-tea-text leading-none text-[56px] md:text-[80px]">{title}</h1>
-        {subtitle && <p className="font-sans text-tea-text-dim tracking-[0.2em] uppercase text-ui-12 mt-6">{subtitle}</p>}
+        <h1 className="max-w-full break-words font-display text-tea-text leading-none text-[56px] md:text-[80px]">{title}</h1>
+        {subtitle && <p className="max-w-full break-words font-sans text-tea-text-dim tracking-[0.2em] uppercase text-ui-12 mt-6">{subtitle}</p>}
       </section>
     );
   }
@@ -65,10 +66,10 @@ export function CoverSection({ title, subtitle, image, kicker, variant, mark }: 
             {kicker}
           </span>
         )}
-        <h1 className="font-display font-semibold text-tea-text leading-[0.94] text-[52px] md:text-[88px]">
+        <h1 className="break-words font-display font-semibold text-tea-text leading-[0.94] text-[52px] md:text-[88px]">
           {title}
         </h1>
-        {subtitle && <p className="font-body text-tea-text-sec mt-4 text-ui-16 md:text-ui-20 max-w-[640px]">{subtitle}</p>}
+        {subtitle && <p className="break-words font-body text-tea-text-sec mt-4 text-ui-16 md:text-ui-20 max-w-[640px]">{subtitle}</p>}
       </div>
     </section>
   );
@@ -179,9 +180,10 @@ export function SectionHeading({ text, effect }: { text: string; effect?: TextEf
 // "Quoted in" row can land on the passage rather than the top of the piece.
 export function PullQuote({ text, attribution, id, segments }: { text: string; attribution?: string; id?: string; segments?: TermSegment[] }) {
   return (
-    <section id={id} className="py-24 md:py-32 text-center px-6 scroll-mt-16">
+    <section className="py-24 md:py-32 text-center px-6">
       <Reveal>
-        <blockquote className="font-display font-medium italic text-tea-gold-lt leading-[1.18] text-ui-32 md:text-[46px] max-w-[760px] mx-auto">
+        <blockquote id={id} tabIndex={id ? -1 : undefined}
+          className="scroll-mt-16 font-display font-medium italic text-tea-gold-lt leading-[1.18] text-ui-32 md:text-[46px] max-w-[760px] mx-auto">
           {segments ? renderSegments(segments) : text}
         </blockquote>
         {attribution && (
@@ -233,12 +235,12 @@ function ImageCaption({ caption }: { caption?: string }) {
 // Full-bleed image with a slow ken-burns drift. Truly edge-to-edge on every
 // width; a quiet scrim keeps any future caption legible. Continuous CSS
 // animation (transform only), disabled under reduced-motion.
-export function FullBleedImage({ url, caption }: { url?: string; caption?: string }) {
+export function FullBleedImage({ url, alt, caption }: { url?: string; alt?: string; caption?: string }) {
   if (!url) return null;
   return (
     <figure className="my-16 md:my-24">
       <div className="relative w-full h-[62vh] md:h-[82vh] overflow-hidden">
-        <img src={url} alt={caption ?? ''} className="immersive-kenburns absolute inset-0 w-full h-full object-cover" />
+        <img src={url} alt={alt ?? caption ?? ''} className="immersive-kenburns absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse at 50% 50%, transparent 62%, rgba(24,19,14,.28))' }} />
       </div>
       <ImageCaption caption={caption} />
@@ -246,16 +248,37 @@ export function FullBleedImage({ url, caption }: { url?: string; caption?: strin
   );
 }
 
+const READER_PHOTO_LIMIT = 96;
+const readerPhotoSizes = new Map<string, { width: number; height: number }>();
+
+function FlowPhoto({ url, alt, className, rememberSize }: {
+  url: string; alt: string; className: string; rememberSize?: boolean;
+}) {
+  const size = rememberSize ? readerPhotoSizes.get(url) : undefined;
+  const onLoad = rememberSize ? (event: React.SyntheticEvent<HTMLImageElement>) => {
+    const { naturalWidth, naturalHeight } = event.currentTarget;
+    if (!naturalWidth || !naturalHeight) return;
+    // Reserve known image space on Back, even if the bytes are fetched again.
+    readerPhotoSizes.delete(url);
+    readerPhotoSizes.set(url, { width: naturalWidth, height: naturalHeight });
+    if (readerPhotoSizes.size > READER_PHOTO_LIMIT) {
+      const oldest = readerPhotoSizes.keys().next().value;
+      if (oldest !== undefined) readerPhotoSizes.delete(oldest);
+    }
+  } : undefined;
+  return <img src={url} alt={alt} className={className} width={size?.width} height={size?.height} onLoad={onLoad} />;
+}
+
 // Inline image: sits inside the reading flow at the prose measure, captioned,
 // the read continues after it. Reveal-wrapped (fade-up on enter).
-export function InlineImage({ url, caption }: { url?: string; caption?: string }) {
+export function InlineImage({ url, alt, caption, rememberSize }: { url?: string; alt?: string; caption?: string; rememberSize?: boolean }) {
   if (!url) return null;
   return (
     <section className="py-10 md:py-14">
       <div className="px-6 md:px-0 mx-auto max-w-[680px]">
         <Reveal>
           <figure>
-            <img src={url} alt={caption ?? ''} className="w-full rounded-xl object-cover" />
+            <FlowPhoto url={url} alt={alt ?? caption ?? ''} className="h-auto w-full rounded-xl object-cover" rememberSize={rememberSize} />
             {caption && <figcaption className="font-sans text-ui-12 tracking-[0.04em] text-tea-text-dim mt-3">{caption}</figcaption>}
           </figure>
         </Reveal>
@@ -265,32 +288,32 @@ export function InlineImage({ url, caption }: { url?: string; caption?: string }
 }
 
 // Split diptych: two images side by side on wide screens, stacked on phone.
-export function SplitDiptych({ images, caption }: { images?: string[]; caption?: string }) {
+export function SplitDiptych({ images, alt, caption }: { images?: string[]; alt?: string; caption?: string }) {
   const imgs = (images ?? []).slice(0, 2);
   if (imgs.length === 0) return null;
   return (
-    <section className="py-12 md:py-20">
+    <figure className="py-12 md:py-20">
       <Reveal>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 px-4 md:px-8">
+        <div role={alt ? "img" : undefined} aria-label={alt} className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4 px-4 md:px-8">
           {imgs.map((src, i) => (
             <img key={i} src={src} alt="" className="w-full h-[50vh] md:h-[64vh] object-cover rounded-xl" />
           ))}
         </div>
       </Reveal>
       <ImageCaption caption={caption} />
-    </section>
+    </figure>
   );
 }
 
 // Horizontal swipe gallery: snap-scroll row of plates. Phone swipes one at a
 // time; desktop shows more per view. CSS scroll-snap (no JS).
-export function SwipeGallery({ images, caption }: { images?: string[]; caption?: string }) {
+export function SwipeGallery({ images, alt, caption }: { images?: string[]; alt?: string; caption?: string }) {
   const imgs = images ?? [];
   if (imgs.length === 0) return null;
   return (
-    <section className="py-12 md:py-20">
+    <figure className="py-12 md:py-20">
       <Reveal>
-        <div className="immersive-gallery flex gap-3 md:gap-4 overflow-x-auto px-6 md:px-12 pb-2">
+        <div role={alt ? "img" : undefined} aria-label={alt} className="immersive-gallery flex gap-3 md:gap-4 overflow-x-auto px-6 md:px-12 pb-2">
           {imgs.map((src, i) => (
             <img
               key={i}
@@ -302,20 +325,20 @@ export function SwipeGallery({ images, caption }: { images?: string[]; caption?:
         </div>
       </Reveal>
       <ImageCaption caption={caption} />
-    </section>
+    </figure>
   );
 }
 
 // Book plate: a single image treated like a fine-press plate. Quiet duotone,
 // generous mat, a hairline frame. The plate sits centered, contemplative.
-export function BookPlate({ url, caption }: { url?: string; caption?: string }) {
+export function BookPlate({ url, alt, caption, rememberSize }: { url?: string; alt?: string; caption?: string; rememberSize?: boolean }) {
   if (!url) return null;
   return (
     <section className="py-16 md:py-28 px-6">
       <Reveal>
         <figure className="mx-auto max-w-[560px]">
           <div className="border border-tea-border p-3 md:p-4" style={{ background: 'var(--tea-bg)' }}>
-            <img src={url} alt={caption ?? ''} className="immersive-bookplate-img w-full object-cover" />
+            <FlowPhoto url={url} alt={alt ?? caption ?? ''} className="immersive-bookplate-img h-auto w-full object-cover" rememberSize={rememberSize} />
           </div>
           {caption && (
             <figcaption className="font-display italic text-tea-text-dim text-ui-15 mt-5 text-center">{caption}</figcaption>
@@ -328,11 +351,11 @@ export function BookPlate({ url, caption }: { url?: string; caption?: string }) 
 
 // Pinned hero: a tall section where the image is held (sticky) while a headline
 // scrolls across it, then releases. Pure CSS sticky + scrim; no scroll JS.
-export function PinnedHero({ url, title, kicker }: { url?: string; title: string; kicker?: string }) {
+export function PinnedHero({ url, alt, title, kicker }: { url?: string; alt?: string; title: string; kicker?: string }) {
   return (
     <section className="relative" style={{ height: '210vh' }}>
       <div className="sticky top-0 h-[100dvh] overflow-hidden">
-        {url && <img src={url} alt="" className="immersive-pinned-img absolute inset-0 w-full h-full object-cover" />}
+        {url && <img src={url} alt={alt ?? ''} className="immersive-pinned-img absolute inset-0 w-full h-full object-cover" />}
         <div className="absolute inset-0" style={{ background: 'linear-gradient(rgba(20,18,15,.35), rgba(20,18,15,.72))' }} />
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-8">
           {kicker && (
@@ -408,27 +431,29 @@ export function ComparisonSlider({ before, after, beforeLabel, afterLabel, capti
 export function BrewingSteps({ title, steps, ingredients, pairing }: {
   title?: string; steps: string[]; ingredients?: string[]; pairing?: string;
 }) {
+  const method = Array.isArray(steps) ? steps.filter(step => typeof step === 'string') : [];
+  const materials = Array.isArray(ingredients) ? ingredients.filter(ingredient => typeof ingredient === 'string') : [];
   return (
     <section className="py-16 md:py-24">
       <div className="px-6 md:px-0 mx-auto max-w-[680px]">
         <Reveal>
           {title && <h3 className="font-display font-medium text-tea-text leading-[1.1] text-ui-30 md:text-ui-40 mb-8">{title}</h3>}
-          {ingredients && ingredients.length > 0 && (
-            <ul className="mb-10 flex flex-wrap gap-2">
-              {ingredients.map((ing, i) => (
-                <li key={i} className="font-sans text-ui-12 text-tea-text-sec px-3 py-1 rounded-full" style={{ background: 'var(--tea-surface)' }}>{ing}</li>
+          {materials.length > 0 && (
+            <ul aria-label="Ingredients" className="mb-10 flex flex-wrap gap-2">
+              {materials.map((ing, i) => (
+                <li key={i} className="font-sans text-ui-12 text-tea-text-sec px-3 py-1 rounded-full max-w-full [overflow-wrap:anywhere]" style={{ background: 'var(--tea-surface)' }}>{ing}</li>
               ))}
             </ul>
           )}
-          <ol className="space-y-7">
-            {steps.map((s, i) => (
+          {method.length > 0 && <ol aria-label="Steps" className="space-y-7">
+            {method.map((s, i) => (
               <li key={i} className="flex gap-5 items-start">
                 <span className="font-display text-tea-gold leading-none text-ui-30 md:text-[38px] shrink-0 w-10 tabular-nums">{i + 1}</span>
-                <span className="font-body text-tea-text-sec text-ui-17 md:text-ui-20 leading-[1.7] pt-1">{s}</span>
+                <span className="font-body text-tea-text-sec text-ui-17 md:text-ui-20 leading-[1.7] pt-1 min-w-0 [overflow-wrap:anywhere]">{s}</span>
               </li>
             ))}
-          </ol>
-          {pairing && <p className="font-display italic text-tea-text-dim text-ui-16 mt-10">Pairs with {pairing}.</p>}
+          </ol>}
+          {pairing && <p className="font-display italic text-tea-text-dim text-ui-16 mt-10 [overflow-wrap:anywhere]">Pairs with {pairing}.</p>}
         </Reveal>
       </div>
     </section>
@@ -439,8 +464,10 @@ export function BrewingSteps({ title, steps, ingredients, pairing }: {
 // up from the centre and its stroke draws on entering the viewport. Values are
 // 0..5; derived from tasting_notes items (note length is not a score, so the
 // caller passes explicit scores when present, else an even default).
-export function TastingRadar({ axes, caption }: {
-  axes: Array<{ label: string; value: number }>; caption?: string;
+export function TastingRadar({ axes, notes, caption }: {
+  axes: Array<{ label: string; value: number }>;
+  notes?: Array<{ label: string; note: string }>;
+  caption?: string;
 }) {
   const [shown, setShown] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -478,6 +505,16 @@ export function TastingRadar({ axes, caption }: {
         </svg>
         <ImageCaption caption={caption} />
       </div>
+      {notes?.length ? (
+        <dl aria-label="Tasting notes" className="mx-auto max-w-[680px] mt-8 space-y-4">
+          {notes.map(({ label, note }, index) => (
+            <div key={index} className="[overflow-wrap:anywhere]">
+              <dt className="font-display text-ui-20 text-tea-gold-lt">{label}</dt>
+              <dd className="m-0 font-body text-ui-17 leading-relaxed text-tea-text-sec whitespace-pre-wrap">{note}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
     </section>
   );
 }
@@ -494,25 +531,41 @@ export function OriginMap({ locations, caption }: { locations: string[]; caption
     io.observe(el); return () => io.disconnect();
   }, []);
   const W = 600, H = 220, pad = 60;
-  const n = Math.max(locations.length, 2);
-  const xs = locations.map((_, i) => pad + (i * (W - pad * 2)) / (n - 1));
-  const ys = locations.map((_, i) => H / 2 + Math.sin(i * 1.3) * 40);
+  const stops = Array.isArray(locations) ? locations.filter(location => typeof location === 'string') : [];
+  const n = Math.max(stops.length, 2);
+  const labelWidth = Math.min(pad * 2, (W - pad * 2) / (n - 1) - 16);
+  const inlineLabels = stops.every(label => !/[\r\n]/.test(label) && Array.from(label).reduce(
+    (width, character) => width + (/^[\x20-\x7e]$/.test(character) ? 9 : 12), 0,
+  ) <= labelWidth);
+  const showMap = stops.length > 0 && stops.length <= 20;
+  const xs = stops.map((_, i) => pad + (i * (W - pad * 2)) / (n - 1));
+  const ys = stops.map((_, i) => H / 2 + Math.sin(i * 1.3) * 40);
   const d = xs.map((x, i) => `${i === 0 ? 'M' : 'L'} ${x} ${ys[i]}`).join(' ');
   const LEN = 1200;
   return (
     <section className="py-16 md:py-24 px-6">
       <div ref={ref} className="mx-auto max-w-[680px]">
-        <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Origin route">
-          <path d={d} fill="none" stroke="var(--tea-gold)" strokeWidth="1.8" strokeLinecap="round"
+        {showMap && <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Origin route">
+          <path d={d} fill="none" className="motion-reduce:!transition-none" stroke="var(--tea-gold)" strokeWidth="1.8" strokeLinecap="round"
             strokeDasharray={LEN} strokeDashoffset={shown ? 0 : LEN}
             style={{ transition: 'stroke-dashoffset 1.8s cubic-bezier(.16,1,.3,1)' }} />
-          {locations.map((loc, i) => (
-            <g key={i} style={{ opacity: shown ? 1 : 0, transition: `opacity .5s ease ${0.4 + i * 0.25}s` }}>
+          {stops.map((location, i) => (
+            <g key={i} className="motion-reduce:!transition-none" style={{ opacity: shown ? 1 : 0, transition: `opacity .5s ease ${0.4 + i * 0.25}s` }}>
               <circle cx={xs[i]} cy={ys[i]} r="5" fill="var(--tea-bg)" stroke="var(--tea-gold)" strokeWidth="1.6" />
-              <text x={xs[i]} y={ys[i] - 16} textAnchor="middle" fontSize="12" fill="var(--tea-text-dim)" fontFamily="var(--font-sans)">{loc}</text>
+              <text x={xs[i]} y={ys[i] - 16} textAnchor="middle" fontSize="12" fill="var(--tea-text-dim)" fontFamily="var(--font-sans)">{inlineLabels ? location : i + 1}</text>
             </g>
           ))}
-        </svg>
+        </svg>}
+        {stops.length > 0 && (
+          <ol
+            aria-label="Route stops"
+            className={inlineLabels && showMap ? 'sr-only' : 'list-decimal pl-6 space-y-2 font-body text-ui-17 leading-relaxed text-tea-text-sec'}
+          >
+            {stops.map((location, index) => (
+              <li key={index}><span className="whitespace-pre-wrap [overflow-wrap:anywhere]">{location}</span></li>
+            ))}
+          </ol>
+        )}
         <ImageCaption caption={caption} />
       </div>
     </section>
@@ -566,20 +619,28 @@ export function CountUpStat({ value, label, context }: { value: string; label: s
 
 // Product cross-link card: links to a Tea product. Material-flow's reference
 // rule (it links to where the product lives, it does not copy it).
-export function ProductCard({ title, blurb, href, image }: { title: string; blurb?: string; href: string; image?: string }) {
+export function ProductCard({ title, blurb, href, image, internalPath }: {
+  title: string; blurb?: string; href: string; image?: string; internalPath?: string;
+}) {
+  const linkProps = {
+    className: 'group flex items-stretch gap-5 rounded-xl border border-tea-border overflow-hidden bg-tea-surface',
+  };
+  const card = (
+    <>
+      {image && <img src={image} alt="" className="w-28 md:w-40 object-cover shrink-0" />}
+      <div className="py-5 pr-6 flex flex-col justify-center">
+        <span className="font-sans text-ui-10 tracking-[0.2em] uppercase text-tea-gold-lt mb-2">From the shop</span>
+        <h4 className="font-display text-tea-text text-ui-24 md:text-ui-30 leading-tight">{title}</h4>
+        {blurb && <p className="font-body text-tea-text-dim text-ui-15 mt-2">{blurb}</p>}
+        <span className="font-sans text-ui-12 text-tea-gold mt-3">View tea ↗</span>
+      </div>
+    </>
+  );
   return (
     <section className="py-12 md:py-16 px-6">
       <div className="px-0 mx-auto max-w-[680px]">
         <Reveal>
-          <a href={href} className="group flex items-stretch gap-5 rounded-xl border border-tea-border overflow-hidden" style={{ background: 'var(--tea-surface)' }}>
-            {image && <img src={image} alt="" className="w-28 md:w-40 object-cover shrink-0" />}
-            <div className="py-5 pr-6 flex flex-col justify-center">
-              <span className="font-sans text-ui-10 tracking-[0.2em] uppercase text-tea-gold-lt mb-2">From the shop</span>
-              <h4 className="font-display text-tea-text text-ui-24 md:text-ui-30 leading-tight">{title}</h4>
-              {blurb && <p className="font-body text-tea-text-dim text-ui-15 mt-2">{blurb}</p>}
-              <span className="font-sans text-ui-12 text-tea-gold mt-3">View tea ↗</span>
-            </div>
-          </a>
+          {internalPath ? <Link to={internalPath} {...linkProps}>{card}</Link> : <a href={href} {...linkProps}>{card}</a>}
         </Reveal>
       </div>
     </section>
@@ -642,7 +703,7 @@ export function AudioBlock({ src, title }: { src?: string; title?: string }) {
 // outer pill is the share affordance; the inner segment opens the share-card
 // generator (AR.6). `onShare` is provided by the reader page; a plain anchor
 // fallback keeps the preview/editor render harmless when no handler is wired.
-export function Colophon({ lines, onShare }: { lines: string[]; onShare?: () => void }) {
+export function Colophon({ lines, onShare }: { lines: string[]; onShare?: React.MouseEventHandler<HTMLButtonElement> }) {
   const inner = (
     <>
       <span className="font-sans text-ui-12 tracking-[0.14em] uppercase text-tea-text-sec">Share a card</span>
@@ -777,7 +838,9 @@ function normalizeHeadingEffect(e?: TextEffect): TextEffect | undefined {
 // "Share a card" pill opens the share-card generator (AR.6). The editor preview
 // omits it, so the pill is inert there (no modal to open in a preview pane).
 export interface RenderBlockContext {
-  onShare?: () => void;
+  onShare?: React.MouseEventHandler<HTMLButtonElement>;
+  getInternalTeaPath?: (href: string) => string | undefined;
+  rememberPhotoSizes?: boolean;
   /** The article's pull quote and the anchor a creator profile links to
    *  (quote-<contributor id>). The quote block whose text matches gets the id. */
   quoteAnchor?: { text: string; id: string } | null;
@@ -819,21 +882,24 @@ export function renderBlock(block: ArticleBlock, index: number, ctx?: RenderBloc
     // AR.2, image variants map to the visual family.
     case 'image': {
       const src = mediaUrl(block.url ?? block.images?.[0]);
+      const images = block.images?.length ? block.images.map(url => mediaUrl(url)) : src ? [src] : [];
+      const alt = block.description || undefined;
+      const caption = block.caption ?? block.description;
       switch (block.variant) {
         case 'split_vertical':
-          return <SplitDiptych key={index} images={block.images ?? (src ? [src] : [])} caption={block.caption ?? block.description} />;
+          return <SplitDiptych key={index} images={images} alt={alt} caption={caption} />;
         case 'film_strip':
-          return <SwipeGallery key={index} images={block.images ?? (src ? [src] : [])} caption={block.caption ?? block.description} />;
+          return <SwipeGallery key={index} images={images} alt={alt} caption={caption} />;
         case 'caption_bottom':
-          return <InlineImage key={index} url={src} caption={block.caption ?? block.description} />;
+          return <InlineImage key={index} url={src} alt={alt} caption={caption} rememberSize={ctx?.rememberPhotoSizes} />;
         // `book_plate` and `pinned_hero` are added ImageVariant values (see note).
         case 'book_plate':
-          return <BookPlate key={index} url={src} caption={block.caption ?? block.description} />;
+          return <BookPlate key={index} url={src} alt={alt} caption={caption} rememberSize={ctx?.rememberPhotoSizes} />;
         case 'pinned_hero':
-          return <PinnedHero key={index} url={src} title={block.caption ?? block.description ?? ''} kicker={undefined} />;
+          return <PinnedHero key={index} url={src} alt={alt} title={caption ?? ''} />;
         case 'full_bleed':
         default:
-          return <FullBleedImage key={index} url={src} caption={block.caption} />;
+          return <FullBleedImage key={index} url={src} alt={alt} caption={block.caption} />;
       }
     }
 
@@ -847,8 +913,12 @@ export function renderBlock(block: ArticleBlock, index: number, ctx?: RenderBloc
         : <BrewingSteps key={index} title={block.title} steps={block.items} />;
     case 'map':
       return <OriginMap key={index} locations={block.locations} caption={block.caption} />;
-    case 'tasting_notes':
-      return <TastingRadar key={index} axes={scoresFromNotes(block.items)} />;
+    case 'tasting_notes': {
+      const notes = Array.isArray(block.items)
+        ? block.items.filter(item => typeof item?.label === 'string' && typeof item.note === 'string')
+        : [];
+      return <TastingRadar key={index} axes={scoresFromNotes(notes)} notes={notes} />;
+    }
     case 'stat':
       return <CountUpStat key={index} value={block.value} label={block.label} context={block.context} />;
     case 'back_matter':
@@ -864,7 +934,8 @@ export function renderBlock(block: ArticleBlock, index: number, ctx?: RenderBloc
     case 'pull_sidebar':
       return <SidebarSection key={index} body={block.body} sidebar={block.sidebar} side={block.side} image={block.image} />;
     case 'product_link':
-      return <ProductCard key={index} title={block.title} blurb={block.blurb} href={block.href} image={block.image} />;
+      return <ProductCard key={index} title={block.title} blurb={block.blurb} href={block.href} image={block.image}
+        internalPath={ctx?.getInternalTeaPath?.(block.href)} />;
     default:
       return null;
   }

@@ -263,3 +263,30 @@ it('rolls back MCP pricing publication and its mirrors when counted stock change
   expect(await request(`/api/s/${accountId}/products/${id}`, 'GET', undefined, ''))
     .toMatchObject({ status: 404 });
 });
+
+it('keeps the existing slug collision order for long private Stock names', async () => {
+  const { db, request, product } = await setup('migrations');
+  const name = 'Spring Old Tree White Tea From the Upper Garden Overlooking the Northern Slope';
+  const base = name.toLowerCase().replaceAll(' ', '-');
+  const first = await request('/api/products', 'POST', {
+    ...ready, product_name: name, year: '2021', is_public: false, shown_in_shop: false,
+  });
+  expect(first.status).toBe(201);
+  expect(product(first.body.id)).toMatchObject({ product_name: name, slug: base, is_public: 0 });
+
+  const bulk = await request('/api/products/bulk', 'POST', {
+    products: [1, 2].map(lot => ({
+      ...ready, product_name: 'Private White Lot ' + lot, given_name: name,
+      year: '2021', is_public: false, shown_in_shop: false,
+    })),
+  });
+  expect(bulk.status).toBeLessThan(300);
+  expect(bulk.body.results).toMatchObject([
+    { status: 'inserted', product_id: expect.any(String) },
+    { status: 'inserted', product_id: expect.any(String) },
+  ]);
+  expect(bulk.body.results.map((row: { product_id: string }) => product(row.product_id).slug))
+    .toEqual([base + '-2021', base + '-2021-2']);
+  const unchanged = db.sqlite.prepare('SELECT slug FROM products WHERE id=?').get(first.body.id);
+  expect(unchanged?.slug).toBe(base);
+});

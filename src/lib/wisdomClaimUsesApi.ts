@@ -4,6 +4,7 @@
  * Worker side: worker/src/articleWisdomClaimUses.ts.
  */
 import { API_URL, authedFetch, fetchWithTimeout, handleResponse } from './api';
+import { articleEditorRequest, editorialRequestUrl, type ArticleEditorScope } from './articlesApi';
 
 export interface WisdomClaimUseRow {
   article_id: string;
@@ -29,14 +30,23 @@ export interface WisdomCitingArticle {
   claim_ids: string[];
 }
 
-export const wisdomClaimUsesApi = {
-  list: (articleId: string): Promise<{ uses: WisdomClaimUseRow[]; history?: CitedClaimHistory[] }> =>
-    authedFetch(`${API_URL}/api/admin/articles/${encodeURIComponent(articleId)}/wisdom-claim-uses`),
+export interface WisdomClaimUseReview {
+  uses: WisdomClaimUseRow[];
+  history?: CitedClaimHistory[];
+  review_digest: string;
+  has_pending_revision: boolean;
+}
 
-  replace: (articleId: string, uses: Omit<WisdomClaimUseRow, 'article_id'>[]): Promise<{ uses: WisdomClaimUseRow[] }> =>
+export const wisdomClaimUsesApi = {
+  list: (articleId: string, scope?: ArticleEditorScope): Promise<WisdomClaimUseReview> =>
+    authedFetch(editorialRequestUrl(`${API_URL}/api/admin/articles/${encodeURIComponent(articleId)}/wisdom-claim-uses`),
+      articleEditorRequest(scope)),
+
+  replace: (articleId: string, uses: Omit<WisdomClaimUseRow, 'article_id'>[], digest: string, scope?: ArticleEditorScope): Promise<WisdomClaimUseReview> =>
     authedFetch(`${API_URL}/api/admin/articles/${encodeURIComponent(articleId)}/wisdom-claim-uses`, {
       method: 'PUT',
-      body: JSON.stringify({ uses }),
+      ...articleEditorRequest(scope),
+      body: JSON.stringify({ uses, review_digest: digest }),
     }),
 
   /** Articles citing a Wisdom page. Signed in with the publish bundle: the account's drafts too. Otherwise published only. */

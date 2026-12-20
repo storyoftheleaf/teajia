@@ -71,6 +71,9 @@ async function mockApi(context: BrowserContext) {
   await context.route('**/api/**', async (route) => {
     const url = route.request().url();
     const method = route.request().method();
+    if (url.endsWith('/api/customers/rfm') && method === 'GET') {
+      return route.fulfill({ json: { top10: [], lapsed: [], new_this_month: [] } });
+    }
 
     if (url.endsWith('/api/accounts/me') && method === 'GET') {
       return route.fulfill({
@@ -129,21 +132,8 @@ async function openPanel(page: Page) {
 }
 
 async function openLocationSwitcher(page: Page) {
-  // No longer a "Switch location" row in a footer. The panel's home is a grid
-  // of verbs now, and switching is the "switch" tile, shown only to someone
-  // with more than one table. (There is also a small account chip at the top
-  // of the panel, but that opens a short list rather than this full view with
-  // its search and zones, which is what these tests are about.)
-  // The tile carries its verb and its hint as separate lines, so match on
-  // both rather than on one assembled name. The count is what keeps this clear
-  // of "Switch table" and "Switch to light mode".
-  const row = page.getByRole('button')
-    .filter({ hasText: /^switch/i })
-    .filter({ hasText: /\d+ tables?/i })
-    .first();
-  await expect(row, 'Switch tile should be present (memberCount >= 2)').toBeVisible();
-  await row.click();
-  await page.waitForTimeout(400);
+  await page.getByRole('button', { name: 'All your tables', exact: true }).click();
+  await expect(page.getByPlaceholder(/search locations/i)).toBeVisible();
 }
 
 async function shot(page: Page, name: string, label: string) {
@@ -240,11 +230,8 @@ for (const vp of VIEWPORTS) {
       // After the switch the panel returns to main; reopen the switcher.
       await openLocationSwitcher(page);
 
-      // Now Australia should be the "Current" zone, Bali should appear in the
-      // inactive list. We don't pin to exact DOM structure — we just verify
-      // both names still render somewhere and the switcher hasn't crashed.
-      await expect(page.getByText('Teajia Australia', { exact: false }).first()).toBeVisible();
-      await expect(page.getByText('Teajia Bali', { exact: false }).first()).toBeVisible();
+      await expect(page.getByText('Current', { exact: true }).locator('..')).toContainText('Teajia Australia');
+      await expect(page.getByRole('button', { name: /Teajia Bali/ })).toBeVisible();
 
       await shot(page, '03-switcher-after-B-active', vp.label);
       await assertHealthy(page, `After A→B switch (${vp.label})`, errors);
@@ -272,8 +259,8 @@ for (const vp of VIEWPORTS) {
 
       await shot(page, '04-after-roundtrip', vp.label);
 
-      // Reopen the panel — must still render OperatorView without crash.
       await openLocationSwitcher(page);
+      await expect(page.getByText('Current', { exact: true }).locator('..')).toContainText('Teajia Bali');
       await expect(page.getByText(/All Locations \(3\)/i)).toBeVisible();
 
       await assertHealthy(page, `Round-trip switch (${vp.label})`, errors);

@@ -35,6 +35,7 @@ import { GENERATED_ENTRY_OPENERS } from '../src/wisdom/reference/generatedEntryO
 import { isCuratedReadPath, isReadPathPublic, type ReadPublishOverrides } from '../src/pages/read/articleLive';
 import { HOME_HEADLINE, SITE_DESCRIPTION, SITE_PREVIEW_IMAGE_PATH, sectionTitle } from '../src/lib/siteMeta';
 import { homeDoorsLaunchFour } from '../src/pages/home/homeDoors';
+import { readAssetHeaders, readPathAccessStatus } from './readAssetDelivery';
 
 interface Meta {
   title: string;
@@ -226,48 +227,6 @@ export function resolveStaticReadMeta(path: string, states?: ReadPublishOverride
   // rather than pointing a chat app at a file that is not there.
   if (path.startsWith('/read/') && !meta.image && isReadPathPublic(path)) return { ...meta, image: `${SITE}${readShareCardPath(path)}` };
   return meta;
-}
-
-/**
- * The states Adrian set from a story's own page (Publish / Unpublish,
- * migration 0030), as the crawler meta needs them: a story published from the
- * page must stop answering a crawler with not-found meta, and one taken down
- * must start. Asked of the worker's public read, kept for fifteen seconds in
- * this isolate so a burst of scrapers costs one request, and bounded so a slow
- * API never holds a page. Any failure answers undefined, and the caller uses
- * ARTICLE_LIVE alone: a bad minute never hides a live story.
- */
-const READ_STATES_TTL_MS = 15_000;
-let readStatesCache: { at: number; states: ReadPublishOverrides } | null = null;
-
-export async function readPublishStatesAtEdge(
-  workerOrigin: URL,
-  fetcher: typeof fetch = fetch,
-  now: number = Date.now(),
-): Promise<ReadPublishOverrides | undefined> {
-  if (readStatesCache && now - readStatesCache.at < READ_STATES_TTL_MS) return readStatesCache.states;
-  try {
-    const res = await fetcher(new URL('/api/public/read/publish-state', workerOrigin).toString(), {
-      signal: AbortSignal.timeout(1500),
-    });
-    if (!res.ok) return undefined;
-    const body = (await res.json()) as { states?: unknown };
-    const raw = body?.states;
-    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined;
-    const states: Record<string, 'live' | 'draft'> = {};
-    for (const [p, s] of Object.entries(raw as Record<string, unknown>)) {
-      if (s === 'live' || s === 'draft') states[p] = s;
-    }
-    readStatesCache = { at: now, states };
-    return states;
-  } catch {
-    return undefined;
-  }
-}
-
-/** Tests only: forget the isolate's cached states. */
-export function resetReadStatesCacheForTests() {
-  readStatesCache = null;
 }
 
 interface Env { WORKER_ORIGIN?: string }
@@ -560,7 +519,7 @@ export function canonicalUrlFor(meta: Meta, path: string): string {
 }
 
 class HeadRewriter {
-  constructor(private meta: Meta, private path: string) {}
+  constructor(private meta: Meta, private path: string, private editorialAddress?: string) {}
   // Overwrite the existing tags in place rather than appending duplicates.
   element(el: Element) {
     const tag = el.tagName;
@@ -577,11 +536,17 @@ class HeadRewriter {
     } else if (tag === 'meta') {
       const prop = el.getAttribute('property');
       const name = el.getAttribute('name');
-      if (prop === 'og:title' || name === 'twitter:title') el.setAttribute('content', m.title);
-      else if (prop === 'og:description' || name === 'description' || name === 'twitter:description')
-        el.setAttribute('content', m.description);
-      else if (prop === 'og:image' || name === 'twitter:image') el.setAttribute('content', img);
-      else if (prop === 'og:url') el.setAttribute('content', canonical);
+      if (prop === 'og:url') {
+        el.setAttribute('content', canonical);
+        return;
+      }
+      let content: string;
+      if (prop === 'og:title' || name === 'twitter:title') content = m.title;
+      else if (prop === 'og:description' || name === 'description' || name === 'twitter:description') content = m.description;
+      else if (prop === 'og:image' || name === 'twitter:image') content = img;
+      else return;
+      el.setAttribute('content', content);
+      if (this.editorialAddress) el.setAttribute('data-editorial-head', this.editorialAddress);
     }
   }
 }
@@ -621,6 +586,17 @@ export function guardBuiltAsset(response: Response): Response {
   });
 }
 
+function editorialAddress(path: string): string {
+  if (!path.includes('%')) return path;
+  const unescaped = path.replace(/%([0-9a-f]{2})/gi, (escape, hex: string) => {
+    const char = String.fromCharCode(Number.parseInt(hex, 16));
+    return /^[a-z0-9._~-]$/i.test(char) ? char : escape;
+  });
+  // Match equivalent spellings of known editorial routes. Reserved delimiters
+  // still belong to their original segments.
+  return /^\/(article|read)\//.test(unescaped) ? unescaped : path;
+}
+
 export const onRequest: PagesFunction<Env> = async (context) => {
   const { request, next } = context;
   const url = new URL(request.url);
@@ -629,10 +605,10 @@ export const onRequest: PagesFunction<Env> = async (context) => {
   const mcpPage = isMcpPageRequest(request);
   if (isWorkerProxyPath(url.pathname) && !mcpPage) return proxyToWorker(request, context.env.WORKER_ORIGIN);
   // Normalize trailing slashes but keep "/" as the homepage (not "/read").
-  const path = url.pathname === '/' ? '/' : url.pathname.replace(/\/+$/, '');
+  const path = editorialAddress(url.pathname === '/' ? '/' : url.pathname.replace(/\/+$/, ''));
 
-  // Only consider GET navigations to HTML; let assets/api pass straight through.
-  if (request.method !== 'GET') return next();
+  // Page and curated file reads use the current publication decision.
+  if (request.method !== 'GET' && request.method !== 'HEAD') return next();
 
   // Home for a crawler: its words in place of the loading line.
   if (path === '/') {
@@ -656,25 +632,39 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     return new Response(shell.body, { status: 404, headers });
   }
 
-  // A curated Read story's state may have been set from its own page, which
-  // the map alone does not know. Only a crawler is shown this meta for any
-  // reason, so only a crawler pays the (cached, bounded) request for it, the
-  // same rule the article and product lookups below follow.
-  let readStates: ReadPublishOverrides | undefined;
-  if (STATIC_META[path] && isCuratedReadPath(path) && CRAWLER_RE.test(request.headers.get('user-agent') || '')) {
-    const workerOrigin = configuredWorkerOrigin(context.env.WORKER_ORIGIN);
-    if (workerOrigin) readStates = await readPublishStatesAtEdge(workerOrigin);
+  const curated = isCuratedReadPath(path);
+  let readFile: string | undefined;
+  if (path.startsWith('/read/')) {
+    try { readFile = decodeURIComponent(path).match(/^(\/read\/[^/]+)\//)?.[1]; }
+    catch { return new Response(null, { status: 404, headers: readAssetHeaders() }); }
   }
-  let meta: Meta | null = mcpPage ? MCP_PAGE_META : DOOR_META[path] ?? resolveStaticReadMeta(path, readStates);
+  if (readFile && isCuratedReadPath(readFile)) {
+    const status = await readPathAccessStatus(readFile, context.env.WORKER_ORIGIN, request);
+    if (status !== 204) return new Response(null, { status, headers: readAssetHeaders() });
+    const file = await next();
+    const body = request.method === 'HEAD' ? null : file.body;
+    return new Response(body, { status: file.status, headers: readAssetHeaders(file.headers) });
+  }
+
+  const editionPath = /^\/article\/[^/]+$/.test(path);
+  let withdrawn = false;
+  let meta: Meta | null = mcpPage ? MCP_PAGE_META : DOOR_META[path] ?? resolveStaticReadMeta(path);
+  if (curated) {
+    const decision = await readPathAccessStatus(path, context.env.WORKER_ORIGIN, null);
+    withdrawn = decision !== 204;
+    meta = withdrawn ? NOT_FOUND_META : resolveStaticReadMeta(path, { [path]: 'live' });
+  }
 
   // Dynamic DB-backed article — only pay the API call for crawlers.
-  if (!meta && path.startsWith('/article/')) {
+  if (!meta && editionPath) {
     const ua = request.headers.get('user-agent') || '';
     if (CRAWLER_RE.test(ua)) {
       const workerOrigin = configuredWorkerOrigin(context.env.WORKER_ORIGIN);
       if (!workerOrigin) return Response.json({ error: 'API upstream is not configured.' }, { status: 503 });
       const slug = path.slice('/article/'.length);
       meta = await resolveArticleMeta(slug, workerOrigin);
+      withdrawn = !meta;
+      if (withdrawn) meta = NOT_FOUND_META;
     }
   }
 
@@ -707,13 +697,19 @@ export const onRequest: PagesFunction<Env> = async (context) => {
   }
 
   // Nothing to inject — serve the SPA shell unchanged.
-  if (!meta) return next();
+  if (!meta && !editionPath) return next();
 
-  const response = await next();
+  const shell = await next();
+  const response = curated || editionPath
+    ? new Response(request.method === 'HEAD' ? null : shell.body, { status: withdrawn ? 404 : shell.status, headers: shell.headers })
+    : shell;
+  if (curated || editionPath) response.headers.set('Cache-Control', 'no-store');
+  if (withdrawn) response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+  if (!meta) return response;
   const ct = response.headers.get('content-type') || '';
-  if (!ct.includes('text/html')) return response;
+  if (!ct.includes('text/html') || request.method === 'HEAD') return response;
 
-  const rw = new HeadRewriter(meta, path);
+  const rw = new HeadRewriter(meta, path, !withdrawn && (curated || editionPath) ? url.pathname : undefined);
   const jsonLd = meta.jsonLd;
   let rewriter = new HTMLRewriter()
     .on('title', rw)

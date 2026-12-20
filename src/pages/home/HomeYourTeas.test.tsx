@@ -25,15 +25,16 @@ const bought: BoughtTea = {
 function render(seed: { seats?: MySeat[]; teas?: BoughtTea[] }) {
   const client = new QueryClient();
   client.setQueryData(MY_SEATS_KEY, { next: seed.seats ?? [], past: [] });
-  client.setQueryData(['me', 'bought-teas'], seed.teas ?? []);
+  client.setQueryData(['me', 'bought-teas', 'guest-fixture', 'a'], seed.teas ?? []);
   client.setQueryData(['me', 'orders'], { orders: [] });
   return renderToStaticMarkup(<QueryClientProvider client={client}><MemoryRouter><HomeYourTeas /></MemoryRouter></QueryClientProvider>);
 }
 
 // A server render reads the store's initial state, so both are set.
 function setAuthUser(authUser: AuthUser | null) {
-  useAppStore.setState({ authUser });
-  Object.assign(useAppStore.getInitialState(), { authUser });
+  const state = { authUser, activeUserId: authUser ? 'guest-fixture' : null, activeAccountId: authUser ? 'a' : null };
+  useAppStore.setState(state);
+  Object.assign(useAppStore.getInitialState(), state);
 }
 const signIn = () => setAuthUser({ email: 'g@example.com', username: null, name: 'G', role: 'customer' });
 

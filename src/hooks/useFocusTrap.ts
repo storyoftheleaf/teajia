@@ -30,6 +30,8 @@ interface FocusTrapOptions {
    * - a selector, the first matching focusable descendant; falls back to 'first'.
    */
   initialFocus?: 'first' | 'container' | string;
+  /** Responsive dialogs can keep a hidden copy of controls in the DOM. */
+  visibleOnly?: boolean;
 }
 
 /**
@@ -47,15 +49,19 @@ export function useFocusTrap<T extends HTMLElement = HTMLDivElement>(
   options: FocusTrapOptions = {}
 ) {
   const ref = useRef<T>(null);
-  const { initialFocus = 'first' } = options;
+  const { initialFocus = 'first', visibleOnly = false } = options;
 
   useEffect(() => {
     if (!active || !ref.current) return;
     const container = ref.current;
 
-    const focusableNow = () =>
-      Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTORS))
-        .filter(el => !el.closest(IGNORED_SUBTREES));
+    const selectors = visibleOnly ? FOCUSABLE_SELECTORS + ', details > summary:first-of-type' : FOCUSABLE_SELECTORS;
+    const focusableNow = () => Array.from(container.querySelectorAll<HTMLElement>(selectors)).filter(el => {
+      if (el.closest(IGNORED_SUBTREES)) return false;
+      if (!visibleOnly) return true;
+      const disclosure = el.closest('details:not([open])');
+      return el.getClientRects().length > 0 && (!disclosure || disclosure.querySelector(':scope > summary')?.contains(el));
+    });
 
     const previousFocus = document.activeElement as HTMLElement | null;
 
@@ -93,7 +99,7 @@ export function useFocusTrap<T extends HTMLElement = HTMLDivElement>(
       container.removeEventListener('keydown', handleKeyDown);
       previousFocus?.focus();
     };
-  }, [active, initialFocus]);
+  }, [active, initialFocus, visibleOnly]);
 
   return ref;
 }

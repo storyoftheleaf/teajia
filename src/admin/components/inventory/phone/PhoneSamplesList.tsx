@@ -124,7 +124,9 @@ export const PhoneSamplesList: React.FC<PhoneSamplesListProps> = ({ holdings, gr
       <BuyingEntry className="px-4 py-2.5" />
       {groups.map(group => {
         const isOpen = expandAll || open.has(group.key);
-        const grams = group.rows.reduce((sum, h) => sum + Number(h.sample_grams ?? 0), 0);
+        const grams = group.rows.reduce<number | null>((sum, holding) =>
+          sum === null || holding.sample_grams == null ? null : sum + Number(holding.sample_grams), 0);
+        const weight = grams === null ? 'weight not recorded' : `${whole(grams)} g`;
         const supplier = groupBy !== 'type' && groupBy !== 'none' ? group.rows[0]?.entry : null;
         return (
           <section key={group.key} aria-label={group.label}>
@@ -141,7 +143,7 @@ export const PhoneSamplesList: React.FC<PhoneSamplesListProps> = ({ holdings, gr
                   {isOpen ? <ChevronDown size={13} className="shrink-0 text-tea-text-dim" aria-hidden="true" /> : <ChevronRight size={13} className="shrink-0 text-tea-text-dim" aria-hidden="true" />}
                 </span>
                 <span className="block mt-1.5 text-ui-12 text-tea-text-sec tabular-nums">
-                  {group.rows.length} {group.rows.length === 1 ? 'sample' : 'samples'} · {whole(grams)} g
+                  {group.rows.length} {group.rows.length === 1 ? 'sample' : 'samples'} · {weight}
                 </span>
               </span>
             </button>

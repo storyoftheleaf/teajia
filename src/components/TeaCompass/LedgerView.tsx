@@ -1,5 +1,6 @@
 import '../../styles/manage-rooms.css';
 import { Button } from '../shared/Button';
+import { validAcquisitionQuantity } from './acquisitionPricing';
 import React, { useState, useMemo, useCallback, useRef, useEffect } from 'react';
 import { isoCurrencyCode } from '../../lib/currency';
 import { mediaUrl } from '../../lib/mediaUrl';
@@ -155,14 +156,14 @@ const LineItemRow: React.FC<{
 
   const handleQtyChange = useCallback(
     (newQty: number) => {
-      if (readOnly || newQty < 1) return;
+      if (readOnly || (purchase ? !validAcquisitionQuantity(newQty, isUnitBased) : newQty < 1)) return;
       if (isUnitBased) {
         updateLineItem(txId, item.id, { quantityUnits: newQty });
       } else {
         updateLineItem(txId, item.id, { quantityGrams: newQty });
       }
     },
-    [txId, item.id, isUnitBased, updateLineItem, readOnly]
+    [txId, item.id, isUnitBased, updateLineItem, readOnly, purchase]
   );
 
   const currentQty = isUnitBased ? (item.quantityUnits ?? 1) : (item.quantityGrams ?? 100);
@@ -208,12 +209,13 @@ const LineItemRow: React.FC<{
                 <Button variant="plain" type="button" aria-label={`Decrease quantity for ${name}`} className="tap-target flex size-7 shrink-0 items-center justify-center text-tea-text-sec" onClick={() => handleQtyChange(currentQty - (isUnitBased ? 1 : 25))}><Minus size={12} /></Button>
                 <input
                   type="number"
-                  inputMode="numeric"
+                  inputMode={isUnitBased ? 'numeric' : 'decimal'}
                   aria-label={`Quantity for ${name}`}
-                  min={1}
+                  min={isUnitBased ? 1 : 0}
+                  step={isUnitBased ? 1 : 'any'}
                   value={currentQty}
-                  onChange={e => handleQtyChange(Math.max(1, parseInt(e.target.value) || 1))}
-                  className="num w-14 min-w-0 rounded-md border border-tea-border bg-tea-bg px-1 py-1 text-center outline-none focus-visible:border-tea-gold [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                  onChange={event => handleQtyChange(event.currentTarget.valueAsNumber)}
+                  className="num w-16 min-w-0 rounded-md border border-tea-border bg-tea-bg px-1 py-1 text-center outline-none focus-visible:border-tea-gold [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                   style={{ MozAppearance: 'textfield' }}
                 />
                 <span className="text-ui-11 text-tea-text-sec">{unitLabel}</span>

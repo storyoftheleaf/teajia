@@ -6,7 +6,7 @@
  * they have NO membership. We assert that:
  *   1. the storefront renders without crashing or 404
  *   2. opening the AccountPanel still shows the user's *active* membership
- *      (Bali) — not C — and the OperatorView "Switch location" entry shows
+ *      (Bali) — not C — and the full location switcher shows
  *      a count of 2 (A & B), never 3
  *   3. there is no horizontal overflow on either viewport
  *   4. console errors are quiet apart from the expected fake-JWT 401/403s
@@ -67,6 +67,9 @@ async function mockApi(context: BrowserContext) {
   await context.route('**/api/**', async (route) => {
     const url = route.request().url();
     const method = route.request().method();
+    if (url.endsWith('/api/customers/rfm') && method === 'GET') {
+      return route.fulfill({ json: { top10: [], lapsed: [], new_this_month: [] } });
+    }
 
     // Public storefront for store C (Taiwan) — user has NO membership here.
     if (url.includes('/api/public/store/') || url.includes('/api/s/teajia-taiwan')) {
@@ -227,15 +230,11 @@ for (const vp of VIEWPORTS) {
 
       await shot(page, '02-panel-on-C', vp.label);
 
-      // The Operator footer shows memberships count next to "Switch location".
-      // We allow the row to be missing if the OperatorView isn't rendered for
-      // some reason (guest fallback), but if it IS rendered the count must be 2.
-      const switchRow = page.getByRole('button', { name: /switch location/i });
-      if (await switchRow.count() > 0) {
-        const txt = (await switchRow.first().innerText()).trim();
-        expect(txt, 'Switch location row should show count of 2 memberships').toMatch(/\b2\b/);
-        expect(txt, 'Should NEVER show 3 — store C is not a membership').not.toMatch(/\b3\b/);
-      }
+      await page.getByRole('button', { name: 'All your tables', exact: true }).click();
+      await expect(page.getByText('All Locations (2)', { exact: true })).toBeVisible();
+      await expect(page.getByText('Current', { exact: true }).locator('..')).toContainText('Teajia Bali');
+      await expect(page.getByRole('button', { name: /Teajia Australia/ })).toBeVisible();
+      await expect(page.getByRole('button', { name: /Teajia Taiwan/ })).toHaveCount(0);
 
       await assertHealthy(page, `Panel on store C (${vp.label})`, errors);
     });
@@ -253,10 +252,9 @@ for (const vp of VIEWPORTS) {
       // the page rendering. This is the surface area for the bug described
       // in finding #27 ("currency/storefront context may misalign").
       await openYourTable(page);
-      await page.waitForTimeout(400);
-      // Press escape to close — the panel listens for it.
-      await page.keyboard.press('Escape');
-      await page.waitForTimeout(400);
+      await expect(page.getByRole('button', { name: 'All your tables', exact: true })).toBeVisible();
+      await page.goBack();
+      await expect(page).toHaveURL(/\/store\/teajia-taiwan(?:[?#]|$)/);
 
       await shot(page, '03-after-panel-close', vp.label);
       await assertHealthy(page, `After panel close on store C (${vp.label})`, errors);

@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import { API_URL, authedFetch } from './api';
+import { REVOCABLE_QUERY } from './revocableQuery';
 import { useAppStore } from './store';
 import { linkTeaInventoryItem } from '../components/shop/linkTeaItem';
 import type { PayLinkTeaLine } from '../components/profile/types';
@@ -26,18 +27,23 @@ export interface BoughtTea {
 }
 
 export function useMyBoughtTeas() {
-  const signedIn = useAppStore(s => Boolean(s.authUser));
+  const userId = useAppStore(s => s.activeUserId);
+  const accountId = useAppStore(s => s.activeAccountId);
   const query = useQuery({
-    queryKey: ['me', 'bought-teas'],
-    enabled: signedIn,
-    staleTime: 60_000,
-    queryFn: async (): Promise<BoughtTea[]> => {
-      const data = await authedFetch(`${API_URL}/api/me/bought-teas`);
+    queryKey: ['me', 'bought-teas', userId, accountId],
+    enabled: Boolean(userId),
+    ...REVOCABLE_QUERY,
+    retry: false,
+    queryFn: async ({ signal }): Promise<BoughtTea[]> => {
+      if (!userId) return [];
+      const data = await authedFetch(`${API_URL}/api/me/bought-teas`, {
+        expectedAuth: { userId, accountId }, cache: 'no-store', signal,
+      });
       return Array.isArray(data?.teas) ? data.teas : [];
     },
   });
-  const teas = signedIn ? query.data ?? [] : [];
-  return { teas, byId: new Map(teas.map(tea => [tea.product_id, tea])) };
+  const teas = userId && !query.isError ? query.data ?? [] : [];
+  return { teas, byId: new Map(teas.map(tea => [tea.product_id, tea])), isLoading: query.isLoading };
 }
 
 export function boughtTeaHref(tea: BoughtTea): string | null {

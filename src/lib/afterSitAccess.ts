@@ -2,8 +2,8 @@ import type { PublicSessionTea } from '../../shared/sessionTea';
 import { API_URL, authedBlobFetch, authedFetch, fetchWithTimeout } from './api';
 
 type AfterSitWindow = Window & { __teajiaAfterSit?: string };
-
 let captured = { credential: '', revision: 0 };
+let revision = 0;
 const listeners = new Set<() => void>();
 
 // The thank-you link, held for this tab, so signing in or joining from the
@@ -34,11 +34,18 @@ export function captureAfterSitCredential() {
   delete browser.__teajiaAfterSit;
   window.addEventListener('hashchange', () => {
     if (!/^\/after-sit\/?$/.test(location.pathname) || !/^#[a-f0-9]{64}$/.test(location.hash)) return;
-    captured = { credential: location.hash.slice(1), revision: captured.revision + 1 };
-    holdForTab(captured.credential);
-    history.replaceState(history.state, '', location.pathname + location.search);
+    history.replaceState({ ...history.state, afterSitCredential: location.hash.slice(1) }, '', location.pathname + location.search);
+    revision++;
     listeners.forEach(listener => listener());
   });
+}
+
+export function getAfterSitRevision() {
+  return revision;
+}
+
+export function getAfterSitCredential() {
+  return captured;
 }
 
 /** She chose "Keep this sit" while signed out: once she is signed in, the after page keeps it. */
@@ -55,15 +62,10 @@ export function forgetKeepSit() {
   try { window.sessionStorage.removeItem(KEEP_KEY); } catch { /* nothing held */ }
 }
 
-/** Hand the thank-you page a seat's link made on this page (the sit link's "I was there"). */
-export function holdAfterSitCredential(credential: string) {
-  if (!credentialFormat.test(credential)) return;
-  captured = { credential, revision: captured.revision + 1 };
-  listeners.forEach(listener => listener());
-}
-
-export function getAfterSitCredential() {
-  return captured;
+/** The credential belongs to this recap's history entry. Never copy it to a tea link. */
+export function currentAfterSitCredential(state: { afterSitCredential?: unknown } | null) {
+  const credential: unknown = history.state?.afterSitCredential ?? state?.afterSitCredential;
+  return typeof credential === 'string' && /^[a-f0-9]{64}$/.test(credential) ? credential : '';
 }
 
 export function subscribeAfterSitCredential(listener: () => void) {
@@ -124,15 +126,17 @@ export async function lookupAfterSitRecap(credential: string, signInToken?: stri
  * the host marked them as come to a finished sit, else null (the seat page
  * keeps its own ending).
  */
-export async function afterSitFromSeat(seatToken: string) {
+export async function afterSitFromSeat(seatToken: string, signal: AbortSignal) {
   const response = await fetchWithTimeout(`${API_URL}/api/rsvp/${encodeURIComponent(seatToken)}/after-sit`, {
     method: 'POST',
     cache: 'no-store',
     credentials: 'omit',
     referrerPolicy: 'no-referrer',
     reportIncident: false,
+    signal,
   });
-  if (!response.ok) return null;
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error('The recap could not be loaded.');
   const data = await response.json() as { credential?: unknown };
   return typeof data.credential === 'string' && /^[a-f0-9]{64}$/.test(data.credential) ? data.credential : null;
 }

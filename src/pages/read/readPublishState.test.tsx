@@ -2,8 +2,7 @@
  * The browser's half of publishing from the page (migration 0030).
  *
  * What this pins: the stored states are read once and override the map in
- * both directions; any failure to read them settles to the map, so a bad
- * minute never hides a live story; a visitor's route waits while the read is
+ * both directions; a failed or fresh lookup cannot reuse verified access; a visitor's route waits while the read is
  * in flight instead of flashing the wrong page; unverified owner claims never bypass that wait; and a
  * press updates every reader at once.
  *
@@ -62,16 +61,16 @@ describe('reading the stored states', () => {
       states: { '/read/history': 'live', '/read/porcelain-and-tea': 'draft', '/read/x': 'nonsense' },
     })));
     await loadReadPublishState();
-    expect(getReadPublishSnapshot()).toEqual({ settled: true, states: { '/read/history': 'live', '/read/porcelain-and-tea': 'draft' } });
+    expect(getReadPublishSnapshot()).toEqual({ settled: true, verified: true, states: { '/read/history': 'live', '/read/porcelain-and-tea': 'draft' } });
     // /read/history is a draft in the map, /read/porcelain-and-tea is live there.
-    expect(access('/read/history')).toBe('true');
-    expect(access('/read/porcelain-and-tea')).toBe('false');
+    expect(access('/read/history')).toBe('pending');
+    expect(access('/read/porcelain-and-tea')).toBe('pending');
     // A path with no stored state is the map's: /read/leaf-to-liquor public, /read/legend a draft.
     expect(access('/read/leaf-to-liquor')).toBe('true');
-    expect(access('/read/legend')).toBe('false');
+    expect(access('/read/legend')).toBe('pending');
   });
 
-  it('settles to the map on any failure, so a live story is never hidden', async () => {
+  it('cannot verify publication when the lookup fails', async () => {
     for (const failing of [
       vi.fn(async () => new Response('down', { status: 503 })),
       vi.fn(async () => { throw new TypeError('network'); }),
@@ -81,10 +80,22 @@ describe('reading the stored states', () => {
       resetReadPublishStateForTests();
       vi.stubGlobal('fetch', failing);
       await loadReadPublishState();
-      expect(getReadPublishSnapshot()).toEqual({ settled: true, states: {} });
-      expect(access('/read/porcelain-and-tea')).toBe('true');
-      expect(access('/read/history')).toBe('false');
+      expect(getReadPublishSnapshot()).toEqual({ settled: true, verified: false, states: {} });
+      expect(access('/read/porcelain-and-tea')).toBe('pending');
     }
+  });
+
+  it('rechecks a later visit instead of reusing the verified map', async () => {
+    const path = '/read/porcelain-and-tea';
+    const upstream = vi.fn()
+      .mockResolvedValueOnce(Response.json({ states: { [path]: 'live' } }))
+      .mockResolvedValueOnce(Response.json({ states: { [path]: 'draft' } }));
+    vi.stubGlobal('fetch', upstream);
+    await loadReadPublishState();
+    await loadReadPublishState(true);
+    expect(upstream).toHaveBeenCalledTimes(2);
+    expect(upstream.mock.calls[1][1]).toMatchObject({ cache: 'no-store' });
+    expect(getReadPublishSnapshot()).toEqual({ settled: true, verified: true, states: { [path]: 'draft' } });
   });
 
   it('asks only once per page load', async () => {
@@ -114,15 +125,120 @@ describe('pressing the button', () => {
     write.mockResolvedValue({ path: '/read/history', state: 'live', changed: true, states: { '/read/history': 'live' } });
     await setReadPublishState('/read/history', 'live');
     expect(write).toHaveBeenCalledWith('/read/history', 'live');
-    expect(getReadPublishSnapshot()).toEqual({ settled: true, states: { '/read/history': 'live' } });
-    expect(access('/read/history')).toBe('true');
+    expect(getReadPublishSnapshot()).toEqual({ settled: true, verified: true, states: { '/read/history': 'live' } });
+    expect(access('/read/history')).toBe('pending');
+  });
+
+  it.each(['live', 'failed'])('keeps an acknowledged withdrawal when a preceding read arrives %s', async oldResult => {
+    const path = '/read/porcelain-and-tea';
+    resetReadPublishStateForTests({ settled: true, verified: true, states: { [path]: 'live' } });
+    let finishLookup: (response: Response) => void = () => {};
+    vi.stubGlobal('fetch', vi.fn(() => new Promise<Response>(resolve => { finishLookup = resolve; })));
+    const staleLookup = loadReadPublishState(true);
+    write.mockResolvedValue({ path, state: 'draft', states: { [path]: 'draft' } });
+
+    await setReadPublishState(path, 'draft');
+    finishLookup(oldResult === 'live'
+      ? Response.json({ states: { [path]: 'live' } })
+      : new Response('temporarily unavailable', { status: 503 }));
+    await staleLookup;
+
+    expect(getReadPublishSnapshot()).toEqual({
+      settled: true, verified: true, states: { [path]: 'draft' },
+    });
+  });
+
+  it('keeps the later acknowledged withdrawal while reconciling a delayed earlier reply', async () => {
+    const firstPath = '/read/history';
+    const secondPath = '/read/porcelain-and-tea';
+    const current = { [firstPath]: 'live', [secondPath]: 'draft' };
+    resetReadPublishStateForTests({
+      settled: true, verified: true, states: { [firstPath]: 'draft', [secondPath]: 'live' },
+    });
+    let finishEarlier: (value: unknown) => void = () => {};
+    const earlier = new Promise(resolve => { finishEarlier = resolve; });
+    write.mockReturnValueOnce(earlier).mockResolvedValueOnce({ states: current });
+    const pendingPublish = setReadPublishState(firstPath, 'live');
+    await setReadPublishState(secondPath, 'draft');
+
+    let finishLookup: (response: Response) => void = () => {};
+    const currentLookup = new Promise<Response>(resolve => { finishLookup = resolve; });
+    const upstream = vi.fn(() => currentLookup);
+    vi.stubGlobal('fetch', upstream);
+    finishEarlier({ states: { [firstPath]: 'live', [secondPath]: 'live' } });
+
+    try {
+      await earlier;
+      expect(getReadPublishSnapshot().states).toEqual(current);
+      await vi.waitFor(() => expect(upstream).toHaveBeenCalledTimes(1));
+      expect(getReadPublishSnapshot().states).toEqual(current);
+    } finally {
+      finishLookup(Response.json({ states: current }));
+      await pendingPublish;
+    }
+  });
+
+  it('reconciles when the later request commits first and an older lookup is still pending', async () => {
+    const firstPath = '/read/history';
+    const secondPath = '/read/porcelain-and-tea';
+    const initial = { [firstPath]: 'draft' as const, [secondPath]: 'live' as const };
+    const current = { [firstPath]: 'live', [secondPath]: 'draft' };
+    resetReadPublishStateForTests({ settled: true, verified: true, states: initial });
+
+    let finishLater: (value: unknown) => void = () => {};
+    const later = new Promise(resolve => { finishLater = resolve; });
+    write.mockResolvedValueOnce({ states: current }).mockReturnValueOnce(later);
+    const pendingPublish = setReadPublishState(firstPath, 'live');
+    const pendingWithdrawal = setReadPublishState(secondPath, 'draft');
+    await pendingPublish;
+
+    let finishPriorLookup: (response: Response) => void = () => {};
+    const priorLookup = new Promise<Response>(resolve => { finishPriorLookup = resolve; });
+    const upstream = vi.fn().mockReturnValueOnce(priorLookup).mockResolvedValueOnce(Response.json({ states: current }));
+    vi.stubGlobal('fetch', upstream);
+    const pendingLookup = loadReadPublishState(true);
+    finishLater({ states: { [firstPath]: 'draft', [secondPath]: 'draft' } });
+    try {
+      await later;
+      expect(getReadPublishSnapshot().states).toEqual(current);
+      expect(upstream).toHaveBeenCalledTimes(1);
+    } finally {
+      finishPriorLookup(Response.json({ states: initial }));
+      await pendingLookup;
+      await pendingWithdrawal;
+    }
+
+    expect(upstream).toHaveBeenCalledTimes(2);
+    expect(getReadPublishSnapshot().states).toEqual(current);
+  });
+
+  it('keeps the newer acknowledgement for one path until the authority settles the final state', async () => {
+    const path = '/read/porcelain-and-tea';
+    let finishEarlier: (value: unknown) => void = () => {};
+    const earlier = new Promise(resolve => { finishEarlier = resolve; });
+    write.mockReturnValueOnce(earlier).mockResolvedValueOnce({ states: { [path]: 'draft' } });
+    const pendingPublish = setReadPublishState(path, 'live');
+    await setReadPublishState(path, 'draft');
+
+    let finishLookup: (response: Response) => void = () => {};
+    vi.stubGlobal('fetch', vi.fn(() => new Promise<Response>(resolve => { finishLookup = resolve; })));
+    finishEarlier({ states: { [path]: 'live' } });
+    try {
+      await earlier;
+      expect(getReadPublishSnapshot().states[path]).toBe('draft');
+    } finally {
+      await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
+      finishLookup(Response.json({ states: { [path]: 'live' } }));
+      await pendingPublish;
+    }
+    expect(getReadPublishSnapshot().states[path]).toBe('live');
   });
 
   it('changes nothing when the worker refuses', async () => {
     write.mockRejectedValue(new Error('Only Teajia\'s own editors may publish a Read story'));
-    resetReadPublishStateForTests({ settled: true, states: {} });
+    resetReadPublishStateForTests({ settled: true, verified: true, states: {} });
     await expect(setReadPublishState('/read/history', 'live')).rejects.toThrow(/editors/);
     expect(getReadPublishSnapshot().states).toEqual({});
-    expect(access('/read/history')).toBe('false');
+    expect(access('/read/history')).toBe('pending');
   });
 });

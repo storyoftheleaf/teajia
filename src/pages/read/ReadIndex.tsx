@@ -12,8 +12,9 @@
  * OWNER-ONLY: Templates Room section (dashed border, grid background, 4 draft
  * placeholder cards), gated by real login, never a demo toggle.
  */
-import React, { useState } from 'react';
+import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { ReadShelves } from '../../components/shared/ReadShelves';
+import { EmblemLoader } from '../../components/shared/EmblemLoader';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useQuery } from '@tanstack/react-query';
@@ -30,6 +31,8 @@ import { READ_ROOMS, READ_ROOM_GRID, READ_ROOM_LABEL, readRoomCollapse } from '.
 const ROOM = READ_ROOMS.stories;
 import { isArticleVisible, useIsReadOwner, useReadPublishState } from './publishGate';
 import type { ReadPublishOverrides } from './articleLive';
+import { loadReadPublishState } from './readPublishState';
+import { usePublicationResume } from './PublicationCheck';
 
 // Spell small counts as words for the editorial masthead ("Three pieces"),
 // falling back to digits past the curated set. Exported so the Craft index
@@ -304,22 +307,38 @@ const ReadIndex: React.FC = () => {
   // agree on who counts as the owner.
   const isAdmin = useIsReadOwner();
 
-  const { data: issue } = useQuery({
+  const { data: issue, isFetchedAfterMount, isError: issueUnavailable, refetch: refetchIssue } = useQuery({
     queryKey: ['read-editorial-issue'],
     queryFn: api.articles.readIssue,
     staleTime: 0,
+    networkMode: 'always',
+    refetchOnReconnect: false,
+    retry: false,
   });
-  const placedStory = issue?.story;
+  const recheck = useCallback(() => Promise.all([loadReadPublishState(true), refetchIssue()]), [refetchIssue]);
+  const checking = usePublicationResume(recheck);
+  const placedStory = isFetchedAfterMount && !issueUnavailable && !checking ? issue?.story : null;
 
   // How many pieces the current audience can see. A visitor counts only live
   // pieces; the owner counts all of them. Drives the masthead + contents labels.
   //
   // What Adrian set from a story's own page (Publish / Unpublish) overrides
   // the map, so every count and filter below reads `states`. A visitor's list
-  // waits until those states are read (or the read gives up and the map
-  // decides), so a story taken down is never listed for a moment first.
-  const { states, settled } = useReadPublishState();
-  const ready = isAdmin || settled;
+  // waits for current publication state before showing the curated pieces.
+  const { states, settled, verified } = useReadPublishState('/read');
+  const ready = isAdmin || (settled && verified && !checking);
+  const room = useRef<HTMLDivElement>(null);
+  const lastRoomHeight = useRef(0);
+  useLayoutEffect(() => {
+    const index = room.current;
+    if (!index || !ready) return;
+    const measure = () => { lastRoomHeight.current = index.getBoundingClientRect().height; };
+    measure();
+    const resize = new ResizeObserver(measure);
+    resize.observe(index);
+    return () => resize.disconnect();
+  }, [ready]);
+
   const allItems = INDEX_GROUPS.flatMap((g) => g.items);
   const liveCount = allItems.filter((it) => rowVisible(it, false, states)).length;
   const shownCount = isAdmin ? allItems.length : liveCount;
@@ -343,6 +362,7 @@ const ReadIndex: React.FC = () => {
 
       {/* NAV, index variant: no back arrow, no owner toggle */}
       <ReadRoomBar room={ROOM.room} progress={progress} />
+      {!ready && checking && <EmblemLoader className="fixed inset-0 z-popover pointer-events-none" />}
 
       <article style={{ position: 'relative', zIndex: 1 }}>
 
@@ -350,7 +370,7 @@ const ReadIndex: React.FC = () => {
 
         {/* MASTHEAD */}
         <ReadRoomMasthead
-          eyebrow={<>{ROOM.eyebrow} · {piecesLabel.toLowerCase()}</>}
+          eyebrow={<>{ROOM.eyebrow}{ready ? ' · ' + piecesLabel.toLowerCase() : ''}</>}
           title={ROOM.title}
           italic={ROOM.italic}
           lede={ROOM.lede}
@@ -358,22 +378,29 @@ const ReadIndex: React.FC = () => {
 
         {/* READING ROOM: two-column index + cover rail */}
         <div
+          ref={room}
           className="tj-room"
           data-reveal
-          style={READ_ROOM_GRID}
+          aria-busy={!ready && checking ? true : undefined}
+          style={{
+            ...READ_ROOM_GRID,
+            // The verified list can return at the same scroll offset without
+            // retaining old titles or links in the pending DOM.
+            minHeight: !ready && checking ? lastRoomHeight.current : undefined,
+          }}
         >
           {/* LEFT: CONTENTS INDEX */}
           <section>
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 16, marginBottom: 8 }}>
               <span style={READ_ROOM_LABEL}>Contents</span>
               <span style={{ flex: 1, height: 1, background: 'rgb(var(--tj-read-gold-rgb) / 0.18)' }} />
-              <span style={{ fontFamily: F.mono, fontSize: 11, letterSpacing: '0.1em', color: C.dim }}>{piecesLabel}</span>
+              {ready && <span style={{ fontFamily: F.mono, fontSize: 11, letterSpacing: '0.1em', color: C.dim }}>{piecesLabel}</span>}
             </div>
             {ready && INDEX_GROUPS.map((group) => (
               <GroupBlock key={group.label} group={group} isAdmin={isAdmin} states={states} />
             ))}
             {/* Public empty state, only when a visitor has no live pieces yet. */}
-            {!isAdmin && settled && liveCount === 0 && (
+            {!isAdmin && ready && liveCount === 0 && (
               <p style={{ fontFamily: F.display, fontStyle: 'italic', fontSize: 18, lineHeight: 1.55, color: C.dim, margin: '38px 2px 0', maxWidth: 460 }}>
                 The first pieces are being set in type. Come back soon, the kettle is on.
               </p>

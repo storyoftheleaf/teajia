@@ -3,6 +3,9 @@ import { test, expect } from './fixtures';
 import { fileURLToPath } from 'url';
 import { primaryNav } from './helpers/navigation';
 
+// Editorial reads include a fresh _editorial_check query on each verification.
+const teaReferencesUrl = (url: URL) => url.pathname === '/api/public/xref/articles/test-immersive/products';
+
 const ARTICLE = {
   id: 'test-immersive', slug: 'the-rock-remembers', title: 'The Rock Remembers',
   status: 'published', tags: [], layout_template: 'immersive_scroll',
@@ -44,7 +47,7 @@ test.beforeEach(async ({ page }) => {
   await page.route('https://images.unsplash.com/**', route => route.fulfill({
     path: PHOTO, contentType: 'image/jpeg', headers: { 'Access-Control-Allow-Origin': '*' },
   }));
-  await page.route('**/api/public/xref/articles/test-immersive/products', route => route.fulfill({ json: [] }));
+  await page.route(teaReferencesUrl, route => route.fulfill({ json: [] }));
   // Stub both possible API origins for the by-slug fetch.
   await page.route('**/api/**/articles/**', (route) => {
     if (route.request().url().includes(ARTICLE.slug) || route.request().url().includes('by-slug')) {
@@ -190,9 +193,9 @@ test('published immersive editions show only their distinct public tea reference
     account_slug: 'fixture-estate', public_path: '/shop/product/da-hong-pao?store=fixture-estate',
   };
   let withdrawn = false;
-  await page.route('**/api/public/xref/articles/test-immersive/products', route =>
+  await page.route(teaReferencesUrl, route =>
     route.fulfill({ json: withdrawn ? [] : [attached, attached, alreadyLinked] }));
-  await page.route('**/api/articles/the-rock-remembers', route => route.fulfill({
+  await page.route(url => url.pathname === '/api/articles/the-rock-remembers', route => route.fulfill({
     json: { ...ARTICLE, blocks: ARTICLE.blocks.map(block => block.type === 'product_link'
       ? { ...block, href: inlinePath }
       : block) },
@@ -222,7 +225,7 @@ test('published immersive editions show only their distinct public tea reference
   // A hidden or withdrawn product is omitted by the published xref response.
   // The reader must render no reference section or fallback when nothing remains.
   withdrawn = true;
-  const withdrawnReferences = page.waitForResponse('**/api/public/xref/articles/test-immersive/products');
+  const withdrawnReferences = page.waitForResponse(response => teaReferencesUrl(new URL(response.url())));
   await page.reload();
   await withdrawnReferences;
   await expect(page.getByTestId('immersive-article')).toBeVisible();

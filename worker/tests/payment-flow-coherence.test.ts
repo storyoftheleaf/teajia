@@ -137,6 +137,7 @@ describe('wholesale money lands where the payment ledger can see it', () => {
   const BUYER = 'account-buyer';
   const BUYER_USER = 'user-buyer';
   const ORDER = 'ws-order-1';
+  const OUTSIDER = 'account-outsider';
 
   /**
    * A shipped order of 500g at 20,000 rupiah a gram, waiting to be received.
@@ -183,7 +184,7 @@ describe('wholesale money lands where the payment ledger can see it', () => {
 
   async function wholesaleRequest(
     db: SqliteD1, path: string, method: string, body?: unknown, accountId = BUYER,
-    userId = accountId === BUYER ? BUYER_USER : 'user-supplier',
+    userId = accountId === BUYER ? BUYER_USER : accountId === SUPPLIER ? 'user-supplier' : 'user-outsider',
   ) {
     const token = await signedToken(SECRET, {
       sub: userId, email: `${userId}@test.dev`, name: userId,
@@ -271,6 +272,256 @@ describe('wholesale money lands where the payment ledger can see it', () => {
       if (shipping == null) expect(invoice.shipping_cost_usd).toBeNull();
       else expect(invoice.shipping_cost_usd).toBeCloseTo(shipping / rate);
     }
+  });
+
+  it.each([
+    ['cancelled', BUYER, 'confirmed', 'shipped'],
+    ['shipped', SUPPLIER, 'confirmed', 'cancelled'],
+    ['confirmed', SUPPLIER, 'submitted', 'cancelled'],
+    ['confirmed', SUPPLIER, 'submitted', 'submitted'],
+  ])('does not apply a stale %s request from %s (%s → %s)', async (to, actor, before, winner) => {
+    const db = await seedShippedOrder();
+    db.sqlite.prepare('UPDATE wholesale_orders SET status = ?, shipped_at = NULL WHERE id = ?').run(before, ORDER);
+    const prepare = db.prepare.bind(db);
+    let raced = false;
+    db.prepare = (sql: string) => {
+      if (!raced && /^UPDATE wholesale_orders\s+SET status =/i.test(sql.trim())) {
+        db.sqlite.prepare("UPDATE wholesale_orders SET status = ?, updated_at = '2099-02-03T06:00:00Z' WHERE id = ?").run(winner, ORDER);
+        raced = true;
+      }
+      return prepare(sql);
+    };
+    const response = await wholesaleRequest(db, `/${ORDER}/transition`, 'POST', {
+      to, tracking_number: 'LATE-FIXTURE-TRACKING', carrier: 'Fixture carrier', shipping_amount: 200,
+    }, actor);
+    expect(raced).toBe(true);
+    const outcome = await response.json();
+    expect(response.status, JSON.stringify(outcome)).toBe(409);
+    expect(outcome).toMatchObject({ code: 'wholesale_state_changed' });
+    expect(db.sqlite.prepare('SELECT status, tracking_number, cancelled_at, confirmed_at, updated_at FROM wholesale_orders WHERE id = ?').get(ORDER))
+      .toEqual({ status: winner, tracking_number: null, cancelled_at: null, confirmed_at: null, updated_at: '2099-02-03T06:00:00Z' });
+    expect(db.sqlite.prepare('SELECT COUNT(*) n FROM stock_ledger').get()).toEqual({ n: 0 });
+    expect(db.sqlite.prepare('SELECT COUNT(*) n FROM invoices').get()).toEqual({ n: 0 });
+  });
+
+  it.each(['submitted', 'draft'])('does not replace a wholesale draft that became %s before the write', async winner => {
+    const db = await seedShippedOrder();
+    db.sqlite.prepare("UPDATE wholesale_orders SET status = 'draft', buyer_notes = 'Original note' WHERE id = ?").run(ORDER);
+    const prepare = db.prepare.bind(db);
+    let raced = false;
+    db.prepare = (sql: string) => {
+      if (!raced && /^DELETE FROM wholesale_order_items/i.test(sql.trim())) {
+        db.sqlite.prepare("UPDATE wholesale_orders SET status = ?, updated_at = '2099-02-03T06:00:00Z', buyer_notes = 'Newer note' WHERE id = ?").run(winner, ORDER);
+        raced = true;
+      }
+      return prepare(sql);
+    };
+    const response = await wholesaleRequest(db, `/${ORDER}`, 'PUT', {
+      currency: 'IDR', buyer_notes: 'Old note', shipping_address: 'Old address',
+      items: [{ supplier_listing_id: 'listing-supplier', grams: 150, unit_price_amount: 30000, unit_price_currency: 'IDR' }],
+    });
+    const outcome = await response.json();
+    expect(raced).toBe(true);
+    expect(response.status, JSON.stringify(outcome)).toBe(409);
+    expect(outcome).toMatchObject({ code: 'wholesale_state_changed' });
+    expect(db.sqlite.prepare('SELECT status, buyer_notes, shipping_address, updated_at, subtotal_amount, total_amount FROM wholesale_orders WHERE id = ?').get(ORDER))
+      .toEqual({ status: winner, buyer_notes: 'Newer note', shipping_address: 'Sydney', updated_at: '2099-02-03T06:00:00Z', subtotal_amount: 10000000, total_amount: 10320000 });
+    expect(db.sqlite.prepare('SELECT id, grams, unit_price_amount FROM wholesale_order_items WHERE order_id = ?').all(ORDER))
+      .toEqual([{ id: 'ws-item-1', grams: 500, unit_price_amount: 20000 }]);
+  });
+
+  it('keeps stock and invoices untouched when another receiver has taken the expired claim', async () => {
+    const db = await seedShippedOrder();
+    const prepare = db.prepare.bind(db);
+    let changedClaim = false;
+    db.prepare = (sql: string) => {
+      if (!changedClaim && /^UPDATE wholesale_orders\s+SET status = 'received'/i.test(sql.trim())) {
+        db.sqlite.prepare(`UPDATE wholesale_orders SET receive_claim_token = 'new-receiver',
+          receive_claimed_at = datetime('now') WHERE id = ?`).run(ORDER);
+        changedClaim = true;
+      }
+      return prepare(sql);
+    };
+
+    const stale = await receive(db);
+    expect(changedClaim).toBe(true);
+    expect.soft(stale.status, await stale.text()).toBe(409);
+    expect.soft(db.sqlite.prepare('SELECT status, receive_claim_token, invoice_id_supplier, invoice_id_buyer FROM wholesale_orders WHERE id = ?').get(ORDER))
+      .toEqual({ status: 'shipped', receive_claim_token: 'new-receiver', invoice_id_supplier: null, invoice_id_buyer: null });
+    expect.soft(db.sqlite.prepare('SELECT account_id, stock_grams FROM product_listings').all())
+      .toEqual([{ account_id: SUPPLIER, stock_grams: 900 }]);
+    expect.soft(db.sqlite.prepare('SELECT COUNT(*) n FROM stock_ledger').get()).toEqual({ n: 0 });
+    expect.soft(invoices(db)).toHaveLength(0);
+
+    db.sqlite.prepare(`UPDATE wholesale_orders SET receive_claimed_at = datetime('now', '-6 minutes') WHERE id = ?`).run(ORDER);
+    const recovered = await receive(db);
+    expect(recovered.status, await recovered.text()).toBe(200);
+    expect(db.sqlite.prepare('SELECT account_id, stock_grams FROM product_listings ORDER BY account_id').all())
+      .toEqual([{ account_id: BUYER, stock_grams: 500 }, { account_id: SUPPLIER, stock_grams: 400 }]);
+    expect(invoices(db)).toHaveLength(0);
+    expect((await invoice(db)).status).toBe(200);
+    expect(invoices(db)).toHaveLength(2);
+    const repeated = await receive(db);
+    expect(await repeated.json()).toMatchObject({ status: 'received', idempotent: true });
+    expect(invoices(db)).toHaveLength(2);
+  });
+
+  it.each([true, false])('reconciles two shipped orders sharing a buyer listing without an attached holding (%s)', async existingListing => {
+    const db = await seedShippedOrder();
+    const otherOrder = 'different-wholesale-order';
+    if (existingListing) {
+      db.sqlite.prepare(`INSERT INTO product_listings (id, account_id, profile_id, stock_grams, status, is_public)
+        VALUES ('listing-buyer', ?, 'profile-1', 20.75, 'active', 0)`).run(BUYER);
+    }
+    db.sqlite.prepare(`INSERT INTO wholesale_orders (id, supplier_account_id, buyer_account_id, status, currency,
+      subtotal_amount, shipping_amount, total_amount, shipping_address, shipped_at)
+      VALUES (?, ?, ?, 'shipped', 'IDR', 142500, 0, 142500, 'Sydney', '2026-08-20T00:00:00Z')`).run(otherOrder, SUPPLIER, BUYER);
+    db.sqlite.prepare(`INSERT INTO wholesale_order_items (id, order_id, supplier_listing_id, profile_id, grams,
+      unit_price_amount, unit_price_currency, line_total)
+      VALUES ('ws-item-2', ?, 'listing-supplier', 'profile-1', 7.125, 20000, 'IDR', 142500)`).run(otherOrder);
+
+    const batch = db.batch.bind(db);
+    let competingReceipt: Response | undefined;
+    db.batch = (async statements => {
+      db.batch = batch;
+      competingReceipt = await wholesaleRequest(db, `/${otherOrder}/transition`, 'POST', { to: 'received' });
+      return batch(statements);
+    }) as unknown as typeof db.batch;
+    const first = await receive(db);
+    expect(competingReceipt?.status).toBe(200);
+    const outcome = await first.json();
+    expect.soft(first.status, JSON.stringify(outcome)).toBe(409);
+    expect.soft(outcome).toMatchObject({ code: 'wholesale_receipt_stock_changed' });
+    expect.soft(db.sqlite.prepare('SELECT status, receive_claim_token FROM wholesale_orders WHERE id = ?').get(ORDER))
+      .toEqual({ status: 'shipped', receive_claim_token: null });
+    expect.soft(invoices(db)).toHaveLength(0);
+    expect((await wholesaleRequest(db, `/${otherOrder}/transition`, 'POST', { to: 'invoiced' })).status).toBe(200);
+    expect((await receive(db)).status).toBe(200);
+    const buyerStock = (existingListing ? 20.75 : 0) + 7.125 + 500;
+    const holdings = db.sqlite.prepare('SELECT id, stock_grams FROM products WHERE account_id = ?').all(BUYER);
+    const listings = db.sqlite.prepare('SELECT id, stock_grams, legacy_product_id FROM product_listings WHERE account_id = ?').all(BUYER);
+    expect.soft(holdings).toEqual([{ id: listings[0].legacy_product_id, stock_grams: buyerStock }]);
+    expect.soft(listings).toEqual([{ id: expect.any(String), stock_grams: buyerStock, legacy_product_id: expect.any(String) }]);
+    expect.soft(db.sqlite.prepare("SELECT stock_grams FROM product_listings WHERE id = 'listing-supplier'").get()).toEqual({ stock_grams: 392.875 });
+    expect.soft(db.sqlite.prepare('SELECT delta, product_id FROM stock_ledger WHERE account_id = ? ORDER BY delta').all(BUYER))
+      .toEqual([7.125, 500].map(delta => ({ delta, product_id: listings[0].legacy_product_id })));
+    expect.soft(db.sqlite.prepare('SELECT DISTINCT buyer_listing_id FROM wholesale_order_items').all())
+      .toEqual([{ buyer_listing_id: listings[0].id }]);
+    expect((await invoice(db)).status).toBe(200);
+    expect(invoices(db)).toHaveLength(4);
+    expect(await (await receive(db)).json()).toMatchObject({ status: 'received', idempotent: true });
+    expect(invoices(db)).toHaveLength(4);
+  });
+
+  it('keeps duplicate lines as two receipt quantities on the same holding', async () => {
+    const db = await seedShippedOrder();
+    db.sqlite.prepare(`INSERT INTO wholesale_order_items (id, order_id, supplier_listing_id, profile_id, grams,
+      unit_price_amount, unit_price_currency, line_total)
+      VALUES ('ws-item-2', ?, 'listing-supplier', 'profile-1', 7.125, 20000, 'IDR', 142500)`).run(ORDER);
+    const first = await receive(db);
+    expect(first.status, await first.text()).toBe(200);
+    const [listing] = db.sqlite.prepare('SELECT id, stock_grams, legacy_product_id FROM product_listings WHERE account_id = ?').all(BUYER);
+    expect(listing.stock_grams).toBe(507.125);
+    expect(db.sqlite.prepare('SELECT quantity_purchased, cost_amount FROM products WHERE account_id = ?').get(BUYER))
+      .toEqual({ quantity_purchased: 507.125, cost_amount: 10142500 });
+    expect(db.sqlite.prepare('SELECT id, stock_grams FROM products WHERE account_id = ?').all(BUYER))
+      .toEqual([{ id: listing.legacy_product_id, stock_grams: 507.125 }]);
+    expect(db.sqlite.prepare('SELECT delta, product_id FROM stock_ledger WHERE account_id = ? ORDER BY delta').all(BUYER))
+      .toEqual([7.125, 500].map(delta => ({ delta, product_id: listing.legacy_product_id })));
+    expect((await invoice(db)).status).toBe(200);
+    expect(db.sqlite.prepare('SELECT quantity FROM invoice_line_items ORDER BY quantity').all())
+      .toEqual([7.125, 7.125, 500, 500].map(quantity => ({ quantity })));
+  });
+
+  it('lets the buyer retry immediately after receipt preparation failed before the batch', async () => {
+    const db = await seedShippedOrder();
+    const prepare = db.prepare.bind(db);
+    let dropped = false;
+    db.prepare = (sql: string) => {
+      if (!dropped && /SELECT id, supplier_listing_id, profile_id, grams.*FROM wholesale_order_items/s.test(sql)) {
+        dropped = true;
+        throw new Error('Fixture interrupted receipt preparation');
+      }
+      return prepare(sql);
+    };
+
+    expect((await receive(db)).status).toBe(500);
+    expect(dropped).toBe(true);
+    expect.soft(db.sqlite.prepare('SELECT status, receive_claim_token FROM wholesale_orders WHERE id = ?').get(ORDER))
+      .toEqual({ status: 'shipped', receive_claim_token: null });
+    expect(invoices(db)).toHaveLength(0);
+    const retry = await receive(db);
+    expect(retry.status, await retry.text()).toBe(200);
+    expect(invoices(db)).toHaveLength(0);
+    expect((await invoice(db)).status).toBe(200);
+    expect(invoices(db)).toHaveLength(2);
+  });
+
+  it('keeps the full wholesale timeline, stock and invoices inside the buyer and supplier accounts', async () => {
+    const db = await seedShippedOrder();
+    seedIdentity(db, { userId: 'user-outsider', accountId: OUTSIDER, role: 'owner' });
+    db.sqlite.prepare(`INSERT INTO products (id, account_id, product_name, type, status, stock_grams, cost_amount, cost_currency)
+      VALUES ('supplier-holding', ?, 'Fixture oolong', 'Oolong', 'Active', 900, 10, 'Yuan')`).run(SUPPLIER);
+    db.exec("UPDATE product_listings SET legacy_product_id = 'supplier-holding' WHERE id = 'listing-supplier'");
+    const created = await wholesaleRequest(db, '', 'POST', {
+      supplier_account_id: SUPPLIER, currency: 'USD', shipping_address: 'Fixture delivery address',
+      items: [{ supplier_listing_id: 'listing-supplier', grams: 100, unit_price_amount: 0.25, unit_price_currency: 'USD' }],
+    });
+    expect(created.status).toBe(201);
+    const { order_id: id } = await created.json() as { order_id: string };
+    const path = `/${id}`;
+    const move = (to: string, account: string, fields = {}) =>
+      wholesaleRequest(db, path + '/transition', 'POST', { to, ...fields }, account);
+
+    const detail = async (account: string, state: string) => {
+      const response = await wholesaleRequest(db, path, 'GET', undefined, account);
+      expect(response.status).toBe(200);
+      const result = await response.json() as { order: Record<string, unknown> };
+      expect(result.order.status).toBe(state);
+      if (state !== 'draft') expect(result.order[`${state}_at`]).toEqual(expect.any(String));
+      return result.order;
+    };
+
+    await detail(BUYER, 'draft');
+    expect((await move('submitted', SUPPLIER)).status).toBe(403);
+    const outsider = await wholesaleRequest(db, path, 'GET', undefined, OUTSIDER);
+    expect(outsider.status).toBe(403);
+    expect(await outsider.json()).not.toHaveProperty('order');
+    for (const [state, account, fields] of [
+      ['submitted', BUYER, {}],
+      ['replied', SUPPLIER, { supplier_notes: 'Fixture delivery note' }],
+      ['submitted', BUYER, {}],
+      ['confirmed', SUPPLIER, { shipping_amount: 5 }],
+      ['shipped', SUPPLIER, { tracking_number: 'FIXTURE-TRACK', carrier: 'Fixture carrier' }],
+    ] as const) {
+      expect((await move(state, account, fields)).status).toBe(200);
+      await detail(BUYER, state);
+      await detail(SUPPLIER, state);
+    }
+
+    expect((await move('received', SUPPLIER)).status).toBe(403);
+    expect((await move('received', OUTSIDER)).status).toBe(403);
+    expect((await move('received', BUYER)).status).toBe(200);
+    expect(await (await move('received', BUYER)).json()).toMatchObject({ status: 'received', idempotent: true });
+    for (const account of [BUYER, SUPPLIER]) {
+      expect(await detail(account, 'received')).toMatchObject({
+        replied_at: expect.any(String), confirmed_at: expect.any(String), shipped_at: expect.any(String),
+        shipping_amount: 5, total_amount: 30, tracking_number: 'FIXTURE-TRACK',
+      });
+    }
+    const listingStock = db.sqlite.prepare(
+      "SELECT account_id, stock_grams FROM product_listings WHERE profile_id = 'profile-1' ORDER BY account_id",
+    ).all();
+    expect(listingStock).toEqual([{ account_id: BUYER, stock_grams: 100 }, { account_id: SUPPLIER, stock_grams: 800 }]);
+    expect(db.sqlite.prepare('SELECT account_id, delta FROM stock_ledger ORDER BY account_id').all()).toEqual([
+      { account_id: BUYER, delta: 100 }, { account_id: SUPPLIER, delta: -100 },
+    ]);
+    expect(invoices(db)).toHaveLength(0);
+    expect((await move('invoiced', BUYER)).status).toBe(200);
+    expect(invoices(db)).toMatchObject([
+      { account_id: BUYER, payment_status: 'unpaid', shipping_cost_usd: 5 },
+      { account_id: SUPPLIER, payment_status: 'unpaid', shipping_cost_usd: 5 },
+    ]);
   });
 
   const invoices = (db: SqliteD1) => db.sqlite.prepare(

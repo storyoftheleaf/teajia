@@ -6,6 +6,7 @@ import { CartItem as PublicCartItem } from '../../types';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { lazyPreload } from '../../lib/lazyWithRetry';
 import { EmblemLoader } from './EmblemLoader';
+import { useAppStore } from '../../lib/store';
 
 const PublicCart = lazyPreload(() => import('./PublicCart').then(m => ({ default: m.PublicCart })));
 
@@ -48,6 +49,7 @@ type CartPanelProps = { isOpen: boolean; onClose: () => void } & (AdminProps | P
 
 export const CartPanel: React.FC<CartPanelProps> = (props) => {
   const { isOpen, onClose } = props;
+  const buyerId = useAppStore(state => props.mode === 'public' ? state.activeUserId : null);
   // A first item gives the order panel a head start without loading its
   // checkout and QR code dependencies for every visitor.
   const hasOrder = props.mode === 'public' && props.cart.length > 0;
@@ -186,6 +188,7 @@ export const CartPanel: React.FC<CartPanelProps> = (props) => {
             <div className="flex flex-col flex-1 min-h-0">
               <Suspense fallback={<EmblemLoader />}>
                 <PublicCart
+                  key={buyerId ?? ''}
                   storeSlug={props.storeSlug}
                   storeName={props.storeName}
                   cart={props.cart}

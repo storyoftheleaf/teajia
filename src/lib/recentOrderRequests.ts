@@ -34,9 +34,13 @@ function normalizeRequest(raw: unknown): RecentOrderRequest | null {
   };
 }
 
-function readAll(storage: RequestStorage | null): RecentOrderRequest[] {
+function keyForBuyer(userId: string | null): string {
+  return userId ? `${STORAGE_KEY}:${encodeURIComponent(userId)}` : STORAGE_KEY;
+}
+
+function readAll(storage: RequestStorage | null, key: string): RecentOrderRequest[] {
   try {
-    const raw: unknown = JSON.parse(storage?.getItem(STORAGE_KEY) || '[]');
+    const raw: unknown = JSON.parse(storage?.getItem(key) || '[]');
     if (!Array.isArray(raw)) return [];
     return raw.map(normalizeRequest).filter((row): row is RecentOrderRequest => row !== null)
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
@@ -44,16 +48,17 @@ function readAll(storage: RequestStorage | null): RecentOrderRequest[] {
 }
 
 /** Private links stay on this browser, separately from the persisted query cache. */
-export function readRecentOrderRequests(storeSlug: string, storage = browserStorage()): RecentOrderRequest[] {
-  return readAll(storage).filter(row => row.storeSlug === storeSlug).slice(0, PER_STORE_LIMIT);
+export function readRecentOrderRequests(storeSlug: string, storage = browserStorage(), userId: string | null = null): RecentOrderRequest[] {
+  return readAll(storage, keyForBuyer(userId)).filter(row => row.storeSlug === storeSlug).slice(0, PER_STORE_LIMIT);
 }
 
 /** Storage failure must never turn a successfully saved request into a failed checkout. */
-export function rememberRecentOrderRequest(request: RecentOrderRequest, storage = browserStorage()): boolean {
+export function rememberRecentOrderRequest(request: RecentOrderRequest, storage = browserStorage(), userId: string | null = null): boolean {
   const next = normalizeRequest(request);
   if (!next || !storage) return false;
+  const key = keyForBuyer(userId);
   const counts = new Map<string, number>();
-  const rows = [next, ...readAll(storage).filter(row => row.trackingToken !== next.trackingToken)]
+  const rows = [next, ...readAll(storage, key).filter(row => row.trackingToken !== next.trackingToken)]
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
     .filter(row => {
       const count = counts.get(row.storeSlug) || 0;
@@ -61,7 +66,7 @@ export function rememberRecentOrderRequest(request: RecentOrderRequest, storage 
       return count < PER_STORE_LIMIT;
     }).slice(0, TOTAL_LIMIT);
   try {
-    storage.setItem(STORAGE_KEY, JSON.stringify(rows));
+    storage.setItem(key, JSON.stringify(rows));
     return true;
   } catch { return false; }
 }

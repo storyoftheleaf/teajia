@@ -173,3 +173,22 @@ test('browser-written owner claims cannot unlock a draft without a server grant'
   await page.goto('/read/rock-remembers');
   await expect(page).toHaveTitle('Not found · Teajia');
 });
+
+test('a warm curated visit checks withdrawal again before loading the story', async ({ page, baseURL }) => {
+  const origin = new URL(baseURL!).origin;
+  const story = '/read/porcelain-and-tea';
+  let state: 'live' | 'draft' = 'live';
+  await page.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
+  await page.route('**/api/public/read/publish-state', route => route.fulfill({ json: { states: { [story]: state } } }));
+  await page.route('**/api/story-content/porcelain-and-tea', route => route.fulfill({ json: { text: { 'title-1': 'Synthetic Curated Edition A' } } }));
+  await page.goto(story);
+  await expect(page.getByText('Synthetic Curated Edition A', { exact: true }).first()).toBeVisible();
+  await page.getByRole('link', { name: 'Back to Read' }).click();
+  await expect(page).toHaveURL('/read');
+  await expect(page.getByRole('heading', { name: /The Reading Room|The Art of Tea/ }).first()).toBeVisible();
+  state = 'draft';
+  await page.goBack();
+  await expect(page).toHaveURL(story);
+  await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
+  await expect(page.getByText('Synthetic Curated Edition A', { exact: true })).toHaveCount(0);
+});

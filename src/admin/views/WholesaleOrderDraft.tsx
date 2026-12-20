@@ -1,13 +1,15 @@
 import React, {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
 } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { wholesaleCurrenciesMatch, wholesaleLineTotal } from '../../lib/wholesaleQuote';
-import { api } from '../../lib/api';
+import { api, ApiError, isTokenScopedToAccount } from '../../lib/api';
+import { usePrivateQueryScope } from '../hooks/usePrivateQueryScope';
 import { useAppStore, selectHasBundle } from '../../lib/store';
 import { useShallow } from 'zustand/react/shallow';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
@@ -431,18 +433,31 @@ const LineItemRow: React.FC<LineItemRowProps> = ({
 
 export const WholesaleOrderDraft: React.FC = () => {
   const { orderId = 'new' } = useParams<{ orderId?: string }>();
-  const navigate = useNavigate();
+  const scope = usePrivateQueryScope();
+  const [accountId, userId] = scope.key;
+  if (!scope.ready) return <SkeletonLines />;
+  return <ScopedDraft key={JSON.stringify([accountId, userId, orderId])} orderId={orderId} accountId={accountId} userId={userId} />;
+};
 
-  const { memberships, activeAccountId, platformRole } = useAppStore(
+function ScopedDraft({ orderId, accountId, userId }: { orderId: string; accountId: string; userId: string }) {
+  const navigate = useNavigate();
+  const mounted = useRef(false);
+  useLayoutEffect(() => {
+    mounted.current = true;
+    return () => { mounted.current = false; };
+  }, []);
+  const isCurrent = useCallback(() => mounted.current && useAppStore.getState().activeAccountId === accountId
+    && isTokenScopedToAccount(accountId, userId), [accountId, userId]);
+
+  const { memberships, platformRole } = useAppStore(
     useShallow(s => ({
       memberships: s.memberships,
-      activeAccountId: s.activeAccountId,
       platformRole: s.platformRole,
     })),
   );
 
   // Bundle gate: Sell bundle required
-  const hasSell = selectHasBundle({ memberships, activeAccountId, platformRole }, 'sell');
+  const hasSell = selectHasBundle({ memberships, activeAccountId: accountId, platformRole }, 'sell');
 
   // ── Load state ─────────────────────────────────────────────────────────────
 
@@ -452,6 +467,7 @@ export const WholesaleOrderDraft: React.FC = () => {
   // Order envelope
   const [orderDetail, setOrderDetail] = useState<WholesaleOrderDetail | null>(null);
   const [orderStatus, setOrderStatus] = useState<WholesaleOrderStatus>('draft');
+  const [savedRevision, setSavedRevision] = useState<string>();
   const [persistedOrderId, setPersistedOrderId] = useState<string | null>(
     orderId && orderId !== 'new' ? orderId : null,
   );
@@ -500,6 +516,7 @@ export const WholesaleOrderDraft: React.FC = () => {
       });
       setOrderDetail(detail);
       setOrderStatus(detail.order.status);
+      setSavedRevision(detail.order.updated_at);
       setPersistedOrderId(detail.order.id);
       setShippingAddress(detail.order.shipping_address ?? '');
       setBuyerNotes(detail.order.buyer_notes ?? '');
@@ -554,6 +571,7 @@ export const WholesaleOrderDraft: React.FC = () => {
   // ── Save draft ─────────────────────────────────────────────────────────────
 
   const saveDraft = useCallback(async () => {
+    if (!isCurrent()) return;
     if (hasMixedCurrency) {
       setSaveStatus('error');
       setSubmitError('Use one currency for all lines before saving.');
@@ -575,7 +593,11 @@ export const WholesaleOrderDraft: React.FC = () => {
 
     try {
       if (persistedOrderId) {
-        await api.wholesale.updateOrder(persistedOrderId, { ...body, currency: orderCurrency });
+        const saved = await api.wholesale.updateOrder(persistedOrderId, {
+          ...body, currency: orderCurrency, expected_updated_at: savedRevision,
+        });
+        if (!isCurrent()) return;
+        setSavedRevision(saved.updated_at);
       } else {
         // New draft: requires a supplier. If none resolved yet, show error.
         if (!supplierAccountId || !orderCurrency) {
@@ -587,7 +609,9 @@ export const WholesaleOrderDraft: React.FC = () => {
           currency: orderCurrency,
           ...body,
         });
+        if (!isCurrent()) return;
         setPersistedOrderId(res.order_id);
+        setSavedRevision(res.updated_at);
         // Canonicalize URL without reloading the page
         window.history.replaceState(
           null,
@@ -602,12 +626,17 @@ export const WholesaleOrderDraft: React.FC = () => {
       setSaveTime(now);
       setSaveStatus('saved');
       setTimeout(() => setSaveStatus('idle'), 3000);
-    } catch {
+    } catch (error) {
+      if (error instanceof ApiError && error.data?.code === 'wholesale_state_changed') {
+        setSubmitError('This order changed in another tab. Reopen the draft to check the latest quantities and notes.');
+      }
       setSaveStatus('error');
     }
   }, [
+    isCurrent,
     hasMixedCurrency,
     persistedOrderId,
+    savedRevision,
     supplierAccountId,
     orderCurrency,
     shippingAddress,
@@ -618,6 +647,7 @@ export const WholesaleOrderDraft: React.FC = () => {
   // ── Submit ─────────────────────────────────────────────────────────────────
 
   const handleSubmitConfirm = async () => {
+    if (!isCurrent()) return;
     if (!persistedOrderId) {
       setSubmitError('Save the draft first, then submit.');
       setSubmitConfirming(false);
@@ -627,8 +657,9 @@ export const WholesaleOrderDraft: React.FC = () => {
     setSubmitError(null);
     try {
       // Persist current edits before transitioning
-      await api.wholesale.updateOrder(persistedOrderId, {
+      const saved = await api.wholesale.updateOrder(persistedOrderId, {
         currency: orderCurrency,
+        expected_updated_at: savedRevision,
         shipping_address: shippingAddress || null,
         buyer_notes: buyerNotes || null,
         items: items.map(it => ({
@@ -638,12 +669,15 @@ export const WholesaleOrderDraft: React.FC = () => {
           unit_price_currency: it.unit_price_currency,
         })),
       });
-      await api.wholesale.transition(persistedOrderId, { to: 'submitted' });
+      if (!isCurrent()) return;
+      setSavedRevision(saved.updated_at);
+      await api.wholesale.transition(persistedOrderId, { to: 'submitted', expected_updated_at: saved.updated_at });
+      if (!isCurrent()) return;
       navigate(`/admin/network/wholesale/${persistedOrderId}/timeline`);
-    } catch {
-      setSubmitError(
-        'Could not submit the order. Check your connection and try again.',
-      );
+    } catch (error) {
+      setSubmitError(error instanceof ApiError && error.data?.code === 'wholesale_state_changed'
+        ? 'This order changed in another tab. Reopen the draft to check the latest quantities and notes.'
+        : 'Could not submit the order. Check your connection and try again.');
       setSubmitConfirming(false);
     } finally {
       setSubmitting(false);
@@ -947,7 +981,7 @@ export const WholesaleOrderDraft: React.FC = () => {
                 <span className="font-mono text-ui-11">{saveTime}</span>
               </p>
             )}
-            {saveStatus === 'error' && (
+            {saveStatus === 'error' && !submitError && (
               <p className="font-body italic text-ui-13 text-tea-text-sec leading-[1.6] mb-4">
                 Couldn't reach the server. Your edits are held{' '}
                 {'—'} try again.
@@ -1052,4 +1086,4 @@ export const WholesaleOrderDraft: React.FC = () => {
       )}
     </div>
   );
-};
+}

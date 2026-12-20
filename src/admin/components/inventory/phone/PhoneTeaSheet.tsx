@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { X as XIcon } from 'lucide-react';
 import { ApiError, api } from '../../../../lib/api';
+import { useAppStore } from '../../../../lib/store';
+import { movementStorageKey, readPendingMovement, type PendingMovement } from '../movementRecovery';
 import type { Product } from '../../../types';
 import { fmtNum } from '../../../../utils/formatNumber';
 import { getThemeTextColor } from '../../../themeUtils';
@@ -111,9 +113,26 @@ export const PhoneTeaSheet: React.FC<PhoneTeaSheetProps> = ({
   const [why, setWhy] = useState<OutWhy>('sample_use');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
-  const [idempotencyKey, setIdempotencyKey] = useState(() => crypto.randomUUID());
+  const accountId = useAppStore(state => state.activeAccountId);
+  const userId = useAppStore(state => state.activeUserId);
+  const storageKey = movementStorageKey(`${accountId}:${userId}`, product.id);
+  const [retry, setRetry] = useState<{ key: string; movement: PendingMovement | null }>({ key: storageKey, movement: null });
+  const pending = retry.key === storageKey && retry.movement?.productId === product.id ? retry.movement : null;
+  const inFlight = useRef(false);
+  const requestScope = useRef<string | null>(storageKey);
   const amountRef = useRef<HTMLInputElement>(null);
   const aboveKeyboard = useSheetAboveKeyboard();
+
+  useEffect(() => {
+    requestScope.current = storageKey;
+    inFlight.current = false;
+    setSaving(false);
+    setError('');
+    let movement: PendingMovement | null = null;
+    try { movement = readPendingMovement(sessionStorage.getItem(storageKey)); } catch { /* Keep the mounted form usable. */ }
+    setRetry({ key: storageKey, movement });
+    return () => { requestScope.current = null; };
+  }, [storageKey]);
 
   // The count line can be a step the caller holds: opening and closing it go through the caller.
   const setWay = (next: Way | null) => {
@@ -123,7 +142,7 @@ export const PhoneTeaSheet: React.FC<PhoneTeaSheetProps> = ({
   const stepOpen = countStep?.open;
   useEffect(() => {
     if (stepOpen === undefined) return;
-    if (stepOpen && way !== 'count') { setOwnWay('count'); setAmount(String(Math.round(current))); setError(''); }
+    if (stepOpen && way !== 'count') { setOwnWay('count'); setAmount(String(current)); setError(''); }
     if (!stepOpen && way === 'count') { setOwnWay(null); setError(''); }
   }, [stepOpen]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -132,10 +151,11 @@ export const PhoneTeaSheet: React.FC<PhoneTeaSheetProps> = ({
   useEffect(() => { if (way) { amountRef.current?.focus(); amountRef.current?.select(); } }, [way]);
 
   const openWay = (w: Way) => {
+    if (pending || inFlight.current) return;
     setWay(w);
     setError('');
     // A sample is usually 5 g, so − opens on Sampled with 5 already typed.
-    setAmount(w === 'count' ? String(Math.round(current)) : w === 'out' ? String(DEFAULT_TASTE_GRAMS) : '');
+    setAmount(w === 'count' ? String(current) : w === 'out' ? String(DEFAULT_TASTE_GRAMS) : '');
     if (w === 'out') setWhy('sample_use');
   };
 
@@ -146,33 +166,58 @@ export const PhoneTeaSheet: React.FC<PhoneTeaSheetProps> = ({
   const tooMuch = next != null && next < 0;
 
   const saveStock = async () => {
-    if (!way || !valid || tooMuch || saving) return;
-    setSaving(true);
-    setError('');
-    try {
-      const result = await api.stockMovements.create(product.id, {
+    if (inFlight.current || (!pending && (!way || !valid || tooMuch))) return;
+    const intent = pending ?? {
+      productId: product.id,
+      body: {
         movement_type: way === 'count' ? 'recount' : way === 'in' ? 'receipt' : why,
         unit,
         expected_balance: current,
-        idempotency_key: idempotencyKey,
+        idempotency_key: crypto.randomUUID(),
         ...(way === 'count' ? { balance: typed } : { quantity: typed }),
-      });
-      onMovementRecorded(product.id, Number(result.after_balance), unit);
+      },
+    } satisfies PendingMovement;
+    const isCurrent = () => requestScope.current === storageKey
+      && useAppStore.getState().activeAccountId === accountId && useAppStore.getState().activeUserId === userId;
+    const clearRetry = () => {
+      try {
+        if (readPendingMovement(sessionStorage.getItem(storageKey))?.body.idempotency_key === intent.body.idempotency_key) {
+          sessionStorage.removeItem(storageKey);
+        }
+      } catch { /* The mounted state can still settle. */ }
+      if (isCurrent()) setRetry({ key: storageKey, movement: null });
+    };
+
+    if (!isCurrent()) return;
+    inFlight.current = true;
+    setSaving(true);
+    setError('');
+    setRetry({ key: storageKey, movement: intent });
+    try { sessionStorage.setItem(storageKey, JSON.stringify(intent)); } catch { /* Keep the mounted retry. */ }
+    try {
+      const result = await api.stockMovements.create(intent.productId, intent.body);
+      clearRetry();
+      if (!isCurrent()) return;
+      onMovementRecorded(intent.productId, Number(result.after_balance), intent.body.unit);
+      if (result.destination_product_id) {
+        onMovementRecorded(String(result.destination_product_id), Number(result.destination_after_balance), intent.body.unit);
+      }
       if (way === 'count' && readCount?.saved) readCount.saved(product, amount);
-      setIdempotencyKey(crypto.randomUUID());
       setWay(null);
       setAmount('');
     } catch (caught: unknown) {
-      if (caught instanceof ApiError && caught.status === 409 && Number.isFinite(Number(caught.data?.current_balance))) {
-        const latest = Number(caught.data?.current_balance);
+      const latest = caught instanceof ApiError && caught.status === 409 ? caught.data?.current_balance : undefined;
+      const changed = typeof latest === 'number' && Number.isFinite(latest);
+      if (changed || (caught instanceof ApiError && [400, 401, 403, 404, 422].includes(caught.status))) clearRetry();
+      if (!isCurrent()) return;
+      if (changed) {
         onMovementRecorded(product.id, latest, unit);
-        setIdempotencyKey(crypto.randomUUID());
-        setError(`Someone changed it meanwhile. It is ${whole(latest)} ${unitWord} now, check and save again.`);
+        setError(`Someone changed it meanwhile. It is ${latest} ${unitWord} now, check and save again.`);
       } else {
         setError(caught instanceof Error ? caught.message : 'Could not save. Try again.');
       }
     } finally {
-      setSaving(false);
+      if (isCurrent()) { inFlight.current = false; setSaving(false); }
     }
   };
 
@@ -237,18 +282,19 @@ export const PhoneTeaSheet: React.FC<PhoneTeaSheetProps> = ({
             </span>
           </div>
           <div className="flex items-center gap-1 mt-0.5 -ml-2">
-            <button type="button" onClick={() => openWay('out')} aria-label={`Take some ${product.productName} out`}
+            <button type="button" disabled={Boolean(pending)} onClick={() => openWay('out')} aria-label={`Take some ${product.productName} out`}
               className={`relative flex h-8 w-8 shrink-0 items-center justify-center text-ui-20 leading-none before:absolute before:inset-x-0 before:-inset-y-1.5 ${way === 'out' ? 'text-tea-gold' : 'text-tea-text-sec hover:text-tea-text'}`}>−</button>
             <button
               type="button"
               onClick={() => openWay('count')}
               aria-label={`Type a new count for ${product.productName}`}
+              disabled={Boolean(pending)}
               className={`${editBtn} min-w-[2.5rem] text-center ${numVal} ${isLow(product) ? 'text-tea-error' : ''}`}
             >
               {ware && product.quantityUnits == null ? '—' : whole(current)}
               <span className="ml-0.5 font-sans text-ui-10 text-tea-text-dim">{unitWord}</span>
             </button>
-            <button type="button" onClick={() => openWay('in')} aria-label={`Add some ${product.productName}`}
+            <button type="button" disabled={Boolean(pending)} onClick={() => openWay('in')} aria-label={`Add some ${product.productName}`}
               className={`relative flex h-8 w-8 shrink-0 items-center justify-center text-ui-20 leading-none before:absolute before:inset-x-0 before:-inset-y-1.5 ${way === 'in' ? 'text-tea-gold' : 'text-tea-text-sec hover:text-tea-text'}`}>+</button>
           </div>
         </div>
@@ -304,7 +350,17 @@ export const PhoneTeaSheet: React.FC<PhoneTeaSheetProps> = ({
       </div>
 
       {tools}
-      {way && (
+      {pending && <div className="flex flex-wrap items-center justify-between gap-2 border-b border-tea-border py-2">
+        <p role="status" className="text-ui-12 text-tea-text-sec">
+          {saving ? 'Checking stock change…' : 'The previous stock change is unconfirmed.'}{' '}
+          {pending.body.movement_type === 'recount' ? 'Count' : 'Quantity'} {pending.body.balance ?? pending.body.quantity} {pending.body.unit === 'unit' ? 'pc' : 'g'}.
+        </p>
+        <button type="button" disabled={saving} onClick={() => { void saveStock(); }}
+          className="tap-target px-1 text-ui-14 text-tea-gold disabled:text-tea-text-dim">
+          Retry original movement
+        </button>
+      </div>}
+      {way && !pending && (
         <form onSubmit={e => { e.preventDefault(); void saveStock(); }} className="border-b border-tea-border">
           <div className="flex items-center h-14 gap-1.5 text-ui-14 text-tea-text-sec">
             <span className="shrink-0">{way === 'count' ? 'On the shelf' : way === 'in' ? 'Added' : 'Took out'}</span>

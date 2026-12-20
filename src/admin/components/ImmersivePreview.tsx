@@ -1,25 +1,28 @@
-// src/admin/components/ImmersivePreview.tsx
-// AR.5 live preview: renders the current block stack through the REAL immersive
-// reader section components (renderBlock), so what Adrian arranges in the editor
-// is exactly what publishes. A width toggle frames the same blocks at phone
-// (390px) and desktop (1024px) so both forms are visible without leaving the
-// editor. The desktop frame is scaled down to fit the narrow editor pane; the
-// content renders at true width inside, then transforms to fit (transform only,
-// GPU-safe). Reading-progress and scroll-highlight are scroll-driven against the
-// real window, so this is a faithful arrangement preview, not a perfect runtime.
-import React, { useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { useTheme } from '../../context/ThemeContext';
 import type { ArticleBlock } from '../../types';
 import { renderBlock } from '../../components/immersive/sections';
 import '../../styles/reader-animations.css';
 
 type PreviewWidth = 'phone' | 'desktop';
 
-const FRAME: Record<PreviewWidth, { w: number; label: string }> = {
-  phone: { w: 390, label: 'Phone' },
-  desktop: { w: 1024, label: 'Desktop' },
+export function focusLastInReaderPreview(frame: HTMLIFrameElement) {
+  const controls = Array.from(frame.contentDocument?.querySelectorAll<HTMLElement>(
+    'a[href]:not([tabindex="-1"]), button:not(:disabled), [tabindex="0"]',
+  ) ?? []).filter(control => control.getClientRects().length && !control.closest('[hidden], [inert], [aria-hidden="true"]'));
+  (controls.pop() ?? frame).focus();
+}
+
+// A real viewport is needed for the reader's media queries and viewport units.
+const PREVIEW_DOCUMENT = '<!doctype html><html lang="en"><head><meta charset="utf-8"><base target="_parent"></head><body></body></html>';
+
+const FRAME: Record<PreviewWidth, { w: number; h: number; label: string }> = {
+  phone: { w: 390, h: 844, label: 'Phone' },
+  desktop: { w: 1024, h: 768, label: 'Desktop' },
 };
 
-export const ImmersivePreview: React.FC<{ blocks: ArticleBlock[] }> = ({ blocks }) => {
+export const ImmersivePreview: React.FC<{ blocks: ArticleBlock[]; onFrameKeyDown?: (event: KeyboardEvent) => void }> = ({ blocks, onFrameKeyDown }) => {
   const [width, setWidth] = useState<PreviewWidth>('phone');
 
   return (
@@ -32,6 +35,7 @@ export const ImmersivePreview: React.FC<{ blocks: ArticleBlock[] }> = ({ blocks 
             key={key}
             type="button"
             onClick={() => setWidth(key)}
+            aria-pressed={width === key}
             className={`px-3 py-1 rounded-full text-ui-11 tracking-[0.06em] transition-colors ${
               width === key
                 ? 'cta-solid'
@@ -45,13 +49,13 @@ export const ImmersivePreview: React.FC<{ blocks: ArticleBlock[] }> = ({ blocks 
       </div>
 
       {/* Scroll surface holding the framed render */}
-      <div data-testid="immersive-preview-scroll" className="flex-1 overflow-auto bg-tea-bg">
+      <div data-testid="immersive-preview-scroll" className="min-h-0 flex-1 overflow-hidden bg-tea-bg">
         {blocks.length === 0 ? (
           <div className="flex items-center justify-center h-40">
             <p className="text-ui-12 text-tea-text-dim">Nothing to preview yet. Add blocks in the editor.</p>
           </div>
         ) : (
-          <PreviewFrame width={width}>
+          <PreviewFrame width={width} onKeyDown={onFrameKeyDown}>
             <div className="bg-tea-bg text-tea-text" data-testid="immersive-preview-article">
               {blocks.map((block, i) => renderBlock(block, i))}
             </div>
@@ -62,42 +66,69 @@ export const ImmersivePreview: React.FC<{ blocks: ArticleBlock[] }> = ({ blocks 
   );
 };
 
-// Frames the true-width render and scales it to fit the editor pane. The phone
-// frame fits as-is in most editor widths; the desktop frame scales down via a
-// container-query-free fixed approach: render at FRAME.w then scale by the pane
-// width measured at mount + resize. Scale uses transform (compositable).
-const PreviewFrame: React.FC<{ width: PreviewWidth; children: React.ReactNode }> = ({ width, children }) => {
-  const outerRef = React.useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(1);
-  const target = FRAME[width].w;
+// Scale the viewport to fit the pane's width. The document inside the frame
+// scrolls itself, so its sticky sections and scroll effects see the right viewport.
+const PreviewFrame: React.FC<{ width: PreviewWidth; onKeyDown?: (event: KeyboardEvent) => void; children: React.ReactNode }> = ({ width, onKeyDown, children }) => {
+  const slot = useRef<HTMLDivElement>(null);
+  const { theme } = useTheme();
+  const [frameDocument, setFrameDocument] = useState<Document | null>(null);
+  const [size, setSize] = useState({ width: 0, height: 0 });
+  const target = FRAME[width];
+  const scale = Math.min(1, Math.max(1, size.width - 2) / target.w);
+  const height = Math.max(1, Math.min(target.h, (size.height - 2) / scale));
 
-  React.useEffect(() => {
-    const el = outerRef.current;
-    if (!el) return;
-    const measure = () => {
-      const avail = el.clientWidth - 24; // mat padding
-      setScale(avail >= target ? 1 : Math.max(0.2, avail / target));
-    };
+  useLayoutEffect(() => {
+    const element = slot.current;
+    if (!element) return;
+    const measure = () => setSize({ width: element.clientWidth, height: element.clientHeight });
     measure();
-    const ro = new ResizeObserver(measure);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [target]);
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  const loadFrame = (event: React.SyntheticEvent<HTMLIFrameElement>) => {
+    const doc = event.currentTarget.contentDocument;
+    if (!doc || doc.URL !== 'about:srcdoc') return;
+    const styles = document.head.querySelectorAll('style, link[rel="stylesheet"]');
+    doc.head.append(...Array.from(styles, style => doc.importNode(style, true)));
+    doc.documentElement.className = theme;
+    setFrameDocument(doc);
+  };
+
+  useEffect(() => {
+    if (frameDocument) frameDocument.documentElement.className = theme;
+  }, [frameDocument, theme]);
+
+  useEffect(() => {
+    if (!frameDocument || !onKeyDown) return;
+    frameDocument.addEventListener('keydown', onKeyDown, true);
+    return () => frameDocument.removeEventListener('keydown', onKeyDown, true);
+  }, [frameDocument, onKeyDown]);
 
   return (
-    <div ref={outerRef} className="flex justify-center px-3 py-4">
-      <div
-        className="rounded-xl overflow-hidden border border-tea-border shadow-xl"
-        style={{
-          width: target,
-          transform: `scale(${scale})`,
-          transformOrigin: 'top center',
-          // collapse the visual footprint to the scaled height so the scroll
-          // area does not reserve full unscaled space
-          marginBottom: scale < 1 ? `calc((${scale} - 1) * 100%)` : undefined,
-        }}
-      >
-        {children}
+    <div className="flex h-full flex-col px-3 py-4">
+      <div ref={slot} className="flex min-h-0 flex-1 justify-center">
+        <div
+          className="relative overflow-hidden rounded-xl border border-tea-border shadow-xl"
+          style={{ boxSizing: 'content-box', width: target.w * scale, height: height * scale }}
+        >
+          <iframe
+            title="Immersive reader preview"
+            tabIndex={onKeyDown ? 0 : undefined}
+            className="absolute inset-0 block border-0"
+            sandbox="allow-same-origin allow-top-navigation-by-user-activation"
+            srcDoc={PREVIEW_DOCUMENT}
+            onLoad={loadFrame}
+            style={{
+              width: target.w,
+              height,
+              transform: `scale(${scale})`,
+              transformOrigin: 'top left',
+            }}
+          />
+          {frameDocument && createPortal(children, frameDocument.body)}
+        </div>
       </div>
     </div>
   );

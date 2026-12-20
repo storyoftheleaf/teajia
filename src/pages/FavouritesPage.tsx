@@ -4,8 +4,9 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Icons } from '../components/Icons';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
-import { api, hasToken, type MyFavourites } from '../lib/api';
+import { api, getTokenClaims, hasToken, type MyFavourites } from '../lib/api';
 import { useAppStore } from '../lib/store';
+import { favoriteEditTime, recordFavoriteRemoval } from '../lib/favoriteEdits';
 import { MY_FAVOURITES_KEY } from '../lib/favouritesTypes';
 import { favouritesOpen } from '../lib/favouritesOpen';
 import { SiteNotFound } from '../components/SiteNotFound';
@@ -68,9 +69,7 @@ function OpenFavouritesPage() {
   const navigate = useNavigate();
   const authed = hasToken();
   const qc = useQueryClient();
-  const favoriteTeas = useAppStore(s => s.favoriteTeas);
-  const toggleFavoriteTea = useAppStore(s => s.toggleFavoriteTea);
-  const mergeFavorites = useAppStore(s => s.mergeFavorites);
+  const activeUserId = useAppStore(s => s.activeUserId);
 
   useEffect(() => {
     if (!authed) navigate(`/signin?returnTo=${encodeURIComponent('/account/favourites')}`, { replace: true });
@@ -99,12 +98,17 @@ function OpenFavouritesPage() {
         await api.favourites.markChestTea(id, false);
         await qc.invalidateQueries({ queryKey: ['cellar'] });
       } else {
-        // The heart's own list, changed exactly as the heart changes it.
-        if (!favoriteTeas.includes(id)) mergeFavorites([id]);
-        toggleFavoriteTea(id);
+        const claims = getTokenClaims();
+        if (!claims || claims.sub !== activeUserId) throw new Error('Sign in again to change your favourites.');
+        const removedAt = favoriteEditTime();
+        await api.favourites.unkeepShopTea(id, { userId: claims.sub, accountId: claims.active_account_id ?? null });
+        recordFavoriteRemoval(claims.sub, id, removedAt);
       }
+      return activeUserId;
     },
-    onSuccess: (_result, { kind, id }) => drop(kind, id),
+    onSuccess: (userId, { kind, id }) => {
+      if (useAppStore.getState().activeUserId === userId) drop(kind, id);
+    },
   });
 
   // Pieces kept from the Tea Table, while it is open (src/lib/teaTable.ts). Its own record, read on its own.

@@ -1,34 +1,34 @@
-import { guestSignInPath } from '../../lib/authNavigation';
 import { Button } from '../shared/Button';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, ApiError } from '../../lib/api';
+import { privateSessionReflectionArchiveKey } from '../../lib/memberRecordsApi';
 import { useAppStore } from '../../lib/store';
 
-export function PrivateSessionReflection({ token }: { token: string }) {
+export function PrivateSessionReflection({ token, seatScoped = false }: { token: string; seatScoped?: boolean }) {
   const accountId = useAppStore(state => state.activeAccountId);
   const userId = useAppStore(state => state.activeUserId);
   const location = useLocation();
   const queryClient = useQueryClient();
   const key = [accountId, userId, token].join(':');
-  return <ReflectionEditor key={key} token={token} accountId={accountId} userId={userId}
+  return <ReflectionEditor key={key} token={token} accountId={accountId} userId={userId} seatScoped={seatScoped}
     returnTo={location.pathname + location.search} onSaved={() => {
-      queryClient.invalidateQueries({ queryKey: ['private-session-reflections', accountId, userId] });
+      queryClient.invalidateQueries({ queryKey: privateSessionReflectionArchiveKey(userId) });
     }} />;
 }
 
-function ReflectionEditor({ token, accountId, userId, returnTo, onSaved }: {
-  token: string; accountId: string | null; userId: string | null; returnTo: string; onSaved: () => void;
+function ReflectionEditor({ token, accountId, userId, seatScoped, returnTo, onSaved }: {
+  token: string; accountId: string | null; userId: string | null; seatScoped: boolean; returnTo: string; onSaved: () => void;
 }) {
   const [reflection, setReflection] = useState('');
   const restored = useRef(false);
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState('');
   const query = useQuery({
-    queryKey: ['private-session-reflection', accountId, userId, token],
-    queryFn: () => api.sessionReflections.get(token),
-    enabled: Boolean(accountId && userId),
+    queryKey: ['private-session-reflection', accountId, userId, token, seatScoped],
+    queryFn: () => api.sessionReflections.get(token, seatScoped),
+    enabled: Boolean(userId),
     retry: false,
   });
   useEffect(() => {
@@ -42,7 +42,7 @@ function ReflectionEditor({ token, accountId, userId, returnTo, onSaved }: {
     setSaving(true);
     setFeedback('');
     try {
-      await api.sessionReflections.save(token, reflection);
+      await api.sessionReflections.save(token, reflection, seatScoped);
       setFeedback('Private reflection saved');
       onSaved();
     } catch (error) {
@@ -54,7 +54,7 @@ function ReflectionEditor({ token, accountId, userId, returnTo, onSaved }: {
     <section aria-label="Private reflection" className="mt-6 border-t border-tea-border pt-4">
       <h2 className="h2 text-tea-text mb-2">Private reflection</h2>
       {!userId || !accountId ? (
-        <Link to={guestSignInPath(returnTo)} className="tap-target inline-flex text-ui-13 text-tea-text-sec">
+        <Link to="/signin" state={{ sitReturn: { path: returnTo } }} className="tap-target inline-flex text-ui-13 text-tea-text-sec">
           Sign in to keep a private reflection
         </Link>
       ) : query.isLoading ? <p className="text-ui-13 text-tea-text-sec">Loading reflection…</p> : query.isError && !notCreated ? (

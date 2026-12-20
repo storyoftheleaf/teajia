@@ -2,7 +2,8 @@
 /**
  * mag-send: a magazine draft (DEV, in Adrian's vault) becomes a story's page.
  *
- *   node scripts/mag-send.mjs send "<DEV file>" <piece> [--check] [--slug <slug>]
+ *   node scripts/mag-send.mjs send "<DEV file>" <piece> [--check] [--offline] [--slug <slug>]
+ *   node scripts/mag-send.mjs send "<DEV file>" <piece> --preview <dir> --approval <json> [--check]
  *   node scripts/mag-send.mjs seed "<DEV file>" <piece>
  *
  * send   Reads the draft, refuses anything not ready (an unapproved ==line==,
@@ -22,21 +23,43 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { parseArgs } from 'node:util';
+import { createPrivatePreview } from './mag-private-preview.mjs';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const convDir = path.join(repo, 'src/pages/read/conversation');
 const m = await import(pathToFileURL(path.join(convDir, 'magSend.ts')).href);
 
 const [cmd, devPath, piece, ...rest] = process.argv.slice(2);
-const flag = (name) => rest.includes(`--${name}`);
-const opt = (name) => { const i = rest.indexOf(`--${name}`); return i >= 0 ? rest[i + 1] : undefined; };
-if (!['send', 'seed'].includes(cmd) || !devPath || !piece) {
-  console.error('Usage: node scripts/mag-send.mjs send|seed "<DEV file>" <piece> [--check] [--slug <slug>]');
+const say = (s) => console.log(s);
+const fail = (s) => { console.error(`✗ ${s}`); process.exit(1); };
+if (!['send', 'seed'].includes(cmd) || !devPath || !/^[a-z0-9][a-z0-9-]*$/i.test(piece ?? '')) {
+  console.error('Usage: node scripts/mag-send.mjs send|seed "<DEV file>" <piece> [--check] [--offline] [--slug <slug>] [--preview <dir> --approval <json>]');
   process.exit(2);
 }
 
-const say = (s) => console.log(s);
-const fail = (s) => { console.error(`✗ ${s}`); process.exit(1); };
+let options;
+try {
+  ({ values: options } = parseArgs({ args: rest, options: {
+    check: { type: 'boolean' }, offline: { type: 'boolean' }, slug: { type: 'string' },
+    preview: { type: 'string' }, approval: { type: 'string' },
+  } }));
+} catch (error) {
+  fail(error.message);
+}
+const { check, offline, slug: requestedSlug, preview, approval } = options;
+if (cmd === 'seed' && rest.length) fail('Seed does not accept send options.');
+if (preview !== undefined || approval !== undefined) {
+  if (cmd !== 'send' || !preview || !approval || requestedSlug !== undefined) {
+    fail('Private preview requires send, --preview <dir> and --approval <json>, with no --slug.');
+  }
+  try {
+    say(createPrivatePreview({ repo, devPath, piece, preview, approval, check, layout: m }));
+  } catch (error) {
+    fail(error.message);
+  }
+  process.exit(0);
+}
 
 const storyFile = path.join(convDir, 'pieces', `${piece}.story.ts`);
 const pieceFile = path.join(convDir, 'pieces', `${piece}.ts`);
@@ -102,8 +125,9 @@ try {
 // Photographs: every one in the folder is placed, and every placed one is in the folder.
 // share.jpg is the card a pasted link shows (functions/_middleware.ts), not a photograph of the story.
 const SHARE_CARD = 'share.jpg';
-const slug = opt('slug') ?? prev?.images?.replace(/^\/read\/|\/$/g, '') ?? prev?.slug;
+const slug = requestedSlug ?? prev?.images?.replace(/^\/read\/|\/$/g, '') ?? prev?.slug;
 if (!slug) fail('No image folder: pass --slug for a new story.');
+if (!/^[a-z0-9][a-z0-9-]*$/.test(slug)) fail('Image folder must be a slug.');
 const imgDir = path.join(repo, 'public/read', slug);
 const onDisk = fs.existsSync(imgDir) ? fs.readdirSync(imgDir).filter((f) => /\.(jpe?g|png|webp)$/i.test(f) && f !== SHARE_CARD) : [];
 const placed = new Set(m.placedFiles(story));
@@ -121,10 +145,12 @@ const dropped = [...before.keys()].filter((id) => !after.has(id));
 
 // Owner edits saved on the live page, by key, so none lands on different words unnoticed.
 let edits = null;
-try {
-  const res = await fetch(`https://api.teajia.com/api/story-content/${encodeURIComponent(prev?.slug ?? slug)}`, { signal: AbortSignal.timeout(10000) });
-  if (res.ok) edits = (await res.json()).text ?? {};
-} catch { /* offline: reported below */ }
+if (!offline) {
+  try {
+    const res = await fetch(`https://api.teajia.com/api/story-content/${encodeURIComponent(prev?.slug ?? slug)}`, { signal: AbortSignal.timeout(10000) });
+    if (res.ok) edits = (await res.json()).text ?? {};
+  } catch { /* unavailable: reported below */ }
+}
 const editWarn = edits ? Object.keys(edits).filter((k) => changed.includes(k)) : [];
 
 // A story may go out before its photographs: no cover (the page typesets one),
@@ -136,10 +162,11 @@ say(`${after.size} passages: ${changed.length} changed, ${added.length} new, ${d
 changed.forEach((id) => say(`  changed ${id}: "${after.get(id).slice(0, 70)}"`));
 added.forEach((id) => say(`  new ${id}: "${after.get(id).slice(0, 70)}"`));
 dropped.forEach((id) => say(`  gone ${id}: "${before.get(id).slice(0, 70)}"`));
-if (edits === null) say('! Could not read the page edits saved on teajia.com; check none sits on a changed passage.');
+if (offline) say('Offline: skipped the live page edit lookup.');
+else if (edits === null) say('! Could not read the page edits saved on teajia.com; check none sits on a changed passage.');
 else if (editWarn.length) say(`! A page edit is saved on a changed passage (${editWarn.join(', ')}): it will still show over the new words. Bring the edit into the draft, or clear it on the page.`);
 
-if (flag('check')) { say('Check only: nothing written.'); process.exit(0); }
+if (check) { say('Check only: nothing written.'); process.exit(0); }
 const source = path.basename(devPath, '.md');
 fs.writeFileSync(storyFile, m.storyToTs(story, source));
 say(`✓ Wrote ${path.relative(repo, storyFile)}`);

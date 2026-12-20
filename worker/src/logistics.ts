@@ -11,6 +11,7 @@ type Env = { DB:D1Database; inventoryReceipts?:InventoryReceiptService };
 type Scope = {accountId:string;userId:string;email?:string|null};
 type Row = Record<string,any>;
 export type LogisticsAction = 'order'|'arrive'|'create'|'update'|'dispatch'|'receive'|'cancel'|'service_create'|'service_update'|'service_archive'|'address_create'|'address_update'|'address_archive';
+export const STUDIO_RECEIPT_CHANGED = 'studio_receipt_changed';
 export class LogisticsError extends Error { constructor(message:string,public status=400, public code?:string){super(message);} }
 function fail(message:string,status=400):never {throw new LogisticsError(message,status);}
 const parse=(value:any,fallback:any=null)=>{try{return JSON.parse(value)}catch{return fallback}};
@@ -271,7 +272,10 @@ export async function mutateLogistics(env:Env,scope:Scope,action:LogisticsAction
    if(prior){if(prior.shipment_line_id!==line.id||Number(prior.quantity)!==quantity)fail('Receipt key already used with different quantities',409);}
    else {
     if(await hasOpenStudioReferral(env, account, line.id)) throw new LogisticsError(STUDIO_REFERRAL_MESSAGE, 409, STUDIO_REFERRAL_OPEN);
-    if(!['in_transit','partially_received'].includes(shipment.state)||quantity>Number(line.quantity)-Number(line.received_quantity))fail('Dispatch first, then receive only outstanding shipment quantities',409);
+    if (shipment.state === 'received' || quantity > Number(line.quantity) - Number(line.received_quantity)) {
+      throw new LogisticsError('The count changed. Review the outstanding shipment quantities.', 409, STUDIO_RECEIPT_CHANGED);
+    }
+    if (!['in_transit', 'partially_received'].includes(shipment.state)) fail('Dispatch first, then receive only outstanding shipment quantities', 409);
    }
    lines.push({...line,quantity,movementKey});
   }

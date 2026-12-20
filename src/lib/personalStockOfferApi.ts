@@ -19,9 +19,10 @@ export const personalStockOfferApi = {
   publish: (id: string, offer: ShelfOfferInput, expectedPriceUsd: number): Promise<{ offer: PersonalStockOffer }> => authedFetch(offerUrl(id), {
     method: 'POST', body: JSON.stringify({ ...offer, expected_price_usd: expectedPriceUsd }), callerRefreshesCommerce: true,
   }),
-  withdraw: (id: string): Promise<{ ok: boolean }> => authedFetch(offerUrl(id), {
-    method: 'DELETE', callerRefreshesCommerce: true,
-  }),
+  withdraw: (id: string, offerId: string): Promise<{ ok: boolean }> => authedFetch(
+    `${offerUrl(id)}?offer_id=${encodeURIComponent(offerId)}`,
+    { method: 'DELETE', callerRefreshesCommerce: true },
+  ),
 };
 
 const accountUrl = () => `${getApiOrigin()}/api/me/tea-chest/account`;

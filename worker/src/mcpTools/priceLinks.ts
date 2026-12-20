@@ -28,7 +28,7 @@ type Row = Record<string, any>;
 const OWNER_TIERS = new Set(['platform_owner', 'account_owner']);
 
 /** A stocked line (product, quantity, unit price), or a piece with no stock record (customName, pieces, price per piece). */
-interface DraftLine { productId: string | null; customName?: string; grams: number; pricePerGramUsd: number }
+export interface DraftLine { productId: string | null; customName?: string; grams: number; pricePerGramUsd: number }
 type DraftInvoiceTicket = {
   kind: 'invoices:draft';
   accountId: string;
@@ -84,10 +84,14 @@ function actorRole(auth: ToolAuth) {
   return OWNER_TIERS.has(auth.creatorTier) ? 'owner' : 'staff';
 }
 
-async function authorize(env: ToolEnv, auth: ToolAuth, lines: DraftLine[]) {
+/** The shop's own line check (prices, grants, owners), shared with edit_invoice_lines. */
+export async function authorizeDraftLines(env: ToolEnv, auth: ToolAuth, lines: DraftLine[], sellerId?: string | null) {
   try {
+    if (sellerId && !env.invoiceSellerContext) return { error: 'sales_authorization_unavailable' };
+    const seller = sellerId ? await env.invoiceSellerContext!(auth.accountId, sellerId)
+      : { actorUserId: auth.userId, actorRole: actorRole(auth) };
     return await authorizeInvoiceLines(env, {
-      accountId: auth.accountId, actorUserId: auth.userId, actorRole: actorRole(auth),
+      accountId: auth.accountId, ...seller,
       lines: lines.map(line => ({ product_id: line.productId, custom_name: line.customName ?? null, quantity: line.grams, price_at_sale: line.pricePerGramUsd, ...(line.customName ? { quantity_unit: 'unit' as const } : {}) })),
     });
   } catch (error) {
@@ -112,7 +116,7 @@ const draftInvoice: ToolHandler = async (env, auth, args) => {
 
   const confirm = str(args?.confirm, 100);
   if (!confirm) {
-    const authorized = await authorize(env, auth, parsed);
+    const authorized = await authorizeDraftLines(env, auth, parsed);
     if (!Array.isArray(authorized)) return authorized;
     const names = new Map<string, string>();
     for (const line of parsed) {
@@ -145,7 +149,7 @@ const draftInvoice: ToolHandler = async (env, auth, args) => {
   const ticket = await consumeTicket<DraftInvoiceTicket, 'invoices:draft'>(env, confirm, 'invoices:draft', auth);
   if (!ticket || ticket.userId !== auth.userId || ticket.customerName !== customerName
     || JSON.stringify(ticket.lines) !== JSON.stringify(parsed)) return INVALID_TICKET;
-  const authorized = await authorize(env, auth, ticket.lines);
+  const authorized = await authorizeDraftLines(env, auth, ticket.lines);
   if (!Array.isArray(authorized)) return authorized;
 
   const invoiceId = crypto.randomUUID();

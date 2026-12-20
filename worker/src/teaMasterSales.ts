@@ -1,5 +1,6 @@
 import { isDiscountLine } from './invoiceDiscount';
 import { isStoredTeaType } from '../../src/wisdom/vocabulary';
+import { ledgerTime } from '../../shared/stockUndo';
 
 /* ── Currency canonicalization ──
    The map moved to `src/lib/currency.ts` so the admin reads the same one. It
@@ -33,17 +34,12 @@ type GrantValidationReason =
   | 'price_below_floor'
   | 'quantity_limit_exceeded';
 
-const timestamp = (value: string): number => {
-  const parsed = Date.parse(value);
-  return Number.isFinite(parsed) ? parsed : Number.NaN;
-};
-
 export function isGrantActive(grant: SalesGrantTerms, now: string | Date = new Date()): boolean {
   if (grant.revokedAt) return false;
-  const nowValue = now instanceof Date ? now.getTime() : timestamp(now);
+  const nowValue = now instanceof Date ? now.getTime() : ledgerTime(now);
   if (!Number.isFinite(nowValue)) return false;
-  if (grant.startsAt && (!Number.isFinite(timestamp(grant.startsAt)) || timestamp(grant.startsAt) > nowValue)) return false;
-  if (grant.expiresAt && (!Number.isFinite(timestamp(grant.expiresAt)) || timestamp(grant.expiresAt) <= nowValue)) return false;
+  if (grant.startsAt && (!Number.isFinite(ledgerTime(grant.startsAt)) || ledgerTime(grant.startsAt) > nowValue)) return false;
+  if (grant.expiresAt && (!Number.isFinite(ledgerTime(grant.expiresAt)) || ledgerTime(grant.expiresAt) <= nowValue)) return false;
   return true;
 }
 
@@ -185,8 +181,8 @@ export async function authorizeInvoiceLines(env: { DB: D1Database }, input: {
         grantRow = await env.DB.prepare(
           `SELECT * FROM sales_grants
            WHERE account_id = ? AND product_id = ? AND seller_user_id = ? AND revoked_at IS NULL
-             AND (starts_at IS NULL OR starts_at <= datetime('now'))
-             AND (expires_at IS NULL OR expires_at > datetime('now'))
+             AND (starts_at IS NULL OR julianday(starts_at) <= julianday('now'))
+             AND (expires_at IS NULL OR julianday(expires_at) > julianday('now'))
            ORDER BY created_at DESC, id DESC LIMIT 1`
         ).bind(input.accountId, line.product_id, input.actorUserId).first() as Record<string, unknown> | null;
       } catch {

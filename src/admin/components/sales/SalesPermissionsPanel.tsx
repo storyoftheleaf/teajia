@@ -1,9 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Loader2, Pencil, Plus, RefreshCw, Trash2 } from 'lucide-react';
 import { TYPOGRAPHY_CLASSES } from '../../../designTokens';
-import { api } from '../../../lib/api';
+import { ApiError, api } from '../../../lib/api';
 import type { SalesGrant, SalesGrantWrite, SalesOwnerShareType } from '../../../lib/api';
 import type { AccountMember } from '../../../types';
+import { ledgerTime } from '../../../../shared/stockUndo';
 
 type PanelMode = 'loading' | 'error' | 'list' | 'create' | 'edit';
 
@@ -14,7 +15,7 @@ export function sellCapableMembers(members: AccountMember[]): AccountMember[] {
 
 const time = (value: string | null | undefined, fallback: number) => {
   if (!value) return fallback;
-  const parsed = new Date(value).getTime();
+  const parsed = ledgerTime(value);
   return Number.isFinite(parsed) ? parsed : fallback;
 };
 
@@ -39,7 +40,7 @@ const isActive = (grant: SalesGrant) => {
 
 const money = (value: number) => `$${value.toFixed(2)}`;
 const dateLabel = (value: string | null) => value
-  ? new Date(value).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })
+  ? new Date(ledgerTime(value)).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })
   : null;
 
 interface GrantFormValues {
@@ -52,7 +53,17 @@ interface GrantFormValues {
   expires_at: string;
 }
 
-const toLocalInput = (value: string | null) => value ? value.slice(0, 16) : '';
+const toLocalInput = (value: string | null) => {
+  const instant = ledgerTime(value);
+  if (!Number.isFinite(instant)) return '';
+  const offsetMs = new Date(instant).getTimezoneOffset() * 60_000;
+  return new Date(instant - offsetMs).toISOString().slice(0, 16);
+};
+
+const toStoredTime = (value: string, current: string | null) => {
+  if (value === toLocalInput(current)) return current;
+  return value ? new Date(value).toISOString() : null;
+};
 const formValues = (grant?: SalesGrant | null): GrantFormValues => ({
   seller_user_id: grant?.seller_user_id || '',
   price_floor: grant?.price_floor == null ? '' : String(grant.price_floor),
@@ -63,15 +74,15 @@ const formValues = (grant?: SalesGrant | null): GrantFormValues => ({
   expires_at: toLocalInput(grant?.expires_at ?? null),
 });
 
-const toWrite = (values: GrantFormValues, productId = ''): SalesGrantWrite => ({
+const toWrite = (values: GrantFormValues, productId: string, current: SalesGrant | null): SalesGrantWrite => ({
   product_id: productId,
   seller_user_id: values.seller_user_id,
   price_floor: values.price_floor === '' ? null : Number(values.price_floor),
   owner_share_type: values.owner_share_type,
   owner_share_value: Number(values.owner_share_value),
   quantity_limit: values.quantity_limit === '' ? null : Number(values.quantity_limit),
-  starts_at: values.starts_at ? new Date(values.starts_at).toISOString() : null,
-  expires_at: values.expires_at ? new Date(values.expires_at).toISOString() : null,
+  starts_at: toStoredTime(values.starts_at, current?.starts_at ?? null),
+  expires_at: toStoredTime(values.expires_at, current?.expires_at ?? null),
 });
 
 interface ViewProps {
@@ -145,6 +156,7 @@ export const SalesPermissionsPanelView: React.FC<ViewProps> = ({
         </div>
         <button type="button" onClick={onBeginCreate} disabled={Boolean(rosterError) || eligible.length === 0} className="tap-target shrink-0 inline-flex items-center gap-1.5 text-ui-12 text-tea-gold hover:text-tea-gold-lt disabled:text-tea-text-dim"><Plus size={14} />Grant</button>
       </div>
+      {error && <p role="alert" className="text-ui-12 text-tea-error">{error}</p>}
       {rosterError && <div className="mt-3 flex items-center justify-between gap-3 rounded-md border border-tea-border bg-tea-surface p-3"><p className="text-ui-12 text-tea-text-sec">Eligible sellers could not be loaded.</p><button type="button" onClick={onRetry} className="tap-target text-ui-12 text-tea-gold">Retry</button></div>}
       {grants.length === 0 ? <p className="py-5 text-ui-12 text-tea-text-sec">No active sales permissions for this product.</p> : (
         <div className="mt-3 divide-y divide-tea-border border-y border-tea-border">
@@ -199,7 +211,7 @@ export const SalesPermissionsPanel: React.FC<SalesPermissionsPanelProps> = ({ pr
   useEffect(() => { void load(); }, [load]);
 
   const submit = async (values: GrantFormValues) => {
-    const write = toWrite(values, productId);
+    const write = toWrite(values, productId, editingGrant);
     if (!editingGrant && grants.some(grant => grantsOverlap(grant, write))) {
       setError('This seller already has an overlapping active permission. Edit or revoke it first.'); return;
     }
@@ -211,7 +223,14 @@ export const SalesPermissionsPanel: React.FC<SalesPermissionsPanelProps> = ({ pr
       if (editingGrant) await api.sales.updateGrant(editingGrant.id, write);
       else await api.sales.createGrant(write);
       setEditingGrant(null); await load();
-    } catch (cause) { setError(cause instanceof Error ? cause.message : 'Permission could not be saved.'); }
+    } catch (cause) {
+      if (editingGrant && cause instanceof ApiError && cause.data?.code === 'grant_revoked') {
+        setGrants(current => current.filter(grant => grant.id !== editingGrant.id));
+        setEditingGrant(null);
+        setMode('list');
+      }
+      setError(cause instanceof Error ? cause.message : 'Permission could not be saved.');
+    }
     finally { setBusy(false); }
   };
 

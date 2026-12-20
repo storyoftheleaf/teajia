@@ -210,6 +210,32 @@ describe('personal seller Stock, checkout and Sales', () => {
     expect(stock(db, seller.holdingId)).toBe(150);
   });
 
+  it('refuses a stale withdrawal of a replaced offer and returns the current offer once', async () => {
+    const db = database();
+    const seller = await createSeller(db, mei);
+    const earlier = await publish(db, seller);
+    const withdraw = (id: string) => request(db, seller.offerPath + '?offer_id=' + encodeURIComponent(id), {
+      actor: seller.actor, method: 'DELETE',
+    });
+    expect(await json(await withdraw(earlier))).toMatchObject({ restored_grams: 50 });
+    const current = await publish(db, seller, { ...offer, name: 'Replacement offer', grams: 40, price_amount: 30 });
+    expect(current).not.toBe(earlier);
+    const stale = await withdraw(earlier);
+    expect.soft(stale.status, await stale.clone().text()).toBe(409);
+    expect.soft(await stale.json()).toMatchObject({ code: 'personal_offer_changed' });
+    expect.soft(stock(db, seller.holdingId)).toBe(110);
+    expect.soft(stock(db, current)).toBe(40);
+    expect.soft((await request(db, `/api/s/${seller.slug}/products/${current}`)).status).toBe(200);
+    expect((await request(db, `/api/s/${seller.slug}/products/${earlier}`)).status).toBe(404);
+    expect(await json(await withdraw(current))).toMatchObject({ restored_grams: 40 });
+    expect(await json(await withdraw(current))).toMatchObject({ restored_grams: 0 });
+    expect(stock(db, seller.holdingId)).toBe(150);
+    expect(db.sqlite.prepare(`SELECT delta, balance_after FROM stock_ledger
+      WHERE product_id = ? AND note = 'Personal offer withdrawn' ORDER BY rowid`).all(seller.holdingId)).toEqual([
+      { delta: 50, balance_after: 150 }, { delta: 40, balance_after: 150 },
+    ]);
+  });
+
   it('requires the seller’s own payable profile even if another seller hosts the storefront', async () => {
     const db = database();
     const seller = await createSeller(db, mei, false);

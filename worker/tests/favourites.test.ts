@@ -82,6 +82,20 @@ describe('favourites', () => {
     expect(Object.keys(mine).sort()).toEqual(['articles', 'chest_teas', 'shop_teas']);
   });
 
+  it('takes one shop tea off the person’s list across old and shop-scoped rows', async () => {
+    database.exec(`INSERT INTO user_favorites (user_id, account_id, item_id)
+      VALUES ('reader', NULL, 'tea-shown'), ('reader', 'different-shop', 'tea-shown')`);
+    const path = '/api/me/favourites/shop-teas/tea-shown';
+    expect((await call('DELETE', path, null)).status).toBe(401);
+    expect((await call('DELETE', path, 'reader', undefined, false)).status).toBe(404);
+    expect((await favourites('reader')).shop_teas.map(tea => tea.id)).toEqual(['tea-shown']);
+    for (let i = 0; i < 2; i++) expect((await call('DELETE', path, 'reader')).status).toBe(200);
+    expect((await favourites('reader')).shop_teas).toEqual([]);
+    expect((await favourites('other')).shop_teas.map(tea => tea.id)).toEqual(['tea-shown']);
+    expect(database.sqlite.prepare('SELECT user_id, item_id FROM user_favorites ORDER BY user_id').all())
+      .toEqual([{ user_id: 'other', item_id: 'tea-shown' }, { user_id: 'reader', item_id: 'tea-hidden' }]);
+  });
+
   it('calls a kept tea by the name the shop shows', async () => {
     database.exec("UPDATE products SET given_name = 'Quiet Cliff' WHERE id = 'tea-shown'");
     expect((await favourites('reader')).shop_teas[0].name).toBe('Quiet Cliff');

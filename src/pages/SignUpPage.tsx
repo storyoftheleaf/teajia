@@ -2,12 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../hooks/useAuth';
 import { authPagePath, authReturnTo } from '../lib/authNavigation';
+import { clearSitOAuthReturn, readSitOAuthReturn } from '../lib/sitSignInReturn';
 import { googleSignInHref } from '../lib/googleSignInNonce';
 import { Icons } from '../components/Icons';
 import { passwordProblem, PASSWORD_HINT, PASSWORD_MIN_LENGTH } from '../../shared/passwordStrength';
 import { API_URL, clearPendingSignup, restorePendingSignup, type PendingSignup } from '../lib/api';
 import { useHeldTitle } from '../hooks/useHeldTitle';
-import { keepTeaserFor } from '../lib/keepTeaser';
+import { clearInvoiceJoinReturn, invoiceJoinReturn, keepTeaserFor } from '../lib/keepTeaser';
 import { KeepTeaserHead } from '../components/auth/KeepTeaserHead';
 import { SIGNUP_EMAIL_CONSENT_LABEL } from '../lib/emailConsent';
 import { holdSignupEmailConsent, useSignupEmailConsent } from '../lib/emailConsentApi';
@@ -22,7 +23,11 @@ export default function SignUpPage() {
   const navigate = useNavigate();
   const auth = useAuth();
   const [searchParams] = useSearchParams();
-  const destination = authReturnTo(searchParams.get('returnTo'));
+  const returnTo = searchParams.get('returnTo');
+  const sitReturn = readSitOAuthReturn(returnTo);
+  const invoiceReturn = invoiceJoinReturn(returnTo);
+  const destination = authReturnTo(sitReturn?.path, invoiceReturn, returnTo);
+  const signInPath = authPagePath('signin', sitReturn || invoiceReturn ? returnTo : destination);
   // Sent here by an invoice's Keep: the page shows the teas being kept.
   const [keeping] = useState(() => keepTeaserFor(destination));
   const [name, setName] = useState('');
@@ -87,7 +92,10 @@ export default function SignUpPage() {
     setLoading(true);
     try {
       await auth.verifySignup(pendingSignup, verificationCode);
-      navigate(destination, { replace: true });
+      clearSitOAuthReturn(returnTo);
+      clearInvoiceJoinReturn(returnTo);
+      navigate(destination, { replace: true, state: sitReturn?.afterSitCredential
+        ? { afterSitCredential: sitReturn.afterSitCredential } : undefined });
     } catch (err: unknown) {
       setVerificationFailures(count => count + 1);
       setError((err as Error)?.message || 'Verification failed. Check the code and try again.');
@@ -208,7 +216,7 @@ export default function SignUpPage() {
       {API_URL && (
         <div className="mb-3">
           <GoogleDoor
-            href={googleSignInHref(`${API_URL}/api/auth/google?return=${encodeURIComponent(authPagePath('signin', destination))}`)}
+            href={googleSignInHref(`${API_URL}/api/auth/google?return=${encodeURIComponent(signInPath)}`)}
             onClick={() => holdSignupEmailConsent(emailUpdates)}
           >
             Continue with Google
@@ -308,7 +316,7 @@ export default function SignUpPage() {
           </button>
         )}
         <button
-          onClick={() => navigate(authPagePath('signin', destination))}
+          onClick={() => navigate(signInPath)}
           className="link-text py-3 -my-3 hover:opacity-80 transition-opacity"
         >
           Already have an account? Sign in

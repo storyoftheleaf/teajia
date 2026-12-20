@@ -12,7 +12,7 @@ import type { LogisticsAddress, LogisticsFreight, LogisticsOrder, LogisticsRecei
 import { estimatePackedVolume, type PackedItemKind } from '../../../lib/logisticsFreight';
 import { TYPOGRAPHY_CLASSES as T } from '../../../designTokens';
 import { LogisticsMutation, ManifestButtons, logisticsNumber as n, logisticsUnit as u, shipmentManifest } from './LogisticsControls';
-import { confirmStudioReceipt, readReceiveIntent, remainingReceiptQuantities, selectedReceiptLines } from './logisticsReceipt';
+import { confirmStudioReceipt, readReceiveIntent, remainingReceiptQuantities, selectedReceiptLines, studioReceiptStorageKey } from './logisticsReceipt';
 import { StudioReferralForm } from './StudioReceiptReferral';
 import { useLogisticsAction, LogisticsActionError } from './useLogisticsAction';
 import { referenceUrl } from './logisticsManifest';
@@ -116,11 +116,12 @@ function ShipmentReceive({ shipment, orders, busy, mutate: save, accountId, rece
 }) {
   const { mutate, error } = useLogisticsAction(save);
   const errorId = useId();
-  const storageKey = `teajia:studio-receive:${accountId}:${shipment.id}`;
+  const storageKey = studioReceiptStorageKey(accountId, shipment.id);
   const [pending, setPending] = useState<LogisticsReceiveInput | null>(() => readReceiveIntent(storageKey));
   const [quantities, setQuantities] = useState<Record<string, string>>({});
   const [openedManually, setOpenedManually] = useState(Boolean(pending) && autoOpenRetry);
-  const expanded = openedManually || Boolean(receiptLineId);
+  const completed = shipment.state === 'received';
+  const expanded = openedManually || (!completed && Boolean(receiptLineId));
   const close = () => {
     setOpenedManually(false);
     setReferringId(null);
@@ -154,9 +155,10 @@ function ShipmentReceive({ shipment, orders, busy, mutate: save, accountId, rece
     return sum;
   }, { grams: 0, pieces: 0 });
   const summary = [totals.grams ? `${n(totals.grams)} g` : '', totals.pieces ? `${n(totals.pieces)} pc` : ''].filter(Boolean).join(' + ');
+  if (completed && !pending) return null;
   return <div className="logistics-receive"><div className="logistics-actions">
     <button type="button" className="tap-target purchase-tracking-button logistics-record-arrival"
-      aria-label="Record studio arrival" aria-haspopup="dialog" onClick={() => setOpenedManually(true)}>
+      aria-label={pending ? 'Retry studio arrival' : 'Record studio arrival'} aria-haspopup="dialog" onClick={() => setOpenedManually(true)}>
       {pending ? 'Retry arrival' : 'Receive at studio'}
     </button>
   </div><TrackingTask open={expanded} onClose={close} compact
@@ -233,9 +235,14 @@ function ShipmentReceive({ shipment, orders, busy, mutate: save, accountId, rece
         onReceived(result.shipment, input.lines);
       }
       catch (cause) {
-        if (cause instanceof ApiError && cause.data?.code === 'studio_referral_open') setQuantities({});
-        if (cause instanceof ApiError && ([400, 401, 403, 404, 422].includes(cause.status) || cause.data?.code === 'studio_referral_open')) {
-          setPending(null); try { sessionStorage.removeItem(storageKey); } catch { /* Keep correction available. */ }
+        if (cause instanceof ApiError) {
+          const code = cause.data?.code;
+          const countChanged = code === 'studio_referral_open' || code === 'studio_receipt_changed';
+          if (countChanged) setQuantities({});
+          if (countChanged || [400, 401, 403, 404, 422].includes(cause.status)) {
+            setPending(null);
+            try { sessionStorage.removeItem(storageKey); } catch { /* Keep correction available. */ }
+          }
         }
         throw cause;
       }
@@ -362,7 +369,7 @@ export function LogisticsShipmentCard({ shipment, orders, addresses = [], busy, 
     <div className="logistics-card-actions">
       {state === 'draft' && <ShipmentDispatch key={shipment.id} shipment={displayed} busy={busy} mutate={mutate}
         onDispatched={snapshot => { setDispatched(snapshot); onShipmentChanged?.(snapshot); }} onEdit={() => setEditor('shipment')}/>}
-      {(state === 'in_transit' || state === 'partially_received') &&
+      {(state === 'in_transit' || state === 'partially_received' || state === 'received') &&
         <ShipmentReceive key={`${accountId}:${shipment.id}`} shipment={displayed} orders={orders} busy={busy}
           mutate={mutate} accountId={accountId} receiptLineId={receiptLineId} onCloseReceipt={onCloseReceipt} autoOpenRetry={autoOpenReceiptRetry} onReceived={onReceived}/>}
       {state !== 'draft' && <button type="button" className="tap-target purchase-tracking-button" aria-haspopup="dialog"

@@ -103,7 +103,7 @@ export async function preparePurchaseReceipt(env: Environment, ctx: Context, id:
   const order = await env.DB.prepare('SELECT * FROM purchase_orders WHERE id=? AND account_id=?').bind(id,ctx.accountId).first() as any;
   if (!order) return { status:404, value:{error:'Purchase order not found'} };
   if (order.receipt_id) return { status:200, value:{receipt_id:order.receipt_id,unresolved_items:[],already_prepared:true,lines:receiptLines(order.items_json)} };
-  if (order.status==='cancelled') return {status:409,value:{error:'Cancelled purchases cannot create an expected delivery'}};
+  if (order.status==='cancelled') return {status:409,value:{error:'This purchase was cancelled.',code:'purchase_cancelled'}};
   let items: any[];
   try { items = replacement ?? JSON.parse(order.items_json); if (!Array.isArray(items) || !items.length) throw new Error(); }
   catch { return { status:400, value:{error:'Purchase lines are required'} }; }
@@ -164,7 +164,12 @@ export async function preparePurchaseReceipt(env: Environment, ctx: Context, id:
     existing_arrival_only:valid.length === 0 && unresolved.every(line => line.code === 'existing_arrival'),
   }};
   const receiptId=`po_${id}`;const complete=valid.every(line=>line.received===line.quantity);
-  const statements:D1PreparedStatement[]=[...draftStatements,env.DB.prepare(`INSERT INTO inventory_receipts(id,account_id,state,vendor_name,source_kind,source_ref,created_by_user_id,idempotency_key,request_fingerprint,transport_mode) VALUES(?,?,?,?,?,?,?,?,?,?)`).bind(receiptId,ctx.accountId,complete?'received':valid.some(line=>line.received>0)?'partially_received':'ordered',order.vendor_name,'purchase_order',id,ctx.userId,`purchase:${id}`,JSON.stringify(items),order.ship_mode??null)];
+  // If cancellation won during preparation, account_id cannot resolve and the
+  // whole batch rolls back, including any proposed Stock item or receipt line.
+  const statements: D1PreparedStatement[] = [...draftStatements, env.DB.prepare(`
+    INSERT INTO inventory_receipts(id,account_id,state,vendor_name,source_kind,source_ref,created_by_user_id,idempotency_key,request_fingerprint,transport_mode)
+    VALUES (?, (SELECT account_id FROM purchase_orders WHERE id=? AND account_id=? AND status <> 'cancelled' AND receipt_id IS NULL), ?,?,?,?,?,?,?,?)
+  `).bind(receiptId,id,ctx.accountId,complete?'received':valid.some(line=>line.received>0)?'partially_received':'ordered',order.vendor_name,'purchase_order',id,ctx.userId,`purchase:${id}`,JSON.stringify(items),order.ship_mode??null)];
   for (const [index,line] of valid.entries()) {
     line.item.receipt_line_id = `${receiptId}_${index}`;
     const statedTotal = finiteAmount(line.item.total_cost ?? line.item.line_total);
@@ -177,7 +182,13 @@ export async function preparePurchaseReceipt(env: Environment, ctx: Context, id:
   }
   statements.push(env.DB.prepare("UPDATE purchase_orders SET receipt_id=?,items_json=?,status=?,updated_at=datetime('now') WHERE id=? AND account_id=? AND receipt_id IS NULL").bind(receiptId,JSON.stringify(valid.map(line=>line.item)),complete?'received':placement?.status??'ordered',id,ctx.accountId));
   try { await env.DB.batch(statements); }
-  catch (error) { const raced=await env.DB.prepare('SELECT receipt_id, items_json FROM purchase_orders WHERE id=? AND account_id=?').bind(id,ctx.accountId).first() as any;if(raced?.receipt_id)return {status:200,value:{receipt_id:raced.receipt_id,unresolved_items:[],already_prepared:true,lines:receiptLines(raced.items_json)}};throw error; }
+  catch (error) {
+    const raced = await env.DB.prepare('SELECT status, receipt_id, items_json FROM purchase_orders WHERE id=? AND account_id=?')
+      .bind(id, ctx.accountId).first<{ status: string; receipt_id: string | null; items_json: string }>();
+    if (raced?.status === 'cancelled') return { status: 409, value: { error: 'This purchase was cancelled.', code: 'purchase_cancelled' } };
+    if (raced?.receipt_id) return {status:200,value:{receipt_id:raced.receipt_id,unresolved_items:[],already_prepared:true,lines:receiptLines(raced.items_json)}};
+    throw error;
+  }
   return {status:200,value:{receipt_id:receiptId,unresolved_items:[],already_prepared:false,lines:receiptLines(JSON.stringify(valid.map(line => line.item)))}};
 }
 

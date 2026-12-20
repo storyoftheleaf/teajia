@@ -1,25 +1,26 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { Button } from '../components/shared/Button';
 import { GuestBook } from '../components/events/GuestBook';
 import { PlaylistSection } from '../components/events/PlaylistSection';
 import { PrivateKeptSetup } from '../components/events/PrivateKeptSetup';
+import { PrivateSessionReflection } from '../components/events/PrivateSessionReflection';
 import { SessionGallery } from '../components/events/SessionGallery';
 import { ThanksTeas } from '../components/events/ThanksTeas';
 import { PaperNotesLine } from '../components/events/PaperNotesLine';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import type { InventoryItem } from '../types';
 import { anyoneHostsOpen } from '../lib/anyoneHosts';
+import type { SitSignInReturn } from '../lib/sitSignInReturn';
 import { ApiError, currentSignInToken } from '../lib/api';
 import { useAppStore } from '../lib/store';
 import { holdKeepTeaser } from '../lib/keepTeaser';
-import { guestSignInPath } from '../lib/authNavigation';
 import { firstTableOpen } from '../lib/firstTable';
 import { recapPath } from '../lib/publicSitConnections';
 import { teaSpacePath } from './teaHouses/teaSpacePath';
 import {
-  afterSitDeviceKey, askToKeepSit, forgetKeepSit, getAfterSitCredential, keepSitAsked, keepSitInAccount,
+  afterSitDeviceKey, askToKeepSit, forgetKeepSit, currentAfterSitCredential, getAfterSitRevision, keepSitAsked, keepSitInAccount,
   lookupAfterSitRecap, subscribeAfterSitCredential, type AfterSitRecap,
 } from '../lib/afterSitAccess';
 
@@ -31,12 +32,13 @@ type RecapState =
 type AddToCart = (item: InventoryItem, grams: number, totalUsd: number) => void;
 
 export default function AfterSitPage({ onAddToCart }: { onAddToCart?: AddToCart }) {
-  const { credential, revision } = useSyncExternalStore(subscribeAfterSitCredential, getAfterSitCredential);
-  return <AfterSitContent key={revision} credential={credential} onAddToCart={onAddToCart} />;
+  const { state, key } = useLocation();
+  const revision = useSyncExternalStore(subscribeAfterSitCredential, getAfterSitRevision);
+  return <AfterSitContent key={`${key}:${revision}`} credential={currentAfterSitCredential(state)} onAddToCart={onAddToCart} />;
 }
 
 /** The after-sit page for one link, also shown on the guest's own seat link once the sit is over. */
-export function AfterSitContent({ credential, onAddToCart }: { credential: string; onAddToCart?: AddToCart }) {
+export function AfterSitContent({ credential, seatToken, onAddToCart }: { credential: string; seatToken?: string; onAddToCart?: AddToCart }) {
   const [state, setState] = useState<RecapState>({ status: credential ? 'loading' : 'missing' });
   const [attempt, setAttempt] = useState(0);
   const userId = useAppStore(store => store.activeUserId);
@@ -83,15 +85,16 @@ export function AfterSitContent({ credential, onAddToCart }: { credential: strin
           <DeviceSetup key={state.deviceKey} deviceKey={state.deviceKey} onRemoved={() => setState({ status: 'missing' })} />
         </>
       )}
-      {state.status === 'ready' && <SitRecap {...state} credential={credential} onAddToCart={onAddToCart}
+      {state.status === 'ready' && <SitRecap {...state} credential={credential} seatToken={seatToken} onAddToCart={onAddToCart}
         onKept={() => setAttempt(value => value + 1)} />}
     </article>
   );
 }
 
-function SitRecap({ recap, deviceKey, credential, onAddToCart, onKept }: {
-  recap: AfterSitRecap; deviceKey: string; credential: string; onAddToCart?: AddToCart; onKept: () => void;
+function SitRecap({ recap, deviceKey, credential, seatToken, onAddToCart, onKept }: {
+  recap: AfterSitRecap; deviceKey: string; credential: string; seatToken?: string; onAddToCart?: AddToCart; onKept: () => void;
 }) {
+  const { pathname, search } = useLocation();
   const userId = useAppStore(store => store.activeUserId);
   // A seat no account holds yet: signed in, she keeps the sit first, and then
   // the setup, the photographs and the Guest Book open as for any linked guest.
@@ -131,8 +134,10 @@ function SitRecap({ recap, deviceKey, credential, onAddToCart, onKept }: {
       {!keepFirst && (
         <>
           <PrivateKeptSetup token={credential} setupId={recap.event.id} teas={recap.teas}
-            afterSit={{ cacheKey: deviceKey, deviceFallback: <DeviceSetup key={deviceKey} recap={recap} deviceKey={deviceKey} /> }} />
+            afterSit={{ cacheKey: deviceKey, deviceFallback: <DeviceSetup key={deviceKey} recap={recap} deviceKey={deviceKey}
+              signInReturn={seatToken ? { path: pathname + search } : { path: '/after-sit', afterSitCredential: credential }} /> }} />
           {anyoneHostsOpen() && <SessionGallery credential={credential} galleryKey={deviceKey} setupId={recap.event.id} />}
+          {seatToken && <PrivateSessionReflection token={seatToken} seatScoped />}
           <GuestBook token={credential} afterSitKey={deviceKey} setupId={recap.event.id} teas={recap.teas} />
         </>
       )}
@@ -150,7 +155,9 @@ function readDeviceSetup(key: string) {
   try { return localStorage.getItem(key); } catch { return null; }
 }
 
-function DeviceSetup({ recap, deviceKey, onRemoved }: { recap?: AfterSitRecap; deviceKey: string; onRemoved?: () => void }) {
+function DeviceSetup({ recap, deviceKey, onRemoved, signInReturn }: {
+  recap?: AfterSitRecap; deviceKey: string; onRemoved?: () => void; signInReturn?: SitSignInReturn;
+}) {
   const [saved, setSaved] = useState(() => readDeviceSetup(deviceKey));
   const [error, setError] = useState(false);
 
@@ -181,9 +188,10 @@ function DeviceSetup({ recap, deviceKey, onRemoved }: { recap?: AfterSitRecap; d
           <Button type="button" variant={recap.seat === 'open' ? 'secondary' : 'primary'} className="tap-target" onClick={() => change(true)}>Save on this device</Button>
         )}
       </div>
-      {recap && recap.seat !== 'open' && (
+      {signInReturn && recap?.seat !== 'open' && (
         <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-2`}>
-          To save it in Your sits, <Link to={guestSignInPath('/after-sit')} className={TYPOGRAPHY_CLASSES.link}>sign in</Link> with the account linked to your seat, then reopen the message from your host.
+          To save in Your sits, <Link to="/signin" state={{ sitReturn: signInReturn }} className={TYPOGRAPHY_CLASSES.link}>sign in</Link>
+          {' '}with the account linked to your seat.
         </p>
       )}
       {error && <p role="alert" className={TYPOGRAPHY_CLASSES.bodyLight}>This browser couldn’t update your saved sit.</p>}
@@ -228,7 +236,7 @@ function KeepSit({ recap, credential, onKept }: { recap: AfterSitRecap; credenti
   function signInToKeep() {
     askToKeepSit(credential);
     holdKeepTeaser({ path: '/after-sit', from: recap.event.title, teas: recap.teas.map(tea => ({ name: tea.name })) });
-    navigate(guestSignInPath('/after-sit'));
+    navigate('/signin', { state: { sitReturn: { path: '/after-sit', afterSitCredential: credential } } });
   }
 
   return (

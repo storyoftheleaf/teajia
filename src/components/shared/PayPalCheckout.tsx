@@ -2,10 +2,12 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { API_URL, fetchWithTimeout } from '../../lib/api';
 import { Button } from './Button';
+import { useCheckoutHoldExpired } from './useCheckoutHoldExpired';
 
 interface PayPalCheckoutProps {
   trackingToken: string;
   invoiceId?: string;
+  paymentDeadlineMs?: number;
   onConfirmed: () => void;
 }
 
@@ -28,7 +30,8 @@ async function paypalRequest<T>(url: string, body?: Record<string, string>): Pro
 }
 
 /** Shown only when the production API explicitly enables this merchant checkout. */
-export const PayPalCheckout: React.FC<PayPalCheckoutProps> = ({ trackingToken, invoiceId, onConfirmed }) => {
+export const PayPalCheckout: React.FC<PayPalCheckoutProps> = ({ trackingToken, invoiceId, paymentDeadlineMs = NaN, onConfirmed }) => {
+  const holdExpired = useCheckoutHoldExpired(paymentDeadlineMs);
   const [searchParams, setSearchParams] = useSearchParams();
   const [config, setConfig] = useState<PayPalConfig | null>(null);
   const [state, setState] = useState<CheckoutState>('idle');
@@ -89,7 +92,7 @@ export const PayPalCheckout: React.FC<PayPalCheckoutProps> = ({ trackingToken, i
   }, [config?.enabled, returnedOrder, verify]);
 
   const start = async () => {
-    if (state === 'creating' || state === 'verifying') return;
+    if (state === 'creating' || state === 'verifying' || holdExpired || paymentDeadlineMs <= Date.now()) return;
     setState('creating'); setError(null);
     try {
       const result = await paypalRequest<{ order_id: string; approval_url: string }>(endpoint, invoiceId ? { invoice_id: invoiceId } : {});
@@ -97,13 +100,18 @@ export const PayPalCheckout: React.FC<PayPalCheckoutProps> = ({ trackingToken, i
       if (approval.protocol !== 'https:' || !['paypal.com', 'www.paypal.com'].includes(approval.hostname)) {
         throw new Error('The checkout did not return a PayPal link.');
       }
+      if (!mounted.current) return;
+      if (paymentDeadlineMs <= Date.now()) {
+        setState('idle');
+        return;
+      }
       window.location.assign(approval.href);
     } catch (cause) {
       if (mounted.current) { setError(cause instanceof Error ? cause.message : 'The checkout could not be opened.'); setState('error'); }
     }
   };
 
-  if (!config?.enabled) return null;
+  if (!config?.enabled || (holdExpired && !returnedOrder && state !== 'completed')) return null;
   const hasBalance = typeof config.outstanding_usd === 'number' && Number.isFinite(config.outstanding_usd) && config.outstanding_usd > 0;
   if (!hasBalance && !returnedOrder && state !== 'completed') return null;
   const busy = state === 'creating' || state === 'verifying';

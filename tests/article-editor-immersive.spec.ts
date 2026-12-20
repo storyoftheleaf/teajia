@@ -69,9 +69,9 @@ test('render-mode toggle persists immersive_scroll and the reader preview render
 
     // The Reader tab renders the block stack through the real immersive reader.
     await page.getByRole('button', { name: 'Reader', exact: true }).click();
-    await expect(page.getByTestId('immersive-preview-article')).toBeVisible();
-    await expect(page.getByTestId('immersive-preview-article').getByText('The Rock Remembers').first()).toBeVisible();
-    await expect(page.getByTestId('immersive-preview-article').getByText('You do not drink the leaf.')).toBeVisible();
+    await expect(page.frameLocator('iframe[title="Immersive reader preview"]').getByTestId('immersive-preview-article')).toBeVisible();
+    await expect(page.frameLocator('iframe[title="Immersive reader preview"]').getByTestId('immersive-preview-article').getByText('The Rock Remembers').first()).toBeVisible();
+    await expect(page.frameLocator('iframe[title="Immersive reader preview"]').getByTestId('immersive-preview-article').getByText('You do not drink the leaf.')).toBeVisible();
 
     // Width toggle: phone -> desktop changes the framed width readout.
     await expect(page.getByText('390px')).toBeVisible();

@@ -15,20 +15,18 @@ import React, { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAppStore } from '../../lib/store';
-import { wisdomClaimUsesApi } from '../../lib/wisdomClaimUsesApi';
+import { wisdomClaimUsesApi, type WisdomClaimUseReview } from '../../lib/wisdomClaimUsesApi';
+import type { ArticleEditorScope } from '../../lib/articlesApi';
+import { blockIdOf } from '../../pages/wisdom/blockIds';
 import { Button } from '../../components/shared/Button';
 import type { ArticleBlock } from '../../types';
 import type { ArticleClaimUse, DraftReferencePage, PublicClaim } from '../../wisdom/reference/claims';
 import {
-  addClaimUse,
   claimUseFlag,
-  markClaimUseReviewed,
-  removeClaimUse,
   reviewClaimUses,
   searchClaims,
   suggestClaimsForBlock,
   toArticleClaimUse,
-  toClaimUseInput,
   wisdomDestinations,
   type ClaimUseReview,
 } from '../../pages/wisdom/articleClaimUses';
@@ -113,8 +111,11 @@ const AddClaimUse: React.FC<{
   busy: boolean;
   onAdd: (blockIndex: number, claim: PublicClaim, useKind: ArticleClaimUse['useKind']) => void;
 }> = ({ blocks, claims, pages, busy, onAdd }) => {
-  const writable = blocks.map((block, index) => ({ index, text: blockText(block) })).filter(entry => entry.text.trim());
-  const [blockIndex, setBlockIndex] = useState<number>(writable[0]?.index ?? 0);
+  const writable = blocks.map((block, index) => ({ index, id: blockIdOf(block) ?? String(index), text: blockText(block) }))
+    .filter(entry => entry.text.trim());
+  const [selectedId, setSelectedId] = useState<string>();
+  const selected = writable.find(entry => entry.id === selectedId) ?? writable[0];
+  const blockIndex = selected?.index ?? 0;
   const [query, setQuery] = useState('');
   const [useKind, setUseKind] = useState<ArticleClaimUse['useKind']>('prose');
   const suggested = useMemo(
@@ -147,9 +148,9 @@ const AddClaimUse: React.FC<{
       <h4 id="article-wisdom-add" className={HEADING}>Cite a Wisdom claim</h4>
       <label className="block">
         <span className="text-ui-11 text-tea-text-sec">Block</span>
-        <select className={FIELD} value={blockIndex} onChange={event => setBlockIndex(Number(event.target.value))} data-claim-block-select>
+        <select className={FIELD} value={selected.id} onChange={event => setSelectedId(event.target.value)} data-claim-block-select>
           {writable.map(entry => (
-            <option key={entry.index} value={entry.index} className="bg-tea-surface text-tea-text">
+            <option key={entry.id} value={entry.id} className="bg-tea-surface text-tea-text">
               {blockLabel(blocks[entry.index], entry.index)}
             </option>
           ))}
@@ -188,6 +189,11 @@ const AddClaimUse: React.FC<{
   );
 };
 
+export type WisdomClaimEdit =
+  | { kind: 'cite'; blockIndex: number; claim: PublicClaim; useKind: ArticleClaimUse['useKind'] }
+  | { kind: 'remove'; use: ArticleClaimUse; reviewedDigest: string }
+  | { kind: 'review'; use: ArticleClaimUse; reviewedDigest: string; revision: number };
+
 export const ArticleWisdomClaims: React.FC<{
   articleId: string;
   blocks: readonly ArticleBlock[];
@@ -195,7 +201,9 @@ export const ArticleWisdomClaims: React.FC<{
   claims?: readonly PublicClaim[];
   pages?: readonly DraftReferencePage[];
   beforeOpen?: () => Promise<boolean>;
-}> = ({ articleId, blocks, claims, pages, beforeOpen }) => {
+  expectedAuth?: ArticleEditorScope;
+  onEdit: (change: WisdomClaimEdit) => Promise<WisdomClaimUseReview>;
+}> = ({ articleId, blocks, claims, pages, beforeOpen, expectedAuth, onEdit }) => {
   const navigate = useNavigate();
   function openCitedPage(event: React.MouseEvent<HTMLElement>) {
     const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a');
@@ -210,15 +218,12 @@ export const ArticleWisdomClaims: React.FC<{
   const pageSet = pages ?? pilot?.pages ?? [];
   const accountId = useAppStore(state => state.activeAccountId);
   const userId = useAppStore(state => state.activeUserId);
-  const queryKey = ['article-wisdom-claim-uses', accountId, userId, articleId];
-  const query = useQuery({ queryKey, queryFn: () => wisdomClaimUsesApi.list(articleId) });
+  const queryKey = ['article-wisdom-claim-uses', articleId, expectedAuth?.accountId ?? accountId, expectedAuth?.userId ?? userId];
+  const query = useQuery({ queryKey, queryFn: () => wisdomClaimUsesApi.list(articleId, expectedAuth) });
   const save = useMutation({
-    mutationFn: (next: ArticleClaimUse[]) => wisdomClaimUsesApi.replace(articleId, next.map(toClaimUseInput)),
-    // The replace answer carries the uses only; refetch so the cited-revision history stays current.
-    onSuccess: data => {
-      queryClient.setQueryData(queryKey, (old: { history?: unknown } | undefined) => ({ ...old, ...data }));
-      void queryClient.invalidateQueries({ queryKey });
-    },
+    mutationFn: onEdit,
+    onSuccess: data => queryClient.setQueryData(queryKey, data),
+    onError: () => { void queryClient.invalidateQueries({ queryKey }); },
   });
   const uses = useMemo(() => (query.data?.uses ?? []).map(toArticleClaimUse), [query.data]);
   // Flagged uses first, then in block order, so a review is never below the fold.
@@ -267,9 +272,13 @@ export const ArticleWisdomClaims: React.FC<{
                 review={review}
                 block={blocks[review.use.blockIndex]}
                 href={hrefFor(review.use.claimId)}
-                busy={busy}
-                onRemove={() => save.mutate(removeClaimUse(uses, review.use))}
-                onReviewed={rev => save.mutate(markClaimUseReviewed(uses, review.use, rev))}
+                busy={busy || query.isFetching}
+                onRemove={() => {
+                  if (query.data) save.mutate({ kind: 'remove', use: review.use, reviewedDigest: query.data.review_digest });
+                }}
+                onReviewed={revision => {
+                  if (query.data) save.mutate({ kind: 'review', use: review.use, revision, reviewedDigest: query.data.review_digest });
+                }}
               />
             ))}
           </ul>
@@ -281,7 +290,7 @@ export const ArticleWisdomClaims: React.FC<{
           claims={claimSet}
           pages={pageSet}
           busy={busy}
-          onAdd={(blockIndex, claim, useKind) => save.mutate(addClaimUse(uses, articleId, blockIndex, claim, useKind))}
+          onAdd={(blockIndex, claim, useKind) => save.mutate({ kind: 'cite', blockIndex, claim, useKind })}
         />
       )}
     </section>

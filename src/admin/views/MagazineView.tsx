@@ -12,6 +12,7 @@ import { hostArticlesOpen } from '../../lib/hostArticles';
 import { STATUS_PILL_STYLES } from '../constants';
 import type { DbArticle, ReviewedDbArticle } from '../../types';
 import { useStepParam } from '../../hooks/useStepParam';
+import { usePrivateQueryScope } from '../hooks/usePrivateQueryScope';
 
 type TabFilter = 'all' | 'draft' | 'published';
 
@@ -41,10 +42,20 @@ function formatDate(iso?: string): string {
 }
 
 export const MagazineView: React.FC = () => {
+  const scope = usePrivateQueryScope();
+  const [accountId, userId] = scope.key;
+  // A different person or store starts a separate editor. A token refresh for
+  // the same editor changes its query cache key without interrupting a draft.
+  return <MagazineForScope key={JSON.stringify([accountId, userId, scope.ready])} scope={scope} />;
+};
+
+function MagazineForScope({ scope }: { scope: ReturnType<typeof usePrivateQueryScope> }) {
+  const [accountId, userId] = scope.key;
+  const expectedAuth = { accountId, userId };
   const { showToast } = useToast();
   const queryClient = useQueryClient();
   const isPlatformOwner = canSeeStoryWorkshop(useAppStore(s => s.platformRole));
-  const canReviewOffers = isPlatformOwner && hostArticlesOpen();
+  const canReviewOffers = scope.ready && isPlatformOwner && hostArticlesOpen();
   const [reviewStep, setReviewStep] = useStepParam('offerReview');
   // A step in history, in the address (CLAUDE.md, "Back and forward").
   const [tabParam, stepTab] = useStepParam('tab', 'all');
@@ -53,35 +64,51 @@ export const MagazineView: React.FC = () => {
   const [editorOpen, setEditorOpen] = useState(false);
   const [editingArticle, setEditingArticle] = useState<ReviewedDbArticle | null>(null);
   const [loadingArticleId, setLoadingArticleId] = useState<string | null>(null);
+  const articleSelection = useRef(0);
+  const editorOpener = useRef<HTMLButtonElement | null>(null);
+  const magazineMounted = useRef(false);
+  useEffect(() => {
+    magazineMounted.current = true;
+    return () => { magazineMounted.current = false; };
+  }, []);
 
   const { data, isLoading, isError, refetch, isRefetching } = useQuery({
-    queryKey: ['admin-articles'],
-    queryFn: () => api.articles.list(),
+    queryKey: ['admin-articles', ...scope.key],
+    enabled: scope.ready,
+    queryFn: () => api.articles.list(undefined, expectedAuth),
     select: (d: any) => (Array.isArray(d) ? d : d?.articles ?? []) as DbArticle[],
   });
 
-  const articles = data ?? [];
+  const articles = scope.ready ? data ?? [] : [];
 
   const filtered = tab === 'all'
     ? articles
     : articles.filter(a => a.status === tab);
 
-  const handleNewArticle = () => {
+  const handleNewArticle = (event: React.MouseEvent<HTMLButtonElement>) => {
+    editorOpener.current = event.currentTarget;
+    articleSelection.current += 1;
+    setLoadingArticleId(null);
     setEditingArticle(null);
     setEditorOpen(true);
   };
 
-  const handleRowClick = async (article: DbArticle) => {
-    setLoadingArticleId(article.id);
+  const openArticle = async (articleId: string, opener: HTMLButtonElement | null = null) => {
+    if (!scope.ready) return;
+    editorOpener.current = opener;
+    const selection = ++articleSelection.current;
+    setLoadingArticleId(articleId);
     try {
-      const fullArticle = await api.articles.get(article.id);
+      const fullArticle = await api.articles.get(articleId, expectedAuth);
+      if (!magazineMounted.current || selection !== articleSelection.current) return;
       setEditingArticle(fullArticle);
       setEditorOpen(true);
     } catch (err) {
+      if (!magazineMounted.current || selection !== articleSelection.current) return;
       console.error('Failed to load article for editing:', err);
       showToast('Could not load the full article.', 'error');
     } finally {
-      setLoadingArticleId(null);
+      if (magazineMounted.current && selection === articleSelection.current) setLoadingArticleId(null);
     }
   };
 
@@ -90,12 +117,21 @@ export const MagazineView: React.FC = () => {
   const linkedArticleId = searchParams.get('article');
   const openedLink = useRef<string | null>(null);
   useEffect(() => {
-    if (!linkedArticleId || openedLink.current === linkedArticleId) return;
+    if (!scope.ready || !linkedArticleId || openedLink.current === linkedArticleId) return;
     openedLink.current = linkedArticleId;
-    void handleRowClick({ id: linkedArticleId } as DbArticle);
-  }, [linkedArticleId]); // eslint-disable-line react-hooks/exhaustive-deps
+    void openArticle(linkedArticleId);
+  }, [linkedArticleId, scope.ready]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const handleRefresh = () => {
+    void refetch();
+    if (linkedArticleId && !editorOpen && !loadingArticleId) void openArticle(linkedArticleId);
+  };
 
   const handleEditorClose = () => {
+    const closedSelection = ++articleSelection.current;
+    const opener = editorOpener.current;
+    editorOpener.current = null;
+    setLoadingArticleId(null);
     if (linkedArticleId) {
       const next = new URLSearchParams(searchParams);
       next.delete('article');
@@ -104,6 +140,12 @@ export const MagazineView: React.FC = () => {
     }
     setEditorOpen(false);
     setEditingArticle(null);
+    // Loading disables the row button, so it may already have lost focus.
+    if (opener) requestAnimationFrame(() => {
+      if (magazineMounted.current && articleSelection.current === closedSelection && opener.isConnected) {
+        opener.focus({ preventScroll: true });
+      }
+    });
   };
 
   const handleEditorSaved = () => {
@@ -127,8 +169,8 @@ export const MagazineView: React.FC = () => {
         <h1 className="h2 flex-1">Magazine</h1>
 
         <button
-          onClick={() => refetch()}
-          disabled={isRefetching}
+          onClick={handleRefresh}
+          disabled={!scope.ready || isRefetching}
           className="tap-target p-1.5 rounded-md text-tea-text-dim hover:text-tea-text-sec transition-colors disabled:opacity-50"
           title="Refresh"
         >
@@ -145,6 +187,7 @@ export const MagazineView: React.FC = () => {
 
         <button
           onClick={handleNewArticle}
+          disabled={!scope.ready}
           className="btn-primary shrink-0"
         >
           <Plus size={13} />
@@ -176,7 +219,7 @@ export const MagazineView: React.FC = () => {
 
       {/* Content */}
       <div className="flex-1 overflow-y-auto">
-        {isLoading ? (
+        {!scope.ready || isLoading ? (
           <div className="flex items-center justify-center h-40 text-tea-text-dim text-sm gap-2">
             <Loader2 size={16} className="animate-spin" />
             Loading articles…
@@ -207,7 +250,7 @@ export const MagazineView: React.FC = () => {
             {filtered.map(article => (
               <button
                 key={article.id}
-                onClick={() => handleRowClick(article)}
+                onClick={event => void openArticle(article.id, event.currentTarget)}
                 disabled={loadingArticleId === article.id}
                 className="w-full text-left px-4 md:px-6 py-4 hover:bg-tea-surface/60 transition-colors group"
               >
@@ -258,9 +301,10 @@ export const MagazineView: React.FC = () => {
           isOpen={editorOpen}
           onClose={handleEditorClose}
           initialData={editingArticle ?? undefined}
+          expectedAuth={expectedAuth}
           onSaved={handleEditorSaved}
         />
       )}
     </div>
   );
-};
+}

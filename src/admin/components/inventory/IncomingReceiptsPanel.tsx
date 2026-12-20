@@ -17,7 +17,12 @@ interface PendingReceive {
   confirmed: boolean;
 }
 
-function readPendingReceive(key: string): PendingReceive | null {
+export function pendingReceiveStorageKey(accountId: string | null, userId: string | null) {
+  return userId ? `teajia:pending-receive:${JSON.stringify([accountId, userId])}` : null;
+}
+
+function readPendingReceive(key: string | null): PendingReceive | null {
+  if (!key) return null;
   try {
     const value = JSON.parse(sessionStorage.getItem(key) || 'null');
     return value && typeof value.lineId === 'string' && typeof value.key === 'string'
@@ -34,7 +39,8 @@ function validReceiveQuantity(quantity: number, remaining: number, unit: string)
 export function IncomingReceiptsPanel({ onClose, receiptId, backLabel = 'Back to inventory' }: { onClose: () => void; receiptId?: string | null; backLabel?: string }) {
   const queryClient = useQueryClient();
   const accountId = useAppStore(state => state.activeAccountId);
-  const pendingKey = `teajia:pending-receive:${accountId || 'no-account'}`;
+  const userId = useAppStore(state => state.activeUserId);
+  const pendingKey = pendingReceiveStorageKey(accountId, userId);
   const [receipts, setReceipts] = useState<InventoryReceipt[]>([]);
   const [receiptsScope, setReceiptsScope] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -66,10 +72,11 @@ export function IncomingReceiptsPanel({ onClose, receiptId, backLabel = 'Back to
     pendingReceiveRef.current = restored;
     setPendingReceive(restored);
   }, [pendingKey]);
-  const rememberReceive = (intent: PendingReceive | null, scopeKey: string, scopeEpoch: number) => {
+  const rememberReceive = (intent: PendingReceive | null, scopeKey: string | null, scopeEpoch: number) => {
     if (scopeRef.current !== scopeKey || scopeEpochRef.current !== scopeEpoch) return;
     pendingReceiveRef.current = intent;
     setPendingReceive(intent);
+    if (!scopeKey) return;
     try {
       if (intent) sessionStorage.setItem(scopeKey, JSON.stringify(intent));
       else sessionStorage.removeItem(scopeKey);
@@ -99,7 +106,7 @@ export function IncomingReceiptsPanel({ onClose, receiptId, backLabel = 'Back to
         });
         pendingReceiveRef.current = null;
         setPendingReceive(null);
-        try { sessionStorage.removeItem(scopeKey); } catch { /* Storage may be blocked. */ }
+        try { if (scopeKey) sessionStorage.removeItem(scopeKey); } catch { /* Storage may be blocked. */ }
       }
       return true;
     }

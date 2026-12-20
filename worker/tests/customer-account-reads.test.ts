@@ -55,6 +55,7 @@ const PAGES = [
   '/api/me/queue',
   '/api/me/wishlist',
   '/api/me/journey',
+  '/api/me/journey?view=sit-teas',
   '/api/me/orders',
   '/api/me/samples',
 ];
@@ -138,6 +139,22 @@ describe('customer account reads', () => {
     expect(journey.teaTypeMap).toMatchObject({ Yancha: 1 });
     // Your sits shows no marks for how often someone came (gamification, Adrian, 2026-12-02).
     expect(journey).not.toHaveProperty('milestones');
+
+    // The same legacy customer-linked seat and note remain readable when the
+    // guest is elsewhere. The newer, person-owned read has no shop data.
+    const personal = '/api/me/journey?view=sit-teas';
+    const yourSits = await read(db, personal, userId, 'another-table');
+    expect(yourSits.status).toBe(200);
+    expect(yourSits.headers.get('Cache-Control')).toBe('private, no-store');
+    expect(await yourSits.json()).toEqual({
+      impressions: [{ text: 'Cool granite', teaName: 'North Star', eventTitle: 'North Star', date: '2026-04-01' }],
+      favorites: [], teaTypeMap: { Yancha: 1 }, regionMap: { Wuyi: 1 },
+    });
+
+    const outsider = seedIdentity(db, { userId: 'other-guest', accountId: 'another-table' });
+    expect(await (await read(db, personal, outsider.userId, outsider.accountId)).json()).toEqual({
+      impressions: [], favorites: [], teaTypeMap: {}, regionMap: {},
+    });
   });
 
   it('reads a sample tasting through the set it belongs to', async () => {

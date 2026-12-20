@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '../../../lib/api';
 import type { InvoiceStockPlaces as Data } from '../../../lib/stockPlacesApi';
 
-export const invoiceStockPlacesKey = (invoiceId: string) => ['invoice_stock_places', invoiceId] as const;
+export const invoiceStockPlacesKey = (invoiceId: string) => ['invoice-stock-places', invoiceId] as const;
 
 /**
  * Where each tea on an invoice is taken from, for the shop only (Adrian,

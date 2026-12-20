@@ -1,3 +1,4 @@
+import jsQR from 'jsqr';
 import { expect, test } from './fixtures';
 
 test('a paid invoice keeps its seller through checkout and the WhatsApp handoff', async ({ page }, testInfo) => {
@@ -65,4 +66,19 @@ test('a paid invoice keeps its seller through checkout and the WhatsApp handoff'
   expect(url.searchParams.get('text')).toContain('/order/' + orders[0].tracking_token);
   expect(url.searchParams.get('text')).not.toContain(token);
   await page.screenshot({ path: testInfo.outputPath('seller-confirmation.png'), animations: 'disabled' });
+  await page.getByText('Using a computer? Scan with your phone').click();
+  const pixels = await page.getByLabel('Scan to open WhatsApp with this invoice link').evaluate(async svg => {
+    const image = new Image();
+    image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 528;
+    const ctx = canvas.getContext('2d')!;
+    ctx.drawImage(image,0,0,528,528);
+    return Array.from(ctx.getImageData(0,0,528,528).data);
+  });
+  const decoded = new URL(jsQR(new Uint8ClampedArray(pixels),528,528)!.data);
+  expect(decoded.origin + decoded.pathname).toBe(url.origin + url.pathname);
+  expect(decoded.searchParams.get('text')).toContain('/order/' + orders[0].tracking_token);
+  expect(decoded.searchParams.get('text')).not.toContain(token);
 });

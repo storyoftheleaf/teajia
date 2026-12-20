@@ -44,8 +44,9 @@ test('reviews a staged WordForge edition, replaces the live address, places it i
   const publishedContributor = await request.post(api + `/api/admin/contributors/${contributorId}/publish`, { headers });
   expect(publishedContributor.ok(), await publishedContributor.text()).toBe(true);
 
+  const intakePath = `/api/integrations/wordforge/articles/${PILOT_SOURCE}`;
   function intake(value: TeajiaWordforgeDraftV1) {
-    return request.put(api + `/api/integrations/wordforge/articles/${PILOT_SOURCE}`, {
+    return request.put(api + intakePath, {
       headers: { Authorization: 'Bearer offline-editorial-pilot' }, data: value,
     });
   }
@@ -77,9 +78,46 @@ test('reviews a staged WordForge edition, replaces the live address, places it i
     expect(await (await request.get(issue)).json()).toEqual({ story: null });
 
     const reviewedA = (await (await request.get(api + `/api/admin/articles/${id}`, { headers })).json()).editorial_pilot;
+    const interruptedBody = await request.put(api + intakePath, {
+      headers: { Authorization: 'Bearer offline-editorial-pilot', 'Content-Type': 'application/json' },
+      data: Buffer.from(JSON.stringify(b).slice(0, -8)),
+    });
+    expect(interruptedBody.status()).toBe(400);
+    expect(await interruptedBody.json()).toMatchObject({ code: 'invalid_json' });
+    expect(await (await request.get(detail)).text()).toBe(original);
+
+    const intakePage = await admin.newPage();
+    let committedBeforeDisconnect: string | undefined;
+    try {
+      await intakePage.goto(site + PILOT_MEDIA);
+      await intakePage.route('**' + intakePath, async route => {
+        const saved = await route.fetch();
+        expect(saved.status()).toBe(200);
+        committedBeforeDisconnect = (await saved.json()).candidate_id;
+        // The Worker committed the draft, but the importing browser lost its reply.
+        await route.abort('connectionreset');
+      });
+      const observed = await intakePage.evaluate(async ({ endpoint, draft }) => {
+        try {
+          return (await fetch(endpoint, {
+            method: 'PUT',
+            headers: { Authorization: 'Bearer offline-editorial-pilot', 'Content-Type': 'application/json' },
+            body: JSON.stringify(draft),
+          })).status;
+        } catch {
+          return 'interrupted';
+        }
+      }, { endpoint: intakePath, draft: b });
+      expect(observed).toBe('interrupted');
+      expect(committedBeforeDisconnect).toEqual(expect.any(String));
+    } finally {
+      await intakePage.close();
+    }
     const staged = await intake(b);
     expect(staged.status(), await staged.text()).toBe(200);
-    const { candidate_id: bId } = await staged.json();
+    const { candidate_id: bId, unchanged } = await staged.json();
+    expect(unchanged).toBe(true);
+    expect(bId).toBe(committedBeforeDisconnect);
     expect(bId).not.toBe(aId);
     expect(await (await request.get(detail)).text()).toBe(original);
     expect(await (await request.get(api + '/api/articles')).text()).toBe(originalList);
@@ -96,34 +134,113 @@ test('reviews a staged WordForge edition, replaces the live address, places it i
     expect(earlyPlacement.status()).toBe(409);
     expect(await earlyPlacement.json()).toMatchObject({ code: 'editorial_edition_required' });
 
+    const coldEditor = await admin.newPage();
+    try {
+      await coldEditor.goto(site + '/admin/magazine?article=' + id);
+      const coldReview = coldEditor.getByRole('dialog', { name: 'WordForge editions' });
+      const coldCurrent = coldReview.getByRole('button', { name: new RegExp('Public edition.*' + a.article.title) });
+      const coldCandidate = coldReview.getByRole('button', { name: new RegExp('WordForge revision 2.*' + b.article.title) });
+      await expect(coldCurrent).toBeVisible();
+      await expect(coldCandidate).toBeVisible();
+      await expect(coldReview.getByRole('button', { name: 'Replace public edition' })).toBeDisabled();
+      await coldCandidate.click();
+      await expect(coldReview.frameLocator('iframe[title="Immersive reader preview"]').getByTestId('immersive-preview-article').getByRole('heading', { name: b.article.title })).toBeVisible();
+      expect(await (await request.get(detail)).text()).toBe(original);
+      await coldEditor.screenshot({ path: testInfo.outputPath('cold-private-revision.png') });
+    } finally {
+      await coldEditor.close();
+    }
+
     await editor.getByRole('button', { name: 'Refresh review' }).click();
     const compare = editor.getByRole('group', { name: 'Compare editions' });
     await expect(compare.getByRole('button', { name: new RegExp('Public edition.*' + a.article.title) })).toBeVisible();
     await expect(compare.getByRole('button', { name: new RegExp(b.article.title) })).toBeVisible();
     await expect(editor.getByRole('button', { name: 'Replace public edition' })).toBeDisabled();
     await editor.getByRole('button', { name: /WordForge revision 2/ }).click();
-    const preview = editor.getByTestId('immersive-preview-article');
+    const preview = editor.frameLocator('iframe[title="Immersive reader preview"]').getByTestId('immersive-preview-article');
     await expect(preview.getByText('What does the mountain teach first?')).toBeVisible();
     await expect(preview.getByText('Weather at elevation')).toBeVisible();
     await expect(preview.getByText('Synthetic interview and illustration')).toBeVisible();
     await editor.getByRole('button', { name: 'Desktop', exact: true }).click();
-    await preview.getByRole('heading', { name: b.article.title }).scrollIntoViewIfNeeded();
+    await preview.getByRole('heading', { name: b.article.title }).evaluate(element => element.ownerDocument.defaultView!.scrollTo({ top: 0, behavior: 'instant' }));
     await expect(preview.getByRole('heading', { name: b.article.title })).toBeInViewport();
     await editor.screenshot({ path: testInfo.outputPath('desktop-review.png') });
     await editor.setViewportSize({ width: 390, height: 844 });
     await editor.getByRole('button', { name: 'Phone', exact: true }).click();
-    await preview.getByRole('heading', { name: b.article.title }).scrollIntoViewIfNeeded();
+    await preview.getByRole('heading', { name: b.article.title }).evaluate(element => element.ownerDocument.defaultView!.scrollTo({ top: 0, behavior: 'instant' }));
     await expect(preview.getByRole('heading', { name: b.article.title })).toBeInViewport();
     expect(await editor.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
     await editor.screenshot({ path: testInfo.outputPath('phone-review.png') });
-    await editor.getByRole('button', { name: 'Replace public edition' }).click();
-    await expect(editor.getByRole('dialog', { name: 'WordForge editions' }).getByRole('status')).toHaveText('Edition published at the existing address.');
+    const status = editor.getByRole('dialog', { name: 'WordForge editions' }).getByRole('status');
+    const replace = editor.getByRole('button', { name: 'Replace public edition' });
+    const articlePath = '/api/admin/articles/' + id;
+
+    // An editor leaves B selected, then the contributor is taken off the
+    // public surface. Their old review must not authorize a replacement.
+    const revoke = await request.post(api + `/api/admin/contributors/${contributorId}/unpublish`, { headers });
+    expect(revoke.ok(), await revoke.text()).toBe(true);
+    const withheld = editor.waitForResponse(response =>
+      new URL(response.url()).pathname === articlePath + '/approve-edition' && response.request().method() === 'POST');
+    await replace.click();
+    expect((await withheld).status()).toBe(409);
+    await expect(status).toContainText('Refresh review to load the current edition.');
+    await expect(replace).toBeDisabled();
+    const oldStory = await (await request.get(detail)).json();
+    expect(oldStory).toMatchObject({ title: a.article.title, author_id: null, author_name: null });
+    const shelf = await (await request.get(api + '/api/articles')).json();
+    expect(shelf).toContainEqual(expect.objectContaining({ id, title: a.article.title, author_id: null, author_name: null }));
+
+    const refreshReview = editor.getByRole('button', { name: 'Refresh review' });
+    await refreshReview.click();
+    await editor.getByRole('button', { name: /WordForge revision 2/ }).click();
+    await expect(editor.getByText('Verify the staged edition’s byline and media before approval.')).toBeVisible();
+    await expect(replace).toBeDisabled();
+
+    const restoreByline = await request.post(api + `/api/admin/contributors/${contributorId}/publish`, { headers });
+    expect(restoreByline.ok(), await restoreByline.text()).toBe(true);
+    await refreshReview.click();
+    await editor.getByRole('button', { name: /WordForge revision 2/ }).click();
+    await expect(replace).toBeEnabled();
+    expect(await (await request.get(detail)).text()).toBe(original);
+
+    await editor.route('**' + articlePath, route => route.fulfill({
+      status: 503,
+      json: { error: 'Synthetic interruption while reloading the review' },
+    }), { times: 1 });
+    await replace.click();
+    await expect(status).toHaveText('Edition published at the existing address. Refresh review to load the current edition.');
+    await expect(replace).toBeDisabled();
     expect(await (await request.get(issue)).json()).toEqual({ story: null });
     const live = await (await request.get(detail)).json();
     expect(live).toMatchObject({ title: b.article.title, slug, published_at: JSON.parse(original).published_at });
+    await editor.getByRole('button', { name: 'Refresh review' }).click();
+    await expect(compare.getByRole('button', { name: new RegExp('Public edition.*' + b.article.title) })).toBeVisible();
 
-    await editor.getByRole('button', { name: 'Place in Read' }).click();
-    await expect(editor.getByRole('dialog', { name: 'WordForge editions' }).getByRole('status')).toHaveText('Approved edition placed in Read.');
+    await editor.getByRole('button', { name: /WordForge revision 2/ }).click();
+    const placementResponses: number[] = [];
+    await editor.route('**' + articlePath + '/approve-edition', async route => {
+      const response = await route.fetch();
+      placementResponses.push(response.status());
+      if (placementResponses.length === 1) {
+        expect(response.status()).toBe(200);
+        expect(await response.json()).toMatchObject({ placed: true });
+        await route.abort('connectionreset');
+        return;
+      }
+      // The site's transport retries on reset. The Worker rejects that stale
+      // digest, so only the first request can place the authenticated edition.
+      expect(response.status()).toBe(409);
+      expect(await response.json()).toMatchObject({ code: 'stale_article_review' });
+      await route.fulfill({ response });
+    });
+    const place = editor.getByRole('button', { name: 'Place in Read' });
+    await place.click();
+    await expect(status).toContainText('Refresh review to load the current edition.');
+    await expect(place).toBeDisabled();
+    expect((await (await request.get(issue)).json()).story.title).toBe(b.article.title);
+    await editor.getByRole('button', { name: 'Refresh review' }).click();
+    await expect(editor.getByText('Placed in Read', { exact: true })).toBeVisible();
+    expect(placementResponses).toEqual([200, 409]);
     const page = await guest.newPage();
     await page.goto(site + '/read');
     await page.getByRole('link', { name: new RegExp(b.article.title) }).click();

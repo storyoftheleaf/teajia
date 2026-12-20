@@ -137,3 +137,91 @@ test('removing a tea from the Sample list takes it off the list and leaves its C
     return { onList: useSampleCartStore.getState().items.length, isSample: entry.isSample, sampleState: entry.sampleState };
   })).toEqual({ onList: 0, isSample: true, sampleState: 'requested' });
 });
+
+for (const width of [320, 390]) {
+  test(`recording a measured sample keeps the supplier order for the same tea at ${width}px`, async ({ page, context, baseURL }) => {
+    await context.route('**/*', route => new URL(route.request().url()).origin === new URL(baseURL!).origin
+      ? route.continue() : route.abort());
+    await page.setViewportSize({ width, height: 844 });
+    await installCompassHarness(page);
+    const submitted: Array<{ quantity: number; purpose: string; acquisition_kind: string }> = [];
+    let confirmations = 0;
+    await page.route('**/api/compass/entries/*/receipt-proposals', route => {
+      const data = route.request().postDataJSON();
+      submitted.push(data);
+      return route.fulfill({ json: { id: 'measured-sample-receipt', status: 'pending', ...data } });
+    });
+    await page.route('**/api/curate/receipt-proposals/measured-sample-receipt/accept', route => {
+      confirmations++;
+      return route.fulfill({ json: { proposal: { id: 'measured-sample-receipt', status: 'accepted' },
+        product_id: 'sample-product', ledger_id: 'sample-ledger', alreadyAccepted: false } });
+    });
+
+    await openCompass(page);
+    await page.getByPlaceholder('Tea name').filter({ visible: true }).fill('Separate order and sample');
+    await page.getByLabel('Price', { exact: true }).filter({ visible: true }).fill('123.45');
+    await page.getByRole('spinbutton', { name: 'Grams', exact: true }).filter({ visible: true }).fill('100');
+    await page.getByRole('button', { name: 'Draft supplier order', exact: true }).filter({ visible: true }).first().click();
+    await page.getByLabel('Purchase quantity').filter({ visible: true }).fill('250');
+    await page.getByRole('button', { name: 'Add to order draft', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Review supplier order', exact: true })).toBeVisible();
+    await page.getByTestId('capture-action-footer').filter({ visible: true }).getByRole('button', { name: 'Sample', exact: true }).click();
+    await page.getByRole('button', { name: 'It is here', exact: true }).click();
+    await page.getByRole('spinbutton', { name: 'Received quantity' }).fill('8.25');
+    await page.getByRole('button', { name: 'Review sample receipt', exact: true }).click();
+    const confirmation = page.getByRole('dialog', { name: 'Confirm sample receipt' });
+    await confirmation.getByRole('button', { name: 'Record 8.25 g', exact: true }).click();
+    await expect(page.getByRole('link', { name: 'Open tea in Library' })).toBeVisible();
+    expect(submitted).toMatchObject([{ quantity: 8.25, purpose: 'sample', acquisition_kind: 'free_sample' }]);
+    expect(confirmations).toBe(1);
+
+    await page.getByRole('tab', { name: 'Orders', exact: true }).click();
+    await expect(page.getByText('Separate order and sample', { exact: true }).filter({ visible: true })).toBeVisible();
+    const order = page.getByRole('group', { name: 'Order details for Separate order and sample' });
+    await expect(order.getByRole('spinbutton', { name: 'Quantity for Separate order and sample' })).toHaveValue('250');
+    await expect(order).toContainText('308.63');
+  });
+}
+
+for (const status of ['accepted', 'rejected']) {
+  test(`a sample ${status} in another tab no longer appears pending on reload`, async ({ page, context, baseURL }) => {
+    await context.route('**/*', route => new URL(route.request().url()).origin === new URL(baseURL!).origin
+      ? route.continue() : route.abort());
+    await installCompassHarness(page);
+    let proposal: Record<string, unknown> = {};
+    await page.route('**/api/compass/entries/restored-sample/receipt-proposals', route => {
+      proposal = { id: 'restored-proposal', status: 'pending', ...route.request().postDataJSON() };
+      return route.fulfill({ json: proposal });
+    });
+    const openSavedTea = async () => page.evaluate(async () => {
+      const { useTeaCompassStore } = await import('/src/lib/teaCompassStore.ts');
+      const { createEmptyEntry } = await import('/src/components/TeaCompass/types.ts');
+      const entry = { ...createEmptyEntry('tea'), id: 'restored-sample', name: 'Sample from another tab',
+        sampleState: 'received', isSample: true, status: 'noted' };
+      useTeaCompassStore.setState({ entries: [entry], pendingEntries: [], activeEntryId: entry.id });
+    });
+
+    await openCompass(page);
+    await openSavedTea();
+    const sample = page.getByTestId('capture-action-footer').filter({ visible: true }).getByRole('button', { name: 'Sample', exact: true });
+    await sample.click();
+    await page.getByRole('spinbutton', { name: 'Received quantity' }).fill('8.25');
+    await page.getByRole('button', { name: 'Review sample receipt', exact: true }).click();
+    await expect(page.getByRole('dialog', { name: 'Confirm sample receipt' })).toBeVisible();
+
+    let checkedClosedStatus = false;
+    await page.route('**/api/curate/receipt-proposals?*', route => {
+      const query = new URL(route.request().url()).searchParams;
+      const matched = query.get('status') === 'all' && query.get('idempotency_key') === proposal.idempotency_key;
+      if (matched) checkedClosedStatus = true;
+      return route.fulfill({ json: { pending: matched ? [{ ...proposal, status }] : [] } });
+    });
+    await page.reload();
+    await openSavedTea();
+    await expect.poll(() => checkedClosedStatus).toBe(true);
+    await expect(page.getByText('Pending private sample · 8.25 g', { exact: true })).toHaveCount(0);
+    if (status === 'accepted') await expect(page.getByText('Private sample received · 8.25 g').filter({ visible: true })).toBeVisible();
+    await sample.click();
+    await expect(page.getByRole('spinbutton', { name: 'Received quantity' })).toHaveValue('');
+  });
+}

@@ -1,5 +1,6 @@
-import {afterEach,describe,it,expect} from 'vitest';
-import {SqliteD1,seedIdentity} from './helpers/sqliteD1';
+import {afterEach,describe,it,expect,vi} from 'vitest';
+import {SqliteD1,seedIdentity,signedToken} from './helpers/sqliteD1';
+import worker from '../src/index';
 import {finalizeCurateImportRequest} from '../src/curateImports';
 import {linkImportReceiptPurchase,placePurchaseReceipt,preparePurchaseReceipt} from '../src/purchaseContinuity';
 import {curateIntakeTools} from '../src/mcpTools/curateIntake';
@@ -161,4 +162,66 @@ describe('a working purchase after receiving a sample', () => {
   expect(reordered.value).toMatchObject({lines:[{product_id:'holding_shop_tasted-tea'}],unresolved_items:[]});
   expect(db.sqlite.prepare("SELECT COUNT(*) AS n FROM products WHERE source_compass_entry_id='tasted-tea'").get()).toEqual({n:2});
  });
+});
+
+
+describe('purchase cancellation and delayed placement', () => {
+  const orderId = 'cancellation-race';
+
+  function pendingPurchase(db: SqliteD1) {
+    const items = [{ product_name: 'Private fixture Oolong', type: 'Oolong', quantity: 105.75, unit: 'g' }];
+    db.sqlite.prepare(`INSERT INTO purchase_orders (id,account_id,vendor_name,items_json,status,created_at,updated_at)
+      VALUES (?,'shop','Supplier',?,'pending',datetime('now'),datetime('now'))`).run(orderId, JSON.stringify(items));
+  }
+
+  it('rolls back the first holding and receipt if cancellation wins before the placement batch', async () => {
+    const db = dbFor();
+    pendingPurchase(db);
+    const batch = db.batch.bind(db);
+    const racingBatch = vi.spyOn(db, 'batch').mockImplementationOnce(statements => {
+      db.sqlite.prepare("UPDATE purchase_orders SET status='cancelled' WHERE id=?").run(orderId);
+      return batch(statements);
+    });
+    try {
+      expect(await placePurchaseReceipt({ DB: db as any }, ctx, orderId, 'ordered', false))
+        .toMatchObject({ status: 409, value: { code: 'purchase_cancelled' } });
+    } finally {
+      racingBatch.mockRestore();
+    }
+    expect(db.sqlite.prepare('SELECT status,receipt_id FROM purchase_orders WHERE id=?').get(orderId))
+      .toEqual({ status: 'cancelled', receipt_id: null });
+    for (const table of ['products', 'inventory_receipts', 'inventory_receipt_lines', 'stock_ledger']) {
+      expect(db.sqlite.prepare(`SELECT COUNT(*) AS total FROM ${table}`).get()).toEqual({ total: 0 });
+    }
+  });
+
+  it.each(['cancelled', 'received'])('observes a receipt that became %s between the status read and update', async state => {
+    const db = dbFor();
+    pendingPurchase(db);
+    const placement = await placePurchaseReceipt({ DB: db as any }, ctx, orderId, 'ordered', false);
+    const receiptId = placement.value.receipt_id;
+    expect(receiptId).toBeTruthy();
+    const prepare = db.prepare.bind(db);
+    const racingPrepare = vi.spyOn(db, 'prepare').mockImplementation(sql => {
+      if (sql.startsWith('UPDATE purchase_orders SET status = ?, updated_at = ?')) {
+        // The receipt commits first. Projection back to the purchase can follow.
+        db.sqlite.prepare('UPDATE inventory_receipts SET state=? WHERE id=?').run(state, receiptId);
+      }
+      return prepare(sql);
+    });
+    const JWT_SECRET = 'synthetic-purchase-race';
+    const token = await signedToken(JWT_SECRET, { sub: ctx.userId, email: auth.userEmail, active_account_id: ctx.accountId });
+    try {
+      const reply = await worker.fetch(new Request('https://worker.test/api/purchase-orders/' + orderId, {
+        method: 'PUT',
+        headers: { Authorization: 'Bearer ' + token, 'X-Teajia-Account': ctx.accountId, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: 'sent' }),
+      }), { DB: db, JWT_SECRET } as never);
+      expect(reply.status).toBe(409);
+      expect(await reply.json()).toMatchObject({ code: 'purchase_' + state });
+    } finally {
+      racingPrepare.mockRestore();
+    }
+    expect(db.sqlite.prepare('SELECT status FROM purchase_orders WHERE id=?').get(orderId)).toEqual({ status: 'ordered' });
+  });
 });

@@ -19,11 +19,15 @@ export function emptyCheckoutDetails(isBaliStore: boolean): CheckoutDetails {
   return { name: '', contact: '', address: '', location: '', country: isBaliStore ? 'United States' : '', state: '', postcode: '', notes: '', delivery: 'international' };
 }
 
+export function checkoutDetailsStorageKey(userId: string | null): string {
+  return userId ? `teajia_cartDetails:${encodeURIComponent(userId)}` : 'teajia_cartDetails';
+}
+
 /** Old saved forms and corrupt browser storage must not break guest checkout. */
-export function readCheckoutDetails(isBaliStore: boolean): CheckoutDetails {
+export function readCheckoutDetails(isBaliStore: boolean, userId: string | null = null): CheckoutDetails {
   const result = emptyCheckoutDetails(isBaliStore);
   try {
-    const saved = JSON.parse(localStorage.getItem('teajia_cartDetails') || 'null');
+    const saved = JSON.parse(localStorage.getItem(checkoutDetailsStorageKey(userId)) || 'null');
     if (!saved || typeof saved !== 'object' || Array.isArray(saved)) return result;
     for (const key of ['name', 'contact', 'location', 'country', 'state', 'postcode', 'notes'] as const) {
       if (typeof saved[key] === 'string') result[key] = saved[key];
