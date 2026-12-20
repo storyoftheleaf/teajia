@@ -277,6 +277,7 @@ async function renderPlateCard(article: ShareArticle, format: ShareCardFormat): 
   const gold = root.getPropertyValue('--tea-gold').trim();
   const bgRgb = (root.getPropertyValue('--tea-bg-rgb').trim() || '29 27 24').replace(/\s+/g, ', ');
   const shade = (a: number) => `rgba(${bgRgb}, ${a})`;
+  const ledgerRgb = (root.getPropertyValue('--tea-ledger-rgb').trim() || '46 39 32').replace(/\s+/g, ', ');
   const goldLight = root.getPropertyValue('--tea-gold-lt').trim() || gold;
   const displayFam = root.getPropertyValue('--font-display').trim() || "'Cormorant Garamond', Georgia, serif";
   const sansFam = root.getPropertyValue('--font-sans').trim() || "'Plus Jakarta Sans', system-ui, sans-serif";
@@ -297,8 +298,8 @@ async function renderPlateCard(article: ShareArticle, format: ShareCardFormat): 
     ctx.drawImage(photo, (W - pw) / 2, (H - ph) / 2, pw, ph);
     const fade = ctx.createLinearGradient(0, 0, 0, H);
     fade.addColorStop(0.35, shade(0));
-    fade.addColorStop(0.72, shade(0.92));
-    fade.addColorStop(1, shade(0.96));
+    fade.addColorStop(0.72, shade(0.6));
+    fade.addColorStop(1, shade(0.85));
     ctx.fillStyle = fade;
     ctx.fillRect(0, 0, W, H);
   }
@@ -325,6 +326,10 @@ async function renderPlateCard(article: ShareArticle, format: ShareCardFormat): 
   const boxBottom = H - PAD - markH - 28;
   const boxTop = boxBottom - boxH;
   const cx = W / 2;
+
+  // A see-through brown behind the name, like the tea page's plate (Adrian, 2026-12-20): the leaves still show.
+  ctx.fillStyle = `rgba(${ledgerRgb}, 0.62)`;
+  ctx.fillRect(PAD, boxTop, W - PAD * 2, boxH);
 
   // The frame line, broken where the type and the year cut into it.
   ctx.font = `500 ${wide ? 17 : 18}px ${sansFam}`;
