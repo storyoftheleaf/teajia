@@ -55,6 +55,7 @@ interface AlcoveCharacterBandProps {
   /** On a tea's page the notes stand above the facts (Adrian, 2026-12-11):
    *  'lot' renders only the notes, 'rest' everything else. */
   part?: 'lot' | 'rest';
+  framedByline?: boolean;
 }
 
 const POTENTIAL_LABELS: Record<string, string> = {
@@ -93,9 +94,10 @@ export const CURATOR_SIGNATURE = 'Teajia, curator';
  * then the guests' quotes he approved, the first
  * shown and the rest behind More notes.
  */
-function TeaNotes({ quotes, guests }: {
+function TeaNotes({ quotes, guests, framedByline }: {
   quotes: { id: string; text: string }[];
   guests: ProductImpression[];
+  framedByline?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const own = quotes.map(note => note.text).join('\n\n');
@@ -108,14 +110,14 @@ function TeaNotes({ quotes, guests }: {
           onClick={() => setOpen(value => !value)}>{open ? 'Read less' : 'Read more'}</button>}
         <figcaption className={`${LABEL} m-0`}><Link to={CURATOR.href} className="tea-notes__name">{CURATOR.name}</Link></figcaption>
       </figure>}
-      {guests.length > 0 && <div className="tea-notes__guests"><ProductImpressions impressions={guests} foldAfter={1} bare /></div>}
+      {guests.length > 0 && <div className="tea-notes__guests"><ProductImpressions impressions={guests} foldAfter={1} bare framedByline={framedByline} /></div>}
     </section>
   );
 }
 
 // Only the owner's product tasting carries exact-lot authorization. Guest words
 // come from the placement endpoint so withdrawing an excerpt also removes it here.
-function LotTasting({ item, impressions, onTermClick, journalElsewhere, opening = false }: Pick<AlcoveCharacterBandProps, 'item' | 'onTermClick' | 'journalElsewhere'> & {
+function LotTasting({ item, impressions, onTermClick, journalElsewhere, opening = false, framedByline }: Pick<AlcoveCharacterBandProps, 'item' | 'onTermClick' | 'journalElsewhere' | 'framedByline'> & {
   opening?: boolean;
   impressions: ProductImpression[];
 }) {
@@ -141,7 +143,7 @@ function LotTasting({ item, impressions, onTermClick, journalElsewhere, opening 
   // On a tea's page the notes stand above the facts, guests' quotes included;
   // the taste words go in the facts box's tasting place (TeaCup).
   if (opening) return (quotes.length > 0 || journal.length > 0)
-    ? <TeaNotes quotes={quotes} guests={journal} /> : null;
+    ? <TeaNotes quotes={quotes} guests={journal} framedByline={framedByline} /> : null;
   // The centred band holds the taste words only. The shop's own starred notes
   // are the curator writing about the tea (signed Teajia, Adrian 2026-12-07),
   // so they stand under the band in his voice rather than inside it.
@@ -183,8 +185,9 @@ export const AlcoveCharacterBand: React.FC<AlcoveCharacterBandProps> = ({
   verifiedOnly = false,
   journalElsewhere = false,
   part,
+  framedByline,
 }) => {
-  if (part === 'lot') return <LotTasting item={item} impressions={impressions} onTermClick={onTermClick} journalElsewhere={journalElsewhere} opening />;
+  if (part === 'lot') return <LotTasting item={item} impressions={impressions} onTermClick={onTermClick} journalElsewhere={journalElsewhere} opening framedByline={framedByline} />;
   if (verifiedOnly) return <>
     {part !== 'rest' && <LotTasting item={item} impressions={impressions} onTermClick={onTermClick} journalElsewhere={journalElsewhere} />}
     {onTaste && <AlcoveTastingPlate entry={tastingEntry} onTaste={intent => onTaste(item, intent)} />}

@@ -31,7 +31,7 @@ export function useProductImpressions(productId: string | undefined) {
  * folds the rest behind "More notes"; `bare` drops the heading and frame for a
  * place that already sits inside its own (the notes above a tea's facts).
  */
-export const ProductImpressions: React.FC<{ impressions: ProductImpression[]; foldAfter?: number; bare?: boolean }> = ({ impressions, foldAfter, bare = false }) => {
+export const ProductImpressions: React.FC<{ impressions: ProductImpression[]; foldAfter?: number; bare?: boolean; framedByline?: boolean }> = ({ impressions, foldAfter, bare = false, framedByline = false }) => {
   const [more, setMore] = useState(false);
   if (!impressions.length) return null;
   const shown = foldAfter && !more ? impressions.slice(0, foldAfter) : impressions;
@@ -42,7 +42,7 @@ export const ProductImpressions: React.FC<{ impressions: ProductImpression[]; fo
           <blockquote className={`${TYPOGRAPHY_CLASSES.subtitle} whitespace-pre-line break-words italic text-tea-text`}>
             &ldquo;{impression.text}&rdquo;
           </blockquote>
-          <figcaption className={`${TYPOGRAPHY_CLASSES.accountMeta} mt-[var(--space-1)] flex min-w-0 items-center gap-[var(--space-1)] text-tea-text-sec`}>
+          <figcaption data-framed-byline={framedByline && impression.attributionSlug ? '' : undefined} className={`${TYPOGRAPHY_CLASSES.accountMeta} mt-[var(--space-1)] flex min-w-0 items-center gap-[var(--space-1)] text-tea-text-sec`}>
             <Icons.User aria-hidden="true" className="h-[var(--space-3)] w-[var(--space-3)] shrink-0" />
             {impression.attributionSlug ? (
               <Link to={`/people/${encodeURIComponent(impression.attributionSlug)}`} title={impression.attributionName}

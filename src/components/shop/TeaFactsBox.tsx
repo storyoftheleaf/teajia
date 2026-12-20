@@ -83,10 +83,14 @@ export function TeaLine({ facts, summary, head = {}, className }: {
  * Its line and names sit on the plate, not here (Folio, 2026-12-16). Other
  * pieces keep their line and ledger.
  */
-export function TeaFactsBox({ facts, summary, title, head: headGiven, cup }: {
+export function TeaFactsBox({ facts, summary, title, head: headGiven, cup, alongside, descriptiveGrade }: {
   facts: Fact[]; summary?: string; title: string; head?: TeaFactsHead;
   /** The tasting place under the facts: what is in the cup, and Add your tasting. */
   cup?: ReactNode;
+  /** An existing group of actions that shares the defining figure’s row. */
+  alongside?: ReactNode;
+  /** A leaf description for this lot, not a claim of a factory grade. */
+  descriptiveGrade?: string;
 }) {
   const head = headGiven ?? {};
   const sayOnce = (fact: Fact) => !((fact.label === 'Location' || fact.label === 'Form') && summary && fact.value
@@ -105,6 +109,7 @@ export function TeaFactsBox({ facts, summary, title, head: headGiven, cup }: {
   if (head.plant) figures.push({ key: 'plant', label: head.plant.label,
     value: plantPage ? <FactValue fact={{ ...plantPage, value: head.plant.value }} /> : head.plant.value });
   else if (form && !headGiven) figures.push({ key: 'form', value: <FactValue fact={form} />, label: '' });
+  if (descriptiveGrade) figures.push({ key: 'descriptive-grade', value: descriptiveGrade, label: 'grade' });
   const inHead = headLabels(head);
   const rest = facts.filter(fact => !inHead.has(fact.label) && sayOnce(fact));
   const grouped = GROUPS.map(labels => rest.filter(fact => labels.includes(fact.label)));
@@ -115,11 +120,11 @@ export function TeaFactsBox({ facts, summary, title, head: headGiven, cup }: {
   const hasHead = Boolean(region || head.area);
   const ledger = isTea ? [] : groups;
   const line = isTea ? undefined : summary;
-  if (!hasHead && !figures.length && !ledger.length && !line && !cup) return null;
+  if (!hasHead && !figures.length && !ledger.length && !line && !cup && !alongside) return null;
 
   return (
-    <section className={`tea-facts${isTea ? ' tea-facts--row' : ''}`} aria-label={title} data-testid="tea-facts">
-      {(hasHead || figures.length > 0) && <div className="tea-facts__top">
+    <section className={`tea-facts${isTea ? ' tea-facts--row' : ''}`} aria-label={title} data-testid="tea-facts" data-figure-actions={alongside ? '' : undefined}>
+      {(hasHead || figures.length > 0 || alongside) && <div className="tea-facts__top">
         {hasHead && (
           <div className="tea-facts__head">
             {region && <p className="tea-facts__place" data-fact="region"><FactValue fact={region} /></p>}
@@ -130,13 +135,14 @@ export function TeaFactsBox({ facts, summary, title, head: headGiven, cup }: {
           <dl className="tea-facts__figures">
             {figures.map(figure => (
               <div key={figure.key} data-fact={figure.key}>
-                <dt className="sr-only">{figure.key === 'vintage' ? 'Vintage' : figure.key === 'plant' ? 'What sets it apart' : 'Form'}</dt>
+                <dt className="sr-only">{figure.key === 'vintage' ? 'Vintage' : figure.key === 'plant' ? 'What sets it apart' : figure.key === 'descriptive-grade' ? 'Descriptive grade' : 'Form'}</dt>
                 <dd className="tea-facts__figure">{figure.value}</dd>
                 {figure.label && <dd className="tea-facts__label">{figure.label}</dd>}
               </div>
             ))}
           </dl>
         )}
+        {alongside}
       </div>}
       {line && <p className="tea-facts__summary">{line}</p>}
       {ledger.length > 0 && (

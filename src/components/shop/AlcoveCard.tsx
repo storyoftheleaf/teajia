@@ -115,6 +115,9 @@ function hexToRgbString(hex: string): string | undefined {
   return `${(int >> 16) & 255} ${(int >> 8) & 255} ${int & 255}`;
 }
 
+// The approved arrangement is for this listing, not for quick views or other teas.
+const FINE_LEAF_FOLIO_ID = 'fd0a7d2f-7218-48a2-82c9-08cfd185f58d';
+
 export function ProductDetailContent(props: AlcoveCardProps) {
   if (props.item.category === 'ware') {
     return <TeawareProductContent key={props.item.id} item={props.item} publicHref={props.publicHref}
@@ -536,10 +539,12 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
       part={layout === 'page' ? 'rest' : undefined}
     />
   );
+  const fineLeafFolio = layout === 'page' && item.id === FINE_LEAF_FOLIO_ID
+    && !privatePreview && linkFooter === undefined && publicHref !== null;
   // Notes on the page: his own, then the guests' quotes he approved, above the facts (Adrian, 2026-12-11).
   const ownTasting = layout === 'page' ? (
     <AlcoveCharacterBand item={item} legacyNotes={notes} onTermClick={onTermClick} impressions={impressions}
-      journalElsewhere part="lot" />
+      journalElsewhere part="lot" framedByline={fineLeafFolio} />
   ) : undefined;
 
   // 5. About this tea: story + terroir + craft as one reading chapter
@@ -611,6 +616,7 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
       <ProductDetailLayout
         identity={identity}
         gallery={gallery}
+        figureActions={fineLeafFolio ? { descriptiveGrade: 'Fine Leaf' } : undefined}
         actions={wisdomPilot?.externalReference ? undefined : { productId: item.id, name: item.category === 'tea' ? item.name : undefined, label: 'Your tea actions',
           // A tea's tasting lives in its facts box (TeaCup); other pieces keep it in the ribbon.
           onTaste: item.category === 'tea' ? undefined : onTaste && (() => onTaste(item, 'notes')),

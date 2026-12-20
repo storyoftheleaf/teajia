@@ -52,6 +52,8 @@ interface ProductDetailLayoutProps {
   ownerPreviewNavigation?: ReactNode;
   privatePreview?: boolean;
   galleryCaption?: string;
+  /** A listing with its tasting actions beside the defining figure, and its own photo band. */
+  figureActions?: { descriptiveGrade?: string };
   facts: Fact[];
   factsTitle: string;
   history?: ReactNode;
@@ -74,7 +76,7 @@ interface ProductDetailLayoutProps {
 }
 
 export function ProductDetailLayout({
-  identity, gallery, actions, facts, factsTitle, history, order, ledger, tasting, ownTasting, cup, journal, reading, related, styleReference, teaOrder, modals, soldOut, ownerPreviewNavigation, galleryCaption, privatePreview,
+  identity, gallery, actions, facts, factsTitle, history, order, ledger, tasting, ownTasting, cup, journal, reading, related, styleReference, teaOrder, modals, soldOut, ownerPreviewNavigation, galleryCaption, privatePreview, figureActions,
 }: ProductDetailLayoutProps) {
   // Wisdom data arrives after the page (wisdomData.ts); draw again when it does.
   useWisdomData();
@@ -164,10 +166,11 @@ export function ProductDetailLayout({
   // On a laptop a tea's small photos leave the large one and join Add your tasting and Keep in a
   // row under the facts, so the plate ends where the photo ends (Adrian, 2026-12-17).
   const [stripPhotos, setStripPhotos] = useState<HTMLDivElement | null>(null);
-  const folioStrip = isTea && wide && hasShopPhotos && Boolean(gallery.squarePage) && !gallery.featured;
+  const folioStrip = isTea && (wide || Boolean(figureActions)) && hasShopPhotos && Boolean(gallery.squarePage) && !gallery.featured;
   // There the cup splits: Taste, Keep and Share go into the framed band with the small photos, the
   // words of the cup into the facts row (Adrian, 2026-12-17).
   const cupPart = (part: 'words' | 'actions') => isValidElement<{ part?: 'words' | 'actions' }>(cup) ? cloneElement(cup, { part }) : undefined;
+  const figureCupActions = figureActions && cup ? cupPart('actions') : undefined;
   return (
     <>
       {ownerPreviewNavigation ?? <div className="tea-product-nav mb-1 flex w-full items-center justify-between gap-4 border-b border-tea-border px-5 max-[383px]:gap-2 max-[383px]:px-3 lg:px-10">
@@ -227,13 +230,19 @@ export function ProductDetailLayout({
         <div className="tea-product-facts">
           {/* Laptop: the small photos and the cup sit right under the photo and plate, then the facts row. Phone:
               the line follows the place and figures, then the cup (Adrian, 2026-12-17). */}
-          {folioStrip && <div className="tea-product-strip">
+          {folioStrip && <div className="tea-product-strip" data-photos-only={figureActions ? '' : undefined}>
             <div ref={setStripPhotos} className="tea-product-strip__photos" />
-            {cupPart('actions')}
+            {!figureActions && cupPart('actions')}
           </div>}
-          <TeaFactsBox facts={visibleFacts} summary={reading?.introduction} title={factsTitle} head={factsHead} cup={!wide ? undefined : folioStrip ? cupPart('words') : cup} />
+          <TeaFactsBox facts={visibleFacts} summary={reading?.introduction} title={factsTitle} head={factsHead}
+            descriptiveGrade={figureActions?.descriptiveGrade}
+            alongside={figureCupActions && <div className="tea-facts__with-tea">
+              <p aria-hidden="true">With this tea</p>
+              {figureCupActions}
+            </div>}
+            cup={figureActions ? cupPart('words') : !wide ? undefined : folioStrip ? cupPart('words') : cup} />
           {!wide && teaLine('tea-facts__line')}
-          {!wide && cup && <div className="tea-product-cup">{cup}</div>}
+          {!wide && cup && !figureActions && <div className="tea-product-cup">{cup}</div>}
           {/* Notes on the tea follow its facts and the cup (Folio, 2026-12-17). */}
           {ownTasting}
           {hasProductActions && actions && !cup && <ProductDetailActions {...actions} key={`actions-${item.id}`} />}
