@@ -18,7 +18,7 @@ import type { InventoryItem } from '../types';
 import type { Product } from '../admin/types';
 import { useAppStore } from '../lib/store';
 import { tastingReturnPath } from '../lib/authNavigation';
-import { buildPublicProductHref, DEFAULT_PUBLIC_STORE_SLUG, findProductByRouteParam, resolveInventoryStoreSlug } from '../lib/publicProductNavigation';
+import { buildPublicProductHref, DEFAULT_PUBLIC_STORE_SLUG, findProductByRouteParam } from '../lib/publicProductNavigation';
 import { fetchStore, fetchStoreProduct } from '../lib/storefrontApi';
 import { resolveContactChannels } from '../lib/contact';
 import { teawareOrderSizes, teawareUnitPrice } from '../lib/teawareOrder';
@@ -49,6 +49,7 @@ interface ProductPageProps {
   link?: {
     productKey: string;
     fallbackItem: InventoryItem;
+    sellerSlug?: string | null;
     top?: React.ReactNode;
     /** The tea is theirs on this link (an invoice): the line for the strip that is theirs, in place of `top`. */
     yoursLine?: string;
@@ -98,29 +99,31 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
   const routeKey = link?.productKey ?? routeParam;
   const navigate = useNavigate();
   const { state } = useLocation();
+  const backToBuyerOrder = state?.backToBuyerOrder === true || state?.fromReceipt === true;
   // The preceding history entry holds the private sit or receipt details.
   const backText = link ? undefined
     : state?.fromSit === true ? 'Back to sit'
-    : state?.fromReceipt === true ? 'Back to receipt' : undefined;
+    : state?.fromReceipt === true ? 'Back to receipt' : backToBuyerOrder ? 'Back' : undefined;
   const [searchParams, setSearchParams] = useSearchParams();
   const persistedStoreSlug = useAppStore(state => state.shopStoreSlug);
   const requestedStoreSlug = searchParams.get('store')?.trim();
-  const storeSlug = requestedStoreSlug || persistedStoreSlug;
+  const sellerScopedLink = link?.sellerSlug !== undefined;
+  const storeSlug = sellerScopedLink ? link.sellerSlug : requestedStoreSlug || persistedStoreSlug;
   const shopHref = storeSlug ? `/shop?store=${encodeURIComponent(storeSlug)}` : '/shop';
-  const activeStore = resolveInventoryStoreSlug(searchParams, persistedStoreSlug);
-  const scopedListing = !link && activeStore !== DEFAULT_PUBLIC_STORE_SLUG;
+  const activeStore = storeSlug || DEFAULT_PUBLIC_STORE_SLUG;
+  const scopedListing = !link && (activeStore !== DEFAULT_PUBLIC_STORE_SLUG || backToBuyerOrder);
   // A private link carries its own tea while the shop checks availability.
   // Public links reuse a warm grid row or load the single product directly.
-  const { inventory, refetch: refetchInventory } = useInventory(link ? true : scopedListing ? false : 'cached');
+  const { inventory, refetch: refetchInventory } = useInventory(sellerScopedLink ? false : link ? true : scopedListing ? false : 'cached');
   const { isAdmin, isAuthenticated } = useAuth();
 
   const browseItem = useMemo(() => scopedListing ? null : findProductByRouteParam(inventory, routeKey), [scopedListing, inventory, routeKey]);
   const linkedProduct = useQuery({
     queryKey: ['storefront', 'product', activeStore, routeKey],
     queryFn: () => fetchStoreProduct(activeStore, routeKey!),
-    enabled: !link && !!routeKey && !browseItem,
+    enabled: !!routeKey && (sellerScopedLink ? Boolean(link.sellerSlug) : !link && !browseItem),
     networkMode: 'always',
-    refetchOnMount: scopedListing ? 'always' : true,
+    refetchOnMount: scopedListing || sellerScopedLink ? 'always' : true,
     retry: false,
   });
   // A seller link must confirm the exact listing with that seller's product reader.
@@ -129,10 +132,18 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
   // A tea the person bought says so on top of its page, and a private one the
   // shop does not list still opens from what their order carries.
   const { byId: boughtById, isLoading: isBoughtLoading } = useMyBoughtTeas();
-  const boughtFallback = !link && routeKey ? boughtById.get(routeKey) : undefined;
+  const boughtRecord = !link && routeKey ? boughtById.get(routeKey) : undefined;
+  const boughtFallback = boughtRecord && (boughtRecord.shop_slug ?? DEFAULT_PUBLIC_STORE_SLUG) === activeStore ? boughtRecord : undefined;
+  const sellerListing = sellerScopedLink && linkedProduct.isFetchedAfterMount && !linkedProduct.isError
+    && linkedProduct.data?.id === routeKey ? linkedProduct.data : null;
+  const linkListing = sellerScopedLink ? sellerListing : browseItem;
+  const publicListing = linkedProduct.isError ? null : linkedProduct.data;
+  const privatePurchase = boughtFallback && (linkedProduct.isError || linkedProduct.isFetchedAfterMount)
+    ? boughtTeaItem(boughtFallback)
+    : null;
   const item = link
-    ? (browseItem ?? link.fallbackItem)
-    : browseItem ?? (checkingSeller ? null : linkedProduct.data ?? (boughtFallback ? boughtTeaItem(boughtFallback) : null));
+    ? (linkListing ?? link.fallbackItem)
+    : browseItem ?? (checkingSeller ? null : publicListing ?? privatePurchase);
   const bought = item ? boughtById.get(item.id) : undefined;
   const yoursLine = link ? link.yoursLine : state?.fromSit ? 'Poured at this sit' : bought ? boughtTopLine(bought) : undefined;
   const sitTeas: string[] = state?.fromSit && Array.isArray(state.sitTeas)
@@ -274,9 +285,12 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
         <p className={`${TYPOGRAPHY_CLASSES.bodyLight} text-tea-text-sec mb-6 max-w-md`}>
           We could not load this product right now. Please try again.
         </p>
-        <button type="button" onClick={refreshProduct} className="btn-primary btn-primary-lg tap-target">
-          Try again
-        </button>
+        <div className="flex flex-wrap gap-2">
+          {backToBuyerOrder && <button type="button" className="btn-quiet tap-target" onClick={() => navigate(-1)}>Back</button>}
+          <button type="button" onClick={refreshProduct} className="btn-primary btn-primary-lg tap-target">
+            Try again
+          </button>
+        </div>
       </div>
     );
   }
@@ -327,6 +341,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
   const siteOrigin = typeof window === 'undefined' ? '' : window.location.origin;
   const cultivarUrl = lineageCultivar ? `${siteOrigin}${cultivarPath(lineageCultivar.id)}` : null;
   const productHref = buildPublicProductHref({ id: item.id, slug: item.slug }, storeSlug);
+  const privateBuyerTea = (sellerScopedLink && !linkListing) || item === privatePurchase;
   const productUrl = `${siteOrigin}${productHref}`;
   const storeProfile = productStore.data?.slug === activeStore ? productStore.data : undefined;
   const sellerStore = item.exactPackPriceUsd != null ? storeProfile : undefined;
@@ -534,12 +549,12 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
           onAddToCart={onAddToCart}
           onTermClick={handleTermClick}
           onTaste={handleTaste}
-          publicHref={productHref}
+          publicHref={privateBuyerTea ? null : productHref}
           availabilityContact={availabilityContact || undefined}
           onOpenOrder={onCartClick}
           isAdmin={isAdmin}
           onEditProductTasting={isAdmin ? (editItem) => setAdminTastingItem(editItem) : undefined}
-          {...(link && (link.footer !== undefined || !browseItem) ? { linkFooter: link.footer ?? null } : {})}
+          {...(link && (link.footer !== undefined || !linkListing) ? { linkFooter: link.footer ?? null } : privateBuyerTea ? { linkFooter: null } : {})}
         />
       </ProductDetailPageContext.Provider>
 

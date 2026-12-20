@@ -236,7 +236,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
         data-testid="bottom-tab-bar"
         data-bar-words={barOpen ? 'launch-4' : undefined}
         onContextMenu={(e) => e.preventDefault()}
-        className={`bottom-nav-bar ${returningFromTasting ? 'tasting-site-reopen' : ''} fixed z-nav flex rounded-full transition-transform duration-200 select-none overflow-hidden animate-[slideUp_0.4s_ease-out] lg:hidden ${
+        className={`bottom-nav-bar ${returningFromTasting ? 'tasting-site-reopen' : ''} fixed z-nav flex rounded-full transition-transform duration-200 select-none animate-[slideUp_0.4s_ease-out] lg:hidden ${
           isOnAdmin ? 'lg:hidden' : ''
         } ${shouldHide ? 'translate-y-[calc(100%+24px)]' : 'translate-y-0'}`}
         style={{
@@ -274,7 +274,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
               if ('vibrate' in navigator) { navigator.vibrate?.(10); }
               onMenuClick?.();
             }}
-            className="relative flex-none h-full flex items-center justify-start bottom-nav-menu after:content-[''] after:absolute after:inset-y-0 after:left-0 after:-right-4 group focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tea-gold/50 focus-visible:outline-none select-none transition-colors duration-300"
+            className="relative flex-none h-full flex items-center justify-end bottom-nav-menu group focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tea-gold/50 focus-visible:outline-none select-none transition-colors duration-300"
             style={{ WebkitTouchCallout: 'none', WebkitUserSelect: 'none', touchAction: 'manipulation' }}
             title="Menu"
             aria-label="Menu"
@@ -295,19 +295,8 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
             </svg>
           </button>
 
-          {/* The two icons hug the rounded ends: each box stops at its icon,
-              so the air that used to sit inside it on the word side goes to
-              the words instead. An invisible extension reaches a little
-              further toward the words, but sits beneath them: on a crowded
-              bar a tap on a word must never open the menu. */}
-          {/* Narrow phones give every spare pixel to the words. At wider
-              widths, half-share end spacers restore the even rhythm used
-              by this bar before its compact-phone adjustment.
-              Now (Adrian, 2026-11-27, "it should be equidistant"): an equal
-              spacer before, between and after the words of each half, and
-              no button box wider than what it draws, so the gaps you see
-              between the menu, the words and the logo are the same. */}
-          <div className="flex flex-1 basis-0 min-w-0 h-full">
+          {/* Equal spacers keep the rhythm of the words on each side. */}
+          <div className="bottom-nav-wing flex flex-1 basis-0 min-w-0 h-full">
           {spaced(inBack
             ? adminLeftTabs.map((tab, index) => renderAdminTabButton(tab, index))
             : leftSections.map((section, index) => renderTabButton(section, index)), 'left')}
@@ -341,7 +330,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
             />
           </motion.button>
 
-          <div className="flex flex-1 basis-0 min-w-0 h-full">
+          <div className="bottom-nav-wing flex flex-1 basis-0 min-w-0 h-full">
           {spaced(inBack
             ? adminRightTabs.map((tab, index) => renderAdminTabButton(tab, index + adminLeftTabs.length + 1))
             : rightSections.map((section, index) => renderTabButton(section, index + leftSections.length + 1)), 'right')}
@@ -353,7 +342,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
               if ('vibrate' in navigator) { navigator.vibrate?.(10); }
               onAccountClick?.();
             }}
-            className="relative flex-none h-full flex items-center justify-end bottom-nav-account before:content-[''] before:absolute before:inset-y-0 before:right-0 before:-left-4 group focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tea-gold/50 focus-visible:outline-none select-none transition-colors duration-300"
+            className="relative flex-none h-full flex items-center justify-start bottom-nav-account group focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tea-gold/50 focus-visible:outline-none select-none transition-colors duration-300"
             style={{ WebkitTouchCallout: 'none', WebkitUserSelect: 'none', touchAction: 'manipulation' }}
             title={siteProblems > 0 ? `Your Table, ${siteProblems} to fix` : 'Your Table'}
             aria-label={siteProblems > 0 ? `Your Table, ${siteProblems} site problem${siteProblems === 1 ? '' : 's'} to fix` : needsYou ? 'Your Table, something needs you' : 'Your Table'}

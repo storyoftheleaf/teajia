@@ -23,13 +23,18 @@ const inputClass =
   'w-full bg-tea-surface border border-tea-border rounded-md px-3 py-2 text-ui-14 text-tea-text placeholder:text-tea-text-dim focus:border-tea-gold focus:ring-2 focus:ring-tea-gold/30 focus:outline-none transition-colors';
 
 function ReceiptItemName({ name, line }: { name: string; line?: AgreedOrderItem }) {
-  if (!line?.product_id || !line.public_store_slug || line.quantity_unit !== 'g') {
+  // A null reorder path means the seller withdrew the listing. Older receipts omit the field.
+  const path = line?.reorder_path === undefined
+    ? line?.product_id && line.public_store_slug && line.quantity_unit === 'g'
+      ? buildPublicProductHref({ id: line.product_id }, line.public_store_slug) : null
+    : line.reorder_path;
+  if (!path) {
     return <span className="min-w-0 flex-1 break-words">{name}</span>;
   }
   return (
     <Link
-      to={buildPublicProductHref({ id: line.product_id }, line.public_store_slug)}
-      state={{ fromReceipt: true }}
+      to={path}
+      state={line?.reorder_path ? { backToBuyerOrder: true } : { fromReceipt: true }}
       rel="noreferrer"
       referrerPolicy="no-referrer"
       className="tap-target min-w-0 flex-1 justify-start text-tea-gold underline"
@@ -298,7 +303,7 @@ const OrderStatusPage: React.FC = () => {
             {items.map((item, index) => (
               <div
                 key={item.lineKey || `${item.id}:${item.packGrams ?? item.quantityGrams}`}
-                className="flex justify-between items-baseline py-2 text-ui-14 text-tea-text border-b border-tea-border last:border-0"
+                className="flex min-h-tap items-center justify-between text-ui-14 text-tea-text border-b border-tea-border last:border-0"
               >
                 <ReceiptItemName name={item.name} line={showingAgreedItems ? inquiry.invoice_items[index] : undefined} />
                 <span className="text-tea-text-sec text-ui-13 mx-4 font-mono tabular-nums">

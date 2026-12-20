@@ -40,7 +40,7 @@ const SHARE_TOKEN_PARAM = 't';
 
 export default function ProfilePaymentPage({ onAddToCart }: {
   /** The shop's own Add to cart, so a tea on the invoice can be bought again. */
-  onAddToCart?: (item: InventoryItem, grams: number, totalUsd: number) => void;
+  onAddToCart?: (item: InventoryItem, grams: number, totalUsd: number, seller?: { storeSlug: string; storeName: string }) => void;
 } = {}) {
   const { slug = '' } = useParams<{ slug: string }>();
   const [search, setSearch] = useSearchParams();
@@ -270,6 +270,8 @@ export default function ProfilePaymentPage({ onAddToCart }: {
   // so each keeps its line of description), and paying under them.
   const invoiceLines = access.invoice?.lines ?? [];
   if (invoiceLines.length > 0) {
+    const sellerSlug = access.invoice?.shop_slug ?? null;
+    const sellerName = access.invoice?.shop_name ?? access.contributor.display_name;
     const joinTeaser = { from: access.contributor.display_name, teas: invoiceKeepTeas(invoiceLines) };
     // Who it is to and the day it was written (Adrian, 2026-11-27).
     const invoiceTo = firstName(access.invoice?.customer_name ?? '') || null;
@@ -331,7 +333,8 @@ export default function ProfilePaymentPage({ onAddToCart }: {
           <PayInvoiceGift from={firstName(access.contributor.display_name)} discount={access.invoice?.discount} />
         </header>
         <div className="mt-2">
-          <PayInvoiceTeas lines={invoiceLines} invoiceNumber={access.invoice?.invoice_number ?? null} onAddToCart={onAddToCart}
+          <PayInvoiceTeas lines={invoiceLines} invoiceNumber={access.invoice?.invoice_number ?? null} sellerSlug={sellerSlug}
+            onAddToCart={sellerSlug && onAddToCart ? (item, grams, total) => onAddToCart(item, grams, total, { storeSlug: sellerSlug, storeName: sellerName }) : undefined}
             onSave={access.invoice?.yours_to_send ? undefined : access.viewer.signed_in
               ? keepInvoice : productId => navigate(invoiceJoinPath(joinTeaser, 'signin', productId))}
             signedIn={access.viewer.signed_in}
