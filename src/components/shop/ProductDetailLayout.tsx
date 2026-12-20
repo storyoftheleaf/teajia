@@ -146,8 +146,9 @@ export function ProductDetailLayout({
   );
   const visibleFacts = facts.filter(fact => fact.value?.trim() || fact.content);
   const wide = useIsWide();
-  // From 1200px the order stands beside the reading as the ledger, and the bar is not drawn; below, the bar alone.
-  const ledgerWide = useIsWide(1200);
+  // From 1024px the order stands beside the reading as the ledger, and the bar is not drawn; below, the bar alone
+  // (Adrian, 2026-12-20: the in-between widths take the ledger too, a little narrower).
+  const ledgerWide = useIsWide(1024);
   const showLedger = Boolean(ledger) && ledgerWide;
   // Folio (Adrian, 2026-12-16): a tea's plate carries its names and its one
   // line; the row under the photos keeps the place, the figures and the cup.
