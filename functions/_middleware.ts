@@ -30,6 +30,7 @@
 // an edge bundle that only needs one plain object. articleLive.ts carries
 // nothing but that object and a pure function, so importing it here adds
 // nothing else to the bundle.
+import { hasOwnGivenName } from '../shared/catalog/teaIdentity';
 import { reviewedLotProse } from '../src/wisdom/reference/namedTeaLots';
 import { GENERATED_ENTRY_OPENERS } from '../src/wisdom/reference/generatedEntryOpeners';
 import { isCuratedReadPath, isReadPathPublic, type ReadPublishOverrides } from '../src/pages/read/articleLive';
@@ -347,7 +348,10 @@ async function productMeta(id: string, workerOrigin: URL, path: string): Promise
     });
     if (!res.ok) return null;
     const p = (await res.json()) as PublicProduct;
-    const name = p.product_name || p.given_name;
+    // Mirror the storefront title; a distinct public name can have pinyin beneath it.
+    const givenName = p.given_name ?? '';
+    const productName = p.product_name ?? '';
+    const name = hasOwnGivenName(givenName, productName) ? givenName : productName;
     if (!name) return null;
 
     const isTeaware = p.type === 'Teaware';
