@@ -14,8 +14,8 @@ const ACCOUNT = 'acc-codes';
 type R = Record<string, any>;
 const auth = { accountId: ACCOUNT, userId: 'adrian', userEmail: 'adrian@test.dev', tokenId: 'tok', creatorTier: 'account_owner' } as any;
 
-function setup() {
-  const db = new SqliteD1('migrations');
+function setup(through?: string) {
+  const db = new SqliteD1('migrations', through);
   seedIdentity(db, { userId: 'adrian', accountId: ACCOUNT, role: 'owner' });
   const run = (sql: string, ...values: unknown[]) => db.sqlite.prepare(sql).run(...values);
   return { db, run, get: (sql: string, ...values: unknown[]) => db.sqlite.prepare(sql).get(...values) as R };
@@ -98,7 +98,7 @@ describe('short codes', () => {
 
   it('0165 gives Huang Wei V1 and HangJia V27, once, in that shop only', () => {
     // Adrian (2026-11-29) chose "Huang Wei keeps V1, HangJia V27".
-    const { db, run, get } = setup();
+    const { db, run, get } = setup('0164');
     const shop = 'acc_teajia_bali', huang = '0e3a7a3e-7218-4231-b05e-8c31f01bc7b9', hang = '1556fb16-9e08-4345-aa5c-3f614b9841f2';
     run(`INSERT INTO curate_vendor_short_codes(vendor_id,account_id,code) VALUES (?,?,'V1'),(?,?,'V27'),('other',?,'V5')`, hang, shop, huang, shop, shop);
     run(`INSERT INTO curate_vendor_profiles(vendor_id,account_id,vendor_code) VALUES (?,?,'V1')`, huang, shop);
@@ -116,20 +116,44 @@ describe('short codes', () => {
     db.close();
   });
 
-  it('a merged vendor gives its number back, and an undone merge takes the lowest free one', () => {
-    // Adrian (2026-11-29): "make sure that we are not skipping around numbers".
+  it('keeps numbers on merge, archive, soft deletion and undo, including old tag lookups', async () => {
     const { db, run, get } = setup();
     const code = (id: string) => get('SELECT code FROM curate_vendor_short_codes WHERE vendor_id = ?', id)?.code;
-    for (const id of ['a', 'b', 'c']) run(`INSERT INTO customers(id,name,account_id,tags) VALUES (?,?,?,'["vendor"]')`, id, id, ACCOUNT);
+    for (const id of ['a', 'b', 'c', 'd']) run(`INSERT INTO customers(id,name,account_id,tags) VALUES (?,?,?,'["vendor"]')`, id, id, ACCOUNT);
     run(`UPDATE customers SET merged_into_id = 'a', archived_at = datetime('now') WHERE id = 'b'`);
-    expect(code('b')).toBeUndefined();
-    run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('d','d',?,'["vendor"]')`, ACCOUNT);
-    expect(code('d')).toBe('V2');
-    // Archived alone keeps its number.
     run(`UPDATE customers SET archived_at = datetime('now') WHERE id = 'c'`);
-    expect(code('c')).toBe('V3');
+    run(`UPDATE customers SET deleted_at = datetime('now') WHERE id = 'd'`);
+    run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('e','e',?,'["vendor"]')`, ACCOUNT);
+    run(`INSERT INTO tea_compass_entries(id,user_id,account_id,name,vendor_id) VALUES ('tea','adrian',?,'New tea','e')`, ACCOUNT);
+    expect(['a', 'b', 'c', 'd', 'e'].map(code)).toEqual(['V1', 'V2', 'V3', 'V4', 'V5']);
+    const find = (query: string) => curateIntakeTools.handlers.curate_find({ DB: db } as any, auth, { query }) as Promise<R>;
+    expect((await find('V2T1')).teas).toEqual([]);
+    expect((await find('V4T1')).teas).toEqual([]);
+    expect((await find('V5T1')).teas.map((tea: R) => tea.id)).toEqual(['tea']);
+    expect(() => run(`INSERT INTO curate_vendor_profiles(vendor_id,account_id,vendor_code) VALUES ('e',?,' v2 ')`, ACCOUNT)).toThrow(/reserved/);
+    run(`INSERT INTO curate_vendor_profiles(vendor_id,account_id,vendor_code) VALUES ('e',?,'V5')`, ACCOUNT);
+    expect(() => run(`UPDATE curate_vendor_profiles SET vendor_code='V4' WHERE vendor_id='e'`)).toThrow(/reserved/);
     run(`UPDATE customers SET merged_into_id = NULL, archived_at = NULL WHERE id = 'b'`);
-    expect(code('b')).toBe('V4');
+    run(`UPDATE customers SET deleted_at = NULL WHERE id = 'd'`);
+    expect([code('b'), code('d')]).toEqual(['V2', 'V4']);
+    db.close();
+  });
+
+  it('reserves old issued numbers on upgrade without moving any current holder or filling a genuine gap', () => {
+    const { db, run, get } = setup('0197');
+    const shop = 'acc_teajia_bali';
+    run(`INSERT INTO curate_code_counters(account_id,scope,last_number) VALUES (?,'vendor',3)`, ACCOUNT);
+    run(`INSERT INTO curate_vendor_short_codes(vendor_id,account_id,code) VALUES ('huang',?,'V1'),('hang',?,'V27'),('later',?,'V24')`, shop, shop, shop);
+    const changes = () => get('SELECT total_changes() AS n').n;
+    const before = changes();
+    db.sqlite.exec(readFileSync(new URL('../migrations/0198_reserve_vendor_numbers.sql', import.meta.url), 'utf8'));
+    expect(changes()).toBe(before);
+    const code = (id: string) => get('SELECT code FROM curate_vendor_short_codes WHERE vendor_id = ?', id)?.code;
+    expect(['huang','hang','later'].map(code)).toEqual(['V1','V27','V24']);
+    const held = (n: number) => get('SELECT n FROM curate_used_vendor_numbers WHERE account_id=? AND n=?', shop, n)?.n;
+    expect([held(24), held(35), held(34)]).toEqual([24, 35, undefined]);
+    run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('new','New',?,'["vendor"]')`, ACCOUNT);
+    expect(code('new')).toBe('V4');
     db.close();
   });
 

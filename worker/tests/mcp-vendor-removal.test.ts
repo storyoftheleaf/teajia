@@ -103,6 +103,8 @@ describe('vendor removal preserves durable sourcing references', () => {
     const preview = await call(db, { customer_id: 'vendor' });
     expect(await call(db, { customer_id: 'vendor', confirm: preview.confirmation_token })).toMatchObject({ committed: true, vendor_id: 'vendor' });
     expect(db.sqlite.prepare("SELECT id FROM customers WHERE id='vendor'").get()).toBeUndefined();
+    db.sqlite.prepare(`INSERT INTO customers(id,account_id,name,tags) VALUES ('next',?,'New','["vendor"]')`).run(ACCOUNT);
+    expect(db.sqlite.prepare("SELECT code FROM curate_vendor_short_codes WHERE vendor_id='next'").get()).toEqual({ code: 'V2' });
     expect(db.sqlite.prepare("SELECT COUNT(*) n FROM activity_logs WHERE action='VENDOR_CONTACT_REMOVE_MCP'").get()).toEqual({ n: 1 });
     db.close();
   });
