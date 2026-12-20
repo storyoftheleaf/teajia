@@ -41,7 +41,7 @@ async function mockPublicShop(page: Page) {
 }
 
 for (const viewport of [{ width: 1707, height: 940 }, { width: 390, height: 844 }]) {
-  test(`Fine Leaf folio keeps its photo band, actions and signed quote distinct at ${viewport.width}px`, async ({ page }, info) => {
+  test(`Fine Leaf folio restores the photo and actions arrangement and keeps the signed quote at ${viewport.width}px`, async ({ page }, info) => {
     await page.setViewportSize(viewport);
     await mockPublicShop(page);
     await page.goto(path);
@@ -57,38 +57,34 @@ for (const viewport of [{ width: 1707, height: 940 }, { width: 390, height: 844 
     await expect(grade).toBeVisible();
     await expect(facts.getByText('1970s', { exact: true })).toHaveCount(0);
 
-    const gallery = article.locator('[data-photos-only]');
-    await expect(gallery).toBeVisible();
+    const desktop = viewport.width >= 1024;
+    const strip = article.locator('.tea-product-strip');
+    const gallery = desktop ? strip : article;
     const thumbnail = gallery.getByRole('button', { name: /Show photo 2 of 6/ });
+    await expect(thumbnail).toBeVisible();
     await thumbnail.click();
     await expect(thumbnail).toHaveAttribute('aria-pressed', 'true');
     await expect(article.getByRole('button', { name: `View ${name} larger` }).locator('img')).toHaveAttribute('src', images[1]);
-    const actionGroup = facts.getByRole('group', { name: 'With this tea' });
+    const actionGroup = (desktop ? strip : article.locator('.tea-product-cup')).getByRole('group', { name: 'With this tea' });
     await expect(article.getByRole('group', { name: 'With this tea' })).toHaveCount(1);
-    await expect(gallery.getByRole('button', { name: /^(Taste|Keep|Share)$/ })).toHaveCount(0);
+    await expect(facts.getByRole('group', { name: 'With this tea' })).toHaveCount(0);
     await expect(actionGroup.getByRole('button')).toHaveText(['Taste', 'Keep', 'Share']);
-    const rule = await actionGroup.evaluate(element => {
-      const style = getComputedStyle(element);
-      return { top: style.borderTopWidth, bottom: style.borderBottomWidth };
-    });
-    expect(rule.top).toBe('0px');
-    expect(parseFloat(rule.bottom)).toBeGreaterThan(0);
 
-    const heading = facts.getByText('With this tea', { exact: true });
-    const [aromaBox, groupBox, galleryBox, factsBox, headingBox] = await Promise.all(
-      [aroma, actionGroup, gallery, facts, heading].map(locator => locator.boundingBox()),
+    const [thumbBox, groupBox, factsBox] = await Promise.all(
+      [thumbnail, actionGroup, facts].map(locator => locator.boundingBox()),
     );
-    expect(headingBox!.y + headingBox!.height).toBeLessThanOrEqual(groupBox!.y + 1);
-    expect(Math.abs(headingBox!.x - groupBox!.x)).toBeLessThan(2);
-    expect(galleryBox!.width).toBeGreaterThan(factsBox!.width * 0.9);
-    if (viewport.width >= 1024) {
-      const lastPhoto = await gallery.getByRole('button', { name: /Show photo 6 of 6/ }).boundingBox();
-      expect(lastPhoto!.x + lastPhoto!.width).toBeGreaterThan(galleryBox!.x + galleryBox!.width * 0.88);
-      expect(groupBox!.x).toBeGreaterThan(factsBox!.x + factsBox!.width * 0.56);
-      expect(groupBox!.y).toBeLessThan(aromaBox!.y + aromaBox!.height + 28);
+    if (desktop) {
+      const stripBox = await strip.boundingBox();
+      expect(Math.abs(thumbBox!.width - thumbBox!.height)).toBeLessThan(2);
+      expect(thumbBox!.x + thumbBox!.width).toBeLessThan(groupBox!.x);
+      expect(groupBox!.x).toBeGreaterThan(stripBox!.x + stripBox!.width * 0.49);
+      expect(groupBox!.y).toBeLessThan(factsBox!.y);
+      expect(await actionGroup.evaluate(el => getComputedStyle(el, '::before').content)).toBe('"With this tea"');
+      expect(parseFloat(await actionGroup.evaluate(el => getComputedStyle(el, '::before').borderBlockEndWidth))).toBeGreaterThan(0);
       await expect(article.getByRole('complementary', { name: 'Order' })).toBeVisible();
     } else {
-      expect(groupBox!.y).toBeGreaterThan(aromaBox!.y + aromaBox!.height);
+      await expect(strip).toHaveCount(0);
+      expect(groupBox!.y).toBeGreaterThan(factsBox!.y + factsBox!.height);
       await expect(article.locator('[data-page-order]')).toBeVisible();
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
@@ -99,7 +95,7 @@ for (const viewport of [{ width: 1707, height: 940 }, { width: 390, height: 844 
     expect(await quote.textContent()).toContain(note);
     const [quoteBox, bylineBox] = await Promise.all([quote.boundingBox(), byline.boundingBox()]);
     expect(Math.abs(quoteBox!.x + quoteBox!.width - bylineBox!.x - bylineBox!.width)).toBeLessThan(2);
-    await gallery.scrollIntoViewIfNeeded();
+    await actionGroup.scrollIntoViewIfNeeded();
     await info.attach(`fine-leaf-${viewport.width}`, { body: await page.screenshot({ fullPage: true }), contentType: 'image/png' });
 
     await actionGroup.getByRole('button', { name: 'Share' }).click();
