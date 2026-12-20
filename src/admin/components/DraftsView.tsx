@@ -2,8 +2,9 @@ import React, { useState, useMemo, useCallback } from 'react';
 import { Loader2, ArrowRight, Compass, Check, FileStack } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { api, API_URL, authedFetch } from '../../lib/api';
+import { API_URL, authedFetch } from '../../lib/api';
 import { usePrivateQueryScope } from '../hooks/usePrivateQueryScope';
+import { useActivateDrafts } from '../hooks/useActivateDrafts';
 import type { Product } from '../types';
 import { InventoryView } from './InventoryView';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
@@ -55,8 +56,6 @@ export const DraftsView: React.FC<DraftsViewProps> = ({
 }) => {
   const navigate = useNavigate();
   const [filter, setFilter] = useState<FilterMode>('all');
-  const [approving, setApproving] = useState(false);
-  const [approveError, setApproveError] = useState<string | null>(null);
 
   const draftProducts = useMemo(() => products.filter(p => p.status === 'Draft'), [products]);
   const toReview = useMemo(() => draftProducts.filter(p => !isReadyToApprove(p)), [draftProducts]);
@@ -70,24 +69,7 @@ export const DraftsView: React.FC<DraftsViewProps> = ({
 
   const goToCompass = useCallback(() => navigate('/admin/compass'), [navigate]);
 
-  const bulkApprove = async () => {
-    if (readyToApprove.length === 0 || approving) return;
-    setApproving(true);
-    setApproveError(null);
-    // allSettled, not all, with Promise.all one flaky request aborted the
-    // whole batch silently: some drafts activated server-side while the UI
-    // still showed them as drafts (and no refetch fired, so the list lied).
-    const results = await Promise.allSettled(
-      readyToApprove.map(p => api.products.updateByDomain(p.id, { status: 'Active' }))
-    );
-    const failed = results.filter(r => r.status === 'rejected').length;
-    if (failed > 0) {
-      setApproveError(`${failed} of ${results.length} didn't go through, check your connection and approve again.`);
-    }
-    // Always refetch: partial successes must show as Active immediately.
-    onDraftCreated();
-    setApproving(false);
-  };
+  const { busy: approving, problem: approveError, activate: bulkApprove } = useActivateDrafts(readyToApprove, onDraftCreated);
 
   return (
     <div className="h-full flex flex-col overflow-hidden relative">
