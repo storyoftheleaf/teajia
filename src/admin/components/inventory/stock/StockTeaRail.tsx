@@ -157,9 +157,8 @@ export function StockTeaRail({ tea, back, supplierCode, order, onOpen, onClose, 
         {line('Cost', <span className="stock-tea-rail-money">{moneyMark(tea.costCurrency)}{edit('costAmount', tea.costAmount, 'Cost', 'number', 'Add')}</span>, undefined,
           [costEach == null ? '' : `${moneyMark(tea.costCurrency)}${money(costEach)} / ${pieceName}`,
             tea.costPerGramUSD == null ? '' : `$${fmtNum(tea.costPerGramUSD)} / ${unit}`].filter(Boolean).join(' · ') || undefined)}
-        {piece ? line('Paid for', <span className="stock-tea-rail-money"><GhostInput key={`${tea.id}-paid-for`} value={paidFor == null ? '' : String(Math.round(paidFor / piece * 100) / 100)}
-          onSave={value => onWrite(tea.id, 'quantityPurchased', value === '' ? null : Number(value) * piece)} ariaLabel={`${pieceWord}s the cost paid for, ${tea.productName}`} type="number" align="right" placeholder="Add" className="stock-tea-rail-edit" />
-          <span className="text-ui-12 text-tea-text-sec">{pieceName}s</span></span>, undefined, paidFor == null ? undefined : `${plain(paidFor)} g`) : null}
+        {/* Read only: changing what the cost bought moves the shop price, which stays in Everything else. */}
+        {piece && paidFor != null ? line('Paid for', <span className="stock-tea-rail-money">{pieces(paidFor)}</span>, undefined, `${plain(paidFor)} g`) : null}
         {line('Kind', <span className="stock-tea-rail-money"><select aria-label={`Type of ${tea.productName}`} value={tea.type} onChange={event => { onWrite(tea.id, 'type', event.target.value).catch(() => {}); }} className="stock-tea-rail-select">
           {[...new Set([tea.type, ...TYPE_OPTIONS])].filter(Boolean).map(type => <option key={type} value={type}>{type}</option>)}</select>{ware ? null : edit('form', tea.form, 'Leaf', 'text', 'Leaf')}</span>)}
         {line('Year', <span className="stock-tea-rail-money">{edit('year', tea.year, 'Year', 'text', 'Add')}</span>)}
