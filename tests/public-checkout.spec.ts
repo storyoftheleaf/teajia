@@ -646,7 +646,8 @@ async function mockCartAuth(page: Page) {
 
 async function replaceBuyerInAnotherTab(page: Page) {
   const replacement = await page.context().newPage();
-  await replacement.route('**/api/**', route => json(route, []));
+  // Both tabs share a catalogue cache. Signing in elsewhere must not seed it with an empty shop.
+  await prepare(replacement);
   await mockCartAuth(replacement);
   await replacement.goto('/shop');
   await openYourTable(replacement);
