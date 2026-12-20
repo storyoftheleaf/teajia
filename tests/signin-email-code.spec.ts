@@ -31,7 +31,7 @@ test('password is the default non-Google sign-in path and email code remains ava
   await page.getByLabel('Email address').fill('member@example.com');
   await page.getByRole('button', { name: 'Email me a code' }).click();
 
-  expect(requests).toEqual([{ contact: 'member@example.com', method: 'email', purpose: 'signin' }]);
+  expect(requests).toEqual([{ contact: 'member@example.com', method: 'email', purpose: 'signin', password_first: true }]);
   await page.getByLabel('Verification code').fill('123456');
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
 

@@ -19,7 +19,7 @@ test('the plaque keeps the type and character dots stay between neighbours on ea
   await page.goto('/shop/product/a-tea-name');
   await expect(page.getByRole('heading', { name: 'A Tea Name' })).toBeVisible();
   await expect(page.getByTestId('tea-classification')).toHaveText('Dark');
-  const line = page.getByRole('region', { name: 'Taste', exact: true }).locator('ul').first();
+  const line = page.getByTestId('tea-cup').getByRole('list');
   await expect(line.locator('li')).toHaveCount(notes.length);
   await page.evaluate(() => document.fonts.ready);
   const checkDots = () => line.evaluate(list => {

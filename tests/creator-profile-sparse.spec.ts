@@ -58,6 +58,6 @@ test.describe('creator profile, sparse (Wei Chen)', () => {
     await mockCreatorApi(page);
     await page.goto('/people/nobody-here');
     await expect(page.getByRole('alert')).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Retry' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible();
   });
 });

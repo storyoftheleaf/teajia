@@ -26,6 +26,7 @@ async function mockSits(page: Page, role: 'host' | 'guest') {
     const request = route.request();
     const path = new URL(request.url()).pathname;
     const method = request.method();
+    if (path === '/api/me/session-reflections') return route.fulfill({ json: { reflections: [] } });
     if (path === '/api/me/journey') return route.fulfill({ status: 403, json: { error: 'Account access denied' } });
     if (path === endpoint && method === 'POST') {
       expect(request.postDataJSON()).toMatchObject({ requestId: expect.any(String), date: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/) });

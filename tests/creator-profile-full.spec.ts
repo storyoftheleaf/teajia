@@ -175,6 +175,10 @@ test.describe('creator profile, full (Kenji Tanaka)', () => {
     });
     expect(inView).toBe(true);
     await expect(quote).toHaveAttribute('data-quote-highlight', 'true');
+    // Deep links focus the passage. Its accessibility ring is separate
+    // from the temporary wash and should disappear when focus leaves.
+    await expect(quote).toBeFocused();
+    await quote.evaluate(element => (element as HTMLElement).blur());
     const styles = await quote.evaluate(element => {
       const computed = getComputedStyle(element);
       return { background: computed.backgroundColor, shadow: computed.boxShadow, filter: computed.filter };

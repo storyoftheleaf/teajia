@@ -8,17 +8,18 @@ for (const width of [375, 390, 1280]) {
     // Keep the low, empty, and healthy-stock cases on the actual screen.
     await page.route('**/api/products', route => route.fulfill({ json: [MOCK_PRODUCTS[1], MOCK_PRODUCTS[2], MOCK_PRODUCTS[6], { ...MOCK_PRODUCTS[4], stock_grams: null }] }));
     await page.setViewportSize({ width, height: 900 });
-    await page.goto('/admin/stock');
+    await page.goto('/admin/stock?fold=-');
     if (width < 768) {
       // The phone is the 8 October list (2026-11-25): one tap row per tea, its
       // stock changed in the panel that opens, not in buttons on the row.
+      await page.getByRole('button', { name: /^All, 4 teas/ }).click();
       const list = page.getByTestId('stock-phone');
-      const teaRow = list.getByRole('button', { name: /Oolong Test Tea 02/ });
+      const teaRow = list.getByRole('button', { name: /^Oolong Test Tea 02/ });
       await expect(teaRow).toBeVisible();
       expect((await teaRow.boundingBox())!.height).toBeGreaterThanOrEqual(tapFloor());
-      // A low tea's count is red; a healthy one is not.
-      await expect(teaRow.locator('.text-tea-error')).toHaveCount(1);
-      await expect(list.getByRole('button', { name: /Oolong Test Tea 03/ }).locator('.text-tea-error')).toHaveCount(0);
+      // A low tea's count is highlighted; a healthy one is not.
+      await expect(teaRow.locator('.text-tea-gold-lt')).toHaveCount(1);
+      await expect(list.getByRole('button', { name: /^Green Test Tea 07/ }).locator('.text-tea-gold-lt')).toHaveCount(0);
       await teaRow.click();
       const panel = page.getByRole('region', { name: 'Oolong Test Tea 02, at a glance' });
       await expect(panel).toBeVisible();
@@ -45,7 +46,7 @@ for (const width of [375, 390, 1280]) {
     const row = page.locator('tr[data-product-id="test-product-2"]');
     await expect(row).toBeVisible();
     const stock = row.getByRole('button', { name: /^Change stock for Oolong Test Tea 02/ });
-    const source = row.getByRole('button', { name: 'Open supplier Mountain Source', exact: true });
+    const source = page.getByRole('button', { name: 'Supplier actions for Mountain Source', exact: true });
     for (const control of [stock, source]) {
       const box = (await control.boundingBox())!;
       expect(box.width).toBeGreaterThanOrEqual(tapFloor());
@@ -57,9 +58,11 @@ for (const width of [375, 390, 1280]) {
       })).toBe(true);
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
-    expect((await row.boundingBox())!.height).toBeLessThanOrEqual(46);
+    // Name and vintage now share a two-line cell. Guard both lines and the row density.
+    await expect(row.locator('[data-stock-inline-year]')).toHaveText('2019');
+    expect((await row.boundingBox())!.height).toBeLessThanOrEqual(56);
     await expect(stock).toContainText('47');
-    await expect(stock).toContainText('Low');
+    await expect(page.getByRole('button', { name: 'Collapse Mountain Source' })).toContainText('1 low');
     await expect(stock).toHaveAccessibleName('Change stock for Oolong Test Tea 02, low stock');
     await expect(page.locator('tr[data-product-id="test-product-3"] [data-stock-column="stockGrams"]')).not.toContainText('Low');
     await expect(page.locator('tr[data-product-id="test-product-7"] [data-stock-column="stockGrams"]')).not.toContainText('Low');

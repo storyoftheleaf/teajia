@@ -64,14 +64,14 @@ export const TeaPageOutline: React.FC<{ title?: string | null }> = ({ title: giv
                 <Shape className="h-3 w-[86%]" />
                 <Shape className="h-3 w-[58%]" />
               </div>
-              <p className="label-plate__edge label-plate__edge--class" aria-hidden="true">
+              <div className="label-plate__edge label-plate__edge--class" aria-hidden="true">
                 <Shape className="h-2 w-14" />
                 <span className="label-plate__rule" />
-              </p>
-              <p className="label-plate__edge label-plate__edge--vintage" aria-hidden="true">
+              </div>
+              <div className="label-plate__edge label-plate__edge--vintage" aria-hidden="true">
                 <span className="label-plate__rule" />
                 <Shape className="h-2 w-9" />
-              </p>
+              </div>
             </div>
           </div>
           <div className="tea-product-photos" aria-hidden="true">

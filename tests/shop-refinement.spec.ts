@@ -285,12 +285,15 @@ test('shows the product price with lining figures in IDR', async ({ page }) => {
   for (const total of [dockTotal, page.getByTestId('amount-total-50')]) {
     await expect(total).toHaveCSS('font-variant-numeric', /lining-nums/);
   }
-  // On a phone the tea's ledge sets every amount and total in the display serif,
-  // one size for the list and one for the line (Adrian, 2026-12-17); the desk's
-  // bar keeps its list totals small in the sans.
+  // The phone list uses the small display scale in Lora. The dock keeps its display face.
   if ((page.viewportSize()?.width ?? 1280) < 1024) {
-    await expect(page.getByTestId('amount-total-50')).toHaveCSS('font-family', /Cormorant Garamond/);
-    await expect(page.getByTestId('amount-total-50')).toHaveCSS('font-size', '18px');
+    const amount = page.getByTestId('amount-total-50');
+    await expect(amount).toHaveCSS('font-family', /^Lora,/);
+    const expectedSize = await amount.evaluate(el => {
+      const css = getComputedStyle(el);
+      return parseFloat(css.getPropertyValue('--fs-ui-18')) * parseFloat(css.getPropertyValue('--display-small-scale'));
+    });
+    expect(await amount.evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeCloseTo(expectedSize, 2);
     await expect(dockTotal).toHaveCSS('font-family', /Cormorant Garamond/);
   } else {
     await expect(page.getByTestId('amount-total-50')).toHaveCSS('font-family', /Plus Jakarta Sans/);

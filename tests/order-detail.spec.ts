@@ -21,7 +21,7 @@ const detail = {
     { id: 'line-2', product_id: null, name: 'Tea tin', quantity: 1, unit_price_usd: 5, line_total_usd: 5 },
   ],
   subtotal_amount_usd: 13, shipping_amount_usd: 3, total_amount_usd: 16,
-  contact: { whatsapp: '+62 800', email: 'orders@store.test' },
+  contact: { whatsapp: '+62 812 3456 7890', email: 'orders@store.test' },
 };
 
 test.beforeEach(async ({ page }, testInfo) => {
@@ -59,9 +59,13 @@ test('detail shows loading then the complete inquiry journey above mobile naviga
   await expect(page.getByText('$16.00', { exact: true })).toBeVisible();
   const contact = page.getByRole('link', { name: 'Ask about this order on WhatsApp' });
   await expect(contact).toBeVisible();
+  await expect(contact).toHaveAttribute('href', /^https:\/\/wa\.me\/6281234567890\?text=/);
 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-  await contact.scrollIntoViewIfNeeded();
+  // The fixed tab bar can cover a link Playwright considers in the viewport.
+  // Scroll to the end of the order and verify a tap would land on the link.
+  await page.keyboard.press('End');
+  await contact.click({ trial: true });
   const clearance = await page.evaluate(() => {
     const action = document.querySelector('[data-testid="order-contact-action"]')?.getBoundingClientRect();
     const navElement = document.querySelector('[data-testid="bottom-tab-bar"]');

@@ -43,7 +43,8 @@ test('a cold Tea Master product link loads the owning store and preserves its ad
   await expect(page.getByRole('heading', { name: 'Mountain Oolong' })).toBeVisible();
   await expect(page).toHaveURL(/\/shop\/product\/rayi-product\?store=rayi-selection$/);
   await expect(page.getByRole('link', { name: /back to shop/i })).toHaveAttribute('href', '/shop?store=rayi-selection');
-  await page.getByRole('button', { name: 'Share' }).click();
+  await page.getByRole('group', { name: 'With this tea' }).getByRole('button', { name: 'Share' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Copy link', exact: true }).click();
   await expect.poll(() => page.evaluate(() => (window as any).__copiedProductLink)).toContain(
     '/shop/product/rayi-product?store=rayi-selection',
   );

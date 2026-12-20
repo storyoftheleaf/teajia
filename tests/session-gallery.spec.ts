@@ -112,6 +112,7 @@ test("the table's photographs show together; a withdrawn one leaves at once; the
   // The guest withdraws their own photograph from its large view.
   await tiles.nth(0).click();
   await expect(page).toHaveURL(new RegExp(`photo=${ids.own}`));
+  expect(page.url()).not.toContain(credential);
   const dialog = page.getByRole('dialog', { name: 'Photograph from the table' });
   await expect(dialog).toBeVisible();
   await expect(dialog).not.toContainText('photograph by');
@@ -134,6 +135,12 @@ test("the table's photographs show together; a withdrawn one leaves at once; the
   await page.goBack();
   await expect(dialog).toHaveCount(0);
   await expect(page).not.toHaveURL(/photo=/);
+  await page.goForward();
+  await expect(dialog.getByRole('img', { name: 'Photo of Wuyi rock tea' })).toBeVisible();
+  expect(page.url()).not.toContain(credential);
+  await page.goBack();
+  await expect(tiles).toHaveCount(3);
+  await expect(dialog).toHaveCount(0);
 
   await tiles.nth(1).click();
   await expect(page).toHaveURL(new RegExp(`photo=${ids.sam}`));

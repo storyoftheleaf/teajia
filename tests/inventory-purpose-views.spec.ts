@@ -73,19 +73,6 @@ async function install(page: Page) {
   await page.route('**/api/compass/entries**', r => r.fulfill({ json: { entries: [{ id: 'entry-needs', category: 'tea', name: 'Needs Four Things Encounter', type: 'Misc', status: 'considering', created_at: '2026-07-12T00:00:00Z', updated_at: '2026-07-12T00:00:00Z' }, { id: 'entry-ready', category: 'tea', name: 'Ready Hidden Encounter', type: 'Oolong', status: 'selected', created_at: '2026-07-12T00:00:00Z', updated_at: '2026-07-12T00:00:00Z' }] } }));
 }
 
-/*
- * The view rail was redesigned and this file was left describing the old one.
- * It looked for buttons named "Show <name> view" inside groups called "Purpose
- * views" and "Needs attention views", behind a "More views" control. What the
- * rail renders now, at every width, is one row of purpose buttons named by the
- * view itself (All, Working, Samples, Personal) and a "Flagged" toggle opening
- * a menu of everything else. Twelve tests failed in beforeEach on the first of
- * those names, which is why the whole file reported red without ever reaching
- * the behaviour it exists to check.
- */
-const purposeRow = (page: Page) => page.getByTestId('inventory-purpose-row');
-const purposeLenses = (page: Page) => page.getByTestId('inventory-purpose-lenses');
-
 /* The search field is behind its own trigger now, at every width rather than
    only on a phone, so a test that reaches straight for the textbox waits for
    something that is not rendered yet. */
@@ -97,27 +84,45 @@ async function openInventorySearch(page: Page) {
   return field;
 }
 
-/* Every view is one choice in Show teas, grouped as Collection, Tasting, Work
-   to do and Archive. The Working purpose reads Shop stock there. */
 const showTeas = (page: Page) => page.getByRole('combobox', { name: 'Show teas' });
-const VIEW_LABEL: Record<string, string> = { Working: 'Shop stock' };
 
 async function selectView(page: Page, label: string) {
-  await showTeas(page).selectOption({ label: VIEW_LABEL[label] ?? label });
+  const path = page.getByTestId('stock-path-words');
+  const place = label === 'Personal' ? 'Private' : label === 'Working' || label === 'Shop stock' ? 'Shop' : null;
+  if (await path.isVisible()) {
+    const active = path.locator('button[aria-pressed=true]');
+    if (await active.count()) {
+      await active.click();
+      await expect(active).toHaveCount(0);
+    }
+    if (label === 'All' && await showTeas(page).locator('option:checked').textContent() === 'All') return;
+    if (place) {
+      await showTeas(page).selectOption({ label: 'All' });
+      await path.getByRole('button', { name: place, exact: true }).click();
+      return;
+    }
+  }
+  await showTeas(page).selectOption({ label: label === 'Working' ? 'Shop stock' : label });
 }
 
 test.beforeEach(async ({ isMobile }, testInfo) => {
-  test.skip(isMobile && !testInfo.title.includes('custom-view'), 'Drives the laptop ledger; phone Stock cards have separate coverage');
+  test.skip(isMobile && !testInfo.title.includes('custom-view') && !testInfo.title.startsWith('mobile '), 'Drives the laptop ledger; phone Stock cards have separate coverage');
 });
 
 test.beforeEach(async ({ page }) => {
   updateRequests.length = 0;
   await install(page);
-  await page.goto('/admin/stock');
-  // The views are seeded by an effect after mount, so for a moment Shop stock
+  await page.goto('/admin/stock?fold=-');
+  // The views are seeded by an effect after mount, so for a moment Samples
   // is not a choice yet: wait for it rather than for the select alone.
-  await expect(showTeas(page).locator('option', { hasText: /^Shop stock$/ })).toHaveCount(1, { timeout: 15_000 });
+  await expect(showTeas(page).locator('option', { hasText: /^Samples$/ })).toHaveCount(1, { timeout: 15_000 });
 });
+
+async function editDetails(page: Page) {
+  await page.getByRole('toolbar', { name: 'Selection actions' }).getByRole('button', { name: 'Edit', exact: true }).click();
+  await page.getByRole('group', { name: 'Quick or deep' }).getByRole('button', { name: 'Deep' }).click();
+  await page.getByRole('button', { name: 'Everything else' }).click();
+}
 
 async function expectInputValue(page: Page, value: string) {
   await expect.poll(() => page.locator('input').evaluateAll(inputs => inputs.map(input => input.value))).toContain(value);
@@ -151,7 +156,7 @@ test('purpose and action views remain separate and preserve legacy mappings', as
 test('readiness names omissions and publication remains an independent dual gate', async ({ page }) => {
   await selectView(page, 'Needs development');
   await page.locator('tr[data-product-id="needs"]').dispatchEvent('click', { metaKey: true });
-  await page.getByRole('toolbar', { name: 'Selection actions' }).getByRole('button', { name: 'Edit', exact: true }).click();
+  await editDetails(page);
   const missing = page.getByRole('group', { name: "What's missing" });
   for (const need of ['Choose the type', 'Set a price', 'Count the stock', 'Write the description']) {
     await expect(missing.getByRole('button', { name: new RegExp(need) })).toBeVisible();
@@ -169,7 +174,7 @@ test('readiness names omissions and publication remains an independent dual gate
 test('listing review quotes the buyer total including handling and groups it with available stock', async ({ page }) => {
   await selectView(page, 'Working');
   await page.locator('tr[data-product-id="ready-hidden"]').dispatchEvent('click', { metaKey: true });
-  await page.getByRole('toolbar', { name: 'Selection actions' }).getByRole('button', { name: 'Edit', exact: true }).click();
+  await editDetails(page);
   await page.getByRole('button', { name: 'Review listing', exact: true }).click();
   const review = page.getByRole('dialog', { name: 'Review listing' });
   await expect(review.getByRole('group', { name: 'Buyer price' })).toContainText('80 g');
@@ -192,9 +197,9 @@ test('publishes the eligible part of a mixed Stock selection', async ({ page }) 
 
 test('purpose control replaces holding classification while sample-size offering stays separate', async ({ page }) => {
   await page.locator('tr[data-product-id="ready-hidden"]').dispatchEvent('click', { metaKey: true });
-  await page.getByRole('toolbar', { name: 'Selection actions' }).getByRole('button', { name: 'Edit', exact: true }).click();
-  await expect(page.getByRole('group', { name: 'Inventory purpose' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Working purpose' })).toHaveAttribute('aria-pressed', 'true');
+  await editDetails(page);
+  await expect(page.getByRole('group', { name: 'Where this tea sits' })).toBeVisible();
+  await expect(page.getByRole('group', { name: 'Where this tea sits' }).getByRole('button', { name: 'Shop', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('button', { name: 'Sample-size offering' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Mine' })).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Review listing', exact: true })).toBeVisible();
@@ -215,7 +220,7 @@ test('action views include tasting, reorder, and missing location', async ({ pag
 test('development handoff opens the exact linked Curate entry', async ({ page }) => {
   await selectView(page, 'Needs development');
   await page.locator('tr[data-product-id="needs"]').dispatchEvent('click', { metaKey: true });
-  await page.getByRole('toolbar', { name: 'Selection actions' }).getByRole('button', { name: 'Edit', exact: true }).click();
+  await editDetails(page);
   await page.getByTestId('inventory-open-tea-record').click();
   await expect(page).toHaveURL(/\/admin\/compass\?tab=library&entry=entry-needs/);
   await expect(page.getByText('Needs Four Things Encounter').filter({ visible: true }).first()).toBeVisible();
@@ -224,7 +229,7 @@ test('development handoff opens the exact linked Curate entry', async ({ page })
 test('unlinked development waits for consent then creates exactly one linked draft', async ({ page }) => {
   await selectView(page, 'Needs development');
   await page.locator('tr[data-product-id="unlinked-needs"]').dispatchEvent('click', { metaKey: true });
-  await page.getByRole('toolbar', { name: 'Selection actions' }).getByRole('button', { name: 'Edit', exact: true }).click();
+  await editDetails(page);
   await page.getByRole('button', { name: 'Develop in Curate' }).click();
   await expect(page).toHaveURL(/developProduct=unlinked-needs/);
   await expect(page.getByText('Develop Unlinked Development Tea in Curate').filter({ visible: true })).toBeVisible();
@@ -247,7 +252,7 @@ test('purpose and sample-size offering persist independently without changing pu
   // A plain click opens a sample's sampling; Cmd or Ctrl selects it for bulk edits.
   await page.locator('tr[data-product-id="sample"]').dispatchEvent('click', { metaKey: true });
   await page.getByRole('toolbar', { name: 'Selection actions' }).getByRole('button', { name: 'Edit', exact: true }).click();
-  await page.getByRole('button', { name: 'Working purpose' }).click();
+  await page.getByRole('group', { name: 'Where this tea sits' }).getByRole('button', { name: 'Shop', exact: true }).click();
   await expect.poll(() => updateRequests.find(r => r.url.endsWith('/sample/stock'))?.body).toEqual({ inventory_purpose: 'working' });
   expect(updateRequests.some(r => 'is_public' in r.body || 'shown_in_shop' in r.body)).toBe(false);
 
@@ -307,22 +312,15 @@ test('Wares composes with Working, Samples, Personal, and All purpose views', as
 });
 
 test('mobile labels and separates Purpose from Needs attention for Tea and Wares', async ({ page }) => {
-  test.skip((page.viewportSize()?.width || 0) >= 768, 'Mobile information architecture');
-
+  await page.setViewportSize({ width: 390, height: 844 });
   for (const category of ['Tea', 'Wares']) {
     await page.getByRole('button', { name: category, exact: true }).click();
-    await expect(purposeRow(page)).toBeVisible();
-    // The four purposes are the row; everything else is one keystroke away
-    // behind Flagged, and closed until asked for.
-    await expect(purposeLenses(page).getByRole('button')).toHaveText(['All', 'Working', 'Samples', 'Personal']);
-    await expect(page.getByRole('button', { name: 'Show flagged views' })).toContainText('Flagged');
-    await expect(page.getByRole('menu')).toHaveCount(0);
-    await page.getByRole('button', { name: 'Show flagged views' }).click();
-    await expect(page.getByRole('menu')).toBeVisible();
-    await page.getByRole('button', { name: 'Hide flagged views' }).click();
+    const views = showTeas(page);
+    await expect(views).toBeVisible();
+    await expect(views.locator('optgroup[label="Collection"] option')).toContainText(['All', 'Shop stock', 'Samples', 'Personal']);
+    await expect(views.locator('optgroup[label="Work to do"] option')).toContainText(['Low stock']);
   }
-
-  await purposeRow(page).getByRole('button', { name: 'Samples', exact: true }).click();
+  await selectView(page, 'Samples');
   await expect(page.getByText('Clay Cup Sample')).toBeVisible();
   await expect(page.getByText('Field Gaiwan')).toHaveCount(0);
 });
@@ -381,7 +379,7 @@ test('editing one tea rereads that tea, never the whole shelf', async ({ page })
   await page.getByRole('toolbar', { name: 'Selection actions' }).getByRole('button', { name: 'Edit', exact: true }).click();
   // The shelf has already loaded in beforeEach; count only what the edit causes.
   const before = shelfReads;
-  await page.getByRole('button', { name: 'Working purpose' }).click();
+  await page.getByRole('group', { name: 'Where this tea sits' }).getByRole('button', { name: 'Shop', exact: true }).click();
   await expect.poll(() => updateRequests.find(r => r.url.endsWith('/sample/stock'))?.body).toEqual({ inventory_purpose: 'working' });
   await expect.poll(() => teaReads).toBeGreaterThan(0);
   await page.waitForTimeout(1500);

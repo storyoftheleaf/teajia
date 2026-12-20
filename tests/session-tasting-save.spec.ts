@@ -182,12 +182,13 @@ test('quick and full tasting share the same impression, wheel and journal record
     }]),
   }];
   let collection: string[] = [];
-  await page.route('**/api/user/favorites', route => {
-    if (route.request().method() === 'PUT') {
-      collection = route.request().postDataJSON().favorites;
-      return route.fulfill({ json: { ok: true } });
-    }
-    return route.fulfill({ json: { favorites: collection } });
+  await page.route('**/api/user/favorites', route => route.fulfill({ json: { favorites: collection } }));
+  await page.route('**/api/user/favorites/test-tea', route => {
+    expect(route.request().method()).toBe('PUT');
+    const { saved } = route.request().postDataJSON();
+    expect(typeof saved).toBe('boolean');
+    collection = saved ? ['test-tea'] : [];
+    return route.fulfill({ json: { ok: true } });
   });
   await page.route('**/api/tasting-journal', route => route.fulfill({ json: { entries: syncedEntries } }));
   await page.route('**/api/tasting-journal/sync', route => {

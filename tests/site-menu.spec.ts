@@ -58,7 +58,8 @@ test.describe('the site panel', () => {
     await expect(menu).toBeVisible();
     await expect(menu.getByRole('button', { name: 'Search' })).toBeVisible();
     // With the new bar, sessions, people, places and Tea Wisdom live under its words (docs/SECTIONS.md, "Phone menu").
-    await expect(menu.getByRole('link')).toHaveText(['Open a tea space', 'About']);
+    await expect(menu.getByRole('link')).toHaveText(['Open a tea space', 'About', 'Privacy']);
+    await expect(menu.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy');
     await expect(menu.getByText('Manage', { exact: true })).toHaveCount(0);
     // The panel sits above the bar, never over it.
     const menuBox = await menu.boundingBox();
@@ -84,6 +85,7 @@ test.describe('the site panel', () => {
     const menu = page.getByTestId('site-menu');
     await expect(menu).toBeVisible();
     await expect(menu.getByText('Manage', { exact: true })).toHaveCount(0);
-    await expect(menu.getByRole('link')).toHaveText(['Open a tea space', 'About']);
+    await expect(menu.getByRole('link')).toHaveText(['Open a tea space', 'About', 'Privacy']);
+    await expect(menu.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy');
   });
 });
