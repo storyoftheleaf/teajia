@@ -38,7 +38,7 @@ import { Heart, Share } from 'lucide-react';
 import { Button } from '../shared/Button';
 import { resolveProductResearch } from '../../wisdom/productResearch';
 import { buildPublicProductHref } from '../../lib/publicProductNavigation';
-import { useShareLink } from './ShareCollection';
+import { siteUrl, useCardShare } from '../shared/CardShare';
 import { minimumOrderGrams, quoteGrams, sellUnitOf } from '../../lib/teaPricing';
 import { formatPersonalTeaMoney } from '../../lib/personalTeaMoney';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
@@ -49,7 +49,7 @@ import { entryClaimUses } from '../../wisdom/reference/composedEntry';
 import { GENERATED_CLAIMS } from '../../wisdom/reference/wisdomData';
 import { EMPTY_LISTING_PASSAGES, resolveListingPassages } from '../../wisdom/reference/listingPassages';
 import { listingFactsFromInventoryItem } from '../../wisdom/reference/listingFacts';
-import { productGallery, productIdentity, teaFacts, teaReading, teaRegionFields } from './productDetailFields';
+import { productGallery, productIdentity, productShareCard, teaFacts, teaReading, teaRegionFields } from './productDetailFields';
 
 interface AlcoveCardProps {
   item: InventoryItem;
@@ -201,7 +201,6 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
   const [added, setAdded] = useState(false);
   const [imageExpanded, setImageExpanded] = useState(false);
   const [expandedImageUrl, setExpandedImageUrl] = useState<string | null>(null);
-  const { copied: shareCopied, share } = useShareLink();
   const scrollRef = useRef<HTMLDivElement>(null);
   const showFade = useScrollFade(scrollRef as React.RefObject<HTMLElement>);
 
@@ -337,10 +336,13 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
     }
   };
 
-  // The link alone, so the phone's share sheet draws the tea's own preview
-  // (photo and name from the page's link card); words beside it make the
-  // sheet send a text file instead (Adrian, 2026-12-20).
-  const handleShare = () => share(item.name, new URL(publicHref || buildPublicProductHref({ id: item.id, slug: item.slug }), window.location.origin).toString());
+  // The tea's own card with its link, the share used across the site (CardShare).
+  const shareTarget = useMemo(() => ({
+    card: productShareCard(item),
+    url: siteUrl(publicHref || buildPublicProductHref({ id: item.id, slug: item.slug })),
+  }), [item, publicHref]);
+  const { copied: shareCopied, share, sheet: shareSheet } = useCardShare(privatePreview ? null : shareTarget);
+  const handleShare = () => { void share(shareTarget); };
 
   void onClose;
 
@@ -391,6 +393,7 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
 
   const modals = (
     <>
+      {shareSheet}
       <SampleModal
         item={item}
         open={sampleModalOpen}

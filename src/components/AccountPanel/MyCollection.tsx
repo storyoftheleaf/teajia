@@ -9,6 +9,9 @@ import { useShopPrice } from '../shop/shopPrice';
 import { TastingSession, type TastingItem } from '../tasting/TastingSession';
 import { ListShell } from './primitives';
 import { SendAsCollection } from '../shop/SendAsCollection';
+import { collectionCard } from '../shop/ShareCollection';
+import { siteUrl, useCardShare } from '../shared/CardShare';
+import { mediaUrl } from '../../lib/mediaUrl';
 import { WhatThereIs, tableDoors } from '../teaTable/WhatThereIs';
 
 interface MyCollectionProps {
@@ -19,7 +22,6 @@ interface MyCollectionProps {
 export const MyCollection: React.FC<MyCollectionProps> = ({ onBack, onViewItem }) => {
   const { favoriteTeas, toggleFavoriteTea, authUser } = useAppStore();
   const { inventory } = useInventory();
-  const [copied, setCopied] = useState(false);
   const [tastingItem, setTastingItem] = useState<InventoryItem | null>(null);
   // The saved list is the shop, remembered. Same prices, same currency.
   const shopPrice = useShopPrice();
@@ -33,33 +35,18 @@ export const MyCollection: React.FC<MyCollectionProps> = ({ onBack, onViewItem }
   const buildShareUrl = () => {
     const ids = favoriteTeas.join(',');
     const encoded = btoa(ids);
-    return `${window.location.origin}/collection?c=${encoded}`;
+    return siteUrl(`/collection?c=${encoded}`);
   };
 
-  const handleShare = async () => {
-    const url = buildShareUrl();
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: 'My Tea Collection · Teajia',
-          text: `Check out my favorite teas on Teajia! ${favoriteItems.length} selections.`,
-          url,
-        });
-      } catch {
-        // User cancelled share
-      }
-    } else {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    }
-  };
-
-  const handleCopyLink = async () => {
-    await navigator.clipboard.writeText(buildShareUrl());
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
+  const shareTarget = useMemo(() => ({
+    card: collectionCard('Kept teas', mediaUrl(favoriteItems.find(item => item.image)?.image) || undefined,
+      `${favoriteItems.length} ${favoriteItems.length === 1 ? 'tea' : 'teas'}`),
+    url: buildShareUrl(),
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }), [favoriteItems, favoriteTeas]);
+  const { share, copy, copied, sheet } = useCardShare(authUser ? null : shareTarget);
+  const handleShare = () => { void share(shareTarget); };
+  const handleCopyLink = () => { void copy(buildShareUrl()); };
 
   // Back button, top-left, matches Cancel/Back/Close rules
   const BackButton = (
@@ -128,6 +115,8 @@ export const MyCollection: React.FC<MyCollectionProps> = ({ onBack, onViewItem }
         <Icons.Copy className="w-3.5 h-3.5 text-tea-text-sec" />
       </button>
       )}
+
+      {sheet}
 
       {/* Tasting Session Modal */}
       <AnimatePresence>

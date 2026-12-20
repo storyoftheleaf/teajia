@@ -1,36 +1,23 @@
-import { useState } from 'react';
 import { Check, Share2 } from 'lucide-react';
+import { useCardShare, type ShareCard } from '../shared/CardShare';
 
 /** A collection's public page, the link a person sends. */
 export const collectionLink = (slug: string) => `${window.location.origin}/c/${slug}`;
 
-/**
- * Sending a link: the phone's own share sheet where there is one, otherwise
- * the link is copied and `copied` is true for two seconds.
- */
-export function useShareLink() {
-  const [copied, setCopied] = useState(false);
-  const copy = async (url: string) => {
-    try { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 2000); } catch { /* no clipboard */ }
-  };
-  const share = async (title: string, url: string) => {
-    if (navigator.share) {
-      try { await navigator.share({ title, url }); } catch { /* closed the sheet */ }
-      return;
-    }
-    await copy(url);
-  };
-  return { copied, copy, share };
-}
+/** The card a collection is shared with: its name, and a tea from it when one is to hand. */
+export const collectionCard = (title: string, image?: string, subtitle?: string): ShareCard => ({ title, subtitle, kicker: 'Teajia · Collection', image });
 
 /** The quiet Share beside a collection's name, wherever collections are listed. */
 export function ShareCollectionButton({ slug, title, className = '' }: { slug: string; title: string; className?: string }) {
-  const { copied, share } = useShareLink();
+  // It sits in the picker and the Saved drawer, which close on a tap outside them.
+  const { share, prepare, copied } = useCardShare(null, { inSheet: true });
+  const target = () => ({ card: collectionCard(title), url: collectionLink(slug) });
   return (
     <button
       type="button"
       aria-label={`Share ${title}`}
-      onClick={event => { event.stopPropagation(); void share(title, collectionLink(slug)); }}
+      onPointerDown={() => prepare(target())}
+      onClick={event => { event.stopPropagation(); void share(target()); }}
       className={`inline-flex min-h-tap min-w-tap shrink-0 items-center justify-center gap-1.5 px-2 text-ui-10 uppercase tracking-[0.15em] text-tea-text-sec transition-colors hover:text-tea-gold ${className}`}
     >
       {copied
