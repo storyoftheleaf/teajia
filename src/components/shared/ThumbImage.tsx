@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ImgHTMLAttributes } from 'react';
+import { useEffect, useState, type ImgHTMLAttributes } from 'react';
 import { mediaUrl } from '../../lib/mediaUrl';
 
 /**
@@ -15,6 +15,7 @@ import { mediaUrl } from '../../lib/mediaUrl';
  */
 const CACHE = 'teajia-thumbs-v2';
 const SLOW_MS = 2500;
+const GIVE_UP_MS = 20000;
 const AT_ONCE = 4;
 const made = new Map<string, Promise<Blob | null>>();
 let running = 0;
@@ -22,8 +23,9 @@ const waiting: Array<() => void> = [];
 
 async function inTurn<T>(work: () => Promise<T>): Promise<T> {
   if (running >= AT_ONCE) await new Promise<void>(go => waiting.push(go));
-  running += 1;
-  try { return await work(); } finally { running -= 1; waiting.shift()?.(); }
+  else running += 1;
+  // The finished turn is handed straight to the next in line, so the count never passes AT_ONCE.
+  try { return await work(); } finally { const next = waiting.shift(); if (next) next(); else running -= 1; }
 }
 
 function keyOf(src: string, size: number) {
@@ -37,7 +39,7 @@ async function shrink(src: string, size: number): Promise<Blob | null> {
   const hit = await cache.match(keyOf(src, size));
   if (hit) return hit.blob();
   return inTurn(async () => {
-    const response = await fetch(src);
+    const response = await fetch(src, { signal: AbortSignal.timeout(GIVE_UP_MS) });
     if (!response.ok) return null;
     const bitmap = await createImageBitmap(await response.blob());
     if (!bitmap.width || !bitmap.height) { bitmap.close(); return null; }
@@ -76,22 +78,22 @@ function forget(src: string, size: number) {
 /** `size` is the longest side it shows at, in CSS pixels; the copy kept is twice that. */
 export function ThumbImage({ src, size, ...props }: Omit<ImgHTMLAttributes<HTMLImageElement>, 'src'> & { src: string; size: number }) {
   const full = mediaUrl(src);
-  const holder = useRef<HTMLSpanElement>(null);
-  const [near, setNear] = useState(false);
+  const [holder, setHolder] = useState<HTMLSpanElement | null>(null);
+  const [nearFor, setNearFor] = useState<string | null>(null);
+  const near = nearFor === full;
   const [shown, setShown] = useState<string | null>(null);
   const [plain, setPlain] = useState(false);
   const [gone, setGone] = useState(false);
 
   useEffect(() => {
-    setNear(false);
-    const element = holder.current;
-    if (!element || typeof IntersectionObserver === 'undefined') { setNear(true); return; }
+    if (near || !holder) return;
+    if (typeof IntersectionObserver === 'undefined') { setNearFor(full); return; }
     const watch = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) { setNear(true); watch.disconnect(); }
+      if (entries.some(entry => entry.isIntersecting)) { setNearFor(full); watch.disconnect(); }
     }, { rootMargin: '300px' });
-    watch.observe(element);
+    watch.observe(holder);
     return () => watch.disconnect();
-  }, [full]);
+  }, [full, near, holder]);
 
   useEffect(() => {
     setShown(null); setPlain(false); setGone(false);
@@ -108,7 +110,7 @@ export function ThumbImage({ src, size, ...props }: Omit<ImgHTMLAttributes<HTMLI
   }, [full, size, near]);
 
   // A photo whose address no longer answers leaves its square empty, never a broken-picture mark.
-  if (gone || (!shown && !plain)) return <span ref={holder} aria-hidden="true" className={props.className} />;
+  if (gone || (!shown && !plain)) return <span ref={setHolder} aria-hidden="true" className={props.className} />;
   return <img alt="" {...props} src={shown ?? full} loading="lazy" decoding="async"
     onError={event => {
       props.onError?.(event);
