@@ -1,6 +1,7 @@
 import { getTeaColor } from '../../designTokens';
 import type { InventoryItem } from '../../types';
 import { mediaUrl } from '../../lib/mediaUrl';
+import { shopLeafPhoto } from '../../lib/photoPlaces';
 import type { ShareCard } from '../shared/CardShare';
 import { plantPageHref } from '../../lib/plantFacts';
 import { stockClayReading } from '../../wisdom/teawareClay';
@@ -43,11 +44,26 @@ export function productIdentity(item: InventoryItem) {
   };
 }
 
-/** The card a tea or a piece of teaware is shared with: its first photo, its name, and what it is. */
+/** The card a tea or a piece of teaware is shared with: its leaf photo (never the
+ *  cup when a leaf shot exists, Adrian 2026-12-20), and its framed name as the page opens. */
 export function productShareCard(item: InventoryItem): ShareCard {
   const { chineseCharacters, typeLabel, teaType } = productIdentity(item);
-  const subtitle = [chineseCharacters, typeLabel || teaType, item.year].filter(Boolean).join(' · ');
-  return { title: item.name, subtitle: subtitle || undefined, image: mediaUrl(item.image) || undefined, kicker: 'Teajia · Shop', slug: item.slug || item.id };
+  const kind = typeLabel || teaType || undefined;
+  const subtitle = [chineseCharacters, kind, item.year].filter(Boolean).join(' · ');
+  const photo = shopLeafPhoto(item.image, item.additionalImages) ?? item.image;
+  return {
+    title: item.name,
+    subtitle: subtitle || undefined,
+    image: mediaUrl(photo) || undefined,
+    kicker: 'Teajia · Shop',
+    slug: item.slug || item.id,
+    plate: {
+      kind,
+      pinyin: item.variant && item.variant !== item.name ? item.variant : undefined,
+      chinese: chineseCharacters || undefined,
+      year: item.year || undefined,
+    },
+  };
 }
 
 export function productGallery(item: InventoryItem, surface: 'card' | 'page') {
