@@ -82,7 +82,7 @@ test.describe('personal tea journeys', () => {
     await page.goto('/account/journal');
     await expect(page.getByText(journalTea)).toBeVisible();
     await expect(page.getByText(cellarTea)).toHaveCount(0);
-    await expect(page.getByRole('link', { name: /Favourites/ })).toHaveAttribute('href', '/account/favourites');
+    await expect(page.getByRole('link', { name: /^Kept teas/ })).toHaveAttribute('href', '/account/favourites');
     await expect(page.getByRole('link', { name: /Tea Chest/ })).toHaveAttribute('href', '/account/cellar');
     await expectNoOverflow(page);
 
