@@ -21,6 +21,7 @@ import { GhostInput, GhostTextarea } from '../../ProductEditPanel';
 import { TYPE_OPTIONS } from '../config';
 import { RailAddToOrder } from './RailAddToOrder';
 import { mediaUrl } from '../../../../lib/mediaUrl';
+import { WHOLE_UNIT_LABEL } from '../../../../lib/teaPricing';
 
 /**
  * A tea opened beside the list takes the rail's place, for editing, not for
@@ -72,6 +73,15 @@ export function StockTeaRail({ tea, back, supplierCode, order, onOpen, onClose, 
   const edit = (field: keyof Product, value: string | number | null | undefined, label: string, type: 'text' | 'number' = 'text', placeholder = '') =>
     <GhostInput key={`${tea.id}-${String(field)}`} value={value ?? ''} onSave={save(field)} ariaLabel={`${label} for ${tea.productName}`} type={type} placeholder={placeholder} align={type === 'number' ? 'right' : 'left'} className="stock-tea-rail-edit" />;
   const selling = tea.fixedRetailPriceUSD ?? tea.pricePerGramUSD;
+  // A cake, brick or box is bought and sold by the piece: its weight, the price and cost of one, and how many are here (Adrian, 2026-12-20).
+  const pieceWord = ware ? undefined : WHOLE_UNIT_LABEL[tea.form ?? ''] ?? (tea.soldInWholeUnits ? 'Piece' : undefined);
+  const piece = pieceWord && tea.pieceWeightG && tea.pieceWeightG > 0 ? tea.pieceWeightG : null;
+  const pieceName = pieceWord?.toLowerCase();
+  const plain = (value: number, most = 1) => value.toLocaleString(undefined, { maximumFractionDigits: most });
+  const money = (value: number) => { const cents = Math.round(value * 100) / 100; return cents.toLocaleString(undefined, Number.isInteger(cents) ? { maximumFractionDigits: 0 } : { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  const pieces = (grams: number) => `${plain(grams / (piece ?? 1))} ${pieceName}${Math.abs(grams - (piece ?? 0)) < 0.05 ? '' : 's'}`;
+  const paidFor = tea.quantityPurchased > 0 ? tea.quantityPurchased : null;
+  const costEach = piece && paidFor && tea.costAmount != null ? tea.costAmount / paidFor * piece : null;
 
   const line = (label: string, value: ReactNode, open?: (event: MouseEvent<HTMLButtonElement>) => void, note?: ReactNode) => (
     <div className="stock-tea-rail-line">
@@ -137,11 +147,17 @@ export function StockTeaRail({ tea, back, supplierCode, order, onOpen, onClose, 
 
       <div className="stock-tea-rail-lines">
         {!ware && line('Place', <TeaPlaceSwitch product={tea} countLine={false} write={(change: PlaceWrite) => onWrite(tea.id, change.field, change.value)} publish={async () => onAll('listed')} />)}
-        {line('Stock', <span className="inline-flex items-center gap-1.5">{amount} {unit}<CountFreshness product={tea} /></span>, onRecount ? event => onRecount(tea, event.currentTarget) : undefined, [ware ? '' : counted, keptAt].filter(Boolean).join(' · ') || undefined)}
+        {pieceWord ? line(pieceWord, <span className="stock-tea-rail-money">{edit('pieceWeightG', tea.pieceWeightG ?? null, `${pieceWord} weight`, 'number', 'Weight')}<span className="text-ui-12 text-tea-text-sec">g</span></span>) : null}
+        {line('Stock', <span className="inline-flex items-center gap-1.5">{amount} {unit}{piece ? <span className="text-tea-text-sec">· {pieces(Number(tea.stockGrams) || 0)}</span> : null}<CountFreshness product={tea} /></span>, onRecount ? event => onRecount(tea, event.currentTarget) : undefined, [ware ? '' : counted, keptAt].filter(Boolean).join(' · ') || undefined)}
         {line('Price', <span className="stock-tea-rail-money">$<GhostInput key={`${tea.id}-price`} value={selling == null ? '' : selling.toFixed(2)} onSave={value => onWrite(tea.id, 'fixedRetailPriceUSD', value === '' ? null : Number(value))}
-          ariaLabel={`Price per ${unit} for ${tea.productName}`} type="number" align="right" placeholder="Set" className="stock-tea-rail-edit" /><span className="text-ui-12 text-tea-text-sec">/{unit}</span></span>)}
+          ariaLabel={`Price per ${unit} for ${tea.productName}`} type="number" align="right" placeholder="Set" className="stock-tea-rail-edit" /><span className="text-ui-12 text-tea-text-sec">/{unit}</span></span>, undefined,
+          piece && selling != null && !ware ? `$${money(selling * piece)} / ${pieceName}` : undefined)}
         {line('Cost', <span className="stock-tea-rail-money">{moneyMark(tea.costCurrency)}{edit('costAmount', tea.costAmount, 'Cost', 'number', 'Add')}</span>, undefined,
-          tea.costPerGramUSD == null ? undefined : `$${fmtNum(tea.costPerGramUSD)} / ${unit}`)}
+          [costEach == null ? '' : `${moneyMark(tea.costCurrency)}${money(costEach)} / ${pieceName}`,
+            tea.costPerGramUSD == null ? '' : `$${fmtNum(tea.costPerGramUSD)} / ${unit}`].filter(Boolean).join(' · ') || undefined)}
+        {piece ? line('Paid for', <span className="stock-tea-rail-money"><GhostInput key={`${tea.id}-paid-for`} value={paidFor == null ? '' : String(Math.round(paidFor / piece * 100) / 100)}
+          onSave={value => onWrite(tea.id, 'quantityPurchased', value === '' ? null : Number(value) * piece)} ariaLabel={`${pieceWord}s the cost paid for, ${tea.productName}`} type="number" align="right" placeholder="Add" className="stock-tea-rail-edit" />
+          <span className="text-ui-12 text-tea-text-sec">{pieceName}s</span></span>, undefined, paidFor == null ? undefined : `${plain(paidFor)} g`) : null}
         {line('Kind', <span className="stock-tea-rail-money"><select aria-label={`Type of ${tea.productName}`} value={tea.type} onChange={event => { onWrite(tea.id, 'type', event.target.value).catch(() => {}); }} className="stock-tea-rail-select">
           {[...new Set([tea.type, ...TYPE_OPTIONS])].filter(Boolean).map(type => <option key={type} value={type}>{type}</option>)}</select>{ware ? null : edit('form', tea.form, 'Leaf', 'text', 'Leaf')}</span>)}
         {line('Year', <span className="stock-tea-rail-money">{edit('year', tea.year, 'Year', 'text', 'Add')}</span>)}
