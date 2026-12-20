@@ -127,11 +127,16 @@ The split exists so structural accent can shift toward aged brass (or another to
 
 | Role | Font | Weights | Use |
 |---|---|---|---|
-| Display | Cormorant Garamond | 300/400/500 | Page titles, hero, headings, large nav labels |
-| Body | Lora | 300/400/500 + italic | Article prose, descriptions, subtitles |
+| Display | Cormorant Garamond | 400/500/600, roman only | Names, titles and headlines from 20px up |
+| Small display | Lora | 500, at `--display-small-scale` (0.88) of the size | Any display line set under 20px: tabs, rail and bar words, small headings |
+| Italic | Lora italic (drawn for every italic that names Cormorant, at 88%) | 400 | Every italic below a headline. Cormorant's own italic (`--font-display-italic`, `.font-display-italic`) is for italic headlines of 36px and up |
+| Masthead | EB Garamond | 500 | TEAJIA on a story's top bar (`--font-masthead`) |
+| Body | Lora | 400/500 + italic | Article prose, descriptions, subtitles |
 | UI sans | Plus Jakarta Sans | 300/400/500/600 | Buttons, tags, metadata, dense UI |
 | Mono | Plus Jakarta Sans 500 + `tabular-nums` | 500 | Prices, weights, codes, tabular numerics. **Rebound from IBM Plex Mono** — clean geometric numerals, no dotted zero, still column-aligns. |
 | Chinese | Noto Serif SC | 200/400/700 | Chinese product names |
+
+**Nothing small is thin (Adrian, 2026-12-20).** No weight 300 anywhere (`--fw-light` is 400). Cormorant is never set under 20px and its italic never under a headline: both read in Lora (rules in `src/styles/tokens.css` under "Typography, Adrian 2026-12-20", italics in `public/fonts/fonts.css`). The smallest text steps are 11 to 13px and spaced capitals sit at about 0.1em, one weight heavier.
 
 **Numbers are always lining figures (Adrian, banned for good 2026-12-15).** Cormorant and Lora draw old-style figures by default, where 3, 4, 5, 7 and 9 drop below the line; never use them for a number. `body` sets `lining-nums` and `'lnum' 1` and everything inherits it. Never ask for `oldstyle-nums` or `'onum'`, and never write the CSS `font:` shorthand (it resets both, which is how the tea page's year fell back to old-style); write `font-size`, `line-height` and `font-family` separately. `font: inherit` is fine. Guard: `src/styles/liningFigures.test.ts`.
 
@@ -141,18 +146,18 @@ Use these named patterns directly, not arbitrary `text-Npx` combinations.
 
 | Class name | Spec | Use |
 |---|---|---|
-| `h1` | Cormorant Garamond 300, `clamp(32px, 4.8vw, 48px)`, line-height 1.12, tracking 0.01em | Hero / landing only — one per page max |
+| `h1` | Cormorant Garamond 500, `clamp(32px, 4.8vw, 48px)`, line-height 1.12, tracking 0.01em | Hero / landing only — one per page max |
 | `h2` | Cormorant Garamond 500, `clamp(24px, 3.5vw, 32px)`, line-height 1.2, tracking 0.01em | **Page titles — canonical** |
-| `h3` | Cormorant Garamond 400, 19px, line-height 1.3, tracking 0.01em | Section / card titles |
+| `h3` | Lora 500, 19px × 0.88, line-height 1.35 | Section / card titles |
 | `subtitle` | Lora 400 italic, 17px, line-height 1.4 | Page subtitles (when *descriptive*) |
 | `body` | Lora 400, 17px, line-height 1.7 | Article prose |
-| `bodyLight` | Lora 300, 15px, line-height 1.65 | Captions, secondary descriptions |
+| `bodyLight` | Lora 400, 15px, line-height 1.65 | Captions, secondary descriptions |
 | `label` | Plus Jakarta Sans 400, 11px, uppercase, tracking 1.2px | **Eyebrow labels, status pills, metadata** |
 | `nav` | Plus Jakarta Sans 400, 12px, uppercase, tracking 1px | Section markers |
 | `link` | Plus Jakarta Sans 400, 14px, tracking 0.2px | Inline link/button text |
 | `mono` | Plus Jakarta Sans 500 + `tabular-nums`, 11px | Prices, weights, ledger numbers — clean geometric numerals |
-| `navSidebar` | Cormorant Garamond 500, 15px, tracking 0.04em | Sidebar primary nav |
-| `navSidebarChild` | Cormorant Garamond 400, 13px, tracking 0.04em | Sidebar secondary nav |
+| `navSidebar` | Lora 500, 15px × 0.88, tracking 0.02em | Sidebar primary nav |
+| `navSidebarChild` | Lora 500, 13px × 0.88, tracking 0.02em | Sidebar secondary nav |
 
 ### UI text scale (named pixel stops)
 

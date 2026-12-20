@@ -279,7 +279,7 @@ const HomePage: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => {
         <Plate
           label="From the magazine"
           to={piece.to}
-          title={<>Porcelain <span className="italic text-tea-gold">and Tea</span></>}
+          title={<>Porcelain <span className="font-display-italic italic text-tea-gold">and Tea</span></>}
           body={piece.dek}
           src={portrait.url}
           crop={portrait.crop}

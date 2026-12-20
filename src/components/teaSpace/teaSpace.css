@@ -23,7 +23,7 @@
 .tsb-numeral {
   font-family: var(--font-display);
   font-style: italic;
-  font-weight: 300;
+  font-weight: 400;
   font-size: var(--fs-band-numeral);
   line-height: 0.78;
   color: var(--tsb-gold);

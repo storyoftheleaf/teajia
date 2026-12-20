@@ -531,7 +531,7 @@ const Thread: React.FC = () => {
             {SIX.map((s) => (
               <div key={s.name} style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
                 <span style={{ width: 11, height: 11, borderRadius: '50%', background: s.dot }} />
-                <span style={{ fontFamily: F.display, fontSize: 18, color: C.ink }}>{s.name}</span>
+                <span style={{ fontFamily: F.body, fontWeight: 500, fontSize: 16, color: C.ink }}>{s.name}</span>
                 <span style={{ fontFamily: F.mono, fontSize: 10, color: C.dim }}>{s.tableOx}</span>
               </div>
             ))}
@@ -727,7 +727,7 @@ const LeafToLiquor: React.FC = () => {
       <nav style={{ position: 'sticky', top: 'env(safe-area-inset-top, 0px)', zIndex: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: '13px clamp(18px,4vw,40px)', background: 'rgb(var(--tj-read-bg-rgb) / 0.72)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)', borderBottom: '1px solid rgb(var(--tj-read-gold-rgb) / 0.12)' }}>
         <a href="/read" style={{ display: 'flex', alignItems: 'center', gap: 9, textDecoration: 'none', color: 'inherit', minWidth: 0 }}>
           <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M9.5 3.5L5 7.5l4.5 4" stroke="var(--tj-gold, var(--tj-read-gold-default))" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          <span style={{ fontFamily: F.display, fontWeight: 600, fontSize: 18, letterSpacing: '0.14em', textTransform: 'uppercase', color: C.ink }}>Teajia</span>
+          <span style={{ fontFamily: 'var(--font-masthead)', fontWeight: 500, fontSize: 17, letterSpacing: '0.14em', textTransform: 'uppercase', color: C.ink }}>Teajia</span>
         </a>
         <span style={{ fontFamily: F.mono, fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: C.dim, whiteSpace: 'nowrap' }}>
           From Leaf to Liquor · {DIRECTIONS.find((d) => d.key === active)?.label}

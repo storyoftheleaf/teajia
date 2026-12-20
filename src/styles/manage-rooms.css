@@ -397,9 +397,9 @@
 }
 
 .curate-v2 .curate-v2-name {
-  font-family: 'Cormorant Garamond', 'Noto Serif SC', var(--curate-cjk), Georgia, serif;
+  font-family: var(--font-body);
   font-feature-settings: 'lnum' 1;
-  font-size: var(--fs-ui-19);
+  font-size: calc(var(--fs-ui-19) * var(--display-small-scale));
   font-weight: 500;
   line-height: 1.15;
   color: var(--tea-text);
@@ -437,7 +437,7 @@
 
 .curate-v2-frame.is-tall { height: 44px; }
 
-.curate-v2-frame.is-name { font-family: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif; font-size: var(--fs-ui-17); letter-spacing: 0; }
+.curate-v2-frame.is-name { font-family: var(--font-body); font-size: calc(var(--fs-ui-17) * var(--display-small-scale)); letter-spacing: 0; font-weight: var(--fw-medium); }
 
 .curate-v2-frame.is-slim { min-width: 0; padding: 0; }
 
@@ -483,9 +483,10 @@
 .curate-v2-field::placeholder { color: var(--tea-text-dim); }
 
 .curate-v2-field.is-name {
-  font-family: 'Cormorant Garamond', 'Noto Serif SC', var(--curate-cjk), Georgia, serif;
+  font-family: var(--font-body);
   font-feature-settings: 'lnum' 1;
-  font-size: var(--fs-ui-19);
+  font-size: calc(var(--fs-ui-19) * var(--display-small-scale));
+  font-weight: var(--fw-medium);
 }
 
 .curate-v2-field.is-hanzi { font-family: 'Noto Serif SC', serif; font-size: var(--fs-ui-17); }
@@ -553,10 +554,11 @@
   border: 1px solid var(--tea-border);
   border-radius: 3px;
   text-align: left;
-  font-family: 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
-  font-size: var(--fs-ui-19);
+  font-family: var(--font-body);
+  font-size: calc(var(--fs-ui-19) * var(--display-small-scale));
   color: var(--tea-text-sec);
   transition: color 0.15s, border-color 0.15s;
+  font-weight: var(--fw-medium);
 }
 
 .curate-v2-choice:hover { color: var(--tea-text); }
@@ -2974,7 +2976,7 @@
 
 .stock-phone-strip>button[aria-pressed="true"]>span:first-child { color:var(--tea-text); }
 
-.stock-phone-strip>button:not(.stock-phone-rail-toggle)>span[data-long] { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; white-space:normal; overflow-wrap:anywhere; font-family:var(--font-display); font-weight:var(--fw-semibold); font-size:var(--fs-ui-13); line-height:1.1; }
+.stock-phone-strip>button:not(.stock-phone-rail-toggle)>span[data-long] { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; white-space:normal; overflow-wrap:anywhere; font-family: var(--font-body); font-weight:var(--fw-semibold); font-size: calc(var(--fs-ui-13) * var(--display-small-scale)); line-height:1.1; }
 
 .stock-phone-strip>button:not(.stock-phone-rail-toggle)>span:last-child { display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font-variant-numeric:tabular-nums; font-size:var(--fs-ui-10); line-height:1.25; color:var(--tea-text-dim); }
 
@@ -3283,7 +3285,7 @@ tr[draggable="true"]:active { cursor:grabbing; }
 .stock-tea-rail-lines { margin-block-start:var(--space-2); }
 .stock-tea-rail-line { display:flex; align-items:flex-start; justify-content:space-between; gap:var(--space-3); min-block-size:var(--tap-min); padding-block:0; border-bottom:var(--border-w) solid var(--tea-border); }
 .stock-tea-rail-line .stock-switch-label { margin:0; flex-shrink:0; line-height:var(--tap-min); }
-.stock-tea-rail-value { font-family:var(--font-display); font-size:var(--fs-ui-17); color:var(--tea-text); text-align:right; font-variant-numeric:lining-nums tabular-nums; }
+.stock-tea-rail-value { font-family: var(--font-body); font-size: calc(var(--fs-ui-17) * var(--display-small-scale)); color:var(--tea-text); text-align:right; font-variant-numeric:lining-nums tabular-nums; font-weight: var(--fw-medium); }
 .stock-tea-rail-all { display:flex; align-items:center; justify-content:center; gap:var(--space-1); inline-size:100%; min-block-size:var(--tap-min); margin-block-start:var(--space-4); border:var(--border-w) solid var(--tea-border); border-radius:var(--radius-round); color:var(--tea-text); }
 .stock-tea-rail-all:hover { border-color:var(--tea-gold); }
 .stock-tea-rail-name [data-testid="written-mark"] { font-size:var(--fs-ui-14); vertical-align:middle; }
@@ -3307,7 +3309,7 @@ tr[draggable="true"]:active { cursor:grabbing; }
 .stock-tea-rail-story { display:grid; gap:var(--space-1); margin-block-start:var(--space-3); }
 .stock-tea-rail-story .stock-switch-label { margin:0; }
 .stock-tea-rail-line .stock-tea-rail-edit { text-align:right; }
-.stock-tea-rail-money { display:inline-flex; align-items:baseline; justify-content:flex-end; gap:var(--space-1); max-inline-size:calc(var(--space-12) * 3); font-family:var(--font-display); font-size:var(--fs-ui-17); color:var(--tea-text); font-variant-numeric:lining-nums tabular-nums; }
+.stock-tea-rail-money { display:inline-flex; align-items:baseline; justify-content:flex-end; gap:var(--space-1); max-inline-size:calc(var(--space-12) * 3); font-family: var(--font-body); font-size: calc(var(--fs-ui-17) * var(--display-small-scale)); color:var(--tea-text); font-variant-numeric:lining-nums tabular-nums; font-weight: var(--fw-medium); }
 .stock-tea-rail-money .stock-tea-rail-edit { text-align:right; }
 /* The leaf word beside the kind takes its own width, so "Loose Leaf" is never cut. */
 .stock-tea-rail-select + span { flex:none; inline-size:auto; }

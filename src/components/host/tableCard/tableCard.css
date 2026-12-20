@@ -99,7 +99,7 @@ input.htc-name:focus { outline: none; }
   transition: background-color 300ms var(--htc-ease), border-color 300ms var(--htc-ease);
 }
 .htc-hour b { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-ui-20); line-height: var(--lh-tight); color: var(--tj-read-ink); }
-.htc-hour i { font-family: var(--font-display); font-size: var(--fs-ui-14); line-height: var(--lh-tight); color: var(--tj-read-dim); }
+.htc-hour i { font-family: var(--font-body); font-size: calc(var(--fs-ui-14) * var(--display-small-scale)); line-height: var(--lh-tight); color: var(--tj-read-dim); font-weight: var(--fw-medium); }
 .htc-doors { display: grid; gap: 8px; }
 .htc-door {
   display: grid; grid-template-columns: 54px minmax(0, 1fr); align-items: center; gap: 14px; min-height: var(--table-card-door-h); padding: var(--space-2) var(--space-3) var(--space-2) var(--space-2);
@@ -146,7 +146,7 @@ input.htc-name:focus { outline: none; }
 .htc-tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(var(--tj-read-bg-rgb) / 0.1) 20%, rgb(var(--tj-read-bg-rgb) / 0.88) 100%); }
 .htc-tile[aria-pressed="true"] { border-color: var(--htc-gold-lt); }
 .htc-tile-drawing { position: absolute; inset: 14px 20px 34px; display: flex; align-items: center; }
-.htc-tile-name { position: relative; z-index: 1; padding: 0 var(--space-2) var(--space-2); font-family: var(--font-display); font-size: var(--fs-ui-19); line-height: var(--lh-tight); color: var(--tj-read-cream); }
+.htc-tile-name { position: relative; z-index: 1; padding: 0 var(--space-2) var(--space-2); font-family: var(--font-body); font-size: calc(var(--fs-ui-19) * var(--display-small-scale)); line-height: var(--lh-tight); color: var(--tj-read-cream); font-weight: var(--fw-medium); }
 .htc-tile-owner { display: block; font-style: italic; font-size: var(--fs-ui-13); color: var(--tj-read-taupe); }
 .htc-tray-head { padding-top: var(--space-4); font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-15); color: var(--tj-read-taupe); }
 .htc-asks { padding: var(--space-2) var(--space-4) 0; font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-15); color: var(--htc-gold-lt); }
@@ -264,7 +264,8 @@ input.htc-name:focus { outline: none; }
 }
 .htc-tile-field {
   min-height: var(--tap-min); background: none; border: 0; border-bottom: 1px solid var(--htc-keyline); padding: 0;
-  font-family: var(--font-display); font-size: var(--fs-ui-19); color: var(--tj-read-cream);
+  font-family: var(--font-body); font-size: calc(var(--fs-ui-19) * var(--display-small-scale)); color: var(--tj-read-cream);
+  font-weight: var(--fw-medium);
 }
 .htc-tile-field-name { font-size: var(--fs-ui-24); }
 .htc-tile-field::placeholder { font-style: italic; color: var(--tj-read-taupe); }

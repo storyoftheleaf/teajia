@@ -116,7 +116,7 @@ export const ImmersiveRoot: React.FC<{ children: React.ReactNode; rootRef?: Reac
  */
 export const ReadRoomBar: React.FC<{ room: string; progress: number }> = ({ room, progress }) => (
   <nav style={{ position: 'sticky', top: 'env(safe-area-inset-top, 0px)', zIndex: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: '13px clamp(18px,4vw,44px)', background: 'rgb(var(--tj-read-bg-rgb) / 0.72)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)', borderBottom: '1px solid rgb(var(--tj-read-gold-rgb) / 0.12)' }}>
-    <span style={{ fontFamily: F.display, fontWeight: 600, fontSize: 18, letterSpacing: '0.14em', textTransform: 'uppercase', color: C.ink }}>Teajia</span>
+    <span style={{ fontFamily: 'var(--font-masthead)', fontWeight: 500, fontSize: 17, letterSpacing: '0.14em', textTransform: 'uppercase', color: C.ink }}>Teajia</span>
     <span style={{ fontFamily: F.mono, fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: C.dim, whiteSpace: 'nowrap' }}>Read · {room}</span>
     <ProgressTrack progress={progress} />
   </nav>
@@ -136,7 +136,7 @@ export const ReadRoomMasthead: React.FC<{ eyebrow: React.ReactNode; title: strin
       </div>
       <h1 style={{ fontFamily: F.display, fontWeight: 500, fontSize: 'clamp(54px,10vw,124px)', lineHeight: 0.92, letterSpacing: '0.01em', color: 'var(--tj-read-cream)', margin: 0 }}>
         {title}{' '}
-        <span style={{ fontStyle: 'italic', color: C.gold }}>{italic}</span>
+        <span className="font-display-italic" style={{ fontStyle: 'italic', color: C.gold }}>{italic}</span>
       </h1>
       <p style={{ fontFamily: F.display, fontStyle: 'italic', fontWeight: 400, fontSize: 'clamp(19px,2.4vw,27px)', lineHeight: 1.45, color: 'var(--tj-read-taupe)', margin: '26px 0 0', maxWidth: 540 }}>
         {lede}

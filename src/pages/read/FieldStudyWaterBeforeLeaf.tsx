@@ -67,7 +67,7 @@ const BoilStage: React.FC<{
       <div style={{ position: 'absolute', left: 12, bottom: 10, fontFamily: F.cn, fontSize: 16, color: C.taupe }}>{cn}</div>
     </div>
     <figcaption style={{ marginTop: 12 }}>
-      <div style={{ fontFamily: F.display, fontSize: 19, color: C.ink }}>{name}</div>
+      <div style={{ fontFamily: F.body, fontWeight: 500, fontSize: 17, color: C.ink }}>{name}</div>
       <div style={{ fontFamily: F.mono, fontSize: 10, color: C.gold, margin: '4px 0' }}>{temp}</div>
       <div style={{ fontFamily: F.body, fontStyle: 'italic', fontSize: 12.5, lineHeight: 1.5, color: C.dim }}>{desc}</div>
     </figcaption>
@@ -79,7 +79,7 @@ const TempRow: React.FC<{ dot: string; tea: string; temp: string; why: string; s
   <>
     <div style={{ padding: '16px 0', display: 'flex', alignItems: 'center', gap: 11 }}>
       <span style={{ width: 10, height: 10, borderRadius: '50%', background: dot, flexShrink: 0 }} />
-      <span style={{ fontFamily: F.display, fontSize: 18, color: C.ink }}>{tea}</span>
+      <span style={{ fontFamily: F.body, fontWeight: 500, fontSize: 16, color: C.ink }}>{tea}</span>
     </div>
     <div style={{ padding: '16px 0', alignSelf: 'center', fontFamily: F.mono, fontSize: 12, color: C.gold }}>{temp}</div>
     <div style={{ padding: '16px 0', alignSelf: 'center', fontFamily: F.body, fontSize: 13.5, color: C.dim, lineHeight: 1.5 }}>{why}</div>

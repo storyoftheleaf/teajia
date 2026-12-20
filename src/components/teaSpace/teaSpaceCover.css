@@ -39,7 +39,7 @@
   color: var(--tj-read-cream);
   margin: 0.34em 0 0;
 }
-.tsb-gi { font-style: italic; font-weight: 400; color: var(--tsb-gold); white-space: nowrap; }
+.tsb-gi { font-family: var(--font-display-italic); font-style: italic; font-weight: 400; color: var(--tsb-gold); white-space: nowrap; }
 .tsb-lede {
   font-family: var(--font-display);
   font-style: italic;

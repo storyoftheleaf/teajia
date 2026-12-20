@@ -23,7 +23,7 @@ import { normalizeTeaType, NON_TEA_TYPES, type TeaType as WisdomTeaType } from '
  *                Article titles, page headings, hero text, card titles.
  *                Old Style serif with warmth and gravitas.
  *
- *   BODY      : Lora 400 (reading), 300 italic (subtitles)
+ *   BODY      : Lora 400 (reading), 400 italic (subtitles)
  *                Long-form articles, descriptions, editorial prose.
  *                Calligraphic serif optimized for screen reading.
  *
@@ -257,7 +257,7 @@ export const ROLE_TEXT_SCALE = {
 } as const;
 
 export const FONT_WEIGHTS = {
-  light:    300,
+  light:    400,   // no weight 300 anywhere (Adrian, 2026-12-20); = --fw-light
   normal:   400,
   medium:   500,
   semibold: 600,
