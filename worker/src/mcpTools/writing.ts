@@ -2,11 +2,11 @@ import { compassStateForSample } from '../curateSampleBridge';
 import { captureCurateSampleGuards, prepareCurateRecordedWrite, requireCurateManager, type CurateRecordedChange, type CurateGuard } from '../curateMutations';
 import { sha256Hex } from '../inquiryDomain';
 import { ARTICLE_PUBLICATION_REVIEW, commitArticlePublication, stageNativeArticle, readArticleReview, STALE_ARTICLE_REVIEW, unpackArticleReview } from '../articlePublicationReview';
-import { arRef, recordArHandoff } from '../keptInbox';
+import { arRef, insertArHandoff } from '../keptInbox';
 import type { ToolAuth, ToolDefinition, ToolEnv, ToolHandler, ToolModule } from './registry';
 import { INVALID_TICKET, PENDING_TTL_MS, consumeTicket as consumeShared, issueTicket } from './tickets';
 import { isWordforgeManagedArticle } from '../wordforgeArticleDraft';
-import { moveClaimUsesWithBlocks } from '../articleWisdomClaimUses';
+import { canCiteArticleClaim, insertArticleClaimUses, listWisdomArticleUses, moveClaimUsesWithBlocks, parseClaimUses, type ArticleClaimUseRow } from '../articleWisdomClaimUses';
 import { buildEventArticleDraft } from '../eventArticleDraft';
 import { readEditorialPilot } from '../articleEditorialPilot';
 import { isHostArticleId } from '../hostArticleOffers';
@@ -92,6 +92,7 @@ type WritingMutation =
       blocks: Array<Record<string, unknown>>;
       /** The AR Create source the piece came from, kept as a trace (ar_handoffs). */
       arSourceId?: string | null; arSourceHash?: string | null;
+      wisdomClaimUses?: Omit<ArticleClaimUseRow, 'article_id'>[];
     }
   | {
       kind: 'writing.update_article_draft';
@@ -406,6 +407,10 @@ const toolCreateArticleDraft: ToolHandler = async (env, auth, args) => {
     const readingTime = enteredCount(args, 'reading_time_mins', 600);
     const tags = optionalTags(args) ?? [];
     const body = decodeBody(args?.body);
+    const parsed = parseClaimUses({ uses: args?.wisdom_claim_uses === undefined ? [] : args.wisdom_claim_uses }, body.length);
+    if ('error' in parsed) return parsed.error.json();
+    const unavailable = parsed.uses.find(use => !canCiteArticleClaim(use));
+    if (unavailable) return { error: 'unavailable_wisdom_claim', message: `Cannot cite ${unavailable.claim_id} revision ${unavailable.rev_used} as article prose.` };
 
     const desired = slugArg.present && slugArg.value ? slugify(slugArg.value) : slugify(title);
     const slug = await availableSlug(env, desired);
@@ -428,6 +433,7 @@ const toolCreateArticleDraft: ToolHandler = async (env, auth, args) => {
       layoutTemplate: 'immersive_scroll',
       readingTimeMins: readingTime.present ? (readingTime.value as number | null) : null,
       blocks: [coverBlock(title, subtitle, coverImageUrl), ...body],
+      wisdomClaimUses: parsed.uses,
       arSourceId: arRef(args?.ar_source_id), arSourceHash: arRef(args?.ar_source_hash),
     }, auth.tokenId);
 
@@ -437,6 +443,7 @@ const toolCreateArticleDraft: ToolHandler = async (env, auth, args) => {
         title, subtitle, slug, category: categoryArg.present ? categoryArg.value : null,
         tags,
         block_count: body.length + 1,
+        ...(parsed.uses.length ? { wisdom_claim_uses: parsed.uses } : {}),
         first_lines: articlePreview(body),
         status_after: 'draft',
         note: 'Created as a draft. Nothing is public until set_article_published.',
@@ -460,7 +467,7 @@ const toolCreateArticleDraft: ToolHandler = async (env, auth, args) => {
   // an INSERT that omits it is perfectly valid and silently files the article
   // in one particular shop. There is a test for exactly this
   // (schema-defaults-are-decisions).
-  await env.DB.prepare(
+  const articleInsert = env.DB.prepare(
     `INSERT INTO articles (id, account_id, title, subtitle, author_id, slug, status, category, tags,
                            cover_image_url, blocks, layout_template, reading_time_mins, pull_quote)
      VALUES (?, ?, ?, ?, ?, ?, 'draft', ?, ?, ?, ?, ?, ?, ?)`
@@ -468,11 +475,18 @@ const toolCreateArticleDraft: ToolHandler = async (env, auth, args) => {
     id, m.accountId, m.title, m.subtitle, m.authorId, slug, m.category,
     JSON.stringify(m.tags), m.coverImageUrl, JSON.stringify(m.blocks),
     m.layoutTemplate, m.readingTimeMins, m.pullQuote,
-  ).run();
+  );
 
+  const uses = (m.wisdomClaimUses ?? []).map(use => ({ ...use, block_index: use.block_index + 1 }));
+  const unavailable = uses.find(use => !canCiteArticleClaim(use));
+  if (unavailable) return { error: 'unavailable_wisdom_claim', message: `Cannot cite ${unavailable.claim_id} revision ${unavailable.rev_used} as article prose.` };
+  const statements = [articleInsert, ...insertArticleClaimUses(env.DB, m.accountId, id, uses)];
   if (m.arSourceId) {
-    await recordArHandoff(env.DB, { accountId: m.accountId, userId: auth.userId }, { kind: 'article', id }, { id: m.arSourceId, hash: m.arSourceHash ?? null });
+    statements.push(insertArHandoff(env.DB, { accountId: m.accountId, userId: auth.userId }, { kind: 'article', id }, { id: m.arSourceId, hash: m.arSourceHash ?? null }));
   }
+  if (statements.length > 1) await env.DB.batch(statements);
+  else await articleInsert.run();
+
   await logWriting(env, m.accountId, m.userEmail, 'ARTICLE_DRAFT_CREATED_MCP',
     `Article draft "${m.title}" created via MCP`, 'article', id);
 
@@ -1085,6 +1099,16 @@ const defs: ToolDefinition[] = [
     },
   },
   {
+    name: 'list_wisdom_article_uses',
+    scope: 'catalog:write',
+    description: 'List this account’s draft and published articles using the selected Wisdom claims, with their cited revisions and block indexes.',
+    inputSchema: {
+      type: 'object',
+      properties: { claim_ids: { type: 'array', items: { type: 'string' }, minItems: 1, maxItems: 200 } },
+      required: ['claim_ids'],
+    },
+  },
+  {
     name: 'create_article_draft',
     scope: 'catalog:write',
     description: 'Write a new journal article as a DRAFT. Nothing becomes public until set_article_published. The body is an ordered array of text blocks — intro, paragraph, section_heading, quote — each at most 600 characters, because a journal page does not scroll and longer text renders where nobody can reach it. The cover is composed from title, subtitle and cover_image_url; images, Q&A pairs and sidebars belong in the admin editor. Two-step preview/confirm.',
@@ -1111,6 +1135,20 @@ const defs: ToolDefinition[] = [
         pull_quote: { type: 'string', description: 'Optional pulled quote shown alongside the piece.' },
         slug: { type: 'string', description: 'Optional URL slug. Derived from the title when omitted, and suffixed if already taken.' },
         reading_time_mins: { type: 'number', description: 'Optional reading time in minutes.' },
+        wisdom_claim_uses: {
+          type: 'array', maxItems: 200,
+          description: 'Optional Wisdom claims explicitly cited in article prose. Block indexes are zero-based within body and exclude the generated cover.',
+          items: {
+            type: 'object',
+            properties: {
+              block_index: { type: 'integer', minimum: 0 },
+              claim_id: { type: 'string', description: 'Wisdom claim ID in page:section form.' },
+              rev_used: { type: 'integer', minimum: 1 },
+              use_kind: { type: 'string', enum: ['prose'] },
+            },
+            required: ['block_index', 'claim_id', 'rev_used', 'use_kind'],
+          },
+        },
         ar_source_id: { type: 'string', description: 'Optional: the AR Create source this piece came from, kept as its trace.' },
         ar_source_hash: { type: 'string', description: 'Optional: that source\'s hash.' },
         confirm: { type: 'string', description: 'Confirmation token from preview response.' },
@@ -1237,6 +1275,7 @@ export const writingToolModule: ToolModule = {
   handlers: {
     list_articles: toolListArticles,
     get_article: toolGetArticle,
+    list_wisdom_article_uses: (env, auth, args) => listWisdomArticleUses(env.DB, auth.accountId, args?.claim_ids),
     create_article_draft: toolCreateArticleDraft,
     update_article_draft: toolUpdateArticleDraft,
     set_article_published: toolSetArticlePublished,
