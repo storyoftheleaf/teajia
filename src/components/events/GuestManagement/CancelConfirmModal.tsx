@@ -12,6 +12,7 @@ interface CancelConfirmModalProps {
   onConfirm: () => void;
   onClose: () => void;
   isPending: boolean;
+  failed?: boolean;
 }
 
 const CancelConfirmModal: React.FC<CancelConfirmModalProps> = ({
@@ -20,6 +21,7 @@ const CancelConfirmModal: React.FC<CancelConfirmModalProps> = ({
   onConfirm,
   onClose,
   isPending,
+  failed = false,
 }) => {
   return (
     <Modal
@@ -28,6 +30,7 @@ const CancelConfirmModal: React.FC<CancelConfirmModalProps> = ({
       title={personsTable ? "You can't come?" : 'Cancel reservation?'}
       variant="center"
       disableBackdropClose
+      hideClose={isPending}
       initialFocus="container"
     >
       <div className="p-6">
@@ -43,12 +46,15 @@ const CancelConfirmModal: React.FC<CancelConfirmModalProps> = ({
           )}
         </div>
 
+        {failed && <p className="body-light mb-4" role="alert">The cancellation could not be confirmed. Try again.</p>}
+
         {/* Footer: Cancel-left ghost, primary-right destructive */}
         <div className="flex justify-between items-center gap-3">
           <button
             type="button"
             onClick={onClose}
-            className="px-3 py-2 text-xs font-semibold text-tea-text-sec hover:text-tea-text transition-colors"
+            disabled={isPending}
+            className="px-3 py-2 text-xs font-semibold text-tea-text-sec hover:text-tea-text transition-colors disabled:opacity-50"
           >
             Keep my seat
           </button>
@@ -59,7 +65,7 @@ const CancelConfirmModal: React.FC<CancelConfirmModalProps> = ({
             className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md bg-tea-error text-tea-bg text-xs font-semibold hover:bg-tea-error/90 disabled:opacity-50 transition-colors min-w-[140px]"
           >
             {isPending ? (
-              <span className="inline-block w-4 h-4 border-2 border-tea-bg/40 border-t-tea-bg rounded-full animate-spin" />
+              <span role="status">Cancelling…</span>
             ) : (
               personsTable ? "I can't come" : 'Cancel reservation'
             )}

@@ -1,3 +1,4 @@
+import { REVOCABLE_QUERY } from '../lib/revocableQuery';
 import React, { useEffect } from 'react';
 import { buildPublicProductHref } from '../lib/publicProductNavigation';
 import { Link, useNavigate, useParams } from 'react-router-dom';
@@ -51,8 +52,16 @@ export default function OrderDetailPage() {
 
   const query = useQuery({
     queryKey: ['me', 'orders', id],
-    queryFn: () => api.me.order(id),
+    queryFn: async () => {
+      try {
+        return await api.me.order(id);
+      } catch (error) {
+        if (error instanceof ApiError && [401, 403, 404].includes(error.status)) return null;
+        throw error;
+      }
+    },
     enabled: authed && Boolean(id),
+    ...REVOCABLE_QUERY,
     retry: false,
   });
 
@@ -76,7 +85,7 @@ export default function OrderDetailPage() {
   if (!authed) return null;
 
   const order = query.data;
-  const isMissing = query.error instanceof ApiError && query.error.status === 404;
+  const isMissing = order === null;
   const journey = normalizeJourney(order?.journey);
   const askChannel = (message: string) => resolveContactChannels({
     whatsappNumber: order?.contact.whatsapp, email: order?.contact.email, subject: `Question about order ${order?.invoice_number ?? ''}`, message,
@@ -103,7 +112,7 @@ export default function OrderDetailPage() {
         </div>
       )}
 
-      {query.isError && !query.isLoading && (
+      {(isMissing || query.isError) && !query.isLoading && (
         <div role={isMissing ? undefined : 'alert'} className="rounded border border-tea-border bg-tea-surface p-6 text-center">
           <p className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text mb-2`}>
             {isMissing ? 'Order not found' : (query.error as Error).message || 'We could not load this order.'}
@@ -147,7 +156,7 @@ export default function OrderDetailPage() {
                 tea's shop page, which is how to buy it again. */}
             <div className="tea-plates flex flex-col" data-testid="order-items">
               {order.items.map(item => {
-                const again = item.product_id && item.available !== false ? buildPublicProductHref({ id: item.product_id }, order.shop_slug) : null;
+                const again = item.product_id && order.shop_slug && item.available ? buildPublicProductHref({ id: item.product_id }, order.shop_slug) : null;
                 const amount = `${item.quantity}${item.quantity_unit === 'unit' ? (item.quantity === 1 ? ' piece' : ' pieces') : 'g'}`;
                 const tea = linkTeaInventoryItem({ productId: item.product_id, name: item.name, type: item.type, year: item.year, originRegion: item.origin_region, originCountry: item.origin_country });
                 const chest = !firstTableOpen() ? null : item.chest_item_id ? (
@@ -164,14 +173,14 @@ export default function OrderDetailPage() {
                     photoLook="leaf"
                     photo={item.leaf_photo ? mediaUrl(item.leaf_photo) : null}
                     saved={false}
-                    onOpen={again ? () => navigate(again) : undefined}
+                    onOpen={again ? () => navigate(again, { state: { backToBuyerOrder: true } }) : undefined}
                     openLabel={`Buy ${item.name} again`}
                     trailing={
                       /* What was bought is a fact, not a choice: plain words, no box (Adrian, 2026-12-16). */
                       <div className="flex shrink-0 flex-col items-end gap-0.5 text-right lining-nums">
                         <span className="whitespace-nowrap text-ui-15 font-semibold text-tea-text">{formatOrderAmount(item.line_total_usd, order.currency, rates)}</span>
                         <span className="whitespace-nowrap text-ui-12 text-tea-text-sec">{amount}</span>
-                        {chest ?? (again ? <Link to={again} onClick={event => event.stopPropagation()} className={WEIGH_UNDER_WORD}>Buy again</Link> : null)}
+                        {chest ?? (again ? <Link to={again} state={{ backToBuyerOrder: true }} onClick={event => event.stopPropagation()} className={WEIGH_UNDER_WORD}>Buy again</Link> : null)}
                       </div>
                     }
                     below={<>

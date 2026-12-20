@@ -2,14 +2,23 @@ import { describe, expect, it, vi } from 'vitest';
 import { readRecentOrderRequests, recentOrderRequestPath, rememberRecentOrderRequest, type RecentOrderRequest } from './recentOrderRequests';
 
 function memoryStorage() {
-  let value: string | null = null;
-  return { getItem: () => value, setItem: (_key: string, next: string) => { value = next; } };
+  const values = new Map<string, string>();
+  return { getItem: (key = 'teajia_recent_order_requests_v2:guest') => values.get(key) ?? null, setItem: (key: string, next: string) => { values.set(key, next); } };
 }
 function request(index = 1, storeSlug = 'teajia-bali'): RecentOrderRequest {
   return { trackingToken: `order_${String(index).padStart(37, '0')}`, reference: `TJ-20260927-${index}`, storeSlug, createdAt: `2026-09-27T10:00:${String(index).padStart(2, '0')}.000Z` };
 }
 
 describe('recent guest order links', () => {
+  it('only shows saved receipt links to the buyer who placed them', () => {
+    const storage = memoryStorage();
+    rememberRecentOrderRequest(request(1), storage);
+    rememberRecentOrderRequest(request(2), storage, 'first-buyer');
+    rememberRecentOrderRequest(request(3), storage, 'second-buyer');
+    expect(readRecentOrderRequests('teajia-bali', storage, 'first-buyer')).toEqual([request(2)]);
+    expect(readRecentOrderRequests('teajia-bali', storage, 'second-buyer')).toEqual([request(3)]);
+    expect(readRecentOrderRequests('teajia-bali', storage)).toEqual([request(1)]);
+  });
   it('keeps three newest requests per store without mixing shops or duplicating a retry', () => {
     const storage = memoryStorage();
     for (let i = 1; i <= 5; i++) rememberRecentOrderRequest(request(i), storage);
@@ -40,7 +49,7 @@ describe('recent guest order links', () => {
   it('tolerates malformed storage and can save a fresh request afterwards', () => {
     const storage = memoryStorage();
     for (const raw of ['{broken', '{}', '[null,42,{"trackingToken":"fake"}]']) {
-      storage.setItem('', raw);
+      storage.setItem('teajia_recent_order_requests_v2:guest', raw);
       expect(readRecentOrderRequests('teajia-bali', storage)).toEqual([]);
       expect(rememberRecentOrderRequest(request(), storage)).toBe(true);
       expect(readRecentOrderRequests('teajia-bali', storage)).toEqual([request()]);

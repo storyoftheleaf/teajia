@@ -156,7 +156,7 @@ describe('shipping and payment on one order screen', () => {
   async function openDetail(status = 'Pending') {
     await open();
     await expect.poll(() => page.evaluate(() => (window as any).ordersViewTest.orderAccounts())).toEqual(['account-a']);
-    await page.evaluate(value => (window as any).ordersViewTest.resolveOrders(0, [value]), { ...order('account-a', 'INV-A', 'Account A buyer'), status });
+    await page.evaluate(value => (window as any).ordersViewTest.resolveOrders(0, [value]), { ...order('account-a', 'INV-A', 'Account A buyer'), status, shipping_quote_revision: 0 });
     await page.getByRole('button', { name: 'INV-A' }).click();
     await expect.poll(() => page.evaluate(() => (window as any).ordersViewTest.itemAccounts())).toEqual(['account-a']);
     await page.evaluate(() => (window as any).ordersViewTest.resolveItems(0, [{ id: 'line-a', custom_name: 'Oolong', quantity: 50, price_at_sale: 0.55 }]));
@@ -170,7 +170,7 @@ describe('shipping and payment on one order screen', () => {
     await page.getByLabel('Tracking number (optional)').fill('EMS123');
     await page.getByRole('button', { name: 'Save shipping', exact: true }).click();
     await expect.poll(() => page.evaluate(() => (window as any).ordersViewTest.acceptCalls())).toEqual([
-      { shipping_cost_usd: 12.5, shipping_destination: 'Ubud, Bali', tracking_number: 'EMS123' },
+      { shipping_cost_usd: 12.5, expected_shipping_quote_revision: 0, shipping_destination: 'Ubud, Bali', tracking_number: 'EMS123' },
     ]);
     await expect.poll(() => page.evaluate(() => (window as any).ordersViewTest.orderAccounts().length)).toBe(2);
     await page.evaluate(value => (window as any).ordersViewTest.resolveOrders(1, [value]), { ...order('account-a', 'INV-A', 'Account A buyer'), shipping_cost_usd: 12.5, shipping_destination: 'Ubud, Bali', tracking_number: 'EMS123', payment: { recipient_slug: 'adrian', recipient_name: 'Adrian', pay_url: null, has_methods: false, total_usd: 40, paid_usd: 0, outstanding_usd: 40, claims_pending: 0 } });
@@ -202,7 +202,7 @@ describe('shipping and payment on one order screen', () => {
     await page.getByLabel('Shipping quote (USD)').fill('0');
     await page.getByRole('button', { name: 'Save shipping', exact: true }).click();
     await expect.poll(() => page.evaluate(() => (window as any).ordersViewTest.acceptCalls())).toEqual([
-      { shipping_cost_usd: 0, shipping_destination: null, tracking_number: null },
+      { shipping_cost_usd: 0, expected_shipping_quote_revision: 0 },
     ]);
   });
 
@@ -222,7 +222,7 @@ describe('shipping and payment on one order screen', () => {
     await page.getByLabel('Tracking number (optional)').fill('CORRECTED123');
     await page.getByRole('button', { name: 'Save shipping', exact: true }).click();
     await expect.poll(() => page.evaluate(() => (window as any).ordersViewTest.acceptCalls())).toEqual([
-      { shipping_destination: null, tracking_number: 'CORRECTED123' },
+      { tracking_number: 'CORRECTED123' },
     ]);
   });
 });

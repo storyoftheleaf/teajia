@@ -2,6 +2,8 @@ import { useWisdomData } from '../../wisdom/reference/wisdomData';
 import { useMemo, useRef, type ReactNode } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTastingCounts } from '../../hooks/useTastingCount';
+import { useQuery } from '@tanstack/react-query';
+import { fetchStoreProducts } from '../../lib/storefrontApi';
 import { useInventory } from '../../context/InventoryContext';
 import { LinkTeaPage } from '../shop/LinkTeaPage';
 import { ListTasting } from '../shop/ListTasting';
@@ -25,8 +27,9 @@ import { invoiceSumLines, type InvoiceSums } from './payInvoiceSums';
  * sell carries none. Shown only to a
  * holder of the invoice's own link; the worker decides that before it sends a line.
  */
-export function PayInvoiceTeas({ lines, invoiceNumber = null, onAddToCart, discount = null, sums = null, outstandingUsd, onSave, discountEditor, signedIn = false, onJoin }: {
+export function PayInvoiceTeas({ lines, invoiceNumber = null, onAddToCart, discount = null, sums = null, outstandingUsd, onSave, discountEditor, signedIn = false, onJoin, sellerSlug }: {
   lines: readonly PayLinkTeaLine[];
+  sellerSlug?: string | null;
   /** A percent off the shop offered, shown as its own line above the total. */
   discount?: { percent: number; amount_usd: number } | null;
   invoiceNumber?: string | null;
@@ -71,8 +74,14 @@ export function PayInvoiceTeas({ lines, invoiceNumber = null, onAddToCart, disco
   // own and opens the same tea.
   // A tea the shop lists is drawn as the shop draws it: its own name, and its
   // date inside the save box (Adrian, 2026-11-27), not the invoice's wording.
-  const { inventory } = useInventory();
-  const listed = useMemo(() => new Map(inventory.map(item => [item.id, item])), [inventory]);
+  const { inventory } = useInventory(sellerSlug === undefined);
+  const sellerProducts = useQuery({
+    queryKey: ['storefront', 'products', sellerSlug],
+    queryFn: () => fetchStoreProducts(sellerSlug!),
+    enabled: Boolean(sellerSlug),
+  });
+  const listedInventory = sellerSlug === undefined ? inventory : sellerProducts.data;
+  const listed = useMemo(() => new Map(listedInventory?.map(item => [item.id, item])), [listedInventory]);
   const tastingCounts = useTastingCounts();
   const rows = useMemo(() => {
     const seen = new Set<string>();
@@ -195,6 +204,7 @@ export function PayInvoiceTeas({ lines, invoiceNumber = null, onAddToCart, disco
       {openRow && (
         <LinkTeaPage
           item={openRow.product}
+          sellerSlug={sellerSlug}
           onClose={closeTea}
           onAddToCart={onAddToCart}
           yoursLine={['Yours', openRow.amount.label ?? `${openRow.amount.grams}g`, invoiceNumber].filter(Boolean).join(' · ')}

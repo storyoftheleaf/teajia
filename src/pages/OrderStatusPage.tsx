@@ -3,6 +3,7 @@ import { sameCurrency } from '../lib/currency';
 import { Link, useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, Search } from 'lucide-react';
 import { api, hasToken } from '../lib/api';
+import { authPagePath } from '../lib/authNavigation';
 import { buildOrderMessage } from '../lib/whatsapp';
 import { resolveContactChannels } from '../lib/contact';
 import { useShopPrice } from '../components/shop/shopPrice';
@@ -37,7 +38,11 @@ const OrderStatusPage: React.FC = () => {
   const [claimError, setClaimError] = useState<string | null>(null);
   const claimOrder = async () => {
     if (!trackingToken || claiming) return;
-    if (!hasToken()) { navigate(`/signin?returnTo=${encodeURIComponent(`/order/${trackingToken}`)}`); return; }
+    if (!hasToken()) {
+      const selectedInvoice = invoiceId ? `?${new URLSearchParams({ invoice: invoiceId })}` : '';
+      navigate(authPagePath('signin', `/order/${encodeURIComponent(trackingToken)}${selectedInvoice}`));
+      return;
+    }
     setClaiming(true); setClaimError(null);
     try { await api.inquiries.claim(trackingToken); navigate('/account/orders'); }
     catch (error) { setClaimError(error instanceof Error ? error.message : 'Could not add this order. Try again.'); }
@@ -63,15 +68,25 @@ const OrderStatusPage: React.FC = () => {
     setUnavailable(false);
     setInquiry(null);
     const guard = createAsyncResultGuard();
-    loadTrackingRequest(() => api.inquiries.getByTrackingToken(trackingToken, invoiceId))
-      .then((result) => {
-        if (!guard.isCurrent()) return;
-        if (result.status === 'found') setInquiry(result.inquiry);
-        setNotFound(result.status === 'missing');
-        setUnavailable(result.status === 'unavailable');
-        setLoading(false);
-      });
-    return () => guard.cancel();
+    let latestRequest = 0;
+    const refresh = async () => {
+      const request = ++latestRequest;
+      const result = await loadTrackingRequest(() => api.inquiries.getByTrackingToken(trackingToken, invoiceId));
+      if (!guard.isCurrent() || request !== latestRequest) return;
+      setInquiry(result.status === 'found' ? result.inquiry : null);
+      setNotFound(result.status === 'missing');
+      setUnavailable(result.status === 'unavailable');
+      setLoading(false);
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') void refresh();
+    };
+    void refresh();
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      guard.cancel();
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
   }, [trackingToken, invoiceId, reloadKey]);
 
   const handleLookup = (e: React.FormEvent) => {
@@ -258,12 +273,16 @@ const OrderStatusPage: React.FC = () => {
 
           {/* Line items */}
           <div className="border-t border-tea-border">
-            {items.map((item: any) => (
+            {items.map(item => (
               <div
                 key={item.lineKey || `${item.id}:${item.packGrams ?? item.quantityGrams}`}
-                className="flex justify-between items-baseline py-2 text-ui-14 text-tea-text border-b border-tea-border last:border-0"
+                className="flex min-h-tap items-center justify-between text-ui-14 text-tea-text border-b border-tea-border last:border-0"
               >
-                <span className="flex-1 truncate">{item.name}</span>
+                {showingAgreedItems && item.reorderPath
+                  ? <Link to={item.reorderPath} state={{ backToBuyerOrder: true }} className="checkout-text-action min-w-0 flex-1">
+                      <span className="truncate">{item.name}</span>
+                    </Link>
+                  : <span className="flex-1 truncate">{item.name}</span>}
                 <span className="text-tea-text-sec text-ui-13 mx-4 font-mono tabular-nums">
                   {trackingItemQuantity(item)}
                 </span>

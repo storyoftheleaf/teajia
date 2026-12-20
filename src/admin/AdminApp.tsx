@@ -584,6 +584,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
                 <ProtectedRoute hasAccess={new URLSearchParams(location.search).get('view') === 'drafts' ? hasCatalogBundle : canManageInventory} isLoggingIn={!isLoggedIn}>
                   <AdminPage>
                     <InventoryView
+                      key={JSON.stringify([scopeAccount, scopeUser])}
                       canReviewDrafts={hasCatalogBundle}
                       products={products}
                       isLoading={loading}

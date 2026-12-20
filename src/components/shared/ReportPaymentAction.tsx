@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { api } from '../../lib/api';
+import { api, ApiError, getTokenClaims } from '../../lib/api';
 import type { PaymentMethod } from '../profile/types';
 import type { OrderPayment } from './PayOrderAction';
 import {
@@ -41,6 +41,22 @@ const fieldClass =
 
 const OTHER_METHOD = 'Another way';
 
+interface TransferReportAttempt {
+  id: string;
+  actor: string | undefined;
+  amount: number;
+  method: string | undefined;
+  reference: string | undefined;
+  uncertain: boolean;
+}
+
+async function transferReportSlot(source: ReportPaymentSource, actor: string | undefined, details: unknown) {
+  const tracking = source.kind === 'tracking' ? source.trackingToken : null;
+  const bytes = new TextEncoder().encode(JSON.stringify([source.kind, source.invoiceId, tracking, actor, details]));
+  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  return 'teajia-transfer-report:' + Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join('');
+}
+
 /**
  * "I've sent payment": the quiet half of the payment pair.
  *
@@ -71,6 +87,7 @@ export const ReportPaymentAction: React.FC<ReportPaymentActionProps> = ({
   // The tap that lands while the request is still in the air never reaches the
   // network: state updates are batched, so the flag alone is not enough.
   const inFlight = useRef(false);
+  const attempt = useRef<TransferReportAttempt | null>(null);
 
   const outstanding = outstandingUsd(payment);
   const recipient = payment?.recipient_name?.trim() || null;
@@ -78,6 +95,7 @@ export const ReportPaymentAction: React.FC<ReportPaymentActionProps> = ({
   const sent = sentAmount !== null;
 
   const openForm = useCallback(() => {
+    attempt.current = null;
     setAmount(defaultClaimAmount(payment).toFixed(2));
     setReference('');
     setError(null);
@@ -106,11 +124,14 @@ export const ReportPaymentAction: React.FC<ReportPaymentActionProps> = ({
 
   if (!shouldOfferPaymentClaim(payment)) return null;
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (inFlight.current || !canSendClaim({ sending, sent })) return;
 
-    const checked = validateClaimAmount(amount, outstanding);
+    const prior = attempt.current;
+    const actor = getTokenClaims()?.sub;
+    if (prior && actor !== prior.actor) return;
+    const checked = validateClaimAmount(amount, Number.MAX_SAFE_INTEGER);
     if (!checked.ok) { setError(checked.error); return; }
 
     const chosen = method.trim();
@@ -120,27 +141,63 @@ export const ReportPaymentAction: React.FC<ReportPaymentActionProps> = ({
       method: chosen && chosen !== OTHER_METHOD ? chosen : undefined,
       reference: reference.trim() || undefined,
     };
-
+    if (prior && (body.amount !== prior.amount || body.method !== prior.method || body.reference !== prior.reference)) {
+      setError('Use the original transfer details to retry this report.');
+      return;
+    }
     inFlight.current = true;
     setSending(true);
     setError(null);
+    try {
+      // Store the retry ID against a digest. No reference, recipient, or amount goes into storage.
+      let slot: string | undefined;
+      let storedId: string | null = null;
+      try {
+        slot = await transferReportSlot(source, actor, body);
+        storedId = sessionStorage.getItem(slot);
+      } catch { /* A restricted browser can still retry while the form is open. */ }
+      if (actor !== getTokenClaims()?.sub) return;
+      if (!prior && !storedId) {
+        const current = validateClaimAmount(amount, outstanding);
+        if (!current.ok) { setError(current.error); return; }
+      }
+      const pendingAttempt = prior ?? {
+        id: storedId ?? crypto.randomUUID(), actor, amount: body.amount, method: body.method,
+        reference: body.reference, uncertain: Boolean(storedId),
+      };
+      attempt.current = pendingAttempt;
+      try {
+        if (slot) sessionStorage.setItem(slot, pendingAttempt.id);
+      } catch { /* Keep the in-memory attempt. */ }
 
-    const request = source.kind === 'tracking'
-      ? api.inquiries.reportPayment(source.trackingToken, { ...body, invoice_id: source.invoiceId })
-      : api.me.reportOrderPayment(source.invoiceId, body);
-
-    void request
-      .then(() => {
-        setSentAmount(checked.amount);
-        setOpen(false);
-        onReported?.();
-      })
-      .catch((err: unknown) => {
-        inFlight.current = false;
+      const clearAttempt = () => {
+        attempt.current = null;
+        try {
+          if (slot && sessionStorage.getItem(slot) === pendingAttempt.id) sessionStorage.removeItem(slot);
+        } catch { /* The browser may block storage. */ }
+      };
+      const input = { ...body, request_id: pendingAttempt.id };
+      try {
+        if (source.kind === 'tracking') await api.inquiries.reportPayment(source.trackingToken, { ...input, invoice_id: source.invoiceId });
+        else await api.me.reportOrderPayment(source.invoiceId, input);
+      } catch (err) {
+        const status = err instanceof ApiError ? err.status : 0;
+        if (!status || status === 408 || status === 429 || status >= 500) pendingAttempt.uncertain = true;
+        else if (!pendingAttempt.uncertain) clearAttempt();
         const detail = err instanceof Error ? err.message : '';
         setError(detail || 'That report could not be sent. Please try again in a moment.');
-      })
-      .finally(() => setSending(false));
+        return;
+      }
+
+      clearAttempt();
+      if (actor !== getTokenClaims()?.sub) return;
+      setSentAmount(checked.amount);
+      setOpen(false);
+      onReported?.();
+    } finally {
+      inFlight.current = false;
+      setSending(false);
+    }
   };
 
   const notice = sent
@@ -175,7 +232,7 @@ export const ReportPaymentAction: React.FC<ReportPaymentActionProps> = ({
 
       {open && (
         <form
-          onSubmit={handleSubmit}
+          onSubmit={event => { void handleSubmit(event); }}
           data-testid="order-payment-claim-form"
           className="flex flex-col gap-4 rounded-xl border border-tea-border bg-tea-elevated p-4"
         >
@@ -267,6 +324,7 @@ export const ReportPaymentAction: React.FC<ReportPaymentActionProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <button
               type="button"
+              disabled={sending}
               onClick={() => { setOpen(false); setError(null); }}
               className="tap-target inline-flex items-center px-2 py-1 text-ui-13 text-tea-text-sec hover:text-tea-text transition-colors"
             >

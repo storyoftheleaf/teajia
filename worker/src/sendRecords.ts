@@ -68,17 +68,23 @@ const SENDER_USERS_SQL = `SELECT user_id FROM account_members WHERE account_id =
 
 /**
  * Whether the person looking is the shop that sent the link: its owner or
- * staff, the platform's own people, or someone named as the sender.
+ * staff, the platform's own people, or someone named as the sender. An
+ * invoice also remembers who sold it and who was named to receive payment.
  */
-export async function viewerIsSender(env: Db, accountId: string, userId: string | null, senders: Array<string | null | undefined> = []): Promise<boolean> {
+export async function viewerIsSender(
+  env: Db, accountId: string, userId: string | null,
+  senders: Array<string | null | undefined> = [], invoiceId: string | null = null,
+): Promise<boolean> {
   if (!userId) return false;
   if (senders.some(id => id && id === userId)) return true;
   const row = await env.DB.prepare(
     `SELECT 1 FROM account_members WHERE account_id = ? AND user_id = ? AND status = 'active' AND role IN ('owner', 'staff')
      UNION ALL
      SELECT 1 FROM users WHERE id = ? AND platform_role IN ('platform_owner', 'platform_admin')
+     UNION ALL
+     SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND (sold_by_user_id = ? OR payment_recipient_user_id = ?)
      LIMIT 1`,
-  ).bind(accountId, userId, userId).first();
+  ).bind(accountId, userId, userId, invoiceId, accountId, userId, userId).first();
   return Boolean(row);
 }
 

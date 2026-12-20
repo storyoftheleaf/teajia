@@ -20,8 +20,8 @@ export function formatTime(dateStr: string, timeZone?: string | null): string {
   return clock ? `${hourWords(clock.hour24)}, ${clock.zone}` : '';
 }
 
-export function getClaimTimeRemaining(deadline: string): string {
-  const diff = new Date(deadline).getTime() - Date.now();
+export function getClaimTimeRemaining(deadline: number): string {
+  const diff = deadline - Date.now();
   if (diff <= 0) return 'Expired';
   const hours = Math.floor(diff / (1000 * 60 * 60));
   const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));

@@ -1,3 +1,5 @@
+import type { PaymentClaimInput, PaymentClaimResult } from './paymentClaimTypes';
+export type { PaymentClaimInput, PaymentClaimResult } from './paymentClaimTypes';
 import type { CellarItem, CellarPlacementRequest, PublicShelf, ShelfOfferInput, ShelfSettings } from './teaChestTypes';
 export type { CellarItem, CellarPlacementRequest, PublicShelf, PublicShelfItem, ShelfOfferInput, ShelfSettings, TeaChestAccount } from './teaChestTypes';
 import type { ShippingPaymentNotification } from './shippingNotification';
@@ -397,25 +399,6 @@ export interface RecordPaymentInput {
   method_label?: string;
   reference?: string;
   note?: string;
-}
-
-/**
- * Body of the two payment-claim endpoints. Every field is optional: an omitted
- * amount defaults to the whole outstanding balance. An amount above the balance
- * by more than a cent is refused.
- */
-export interface PaymentClaimInput {
-  invoice_id?: string;
-  amount?: number;
-  currency?: string;
-  method?: string;
-  reference?: string;
-  note?: string;
-}
-
-export interface PaymentClaimResult {
-  claim_id: string;
-  claims_pending: number;
 }
 
 export interface InquiryRecord {
@@ -3402,8 +3385,8 @@ export const api = {
       });
       if (!res.ok) {
         const error = await res.json().catch(() => null) as { error?: string } | null;
-        if (res.status === 429) throw new Error('Too many tries in a short time. Your basket is still here. Wait a minute, then send it again.');
-        throw new Error(error?.error || 'Your order request could not be saved. Please try again.');
+        if (res.status === 429) throw new ApiError('Too many tries in a short time. Your basket is still here. Wait a minute, then send it again.', res.status);
+        throw new ApiError(error?.error || 'Your order request could not be saved. Please try again.', res.status);
       }
       const saved = await res.json();
       notifyCommerceChanged(useAppStore.getState().activeAccountId);
@@ -3459,7 +3442,7 @@ export const api = {
       });
       if (!res.ok) {
         const error = await res.json().catch(() => null) as { error?: string } | null;
-        throw new Error(error?.error || 'That could not be sent. Please try again.');
+        throw new ApiError(error?.error || 'That could not be sent. Please try again.', res.status, error ?? undefined);
       }
       return res.json();
     },
@@ -4064,7 +4047,7 @@ export const api = {
     /** POST /api/wholesale/orders, buyer creates a draft. */
     createOrder: async (
       body: import('../types').WholesaleOrderCreateBody,
-    ): Promise<{ order_id: string }> => {
+    ): Promise<{ order_id: string; updated_at: string }> => {
       return authedFetch(`${API_URL}/api/wholesale/orders`, {
         method: 'POST',
         body: JSON.stringify(body),
@@ -4089,8 +4072,8 @@ export const api = {
     /** PUT /api/wholesale/orders/:id, buyer edits draft (or replied). */
     updateOrder: async (
       orderId: string,
-      patch: import('../types').WholesaleOrderUpdateBody,
-    ): Promise<{ ok: true }> => {
+      patch: import('../types').WholesaleOrderUpdateBody & { expected_updated_at?: string },
+    ): Promise<{ ok: true; updated_at: string }> => {
       return authedFetch(`${API_URL}/api/wholesale/orders/${orderId}`, {
         method: 'PUT',
         body: JSON.stringify(patch),
@@ -4100,7 +4083,7 @@ export const api = {
     /** POST /api/wholesale/orders/:id/transition, single dispatch for status changes. */
     transition: async (
       orderId: string,
-      transition: import('../types').WholesaleTransitionBody,
+      transition: import('../types').WholesaleTransitionBody & { expected_updated_at?: string },
     ): Promise<{ ok: true; status: string; invoiced?: boolean }> => {
       return authedFetch(`${API_URL}/api/wholesale/orders/${orderId}/transition`, {
         method: 'POST',
@@ -5183,7 +5166,7 @@ export const api = {
           is_owner: data?.viewer?.is_owner === true,
           request_status: data?.viewer?.request_status === 'approved' ? 'approved' : data?.viewer?.request_status === 'pending' ? 'pending' : null,
         },
-        invoice: data?.invoice ? { invoice_number: data.invoice.invoice_number ?? null, customer_name: typeof data.invoice.customer_name === 'string' ? data.invoice.customer_name : null, date: typeof data.invoice.date === 'string' ? data.invoice.date : null, sent: typeof data.invoice.sent?.at === 'string' ? { at: data.invoice.sent.at, tracking_number: typeof data.invoice.sent.tracking_number === 'string' ? data.invoice.sent.tracking_number : null } : null, outstanding_usd: Number(data.invoice.outstanding_usd || 0), shipping_usd: data.invoice.shipping_usd, total_usd: data.invoice.total_usd, paid_usd: data.invoice.paid_usd, credit_usd: data.invoice.credit_usd, claims_pending: typeof data.invoice.claims_pending === 'number' ? data.invoice.claims_pending : 0, settled: typeof data.invoice.outstanding_usd === 'number' && data.invoice.outstanding_usd <= 0, paid: data.invoice.paid === true, lines: Array.isArray(data.invoice.lines) ? data.invoice.lines : [], kept: data.invoice.kept === true, yours_to_send: data.invoice.yours_to_send === true, id: typeof data.invoice.id === 'string' ? data.invoice.id : undefined, deletable: data.invoice.deletable === true, collection: data.invoice.collection?.path ? { title: String(data.invoice.collection.title || 'the collection'), path: String(data.invoice.collection.path) } : null, discount: data.invoice.discount?.percent ? { percent: Number(data.invoice.discount.percent), amount_usd: Number(data.invoice.discount.amount_usd), subtotal_usd: Number(data.invoice.discount.subtotal_usd) } : null, discount_editable: data.invoice.discount_editable === true } : null,
+        invoice: data?.invoice ? { invoice_number: data.invoice.invoice_number ?? null, shop_slug: typeof data.invoice.shop_slug === 'string' ? data.invoice.shop_slug : null, shop_name: typeof data.invoice.shop_name === 'string' ? data.invoice.shop_name : null, customer_name: typeof data.invoice.customer_name === 'string' ? data.invoice.customer_name : null, date: typeof data.invoice.date === 'string' ? data.invoice.date : null, sent: typeof data.invoice.sent?.at === 'string' ? { at: data.invoice.sent.at, tracking_number: typeof data.invoice.sent.tracking_number === 'string' ? data.invoice.sent.tracking_number : null } : null, outstanding_usd: Number(data.invoice.outstanding_usd || 0), shipping_usd: data.invoice.shipping_usd, total_usd: data.invoice.total_usd, paid_usd: data.invoice.paid_usd, credit_usd: data.invoice.credit_usd, claims_pending: typeof data.invoice.claims_pending === 'number' ? data.invoice.claims_pending : 0, settled: typeof data.invoice.outstanding_usd === 'number' && data.invoice.outstanding_usd <= 0, paid: data.invoice.paid === true, lines: Array.isArray(data.invoice.lines) ? data.invoice.lines : [], kept: data.invoice.kept === true, yours_to_send: data.invoice.yours_to_send === true, id: typeof data.invoice.id === 'string' ? data.invoice.id : undefined, deletable: data.invoice.deletable === true, collection: data.invoice.collection?.path ? { title: String(data.invoice.collection.title || 'the collection'), path: String(data.invoice.collection.path) } : null, discount: data.invoice.discount?.percent ? { percent: Number(data.invoice.discount.percent), amount_usd: Number(data.invoice.discount.amount_usd), subtotal_usd: Number(data.invoice.discount.subtotal_usd) } : null, discount_editable: data.invoice.discount_editable === true } : null,
       };
     },
     // "I've paid" on an invoice's pay link: a report the shop then confirms.

@@ -31,7 +31,15 @@ async function prepare(page: Page, options: { canBePaid?: boolean; whatsapp?: bo
   await page.addInitScript(({ item, allowPopup, light, emptyCart }) => {
     // Seed once per test context; a reload must exercise the app's saved state.
     if (!localStorage.getItem('checkout-fixture-seeded')) {
-      localStorage.setItem('teajia-storage', JSON.stringify({ version: 5, state: { publicCart: emptyCart ? [] : [item], currency: 'IDR', shopStoreSlug: 'teajia-bali' } }));
+      localStorage.setItem('teajia-storage', JSON.stringify({
+        version: 5,
+        state: {
+          publicCart: emptyCart ? [] : [item],
+          currency: 'IDR',
+          hasCurrencyPreference: true,
+          shopStoreSlug: 'teajia-bali',
+        },
+      }));
       localStorage.setItem('checkout-fixture-seeded', 'true');
     }
     if (light) localStorage.setItem('teajia_theme', 'light');
@@ -91,7 +99,6 @@ test.describe('guest public checkout', () => {
     await expect(chooser).toBeVisible();
     expect(await savedCart(page)).toEqual([]);
     await expect(chooser.getByRole('button', { pressed: true })).toHaveCount(0);
-    await expect(chooser).toContainText('Quantity provides a lower price.');
     await expect(chooser.getByTestId('amount-total-100')).toHaveText('272k');
     expect(await chooser.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
     await page.screenshot({ path: testInfo.outputPath('catalogue-quantity-picker.png'), animations: 'disabled' });
@@ -105,7 +112,7 @@ test.describe('guest public checkout', () => {
     await openCart(page);
     await expect(page.locator('.cart-toast')).toHaveCount(0);
     await expect(page.getByRole('combobox', { name: 'Currency', exact: true })).toHaveValue('IDR');
-    await expect(page.locator('#checkout-form')).toContainText('IDR 272k');
+    await expect(page.locator('#checkout-form')).toContainText('Rp272k');
     await expect(page.getByRole('button', { name: 'Close cart', exact: true })).toBeInViewport({ ratio: 1 });
     await expect.poll(() => page.getByRole('button', { name: 'Close cart', exact: true }).evaluate(element => {
       let opacity = 1;
@@ -145,7 +152,7 @@ test.describe('guest public checkout', () => {
     await beginOrder(page);
     await fillUsAddress(page);
     await page.getByLabel('Street address and apartment', { exact: true }).fill('12 Test Lane');
-    expect(await page.evaluate(() => localStorage.getItem('teajia_cartDetails'))).not.toContain('12 Test Lane');
+    expect(await page.evaluate(() => localStorage.getItem('teajia_cartDetails_v2:guest'))).not.toContain('12 Test Lane');
     await page.locator('legend').filter({ hasText: /^Receiving$/ }).scrollIntoViewIfNeeded();
     await page.screenshot({ path: testInfo.outputPath('checkout-form.png'), animations: 'disabled' });
     await page.getByRole('button', { name: 'Place order request', exact: true }).click();
@@ -208,9 +215,9 @@ test.describe('guest public checkout', () => {
     await page.getByRole('button', { name: 'Place order request', exact: true }).click();
     const receipt = page.getByRole('region', { name: 'Order request confirmation' });
     await expect(receipt).toContainText('US shipping');
-    await expect(receipt).toContainText('IDR 96k');
+    await expect(receipt).toContainText('Rp96k');
     await expect(receipt).toContainText('Total with shipping');
-    await expect(receipt).toContainText('IDR 352k');
+    await expect(receipt).toContainText('Rp352k');
     await expect(page.getByRole('link', { name: 'View order and pay' })).toHaveAttribute('href', `/order/${requests[0].tracking_token}`);
     expect(requests[0]).toMatchObject({ us_shipping_postcode: '90012', delivery_address: '12 Test Lane' });
   });
@@ -228,13 +235,15 @@ test.describe('guest public checkout', () => {
     expect(await savedCart(page)).toEqual([]);
     await page.getByRole('button', { name: 'View Moonlight White', exact: true }).click();
     await expect(page).toHaveURL(/\/shop\/product\//);
-    await page.locator('.alcove-dock-strip button[aria-expanded]').click();
+    const changeAmount = page.getByRole('button', { name: /^Change amount, currently/ });
     const productList = page.getByRole('group', { name: 'Amount', exact: true });
+    await expect(changeAmount.or(productList)).toBeVisible();
+    if (await changeAmount.isVisible()) await changeAmount.click();
     await expect(productList).toBeVisible();
     expect(await productList.locator('[data-testid^="amount-total-"]').evaluateAll(nodes => nodes.map(node => [node.getAttribute('data-testid'), node.textContent]))).toEqual(prices);
   });
 
-  test('the product order toast shares the phone dock and navigation edges', async ({ page }) => {
+  test('the phone toast and navigation share insets around the full-width order dock', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 850 });
     await prepare(page, { emptyCart: true });
     await page.goto('/shop');
@@ -245,15 +254,13 @@ test.describe('guest public checkout', () => {
 
     for (const [width, inset] of [[320, 4], [359, 4], [360, 6], [374, 6], [375, 10], [390, 10]]) {
       await page.setViewportSize({ width, height: 850 });
-      const edges = await page.locator('.bottom-nav-bar, .commerce-dock, .cart-toast-band').evaluateAll(elements =>
-        elements.map(element => {
-          const { left, right } = element.getBoundingClientRect();
-          return [left, window.innerWidth - right];
-        }),
-      );
-      expect(edges, `shared bottom surface insets at ${width}px`).toEqual([
-        [inset, inset], [inset, inset], [inset, inset],
-      ]);
+      const insetOf = (selector: string) => page.locator(selector).evaluate(element => {
+        const { left, right } = element.getBoundingClientRect();
+        return [left, window.innerWidth - right];
+      });
+      await expect.poll(() => insetOf('.commerce-dock'), { message: `order dock at ${width}px` }).toEqual([0, 0]);
+      await expect.poll(() => insetOf('.cart-toast-band'), { message: `order toast at ${width}px` }).toEqual([inset, inset]);
+      await expect.poll(() => insetOf('.bottom-nav-bar'), { message: `navigation at ${width}px` }).toEqual([inset, inset]);
     }
   });
 
@@ -362,7 +369,10 @@ test.describe('guest public checkout', () => {
     await expect(page.getByRole('radio', { name: 'US shipping charged separately later', exact: true })).toBeChecked();
     await expect(page.getByText('United States only', { exact: true })).toBeVisible();
     await expect(page.getByLabel('Country', { exact: true })).toHaveCount(0);
-    await expect(page.getByRole('radio')).toHaveCount(4);
+    const receiving = page.getByRole('group', { name: 'Receiving', exact: true });
+    await expect(receiving.getByRole('radio')).toHaveCount(3);
+    await expect(receiving.getByRole('radio', { name: 'Pickup by arrangement in Bali' })).toBeVisible();
+    await expect(receiving.getByRole('radio', { name: 'Somewhere else ask us first' })).toBeVisible();
     await page.getByRole('button', { name: 'Place order request', exact: true }).click();
     expect(requests).toHaveLength(0);
     await expect(page.getByText('Enter a valid US ZIP code.', { exact: true })).toBeVisible();
@@ -370,6 +380,90 @@ test.describe('guest public checkout', () => {
     await page.getByRole('button', { name: 'Place order request', exact: true }).click();
     await expect(page.getByRole('region', { name: 'Order request confirmation' })).toBeVisible();
     expect(requests[0]).toMatchObject({ customer_location: 'Los Angeles, CA 90012, United States', delivery_country: 'US', delivery_city: 'Los Angeles', delivery_state: 'CA', us_shipping_postcode: '90012' });
+  });
+
+  test('recovers the saved request when an edited retry follows a lost reply', async ({ page }) => {
+    await prepare(page);
+    await beginOrder(page);
+    await fillUsAddress(page);
+    const attempts: SubmittedRequest[] = [];
+    await page.route('**/api/inquiries', async route => {
+      const request = route.request().postDataJSON() as SubmittedRequest;
+      attempts.push(request);
+      if (attempts.length === 1) return json(route, { error: 'Could not save your request. Please retry.' }, 502);
+      if (request.tracking_token === attempts[0].tracking_token) return json(route, { error: 'Tracking token conflict' }, 409);
+      return json(route, { success: true, ref_number: request.ref_number, tracking_token: request.tracking_token });
+    });
+    await page.route('**/api/inquiries/*', route => json(route, {
+      ref_number: attempts[0].ref_number, created_at: '2026-12-20T08:00:00Z', invoice_id: 'saved-invoice', items_json: '[]',
+    }));
+    const place = page.getByRole('button', { name: 'Place order request', exact: true });
+    await place.click();
+    await expect(page.getByRole('alert')).toContainText('Could not save your request');
+    await page.getByText('Add a note (optional)', { exact: true }).click();
+    await page.getByRole('textbox', { name: 'Order note' }).fill('Edited after our response was lost');
+    await place.click();
+    await expect(page).toHaveURL(new RegExp('/order/' + attempts[0].tracking_token + '$'));
+    expect(attempts).toHaveLength(2);
+    expect(attempts[1].tracking_token).toBe(attempts[0].tracking_token);
+    expect(attempts[1].ref_number).toBe(attempts[0].ref_number);
+    expect(await savedCart(page)).toHaveLength(1);
+  });
+
+  test('starts a new request for a different guest after an interrupted checkout', async ({ page }) => {
+    const requests = await prepare(page, { failFirst: true });
+    await beginOrder(page);
+    await fillUsAddress(page);
+    const place = page.getByRole('button', { name: 'Place order request', exact: true });
+    await place.click();
+    await expect(page.getByRole('alert')).toContainText('Could not save your request');
+    await page.getByLabel('Your name', { exact: true }).fill('Another Guest');
+    await page.getByLabel('Your email address', { exact: true }).fill('another-buyer@example.test');
+    await place.click();
+    await expect(page.getByRole('region', { name: 'Order request confirmation' })).toBeVisible();
+    expect(requests).toHaveLength(2);
+    expect(requests[1].tracking_token).not.toBe(requests[0].tracking_token);
+  });
+
+  test('restores WhatsApp opt-out and an update email after failed checkout and reload', async ({ page }) => {
+    const requests = await prepare(page, { failFirst: true });
+    await page.goto('/shop', { waitUntil: 'domcontentloaded' });
+    await openCart(page);
+    await page.getByLabel('Your name', { exact: true }).fill('Guest Customer');
+    await fillUsAddress(page);
+    await page.getByRole('radio', { name: 'WhatsApp', exact: true }).check();
+    await page.getByLabel('Your WhatsApp number', { exact: true }).fill('+628111234567');
+    const consent = page.getByRole('checkbox', { name: /Send me order and shipping payment updates/ });
+    const updates = page.getByLabel('Email for order updates (optional)', { exact: true });
+    await consent.uncheck();
+    await updates.fill('guest-updates@example.test');
+    const place = page.getByRole('button', { name: 'Place order request', exact: true });
+    await place.click();
+    await expect(page.getByRole('alert')).toContainText('Could not save your request');
+    expect(requests[0]).toMatchObject({ whatsapp_confirmation_consent: false, update_email: 'guest-updates@example.test' });
+    const stored = await page.evaluate(() => Object.entries(sessionStorage)
+      .filter(([key]) => key.startsWith('teajia_pendingOrderRequest:')).map(([, value]) => value).join(''));
+    expect(stored).not.toContain('12 Test Lane');
+    expect(stored).not.toContain('+628111234567');
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await openCart(page);
+    await expect(page.getByRole('radio', { name: 'WhatsApp', exact: true })).toBeChecked();
+    await expect(consent).not.toBeChecked();
+    await expect(updates).toHaveValue('guest-updates@example.test');
+    const name = page.getByLabel('Your name', { exact: true });
+    await name.fill('Replacement Guest');
+    await expect(updates).toHaveCount(0);
+    await name.fill('Guest Customer');
+    await expect(updates).toHaveValue('guest-updates@example.test');
+    await expect(page.getByLabel('Street address and apartment', { exact: true })).toHaveValue('');
+    await fillUsAddress(page);
+    await place.click();
+    await expect(page.getByRole('region', { name: 'Order request confirmation' })).toBeVisible();
+    expect(requests[1]).toMatchObject({
+      tracking_token: requests[0].tracking_token,
+      whatsapp_confirmation_consent: false,
+      update_email: 'guest-updates@example.test',
+    });
   });
 
   test('keeps the basket after a failed save and reuses its private token after reload', async ({ page }) => {
@@ -392,6 +486,96 @@ test.describe('guest public checkout', () => {
     await expect.poll(() => savedCart(page)).toEqual([]);
   });
 
+  test('checkout contact and notes follow the same buyer through reload', async ({ page }) => {
+    await prepare(page);
+    const setBuyer = async (buyer: string) => {
+      const encode = (value: object) => Buffer.from(JSON.stringify(value)).toString('base64url');
+      const token = [encode({ alg: 'HS256' }), encode({
+        sub: buyer, exp: Math.floor(Date.now() / 1000) + 3600, memberships: [],
+      }), 'fixture'].join('.');
+      await page.evaluate(({ token, item }) => {
+        localStorage.setItem('teajia_token', token);
+        localStorage.setItem('teajia-storage', JSON.stringify({
+          version: 5, state: { publicCart: [item], currency: 'IDR', shopStoreSlug: 'teajia-bali' },
+        }));
+      }, { token, item: CART_ITEM });
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await openCart(page);
+    };
+    await page.route('**/api/auth/me', route => json(route, {}));
+    await page.goto('/shop', { waitUntil: 'domcontentloaded' });
+    await setBuyer('first-buyer');
+    await page.getByRole('radio', { name: 'Email', exact: true }).check();
+    await page.getByLabel('Your name', { exact: true }).fill('First Buyer');
+    await page.getByLabel('Your email address', { exact: true }).fill('first@example.test');
+    await page.getByText('Add a note (optional)', { exact: true }).click();
+    await page.getByLabel('Order note', { exact: true }).fill('First buyer private note');
+    await setBuyer('first-buyer');
+    await expect(page.getByLabel('Your name', { exact: true })).toHaveValue('First Buyer');
+    await expect(page.getByLabel('Your email address', { exact: true })).toHaveValue('first@example.test');
+    await page.getByText('Add a note (optional)', { exact: true }).click();
+    await expect(page.getByLabel('Order note', { exact: true })).toHaveValue('First buyer private note');
+    await setBuyer('other-buyer');
+    await page.getByRole('radio', { name: 'Email', exact: true }).check();
+    await expect(page.getByLabel('Your name', { exact: true })).toHaveValue('');
+    await expect(page.getByLabel('Your email address', { exact: true })).toHaveValue('');
+    await page.getByText('Add a note (optional)', { exact: true }).click();
+    await expect(page.getByLabel('Order note', { exact: true })).toHaveValue('');
+  });
+
+  test('ignores unowned pending checkout data from the previous storage format', async ({ page }) => {
+    const requests = await prepare(page, { failFirst: true });
+    await beginOrder(page);
+    await fillUsAddress(page);
+    await page.getByRole('button', { name: 'Place order request', exact: true }).click();
+    await expect(page.getByRole('alert')).toContainText('Could not save your request');
+    // Recreate what an upgrade finds after an earlier browser request.
+    await page.evaluate(() => {
+      const key = Object.keys(sessionStorage).find(key => key.startsWith('teajia_pendingOrderRequest:'));
+      if (key) {
+        sessionStorage.setItem('teajia_pendingOrderRequest', sessionStorage.getItem(key)!);
+        sessionStorage.removeItem(key);
+      }
+    });
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await openCart(page);
+    await page.getByRole('radio', { name: 'Email', exact: true }).check();
+    await page.getByLabel('Street address and apartment', { exact: true }).fill('12 Test Lane');
+    await page.getByRole('button', { name: 'Place order request', exact: true }).click();
+    await expect(page.getByRole('region', { name: 'Order request confirmation' })).toBeVisible();
+    expect(requests).toHaveLength(2);
+    expect(requests[1].tracking_token).not.toBe(requests[0].tracking_token);
+  });
+
+  test('a late checkout reply does not clear a replacement basket', async ({ page }) => {
+    await prepare(page);
+    await beginOrder(page);
+    await fillUsAddress(page);
+    let respond!: () => void;
+    const held = new Promise<void>(resolve => { respond = resolve; });
+    await page.route('**/api/inquiries', async route => {
+      const request = route.request().postDataJSON() as SubmittedRequest;
+      await held;
+      await json(route, { success: true, tracking_token: request.tracking_token, ref_number: request.ref_number });
+    });
+    const request = page.waitForRequest('**/api/inquiries');
+    await page.getByRole('button', { name: 'Place order request', exact: true }).click();
+    await request;
+    const originalBasket = await savedCart(page);
+    let replacementBasket: unknown;
+    try {
+      await page.getByRole('button', { name: 'Close cart', exact: true }).click();
+      await page.getByRole('button', { name: 'Choose amount for Moonlight White', exact: true }).click();
+      const chooser = page.getByRole('dialog', { name: 'Moonlight White', exact: true });
+      await chooser.getByRole('button', { name: /^100g/ }).click();
+      await expect.poll(() => savedCart(page)).not.toEqual(originalBasket);
+      replacementBasket = await savedCart(page);
+    } finally { respond(); }
+    await expect.poll(() => page.evaluate(() => localStorage.getItem('teajia_recent_order_requests_v2:guest'))).toContain('TJ-');
+    expect(await savedCart(page)).toEqual(replacementBasket);
+    await expect(page.getByRole('region', { name: 'Order request confirmation' })).toHaveCount(0);
+  });
+
   test('retains the receipt link after closing, reopening, and reloading an empty cart', async ({ page }) => {
     const requests = await prepare(page);
     await beginOrder(page);
@@ -408,7 +592,7 @@ test.describe('guest public checkout', () => {
     await openCart(page);
     await expect(recent.getByRole('link', { name: requests[0].ref_number })).toHaveAttribute('href', `/order/${requests[0].tracking_token}`);
     expect(await savedCart(page)).toEqual([]);
-    const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('teajia_recent_order_requests_v1')!));
+    const stored = await page.evaluate(() => JSON.parse(localStorage.getItem('teajia_recent_order_requests_v2:guest')!));
     expect(Object.keys(stored[0]).sort()).toEqual(['createdAt', 'reference', 'storeSlug', 'trackingToken']);
     expect(requests).toHaveLength(1);
   });

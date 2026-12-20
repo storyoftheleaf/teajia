@@ -93,3 +93,45 @@ test('after-sit thank-you omits empty optional sections', async ({ page }) => {
     expect(href).not.toContain(credential);
   }
 });
+
+test('a finished seat can retry its recap after a temporary failure', async ({ page }) => {
+  const seat = 'fixture-recap-seat';
+  const event = { id: 'seat-recap', title: 'A finished fixture sit', event_date: '2026-11-26' };
+  let linkRequests = 0;
+  await page.route('**/*', route => {
+    const { hostname } = new URL(route.request().url());
+    return ['localhost', '127.0.0.1'].includes(hostname) ? route.fallback() : route.abort();
+  });
+  await page.route('**/api/**', route => {
+    const path = new URL(route.request().url()).pathname;
+    if (path === `/api/rsvp/${seat}`) {
+      return route.fulfill({ json: {
+        attendee: { id: 'fixture-guest', full_name: 'Guest', status: 'confirmed', attended: true },
+        event: { ...event, status: 'completed', lifecycle_status: 'completed' },
+        tea_menu: [], guest_invites: [],
+      } });
+    }
+    if (path === `/api/rsvp/${seat}/after-sit`) {
+      return ++linkRequests === 1
+        ? route.fulfill({ status: 503, json: { error: 'Fixture service unavailable' } })
+        : route.fulfill({ json: { credential } });
+    }
+    if (path === '/api/after-sit/recap') {
+      return route.fulfill({ json: { event, host_note: 'A note from the host', teas: [] } });
+    }
+    return route.fulfill({ json: [] });
+  });
+
+  await page.goto(`/m/${seat}`, { waitUntil: 'domcontentloaded' });
+  const retry = page.getByRole('button', { name: 'Try again', exact: true });
+  await expect(retry).toBeVisible();
+  const reconnectRequest = page.waitForRequest(`**/api/rsvp/${seat}/after-sit`, { timeout: 800 })
+    .then(() => true, () => false);
+  await page.context().setOffline(true);
+  await page.context().setOffline(false);
+  expect(await reconnectRequest).toBe(false);
+  await retry.click();
+  await expect(page.getByText('A note from the host')).toBeVisible();
+  expect(linkRequests).toBe(2);
+  await expect(page).toHaveURL(new RegExp(`/m/${seat}$`));
+});

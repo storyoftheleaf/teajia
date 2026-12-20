@@ -1,3 +1,4 @@
+import type { AgreedOrderItem } from './orderTrackingDomain';
 import type { InvoicePayment, OrderJourney } from './api';
 
 /** The private order receipt, shared by tracking and sandbox checkout. */
@@ -29,7 +30,7 @@ export interface TrackedOrder {
       fulfilled_at?: string | null;
       notification_status?: string | null;
       contact?: { whatsapp: string | null; email?: string | null };
-      invoice_items?: Array<{ id: string; product_id?: string | null; name: string; quantity: number; quantity_unit?: 'g' | 'unit'; unit_price_usd: number; line_total_usd: number }>;
+      invoice_items?: AgreedOrderItem[];
       items_json: string;
       status: string;
       total_estimate_usd: number;

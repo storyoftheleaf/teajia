@@ -1,4 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterSitFromSeat } from './afterSitAccess';
+import { fetchWithTimeout } from './api';
+
+vi.mock('./api', () => ({ API_URL: '', fetchWithTimeout: vi.fn() }));
+
 
 function storage(): Storage {
   const values = new Map<string, string>();
@@ -55,5 +60,19 @@ describe('the thank-you link across signing in', () => {
     const access = await import('./afterSitAccess');
     access.captureAfterSitCredential();
     expect(access.getAfterSitCredential().credential).toBe('');
+  });
+});
+
+describe('recap from a finished seat', () => {
+  it('lets a temporary failure reach the retry control', async () => {
+    const signal = new AbortController().signal;
+    vi.mocked(fetchWithTimeout).mockResolvedValueOnce(new Response(null, { status: 503 }));
+    await expect(afterSitFromSeat('fixture-seat', signal)).rejects.toThrow('The recap could not be loaded.');
+    expect(fetchWithTimeout).toHaveBeenLastCalledWith('/api/rsvp/fixture-seat/after-sit', expect.objectContaining({ signal }));
+  });
+
+  it('uses the older seat view if no recap is available', async () => {
+    vi.mocked(fetchWithTimeout).mockResolvedValueOnce(new Response(null, { status: 404 }));
+    await expect(afterSitFromSeat('fixture-seat', new AbortController().signal)).resolves.toBeNull();
   });
 });

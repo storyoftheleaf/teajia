@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { X as XIcon } from 'lucide-react';
 import { ApiError, api } from '../../../../lib/api';
 import type { Product } from '../../../types';
-import { fmtNum } from '../../../../utils/formatNumber';
+import { fmtNum, fmtStockGrams } from '../../../../utils/formatNumber';
 import { getThemeTextColor } from '../../../themeUtils';
 import { useSheetAboveKeyboard } from '../../../../lib/useKeyboardInset';
 import { DEFAULT_TASTE_GRAMS, isLow, isTeaware, isUnchecked, onHand, sellingPricePerGram } from './groupStock';
@@ -23,9 +23,6 @@ type OutWhy = 'sample_use' | 'gift' | 'waste';
 const OUT_WHY: ReadonlyArray<readonly [OutWhy, string]> = [
   ['sample_use', 'Sampled'], ['gift', 'Gift'], ['waste', 'Waste'],
 ];
-
-/** Whole numbers stay whole: 300 g, not 300.00 g. */
-const whole = (n: number): string => fmtNum(n, Number.isInteger(n) ? 0 : 2);
 
 export interface PhoneTeaSheetProps {
   product: Product;
@@ -106,6 +103,7 @@ export const PhoneTeaSheet: React.FC<PhoneTeaSheetProps> = ({
   const unit: 'g' | 'unit' = ware ? 'unit' : 'g';
   const unitWord = ware ? 'pc' : 'g';
   const current = onHand(product);
+  const formatAmount = ware ? (value: number) => fmtNum(value, 0) : fmtStockGrams;
   const [way, setOwnWay] = useState<Way | null>(null);
   const [amount, setAmount] = useState('');
   const [why, setWhy] = useState<OutWhy>('sample_use');
@@ -123,7 +121,7 @@ export const PhoneTeaSheet: React.FC<PhoneTeaSheetProps> = ({
   const stepOpen = countStep?.open;
   useEffect(() => {
     if (stepOpen === undefined) return;
-    if (stepOpen && way !== 'count') { setOwnWay('count'); setAmount(String(Math.round(current))); setError(''); }
+    if (stepOpen && way !== 'count') { setOwnWay('count'); setAmount(String(current)); setError(''); }
     if (!stepOpen && way === 'count') { setOwnWay(null); setError(''); }
   }, [stepOpen]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -135,7 +133,7 @@ export const PhoneTeaSheet: React.FC<PhoneTeaSheetProps> = ({
     setWay(w);
     setError('');
     // A sample is usually 5 g, so − opens on Sampled with 5 already typed.
-    setAmount(w === 'count' ? String(Math.round(current)) : w === 'out' ? String(DEFAULT_TASTE_GRAMS) : '');
+    setAmount(w === 'count' ? String(current) : w === 'out' ? String(DEFAULT_TASTE_GRAMS) : '');
     if (w === 'out') setWhy('sample_use');
   };
 
@@ -167,7 +165,7 @@ export const PhoneTeaSheet: React.FC<PhoneTeaSheetProps> = ({
         const latest = Number(caught.data?.current_balance);
         onMovementRecorded(product.id, latest, unit);
         setIdempotencyKey(crypto.randomUUID());
-        setError(`Someone changed it meanwhile. It is ${whole(latest)} ${unitWord} now, check and save again.`);
+        setError(`Someone changed it meanwhile. It is ${formatAmount(latest)} ${unitWord} now, check and save again.`);
       } else {
         setError(caught instanceof Error ? caught.message : 'Could not save. Try again.');
       }
@@ -245,7 +243,7 @@ export const PhoneTeaSheet: React.FC<PhoneTeaSheetProps> = ({
               aria-label={`Type a new count for ${product.productName}`}
               className={`${editBtn} min-w-[2.5rem] text-center ${numVal} ${isLow(product) ? 'text-tea-error' : ''}`}
             >
-              {ware && product.quantityUnits == null ? '—' : whole(current)}
+              {ware && product.quantityUnits == null ? '—' : formatAmount(current)}
               <span className="ml-0.5 font-sans text-ui-10 text-tea-text-dim">{unitWord}</span>
             </button>
             <button type="button" onClick={() => openWay('in')} aria-label={`Add some ${product.productName}`}
@@ -320,7 +318,7 @@ export const PhoneTeaSheet: React.FC<PhoneTeaSheetProps> = ({
             />
             <span className="shrink-0">{unitWord}</span>
             <span className={`min-w-0 truncate text-ui-12 ${tooMuch ? 'text-tea-error' : 'text-tea-text-dim'}`}>
-              {tooMuch ? `only ${whole(current)} there` : next != null && way !== 'count' ? `leaves ${whole(next)}` : ''}
+              {tooMuch ? `only ${formatAmount(current)} there` : next != null && way !== 'count' ? `leaves ${formatAmount(next)}` : ''}
             </span>
             <button type="button" onClick={() => { setWay(null); setError(''); }} className="tap-target ml-auto shrink-0 px-1 text-ui-14 text-tea-text-sec hover:text-tea-text">Cancel</button>
             <button type="submit" disabled={!valid || tooMuch || saving} className="tap-target -mr-2 shrink-0 px-1 text-ui-14 text-tea-gold disabled:text-tea-text-dim">{saving ? 'Saving' : 'Save'}</button>
