@@ -10,7 +10,7 @@ import { HouseNameField, moneyMark } from '../phone/SampleDecide';
 import { CollectionPill } from '../../collections/CollectionPill';
 import { teaMissingItems, type TeaPageSection } from './TeaPage';
 import { getTeaReadiness } from '../domain';
-import { fmtNum } from '../../../../utils/formatNumber';
+import { fmtNum, fmtShopPrice } from '../../../../utils/formatNumber';
 import { api } from '../../../../lib/api';
 import { stockPlacesKey } from '../../../../lib/stockPlacesApi';
 import { buildPublicProductHref } from '../../../../lib/publicProductNavigation';
@@ -21,7 +21,7 @@ import { GhostInput, GhostTextarea } from '../../ProductEditPanel';
 import { TYPE_OPTIONS } from '../config';
 import { RailAddToOrder } from './RailAddToOrder';
 import { mediaUrl } from '../../../../lib/mediaUrl';
-import { WHOLE_UNIT_LABEL } from '../../../../lib/teaPricing';
+import { WHOLE_UNIT_LABEL, quoteGrams } from '../../../../lib/teaPricing';
 
 /**
  * A tea opened beside the list takes the rail's place, for editing, not for
@@ -77,8 +77,10 @@ export function StockTeaRail({ tea, back, supplierCode, order, onOpen, onClose, 
   const pieceWord = ware ? undefined : WHOLE_UNIT_LABEL[tea.form ?? ''] ?? (tea.soldInWholeUnits ? 'Piece' : undefined);
   const piece = pieceWord && tea.pieceWeightG && tea.pieceWeightG > 0 ? tea.pieceWeightG : null;
   const pieceName = pieceWord?.toLowerCase();
-  const plain = (value: number, most = 1) => value.toLocaleString(undefined, { maximumFractionDigits: most });
-  const money = (value: number) => { const cents = Math.round(value * 100) / 100; return cents.toLocaleString(undefined, Number.isInteger(cents) ? { maximumFractionDigits: 0 } : { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  // The shared formatter, whole when whole and cents otherwise.
+  const shown = (value: number, most: number) => fmtNum(Math.round(value * 10 ** most) / 10 ** most, Number.isInteger(Math.round(value * 10 ** most) / 10 ** most) ? 0 : most);
+  const plain = (value: number) => shown(value, 1);
+  const money = (value: number) => shown(value, 2);
   const pieces = (grams: number) => `${plain(grams / (piece ?? 1))} ${pieceName}${Math.abs(grams - (piece ?? 0)) < 0.05 ? '' : 's'}`;
   const paidFor = tea.quantityPurchased > 0 ? tea.quantityPurchased : null;
   const costEach = piece && paidFor && tea.costAmount != null ? tea.costAmount / paidFor * piece : null;
@@ -151,7 +153,7 @@ export function StockTeaRail({ tea, back, supplierCode, order, onOpen, onClose, 
         {line('Stock', <span className="inline-flex items-center gap-1.5">{amount} {unit}{piece ? <span className="text-tea-text-sec">· {pieces(Number(tea.stockGrams) || 0)}</span> : null}<CountFreshness product={tea} /></span>, onRecount ? event => onRecount(tea, event.currentTarget) : undefined, [ware ? '' : counted, keptAt].filter(Boolean).join(' · ') || undefined)}
         {line('Price', <span className="stock-tea-rail-money">$<GhostInput key={`${tea.id}-price`} value={selling == null ? '' : selling.toFixed(2)} onSave={value => onWrite(tea.id, 'fixedRetailPriceUSD', value === '' ? null : Number(value))}
           ariaLabel={`Price per ${unit} for ${tea.productName}`} type="number" align="right" placeholder="Set" className="stock-tea-rail-edit" /><span className="text-ui-12 text-tea-text-sec">/{unit}</span></span>, undefined,
-          piece && selling != null && !ware ? `$${money(selling * piece)} / ${pieceName}` : undefined)}
+          piece && selling != null && !ware ? `${fmtShopPrice(quoteGrams(selling, piece, { wholePieceGrams: piece }).totalUsd)} / ${pieceName}` : undefined)}
         {line('Cost', <span className="stock-tea-rail-money">{moneyMark(tea.costCurrency)}{edit('costAmount', tea.costAmount, 'Cost', 'number', 'Add')}</span>, undefined,
           [costEach == null ? '' : `${moneyMark(tea.costCurrency)}${money(costEach)} / ${pieceName}`,
             tea.costPerGramUSD == null ? '' : `$${fmtNum(tea.costPerGramUSD)} / ${unit}`].filter(Boolean).join(' · ') || undefined)}
