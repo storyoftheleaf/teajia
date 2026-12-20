@@ -3251,6 +3251,9 @@
 
 /* A tea being dragged onto another supplier: the box or rail line it would land in. */
 [data-tea-drop].tea-drop-over { outline:var(--border-w) solid var(--tea-gold); outline-offset:calc(var(--space-1) * -.5); border-radius:var(--radius-md); background-color:var(--tea-accent-sub); }
+/* A supplier dragged over another: a gold line above, where it will land (Adrian, 2026-12-20). */
+.stock-room-entry.seller-drop-over { box-shadow:inset 0 calc(var(--border-w) * 2) 0 var(--tea-gold); }
+.stock-room-entry[draggable="true"] { cursor:grab; }
 tr[draggable="true"] { cursor:grab; }
 tr[draggable="true"]:active { cursor:grabbing; }
 
