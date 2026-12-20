@@ -111,7 +111,7 @@ export function buildManageItems(f: ManageListFlags): ManageItem[] {
     {
       id: 'inventory', label: 'Stock', Icon: Package, path: '/admin/stock',
       children: [
-        ...(f.hasCatalog ? [{ id: 'drafts', path: '/admin/capture', label: 'Drafts' }] : []),
+        // Drafts is a chip on Stock's filter row and a choice in its Stock menu (Adrian, 2026-12-20), not a tab.
         ...(!f.hasSell && !f.isAdmin && f.hasStock
           ? [{ id: 'wholesale', path: '/admin/activity?tab=wholesale', label: 'Wholesale' }]
           : []),

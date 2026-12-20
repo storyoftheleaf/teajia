@@ -57,16 +57,26 @@ export function inStockPlace(product: Product, place: StockPlaceFilter | null): 
  *  (Adrian, 2026-12-17: "only show stock in store vs personal"). Choosing the
  *  open one again shows every tea. The 'path' placement is the far left of
  *  Stock's top row (2026-12-19), with Samples first: it opens Curate's Library
- *  until its teas sit in this grid. 'line' is the phone's own line. */
-export function StockPlaceSwitch({ placement }: { placement: 'line' | 'path' }) {
+ *  until its teas sit in this grid. 'line' is the phone's own line;
+ *  'tabs' is the desktop list's folder tabs, each with its count. */
+export function StockPlaceSwitch({ placement, products, allLabel = 'All teas' }: { placement: 'line' | 'path' | 'tabs'; products?: readonly Product[]; allLabel?: string }) {
   const [params, setParams] = useSearchParams();
   const value = readStockPlace(params);
   const path = placement === 'path';
+  const tabs = placement === 'tabs';
+  const count = (place: StockPlaceFilter | null) => tabs && products ? <span className="stock-tab-count">{products.filter(product => inStockPlace(product, place)).length}</span> : null;
+  const choose = (place: StockPlaceFilter | null) => setParams(current => withParam(current, 'place', place), { replace: true }); // history: refine
   const words = STOCK_PLACES.map(option => {
     const on = value === option.value;
-    return <Button key={option.value} variant="plain" type="button" aria-pressed={on} className={path ? 'stock-path-word' : undefined}
-      onClick={() => setParams(current => withParam(current, 'place', on ? null : option.value), { replace: true })}>{option.label}</Button>; // history: refine
+    return <Button key={option.value} variant="plain" type="button" aria-pressed={on} className={path ? 'stock-path-word' : tabs ? 'stock-tab' : undefined}
+      onClick={() => choose(on && !tabs ? null : option.value)}>{option.label}{count(option.value)}</Button>;
   });
+  // Folder tabs on the list's top edge (Adrian, 2026-12-20): All teas first,
+  // its tab joined to a square corner of the list below it.
+  if (tabs) return <nav aria-label="Where teas are on their path" className="stock-tabs" data-testid="stock-path-words">
+    <Button variant="plain" type="button" aria-pressed={!value} className="stock-tab" onClick={() => choose(null)}>{allLabel}{count(null)}</Button>
+    <Link to="/admin/compass?tab=library" className="stock-tab">Samples</Link>{words}
+  </nav>;
   if (path) return <nav aria-label="Where teas are on their path" className="stock-path-words" data-testid="stock-path-words">
     <Link to="/admin/compass?tab=library" className="stock-path-word">Samples</Link>{words}
   </nav>;
