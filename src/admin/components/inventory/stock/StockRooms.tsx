@@ -7,10 +7,13 @@ import { StockCorpusSwitch } from './StockRowEditing';
 import { StockCountBar, teasOnScreen } from './StockCount';
 import { teaDropTarget } from './teaDrag';
 import { PointerMenu, type PointerMenuItem } from '../../../../components/shared/PointerMenu';
+import { ConfirmDialog } from '../../../../components/shared/ConfirmDialog';
 import { StockTeaRail } from './StockTeaRail';
 import type { TeaPageSection } from './TeaPage';
 import { useStepParam } from '../../../../hooks/useStepParam';
 import { ThumbImage } from '../../../../components/shared/ThumbImage';
+import { Layers, Leaf, UserRound } from 'lucide-react';
+import { STOCK_GROUP_SWITCH } from '../config';
 
 // Stock as rooms (Adrian, 2026-11-25): on a laptop the groups stand in a room of
 // their own on the left, the chosen group's teas fill the middle, and the open
@@ -44,6 +47,9 @@ export interface RoomActions {
   write?: (id: string, field: keyof Product, value: unknown) => Promise<void>;
   /** A supplier's V number, shown after its name on the rail. */
   supplierCode?: (group: RoomGroup) => string | null | undefined;
+  /** Delete a supplier's card from People, and its teas too when asked (Adrian, 2026-12-20).
+   *  The teas left behind are taken off the supplier here first. */
+  dropSupplier?: (group: RoomGroup, withTeas: boolean) => Promise<void>;
   /** A supplier's face photo, at the left edge of its rail line. */
   supplierPhoto?: (group: RoomGroup) => string | null | undefined;
   /** Tea or Wares, switched at the head of the list (each has its own suppliers). */
@@ -110,11 +116,16 @@ function RailEntry({ label, code, face, amount, share, count, on, low, uncounted
 
 type Menu = { x: number; y: number; label: string; items: readonly PointerMenuItem[] };
 
+/** How the list is arranged, as three small icons where "All teas" stood (Adrian, 2026-12-19:
+ *  "a little toggle ... the icon bar to arrange by type, which looks like a leaf"). The options
+ *  are the page's own STOCK_GROUP_SWITCH; only the icons are added here. */
+const ARRANGE_ICON = { vendor: UserRound, type: Leaf, stage: Layers } as const;
+
 /** The left room: every group by name, with its count and what needs attention. */
-export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, allLabel, groupBy, onMenu, onCount, onMoveTea, codeOf, photoOf, corpus }: {
+export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, allLabel, groupBy, onGroupBy, onMenu, onCount, onMoveTea, codeOf, photoOf, corpus }: {
   groups: readonly RoomGroup[]; value: string | null; flag: Flag | null; total: number; allLabel: string;
   onChange: (key: string | null) => void; onFlag: (key: string, flag: Flag) => void;
-  groupBy: string; onMenu?: (event: MouseEvent, group: RoomGroup) => void; onCount?: () => void;
+  groupBy: string; onGroupBy?: (value: string) => void; onMenu?: (event: MouseEvent, group: RoomGroup) => void; onCount?: () => void;
   onMoveTea?: (productId: string, groupKey: string) => void;
   codeOf?: (group: RoomGroup) => string | null | undefined;
   photoOf?: (group: RoomGroup) => string | null | undefined;
@@ -132,7 +143,14 @@ export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, a
   // supplier sooner"), so the list starts with Tea | Wares and the suppliers.
   return <nav aria-label="Groups" data-testid="stock-rooms-rail" className="stock-rooms-rail custom-scrollbar">
     {corpus ? <StockCorpusSwitch value={corpus.value} onChange={corpus.onChange} /> : null}
-    <RailEntry label={allLabel} face={faces ? null : undefined} amount={faces ? shelfText(onShelf(groups.flatMap(group => group.items))) : undefined} count={total} on={value === null} onClick={() => onChange(null)} />
+    {onGroupBy ? <div role="group" aria-label="Arrange by" className="stock-room-arrange" data-testid="stock-room-arrange">
+      {STOCK_GROUP_SWITCH.map(({ value: by, label }) => { const Icon = ARRANGE_ICON[by]; return <Button key={by} variant="plain" type="button" aria-pressed={groupBy === by} aria-label={`By ${label.toLowerCase()}`} title={`By ${label.toLowerCase()}`}
+        onClick={() => { onChange(null); if (groupBy !== by) onGroupBy(by); }}><Icon size={16} aria-hidden="true" /></Button>; })}
+      {/* The whole list again, when one group is chosen: the count of everything, as a button. */}
+      <Button variant="plain" type="button" aria-pressed={value === null} onClick={() => onChange(null)} className="stock-room-arrange-all" title={allLabel}>
+        {faces ? shelfText(onShelf(groups.flatMap(group => group.items))) : total}</Button>
+    </div>
+    : <RailEntry label={allLabel} face={faces ? null : undefined} amount={faces ? shelfText(onShelf(groups.flatMap(group => group.items))) : undefined} count={total} on={value === null} onClick={() => onChange(null)} />}
     {groups.map(group => <RailEntry key={group.key} label={group.label} code={groupBy === 'vendor' ? codeOf?.(group) : null} face={faces ? photoOf?.(group) ?? null : undefined}
       amount={faces ? shelfText(onShelf(group.items)) : undefined} share={faces ? onShelf(group.items) / biggest : undefined} count={group.items.length} on={value === group.key}
       low={group.items.filter(isLow).length} uncounted={group.items.filter(isUnchecked).length}
@@ -162,6 +180,10 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
   const [flag, setFlag] = useState<Flag | null>(null);
   const [menu, setMenu] = useState<Menu | null>(null);
   const [count, setCount] = useState<{ ids: string[]; from: number } | null>(null);
+  // A supplier deleted (Adrian, 2026-12-19: "I might want to do that with some of the vendors";
+  // 2026-12-20: its card goes too, "or potentially I can remove the T's as well").
+  const [dropping, setDropping] = useState<RoomGroup | null>(null);
+  const [withTeas, setWithTeas] = useState(false);
   // "Everything else" is a step of its own: Back returns to the short view.
   const [fullParam, setFull] = useStepParam('details');
   // A link from elsewhere (Sales, the Library, the command menu) came for the record itself: it opens whole.
@@ -181,14 +203,29 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
     event.stopPropagation();
     const supplier = group.items.find(product => product.vendor?.trim());
     setMenu({ x: event.clientX, y: event.clientY, label: group.label, items: supplier
-      ? [{ label: 'Rename', run: () => actions.rename(supplier) }, { label: 'Supplier details', run: () => actions.details(supplier) }]
+      ? [{ label: 'Rename', run: () => actions.rename(supplier) }, { label: 'Supplier details', run: () => actions.details(supplier) },
+        ...(actions.write && actions.dropSupplier ? [{ label: 'Delete supplier…', danger: true, run: () => setDropping(group) }] : [])]
       : [{ label: 'Assign a supplier', run: () => actions.assign([...group.items]) }] });
   } : undefined;
+  const dropSupplier = async (group: RoomGroup, teasToo: boolean) => {
+    setDropping(null);
+    setWithTeas(false);
+    if (room === group.key) setRoom(null);
+    if (!teasToo) for (const tea of group.items) {
+      await actions?.write?.(tea.id, 'vendorId', null);
+      await actions?.write?.(tea.id, 'vendor', null);
+    }
+    await actions?.dropSupplier?.(group, teasToo);
+  };
 
   /** A right-click on a tea's line: the things done to one tea, without opening it first. */
   const teaMenu = actions?.open ? (event: MouseEvent) => {
-    const line = (event.target as Element).closest<HTMLElement>('tr[data-product-id]');
-    const id = line?.getAttribute('data-product-id');
+    // A supplier's band in the list answers a right-click as its rail line does.
+    const head = (event.target as Element).closest<HTMLElement>('[data-stock-group]>.stock-group-head');
+    const band = head ? groups.find(group => group.label === head.parentElement?.getAttribute('data-stock-group')) : undefined;
+    if (band && supplierMenu) { supplierMenu(event, band); return; }
+    const line = (event.target as Element).closest<HTMLElement>('tr[data-product-id], [data-tea-rail-head]');
+    const id = line?.getAttribute('data-product-id') ?? (line?.hasAttribute('data-tea-rail-head') ? actions.tea?.id : undefined);
     const tea = id ? groups.flatMap(group => group.items).find(product => product.id === id) : undefined;
     if (!line || !tea) return;
     event.preventDefault();
@@ -222,15 +259,21 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
   return {
     active, only, onMenu: teaMenu, full,
     closeFull: () => { setArrivedFor(null); if (fullParam) setFull(null); },
-    menu: <>{menu && <PointerMenu at={menu} label={menu.label} items={menu.items} onClose={() => setMenu(null)} testId="stock-room-menu" />}
+    menu: <>{dropping ? <ConfirmDialog isOpen title={`Delete ${dropping.label}?`} confirmText={withTeas ? 'Delete supplier and teas' : 'Delete supplier'} confirmVariant="danger"
+        message={withTeas ? `Their card in People and their ${dropping.items.length === 1 ? 'tea are' : `${dropping.items.length} teas are`} deleted for good.`
+          : `Their card in People is deleted. Their ${dropping.items.length === 1 ? 'tea stays' : `${dropping.items.length} teas stay`} in Stock with no supplier.`}
+        preview={<label className="flex min-h-tap items-center gap-2 text-ui-14 text-tea-text"><input type="checkbox" checked={withTeas} onChange={event => setWithTeas(event.target.checked)} />
+          Delete their {dropping.items.length === 1 ? 'tea' : `${dropping.items.length} teas`} too</label>}
+        onConfirm={() => { void dropSupplier(dropping, withTeas); }} onCancel={() => { setDropping(null); setWithTeas(false); }} /> : null}
+      {menu && <PointerMenu at={menu} label={menu.label} items={menu.items} onClose={() => setMenu(null)} testId="stock-room-menu" />}
       {count && actions?.counted ? <StockCountBar key={count.ids[count.from] ?? 'count'} ids={count.ids} from={count.from} onCounted={actions.counted} onOpenTea={actions.open}
         find={id => groups.flatMap(group => group.items).find(product => product.id === id)} onClose={() => setCount(null)} /> : null}</>,
     rail: tea && actions?.open && actions.write ? <StockTeaRail tea={tea} back={groupBy === 'vendor' ? 'Suppliers' : groupBy === 'type' ? 'Kinds' : 'Stages'} order={(active ? groups.filter(group => group.key === active) : groups).flatMap(group => group.items)} onOpen={actions.open} onClose={() => actions.closeTea?.()}
-      supplierCode={teaGroup && groupBy === 'vendor' ? actions.supplierCode?.(teaGroup) : null} onAll={all} onPhoto={actions.photo} onRecount={actions.recount} onTaste={actions.taste} onShare={actions.share} onWrite={actions.write} />
+      supplierCode={teaGroup && groupBy === 'vendor' ? actions.supplierCode?.(teaGroup) : null} onAll={all} onPhoto={actions.photo} onRecount={actions.recount} onTaste={actions.taste} onShare={actions.share} onWrite={actions.write} onRemove={actions.remove} />
     : <StockRoomsRail groups={listed} value={active} flag={active ? flag : null} total={total} allLabel={allLabel}
       onChange={key => { setRoom(key); setFlag(null); setCount(null); }}
       onCount={actions?.counted ? () => setCount({ ids: countOrder(), from: 0 }) : undefined}
       onFlag={(key, kind) => { setFlag(active === key && flag === kind ? null : kind); setRoom(key); setCount(null); }}
-      groupBy={groupBy} onMenu={supplierMenu} onMoveTea={actions?.moveTea} codeOf={actions?.supplierCode} photoOf={actions?.supplierPhoto} corpus={actions?.corpus} />,
+      groupBy={groupBy} onGroupBy={onGroupBy} onMenu={supplierMenu} onMoveTea={actions?.moveTea} codeOf={actions?.supplierCode} photoOf={actions?.supplierPhoto} corpus={actions?.corpus} />,
   };
 }
