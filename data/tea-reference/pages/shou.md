@@ -7,6 +7,9 @@ native_name: 熟普洱
 parent: puer
 visibility: public
 source_ids:
+  - flagstaff-puer-hong-kong-2022
+  - yee-on-tea-company-history
+  - mofcom-menghai-dayi-history
   - white2tea-ripe-puer
   - pu-erh-pile-multiomics-2025
   - pu-erh-microbiome-metabolites-2016
@@ -73,3 +76,11 @@ A smooth, sweet cup with earthy or woody notes. A young ripe tea can carry a fai
 ## What people often notice in aged ripe pu’er {#notice-aged}
 
 A smooth, deep cup with woody, date-like or medicinal notes, which the trade calls aged aroma.
+
+## Hong Kong tea houses and cellars {#hong-kong-cellars-history}
+
+The Flagstaff House Museum of Tea Ware describes ripe pu’er as a familiar accompaniment to dim sum. Yee On dates its founding to 1973 and describes keeping pu’er in its own Hong Kong cellars. [cite:flagstaff-puer-hong-kong-2022] [cite:yee-on-tea-company-history]
+
+## Menghai’s factory timeline {#menghai-factory-timeline-history}
+
+The factory’s timeline dates its successful pile fermentation trials to 1973 and the development of 7572 to 1975. [cite:mofcom-menghai-dayi-history]

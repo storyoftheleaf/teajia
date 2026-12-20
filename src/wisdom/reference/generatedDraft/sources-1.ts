@@ -194,6 +194,24 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.frontiersin.org/articles/10.3389/fmicb.2023.1287802/full"
   },
   {
+    "sourceId": "flagstaff-puer-hong-kong-2022",
+    "publisher": "Flagstaff House Museum of Tea Ware",
+    "publisherRoleLabel": "Museum education publication",
+    "title": "Pu’er in Hong Kong (p. 4)",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://hk.art.museum/documents/tea-ware/exhibition/Exhibition/2021-teaware-by-hk-potters-education-pamphlet.pdf#page=4"
+  },
+  {
+    "sourceId": "food-science-puer-reference-grades-2008",
+    "publisher": "Food Science",
+    "publisherRoleLabel": "Original research",
+    "title": "Grading study (Table 3)",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://files.sciengine.com/pdfs/1002-6630/EE43945D7E3C46CDABEB8704AF8F233E.pdf#page=3"
+  },
+  {
     "sourceId": "ginseng-enwiki",
     "publisher": "English Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -279,9 +297,9 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Tea magazine",
     "title": "Shou Puerh Culture in Hong Kong, by Chen Ganbang, Global Tea Hut, November 2017",
-    "author": "",
+    "author": "Chen Ganbang",
     "publishedDate": "2017",
-    "url": "https://globalteahut.org"
+    "url": "https://archive.globalteahut.org/article/988"
   },
   {
     "sourceId": "global-tea-hut-2017-12-p29",
@@ -480,6 +498,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2024-04-18",
     "url": "https://www.thepaper.cn/newsDetail_forward_27087177"
+  },
+  {
+    "sourceId": "mofcom-menghai-dayi-history",
+    "publisher": "Menghai Tea Factory, published by the Ministry of Commerce",
+    "publisherRoleLabel": "Factory history",
+    "title": "Menghai’s factory timeline",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/e95f006b56c0415abda6be7945679c23"
   },
   {
     "sourceId": "mofcom-three-cranes",
@@ -813,6 +840,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2025-11-14",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12660103/"
+  },
+  {
+    "sourceId": "yee-on-tea-company-history",
+    "publisher": "Yee On Tea Company",
+    "publisherRoleLabel": "Merchant, its own history",
+    "title": "Yee On’s cellar history",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://yeeonteaco.com/pages/about-us"
   },
   {
     "sourceId": "yiwu-tribute-tea-enwiki",

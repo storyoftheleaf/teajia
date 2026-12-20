@@ -4,6 +4,7 @@ import { entrySegments, type ComposedEntry, type ComposedParagraph } from '../..
 import { CHIP_KINDS, chipKindOf, depthOf, entryOpeners } from '../../../wisdom/reference/depths';
 import { LABEL_GAP, READING, SMALL_CAPS } from '../../shared/typeRoles';
 import { styleInGeneral } from '../../../wisdom/reference/noticeHeading';
+import { GENERATED_TEA_REFERENCE_REGISTRY } from '../../../wisdom/reference/wisdomData';
 
 /** What opens under each paragraph, once per claim across the entry, in reading order. */
 function useOpeners(entry: ComposedEntry, claims: readonly PublicClaim[]) {
@@ -41,6 +42,9 @@ const Paragraph: React.FC<{
         <div className="tea-openers">
           {openers.map(claim => {
             const open = claim.claimId === openId;
+            const cited = open && !claim.listingEligible && paragraph.opens?.includes(claim.claimId)
+              ? GENERATED_TEA_REFERENCE_REGISTRY.sources.filter(source => claim.sourceIds.includes(source.sourceId) && source.url.startsWith('https://'))
+              : [];
             return (
               <div key={claim.claimId} className="tea-opener" data-depth={depthOf(claim.sectionKey)} data-claim-id={claim.claimId}>
                 <button type="button" className="tea-opener__chip" aria-expanded={open} aria-controls={open ? noteId : undefined}
@@ -52,6 +56,17 @@ const Paragraph: React.FC<{
                 {open && (
                   <div id={noteId} className="tea-opener__body" data-claim-body={claim.claimId}>
                     <p className={`${READING} m-0 whitespace-pre-line text-tea-text-sec [overflow-wrap:anywhere]`}>{claim.text}</p>
+                    {cited.length > 0 && (
+                      <ul aria-label="Sources" className="m-0 flex list-none flex-wrap gap-x-4 p-0">
+                        {cited.map(source => (
+                          <li key={source.sourceId} className="min-w-0">
+                            <a href={source.url} target="_blank" rel="noreferrer" className="tap-target inline-flex items-center text-ui-12 text-tea-text-sec underline [overflow-wrap:anywhere]">
+                              {source.title}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                     <div className="tea-opener__foot">
                       <button type="button" className="tea-opener__close" onClick={() => { const id = claim.claimId; setOpen(undefined); requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-claim-id="${CSS.escape(id)}"] button`)?.focus()); }}>Close</button>
                     </div>

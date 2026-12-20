@@ -33,7 +33,7 @@ describe('wisdomNeeds', () => {
     // Published, so the shop's view sees it too.
     expect(find(wisdomNeeds(palace, publicOnly), 'grade')).toMatchObject({ covered: true, pageId: 'gong-ting' });
     // Its claims are for loose leaf only: a pressed "Gong Ting" cake gets no grade text.
-    const gongTing = GENERATED_CLAIMS.filter(claim => claim.pageId === 'gong-ting');
+    const gongTing = GENERATED_CLAIMS.filter(claim => claim.pageId === 'gong-ting' && claim.listingEligible);
     expect(gongTing.length).toBeGreaterThan(0);
     expect(gongTing.every(claim => appliesTo(claim.appliesWhen, listingFacts({ type: 'Shou Puer', form: 'Loose', grade: 'gong-ting' })))).toBe(true);
     expect(gongTing.some(claim => appliesTo(claim.appliesWhen, listingFacts({ type: 'Shou Puer', form: 'Cake', grade: 'gong-ting' })))).toBe(false);

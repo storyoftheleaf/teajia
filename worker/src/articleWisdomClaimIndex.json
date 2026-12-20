@@ -1632,6 +1632,17 @@
     ]
   },
   {
+    "id": "gong-ting:reference-samples-2004-history",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The researchers distinguished Gong Ting from Special Grade in their 2004 reference set, though both entries describe fine, evenly sized leaf."
+      }
+    ]
+  },
+  {
     "id": "gongjian:among-three-tips",
     "public": true,
     "withdrawn": false,
@@ -3702,6 +3713,17 @@
     ]
   },
   {
+    "id": "shen-xiang:chen-1992-tasting-history",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Chen Ganbang’s account describes a ginseng fragrance in examples of shou from 1992 after underground storage."
+      }
+    ]
+  },
+  {
     "id": "shen-xiang:definition",
     "public": true,
     "withdrawn": false,
@@ -4049,6 +4071,28 @@
       {
         "rev": 1,
         "text": "Ripe pu’er is pu’er whose leaf is fermented in a warm, damp pile before it is pressed or sold loose. The pile was developed to give, in weeks, the dark and mellow cup that Hong Kong and Guangdong drinkers knew from raw pu’er aged for years. So ripe pu’er is ready to drink soon after it is made, while raw pu’er skips the pile and is usually aged for years."
+      }
+    ]
+  },
+  {
+    "id": "shou:hong-kong-cellars-history",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The Flagstaff House Museum of Tea Ware describes ripe pu’er as a familiar accompaniment to dim sum. Yee On dates its founding to 1973 and describes keeping pu’er in its own Hong Kong cellars."
+      }
+    ]
+  },
+  {
+    "id": "shou:menghai-factory-timeline-history",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "The factory’s timeline dates its successful pile fermentation trials to 1973 and the development of 7572 to 1975."
       }
     ]
   },

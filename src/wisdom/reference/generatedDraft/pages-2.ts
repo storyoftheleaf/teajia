@@ -111,7 +111,9 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "宫廷",
     "parentId": "shou",
     "classOf": "shou",
-    "sourceIds": [],
+    "sourceIds": [
+      "food-science-puer-reference-grades-2008"
+    ],
     "sections": [
       {
         "key": "definition",
@@ -142,6 +144,13 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "other-names",
         "label": "Other names and other teas",
         "sourceIds": []
+      },
+      {
+        "key": "reference-samples-2004-history",
+        "label": "How two fine grades were compared",
+        "sourceIds": [
+          "food-science-puer-reference-grades-2008"
+        ]
       }
     ]
   },
@@ -933,44 +942,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Reading the tea’s name",
         "sourceIds": [
           "teajia-mahei-red"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "malaysian-returned-liu-bao",
-    "slug": "malaysian-returned-liu-bao",
-    "kind": "named_tea",
-    "label": "Malaysian Returned Liu Bao",
-    "visibility": "public",
-    "nativeName": "马来回流六堡茶",
-    "classOf": "liu-bao",
-    "sourceIds": [
-      "cns-malaysia-liubao-trade",
-      "guangxi-archives-liubao",
-      "teajia-malaysian-returned"
-    ],
-    "sections": [
-      {
-        "key": "returned",
-        "label": "Why the tea is called “returned”",
-        "sourceIds": [
-          "cns-malaysia-liubao-trade",
-          "teajia-malaysian-returned"
-        ]
-      },
-      {
-        "key": "river-trade",
-        "label": "The river route to Malaya",
-        "sourceIds": [
-          "guangxi-archives-liubao"
-        ]
-      },
-      {
-        "key": "tea-came-back",
-        "label": "How older tea found its way back",
-        "sourceIds": [
-          "cns-malaysia-liubao-trade"
         ]
       }
     ]

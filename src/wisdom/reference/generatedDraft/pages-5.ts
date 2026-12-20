@@ -5,6 +5,93 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "ya-an",
+    "slug": "ya-an",
+    "kind": "major_region",
+    "label": "Ya'an",
+    "visibility": "public",
+    "nativeName": "雅安",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Ya'an is",
+        "sourceIds": []
+      },
+      {
+        "key": "climate",
+        "label": "Why tea grows well in Ya'an",
+        "sourceIds": []
+      },
+      {
+        "key": "known-for",
+        "label": "The two teas Ya'an is known for",
+        "sourceIds": []
+      },
+      {
+        "key": "mengding-shan",
+        "label": "Mengding Shan",
+        "sourceIds": []
+      },
+      {
+        "key": "tibet-trade",
+        "label": "Ya'an and the road to Tibet",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "ya-bao",
+    "slug": "ya-bao",
+    "kind": "leaf_grade",
+    "label": "Ya Bao",
+    "visibility": "public",
+    "nativeName": "芽苞",
+    "classOf": "own",
+    "sourceIds": [
+      "camellia-purine-alkaloids-foods-2022"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Ya Bao is",
+        "sourceIds": []
+      },
+      {
+        "key": "how-made-and-sold",
+        "label": "Where it comes from and how it is made",
+        "sourceIds": []
+      },
+      {
+        "key": "which-plant",
+        "label": "Which plant it comes from",
+        "sourceIds": []
+      },
+      {
+        "key": "caffeine",
+        "label": "Caffeine",
+        "sourceIds": []
+      },
+      {
+        "key": "caffeine-why",
+        "label": "Caffeine in the bud and in the leaf",
+        "sourceIds": [
+          "camellia-purine-alkaloids-foods-2022"
+        ]
+      },
+      {
+        "key": "what-it-tells",
+        "label": "What the name does and does not tell you",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "yancha",
     "slug": "yancha",
     "kind": "tea_type",

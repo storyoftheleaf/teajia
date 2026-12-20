@@ -230,7 +230,7 @@ export const GENERATED_ENTRY_OPENERS: Readonly<Record<string, string>> = {
   "fc255a0a-e27d-4f0f-b36a-81c4331a3d3e": "Wisdom is a raw pu’er from Yunnan, sold loose rather than pressed.",
   "fc9ec2cd-cb1d-4607-9c8f-12f71752b69f": "This loose raw pu’er was picked in 1990 from wild tea trees on Bulang Mountain.",
   "fced6349-b0ee-4d75-b41b-68f4ca688bff": "Gaba High Mountain is a GABA oolong made in China in 2025.",
-  "fd0a7d2f-7218-48a2-82c9-08cfd185f58d": "Fine Leaf describes the small tips in this loose shou pu’er.",
+  "fd0a7d2f-7218-48a2-82c9-08cfd185f58d": "In Hong Kong, Pu’er was part of the dim sum table.",
   "fda7f05a-c754-41ff-b6ba-0c9afe5923a3": "An cha (安茶), or An tea, is one of the names sellers use for Liu An basket tea.",
   "fed37e7f-fb67-4422-a888-27f5cca1f022": "Inspiration is a raw pu’er from Yunnan, sold as loose leaf rather than pressed.",
   "ff4e1549-98ee-4498-be19-f80730c38ece": "A loose Yunnan white, made from the province's large leaf tea plants rather than the small and medium leaf bush cultivars of Fujian, where most white tea is still made.",

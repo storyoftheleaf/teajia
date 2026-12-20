@@ -1071,7 +1071,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "宫廷",
       "parentId": "shou",
       "classOf": "shou",
-      "sourceIds": [],
+      "sourceIds": [
+        "food-science-puer-reference-grades-2008"
+      ],
       "sections": [
         {
           "key": "definition",
@@ -1108,6 +1110,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "Other names and other teas",
           "text": "Gong Ting is also written Gongting and sold in English as Palace Grade. The older record of the word notes that it is also used for the finest bud and leaf of aged Taiwanese oolong, so the name is not limited to ripe pu’er. That oolong use rests on one record and has not been checked against other places.",
           "sourceIds": []
+        },
+        {
+          "key": "reference-samples-2004-history",
+          "label": "How two fine grades were compared",
+          "text": "The researchers distinguished Gong Ting from Special Grade in their 2004 reference set, though both entries describe fine, evenly sized leaf.",
+          "sourceIds": [
+            "food-science-puer-reference-grades-2008"
+          ]
         }
       ]
     },
@@ -2731,6 +2741,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "global-tea-hut-2017-11-p49"
           ]
+        },
+        {
+          "key": "chen-1992-tasting-history",
+          "label": "A taster’s 1992 shou example",
+          "text": "Chen Ganbang’s account describes a ginseng fragrance in examples of shou from 1992 after underground storage.",
+          "sourceIds": [
+            "global-tea-hut-2017-11-p49"
+          ]
         }
       ]
     },
@@ -2864,11 +2882,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "熟普洱",
       "parentId": "puer",
       "sourceIds": [
+        "flagstaff-puer-hong-kong-2022",
+        "mofcom-menghai-dayi-history",
         "pu-erh-microbiome-metabolites-2016",
         "pu-erh-pile-microbiome-2025",
         "pu-erh-pile-multiomics-2025",
         "two-ap-foods-review-2017",
-        "white2tea-ripe-puer"
+        "white2tea-ripe-puer",
+        "yee-on-tea-company-history"
       ],
       "sections": [
         {
@@ -2970,6 +2991,23 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "What people often notice in aged ripe pu’er",
           "text": "A smooth, deep cup with woody, date-like or medicinal notes, which the trade calls aged aroma.",
           "sourceIds": []
+        },
+        {
+          "key": "hong-kong-cellars-history",
+          "label": "Hong Kong tea houses and cellars",
+          "text": "The Flagstaff House Museum of Tea Ware describes ripe pu’er as a familiar accompaniment to dim sum. Yee On dates its founding to 1973 and describes keeping pu’er in its own Hong Kong cellars.",
+          "sourceIds": [
+            "flagstaff-puer-hong-kong-2022",
+            "yee-on-tea-company-history"
+          ]
+        },
+        {
+          "key": "menghai-factory-timeline-history",
+          "label": "Menghai’s factory timeline",
+          "text": "The factory’s timeline dates its successful pile fermentation trials to 1973 and the development of 7572 to 1975.",
+          "sourceIds": [
+            "mofcom-menghai-dayi-history"
+          ]
         }
       ]
     },
@@ -4299,6 +4337,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7751878/"
     },
     {
+      "sourceId": "flagstaff-puer-hong-kong-2022",
+      "publisher": "Flagstaff House Museum of Tea Ware",
+      "publisherRoleLabel": "Museum education publication",
+      "title": "Pu’er in Hong Kong (p. 4)",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://hk.art.museum/documents/tea-ware/exhibition/Exhibition/2021-teaware-by-hk-potters-education-pamphlet.pdf#page=4"
+    },
+    {
+      "sourceId": "food-science-puer-reference-grades-2008",
+      "publisher": "Food Science",
+      "publisherRoleLabel": "Original research",
+      "title": "Grading study (Table 3)",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://files.sciengine.com/pdfs/1002-6630/EE43945D7E3C46CDABEB8704AF8F233E.pdf#page=3"
+    },
+    {
       "sourceId": "global-tea-hut-2017-02-p3",
       "publisher": "Global Tea Hut",
       "publisherRoleLabel": "Tea magazine",
@@ -4348,9 +4404,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "publisher": "Global Tea Hut",
       "publisherRoleLabel": "Tea magazine",
       "title": "Shou Puerh Culture in Hong Kong, by Chen Ganbang, Global Tea Hut, November 2017",
-      "author": "",
+      "author": "Chen Ganbang",
       "publishedDate": "2017",
-      "url": "https://globalteahut.org"
+      "url": "https://archive.globalteahut.org/article/988"
     },
     {
       "sourceId": "global-tea-hut-2017-12-p29",
@@ -4468,6 +4524,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2024-04-18",
       "url": "https://www.thepaper.cn/newsDetail_forward_27087177"
+    },
+    {
+      "sourceId": "mofcom-menghai-dayi-history",
+      "publisher": "Menghai Tea Factory, published by the Ministry of Commerce",
+      "publisherRoleLabel": "Factory history",
+      "title": "Menghai’s factory timeline",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/e95f006b56c0415abda6be7945679c23"
     },
     {
       "sourceId": "mofcom-three-cranes",
@@ -4729,6 +4794,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "",
       "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
+    },
+    {
+      "sourceId": "yee-on-tea-company-history",
+      "publisher": "Yee On Tea Company",
+      "publisherRoleLabel": "Merchant, its own history",
+      "title": "Yee On’s cellar history",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://yeeonteaco.com/pages/about-us"
     },
     {
       "sourceId": "yiwu-tribute-tea-enwiki",

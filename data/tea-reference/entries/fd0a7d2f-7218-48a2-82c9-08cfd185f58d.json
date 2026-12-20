@@ -20,20 +20,37 @@
     "paragraphs": [
       {
         "layer": "place",
-        "label": "From Hong Kong to Guangzhou",
-        "text": "Fine Leaf describes the small tips in this loose shou pu’er. The supplier says a tea collector brought it from Hong Kong to Guangzhou, where it has been kept in dry storage."
+        "label": "From the tea houses to the cellars",
+        "text": "In Hong Kong, Pu’er was part of the dim sum table. There was a whole trade behind that cup: Yee On, a Hong Kong merchant founded in 1973, describes aging Pu’er in its own cellars. That’s a useful window into the city where our supplier’s account begins. He says a collector brought this lot from Hong Kong to Guangzhou and that it’s been kept dry since. We don’t know how it was stored before that.",
+        "opens": [
+          "shou:hong-kong-cellars-history"
+        ]
+      },
+      {
+        "layer": "age",
+        "label": "The early years of shou",
+        "text": "Menghai Tea Factory records successful pile fermentation trials in 1973 and the development of its 7572 ripe recipe in 1975. That puts the supplier’s ’70s dating in an interesting period for ripe Pu’er. We don’t have a dated sack or invoice tying this loose tea to those years or to any particular factory.",
+        "opens": [
+          "shou:menghai-factory-timeline-history"
+        ]
+      },
+      {
+        "layer": "grade",
+        "label": "What Fine Leaf means here",
+        "text": "A set of reference teas prepared in 2004 distinguished Gong Ting from Special Grade, even though both had fine, even leaf. The small tips are one of the things you can see for yourself in this tea. Fine Leaf describes what’s in front of us without assigning the lot a factory grade we can’t verify.",
+        "opens": [
+          "gong-ting:reference-samples-2004-history"
+        ]
       },
       {
         "layer": "type",
-        "label": "The making",
-        "text": "[Ripe pu’er](shou:definition) is fermented in a warm, damp [pile](shou:wet-piling). After the pile, the tea can be pressed or left loose, as it is here."
+        "label": "What tasters mean by 參香",
+        "text": "Shēnxiāng is a fragrance that recalls ginseng root. Hong Kong tea writer Chen Ganbang describes finding it in 1992 shou cakes that had been kept underground. His account is a good reminder that the same note can turn up in teas with different storage stories. It gives us a way to talk about what’s in the cup, not a way to date it.",
+        "opens": [
+          "shen-xiang:chen-1992-tasting-history"
+        ]
       }
     ],
-    "notice": {
-      "layer": "notice",
-      "styleName": "ripe pu’er",
-      "text": "A smooth, sweet cup with earthy or woody notes."
-    },
     "missing": [
       "A Wisdom entry for its place, or a more specific origin",
       "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
@@ -44,19 +61,23 @@
   },
   "claimUses": [
     {
-      "claimId": "shou:definition",
+      "claimId": "shou:hong-kong-cellars-history",
       "rev": 1
     },
     {
-      "claimId": "shou:wet-piling",
-      "rev": 2
+      "claimId": "shou:menghai-factory-timeline-history",
+      "rev": 1
     },
     {
-      "claimId": "shou:common-impressions",
+      "claimId": "gong-ting:reference-samples-2004-history",
+      "rev": 1
+    },
+    {
+      "claimId": "shen-xiang:chen-1992-tasting-history",
       "rev": 1
     }
   ],
   "problems": [],
   "unsupported": [],
-  "approvedAt": "2026-12-20T08:09:43.190Z"
+  "approvedAt": "2026-12-20T08:34:57.453Z"
 }
