@@ -7494,50 +7494,10 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
    it (the page header) stays put. */
 .page-bleed > * { --main-pad-x: 0px; }
 
-/* Fine Leaf’s folio: the photographs keep their own full row, and the
-   three tasting actions stay with the aroma rather than with the photos. */
-.tea-product-strip[data-photos-only] {
-  --strip-cell: calc(var(--space-12) + var(--space-8) + var(--space-2));
-  display: block; min-inline-size: 0; margin: var(--space-4) var(--tea-page-gutter) 0;
-  border: var(--border-w) solid var(--tea-keyline);
-}
-.tea-product-strip[data-photos-only] .tea-product-strip__photos { overflow-x: auto; }
-.tea-product-strip[data-photos-only] .alcove-page-lead__side { display: flex; flex-wrap: nowrap; gap: 0; }
-.tea-product-strip[data-photos-only] :is(.alcove-page-lead__thumb, .product-photo-add.btn-secondary) {
-  position: relative; flex: 0 0 var(--strip-cell); inline-size: var(--strip-cell); block-size: var(--strip-cell);
-  min-inline-size: 0; padding: 0; border: 0; border-inline-end: var(--border-w) solid var(--tea-keyline); border-radius: 0;
-}
-.tea-product-strip[data-photos-only] .product-photo-add__words { display: none; }
-.tea-product-strip[data-photos-only] .product-photo-add__tile { display: flex; }
-.tea-facts--row[data-figure-actions] .tea-facts__top { grid-template-columns: minmax(0, 1fr); }
-.tea-facts__with-tea { min-inline-size: 0; display: grid; align-content: center; }
-.tea-facts__with-tea > p {
-  margin: 0; font-family: var(--font-sans); font-size: var(--fs-ui-10);
-  letter-spacing: 0.18em; text-transform: uppercase; color: var(--tea-gold);
-}
-.tea-facts--row .tea-facts__with-tea .tea-cup {
-  display: contents;
-}
-.tea-facts--row .tea-facts__with-tea .tea-cup__actions {
-  display: flex; flex-wrap: wrap; grid-column: 1; grid-row: 2;
-  column-gap: var(--space-4); justify-content: space-between;
-  margin: 0; padding: var(--space-2) 0; border: 0;
-  border-block-end: var(--border-w) solid var(--tea-keyline);
-}
-.tea-facts--row .tea-facts__with-tea .tea-cup__actions > * { padding-inline: 0; }
 .tea-notes__guests > :has([data-framed-byline]) { inline-size: 100%; }
 [data-framed-byline] {
   inline-size: fit-content; max-inline-size: 100%; margin-inline-start: auto;
   padding-inline: var(--space-2); border: var(--border-w) solid var(--tea-keyline);
-}
-@media (min-width: 64rem) {
-  .tea-product-strip[data-photos-only] { margin-inline: 0; }
-  .tea-product-strip[data-photos-only] .alcove-page-lead__side > .alcove-page-lead__thumb { flex-grow: 1; }
-  .tea-facts--row[data-figure-actions] .tea-facts__top {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: var(--space-6);
-  }
-  .tea-facts--row[data-figure-actions] :is(.tea-facts__head, .tea-facts__figures) { grid-column: 1; }
-  .tea-facts--row[data-figure-actions] .tea-facts__with-tea { grid-column: 2; grid-row: 1 / span 2; margin-inline-end: var(--space-3); }
 }
 
 /* In between (64rem to 75rem, Adrian's pick 2026-12-20): the same ledger, narrower, closer to the reading;
