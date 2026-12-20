@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { api } from '../../lib/api';
 import { buildPublicProductHref, DEFAULT_PUBLIC_STORE_SLUG } from '../../lib/publicProductNavigation';
 import type { DbArticle } from '../../types';
@@ -28,12 +28,13 @@ export function normalizeArticleTeaReferences(rows: unknown): ArticleTeaReferenc
   return references;
 }
 
-function productDestination(href: string) {
+export function articleTeaDestination(href: string) {
   try {
     const url = new URL(href, window.location.origin);
     if (url.origin !== window.location.origin && !['https://teajia.com', 'https://www.teajia.com'].includes(url.origin)) return null;
     const match = url.pathname.match(/^\/shop\/product\/([^/]+)\/?$/);
     return match ? {
+      path: url.pathname + url.search + url.hash,
       address: decodeURIComponent(match[1]),
       store: url.searchParams.get('store')?.trim() || DEFAULT_PUBLIC_STORE_SLUG,
     } : null;
@@ -42,27 +43,40 @@ function productDestination(href: string) {
   }
 }
 
-export function useArticleTeaReferences(article?: DbArticle, omitInlineTeas = false) {
-  const { data } = useQuery({
-    queryKey: ['public-xref', 'article-products', article?.id],
-    queryFn: () => api.publicXref.articles(article!.id),
+export function useArticleTeaReferences(article: DbArticle | undefined, {
+  verifiedAt, omitInlineTeas = false,
+}: { verifiedAt?: number; omitInlineTeas?: boolean }) {
+  const { data, isPlaceholderData } = useQuery({
+    // An unchanged article can still lose a linked tea between checks. Only
+    // reuse the reference list accepted for this verification of the article.
+    queryKey: ['public-xref', 'article-products', article?.id, verifiedAt],
+    queryFn: ({ signal }) => api.publicXref.articles(article!.id, signal),
     enabled: article?.status === 'published' && !!article.id,
-    staleTime: 5 * 60 * 1000,
+    networkMode: 'always',
+    refetchOnReconnect: false,
+    retry: false,
+    gcTime: 0,
+    placeholderData: keepPreviousData,
   });
 
-  return useMemo(() => {
+  const references = useMemo(() => {
     if (article?.status !== 'published') return [];
     const references = normalizeArticleTeaReferences(data);
     if (!omitInlineTeas) return references;
     const inline = article.blocks.flatMap(block => {
-      const destination = block.type === 'product_link' ? productDestination(block.href) : null;
+      const destination = block.type === 'product_link' ? articleTeaDestination(block.href) : null;
       return destination ? [destination] : [];
     });
     if (inline.length === 0) return references;
     return references.filter(reference => {
-      const destination = productDestination(reference.href);
+      const destination = articleTeaDestination(reference.href);
       return !destination || !inline.some(link =>
         link.store === destination.store && (link.address === destination.address || link.address === reference.id));
     });
   }, [article, data, omitInlineTeas]);
+  // Until this request settles, the previous list can reserve its space, but
+  // its tea names and destinations aren't part of the current reading view.
+  return isPlaceholderData
+    ? { references: [], checkingCount: references.length }
+    : { references, checkingCount: 0 };
 }

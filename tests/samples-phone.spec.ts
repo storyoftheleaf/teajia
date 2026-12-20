@@ -64,6 +64,34 @@ test.describe('Samples on the phone', () => {
     await shot(page, 'list');
   });
 
+  for (const width of [320, 390]) {
+    test(`the Samples view keeps missing group weights separate from a measured zero at ${width}px`, async ({ page, context, baseURL }) => {
+      await page.setViewportSize({ width, height: 820 });
+      await context.route('**/*', route => new URL(route.request().url()).origin === new URL(baseURL!).origin
+        ? route.continue() : route.abort());
+      const sample = (id: string, vendor: string, grams: number | null) => ({
+        entry: { id, name: 'Fixture ' + id, type: 'White', vendor_name: vendor, vendor_id: vendor },
+        stock_grams: 0, sample_grams: grams,
+        samples: [{ id: id + '-portion', name: '', grams, status: 'received', compass_entry_id: id }],
+      });
+      await page.route('**/api/curate/holdings**', route => fulfillHoldings(route, [
+        sample('measured', 'Mixed fixture supplier', 8.25),
+        sample('unweighed', 'Mixed fixture supplier', null),
+        sample('all unknown', 'Unweighed fixture supplier', null),
+        sample('measured zero', 'Measured fixture supplier', 0),
+      ]));
+      await openSamples(page);
+      const list = page.getByTestId('samples-phone');
+      await expect(list.getByRole('region', { name: 'Mixed fixture supplier', exact: true }))
+        .toContainText('2 samples · weight not recorded');
+      await expect(list.getByRole('region', { name: 'Unweighed fixture supplier', exact: true }))
+        .toContainText('1 sample · weight not recorded');
+      await expect(list.getByRole('region', { name: 'Measured fixture supplier', exact: true }))
+        .toContainText('1 sample · 0 g');
+      expect(await list.evaluate(element => element.scrollWidth - element.clientWidth)).toBeLessThanOrEqual(1);
+    });
+  }
+
   test('a reload keeps the Samples view: the list follows the menu, not just its label', async ({ page }) => {
     await openSamples(page);
     await expect(page.getByTestId('sample-decide-row')).toHaveCount(2);
@@ -185,6 +213,7 @@ test.describe('Samples on the laptop', () => {
     await page.getByRole('combobox', { name: 'Show teas' }).selectOption({ label: 'Samples' });
     // One list: no separate "Curate samples" block, and the columns say what a sample holds.
     await expect(page.getByText('Curate samples')).toHaveCount(0);
+    await page.getByRole('button', { name: 'Expand Boyuan Tea Shop', exact: true }).click();
     await expect(page.getByRole('columnheader', { name: /Quote/ })).toBeVisible();
     await expect(page.getByRole('columnheader', { name: /Cost\/g/ })).toBeVisible();
     const rows = page.locator('tr[data-sample]');
@@ -203,8 +232,9 @@ test.describe('Samples on the laptop', () => {
     await expect(aged).toContainText('Yunnan');
     // 900 Yuan for 357 g at 7.2 Yuan a dollar is $0.35 a gram.
     await expect(aged).toContainText('0.35');
-    // No house name yet: a thin "Unnamed", typed in place.
-    await expect(aged.getByRole('button', { name: 'House name for 1958 Aged Raw' })).toHaveText('Unnamed');
+    // Hovering a row without a house name reveals the inline naming action.
+    await aged.hover();
+    await expect(aged.getByRole('button', { name: 'House name for 1958 Aged Raw' })).toHaveText('add a name');
     await expect(page.getByText(/0 items/i)).toHaveCount(0);
     await shot(page, 'laptop');
     await aged.getByRole('button', { name: 'Open 1958 Aged Raw editor' }).click();

@@ -32,6 +32,24 @@ describe('shipping quote save notifications',()=>{
   expect(f.db.sqlite.prepare("SELECT stock_grams FROM products WHERE id='tea'").get()!.stock_grams).toBe(stock);
  });
  it('does not resend unchanged quotes, but a revised quote creates its own request',async()=>{const f=await fixture();await f.quote(8);await f.quote(8);expect(f.messages).toHaveLength(1);await f.quote(9);expect(f.messages).toHaveLength(2);expect(f.db.sqlite.prepare('SELECT shipping_quote_revision FROM invoices WHERE id=?').get(f.id)!.shipping_quote_revision).toBe(2);});
+ it('does not send a stale quote or resend a quote that already committed', async () => {
+  const f = await fixture();
+  const path = '/api/invoices/' + f.id;
+  const change = (amount: number, revision: number) => f.request(path, {
+   shipping_cost_usd: amount, expected_shipping_quote_revision: revision,
+  }, true, 'PUT');
+  expect((await change(8, 0)).status).toBe(200);
+  expect((await change(8, 0)).status).toBe(200);
+  const stale = await change(10, 0);
+  expect(stale.status).toBe(409);
+  expect(await stale.json()).toMatchObject({ code: 'shipping_quote_changed' });
+  expect((await f.request(path, { tracking_number: 'FIXTURE-SHIP' }, true, 'PUT')).status).toBe(200);
+  expect(f.messages).toHaveLength(1);
+  expect(f.db.sqlite.prepare('SELECT shipping_cost_usd, shipping_quote_revision, tracking_number FROM invoices WHERE id = ?').get(f.id))
+   .toEqual({ shipping_cost_usd: 8, shipping_quote_revision: 1, tracking_number: 'FIXTURE-SHIP' });
+  expect((await change(10, 1)).status).toBe(200);
+  expect(f.messages).toHaveLength(2);
+ });
  it('prefers consented WhatsApp and explicitly holds unsent messages when its setup is missing',async()=>{const f=await fixture('+14155550123',true);await f.quote(8);expect(f.messages).toHaveLength(0);expect(await(await f.request('/api/invoices/'+f.id+'/shipping-notification',undefined,true)).json()).toMatchObject({state:'config_required',channel:'whatsapp',code:'whatsapp_setup_required'});});
  it('recovers a stale unavailable approval and sends the waiting quote once after approval', async () => {
   const f = await fixture('+14155550123', true);

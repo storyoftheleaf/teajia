@@ -144,6 +144,22 @@ function stockMovements(db: SqliteD1, invoiceId: string) {
 }
 
 describe('website order lifecycle', () => {
+  it('links a paid guest only to the invoice seller’s still-public tea', async () => {
+    const { db, trackingPath } = await seedPaidOrder();
+    const readLine = async () => {
+      const response = await buyerRequest(db, trackingPath);
+      expect(response.status).toBe(200);
+      return (await response.json() as any).invoice_items[0];
+    };
+    db.sqlite.exec("UPDATE products SET status='Sold Out', stock_grams=0 WHERE id='tea-a'");
+    const sold = await readLine();
+    expect(sold).toMatchObject({ product_id: 'tea-a', public_store_slug: 'teajia-bali' });
+    db.sqlite.exec("UPDATE products SET shown_in_shop=0 WHERE id='tea-a'");
+    expect(await readLine()).toEqual({ ...sold, public_store_slug: null });
+    db.sqlite.exec("UPDATE products SET shown_in_shop=1 WHERE id='tea-a'; UPDATE accounts SET public_enabled=0 WHERE id='shop-a'");
+    expect(await readLine()).toEqual({ ...sold, public_store_slug: null });
+  });
+
   it.each(['Bali', 'US'])('takes tea payment before the %s shipping quote, then charges shipping without another stock deduction', async destination => {
     const db = seed('migrations');
     const body = orderPayload('shop-a', 'later@example.test', destination === 'US' ? { delivery_country: 'US' } : {});

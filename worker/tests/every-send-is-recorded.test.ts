@@ -95,6 +95,33 @@ describe('an invoice is recorded', () => {
     expect(record!.opens.times).toBe(1);
   });
 
+  it('separates the named seller and payout recipient from the buyer and preserves old open totals', async () => {
+    const db = seed();
+    const token = '5'.repeat(32);
+    db.sqlite.exec(`
+      INSERT INTO users (id, email, name, password_hash, role, session_version) VALUES
+        ('payee', 'payee@test.dev', 'Payee', 'x', 'user', 0), ('face', 'face@test.dev', 'Face', 'x', 'user', 0);
+      UPDATE invoices SET sold_by_user_id = 'daniel', payment_recipient_user_id = 'payee' WHERE id = 'inv';
+      INSERT INTO contributors (id, account_id, display_name, user_id, is_published)
+        VALUES ('face', 'shop', 'Face', 'face', 1);
+      INSERT INTO payment_share_links (id, account_id, contributor_id, invoice_id, token, open_count, last_opened_at)
+        VALUES ('share', 'shop', 'face', 'inv', '${token}', 3, '2026-11-24 09:00:00');
+    `);
+    for (const userId of ['daniel', 'payee', 'face', 'owner', 'tia']) {
+      const jwt = await signedToken(SECRET, { sub: userId, email: `${userId}@test.dev`, role: 'user' });
+      const headers = { Authorization: `Bearer ${jwt}` };
+      const access = await worker.fetch(new Request(`https://app.test/api/public/people/face/pay-access?t=${token}`, { headers }), env(db), {} as never);
+      expect(access.status).toBe(200);
+      expect(await access.json()).toMatchObject({ invoice: { yours_to_send: userId !== 'tia' } });
+      expect((await post(db, '/api/public/link-tea-opened', { kind: 'invoice', t: token, tea: 'liu-bao' }, userId)).status).toBe(200);
+    }
+    const record = await invoiceSendRecord({ DB: db } as never, 'shop', 'inv');
+    expect(record?.opens).toMatchObject({ times: 1, by_you: 4, signed_in: ['Tia'], counted_before: { times: 3, last_at: '2026-11-24 09:00:00' } });
+    expect(record?.teas[0].times_opened).toBe(1);
+    const [summary] = await listSends({ DB: db } as never, 'shop', { kind: 'invoice' });
+    expect(summary).toMatchObject({ opened_times: 1, teas_opened: 1, counted_before: 3 });
+  });
+
   it('lists every send, newest first, with past sends included', async () => {
     const db = seed();
     const sends = await listSends({ DB: db } as never, 'shop');

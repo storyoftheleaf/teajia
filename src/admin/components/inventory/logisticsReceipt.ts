@@ -1,5 +1,9 @@
 import { api } from '../../../lib/api';
 import type { LogisticsReceiveInput, LogisticsShipmentLine } from '../../../lib/logisticsTypes';
+export function studioReceiptStorageKey(accountId: string | null, shipmentId: string) {
+  return `teajia:studio-receive:${accountId}:${shipmentId}`;
+}
+
 export function readReceiveIntent(key: string): LogisticsReceiveInput | null {
   try {
     const input = JSON.parse(sessionStorage.getItem(key) || 'null');

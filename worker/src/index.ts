@@ -28,6 +28,7 @@ import { teaRequestRoutes } from './teaRequests';
 import { mayAskAgainSql, seatAskAgainRoutes } from './seatAskAgain';
 import { seatKeepRoutes } from './seatKeep';
 import { mySeatsRoutes } from './mySeats';
+import { readMySitTeaRecord } from './mySitTeaRecord';
 import { myNeedsYouRoutes } from './myNeedsYou';
 import { pushDeviceRoutes } from './pushDevices';
 import { appSignInDone, appSignInError, appSignInReturn, exchangeAppSignIn, readAppSignIn } from './appSignIn';
@@ -65,6 +66,7 @@ import { signedWayPhotoUrl, signWayGuide, SIT_HOLDER, WAY_HOST, WAY_MEDIA_ORIGIN
 import { MAX_WAY_FILM_BYTES, WAY_FILM_KEY, wayFilmExtension, wayFilmRange, wayFilmRefusal } from './wayFilm';
 import { guestLinkSessions, withoutForeignGuestLinks, type GuestLinkCaller } from './guestLinkHolders';
 import { createHostedTable, tableInstant, tableSlug, tableWallTime, type HostedTableDoor } from './hostTable';
+import { changeGuestPlusOne } from './guestPlusOne';
 import { readGatheringTiming, setGatheringTiming } from './gatheringTiming';
 import { answerPourInvite, bringTea, dropTea, invitePourer, listPourers, offerTea, publicPourers, readMyPourings, readPourInvite, withdrawPourer } from './gatheringPourers';
 import { changeHostedTable, hostTableGuests, markWhoCame, addGuestWhoCame, ownHostedTable, readTableChange, reviewHostedTableGuestBook, sayNoToGuest, SEAT_OF_A_GUEST_STILL_COMING, seatsTaken, seatsTakenSql, waitingGuest, type OwnHostedTable } from './hostTableGuests';
@@ -96,7 +98,7 @@ import { shippingNotificationReadiness, prepareShippingNotificationTarget, build
 import { paypalLiveRoutes, paypalLiveEnabled, verifyPayPalLiveWebhook, paypalUSShipping, type PayPalLiveEnv } from './paypalLive';
 import { formatUsShippingAddress, validateUsShippingAddress } from '../../src/lib/usShippingAddress';
 import { paypalSandboxRoutes, paypalSandboxEnabled, type PayPalSandboxEnv } from './paypalSandbox';
-import { listPrivateSessionReflections, readPrivateSessionReflection, writePrivateSessionReflection } from './privateSessionReflections';
+import { privateSessionReflectionArchive, readPrivateSessionReflection, writePrivateSessionReflection } from './privateSessionReflections';
 import { claimReceivedCard, listReceivedCards } from './memberReceivedCards';
 import { sessionVerdictFor, sharedSessionVerdict } from './sessionVerdictProjection';
 import { compassEntryForViewer, keepGiverCompassScores } from './compassScores';
@@ -141,7 +143,7 @@ import {
   setCurateImportJourney, updateCurateImportGroup, updateCurateImportItem, uploadCurateImportEvidence, curateImportChat,
   type CurateImportContext,
 } from './curateImports';
-import { prepareCompassSampleWrite, prepareSampleLifecycleSync, compassStateForSample } from './curateSampleBridge';
+import { prepareCompassSampleWrite, prepareSampleLifecycleSync, compassStateForSample, measureSourceReceiptPortion } from './curateSampleBridge';
 import { receiptProductDetails } from './curateReceiptProduct';
 import { COMPASS_COLUMNS, decodeCompassWrite as decodeCompassWriteCodec, type CompassColumn } from './compassCodec';
 import { compassFieldPatch, readCompassFieldHints } from './compassFieldPatch';
@@ -657,9 +659,14 @@ async function maybeIssueRefreshedToken(
 
   // Refresh memberships from the DB so the new token also picks up any
   // account changes (adds/removals) that happened since the last login.
-  const memberships = await loadMemberships(env, claims.sub);
-  const activeAccountId = claims.active_account_id
-    || await resolveInitialAccountId(env, claims.platform_role ?? null, memberships);
+  let memberships: AccountMembership[];
+  let activeAccountId: string | null;
+  try {
+    memberships = await loadMemberships(env, claims.sub, true);
+    activeAccountId = await resolveSessionAccountId(env, claims, claims.platform_role ?? null, memberships);
+  } catch {
+    return null; // A profile read can still succeed without issuing a new token.
+  }
 
   return createToken(env.JWT_SECRET, {
     sub: claims.sub,
@@ -787,6 +794,23 @@ export async function resolveInitialAccountId(
   const accountId = account?.id as string | undefined;
   if (!accountId) throw new Error('Active platform account unavailable');
   return accountId;
+}
+
+/** Keep an explicit selection only if the refreshed session can still use it. */
+async function resolveSessionAccountId(
+  env: Env,
+  claims: TokenClaims,
+  platformRole: PlatformRole,
+  memberships: AccountMembership[],
+): Promise<string | null> {
+  const current = claims.active_account_id;
+  if (current && memberships.some(membership => membership.account_id === current)) return current;
+  if (current && (platformRole === 'platform_owner' || platformRole === 'platform_admin')) {
+    const account = await env.DB.prepare(`SELECT status FROM accounts WHERE id = ? AND ${personalInventoryAccessSql}`)
+      .bind(current, claims.sub).first();
+    if (account && account.status !== 'suspended') return current;
+  }
+  return resolveInitialAccountId(env, platformRole, memberships);
 }
 
 // Resolve the bundle set for a single membership row given role, account kind,
@@ -930,7 +954,7 @@ async function getActiveAccount(
     try {
       const acct = await env.DB.prepare(`SELECT status FROM accounts WHERE id = ? AND ${personalInventoryAccessSql}`)
         .bind(requested, claims.sub).first();
-      if (!acct) return { error: restError(403, 'Account access denied', 'account_access_denied') };
+      if (!acct) return { error: restError(403, 'Account access denied', 'account_access_denied', { account_id: requested }) };
       if (acct.status === 'suspended') {
         return { error: restError(403, 'This account has been suspended. Reactivate via the platform admin panel.', 'account_suspended') };
       }
@@ -990,7 +1014,7 @@ async function getActiveAccount(
   }
 
   if (!membership) {
-    return { error: restError(403, 'Account access denied', 'account_access_denied') };
+    return { error: restError(403, 'Account access denied', 'account_access_denied', { account_id: requested }) };
   }
 
   // Block access to suspended accounts (platform roles bypass this earlier).
@@ -1088,7 +1112,7 @@ async function requireBundle(
   const ctx = await getActiveAccount(request, env);
   if ('error' in ctx) return ctx;
   if (ctx.bundles.includes(bundle)) return ctx;
-  return { error: restError(403, 'Insufficient bundle for this action', 'insufficient_bundle', { required_bundle: bundle }) };
+  return { error: restError(403, 'Insufficient bundle for this action', 'insufficient_bundle', { account_id: ctx.accountId, required_bundle: bundle }) };
 }
 
 /**
@@ -1467,10 +1491,11 @@ async function mintProductSlug(
   // Slugs are unique across the whole table (one address space for the site),
   // so this deliberately does NOT filter by account. One round trip fetches
   // every address already sharing this stem.
-  const likePattern = `${base}-%`;
+  // Generated slugs use ASCII. The range from '-' to the next character '.'
+  // matches that prefix without SQLite's limit on the length of a LIKE pattern.
   const { results } = await env.DB.prepare(
-    "SELECT slug FROM products WHERE slug = ? OR slug LIKE ?"
-  ).bind(base, likePattern).all();
+    'SELECT slug FROM products WHERE slug = ? OR (slug >= ? AND slug < ?)'
+  ).bind(base, `${base}-`, `${base}.`).all();
   const taken = new Set((results as { slug: string | null }[]).map(r => r.slug).filter(Boolean) as string[]);
   // A bulk import batches its INSERTs, so rows in the same batch must not be
   // handed the same address before any of them reach the database.
@@ -2282,10 +2307,15 @@ const handleRefreshToken: Handler = async (request, env) => {
     return restError(401, 'Unauthorized', 'auth_session_invalid');
   }
 
-  const memberships = await loadMemberships(env, claims.sub);
   const platformRole = (user.platform_role as PlatformRole) ?? null;
-  const activeAccountId = claims.active_account_id
-    || await resolveInitialAccountId(env, platformRole, memberships);
+  let memberships: AccountMembership[];
+  let activeAccountId: string | null;
+  try {
+    memberships = await loadMemberships(env, claims.sub, true);
+    activeAccountId = await resolveSessionAccountId(env, claims, platformRole, memberships);
+  } catch {
+    return restError(503, 'Membership dependency unavailable', 'auth_dependency_unavailable', { dependency: 'memberships' });
+  }
 
   const newToken = await createToken(env.JWT_SECRET, {
     sub: claims.sub,
@@ -4491,7 +4521,7 @@ function salesError(error: unknown): Response {
   return restError(503, 'Sales dependency unavailable', 'sales_dependency_unavailable');
 }
 
-async function invoiceSellerAuthorizationContext(env: Env, accountId: string, invoice: Record<string, any>) {
+export async function invoiceSellerAuthorizationContext(env: Env, accountId: string, invoice: Record<string, any>) {
   const sellerUserId = String(invoice.sold_by_user_id || '');
   if (!sellerUserId) throw new SalesInvariantError(409, 'invoice_seller_snapshot_missing');
   try {
@@ -4595,8 +4625,8 @@ const handleCreateSalesGrant: Handler = async (request, env) => {
       env.DB.prepare(
         `UPDATE sales_grants SET revoked_at=COALESCE(revoked_at,datetime('now')),updated_at=datetime('now')
          WHERE account_id=? AND product_id=? AND seller_user_id=? AND revoked_at IS NULL
-           AND (starts_at IS NULL OR starts_at<=datetime('now'))
-           AND (expires_at IS NULL OR expires_at>datetime('now'))`
+           AND (starts_at IS NULL OR julianday(starts_at)<=julianday('now'))
+           AND (expires_at IS NULL OR julianday(expires_at)>julianday('now'))`
       ).bind(ctx.accountId, body.product_id, body.seller_user_id),
       env.DB.prepare(
       `INSERT INTO sales_grants
@@ -4617,16 +4647,18 @@ const handleUpdateSalesGrant: Handler = async (request, env, params) => {
     const current = await env.DB.prepare('SELECT * FROM sales_grants WHERE id=? AND account_id=?').bind(params.id, ctx.accountId).first() as Record<string, any> | null;
     if (!current) throw new SalesInvariantError(404, 'grant_not_found');
     await salesGrantWriteAuthority(env, ctx, current.product_id);
+    if (current.revoked_at) return restError(409, 'This sales permission was revoked.', 'grant_revoked');
     const body = await request.json() as Record<string, any>;
     if (body.seller_user_id != null) await assertSellRecipient(env, ctx.accountId, String(body.seller_user_id));
     const merged = { ...current, ...body };
     const terms = grantWriteBody(merged);
-    await env.DB.prepare(
+    const updated = await env.DB.prepare(
       `UPDATE sales_grants SET seller_user_id=?,price_floor=?,owner_share_type=?,owner_share_value=?,quantity_limit=?,starts_at=?,expires_at=?,updated_at=datetime('now')
-       WHERE id=? AND account_id=?`
+       WHERE id=? AND account_id=? AND revoked_at IS NULL RETURNING *`
     ).bind(merged.seller_user_id, terms.priceFloor, terms.shareType, terms.shareValue, terms.quantityLimit,
-      merged.starts_at ?? null, merged.expires_at ?? null, params.id, ctx.accountId).run();
-    return json(await env.DB.prepare('SELECT * FROM sales_grants WHERE id=? AND account_id=?').bind(params.id, ctx.accountId).first());
+      merged.starts_at ?? null, merged.expires_at ?? null, params.id, ctx.accountId).first();
+    if (!updated) return restError(409, 'This sales permission was revoked.', 'grant_revoked');
+    return json(updated);
   } catch (error) { return salesError(error); }
 };
 
@@ -4637,7 +4669,7 @@ const handleRevokeSalesGrant: Handler = async (request, env, params) => {
     const current = await env.DB.prepare('SELECT * FROM sales_grants WHERE id=? AND account_id=?').bind(params.id, ctx.accountId).first() as Record<string, any> | null;
     if (!current) throw new SalesInvariantError(404, 'grant_not_found');
     await salesGrantWriteAuthority(env, ctx, current.product_id);
-    await env.DB.prepare("UPDATE sales_grants SET revoked_at=COALESCE(revoked_at,datetime('now')),updated_at=datetime('now') WHERE id=? AND account_id=?")
+    await env.DB.prepare("UPDATE sales_grants SET revoked_at=datetime('now'),updated_at=datetime('now') WHERE id=? AND account_id=? AND revoked_at IS NULL")
       .bind(params.id, ctx.accountId).run();
     return json({ success: true });
   } catch (error) { return salesError(error); }
@@ -4660,8 +4692,8 @@ const handleGetEligibleSalesProducts: Handler = async (request, env) => {
        LEFT JOIN sales_grants sg ON sg.id=(
          SELECT winner.id FROM sales_grants winner
          WHERE winner.account_id=p.account_id AND winner.product_id=p.id AND winner.seller_user_id=?
-           AND winner.revoked_at IS NULL AND (winner.starts_at IS NULL OR winner.starts_at<=datetime('now'))
-           AND (winner.expires_at IS NULL OR winner.expires_at>datetime('now'))
+           AND winner.revoked_at IS NULL AND (winner.starts_at IS NULL OR julianday(winner.starts_at)<=julianday('now'))
+           AND (winner.expires_at IS NULL OR julianday(winner.expires_at)>julianday('now'))
          ORDER BY winner.created_at DESC,winner.id DESC LIMIT 1
        )
        WHERE p.account_id=? AND p.status='Active'
@@ -5569,6 +5601,36 @@ function readPaymentInput(body: Record<string, unknown>): PaymentInputFields | {
   };
 }
 
+interface PriorInvoicePaymentRequest {
+  id: string;
+  amount_usd: number;
+  amount_original: number | null;
+  currency: string | null;
+  method_label: string | null;
+  reference: string | null;
+  note: string | null;
+  claimed_by: string;
+}
+
+function loadInvoicePaymentRequest(env: Env, invoice: LedgerInvoice, requestId: string) {
+  return env.DB.prepare(
+    `SELECT id,amount_usd,amount_original,currency,method_label,reference,note,claimed_by
+       FROM invoice_payments WHERE account_id=? AND invoice_id=? AND request_id=?`
+  ).bind(invoice.account_id, invoice.id, requestId).first<PriorInvoicePaymentRequest>();
+}
+
+function paymentRequestMatches(
+  prior: PriorInvoicePaymentRequest, fields: PaymentInputFields, amount: number | null, claimedBy: 'customer' | 'operator',
+) {
+  return prior.claimed_by === claimedBy
+    && (amount == null || Number(prior.amount_usd) === amount)
+    && prior.amount_original === fields.amountOriginal
+    && prior.currency === fields.currency
+    && prior.method_label === fields.methodLabel
+    && prior.reference === fields.reference
+    && prior.note === fields.note;
+}
+
 async function insertInvoicePayment(env: Env, args: {
   invoice: LedgerInvoice;
   fields: PaymentInputFields;
@@ -5597,18 +5659,9 @@ async function insertInvoicePayment(env: Env, args: {
   ).run();
   if (Number(written.meta?.changes || 0) > 0) return { id, inserted: true };
   if (args.requestId) {
-    const prior = await env.DB.prepare(
-      `SELECT id,amount_usd,amount_original,currency,method_label,reference,note
-       FROM invoice_payments WHERE account_id=? AND invoice_id=? AND request_id=?`
-    ).bind(args.invoice.account_id, args.invoice.id, args.requestId).first() as Record<string, any> | null;
+    const prior = await loadInvoicePaymentRequest(env, args.invoice, args.requestId);
     if (prior) {
-      const same = Number(prior.amount_usd) === args.amount
-        && (prior.amount_original ?? null) === (args.fields.amountOriginal ?? null)
-        && (prior.currency ?? null) === (args.fields.currency ?? null)
-        && (prior.method_label ?? null) === (args.fields.methodLabel ?? null)
-        && (prior.reference ?? null) === (args.fields.reference ?? null)
-        && (prior.note ?? null) === (args.fields.note ?? null);
-      if (!same) throw new Error('payment_request_conflict');
+      if (!paymentRequestMatches(prior, args.fields, args.amount, args.claimedBy)) throw new Error('payment_request_conflict');
       return { id: prior.id as string, inserted: false };
     }
   }
@@ -5645,6 +5698,18 @@ async function createCustomerPaymentClaim(
 ): Promise<Response> {
   const fields = readPaymentInput(body);
   if ('error' in fields) return restError(400, fields.error, 'invalid_payment_amount');
+  if (body.request_id != null && (typeof body.request_id !== 'string' || !/^[A-Za-z0-9_-]{8,128}$/.test(body.request_id))) {
+    return restError(400, 'request_id must be 8–128 URL-safe characters', 'invalid_request_id');
+  }
+  const requestId = typeof body.request_id === 'string' ? 'customer_claim_' + body.request_id : null;
+  const conflict = () => restError(409, 'Use the original transfer details to retry this report.', 'payment_request_conflict');
+  const reportResult = async (id: string, inserted: boolean) => {
+    const totals = await loadInvoiceLedgerTotals(env, [invoice.id]);
+    return json({ claim_id: id, claims_pending: totals.get(invoice.id)?.claims_pending ?? 0 }, inserted ? 201 : 200);
+  };
+  // A recorded report can be acknowledged even if the invoice has since been settled.
+  const prior = requestId ? await loadInvoicePaymentRequest(env, invoice, requestId) : null;
+  if (prior) return paymentRequestMatches(prior, fields, fields.amount, 'customer') ? reportResult(prior.id, false) : conflict();
 
   if (String(invoice.status || '') === 'Void') {
     return restError(409, 'This order has been cancelled', 'invoice_void');
@@ -5662,10 +5727,14 @@ async function createCustomerPaymentClaim(
   // A claim writes a report and nothing else. payment_status, payment_date,
   // payment_method and stock are all deliberately untouched: only an operator
   // confirming the transfer moves an invoice toward paid.
-  const claim = await insertInvoicePayment(env, {
-    invoice, fields, amount, claimedBy: 'customer', status: 'claimed',
-  });
-  const claimsPending = (ledger.get(invoice.id)?.claims_pending ?? 0) + 1;
+  let claim: { id: string; inserted: boolean };
+  try {
+    claim = await insertInvoicePayment(env, { invoice, fields, amount, claimedBy: 'customer', status: 'claimed', requestId });
+  } catch (error) {
+    if (error instanceof Error && error.message === 'payment_request_conflict') return conflict();
+    throw error;
+  }
+  if (!claim.inserted) return reportResult(claim.id, false);
 
   await finishAfterResponse(ctx, sendPaymentClaimEmail(env, {
     accountId: invoice.account_id,
@@ -5679,7 +5748,7 @@ async function createCustomerPaymentClaim(
     note: fields.note,
   }));
 
-  return json({ claim_id: claim.id, claims_pending: claimsPending }, 201);
+  return reportResult(claim.id, true);
 }
 
 // POST /api/orders/:ref/payment-claim — public, scoped by the tracking token
@@ -6847,6 +6916,11 @@ const handleUpdateInvoice: Handler = async (request, env, params, execution) => 
   } catch (error) {
     return invalidInvoiceResponse(error);
   }
+  const expectedQuoteRevision = body.expected_shipping_quote_revision;
+  if ('shipping_cost_usd' in body && expectedQuoteRevision !== undefined &&
+      (typeof expectedQuoteRevision !== 'number' || !Number.isSafeInteger(expectedQuoteRevision) || expectedQuoteRevision < 0)) {
+    return restError(400, 'Invalid shipping quote revision', 'invalid_shipping_quote_revision');
+  }
   delete body.account_id;
   delete body.shipping_quote_status;
   const invoice = await env.DB.prepare('SELECT id,status,sold_by_user_id,inventory_deducted,source_inquiry_id,fulfillment_method,shipping_quote_status,order_payment_deadline FROM invoices WHERE id=? AND account_id=?')
@@ -6904,7 +6978,12 @@ const handleUpdateInvoice: Handler = async (request, env, params, execution) => 
   const editClaim = lease.claimToken;
   const quoteChanged = Object.prototype.hasOwnProperty.call(body, 'shipping_cost_usd') &&
     (Number(body.shipping_cost_usd) !== Number(lease.invoice.shipping_cost_usd) || lease.invoice.shipping_quote_status === 'requested');
-  const quoteRevision = Number(lease.invoice.shipping_quote_revision ?? 0) + (quoteChanged ? 1 : 0);
+  const currentQuoteRevision = Number(lease.invoice.shipping_quote_revision ?? 0);
+  if (quoteChanged && expectedQuoteRevision !== undefined && currentQuoteRevision !== expectedQuoteRevision) {
+    await releaseInvoiceLinkLease(env, accountId, params.id, editClaim);
+    return restError(409, 'The shipping quote has changed. Review the current quote before saving a new amount.', 'shipping_quote_changed');
+  }
+  const quoteRevision = currentQuoteRevision + (quoteChanged ? 1 : 0);
   if (lease.invoice.status !== invoice.status || Number(lease.invoice.inventory_deducted) !== Number(invoice.inventory_deducted)) {
     await releaseInvoiceLinkLease(env, accountId, params.id, editClaim);
     return restError(409, 'Order changed before editing', 'invoice_edit_conflict');
@@ -8137,6 +8216,7 @@ const handleUpdateInvoiceItems: Handler = async (request, env, params) => {
   if (hasReplacementLines) {
     let authorized: AuthorizedInvoiceLine[];
     let expiresAt: string | null = null;
+    let previousLines: Array<{ id: string; product_id: string | null; stock_place_id: string | null; has_pending_credit: number }>;
     try {
       const seller = invoice.sold_by_user_id
         ? await invoiceSellerAuthorizationContext(env, accountId, invoice)
@@ -8144,6 +8224,14 @@ const handleUpdateInvoiceItems: Handler = async (request, env, params) => {
       authorized = await authorizeInvoiceLines(env, {
         accountId, ...seller, lines: input.lineItems,
       });
+      // Read the chosen places while holding the same lease as the line replace.
+      const previous = await env.DB.prepare(
+        `SELECT li.id, li.product_id, li.stock_place_id,
+           EXISTS (SELECT 1 FROM host_credit_entries h WHERE h.account_id = li.account_id
+             AND h.invoice_id = li.invoice_id AND h.invoice_line_id = li.id AND h.kind = 'pending') AS has_pending_credit
+         FROM invoice_line_items li WHERE li.invoice_id = ? AND li.account_id = ?`
+      ).bind(params.id, accountId).all<(typeof previousLines)[number]>();
+      previousLines = previous.results ?? [];
       if (invoice.status === 'Pending') {
         expiresAt = await invoiceEditHoldDeadline(env, params.id, Boolean(invoice.source_inquiry_id));
       }
@@ -8152,21 +8240,34 @@ const handleUpdateInvoiceItems: Handler = async (request, env, params) => {
       return salesError(error);
     }
     replacementPaymentRecipient = resolvePaymentRecipientUserId(authorized);
+    const rawLines = lines as Array<{ previous_line_id?: unknown }>;
+    const retainedIds = new Set<string>();
     stmts.push(env.DB.prepare(
       `DELETE FROM invoice_line_items WHERE invoice_id = ? AND account_id = ?
        AND EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND status = ?
          AND inventory_deducted = 0 AND fulfillment_claim_token = ?)`
     ).bind(params.id, accountId, params.id, accountId, invoice.status, editClaim));
-    for (const item of authorized) {
+    for (const [index, item] of authorized.entries()) {
+      const previousId = rawLines[index]?.previous_line_id;
+      const sameTea = previousLines.filter(line => line.product_id === item.product_id);
+      // Older callers do not name the original line. The product identifies it
+      // only when that tea appears once on both versions of the invoice.
+      const prior = typeof previousId === 'string' ? sameTea.find(line => line.id === previousId)
+        : item.product_id && sameTea.length === 1 && authorized.filter(line => line.product_id === item.product_id).length === 1
+          ? sameTea[0] : undefined;
+      const retained = prior && !retainedIds.has(prior.id) ? prior : undefined;
+      if (retained) retainedIds.add(retained.id);
+      // Pending credit belongs to the old line. Retain its stock location but let the replacement earn independently.
+      const replacementId = retained && !retained.has_pending_credit ? retained.id : crypto.randomUUID();
       stmts.push(env.DB.prepare(
         `INSERT INTO invoice_line_items
-         (id,account_id,invoice_id,product_id,custom_name,quantity,price_at_sale,stock_owner_user_id,sales_grant_id,owner_share_type,owner_share_value,quantity_unit)
-         SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+         (id,account_id,invoice_id,product_id,custom_name,quantity,price_at_sale,stock_owner_user_id,sales_grant_id,owner_share_type,owner_share_value,quantity_unit,stock_place_id)
+         SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
          WHERE EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND status = ?
            AND inventory_deducted = 0 AND fulfillment_claim_token = ?)`
-      ).bind(crypto.randomUUID(), accountId, params.id, item.product_id ?? null, item.custom_name ?? null,
-        item.quantity, item.price_at_sale, item.stock_owner_user_id, item.sales_grant_id,
-        item.owner_share_type, item.owner_share_value,item.quantity_unit??'g', params.id, accountId, invoice.status, editClaim));
+      ).bind(replacementId, accountId, params.id, item.product_id ?? null, item.custom_name ?? null,
+        item.quantity, item.price_at_sale, item.stock_owner_user_id, item.sales_grant_id, item.owner_share_type,
+        item.owner_share_value, item.quantity_unit ?? 'g', retained?.stock_place_id ?? null, params.id, accountId, invoice.status, editClaim));
     }
     if (invoice.status === 'Pending') stmts.push(...buildInvoiceReservationStatements(env, {
       accountId, invoiceId: params.id, lines: authorized, expiresAt, guard: leaseGuard,
@@ -8634,6 +8735,10 @@ const CONTACT_RELATIONSHIP_BUNDLE: Partial<Record<ContactRelationshipKind, Bundl
   contributor: 'publish',
 };
 
+function canReadCustomerHistory(ctx: AccountCtx, bundle: 'sell' | 'gather'): boolean {
+  return ctx.role === 'owner' || ctx.bundles.includes(bundle);
+}
+
 function canAccessCustomerRelationships(ctx: AccountCtx, relationships: ContactRelationshipKind[]): boolean {
   if (ctx.role === 'owner') return true;
   if (relationships.includes('personal_connection')) return false;
@@ -8973,14 +9078,15 @@ const handleGetCustomers: Handler = async (request, env) => {
         ), 0) as total_spent_usd,
         MAX(i.created_at) as last_order_date,
         (SELECT COUNT(*) FROM event_attendees ea
-         WHERE ea.customer_id = c.id AND ea.status = 'confirmed' AND ea.attended = 1
+         WHERE ? AND ea.customer_id = c.id AND ea.account_id = c.account_id AND ea.status = 'confirmed' AND ea.attended = 1
         ) as event_count
       FROM customers c
-      LEFT JOIN invoices i ON i.customer_id = c.id AND i.status = 'Filled' AND i.account_id = ?
+      LEFT JOIN invoices i ON i.customer_id = c.id AND i.status = 'Filled' AND i.account_id = ? AND ?
       WHERE c.account_id = ? AND c.deleted_at IS NULL AND c.archived_at IS NULL AND c.merged_into_id IS NULL ${typeClause} ${relationshipClause}
       GROUP BY c.id
       ORDER BY c.created_at DESC
-    `).bind(accountId, accountId, ...typeBinds, ...relationshipBinds).all();
+    `).bind(canReadCustomerHistory(ctx, 'gather') ? 1 : 0, accountId, canReadCustomerHistory(ctx, 'sell') ? 1 : 0,
+      accountId, ...typeBinds, ...relationshipBinds).all();
   } catch {
     result = await env.DB.prepare(`
       SELECT c.*, 0 as order_count, 0 as total_spent_usd, NULL as last_order_date, 0 as event_count
@@ -11280,8 +11386,9 @@ const handleGetVendorProductSales: Handler = async (request, env, params) => {
 };
 
 const handleGetCustomerTeas: Handler = async (request, env, params) => {
-  const ctx = await requireAccount(request, env);
-  if ('error' in ctx) return ctx.error;
+  const authorized = await requireCustomerCapability(request, env, params.id);
+  if ('error' in authorized) return authorized.error;
+  const { ctx } = authorized;
   const { accountId } = ctx;
 
   try {
@@ -11297,10 +11404,10 @@ const handleGetCustomerTeas: Handler = async (request, env, params) => {
         FROM invoice_line_items ili
         JOIN invoices i ON i.id = ili.invoice_id
         JOIN products p ON p.id = ili.product_id
-        WHERE i.customer_id = ? AND i.status != 'Void' AND i.account_id = ?
+        WHERE i.customer_id = ? AND i.status != 'Void' AND i.account_id = ? AND ?
         GROUP BY p.id
         ORDER BY last_purchased DESC
-      `).bind(params.id, accountId).all(),
+      `).bind(params.id, accountId, canReadCustomerHistory(ctx, 'sell') ? 1 : 0).all(),
 
       // Teas tasted at events (via tasting notes → tea menu → product or custom)
       env.DB.prepare(`
@@ -11316,8 +11423,8 @@ const handleGetCustomerTeas: Handler = async (request, env, params) => {
         JOIN event_attendees ea ON ea.id = etn.attendee_id
         JOIN event_tea_menu etm ON etm.id = etn.tea_menu_id
         LEFT JOIN products p ON p.id = etm.product_id
-        WHERE ea.customer_id = ? AND ea.account_id = ?
-      `).bind(params.id, accountId).all(),
+        WHERE ea.customer_id = ? AND ea.account_id = ? AND ?
+      `).bind(params.id, accountId, canReadCustomerHistory(ctx, 'gather') ? 1 : 0).all(),
     ]);
 
     // Merge: purchased rows first, then event-tasted rows not already in the set
@@ -11366,8 +11473,9 @@ const handleGetCustomerEvents: Handler = async (request, env, params) => {
 
 // GET /api/admin/customers/:id/journey — aggregated journey stats for CustomerProfilePage
 const handleGetCustomerJourney: Handler = async (request, env, params) => {
-  const ctx = await requireAccount(request, env);
-  if ('error' in ctx) return ctx.error;
+  const authorized = await requireCustomerCapability(request, env, params.id);
+  if ('error' in authorized) return authorized.error;
+  const { ctx } = authorized;
   const { accountId } = ctx;
 
   try {
@@ -11376,8 +11484,8 @@ const handleGetCustomerJourney: Handler = async (request, env, params) => {
         SELECT COUNT(*) as attended
         FROM event_attendees ea
         JOIN events e ON e.id = ea.event_id
-        WHERE ea.customer_id = ? AND ea.attended = 1 AND ea.account_id = ?
-      `).bind(params.id, accountId).first<{ attended: number }>(),
+        WHERE ea.customer_id = ? AND ea.attended = 1 AND ea.account_id = ? AND ?
+      `).bind(params.id, accountId, canReadCustomerHistory(ctx, 'gather') ? 1 : 0).first<{ attended: number }>(),
 
       env.DB.prepare(`
         SELECT p.type, p.given_name, p.product_name,
@@ -11385,11 +11493,11 @@ const handleGetCustomerJourney: Handler = async (request, env, params) => {
         FROM invoice_line_items ili
         JOIN invoices i ON i.id = ili.invoice_id
         JOIN products p ON p.id = ili.product_id
-        WHERE i.customer_id = ? AND i.status != 'Void' AND i.account_id = ?
+        WHERE i.customer_id = ? AND i.status != 'Void' AND i.account_id = ? AND ?
           AND p.type IS NOT NULL AND p.type != 'Teaware'
         GROUP BY p.id
         ORDER BY total_quantity DESC
-      `).bind(params.id, accountId).all(),
+      `).bind(params.id, accountId, canReadCustomerHistory(ctx, 'sell') ? 1 : 0).all(),
 
       // Types + impressions tasted at events — fills portrait even when no invoices exist
       env.DB.prepare(`
@@ -11403,10 +11511,10 @@ const handleGetCustomerJourney: Handler = async (request, env, params) => {
         JOIN event_tea_menu etm ON etm.id = etn.tea_menu_id
         LEFT JOIN products p ON p.id = etm.product_id
         JOIN events e ON e.id = ea.event_id
-        WHERE ea.customer_id = ? AND ea.account_id = ?
+        WHERE ea.customer_id = ? AND ea.account_id = ? AND ?
           AND (p.type IS NULL OR p.type != 'Teaware')
         ORDER BY e.event_date DESC
-      `).bind(params.id, accountId).all(),
+      `).bind(params.id, accountId, canReadCustomerHistory(ctx, 'gather') ? 1 : 0).all(),
 
       env.DB.prepare(
         'SELECT created_at, email FROM customers WHERE id = ? AND account_id = ?'
@@ -14224,7 +14332,8 @@ function guestPageResponse(data: unknown, status = 200): Response {
 
 const handleUpdateRSVP: Handler = async (request, env, params, ctx) => {
   const attendee = await env.DB.prepare(
-    `SELECT ea.*, e.total_capacity, e.claim_window_minutes, e.id as eid
+    `SELECT ea.*, e.total_capacity, e.claim_window_minutes, e.id as eid,
+            e.status AS event_status, e.lifecycle_status, e.event_date, e.event_end_date, e.timezone
      FROM event_attendees ea
      JOIN events e ON e.id = ea.event_id AND e.account_id = ea.account_id
      WHERE ea.magic_token = ? AND ${approvedSeatSourceSql('e', 'ea')}`
@@ -14263,27 +14372,19 @@ const handleUpdateRSVP: Handler = async (request, env, params, ctx) => {
     return json(result);
   }
 
-  const plusOneUpdate = body.plus_one === undefined ? null : {
-    newPlusOne: body.plus_one ? 1 : 0,
-    oldPlusOne: (attendee.plus_one as number) || 0,
-  };
-
-  if (
-    plusOneUpdate
-    && plusOneUpdate.newPlusOne > plusOneUpdate.oldPlusOne
-    && attendee.status === 'confirmed'
-  ) {
-    const count = await env.DB.prepare(
-      `SELECT COALESCE(SUM(1 + plus_one), 0) as total
-       FROM event_attendees WHERE event_id = ? AND status = 'confirmed'`
-    ).bind(attendee.eid).first();
-
-    const confirmedTotal = (count?.total as number) || 0;
-    const totalCapacity = attendee.total_capacity as number;
-
-    if (confirmedTotal + 1 > totalCapacity) {
-      return json({ error: 'No capacity for plus one' }, 409);
-    }
+  if (body.plus_one !== undefined) {
+    if (attendee.status !== 'confirmed') return restError(409, 'This seat can no longer be changed here.', 'state_conflict');
+    const party = await changeGuestPlusOne(env.DB, {
+      attendeeId: String(attendee.id), accountId: String(attendee.account_id), eventId: String(attendee.eid),
+      add: Boolean(body.plus_one), name: typeof body.plus_one_name === 'string' ? body.plus_one_name || null : null,
+      session: {
+        event_date: attendee.event_date, event_end_date: attendee.event_end_date, timezone: attendee.timezone,
+        status: attendee.event_status, lifecycle_status: attendee.lifecycle_status,
+      },
+    });
+    if (party.tableClosed) return restError(409, 'This table is no longer taking companions.', 'event_not_reservable');
+    if (!party.saved) return json({ error: 'No capacity for plus one' }, 409);
+    if (party.released) await cascadeWaitlist(env, String(attendee.eid));
   }
 
   const attendeeAssignments: string[] = [];
@@ -14314,18 +14415,6 @@ const handleUpdateRSVP: Handler = async (request, env, params, ctx) => {
     await env.DB.prepare(
       `UPDATE event_attendees SET ${attendeeAssignments.join(', ')} WHERE id = ?`
     ).bind(...attendeeValues, attendee.id).run();
-  }
-
-  // Handle plus_one change
-  if (plusOneUpdate) {
-    await env.DB.prepare(
-      `UPDATE event_attendees SET plus_one = ?, plus_one_name = ? WHERE id = ?`
-    ).bind(plusOneUpdate.newPlusOne, body.plus_one_name || null, attendee.id).run();
-
-    // If removing plus one and there are waitlisted people, cascade
-    if (plusOneUpdate.newPlusOne < plusOneUpdate.oldPlusOne) {
-      await cascadeWaitlist(env, attendee.eid as string, (attendee.claim_window_minutes as number) || 60);
-    }
   }
 
   return json(result);
@@ -14426,22 +14515,37 @@ const handleClaimSpot: Handler = async (_request, env, params) => {
 };
 
 const handlePrivateSessionReflection: Handler = async (request, env, params) => {
-  const scope = await requireAccount(request, env);
-  if ('error' in scope) return scope.error;
+  const requestedScope = new URL(request.url).searchParams.get('scope');
+  if (!params.token && requestedScope === 'person') {
+    const actor = await requireAuthenticatedUser(request, env);
+    if ('error' in actor) return actor.error;
+    return privateSessionReflectionArchive(env.DB, request, { accountId: null, userId: actor.userId }, params.id);
+  }
+
+  const token = isAuthed(request);
+  const selectedAccount = request.headers.get('X-Teajia-Account') || (token && parseToken(token)?.active_account_id);
+  let scope: { accountId: string; userId: string };
+  const useSeatAccount = params.token && requestedScope === 'seat';
+  if (params.token && (useSeatAccount || !selectedAccount)) {
+    // A guest can own a seat without being a member of the host's shop.
+    // The reflection queries still enforce attendance, verified identity and ownership.
+    const actor = await requireAuthenticatedUser(request, env);
+    if ('error' in actor) return actor.error;
+    const seat = await env.DB.prepare(
+      `SELECT a.account_id FROM event_attendees a JOIN accounts s ON s.id = a.account_id
+       WHERE a.magic_token = ? AND s.status = 'active'`,
+    ).bind(params.token).first<{ account_id: string }>();
+    if (!seat) return json({ error: 'Private reflection not found' }, 404);
+    scope = { accountId: seat.account_id, userId: actor.userId };
+  } else {
+    const account = await requireAccount(request, env);
+    if ('error' in account) return account.error;
+    scope = account;
+  }
+  if (!params.token) return privateSessionReflectionArchive(env.DB, request, scope, params.id);
+
   let response: Response;
-  if (!params.token && !params.id) {
-    response = json({ reflections: await listPrivateSessionReflections(env.DB, scope) });
-  } else if (params.id) {
-    const body = await request.json().catch(() => null) as { reflection?: unknown } | null;
-    if (typeof body?.reflection !== 'string' || body.reflection.length > 12000) {
-      return json({ error: 'Enter a reflection of up to 12,000 characters' }, 400);
-    }
-    const updated = await env.DB.prepare(
-      `UPDATE private_session_reflections SET reflection = ?, updated_at = ?
-       WHERE attendee_id = ? AND account_id = ? AND user_id = ?`
-    ).bind(body.reflection, new Date().toISOString(), params.id, scope.accountId, scope.userId).run();
-    response = updated.meta?.changes ? json({ success: true }) : json({ error: 'Private reflection not found' }, 404);
-  } else if (request.method === 'GET') {
+  if (request.method === 'GET') {
     const reflection = await readPrivateSessionReflection(env.DB, scope, params.token);
     response = reflection ? json(reflection) : json({ error: 'Private reflection not found' }, 404);
   } else {
@@ -16474,8 +16578,25 @@ const handleGetNewsletterSubscribers: Handler = async (request, env) => {
 
 // ── Cart Inquiries ──────────────────────────────────────────────────────────
 
-async function currentInvoiceItems(env:Env,accountId:string,invoiceId:string){
- const rows=await env.DB.prepare(`SELECT l.id,l.product_id,COALESCE(l.custom_name,p.given_name,p.product_name,'Item') AS name,l.quantity,COALESCE(l.quantity_unit,CASE WHEN p.type='Teaware' THEN 'unit' ELSE 'g' END) AS quantity_unit,l.price_at_sale AS unit_price_usd,ROUND(l.quantity*l.price_at_sale,2) AS line_total_usd FROM invoice_line_items l LEFT JOIN products p ON p.id=l.product_id AND p.account_id=l.account_id WHERE l.invoice_id=? AND l.account_id=?`).bind(invoiceId,accountId).all<{ id: string; product_id: string | null; name: string; quantity: number; quantity_unit: 'g' | 'unit'; unit_price_usd: number; line_total_usd: number }>();return rows.results;
+async function currentInvoiceItems(env: Env, accountId: string, invoiceId: string, paidReceipt = false) {
+  // Only the agreed line can identify a listing. The guest's original cart
+  // may name a different shop or a product that has since been withdrawn.
+  const publicSeller = paidReceipt ? `,
+    (SELECT a.slug FROM accounts a
+      WHERE a.id = p.account_id AND ${publicStoreIdentitySql('a')}
+        AND ${PUBLIC_PRODUCT_BASE_SQL} AND ${PUBLIC_PRODUCT_DETAIL_STATUS_SQL}) AS public_store_slug` : '';
+  const rows = await env.DB.prepare(`
+    SELECT l.id, l.product_id, COALESCE(l.custom_name,p.given_name,p.product_name,'Item') AS name,
+           l.quantity, COALESCE(l.quantity_unit,CASE WHEN p.type='Teaware' THEN 'unit' ELSE 'g' END) AS quantity_unit,
+           l.price_at_sale AS unit_price_usd, ROUND(l.quantity*l.price_at_sale,2) AS line_total_usd${publicSeller}
+    FROM invoice_line_items l
+    LEFT JOIN products p ON p.id=l.product_id AND p.account_id=l.account_id
+    WHERE l.invoice_id=? AND l.account_id=?
+  `).bind(invoiceId, accountId).all<{
+    id: string; product_id: string | null; name: string; quantity: number; quantity_unit: 'g' | 'unit';
+    unit_price_usd: number; line_total_usd: number; public_store_slug?: string | null;
+  }>();
+  return rows.results;
 }
 const PICKUP_DESTINATION = 'In-person pickup in Bali, Indonesia';
 
@@ -17269,7 +17390,8 @@ const handleGetInquiryByRef: Handler = async (request, env, params, execution) =
          FROM invoices WHERE id = ? AND account_id=? AND deleted_at IS NULL`
     ).bind(selectedInvoiceId, row.account_id).first() as Record<string, any> | null;
     if (invoice) {
-      invoiceItems=await currentInvoiceItems(env,invoice.account_id,invoice.id);
+      const paidReceipt = invoice.payment_status === 'paid' && invoice.status !== 'Void' && invoice.status !== 'Draft';
+      invoiceItems = await currentInvoiceItems(env, invoice.account_id, invoice.id, paidReceipt);
       if(invoice.status==='Void')refundTotals=await invoiceRefundTotals(env,invoice.account_id,invoice.id);
       payment = await resolveInvoicePayment(env, {
         id: invoice.id as string,
@@ -17542,16 +17664,10 @@ const handleGetUserFavorites: Handler = async (request, env) => {
   const claims = parseToken(token);
   if (!claims) return json({ error: 'Invalid token' }, 401);
   const userId = claims.sub;
-  // Favorites are scoped to the currently active account if one is set;
-  // callers without an account just see their global favorites.
-  const headerAccount = request.headers.get('X-Teajia-Account') || claims.active_account_id || null;
-  const query = headerAccount
-    ? 'SELECT item_id FROM user_favorites WHERE user_id = ? AND account_id = ? ORDER BY created_at ASC'
-    : 'SELECT item_id FROM user_favorites WHERE user_id = ? ORDER BY created_at ASC';
-  const stmt = headerAccount
-    ? env.DB.prepare(query).bind(userId, headerAccount)
-    : env.DB.prepare(query).bind(userId);
-  const { results } = await stmt.all();
+  const accountId = request.headers.get('X-Teajia-Account') || claims.active_account_id || null;
+  const { results } = await env.DB.prepare(
+    'SELECT item_id FROM user_favorites WHERE user_id = ? AND account_id IS ? GROUP BY item_id ORDER BY MIN(created_at), MIN(rowid)'
+  ).bind(userId, accountId).all();
   return json({ favorites: (results || []).map((r: any) => r.item_id) });
 };
 
@@ -17562,33 +17678,45 @@ const handlePutUserFavorites: Handler = async (request, env) => {
   const claims = parseToken(token);
   if (!claims) return json({ error: 'Invalid token' }, 401);
   const userId = claims.sub;
-  const headerAccount = request.headers.get('X-Teajia-Account') || claims.active_account_id || null;
+  const accountId = request.headers.get('X-Teajia-Account') || claims.active_account_id || null;
   const body = await request.json() as { favorites: string[] };
-  if (!Array.isArray(body.favorites)) {
+  if (!Array.isArray(body?.favorites) || body.favorites.some(id => typeof id !== 'string')) {
     return json({ error: 'favorites must be an array of item IDs' }, 400);
   }
-  if (headerAccount) {
-    await env.DB.prepare(
-      'DELETE FROM user_favorites WHERE user_id = ? AND account_id = ?'
-    ).bind(userId, headerAccount).run();
-    if (body.favorites.length > 0) {
-      const stmt = env.DB.prepare(
-        'INSERT OR IGNORE INTO user_favorites (user_id, account_id, item_id) VALUES (?, ?, ?)'
-      );
-      const batch = body.favorites.map((itemId: string) => stmt.bind(userId, headerAccount, itemId));
-      await env.DB.batch(batch);
-    }
-  } else {
-    await env.DB.prepare('DELETE FROM user_favorites WHERE user_id = ?').bind(userId).run();
-    if (body.favorites.length > 0) {
-      const stmt = env.DB.prepare(
-        'INSERT OR IGNORE INTO user_favorites (user_id, item_id) VALUES (?, ?)'
-      );
-      const batch = body.favorites.map((itemId: string) => stmt.bind(userId, itemId));
-      await env.DB.batch(batch);
-    }
+  await env.DB.batch([
+    env.DB.prepare('DELETE FROM user_favorites WHERE user_id = ? AND account_id IS ?').bind(userId, accountId),
+    ...[...new Set(body.favorites)].map(itemId =>
+      env.DB.prepare('INSERT INTO user_favorites (user_id, account_id, item_id) VALUES (?, ?, ?)').bind(userId, accountId, itemId)
+    ),
+  ]);
+  return json({ ok: true });
+};
+
+const handleSetUserFavorite: Handler = async (request, env, params) => {
+  const authErr = await requireAuth(request, env);
+  if (authErr) return authErr;
+  const claims = parseToken(isAuthed(request)!);
+  if (!claims) return json({ error: 'Invalid token' }, 401);
+
+  const accountId = request.headers.get('X-Teajia-Account') || claims.active_account_id || null;
+  const { id } = params;
+  const body = await request.json().catch(() => null) as { saved?: boolean } | null;
+  if (!id || typeof body?.saved !== 'boolean') {
+    return json({ error: 'A tea ID and a saved value are required' }, 400);
   }
-  // An acknowledgement, not a total: how many a person keeps is nobody's number.
+
+  if (body.saved) {
+    // IS also matches NULL. SQLite's unique constraint treats two NULLs as different.
+    await env.DB.prepare(
+      `INSERT INTO user_favorites (user_id, account_id, item_id)
+       SELECT ?, ?, ? WHERE NOT EXISTS (
+         SELECT 1 FROM user_favorites WHERE user_id = ? AND account_id IS ? AND item_id = ?
+       )`
+    ).bind(claims.sub, accountId, id, claims.sub, accountId, id).run();
+  } else {
+    await env.DB.prepare('DELETE FROM user_favorites WHERE user_id = ? AND account_id IS ? AND item_id = ?')
+      .bind(claims.sub, accountId, id).run();
+  }
   return json({ ok: true });
 };
 
@@ -18114,7 +18242,13 @@ const handlePersonalStockOffer: Handler = async (request, env, params) => {
   if (!source) return restError(404, 'Holding not found.', 'holding_not_found');
   const current = await readPersonalStockOffer(env.DB, accountId, params.id);
   if (request.method === 'GET') return json({ offer: current });
-  if (request.method === 'DELETE') return withdrawPersonalStockOffer(env, ctx, source.id, current);
+  if (request.method === 'DELETE') {
+    const offerId = new URL(request.url).searchParams.get('offer_id');
+    if (offerId !== null && current && current.product_id !== offerId) {
+      return restError(409, 'This offer changed. Review the current offer before withdrawing it.', 'personal_offer_changed');
+    }
+    return withdrawPersonalStockOffer(env, ctx, source.id, current);
+  }
   // Only people Adrian approved may publish an offer; withdrawing stays open to everyone.
   if (!account.seller_approved) return restError(403, PERSONAL_SELLER_WAITING, PERSONAL_SELLER_WAITING_CODE);
 
@@ -20292,6 +20426,12 @@ async function acceptCurateReceipt(env: Env, ctx: { accountId: string; userId: s
   if (holdingTeaId) statements.push(env.DB.prepare(`UPDATE tea_compass_entries
     SET draft_product_id = ${decoded.purpose === 'sample' ? 'COALESCE(draft_product_id, ?)' : '?'}, status = 'in_stock', updated_at = datetime('now')
     WHERE id = ? AND account_id = ?`).bind(productId, holdingTeaId, ctx.accountId));
+  if (freeSample && decoded.unit === 'g' && holdingTeaId && holdingTeaId === proposal.compass_entry_id &&
+      String(proposal.idempotency_key).startsWith('sample-receipt:')) {
+    statements.push(measureSourceReceiptPortion(env.DB, {
+      accountId: ctx.accountId, entryId: holdingTeaId, grams: decoded.quantity,
+    }));
+  }
   if (proposal.compass_entry_id) statements.push(env.DB.prepare(`UPDATE tea_samples SET product_id = ?, updated_at = datetime('now')
     WHERE compass_entry_id = ? AND account_id = ?
       AND (? = 'sample' OR NOT EXISTS (SELECT 1 FROM products WHERE id = tea_samples.product_id
@@ -20327,7 +20467,14 @@ async function replayStockMovement(env:Env,ctx:MovementContext,row:any,input:Sto
  return {...row,before_balance:Number(row.balance_after)-Number(row.delta),after_balance:Number(row.balance_after),unit:input.unit,destination_product_id:input.destination_product_id??null,destination_after_balance:destinationBalance,already_applied:true};
 }
 
-async function applyStockMovement(env: Env, ctx: MovementContext, productId: string, input: StockMovementInput, extras: MovementExtras = {}) {
+async function prepareStockMovement(
+  env: Env,
+  ctx: MovementContext,
+  productId: string,
+  input: StockMovementInput,
+  extras: MovementExtras = {},
+  invoiceGuard?: { id: string; claimToken: string },
+) {
   const existing = await env.DB.prepare('SELECT * FROM stock_ledger WHERE account_id = ? AND idempotency_key = ?').bind(ctx.accountId, input.idempotency_key).first() as any;
   const fingerprint = stockMovementFingerprint(input);
   if (existing) {
@@ -20383,6 +20530,10 @@ async function applyStockMovement(env: Env, ctx: MovementContext, productId: str
 
   const id = crypto.randomUUID(); const knownAt = new Date().toISOString(); const movementGuard = crypto.randomUUID();
   const reason = input.movement_type.toUpperCase();
+  const invoiceCondition = invoiceGuard
+    ? ' AND EXISTS (SELECT 1 FROM invoices WHERE id = ? AND account_id = ? AND fulfillment_claim_token = ?)'
+    : '';
+  const invoiceBinds = invoiceGuard ? [invoiceGuard.id, ctx.accountId, invoiceGuard.claimToken] : [];
   const stockUpdate = destination
     ? env.DB.prepare(`UPDATE products SET ${column} = CASE WHEN id = ? THEN ? ELSE ? END, stock_known_at = ?, stock_movement_guard = ?, updated_at = datetime('now')
         WHERE account_id = ? AND id IN (?, ?) AND
@@ -20391,10 +20542,10 @@ async function applyStockMovement(env: Env, ctx: MovementContext, productId: str
       .bind(productId, after, destinationAfter, knownAt, movementGuard, ctx.accountId, productId, destination.id, productId, ctx.accountId, current, destination.id, ctx.accountId, destinationBefore)
     // A recount IS a count: it stamps stock_verified_at too, whichever door it
     // came through, so "never counted" clears the moment someone counts.
-    : env.DB.prepare(`UPDATE products SET ${column} = ?, stock_known_at = ?,${input.movement_type === 'recount' ? ' stock_verified_at = ?,' : ''} stock_movement_guard = ?, status=CASE WHEN status='Sold Out' AND ${after}>0 THEN 'Active' ELSE status END, sold_out_at=CASE WHEN status='Sold Out' AND ${after}>0 THEN NULL ELSE sold_out_at END, recheck_stock=CASE WHEN '${input.movement_type}'='recount' THEN 0 ELSE recheck_stock END, updated_at = datetime('now') WHERE id = ? AND account_id = ? AND COALESCE(${column},0) = ?`)
+    : env.DB.prepare(`UPDATE products SET ${column} = ?, stock_known_at = ?,${input.movement_type === 'recount' ? ' stock_verified_at = ?,' : ''} stock_movement_guard = ?, status=CASE WHEN status='Sold Out' AND ${after}>0 THEN 'Active' ELSE status END, sold_out_at=CASE WHEN status='Sold Out' AND ${after}>0 THEN NULL ELSE sold_out_at END, recheck_stock=CASE WHEN '${input.movement_type}'='recount' THEN 0 ELSE recheck_stock END, updated_at = datetime('now') WHERE id = ? AND account_id = ? AND COALESCE(${column},0) = ?${invoiceCondition}`)
       .bind(...(input.movement_type === 'recount'
         ? [after, knownAt, knownAt, movementGuard, productId, ctx.accountId, current]
-        : [after, knownAt, movementGuard, productId, ctx.accountId, current]));
+        : [after, knownAt, movementGuard, productId, ctx.accountId, current]), ...invoiceBinds);
   const statements: D1PreparedStatement[] = [stockUpdate];
   if (input.unit === 'g') statements.push(env.DB.prepare(`UPDATE product_listings SET stock_grams = ?, stock_known_at = ?, status=CASE WHEN status IN ('Sold Out','archived') AND ${after}>0 THEN 'active' ELSE status END,sold_out_at=CASE WHEN ${after}>0 THEN NULL ELSE sold_out_at END, updated_at = datetime('now') WHERE legacy_product_id = ? AND account_id = ? AND EXISTS (SELECT 1 FROM products WHERE id = legacy_product_id AND account_id = product_listings.account_id AND stock_movement_guard = ?)`).bind(after, knownAt, productId, ctx.accountId, movementGuard));
   statements.push(buildStockMovementLedgerInsert(env, {
@@ -20415,9 +20566,32 @@ async function applyStockMovement(env: Env, ctx: MovementContext, productId: str
   if(after>0&&product.source_compass_entry_id)statements.push(env.DB.prepare(`UPDATE tea_compass_entries SET status='in_stock',updated_at=datetime('now') WHERE id=? AND account_id=? AND status='depleted' AND EXISTS(SELECT 1 FROM products WHERE id=? AND account_id=? AND stock_movement_guard=?)`).bind(product.source_compass_entry_id,ctx.accountId,productId,ctx.accountId,movementGuard));
   statements.push(...(extras.statements || []));
   statements.push(...(extras.statementFactory?.(movementGuard) || []));
+  return {
+    status: 201,
+    value: { id, product_id: productId, movement_type: input.movement_type, delta, before_balance: current, after_balance: after, unit: input.unit, destination_product_id: destination?.id || null, destination_after_balance: destination ? destinationAfter : null, ...(placeAfter ? { place_id: input.place_id, stock_places: describeSplit(placeAfter, input.unit) } : {}) },
+    prepared: { statements, expectedChanges: destination ? 2 : 1, fingerprint, column, current },
+  };
+}
+
+/** Reuse the normal ledger and listing writes inside the invoice edit's batch. */
+export async function prepareInvoiceStockMovement(
+  env: Env, ctx: MovementContext, productId: string, input: StockMovementInput,
+  invoice: { id: string; claimToken: string },
+) {
+  if (input.movement_type !== 'sale' && input.movement_type !== 'return') {
+    return { status: 400, value: { error: 'An invoice edit can only sell or return stock' } };
+  }
+  const plan = await prepareStockMovement(env, ctx, productId, input, {}, invoice);
+  return { status: plan.status, value: plan.value, statements: plan.prepared?.statements };
+}
+
+async function applyStockMovement(env: Env, ctx: MovementContext, productId: string, input: StockMovementInput, extras: MovementExtras = {}) {
+  const plan = await prepareStockMovement(env, ctx, productId, input, extras);
+  if (!plan.prepared) return { status: plan.status, value: plan.value };
+  const { statements, expectedChanges, fingerprint, column, current } = plan.prepared;
   try {
     const results = await env.DB.batch(statements);
-    if (Number((results[0] as any)?.meta?.changes || 0) !== (destination ? 2 : 1)) {
+    if (Number((results[0] as any)?.meta?.changes || 0) !== expectedChanges) {
       const raced = await env.DB.prepare('SELECT * FROM stock_ledger WHERE account_id = ? AND idempotency_key = ?').bind(ctx.accountId, input.idempotency_key).first() as any;
       if (raced && raced.product_id === productId && raced.movement_fingerprint === fingerprint) return { status: 200, value: await replayStockMovement(env,ctx,raced,input) };
       const latest=await env.DB.prepare(`SELECT COALESCE(${column},0) AS current_balance FROM products WHERE id=? AND account_id=?`).bind(productId,ctx.accountId).first() as any;
@@ -20428,7 +20602,7 @@ async function applyStockMovement(env: Env, ctx: MovementContext, productId: str
     if (raced && raced.product_id === productId && raced.movement_fingerprint === fingerprint) return { status: 200, value: await replayStockMovement(env,ctx,raced,input) };
     throw error;
   }
-  return { status: 201, value: { id, product_id: productId, movement_type: input.movement_type, delta, before_balance: current, after_balance: after, unit: input.unit, destination_product_id: destination?.id || null, destination_after_balance: destination ? destinationAfter : null, ...(placeAfter ? { place_id: input.place_id, stock_places: describeSplit(placeAfter, input.unit) } : {}) } };
+  return { status: plan.status, value: plan.value };
 }
 
 const handleCreateStockMovement: Handler = async (request, env, params) => {
@@ -26624,7 +26798,7 @@ const handleCreatePurchaseOrder: Handler = async (request, env) => {
       if (prior.create_request_fingerprint !== fingerprint) return restError(409, 'Purchase request key was used for different details', 'purchase_request_conflict');
       if (PLACED_PURCHASE_STATUSES.has(body.status)) {
         const prepared = await place(prior.id);
-        return json({ id:prior.id, idempotent:true, ...prepared.value });
+        return json({ id:prior.id, idempotent:true, ...prepared.value }, prepared.status === 409 ? 409 : 200);
       }
       return json({ id: prior.id, idempotent: true, ...(body.status==='received'&&prior.status==='pending'&&!prior.receipt_id?{receipt_review_required:true,status:'pending'}:{}) });
     }
@@ -26661,7 +26835,7 @@ const handleCreatePurchaseOrder: Handler = async (request, env) => {
         if (raced.create_request_fingerprint !== fingerprint) return restError(409, 'Purchase request key was used for different details', 'purchase_request_conflict');
         if (PLACED_PURCHASE_STATUSES.has(body.status)) {
           const prepared = await place(raced.id);
-          return json({id: raced.id, idempotent: true, ...prepared.value});
+          return json({id: raced.id, idempotent: true, ...prepared.value}, prepared.status === 409 ? 409 : 200);
         }
         return json({ id: raced.id, idempotent: true, ...(body.status==='received'&&raced.status==='pending'&&!raced.receipt_id?{receipt_review_required:true,status:'pending'}:{}) });
       }
@@ -26677,7 +26851,7 @@ const handleCreatePurchaseOrder: Handler = async (request, env) => {
   }
   if (PLACED_PURCHASE_STATUSES.has(body.status)) {
     const prepared = await place(id);
-    return json({ id, ...prepared.value }, 201);
+    return json({ id, ...prepared.value }, prepared.status === 409 ? 409 : 201);
   }
   return json({ id }, 201);
 };
@@ -26762,13 +26936,31 @@ const handleUpdatePurchaseOrder: Handler = async (request, env, params) => {
     return exists ? json({ success: true }) : json({ error: 'Purchase order not found' }, 404);
   }
 
-  if (body.status && PLACED_PURCHASE_STATUSES.has(body.status)) {
-    const prior = await env.DB.prepare('SELECT status, receipt_id FROM purchase_orders WHERE id = ? AND account_id = ?')
-      .bind(params.id, accountId).first<{status: string; receipt_id: string | null}>();
+  const placementStatus = body.status && PLACED_PURCHASE_STATUSES.has(body.status) ? body.status : null;
+  const readPlacementState = () => env.DB.prepare(
+    `SELECT p.status, p.receipt_id, r.state AS receipt_state
+       FROM purchase_orders p LEFT JOIN inventory_receipts r ON r.id = p.receipt_id AND r.account_id = p.account_id
+      WHERE p.id = ? AND p.account_id = ?`
+  ).bind(params.id, accountId).first<{ status: string; receipt_id: string | null; receipt_state: string | null }>();
+  const terminalPlacement = (current: { status: string; receipt_state: string | null }) => {
+    if (current.status === 'cancelled' || current.receipt_state === 'cancelled') {
+      return restError(409, 'This purchase was cancelled.', 'purchase_cancelled');
+    }
+    if (current.status === 'received' || current.receipt_state === 'received') {
+      return restError(409, 'This purchase was already received.', 'purchase_received');
+    }
+    return null;
+  };
+
+  let placedByThisRequest = false;
+  if (placementStatus) {
+    const prior = await readPlacementState();
     if (!prior) return json({error: 'Purchase order not found'}, 404);
+    const conflict = terminalPlacement(prior);
+    if (conflict) return conflict;
     if (!prior.receipt_id && !PLACED_PURCHASE_STATUSES.has(prior.status)) {
       const prepared = await placePurchaseReceipt(
-        env, ctx, params.id, body.status, await canManageCurate(env, accountId, ctx.userId),
+        env, ctx, params.id, placementStatus, await canManageCurate(env, accountId, ctx.userId),
       );
       if (prepared.status >= 400) return json(prepared.value, prepared.status);
       // Older orders with an arrival proposal can still record that the
@@ -26778,16 +26970,30 @@ const handleUpdatePurchaseOrder: Handler = async (request, env, params) => {
       if (!prepared.value.receipt_id && !hasLegacyArrival) return json({
         ...prepared.value, error: 'Match the order lines before placing this purchase',
       }, 409);
+      placedByThisRequest = Boolean(prepared.value.receipt_id && !prepared.value.already_prepared);
     }
   }
-  const sets = cols.map(c => `${c} = ?`).join(', ');
+  // Receipt creation already set the status in its batch. In particular it can
+  // link an older movement and end as received without sending anything new.
+  const fields = placedByThisRequest ? cols.filter(column => column !== 'status') : cols;
+  if (!fields.length) return json({ success: true });
+  const sets = fields.map(c => `${c} = ?`).join(', ');
+  const stillPlaceable = placementStatus && !placedByThisRequest ? `AND status NOT IN ('cancelled', 'received')
+    AND NOT EXISTS (SELECT 1 FROM inventory_receipts r
+      WHERE r.id = purchase_orders.receipt_id AND r.account_id = purchase_orders.account_id
+        AND r.state IN ('cancelled', 'received'))` : '';
   const result = await env.DB.prepare(
-    `UPDATE purchase_orders SET ${sets}, updated_at = ? WHERE id = ? AND account_id = ?`
-  ).bind(...cols.map(c => (body as Record<string, any>)[c]), new Date().toISOString(), params.id, accountId).run();
+    `UPDATE purchase_orders SET ${sets}, updated_at = ? WHERE id = ? AND account_id = ? ${stillPlaceable}`
+  ).bind(...fields.map(c => (body as Record<string, any>)[c]), new Date().toISOString(), params.id, accountId).run();
 
-  // An id that is not this account's order changed nothing; saying success would
-  // let a screen report a send that never happened.
-  if (!(Number(result?.meta?.changes) > 0)) return json({ error: 'Purchase order not found' }, 404);
+  if (!result.meta.changes) {
+    if (placementStatus) {
+      const current = await readPlacementState();
+      const conflict = current && terminalPlacement(current);
+      if (conflict) return conflict;
+    }
+    return json({ error: 'Purchase order not found' }, 404);
+  }
 
   return json({ success: true });
 };
@@ -26936,8 +27142,8 @@ async function loadMyOrderOwnership(env: Env, userId: string, accountId: string)
 
 const handleGetMyOrders: Handler = async (request, env) => {
   const ctx=await customerOrderContext(request,env);
-  if(!ctx)return json({error:'Sign in to view your orders'},401);
-  return json({ orders: await listMyOrders(env, ctx.userId, ctx.accountId) });
+  if(!ctx)return noStoreJson({error:'Sign in to view your orders'},401);
+  return noStoreJson({ orders: await listMyOrders(env, ctx.userId, ctx.accountId) });
 };
 
 // GET /api/me/bought-teas
@@ -26945,9 +27151,9 @@ const handleGetMyOrders: Handler = async (request, env) => {
 // shop to say how much they bought (myBoughtTeas.ts).
 const handleGetMyBoughtTeas: Handler = async (request, env) => {
   const ctx = await customerOrderContext(request, env);
-  if (!ctx) return json({ error: 'Sign in to see your teas' }, 401);
+  if (!ctx) return noStoreJson({ error: 'Sign in to see your teas' }, 401);
   const ownership = await loadMyOrderOwnership(env, ctx.userId, ctx.accountId);
-  return json({ teas: await listMyBoughtTeas(env, ownership) });
+  return noStoreJson({ teas: await listMyBoughtTeas(env, ownership) });
 };
 
 /**
@@ -27082,7 +27288,7 @@ function orderLineLeafPhoto(line: Record<string, any>): string | null {
 
 const handleGetMyOrderDetail: Handler = async (request, env, params) => {
   const ctx=await customerOrderContext(request,env);
-  if(!ctx)return json({error:'Sign in to view your orders'},401);
+  if(!ctx)return noStoreJson({error:'Sign in to view your orders'},401);
   const { accountId:legacyAccountId, userId } = ctx;
   const ownership = await loadMyOrderOwnership(env, userId, legacyAccountId);
   const invoice = await env.DB.prepare(
@@ -27094,7 +27300,7 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
        AND ${ownership.predicate}
      LIMIT 1`
   ).bind(params.id, ...ownership.bindings).first() as Record<string, any> | null;
-  if (!invoice) return json({ error: 'Order not found' }, 404);
+  if (!invoice) return noStoreJson({ error: 'Order not found' }, 404);
   const accountId=String(invoice.account_id);
 
   const lineResult = await env.DB.prepare(
@@ -27165,7 +27371,7 @@ const handleGetMyOrderDetail: Handler = async (request, env, params) => {
     }
   }
 
-  return json({
+  return noStoreJson({
     id: invoice.id,account_id:accountId,shop_slug:account?.slug ?? null,
     invoice_number: invoice.invoice_number,
     payment,
@@ -27455,6 +27661,14 @@ const handleMemberSearch: Handler = async (request, env) => {
 
 // GET /api/me/journey — auth-based personal journey (no phone/magic-token required)
 const handleGetMyJourney: Handler = async (request, env) => {
+  if (new URL(request.url).searchParams.get('view') === 'sit-teas') {
+    const person = await requireAuthenticatedUser(request, env);
+    if ('error' in person) return person.error;
+    return Response.json(await readMySitTeaRecord(env.DB, person.userId), {
+      headers: { 'Cache-Control': 'private, no-store' },
+    });
+  }
+
   const ctx = await requireAccount(request, env);
   if ('error' in ctx) {
     // A plain account that belongs to no shop has no journey yet: an empty one, not "access denied".
@@ -27566,8 +27780,8 @@ const handleGetMyJourney: Handler = async (request, env) => {
     flyerUrl: s.flyer_image_url || null,
   }));
 
-  let teaTypeMap: Record<string, number> = {};
-  let regionMap: Record<string, number> = {};
+  let teaTypeMap: Record<string, number> = Object.create(null);
+  let regionMap: Record<string, number> = Object.create(null);
   let favorites: string[] = [];
   // The same marked teas with where each opens (Your tables links them); `favorites` stays the plain names.
   let favoriteTeas: Array<{ name: string; productId: string | null; teaPath: string | null; eventSlug: string | null }> = [];
@@ -29056,7 +29270,7 @@ const handleGetPublicArticles: Handler = async (request, env) => {
     ...r,
     tags: r.tags ? JSON.parse(r.tags) : [],
   }));
-  return json(results);
+  return noStoreJson(results);
 };
 
 const handleGetPublicArticle: Handler = async (request, env, params) => {
@@ -29082,9 +29296,9 @@ const handleGetPublicArticle: Handler = async (request, env, params) => {
        LEFT JOIN users u ON u.id = a.author_id
       WHERE a.slug = ? AND a.status = 'published'`
   ).bind(params.slug).first() as Record<string, any> | null;
-  if (!row) return json({ error: 'Article not found' }, 404);
+  if (!row) return noStoreJson({ error: 'Article not found' }, 404);
 
-  return json({ ...articleToApi(row), wisdom_claim_uses: await publicArticleClaimUses(env.DB, row.id) });
+  return noStoreJson({ ...articleToApi(row), wisdom_claim_uses: await publicArticleClaimUses(env.DB, row.id) });
 };
 
 // ── Contributors — Public ─────────────────────────────────────────────────────
@@ -30108,13 +30322,15 @@ const handleGetPayAccess: Handler = async (request, env, params) => {
     shipping_usd: number; total_usd: number; paid_usd: number; credit_usd: number; claims_pending: number; lines: PayLinkTeaLine[]; kept: boolean; yours_to_send: boolean; collection: { title: string; path: string } | null;
     discount: { percent: number; amount_usd: number; subtotal_usd: number } | null; discount_editable: boolean; id?: string; deletable?: boolean } | null = null;
   if (link) {
-    await env.DB.prepare(
-      `UPDATE payment_share_links SET open_count = open_count + 1, last_opened_at = datetime('now') WHERE id = ?`
-    ).bind(link.id).run();
-    // What happened to the invoice after it was sent: sendRecords.ts.
+    if (!link.invoice_id) {
+      await env.DB.prepare(
+        `UPDATE payment_share_links SET open_count = open_count + 1, last_opened_at = datetime('now') WHERE id = ?`
+      ).bind(link.id).run();
+    }
+    // Invoice signals replace the old raw open counter for new visits.
     if (link.invoice_id) {
       const invoiceId = link.invoice_id;
-      const bySender = await viewerIsSender(env, link.account_id, viewer?.userId ?? null, [contributor.user_id]);
+      const bySender = await viewerIsSender(env, link.account_id, viewer?.userId ?? null, [contributor.user_id], invoiceId);
       await recordLinkSignal(env, {
         accountId: link.account_id, link: { kind: 'invoice', invoiceId }, signal: 'opened',
         viewerUserId: viewer?.userId ?? null, visitorKey: await visitorKey(request, viewer?.userId ?? null, link.id), bySender,
@@ -31960,7 +32176,7 @@ const handlePublicLinkTeaOpened: Handler = async (request, env) => {
     await recordLinkSignal(env, {
       accountId: String(link.account_id), link: { kind: 'invoice', invoiceId: String(link.invoice_id) }, signal: 'tea_opened', productId,
       viewerUserId: viewer?.userId ?? null, visitorKey: await visitorKey(request, viewer?.userId ?? null, String(link.id)),
-      bySender: await viewerIsSender(env, String(link.account_id), viewer?.userId ?? null, [link.contributor_user_id]),
+      bySender: await viewerIsSender(env, String(link.account_id), viewer?.userId ?? null, [link.contributor_user_id], String(link.invoice_id)),
     });
   }
   return json({ ok: true });
@@ -33543,7 +33759,7 @@ function wholesaleOrderForReader(order: WholesaleOrderRow & {
 function wholesaleStatusAssertion(env: Env, order: WholesaleOrderRow, condition = '1 = 1') {
   return env.DB.prepare(
     `SELECT json(CASE WHEN EXISTS (
-       SELECT 1 FROM wholesale_orders WHERE id = ? AND status = ? AND updated_at = ? AND (${condition})
+       SELECT 1 FROM wholesale_orders WHERE id = ? AND status = ? AND updated_at IS ? AND (${condition})
      ) THEN 'true' ELSE 'wholesale_order_changed' END)`
   ).bind(order.id, order.status, order.updated_at);
 }
@@ -33639,16 +33855,17 @@ const handleCreateWholesaleOrder: Handler = async (request, env) => {
 
   // Insert order + items in one batch
   const orderId = crypto.randomUUID().replace(/-/g, '').slice(0, 32);
+  const revision = new Date().toISOString();
   const stmts: D1PreparedStatement[] = [
     env.DB.prepare(
       `INSERT INTO wholesale_orders
          (id, supplier_account_id, buyer_account_id, status, currency,
-          shipping_address, buyer_notes, subtotal_amount, total_amount)
-       VALUES (?, ?, ?, 'draft', ?, ?, ?, ?, ?)`
+          shipping_address, buyer_notes, subtotal_amount, total_amount, updated_at)
+       VALUES (?, ?, ?, 'draft', ?, ?, ?, ?, ?, ?)`
     ).bind(orderId, supplierAccountId, buyerAccountId, currency,
            typeof body.shipping_address === 'string' ? body.shipping_address : null,
            typeof body.buyer_notes === 'string' ? body.buyer_notes : null,
-           validatedItems.length ? subtotal : null, validatedItems.length ? subtotal : null),
+           validatedItems.length ? subtotal : null, validatedItems.length ? subtotal : null, revision),
     ...validatedItems.map(it =>
       env.DB.prepare(
         `INSERT INTO wholesale_order_items
@@ -33666,7 +33883,7 @@ const handleCreateWholesaleOrder: Handler = async (request, env) => {
     { supplier_account_id: supplierAccountId, currency, item_count: validatedItems.length }
   );
 
-  return json({ order_id: orderId }, 201);
+  return json({ order_id: orderId, updated_at: revision }, 201);
 };
 
 // PUT /api/wholesale/orders/:id
@@ -33692,12 +33909,17 @@ const handleUpdateWholesaleOrder: Handler = async (request, env, params) => {
     return json({ error: 'Only the buyer can edit this order.' }, 403);
   }
   if (order.status !== 'draft' && order.status !== 'replied') {
-    return json({ error: `Order is ${order.status} — not editable.` }, 400);
+    return restError(400, `Order is ${order.status} — not editable.`, 'wholesale_state_changed');
   }
 
   let body: any;
   try { body = await request.json(); } catch { return json({ error: 'Invalid JSON body' }, 400); }
+  const conflict = () => restError(409, 'This wholesale order changed. Reopen the draft before editing.', 'wholesale_state_changed');
+  if (body.expected_updated_at !== undefined && body.expected_updated_at !== order.updated_at) return conflict();
 
+  const sameDraft = 'id = ? AND buyer_account_id = ? AND status = ? AND updated_at IS ?';
+  const previous = [orderId, accountId, order.status, order.updated_at];
+  const currentDraft = `EXISTS (SELECT 1 FROM wholesale_orders WHERE ${sameDraft})`;
   const stmts: D1PreparedStatement[] = [];
   const updates: string[] = [];
   const binds: any[] = [];
@@ -33709,14 +33931,6 @@ const handleUpdateWholesaleOrder: Handler = async (request, env, params) => {
   if (typeof body.buyer_notes === 'string' || body.buyer_notes === null) {
     updates.push('buyer_notes = ?');
     binds.push(body.buyer_notes);
-  }
-
-  if (updates.length > 0) {
-    updates.push("updated_at = datetime('now')");
-    binds.push(orderId);
-    stmts.push(env.DB.prepare(
-      `UPDATE wholesale_orders SET ${updates.join(', ')} WHERE id = ?`
-    ).bind(...binds));
   }
 
   // Replace items if provided
@@ -33780,35 +33994,34 @@ const handleUpdateWholesaleOrder: Handler = async (request, env, params) => {
 
     const subtotal = validated.reduce((sum, item) => sum + item.line_total, 0);
     if (!Number.isFinite(subtotal)) return json({ error: 'Wholesale subtotal is too large.' }, 400);
-    stmts.push(env.DB.prepare(
-      `UPDATE wholesale_orders SET currency = ?, subtotal_amount = ?, total_amount = ?,
-              updated_at = datetime('now') WHERE id = ?`
-    ).bind(currency, subtotal, subtotal, orderId));
-    stmts.push(env.DB.prepare('DELETE FROM wholesale_order_items WHERE order_id = ?').bind(orderId));
+    updates.push('currency = ?', 'subtotal_amount = ?', 'total_amount = ?');
+    binds.push(currency, subtotal, subtotal);
+    // The revision changes in the final statement. Every item sees the same
+    // original snapshot inside this batch.
+    stmts.push(env.DB.prepare(`DELETE FROM wholesale_order_items WHERE order_id = ? AND ${currentDraft}`).bind(orderId, ...previous));
     for (const it of validated) {
       stmts.push(env.DB.prepare(
         `INSERT INTO wholesale_order_items
            (id, order_id, supplier_listing_id, profile_id, grams,
             unit_price_amount, unit_price_currency, line_total)
-         VALUES (lower(hex(randomblob(16))), ?, ?, ?, ?, ?, ?, ?)`
+         SELECT lower(hex(randomblob(16))), ?, ?, ?, ?, ?, ?, ? WHERE ${currentDraft}`
       ).bind(orderId, it.supplier_listing_id, it.profile_id, it.grams,
-             it.unit_price_amount, it.unit_price_currency, it.line_total));
+             it.unit_price_amount, it.unit_price_currency, it.line_total, ...previous));
     }
   }
 
-  if (stmts.length === 0) return json({ ok: true });
-
-  try {
-    await env.DB.batch([wholesaleStatusAssertion(env, order), ...stmts]);
-  } catch (error) {
-    if (/malformed JSON/i.test(String(error))) return json({ error: 'The wholesale order changed. Refresh and try again.' }, 409);
-    throw error;
-  }
+  if (!updates.length) return json({ ok: true, updated_at: order.updated_at });
+  const lastUpdated = Date.parse(toIsoTime(order.updated_at) ?? '');
+  const revision = new Date(Number.isFinite(lastUpdated) ? Math.max(Date.now(), lastUpdated + 1) : Date.now()).toISOString();
+  stmts.push(env.DB.prepare(`UPDATE wholesale_orders SET ${updates.join(', ')}, updated_at = ? WHERE ${sameDraft}`)
+    .bind(...binds, revision, ...previous));
+  const results = await env.DB.batch(stmts);
+  if (!results.at(-1)?.meta.changes) return conflict();
 
   await logPlatformAction(env, 'wholesale.updated', userId, email,
     'wholesale_order', orderId, { items_replaced: itemsReplaced });
 
-  return json({ ok: true });
+  return json({ ok: true, updated_at: revision });
 };
 
 // POST /api/wholesale/orders/:id/transition
@@ -33852,6 +34065,10 @@ async function transitionWholesaleOrder(
   const isSupplier = order.supplier_account_id === accountId;
   const now = new Date().toISOString();
   const stmts: D1PreparedStatement[] = [];
+  // The quote and status used for this action must still be current at its write.
+  const sameOrder = 'id = ? AND status = ? AND updated_at IS ?';
+  const priorOrder = [orderId, order.status, order.updated_at];
+  const changedOrder = (message: string, status = 409) => restError(status, message, 'wholesale_state_changed');
   let assertion = wholesaleStatusAssertion(env, order);
 
   // Old drafts are subject to the same count check when the buyer submits
@@ -33882,7 +34099,10 @@ async function transitionWholesaleOrder(
   if (to === 'submitted') {
     if (!isBuyer) return json({ error: 'Only the buyer can submit.' }, 403);
     if (order.status !== 'draft' && order.status !== 'replied') {
-      return json({ error: `Cannot submit from ${order.status}.` }, 400);
+      return changedOrder(`Cannot submit from ${order.status}.`, 400);
+    }
+    if (body.expected_updated_at !== undefined && body.expected_updated_at !== order.updated_at) {
+      return changedOrder('This wholesale order changed. Review the latest draft before submitting.');
     }
     // Refuse to submit an empty order
     const itemCount = await env.DB.prepare(
@@ -33895,23 +34115,23 @@ async function transitionWholesaleOrder(
       return json({ error: 'Cannot submit without a shipping address.' }, 400);
     }
     stmts.push(env.DB.prepare(
-      `UPDATE wholesale_orders SET status = 'submitted', submitted_at = ?, updated_at = ? WHERE id = ?`
-    ).bind(now, now, orderId));
+      `UPDATE wholesale_orders SET status = 'submitted', submitted_at = ?, updated_at = ? WHERE ${sameOrder}`
+    ).bind(now, now, ...priorOrder));
   }
   else if (to === 'replied') {
     if (!isSupplier) return json({ error: 'Only the supplier can reply with adjustments.' }, 403);
     if (order.status !== 'submitted') {
-      return json({ error: `Cannot reply from ${order.status}.` }, 400);
+      return changedOrder(`Cannot reply from ${order.status}.`, 400);
     }
     const supplierNotes = typeof body.supplier_notes === 'string' ? body.supplier_notes : null;
     stmts.push(env.DB.prepare(
-      `UPDATE wholesale_orders SET status = 'replied', replied_at = ?, supplier_notes = ?, updated_at = ? WHERE id = ?`
-    ).bind(now, supplierNotes, now, orderId));
+      `UPDATE wholesale_orders SET status = 'replied', replied_at = ?, supplier_notes = ?, updated_at = ? WHERE ${sameOrder}`
+    ).bind(now, supplierNotes, now, ...priorOrder));
   }
   else if (to === 'confirmed') {
     if (!isSupplier) return json({ error: 'Only the supplier can confirm.' }, 403);
     if (order.status !== 'submitted') {
-      return json({ error: `Cannot confirm from ${order.status}.` }, 400);
+      return changedOrder(`Cannot confirm from ${order.status}.`, 400);
     }
     const shippingInput = body.shipping_amount;
     const shippingAmount = shippingInput == null || (typeof shippingInput === 'string' && !shippingInput.trim())
@@ -33928,13 +34148,13 @@ async function transitionWholesaleOrder(
            shipping_amount = ?, total_amount = ?,
            supplier_notes = COALESCE(?, supplier_notes),
            updated_at = ?
-       WHERE id = ?`
-    ).bind(now, shippingAmount, newTotal, supplierNotes, now, orderId));
+       WHERE ${sameOrder}`
+    ).bind(now, shippingAmount, newTotal, supplierNotes, now, ...priorOrder));
   }
   else if (to === 'shipped') {
     if (!isSupplier) return json({ error: 'Only the supplier can mark shipped.' }, 403);
     if (order.status !== 'confirmed') {
-      return json({ error: `Cannot ship from ${order.status}.` }, 400);
+      return changedOrder(`Cannot ship from ${order.status}.`, 400);
     }
     const tracking = typeof body.tracking_number === 'string' ? body.tracking_number.trim() : '';
     const carrier = typeof body.carrier === 'string' ? body.carrier.trim() : '';
@@ -33944,8 +34164,8 @@ async function transitionWholesaleOrder(
       `UPDATE wholesale_orders
        SET status = 'shipped', shipped_at = ?,
            tracking_number = ?, carrier = ?, updated_at = ?
-       WHERE id = ?`
-    ).bind(now, tracking, carrier, now, orderId));
+       WHERE ${sameOrder}`
+    ).bind(now, tracking, carrier, now, ...priorOrder));
   }
   else if (to === 'received') {
     if (!isBuyer) return json({ error: 'Only the buyer can mark received.' }, 403);
@@ -33980,15 +34200,15 @@ async function transitionWholesaleOrder(
     // Either party can cancel before ship.
     if (!isBuyer && !isSupplier) return json({ error: 'Forbidden' }, 403);
     if (order.status === 'shipped' || order.status === 'received' || order.status === 'cancelled') {
-      return json({ error: `Cannot cancel an order that is ${order.status}.` }, 400);
+      return changedOrder(`Cannot cancel an order that is ${order.status}.`, 400);
     }
     const reason = typeof body.cancel_reason === 'string' ? body.cancel_reason : null;
     stmts.push(env.DB.prepare(
       `UPDATE wholesale_orders
        SET status = 'cancelled', cancelled_at = ?, cancelled_by_account_id = ?,
            cancel_reason = ?, updated_at = ?
-       WHERE id = ?`
-    ).bind(now, accountId, reason, now, orderId));
+       WHERE ${sameOrder}`
+    ).bind(now, accountId, reason, now, ...priorOrder));
   }
 
   try {
@@ -34000,7 +34220,8 @@ async function transitionWholesaleOrder(
         && (to === 'received' || (to === 'invoiced' && wholesaleIsInvoiced(latest.order)))) {
         return json({ ok: true, status: 'received', invoiced: wholesaleIsInvoiced(latest.order), idempotent: true });
       }
-      return json({ error: 'The wholesale order or stock changed. Refresh and try again.' }, 409);
+      return restError(409, 'The wholesale order or stock changed. Refresh and try again.',
+        to === 'received' ? 'wholesale_receipt_stock_changed' : 'wholesale_state_changed');
     }
     if (to === 'received' && /cannot be negative/i.test(String(error))) {
       return json({ error: 'Supplier stock is insufficient for this receipt' }, 409);
@@ -34026,10 +34247,8 @@ async function prepareWholesaleStockReceipt(
   env: Env, order: WholesaleOrderRow
 ): Promise<WholesaleActionStatements> {
   const items = await env.DB.prepare(
-    `SELECT supplier_listing_id, profile_id, SUM(grams) AS grams, SUM(line_total) AS line_total,
-            MIN(unit_price_currency) AS unit_price_currency
-       FROM wholesale_order_items WHERE order_id = ?
-      GROUP BY supplier_listing_id, profile_id`
+    `SELECT id, supplier_listing_id, profile_id, grams, line_total, unit_price_currency
+       FROM wholesale_order_items WHERE order_id = ? ORDER BY id`
   ).bind(order.id).all<{
     supplier_listing_id: string;
     profile_id: string;
@@ -34041,6 +34260,7 @@ async function prepareWholesaleStockReceipt(
   if (!items.results.length) return { error: json({ error: 'Wholesale order has no stock lines.' }, 409) };
 
   const stmts: D1PreparedStatement[] = [];
+  const buyerDestinations = new Map<string, { listingId: string; productId: string; newPurchase: boolean }>();
 
   for (const item of items.results) {
     const { grams } = item;
@@ -34076,43 +34296,47 @@ async function prepareWholesaleStockReceipt(
       ).bind(crypto.randomUUID(), -grams, `Wholesale order ${order.id}`, legacyProductId, order.supplier_account_id));
     }
 
-    // Find the buyer's listing for this profile or create it.
-    const buyerListing = await env.DB.prepare(
-      `SELECT id, legacy_product_id, stock_grams, fixed_retail_price_usd
-       FROM product_listings WHERE account_id = ? AND profile_id = ?`
-    ).bind(order.buyer_account_id, item.profile_id).first<{
-      id: string;
-      legacy_product_id: string | null;
-      stock_grams: number | null;
-      fixed_retail_price_usd: number | null;
-    }>();
 
+    // Repeated lines share the same destination, even before the batch creates it.
+    const planned = buyerDestinations.get(item.profile_id);
+    const buyerListing = planned ? null : await env.DB.prepare(
+      `SELECT id, legacy_product_id, stock_grams, fixed_retail_price_usd FROM product_listings
+       WHERE account_id = ? AND profile_id = ?`
+    ).bind(order.buyer_account_id, item.profile_id).first<{
+      id: string; legacy_product_id: string | null; stock_grams: number | null; fixed_retail_price_usd: number | null;
+    }>();
+    const buyerListingId = planned?.listingId ?? buyerListing?.id ?? crypto.randomUUID().replace(/-/g, '');
     const holding = buyerListing?.legacy_product_id ? await env.DB.prepare(
       'SELECT id FROM products WHERE id = ? AND account_id = ?'
     ).bind(buyerListing.legacy_product_id, order.buyer_account_id).first<{ id: string }>() : null;
+    const existingProductId = planned?.productId ?? holding?.id;
+    const buyerProductId = existingProductId ?? crypto.randomUUID();
 
-    let buyerListingId: string;
-    if (buyerListing) {
-      buyerListingId = buyerListing.id;
-      // A new holding must start with the stock observed on the existing listing.
+    if (!planned) {
+      // Another receipt or a Stock edit can change the mapping before commit.
+      // Refuse that batch so the retry uses the current listing and holding.
       stmts.push(env.DB.prepare(
-        `SELECT json(CASE WHEN EXISTS (
-           SELECT 1 FROM product_listings l
-           WHERE l.id = ? AND l.legacy_product_id IS ? AND (
-             (l.stock_grams IS ? AND ? = 0)
-             OR (? = 1 AND EXISTS (SELECT 1 FROM products p WHERE p.id = l.legacy_product_id AND p.account_id = l.account_id))
-           )
-         ) THEN 'true' ELSE 'wholesale_buyer_listing_changed' END)`
-      ).bind(buyerListingId, buyerListing.legacy_product_id, buyerListing.stock_grams, Number(Boolean(holding)), Number(Boolean(holding))));
+        `SELECT json(CASE WHEN
+           (SELECT id FROM product_listings WHERE account_id = ? AND profile_id = ?) IS ?
+           AND (SELECT legacy_product_id FROM product_listings WHERE id = ?) IS ?
+           AND (? OR (SELECT stock_grams FROM product_listings WHERE id = ?) IS ?)
+           AND EXISTS(SELECT 1 FROM products WHERE id = ? AND account_id = ?) = ?
+         THEN 'true' ELSE 'wholesale_receipt_stock_changed' END)`
+      ).bind(order.buyer_account_id, item.profile_id, buyerListing?.id ?? null,
+        buyerListing?.id ?? null, buyerListing?.legacy_product_id ?? null,
+        holding ? 1 : 0, buyerListing?.id ?? null, buyerListing?.stock_grams ?? null,
+        buyerListing?.legacy_product_id ?? null, order.buyer_account_id, holding ? 1 : 0));
+    }
+
+    if (planned || buyerListing) {
       stmts.push(env.DB.prepare(
         `UPDATE product_listings
          SET stock_grams = COALESCE(stock_grams, 0) + ?, updated_at = datetime('now'),
              status = CASE WHEN status = 'archived' THEN 'active' ELSE status END
-         WHERE id = ?`
-      ).bind(grams, buyerListingId));
+         WHERE id = ? AND account_id = ?`
+      ).bind(grams, buyerListingId, order.buyer_account_id));
     } else {
-      // Explicit NULLs keep the schema's default prices off the new listing.
-      buyerListingId = crypto.randomUUID().replace(/-/g, '').slice(0, 32);
+      // Explicit money fields avoid the listing table's default cost, freight and markup.
       stmts.push(env.DB.prepare(
         `INSERT INTO product_listings
            (id, account_id, profile_id, stock_grams, listing_photos, status, is_public,
@@ -34120,30 +34344,34 @@ async function prepareWholesaleStockReceipt(
          VALUES (?, ?, ?, ?, '[]', 'active', 1, NULL, NULL, NULL)`
       ).bind(buyerListingId, order.buyer_account_id, item.profile_id, grams));
     }
-    // Keep the account-local holding used by Stock and Shop attached to the listing.
-    const buyerProductId = holding?.id ?? crypto.randomUUID();
-    if (holding) {
+    // Keep the account-local holding used by normal Stock attached to the listing.
+    if (existingProductId) {
       stmts.push(env.DB.prepare(
-        `UPDATE products
-         SET stock_grams = COALESCE(stock_grams, 0) + ?, stock_known_at = datetime('now'),
-             status = CASE WHEN status = 'Sold Out' THEN 'Active' ELSE status END,
-             sold_out_at = CASE WHEN status = 'Sold Out' THEN NULL ELSE sold_out_at END
+        `UPDATE products SET stock_grams = COALESCE(stock_grams, 0) + ?, stock_known_at = datetime('now'),
+           status = CASE WHEN status = 'Sold Out' THEN 'Active' ELSE status END,
+           sold_out_at = CASE WHEN status = 'Sold Out' THEN NULL ELSE sold_out_at END
          WHERE id = ? AND account_id = ?`
       ).bind(grams, buyerProductId, order.buyer_account_id));
     } else {
-      const profile = await env.DB.prepare('SELECT * FROM tea_profiles WHERE id = ?')
-        .bind(item.profile_id).first<Record<string, any>>();
+      const profile = await env.DB.prepare('SELECT * FROM tea_profiles WHERE id = ?').bind(item.profile_id).first();
       if (!profile) return { error: json({ error: 'Wholesale tea identity is missing' }, 409) };
-      const existingGrams = buyerListing?.stock_grams ?? 0;
-      const cost = existingGrams ? undefined : { amount: item.line_total, currency: item.unit_price_currency };
-      stmts.push(...networkProductStatements(
-        env, buyerProductId, order.buyer_account_id, profile, existingGrams + grams,
-        buyerListing?.fixed_retail_price_usd ?? null, null, cost,
-      ));
-      stmts.push(env.DB.prepare(
-        'UPDATE product_listings SET legacy_product_id = ? WHERE id = ? AND account_id = ?'
-      ).bind(buyerProductId, buyerListingId, order.buyer_account_id));
+      const priorStock = buyerListing?.stock_grams ?? 0;
+      const cost = priorStock === 0 ? { amount: Number(item.line_total), currency: item.unit_price_currency } : undefined;
+      stmts.push(...networkProductStatements(env, buyerProductId, order.buyer_account_id, profile,
+        priorStock + grams, buyerListing?.fixed_retail_price_usd ?? null, null, cost));
+      stmts.push(env.DB.prepare('UPDATE product_listings SET legacy_product_id = ? WHERE id = ? AND account_id = ?')
+        .bind(buyerProductId, buyerListingId, order.buyer_account_id));
     }
+    if (planned?.newPurchase) {
+      stmts.push(env.DB.prepare(
+        `UPDATE products SET quantity_purchased = quantity_purchased + ?, cost_amount = cost_amount + ?
+         WHERE id = ? AND account_id = ?`
+      ).bind(grams, item.line_total, buyerProductId, order.buyer_account_id));
+    }
+    buyerDestinations.set(item.profile_id, {
+      listingId: buyerListingId, productId: buyerProductId,
+      newPurchase: planned?.newPurchase ?? (!holding && !buyerListing?.stock_grams),
+    });
     stmts.push(env.DB.prepare(
       `INSERT INTO stock_ledger (id, account_id, product_id, delta, balance_after, movement_unit, reason, note)
        SELECT ?, account_id, id, ?, stock_grams, 'gram', 'WHOLESALE_RECEIPT', ?
@@ -34250,18 +34478,18 @@ async function prepareWholesaleInvoices(
     [supplierInvoiceId, order.supplier_account_id, buyerAccount?.name || 'Wholesale buyer', supplierPrefix],
     [buyerInvoiceId, order.buyer_account_id, supplierAccount?.name || 'Wholesale supplier', buyerPrefix],
   ] as Array<[string, string, string, string]>) {
+    const shortNumber = `${prefix}-WS-${orderShortId}`;
+    const fullNumber = `${prefix}-WS-${order.id.toUpperCase()}`;
+    // Pick the number in the invoice batch so competing orders cannot both claim it.
     stmts.push(env.DB.prepare(
       `INSERT INTO invoices
          (account_id, id, invoice_number, customer_name, display_currency,
           shipping_cost_usd, status, inventory_deducted, fulfilled_at, payment_status, notes)
-       VALUES (?, ?, ?, ?, ?, ?, 'Filled', 1, datetime(?), 'unpaid', ?)`
+       SELECT ?, ?, CASE WHEN EXISTS (SELECT 1 FROM invoices WHERE account_id = ? AND invoice_number = ?)
+         THEN ? ELSE ? END, ?, ?, ?, 'Filled', 1, datetime(?), 'unpaid', ?`
     ).bind(
-      accountId, invoiceId,
-      `${prefix}-WS-${orderShortId}`,
-      counterparty,
-      order.currency,
-      shippingUsd,
-      order.received_at ?? now,
+      accountId, invoiceId, accountId, shortNumber, fullNumber, shortNumber,
+      counterparty, order.currency, shippingUsd, order.received_at ?? now,
       `Wholesale order ${order.id}. See wholesale_orders table.`
     ));
     for (const line of wholesaleLines) {
@@ -35038,18 +35266,12 @@ const handleReadSession: Handler = async (request, env) => {
 };
 
 // GET /api/public/read/publish-state
-// Every visitor's browser and the edge's crawler meta read this. Short-lived
-// cache, so a press reaches a stranger within seconds rather than at the next
-// deploy. A failure answers 503 and the caller falls back to the map.
+// Read navigation must see a withdrawal on its next request.
 const handleGetReadPublishState: Handler = async (_request, env) => {
   try {
-    const states = await readPublishStates(env);
-    return new Response(JSON.stringify({ states }), {
-      status: 200,
-      headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=15' },
-    });
+    return noStoreJson({ states: await readPublishStates(env) });
   } catch {
-    return json({ error: 'Read publish state unavailable', code: 'read_publish_unavailable' }, 503);
+    return noStoreJson({ error: 'Read publish state unavailable', code: 'read_publish_unavailable' }, 503);
   }
 };
 
@@ -35240,14 +35462,15 @@ const handleListPendingReceipts: Handler = async (request, env) => {
   const includeClosed=query.get('include_closed')==='1';
   const status=query.get('status')||(includeClosed?'all':'pending');
   const entry=query.get('compass_entry_id');
+  const receiptKey=query.get('idempotency_key');
   if(!['pending','accepted','rejected','all'].includes(status))return json({error:'Invalid receipt status'},400);
   const r = await env.DB.prepare(
     `SELECT p.*, e.name AS tea_name, e.vendor_name
        FROM curate_receipt_proposals p
        LEFT JOIN tea_compass_entries e ON e.id = p.compass_entry_id AND e.account_id = p.account_id
-      WHERE p.account_id = ? ${status==='all'?'':'AND p.status = ?'} ${entry?'AND p.compass_entry_id = ?':''}
+      WHERE p.account_id = ? ${status==='all'?'':'AND p.status = ?'} ${entry?'AND p.compass_entry_id = ?':''} ${receiptKey?'AND p.idempotency_key = ?':''}
       ORDER BY p.created_at DESC${includeClosed ? '' : ' LIMIT 200'}`
-  ).bind(ctx.accountId,...(status==='all'?[]:[status]),...(entry?[entry]:[])).all();
+  ).bind(ctx.accountId,...(status==='all'?[]:[status]),...(entry?[entry]:[]),...(receiptKey?[receiptKey]:[])).all();
   return json({ pending: r.results ?? [] });
 };
 
@@ -35921,6 +36144,7 @@ const routes: [string, string, Handler][] = [
   // User Favorites
   ['GET', '/api/user/favorites', handleGetUserFavorites],
   ['PUT', '/api/user/favorites', handlePutUserFavorites],
+  ['PUT', '/api/user/favorites/:id', handleSetUserFavorite],
 
   // Personal cellar (stock spine step 4) — location-less, person-owned stock.
   ['GET', '/api/me/private-sits', handleMemberPrivateSits],
@@ -36778,7 +37002,10 @@ const requestHandler = {
           cancel: (scope, lineId) => cancelInventoryLine(env, scope, lineId),
           receiveImport: (scope, line, key) => receiveFinalizedImportLine(env, scope, line, key),
         },
-        stockMovements: { apply: (scope, productId, input) => applyStockMovement(env, scope, productId, input) },
+        stockMovements: {
+          apply: (scope, productId, input) => applyStockMovement(env, scope, productId, input),
+          prepareInvoice: (scope, productId, input, invoice) => prepareInvoiceStockMovement(env, scope, productId, input, invoice),
+        },
         // The same functions the routes call, so an agent's step is the page's step.
         wholesale: { transition: (scope, orderId, body) => transitionWholesaleOrder(env, scope, orderId, body) },
         personal: {
@@ -36788,6 +37015,7 @@ const requestHandler = {
           teaChest: (userId) => listMyTeaChest(env, userId),
           journal: (userId, email, accountId) => listMyJournal(env, email, userId, accountId),
         },
+        invoiceSellerContext: (accountId, sellerId) => invoiceSellerAuthorizationContext(env, accountId, { sold_by_user_id: sellerId }),
         // draft_invoice's pay link: the same one the admin's Share pay link gives.
         invoicePayLinks: {
           payUrl: async (accountId, invoiceId) => {

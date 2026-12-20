@@ -70,7 +70,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
   useReturnPlace(Boolean(access?.invoice?.lines?.length));
   const { keep: keepInvoice, notKept } = useInvoiceKeep({
     slug, token: shareToken, signedIn: access?.viewer.signed_in === true,
-    kept: access?.invoice?.kept === true, yoursToSend: access?.invoice?.yours_to_send === true,
+    kept: access?.invoice?.kept === true, lines: access?.invoice?.lines ?? [], yoursToSend: access?.invoice?.yours_to_send === true,
   });
   const open = access?.access === 'open';
 
@@ -335,7 +335,8 @@ export default function ProfilePaymentPage({ onAddToCart }: {
         <div className="mt-2">
           <PayInvoiceTeas lines={invoiceLines} invoiceNumber={access.invoice?.invoice_number ?? null} sellerSlug={sellerSlug}
             onAddToCart={sellerSlug && onAddToCart ? (item, grams, total) => onAddToCart(item, grams, total, { storeSlug: sellerSlug, storeName: sellerName }) : undefined}
-            onSave={access.invoice?.yours_to_send ? undefined : access.viewer.signed_in ? keepInvoice : () => navigate(invoiceJoinPath(joinTeaser, 'signin'))}
+            onSave={access.invoice?.yours_to_send ? undefined : access.viewer.signed_in
+              ? keepInvoice : productId => navigate(invoiceJoinPath(joinTeaser, 'signin', productId))}
             signedIn={access.viewer.signed_in}
             onJoin={mode => navigate(invoiceJoinPath(joinTeaser, mode))}
             discountEditor={access.invoice?.yours_to_send && access.invoice.discount_editable && shareToken ? (

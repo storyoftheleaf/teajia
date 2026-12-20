@@ -51,6 +51,7 @@ function HostingAccess() {
     queryFn: () => api.hosting.get(),
     enabled: signedIn && isSessionReady,
     staleTime: 60_000,
+    refetchOnWindowFocus: 'always',
     ...PART_QUERY,
   });
   const view = partView(hosting);

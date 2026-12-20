@@ -173,6 +173,13 @@ export function favouritesRoutes<E extends FavouritesEnv>(deps: Deps<E>): [strin
     return privateJson({ kept });
   };
 
+  const unkeepShopTea: Handler<E> = async (request, env, { id }) => {
+    const user = await signedIn(request, env);
+    if ('error' in user) return user.error;
+    await setFavourite(env.DB, user.userId, 'shop_tea', id, false);
+    return privateJson({ kept: false });
+  };
+
   const markChestTea: Handler<E> = async (request, env, { id }) => {
     const user = await signedIn(request, env);
     if ('error' in user) return user.error;
@@ -188,6 +195,7 @@ export function favouritesRoutes<E extends FavouritesEnv>(deps: Deps<E>): [strin
     ['GET', '/api/me/favourites', list],
     ['PUT', '/api/me/favourites/articles/:id', keepArticle(true)],
     ['DELETE', '/api/me/favourites/articles/:id', keepArticle(false)],
+    ['DELETE', '/api/me/favourites/shop-teas/:id', unkeepShopTea],
     ['PUT', '/api/me/cellar/:id/favourite', markChestTea],
   ];
 }

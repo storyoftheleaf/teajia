@@ -118,6 +118,33 @@ export async function prepareCompassSampleWrite(
   const guards=await captureCurateSampleGuards(db,accountId,sampleId,productId);
   return {statements,sampleId,setId,changes,guards,teaAfter};
 }
+/** Apply the first measured Source receipt to one unambiguous sourcing portion. */
+export function measureSourceReceiptPortion(
+  db: D1Database,
+  { accountId, entryId, grams }: { accountId: string; entryId: string; grams: number },
+): D1PreparedStatement {
+  return db.prepare(
+    `UPDATE tea_samples AS portion
+        SET grams = ?, grams_known = 1, updated_at = datetime('now')
+      WHERE portion.account_id = ? AND portion.compass_entry_id = ?
+        AND portion.id LIKE 'curate-sample-%' AND portion.grams_known = 0
+        AND portion.status IN ('received', 'untasted')
+        AND portion.id = (
+          SELECT min(s.id)
+            FROM tea_samples s
+            JOIN tea_sample_sets ss ON ss.id = s.set_id AND ss.account_id = s.account_id
+           WHERE s.account_id = portion.account_id AND s.compass_entry_id = portion.compass_entry_id
+             AND s.archived_at IS NULL AND ss.archived = 0 AND ss.purpose = 'sourcing'
+          HAVING count(*) = 1
+        )
+        AND NOT EXISTS (
+          SELECT 1 FROM curate_receipt_proposals previous
+           WHERE previous.account_id = portion.account_id AND previous.compass_entry_id = portion.compass_entry_id
+             AND previous.status = 'accepted' AND previous.purpose = 'sample' AND previous.acquisition_kind = 'free_sample'
+        )`,
+  ).bind(grams, accountId, entryId);
+}
+
 export async function prepareSampleLifecycleSync(db: D1Database, accountId: string, input: { sampleId: string; status: string; hasTasting?: boolean }): Promise<D1PreparedStatement[]> {
   const state = input.hasTasting ? 'tasted' : compassStateForSample(input.status);
   const row = await db.prepare('SELECT compass_entry_id FROM tea_samples WHERE id = ? AND account_id = ? AND archived_at IS NULL').bind(input.sampleId, accountId).first<{compass_entry_id: string | null}>();

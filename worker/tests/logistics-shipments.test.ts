@@ -90,7 +90,11 @@ describe('supplier → logistics → studio through actual worker REST and MCP',
   expect((await f.rest('POST','logistics/shipments',f.createInput('loser'))).status).toBe(409);
   expect(f.db.sqlite.prepare('SELECT COUNT(*) n FROM logistics_shipments').get()).toEqual({n:1});
   const s=(await f.call('list_logistics')).shipments[0];const line=s.lines[0];await f.confirm('dispatch_logistics_shipment',{shipment_id:s.id});
-  expect((await f.rest('POST',`logistics/shipments/${s.id}/receive`,{idempotency_key:'over',lines:[{line_id:line.id,quantity:line.quantity+1}]})).status).toBe(409);
+  const excess = await f.rest('POST', `logistics/shipments/${s.id}/receive`, {
+    idempotency_key: 'over', lines: [{ line_id: line.id, quantity: line.quantity + 1 }],
+  });
+  expect(excess).toMatchObject({ status: 409, body: { code: 'studio_receipt_changed' } });
+  expect(f.db.sqlite.prepare('SELECT COUNT(*) n FROM stock_ledger').get()).toEqual({ n: 0 });
   const args={shipment_id:s.id,idempotency_key:'same',lines:[{line_id:line.id,quantity:1}]};await f.confirm('receive_logistics_shipment',args);
   expect((await f.call('receive_logistics_shipment',{...args,lines:[{line_id:line.id,quantity:2}]})).error).toContain('different quantities');
   expect((await f.rest('POST','inventory/receipt-lines/tea-line/cancel-remaining',{})).status).toBe(409);

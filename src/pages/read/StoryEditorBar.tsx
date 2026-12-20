@@ -96,26 +96,28 @@ interface StoryEditorBarProps {
  * (the toolbar's "done editing" takes over).
  */
 export const EditWord: React.FC = () => {
-  const { isOwner, editing, setEditing } = useStoryEdit();
+  const { isOwner, editing, setEditing, draftAccess, retryDraft } = useStoryEdit();
   if (!isOwner || editing) return null;
   return (
     <button
       type="button"
-      onClick={() => setEditing(true)}
+      onClick={draftAccess === 'unavailable' ? retryDraft : () => setEditing(true)}
+      disabled={draftAccess === 'loading'}
       className="tj-share"
       data-testid="read-edit-bar"
-      title="Owner editing"
+      title={draftAccess === 'unavailable' ? 'Retry loading the draft' : 'Owner editing'}
+      aria-label={draftAccess === 'unavailable' ? 'Retry loading the draft' : undefined}
       style={{ flexShrink: 0, background: 'none', border: 0, cursor: 'pointer', padding: '12px 4px', margin: '-12px 0', fontFamily: 'var(--font-sans)', fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--tj-read-taupe)' }}
     >
-      Edit
+      {draftAccess === 'unavailable' ? 'Retry draft' : 'Edit'}
     </button>
   );
 };
 
 const StoryEditorBar: React.FC<StoryEditorBarProps> = ({ corner = false, inBar = false }) => {
   const {
-    isOwner, editing, setEditing, previewVisitor, setPreviewVisitor,
-    dirty, saving, canPublish, publish, versions, refreshVersions, restore,
+    isOwner, editing, setEditing, draftAccess, retryDraft, previewVisitor, setPreviewVisitor,
+    dirty, saving, restoring, canPublish, publish, versions, refreshVersions, restore,
     frames, photos, photoOpen,
   } = useStoryEdit();
   const [showHistory, setShowHistory] = useState(false);
@@ -131,7 +133,7 @@ const StoryEditorBar: React.FC<StoryEditorBarProps> = ({ corner = false, inBar =
 
   if (!isOwner || photoOpen) return null;
 
-  const status = saving ? 'saving…' : dirty ? 'unsaved draft' : 'draft saved';
+  const status = restoring ? 'restoring…' : saving ? 'saving…' : dirty ? 'unsaved draft' : 'draft saved';
   const emptyFrames = frames.filter((f) => !photos[f.slot]);
 
   const jumpTo = (slot: string) => {
@@ -155,11 +157,13 @@ const StoryEditorBar: React.FC<StoryEditorBarProps> = ({ corner = false, inBar =
       <div style={corner ? { ...barWrap(false), top: 'calc(env(safe-area-inset-top, 0px) - 2px)', right: -2 } : barWrap(false)}>
         <button
           type="button"
-          onClick={() => setEditing(true)}
+          onClick={draftAccess === 'unavailable' ? retryDraft : () => setEditing(true)}
+          disabled={draftAccess === 'loading'}
+          aria-label={draftAccess === 'unavailable' ? 'Retry loading the draft' : undefined}
           style={{ padding: 6, margin: corner ? 0 : -6, background: 'none', border: 0, cursor: 'pointer' }}
           onMouseOver={(e) => { const chip = e.currentTarget.firstElementChild as HTMLElement; chip.style.color = 'var(--tj-read-cream)'; chip.style.borderColor = 'rgb(var(--tj-read-gold-rgb) / 0.6)'; }}
           onMouseOut={(e) => { const chip = e.currentTarget.firstElementChild as HTMLElement; chip.style.color = 'rgb(var(--tj-read-taupe-rgb) / 0.75)'; chip.style.borderColor = corner ? 'transparent' : 'rgb(var(--tj-read-gold-rgb) / 0.25)'; }}
-          title="Owner editing"
+          title={draftAccess === 'unavailable' ? 'Retry loading the draft' : 'Owner editing'}
         >
           <span
             style={{
@@ -177,7 +181,7 @@ const StoryEditorBar: React.FC<StoryEditorBarProps> = ({ corner = false, inBar =
               WebkitBackdropFilter: 'blur(6px)',
             }}
           >
-            edit
+            {draftAccess === 'unavailable' ? 'Retry draft' : 'edit'}
           </span>
         </button>
       </div>
@@ -191,7 +195,7 @@ const StoryEditorBar: React.FC<StoryEditorBarProps> = ({ corner = false, inBar =
           Owner ·
         </span>
         {editing && (
-          <span style={{ fontSize: 10, letterSpacing: '0.06em', color: dirty || saving ? 'var(--tj-gold-lt, var(--tj-read-gold-lt-default))' : 'var(--tj-read-dim)', background: 'rgb(var(--tj-read-bg-rgb) / 0.92)', padding: '6px 10px', borderRadius: 3, border: '1px solid rgb(var(--tj-read-gold-rgb) / 0.2)' }}>
+          <span role="status" style={{ fontSize: 10, letterSpacing: '0.06em', color: dirty || saving ? 'var(--tj-gold-lt, var(--tj-read-gold-lt-default))' : 'var(--tj-read-dim)', background: 'rgb(var(--tj-read-bg-rgb) / 0.92)', padding: '6px 10px', borderRadius: 3, border: '1px solid rgb(var(--tj-read-gold-rgb) / 0.2)' }}>
             {status}
           </span>
         )}
@@ -260,7 +264,15 @@ const StoryEditorBar: React.FC<StoryEditorBarProps> = ({ corner = false, inBar =
             <button
               key={v.id}
               type="button"
-              onClick={async () => { await restore(v.id); setShowHistory(false); }}
+              disabled={restoring}
+              onClick={async () => {
+                try {
+                  await restore(v.id);
+                  setShowHistory(false);
+                } catch {
+                  setToast('Restore failed. Try again.');
+                }
+              }}
               style={{ display: 'block', width: '100%', textAlign: 'left', padding: '8px 6px', background: 'transparent', border: 'none', borderBottom: '1px solid rgb(var(--tj-read-gold-rgb) / 0.12)', color: 'var(--tj-read-taupe)', cursor: 'pointer', fontFamily: 'var(--font-sans)', fontSize: 11 }}
             >
               {new Date(v.created_at + 'Z').toLocaleString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
@@ -285,7 +297,7 @@ const StoryEditorBar: React.FC<StoryEditorBarProps> = ({ corner = false, inBar =
       )}
 
       {toast && (
-        <div style={{ alignSelf: IS_TOUCH ? 'stretch' : 'flex-end', textAlign: 'center', padding: '10px 14px', borderRadius: 4, background: 'rgb(var(--tj-read-gold-rgb) / 0.95)', color: 'var(--tj-read-bg)', fontFamily: 'var(--font-sans)', fontSize: 12, letterSpacing: '0.06em' }}>
+        <div role="status" style={{ alignSelf: IS_TOUCH ? 'stretch' : 'flex-end', textAlign: 'center', padding: '10px 14px', borderRadius: 4, background: 'rgb(var(--tj-read-gold-rgb) / 0.95)', color: 'var(--tj-read-bg)', fontFamily: 'var(--font-sans)', fontSize: 12, letterSpacing: '0.06em' }}>
           {toast}
         </div>
       )}

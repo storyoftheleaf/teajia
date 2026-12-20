@@ -27,6 +27,7 @@ export function useHostingStatus(open: boolean) {
     queryFn: () => api.hosting.get(),
     enabled: canCheck,
     staleTime: 60_000,
+    refetchOnWindowFocus: 'always',
     retry: false,
   });
   return { hosting: canCheck && isSuccess ? data : undefined, signedIn: Boolean(token) };

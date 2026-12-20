@@ -15,29 +15,26 @@
  * COLOR_RULES.md Rule 11.
  */
 import React, { useState, useEffect, useLayoutEffect, useRef, useMemo, useCallback } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { useQuery } from '@tanstack/react-query';
-import { api } from '../lib/api';
 import type { DbArticle } from '../types';
 import { SharePanel, type SharePage } from '../components/article/SharePanel';
 import { KeepArticle } from '../components/article/KeepArticle';
+import { ArticleUnavailable } from './read/ArticleUnavailable';
+import { focusArticleQuote, useArticleQuoteLink } from './read/articleQuoteLink';
+import { useArticleReturnLink } from './read/articleReturnLink';
 import { useArticleWisdomReferences } from './wisdom/ArticleWisdomLinks';
-import { useArticleTeaReferences, type ArticleTeaReference } from '../components/article/useArticleTeaReferences';
+import { usePublicationChecking } from './read/PublicationCheck';
+import { articleTeaDestination, useArticleTeaReferences, type ArticleTeaReference } from '../components/article/useArticleTeaReferences';
+import { paginateArticleTeaReferences, paginateCarousel, paginateQaItems, type Page } from './read/articleCarouselPagination';
 
-const ARTICLE_TEAS_PER_PAGE = 6;
+export { paginateArticleTeaReferences, paginateQaItems };
 
-export function paginateArticleTeaReferences(teas: ArticleTeaReference[]): ArticleTeaReference[][] {
-  const pages: ArticleTeaReference[][] = [];
-  for (let index = 0; index < teas.length; index += ARTICLE_TEAS_PER_PAGE) {
-    pages.push(teas.slice(index, index + ARTICLE_TEAS_PER_PAGE));
-  }
-  return pages;
-}
-
-export function paginateQaItems<T extends { q: string; a: string }>(items: T[]): T[][] {
-  return items.map(item => [item]);
-}
+const CONTINUED_PAGE_PREFIX = 'continued:';
+const INLINE_TEA_PAGE_PREFIX = 'inline:';
+const LONG_TEXT_PAGE_PREFIX = 'text:';
+const EXTENDED_CREDITS_PAGE_PREFIX = 'credits:';
+const STRUCTURED_PAGES_PREFIX = 'structured:';
 
 // ─────────────────────────────────────────────────────────────────────────────
 //  Article Pages Reader, 4:5 paginated, Instagram + book ready.
@@ -74,43 +71,6 @@ const PAGE_H = 1350;
 const FRAME_MAX_H_DESKTOP = 1100;
 const FRAME_MAX_W_DESKTOP = 880; // 1100 * 4 / 5
 
-// ─── Page model ──────────────────────────────────────────────────────────────
-
-// Page model. Synthetic pages (cover/masthead/colophon/end) wrap the article;
-// block pages map 1:1 to ArticleBlock[] from the parser. Each ArticleBlock
-// gets its own page kind here, with shape mirroring the block but using
-// `kind` as the discriminator.
-type Page =
-  // Synthetic
-  | { kind: 'cover'; title: string; subtitle?: string; coverImage?: string; category?: string; mark?: string }
-  | { kind: 'masthead'; intro: string; author?: string; authorSlug?: string; date?: string; readingTime?: number }
-  | { kind: 'colophon'; title: string; author?: string; authorSlug?: string; date?: string; category?: string }
-  | { kind: 'tea_references'; teas: ArticleTeaReference[]; heading?: string }
-  | { kind: 'end'; title: string }
-  // Original 8 (kept for the renderers we already wrote)
-  | { kind: 'body'; head: string; paragraphs: string[]; pageNum: number; pageTotal: number }
-  | { kind: 'section'; title: string; numeral: string }
-  // anchorId is the DOM id a creator profile links to (quote-<contributor id>);
-  // highlight is set for a moment when the reader arrived on that anchor.
-  | { kind: 'quote'; text: string; attribution?: string; variant?: 'big' | 'minimal'; anchorId?: string; highlight?: boolean }
-  | { kind: 'image'; url: string; caption?: string; alt: string; variant?: string; images?: string[] }
-  // New block-derived kinds
-  | { kind: 'paragraph_styled'; text: string; variant: 'single' | 'double' | 'justified' | 'center' | 'drop_cap' }
-  | { kind: 'block_cover'; title: string; subtitle?: string; image?: string; kicker?: string; variant?: string }
-  | { kind: 'block_chapter'; title: string; subtitle?: string; number?: string }
-  | { kind: 'qa'; items: Array<{ q: string; a: string }>; pageNum: number; pageTotal: number }
-  | { kind: 'pull_sidebar'; side: 'left' | 'right' | 'image'; body: string; sidebar: string; image?: string }
-  | { kind: 'epilogue'; text: string; signature?: string }
-  | { kind: 'stat'; value: string; label: string; context?: string }
-  | { kind: 'definition'; term: string; body: string; etymology?: string }
-  | { kind: 'recipe'; title: string; ingredients: string[]; steps: string[]; pairing?: string }
-  | { kind: 'tasting_notes'; items: Array<{ label: string; note: string }> }
-  | { kind: 'poem'; text: string; variant: string }
-  | { kind: 'map'; caption?: string; locations: string[] }
-  | { kind: 'list'; variant: 'checklist' | 'timeline'; title?: string; items: string[] }
-  | { kind: 'embed'; platform: 'youtube' | 'instagram'; externalId: string; caption?: string; description?: string }
-  | { kind: 'back_matter'; variant: 'copyright' | 'dedication'; lines: string[] };
-
 // ─── Pagination ──────────────────────────────────────────────────────────────
 
 function formatDate(iso?: string): string {
@@ -134,9 +94,8 @@ function formatAuthor(authorId?: string): string | undefined {
 function buildPages(article: DbArticle): Page[] {
   const pages: Page[] = [];
   const author = article.author_name || formatAuthor(article.author_id ?? undefined);
-  const authorSlug = article.author_name && article.author_id && !/^[0-9a-f]{8}-/i.test(article.author_id)
-    ? article.author_id
-    : undefined;
+  // The public article API supplies an ID only for a published contributor.
+  const authorSlug = article.author_name ? article.author_id ?? undefined : undefined;
   const date = formatDate(article.published_at ?? article.created_at);
 
   // The first non-cover block is the intro; if a cover block exists, use it
@@ -254,7 +213,7 @@ function buildPages(article: DbArticle): Page[] {
         return; // dividers are page breaks, but every block already is one
 
       case 'qa_pair': {
-        const pages_qa = paginateQaItems(block.items);
+        const pages_qa = paginateQaItems(Array.isArray(block.items) ? block.items.filter(Boolean) : []);
         pages_qa.forEach((page, i) =>
           pages.push({ kind: 'qa', items: page, pageNum: i + 1, pageTotal: pages_qa.length }),
         );
@@ -317,6 +276,16 @@ function buildPages(article: DbArticle): Page[] {
           caption: block.caption,
           description: block.description,
         });
+        return;
+
+      case 'product_link':
+        if (block.href?.trim() && block.title?.trim()) {
+          const href = articleTeaDestination(block.href)?.path ?? block.href;
+          pages.push({
+            kind: 'tea_references', inline: true, image: block.image,
+            teas: [{ id: href, name: block.title, detail: block.blurb ?? '', href }],
+          });
+        }
         return;
 
       case 'back_matter':
@@ -421,9 +390,10 @@ const FRAME_STYLES = `
   }
 `;
 
-const PageFrame: React.FC<{ children: React.ReactNode; backgroundImage?: string }> = ({
+const PageFrame: React.FC<{ children: React.ReactNode; backgroundImage?: string; photoDescription?: string }> = ({
   children,
   backgroundImage,
+  photoDescription,
 }) => {
   const sizerRef = useRef<HTMLDivElement>(null);
 
@@ -452,6 +422,7 @@ const PageFrame: React.FC<{ children: React.ReactNode; backgroundImage?: string 
           }}
         >
           <div aria-hidden="true" className="article-page-grain" />
+          {photoDescription && <span className="sr-only" role="img" aria-label={photoDescription} />}
           {children}
         </div>
       </div>
@@ -794,6 +765,7 @@ const CoverPage: React.FC<{ page: Extract<Page, { kind: 'cover' }> }> = ({ page 
           </div>
         )}
         <h1
+          className="break-words"
           style={{
             fontFamily: T.display,
             fontStyle: 'italic',
@@ -809,6 +781,7 @@ const CoverPage: React.FC<{ page: Extract<Page, { kind: 'cover' }> }> = ({ page 
         </h1>
         {page.subtitle && (
           <p
+            className="break-words"
             style={{
               fontFamily: T.body,
               fontStyle: 'italic',
@@ -879,35 +852,21 @@ const MastheadPage: React.FC<{ page: Extract<Page, { kind: 'masthead' }> }> = ({
       <div
         style={{
           fontFamily: T.mono,
-          fontSize: '19px',
+          fontSize: 'calc(var(--fs-ui-14) / var(--page-scale))',
           letterSpacing: '0.08em',
-          color: T.textDim,
+          color: T.textSec,
           display: 'flex',
           flexDirection: 'column',
           gap: 4,
         }}
       >
         {page.author && (
-          <span>
+          <span className="break-words">
             By{' '}
             {page.authorSlug ? (
-              <a
-                href={`/people/${page.authorSlug}`}
-                style={{
-                  color: 'inherit',
-                  textDecoration: 'none',
-                  borderBottom: '1px solid transparent',
-                  transition: 'border-color 200ms',
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLAnchorElement).style.borderBottomColor = 'rgba(165,142,99,0.4)';
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLAnchorElement).style.borderBottomColor = 'transparent';
-                }}
-              >
+              <Link to={`/people/${encodeURIComponent(page.authorSlug)}`} className="underline underline-offset-4">
                 {page.author}
-              </a>
+              </Link>
             ) : (
               page.author
             )}
@@ -1029,7 +988,7 @@ const QuotePage: React.FC<{ page: Extract<Page, { kind: 'quote' }> }> = ({ page 
   <PageFrame>
     <PageInner>
       <div style={{ flex: 1 }} />
-      <div
+      {!page.continuation && <div
         aria-hidden="true"
         style={{
           fontFamily: T.display,
@@ -1041,9 +1000,10 @@ const QuotePage: React.FC<{ page: Extract<Page, { kind: 'quote' }> }> = ({ page 
         }}
       >
         &ldquo;
-      </div>
+      </div>}
       <blockquote
         id={page.anchorId}
+        tabIndex={page.anchorId ? -1 : undefined}
         data-quote-highlight={page.highlight ? 'true' : undefined}
         style={{
           fontFamily: T.display,
@@ -1053,8 +1013,9 @@ const QuotePage: React.FC<{ page: Extract<Page, { kind: 'quote' }> }> = ({ page 
           lineHeight: 1.32,
           color: T.text,
           margin: 0,
+          overflowWrap: 'anywhere',
           // A flat wash of the accent tint while the reader lands on the
-          // passage, then gone. No glow, no glass: the passage is simply lit.
+          // passage.
           padding: '0.2em 0.35em',
           borderRadius: 4,
           background: page.highlight ? 'var(--tea-accent-sub)' : 'transparent',
@@ -1067,7 +1028,7 @@ const QuotePage: React.FC<{ page: Extract<Page, { kind: 'quote' }> }> = ({ page 
         <div
           style={{
             fontFamily: T.mono,
-            fontSize: '20px',
+            fontSize: page.continuation ? 'var(--fs-carousel-continued-quote-credit)' : 'var(--fs-carousel-quote-credit)',
             letterSpacing: '0.08em',
             color: T.textDim,
             marginTop: '32.4px',
@@ -1097,7 +1058,7 @@ const ImagePage: React.FC<{ page: Extract<Page, { kind: 'image' }> }> = ({ page 
     );
   }
   return (
-  <PageFrame backgroundImage={page.url}>
+  <PageFrame backgroundImage={page.url} photoDescription={page.alt}>
     {/* image fills the frame; soft gradient at the foot for caption legibility */}
     {page.caption && (
       <div
@@ -1135,10 +1096,6 @@ const ImagePage: React.FC<{ page: Extract<Page, { kind: 'image' }> }> = ({ page 
       )}
     </PageInner>
     <Watermark />
-    {/* preload alt for screen readers */}
-    <span style={{ position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0,0,0,0)' }}>
-      {page.alt}
-    </span>
   </PageFrame>
   );
 };
@@ -1182,7 +1139,7 @@ const ColophonPage: React.FC<{ page: Extract<Page, { kind: 'colophon' }> }> = ({
           color: T.textSec,
           margin: 0,
           display: 'grid',
-          gridTemplateColumns: 'auto 1fr',
+          gridTemplateColumns: 'auto minmax(0, 1fr)',
           columnGap: 18,
           rowGap: 8,
         }}
@@ -1190,25 +1147,11 @@ const ColophonPage: React.FC<{ page: Extract<Page, { kind: 'colophon' }> }> = ({
         {page.author && (
           <>
             <dt style={{ fontFamily: T.mono, fontSize: '19px', letterSpacing: '0.08em', color: T.textDim, textTransform: 'uppercase' as const }}>Author</dt>
-            <dd className="m-0" style={{ color: T.text }}>
+            <dd className="m-0 break-words" style={{ color: T.text, fontSize: 'calc(var(--fs-ui-14) / var(--page-scale))' }}>
               {page.authorSlug ? (
-                <a
-                  href={`/people/${page.authorSlug}`}
-                  style={{
-                    color: 'inherit',
-                    textDecoration: 'none',
-                    borderBottom: '1px solid transparent',
-                    transition: 'border-color 200ms',
-                  }}
-                  onMouseEnter={(e) => {
-                    (e.currentTarget as HTMLAnchorElement).style.borderBottomColor = 'rgba(165,142,99,0.4)';
-                  }}
-                  onMouseLeave={(e) => {
-                    (e.currentTarget as HTMLAnchorElement).style.borderBottomColor = 'transparent';
-                  }}
-                >
-                  {page.author}
-                </a>
+                <Link to={`/people/${encodeURIComponent(page.authorSlug)}`} className="underline underline-offset-4">
+                {page.author}
+              </Link>
               ) : (
                 page.author
               )}
@@ -1284,7 +1227,9 @@ const EndPage: React.FC<{ page: Extract<Page, { kind: 'end' }> }> = ({ page }) =
   </PageFrame>
 );
 
-export const ArticleTeaReferencesPage: React.FC<{ teas: ArticleTeaReference[]; heading?: string }> = ({ teas, heading = 'Teas in this piece' }) => (
+export const ArticleTeaReferencesPage: React.FC<{ teas: ArticleTeaReference[]; heading?: string; inline?: boolean; image?: string }> = ({
+  teas, heading = 'Teas in this piece', inline = false, image,
+}) => (
   <PageFrame>
     <PageInner>
       <div style={{ flex: 0.65 }} />
@@ -1292,19 +1237,33 @@ export const ArticleTeaReferencesPage: React.FC<{ teas: ArticleTeaReference[]; h
         {heading}
       </p>
       <div aria-hidden="true" style={{ width: 64, height: 1, background: T.border, margin: '30px 0 38px' }} />
-      <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 28 }}>
-        {teas.map(tea => (
-          <li key={tea.id}>
-            <a
-              href={tea.href}
-              style={{ fontFamily: T.display, fontStyle: 'italic', fontSize: 37, lineHeight: 1.15, color: T.text, textDecoration: 'none' }}
-            >
-              {tea.name}
-            </a>
-            {tea.detail && <p style={{ fontFamily: T.body, fontSize: 21, color: T.textSec, margin: '8px 0 0' }}>{tea.detail}</p>}
-          </li>
-        ))}
-      </ul>
+      {teas.length > 0 ? <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 28 }}>
+        {teas.map(tea => {
+          const detail = tea.detail && <p style={{ fontFamily: T.body, fontStyle: 'normal', fontSize: 21, color: T.textSec, margin: '8px 0 0', overflowWrap: 'anywhere' }}>{tea.detail}</p>;
+          return (
+            <li key={tea.id}>
+              <Link
+                to={tea.href}
+                style={{
+                  fontFamily: T.display, fontStyle: 'italic', fontSize: 37, lineHeight: 1.15,
+                  color: T.text, textDecoration: 'none', overflowWrap: 'anywhere',
+                  ...(inline ? {
+                    display: 'inline-flex', flexDirection: 'column', alignItems: 'flex-start', maxWidth: '100%',
+                    minHeight: 'calc(var(--tap-min) / var(--page-scale))', minWidth: 'calc(var(--tap-min) / var(--page-scale))',
+                  } : {}),
+                }}
+              >
+                <span>{tea.name}</span>
+                {inline && detail}
+                {inline && image && <img src={image} alt="" className="mt-6 max-w-full object-contain" style={{ maxHeight: 'var(--table-card-photo-h)' }} />}
+              </Link>
+              {!inline && detail}
+            </li>
+          );
+        })}
+      </ul> : <p role="status" style={{ fontFamily: T.display, fontSize: 37, color: T.text, margin: 0 }}>
+        Checking linked teas…
+      </p>}
       <div style={{ flex: 1 }} />
     </PageInner>
     <Watermark />
@@ -1322,6 +1281,7 @@ const ParagraphStyledPage: React.FC<{ page: Extract<Page, { kind: 'paragraph_sty
     lineHeight: 1.62,
     color: T.text,
     margin: 0,
+    overflowWrap: 'anywhere',
   };
   let extra: React.CSSProperties = {};
   let firstChar: React.ReactNode = null;
@@ -1443,10 +1403,11 @@ const QAPage: React.FC<{ page: Extract<Page, { kind: 'qa' }> }> = ({ page }) => 
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '32.4px', overflow: 'hidden' }}>
         {page.items.map((item, i) => (
           <div key={i} style={{ display: 'flex', flexDirection: 'column', gap: '13.5px' }}>
-            <div
+            {item.q && <div
               style={{
                 fontFamily: T.display,
                 fontStyle: 'italic',
+                overflowWrap: 'anywhere',
                 fontSize: '27px',
                 color: T.gold,
                 lineHeight: 1.35,
@@ -1454,10 +1415,11 @@ const QAPage: React.FC<{ page: Extract<Page, { kind: 'qa' }> }> = ({ page }) => 
               }}
             >
               {item.q}
-            </div>
-            <div
+            </div>}
+            {item.a && <div data-interview-answer
               style={{
                 fontFamily: T.body,
+                overflowWrap: 'anywhere',
                 fontSize: '26px',
                 color: T.text,
                 lineHeight: 1.6,
@@ -1465,7 +1427,7 @@ const QAPage: React.FC<{ page: Extract<Page, { kind: 'qa' }> }> = ({ page }) => 
               }}
             >
               {item.a}
-            </div>
+            </div>}
           </div>
         ))}
       </div>
@@ -1744,7 +1706,7 @@ const RecipePage: React.FC<{ page: Extract<Page, { kind: 'recipe' }> }> = ({ pag
       >
         Method
       </div>
-      <h2
+      {!page.continuation && <h2
         style={{
           fontFamily: T.display,
           fontStyle: 'italic',
@@ -1756,8 +1718,19 @@ const RecipePage: React.FC<{ page: Extract<Page, { kind: 'recipe' }> }> = ({ pag
         }}
       >
         {page.title}
-      </h2>
-      <ol
+      </h2>}
+      {page.ingredients.length > 0 && <ul
+        aria-label="Ingredients"
+        style={{
+          fontFamily: T.body, fontSize: '24px', lineHeight: 1.55, color: T.textSec,
+          margin: '0 0 14px', paddingInlineStart: '1.5em', overflowWrap: 'anywhere', whiteSpace: 'pre-wrap',
+        }}
+      >
+        {page.ingredients.map((ingredient, i) => <li key={i}>{ingredient}</li>)}
+      </ul>}
+      {page.steps.length > 0 && <ol
+        aria-label="Steps"
+        start={page.stepNumbers?.[0]?.number}
         style={{
           fontFamily: T.body,
           fontSize: '24px',
@@ -1774,8 +1747,9 @@ const RecipePage: React.FC<{ page: Extract<Page, { kind: 'recipe' }> }> = ({ pag
         }}
       >
         {page.steps.map((step, i) => (
-          <li key={i} style={{ display: 'flex', gap: '16.2px', alignItems: 'baseline' }}>
+          <li key={i} value={page.stepNumbers?.[i]?.number} style={{ display: 'flex', gap: '16.2px', alignItems: 'baseline' }}>
             <span
+              aria-hidden="true"
               style={{
                 fontFamily: T.mono,
                 fontSize: '18px',
@@ -1786,12 +1760,12 @@ const RecipePage: React.FC<{ page: Extract<Page, { kind: 'recipe' }> }> = ({ pag
                 letterSpacing: '0.04em',
               }}
             >
-              {String(i + 1).padStart(2, '0')}
+              {page.stepNumbers?.[i]?.continued ? '' : String(page.stepNumbers?.[i]?.number ?? i + 1).padStart(2, '0')}
             </span>
-            <span>{step}</span>
+            <span style={{ minWidth: 0, overflowWrap: 'anywhere', whiteSpace: 'pre-wrap' }}>{step}</span>
           </li>
         ))}
-      </ol>
+      </ol>}
       {page.pairing && (
         <div
           style={{
@@ -1802,9 +1776,11 @@ const RecipePage: React.FC<{ page: Extract<Page, { kind: 'recipe' }> }> = ({ pag
             marginTop: '24.3px',
             paddingTop: '20px',
             borderTop: `1px solid ${T.border}`,
+            overflowWrap: 'anywhere',
+            whiteSpace: 'pre-wrap',
           }}
         >
-          Pairs with {page.pairing}
+          {!page.pairingContinued && 'Pairs with '}{page.pairing}
         </div>
       )}
     </PageInner>
@@ -1829,11 +1805,14 @@ const TastingNotesPage: React.FC<{ page: Extract<Page, { kind: 'tasting_notes' }
         Tasting Notes
       </div>
       <dl
+        aria-label="Tasting notes"
         style={{
           flex: 1,
           margin: 0,
           display: 'grid',
-          gridTemplateColumns: '1fr 2fr',
+          gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 2fr)',
+          overflowWrap: 'anywhere',
+          whiteSpace: 'pre-wrap',
           columnGap: '28px',
           rowGap: '24.3px',
           alignContent: 'flex-start',
@@ -1992,6 +1971,7 @@ const ListPage: React.FC<{ page: Extract<Page, { kind: 'list' }> }> = ({ page })
         </h2>
       )}
       <ul
+        aria-label={page.variant === 'timeline' ? 'Timeline' : 'Checklist'}
         style={{
           fontFamily: T.body,
           fontSize: '26px',
@@ -2021,7 +2001,7 @@ const ListPage: React.FC<{ page: Extract<Page, { kind: 'list' }> }> = ({ page })
                 marginTop: 4,
               }}
             />
-            <span>{item}</span>
+            <span style={{ minWidth: 0, overflowWrap: 'anywhere', whiteSpace: 'pre-wrap' }}>{item}</span>
           </li>
         ))}
       </ul>
@@ -2167,7 +2147,8 @@ const BackMatterPage: React.FC<{ page: Extract<Page, { kind: 'back_matter' }> }>
         style={{
           fontFamily: T.body,
           fontStyle: page.variant === 'dedication' ? 'italic' : 'normal',
-          fontSize: '24px',
+          fontSize: 'var(--fs-carousel-colophon-credit)',
+          overflowWrap: 'anywhere',
           lineHeight: 1.7,
           color: T.textSec,
           textAlign: 'center',
@@ -2185,10 +2166,24 @@ const BackMatterPage: React.FC<{ page: Extract<Page, { kind: 'back_matter' }> }>
   </PageFrame>
 );
 
+const CarouselPhotoCaption: React.FC<{ caption?: string }> = ({ caption }) => caption ? (
+  <div style={{
+    padding: 'var(--space-carousel-caption-block) var(--space-carousel-caption-inline) var(--space-carousel-caption-footer)',
+    fontFamily: T.mono,
+    fontSize: 'var(--fs-carousel-photo-caption)',
+    color: T.textDim,
+    background: T.bg,
+    borderTop: 'var(--border-hairline)',
+    overflowWrap: 'anywhere',
+  }}>
+    {caption}
+  </div>
+) : null;
+
 // ─── Image variants, extend ImagePage to handle multi-image layouts ─────────
 const MultiImagePage: React.FC<{ page: Extract<Page, { kind: 'image' }> }> = ({ page }) => {
   const variant = page.variant;
-  const imgs = page.images ?? (page.url ? [page.url] : []);
+  const imgs = page.images?.length ? page.images : page.url ? [page.url] : [];
   if (!imgs.length) return null;
 
   // Stock placeholder → render typographic plate with the variant's geometric
@@ -2221,7 +2216,7 @@ const MultiImagePage: React.FC<{ page: Extract<Page, { kind: 'image' }> }> = ({ 
   // split_vertical: two images side-by-side
   if (variant === 'split_vertical') {
     return (
-      <PageFrame>
+      <PageFrame photoDescription={page.alt}>
         <PageInner padded={false}>
           <div style={{ flex: 1, display: 'flex' }}>
             {imgs.slice(0, 2).map((url, i) => (
@@ -2238,20 +2233,7 @@ const MultiImagePage: React.FC<{ page: Extract<Page, { kind: 'image' }> }> = ({ 
               />
             ))}
           </div>
-          {page.caption && (
-            <div
-              style={{
-                padding: '27px 60.8px',
-                fontFamily: T.mono,
-                fontSize: '20px',
-                color: T.textDim,
-                background: T.bg,
-                borderTop: `1px solid ${T.border}`,
-              }}
-            >
-              {page.caption}
-            </div>
-          )}
+          <CarouselPhotoCaption caption={page.caption} />
         </PageInner>
         <Watermark />
       </PageFrame>
@@ -2261,7 +2243,7 @@ const MultiImagePage: React.FC<{ page: Extract<Page, { kind: 'image' }> }> = ({ 
   // film_strip: vertical sequence of images with thin gaps
   if (variant === 'film_strip') {
     return (
-      <PageFrame>
+      <PageFrame photoDescription={page.alt}>
         <PageInner padded={false}>
           <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 1, padding: '27px' }}>
             {imgs.slice(0, 4).map((url, i) => (
@@ -2278,6 +2260,7 @@ const MultiImagePage: React.FC<{ page: Extract<Page, { kind: 'image' }> }> = ({ 
               />
             ))}
           </div>
+          <CarouselPhotoCaption caption={page.caption} />
         </PageInner>
         <Watermark />
       </PageFrame>
@@ -2288,7 +2271,7 @@ const MultiImagePage: React.FC<{ page: Extract<Page, { kind: 'image' }> }> = ({ 
   if (variant === 'polaroid_scatter') {
     const rotations = ['-3deg', '2deg', '-1.5deg', '4deg'];
     return (
-      <PageFrame>
+      <PageFrame photoDescription={page.alt}>
         <PageInner>
           <div style={{ flex: 1, position: 'relative', overflow: 'hidden' }}>
             {imgs.slice(0, 4).map((url, i) => {
@@ -2326,6 +2309,7 @@ const MultiImagePage: React.FC<{ page: Extract<Page, { kind: 'image' }> }> = ({ 
               );
             })}
           </div>
+          <CarouselPhotoCaption caption={page.caption} />
         </PageInner>
         <Watermark />
       </PageFrame>
@@ -2335,7 +2319,7 @@ const MultiImagePage: React.FC<{ page: Extract<Page, { kind: 'image' }> }> = ({ 
   // circle_mask: image rendered inside a circle, centered
   if (variant === 'circle_mask') {
     return (
-      <PageFrame>
+      <PageFrame photoDescription={page.alt}>
         <PageInner>
           <div style={{ flex: 1 }} />
           <div
@@ -2375,7 +2359,7 @@ const MultiImagePage: React.FC<{ page: Extract<Page, { kind: 'image' }> }> = ({ 
   // arch_mask: image inside arched (top-rounded) frame
   if (variant === 'arch_mask') {
     return (
-      <PageFrame>
+      <PageFrame photoDescription={page.alt}>
         <PageInner>
           <div style={{ flex: 1 }} />
           <div
@@ -2424,7 +2408,7 @@ const PageDispatch: React.FC<{ page: Page }> = ({ page }) => {
     case 'cover':           return <CoverPage page={page} />;
     case 'masthead':        return <MastheadPage page={page} />;
     case 'colophon':        return <ColophonPage page={page} />;
-    case 'tea_references':   return <ArticleTeaReferencesPage teas={page.teas} heading={page.heading} />;
+    case 'tea_references':   return <ArticleTeaReferencesPage teas={page.teas} heading={page.heading} inline={page.inline} image={page.image} />;
     case 'end':             return <EndPage page={page} />;
     // Original kinds, kept as fallbacks (synthetic body never created now)
     case 'body':            return <BodyPage page={page} />;
@@ -2452,82 +2436,64 @@ const PageDispatch: React.FC<{ page: Page }> = ({ page }) => {
 
 // ─── Loading state ───────────────────────────────────────────────────────────
 
-const ReaderLoading: React.FC = () => (
-  <div
-    style={{
-      position: 'fixed',
-      inset: 0,
-      background: T.bg,
-      display: 'flex',
-      flexDirection: 'column',
-      alignItems: 'center',
-      justifyContent: 'center',
-      gap: 12,
-      zIndex: 100,
-    }}
-  >
-    <span
-      aria-hidden="true"
-      style={{
-        fontFamily: T.display,
-        fontSize: 64,
-        color: T.textDim,
-        opacity: 0.5,
-        animation: 'fadeIn 1.4s ease-out infinite alternate',
-      }}
-    >
-      茶
-    </span>
-    <span
-      style={{
-        fontFamily: T.mono,
-        fontSize: 11,
-        letterSpacing: '0.08em',
-        color: T.textDim,
-      }}
-    >
-      loading
-    </span>
-  </div>
-);
+type ArticlePageProps = { article?: DbArticle; verifiedAt?: number };
+type ArticleHistoryState = {
+  key?: string;
+  magazinePage?: { articleId: string; index: number; continued?: boolean; inlineTea?: boolean; longText?: boolean; credits?: boolean; structured?: boolean };
+};
 
-// ─── Main ────────────────────────────────────────────────────────────────────
+export default function ArticlePage(props: ArticlePageProps) {
+  const { key } = useLocation();
+  return <CarouselArticle key={key} historyKey={key} {...props} />;
+}
 
-export default function ArticlePage() {
-  const { slug } = useParams<{ slug: string }>();
+function CarouselArticle({ article, verifiedAt, historyKey }: ArticlePageProps & { historyKey: string }) {
+  const publicationChecking = usePublicationChecking();
   const navigate = useNavigate();
+  const trackRef = useRef<HTMLDivElement>(null);
+  const returnLink = useArticleReturnLink(trackRef);
 
-  const { data: article, isLoading, isError } = useQuery<DbArticle>({
-    queryKey: ['article', slug],
-    queryFn: () => api.articles.getBySlug(slug as string),
-    enabled: !!slug,
-    staleTime: 5 * 60 * 1000,
-    retry: false,
-  });
-
-  const teas = useArticleTeaReferences(article);
+  const { references: teas, checkingCount } = useArticleTeaReferences(article, { verifiedAt, omitInlineTeas: true });
+  const teaCards = useMemo(() => paginateArticleTeaReferences(teas), [teas]);
+  const priorTeaCards = useRef(0);
+  useLayoutEffect(() => {
+    if (!checkingCount) priorTeaCards.current = teaCards.length;
+  }, [checkingCount, teaCards.length]);
+  const pendingTeaCards = checkingCount ? priorTeaCards.current : 0;
 
   // The public Wisdom pages this piece cites get a reference page of their own, after its teas.
   const wisdomRefs = useArticleWisdomReferences(article?.wisdom_claim_uses);
-  const pages = useMemo(() => {
+  const originalPages = useMemo<Page[]>(() => {
     if (!article) return [];
     const built = buildPages(article);
-    if (teas.length === 0 && wisdomRefs.length === 0) return built;
+    if (teas.length === 0 && !checkingCount && wisdomRefs.length === 0) return built;
     const endIndex = built.findIndex(page => page.kind === 'end');
     const insertAt = endIndex >= 0 ? endIndex : built.length;
-    const teaPages = paginateArticleTeaReferences(teas).map(pageTeas => ({ kind: 'tea_references' as const, teas: pageTeas }));
+    const teaPages = checkingCount
+      ? Array.from({ length: pendingTeaCards }, () => ({
+          kind: 'tea_references' as const, teas: [],
+        }))
+      : teaCards.map(pageTeas => ({ kind: 'tea_references' as const, teas: pageTeas }));
     const wisdomPages = paginateArticleTeaReferences(wisdomRefs).map(refs => ({ kind: 'tea_references' as const, teas: refs, heading: 'In the Wisdom pages' }));
     return [...built.slice(0, insertAt), ...teaPages, ...wisdomPages, ...built.slice(insertAt)];
-  }, [article, teas, wisdomRefs]);
+  }, [article, teas.length, checkingCount, pendingTeaCards, teaCards, wisdomRefs]);
+
+  const { pages, pageStarts, continuationStarts, inlineTeaStarts, longTextStarts, creditStarts } = useMemo(
+    () => paginateCarousel(originalPages), [originalPages],
+  );
   const total = pages.length;
+  const continued = continuationStarts.length > pageStarts.length;
+  const inlineTea = inlineTeaStarts.length > continuationStarts.length;
+  const longText = longTextStarts.length > inlineTeaStarts.length;
+  const credits = creditStarts.length > longTextStarts.length;
+  const structured = total > creditStarts.length;
 
   // A link from a creator profile ends in #quote-<contributor id>. That page
   // wins over the remembered position, and it is highlighted for a moment.
-  const anchorIndex = useMemo(() => {
-    const hash = typeof window === 'undefined' ? '' : window.location.hash.replace(/^#/, '');
-    if (!hash) return -1;
-    return pages.findIndex(page => page.kind === 'quote' && page.anchorId === hash);
-  }, [pages]);
+  const quoteLink = useArticleQuoteLink();
+  const anchorIndex = useMemo(() => quoteLink.pending
+    ? pages.findIndex(page => page.kind === 'quote' && page.anchorId === quoteLink.id)
+    : -1, [pages, quoteLink]);
   const [highlightAnchor, setHighlightAnchor] = useState(false);
   useEffect(() => {
     if (anchorIndex < 0) return;
@@ -2541,123 +2507,178 @@ export default function ArticlePage() {
   const initialPage = useMemo(() => {
     if (!article) return 0;
     if (anchorIndex >= 0) return anchorIndex;
-    const saved = localStorage.getItem(`teajia_article_${article.id}`);
-    if (!saved) return 0;
-    const n = parseInt(saved, 10);
-    return isNaN(n) || n <= 0 ? 0 : n;
-  }, [article, anchorIndex]);
+    try {
+      const entry = window.history.state as ArticleHistoryState | null;
+      const previous = (entry?.key ?? 'default') === historyKey && entry?.magazinePage?.articleId === article.id
+        ? entry.magazinePage
+        : undefined;
+      const saved = previous ? null : localStorage.getItem(`teajia_article_${article.id}`);
+      const usesStructuredPages = previous?.structured ?? saved?.startsWith(STRUCTURED_PAGES_PREFIX) ?? false;
+      const usesExtendedCredits = previous?.credits ?? saved?.startsWith(EXTENDED_CREDITS_PAGE_PREFIX) ?? false;
+      const usesLongTextPages = previous?.longText ?? saved?.startsWith(LONG_TEXT_PAGE_PREFIX) ?? false;
+      const usesInlineTea = previous?.inlineTea ?? saved?.startsWith(INLINE_TEA_PAGE_PREFIX) ?? false;
+      const usesContinuations = previous?.continued ?? saved?.startsWith(CONTINUED_PAGE_PREFIX) ?? false;
+      const prefix = usesStructuredPages ? STRUCTURED_PAGES_PREFIX : usesExtendedCredits ? EXTENDED_CREDITS_PAGE_PREFIX : usesLongTextPages ? LONG_TEXT_PAGE_PREFIX
+        : usesInlineTea ? INLINE_TEA_PAGE_PREFIX : usesContinuations ? CONTINUED_PAGE_PREFIX : '';
+      const prefixLength = prefix.length;
+      const index = previous?.index ?? Number(saved?.slice(prefixLength));
+      if (!Number.isSafeInteger(index) || index <= 0) return 0;
+      if (usesStructuredPages) return index;
+      // Old pages had one card per block, then added paragraph continuations.
+      // Keep an unresolved reference number outside the track until it loads.
+      const starts = usesExtendedCredits ? creditStarts : usesLongTextPages ? longTextStarts
+        : usesInlineTea ? inlineTeaStarts : usesContinuations ? continuationStarts : pageStarts;
+      return starts[index] ?? index + total - starts.length;
+    } catch {
+      return 0;
+    }
+  }, [article, anchorIndex, historyKey, pageStarts, continuationStarts, inlineTeaStarts, longTextStarts, creditStarts, total]);
 
-  const [current, setCurrent] = useState(initialPage);
+  const [selectedPage, setCurrent] = useState(initialPage < total ? initialPage : 0);
+  const current = Math.min(selectedPage, Math.max(0, total - 1));
   const [showShare, setShowShare] = useState(false);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const restoredRef = useRef(false);
+  const shareTrigger = useRef<HTMLButtonElement>(null);
+  const restoredRef = useRef(initialPage === 0);
+  const requestedPage = useRef<{ index: number; width: number } | null>(null);
 
-  // Sync state with the restored value when the article first loads.
-  useEffect(() => {
-    if (!article) return;
-    setCurrent(initialPage);
-    restoredRef.current = false;
-  }, [article, initialPage]);
+  useLayoutEffect(() => {
+    // A replacement can have fewer cards. Clamp the controls immediately
+    // and clear any queued turn that no longer belongs to this edition.
+    if (selectedPage !== current) setCurrent(current);
+    if (requestedPage.current && requestedPage.current.index >= total) requestedPage.current = null;
+  }, [current, selectedPage, total]);
 
   useEffect(() => {
-    if (!article) return;
-    localStorage.setItem(`teajia_article_${article.id}`, String(current));
-  }, [current, article]);
+    if (!article || !restoredRef.current) return;
+    // Keep Back/Forward positions distinct even when two history entries open
+    // the same edition. Local storage still remembers a fresh visit or cold load.
+    try {
+      const entry = window.history.state as ArticleHistoryState | null;
+      const previous = entry?.magazinePage;
+      if ((entry?.key ?? 'default') === historyKey &&
+        (previous?.articleId !== article.id || previous.index !== current || Boolean(previous.continued) !== continued ||
+          Boolean(previous.inlineTea) !== inlineTea || Boolean(previous.longText) !== longText || Boolean(previous.credits) !== credits || Boolean(previous.structured) !== structured)) {
+        window.history.replaceState({ ...entry, magazinePage: { articleId: article.id, index: current, continued, inlineTea, longText, credits, structured } }, '');
+      }
+    } catch { /* history state unavailable */ }
+    try {
+      const prefix = structured ? STRUCTURED_PAGES_PREFIX : credits ? EXTENDED_CREDITS_PAGE_PREFIX : longText ? LONG_TEXT_PAGE_PREFIX
+        : inlineTea ? INLINE_TEA_PAGE_PREFIX : continued ? CONTINUED_PAGE_PREFIX : '';
+      const index = prefix + current;
+      localStorage.setItem(`teajia_article_${article.id}`, index);
+    } catch { /* storage unavailable */ }
+  }, [current, article, historyKey, continued, inlineTea, longText, credits, structured]);
 
   // Restore scroll position synchronously, BEFORE the browser paints, with
   // scroll-snap temporarily disabled so the jump is instant and silent.
   // Runs once per article load (guarded by restoredRef).
   useLayoutEffect(() => {
     const el = trackRef.current;
-    if (!el || total === 0 || restoredRef.current) return;
-    if (initialPage <= 0 || initialPage >= total) {
-      restoredRef.current = true;
-      return;
-    }
+    if (!el || initialPage >= total || restoredRef.current) return;
+    restoredRef.current = true;
     const prevSnap = el.style.scrollSnapType;
     const prevBehavior = el.style.scrollBehavior;
     el.style.scrollSnapType = 'none';
     el.style.scrollBehavior = 'auto';
     el.scrollLeft = initialPage * el.clientWidth;
-    // Re-enable snap on the next frame so the user's subsequent swipes work.
-    requestAnimationFrame(() => {
+    setCurrent(initialPage);
+    const restoreStyles = () => {
       el.style.scrollSnapType = prevSnap || 'x mandatory';
       el.style.scrollBehavior = prevBehavior;
-      restoredRef.current = true;
-    });
+    };
+    const frame = requestAnimationFrame(restoreStyles);
+    return () => { cancelAnimationFrame(frame); restoreStyles(); };
   }, [total, initialPage]);
 
-  const scrollTo = useCallback((n: number) => {
+  useEffect(() => {
+    if (publicationChecking || anchorIndex < 0) return;
+    const target = trackRef.current?.querySelector<HTMLElement>('#' + CSS.escape(quoteLink.id));
+    if (target) return focusArticleQuote(target, quoteLink.markReached);
+  }, [anchorIndex, publicationChecking, quoteLink]);
+
+  const trackWidth = useRef(0);
+  const alignTrackWidth = useCallback((el: HTMLDivElement) => {
+    const width = el.clientWidth;
+    const previousWidth = trackWidth.current;
+    if (!width || width === previousWidth) return false;
+    trackWidth.current = width;
+    if (!previousWidth || !restoredRef.current) return false;
+
+    // Browsers may keep the previous pixel offset on rotation instead of its
+    // page. Use the selected (or explicitly requested) page at the new width.
+    const page = Math.max(0, Math.min(total - 1, requestedPage.current?.index ?? current));
+    requestedPage.current = null;
+    el.scrollTo({ left: page * width, behavior: 'instant' });
+    setCurrent(page);
+    return true;
+  }, [current, total]);
+
+  useLayoutEffect(() => {
+    const track = trackRef.current;
+    if (!track) return;
+    alignTrackWidth(track);
+    const resize = new ResizeObserver(() => { alignTrackWidth(track); });
+    resize.observe(track);
+    return () => resize.disconnect();
+  }, [alignTrackWidth]);
+
+  const scrollTo = useCallback((index: number) => {
     const el = trackRef.current;
-    if (!el) return;
-    el.scrollTo({ left: n * el.clientWidth, behavior: 'smooth' });
-  }, []);
+    if (!el || el.clientWidth === 0) return;
+    index = Math.max(0, Math.min(total - 1, index));
+    const left = index * el.clientWidth;
+    // The reader's own choice wins if a saved reference page is still loading.
+    restoredRef.current = true;
+    requestedPage.current = Math.abs(el.scrollLeft - left) > 2 ? { index, width: el.clientWidth } : null;
+    el.scrollTo({ left, behavior: 'smooth' });
+  }, [total]);
+
+  const movePage = useCallback((direction: number) => {
+    const pending = requestedPage.current;
+    const from = pending && pending.width === trackRef.current?.clientWidth ? pending.index : current;
+    scrollTo(from + direction);
+  }, [current, scrollTo]);
 
   const handleScroll = useCallback(() => {
     const el = trackRef.current;
-    if (!el) return;
-    const idx = Math.round(el.scrollLeft / el.clientWidth);
-    if (idx !== current) setCurrent(idx);
-  }, [current]);
+    if (!el || alignTrackWidth(el) || el.clientWidth === 0 || !restoredRef.current) return;
+    const pending = requestedPage.current;
+    if (pending && (pending.width !== el.clientWidth || Math.abs(el.scrollLeft - pending.index * pending.width) <= 2)) {
+      requestedPage.current = null;
+    }
+    const idx = Math.max(0, Math.min(total - 1, Math.round(el.scrollLeft / el.clientWidth)));
+    if (idx !== current) {
+      restoredRef.current = true;
+      setCurrent(idx);
+    }
+  }, [alignTrackWidth, current, total]);
+
+  const beginManualScroll = () => {
+    requestedPage.current = null;
+    restoredRef.current = true;
+  };
 
   // Keyboard
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const tag = (e.target as HTMLElement).tagName;
-      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || trackRef.current?.closest('[inert]')) return;
+      if (showShare) return;
+      const target = e.target;
+      if (target instanceof Element && target.closest(
+        'button, a[href], input, textarea, select, [contenteditable], [role="slider"]',
+      )) return;
       if (e.key === 'Escape') {
-        if (showShare) { setShowShare(false); return; }
         navigate('/read');
         return;
       }
-      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); scrollTo(Math.min(total - 1, current + 1)); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); scrollTo(Math.max(0, current - 1)); }
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); movePage(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); movePage(-1); }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [current, total, scrollTo, navigate, showShare]);
+  }, [movePage, navigate, showShare]);
 
-  if (isLoading) return <ReaderLoading />;
-
-  if (isError || !article) {
-    return (
-      <div
-        style={{
-          position: 'fixed',
-          inset: 0,
-          background: T.bg,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: 14,
-          padding: 24,
-          textAlign: 'center',
-        }}
-      >
-        <p style={{ fontFamily: T.display, fontStyle: 'italic', fontSize: 22, color: T.text, margin: 0 }}>
-          Article not found
-        </p>
-        <p style={{ fontFamily: T.body, fontSize: 14, color: T.textSec, margin: 0, maxWidth: 360 }}>
-          This article may have been removed, or the link is incorrect.
-        </p>
-        <button
-          onClick={() => navigate('/read')}
-          style={{
-            fontFamily: T.body,
-            fontSize: 14,
-            color: T.textSec,
-            background: 'none',
-            border: 0,
-            cursor: 'pointer',
-            marginTop: 8,
-          }}
-        >
-          ← Journal
-        </button>
-      </div>
-    );
-  }
+  if (!article) return <ArticleUnavailable />;
 
   const description = article.subtitle ?? (() => {
     const intro = article.blocks?.find(b => b.type === 'intro');
@@ -2682,7 +2703,7 @@ export default function ArticlePage() {
 
   return (
     <>
-      <Helmet>
+      {!publicationChecking && <Helmet>
         <title>{`${article.title} · Teajia`}</title>
         {description && <meta name="description" content={description} />}
         <meta property="og:type" content="article" />
@@ -2691,9 +2712,11 @@ export default function ArticlePage() {
         {article.cover_image_url && <meta property="og:image" content={article.cover_image_url} />}
         <meta name="twitter:card" content={article.cover_image_url ? 'summary_large_image' : 'summary'} />
         <script type="application/ld+json">{JSON.stringify(articleStructuredData)}</script>
-      </Helmet>
+      </Helmet>}
 
       <div
+        ref={returnLink.root}
+        onClickCapture={returnLink.remember}
         aria-label={`${article.title}, paginated reader`}
         style={{
           position: 'fixed',
@@ -2772,6 +2795,7 @@ export default function ArticlePage() {
           <div style={{ display: 'flex', alignItems: 'center' }}>
           <KeepArticle articleId={article.id} />
           <button
+            ref={shareTrigger}
             onClick={() => setShowShare(true)}
             aria-label="Share"
             style={{
@@ -2797,6 +2821,7 @@ export default function ArticlePage() {
             page={(pages[current] ?? null) as SharePage | null}
             article={article}
             onClose={() => setShowShare(false)}
+            returnFocusTo={shareTrigger.current}
           />
         )}
 
@@ -2804,6 +2829,8 @@ export default function ArticlePage() {
         <div
           ref={trackRef}
           onScroll={handleScroll}
+          onPointerDown={beginManualScroll}
+          onWheel={beginManualScroll}
           role="region"
           aria-label="Article pages"
           style={{
@@ -2821,6 +2848,7 @@ export default function ArticlePage() {
           {pages.map((page, idx) => (
             <section
               key={idx}
+              data-article-page
               aria-label={`Page ${idx + 1} of ${total}`}
               style={{
                 flex: '0 0 100%',
@@ -2851,7 +2879,7 @@ export default function ArticlePage() {
           }}
         >
           <button
-            onClick={() => scrollTo(Math.max(0, current - 1))}
+            onClick={() => movePage(-1)}
             disabled={current === 0}
             aria-label="Previous page"
             style={{
@@ -2875,6 +2903,7 @@ export default function ArticlePage() {
               aria-valuenow={current + 1}
               aria-valuemin={1}
               aria-valuemax={total}
+              aria-valuetext={`Page ${current + 1} of ${total}`}
               tabIndex={0}
               onClick={e => {
                 const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
@@ -2882,8 +2911,16 @@ export default function ArticlePage() {
                 scrollTo(Math.round(pct * (total - 1)));
               }}
               onKeyDown={e => {
-                if (e.key === 'ArrowRight') scrollTo(Math.min(total - 1, current + 1));
-                if (e.key === 'ArrowLeft')  scrollTo(Math.max(0, current - 1));
+                switch (e.key) {
+                  case 'ArrowRight':
+                  case 'ArrowUp': movePage(1); break;
+                  case 'ArrowLeft':
+                  case 'ArrowDown': movePage(-1); break;
+                  case 'Home': scrollTo(0); break;
+                  case 'End': scrollTo(total - 1); break;
+                  default: return;
+                }
+                e.preventDefault();
               }}
               style={{ flex: 1, height: 20, display: 'flex', alignItems: 'center', cursor: 'pointer' }}
             >
@@ -2923,7 +2960,7 @@ export default function ArticlePage() {
             </span>
           </div>
           <button
-            onClick={() => scrollTo(Math.min(total - 1, current + 1))}
+            onClick={() => movePage(1)}
             disabled={current === total - 1}
             aria-label="Next page"
             style={{

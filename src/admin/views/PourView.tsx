@@ -13,10 +13,10 @@
 // Steps live in the address (CLAUDE.md, "Back and forward"): `tea` is the
 // number pad open on one tea, `sit` is the sit's own sheet. Day, kind, search
 // and order refine in place.
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ArrowDown, ArrowUp, Delete, Share2 } from 'lucide-react';
 import { moveKey } from '../../components/shared/useDragReorder';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { API_URL, ApiError, authedFetch } from '../../lib/api';
 import { notifyCommerceChanged } from '../../lib/refreshCommerce';
@@ -93,6 +93,12 @@ function PourShelf({ tableId, slot }: { tableId?: string; slot: string }) {
   // Opened from a session's own page: pours go into that session until another sit is chosen.
   const [sessionId] = useStepParam('session');
   const back = useAdminBack(tablePath ? `${tablePath}?pour=1` : '/admin/pour');
+  const { key: locationKey } = useLocation();
+  const currentEntry = useRef<string | null>(locationKey);
+  useLayoutEffect(() => {
+    currentEntry.current = locationKey;
+    return () => { currentEntry.current = null; };
+  }, [locationKey]);
 
   const [teas, setTeas] = useState<PourTea[] | null>(null);
   const [sits, setSits] = useState<PourSit[]>([]);
@@ -113,16 +119,38 @@ function PourShelf({ tableId, slot }: { tableId?: string; slot: string }) {
     }
   };
 
-  useEffect(() => {
-    let live = true;
-    // A table answers with its shelves and itself in one read.
-    api(tableId ? '' : '/teas').then(result => {
-      if (!live) return;
+  const shelfRead = useRef(0);
+  const readShelf = useCallback(async () => {
+    const reading = ++shelfRead.current;
+    try {
+      const result = await api(tableId ? '' : '/teas');
+      if (reading !== shelfRead.current) return undefined;
       setTeas(result.teas);
-      if (tableId && result.sit) setSits([result.sit]);
-    }, () => { if (live) setFailed('The shelf could not be read.'); });
-    return () => { live = false; };
+      if (tableId) setSits(result.sit ? [result.sit] : []);
+      return result;
+    } catch (error) {
+      if (reading !== shelfRead.current) return undefined;
+      if (tableId) {
+        setTeas([]);
+        setSits([]);
+      }
+      throw error;
+    }
   }, [api, tableId]);
+  useEffect(() => {
+    const refresh = () => {
+      void readShelf().then(result => {
+        if (result) setFailed(current => current === 'The shelf could not be read.' ? '' : current);
+      }, () => setFailed('The shelf could not be read.'));
+    };
+    const onVisible = () => { if (document.visibilityState === 'visible') refresh(); };
+    refresh();
+    if (tableId) document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      shelfRead.current++;
+      if (tableId) document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [readShelf, tableId]);
   // The kinds a family holds (Liu Bao inside Dark) come from the Wisdom Base, read after the shelf is showing.
   const [named, setNamed] = useState<NamedKind[]>([]);
   useEffect(() => {
@@ -192,24 +220,37 @@ function PourShelf({ tableId, slot }: { tableId?: string; slot: string }) {
     } catch (reason) {
       // A server refusal is final. A lost or incomplete response may hide a
       // committed write, so hold the original request until it can be replayed.
-      if (reason instanceof ApiError && reason.status >= 400 && reason.status < 500 && ![408, 429].includes(reason.status)) remember(null);
+      if (reason instanceof ApiError && reason.status >= 400 && reason.status < 500 && ![408, 429].includes(reason.status)) {
+        remember(null);
+        if (tableId && (reason.status === 403 || reason.status === 404)) await readShelf().catch(() => undefined);
+      }
       throw reason;
     }
     remember(null);
     if (action.productId) notifyCommerceChanged(undefined, false, [action.productId]);
-    if (action.method === 'POST') {
-      if (result.sit) keep(tableId ? result.sit : await placed(result.sit, action.placeId));
-      if (result.sit) setJustPoured({ name: action.label, at: (result.sit as PourSit).teas.length });
-      if (teaId === action.padId) back();
-    } else {
-      keep(result.sit);
+    const acknowledgedSit = result.sit as PourSit | null;
+    let nextSit = acknowledgedSit;
+    if (action.method === 'POST' && nextSit && !tableId && currentEntry.current !== null) {
+      nextSit = await placed(nextSit, action.placeId);
     }
-    // Read the shelf after acknowledgement: a replay can arrive after another
-    // pour or a take back, so the original serving may no longer be listed.
-    await api(tableId ? '' : '/teas').then(
-      fresh => setTeas(fresh.teas),
-      () => setFailed('Saved. The shelf could not be refreshed.'),
-    );
+    // A later serving or take-back can commit before this answer arrives.
+    // A hosted table reads its shelf and servings together.
+    await readShelf().then(fresh => {
+      if (tableId) nextSit = fresh?.sit ?? null;
+    }, () => {
+      if (tableId) nextSit = null;
+      setFailed('Saved. The shelf could not be refreshed.');
+    });
+    keep(nextSit);
+
+    if (action.method === 'POST') {
+      const acknowledged = acknowledgedSit?.teas.find(one => one.id === result.poured);
+      const index = acknowledged && nextSit
+        ? nextSit.teas.findIndex(one => one.id === acknowledged.id && one.pour_id === acknowledged.pour_id)
+        : -1;
+      setJustPoured(index < 0 ? null : { name: action.label, at: index + 1 });
+      if (teaId === action.padId && currentEntry.current === locationKey) back();
+    }
   });
   const pour = (weight: number | null) => {
     if (pending || !teaId) return;
@@ -467,24 +508,24 @@ function NumberPad({ open, name, shelf, canWeigh, busy, onClose, onPour, recover
       <div className="-mx-2 flex flex-col sm:mx-auto sm:w-full sm:max-w-sm">
         {feedback}
         <output aria-live="polite" aria-label="Weight in grams"
-          className="flex h-20 items-baseline justify-end gap-2 px-6">
-          <span className="font-sans text-6xl tabular-nums leading-[5rem] text-tea-text">{typed || '0'}</span>
+          className="flex h-16 items-center justify-end gap-2 px-6 sm:h-20">
+          <span className="font-sans text-4xl tabular-nums leading-none text-tea-text sm:text-6xl">{typed || '0'}</span>
           <span className="font-sans text-xl text-tea-text-sec">g</span>
         </output>
         <div className="grid grid-cols-3 gap-px border-y border-tea-border bg-tea-border">
           {KEYS.map(key => (
             <Button key={key} type="button" variant="plain" aria-label={key === 'back' ? 'Delete' : key === '.' ? 'Decimal point' : key}
               onClick={() => setTyped(current => addKey(current, key))}
-              className="flex h-20 items-center justify-center bg-tea-bg font-sans text-3xl tabular-nums text-tea-text transition-colors active:bg-tea-elevated">
+              className="flex h-12 items-center justify-center bg-tea-bg font-sans text-3xl tabular-nums text-tea-text transition-colors active:bg-tea-elevated sm:h-20">
               {key === 'back' ? <Delete size={26} strokeWidth={1.5} aria-hidden /> : key}
             </Button>
           ))}
           <Button type="button" variant="plain" disabled={busy} onClick={() => onPour(null)}
-            className="flex h-20 items-center justify-center bg-tea-bg font-sans text-base text-tea-text-sec transition-colors active:bg-tea-elevated disabled:opacity-50">
+            className="flex h-12 items-center justify-center bg-tea-bg font-sans text-base text-tea-text-sec transition-colors active:bg-tea-elevated disabled:opacity-50 sm:h-20">
             No weight
           </Button>
           <Button type="button" disabled={busy || weight === null} onClick={() => onPour(weight)}
-            className="col-span-2 !h-20 !rounded-none !text-xl">
+            className="col-span-2 !h-12 !rounded-none !text-xl sm:!h-20">
             Enter
           </Button>
         </div>

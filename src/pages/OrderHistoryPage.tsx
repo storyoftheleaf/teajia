@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { refundProgress } from '../lib/orderTrackingDomain';
 import { api, hasToken } from '../lib/api';
+import { REVOCABLE_QUERY } from '../lib/revocableQuery';
 import { Icons } from '../components/Icons';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import { useRates } from '../admin/hooks/useAdminData';
@@ -37,6 +38,7 @@ export default function OrderHistoryPage() {
     queryKey: ['me', 'orders'],
     queryFn: () => api.me.orders(),
     enabled: authed,
+    ...REVOCABLE_QUERY,
   });
 
   if (!authed) return null;

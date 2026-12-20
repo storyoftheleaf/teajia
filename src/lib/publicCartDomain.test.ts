@@ -5,6 +5,7 @@ import {
   createHumanOrderRef,
   createInquiryPayloadKey,
   createTrackingToken,
+  matchesPendingGuestBuyer,
   navigateDeliveryPlaceholder,
   openDeliveryPlaceholder,
   shouldRotateInquiryIdentity,
@@ -105,6 +106,20 @@ describe('public cart inquiry identity', () => {
     expect(shouldRotateInquiryIdentity('payload-a', 'payload-a', false)).toBe(false);
     expect(shouldRotateInquiryIdentity('payload-a', 'payload-b', false)).toBe(true);
     expect(shouldRotateInquiryIdentity('payload-a', 'payload-a', true)).toBe(true);
+  });
+
+  it('matches a changed anonymous checkout only for the same named contact', () => {
+    const details = { storeSlug: 'bali', name: 'Lin', contact: 'lin@example.test', location: 'Bali', notes: '', cart: [bali], totalUsd: 25, currency: 'USD' };
+    const key = createInquiryPayloadKey(details);
+    const edited = createInquiryPayloadKey({ ...details, notes: 'Gift wrap' });
+    const withAddress = JSON.stringify([key, 'address digest']);
+    expect(matchesPendingGuestBuyer(key, edited)).toBe(true);
+    expect(matchesPendingGuestBuyer(withAddress, edited)).toBe(true);
+    expect(matchesPendingGuestBuyer(key, createInquiryPayloadKey({ ...details, contact: 'another@example.test' }))).toBe(false);
+    expect(matchesPendingGuestBuyer(key, createInquiryPayloadKey({ ...details, name: 'Another' }))).toBe(false);
+    const noContact = createInquiryPayloadKey({ ...details, contact: '' });
+    expect(matchesPendingGuestBuyer(noContact, noContact)).toBe(false);
+    expect(matchesPendingGuestBuyer('legacy shape unavailable', edited)).toBe(false);
   });
 
   it('creates a stable payload key that changes with inquiry content', () => {

@@ -128,7 +128,7 @@ describe('WordForge article revision intake', () => {
   it('keeps the existing public address and bytes while the new edition is staged privately', async () => {
     const article = await fixture();
     expect((await article.publish()).status).toBe(200);
-    // An existing public row has no private history before migration 0057.
+    // An existing public row can predate stored private source history.
     article.db.sqlite.exec('DELETE FROM wordforge_article_revisions');
     article.db.sqlite.prepare('UPDATE articles SET updated_at = ? WHERE id = ?')
       .run('2026-01-01 00:00:00', article.articleId);
@@ -170,6 +170,31 @@ describe('WordForge article revision intake', () => {
     expect(replay.status).toBe(200);
     expect(await replay.json()).toEqual({ ...receipt, unchanged: true });
     expect(article.revisions()).toEqual(staged);
+  });
+
+  it('preserves both private originals when withdrawing a public edition with a pending revision', async () => {
+    const article = await fixture();
+    expect((await article.publish()).status).toBe(200);
+    const approvalA = await article.readReview();
+    const publicA = await article.publicDetail();
+    expect(publicA.headers.get('cache-control')).toBe('no-store');
+    const approved = await publicA.text();
+
+    const editionB = revisedEdition(2);
+    expect((await article.intake(editionB)).status).toBe(200);
+    expect(await (await article.publicDetail()).text()).toBe(approved);
+    expect((await article.admin('POST', '/publish', { review_digest: approvalA })).status).toBe(409);
+    expect((await article.admin('POST', '/unpublish', { review_digest: approvalA })).status).toBe(409);
+
+    expect((await article.admin('POST', '/unpublish', { review_digest: await article.readReview() })).status).toBe(200);
+    const withdrawn = await article.publicDetail();
+    expect(withdrawn.status).toBe(404);
+    expect(withdrawn.headers.get('cache-control')).toBe('no-store');
+    expect(await (await article.publicList()).json()).toEqual([]);
+    expect(article.revisions()).toEqual([
+      expect.objectContaining({ source_revision: 1, source_article_json: JSON.stringify(editionA.article) }),
+      expect.objectContaining({ source_revision: 2, source_article_json: JSON.stringify(editionB.article) }),
+    ]);
   });
 
   it('commits only the winning source revision and candidate when two deliveries observe A', async () => {

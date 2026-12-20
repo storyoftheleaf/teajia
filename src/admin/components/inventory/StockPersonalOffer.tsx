@@ -5,7 +5,7 @@ import { Modal } from '../../../components/shared/Modal';
 import { Button } from '../../../components/shared/Button';
 import { TeaChestMoneyFields, emptyMoneyFields } from '../../../components/AccountPanel/TeaChestMoneyFields';
 import { TeaCard, TeaCardMeta, TeaCardMetric, TeaCardTitle } from '../../../components/tea/TeaCard';
-import type { ShelfOfferInput, TeaChestAccount } from '../../../lib/api';
+import { ApiError, type ShelfOfferInput, type TeaChestAccount } from '../../../lib/api';
 import { personalStockOfferApi } from '../../../lib/personalStockOfferApi';
 import { formatPersonalTeaMoney, readPersonalTeaMoney } from '../../../lib/personalTeaMoney';
 import { buildPublicProductHref } from '../../../lib/publicProductNavigation';
@@ -44,10 +44,16 @@ export function StockPersonalOffer({ product, account }: { product: Product; acc
     },
   });
   const withdraw = useMutation({
-    mutationFn: (_offeredProductId: string) => personalStockOfferApi.withdraw(product.id),
+    mutationFn: (offeredProductId: string) => personalStockOfferApi.withdraw(product.id, offeredProductId),
     onSuccess: async (_, offeredProductId) => {
-      client.setQueryData(key, { offer: null });
-      await refresh(offeredProductId);
+      client.setQueryData(key, (current: typeof data) =>
+        current?.offer?.product_id === offeredProductId ? { offer: null } : current);
+      await Promise.all([refetch(), refresh(offeredProductId)]);
+    },
+    onError: async (error, offeredProductId) => {
+      if (!(error instanceof ApiError) || error.status !== 409) return;
+      const current = await refetch();
+      await refresh(current.data?.offer?.product_id ?? offeredProductId);
     },
   });
   const waiting = preview.isPending || publish.isPending || withdraw.isPending;

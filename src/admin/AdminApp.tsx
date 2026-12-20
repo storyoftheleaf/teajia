@@ -17,7 +17,6 @@ import {
   isTokenExpired,
   SESSION_EXPIRED_EVENT,
   AUTH_TOKEN_CHANGED_EVENT,
-  ACCOUNT_MISMATCH_EVENT,
   hydrateAccountStateFromToken,
   ensureTokenRefreshed,
   shouldProactivelyRefreshToken,
@@ -288,16 +287,8 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
       clearAccountState();
       setIsAuthenticated(false);
     };
-    const handleAccountMismatch = () => {
-      // Re-hydrate from JWT; if membership really is gone, user lands on the gate.
-      hydrateAccountStateFromToken();
-    };
     window.addEventListener(SESSION_EXPIRED_EVENT, handleSessionExpired);
-    window.addEventListener(ACCOUNT_MISMATCH_EVENT, handleAccountMismatch);
-    return () => {
-      window.removeEventListener(SESSION_EXPIRED_EVENT, handleSessionExpired);
-      window.removeEventListener(ACCOUNT_MISMATCH_EVENT, handleAccountMismatch);
-    };
+    return () => window.removeEventListener(SESSION_EXPIRED_EVENT, handleSessionExpired);
   }, [clearAccountState]);
 
   // Hydrate account state from JWT on mount (and whenever auth changes)
@@ -584,6 +575,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
                 <ProtectedRoute hasAccess={new URLSearchParams(location.search).get('view') === 'drafts' ? hasCatalogBundle : canManageInventory} isLoggingIn={!isLoggedIn}>
                   <AdminPage>
                     <InventoryView
+                      key={JSON.stringify([scopeAccount, scopeUser])}
                       canReviewDrafts={hasCatalogBundle}
                       products={products}
                       isLoading={loading}

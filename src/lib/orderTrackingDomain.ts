@@ -37,6 +37,7 @@ export function trackingItemQuantity(item: { category?: string; quantityGrams?: 
 export interface AgreedOrderItem {
   id: string;
   product_id?: string | null;
+  public_store_slug?: string | null;
   name: string;
   quantity: number;
   quantity_unit?: 'g' | 'unit';

@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
 import type { PublicSessionTea } from '../../../shared/sessionTea';
 import type { InventoryItem } from '../../types';
 import { LinkTeaPage } from '../shop/LinkTeaPage';
@@ -17,7 +18,7 @@ type AddToCart = (item: InventoryItem, grams: number, totalUsd: number) => void;
  * page over this one, to read, taste and order. Used by the sit link and the
  * after-sit page.
  */
-export function SessionTeas({ teas, onAddToCart, onOpenTea, yoursLine = 'Poured at this sit', look = 'rows', host }: {
+export function SessionTeas({ teas, onAddToCart, onOpenTea, privateRecap = false, yoursLine = 'Poured at this sit', look = 'rows', host }: {
   teas: PublicSessionTea[];
   /** 'cards' draws each tea as a porcelain card (the Tea table); 'rows' is the shop's own row. */
   look?: 'rows' | 'cards';
@@ -26,8 +27,11 @@ export function SessionTeas({ teas, onAddToCart, onOpenTea, yoursLine = 'Poured 
   onAddToCart?: AddToCart;
   /** Called as a tea's page opens (the thank-you remembers which sit an order began at). */
   onOpenTea?: () => void;
+  /** A seat or after-sit credential stays on the recap's history entry. */
+  privateRecap?: boolean;
   yoursLine?: string;
 }) {
+  const navigate = useNavigate();
   const { openId, open, move, close } = useOpenLinkTea();
   // One entry per product: a tea poured twice is one page, so the arrows never step onto the page already open.
   const sold = useMemo(() => {
@@ -40,6 +44,8 @@ export function SessionTeas({ teas, onAddToCart, onOpenTea, yoursLine = 'Poured 
       return [item];
     });
   }, [teas]);
+  const recapPaths = privateRecap ? [...new Set(teas.flatMap(tea =>
+    tea.kind === 'tea' && tea.offer && tea.href ? [tea.href] : []))] : [];
   const at = openId ? sold.findIndex(item => item.id === openId) : -1;
   return (
     <div className={look === 'cards' ? 'flex flex-col gap-3' : 'tea-plates mt-1 flex flex-col'}>
@@ -54,10 +60,21 @@ export function SessionTeas({ teas, onAddToCart, onOpenTea, yoursLine = 'Poured 
         </div>
       )) : teas.map((tea, index) => {
         const id = tea.kind === 'tea' && tea.offer ? sessionOfferItem(tea.offer.product).id : null;
-        const openTea = (taste: boolean) => { onOpenTea?.(); if (id) open(id, { taste }); };
+        const publicPath = tea.kind === 'tea' ? tea.href : null;
+        const openTea = (taste: boolean) => {
+          onOpenTea?.();
+          if (privateRecap && publicPath) {
+            const [pathname, query] = publicPath.split('?');
+            const search = new URLSearchParams(query);
+            if (taste) search.set('taste', '1');
+            navigate({ pathname, search: search.toString() }, { state: { fromSit: true, sitTeas: recapPaths } });
+          } else if (id) {
+            open(id, { taste });
+          }
+        };
         return (
           <SessionTeaRow key={tea.id ?? index} tea={tea} photoLook="leaf"
-            onOpen={id ? () => openTea(false) : undefined}
+            onOpen={id || (privateRecap && publicPath) ? () => openTea(false) : undefined}
             onTaste={id ? () => openTea(true) : undefined} />
         );
       })}

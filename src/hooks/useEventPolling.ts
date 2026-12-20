@@ -204,9 +204,7 @@ export function useUpdatePlusOne(token: string) {
   return useMutation({
     mutationFn: ({ plusOne, plusOneName }: { plusOne: boolean; plusOneName?: string }) =>
       api.rsvp.update(token, { plus_one: plusOne ? 1 : 0, plus_one_name: plusOneName }),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['guest-management', token] });
-    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['guest-management', token] }),
   });
 }
 
@@ -271,7 +269,7 @@ export function useUpdateApprovedGuests(token: string) {
   return useMutation({
     mutationFn: ({ plusOne, plusOneName }: { plusOne: boolean; plusOneName?: string }) =>
       api.rsvp.update(token, { plus_one: plusOne ? 1 : 0, plus_one_name: plusOneName }),
-    onSuccess: () => {
+    onSettled: () => {
       queryClient.invalidateQueries({ queryKey: ['guest-management', token] });
     },
   });

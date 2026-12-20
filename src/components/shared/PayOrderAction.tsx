@@ -1,4 +1,5 @@
 import React from 'react';
+import { useCheckoutHoldExpired } from './useCheckoutHoldExpired';
 import type { InvoicePayment } from '../../lib/api';
 import { rememberPayOrderToken, sameOriginPayUrl } from './payOrderHandoff';
 import { referenceFromPayUrl } from './paymentClaimDomain';
@@ -40,6 +41,10 @@ export interface PayOrderActionProps {
   trackingToken?: string | null;
 }
 
+function PayUntil({ deadlineMs, children }: { deadlineMs: number; children: React.ReactNode }) {
+  return useCheckoutHoldExpired(deadlineMs) ? null : children;
+}
+
 /**
  * One pay control, used on every customer order surface.
  *
@@ -53,27 +58,32 @@ export interface PayOrderActionProps {
  */
 export const PayOrderAction: React.FC<PayOrderActionProps> = ({ payment, reference, className, trackingToken }) => {
   const payUrl = sameOriginPayUrl(payment?.pay_url);
-  if (!payUrl) return null;
-
-  const recipient = payment?.recipient_name?.trim();
-  const label = recipient ? `Pay ${recipient}` : 'Pay for this order';
   const deadline = payment?.payment_deadline;
   const deadlineMs = deadline ? Date.parse(deadline) : NaN;
-  if (deadline && Number.isFinite(deadlineMs) && deadlineMs <= Date.now()) return null;
+  if (!payUrl) return null;
+  const recipient = payment?.recipient_name?.trim();
+  const label = recipient ? `Pay ${recipient}` : 'Pay for this order';
   // Keyed on the reference the payment page will read out of its own address,
   // not on the one displayed here: those are the invoice number and the order
   // number, and they are different strings. Keying on the wrong one would hand
   // a token to a page that then decides it belongs to a different order.
   const handoffReference = referenceFromPayUrl(payment?.pay_url);
 
-  return (
+  const action = (
     <div
       data-testid="order-pay-action"
       className={`flex flex-wrap items-center gap-x-4 gap-y-2 ${className || ''}`.trim()}
     >
       <a
         href={payUrl}
-        onClick={() => rememberPayOrderToken(handoffReference, trackingToken)}
+        onClick={event => {
+          // A background tab may deliver its timer after the next tap.
+          if (deadlineMs <= Date.now()) {
+            event.preventDefault();
+            return;
+          }
+          rememberPayOrderToken(handoffReference, trackingToken);
+        }}
         data-testid="order-pay-link"
         className="btn-primary"
       >
@@ -95,6 +105,7 @@ export const PayOrderAction: React.FC<PayOrderActionProps> = ({ payment, referen
       )}
     </div>
   );
+  return Number.isFinite(deadlineMs) ? <PayUntil deadlineMs={deadlineMs}>{action}</PayUntil> : action;
 };
 
 export default PayOrderAction;

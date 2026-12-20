@@ -174,6 +174,7 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
 
       if (!itemsLocked) await api.invoices.updateItems(invoice.id, {
         lineItems: items.map(item => ({
+          previous_line_id: item.id,
           product_id: item.product_id,
           quantity: enteredNumber(item.quantity) as number,
           price_at_sale: enteredNumber(item.price_at_sale) as number,
@@ -384,7 +385,7 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
           )}
         </div>
 
-        <div className="sticky bottom-0 bg-tea-surface flex justify-between items-center gap-2 px-4 sm:px-6 py-3 border-t border-tea-border">
+        <div className="sticky bottom-0 bg-tea-surface flex justify-between items-center gap-2 px-4 sm:px-6 pt-3 pb-nav-gap border-t border-tea-border">
           <button
             type="button"
             onClick={onClose}

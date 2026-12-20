@@ -13,7 +13,8 @@
  */
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigationType } from 'react-router-dom';
+import { articleReturnLink, useArticleReturnLink } from '../articleReturnLink';
 import {
   ImmersiveRoot, ImmersiveNav, MoreFooter, ChapterHead, partWord, revealFrom,
   useReveals, useReadingProgress, useImmersiveChrome, grainCss, ACCENTS,
@@ -122,7 +123,7 @@ const Words: React.FC<{ blocks: Block[] }> = ({ blocks }) => {
         }
         // Adrian telling the story: his own voice, set apart from the subject's words by tone, not by a name.
         if (b.kind === 'n') return <Rich key={b.id} field={b.id} text={b.text} className="tj-conv-told" />;
-        if (b.kind === 'line') return <Line key={b.id} id={b.id} text={b.text} size={b.size} />;
+        if (b.kind === 'line') return <Line key={b.id} id={b.id} text={b.text} size={b.size} follow={b.follow} />;
         return <React.Fragment key={i} />;
       })}
     </>
@@ -191,7 +192,7 @@ const BlockView: React.FC<{ spec: ConversationSpec; block: Block | Block[] }> = 
 const PartOpening: React.FC<{ spec: ConversationSpec; part: Part; n: number }> = ({ spec, part, n }) => {
   if (!part.opener) return <ChapterHead part={n} id={`part-${n}`} title={part.title} />;
   return (
-    <section id={`part-${n}`} className="tj-conv-spread" data-flip={n % 2 === 0 ? '' : undefined} aria-labelledby={`part-${n}-title`}>
+    <section id={`part-${n}`} tabIndex={-1} className="tj-conv-spread" data-flip={n % 2 === 0 ? '' : undefined} aria-labelledby={`part-${n}-title`}>
       <div data-reveal="photo" className="tj-conv-spread-photo"><Photo spec={spec} shot={part.opener} fill /></div>
       <header data-reveal="text" className="tj-conv-spread-head">
         {spec.form !== 'story' && <span className="tj-conv-spread-part">Part {partWord(n)}</span>}
@@ -308,13 +309,16 @@ const Contents: React.FC<{ spec: ConversationSpec }> = ({ spec }) => (
         <li key={p.title}>
           <a
             href={`#part-${i + 1}`}
-            onClick={(e) => {
+            onClick={(event) => {
+              if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
               const el = document.getElementById(`part-${i + 1}`);
               if (!el) return;
-              e.preventDefault();
+              event.preventDefault();
               revealFrom(el);
-              el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-              history.replaceState(null, '', `#part-${i + 1}`);
+              el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+              if (event.detail === 0) el.focus({ preventScroll: true });
+              const { magazineReturnLink: _previousExit, ...entry } = window.history.state ?? {};
+              window.history.replaceState(entry, '', `#part-${i + 1}`);
             }}
           >
             <span className="tj-conv-contents-part">Part {partWord(i + 1)}</span>
@@ -327,7 +331,10 @@ const Contents: React.FC<{ spec: ConversationSpec }> = ({ spec }) => (
 );
 
 // ── Page ─────────────────────────────────────────────────────────────────────
-const ConversationArticle: React.FC<{ spec: ConversationSpec }> = ({ spec }) => {
+const ConversationArticle: React.FC<{ spec: ConversationSpec; privatePreview?: boolean }> = ({ spec, privatePreview = false }) => {
+  const { key } = useLocation();
+  const navigation = useNavigationType();
+  const returnLink = useArticleReturnLink<HTMLElement>(undefined, { rememberOtherLinks: true });
   useImmersiveChrome(ACCENTS[0]);
   const rootRef = useReveals([]);
   const progress = useReadingProgress();
@@ -376,34 +383,35 @@ const ConversationArticle: React.FC<{ spec: ConversationSpec }> = ({ spec }) => 
     return byField;
   }, [spec]);
 
-  // Arriving on a #part-N link shows that part at once. It waits out the app's
-  // own scroll restore, which runs a frame after the route mounts and would
-  // otherwise put the reader back at the top.
+  // A fresh part address opens at its heading. Back from a linked tea or
+  // contributor uses the reading position saved when leaving that entry.
   useEffect(() => {
+    if (navigation === 'POP' && articleReturnLink(key)) return;
     const id = window.location.hash.slice(1);
     const el = id ? document.getElementById(id) : null;
     if (!el) return;
     const t = window.setTimeout(() => { revealFrom(el); el.scrollIntoView({ behavior: 'instant' }); }, 250);
     return () => window.clearTimeout(t);
-  }, []);
+  }, [key, navigation]);
 
   return (
-    <StoryEditProvider slug={spec.slug}>
+    <StoryEditProvider slug={spec.slug} offline={privatePreview} requireDraftReview>
       <ReadShareContext.Provider value={share}>
       <SpeakerCtx.Provider value={speakers}>
       <FilmCtx.Provider value={films}>
-        <ImmersiveRoot rootRef={rootRef}>
+        <ImmersiveRoot rootRef={rootRef} onClickCapture={returnLink.remember}>
           <Helmet><title>{spec.pageTitle}</title></Helmet>
           {/* Owner editing is switched off on these pieces (Adrian, 2026-09-30: "I won't
               use this"). The editor itself stays: to bring it back, import
               EditWord from ../StoryEditorBar and pass actions={<EditWord />}
               here. With no word in the bar, nothing can start editing, so the
               toolbar below never shows. */}
-          <ImmersiveNav progress={progress} current={current ? spec.parts[current - 1].title : undefined} />
+          <ImmersiveNav progress={progress} current={current ? spec.parts[current - 1].title : undefined}
+            backTo={privatePreview ? null : undefined} share={!privatePreview} />
 
           <GlossaryScope fieldTermIds={fieldTermIds}>
           {spec.form === 'story' && <TermStyle />}
-          <article className="tj-conv" data-form={spec.form ?? 'conversation'} style={{ position: 'relative', zIndex: 1 }}>
+          <article ref={returnLink.root} className="tj-conv" data-form={spec.form ?? 'conversation'} style={{ position: 'relative', zIndex: 1 }}>
             <Cover spec={spec} />
             <Byline spec={spec} />
 
@@ -447,7 +455,7 @@ const ConversationArticle: React.FC<{ spec: ConversationSpec }> = ({ spec }) => 
             )}
             {/* Publish / Unpublish for Teajia's editors, after the last words and
                 before the credits. Nothing renders for a visitor. */}
-            <PublishControl />
+            {!privatePreview && <PublishControl />}
             <footer className="tj-conv-credit">
               {spec.credit.map((line) => <p key={line}>{line}</p>)}
               {spec.shop && spec.shop.length > 0 && (
@@ -474,14 +482,14 @@ const ConversationArticle: React.FC<{ spec: ConversationSpec }> = ({ spec }) => 
               </div>
             </footer>
 
-            <MoreFooter links={spec.next} publishControl={false} />
+            {!privatePreview && <MoreFooter links={spec.next} publishControl={false} />}
           </article>
           </GlossaryScope>
         </ImmersiveRoot>
       </FilmCtx.Provider>
       </SpeakerCtx.Provider>
       </ReadShareContext.Provider>
-      <StoryEditorBar inBar />
+      {!privatePreview && <StoryEditorBar inBar />}
     </StoryEditProvider>
   );
 };

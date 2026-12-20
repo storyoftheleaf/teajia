@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { useInventory } from '../../context/InventoryContext';
 import { InventoryItem } from '../../types';
@@ -101,10 +102,11 @@ export const ProductReferences: React.FC<ProductReferencesProps> = ({
   }))} />;
 };
 
-export function ProductReferenceList({ label, references, className = '' }: {
+export function ProductReferenceList({ label, references, className = '', clientNavigation = false }: {
   label: string;
   references: ReadonlyArray<{ id: string; name: string; detail: string; href: string }>;
   className?: string;
+  clientNavigation?: boolean;
 }) {
   if (references.length === 0) return null;
 
@@ -114,24 +116,23 @@ export function ProductReferenceList({ label, references, className = '' }: {
         {label}
       </p>
       <ul className="space-y-1.5">
-        {references.map(({ id, name, detail, href }) => (
-          <li key={id}>
-            <a
-              href={href}
-              data-glide
-              onClick={e => e.stopPropagation()}
-              className="tap-target group inline-flex flex-wrap items-baseline gap-x-2 font-serif text-ui-13 leading-snug text-tea-text hover:text-tea-gold transition-colors"
-            >
-              <span className="italic" data-glide="title">{name}</span>
+        {references.map(({ id, name, detail, href }) => {
+          const props = {
+            'data-glide': true,
+            onClick: (event: React.MouseEvent) => event.stopPropagation(),
+            className: 'tap-target group inline-flex max-w-full flex-wrap items-baseline gap-x-2 font-serif text-ui-13 leading-snug text-tea-text hover:text-tea-gold transition-colors',
+            children: <>
+              <span className="min-w-0 max-w-full break-words italic" data-glide="title">{name}</span>
               {detail && (
                 <>
                   <span className="text-tea-text-dim">&middot;</span>
-                  <span className="not-italic text-tea-text-sec">{detail}</span>
+                  <span className="min-w-0 max-w-full break-words not-italic text-tea-text-sec">{detail}</span>
                 </>
               )}
-            </a>
-          </li>
-        ))}
+            </>,
+          };
+          return <li key={id}>{clientNavigation ? <Link to={href} {...props} /> : <a href={href} {...props} />}</li>;
+        })}
       </ul>
     </section>
   );

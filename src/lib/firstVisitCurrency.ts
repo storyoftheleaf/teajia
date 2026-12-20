@@ -9,7 +9,9 @@ const INDONESIA_ZONES = new Set(['Asia/Jakarta', 'Asia/Pontianak', 'Asia/Makassa
  * time zone, which needs no permission and no request, so every page answers
  * the same on a first visit.
  */
-export function firstVisitCurrency(timeZone: string | undefined = deviceTimeZone()): Currency {
+export function firstVisitCurrency(...zone: [] | [string | undefined]): Currency {
+  // An explicitly unavailable zone falls back to USD. Only a no-argument visit reads the device.
+  const timeZone = zone.length ? zone[0] : deviceTimeZone();
   return timeZone && INDONESIA_ZONES.has(timeZone) ? 'IDR' : 'USD';
 }
 

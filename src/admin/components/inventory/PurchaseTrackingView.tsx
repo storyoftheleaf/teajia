@@ -5,7 +5,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Archive, History, Loader2, MoreHorizontal, Plus, RefreshCw } from 'lucide-react';
-import { api, type PurchaseOrder, type PurchaseTrackingRow } from '../../../lib/api';
+import { api, ApiError, type PurchaseOrder, type PurchaseTrackingRow } from '../../../lib/api';
 import { selectIsOwnerTier, useAppStore } from '../../../lib/store';
 import { usePurchaseLogistics } from '../../hooks/usePurchaseLogistics';
 import { refreshCommerceQueries } from '../../../lib/refreshCommerce';
@@ -20,6 +20,7 @@ import { LogisticsArrivalGroups } from './LogisticsArrivalGroups';
 import { LogisticsAddresses } from './LogisticsAddresses';
 import { LogisticsServices } from './LogisticsServices';
 import { LogisticsShipmentCard } from './LogisticsShipmentCard';
+import { readReceiveIntent, studioReceiptStorageKey } from './logisticsReceipt';
 import { StudioReferralReview } from './StudioReceiptReferral';
 import { purchaseJourneyGroups } from './purchaseJourneyGroups';
 import { logisticsPlaces } from './logisticsPlaces';
@@ -184,6 +185,7 @@ export function PurchaseTrackingView({ NewForm, MatchForm, initialOpen }: { NewF
   useEffect(() => {
     setRouteTarget(null);
     setReceiptTarget(null);
+    setNewForm(false);
   }, [accountId]);
   useEffect(() => {
     setVendor('all');
@@ -199,7 +201,9 @@ export function PurchaseTrackingView({ NewForm, MatchForm, initialOpen }: { NewF
   const hasFilters = vendor !== 'all' || company !== 'all' || filter !== 'all';
   const clearFilters = () => { setVendor('all'); setCompany('all'); setFilter('all'); };
   const visible = scoped.filter(row => matchesPurchaseTracking(row, filter, orderFor(row), logistics));
-  const visibleShipments = (logistics?.shipments || []).filter(shipment => (!shipmentsForPurchaseId || shipment.lines.some(line => line.purchase_id === shipmentsForPurchaseId)) && shipment.state !== 'cancelled' && (company === 'all' || shipment.logistics_company_name === company) && (vendor === 'all' || shipment.lines.some(line => logistics?.orders.some(order => order.purchase_id === line.purchase_id && order.vendor_name === vendor))) && (filter === 'all' || filter === 'coming' && shipment.state !== 'received' || filter === 'at_logistics' && shipment.state === 'draft' || filter === 'to_studio' && (shipment.state === 'in_transit' || shipment.state === 'partially_received') || filter === 'received' && shipment.state === 'received' || filter === 'attention' && Boolean(shipment.freight_issue)));
+  const hasPendingStudioReceipt = (shipmentId: string) =>
+    Boolean(readReceiveIntent(studioReceiptStorageKey(accountId, shipmentId)));
+  const visibleShipments = (logistics?.shipments || []).filter(shipment => (!shipmentsForPurchaseId || shipment.lines.some(line => line.purchase_id === shipmentsForPurchaseId)) && shipment.state !== 'cancelled' && (company === 'all' || shipment.logistics_company_name === company) && (vendor === 'all' || shipment.lines.some(line => logistics?.orders.some(order => order.purchase_id === line.purchase_id && order.vendor_name === vendor))) && (shipment.state === 'received' && filter === 'to_studio' && hasPendingStudioReceipt(shipment.id) || filter === 'all' || filter === 'coming' && shipment.state !== 'received' || filter === 'at_logistics' && shipment.state === 'draft' || filter === 'to_studio' && (shipment.state === 'in_transit' || shipment.state === 'partially_received') || filter === 'received' && shipment.state === 'received' || filter === 'attention' && Boolean(shipment.freight_issue)));
   const refresh = async () => {
     await Promise.all([
       refetch({ cancelRefetch: false }),
@@ -228,9 +232,28 @@ export function PurchaseTrackingView({ NewForm, MatchForm, initialOpen }: { NewF
     }
     finally { setBusy(false); }
   };
+  const savePurchaseDraft: NewFormProps['onSubmit'] = async input => {
+    setBusy(true);
+    setError('');
+    try {
+      await api.purchaseOrders.create(input);
+      if (useAppStore.getState().activeAccountId === accountId) setNewForm(false);
+    } finally {
+      setBusy(false);
+      void refresh();
+    }
+  };
   const mutatePurchase = (id: string, action: () => Promise<unknown>) => {
     setPurchaseError(null);
-    return mutate(action, message => setPurchaseError({ id, message }));
+    return mutate(async () => {
+      try {
+        await action();
+      } catch (cause) {
+        if (!(cause instanceof ApiError) ||
+            (cause.data?.code !== 'purchase_cancelled' && cause.data?.code !== 'purchase_received')) throw cause;
+        setError(cause.message);
+      }
+    }, message => setPurchaseError({ id, message }));
   };
   const matchPurchase = async (purchase: PurchaseOrder) => {
     await mutatePurchase(purchase.id, async () => {
@@ -491,7 +514,8 @@ export function PurchaseTrackingView({ NewForm, MatchForm, initialOpen }: { NewF
           </div>
         </div>}
         {(filter === 'received' || filter === 'cancelled') && <section className="purchase-place-history">{places.history.map(shipmentCard)}{completedPurchases.map(row => renderPurchase(row))}</section>}
-        {filter !== 'received' && filter !== 'cancelled' && places.history.filter(shipment => shipment.id === requestedShipmentId).map(shipmentCard)}
+        {filter !== 'received' && filter !== 'cancelled' && places.history.filter(shipment => shipment.id === requestedShipmentId
+          || hasPendingStudioReceipt(shipment.id)).map(shipmentCard)}
       </section>;
     })}
     {otherSections.filter(section => section.rows.length > 0 && (section.title === 'Other deliveries' || filter === 'received' || filter === 'cancelled')).map(section => <section key={section.title} className="purchase-tracking-other"><h2 className={T.label}>{section.title}</h2><div className="purchase-tracking-list">{section.rows.map(row => renderPurchase(row))}</div></section>)}
@@ -545,7 +569,7 @@ export function PurchaseTrackingView({ NewForm, MatchForm, initialOpen }: { NewF
           busy={busy} mutate={mutate} onSaved={() => setRouteTarget(null)}/>
       </div>
     </TrackingTask>}
-    {newForm && <NewForm onClose={() => setNewForm(false)} submitting={busy} onSubmit={async input => { await mutate(async () => { await api.purchaseOrders.create(input); setNewForm(false); }); }}/ >}
+    {newForm && <NewForm onClose={() => setNewForm(false)} submitting={busy} onSubmit={savePurchaseDraft}/ >}
     {match && <MatchForm po={match} onClose={() => setMatch(null)} onPrepared={() => { setOpen(match.id); setMatch(null); void refreshStock(); }}/ >}
   </section>;
 }

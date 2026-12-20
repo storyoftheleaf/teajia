@@ -1,6 +1,6 @@
 import React from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { api } from '../../lib/api';
+import { api, ApiError, isTransientApiError } from '../../lib/api';
 import type {
   InvoicePayment,
   InvoicePaymentRecord,
@@ -118,7 +118,7 @@ export function describePaymentRow(row: Pick<InvoicePaymentRecord, 'status' | 'c
 }
 
 interface RecordFormProps {
-  invoiceId?: string;
+  retry?: PendingPaymentRetry | null;
   outstanding: number;
   busy: boolean;
   serverError: string | null;
@@ -140,27 +140,26 @@ function readPendingPaymentRetry(invoiceId?: string): PendingPaymentRetry | null
 }
 
 const RecordPaymentForm: React.FC<RecordFormProps> = ({
-  outstanding, busy, serverError, defaultAmount, onSubmit, invoiceId,
+  outstanding, busy, serverError, defaultAmount, onSubmit, retry,
 }) => {
-  const retry = React.useMemo(() => readPendingPaymentRetry(invoiceId), [invoiceId]);
-  const [amount, setAmount] = React.useState(retry ? String(retry.input.amount_usd) : defaultAmount);
-  const [method, setMethod] = React.useState(retry?.input.method_label || '');
-  const [reference, setReference] = React.useState(retry?.input.reference || '');
-  const [note, setNote] = React.useState(retry?.input.note || '');
+  const [amount, setAmount] = React.useState(defaultAmount);
+  const [method, setMethod] = React.useState('');
+  const [reference, setReference] = React.useState('');
+  const [note, setNote] = React.useState('');
   const [touched, setTouched] = React.useState(false);
 
   // The default follows the balance: a confirmed part payment changes what is
   // left, and the field should already hold the new number.
-  React.useEffect(() => { if (!retry) setAmount(defaultAmount); }, [defaultAmount, retry]);
+  React.useEffect(() => { setAmount(defaultAmount); }, [defaultAmount]);
 
-  const localError = validateRecordAmount(amount, outstanding);
+  const localError = retry ? null : validateRecordAmount(amount, outstanding);
   const error = touched ? localError : null;
 
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
     setTouched(true);
-    if (localError) return;
-    onSubmit({
+    if (busy || localError) return;
+    onSubmit(retry?.input ?? {
       amount_usd: Number(amount.trim()),
       method_label: method.trim() || undefined,
       reference: reference.trim() || undefined,
@@ -179,7 +178,8 @@ const RecordPaymentForm: React.FC<RecordFormProps> = ({
           <input
             type="text"
             inputMode="decimal"
-            value={amount}
+            value={retry ? String(retry.input.amount_usd) : amount}
+            disabled={busy || Boolean(retry)}
             onChange={(event) => setAmount(event.target.value)}
             onBlur={() => setTouched(true)}
             aria-invalid={error ? true : undefined}
@@ -190,7 +190,8 @@ const RecordPaymentForm: React.FC<RecordFormProps> = ({
           <span className="block text-ui-10 text-tea-text-dim mb-1">Method</span>
           <input
             type="text"
-            value={method}
+            value={retry ? retry.input.method_label || '' : method}
+            disabled={busy || Boolean(retry)}
             onChange={(event) => setMethod(event.target.value)}
             placeholder="Bank transfer"
             className={inputClass}
@@ -202,7 +203,8 @@ const RecordPaymentForm: React.FC<RecordFormProps> = ({
           <span className="block text-ui-10 text-tea-text-dim mb-1">Reference</span>
           <input
             type="text"
-            value={reference}
+            value={retry ? retry.input.reference || '' : reference}
+            disabled={busy || Boolean(retry)}
             onChange={(event) => setReference(event.target.value)}
             placeholder="What the transfer quoted"
             className={inputClass}
@@ -212,7 +214,8 @@ const RecordPaymentForm: React.FC<RecordFormProps> = ({
           <span className="block text-ui-10 text-tea-text-dim mb-1">Note</span>
           <input
             type="text"
-            value={note}
+            value={retry ? retry.input.note || '' : note}
+            disabled={busy || Boolean(retry)}
             onChange={(event) => setNote(event.target.value)}
             placeholder="Optional"
             className={inputClass}
@@ -228,7 +231,7 @@ const RecordPaymentForm: React.FC<RecordFormProps> = ({
           disabled={busy}
           className="btn-primary tap-target"
         >
-          {busy ? 'Recording' : 'Record payment'}
+          {busy ? 'Recording' : retry ? 'Retry payment' : 'Record payment'}
         </button>
       </div>
     </form>
@@ -245,6 +248,7 @@ export interface OrderPaymentsPanelViewProps {
   pendingRowId: string | null;
   recording: boolean;
   recordError: string | null;
+  pendingRetry?: PendingPaymentRetry | null;
   onRetry: () => void;
   onRequestConfirm: (row: InvoicePaymentRecord) => void;
   onReject: (row: InvoicePaymentRecord) => void;
@@ -255,7 +259,7 @@ export interface OrderPaymentsPanelViewProps {
 }
 
 export const OrderPaymentsPanelView: React.FC<OrderPaymentsPanelViewProps> = ({
-  payment, rows, mode, pendingRowId, recording, recordError, invoiceId,
+  payment, rows, mode, pendingRowId, recording, recordError, invoiceId, pendingRetry,
   onRetry, onRequestConfirm, onReject, onRecord, onMarkedPaid, className = '', readOnly = false,
 }) => {
   const totals = orderPaymentTotals(payment);
@@ -394,14 +398,14 @@ export const OrderPaymentsPanelView: React.FC<OrderPaymentsPanelViewProps> = ({
       )}
 
       {mode === 'ready' && !readOnly && (
-        totals.outstanding > 0 ? (<>
-          {invoiceId && (
+        totals.outstanding > 0 || pendingRetry ? (<>
+          {invoiceId && totals.outstanding > 0 && (
             <div className="mt-4 flex justify-end border-t border-tea-border pt-4">
               <MarkPaidButton invoiceId={invoiceId} onPaid={onMarkedPaid} />
             </div>
           )}
           <RecordPaymentForm
-            invoiceId={invoiceId}
+            retry={pendingRetry}
             outstanding={totals.outstanding}
             busy={recording}
             serverError={recordError}
@@ -491,24 +495,43 @@ export const OrderPaymentsPanel: React.FC<OrderPaymentsPanelProps> = ({
     onSettled: () => { setPendingRowId(null); },
   });
 
+  const pendingPayment = () => pendingPaymentRef.current || readPendingPaymentRetry(invoiceId);
+  const clearPendingPayment = (attempt: PendingPaymentRetry | null) => {
+    if (!attempt) return;
+    if (pendingPaymentRef.current?.requestId === attempt.requestId) pendingPaymentRef.current = null;
+    try {
+      if (readPendingPaymentRetry(invoiceId)?.requestId === attempt.requestId) {
+        sessionStorage.removeItem(`teajia_payment_retry:${invoiceId}`);
+      }
+    } catch { /* Storage is optional. */ }
+  };
+
   const recordMutation = useMutation({
-    mutationFn: (input: RecordPaymentInput) => {
+    mutationFn: async (input: RecordPaymentInput) => {
       const fingerprint = JSON.stringify(input);
       const key = `teajia_payment_retry:${invoiceId}`;
-      let pending = pendingPaymentRef.current || readPendingPaymentRetry(invoiceId);
+      const prior = pendingPayment();
+      let pending = prior;
       if (pending && pending.fingerprint !== fingerprint) {
         throw new Error('A previous payment attempt may have been saved. Retry it with the same details before entering a different payment.');
       }
       if (!pending) pending = { fingerprint, requestId: crypto.randomUUID(), input };
       pendingPaymentRef.current = pending;
       try { sessionStorage.setItem(key, JSON.stringify(pending)); } catch { /* In-memory retry still works. */ }
-      return api.invoices.recordPayment(invoiceId, { ...input, request_id: pending.requestId });
+      try {
+        return await api.invoices.recordPayment(invoiceId, { ...input, request_id: pending.requestId });
+      } catch (cause) {
+        if (!prior && cause instanceof ApiError && cause.status >= 400 && cause.status < 500 && !isTransientApiError(cause)) {
+          clearPendingPayment(pending);
+        }
+        throw cause;
+      }
     },
     onMutate: () => { setRecordError(null); },
-    onSuccess: (_result, input) => {
-      setRecordedAgainst(Number(payment?.outstanding_usd));
-      pendingPaymentRef.current = null;
-      try { sessionStorage.removeItem(`teajia_payment_retry:${invoiceId}`); } catch { /* Storage is optional. */ }
+    onSuccess: (result, input) => {
+      const outstanding = orderPaymentTotals(payment).outstanding;
+      setRecordedAgainst(result.outstanding_usd === outstanding ? null : outstanding);
+      clearPendingPayment(pendingPayment());
       showToast(`${money(input.amount_usd)} recorded on ${invoiceNumber || 'this order'}.`, 'success');
       settleCaches();
     },
@@ -535,6 +558,7 @@ export const OrderPaymentsPanel: React.FC<OrderPaymentsPanelProps> = ({
         pendingRowId={pendingRowId}
         recording={recordMutation.isPending || recordedAgainst !== null}
         recordError={recordError}
+        pendingRetry={pendingPayment()}
         onRetry={() => { void query.refetch(); }}
         onRequestConfirm={setConfirming}
         onReject={(row) => rejectMutation.mutate(row)}

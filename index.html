@@ -7,8 +7,7 @@
     <script>
       // Capture the personal fragment before app scripts can read the URL.
       if (/^\/after-sit\/?$/.test(location.pathname) && /^#[a-f0-9]{64}$/.test(location.hash)) {
-        window.__teajiaAfterSit = location.hash.slice(1);
-        history.replaceState(history.state, '', location.pathname);
+        history.replaceState({ ...history.state, afterSitCredential: location.hash.slice(1) }, '', location.pathname);
       }
     </script>
     <!-- Favicon: the emblem on the dark tile. Built by scripts/build-icons.py.

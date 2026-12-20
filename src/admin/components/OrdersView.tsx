@@ -337,6 +337,13 @@ export const OrdersView = () => {
     });
   };
 
+  const refreshEditedInvoice = async () => {
+    const id = editInvoice?.id;
+    const result = await refetch();
+    const updated = result.data?.find(order => order.id === id);
+    if (updated && openingInvoice.current === id) await handleView(updated);
+  };
+
   // Promote a Draft (e.g. created from a collection recipient's confirmed picks)
   // into a normal Pending order, so it can be edited and fulfilled.
   const acceptDraft = async (invoice: DbOrder, allowUnpriced = false) => {
@@ -562,6 +569,7 @@ export const OrdersView = () => {
       <div className={`mt-6 flex flex-col ${claimsOf(viewingInvoice) > 0 ? '' : 'flex-col-reverse'}`}>
         <section className="border-t border-tea-border pt-4">
           <OrderPaymentsPanel
+            key={viewingInvoice.id}
             readOnly={viewingInvoice.status === 'Void' || viewingInvoice.status === 'Draft'}
             invoiceId={viewingInvoice.id}
             invoiceNumber={viewingInvoice.invoice_number}
@@ -661,7 +669,7 @@ export const OrdersView = () => {
         <OrderShipping key={viewingInvoice.id} order={viewingInvoice} onChanged={() => refreshViewedInvoice(true)} />
       </SheetSection>
 
-      {viewingInvoice.status !== 'Void' && <SendRecordPanel kind="invoice" id={viewingInvoice.id} plain className="mt-6" />}
+      {viewingInvoice.status !== 'Void' && <SendRecordPanel kind="invoice" id={viewingInvoice.id} shippingQuoteRevision={viewingInvoice.shipping_quote_revision} plain className="mt-6" />}
 
       {/* Notes */}
       {viewingInvoice.notes && (
@@ -966,7 +974,7 @@ export const OrdersView = () => {
       <EditOrderModal
         isOpen={!!editInvoice}
         onClose={() => setEditInvoice(null)}
-        onSuccess={() => { void refreshViewedInvoice(); }}
+        onSuccess={() => { void refreshEditedInvoice(); }}
         invoice={editInvoice}
         showToast={showToast}
       />

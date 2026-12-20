@@ -1,6 +1,8 @@
 import { useState, useEffect, useCallback } from 'react';
 import {
   api,
+  AUTH_TOKEN_CHANGED_EVENT,
+  AUTH_TOKEN_STORAGE_KEY,
   setToken,
   clearToken,
   hasToken,
@@ -11,6 +13,7 @@ import {
   ensureTokenRefreshed,
   clearPendingSignup,
   getTokenClaims,
+  observeExternalAuthChange,
   type PendingSignup,
 } from '../lib/api';
 import { useAppStore, type AuthUser } from '../lib/store';
@@ -47,7 +50,17 @@ function resetSessionBootstrap() {
 
 function sessionActor() {
   const claims = getTokenClaims();
-  return claims ? { userId: claims.sub, accountId: claims.active_account_id ?? null } : null;
+  if (!claims) return null;
+  const memberships = Array.isArray(claims.memberships) ? claims.memberships : [];
+  return {
+    userId: claims.sub,
+    accountId: claims.active_account_id ?? null,
+    role: claims.role,
+    access: JSON.stringify([
+      claims.platform_role ?? null,
+      memberships.map(member => [member.account_id, member.role, [...(member.bundles ?? [])].sort()]),
+    ]),
+  };
 }
 
 function isSameSessionActor(actor: ReturnType<typeof sessionActor>): boolean {
@@ -82,10 +95,59 @@ function establishSession(token: string) {
       role: claims.role,
     });
   }
-  if (!hasToken()) {
+  if (!claims) {
+    if (store.activeUserId) store.clearAccountState();
     store.setIsSessionReady(true);
   }
 })();
+
+/** Keeps the app shell aligned with the shared browser credential. */
+export function useSharedAuthSession(clearPrivateQueries: () => void) {
+  useEffect(() => {
+    let previousActor = sessionActor();
+    const applySession = (external: boolean) => {
+      const actor = sessionActor();
+      const personChanged = previousActor?.userId !== actor?.userId;
+      const roleChanged = previousActor?.role !== actor?.role;
+      const unchanged = !personChanged && !roleChanged && previousActor?.accountId === actor?.accountId
+        && previousActor?.access === actor?.access;
+      previousActor = actor;
+      if (unchanged) return;
+
+      resetSessionBootstrap();
+      clearPrivateQueries();
+      if (!external) return; // Local sign-in and sign-out already update the store.
+
+      const store = useAppStore.getState();
+      if (!actor) {
+        store.clearAccountState();
+        store.setAuthUser(null);
+      } else {
+        const claims = hydrateAccountStateFromToken();
+        if (claims && (personChanged || roleChanged || !store.authUser)) {
+          store.setAuthUser({
+            ...(!personChanged ? store.authUser : null),
+            email: claims.email, username: claims.username ?? null, name: claims.name, role: claims.role,
+          });
+        }
+      }
+      store.setIsSessionReady(true);
+    };
+
+    const onLocalToken = () => applySession(false);
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== AUTH_TOKEN_STORAGE_KEY && event.key !== null) return;
+      observeExternalAuthChange();
+      applySession(true);
+    };
+    window.addEventListener(AUTH_TOKEN_CHANGED_EVENT, onLocalToken);
+    window.addEventListener('storage', onStorage);
+    return () => {
+      window.removeEventListener(AUTH_TOKEN_CHANGED_EVENT, onLocalToken);
+      window.removeEventListener('storage', onStorage);
+    };
+  }, [clearPrivateQueries]);
+}
 
 interface UseAuthReturn {
   user: AuthUser | null;

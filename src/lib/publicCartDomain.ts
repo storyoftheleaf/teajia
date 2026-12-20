@@ -37,6 +37,20 @@ export function createInquiryPayloadKey(input: {
   }));
 }
 
+/** A changed anonymous order may only recover a previous order for the same named contact. */
+export function matchesPendingGuestBuyer(pendingPayloadKey: string, currentCartKey: string): boolean {
+  try {
+    const stored = JSON.parse(pendingPayloadKey);
+    // Orders with a street address wrap the original cart key with its address digest.
+    const previous = Array.isArray(stored) ? JSON.parse(stored[0]) : stored;
+    const current = JSON.parse(currentCartKey);
+    return typeof previous.contact === 'string' && previous.contact.length > 0
+      && previous.contact === current.contact && previous.name === current.name;
+  } catch {
+    return false;
+  }
+}
+
 export function shouldRotateInquiryIdentity(
   persistedPayloadKey: string | null,
   currentPayloadKey: string,

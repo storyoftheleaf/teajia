@@ -5,7 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { api, ApiError } from '../../lib/api';
 import { useAppStore } from '../../lib/store';
 import { EditOrderModal } from './EditOrderModal';
-import { IncomingReceiptsPanel } from './inventory/IncomingReceiptsPanel';
+import { IncomingReceiptsPanel, pendingReceiveStorageKey } from './inventory/IncomingReceiptsPanel';
 import { ListingFields } from '../views/PartnerListingEdit';
 import '../../styles/tailwind.css';
 import '../../styles/card-utilities.css';
@@ -75,6 +75,8 @@ Object.assign(api.network, { updateListing: async (_id: string, patch: unknown) 
   return { success: true };
 } });
 
+const operator = 'fixture-stock-operator';
+useAppStore.getState().setActiveUserId(operator);
 const root = createRoot(document.getElementById('root')!);
 const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
 
@@ -116,7 +118,7 @@ const testApi = {
   resolveReceive(index: number) { heldReceives[index]?.resolve(); },
   rejectNextReceive(status: number) { receiveRejectStatus = status; },
   setReceiptUnit(unit: string) { receiptUnit = unit; },
-  pendingFor(account: string | null) { return sessionStorage.getItem(`teajia:pending-receive:${account || 'no-account'}`); },
+  pendingFor(account: string | null) { return sessionStorage.getItem(pendingReceiveStorageKey(account, operator)!); },
   toasts() { return toasts; },
   failListing(count = 1) { listingFailures = count; },
   listingCalls() { return listingCalls; },

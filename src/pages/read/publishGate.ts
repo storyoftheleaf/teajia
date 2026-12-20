@@ -22,6 +22,7 @@
 import {
   ARTICLE_LIVE,
   isArticleVisible,
+  isCuratedReadPath,
   isReadPathPublic,
   isUngatedReadPath,
   UNGATED_READ_PATHS,
@@ -29,8 +30,9 @@ import {
 } from './articleLive';
 export { ARTICLE_LIVE, isArticleVisible, isReadPathPublic, isUngatedReadPath, UNGATED_READ_PATHS };
 
-import { useEffect, useSyncExternalStore } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useAppStore } from '../../lib/store';
+import { usePublicationResume } from './PublicationCheck';
 import { getReadEditor, loadReadEditor, subscribeReadEditor } from './readEditorState';
 import {
   getReadPublishSnapshot,
@@ -39,16 +41,18 @@ import {
   type ReadPublishSnapshot,
 } from './readPublishState';
 
-/**
- * The stored states Adrian set from the page (Publish / Unpublish), read once
- * per page load. Until the read settles `settled` is false; after a failure it
- * is true with no states, so the map decides. Every surface that names a story
- * passes `states` to `isArticleVisible`, so one press reaches all of them.
- */
-export function useReadPublishState(): ReadPublishSnapshot {
+/** A new gated visit waits for current state even with an already warm tab. */
+export function useReadPublishState(entry?: string): ReadPublishSnapshot {
   const snap = useSyncExternalStore(subscribeReadPublishState, getReadPublishSnapshot, getReadPublishSnapshot);
-  useEffect(() => { void loadReadPublishState(); }, []);
-  return snap;
+  const [checkedEntry, setCheckedEntry] = useState<string>();
+  useEffect(() => {
+    let active = true;
+    void loadReadPublishState(entry !== undefined).then(() => {
+      if (active) setCheckedEntry(entry);
+    });
+    return () => { active = false; };
+  }, [entry]);
+  return entry !== checkedEntry ? { ...snap, settled: false } : snap;
 }
 
 /**
@@ -72,19 +76,18 @@ export function useIsReadOwner(): boolean {
   return (import.meta.env.DEV && isDevAdmin) || editor;
 }
 
-/**
- * The gate as a hook: is this route visible to whoever is looking at it now.
- *
- * 'pending' while a visitor's stored states are still being read: the map
- * alone cannot answer, because a row may have published a draft or taken a
- * live story down, so the route waits on its loader rather than flashing the
- * wrong page. The read is bounded and settles to the map on failure. The
- * owner sees every route anyway and never waits.
- */
-export function useArticleAccess(href: string): boolean | 'pending' {
+const refreshReadPublication = () => loadReadPublishState(true);
+
+/** Public access to a curated story requires current, verified state. */
+export function useArticleAccess(href: string): boolean | 'pending' | 'rechecking' | 'unavailable' {
   const isOwner = useIsReadOwner();
-  const { states, settled } = useReadPublishState();
+  const curated = isCuratedReadPath(href);
+  const { states, settled, verified } = useReadPublishState(curated ? href : undefined);
+  const checking = usePublicationResume(curated && !isOwner ? refreshReadPublication : undefined);
   if (isOwner) return true;
+  if (!curated) return isArticleVisible(href, false, states);
   if (!settled) return 'pending';
-  return isArticleVisible(href, false, states);
+  const publicStory = verified && isArticleVisible(href, false, states);
+  if (checking) return publicStory ? 'rechecking' : 'pending';
+  return verified ? publicStory : 'unavailable';
 }

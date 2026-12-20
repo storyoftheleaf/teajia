@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { api, isTokenScopedToAccount } from '../../lib/api';
+import { api, ApiError, getTokenClaims, isTokenScopedToAccount } from '../../lib/api';
 import { useAppStore } from '../../lib/store';
 import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';
 import { shippingNotificationMessage, type ShippingPaymentNotification } from '../../lib/shippingNotification';
@@ -12,6 +12,7 @@ interface ShippingOrder {
   shipping_destination?: string | null;
   delivery_address?: string | null;
   shipping_quote_status?: 'requested' | 'confirmed' | null;
+  shipping_quote_revision?: number;
   tracking_number?: string | null;
 }
 
@@ -20,9 +21,12 @@ export const OrderShipping: React.FC<{
   order: ShippingOrder;
   onChanged: () => Promise<void>;
 }> = ({ order, onChanged }) => {
-  const [quote, setQuote] = useState(order.shipping_quote_status === 'requested' ? '' : String(order.shipping_cost_usd ?? 0));
-  const [destination, setDestination] = useState(order.shipping_destination ?? '');
-  const [tracking, setTracking] = useState(order.tracking_number ?? '');
+  const [quoteEdit, setQuoteEdit] = useState<{ value: string; revision: number | undefined } | null>(null);
+  const [destinationEdit, setDestinationEdit] = useState<string | null>(null);
+  const [trackingEdit, setTrackingEdit] = useState<string | null>(null);
+  const quote = quoteEdit?.value ?? (order.shipping_quote_status === 'requested' ? '' : String(order.shipping_cost_usd ?? 0));
+  const destination = destinationEdit ?? order.shipping_destination ?? '';
+  const tracking = trackingEdit ?? order.tracking_number ?? '';
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState('');
@@ -30,6 +34,7 @@ export const OrderShipping: React.FC<{
   const [notificationUnavailable, setNotificationUnavailable] = useState(false);
   const pending = useRef(false);
   const accountId = useAppStore(state => state.activeAccountId);
+  const userId = getTokenClaims()?.sub ?? null;
   const closed = order.status === 'Void';
   const quoteLocked = closed || order.status === 'Filled';
   useEffect(() => {
@@ -38,35 +43,38 @@ export const OrderShipping: React.FC<{
     setNotificationUnavailable(false);
     if (order.source_inquiry_id && !closed && accountId && isTokenScopedToAccount(accountId)) {
       api.invoices.getShippingNotification(order.id).then(result => {
-        if (current && useAppStore.getState().activeAccountId === accountId && isTokenScopedToAccount(accountId)) setNotification(result);
+        if (current && useAppStore.getState().activeAccountId === accountId && isTokenScopedToAccount(accountId) && getTokenClaims()?.sub === userId) setNotification(result);
       }).catch(() => { if (current) setNotificationUnavailable(true); });
     }
     return () => { current = false; };
-  }, [order.id, order.source_inquiry_id, closed, accountId]);
+  }, [order.id, order.source_inquiry_id, closed, accountId, userId]);
   const notificationMessage = shippingNotificationMessage(notification);
 
   const save = async (event: React.FormEvent) => {
     event.preventDefault();
     if (pending.current || closed || !accountId || !isTokenScopedToAccount(accountId)) return;
     setNotice('');
+    const saveQuote = !quoteLocked && (quoteEdit !== null || order.shipping_quote_status === 'requested');
     const amount = Number(quote);
-    if (!quoteLocked && !quote.trim()) {
+    if (saveQuote && !quote.trim()) {
       setError('Enter a shipping quote. Use 0 only for pickup or free delivery.');
       return;
     }
-    if (!quoteLocked && (!Number.isFinite(amount) || amount < 0)) {
+    if (saveQuote && (!Number.isFinite(amount) || amount < 0)) {
       setError('Shipping must be a valid amount of 0 or more.');
       return;
     }
     pending.current = true;
     setSaving(true);
     setError(null);
-    const stillCurrent = () => useAppStore.getState().activeAccountId === accountId && isTokenScopedToAccount(accountId);
+    const stillCurrent = () => useAppStore.getState().activeAccountId === accountId && isTokenScopedToAccount(accountId) && getTokenClaims()?.sub === userId;
     try {
       const saved = await api.invoices.update(order.id, {
-        ...(!quoteLocked ? { shipping_cost_usd: Math.round(amount * 100) / 100 } : {}),
-        shipping_destination: destination.trim() || null,
-        tracking_number: tracking.trim() || null,
+        ...(saveQuote ? { shipping_cost_usd: Math.round(amount * 100) / 100,
+          ...(quoteEdit?.revision !== undefined ? { expected_shipping_quote_revision: quoteEdit.revision } : {}),
+        } : {}),
+        ...(destinationEdit === null ? {} : { shipping_destination: destinationEdit.trim() || null }),
+        ...(trackingEdit === null ? {} : { tracking_number: trackingEdit.trim() || null }),
       });
       if (!stillCurrent()) return;
       if (order.source_inquiry_id) {
@@ -79,11 +87,21 @@ export const OrderShipping: React.FC<{
       if (!stillCurrent()) return;
       try {
         await onChanged();
-        if (stillCurrent()) setNotice(order.source_inquiry_id ? '' : 'Shipping saved.');
+        if (stillCurrent()) {
+          setQuoteEdit(null);
+          setDestinationEdit(null);
+          setTrackingEdit(null);
+          setNotice(order.source_inquiry_id ? '' : 'Shipping saved.');
+        }
       } catch {
         if (stillCurrent()) setNotice('Shipping saved, but the balance could not refresh. Reload orders before recording payment.');
       }
     } catch (failure) {
+      if (!stillCurrent()) return;
+      if (failure instanceof ApiError && failure.data?.code === 'shipping_quote_changed') {
+        setQuoteEdit(null);
+        await onChanged().catch(() => undefined);
+      }
       if (stillCurrent()) setError(failure instanceof Error ? failure.message : 'Could not save shipping. Please retry.');
     } finally {
       pending.current = false;
@@ -107,18 +125,18 @@ export const OrderShipping: React.FC<{
       <form onSubmit={save} noValidate className="space-y-3">
         <div>
           <label htmlFor="shipping-quote" className={`${T.label} block text-tea-text-sec mb-1`}>Shipping quote (USD)</label>
-          <input id="shipping-quote" type="number" min="0" step="0.01" inputMode="decimal" value={quote} onChange={event => { setQuote(event.target.value); setNotice(''); }} disabled={quoteLocked || saving} className="checkout-input" aria-describedby="shipping-help" />
+          <input id="shipping-quote" type="number" min="0" step="0.01" inputMode="decimal" value={quote} onChange={event => { setQuoteEdit({ value: event.target.value, revision: quoteEdit?.revision ?? order.shipping_quote_revision }); setNotice(''); }} disabled={quoteLocked || saving} className="checkout-input" aria-describedby="shipping-help" />
           <p id="shipping-help" className="text-ui-12 text-tea-text-dim mt-1">
             {quoteLocked ? 'Shipping cost is fixed after shipment.' : 'Use 0 for pickup or free delivery.'}
           </p>
         </div>
         <div>
           <label htmlFor="shipping-destination" className={`${T.label} block text-tea-text-sec mb-1`}>Delivery destination</label>
-          <textarea id="shipping-destination" rows={2} maxLength={500} value={destination} onChange={event => { setDestination(event.target.value); setNotice(''); }} disabled={closed || saving} placeholder="Address or pickup arrangement" className="checkout-input resize-y" />
+          <textarea id="shipping-destination" rows={2} maxLength={500} value={destination} onChange={event => { setDestinationEdit(event.target.value); setNotice(''); }} disabled={closed || saving} placeholder="Address or pickup arrangement" className="checkout-input resize-y" />
         </div>
         <div>
           <label htmlFor="shipping-tracking" className={`${T.label} block text-tea-text-sec mb-1`}>Tracking number (optional)</label>
-          <input id="shipping-tracking" type="text" maxLength={500} value={tracking} onChange={event => { setTracking(event.target.value); setNotice(''); }} disabled={closed || saving} className="checkout-input" />
+          <input id="shipping-tracking" type="text" maxLength={500} value={tracking} onChange={event => { setTrackingEdit(event.target.value); setNotice(''); }} disabled={closed || saving} className="checkout-input" />
         </div>
         {error && <p role="alert" className="text-ui-13 text-tea-text">{error}</p>}
         {notificationMessage && <p role="status" className="text-ui-13 text-tea-text-sec">{notificationMessage}</p>}

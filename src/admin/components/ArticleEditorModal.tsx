@@ -5,8 +5,9 @@ import {
   ChevronDown, ChevronUp, Eye, EyeOff,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { api } from '../../lib/api';
+import type { ArticleEditorScope } from '../../lib/articlesApi';
 import { createArticlePersistence } from '../articlePersistence';
 import {
   EDITABLE_ARTICLE_BLOCK_TYPES,
@@ -16,9 +17,13 @@ import {
   IMAGE_LAYOUT_OPTIONS,
 } from '../../lib/articleBlockRegistry';
 import { useToast } from './Toast';
+import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { EditorialPilotReview } from './EditorialPilotReview';
-import { ImmersivePreview } from './ImmersivePreview';
-import { ArticleWisdomClaims } from './ArticleWisdomClaims';
+import { focusLastInReaderPreview, ImmersivePreview } from './ImmersivePreview';
+import { ArticleWisdomClaims, type WisdomClaimEdit } from './ArticleWisdomClaims';
+import { wisdomClaimUsesApi } from '../../lib/wisdomClaimUsesApi';
+import { addClaimUse, markClaimUseReviewed, removeClaimUse, toArticleClaimUse, toClaimUseInput } from '../../pages/wisdom/articleClaimUses';
+import { remapBlockIndexes } from '../../../shared/articleClaimBlocks';
 import { withBlockIds } from '../../pages/wisdom/blockIds';
 import type { DbArticle, ReviewedDbArticle, ArticleBlock, ArticleTextEffect, ImageVariant, ContributorOption } from '../../types';
 
@@ -29,6 +34,7 @@ interface ArticleEditorModalProps {
   isOpen: boolean;
   onClose: () => void;
   initialData?: ReviewedDbArticle;
+  expectedAuth?: ArticleEditorScope;
   onSaved?: () => void;
 }
 
@@ -462,7 +468,7 @@ const PreviewPane: React.FC<{
 export function ArticleEditorModal(props: ArticleEditorModalProps) {
   if (props.isOpen && props.initialData?.editorial_pilot) {
     return <EditorialPilotReview key={props.initialData.id} article={props.initialData}
-      onClose={props.onClose} onSaved={props.onSaved} />;
+      onClose={props.onClose} onSaved={props.onSaved} expectedAuth={props.expectedAuth} />;
   }
   return <NativeArticleEditor {...props} />;
 }
@@ -472,6 +478,7 @@ const NativeArticleEditor: React.FC<ArticleEditorModalProps> = ({
   isOpen,
   onClose,
   initialData,
+  expectedAuth,
   onSaved,
 }) => {
   const { showToast } = useToast();
@@ -484,7 +491,7 @@ const NativeArticleEditor: React.FC<ArticleEditorModalProps> = ({
   const [status, setStatus] = useState<DbArticle['status']>(initialData?.status ?? 'draft');
 
   // Blocks
-  const [blocks, setBlocks] = useState<ArticleBlock[]>(() => withBlockIds(initialData?.blocks ?? []));
+  const [blocks, setBlocks] = useState<ArticleBlock[]>(() => withBlockIds(initialData?.blocks ?? [], true));
 
   // Metadata
   const [subtitle, setSubtitle] = useState(initialData?.subtitle ?? '');
@@ -497,7 +504,8 @@ const NativeArticleEditor: React.FC<ArticleEditorModalProps> = ({
   const [coverImageUrl, setCoverImageUrl] = useState(initialData?.cover_image_url ?? '');
   const [layoutTemplate, setLayoutTemplate] = useState(initialData?.layout_template ?? 'default');
   const isImmersive = layoutTemplate === IMMERSIVE_TEMPLATE;
-  const contributorsQuery = useQuery({ queryKey: ['contributor-options'], queryFn: () => api.people.listContributorOptions(), select: result => result.contributors, enabled: isOpen });
+  const queryClient = useQueryClient();
+  const contributorsQuery = useQuery({ queryKey: expectedAuth ? ['contributor-options', expectedAuth.accountId, expectedAuth.userId] : ['contributor-options'], queryFn: () => api.people.listContributorOptions(expectedAuth), select: result => result.contributors, enabled: isOpen });
   const contributors = contributorsQuery.data ?? [];
 
   // Paste panel
@@ -517,22 +525,35 @@ const NativeArticleEditor: React.FC<ArticleEditorModalProps> = ({
   // Save state
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved'>('idle');
   const [publishing, setPublishing] = useState(false);
+  const [savingClaims, setSavingClaims] = useState(false);
   const [pendingPublication, setPendingPublication] = useState(Boolean(initialData?.has_pending_revision));
   const autoSaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const persistenceRef = useRef(createArticlePersistence(initialData ?? null, api.articles));
+  const createPersistence = () => createArticlePersistence(initialData ?? null, expectedAuth ? {
+    create: (draft) => api.articles.create(draft, expectedAuth),
+    get: (id) => api.articles.get(id, expectedAuth),
+    update: (id, draft, digest) => api.articles.update(id, draft, digest, expectedAuth),
+    publish: (id, digest) => api.articles.publish(id, digest, expectedAuth),
+    unpublish: (id, digest) => api.articles.unpublish(id, digest, expectedAuth),
+  } : api.articles);
+  const persistenceRef = useRef(createPersistence());
   const editorVersionRef = useRef(0);
+  const editRevision = useRef(0);
+  const savedRevision = useRef(0);
+  const activeSave = useRef<Promise<boolean> | null>(null);
+  const closeRequested = useRef(false);
+  const editorDialog = useFocusTrap(isOpen, { visibleOnly: true });
+  const closeControl = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     editorVersionRef.current += 1;
-    persistenceRef.current = createArticlePersistence(initialData ?? null, api.articles);
-    if (autoSaveTimer.current) {
-      clearTimeout(autoSaveTimer.current);
-      autoSaveTimer.current = null;
-    }
+    editRevision.current = 0;
+    savedRevision.current = 0;
+    activeSave.current = null;
+    persistenceRef.current = createPersistence();
     setArticleId(initialData?.id ?? null);
     setTitle(initialData?.title ?? '');
     setStatus(initialData?.status ?? 'draft');
-    setBlocks(withBlockIds(initialData?.blocks ?? []));
+    setBlocks(withBlockIds(initialData?.blocks ?? [], true));
     setSubtitle(initialData?.subtitle ?? '');
     setAuthor(initialData?.author_id ?? '');
     setSubjectIds(initialData?.subject_ids ?? []);
@@ -544,12 +565,20 @@ const NativeArticleEditor: React.FC<ArticleEditorModalProps> = ({
     setLayoutTemplate(initialData?.layout_template ?? 'default');
     setSaveState('idle');
     setPublishing(false);
+    setSavingClaims(false);
     setPendingPublication(Boolean(initialData?.has_pending_revision));
     setPasteOpen(false);
     setPasteText('');
     setPasteWarnings([]);
     setRightTab('metadata');
     setAddBlockOpen(false);
+    return () => {
+      editorVersionRef.current += 1;
+      if (autoSaveTimer.current) {
+        clearTimeout(autoSaveTimer.current);
+        autoSaveTimer.current = null;
+      }
+    };
   }, [initialData?.id]);
 
   // Close add-block dropdown on outside click
@@ -587,32 +616,44 @@ const NativeArticleEditor: React.FC<ArticleEditorModalProps> = ({
   }), [title, subtitle, author, subjectIds, pullQuote, pullQuoteSubject, category, tagsInput, coverImageUrl, blocks, layoutTemplate]);
 
   // Save (create or update)
-  const save = useCallback(async () => {
-    if (!title.trim()) return false;
+  const save = useCallback((leaving = false) => {
     if (autoSaveTimer.current) {
       clearTimeout(autoSaveTimer.current);
       autoSaveTimer.current = null;
     }
+    if (!title.trim()) {
+      if (leaving) showToast('Enter an article title to save your changes.', 'error');
+      return Promise.resolve(false);
+    }
+
     const version = editorVersionRef.current;
+    const revision = editRevision.current;
     setSaveState('saving');
-    try {
-      const id = await persistenceRef.current.save(buildPayload());
+    const result = persistenceRef.current.save(buildPayload()).then(id => {
       if (editorVersionRef.current !== version) return false;
+      savedRevision.current = revision;
       setArticleId(id);
       setPendingPublication(persistenceRef.current.hasPendingPublication());
-      setSaveState('saved');
+      if (activeSave.current === result) {
+        setSaveState('saved');
+        setTimeout(() => {
+          if (editorVersionRef.current === version && !activeSave.current) setSaveState('idle');
+        }, 2000);
+      }
+      void queryClient.invalidateQueries({ queryKey: ['article-wisdom-claim-uses', id] });
       onSaved?.();
-      setTimeout(() => {
-        if (editorVersionRef.current === version) setSaveState('idle');
-      }, 2000);
       return true;
-    } catch (err: any) {
+    }, (err: Error) => {
       if (editorVersionRef.current !== version) return false;
-      setSaveState('idle');
+      if (activeSave.current === result) setSaveState('idle');
       showToast(err.message || 'Article save failed. Try again.', 'error');
       return false;
-    }
-  }, [buildPayload, title, onSaved, showToast]);
+    }).finally(() => {
+      if (activeSave.current === result) activeSave.current = null;
+    });
+    activeSave.current = result;
+    return result;
+  }, [buildPayload, title, onSaved, queryClient, showToast]);
 
   // Keep a ref to the latest save so the debounced timer never fires a stale
   // closure. Without this, calling scheduleAutoSave() in the same handler that
@@ -621,38 +662,77 @@ const NativeArticleEditor: React.FC<ArticleEditorModalProps> = ({
   const saveRef = useRef(save);
   useEffect(() => { saveRef.current = save; }, [save]);
 
-  // Auto-save on field change (debounced 1.5s), only when we have a title.
+  // Debounce field changes, then let save validate the current title.
   // Reads the freshest save via the ref so the persisted payload always
   // reflects the latest state at the moment the timer fires.
   const scheduleAutoSave = useCallback(() => {
-    if (!title.trim()) return;
+    editRevision.current += 1;
     if (status === 'published') setPendingPublication(true);
     if (autoSaveTimer.current) clearTimeout(autoSaveTimer.current);
     autoSaveTimer.current = setTimeout(() => { void saveRef.current(); }, 1500);
-  }, [title, status]);
+  }, [status]);
 
-  // Cleanup timer on unmount
-  useEffect(() => () => { if (autoSaveTimer.current) clearTimeout(autoSaveTimer.current); }, []);
+  const editWisdomClaims = async (edit: WisdomClaimEdit) => {
+    if (publishing) throw new Error('Wait for the publication decision to finish before editing citations.');
+    const version = editorVersionRef.current;
+    const revision = editRevision.current;
+    const persistence = persistenceRef.current;
+    const dirty = savedRevision.current !== revision;
+    const draft = dirty ? buildPayload() : undefined;
+    if (draft && !draft.title) throw new Error('Enter an article title to save your changes.');
+    if (dirty && autoSaveTimer.current) {
+      clearTimeout(autoSaveTimer.current);
+      autoSaveTimer.current = null;
+    }
+
+    setSavingClaims(true);
+    try {
+      const saved = await persistence.saveClaimUses(draft, (before, article, digest) => {
+        if (editorVersionRef.current !== version) throw new Error('Reopen the article before editing its Wisdom claims.');
+        const uses = (article.wisdom_claim_uses ?? []).map(toArticleClaimUse);
+        let next;
+        if (edit.kind === 'cite') {
+          next = addClaimUse(uses, article.id, edit.blockIndex, edit.claim, edit.useKind);
+        } else {
+          if (edit.reviewedDigest !== before.review_digest) throw new Error('The citations changed. Review the updated list and try again.');
+          const index = remapBlockIndexes(before.blocks, article.blocks)[edit.use.blockIndex];
+          if (index == null) throw new Error('The cited passage changed. Review the updated list.');
+          const currentUse = { ...edit.use, blockIndex: index };
+          next = edit.kind === 'remove' ? removeClaimUse(uses, currentUse) : markClaimUseReviewed(uses, currentUse, edit.revision);
+        }
+        return wisdomClaimUsesApi.replace(article.id, next.map(toClaimUseInput), digest, expectedAuth);
+      });
+      if (editorVersionRef.current === version) {
+        if (dirty) savedRevision.current = revision;
+        setPendingPublication(persistence.hasPendingPublication() || editRevision.current !== revision);
+      }
+      return saved;
+    } finally {
+      if (editorVersionRef.current === version) setSavingClaims(false);
+    }
+  };
 
   // Publish / unpublish
-  const handlePublishToggle = async () => {
+  const setPublication = async (nextPublished: boolean) => {
+    if (savingClaims) return;
     if (!articleId) {
       showToast('Save the article first', 'error');
       return;
     }
-    const nextPublished = status !== 'published' || pendingPublication;
     if (nextPublished && autoSaveTimer.current) {
       clearTimeout(autoSaveTimer.current);
       autoSaveTimer.current = null;
     }
     const version = editorVersionRef.current;
+    const revision = editRevision.current;
     setPublishing(true);
     setSaveState('saving');
     try {
       const article = await persistenceRef.current.setPublished(buildPayload(), nextPublished);
       if (editorVersionRef.current !== version) return;
+      if (nextPublished) savedRevision.current = revision;
       setStatus(article.status);
-      setPendingPublication(false);
+      setPendingPublication(nextPublished && editRevision.current !== revision);
       showToast(nextPublished ? 'Article published' : 'Article unpublished', nextPublished ? 'success' : 'info');
       onSaved?.();
     } catch (err: any) {
@@ -667,8 +747,32 @@ const NativeArticleEditor: React.FC<ArticleEditorModalProps> = ({
     }
   };
 
-  // Opening a cited entry unmounts the editor and would cancel a queued autosave.
-  const beforeOpenWisdom = () => autoSaveTimer.current ? save() : Promise.resolve(true);
+  // A close or citation navigation unmounts the editor. Keep the current draft open
+  // until the latest edit has been saved, including edits made during an earlier save.
+  const flushBeforeLeaving = async () => {
+    if (publishing) return false;
+    const version = editorVersionRef.current;
+    while (savedRevision.current !== editRevision.current) {
+      if (activeSave.current) {
+        if (!await activeSave.current) return false;
+      } else {
+        const saved = await saveRef.current(true);
+        if (!saved) return false;
+      }
+      if (editorVersionRef.current !== version) return false;
+    }
+    return true;
+  };
+
+  const handleClose = async () => {
+    if (closeRequested.current) return;
+    closeRequested.current = true;
+    try {
+      if (await flushBeforeLeaving()) onClose();
+    } finally {
+      closeRequested.current = false;
+    }
+  };
 
   // Block operations
   const updateBlock = (index: number, updated: ArticleBlock) => {
@@ -713,13 +817,17 @@ const NativeArticleEditor: React.FC<ArticleEditorModalProps> = ({
       return;
     }
 
-    setBlocks(withBlockIds(newBlocks));
+    // A paste may only supply article details. Replace the body only when
+    // the editor has supplied a body in the same paste.
+    if (newBlocks.length > 0) setBlocks(withBlockIds(newBlocks));
     if (t) setTitle(t);
     if (s) setSubtitle(s);
     if (a && contributors.some(contributor => contributor.id === a)) setAuthor(a);
     setPasteText('');
     if (warnings.length === 0) setPasteOpen(false);
-    showToast(`${newBlocks.length} block${newBlocks.length !== 1 ? 's' : ''} created from paste.`, 'success');
+    showToast(newBlocks.length > 0
+      ? `${newBlocks.length} block${newBlocks.length !== 1 ? 's' : ''} created from paste.`
+      : 'Article details applied.', 'success');
     scheduleAutoSave();
   };
 
@@ -743,14 +851,37 @@ const NativeArticleEditor: React.FC<ArticleEditorModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-modal flex flex-col bg-tea-bg text-tea-text">
+    <div ref={editorDialog} role="dialog" aria-modal="true" aria-label={initialData ? 'Edit article' : 'New article'}
+      onKeyDownCapture={event => {
+        if (event.key !== 'Tab' || !event.shiftKey || event.target !== closeControl.current) return;
+        const frame = editorDialog.current?.querySelector('iframe');
+        if (!frame?.contentDocument || !frame.getClientRects().length) return;
+        event.preventDefault();
+        event.stopPropagation();
+        focusLastInReaderPreview(frame);
+      }}
+      onKeyDown={event => {
+        if (event.key !== 'Escape' || event.defaultPrevented) return;
+        event.preventDefault();
+        event.stopPropagation();
+        if (addBlockOpen) {
+          setAddBlockOpen(false);
+          addBlockRef.current?.querySelector('button')?.focus();
+        } else {
+          void handleClose();
+        }
+      }}
+      className="fixed inset-0 z-modal flex flex-col bg-tea-bg text-tea-text">
       {/* ── Header ─────────────────────────────────────────────────── */}
       <div className="flex items-center gap-2 px-4 md:px-6 py-3 border-b border-tea-border bg-tea-surface/90 backdrop-blur-xl flex-shrink-0">
         {/* Close, top-left per panel convention */}
         <button
-          onClick={onClose}
-          className="p-1.5 rounded-md text-tea-text-sec hover:text-tea-text transition-colors shrink-0"
+          ref={closeControl}
+          onClick={handleClose}
+          disabled={publishing}
+          className="tap-target p-1.5 rounded-md text-tea-text-sec hover:text-tea-text transition-colors shrink-0"
           title="Close"
+          aria-label="Close"
         >
           <X size={17} />
         </button>
@@ -802,10 +933,25 @@ const NativeArticleEditor: React.FC<ArticleEditorModalProps> = ({
           {saveState === 'saving' ? 'Saving…' : saveState === 'saved' ? 'Saved' : ''}
         </span>
 
+        {/* Keep withdrawal available while a replacement is still private. */}
+        {status === 'published' && pendingPublication && (
+          <button
+            type="button"
+            aria-label="Unpublish"
+            title="Unpublish"
+            onClick={() => { void setPublication(false); }}
+            disabled={publishing}
+            className="btn-quiet tap-target shrink-0"
+          >
+            <EyeOff size={12} />
+            <span className="hidden sm:inline">Unpublish</span>
+          </button>
+        )}
+
         {/* Publish/Unpublish toggle */}
         <button
-          onClick={handlePublishToggle}
-          disabled={publishing || !articleId}
+          onClick={() => { void setPublication(status !== 'published' || pendingPublication); }}
+          disabled={publishing || savingClaims || !articleId}
           className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors disabled:opacity-40 shrink-0 ${
             status === 'published' && !pendingPublication
               ? 'text-tea-text-sec hover:text-tea-text bg-tea-elevated'
@@ -1123,7 +1269,7 @@ const NativeArticleEditor: React.FC<ArticleEditorModalProps> = ({
           {/* Wisdom tab: the claims this article cites, flagged when a claim moved on */}
           {rightTab === 'wisdom' && articleId && (
             <div className="flex-1 overflow-y-auto px-4 py-5">
-              <ArticleWisdomClaims articleId={articleId} blocks={blocks} beforeOpen={beforeOpenWisdom} />
+              <ArticleWisdomClaims articleId={articleId} blocks={blocks} beforeOpen={flushBeforeLeaving} expectedAuth={expectedAuth} onEdit={editWisdomClaims} />
             </div>
           )}
 
@@ -1146,7 +1292,12 @@ const NativeArticleEditor: React.FC<ArticleEditorModalProps> = ({
                 </div>
               )}
               <div className="flex-1 overflow-hidden">
-                <ImmersivePreview blocks={blocks} />
+                <ImmersivePreview blocks={blocks} onFrameKeyDown={event => {
+                  if (event.key !== 'Escape') return;
+                  event.preventDefault();
+                  event.stopPropagation();
+                  void handleClose();
+                }} />
               </div>
             </div>
           )}
@@ -1247,10 +1398,15 @@ const NativeArticleEditor: React.FC<ArticleEditorModalProps> = ({
         </details>
         {articleId && (
           <div className="px-4 py-3 border-t border-tea-border">
-            <ArticleWisdomClaims articleId={articleId} blocks={blocks} beforeOpen={beforeOpenWisdom} />
+            <ArticleWisdomClaims articleId={articleId} blocks={blocks} beforeOpen={flushBeforeLeaving} expectedAuth={expectedAuth} onEdit={editWisdomClaims} />
           </div>
         )}
       </div>
+      {rightTab === 'immersive' && blocks.length > 0 && (
+        <button type="button" className="sr-only hidden lg:block" onFocus={() => closeControl.current?.focus()}>
+          Return to editor controls
+        </button>
+      )}
     </div>
   );
 };

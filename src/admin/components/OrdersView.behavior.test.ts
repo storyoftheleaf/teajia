@@ -202,7 +202,7 @@ describe('shipping and payment on one order screen', () => {
     await page.getByLabel('Shipping quote (USD)').fill('0');
     await page.getByRole('button', { name: 'Save shipping', exact: true }).click();
     await expect.poll(() => page.evaluate(() => (window as any).ordersViewTest.acceptCalls())).toEqual([
-      { shipping_cost_usd: 0, shipping_destination: null, tracking_number: null },
+      { shipping_cost_usd: 0 },
     ]);
   });
 
@@ -222,7 +222,7 @@ describe('shipping and payment on one order screen', () => {
     await page.getByLabel('Tracking number (optional)').fill('CORRECTED123');
     await page.getByRole('button', { name: 'Save shipping', exact: true }).click();
     await expect.poll(() => page.evaluate(() => (window as any).ordersViewTest.acceptCalls())).toEqual([
-      { shipping_destination: null, tracking_number: 'CORRECTED123' },
+      { tracking_number: 'CORRECTED123' },
     ]);
   });
 });

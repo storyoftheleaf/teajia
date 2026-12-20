@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { absoluteMediaUrl, canonicalUrlFor, collectionMeta, DOOR_META, homeShellBody, eventMeta, sharedLinkMeta, isTeaAtlasPath, isMcpPageRequest, isWorkerProxyPath, MCP_PAGE_META, onRequest, readPublishStatesAtEdge, resetReadStatesCacheForTests, resolveStaticReadMeta, STATIC_META } from './_middleware';
+import { absoluteMediaUrl, canonicalUrlFor, collectionMeta, DOOR_META, homeShellBody, eventMeta, sharedLinkMeta, isTeaAtlasPath, isMcpPageRequest, isWorkerProxyPath, MCP_PAGE_META, onRequest, resolveStaticReadMeta, STATIC_META } from './_middleware';
 import { ARTICLE_LIVE, isReadPathPublic, isUngatedReadPath } from '../src/pages/read/articleLive';
 
 describe('Pages protocol proxy', () => {
@@ -163,9 +163,7 @@ describe('a draft does not claim its own URL as canonical', () => {
 
 describe('a story published or taken down from its own page', () => {
   // Migration 0030: a stored state overrides ARTICLE_LIVE in both directions,
-  // and the edge must say the same thing to a crawler that the page says to a
-  // visitor. No stored state, or no way to read it, leaves the map deciding.
-  afterEach(() => { resetReadStatesCacheForTests(); vi.unstubAllGlobals(); });
+  // The static metadata resolver uses the build map where no override is given.
 
   it('gives a draft published from the page its own meta', () => {
     expect(ARTICLE_LIVE['/read/history']).toBe(false);
@@ -182,31 +180,6 @@ describe('a story published or taken down from its own page', () => {
     const meta = resolveStaticReadMeta('/read/porcelain-and-tea', { '/read/porcelain-and-tea': 'draft' });
     expect(meta?.title).toBe('Not found · Teajia');
     expect(canonicalUrlFor(meta!, '/read/porcelain-and-tea')).toBe('https://www.teajia.com/read');
-  });
-
-  it('reads the states from the worker, once per fifteen seconds', async () => {
-    const upstream = vi.fn(async () => Response.json({ states: { '/read/history': 'live', '/read/x': 'nonsense' } }));
-    const origin = new URL('https://worker.example');
-    expect(await readPublishStatesAtEdge(origin, upstream as any, 1_000)).toEqual({ '/read/history': 'live' });
-    expect(await readPublishStatesAtEdge(origin, upstream as any, 10_000)).toEqual({ '/read/history': 'live' });
-    expect(upstream).toHaveBeenCalledTimes(1);
-    await readPublishStatesAtEdge(origin, upstream as any, 20_000);
-    expect(upstream).toHaveBeenCalledTimes(2);
-    expect(String((upstream.mock.calls[0] as unknown[])[0])).toBe('https://worker.example/api/public/read/publish-state');
-  });
-
-  it('falls back to the map when the worker fails, so a live story is never hidden', async () => {
-    for (const failing of [
-      vi.fn(async () => new Response('down', { status: 503 })),
-      vi.fn(async () => { throw new TypeError('network'); }),
-      vi.fn(async () => new Response('<html>shell</html>', { headers: { 'content-type': 'text/html' } })),
-    ]) {
-      resetReadStatesCacheForTests();
-      const states = await readPublishStatesAtEdge(new URL('https://worker.example'), failing as any);
-      expect(states).toBeUndefined();
-      expect(resolveStaticReadMeta('/read/porcelain-and-tea', states)?.title).toBe('Porcelain and Tea · Teajia');
-      expect(resolveStaticReadMeta('/read/history', states)?.title).toBe('Not found · Teajia');
-    }
   });
 });
 
@@ -410,6 +383,164 @@ describe('Home for a crawler that runs no script', () => {
     expect(html).toContain('Tea is a living art.');
     expect([...html.matchAll(/<a href="[^"]+">(\w+)<\/a>/g)].map(m => m[1])).toEqual(['Discover', 'Source', 'Deepen', 'Create']);
     expect(html).not.toContain('Loading');
+  });
+});
+
+describe('a fresh request after editorial withdrawal', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  class TestHeadRewriter {
+    private title: string | undefined;
+    private editorialAddress: string | undefined;
+    private taggedFields = 0;
+
+    on(selector: string, handler: { element: (el: unknown) => void }) {
+      if (selector === 'title') {
+        handler.element({ tagName: 'title', setInnerContent: (title: string) => { this.title = title; } });
+      }
+      if (selector === 'meta') {
+        for (const [attribute, key] of [
+          ['property', 'og:title'], ['property', 'og:description'], ['property', 'og:image'], ['property', 'og:url'],
+          ['name', 'description'], ['name', 'twitter:title'], ['name', 'twitter:description'], ['name', 'twitter:image'],
+        ]) {
+          handler.element({
+            tagName: 'meta',
+            getAttribute: (name: string) => name === attribute ? key : null,
+            setAttribute: (name: string, value: string) => {
+              if (name === 'data-editorial-head') {
+                this.editorialAddress = value;
+                this.taggedFields += 1;
+              }
+            },
+          });
+        }
+      }
+      return this;
+    }
+
+    transform(response: Response) {
+      const headers = new Headers(response.headers);
+      if (this.editorialAddress) {
+        headers.set('x-editorial-test-address', this.editorialAddress);
+        headers.set('x-editorial-test-fields', String(this.taggedFields));
+      }
+      return new Response(this.title, { status: response.status, headers });
+    }
+  }
+
+  it('checks the current curated state for a crawler, browser, and direct share image', async () => {
+    const path = '/read/porcelain-and-tea';
+    let live = true;
+    const upstream = vi.fn(async () => new Response(null, { status: live ? 204 : 404 }));
+    vi.stubGlobal('fetch', upstream);
+    vi.stubGlobal('HTMLRewriter', TestHeadRewriter);
+
+    const visit = (suffix = '', ua = 'Googlebot') => onRequest({
+      request: new Request('https://www.teajia.com' + path + suffix, { headers: { 'User-Agent': ua } }),
+      env: { WORKER_ORIGIN: 'https://worker.example' },
+      next: async () => suffix
+        ? new Response('Synthetic share image', { headers: { 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=60' } })
+        : new Response('Generic shell', { headers: { 'Content-Type': 'text/html', 'Cache-Control': 'public, max-age=60' } }),
+    } as any);
+
+    const publicPage = await visit();
+    expect(await publicPage.text()).toBe(STATIC_META[path].title);
+    expect(publicPage.headers.get('x-editorial-test-address')).toBe(path);
+    expect(publicPage.headers.get('x-editorial-test-fields')).toBe('7');
+    expect((await visit('/share.jpg')).status).toBe(200);
+    live = false;
+    for (const ua of ['Googlebot', 'Synthetic Browser']) {
+      const after = await visit('', ua);
+      expect(after.status).toBe(404);
+      expect(await after.text()).toBe('Not found · Teajia');
+      expect(after.headers.get('cache-control')).toContain('no-store');
+      expect(after.headers.get('x-robots-tag')).toContain('noindex');
+      expect(after.headers.has('x-editorial-test-address')).toBe(false);
+    }
+    const card = await visit('/share.jpg');
+    expect(card.status).toBe(404);
+    expect(await card.text()).toBe('');
+    expect(card.headers.get('cache-control')).toContain('no-store');
+    expect(publicPage.headers.get('cache-control')).toContain('no-store');
+
+    upstream.mockRejectedValueOnce(new Error('Synthetic authority unavailable'));
+    expect(await (await visit()).text()).toBe('Not found · Teajia');
+    upstream.mockRejectedValueOnce(new Error('Synthetic authority unavailable'));
+    expect((await visit('/share.jpg')).status).toBe(503);
+  });
+
+  it('uses the current publication state for an encoded editorial address', async () => {
+    let live = true;
+    const curated = '/read/porcelain-and-tea';
+    const native = '/api/articles/synthetic-edition';
+    const upstream = vi.fn(async (input: RequestInfo | URL) => {
+      const url = new URL(String(input));
+      const allowed = (url.pathname === '/api/read/access' && url.searchParams.get('path') === curated) || url.pathname === native;
+      if (!allowed || !live) return new Response(null, { status: 404 });
+      return url.pathname === native ? Response.json({ title: 'Synthetic edition A' }) : new Response(null, { status: 204 });
+    });
+    vi.stubGlobal('fetch', upstream);
+    vi.stubGlobal('HTMLRewriter', TestHeadRewriter);
+    const files = (
+      ['/article/%73ynthetic-edition/', '/read/%70orcelain-and-tea/'] as const
+    ).map(path => () => onRequest({
+      request: new Request('https://www.teajia.com' + path, { headers: { 'User-Agent': 'Googlebot' } }),
+      env: { WORKER_ORIGIN: 'https://worker.example' },
+      next: async () => new Response('Generic shell', { headers: { 'Content-Type': 'text/html', 'Cache-Control': 'public, max-age=60' } }),
+    } as any));
+    const [article, read] = await Promise.all(files.map(visit => visit()));
+    expect.soft(await article.text()).toBe('Synthetic edition A · Teajia');
+    expect.soft(await read.text()).toBe(STATIC_META[curated].title);
+    expect(article.headers.get('x-editorial-test-address')).toBe('/article/%73ynthetic-edition/');
+    expect(read.headers.get('x-editorial-test-address')).toBe('/read/%70orcelain-and-tea/');
+    for (const result of [article, read]) {
+      expect.soft(result.status).toBe(200);
+      expect.soft(result.headers.get('cache-control')).toBe('no-store');
+    }
+    live = false;
+    for (const result of await Promise.all(files.map(visit => visit()))) {
+      expect.soft(result.status).toBe(404);
+      expect.soft(await result.text()).toBe('Not found · Teajia');
+      expect.soft(result.headers.get('cache-control')).toBe('no-store');
+      expect.soft(result.headers.get('x-robots-tag')).toContain('noindex');
+    }
+  });
+
+  it('keeps the current guard on an encoded Read image address', async () => {
+    const upstream = vi.fn(async (_url: string) => new Response(null, { status: 404 }));
+    const next = vi.fn(async () => new Response('Synthetic withheld image'));
+    vi.stubGlobal('fetch', upstream);
+    const image = await onRequest({
+      request: new Request('https://www.teajia.com/%72ead/%70orcelain-and-tea/share.jpg'),
+      env: { WORKER_ORIGIN: 'https://worker.example' }, next,
+    } as any);
+    expect(image.status).toBe(404);
+    expect(image.headers.get('cache-control')).toBe('private, no-store');
+    expect(await image.text()).toBe('');
+    expect(next).not.toHaveBeenCalled();
+    expect(new URL(upstream.mock.calls[0][0]).searchParams.get('path')).toBe('/read/porcelain-and-tea');
+  });
+
+  it('returns only the public edition to crawlers until the current public lookup refuses it', async () => {
+    const path = '/article/synthetic-edition';
+    const upstream = vi.fn()
+      .mockResolvedValueOnce(Response.json({ title: 'Published A', subtitle: 'Public edition description' }))
+      .mockResolvedValueOnce(new Response(null, { status: 404 }));
+    vi.stubGlobal('fetch', upstream);
+    vi.stubGlobal('HTMLRewriter', TestHeadRewriter);
+    const visit = () => onRequest({
+      request: new Request('https://www.teajia.com' + path, { headers: { 'User-Agent': 'Googlebot' } }),
+      env: { WORKER_ORIGIN: 'https://worker.example' },
+      next: async () => new Response('Generic shell', { headers: { 'Content-Type': 'text/html' } }),
+    } as any);
+    const edition = await visit();
+    expect(await edition.text()).toBe('Published A · Teajia');
+    expect(edition.headers.get('cache-control')).toBe('no-store');
+    const missing = await visit();
+    expect(missing.status).toBe(404);
+    expect(await missing.text()).toBe('Not found · Teajia');
+    expect(upstream.mock.calls.map(([url, init]) => [new URL(url).pathname, init.cache]))
+      .toEqual([['/api/articles/synthetic-edition', 'no-store'], ['/api/articles/synthetic-edition', 'no-store']]);
   });
 });
 
