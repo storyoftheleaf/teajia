@@ -282,6 +282,11 @@ async function renderPlateCard(article: ShareArticle, format: ShareCardFormat): 
   const sansFam = root.getPropertyValue('--font-sans').trim() || "'Plus Jakarta Sans', system-ui, sans-serif";
   const spaced = (px: string) => { if ('letterSpacing' in ctx) (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = px; };
 
+  await Promise.all([
+    document.fonts.load(`400 56px ${displayFam}`, article.title),
+    document.fonts.load(`500 18px ${sansFam}`, 'ABC'),
+    plate.chinese ? document.fonts.load(`400 26px ${displayFam}`, plate.chinese) : Promise.resolve([]),
+  ]).catch(() => undefined);
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
   const photo = article.image ? await loadImage(article.image) : null;
@@ -303,14 +308,18 @@ async function renderPlateCard(article: ShareArticle, format: ShareCardFormat): 
   const boxW = W - PAD * 2;
   const inner = boxW - 56;
   ctx.font = `400 ${wide ? 50 : 56}px ${displayFam}`;
-  const titleLines = wrapText(ctx, truncate(article.title, 70), inner).slice(0, 2);
+  const allTitle = wrapText(ctx, article.title, inner);
+  const titleLines = allTitle.slice(0, 2);
+  if (allTitle.length > 2) titleLines[1] = truncate(titleLines[1] + ' ' + allTitle[2], Math.max(8, titleLines[1].length));
   const titleSize = wide ? 50 : 56, titleLh = Math.round(titleSize * 1.1);
   ctx.font = `500 ${wide ? 17 : 18}px ${sansFam}`;
   spaced('3px');
-  const pinyinLines = plate.pinyin ? wrapText(ctx, plate.pinyin.toUpperCase(), inner).slice(0, 2) : [];
+  const pinyinAll = plate.pinyin ? wrapText(ctx, plate.pinyin.toUpperCase(), inner) : [];
+  const pinyinLines = pinyinAll.slice(0, 2);
+  if (pinyinAll.length > 2) pinyinLines[1] = truncate(pinyinLines[1] + ' ' + pinyinAll[2], Math.max(8, pinyinLines[1].length));
   spaced('0px');
   const pinyinLh = 30;
-  const chinese = plate.chinese ? plate.chinese.replace(/\s+/g, '') : '';
+  const chinese = plate.chinese ? Array.from(plate.chinese.replace(/\s+/g, '')).slice(0, Math.floor(inner / 40)).join('') : '';
   const boxH = 48 + titleLines.length * titleLh + (pinyinLines.length ? 16 + pinyinLines.length * pinyinLh : 0) + (chinese ? 46 : 0) + 40;
   const markH = wide ? 28 : 32;
   const boxBottom = H - PAD - markH - 28;
