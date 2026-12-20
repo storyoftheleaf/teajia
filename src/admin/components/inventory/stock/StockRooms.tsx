@@ -47,6 +47,9 @@ export interface RoomActions {
   write?: (id: string, field: keyof Product, value: unknown) => Promise<void>;
   /** A supplier's V number, shown after its name on the rail. */
   supplierCode?: (group: RoomGroup) => string | null | undefined;
+  /** Delete a supplier's card from People, and its teas too when asked (Adrian, 2026-12-20).
+   *  The teas left behind are taken off the supplier here first. */
+  dropSupplier?: (group: RoomGroup, withTeas: boolean) => Promise<void>;
   /** A supplier's face photo, at the left edge of its rail line. */
   supplierPhoto?: (group: RoomGroup) => string | null | undefined;
   /** Tea or Wares, switched at the head of the list (each has its own suppliers). */
@@ -177,9 +180,10 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
   const [flag, setFlag] = useState<Flag | null>(null);
   const [menu, setMenu] = useState<Menu | null>(null);
   const [count, setCount] = useState<{ ids: string[]; from: number } | null>(null);
-  // A supplier taken off Stock (Adrian, 2026-12-19: "I might want to do that with some of the vendors"):
-  // its teas stay, with no supplier; the supplier's card in People is kept.
+  // A supplier deleted (Adrian, 2026-12-19: "I might want to do that with some of the vendors";
+  // 2026-12-20: its card goes too, "or potentially I can remove the T's as well").
   const [dropping, setDropping] = useState<RoomGroup | null>(null);
+  const [withTeas, setWithTeas] = useState(false);
   // "Everything else" is a step of its own: Back returns to the short view.
   const [fullParam, setFull] = useStepParam('details');
   // A link from elsewhere (Sales, the Library, the command menu) came for the record itself: it opens whole.
@@ -200,16 +204,18 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
     const supplier = group.items.find(product => product.vendor?.trim());
     setMenu({ x: event.clientX, y: event.clientY, label: group.label, items: supplier
       ? [{ label: 'Rename', run: () => actions.rename(supplier) }, { label: 'Supplier details', run: () => actions.details(supplier) },
-        ...(actions.write ? [{ label: 'Delete supplier…', danger: true, run: () => setDropping(group) }] : [])]
+        ...(actions.write && actions.dropSupplier ? [{ label: 'Delete supplier…', danger: true, run: () => setDropping(group) }] : [])]
       : [{ label: 'Assign a supplier', run: () => actions.assign([...group.items]) }] });
   } : undefined;
-  const dropSupplier = async (group: RoomGroup) => {
+  const dropSupplier = async (group: RoomGroup, teasToo: boolean) => {
     setDropping(null);
+    setWithTeas(false);
     if (room === group.key) setRoom(null);
-    for (const tea of group.items) {
+    if (!teasToo) for (const tea of group.items) {
       await actions?.write?.(tea.id, 'vendorId', null);
       await actions?.write?.(tea.id, 'vendor', null);
     }
+    await actions?.dropSupplier?.(group, teasToo);
   };
 
   /** A right-click on a tea's line: the things done to one tea, without opening it first. */
@@ -253,9 +259,12 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
   return {
     active, only, onMenu: teaMenu, full,
     closeFull: () => { setArrivedFor(null); if (fullParam) setFull(null); },
-    menu: <>{dropping ? <ConfirmDialog isOpen title={`Delete ${dropping.label} from Stock?`} confirmText="Delete supplier" confirmVariant="danger"
-        message={`Its ${dropping.items.length === 1 ? 'tea stays' : `${dropping.items.length} teas stay`} in Stock with no supplier. The supplier's card in People is kept.`}
-        onConfirm={() => { void dropSupplier(dropping); }} onCancel={() => setDropping(null)} /> : null}
+    menu: <>{dropping ? <ConfirmDialog isOpen title={`Delete ${dropping.label}?`} confirmText={withTeas ? 'Delete supplier and teas' : 'Delete supplier'} confirmVariant="danger"
+        message={withTeas ? `Their card in People and their ${dropping.items.length === 1 ? 'tea are' : `${dropping.items.length} teas are`} deleted for good.`
+          : `Their card in People is deleted. Their ${dropping.items.length === 1 ? 'tea stays' : `${dropping.items.length} teas stay`} in Stock with no supplier.`}
+        preview={<label className="flex min-h-tap items-center gap-2 text-ui-14 text-tea-text"><input type="checkbox" checked={withTeas} onChange={event => setWithTeas(event.target.checked)} />
+          Delete their {dropping.items.length === 1 ? 'tea' : `${dropping.items.length} teas`} too</label>}
+        onConfirm={() => { void dropSupplier(dropping, withTeas); }} onCancel={() => { setDropping(null); setWithTeas(false); }} /> : null}
       {menu && <PointerMenu at={menu} label={menu.label} items={menu.items} onClose={() => setMenu(null)} testId="stock-room-menu" />}
       {count && actions?.counted ? <StockCountBar key={count.ids[count.from] ?? 'count'} ids={count.ids} from={count.from} onCounted={actions.counted} onOpenTea={actions.open}
         find={id => groups.flatMap(group => group.items).find(product => product.id === id)} onClose={() => setCount(null)} /> : null}</>,
