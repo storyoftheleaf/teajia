@@ -18,6 +18,7 @@
 
 import articleClaims from './articleWisdomClaimIndex.json';
 
+const articleClaimsById = new Map(articleClaims.map(claim => [claim.id, claim]));
 const publicClaimIds = new Set(articleClaims.filter(claim => claim.public).map(claim => claim.id));
 
 function citedHistory(uses: ArticleClaimUseRow[]) {
@@ -153,6 +154,44 @@ export function parseClaimUses(body: unknown, blocks: number): ParsedUses {
   return { uses };
 }
 
+export function canCiteArticleClaim(use: Omit<ArticleClaimUseRow, 'article_id'>): boolean {
+  const claim = articleClaimsById.get(use.claim_id);
+  return use.use_kind === 'prose' && !!claim?.public && !claim.withdrawn
+    && claim.revisions.some(revision => revision.rev === use.rev_used);
+}
+
+export function insertArticleClaimUses(
+  db: D1Database, accountId: string, articleId: string, uses: Omit<ArticleClaimUseRow, 'article_id'>[],
+): D1PreparedStatement[] {
+  return uses.map(use => db.prepare(
+    `INSERT INTO article_wisdom_claim_uses (account_id, article_id, block_index, claim_id, rev_used, use_kind)
+     VALUES (?, ?, ?, ?, ?, ?)`,
+  ).bind(accountId, articleId, use.block_index, use.claim_id, use.rev_used, use.use_kind));
+}
+
+export async function listWisdomArticleUses(db: D1Database, accountId: string, claimIds: unknown) {
+  if (!Array.isArray(claimIds) || !claimIds.length || claimIds.length > MAX_CLAIM_USES_PER_ARTICLE
+      || claimIds.some(id => typeof id !== 'string' || !CLAIM_ID.test(id))) {
+    return { error: 'invalid_wisdom_claims', message: 'Send 1 to 200 claim IDs written as page:section.' };
+  }
+  const rows = await db.prepare(
+    `SELECT a.id, a.title, a.status, u.block_index, u.claim_id, u.rev_used, u.use_kind
+       FROM article_wisdom_claim_uses u
+       JOIN articles a ON a.id = u.article_id AND a.account_id = u.account_id
+      WHERE u.account_id = ? AND a.status IN ('draft', 'published')
+        AND u.claim_id IN (SELECT value FROM json_each(?))
+      ORDER BY a.title, a.id, u.block_index, u.claim_id`,
+  ).bind(accountId, JSON.stringify(claimIds)).all<{
+    id: string; title: string; status: string;
+  } & Omit<ArticleClaimUseRow, 'article_id'>>();
+  const articles = new Map<string, { id: string; title: string; status: string; claim_uses: Omit<ArticleClaimUseRow, 'article_id'>[] }>();
+  for (const { id, title, status, ...use } of rows.results ?? []) {
+    if (!articles.has(id)) articles.set(id, { id, title, status, claim_uses: [] });
+    articles.get(id)!.claim_uses.push(use);
+  }
+  return { articles: [...articles.values()] };
+}
+
 export function articleWisdomClaimUseRoutes<E extends ArticleClaimUseEnv>(
   deps: ArticleClaimUseDeps<E>,
 ): [string, string, Handler<E>][] {
@@ -186,10 +225,7 @@ export function articleWisdomClaimUseRoutes<E extends ArticleClaimUseEnv>(
     if ('error' in parsed) return parsed.error;
     const statements = [
       env.DB.prepare('DELETE FROM article_wisdom_claim_uses WHERE article_id = ? AND account_id = ?').bind(article.id, ctx.accountId),
-      ...parsed.uses.map(use => env.DB.prepare(
-        `INSERT INTO article_wisdom_claim_uses (account_id, article_id, block_index, claim_id, rev_used, use_kind)
-         VALUES (?, ?, ?, ?, ?, ?)`,
-      ).bind(ctx.accountId, article.id, use.block_index, use.claim_id, use.rev_used, use.use_kind)),
+      ...insertArticleClaimUses(env.DB, ctx.accountId, article.id, parsed.uses),
     ];
     await env.DB.batch(statements);
     return json({ uses: await usesOf(env.DB, article.id, ctx.accountId) });

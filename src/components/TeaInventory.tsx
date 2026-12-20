@@ -1,6 +1,6 @@
 
 import React, { useState, useMemo, useCallback, useEffect, useRef, useContext } from 'react';
-import { useLocation, useSearchParams, type Location } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams, type Location } from 'react-router-dom';
 import { Icons } from './Icons';
 import { X } from 'lucide-react';
 import { AddToSampleButton } from './samples/AddToSampleButton';
@@ -24,7 +24,7 @@ import { TeaQuantityPicker } from './shop/TeaQuantityPicker';
 import { TeaShopViewRegion, TeaShopViewTabs } from './shop/TeaShopViewTabs';
 import { BODY, LINK } from './shared/typeRoles';
 import { SendAsCollection } from './shop/SendAsCollection';
-import { boughtAmount, boughtTeaItem, useMyBoughtTeas } from '../lib/myBoughtTeas';
+import { boughtAmount, boughtTeaHref, boughtTeaItem, useMyBoughtTeas } from '../lib/myBoughtTeas';
 import {
   applyFinderIntent,
   selectVisibleTeas,
@@ -346,6 +346,12 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
   // recently viewed moved there with it, because that is where a tea is opened
   // now.
   const { openProduct } = useProductModalRoute(inventory, modalLocation);
+  const navigate = useNavigate();
+  const openBoughtProduct = (item: InventoryItem) => {
+    const tea = boughtById.get(item.id);
+    const href = tea && boughtTeaHref(tea);
+    if (href) navigate(href);
+  };
 
   const clearTastingFilter = useCallback(() => setTastingFilter(null), []);
 
@@ -835,7 +841,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
                favoriteIds={userFavorites}
                showShopRecommendations={showShopRecommendations}
                onToggleFavorite={openPreview ? undefined : handleFavoriteToggle}
-               onOpenProduct={openPreview ?? openProduct}
+               onOpenProduct={openPreview ?? (boughtOnly ? openBoughtProduct : openProduct)}
                preview={Boolean(openPreview)}
                boughtFor={openPreview ? undefined : item => { const tea = boughtById.get(item.id); return tea ? boughtAmount(tea) : null; }}
                onChooseAmount={onAddToCart ? item => setAmountItemId(item.id) : undefined}
