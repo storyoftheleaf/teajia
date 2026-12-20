@@ -3433,6 +3433,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
       <CollectionShareSheet
         open={shareToNetworkOpen}
         productIds={selectedIds.size > 0 ? [...selectedIds] : panelProduct ? [panelProduct.id] : []}
+        tea={selectedIds.size === 1 ? localProducts.find(p => selectedIds.has(p.id)) ?? null : selectedIds.size === 0 ? panelProduct : null}
         onClose={() => setShareToNetworkOpen(false)}
         onSuccess={() => {
           // The sheet itself shows the success card with copy/WhatsApp/view-collection

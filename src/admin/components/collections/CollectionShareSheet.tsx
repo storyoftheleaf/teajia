@@ -2,8 +2,13 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Loader2, Search, X as XIcon, Check, BookOpen, Plus,
-  Copy, MessageCircle, ArrowRight, CheckCircle2, Store,
+  Copy, MessageCircle, ArrowRight, CheckCircle2, Store, Share2,
 } from 'lucide-react';
+import { siteUrl, useCardShare } from '../../../components/shared/CardShare';
+import { productShareCard } from '../../../components/shop/productDetailFields';
+import { buildPublicProductHref } from '../../../lib/publicProductNavigation';
+import { productToInventoryItem } from '../../utils';
+import type { Product } from '../../types';
 import { api, collectionShareUrl } from '../../../lib/api';
 import { buildWhatsAppUrl } from '../../../lib/whatsapp';
 import { useAppStore } from '../../../lib/store';
@@ -18,6 +23,8 @@ interface CollectionShareSheetProps {
    *  this to clear selection. Toast is no longer fired from here; the success
    *  card replaces it. */
   onSuccess: (args: { collectionId: string; collectionTitle: string; addedCount: number; publicationSlug?: string }) => void;
+  /** The one tea being shared, when it is one: its own link to copy or send with its card. */
+  tea?: Product | null;
 }
 
 type FormMode = 'new' | 'existing' | 'tea-house';
@@ -46,7 +53,7 @@ interface SuccessState {
 }
 
 export const CollectionShareSheet: React.FC<CollectionShareSheetProps> = ({
-  open, productIds, onClose, onSuccess,
+  open, productIds, onClose, onSuccess, tea,
 }) => {
   const [phase, setPhase] = useState<Phase>('form');
   const [success, setSuccess] = useState<SuccessState | null>(null);
@@ -295,6 +302,7 @@ export const CollectionShareSheet: React.FC<CollectionShareSheetProps> = ({
       <div className="relative w-full max-w-md bg-tea-surface border border-tea-border rounded-xl shadow-2xl flex flex-col max-h-[90vh]">
         {phase === 'form' ? (
           <FormPhase
+            teaLink={tea && productIds.length === 1 && productIds[0] === tea.id ? <TeaLinkRow tea={tea} /> : null}
             mode={mode} setMode={setMode}
             count={count}
             title={title} setTitle={setTitle}
@@ -334,9 +342,38 @@ export const CollectionShareSheet: React.FC<CollectionShareSheetProps> = ({
   );
 };
 
+// ── The tea's own link ──────────────────────────────────────────────────────
+
+/** Copy the tea's shop link to paste anywhere, or send it with its picture card (Adrian, 2026-12-20). */
+const TeaLinkRow: React.FC<{ tea: Product }> = ({ tea }) => {
+  const target = useMemo(() => {
+    const item = productToInventoryItem(tea);
+    return { card: productShareCard(item), url: siteUrl(buildPublicProductHref(item)) };
+  }, [tea]);
+  const inShop = Boolean(tea.isPublic && tea.shownInShop);
+  const { share, copy, copied, sheet } = useCardShare(inShop ? target : null);
+  return (
+    <div className="mx-5 mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-tea-border bg-tea-bg px-3 py-2" data-testid="share-tea-link">
+      <span className="min-w-0 text-ui-12 text-tea-text-sec">{inShop ? 'This tea\'s link' : 'Not in the shop yet, so it has no link to send'}</span>
+      {inShop && (
+        <div className="flex flex-wrap gap-2">
+          <button type="button" className="btn-secondary tap-target" onClick={() => void copy(target.url)}>
+            {copied ? <><Check size={13} aria-hidden="true" /> Copied</> : <><Copy size={13} aria-hidden="true" /> Copy link</>}
+          </button>
+          <button type="button" className="btn-quiet tap-target" onClick={() => void share(target)}>
+            <Share2 size={13} aria-hidden="true" /> Share
+          </button>
+        </div>
+      )}
+      {sheet}
+    </div>
+  );
+};
+
 // ── Form phase ──────────────────────────────────────────────────────────────
 
 interface FormPhaseProps {
+  teaLink: React.ReactNode;
   mode: FormMode;
   setMode: (m: FormMode) => void;
   count: number;
@@ -375,7 +412,7 @@ interface FormPhaseProps {
 }
 
 const FormPhase: React.FC<FormPhaseProps> = ({
-  mode, setMode, count, title, setTitle, note, setNote,
+  teaLink, mode, setMode, count, title, setTitle, note, setNote,
   recipients, setRecipients, search, setSearch,
   collectionsLoading, filteredCollections, selectedCollection,
   selectedCollectionId, setSelectedCollectionId,
@@ -411,6 +448,7 @@ const FormPhase: React.FC<FormPhaseProps> = ({
         <XIcon size={15} />
       </button>
     </header>
+    {teaLink}
 
     <div className="px-5 pb-1 flex-shrink-0">
       <div role="tablist" className="grid grid-cols-3 gap-1 p-1 bg-tea-bg border border-tea-border rounded-xl">
