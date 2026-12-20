@@ -66,6 +66,24 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "gong-ting:reference-samples-2004-history",
+    "pageId": "gong-ting",
+    "sectionKey": "reference-samples-2004-history",
+    "label": "How two fine grades were compared",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "A 2004 reference set assessed in a 2008 paper; not the listed lot or a universal grade rule.",
+    "text": "The researchers distinguished Gong Ting from Special Grade in their 2004 reference set, though both entries describe fine, evenly sized leaf.",
+    "sourceIds": [
+      "food-science-puer-reference-grades-2008"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "gongjian:among-three-tips",
     "pageId": "gongjian",
     "sectionKey": "among-three-tips",
@@ -929,30 +947,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "ancient-tea-plantations-2022"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gushu:definition",
-    "pageId": "gushu",
-    "sectionKey": "definition",
-    "label": "What Gushu means",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "gushu"
-    },
-    "terms": [
-      {
-        "original": "古树",
-        "pinyin": "gǔ shù",
-        "gloss": "old tree"
-      }
-    ],
-    "rev": 1,
-    "scope": "What Gushu means: a word about the tree (old tea trees), not a style, used on raw, ripe, red and white tea from Yunnan.",
-    "text": "Gushu means old tree. On a label it says the leaf came from old tea trees rather than plantation bushes. It names the trees, not a tea style: the same word is used on raw pu’er, ripe pu’er, red tea and white tea.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

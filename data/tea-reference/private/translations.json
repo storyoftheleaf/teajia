@@ -3189,8 +3189,9 @@
         "publisher": "Global Tea Hut",
         "publisher_role_label": "Tea magazine",
         "title": "Shou Puerh Culture in Hong Kong, by Chen Ganbang, Global Tea Hut, November 2017",
-        "url": "https://globalteahut.org",
-        "published_date": "2017"
+        "url": "https://archive.globalteahut.org/article/988",
+        "published_date": "2017",
+        "author": "Chen Ganbang"
       },
       "original_title": "Shou Puerh Culture in Hong Kong",
       "evidence": [
@@ -3208,6 +3209,10 @@
             {
               "page_id": "shen-xiang",
               "section_key": "where-history"
+            },
+            {
+              "page_id": "shen-xiang",
+              "section_key": "chen-1992-tasting-history"
             }
           ]
         },
@@ -3323,6 +3328,130 @@
             {
               "page_id": "shen-xiang",
               "section_key": "definition-tcm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "flagstaff-puer-hong-kong-2022",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Flagstaff House Museum of Tea Ware",
+        "publisher_role_label": "Museum education publication",
+        "title": "Pu’er in Hong Kong (p. 4)",
+        "url": "https://hk.art.museum/documents/tea-ware/exhibition/Exhibition/2021-teaware-by-hk-potters-education-pamphlet.pdf#page=4"
+      },
+      "original_title": "香港普洱",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-8C4C3754F47B402B95F37773",
+          "locator": {
+            "heading": "普洱簡介",
+            "section": "普洱簡介",
+            "page": 4,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "8c4c3754f47b402b95f377737ec28ecd20d5170f17568a05f4d55fbf1f2885e4",
+          "uses": [
+            {
+              "page_id": "shou",
+              "section_key": "hong-kong-cellars-history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "yee-on-tea-company-history",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Yee On Tea Company",
+        "publisher_role_label": "Merchant, its own history",
+        "title": "Yee On’s cellar history",
+        "url": "https://yeeonteaco.com/pages/about-us"
+      },
+      "original_title": "Yee On’s cellar history",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-ABFF94B0A450324BB46F0FBB",
+          "locator": {
+            "heading": "History — Yiu Kai (1912 – 2000)",
+            "section": "History — Yiu Kai (1912 – 2000)",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "abff94b0a450324bb46f0fbbe6796bf541b393ee761540c28dd8d44270b00afb",
+          "uses": [
+            {
+              "page_id": "shou",
+              "section_key": "hong-kong-cellars-history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "mofcom-menghai-dayi-history",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Menghai Tea Factory, published by the Ministry of Commerce",
+        "publisher_role_label": "Factory history",
+        "title": "Menghai’s factory timeline",
+        "url": "https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/e95f006b56c0415abda6be7945679c23"
+      },
+      "original_title": "大益牌",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-A911B4B3C2ADA1CE17D65994",
+          "locator": {
+            "heading": "历史渊源，二、蓬勃发展",
+            "section": "历史渊源，二、蓬勃发展",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a911b4b3c2ada1ce17d65994f920c57f10110d0ea906c70f3db9c73f77c7462c",
+          "uses": [
+            {
+              "page_id": "shou",
+              "section_key": "menghai-factory-timeline-history"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "food-science-puer-reference-grades-2008",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Food Science",
+        "publisher_role_label": "Original research",
+        "title": "Grading study (Table 3)",
+        "url": "https://files.sciengine.com/pdfs/1002-6630/EE43945D7E3C46CDABEB8704AF8F233E.pdf#page=3"
+      },
+      "original_title": "云南普洱茶中多酚类物质与品质的关系研究",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-1B17B0DF47562408D9CD2351",
+          "locator": {
+            "heading": "表 3 不同级别普洱茶的感官审评结果；§1.1 样品",
+            "section": "表 3 不同级别普洱茶的感官审评结果；§1.1 样品",
+            "page": 3,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "1b17b0df47562408d9cd235185566bcc68f9034350ced087d90d675636c6ad76",
+          "uses": [
+            {
+              "page_id": "gong-ting",
+              "section_key": "reference-samples-2004-history"
             }
           ]
         }
@@ -4120,6 +4249,57 @@
       "translator": "Claude",
       "version": "Opus 5.5",
       "translated_date": "2026-12-16"
+    },
+    {
+      "evidence_id": "EVIDENCE-8C4C3754F47B402B95F37773",
+      "source_id": "flagstaff-puer-hong-kong-2022",
+      "locator": {
+        "heading": "普洱簡介",
+        "section": "普洱簡介",
+        "page": 4,
+        "start": null,
+        "end": null
+      },
+      "original": "平日上茶樓品茗一盅兩件，大多為普洱熟茶。",
+      "english": "When drinking tea with dim sum at a tea house, the tea is usually ripe pu’er.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-20"
+    },
+    {
+      "evidence_id": "EVIDENCE-A911B4B3C2ADA1CE17D65994",
+      "source_id": "mofcom-menghai-dayi-history",
+      "locator": {
+        "heading": "历史渊源，二、蓬勃发展",
+        "section": "历史渊源，二、蓬勃发展",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "1973年，人工渥堆发酵工艺获得成功。1975年，普洱标杆产品7542和7572研发成功",
+      "english": "In 1973, artificial pile fermentation succeeded. In 1975, reference Pu’er products 7542 and 7572 were successfully developed.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-20"
+    },
+    {
+      "evidence_id": "EVIDENCE-1B17B0DF47562408D9CD2351",
+      "source_id": "food-science-puer-reference-grades-2008",
+      "locator": {
+        "heading": "表 3 不同级别普洱茶的感官审评结果；§1.1 样品",
+        "section": "表 3 不同级别普洱茶的感官审评结果；§1.1 样品",
+        "page": 3,
+        "start": null,
+        "end": null
+      },
+      "original": "宫廷 紧细 匀整 褐红显毫\n特级 紧细 匀整 褐红较显毫",
+      "english": "Gong Ting: tight and fine, even, reddish-brown with visible down. Special Grade: tight and fine, even, reddish-brown with somewhat visible down.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-20"
     }
   ]
 }

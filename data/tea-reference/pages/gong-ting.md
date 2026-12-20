@@ -7,6 +7,8 @@ native_name: 宫廷
 parent: shou
 class: shou
 visibility: public
+source_ids:
+  - food-science-puer-reference-grades-2008
 ---
 
 ## What Gong Ting means {#definition}
@@ -32,3 +34,7 @@ People often notice a smooth, soft and sweet cup with a deep red liquor. Next to
 ## Other names and other teas {#other-names}
 
 Gong Ting is also written Gongting and sold in English as Palace Grade. The older record of the word notes that it is also used for the finest bud and leaf of aged Taiwanese oolong, so the name is not limited to ripe pu’er. That oolong use rests on one record and has not been checked against other places.
+
+## How two fine grades were compared {#reference-samples-2004-history}
+
+The researchers distinguished Gong Ting from Special Grade in their 2004 reference set, though both entries describe fine, evenly sized leaf. [cite:food-science-puer-reference-grades-2008]

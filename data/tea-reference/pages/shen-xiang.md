@@ -37,3 +37,7 @@ A 2025 study in Foods followed raw pu'er from one maker kept between 7 and 21 ye
 ## Hong Kong's ginseng teas {#where-history}
 
 Hong Kong drank pu'er every day for a century, and its merchants learned which teas the years rewarded. Chen Ganbang, a pu'er lover from Hong Kong, writes that ripe pu'er from 1992, brought out of the city's damp underground stores and left to recover, brews with a ginseng fragrance, and that lightly piled ripe cakes of the 1990s aged towards the herbs, plum and ginseng of old raw tea. The same merchants sold their longest-kept loose tea under names of their own, such as Zhen Cang, collector's treasure. [cite:global-tea-hut-2017-11-p49]
+
+## A taster’s 1992 shou example {#chen-1992-tasting-history}
+
+Chen Ganbang’s account describes a ginseng fragrance in examples of shou from 1992 after underground storage. [cite:global-tea-hut-2017-11-p49]

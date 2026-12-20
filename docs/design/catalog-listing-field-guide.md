@@ -21,6 +21,13 @@
 | **From the table**, **Follow the thread**, **Selected by** | Linked events or articles, useful shop filters and recorded curator selections | A selector’s name credits a selection. A tasting byline credits a cup. Carry over neither role by implication. Preserve the store and the originating item when following links. |
 | **What people often notice in [style]** | Approved sensory reference with public sources, matched at the style or grade level | Keep this optional reading at the end. Name the sample or source where appropriate. Use “often” only when the evidence supports frequency. A single documented example can instead be titled **One maker’s account of [style]**. |
 
+## Research and publish the About section
+
+1. Resolve the exact Stock lot before writing. Read the current listing, its existing Wisdom entry, and any existing signed tasting note.
+2. Separate what the lot shows, what the supplier says (without disclosing their identity), and what public evidence establishes. A historical parallel is not proof of the lot’s date, maker or grade.
+3. Choose up to four useful, distinct angles when evidence supports them, such as a trade route, a production period, how a grade is described, or a term a taster uses. For each researched angle, record the best source and precise locator in Wisdom. Link the vetted source through the existing expandable note under its paragraph. Use fewer angles when the evidence is thin.
+4. Keep the author’s exact approved quote under their linked byline, not in About. After approval, regenerate the listing and check the signed-out page and shared-link preview: right lot, no stale claims, source links readable, signed quote unchanged.
+
 ## What the first reading would actually say
 
 **San He Liu Bao · a real lot without an approved cup note.** The shop records Wuzhou, Guangxi, a 1990s vintage and loose leaf. A suitable opening is *“This is loose Liu Bao from Wuzhou in Guangxi. San He means ‘Three Cranes,’ the mark of Wuzhou Tea Factory.”* The compact facts panel can supply the decade. Then **The three cranes** can begin with new information about Hegang Tower and the October 1991 registration. The July 1959 export circular describes a color buyers requested in tea from Cangwu. It belongs in trade history. It gives no evidence about the liquor in Adrian’s cup. Omit the taste box and journal byline until a taster supplies eligible words. [Brand register](https://lzhbwg.mofcom.gov.cn/edi_ecms_web_front/thb/detail/748abf88616c408a9790ed760bfca3dd)

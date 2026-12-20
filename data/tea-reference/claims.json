@@ -18912,6 +18912,103 @@
         }
       ],
       "withdrawn": null
+    },
+    {
+      "claim_id": "shou:hong-kong-cellars-history",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {},
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Hong Kong tea-house culture and one merchant’s own cellar practice, not the listed lot.",
+          "text": "The Flagstaff House Museum of Tea Ware describes ripe pu’er as a familiar accompaniment to dim sum. Yee On dates its founding to 1973 and describes keeping pu’er in its own Hong Kong cellars.",
+          "approved_at": "2026-12-20",
+          "reason": "Approved background reading for the Fine Leaf listing, not proof about the lot.",
+          "evidence_ids": [
+            "EVIDENCE-8C4C3754F47B402B95F37773",
+            "EVIDENCE-ABFF94B0A450324BB46F0FBB"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "shou:menghai-factory-timeline-history",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {},
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Menghai Tea Factory’s retrospective timeline, not the listed lot or its recipe.",
+          "text": "The factory’s timeline dates its successful pile fermentation trials to 1973 and the development of 7572 to 1975.",
+          "approved_at": "2026-12-20",
+          "reason": "Approved background reading for the Fine Leaf listing, not proof about the lot.",
+          "evidence_ids": [
+            "EVIDENCE-A911B4B3C2ADA1CE17D65994"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "gong-ting:reference-samples-2004-history",
+      "axis": "grade",
+      "listing_eligible": false,
+      "applies_when": {},
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "A 2004 reference set assessed in a 2008 paper; not the listed lot or a universal grade rule.",
+          "text": "The researchers distinguished Gong Ting from Special Grade in their 2004 reference set, though both entries describe fine, evenly sized leaf.",
+          "approved_at": "2026-12-20",
+          "reason": "Approved background reading for the Fine Leaf listing, not proof about the lot.",
+          "evidence_ids": [
+            "EVIDENCE-1B17B0DF47562408D9CD2351"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "shen-xiang:chen-1992-tasting-history",
+      "axis": "sensory_observation",
+      "listing_eligible": false,
+      "applies_when": {},
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Chen Ganbang’s account of 1992 shou examples, not the listed tea.",
+          "text": "Chen Ganbang’s account describes a ginseng fragrance in examples of shou from 1992 after underground storage.",
+          "approved_at": "2026-12-20",
+          "reason": "Approved background reading for the Fine Leaf listing, not proof about the lot.",
+          "evidence_ids": [
+            "EVIDENCE-6D272391AFD21C2783F726CF"
+          ]
+        }
+      ],
+      "withdrawn": null
     }
   ]
 }
