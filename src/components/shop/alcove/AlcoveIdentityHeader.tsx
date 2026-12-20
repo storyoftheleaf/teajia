@@ -1,4 +1,5 @@
 import React, { type ReactNode } from 'react';
+import { hasOwnGivenName } from '../../../../shared/catalog/teaIdentity';
 import { LabelStockFilter } from '../../shared/LabelStockFilter';
 import { TEA_PLATE_CLASS, TEA_PLATE_TITLE_CLASS } from '../../shared/teaPlate';
 import type { InventoryItem } from '../../../types';
@@ -36,9 +37,7 @@ interface AlcoveIdentityHeaderProps {
   line?: ReactNode;
 }
 
-/** True when the name Adrian gave a tea is a real name apart from its product name (not empty, "unknown" or the same). */
-export const hasOwnGivenName = (givenName: string, productName: string): boolean =>
-  Boolean(givenName.trim()) && !/^unknown$/i.test(givenName.trim()) && givenName.trim() !== productName.trim();
+export { hasOwnGivenName } from '../../../../shared/catalog/teaIdentity';
 
 /**
  * Quiet-card header: centered serif identity block.

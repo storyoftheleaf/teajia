@@ -601,11 +601,18 @@ describe('the picture a chat app is pointed at', () => {
 describe("a tea's link preview says what its own page opens on", () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  async function previewOf(product: Record<string, unknown>): Promise<string> {
+  async function previewOf(product: Record<string, unknown>) {
     const append = vi.fn();
+    const setAttribute = vi.fn();
     vi.stubGlobal('fetch', vi.fn(async () => Response.json(product)));
     vi.stubGlobal('HTMLRewriter', class {
-      on(selector: string, handler: { element: (element: { append: typeof append }) => void }) {
+      on(selector: string, handler: { element: (element: { append: typeof append; tagName?: string; getAttribute?: (key: string) => string | null; setAttribute?: typeof setAttribute }) => void }) {
+        if (selector === 'meta') handler.element({
+          append,
+          tagName: 'meta',
+          getAttribute: key => key === 'property' ? 'og:title' : null,
+          setAttribute,
+        });
         if (selector === 'head') handler.element({ append });
         return this;
       }
@@ -617,21 +624,35 @@ describe("a tea's link preview says what its own page opens on", () => {
       next: async () => new Response('<head></head>', { headers: { 'Content-Type': 'text/html' } }),
     } as any);
     const [markup] = append.mock.calls[0] as [string];
-    return JSON.parse(markup.replace(/^.*?>|<\/script>$/g, '')).description;
+    return { title: setAttribute.mock.calls[0]?.[1], product: JSON.parse(markup.replace(/^.*?>|<\/script>$/g, '')) };
   }
+
+  it.each([
+    ['Ginseng Fine Leaf Shou Pu’er', 'Ginseng Fine Leaf Shou Pu’er'],
+    [' Unknown ', 'Shēnxiāng Xìyè Pǔ’ěr Shúchá'],
+    [undefined, 'Shēnxiāng Xìyè Pǔ’ěr Shúchá'],
+  ])('uses the storefront name for share titles (given name: %s)', async (givenName, expected) => {
+    const { title, product } = await previewOf({
+      given_name: givenName,
+      product_name: 'Shēnxiāng Xìyè Pǔ’ěr Shúchá',
+      type: 'Shou Puer',
+    });
+    expect(title).toBe(`${expected} · Teajia`);
+    expect(product.name).toBe(expected);
+  });
 
   const WILD_BULANG = 'fc9ec2cd-cb1d-4607-9c8f-12f71752b69f';
 
   it('uses the first sentence of the tea’s composed entry, not a stock sentence', async () => {
-    const description = await previewOf({ id: WILD_BULANG, product_name: 'Wild Bulang Mountain 1990', type: 'Sheng Puer', origin_region: 'Bulang Mountain', origin_country: 'China', description: null });
+    const { product: { description } } = await previewOf({ id: WILD_BULANG, product_name: 'Wild Bulang Mountain 1990', type: 'Sheng Puer', origin_region: 'Bulang Mountain', origin_country: 'China', description: null });
     expect(description).toBe('This loose raw pu’er was picked in 1990 from wild tea trees on Bulang Mountain.');
     expect(description).not.toContain('curated by Teajia');
   });
 
   it('falls back to the shop’s own words, then to a plain line with no dash', async () => {
-    expect(await previewOf({ id: 'no-entry', product_name: 'Inward', type: 'Dark', description: 'Public introduction' })).toBe('Public introduction');
-    expect(await previewOf({ id: 'no-entry', product_name: 'Inward', type: 'Dark', origin_country: 'China' })).toBe('Inward, Dark tea from China.');
-    expect(await previewOf({ id: 'no-entry', product_name: 'Old Cup', type: 'Teaware' })).toBe('Old Cup, teaware from Teajia.');
+    expect((await previewOf({ id: 'no-entry', product_name: 'Inward', type: 'Dark', description: 'Public introduction' })).product.description).toBe('Public introduction');
+    expect((await previewOf({ id: 'no-entry', product_name: 'Inward', type: 'Dark', origin_country: 'China' })).product.description).toBe('Inward, Dark tea from China.');
+    expect((await previewOf({ id: 'no-entry', product_name: 'Old Cup', type: 'Teaware' })).product.description).toBe('Old Cup, teaware from Teajia.');
   });
 
   it('never says more than the page: every opener is the start of its approved entry, and none says where a tea was bought', async () => {
