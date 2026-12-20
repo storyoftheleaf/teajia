@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { teawareOrderSizes, teawareRemaining, teawareUnitPrice } from '../../lib/teawareOrder';
 import { buildPublicProductHref } from '../../lib/publicProductNavigation';
+import { useShareLink } from './ShareCollection';
 import { useAppStore } from '../../lib/store';
 import type { InventoryItem } from '../../types';
 import { QUIET_LINK } from '../../pages/wisdom/frame';
@@ -31,7 +32,7 @@ export function TeawareProductContent({
   const { search } = useLocation();
   const { favoriteTeas, toggleFavoriteTea, shopStoreSlug } = useAppStore();
   const shopPrice = useShopPrice();
-  const [shareCopied, setShareCopied] = useState(false);
+  const { copied: shareCopied, share } = useShareLink();
 
   const [chosenUnits, setChosenUnits] = useState(1);
   const remaining = useAppStore(state => teawareRemaining(item, state.publicCart));
@@ -39,19 +40,7 @@ export function TeawareProductContent({
   const store = new URLSearchParams(search).get('store')?.trim() || shopStoreSlug;
   const units = Math.max(0, Math.floor(item.stock_g));
   const unitPrice = teawareUnitPrice(item);
-  async function handleShare() {
-    const url = new URL(publicHref ?? buildPublicProductHref(item), window.location.origin).href;
-    try {
-      if (navigator.share) await navigator.share({ title: item.name, url });
-      else {
-        await navigator.clipboard.writeText(url);
-        setShareCopied(true);
-        window.setTimeout(() => setShareCopied(false), 2000);
-      }
-    } catch {
-      // A cancelled share leaves the existing page open.
-    }
-  }
+  const handleShare = () => share(item.name, new URL(publicHref ?? buildPublicProductHref(item), window.location.origin).href);
 
   function handleAdd() {
     if (unitPrice == null || !onAddToCart || count < 1 || count > teawareRemaining(item, useAppStore.getState().publicCart)) return;
