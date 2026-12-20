@@ -5,7 +5,8 @@ import type { Product } from '../../../types';
 import { isLow, isUnchecked } from '../phone/groupStock';
 import { StockCorpusSwitch } from './StockRowEditing';
 import { StockCountBar, teasOnScreen } from './StockCount';
-import { inSellerOrder, moveSeller, savedSellerOrder, sellerDragProps, teaDropTarget } from './teaDrag';
+import { inSavedOrder } from '../../../../components/shared/useDragReorder';
+import { moveSeller, savedSellerOrder, sellerDragProps, teaDropTarget } from './teaDrag';
 import { PointerMenu, type PointerMenuItem } from '../../../../components/shared/PointerMenu';
 import { ConfirmDialog } from '../../../../components/shared/ConfirmDialog';
 import { StockTeaRail } from './StockTeaRail';
@@ -211,7 +212,7 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
   // Suppliers read biggest first, as on the phone and in the drawing; types and
   // stages keep the order the list itself uses.
   // Adrian can drag them into his own order, which stays (2026-12-20); the rest follow, biggest first.
-  const listed = groupBy === 'vendor' ? inSellerOrder(groups, sellerOrder, (a, b) => b.items.length - a.items.length || a.label.localeCompare(b.label)) : groups;
+  const listed = groupBy === 'vendor' ? inSavedOrder([...groups].sort((a, b) => b.items.length - a.items.length || a.label.localeCompare(b.label)), group => group.key, sellerOrder) : groups;
   const placeSeller = (dragged: string, target: string) => setSellerOrder(moveSeller(listed.map(group => group.key), dragged, target));
 
   const supplierMenu = groupBy === 'vendor' && actions ? (event: MouseEvent, group: RoomGroup) => {

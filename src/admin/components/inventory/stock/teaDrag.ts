@@ -1,4 +1,5 @@
 import type { DragEvent } from 'react';
+import { moveKey } from '../../../../components/shared/useDragReorder';
 
 // Drag a tea onto another supplier (Adrian, 2026-12-18: "drag and drop teas
 // from one supplier to a different one if I'm organizing them"). A row starts
@@ -73,18 +74,9 @@ export function savedSellerOrder(): string[] {
   } catch { return []; }
 }
 
-/** Placed suppliers first, in the order they were put; the rest after, as `fallback` sorts them. */
-export function inSellerOrder<T extends { key: string }>(groups: readonly T[], order: readonly string[], fallback: (a: T, b: T) => number): T[] {
-  const at = (group: T) => { const index = order.indexOf(group.key); return index < 0 ? Number.POSITIVE_INFINITY : index; };
-  return [...groups].sort((a, b) => (at(a) - at(b)) || (at(a) === Number.POSITIVE_INFINITY ? fallback(a, b) : 0));
-}
-
-/** Move `dragged` to just before `target` in what is shown, and keep the whole shown order. */
+/** Move `dragged` to just before `target` in what is shown, and keep the whole shown order (the shared `moveKey`). */
 export function moveSeller(shown: readonly string[], dragged: string, target: string): string[] {
-  if (dragged === target) return [...shown];
-  const rest = shown.filter(key => key !== dragged);
-  const index = rest.indexOf(target);
-  const next = index < 0 ? [...rest, dragged] : [...rest.slice(0, index), dragged, ...rest.slice(index)];
+  const next = moveKey(shown, dragged, Math.max(0, shown.indexOf(target)));
   try { localStorage.setItem(SELLER_ORDER, JSON.stringify(next)); } catch { /* private mode: the order lasts this visit */ }
   return next;
 }
