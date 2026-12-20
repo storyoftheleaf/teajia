@@ -640,7 +640,7 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
         related={<>{tableSection}{threadSection}</>}
         styleReference={<AlcoveWisdomStyleReferences listing={wisdomPassages} />}
         soldOut={isSoldOut && !item.ordersPaused && (!privatePreview || privatePreview.countKnown)}
-        modals={privatePreview ? undefined : modals}
+        modals={privatePreview ? shareSheet : modals}
       />
     );
   }
