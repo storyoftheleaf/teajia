@@ -146,7 +146,7 @@ export default function ContributorsIndexPage() {
       <article className="relative z-[1] mx-auto w-full max-w-2xl pb-nav-gap-lg">
         <header className="px-6 pt-10">
           <h1 className="font-display text-[44px] leading-none text-tea-text md:text-[56px]">
-            The People <span className="italic text-tea-readgold">of Tea</span>
+            The People <span className="font-display-italic italic text-tea-readgold">of Tea</span>
           </h1>
           <Dek className="mt-3.5 max-w-[32ch] text-ui-15">The people who pour, pick and teach. Each page is theirs, in their own words.</Dek>
         </header>

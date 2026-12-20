@@ -133,7 +133,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
       >
         <motion.span
           className="bottom-nav-label tracking-normal lowercase font-medium pointer-events-none select-none whitespace-nowrap"
-          style={{ fontFamily: 'var(--font-display)', WebkitUserSelect: 'none', userSelect: 'none' }}
+          style={{ fontFamily: 'var(--font-body)', WebkitUserSelect: 'none', userSelect: 'none' }}
           animate={
             isActive
               ? { color: 'var(--tea-gold)', fontWeight: 600, filter: 'drop-shadow(0 0 8px rgb(var(--tea-gold-rgb) / 0.75)) drop-shadow(0 0 18px rgb(var(--tea-gold-rgb) / 0.32))' }
@@ -216,7 +216,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
       >
         <motion.span
           className="bottom-nav-label tracking-normal lowercase font-medium pointer-events-none select-none whitespace-nowrap"
-          style={{ fontFamily: 'var(--font-display)', WebkitUserSelect: 'none', userSelect: 'none' }}
+          style={{ fontFamily: 'var(--font-body)', WebkitUserSelect: 'none', userSelect: 'none' }}
           animate={
             isActive
               ? { color: 'var(--tea-gold)', fontWeight: 600, filter: 'drop-shadow(0 0 8px rgb(var(--tea-gold-rgb) / 0.75)) drop-shadow(0 0 18px rgb(var(--tea-gold-rgb) / 0.32))' }

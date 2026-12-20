@@ -22,8 +22,8 @@
 /* Small capitals in the display face, opened up. */
 .hs-sc { font-family: var(--font-display); font-weight: 500; font-variant-caps: all-small-caps; font-variant-numeric: lining-nums;
   font-size: var(--fs-ui-20); line-height: var(--hs-l); letter-spacing: .16em; }
-.hs-sc.hs-label { font-size: var(--fs-ui-18); letter-spacing: .2em; }
-.hs-ph .hs-links.hs-sc { font-size: var(--fs-ui-17); letter-spacing: .14em; }
+.hs-sc.hs-label { font-family: var(--font-body); font-size: calc(var(--fs-ui-18) * var(--display-small-scale)); letter-spacing: .16em; }
+.hs-ph .hs-links.hs-sc { font-family: var(--font-body); font-size: calc(var(--fs-ui-17) * var(--display-small-scale)); letter-spacing: .12em; }
 
 /* The house: the mark, what it is, the entry for its two halves, and the line that opens the scroll. */
 .hs-house { color: var(--tea-text-sec); }
@@ -135,8 +135,9 @@
 .hs-invite .hs-label { color: var(--tea-text-dim); }
 .hs-invite .hs-line { font-family: var(--font-display); font-style: italic; font-weight: 400; font-size: var(--hs-fs-invite); line-height: calc(var(--hs-l) * 1.5); color: var(--tea-text); }
 .hs-invite form { position: relative; width: min(300px, 100%); margin-top: calc(var(--hs-l) * .5); }
-.hs-invite input { font-family: var(--font-display); font-size: var(--fs-ui-19); line-height: var(--hs-l); letter-spacing: .03em; width: 100%; background: transparent; color: var(--tea-text);
-  text-align: center; outline: none; border: 0; border-bottom: var(--border-w) solid var(--tea-border); border-radius: 0; padding: 0 3rem calc(var(--hs-l) * .25); }
+.hs-invite input { font-family: var(--font-body); font-size: calc(var(--fs-ui-19) * var(--display-small-scale)); line-height: var(--hs-l); letter-spacing: .03em; width: 100%; background: transparent; color: var(--tea-text);
+  text-align: center; outline: none; border: 0; border-bottom: var(--border-w) solid var(--tea-border); border-radius: 0; padding: 0 3rem calc(var(--hs-l) * .25);
+  font-weight: var(--fw-medium); }
 .hs-invite input::placeholder { font-style: italic; color: var(--tea-text-dim); opacity: 1; }
 .hs-invite input:focus { border-bottom-color: var(--tea-gold); }
 .hs-invite input:disabled, .hs-invite button:disabled { opacity: .5; }
@@ -146,8 +147,8 @@
   color: var(--tea-text-sec); background: transparent; border: 0; cursor: pointer; transition: color .3s; }
 .hs-invite button:hover, .hs-invite button:focus-visible { color: var(--tea-gold-lt); }
 .hs-invite .hs-done { margin-top: calc(var(--hs-l) * .5); font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-19); line-height: var(--hs-l); color: var(--tea-gold-lt); }
-.hs-invite .hs-err { margin-top: calc(var(--hs-l) * .25); font-family: var(--font-display); font-size: var(--fs-ui-16); line-height: var(--hs-l); letter-spacing: .02em; color: var(--tea-text-dim); }
-.hs-invite .hs-acct { margin-top: calc(var(--hs-l) * .75); font-family: var(--font-display); font-size: var(--fs-ui-18); line-height: var(--hs-l); letter-spacing: .02em; color: var(--tea-text-dim); }
+.hs-invite .hs-err { margin-top: calc(var(--hs-l) * .25); font-family: var(--font-body); font-size: calc(var(--fs-ui-16) * var(--display-small-scale)); line-height: var(--hs-l); letter-spacing: .02em; color: var(--tea-text-dim); font-weight: var(--fw-medium); }
+.hs-invite .hs-acct { margin-top: calc(var(--hs-l) * .75); font-family: var(--font-body); font-size: calc(var(--fs-ui-18) * var(--display-small-scale)); line-height: var(--hs-l); letter-spacing: .02em; color: var(--tea-text-dim); font-weight: var(--fw-medium); }
 .hs-foot a { color: var(--tea-text-sec); transition: color .3s; }
 .hs-foot a:hover { color: var(--tea-text); }
 .hs-foot a:focus-visible { color: var(--tea-gold-lt); outline: none; }

@@ -217,7 +217,7 @@ const LeadCover: React.FC = () => {
         </div>
         <div style={{ fontFamily: F.display, fontWeight: 400, fontSize: 'clamp(34px,4.4vw,46px)', lineHeight: 0.98, color: 'var(--tj-read-cream)' }}>
           Porcelain{' '}
-          <span style={{ fontStyle: 'italic', color: C.gold }}>and Tea</span>
+          <span className="font-display-italic" style={{ fontStyle: 'italic', color: C.gold }}>and Tea</span>
         </div>
         <div style={{ fontFamily: F.body, fontStyle: 'italic', fontSize: 14, lineHeight: 1.5, color: 'var(--tj-read-taupe)', marginTop: 14, maxWidth: 330 }}>
           When we repair objects, we are also repairing ourselves.
@@ -403,7 +403,7 @@ const ReadIndex: React.FC = () => {
               <SecondaryCover
                 to="/read/legend"
                 kicker="Legend"
-                title={<>The Immortals&rsquo; <span style={{ fontStyle: 'italic', color: C.gold }}>Cliff</span></>}
+                title={<>The Immortals&rsquo; <span className="font-display-italic" style={{ fontStyle: 'italic', color: C.gold }}>Cliff</span></>}
                 svgOpacity={0.5}
                 bgGradient="linear-gradient(150deg,#3a2418,#181009)"
                 strokeColor="rgba(190,110,60,0.3)"
@@ -419,7 +419,7 @@ const ReadIndex: React.FC = () => {
               <SecondaryCover
                 to="/read/tea-house"
                 kicker="A Tea House"
-                title={<>Quiet <span style={{ fontStyle: 'italic', color: C.gold }}>Hours</span></>}
+                title={<>Quiet <span className="font-display-italic" style={{ fontStyle: 'italic', color: C.gold }}>Hours</span></>}
                 svgOpacity={0.45}
                 bgGradient="linear-gradient(150deg,#22271a,#13120b)"
                 strokeColor="rgb(var(--tj-read-gold-rgb) / 0.26)"

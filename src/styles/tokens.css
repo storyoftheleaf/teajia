@@ -51,6 +51,15 @@
   --font-serif: 'Lora', 'Lora Fallback', 'Noto Serif SC', Georgia, serif;
   --font-body: 'Lora', 'Lora Fallback', 'Noto Serif SC', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  /* Cormorant's own italic, for headlines only (36px and up). Below that, italics
+     named Cormorant are drawn in Lora's italic: see the note at the top of
+     public/fonts/fonts.css (Adrian, 2026-12-20). */
+  --font-display-italic: 'Cormorant Garamond Italic', 'Cormorant Garamond', 'Noto Serif SC', Georgia, serif;
+  /* Display text set small (under 20px) reads in Lora at this share of its size,
+     since Lora's small letters are taller than Cormorant's. */
+  --display-small-scale: 0.88;
+  /* TEAJIA on a story's top bar (Adrian, 2026-12-20). */
+  --font-masthead: 'EB Garamond', 'Cormorant Garamond', Georgia, serif;
   /* Chinese names in a brush hand: the Yan brush draws traditional, Ma Shan Zheng fills simplified (Adrian, 2026-12-18). Built by scripts/build-brush-font.py. */
   --font-brush: 'Yan Brush', 'Ma Shan Zheng Fill', 'Ma Shan Zheng', 'Noto Serif SC', cursive;
   /* The numeral face. Lora, the same face as body text, so a price reads as
@@ -59,7 +68,7 @@
      designTokens for the measurements and for why never Cormorant. */
   --font-mono: 'Lora', Georgia, serif;
 
-  --fw-light: 300;
+  --fw-light: 400;           /* no hairline weight anywhere (Adrian, 2026-12-20) */
   --fw-normal: 400;
   --fw-medium: 500;
   --fw-semibold: 600;
@@ -73,7 +82,7 @@
   --lh-page-title: 1.12;
   --fs-section-heading: clamp(24px, 3.5vw, 32px);
   --lh-section-heading: 1.2;
-  --fs-card-title: 19px;
+  --fs-card-title: 20px;      /* Cormorant from 20px up; smaller display text reads in Lora */
   --lh-card-title: 1.3;
   --fs-subtitle: 17px;
   --lh-subtitle: 1.4;
@@ -81,27 +90,27 @@
   --lh-body: 1.7;
   --fs-small: 15px;          /* captions, secondary paragraphs */
   --lh-small: 1.65;
-  --fs-label: 11px;          /* uppercase tags and metadata */
+  --fs-label: 12.5px;          /* uppercase tags and metadata */
   --lh-label: 1.4;
-  --ls-label: 1.2px;
-  --fs-nav: 12px;            /* uppercase nav words */
-  --ls-nav: 1px;
+  --ls-label: 0.08em;
+  --fs-nav: 13px;            /* uppercase nav words */
+  --ls-nav: 0.06em;
   --fs-sidebar: 17px;        /* desktop rail section names */
   --fs-sidebar-child: 15px;
-  --fs-sidebar-group: 10px;
+  --fs-sidebar-group: 11.5px;
   --fs-link: 14px;
-  --fs-meta: 12px;           /* account panel meta lines */
-  --fs-price: 11px;          /* prices, specs (Lora figures) */
-  --fs-button: 12px;
-  --fs-button-sm: 12px;
-  --fs-button-lg: 13px;
+  --fs-meta: 13px;           /* account panel meta lines */
+  --fs-price: 14px;          /* prices, specs (Lora figures) */
+  --fs-button: 13px;
+  --fs-button-sm: 13px;
+  --fs-button-lg: 14px;
   --fs-admin-table: 13px;    /* manage-room table rows */
   --fs-field: 13px;          /* text inside inputs, selects, field buttons */
   --fs-article-body: clamp(16px, 2vw, 18px);   /* magazine story paragraphs */
   --lh-article-body: 1.8;
   --fs-article-lead: clamp(18px, 2.2vw, 22px); /* magazine opening paragraph */
   --lh-article-lead: 1.74;
-  --fs-article-kicker: 12px;                    /* magazine small caps furniture */
+  --fs-article-kicker: 13px;                    /* magazine small caps furniture */
   --fs-article-aside: clamp(17px, 2.1vw, 20px);    /* magazine italic asides and captions */
   --fs-article-heading: clamp(28px, 4.8vw, 54px);  /* magazine chapter headings */
   --fs-article-subheading: clamp(28px, 4.2vw, 42px);
@@ -115,8 +124,8 @@
   --fs-band-body: clamp(15px, 1.25vw, 17px);    /* a band's words */
   --fs-band-action: clamp(42px, 5.6vw, 76px);   /* the closing action's title */
   --fs-band-row: 20px;                          /* a row title in a band list */
-  --fs-band-kicker: 11px;                       /* spaced gold capitals */
-  --ls-band-kicker: 0.42em;
+  --fs-band-kicker: 12.5px;                       /* spaced gold capitals */
+  --ls-band-kicker: 0.24em;
   --lh-band-heading: 1.06;
   --lh-band-lede: 1.45;
   --lh-band-body: 1.7;
@@ -134,11 +143,11 @@
   /* ---- Font size steps -------------------------------------------------
      The named pixel stops every `text-ui-N` utility reads, and Tailwind's
      text-xs ... text-5xl. Prefer a role above; use a step for UI chrome. */
-  --fs-ui-8: 8px;
-  --fs-ui-9: 9px;
-  --fs-ui-10: 10px;
-  --fs-ui-11: 11px;
-  --fs-ui-12: 12px;
+  --fs-ui-8: 11px;            /* the smallest steps were raised so nothing reads tiny (2026-12-20) */
+  --fs-ui-9: 11.5px;
+  --fs-ui-10: 12px;
+  --fs-ui-11: 12px;
+  --fs-ui-12: 13px;
   --fs-ui-13: 13px;
   --fs-ui-14: 14px;
   --fs-ui-15: 15px;
@@ -329,7 +338,7 @@
    500, headings that were "medium" are 600. */
 .type-page-title      { font-family: var(--font-display); font-size: var(--fs-page-title); font-weight: var(--fw-medium); line-height: var(--lh-page-title); letter-spacing: 0.01em; color: var(--text-page-title); }
 .type-section-heading { font-family: var(--font-display); font-size: var(--fs-section-heading); font-weight: var(--fw-semibold); line-height: var(--lh-section-heading); letter-spacing: 0.01em; color: var(--text-section-heading); }
-.type-card-title      { font-family: var(--font-display); font-size: var(--fs-card-title); font-weight: var(--fw-medium); line-height: var(--lh-card-title); letter-spacing: 0.01em; color: var(--text-card-title); }
+.type-card-title      { font-family: var(--font-display); font-size: var(--fs-card-title); font-weight: var(--fw-semibold); line-height: var(--lh-card-title); letter-spacing: 0.01em; color: var(--text-card-title); }
 .type-subtitle        { font-family: var(--font-body); font-size: var(--fs-subtitle); font-weight: var(--fw-medium); font-style: italic; line-height: var(--lh-subtitle); }
 .type-body            { font-family: var(--font-body); font-size: var(--fs-body); font-weight: var(--fw-medium); line-height: var(--lh-body); }
 /* Long reading on a tea's page: About this tea and the Wisdom under it (Adrian, 2026-12-15). */
@@ -339,20 +348,55 @@
 /* Home's door words: small and close-set on a phone so the photograph shows; body size beside it from lg. */
 .type-door-words      { font-family: var(--font-body); font-size: var(--fs-small); font-weight: var(--fw-medium); line-height: 1.375; }
 @media (min-width: 1024px) { .type-door-words { font-size: var(--fs-body); line-height: var(--lh-body); } }
-.type-door-title      { font-family: var(--font-display); font-size: clamp(30px, 3.1vw, 44px); font-weight: 300; line-height: 1.06; }
+.type-door-title      { font-family: var(--font-display); font-size: clamp(32px, 3.2vw, 46px); font-weight: var(--fw-medium); line-height: 1.06; }
 .type-door-mark::after { content: '家'; font-family: var(--font-brush); font-size: 44px; line-height: 1; }
 @media (min-width: 1024px) { .type-door-mark::after { font-size: 60px; } }
-.type-label           { font-family: var(--font-sans); font-size: var(--fs-label); font-weight: var(--fw-medium); line-height: var(--lh-label); letter-spacing: var(--ls-label); text-transform: uppercase; }
-.type-nav             { font-family: var(--font-sans); font-size: var(--fs-nav); font-weight: var(--fw-medium); line-height: 1.4; letter-spacing: var(--ls-nav); text-transform: uppercase; }
+.type-label           { font-family: var(--font-sans); font-size: var(--fs-label); font-weight: var(--fw-semibold); line-height: var(--lh-label); letter-spacing: var(--ls-label); text-transform: uppercase; }
+.type-nav             { font-family: var(--font-sans); font-size: var(--fs-nav); font-weight: var(--fw-semibold); line-height: 1.4; letter-spacing: var(--ls-nav); text-transform: uppercase; }
 .type-link            { font-family: var(--font-sans); font-size: var(--fs-link); font-weight: var(--fw-medium); letter-spacing: 0.2px; }
 .type-price           { font-family: var(--font-mono); font-size: var(--fs-price); font-weight: var(--fw-medium); }
 .type-sidebar         { font-family: var(--font-display); font-size: var(--fs-sidebar); font-weight: var(--fw-semibold); line-height: 1.3; letter-spacing: 0.04em; }
 .type-sidebar-child   { font-family: var(--font-display); font-size: var(--fs-sidebar-child); font-weight: var(--fw-medium); line-height: 1.3; letter-spacing: 0.04em; }
 .type-sidebar-group   { font-family: var(--font-sans); font-size: var(--fs-sidebar-group); font-weight: var(--fw-semibold); line-height: 1.3; letter-spacing: 0.18em; text-transform: uppercase; }
 .type-meta            { font-family: var(--font-sans); font-size: var(--fs-meta); font-weight: var(--fw-medium); line-height: 1.3; letter-spacing: 0.04em; }
-.type-admin-table     { font-family: var(--font-sans); font-size: var(--fs-admin-table); font-weight: var(--fw-normal); line-height: 1.4; }
+.type-admin-table     { font-family: var(--font-sans); font-size: var(--fs-admin-table); font-weight: var(--fw-medium); line-height: 1.4; }
 .type-article-body    { font-family: var(--font-body); font-size: var(--fs-article-body); font-weight: var(--fw-normal); line-height: var(--lh-article-body); color: var(--text-article-body); }
 .type-article-lead    { font-family: var(--font-body); font-size: var(--fs-article-lead); font-weight: var(--fw-normal); line-height: var(--lh-article-lead); color: var(--text-article-lead); }
+
+/* Typography, Adrian 2026-12-20: "not sold on the small thin aspects".
+   1. Every figure sits on one baseline, in every face.
+   2. Display text under 20px is set in Lora, a step heavier, at --display-small-scale
+      of its size: Cormorant's small letters are low and its hairlines go grey on the
+      dark ground. Cormorant stays for names and headlines from 20px up, so a name that
+      grows to 20px on a wider screen (sm:/lg:text-ui-20) goes back to Cormorant there.
+   3. Spaced sans capitals: one step heavier, closer together.
+   Italics are handled in public/fonts/fonts.css. */
+:root { font-variant-numeric: lining-nums; }
+/* Cormorant's own italic, for an italic headline (36px and up). */
+.font-display-italic { font-family: var(--font-display-italic); }
+.font-display:is(.text-ui-12,.text-ui-13,.text-ui-14,.text-ui-15,.text-ui-16,.text-ui-17,.text-ui-18,.text-ui-19),
+.type-sidebar, .type-sidebar-child {
+  font-family: var(--font-body); font-weight: var(--fw-medium); letter-spacing: 0.005em;
+}
+.font-display.text-ui-12 { font-size: calc(var(--fs-ui-12) * var(--display-small-scale)); }
+.font-display.text-ui-13 { font-size: calc(var(--fs-ui-13) * var(--display-small-scale)); }
+.font-display.text-ui-14 { font-size: calc(var(--fs-ui-14) * var(--display-small-scale)); }
+.font-display.text-ui-15 { font-size: calc(var(--fs-ui-15) * var(--display-small-scale)); }
+.font-display.text-ui-16 { font-size: calc(var(--fs-ui-16) * var(--display-small-scale)); }
+.font-display.text-ui-17 { font-size: calc(var(--fs-ui-17) * var(--display-small-scale)); }
+.font-display.text-ui-18 { font-size: calc(var(--fs-ui-18) * var(--display-small-scale)); }
+.font-display.text-ui-19 { font-size: calc(var(--fs-ui-19) * var(--display-small-scale)); }
+.type-sidebar       { font-size: calc(var(--fs-sidebar) * var(--display-small-scale)); }
+.type-sidebar-child { font-size: calc(var(--fs-sidebar-child) * var(--display-small-scale)); }
+@media (min-width: 640px) {
+  .font-display[class~="sm:text-ui-20"] { font-family: var(--font-display); font-size: var(--fs-ui-20); letter-spacing: 0.01em; }
+}
+@media (min-width: 1024px) {
+  .font-display[class~="lg:text-ui-20"] { font-family: var(--font-display); font-size: var(--fs-ui-20); letter-spacing: 0.01em; }
+}
+.font-display:is(.text-ui-20,.text-ui-22,.text-ui-24,.text-ui-26,.text-ui-28,.text-ui-30,.text-ui-32):not(.italic):not(.font-medium):not(.font-semibold):not(.font-bold) { font-weight: var(--fw-medium); }
+.font-sans.uppercase { font-weight: var(--fw-semibold); }
+.uppercase:is([class*="tracking-[0.1"],[class*="tracking-[0.2"],[class*="tracking-[0.3"],[class*="tracking-[0.4"]) { letter-spacing: 0.1em; }
 
 /* Control sizing: the one place that decides how tall a button, chip, tab or
    input is. Every former 44px floor reads --tap-min.
@@ -1148,7 +1192,7 @@ html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-fl
 
 /* Bottom capsule: keep the compact phone fit, then recover the balanced
    half-share spacing established in October as the bar grows. */
-.bottom-nav-label { font-size: var(--fs-ui-14); }
+.bottom-nav-label { font-family: var(--font-body); font-size: calc(var(--fs-ui-14) * var(--display-small-scale)); }
 .bottom-nav-menu { padding-left: var(--space-2); }
 .bottom-nav-account { padding-right: var(--space-2); }
 .bottom-nav-bar button { min-inline-size: var(--tap-min); }
@@ -1212,10 +1256,10 @@ html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-fl
 /* The Launch 4 words (HOME_BAR_OPEN) are longer: one size smaller under 340px
    wide, Adrian's call of 2026-11-26. The shape of the bar stays the same. */
 @media (max-width: 339px) {
-  .bottom-nav-bar[data-bar-words='launch-4'] .bottom-nav-label { font-size: var(--fs-ui-13); }
+  .bottom-nav-bar[data-bar-words='launch-4'] .bottom-nav-label { font-size: calc(var(--fs-ui-13) * var(--display-small-scale)); }
 }
 @media (min-width: 400px) {
-  .bottom-nav-label { font-size: var(--fs-ui-15); }
+  .bottom-nav-label { font-size: calc(var(--fs-ui-15) * var(--display-small-scale)); }
   .bottom-nav-menu { padding-left: calc(var(--space-3) + var(--space-1) / 2); }
   .bottom-nav-account { padding-right: calc(var(--space-3) + var(--space-1) / 2); }
 }

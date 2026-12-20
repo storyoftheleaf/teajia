@@ -428,7 +428,7 @@ export const ImmersiveNav: React.FC<{
       <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
         <path d="M9.5 3.5L5 7.5l4.5 4" stroke={C.gold} strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      <span style={{ fontFamily: F.display, fontWeight: 600, fontSize: 18, letterSpacing: '0.14em', textTransform: 'uppercase', color: C.ink }}>
+      <span style={{ fontFamily: 'var(--font-masthead)', fontWeight: 500, fontSize: 17, letterSpacing: '0.14em', textTransform: 'uppercase', color: C.ink }}>
         Teajia
       </span>
     </Link>

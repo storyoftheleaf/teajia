@@ -217,7 +217,7 @@ const LessonGroupBlock: React.FC<{ group: LessonGroup; isOwner: boolean; states:
 type CoverSpec = { to: string; kicker: string; title: React.ReactNode; line: string; slot?: string; placeholder?: string };
 
 const COVERS: CoverSpec[] = [
-  { to: '/discover', kicker: 'Tool', title: <>Discover <span style={{ fontStyle: 'italic', color: C.gold }}>your tea</span></>, line: 'A few quiet questions, and a first tea to brew tonight.', slot: 'cover-discover', placeholder: '/photos/lessons/cover-discover.webp' },
+  { to: '/discover', kicker: 'Tool', title: <>Discover <span className="font-display-italic" style={{ fontStyle: 'italic', color: C.gold }}>your tea</span></>, line: 'A few quiet questions, and a first tea to brew tonight.', slot: 'cover-discover', placeholder: '/photos/lessons/cover-discover.webp' },
 ];
 
 const LeadCover: React.FC<{ cover: CoverSpec }> = ({ cover }) => {
