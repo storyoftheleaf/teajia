@@ -18,10 +18,10 @@ const kindWord = (claim: PublicClaim) => {
 
 /**
  * What lies under a paragraph, closed until tapped (Adrian, 2026-12-15: never
- * hit people with it). Look B, his pick of three (2026-12-16): each chip names
- * its kind in a word, and one place under the row holds the open note, headed
- * by its kind and its own title, so the reader always knows what they are
- * reading. Opening another chip swaps the note in that same place; no chip moves.
+ * hit people with it). Each chip names its kind in a word (look B, 2026-12-16).
+ * A note opens right under its own chip, accordion style (Adrian, 2026-12-20:
+ * "when I click on expand the science, it should go right under expand the
+ * science"): opening another chip closes the first and opens under the new one.
  */
 const Paragraph: React.FC<{
   paragraph: ComposedParagraph;
@@ -31,7 +31,6 @@ const Paragraph: React.FC<{
   setOpen: (claimId: string | undefined) => void;
 }> = ({ paragraph, className = '', openers, openId, setOpen }) => {
   const noteId = useId();
-  const opened = openers.find(claim => claim.claimId === openId);
   return (
     <div className="tea-entry__part grid min-w-0 gap-1">
       {paragraph.label && <h2 className={`${SMALL_CAPS} ${LABEL_GAP} m-0 text-tea-text-dim`}>{paragraph.label}</h2>}
@@ -50,19 +49,17 @@ const Paragraph: React.FC<{
                   <span className="tea-opener__label">{claim.label}</span>
                   <span className="tea-opener__mark" aria-hidden="true">+</span>
                 </button>
+                {open && (
+                  <div id={noteId} className="tea-opener__body" data-claim-body={claim.claimId}>
+                    <p className={`${READING} m-0 whitespace-pre-line text-tea-text-sec [overflow-wrap:anywhere]`}>{claim.text}</p>
+                    <div className="tea-opener__foot">
+                      <button type="button" className="tea-opener__close" onClick={() => { const id = claim.claimId; setOpen(undefined); requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-claim-id="${CSS.escape(id)}"] button`)?.focus()); }}>Close</button>
+                    </div>
+                  </div>
+                )}
               </div>
             );
           })}
-        </div>
-      )}
-      {opened && (
-        <div id={noteId} className="tea-opener__body" data-claim-body={opened.claimId} key={opened.claimId}>
-          <div className="tea-opener__head">
-            <span className="tea-opener__kind">{kindWord(opened)}</span>
-            <button type="button" className="tea-opener__close" onClick={() => { const id = opened.claimId; setOpen(undefined); requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-claim-id="${CSS.escape(id)}"] button`)?.focus()); }}>Close</button>
-          </div>
-          <h3 className="tea-opener__title">{opened.label}</h3>
-          <p className={`${READING} m-0 whitespace-pre-line text-tea-text-sec [overflow-wrap:anywhere]`}>{opened.text}</p>
         </div>
       )}
     </div>
@@ -81,8 +78,9 @@ export const AlcoveComposedEntry: React.FC<{ entry: ComposedEntry; claims: reado
   // One open note per paragraph, by paragraph index.
   const [open, setOpenMap] = useState<Record<number, string | undefined>>({});
   const setOpen = (index: number) => (claimId: string | undefined) => setOpenMap(previous => ({ ...previous, [index]: claimId }));
+  // On a phone the reading's rule sits right under Taste, Keep and Share, with no band between (Adrian, 2026-12-20).
   return (
-    <section className="mx-5 mt-10 grid gap-8 border-t border-tea-border pt-9 pb-5 lg:mt-12" aria-label="About this tea" data-composed-entry={entry.productId}>
+    <section className="mx-5 mt-0 grid gap-8 border-t border-tea-border pt-9 pb-5 lg:mt-12" aria-label="About this tea" data-composed-entry={entry.productId}>
       {entry.paragraphs.map((paragraph, index) => (
         <Paragraph key={index} paragraph={paragraph} className="text-tea-text" openers={openers[index]} openId={open[index]} setOpen={setOpen(index)} />
       ))}
