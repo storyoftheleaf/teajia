@@ -14,7 +14,7 @@ import type { ShareArticle } from '../article/SharePanel';
  * computer, or when the menu refuses, the share sheet opens with the card,
  * Copy link, Save image and the rest.
  */
-export type ShareCard = Pick<ShareArticle, 'title' | 'kicker' | 'image' | 'line'> & {
+export type ShareCard = Pick<ShareArticle, 'title' | 'kicker' | 'image' | 'line' | 'plate'> & {
   subtitle?: string;
   /** Names the saved image. Defaults to the title. */
   slug?: string;
@@ -42,10 +42,10 @@ const slugOf = (card: ShareCard) =>
 
 function asArticle(card: ShareCard): ShareArticle {
   const slug = slugOf(card);
-  return { id: slug, slug, title: card.title, subtitle: card.subtitle, kicker: card.kicker, image: card.image, line: card.line };
+  return { id: slug, slug, title: card.title, subtitle: card.subtitle, kicker: card.kicker, image: card.image, line: card.line, plate: card.plate };
 }
 
-const keyOf = ({ card, url }: ShareTarget) => `${url}|${card.title}|${card.subtitle ?? ''}|${card.image ?? ''}|${card.line?.text ?? ''}`;
+const keyOf = ({ card, url }: ShareTarget) => `${url}|${card.title}|${card.subtitle ?? ''}|${card.image ?? ''}|${card.line?.text ?? ''}|${JSON.stringify(card.plate ?? '')}`;
 const cards = new Map<string, Blob | null>();
 const drawing = new Map<string, Promise<void>>();
 
