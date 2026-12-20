@@ -37,18 +37,31 @@ for (const width of [320, 390, 1280]) {
       if (product.image_url) {
         await expect(add).toHaveAccessibleName('Add your photo');
         const placement = await add.evaluate(button => ({
-          gallery: Boolean(button.closest('.alcove-gallery')),
+          strip: button.closest('.tea-product-strip__photos') ? 'folio' : button.closest('.alcove-gallery') ? 'gallery' : null,
           last: button.parentElement?.lastElementChild === button,
           thumbnails: button.parentElement?.querySelectorAll('img').length ?? 0,
-          width: button.clientWidth,
-          height: button.clientHeight,
+          // Measure the full hit box, including the folio’s one-sided divider.
+          width: (button as HTMLElement).offsetWidth,
+          height: (button as HTMLElement).offsetHeight,
         }));
-        // The tile closes the gallery's strip of small photos. A piece shows every
-        // photo there; a tea leads with its first, so a lone tea photo leaves the tile by itself.
-        expect(placement.gallery && placement.last).toBe(true);
-        expect(placement.thumbnails).toBe(product.additional_images.length + (product.type === 'Teaware' ? 1 : 0));
+        // A multi-photo tea keeps its lead thumbnail so readers can switch back.
+        // A single tea photo needs no selector. Teaware always shows the strip.
+        expect(placement.strip).toBe(width === 1280 && product.type !== 'Teaware' ? 'folio' : 'gallery');
+        expect(placement.last).toBe(true);
+        expect(placement.thumbnails).toBe(product.type === 'Teaware' || product.additional_images.length > 0
+          ? product.additional_images.length + 1 : 0);
         expect(placement.width).toBe(placement.height);
         expect(placement.width).toBeGreaterThanOrEqual(44);
+        if (product.id === 'photographed-tea') {
+          const lead = page.getByRole('group', { name: 'Product gallery' }).locator('img.alcove-thumb-img').first();
+          const strip = page.getByRole('group', { name: 'Photo thumbnails' });
+          for (const [number, src] of [[2, '/cake.jpg'], [1, '/leaf.jpg']] as const) {
+            const thumb = strip.getByRole('button', { name: `Show photo ${number} of 3` });
+            await thumb.click();
+            await expect(thumb).toHaveAttribute('aria-pressed', 'true');
+            await expect(lead).toHaveAttribute('src', src);
+          }
+        }
       } else {
         await expect(page.locator('.alcove-gallery')).toHaveCount(0);
         await expect(add).toHaveText('+ Add picture');

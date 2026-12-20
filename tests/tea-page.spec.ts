@@ -53,15 +53,20 @@ async function install(page: Page) {
   ] } }));
 }
 
+async function openFullTea(page: Page) {
+  await page.goto('/admin/stock?fold=-');
+  await page.getByRole('button', { name: 'Open Liu Bao editor' }).click();
+  await page.getByRole('button', { name: 'Deep', exact: true }).click();
+  await page.getByRole('button', { name: 'Everything else' }).click();
+}
+
 test.beforeEach(async ({ isMobile }) => {
   test.skip(isMobile, 'Opens the tea from the laptop ledger; the page itself is the same at every width');
 });
 
 test('the tea page reads in editing order and Next keeps the part you are on', async ({ page }, testInfo) => {
   await install(page);
-  await page.goto('/admin/stock');
-  await page.locator('tr[data-product-id="liu-bao"]').dispatchEvent('click', { metaKey: true });
-  await page.getByRole('toolbar', { name: 'Selection actions' }).getByRole('button', { name: 'Edit', exact: true }).click();
+  await openFullTea(page);
 
   const tea = page.getByTestId('tea-page');
   await expect(tea).toBeVisible();
@@ -114,9 +119,7 @@ test('a tea that kept its own older freight rate shows it read-only, with Clear 
   await page.route('**/api/products', r => r.fulfill({ json: [{ ...products[0], shipping_rate_per_kg: 6 }, products[1]] }));
   await page.route('**/api/rates', r => r.fulfill({ json: [{ currency: 'USD', rate_to_usd: 1 }, { currency: 'Yuan', rate_to_usd: 7 }] }));
   await page.route('**/api/accounts/acct', r => r.fulfill({ json: { id: 'acct', name: 'Test', slug: 'test', default_shipping_rate_per_kg: 70, default_shipping_rate_currency: 'Yuan' } }));
-  await page.goto('/admin/stock');
-  await page.locator('tr[data-product-id="liu-bao"]').dispatchEvent('click', { metaKey: true });
-  await page.getByRole('toolbar', { name: 'Selection actions' }).getByRole('button', { name: 'Edit', exact: true }).click();
+  await openFullTea(page);
   const tea = page.getByTestId('tea-page');
   // $6.00 a kilo is $0.006 a gram, and the line says it is the tea's own rate.
   await expect(tea.getByTestId('tea-shipping')).toHaveText('Arrives 4 Dec · $0.006/g shipping · its own rate');

@@ -45,6 +45,7 @@ async function mockApi(page: Page, hosting: Record<string, unknown>) {
     const request = route.request();
     const path = new URL(request.url()).pathname;
     asked.push(`${request.method()} ${path}`);
+    if (path === '/api/me/session-reflections') return route.fulfill({ json: { reflections: [] } });
     if (path === '/api/me/journey') return route.fulfill({ status: 403, json: { error: 'Account access denied' } });
     if (path === '/api/me/hosting') return route.fulfill({ json: hosting });
     if (path === '/api/me/record') return route.fulfill({ json: {

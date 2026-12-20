@@ -40,7 +40,9 @@ function GalleryPanel({ credential, galleryKey, setupId, identity }: {
     queryFn: ({ signal }) => sessionGalleryApi.list(credential, identity, signal),
     staleTime: 0, gcTime: 0, retry: false,
   });
-  const [openId, setOpenId] = useStepParam('photo');
+  const [openId, setPhoto] = useStepParam('photo');
+  // Photo steps stay on this recap. Carry its private link in history state only.
+  const setOpenId = (id: string | null) => setPhoto(id, { state: { afterSitCredential: credential } });
   const photoScope = [GUEST_BOOK_PHOTOS_QUERY, identity.accountId, identity.userId];
   // `gone` is a photograph just taken out: its picture is not asked for again (that answer is a 404).
   const refresh = (gone?: string) => Promise.all([

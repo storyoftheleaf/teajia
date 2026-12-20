@@ -25,7 +25,7 @@ test('five heading studies preserve the actual Stock records and work at phone a
     }
   }
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.getByRole('button', { name: 'Stock', exact: true }).click();
+  await page.getByTestId('stock-heading-study').getByRole('button', { name: 'Stock', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Stock ↑', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await page.goto('/admin/stock?headingStudy=4');
   // Study 4's contained button names the current grouping and order, 'Group · Order ↑'.

@@ -1,3 +1,4 @@
+import { CharacterTerms } from './alcove/CharacterTerms';
 import type { ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../../lib/api';
@@ -63,7 +64,7 @@ export function TeaCup({ item, onTaste, written, favourite, share, part }: {
     <div className="tea-cup" data-testid="tea-cup" data-part={part}>
       {showWords && <>
         <p className="tea-facts__label tea-cup__label">In the cup</p>
-        <p className="tea-cup__words">{words.map((word, index) => <span key={word}>{index > 0 && <span aria-hidden="true" className="tea-cup__dot"> · </span>}{word}</span>)}</p>
+        <CharacterTerms className="tea-cup__words" labels={words} />
       </>}
       {showActions && (
         <div className="tea-product-ribbon tea-cup__actions" role="group" aria-label="With this tea">

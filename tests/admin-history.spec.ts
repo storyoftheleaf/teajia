@@ -41,6 +41,7 @@ test('a Stock record opened from the list closes with browser back and reopens w
   // On the phone a tap on the name edits it in place rather than opening the record.
   test.skip(isMobile, 'desktop list opens the record from the name');
   await page.goto('/admin/stock');
+  await page.getByRole('button', { name: 'Expand Chen Family', exact: true }).click();
   await page.getByText(/Test Tea 01/).first().click();
   await expect(page).toHaveURL(/panel=test-product-1/);
 

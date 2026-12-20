@@ -145,7 +145,7 @@ export async function mockInventoryApi(page: Page) {
     await page.route(`**/api/${endpoint}**`, route => route.fulfill({
       status: 200,
       contentType: 'application/json',
-      body: JSON.stringify([]),
+      body: JSON.stringify(endpoint === 'compass/entries' ? { entries: [] } : []),
     }));
   }
 }

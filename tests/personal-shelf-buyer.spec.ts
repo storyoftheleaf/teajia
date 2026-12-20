@@ -44,7 +44,7 @@ async function fixtures(page: Page, shelfContributor = () => lin) {
           : [spring, autumn],
         ...(standalone ? {} : { contributor_slug: shelfContributor() }),
       } });
-    } else if (path.endsWith('/impressions')) {
+    } else if (path.endsWith('/impressions') || path.endsWith('/events')) {
       await route.fulfill({ json: [] });
     } else {
       await route.fulfill({ json: {} });
@@ -250,12 +250,12 @@ test('an anonymous buyer orders the exact seller pack through the standard cart'
   await page.screenshot({ path: testInfo.outputPath('seller-profile.png'), fullPage: true });
   await listing.click();
   await expect(page).toHaveURL(new RegExp(`\\?store=${store}$`));
-  await page.locator('button.alcove-order-btn:visible, button.alcove-dock-add:visible').first().click();
+  await page.getByRole('button', { name: 'Add to order', exact: true }).click();
   await page.getByRole('button', { name: /Added Autumn oolong, 50 g\. Open order/ }).click();
   const cart = page;
   await expect(cart.getByRole('heading', { name: 'Your order' })).toBeVisible();
   await expect(cart.getByText('Order from Lin Chen’s Tea Chest')).toBeVisible();
-  await expect(cart.getByText('50 g pack')).toBeVisible();
+  await expect(cart.getByRole('article', { name: autumn.name }).getByText('50 g pack')).toBeVisible();
   await expect(cart.getByRole('link', { name: autumn.name })).toHaveAttribute('href', exactPath);
   await expect(cart.getByRole('button', { name: 'A different weight' })).toHaveCount(0);
   await expect(cart.getByRole('button', { name: /One more pack/ })).toHaveCount(0);

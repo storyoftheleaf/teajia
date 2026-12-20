@@ -62,7 +62,10 @@ async function prepare(page: Page, state: State, { signedIn = true } = {}) {
           id, slug: ARTICLE.slug, title: ARTICLE.title, subtitle: null, cover_image_url: null,
           path: `/article/${ARTICLE.slug}`, is_public: false,
         })),
-        shop_teas: state.shopTeas.map(id => ({ id, name: 'Old Tree Red', type: 'Red', image_url: null, path: '/shop/product/old-tree-red' })),
+        shop_teas: state.shopTeas.map(id => ({
+          id, name: id === 'tea-red' ? 'Old Tree Red' : 'Mountain Green', type: id === 'tea-red' ? 'Red' : 'Green',
+          image_url: null, path: id === 'tea-red' ? '/shop/product/old-tree-red' : '/shop/product/mountain-green',
+        })),
         chest_teas: CHEST.filter(tea => state.chest[tea.id]).map(tea => ({ ...tea, image_url: null, path: '/account/cellar' })),
       } });
     }
@@ -86,8 +89,20 @@ async function prepare(page: Page, state: State, { signedIn = true } = {}) {
       })) } });
     }
     if (pathname === '/api/me/shelf') return route.fulfill({ json: { enabled: false, slug: null, title: null, whatsapp: null } });
-    if (pathname === '/api/user/favorites') {
-      if (method === 'PUT') state.shopTeas = (request.postDataJSON() as { favorites: string[] }).favorites;
+    if (method === 'DELETE' && pathname === '/api/me/favourites/shop-teas/tea-red') {
+      state.shopTeas = state.shopTeas.filter(id => id !== 'tea-red');
+      return route.fulfill({ json: { kept: false } });
+    }
+    const favorite = pathname.match(/^\/api\/user\/favorites\/([^/]+)$/);
+    if (method === 'PUT' && favorite) {
+      const { saved } = request.postDataJSON();
+      const ids = new Set(state.shopTeas);
+      if (saved) ids.add(favorite[1]);
+      else ids.delete(favorite[1]);
+      state.shopTeas = [...ids];
+      return route.fulfill({ json: { ok: true } });
+    }
+    if (method === 'GET' && pathname === '/api/user/favorites') {
       return route.fulfill({ json: { favorites: state.shopTeas } });
     }
     return route.fulfill({ json: {} });
@@ -132,9 +147,10 @@ test.describe('favourites, open', () => {
     await prepare(page, state);
     await page.goto('/account/favourites');
     const shop = page.getByRole('region', { name: 'Teas at the shop' });
-    await shop.getByRole('button', { name: 'Take Old Tree Red off' }).first().click();
-    await expect.poll(() => state.shopTeas.length < 2, { timeout: 5000 }).toBe(true);
-    expect(state.shopTeas).not.toContain('tea-red');
+    await shop.getByRole('button', { name: 'Take Old Tree Red off' }).click();
+    await expect.poll(() => state.shopTeas).toEqual(['tea-other']);
+    await expect(shop.getByRole('link', { name: /Old Tree Red/ })).toHaveCount(0);
+    await expect(shop.getByRole('link', { name: /Mountain Green/ })).toBeVisible();
   });
 
   test('an article is kept on its page and taken off from Favourites', async ({ page }) => {

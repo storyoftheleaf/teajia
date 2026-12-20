@@ -6119,7 +6119,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   color: var(--tea-text);
   text-wrap: balance;
 }
-.tea-cup__dot { color: var(--tea-gold); font-style: normal; }
+.tea-cup__words .alcove-character-dot { color: var(--tea-gold); font-style: normal; }
 .tea-cup__label { margin: 0; }
 /* The pair closing the box sits on the cup's hairline, full width, no rule under it. */
 .tea-cup .tea-cup__actions { justify-self: stretch; margin: 0; border-block-end: 0; }

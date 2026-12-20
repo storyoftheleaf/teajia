@@ -9,11 +9,21 @@ const views = [
 ];
 const base = { tea: true, type: '', types: ['Oolong'], supplier: '', suppliers: ['HangJia'], view: 'default-all', views, tasting: '' };
 const noop = () => {};
-const render = (overrides: Partial<typeof base>, onClearAll?: () => void) => renderToStaticMarkup(
+const render = (overrides: Partial<typeof base> & { placeSwitch?: boolean }, onClearAll?: () => void) => renderToStaticMarkup(
   <StockBrowseBar {...base} {...overrides} onType={noop} onSupplier={noop} onView={noop} onTasting={noop} onClearAll={onClearAll} />,
 );
 
 describe('stock filters say what they are hiding', () => {
+  it('keeps saved selling views when the path buttons replace built-in choices', () => {
+    const html = render({ placeSwitch: true, views: [
+      ...views,
+      { value: 'default-forsale', label: 'Shop stock', filter: 'Working' },
+      { value: 'custom-legacy-selling', label: 'My selling list', filter: 'ForSale' },
+    ] });
+    expect(html).not.toContain('default-forsale');
+    expect(html).toContain('My selling list');
+  });
+
   it('names every narrowing choice in plain words', () => {
     expect(activeStockChoices({ ...base, view: 'default-samples', supplier: 'HangJia', type: 'Oolong', tasting: 'Untasted' }))
       .toEqual(['Stock: Samples', 'Type: Oolong', 'Supplier: HangJia', 'Tasting: To taste']);

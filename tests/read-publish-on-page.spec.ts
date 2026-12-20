@@ -121,11 +121,11 @@ test('the index marks a story taken down as a draft for the owner and drops it f
   await visitor.close();
 });
 
-test('a failed read of the stored states leaves every live story live', async ({ page }) => {
+test('a failed publication lookup hides a potentially withdrawn story', async ({ page }) => {
   await page.route(/\/api\/public\/read\/publish-state$/, (route) => route.fulfill({ status: 503, body: 'down' }));
   await page.goto('/read/porcelain-and-tea', { waitUntil: 'domcontentloaded' });
-  await expect(page).toHaveTitle(/Porcelain and Tea · Teajia$/);
-  await expect(page.getByText('Page not found', { exact: true })).toHaveCount(0);
+  await expect(page).toHaveTitle(/Article not found · Teajia$/);
+  await expect(page.getByRole('heading', { name: 'Porcelain and Tea' })).toHaveCount(0);
 });
 
 test('a visitor and a curator never see the button', async ({ page }) => {

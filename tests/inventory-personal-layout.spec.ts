@@ -26,12 +26,10 @@ test('inventory purpose labels fit at tablet and desktop widths', async ({ page 
   await page.route('**/api/batches**', route => route.fulfill({ json: [] }));
   await page.goto('/admin/stock');
 
-  // The purposes are choices in the Show teas select since the 2026-10-27
-  // header, one of four labelled choices in this row; each must fit its box.
-  const row = page.getByTestId('inventory-purpose-row');
-  const personal = row.getByRole('combobox', { name: 'Show teas' });
-  await expect(personal.locator('option', { hasText: /^Personal$/ })).toHaveCount(1, { timeout: 15_000 });
-  await personal.selectOption({ label: 'Personal' });
+  const row = page.getByTestId('stock-path-words');
+  const personal = row.getByRole('button', { name: 'Private', exact: true });
+  await personal.click();
+  await expect(personal).toHaveAttribute('aria-pressed', 'true');
   for (const width of [768, 1440]) {
     await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
     await expect(personal).toBeVisible();
@@ -44,7 +42,7 @@ test('inventory purpose labels fit at tablet and desktop widths', async ({ page 
     await page.evaluate(() => document.fonts.ready);
     await expect.poll(
       () => personal.evaluate(element => element.scrollWidth - element.clientWidth),
-      { message: `Personal fits its box at ${width}px`, timeout: 5_000 },
+      { message: `Private fits its box at ${width}px`, timeout: 5_000 },
     ).toBeLessThanOrEqual(0);
     await page.screenshot({ path: testInfo.outputPath(`inventory-purpose-${width}.png`), fullPage: false });
   }

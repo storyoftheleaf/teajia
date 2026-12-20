@@ -62,6 +62,7 @@ async function mock(page: Page) {
     if (path === '/api/events/sbx-kyoto-tasting-fixture/tea-menu') return route.fulfill({ json: [] });
     if (path === '/api/products/public/product-1') return route.fulfill({ json: product });
     if (path === '/api/products/public') return route.fulfill({ json: [product] });
+    if (path === '/api/products/product-1/events') return route.fulfill({ json: [] });
     if (path.endsWith('/impressions') || path === '/api/tasting-journal') return route.fulfill({ json: [] });
     if (path === '/api/products/public/product-1/selected-by') return route.fulfill({ json: { selected_by: [
       { slug: 'kenji-tanaka', display_name: 'Kenji Tanaka', business_name: 'Tanaka Tea House', why: 'Soft enough for a first guest, deep enough for the last.' },

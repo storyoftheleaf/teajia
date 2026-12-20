@@ -29,6 +29,8 @@ test('event sign-in uses the shared page and returns to the unfinished RSVP', as
   ].join('.');
   await page.route('**/api/auth/login', route => route.fulfill({ json: { token } }));
   await page.route('**/api/auth/me', route => route.fulfill({ json: { name: 'Signed-in Reader', email: 'reader@example.com', role: 'user' } }));
+  await expect(page.getByLabel('Email address')).toBeVisible();
+  await page.getByRole('button', { name: 'Use password instead' }).click();
   await page.getByLabel('Email or Username').fill('reader@example.com');
   await page.getByRole('textbox', { name: 'Password', exact: true }).fill('password123');
   await page.getByRole('button', { name: /^Sign in$/i }).click();
