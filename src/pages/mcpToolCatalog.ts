@@ -151,7 +151,7 @@ export const SHOP_TOOL_GROUPS: readonly ToolGroup[] = [
   {
     title: 'Writing',
     copy: 'Draft and publish articles, including one written from a session.',
-    tools: ['list_articles', 'get_article', 'create_article_draft', 'update_article_draft', 'draft_article_from_event', 'set_article_published'],
+    tools: ['list_articles', 'get_article', 'list_wisdom_article_uses', 'create_article_draft', 'update_article_draft', 'draft_article_from_event', 'set_article_published'],
   },
   {
     title: 'The shop itself',

@@ -55,3 +55,22 @@ The AR Create build chat owns the placement and wording of the transcript-reader
 action, source-identity availability, opening behavior and its local screen proof.
 Its existing integrator owns installed app activation. This contract supplies a
 working destination; it does not claim that AR Create's reader action is live.
+
+
+## Wisdom references on an article offer
+
+An AR Create article offer can carry explicit citations to reviewed Tea Wisdom
+claims. AR Create sends the claim ID, the revision used, and the index of the
+submitted prose block through the existing `create_article_draft` preview and
+confirmation. Teajia checks that the revision is known and public, adjusts
+the block index for the generated cover, and saves the citations and source
+trace with the draft. From the article editor, the existing claim history
+shows whether a cited revision now needs review.
+
+The owner-scoped `list_wisdom_article_uses` connector read returns article
+titles, publication states, and revision references for the requested claims.
+Run `npm run tea-reference:claims:impact -- <claimId> --include-articles`
+to include those references in the private Atelier report. This uses the
+existing authenticated connector configuration.
+The review artifact can open an exact claim within a review run using
+`#claim=<encoded claim id>` when the host passes the URL fragment to it.

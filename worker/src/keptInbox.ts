@@ -174,15 +174,21 @@ export async function markKeptTaken(db: D1Database, userId: string, keptId: stri
   return Number(result.meta?.changes ?? 0) > 0;
 }
 
-/** Remember that a piece on Teajia came from an AR Create source. */
-export async function recordArHandoff(
+/** Prepare the source trace so a draft can save it with the receiving record. */
+export function insertArHandoff(
   db: D1Database,
   owner: { accountId: string; userId: string },
   piece: { kind: string; id: string },
   source: { id: string; hash: string | null },
-): Promise<void> {
-  await db.prepare(
+): D1PreparedStatement {
+  return db.prepare(
     `INSERT INTO ar_handoffs (id, account_id, user_id, teajia_kind, teajia_id, ar_source_id, ar_source_hash)
      VALUES (?, ?, ?, ?, ?, ?, ?)`,
-  ).bind(`arh_${crypto.randomUUID()}`, owner.accountId, owner.userId, piece.kind, piece.id, source.id, source.hash).run();
+  ).bind(`arh_${crypto.randomUUID()}`, owner.accountId, owner.userId, piece.kind, piece.id, source.id, source.hash);
+}
+
+export async function recordArHandoff(
+  ...args: Parameters<typeof insertArHandoff>
+): Promise<void> {
+  await insertArHandoff(...args).run();
 }

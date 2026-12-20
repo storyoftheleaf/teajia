@@ -60,6 +60,8 @@ describe('the module contract', () => {
     for (const read of ['list_articles', 'get_article', 'list_sample_sets', 'list_samples', 'get_sample']) {
       expect(scopeOf(read)).toBe('inventory:read');
     }
+    // Draft citation links follow the same owner-tier publishing boundary.
+    expect(scopeOf('list_wisdom_article_uses')).toBe('catalog:write');
     // Publishing happens under Adrian's byline, so it is owner-tier.
     for (const write of ['create_article_draft', 'update_article_draft', 'set_article_published', 'draft_article_from_event']) {
       expect(scopeOf(write)).toBe('catalog:write');
@@ -82,6 +84,31 @@ describe('article writes name their account', () => {
     expect(row.status).toBe('draft');
     // Author is the acting user, as the admin event-draft route also stamps it.
     expect(row.author_id).toBe('usr_adrian');
+  });
+
+  it('previews and saves AR Create Wisdom citations with their body block after the cover', async () => {
+    const use = { block_index: 0, claim_id: 'menghai-county:mengsong-naka', rev_used: 1, use_kind: 'prose' };
+    const args = { title: 'Naka Field Notes', body: [{ type: 'paragraph', text: 'Naka is in Mengsong.' }],
+      ar_source_id: 'source-naka', wisdom_claim_uses: [use] };
+    const preview = await tools.create_article_draft(env, auth, args);
+    expect(preview.preview.wisdom_claim_uses).toEqual([use]);
+    const confirmed = await tools.create_article_draft(env, auth, { confirm: preview.confirmation_token, wisdom_claim_uses: [] });
+    const result = db.prepare('SELECT account_id, block_index, claim_id, rev_used, use_kind FROM article_wisdom_claim_uses WHERE article_id = ?')
+      .bind(confirmed.article.id).first();
+    expect(result).toEqual({ ...use, account_id: ACCOUNT, block_index: 1 });
+    const owner = await tools.list_wisdom_article_uses(env, auth, { claim_ids: [use.claim_id] });
+    expect(owner.articles).toEqual([{ id: confirmed.article.id, title: args.title, status: 'draft', claim_uses: [{ ...use, block_index: 1 }] }]);
+    const other = await tools.list_wisdom_article_uses(env, otherShop, { claim_ids: [use.claim_id] });
+    expect(other.articles).toEqual([]);
+  });
+
+  it('refuses an unknown Wisdom claim revision before offering an approval ticket', async () => {
+    const result = await tools.create_article_draft(env, auth, {
+      title: 'Naka', body: [{ type: 'paragraph', text: 'Naka is in Mengsong.' }],
+      wisdom_claim_uses: [{ block_index: 0, claim_id: 'menghai-county:mengsong-naka', rev_used: 999, use_kind: 'prose' }],
+    });
+    expect(result).toEqual(expect.objectContaining({ error: 'unavailable_wisdom_claim' }));
+    expect(result.confirmation_token).toBeUndefined();
   });
 
   it('composes a cover from the title so the piece has one everywhere', async () => {
