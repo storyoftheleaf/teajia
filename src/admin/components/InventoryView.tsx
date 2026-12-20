@@ -8,6 +8,8 @@ import { StockBrowseBar, type StockBrowseProps } from './inventory/stock/StockBr
 import { PhoneTeaTools, phoneCardStudy } from './inventory/stock/PhoneTeaTools';
 import { SupplierActionsMenu } from './inventory/stock/SupplierActionsMenu';
 import { StockCardSections, useStockLayout, useStockGroupFolds } from './inventory/stock/StockCardSections';
+import { StockDeskTop } from './inventory/stock/StockDeskTop';
+import { StockDraftsRow } from './inventory/stock/StockDraftsRow';
 import { AssignSupplierButton, StockGroupFlags, StockGroupSwitch, StockPlaceSwitch, inStockPlace, readStockPlace, useStockRowEditing, ROOMS_MIN_WIDTH, colsBesideRail, yearUnderName, photoBesideName, useStockRooms, RoomShelfTools } from './inventory/stock/StockRowEditing';
 import { StockViewOptions } from './inventory/stock/StockViewOptions';
 import { UnknownSupplierSheet } from './inventory/stock/UnknownSupplierSheet';
@@ -2152,8 +2154,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   const draftsView = { ...activeDefaultViews[0], id: 'stock-drafts', name: 'Drafts', filterType: 'Drafts' };
   const stockViews = canReviewDrafts ? [categoryViews[0] ?? activeDefaultViews[0], draftsView, ...categoryViews.slice(1)] : categoryViews;
   const selectedStockViewId = draftMode ? draftsView.id : activeViewId;
-  const categoryDrafts = draftMode ? localProducts.filter(product => product.status === 'Draft' && (product.type === 'Teaware') === (inventoryCategory === 'teaware')) : [];
-  const readyDraftCount = categoryDrafts.filter(product => isInventoryDraftReady(product, effectiveIncomingByProductId[product.id])).length;
+  const categoryDrafts = localProducts.filter(product => product.status === 'Draft' && (product.type === 'Teaware') === (inventoryCategory === 'teaware'));
+  const readyDrafts = categoryDrafts.filter(product => isInventoryDraftReady(product, effectiveIncomingByProductId[product.id]));
   const stockViewLabel = (view: typeof stockViews[number]) => view.filterType === 'All' ? (inventoryCategory === 'tea' ? 'All teas' : 'All teaware') : view.filterType === 'Working' ? 'Shop stock' : view.name || VIEW_FILTER_LABELS[view.filterType] || view.filterType;
   const selectStockView = (view: typeof stockViews[number]) => {
     setGlossaryMode(false);
@@ -2219,70 +2221,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     setShowOptions(false);
   };
 
-  const unifiedHeaderRows = (
-          <div className="bg-tea-bg">
-            {/* Tier 1: corpus, find, scope, actions */}
-            <div
-              data-testid="inventory-primary-row"
-              data-inventory-header-row
-              className={`static flex ${phoneList ? 'h-11' : 'h-[52px]'} w-full max-w-full items-center gap-1 md:gap-4 px-3 md:px-4 whitespace-nowrap overflow-visible`}
-            >
-              {/* Back and Forward sit on this row (2026-11-29), so adminHistory.ts keeps the shell's row off Stock. */}
-              <AdminHistoryArrows size={phoneList ? 22 : 18} />
-              {!phoneList && <StockPlaceSwitch placement="path" />}
-              {!rooms.rail && <div className="flex items-end gap-2 md:gap-4 shrink-0">
-                <button type="button" aria-pressed={inventoryCategory === 'tea'} onClick={() => onCategoryChange?.('tea')} className={corpusBtn(inventoryCategory === 'tea')}>Tea</button>
-                <button type="button" aria-pressed={inventoryCategory === 'teaware'} onClick={() => onCategoryChange?.('teaware')} className={corpusBtn(inventoryCategory === 'teaware')}>Wares</button>
-              </div>}
-              {mobileSearchExpanded && !phoneList ? (
-                <div className="relative flex flex-1 min-w-0 items-center gap-2">
-                  <Search size={15} className="shrink-0 text-tea-text-sec" aria-hidden="true" />
-                  {/* iOS zooms the page in when a focused field is under 16px
-                      and never zooms back out, so the field is 16px on a phone
-                      and returns to the header's 12px mono from md up. */}
-                  <input
-                    ref={mobileSearchInputRef}
-                    value={searchQuery}
-                    onChange={(event) => onSearchQueryChange?.(event.target.value)}
-                    onKeyDown={(event) => { if (event.key === 'Escape' || event.key === 'Enter') { setMobileSearchExpanded(false); requestAnimationFrame(() => mobileSearchTriggerRef.current?.focus()); } }}
-                    aria-label={inventoryCategory === 'tea' ? 'Search tea or source' : 'Search teaware'}
-                    placeholder={inventoryCategory === 'tea' ? 'Search tea or source…' : 'Search teaware…'}
-                    className="min-w-0 flex-1 bg-transparent font-mono text-ui-16 md:text-ui-12 not-italic text-tea-text outline-none placeholder:text-tea-text-dim"
-                  />
-                  <button type="button" onClick={() => { setMobileSearchExpanded(false); requestAnimationFrame(() => mobileSearchTriggerRef.current?.focus()); }} aria-label="Close inventory search" className="tap-target text-tea-text-sec hover:text-tea-text"><XIcon size={15} /></button>
-                  <SourceSuggestions sources={matchingVendorSuggestions} onPick={name => { onSearchQueryChange?.(''); setMobileSearchExpanded(false); setFilter('vendor', name); }} />
-                </div>
-              ) : (
-                <>
-                  {/* desktop persistent search field ( !hidden beats .tap-target's display ) */}
-                  <button ref={isMobile ? undefined : mobileSearchTriggerRef} type="button" onClick={() => setMobileSearchExpanded(true)} aria-label="Search inventory" className="tap-target !hidden md:!flex flex-1 min-w-0 items-center gap-2 border-b border-tea-border py-1.5 text-tea-text-dim hover:text-tea-text-sec"><Search size={15} className="shrink-0" /><span className="font-mono text-ui-12">Search…</span></button>
-
-                  <div className="ml-auto flex items-center gap-1 md:gap-3">
-                    <TeaChestStockSwitch shopName={activeAccountName} />
-                    <span className="hidden text-tea-border md:inline" aria-hidden="true">·</span>
-                    {/* One chip per filter, each naming its kind and clearing
-                        only itself. A wisdom chip is also the way back to the
-                        entry that filtered the list. The whole group shrinks
-                        before the row does, so the labels truncate rather than
-                        pushing the actions off a 390px screen.
-
-                        A chip has a floor it cannot shrink past: its kind, which
-                        must not truncate or it stops saying what it is, and a
-                        44px clear. That floor is about 100px, so three of them
-                        is 300px of a 390px header, and the header also carries
-                        two corpus words, the account, the currency and three
-                        44px actions. Three chips simply cannot be seated on a
-                        phone, and until the setters were fixed above, three
-                        filters at once was not reachable, so nothing had ever
-                        had to seat them.
-
-                        So below lg a second filter folds the group into one
-                        control that says how many there are and opens them. Each
-                        one still names its kind, still clears only itself, and a
-                        wisdom filter still carries its way back. A single filter
-                        is never folded: one chip fits, and a chip that names
-                        itself beats a chip that says "1 filter". */}
-                    {(() => {
+  const contextChipGroup = (() => {
                       if (contextChips.length === 0) return null;
                       const chipBody = (chip: typeof contextChips[number]) => (
                         <>
@@ -2346,7 +2285,122 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                           )}
                         </>
                       );
-                    })()}
+  })();
+  // With the supplier side bar, the filters are the list's own first row (Adrian, 2026-12-20), and Drafts is a chip at its end.
+  const deskBrowseBar = <StockBrowseBar {...stockBrowse} placeSwitch>
+    <StockGroupSwitch placement="bar" value={inventoryGroupBy || 'vendor'} onChange={setInventoryGroupBy} />
+    {rooms.rail && canReviewDrafts && <button type="button" className="stock-drafts-chip" aria-pressed={draftMode} onClick={() => setSearchParams(current => withParam(withParam(current, 'view', draftMode ? null : 'drafts'), 'triage', null))}>Drafts <span>{categoryDrafts.length}</span></button>}
+    {adjustSheet}
+  </StockBrowseBar>;
+  const deskMoreItems = <>
+          {rooms.rail && <div className="px-3 py-2"><TeaChestStockSwitch shopName={activeAccountName} /></div>}
+          {rooms.rail && <button type="button" onClick={() => { setShowOptions(false); setShowAdjust(true); }} className="px-3 py-2 text-left text-ui-12 text-tea-text-sec hover:bg-tea-bg flex items-center gap-2"><SlidersHorizontal size={15} aria-hidden="true" />View options</button>}
+          {deleteStockViewAction}
+          <button type="button" onClick={openIncoming} className="px-3 py-2 text-left text-ui-12 text-tea-text-sec hover:bg-tea-bg flex items-center gap-2"><Layers size={15} aria-hidden="true" />Incoming</button>
+          <button type="button" onClick={() => { setShowOptions(false); navigate('/account/journal'); }} className="px-3 py-2 text-left text-ui-12 text-tea-text-sec hover:bg-tea-bg flex items-center gap-2"><BookOpen size={15} aria-hidden="true" />Tasting library</button>
+          <button onClick={() => { setGlossaryMode(!glossaryMode); setShowOptions(false); }} aria-pressed={glossaryMode} className={`px-3 py-2 text-left text-ui-11 hover:bg-tea-bg flex items-center gap-2 transition-colors ${glossaryMode ? 'text-tea-gold' : 'text-tea-text-sec hover:text-tea-text'}`}>
+              <BookOpen size={13} /> Glossary view
+          </button>
+          <div className="h-px bg-tea-border"></div>
+          <button
+              onClick={() => { setFilterType(filterType === 'Pending' ? 'All' : 'Pending'); setShowOptions(false); }}
+              className={`px-3 py-2 text-left text-ui-11 flex items-center gap-2 hover:bg-tea-bg transition-colors ${filterType === 'Pending' ? 'text-tea-gold' : 'text-tea-text-sec'}`}
+          >
+              <Sparkles size={13} />
+              Pending AI
+              {pendingCount > 0 && (
+                  <span className="ml-auto bg-tea-gold/20 text-tea-gold text-ui-9 font-bold px-1.5 py-0.5 rounded-full">{pendingCount}</span>
+              )}
+          </button>
+          <div className="h-px bg-tea-border"></div>
+          <button onClick={() => { onImportClick(); setShowOptions(false); }} className="px-3 py-2 text-left text-ui-11 text-tea-text-sec hover:text-tea-text hover:bg-tea-bg flex items-center gap-2 transition-colors">
+              <FileSpreadsheet size={13} /> Import CSV
+          </button>
+          <button onClick={() => { navigate('/admin/intake'); setShowOptions(false); }} className="px-3 py-2 text-left text-ui-11 text-tea-text-sec hover:text-tea-text hover:bg-tea-bg flex items-center gap-2 transition-colors">
+              <Layers size={13} /> Bulk intake
+          </button>
+          <button onClick={() => { handleExport(); setShowOptions(false); }} className="px-3 py-2 text-left text-ui-11 text-tea-text-sec hover:text-tea-text hover:bg-tea-bg flex items-center gap-2 transition-colors">
+              <Download size={13} /> Export CSV
+          </button>
+          <button
+              onClick={() => { setShowEnrichConfirm(true); setShowOptions(false); }}
+              disabled={isEnriching}
+              className="px-3 py-2 text-left text-ui-11 text-tea-text-sec hover:text-tea-text hover:bg-tea-bg flex items-center gap-2 transition-colors disabled:opacity-50"
+          >
+              {isEnriching ? <Loader2 size={13} className="animate-spin" /> : <Sparkles size={13} />}
+              Enrich Wisdom
+          </button>
+          <div className="h-px bg-tea-border"></div>
+          <button onClick={() => { setShowMaintenanceModal(true); setShowOptions(false); }} className="px-3 py-2 text-left text-ui-11 text-tea-text-sec hover:text-tea-text hover:bg-tea-bg flex items-center gap-2 transition-colors">
+              <AlertTriangle size={13} /> Maintenance
+          </button>
+  </>;
+  const unifiedHeaderRows = (
+          <div className="bg-tea-bg">
+            {/* Tier 1: corpus, find, scope, actions */}
+            {rooms.rail ? <StockDeskTop search={{ value: searchQuery, onChange: value => onSearchQueryChange?.(value), label: inventoryCategory === 'tea' ? 'Search tea or source' : 'Search teaware', inputRef: mobileSearchInputRef, extra: <SourceSuggestions sources={matchingVendorSuggestions} onPick={name => { onSearchQueryChange?.(''); setFilter('vendor', name); }} /> }}
+              onAdd={onAddClick} onSale={() => setInvoiceFromInventoryOpen(true)} more={{ open: showOptions, onOpenChange: setShowOptions, items: deskMoreItems }}
+              tabs={<StockPlaceSwitch placement="tabs" products={tableProducts} allLabel={inventoryCategory === 'teaware' ? 'All wares' : 'All teas'} />} trail={contextChipGroup} /> : <div
+              data-testid="inventory-primary-row"
+              data-inventory-header-row
+              className={`static flex ${phoneList ? 'h-11' : 'h-[52px]'} w-full max-w-full items-center gap-1 md:gap-4 px-3 md:px-4 whitespace-nowrap overflow-visible`}
+            >
+              {/* Back and Forward sit on this row (2026-11-29), so adminHistory.ts keeps the shell's row off Stock. */}
+              <AdminHistoryArrows size={phoneList ? 22 : 18} />
+              {!phoneList && <StockPlaceSwitch placement="path" />}
+              {!rooms.rail && <div className="flex items-end gap-2 md:gap-4 shrink-0">
+                <button type="button" aria-pressed={inventoryCategory === 'tea'} onClick={() => onCategoryChange?.('tea')} className={corpusBtn(inventoryCategory === 'tea')}>Tea</button>
+                <button type="button" aria-pressed={inventoryCategory === 'teaware'} onClick={() => onCategoryChange?.('teaware')} className={corpusBtn(inventoryCategory === 'teaware')}>Wares</button>
+              </div>}
+              {mobileSearchExpanded && !phoneList ? (
+                <div className="relative flex flex-1 min-w-0 items-center gap-2">
+                  <Search size={15} className="shrink-0 text-tea-text-sec" aria-hidden="true" />
+                  {/* iOS zooms the page in when a focused field is under 16px
+                      and never zooms back out, so the field is 16px on a phone
+                      and returns to the header's 12px mono from md up. */}
+                  <input
+                    ref={mobileSearchInputRef}
+                    value={searchQuery}
+                    onChange={(event) => onSearchQueryChange?.(event.target.value)}
+                    onKeyDown={(event) => { if (event.key === 'Escape' || event.key === 'Enter') { setMobileSearchExpanded(false); requestAnimationFrame(() => mobileSearchTriggerRef.current?.focus()); } }}
+                    aria-label={inventoryCategory === 'tea' ? 'Search tea or source' : 'Search teaware'}
+                    placeholder={inventoryCategory === 'tea' ? 'Search tea or source…' : 'Search teaware…'}
+                    className="min-w-0 flex-1 bg-transparent font-mono text-ui-16 md:text-ui-12 not-italic text-tea-text outline-none placeholder:text-tea-text-dim"
+                  />
+                  <button type="button" onClick={() => { setMobileSearchExpanded(false); requestAnimationFrame(() => mobileSearchTriggerRef.current?.focus()); }} aria-label="Close inventory search" className="tap-target text-tea-text-sec hover:text-tea-text"><XIcon size={15} /></button>
+                  <SourceSuggestions sources={matchingVendorSuggestions} onPick={name => { onSearchQueryChange?.(''); setMobileSearchExpanded(false); setFilter('vendor', name); }} />
+                </div>
+              ) : (
+                <>
+                  {/* desktop persistent search field ( !hidden beats .tap-target's display ) */}
+                  <button ref={isMobile ? undefined : mobileSearchTriggerRef} type="button" onClick={() => setMobileSearchExpanded(true)} aria-label="Search inventory" className="tap-target !hidden md:!flex flex-1 min-w-0 items-center gap-2 border-b border-tea-border py-1.5 text-tea-text-dim hover:text-tea-text-sec"><Search size={15} className="shrink-0" /><span className="font-mono text-ui-12">Search…</span></button>
+
+                  <div className="ml-auto flex items-center gap-1 md:gap-3">
+                    <TeaChestStockSwitch shopName={activeAccountName} />
+                    <span className="hidden text-tea-border md:inline" aria-hidden="true">·</span>
+                    {/* One chip per filter, each naming its kind and clearing
+                        only itself. A wisdom chip is also the way back to the
+                        entry that filtered the list. The whole group shrinks
+                        before the row does, so the labels truncate rather than
+                        pushing the actions off a 390px screen.
+
+                        A chip has a floor it cannot shrink past: its kind, which
+                        must not truncate or it stops saying what it is, and a
+                        44px clear. That floor is about 100px, so three of them
+                        is 300px of a 390px header, and the header also carries
+                        two corpus words, the account, the currency and three
+                        44px actions. Three chips simply cannot be seated on a
+                        phone, and until the setters were fixed above, three
+                        filters at once was not reachable, so nothing had ever
+                        had to seat them.
+
+                        So below lg a second filter folds the group into one
+                        control that says how many there are and opens them. Each
+                        one still names its kind, still clears only itself, and a
+                        wisdom filter still carries its way back. A single filter
+                        is never folded: one chip fits, and a chip that names
+                        itself beats a chip that says "1 filter". */}
+                    {contextChipGroup}
 
 
                     {/* find, mobile icon (desktop uses the field above; md:!hidden beats .tap-target) */}
@@ -2373,7 +2427,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                   </div>
                 </>
               )}
-            </div>
+            </div>}
 
             {/* Tier 2, lens rail + shape controls */}
             {(() => {
@@ -2394,10 +2448,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
               /><div className="heading-study-options-host">{adjustMenu}</div></>;
               return (<>
                 {phoneList ? <StockBrowseBar {...stockBrowse} phone={{ onView: () => setShowAdjust(true), search: { value: searchQuery, onChange: value => onSearchQueryChange?.(value), label: inventoryCategory === 'tea' ? 'Search stock' : 'Search teaware',
-                  extra: <SourceSuggestions sources={matchingVendorSuggestions} onPick={name => { onSearchQueryChange?.(''); setFilter('vendor', name); }} /> } }}><PhoneGroupSwitch value={phoneGroupBy} onChange={setPhoneGroupBy} />{adjustSheet}</StockBrowseBar> : <StockBrowseBar {...stockBrowse} placeSwitch>
-                  {!phoneList && <StockGroupSwitch placement="bar" value={inventoryGroupBy || 'vendor'} onChange={setInventoryGroupBy} />}
-                  {adjustSheet}
-                </StockBrowseBar>}
+                  extra: <SourceSuggestions sources={matchingVendorSuggestions} onPick={name => { onSearchQueryChange?.(''); setFilter('vendor', name); }} /> } }}><PhoneGroupSwitch value={phoneGroupBy} onChange={setPhoneGroupBy} />{adjustSheet}</StockBrowseBar> : !rooms.rail && deskBrowseBar}
                 {!phoneList && <StockPlaceSwitch placement="line" />}
                 {!phoneList && <StockGroupSwitch placement="line" value={inventoryGroupBy || 'vendor'} onChange={setInventoryGroupBy} />}</>
               );
@@ -2412,7 +2463,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     >
       {/* Inventory options menu shared by the unified header at every width. */}
       <div>
-            {showOptions && !isMobile && (
+            {showOptions && !isMobile && !rooms.rail && (
               <>
               <div className="fixed inset-0 z-40" onClick={() => setShowOptions(false)} onKeyDown={(e) => { if (e.key === 'Escape') setShowOptions(false); }} />
               <div
@@ -2422,45 +2473,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                 tabIndex={-1}
                 ref={(el) => el?.focus()}
               >
-                  {deleteStockViewAction}
-                  <button type="button" onClick={openIncoming} className="px-3 py-2 text-left text-ui-12 text-tea-text-sec hover:bg-tea-bg flex items-center gap-2"><Layers size={15} aria-hidden="true" />Incoming</button>
-                  <button type="button" onClick={() => { setShowOptions(false); navigate('/account/journal'); }} className="px-3 py-2 text-left text-ui-12 text-tea-text-sec hover:bg-tea-bg flex items-center gap-2"><BookOpen size={15} aria-hidden="true" />Tasting library</button>
-                  <button onClick={() => { setGlossaryMode(!glossaryMode); setShowOptions(false); }} aria-pressed={glossaryMode} className={`px-3 py-2 text-left text-ui-11 hover:bg-tea-bg flex items-center gap-2 transition-colors ${glossaryMode ? 'text-tea-gold' : 'text-tea-text-sec hover:text-tea-text'}`}>
-                      <BookOpen size={13} /> Glossary view
-                  </button>
-                  <div className="h-px bg-tea-border"></div>
-                  <button
-                      onClick={() => { setFilterType(filterType === 'Pending' ? 'All' : 'Pending'); setShowOptions(false); }}
-                      className={`px-3 py-2 text-left text-ui-11 flex items-center gap-2 hover:bg-tea-bg transition-colors ${filterType === 'Pending' ? 'text-tea-gold' : 'text-tea-text-sec'}`}
-                  >
-                      <Sparkles size={13} />
-                      Pending AI
-                      {pendingCount > 0 && (
-                          <span className="ml-auto bg-tea-gold/20 text-tea-gold text-ui-9 font-bold px-1.5 py-0.5 rounded-full">{pendingCount}</span>
-                      )}
-                  </button>
-                  <div className="h-px bg-tea-border"></div>
-                  <button onClick={() => { onImportClick(); setShowOptions(false); }} className="px-3 py-2 text-left text-ui-11 text-tea-text-sec hover:text-tea-text hover:bg-tea-bg flex items-center gap-2 transition-colors">
-                      <FileSpreadsheet size={13} /> Import CSV
-                  </button>
-                  <button onClick={() => { navigate('/admin/intake'); setShowOptions(false); }} className="px-3 py-2 text-left text-ui-11 text-tea-text-sec hover:text-tea-text hover:bg-tea-bg flex items-center gap-2 transition-colors">
-                      <Layers size={13} /> Bulk intake
-                  </button>
-                  <button onClick={() => { handleExport(); setShowOptions(false); }} className="px-3 py-2 text-left text-ui-11 text-tea-text-sec hover:text-tea-text hover:bg-tea-bg flex items-center gap-2 transition-colors">
-                      <Download size={13} /> Export CSV
-                  </button>
-                  <button
-                      onClick={() => { setShowEnrichConfirm(true); setShowOptions(false); }}
-                      disabled={isEnriching}
-                      className="px-3 py-2 text-left text-ui-11 text-tea-text-sec hover:text-tea-text hover:bg-tea-bg flex items-center gap-2 transition-colors disabled:opacity-50"
-                  >
-                      {isEnriching ? <Loader2 size={13} className="animate-spin" /> : <Sparkles size={13} />}
-                      Enrich Wisdom
-                  </button>
-                  <div className="h-px bg-tea-border"></div>
-                  <button onClick={() => { setShowMaintenanceModal(true); setShowOptions(false); }} className="px-3 py-2 text-left text-ui-11 text-tea-text-sec hover:text-tea-text hover:bg-tea-bg flex items-center gap-2 transition-colors">
-                      <AlertTriangle size={13} /> Maintenance
-                  </button>
+                  {deskMoreItems}
               </div>
               </>
             )}
@@ -2509,20 +2522,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
         {unifiedHeaderRows}
       </div>
 
-      {draftMode && (
-        <div role="group" aria-label="Draft review" className="flex shrink-0 flex-wrap items-center gap-x-3 border-b border-tea-border px-4">
-          {([
-            ['', 'All drafts', categoryDrafts.length],
-            ['review', 'To review', categoryDrafts.length - readyDraftCount],
-            ['ready', 'Ready', readyDraftCount],
-          ] as const).map(([value, label, count]) => (
-            <button type="button" key={label} aria-pressed={draftTriage === value}
-              onClick={() => setSearchParams(current => withParam(current, 'triage', value || null), { replace: true })}
-              className={`min-h-tap text-ui-12 ${draftTriage === value ? 'font-semibold text-tea-text' : 'text-tea-text-sec hover:text-tea-text'}`}
-            >{label} <span className="text-tea-text-dim">{count}</span></button>
-          ))}
-        </div>
-      )}
+      {draftMode && <StockDraftsRow drafts={categoryDrafts} ready={readyDrafts} triage={draftTriage} onActivated={onRefresh}
+        onTriage={value => setSearchParams(current => withParam(current, 'triage', value || null), { replace: true })} />} {/* history: refine */}
       {inventorySummaryStatus !== 'ready' && (
         <div data-testid="inventory-summary-status" role={inventorySummaryStatus === 'error' ? 'alert' : 'status'} className="shrink-0 border-b border-tea-border bg-tea-surface px-4 py-2 text-ui-11 text-tea-text-sec">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
@@ -2561,7 +2562,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
           claim the header and let it scroll away vertically. One scrollport,
           both axes: the header sticks to the top and the Product cell to the
           left. The navigation plane is a sibling, so it never moves sideways. */}
-      <div className="stock-rooms flex min-h-0 flex-1" data-room={rooms.active ?? undefined} onContextMenu={rooms.onMenu}>{rooms.rail}{rooms.menu}<div
+      <div className="stock-rooms flex min-h-0 flex-1" data-room={rooms.active ?? undefined} onContextMenu={rooms.onMenu}>{rooms.rail}{rooms.menu}{rooms.rail && <div className="stock-list-top">{deskBrowseBar}</div>}<div
         ref={scrollContainerRef}
         data-testid="inventory-scroll"
         className={`min-w-0 flex-1 isolate custom-scrollbar bg-tea-bg pt-0 pb-nav-gap ${mobileHScroll ? 'overflow-auto overscroll-x-none hide-scrollbar-always' : 'overflow-y-auto overflow-x-hidden'}`}
