@@ -4,7 +4,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Plus, Trash2, MapPin, X, Loader2, Store, ExternalLink, Pencil, Check, Star } from 'lucide-react';
 import { api, type CellarItem, type ChestSourceInput, type ShelfOfferInput } from '../../lib/api';
 import { tasteChestTeaPath } from '../../lib/teaChestTypes';
-import { buildPublicProductHref } from '../../lib/publicProductNavigation';
 import { linkTeaInventoryItem } from '../shop/linkTeaItem';
 import { LinkTeaPage } from '../shop/LinkTeaPage';
 import { useOpenLinkTea } from '../shop/useOpenLinkTea';
@@ -319,9 +318,10 @@ export const CellarView: React.FC<CellarViewProps> = ({ embedded = false }) => {
     <LinkTeaPage
       item={linkTeaInventoryItem({ productId: openTeaId, name: openChestTea.name, type: openChestTea.type, year: openChestTea.year, originRegion: openChestTea.origin })}
       onClose={closeTea}
+      sellerSlug={openChestTea.publicProductShopSlug ?? null}
       yoursLine="In your Tea Chest"
       // The chest holds no cart: ordering more happens on the tea's own page in the shop.
-      footer={<Link to={buildPublicProductHref({ id: openTeaId })} className="btn-primary tap-target">{openChestTea.source?.kind === 'bought' ? 'Buy again' : 'Order'}</Link>}
+      footer={openChestTea.reorderPath ? <Link to={openChestTea.reorderPath} state={{ backToBuyerOrder: true }} className="btn-primary tap-target">{openChestTea.source?.kind === 'bought' ? 'Buy again' : 'Order'}</Link> : null}
     />
   );
   if (stockAccount.data?.account || (stockAccount.data?.account === null && items.length === 0 && !isLoading)) {

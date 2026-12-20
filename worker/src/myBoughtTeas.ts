@@ -14,6 +14,7 @@ import { linkTeaDetail, linkTeaPhotos, LINK_TEA_DETAIL_SQL, SHOWN_TEA_NAME_SQL, 
 export interface BoughtTea {
   product_id: string;
   account_id: string;
+  shop_slug: string | null;
   /** Grams for a tea, pieces for teaware, added up over every invoice. */
   quantity: number;
   unit: 'g' | 'piece';
@@ -30,13 +31,14 @@ export async function listMyBoughtTeas(
   ownership: { predicate: string; bindings: unknown[] },
 ): Promise<BoughtTea[]> {
   const rows = await env.DB.prepare(
-    `SELECT li.product_id, li.quantity, li.custom_name, i.account_id, i.invoice_number, i.created_at AS bought_at,
+    `SELECT li.product_id, li.quantity, li.custom_name, i.account_id, a.slug AS shop_slug, i.invoice_number, i.created_at AS bought_at,
             p.type, ${SHOWN_TEA_NAME_SQL} AS product_name,
             p.chinese_name, p.year, p.origin_region, p.origin_country, p.form,
             p.image_url, p.additional_images, p.description, ${LINK_TEA_DETAIL_SQL}
        FROM invoices i
        JOIN invoice_line_items li ON li.invoice_id = i.id AND (li.account_id = i.account_id OR li.account_id IS NULL)
-       JOIN products p ON p.id = li.product_id
+       JOIN products p ON p.id = li.product_id AND p.account_id = i.account_id
+       LEFT JOIN accounts a ON a.id = i.account_id
       WHERE i.deleted_at IS NULL AND i.cancelled_at IS NULL
         AND COALESCE(i.status, '') NOT IN ('Void', 'Cancelled', 'cancelled')
         AND ${ownership.predicate}
@@ -60,6 +62,7 @@ export async function listMyBoughtTeas(
     byTea.set(id, {
       product_id: id,
       account_id: String(row.account_id),
+      shop_slug: row.shop_slug ?? null,
       quantity,
       last_quantity: quantity,
       unit: row.type === 'Teaware' ? 'piece' : 'g',

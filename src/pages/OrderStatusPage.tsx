@@ -273,12 +273,16 @@ const OrderStatusPage: React.FC = () => {
 
           {/* Line items */}
           <div className="border-t border-tea-border">
-            {items.map((item: any) => (
+            {items.map(item => (
               <div
                 key={item.lineKey || `${item.id}:${item.packGrams ?? item.quantityGrams}`}
-                className="flex justify-between items-baseline py-2 text-ui-14 text-tea-text border-b border-tea-border last:border-0"
+                className="flex min-h-tap items-center justify-between text-ui-14 text-tea-text border-b border-tea-border last:border-0"
               >
-                <span className="flex-1 truncate">{item.name}</span>
+                {showingAgreedItems && item.reorderPath
+                  ? <Link to={item.reorderPath} state={{ backToBuyerOrder: true }} className="checkout-text-action min-w-0 flex-1">
+                      <span className="truncate">{item.name}</span>
+                    </Link>
+                  : <span className="flex-1 truncate">{item.name}</span>}
                 <span className="text-tea-text-sec text-ui-13 mx-4 font-mono tabular-nums">
                   {trackingItemQuantity(item)}
                 </span>

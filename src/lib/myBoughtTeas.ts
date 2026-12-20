@@ -4,6 +4,7 @@ import { useAppStore } from './store';
 import { linkTeaInventoryItem } from '../components/shop/linkTeaItem';
 import type { PayLinkTeaLine } from '../components/profile/types';
 import type { InventoryItem } from '../types';
+import { buildPublicProductHref } from './publicProductNavigation';
 import { serverStampDate } from './serverStamp';
 
 /**
@@ -14,6 +15,7 @@ import { serverStampDate } from './serverStamp';
 export interface BoughtTea {
   product_id: string;
   account_id: string;
+  shop_slug?: string | null;
   quantity: number;
   unit: 'g' | 'piece';
   /** How much was on the newest invoice that carried it. */
@@ -36,6 +38,10 @@ export function useMyBoughtTeas() {
   });
   const teas = signedIn ? query.data ?? [] : [];
   return { teas, byId: new Map(teas.map(tea => [tea.product_id, tea])) };
+}
+
+export function boughtTeaHref(tea: BoughtTea): string | null {
+  return tea.shop_slug ? buildPublicProductHref({ id: tea.product_id }, tea.shop_slug) : null;
 }
 
 /** "You bought 150g", the one line a bought tea's row carries. */
