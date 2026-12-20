@@ -1,8 +1,9 @@
 import { useWisdomData } from '../../wisdom/reference/wisdomData';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { teawareOrderSizes, teawareRemaining, teawareUnitPrice } from '../../lib/teawareOrder';
 import { buildPublicProductHref } from '../../lib/publicProductNavigation';
+import { siteUrl, useCardShare } from '../shared/CardShare';
 import { useAppStore } from '../../lib/store';
 import type { InventoryItem } from '../../types';
 import { QUIET_LINK } from '../../pages/wisdom/frame';
@@ -10,7 +11,7 @@ import { useShopPrice } from './shopPrice';
 import { ProductDetailLayout } from './ProductDetailLayout';
 import { AlcoveCommerceFooter } from './alcove/AlcoveCommerceFooter';
 
-import { productGallery, productIdentity, teawareFacts, teawareReading } from './productDetailFields';
+import { productGallery, productIdentity, productShareCard, teawareFacts, teawareReading } from './productDetailFields';
 
 interface TeawareProductContentProps {
   item: InventoryItem;
@@ -31,7 +32,6 @@ export function TeawareProductContent({
   const { search } = useLocation();
   const { favoriteTeas, toggleFavoriteTea, shopStoreSlug } = useAppStore();
   const shopPrice = useShopPrice();
-  const [shareCopied, setShareCopied] = useState(false);
 
   const [chosenUnits, setChosenUnits] = useState(1);
   const remaining = useAppStore(state => teawareRemaining(item, state.publicCart));
@@ -39,19 +39,9 @@ export function TeawareProductContent({
   const store = new URLSearchParams(search).get('store')?.trim() || shopStoreSlug;
   const units = Math.max(0, Math.floor(item.stock_g));
   const unitPrice = teawareUnitPrice(item);
-  async function handleShare() {
-    const url = new URL(publicHref ?? buildPublicProductHref(item), window.location.origin).href;
-    try {
-      if (navigator.share) await navigator.share({ title: item.name, url });
-      else {
-        await navigator.clipboard.writeText(url);
-        setShareCopied(true);
-        window.setTimeout(() => setShareCopied(false), 2000);
-      }
-    } catch {
-      // A cancelled share leaves the existing page open.
-    }
-  }
+  const shareTarget = useMemo(() => ({ card: productShareCard(item), url: siteUrl(publicHref ?? buildPublicProductHref(item)) }), [item, publicHref]);
+  const { copied: shareCopied, share, sheet: shareSheet } = useCardShare(shareTarget);
+  const handleShare = () => { void share(shareTarget); };
 
   function handleAdd() {
     if (unitPrice == null || !onAddToCart || count < 1 || count > teawareRemaining(item, useAppStore.getState().publicCart)) return;
@@ -94,6 +84,7 @@ export function TeawareProductContent({
       privatePreview={Boolean(privatePreview)}
       reading={teawareReading(item, store)}
       soldOut={!units && (!privatePreview || privatePreview.countKnown)}
+      modals={shareSheet}
     />
   );
 }

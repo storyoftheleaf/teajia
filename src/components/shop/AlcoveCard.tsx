@@ -38,6 +38,7 @@ import { Heart, Share } from 'lucide-react';
 import { Button } from '../shared/Button';
 import { resolveProductResearch } from '../../wisdom/productResearch';
 import { buildPublicProductHref } from '../../lib/publicProductNavigation';
+import { siteUrl, useCardShare } from '../shared/CardShare';
 import { minimumOrderGrams, quoteGrams, sellUnitOf } from '../../lib/teaPricing';
 import { formatPersonalTeaMoney } from '../../lib/personalTeaMoney';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
@@ -48,7 +49,7 @@ import { entryClaimUses } from '../../wisdom/reference/composedEntry';
 import { GENERATED_CLAIMS } from '../../wisdom/reference/wisdomData';
 import { EMPTY_LISTING_PASSAGES, resolveListingPassages } from '../../wisdom/reference/listingPassages';
 import { listingFactsFromInventoryItem } from '../../wisdom/reference/listingFacts';
-import { productGallery, productIdentity, teaFacts, teaReading, teaRegionFields } from './productDetailFields';
+import { productGallery, productIdentity, productShareCard, teaFacts, teaReading, teaRegionFields } from './productDetailFields';
 
 interface AlcoveCardProps {
   item: InventoryItem;
@@ -200,7 +201,6 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
   const [added, setAdded] = useState(false);
   const [imageExpanded, setImageExpanded] = useState(false);
   const [expandedImageUrl, setExpandedImageUrl] = useState<string | null>(null);
-  const [shareCopied, setShareCopied] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const showFade = useScrollFade(scrollRef as React.RefObject<HTMLElement>);
 
@@ -336,32 +336,13 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
     }
   };
 
-  // Share handler: uses Web Share API with clipboard fallback.
-  const handleShare = async () => {
-    const shareText = `${item.name}, ${item.origin || ''} ${teaType} from Teajia`;
-    const shareUrl = new URL(publicHref || buildPublicProductHref({ id: item.id, slug: item.slug }), window.location.origin).toString();
-
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: item.name,
-          text: shareText,
-          url: shareUrl,
-        });
-      } catch (err) {
-        // User cancelled or error: silent
-      }
-    } else {
-      // Fallback: copy to clipboard
-      try {
-        await navigator.clipboard.writeText(`${shareText}\n${shareUrl}`);
-        setShareCopied(true);
-        setTimeout(() => setShareCopied(false), 2000);
-      } catch {
-        // Clipboard API unavailable
-      }
-    }
-  };
+  // The tea's own card with its link, the share used across the site (CardShare).
+  const shareTarget = useMemo(() => ({
+    card: productShareCard(item),
+    url: siteUrl(publicHref || buildPublicProductHref({ id: item.id, slug: item.slug })),
+  }), [item, publicHref]);
+  const { copied: shareCopied, share, sheet: shareSheet } = useCardShare(privatePreview ? null : shareTarget);
+  const handleShare = () => { void share(shareTarget); };
 
   void onClose;
 
@@ -412,6 +393,7 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
 
   const modals = (
     <>
+      {shareSheet}
       <SampleModal
         item={item}
         open={sampleModalOpen}
@@ -658,7 +640,7 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
         related={<>{tableSection}{threadSection}</>}
         styleReference={<AlcoveWisdomStyleReferences listing={wisdomPassages} />}
         soldOut={isSoldOut && !item.ordersPaused && (!privatePreview || privatePreview.countKnown)}
-        modals={privatePreview ? undefined : modals}
+        modals={privatePreview ? shareSheet : modals}
       />
     );
   }

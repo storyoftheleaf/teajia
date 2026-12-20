@@ -26,6 +26,9 @@ import { useShopPrice } from '../components/shop/shopPrice';
 import { TEA_PRICING, quoteGrams } from '../lib/teaPricing';
 import { PageOutline } from '../components/shared/SectionSkeleton';
 import { HIT_AREA } from '../components/shared/typeRoles';
+import { hereUrl, useCardShare } from '../components/shared/CardShare';
+import { collectionCard } from '../components/shop/ShareCollection';
+import { mediaUrl } from '../lib/mediaUrl';
 
 /**
  * A collection link: the shop, filtered down to the teas someone chose for you
@@ -191,7 +194,6 @@ const CollectionShelf: React.FC<{ data: PublicCollectionResponse } & CartHooks> 
   const visible = useMemo(() => items.filter(i => i.product_status === 'Active'), [items]);
   const slug = data.publication.slug;
   const { openId: openTea, open: openLinkTea, move: moveLinkTea, close: closeLinkTea } = useOpenLinkTea();
-  const [shareState, setShareState] = useState<'idle' | 'copied'>('idle');
   const shopPrice = useShopPrice();
   const favoriteTeas = useAppStore(s => s.favoriteTeas);
   const toggleFavoriteTea = useAppStore(s => s.toggleFavoriteTea);
@@ -269,17 +271,15 @@ const CollectionShelf: React.FC<{ data: PublicCollectionResponse } & CartHooks> 
     return () => io.disconnect();
   }, []);
 
-  async function handleShare() {
-    const url = window.location.href;
-    if (navigator.share) {
-      try { await navigator.share({ title: collection.title, url }); return; } catch { /* cancelled */ }
-    }
-    try {
-      await navigator.clipboard.writeText(url);
-      setShareState('copied');
-      window.setTimeout(() => setShareState('idle'), 2000);
-    } catch { /* clipboard blocked */ }
-  }
+  // The collection's own card with its link: a tea from it, its name, who chose it.
+  const shareTarget = useMemo(() => ({
+    card: collectionCard(collection.title,
+      mediaUrl(collection.hero_image_url || visible.find(it => it.image_url)?.image_url) || undefined,
+      `Chosen by ${curatorName || storeName} · ${visible.length} ${visible.length === 1 ? 'tea' : 'teas'}`),
+    url: hereUrl(),
+  }), [collection.title, collection.hero_image_url, visible, curatorName, storeName]);
+  const { share, copied: shareCopied, sheet: shareSheet } = useCardShare(shareTarget);
+  const handleShare = () => { void share(shareTarget); };
 
   return (
     <div className="text-tea-text">
@@ -324,10 +324,11 @@ const CollectionShelf: React.FC<{ data: PublicCollectionResponse } & CartHooks> 
                 className="tap-target inline-flex items-center gap-1.5 hover:text-tea-text transition-colors"
                 aria-label="Share this collection"
               >
-                {shareState === 'copied'
+                {shareCopied
                   ? (<><Link2 size={13} className="text-tea-gold" /> Link copied</>)
                   : (<><Share2 size={13} /> Share</>)}
               </button>
+              {shareSheet}
             </div>
           </div>
           {collection.hero_image_url && (

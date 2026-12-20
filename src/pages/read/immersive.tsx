@@ -71,21 +71,15 @@
  * ╚══════════════════════════════════════════════════════════════════╝
  */
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import { createPortal } from 'react-dom';
 import { Link, useLocation } from 'react-router-dom';
 import { isArticleVisible, useIsReadOwner, useReadPublishState } from './publishGate';
 import type { ReadPublishOverrides } from './articleLive';
 import PublishControl from './PublishControl';
 import { usePublicationChecking } from './PublicationCheck';
+import { useCardShare, type ShareTarget } from '../../components/shared/CardShare';
 import { C, F, S, ImmersiveRoot, ProgressTrack, ReadRoomBar, ReadRoomMasthead } from './readRoomFrame';
 // The frame of a Read page lives in readRoomFrame.tsx so a page's loading outline can draw it without this file.
 export { C, F, S, ImmersiveRoot, ProgressTrack, ReadRoomBar, ReadRoomMasthead };
-
-// The share sheet is the magazine's own, loaded only when someone asks for it,
-// so a reader who never shares never downloads it.
-const SharePanel = React.lazy(() =>
-  import('../../components/article/SharePanel').then((m) => ({ default: m.SharePanel })),
-);
 
 export const ACCENTS = ['#a58e63', '#b06a3c', '#6f8f6a', '#9a5246'] as const;
 
@@ -319,56 +313,16 @@ function readShareArticle(pathname: string, known: ReadShare | null) {
   return { id: slug, slug, title, subtitle, kicker: 'Teajia · Read', image: known?.image, line: known?.line };
 }
 
-// On a phone, Share goes straight to the phone's own share menu, which lists
-// the reader's real apps and people, with the card attached. The card is drawn
-// ahead of the press: a phone only opens its menu while the tap is fresh, and
-// drawing it after the tap can outlast that.
-const isPhone = () =>
-  typeof navigator !== 'undefined' && typeof navigator.share === 'function' &&
-  typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
-const cards = new Map<string, Blob | null>();
-const drawing = new Map<string, Promise<void>>();
-
-function prepareCard(key: string, article: ReturnType<typeof readShareArticle>) {
-  if (cards.has(key) || drawing.has(key)) return;
-  drawing.set(key, import('../../components/article/SharePanel')
-    .then((m) => m.renderShareCard(article))
-    .then((blob) => { cards.set(key, blob); })
-    .catch(() => { cards.set(key, null); }));
-}
-
 export const ShareButton: React.FC<{ variant: 'bar' | 'end' }> = ({ variant }) => {
-  const [open, setOpen] = useState(false);
-  const shareTrigger = React.useRef<HTMLButtonElement>(null);
   const checkingPublication = usePublicationChecking();
   const { pathname } = useLocation();
   const known = React.useContext(ReadShareContext);
-  // Held steady while the sheet is open: the bar re-renders on every scroll
-  // tick, and a fresh object each time restarts the poster before it finishes.
-  const article = React.useMemo(() => (open ? readShareArticle(pathname, known) : null), [open, pathname, known]);
-  const key = `${pathname}|${known?.title ?? ''}|${known?.line?.text ?? ''}`;
-
-  useEffect(() => {
-    if (!isPhone()) return;
-    const t = window.setTimeout(() => prepareCard(key, readShareArticle(pathname, known)), 1200);
-    return () => window.clearTimeout(t);
-  }, [key, pathname, known]);
-
-  const press = async () => {
-    if (isPhone()) {
-      const a = readShareArticle(pathname, known);
-      const data: ShareData = { title: a.title, text: `${a.title} · Teajia`, url: window.location.href };
-      const blob = cards.get(key);
-      if (blob) {
-        const file = new File([blob], `teajia-${a.slug}.png`, { type: 'image/png' });
-        if (typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) data.files = [file];
-      }
-      try { await navigator.share(data); return; }
-      catch (e) { if ((e as Error).name === 'AbortError') return; }
-      // The menu refused (an old phone, or the tap went stale): fall back to the sheet.
-    }
-    setOpen(true);
-  };
+  // Read off the page once it is drawn, and held steady: the bar re-renders on every scroll tick.
+  const [target, setTarget] = useState<ShareTarget | null>(null);
+  useEffect(() => { setTarget({ card: readShareArticle(pathname, known), url: window.location.href }); }, [pathname, known]);
+  const { share, sheet } = useCardShare(target, { piece: true });
+  const shareTrigger = React.useRef<HTMLButtonElement>(null);
+  const press = () => share({ card: readShareArticle(pathname, known), url: window.location.href });
 
   return (
     <>
@@ -386,14 +340,7 @@ export const ShareButton: React.FC<{ variant: 'bar' | 'end' }> = ({ variant }) =
       >
         {variant === 'bar' ? 'Share' : <>Share this story <span aria-hidden="true" style={{ color: C.gold }}>&rarr;</span></>}
       </button>
-      {/* Portalled to the body: the reader is its own stacking context, which
-          left the sheet underneath the phone's bottom bar. */}
-      {article && !checkingPublication && createPortal(
-        <React.Suspense fallback={null}>
-          <SharePanel page={null} article={article} onClose={() => setOpen(false)} returnFocusTo={shareTrigger.current} />
-        </React.Suspense>,
-        document.body,
-      )}
+      {!checkingPublication && sheet}
     </>
   );
 };
