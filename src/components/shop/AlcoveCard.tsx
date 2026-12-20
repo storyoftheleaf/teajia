@@ -38,6 +38,7 @@ import { Heart, Share } from 'lucide-react';
 import { Button } from '../shared/Button';
 import { resolveProductResearch } from '../../wisdom/productResearch';
 import { buildPublicProductHref } from '../../lib/publicProductNavigation';
+import { useShareLink } from './ShareCollection';
 import { minimumOrderGrams, quoteGrams, sellUnitOf } from '../../lib/teaPricing';
 import { formatPersonalTeaMoney } from '../../lib/personalTeaMoney';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
@@ -200,7 +201,7 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
   const [added, setAdded] = useState(false);
   const [imageExpanded, setImageExpanded] = useState(false);
   const [expandedImageUrl, setExpandedImageUrl] = useState<string | null>(null);
-  const [shareCopied, setShareCopied] = useState(false);
+  const { copied: shareCopied, share } = useShareLink();
   const scrollRef = useRef<HTMLDivElement>(null);
   const showFade = useScrollFade(scrollRef as React.RefObject<HTMLElement>);
 
@@ -336,32 +337,10 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
     }
   };
 
-  // Share handler: uses Web Share API with clipboard fallback.
-  const handleShare = async () => {
-    const shareText = `${item.name}, ${item.origin || ''} ${teaType} from Teajia`;
-    const shareUrl = new URL(publicHref || buildPublicProductHref({ id: item.id, slug: item.slug }), window.location.origin).toString();
-
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: item.name,
-          text: shareText,
-          url: shareUrl,
-        });
-      } catch (err) {
-        // User cancelled or error: silent
-      }
-    } else {
-      // Fallback: copy to clipboard
-      try {
-        await navigator.clipboard.writeText(`${shareText}\n${shareUrl}`);
-        setShareCopied(true);
-        setTimeout(() => setShareCopied(false), 2000);
-      } catch {
-        // Clipboard API unavailable
-      }
-    }
-  };
+  // The link alone, so the phone's share sheet draws the tea's own preview
+  // (photo and name from the page's link card); words beside it make the
+  // sheet send a text file instead (Adrian, 2026-12-20).
+  const handleShare = () => share(item.name, new URL(publicHref || buildPublicProductHref({ id: item.id, slug: item.slug }), window.location.origin).toString());
 
   void onClose;
 
