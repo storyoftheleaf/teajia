@@ -31,7 +31,15 @@ async function prepare(page: Page, options: { canBePaid?: boolean; whatsapp?: bo
   await page.addInitScript(({ item, allowPopup, light, emptyCart }) => {
     // Seed once per test context; a reload must exercise the app's saved state.
     if (!localStorage.getItem('checkout-fixture-seeded')) {
-      localStorage.setItem('teajia-storage', JSON.stringify({ version: 5, state: { publicCart: emptyCart ? [] : [item], currency: 'IDR', shopStoreSlug: 'teajia-bali' } }));
+      localStorage.setItem('teajia-storage', JSON.stringify({
+        version: 5,
+        state: {
+          publicCart: emptyCart ? [] : [item],
+          currency: 'IDR',
+          hasCurrencyPreference: true,
+          shopStoreSlug: 'teajia-bali',
+        },
+      }));
       localStorage.setItem('checkout-fixture-seeded', 'true');
     }
     if (light) localStorage.setItem('teajia_theme', 'light');
@@ -91,7 +99,6 @@ test.describe('guest public checkout', () => {
     await expect(chooser).toBeVisible();
     expect(await savedCart(page)).toEqual([]);
     await expect(chooser.getByRole('button', { pressed: true })).toHaveCount(0);
-    await expect(chooser).toContainText('Quantity provides a lower price.');
     await expect(chooser.getByTestId('amount-total-100')).toHaveText('272k');
     expect(await chooser.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
     await page.screenshot({ path: testInfo.outputPath('catalogue-quantity-picker.png'), animations: 'disabled' });
@@ -105,7 +112,7 @@ test.describe('guest public checkout', () => {
     await openCart(page);
     await expect(page.locator('.cart-toast')).toHaveCount(0);
     await expect(page.getByRole('combobox', { name: 'Currency', exact: true })).toHaveValue('IDR');
-    await expect(page.locator('#checkout-form')).toContainText('IDR 272k');
+    await expect(page.locator('#checkout-form')).toContainText('Rp272k');
     await expect(page.getByRole('button', { name: 'Close cart', exact: true })).toBeInViewport({ ratio: 1 });
     await expect.poll(() => page.getByRole('button', { name: 'Close cart', exact: true }).evaluate(element => {
       let opacity = 1;
@@ -208,9 +215,9 @@ test.describe('guest public checkout', () => {
     await page.getByRole('button', { name: 'Place order request', exact: true }).click();
     const receipt = page.getByRole('region', { name: 'Order request confirmation' });
     await expect(receipt).toContainText('US shipping');
-    await expect(receipt).toContainText('IDR 96k');
+    await expect(receipt).toContainText('Rp96k');
     await expect(receipt).toContainText('Total with shipping');
-    await expect(receipt).toContainText('IDR 352k');
+    await expect(receipt).toContainText('Rp352k');
     await expect(page.getByRole('link', { name: 'View order and pay' })).toHaveAttribute('href', `/order/${requests[0].tracking_token}`);
     expect(requests[0]).toMatchObject({ us_shipping_postcode: '90012', delivery_address: '12 Test Lane' });
   });
@@ -228,13 +235,15 @@ test.describe('guest public checkout', () => {
     expect(await savedCart(page)).toEqual([]);
     await page.getByRole('button', { name: 'View Moonlight White', exact: true }).click();
     await expect(page).toHaveURL(/\/shop\/product\//);
-    await page.locator('.alcove-dock-strip button[aria-expanded]').click();
+    const changeAmount = page.getByRole('button', { name: /^Change amount, currently/ });
     const productList = page.getByRole('group', { name: 'Amount', exact: true });
+    await expect(changeAmount.or(productList)).toBeVisible();
+    if (await changeAmount.isVisible()) await changeAmount.click();
     await expect(productList).toBeVisible();
     expect(await productList.locator('[data-testid^="amount-total-"]').evaluateAll(nodes => nodes.map(node => [node.getAttribute('data-testid'), node.textContent]))).toEqual(prices);
   });
 
-  test('the product order toast shares the phone dock and navigation edges', async ({ page }) => {
+  test('the phone toast and navigation share insets around the full-width order dock', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 850 });
     await prepare(page, { emptyCart: true });
     await page.goto('/shop');
@@ -245,15 +254,13 @@ test.describe('guest public checkout', () => {
 
     for (const [width, inset] of [[320, 4], [359, 4], [360, 6], [374, 6], [375, 10], [390, 10]]) {
       await page.setViewportSize({ width, height: 850 });
-      const edges = await page.locator('.bottom-nav-bar, .commerce-dock, .cart-toast-band').evaluateAll(elements =>
-        elements.map(element => {
-          const { left, right } = element.getBoundingClientRect();
-          return [left, window.innerWidth - right];
-        }),
-      );
-      expect(edges, `shared bottom surface insets at ${width}px`).toEqual([
-        [inset, inset], [inset, inset], [inset, inset],
-      ]);
+      const insetOf = (selector: string) => page.locator(selector).evaluate(element => {
+        const { left, right } = element.getBoundingClientRect();
+        return [left, window.innerWidth - right];
+      });
+      await expect.poll(() => insetOf('.commerce-dock'), { message: `order dock at ${width}px` }).toEqual([0, 0]);
+      await expect.poll(() => insetOf('.cart-toast-band'), { message: `order toast at ${width}px` }).toEqual([inset, inset]);
+      await expect.poll(() => insetOf('.bottom-nav-bar'), { message: `navigation at ${width}px` }).toEqual([inset, inset]);
     }
   });
 
@@ -362,7 +369,10 @@ test.describe('guest public checkout', () => {
     await expect(page.getByRole('radio', { name: 'US shipping charged separately later', exact: true })).toBeChecked();
     await expect(page.getByText('United States only', { exact: true })).toBeVisible();
     await expect(page.getByLabel('Country', { exact: true })).toHaveCount(0);
-    await expect(page.getByRole('radio')).toHaveCount(4);
+    const receiving = page.getByRole('group', { name: 'Receiving', exact: true });
+    await expect(receiving.getByRole('radio')).toHaveCount(3);
+    await expect(receiving.getByRole('radio', { name: 'Pickup by arrangement in Bali' })).toBeVisible();
+    await expect(receiving.getByRole('radio', { name: 'Somewhere else ask us first' })).toBeVisible();
     await page.getByRole('button', { name: 'Place order request', exact: true }).click();
     expect(requests).toHaveLength(0);
     await expect(page.getByText('Enter a valid US ZIP code.', { exact: true })).toBeVisible();

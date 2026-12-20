@@ -21,7 +21,7 @@ const detail = {
     { id: 'line-2', product_id: null, name: 'Tea tin', quantity: 1, unit_price_usd: 5, line_total_usd: 5 },
   ],
   subtotal_amount_usd: 13, shipping_amount_usd: 3, total_amount_usd: 16,
-  contact: { whatsapp: '+62 800', email: 'orders@store.test' },
+  contact: { whatsapp: '+1 202-555-0141', email: 'orders@store.test' },
 };
 
 test.beforeEach(async ({ page }, testInfo) => {
@@ -59,18 +59,20 @@ test('detail shows loading then the complete inquiry journey above mobile naviga
   await expect(page.getByText('$16.00', { exact: true })).toBeVisible();
   const contact = page.getByRole('link', { name: 'Ask about this order on WhatsApp' });
   await expect(contact).toBeVisible();
+  await expect(contact).toHaveAttribute('href', /^https:\/\/wa\.me\/12025550141\?text=/);
 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-  await contact.scrollIntoViewIfNeeded();
-  const clearance = await page.evaluate(() => {
+  // A fixed navigation bar can cover an element that already intersects the viewport.
+  await contact.evaluate(element => element.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  await expect.poll(() => page.evaluate(() => {
     const action = document.querySelector('[data-testid="order-contact-action"]')?.getBoundingClientRect();
     const navElement = document.querySelector('[data-testid="bottom-tab-bar"]');
     const nav = navElement?.getBoundingClientRect();
     const navVisible = window.matchMedia('(max-width: 1023px)').matches
       && navElement && getComputedStyle(navElement).display !== 'none' && nav && nav.height > 0;
     return Boolean(action) && (!navVisible || action!.bottom <= nav!.top);
-  });
-  expect(clearance).toBe(true);
+  })).toBe(true);
+  await contact.click({ trial: true });
 });
 
 test('unauthenticated detail redirects with an encoded return path', async ({ page }) => {
@@ -114,7 +116,6 @@ test('zero shipping is displayed explicitly and email is the inquiry fallback', 
   await expect(page.getByTestId('shipping-total')).toContainText('$0.00');
   await expect(page.getByRole('link', { name: 'Ask about this order by email' })).toHaveAttribute('href', /mailto:orders@store\.test/);
 });
-
 
 test('returning to a released receipt clears the cached order', async ({ page }) => {
   let released = false;
