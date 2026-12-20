@@ -275,9 +275,9 @@ test('shows the product price with lining figures in IDR', async ({ page }) => {
     localStorage.setItem('teajia-storage', JSON.stringify({ version: 6, state: { currency: 'IDR', hasCurrencyPreference: true } }));
   });
 
-  // The bar's walk: under 1200px the order is the bar, above it the ledger beside the reading.
+  // The bar's walk: under 1024px the order is the bar, above it the ledger beside the reading.
   const vp = page.viewportSize()!;
-  if (vp.width >= 1200) await page.setViewportSize({ width: 1100, height: vp.height });
+  if (vp.width >= 1024) await page.setViewportSize({ width: 1000, height: vp.height });
   await page.goto('/shop/product/tea-1');
   const dockTotal = page.locator('.alcove-dock-cta-total').first();
   await expect(dockTotal).toHaveText(/(IDR\s+|Rp\s?)\d+k/);
@@ -375,15 +375,15 @@ test.describe('refined public shop', () => {
     await expect(page.getByRole('group', { name: 'With this tea' }).getByRole('button')).toHaveText(['Taste', 'Keep', 'Share']);
     await expect(page.getByTestId('tea-cup').getByRole('button', { name: 'Taste' })).toBeVisible();
     // A wide screen orders from the ledger beside the reading, every amount open (Adrian, 2026-12-17);
-    // the bar below takes over under 75rem, so the rest of this walk runs there.
+    // the bar below takes over under 64rem, so the rest of this walk runs there.
     const viewport = page.viewportSize()!;
-    if (viewport.width >= 1200) {
+    if (viewport.width >= 1024) {
       const ledger = page.getByRole('complementary', { name: 'Order' });
       await expect(ledger.getByText('Moonlight White', { exact: true })).toBeVisible();
       await expect(ledger.getByRole('button', { name: 'Add to order', exact: true })).toBeVisible();
       await expect(ledger.getByRole('group', { name: 'Amount' }).getByRole('button').first()).toBeVisible();
       await expect(page.locator('.commerce-dock')).toHaveCount(0);
-      await page.setViewportSize({ width: 1100, height: viewport.height });
+      await page.setViewportSize({ width: 1000, height: viewport.height });
     }
     const purchase = page.getByRole('group', { name: 'Choose and add a tea amount' });
     await expect(purchase.getByRole('button', { name: 'Add to order', exact: true })).toBeVisible();
@@ -469,9 +469,9 @@ test.describe('refined public shop', () => {
 
     await row.click();
     await expect(page).toHaveURL(/\/shop\/product\/tea-1$/);
-    // The bar's walk: under 1200px the order is the bar, above it the ledger beside the reading.
+    // The bar's walk: under 1024px the order is the bar, above it the ledger beside the reading.
     const vp = page.viewportSize()!;
-    if (vp.width >= 1200) await page.setViewportSize({ width: 1100, height: vp.height });
+    if (vp.width >= 1024) await page.setViewportSize({ width: 1000, height: vp.height });
 
     const amountButton = page.locator('.alcove-dock-strip button.alcove-dock-amount');
     await amountButton.click();

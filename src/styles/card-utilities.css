@@ -6345,8 +6345,8 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .commerce-dock[data-tea-product-order] { --commerce-price-ground: rgb(var(--tea-ledger-rgb) / 0.97); }
 
 /* The ledger (Adrian's pick, 2026-12-17): on a wide screen the order stands beside the reading, every
-   amount open, in the site's brown with the plate's inset hairline; the bar comes back below 75rem. */
-@media (min-width: 75rem) {
+   amount open, in the site's brown with the plate's inset hairline; the bar comes back below 64rem. */
+@media (min-width: 64rem) {
   .tea-product-reading[data-ledger] {
     --ledger-w: 22rem;
     display: grid; grid-template-columns: minmax(0, 1fr) var(--ledger-w); column-gap: var(--space-12);
@@ -6484,6 +6484,8 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
     padding: var(--space-12) calc(var(--space-12) * 2 + var(--space-6)) var(--space-12) var(--folio-pad);
   }
   .tea-product-layout[data-photos] .tea-plate:not(:has(.tea-plate__han)) { padding-inline-end: var(--folio-pad); }
+  /* The whole piece's note sits on the title's edge, inside the frame. */
+  .tea-plate__foot { padding-inline: var(--folio-pad); text-align: start; }
   .tea-plate__title { font-size: clamp(var(--fs-ui-48), 4vw, calc(var(--fs-ui-48) * 1.25)); line-height: 1.02; }
   /* The facts bar: the place under the photo, from its edge; the figures under the title, from its edge. */
   .tea-facts--row .tea-facts__top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 0; padding-inline: 0; }
@@ -7536,4 +7538,15 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
   }
   .tea-facts--row[data-figure-actions] :is(.tea-facts__head, .tea-facts__figures) { grid-column: 1; }
   .tea-facts--row[data-figure-actions] .tea-facts__with-tea { grid-column: 2; grid-row: 1 / span 2; margin-inline-end: var(--space-3); }
+}
+
+/* In between (64rem to 75rem, Adrian's pick 2026-12-20): the same ledger, narrower, closer to the reading;
+   the title steps down so a long first word never breaks. */
+@media (min-width: 64rem) and (max-width: 74.99rem) {
+  .tea-product-reading[data-ledger] { --ledger-w: 18rem; column-gap: var(--space-8); padding-inline: var(--space-4); }
+  .tea-product-reading[data-ledger] .order-ledger { padding: var(--space-4); }
+  .tea-product-page { --folio-pad: var(--space-8); }
+  .tea-product-layout[data-photos] .tea-plate:has(.tea-plate__han) { padding-inline-end: calc(var(--space-12) * 2); }
+  .tea-plate__title { font-size: clamp(var(--fs-ui-34), 3.3vw, var(--fs-ui-48)); }
+  .tea-product-reading[data-ledger] .tea-entry__part { grid-template-columns: calc(var(--space-12) * 2) minmax(0, 1fr); column-gap: var(--space-6); }
 }
