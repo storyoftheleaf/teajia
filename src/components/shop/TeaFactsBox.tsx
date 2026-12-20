@@ -83,12 +83,10 @@ export function TeaLine({ facts, summary, head = {}, className }: {
  * Its line and names sit on the plate, not here (Folio, 2026-12-16). Other
  * pieces keep their line and ledger.
  */
-export function TeaFactsBox({ facts, summary, title, head: headGiven, cup, alongside, descriptiveGrade }: {
+export function TeaFactsBox({ facts, summary, title, head: headGiven, cup, descriptiveGrade }: {
   facts: Fact[]; summary?: string; title: string; head?: TeaFactsHead;
   /** The tasting place under the facts: what is in the cup, and Add your tasting. */
   cup?: ReactNode;
-  /** An existing group of actions that shares the defining figure’s row. */
-  alongside?: ReactNode;
   /** A leaf description for this lot, not a claim of a factory grade. */
   descriptiveGrade?: string;
 }) {
@@ -120,11 +118,11 @@ export function TeaFactsBox({ facts, summary, title, head: headGiven, cup, along
   const hasHead = Boolean(region || head.area);
   const ledger = isTea ? [] : groups;
   const line = isTea ? undefined : summary;
-  if (!hasHead && !figures.length && !ledger.length && !line && !cup && !alongside) return null;
+  if (!hasHead && !figures.length && !ledger.length && !line && !cup) return null;
 
   return (
-    <section className={`tea-facts${isTea ? ' tea-facts--row' : ''}`} aria-label={title} data-testid="tea-facts" data-figure-actions={alongside ? '' : undefined}>
-      {(hasHead || figures.length > 0 || alongside) && <div className="tea-facts__top">
+    <section className={`tea-facts${isTea ? ' tea-facts--row' : ''}`} aria-label={title} data-testid="tea-facts">
+      {(hasHead || figures.length > 0) && <div className="tea-facts__top">
         {hasHead && (
           <div className="tea-facts__head">
             {region && <p className="tea-facts__place" data-fact="region"><FactValue fact={region} /></p>}
@@ -142,7 +140,6 @@ export function TeaFactsBox({ facts, summary, title, head: headGiven, cup, along
             ))}
           </dl>
         )}
-        {alongside}
       </div>}
       {line && <p className="tea-facts__summary">{line}</p>}
       {ledger.length > 0 && (

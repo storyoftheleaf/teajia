@@ -616,7 +616,7 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
       <ProductDetailLayout
         identity={identity}
         gallery={gallery}
-        figureActions={fineLeafFolio ? { descriptiveGrade: 'Fine Leaf' } : undefined}
+        descriptiveGrade={fineLeafFolio ? 'Fine Leaf' : undefined}
         actions={wisdomPilot?.externalReference ? undefined : { productId: item.id, name: item.category === 'tea' ? item.name : undefined, label: 'Your tea actions',
           // A tea's tasting lives in its facts box (TeaCup); other pieces keep it in the ribbon.
           onTaste: item.category === 'tea' ? undefined : onTaste && (() => onTaste(item, 'notes')),
