@@ -348,7 +348,7 @@ export const CollectionShareSheet: React.FC<CollectionShareSheetProps> = ({
 const TeaLinkRow: React.FC<{ tea: Product }> = ({ tea }) => {
   const target = useMemo(() => {
     const item = productToInventoryItem(tea);
-    return { card: productShareCard(item), url: siteUrl(buildPublicProductHref({ id: tea.id })) };
+    return { card: productShareCard(item), url: siteUrl(buildPublicProductHref(item)) };
   }, [tea]);
   const inShop = Boolean(tea.isPublic && tea.shownInShop);
   const { share, copy, copied, sheet } = useCardShare(inShop ? target : null);
