@@ -528,7 +528,8 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
               aria-label={justAdded ? undefined : 'Add to order'}
             >
               {/* The narrowest phones show only "Add", so the total is never cut. */}
-              {justAdded ? 'Added' : isTea ? 'Add' : <>Add<span aria-hidden="true" className="alcove-dock-add-rest whitespace-pre"> to order</span></>}
+              {/* On a phone's tea ledge the total rides in the button: Add · $14 (Adrian, 2026-12-21). */}
+              {isTea ? <>{justAdded ? 'Added' : 'Add'}<span aria-hidden="true" className="alcove-dock-add-total">{'\u00a0·\u00a0'}{resolvedTotal(addTotalUsd)}</span></> : justAdded ? 'Added' : <>Add<span aria-hidden="true" className="alcove-dock-add-rest whitespace-pre"> to order</span></>}
             </Button>
           </div>}
           {/* No order button here. With something in the order it made a
