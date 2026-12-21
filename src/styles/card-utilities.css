@@ -3987,7 +3987,7 @@ body:has([data-supplier-order-sheet]) .bottom-nav-bar {
   position: fixed;
   inset-inline: 0;
   top: 0;
-  height: env(safe-area-inset-top, 0px);
+  height: var(--status-strip-h);
   background: var(--tea-bg);
   z-index: 30;
   pointer-events: none;
@@ -3999,7 +3999,7 @@ html:has(.tj-immersive) .status-strip { background: var(--tj-read-bg); }
    the page's own ground, and fades into the page below over a long soft edge,
    so no bar reads (Adrian, 2026-12-21). */
 @media (max-width: 1023px) {
-  .status-strip { height: max(env(safe-area-inset-top, 0px), var(--status-strip-min)); }
+  .sticky[class~='top-[env(safe-area-inset-top)]'] { top: var(--status-strip-h); }
   .status-strip::after {
     content: ''; position: absolute; inset: 100% 0 auto; block-size: var(--status-strip-fade);
     background: linear-gradient(to bottom, rgb(var(--tea-bg-rgb) / 0.9), rgb(var(--tea-bg-rgb) / 0.55) 35%, rgb(var(--tea-bg-rgb) / 0.2) 70%, rgb(var(--tea-bg-rgb) / 0));
@@ -7424,7 +7424,7 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
   .commerce-dock[data-tea-product-order] .alcove-dock-decision { align-items: center; gap: var(--space-2); }
   .commerce-dock[data-tea-product-order] .alcove-dock-amount {
     align-self: center; block-size: var(--ledge-field-h); padding: 0 var(--space-3);
-    border: var(--border-w) solid var(--tea-keyline); border-radius: 2px;
+    border: var(--border-w) solid var(--tea-keyline); border-radius: var(--radius-sm);
     background: rgb(var(--tea-bg-rgb) / 0.35);
   }
   .commerce-dock[data-tea-product-order] .alcove-dock-amount-text { flex: 1 1 auto; min-inline-size: 0; }
