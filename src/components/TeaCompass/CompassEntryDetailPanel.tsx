@@ -13,7 +13,10 @@ import { StructuredTeaFields } from './StructuredTeaFields';
 import { TeaFreightTag, TeaSourcingConnections, useTeaSupplier, useTeaSupplierQuote } from '../curate/TeaSourcingConnections';
 import { TeaLeaf, TeaLeafRow } from '../curate/TeaSheetLeaves';
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { TeaRecordFields, RecordVoice } from './TeaRecordFields';
+import { TeaRecordFields } from './TeaRecordFields';
+import { RecordVoice } from '../shared/RecordVoice';
+import { NoteUse } from '../tea/TeaNotes';
+import { isHisNote } from '../../lib/teaNotes';
 import { TeaRecordAssistant } from './TeaRecordAssistant';
 import { LibraryInlineValue } from './LibraryInlineValue';
 import { PhotoCapture } from './PhotoCapture';
@@ -417,7 +420,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
           {noteMessage && <p role="status" className="text-ui-12 text-tea-text-sec">{noteMessage}</p>}
           {notes.length > 0 && <ul className="tea-words" aria-label="Your words on this tea">
             {newestFirst.map(note => <li key={note.id} className="tea-words__note">
-              {note.createdAt && <span className="tea-words__date"><Figures>{noteDate(note.createdAt)}</Figures></span>}
+              {note.createdAt && <span className="tea-words__date"><Figures>{noteDate(note.createdAt)}</Figures>{isHisNote(note) && note.authorId === userId && <> · <NoteUse note={note} /></>}</span>}
               <LibraryInlineValue multiline value={note.text} display={<Figures>{note.text}</Figures>} label={`Edit this ${note.sourceType === 'voice' ? 'voice note' : 'note'}`}
                 className="tea-words__text" onSave={async text => { if (text.trim() && text !== note.text) editNote(note.id, text); }} />
             </li>)}

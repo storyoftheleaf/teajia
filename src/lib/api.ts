@@ -2487,6 +2487,13 @@ export const api = {
     method: 'POST', body: JSON.stringify({ compass_entry_id: entryId }), expectedAuth, retryTimeouts: true,
   }),
 
+  /** The same, onto a tea in Stock (worker/src/teaNotes.ts). */
+  attachTranscriptionToProduct: async (recordingId: string, productId: string, expectedAuth: NonNullable<ApiRequestInit['expectedAuth']>): Promise<{
+    recording_id: string; audio_url: string; note: Record<string, any>;
+  }> => authedFetch(`${API_URL}/api/transcriptions/${encodeURIComponent(recordingId)}/attach`, {
+    method: 'POST', body: JSON.stringify({ product_id: productId }), expectedAuth, retryTimeouts: true,
+  }),
+
   transcriptionAudio: (recordingId: string, expectedAuth: NonNullable<ApiRequestInit['expectedAuth']>) =>
     authedBlobFetch(`${API_URL}/api/transcriptions/${encodeURIComponent(recordingId)}/audio`, { expectedAuth, cache: 'no-store', reportIncident: false }),
 
@@ -4489,6 +4496,10 @@ export const api = {
       });
       return handleResponse(res);
     },
+
+    /** Mark notes used in the tea's writing, or waiting again. */
+    setUsed: (noteIds: string[], used: boolean): Promise<{ changed: string[] }> =>
+      authedFetch(`${API_URL}/api/notes/used`, { method: 'POST', body: JSON.stringify({ note_ids: noteIds, used }), retryTimeouts: true }),
 
     /** Push unsynced sessions */
     syncSessions: async (sessions: Record<string, unknown>[], options: ApiBackgroundOptions = {}): Promise<void> => {

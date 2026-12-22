@@ -27,7 +27,7 @@ import { BottomSheet } from '../../components/shared/BottomSheet';
 import { useSearchParams, useNavigate, useLocation, Link, Navigate } from 'react-router-dom';
 import {
   Loader2, FileSpreadsheet, Plus, Download,
-  AlertTriangle, Archive, ArrowUpDown, ArrowUp, ArrowDown, Layers, MoreHorizontal, Check, X as XIcon, Star, Sparkles, RefreshCw, ChevronDown, ChevronRight, Search, Leaf, Image as ImageIcon, History, SlidersHorizontal,
+  AlertTriangle, Mic, Archive, ArrowUpDown, ArrowUp, ArrowDown, Layers, MoreHorizontal, Check, X as XIcon, Star, Sparkles, RefreshCw, ChevronDown, ChevronRight, Search, Leaf, Image as ImageIcon, History, SlidersHorizontal,
   Receipt, BookOpen, Trash2,
 } from 'lucide-react';
 import { AdminHistoryArrows } from './AdminHistoryBar';
@@ -264,7 +264,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   // the menu kept saying "Samples" showed every tea under a Samples heading.
   const [selectedFilterType, setFilterType] = useState<string>(() =>
     [...savedViews, ...DEFAULT_TEA_VIEWS, ...DEFAULT_TEAWARE_VIEWS].find(view => view.id === activeViewId)?.filterType ?? 'All');
-  const filterType = draftMode ? 'Drafts' : searchParams.get('view') === 'samples' && selectedFilterType !== 'Pending' ? 'Samples' : selectedFilterType; // Samples is a step
+  const notesView = searchParams.get('view') === 'notes'; // every tea and sample with a note not used yet
+  const filterType = draftMode ? 'Drafts' : notesView ? 'All' : searchParams.get('view') === 'samples' && selectedFilterType !== 'Pending' ? 'Samples' : selectedFilterType; // Samples is a step
   // Only this side's suppliers: Tea, Wares, or the cabinet's people in the Private view.
   const vendorSuggestions = useMemo(() => supplierSuggestions(products, inventoryCategory === 'teaware' ? 'teaware' : filterType === 'Personal' ? 'cabinet' : 'tea'), [products, inventoryCategory, filterType]);
   const matchingVendorSuggestions = useMemo(() => {
@@ -716,11 +717,11 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   // linked to its Curate record is one row, never two. Rejected samples stay
   // out unless asked for.
   const sampleAccountId = useAppStore((st) => st.activeAccountId);
-  const samplesOnTable = filterType === 'Samples' && !(isMobile && !isEditMode && !glossaryMode && stockLayout !== 'cards');
+  const samplesOnTable = (filterType === 'Samples' || notesView) && !(isMobile && !isEditMode && !glossaryMode && stockLayout !== 'cards' && !notesView);
   const curateSampleHoldings = useQuery<SampleHolding[]>({
     queryKey: ['curate-samples-only', sampleAccountId, 'not-in-stock'], // every Curate tea not on the shelf: noted, wanted, asked for, held (Adrian, 2026-12-22)
     queryFn: () => api.curateWorkspace.allHoldings(false).then(list => list.filter(holding => !(Number(holding.stock_grams) > 0))),
-    enabled: filterType === 'Samples' && !!sampleAccountId,
+    enabled: (filterType === 'Samples' || notesView) && !!sampleAccountId,
   });
   const [showRejectedSamples, setShowRejectedSamples] = useState(false);
   // The one sample row open on the table; closed rows read like any Stock row.
@@ -754,7 +755,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   }, [samplesOnTable, localProducts, curateSampleHoldings.data, compassEntries, rates, showRejectedSamples, vendorFilter, inventoryCategory, archivedStep]);
   // Private · Shop · Published narrows the list to one place (?place=); samples narrow to one step (?step=).
   const sampleSteps = useSampleSteps(tableProducts, compassEntries, curateSampleHoldings.data, filterType === 'Samples' && !isMobile);
-  const { placeProducts, writing, toWrite, writeMode } = useStockShown(sampleSteps.shown, localProducts, stockPlace, inventoryCategory === 'tea' && searchParams.get('view') === 'write', canReviewDrafts && !isMobile);
+  const { placeProducts, writing, toWrite, writeMode, notesCount } = useStockShown(sampleSteps.shown, localProducts, stockPlace, notesView ? 'notes' : inventoryCategory === 'tea' && searchParams.get('view') === 'write' ? 'write' : null, canReviewDrafts && !isMobile, inventoryCategory === 'teaware');
 
   const {
     activeColumnDefs,
@@ -829,12 +830,12 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   // The phone's stock list (todo/plans/stock-phone-by-supplier.md). Edit mode,
   // the glossary cards and the Pending AI feed keep their own layouts.
   const phoneList = isMobile && !isEditMode && !glossaryMode && filterType !== 'Pending' && !draftMode && !phoneCardStudy();
-  const cardLayout = stockLayout === 'cards' && !isEditMode && !draftMode && filterType !== 'Pending' && !glossaryMode;
+  const cardLayout = (stockLayout === 'cards' || (isMobile && notesView)) && !isEditMode && !draftMode && filterType !== 'Pending' && !glossaryMode;
   const [phoneGroupBy, setPhoneGroupByState] = useState<PhoneGroupBy>(readPhoneGroupBy);
   const rooms = useStockRooms(!isMobile && winWidth >= ROOMS_MIN_WIDTH && !isEditMode && !glossaryMode && filterType !== 'Pending', groupedProducts, processedProducts.length, inventoryCategory === 'teaware' ? 'All wares' : 'All teas', inventoryGroupBy || 'vendor', setInventoryGroupBy, { rename: p => renameSupplier(p), details: p => stableOpenSupplier(p), assign: items => setUnknownSupplierProducts(items), open: p => stableOpenPanel(p), recount: (p, from) => stableStockRecount(p, from), photo: p => rowEditing.editorExtras(p).onPhoto(p), taste: p => rowEditing.editorExtras(p).onTaste(p), writing: canReviewDrafts ? writing : undefined, counted: (id, after, unit) => handleMovementRecorded(id, after, unit), moveTea: (id, key) => { void moveTea(id, key); }, tea: panelProduct && (localProducts.find(p => p.id === panelProduct.id) ?? panelProduct), closeTea: () => setPanelProduct(null), share: () => setShareToNetworkOpen(true), write: (id, field, value) => handleProductUpdate(id, field, value, { throwOnError: true }), supplierCode: g => supplierCodeOf(g.label, g.items, supplierCard), supplierPhoto: g => supplierPhotoOf(g.label, g.items, supplierCard), dropSupplier: async (g, withTeas) => { try { if (withTeas) { for (const p of g.items) await api.products.delete(p.id); setLocalProducts(prev => prev.filter(p => !g.items.some(item => item.id === p.id))); } const card = supplierCard(g.label, g.items.find(p => p.vendorId)?.vendorId); if (card) await api.customers.delete(card.id); showToast(`${g.label} deleted`, 'success'); } catch (err: any) { showToast(`Delete failed: ${err.message}`, 'error'); } }, remove: p => { setDeleteTarget({ id: p.id, name: p.givenName || p.productName }); setDeleteInput(''); }, sale: p => { setSaleTeaId(p.id); setInvoiceFromInventoryOpen(true); }, corpus: onCategoryChange ? { value: inventoryCategory === 'teaware' ? 'teaware' : 'tea', onChange: onCategoryChange } : undefined });
   // A laptop's Stock opens with every supplier folded to one line (useStockGroupFolds).
   const [collapsedGroups, toggleCollapsedGroup, setFolds] = useStockGroupFolds(searchParams, setSearchParams, {
-    foldsByDefault: !isMobile && (inventoryGroupBy || 'vendor') === 'vendor', searching: !!searchQuery?.trim() || writeMode, groups: groupedProducts,
+    foldsByDefault: !isMobile && (inventoryGroupBy || 'vendor') === 'vendor', searching: !!searchQuery?.trim() || writeMode || notesView, groups: groupedProducts,
   });
   // Curate samples shown in the Samples view, so its count includes them.
   const [curateSampleCount, setCurateSampleCount] = useState(0);
@@ -2296,7 +2297,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     onPhoto: (p: Product) => rowEditing.editorExtras(p).onPhoto(p), onTaste: (p: Product) => rowEditing.editorExtras(p).onTaste(p) };
   const deskBrowseBar = <StockBrowseBar {...stockBrowse} placeSwitch steps={sampleSteps.bar}>
     <StockGroupSwitch placement="bar" value={inventoryGroupBy || 'vendor'} onChange={setInventoryGroupBy} />
-    {rooms.rail && canReviewDrafts && <StockListChips open={writeMode ? 'write' : draftMode ? 'drafts' : null} toWrite={inventoryCategory === 'tea' ? toWrite.length : 0} drafts={categoryDrafts.length} />}
+    {rooms.rail && canReviewDrafts && <StockListChips open={notesView ? 'notes' : writeMode ? 'write' : draftMode ? 'drafts' : null} notes={notesCount} toWrite={inventoryCategory === 'tea' ? toWrite.length : 0} drafts={categoryDrafts.length} />}
     {!isEditMode && !draftMode && filterType !== 'Pending' && !glossaryMode && <StockLayoutChoice cards={cardLayout} onChoose={chooseStockLayout} />}
     {adjustSheet}
   </StockBrowseBar>;
@@ -2489,6 +2490,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
               <BottomSheet open={showOptions} onOpenChange={setShowOptions} title="Inventory actions">
                 <div className="px-1">
                   {deleteStockViewAction}
+                  {(notesCount > 0 || notesView) && <button type="button" onClick={() => { setShowOptions(false); setSearchParams(current => withParam(withParam(current, 'view', notesView ? null : 'notes'), 'place', null)); }} className={`${actionRow} text-tea-text hover:bg-tea-surface`}><Mic size={18} aria-hidden="true" />{notesView ? 'All teas' : `Notes not used yet · ${notesCount}`}</button>}
                   <button type="button" onClick={openIncoming} className={`${actionRow} text-tea-text hover:bg-tea-surface`}><Layers size={18} aria-hidden="true" />Incoming</button>
                   <button type="button" onClick={() => { setShowOptions(false); navigate('/account/journal'); }} className={`${actionRow} text-tea-text hover:bg-tea-surface`}><BookOpen size={18} aria-hidden="true" />Tasting library</button>
                   <button onClick={() => { onAddClick(); setShowOptions(false); }} className={`${actionRow} text-tea-text hover:bg-tea-gold/[0.06]`}><Plus size={18} className="shrink-0 text-tea-gold" /> Add tea</button>

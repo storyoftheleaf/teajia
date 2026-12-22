@@ -42,6 +42,8 @@ export interface Note {
   visibility: NoteVisibility;
 
   createdAt: string;
+  /** When its words went into the tea's writing; empty while the note waits. */
+  usedAt?: string;
 
   // Sync
   synced: boolean;
@@ -164,7 +166,7 @@ export const useNotesStore = create<NotesState>()(
       updateNote: (id, text) => {
         set(s => ({
           notes: s.notes.map(n =>
-            n.id === id ? { ...n, text, synced: false } : n
+            n.id === id ? { ...n, text, usedAt: n.text === text ? n.usedAt : undefined, synced: false } : n // new words wait to be used
           ),
         }));
       },

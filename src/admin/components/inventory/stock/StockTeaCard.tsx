@@ -3,6 +3,9 @@ import { Camera } from 'lucide-react';
 import { Button } from '../../../../components/shared/Button';
 import { ThumbImage } from '../../../../components/shared/ThumbImage';
 import { TeaCup } from '../../../../components/TeaCupIcon';
+import { TalkTool } from '../../../../components/tea/TeaNotes';
+import { requestRecordOnOpen } from '../../../../components/curate/recordOnOpen';
+import { useWaitingNotes } from '../../../../lib/teaNotes';
 import { TeaWideCard } from '../../../../components/tea/TeaWideCard';
 import { DecisionPair, pairAnswerOf, pairPatch } from '../../../../components/curate/DecisionControl';
 import { saveCompassEntry } from '../../../../components/curate/saveCompassEntry';
@@ -36,6 +39,7 @@ export function StockTeaCard({ product, stage, incoming, selected, bySupplier, o
   bySupplier?: boolean;
 }) {
   const price = useShopPrice();
+  const waiting = useWaitingNotes();
   const entries = useTeaCompassStore(state => state.entries);
   const name = splitItemCode(product.givenName || product.productName).name || 'Unnamed tea';
   const isWare = product.type === 'Teaware';
@@ -78,6 +82,7 @@ export function StockTeaCard({ product, stage, incoming, selected, bySupplier, o
       {!curateOnly && <span className="flex">
         {onPhoto && <button type="button" className="tea-wide-tool" aria-label={`${product.imageUrl ? 'Photos of' : 'Add a photo of'} ${name}`} onClick={() => onPhoto(product)}><Camera size={18} aria-hidden="true" /></button>}
         {onTaste && !isWare && <button type="button" className="tea-wide-tool" aria-label={`Taste ${name}`} onClick={() => onTaste(product)}><TeaCup size={19} strokeWidth={1.5} aria-hidden="true" /></button>}
+        <TalkTool className="tea-wide-tool" name={name} waiting={waiting.get(product.id) ?? 0} onTalk={() => { onOpen(product); requestRecordOnOpen(product.id); }} />
       </span>}
       {sample && !curateOnly ? <DecisionPair full look={1} label={`Want or reject ${name}`} value={entry ? pairAnswerOf(entry) : null} onChange={answer} />
         : <Button variant="plain" type="button" className="tea-wide-action" onClick={() => (nextStep ? onAction(product, stage) : onOpen(product))}>{nextStep ?? 'Open tea'}</Button>}

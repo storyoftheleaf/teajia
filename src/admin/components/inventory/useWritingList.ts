@@ -4,6 +4,9 @@ import { wisdomEntryApi } from '../../../lib/wisdomEntryApi';
 import { useAppStore } from '../../../lib/store';
 import { useToast } from '../Toast';
 import { inStockPlace, type StockPlaceFilter } from './stock/StockRowEditing';
+import { notesKeyOfRow } from './sampleRows';
+import { useWaitingNotes } from '../../../lib/teaNotes';
+import { useTeaCompassStore } from '../../../lib/teaCompassStore';
 import type { Product } from '../../types';
 
 /** The teas waiting to have their About this tea written or written again, read
@@ -38,11 +41,23 @@ function useWritingList(enabled: boolean) {
 }
 
 /** The teas Stock lists: one place's (Private, Shop, Published; samples keep their
- *  own room), or the whole writing list while its To write chip is on (?view=write). */
-export function useStockShown(table: Product[], all: Product[], place: StockPlaceFilter | null, writeView: boolean, enabled: boolean) {
+ *  own room), the whole writing list while its To write chip is on (?view=write),
+ *  or every tea and sample with a note not used yet (?view=notes). */
+export function useStockShown(table: Product[], all: Product[], place: StockPlaceFilter | null, view: 'write' | 'notes' | null, enabled: boolean, wares: boolean) {
   const writing = useWritingList(enabled);
+  const waiting = useWaitingNotes();
+  const entries = useTeaCompassStore(state => state.entries);
   const toWrite = useMemo(() => all.filter(product => product.type !== 'Teaware' && writing.ids.has(product.id)), [all, writing.ids]);
-  const writeMode = writeView && toWrite.length > 0;
-  const placeProducts = useMemo(() => writeMode ? toWrite : place ? table.filter(product => inStockPlace(product, place)) : table, [writeMode, toWrite, table, place]);
-  return { placeProducts, writing, toWrite, writeMode };
+  const writeMode = view === 'write' && toWrite.length > 0;
+  const notesMode = view === 'notes';
+  const withNotes = useMemo(() => {
+    const onShelf = all.filter(product => (product.type === 'Teaware') === wares && waiting.has(product.id));
+    if (notesMode) return { teas: table.filter(product => waiting.has(notesKeyOfRow(product.id))), count: 0 };
+    // Samples join the list only while it is open, so they are counted from their notes.
+    const shelfIds = new Set(all.map(product => product.id));
+    const samples = entries.filter(entry => waiting.has(entry.id) && (entry.category === 'teaware') === wares && !(entry.draftProductId && shelfIds.has(entry.draftProductId)));
+    return { teas: onShelf, count: onShelf.length + samples.length };
+  }, [all, table, entries, waiting, notesMode, wares]);
+  const placeProducts = useMemo(() => writeMode ? toWrite : notesMode ? withNotes.teas : place ? table.filter(product => inStockPlace(product, place)) : table, [writeMode, notesMode, withNotes, toWrite, table, place]);
+  return { placeProducts, writing, toWrite, writeMode, notesMode, notesCount: notesMode ? withNotes.teas.length : withNotes.count };
 }

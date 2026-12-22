@@ -2,6 +2,7 @@ import { ChevronLeft, ChevronRight, ExternalLink, Plus, Receipt, Share2, X } fro
 import { useState, type MouseEvent, type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Button } from '../../../../components/shared/Button';
+import { TeaNotes } from '../../../../components/tea/TeaNotes';
 import { TeaCup } from '../../../../components/TeaCupIcon';
 import { TeaPlaceSwitch, countedOn, type PlaceWrite } from '../TeaPlace';
 import { CountFreshness, unknownAmount } from '../CountFreshness';
@@ -121,6 +122,9 @@ export function StockTeaRail({ tea, back, supplierCode, order, onOpen, onClose, 
       <Button variant="plain" type="button" className="tap-target" aria-pressed={!deep} onClick={() => setSide(null)}>Quick</Button>
       <Button variant="plain" type="button" className="tap-target" aria-pressed={deep} onClick={() => setSide('deep')}>Deep</Button>
     </div>
+
+    {/* In Quick and Deep alike, so a card's mic always finds its recorder. */}
+    <TeaNotes key={`${tea.id}-notes`} productId={tea.id} />
 
     {deep ? <>
       {missing.length > 0 ? <div className="stock-tea-rail-missing">

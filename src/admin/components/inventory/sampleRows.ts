@@ -19,6 +19,9 @@ export const CURATE_ROW_PREFIX = 'curate:';
 export const isCurateRow = (id: string | null | undefined) => !!id && id.startsWith(CURATE_ROW_PREFIX);
 export const curateIdOfRow = (id: string) => id.slice(CURATE_ROW_PREFIX.length);
 
+/** The id a row's notes are held by: its Curate record for a sample row, else the product. */
+export const notesKeyOfRow = (id: string) => (isCurateRow(id) ? curateIdOfRow(id) : id);
+
 /** A product is in its sample state when its purpose says so, or it is a Curate-only sample row. */
 export const isSampleRow = (p: Product) => isCurateRow(p.id) || effectivePurpose(p) === 'sample';
 

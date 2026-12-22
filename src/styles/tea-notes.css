@@ -1,0 +1,26 @@
+/* The notes left on a tea (TeaNotes), the mic on its card, and the sign that a
+   note there has not gone into the writing yet. */
+.tea-talk-tool { position: relative; }
+.tea-talk-tool[data-waiting] { color: var(--tea-gold-lt); }
+.tea-talk-tool[data-waiting]::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - var(--space-4));
+  left: calc(50% + var(--space-2));
+  width: calc(var(--space-1) * 1.5);
+  height: calc(var(--space-1) * 1.5);
+  border-radius: var(--radius-round);
+  background: var(--tea-gold-lt);
+}
+.tea-notes-mark { display: inline-flex; flex: none; align-self: center; color: var(--tea-gold-lt); }
+.tea-said { padding-block: var(--space-2); }
+.tea-said__talk { display: flex; align-items: center; gap: var(--space-2); }
+.tea-said .tea-talk-line__button { min-height: var(--tap-min); padding-inline: var(--space-3); font-size: var(--fs-ui-16); }
+.tea-said__type { flex: none; min-height: var(--tap-min); padding-inline: var(--space-2); font-size: var(--fs-ui-13); color: var(--tea-text-sec); }
+.tea-said__box { display: grid; gap: var(--space-1); padding-top: var(--space-2); }
+.tea-said__list { display: grid; gap: var(--space-3); margin: 0; padding: var(--space-3) 0 var(--space-1); list-style: none; }
+.tea-said__list > li { min-width: 0; }
+.tea-said__meta { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); font-size: var(--fs-ui-12); color: var(--tea-text-sec); font-variant-numeric: lining-nums tabular-nums; }
+.tea-said__words, .tea-said__words > button { display: block; width: 100%; font-family: var(--font-body); font-size: var(--fs-ui-15); line-height: var(--lh-subtitle); color: var(--tea-text); text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; font-variant-numeric: lining-nums; }
+.tea-note-use { font-family: var(--font-sans); font-size: var(--fs-ui-12); color: var(--tea-gold-lt); font-variant-numeric: lining-nums tabular-nums; }
+.tea-note-use[data-used] { color: var(--tea-text-sec); }

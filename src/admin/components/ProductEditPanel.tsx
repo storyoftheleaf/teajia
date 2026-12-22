@@ -32,6 +32,7 @@ import { TastingEditorModal } from './TastingEditorModal';
 import { QrCodeModal } from './QrCodeModal';
 import { ProductCollectionsSection } from './collections/ProductCollectionsSection';
 import { SalesPermissionsPanel } from './sales/SalesPermissionsPanel';
+import { TeaNotes } from '../../components/tea/TeaNotes';
 import { CollectionPill } from './collections/CollectionPill';
 import { AutocompleteInput } from '../../components/TeaCompass/AutocompleteInput';
 import { buildVarietyDataMap, getTeaVarietySuggestions } from '../../data/teaVarieties';
@@ -1710,6 +1711,7 @@ const ProductEditPanelImpl: React.FC<ProductEditPanelProps> = ({
               </TeaLine>
             </div>
             <div id="tea-section-story" className="px-4 pt-3 pb-3 border-b border-tea-border">
+              <TeaNotes key={product.id} productId={product.id} />
               <div className="flex items-center justify-between mb-1.5">
                 <span className="curate-v2-label">Introduction</span>
                 <span className="text-ui-11 text-admin-text-dim">What the shop page says</span>

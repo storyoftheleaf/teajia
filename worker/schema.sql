@@ -2395,7 +2395,9 @@ CREATE TABLE IF NOT EXISTS notes (
   visibility       TEXT NOT NULL DEFAULT 'private',  
 
   created_at       TEXT NOT NULL DEFAULT (datetime('now'))
-, deleted INTEGER DEFAULT 0);
+, deleted INTEGER DEFAULT 0,
+  -- When its words went into the tea's writing (0199); empty while it waits.
+  used_at          TEXT);
 
 CREATE TABLE IF NOT EXISTS personal_cellar_items (
   id                TEXT PRIMARY KEY,

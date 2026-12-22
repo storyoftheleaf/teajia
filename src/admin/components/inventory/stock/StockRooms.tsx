@@ -10,6 +10,7 @@ import { moveSeller, savedSellerOrder, sellerDragProps, teaDropTarget } from './
 import { PointerMenu, type PointerMenuItem } from '../../../../components/shared/PointerMenu';
 import { ConfirmDialog } from '../../../../components/shared/ConfirmDialog';
 import { useCopyTeaLink } from '../teaLink';
+import { requestRecordOnOpen } from '../../../../components/curate/recordOnOpen';
 import { StockTeaRail } from './StockTeaRail';
 import { StockSampleRail } from './StockSampleRail';
 import { curateIdOfRow, isCurateRow } from '../sampleRows';
@@ -269,6 +270,7 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
     const others = groupBy === 'vendor' && actions.moveTea ? groups.filter(group => !group.items.some(item => item.id === tea.id)) : [];
     if (others.length) items.push({ label: 'Move to', items: [...others].sort((a, b) => a.label.localeCompare(b.label)).map(group => ({ label: group.label, run: () => actions.moveTea?.(tea.id, group.key) })) });
     if (actions.photo) items.push({ label: 'Photo', run: () => actions.photo?.(tea) });
+    if (actions.open) items.push({ label: 'Leave a voice note', run: () => { actions.open?.(tea); requestRecordOnOpen(tea.id); } });
     if (actions.taste) items.push({ label: 'Taste', run: () => actions.taste?.(tea) });
     if (actions.sale) items.push({ label: 'Quick sale', hint: 'S', run: () => actions.sale?.(tea) });
     if (actions.recount) items.push({ label: 'Recount', run: () => actions.recount?.(tea, line) });

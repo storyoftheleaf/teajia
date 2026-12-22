@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { describe, expect, it, vi } from 'vitest';
 vi.mock('../../context/ThemeContext', () => ({ useTheme: () => ({ theme: 'light' }) }));
-vi.mock('../../lib/teaCompassStore', () => ({ useTeaCompassStore: () => vi.fn() }));
+vi.mock('../../lib/teaCompassStore', () => ({ useTeaCompassStore: (pick: (state: unknown) => unknown) => pick({ entries: [] }) ?? vi.fn() }));
 vi.mock('./LibraryGivenName', () => ({ LibraryGivenName: () => null }));
 vi.mock('../../lib/teaCompassSync', () => ({ syncCompassEntries: vi.fn() }));
 vi.mock('../shared/BottomSheet', () => ({ BottomSheet: () => null }));

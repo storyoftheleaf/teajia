@@ -30,13 +30,28 @@ export async function saveRecordedTeaNote(entryId: string, recording?: VoiceReco
     entries: state.entries.map(appendClip),
     pendingEntries: state.pendingEntries.map(appendClip),
   }));
-  const row = result.note;
+  keepNoteHere(result.note, accountId, userId, { compassEntryId: entryId });
+  return true;
+}
+
+/** A recording on a tea in Stock: the Worker keeps it as a private note on that tea. */
+export async function saveRecordedProductNote(productId: string, recording?: VoiceRecording): Promise<boolean> {
+  const { activeAccountId: accountId, activeUserId: userId } = useAppStore.getState();
+  if (!accountId || !userId) return false;
+  if (!recording) throw new Error('Recording saved on this device. Retry to save its audio with this tea.');
+  const result = await api.attachTranscriptionToProduct(recording.recordingId, productId, { accountId, userId });
+  const app = useAppStore.getState();
+  if (app.activeAccountId !== accountId || app.activeUserId !== userId) return false;
+  keepNoteHere(result.note, accountId, userId, { teaKey: productId, compassEntryId: result.note.compass_entry_id ?? undefined });
+  return true;
+}
+
+function keepNoteHere(row: Record<string, any>, accountId: string, userId: string, tea: Pick<Note, 'teaKey' | 'compassEntryId'>) {
   const note: Note = {
-    id: row.id, accountId, compassEntryId: entryId, teaKey: row.tea_key ?? undefined,
+    id: row.id, accountId, teaKey: row.tea_key ?? undefined, ...tea,
     text: row.text, sourceType: 'voice', authorId: row.author_id ?? userId,
-    authorName: row.author_name ?? 'You', visibility: 'private', createdAt: row.created_at, synced: true,
+    authorName: row.author_name ?? 'You', visibility: 'private', createdAt: row.created_at, usedAt: row.used_at ?? undefined, synced: true,
   };
   useNotesStore.setState(state => state.personScopeKey === notesPersonKey(accountId, userId)
     ? { notes: [...state.notes.filter(existing => existing.id !== note.id), note] } : state);
-  return true;
 }
