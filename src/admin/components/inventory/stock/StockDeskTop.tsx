@@ -30,7 +30,7 @@ export function StockDeskTop({ search, onAdd, onSale, more, tabs, trail }: Props
       {open
         ? <label className="stock-desk-search">
           <Search size={14} aria-hidden="true" />
-          <input ref={search.inputRef} autoFocus value={search.value} onChange={event => search.onChange(event.target.value)}
+          <input ref={search.inputRef} autoFocus={typing} value={search.value} onChange={event => search.onChange(event.target.value)}
             onFocus={() => setTyping(true)} onBlur={() => setTyping(false)}
             onKeyDown={event => { if (event.key === 'Escape') event.currentTarget.blur(); }}
             aria-label={search.label} placeholder="Search" />
