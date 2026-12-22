@@ -11,7 +11,7 @@ type Props = {
   more: { open: boolean; onOpenChange: (open: boolean) => void; items: ReactNode };
   /** The folder tabs, on the list's top edge. */
   tabs: ReactNode;
-  /** Filter chips and anything else that ends the tab row. */
+  /** Filter chips; Back and Forward end the tab row. */
   trail?: ReactNode;
 };
 
@@ -22,7 +22,6 @@ type Props = {
 export function StockDeskTop({ search, onAdd, onSale, more, tabs, trail }: Props) {
   return <div className="stock-desk-top" data-testid="inventory-primary-row" data-inventory-header-row>
     <div className="stock-desk-tools">
-      <AdminHistoryArrows size={16} />
       <label className="stock-desk-search">
         <Search size={14} aria-hidden="true" />
         <input ref={search.inputRef} value={search.value} onChange={event => search.onChange(event.target.value)}
@@ -38,6 +37,6 @@ export function StockDeskTop({ search, onAdd, onSale, more, tabs, trail }: Props
       </AnchoredMenu>
     </div>
     {tabs}
-    {trail && <div className="stock-desk-trail">{trail}</div>}
+    <div className="stock-desk-trail">{trail}<AdminHistoryArrows size={16} /></div>
   </div>;
 }
