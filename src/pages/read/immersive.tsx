@@ -334,7 +334,7 @@ export const ShareButton: React.FC<{ variant: 'bar' | 'end' }> = ({ variant }) =
         data-testid={variant === 'bar' ? 'read-share-bar' : 'read-share-end'}
         style={
           variant === 'bar'
-            ? { flexShrink: 0, background: 'none', border: 0, cursor: 'pointer', padding: '12px 0 12px 8px', margin: '-12px 0', fontFamily: F.mono, fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', color: C.taupe }
+            ? { flexShrink: 0, background: 'none', border: 0, cursor: 'pointer', padding: '12px 0 12px 8px', margin: '-12px 0', fontFamily: 'var(--font-masthead)', fontWeight: 500, fontSize: 14, letterSpacing: '0.12em', textTransform: 'uppercase', color: C.taupe }
             : { background: 'none', border: 0, cursor: 'pointer', padding: '12px 0', fontFamily: F.display, fontStyle: 'italic', fontSize: 20, color: C.ink }
         }
       >
