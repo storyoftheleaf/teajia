@@ -2,9 +2,18 @@
  *  step 3, Adrian 2026-11-27: "you can't talk to a tea already in the
  *  Library"). The card asks; the opened tea's recorder takes the ask once. */
 let requested: { entryId: string; at: number } | null = null;
+const waiting = new Set<() => void>();
+
+/** Tells a recorder already on screen that its card's mic was tapped, so a tea
+ *  that is open starts recording too. */
+export function onRecordRequest(listener: () => void): () => void {
+  waiting.add(listener);
+  return () => { waiting.delete(listener); };
+}
 
 export function requestRecordOnOpen(entryId: string) {
   requested = { entryId, at: Date.now() };
+  waiting.forEach(listener => listener());
 }
 
 /** True once, for the tea that was asked for within the last few seconds. */

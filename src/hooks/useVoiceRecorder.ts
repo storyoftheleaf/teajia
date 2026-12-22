@@ -209,6 +209,7 @@ export function useVoiceRecorder(
           pendingService.acknowledge);
           if (accepted === 'superseded') return;
           if (accepted === 'deferred') {
+            if (mediaRecorderRef.current?.state === 'recording') return;
             setPendingRecording(recording);
             setErrorMessage('Recording saved. Open its original entry to add the transcript.');
             setState('error');
@@ -217,6 +218,8 @@ export function useVoiceRecorder(
           continue;
         }
 
+        // A note being spoken keeps its stop button; the earlier one shows after it.
+        if (mediaRecorderRef.current?.state === 'recording') return;
         setPendingRecording(recording);
         setErrorMessage(recording.error ?? 'Recording saved. Transcription pending.');
         setState('error');

@@ -1,0 +1,53 @@
+import { useEffect, useRef } from 'react';
+import { Mic } from 'lucide-react';
+import { useAppStore } from '../../lib/store';
+import { useVoiceRecorder } from '../../hooks/useVoiceRecorder';
+import { saveRecordedTeaNote, saveRecordedProductNote } from '../../lib/recordedTeaNote';
+import { onRecordRequest, takeRecordRequest } from '../curate/recordOnOpen';
+
+type RecordVoiceProps = { compact?: boolean; line?: boolean } & ({ entryId: string; productId?: undefined } | { productId: string; entryId?: undefined });
+
+/** The one recorder for a tea: a Curate record (`entryId`) or a tea in Stock
+ *  (`productId`). What is said is kept exactly as said, as a private note.
+ *  `line`: a full row that says what it does (Adrian, 2026-12-15: "make it easy
+ *  for me to talk into it"). A card's mic opens the tea and starts it. */
+export function RecordVoice({ entryId, productId, compact = false, line = false }: RecordVoiceProps) {
+  const userId = useAppStore(s => s.activeUserId) ?? 'guest';
+  const accountId = useAppStore(s => s.activeAccountId) ?? 'guest';
+  const teaId = (productId ?? entryId)!;
+  const context = `${productId ? 'stock' : 'curate'}:${userId}:${accountId}:${teaId}`;
+  const button = useRef<HTMLButtonElement>(null);
+  const voice = useVoiceRecorder(async (_text, capturedContext, recording) => {
+    if (capturedContext !== context || useAppStore.getState().activeAccountId !== accountId || (useAppStore.getState().activeUserId ?? 'guest') !== userId) return false;
+    return productId ? saveRecordedProductNote(productId, recording) : saveRecordedTeaNote(teaId, recording);
+  }, context, userId);
+  const { handlePress } = voice;
+  useEffect(() => {
+    const take = () => {
+      if (!takeRecordRequest(teaId)) return;
+      handlePress();
+    };
+    take();
+    return onRecordRequest(take);
+  }, [teaId, handlePress]);
+  // Once it is listening the tea has settled into place, so the line he taps to stop is on screen.
+  const recording = voice.state === 'recording';
+  useEffect(() => {
+    if (recording) button.current?.scrollIntoView?.({ block: 'center', inline: 'nearest' });
+  }, [recording]);
+  return <div className={compact || line ? 'contents' : 'space-y-2'}>
+    <div className={line ? 'tea-talk-line' : 'flex flex-wrap items-center gap-3'}>
+      <button ref={button} type="button" className={line ? 'tea-talk-line__button tap-target' : 'tap-target min-h-tap inline-flex items-center gap-2 text-ui-12 text-tea-text-sec'}
+        aria-label={line ? undefined : 'Record a note'} aria-pressed={voice.state === 'recording'} disabled={voice.state === 'transcribing' || voice.state === 'error'} onClick={voice.handlePress}>
+        <Mic size={line ? 18 : 14} />{line
+          ? <span>{voice.state === 'recording' ? 'Listening… tap to save' : voice.state === 'transcribing' ? 'Writing it down…' : 'Talk about this tea'}</span>
+          : voice.state === 'recording' ? 'Stop recording' : voice.state === 'transcribing' ? 'Transcribing…' : compact ? 'Record' : 'Record a note'}
+      </button>
+      {voice.state === 'error' && !voice.pendingRecording && <button type="button" className="tap-target min-h-tap text-ui-12 text-tea-gold" onClick={() => void voice.discardPending()}>Try recording again</button>}
+      {voice.pendingRecording && <button type="button" className="tap-target min-h-tap text-ui-12 text-tea-gold" disabled={voice.state === 'transcribing'} onClick={() => void voice.retryPending()}>Retry transcript</button>}
+      {voice.pendingRecording && <button type="button" className="tap-target min-h-tap text-ui-12 text-tea-text-sec" disabled={voice.state === 'transcribing'} onClick={() => void voice.discardPending()}>Discard recording</button>}
+    </div>
+    {voice.errorMessage && <p role="alert" className="text-ui-12 text-tea-text-sec">{voice.errorMessage}</p>}
+    {!compact && !line && <p className="text-ui-11 text-tea-text-dim">Recordings join the same source material used in Source and Library.</p>}
+  </div>;
+}

@@ -13,7 +13,10 @@ import { StructuredTeaFields } from './StructuredTeaFields';
 import { TeaFreightTag, TeaSourcingConnections, useTeaSupplier, useTeaSupplierQuote } from '../curate/TeaSourcingConnections';
 import { TeaLeaf, TeaLeafRow } from '../curate/TeaSheetLeaves';
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { TeaRecordFields, RecordVoice } from './TeaRecordFields';
+import { TeaRecordFields } from './TeaRecordFields';
+import { RecordVoice } from '../shared/RecordVoice';
+import { NoteComposer, NoteUse } from '../tea/TeaNotes';
+import { isHisNote, noteDay } from '../../lib/teaNotes';
 import { TeaRecordAssistant } from './TeaRecordAssistant';
 import { LibraryInlineValue } from './LibraryInlineValue';
 import { PhotoCapture } from './PhotoCapture';
@@ -81,8 +84,6 @@ function RecordGroup({ title, children, active }: { title: string; children: Rea
   if (!active) return null;
   return <section className="space-y-3 py-3" aria-label={title}>{children}</section>;
 }
-/** A note's day, short ("15 Dec"), above his words. */
-const noteDate = (at: string) => { const day = new Date(at); return Number.isNaN(day.getTime()) ? '' : day.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); };
 
 export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = ({ entryId, previewEntry, embedded = false, onEdit, onOpenInventory, onClose, onShare, onAcquire }) => {
   const fillFromLabel = useFillFromLabel(entryId);
@@ -404,20 +405,14 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
               his own words on the tea. Integrate into description is the second,
               separate step: AI reworks the description from his words and the
               sources, and he reviews it before anything is saved. */}
-          <div className="tea-sheet-talk">
-            <div className="min-w-0 flex-1"><RecordVoice key={`${entry.id}:${talkKey}`} entryId={entry.id} line /></div>
-            <button type="button" className="tea-sheet-talk__type tap-target" aria-expanded={typing} onClick={() => setTyping(open => !open)}>Type</button>
-          </div>
-          {(typing || newNote.trim()) && <div className="space-y-1 pt-2">
-            <label className="block"><span className="sr-only">Add a note</span>
-              <textarea aria-label="Add a note" rows={2} autoFocus value={newNote} onChange={event => { setNewNote(event.target.value); setNoteMessage(''); }} placeholder="Your words about this tea…" className="input-field w-full min-w-0 resize-y px-3 py-2 text-ui-16" />
-            </label>
-            {newNote.trim() && <button type="button" onClick={() => { addNote(); setTyping(false); }} className={actionClass}>Keep these words</button>}
-          </div>}
+          <NoteComposer look={{ row: 'tea-sheet-talk', type: 'tea-sheet-talk__type', box: 'space-y-1 pt-2' }}
+            recorder={<RecordVoice key={`${entry.id}:${talkKey}`} entryId={entry.id} line />}
+            typing={typing} onToggle={() => setTyping(open => !open)} text={newNote} onText={value => { setNewNote(value); setNoteMessage(''); }}
+            keep={<button type="button" onClick={() => { addNote(); setTyping(false); }} className={actionClass}>Keep these words</button>} />
           {noteMessage && <p role="status" className="text-ui-12 text-tea-text-sec">{noteMessage}</p>}
           {notes.length > 0 && <ul className="tea-words" aria-label="Your words on this tea">
             {newestFirst.map(note => <li key={note.id} className="tea-words__note">
-              {note.createdAt && <span className="tea-words__date"><Figures>{noteDate(note.createdAt)}</Figures></span>}
+              {note.createdAt && <span className="tea-words__date"><Figures>{noteDay(note.createdAt)}</Figures>{isHisNote(note) && note.authorId === userId && <> · <NoteUse note={note} /></>}</span>}
               <LibraryInlineValue multiline value={note.text} display={<Figures>{note.text}</Figures>} label={`Edit this ${note.sourceType === 'voice' ? 'voice note' : 'note'}`}
                 className="tea-words__text" onSave={async text => { if (text.trim() && text !== note.text) editNote(note.id, text); }} />
             </li>)}

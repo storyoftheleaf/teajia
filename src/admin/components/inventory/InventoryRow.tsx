@@ -1,6 +1,7 @@
 import '../../../styles/manage-rooms.css';
 import { mediaUrl } from '../../../lib/mediaUrl';
 import { ThumbImage } from '../../../components/shared/ThumbImage';
+import { NotesWaitingMark } from '../../../components/tea/TeaNotes';
 import { WrittenMark } from './WrittenMark';
 import { CountFreshness, unknownAmount } from './CountFreshness';
 import type { FormPricingChanges } from './stock/FormPricingSheet';
@@ -17,7 +18,7 @@ import { DRAFT_NAME_ACTION, distinctGivenName, draftDisplayNames, stripMatchingY
 import { isOutOfStock } from './domain';
 import { sampleAcquisitionLabel, stockHoldingLabel } from './stockHoldingLabel';
 import { shippingRateUsdFor } from '../../../lib/shippingRate';
-import { isSampleRow, joinItemCode, linkedEntryId, sampleQuote, splitItemCode } from './sampleRows';
+import { isSampleRow, joinItemCode, linkedEntryId, notesKeyOfRow, sampleQuote, splitItemCode } from './sampleRows';
 import { useTeaCompassStore } from '../../../lib/teaCompassStore';
 import { TeaCodeButton } from '../../../components/shared/TeaCodeButton';
 import { useTeaShortCode } from '../../hooks/useTeaShortCode';
@@ -276,7 +277,7 @@ function InventoryRowBase(props: InventoryRowProps) {
                     {draftNames?.primary ?? displayName}
                   </button>
                   {/* The name, then the mark that its writing is done (Adrian, 2026-12-17: no dates on this page). */}
-                  <span className="ml-1.5 inline-flex shrink-0 items-center text-ui-11"><WrittenMark product={product} /></span>
+                  <span className="ml-1.5 inline-flex shrink-0 items-center text-ui-11"><WrittenMark product={product} /><NotesWaitingMark teaId={notesKeyOfRow(product.id)} /></span>
                 </span>
               )}
               <span className="font-sans text-ui-11 text-tea-text-dim mt-0 leading-tight truncate block" style={{ letterSpacing: '0.02em' }}>

@@ -6,7 +6,9 @@ import { Button } from '../shared/Button';
 import { TeaCodeButton } from '../shared/TeaCodeButton';
 import React, { useRef, useState } from 'react';
 import { AnimatePresence } from 'framer-motion';
-import { LoaderCircle, Camera, Mic } from 'lucide-react';
+import { LoaderCircle, Camera } from 'lucide-react';
+import { TalkTool } from '../tea/TeaNotes';
+import { useWaitingNotes } from '../../lib/teaNotes';
 import { requestRecordOnOpen } from '../curate/recordOnOpen';
 import { useToast } from '../../admin/components/Toast';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
@@ -97,6 +99,7 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
   const fillFromLabel = useFillFromLabel(entry.id);
   const redesign = useCurateRedesign();
   const pairOn = !!redesign?.pair && !readOnly;
+  const waitingNotes = useWaitingNotes();
   const plain = !!redesign;
   const priceWord = plain ? 'Price' : 'Quote';
   const [typeOpen, setTypeOpen] = useState(false);
@@ -161,7 +164,7 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
   // Tapping the code opens the tea's details (Adrian, 2026-11-28); the rest of the row stays plain text.
   const code = shortCode && <TeaCodeButton code={shortCode} name={title} onOpen={() => openDetail()} stacked={Boolean(redesign)} testId="library-card-code" />;
   // New Curate (Adrian, 2026-11-29): the code stacked V1 over T7 in the card's top right corner, and the mic with the photo and the cup, one row of tools.
-  const mic = !readOnly && <Button variant="plain" type="button" className="tap-target library-more-action" aria-label={`Talk about ${title}`} title="Record a note about this tea" onClick={() => { requestRecordOnOpen(entry.id); openDetail(); }}><Mic size={16} /></Button>;
+  const mic = !readOnly && <TalkTool className="tap-target library-more-action" size={16} name={title} waiting={waitingNotes.get(entry.id) ?? 0} onTalk={() => { requestRecordOnOpen(entry.id); openDetail(); }} />;
 
 
   // Each part of the card once, so the upright card and the horizontal one say and save the same thing.

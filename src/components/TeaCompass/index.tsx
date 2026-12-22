@@ -36,6 +36,7 @@ import { readLibraryPricePreference } from './libraryPriceDisplay';
 import { BrowseView } from './BrowseView';
 import { LedgerView } from './LedgerView';
 import { useLibraryRecordSelection } from '../curate/useLibraryRecordSelection';
+import { onRecordRequest, takeRecordRequest } from '../curate/recordOnOpen';
 import { useVoiceRecorder } from '../../hooks/useVoiceRecorder';
 import { usePlatformPrivilege } from '../../lib/permissions';
 import { CompassShareModal } from './CompassShareModal';
@@ -665,6 +666,13 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
     handlePress: voiceRecorder.handlePress,
     hasPendingRecording: Boolean(voiceRecorder.pendingRecording),
   };
+  // A card's mic that opened this tea here (a sample in Stock on a phone) starts it recording.
+  const startVoice = voiceRecorder.handlePress;
+  useEffect(() => {
+    const take = () => { if (activeEntryId && mode === 'sourcing' && takeRecordRequest(activeEntryId)) startVoice(); };
+    take();
+    return onRecordRequest(take);
+  }, [activeEntryId, mode, startVoice]);
   const isPlatformPrivileged = usePlatformPrivilege();
 
 

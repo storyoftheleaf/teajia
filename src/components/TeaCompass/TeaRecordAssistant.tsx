@@ -8,6 +8,7 @@ import { useNotesStore } from '../../lib/notesStore';
 import { plainFailure } from '../curate/plainFailure';
 import { SAID_LABEL } from '../curate/saidFiling';
 import { ArTalkLinks, useArTeaSources, type StagedArPassage } from './ArTeaSources';
+import { setNotesUsed } from '../../lib/teaNotes';
 import { TeaDescriptionReview, teaDescriptionSourceSignature, type DescriptionSelection } from './TeaDescriptionReview';
 import { DraftVoiceMaterial } from './DraftVoiceMaterial';
 import { WorkingMaterialReview, type WorkingMaterialResult } from './WorkingMaterialReview';
@@ -224,6 +225,8 @@ export function AssistantReview({ entry, onClose, onCommitChange, initialSource 
       if (!mounted.current || !teaRecordScopeMatches(scope, currentScope(entry.id))) return;
       if (Object.keys(patch).length && !store.getEntry(entry.id)?.synced) throw new Error('Accepted details are saved on this device and will sync when the connection returns.');
       if (keepNotes && savedNote.current && !useNotesStore.getState().notes.find(note => note.id === savedNote.current)?.synced) throw new Error('Working notes are saved on this device and will sync when the connection returns.');
+      // The notes the saved description was written from stop waiting; a miss here never undoes the save.
+      if (description) await setNotesUsed(descriptionSources.flatMap(source => source.id.startsWith('note:') ? [source.id.slice('note:'.length)] : []), true).catch(() => {});
       onClose();
     } catch (failure) {
       if (mounted.current && teaRecordScopeMatches(scope, currentScope(entry.id))) setError(`${linked ? `${linked} passage${linked > 1 ? 's' : ''} linked. ` : ''}${plainFailure(failure, 'Saving accepted changes')}`);

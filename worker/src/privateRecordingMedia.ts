@@ -13,13 +13,16 @@ export function recordingAudioUrl(id: string): string {
   return `/api/transcriptions/${encodeURIComponent(id)}/audio`;
 }
 
+/** A recording is kept while a tea holds it: as a clip on a Curate record, or as a note on a tea in Stock. */
 export function linkedRecordingSql(recordingAlias = 'private_recordings'): string {
-  return `EXISTS (
+  return `(EXISTS (
+    SELECT 1 FROM notes n WHERE n.id = 'recording-' || ${recordingAlias}.id AND n.account_id = ${recordingAlias}.account_id AND n.tea_key IS NOT NULL
+  ) OR EXISTS (
     SELECT 1 FROM tea_compass_entries e,
       json_each(CASE WHEN json_valid(e.audio_clips) THEN e.audio_clips ELSE '[]' END) clip
     WHERE e.account_id = ${recordingAlias}.account_id
       AND json_extract(clip.value, '$.url') = '/api/transcriptions/' || ${recordingAlias}.id || '/audio'
-  )`;
+  ))`;
 }
 
 export async function readOwnedRecording(db: D1Database, id: string, accountId: string, userId: string) {

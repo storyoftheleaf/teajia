@@ -1,3 +1,4 @@
+import { keepRecordingOnProduct, setNotesUsed } from './teaNotes';
 import { closeWisdomEntryRequests, listingNeedsEntryRefusal, readWisdomEntryRequests, requestRewrite, requestWisdomEntry } from './wisdomEntryRequests';
 import { withVisitorAddress } from './visitorAddress';
 import { PUBLIC_PRODUCT_BASE_SQL, PUBLIC_PRODUCT_DETAIL_STATUS_SQL, PUBLIC_PRODUCT_LINK_SQL } from './publicProductSql';
@@ -12459,7 +12460,14 @@ const handleAttachPrivateRecording: Handler = async (request, env, params) => {
   if (row.status !== 'completed' || !row.transcript) {
     return restError(409, 'Transcribe this recording before saving it to the tea', 'recording_not_completed');
   }
-  const body = await request.json() as { compass_entry_id?: string };
+  const body = await request.json() as { compass_entry_id?: string; product_id?: string };
+  if (typeof body.product_id === 'string' && body.product_id) {
+    if (!await env.MEDIA_BUCKET?.head(row.object_key)) return restError(410, 'Recording audio is no longer available', 'recording_expired');
+    const kept = await keepRecordingOnProduct(env, { ...ctx, name: ctx.name || 'You' }, row.id, fixTeaVoiceText(row.transcript).text, body.product_id);
+    if (kept.error === 'missing') return restError(404, 'Tea not found', 'product_not_found');
+    if (kept.error) return restError(409, 'This recording already belongs to another tea', 'recording_already_attached');
+    return json({ recording_id: row.id, audio_url: recordingAudioUrl(row.id), note: kept.note });
+  }
   if (typeof body.compass_entry_id !== 'string' || !body.compass_entry_id) {
     return restError(400, 'Choose the tea this recording belongs to', 'entry_required');
   }
@@ -20939,6 +20947,7 @@ const handleSyncNotes: Handler = async (request, env) => {
         visibility, created_at)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       ON CONFLICT(id) DO UPDATE SET
+        used_at = CASE WHEN notes.text = excluded.text THEN notes.used_at END,
         text = excluded.text,
         tea_key = excluded.tea_key,
         visibility = excluded.visibility
@@ -20956,6 +20965,17 @@ const handleSyncNotes: Handler = async (request, env) => {
 
   if (stmts.length > 0) await env.DB.batch(stmts);
   return json({ synced: stmts.length });
+};
+
+/** Mark notes used in the tea's writing, or waiting again (worker/src/teaNotes.ts). */
+const handleSetNotesUsed: Handler = async (request, env) => {
+  const ctx = await requireAccount(request, env);
+  if ('error' in ctx) return ctx.error;
+  const body = await request.json().catch(() => null) as { note_ids?: unknown; used?: unknown } | null;
+  if (!Array.isArray(body?.note_ids) || body.note_ids.some(id => typeof id !== 'string') || typeof body.used !== 'boolean') {
+    return restError(400, 'Choose the notes and whether they are used', 'validation_failed');
+  }
+  return json({ changed: await setNotesUsed(env, ctx.accountId, ctx.userId, body.note_ids as string[], body.used) });
 };
 
 const handleSyncNoteSessions: Handler = async (request, env) => {
@@ -36307,6 +36327,7 @@ const routes: [string, string, Handler][] = [
   // Notes — unified thread
   ['GET',  '/api/notes',              handleGetNotes],
   ['POST', '/api/notes/sync',         handleSyncNotes],
+  ['POST', '/api/notes/used',         handleSetNotesUsed],
   ['POST', '/api/note-sessions/sync', handleSyncNoteSessions],
 
   // Compass Sharing

@@ -1,4 +1,6 @@
 import '../../../../styles/manage-rooms.css';
+import { NotesWaitingMark } from '../../../../components/tea/TeaNotes';
+import { notesKeyOfRow } from '../sampleRows';
 import { WrittenMark } from '../WrittenMark';
 import { CountFreshness } from '../CountFreshness';
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -382,7 +384,7 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
                     className={`${COLS} flex-1 min-w-0 ${onPhoto && !selectMode ? "pl-1" : "pl-4"} pr-3 text-left min-h-[46px] select-none [-webkit-touch-callout:none]`}
                   >
                     <span className="min-w-0 py-1.5 pr-2">
-                      <span className="flex min-w-0 items-baseline gap-1.5"><span className={`line-clamp-2 font-display text-ui-17 font-semibold leading-tight ${isFocused || isSel ? 'text-tea-gold' : 'text-tea-text'}`}>{p.productName}</span><span className="inline-flex shrink-0 items-center text-ui-11"><WrittenMark product={p} /></span></span>
+                      <span className="flex min-w-0 items-baseline gap-1.5"><span className={`line-clamp-2 font-display text-ui-17 font-semibold leading-tight ${isFocused || isSel ? 'text-tea-gold' : 'text-tea-text'}`}>{p.productName}</span><span className="inline-flex shrink-0 items-center text-ui-11"><WrittenMark product={p} /><NotesWaitingMark teaId={notesKeyOfRow(p.id)} /></span></span>
                       <span className="flex items-center gap-1.5 text-ui-11 leading-tight text-tea-text-sec min-w-0">
                         {String(p.year ?? '').trim() && <span className="shrink-0 font-mono tabular-nums text-tea-text">{String(p.year).trim()} ·</span>}
                         {(() => {
