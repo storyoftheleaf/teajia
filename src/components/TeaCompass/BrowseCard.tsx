@@ -1,4 +1,5 @@
 import '../../styles/manage-rooms.css';
+import { useFillFromLabel } from '../curate/useFillFromLabel';
 import { moneyMark } from '../../lib/currency';
 import { CapturePhotoImage, CapturePhotoThumbnail } from '../curate/CapturePhotoImage';
 import { Button } from '../shared/Button';
@@ -93,6 +94,7 @@ function tastingWords(tasting: TastingData | undefined): string {
 
 export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, readOnly = false, tastingRecorded, onOpenTasting, onEdit, onSelect, onOpenDetail, isSelected, onAcquire, pricePreference = DEFAULT_LIBRARY_PRICE, rates, purchaseState, purchaseStatusUnknown, sampleBatch, onOpenSampleBatch, shortCode, guide, wide = false }) => {
   const { showToast } = useToast();
+  const fillFromLabel = useFillFromLabel(entry.id);
   const redesign = useCurateRedesign();
   const pairOn = !!redesign?.pair && !readOnly;
   const plain = !!redesign;
@@ -186,7 +188,7 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
   // The horizontal card has no column head to name the currency, so its mark stands with the amount.
   const mark = moneyMark(pricePreference.currency === 'source' ? entry.priceCurrency : pricePreference.currency);
   const perGram = Number(amounts.perGram.replace(/,/g, ''));
-  const priceValue = <LibraryInlineValue className="text-ui-16 font-semibold text-tea-text" value={entry.priceAmount == null ? '' : String(entry.priceAmount)} display={wide && amounts.quote !== '—' ? `${mark}${amounts.quote.replace(/\.00$/, '')}` : amounts.quote} label={`Edit quote in ${amounts.sourceCurrency} for ${title}`} hint={`Original ${amounts.sourceCurrency}`} numeric readOnly={readOnly} onSave={saveField('priceAmount')} />;
+  const priceValue = <LibraryInlineValue className="text-ui-16 font-semibold text-tea-text" value={entry.priceAmount == null ? '' : String(entry.priceAmount)} display={!wide ? amounts.quote : amounts.quote === '—' ? 'Add price' : `${mark}${amounts.quote.replace(/\.00$/, '')}`} label={`Edit quote in ${amounts.sourceCurrency} for ${title}`} hint={`Original ${amounts.sourceCurrency}`} numeric readOnly={readOnly} onSave={saveField('priceAmount')} />;
   const weightValue = entry.category === 'teaware' ? '1 piece' : <LibraryQuoteWeight title={title} weight={entry.pricePerUnitGrams} packWeight={entry.packSizeGrams} form={entry.form} readOnly={readOnly} onSave={(value, form) => savePatch({ ...libraryInlinePatch(entry, 'pricePerUnitGrams', value), ...(form ? { form } : {}) })} />;
   const pair = redesign && <DecisionPair full look={redesign!.pairLook} value={pairAnswerOf(entry) ?? (libraryWanted(entry, purchaseState) ? 'want' : null)} note={entry.sampleState === 'requested' ? sampleStatus : null} disabled={actionBusy}
             label={`Want or reject ${title}`} testId="library-card-pair"
@@ -204,6 +206,10 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
         {purchaseStatusUnknown && <p role="status" className="text-ui-11 text-tea-text-dim py-1">{purchaseStatusUnknown}</p>}
         {actionError && <p role="alert" className="text-ui-11 text-tea-text-sec">{actionError}</p>}
   </>;
+  const picker = !readOnly && <PhotoCapture entryId={entry.id} variant="picker" pickerRef={pickPhotos} allowShopReview={!!stockProductId} photos={validPhotos}
+          onPhotoTaken={url => { const current = useTeaCompassStore.getState().getEntry(entry.id) || entry; void savePatch({ photos: [...current.photos, url] }).catch(error => showToast(String(error.message), 'error')); }}
+          onPhotoReplaced={(oldUrl, newUrl) => { const current = useTeaCompassStore.getState().getEntry(entry.id) || entry; void savePatch({ photos: current.photos.map(url => url === oldUrl ? newUrl : url) }).catch(error => showToast(String(error.message), 'error')); }}
+          onExtracted={fillFromLabel} />;
   const words = wide ? tastingWords(entry.tasting) : '';
 
   return (
@@ -211,8 +217,9 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
       {wide ? <TeaWideCard testId={`library-entry-${entry.id}`} glideId={`curate:${entry.id}`} label={title} teaType={entry.type} onOpen={openDetail} selected={isSelected} quiet={rejected}
         photo={validPhotos[0] ? <CapturePhotoImage src={validPhotos[0]} alt="" loading="lazy" /> : undefined} chineseName={entry.chineseName}
         kind={typeLine} year={yearLine} name={nameLine} place={[entry.givenName?.trim() || entry.shopName?.trim(), entry.originRegion || entry.originCountry].filter(Boolean).join(' · ')} note={words}
-        figures={<><span className="tea-wide-price">{priceValue}</span><span>{entry.category === 'teaware' ? 'a piece' : <>for {weightValue}{knownWeight ? ' g' : ''}</>}</span>
+        figures={<><span className="tea-wide-price">{priceValue}</span>{entry.priceAmount != null && <span>{entry.category === 'teaware' ? 'a piece' : <>for {weightValue}{knownWeight ? ' g' : ''}</>}</span>}
           {knownWeight && entry.category !== 'teaware' && amounts.perGram !== '—' && <span className="tea-wide-end">{mark}{perGram.toLocaleString('en-US', { maximumFractionDigits: 2 })} a gram</span>}</>}
+        invite={!readOnly && !validPhotos[0] && !entry.chineseName && !entry.type ? { label: 'Photograph the package', onTap: () => pickPhotos.current?.() } : undefined} status={picker}
         foot={<>{tools}{pairOn && pair}</>}>{below}</TeaWideCard> : <TeaCard
         testId={`library-entry-${entry.id}`}
         className={[isSelected && 'library-tea-card-selected', guide && 'library-guided-card', guide?.lead && `library-guide-lead-${guide.lead}`].filter(Boolean).join(' ') || undefined}
@@ -274,13 +281,10 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
       {viewerOpen && <PhotoCapture entryId={entry.id} allowShopReview={!!stockProductId && !readOnly} variant="viewer" photos={validPhotos} onViewerClose={() => setViewerOpen(false)}
         onPhotoTaken={url => { const current = useTeaCompassStore.getState().getEntry(entry.id) || entry; void savePatch({ photos: [...current.photos, url] }).catch(error => showToast(String(error.message), 'error')); }}
         onPhotoReplaced={readOnly ? undefined : (oldUrl, newUrl) => { const current = useTeaCompassStore.getState().getEntry(entry.id) || entry; void savePatch({ photos: current.photos.map(url => url === oldUrl ? newUrl : url) }).catch(error => showToast(String(error.message), 'error')); }}
-        onExtracted={data => { const current = useTeaCompassStore.getState().getEntry(entry.id) || entry; void savePatch({ ...(!current.originRegion && data.region ? { originRegion: data.region } : {}), ...(!current.year && data.year ? { year: data.year } : {}) }).catch(error => showToast(String(error.message), 'error')); }} />}
+        onExtracted={fillFromLabel} />}
       {/* The photo button opens the phone's own photo screen at once (library,
           camera or scan, several at a time); Adrian, 2026-11-29. */}
-      {!readOnly && <PhotoCapture entryId={entry.id} variant="picker" pickerRef={pickPhotos} allowShopReview={!!stockProductId} photos={validPhotos}
-          onPhotoTaken={url => { const current = useTeaCompassStore.getState().getEntry(entry.id) || entry; void savePatch({ photos: [...current.photos, url] }).catch(error => showToast(String(error.message), 'error')); }}
-          onPhotoReplaced={(oldUrl, newUrl) => { const current = useTeaCompassStore.getState().getEntry(entry.id) || entry; void savePatch({ photos: current.photos.map(url => url === oldUrl ? newUrl : url) }).catch(error => showToast(String(error.message), 'error')); }}
-          onExtracted={data => { const current = useTeaCompassStore.getState().getEntry(entry.id) || entry; void savePatch({ ...(!current.originRegion && data.region ? { originRegion: data.region } : {}), ...(!current.year && data.year ? { year: data.year } : {}) }).catch(error => showToast(String(error.message), 'error')); }} />}
+      {!wide && picker}
       {readOnly && <BottomSheet open={photosOpen} onOpenChange={setPhotosOpen} title="Tea photos" description={title}>
         <p className="text-ui-12 text-tea-text-sec">Open the tea details to view source material.</p>
       </BottomSheet>}

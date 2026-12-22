@@ -23,6 +23,7 @@
 .tea-wide-photo {
   position: relative;
   display: block;
+  grid-column: 1;
   grid-row: 1 / 4;
   align-self: start;
   width: 100%;
@@ -44,6 +45,9 @@
   line-height: 1.28;
   color: rgb(var(--tea-gold-rgb) / 0.92);
 }
+.tea-wide-invite { position: absolute; inset: 0; display: grid; place-content: center; padding: var(--space-3); text-align: center; font-family: var(--font-body); font-style: italic; font-size: var(--fs-ui-14); line-height: 1.4; color: var(--tea-gold-lt); }
+.tea-wide-status { grid-column: 1; grid-row: 1 / 4; align-self: start; z-index: 1; pointer-events: none; }
+.tea-wide-status > [role="status"] { display: block; padding: var(--space-2); background: rgb(var(--tea-bg-rgb) / 0.86); pointer-events: auto; }
 .tea-wide-word { position: absolute; inset: 0; display: grid; place-content: center; font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-22); color: var(--tea-gold-lt); }
 .tea-wide-band {
   display: flex;
@@ -90,7 +94,7 @@
   color: var(--tea-text-sec);
   font-variant-numeric: lining-nums tabular-nums;
 }
-.tea-wide-figures :is(strong, .tea-wide-price button, .tea-wide-price > span) { min-height: 0; padding: 0; font-family: var(--font-body); font-style: normal; font-size: var(--fs-ui-17); font-weight: 600; line-height: 1.2; color: var(--tea-gold-lt); }
+.tea-wide-figures :is(strong, .tea-wide-price button, .tea-wide-price > span) { min-height: 0; padding: 0; font-family: var(--font-body); font-style: normal; font-size: var(--fs-ui-17); font-weight: 600; font-variant-numeric: lining-nums proportional-nums; line-height: 1.2; color: var(--tea-gold-lt); }
 .tea-wide-figures button { min-height: 0; padding: 0; }
 .tea-wide-figures > span { display: inline-flex; align-items: baseline; gap: var(--space-1); white-space: nowrap; }
 .tea-wide-figures .library-inline-value, .tea-wide-figures .library-inline-value > button { display: inline-flex; align-items: baseline; width: auto; min-width: 0; flex: none; }

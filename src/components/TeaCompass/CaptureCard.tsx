@@ -27,7 +27,7 @@ import type { Currency } from '../../admin/types';
 import type { CurateReceiptProposal, InventoryPurposeValue, ReceiptAcquisitionKind, TastingData } from '../../types';
 import type { TastingCategoryId } from '../../data/tastingTaxonomy';
 import { buildVarietyDataMap, getTeaVarietyNames, getTeaVarietySuggestions } from '../../data/teaVarieties';
-import { TEA_TYPES, TEA_FORMS, STORAGE_STYLES, REGION_NAMES, countryForRegion } from '../../wisdom';
+import { TEA_TYPES, TEA_FORMS, STORAGE_STYLES, REGION_NAMES } from '../../wisdom';
 import type { TeaType, TeaForm, TeawareCategory, TeawareMaterial, TeawareEra, YixingClayType, VendorDetails, TeaCompassEntry } from './types';
 import { entryIsSample } from './types';
 import { acquisitionDraftLine, acquisitionUsesUnits, validAcquisitionQuantity } from './acquisitionPricing';
@@ -47,7 +47,7 @@ import { saveCurateTasting } from '../../lib/curateTastingSave';
 import { TastingProfileStrip } from '../tasting/TastingProfileStrip';
 import { parseTeaInput } from './InputParser';
 import { PhotoCapture } from './PhotoCapture';
-import type { ExtractedTeaData } from './PhotoCapture';
+import { fillOriginCountry, labelScanPatch, type ExtractedTeaData } from '../../lib/labelScanFill';
 import { DuplicateNudge } from './DuplicateNudge';
 import { IntentBar } from './IntentBar';
 import { EncounterContext } from './EncounterContext';
@@ -61,16 +61,6 @@ type ParseableField = 'type' | 'form' | 'year' | 'season' | 'storage' | 'region'
 
 const EMPTY_TASTING: TastingData = {};
 
-
-/** Fills `originCountry` into `updates` from a chosen region via the wisdom
- *  base's `countryForRegion`, but only when the entry doesn't already carry
- *  one. Never overwrites a value already present, matching the "never
- *  overwrite a field the user tapped" pattern used elsewhere in this file. */
-function fillOriginCountry(region: string | undefined, currentCountry: string | undefined, updates: Record<string, unknown>): void {
-  if (!region || currentCountry) return;
-  const country = countryForRegion(region);
-  if (country) updates.originCountry = country;
-}
 
 /** Get chip color for a tea type */
 function getTypeChipStyle(type: TeaType): { bg: string; text: string } {
@@ -531,59 +521,12 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
   // Handle photo extraction results, auto-fill empty fields only
   const handleExtracted = useCallback(
     (data: ExtractedTeaData) => {
+      // The tea as it is NOW: what was typed while the label was being read stays.
+      const entry = useTeaCompassStore.getState().getEntry(entryId);
       if (!entry) return;
-      const updates: Record<string, unknown> = {};
-      const summaryParts: string[] = [];
-
-      if (data.chineseName && !entry.chineseName) {
-        updates.chineseName = data.chineseName;
-        summaryParts.push(data.chineseName);
-      }
-      if (data.name && !entry.name) {
-        updates.name = data.name;
-        summaryParts.push(data.name);
-      } else if (data.chineseName) {
-        // Already added above
-      }
-      if (data.type && !entry.type && !userTapped.current.has('type')) {
-        updates.type = data.type;
-        summaryParts.push(data.type);
-      }
-      if (data.form && !entry.form && !userTapped.current.has('form')) {
-        updates.form = data.form;
-        if (!entry.pricePerUnitGrams) {
-          const formKey = data.form as keyof typeof DEFAULT_GRAMS;
-          if (DEFAULT_GRAMS[formKey]) updates.pricePerUnitGrams = DEFAULT_GRAMS[formKey];
-        }
-        summaryParts.push(data.form);
-      }
-      if (data.year && !entry.year && !userTapped.current.has('year')) {
-        updates.year = data.year;
-        summaryParts.push(String(data.year));
-      }
-      if (data.season && !entry.season && !userTapped.current.has('season')) {
-        updates.season = data.season;
-        summaryParts.push(data.season);
-      }
-      if (data.region && !entry.originRegion && !userTapped.current.has('region')) {
-        updates.originRegion = data.region;
-        summaryParts.push(data.region);
-        fillOriginCountry(data.region, entry.originCountry, updates);
-      }
-      if (data.price != null && !entry.priceAmount) {
-        updates.priceAmount = data.price;
-      }
-      if (data.grams != null && !entry.pricePerUnitGrams) {
-        updates.pricePerUnitGrams = data.grams;
-      }
-      if (data.extraNotes) {
-        const existing = entry.notes?.trim();
-        updates.notes = existing ? `${existing}\n${data.extraNotes}` : data.extraNotes;
-      }
-
-      if (Object.keys(updates).length > 0) {
-        updateEntry(entryId, updates);
-      }
+      const { patch, read: summaryParts } = labelScanPatch(entry, data, userTapped.current);
+      if (patch.form && !patch.pricePerUnitGrams && !entry.pricePerUnitGrams && DEFAULT_GRAMS[patch.form]) patch.pricePerUnitGrams = DEFAULT_GRAMS[patch.form];
+      if (Object.keys(patch).length > 0) updateEntry(entryId, patch);
 
       // Show confirmation summary
       if (summaryParts.length > 0) {
@@ -592,7 +535,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
         extractionTimerRef.current = setTimeout(() => setExtractionSummary(null), 3000);
       }
     },
-    [entry, entryId, updateEntry]
+    [entryId, updateEntry]
   );
 
   const handlePhotoTaken = useCallback(
