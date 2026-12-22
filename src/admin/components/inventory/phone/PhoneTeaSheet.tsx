@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { X as XIcon } from 'lucide-react';
+import { TeaNotes } from '../../../../components/tea/TeaNotes';
 import { ApiError, api } from '../../../../lib/api';
 import { useAppStore } from '../../../../lib/store';
 import { movementStorageKey, readPendingMovement, type PendingMovement } from '../movementRecovery';
@@ -398,6 +399,8 @@ export const PhoneTeaSheet: React.FC<PhoneTeaSheetProps> = ({
         </form>
       )}
       {error && <p role="alert" className="py-1.5 text-ui-12 text-tea-error">{error}</p>}
+      {/* The newest note alone, so the sheet stays small; the list scrolls inside it when unfolded. */}
+      <div className="max-h-[40dvh] overflow-y-auto"><TeaNotes key={product.id} productId={product.id} shown={1} /></div>
       <div className="h-1.5" aria-hidden="true" />
     </section>
   );

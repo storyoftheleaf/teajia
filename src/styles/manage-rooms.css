@@ -3240,6 +3240,9 @@ tr[draggable="true"]:active { cursor:grabbing; }
    ledger brown; the list keeps every column (Adrian, 2026-12-18). */
 .stock-rooms-rail.stock-tea-rail { width:24rem; background:rgb(var(--tea-ledger-rgb)); padding:var(--space-2) var(--space-4) var(--space-6); }
 @media (max-width:1279px) { .stock-rooms-rail.stock-tea-rail { width:20rem; } }
+/* A sample's record in the side bar reads down one column: its laptop spread is wider than the rail. */
+.stock-tea-rail .tea-sheet-spread { display:block; }
+.stock-tea-rail .tea-sheet-lead { position:static; }
 .stock-tea-rail-top { display:flex; align-items:center; gap:var(--space-1); margin-block-end:var(--space-2); }
 /* One row of photos: a small square, the others smaller beside it (Adrian, 2026-12-19). */
 .stock-tea-rail-photos { display:flex; flex-wrap:wrap; align-items:flex-end; gap:var(--space-1); margin-block:var(--space-1) var(--space-2); }

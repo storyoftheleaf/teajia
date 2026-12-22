@@ -25,12 +25,16 @@ export function RecordVoice({ entryId, productId, compact = false, line = false 
   useEffect(() => {
     const take = () => {
       if (!takeRecordRequest(teaId)) return;
-      button.current?.scrollIntoView?.({ block: 'nearest' });
       handlePress();
     };
     take();
     return onRecordRequest(take);
   }, [teaId, handlePress]);
+  // Once it is listening the tea has settled into place, so the line he taps to stop is on screen.
+  const recording = voice.state === 'recording';
+  useEffect(() => {
+    if (recording) button.current?.scrollIntoView?.({ block: 'center', inline: 'nearest' });
+  }, [recording]);
   return <div className={compact || line ? 'contents' : 'space-y-2'}>
     <div className={line ? 'tea-talk-line' : 'flex flex-wrap items-center gap-3'}>
       <button ref={button} type="button" className={line ? 'tea-talk-line__button tap-target' : 'tap-target min-h-tap inline-flex items-center gap-2 text-ui-12 text-tea-text-sec'}
