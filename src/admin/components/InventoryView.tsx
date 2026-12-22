@@ -5,6 +5,7 @@ import type { InventoryFacetFilter } from './inventory/domain';
 import { renderedRowIds, shiftRangeIds } from './inventory/selectionRange';
 import { preparationHeadings, preparationHeadingText, summaryStatusOnRefetch } from './inventory/domain';
 import { StockBrowseBar, type StockBrowseProps } from './inventory/stock/StockBrowseBar';
+import { useSampleSteps } from './inventory/stock/StockSampleSteps';
 import { PhoneTeaTools, phoneCardStudy } from './inventory/stock/PhoneTeaTools';
 import { SupplierActionsMenu } from './inventory/stock/SupplierActionsMenu';
 import { useStockLayout, useStockGroupFolds, useStockNextStep } from './inventory/stock/StockCardSections';
@@ -725,6 +726,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   // The one sample row open on the table; closed rows read like any Stock row.
   const [openSampleId, setOpenSampleId] = useState<string | null>(null);
   const stockPlace = readStockPlace(searchParams);
+  const archivedStep = searchParams.get('step') === 'archived'; // Samples' Archived step brings the passed-on teas back
   const { tableProducts, rejectedSampleCount } = useMemo(() => {
     if (!samplesOnTable) return { tableProducts: localProducts, rejectedSampleCount: 0 };
     const holdings = curateSampleHoldings.data ?? [];
@@ -746,12 +748,13 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
       if (!isSampleRow(p)) return true;
       if (decisionOf(linkedEntryId(p, compassEntries)) !== 'passed_on') return true;
       rejected += 1;
-      return showRejectedSamples;
+      return showRejectedSamples || archivedStep;
     });
     return { tableProducts: kept, rejectedSampleCount: rejected };
-  }, [samplesOnTable, localProducts, curateSampleHoldings.data, compassEntries, rates, showRejectedSamples, vendorFilter, inventoryCategory]);
-  // Private · Shop · Published narrows the list to one place (?place=); samples keep their own room.
-  const { placeProducts, writing, toWrite, writeMode } = useStockShown(tableProducts, localProducts, stockPlace, inventoryCategory === 'tea' && searchParams.get('view') === 'write', canReviewDrafts && !isMobile);
+  }, [samplesOnTable, localProducts, curateSampleHoldings.data, compassEntries, rates, showRejectedSamples, vendorFilter, inventoryCategory, archivedStep]);
+  // Private · Shop · Published narrows the list to one place (?place=); samples narrow to one step (?step=).
+  const sampleSteps = useSampleSteps(tableProducts, compassEntries, filterType === 'Samples' && !isMobile);
+  const { placeProducts, writing, toWrite, writeMode } = useStockShown(sampleSteps.shown, localProducts, stockPlace, inventoryCategory === 'tea' && searchParams.get('view') === 'write', canReviewDrafts && !isMobile);
 
   const {
     activeColumnDefs,
@@ -2291,7 +2294,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   const rejectedToggle = <RejectedSamplesToggle count={rejectedSampleCount} shown={showRejectedSamples} onToggle={() => setShowRejectedSamples(v => !v)} />;
   const stockCards = { incomingByProductId: effectiveIncomingByProductId, openId: panelProduct?.id, onOpen: stableOpenPanel, onAction: cardNextStep,
     onPhoto: (p: Product) => rowEditing.editorExtras(p).onPhoto(p), onTaste: (p: Product) => rowEditing.editorExtras(p).onTaste(p) };
-  const deskBrowseBar = <StockBrowseBar {...stockBrowse} placeSwitch>
+  const deskBrowseBar = <StockBrowseBar {...stockBrowse} placeSwitch steps={sampleSteps.bar}>
     <StockGroupSwitch placement="bar" value={inventoryGroupBy || 'vendor'} onChange={setInventoryGroupBy} />
     {rooms.rail && canReviewDrafts && <StockListChips open={writeMode ? 'write' : draftMode ? 'drafts' : null} toWrite={inventoryCategory === 'tea' ? toWrite.length : 0} drafts={categoryDrafts.length} />}
     {!isEditMode && !draftMode && filterType !== 'Pending' && !glossaryMode && <StockLayoutChoice cards={cardLayout} onChoose={chooseStockLayout} />}

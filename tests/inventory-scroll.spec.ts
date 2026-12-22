@@ -249,10 +249,10 @@ test.describe('Inventory page — scroll regression guard', () => {
     await primary.getByRole('button', { name: 'Open inventory actions', exact: true }).click();
     await expect(page.locator('[title="Teajia Bali"]').first()).toBeVisible();
     await page.keyboard.press('Escape');
-    // Row two: the four independent browsing choices.
-    for (const name of ['Tea type', 'Supplier', 'Show teas', 'Tasting status']) {
-      await expect(purpose.getByRole('combobox', { name, exact: true })).toBeVisible();
-    }
+    // Row two is one small Show menu (Adrian, 2026-12-22): the side bar chooses
+    // the supplier, and the menu's list holds the tasting views.
+    await expect(purpose.getByRole('combobox')).toHaveCount(1);
+    await expect(purpose.getByRole('combobox', { name: 'Show teas', exact: true })).toBeVisible();
     await openStockViewOptions(page);
     const viewOptions = page.getByRole('dialog', { name: 'View options' });
     await viewOptions.getByText('Shop preview currency', { exact: true }).click();
@@ -356,8 +356,8 @@ test.describe('Inventory page — scroll regression guard', () => {
     test.skip(testInfo.project.name === 'chromium', 'Covered by named desktop and mobile projects');
     await page.goto('/admin/stock?vendor=Mountain%20Source', { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(1500);
-    // A supplier in the address arrives as the Supplier choice, not a banner.
-    await expect(page.getByTestId('inventory-purpose-row').getByRole('combobox', { name: 'Supplier' })).toHaveValue('Mountain Source');
+    // A supplier in the address narrows the list and says so in one line, not a banner.
+    await expect(page.getByTestId('stock-active-filters')).toContainText('Supplier: Mountain Source');
     await expect(page.locator('[data-testid="inventory-filter-banner"]')).toHaveCount(0);
 
     await page.goto('/admin/stock?batch=batch-1', { waitUntil: 'domcontentloaded' });

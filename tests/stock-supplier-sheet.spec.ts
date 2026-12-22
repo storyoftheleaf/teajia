@@ -290,15 +290,14 @@ test('Stock shortcuts, smaller view menu and missing suppliers remain connected'
   const views = page.getByRole('combobox', { name: 'Show teas', exact: true });
   await expect(views.getByRole('option', { name: 'Drafts', exact: true })).toHaveCount(1);
   await expect(views.locator('option')).toHaveCount(17);
-  await page.getByRole('combobox', { name: 'Tea type', exact: true }).selectOption(shelf[0].type);
+  // The laptop row has no Type or Supplier menu (2026-12-22): a supplier in the
+  // address still narrows the list, says so in one line, and Clear all undoes it.
+  expect(await page.getByTestId('inventory-purpose-row').getByRole('combobox').count()).toBe(1);
+  await page.goto('/admin/stock?fold=-&vendor=Master%20Bo');
   await expect(page.locator('tr[data-product-id]')).toHaveCount(1);
-  await page.getByRole('combobox', { name: 'Supplier', exact: true }).selectOption('Master Bo');
-  await expect(page.locator('tr[data-product-id]')).toHaveCount(0);
-  await expect(page.getByRole('combobox', { name: 'Tea type', exact: true })).toHaveValue(shelf[0].type);
-  await page.getByRole('combobox', { name: 'Supplier', exact: true }).selectOption('');
+  await expect(page.getByTestId('stock-active-filters')).toContainText('Supplier: Master Bo');
+  await page.getByTestId('stock-active-filters').getByRole('button', { name: 'Clear all' }).click();
   await expect(page).not.toHaveURL(/vendor=/);
-  await expect(page.getByRole('combobox', { name: 'Supplier', exact: true })).toHaveValue('');
-  await page.getByRole('combobox', { name: 'Tea type', exact: true }).selectOption('');
   await expect(page.locator('tr[data-product-id]')).toHaveCount(3);
   // Expand all and Collapse all sit in the View sheet (Adrian, 2026-12-19: one top row).
   await openStockViewOptions(page);
@@ -318,11 +317,12 @@ test('Stock shortcuts, smaller view menu and missing suppliers remain connected'
     // A phone keeps one line of controls (48px, the shared list controls); its filters sit in View options.
     // Polled: the layout swaps on the resize event, a moment after the viewport changes.
     await expect.poll(async () => (await page.getByTestId('inventory-purpose-row').boundingBox())?.height).toBe(48);
-    if (width < 768) await page.getByRole('button', { name: 'View options', exact: true }).click();
-    await expect(page.getByRole('combobox', { name: 'Tea type', exact: true })).toBeVisible();
-    await expect(page.getByRole('combobox', { name: 'Supplier', exact: true })).toBeVisible();
-    await expect(page.getByRole('combobox', { name: 'Tasting status', exact: true })).toBeVisible();
-    if (width < 768) { await page.keyboard.press('Escape'); await expect(page.getByRole('dialog')).toHaveCount(0); }
+    // The phone's View options keep type, supplier and tasting; a laptop has one Show menu.
+    if (width < 768) {
+      await page.getByRole('button', { name: 'View options', exact: true }).click();
+      for (const name of ['Tea type', 'Supplier', 'Tasting status']) await expect(page.getByRole('combobox', { name, exact: true })).toBeVisible();
+      await page.keyboard.press('Escape'); await expect(page.getByRole('dialog')).toHaveCount(0);
+    } else await expect(page.getByTestId('inventory-purpose-row').getByRole('combobox', { name: 'Show teas', exact: true })).toBeVisible();
   }
   await page.setViewportSize({ width: 390, height: 844 });
   await openStockViewOptions(page);
