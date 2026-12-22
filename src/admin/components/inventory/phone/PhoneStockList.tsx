@@ -128,6 +128,8 @@ export interface PhoneStockListProps {
   sheet?: { id: string | null; onChange: (id: string | null) => void };
   /** Optional, passed to the tea sheet: how its On the shelf line reads what is typed, and the line as a step. */
   sheetCount?: Pick<PhoneTeaSheetProps, 'readCount' | 'countStep'>;
+  /** Optional: a group's teas drawn as cards in place of its rows; `open` shows a tea's sheet, as its row does. */
+  cards?: (teas: Product[], open: (product: Product) => void) => React.ReactNode;
 }
 
 export type PhoneSortKey = 'productName' | 'year' | 'stockGrams' | 'pricePerGramUSD' | 'costPerGramUSD';
@@ -139,7 +141,7 @@ function money(n: number): string {
 export const PhoneStockList: React.FC<PhoneStockListProps> = ({
   products, emptyText = 'Nothing matches this view.', groupBy, priceMode, searchActive, selectedIds, incomingByProductId,
   onToggleSelect, onOpenEditor, onUpdate, onMovementRecorded, onOpenSource,
-  sortKey, sortDir = 'asc', onSort, samples = false, tools, groupActions, supplierCard, codeOf, onPhoto, sheet, sheetCount,
+  sortKey, sortDir = 'asc', onSort, samples = false, tools, groupActions, supplierCard, codeOf, onPhoto, sheet, sheetCount, cards,
 }) => {
   const [open, setOpen] = useState<Set<string>>(readOpen);
   const [ownFocusedId, setOwnFocusedId] = useState<string | null>(null);
@@ -260,7 +262,7 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
         </Button>)}
       </nav>}
       <div className="stock-phone-room">
-      <div role="row" className={`sticky top-0 z-sticky flex items-center bg-tea-bg ${onPhoto && !selectMode ? "pl-14" : "pl-4"} pr-3 border-b border-tea-border`}>
+      {!cards && <div role="row" className={`sticky top-0 z-sticky flex items-center bg-tea-bg ${onPhoto && !selectMode ? "pl-14" : "pl-4"} pr-3 border-b border-tea-border`}>
         <div className={`${COLS} flex-1 relative`}>
           {heads.map(([key, label, align]) => {
             const on = sortKey === key;
@@ -284,7 +286,7 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
             style={{ position: 'absolute' }}
           >{selectMode ? 'Done' : 'Select'}</button>}
         </div>
-      </div>
+      </div>}
 
       {groups.length === 0 && emptyText && (
         <p className="px-4 py-10 text-center text-ui-14 text-tea-text-sec">{emptyText}</p>
@@ -342,7 +344,8 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
                 </button>
               </div>;
             })()}
-            {isOpen && group.products.map(p => {
+            {isOpen && cards?.(group.products, product => setFocusedId(product.id))}
+            {isOpen && !cards && group.products.map(p => {
               const isSel = selectedIds.has(p.id);
               const isFocused = focusedId === p.id;
               const price = priceOf(p);

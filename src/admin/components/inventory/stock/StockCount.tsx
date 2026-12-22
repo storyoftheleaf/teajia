@@ -23,7 +23,7 @@ const say = (amount: number, unit: Unit) => (unit === 'unit' ? `${amount} ${amou
 
 /** The teas on screen, top to bottom, so the count walks the list as it reads. */
 export function teasOnScreen(): string[] {
-  return [...document.querySelectorAll('.stock-rooms tr[data-product-id]')]
+  return [...document.querySelectorAll('.stock-rooms [data-product-id]')]
     .map(line => line.getAttribute('data-product-id') || '').filter(Boolean);
 }
 

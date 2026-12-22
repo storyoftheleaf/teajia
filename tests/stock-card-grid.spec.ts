@@ -1,7 +1,7 @@
 import { expect, test } from './fixtures';
 import { injectAuth, mockInventoryApi, MOCK_PRODUCTS } from './helpers/inventoryMocks';
 
-test('Stock opens in Table and remembers a deliberately selected layout', async ({ page }) => {
+test('Stock opens as a Sheet and remembers a deliberately selected layout', async ({ page }) => {
   await page.route('**/api/**', route => route.fulfill({ json: [] }));
   await injectAuth(page);
   await mockInventoryApi(page);
@@ -9,30 +9,31 @@ test('Stock opens in Table and remembers a deliberately selected layout', async 
   await page.route('**/api/wisdom-entry-requests', route => route.fulfill({ json: { to_write: [], ready_to_list: [] } }));
   await page.goto('/admin/stock?fold=-');
 
-  const tableButton = page.getByRole('button', { name: 'Table', exact: true });
+  const tableButton = page.getByRole('button', { name: 'Sheet', exact: true });
   const cardsButton = page.getByRole('button', { name: 'Cards', exact: true });
   const desktop = page.viewportSize()!.width >= 768;
-  // On a phone, Table is the 8 October list and the Cards / Table choice lives in View options.
-  const table = desktop ? page.getByTestId('inventory-column-row') : page.getByTestId('stock-phone');
+  // On a phone the Sheet is the supplier list and the choice lives in View options; on a laptop it stands above the list.
+  const table = desktop ? page.getByTestId('inventory-column-row').first() : page.locator('[data-testid="stock-phone"] [role="row"]').first();
   const options = page.getByRole('button', { name: 'View options', exact: true });
-  const cards = page.getByTestId('stock-card-sections');
+  const cards = page.getByTestId('stock-card-grid');
   await expect(table).toBeVisible();
-  await options.click();
+  if (!desktop) await options.click();
   await expect(tableButton).toHaveAttribute('aria-pressed', 'true');
   await expect(cards).toHaveCount(0);
 
   await cardsButton.click();
-  await expect(cards).toBeVisible();
+  await expect(cards.first()).toBeVisible();
   await page.reload();
-  await expect(cards).toBeVisible();
-  await expect(cards.locator('[data-testid^="stock-card-"]')).toHaveCount(8);
+  await expect(cards.first()).toBeVisible();
+  // The phone opens on one supplier; All shows every tea.
+  if (!desktop) await page.getByTestId('stock-phone-strip').getByRole('button', { name: /^All/ }).click();
+  await expect(cards.locator('[data-testid^="stock-card-test"]')).toHaveCount(8);
   await expect(table).toHaveCount(0);
-  if (desktop) await options.click();
+  if (!desktop) await options.click();
   await expect(cardsButton).toHaveAttribute('aria-pressed', 'true');
 
-  if (desktop) await page.keyboard.press('Escape');
+  if (!desktop) await page.keyboard.press('Escape');
   const first = page.getByTestId('stock-card-test-product-2');
-  await expect(first).toContainText('Buyer');
   await first.getByRole('button', { name: 'Review listing', exact: true }).click();
   await expect(page.getByRole('dialog', { name: 'Review listing' })).toBeVisible();
   await page.getByRole('dialog', { name: 'Review listing' }).getByRole('button', { name: 'Close' }).click();
@@ -40,12 +41,12 @@ test('Stock opens in Table and remembers a deliberately selected layout', async 
   await page.getByTestId('stock-card-test-product-4').getByRole('button', { name: 'Develop tea' }).click();
   await expect(page).toHaveURL(/\/admin\/compass\?/);
   await page.goto('/admin/stock?fold=-');
-  if (desktop) await options.click();
+  if (!desktop) await options.click();
   await tableButton.click();
   await expect(table).toBeVisible();
   await page.reload();
   await expect(table).toBeVisible();
-  await options.click();
+  if (!desktop) await options.click();
   await expect(tableButton).toHaveAttribute('aria-pressed', 'true');
 });
 

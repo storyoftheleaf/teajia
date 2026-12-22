@@ -7,7 +7,8 @@ import { preparationHeadings, preparationHeadingText, summaryStatusOnRefetch } f
 import { StockBrowseBar, type StockBrowseProps } from './inventory/stock/StockBrowseBar';
 import { PhoneTeaTools, phoneCardStudy } from './inventory/stock/PhoneTeaTools';
 import { SupplierActionsMenu } from './inventory/stock/SupplierActionsMenu';
-import { StockCardSections, useStockLayout, useStockGroupFolds } from './inventory/stock/StockCardSections';
+import { useStockLayout, useStockGroupFolds, useStockNextStep } from './inventory/stock/StockCardSections';
+import { StockCardGrid } from './inventory/stock/StockCardGrid';
 import { StockDeskTop } from './inventory/stock/StockDeskTop';
 import { StockDraftsRow, StockListChips } from './inventory/stock/StockDraftsRow';
 import { AssignSupplierButton, StockGroupFlags, StockGroupSwitch, StockPlaceSwitch, readStockPlace, useStockRowEditing, ROOMS_MIN_WIDTH, colsBesideRail, yearUnderName, photoBesideName, useStockRooms, RoomShelfTools } from './inventory/stock/StockRowEditing';
@@ -57,7 +58,7 @@ import { getThemeColor } from '../themeUtils';
 import { TastingEditorModal } from './TastingEditorModal';
 import { StockLedgerPanel } from './StockLedgerPanel';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
-import { StockLayoutChoice, SupplierCode, SupplierFace, supplierCodeOf, supplierPhotoOf, moveTeaToSupplier, teaDropTarget } from './inventory/stock/StockHeadParts';
+import { RejectedSamplesToggle, StockLayoutChoice, SupplierCode, SupplierFace, supplierCodeOf, supplierPhotoOf, moveTeaToSupplier, teaDropTarget } from './inventory/stock/StockHeadParts';
 import { useStockKeys, useStockUndo } from './inventory/stock/stockKeys';
 import { commandKey, isTyping, useShortcuts } from '../../lib/shortcuts';
 import { teaShortCodeOf, useSupplierCodes } from '../hooks/useTeaShortCode';
@@ -714,7 +715,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   // linked to its Curate record is one row, never two. Rejected samples stay
   // out unless asked for.
   const sampleAccountId = useAppStore((st) => st.activeAccountId);
-  const samplesOnTable = filterType === 'Samples' && !(isMobile && !isEditMode && !glossaryMode);
+  const samplesOnTable = filterType === 'Samples' && !(isMobile && !isEditMode && !glossaryMode && stockLayout !== 'cards');
   const curateSampleHoldings = useQuery<SampleHolding[]>({
     queryKey: ['curate-samples-only', sampleAccountId, 'not-in-stock'], // every Curate tea not on the shelf: noted, wanted, asked for, held (Adrian, 2026-12-22)
     queryFn: () => api.curateWorkspace.allHoldings(false).then(list => list.filter(holding => !(Number(holding.stock_grams) > 0))),
@@ -824,13 +825,13 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   const mobileHScroll = false;
   // The phone's stock list (todo/plans/stock-phone-by-supplier.md). Edit mode,
   // the glossary cards and the Pending AI feed keep their own layouts.
-  const phoneList = isMobile && !isEditMode && !glossaryMode && filterType !== 'Pending' && !draftMode && (stockLayout !== 'cards' || filterType === 'Samples') && !phoneCardStudy();
-  const cardLayout = !phoneList && stockLayout === 'cards' && !isEditMode && !draftMode && filterType !== 'Samples' && filterType !== 'Pending' && !glossaryMode;
+  const phoneList = isMobile && !isEditMode && !glossaryMode && filterType !== 'Pending' && !draftMode && !phoneCardStudy();
+  const cardLayout = stockLayout === 'cards' && !isEditMode && !draftMode && filterType !== 'Pending' && !glossaryMode;
   const [phoneGroupBy, setPhoneGroupByState] = useState<PhoneGroupBy>(readPhoneGroupBy);
-  const rooms = useStockRooms(!isMobile && winWidth >= ROOMS_MIN_WIDTH && !cardLayout && !isEditMode && !glossaryMode && filterType !== 'Pending', groupedProducts, processedProducts.length, inventoryCategory === 'teaware' ? 'All wares' : 'All teas', inventoryGroupBy || 'vendor', setInventoryGroupBy, { rename: p => renameSupplier(p), details: p => stableOpenSupplier(p), assign: items => setUnknownSupplierProducts(items), open: p => stableOpenPanel(p), recount: (p, from) => stableStockRecount(p, from), photo: p => rowEditing.editorExtras(p).onPhoto(p), taste: p => rowEditing.editorExtras(p).onTaste(p), writing: canReviewDrafts ? writing : undefined, counted: (id, after, unit) => handleMovementRecorded(id, after, unit), moveTea: (id, key) => { void moveTea(id, key); }, tea: panelProduct && (localProducts.find(p => p.id === panelProduct.id) ?? panelProduct), closeTea: () => setPanelProduct(null), share: () => setShareToNetworkOpen(true), write: (id, field, value) => handleProductUpdate(id, field, value, { throwOnError: true }), supplierCode: g => supplierCodeOf(g.label, g.items, supplierCard), supplierPhoto: g => supplierPhotoOf(g.label, g.items, supplierCard), dropSupplier: async (g, withTeas) => { try { if (withTeas) { for (const p of g.items) await api.products.delete(p.id); setLocalProducts(prev => prev.filter(p => !g.items.some(item => item.id === p.id))); } const card = supplierCard(g.label, g.items.find(p => p.vendorId)?.vendorId); if (card) await api.customers.delete(card.id); showToast(`${g.label} deleted`, 'success'); } catch (err: any) { showToast(`Delete failed: ${err.message}`, 'error'); } }, remove: p => { setDeleteTarget({ id: p.id, name: p.givenName || p.productName }); setDeleteInput(''); }, sale: p => { setSaleTeaId(p.id); setInvoiceFromInventoryOpen(true); }, corpus: onCategoryChange ? { value: inventoryCategory === 'teaware' ? 'teaware' : 'tea', onChange: onCategoryChange } : undefined });
+  const rooms = useStockRooms(!isMobile && winWidth >= ROOMS_MIN_WIDTH && !isEditMode && !glossaryMode && filterType !== 'Pending', groupedProducts, processedProducts.length, inventoryCategory === 'teaware' ? 'All wares' : 'All teas', inventoryGroupBy || 'vendor', setInventoryGroupBy, { rename: p => renameSupplier(p), details: p => stableOpenSupplier(p), assign: items => setUnknownSupplierProducts(items), open: p => stableOpenPanel(p), recount: (p, from) => stableStockRecount(p, from), photo: p => rowEditing.editorExtras(p).onPhoto(p), taste: p => rowEditing.editorExtras(p).onTaste(p), writing: canReviewDrafts ? writing : undefined, counted: (id, after, unit) => handleMovementRecorded(id, after, unit), moveTea: (id, key) => { void moveTea(id, key); }, tea: panelProduct && (localProducts.find(p => p.id === panelProduct.id) ?? panelProduct), closeTea: () => setPanelProduct(null), share: () => setShareToNetworkOpen(true), write: (id, field, value) => handleProductUpdate(id, field, value, { throwOnError: true }), supplierCode: g => supplierCodeOf(g.label, g.items, supplierCard), supplierPhoto: g => supplierPhotoOf(g.label, g.items, supplierCard), dropSupplier: async (g, withTeas) => { try { if (withTeas) { for (const p of g.items) await api.products.delete(p.id); setLocalProducts(prev => prev.filter(p => !g.items.some(item => item.id === p.id))); } const card = supplierCard(g.label, g.items.find(p => p.vendorId)?.vendorId); if (card) await api.customers.delete(card.id); showToast(`${g.label} deleted`, 'success'); } catch (err: any) { showToast(`Delete failed: ${err.message}`, 'error'); } }, remove: p => { setDeleteTarget({ id: p.id, name: p.givenName || p.productName }); setDeleteInput(''); }, sale: p => { setSaleTeaId(p.id); setInvoiceFromInventoryOpen(true); }, corpus: onCategoryChange ? { value: inventoryCategory === 'teaware' ? 'teaware' : 'tea', onChange: onCategoryChange } : undefined });
   // A laptop's Stock opens with every supplier folded to one line (useStockGroupFolds).
   const [collapsedGroups, toggleCollapsedGroup, setFolds] = useStockGroupFolds(searchParams, setSearchParams, {
-    foldsByDefault: !isMobile && !cardLayout && (inventoryGroupBy || 'vendor') === 'vendor', searching: !!searchQuery?.trim() || writeMode, groups: groupedProducts,
+    foldsByDefault: !isMobile && (inventoryGroupBy || 'vendor') === 'vendor', searching: !!searchQuery?.trim() || writeMode, groups: groupedProducts,
   });
   // Curate samples shown in the Samples view, so its count includes them.
   const [curateSampleCount, setCurateSampleCount] = useState(0);
@@ -2205,9 +2206,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
 
       columns={isMobile ? undefined : activeColumnDefs.map(col => ({ key: col.key, label: col.label, checked: inventoryColumns.includes(col.key), disabled: 'alwaysVisible' in col && col.alwaysVisible }))}
       onColumnChange={toggleInventoryColumn} onEdit={phoneList || isEditMode ? undefined : () => { setIsEditMode(true); setShowAdjust(false); }}
-      layout={!phoneList && !isMobile && filterType !== 'Pending' && !glossaryMode && filterType !== 'Samples' && !draftMode ? { cards: cardLayout, onChoose: chooseStockLayout } : undefined}
-      fold={!phoneList && !cardLayout && groupedProducts && groupedProducts.length > 0 ? { folded: groupedProducts.every(group => collapsedGroups.has(group.key)), onToggle: () => setFolds(groupedProducts.every(group => collapsedGroups.has(group.key)) ? new Set() : new Set([...collapsedGroups, ...groupedProducts.map(group => group.key)])) } : undefined}
-      filters={phoneList ? <StockBrowseBar {...stockBrowse} sheet onCards={filterType === 'Samples' ? undefined : () => { chooseStockLayout('cards'); setShowAdjust(false); }} /> : undefined}
+      fold={!phoneList && groupedProducts && groupedProducts.length > 0 ? { folded: groupedProducts.every(group => collapsedGroups.has(group.key)), onToggle: () => setFolds(groupedProducts.every(group => collapsedGroups.has(group.key)) ? new Set() : new Set([...collapsedGroups, ...groupedProducts.map(group => group.key)])) } : undefined}
+      filters={phoneList ? <StockBrowseBar {...stockBrowse} sheet layout={{ cards: cardLayout, onChoose: next => { chooseStockLayout(next); setShowAdjust(false); } }} /> : undefined}
       previewCurrency={{ value: currency, options: rates.map(rate => rate.currency).concat(rates.some(rate => rate.currency === currency) ? [] : [currency]), onChange: value => setCurrency(value as typeof currency) }}
     />;
   const adjustMenu = <>
@@ -2287,9 +2287,14 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                       );
   })();
   // With the supplier side bar, the filters are the list's own first row (Adrian, 2026-12-20), and Drafts is a chip at its end.
+  const cardNextStep = useStockNextStep(stableOpenPanel, id => { setListingReviewProductId(id); rooms.openFull?.(id); });
+  const rejectedToggle = <RejectedSamplesToggle count={rejectedSampleCount} shown={showRejectedSamples} onToggle={() => setShowRejectedSamples(v => !v)} />;
+  const stockCards = { incomingByProductId: effectiveIncomingByProductId, openId: panelProduct?.id, onOpen: stableOpenPanel, onAction: cardNextStep,
+    onPhoto: (p: Product) => rowEditing.editorExtras(p).onPhoto(p), onTaste: (p: Product) => rowEditing.editorExtras(p).onTaste(p) };
   const deskBrowseBar = <StockBrowseBar {...stockBrowse} placeSwitch>
     <StockGroupSwitch placement="bar" value={inventoryGroupBy || 'vendor'} onChange={setInventoryGroupBy} />
     {rooms.rail && canReviewDrafts && <StockListChips open={writeMode ? 'write' : draftMode ? 'drafts' : null} toWrite={inventoryCategory === 'tea' ? toWrite.length : 0} drafts={categoryDrafts.length} />}
+    {!isEditMode && !draftMode && filterType !== 'Pending' && !glossaryMode && <StockLayoutChoice cards={cardLayout} onChoose={chooseStockLayout} />}
     {adjustSheet}
   </StockBrowseBar>;
   const deskMoreItems = <>
@@ -2532,12 +2537,6 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
               <button type="button" onClick={() => setInventorySummaryRefreshKey(value => value + 1)} className="tap-target text-tea-gold hover:text-tea-gold-lt">Try again</button>
             )}
           </div>
-        </div>
-      )}
-      {isMobile && filterType !== 'Pending' && !glossaryMode && filterType !== 'Samples' && !draftMode && !phoneList && (
-        <div className="stock-layout-switch shrink-0" role="group" aria-label="Stock layout">
-          <span className="text-ui-12 text-tea-text-sec">{processedProducts.length} {inventoryCategory === 'tea' ? 'teas' : 'items'}</span>
-          <StockLayoutChoice cards={cardLayout} onChoose={chooseStockLayout} />
         </div>
       )}
 
@@ -2824,10 +2823,6 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
           </div>
         )}
 
-        {cardLayout && groupedProducts && <StockCardSections groups={groupedProducts}
-          category={inventoryCategory} incomingByProductId={effectiveIncomingByProductId}
-          onOpen={stableOpenPanel} onListingReview={setListingReviewProductId} />}
-
         {/* INVENTORY TABLE, canonical §20 inventory table from /design/system:
             bordered card containing top strip → headers → rows → bottom strip.
             Renders at all widths now; on mobile, long-press a row to select and open
@@ -2839,7 +2834,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
           <PhoneStockList
             emptyText={filterType === 'Samples' ? null : undefined}
             // Samples are drawn below as sample rows, bought ones included.
-            products={filterType === 'Samples' ? [] : processedProducts}
+            products={filterType === 'Samples' && !cardLayout ? [] : processedProducts}
+            cards={cardLayout ? (teas, open) => <StockCardGrid items={teas} {...stockCards} onOpen={tea => (isCurateRow(tea.id) ? stableOpenPanel(tea) : open(tea))} bySupplier={phoneGroupBy === 'vendor'} /> : undefined}
             samples={filterType === 'Samples'}
             groupBy={phoneGroupBy}
             priceMode={priceMode}
@@ -2864,7 +2860,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
               setInventorySortConfig([{ key: col as keyof Product, direction: same && current.direction === 'asc' ? 'desc' : 'asc' }]);
             }}
           />
-          {filterType === 'Samples' && (
+          {filterType === 'Samples' && cardLayout && rejectedToggle}
+          {filterType === 'Samples' && !cardLayout && (
             <CurateSamplesView
               search={searchQuery}
               groupBy={phoneGroupBy}
@@ -2895,7 +2892,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
           {/* Horizontal movement belongs to inventory-scroll (see the note on
               it). This wrapper is only the ledger's box. */}
           <div>
-        {filterType !== 'Pending' && !glossaryMode && !cardLayout && <>
+        {filterType !== 'Pending' && !glossaryMode && <>
           {/* Top strip, the orienting line: which view + how many (left), with
               stock-history demoted to a quiet trailing link (right) rather than a
               loud leading verb. It lives INSIDE the scroll box (above the table)
@@ -2956,7 +2953,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                         {inventoryGroupBy === 'vendor' ? <SupplierActionsMenu label={groupLabel} items={items} onRename={renameSupplier} onAssign={setUnknownSupplierProducts} onDetails={stableOpenSupplier} /> : <button type="button" className="tap-target" aria-label={`${isCollapsed ? 'Expand' : 'Collapse'} group ${groupLabel}`} onClick={() => toggleCollapsedGroup(groupKey)}>{isCollapsed ? <ChevronRight size={16}/> : <ChevronDown size={16}/>}</button>}
                       </div>
                     </div>
-                    {!isCollapsed && (
+                    {!isCollapsed && (cardLayout ? <StockCardGrid items={rooms.only ? items.filter(rooms.only) : items} stage={lifecycle ? groupKey as React.ComponentProps<typeof StockCardGrid>['stage'] : undefined} needHeadings={needHeadings} {...stockCards} bySupplier={(inventoryGroupBy || 'vendor') === 'vendor'} /> :
                       <table className="w-full table-fixed border-collapse inv-tight" style={mobileTableStyle}>
                         <colgroup>
                           {splitView ? (
@@ -3044,15 +3041,11 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                   </div>
                 );
               })}
-              {filterType === 'Samples' && rejectedSampleCount > 0 && (
-                <button type="button" onClick={() => setShowRejectedSamples((v) => !v)} aria-pressed={showRejectedSamples} className="block w-full px-5 py-2.5 text-left text-ui-12 text-tea-text-sec hover:text-tea-text border-b border-tea-border">
-                  {showRejectedSamples ? 'Hide rejected' : `Rejected ${rejectedSampleCount}, show`}
-                </button>
-              )}
+              {filterType === 'Samples' && rejectedToggle}
             </div>
           ) : (
             /* --- FLAT TABLE (with virtualization) --- */
-            <table className="w-full table-fixed border-collapse inv-tight" style={mobileTableStyle}>
+            cardLayout ? <StockCardGrid items={processedProducts} {...stockCards} /> : <table className="w-full table-fixed border-collapse inv-tight" style={mobileTableStyle}>
                 <colgroup>
                     {splitView ? (
                       renderSplitCols.map(col => <col key={col.key} className={splitColWidth(col.key)} />)
@@ -3140,11 +3133,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                         );
                     })}
                     {filterType === 'Samples' && rejectedSampleCount > 0 && (
-                      <tr><td colSpan={renderCols.length} className="px-3 py-2.5">
-                        <button type="button" onClick={() => setShowRejectedSamples((v) => !v)} aria-pressed={showRejectedSamples} className="text-ui-12 text-tea-text-sec hover:text-tea-text">
-                          {showRejectedSamples ? 'Hide rejected' : `Rejected ${rejectedSampleCount}, show`}
-                        </button>
-                      </td></tr>
+                      <tr><td colSpan={renderCols.length}>{rejectedToggle}</td></tr>
                     )}
                 </tbody>
             </table>

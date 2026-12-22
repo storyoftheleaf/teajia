@@ -241,3 +241,7 @@ export function rateToUsd(
   if (caseInsensitive !== null) return caseInsensitive;
   return usable(rates.find((r) => canonicalCurrency(r.currency) === canonical));
 }
+
+const MONEY_MARKS: Record<string, string> = { yuan: '¥', cny: '¥', rmb: '¥', usd: '$', nt: 'NT$', twd: 'NT$', hkd: 'HK$', idr: 'Rp' };
+/** The mark written before an amount: ¥, $, NT$; an unlisted currency by its own code. */
+export const moneyMark = (c: unknown): string => MONEY_MARKS[String(c || '').toLowerCase()] ?? (c ? `${String(c)} ` : '');

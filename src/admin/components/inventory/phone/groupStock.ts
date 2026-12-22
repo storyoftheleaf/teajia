@@ -1,3 +1,4 @@
+import { isCurateRow } from '../sampleRows';
 import type { Product } from '../../../types';
 import { INVENTORY_STAGE_LABELS, INVENTORY_STAGE_ORDER, deriveInventoryStage, type IncomingInventorySummary } from '../domain';
 
@@ -53,7 +54,7 @@ export function isLow(product: Product): boolean {
 
 /** On the shelf and never physically counted. */
 export function isUnchecked(product: Product): boolean {
-  return onHand(product) > 0 && !product.stockVerifiedAt;
+  return !isCurateRow(product.id) && onHand(product) > 0 && !product.stockVerifiedAt;
 }
 
 /**

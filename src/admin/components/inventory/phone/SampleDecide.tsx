@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { moneyMark } from '../../../../lib/currency';
 import { fmtNum } from '../../../../utils/formatNumber';
 import { getThemeTextColor } from '../../../themeUtils';
 import { useLedgerStore } from '../../../../lib/ledgerStore';
@@ -20,8 +21,6 @@ import type { SampleHolding } from './PhoneSamplesList';
 // rejected or wanted (`resolveId`), and its cost is the product's own.
 
 const whole = (n: number): string => fmtNum(n, Number.isInteger(n) ? 0 : 2);
-const SYMBOL: Record<string, string> = { yuan: '¥', cny: '¥', rmb: '¥', usd: '$', nt: 'NT$', twd: 'NT$', hkd: 'HK$', idr: 'Rp' };
-export const moneyMark = (c: unknown): string => SYMBOL[String(c || '').toLowerCase()] ?? (c ? `${String(c)} ` : '');
 const label = 'text-ui-9 uppercase tracking-[0.1em] text-tea-text-dim';
 
 /** The values a row shows: the live Curate entry when loaded, else what the server sent. */

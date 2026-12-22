@@ -194,6 +194,8 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
   full: boolean;
   /** Close Everything else and return to the tea's short view beside the list. */
   closeFull?: () => void;
+  /** Open them for the tea being opened: its listing review lives there, not in the rail. */
+  openFull?: (teaId: string) => void;
 } {
   const copyLink = useCopyTeaLink();
   const [room, setRoom] = useState<string | null>(null);
@@ -250,7 +252,7 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
     const head = (event.target as Element).closest<HTMLElement>('[data-stock-group]>.stock-group-head');
     const band = head ? groups.find(group => group.label === head.parentElement?.getAttribute('data-stock-group')) : undefined;
     if (band && supplierMenu) { supplierMenu(event, band); return; }
-    const line = (event.target as Element).closest<HTMLElement>('tr[data-product-id], [data-tea-rail-head]');
+    const line = (event.target as Element).closest<HTMLElement>('[data-product-id], [data-tea-rail-head]');
     const id = line?.getAttribute('data-product-id') ?? (line?.hasAttribute('data-tea-rail-head') ? actions.tea?.id : undefined);
     const tea = id ? groups.flatMap(group => group.items).find(product => product.id === id) : undefined;
     if (!line || !tea) return;
@@ -287,6 +289,7 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
   const all = (tab?: TeaPageSection) => { setFull('1'); if (tab) window.setTimeout(() => window.dispatchEvent(new CustomEvent(ROOM_TAB_EVENT, { detail: tab })), 60); };
   return {
     active, only, onMenu: teaMenu, full,
+    openFull: setArrivedFor,
     closeFull: () => { setArrivedFor(null); if (fullParam) setFull(null); },
     menu: <>{dropping ? <ConfirmDialog isOpen title={`Delete ${dropping.label}?`} confirmText={withTeas ? 'Delete supplier and teas' : 'Delete supplier'} confirmVariant="danger"
         message={withTeas ? `Their card in People and their ${dropping.items.length === 1 ? 'tea are' : `${dropping.items.length} teas are`} deleted for good.`

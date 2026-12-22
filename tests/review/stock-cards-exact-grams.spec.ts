@@ -29,8 +29,7 @@ test('Stock Cards shows the counted weight below one gram and above', async ({ p
   await page.getByRole('button', { name: 'View options', exact: true }).tap();
   await page.getByRole('button', { name: 'Cards', exact: true }).tap();
   for (const { id, grams } of countedTeas) {
-    const weight = page.getByTestId('stock-card-' + id).getByText('On hand · g', { exact: true }).locator('..').locator('strong');
-    await expect(weight).toHaveText(String(grams));
+    await expect(page.getByTestId('stock-card-' + id).getByText(grams + ' g on hand', { exact: true })).toBeVisible();
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   await page.getByTestId('stock-card-' + countedTeas[0].id).screenshot({ path: info.outputPath('exact-stock-card.png') });
