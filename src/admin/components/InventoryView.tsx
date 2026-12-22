@@ -753,7 +753,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     return { tableProducts: kept, rejectedSampleCount: rejected };
   }, [samplesOnTable, localProducts, curateSampleHoldings.data, compassEntries, rates, showRejectedSamples, vendorFilter, inventoryCategory, archivedStep]);
   // Private · Shop · Published narrows the list to one place (?place=); samples narrow to one step (?step=).
-  const sampleSteps = useSampleSteps(tableProducts, compassEntries, filterType === 'Samples' && !isMobile);
+  const sampleSteps = useSampleSteps(tableProducts, compassEntries, curateSampleHoldings.data, filterType === 'Samples' && !isMobile);
   const { placeProducts, writing, toWrite, writeMode } = useStockShown(sampleSteps.shown, localProducts, stockPlace, inventoryCategory === 'tea' && searchParams.get('view') === 'write', canReviewDrafts && !isMobile);
 
   const {
