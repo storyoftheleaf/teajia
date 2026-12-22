@@ -1,7 +1,6 @@
-import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { wisdomEntryApi } from '../../../lib/wisdomEntryApi';
 import { useWisdomEntryIds } from '../../../components/curate/useWisdomEntryIds';
-import { useAppStore } from '../../../lib/store';
+import { useWisdomEntryRequests } from './useWritingList';
 
 // A tea goes on the shop once its About this tea (its Tea Wisdom entry) is
 // written, and starting that writing is one tap (Adrian, 2026-12-16: "easy to
@@ -12,21 +11,14 @@ import { useAppStore } from '../../../lib/store';
 export type ListingEntry = { state: 'written' | 'missing' | 'requested'; request: () => Promise<void> };
 
 export function useListingEntry(productId: string | undefined, type: string | null | undefined, enabled = true): ListingEntry | null {
-  const accountId = useAppStore(state => state.activeAccountId);
-  const queryClient = useQueryClient();
   const teaware = /teaware/i.test(type ?? '');
   const ids = useWisdomEntryIds(enabled && !!productId && !teaware);
   const written = !!productId && !!ids?.has(productId);
-  const requests = useQuery({
-    queryKey: ['wisdom-entry-requests', accountId],
-    queryFn: () => wisdomEntryApi.open(),
-    enabled: enabled && !!productId && !teaware && !!ids && !written,
-    staleTime: 60_000,
-  });
+  const { requests, refresh } = useWisdomEntryRequests(enabled && !!productId && !teaware && !!ids && !written);
   if (!enabled || !productId || teaware || !ids) return null;
   const request = async () => {
     await wisdomEntryApi.request(productId);
-    await queryClient.invalidateQueries({ queryKey: ['wisdom-entry-requests', accountId] });
+    await refresh();
   };
   if (written) return { state: 'written', request };
   const asked = requests.data?.to_write.some(row => row.product_id === productId) ?? false;

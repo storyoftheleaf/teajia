@@ -38,7 +38,7 @@ export const SHOP_TOOL_GROUPS: readonly ToolGroup[] = [
     title: 'The tea card and its supplier',
     copy: 'Read and correct a tea, see what it is missing, keep the supplier, their contacts and their quotes.',
     tools: [
-      'tea_path', 'wisdom_entry_requests', 'curate_find', 'curate_get_tea', 'curate_update_tea', 'curate_whats_missing', 'curate_todo',
+      'tea_path', 'wisdom_entry_requests', 'finish_tea_rewrites', 'curate_find', 'curate_get_tea', 'curate_update_tea', 'curate_whats_missing', 'curate_todo',
       'curate_correct', 'curate_history', 'curate_undo',
       'curate_get_vendor', 'curate_save_vendor', 'rename_supplier', 'set_supplier_photo',
       'upsert_vendor_contact', 'remove_vendor_contact', 'link_vendor', 'unlink_vendor', 'link_vendor_products',

@@ -52,6 +52,8 @@ import type { TastingData } from '../types';
 export interface Product {
   ordersPaused?: boolean;
   id: string;
+  /** The readable end of its shop address (/shop/product/<slug>). */
+  slug?: string;
   type: ProductType;
   form?: TeaForm; // Physical form: Loose, Cake, Tuo, Brick, etc.
   /**

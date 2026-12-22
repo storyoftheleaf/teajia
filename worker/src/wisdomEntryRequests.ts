@@ -54,14 +54,33 @@ export async function requestWisdomEntry(env: Env, accountId: string, productId:
   await env.DB.prepare(`INSERT INTO wisdom_entry_requests (account_id, product_id, requested_by, list_when_ready)
     VALUES (?, ?, ?, ?)
     ON CONFLICT(account_id, product_id) DO UPDATE SET requested_by = excluded.requested_by,
-      list_when_ready = excluded.list_when_ready, requested_at = datetime('now'), done_at = NULL`)
+      list_when_ready = excluded.list_when_ready, rewrite = 0, requested_at = datetime('now'), done_at = NULL`)
     .bind(accountId, productId, by, listWhenReady ? 1 : 0).run();
   return (await openRequest(env, accountId, productId))!;
 }
 
+/** "Rewrite" on a tea in Stock (Adrian, 2026-12-22): onto the same writing list,
+ *  without changing whether the tea is on the shop. A tea with no About this tea
+ *  yet is a first writing, and keeps a listing already asked for with it. */
+export async function requestRewrite(env: Env, accountId: string, productId: string, by: string | null): Promise<WisdomEntryRequest> {
+  const written = hasWisdomEntry(productId);
+  const open = written ? null : await openRequest(env, accountId, productId);
+  await requestWisdomEntry(env, accountId, productId, by, open?.list_when_ready ?? false);
+  if (written) await env.DB.prepare('UPDATE wisdom_entry_requests SET rewrite = 1 WHERE account_id = ? AND product_id = ?').bind(accountId, productId).run();
+  return (await openRequest(env, accountId, productId))!;
+}
+
+/** Take teas off the writing list: he changed his mind, or their rewrites are live. */
+export async function closeWisdomEntryRequests(env: Env, accountId: string, productIds: readonly string[]): Promise<void> {
+  if (!productIds.length) return;
+  await env.DB.prepare(`UPDATE wisdom_entry_requests SET done_at = datetime('now')
+    WHERE account_id = ? AND done_at IS NULL AND product_id IN (SELECT value FROM json_each(?))`)
+    .bind(accountId, JSON.stringify(productIds)).run();
+}
+
 /** The open requests: those still to write, and those written and waiting to be listed. */
 export async function readWisdomEntryRequests(env: Env, accountId: string) {
-  const { results } = await env.DB.prepare(`SELECT r.product_id, r.requested_at, r.list_when_ready,
+  const { results } = await env.DB.prepare(`SELECT r.product_id, r.requested_at, r.list_when_ready, r.rewrite,
       p.given_name, p.product_name, p.chinese_name, p.type, p.status, p.is_public, p.shown_in_shop
       FROM wisdom_entry_requests r JOIN products p ON p.id = r.product_id AND p.account_id = r.account_id
      WHERE r.account_id = ? AND r.done_at IS NULL ORDER BY r.requested_at`).bind(accountId)
@@ -73,12 +92,14 @@ export async function readWisdomEntryRequests(env: Env, accountId: string) {
     type: row.type ?? null,
     requested_at: row.requested_at as string,
     list_when_ready: !!row.list_when_ready,
+    rewrite: !!row.rewrite,
     on_the_shop: row.status === 'Active' && !!row.is_public && !!row.shown_in_shop,
     entry_written: hasWisdomEntry(row.product_id),
   }));
-  // A request is finished once its entry is written and, when he asked, the tea is on the shop.
+  // A first writing is finished once its entry is written and, when he asked, the tea is on the
+  // shop. A rewrite already has an entry, so it stays until it is taken off the list.
   return {
-    to_write: rows.filter(row => !row.entry_written),
-    ready_to_list: rows.filter(row => row.entry_written && row.list_when_ready && !row.on_the_shop),
+    to_write: rows.filter(row => !row.entry_written || row.rewrite),
+    ready_to_list: rows.filter(row => row.entry_written && !row.rewrite && row.list_when_ready && !row.on_the_shop),
   };
 }

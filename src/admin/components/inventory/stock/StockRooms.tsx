@@ -9,6 +9,7 @@ import { inSavedOrder } from '../../../../components/shared/useDragReorder';
 import { moveSeller, savedSellerOrder, sellerDragProps, teaDropTarget } from './teaDrag';
 import { PointerMenu, type PointerMenuItem } from '../../../../components/shared/PointerMenu';
 import { ConfirmDialog } from '../../../../components/shared/ConfirmDialog';
+import { useCopyTeaLink } from '../teaLink';
 import { StockTeaRail } from './StockTeaRail';
 import type { TeaPageSection } from './TeaPage';
 import { useStepParam } from '../../../../hooks/useStepParam';
@@ -32,6 +33,8 @@ export interface RoomActions {
   recount?: (tea: Product, from: HTMLElement) => void;
   photo?: (tea: Product) => void;
   taste?: (tea: Product) => void;
+  /** The writing list: the teas on it, and putting one on or taking it off (Adrian, 2026-12-22). */
+  writing?: { ids: ReadonlySet<string>; toggle: (tea: Product) => void };
   /** A count was saved to the stock ledger: put the new balance on the page. */
   counted?: (id: string, after: number, unit: 'g' | 'unit') => void;
   /** A sale of this one tea (the quick invoice, filled with it). */
@@ -190,6 +193,7 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
   /** Close Everything else and return to the tea's short view beside the list. */
   closeFull?: () => void;
 } {
+  const copyLink = useCopyTeaLink();
   const [room, setRoom] = useState<string | null>(null);
   const [flag, setFlag] = useState<Flag | null>(null);
   const [menu, setMenu] = useState<Menu | null>(null);
@@ -251,8 +255,10 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
     // rename, move it to another supplier, its photo, a sale, and delete last.
     const items: PointerMenuItem[] = [
       { label: 'Open', hint: '↵', run: () => actions.open?.(tea) },
+      { label: 'Copy link', run: () => { void copyLink(tea); } },
       { label: 'Rename', run: () => { actions.open?.(tea); showTab('details'); } },
     ];
+    if (actions.writing && tea.type !== 'Teaware') items.push({ label: actions.writing.ids.has(tea.id) ? 'Take off the writing list' : 'Rewrite', run: () => actions.writing?.toggle(tea) });
     const others = groupBy === 'vendor' && actions.moveTea ? groups.filter(group => !group.items.some(item => item.id === tea.id)) : [];
     if (others.length) items.push({ label: 'Move to', items: [...others].sort((a, b) => a.label.localeCompare(b.label)).map(group => ({ label: group.label, run: () => actions.moveTea?.(tea.id, group.key) })) });
     if (actions.photo) items.push({ label: 'Photo', run: () => actions.photo?.(tea) });

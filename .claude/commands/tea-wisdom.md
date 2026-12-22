@@ -1,11 +1,13 @@
 ---
 description: Take new public teas to finished Tea Wisdom entries — check, research missing pages, Adrian's review page, compose, check, push on his word
-argument-hint: "[tea name or product id, or empty for every public tea without an entry]"
+argument-hint: "[list, for Stock's writing list; a tea name or product id; or empty for every public tea without an entry]"
 ---
 
 Run the new-tea Tea Wisdom chain in this repo. The brief for every step, with its model, files to read and never-list, is `docs/agents/TEA-WISDOM-AGENTS.md`. Read it whole first and follow it exactly. This command only sequences it.
 
 Teas: $ARGUMENTS (empty means every public tea with no approved entry in `data/tea-reference/entries/`).
+
+`list` means every tea in `to_write` from the connector's `wisdom_entry_requests` (Write it now and Rewrite in Stock). Work on all of them together: one needs check for the whole list, the missing pages researched in parallel, then the entries composed in parallel. For these teas his tap is his "push". The public product list leaves out a tea that is not on the shop: add its record from `get_tea` to `products.json`, without the seller. Compose `rewrite: true` teas again even though they have an entry, and once the new entries are live call `finish_tea_rewrites` for them. Then put `ready_to_list` teas on the shop with `set_tea_visibility`.
 
 1. Fetch the public product list once: `curl -s https://www.teajia.com/api/products/public > $TMPDIR/products.json`. Resolve the teas to product ids.
 2. **Step 1:** run `scripts/tea-wisdom-compose/needs.mjs` for those ids. Show Adrian, in plain words, what each tea needs (one line per missing page) and how long the research will take (about 1 to 2 hours per page).

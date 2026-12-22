@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { SqliteD1 } from './helpers/sqliteD1';
-import { listingNeedsEntryRefusal, readWisdomEntryRequests, requestWisdomEntry } from '../src/wisdomEntryRequests';
+import { closeWisdomEntryRequests, listingNeedsEntryRefusal, readWisdomEntryRequests, requestRewrite, requestWisdomEntry } from '../src/wisdomEntryRequests';
+import { wisdomEntryRequestTools } from '../src/mcpTools/wisdomEntryRequestTools';
 import ids from '../../shared/needsYou/wisdomEntryIds.json';
 
 // List in Shop waits for a tea's About this tea, and "Write it now" starts the
@@ -55,5 +56,52 @@ describe('List in Shop waits for About this tea', () => {
     const open = await readWisdomEntryRequests(env, 'acc');
     expect(open.to_write).toEqual([]);
     expect(open.ready_to_list.map(row => row.product_id)).toEqual([WRITTEN]);
+  });
+});
+
+// "Rewrite" on a tea's right-click menu in Stock (Adrian, 2026-12-22).
+describe('Rewrite puts a tea on the writing list', () => {
+  it('a written tea waits to be written again and is never put on the shop by it', async () => {
+    const env = seed();
+    await requestWisdomEntry(env, 'acc', WRITTEN, null, true);
+    await requestRewrite(env, 'acc', WRITTEN, null);
+    const open = await readWisdomEntryRequests(env, 'acc');
+    expect(open.to_write).toMatchObject([{ product_id: WRITTEN, rewrite: true, list_when_ready: false }]);
+    expect(open.ready_to_list).toEqual([]);
+  });
+
+  it('an unwritten tea is a first writing, and keeps a listing already asked for', async () => {
+    const env = seed();
+    await requestRewrite(env, 'acc', 'live', null);
+    await requestWisdomEntry(env, 'acc', 'new-tea', null, true);
+    await requestRewrite(env, 'acc', 'new-tea', null);
+    const rows = Object.fromEntries((await readWisdomEntryRequests(env, 'acc')).to_write.map(row => [row.product_id, row]));
+    expect(rows.live).toMatchObject({ rewrite: false, list_when_ready: false });
+    expect(rows['new-tea']).toMatchObject({ rewrite: false, list_when_ready: true });
+  });
+
+  it('comes off the list in this shop only, and can go on again', async () => {
+    const env = seed();
+    await requestRewrite(env, 'acc', WRITTEN, null);
+    await closeWisdomEntryRequests(env, 'other', [WRITTEN]);
+    expect((await readWisdomEntryRequests(env, 'acc')).to_write).toHaveLength(1);
+    await closeWisdomEntryRequests(env, 'acc', [WRITTEN]);
+    expect((await readWisdomEntryRequests(env, 'acc')).to_write).toEqual([]);
+    await requestRewrite(env, 'acc', WRITTEN, null);
+    expect((await readWisdomEntryRequests(env, 'acc')).to_write).toHaveLength(1);
+  });
+
+  it('finish_tea_rewrites previews, then takes only rewrites off', async () => {
+    const env = seed();
+    const auth = { accountId: 'acc', userId: 'u', tokenId: 'tok' } as any;
+    const finish = (args: object) => wisdomEntryRequestTools.handlers.finish_tea_rewrites(env as any, auth, args) as Promise<any>;
+    await requestRewrite(env, 'acc', WRITTEN, null);
+    await requestWisdomEntry(env, 'acc', 'new-tea', null, true);
+    const preview = await finish({ product_ids: [WRITTEN, 'new-tea'] });
+    expect(preview.preview.not_waiting).toEqual(['new-tea']);
+    expect((await readWisdomEntryRequests(env, 'acc')).to_write).toHaveLength(2);
+    expect(await finish({ confirm: preview.confirmation_token })).toMatchObject({ committed: true, finished: [WRITTEN] });
+    expect((await readWisdomEntryRequests(env, 'acc')).to_write.map(row => row.product_id)).toEqual(['new-tea']);
+    expect(await finish({ product_ids: ['new-tea'] })).toMatchObject({ error: 'nothing_to_finish' });
   });
 });
