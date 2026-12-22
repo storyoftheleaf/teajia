@@ -30,8 +30,8 @@ type Props = StockBrowseProps & {
   phone?: { search: { value: string; onChange: (value: string) => void; label: string; extra?: ReactNode }; onView: () => void; leading?: ReactNode };
   /** Type, supplier and tasting only, for the phone's View options sheet. */
   sheet?: boolean;
-  /** In the sheet: switch the phone to the Cards layout (the list is Table). */
-  onCards?: () => void;
+  /** In the sheet: Sheet or Cards, on the phone. */
+  layout?: { cards: boolean; onChoose: (layout: 'cards' | 'table') => void };
 };
 
 const TASTING_LABELS: Record<string, string> = {
@@ -70,7 +70,7 @@ export function StockBrowseBar(props: Props) {
   const viewOptions = sections.map(section => <optgroup key={section} label={section}>{props.views.filter(view => viewSection(view.filter) === section && !(props.placeSwitch && view.value.startsWith('default-') && PLACE_VIEWS.has(view.filter))).map(view => <option key={view.value} value={view.value}>{view.filter === 'All' ? 'All' : view.label}</option>)}</optgroup>);
   const tastingChoice = props.tea && <label><span>Tasting</span><select aria-label="Tasting status" value={props.tasting} onChange={event => props.onTasting(event.target.value)}><option value="">Any</option><option value="Untasted">To taste</option><option value="Tasted">Tasted</option><option value="HasProductTasting">Has profile</option><option value="NeedsProductTasting">Needs profile</option></select></label>;
   if (props.sheet) return <><div className="stock-browse-bar stock-browse-sheet">{typeChoice}{supplierChoice}{tastingChoice}</div>
-    {props.onCards && <fieldset><legend className="text-ui-11 text-tea-text-dim">Layout</legend><div className="stock-view-segments"><Button variant="plain" type="button" aria-pressed={false} onClick={props.onCards}>Cards</Button><Button variant="plain" type="button" aria-pressed>Table</Button></div></fieldset>}</>;
+    {props.layout && <fieldset><legend className="text-ui-11 text-tea-text-dim">Layout</legend><div className="stock-view-segments">{(['table', 'cards'] as const).map(value => <Button key={value} variant="plain" type="button" aria-pressed={props.layout!.cards === (value === 'cards')} onClick={() => props.layout!.onChoose(value)}>{value === 'cards' ? 'Cards' : 'Sheet'}</Button>)}</div></fieldset>}</>;
   if (props.phone) {
     const current = props.views.find(view => view.value === props.view);
     const name = !current || current.filter === 'All' ? 'All' : current.label;

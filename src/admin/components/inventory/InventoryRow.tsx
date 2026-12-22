@@ -21,7 +21,8 @@ import { isSampleRow, joinItemCode, linkedEntryId, sampleQuote, splitItemCode } 
 import { useTeaCompassStore } from '../../../lib/teaCompassStore';
 import { TeaCodeButton } from '../../../components/shared/TeaCodeButton';
 import { useTeaShortCode } from '../../hooks/useTeaShortCode';
-import { HouseNameField, ItemCode, QuoteField, moneyMark } from './phone/SampleDecide';
+import { HouseNameField, ItemCode, QuoteField } from './phone/SampleDecide';
+import { moneyMark } from '../../../lib/currency';
 import { startTeaDrag } from './stock/teaDrag';
 import { isLowStock } from '../../../../shared/lowStock';
 
@@ -154,7 +155,7 @@ function InventoryRowBase(props: InventoryRowProps) {
                     onClick={(event) => { event.stopPropagation(); onQuickPhoto(product); }}
                     aria-label={product.imageUrl ? `Photos of ${displayName}` : `Add a photo of ${displayName}`}
                     title={product.imageUrl ? 'Photos' : 'Add a photo'}
-                    className="stock-row-photo group tap-target shrink-0 justify-center">
+                    data-glide="photo" className="stock-row-photo group tap-target shrink-0 justify-center">
                     <span className={`inline-flex h-9 w-9 items-center justify-center overflow-hidden rounded-md border border-tea-border ${product.imageUrl ? 'group-hover:border-tea-gold' : 'border-dashed text-tea-text-dim group-hover:text-tea-gold'}`}>
                       {product.imageUrl ? <ThumbImage src={product.imageUrl} size={48} className="h-full w-full object-cover" /> : <Plus size={12} aria-hidden="true" />}
                     </span>
@@ -240,7 +241,7 @@ function InventoryRowBase(props: InventoryRowProps) {
             <div className="stock-row-name flex min-w-0 items-center gap-3">
             {/* Where the table has no Photo column (phones, editing), a teeny square sits before the names. */}
             {!photoColumn && photoButton}
-            <div className="stock-row-lines flex min-w-0 flex-col justify-center">
+            <div data-glide="name" className="stock-row-lines flex min-w-0 flex-col justify-center">
               {isEditMode ? (
                 <div className="flex min-w-0 items-center gap-1">
                   <GhostInput value={displayName} onSave={(val) => saveField(product.id, 'productName', joinItemCode(coded.code, val))} className={`min-w-0 flex-1 ${nameWeightCls} ${nameTone}`} ariaLabel="Product name" />

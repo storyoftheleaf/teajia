@@ -1,5 +1,6 @@
 import '../../styles/manage-rooms.css';
-import { CapturePhotoThumbnail } from '../curate/CapturePhotoImage';
+import { moneyMark } from '../../lib/currency';
+import { CapturePhotoImage, CapturePhotoThumbnail } from '../curate/CapturePhotoImage';
 import { Button } from '../shared/Button';
 import { TeaCodeButton } from '../shared/TeaCodeButton';
 import React, { useRef, useState } from 'react';
@@ -13,6 +14,7 @@ import { saveCompassEntry } from '../curate/saveCompassEntry';
 import { TEA_TYPES } from '../../wisdom';
 import { BottomSheet } from '../shared/BottomSheet';
 import { TeaCup } from '../TeaCupIcon';
+import { TeaWideCard } from '../tea/TeaWideCard';
 import { TeaCard, TeaCardGuide, TeaCardMetric, type TeaCardGuideStep } from '../tea/TeaCard';
 import { PhotoCapture } from './PhotoCapture';
 import { layoutFromAddress } from '../curate/captureFormLayout';
@@ -56,6 +58,8 @@ export interface BrowseCardProps {
   /** Optional: one guide line on top of the card naming its next step and one
    *  action (Waiting). `lead` lights the card's own pair or cup as that action. */
   guide?: TeaCardGuideStep;
+  /** Drawn as the horizontal card with its photo on the left (Stock's Cards). Everything on it saves the same way. */
+  wide?: boolean;
 }
 
 export function formatRelativeDate(dateStr: string): string {
@@ -81,7 +85,13 @@ export function getDateGroup(dateStr: string): string {
   return date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 }
 
-export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, readOnly = false, tastingRecorded, onOpenTasting, onEdit, onSelect, onOpenDetail, isSelected, onAcquire, pricePreference = DEFAULT_LIBRARY_PRICE, rates, purchaseState, purchaseStatusUnknown, sampleBatch, onOpenSampleBatch, shortCode, guide }) => {
+/** What the tasting said, in a few words: his own note first, else the flavours he marked. */
+function tastingWords(tasting: TastingData | undefined): string {
+  const note = tasting?.notes?.map(item => (typeof item === 'string' ? item : item.text)).find(text => text?.trim());
+  return note?.trim() || [...new Set([...(tasting?.flavor ?? []), ...(tasting?.aroma ?? []), ...(tasting?.finish ?? [])])].slice(0, 4).join(', ');
+}
+
+export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, readOnly = false, tastingRecorded, onOpenTasting, onEdit, onSelect, onOpenDetail, isSelected, onAcquire, pricePreference = DEFAULT_LIBRARY_PRICE, rates, purchaseState, purchaseStatusUnknown, sampleBatch, onOpenSampleBatch, shortCode, guide, wide = false }) => {
   const { showToast } = useToast();
   const redesign = useCurateRedesign();
   const pairOn = !!redesign?.pair && !readOnly;
@@ -99,7 +109,9 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
   const [actionError, setActionError] = useState('');
   const [actionBusy, setActionBusy] = useState(false);
   const validPhotos = (entry.photos || []).filter(Boolean);
-  const showPhotoThumb = validPhotos.length > 0 && layoutFromAddress() === 'flow';
+  const opensViewer = validPhotos.length > 0 && layoutFromAddress() === 'flow';
+  // The horizontal card already shows the photo, so its tool stays the camera.
+  const showPhotoThumb = opensViewer && !wide;
   const identity = libraryIdentity(entry);
   const title = identity.name || entry.chineseName || 'Name this tea';
   const openDetail = () => (onOpenDetail || onSelect || onEdit)(entry.id);
@@ -149,24 +161,14 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
   // New Curate (Adrian, 2026-11-29): the code stacked V1 over T7 in the card's top right corner, and the mic with the photo and the cup, one row of tools.
   const mic = !readOnly && <Button variant="plain" type="button" className="tap-target library-more-action" aria-label={`Talk about ${title}`} title="Record a note about this tea" onClick={() => { requestRecordOnOpen(entry.id); openDetail(); }}><Mic size={16} /></Button>;
 
-  return (
-    <>
-      <TeaCard
-        testId={`library-entry-${entry.id}`}
-        className={[isSelected && 'library-tea-card-selected', guide && 'library-guided-card', guide?.lead && `library-guide-lead-${guide.lead}`].filter(Boolean).join(' ') || undefined}
-        guide={guide && <TeaCardGuide {...guide} />}
-        teaType={entry.type}
-        title={<LibraryInlineValue multiline className={`${TYPOGRAPHY_CLASSES.h3} library-card-name text-tea-text`} value={identity.name} display={title} label={`Edit tea name: ${title}`} readOnly={readOnly} onSave={saveField('name')} />}
-        trailing={redesign ? code : <>{code}{mic}</>}
-        meta={<>
-          <LibraryGivenName entry={entry} readOnly={readOnly} onSave={value => savePatch({ givenName: value.trim() || null, shopName: null })} />
-          {entry.category !== 'teaware' && (readOnly ? <span className="library-card-type">{entry.type || 'Type not set'}</span> : <Button variant="plain" type="button" className="tap-target library-card-type" aria-label={`Choose tea type for ${title}`} aria-haspopup="dialog" onClick={() => { setTypeError(''); setTypeOpen(true); }}>{entry.type || 'Choose type'}</Button>)}
-          {rating != null && Number.isFinite(rating) && <span className="text-ui-11 text-tea-text-dim whitespace-nowrap" aria-label={`Rating ${rating} out of 10`}>{rating}/10</span>}
-          <LibraryInlineValue className="library-card-year text-ui-13 text-tea-text-sec" value={identity.year} display={identity.year || 'Add year'} label={`Edit year for ${title}`} readOnly={readOnly} onSave={saveField('year')} />
-        </>}
-        metricsLeading={
-          <div className="library-quick-actions">
-            <button type="button" className="tap-target" aria-label={`Photos for ${title}`} title={showPhotoThumb && !readOnly ? 'View photos or add another' : 'Take photo or open photo library'} onClick={() => (readOnly ? setPhotosOpen(true) : showPhotoThumb ? setViewerOpen(true) : pickPhotos.current?.())}>
+
+  // Each part of the card once, so the upright card and the horizontal one say and save the same thing.
+  const nameLine = <LibraryInlineValue multiline className={`${TYPOGRAPHY_CLASSES.h3} library-card-name text-tea-text`} value={identity.name} display={title} label={`Edit tea name: ${title}`} readOnly={readOnly} onSave={saveField('name')} />;
+  const givenLine = <LibraryGivenName entry={entry} readOnly={readOnly} onSave={value => savePatch({ givenName: value.trim() || null, shopName: null })} />;
+  const typeLine = entry.category !== 'teaware' && (readOnly ? <span className="library-card-type">{entry.type || 'Type not set'}</span> : <Button variant="plain" type="button" className="tap-target library-card-type" aria-label={`Choose tea type for ${title}`} aria-haspopup="dialog" onClick={() => { setTypeError(''); setTypeOpen(true); }}>{entry.type || 'Choose type'}</Button>);
+  const yearLine = <LibraryInlineValue className="library-card-year text-ui-13 text-tea-text-sec" value={identity.year} display={identity.year || 'Add year'} label={`Edit year for ${title}`} readOnly={readOnly} onSave={saveField('year')} />;
+  const tools = <div className="library-quick-actions">
+            <button type="button" className="tap-target" aria-label={`Photos for ${title}`} title={opensViewer && !readOnly ? 'View photos or add another' : 'Take photo or open photo library'} onClick={() => (readOnly ? setPhotosOpen(true) : opensViewer ? setViewerOpen(true) : pickPhotos.current?.())}>
               {/* The tea's own photo stands where the camera is (not with
                   `?form=classic`): same footprint, the count inside it past one. */}
               {showPhotoThumb ? (
@@ -180,24 +182,13 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
             </button>
           {entry.category !== 'teaware' && <Button variant="plain" type="button" onClick={() => onOpenTasting ? onOpenTasting(entry.id) : readOnly ? openDetail() : setTastingOpen(true)} className={`tap-target library-tea-primary text-ui-12 ${tasted ? 'is-tasted' : ''}${sampleReadyCup ? ' is-sample-ready' : ''}`} aria-label={sampleReadyCup ? `Taste ${title}, sample ready` : `Taste ${title}`} title={sampleReadyCup ? 'Sample ready' : readOnly && !onOpenTasting ? 'View tasting status (read-only)' : tasted ? 'Edit tasting' : 'Begin tasting'}><TeaCup size={19} strokeWidth={1.5} aria-hidden="true" /><span className="sr-only">Taste</span></Button>}
           {redesign && mic}
-          </div>
-        }
-        metricsLabel={`Prices in ${amounts.currency}`}
-        metrics={<>
-          <TeaCardMetric label={entry.category === 'teaware' ? 'Price / piece' : 'Per gram'}>
-            <strong className="text-ui-16 text-tea-text" aria-label={entry.category === 'tea' && !knownWeight ? 'Per gram unknown, add weight' : undefined}>{entry.category === 'tea' && !knownWeight ? '—' : amounts.perGram}</strong>
-          </TeaCardMetric>
-          <TeaCardMetric label={pricePreference.currency === 'source' ? `${priceWord} · ${amounts.currency}` : priceWord}>
-            <LibraryInlineValue className="text-ui-16 font-semibold text-tea-text" value={entry.priceAmount == null ? '' : String(entry.priceAmount)} display={amounts.quote} label={`Edit quote in ${amounts.sourceCurrency} for ${title}`} hint={`Original ${amounts.sourceCurrency}`} numeric readOnly={readOnly} onSave={saveField('priceAmount')} />
-          </TeaCardMetric>
-          <TeaCardMetric label={entry.category === 'teaware' ? 'Quoted quantity' : plain ? 'g' : 'Weight (g)'}>
-            {entry.category === 'teaware' ? '1 piece' : <LibraryQuoteWeight title={title} weight={entry.pricePerUnitGrams} packWeight={entry.packSizeGrams} form={entry.form} readOnly={readOnly} onSave={(value, form) => savePatch({ ...libraryInlinePatch(entry, 'pricePerUnitGrams', value), ...(form ? { form } : {}) })} />}
-          </TeaCardMetric>
-        </>}
-        actions={pairOn ? <>
-          {guide?.answer}
-          {/* The pair at the left, "Add information" at the right; a tea already on an order, or on a draft one, is wanted, as Chosen said. Sample requested stays in the quiet line; a sample that is ready lights the cup in gold instead, so the card keeps its height (Adrian, 2026-11-29). */}
-          {!guide?.answer && <DecisionPair full look={redesign!.pairLook} value={pairAnswerOf(entry) ?? (libraryWanted(entry, purchaseState) ? 'want' : null)} note={entry.sampleState === 'requested' ? sampleStatus : null} disabled={actionBusy}
+          </div>;
+  // The horizontal card has no column head to name the currency, so its mark stands with the amount.
+  const mark = moneyMark(pricePreference.currency === 'source' ? entry.priceCurrency : pricePreference.currency);
+  const perGram = Number(amounts.perGram.replace(/,/g, ''));
+  const priceValue = <LibraryInlineValue className="text-ui-16 font-semibold text-tea-text" value={entry.priceAmount == null ? '' : String(entry.priceAmount)} display={wide && amounts.quote !== '—' ? `${mark}${amounts.quote.replace(/\.00$/, '')}` : amounts.quote} label={`Edit quote in ${amounts.sourceCurrency} for ${title}`} hint={`Original ${amounts.sourceCurrency}`} numeric readOnly={readOnly} onSave={saveField('priceAmount')} />;
+  const weightValue = entry.category === 'teaware' ? '1 piece' : <LibraryQuoteWeight title={title} weight={entry.pricePerUnitGrams} packWeight={entry.packSizeGrams} form={entry.form} readOnly={readOnly} onSave={(value, form) => savePatch({ ...libraryInlinePatch(entry, 'pricePerUnitGrams', value), ...(form ? { form } : {}) })} />;
+  const pair = redesign && <DecisionPair full look={redesign!.pairLook} value={pairAnswerOf(entry) ?? (libraryWanted(entry, purchaseState) ? 'want' : null)} note={entry.sampleState === 'requested' ? sampleStatus : null} disabled={actionBusy}
             label={`Want or reject ${title}`} testId="library-card-pair"
             onAddReason={() => setRejectOpen(true)}
             onChange={next => {
@@ -205,7 +196,53 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
               if (acquired && next !== 'want') { openOrder(); return; }
               if (next === 'reject' && !redesign!.rejectAtOnce) { setRejectOpen(true); return; }
               return savePatch(pairPatch(useTeaCompassStore.getState().getEntry(entry.id) || entry, next));
-            }} />}
+            }} />;
+  const below = <>
+        {sampleBatch && entry.sampleSetId && onOpenSampleBatch && <Button variant="plain" type="button" className="tap-target library-sample-batch text-ui-11 text-tea-text-sec" title="Open batch in Samples" onClick={() => onOpenSampleBatch(entry.sampleSetId!)}>
+          Batch · <span className="text-tea-text">{sampleBatch}</span>
+        </Button>}
+        {purchaseStatusUnknown && <p role="status" className="text-ui-11 text-tea-text-dim py-1">{purchaseStatusUnknown}</p>}
+        {actionError && <p role="alert" className="text-ui-11 text-tea-text-sec">{actionError}</p>}
+  </>;
+  const words = wide ? tastingWords(entry.tasting) : '';
+
+  return (
+    <>
+      {wide ? <TeaWideCard testId={`library-entry-${entry.id}`} glideId={`curate:${entry.id}`} label={title} teaType={entry.type} onOpen={openDetail} selected={isSelected} quiet={rejected}
+        photo={validPhotos[0] ? <CapturePhotoImage src={validPhotos[0]} alt="" loading="lazy" /> : undefined} chineseName={entry.chineseName}
+        kind={typeLine} year={yearLine} name={nameLine} place={[entry.givenName?.trim() || entry.shopName?.trim(), entry.originRegion || entry.originCountry].filter(Boolean).join(' · ')} note={words}
+        figures={<><span className="tea-wide-price">{priceValue}</span><span>{entry.category === 'teaware' ? 'a piece' : <>for {weightValue}{knownWeight ? ' g' : ''}</>}</span>
+          {knownWeight && entry.category !== 'teaware' && amounts.perGram !== '—' && <span className="tea-wide-end">{mark}{perGram.toLocaleString('en-US', { maximumFractionDigits: 2 })} a gram</span>}</>}
+        foot={<>{tools}{pairOn && pair}</>}>{below}</TeaWideCard> : <TeaCard
+        testId={`library-entry-${entry.id}`}
+        className={[isSelected && 'library-tea-card-selected', guide && 'library-guided-card', guide?.lead && `library-guide-lead-${guide.lead}`].filter(Boolean).join(' ') || undefined}
+        guide={guide && <TeaCardGuide {...guide} />}
+        teaType={entry.type}
+        title={nameLine}
+        trailing={redesign ? code : <>{code}{mic}</>}
+        meta={<>
+          {givenLine}
+          {typeLine}
+          {rating != null && Number.isFinite(rating) && <span className="text-ui-11 text-tea-text-dim whitespace-nowrap" aria-label={`Rating ${rating} out of 10`}>{rating}/10</span>}
+          {yearLine}
+        </>}
+        metricsLeading={tools}
+        metricsLabel={`Prices in ${amounts.currency}`}
+        metrics={<>
+          <TeaCardMetric label={entry.category === 'teaware' ? 'Price / piece' : 'Per gram'}>
+            <strong className="text-ui-16 text-tea-text" aria-label={entry.category === 'tea' && !knownWeight ? 'Per gram unknown, add weight' : undefined}>{entry.category === 'tea' && !knownWeight ? '—' : amounts.perGram}</strong>
+          </TeaCardMetric>
+          <TeaCardMetric label={pricePreference.currency === 'source' ? `${priceWord} · ${amounts.currency}` : priceWord}>
+            {priceValue}
+          </TeaCardMetric>
+          <TeaCardMetric label={entry.category === 'teaware' ? 'Quoted quantity' : plain ? 'g' : 'Weight (g)'}>
+            {weightValue}
+          </TeaCardMetric>
+        </>}
+        actions={pairOn ? <>
+          {guide?.answer}
+          {/* The pair at the left, "Add information" at the right; a tea already on an order, or on a draft one, is wanted, as Chosen said. Sample requested stays in the quiet line; a sample that is ready lights the cup in gold instead, so the card keeps its height (Adrian, 2026-11-29). */}
+          {!guide?.answer && pair}
           <button type="button" className="tap-target library-add-information text-ui-12 text-tea-text-sec" aria-label={`Add information for ${title}`} title={description || undefined} onClick={openDetail}>Add information</button>
         </> : <>
           {readOnly || rejected ? <span className="library-ribbon-sample text-ui-11 text-tea-text-sec" title={sampleStatus || undefined}>
@@ -220,12 +257,8 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
           <button type="button" className="tap-target library-add-information text-ui-12 text-tea-text-sec" aria-label={`Add information for ${title}`} title={description || undefined} onClick={openDetail}>Add information</button>
         </>}
       >
-        {sampleBatch && entry.sampleSetId && onOpenSampleBatch && <Button variant="plain" type="button" className="tap-target library-sample-batch text-ui-11 text-tea-text-sec" title="Open batch in Samples" onClick={() => onOpenSampleBatch(entry.sampleSetId!)}>
-          Batch · <span className="text-tea-text">{sampleBatch}</span>
-        </Button>}
-        {purchaseStatusUnknown && <p role="status" className="text-ui-11 text-tea-text-dim py-1">{purchaseStatusUnknown}</p>}
-        {actionError && <p role="alert" className="text-ui-11 text-tea-text-sec">{actionError}</p>}
-      </TeaCard>
+        {below}
+      </TeaCard>}
       <BottomSheet open={typeOpen} onOpenChange={open => { if (!typeBusy) setTypeOpen(open); }} title="Tea type" description={title}>
         <div className="library-type-options" aria-busy={typeBusy}>
           {TEA_TYPES.map(type => <button type="button" key={type} disabled={typeBusy} aria-pressed={entry.type === type} onClick={async () => {

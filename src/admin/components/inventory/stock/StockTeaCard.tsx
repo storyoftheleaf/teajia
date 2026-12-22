@@ -1,51 +1,85 @@
 import '../../../../styles/manage-rooms.css';
-import { ArrowUpRight } from 'lucide-react';
-import { TeaCard, TeaCardMeta, TeaCardMetric, TeaCardTitle } from '../../../../components/tea/TeaCard';
+import { Camera } from 'lucide-react';
+import { Button } from '../../../../components/shared/Button';
+import { ThumbImage } from '../../../../components/shared/ThumbImage';
+import { TeaCup } from '../../../../components/TeaCupIcon';
+import { TeaWideCard } from '../../../../components/tea/TeaWideCard';
+import { DecisionPair, pairAnswerOf, pairPatch } from '../../../../components/curate/DecisionControl';
+import { saveCompassEntry } from '../../../../components/curate/saveCompassEntry';
+import { useTeaCompassStore } from '../../../../lib/teaCompassStore';
 import type { Product } from '../../../types';
 import { productToInventoryItem } from '../../../utils';
 import { useShopPrice } from '../../../../components/shop/shopPrice';
 import { teaPurchaseQuote } from '../../../../lib/shopPurchase';
 import { effectivePurpose, onHandQuantity, type IncomingInventorySummary, type InventoryStage } from '../domain';
+import { moneyMark } from '../../../../lib/currency';
 import { fmtNum } from '../../../../utils/formatNumber';
+import { linkProductToCurate } from '../phone/sampleDecisions';
+import { isCurateRow, isSampleRow, linkedEntryId, splitItemCode } from '../sampleRows';
+import { stockNextStepLabel } from './StockCardSections';
 
-export function StockTeaCard({ product, stage, incoming, onOpen, onAction }: {
+export interface StockCardActions {
+  onOpen: (product: Product) => void;
+  onAction: (product: Product, stage: InventoryStage) => void;
+  onPhoto?: (product: Product) => void;
+  onTaste?: (product: Product) => void;
+}
+
+/** One Stock tea as the horizontal card (Adrian, 2026-12-22). */
+export function StockTeaCard({ product, stage, incoming, selected, bySupplier, onOpen, onAction, onPhoto, onTaste }: StockCardActions & {
   product: Product;
   stage: InventoryStage;
   incoming?: IncomingInventorySummary;
-  onOpen: (product: Product) => void;
-  onAction: (product: Product, stage: InventoryStage) => void;
+  selected?: boolean;
+  /** Its supplier already heads the group, so the card leaves it out. */
+  bySupplier?: boolean;
 }) {
   const price = useShopPrice();
-  const name = product.givenName || product.productName || 'Unnamed tea';
+  const entries = useTeaCompassStore(state => state.entries);
+  const name = splitItemCode(product.givenName || product.productName).name || 'Unnamed tea';
   const isWare = product.type === 'Teaware';
-  const isSample = effectivePurpose(product) !== 'working';
+  const curateOnly = isCurateRow(product.id);
+  const sample = isSampleRow(product);
+  const working = effectivePurpose(product) === 'working';
   const stock = onHandQuantity(product);
   const stockLabel = stock.toLocaleString('en-US', { maximumFractionDigits: isWare ? 0 : 6 });
   const retail = product.fixedRetailPriceUSD ?? product.pricePerGramUSD;
   const low = !isWare && stock > 0 && stock <= product.lowStockThreshold;
   const item = productToInventoryItem(product);
   if (!product.stockKnownAt || product.status === 'Sold Out') item.stock_g = 0;
-  const quote = !isWare && !isSample ? teaPurchaseQuote(item, 50) : null;
-  const buyerTotal = quote ? price.total(quote.totalUsd) : isWare && stock > 0 && retail != null ? price.total(retail) : 'Unavailable';
-  const action = isSample ? 'Open holding'
-    : stage === 'published' || stage === 'ready_private' ? 'Review listing'
-    : stage === 'needs_preparation' ? 'Develop tea'
-    : 'Open tea';
+  const quote = !isWare && working ? teaPurchaseQuote(item, 50) : null;
+  const total = quote ? price.total(quote.totalUsd) : isWare && retail != null ? price.total(retail) : null;
+  const nextStep = stockNextStepLabel(product, stage);
+  const entryId = sample ? linkedEntryId(product, entries) : null;
+  const entry = entryId ? entries.find(candidate => candidate.id === entryId) : undefined;
+  const answer = async (next: Parameters<typeof pairPatch>[1]) => {
+    // A shelf tea bought to sample gets its Curate record the first time it is answered.
+    const id = entryId ?? await linkProductToCurate(product);
+    const current = useTeaCompassStore.getState().getEntry(id);
+    if (!current) throw new Error('Open the tea to answer it.');
+    await saveCompassEntry(id, pairPatch(current, next));
+  };
 
-  return <TeaCard
-    teaType={product.type}
-    testId={`stock-card-${product.id}`}
-    className="stock-tea-card"
-    title={<TeaCardTitle><button type="button" className="w-full text-left" aria-label={`Open ${name}`} onClick={() => onOpen(product)}>{name}</button></TeaCardTitle>}
-    trailing={product.year ? <span className="stock-card-year">{product.year}</span> : undefined}
-    meta={<TeaCardMeta primary={product.vendor || 'Source not recorded'} type={product.type} trailing={product.form && !isWare ? product.form : undefined} />}
-    metrics={<>
-      <TeaCardMetric label={isWare ? 'Units' : 'On hand · g'}><strong className={low ? 'text-ui-16 text-tea-gold' : 'text-ui-16 text-tea-text'}>{product.stockKnownAt || isWare ? stockLabel : 'Count'}</strong></TeaCardMetric>
-      <TeaCardMetric label={isWare ? 'Retail / piece' : 'Retail / g'}>{retail == null ? '—' : retail.toFixed(2)}</TeaCardMetric>
-      {stage === 'incoming' && incoming?.hasOpenIncoming
-        ? <TeaCardMetric label="Coming · g">{fmtNum(incoming.remainingQuantity, 0)}</TeaCardMetric>
-        : !isSample && <TeaCardMetric label={quote ? `Buyer · ${quote.grams} g` : 'Buyer total'}>{buyerTotal}</TeaCardMetric>}
+  return <TeaWideCard
+    testId={`stock-card-${product.id}`} glideId={product.id} label={name} teaType={product.type} selected={selected} onOpen={() => onOpen(product)}
+    photo={product.imageUrl ? <ThumbImage src={product.imageUrl} size={240} alt="" /> : undefined} chineseName={product.chineseName}
+    kind={isWare ? product.form : product.type} year={product.year || undefined}
+    name={<button type="button" onClick={() => onOpen(product)}>{name}</button>}
+    place={[product.originRegion || product.originCountry, bySupplier ? null : product.vendor].filter(Boolean).join(' · ')}
+    figures={<>
+      {sample ? product.costAmount != null && <><strong>{moneyMark(product.costCurrency)}{fmtNum(Number(product.costAmount), Number.isInteger(Number(product.costAmount)) ? 0 : 2)}</strong>{product.quantityPurchased ? <span>for {fmtNum(Number(product.quantityPurchased), 0)} g</span> : null}</>
+        : total ? <><strong>{total}</strong><span>{isWare ? 'a piece' : `${quote!.grams} g`}</span></>
+        : retail != null && !isWare ? <><strong>{price.total(retail)}</strong><span>a gram</span></> : <span>No price yet</span>}
+      {!curateOnly && <span className={`tea-wide-end${low ? ' is-low' : ''}`}>{!product.stockKnownAt && !isWare ? 'Not counted' : <>{stockLabel}{isWare ? '' : ' g'} on hand</>}</span>}
+      {stage === 'incoming' && incoming?.hasOpenIncoming && <span>{fmtNum(incoming.remainingQuantity, 0)} g coming</span>}
     </>}
-    actions={<button type="button" className="stock-tea-open tap-target" onClick={() => onAction(product, stage)}>{action} <ArrowUpRight size={14} aria-hidden="true" /></button>}
+    foot={<>
+      {!curateOnly && <span className="flex">
+        {onPhoto && <button type="button" className="tea-wide-tool" aria-label={`${product.imageUrl ? 'Photos of' : 'Add a photo of'} ${name}`} onClick={() => onPhoto(product)}><Camera size={18} aria-hidden="true" /></button>}
+        {onTaste && !isWare && <button type="button" className="tea-wide-tool" aria-label={`Taste ${name}`} onClick={() => onTaste(product)}><TeaCup size={19} strokeWidth={1.5} aria-hidden="true" /></button>}
+      </span>}
+      {sample && !curateOnly ? <DecisionPair full look={1} label={`Want or reject ${name}`} value={entry ? pairAnswerOf(entry) : null} onChange={answer} />
+        : <Button variant="plain" type="button" className="tea-wide-action" onClick={() => (nextStep ? onAction(product, stage) : onOpen(product))}>{nextStep ?? 'Open tea'}</Button>}
+    </>}
   />;
 }

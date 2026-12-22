@@ -34,10 +34,17 @@ export function SupplierCode({ label, items, cardOf }: {
   return code ? <span className="stock-group-code" data-testid="stock-group-code">{code}</span> : null;
 }
 
-/** Cards or Table. On a laptop it sits small in the top bar with Edit and Add (Adrian, 2026-12-18). */
-export function StockLayoutChoice({ cards, onChoose, top = false }: { cards: boolean; onChoose: (layout: 'cards' | 'table') => void; top?: boolean }) {
-  return <div className={`stock-layout-actions${top ? ' stock-layout-top' : ''}`} {...(top ? { role: 'group', 'aria-label': 'Stock layout' } : {})}>
-    <button type="button" aria-pressed={cards} onClick={() => onChoose('cards')}>Cards</button>
-    <button type="button" aria-pressed={!cards} onClick={() => onChoose('table')}>Table</button>
+/** Samples he turned down stay out of the list until asked for. */
+export function RejectedSamplesToggle({ count, shown, onToggle }: { count: number; shown: boolean; onToggle: () => void }) {
+  return count > 0 ? <button type="button" onClick={onToggle} aria-pressed={shown} className="block w-full px-5 py-2.5 text-left text-ui-12 text-tea-text-sec hover:text-tea-text border-b border-tea-border">
+    {shown ? 'Hide rejected' : `Rejected ${count}, show`}
+  </button> : null;
+}
+
+/** Sheet or Cards: the same teas, two ways to look (Adrian, 2026-12-22). It
+ *  stands at the end of the filter row, over the list it changes. */
+export function StockLayoutChoice({ cards, onChoose }: { cards: boolean; onChoose: (layout: 'cards' | 'table') => void }) {
+  return <div className="stock-layout-pair" role="group" aria-label="Sheet or Cards">
+    {(['table', 'cards'] as const).map(layout => <button key={layout} type="button" aria-pressed={cards === (layout === 'cards')} onClick={() => onChoose(layout)}>{layout === 'cards' ? 'Cards' : 'Sheet'}</button>)}
   </div>;
 }

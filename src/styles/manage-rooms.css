@@ -2868,48 +2868,13 @@
   padding: 6px;
 }
 
-.stock-layout-switch { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 12px; border-bottom:1px solid var(--tea-border); }
 
-.stock-layout-actions { display:flex; align-items:center; gap:16px; }
-
-.stock-layout-actions button { min-height:var(--tap-min); height:var(--control-h); padding:0 2px; border-bottom:1px solid transparent; color:var(--tea-text-sec); font-size: var(--fs-ui-12); transition:color 150ms ease; }
-
-.stock-layout-actions button:hover { color:var(--tea-text); }
-
-.stock-layout-actions button[aria-pressed='true'] { color:var(--tea-text); border-bottom-color:var(--tea-gold); }
-
-.stock-layout-actions button:focus-visible, .stock-tea-open:focus-visible { outline:1px solid var(--tea-gold); outline-offset:2px; }
-
-/* In the top bar, Cards / Table read as small words beside Edit and Add (Adrian, 2026-12-18). */
-.stock-view .stock-layout-actions.stock-layout-top { gap:var(--space-2); padding:0; background:none; }
-.stock-view .stock-layout-actions.stock-layout-top button { min-height:var(--tap-min); height:auto; padding:0 var(--space-1); border-radius:0; background:none; font-family:var(--font-mono); font-size:var(--fs-ui-11); text-transform:uppercase; letter-spacing:0.08em; color:var(--tea-text-dim); }
-.stock-view .stock-layout-actions.stock-layout-top button[aria-pressed='true'] { color:var(--tea-text); background:none; }
-
-.stock-card-sections { display:grid; gap:16px; padding:8px 12px 28px; }
-
-.stock-card-section-heading { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:4px 12px; padding:3px 2px 6px; border-bottom:1px solid var(--tea-border); }
-
-.stock-card-section-heading h2 { margin:0; color:var(--tea-text); font-family:var(--font-display),serif; font-size:21px; font-weight:400; }
-
-.stock-card-section-heading span { color:var(--tea-text-sec); font-size: var(--fs-ui-11); font-variant-numeric:tabular-nums; }
-
-.stock-card-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr)); gap:8px; padding-top:7px; }
-
-.stock-tea-card .library-card-name { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; font-size: var(--fs-ui-18); }
-
-.stock-tea-card .library-card-title-row { min-height:var(--tap-min); }
-
-.stock-card-year { flex:none; padding-left:6px; color:var(--tea-text-sec); font-size: var(--fs-ui-12); font-variant-numeric:tabular-nums; }
-
-.stock-tea-card .library-card-subrow { min-width:0; }
-
-.stock-tea-card .library-card-meta-primary { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-
-.stock-tea-card .tea-card-action-row { justify-content:flex-end; padding:0 6px; }
-
-.stock-tea-open { display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:var(--tap-min); padding:0 6px; color:var(--tea-text-sec); font-size: var(--fs-ui-12); }
-
-.stock-tea-open:hover { color:var(--tea-gold-lt); }
+.stock-layout-pair { display:inline-flex; flex:none; margin-left:auto; border:var(--border-w) solid var(--tea-border); border-radius:var(--radius-md); overflow:hidden; }
+.stock-layout-pair button { min-height:var(--tap-min); height:var(--control-h); padding:0 var(--space-4); color:var(--tea-text-sec); font-size:var(--fs-ui-13); }
+.stock-layout-pair button:hover { color:var(--tea-text); }
+.stock-layout-pair button[aria-pressed='true'] { background:var(--tea-elevated); color:var(--tea-text); }
+.stock-layout-pair button:focus-visible { outline:1px solid var(--tea-gold); outline-offset:-2px; }
+.stock-drafts-chip ~ .stock-layout-pair { margin-left:0; }
 
 @media (min-width:768px) {
   .stock-view [data-stock-group]>.stock-group-menu-head { padding:0 var(--space-1); }
@@ -2918,17 +2883,13 @@
   .stock-view .stock-group-main-toggle .stock-group-flags { flex-wrap:nowrap; font-size:var(--fs-ui-12); }
   .stock-view .stock-group-main-toggle .stock-group-summary { display:flex; width:auto; margin-left:auto; gap:var(--space-4); font-family:var(--font-serif); font-size:var(--fs-ui-13); }
   .stock-view .stock-browse-bar,
-  .stock-view .stock-layout-switch,
   .stock-view .stock-group-switch-line { border-color:transparent; }
   .stock-view .stock-group-switch { gap:var(--space-1); }
   .stock-view .stock-group-switch>button,
-  .stock-view .stock-layout-actions button { min-height:0; height:calc(var(--space-6) + var(--space-1)); padding:0 var(--space-3); border-bottom:0; border-radius:var(--radius-3xl); }
-  .stock-view .stock-layout-actions { gap:var(--space-1); }
   .stock-view [data-testid="inventory-purpose-row"] { min-height:var(--space-12); }
   .stock-view:has(.stock-rooms-rail) .stock-group-switch-bar { display:none; }
   .stock-group-switch-rail { padding:0 var(--space-1) var(--space-2); }
   .stock-view .stock-group-switch>button[aria-pressed="true"],
-  .stock-view .stock-layout-actions button[aria-pressed="true"] { background:var(--tea-elevated); }
   .stock-rooms>[data-testid="inventory-scroll"] :is(table,thead,tbody,tr,th,td),
   .stock-rooms>[data-testid="inventory-scroll"]>div,
   .stock-rooms>[data-testid="inventory-scroll"]>div>div,
@@ -3015,13 +2976,11 @@
 
 @media (min-width:768px) {
   .stock-view .stock-group-switch,
-  .stock-view .stock-layout-actions { gap:calc(var(--space-1) / 2); padding:calc(var(--space-1) * .75); border-radius:var(--radius-3xl); background:var(--tea-surface); }
   .stock-view .stock-group-switch-rail { margin:0 var(--space-1) var(--space-3); padding:calc(var(--space-1) * .75); }
   .stock-view .stock-group-switch-rail>button { flex:1; }
   @media (max-width:1279px) { .stock-view .stock-group-switch-rail>button { padding-inline:var(--space-1); font-size:var(--fs-ui-12); }
   }
   .stock-view .stock-group-switch>button,
-  .stock-view .stock-layout-actions button { color:var(--tea-text-sec); font-size:var(--fs-ui-13); }
   .stock-rooms thead th,
   .stock-rooms thead th :is(button,span,div) { font-family:var(--font-sans); font-size:var(--fs-ui-10); font-weight:400; letter-spacing:.08em; text-transform:uppercase; color:var(--tea-text-dim); }
   .stock-rooms thead th:not([aria-sort="none"]),
@@ -3244,8 +3203,6 @@
   /* Filters sit at their own width, each arrow right after its choice. */
   .stock-view .stock-browse-bar select { field-sizing:content; width:auto; min-width:var(--space-12); padding-right:var(--space-6); }
   /* The count is in the rail's All teas line; the band keeps only Cards / Table. */
-  .stock-view:has(.stock-rooms-rail) .stock-layout-switch>span { visibility:hidden; }
-  .stock-view:has(.stock-rooms-rail) .stock-layout-switch { padding-block:var(--space-1); }
 }
 @media (min-width:768px) and (max-width:1279px) { .stock-rooms-rail { width:calc(var(--space-12) * 4.5); } }
 

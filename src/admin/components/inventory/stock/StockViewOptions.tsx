@@ -33,7 +33,7 @@ export function StockViewOptions(props: Props) {
   return <BottomSheet open={props.open} onOpenChange={props.onOpenChange} title="View options" description="Arrange the list. Your tea details stay the same.">
     <div className="stock-view-options">
       {(props.layout || props.fold || props.onEdit) && <div className="stock-view-segments" data-testid="stock-view-top">
-        {props.layout && (['table', 'cards'] as const).map(value => <button key={value} type="button" aria-pressed={props.layout!.cards === (value === 'cards')} onClick={() => props.layout!.onChoose(value)}>{value === 'cards' ? 'Cards' : 'Table'}</button>)}
+        {props.layout && (['table', 'cards'] as const).map(value => <button key={value} type="button" aria-pressed={props.layout!.cards === (value === 'cards')} onClick={() => props.layout!.onChoose(value)}>{value === 'cards' ? 'Cards' : 'Sheet'}</button>)}
         {props.fold && <button type="button" data-testid="stock-fold-all" onClick={props.fold.onToggle}>{props.fold.folded ? 'Expand all' : 'Collapse all'}</button>}
         {props.onEdit && <button type="button" data-testid="inventory-edit" onClick={props.onEdit}>Edit the table</button>}
       </div>}
