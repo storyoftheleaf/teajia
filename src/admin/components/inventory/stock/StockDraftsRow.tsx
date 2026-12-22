@@ -1,4 +1,7 @@
 import { useActivateDrafts } from '../../../hooks/useActivateDrafts';
+import { useSearchParams } from 'react-router-dom';
+import { Button } from '../../../../components/shared/Button';
+import { withParam } from '../helpers';
 import type { Product } from '../../../types';
 
 type Triage = '' | 'review' | 'ready';
@@ -25,4 +28,16 @@ export function StockDraftsRow({ drafts, ready, triage, onTriage, onActivated }:
     {ready.length > 0 && <button type="button" onClick={() => { void activate(); }} disabled={busy} className="tap-target ml-auto text-ui-12 text-tea-gold hover:text-tea-gold-lt disabled:opacity-50">{busy ? 'Activating…' : `Activate ${ready.length} ready`}</button>}
     {problem && <span role="alert" className="text-ui-11 text-tea-error">{problem}</span>}
   </div>;
+}
+
+/** The lists kept at the end of Stock's filters: To write (only while a tea is on
+ *  the writing list, which it shows whole, wherever its teas stand) and Drafts. */
+export function StockListChips({ open, toWrite, drafts }: { open: 'write' | 'drafts' | null; toWrite: number; drafts: number }) {
+  const [, setParams] = useSearchParams();
+  const chip = (view: 'write' | 'drafts', label: string, count: number) => <Button variant="plain" type="button" className="stock-drafts-chip" aria-pressed={open === view}
+    onClick={() => setParams(current => {
+      const next = withParam(withParam(current, 'view', open === view ? null : view), 'triage', null);
+      return view === 'write' ? withParam(next, 'place', null) : next;
+    })}>{label} <span>{count}</span></Button>;
+  return <>{toWrite > 0 && chip('write', 'To write', toWrite)}{chip('drafts', 'Drafts', drafts)}</>;
 }

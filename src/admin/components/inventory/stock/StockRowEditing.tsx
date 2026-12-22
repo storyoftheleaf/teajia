@@ -65,7 +65,8 @@ export function StockPlaceSwitch({ placement, products, allLabel = 'All teas' }:
   const path = placement === 'path';
   const tabs = placement === 'tabs';
   const count = (place: StockPlaceFilter | null) => tabs && products ? <span className="stock-tab-count">{products.filter(product => inStockPlace(product, place)).length}</span> : null;
-  const choose = (place: StockPlaceFilter | null) => setParams(current => withParam(current, 'place', place), { replace: true }); // history: refine
+  // The To write list shows teas wherever they stand, so choosing a place leaves it.
+  const choose = (place: StockPlaceFilter | null) => setParams(current => withParam(current.get('view') === 'write' ? withParam(current, 'view', null) : current, 'place', place), { replace: true }); // history: refine
   const words = STOCK_PLACES.map(option => {
     const on = value === option.value;
     return <Button key={option.value} variant="plain" type="button" aria-pressed={on} className={path ? 'stock-path-word' : tabs ? 'stock-tab' : undefined}
