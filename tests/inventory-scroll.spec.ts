@@ -19,7 +19,7 @@
  */
 
 import { test, expect, type Page, tapFloor } from './fixtures';
-import { MOCK_PRODUCTS, injectAuth, mockInventoryApi } from './helpers/inventoryMocks';
+import { MOCK_PRODUCTS, injectAuth, mockInventoryApi, openStockViewOptions } from './helpers/inventoryMocks';
 import * as fs from 'fs';
 import * as path from 'path';
 import { fileURLToPath } from 'url';
@@ -64,7 +64,7 @@ test.describe('Inventory page — scroll regression guard', () => {
     });
     const openCurrency = async () => {
       // The laptop keeps it in the top bar; the phone list puts it in its own header line.
-      await page.getByRole('button', { name: 'View options', exact: true }).filter({ visible: true }).first().click();
+      await openStockViewOptions(page);
       const dialog = page.getByRole('dialog', { name: 'View options' });
       await dialog.getByText('Shop preview currency', { exact: true }).click();
       return dialog.getByRole('combobox', { name: 'Currency for shop preview' });
@@ -140,7 +140,7 @@ test.describe('Inventory page — scroll regression guard', () => {
     // Stock opens by supplier since 2026-11-25; the stage groups are one click away.
     await expect(page.locator('[data-stock-group="Chen Family"]')).toBeVisible();
     await expect(page.locator('[data-testid^="inventory-stage-"]')).toHaveCount(0);
-    await page.getByTestId('inventory-primary-row').getByRole('button', { name: 'View options' }).click();
+    await openStockViewOptions(page);
     await page.getByRole('dialog', { name: 'View options' }).getByRole('combobox', { name: 'Group by' }).selectOption('stage');
     await page.keyboard.press('Escape');
     await expect(page.getByTestId('inventory-stage-published')).toBeVisible();
@@ -179,7 +179,7 @@ test.describe('Inventory page — scroll regression guard', () => {
       has_open_incoming: true,
     });
 
-    await page.getByTestId('inventory-primary-row').getByRole('button', { name: 'View options' }).click();
+    await openStockViewOptions(page);
     await page.getByRole('dialog', { name: 'View options' }).getByRole('combobox', { name: 'Group by' }).selectOption('stage');
     await page.keyboard.press('Escape');
     const stages = page.locator('[data-testid^="inventory-stage-"]');
@@ -369,7 +369,7 @@ test.describe('Inventory page — scroll regression guard', () => {
     await expect(page).not.toHaveURL(/batch=/);
     await expect(page.locator('[data-testid="inventory-filter-banner"]')).toHaveCount(0);
 
-    await page.getByTestId('inventory-primary-row').getByRole('button', { name: 'View options' }).click();
+    await openStockViewOptions(page);
     await page.getByRole('dialog', { name: 'View options' }).getByRole('combobox', { name: 'Group by' }).selectOption({ label: 'Type' });
     await page.keyboard.press('Escape');
     await expect(page.getByTestId('inventory-column-row').first()).toBeVisible();

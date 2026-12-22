@@ -12,7 +12,7 @@ import { test, expect, type Page } from './fixtures';
 import * as fs from 'fs';
 import * as path from 'path';
 import { fileURLToPath } from 'url';
-import { injectAuth, mockInventoryApi, MOCK_PRODUCTS } from './helpers/inventoryMocks';
+import { injectAuth, mockInventoryApi, MOCK_PRODUCTS, openStockViewOptions } from './helpers/inventoryMocks';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SHOTS_DIR = path.join(__dirname, '../test-results/stock-supplier-sheet');
@@ -301,14 +301,14 @@ test('Stock shortcuts, smaller view menu and missing suppliers remain connected'
   await page.getByRole('combobox', { name: 'Tea type', exact: true }).selectOption('');
   await expect(page.locator('tr[data-product-id]')).toHaveCount(3);
   // Expand all and Collapse all sit in the View sheet (Adrian, 2026-12-19: one top row).
-  await page.getByRole('button', { name: 'View options', exact: true }).click();
+  await openStockViewOptions(page);
   await page.getByRole('button', { name: 'Collapse all', exact: true }).click();
   await page.keyboard.press('Escape');
   await expect(page.locator('tr[data-product-id]')).toHaveCount(0);
   await page.reload();
   await expect(views).toBeVisible({ timeout: 30_000 });
   await expect(page.locator('[data-stock-group="Unknown supplier"][data-collapsed="true"]')).toBeVisible();
-  await page.getByRole('button', { name: 'View options', exact: true }).click();
+  await openStockViewOptions(page);
   await page.getByRole('button', { name: 'Expand all', exact: true }).click();
   await page.keyboard.press('Escape');
   await expect(page.locator('tr[data-product-id]')).toHaveCount(3);
@@ -325,7 +325,7 @@ test('Stock shortcuts, smaller view menu and missing suppliers remain connected'
     if (width < 768) { await page.keyboard.press('Escape'); await expect(page.getByRole('dialog')).toHaveCount(0); }
   }
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.getByRole('button', { name: 'View options', exact: true }).click();
+  await openStockViewOptions(page);
   await expect(page.getByText('More filters', { exact: true })).toHaveCount(0);
   await page.keyboard.press('Escape');
   // On a phone each supplier has its own room; the strip on the left opens it.

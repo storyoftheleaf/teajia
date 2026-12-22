@@ -1,4 +1,5 @@
 import { expect, test, type Page, tapFloor } from './fixtures';
+import { openStockViewOptions } from './helpers/inventoryMocks';
 
 function token() {
   const enc = (value: object) => Buffer.from(JSON.stringify(value)).toString('base64url');
@@ -90,17 +91,19 @@ async function selectView(page: Page, label: string) {
   const path = page.getByTestId('stock-path-words');
   const place = label === 'Personal' ? 'Private' : label === 'Working' || label === 'Shop stock' ? 'Shop' : null;
   if (await path.isVisible()) {
-    const active = path.locator('button[aria-pressed=true]');
-    if (await active.count()) {
-      await active.click();
-      await expect(active).toHaveCount(0);
-    }
-    if (label === 'All' && await showTeas(page).locator('option:checked').textContent() === 'All') return;
+    // Folder tabs since 2026-12-20: All teas (or All wares) is a tab of its own,
+    // and each tab's name carries its count.
+    const tab = (name: string) => path.getByRole('button', { name: new RegExp(`^${name}( \\d+)?$`) });
     if (place) {
+      await tab('All (teas|wares)').click();
       await showTeas(page).selectOption({ label: 'All' });
-      await path.getByRole('button', { name: place, exact: true }).click();
+      await tab(place).click();
+      await expect(tab(place)).toHaveAttribute('aria-pressed', 'true');
       return;
     }
+    await tab('All (teas|wares)').click();
+    await expect(tab('All (teas|wares)')).toHaveAttribute('aria-pressed', 'true');
+    if (label === 'All' && await showTeas(page).locator('option:checked').textContent() === 'All') return;
   }
   await showTeas(page).selectOption({ label: label === 'Working' ? 'Shop stock' : label });
 }
@@ -256,6 +259,9 @@ test('purpose and sample-size offering persist independently without changing pu
   await expect.poll(() => updateRequests.find(r => r.url.endsWith('/sample/stock'))?.body).toEqual({ inventory_purpose: 'working' });
   expect(updateRequests.some(r => 'is_public' in r.body || 'shown_in_shop' in r.body)).toBe(false);
 
+  // Samples keep the side bar too (2026-12-22), so the offering is under Deep.
+  await page.getByRole('group', { name: 'Quick or deep' }).getByRole('button', { name: 'Deep' }).click();
+  await page.getByRole('button', { name: 'Everything else' }).click();
   await page.getByRole('button', { name: 'Sample-size offering' }).click();
   await expect.poll(() => updateRequests.find(r => r.url.endsWith('/sample/publication'))?.body).toEqual({ is_sample: 1 });
   expect(updateRequests.filter(r => r.url.endsWith('/sample/stock'))).toHaveLength(1);
@@ -272,10 +278,8 @@ test('All composes with category, search, sort, grouping, and visible columns', 
 
   if ((page.viewportSize()?.width || 0) >= 768) {
     await page.getByRole('button', { name: /Sort by Product/ }).click();
-    // Grouping and the table's columns are both in View options, which the open
-    // search field takes the place of in the header.
-    if (!(await page.getByRole('button', { name: 'View options' }).isVisible())) await search.press('Escape');
-    await page.getByRole('button', { name: 'View options' }).click();
+    // Grouping and the table's columns are both in View options.
+    await openStockViewOptions(page);
     const options = page.getByRole('dialog', { name: 'View options' });
     await options.getByRole('combobox', { name: 'Group by' }).selectOption({ label: 'Type' });
     await options.getByText('Table columns', { exact: true }).click();
