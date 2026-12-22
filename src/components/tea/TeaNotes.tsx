@@ -1,5 +1,5 @@
 import '../../styles/tea-notes.css';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Mic } from 'lucide-react';
 import { Button } from '../shared/Button';
 import { RecordVoice } from '../shared/RecordVoice';
@@ -7,9 +7,25 @@ import { LibraryInlineValue } from '../TeaCompass/LibraryInlineValue';
 import { useAppStore } from '../../lib/store';
 import { useNotesStore, type Note } from '../../lib/notesStore';
 import { syncNotes } from '../../lib/notesSync';
-import { setNotesUsed, useTeaNotes, useWaitingNotes } from '../../lib/teaNotes';
+import { noteDay, setNotesUsed, useTeaNotes, useWaitingNotes } from '../../lib/teaNotes';
 
-const day = (at: string) => { const date = new Date(at); return Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); };
+/** Talk, or tap Type: the recorder, the writing box and its Keep button, for a
+ *  Stock tea's notes and a sample's own record. The caller holds the words. */
+export function NoteComposer({ recorder, typing, onToggle, text, onText, keep, look }: {
+  recorder: ReactNode; typing: boolean; onToggle: () => void; text: string; onText: (text: string) => void;
+  keep: ReactNode; look: { row: string; type: string; box: string };
+}) {
+  return <>
+    <div className={look.row}>
+      <div className="min-w-0 flex-1">{recorder}</div>
+      <button type="button" className={`${look.type} tap-target`} aria-expanded={typing} onClick={onToggle}>Type</button>
+    </div>
+    {(typing || text.trim()) && <div className={look.box}>
+      <textarea aria-label="Add a note" rows={2} autoFocus value={text} onChange={event => onText(event.target.value)} placeholder="Your words about this tea…" className="input-field w-full min-w-0 resize-y px-3 py-2 text-ui-16" />
+      {text.trim() && keep}
+    </div>}
+  </>;
+}
 
 /** The mic on a tea's card or row. A gold dot says notes there wait to be used. */
 export function TalkTool({ name, waiting, onTalk, className, size = 18 }: { name: string; waiting: number; onTalk: () => void; className?: string; size?: number }) {
@@ -39,7 +55,7 @@ export function NoteUse({ note }: { note: Note }) {
     finally { setBusy(false); }
   };
   return <button type="button" className="tea-note-use tap-target" data-used={used || undefined} disabled={busy} onClick={() => void change()}
-    title={used ? 'Use this note again' : 'Mark as used'}>{failed ? 'Did not save, tap again' : used ? `Used ${day(note.usedAt!)}` : 'Not used yet'}</button>;
+    title={used ? 'Use this note again' : 'Mark as used'}>{failed ? 'Did not save, tap again' : used ? `Used ${noteDay(note.usedAt!)}` : 'Not used yet'}</button>;
 }
 
 /** A Stock tea's notes: talk or type, then what was left, newest first. The
@@ -59,17 +75,13 @@ export function TeaNotes({ productId, shown = 3 }: { productId: string; shown?: 
     setText(''); setTyping(false);
   };
   return <section className="tea-said" aria-label="Your notes" data-testid="tea-notes">
-    <div className="tea-said__talk">
-      <div className="min-w-0 flex-1"><RecordVoice key={productId} productId={productId} line /></div>
-      <button type="button" className="tea-said__type tap-target" aria-expanded={typing} onClick={() => setTyping(open => !open)}>Type</button>
-    </div>
-    {typing && <div className="tea-said__box">
-      <textarea aria-label="Add a note" rows={2} autoFocus value={text} onChange={event => setText(event.target.value)} placeholder="Your words about this tea…" className="input-field w-full min-w-0 resize-y px-3 py-2 text-ui-16" />
-      {text.trim() && <Button variant="quiet" size="sm" type="button" className="tap-target" onClick={keep}>Keep these words</Button>}
-    </div>}
+    <NoteComposer look={{ row: 'tea-said__talk', type: 'tea-said__type', box: 'tea-said__box' }}
+      recorder={<RecordVoice key={productId} productId={productId} line />}
+      typing={typing} onToggle={() => setTyping(open => !open)} text={text} onText={setText}
+      keep={<Button variant="quiet" size="sm" type="button" className="tap-target" onClick={keep}>Keep these words</Button>} />
     {notes.length > 0 && <ul className="tea-said__list">
       {(all ? notes : notes.slice(0, shown)).map(note => <li key={note.id}>
-        <span className="tea-said__meta">{day(note.createdAt)}<NoteUse note={note} /></span>
+        <span className="tea-said__meta">{noteDay(note.createdAt)}<NoteUse note={note} /></span>
         <LibraryInlineValue multiline value={note.text} display={note.text} label={`Edit this ${note.sourceType === 'voice' ? 'voice note' : 'note'}`} className="tea-said__words"
           onSave={async words => { if (words.trim() && words !== note.text) { useNotesStore.getState().updateNote(note.id, words.trim()); void syncNotes().catch(() => {}); } }} />
       </li>)}

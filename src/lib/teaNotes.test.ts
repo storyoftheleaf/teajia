@@ -10,7 +10,8 @@ describe('notes waiting on a tea', () => {
       note({ teaKey: 'oolong' }), note({ teaKey: 'oolong', sourceType: 'manual' }),
       note({ teaKey: 'oolong', usedAt: '2026-12-22T11:00:00Z' }), note({ teaKey: 'oolong', deleted: true }), note({ teaKey: 'oolong', sourceType: 'tasting' }),
       note({ compassEntryId: 'sample' }), note({ compassEntryId: 'bought' }), note({ compassEntryId: 'bought', teaKey: 'red' }),
-    ], [{ id: 'sample' }, { id: 'bought', draftProductId: 'red' }]);
+      note({ teaKey: 'oolong', authorId: 'colleague', visibility: 'network' }),
+    ], [{ id: 'sample' }, { id: 'bought', draftProductId: 'red' }], 'u');
     expect(Object.fromEntries(counts)).toEqual({ oolong: 2, sample: 1, bought: 2, red: 2 });
   });
 });
