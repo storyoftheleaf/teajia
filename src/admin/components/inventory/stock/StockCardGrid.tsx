@@ -10,13 +10,16 @@ import { StockTeaCard, type StockCardActions } from './StockTeaCard';
 // Curate's own card, so a sample is photographed, tasted, talked about and
 // answered here exactly as in Curate. Loaded only when samples show as cards.
 const CurateCard = lazy(async () => {
-  const [{ BrowseCard }, { CurateRedesignProvider, NEW_CURATE }] = await Promise.all([
+  const [{ BrowseCard }, { CurateRedesignProvider, NEW_CURATE }, { useLibraryPurchases }] = await Promise.all([
     import('../../../../components/TeaCompass/BrowseCard'),
     import('../../../../components/curate/curateRedesign'),
+    import('../../../../lib/libraryPurchaseState'),
   ]);
   return { default: ({ entryId, onOpen, selected }: { entryId: string; onOpen: () => void; selected: boolean }) => {
     const entry = useTeaCompassStore(state => state.entries.find(item => item.id === entryId));
-    return entry ? <CurateRedesignProvider value={NEW_CURATE}><BrowseCard wide entry={entry} pricePreference={AS_QUOTED} isSelected={selected} onEdit={onOpen} onOpenDetail={onOpen} /></CurateRedesignProvider> : null;
+    // What is already ordered, so Want stands lit as it does in the Library.
+    const purchases = useLibraryPurchases();
+    return entry ? <CurateRedesignProvider value={NEW_CURATE}><BrowseCard wide entry={entry} purchaseState={purchases.stateFor({ entryId: entry.id, productId: entry.draftProductId, chosen: entry.decision === 'selected' })} purchaseStatusUnknown={purchases.isError ? 'Purchase status unavailable' : purchases.isLoading ? 'Checking orders…' : undefined} pricePreference={AS_QUOTED} isSelected={selected} onEdit={onOpen} onOpenDetail={onOpen} /></CurateRedesignProvider> : null;
   } };
 });
 

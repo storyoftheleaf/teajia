@@ -14,6 +14,7 @@ import { teaPurchaseQuote } from '../../../../lib/shopPurchase';
 import { effectivePurpose, onHandQuantity, type IncomingInventorySummary, type InventoryStage } from '../domain';
 import { moneyMark } from '../../../../lib/currency';
 import { fmtNum } from '../../../../utils/formatNumber';
+import { isLowStock } from '../../../../../shared/lowStock';
 import { linkProductToCurate } from '../phone/sampleDecisions';
 import { isCurateRow, isSampleRow, linkedEntryId, splitItemCode } from '../sampleRows';
 import { stockNextStepLabel } from './StockCardSections';
@@ -44,7 +45,7 @@ export function StockTeaCard({ product, stage, incoming, selected, bySupplier, o
   const stock = onHandQuantity(product);
   const stockLabel = stock.toLocaleString('en-US', { maximumFractionDigits: isWare ? 0 : 6 });
   const retail = product.fixedRetailPriceUSD ?? product.pricePerGramUSD;
-  const low = !isWare && stock > 0 && stock <= product.lowStockThreshold;
+  const low = !isWare && stock > 0 && isLowStock(product);
   const item = productToInventoryItem(product);
   if (!product.stockKnownAt || product.status === 'Sold Out') item.stock_g = 0;
   const quote = !isWare && working ? teaPurchaseQuote(item, 50) : null;

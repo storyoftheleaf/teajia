@@ -2885,11 +2885,11 @@
   .stock-view .stock-browse-bar,
   .stock-view .stock-group-switch-line { border-color:transparent; }
   .stock-view .stock-group-switch { gap:var(--space-1); }
-  .stock-view .stock-group-switch>button,
+  .stock-view .stock-group-switch>button { min-height:0; height:calc(var(--space-6) + var(--space-1)); padding:0 var(--space-3); border-bottom:0; border-radius:var(--radius-3xl); }
   .stock-view [data-testid="inventory-purpose-row"] { min-height:var(--space-12); }
   .stock-view:has(.stock-rooms-rail) .stock-group-switch-bar { display:none; }
   .stock-group-switch-rail { padding:0 var(--space-1) var(--space-2); }
-  .stock-view .stock-group-switch>button[aria-pressed="true"],
+  .stock-view .stock-group-switch>button[aria-pressed="true"] { background:var(--tea-elevated); }
   .stock-rooms>[data-testid="inventory-scroll"] :is(table,thead,tbody,tr,th,td),
   .stock-rooms>[data-testid="inventory-scroll"]>div,
   .stock-rooms>[data-testid="inventory-scroll"]>div>div,
@@ -2975,12 +2975,12 @@
 .stock-view [role="group"][aria-label="Group teas by"]>button[aria-pressed="true"]>span { padding:var(--space-1) var(--space-2); border-radius:var(--radius-3xl); background:var(--tea-elevated); }
 
 @media (min-width:768px) {
-  .stock-view .stock-group-switch,
+  .stock-view .stock-group-switch { gap:calc(var(--space-1) / 2); padding:calc(var(--space-1) * .75); border-radius:var(--radius-3xl); background:var(--tea-surface); }
   .stock-view .stock-group-switch-rail { margin:0 var(--space-1) var(--space-3); padding:calc(var(--space-1) * .75); }
   .stock-view .stock-group-switch-rail>button { flex:1; }
   @media (max-width:1279px) { .stock-view .stock-group-switch-rail>button { padding-inline:var(--space-1); font-size:var(--fs-ui-12); }
   }
-  .stock-view .stock-group-switch>button,
+  .stock-view .stock-group-switch>button { color:var(--tea-text-sec); font-size:var(--fs-ui-13); }
   .stock-rooms thead th,
   .stock-rooms thead th :is(button,span,div) { font-family:var(--font-sans); font-size:var(--fs-ui-10); font-weight:400; letter-spacing:.08em; text-transform:uppercase; color:var(--tea-text-dim); }
   .stock-rooms thead th:not([aria-sort="none"]),
@@ -3202,7 +3202,6 @@
 @media (min-width:768px) {
   /* Filters sit at their own width, each arrow right after its choice. */
   .stock-view .stock-browse-bar select { field-sizing:content; width:auto; min-width:var(--space-12); padding-right:var(--space-6); }
-  /* The count is in the rail's All teas line; the band keeps only Cards / Table. */
 }
 @media (min-width:768px) and (max-width:1279px) { .stock-rooms-rail { width:calc(var(--space-12) * 4.5); } }
 
