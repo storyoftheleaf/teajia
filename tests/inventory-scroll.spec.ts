@@ -242,13 +242,16 @@ test.describe('Inventory page — scroll regression guard', () => {
     for (const name of ['All teas', 'Samples', 'Private', 'Shop', 'Published']) {
       await expect(path.getByRole('button', { name: new RegExp(`^${name}( \\d+)?$`) })).toBeVisible();
     }
-    // Search, Add, Quick sale and ⋯ sit over the side bar; ⋯ holds View options
-    // and the Stock and Tea chest switch, which names the shop on hover (PR 760).
-    await expect(primary.getByRole('textbox', { name: /search tea or source/i })).toBeVisible();
+    // Add, Search, Quick sale and ⋯ sit over the side bar; Search is a button
+    // that opens into a field (Adrian, 2026-12-22). ⋯ holds View options and
+    // the Stock and Tea chest switch, which names the shop on hover (PR 760).
+    await expect(primary.getByRole('button', { name: 'Add new tea', exact: true })).toBeVisible();
+    await expect(primary.getByRole('button', { name: 'Search inventory', exact: true })).toBeVisible();
     await expect(primary.getByRole('button', { name: 'Quick sale', exact: true })).toBeVisible();
     await primary.getByRole('button', { name: 'Open inventory actions', exact: true }).click();
     await expect(page.locator('[title="Teajia Bali"]').first()).toBeVisible();
     await page.keyboard.press('Escape');
+    await expect(page.locator('[title="Teajia Bali"]')).toHaveCount(0);
     // Row two is one small Show menu (Adrian, 2026-12-22): the side bar chooses
     // the supplier, and the menu's list holds the tasting views.
     await expect(purpose.getByRole('combobox')).toHaveCount(1);
@@ -264,7 +267,7 @@ test.describe('Inventory page — scroll regression guard', () => {
     await expect(previewCurrency).toHaveValue('IDR');
     await page.keyboard.press('Escape');
     await expect(viewOptions).toHaveCount(0);
-    await expect(primary.getByRole('textbox', { name: /search tea or source/i })).toBeVisible();
+    await expect(primary.getByRole('button', { name: 'Search inventory', exact: true })).toBeVisible();
     await expect(primary.getByRole('button', { name: /inventory actions/i })).toBeVisible();
 
     for (const view of ['All', 'Samples', 'Needs writing']) {
@@ -282,8 +285,11 @@ test.describe('Inventory page — scroll regression guard', () => {
     await expect(columns.getByText('Year', { exact: true })).toHaveCount(0);
 
     const initialRowHeight = await primary.evaluate(el => el.getBoundingClientRect().height);
-    // The search field is always open over the side bar; typing never moves the row.
+    // Search opens over the side bar; typing never moves the row, and the
+    // field stays open while it holds words.
+    await primary.getByRole('button', { name: 'Search inventory', exact: true }).click();
     const search = primary.getByRole('textbox', { name: /search tea or source/i });
+    await expect(search).toBeFocused();
     await search.fill('Mountain');
     await expect(primary).toHaveCSS('height', `${initialRowHeight}px`);
     await expect(page.getByTestId('inventory-primary-row')).toHaveCount(1);
@@ -291,6 +297,8 @@ test.describe('Inventory page — scroll regression guard', () => {
     await expect(search).not.toBeFocused();
     await expect(search).toHaveValue('Mountain');
     await search.fill('');
+    await search.blur();
+    await expect(primary.getByRole('button', { name: 'Search inventory', exact: true })).toBeVisible();
 
     // Price mode, grouping, ordering and its direction are one View options sheet.
     await openStockViewOptions(page);
@@ -436,6 +444,7 @@ test.describe('Inventory page — scroll regression guard', () => {
     await page.waitForTimeout(1500);
     const primary = page.getByTestId('inventory-primary-row');
 
+    await primary.getByRole('button', { name: 'Search inventory', exact: true }).click();
     const search = primary.getByRole('textbox', { name: /search tea or source/i });
     // Chen Family, Mountain Source and Northern Source all contain "n ".
     // Three realistic matches overlap the header even when purpose tabs wrap.
@@ -483,9 +492,13 @@ test.describe('Inventory page — scroll regression guard', () => {
     await suggestion.click();
     await expect(page).toHaveURL(/vendor=Mountain(?:%20|\+)Source/);
 
+    // Choosing a source clears the words, so Search folds back to its button.
+    await primary.getByRole('button', { name: 'Search inventory', exact: true }).click();
     await search.fill('Oolong');
     await page.getByRole('navigation', { name: 'Groups', exact: true }).getByRole('button', { name: 'Wares', exact: true }).click();
-    await expect(primary.getByRole('textbox', { name: /search teaware/i })).toHaveValue('');
+    // Changing category empties the query, and an empty search shows as its button.
+    await expect(primary.getByRole('textbox')).toHaveCount(0);
+    await expect(primary.getByRole('button', { name: 'Search inventory', exact: true })).toBeVisible();
   });
 
   test('desktop edit mode places Done last and Type beside the product name', async ({ page }, testInfo) => {
