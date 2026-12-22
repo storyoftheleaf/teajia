@@ -150,3 +150,14 @@ export async function mockInventoryApi(page: Page) {
   }
 }
 
+
+/** Opens Stock's View options sheet wherever this width keeps it: a visible
+ *  button on the phone and older layouts, the ⋯ menu over the supplier list on
+ *  a laptop (Adrian, 2026-12-20: search, + Add, Quick sale and ⋯ over the rail). */
+export async function openStockViewOptions(page: import('@playwright/test').Page): Promise<void> {
+  const direct = page.getByRole('button', { name: 'View options', exact: true }).filter({ visible: true }).first();
+  const more = page.getByRole('button', { name: 'Open inventory actions', exact: true }).filter({ visible: true }).first();
+  await direct.or(more).first().waitFor();
+  if (!(await direct.count())) await more.click();
+  await direct.click();
+}

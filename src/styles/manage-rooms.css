@@ -2875,6 +2875,8 @@
 .stock-layout-pair button[aria-pressed='true'] { background:var(--tea-elevated); color:var(--tea-text); }
 .stock-layout-pair button:focus-visible { outline:1px solid var(--tea-gold); outline-offset:-2px; }
 .stock-drafts-chip ~ .stock-layout-pair { margin-left:0; }
+/* A phone chooses Sheet or Cards in View options, so the filter row keeps one line. */
+@media (max-width:767px) { .stock-browse-bar>.stock-layout-pair { display:none; } }
 
 @media (min-width:768px) {
   .stock-view [data-stock-group]>.stock-group-menu-head { padding:0 var(--space-1); }
@@ -3367,7 +3369,7 @@ tr[draggable="true"]:active { cursor:grabbing; }
 .stock-rooms>.stock-list-top { grid-row:1; grid-column:2; background:var(--tea-surface); }
 .stock-rooms:has(>.stock-list-top)>[data-testid="inventory-scroll"] { grid-row:2; grid-column:2; border-top-left-radius:0; }
 .stock-list-top .stock-browse-bar { min-height:var(--space-12); padding:0 var(--space-4); }
-.stock-drafts-chip { margin-left:auto; padding:var(--space-1) var(--space-3); border:var(--border-w) solid var(--tea-border); border-radius:var(--radius-round); background:none; font-size:var(--fs-ui-13); color:var(--tea-text-sec); }
+.stock-drafts-chip { margin-left:auto; padding:0 var(--space-3); box-sizing:border-box; min-height:var(--tap-min); border:var(--border-w) solid var(--tea-border); border-radius:var(--radius-round); background:none; font-size:var(--fs-ui-13); color:var(--tea-text-sec); }
 .stock-drafts-chip + .stock-drafts-chip { margin-left:0; }
 .stock-drafts-chip>span { margin-left:var(--space-1); color:var(--tea-gold-lt); font-variant-numeric:lining-nums tabular-nums; }
 .stock-drafts-chip[aria-pressed="true"] { border-color:var(--tea-gold); color:var(--tea-text); }

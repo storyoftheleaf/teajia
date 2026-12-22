@@ -237,8 +237,10 @@ test.describe('Samples on the laptop', () => {
     await expect(aged.getByRole('button', { name: 'House name for 1958 Aged Raw' })).toHaveText('add a name');
     await expect(page.getByText(/0 items/i)).toHaveCount(0);
     await shot(page, 'laptop');
+    // A sample opens its Curate record in Stock's side bar (2026-12-22), not on a separate page.
     await aged.getByRole('button', { name: 'Open 1958 Aged Raw editor' }).click();
-    await expect(page).toHaveURL(/\/admin\/compass\?entry=tea-a/);
+    await expect(page).toHaveURL(/\/admin\/stock\?.*panel=curate%3Atea-a/);
+    await expect(page.getByTestId('stock-sample-rail')).toBeVisible();
   });
 });
 
