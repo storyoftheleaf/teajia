@@ -44,7 +44,8 @@ for (const width of [375, 390, 1280]) {
       return;
     }
     const row = page.locator('tr[data-product-id="test-product-2"]');
-    await expect(row).toBeVisible();
+    // First test in a CI shard: the dev server compiles Stock cold, which has run past 5 s.
+    await expect(row).toBeVisible({ timeout: 15_000 });
     const stock = row.getByRole('button', { name: /^Change stock for Oolong Test Tea 02/ });
     const source = page.getByRole('button', { name: 'Supplier actions for Mountain Source', exact: true });
     for (const control of [stock, source]) {
