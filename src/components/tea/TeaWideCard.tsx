@@ -21,6 +21,10 @@ interface TeaWideCardProps {
   foot?: ReactNode;
   children?: ReactNode;
   onOpen: () => void;
+  /** A card with nothing to show yet: its photo place says this and does it. */
+  invite?: { label: string; onTap: () => void };
+  /** A short line over the top of the photo while something happens to it, so the grid never moves. */
+  status?: ReactNode;
   selected?: boolean;
   quiet?: boolean;
   testId?: string;
@@ -30,7 +34,7 @@ interface TeaWideCardProps {
 
 /** The horizontal tea card (Adrian, 2026-12-22: "I like the horizontal"): the
  *  photo on the left, the words beside it, and one line of actions under both. */
-export function TeaWideCard({ label, teaType = '', photo, chineseName, kind, year, name, place, note, figures, foot, children, onOpen, selected, quiet, testId, glideId }: TeaWideCardProps) {
+export function TeaWideCard({ label, teaType = '', photo, chineseName, kind, year, name, place, note, figures, foot, children, onOpen, invite, status, selected, quiet, testId, glideId }: TeaWideCardProps) {
   const finish = getStockTypeFinish(teaType);
   // The card's bare ground opens the tea too; its own buttons and fields keep their taps.
   const openFromGround = (event: MouseEvent<HTMLElement>) => {
@@ -40,8 +44,8 @@ export function TeaWideCard({ label, teaType = '', photo, chineseName, kind, yea
   };
   return <article className="tea-wide-card" data-testid={testId} data-product-id={glideId} data-selected={selected || undefined} data-quiet={quiet || undefined}
     style={{ '--wide-tint': finish.tint, '--wide-ink': finish.text } as CSSProperties} onClick={openFromGround}>
-    <Button variant="plain" type="button" className="tea-wide-photo" data-glide="photo" aria-label={`Open ${label}`} onClick={onOpen}>
-      {photo ?? (chineseName ? <span className="tea-wide-han" lang="zh" aria-hidden="true">{chineseName}</span> : <span className="tea-wide-word" aria-hidden="true">{teaType}</span>)}
+    <Button variant="plain" type="button" className="tea-wide-photo" data-glide="photo" aria-label={invite?.label ?? `Open ${label}`} onClick={invite?.onTap ?? onOpen}>
+      {invite ? <span className="tea-wide-invite">{invite.label}</span> : photo ?? (chineseName ? <span className="tea-wide-han" lang="zh" aria-hidden="true">{chineseName}</span> : <span className="tea-wide-word" aria-hidden="true">{teaType}</span>)}
     </Button>
     <div className="tea-wide-band"><span className="tea-wide-kind">{kind}</span><span className="tea-wide-year">{year}</span></div>
     <div className="tea-wide-words" data-glide="name">
@@ -51,6 +55,7 @@ export function TeaWideCard({ label, teaType = '', photo, chineseName, kind, yea
     </div>
     {figures && <div className="tea-wide-figures">{figures}</div>}
     {foot && <div className="tea-wide-foot">{foot}</div>}
+    {status && <div className="tea-wide-status">{status}</div>}
     {children}
   </article>;
 }

@@ -1,3 +1,4 @@
+import { useFillFromLabel } from '../curate/useFillFromLabel';
 import '../../styles/manage-rooms.css';
 import { useQueryClient } from '@tanstack/react-query';
 import { TeaCup } from '../TeaCupIcon';
@@ -84,6 +85,7 @@ function RecordGroup({ title, children, active }: { title: string; children: Rea
 const noteDate = (at: string) => { const day = new Date(at); return Number.isNaN(day.getTime()) ? '' : day.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); };
 
 export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = ({ entryId, previewEntry, embedded = false, onEdit, onOpenInventory, onClose, onShare, onAcquire }) => {
+  const fillFromLabel = useFillFromLabel(entryId);
   const navigate = useNavigate();
   const storedEntry = useTeaCompassStore(s => s.pendingEntries.find(e => e.id === entryId) ?? s.entries.find(e => e.id === entryId));
   const entry = previewEntry ?? storedEntry;
@@ -362,11 +364,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
             onPhotoTaken={url => { const current = useTeaCompassStore.getState().getEntry(entry.id); if (current) updateEntry(entry.id, { photos: [...current.photos, url] }); }}
             onPhotoReplaced={(oldUrl, newUrl) => { const current = useTeaCompassStore.getState().getEntry(entry.id); if (current) updateEntry(entry.id, { photos: current.photos.map(url => url === oldUrl ? newUrl : url) }); }}
             onRemovePhoto={index => updateEntry(entry.id, { photos: validPhotos.filter((_, i) => i !== index) })}
-            onExtracted={data => { const current = useTeaCompassStore.getState().getEntry(entry.id); if (current) updateEntry(entry.id, {
-              ...(!current.name && data.name ? { name: data.name } : {}), ...(!current.chineseName && data.chineseName ? { chineseName: data.chineseName } : {}),
-              ...(!current.originRegion && data.region ? { originRegion: data.region } : {}), ...(!current.year && data.year ? { year: data.year } : {}),
-              ...(data.extraNotes ? { notes: [current.notes, data.extraNotes].filter(Boolean).join('\n\n') } : {}),
-            }); }} />
+            onExtracted={fillFromLabel} />
           {(stockProductId ?? entry.draftProductId) && !previewEntry && <TeaPhotosFromOthers productId={(stockProductId ?? entry.draftProductId)!} photos={validPhotos}
             onBring={url => { const current = useTeaCompassStore.getState().getEntry(entry.id); if (current && !current.photos.includes(url)) updateEntry(entry.id, { photos: [...current.photos, url] }); }}
             onTakeOff={url => { const current = useTeaCompassStore.getState().getEntry(entry.id); if (current) updateEntry(entry.id, { photos: current.photos.filter(photo => photo !== url) }); }} />}
@@ -521,7 +519,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
     {!previewEntry && <PhotoCapture entryId={entry.id} variant="picker" pickerRef={pickPhotos} allowShopReview={!!stockProductId} photos={validPhotos}
       onPhotoTaken={url => { const current = useTeaCompassStore.getState().getEntry(entry.id); if (current) updateEntry(entry.id, { photos: [...current.photos, url] }); }}
       onPhotoReplaced={(oldUrl, newUrl) => { const current = useTeaCompassStore.getState().getEntry(entry.id); if (current) updateEntry(entry.id, { photos: current.photos.map(url => url === oldUrl ? newUrl : url) }); }}
-      onExtracted={data => { const current = useTeaCompassStore.getState().getEntry(entry.id); if (current) updateEntry(entry.id, { ...(!current.originRegion && data.region ? { originRegion: data.region } : {}), ...(!current.year && data.year ? { year: data.year } : {}) }); }} />}
+      onExtracted={fillFromLabel} />}
     <BottomSheet open={quoteOpen} onOpenChange={setQuoteOpen} title="Supplier quote">
       <div className="px-3"><TeaRecordFields key={`${entry.id}:quote`} entry={entry} section="quote" flat onChange={patch => updateEntry(entry.id, patch)} /></div>
     </BottomSheet>
@@ -591,11 +589,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
             onPhotoTaken={url => { const current = useTeaCompassStore.getState().getEntry(entry.id); if (current) updateEntry(entry.id, { photos: [...current.photos, url] }); }}
             onPhotoReplaced={(oldUrl, newUrl) => { const current = useTeaCompassStore.getState().getEntry(entry.id); if (current) updateEntry(entry.id, { photos: current.photos.map(url => url === oldUrl ? newUrl : url) }); }}
             onRemovePhoto={index => updateEntry(entry.id, { photos: validPhotos.filter((_, i) => i !== index) })}
-            onExtracted={data => { const current = useTeaCompassStore.getState().getEntry(entry.id); if (current) updateEntry(entry.id, {
-              ...(!current.name && data.name ? { name: data.name } : {}), ...(!current.chineseName && data.chineseName ? { chineseName: data.chineseName } : {}),
-              ...(!current.originRegion && data.region ? { originRegion: data.region } : {}), ...(!current.year && data.year ? { year: data.year } : {}),
-              ...(data.extraNotes ? { notes: [current.notes, data.extraNotes].filter(Boolean).join('\n\n') } : {}),
-            }); }} />
+            onExtracted={fillFromLabel} />
       </section>}
       <RecordGroup title="About this tea" active={activeSection === 'tea'}>
         <TeaRecordFields key={`${entry.id}:identity`} entry={entry} section="attributes" flat onChange={patch => updateEntry(entry.id, patch)}

@@ -47,7 +47,7 @@ import { saveCurateTasting } from '../../lib/curateTastingSave';
 import { TastingProfileStrip } from '../tasting/TastingProfileStrip';
 import { parseTeaInput } from './InputParser';
 import { PhotoCapture } from './PhotoCapture';
-import type { ExtractedTeaData } from './PhotoCapture';
+import { labelScanPatch, type ExtractedTeaData } from '../../lib/labelScanFill';
 import { DuplicateNudge } from './DuplicateNudge';
 import { IntentBar } from './IntentBar';
 import { EncounterContext } from './EncounterContext';
@@ -532,58 +532,9 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
   const handleExtracted = useCallback(
     (data: ExtractedTeaData) => {
       if (!entry) return;
-      const updates: Record<string, unknown> = {};
-      const summaryParts: string[] = [];
-
-      if (data.chineseName && !entry.chineseName) {
-        updates.chineseName = data.chineseName;
-        summaryParts.push(data.chineseName);
-      }
-      if (data.name && !entry.name) {
-        updates.name = data.name;
-        summaryParts.push(data.name);
-      } else if (data.chineseName) {
-        // Already added above
-      }
-      if (data.type && !entry.type && !userTapped.current.has('type')) {
-        updates.type = data.type;
-        summaryParts.push(data.type);
-      }
-      if (data.form && !entry.form && !userTapped.current.has('form')) {
-        updates.form = data.form;
-        if (!entry.pricePerUnitGrams) {
-          const formKey = data.form as keyof typeof DEFAULT_GRAMS;
-          if (DEFAULT_GRAMS[formKey]) updates.pricePerUnitGrams = DEFAULT_GRAMS[formKey];
-        }
-        summaryParts.push(data.form);
-      }
-      if (data.year && !entry.year && !userTapped.current.has('year')) {
-        updates.year = data.year;
-        summaryParts.push(String(data.year));
-      }
-      if (data.season && !entry.season && !userTapped.current.has('season')) {
-        updates.season = data.season;
-        summaryParts.push(data.season);
-      }
-      if (data.region && !entry.originRegion && !userTapped.current.has('region')) {
-        updates.originRegion = data.region;
-        summaryParts.push(data.region);
-        fillOriginCountry(data.region, entry.originCountry, updates);
-      }
-      if (data.price != null && !entry.priceAmount) {
-        updates.priceAmount = data.price;
-      }
-      if (data.grams != null && !entry.pricePerUnitGrams) {
-        updates.pricePerUnitGrams = data.grams;
-      }
-      if (data.extraNotes) {
-        const existing = entry.notes?.trim();
-        updates.notes = existing ? `${existing}\n${data.extraNotes}` : data.extraNotes;
-      }
-
-      if (Object.keys(updates).length > 0) {
-        updateEntry(entryId, updates);
-      }
+      const { patch, read: summaryParts } = labelScanPatch(entry, data, userTapped.current);
+      if (patch.form && !patch.pricePerUnitGrams && !entry.pricePerUnitGrams && DEFAULT_GRAMS[patch.form]) patch.pricePerUnitGrams = DEFAULT_GRAMS[patch.form];
+      if (Object.keys(patch).length > 0) updateEntry(entryId, patch);
 
       // Show confirmation summary
       if (summaryParts.length > 0) {

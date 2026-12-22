@@ -1,5 +1,4 @@
 import '../../styles/manage-rooms.css';
-import { canonicalCurrency, currencyInText } from '../../lib/currency';
 import { CURRENCY_LABELS } from './PricingRow';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { CapturePhotoImage, useCapturePhotoUpload, useCapturePhotoUrl } from '../curate/CapturePhotoImage';
@@ -7,26 +6,11 @@ import { createPortal } from 'react-dom';
 import { Camera, Check, ChevronLeft, ChevronRight, Edit3, ImagePlus, Maximize2, RefreshCw, Sparkles, Trash2, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { api } from '../../lib/api';
-import { labelScanNotes } from '../../lib/labelScanNotes';
+import { parseExtractResult, type ExtractedTeaData } from '../../lib/labelScanFill';
 import { selectIsOwnerTier, useAppStore } from '../../lib/store';
 import { compressImage } from '../../lib/imageCompressor';
 import { SquareCropModal } from '../shared/SquareCropModal';
 import { BottomSheet, SheetOption } from './CurateSheet';
-
-export interface ExtractedTeaData {
-  name?: string;
-  chineseName?: string;
-  type?: string;
-  form?: string;
-  year?: number;
-  season?: string;
-  region?: string;
-  price?: number;
-  /** The money the label's price is in, as the shop's key (Yuan, NT, HKD…). */
-  currency?: string;
-  grams?: number;
-  extraNotes?: string;
-}
 
 interface PhotoCaptureProps {
   entryId: string;
@@ -74,41 +58,6 @@ const SCAN_ERROR_COPY: Record<ScanErrorCode, string> = {
   extract_failed: "Couldn't read this label",
   owner_required: 'Scanning is for the shop owner',
 };
-
-export function parseExtractResult(r: Record<string, any>): ExtractedTeaData {
-  const data: ExtractedTeaData = {};
-  if (r.name || r.givenName || r.given_name) data.name = r.name || r.givenName || r.given_name;
-  if (r.chineseName || r.chinese_name) data.chineseName = r.chineseName || r.chinese_name;
-  if (r.type || r.productType || r.product_type) data.type = r.type || r.productType || r.product_type;
-  if (r.form) data.form = r.form;
-  if (r.year) data.year = typeof r.year === 'number' ? r.year : parseInt(r.year, 10) || undefined;
-  if (r.season) data.season = r.season;
-  // Region first, falling back to country when no specific region is on the label.
-  if (r.region || r.originRegion || r.origin_region || r.originCountry || r.origin_country)
-    data.region = r.region || r.originRegion || r.origin_region || r.originCountry || r.origin_country;
-  // Price: the worker/Gemini contract returns `costAmount`; earlier keys kept for compat.
-  // Guard against 0: the model emits 0 when no price is visible, which must not auto-fill.
-  const priceRaw = r.price ?? r.priceAmount ?? r.price_amount ?? r.costAmount ?? r.cost_amount;
-  if (priceRaw !== undefined && priceRaw !== null && priceRaw !== '' && priceRaw !== 0) {
-    data.price = typeof priceRaw === 'number' ? priceRaw : parseFloat(priceRaw) || undefined;
-  }
-  // Grams: the worker/Gemini contract returns `quantityPurchased` (always grams).
-  // The reader returns the currency it saw; it used to be thrown away, so a
-  // Taiwan tag's NT$ price was stored under the default yuan, about 4.5 times
-  // too high once the shop converted it. Read through the shop's one map.
-  const currencyRaw = r.costCurrency ?? r.cost_currency ?? r.currency ?? r.priceCurrency;
-  if (data.price != null && currencyRaw) {
-    const key = canonicalCurrency(String(currencyRaw)) ?? currencyInText(String(currencyRaw));
-    if (key) data.currency = key;
-  }
-  const gramsRaw = r.grams ?? r.weight ?? r.quantityPurchased ?? r.quantity_purchased;
-  if (gramsRaw !== undefined && gramsRaw !== null && gramsRaw !== '' && gramsRaw !== 0) {
-    data.grams = typeof gramsRaw === 'number' ? gramsRaw : parseFloat(gramsRaw) || undefined;
-  }
-  const notes = labelScanNotes(r);
-  if (notes) data.extraNotes = notes;
-  return data;
-}
 
 export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
   entryId,
