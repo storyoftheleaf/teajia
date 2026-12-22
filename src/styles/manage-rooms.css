@@ -3381,3 +3381,7 @@ tr[draggable="true"]:active { cursor:grabbing; }
 .stock-browse-bar.stock-browse-show { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-1) var(--space-6); }
 .stock-browse-show>.stock-show { display:inline-flex; align-items:center; gap:var(--space-2); }
 .stock-browse-show>.stock-show>span { position:static; font-size:var(--fs-ui-11); line-height:1; }
+/* With the search closed, the icons after it sit at the side bar's right edge. */
+.stock-desk-gap { flex:1; }
+.stock-desk-search + .stock-desk-gap { display:none; }
+.stock-desk-search input:focus, .stock-desk-search input:focus-visible { outline:none; box-shadow:none; }
