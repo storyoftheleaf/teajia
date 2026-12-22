@@ -82,7 +82,8 @@ test('the sales ledger opens the exact Stock record across renamed products and 
   await expect(page).toHaveURL(url => !url.searchParams.has('panel'));
 
   await page.goto('/admin/stock?panel=outside-current-stock');
-  await expect(page.getByRole('button', { name: 'View options', exact: true })).toBeVisible();
+  // Stock is up: View options on a phone, the ⋯ menu over the side bar on a laptop.
+  await expect(page.getByRole('button', { name: 'View options', exact: true }).or(page.getByRole('button', { name: 'Open inventory actions', exact: true })).first()).toBeVisible();
   await expect(page.getByRole('dialog')).toHaveCount(0);
 });
 
@@ -117,6 +118,7 @@ test('a second shop opening the addresses only sees its own records', async ({ p
   const products = page.waitForResponse(response => new URL(response.url()).pathname === '/api/products');
   await page.goto(stockPath);
   expect((await products).request().headers()['x-teajia-account']).toBe('acct-other');
-  await expect(page.getByRole('button', { name: 'View options', exact: true })).toBeVisible();
+  // Stock is up: View options on a phone, the ⋯ menu over the side bar on a laptop.
+  await expect(page.getByRole('button', { name: 'View options', exact: true }).or(page.getByRole('button', { name: 'Open inventory actions', exact: true })).first()).toBeVisible();
   await expect(page.getByRole('dialog', { name: product.product_name, exact: true })).toHaveCount(0);
 });
