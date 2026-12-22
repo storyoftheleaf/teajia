@@ -107,7 +107,7 @@ export const EditWord: React.FC = () => {
       data-testid="read-edit-bar"
       title={draftAccess === 'unavailable' ? 'Retry loading the draft' : 'Owner editing'}
       aria-label={draftAccess === 'unavailable' ? 'Retry loading the draft' : undefined}
-      style={{ flexShrink: 0, background: 'none', border: 0, cursor: 'pointer', padding: '12px 4px', margin: '-12px 0', fontFamily: 'var(--font-sans)', fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--tj-read-taupe)' }}
+      style={{ flexShrink: 0, background: 'none', border: 0, cursor: 'pointer', padding: '12px 4px', margin: '-12px 0', fontFamily: 'var(--font-masthead)', fontWeight: 500, fontSize: 14, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--tj-read-taupe)' }}
     >
       {draftAccess === 'unavailable' ? 'Retry draft' : 'Edit'}
     </button>
