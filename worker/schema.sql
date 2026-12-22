@@ -4828,3 +4828,6 @@ ALTER TABLE event_attendees ADD COLUMN asked_again_note TEXT;
 ALTER TABLE events ADD COLUMN moved_at TEXT;
 ALTER TABLE event_attendees ADD COLUMN move_seen_at TEXT;
 ALTER TABLE event_attendees ADD COLUMN move_told_at TEXT;
+
+-- 0198_wisdom_rewrites.sql: a tea already written, on the writing list to be written again.
+ALTER TABLE wisdom_entry_requests ADD COLUMN rewrite INTEGER NOT NULL DEFAULT 0;

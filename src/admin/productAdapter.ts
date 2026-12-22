@@ -24,6 +24,7 @@ export function mapAdminProduct(p: any): Product {
   const countedBalance = p.type === 'Teaware' ? p.quantity_units : p.stock_grams;
   return ({
         id: p.id,
+        slug: p.slug || undefined,
         ordersPaused: inwardOrdersPaused(p.account_id, p) || undefined,
         type: inventoryTeaType(p.type),
         form: p.form || undefined,

@@ -195,6 +195,7 @@ export const productToInventoryItem = (product: Product): InventoryItem => {
   const price = retail === null ? undefined : String(retail);
   return {
     id: product.id,
+    slug: product.slug,
     category: isTeaware ? 'ware' : 'tea',
     type: product.type,
     form: product.form,

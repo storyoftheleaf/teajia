@@ -4,10 +4,8 @@ import {
   Loader2, Search, X as XIcon, Check, BookOpen, Plus,
   Copy, MessageCircle, ArrowRight, CheckCircle2, Store, Share2,
 } from 'lucide-react';
-import { siteUrl, useCardShare } from '../../../components/shared/CardShare';
-import { productShareCard } from '../../../components/shop/productDetailFields';
-import { buildPublicProductHref } from '../../../lib/publicProductNavigation';
-import { productToInventoryItem } from '../../utils';
+import { useCardShare } from '../../../components/shared/CardShare';
+import { NO_TEA_LINK, teaShareTarget } from '../inventory/teaLink';
 import type { Product } from '../../types';
 import { api, collectionShareUrl } from '../../../lib/api';
 import { buildWhatsAppUrl } from '../../../lib/whatsapp';
@@ -346,16 +344,12 @@ export const CollectionShareSheet: React.FC<CollectionShareSheetProps> = ({
 
 /** Copy the tea's shop link to paste anywhere, or send it with its picture card (Adrian, 2026-12-20). */
 const TeaLinkRow: React.FC<{ tea: Product }> = ({ tea }) => {
-  const target = useMemo(() => {
-    const item = productToInventoryItem(tea);
-    return { card: productShareCard(item), url: siteUrl(buildPublicProductHref(item)) };
-  }, [tea]);
-  const inShop = Boolean(tea.isPublic && tea.shownInShop);
-  const { share, copy, copied, sheet } = useCardShare(inShop ? target : null);
+  const target = useMemo(() => teaShareTarget(tea), [tea]);
+  const { share, copy, copied, sheet } = useCardShare(target);
   return (
     <div className="mx-5 mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-tea-border bg-tea-bg px-3 py-2" data-testid="share-tea-link">
-      <span className="min-w-0 text-ui-12 text-tea-text-sec">{inShop ? 'This tea\'s link' : 'Not in the shop yet, so it has no link to send'}</span>
-      {inShop && (
+      <span className="min-w-0 text-ui-12 text-tea-text-sec">{target ? 'This tea\'s link' : NO_TEA_LINK}</span>
+      {target && (
         <div className="flex flex-wrap gap-2">
           <button type="button" className="btn-secondary tap-target" onClick={() => void copy(target.url)}>
             {copied ? <><Check size={13} aria-hidden="true" /> Copied</> : <><Copy size={13} aria-hidden="true" /> Copy link</>}

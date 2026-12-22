@@ -16,7 +16,8 @@ const product = {
   vendor: 'Cloud Mountain', vendor_id: 'vendor-1',
 };
 const destinationProduct = { ...product, id: 'tea-2', given_name: 'Reserve', product_name: 'Reserve Oolong', stock_grams: 25 };
-const unrelatedProduct = { ...product, id: 'tea-3', given_name: 'Other lot', product_name: 'Other lot', source_compass_entry_id: 'compass-other', stock_grams: 8 };
+const unrelatedProduct = { ...product, id: 'tea-3', given_name: 'Other lot', product_name: 'Other lot', source_compass_entry_id: 'compass-other', stock_grams: 8, is_public: 1, shown_in_shop: 1, slug: 'other-lot' };
+let writingList: string[] = [];
 const teawareProduct = { ...product, id: 'ware-1', type: 'Teaware', given_name: 'Field Gaiwan', product_name: 'Field Gaiwan', stock_grams: 0, quantity_units: 3, teaware_category: 'pot', material: 'Porcelain' };
 
 let fullListReads = 0;
@@ -60,6 +61,14 @@ async function install(page: Page) {
     detailReads.push(id);
     const row = products().find(product => product.id === id);
     return r.fulfill({ status: row ? 200 : 404, json: row ?? { error: 'Product not found' } });
+  });
+  writingList = [];
+  await page.route('**/api/wisdom-entry-requests', r => r.fulfill({ json: { to_write: writingList.map(product_id => ({ product_id })), ready_to_list: [] } }));
+  await page.route('**/api/products/*/wisdom-entry-request', r => {
+    const id = new URL(r.request().url()).pathname.split('/').at(-2)!;
+    writingList = writingList.filter(other => other !== id);
+    if (r.request().method() === 'POST') writingList.push(id);
+    return r.fulfill({ json: { request: null } });
   });
   await page.route('**/api/products/*/events', r => r.fulfill({ json: [] }));
   await page.route('**/api/products/tea-1/movements', async r => {
@@ -539,6 +548,31 @@ test('an unconfirmed movement survives closing and retries its original request 
   await expect.poll(() => originalRequests.length).toBe(2);
   expect(originalRequests[1]).toEqual(originalRequests[0]);
   expect(balance).toBe(95);
+});
+
+test('right-click a tea: Copy link gives its shop page, Rewrite puts it on the writing list', async ({ page }) => {
+  const menu = async (id: string, item: string) => {
+    await page.locator(`tr[data-product-id="${id}"]`).click({ button: 'right', position: { x: 300, y: 12 } });
+    await page.getByRole('menuitem', { name: item, exact: true }).click();
+  };
+  await page.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (text: string) => { (window as any).copied = text; } } }); });
+  // A tea that is not in the shop has no page to send.
+  await menu('tea-1', 'Copy link');
+  await expect(page.getByText('Not in the shop yet, so it has no link to send')).toBeVisible();
+  await menu('tea-3', 'Copy link');
+  await expect(page.getByText('Link copied')).toBeVisible();
+  expect(new URL(await page.evaluate(() => (window as any).copied)).pathname).toBe('/shop/product/other-lot');
+
+  await expect(page.getByRole('button', { name: /^To write/ })).toHaveCount(0);
+  await menu('tea-3', 'Rewrite');
+  await expect(page.getByText('Other lot is on the writing list')).toBeVisible();
+  expect(writingList).toEqual(['tea-3']);
+  await page.getByRole('button', { name: 'To write 1' }).click();
+  await expect(page.locator('tr[data-product-id="tea-3"]')).toBeVisible();
+  await expect(page.locator('tr[data-product-id="tea-1"]')).toHaveCount(0);
+  await menu('tea-3', 'Take off the writing list');
+  await expect(page.locator('tr[data-product-id="tea-1"]')).toBeVisible();
+  await expect(page.getByRole('button', { name: /^To write/ })).toHaveCount(0);
 });
 
 test('count mode writes one recount per Enter, skips a blank, and retries against the shop balance', async ({ page }) => {

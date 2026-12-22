@@ -70,13 +70,14 @@ export function StockPlaceSwitch({ placement, products, allLabel = 'All teas', s
   const path = placement === 'path';
   const tabs = placement === 'tabs';
   const count = (place: StockPlaceFilter | null) => tabs && products ? <span className="stock-tab-count">{products.filter(product => !isCurateRow(product.id) && inStockPlace(product, place)).length}</span> : null;
+  // The To write list shows teas wherever they stand, so choosing a place leaves it.
   // One write each time: a second setParams in the same tick would be built on
   // the old address and undo the first.
   const choose = (place: StockPlaceFilter | null) => {
     if (samples?.on) {
       samples.leave();
       setParams(current => withParam(withParam(current, 'view', null), 'place', place));
-    } else setParams(current => withParam(current, 'place', place), { replace: true }); // history: refine
+    } else setParams(current => withParam(current.get('view') === 'write' ? withParam(current, 'view', null) : current, 'place', place), { replace: true }); // history: refine
   };
   const openSamples = () => {
     if (!samples?.on) setParams(current => withParam(withParam(withParam(current, 'view', 'samples'), 'triage', null), 'place', null));

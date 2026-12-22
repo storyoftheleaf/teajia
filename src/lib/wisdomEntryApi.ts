@@ -16,6 +16,11 @@ export const wisdomEntryApi = {
   request: (id: string) => authedFetch(`${API_URL}/api/products/${encodeURIComponent(id)}/wisdom-entry-request`, {
     method: 'POST', body: JSON.stringify({ list_when_ready: true }),
   }),
+  /** "Rewrite": onto the same writing list; the tea's place on the shop does not change. */
+  rewrite: (id: string) => authedFetch(`${API_URL}/api/products/${encodeURIComponent(id)}/wisdom-entry-request`, {
+    method: 'POST', body: JSON.stringify({ rewrite: true }),
+  }),
+  takeOff: (id: string) => authedFetch(`${API_URL}/api/products/${encodeURIComponent(id)}/wisdom-entry-request`, { method: 'DELETE' }),
   open: (): Promise<{ to_write: Array<{ product_id: string }>; ready_to_list: Array<{ product_id: string }> }> =>
     authedFetch(`${API_URL}/api/wisdom-entry-requests`),
 };
