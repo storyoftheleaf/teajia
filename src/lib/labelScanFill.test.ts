@@ -42,6 +42,12 @@ describe('a package photo fills in a tea', () => {
     const { patch } = labelScanPatch(blank, parseExtractResult({ costAmount: 300, costCurrency: 'UNK' }));
     expect(patch).not.toHaveProperty('priceAmount');
     expect(patch.notes).toBe('Price on the package: 300');
+    expect(labelScanPatch({ ...blank, ...patch } as TeaCompassEntry, parseExtractResult({ costAmount: 300 })).patch).toEqual({});
+  });
+
+  it('keeps a typed zero, and reads a price with a comma whole', () => {
+    expect(labelScanPatch({ ...blank, priceAmount: 0 }, label).patch).not.toHaveProperty('priceAmount');
+    expect(parseExtractResult({ costAmount: '1,200' }).price).toBe(1200);
   });
 
   it('adds nothing the second time the same package is read', () => {

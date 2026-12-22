@@ -10,6 +10,7 @@ import type { TeaCompassEntry } from '../components/TeaCompass/types';
 import { canonicalCurrency, currencyInText, moneyMark } from './currency';
 import { countryForRegion } from '../wisdom/regions';
 import { labelScanNotes } from './labelScanNotes';
+import { enteredCostCell } from '../admin/productUpdatePayload';
 
 export interface ExtractedTeaData {
   name?: string;
@@ -40,9 +41,9 @@ export function parseExtractResult(r: Record<string, any>): ExtractedTeaData {
   // Price: the worker/Gemini contract returns `costAmount`; earlier keys kept for compat.
   // Guard against 0: the model emits 0 when no price is visible, which must not auto-fill.
   const priceRaw = r.price ?? r.priceAmount ?? r.price_amount ?? r.costAmount ?? r.cost_amount;
-  if (priceRaw !== undefined && priceRaw !== null && priceRaw !== '' && priceRaw !== 0) {
-    data.price = typeof priceRaw === 'number' ? priceRaw : parseFloat(priceRaw) || undefined;
-  }
+  // "1,200" is twelve hundred: read through the shop's one cost-cell reader.
+  const price = enteredCostCell(priceRaw);
+  if (price) data.price = price;
   // The reader returns the currency it saw; it used to be thrown away, so a
   // Taiwan tag's NT$ price was stored under the default yuan, about 4.5 times
   // too high once the shop converted it. Read through the shop's one map.
@@ -59,6 +60,13 @@ export function parseExtractResult(r: Record<string, any>): ExtractedTeaData {
   const notes = labelScanNotes(r);
   if (notes) data.extraNotes = notes;
   return data;
+}
+
+/** Adds the country a region sits in, only when the tea has none yet. */
+export function fillOriginCountry(region: string | undefined, currentCountry: string | undefined, updates: Record<string, unknown>): void {
+  if (!region || currentCountry) return;
+  const country = countryForRegion(region);
+  if (country) updates.originCountry = country;
 }
 
 /** Fields a person has already chosen by hand on the form, even if to leave them empty. */
@@ -87,18 +95,19 @@ export function labelScanPatch(
   fill('year', data.year, 'year');
   fill('season', data.season, 'season');
   fill('originRegion', data.region, 'region');
-  if (patch.originRegion && !entry.originCountry) {
-    const country = countryForRegion(patch.originRegion);
-    if (country) patch.originCountry = country;
-  }
-  if (data.price != null && !entry.priceAmount) {
+  fillOriginCountry(patch.originRegion, entry.originCountry, patch as Record<string, unknown>);
+  // A typed 0 is a free tea, not an empty field.
+  if (data.price != null && entry.priceAmount == null) {
     // The label said which money; it beats a currency nobody chose.
     const currencyChosen = (entry.touchedFields ?? []).includes('priceCurrency');
     if (data.currency && (!currencyChosen || entry.priceCurrency === data.currency)) {
       patch.priceAmount = data.price;
       patch.priceCurrency = data.currency as TeaCompassEntry['priceCurrency'];
       read.push(`${moneyMark(data.currency)}${data.price}`);
-    } else notes.push(`Price on the package: ${data.price}${data.currency ? ` ${data.currency}` : ''}`);
+    } else {
+      const line = `Price on the package: ${data.price}${data.currency ? ` ${data.currency}` : ''}`;
+      if (!entry.notes?.includes(line)) notes.push(line);
+    }
   }
   if (data.grams != null && !entry.pricePerUnitGrams) {
     patch.pricePerUnitGrams = data.grams;

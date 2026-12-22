@@ -47,7 +47,7 @@ cropper or a photo picker that skips the editor.
 | Any stored image URL | `mediaUrl(url)` | `src/lib/mediaUrl.ts` |
 | Shrinking before upload | `compressImage` | `src/lib/imageCompressor.ts` |
 | A YouTube film or Instagram reel: thumbnail, play button, embed loads on tap from youtube-nocookie; `play` starts it from a button elsewhere. Read stories place one with a `film` block | `VideoEmbed` (`videoId` or `instagramId`) | `src/components/shared/VideoEmbed.tsx` |
-| A package photo read onto a tea: only its empty fields, a price only with its money, every other word to the notes, then one line saying what was read with Undo. Every capture form, a tea's details, the Library card and Stock's sample cards use it | `parseExtractResult`, `labelScanPatch`; `useFillFromLabel` saves it | `src/lib/labelScanFill.ts`, `src/components/curate/useFillFromLabel.ts` |
+| A package photo read onto a tea: only its empty fields, a price only with its money, every other word to the notes, then one line saying what was read. Every capture form, a tea's details, the Library card and Stock's sample cards use it; outside the capture forms the line has Undo | `parseExtractResult`, `labelScanPatch`; `useFillFromLabel` saves it | `src/lib/labelScanFill.ts`, `src/components/curate/useFillFromLabel.ts` |
 
 Photos the shop's analysis reads whole (package scans, imports, receipts,
 evidence) skip the editor; the guard above lists each one with its reason.

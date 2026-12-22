@@ -17,16 +17,21 @@ async function fill(entryId: string, data: ExtractedTeaData, showToast: ReturnTy
   const { patch, read } = labelScanPatch(before, data);
   const keys = Object.keys(patch) as (keyof TeaCompassEntry)[];
   if (!keys.length) return;
-  const save = (values: Partial<TeaCompassEntry>) => saveCompassEntry(entryId, values).then(() => true)
-    .catch((error: unknown) => { showToast(error instanceof Error ? error.message : 'Could not save.', 'error'); return false; });
+  const save = (values: Partial<TeaCompassEntry>, onFail?: () => Parameters<typeof showToast>[2]) => saveCompassEntry(entryId, values).then(() => true)
+    .catch((error: unknown) => { showToast(error instanceof Error ? error.message : 'Could not save.', 'error', onFail?.()); return false; });
   const undo = () => {
     const now = useTeaCompassStore.getState().getEntry(entryId);
     if (!now) return;
     // Anything he has corrected since stays as he wrote it.
-    const back = keys.filter(key => now[key] === patch[key]).map(key => [key, before[key] ?? null]);
+    const same = (key: keyof TeaCompassEntry) => now[key] === patch[key];
+    // An amount and its currency go back together or not at all.
+    const moneyCorrected = 'priceAmount' in patch && !same('priceAmount');
+    const back = keys.filter(key => same(key) && !(key === 'priceCurrency' && moneyCorrected)).map(key => [key, before[key] ?? null]);
     void save(Object.fromEntries(back) as Partial<TeaCompassEntry>);
   };
-  if (!await save(patch)) return;
-  showToast(read.length ? `Read from the package: ${read.join(' · ')}` : 'Package words added to the notes', 'success',
-    { duration: 9000, action: { label: 'Undo', onClick: undo } });
+  const takeBack = { duration: 9000, action: { label: 'Undo', onClick: undo } };
+  // Not yet synced still means filled on this device, so it can still be taken back.
+  const kept = () => keys.some(key => useTeaCompassStore.getState().getEntry(entryId)?.[key] === patch[key]) ? takeBack : undefined;
+  if (!await save(patch, kept)) return;
+  showToast(read.length ? `Read from the package: ${read.join(' · ')}` : 'Package words added to the notes', 'success', takeBack);
 }
