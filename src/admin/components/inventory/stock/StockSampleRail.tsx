@@ -1,0 +1,49 @@
+import { Suspense, lazy, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { ChevronLeft, X } from 'lucide-react';
+import { Button } from '../../../../components/shared/Button';
+import { useAppStore } from '../../../../lib/store';
+import { useTeaCompassStore } from '../../../../lib/teaCompassStore';
+import { hydrateCompassEntries } from '../../../../lib/teaCompassSync';
+
+// Curate's own record of the tea, loaded only when a sample is opened, so the
+// Stock list itself stays as light as it was.
+// It wears today's Curate (Want / Reject, the card he picked), as /admin/compass does.
+type RecordProps = { entryId: string; onClose: () => void; onOpenInventory: (productId: string) => void };
+const CurateRecord = lazy(async () => {
+  const [{ CompassEntryDetailPanel }, { CurateRedesignProvider, NEW_CURATE }] = await Promise.all([
+    import('../../../../components/TeaCompass/CompassEntryDetailPanel'),
+    import('../../../../components/curate/curateRedesign'),
+  ]);
+  return { default: (props: RecordProps) => <CurateRedesignProvider value={NEW_CURATE}><CompassEntryDetailPanel embedded {...props} /></CurateRedesignProvider> };
+});
+
+/** A sample opened from Stock's Samples tab (Adrian, 2026-12-22: Samples stay
+ *  in the same sheet, not a jump to another page). It takes the side bar's
+ *  place like any tea, and shows Curate's own record of it, so tasting, steps,
+ *  photos and voice notes work exactly as they do in Curate. */
+export function StockSampleRail({ entryId, back, onClose }: { entryId: string; back: string; onClose: () => void }) {
+  const navigate = useNavigate();
+  const accountId = useAppStore(state => state.activeAccountId);
+  const known = useTeaCompassStore(state => state.entries.some(entry => entry.id === entryId) || state.pendingEntries.some(entry => entry.id === entryId));
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    if (known) return;
+    setFailed(false);
+    hydrateCompassEntries(accountId ?? undefined)
+      .then(() => { const state = useTeaCompassStore.getState(); if (!state.entries.some(entry => entry.id === entryId)) setFailed(true); })
+      .catch(() => setFailed(true));
+  }, [known, accountId, entryId]);
+  const waiting = <p className="px-1 py-6 text-ui-13 text-tea-text-sec" role={failed ? 'alert' : 'status'}>{failed ? 'This sample could not be loaded. Close it and open it again.' : 'Opening the sample…'}</p>;
+  return <aside aria-label="Sample" data-testid="stock-sample-rail" className="stock-rooms-rail stock-tea-rail custom-scrollbar">
+    <div className="stock-tea-rail-top">
+      <Button variant="plain" type="button" className="tap-target inline-flex items-center gap-1 text-ui-13 text-tea-text-sec hover:text-tea-text" onClick={onClose}>
+        <ChevronLeft size={14} aria-hidden="true" />{back}
+      </Button>
+      <Button variant="plain" type="button" className="tap-target ml-auto text-tea-text-sec hover:text-tea-text" aria-label="Close" onClick={onClose}><X size={16} aria-hidden="true" /></Button>
+    </div>
+    {known ? <Suspense fallback={waiting}>
+      <CurateRecord entryId={entryId} onClose={onClose} onOpenInventory={productId => navigate(`/admin/stock?panel=${encodeURIComponent(productId)}`)} />
+    </Suspense> : waiting}
+  </aside>;
+}
