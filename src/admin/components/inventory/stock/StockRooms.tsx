@@ -10,6 +10,8 @@ import { moveSeller, savedSellerOrder, sellerDragProps, teaDropTarget } from './
 import { PointerMenu, type PointerMenuItem } from '../../../../components/shared/PointerMenu';
 import { ConfirmDialog } from '../../../../components/shared/ConfirmDialog';
 import { StockTeaRail } from './StockTeaRail';
+import { StockSampleRail } from './StockSampleRail';
+import { curateIdOfRow, isCurateRow } from '../sampleRows';
 import type { TeaPageSection } from './TeaPage';
 import { useStepParam } from '../../../../hooks/useStepParam';
 import { ThumbImage } from '../../../../components/shared/ThumbImage';
@@ -285,7 +287,8 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
       {menu && <PointerMenu at={menu} label={menu.label} items={menu.items} onClose={() => setMenu(null)} testId="stock-room-menu" />}
       {count && actions?.counted ? <StockCountBar key={count.ids[count.from] ?? 'count'} ids={count.ids} from={count.from} onCounted={actions.counted} onOpenTea={actions.open}
         find={id => groups.flatMap(group => group.items).find(product => product.id === id)} onClose={() => setCount(null)} /> : null}</>,
-    rail: tea && actions?.open && actions.write ? <StockTeaRail tea={tea} back={groupBy === 'vendor' ? 'Suppliers' : groupBy === 'type' ? 'Kinds' : 'Stages'} order={(active ? groups.filter(group => group.key === active) : groups).flatMap(group => group.items)} onOpen={actions.open} onClose={() => actions.closeTea?.()}
+    rail: tea && isCurateRow(tea.id) ? <StockSampleRail entryId={curateIdOfRow(tea.id)} back={groupBy === 'vendor' ? 'Suppliers' : groupBy === 'type' ? 'Kinds' : 'Stages'} onClose={() => actions?.closeTea?.()} />
+    : tea && actions?.open && actions.write ? <StockTeaRail tea={tea} back={groupBy === 'vendor' ? 'Suppliers' : groupBy === 'type' ? 'Kinds' : 'Stages'} order={(active ? groups.filter(group => group.key === active) : groups).flatMap(group => group.items)} onOpen={actions.open} onClose={() => actions.closeTea?.()}
       supplierCode={teaGroup && groupBy === 'vendor' ? actions.supplierCode?.(teaGroup) : null} onAll={all} onPhoto={actions.photo} onRecount={actions.recount} onTaste={actions.taste} onShare={actions.share} onWrite={actions.write} onRemove={actions.remove} />
     : <StockRoomsRail groups={listed} value={active} flag={active ? flag : null} total={total} allLabel={allLabel} onPlace={placeSeller}
       onChange={key => { setRoom(key); setFlag(null); setCount(null); }}

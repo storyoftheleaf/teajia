@@ -7,6 +7,7 @@ import { STOCK_GROUP_SWITCH } from '../config';
 import { Link, useSearchParams } from 'react-router-dom';
 import { withParam } from '../helpers';
 import { teaPlace } from '../TeaPlace';
+import { isCurateRow } from '../sampleRows';
 import { isLow, isUnchecked } from '../phone/groupStock';
 import { PhoneTeaSheet } from '../phone/PhoneTeaSheet';
 import { QuickPhotoSheet } from './QuickPhotoSheet';
@@ -59,23 +60,30 @@ export function inStockPlace(product: Product, place: StockPlaceFilter | null): 
  *  Stock's top row (2026-12-19), with Samples first: it opens Curate's Library
  *  until its teas sit in this grid. 'line' is the phone's own line;
  *  'tabs' is the desktop list's folder tabs, each with its count. */
-export function StockPlaceSwitch({ placement, products, allLabel = 'All teas' }: { placement: 'line' | 'path' | 'tabs'; products?: readonly Product[]; allLabel?: string }) {
+/** Stock's Samples view, shown as its own tab: on when that view is open. */
+export type StockSamplesTab = { on: boolean; count?: number; open: () => void; leave: () => void };
+export function StockPlaceSwitch({ placement, products, allLabel = 'All teas', samples }: { placement: 'line' | 'path' | 'tabs'; products?: readonly Product[]; allLabel?: string; samples?: StockSamplesTab }) {
   const [params, setParams] = useSearchParams();
   const value = readStockPlace(params);
   const path = placement === 'path';
   const tabs = placement === 'tabs';
-  const count = (place: StockPlaceFilter | null) => tabs && products ? <span className="stock-tab-count">{products.filter(product => inStockPlace(product, place)).length}</span> : null;
-  const choose = (place: StockPlaceFilter | null) => setParams(current => withParam(current, 'place', place), { replace: true }); // history: refine
+  const count = (place: StockPlaceFilter | null) => tabs && products ? <span className="stock-tab-count">{products.filter(product => !isCurateRow(product.id) && inStockPlace(product, place)).length}</span> : null;
+  const choose = (place: StockPlaceFilter | null) => {
+    if (samples?.on) samples.leave();
+    setParams(current => withParam(current, 'place', place), { replace: true }); // history: refine
+  };
   const words = STOCK_PLACES.map(option => {
-    const on = value === option.value;
+    const on = value === option.value && !samples?.on;
     return <Button key={option.value} variant="plain" type="button" aria-pressed={on} className={path ? 'stock-path-word' : tabs ? 'stock-tab' : undefined}
       onClick={() => choose(on && !tabs ? null : option.value)}>{option.label}{count(option.value)}</Button>;
   });
   // Folder tabs on the list's top edge (Adrian, 2026-12-20): All teas first,
   // its tab joined to a square corner of the list below it.
   if (tabs) return <nav aria-label="Where teas are on their path" className="stock-tabs" data-testid="stock-path-words">
-    <Button variant="plain" type="button" aria-pressed={!value} className="stock-tab" onClick={() => choose(null)}>{allLabel}{count(null)}</Button>
-    <Link to="/admin/compass?tab=library" className="stock-tab">Samples</Link>{words}
+    <Button variant="plain" type="button" aria-pressed={!value && !samples?.on} className="stock-tab" onClick={() => choose(null)}>{allLabel}{count(null)}</Button>
+    {samples
+      ? <Button variant="plain" type="button" aria-pressed={samples.on} className="stock-tab" onClick={() => { if (value) setParams(current => withParam(current, 'place', null), { replace: true }); if (!samples.on) samples.open(); }}>Samples{samples.on && samples.count != null ? <span className="stock-tab-count">{samples.count}</span> : null}</Button> // history: refine
+      : <Link to="/admin/compass?tab=library" className="stock-tab">Samples</Link>}{words}
   </nav>;
   if (path) return <nav aria-label="Where teas are on their path" className="stock-path-words" data-testid="stock-path-words">
     <Link to="/admin/compass?tab=library" className="stock-path-word">Samples</Link>{words}

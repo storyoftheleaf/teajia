@@ -42,10 +42,11 @@ const TASTING_LABELS: Record<string, string> = {
 const PLACE_VIEWS = new Set(['Working', 'ForSale', 'Personal']);
 
 /** The choices that are hiding teas right now, in plain words, e.g. "Stock: Samples". */
-export function activeStockChoices(props: Pick<Props, 'tea' | 'type' | 'supplier' | 'view' | 'views' | 'tasting'>): string[] {
+export function activeStockChoices(props: Pick<Props, 'tea' | 'type' | 'supplier' | 'view' | 'views' | 'tasting' | 'placeSwitch'>): string[] {
   const active: string[] = [];
   const view = props.views.find(choice => choice.value === props.view);
-  if (view && view.filter !== 'All') active.push(`Stock: ${view.label}`);
+  // With the tabs on screen, Samples is a tab of its own, not a choice hiding teas.
+  if (view && view.filter !== 'All' && !(props.placeSwitch && view.filter === 'Samples')) active.push(`Stock: ${view.label}`);
   if (props.tea && props.type) active.push(`Type: ${props.type}`);
   if (props.supplier) active.push(`Supplier: ${props.supplier}`);
   if (props.tea && props.tasting) active.push(`Tasting: ${TASTING_LABELS[props.tasting] ?? props.tasting}`);
