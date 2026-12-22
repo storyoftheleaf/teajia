@@ -1715,7 +1715,6 @@
 
 .stock-browse-bar select:focus-visible { outline:2px solid var(--tea-gold); outline-offset:-2px; }
 
-.stock-browse-teaware { grid-template-columns:repeat(2,minmax(0,1fr)); }
 
 .stock-group-switch { display:flex; align-items:center; gap:16px; grid-column:1 / -1; }
 
@@ -3378,3 +3377,7 @@ tr[draggable="true"]:active { cursor:grabbing; }
    the list's own surface, so tab, filters and list read as one sheet. */
 .stock-view .stock-desk-top[data-inventory-header-row] { padding-inline:0; gap:0; }
 .stock-view .stock-list-top [data-testid="inventory-purpose-row"] { background:transparent; }
+/* The laptop filter row (Adrian, 2026-12-22): one small Show menu. */
+.stock-browse-bar.stock-browse-show { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-1) var(--space-6); }
+.stock-browse-show>.stock-show { display:inline-flex; align-items:center; gap:var(--space-2); }
+.stock-browse-show>.stock-show>span { position:static; font-size:var(--fs-ui-11); line-height:1; }

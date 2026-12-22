@@ -32,6 +32,8 @@ type Props = StockBrowseProps & {
   sheet?: boolean;
   /** In the sheet: Sheet or Cards, on the phone. */
   layout?: { cards: boolean; onChoose: (layout: 'cards' | 'table') => void };
+  /** The Samples tab's steps, which take the Show menu's place on a laptop. */
+  steps?: ReactNode;
 };
 
 const TASTING_LABELS: Record<string, string> = {
@@ -57,7 +59,10 @@ const viewSection = (filter: string) => ['All', 'Working', 'ForSale', 'Samples',
   : ['ToTaste', 'Untasted', 'Tasted', 'HasProductTasting', 'NeedsProductTasting'].includes(filter) ? 'Tasting'
   : ['Archived', 'SoldOut'].includes(filter) ? 'Archive' : 'Work to do';
 
-/** Four independent browsing choices stay within reach; arrangement stays separate. */
+/** The phone keeps type, supplier and tasting in its View options sheet. On a
+ *  laptop (Adrian, 2026-12-22) the side bar already chooses the supplier, so
+ *  the row is one small Show menu, whose list holds the tasting views too; in
+ *  Samples the row is the sample's steps. */
 export function StockBrowseBar(props: Props) {
   const sections = ['Collection', 'Tasting', 'Work to do', 'Archive'];
   const active = props.onClearAll ? activeStockChoices(props) : [];
@@ -87,11 +92,8 @@ export function StockBrowseBar(props: Props) {
       {props.children}
     </ListControls>{note}</>;
   }
-  return <><div className={`stock-browse-bar ${props.tea ? '' : 'stock-browse-teaware'}`} data-testid="inventory-purpose-row" data-inventory-header-row>
-    {typeChoice}
-    {supplierChoice}
-    <label><span>Stock</span><select aria-label="Show teas" value={props.view} onChange={event => props.onView(event.target.value)}>{viewOptions}</select></label>
-    {tastingChoice}
+  return <><div className="stock-browse-bar stock-browse-show" data-testid="inventory-purpose-row" data-inventory-header-row>
+    {props.steps ?? <label className="stock-show"><span>Show</span><select aria-label="Show teas" value={props.view} onChange={event => props.onView(event.target.value)}>{viewOptions}</select></label>}
     {props.children}
   </div>{note}</>;
 }

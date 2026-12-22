@@ -93,7 +93,8 @@ test('Stock reference cards resize and persist naming and photos, and continue a
   await page.screenshot({ path: test.info().outputPath('stock-phone.png') });
 
   const viewBar = page.getByTestId('inventory-purpose-row');
-  await expect(viewBar.getByRole('combobox')).toHaveCount(4);
+  // One small Show menu (Adrian, 2026-12-22).
+  await expect(viewBar.getByRole('combobox')).toHaveCount(1);
   await expect(viewBar).not.toContainText('Flagged');
   // Shop stock moved to the Show switch (Private · Shop · Published); the menu keeps the rest.
   await viewBar.getByLabel('Show teas', { exact: true }).selectOption({ label: 'Low stock' });
