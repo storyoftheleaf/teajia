@@ -3987,12 +3987,27 @@ body:has([data-supplier-order-sheet]) .bottom-nav-bar {
   position: fixed;
   inset-inline: 0;
   top: 0;
-  height: env(safe-area-inset-top, 0px);
+  height: var(--status-strip-h);
   background: var(--tea-bg);
   z-index: 30;
   pointer-events: none;
 }
 html:has(.tj-immersive) .status-strip { background: var(--tj-read-bg); }
+/* In Safari on a phone the page runs up under the clock, and Safari 26 no
+   longer reads theme-color: it colours the clock's band from a fixed bar at
+   least 6px tall touching the top. So the strip is always that tall there, in
+   the page's own ground, and fades into the page below over a long soft edge,
+   so no bar reads (Adrian, 2026-12-21). */
+@media (max-width: 1023px) {
+  .sticky[class~='top-[env(safe-area-inset-top)]'] { top: var(--status-strip-h); }
+  .status-strip::after {
+    content: ''; position: absolute; inset: 100% 0 auto; block-size: var(--status-strip-fade);
+    background: linear-gradient(to bottom, rgb(var(--tea-bg-rgb) / 0.9), rgb(var(--tea-bg-rgb) / 0.55) 35%, rgb(var(--tea-bg-rgb) / 0.2) 70%, rgb(var(--tea-bg-rgb) / 0));
+  }
+  html:has(.tj-immersive) .status-strip::after { background: linear-gradient(to bottom, rgb(var(--tj-read-bg-rgb) / 0.9), rgb(var(--tj-read-bg-rgb) / 0)); }
+  /* A page with its own sticky bar at the top keeps that bar crisp. */
+  html:has(.sticky.z-sticky) .status-strip::after { content: none; }
+}
 
 /* bottom: offset, positions fixed elements clear above the bar */
 .bottom-nav    { bottom: calc(80px + env(safe-area-inset-bottom, 0px) + var(--vv-lift, 0px)); }
@@ -6342,6 +6357,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .tea-cup__actions > [aria-pressed="true"] .tea-cup__icon { fill: currentColor; }
 
 /* The tea's order on a phone keeps its bar, in the ledger's brown (Adrian, 2026-12-17). */
+.alcove-dock-add-total { display: none; }
 .commerce-dock[data-tea-product-order] { --commerce-price-ground: rgb(var(--tea-ledger-rgb) / 0.97); }
 
 /* The ledger (Adrian's pick, 2026-12-17): on a wide screen the order stands beside the reading, every
@@ -6788,8 +6804,22 @@ body:has(.nav-storey) .edge-fade {
   --edge-fade-bar-top: var(--nav-storey-top);
   --edge-fade-bar-h: var(--order-dock-h, var(--nav-storey-h));
 }
+/* Over the tea page's order ledge the words fade out a long way up, so no
+   line ends half cut (Adrian, 2026-12-21). */
+body:has(.commerce-dock[data-tea-product-order]) .edge-fade {
+  --edge-fade-reach: var(--edge-fade-reach-long);
+  background: linear-gradient(to bottom,
+    rgb(var(--edge-fade-rgb) / 0) 0,
+    rgb(var(--edge-fade-rgb) / 0.55) calc(var(--edge-fade-reach) * 0.5),
+    rgb(var(--edge-fade-rgb) / 0.92) var(--edge-fade-reach),
+    rgb(var(--edge-fade-rgb) / 1) calc(var(--edge-fade-reach) + var(--edge-fade-bar-h) / 2));
+}
 @media (min-width: 1024px) {
   .edge-fade { display: none; }
+}
+/* The tea page's reading lines sit a little closer on a phone: two more lines a screen (Adrian, 2026-12-21). */
+@media (max-width: 1023px) {
+  .tea-product-reading .type-reading { line-height: var(--reading-lh-phone); }
 }
 
 /* The footer's photograph (Footer.tsx): full-bleed on a phone with Teajia's
@@ -7271,6 +7301,15 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
   background: var(--tea-surface); animation: tea-opener-in 220ms ease;
 }
 @media (min-width: 64rem) { .tea-opener__body { padding: var(--space-4) var(--space-6) var(--space-6); } }
+/* On a phone each opener is a framed box of its own, the whole box opens it,
+   with no rule above the first (Adrian, 2026-12-21). Its note opens inside the
+   same frame. */
+@media (max-width: 1023px) {
+  .tea-openers { gap: var(--space-2); border-block-start: 0; }
+  .tea-opener { border: var(--border-w) solid var(--tea-keyline); border-radius: var(--radius-lg); }
+  .tea-opener__chip { padding: var(--space-3) var(--space-4); }
+  .tea-opener__body { margin: 0; padding-block-start: var(--space-1); border: 0; border-radius: 0 0 var(--radius-lg) var(--radius-lg); background: none; }
+}
 .tea-opener__foot { display: flex; justify-content: flex-end; margin-block-end: calc(var(--space-2) * -1); }
 .tea-opener__close { min-block-size: var(--tap-min); padding-inline-start: var(--space-4); border: 0; background: transparent; color: var(--tea-text-dim); font-family: var(--font-sans); font-size: var(--fs-ui-12); cursor: pointer; }
 .tea-opener__close:hover { color: var(--tea-text); }
@@ -7315,6 +7354,7 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 @media (max-width: 1023px) {
   .tea-amount-sheet { --ledge-num: var(--fs-ui-16); --ledge-caps: var(--fs-ui-10); --ledge-word: var(--fs-ui-14); --ledge-pad: var(--space-6); }
   .commerce-dock[data-tea-product-order] {
+    --ledge-field-h: var(--space-8);
     --ledge-num: var(--fs-ui-16);
     --ledge-caps: var(--fs-ui-10);
     --ledge-word: var(--fs-ui-14);
@@ -7379,6 +7419,26 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
     color: var(--tea-gold-lt);
   }
   .commerce-dock[data-tea-product-order] .alcove-dock-add:hover:not(:disabled) { background: rgb(var(--tea-gold-rgb) / 0.26); color: var(--tea-text); }
+  /* The amount is a sleek field and Add · total its button, one height and
+     one corner, side by side (Adrian, 2026-12-21: rectangular, not a pill). */
+  .commerce-dock[data-tea-product-order] .alcove-dock-decision { align-items: center; gap: var(--space-2); }
+  .commerce-dock[data-tea-product-order] .alcove-dock-amount {
+    align-self: center; block-size: var(--ledge-field-h); min-block-size: 0; padding: 0 var(--space-3);
+    border: var(--border-w) solid var(--tea-keyline); border-radius: var(--radius-sm);
+    background: rgb(var(--tea-bg-rgb) / 0.35);
+  }
+  .commerce-dock[data-tea-product-order] .alcove-dock-amount-text { flex: 1 1 auto; min-inline-size: 0; }
+  .commerce-dock[data-tea-product-order] .alcove-dock-amount-text > span { gap: var(--space-3); }
+  .commerce-dock[data-tea-product-order] .alcove-dock-caret { margin-inline-start: auto; align-self: center; }
+  .commerce-dock[data-tea-product-order] .alcove-dock-decision:has(.alcove-dock-add-total) .alcove-dock-cta-total { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0; }
+  .commerce-dock[data-tea-product-order] .alcove-dock-add {
+    flex: none; block-size: var(--ledge-field-h); min-block-size: 0; margin-block: 0; padding: 0 var(--space-4);
+    border-color: transparent; background: var(--tea-gold); color: var(--tea-bg);
+    font-family: var(--font-display); font-size: var(--ledge-num); font-weight: var(--fw-semibold); letter-spacing: 0.01em; text-transform: none;
+    font-variant-numeric: lining-nums tabular-nums; white-space: nowrap;
+  }
+  .commerce-dock[data-tea-product-order] .alcove-dock-add:hover:not(:disabled) { background: var(--tea-gold-lt); color: var(--tea-bg); }
+  .commerce-dock[data-tea-product-order] .alcove-dock-add-total { display: inline; }
   /* Open: one line per amount in four columns (amount, its words, the rate,
      the total) under one quiet heading row (Adrian, 2026-12-17: the Hairline
      ledge mockup "looks much better"). */
@@ -7403,6 +7463,8 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
     font-family: var(--font-sans); font-size: var(--fs-ui-9); letter-spacing: 0.14em; text-transform: uppercase;
     color: var(--tea-text-dim); text-align: end; white-space: nowrap;
   }
+  /* A heading wider than its column grows leftward, so PER GRAM never runs into the currency. */
+  :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) .tea-amounts__col { justify-self: end; }
   :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) .tea-amounts__head > :last-child { justify-self: end; }
   :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button {
     position: relative; display: grid; grid-template-columns: var(--ledge-cols); align-items: baseline; column-gap: var(--space-3);

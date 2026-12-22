@@ -1259,6 +1259,19 @@ html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-fl
   /* The fade behind the bottom bars on a phone: how far above the highest
      bar it starts. */
   --edge-fade-reach: var(--space-6);
+  /* The tea page's longer fade over its order ledge. */
+  --edge-fade-reach-long: calc(var(--space-12) * 2);
+  /* The ground behind the clock in Safari: Safari 26 colours the clock's band
+     from a fixed top bar at least 6px tall; then a long soft fade. */
+  --status-strip-min: var(--space-2);
+  --status-strip-fade: var(--space-6);
+  /* How tall that ground is; sticky page bars stick just under it. */
+  --status-strip-h: env(safe-area-inset-top, 0px);
+  /* The tea page's reading line height on a phone. */
+  --reading-lh-phone: 1.6;
+}
+@media (max-width: 1023px) {
+  :root { --status-strip-h: max(env(safe-area-inset-top, 0px), var(--status-strip-min)); }
 }
 @media (max-width: 374px) {
   :root { --nav-storey-add-pad: var(--space-3); --nav-storey-add-pad-end: var(--space-4); }

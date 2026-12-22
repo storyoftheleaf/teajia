@@ -307,7 +307,7 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
     <div
       data-testid="shop-bar"
       className={`sticky ${head ? 'z-sticky' : 'z-dropdown'} shop-bar-bleed border-b border-tea-border bg-tea-bg`}
-      style={{ top: 'calc(var(--page-header-h, 0px) + env(safe-area-inset-top, 0px))' }}
+      style={{ top: 'calc(var(--page-header-h, 0px) + var(--status-strip-h, 0px))' }}
     >
       <div className="flex h-12 items-center gap-x-1">
         {head && (
