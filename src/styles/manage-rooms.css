@@ -3404,7 +3404,6 @@ tr[draggable="true"]:active { cursor:grabbing; }
 .stock-tab { display:inline-flex; align-items:baseline; gap:var(--space-2); padding:var(--space-2) var(--space-4); border:var(--border-w) solid var(--tea-border); border-bottom:0; border-radius:var(--radius-xl) var(--radius-xl) 0 0; background:rgb(var(--tea-ledger-rgb)); font-family:var(--font-body); font-size:calc(var(--fs-ui-16) * var(--display-small-scale)); font-weight:var(--fw-medium); line-height:1.2; color:var(--tea-text-sec); white-space:nowrap; text-decoration:none; }
 .stock-tab:hover { color:var(--tea-text); }
 .stock-tab[aria-pressed="true"] { background:var(--tea-surface); border-color:var(--tea-surface); color:var(--tea-text); }
-.stock-tabs .stock-tab:first-child { border-top-left-radius:0; border-left:0; }
 .stock-tab-count { font-family:var(--font-sans); font-size:var(--fs-ui-12); color:var(--tea-text-dim); font-variant-numeric:lining-nums tabular-nums; }
 .stock-desk-trail { display:flex; align-items:center; gap:var(--space-3); min-width:0; margin-left:auto; padding:0 var(--space-4) var(--space-2); }
 .stock-rooms:has(>.stock-list-top) { display:grid; grid-template-columns:auto minmax(0,1fr); grid-template-rows:auto minmax(0,1fr); }

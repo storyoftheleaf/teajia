@@ -715,8 +715,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   const sampleAccountId = useAppStore((st) => st.activeAccountId);
   const samplesOnTable = filterType === 'Samples' && !(isMobile && !isEditMode && !glossaryMode);
   const curateSampleHoldings = useQuery<SampleHolding[]>({
-    queryKey: ['curate-samples-only', sampleAccountId],
-    queryFn: () => api.curateWorkspace.allHoldings(true),
+    queryKey: ['curate-samples-only', sampleAccountId, 'not-in-stock'], // every Curate tea not on the shelf: noted, wanted, asked for, held (Adrian, 2026-12-22)
+    queryFn: () => api.curateWorkspace.allHoldings(false).then(list => list.filter(holding => !(Number(holding.stock_grams) > 0))),
     enabled: filterType === 'Samples' && !!sampleAccountId,
   });
   const [showRejectedSamples, setShowRejectedSamples] = useState(false);
@@ -731,7 +731,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     const linked = new Set(localProducts.map((p) => linkedEntryId(p, compassEntries)).filter(Boolean) as string[]);
     const productIds = new Set(localProducts.map((p) => p.id));
     const curateRows = holdings
-      .filter((h) => (!vendorFilter || String(h.entry.vendor_name ?? '').trim().toLowerCase() === vendorFilter.trim().toLowerCase()) && !linked.has(String(h.entry.id)) && !(h.entry.draft_product_id && productIds.has(String(h.entry.draft_product_id))))
+      .filter((h) => (h.entry.category === 'teaware') === (inventoryCategory === 'teaware') && (!vendorFilter || String(h.entry.vendor_name ?? '').trim().toLowerCase() === vendorFilter.trim().toLowerCase()) && !linked.has(String(h.entry.id)) && !(h.entry.draft_product_id && productIds.has(String(h.entry.draft_product_id))))
       .map((h) => {
         const p = curateHoldingAsProduct(h, compassEntries.find((e) => e.id === h.entry.id) ?? null);
         // rateToUsd is units of that money per dollar, so dollars = amount / rate.
@@ -747,7 +747,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
       return showRejectedSamples;
     });
     return { tableProducts: kept, rejectedSampleCount: rejected };
-  }, [samplesOnTable, localProducts, curateSampleHoldings.data, compassEntries, rates, showRejectedSamples, vendorFilter]);
+  }, [samplesOnTable, localProducts, curateSampleHoldings.data, compassEntries, rates, showRejectedSamples, vendorFilter, inventoryCategory]);
   // Private · Shop · Published narrows the list to one place (?place=); samples keep their own room.
   const placeProducts = useMemo(() => stockPlace ? tableProducts.filter(product => inStockPlace(product, stockPlace)) : tableProducts, [tableProducts, stockPlace]);
 
@@ -3156,7 +3156,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
           {processedProducts.length > 0 && (
             <div className="px-5 py-3 border-t border-tea-border flex items-center justify-between bg-tea-surface">
               <span className="font-serif text-ui-13 text-tea-text-dim tabular-nums">
-                {processedProducts.length + (filterType === 'Samples' ? curateSampleCount : 0)} of {localProducts.length + (filterType === 'Samples' ? curateSampleCount : 0)}
+                {processedProducts.length + (filterType === 'Samples' ? curateSampleCount : 0)} of {filterType === 'Samples' ? tableProducts.filter(isSampleRow).length + curateSampleCount : localProducts.length}
               </span>
               {processedProducts.length < localProducts.length && (
                 <span className="text-ui-12 text-tea-text-dim">Refine filters to surface more</span>

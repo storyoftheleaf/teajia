@@ -8,7 +8,15 @@ import { hydrateCompassEntries } from '../../../../lib/teaCompassSync';
 
 // Curate's own record of the tea, loaded only when a sample is opened, so the
 // Stock list itself stays as light as it was.
-const CompassEntryDetailPanel = lazy(() => import('../../../../components/TeaCompass/CompassEntryDetailPanel').then(module => ({ default: module.CompassEntryDetailPanel })));
+// It wears today's Curate (Want / Reject, the card he picked), as /admin/compass does.
+type RecordProps = { entryId: string; onClose: () => void; onOpenInventory: (productId: string) => void };
+const CurateRecord = lazy(async () => {
+  const [{ CompassEntryDetailPanel }, { CurateRedesignProvider, NEW_CURATE }] = await Promise.all([
+    import('../../../../components/TeaCompass/CompassEntryDetailPanel'),
+    import('../../../../components/curate/curateRedesign'),
+  ]);
+  return { default: (props: RecordProps) => <CurateRedesignProvider value={NEW_CURATE}><CompassEntryDetailPanel embedded {...props} /></CurateRedesignProvider> };
+});
 
 /** A sample opened from Stock's Samples tab (Adrian, 2026-12-22: Samples stay
  *  in the same sheet, not a jump to another page). It takes the side bar's
@@ -35,8 +43,7 @@ export function StockSampleRail({ entryId, back, onClose }: { entryId: string; b
       <Button variant="plain" type="button" className="tap-target ml-auto text-tea-text-sec hover:text-tea-text" aria-label="Close" onClick={onClose}><X size={16} aria-hidden="true" /></Button>
     </div>
     {known ? <Suspense fallback={waiting}>
-      <CompassEntryDetailPanel embedded entryId={entryId} onClose={onClose}
-        onOpenInventory={productId => navigate(`/admin/stock?panel=${encodeURIComponent(productId)}`)} />
+      <CurateRecord entryId={entryId} onClose={onClose} onOpenInventory={productId => navigate(`/admin/stock?panel=${encodeURIComponent(productId)}`)} />
     </Suspense> : waiting}
   </aside>;
 }
