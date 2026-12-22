@@ -7423,7 +7423,7 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
      one corner, side by side (Adrian, 2026-12-21: rectangular, not a pill). */
   .commerce-dock[data-tea-product-order] .alcove-dock-decision { align-items: center; gap: var(--space-2); }
   .commerce-dock[data-tea-product-order] .alcove-dock-amount {
-    align-self: center; block-size: var(--ledge-field-h); padding: 0 var(--space-3);
+    align-self: center; block-size: var(--ledge-field-h); min-block-size: 0; padding: 0 var(--space-3);
     border: var(--border-w) solid var(--tea-keyline); border-radius: var(--radius-sm);
     background: rgb(var(--tea-bg-rgb) / 0.35);
   }
