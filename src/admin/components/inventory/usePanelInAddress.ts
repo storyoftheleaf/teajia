@@ -1,7 +1,8 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import type { Product } from '../../types';
 import { withParam } from './helpers';
+import { isCurateRow } from './sampleRows';
 
 /**
  * Stock's open record, kept in the address (?panel=) so the browser's back
@@ -20,8 +21,11 @@ export function usePanelInAddress(products: Product[]) {
   const navigate = useNavigate();
   const panelParam = searchParams.get('panel') || '';
   const [selected, setSelected] = useState<Product | null>(null);
+  // A Curate-only sample is not in the store's products; its id alone reopens
+  // it after forward or a reload (the side bar loads the record itself).
+  const sampleStub = useMemo(() => isCurateRow(panelParam) ? ({ id: panelParam } as Product) : null, [panelParam]);
   const panelProduct = panelParam
-    ? products.find(product => product.id === panelParam) ?? (selected?.id === panelParam ? selected : null)
+    ? products.find(product => product.id === panelParam) ?? (selected?.id === panelParam ? selected : sampleStub)
     : null;
   const panelOpenedHere = Boolean((navigationState as { panelOpenedHere?: boolean } | null)?.panelOpenedHere);
   const setPanelProduct = useCallback((product: Product | null) => {

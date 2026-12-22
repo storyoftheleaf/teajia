@@ -261,7 +261,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   // the menu kept saying "Samples" showed every tea under a Samples heading.
   const [selectedFilterType, setFilterType] = useState<string>(() =>
     [...savedViews, ...DEFAULT_TEA_VIEWS, ...DEFAULT_TEAWARE_VIEWS].find(view => view.id === activeViewId)?.filterType ?? 'All');
-  const filterType = draftMode ? 'Drafts' : selectedFilterType;
+  const filterType = draftMode ? 'Drafts' : searchParams.get('view') === 'samples' && selectedFilterType !== 'Pending' ? 'Samples' : selectedFilterType; // Samples is a step
   // Only this side's suppliers: Tea, Wares, or the cabinet's people in the Private view.
   const vendorSuggestions = useMemo(() => supplierSuggestions(products, inventoryCategory === 'teaware' ? 'teaware' : filterType === 'Personal' ? 'cabinet' : 'tea'), [products, inventoryCategory, filterType]);
   const matchingVendorSuggestions = useMemo(() => {
@@ -596,7 +596,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   };
 
   useEffect(() => {
-    if (!panelProduct) {
+    if (!panelProduct || isCurateRow(panelProduct.id)) {
       setProductEvents([]);
       setProductTastingAgg(null);
       return;
@@ -1018,7 +1018,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   ), [effectiveIncomingByProductId, effectiveInventorySummaryStatus]);
   /** The open record as it stands right now, not as it stood when opened. */
   const livePanelProduct = useMemo(
-    () => (panelProduct
+    () => (panelProduct && !isCurateRow(panelProduct.id)
       ? localProducts.find(product => product.id === panelProduct.id) ?? panelProduct
       : null),
     [panelProduct, localProducts],
@@ -2153,14 +2153,14 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   const categoryViews = (savedViews.length > 0 ? savedViews : activeDefaultViews).filter(view => inventoryCategory === 'teaware' ? view.id.includes('teaware') : !view.id.includes('teaware'));
   const draftsView = { ...activeDefaultViews[0], id: 'stock-drafts', name: 'Drafts', filterType: 'Drafts' };
   const stockViews = canReviewDrafts ? [categoryViews[0] ?? activeDefaultViews[0], draftsView, ...categoryViews.slice(1)] : categoryViews;
-  const selectedStockViewId = draftMode ? draftsView.id : activeViewId;
+  const selectedStockViewId = draftMode ? draftsView.id : (filterType === 'Samples' && stockViews.find(v => v.filterType === 'Samples')?.id) || activeViewId;
   const categoryDrafts = localProducts.filter(product => product.status === 'Draft' && (product.type === 'Teaware') === (inventoryCategory === 'teaware'));
   const readyDrafts = categoryDrafts.filter(product => isInventoryDraftReady(product, effectiveIncomingByProductId[product.id]));
   const stockViewLabel = (view: typeof stockViews[number]) => view.filterType === 'All' ? (inventoryCategory === 'tea' ? 'All teas' : 'All teaware') : view.filterType === 'Working' ? 'Shop stock' : view.name || VIEW_FILTER_LABELS[view.filterType] || view.filterType;
   const selectStockView = (view: typeof stockViews[number]) => {
     setGlossaryMode(false);
-    setSearchParams(current => withParam(withParam(current, 'view', view.id === draftsView.id ? 'drafts' : null), 'triage', null));
-    if (view.id !== draftsView.id) {
+    setSearchParams(current => withParam(withParam(view.filterType === 'Samples' ? withParam(current, 'place', null) : current, 'view', view.id === draftsView.id ? 'drafts' : view.filterType === 'Samples' ? 'samples' : null), 'triage', null));
+    if (view.filterType === 'Samples') setFilterType(current => current === 'Pending' ? 'All' : current); else if (view.id !== draftsView.id) {
       setActiveView(view.id);
       setFilterType(view.filterType);
     }
@@ -2192,7 +2192,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     onClearAll: () => {
       const everything = stockViews.find(view => view.filterType === 'All');
       if (everything) selectStockView(everything);
-      setSearchParams(params => withParam(withParam(withParam(params, 'teaType', null), 'vendor', null), 'tasting', null), { replace: true }); // history: refine
+      setSearchParams(params => withParam(withParam(withParam(withParam(params, 'view', null), 'teaType', null), 'vendor', null), 'tasting', null), { replace: true }); // history: refine
     } };
   const adjustSheet = <StockViewOptions open={showAdjust} onOpenChange={setShowAdjust}
       groupValue={phoneList ? phoneGroupBy : inventoryGroupBy || 'vendor'}
@@ -2340,7 +2340,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
             {/* Tier 1: corpus, find, scope, actions */}
             {rooms.rail ? <StockDeskTop search={{ value: searchQuery, onChange: value => onSearchQueryChange?.(value), label: inventoryCategory === 'tea' ? 'Search tea or source' : 'Search teaware', inputRef: mobileSearchInputRef, extra: <SourceSuggestions sources={matchingVendorSuggestions} onPick={name => { onSearchQueryChange?.(''); setFilter('vendor', name); }} /> }}
               onAdd={onAddClick} onSale={() => setInvoiceFromInventoryOpen(true)} more={{ open: showOptions, onOpenChange: setShowOptions, items: deskMoreItems }}
-              tabs={<StockPlaceSwitch placement="tabs" products={tableProducts} allLabel={inventoryCategory === 'teaware' ? 'All wares' : 'All teas'} samples={{ on: filterType === 'Samples', count: curateSampleCount + processedProducts.length, open: () => { const view = stockViews.find(v => v.filterType === 'Samples'); if (view) selectStockView(view); }, leave: () => selectStockView(stockViews[0]) }} />} trail={contextChipGroup} /> : <div
+              tabs={<StockPlaceSwitch placement="tabs" products={tableProducts} allLabel={inventoryCategory === 'teaware' ? 'All wares' : 'All teas'} samples={{ on: filterType === 'Samples', count: curateSampleCount + processedProducts.length, leave: () => { if (selectedFilterType === 'Samples') { setActiveView(stockViews[0].id); setFilterType('All'); } } }} />} trail={contextChipGroup} /> : <div
               data-testid="inventory-primary-row"
               data-inventory-header-row
               className={`static flex ${phoneList ? 'h-11' : 'h-[52px]'} w-full max-w-full items-center gap-1 md:gap-4 px-3 md:px-4 whitespace-nowrap overflow-visible`}

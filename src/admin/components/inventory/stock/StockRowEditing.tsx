@@ -60,17 +60,26 @@ export function inStockPlace(product: Product, place: StockPlaceFilter | null): 
  *  Stock's top row (2026-12-19), with Samples first: it opens Curate's Library
  *  until its teas sit in this grid. 'line' is the phone's own line;
  *  'tabs' is the desktop list's folder tabs, each with its count. */
-/** Stock's Samples view, shown as its own tab: on when that view is open. */
-export type StockSamplesTab = { on: boolean; count?: number; open: () => void; leave: () => void };
+/** Stock's Samples view, shown as its own tab: on when that view is open. The
+ *  tab is a step in the address (?view=samples); `leave` drops a remembered
+ *  Samples view that the address does not name. */
+export type StockSamplesTab = { on: boolean; count?: number; leave: () => void };
 export function StockPlaceSwitch({ placement, products, allLabel = 'All teas', samples }: { placement: 'line' | 'path' | 'tabs'; products?: readonly Product[]; allLabel?: string; samples?: StockSamplesTab }) {
   const [params, setParams] = useSearchParams();
   const value = readStockPlace(params);
   const path = placement === 'path';
   const tabs = placement === 'tabs';
   const count = (place: StockPlaceFilter | null) => tabs && products ? <span className="stock-tab-count">{products.filter(product => !isCurateRow(product.id) && inStockPlace(product, place)).length}</span> : null;
+  // One write each time: a second setParams in the same tick would be built on
+  // the old address and undo the first.
   const choose = (place: StockPlaceFilter | null) => {
-    if (samples?.on) samples.leave();
-    setParams(current => withParam(current, 'place', place), { replace: true }); // history: refine
+    if (samples?.on) {
+      samples.leave();
+      setParams(current => withParam(withParam(current, 'view', null), 'place', place));
+    } else setParams(current => withParam(current, 'place', place), { replace: true }); // history: refine
+  };
+  const openSamples = () => {
+    if (!samples?.on) setParams(current => withParam(withParam(withParam(current, 'view', 'samples'), 'triage', null), 'place', null));
   };
   const words = STOCK_PLACES.map(option => {
     const on = value === option.value && !samples?.on;
@@ -82,7 +91,7 @@ export function StockPlaceSwitch({ placement, products, allLabel = 'All teas', s
   if (tabs) return <nav aria-label="Where teas are on their path" className="stock-tabs" data-testid="stock-path-words">
     <Button variant="plain" type="button" aria-pressed={!value && !samples?.on} className="stock-tab" onClick={() => choose(null)}>{allLabel}{count(null)}</Button>
     {samples
-      ? <Button variant="plain" type="button" aria-pressed={samples.on} className="stock-tab" onClick={() => { if (value) setParams(current => withParam(current, 'place', null), { replace: true }); if (!samples.on) samples.open(); }}>Samples{samples.on && samples.count != null ? <span className="stock-tab-count">{samples.count}</span> : null}</Button> // history: refine
+      ? <Button variant="plain" type="button" aria-pressed={samples.on} className="stock-tab" onClick={openSamples}>Samples{samples.on && samples.count != null ? <span className="stock-tab-count">{samples.count}</span> : null}</Button>
       : <Link to="/admin/compass?tab=library" className="stock-tab">Samples</Link>}{words}
   </nav>;
   if (path) return <nav aria-label="Where teas are on their path" className="stock-path-words" data-testid="stock-path-words">

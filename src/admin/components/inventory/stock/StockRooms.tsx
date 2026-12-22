@@ -61,7 +61,7 @@ export interface RoomActions {
 
 /** "low" or "never counted": the two warnings a group carries, each a filter. */
 type Flag = 'low' | 'uncounted';
-const FLAG_TEST: Record<Flag, (product: Product) => boolean> = { low: isLow, uncounted: isUnchecked };
+const FLAG_TEST: Record<Flag, (product: Product) => boolean> = { low: isLow, uncounted: product => !isCurateRow(product.id) && isUnchecked(product) };
 
 /** From iPad width up, the supplier list stands beside the table (Adrian, 2026-11-29). */
 export const ROOMS_MIN_WIDTH = 768;
@@ -168,7 +168,7 @@ export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, a
     : <RailEntry label={allLabel} face={faces ? null : undefined} amount={faces ? shelfText(onShelf(groups.flatMap(group => group.items))) : undefined} count={total} on={value === null} onClick={() => onChange(null)} />}
     {groups.map(group => <RailEntry key={group.key} label={group.label} code={groupBy === 'vendor' ? codeOf?.(group) : null} face={faces ? photoOf?.(group) ?? null : undefined}
       amount={faces ? shelfText(onShelf(group.items)) : undefined} share={faces ? onShelf(group.items) / biggest : undefined} count={group.items.length} on={value === group.key}
-      low={group.items.filter(isLow).length} uncounted={group.items.filter(isUnchecked).length}
+      low={group.items.filter(FLAG_TEST.low).length} uncounted={group.items.filter(FLAG_TEST.uncounted).length}
       flag={value === group.key ? flag : null}
       onClick={() => onChange(value === group.key && !flag ? null : group.key)}
       onFlag={kind => onFlag(group.key, kind)}
@@ -220,11 +220,14 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
   const supplierMenu = groupBy === 'vendor' && actions ? (event: MouseEvent, group: RoomGroup) => {
     event.preventDefault();
     event.stopPropagation();
-    const supplier = group.items.find(product => product.vendor?.trim());
+    // Curate-only samples are not Stock teas: these actions leave them alone.
+    const teas = group.items.filter(product => !isCurateRow(product.id));
+    if (!teas.length) return;
+    const supplier = teas.find(product => product.vendor?.trim());
     setMenu({ x: event.clientX, y: event.clientY, label: group.label, items: supplier
       ? [{ label: 'Rename', run: () => actions.rename(supplier) }, { label: 'Supplier details', run: () => actions.details(supplier) },
-        ...(actions.write && actions.dropSupplier ? [{ label: 'Delete supplier…', danger: true, run: () => setDropping(group) }] : [])]
-      : [{ label: 'Assign a supplier', run: () => actions.assign([...group.items]) }] });
+        ...(actions.write && actions.dropSupplier ? [{ label: 'Delete supplier…', danger: true, run: () => setDropping({ ...group, items: teas }) }] : [])]
+      : [{ label: 'Assign a supplier', run: () => actions.assign(teas) }] });
   } : undefined;
   const dropSupplier = async (group: RoomGroup, teasToo: boolean) => {
     setDropping(null);
@@ -261,8 +264,9 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
     if (actions.taste) items.push({ label: 'Taste', run: () => actions.taste?.(tea) });
     if (actions.sale) items.push({ label: 'Quick sale', hint: 'S', run: () => actions.sale?.(tea) });
     if (actions.recount) items.push({ label: 'Recount', run: () => actions.recount?.(tea, line) });
-    if (actions.counted) items.push({ label: 'Count from here', run: () => { const ids = teasOnScreen(); setCount({ ids, from: Math.max(0, ids.indexOf(tea.id)) }); } });
+    if (actions.counted) items.push({ label: 'Count from here', run: () => { const ids = teasOnScreen().filter(shown => !isCurateRow(shown)); setCount({ ids, from: Math.max(0, ids.indexOf(tea.id)) }); } });
     if (actions.remove) items.push({ label: 'Delete…', hint: '⌫', danger: true, run: () => actions.remove?.(tea) });
+    if (isCurateRow(tea.id)) items.splice(1); // a Curate sample only opens
     setMenu({ x: event.clientX, y: event.clientY, label: tea.productName || 'Tea', items });
   } : undefined;
 
@@ -270,7 +274,7 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
   // the groups the rail lists, in the list's own order.
   const countOrder = () => {
     const shown = teasOnScreen();
-    return shown.length > 0 ? shown : (active ? groups.filter(group => group.key === active) : groups).flatMap(group => group.items.map(item => item.id));
+    return (shown.length > 0 ? shown : (active ? groups.filter(group => group.key === active) : groups).flatMap(group => group.items.map(item => item.id))).filter(id => !isCurateRow(id));
   };
   const tea = actions?.tea ? groups.flatMap(group => group.items).find(product => product.id === actions.tea!.id) ?? actions.tea : null;
   const teaGroup = tea ? groups.find(group => group.items.some(product => product.id === tea.id)) : undefined;
