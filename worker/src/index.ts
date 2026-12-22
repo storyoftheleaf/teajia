@@ -1,4 +1,4 @@
-import { listingNeedsEntryRefusal, readWisdomEntryRequests, requestWisdomEntry } from './wisdomEntryRequests';
+import { closeWisdomEntryRequests, listingNeedsEntryRefusal, readWisdomEntryRequests, requestRewrite, requestWisdomEntry } from './wisdomEntryRequests';
 import { withVisitorAddress } from './visitorAddress';
 import { PUBLIC_PRODUCT_BASE_SQL, PUBLIC_PRODUCT_DETAIL_STATUS_SQL, PUBLIC_PRODUCT_LINK_SQL } from './publicProductSql';
 import { casualSitPublicationRoutes } from './casualSitPublications';
@@ -4131,18 +4131,26 @@ const handleUpdateProductVisibility: Handler = async (request, env, params) => {
   return applyProductUpdate(request, env, params, ctx, PRODUCT_VISIBILITY_UPDATE_COLUMNS, true, 'product.visibility_updated');
 };
 
-/** "Write it now": ask for a tea's About this tea (its Tea Wisdom entry) to be written. */
+/** "Write it now" and "Rewrite" put a tea on the writing list for its About this tea (its Tea Wisdom entry); DELETE takes it off. */
 const handleRequestWisdomEntry: Handler = async (request, env, params) => {
   const ctx = await requireBundle(request, env, 'publish');
   if ('error' in ctx) return ctx.error;
-  const owned = await env.DB.prepare('SELECT id FROM products WHERE id = ? AND account_id = ?').bind(params.id, ctx.accountId).first();
+  const owned = await env.DB.prepare('SELECT id, type FROM products WHERE id = ? AND account_id = ?').bind(params.id, ctx.accountId).first<{ id: string; type: string | null }>();
   if (!owned) return json({ error: 'Product not found' }, 404);
-  const body = await request.json().catch(() => ({})) as { list_when_ready?: unknown };
-  const saved = await requestWisdomEntry(env, ctx.accountId, params.id, getUserEmail(request) || null, body.list_when_ready !== false);
+  if (request.method === 'DELETE') {
+    await closeWisdomEntryRequests(env, ctx.accountId, [params.id]);
+    return json({ request: null });
+  }
+  const body = await request.json().catch(() => ({})) as { list_when_ready?: unknown; rewrite?: unknown };
+  const by = getUserEmail(request) || null;
+  if (body.rewrite === true && /teaware/i.test(owned.type ?? '')) return json({ error: 'Only a tea has an About this tea to rewrite.' }, 400);
+  const saved = body.rewrite === true
+    ? await requestRewrite(env, ctx.accountId, params.id, by)
+    : await requestWisdomEntry(env, ctx.accountId, params.id, by, body.list_when_ready !== false);
   return json({ request: saved });
 };
 
-/** The open "Write it now" requests, for the Stock page's listing part. */
+/** The writing list, for the Stock page's listing part, tea menu and To write chip. */
 const handleGetWisdomEntryRequests: Handler = async (request, env) => {
   const ctx = await requireBundle(request, env, 'stock');
   if ('error' in ctx) return ctx.error;
@@ -35643,6 +35651,7 @@ const routes: [string, string, Handler][] = [
   ['PUT', '/api/products/:id/publication', handleUpdateProductPublication],
   ['PUT', '/api/products/:id/shown', handleUpdateProductVisibility],
   ['POST', '/api/products/:id/wisdom-entry-request', handleRequestWisdomEntry],
+  ['DELETE', '/api/products/:id/wisdom-entry-request', handleRequestWisdomEntry],
   ['GET', '/api/wisdom-entry-requests', handleGetWisdomEntryRequests],
   ['DELETE', '/api/products/:id', handleDeleteProduct],
   ['GET', '/api/products/:id/personal-offer', handlePersonalStockOffer],

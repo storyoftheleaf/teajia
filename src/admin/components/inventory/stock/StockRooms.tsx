@@ -32,6 +32,10 @@ export interface RoomActions {
   recount?: (tea: Product, from: HTMLElement) => void;
   photo?: (tea: Product) => void;
   taste?: (tea: Product) => void;
+  /** Copy the address of the tea's own page in the shop (Adrian, 2026-12-22). */
+  copyLink?: (tea: Product) => void;
+  /** The writing list: the teas on it, and putting one on or taking it off (Adrian, 2026-12-22). */
+  writing?: { ids: ReadonlySet<string>; toggle: (tea: Product) => void };
   /** A count was saved to the stock ledger: put the new balance on the page. */
   counted?: (id: string, after: number, unit: 'g' | 'unit') => void;
   /** A sale of this one tea (the quick invoice, filled with it). */
@@ -253,6 +257,8 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
       { label: 'Open', hint: '↵', run: () => actions.open?.(tea) },
       { label: 'Rename', run: () => { actions.open?.(tea); showTab('details'); } },
     ];
+    if (actions.copyLink) items.splice(1, 0, { label: 'Copy link', run: () => actions.copyLink?.(tea) });
+    if (actions.writing && tea.type !== 'Teaware') items.push({ label: actions.writing.ids.has(tea.id) ? 'Take off the writing list' : 'Rewrite', run: () => actions.writing?.toggle(tea) });
     const others = groupBy === 'vendor' && actions.moveTea ? groups.filter(group => !group.items.some(item => item.id === tea.id)) : [];
     if (others.length) items.push({ label: 'Move to', items: [...others].sort((a, b) => a.label.localeCompare(b.label)).map(group => ({ label: group.label, run: () => actions.moveTea?.(tea.id, group.key) })) });
     if (actions.photo) items.push({ label: 'Photo', run: () => actions.photo?.(tea) });

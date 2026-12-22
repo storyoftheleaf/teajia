@@ -1,22 +1,59 @@
 import type { ToolModule, ToolHandler } from './registry';
-import { readWisdomEntryRequests } from '../wisdomEntryRequests';
+import { closeWisdomEntryRequests, readWisdomEntryRequests } from '../wisdomEntryRequests';
+import { consumeTicket, INVALID_TICKET, issueTicket, previewEnvelope, type TicketPayload } from './tickets';
 
-// "Write it now" on the Stock page leaves a request for a tea's About this tea
-// (its Tea Wisdom entry; Adrian, 2026-12-16: "easy to activate and write it out
-// rather than waiting forever"). The writing agents read the open ones here,
-// run /tea-wisdom for each, ship the entry, and then put the teas he asked for
-// on the shop with set_tea_visibility. His tap is his word for that tea: the
-// chain ships its entry without waiting for "push". Reads only.
+// The writing list: "Write it now" on a tea's listing part (Adrian, 2026-12-16:
+// "easy to activate and write it out rather than waiting forever") and "Rewrite"
+// on its right-click menu in Stock (2026-12-22) each leave a request here. The
+// writing agents read the open ones, run /tea-wisdom for all of them together,
+// ship the entries, put the teas he asked for on the shop with
+// set_tea_visibility, and take the finished rewrites off the list. His tap is
+// his word for that tea: the chain ships its entry without waiting for "push".
 
-const handler: ToolHandler = async (env, auth) => readWisdomEntryRequests(env, auth.accountId);
+interface FinishRewritesTicket extends TicketPayload { kind: 'finish_tea_rewrites'; productIds: string[] }
+
+const list: ToolHandler = async (env, auth) => readWisdomEntryRequests(env, auth.accountId);
+
+const finish: ToolHandler = async (env, auth, args) => {
+  if (typeof args?.confirm === 'string' && args.confirm) {
+    const ticket = await consumeTicket<FinishRewritesTicket, 'finish_tea_rewrites'>(env, args.confirm, 'finish_tea_rewrites', auth);
+    if (!ticket) return INVALID_TICKET;
+    await closeWisdomEntryRequests(env, auth.accountId, ticket.productIds);
+    return { committed: true, finished: ticket.productIds };
+  }
+  const asked = new Set(Array.isArray(args?.product_ids) ? args.product_ids.filter((id: unknown): id is string => typeof id === 'string') : []);
+  const teas = (await readWisdomEntryRequests(env, auth.accountId)).to_write.filter(row => row.rewrite && asked.has(row.product_id));
+  if (!teas.length) return { error: 'nothing_to_finish', message: 'None of these teas is waiting for a rewrite. Read wisdom_entry_requests.' };
+  const found = new Set(teas.map(row => row.product_id));
+  const token = await issueTicket<FinishRewritesTicket>(env, {
+    kind: 'finish_tea_rewrites', accountId: auth.accountId, productIds: [...found],
+  }, auth.tokenId);
+  return previewEnvelope({
+    action: 'finish_tea_rewrites',
+    read_back: `Take ${teas.map(row => row.name).join(', ')} off the writing list: rewritten and live.`,
+    not_waiting: [...asked].filter(id => !found.has(id as string)),
+  }, token);
+};
 
 export const wisdomEntryRequestTools: ToolModule = {
   area: 'Tea Wisdom entries asked for',
   defs: [{
     name: 'wisdom_entry_requests',
     scope: 'inventory:read',
-    description: 'The teas Adrian pressed "Write it now" on: to_write (no About this tea yet: run /tea-wisdom for each and ship its entry; his tap is his word to ship it) and ready_to_list (entry shipped and he asked for the tea to go on the shop once ready: put it on with set_tea_visibility). Each with product id, name, Chinese name, type and when he asked. Reads only.',
+    description: 'The writing list: teas Adrian pressed "Write it now" or "Rewrite" on. to_write: run /tea-wisdom for all of them together and ship the entries; his tap is his word to ship. rewrite: true means the tea already has its About this tea and he wants it written again; once live, take it off with finish_tea_rewrites. ready_to_list: entry shipped and he asked for the tea to go on the shop once ready: put it on with set_tea_visibility. Each with product id, name, Chinese name, type and when he asked. Reads only.',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+  }, {
+    name: 'finish_tea_rewrites',
+    scope: 'catalog:write',
+    description: 'Take teas off the writing list once their rewritten About this tea is live on the site. Only for teas wisdom_entry_requests shows with rewrite: true. Previews first; send confirm with the token to commit. Changes nothing about the tea itself.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        product_ids: { type: 'array', items: { type: 'string' }, description: 'From wisdom_entry_requests.' },
+        confirm: { type: 'string', description: 'The confirmation_token from the preview.' },
+      },
+      additionalProperties: false,
+    },
   }],
-  handlers: { wisdom_entry_requests: handler },
+  handlers: { wisdom_entry_requests: list, finish_tea_rewrites: finish },
 };
