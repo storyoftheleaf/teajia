@@ -61,6 +61,7 @@ import { UndoKey } from '../components/shared/UndoKey';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { NoMembershipGate } from './components/NoMembershipGate';
 import { shouldShowNoMembershipGate } from './membershipGate';
+const YourWordsView = lazyPreload(() => import('./components/words/YourWordsView').then((m) => ({ default: m.YourWordsView })), ViewFallback);
 const AccountSettingsView = lazyPreload(() => import('./views/AccountSettingsView').then((m) => ({ default: m.AccountSettingsView })), ViewFallback);
 const PlatformAdminView = lazyPreload(() => import('./views/PlatformAdminView').then((m) => ({ default: m.PlatformAdminView })));
 const AccessView = lazyPreload(() => import('./views/AccessView').then((m) => ({ default: m.AccessView })));
@@ -181,7 +182,7 @@ const CompassWithMode: React.FC<{ onBack: () => void }> = ({ onBack }) => {
 // Start loading a room when someone reaches for its link (routePreload.ts).
 // An idle browser can still have a busy connection loading the current room.
 const ADMIN_ROOM_PAGES: Array<[string, { preload: () => Promise<unknown> }]> = [
-  ['/admin/compass', TeaCompass], ['/admin/stock', InventoryView], ['/admin/capture', DraftsView],
+  ['/admin/compass', TeaCompass], ['/admin/stock', InventoryView], ['/admin/stock/words', YourWordsView], ['/admin/capture', DraftsView],
   ['/admin/activity', ActivityView], ['/admin/people', PeopleView], ['/admin/people/', CustomerProfilePage],
   ['/admin/sent', SentView], ['/admin/events', EventsManager], ['/admin/events/', EventDetail], ['/admin/pour', PourView],
   ['/admin/tasting-events', TastingEventsList], ['/admin/venues', VenueManager], ['/admin/magazine', MagazineView],
@@ -597,6 +598,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
                   </AdminPage>
                 </ProtectedRoute>
               } />
+              <Route path="stock/words" element={<ProtectedRoute hasAccess={canManageInventory} isLoggingIn={!isLoggedIn}><AdminPage><YourWordsView key={JSON.stringify([scopeAccount, scopeUser])} /></AdminPage></ProtectedRoute>} />
               <Route path="inventory" element={<Navigate to={carryQuery("/admin/stock", location.search)} replace />} />
               <Route path="intake" element={<ProtectedRoute hasAccess={canManageInventory} isLoggingIn={!isLoggedIn}><AdminPage><IntakeWorkspace onRefresh={refetchProducts} rates={rates} /></AdminPage></ProtectedRoute>} />
               {/* Today folded into Your Table (Adrian, 2026-12-02). */}

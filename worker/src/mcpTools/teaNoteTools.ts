@@ -1,5 +1,6 @@
 import type { ToolModule, ToolHandler } from './registry';
 import { readWaitingTeaNotes, setNotesUsed } from '../teaNotes';
+import { readYourWords } from '../yourWords';
 import { consumeTicket, INVALID_TICKET, issueTicket, previewEnvelope, type TicketPayload } from './tickets';
 
 // The notes Adrian leaves on teas and has not seen used yet (2026-12-22). An
@@ -8,7 +9,14 @@ import { consumeTicket, INVALID_TICKET, issueTicket, previewEnvelope, type Ticke
 
 interface NotesUsedTicket extends TicketPayload { kind: 'mark_tea_notes_used'; userId: string; noteIds: string[] }
 
-const list: ToolHandler = async (env, auth) => {
+const list: ToolHandler = async (env, auth, args) => {
+  if (args?.all === true) {
+    const teas = await readYourWords(env, auth.accountId, auth.userId);
+    return { teas: teas.map(tea => ({
+      product_id: tea.productId, curate_tea_id: tea.sampleId, name: tea.name,
+      words: tea.pieces.map(piece => ({ note_id: piece.noteId, words: piece.text, how: piece.how, left_at: piece.at, used: !!piece.usedAt, on_shop_page: piece.onPage, practical: piece.practical === true, highlighted: piece.marks.map(mark => mark.quote) })),
+    })) };
+  }
   const teas = await readWaitingTeaNotes(env, auth.accountId, auth.userId);
   return { teas, notes: teas.reduce((sum, tea) => sum + tea.notes.length, 0) };
 };
@@ -37,8 +45,8 @@ export const teaNoteTools: ToolModule = {
   defs: [{
     name: 'list_tea_notes',
     scope: 'inventory:read',
-    description: 'The notes the signed-in person left on teas, by voice or typed, that have not gone into the tea\'s writing yet. Grouped by tea, each with its note ids, exact words and date. product_id is the tea in Stock; null means it is still a sample (use curate_tea_id). These are private words: use them as the source for that tea\'s writing, keep them in his voice, and never repeat a supplier, a cost or anything private from them. Reads only.',
-    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+    description: 'The notes the signed-in person left on teas, by voice or typed, that have not gone into the tea\'s writing yet. Grouped by tea, each with its note ids, exact words and date. product_id is the tea in Stock; null means it is still a sample (use curate_tea_id). highlighted: the parts they marked as relevant; build the writing on those first. Practical requests ("give me the numbers") are left out. all: true gives every word they ever left on teas instead, their tastings and the shop page notes included, each marked used, on_shop_page or practical. These are private words: use them as the source for that tea\'s writing, keep them in his voice, and never repeat a supplier, a cost or anything private from them. Reads only.',
+    inputSchema: { type: 'object', properties: { all: { type: 'boolean', description: 'Every word, not only the notes still waiting.' } }, additionalProperties: false },
   }, {
     name: 'mark_tea_notes_used',
     scope: 'catalog:write',

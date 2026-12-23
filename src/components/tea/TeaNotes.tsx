@@ -44,13 +44,13 @@ export function NotesWaitingMark({ teaId }: { teaId: string }) {
 }
 
 /** Whether a note's words are in the tea's writing yet; a tap changes it by hand. */
-export function NoteUse({ note }: { note: Note }) {
+export function NoteUse({ note, onChanged }: { note: Pick<Note, 'id' | 'usedAt'>; onChanged?: (used: boolean) => void }) {
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const used = !!note.usedAt;
   const change = async () => {
     setBusy(true); setFailed(false);
-    try { await setNotesUsed([note.id], !used); }
+    try { await setNotesUsed([note.id], !used); onChanged?.(!used); }
     catch { setFailed(true); }
     finally { setBusy(false); }
   };

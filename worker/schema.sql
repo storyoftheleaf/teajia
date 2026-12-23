@@ -2397,7 +2397,9 @@ CREATE TABLE IF NOT EXISTS notes (
   created_at       TEXT NOT NULL DEFAULT (datetime('now'))
 , deleted INTEGER DEFAULT 0,
   -- When its words went into the tea's writing (0199); empty while it waits.
-  used_at          TEXT);
+  used_at          TEXT,
+  -- 1 asks for something to be done, 0 is words about the tea, empty is unsorted (0200).
+  practical        INTEGER);
 
 CREATE TABLE IF NOT EXISTS personal_cellar_items (
   id                TEXT PRIMARY KEY,
@@ -4833,3 +4835,13 @@ ALTER TABLE event_attendees ADD COLUMN move_told_at TEXT;
 
 -- 0198_wisdom_rewrites.sql: a tea already written, on the writing list to be written again.
 ALTER TABLE wisdom_entry_requests ADD COLUMN rewrite INTEGER NOT NULL DEFAULT 0;
+
+-- 0200_your_words.sql: what each person highlighted in their own words about teas.
+CREATE TABLE IF NOT EXISTS word_highlights (
+  account_id TEXT NOT NULL,
+  user_id    TEXT NOT NULL,
+  piece_id   TEXT NOT NULL,
+  marks      TEXT NOT NULL,
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (account_id, user_id, piece_id)
+);
