@@ -68,6 +68,27 @@ test('a contributor story can recover after a service failure without offering t
   await expect(page.getByText(title)).toHaveCount(0);
 });
 
+test('Back from the Teaware tab restores focus to the shop link under the story', async ({ page }) => {
+  await page.goto(curatedPath);
+  const link = page.getByRole('navigation', { name: 'In the shop' })
+    .getByRole('link', { name: 'Old tea ware in the shop' });
+  await expect(link).toHaveAttribute('href', '/shop?tab=teaware');
+  await page.evaluate(() => document.fonts.ready);
+  await link.focus();
+  await link.evaluate(el => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
+  const offset = await page.evaluate(() => window.scrollY);
+  await page.keyboard.press('Enter');
+  await expect(page).toHaveURL('/shop?tab=teaware');
+  await expect(page.getByRole('tab', { name: 'Teaware', exact: true })).toHaveAttribute('aria-selected', 'true');
+  await page.goBack();
+  await expect(page).toHaveURL(curatedPath);
+  await expect(link).toBeFocused();
+  await expect(link).toBeInViewport();
+  await expect.poll(async () => Math.abs(await page.evaluate(() => window.scrollY) - offset)).toBeLessThanOrEqual(4);
+  await page.keyboard.press('Tab');
+  await expect(page.getByTestId('credit-subject').getByRole('link', { name: 'Yan Jinwen' })).toBeFocused();
+});
+
 test('article controls, bylines and oxidation figures stay inside a narrow reader', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto('/read/leaf-to-liquor');

@@ -85,7 +85,9 @@ export function useArticleReturnLink<T extends HTMLElement = HTMLDivElement>(
       link.pathname === pathname) return;
     const entry = window.history.state as HistoryEntry | null;
     if ((entry?.key ?? 'default') !== key) return;
-    const throughReaderLink = /^\/(?:people|shop\/product)\/[^/]+\/?$/.test(link.pathname) && reader.contains(link);
+    // Story credits can link to a shop tab as well as an individual tea.
+    const throughReaderLink = reader.contains(link) &&
+      (link.pathname === '/shop' || /^\/(?:people|shop\/product)\/[^/]+\/?$/.test(link.pathname));
     if (!throughReaderLink && !rememberOtherLinks) return;
     const magazineReturnLink: ReturnLink = throughReaderLink
       ? { href: link.href, occurrence: linksTo(reader, link.href).indexOf(link), keyboard: event.detail === 0,
