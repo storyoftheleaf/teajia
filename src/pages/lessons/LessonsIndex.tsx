@@ -480,7 +480,7 @@ const LessonsIndex: React.FC = () => {
           </section>
 
           {/* RIGHT: COVER RAIL (sticky) */}
-          <aside className="tj-craft-rail" style={{ position: 'sticky', top: 88, display: railCovers.length > 0 ? 'block' : 'none' }}>
+          <section aria-label={ROOM.rail} className="tj-craft-rail" style={{ position: 'sticky', top: 88, display: railCovers.length > 0 ? 'block' : 'none' }}>
             <div style={{ ...READ_ROOM_LABEL, marginBottom: 18 }}>
               {ROOM.rail}
             </div>
@@ -523,7 +523,7 @@ const LessonsIndex: React.FC = () => {
                 })}
               </div>
             </div>}
-          </aside>
+          </section>
         </div>
 
         {/* Footer is rendered globally by App.tsx for all browse pages, no

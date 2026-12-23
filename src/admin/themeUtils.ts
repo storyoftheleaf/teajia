@@ -39,7 +39,7 @@ const getDarkThemeTextColor = (type: string) => {
 // The type tints are tuned for espresso. Parchment needs dark ink, while
 // the swatch and the always-dark stock strip keep the original hue.
 export const getThemeTextColor = (type: string) =>
-  `var(--stock-kind-label, ${getDarkThemeTextColor(type)})`;
+  normalizeTeaType(type) ? `var(--stock-kind-label, ${getDarkThemeTextColor(type)})` : 'var(--tea-text-sec)';
 
 /** Stock strip surfaces and readable text have different colour needs. */
 export const getStockTypeFinish = (type: string) => {

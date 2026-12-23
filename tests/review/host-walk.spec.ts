@@ -246,7 +246,9 @@ for (const who of ['ana', 'jun'] as const) {
       await w.page.getByRole('link', { name: /^Host a table/ }).filter({ has: w.page.getByRole('heading', { name: 'Host a table' }) }).click();
       await expect(w.page.getByRole('heading', { name: 'Host a table' })).toBeVisible({ timeout: 20_000 });
       note(w, 'form', `fields on the make-a-table form: ${JSON.stringify(await formFieldsAsked(w))}`);
-      const doors = await w.page.getByRole('radio').evaluateAll(els => els.map(el => el.getAttribute('data-door')));
+      const choices = w.page.getByRole('radiogroup', { name: 'Seat options' }).getByRole('radio');
+      await expect(choices).toHaveCount(isAna ? 3 : 1);
+      const doors = await choices.evaluateAll(els => els.map(el => el.getAttribute('data-door')));
       expect(doors).toEqual(isAna ? ['request', 'link', 'open'] : ['request']);
       note(w, 'form', `doors offered: ${doors.join(', ')}`);
       firstSent = await makeTable(w, { daysAhead: 9 });

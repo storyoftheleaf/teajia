@@ -162,9 +162,11 @@ function QuickAddSheet({ setId, sourceName, sourceId, onClose }: QuickAddSheetPr
     setChineseName(undefined);
     setYear('');
     setRegion('');
+    // The submit button becomes disabled. Keep keyboard focus inside the sheet for the next tea.
+    document.getElementById(field + '-name')?.focus();
     setAddedFeedback(true);
     setTimeout(() => setAddedFeedback(false), 1200);
-  }, [name, type, year, grams, region, chineseName, setId, localVendorName, localVendorId, addSample, updateSampleSet, getSampleSet, addCompassEntry]);
+  }, [field, name, type, year, grams, region, chineseName, setId, localVendorName, localVendorId, addSample, updateSampleSet, getSampleSet, addCompassEntry]);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter') {
@@ -190,7 +192,7 @@ function QuickAddSheet({ setId, sourceName, sourceId, onClose }: QuickAddSheetPr
         transition={{ type: 'spring', damping: 25, stiffness: 300 }}
         className="flex max-h-full w-full max-w-lg flex-col bg-tea-surface rounded-t-xl lg:rounded-xl pb-nav"
         ref={dialog} role="dialog" aria-modal="true" aria-label="Add sample"
-        onKeyDown={event => { if (event.key === 'Escape' && !event.defaultPrevented) onClose(); }}
+        onKeyDown={event => { if (event.key === 'Escape' && !event.defaultPrevented) { event.stopPropagation(); onClose(); } }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -623,7 +625,7 @@ function CompassImportModal({ setId, onClose, defaultVendorId, defaultVendorName
         transition={{ type: 'spring', damping: 25, stiffness: 300 }}
         className="flex max-h-full w-full max-w-lg flex-col bg-tea-surface rounded-t-xl lg:rounded-xl p-4 pb-nav-gap"
         ref={dialog} role="dialog" aria-modal="true" aria-label="Import from Library"
-        onKeyDown={event => { if (event.key === 'Escape' && !event.defaultPrevented) onClose(); }}
+        onKeyDown={event => { if (event.key === 'Escape' && !event.defaultPrevented) { event.stopPropagation(); onClose(); } }}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-3">
@@ -1151,7 +1153,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
             >
               {bulkMode ? 'Cancel' : 'Select'}
             </button>
-            <button onClick={() => setShowQuickAdd(true)} className="pill pill-active flex items-center gap-1 text-ui-12">
+            <button onClick={event => { event.currentTarget.focus(); setShowQuickAdd(true); }} className="pill pill-active flex items-center gap-1 text-ui-12">
               <Plus size={11} />
               Add
             </button>

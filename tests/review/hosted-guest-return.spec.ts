@@ -135,7 +135,15 @@ test('the guest keeps a reflection private and controls their contribution', asy
   await page.screenshot({ path: info.outputPath('private-reflection.png') });
 
   const entry = page.getByRole('region', { name: 'Your Guest Book entry' });
-  await entry.getByRole('textbox', { name: /Note/ }).fill(contribution);
+  const guestNote = entry.getByRole('textbox', { name: /Note/ });
+  const withdraw = entry.getByRole('button', { name: 'Withdraw entry', exact: true });
+  // W1 can leave this same fixture guest's public entry pending. Begin with a new, private draft.
+  await expect(guestNote.or(withdraw)).toBeVisible();
+  if (await withdraw.isVisible()) {
+    await withdraw.click();
+    await expect(entry.getByText('Entry withdrawn.')).toBeVisible();
+  }
+  await guestNote.fill(contribution);
   await expect(entry.getByRole('checkbox', { name: /public recap/ })).not.toBeChecked();
   await entry.getByRole('button', { name: 'Send to the host', exact: true }).click();
   await expect(entry.getByText(contribution)).toBeVisible();

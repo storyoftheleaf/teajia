@@ -132,7 +132,7 @@ function OpenFavouritesPage() {
   const busy = (kind: Kind, id: string) => takeOff.isPending && takeOff.variables?.kind === kind && takeOff.variables.id === id;
 
   return (
-    <main data-testid="favourites-page" className="page-bleed min-h-screen bg-tea-bg pb-nav-gap-lg">
+    <div data-testid="favourites-page" className="page-bleed min-h-screen bg-tea-bg pb-nav-gap-lg">
       <div className="page-column">
         <PageTop back title="Kept teas" line="Only you can see these." />
 
@@ -150,8 +150,8 @@ function OpenFavouritesPage() {
         {empty && (
           <div data-testid="favourites-onward">
             <p className={`${TYPOGRAPHY_CLASSES.body} mt-8 text-tea-text-sec`}>
-              Keep an article from <Link to="/read" className="text-tea-gold hover:text-tea-gold-lt">Read</Link>,
-              or a tea from <Link to="/shop" className="text-tea-gold hover:text-tea-gold-lt">the shop</Link>.
+              Keep an article from <Link to="/read" className="text-tea-gold underline hover:text-tea-gold-lt">Read</Link>,
+              or a tea from <Link to="/shop" className="text-tea-gold underline hover:text-tea-gold-lt">the shop</Link>.
             </p>
             <WhatThereIs rooms={1} />
           </div>
@@ -194,6 +194,6 @@ function OpenFavouritesPage() {
           </Section>
         )}
       </div>
-    </main>
+    </div>
   );
 }

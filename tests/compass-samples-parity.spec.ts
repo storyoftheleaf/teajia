@@ -39,6 +39,7 @@ test.describe('Sample workflows remain reachable outside the capture method row'
     if (isMobile) await submit.tap();
     else await submit.click();
     await expect(sheet.getByLabel(/Tea Name/)).toHaveValue('');
+    await expect(sheet.getByLabel(/Tea Name/)).toBeFocused();
     await page.keyboard.press('Escape');
     await expect(sheet).toBeHidden();
     await expect(add).toBeFocused();

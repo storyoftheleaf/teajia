@@ -283,8 +283,11 @@ test.describe('the owner walk', () => {
       const asks = section.getByRole('listitem', { name: /asks to use \$/ });
       const n = await asks.count();
       console.log('CREDIT REQUESTS HELD:', n);
-      if (n >= 1) await asks.first().getByRole('button', { name: 'Approve' }).click();
-      if (n >= 2) await section.getByRole('listitem', { name: /asks to use \$/ }).first().getByRole('button', { name: 'Decline' }).click();
+      expect(n).toBeGreaterThanOrEqual(2);
+      await asks.first().getByRole('button', { name: 'Approve' }).click();
+      await expect(asks).toHaveCount(n - 1);
+      await asks.first().getByRole('button', { name: 'Decline' }).click();
+      await expect(asks).toHaveCount(n - 2);
     }, info);
   });
 
