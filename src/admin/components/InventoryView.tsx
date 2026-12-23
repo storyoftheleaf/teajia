@@ -807,6 +807,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   const [curateSampleCount, setCurateSampleCount] = useState(0);
   const setPhoneGroupBy = (by: PhoneGroupBy) => { setPhoneGroupByState(by); writePhoneGroupBy(by); };
 
+  // An open tea or step takes a wide side bar, so On the way gives up two columns to it.
+  const besideWay = !!way.rail || !!panelProduct;
   const splitViewCols = useMemo(() => {
     const narrow = winWidth < 1280;
     const essential = inventoryCategory === 'teaware'
@@ -841,7 +843,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   };
 
   const renderCols = useMemo<ColDef[]>(() => {
-    if (way.on) return WAY_COLUMNS.filter(c => winWidth >= 1280 || (c.key !== 'wayCostPerGram' && c.key !== 'type')) as unknown as ColDef[];
+    if (way.on) return WAY_COLUMNS.filter(c => (winWidth >= 1280 && !besideWay) || (c.key !== 'wayCostPerGram' && c.key !== 'type')) as unknown as ColDef[];
     if (isMobile && splitView) return splitViewCols;
     if (isMobile && unifiedLayout && inventoryCategory === 'tea' && filterType === 'All') {
       const byKey = new Map<string, ColDef>(visibleCols.map(c => [c.key, c]));
@@ -871,7 +873,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     // Private teas are never sold, so a Retail column says nothing there (Adrian, 2026-12-18).
     const placeCols = stockPlace === 'private' ? visibleCols.filter(c => c.key !== 'pricePerGramUSD') : visibleCols;
     return photoBesideName(yearUnderName(rooms.rail ? colsBesideRail(placeCols, winWidth, (inventoryGroupBy || 'vendor') === 'vendor') : placeCols, isEditMode), !isMobile && !isEditMode);
-  }, [way.on, isMobile, splitView, splitViewCols, visibleCols, unifiedLayout, inventoryCategory, filterType, rooms.rail !== null, winWidth, inventoryGroupBy, isEditMode, stockPlace]);
+  }, [way.on, besideWay, isMobile, splitView, splitViewCols, visibleCols, unifiedLayout, inventoryCategory, filterType, rooms.rail !== null, winWidth, inventoryGroupBy, isEditMode, stockPlace]);
   const renderSplitCols = useMemo(() => filterType === 'Samples'
     ? splitViewCols.map(col => col.key === 'stockGrams' ? { ...col, label: 'Quote' }
       : col.key === 'pricePerGramUSD' ? { ...col, label: 'Cost/g' } : col)

@@ -83,7 +83,7 @@ test('a tea sold by the cake turns grams into cakes and stays with the teas', as
 
 test('it arrived: fix a weight, untick what did not come, one tap', async ({ page }) => {
   const arrived = await openWay(page);
-  await page.getByRole('button', { name: 'It arrived', exact: true }).filter({ visible: true }).first().click();
+  await page.getByRole('button', { name: 'All arrived', exact: true }).filter({ visible: true }).first().click();
   await expect(page).toHaveURL(/way=came/);
   const panel = page.getByTestId('way-arrival');
   await expect(panel.getByRole('checkbox')).toHaveCount(2);
@@ -102,12 +102,12 @@ test('it arrived: fix a weight, untick what did not come, one tap', async ({ pag
   await expect(page.getByText('Peony', { exact: true }).filter({ visible: true }).first()).toBeVisible();
 });
 
-test('teas still to order leave It arrived in reach, and cards elsewhere leave this tab a sheet', async ({ page }) => {
+test('teas still to order leave All arrived in reach, and cards elsewhere leave this tab a sheet', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('teajia-stock-layout', 'cards'));
   await openWay(page, [{ id: 'want', name: 'Silver Tips', category: 'tea', status: 'want', decision: 'selected', vendorName: 'Huang Wei' }]);
   await expect(page.locator('.tea-wide-grid')).toHaveCount(0);
   await expect(page.getByRole('button', { name: 'Place the order', exact: true }).filter({ visible: true })).toHaveCount(1);
-  await expect(page.getByRole('button', { name: 'It arrived', exact: true }).filter({ visible: true })).toHaveCount(2);
+  await expect(page.getByRole('button', { name: 'All arrived', exact: true }).filter({ visible: true })).toHaveCount(2);
   // On a phone the choice of layout sits in the View options sheet.
   if (page.viewportSize()!.width < 768) await page.getByRole('button', { name: /view options/i }).filter({ visible: true }).click();
   await expect(page.getByRole('button', { name: 'Cards', exact: true }).filter({ visible: true })).toHaveCount(0);
@@ -128,4 +128,47 @@ test('a tea let go on the Tea chest tab has arrived', async ({ page }) => {
   await openWay(page);
   await page.locator('tr[data-product-id]').filter({ hasText: 'Peony' }).dragTo(page.getByTestId('stock-path-words').getByRole('button', { name: /^(Private|Tea chest)/ }));
   await expect(page.getByTestId('way-arrival').getByRole('checkbox', { name: /Peony/ })).toBeChecked();
+});
+
+test('one tap on a tea says it arrived', async ({ page }) => {
+  await openWay(page);
+  await page.getByRole('button', { name: 'Peony arrived' }).filter({ visible: true }).click();
+  await expect(page.getByTestId('way-arrival').getByRole('checkbox', { name: /Peony/ })).toBeChecked();
+});
+
+test('a tea comes off: what was ordered asks first, what was not does not', async ({ page }) => {
+  const turnedDown: string[] = [];
+  await openWay(page, [{ id: 'want', name: 'Silver Tips', category: 'tea', status: 'want', decision: 'selected', vendorName: 'Huang Wei' }]);
+  await page.route('**/api/curate/receipt-proposals/*/reject', route => { turnedDown.push(route.request().url()); return route.fulfill({ json: {} }); });
+  await page.getByRole('button', { name: 'Take Silver Tips off' }).filter({ visible: true }).click();
+  await expect(page.getByText('Silver Tips', { exact: true }).filter({ visible: true })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Take Peony off' }).filter({ visible: true }).click();
+  await page.getByRole('button', { name: 'Keep', exact: true }).click();
+  expect(turnedDown).toHaveLength(0);
+  await page.getByRole('button', { name: 'Take Peony off' }).filter({ visible: true }).click();
+  await page.getByRole('button', { name: 'Take off', exact: true }).click();
+  await expect.poll(() => turnedDown.length).toBe(1);
+  expect(turnedDown[0]).toContain('/b/reject');
+});
+
+test('a tea on the shelf is put on the way, already shipped', async ({ page }) => {
+  await openWay(page);
+  const orders: Array<Record<string, any>> = [];
+  await page.route('**/api/purchase-orders', route => {
+    if (route.request().method() !== 'POST') return route.fallback();
+    orders.push(route.request().postDataJSON());
+    return route.fulfill({ status: 201, json: { id: 'new' } });
+  });
+  await page.getByRole('button', { name: 'Put on the way' }).filter({ visible: true }).first().click();
+  await expect(page).toHaveURL(/way=add/);
+  const panel = page.getByTestId('way-add');
+  await panel.locator('li button').first().click();
+  await expect(panel.getByRole('button', { name: 'Put on the way' })).toBeDisabled();
+  await panel.getByLabel(/is coming$/).fill('300');
+  await panel.getByRole('button', { name: 'Shipped' }).click();
+  await panel.getByRole('button', { name: 'Put on the way' }).click();
+  await expect(panel).toHaveCount(0);
+  expect(orders).toHaveLength(1);
+  expect(orders[0].status).toBe('shipped');
+  expect(JSON.parse(orders[0].items_json)[0]).toMatchObject({ quantity: 300, quantity_grams: 300, unit: 'g' });
 });

@@ -1,13 +1,14 @@
 import type { QueryClient } from '@tanstack/react-query';
 import { SHOP_ORDERS_KEY } from '../../../components/curate/shopOrders';
-import { addTeaToDraftOrder } from '../../../components/curate/orderBuy';
+import { addTeaToDraftOrder, releaseTeaFromOrder } from '../../../components/curate/orderBuy';
 import { addToNextOrder, takeOffNextOrder } from '../../../components/curate/nextOrder';
 import { AGENT_KEYS } from '../../../components/curate/AgentInbox';
 import { api } from '../../../lib/api';
 import { LIBRARY_RECEIPTS_KEY } from '../../../lib/libraryPurchaseState';
 import { refreshCommerceQueries } from '../../../lib/refreshCommerce';
 import { useTeaCompassStore } from '../../../lib/teaCompassStore';
-import type { WayPart, WayStep } from './onTheWay';
+import { NO_SUPPLIER, type WayPart, type WayStep } from './onTheWay';
+import type { WayChoice } from './stock/WayAdd';
 
 // What a tap in Stock's On the way tab does. Each one goes through the door the
 // record already has: the order, its receipt line, or the arrival.
@@ -77,4 +78,38 @@ export function sayHowMuch(part: WayPart, amount: number | null): void {
 /** Wanted teas join their supplier's draft order, ready for the basket. */
 export function readyTheOrder(parts: readonly WayPart[]): void {
   for (const part of parts) if (part.kind === 'want' && part.entryId) addTeaToDraftOrder(part.entryId);
+}
+
+/** It is not coming, or no longer wanted. A tea to order goes back to Samples; what is still
+ *  due on an order is cancelled there, and a purchase noted in Curate is turned down. */
+export async function takeOffTheWay(parts: readonly WayPart[]): Promise<void> {
+  for (const part of parts) {
+    if (part.kind === 'line') await api.inventoryReceipts.cancelRemaining(part.id);
+    for (const id of part.kind === 'arrival' ? [part.id] : part.covers) await api.compass.rejectReceiptProposal(id);
+    if (!part.entryId) continue;
+    if (part.kind === 'draft') takeOffNextOrder(part.entryId);
+    releaseTeaFromOrder(part.entryId);
+    const { getEntry, updateEntry } = useTeaCompassStore.getState();
+    if (['want', 'incoming'].includes(getEntry(part.entryId)?.status ?? '')) updateEntry(part.entryId, { status: 'noted' });
+  }
+}
+
+/** A tea bought outside Next order. One Curate knows is noted there, as Curate's own Bought
+ *  does; a tea only the shelf knows becomes an order of one line. `tap` is the same for a retry. */
+export async function putOnTheWay({ product, entryId, name, vendor, ware }: WayChoice, quantity: number, step: Exclude<WayStep, 'next'>, tap: string): Promise<void> {
+  const unit = ware ? 'unit' as const : 'g' as const;
+  if (entryId) {
+    const noted = await api.compass.proposeReceipt(entryId, {
+      purpose: product?.inventoryPurpose === 'personal' ? 'personal' : 'working', quantity, unit, acquisition_kind: 'purchase', idempotency_key: `way:${tap}`, product_name: name,
+      ...(product ? { product_id: product.id, product_type: product.type } : {}),
+    });
+    if (step === 'shipped') await api.onTheWay.setArrival(noted.id, { step: 'in_transit' });
+    if (!product) useTeaCompassStore.getState().updateEntry(entryId, { status: 'incoming' });
+    return;
+  }
+  if (!product) return;
+  await api.purchaseOrders.create({
+    vendor_name: vendor || NO_SUPPLIER, vendor_id: product.vendorId ?? undefined, status: step, idempotency_key: `way:${tap}`,
+    items_json: JSON.stringify([{ product_id: product.id, product_name: name, quantity, unit, ...(ware ? {} : { quantity_grams: quantity }) }]),
+  });
 }

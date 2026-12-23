@@ -25,7 +25,7 @@ export function WayPhoneList({ products, cell, mark, head, onOpen, onSupplier }:
       const top = head(key);
       const name = key === NO_SUPPLIER ? 'Unknown supplier' : key;
       return <section key={key} aria-label={name}>
-        <div className="pl-2"><SupplierLine plain name={name} onToggle={() => onSupplier(key)} meta={top?.summary[0]} actions={top?.action} /></div>
+        <div className="px-2"><SupplierLine plain name={name} onToggle={() => onSupplier(key)} meta={top?.summary[0]} actions={top?.action} /></div>
         <ul>{teas.map(product => {
           const { way } = product as WayProduct;
           const facts: ReactNode[] = [cell('wayOrdered', product)?.content, way && costWords(way.parts), mark(product)].filter(Boolean);
@@ -35,7 +35,7 @@ export function WayPhoneList({ products, cell, mark, head, onOpen, onSupplier }:
               <span className="flex flex-wrap gap-x-3 text-ui-12 text-tea-text-sec">{facts.map((fact, index) => <span key={index}>{fact}</span>)}</span>
             </button>
             <span className="flex shrink-0 flex-col items-end text-ui-13 text-tea-text-sec">
-              {way?.step === 'next' && way.parts[0]?.entryId ? <WayAmountField row={way} /> : <>
+              {way?.step === 'next' && way.parts[0]?.entryId ? <span className="way-phone-next"><WayAmountField row={way} />{cell('wayStep', product)?.content}</span> : <>
                 <span className="num text-tea-text">{way ? amountWords(way.parts) : cell('wayAmount', product)?.content}</span>
                 {cell('wayStep', product)?.content}
               </>}
