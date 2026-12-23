@@ -1,0 +1,12 @@
+{
+  "id": "bingdao",
+  "name": "Bingdao",
+  "country": "China",
+  "province": "Yunnan",
+  "altitude": null,
+  "climate": null,
+  "description": "Village in Mengku Township, Shuangjiang County, Lincang, known for old large leaf tea trees and raw pu’er. The name covers an administrative village of five hamlets as well as the old village, Laozhai.",
+  "holding": "regions",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

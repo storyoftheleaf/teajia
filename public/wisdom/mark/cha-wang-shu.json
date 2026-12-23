@@ -1,0 +1,19 @@
+{
+  "id": "cha-wang-shu",
+  "name": "Tea King Tree",
+  "chineseName": "茶王树",
+  "altNames": [
+    "Cha Wang Shu",
+    "Chawangshu",
+    "King Tea Tree",
+    "Tea-King Tree",
+    "茶王樹",
+    "茶树王",
+    "茶樹王"
+  ],
+  "appliesToTypes": [],
+  "description": "A word about the plant: the one tree a village or tea mountain names as king of its tea trees, usually its biggest or oldest. Also used for the garden around such a tree.",
+  "holding": "marks",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

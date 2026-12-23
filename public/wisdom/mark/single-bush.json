@@ -1,0 +1,17 @@
+{
+  "id": "single-bush",
+  "name": "Single bush",
+  "chineseName": "单株",
+  "altNames": [
+    "Dan Zhu",
+    "Danzhu",
+    "Single Bush",
+    "Single Plant",
+    "單株"
+  ],
+  "appliesToTypes": [],
+  "description": "A word about the plant: leaf of one bush picked and made on its own. Seen on Phoenix Dancong.",
+  "holding": "marks",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}
