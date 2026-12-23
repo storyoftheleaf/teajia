@@ -1,3 +1,4 @@
+import { teaDropTarget } from './teaDrag';
 import '../../../../styles/manage-rooms.css';
 import { useCallback, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Button } from '../../../../components/shared/Button';
@@ -65,7 +66,9 @@ export function inStockPlace(product: Product, place: StockPlaceFilter | null): 
  *  tab is a step in the address (?view=samples); `leave` drops a remembered
  *  Samples view that the address does not name. */
 export type StockSamplesTab = { on: boolean; count?: number; leave: () => void };
-export function StockPlaceSwitch({ placement, products, allLabel = 'All teas', samples }: { placement: 'line' | 'path' | 'tabs'; products?: readonly Product[]; allLabel?: string; samples?: StockSamplesTab }) {
+export function StockPlaceSwitch({ placement, products, allLabel = 'All teas', samples, way }: { placement: 'line' | 'path' | 'tabs'; products?: readonly Product[]; allLabel?: string; samples?: StockSamplesTab;
+  /** The On the way tab: a step like Samples (?view=way). A tea dropped on Private while it is open has arrived. */
+  way?: { on: boolean; count?: number; arrived: (productId: string) => void } }) {
   const [params, setParams] = useSearchParams();
   const value = readStockPlace(params);
   const path = placement === 'path';
@@ -75,26 +78,27 @@ export function StockPlaceSwitch({ placement, products, allLabel = 'All teas', s
   // One write each time: a second setParams in the same tick would be built on
   // the old address and undo the first.
   const choose = (place: StockPlaceFilter | null) => {
-    if (samples?.on) {
-      samples.leave();
-      setParams(current => withParam(withParam(current, 'view', null), 'place', place));
+    if (samples?.on || way?.on) {
+      samples?.leave();
+      setParams(current => withParam(withParam(withParam(withParam(current, 'view', null), 'step', null), 'way', null), 'place', place));
     } else setParams(current => withParam(current.get('view') === 'write' ? withParam(current, 'view', null) : current, 'place', place), { replace: true }); // history: refine
   };
-  const openSamples = () => {
-    if (!samples?.on) setParams(current => withParam(withParam(withParam(current, 'view', 'samples'), 'triage', null), 'place', null));
-  };
+  const openView = (view: 'samples' | 'way') => setParams(current => ['triage', 'place', 'step', 'way'].reduce((next, key) => withParam(next, key, null), withParam(current, 'view', view)));
+  const openSamples = () => { if (!samples?.on) openView('samples'); };
   const words = STOCK_PLACES.map(option => {
-    const on = value === option.value && !samples?.on;
+    const on = value === option.value && !samples?.on && !way?.on;
     return <Button key={option.value} variant="plain" type="button" aria-pressed={on} className={path ? 'stock-path-word' : tabs ? 'stock-tab' : undefined}
+      {...(way?.on && option.value === 'private' ? teaDropTarget(way.arrived) : {})}
       onClick={() => choose(on && !tabs ? null : option.value)}>{option.label}{count(option.value)}</Button>;
   });
   // Folder tabs on the list's top edge (Adrian, 2026-12-20): All teas first,
   // its tab joined to a square corner of the list below it.
   if (tabs) return <nav aria-label="Where teas are on their path" className="stock-tabs" data-testid="stock-path-words">
-    <Button variant="plain" type="button" aria-pressed={!value && !samples?.on} className="stock-tab" onClick={() => choose(null)}>{allLabel}{count(null)}</Button>
+    <Button variant="plain" type="button" aria-pressed={!value && !samples?.on && !way?.on} className="stock-tab" onClick={() => choose(null)}>{allLabel}{count(null)}</Button>
     {samples
       ? <Button variant="plain" type="button" aria-pressed={samples.on} className="stock-tab" onClick={openSamples}>Samples{samples.on && samples.count != null ? <span className="stock-tab-count">{samples.count}</span> : null}</Button>
-      : <Link to="/admin/compass?tab=library" className="stock-tab">Samples</Link>}{words}
+      : <Link to="/admin/compass?tab=library" className="stock-tab">Samples</Link>}
+    {way ? <Button variant="plain" type="button" aria-pressed={way.on} className="stock-tab" onClick={() => { if (!way.on) openView('way'); }}>On the way{way.on && way.count != null ? <span className="stock-tab-count">{way.count}</span> : null}</Button> : null}{words}
   </nav>;
   if (path) return <nav aria-label="Where teas are on their path" className="stock-path-words" data-testid="stock-path-words">
     <Link to="/admin/compass?tab=library" className="stock-path-word">Samples</Link>{words}
