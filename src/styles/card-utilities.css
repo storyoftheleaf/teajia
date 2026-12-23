@@ -6611,11 +6611,20 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
     margin: var(--space-4) 0 0; border: var(--border-w) solid var(--tea-keyline);
     background: rgb(var(--tea-surface-rgb) / 0.35);
   }
+  /* One line, always (Adrian, 2026-12-23: "How do we keep this only one line up there?"): the small
+     photos shrink together to fit, down to a floor, and the plus is a slim tile after them. Only past
+     the floor (many photos in a narrow window) does a second line start; nothing scrolls sideways. */
   .tea-product-strip__photos .alcove-page-lead__side { display: flex; flex-wrap: wrap; gap: 0; }
   .tea-product-strip__photos .alcove-page-lead__thumb,
   .tea-product-strip__photos .alcove-page-lead__side > .product-photo-add.btn-secondary {
-    position: relative; inline-size: var(--strip-cell); block-size: var(--strip-cell); padding: 0;
+    position: relative; padding: 0;
     border: 0; border-inline-end: var(--border-w) solid var(--tea-keyline); border-radius: 0;
+  }
+  .tea-product-strip__photos .alcove-page-lead__thumb {
+    flex: 0 1 var(--strip-cell); min-inline-size: var(--space-12); aspect-ratio: 1;
+  }
+  .tea-product-strip__photos .alcove-page-lead__side > .product-photo-add.btn-secondary {
+    flex: 0 0 calc(var(--strip-cell) / 2); align-self: stretch;
   }
   .tea-product-strip__photos .alcove-page-lead__thumb img { inline-size: 100%; block-size: 100%; object-fit: cover; border-radius: 0; }
   /* Add a photo: a square with a plus, the word kept for screen readers. */
@@ -7645,7 +7654,8 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 @media (min-width: 64rem) and (max-width: 74.99rem) {
   .tea-product-reading[data-ledger] { --ledger-w: 18rem; column-gap: var(--space-8); padding-inline: var(--space-4); }
   .tea-product-reading[data-ledger] .order-ledger { padding: var(--space-4); }
-  .tea-product-page { --folio-pad: var(--space-8); }
+  /* The title keeps a full step inside the frame (whose inset is --space-6), never a hair from it (2026-12-23). */
+  .tea-product-page { --folio-pad: var(--space-12); }
   .tea-product-layout[data-photos] .tea-plate:has(.tea-plate__han) { padding-inline-end: calc(var(--space-12) * 2); }
   .tea-plate__title { font-size: clamp(var(--fs-ui-34), 3.3vw, var(--fs-ui-48)); }
   .tea-product-reading[data-ledger] .tea-entry__part { grid-template-columns: calc(var(--space-12) * 2) minmax(0, 1fr); column-gap: var(--space-6); }
