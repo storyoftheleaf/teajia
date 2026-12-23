@@ -1,4 +1,4 @@
-import { applyFavoriteEdits, pendingFavorites } from '../../lib/favoriteEdits';
+import { pendingFavorites } from '../../lib/favoriteEdits';
 import { Button } from '../shared/Button';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
@@ -66,7 +66,7 @@ export function useInvoiceKeep({ slug, token, signedIn, kept, lines, yoursToSend
   const busy = useRef(false);
   const keep = (requestedTea?: string | null) => {
     if (!token || !signedIn || yoursToSend || busy.current) return;
-    const { activeUserId: userId, activeAccountId: accountId } = useAppStore.getState();
+    const { activeUserId: userId, activeAccountId: accountId, favoriteTeas: beforeKeep } = useAppStore.getState();
     const saveTea = () => {
       const current = useAppStore.getState();
       if (userId && current.activeUserId === userId && current.activeAccountId === accountId && requestedTea
@@ -80,9 +80,12 @@ export function useInvoiceKeep({ slug, token, signedIn, kept, lines, yoursToSend
       .then(result => {
         const current = useAppStore.getState();
         if (!userId || current.activeUserId !== userId || current.activeAccountId !== accountId) return;
-        // Every tea on the invoice joins Favourites, not only the one that was tapped.
-        const saved = [...new Set([...current.favoriteTeas, ...result.teas.map(tea => tea.product_id)])];
-        useAppStore.setState({ favoriteTeas: applyFavoriteEdits(saved, pendingFavorites({ userId, accountId })) });
+        // Keeping the invoice grants receipt access. Queue its teas through the same
+        // table-scoped save as the shop, respecting removals while the reply was in flight.
+        const handled = new Set([...beforeKeep, ...current.favoriteTeas, ...pendingFavorites({ userId, accountId }).map(edit => edit.id)]);
+        for (const tea of result.teas) {
+          if (!handled.has(tea.product_id)) current.setFavoriteTea(tea.product_id, true);
+        }
         setNotKept(result.not_kept.length ? notKeptLine(result.not_kept) : null);
         // A new account with no name took the first name on the invoice: greet them by it now.
         const person = useAppStore.getState().authUser;

@@ -13,6 +13,13 @@ test('a guest keeps the invoice tea through sign-in and a table switch without g
   await context.route('**/*', route => [REVIEW_SITE, REVIEW_API].includes(new URL(route.request().url()).origin)
     ? route.continue() : route.abort());
   await stubBrowserServices(context);
+  // Other widths share this buyer. Remove only this tea from the two fixture tables.
+  const buyer = await login(page, 'guestbuyer');
+  for (const account of ['acc_teajia_australia', 'rv-guest-table']) {
+    expect((await call(page, buyer, '/api/user/favorites/ft-tea-red', {
+      method: 'PUT', account, data: { saved: false },
+    })).status).toBe(200);
+  }
   await page.goto(invoice);
   await expect(page.getByTestId('pay-sheet-invoice')).toContainText('RV-GUEST-001');
   await page.getByRole('button', { name: `Keep ${tea}`, exact: true }).click();
@@ -30,8 +37,13 @@ test('a guest keeps the invoice tea through sign-in and a table switch without g
   await expect(page.getByRole('button', { name: `Stop keeping ${tea}`, exact: true })).toBeVisible();
   await page.screenshot({ path: info.outputPath('invoice-saved.png') });
 
-  const buyer = await login(page, 'guestbuyer');
   await expect.poll(async () => (await call(page, buyer, '/api/user/favorites')).body.favorites).toContain('ft-tea-red');
+  const [read] = await Promise.all([
+    page.waitForResponse(response => new URL(response.url()).pathname === '/api/user/favorites'),
+    page.reload(),
+  ]);
+  expect((await read.json()).favorites).toContain('ft-tea-red');
+  await expect(page.getByRole('button', { name: `Stop keeping ${tea}`, exact: true })).toBeVisible();
   const alternate = buyer.account === 'acc_teajia_australia' ? 'Fixture guest table' : 'Sandbox Australia';
   await openYourTable(page);
   await page.getByRole('button', { name: /Switch table\. Current table:/ }).click();

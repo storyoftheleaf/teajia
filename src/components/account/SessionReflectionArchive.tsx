@@ -57,7 +57,7 @@ function Archive({ userId }: { userId: string }) {
               <li key={row.attendee_id} className="py-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="h3 text-tea-text">{row.title}</h3>
-                  <Button variant="plain" type="button" onClick={() => { setEditing(row); setText(row.reflection); }}
+                  <Button variant="plain" type="button" onClick={() => { setEditing(row); setText(row.reflection); setFeedback(''); }}
                     className="tap-target text-ui-13 text-tea-text-sec">Edit reflection</Button>
                 </div>
                 <p className="mt-2 whitespace-pre-wrap break-words text-ui-14 text-tea-text">{row.reflection}</p>

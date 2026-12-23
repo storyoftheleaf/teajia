@@ -272,29 +272,30 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
         </Button>)}
       </nav>}
       <div className="stock-phone-room">
-      {!cards && <div role="group" aria-label="Sort stock" data-stock-sort className={`sticky top-0 z-sticky flex items-center bg-tea-bg ${onPhoto && !selectMode ? "pl-14" : "pl-4"} pr-3 border-b border-tea-border`}>
-        <div className={`${COLS} flex-1 relative`}>
+      {!cards && <div role="group" aria-label="Sort stock" data-stock-sort
+        className={`sticky top-0 z-sticky flex items-center bg-tea-bg ${onPhoto && !selectMode && (!rooms || railClosed) ? 'pl-14' : 'pl-4'} pr-3 border-b border-tea-border`}>
+        <div className={`${samples ? COLS : 'flex items-center gap-1'} min-w-0 flex-1`}>
           {heads.map(([key, label, align]) => {
             const on = sortKey === key;
             return (
-              <button
-                key={key}
-                type="button"
-                aria-pressed={on}
-                aria-label={`Sort by ${label}${on ? (sortDir === 'asc' ? ', ascending' : ', descending') : ''}`}
-                onClick={() => onSort?.(key)}
-                className={`h-10 whitespace-nowrap ${align === 'text-right' ? `${NUM} ` : 'text-left '}text-ui-10 uppercase tracking-[0.06em] ${on ? 'text-tea-gold' : 'text-tea-text-dim'}`}
-              >
-                {label}{on ? (sortDir === 'asc' ? ' ↑' : ' ↓') : ''}
-              </button>
+              <React.Fragment key={key}>
+                <button
+                  type="button"
+                  aria-pressed={on}
+                  aria-label={`Sort by ${label}${on ? (sortDir === 'asc' ? ', ascending' : ', descending') : ''}`}
+                  onClick={() => onSort?.(key)}
+                  className={`tap-target whitespace-nowrap ${align === 'text-right' ? 'justify-end' : 'flex-1 justify-start'} text-ui-10 uppercase ${on ? 'text-tea-gold' : 'text-tea-text-dim'}`}
+                >
+                  {label}{on ? (sortDir === 'asc' ? ' ↑' : ' ↓') : ''}
+                </button>
+                {key === 'productName' && !samples && <button
+                  type="button"
+                  onClick={() => { if (selectMode) { setEditMode(false); selectedIds.forEach(id => onToggleSelect(id)); } else { setEditMode(true); setFocusedId(null); } }}
+                  className="tap-target shrink-0 text-ui-12 text-tea-gold"
+                >{selectMode ? 'Done' : 'Select'}</button>}
+              </React.Fragment>
             );
           })}
-          {!samples && <button
-            type="button"
-            onClick={() => { if (selectMode) { setEditMode(false); selectedIds.forEach(id => onToggleSelect(id)); } else { setEditMode(true); setFocusedId(null); } }}
-            className="absolute left-[4.5rem] top-0 h-10 flex items-center text-ui-12 text-tea-gold before:absolute before:-inset-x-3 before:inset-y-0"
-            style={{ position: 'absolute' }}
-          >{selectMode ? 'Done' : 'Select'}</button>}
         </div>
       </div>}
 

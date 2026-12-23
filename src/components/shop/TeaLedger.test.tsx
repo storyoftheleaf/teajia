@@ -144,7 +144,7 @@ describe('catalogue quantity chooser', () => {
     const heading = elements(row).find(node => node.type === 'h3')!;
     expect(heading.props['aria-label']).toBe('Red tea');
     const opener = elements(heading).find(node => node.props['aria-label'] === 'View Red tea')!;
-    expect(opener.type).toBe('button');
+    expect(renderToStaticMarkup(opener)).toMatch(/^<button\b[^>]*aria-label="View Red tea"[^>]*>Red tea<\/button>$/);
     expect(opener.props).toMatchObject({ type: 'button', 'aria-current': true, 'aria-expanded': false });
     expect(elements(opener.props.children)).toEqual([]);
     expect(opener.props.children).toBe(chooserItem.name);

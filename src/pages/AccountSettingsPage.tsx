@@ -1,3 +1,5 @@
+import { Button } from '../components/shared/Button';
+import { Modal } from '../components/shared/Modal';
 import { PageTop } from '../components/shared/PageTop';
 import { authPagePath } from '../lib/authNavigation';
 import React, { useState, useEffect, useRef } from 'react';
@@ -133,6 +135,20 @@ export default function AccountSettingsPage() {
   const [deleteError, setDeleteError] = useState('');
   const [deleteLoading, setDeleteLoading] = useState(false);
 
+  const [securityEditor, setSecurityEditor] = useState<'password' | 'delete' | null>(null);
+  const passwordAction = hasPassword === false ? 'Set a password' : 'Change password';
+  const closeSecurityEditor = () => {
+    if (passwordLoading || deleteLoading) return;
+    setCurrentPassword('');
+    setNewPassword('');
+    setConfirmNewPassword('');
+    setPasswordError('');
+    setDeleteConfirmText('');
+    setDeletePassword('');
+    setDeleteError('');
+    setSecurityEditor(null);
+  };
+
   const handleEditProfile = async (e: React.FormEvent) => {
     e.preventDefault();
     setProfileError('');
@@ -210,6 +226,7 @@ export default function AccountSettingsPage() {
       setConfirmNewPassword('');
       setPasswordSaved(true);
       setPasswordWasSet(true);
+      setSecurityEditor(null);
       setTimeout(() => setPasswordSaved(false), 3000);
     } catch (err: unknown) {
       setPasswordError((err as Error)?.message || 'Failed to change password.');
@@ -263,7 +280,7 @@ export default function AccountSettingsPage() {
         <section aria-labelledby="profile-heading" className="min-w-0 room-group !border-t-0 !pt-0">
           <h2 id="profile-heading" className={TYPOGRAPHY_CLASSES.h3}>Your details</h2>
           <form onSubmit={handleEditProfile} className="mt-4 space-y-3">
-            <div className="grid grid-cols-2 gap-3 lg:grid-cols-1 xl:grid-cols-2">
+            <div className="grid grid-cols-2 items-end gap-3 lg:grid-cols-1 xl:grid-cols-2">
               <div>
                 <label htmlFor="profile-name" className={labelClass}>Name</label>
                 <input id="profile-name" disabled={profileLoading} type="text" autoComplete="name" value={editName} onChange={e => { edited('name'); setEditName(e.target.value); }} className={inputClass} required />
@@ -307,23 +324,39 @@ export default function AccountSettingsPage() {
             </dl>
             {securityQuery.isPending && <p role="status" className="mt-2 text-ui-12 text-tea-text-dim">Checking sign-in methods…</p>}
             {securityQuery.isError && <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-ui-12 text-tea-text-sec"><span>Could not check sign-in methods.</span><button type="button" className="tap-target min-h-tap text-tea-gold" onClick={() => void securityQuery.refetch()}>Try again</button></div>}
-            <details className="mt-2 border-t border-tea-border">
-              <summary className="min-h-tap cursor-pointer py-3 text-ui-13 text-tea-text hover:text-tea-gold focus-visible:outline-tea-gold">{hasPassword === false ? 'Set a password' : 'Change password'}</summary>
-              <form onSubmit={handleChangePassword} className="space-y-3 pb-1">
+            <div className="mt-2 flex flex-wrap items-center gap-2">
+              <Button type="button" variant="secondary" className="btn-words" aria-haspopup="dialog"
+                onClick={() => setSecurityEditor('password')} disabled={hasPassword === null}>{passwordAction}</Button>
+              <p role="status" className="text-ui-12 text-tea-text-sec">{passwordSaved ? 'Password saved.' : ''}</p>
+            </div>
+            <Modal isOpen={securityEditor === 'password'} title={passwordAction} onClose={closeSecurityEditor}
+              hideClose={passwordLoading} clearBottomNav>
+              <form onSubmit={handleChangePassword} className="space-y-3 p-4">
                 <p className="text-ui-12 text-tea-text-dim">{hasPassword === false ? 'Add a password to sign in with your email as well.' : PASSWORD_HINT}</p>
                 {hasPassword !== false && <div><label htmlFor="current-password" className={labelClass}>Current password</label><input id="current-password" type="password" autoComplete="current-password" value={currentPassword} onChange={e => setCurrentPassword(e.target.value)} className={inputClass} required /></div>}
                 <div><label htmlFor="new-password" className={labelClass}>New password</label><input id="new-password" type="password" autoComplete="new-password" minLength={PASSWORD_MIN_LENGTH} value={newPassword} onChange={e => setNewPassword(e.target.value)} className={inputClass} required /></div>
                 <div><label htmlFor="confirm-password" className={labelClass}>Confirm new password</label><input id="confirm-password" type="password" autoComplete="new-password" value={confirmNewPassword} onChange={e => setConfirmNewPassword(e.target.value)} className={inputClass} required /></div>
                 <FormError error={passwordError} />
-                <div className="flex flex-wrap items-center justify-between gap-2"><p role="status" className="text-ui-12 text-tea-text-sec">{passwordSaved ? 'Password saved.' : hasPassword === null ? 'Check your sign-in methods before continuing.' : ''}</p><PrimarySubmit label={hasPassword === false ? 'Set password' : 'Update password'} loading={passwordLoading} disabled={hasPassword === null} /></div>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <Button type="button" variant="quiet" onClick={closeSecurityEditor} disabled={passwordLoading}>Cancel</Button>
+                  <Button type="submit" size="sm" className="btn-words" loading={passwordLoading} disabled={hasPassword === null}>
+                    {hasPassword === false ? 'Set password' : 'Update password'}
+                  </Button>
+                </div>
               </form>
-            </details>
+            </Modal>
           </section>
 
           <section aria-labelledby="appearance-heading" className="room-group">
             <h2 id="appearance-heading" className={TYPOGRAPHY_CLASSES.h3}>Appearance</h2>
-            <div role="radiogroup" aria-label="Theme" className="mt-3 grid grid-cols-2 gap-2 rounded-md border border-tea-border p-1">
-              {(['light', 'dark'] as const).map(option => <button key={option} type="button" role="radio" aria-checked={theme === option} onClick={e => { if (theme !== option) toggleTheme(e); }} className="btn-chip">
+            <div role="radiogroup" aria-label="Theme" className="mt-3 grid grid-cols-2 gap-2 rounded-md border border-tea-border p-1"
+              onKeyDown={event => {
+                if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) return;
+                event.preventDefault();
+                event.currentTarget.querySelector<HTMLButtonElement>('[aria-checked="false"]')?.focus();
+                toggleTheme();
+              }}>
+              {(['light', 'dark'] as const).map(option => <button key={option} type="button" role="radio" tabIndex={theme === option ? 0 : -1} aria-checked={theme === option} onClick={e => { if (theme !== option) toggleTheme(e); }} className="btn-chip">
                 {option === 'light' ? <Icons.Sun className="h-4 w-4" /> : <Icons.Moon className="h-4 w-4" />}{option === 'light' ? 'Light' : 'Dark'}
               </button>)}
             </div>
@@ -336,17 +369,24 @@ export default function AccountSettingsPage() {
 
       {showsYourPage && <YourPage />}
 
-      <details className="mt-12 border-t border-tea-border">
-        <summary className="min-h-tap cursor-pointer py-3 text-ui-13 text-tea-text-dim hover:text-tea-text focus-visible:outline-tea-gold">Delete account</summary>
-        <form onSubmit={handleDeleteAccount} className="max-w-md space-y-3 pb-4">
+      <div className="mt-6 border-t border-tea-border pt-2">
+        <Button type="button" variant="quiet" aria-haspopup="dialog" onClick={() => setSecurityEditor('delete')}>Delete account</Button>
+      </div>
+      <Modal isOpen={securityEditor === 'delete'} title="Delete account" onClose={closeSecurityEditor}
+        disableBackdropClose hideClose={deleteLoading} clearBottomNav>
+        <form onSubmit={handleDeleteAccount} className="space-y-3 p-4">
           <p className="text-ui-13 text-tea-text-sec">Permanently remove your profile, order history and tasting journal.{anyoneHostsOpen() && ' Any seat you hold at a table still to come is given up, and the next guest waiting is offered it.'} This cannot be undone.</p>
           {hasPassword === false && <p className="text-ui-12 text-tea-text-sec">A password is required to delete your account. Set one in Sign-in &amp; security first.</p>}
           <div><label htmlFor="delete-confirm" className={labelClass}>Type DELETE to confirm</label><input id="delete-confirm" type="text" value={deleteConfirmText} onChange={e => setDeleteConfirmText(e.target.value)} className={inputClass} autoComplete="off" /></div>
           <div><label htmlFor="delete-password" className={labelClass}>Your password</label><input id="delete-password" type="password" autoComplete="current-password" value={deletePassword} onChange={e => setDeletePassword(e.target.value)} className={inputClass} required /></div>
           <FormError error={deleteError} />
-          <button type="submit" disabled={deleteLoading || deleteConfirmText !== 'DELETE' || hasPassword !== true} className="btn-secondary">{deleteLoading && <Loader2 size={14} className="animate-spin" />}Permanently delete account</button>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <Button type="button" variant="quiet" onClick={closeSecurityEditor} disabled={deleteLoading}>Cancel</Button>
+            <Button type="submit" variant="danger" size="sm" className="btn-words ml-auto" loading={deleteLoading}
+              disabled={deleteConfirmText !== 'DELETE' || !deletePassword || hasPassword !== true}>Permanently delete account</Button>
+          </div>
         </form>
-      </details>
+      </Modal>
       </>
       )}
     </div>

@@ -1,4 +1,6 @@
 import { useEffect } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
+import { MY_FAVOURITES_KEY } from '../lib/favouritesTypes';
 import { api, AUTH_TOKEN_CHANGED_EVENT, AUTH_TOKEN_STORAGE_KEY, getTokenClaims } from '../lib/api';
 import { acknowledgeFavorite, applyFavoriteEdits, FAVORITE_REMOVED_EVENT, favoriteRemovedFromKey, pendingFavorites, type FavoriteScope } from '../lib/favoriteEdits';
 import { useAppStore } from '../lib/store';
@@ -15,15 +17,19 @@ function sameScope(left: FavoriteScope | null, right: FavoriteScope | null): boo
 }
 
 export function useFavoritesSync(isAuthenticated: boolean) {
+  const queryClient = useQueryClient();
   useEffect(() => {
     if (!isAuthenticated) return;
 
+    const refreshList = () => {
+      void queryClient.invalidateQueries({ queryKey: MY_FAVOURITES_KEY, exact: true });
+    };
     let scopedSync: ReturnType<typeof syncFavorites> | undefined;
     function reconcile() {
       const scope = currentScope();
       if (sameScope(scopedSync?.scope ?? null, scope)) return;
       scopedSync?.stop();
-      scopedSync = scope ? syncFavorites(scope) : undefined;
+      scopedSync = scope ? syncFavorites(scope, refreshList) : undefined;
     }
 
     const unsubscribe = useAppStore.subscribe((next, previous) => {
@@ -32,7 +38,7 @@ export function useFavoritesSync(isAuthenticated: boolean) {
     });
     const refresh = () => scopedSync?.refresh();
     const onVisibility = () => { if (document.visibilityState === 'visible') refresh(); };
-    const onRemoval = (key: string | null) => {
+    const onRemoval = (key: string | null, fromAnotherTab = false) => {
       if (!scopedSync) return;
       const { scope } = scopedSync;
       const id = favoriteRemovedFromKey(key, scope.userId);
@@ -40,12 +46,13 @@ export function useFavoritesSync(isAuthenticated: boolean) {
       if (!pendingFavorites(scope).some(edit => edit.id === id && edit.saved)) {
         useAppStore.setState(state => ({ favoriteTeas: state.favoriteTeas.filter(favorite => favorite !== id) }));
       }
+      if (fromAnotherTab) refreshList();
       refresh();
     };
     const onLocalRemoval = (event: Event) => onRemoval((event as CustomEvent<string>).detail);
     const onStorage = (event: StorageEvent) => {
       if (event.key === AUTH_TOKEN_STORAGE_KEY || event.key === null) reconcile();
-      else onRemoval(event.key);
+      else onRemoval(event.key, true);
     };
     window.addEventListener(AUTH_TOKEN_CHANGED_EVENT, reconcile);
     window.addEventListener(FAVORITE_REMOVED_EVENT, onLocalRemoval);
@@ -63,10 +70,10 @@ export function useFavoritesSync(isAuthenticated: boolean) {
       window.removeEventListener('online', refresh);
       document.removeEventListener('visibilitychange', onVisibility);
     };
-  }, [isAuthenticated]);
+  }, [isAuthenticated, queryClient]);
 }
 
-function syncFavorites(scope: FavoriteScope) {
+function syncFavorites(scope: FavoriteScope, refreshList: () => void) {
   const controller = new AbortController();
   const { signal } = controller;
   let wantsRead = true;
@@ -86,6 +93,7 @@ function syncFavorites(scope: FavoriteScope) {
     if (!isCurrent() || !navigator.onLine) return;
     running = true;
     let failed = false;
+    let wrote = false;
     if (wantsRead) {
       wantsRead = false;
       try {
@@ -104,12 +112,16 @@ function syncFavorites(scope: FavoriteScope) {
         const [edit] = pendingFavorites(scope);
         if (!edit) break;
         await api.favorites.set(edit.id, edit.saved, scope, signal);
+        wrote = true;
         acknowledgeFavorite(scope, edit);
       }
     } catch {
       failed = true;
     } finally {
       running = false;
+      // Your Table and Favourites share one cached list. Refresh once per
+      // batch after the worker has accepted the edits, including on retries.
+      if (wrote && isCurrent()) refreshList();
       if (failed) {
         schedule(retryDelay);
         retryDelay = Math.min(retryDelay * 2, 30_000);

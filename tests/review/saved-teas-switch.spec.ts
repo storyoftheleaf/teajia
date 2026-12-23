@@ -162,3 +162,37 @@ test('an old save from another tab cannot return a removed Favourites entry afte
   await expect(shop.getByRole('button', { name: 'Keep', exact: true }).first()).toBeVisible();
   expect((await call(page, owner, favorites)).body.favorites).toEqual([]);
 });
+
+test('Your Table shows a newly kept public tea from another shop on the next visit', async ({ page, context }) => {
+  test.skip(![SITE_SET, WORKER_SET].every(set => openSwitches(set).includes('FAVOURITES_OPEN')), 'requires Favourites open');
+  await useLocalRig(context);
+  const buyer = await signIn(page, 'guestbuyer');
+  expect(buyer.account).not.toBe(BALI);
+  const white = 'ft-tea-white';
+  const list = '/api/me/favourites';
+  expect((await call(page, buyer, list + '/shop-teas/' + white, { method: 'DELETE' })).status).toBe(200);
+
+  await page.goto('/shop/product/ft-old-tree-white?store=bali');
+  const keep = page.getByRole('button', { name: 'Keep', exact: true }).first();
+  await expect(keep).toBeVisible();
+  const initial = page.waitForResponse(response => new URL(response.url()).pathname === list);
+  await openYourTable(page);
+  expect((await (await initial).json()).shop_teas).not.toContainEqual(expect.objectContaining({ id: white }));
+  await page.getByRole('button', { name: 'Back', exact: true }).first().click();
+
+  const save = page.waitForResponse(response =>
+    new URL(response.url()).pathname === favorites + '/' + white && response.request().method() === 'PUT');
+  await keep.click();
+  expect((await save).ok()).toBe(true);
+  expect((await call(page, buyer, favorites)).body.favorites).toContain(white);
+  expect((await call(page, buyer, favorites, { account: BALI })).body.favorites).not.toContain(white);
+
+  await openYourTable(page);
+  const section = page.getByRole('region', { name: 'Teas you kept' });
+  await expect(section.getByRole('link', { name: /Old tree white, test/ })).toHaveAttribute('href', '/shop/product/ft-old-tree-white?store=bali');
+  await section.getByRole('link', { name: 'Teas you kept' }).click();
+  const remove = page.getByRole('button', { name: 'Take Old tree white, test off', exact: true });
+  await remove.click();
+  await expect(remove).toHaveCount(0);
+  expect((await call(page, buyer, favorites)).body.favorites).not.toContain(white);
+});

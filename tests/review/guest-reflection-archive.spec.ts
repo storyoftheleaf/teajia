@@ -51,6 +51,20 @@ test('a guest opens and edits their own reflection in Your sits without a shop m
   await expect(editor).toHaveCount(0);
   await expect(archive.getByText(EDITED, { exact: true })).toBeVisible();
 
+  // A cancelled edit must not leave its error attached to the saved reflection.
+  const edit = archive.getByRole('button', { name: 'Edit reflection', exact: true });
+  await edit.click();
+  await editor.fill('An unsaved draft.');
+  await page.route(/\/api\/me\/session-reflections\/[^?]+\?scope=person$/, route =>
+    route.fulfill({ status: 503, json: { error: 'Synthetic save interruption' } }), { times: 1 });
+  await save.click();
+  await expect(archive.getByRole('status')).toBeVisible();
+  await archive.getByRole('button', { name: 'Cancel', exact: true }).click();
+  await edit.click();
+  await expect(editor).toHaveValue(EDITED);
+  await expect(archive.getByRole('status')).toHaveCount(0);
+  await archive.getByRole('button', { name: 'Cancel', exact: true }).click();
+
   const other = await browser.newContext({ baseURL: REVIEW_SITE, viewport: page.viewportSize(), isMobile: true, hasTouch: true });
   try {
     const peer = await other.newPage();

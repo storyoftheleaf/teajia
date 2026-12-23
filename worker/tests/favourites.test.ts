@@ -82,6 +82,21 @@ describe('favourites', () => {
     expect(Object.keys(mine).sort()).toEqual(['articles', 'chest_teas', 'shop_teas']);
   });
 
+  it('shows a public tea kept from the buyer’s own table and follows the seller’s visibility', async () => {
+    seedIdentity(database, { userId: 'buyer', accountId: 'buyer-table' });
+    database.exec(`INSERT INTO user_favorites (user_id, account_id, item_id)
+      VALUES ('buyer', 'buyer-table', 'tea-shown'), ('buyer', 'buyer-table', 'tea-hidden')`);
+    const saved = (await favourites('buyer')).shop_teas;
+    expect(saved).toEqual([expect.objectContaining({ id: 'tea-shown', path: '/shop/product/old-tree-red?store=shop' })]);
+
+    database.exec("UPDATE accounts SET public_enabled = 0 WHERE id = 'shop'");
+    expect((await favourites('buyer')).shop_teas).toEqual([]);
+    database.exec("UPDATE accounts SET public_enabled = 1 WHERE id = 'shop'");
+    await call('DELETE', '/api/me/favourites/shop-teas/tea-shown', 'buyer');
+    expect((await favourites('buyer')).shop_teas).toEqual([]);
+    expect((await favourites('reader')).shop_teas.map(tea => tea.id)).toEqual(['tea-shown']);
+  });
+
   it('takes one shop tea off the person’s list across old and shop-scoped rows', async () => {
     database.exec(`INSERT INTO user_favorites (user_id, account_id, item_id)
       VALUES ('reader', NULL, 'tea-shown'), ('reader', 'different-shop', 'tea-shown')`);

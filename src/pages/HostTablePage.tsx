@@ -119,12 +119,16 @@ function HostingAccess() {
 function HostFoot({ record }: { record: boolean }) {
   const { user } = useAuth();
   const tables = useQuery({ queryKey: ['host-tables-last', user?.email], queryFn: () => api.tables.list(), retry: false, staleTime: 0 });
+  const history = partView(tables, data => Array.isArray(data?.tables));
   const [, setCircleStep] = useStepParam('circle');
   const circles = useQuery({ queryKey: ['host-circles', user?.email], queryFn: () => api.circles.list(), enabled: circlesOpen(), ...PART_QUERY });
   const circlesView = partView(circles);
-  const list = Array.isArray(tables.data?.tables) ? tables.data.tables.slice(0, 6) : [];
+  const list = history.state === 'ready' ? history.data.tables.slice(0, 6) : [];
   return (
     <div className="htc-foot" data-testid="host-foot">
+      {history.state === 'failed' && (
+        <LoadFailed sentence="We could not open your hosted tables just now." onRetry={history.retry} />
+      )}
       {list.length > 0 && (
         <section aria-labelledby="host-foot-tables">
           <h2 id="host-foot-tables" className="htc-foot-head">Your tables</h2>

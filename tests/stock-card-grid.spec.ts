@@ -126,3 +126,27 @@ test('Stock group filters can be activated by keyboard without toggling the supp
   await supplier.click();
   await expect(supplier).toHaveAttribute('aria-pressed', 'false');
 });
+
+test('sorting and selecting stock have separate tap targets beside the supplier list', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'Phone stock list only.');
+  await page.route('**/api/**', route => route.fulfill({ json: [] }));
+  await injectAuth(page);
+  await mockInventoryApi(page);
+  await page.route('**/api/products', route => route.fulfill({ json: MOCK_PRODUCTS.slice(0, 8) }));
+  await page.goto('/admin/stock?fold=-');
+  await expect(page.getByTestId('stock-phone-strip')).toBeVisible();
+  const bar = page.getByRole('group', { name: 'Sort stock' });
+  const select = bar.getByRole('button', { name: 'Select', exact: true });
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 640 });
+    for (const column of ['Tea', 'Stock']) {
+      const sort = bar.getByRole('button', { name: new RegExp('^Sort by ' + column) });
+      await sort.tap();
+      await expect(sort).toHaveAttribute('aria-pressed', 'true');
+      await expect(select).toBeVisible();
+    }
+    await select.tap();
+    await bar.getByRole('button', { name: 'Done', exact: true }).tap();
+    await expect(select).toBeVisible();
+  }
+});

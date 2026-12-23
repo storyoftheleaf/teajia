@@ -43,11 +43,14 @@ export async function listFavourites(db: D1Database, userId: string) {
         WHERE f.user_id = ?
         ORDER BY f.created_at DESC, a.id`
     ).bind(userId).all(),
+    // The favourite's account is the buyer's selected table, which can differ
+    // from the seller. Products have globally unique IDs. Read only this buyer's
+    // rows, then check visibility and construct the link in each product's shop.
     db.prepare(
       `SELECT p.id, ${SHOWN_TEA_NAME_SQL} AS name, p.type, p.image_url, p.slug, a.slug AS account_slug,
               MIN(uf.created_at) AS kept_at
          FROM user_favorites uf
-         JOIN products p ON p.id = uf.item_id AND (uf.account_id IS NULL OR uf.account_id = p.account_id)
+         JOIN products p ON p.id = uf.item_id
          JOIN accounts a ON a.id = p.account_id AND ${OPEN_SHOP}
         WHERE uf.user_id = ?
           AND ${SHOP_FAVOURITE_VISIBLE}

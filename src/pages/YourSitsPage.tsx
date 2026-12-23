@@ -123,7 +123,7 @@ export default function YourSitsPage() {
             <ul className="m-0 list-none p-0">
               {impressions.map((imp, i) => (
                 <li key={`${imp.eventTitle}-${imp.teaName}-${i}`} className="border-b border-tea-border py-4">
-                  <p className={`${TYPOGRAPHY_CLASSES.subtitle} m-0`}>“{imp.text}”</p>
+                  <p className={`${TYPOGRAPHY_CLASSES.subtitle} m-0 whitespace-pre-wrap break-words`}>“{imp.text}”</p>
                   <p className="m-0 mt-1 flex flex-wrap gap-x-1.5 text-ui-12 text-tea-text-sec">
                     {imp.teaPath ? <Link to={imp.teaPath} className={wordLink}>{imp.teaName}</Link> : <span>{imp.teaName}</span>}
                     {imp.eventTitle && <span aria-hidden="true">·</span>}
