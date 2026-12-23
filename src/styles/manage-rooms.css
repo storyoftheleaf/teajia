@@ -1469,10 +1469,6 @@
 
 .stock-view-options { display:grid; gap:1rem; }
 
-.stock-view-select { display:block; width:100%; min-width:0; height:44px; margin-top:6px; padding:0 10px; border:1px solid var(--tea-border); border-radius:6px; background:var(--tea-surface); color:var(--tea-text); font-size: var(--fs-ui-16); }
-
-.stock-view-select:focus-visible { outline:2px solid var(--tea-gold); outline-offset:2px; }
-
 .stock-view-segments { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:6px; }
 
 .stock-view-segments button { min-height:var(--tap-min); border:1px solid var(--tea-border); border-radius:6px; background:var(--tea-surface); color:var(--tea-text-sec); font-size: var(--fs-ui-14); }
@@ -3310,7 +3306,6 @@ tr[draggable="true"]:active { cursor:grabbing; }
 .stock-path-word[aria-pressed="true"] { color:var(--tea-text); }
 .stock-path-word[aria-pressed="true"]::after { content:''; position:absolute; inset-inline:0; bottom:calc(var(--space-1) * -1.5); border-bottom:var(--border-w) solid var(--tea-gold); }
 @media (max-width:1279px) { .stock-path-words { gap:var(--space-4); } .stock-path-word { font-size:var(--fs-ui-18); } }
-.stock-rooms-rail [data-testid="stock-corpus-switch"] { margin:0 var(--space-1) var(--space-3); }
 /* Suppliers read as one box: each supplier one row about 46 tall, hairline
    between, face, name, V code, the summary to the right (Adrian, 2026-12-19,
    look A). Opening one keeps its row exactly where it was and its teas drop in
@@ -3339,8 +3334,8 @@ tr[draggable="true"]:active { cursor:grabbing; }
 .stock-rooms [data-stock-group] .stock-group-face>button>span:not(:has(img))::after { content:none; }
 .stock-rooms [data-stock-group]>.stock-group-head:hover .stock-group-face img { filter:none; }
 /* Tea | Wares: two equal halves, each word centred in its own (Adrian, 2026-12-19: "needs to be balanced"). */
-.stock-view .stock-rooms-rail [data-testid="stock-corpus-switch"] { display:grid; grid-template-columns:1fr 1fr; }
-.stock-view .stock-rooms-rail [data-testid="stock-corpus-switch"]>button { justify-content:center; text-align:center; }
+.stock-view .stock-desk-tools [data-testid="stock-corpus-switch"] { display:grid; grid-template-columns:1fr 1fr; }
+.stock-view .stock-desk-tools [data-testid="stock-corpus-switch"]>button { justify-content:center; text-align:center; }
 
 /* Stock's desktop top beside the side bar (Adrian, 2026-12-20): over the side
    bar, search with Add, Quick sale and More as icons; over the list, folder
@@ -3383,10 +3378,8 @@ tr[draggable="true"]:active { cursor:grabbing; }
    the list's own surface, so tab, filters and list read as one sheet. */
 .stock-view .stock-desk-top[data-inventory-header-row] { padding-inline:0; gap:0; }
 .stock-view .stock-list-top [data-testid="inventory-purpose-row"] { background:transparent; }
-/* The laptop filter row (Adrian, 2026-12-22): one small Show menu. */
+/* The laptop filter row under the tabs. */
 .stock-browse-bar.stock-browse-show { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-1) var(--space-6); }
-.stock-browse-show>.stock-show { display:inline-flex; align-items:center; gap:var(--space-2); }
-.stock-browse-show>.stock-show>span { position:static; font-size:var(--fs-ui-11); line-height:1; }
 .stock-desk-gap { flex:1; }
 .stock-desk-search input:focus, .stock-desk-search input:focus-visible { outline:none; box-shadow:none; }
 /* The phone sheet's two sides, the same raised word as the side bar's switch. */

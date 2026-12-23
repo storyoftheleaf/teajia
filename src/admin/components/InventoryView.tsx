@@ -24,16 +24,16 @@ import { CurateSamplesView } from './CurateSamplesView';
 import React, { useState, useMemo, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { COMMERCE_CHANGED_EVENT, refreshCommerceQueries, type CommerceChange } from '../../lib/refreshCommerce';
-import { CapturePhotoImage } from '../../components/curate/CapturePhotoImage';
 import { AnchoredMenu } from '../../components/shared/AnchoredMenu';
 import { BottomSheet } from '../../components/shared/BottomSheet';
 import { useSearchParams, useNavigate, useLocation, Link, Navigate } from 'react-router-dom';
 import {
   Loader2, Plus, Download,
-  AlertTriangle, Mic, Archive, ArrowUpDown, ArrowUp, ArrowDown, Layers, MoreHorizontal, Check, X as XIcon, Star, Sparkles, RefreshCw, ChevronDown, ChevronRight, Search, Leaf, Image as ImageIcon, History, SlidersHorizontal,
+  AlertTriangle, Mic, Archive, ArrowUpDown, ArrowUp, ArrowDown, Layers, MoreHorizontal, Check, X as XIcon, Star, RefreshCw, ChevronDown, ChevronRight, Search, Leaf, Image as ImageIcon, History, SlidersHorizontal,
   Receipt, Trash2,
 } from 'lucide-react';
 import { AdminHistoryArrows } from './AdminHistoryBar';
+import { useStepParam } from '../../hooks/useStepParam';
 import { SourceSuggestions } from './inventory/stock/SourceSuggestions';
 import { motion, AnimatePresence } from 'framer-motion';
 import Papa from 'papaparse';
@@ -58,7 +58,6 @@ import { useAppStore } from '../store';
 import { useAppStore as useCustomerAppStore } from '../../lib/store';
 import { useShallow } from 'zustand/react/shallow';
 import { fmtNum } from '../../utils/formatNumber';
-import { getThemeColor } from '../themeUtils';
 import { TastingEditorModal } from './TastingEditorModal';
 import { StockLedgerPanel } from './StockLedgerPanel';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
@@ -66,7 +65,6 @@ import { RejectedSamplesToggle, StockLayoutChoice, SupplierCode, SupplierFace, s
 import { useStockKeys, useStockUndo } from './inventory/stock/stockKeys';
 import { commandKey, isTyping, useShortcuts } from '../../lib/shortcuts';
 import { teaShortCodeOf, useSupplierCodes } from '../hooks/useTeaShortCode';
-import { TeaDetailsModal } from './TeaDetailsModal';
 import { ContentLinksEditor } from './ContentLinksEditor';
 import { useSampleStore } from '../../samples/sampleStore';
 import { createEmptySampleSet, createEmptySample } from '../../samples/types';
@@ -127,7 +125,6 @@ interface InventoryViewProps {
   isLoading: boolean;
   isError?: boolean;
   error?: Error | null;
-  onImportClick: () => void;
   onAddClick: () => void;
   onRefresh: () => void;
   onProductsChanged?: (ids: readonly string[]) => void;
@@ -161,7 +158,7 @@ function isInventoryToastType(type: string): type is 'success' | 'error' | 'info
 import { GhostInput, GhostTextarea, GhostAutocompleteInput, GhostSelect, VendorPicker, ImageManager, ProductEditPanel, CollapsibleSection, buildProductUpdatePayload } from './ProductEditPanel';
 
 export const InventoryView: React.FC<InventoryViewProps> = ({
-  products, isLoading, isError, error, onImportClick, onAddClick, onRefresh, onProductsChanged, onProductDeleted,
+  products, isLoading, isError, error, onAddClick, onRefresh, onProductsChanged, onProductDeleted,
   externalCategory = 'tea', externalSearchQuery = '',
   externalShowOptions, onOptionsToggle, onSearchQueryChange, onCategoryChange,
   activeAccountName = '', canReviewDrafts = false,
@@ -183,9 +180,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     inventoryGroupBy, setInventoryGroupBy,
     inventorySortConfig, setInventorySortConfig,
     priceMode, setPriceMode,
-    aiPromptTemplate,
     currency, setCurrency,
-    addToCart, setIsCartOpen,
   } = useAppStore(useShallow(s => ({
     inventoryColumns: s.inventoryColumns,
     toggleInventoryColumn: s.toggleInventoryColumn,
@@ -203,11 +198,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     setInventorySortConfig: s.setInventorySortConfig,
     priceMode: s.inventoryPriceMode,
     setPriceMode: s.setInventoryPriceMode,
-    aiPromptTemplate: s.aiPromptTemplate,
     currency: s.currency,
     setCurrency: s.setCurrency,
-    addToCart: s.addToCart,
-    setIsCartOpen: s.setIsCartOpen,
   })));
 
   // "Carry from network" moved to the sidebar (gated there by the Catalog
@@ -267,7 +259,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   // the menu kept saying "Samples" showed every tea under a Samples heading.
   const [selectedFilterType, setFilterType] = useState<string>(() =>
     [...savedViews, ...DEFAULT_TEA_VIEWS, ...DEFAULT_TEAWARE_VIEWS].find(view => view.id === activeViewId)?.filterType ?? 'All');
-  const filterType = draftMode ? 'Drafts' : searchParams.get('view') === 'samples' && selectedFilterType !== 'Pending' ? 'Samples' : selectedFilterType; // Samples is a step
+  const filterType = draftMode ? 'Drafts' : searchParams.get('view') === 'samples' ? 'Samples' : selectedFilterType; // Samples is a step
   // Only this side's suppliers: Tea, Wares, or the cabinet's people in the Private view.
   const vendorSuggestions = useMemo(() => supplierSuggestions(products, inventoryCategory === 'teaware' ? 'teaware' : filterType === 'Personal' ? 'cabinet' : 'tea'), [products, inventoryCategory, filterType]);
   const matchingVendorSuggestions = useMemo(() => {
@@ -280,7 +272,6 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   const setShowOptions = (v: boolean) => { setShowOptionsInternal(v); onOptionsToggle?.(v); };
   useEffect(() => { if (externalShowOptions !== undefined) setShowOptionsInternal(externalShowOptions); }, [externalShowOptions]);
   const [showAdjust, setShowAdjust] = useState(false);
-  const [glossaryMode, setGlossaryMode] = useState(false);
   const [stockLayout, chooseStockLayout] = useStockLayout();
   const [listingReviewProductId, setListingReviewProductId] = useState<string | null>(null);
   const [mobileSearchExpanded, setMobileSearchExpanded] = useState(false);
@@ -299,9 +290,6 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
-  // Reset glossary mode when switching categories
-  useEffect(() => { setGlossaryMode(false); setGlossaryLimit(48); }, [externalCategory]);
-  useEffect(() => { setPendingLimit(20); }, [filterType]);
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 767px)');
@@ -681,13 +669,11 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   // Modals
   const [qrProduct, setQrProduct] = useState<Product | null>(null);
   const [expandedCardId, setExpandedCardId] = useState<string | null>(null);
-  const [detailsProduct, setDetailsProduct] = useState<Product | null>(null);
   const [showResetConfirm, setShowResetConfirm] = useState(false);
   const [resetInput, setResetInput] = useState('');
   const [isResetting, setIsResetting] = useState(false);
   // Maintenance opens from Settings (Adrian, 2026-12-23), so it is a step in the address.
-  const showMaintenanceModal = searchParams.get('tool') === 'maintenance'; const setShowMaintenanceModal = (open: boolean) => setSearchParams(params => withParam(params, 'tool', open ? 'maintenance' : null));
-  const [showEnrichConfirm, setShowEnrichConfirm] = useState(false);
+  const [tool, setTool] = useStepParam('tool'); const showMaintenanceModal = tool === 'maintenance'; const setShowMaintenanceModal = (open: boolean) => setTool(open ? 'maintenance' : null);
   const [showVerificationResetConfirm, setShowVerificationResetConfirm] = useState(false);
   const [stockHistoryProduct, setStockHistoryProduct] = useState<{ id: string; name: string } | null>(null);
   const [stockMovement, setStockMovement] = useState<{ product: Product; trigger: HTMLElement | null; initialType?: 'recount' } | null>(null);
@@ -720,7 +706,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   // linked to its Curate record is one row, never two. Rejected samples stay
   // out unless asked for.
   const sampleAccountId = useAppStore((st) => st.activeAccountId);
-  const samplesOnTable = filterType === 'Samples' && !(isMobile && !isEditMode && !glossaryMode && stockLayout !== 'cards');
+  const samplesOnTable = filterType === 'Samples' && !(isMobile && !isEditMode && stockLayout !== 'cards');
   const curateSampleHoldings = useQuery<SampleHolding[]>({
     ...notInStockHoldingsQuery(sampleAccountId),
     enabled: filterType === 'Samples' && !!sampleAccountId,
@@ -795,30 +781,6 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   // movement; no column is removed merely to fit the viewport.
   const visibleCols = allVisibleCols;
 
-  // Initialize review drafts when switching to Pending filter or when pending products change
-  useEffect(() => {
-    if (filterType !== 'Pending') return;
-    const pending = localProducts.filter(p => p.lore && !p.showWisdom);
-    setReviewDrafts(prev => {
-      const next = { ...prev };
-      pending.forEach(p => {
-        if (!next[p.id]) {
-          next[p.id] = {
-            lore: p.lore || '',
-            terroir: p.terroir || '',
-            processingNotes: p.processingNotes || '',
-            mood: p.mood || '',
-            experience: p.experience || '',
-            tastingNotes: p.tastingNotes || [],
-            chineseName: p.chineseName || '',
-            originRegion: p.originRegion || '',
-          };
-        }
-      });
-      return next;
-    });
-  }, [filterType, localProducts]);
-
   // --- VIRTUALIZATION LOGIC (TABLE BASED) ---
   // Keep row density stable when a side panel opens. Split view may reduce the
   // visible columns, but it must not change typography, padding, or row height.
@@ -829,11 +791,11 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   const effectiveRowHeight = ROW_HEIGHT;
   const mobileHScroll = false;
   // The phone's stock list (todo/plans/stock-phone-by-supplier.md). Edit mode,
-  // the glossary cards and the Pending AI feed keep their own layouts.
-  const phoneList = isMobile && !isEditMode && !glossaryMode && filterType !== 'Pending' && !draftMode && !phoneCardStudy();
-  const cardLayout = stockLayout === 'cards' && !isEditMode && !draftMode && filterType !== 'Pending' && !glossaryMode;
+  // those keep their own layouts.
+  const phoneList = isMobile && !isEditMode && !draftMode && !phoneCardStudy();
+  const cardLayout = stockLayout === 'cards' && !isEditMode && !draftMode;
   const [phoneGroupBy, setPhoneGroupByState] = useState<PhoneGroupBy>(readPhoneGroupBy);
-  const rooms = useStockRooms(!isMobile && winWidth >= ROOMS_MIN_WIDTH && !isEditMode && !glossaryMode && filterType !== 'Pending', groupedProducts, processedProducts.length, inventoryCategory === 'teaware' ? 'All wares' : 'All teas', inventoryGroupBy || 'vendor', setInventoryGroupBy, { rename: p => renameSupplier(p), details: p => stableOpenSupplier(p), assign: items => setUnknownSupplierProducts(items), open: p => stableOpenPanel(p), recount: (p, from) => stableStockRecount(p, from), photo: p => rowEditing.editorExtras(p).onPhoto(p), taste: p => rowEditing.editorExtras(p).onTaste(p), writing: canReviewDrafts ? writing : undefined, counted: (id, after, unit) => handleMovementRecorded(id, after, unit), moveTea: (id, key) => { void moveTea(id, key); }, tea: panelProduct && (localProducts.find(p => p.id === panelProduct.id) ?? panelProduct), closeTea: () => setPanelProduct(null), share: () => setShareToNetworkOpen(true), write: (id, field, value) => handleProductUpdate(id, field, value, { throwOnError: true }), supplierCode: g => supplierCodeOf(g.label, g.items, supplierCard), supplierPhoto: g => supplierPhotoOf(g.label, g.items, supplierCard), dropSupplier: async (g, withTeas) => { try { if (withTeas) { for (const p of g.items) await api.products.delete(p.id); setLocalProducts(prev => prev.filter(p => !g.items.some(item => item.id === p.id))); } const card = supplierCard(g.label, g.items.find(p => p.vendorId)?.vendorId); if (card) await api.customers.delete(card.id); showToast(`${g.label} deleted`, 'success'); } catch (err: any) { showToast(`Delete failed: ${err.message}`, 'error'); } }, remove: p => { setDeleteTarget({ id: p.id, name: p.givenName || p.productName }); setDeleteInput(''); }, sale: p => { setSaleTeaId(p.id); setInvoiceFromInventoryOpen(true); } });
+  const rooms = useStockRooms(!isMobile && winWidth >= ROOMS_MIN_WIDTH && !isEditMode, groupedProducts, processedProducts.length, inventoryCategory === 'teaware' ? 'All wares' : 'All teas', inventoryGroupBy || 'vendor', setInventoryGroupBy, { rename: p => renameSupplier(p), details: p => stableOpenSupplier(p), assign: items => setUnknownSupplierProducts(items), open: p => stableOpenPanel(p), recount: (p, from) => stableStockRecount(p, from), photo: p => rowEditing.editorExtras(p).onPhoto(p), taste: p => rowEditing.editorExtras(p).onTaste(p), writing: canReviewDrafts ? writing : undefined, counted: (id, after, unit) => handleMovementRecorded(id, after, unit), moveTea: (id, key) => { void moveTea(id, key); }, tea: panelProduct && (localProducts.find(p => p.id === panelProduct.id) ?? panelProduct), closeTea: () => setPanelProduct(null), share: () => setShareToNetworkOpen(true), write: (id, field, value) => handleProductUpdate(id, field, value, { throwOnError: true }), supplierCode: g => supplierCodeOf(g.label, g.items, supplierCard), supplierPhoto: g => supplierPhotoOf(g.label, g.items, supplierCard), dropSupplier: async (g, withTeas) => { try { if (withTeas) { for (const p of g.items) await api.products.delete(p.id); setLocalProducts(prev => prev.filter(p => !g.items.some(item => item.id === p.id))); } const card = supplierCard(g.label, g.items.find(p => p.vendorId)?.vendorId); if (card) await api.customers.delete(card.id); showToast(`${g.label} deleted`, 'success'); } catch (err: any) { showToast(`Delete failed: ${err.message}`, 'error'); } }, remove: p => { setDeleteTarget({ id: p.id, name: p.givenName || p.productName }); setDeleteInput(''); }, sale: p => { setSaleTeaId(p.id); setInvoiceFromInventoryOpen(true); } });
   // A laptop's Stock opens with every supplier folded to one line (useStockGroupFolds).
   const [collapsedGroups, toggleCollapsedGroup, setFolds] = useStockGroupFolds(searchParams, setSearchParams, {
     foldsByDefault: !isMobile && (inventoryGroupBy || 'vendor') === 'vendor', searching: !!searchQuery?.trim() || writeMode, groups: groupedProducts,
@@ -1356,7 +1318,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     }
   }, [effectiveIncomingByProductId, effectiveInventorySummaryStatus, localProducts, setLocalProducts, setPanelDirty, showToast, refreshChangedProducts]);
   stockUndo.saves.current = { field: handleProductUpdate, pricing: handleFormPricingUpdate };
-  useStockKeys(!phoneList && !isEditMode && !glossaryMode, !!panelProduct, { search: () => setMobileSearchExpanded(true), add: onAddClick, sale: id => { setSaleTeaId(id); setInvoiceFromInventoryOpen(true); },
+  useStockKeys(!phoneList && !isEditMode, !!panelProduct, { search: () => setMobileSearchExpanded(true), add: onAddClick, sale: id => { setSaleTeaId(id); setInvoiceFromInventoryOpen(true); },
     remove: id => { const tea = localProducts.find(product => product.id === id); if (tea) { setDeleteTarget({ id, name: tea.givenName || tea.productName }); setDeleteInput(''); } } });
 
   const moveTea = useCallback((productId: string, groupKey: string) => moveTeaToSupplier({ productId, groupKey, groups: groupedProductsRef.current, teas: localProducts,
@@ -1410,73 +1372,6 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     showToast("Export generated", 'success');
   };
 
-  const [isEnriching, setIsEnriching] = useState(false);
-  const [enrichProgress, setEnrichProgress] = useState<{ current: number; total: number; currentName: string } | null>(null);
-
-  // REVIEW FEED STATE
-  const [reviewDrafts, setReviewDrafts] = useState<Record<string, any>>({});
-  const [approvingIds, setApprovingIds] = useState<Set<string>>(new Set());
-  const [regeneratingId, setRegeneratingId] = useState<string | null>(null);
-  const [pendingLimit, setPendingLimit] = useState(20);
-  const [glossaryLimit, setGlossaryLimit] = useState(48);
-
-  const handleBulkEnrich = async () => {
-    const teasToEnrich = localProducts.filter(p => !p.lore && p.type !== 'Teaware' && p.type !== 'Misc');
-    
-    if (teasToEnrich.length === 0) {
-        showToast("All teas already have wisdom.", "success");
-        return;
-    }
-
-    setIsEnriching(true);
-    setEnrichProgress({ current: 0, total: teasToEnrich.length, currentName: '' });
-    let successCount = 0;
-    let failCount = 0;
-
-    const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
-
-    try {
-        for (let i = 0; i < teasToEnrich.length; i++) {
-            const tea = teasToEnrich[i];
-            setEnrichProgress({ current: i + 1, total: teasToEnrich.length, currentName: tea.productName });
-            try {
-                const prompt = aiPromptTemplate
-                    .replace('{{productName}}', tea.productName)
-                    .replace('{{type}}', tea.type);
-
-                const data = await api.generateWisdom(prompt);
-
-                await api.products.updateByDomain(tea.id, {
-                    lore: data.lore,
-                    tasting_notes: data.tastingNotes,
-                    chinese_name: tea.chineseName || data.chineseName || '',
-                    origin_region: tea.originRegion || data.originRegion || '',
-                    processing_notes: data.processingNotes || '',
-                    terroir: data.terroir || '',
-                    mood: data.mood || '',
-                    experience: data.experience || '',
-                    is_custom_wisdom: false,
-                    show_wisdom: false,
-                });
-
-                successCount++;
-                await delay(500);
-            } catch (err) {
-                console.error(`Failed to enrich ${tea.productName}:`, err);
-                failCount++;
-            }
-        }
-    } catch (error: any) {
-        console.error("Bulk enrich error:", error);
-        showToast("Bulk enrichment failed.", "error");
-    } finally {
-        setIsEnriching(false);
-        setEnrichProgress(null);
-        onRefresh();
-        showToast(`Enrichment complete. ${successCount} succeeded, ${failCount} failed.`, successCount > 0 ? 'success' : 'error');
-    }
-  };
-
   const handleResetDatabase = async () => {
     if (resetInput !== 'delete') return;
     setIsResetting(true);
@@ -1503,119 +1398,6 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
       showToast('Verification reset, ready for a new stock check', 'success');
     } catch (err: any) {
       showToast(`Reset failed: ${err.message}`, 'error');
-    }
-  };
-
-  // --- REVIEW FEED HANDLERS ---
-
-  const handleApproveOne = async (product: Product) => {
-    setApprovingIds(prev => new Set([...prev, product.id]));
-    const draft = reviewDrafts[product.id] || {};
-    const wasEdited = (
-      (draft.lore || '') !== (product.lore || '') ||
-      (draft.terroir || '') !== (product.terroir || '') ||
-      (draft.processingNotes || '') !== (product.processingNotes || '') ||
-      (draft.mood || '') !== (product.mood || '') ||
-      (draft.experience || '') !== (product.experience || '')
-    );
-    try {
-      await api.products.updateByDomain(product.id, {
-        lore: draft.lore || product.lore,
-        terroir: draft.terroir || '',
-        processing_notes: draft.processingNotes || '',
-        mood: draft.mood || '',
-        experience: draft.experience || '',
-        tasting_notes: Array.isArray(draft.tastingNotes) ? draft.tastingNotes : product.tastingNotes,
-        show_wisdom: true,
-        is_custom_wisdom: wasEdited,
-      });
-      setLocalProducts(prev => prev.map(p => p.id === product.id ? { ...p, showWisdom: true, isCustomWisdom: wasEdited } : p));
-      setReviewDrafts(prev => { const n = { ...prev }; delete n[product.id]; return n; });
-    } catch (err: any) {
-      showToast(`Approve failed: ${err.message}`, 'error');
-    } finally {
-      setApprovingIds(prev => { const n = new Set(prev); n.delete(product.id); return n; });
-    }
-  };
-
-  const handleApproveAll = async () => {
-    const pending = processedProducts;
-    try {
-      await Promise.all(pending.map(p => {
-        const draft = reviewDrafts[p.id] || {};
-        const wasEdited = (
-          (draft.lore || '') !== (p.lore || '') ||
-          (draft.terroir || '') !== (p.terroir || '') ||
-          (draft.processingNotes || '') !== (p.processingNotes || '') ||
-          (draft.mood || '') !== (p.mood || '') ||
-          (draft.experience || '') !== (p.experience || '')
-        );
-        return api.products.updateByDomain(p.id, {
-          lore: draft.lore || p.lore,
-          terroir: draft.terroir || '',
-          processing_notes: draft.processingNotes || '',
-          mood: draft.mood || '',
-          experience: draft.experience || '',
-          tasting_notes: Array.isArray(draft.tastingNotes) ? draft.tastingNotes : p.tastingNotes,
-          show_wisdom: true,
-          is_custom_wisdom: wasEdited,
-        });
-      }));
-      showToast(`${pending.length} teas approved`, 'success');
-      onRefresh();
-    } catch (err: any) {
-      showToast(`Approve all failed: ${err.message}`, 'error');
-      onRefresh();
-    }
-  };
-
-  const handleDiscardOne = async (productId: string) => {
-    try {
-      await api.products.updateByDomain(productId, { lore: '', show_wisdom: false });
-      setLocalProducts(prev => prev.map(p => p.id === productId ? { ...p, lore: '', showWisdom: false } : p));
-      setReviewDrafts(prev => { const n = { ...prev }; delete n[productId]; return n; });
-    } catch (err: any) {
-      showToast(`Discard failed: ${err.message}`, 'error');
-    }
-  };
-
-  const handleDiscardAll = async () => {
-    const pending = processedProducts;
-    try {
-      await Promise.all(pending.map(p => api.products.updateByDomain(p.id, { lore: '', show_wisdom: false })));
-      showToast(`${pending.length} teas discarded`, 'info');
-      onRefresh();
-    } catch (err: any) {
-      showToast(`Discard all failed: ${err.message}`, 'error');
-      onRefresh();
-    }
-  };
-
-  const handleRegenerateOne = async (product: Product) => {
-    setRegeneratingId(product.id);
-    try {
-      const prompt = aiPromptTemplate
-        .replace('{{productName}}', product.productName)
-        .replace('{{type}}', product.type);
-      const data = await api.generateWisdom(prompt);
-      setReviewDrafts(prev => ({
-        ...prev,
-        [product.id]: {
-          lore: data.lore || '',
-          terroir: data.terroir || '',
-          processingNotes: data.processingNotes || '',
-          mood: data.mood || '',
-          experience: data.experience || '',
-          tastingNotes: data.tastingNotes || [],
-          chineseName: data.chineseName || product.chineseName || '',
-          originRegion: data.originRegion || product.originRegion || '',
-        }
-      }));
-      showToast("Regenerated, review the new content", 'success');
-    } catch (err: any) {
-      showToast(`Regeneration failed: ${err.message}`, 'error');
-    } finally {
-      setRegeneratingId(null);
     }
   };
 
@@ -2164,9 +1946,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   const readyDrafts = categoryDrafts.filter(product => isInventoryDraftReady(product, effectiveIncomingByProductId[product.id]));
   const stockViewLabel = (view: typeof stockViews[number]) => view.filterType === 'All' ? (inventoryCategory === 'tea' ? 'All teas' : 'All teaware') : view.filterType === 'Working' ? 'Shop stock' : view.name || VIEW_FILTER_LABELS[view.filterType] || view.filterType;
   const selectStockView = (view: typeof stockViews[number]) => {
-    setGlossaryMode(false);
     setSearchParams(current => withParam(withParam(view.filterType === 'Samples' ? withParam(current, 'place', null) : current, 'view', view.id === draftsView.id ? 'drafts' : view.filterType === 'Samples' ? 'samples' : null), 'triage', null));
-    if (view.filterType === 'Samples') setFilterType(current => current === 'Pending' ? 'All' : current); else if (view.id !== draftsView.id) {
+    if (view.filterType !== 'Samples' && view.id !== draftsView.id) {
       setActiveView(view.id);
       setFilterType(view.filterType);
     }
@@ -2306,7 +2087,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     onPhoto: (p: Product) => rowEditing.editorExtras(p).onPhoto(p), onTaste: (p: Product) => rowEditing.editorExtras(p).onTaste(p) };
   const deskBrowseBar = <StockBrowseBar {...stockBrowse} placeSwitch steps={sampleSteps.bar}>
     <StockGroupSwitch placement="bar" value={inventoryGroupBy || 'vendor'} onChange={setInventoryGroupBy} />
-    {!rooms.rail && !isEditMode && !draftMode && filterType !== 'Pending' && !glossaryMode && <StockLayoutChoice cards={cardLayout} onChoose={chooseStockLayout} />}
+    {!rooms.rail && !isEditMode && !draftMode && <StockLayoutChoice cards={cardLayout} onChoose={chooseStockLayout} />}
     {adjustSheet}
   </StockBrowseBar>;
   const unifiedHeaderRows = (
@@ -2468,24 +2249,6 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
       </div>
 
 
-      {/* ENRICHMENT PROGRESS BANNER */}
-      {enrichProgress && (
-        <div className="px-6 py-2 bg-tea-surface/80 border-b border-tea-border flex items-center gap-4">
-          <Loader2 size={13} className="animate-spin text-tea-gold flex-shrink-0" />
-          <div className="flex-1">
-            <div className="text-ui-10 text-tea-text-sec uppercase tracking-[0.2em] mb-1.5">
-              Generating &lsquo;{enrichProgress.currentName}&rsquo;, {enrichProgress.current} of {enrichProgress.total}
-            </div>
-            <div className="h-0.5 bg-tea-border rounded-full overflow-hidden">
-              <div
-                className="h-full bg-tea-gold transition-all duration-500"
-                style={{ width: `${(enrichProgress.current / enrichProgress.total) * 100}%` }}
-              />
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* The navigation plane is a sibling of every scroll container. It can
           never inherit the ledger's horizontal movement. */}
       <div className="shrink-0 z-sticky bg-tea-bg">
@@ -2532,7 +2295,6 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
         className={`min-w-0 flex-1 isolate custom-scrollbar bg-tea-bg pt-0 pb-nav-gap ${mobileHScroll ? 'overflow-auto overscroll-x-none hide-scrollbar-always' : 'overflow-y-auto overflow-x-hidden'}`}
         style={{ marginRight: contentRightMargin }}
         onScroll={(e) => {
-          if (filterType === 'Pending') return;
           const top = e.currentTarget.scrollTop;
           if (scrollRAFRef.current) cancelAnimationFrame(scrollRAFRef.current);
           scrollRAFRef.current = requestAnimationFrame(() => setScrollTop(top));
@@ -2574,217 +2336,6 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                 />
               </div>
             </div>
-          </div>
-        )}
-
-        {/* REVIEW FEED (Pending AI Approval mode) */}
-        {filterType === 'Pending' && (
-          <div className="max-w-3xl mx-auto py-6 px-4 space-y-4">
-            {/* Feed header */}
-            <div className="sticky top-0 z-10 bg-tea-bg/95 backdrop-blur py-3 flex items-center justify-between border-b border-tea-border pb-4">
-              <span className="text-tea-text-sec text-ui-10 uppercase tracking-[0.2em]">
-                {processedProducts.length} pending review
-              </span>
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={handleApproveAll}
-                  className="btn-primary flex"
-                >
-                  <Check size={11} /> Approve All
-                </button>
-                <button
-                  onClick={handleDiscardAll}
-                  className="text-ui-10 text-tea-text-sec/60 hover:text-tea-gold uppercase tracking-[0.2em] transition-colors px-2 py-1.5"
-                >
-                  Discard All
-                </button>
-              </div>
-            </div>
-
-            {/* Review cards, limited to pendingLimit to avoid mounting 400+ complex editors at once */}
-            {processedProducts.slice(0, pendingLimit).map(product => {
-              const draft = reviewDrafts[product.id] || {};
-              const isApproving = approvingIds.has(product.id);
-              const isRegenerating = regeneratingId === product.id;
-              const loreExtras = [draft.terroir, draft.processingNotes].filter(Boolean).join(' ');
-              const storyPreview = (draft.lore || '') + (loreExtras ? ' ' + loreExtras : '');
-              const fieldClass = "w-full bg-transparent border-b border-tea-border text-xs text-tea-text outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50 focus-visible:ring-offset-1 focus-visible:ring-offset-tea-bg focus:border-tea-gold transition-colors py-1";
-
-              return (
-                <div key={product.id} className="bg-tea-surface border border-tea-border rounded-xl overflow-hidden">
-                  {/* Identity */}
-                  <div className="px-5 py-3 bg-tea-bg/50 border-b border-tea-border flex items-center justify-between gap-4">
-                    <div className="flex items-center gap-2 min-w-0">
-                      <span className="font-serif text-tea-text text-sm truncate">{product.productName}</span>
-                      {product.chineseName && <span className="text-tea-text-sec text-xs font-serif flex-shrink-0">{product.chineseName}</span>}
-                    </div>
-                    <span className="text-ui-10 text-tea-text-sec uppercase tracking-[0.2em] flex-shrink-0">
-                      {product.type}{product.originRegion ? ` · ${product.originRegion}` : ''}{product.year ? ` · ${product.year}` : ''}
-                    </span>
-                  </div>
-
-                  <div className="p-5 space-y-4">
-                    {/* Story preview */}
-                    {storyPreview && (
-                      <div className="bg-tea-bg/60 border border-tea-border rounded-xl p-4">
-                        <div className="text-ui-10 text-tea-text-sec/60 uppercase tracking-[0.2em] mb-2">Story Preview</div>
-                        <p className="text-tea-text/70 text-xs font-serif italic leading-relaxed">{storyPreview}</p>
-                      </div>
-                    )}
-
-                    {/* Lore */}
-                    <div>
-                      <label className="text-ui-10 text-tea-text-sec uppercase tracking-[0.2em] block mb-1">Lore</label>
-                      <textarea
-                        value={draft.lore || ''}
-                        onChange={e => setReviewDrafts(prev => ({ ...prev, [product.id]: { ...prev[product.id], lore: e.target.value } }))}
-                        rows={3}
-                        className="w-full bg-transparent border-b border-tea-border text-sm text-tea-text font-serif outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50 focus-visible:ring-offset-1 focus-visible:ring-offset-tea-bg focus:border-tea-gold transition-colors resize-none leading-relaxed py-1"
-                      />
-                    </div>
-
-                    {/* Grid fields */}
-                    <div className="grid grid-cols-2 gap-x-6 gap-y-3">
-                      <div>
-                        <label className="text-ui-10 text-tea-text-sec uppercase tracking-[0.2em] block mb-1">Terroir</label>
-                        <input value={draft.terroir || ''} onChange={e => setReviewDrafts(prev => ({ ...prev, [product.id]: { ...prev[product.id], terroir: e.target.value } }))} className={fieldClass} />
-                      </div>
-                      <div>
-                        <label className="text-ui-10 text-tea-text-sec uppercase tracking-[0.2em] block mb-1">Processing</label>
-                        <input value={draft.processingNotes || ''} onChange={e => setReviewDrafts(prev => ({ ...prev, [product.id]: { ...prev[product.id], processingNotes: e.target.value } }))} className={fieldClass} />
-                      </div>
-                      <div>
-                        <label className="text-ui-10 text-tea-text-sec uppercase tracking-[0.2em] block mb-1">Mood</label>
-                        <input value={draft.mood || ''} onChange={e => setReviewDrafts(prev => ({ ...prev, [product.id]: { ...prev[product.id], mood: e.target.value } }))} className={fieldClass} />
-                      </div>
-                      <div>
-                        <label className="text-ui-10 text-tea-text-sec uppercase tracking-[0.2em] block mb-1">Tasting Notes</label>
-                        <input
-                          value={Array.isArray(draft.tastingNotes) ? draft.tastingNotes.join(', ') : (draft.tastingNotes || '')}
-                          onChange={e => setReviewDrafts(prev => ({ ...prev, [product.id]: { ...prev[product.id], tastingNotes: e.target.value.split(',').map((n: string) => n.trim()).filter(Boolean) } }))}
-                          className={fieldClass}
-                          placeholder="Honey, Camphor, Wet Stone"
-                        />
-                      </div>
-                    </div>
-
-                    {/* Experience */}
-                    <div>
-                      <label className="text-ui-10 text-tea-text-sec uppercase tracking-[0.2em] block mb-1">Experience</label>
-                      <textarea
-                        value={draft.experience || ''}
-                        onChange={e => setReviewDrafts(prev => ({ ...prev, [product.id]: { ...prev[product.id], experience: e.target.value } }))}
-                        rows={2}
-                        className="w-full bg-transparent border-b border-tea-border text-xs text-tea-text outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50 focus-visible:ring-offset-1 focus-visible:ring-offset-tea-bg focus:border-tea-gold transition-colors resize-none leading-relaxed py-1"
-                      />
-                    </div>
-                  </div>
-
-                  {/* Actions */}
-                  <div className="px-5 py-3 border-t border-tea-border flex justify-between items-center bg-tea-bg/30">
-                    <button
-                      onClick={() => handleRegenerateOne(product)}
-                      disabled={!!regeneratingId}
-                      className="inline-flex items-center gap-1.5 px-2 py-1 text-xs text-tea-text-sec hover:text-tea-text transition-colors disabled:opacity-40"
-                    >
-                      {isRegenerating ? <Loader2 size={11} className="animate-spin" /> : <RefreshCw size={11} />}
-                      Regenerate
-                    </button>
-                    <div className="flex items-center gap-3">
-                      <button
-                        onClick={() => handleDiscardOne(product.id)}
-                        className="text-xs text-tea-text-sec hover:text-tea-text transition-colors"
-                      >
-                        Discard
-                      </button>
-                      <button
-                        onClick={() => handleApproveOne(product)}
-                        disabled={isApproving}
-                        className="btn-primary"
-                      >
-                        {isApproving ? <Loader2 size={11} className="animate-spin" /> : <Check size={11} />}
-                        Approve
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-
-            {processedProducts.length === 0 && (
-              <div className="flex flex-col items-center text-center max-w-sm mx-auto py-20 px-6">
-                <Sparkles size={28} strokeWidth={1.25} className="text-tea-text-dim mb-3" />
-                <div className="font-display text-ui-17 text-tea-text">All caught up</div>
-                <p className="text-ui-12 text-tea-text-sec leading-relaxed mt-2">No pending wisdom to review.</p>
-              </div>
-            )}
-            {processedProducts.length > pendingLimit && (
-              <button
-                onClick={() => setPendingLimit(n => n + 20)}
-                className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md border border-tea-border text-tea-text-sec hover:text-tea-text hover:bg-tea-accent-sub transition-colors text-xs"
-              >
-                Show more ({processedProducts.length - pendingLimit} remaining)
-              </button>
-            )}
-          </div>
-        )}
-
-        {/* GLOSSARY MODE, card grid for browsing */}
-        {glossaryMode && filterType !== 'Pending' && (
-          <div className="pb-24 px-3 md:px-6 pt-3">
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-3 gap-y-5">
-              {processedProducts.slice(0, glossaryLimit).map(product => {
-                const dotColor = getThemeColor(product.type);
-                return (
-                  <button
-                    key={product.id}
-                    onClick={() => setDetailsProduct(product)}
-                    className="group text-left bg-tea-surface/50 hover:bg-tea-surface rounded-xl overflow-hidden transition-all duration-200"
-                  >
-                    {product.imageUrl ? (
-                      <div className="aspect-square overflow-hidden">
-                        <CapturePhotoImage src={product.imageUrl} stockPreview alt={product.productName} className="w-full h-full object-cover transition-transform duration-300" loading="lazy" />
-                      </div>
-                    ) : (
-                      <div className="aspect-square flex items-center justify-center" style={{ backgroundColor: `${dotColor}15` }}>
-                        <Leaf size={32} style={{ color: dotColor }} className="opacity-30" />
-                      </div>
-                    )}
-                    <div className="p-3">
-                      <div className="text-sm font-medium text-tea-text truncate">{product.productName}</div>
-                      <div className="flex items-center gap-1.5 mt-1">
-                        <span className="w-2 h-2 rounded-full flex-shrink-0" style={{ backgroundColor: dotColor }} />
-                        <span className="text-ui-11 text-tea-text-sec">{product.type}</span>
-                        {product.year && <span className="text-ui-11 text-tea-text-dim">· {product.year}</span>}
-                      </div>
-                      {product.tastingNotes && product.tastingNotes.length > 0 && (
-                        <div className="mt-2 flex flex-wrap gap-1">
-                          {product.tastingNotes.slice(0, 3).map(note => (
-                            <span key={note} className="tag text-ui-9">{note}</span>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  </button>
-                );
-              })}
-            </div>
-            {processedProducts.length === 0 && (
-              <div className="flex flex-col items-center text-center max-w-sm mx-auto py-20 px-6">
-                <Leaf size={28} strokeWidth={1.25} className="text-tea-text-dim mb-3" />
-                <div className="font-display text-ui-17 text-tea-text">Nothing here yet</div>
-              </div>
-            )}
-            {processedProducts.length > glossaryLimit && (
-              <div className="pt-6 pb-8 flex justify-center">
-                <button
-                  onClick={() => setGlossaryLimit(n => n + 48)}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-tea-border text-tea-text-sec hover:text-tea-text hover:bg-tea-accent-sub transition-colors text-xs"
-                >
-                  Show more ({processedProducts.length - glossaryLimit} remaining)
-                </button>
-              </div>
-            )}
           </div>
         )}
 
@@ -2858,7 +2409,6 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
           {/* Horizontal movement belongs to inventory-scroll (see the note on
               it). This wrapper is only the ledger's box. */}
           <div>
-        {filterType !== 'Pending' && !glossaryMode && <>
           {/* Top strip, the orienting line: which view + how many (left), with
               stock-history demoted to a quiet trailing link (right) rather than a
               loud leading verb. It lives INSIDE the scroll box (above the table)
@@ -3122,10 +2672,9 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
           {/* Mobile: the bottom nav floats OVER this box, so add its clearance
               inside the scroller, the last rows scroll out from behind the nav
               instead of being trapped underneath it. Resets to 0 on desktop. */}
-          </>}
           </div>
 
-          {filterType !== 'Pending' && !glossaryMode && processedProducts.length === 0 && !(filterType === 'Samples' && curateSampleCount > 0) && (
+          {processedProducts.length === 0 && !(filterType === 'Samples' && curateSampleCount > 0) && (
             <div className="flex flex-col items-center text-center max-w-sm mx-auto py-20 px-6">
               <Leaf size={28} strokeWidth={1.25} className="text-tea-text-dim mb-3" />
               <div className="font-display text-ui-17 text-tea-text">Nothing here yet</div>
@@ -3149,10 +2698,6 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
       <QrCodeModal isOpen={!!qrProduct} onClose={() => setQrProduct(null)} product={qrProduct} />
 
       <InventoryConfirmations
-        showEnrichConfirm={showEnrichConfirm}
-        onCloseEnrichConfirm={() => setShowEnrichConfirm(false)}
-        onConfirmEnrich={() => { setShowEnrichConfirm(false); void handleBulkEnrich(); }}
-        isEnriching={isEnriching}
         showVerificationResetConfirm={showVerificationResetConfirm}
         onCloseVerificationResetConfirm={() => setShowVerificationResetConfirm(false)}
         onConfirmVerificationReset={handleResetStockVerification}
@@ -3244,36 +2789,6 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
         ) : null}
         rightOffset={panelRightOffset}
         shelfTools={livePanelProduct && <RoomShelfTools product={livePanelProduct} canPublish={canPublishInventoryProduct(livePanelProduct)} onUpdate={handleProductUpdate} onTasting={setTastingEditorProduct} {...rowEditing.editorExtras(livePanelProduct)} />}
-      />
-
-      {/* Tea Details Modal (AlcoveCard): the shop preview the panel's "Shop"
-          button opens. It sits AFTER ProductEditPanel deliberately: both are
-          z-modal (40), per the admin overlay rule, so paint order is DOM order
-          and a preview rendered before the panel opens silently behind it. */}
-      <TeaDetailsModal
-        product={detailsProduct}
-        isOpen={!!detailsProduct}
-        onClose={() => setDetailsProduct(null)}
-        onAdd={(product, quantity) => {
-          addToCart(product, quantity);
-          setIsCartOpen(true);
-          showToast('Added to registry', 'success');
-        }}
-        currency={currency}
-        rates={rates}
-        isAdmin={true}
-        onEdit={(product) => {
-          setDetailsProduct(null);
-          setPanelProduct(product);
-        }}
-        onNext={detailsProduct ? (() => {
-          const idx = productIndexMap.get(detailsProduct.id) ?? -1;
-          if (idx < processedProducts.length - 1) setDetailsProduct(processedProducts[idx + 1]);
-        }) : undefined}
-        onPrev={detailsProduct ? (() => {
-          const idx = productIndexMap.get(detailsProduct.id) ?? -1;
-          if (idx > 0) setDetailsProduct(processedProducts[idx - 1]);
-        }) : undefined}
       />
 
       {rowEditing.sheets}

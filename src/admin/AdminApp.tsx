@@ -551,7 +551,6 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
                       products={products}
                       isLoading={loading}
                       onDraftCreated={refetchProducts}
-                      onImportClick={() => setIsImportOpen(true)}
                       onAddClick={() => navigate('/admin/compass?tab=library&bring=1')}
                       rates={rates}
                     />
@@ -592,7 +591,6 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
                       isLoading={loading}
                       isError={productsError}
                       error={productsErrorObj}
-                      onImportClick={() => setIsImportOpen(true)}
                       onAddClick={() => navigate({ pathname: location.pathname, search: `?${withParam(new URLSearchParams(location.search), 'bring', '1')}` })}
                       onRefresh={refetchProducts}
                       onProductsChanged={reconcileProducts}
