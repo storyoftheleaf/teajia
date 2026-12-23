@@ -29,16 +29,46 @@ async function reportChunkRecovery(): Promise<void> {
   ]);
 }
 
+// WebKit can reuse a failed module preload even after a full page reload.
+// Keep only recent, same-origin build files in memory until the visitor asks
+// to reload. A failed speculative preload alone must never trigger a request.
+const failedModules = new Set<string>();
+const MAX_FAILED_MODULES = 8;
+
+export function rememberFailedModule({ target }: Event): void {
+  if (!(target instanceof HTMLLinkElement) || !target.relList.contains('modulepreload')) return;
+  const { origin } = window.location;
+  if (!target.href.startsWith(origin + '/')) return;
+  const path = target.href.slice(origin.length);
+  if (!/^\/assets\/[\w.-]+-[\w-]{8}\.js$/.test(path)) return;
+  failedModules.delete(path);
+  failedModules.add(path);
+  if (failedModules.size > MAX_FAILED_MODULES) failedModules.delete(failedModules.values().next().value!);
+}
+
+async function refreshModule(path: string, signal: AbortSignal): Promise<void> {
+  const response = await fetch(path, { cache: 'reload', mode: 'same-origin', redirect: 'error', signal });
+  if (response.ok) await response.arrayBuffer();
+}
+
 // A service worker update or cache lookup can hang on a weak phone connection.
 // The reload that follows must never wait on it: an unbounded wait here left
 // the iPhone app on a blank screen after a deploy (2026-12-15).
 const CACHE_CLEAR_LIMIT_MS = 2_000;
 
-export async function clearStaleAppCaches(): Promise<void> {
-  await Promise.race([
-    clearCaches(),
-    new Promise<void>(resolve => setTimeout(resolve, CACHE_CLEAR_LIMIT_MS)),
-  ]);
+export async function clearStaleAppCaches({ retryFailedModules = false } = {}): Promise<void> {
+  const controller = new AbortController();
+  const files = retryFailedModules ? Array.from(failedModules) : [];
+  let timer: ReturnType<typeof setTimeout>;
+  try {
+    await Promise.race([
+      Promise.allSettled([clearCaches(), ...files.map(path => refreshModule(path, controller.signal))]),
+      new Promise<void>(resolve => { timer = setTimeout(resolve, CACHE_CLEAR_LIMIT_MS); }),
+    ]);
+  } finally {
+    clearTimeout(timer!);
+    controller.abort();
+  }
 }
 
 async function clearCaches(): Promise<void> {
@@ -62,11 +92,16 @@ async function clearCaches(): Promise<void> {
   }
 }
 
-// Purge stale caches, then hard-reload. Used by the "Reload Application"
-// affordance so pressing it genuinely recovers instead of re-serving the
-// broken chunk.
+// A second tap while recovery is in flight must not duplicate the requests.
+let recovering = false;
 export async function recoverAndReload(): Promise<void> {
-  await reportChunkRecovery();
-  await clearStaleAppCaches();
-  window.location.reload();
+  if (recovering) return;
+  recovering = true;
+  try {
+    await reportChunkRecovery().catch(() => {});
+    await clearStaleAppCaches({ retryFailedModules: true });
+  } finally {
+    recovering = false;
+    window.location.reload();
+  }
 }
