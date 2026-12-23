@@ -63,6 +63,12 @@
       "parent": "hsinchu"
     },
     {
+      "id": "bingdao",
+      "label": "Bingdao",
+      "kind": "tea_area",
+      "parent": "lincang"
+    },
+    {
       "id": "bulang-mountain",
       "label": "Bulang Mountain",
       "kind": "tea_area",
@@ -73,6 +79,11 @@
       "label": "Cangwu",
       "kind": "major_region",
       "parent": "guangxi"
+    },
+    {
+      "id": "cha-wang-shu",
+      "label": "Tea King Tree",
+      "kind": "leaf_grade"
     },
     {
       "id": "da-xue-shan",
@@ -1090,6 +1101,14 @@
       "pages": [
         "anhua",
         "anhua-dark"
+      ]
+    },
+    {
+      "id": "69769868-398d-4613-b350-eafe69f306ab",
+      "pages": [
+        "bingdao",
+        "cha-wang-shu",
+        "red"
       ]
     },
     {
