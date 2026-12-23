@@ -45,7 +45,7 @@ export function HostTeaPicker({ tableId, detail }: HostTablePartProps) {
   const shop = useQuery({
     queryKey: ['storefront', 'products', DEFAULT_STORE_SLUG],
     queryFn: () => fetchStoreProducts(DEFAULT_STORE_SLUG),
-    enabled: picking.open,
+    enabled: picking.open, retry: false,
   });
   const chest = useQuery({ queryKey: ['host-table-chest', tableId], queryFn: () => api.tables.chestTeas(tableId), enabled: picking.open, retry: false });
   const choices = useMemo(() => new Map<string, { source: 'shop' | 'chest'; tea: PickTea }>([
@@ -54,6 +54,13 @@ export function HostTeaPicker({ tableId, detail }: HostTablePartProps) {
       id: tea.id, name: tea.name, type: tea.type || 'Tea', unit: 'g', left: null, year: tea.year, note: 'Your Tea Chest',
     } }] as const),
   ]), [shop.data, chest.data]);
+
+  const failedSource = shop.isError && chest.isError ? 'the shop and your Tea Chest'
+    : shop.isError ? 'the shop' : chest.isError ? 'your Tea Chest' : null;
+  const retrySources = () => {
+    if (shop.isError) void shop.refetch();
+    if (chest.isError) void chest.refetch();
+  };
 
   async function save(next: HostedTableTeaInput[], done: string) {
     setBusy(true);
@@ -64,7 +71,7 @@ export function HostTeaPicker({ tableId, detail }: HostTablePartProps) {
       setStatus(done);
       return true;
     } catch (error) {
-      setStatus(error instanceof Error && error.message ? error.message : 'Could not save. Try again.');
+      setStatus(!picking.open && error instanceof Error && error.message ? error.message : 'Couldn’t save. Try again.');
       return false;
     } finally {
       setBusy(false);
@@ -99,11 +106,12 @@ export function HostTeaPicker({ tableId, detail }: HostTablePartProps) {
           </ol>
         )}
 
-      <Button type="button" variant="secondary" icon={<Plus size={14} />} onClick={picking.show}>Add a tea</Button>
+      <Button type="button" variant="secondary" icon={<Plus size={14} />} disabled={busy} onClick={() => { setStatus(''); picking.show(); }}>Add a tea</Button>
       {picking.open && (
         <TeaPickDialog title="Teas for the table" param="host_tea" onClose={picking.hide} teas={[...choices.values()].map(choice => choice.tea)}
-          status={choices.size ? null : shop.isPending || chest.isPending ? 'Loading teas' : shop.isError || chest.isError ? 'Teas could not load' : null}
-          toggle={{ on: id => teas.some(tea => tea.product_id === id), toggle }}
+          status={!choices.size && (shop.isPending || chest.isPending) ? 'Loading teas' : null}
+          failure={failedSource ? { sentence: `Couldn’t load ${failedSource}.`, onRetry: retrySources } : undefined}
+          toggle={{ on: id => teas.some(tea => tea.product_id === id), toggle, busy, feedback: status }}
           typed={(text, clear) => (
             <div className="tea-pick-typed border-b border-tea-border pb-3">
               <Button type="button" variant="secondary" className="btn-words" disabled={busy}
@@ -113,7 +121,7 @@ export function HostTeaPicker({ tableId, detail }: HostTablePartProps) {
             </div>
           )} />
       )}
-      {status && <p className={hostSmallText} role="status">{status}</p>}
+      {!picking.open && status && <p className={hostSmallText} role="status">{status}</p>}
     </section>
   );
 }

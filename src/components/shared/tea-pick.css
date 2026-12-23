@@ -25,6 +25,16 @@
 .tea-pick-list { flex: 1; min-height: 0; overflow-y: auto; overflow-x: clip; overscroll-behavior: contain; padding: 0 var(--space-4) var(--space-4); }
 /* The headings hold at the top of the list itself, not under the shop's bar. */
 .tea-pick.tea-ledger-shop .tea-ledger-head { top: 0; }
+
+/* In a short sheet the filters and rows scroll together between the title and
+   actions. Measure the space left after the mobile bar and keyboard. */
+.tea-pick-sheet { container: tea-sheet / size; }
+@container tea-sheet (max-height: 600px) {
+  .tea-pick-sheet > :first-child, .tea-pick-sheet > :last-child { padding-block: var(--space-1); }
+  .tea-pick-window .tea-pick, .tea-pick-window .tea-pick-list { flex: none; }
+  .tea-pick-window .tea-pick-list, .tea-pick-window .tea-pick-faces { max-height: none; overflow: visible; }
+  .tea-pick-window .tea-pick.tea-ledger-shop .tea-ledger-head { position: static; }
+}
 .tea-pick-empty { padding: var(--space-8) 0; text-align: center; font-family: var(--font-body); font-size: var(--fs-ui-15); font-style: italic; color: var(--tea-text-sec); }
 /* What the typed words would add says enough on its own. */
 .tea-pick-typed { margin-top: var(--space-3); }

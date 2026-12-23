@@ -39,8 +39,23 @@ async function install(page: Page, origin: string) {
 }
 
 async function chooseTea(page: Page) {
-  await page.getByRole('button', { name: 'Fixture Oolong Oolong', exact: true }).click();
+  await page.getByRole('button', { name: 'Choose teas', exact: true }).click();
+  const picker = page.getByRole('dialog', { name: 'Teas to taste' });
+  await picker.getByRole('button', { name: 'Add Fixture Oolong', exact: true }).click();
+  await expect(picker.getByRole('button', { name: 'Take Fixture Oolong off' })).toHaveAttribute('aria-pressed', 'true');
+  await picker.getByRole('button', { name: 'Done', exact: true }).click();
+  await expect(picker).toHaveCount(0);
 }
+
+test('tea selection works with a short landscape viewport and keeps the form unsent', async ({ page, baseURL }) => {
+  await page.setViewportSize({ width: 667, height: 320 });
+  const payload = await install(page, new URL(baseURL!).origin);
+  await page.goto('/admin/tasting-events/new');
+  await chooseTea(page);
+  await expect(page.getByRole('button', { name: 'Create group tasting' })).toBeEnabled();
+  await page.getByRole('button', { name: 'Cancel', exact: true }).click({ trial: true });
+  expect(payload()).toBeUndefined();
+});
 
 test('a standalone structured tasting omits the RSVP origin', async ({ page, baseURL }) => {
   const payload = await install(page, new URL(baseURL!).origin);
@@ -65,6 +80,28 @@ test('an event-derived tasting carries the chosen RSVP and shows its title', asy
   expect(payload()).toEqual({ product_ids: ['fixture-tea'], event_id: 'rsvp-event' });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: info.outputPath('linked-tasting-room.png'), animations: 'disabled', scale: 'css' });
+});
+
+test('retrying a failed stock list keeps the requested RSVP and typed title', async ({ page, baseURL }) => {
+  const payload = await install(page, new URL(baseURL!).origin);
+  let interrupted = true;
+  await page.route('**/api/products', route => interrupted
+    ? route.fulfill({ status: 503, json: { error: 'Synthetic stock interruption' } })
+    : route.fallback());
+  await page.goto('/admin/tasting-events/new?eventId=rsvp-event');
+  const title = page.getByRole('textbox', { name: 'Title (optional)' });
+  await title.fill('A small tasting');
+  await page.getByRole('button', { name: 'Choose teas' }).click();
+  const picker = page.getByRole('dialog', { name: 'Teas to taste' });
+  await expect(picker.getByRole('alert')).toContainText('Stock', { timeout: 15000 });
+  interrupted = false;
+  await picker.getByRole('button', { name: 'Try again' }).click();
+  await picker.getByRole('button', { name: 'Add Fixture Oolong' }).click();
+  await picker.getByRole('button', { name: 'Done' }).click();
+  await expect(title).toHaveValue('A small tasting');
+  await expect(page.getByRole('combobox', { name: 'RSVP event (optional)' })).toHaveValue('rsvp-event');
+  await expect(page.getByRole('button', { name: 'Create group tasting' })).toBeEnabled();
+  expect(payload()).toBeUndefined();
 });
 
 test('an unavailable requested RSVP is never silently replaced with standalone', async ({ page, baseURL }) => {

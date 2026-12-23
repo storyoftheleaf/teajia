@@ -886,11 +886,15 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
     </label>
   );
   const settlementsWord = <ActionWord onClick={() => setSettlements('1')}>Settlements</ActionWord>;
-  const newInvoice = <BoxAction onClick={() => setShowQuickInvoice(true)}><Plus size={11} /> Invoice</BoxAction>;
+  const newInvoice = (
+    <BoxAction className="tap-target max-sm:!px-2" onClick={() => setShowQuickInvoice(true)}>
+      <Plus size={11} className="hidden sm:block" /> Invoice
+    </BoxAction>
+  );
   const phoneActions = (
-    <span className="ml-auto flex items-center gap-x-4">
+    <span className="ml-auto flex max-w-full flex-wrap items-center gap-x-1 sm:gap-x-4">
       {settlementsWord}
-      <ActionWord aria-label="Search orders" aria-pressed={searchOpen} className="min-w-9 justify-center" onClick={() => { if (searchOpen) setSearch(''); setSearchOpen(!searchOpen); }}>
+      <ActionWord aria-label="Search orders" aria-pressed={searchOpen} className="min-w-tap justify-center" onClick={() => { if (searchOpen) setSearch(''); setSearchOpen(!searchOpen); }}>
         {searchOpen ? <X size={16} /> : <Search size={16} />}
       </ActionWord>
       {newInvoice}

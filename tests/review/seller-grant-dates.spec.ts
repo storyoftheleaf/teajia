@@ -109,6 +109,7 @@ test('the invoice tea picker respects same-day grant starts and expiries', async
   await weight.press('Enter');
   await expect(invoice.getByRole('button', { name: '25 g of ' + started + '. Choose another amount' })).toBeVisible();
   await invoice.getByRole('textbox', { name: 'Customer name' }).fill('Fixture Date Buyer');
+  await invoice.getByRole('button', { name: 'Review', exact: true }).click();
   const [draft] = await Promise.all([
     page.waitForResponse(response => new URL(response.url()).pathname === '/api/invoices' && response.request().method() === 'POST'),
     invoice.getByRole('button', { name: 'Save draft', exact: true }).click(),

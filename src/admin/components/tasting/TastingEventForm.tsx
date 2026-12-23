@@ -52,8 +52,8 @@ export function TastingEventForm() {
         <h1 className={TYPOGRAPHY_CLASSES.h2}>Events</h1>
       </header>
 
-      <form onSubmit={create} className="flex-1 min-h-0 flex flex-col overflow-hidden">
-        <div className="flex-1 overflow-auto px-6 py-6">
+      <form onSubmit={create} className="flex-1 min-h-0 flex flex-col overflow-y-auto scroll-pb-nav-gap-lg">
+        <div className="flex-1 overflow-auto px-6 py-6 [@media(max-height:600px)]:overflow-visible">
           <div className="max-w-xl mx-auto space-y-8">
             <div className="space-y-1">
               <h2 className={TYPOGRAPHY_CLASSES.h3}>Taste together</h2>

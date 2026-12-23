@@ -25,7 +25,19 @@ test('a committed draft reply stays with its original shop when the owner switch
   const oldBuyer = 'Fixture Bali Draft ' + Date.now().toString(36);
   await page.goto(ORDERS);
   const openInvoice = page.getByRole('button', { name: 'Invoice', exact: true });
-  await openInvoice.click({ timeout: 15000 });
+  await expect(openInvoice).toBeVisible({ timeout: 15_000 });
+  await page.evaluate(() => document.fonts.ready);
+  const search = page.getByRole('button', { name: 'Search orders', exact: true });
+  for (const control of [page.getByRole('button', { name: 'Settlements', exact: true }), search, openInvoice]) {
+    await expect(control).toBeInViewport({ ratio: 1 });
+    const bounds = await control.boundingBox();
+    expect(bounds!.width).toBeGreaterThanOrEqual(44);
+    expect(bounds!.height).toBeGreaterThanOrEqual(44);
+  }
+  await search.tap();
+  await expect(page.getByRole('searchbox', { name: 'Search orders' })).toBeVisible();
+  await search.tap();
+  await openInvoice.tap();
   const invoice = page.getByRole('dialog', { name: NEW_INVOICE });
   const name = invoice.getByRole('textbox', { name: 'Customer name' });
   await name.fill(oldBuyer);

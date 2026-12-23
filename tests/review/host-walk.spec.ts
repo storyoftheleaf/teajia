@@ -224,6 +224,11 @@ for (const who of ['ana', 'jun'] as const) {
     const w: Walk = { page, info, who, size: info.project.name, ids: new Set() };
     const watch = quiet(page, [/\/api\/me\/tea-credit/]);
     await page.context().grantPermissions(['clipboard-read', 'clipboard-write']).catch(() => {});
+    // The offline fixture names the flagship "bali". Keep its actual products
+    // and validate the save against the same shop in the review Worker.
+    await page.route('**/api/s/teajia-bali/products', route => route.continue({
+      url: new URL('/api/s/bali/products', route.request().url()).href,
+    }));
     const session = await signIn(page, who);
     const owner = await login(page, 'owner');
     owner.account = BALI;
@@ -298,7 +303,7 @@ for (const who of ['ana', 'jun'] as const) {
     await step(w, '4a', 'add one of the shop’s teas', { clicks: 2 }, async () => {
       await w.page.getByRole('button', { name: 'Add a tea', exact: true }).click();
       await w.page.getByRole('searchbox', { name: 'Search teas' }).fill('white');
-      const match = w.page.getByTestId('tea-pick-row').getByRole('button', { name: /^Add / }).first();
+      const match = w.page.getByTestId('tea-pick-row').getByRole('button', { name: /^Add .*old tree white/i });
       await expect(match).toBeVisible({ timeout: 15_000 });
       await match.click();
       await expect(w.page.locator('[data-host-tea]')).toHaveCount(1);

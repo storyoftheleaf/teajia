@@ -34,7 +34,13 @@ export interface PickAmounts {
   note?: (tea: PickTea) => string | null;
 }
 /** Picking without one: a table, a menu, a collection. */
-export interface PickToggle { on: (id: string) => boolean; toggle: (tea: PickTea) => void }
+export interface PickToggle {
+  on: (id: string) => boolean;
+  toggle: (tea: PickTea) => void;
+  /** For pickers that save each choice immediately. */
+  busy?: boolean;
+  feedback?: string;
+}
 
 export interface TeaPickListProps {
   teas: PickTea[];
@@ -109,7 +115,7 @@ const Row: React.FC<{ tea: PickTea; by: PickBy; amounts?: PickAmounts; toggle?: 
             spoken={{ add: picked ? `Take ${tea.name} off` : `Add ${say(amount)} of ${tea.name}`, amount: `${say(amount)} of ${tea.name}. Choose another amount`, less: `Less ${tea.name}`, more: `More ${tea.name}` }} />
         ) : toggle && (
           <div className="tea-weigh flex w-[92px] flex-col items-stretch sm:w-[116px]">
-            <button type="button" className="tea-weigh-price flex items-center" aria-pressed={picked} aria-label={picked ? `Take ${tea.name} off` : `Add ${tea.name}`} onClick={() => toggle.toggle(tea)}>
+            <button type="button" className="tea-weigh-price tap-target flex items-center" disabled={toggle.busy} aria-pressed={picked} aria-label={picked ? `Take ${tea.name} off` : `Add ${tea.name}`} onClick={() => toggle.toggle(tea)}>
               <span>{picked ? 'Added' : 'Add'}</span>
             </button>
           </div>

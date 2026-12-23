@@ -120,7 +120,10 @@ test('approved Sessions and member policy through real local Worker and D1', asy
 
     await host.goto('/admin/tasting-events/new?eventId=policy-event');
     await expect(host.getByRole('combobox', { name: 'RSVP event (optional)' })).toHaveValue('policy-event');
-    await host.getByRole('button', { name: 'Fixture Oolong Oolong', exact: true }).click();
+    await host.getByRole('button', { name: 'Choose teas', exact: true }).click();
+    const picker = host.getByRole('dialog', { name: 'Teas to taste' });
+    await picker.getByRole('button', { name: 'Add Fixture Oolong', exact: true }).click();
+    await picker.getByRole('button', { name: 'Done', exact: true }).click();
     await host.getByRole('button', { name: 'Create group tasting', exact: true }).click();
     await expect(host.getByText('RSVP event · Fixture Tea Evening')).toBeVisible();
     const sessionId = new URL(host.url()).pathname.split('/').pop()!;
