@@ -841,10 +841,10 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
     return map;
   }, [notes]);
 
+  // Keep the requested identity even before the list arrives. A missing or
+  // archived batch must never expose the newest batch's editor in its place.
   const [activeSetId, setActiveSetId] = useState<string | null>(
-    initialSetId && sampleSets.some(set => set.id === initialSetId && !set.archived)
-      ? initialSetId
-      : sampleSets.filter(s => !s.archived).length > 0 ? sampleSets.filter(s => !s.archived)[0].id : null
+    () => initialSetId ?? sampleSets.find(set => !set.archived)?.id ?? null
   );
   // Only this workspace opens the sheet. The store follows the draft's id
   // when the server assigns its saved id, even while someone is typing.
@@ -869,13 +869,11 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
     { sample: TeaSample; entry: TeaCompassEntry | null } | null
   >(null);
 
-  // Persisted Zustand state may hydrate after a direct /admin/samples?set=…
-  // route renders. Reconcile the requested historical set when it appears.
   useEffect(() => {
-    if (!initialSetId || !sampleSets.some(set => set.id === initialSetId && !set.archived)) return;
+    if (!initialSetId) return;
     setActiveSetId(initialSetId);
     setView('batch');
-  }, [initialSetId, sampleSets]);
+  }, [initialSetId]);
   const nestedTriggerRef = React.useRef<HTMLElement | null>(null);
   const closeLabels = useCallback(() => {
     setShowLabels(false);
@@ -908,11 +906,10 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
     setSearchQuery('');
   }, [activeSetId]);
 
+  const firstBatch = visibleSets[0]?.id;
   useEffect(() => {
-    if (!activeSetId && visibleSets.length > 0) {
-      setActiveSetId(visibleSets[0].id);
-    }
-  }, [visibleSets.length]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (!initialSetId && !activeSetId && firstBatch) setActiveSetId(firstBatch);
+  }, [initialSetId, activeSetId, firstBatch]);
 
   useEffect(() => {
     if (!showLabels) return;
@@ -1228,7 +1225,26 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
   // ── Screen 2: Batch Detail ───────────────────────────────────────────
 
   const renderBatchDetail = () => {
+    const backButton = embeddedMode !== 'detail' && (
+      <button
+        onClick={toList}
+        className="tap-target p-1 -ml-1 text-tea-text-sec hover:text-tea-text transition-colors"
+        aria-label="Back to batches"
+      >
+        <ArrowLeft size={20} />
+      </button>
+    );
     if (!activeSet) {
+      if (initialSetId && backButton) {
+        return (
+          <div className="px-3 py-2">
+            {backButton}
+            <p role="status" className="py-4 text-ui-16 text-tea-text-sec">
+              {sampleSets.length ? 'This batch is not in the active list.' : 'No batches to show yet.'}
+            </p>
+          </div>
+        );
+      }
       return (
         <div className="flex flex-col items-center justify-center py-16 text-tea-text-dim">
           <Leaf size={32} className="mb-3 opacity-30" />
@@ -1242,15 +1258,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
         {/* Top bar */}
         <div className="flex flex-wrap items-center gap-2 px-3 pt-3 pb-2 shrink-0"
           style={{ borderBottom: '1px solid var(--tea-accent-sub)' }}>
-          {embeddedMode !== 'detail' && (
-            <button
-              onClick={toList}
-              className="tap-target p-1 -ml-1 text-tea-text-sec hover:text-tea-text transition-colors"
-              aria-label="Back to batches"
-            >
-              <ArrowLeft size={20} />
-            </button>
-          )}
+          {backButton}
 
           {/* Inline-editable batch name */}
           <input

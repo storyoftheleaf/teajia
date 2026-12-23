@@ -247,6 +247,45 @@ test.describe('Sample workflows remain reachable outside the capture method row'
     await expect(page.getByRole('tab', { name: 'Library', exact: true })).toHaveAttribute('aria-selected', 'true');
   });
 
+  test('a link waits for its own batch and never substitutes the newest one', async ({ page }) => {
+    await installCompassHarness(page);
+    const base = { account_id: 'acct-bali', purpose: 'sourcing', created_at: '2026-12-01', updated_at: '2026-12-01' };
+    const sets = [
+      { ...base, id: 'newest', name: 'New delivery' },
+      { ...base, id: 'older', name: 'Earlier delivery' },
+      { ...base, id: 'closed', name: 'Archived delivery', archived: 1 },
+    ];
+    let release!: () => void;
+    const pending = new Promise<void>(resolve => { release = resolve; });
+    await page.route('**/api/admin/sample-sets', async route => {
+      if (route.request().method() !== 'GET') return route.fallback();
+      await pending;
+      await route.fulfill({ json: { sets } });
+    });
+    const workspace = page.getByRole('dialog', { name: 'Samples workspace' });
+    const name = workspace.getByRole('textbox', { name: 'Batch name' });
+    try {
+      await page.goto('/admin/compass?sampleOrder=manage&set=older');
+      await expect(workspace).toBeVisible();
+      await expect(name).toHaveCount(0);
+    } finally {
+      release();
+    }
+    await expect(name).toHaveValue('Earlier delivery');
+    for (const id of ['closed', 'unknown']) {
+      await page.goto('/admin/compass?sampleOrder=manage&set=' + id);
+      await expect.poll(() => page.evaluate(() =>
+        JSON.parse(localStorage.getItem('teajia-samples') || '{}').state?.sampleSets?.length
+      )).toBe(sets.length);
+      await expect(workspace.getByText('This batch is not in the active list.')).toBeVisible();
+      await expect(name).toHaveCount(0);
+      await expect(workspace.getByRole('button', { name: 'Batch details' })).toHaveCount(0);
+      await workspace.getByRole('button', { name: 'Back to batches' }).click();
+      await expect(workspace.getByRole('button', { name: /New delivery/ })).toBeVisible();
+      await expect(workspace.getByRole('button', { name: /Earlier delivery/ })).toBeVisible();
+    }
+  });
+
   test('/admin/samples and linked set query open visible sample management UI', async ({ page }) => {
     await installCompassHarness(page, { sampleCart: [CART_ITEM] });
     await openCompass(page);
