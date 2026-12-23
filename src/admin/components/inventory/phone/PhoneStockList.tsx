@@ -116,6 +116,8 @@ export interface PhoneStockListProps {
   samples?: boolean;
   /** The tea panel's tool row for the tea it shows. */
   tools?: (product: Product) => React.ReactNode;
+  /** What a person puts into the tea by hand, the sheet's second side. */
+  yours?: (product: Product) => React.ReactNode;
   /** The supplier menu for a group, in place of the plain details arrow. */
   groupActions?: (label: string, products: Product[]) => React.ReactNode;
   /** The supplier's card for a group (Adrian, 2026-11-29: every tea shop shows its
@@ -143,7 +145,7 @@ function money(n: number): string {
 export const PhoneStockList: React.FC<PhoneStockListProps> = ({
   products, emptyText = 'Nothing matches this view.', groupBy, priceMode, searchActive, selectedIds, incomingByProductId,
   onToggleSelect, onOpenEditor, onUpdate, onMovementRecorded, onOpenSource,
-  sortKey, sortDir = 'asc', onSort, samples = false, tools, groupActions, supplierCard, codeOf, onPhoto, sheet, sheetCount, cards,
+  sortKey, sortDir = 'asc', onSort, samples = false, tools, yours, groupActions, supplierCard, codeOf, onPhoto, sheet, sheetCount, cards,
 }) => {
   const [open, setOpen] = useState<Set<string>>(readOpen);
   const [ownFocusedId, setOwnFocusedId] = useState<string | null>(null);
@@ -426,6 +428,7 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
           onUpdate={onUpdate}
           onMovementRecorded={onMovementRecorded}
           tools={tools?.(focused)}
+          yours={yours?.(focused)}
           {...sheetCount}
         />
       )}

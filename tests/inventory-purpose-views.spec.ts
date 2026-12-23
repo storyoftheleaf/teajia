@@ -123,7 +123,7 @@ test.beforeEach(async ({ page }) => {
 
 async function editDetails(page: Page) {
   await page.getByRole('toolbar', { name: 'Selection actions' }).getByRole('button', { name: 'Edit', exact: true }).click();
-  await page.getByRole('group', { name: 'Quick or deep' }).getByRole('button', { name: 'Deep' }).click();
+  await page.getByRole('group', { name: 'Quick, deep or yours' }).getByRole('button', { name: 'Deep' }).click();
   await page.getByRole('button', { name: 'Everything else' }).click();
 }
 
@@ -260,7 +260,7 @@ test('purpose and sample-size offering persist independently without changing pu
   expect(updateRequests.some(r => 'is_public' in r.body || 'shown_in_shop' in r.body)).toBe(false);
 
   // Samples keep the side bar too (2026-12-22), so the offering is under Deep.
-  await page.getByRole('group', { name: 'Quick or deep' }).getByRole('button', { name: 'Deep' }).click();
+  await page.getByRole('group', { name: 'Quick, deep or yours' }).getByRole('button', { name: 'Deep' }).click();
   await page.getByRole('button', { name: 'Everything else' }).click();
   await page.getByRole('button', { name: 'Sample-size offering' }).click();
   await expect.poll(() => updateRequests.find(r => r.url.endsWith('/sample/publication'))?.body).toEqual({ is_sample: 1 });

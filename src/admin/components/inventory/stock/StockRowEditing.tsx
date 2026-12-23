@@ -10,6 +10,7 @@ import { teaPlace } from '../TeaPlace';
 import { isCurateRow } from '../sampleRows';
 import { isLow, isUnchecked } from '../phone/groupStock';
 import { PhoneTeaSheet } from '../phone/PhoneTeaSheet';
+import { StockTeaYours } from './StockTeaYours';
 import { QuickPhotoSheet } from './QuickPhotoSheet';
 import { stockNextStepLabel, useStockNextStep } from './StockCardSections';
 
@@ -202,6 +203,7 @@ export function useStockRowEditing(o: RowEditingOptions) {
     {sheetProduct && <PhoneTeaSheet product={sheetProduct} onClose={() => setPhoneSheetId(null)}
       onOpenEditor={product => { setPhoneSheetId(null); o.openRecord(product); }}
       onOpenSource={o.openSupplier} onUpdate={(id, field, value) => { void o.onUpdate(id, field, value); }}
+      yours={<StockTeaYours key={sheetProduct.id} tea={sheetProduct} onTaste={editorExtras(sheetProduct).onTaste} onPhoto={editorExtras(sheetProduct).onPhoto} />}
       onMovementRecorded={o.onMovementRecorded} />}
   </>;
 

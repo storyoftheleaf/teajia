@@ -7,6 +7,7 @@ import { LibraryInlineValue } from '../TeaCompass/LibraryInlineValue';
 import { useAppStore } from '../../lib/store';
 import { useNotesStore, type Note } from '../../lib/notesStore';
 import { syncNotes } from '../../lib/notesSync';
+import { serverStampDate } from '../../lib/serverStamp';
 import { noteDay, setNotesUsed, useTeaNotes, useWaitingNotes } from '../../lib/teaNotes';
 
 /** Talk, or tap Type: the recorder, the writing box and its Keep button, for a
@@ -60,7 +61,13 @@ export function NoteUse({ note, onChanged }: { note: Pick<Note, 'id' | 'usedAt'>
 
 /** A Stock tea's notes: talk or type, then what was left, newest first. The
  *  same notes and recorder a sample has on its own record. */
-export function TeaNotes({ productId, shown = 3 }: { productId: string; shown?: number }) {
+export function TeaNotes({ productId, shown = 3, tools, tastings = [] }: {
+  productId: string; shown?: number;
+  /** What else a person can do here, under the recorder (Taste, a photo). */
+  tools?: ReactNode;
+  /** Tastings of this tea, set among the notes by day. */
+  tastings?: ReadonlyArray<{ id: string; at: string; row: ReactNode }>;
+}) {
   const accountId = useAppStore(state => state.activeAccountId);
   const userId = useAppStore(state => state.activeUserId);
   const notes = useTeaNotes(productId);
@@ -74,18 +81,22 @@ export function TeaNotes({ productId, shown = 3 }: { productId: string; shown?: 
     void syncNotes().catch(() => {});
     setText(''); setTyping(false);
   };
+  const time = (at: string) => serverStampDate(at)?.getTime() ?? 0;
+  const left = [...notes.map(note => ({ at: note.createdAt, note, tasting: null })), ...tastings.map(tasting => ({ at: tasting.at, note: null, tasting }))]
+    .sort((a, b) => time(b.at) - time(a.at));
   return <section className="tea-said" aria-label="Your notes" data-testid="tea-notes">
     <NoteComposer look={{ row: 'tea-said__talk', type: 'tea-said__type', box: 'tea-said__box' }}
       recorder={<RecordVoice key={productId} productId={productId} line />}
       typing={typing} onToggle={() => setTyping(open => !open)} text={text} onText={setText}
       keep={<Button variant="quiet" size="sm" type="button" className="tap-target" onClick={keep}>Keep these words</Button>} />
-    {notes.length > 0 && <ul className="tea-said__list">
-      {(all ? notes : notes.slice(0, shown)).map(note => <li key={note.id}>
+    {tools}
+    {left.length > 0 && <ul className="tea-said__list">
+      {(all ? left : left.slice(0, shown)).map(({ note, tasting }) => tasting ? <li key={tasting.id}>{tasting.row}</li> : <li key={note.id}>
         <span className="tea-said__meta">{noteDay(note.createdAt)}<NoteUse note={note} /></span>
         <LibraryInlineValue multiline value={note.text} display={note.text} label={`Edit this ${note.sourceType === 'voice' ? 'voice note' : 'note'}`} className="tea-said__words"
           onSave={async words => { if (words.trim() && words !== note.text) { useNotesStore.getState().updateNote(note.id, words.trim()); void syncNotes().catch(() => {}); } }} />
       </li>)}
     </ul>}
-    {notes.length > shown && <Button variant="quiet" size="sm" type="button" className="tap-target" aria-expanded={all} onClick={() => setAll(open => !open)}>{all ? 'Show fewer' : `Show all ${notes.length}`}</Button>}
+    {left.length > shown && <Button variant="quiet" size="sm" type="button" className="tap-target" aria-expanded={all} onClick={() => setAll(open => !open)}>{all ? 'Show fewer' : `Show all ${left.length}`}</Button>}
   </section>;
 }

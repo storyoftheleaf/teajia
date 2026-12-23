@@ -24,3 +24,7 @@
 .tea-said__words, .tea-said__words > button { display: block; width: 100%; font-family: var(--font-body); font-size: var(--fs-ui-15); line-height: var(--lh-subtitle); color: var(--tea-text); text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; font-variant-numeric: lining-nums; }
 .tea-note-use { font-family: var(--font-sans); font-size: var(--fs-ui-12); color: var(--tea-gold-lt); font-variant-numeric: lining-nums tabular-nums; }
 .tea-note-use[data-used] { color: var(--tea-text-sec); }
+.tea-said__tasted { display: inline-flex; align-items: center; gap: var(--space-1); color: var(--tea-gold-lt); }
+.tea-said__terms { margin: 0; font-size: var(--fs-ui-13); color: var(--tea-text-sec); }
+.tea-said__open { min-height: var(--tap-min); font-size: var(--fs-ui-12); color: var(--tea-text-sec); }
+.tea-said__open:hover { color: var(--tea-text); }

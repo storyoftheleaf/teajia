@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { X as XIcon } from 'lucide-react';
+import { useStepParam } from '../../../../hooks/useStepParam';
+import { TeaSideSwitch, useTalkOpensYours } from '../stock/StockTeaYours';
 import { TeaNotes } from '../../../../components/tea/TeaNotes';
 import { ApiError, api } from '../../../../lib/api';
 import { useAppStore } from '../../../../lib/store';
@@ -41,6 +43,8 @@ export interface PhoneTeaSheetProps {
   onMovementRecorded: (productId: string, afterBalance: number, unit: 'g' | 'unit') => void;
   /** Photo, Taste, Form and More, kept from the 26 October cards. */
   tools?: React.ReactNode;
+  /** Talking, tasting and photos, as the sheet's second side (`side=yours`). */
+  yours?: React.ReactNode;
   /** Optional: the On the shelf line reads more than a number (a sum, a place word)
    *  and says the result before Save. `saved` follows the recount. Left out, a number only. */
   readCount?: {
@@ -103,8 +107,11 @@ export const TapField: React.FC<{
 };
 
 export const PhoneTeaSheet: React.FC<PhoneTeaSheetProps> = ({
-  product, onClose, onOpenEditor, onOpenSource, onUpdate, onMovementRecorded, tools, readCount, countStep,
+  product, onClose, onOpenEditor, onOpenSource, onUpdate, onMovementRecorded, tools, yours, readCount, countStep,
 }) => {
+  const [side, setSide] = useStepParam('side');
+  useTalkOpensYours(product.id, setSide);
+  const mine = side === 'yours' && !!yours;
   const ware = isTeaware(product);
   const unit: 'g' | 'unit' = ware ? 'unit' : 'g';
   const unitWord = ware ? 'pc' : 'g';
@@ -272,6 +279,9 @@ export const PhoneTeaSheet: React.FC<PhoneTeaSheetProps> = ({
         {product.vendor ? <><span aria-hidden="true">·</span><button type="button" onClick={() => onOpenSource(product)} className="truncate py-1.5 -my-1 text-tea-text-sec underline decoration-tea-border underline-offset-2">{product.vendor}</button></> : null}
       </div>
 
+      {yours && <TeaSideSwitch sides={['quick', 'yours']} side={side} onSide={setSide} label="Quick or yours" className="phone-tea-side" />}
+
+      {mine ? <div className="max-h-[52dvh] overflow-y-auto">{yours}</div> : <>
       {/* One ruled band that reads like the list: a small label over each value.
           Whether it needs a recount rides in the Shelf label, not a line of its own. */}
       <div className="mt-2 grid grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto] gap-x-3 border-y border-tea-border py-2.5">
@@ -399,8 +409,8 @@ export const PhoneTeaSheet: React.FC<PhoneTeaSheetProps> = ({
         </form>
       )}
       {error && <p role="alert" className="py-1.5 text-ui-12 text-tea-error">{error}</p>}
-      {/* The newest note alone, so the sheet stays small; the list scrolls inside it when unfolded. */}
-      <div className="max-h-[40dvh] overflow-y-auto"><TeaNotes key={product.id} productId={product.id} shown={1} /></div>
+      {!yours && <div className="max-h-[40dvh] overflow-y-auto"><TeaNotes key={product.id} productId={product.id} shown={1} /></div>}
+      </>}
       <div className="h-1.5" aria-hidden="true" />
     </section>
   );
