@@ -46,6 +46,18 @@ test('what is coming stands by supplier, and a step narrows it', async ({ page }
   await expect(page.getByText('Moonlight', { exact: true }).filter({ visible: true })).toHaveCount(0);
 });
 
+test('a supplier\'s head sticks flush under the steps, with no slice of the teas above it', async ({ page }) => {
+  test.skip((page.viewportSize()?.width ?? 0) < 768, 'the phone lists teas without a sticking head');
+  await page.setViewportSize({ width: 1280, height: 420 });
+  await openWay(page);
+  const gap = () => page.evaluate(() => {
+    const list = document.querySelector<HTMLElement>('[data-testid="inventory-scroll"]')!;
+    list.scrollTop = 60;
+    return document.querySelector('[data-stock-group]>.stock-group-head')!.getBoundingClientRect().top - list.getBoundingClientRect().top;
+  });
+  await expect.poll(gap).toBe(0);
+});
+
 test('it arrived: fix a weight, untick what did not come, one tap', async ({ page }) => {
   const arrived = await openWay(page);
   await page.getByRole('button', { name: 'It arrived', exact: true }).filter({ visible: true }).first().click();
