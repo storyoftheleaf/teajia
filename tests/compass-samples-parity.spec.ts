@@ -6,6 +6,96 @@ const CART_ITEM = { id: 'compass-tea-1', name: '1998 Dong Ding', chineseName: 'å
 test.describe('Sample workflows remain reachable outside the capture method row', () => {
   test.afterEach(async ({ page }) => expectNoUnhandledCompassApi(page));
 
+  test('typing through a preset preserves every digit, a measured zero and an unweighed bag', async ({ page }) => {
+    await installCompassHarness(page);
+    await page.goto('/admin/compass?sampleOrder=manage');
+    const workspace = page.getByRole('dialog', { name: 'Samples workspace' });
+    await workspace.getByRole('button', { name: 'New batch' }).click();
+    await workspace.getByPlaceholder('e.g. July Wuyi samples').fill('Sample measurements');
+    await workspace.getByRole('button', { name: 'Create batch' }).click();
+    await workspace.getByRole('button', { name: 'Add', exact: true }).click();
+    const sheet = workspace.getByRole('dialog', { name: 'Add sample' });
+    const grams = sheet.getByRole('textbox', { name: 'Grams' });
+    const submit = sheet.getByRole('button', { name: 'Add sample' });
+    const portions = [['Dong Ding', '58'], ['Mao Feng', '9.375'], ['Jin Jun Mei', ''], ['Rou Gui', '0']];
+    for (const [name, value] of portions) {
+      await sheet.getByLabel(/Tea Name/).fill(name);
+      await expect(grams).toHaveValue('');
+      if (name === 'Dong Ding') {
+        await grams.fill('876');
+        await expect(submit).toBeDisabled();
+        await sheet.getByRole('button', { name: '10g', exact: true }).click();
+      }
+      if (value) await grams.pressSequentially(value);
+      await expect(grams).toHaveValue(value);
+      await submit.click();
+      await expect(sheet.getByLabel(/Tea Name/)).toHaveValue('');
+    }
+    await page.keyboard.press('Escape');
+    await expect(sheet).toBeHidden();
+    const readWeights = () => page.evaluate(() => {
+      const saved = JSON.parse(localStorage.getItem('teajia-samples') || '{}').state.samples;
+      return Object.fromEntries(saved.map((s: { name: string; grams: number | null }) => [s.name, s.grams]));
+    });
+    const expected = { 'Dong Ding': 58, 'Mao Feng': 9.375, 'Jin Jun Mei': null, 'Rou Gui': 0 };
+    await expect.poll(readWeights).toMatchObject(expected);
+    const editTea = workspace.getByRole('button', { name: 'Edit Dong Ding', exact: true });
+    await editTea.click();
+    const edit = workspace.getByRole('dialog', { name: 'Edit sample' });
+    const custom = edit.getByRole('textbox', { name: 'Grams' });
+    await expect(custom).toHaveValue('58');
+    await custom.fill('');
+    await custom.pressSequentially('8.25');
+    await custom.press('Tab');
+    await expect.poll(readWeights).toMatchObject({ ...expected, 'Dong Ding': 8.25 });
+    await expect(edit.getByLabel('Name', { exact: true })).toHaveValue('Dong Ding');
+    for (const label of ['Chinese name', 'Year', 'Region', 'Notes']) await expect(edit.getByLabel(label, { exact: true })).toHaveCount(1);
+    await page.keyboard.press('Escape');
+    await expect(edit).toBeHidden();
+    await expect(editTea).toBeFocused();
+  });
+
+  test('a late first save keeps the editor open while typing a decimal', async ({ page }) => {
+    await installCompassHarness(page);
+    let release!: () => void;
+    const pending = new Promise<void>(resolve => { release = resolve; });
+    await page.route('**/api/admin/samples', async route => {
+      if (route.request().method() === 'POST') await pending;
+      await route.fallback();
+    });
+    await page.goto('/admin/compass?sampleOrder=manage');
+    const workspace = page.getByRole('dialog', { name: 'Samples workspace' });
+    const editTea = workspace.getByRole('button', { name: 'Edit Da Hong Pao' });
+    const edit = workspace.getByRole('dialog', { name: 'Edit sample' });
+    const grams = edit.getByLabel('Grams', { exact: true });
+    try {
+      await workspace.getByRole('button', { name: 'New batch' }).click();
+      await workspace.getByPlaceholder('e.g. July Wuyi samples').fill('Late confirmation');
+      await workspace.getByRole('button', { name: 'Create batch' }).click();
+      const sheet = workspace.getByRole('dialog', { name: 'Add sample' });
+      await workspace.getByRole('button', { name: 'Add', exact: true }).click();
+      await sheet.getByLabel(/Tea Name/).fill('Da Hong Pao');
+      await sheet.getByRole('button', { name: 'Add sample' }).click();
+      await expect(sheet.getByLabel(/Tea Name/)).toHaveValue('');
+      await page.keyboard.press('Escape');
+      await expect(sheet).toBeHidden();
+      await editTea.click();
+      await grams.fill('8.');
+    } finally {
+      release();
+    }
+    const portion = () => page.evaluate(() => JSON.parse(localStorage.getItem('teajia-samples') || '{}').state.samples[0]);
+    await expect.poll(portion).toMatchObject({ synced: true, name: 'Da Hong Pao' });
+    await expect(grams).toBeFocused();
+    await expect(grams).toHaveValue('8.');
+    await grams.pressSequentially('25');
+    await grams.press('Tab');
+    await expect.poll(portion).toMatchObject({ grams: 8.25 });
+    await page.keyboard.press('Escape');
+    await expect(edit).toBeHidden();
+    await expect(editTea).toBeFocused();
+  });
+
   test('add, import and cost sheets keep focus and submit a gift once on a short screen', async ({ page, isMobile }) => {
     if (isMobile) await page.setViewportSize({ width: 320, height: 568 });
     await installCompassHarness(page);
@@ -43,6 +133,12 @@ test.describe('Sample workflows remain reachable outside the capture method row'
     await page.keyboard.press('Escape');
     await expect(sheet).toBeHidden();
     await expect(add).toBeFocused();
+    await page.evaluate(() => window.dispatchEvent(new Event('online')));
+    await expect.poll(() => page.evaluate(() => {
+      const { samples, sampleSets } = JSON.parse(localStorage.getItem('teajia-samples') || '{}').state;
+      const tea = samples.find((sample: { name: string }) => sample.name === 'Shui Xian');
+      return tea?.synced && sampleSets.find((set: { id: string }) => set.id === tea.setId)?.name;
+    })).toBe('Wuyi gift');
     const status = workspace.getByTitle('Click to change status').first();
     for (let i = 0; i < 8 && !/^favorite/i.test((await status.innerText()).trim()); i++) await status.click();
     await workspace.getByTitle('Graduate to inventory').first().click();

@@ -53,7 +53,7 @@ interface SampleStoreState {
     type?: string;
     year?: number;
     originRegion?: string;
-    grams?: number;
+    grams?: number | null;
     vendorId?: string;
     vendorName?: string;
     teaKey?: string;
@@ -405,7 +405,7 @@ export function createSampleStore(storage?: PersistStorage<SampleStoreState>) {
           setId,
           tastings: [],
           status: 'untasted' as const,
-          grams: ce.grams || 10,
+          grams: ce.grams ?? null,
           photos: [],
           createdAt: now,
           updatedAt: now,
@@ -535,7 +535,7 @@ const useSampleStoreScope = globalThis as unknown as Record<string, UseSampleSto
 const LOCAL_ONLY_SAMPLE_FIELDS = [
   'inventoryHoldingProductId', 'lastHoldingUseAt',
   'holdingUsePendingIdempotencyKey', 'holdingUsePendingQuantity',
-  'holdingUsePendingExpectedBalance', 'holdingUsePendingProductId',
+  'holdingUsePendingExpectedBalance', 'holdingUsePendingProductId', 'holdingUsePendingSource',
   'completedHoldingMovement',
 ] as const satisfies ReadonlyArray<keyof TeaSample>;
 

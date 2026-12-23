@@ -28,6 +28,7 @@ describe('a sync keeps the holding bookkeeping the server does not store', () =>
       holdingUsePendingQuantity: 10,
       holdingUsePendingExpectedBalance: 42,
       holdingUsePendingProductId: 'holding-1',
+      holdingUsePendingSource: { note: 'Sample portion: Dong Ding', compassEntryId: 'entry-1' },
     })) }));
 
     store.getState().reconcileRemote(ACCOUNT, [remote({ name: 'Dong Ding (renamed)' })], [set()]);
@@ -39,6 +40,7 @@ describe('a sync keeps the holding bookkeeping the server does not store', () =>
       holdingUsePendingQuantity: 10,
       holdingUsePendingExpectedBalance: 42,
       holdingUsePendingProductId: 'holding-1',
+      holdingUsePendingSource: { note: 'Sample portion: Dong Ding', compassEntryId: 'entry-1' },
     });
   });
 

@@ -46,6 +46,7 @@ export interface TeaSample {
   holdingUsePendingQuantity?: number;
   holdingUsePendingExpectedBalance?: number;
   holdingUsePendingProductId?: string;
+  holdingUsePendingSource?: { note: string; compassEntryId?: string };
   completedHoldingMovement?: {
     id: string;
     idempotencyKey: string;
@@ -63,7 +64,7 @@ export interface TeaSample {
 
   // Status
   status: SampleStatus;
-  grams: number;              // Amount in sample bag (5-15g typical)
+  grams: number | null;       // null until weighed. A measured zero is an empty portion.
 
   // Meta
   notes?: string;             // Admin private notes
@@ -112,7 +113,7 @@ export function createEmptySample(setId: string, defaults?: {
     inventoryHoldingProductId: defaults?.inventoryHoldingProductId,
     tastings: [],
     status: 'untasted',
-    grams: 10,
+    grams: null,
     photos: [],
     createdAt: now,
     updatedAt: now,

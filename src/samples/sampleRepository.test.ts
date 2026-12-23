@@ -29,6 +29,36 @@ describe('sample repository', () => {
     });
   });
 
+  it('omits unweighed grams on create and edit, while sending zero and fractional measurements', async () => {
+    const row = { ...remoteSample, grams: null };
+    const remote = {
+      sampleSets: { list: vi.fn(), create: vi.fn(), update: vi.fn(), remove: vi.fn() },
+      samples: { list: vi.fn(), create: vi.fn().mockResolvedValue(row), update: vi.fn().mockResolvedValue(row), remove: vi.fn() },
+    };
+    const repository = createSampleRepository({ remote });
+    const portion = createEmptySample(remoteSet.id);
+    expect((await repository.createSample(portion)).grams).toBeNull();
+    expect(remote.samples.create.mock.calls[0][0]).not.toHaveProperty('grams');
+    await repository.updateSample(row.id, { name: 'Updated', grams: null });
+    expect(remote.samples.update.mock.calls[0][1]).toEqual({ name: 'Updated' });
+    await repository.updateSample(row.id, { grams: 0 });
+    await repository.updateSample(row.id, { grams: 8.25 });
+    expect(remote.samples.update.mock.calls.slice(1).map(([, write]) => write)).toEqual([{ grams: 0 }, { grams: 8.25 }]);
+  });
+
+  it('preserves the Library measurement when importing portions without inventing a weight', () => {
+    const store = useSampleStore.getState();
+    store.switchAccount('acct-a');
+    store.importFromCompass([
+      { id: 'tea-1', name: 'Not weighed' },
+      { id: 'tea-2', name: 'Empty', grams: 0 },
+      { id: 'tea-3', name: 'Measured', grams: 8.25 },
+    ], remoteSet.id);
+    expect(useSampleStore.getState().samples.map(s => [s.name, s.grams])).toEqual([
+      ['Not weighed', null], ['Empty', 0], ['Measured', 8.25],
+    ]);
+  });
+
   it('leaves the first compass read to useCompassSync on clean boot, but refreshes on standalone sync', async () => {
     const hydrate = vi.spyOn(compass, 'hydrateCompassEntries').mockResolvedValue();
     vi.spyOn(api.sampleSets, 'list').mockResolvedValue({ sets: [] });

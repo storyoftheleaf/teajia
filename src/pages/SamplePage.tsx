@@ -328,7 +328,7 @@ const SamplePage: React.FC = () => {
             <span className={`inline-flex px-2 py-0.5 rounded-full text-ui-10 uppercase tracking-[0.15em] ${statusCfg.color}`}>
               {statusCfg.label}
             </span>
-            {sample.grams > 0 && (
+            {sample.grams != null && (
               <span className="inline-flex px-2 py-0.5 rounded-full text-ui-10 uppercase tracking-[0.15em] bg-tea-elevated text-tea-text-sec">
                 {sample.grams}g
               </span>

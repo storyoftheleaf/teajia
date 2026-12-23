@@ -3,7 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Printer, Trash2, Edit3, Package, Leaf, X, ChevronDown, ChevronUp, ArrowLeft, Archive, Info, Compass, ShoppingBag, Download } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useSampleStore } from './sampleStore';
-import { createEmptySample, createEmptySampleSet, SAMPLE_GRAM_PRESETS, SAMPLE_STATUS_CONFIG } from './types';
+import { createEmptySample, createEmptySampleSet, SAMPLE_STATUS_CONFIG } from './types';
+import { SampleWeightField, readSampleWeight, type SampleWeight } from './SampleWeightField';
 import { SampleLabelSheet } from './SampleLabelSheet';
 import { useCurateRedesign } from '../components/curate/curateRedesign';
 import { PAIR_WORDS } from '../components/curate/DecisionControl';
@@ -68,7 +69,8 @@ function QuickAddSheet({ setId, sourceName, sourceId, onClose }: QuickAddSheetPr
   const [chineseName, setChineseName] = useState<string | undefined>(undefined);
   const [type, setType] = useState<TeaType | undefined>(undefined);
   const [year, setYear] = useState('');
-  const [grams, setGrams] = useState(10);
+  const [weight, setWeight] = useState<SampleWeight>(null);
+  const grams = readSampleWeight(weight);
   const [region, setRegion] = useState('');
   const [addedFeedback, setAddedFeedback] = useState(false);
   const field = React.useId();
@@ -117,7 +119,7 @@ function QuickAddSheet({ setId, sourceName, sourceId, onClose }: QuickAddSheetPr
 
   const handleAdd = useCallback(() => {
     const trimmed = name.trim();
-    if (!trimmed) return;
+    if (!trimmed || grams === undefined) return;
 
     const sample = createEmptySample(setId, {
       sourceName: localVendorName,
@@ -143,7 +145,7 @@ function QuickAddSheet({ setId, sourceName, sourceId, onClose }: QuickAddSheetPr
     compassEntry.isSample = true;
     compassEntry.sampleState = 'received';
     compassEntry.sampleSetId = setId;
-    compassEntry.sampleGrams = grams;
+    if (grams !== null) compassEntry.sampleGrams = grams;
     compassEntry.teaKey = sample.teaKey;
 
     sample.compassEntryId = compassEntry.id;
@@ -162,6 +164,7 @@ function QuickAddSheet({ setId, sourceName, sourceId, onClose }: QuickAddSheetPr
     setChineseName(undefined);
     setYear('');
     setRegion('');
+    setWeight(null);
     // The submit button becomes disabled. Keep keyboard focus inside the sheet for the next tea.
     document.getElementById(field + '-name')?.focus();
     setAddedFeedback(true);
@@ -298,43 +301,14 @@ function QuickAddSheet({ setId, sourceName, sourceId, onClose }: QuickAddSheetPr
             />
           </div>
 
-          {/* Grams */}
-          <div>
-            <label htmlFor={field + '-grams'} className="text-ui-12 text-tea-text-sec block mb-1.5">Grams</label>
-            <div className="flex flex-wrap gap-1 items-center">
-              {SAMPLE_GRAM_PRESETS.map((g) => (
-                <button
-                  key={g}
-                  aria-pressed={grams === g}
-                  className={`pill num ${grams === g ? 'pill-active' : ''}`}
-                  onClick={() => setGrams(g)}
-                >
-                  {g}g
-                </button>
-              ))}
-              <input id={field + '-grams'}
-                type="number"
-                min="1"
-                max="500"
-                value={SAMPLE_GRAM_PRESETS.includes(grams) ? '' : grams}
-                onChange={(e) => {
-                  const v = parseInt(e.target.value, 10);
-                  if (!isNaN(v) && v > 0) setGrams(v);
-                }}
-                placeholder="custom"
-                className="min-h-tap w-24 bg-tea-surface text-tea-text rounded-md px-2 py-1 text-ui-16 num
-                           border border-tea-border focus:border-tea-gold outline-none
-                           placeholder:text-tea-text-dim"
-              />
-            </div>
-          </div>
+          <SampleWeightField value={weight} onChange={setWeight} />
         </div>
 
         {/* Add button */}
         <div className="shrink-0 px-4 pb-5 pt-1">
           <button
             onClick={handleAdd}
-            disabled={!name.trim()}
+            disabled={!name.trim() || grams === undefined}
             className="tap-target min-h-tap w-full bg-tea-accent-sub text-tea-gold flex items-center justify-center gap-1.5 text-ui-12 font-semibold disabled:opacity-30 disabled:cursor-default"
           >
             <Plus size={14} />
@@ -360,6 +334,7 @@ function useStatusLabel() {
 
 interface SampleCardProps {
   sample: TeaSample;
+  editId: string;
   onEdit: (id: string) => void;
   onDelete: (id: string) => void;
   onStatusChange: (id: string, status: SampleStatus) => void;
@@ -371,7 +346,7 @@ interface SampleCardProps {
   noteCount?: number;
 }
 
-function SampleCard({ sample, onEdit, onDelete, onStatusChange, onTaste, onGraduate, bulkMode, isSelected, onToggleSelect, noteCount }: SampleCardProps) {
+function SampleCard({ sample, editId, onEdit, onDelete, onStatusChange, onTaste, onGraduate, bulkMode, isSelected, onToggleSelect, noteCount }: SampleCardProps) {
   const navigate = useNavigate();
   const [confirmDelete, setConfirmDelete] = useState(false);
   const statusLabel = useStatusLabel();
@@ -405,7 +380,7 @@ function SampleCard({ sample, onEdit, onDelete, onStatusChange, onTaste, onGradu
         <div className="text-ui-16 text-tea-text truncate">{sample.name || 'Unnamed'}</div>
         <div className="flex items-center gap-2 text-ui-12 text-tea-text-dim">
           {sample.year && <span className="num">{sample.year}</span>}
-          <span className="num">{sample.grams}g</span>
+          <span className="num">{sample.grams == null ? 'Not weighed' : `${sample.grams}g`}</span>
           {sample.originRegion && <span className="truncate">{sample.originRegion}</span>}
         </div>
         {sample.tastings && sample.tastings.length > 0 && (
@@ -439,7 +414,8 @@ function SampleCard({ sample, onEdit, onDelete, onStatusChange, onTaste, onGradu
       </button>
 
       <button
-        onClick={() => onEdit(sample.id)}
+        id={editId}
+        onClick={event => { event.currentTarget.focus(); onEdit(sample.id); }}
         aria-label={`Edit ${sample.name || 'sample'}`}
         className="tap-target p-1 text-tea-text-sec hover:text-tea-text transition-colors"
       >
@@ -458,7 +434,7 @@ function SampleCard({ sample, onEdit, onDelete, onStatusChange, onTaste, onGradu
 
       {(sample.status === 'favorite' || sample.status === 'ordering') && !sample.productId && (
         <button
-          onClick={() => onGraduate?.(sample)}
+          onClick={event => { event.currentTarget.focus(); onGraduate?.(sample); }}
           className="tap-target p-1 text-tea-text-sec hover:text-tea-gold-lt transition-colors"
           title="Graduate to inventory"
         >
@@ -602,7 +578,7 @@ function CompassImportModal({ setId, onClose, defaultVendorId, defaultVendorName
       type: e.type,
       year: e.year,
       originRegion: e.originRegion,
-      grams: e.sampleGrams || 10,
+      grams: e.sampleGrams ?? null,
       vendorId: e.vendorId,
       vendorName: e.vendorName,
       teaKey: e.teaKey,
@@ -709,6 +685,9 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
   const {
     sampleSets,
     samples,
+    accountScopeId,
+    activeSampleId,
+    setActiveSample,
     addSampleSet,
     updateSampleSet,
     removeSample,
@@ -743,7 +722,11 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
       ? initialSetId
       : sampleSets.filter(s => !s.archived).length > 0 ? sampleSets.filter(s => !s.archived)[0].id : null
   );
-  const [editingSampleId, setEditingSampleId] = useState<string | null>(null);
+  // Only this workspace opens the sheet. The store follows the draft's id
+  // when the server assigns its saved id, even while someone is typing.
+  const [editingAccount, setEditingAccount] = useState<string | null>();
+  const editingSampleId = editingAccount === accountScopeId ? activeSampleId : null;
+  const editButton = React.useId();
   const [showLabels, setShowLabels] = useState(false);
   const [statusFilter, setStatusFilter] = useState<SampleStatus | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -777,13 +760,15 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
     window.requestAnimationFrame(() => nestedTriggerRef.current?.focus());
   }, []);
   const closeEdit = useCallback(() => {
-    setEditingSampleId(null);
-    window.requestAnimationFrame(() => nestedTriggerRef.current?.focus());
-  }, []);
+    const trigger = editButton + editingSampleId;
+    setEditingAccount(undefined);
+    setActiveSample(null);
+    window.requestAnimationFrame(() => document.getElementById(trigger)?.focus());
+  }, [editButton, editingSampleId, setActiveSample]);
   const openEdit = useCallback((sampleId: string) => {
-    nestedTriggerRef.current = document.activeElement as HTMLElement | null;
-    setEditingSampleId(sampleId);
-  }, []);
+    setActiveSample(sampleId);
+    setEditingAccount(accountScopeId);
+  }, [accountScopeId, setActiveSample]);
   const nestedOpen = showLabels || editingSampleId != null || showQuickAdd || showCompassImport || costPrompt != null;
   useEffect(() => {
     onNestedOverlayChange?.(nestedOpen);
@@ -1143,7 +1128,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
             >
               <Printer size={15} />
             </button>
-            <button onClick={() => setShowCompassImport(true)} className="tap-target nav-control nav-control-sm" title="Import from Library" aria-label="Import from Library">
+            <button onClick={event => { event.currentTarget.focus(); setShowCompassImport(true); }} className="tap-target nav-control nav-control-sm" title="Import from Library" aria-label="Import from Library">
               <Download size={15} />
             </button>
             <div className="w-px h-4 bg-tea-border mx-0.5" />
@@ -1395,6 +1380,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
                   <SampleCard
                     key={sample.id}
                     sample={sample}
+                    editId={editButton + sample.id}
                     onEdit={openEdit}
                     onDelete={handleDeleteSample}
                     onStatusChange={handleStatusChange}
@@ -1471,6 +1457,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
                 <SampleCard
                   key={sample.id}
                   sample={sample}
+                  editId={editButton + sample.id}
                   onEdit={openEdit}
                   onDelete={handleDeleteSample}
                   onStatusChange={handleStatusChange}
@@ -1599,6 +1586,14 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
 
 // ── Inline Edit Modal ──────────────────────────────────────────────────
 
+const clearedPendingUse = {
+  holdingUsePendingIdempotencyKey: undefined,
+  holdingUsePendingQuantity: undefined,
+  holdingUsePendingExpectedBalance: undefined,
+  holdingUsePendingProductId: undefined,
+  holdingUsePendingSource: undefined,
+} satisfies Partial<TeaSample>;
+
 function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () => void }) {
   const { getSample, updateSample } = useSampleStore();
   const sample = getSample(sampleId);
@@ -1612,7 +1607,8 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
   const useHoldingButtonRef = useRef<HTMLButtonElement>(null);
   const cancelHoldingUseRef = useRef<HTMLButtonElement>(null);
   const holdingStatusRef = useRef<HTMLParagraphElement>(null);
-  const useDescription = React.useId();
+  const field = React.useId();
+  const [weightDraft, setWeightDraft] = useState<string | null>(null);
   const linkedHolding = products.find((product) => product.id === sample?.inventoryHoldingProductId);
   const showingUse = confirmingUse && !!linkedHolding;
 
@@ -1649,18 +1645,22 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
   }, [showingUse]);
 
   if (!sample) return null;
+  const weight = weightDraft ?? sample.grams;
+  const grams = readSampleWeight(weight);
+  const saveWeight = (next: number) => {
+    if (next !== sample.grams) updateSample(sampleId, { grams: next });
+    setWeightDraft(null);
+  };
+
   // A lost reply leaves a use pending even if the portion has since been edited.
-  const quantity = sample.holdingUsePendingQuantity ?? sample.grams;
+  const quantity = sample.holdingUsePendingQuantity ?? grams;
 
   const holdingChanged = (sample.inventoryHoldingProductId || '') !== holdingProductId;
   const saveHoldingLink = () => {
     if (!holdingChanged) return;
     updateSample(sampleId, {
       inventoryHoldingProductId: holdingProductId || undefined,
-      holdingUsePendingIdempotencyKey: undefined,
-      holdingUsePendingQuantity: undefined,
-      holdingUsePendingExpectedBalance: undefined,
-      holdingUsePendingProductId: undefined,
+      ...clearedPendingUse,
       completedHoldingMovement: undefined,
       lastHoldingUseAt: undefined,
     });
@@ -1669,18 +1669,23 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
   };
 
   const confirmHoldingUse = async () => {
-    if (!linkedHolding || usingHolding || holdingRequestInFlightRef.current || sample.completedHoldingMovement) return;
+    if (!linkedHolding || holdingChanged || quantity == null || quantity <= 0 || usingHolding || holdingRequestInFlightRef.current || sample.completedHoldingMovement) return;
     holdingRequestInFlightRef.current = true;
     setUsingHolding(true);
     setHoldingMessage('');
     const idempotencyKey = sample.holdingUsePendingIdempotencyKey || `sample:${sample.id}:${crypto.randomUUID()}`;
     const expectedBalance = sample.holdingUsePendingExpectedBalance ?? linkedHolding.stockGrams;
     const productId = sample.holdingUsePendingProductId ?? linkedHolding.id;
+    // The server checks the original note and Library link on an idempotent retry.
+    const source = sample.holdingUsePendingSource ?? {
+      note: `Sample portion: ${sample.name || sample.id}`, compassEntryId: sample.compassEntryId,
+    };
     updateSample(sampleId, {
       holdingUsePendingIdempotencyKey: idempotencyKey,
       holdingUsePendingQuantity: quantity,
       holdingUsePendingExpectedBalance: expectedBalance,
       holdingUsePendingProductId: productId,
+      holdingUsePendingSource: source,
     });
     try {
       const result = await api.stockMovements.create(productId, {
@@ -1689,16 +1694,17 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
         unit: 'g',
         expected_balance: expectedBalance,
         idempotency_key: idempotencyKey,
-        note: `Sample portion: ${sample.name || sample.id}`,
-        source_compass_entry_id: sample.compassEntryId,
+        note: source.note,
+        source_compass_entry_id: source.compassEntryId,
       });
+      // The same portion may have received its saved id while the movement
+      // was in flight. Complete only the exact request we started.
+      const saved = useSampleStore.getState().samples.find(s => s.holdingUsePendingIdempotencyKey === idempotencyKey);
+      if (!saved) return;
       const recordedAt = new Date().toISOString();
-      updateSample(sampleId, {
+      updateSample(saved.id, {
         lastHoldingUseAt: recordedAt,
-        holdingUsePendingIdempotencyKey: undefined,
-        holdingUsePendingQuantity: undefined,
-        holdingUsePendingExpectedBalance: undefined,
-        holdingUsePendingProductId: undefined,
+        ...clearedPendingUse,
         completedHoldingMovement: {
           id: result?.id || idempotencyKey,
           idempotencyKey,
@@ -1737,10 +1743,7 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
 
   const prepareAnotherHoldingUse = () => {
     updateSample(sampleId, {
-      holdingUsePendingIdempotencyKey: undefined,
-      holdingUsePendingQuantity: undefined,
-      holdingUsePendingExpectedBalance: undefined,
-      holdingUsePendingProductId: undefined,
+      ...clearedPendingUse,
       completedHoldingMovement: undefined,
     });
     setHoldingMessage('Ready to record a separate sample use');
@@ -1774,8 +1777,8 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
 
         <div inert={showingUse} className="min-h-0 space-y-3 overflow-y-auto overscroll-contain">
           <div>
-            <label className="text-ui-12 text-tea-text-sec block mb-1">Name</label>
-            <AutocompleteInput
+            <label htmlFor={field + '-name'} className="text-ui-12 text-tea-text-sec block mb-1">Name</label>
+            <AutocompleteInput id={field + '-name'}
               value={sample.name}
               onChange={(val) => updateSample(sampleId, { name: val })}
               suggestions={editVarietySuggestions}
@@ -1788,8 +1791,8 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
           </div>
 
           <div>
-            <label className="text-ui-12 text-tea-text-sec block mb-1">Chinese name</label>
-            <input
+            <label htmlFor={field + '-chinese'} className="text-ui-12 text-tea-text-sec block mb-1">Chinese name</label>
+            <input id={field + '-chinese'}
               type="text"
               value={sample.chineseName || ''}
               onChange={(e) => updateSample(sampleId, { chineseName: e.target.value || undefined })}
@@ -1799,11 +1802,12 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
           </div>
 
           <div>
-            <label className="text-ui-12 text-tea-text-sec block mb-1">Type</label>
-            <div className="flex flex-wrap gap-1">
+            <span id={field + '-type'} className="text-ui-12 text-tea-text-sec block mb-1">Type</span>
+            <div role="group" aria-labelledby={field + '-type'} className="flex flex-wrap gap-1">
               {TEA_TYPES.map((t) => (
                 <button
                   key={t}
+                  aria-pressed={sample.type === t}
                   className={`pill text-ui-12 ${sample.type === t ? 'pill-active' : ''}`}
                   onClick={() => updateSample(sampleId, { type: sample.type === t ? undefined : t })}
                 >
@@ -1813,10 +1817,10 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
             </div>
           </div>
 
-          <div className="flex gap-3">
-            <div className="flex-1">
-              <label className="text-ui-12 text-tea-text-sec block mb-1">Year</label>
-              <input
+          <div className="flex flex-wrap gap-3">
+            <div className="w-24">
+              <label htmlFor={field + '-year'} className="text-ui-12 text-tea-text-sec block mb-1">Year</label>
+              <input id={field + '-year'}
                 type="number"
                 value={sample.year || ''}
                 onChange={(e) => updateSample(sampleId, { year: e.target.value ? parseInt(e.target.value, 10) : undefined })}
@@ -1824,38 +1828,19 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
                            focus:outline-none focus:ring-1 focus:ring-tea-gold/30"
               />
             </div>
-            <div className="flex-1">
-              <label className="text-ui-12 text-tea-text-sec block mb-1">Grams</label>
-              <div className="flex flex-wrap gap-1">
-                {SAMPLE_GRAM_PRESETS.map((g) => (
-                  <button
-                    key={g}
-                    className={`pill text-ui-12 num ${sample.grams === g ? 'pill-active' : ''}`}
-                    onClick={() => updateSample(sampleId, { grams: g })}
-                  >
-                    {g}
-                  </button>
-                ))}
-                <input
-                  type="number"
-                  min="1"
-                  max="500"
-                  value={SAMPLE_GRAM_PRESETS.includes(sample.grams) ? '' : sample.grams}
-                  onChange={(e) => {
-                    const v = parseInt(e.target.value, 10);
-                    if (!isNaN(v) && v > 0) updateSample(sampleId, { grams: v });
-                  }}
-                  placeholder="custom g"
-                  className="min-h-tap w-24 bg-tea-bg text-tea-text rounded-md px-2 py-1 text-ui-16 num
-                             placeholder:text-tea-text-dim focus:outline-none focus:ring-1 focus:ring-tea-gold/30"
-                />
-              </div>
+            <div className="min-w-0 flex-1">
+              <SampleWeightField
+                value={weight}
+                measured={sample.grams != null}
+                onChange={value => typeof value === 'number' ? saveWeight(value) : setWeightDraft(value)}
+                onCommit={() => { if (grams != null) saveWeight(grams); }}
+              />
             </div>
           </div>
 
           <div>
-            <label className="text-ui-12 text-tea-text-sec block mb-1">Region</label>
-            <input
+            <label htmlFor={field + '-region'} className="text-ui-12 text-tea-text-sec block mb-1">Region</label>
+            <input id={field + '-region'}
               type="text"
               value={sample.originRegion || ''}
               onChange={(e) => updateSample(sampleId, { originRegion: e.target.value || undefined })}
@@ -1866,7 +1851,7 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
 
           <div>
             <div className="flex items-center gap-1 mb-1">
-              <label className="text-ui-12 text-tea-text-sec">Status</label>
+              <span id={field + '-status'} className="text-ui-12 text-tea-text-sec">Status</span>
               <div className="group relative">
                 <Info size={11} className="text-tea-text-dim cursor-help" />
                 <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 w-52 bg-tea-elevated text-tea-text-sec text-ui-12 rounded p-2 opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity z-10 leading-relaxed">
@@ -1874,12 +1859,13 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
                 </div>
               </div>
             </div>
-            <div className="flex flex-wrap gap-1">
+            <div role="group" aria-labelledby={field + '-status'} className="flex flex-wrap gap-1">
               {(Object.keys(SAMPLE_STATUS_CONFIG) as Array<keyof typeof SAMPLE_STATUS_CONFIG>).map((status) => {
                 const cfg = SAMPLE_STATUS_CONFIG[status];
                 return (
                   <button
                     key={status}
+                    aria-pressed={sample.status === status}
                     className={`pill text-ui-12 ${sample.status === status ? 'pill-active' : ''}`}
                     onClick={() => updateSample(sampleId, { status })}
                   >
@@ -1891,8 +1877,8 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
           </div>
 
           <div>
-            <label className="text-ui-12 text-tea-text-sec block mb-1">Notes</label>
-            <textarea
+            <label htmlFor={field + '-notes'} className="text-ui-12 text-tea-text-sec block mb-1">Notes</label>
+            <textarea id={field + '-notes'}
               value={sample.notes || ''}
               onChange={(e) => updateSample(sampleId, { notes: e.target.value || undefined })}
               rows={3}
@@ -1923,7 +1909,7 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
               )}
             </div>
             {holdingMessage && <p ref={holdingStatusRef} tabIndex={-1} role="status" className="mt-2 text-ui-12 text-tea-text-sec">{holdingMessage}</p>}
-            {linkedHolding && !holdingChanged && !sample.completedHoldingMovement && (
+            {linkedHolding && !holdingChanged && !sample.completedHoldingMovement && quantity != null && quantity > 0 && (
               <button ref={useHoldingButtonRef} type="button" onClick={() => setConfirmingUse(true)} className="tap-target mt-2 text-ui-12 text-tea-gold hover:text-tea-gold-lt">
                 {sample.holdingUsePendingIdempotencyKey ? `Retry ${quantity}g sample use` : `Use ${quantity}g from holding`}
               </button>
@@ -1941,12 +1927,12 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
 
         {showingUse && (
           <div
-            role="dialog" aria-modal="true" aria-label="Confirm sample use" aria-describedby={useDescription}
+            role="dialog" aria-modal="true" aria-label="Confirm sample use" aria-describedby={field + '-use'}
             onKeyDown={handleHoldingUseDialogKeyDown}
             className="fixed inset-x-0 top-0 bottom-nav z-10 flex items-end lg:items-center justify-center bg-black/50 p-4"
           >
             <div className="flex max-h-full min-w-0 w-full max-w-md flex-col rounded bg-tea-elevated p-3">
-              <div id={useDescription} className="min-h-0 overflow-y-auto overscroll-contain break-words">
+              <div id={field + '-use'} className="min-h-0 overflow-y-auto overscroll-contain break-words">
                 <p className="text-ui-16 text-tea-text">Record {quantity}g used from {linkedHolding.givenName || linkedHolding.productName}?</p>
                 <p className="mt-1 text-ui-12 text-tea-text-sec">
                   {usingHolding ? 'Waiting for Inventory to confirm the change.' : sample.holdingUsePendingIdempotencyKey

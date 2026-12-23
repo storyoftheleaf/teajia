@@ -1,4 +1,5 @@
-import { hydrateCompassEntries } from '../lib/teaCompassSync';
+import { hydrateCompassEntries, syncCompassEntries } from '../lib/teaCompassSync';
+import { useTeaCompassStore } from '../lib/teaCompassStore';
 import {
   api,
   isTokenScopedToAccount,
@@ -66,7 +67,7 @@ export function sampleFromApi(row: SampleApiRow): SyncedTeaSample {
     setId: row.set_id,
     tastings: (row.tastings ?? []).map(tastingFromApi),
     status: SAMPLE_STATUSES.has(row.status as SampleStatus) ? row.status as SampleStatus : 'untasted',
-    grams: row.grams,
+    grams: row.grams ?? null,
     notes: row.notes,
     photos: arrayValue(row.photos),
     createdAt: row.created_at,
@@ -139,7 +140,7 @@ function sampleToApi(sample: TeaSample): SampleApiWrite {
     compass_entry_id: sample.compassEntryId,
     set_id: sample.setId,
     status: sample.status,
-    grams: sample.grams,
+    ...(sample.grams == null ? {} : { grams: sample.grams }),
     notes: sample.notes,
     photos: sample.photos,
     tea_key: sample.teaKey,
@@ -164,6 +165,8 @@ function sampleUpdatesToApi(updates: Partial<TeaSample>): Partial<SampleApiWrite
   };
   const output: Partial<SampleApiWrite> = {};
   for (const [clientKey, apiKey] of Object.entries(keyMap) as Array<[keyof TeaSample, keyof SampleApiWrite]>) {
+    // The API marks a weight as measured whenever the grams key is present.
+    if (clientKey === 'grams' && updates.grams == null) continue;
     if (clientKey in updates) output[apiKey] = updates[clientKey] as never;
   }
   return output;
@@ -188,12 +191,17 @@ export function createSampleRepository(options: {
   // authoritative lists between hydration and sync; no later call can reuse it.
   async function syncAccount(accountId: string, hydrateFirst: boolean): Promise<{ status: 'not-ready' | 'synced' | 'stale' }> {
     const requestGeneration = ++operationGeneration;
+    // Even a second person signing in to the same shop owns a different
+    // Library queue. Never resume this save using their pending work.
+    const revision = useTeaCompassStore.getState().accountScopeRevision;
+    const stillCurrent = () => canApply(requestGeneration, accountId)
+      && useTeaCompassStore.getState().accountScopeRevision === revision;
     if (!isReady(accountId)) return { status: 'not-ready' };
     const [initialSets, initialSamples] = await Promise.all([
       remote.sampleSets.list(BACKGROUND_REQUEST),
       remote.samples.list(undefined, BACKGROUND_REQUEST),
     ]);
-    if (!canApply(requestGeneration, accountId)) return { status: 'stale' };
+    if (!stillCurrent()) return { status: 'stale' };
 
     if (hydrateFirst) {
       const samples = initialSamples.samples.map(sampleFromApi);
@@ -201,7 +209,7 @@ export function createSampleRepository(options: {
       // Reconcile before the write snapshot, just as the former hydrate→sync
       // chain did, while retaining this operation's generation and read pair.
       if (!store.getState().reconcileRemote(accountId, samples, sampleSets)
-        || !canApply(requestGeneration, accountId)) return { status: 'stale' };
+        || !stillCurrent()) return { status: 'stale' };
     }
 
     const snapshot = store.getState();
@@ -219,7 +227,7 @@ export function createSampleRepository(options: {
     let wroteRemote = false;
 
     for (const id of snapshot.sampleTombstones) {
-      if (!canApply(requestGeneration, accountId)) return { status: 'stale' };
+      if (!stillCurrent()) return { status: 'stale' };
       if (remoteSamplesById.has(id)) {
         await remote.samples.remove(id, BACKGROUND_REQUEST);
         wroteRemote = true;
@@ -227,7 +235,7 @@ export function createSampleRepository(options: {
       remoteSamplesById.delete(id);
     }
     for (const id of snapshot.sampleSetTombstones) {
-      if (!canApply(requestGeneration, accountId)) return { status: 'stale' };
+      if (!stillCurrent()) return { status: 'stale' };
       if (remoteSetsById.has(id)) {
         await remote.sampleSets.remove(id, BACKGROUND_REQUEST);
         wroteRemote = true;
@@ -238,22 +246,43 @@ export function createSampleRepository(options: {
       }
     }
 
-    // Sets are the parent record for every sample. Persist all set outbox
-    // entries before attempting any sample create/update.
+    // Quick Add creates three linked records. A Library tea naming a batch
+    // needs the batch first, and the portion needs the tea. A list of existing
+    // teas still adopts the server's supplier batches without creating a set.
+    const library = useTeaCompassStore.getState();
+    const linked = new Set(snapshot.samples.filter(s => !s.synced && s.compassEntryId).map(s => s.compassEntryId));
+    const pendingTeas = library.accountScopeId === accountId
+      ? library.entries.filter(entry => !entry.synced && linked.has(entry.id))
+      : [];
+    const neededSets = new Set(pendingTeas.map(entry => entry.sampleSetId));
     for (const sampleSet of snapshot.sampleSets.filter((item) => item.synced !== true)) {
-      if (!canApply(requestGeneration, accountId)) return { status: 'stale' };
+      if (!stillCurrent()) return { status: 'stale' };
       const members = snapshot.samples.filter((sample) => sample.setId === sampleSet.id);
-      if (!remoteSetsById.has(sampleSet.id) && members.length > 0 && members.every((sample) => sample.compassEntryId)) continue;
+      if (!neededSets.has(sampleSet.id) && !remoteSetsById.has(sampleSet.id)
+        && members.length > 0 && members.every(sample => sample.compassEntryId)) continue;
       const persisted = sampleSet.accountId === accountId || remoteSetsById.has(sampleSet.id);
       const row = persisted && remoteSetsById.has(sampleSet.id)
         ? await remote.sampleSets.update(sampleSet.id, sampleSetUpdatesToApi(sampleSet), BACKGROUND_REQUEST)
         : await remote.sampleSets.create(sampleSetToApi(sampleSet), BACKGROUND_REQUEST);
       wroteRemote = true;
       remoteSetsById.set(row.id, row);
+      if (!stillCurrent()) return { status: 'stale' };
+      if (neededSets.has(sampleSet.id) && !sampleSet.accountId) {
+        if (row.id !== sampleSet.id || row.account_id !== accountId) throw new Error('The batch could not be confirmed.');
+        if (store.getState().getSampleSet(sampleSet.id)?.updatedAt !== sampleSet.updatedAt) return { status: 'stale' };
+        store.getState().markRemoteCommitted(accountId, [], [sampleSet.id]);
+      }
+    }
+    if (pendingTeas.length) {
+      await syncCompassEntries(accountId);
+      const current = useTeaCompassStore.getState();
+      if (!stillCurrent()) return { status: 'stale' };
+      const saved = new Set(current.entries.filter(entry => entry.synced).map(entry => entry.id));
+      if (pendingTeas.some(entry => !saved.has(entry.id))) throw new Error('The tea is still waiting to save to the Library.');
     }
     const canonicalIds = new Map<string, string>();
     for (const sample of snapshot.samples.filter((item) => !item.synced)) {
-      if (!canApply(requestGeneration, accountId)) return { status: 'stale' };
+      if (!stillCurrent()) return { status: 'stale' };
       if (!sample.compassEntryId && !remoteSetsById.has(sample.setId)) {
         throw new Error(`Cannot sync sample ${sample.id}: set ${sample.setId} is not persisted`);
       }
@@ -263,7 +292,7 @@ export function createSampleRepository(options: {
         ? await remote.samples.update(sample.id, sampleUpdatesToApi(sample), BACKGROUND_REQUEST)
         : await remote.samples.create(sampleToApi(sample), BACKGROUND_REQUEST);
       wroteRemote = true;
-      if (!canApply(requestGeneration, accountId)) return { status: 'stale' };
+      if (!stillCurrent()) return { status: 'stale' };
       canonicalIds.set(sample.id, row.id);
       if (row.id !== sample.id) remoteSamplesById.delete(sample.id);
       store.getState().adoptRemoteSample(accountId, sample.id, sampleFromApi(row), sample.updatedAt);
@@ -278,7 +307,7 @@ export function createSampleRepository(options: {
       if (!remoteSample) continue;
       const remoteTastingIds = new Set((remoteSample.tastings ?? []).map((tasting) => tasting.id));
       for (const tasting of sample.tastings.filter((item) => !remoteTastingIds.has(item.id))) {
-        if (!canApply(requestGeneration, accountId)) return { status: 'stale' };
+        if (!stillCurrent()) return { status: 'stale' };
         if (!remote.samples.addTasting) throw new Error('Sample tasting persistence is unavailable');
         const created = await remote.samples.addTasting(canonicalId, {
           id: tasting.id,
@@ -301,7 +330,7 @@ export function createSampleRepository(options: {
       remote.sampleSets.list(BACKGROUND_REQUEST),
       remote.samples.list(undefined, BACKGROUND_REQUEST),
     ]) : [initialSets, initialSamples];
-    if (!canApply(requestGeneration, accountId)) return { status: 'stale' };
+    if (!stillCurrent()) return { status: 'stale' };
     const samples = finalSamples.samples.map(sampleFromApi);
     const sampleSets = finalSets.sets.map((set) => sampleSetFromApi(set, samples));
     const current = store.getState();

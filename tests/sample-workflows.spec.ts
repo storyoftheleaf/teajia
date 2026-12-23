@@ -123,10 +123,12 @@ test.describe('sample portions and physical holdings stay distinct', () => {
     expect(pending.holdingUsePendingIdempotencyKey).toBe(requests[0].idempotency_key);
     expect(pending.completedHoldingMovement).toBeUndefined();
 
-    // Editing the portion cannot change the amount of an earlier, pending use.
-    await page.getByRole('dialog', { name: 'Edit sample' }).getByRole('button', { name: '15', exact: true }).click();
+    // The stock service compares the note as well as the amount on a replay.
+    const editor = page.getByRole('dialog', { name: 'Edit sample' });
+    await editor.getByRole('button', { name: '15g', exact: true }).click();
+    await editor.getByLabel('Name', { exact: true }).fill('Renamed Dong Ding');
     await page.getByRole('button', { name: 'Close', exact: true }).click();
-    await page.getByRole('button', { name: 'Edit 1998 Dong Ding' }).click();
+    await page.getByRole('button', { name: 'Edit Renamed Dong Ding' }).click();
     await expect(page.getByRole('button', { name: 'Retry 10g sample use' })).toBeVisible();
     await page.getByRole('button', { name: 'Retry 10g sample use' }).click();
     await expect(page.getByRole('dialog', { name: 'Confirm sample use' })).toContainText('Record 10g used');
@@ -134,6 +136,7 @@ test.describe('sample portions and physical holdings stay distinct', () => {
     await expect.poll(() => requests.length).toBe(2);
     expect(requests[1].idempotency_key).toBe(requests[0].idempotency_key);
     expect(requests[1].quantity).toBe(10);
+    expect(requests[1]).toEqual(requests[0]);
     // Request arrival precedes response handling and the persisted completion.
     // Wait for the durable state before checking/reopening the completed use.
     await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('teajia-samples') || '{}').state.samples[0])).toMatchObject({
@@ -142,6 +145,7 @@ test.describe('sample portions and physical holdings stay distinct', () => {
     });
     const completed = await page.evaluate(() => JSON.parse(localStorage.getItem('teajia-samples') || '{}').state.samples[0]);
     expect(completed.holdingUsePendingIdempotencyKey).toBeUndefined();
+    expect(completed.holdingUsePendingSource).toBeUndefined();
     expect(appliedKeys.size).toBe(1);
     await page.reload({ waitUntil: 'domcontentloaded' });
     await expect.poll(() => page.evaluate(async () => {

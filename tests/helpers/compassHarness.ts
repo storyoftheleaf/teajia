@@ -151,7 +151,11 @@ export async function installCompassHarness(page: Page, options?: { staffBundles
       return route.fulfill({ json: { syncedIds: [body.entry.id], noteIds: (body.notes ?? []).map(note => note.id), sessionIds: (body.sessions ?? []).map(session => session.id) } });
     }
     if (requestKey === 'POST /api/compass/sync') {
-      const body = route.request().postDataJSON() as { entries?: Array<{ id: string }> };
+      const body = route.request().postDataJSON() as { entries?: Array<{ id: string; sample_set_id?: string }> };
+      // Like the Worker, reject a tea pointing at a batch that has not saved yet.
+      if (body.entries?.some(entry => entry.sample_set_id && !sampleSets.some(set => set.id === entry.sample_set_id))) {
+        return route.fulfill({ status: 404, json: { error: 'Sample set not found' } });
+      }
       for (const entry of body.entries ?? []) {
         const index = compassEntries.findIndex(candidate => candidate.id === entry.id);
         if (index >= 0) compassEntries[index] = { ...compassEntries[index], ...entry };
@@ -247,7 +251,8 @@ export async function installCompassHarness(page: Page, options?: { staffBundles
       if (input.compass_entry_id && !entry) return route.fulfill({ status: 404, contentType: 'application/json', body: JSON.stringify({ error: 'Curate entry not found' }) });
       let setId = input.set_id;
       if (entry) {
-        setId = `vendor-set-${entry.vendor_id ?? entry.vendor_name ?? 'unassigned'}`;
+        // Quick Add names its saved batch. Only an unassigned tea needs the supplier fallback.
+        setId = entry.sample_set_id ?? `vendor-set-${entry.vendor_id ?? entry.vendor_name ?? 'unassigned'}`;
         if (!sampleSets.some(set => set.id === setId)) sampleSets.push({ id: setId, name: `Sample list — ${entry.vendor_name ?? 'Unassigned'}`, source_id: entry.vendor_id, source_name: entry.vendor_name, purpose: 'sourcing', account_id: accountId, created_at: now, updated_at: now });
       }
       const previous = entry ? samples.find(sample => sample.compass_entry_id === entry.id) : samples.find(sample => sample.id === input.id);
