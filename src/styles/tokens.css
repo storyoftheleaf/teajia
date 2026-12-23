@@ -1312,18 +1312,41 @@ html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-fl
 
 /* Bottom capsule: keep the compact phone fit, then recover the balanced
    half-share spacing established in October as the bar grows. */
-.bottom-nav-label { font-family: var(--font-body); font-size: calc(var(--fs-ui-14) * var(--display-small-scale)); }
+.bottom-nav-label { flex: none; font-family: var(--font-body); font-size: calc(var(--fs-ui-14) * var(--display-small-scale)); }
 .bottom-nav-bar button { min-inline-size: var(--tap-min); }
-/* The end controls have their own touch area. Keep the word extensions
-   within their wing so they cannot intercept a tap on either icon. */
+/* Clip the two pairs at the neighbouring icons. Each button owns its
+   space. Extending its hit area over the following word made the end of
+   Read open Tea table and the end of Offerings open Shop. */
 .bottom-nav-wing { overflow: clip; }
-/* Equidistant (Adrian, 2026-11-27): no box is wider than what it draws, and an
-   equal spacer sits before, between and after the words of each half. Each
-   word's tap area reaches past its ink on a layer that takes no room. */
-.bottom-nav-center { padding-inline: 0; }
-.bottom-nav-bar .bottom-nav-word, .bottom-nav-bar .bottom-nav-center { min-inline-size: 0; }
-.bottom-nav-word::after { content: ''; position: absolute; inset-block: 0; inset-inline: calc(var(--space-2) * -1.25); }
-.bottom-nav-spacer { display: block; flex: 1 1 0; min-inline-size: 0; }
+.bottom-nav-center { padding-inline: var(--border-w); }
+.bottom-nav-bar .bottom-nav-word { flex: 1 1 auto; min-inline-size: min-content; }
+/* Two shares on the outside and one on each side of the middle gap keep
+   the ink equidistant. The small seams between controls take no taps. */
+.bottom-nav-spacer { flex: 0 1 calc(var(--border-w) / 2); }
+.bottom-nav-word::before, .bottom-nav-word::after { content: ''; flex: 1 1 0; }
+.bottom-nav-word:first-of-type::before, .bottom-nav-word:last-of-type::after { flex-grow: 2; }
+@media (pointer: coarse) {
+  /* A home indicator adds to the side inset. Keep that space tappable. */
+  .bottom-nav-bar { --nav-hit-edge: max(0px, calc(var(--bottom-nav-side) - var(--bottom-nav-side-base))); }
+  .bottom-nav-menu { margin-inline-start: calc(-1 * var(--nav-hit-edge)); }
+  .bottom-nav-account { margin-inline-end: calc(-1 * var(--nav-hit-edge)); }
+}
+@media (pointer: coarse) and (max-width: 389px) {
+  /* Borrow the inset beside the capsule, leaving the icons inside it. */
+  .bottom-nav-bar { --nav-hit-edge: min(calc(var(--bottom-nav-side) + var(--border-w)), var(--space-2)); }
+  .bottom-nav-center svg { max-block-size: var(--fs-ui-16); }
+}
+@media (pointer: coarse) and (max-width: 360px) {
+  .bottom-nav-bar .bottom-nav-word { min-inline-size: var(--tap-min); }
+}
+@media (pointer: coarse) and (max-width: 349px) {
+  .bottom-nav-wing:first-of-type .bottom-nav-word:first-of-type::before,
+  .bottom-nav-wing:last-of-type .bottom-nav-word:last-of-type::after { flex-grow: 1; }
+  .bottom-nav-center svg { max-block-size: var(--fs-ui-11); }
+}
+@media (pointer: coarse) and (max-width: 339px) {
+  .bottom-nav-bar .bottom-nav-label { letter-spacing: calc(var(--ls-nav) / -2); }
+}
 /* Where the capsule rests (Adrian, 2026-11-30: "fit on the iPhone
    aesthetic"). On a phone with a home indicator it sits low, just clear of
    the indicator, and a little in from the sides, so it floats inside the
@@ -1334,7 +1357,8 @@ html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-fl
    0 everywhere else, so the bars rest exactly where they always did. */
 :root {
   --bottom-nav-floor: calc(max(12px, calc(env(safe-area-inset-bottom, 0px) - 16px)) + var(--vv-lift, 0px));
-  --bottom-nav-side: 0.625rem;
+  --bottom-nav-side-base: 0.625rem;
+  --bottom-nav-side: var(--bottom-nav-side-base);
   /* The capsule's own height, stated once so what sits with it can match it. */
   --bottom-nav-h: 52px;
   /* The capsule's corner: half its height. */
@@ -1384,7 +1408,7 @@ html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-fl
 @media (max-width: 374px) { :root { --bottom-nav-side: 0.375rem; } }
 @media (max-width: 359px) { :root { --bottom-nav-side: var(--space-1); } }
 @media (min-width: 390px) {
-  :root { --bottom-nav-side: max(0.625rem, calc(env(safe-area-inset-bottom, 0px) / 2)); }
+  :root { --bottom-nav-side: max(var(--bottom-nav-side-base), calc(env(safe-area-inset-bottom, 0px) / 2)); }
 }
 /* The Launch 4 words (HOME_BAR_OPEN) are longer: one size smaller under 340px
    wide, Adrian's call of 2026-11-26. The shape of the bar stays the same. */

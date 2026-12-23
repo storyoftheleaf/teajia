@@ -112,6 +112,10 @@ const keptRecap = {
   kind: 'recap', id: 'clay-sit', at: riverDate, slug: 'clay-sit', title: 'An afternoon with clay',
   session_date: '2026-11-11', host: 'Jun', writing: 'We drank by the water.', teas: [], tea_type: null,
 };
+const linTasting = {
+  ...riverTasting, id: 'lin-journal', person: { name: 'Lin', path: '/people/lin' },
+  words: [{ date: riverDate, text: 'Soft and sweet, with a long finish.' }],
+};
 
 async function prepareMember(page: Page) {
   await signIn(page);
@@ -121,18 +125,20 @@ async function prepareMember(page: Page) {
   await mockApi(page, async (path, route) => {
     const method = route.request().method();
     let json: unknown;
-    if (path === '/api/user/favorites') {
-      if (method === 'PUT') kept.shop = route.request().postDataJSON().favorites;
+    if (path === '/api/user/favorites' && method === 'GET') {
       json = { favorites: kept.shop };
+    } else if (path === '/api/user/favorites/' + memberTea.id && method === 'PUT') {
+      kept.shop = route.request().postDataJSON().saved === true ? [memberTea.id] : [];
+      json = { ok: true };
     } else if (path === '/api/me/favourites/articles/river-story' && method === 'PUT') {
       kept.article = true;
       json = { kept: true };
     } else if (path === '/api/me/cellar/chest-red/favourite' && method === 'PUT') {
       kept.chest = route.request().postDataJSON().favourite;
       json = { id: chestTea.id, favourite: kept.chest };
-    } else if (path === '/api/tea-table/keeps/recap/clay-sit' && method === 'PUT') {
+    } else if (path === '/api/tea-table/keeps/tasting/lin-journal' && method === 'PUT') {
       kept.piece = true;
-      json = { kind: 'recap', id: keptRecap.id, kept: true };
+      json = { kind: 'tasting', id: linTasting.id, kept: true };
     } else if (path === '/api/me/favourites') {
       json = {
         shop_teas: kept.shop.includes(memberTea.id) ? [{ id: memberTea.id, name: memberTea.product_name, type: memberTea.type, path: memberTeaPath }] : [],
@@ -169,9 +175,9 @@ async function prepareMember(page: Page) {
       json = { entries: [{ id: riverTasting.id, product_id: memberTea.id, product_name: memberTea.product_name,
         product_type: memberTea.type, created_at: riverDate, personal_note: riverNote }] };
     } else if (path === '/api/tea-table') {
-      json = { held: [], items: onTable ? [riverTasting, keptRecap] : [keptRecap], earlier: null };
+      json = { held: [], items: onTable ? [riverTasting, linTasting, keptRecap] : [linTasting, keptRecap], earlier: null };
     } else if (path === '/api/tea-table/me') {
-      json = { mine: onTable ? ['tasting:river-journal'] : [], kept: kept.piece ? [keptRecap] : [] };
+      json = { mine: onTable ? ['tasting:river-journal'] : [], kept: kept.piece ? [linTasting] : [] };
     } else if (path === '/api/people/mei') {
       json = { id: 'mei', display_name: 'Mei', role: null, page_tier: 'family', is_published: 1,
         beginnings: 'I began at the river.', links: [], articles: [], featured_in: [], products: [],
@@ -191,31 +197,39 @@ function memberJourneys() {
   test('member keeps teas, an article and a Tea Table piece together in Favourites', async ({ page }) => {
     const kept = await prepareMember(page);
     const sources = [
-      { kind: 'shop tea', path: memberTeaPath, action: 'Add to collection', result: 'In your collection',
+      { kind: 'shop tea', path: memberTeaPath, action: 'Keep', result: 'Kept',
         group: 'Teas at the shop', title: memberTea.product_name, destination: memberTeaPath },
       { kind: 'chest tea', path: '/account/cellar', action: 'Mark Hill Red as a favourite', result: 'Hill Red is a favourite',
         group: 'Teas in my Tea Chest', title: chestTea.name, destination: '/account/cellar' },
       { kind: 'article', path: '/article/by-the-river', action: 'Keep', result: 'Kept',
         group: 'Articles', title: memberArticle.title, destination: '/article/by-the-river' },
       { kind: 'table piece', path: '/tea-table', action: 'Keep', result: 'Kept',
-        group: 'From the Tea Table', title: keptRecap.title, destination: '/event/clay-sit/recap' },
+        group: 'From the Tea Table', title: linTasting.tea.name, destination: linTasting.tea.path },
     ];
     for (const source of sources) {
       await test.step('Keep the ' + source.kind, async () => {
         await page.goto(source.path);
-        const control = page.getByRole('button', { name: source.action, exact: true });
+        // A sit no longer has a Keep action. A tasting on the table still does.
+        if (source.kind === 'table piece') {
+          const recap = page.getByTestId('tea-table-piece').filter({ hasText: keptRecap.title });
+          await expect(recap).toBeVisible();
+          await expect(recap.getByRole('button', { name: 'Keep', exact: true })).toHaveCount(0);
+        }
+        const place = source.kind === 'shop tea' ? page.getByRole('group', { name: 'With this tea' }) : page;
+        const control = place.getByRole('button', { name: source.action, exact: true });
         await expect.soft(control, 'Find the keep action for the ' + source.kind).toBeVisible();
         if (!await control.isVisible()) return;
         await audit(page, 'Keep the ' + source.kind);
         await control.click();
-        await expect.soft(page.getByRole('button', { name: source.result, exact: true })).toBeVisible();
+        await expect.soft(place.getByRole('button', { name: source.result, exact: true })).toBeVisible();
         // The shop synchronizes its list after a debounce.
         if (source.kind === 'shop tea') await expect.configure({ soft: true }).poll(() => kept.shop).toContain(memberTea.id);
       });
     }
     await test.step('Read all four items on the same Favourites page', async () => {
       await page.goto('/account/favourites');
-      await expect(page.getByRole('heading', { name: 'Favourites', exact: true })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'Kept teas', exact: true })).toBeVisible();
+      await expect(page.getByRole('region', { name: 'From the Tea Table' })).toContainText('Tasted by Lin');
       for (const source of sources) {
         const row = page.getByRole('region', { name: source.group }).getByRole('link', { name: new RegExp(source.title) });
         await expect.soft(row, source.kind + ' in Favourites').toBeVisible();
@@ -225,12 +239,13 @@ function memberJourneys() {
     });
   });
 
-  test('member follows Favorites from their journal to the full Favourites page', async ({ page }) => {
+  test('member follows Kept teas from their journal to all saved items', async ({ page }) => {
     await prepareMember(page);
     await page.goto('/account/journal');
     const nav = page.getByRole('navigation', { name: 'Your tea' });
-    await nav.getByRole('link', { name: /favou?rites/i }).click();
-    await expect(page.getByTestId('favourites-page'), 'Journal > Favorites should open all kept items').toBeVisible();
+    await nav.getByRole('link', { name: /^Kept teas/ }).click();
+    await expect(page).toHaveURL(/\/account\/favourites$/);
+    await expect(page.getByTestId('favourites-page'), 'Journal > Kept teas should open all kept items').toBeVisible();
   });
 
   test('member shares a saved tasting to both places and takes it off both', async ({ page }) => {
@@ -451,7 +466,9 @@ function visitorJourneys() {
       await audit(page, 'Visitor reads the Tea Table');
     });
     await test.step('Read an earlier day, then use Back and Forward', async () => {
-      await expect(page.getByTestId('tea-table-day')).toHaveCount(2);
+      await expect(page.getByTestId('tea-table-kicker')).toHaveText([
+        /^A tasting · 22 November/, /^A sit · 19 November/,
+      ]);
       const latest = page.url();
       await page.getByRole('button', { name: 'Earlier' }).click();
       await expect(pieces).toHaveCount(1);

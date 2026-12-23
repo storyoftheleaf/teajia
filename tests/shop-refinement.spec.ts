@@ -422,6 +422,11 @@ test.describe('refined public shop', () => {
     // The outer field can fit while its price unit is silently ellipsized.
     const barSize = page.viewportSize()!;
     await page.setViewportSize({ width: 320, height: 640 });
+    if (await page.evaluate(() => matchMedia('(pointer: coarse)').matches)) {
+      for (const choice of [amount, purchase.getByRole('button', { name: 'Add to order', exact: true })]) {
+        await expect.poll(() => choice.evaluate(el => el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+      }
+    }
     const rate = amount.locator('.alcove-dock-rate');
     await expect(rate).toContainText('per gram');
     await page.evaluate(() => document.fonts.ready);

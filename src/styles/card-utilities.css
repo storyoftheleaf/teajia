@@ -7465,7 +7465,7 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 @media (max-width: 1023px) {
   .tea-amount-sheet { --ledge-num: var(--fs-ui-16); --ledge-caps: var(--fs-ui-10); --ledge-word: var(--fs-ui-14); --ledge-pad: var(--space-6); }
   .commerce-dock[data-tea-product-order] {
-    --ledge-field-h: var(--control-h-lg);
+    --ledge-field-h: max(var(--control-h-lg), var(--tap-min));
     --ledge-num: var(--fs-ui-16);
     --ledge-caps: var(--fs-ui-10);
     --ledge-word: var(--fs-ui-14);

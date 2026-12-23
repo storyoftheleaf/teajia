@@ -6,6 +6,31 @@ import { test, expect } from './fixtures';
 // Measure the bar the way a phone draws it.
 test.use({ launchOptions: { args: ['--font-render-hinting=none'] } });
 
+test('the full width of every phone label belongs to its own button', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const bar = page.getByTestId('bottom-tab-bar');
+  await expect(bar).toBeVisible();
+  // A 34px home-indicator inset adds 17px on each side of the bar.
+  await page.addStyleTag({ content: '@media (width: 393px) { :root { --bottom-nav-side: 17px; } }' });
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [320, 339, 340, 360, 375, 390, 393, 430, 768]) {
+    await page.setViewportSize({ width, height: 844 });
+    await expect.poll(() => bar.evaluate(nav => {
+      const touch = matchMedia('(pointer: coarse)').matches;
+      return [...nav.querySelectorAll('button')].flatMap(button => {
+        const rect = button.getBoundingClientRect();
+        const label = button.getAttribute('aria-label');
+        const ink = button.querySelector('.bottom-nav-label, svg')?.getBoundingClientRect() ?? rect;
+        const y = rect.top + rect.height / 2;
+        const failures = [ink.left + 1, ink.right - 1].filter(x => !button.contains(document.elementFromPoint(x, y)));
+        if (touch && (rect.width < 44 || rect.height < 44)) return [label + ' too small'];
+        return failures.length ? [label + ' intercepted'] : [];
+      });
+    }), { message: 'Button receiving the tap at ' + width + 'px' }).toEqual([]);
+  }
+});
+
 test('bottom bar keeps the menu, the words, the logo and the account equidistant', async ({ page }, info) => {
   // One load, then each width by resizing: the bar is laid out by CSS, and six
   // cold loads of the site took close to the whole 30s under a parallel run.
