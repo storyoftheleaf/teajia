@@ -64,6 +64,8 @@ export function prepareShareCard(target: ShareTarget) {
 
 // A card still being drawn gets this long before the menu opens without it.
 const LATE_CARD_MS = 400;
+// How long "Copied" stays on the button after the phone's menu closes.
+const LINK_COPIED_MS = 6000;
 
 /**
  * `ready` is the share this screen offers up front (a tea page's own tea): its
@@ -101,6 +103,11 @@ export function useCardShare(ready?: ShareTarget | null, { inSheet = false, piec
   const share = useCallback(async (target: ShareTarget) => {
     returnFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     if (isPhone()) {
+      // Instagram, and WhatsApp on an iPhone, keep only the picture when a
+      // picture and a link go together, so the link is copied first, inside
+      // the tap, ready to paste under the picture (Adrian, 2026-12-23).
+      const linkCopied = navigator.clipboard?.writeText(target.url).then(() => true, () => false) ?? Promise.resolve(false);
+      void linkCopied.then(ok => { if (ok) setCopied(true); });
       const key = keyOf(target);
       if (!cards.has(key)) {
         const pending = prepareShareCard(target);
@@ -116,6 +123,7 @@ export function useCardShare(ready?: ShareTarget | null, { inSheet = false, piec
       }
       try { await navigator.share(data); return; }
       catch (e) { if ((e as Error).name === 'AbortError') return; }
+      finally { window.setTimeout(() => setCopied(false), LINK_COPIED_MS); }
       // The menu refused (an old phone, or the tap went stale): the sheet.
     }
     if (inSheet) { await copy(target.url); return; }
