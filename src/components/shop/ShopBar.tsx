@@ -311,8 +311,9 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
     >
       <div className="flex h-12 items-center gap-x-1">
         {head && (
-          /* Plain words with a gold line under the open shelf, not a boxed button group (Adrian, 2026-12-19). */
-          <div role="tablist" aria-label="Shop shelves" className="flex h-11 min-w-0 overflow-hidden">
+          /* Plain words with a gold line under the open shelf, not a boxed button group (Adrian, 2026-12-19).
+             The first word stands on the list's own left edge (2026-12-23); each tab's tap reaches past its word. */
+          <div role="tablist" aria-label="Shop shelves" className="-ml-1.5 flex h-11 min-w-0 gap-1 overflow-hidden pl-1.5 min-[360px]:gap-3 sm:gap-7 md:ml-0 md:pl-4 lg:gap-9">
             {head.tabs.map(tab => {
               const on = tab.id === head.activeTab;
               return (
@@ -322,7 +323,7 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
                   role="tab"
                   aria-selected={on}
                   onClick={() => head.onTab(tab.id)}
-                  className={`min-w-0 shrink-0 border-b px-0.5 text-ui-11 uppercase tracking-[0.02em] transition-colors min-[360px]:px-1.5 min-[390px]:tracking-[0.08em] sm:px-4 lg:px-6 ${
+                  className={`relative min-w-0 shrink-0 border-b text-ui-11 uppercase tracking-[0.02em] transition-colors before:absolute before:-inset-x-1.5 before:inset-y-0 before:content-[''] min-[390px]:tracking-[0.08em] sm:before:-inset-x-3.5 ${
                     on ? 'border-tea-gold text-tea-gold' : 'border-transparent text-tea-text-sec hover:text-tea-text'
                   }`}
                 >
@@ -353,14 +354,14 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
           aria-label={`Prices in ${currency}${filters ? `, for ${filters.weight.value} grams` : ''}`}
           aria-expanded={drawer === 'price'}
           onClick={() => toggle('price')}
-          className="group ml-0.5 inline-flex h-11 shrink-0 items-center"
+          className="group ml-0.5 inline-flex h-11 shrink-0 items-center lg:mr-1.5"
         >
           <span
             className={`num inline-flex h-8 items-center gap-1 px-1.5 text-ui-11 uppercase tracking-[0.04em] transition-colors sm:px-2.5 ${
               drawer === 'price' ? 'text-tea-gold' : 'text-tea-text group-hover:text-tea-gold-lt'
             }`}
           >
-            <span>{currency}{filters ? <span className="hidden min-[360px]:inline">{` · ${filters.weight.value}g`}</span> : null}</span>
+            <span>{currency}{filters ? <span className="hidden min-[375px]:inline">{` · ${filters.weight.value}g`}</span> : null}</span>
             <Icons.ChevronDown className={`h-3 w-3 transition-transform duration-200 motion-reduce:transition-none ${drawer === 'price' ? 'rotate-180' : ''}`} aria-hidden="true" />
           </span>
         </button>

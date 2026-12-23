@@ -196,7 +196,7 @@ export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart
             onKeyDown={stopKeys}
             className={`group ${countClass}`}
           >
-            <span className="num whitespace-nowrap text-ui-12 tabular-nums text-tea-text-sec underline decoration-tea-border underline-offset-4 transition-colors group-enabled:group-hover:text-tea-gold-lt">{lastOfIt ? `Last ${weightText}` : weightText}</span>
+            <span className={`num whitespace-nowrap text-ui-12 tabular-nums text-tea-text-sec underline decoration-tea-border underline-offset-4 transition-colors group-enabled:group-hover:text-tea-gold-lt${lastOfIt ? ' tea-weigh-last' : ''}`}>{lastOfIt ? `Last ${weightText}` : weightText}</span>
           </button>}
           <button type="button" aria-label="Weigh more" disabled={atMax} onClick={step(1)} onKeyDown={stopKeys} className={`${stepClass} text-tea-gold-lt enabled:hover:border-tea-gold ${stepsIdle ? 'invisible' : ''}`}>
             +

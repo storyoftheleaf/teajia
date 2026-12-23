@@ -475,6 +475,18 @@ export interface TeaLedgerTones {
 }
 
 /**
+ * A row's ground where the type's own card colour turns cold on the shop's
+ * brown: white and dark tea went blue grey, sheng went green (Adrian,
+ * 2026-12-23, from before and after pictures: straw, brown and old gold).
+ */
+const LEDGER_GROUND: Partial<Record<TeaType, Rgb>> = {
+  White: [221, 192, 141],
+  Dark: [141, 105, 81],
+  Sheng: [161, 142, 81],
+  Shou: [87, 62, 51],
+};
+
+/**
  * `washStrength` multiplies the wash alpha for surfaces that are not the
  * shop's own ground.
  *
@@ -489,7 +501,7 @@ export const getTeaLedgerTones = (
   theme: 'light' | 'dark',
   washStrength = 1,
 ): TeaLedgerTones => {
-  const base = hexToRgb(getTeaColor(type));
+  const base = LEDGER_GROUND[resolveColorKey(type)] ?? hexToRgb(getTeaColor(type));
   const ground = THEME_GROUND[theme];
   const alpha = Math.min(1, ground.wash * washStrength);
   return {

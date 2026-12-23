@@ -2,7 +2,7 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import type { InventoryItem } from '../../types';
-import { TeaLedger, TeaLedgerRow, splitOrigin } from './TeaLedger';
+import { TeaLedger, TeaLedgerRow, shortHan, splitOrigin } from './TeaLedger';
 import { TeaWeighControl, startingIndex, weighOptions } from './TeaWeighControl';
 
 vi.mock('../../context/ThemeContext', () => ({
@@ -196,6 +196,21 @@ describe('TeaLedger as the shop list (Adrian, 2026-12-19)', () => {
     expect(html).not.toContain('tea-save-tile-word');
     expect(html).toContain('tea-save-tile-bare');
     expect(shopLedger([item({ year: '2009' })])).toContain('>2009</span>');
+  });
+
+  it('gives a yearless square the short Chinese name, and only when it is short', () => {
+    expect(shortHan('芽苞')).toBe('芽苞');
+    expect(shortHan('那卡古树熟茶')).toBe('那卡');
+    expect(shortHan('北越旧熟普')).toBe('北越');
+    expect(shortHan('红茶')).toBe('红茶');
+    expect(shortHan('冰岛老树圆茶')).toBeNull();
+    expect(shortHan(null)).toBeNull();
+    expect(shopLedger([item({ year: undefined, chineseName: '芽苞' })])).toContain('>芽苞</span>');
+    expect(shopLedger([item({ year: '2009', chineseName: '芽苞' })])).not.toContain('>芽苞</span>');
+  });
+
+  it('puts the dot inside the province, so a province that does not fit takes its dot along', () => {
+    expect(shopLedger([item({ origin: 'Phoenix Mountain, Guangdong, China' })])).toMatch(/tea-ledger-place-part[^>]*><span[^>]*>·<\/span><span>Guangdong/);
   });
 
   it('says a tea is already in the order and its Add reads Add more', () => {
