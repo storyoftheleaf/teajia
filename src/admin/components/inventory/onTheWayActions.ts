@@ -2,7 +2,6 @@ import type { QueryClient } from '@tanstack/react-query';
 import { SHOP_ORDERS_KEY } from '../../../components/curate/shopOrders';
 import { addTeaToDraftOrder } from '../../../components/curate/orderBuy';
 import { addToNextOrder, takeOffNextOrder } from '../../../components/curate/nextOrder';
-import { useLedgerStore } from '../../../lib/ledgerStore';
 import { AGENT_KEYS } from '../../../components/curate/AgentInbox';
 import { api } from '../../../lib/api';
 import { LIBRARY_RECEIPTS_KEY } from '../../../lib/libraryPurchaseState';
@@ -72,11 +71,7 @@ export async function setWayTracking(parts: readonly WayPart[], number: string):
 export function sayHowMuch(part: WayPart, amount: number | null): void {
   if (!part.entryId) return;
   if (amount === null) { if (part.kind === 'draft') takeOffNextOrder(part.entryId); return; }
-  if (part.unit === 'g') { addToNextOrder(part.entryId, amount); return; }
-  const order = addTeaToDraftOrder(part.entryId);
-  const ledger = useLedgerStore.getState();
-  const line = ledger.transactions.find(tx => tx.id === order)?.items.find(item => item.compassEntryId === part.entryId);
-  if (order && line) ledger.updateLineItem(order, line.id, { quantityUnits: Math.max(1, Math.round(amount)) });
+  addToNextOrder(part.entryId, amount, part.unit);
 }
 
 /** Wanted teas join their supplier's draft order, ready for the basket. */

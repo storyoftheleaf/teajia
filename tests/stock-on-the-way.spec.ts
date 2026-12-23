@@ -72,6 +72,15 @@ test('how much to order is typed on the tea itself', async ({ page }) => {
   await expect(amount).toHaveValue('');
 });
 
+test('a tea sold by the cake turns grams into cakes and stays with the teas', async ({ page }) => {
+  await openWay(page, [{ id: 'cake', name: 'Old Cake', category: 'tea', form: 'Cake', status: 'want', decision: 'selected', vendorName: 'Huang Wei', priceAmount: 380, pricePerUnitGrams: 357, priceCurrency: 'Yuan' }]);
+  const amount = page.getByLabel('How much Old Cake to order').filter({ visible: true });
+  await amount.fill('714');
+  await amount.press('Enter');
+  await expect(amount).toHaveValue('2');
+  await expect(page.locator('.way-amount').filter({ visible: true, hasText: 'pieces' })).toHaveCount(1);
+});
+
 test('it arrived: fix a weight, untick what did not come, one tap', async ({ page }) => {
   const arrived = await openWay(page);
   await page.getByRole('button', { name: 'It arrived', exact: true }).filter({ visible: true }).first().click();

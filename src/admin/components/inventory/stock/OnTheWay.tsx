@@ -146,9 +146,10 @@ export function useOnTheWay({ view, accountId, products, entries, holdings, teaw
   const { rows: everyRow, tracking } = useWayRows(accountId, products, entries, view !== null);
   const lately = useQuery({ queryKey: ['on-the-way-arrived', accountId], queryFn: () => api.onTheWay.arrived(), enabled: on && !!accountId, staleTime: 30_000 });
   const [menu, setMenu] = useState<{ x: number; y: number; row: WayRow } | null>(null);
-  const rows = useMemo(() => everyRow.filter(row => (row.type === 'Teaware' || row.parts.every(part => part.unit === 'unit')) === teaware), [everyRow, teaware]);
   const held = useMemo(() => new Map((holdings ?? []).map(holding => [String(holding.entry.id), holding])), [holdings]);
   const known = useMemo(() => new Map(entries.map(entry => [entry.id, entry])), [entries]);
+  // A cake is ordered in pieces and is still tea: pieces alone only mean teaware when no record says.
+  const rows = useMemo(() => everyRow.filter(row => (row.type === 'Teaware' || (known.get(row.entryId ?? '')?.category !== 'tea' && row.parts.every(part => part.unit === 'unit'))) === teaware), [everyRow, known, teaware]);
   const sampleGrams = useMemo(() => new Map([...held].map(([id, holding]) => [id, sampleHere(holding, known.get(id)) ? holding.sample_grams : null])), [held, known]);
   const shelf = useMemo(() => new Map(products.map(product => [product.id, product])), [products]);
   const coming = useMemo(() => rows.map(row => rowProduct(row, shelf, held, known)), [rows, shelf, held, known]);

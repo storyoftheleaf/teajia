@@ -11,6 +11,7 @@ import { useLedgerStore } from '../../lib/ledgerStore';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
 import type { LogisticsOrder, LogisticsShipment, LogisticsShipmentLine } from '../../lib/logisticsTypes';
 import type { TeaPurchaseStatus } from '../../../shared/needsYou/teaPath';
+import { PIECE_FORMS } from './curateV2Model';
 import { lineGrams } from './orderArrivals';
 import { addTeaToDraftOrder, removeTeaFromDraftOrders } from './orderBuy';
 
@@ -163,15 +164,19 @@ export function typedGrams(text: string): number | null {
  * Puts the tea on its supplier's draft order for this many grams, or changes
  * the amount when it is already there. A tea priced by the piece is ordered in
  * whole pieces: the grams become the nearest number of them, never fewer than one.
+ * `unit` says the amount is already a number of pieces.
  */
-export function addToNextOrder(entryId: string, grams: number): string | null {
+export function addToNextOrder(entryId: string, amount: number, unit: 'g' | 'unit' = 'g'): string | null {
   const txId = addTeaToDraftOrder(entryId);
   if (!txId) return null;
   const ledger = useLedgerStore.getState();
   const line = ledger.transactions.find(tx => tx.id === txId)?.items.find(item => item.compassEntryId === entryId);
   if (!line) return null;
-  if (line.priceIsPerGram) ledger.updateLineItem(txId, line.id, { quantityGrams: grams });
-  else ledger.updateLineItem(txId, line.id, { quantityUnits: Math.max(1, Math.round(grams / (line.unitWeightGrams || grams))) });
+  // A loose tea nobody has priced yet stands on the order as one piece of no weight. Grams said are grams kept.
+  const loose = line.unpriced && !line.unitWeightGrams && line.type !== 'Teaware' && !PIECE_FORMS.includes(line.form ?? '');
+  if (unit === 'g' && loose) ledger.updateLineItem(txId, line.id, { priceIsPerGram: true, quantityGrams: amount, quantityUnits: undefined });
+  else if (unit === 'g' && line.priceIsPerGram) ledger.updateLineItem(txId, line.id, { quantityGrams: amount });
+  else ledger.updateLineItem(txId, line.id, { quantityUnits: Math.max(1, Math.round(unit === 'unit' ? amount : amount / (line.unitWeightGrams || amount))) });
   return txId;
 }
 
