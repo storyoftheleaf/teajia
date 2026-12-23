@@ -255,6 +255,7 @@
   --wisdom-search-w: 240px;
   --wisdom-tools-w: 520px;                       /* room the map's head leaves for the search and views */
   --wisdom-full-top: 140px;                      /* Named ties start under the map's head */
+  --wisdom-full-bottom: 80px;                    /* on a phone the views sit over the foot of Named ties */
   --wisdom-thumb: 54px;
   --wisdom-hairline: 1px;
   --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);

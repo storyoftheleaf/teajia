@@ -28,7 +28,7 @@ const VIEWS: Array<{ id: View; label: string }> = [
   { id: 'whole', label: 'Whole web' },
   { id: 'named', label: 'Named ties' },
 ];
-interface MapState { trail?: string[]; depth?: number }
+interface MapState { trail?: string[]; depth?: number; direct?: boolean }
 
 const WisdomMapPage: React.FC = () => {
   const [at] = useStepParam('at', START);
@@ -41,6 +41,8 @@ const WisdomMapPage: React.FC = () => {
   const location = useLocation();
   const state = (location.state ?? {}) as MapState;
   const depth = state.depth ?? 0;
+  /** Opened straight from a link: nothing of this site lies behind the map to step back to. */
+  const direct = state.direct ?? location.key === 'default';
   useScrollLock(true);
   const here = web.N.has(at) ? at : START;
   const picked = open && web.N.has(open) ? open : null;
@@ -51,7 +53,7 @@ const WisdomMapPage: React.FC = () => {
   }, [state.trail, here, web]);
   /** How the next drawing frames the web: set by whatever asked for it. */
   const frameNext = useRef<NightOptions['frame']>('at');
-  const nextState = useCallback((): MapState => ({ trail, depth: depth + 1 }), [trail, depth]);
+  const nextState = useCallback((): MapState => ({ trail, depth: depth + 1, direct }), [trail, depth, direct]);
   const hide = params.get('hide');
   /** The tie switches stay as set while the Named ties view is walked. */
   const namedAddress = useCallback((address: string) => (hide ? `${address}&hide=${encodeURIComponent(hide)}` : address), [hide]);
@@ -66,9 +68,17 @@ const WisdomMapPage: React.FC = () => {
     setOpen(id, { state: nextState() });
   }, [setOpen, nextState]);
   const leave = () => {
-    if (location.key !== 'default') navigate(-(depth + 1));
+    if (!direct) navigate(-(depth + 1));
     else navigate(web.N.get(here)?.href ?? '/wisdom');
   };
+  /** Escape closes the plate, then leaves the map. */
+  const escape = useRef(() => {});
+  escape.current = () => { if (picked) pick(null); else leave(); };
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => { if (event.key === 'Escape') escape.current(); };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   const node = web.N.get(here);
   const label = node?.label ?? '';
   const hidden = new Set((params.get('hide') ?? '').split(',').filter(Boolean) as TieKind[]);
@@ -79,7 +89,7 @@ const WisdomMapPage: React.FC = () => {
       const out = new URLSearchParams(current);
       if (next.size) out.set('hide', [...next].join(',')); else out.delete('hide');
       return out;
-    }, { replace: true, state }); // history: refine
+    }, { replace: true, state: { ...state, direct } }); // history: refine
   };
   const brush = brushName(node);
   const plateNode = picked ? web.N.get(picked) : undefined;
@@ -97,7 +107,7 @@ const WisdomMapPage: React.FC = () => {
             onSelect={id => (id ? walk(id, 'named') : navigate(namedAddress('/wisdom/map?view=named'), { state: nextState() }))} />
         </div>
       ) : (
-        <NightFull web={web} at={here} trail={trail} picked={picked} frameNext={frameNext} onTap={id => pick(id === picked ? null : id)} onWalk={walk} />
+        <NightFull web={web} at={here} trail={trail} picked={picked} frameNext={frameNext} onTap={id => pick(id)} onWalk={walk} />
       )}
       <header className="full-head">
         <button type="button" className="full-round tap-target" aria-label="Leave the map" onClick={leave}>×</button>

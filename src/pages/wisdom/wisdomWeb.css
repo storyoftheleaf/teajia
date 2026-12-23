@@ -132,7 +132,7 @@
 .wisdom-full .full-zoom { position: absolute; right: var(--space-4); bottom: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
 .wisdom-full .full-zoom.is-covered { right: calc(min(var(--wisdom-panel-w), 44vw) + var(--space-4)); }
 .wisdom-full .full-panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(var(--wisdom-panel-w), 44vw); overflow-y: auto; overscroll-behavior: contain; padding: var(--space-12) var(--space-6) var(--space-8); background: rgb(var(--tea-bg-rgb) / 0.96); border-left: 1px solid var(--tea-border); box-shadow: var(--wisdom-shadow-hero); animation: full-slide 0.4s cubic-bezier(0.2, 0.75, 0.2, 1); }
-.wisdom-full .full-panel-x { position: absolute; top: var(--space-4); right: var(--space-4); z-index: 1; }
+.wisdom-full .full-panel-x { position: absolute; top: var(--space-4); left: var(--space-4); z-index: 1; }
 .wisdom-full .full-scroll { position: absolute; inset: 0; overflow-y: auto; padding: var(--wisdom-full-top) var(--space-6) var(--space-8); }
 @keyframes full-slide { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
 @keyframes full-rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
@@ -148,6 +148,7 @@
 .wisdom-plate .plate-walk.is-gold:hover { background: var(--tea-gold-lt); color: var(--tea-bg); }
 @media (max-width: 767px) {
   .wisdom-full .full-head { right: var(--space-4); }
+  .wisdom-full .full-scroll { padding-bottom: var(--wisdom-full-bottom); }
   .wisdom-full .full-tools { top: auto; bottom: var(--space-4); left: var(--space-4); right: var(--space-12); justify-content: flex-start; }
   .wisdom-full .full-search { flex: 1 1 100%; }
   .wisdom-full .full-search input { width: 100%; }
