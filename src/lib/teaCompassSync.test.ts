@@ -28,6 +28,9 @@ vi.mock('./api', () => ({
 // TypeScript project (the Worker has its own typecheck).
 const workerCodecPath = '../../worker/src/compassCodec.ts';
 const { COMPASS_COLUMNS, decodeCompassWrite } = await import(workerCodecPath);
+import { useSampleStore } from '../samples/sampleStore';
+import { createSampleRepository } from '../samples/sampleRepository';
+import { createEmptySample, createEmptySampleSet } from '../samples/types';
 import { createEmptyEntry } from '../components/TeaCompass/types';
 import { useTeaCompassStore } from './teaCompassStore';
 import { compassPersonKey } from './teaCompassStore';
@@ -42,6 +45,7 @@ function entry(id: string) {
 describe('Compass sync acknowledgements', () => {
   beforeEach(() => {
     useAppStore.setState({ activeUserId: 'user-a', activeAccountId: 'acct-a' });
+    useSampleStore.setState({ samples: [], sampleSets: [], accountScopeId: null, dataByAccount: {} });
     syncMock.mockReset();
     saveMock.mockReset();
     useNotesStore.setState({ notes: [], sessions: [], personScopeKey: notesPersonKey('acct-a', 'user-a'), scopeRevision: 0 });
@@ -60,6 +64,113 @@ describe('Compass sync acknowledgements', () => {
       pendingPromotions: [],
       syncError: false,
     });
+  });
+
+  function queuedBatch() {
+    const set = { ...createEmptySampleSet(), id: 'batch', name: 'January', sampleIds: ['draft'] };
+    const tea = { ...entry('tea'), sampleState: 'received' as const, sampleSetId: set.id };
+    const portion = { ...createEmptySample(set.id), id: 'draft', name: tea.name, compassEntryId: tea.id, grams: 8.25 };
+    useSampleStore.setState({ accountScopeId: 'acct-a', sampleSets: [set], samples: [portion],
+      sampleTombstones: [], sampleSetTombstones: [], dataByAccount: {} });
+    useTeaCompassStore.setState({ entries: [tea, entry('other')] });
+
+    const stamp = { account_id: 'acct-a', created_at: set.createdAt, updated_at: set.updatedAt };
+    const batch = { ...stamp, id: set.id, name: set.name, purpose: set.purpose };
+    const sample = { ...stamp, id: 'canonical', set_id: set.id, compass_entry_id: tea.id,
+      name: tea.name, grams: portion.grams, status: 'received', created_by: 'admin' };
+    const remote = {
+      sampleSets: {
+        list: vi.fn().mockResolvedValueOnce({ sets: [] }).mockResolvedValue({ sets: [batch] }),
+        create: vi.fn().mockResolvedValue(batch), update: vi.fn(), remove: vi.fn(),
+      },
+      samples: {
+        list: vi.fn().mockResolvedValueOnce({ samples: [] }).mockResolvedValueOnce({ samples: [] }).mockResolvedValue({ samples: [sample] }),
+        create: vi.fn().mockResolvedValue(sample), update: vi.fn(), remove: vi.fn(),
+      },
+    };
+    return { remote, batch, repository: createSampleRepository({ remote, isReady: () => true }) };
+  }
+
+  it('does not strand an edited Library tea behind an existing batch rename', async () => {
+    queuedBatch();
+    // Only the batch and Library tea have changed. No pending portion will
+    // ask the Samples writer to send the tea after the rename.
+    useSampleStore.setState(state => ({
+      samples: state.samples.map(sample => ({ ...sample, synced: true, accountId: 'acct-a' })),
+      sampleSets: state.sampleSets.map(batch => ({ ...batch, accountId: 'acct-a', synced: false })),
+    }));
+    syncMock.mockResolvedValueOnce({ syncedIds: ['tea', 'other'] });
+    listMock.mockResolvedValueOnce({ entries: [{ id: 'other', name: 'Other' }, { id: 'tea', name: 'Tea', sample_set_id: 'batch' }] });
+    await syncCompassEntries('acct-a');
+    expect(syncMock.mock.calls[0][0].map(({ id }: { id: string }) => id)).toEqual(['tea', 'other']);
+    expect(useTeaCompassStore.getState().entries.find(e => e.id === 'tea')?.synced).toBe(true);
+  });
+
+  it('saves unrelated teas while a new batch is pending, then retries a failed tea before writing its portion', async () => {
+    const { remote, repository } = queuedBatch();
+    syncMock.mockResolvedValueOnce({ syncedIds: ['other'] })
+      .mockResolvedValueOnce({ syncedIds: [] })
+      .mockResolvedValueOnce({ syncedIds: ['tea'] });
+    listMock.mockResolvedValueOnce({ entries: [{ id: 'other', name: 'Other' }] })
+      .mockResolvedValue({ entries: [{ id: 'other', name: 'Other' }, { id: 'tea', name: 'Tea', sample_set_id: 'batch' }] });
+    await syncCompassEntries('acct-a');
+    expect(syncMock.mock.calls[0][0].map(({ id }: { id: string }) => id)).toEqual(['other']);
+
+    await expect(repository.sync('acct-a')).rejects.toThrow(/waiting to save/);
+    expect(remote.sampleSets.create.mock.invocationCallOrder[0]).toBeLessThan(syncMock.mock.invocationCallOrder[1]);
+    expect(syncMock.mock.calls[1][0]).toEqual([expect.objectContaining({ id: 'tea', sample_set_id: 'batch' })]);
+    expect(remote.samples.create).not.toHaveBeenCalled();
+    expect(useSampleStore.getState().getSample('draft')).toMatchObject({ synced: false, grams: 8.25 });
+    expect(useTeaCompassStore.getState().entries.find(e => e.id === 'tea')?.synced).toBe(false);
+
+    await expect(repository.sync('acct-a')).resolves.toEqual({ status: 'synced' });
+    expect(remote.sampleSets.create).toHaveBeenCalledTimes(1);
+    expect(remote.sampleSets.update).not.toHaveBeenCalled();
+    expect(remote.samples.create).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ compass_entry_id: 'tea', set_id: 'batch', grams: 8.25 }), { background: true },
+    );
+    expect(useSampleStore.getState().samples).toEqual([expect.objectContaining({ id: 'canonical', synced: true, grams: 8.25 })]);
+  });
+
+  it('saves a first supplier picked while the empty batch is saving before its new tea', async () => {
+    const { remote, batch, repository } = queuedBatch();
+    useSampleStore.setState(state => ({
+      sampleSets: state.sampleSets.map(set => ({ ...set, updatedAt: '2026-01-01', sampleIds: [] })),
+      samples: [],
+    }));
+    const portion = { ...createEmptySample(batch.id), id: 'draft', compassEntryId: 'tea', sourceId: 'vendor' };
+    remote.sampleSets.create.mockImplementationOnce(async () => {
+      useSampleStore.getState().updateSampleSet(batch.id, { sourceId: 'vendor', sourceName: 'Chen', sampleIds: ['draft'] });
+      useSampleStore.getState().addSample(portion);
+      useTeaCompassStore.getState().updateEntry('tea', { vendorId: 'vendor', vendorName: 'Chen' });
+      return batch;
+    });
+    await repository.sync('acct-a');
+    expect(syncMock).not.toHaveBeenCalled();
+    expect(useSampleStore.getState().getSampleSet(batch.id)).toMatchObject({ sourceId: 'vendor', synced: false });
+    remote.sampleSets.update.mockResolvedValue({ ...batch, source_id: 'vendor', source_name: 'Chen' });
+    syncMock.mockResolvedValueOnce({ syncedIds: ['tea', 'other'] });
+    await repository.sync('acct-a');
+    const batchRequest = { background: true, expectedAuth: { accountId: 'acct-a', userId: 'user-a' } };
+    expect(remote.sampleSets.create).toHaveBeenLastCalledWith(expect.objectContaining({ id: batch.id }), batchRequest);
+    expect(remote.sampleSets.update).toHaveBeenCalledExactlyOnceWith(batch.id,
+      { source_id: 'vendor', source_name: 'Chen' }, batchRequest);
+    expect(remote.sampleSets.update.mock.invocationCallOrder[0]).toBeLessThan(syncMock.mock.invocationCallOrder[0]);
+    expect(syncMock.mock.calls[0][0]).toContainEqual(expect.objectContaining({ id: 'tea', vendor_id: 'vendor' }));
+    expect(remote.samples.create).toHaveBeenCalledOnce();
+  });
+
+  it('does not send a second person’s Library queue if sign-in changes while saving a batch', async () => {
+    const { remote, batch, repository } = queuedBatch();
+    remote.sampleSets.create.mockImplementationOnce(async () => {
+      tokenUser.current = 'user-b';
+      useTeaCompassStore.getState().switchAccount('acct-a', 'user-b');
+      useTeaCompassStore.getState().addEntry(entry('second'));
+      return batch;
+    });
+    await expect(repository.sync('acct-a')).resolves.toEqual({ status: 'stale' });
+    expect(syncMock).not.toHaveBeenCalled();
+    expect(remote.samples.create).not.toHaveBeenCalled();
   });
 
   it('keeps A drafts and offline saves private when B signs into the same shop, then restores A', async () => {

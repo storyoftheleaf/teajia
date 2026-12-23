@@ -22,6 +22,11 @@ import { IN_PROCESS_STATUSES, stepOf } from './inProcessStatus';
 export { IN_PROCESS_STATUSES };
 const STEPS = ['Placed', 'Sent to supplier', 'Shipped', 'Received'];
 
+async function markReceived(orderId: string) {
+  const result = await api.purchaseOrders.updateStatus(orderId, 'received');
+  if (!result.success) throw new Error('Could not mark the order received. Try again.');
+}
+
 function amountWords(item: LedgerLineItem): string {
   if (!item.priceIsPerGram && item.quantityUnits) {
     const word = String(item.form || (item.type === 'Teaware' ? 'piece' : 'piece')).toLowerCase();
@@ -78,7 +83,7 @@ const OrderRow: React.FC<{ order: ShopOrder; onReceived: (text: string) => void;
     const teaIds = new Set(order.items.map((i) => i.compassEntryId).filter(Boolean) as string[]);
     const { pending } = await api.compass.pendingReceipts();
     if (pending.some((r) => r.compass_entry_id && teaIds.has(r.compass_entry_id))) { onReview(order.id); return; }
-    await api.purchaseOrders.updateStatus(order.id, 'received');
+    await markReceived(order.id);
     onReceived(`${order.vendorName}: received. No tea on it was waiting to be shelved.`);
   });
 
@@ -122,12 +127,12 @@ export const InProcess: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   const queryClient = useQueryClient();
   const orderDone = async (orderId: string) => {
     const order = orders.find((o) => o.id === orderId);
-    await api.purchaseOrders.updateStatus(orderId, 'received').catch(() => {});
+    await markReceived(orderId);
     void queryClient.invalidateQueries({ queryKey: SHOP_ORDERS_KEY });
     if (order) setReceived((r) => [...r, `${order.vendorName}: received, each tea on it approved or rejected.`]);
   };
   return <>
-    <ArrivalReview accepts="order" orderLines={(id) => orders.find((o) => o.id === id)?.items.map((i) => i.compassEntryId).filter(Boolean) as string[] ?? []} onOrderDone={(id) => void orderDone(id)} />
+    <ArrivalReview accepts="order" orderLines={(id) => orders.find((o) => o.id === id)?.items.map((i) => i.compassEntryId).filter(Boolean) as string[] ?? []} onOrderDone={orderDone} />
     <div className="flex items-center gap-2 pl-2 pr-4 min-h-[52px] shrink-0 border-b border-tea-border">
       <button type="button" onClick={onClose} aria-label="Close in process" className="min-w-tap min-h-tap flex items-center justify-center text-tea-text-sec hover:text-tea-text transition-colors">
         <Icons.Close className="w-5 h-5" />

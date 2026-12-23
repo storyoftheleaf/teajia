@@ -59,6 +59,28 @@ test('a missing production AdminApp chunk settles without a reload loop', async 
   expect(apiRequests).toBeLessThanOrEqual(40);
   expect(authMeRequests).toBeLessThanOrEqual(2);
 
+  // WebKit can remember a failed module preload even across a normal reload.
+  // Use a real link error so this also exercises the listener in a dev build.
+  const modulePath = '/assets/Recovery-DwAoxKp8.js';
+  const moduleRequests: string[] = [];
+  await page.route('**' + modulePath, route => {
+    moduleRequests.push(route.request().resourceType());
+    return route.fulfill({
+      status: moduleRequests.length === 1 ? 404 : 200,
+      contentType: 'text/javascript',
+      body: '',
+    });
+  });
+  await page.evaluate(path => new Promise<void>((resolve, reject) => {
+    const link = document.createElement('link');
+    link.rel = 'modulepreload';
+    link.href = path;
+    link.onerror = () => resolve();
+    link.onload = () => reject(new Error('Expected a failed preload'));
+    document.head.append(link);
+  }), modulePath);
+  expect(moduleRequests).toHaveLength(1);
+
   // Once the network/chunk is available again, the user-controlled recovery
   // must converge to Admin. Do not keep aborting the chunk after the bounded
   // automatic attempts above.
@@ -68,6 +90,7 @@ test('a missing production AdminApp chunk settles without a reload loop', async 
   await page.unroute('**/src/admin/AdminApp.tsx*');
   await page.getByRole('button', { name: 'Reload application' }).click();
   await expect(page.getByRole('tab', { name: 'Source', exact: true })).toHaveAttribute('aria-selected', 'true', { timeout: 30_000 });
+  expect(moduleRequests.slice(1)).toEqual(['fetch']);
   await page.waitForTimeout(2_000);
   expect(adminNavigations).toBeLessThanOrEqual(settledNavigations + 1);
 

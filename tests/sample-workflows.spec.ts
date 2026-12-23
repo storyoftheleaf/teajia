@@ -9,14 +9,19 @@ const CART_ITEM = {
 test.describe('sample portions and physical holdings stay distinct', () => {
   test.afterEach(async ({ page }) => expectNoUnhandledCompassApi(page));
 
-  test('links a portion to Inventory without silently consuming its holding', async ({ page }) => {
+  test('links a portion to Inventory without silently consuming its holding', async ({ page, browserName }) => {
     const movements: unknown[] = [];
-    await installCompassHarness(page, { sampleCart: [CART_ITEM], products: [{
+    let finishUse!: () => void;
+    const inFlight = new Promise<void>(resolve => { finishUse = resolve; });
+    const holding = {
       id: 'holding-1', type: 'Oolong', given_name: 'Dong Ding holding', product_name: 'Dong Ding',
       stock_grams: 42, status: 'Active', inventory_purpose: 'sample', origin_country: '', origin_region: '',
-    }] });
+    };
+    await installCompassHarness(page, { sampleCart: [CART_ITEM], products: [holding] });
     await page.route('**/api/products/holding-1/movements', async route => {
       movements.push(route.request().postDataJSON());
+      await inFlight;
+      holding.stock_grams = 32;
       await route.fulfill({ status: 201, contentType: 'application/json', body: JSON.stringify({ after_balance: 32 }) });
     });
     await openCompass(page);
@@ -34,9 +39,22 @@ test.describe('sample portions and physical holdings stay distinct', () => {
     expect(movements).toHaveLength(0);
     await expect(page.getByText('Linked without changing stock')).toBeVisible();
 
+    // An unsaved selection must not leave the action for the old holding live.
+    await holdingSelect.selectOption('');
+    await expect(page.getByRole('button', { name: 'Use 10g from holding' })).toBeHidden();
+    await holdingSelect.selectOption('holding-1');
     await page.getByRole('button', { name: 'Use 10g from holding' }).click();
     const confirmation = page.getByRole('dialog', { name: 'Confirm sample use' });
     await expect(confirmation).toHaveAttribute('aria-modal', 'true');
+    const edit = page.getByRole('dialog', { name: 'Edit sample' });
+    const confirm = confirmation.getByRole('button', { name: 'Confirm 10g sample use' });
+    await expect(confirm).toBeInViewport();
+    await expect(confirmation).toHaveAccessibleDescription(/10g.*Dong Ding holding/);
+    const editBounds = await edit.boundingBox();
+    const actionBounds = await confirm.boundingBox();
+    expect(actionBounds!.x + actionBounds!.width).toBeLessThanOrEqual(editBounds!.x + editBounds!.width);
+    await expect(page.getByRole('button', { name: 'Cancel sample use' })).toBeFocused();
+    await holdingSelect.evaluate(select => select.focus());
     await expect(page.getByRole('button', { name: 'Cancel sample use' })).toBeFocused();
     await page.keyboard.press('Shift+Tab');
     await expect(page.getByRole('button', { name: 'Confirm 10g sample use' })).toBeFocused();
@@ -46,6 +64,7 @@ test.describe('sample portions and physical holdings stay distinct', () => {
     await expect(confirmation).toBeHidden();
     await expect(page.getByText('Edit Sample')).toBeVisible();
     await expect(page.getByRole('button', { name: 'Use 10g from holding' })).toBeFocused();
+    expect(movements).toHaveLength(0);
 
     await page.getByRole('button', { name: 'Use 10g from holding' }).click();
     await page.evaluate(() => {
@@ -53,10 +72,24 @@ test.describe('sample portions and physical holdings stay distinct', () => {
       confirm?.click();
       confirm?.click();
     });
-    await expect.poll(() => movements.length).toBe(1);
+    try {
+      await expect.poll(() => movements.length).toBe(1);
+      await expect(confirmation.getByRole('button', { name: 'Cancel sample use' })).toBeDisabled();
+      await page.keyboard.press('Escape');
+      await expect(confirmation).toBeVisible();
+      await page.keyboard.press('Tab');
+      await expect(confirmation.getByRole('button', { name: 'Recording…' })).toBeFocused();
+    } finally {
+      finishUse();
+    }
     expect(movements[0]).toMatchObject({ movement_type: 'sample_use', quantity: 10, unit: 'g', expected_balance: 42 });
     await expect(page.getByRole('button', { name: 'Use 10g from holding' })).toBeHidden();
-    await expect(page.getByRole('button', { name: 'Record another sample use' })).toBeVisible();
+    await expect(page.getByText('10g recorded in Inventory history')).toBeFocused();
+    // WebKit uses Option+Tab to include buttons in its native tab order.
+    await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
+    await expect(page.getByRole('button', { name: 'Record another sample use' })).toBeFocused();
+    await expect(holdingSelect.locator('option:checked')).toContainText('32g');
+    expect(movements).toHaveLength(1);
   });
 
   test('reuses a persisted movement key after a lost response and records one completed use', async ({ page }) => {
@@ -90,13 +123,20 @@ test.describe('sample portions and physical holdings stay distinct', () => {
     expect(pending.holdingUsePendingIdempotencyKey).toBe(requests[0].idempotency_key);
     expect(pending.completedHoldingMovement).toBeUndefined();
 
+    // The stock service compares the note as well as the amount on a replay.
+    const editor = page.getByRole('dialog', { name: 'Edit sample' });
+    await editor.getByRole('button', { name: '15g', exact: true }).click();
+    await editor.getByLabel('Name', { exact: true }).fill('Renamed Dong Ding');
     await page.getByRole('button', { name: 'Close', exact: true }).click();
-    await page.getByRole('button', { name: 'Edit 1998 Dong Ding' }).click();
+    await page.getByRole('button', { name: 'Edit Renamed Dong Ding' }).click();
     await expect(page.getByRole('button', { name: 'Retry 10g sample use' })).toBeVisible();
     await page.getByRole('button', { name: 'Retry 10g sample use' }).click();
+    await expect(page.getByRole('dialog', { name: 'Confirm sample use' })).toContainText('Record 10g used');
     await page.getByRole('button', { name: 'Confirm 10g sample use' }).click();
     await expect.poll(() => requests.length).toBe(2);
     expect(requests[1].idempotency_key).toBe(requests[0].idempotency_key);
+    expect(requests[1].quantity).toBe(10);
+    expect(requests[1]).toEqual(requests[0]);
     // Request arrival precedes response handling and the persisted completion.
     // Wait for the durable state before checking/reopening the completed use.
     await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('teajia-samples') || '{}').state.samples[0])).toMatchObject({
@@ -105,6 +145,7 @@ test.describe('sample portions and physical holdings stay distinct', () => {
     });
     const completed = await page.evaluate(() => JSON.parse(localStorage.getItem('teajia-samples') || '{}').state.samples[0]);
     expect(completed.holdingUsePendingIdempotencyKey).toBeUndefined();
+    expect(completed.holdingUsePendingSource).toBeUndefined();
     expect(appliedKeys.size).toBe(1);
     await page.reload({ waitUntil: 'domcontentloaded' });
     await expect.poll(() => page.evaluate(async () => {

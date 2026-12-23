@@ -265,7 +265,7 @@ export default function ContributorProfilePage() {
   if (isLoading) {
     return (
       <PeopleRoot>
-        <div aria-label="Loading profile" className="mx-auto w-full max-w-2xl animate-pulse px-6 pt-6">
+        <div role="status" aria-label="Loading profile" className="mx-auto w-full max-w-2xl animate-pulse px-6 pt-6">
           <div className="h-[420px] w-full bg-tea-surface" />
           {listed && <p className={`mt-10 ${TYPOGRAPHY_CLASSES.h2}`}>{listed.display_name}</p>}
           <div className="mt-10 h-4 w-32 bg-tea-surface" />

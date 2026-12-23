@@ -476,8 +476,78 @@ test.describe('Deciding on a sample, phone', () => {
     expect(accepted).toHaveLength(0);
     await sheet.getByRole('button', { name: 'Approve' }).click();
     await expect.poll(() => accepted.length).toBe(1);
+    // Wait for the order list to refresh. The receipt stays in view until the sheet closes.
+    await expect(row).toHaveCount(0);
     await expect(sheet.getByTestId('arrival-line')).toContainText('In Stock');
+    await shot(page, 'in-process-received');
+    await page.getByRole('dialog', { name: 'What came in this order' }).getByRole('button', { name: 'Close' }).click();
+    await expect(sheet).toHaveCount(0);
     await expect(page.getByText('Boyuan Tea Shop: received, each tea on it approved or rejected.')).toBeVisible();
     expect(puts.map(p => p.status ?? p.tracking_number)).toEqual(['sent', 'SF 1234 5678 90', 'shipped', 'received']);
+  });
+
+  test('In process: overlapping decisions finish once and a failed order update retries only the order', async ({ page }) => {
+    await setup(page);
+    const order = {
+      id: 'po-1', vendor_name: 'Boyuan Tea Shop', status: 'shipped',
+      items_json: JSON.stringify(COMPASS.map(tea => ({ name: tea.name, compass_entry_id: tea.id }))),
+    };
+    const receipts = COMPASS.map(tea => ({
+      id: tea.id, compass_entry_id: tea.id, tea_name: tea.name, quantity: 100, unit: 'g',
+      status: 'pending', idempotency_key: `order:po-1:${tea.id}`, purpose: 'working',
+    }));
+    const decisions: string[] = [];
+    const updates: unknown[] = [];
+    await page.route('**/api/purchase-orders**', async route => {
+      if (route.request().method() !== 'PUT') return route.fulfill({ json: [order] });
+      updates.push(route.request().postDataJSON());
+      if (updates.length === 1) return route.fulfill({ status: 409, json: { error: 'Receive the matched purchase receipt first' } });
+      order.status = 'received';
+      await route.fulfill({ json: { success: true } });
+    });
+    await page.route('**/api/curate/receipt-proposals*', route => {
+      const history = new URL(route.request().url()).searchParams.has('include_closed');
+      return route.fulfill({ json: { pending: receipts.filter(r => history || r.status === 'pending') } });
+    });
+    // Both clicks must see the original two pending lines. Let the second request finish first.
+    let releaseFirst!: () => void;
+    const held = new Promise<void>(resolve => { releaseFirst = resolve; });
+    await page.route('**/api/curate/receipt-proposals/*/*', async route => {
+      const [id, action] = new URL(route.request().url()).pathname.split('/').slice(-2);
+      decisions.push(`${id}/${action}`);
+      if (id === 'tea-a') await held;
+      const proposal = receipts.find(r => r.id === id)!;
+      proposal.status = action === 'accept' ? 'accepted' : 'rejected';
+      await route.fulfill({ json: action === 'accept' ? { proposal, product_id: 'p1', ledger_id: 'l1' } : proposal });
+    });
+    await page.reload();
+    await openSamples(page);
+    await page.getByTestId('in-process-entry').click();
+    const row = page.getByTestId('in-process-order');
+    await row.getByRole('button', { name: 'Receive ›' }).click();
+    const sheet = page.getByTestId('arrival-review');
+    const first = sheet.getByTestId('arrival-line').filter({ hasText: '1958 Aged Raw' });
+    const second = sheet.getByTestId('arrival-line').filter({ hasText: 'Wild Moonlight' });
+    await first.getByRole('button', { name: 'Approve' }).click();
+    await expect(first.getByRole('button', { name: 'Approve' })).toBeDisabled();
+    const refreshed = page.waitForResponse(response => response.url().includes('/receipt-proposals?include_closed=1'));
+    await second.getByRole('button', { name: 'Reject' }).click();
+    await refreshed;
+    await expect(second).toContainText('Rejected');
+    await expect(first.getByRole('button', { name: 'Approve' })).toBeDisabled();
+    expect(updates).toHaveLength(0);
+    releaseFirst();
+    await expect(first).toContainText('In Stock');
+    await expect(sheet.getByRole('alert')).toContainText('Receive the matched purchase receipt first');
+    await expect(page.getByText(/Boyuan Tea Shop: received/)).toHaveCount(0);
+    await expect(row).toHaveCount(1);
+    await shot(page, 'in-process-retry');
+    await sheet.getByRole('button', { name: 'Retry order update' }).click();
+    await expect(row).toHaveCount(0);
+    await expect(sheet.getByRole('alert')).toHaveCount(0);
+    await expect(first).toContainText('In Stock');
+    await expect(second).toContainText('Rejected');
+    expect(decisions).toEqual(['tea-a/accept', 'tea-b/reject']);
+    expect(updates).toEqual([{ status: 'received' }, { status: 'received' }]);
   });
 });

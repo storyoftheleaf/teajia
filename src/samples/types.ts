@@ -1,4 +1,5 @@
 import type { TastingData } from '../types';
+import type { SampleSetApiWrite } from '../lib/api';
 import type { Currency } from '../admin/types';
 import type { TeaType, TeaForm, VendorDetails } from '../components/TeaCompass/types';
 
@@ -46,6 +47,7 @@ export interface TeaSample {
   holdingUsePendingQuantity?: number;
   holdingUsePendingExpectedBalance?: number;
   holdingUsePendingProductId?: string;
+  holdingUsePendingSource?: { note: string; compassEntryId?: string };
   completedHoldingMovement?: {
     id: string;
     idempotencyKey: string;
@@ -63,7 +65,7 @@ export interface TeaSample {
 
   // Status
   status: SampleStatus;
-  grams: number;              // Amount in sample bag (5-15g typical)
+  grams: number | null;       // null until weighed. A measured zero is an empty portion.
 
   // Meta
   notes?: string;             // Admin private notes
@@ -87,11 +89,20 @@ export interface SampleSet {
   panelAccountIds?: string[];  // Account IDs invited to taste as a panel
   notes?: string;
   archived?: boolean;
-  customerId?: string;      // Customer ID for customer-gifted batches
+  // A local gift label belongs to one staff member. The API has no recipient fields.
+  customerUserId?: string;
+  customerId?: string;
   customerName?: string;    // Denormalized customer name
   createdAt: string;
   updatedAt: string;
   synced?: boolean;
+  // Keep the original request across a lost reply, even if the draft changes.
+  pendingCreate?: {
+    userId: string | null;
+    request: SampleSetApiWrite;
+    attemptedUpdate?: SampleSetApiWrite;
+    conflict?: { shopName?: string };
+  };
 }
 
 // Helper to create empty sample
@@ -112,7 +123,7 @@ export function createEmptySample(setId: string, defaults?: {
     inventoryHoldingProductId: defaults?.inventoryHoldingProductId,
     tastings: [],
     status: 'untasted',
-    grams: 10,
+    grams: null,
     photos: [],
     createdAt: now,
     updatedAt: now,
@@ -152,6 +163,10 @@ export const VERDICT_CONFIG: Record<TastingVerdict, { label: string; color: stri
   pass: { label: 'Pass', color: 'text-tea-text-dim' },
 };
 
+export function hasBeenTasted({ status }: Pick<TeaSample, 'status'>) {
+  return !['requested', 'received', 'untasted'].includes(status);
+}
+
 // Status display config
 export const SAMPLE_STATUS_CONFIG: Record<SampleStatus, { label: string; color: string }> = {
   requested: { label: 'Requested', color: 'bg-tea-surface text-tea-text-sec' },
@@ -163,3 +178,5 @@ export const SAMPLE_STATUS_CONFIG: Record<SampleStatus, { label: string; color: 
   ordered: { label: 'Ordered', color: 'bg-tea-gold/15 text-tea-gold' },
   passed: { label: 'Passed', color: 'bg-tea-surface text-tea-text-dim' },
 };
+
+export const SAMPLE_STATUSES = Object.keys(SAMPLE_STATUS_CONFIG) as SampleStatus[];

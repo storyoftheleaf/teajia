@@ -3,6 +3,7 @@
   "include": [
     "/",
     "/assets/*",
+    "/sw.js",
     "/read-assets/*",
     "/api/*",
     "/i/*",

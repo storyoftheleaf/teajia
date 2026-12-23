@@ -2,8 +2,10 @@ import React, { useState, useCallback, useEffect, useMemo, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Printer, Trash2, Edit3, Package, Leaf, X, ChevronDown, ChevronUp, ArrowLeft, Archive, Info, Compass, ShoppingBag, Download } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { useSampleStore } from './sampleStore';
-import { createEmptySample, createEmptySampleSet, SAMPLE_GRAM_PRESETS, SAMPLE_STATUS_CONFIG } from './types';
+import { giftRecipientFor, useSampleStore } from './sampleStore';
+import { useAppStore } from '../lib/store';
+import { createEmptySample, createEmptySampleSet, hasBeenTasted, SAMPLE_STATUSES, SAMPLE_STATUS_CONFIG } from './types';
+import { SampleWeightField, readSampleWeight, type SampleWeight } from './SampleWeightField';
 import { SampleLabelSheet } from './SampleLabelSheet';
 import { useCurateRedesign } from '../components/curate/curateRedesign';
 import { PAIR_WORDS } from '../components/curate/DecisionControl';
@@ -68,7 +70,8 @@ function QuickAddSheet({ setId, sourceName, sourceId, onClose }: QuickAddSheetPr
   const [chineseName, setChineseName] = useState<string | undefined>(undefined);
   const [type, setType] = useState<TeaType | undefined>(undefined);
   const [year, setYear] = useState('');
-  const [grams, setGrams] = useState(10);
+  const [weight, setWeight] = useState<SampleWeight>(null);
+  const grams = readSampleWeight(weight);
   const [region, setRegion] = useState('');
   const [addedFeedback, setAddedFeedback] = useState(false);
   const field = React.useId();
@@ -78,6 +81,11 @@ function QuickAddSheet({ setId, sourceName, sourceId, onClose }: QuickAddSheetPr
   const [localVendorId, setLocalVendorId] = useState<string | undefined>(sourceId);
   const [localVendorName, setLocalVendorName] = useState<string | undefined>(sourceName);
   const [localVendorDetails, setLocalVendorDetails] = useState<VendorDetails | undefined>(undefined);
+
+  // A batch and its linked tea need the same supplier. Assign the first
+  // selection only to an empty unassigned batch, never to someone else's teas.
+  const firstSupplier = !!localVendorId && !sourceId && !sourceName && getSampleSet(setId)?.sampleIds.length === 0;
+  const differentSupplier = !firstSupplier && (localVendorId ?? null) !== (sourceId ?? null);
 
   const handleVendorSelect = useCallback((vendorId: string | undefined, vendorName: string) => {
     setLocalVendorId(vendorId);
@@ -117,7 +125,7 @@ function QuickAddSheet({ setId, sourceName, sourceId, onClose }: QuickAddSheetPr
 
   const handleAdd = useCallback(() => {
     const trimmed = name.trim();
-    if (!trimmed) return;
+    if (!trimmed || grams === undefined || differentSupplier) return;
 
     const sample = createEmptySample(setId, {
       sourceName: localVendorName,
@@ -143,7 +151,7 @@ function QuickAddSheet({ setId, sourceName, sourceId, onClose }: QuickAddSheetPr
     compassEntry.isSample = true;
     compassEntry.sampleState = 'received';
     compassEntry.sampleSetId = setId;
-    compassEntry.sampleGrams = grams;
+    if (grams !== null) compassEntry.sampleGrams = grams;
     compassEntry.teaKey = sample.teaKey;
 
     sample.compassEntryId = compassEntry.id;
@@ -154,6 +162,7 @@ function QuickAddSheet({ setId, sourceName, sourceId, onClose }: QuickAddSheetPr
     const set = getSampleSet(setId);
     if (set) {
       updateSampleSet(setId, {
+        ...(firstSupplier ? { sourceId: localVendorId, sourceName: localVendorName } : {}),
         sampleIds: [...set.sampleIds, sample.id],
       });
     }
@@ -162,11 +171,12 @@ function QuickAddSheet({ setId, sourceName, sourceId, onClose }: QuickAddSheetPr
     setChineseName(undefined);
     setYear('');
     setRegion('');
+    setWeight(null);
     // The submit button becomes disabled. Keep keyboard focus inside the sheet for the next tea.
     document.getElementById(field + '-name')?.focus();
     setAddedFeedback(true);
     setTimeout(() => setAddedFeedback(false), 1200);
-  }, [field, name, type, year, grams, region, chineseName, setId, localVendorName, localVendorId, addSample, updateSampleSet, getSampleSet, addCompassEntry]);
+  }, [field, name, type, year, grams, region, chineseName, setId, firstSupplier, differentSupplier, localVendorName, localVendorId, addSample, updateSampleSet, getSampleSet, addCompassEntry]);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter') {
@@ -228,6 +238,26 @@ function QuickAddSheet({ setId, sourceName, sourceId, onClose }: QuickAddSheetPr
             onClear={handleVendorClear}
             onDetailsChange={handleVendorDetailsChange}
           />
+
+          {firstSupplier && (
+            <p role="status" className="text-ui-12 text-tea-text-sec">Adding this tea also sets the supplier for this empty batch.</p>
+          )}
+          {differentSupplier && (
+            <div className="flex flex-wrap items-center gap-2">
+              <p role="alert" className="text-ui-12 text-tea-text-sec break-words min-w-0">
+                {sourceName ? `This batch belongs to ${sourceName}. Use a separate batch for another supplier.`
+                  : 'This batch has no supplier. Use a separate batch for a different supplier.'}
+              </p>
+              <button type="button" className="pill tap-target" onClick={() => {
+                setLocalVendorId(sourceId);
+                setLocalVendorName(sourceName);
+                setLocalVendorDetails(undefined);
+                document.getElementById(field + '-name')?.focus();
+              }}>
+                {sourceName ? 'Use batch supplier' : 'Clear selection'}
+              </button>
+            </div>
+          )}
 
           {/* Name — outside any overflow container so autocomplete dropdown isn't clipped */}
           <div>
@@ -298,43 +328,14 @@ function QuickAddSheet({ setId, sourceName, sourceId, onClose }: QuickAddSheetPr
             />
           </div>
 
-          {/* Grams */}
-          <div>
-            <label htmlFor={field + '-grams'} className="text-ui-12 text-tea-text-sec block mb-1.5">Grams</label>
-            <div className="flex flex-wrap gap-1 items-center">
-              {SAMPLE_GRAM_PRESETS.map((g) => (
-                <button
-                  key={g}
-                  aria-pressed={grams === g}
-                  className={`pill num ${grams === g ? 'pill-active' : ''}`}
-                  onClick={() => setGrams(g)}
-                >
-                  {g}g
-                </button>
-              ))}
-              <input id={field + '-grams'}
-                type="number"
-                min="1"
-                max="500"
-                value={SAMPLE_GRAM_PRESETS.includes(grams) ? '' : grams}
-                onChange={(e) => {
-                  const v = parseInt(e.target.value, 10);
-                  if (!isNaN(v) && v > 0) setGrams(v);
-                }}
-                placeholder="custom"
-                className="min-h-tap w-24 bg-tea-surface text-tea-text rounded-md px-2 py-1 text-ui-16 num
-                           border border-tea-border focus:border-tea-gold outline-none
-                           placeholder:text-tea-text-dim"
-              />
-            </div>
-          </div>
+          <SampleWeightField value={weight} onChange={setWeight} />
         </div>
 
         {/* Add button */}
         <div className="shrink-0 px-4 pb-5 pt-1">
           <button
             onClick={handleAdd}
-            disabled={!name.trim()}
+            disabled={!name.trim() || grams === undefined || differentSupplier}
             className="tap-target min-h-tap w-full bg-tea-accent-sub text-tea-gold flex items-center justify-center gap-1.5 text-ui-12 font-semibold disabled:opacity-30 disabled:cursor-default"
           >
             <Plus size={14} />
@@ -360,6 +361,7 @@ function useStatusLabel() {
 
 interface SampleCardProps {
   sample: TeaSample;
+  editId: string;
   onEdit: (id: string) => void;
   onDelete: (id: string) => void;
   onStatusChange: (id: string, status: SampleStatus) => void;
@@ -371,9 +373,10 @@ interface SampleCardProps {
   noteCount?: number;
 }
 
-function SampleCard({ sample, onEdit, onDelete, onStatusChange, onTaste, onGraduate, bulkMode, isSelected, onToggleSelect, noteCount }: SampleCardProps) {
+function SampleCard({ sample, editId, onEdit, onDelete, onStatusChange, onTaste, onGraduate, bulkMode, isSelected, onToggleSelect, noteCount }: SampleCardProps) {
   const navigate = useNavigate();
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const deleteTrigger = useRef<HTMLButtonElement>(null);
   const statusLabel = useStatusLabel();
   const statusCfg = { ...SAMPLE_STATUS_CONFIG[sample.status], label: statusLabel(sample.status) };
 
@@ -384,7 +387,7 @@ function SampleCard({ sample, onEdit, onDelete, onStatusChange, onTaste, onGradu
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, x: -100 }}
       transition={{ duration: 0.2 }}
-      className={`flex flex-wrap items-center gap-2 px-3 py-2 bg-tea-surface rounded mb-1.5 ${sample.status === 'untasted' ? 'opacity-60' : ''}`}
+      className="flex flex-wrap items-center gap-2 px-3 py-2 bg-tea-surface rounded mb-1.5"
     >
       {bulkMode && (
         <button
@@ -397,15 +400,17 @@ function SampleCard({ sample, onEdit, onDelete, onStatusChange, onTaste, onGradu
         </button>
       )}
 
-      <span className="badge-status badge-status-gold text-ui-12 shrink-0 w-8 text-center">
-        {sample.type ? TYPE_SHORT[sample.type] || sample.type.slice(0, 3).toUpperCase() : '---'}
-      </span>
+      {sample.type && (
+        <span className="badge-status badge-status-gold text-ui-12 shrink-0 whitespace-nowrap" title={sample.type}>
+          {TYPE_SHORT[sample.type] || sample.type.slice(0, 3).toUpperCase()}
+        </span>
+      )}
 
       <div className="min-w-0 flex-1 basis-36">
-        <div className="text-ui-16 text-tea-text truncate">{sample.name || 'Unnamed'}</div>
+        <div className="text-ui-16 text-tea-text break-words">{sample.name || 'Unnamed'}</div>
         <div className="flex items-center gap-2 text-ui-12 text-tea-text-dim">
           {sample.year && <span className="num">{sample.year}</span>}
-          <span className="num">{sample.grams}g</span>
+          <span className="num shrink-0">{sample.grams == null ? 'Not weighed' : `${sample.grams}g`}</span>
           {sample.originRegion && <span className="truncate">{sample.originRegion}</span>}
         </div>
         {sample.tastings && sample.tastings.length > 0 && (
@@ -427,9 +432,8 @@ function SampleCard({ sample, onEdit, onDelete, onStatusChange, onTaste, onGradu
 
       <button
         onClick={() => {
-          const order: SampleStatus[] = ['requested', 'received', 'untasted', 'tasted', 'favorite', 'ordering', 'ordered', 'passed'];
-          const idx = order.indexOf(sample.status);
-          const next = order[(idx + 1) % order.length];
+          const idx = SAMPLE_STATUSES.indexOf(sample.status);
+          const next = SAMPLE_STATUSES[(idx + 1) % SAMPLE_STATUSES.length];
           onStatusChange(sample.id, next);
         }}
         className={`tap-target min-h-tap badge-status text-ui-12 shrink-0 cursor-pointer hover:opacity-80 transition-opacity ${statusCfg.color}`}
@@ -439,7 +443,8 @@ function SampleCard({ sample, onEdit, onDelete, onStatusChange, onTaste, onGradu
       </button>
 
       <button
-        onClick={() => onEdit(sample.id)}
+        id={editId}
+        onClick={event => { event.currentTarget.focus(); onEdit(sample.id); }}
         aria-label={`Edit ${sample.name || 'sample'}`}
         className="tap-target p-1 text-tea-text-sec hover:text-tea-text transition-colors"
       >
@@ -458,7 +463,7 @@ function SampleCard({ sample, onEdit, onDelete, onStatusChange, onTaste, onGradu
 
       {(sample.status === 'favorite' || sample.status === 'ordering') && !sample.productId && (
         <button
-          onClick={() => onGraduate?.(sample)}
+          onClick={event => { event.currentTarget.focus(); onGraduate?.(sample); }}
           className="tap-target p-1 text-tea-text-sec hover:text-tea-gold-lt transition-colors"
           title="Graduate to inventory"
         >
@@ -477,24 +482,29 @@ function SampleCard({ sample, onEdit, onDelete, onStatusChange, onTaste, onGradu
       )}
 
       {confirmDelete ? (
-        <div className="flex items-center gap-1">
+        <div role="group" aria-label={`Delete ${sample.name || 'sample'}?`} className="flex basis-full flex-wrap items-center justify-between gap-1">
           <button
-            onClick={() => onDelete(sample.id)}
-            className="tap-target p-1 text-tea-text-sec hover:text-tea-text transition-colors"
-            aria-label={`Confirm delete ${sample.name || 'sample'}`}
+            type="button" autoFocus
+            onClick={() => {
+              setConfirmDelete(false);
+              window.requestAnimationFrame(() => deleteTrigger.current?.focus());
+            }}
+            className="pill tap-target"
           >
-            <Trash2 size={14} />
+            Cancel
           </button>
           <button
-            onClick={() => setConfirmDelete(false)}
-            className="tap-target p-1 text-tea-text-sec hover:text-tea-text transition-colors"
-            aria-label="Close"
+            type="button"
+            onClick={() => onDelete(sample.id)}
+            className="pill tap-target"
+            aria-label={`Confirm delete ${sample.name || 'sample'}`}
           >
-            <X size={14} />
+            Delete sample
           </button>
         </div>
       ) : (
         <button
+          ref={deleteTrigger}
           onClick={() => setConfirmDelete(true)}
           className="tap-target p-1 text-tea-text-sec hover:text-tea-text transition-colors"
           aria-label={`Delete ${sample.name || 'sample'}`}
@@ -602,7 +612,7 @@ function CompassImportModal({ setId, onClose, defaultVendorId, defaultVendorName
       type: e.type,
       year: e.year,
       originRegion: e.originRegion,
-      grams: e.sampleGrams || 10,
+      grams: e.sampleGrams ?? null,
       vendorId: e.vendorId,
       vendorName: e.vendorName,
       teaKey: e.teaKey,
@@ -693,6 +703,97 @@ function CompassImportModal({ setId, onClose, defaultVendorId, defaultVendorName
   );
 }
 
+// This picker also accepts a name that isn't in Customers. Never store a
+// recipient in the general autocomplete history or send it in the batch notes.
+function GiftRecipient({ batch, accountId }: { batch: SampleSet; accountId: string | null }) {
+  const staffId = useAppStore(state => state.activeAccountId === accountId ? state.activeUserId : null);
+  const setGiftRecipient = useSampleStore(state => state.setGiftRecipient);
+  const { data: customers = [] } = useCustomers({ enabled: !!staffId });
+  const recipient = giftRecipientFor(batch, staffId);
+  const value = recipient?.customerName ?? '';
+  const id = React.useId();
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(-1);
+  const query = value.trim().toLowerCase();
+  const choices = open && staffId
+    ? customers.filter(c => !c.tags?.includes('vendor') && c.name.toLowerCase().includes(query)).slice(0, 8)
+    : [];
+  const close = () => { setOpen(false); setActive(-1); };
+  const choose = (customer: typeof customers[number]) => {
+    setGiftRecipient(batch.id, customer.name, customer.id);
+    close();
+  };
+  const focused = choices[active] ? id + '-option-' + active : undefined;
+  useEffect(() => {
+    if (focused) document.getElementById(focused)?.scrollIntoView({ block: 'nearest' });
+  }, [focused]);
+  return (
+    <div>
+      <div className="flex flex-wrap items-center justify-between gap-x-2 mb-1 text-ui-12 text-tea-text-sec">
+        <label htmlFor={id}>Customer</label>
+        <span id={id + '-storage'}>Only on this device</span>
+      </div>
+      <input
+        id={id}
+        role="combobox"
+        autoComplete="off"
+        aria-autocomplete="list"
+        aria-describedby={id + '-storage'}
+        aria-expanded={choices.length > 0}
+        aria-controls={choices.length ? id + '-choices' : undefined}
+        aria-activedescendant={focused}
+        value={value}
+        disabled={!staffId}
+        onChange={event => {
+          setGiftRecipient(batch.id, event.target.value);
+          setActive(-1);
+          setOpen(true);
+        }}
+        onFocus={() => setOpen(true)}
+        onClick={() => setOpen(true)}
+        onBlur={close}
+        onKeyDown={event => {
+          if (event.nativeEvent.isComposing) return;
+          if (event.key === 'Escape' && open) {
+            event.preventDefault();
+            event.stopPropagation();
+            close();
+          } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            event.preventDefault();
+            setOpen(true);
+            setActive(event.key === 'ArrowDown' ? Math.min(active + 1, Math.max(0, choices.length - 1)) : Math.max(0, active - 1));
+          } else if (event.key === 'Enter' && choices[active]) {
+            event.preventDefault();
+            choose(choices[active]);
+          }
+        }}
+        placeholder="Select customer..."
+        className="min-h-tap w-full bg-tea-surface text-tea-text rounded-md px-2 py-1.5 text-ui-16
+                   placeholder:text-tea-text-dim focus:outline-none focus:ring-1 focus:ring-tea-gold/30"
+      />
+      {recipient?.customerId && <span className="text-ui-12 text-tea-text-sec" role="status">Customer selected</span>}
+      {choices.length > 0 && (
+        <ul id={id + '-choices'} role="listbox" aria-label="Matching customers" className="bg-tea-elevated border border-tea-border rounded mt-1 max-h-40 overflow-y-auto">
+          {choices.map((customer, index) => (
+            <li
+              key={customer.id}
+              role="option"
+              id={id + '-option-' + index}
+              aria-selected={active === index}
+              className={`min-h-tap cursor-pointer break-words px-3 py-2 text-ui-16 text-tea-text hover:bg-tea-surface ${active === index ? 'bg-tea-accent-sub' : ''}`}
+              onMouseDown={event => event.preventDefault()}
+              onClick={() => choose(customer)}
+            >
+              <span className="block">{customer.name}</span>
+              {customer.company && <span className="block text-ui-12 text-tea-text-sec">{customer.company}</span>}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 // ── Main Component ─────────────────────────────────────────────────────
 
 export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedOverlayChange, onOpenBatch, onBackToList }: {
@@ -709,6 +810,9 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
   const {
     sampleSets,
     samples,
+    accountScopeId,
+    activeSampleId,
+    setActiveSample,
     addSampleSet,
     updateSampleSet,
     removeSample,
@@ -725,8 +829,8 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
   const setStoreActiveSet = useSampleStore((s) => s.setActiveSet);
 
   const navigate = useNavigate();
-  const { data: allCustomers = [] } = useCustomers();
   const compassEntries = useTeaCompassStore((s) => s.entries);
+  const staffId = useAppStore(state => state.activeAccountId === accountScopeId ? state.activeUserId : null);
   const updateCompassEntry = useTeaCompassStore((s) => s.updateEntry);
 
   const notes = useNotesStore((s) => s.notes);
@@ -738,12 +842,16 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
     return map;
   }, [notes]);
 
+  // Keep the requested identity even before the list arrives. A missing or
+  // archived batch must never expose the newest batch's editor in its place.
   const [activeSetId, setActiveSetId] = useState<string | null>(
-    initialSetId && sampleSets.some(set => set.id === initialSetId && !set.archived)
-      ? initialSetId
-      : sampleSets.filter(s => !s.archived).length > 0 ? sampleSets.filter(s => !s.archived)[0].id : null
+    () => initialSetId ?? sampleSets.find(set => !set.archived)?.id ?? null
   );
-  const [editingSampleId, setEditingSampleId] = useState<string | null>(null);
+  // Only this workspace opens the sheet. The store follows the draft's id
+  // when the server assigns its saved id, even while someone is typing.
+  const [editingAccount, setEditingAccount] = useState<string | null>();
+  const editingSampleId = editingAccount === accountScopeId ? activeSampleId : null;
+  const editButton = React.useId();
   const [showLabels, setShowLabels] = useState(false);
   const [statusFilter, setStatusFilter] = useState<SampleStatus | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -753,37 +861,36 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
   const [showCompassImport, setShowCompassImport] = useState(false);
   const [showQuickAdd, setShowQuickAdd] = useState(false);
   const [batchDetailsOpen, setBatchDetailsOpen] = useState(false);
-  const [customerSearchOpen, setCustomerSearchOpen] = useState(false);
-  const [customerQuery, setCustomerQuery] = useState('');
   const [ledgerPromptName, setLedgerPromptName] = useState<string | null>(null);
   const [creatingBatch, setCreatingBatch] = useState(false);
   const [newBatchName, setNewBatchName] = useState('');
+  const batchNameInput = useRef<HTMLInputElement>(null);
   /* The one question a sample cannot answer for itself, asked at the moment it
      is needed and not a step earlier. Null when nothing is being graduated. */
   const [costPrompt, setCostPrompt] = useState<
     { sample: TeaSample; entry: TeaCompassEntry | null } | null
   >(null);
 
-  // Persisted Zustand state may hydrate after a direct /admin/samples?set=…
-  // route renders. Reconcile the requested historical set when it appears.
   useEffect(() => {
-    if (!initialSetId || !sampleSets.some(set => set.id === initialSetId && !set.archived)) return;
+    if (!initialSetId) return;
     setActiveSetId(initialSetId);
     setView('batch');
-  }, [initialSetId, sampleSets]);
+  }, [initialSetId]);
   const nestedTriggerRef = React.useRef<HTMLElement | null>(null);
   const closeLabels = useCallback(() => {
     setShowLabels(false);
     window.requestAnimationFrame(() => nestedTriggerRef.current?.focus());
   }, []);
   const closeEdit = useCallback(() => {
-    setEditingSampleId(null);
-    window.requestAnimationFrame(() => nestedTriggerRef.current?.focus());
-  }, []);
+    const trigger = editButton + editingSampleId;
+    setEditingAccount(undefined);
+    setActiveSample(null);
+    window.requestAnimationFrame(() => document.getElementById(trigger)?.focus());
+  }, [editButton, editingSampleId, setActiveSample]);
   const openEdit = useCallback((sampleId: string) => {
-    nestedTriggerRef.current = document.activeElement as HTMLElement | null;
-    setEditingSampleId(sampleId);
-  }, []);
+    setActiveSample(sampleId);
+    setEditingAccount(accountScopeId);
+  }, [accountScopeId, setActiveSample]);
   const nestedOpen = showLabels || editingSampleId != null || showQuickAdd || showCompassImport || costPrompt != null;
   useEffect(() => {
     onNestedOverlayChange?.(nestedOpen);
@@ -793,18 +900,19 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
   const visibleSets = sampleSets.filter(s => !s.archived);
   const toList = () => { if (onBackToList) onBackToList(); else setView('batches'); };
   const activeSet = visibleSets.find((s) => s.id === activeSetId);
+  const conflict = staffId && activeSet?.pendingCreate?.userId === staffId ? activeSet.pendingCreate.conflict : undefined;
   const activeSamples = activeSetId ? getSamplesForSet(activeSetId) : [];
+
 
   useEffect(() => {
     setStatusFilter('all');
     setSearchQuery('');
   }, [activeSetId]);
 
+  const firstBatch = visibleSets[0]?.id;
   useEffect(() => {
-    if (!activeSetId && visibleSets.length > 0) {
-      setActiveSetId(visibleSets[0].id);
-    }
-  }, [visibleSets.length]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (!initialSetId && !activeSetId && firstBatch) setActiveSetId(firstBatch);
+  }, [initialSetId, activeSetId, firstBatch]);
 
   useEffect(() => {
     if (!showLabels) return;
@@ -836,21 +944,48 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
     .filter(s => !searchQuery.trim() || s.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       s.originRegion?.toLowerCase().includes(searchQuery.toLowerCase()));
 
-  const batchComplete = useMemo(() =>
-    activeSamples.length > 0 && activeSamples.every(s => !['requested', 'received', 'untasted'].includes(s.status)),
-    [activeSamples]
-  );
+  const batchComplete = activeSamples.length > 0 && activeSamples.every(hasBeenTasted);
+  const graduated = activeSamples.filter(sample => sample.productId).length;
 
-  const statusCounts = useMemo(() => ({
-    requested: activeSamples.filter(s => s.status === 'requested').length,
-    received: activeSamples.filter(s => s.status === 'received').length,
-    untasted: activeSamples.filter(s => s.status === 'untasted').length,
-    tasted: activeSamples.filter(s => s.status === 'tasted').length,
-    favorite: activeSamples.filter(s => s.status === 'favorite').length,
-    ordering: activeSamples.filter(s => s.status === 'ordering' || s.status === 'ordered').length,
-    passed: activeSamples.filter(s => s.status === 'passed').length,
-    graduated: activeSamples.filter(s => s.productId).length,
-  }), [activeSamples]);
+  // Counts belong beside the filters. Keep a selected filter available even
+  // after its last tea changes status, so it can be cleared.
+  const renderFilters = (portions: TeaSample[], label: string) => {
+    const counts = new Map<SampleStatus, number>();
+    for (const { status } of portions) counts.set(status, (counts.get(status) ?? 0) + 1);
+    const options = ['all' as const, ...SAMPLE_STATUSES.filter(status => counts.has(status) || status === statusFilter)];
+    return (
+      <>
+        <input
+          type="search"
+          value={searchQuery}
+          onChange={event => setSearchQuery(event.target.value)}
+          placeholder="Search samples"
+          aria-label={label}
+          className="mb-2 min-h-tap w-full bg-tea-surface text-tea-text rounded-md px-3 py-1.5 text-ui-16 placeholder:text-tea-text-dim focus:outline-none focus:border-tea-gold border border-tea-border"
+        />
+        <div className="flex flex-wrap gap-1 mb-3" role="group" aria-label="Filter samples by status">
+          {options.map(status => {
+            const count = status === 'all' ? portions.length : counts.get(status) ?? 0;
+            const word = status === 'all' ? 'All' : statusLabel(status);
+            return (
+              <button
+                key={status}
+                type="button"
+                aria-label={word}
+                aria-description={`${count} ${count === 1 ? 'sample' : 'samples'}`}
+                aria-pressed={statusFilter === status}
+                onClick={() => setStatusFilter(status)}
+                className={`pill text-ui-12 ${statusFilter === status ? 'pill-active' : ''}`}
+              >
+                {word}
+                <span className="num ml-1">{count}</span>
+              </button>
+            );
+          })}
+        </div>
+      </>
+    );
+  };
 
   const handleNewSet = useCallback(() => {
     const name = newBatchName.trim();
@@ -1058,7 +1193,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
             {visibleSets.map((ss) => {
               const setsamples = getSamplesForSet(ss.id);
               const total = setsamples.length;
-              const tasted = setsamples.filter(s => s.status !== 'untasted').length;
+              const tasted = setsamples.filter(hasBeenTasted).length;
               const fav = setsamples.filter(s => s.status === 'favorite').length;
               const graduated = setsamples.filter(s => s.productId).length;
               const passed = setsamples.filter(s => s.status === 'passed').length;
@@ -1093,7 +1228,26 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
   // ── Screen 2: Batch Detail ───────────────────────────────────────────
 
   const renderBatchDetail = () => {
+    const backButton = embeddedMode !== 'detail' && (
+      <button
+        onClick={toList}
+        className="tap-target p-1 -ml-1 text-tea-text-sec hover:text-tea-text transition-colors"
+        aria-label="Back to batches"
+      >
+        <ArrowLeft size={20} />
+      </button>
+    );
     if (!activeSet) {
+      if (initialSetId && backButton) {
+        return (
+          <div className="px-3 py-2">
+            {backButton}
+            <p role="status" className="py-4 text-ui-16 text-tea-text-sec">
+              {sampleSets.length ? 'This batch is not in the active list.' : 'No batches to show yet.'}
+            </p>
+          </div>
+        );
+      }
       return (
         <div className="flex flex-col items-center justify-center py-16 text-tea-text-dim">
           <Leaf size={32} className="mb-3 opacity-30" />
@@ -1107,19 +1261,12 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
         {/* Top bar */}
         <div className="flex flex-wrap items-center gap-2 px-3 pt-3 pb-2 shrink-0"
           style={{ borderBottom: '1px solid var(--tea-accent-sub)' }}>
-          {embeddedMode !== 'detail' && (
-            <button
-              onClick={toList}
-              className="tap-target p-1 -ml-1 text-tea-text-sec hover:text-tea-text transition-colors"
-              aria-label="Back to batches"
-            >
-              <ArrowLeft size={20} />
-            </button>
-          )}
+          {backButton}
 
           {/* Inline-editable batch name */}
           <input
             type="text"
+            ref={batchNameInput}
             value={activeSet.name}
             onChange={(e) => updateSampleSet(activeSet.id, { name: e.target.value })}
             placeholder="Batch name..."
@@ -1143,7 +1290,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
             >
               <Printer size={15} />
             </button>
-            <button onClick={() => setShowCompassImport(true)} className="tap-target nav-control nav-control-sm" title="Import from Library" aria-label="Import from Library">
+            <button onClick={event => { event.currentTarget.focus(); setShowCompassImport(true); }} className="tap-target nav-control nav-control-sm" title="Import from Library" aria-label="Import from Library">
               <Download size={15} />
             </button>
             <div className="w-px h-4 bg-tea-border mx-0.5" />
@@ -1175,6 +1322,25 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
             <button onClick={() => setLedgerPromptName(null)} className="tap-target text-tea-text-sec hover:text-tea-text" aria-label="Dismiss">
               <X size={14} />
             </button>
+          </div>
+        )}
+
+        {conflict && (
+          <div className="flex flex-wrap items-center gap-2 px-4 py-2">
+            <p role="alert" className="min-w-0 flex-1 basis-40 break-words text-ui-13 text-tea-text">
+              {conflict.shopName !== undefined
+                ? `The shop calls this batch “${conflict.shopName}”. Your draft is still on this device.`
+                : 'This batch changed in the shop. Your draft is still on this device.'}
+            </p>
+            {conflict.shopName !== undefined && (
+              <button type="button" className="btn-secondary btn-sm tap-target ml-auto"
+                onClick={event => {
+                  useSampleStore.getState().acceptShopBatchName(activeSet.id);
+                  if (event.detail === 0) batchNameInput.current?.focus();
+                }}>
+                Use shop name
+              </button>
+            )}
           </div>
         )}
 
@@ -1217,6 +1383,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
                     {PURPOSE_OPTIONS.map((p) => (
                       <button
                         key={p.value}
+                        aria-pressed={activeSet.purpose === p.value}
                         className={`pill ${activeSet.purpose === p.value ? 'pill-active' : ''}`}
                         onClick={() => updateSampleSet(activeSet.id, { purpose: p.value })}
                       >
@@ -1225,58 +1392,8 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
                     ))}
                   </div>
 
-                  {/* Customer picker — customer-gifted only */}
                   {activeSet.purpose === 'customer-gifted' && (
-                    <div className="flex items-center gap-2 relative">
-                      <span className="text-ui-12 text-tea-text-sec shrink-0">Customer</span>
-                      <div className="flex-1 relative">
-                        <input
-                          type="text"
-                          value={activeSet.customerName || ''}
-                          onChange={(e) => {
-                            updateSampleSet(activeSet.id, { customerName: e.target.value, customerId: undefined });
-                            setCustomerQuery(e.target.value);
-                            setCustomerSearchOpen(true);
-                          }}
-                          onFocus={() => setCustomerSearchOpen(true)}
-                          onBlur={() => setTimeout(() => setCustomerSearchOpen(false), 150)}
-                          placeholder="Select customer..."
-                          className="min-h-tap w-full bg-tea-surface text-tea-text rounded-md px-2 py-1.5 text-ui-16
-                                     placeholder:text-tea-text-dim focus:outline-none focus:ring-1 focus:ring-tea-gold/30"
-                        />
-                        {activeSet.customerId && (
-                          <span className="absolute right-2 top-1/2 -translate-y-1/2 text-ui-12 text-tea-gold">✓ linked</span>
-                        )}
-                        {customerSearchOpen && (
-                          <div className="absolute top-full left-0 right-0 z-50 bg-tea-elevated rounded shadow-lg mt-0.5 max-h-40 overflow-y-auto"
-                               style={{ border: '1px solid var(--tea-border)' }}>
-                            {allCustomers
-                              .filter(c => !c.tags?.includes('vendor'))
-                              .filter(c => !customerQuery.trim() || c.name.toLowerCase().includes(customerQuery.toLowerCase()))
-                              .slice(0, 8)
-                              .map(c => (
-                                <button
-                                  key={c.id}
-                                  className="tap-target min-h-tap w-full text-left px-3 py-2 text-ui-16 text-tea-text hover:bg-tea-surface transition-colors"
-                                  onMouseDown={(e) => {
-                                    e.preventDefault();
-                                    updateSampleSet(activeSet.id, { customerName: c.name, customerId: c.id });
-                                    setCustomerSearchOpen(false);
-                                    setCustomerQuery('');
-                                  }}
-                                >
-                                  <div>{c.name}</div>
-                                  {c.company && <div className="text-ui-12 text-tea-text-dim">{c.company}</div>}
-                                </button>
-                              ))
-                            }
-                            {customerQuery && !allCustomers.find(c => c.name.toLowerCase() === customerQuery.toLowerCase()) && (
-                              <div className="px-3 py-2 text-ui-12 text-tea-text-dim italic">Type to search or enter a name</div>
-                            )}
-                          </div>
-                        )}
-                      </div>
-                    </div>
+                    <GiftRecipient key={activeSet.id} accountId={accountScopeId} batch={activeSet} />
                   )}
 
                   {/* Notes */}
@@ -1325,61 +1442,14 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
           </AnimatePresence>
         </div>
 
-        {/* Completion stats bar */}
-        {activeSamples.length > 0 && (
-          <div
-            className={`px-4 py-2 flex flex-wrap items-center gap-x-3 gap-y-1`}
-            style={batchComplete ? { background: 'color-mix(in srgb, var(--tea-gold) 8%, var(--tea-surface))' } : { borderBottom: '1px solid var(--tea-accent-sub)' }}
-          >
-            {batchComplete && (
-              <span className="text-ui-12 text-tea-gold font-medium w-full">Batch complete</span>
-            )}
-            {[
-              { label: 'requested', count: statusCounts.requested },
-              { label: 'received', count: statusCounts.received },
-              { label: 'untasted', count: statusCounts.untasted },
-              { label: 'tasted', count: statusCounts.tasted },
-              { label: 'favorite', count: statusCounts.favorite },
-              { label: redesign?.pair ? 'want' : 'to order', count: statusCounts.ordering },
-              { label: redesign?.pair ? 'rejected' : 'passed', count: statusCounts.passed },
-              { label: redesign ? 'in Stock' : 'graduated', count: statusCounts.graduated },
-            ].map(({ label, count }) => (
-              <span
-                key={label}
-                className={`text-ui-12 num ${count > 0 ? 'text-tea-gold' : 'text-tea-text-dim'}`}
-              >
-                {count} {label}
-              </span>
-            ))}
-          </div>
-        )}
-
-        {/* Scrollable content */}
         <div className="px-4 pt-3 pb-nav-gap">
-          {/* Search */}
-          <div className="mb-2">
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="search samples"
-              className="min-h-tap w-full bg-tea-surface text-tea-text rounded-md px-3 py-1.5 text-ui-16
-                         placeholder:text-tea-text-dim focus:outline-none focus:ring-1 focus:ring-tea-gold/30"
-            />
-          </div>
-
-          {/* Status filter pills */}
-          <div className="flex flex-wrap gap-1 mb-3">
-            {(['all', 'requested', 'received', 'untasted', 'tasted', 'favorite', 'ordering', 'ordered', 'passed'] as const).map((s) => (
-              <button
-                key={s}
-                onClick={() => setStatusFilter(s)}
-                className={`pill text-ui-12 ${statusFilter === s ? 'pill-active' : ''}`}
-              >
-                {s === 'all' ? 'All' : statusLabel(s)}
-              </button>
-            ))}
-          </div>
+          {(batchComplete || graduated > 0) && (
+            <div className="mb-2 flex flex-wrap items-center gap-3 text-ui-12 text-tea-gold">
+              {batchComplete && <span>Batch complete</span>}
+              {graduated > 0 && <span className="num">{graduated} {redesign ? 'in Stock' : 'graduated'}</span>}
+            </div>
+          )}
+          {activeSamples.length > 0 && renderFilters(activeSamples, 'Search this batch')}
 
           {/* Sample list */}
           <div className="inset-panel p-2 min-h-[120px]">
@@ -1395,6 +1465,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
                   <SampleCard
                     key={sample.id}
                     sample={sample}
+                    editId={editButton + sample.id}
                     onEdit={openEdit}
                     onDelete={handleDeleteSample}
                     onStatusChange={handleStatusChange}
@@ -1433,31 +1504,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
       </div>
 
       <div className="px-4 pt-3 pb-nav-gap">
-        {/* Search */}
-        <div className="mb-2">
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="search samples"
-            aria-label="Search all samples"
-            className="min-h-tap w-full bg-tea-surface text-tea-text rounded-md px-3 py-1.5 text-ui-16
-                       placeholder:text-tea-text-dim focus:outline-none focus:ring-1 focus:ring-tea-gold/30"
-          />
-        </div>
-
-        {/* Status filter */}
-        <div className="flex flex-wrap gap-1 mb-3">
-          {(['all', 'requested', 'received', 'untasted', 'tasted', 'favorite', 'ordering', 'ordered', 'passed'] as const).map((s) => (
-            <button
-              key={s}
-              onClick={() => setStatusFilter(s)}
-              className={`pill text-ui-12 ${statusFilter === s ? 'pill-active' : ''}`}
-            >
-              {s === 'all' ? 'All' : statusLabel(s)}
-            </button>
-          ))}
-        </div>
+        {renderFilters(allSamples, 'Search all samples')}
 
         <div className="inset-panel p-2 min-h-[120px]">
           {allFilteredSamples.length === 0 ? (
@@ -1471,6 +1518,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
                 <SampleCard
                   key={sample.id}
                   sample={sample}
+                  editId={editButton + sample.id}
                   onEdit={openEdit}
                   onDelete={handleDeleteSample}
                   onStatusChange={handleStatusChange}
@@ -1599,6 +1647,14 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
 
 // ── Inline Edit Modal ──────────────────────────────────────────────────
 
+const clearedPendingUse = {
+  holdingUsePendingIdempotencyKey: undefined,
+  holdingUsePendingQuantity: undefined,
+  holdingUsePendingExpectedBalance: undefined,
+  holdingUsePendingProductId: undefined,
+  holdingUsePendingSource: undefined,
+} satisfies Partial<TeaSample>;
+
 function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () => void }) {
   const { getSample, updateSample } = useSampleStore();
   const sample = getSample(sampleId);
@@ -1611,8 +1667,11 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
   const holdingRequestInFlightRef = useRef(false);
   const useHoldingButtonRef = useRef<HTMLButtonElement>(null);
   const cancelHoldingUseRef = useRef<HTMLButtonElement>(null);
-  const confirmHoldingUseRef = useRef<HTMLButtonElement>(null);
+  const holdingStatusRef = useRef<HTMLParagraphElement>(null);
+  const field = React.useId();
+  const [weightDraft, setWeightDraft] = useState<string | null>(null);
   const linkedHolding = products.find((product) => product.id === sample?.inventoryHoldingProductId);
+  const showingUse = confirmingUse && !!linkedHolding;
 
   const editTeaType = sample?.type && sample.type !== 'Teaware'
     ? sample.type as Exclude<TeaType, 'Teaware'>
@@ -1635,49 +1694,59 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
 
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape' || confirmingUse) return;
+      if (e.key !== 'Escape' || showingUse) return;
       onClose();
     };
     window.addEventListener('keydown', handleEsc);
     return () => window.removeEventListener('keydown', handleEsc);
-  }, [onClose, confirmingUse]);
+  }, [onClose, showingUse]);
 
   useEffect(() => {
-    if (confirmingUse) window.requestAnimationFrame(() => cancelHoldingUseRef.current?.focus());
-  }, [confirmingUse]);
+    if (showingUse) cancelHoldingUseRef.current?.focus();
+  }, [showingUse]);
 
   if (!sample) return null;
+  const weight = weightDraft ?? sample.grams;
+  const grams = readSampleWeight(weight);
+  const saveWeight = (next: number) => {
+    if (next !== sample.grams) updateSample(sampleId, { grams: next });
+    setWeightDraft(null);
+  };
 
+  // A lost reply leaves a use pending even if the portion has since been edited.
+  const quantity = sample.holdingUsePendingQuantity ?? grams;
+
+  const holdingChanged = (sample.inventoryHoldingProductId || '') !== holdingProductId;
   const saveHoldingLink = () => {
-    const changed = sample.inventoryHoldingProductId !== (holdingProductId || undefined);
+    if (!holdingChanged) return;
     updateSample(sampleId, {
       inventoryHoldingProductId: holdingProductId || undefined,
-      ...(changed ? {
-        holdingUsePendingIdempotencyKey: undefined,
-        holdingUsePendingQuantity: undefined,
-        holdingUsePendingExpectedBalance: undefined,
-        holdingUsePendingProductId: undefined,
-        completedHoldingMovement: undefined,
-        lastHoldingUseAt: undefined,
-      } : {}),
+      ...clearedPendingUse,
+      completedHoldingMovement: undefined,
+      lastHoldingUseAt: undefined,
     });
     setHoldingMessage(holdingProductId ? 'Linked without changing stock' : 'Holding link removed');
+    window.requestAnimationFrame(() => holdingStatusRef.current?.focus());
   };
 
   const confirmHoldingUse = async () => {
-    if (!linkedHolding || usingHolding || holdingRequestInFlightRef.current || sample.completedHoldingMovement) return;
+    if (!linkedHolding || holdingChanged || quantity == null || quantity <= 0 || usingHolding || holdingRequestInFlightRef.current || sample.completedHoldingMovement) return;
     holdingRequestInFlightRef.current = true;
     setUsingHolding(true);
     setHoldingMessage('');
     const idempotencyKey = sample.holdingUsePendingIdempotencyKey || `sample:${sample.id}:${crypto.randomUUID()}`;
-    const quantity = sample.holdingUsePendingQuantity ?? sample.grams;
     const expectedBalance = sample.holdingUsePendingExpectedBalance ?? linkedHolding.stockGrams;
     const productId = sample.holdingUsePendingProductId ?? linkedHolding.id;
+    // The server checks the original note and Library link on an idempotent retry.
+    const source = sample.holdingUsePendingSource ?? {
+      note: `Sample portion: ${sample.name || sample.id}`, compassEntryId: sample.compassEntryId,
+    };
     updateSample(sampleId, {
       holdingUsePendingIdempotencyKey: idempotencyKey,
       holdingUsePendingQuantity: quantity,
       holdingUsePendingExpectedBalance: expectedBalance,
       holdingUsePendingProductId: productId,
+      holdingUsePendingSource: source,
     });
     try {
       const result = await api.stockMovements.create(productId, {
@@ -1686,16 +1755,17 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
         unit: 'g',
         expected_balance: expectedBalance,
         idempotency_key: idempotencyKey,
-        note: `Sample portion: ${sample.name || sample.id}`,
-        source_compass_entry_id: sample.compassEntryId,
+        note: source.note,
+        source_compass_entry_id: source.compassEntryId,
       });
+      // The same portion may have received its saved id while the movement
+      // was in flight. Complete only the exact request we started.
+      const saved = useSampleStore.getState().samples.find(s => s.holdingUsePendingIdempotencyKey === idempotencyKey);
+      if (!saved) return;
       const recordedAt = new Date().toISOString();
-      updateSample(sampleId, {
+      updateSample(saved.id, {
         lastHoldingUseAt: recordedAt,
-        holdingUsePendingIdempotencyKey: undefined,
-        holdingUsePendingQuantity: undefined,
-        holdingUsePendingExpectedBalance: undefined,
-        holdingUsePendingProductId: undefined,
+        ...clearedPendingUse,
         completedHoldingMovement: {
           id: result?.id || idempotencyKey,
           idempotencyKey,
@@ -1707,6 +1777,7 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
       });
       setHoldingMessage(`${quantity}g recorded in Inventory history`);
       setConfirmingUse(false);
+      window.requestAnimationFrame(() => holdingStatusRef.current?.focus());
     } catch (error) {
       setHoldingMessage(error instanceof Error ? error.message : 'Could not record sample use');
       setConfirmingUse(false);
@@ -1718,6 +1789,7 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
   };
 
   const closeHoldingUseConfirmation = () => {
+    if (holdingRequestInFlightRef.current) return;
     setConfirmingUse(false);
     window.requestAnimationFrame(() => useHoldingButtonRef.current?.focus());
   };
@@ -1727,30 +1799,16 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
       event.preventDefault();
       event.stopPropagation();
       closeHoldingUseConfirmation();
-      return;
-    }
-    if (event.key !== 'Tab') return;
-    const first = cancelHoldingUseRef.current;
-    const last = confirmHoldingUseRef.current;
-    if (!first || !last) return;
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
     }
   };
 
   const prepareAnotherHoldingUse = () => {
     updateSample(sampleId, {
-      holdingUsePendingIdempotencyKey: undefined,
-      holdingUsePendingQuantity: undefined,
-      holdingUsePendingExpectedBalance: undefined,
-      holdingUsePendingProductId: undefined,
+      ...clearedPendingUse,
       completedHoldingMovement: undefined,
     });
     setHoldingMessage('Ready to record a separate sample use');
+    window.requestAnimationFrame(() => useHoldingButtonRef.current?.focus());
   };
 
   return (
@@ -1759,7 +1817,7 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       className="fixed inset-0 z-modal flex items-end lg:items-center justify-center bg-black/60"
-      onClick={onClose}
+      onClick={showingUse ? undefined : onClose}
     >
       <motion.div
         initial={{ y: '100%' }}
@@ -1770,17 +1828,18 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
         ref={dialog} role="dialog" aria-modal="true" aria-label="Edit sample"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-2 mb-4">
+        {/* The editor's shared focus trap should see only the confirmation while it is open. */}
+        <div inert={showingUse} className="flex items-center gap-2 mb-4">
           <button onClick={onClose} className="tap-target nav-control nav-control-close" aria-label="Close">
             <X size={14} />
           </button>
           <h3 className="text-ui-16 font-semibold text-tea-text">Edit sample</h3>
         </div>
 
-        <div className="min-h-0 space-y-3 overflow-y-auto overscroll-contain">
+        <div inert={showingUse} className="min-h-0 space-y-3 overflow-y-auto overscroll-contain">
           <div>
-            <label className="text-ui-12 text-tea-text-sec block mb-1">Name</label>
-            <AutocompleteInput
+            <label htmlFor={field + '-name'} className="text-ui-12 text-tea-text-sec block mb-1">Name</label>
+            <AutocompleteInput id={field + '-name'}
               value={sample.name}
               onChange={(val) => updateSample(sampleId, { name: val })}
               suggestions={editVarietySuggestions}
@@ -1793,8 +1852,8 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
           </div>
 
           <div>
-            <label className="text-ui-12 text-tea-text-sec block mb-1">Chinese name</label>
-            <input
+            <label htmlFor={field + '-chinese'} className="text-ui-12 text-tea-text-sec block mb-1">Chinese name</label>
+            <input id={field + '-chinese'}
               type="text"
               value={sample.chineseName || ''}
               onChange={(e) => updateSample(sampleId, { chineseName: e.target.value || undefined })}
@@ -1804,11 +1863,12 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
           </div>
 
           <div>
-            <label className="text-ui-12 text-tea-text-sec block mb-1">Type</label>
-            <div className="flex flex-wrap gap-1">
+            <span id={field + '-type'} className="text-ui-12 text-tea-text-sec block mb-1">Type</span>
+            <div role="group" aria-labelledby={field + '-type'} className="flex flex-wrap gap-1">
               {TEA_TYPES.map((t) => (
                 <button
                   key={t}
+                  aria-pressed={sample.type === t}
                   className={`pill text-ui-12 ${sample.type === t ? 'pill-active' : ''}`}
                   onClick={() => updateSample(sampleId, { type: sample.type === t ? undefined : t })}
                 >
@@ -1818,10 +1878,10 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
             </div>
           </div>
 
-          <div className="flex gap-3">
-            <div className="flex-1">
-              <label className="text-ui-12 text-tea-text-sec block mb-1">Year</label>
-              <input
+          <div className="flex flex-wrap gap-3">
+            <div className="w-24">
+              <label htmlFor={field + '-year'} className="text-ui-12 text-tea-text-sec block mb-1">Year</label>
+              <input id={field + '-year'}
                 type="number"
                 value={sample.year || ''}
                 onChange={(e) => updateSample(sampleId, { year: e.target.value ? parseInt(e.target.value, 10) : undefined })}
@@ -1829,38 +1889,19 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
                            focus:outline-none focus:ring-1 focus:ring-tea-gold/30"
               />
             </div>
-            <div className="flex-1">
-              <label className="text-ui-12 text-tea-text-sec block mb-1">Grams</label>
-              <div className="flex flex-wrap gap-1">
-                {SAMPLE_GRAM_PRESETS.map((g) => (
-                  <button
-                    key={g}
-                    className={`pill text-ui-12 num ${sample.grams === g ? 'pill-active' : ''}`}
-                    onClick={() => updateSample(sampleId, { grams: g })}
-                  >
-                    {g}
-                  </button>
-                ))}
-                <input
-                  type="number"
-                  min="1"
-                  max="500"
-                  value={SAMPLE_GRAM_PRESETS.includes(sample.grams) ? '' : sample.grams}
-                  onChange={(e) => {
-                    const v = parseInt(e.target.value, 10);
-                    if (!isNaN(v) && v > 0) updateSample(sampleId, { grams: v });
-                  }}
-                  placeholder="custom g"
-                  className="min-h-tap w-24 bg-tea-bg text-tea-text rounded-md px-2 py-1 text-ui-16 num
-                             placeholder:text-tea-text-dim focus:outline-none focus:ring-1 focus:ring-tea-gold/30"
-                />
-              </div>
+            <div className="min-w-0 flex-1">
+              <SampleWeightField
+                value={weight}
+                measured={sample.grams != null}
+                onChange={value => typeof value === 'number' ? saveWeight(value) : setWeightDraft(value)}
+                onCommit={() => { if (grams != null) saveWeight(grams); }}
+              />
             </div>
           </div>
 
           <div>
-            <label className="text-ui-12 text-tea-text-sec block mb-1">Region</label>
-            <input
+            <label htmlFor={field + '-region'} className="text-ui-12 text-tea-text-sec block mb-1">Region</label>
+            <input id={field + '-region'}
               type="text"
               value={sample.originRegion || ''}
               onChange={(e) => updateSample(sampleId, { originRegion: e.target.value || undefined })}
@@ -1871,7 +1912,7 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
 
           <div>
             <div className="flex items-center gap-1 mb-1">
-              <label className="text-ui-12 text-tea-text-sec">Status</label>
+              <span id={field + '-status'} className="text-ui-12 text-tea-text-sec">Status</span>
               <div className="group relative">
                 <Info size={11} className="text-tea-text-dim cursor-help" />
                 <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-1 w-52 bg-tea-elevated text-tea-text-sec text-ui-12 rounded p-2 opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity z-10 leading-relaxed">
@@ -1879,12 +1920,13 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
                 </div>
               </div>
             </div>
-            <div className="flex flex-wrap gap-1">
+            <div role="group" aria-labelledby={field + '-status'} className="flex flex-wrap gap-1">
               {(Object.keys(SAMPLE_STATUS_CONFIG) as Array<keyof typeof SAMPLE_STATUS_CONFIG>).map((status) => {
                 const cfg = SAMPLE_STATUS_CONFIG[status];
                 return (
                   <button
                     key={status}
+                    aria-pressed={sample.status === status}
                     className={`pill text-ui-12 ${sample.status === status ? 'pill-active' : ''}`}
                     onClick={() => updateSample(sampleId, { status })}
                   >
@@ -1896,8 +1938,8 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
           </div>
 
           <div>
-            <label className="text-ui-12 text-tea-text-sec block mb-1">Notes</label>
-            <textarea
+            <label htmlFor={field + '-notes'} className="text-ui-12 text-tea-text-sec block mb-1">Notes</label>
+            <textarea id={field + '-notes'}
               value={sample.notes || ''}
               onChange={(e) => updateSample(sampleId, { notes: e.target.value || undefined })}
               rows={3}
@@ -1914,26 +1956,28 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
                 id={`sample-holding-${sampleId}`}
                 value={holdingProductId}
                 onChange={(event) => { setHoldingProductId(event.target.value); setHoldingMessage(''); }}
-                className="min-h-tap min-w-0 flex-1 bg-tea-bg text-tea-text rounded px-2 py-2 text-ui-16 border border-tea-border focus:border-tea-gold outline-none"
+                className="h-tap min-h-tap w-full min-w-0 sm:w-auto sm:flex-1 bg-tea-bg text-tea-text rounded px-2 text-ui-16 border border-tea-border focus:border-tea-gold outline-none"
               >
                 <option value="">No physical holding</option>
                 {products.map((product) => (
                   <option key={product.id} value={product.id}>{product.givenName || product.productName} · {product.stockGrams}g</option>
                 ))}
               </select>
-              <button type="button" onClick={saveHoldingLink} className="btn-secondary tap-target">
-                Save holding link
-              </button>
+              {holdingChanged && (
+                <button type="button" onClick={saveHoldingLink} className="btn-secondary ml-auto">
+                  Save holding link
+                </button>
+              )}
             </div>
-            {holdingMessage && <p role="status" className="mt-2 text-ui-12 text-tea-text-sec">{holdingMessage}</p>}
-            {linkedHolding && !sample.completedHoldingMovement && (
+            {holdingMessage && <p ref={holdingStatusRef} tabIndex={-1} role="status" className="mt-2 text-ui-12 text-tea-text-sec">{holdingMessage}</p>}
+            {linkedHolding && !holdingChanged && !sample.completedHoldingMovement && quantity != null && quantity > 0 && (
               <button ref={useHoldingButtonRef} type="button" onClick={() => setConfirmingUse(true)} className="tap-target mt-2 text-ui-12 text-tea-gold hover:text-tea-gold-lt">
-                {sample.holdingUsePendingIdempotencyKey ? `Retry ${sample.holdingUsePendingQuantity ?? sample.grams}g sample use` : `Use ${sample.grams}g from holding`}
+                {sample.holdingUsePendingIdempotencyKey ? `Retry ${quantity}g sample use` : `Use ${quantity}g from holding`}
               </button>
             )}
-            {linkedHolding && sample.completedHoldingMovement && (
+            {linkedHolding && !holdingChanged && sample.completedHoldingMovement && (
               <div className="mt-2">
-                <p className="text-ui-12 text-tea-text-sec">This portion’s {sample.completedHoldingMovement.quantity}g use is recorded.</p>
+                {!holdingMessage && <p className="text-ui-12 text-tea-text-sec">This portion’s {sample.completedHoldingMovement.quantity}g use is recorded.</p>}
                 <button type="button" onClick={prepareAnotherHoldingUse} className="tap-target mt-1 text-ui-12 text-tea-gold hover:text-tea-gold-lt">
                   Record another sample use
                 </button>
@@ -1942,15 +1986,29 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
           </div>
         </div>
 
-        {confirmingUse && linkedHolding && (
-          <div role="dialog" aria-modal="true" aria-label="Confirm sample use" onKeyDown={handleHoldingUseDialogKeyDown} className="fixed inset-x-4 top-4 bottom-nav-gap z-10 flex items-end justify-center rounded bg-black/50 p-3">
-            <div className="w-full rounded bg-tea-elevated p-3">
-              <p className="text-ui-16 text-tea-text">Record {sample.grams}g used from {linkedHolding.givenName || linkedHolding.productName}?</p>
-              <p className="mt-1 text-ui-12 text-tea-text-sec">This is the only action here that changes Inventory stock.</p>
-              <div className="mt-3 flex justify-between gap-3">
-                <button ref={cancelHoldingUseRef} type="button" onClick={closeHoldingUseConfirmation} className="tap-target text-ui-12 text-tea-text-sec hover:text-tea-text" aria-label="Cancel sample use">Cancel</button>
-                <button ref={confirmHoldingUseRef} type="button" disabled={usingHolding} onClick={confirmHoldingUse} className="btn-primary btn-words">
-                  {usingHolding ? 'Recording…' : `Confirm ${sample.grams}g sample use`}
+        {showingUse && (
+          <div
+            role="dialog" aria-modal="true" aria-label="Confirm sample use" aria-describedby={field + '-use'}
+            onKeyDown={handleHoldingUseDialogKeyDown}
+            className="fixed inset-x-0 top-0 bottom-nav z-10 flex items-end lg:items-center justify-center bg-black/50 p-4"
+          >
+            <div className="flex max-h-full min-w-0 w-full max-w-md flex-col rounded bg-tea-elevated p-3">
+              <div id={field + '-use'} className="min-h-0 overflow-y-auto overscroll-contain break-words">
+                <p className="text-ui-16 text-tea-text">Record {quantity}g used from {linkedHolding.givenName || linkedHolding.productName}?</p>
+                <p className="mt-1 text-ui-12 text-tea-text-sec">
+                  {usingHolding ? 'Waiting for Inventory to confirm the change.' : sample.holdingUsePendingIdempotencyKey
+                    ? 'Retry the original amount. A recorded use will not be deducted twice.'
+                    : 'Confirming deducts this amount from stock.'}
+                </p>
+              </div>
+              <div className="mt-3 flex shrink-0 flex-wrap items-center justify-between gap-2">
+                <button ref={cancelHoldingUseRef} type="button" disabled={usingHolding} onClick={closeHoldingUseConfirmation} className="btn-quiet" aria-label="Cancel sample use">Cancel</button>
+                <button
+                  type="button" aria-disabled={usingHolding}
+                  onClick={event => { event.currentTarget.focus(); void confirmHoldingUse(); }}
+                  className="btn-primary btn-sm btn-words ml-auto"
+                >
+                  {usingHolding ? 'Recording…' : `Confirm ${quantity}g sample use`}
                 </button>
               </div>
             </div>

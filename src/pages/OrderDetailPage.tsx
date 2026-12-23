@@ -119,7 +119,7 @@ function BuyerOrderDetail({ id, userId }: { id: string; userId: string }) {
       <PageBack fallback="/account/orders" className="mb-4" />
 
       {query.isLoading && (
-        <div className="space-y-4" aria-label="Loading order details">
+        <div className="space-y-4" role="status" aria-label="Loading order details">
           <div className="h-20 rounded border border-tea-border bg-tea-surface/40 animate-pulse" />
           <div className="h-40 rounded border border-tea-border bg-tea-surface/40 animate-pulse" />
           <div className="h-28 rounded border border-tea-border bg-tea-surface/40 animate-pulse" />

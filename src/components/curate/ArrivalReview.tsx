@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { api, type CuratePurchaseReceipt } from '../../lib/api';
 import { useLibraryPurchases, LIBRARY_RECEIPTS_KEY } from '../../lib/libraryPurchaseState';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
@@ -45,30 +45,18 @@ export function useOnScreen(dep: unknown) {
   return { anchor, onScreen };
 }
 
-const settledThisVisit = new Map<string, Set<string>>();
-
 const what = (receipt: CuratePurchaseReceipt) => `${receipt.quantity.toLocaleString()} ${receipt.unit === 'g' ? 'g' : receipt.quantity === 1 ? 'piece' : 'pieces'}${receipt.purpose === 'sample' ? ', a sample' : ''}`;
 
-function ArrivalLine({ receipt, onSettled }: { receipt: CuratePurchaseReceipt; onSettled: () => void }) {
-  const updateEntry = useTeaCompassStore(s => s.updateEntry);
-  const [busy, setBusy] = useState(false);
-  const [done, setDone] = useState<'approved' | 'rejected' | null>(null);
-  const [failure, setFailure] = useState('');
-  const run = async (kind: 'approved' | 'rejected') => {
-    setBusy(true); setFailure('');
-    try {
-      if (kind === 'approved') {
-        await api.compass.acceptReceiptProposal(receipt.id);
-        if (receipt.compass_entry_id && receipt.purpose !== 'sample') updateEntry(receipt.compass_entry_id, { status: 'in_stock' });
-      } else {
-        await api.compass.rejectReceiptProposal(receipt.id);
-      }
-      setDone(kind);
-      onSettled();
-    } catch (error) {
-      setFailure(plainFailure(error, kind === 'approved' ? 'Approving' : 'Rejecting'));
-    } finally { setBusy(false); }
-  };
+type Decision = 'accepted' | 'rejected';
+interface LineState { busy?: boolean; done?: Decision; failure?: string }
+
+function ArrivalLine({ receipt, state, decide }: {
+  receipt: CuratePurchaseReceipt;
+  state?: LineState;
+  decide: (decision: Decision) => void;
+}) {
+  const status = state?.done ?? receipt.status;
+  const failure = state?.failure;
   return (
     <li className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-tea-border py-3" data-testid="arrival-line">
       <span className="min-w-0">
@@ -77,10 +65,10 @@ function ArrivalLine({ receipt, onSettled }: { receipt: CuratePurchaseReceipt; o
           {failure || [receipt.vendor_name, what(receipt)].filter(Boolean).join(' · ')}
         </span>
       </span>
-      {(done ?? (receipt.status === 'accepted' ? 'approved' : receipt.status === 'rejected' ? 'rejected' : null)) ? <span className="text-ui-13 text-tea-text-sec" role="status">{(done ?? (receipt.status === 'accepted' ? 'approved' : 'rejected')) === 'approved' ? 'In Stock' : 'Rejected'}</span>
+      {status !== 'pending' ? <span className="text-ui-13 text-tea-text-sec" role="status">{status === 'accepted' ? 'In Stock' : 'Rejected'}</span>
         : <span className="flex flex-wrap items-center gap-2">
-          <Button variant="quiet" size="sm" type="button" className="tap-target" disabled={busy} onClick={() => void run('rejected')}>Reject</Button>
-          <Button variant="secondary" size="sm" type="button" className="tap-target" disabled={busy} onClick={() => void run('approved')}>Approve</Button>
+          <Button variant="quiet" size="sm" type="button" className="tap-target" disabled={state?.busy} onClick={() => decide('rejected')}>Reject</Button>
+          <Button variant="secondary" size="sm" type="button" className="tap-target" disabled={state?.busy} onClick={() => decide('accepted')}>Approve</Button>
         </span>}
     </li>
   );
@@ -89,43 +77,78 @@ function ArrivalLine({ receipt, onSettled }: { receipt: CuratePurchaseReceipt; o
 /** The sheet, for whatever the address names. `orderLines` gives the Library
  *  card ids on each order, so an order's arrivals can be found. `onOrderDone`
  *  runs once an order has no arrival left waiting. */
-export function ArrivalReview({ accepts, orderLines, onOrderDone }: {
+interface ArrivalReviewProps {
   /** Which door this copy serves, so two doors on one page never both open. */
   accepts: ArrivalScope['kind'];
   orderLines?: (orderId: string) => readonly string[];
-  onOrderDone?: (orderId: string) => void;
-}) {
+  onOrderDone?: (orderId: string) => Promise<void>;
+}
+
+export function ArrivalReview({ accepts, ...props }: ArrivalReviewProps) {
   const step = useArrivalStep();
   const scope = step.scope?.kind === accepts ? step.scope : null;
-  const close = step.close;
+  return <ArrivalVisit key={scope ? arrivalParam(scope) : ''} scope={scope} close={step.close} {...props} />;
+}
+
+function ArrivalVisit({ scope, close, orderLines, onOrderDone }: Omit<ArrivalReviewProps, 'accepts'> & {
+  scope: ArrivalScope | null;
+  close: () => void;
+}) {
   const purchases = useLibraryPurchases();
-  const queryClient = useQueryClient();
   const { anchor, onScreen } = useOnScreen(scope);
-  // A line settled while the sheet is open keeps its row and says what
-  // happened, even if the page redraws the sheet; kept until it is closed.
-  const key = scope ? arrivalParam(scope) : '';
-  const settled = settledThisVisit.get(key) ?? new Set<string>();
+  const queryClient = useQueryClient();
+  const completion = useMutation({ mutationFn: onOrderDone, retry: false });
+  const updateEntry = useTeaCompassStore(s => s.updateEntry);
+  // A refresh can remount the drawer contents or remove the received order
+  // from In process. Keep each line's result and lock for this open visit.
+  const [states, setStates] = useState(new Map<string, LineState>());
+  const latest = useRef(states);
+  const record = (id: string, state: LineState) => {
+    // Two requests can finish before React renders either result.
+    latest.current = new Map(latest.current).set(id, state);
+    setStates(latest.current);
+  };
   const teas = new Set(!scope ? [] : scope.kind === 'tea' ? [scope.entryId] : orderLines?.(scope.orderId) ?? []);
-  const lines = (purchases.receiptProposals ?? []).filter(receipt => receipt.compass_entry_id && teas.has(receipt.compass_entry_id)
-    && (receipt.status === 'pending' || settled.has(receipt.id)));
-  const refresh = () => {
+  const lines = purchases.receiptProposals.filter(receipt => states.get(receipt.id)?.done
+    || (receipt.status === 'pending' && receipt.compass_entry_id && teas.has(receipt.compass_entry_id)));
+  const decide = async (receipt: CuratePurchaseReceipt, decision: Decision) => {
+    const previous = latest.current.get(receipt.id);
+    if (previous?.busy || previous?.done) return;
+    record(receipt.id, { busy: true });
+    try {
+      if (decision === 'accepted') {
+        await api.compass.acceptReceiptProposal(receipt.id);
+        if (receipt.compass_entry_id && receipt.purpose !== 'sample') updateEntry(receipt.compass_entry_id, { status: 'in_stock' });
+      } else {
+        await api.compass.rejectReceiptProposal(receipt.id);
+      }
+    } catch (error) {
+      record(receipt.id, { failure: plainFailure(error, decision === 'accepted' ? 'Approving' : 'Rejecting') });
+      return;
+    }
+    record(receipt.id, { done: decision });
     void queryClient.invalidateQueries({ queryKey: ['library-purchase-history'] });
     void queryClient.invalidateQueries({ queryKey: LIBRARY_RECEIPTS_KEY });
     void queryClient.invalidateQueries({ queryKey: AGENT_KEYS.arriving });
-  };
-  const onSettled = (id: string) => {
-    settledThisVisit.set(key, new Set([...settled, id]));
-    refresh();
-    if (scope?.kind === 'order' && lines.every(line => line.id === id || settled.has(line.id) || line.status !== 'pending')) onOrderDone?.(scope.orderId);
+    if (scope?.kind === 'order' && onOrderDone && lines.every(line => latest.current.get(line.id)?.done)) {
+      completion.mutate(scope.orderId);
+    }
   };
   const title = scope?.kind === 'order' ? 'What came in this order' : 'What came';
   return <>
     <span ref={anchor} aria-hidden="true" className="block h-0 w-0" />
-    <BottomSheet open={!!scope && onScreen} onOpenChange={open => { if (!open) { settledThisVisit.delete(key); close(); } }} title={title}>
+    <BottomSheet open={!!scope && onScreen} onOpenChange={open => { if (!open) close(); }} title={title}>
       <div data-testid="arrival-review">
         {purchases.isLoading ? <p role="status" className="py-4 text-ui-13 text-tea-text-sec">Reading the arrivals…</p>
           : lines.length === 0 ? <p className="py-4 text-ui-13 text-tea-text-sec">Nothing here is waiting for your yes.</p>
-            : <ul>{lines.map(receipt => <ArrivalLine key={receipt.id} receipt={receipt} onSettled={() => onSettled(receipt.id)} />)}</ul>}
+            : <ul>{lines.map(receipt => <ArrivalLine key={receipt.id} receipt={receipt} state={states.get(receipt.id)} decide={decision => void decide(receipt, decision)} />)}</ul>}
+        {completion.isPending && <p role="status" className="py-3 text-ui-13 text-tea-text-sec">Updating the order…</p>}
+        {scope?.kind === 'order' && completion.isError && (
+          <div className="flex flex-wrap items-center justify-between gap-2 py-3">
+            <p role="alert" className="text-ui-13 text-tea-text">{plainFailure(completion.error, 'Updating the order')}</p>
+            <Button variant="secondary" size="sm" type="button" className="tap-target ml-auto" onClick={() => completion.mutate(scope.orderId)}>Retry order update</Button>
+          </div>
+        )}
       </div>
     </BottomSheet>
   </>;

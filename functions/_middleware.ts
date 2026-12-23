@@ -595,15 +595,15 @@ export function isTeaAtlasPath(path: string): boolean {
  * before this code runs, so this runs only when a file is not stored yet,
  * which is the one moment the shell could slip in.
  */
-export function guardBuiltAsset(response: Response): Response {
-  // A browser checking a file it already holds gets 304 and keeps its copy.
-  if (response.status === 304) return response;
+export function guardBuiltAsset(response: Response, kind: 'hashed' | 'cleanup' = 'hashed'): Response {
+  // The cleanup worker has a fixed name, so a 304 must also refresh its cache policy.
+  if (response.status === 304 && kind === 'hashed') return response;
   const type = response.headers.get('content-type') || '';
-  if (response.ok && !type.includes('text/html')) {
+  if (response.status === 304 || (response.ok && !type.includes('text/html'))) {
     const headers = new Headers(response.headers);
-    // _headers does not reach a response that passes through Functions, so the
-    // long caching a hashed file has earned is set here.
-    headers.set('Cache-Control', 'public, max-age=31536000, immutable');
+    // Pages Functions own these headers. Keep immutable caching on hashed files
+    // only. Existing installs need the current cleanup script at its fixed URL.
+    headers.set('Cache-Control', kind === 'cleanup' ? 'no-store' : 'public, max-age=31536000, immutable');
     headers.set('X-Content-Type-Options', 'nosniff');
     return new Response(response.body, { status: response.status, headers });
   }
@@ -628,6 +628,7 @@ export const onRequest: PagesFunction<Env> = async (context) => {
   const { request, next } = context;
   const url = new URL(request.url);
   if (url.pathname.startsWith('/assets/')) return guardBuiltAsset(await next());
+  if (url.pathname === '/sw.js') return guardBuiltAsset(await next(), 'cleanup');
   // These protocol endpoints must reach the Worker before the SPA fallback.
   const mcpPage = isMcpPageRequest(request);
   if (isWorkerProxyPath(url.pathname) && !mcpPage) return proxyToWorker(request, context.env.WORKER_ORIGIN);

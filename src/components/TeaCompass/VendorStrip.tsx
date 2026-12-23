@@ -538,6 +538,7 @@ export const VendorStrip: React.FC<VendorStripProps> = ({
             <button
               type="button"
               onClick={onClear}
+              aria-label="Clear supplier"
               className="tap-target min-h-tap min-w-tap text-tea-text-dim hover:text-tea-text-sec transition-colors flex-shrink-0 p-1"
             >
               <X size={14} />

@@ -7,7 +7,9 @@ describe('sample holding separation', () => {
     const portion = createEmptySample('set-1');
     expect(portion.inventoryHoldingProductId).toBeUndefined();
     expect(portion.productId).toBeUndefined();
-    expect(portion.grams).toBe(10);
+    // An empty portion has not been weighed. A default 10 g could be deducted
+    // from a holding even though nobody entered that quantity.
+    expect(portion.grams).toBeNull();
   });
 
   it('preserves an explicit holding link without reusing the graduated product link', () => {

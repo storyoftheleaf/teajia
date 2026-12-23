@@ -1586,13 +1586,13 @@ export interface SampleApiWrite {
   created_by?: string;
 }
 
-export interface SampleApiRow extends SampleApiWrite {
+export interface SampleApiRow extends Omit<SampleApiWrite, 'grams'> {
   id: string;
   account_id: string;
   name: string;
   set_id: string;
   status: string;
-  grams: number;
+  grams: number | null;
   created_at: string;
   updated_at: string;
   created_by: string;

@@ -6,6 +6,162 @@ const CART_ITEM = { id: 'compass-tea-1', name: '1998 Dong Ding', chineseName: 'å
 test.describe('Sample workflows remain reachable outside the capture method row', () => {
   test.afterEach(async ({ page }) => expectNoUnhandledCompassApi(page));
 
+  test('typing through a preset preserves every digit, a measured zero and an unweighed bag', async ({ page }) => {
+    await installCompassHarness(page);
+    await page.goto('/admin/compass?sampleOrder=manage');
+    const workspace = page.getByRole('dialog', { name: 'Samples workspace' });
+    await workspace.getByRole('button', { name: 'New batch' }).click();
+    await workspace.getByPlaceholder('e.g. July Wuyi samples').fill('Sample measurements');
+    await workspace.getByRole('button', { name: 'Create batch' }).click();
+    await workspace.getByRole('button', { name: 'Add', exact: true }).click();
+    const sheet = workspace.getByRole('dialog', { name: 'Add sample' });
+    const grams = sheet.getByRole('textbox', { name: 'Grams' });
+    const submit = sheet.getByRole('button', { name: 'Add sample' });
+    const portions = [['Dong Ding', '58'], ['Mao Feng', '9.375'], ['Jin Jun Mei', ''], ['Rou Gui', '0']];
+    for (const [name, value] of portions) {
+      await sheet.getByLabel(/Tea Name/).fill(name);
+      await expect(grams).toHaveValue('');
+      if (name === 'Dong Ding') {
+        await grams.fill('876');
+        await expect(submit).toBeDisabled();
+        await sheet.getByRole('button', { name: '10g', exact: true }).click();
+      }
+      if (value) await grams.pressSequentially(value);
+      await expect(grams).toHaveValue(value);
+      await submit.click();
+      await expect(sheet.getByLabel(/Tea Name/)).toHaveValue('');
+    }
+    await page.keyboard.press('Escape');
+    await expect(sheet).toBeHidden();
+    const readWeights = () => page.evaluate(() => {
+      const saved = JSON.parse(localStorage.getItem('teajia-samples') || '{}').state.samples;
+      return Object.fromEntries(saved.map((s: { name: string; grams: number | null }) => [s.name, s.grams]));
+    });
+    const expected = { 'Dong Ding': 58, 'Mao Feng': 9.375, 'Jin Jun Mei': null, 'Rou Gui': 0 };
+    await expect.poll(readWeights).toMatchObject(expected);
+    const editTea = workspace.getByRole('button', { name: 'Edit Dong Ding', exact: true });
+    await editTea.click();
+    const edit = workspace.getByRole('dialog', { name: 'Edit sample' });
+    const custom = edit.getByRole('textbox', { name: 'Grams' });
+    await expect(custom).toHaveValue('58');
+    await custom.fill('');
+    await custom.pressSequentially('8.25');
+    await custom.press('Tab');
+    await expect.poll(readWeights).toMatchObject({ ...expected, 'Dong Ding': 8.25 });
+    await expect(edit.getByLabel('Name', { exact: true })).toHaveValue('Dong Ding');
+    for (const label of ['Chinese name', 'Year', 'Region', 'Notes']) await expect(edit.getByLabel(label, { exact: true })).toHaveCount(1);
+    await page.keyboard.press('Escape');
+    await expect(edit).toBeHidden();
+    await expect(editTea).toBeFocused();
+  });
+
+  test('Quick Add keeps the supplier, shows the first portion and counts only tasted teas', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await installCompassHarness(page);
+    await page.goto('/admin/compass?sampleOrder=manage');
+    const workspace = page.getByRole('dialog', { name: 'Samples workspace' });
+    await workspace.getByRole('button', { name: 'New batch' }).click();
+    await workspace.getByPlaceholder('e.g. July Wuyi samples').fill('Wuyi in spring');
+    await workspace.getByRole('button', { name: 'Create batch' }).click();
+    await workspace.getByRole('button', { name: 'Add', exact: true }).click();
+    const sheet = workspace.getByRole('dialog', { name: 'Add sample' });
+    await sheet.getByPlaceholder('Type a name').fill('Chen');
+    await sheet.getByRole('button', { name: /Chen Family/ }).first().click();
+    await expect(sheet.getByRole('status')).toContainText('supplier for this empty batch');
+    const name = sheet.getByLabel(/Tea Name/);
+    const submit = sheet.getByRole('button', { name: 'Add sample' });
+    await name.fill('Rou Gui');
+    await submit.click();
+    await expect(name).toHaveValue('');
+    await sheet.getByRole('button', { name: 'Clear supplier' }).click();
+    await name.fill('Shui Xian');
+    await expect(submit).toBeDisabled();
+    await name.press('Enter');
+    await expect(sheet.getByRole('alert')).toContainText('Chen Family');
+    await sheet.getByRole('button', { name: 'Use batch supplier' }).click();
+    await expect(name).toHaveValue('Shui Xian');
+    await expect(name).toBeFocused();
+    await expect(submit).toBeEnabled();
+    await sheet.getByRole('button', { name: 'Close', exact: true }).click();
+    await expect(sheet).toBeHidden();
+    await expect.poll(() => page.evaluate(() => {
+      const { sampleSets, samples } = JSON.parse(localStorage.getItem('teajia-samples') || '{}').state;
+      return samples.length === 1 && samples[0].synced && sampleSets[0].sourceId;
+    })).toBe('vendor-chen');
+
+    const edit = workspace.getByRole('button', { name: 'Edit Rou Gui' });
+    await expect(edit).toBeInViewport({ ratio: 1 });
+    await expect.poll(() => edit.evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+    })).toBe(true);
+    const remove = workspace.getByRole('button', { name: 'Delete Rou Gui', exact: true });
+    await remove.click();
+    const confirm = workspace.getByRole('group', { name: 'Delete Rou Gui?' });
+    await expect(confirm.getByRole('button', { name: 'Confirm delete Rou Gui' })).toHaveText('Delete sample');
+    await confirm.getByRole('button', { name: 'Cancel' }).click();
+    await expect(remove).toBeFocused();
+    const filters = workspace.getByRole('group', { name: 'Filter samples by status' });
+    await expect(filters.getByRole('button')).toHaveCount(2);
+    await filters.getByRole('button', { name: 'Untasted' }).click();
+    await workspace.getByTitle('Click to change status').click();
+    await expect(filters.getByRole('button', { name: 'Untasted' })).toHaveAccessibleDescription('0 samples');
+    await filters.getByRole('button', { name: 'All' }).click();
+    await expect(edit).toBeVisible();
+    await workspace.getByRole('button', { name: 'Back to batches' }).click();
+    const card = workspace.getByRole('button', { name: /Wuyi in spring/ });
+    await expect(card).toContainText('1 / 1 tasted');
+    await card.click();
+    await edit.click();
+    const dialog = workspace.getByRole('dialog', { name: 'Edit sample' });
+    await dialog.getByRole('button', { name: 'Received', exact: true }).click();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await workspace.getByRole('button', { name: 'Back to batches' }).click();
+    await expect(card).toContainText('0 / 1 tasted');
+  });
+
+  test('a late first save keeps the editor open while typing a decimal', async ({ page }) => {
+    await installCompassHarness(page);
+    let release!: () => void;
+    const pending = new Promise<void>(resolve => { release = resolve; });
+    await page.route('**/api/admin/samples', async route => {
+      if (route.request().method() === 'POST') await pending;
+      await route.fallback();
+    });
+    await page.goto('/admin/compass?sampleOrder=manage');
+    const workspace = page.getByRole('dialog', { name: 'Samples workspace' });
+    const editTea = workspace.getByRole('button', { name: 'Edit Da Hong Pao' });
+    const edit = workspace.getByRole('dialog', { name: 'Edit sample' });
+    const grams = edit.getByLabel('Grams', { exact: true });
+    try {
+      await workspace.getByRole('button', { name: 'New batch' }).click();
+      await workspace.getByPlaceholder('e.g. July Wuyi samples').fill('Late confirmation');
+      await workspace.getByRole('button', { name: 'Create batch' }).click();
+      const sheet = workspace.getByRole('dialog', { name: 'Add sample' });
+      await workspace.getByRole('button', { name: 'Add', exact: true }).click();
+      await sheet.getByLabel(/Tea Name/).fill('Da Hong Pao');
+      await sheet.getByRole('button', { name: 'Add sample' }).click();
+      await expect(sheet.getByLabel(/Tea Name/)).toHaveValue('');
+      await page.keyboard.press('Escape');
+      await expect(sheet).toBeHidden();
+      await editTea.click();
+      await grams.fill('8.');
+    } finally {
+      release();
+    }
+    const portion = () => page.evaluate(() => JSON.parse(localStorage.getItem('teajia-samples') || '{}').state.samples[0]);
+    await expect.poll(portion).toMatchObject({ synced: true, name: 'Da Hong Pao' });
+    await expect(grams).toBeFocused();
+    await expect(grams).toHaveValue('8.');
+    await grams.pressSequentially('25');
+    await grams.press('Tab');
+    await expect.poll(portion).toMatchObject({ grams: 8.25 });
+    await page.keyboard.press('Escape');
+    await expect(edit).toBeHidden();
+    await expect(editTea).toBeFocused();
+  });
+
   test('add, import and cost sheets keep focus and submit a gift once on a short screen', async ({ page, isMobile }) => {
     if (isMobile) await page.setViewportSize({ width: 320, height: 568 });
     await installCompassHarness(page);
@@ -43,6 +199,12 @@ test.describe('Sample workflows remain reachable outside the capture method row'
     await page.keyboard.press('Escape');
     await expect(sheet).toBeHidden();
     await expect(add).toBeFocused();
+    await page.evaluate(() => window.dispatchEvent(new Event('online')));
+    await expect.poll(() => page.evaluate(() => {
+      const { samples, sampleSets } = JSON.parse(localStorage.getItem('teajia-samples') || '{}').state;
+      const tea = samples.find((sample: { name: string }) => sample.name === 'Shui Xian');
+      return tea?.synced && sampleSets.find((set: { id: string }) => set.id === tea.setId)?.name;
+    })).toBe('Wuyi gift');
     const status = workspace.getByTitle('Click to change status').first();
     for (let i = 0; i < 8 && !/^favorite/i.test((await status.innerText()).trim()); i++) await status.click();
     await workspace.getByTitle('Graduate to inventory').first().click();
@@ -85,16 +247,116 @@ test.describe('Sample workflows remain reachable outside the capture method row'
     await expect(page.getByRole('tab', { name: 'Library', exact: true })).toHaveAttribute('aria-selected', 'true');
   });
 
+  test('a lost batch reply never overwrites a newer name on reload', async ({ page }) => {
+    await installCompassHarness(page, { preserveSamplesOnNavigation: true });
+    const nameAtShop = 'Updated at the shop';
+    let saved: Record<string, unknown> | undefined;
+    const updates: string[] = [];
+    await page.route(/\/api\/admin\/sample-sets(?:\/[^/?]+)?$/, async route => {
+      const request = route.request();
+      if (request.method() === 'GET') return route.fulfill({ json: { sets: saved ? [saved] : [] } });
+      const input = request.postDataJSON();
+      if (request.method() === 'PUT') {
+        updates.push(input.name);
+        saved = { ...saved, ...input };
+        return route.fulfill({ json: saved });
+      }
+      if (request.method() !== 'POST') return route.fallback();
+      if (!saved) {
+        // Another window renamed the batch after the insert but before the retry.
+        const now = new Date().toISOString();
+        saved = { ...input, name: nameAtShop, account_id: 'acct-bali', user_id: 'test-admin-uid', created_at: now, updated_at: now };
+        return route.abort('failed');
+      }
+      if (input.id !== saved.id || input.name !== saved.name) {
+        return route.fulfill({ status: 409, json: { error: 'Batch changed', shop_name: nameAtShop } });
+      }
+      return route.fulfill({ json: saved });
+    });
+
+    await page.goto('/admin/compass?sampleOrder=manage');
+    const workspace = page.getByRole('dialog', { name: 'Samples workspace' });
+    await workspace.getByRole('button', { name: 'New batch' }).click();
+    await workspace.getByPlaceholder('e.g. July Wuyi samples').fill('Original name');
+    await workspace.getByRole('button', { name: 'Create batch' }).click();
+    await expect.poll(() => saved?.id, { timeout: 15000 }).toBeTruthy();
+    await page.reload();
+    const name = workspace.getByRole('textbox', { name: 'Batch name' });
+    const conflict = workspace.getByRole('alert').filter({ hasText: nameAtShop });
+    await expect(conflict).toBeVisible();
+    await expect(name).toHaveValue('Original name');
+    const accept = workspace.getByRole('button', { name: 'Use shop name' });
+    await accept.focus();
+    await page.keyboard.press('Enter');
+    await expect(name).toBeFocused();
+    await page.evaluate(() => window.dispatchEvent(new Event('online')));
+    await expect(name).toHaveValue(nameAtShop);
+    await expect(conflict).toHaveCount(0);
+    await expect.poll(() => page.evaluate(() =>
+      JSON.parse(localStorage.getItem('teajia-samples') || '{}').state?.sampleSets?.[0]?.synced
+    )).toBe(true);
+    expect(updates).toEqual([]);
+    await page.reload();
+    await expect(name).toHaveValue(nameAtShop);
+    expect(updates).toEqual([]);
+  });
+
+  test('a link waits for its own batch and never substitutes the newest one', async ({ page }) => {
+    await installCompassHarness(page);
+    const base = { account_id: 'acct-bali', purpose: 'sourcing', created_at: '2026-12-01', updated_at: '2026-12-01' };
+    const sets = [
+      { ...base, id: 'newest', name: 'New delivery' },
+      { ...base, id: 'older', name: 'Earlier delivery' },
+      { ...base, id: 'closed', name: 'Archived delivery', archived: 1 },
+    ];
+    let release!: () => void;
+    const pending = new Promise<void>(resolve => { release = resolve; });
+    await page.route('**/api/admin/sample-sets', async route => {
+      if (route.request().method() !== 'GET') return route.fallback();
+      await pending;
+      await route.fulfill({ json: { sets } });
+    });
+    const workspace = page.getByRole('dialog', { name: 'Samples workspace' });
+    const name = workspace.getByRole('textbox', { name: 'Batch name' });
+    try {
+      await page.goto('/admin/compass?sampleOrder=manage&set=older');
+      await expect(workspace).toBeVisible();
+      await expect(name).toHaveCount(0);
+    } finally {
+      release();
+    }
+    await expect(name).toHaveValue('Earlier delivery');
+    for (const id of ['closed', 'unknown']) {
+      await page.goto('/admin/compass?sampleOrder=manage&set=' + id);
+      await expect.poll(() => page.evaluate(() =>
+        JSON.parse(localStorage.getItem('teajia-samples') || '{}').state?.sampleSets?.length
+      )).toBe(sets.length);
+      await expect(workspace.getByText('This batch is not in the active list.')).toBeVisible();
+      await expect(name).toHaveCount(0);
+      await expect(workspace.getByRole('button', { name: 'Batch details' })).toHaveCount(0);
+      await workspace.getByRole('button', { name: 'Back to batches' }).click();
+      await expect(workspace.getByRole('button', { name: /New delivery/ })).toBeVisible();
+      await expect(workspace.getByRole('button', { name: /Earlier delivery/ })).toBeVisible();
+    }
+  });
+
   test('/admin/samples and linked set query open visible sample management UI', async ({ page }) => {
     await installCompassHarness(page, { sampleCart: [CART_ITEM] });
     await openCompass(page);
     await page.getByRole('button', { name: 'Sample list (1)' }).first().click();
     await page.getByRole('button', { name: 'Save as sample batch' }).click();
-    const setId = await page.evaluate(() => JSON.parse(localStorage.getItem('teajia-samples') || '{}').state.sampleSets[0].id);
+    // The list has a temporary id while saving. Only the acknowledged
+    // supplier batch has a link that can be opened in a new browser.
+    await expect(page.getByText('Saved as sample batch. List cleared.')).toBeVisible();
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('teajia-samples') || '{}').state.sampleSets[0]);
+    expect(saved).toMatchObject({ id: 'vendor-set-Chen Family', synced: true });
+    const setId = saved.id;
     await page.goto(`/admin/samples?set=${encodeURIComponent(setId)}`);
     // A link to a batch opens that batch in the Samples sheet.
     await expect(page.getByRole('dialog', { name: 'Samples workspace' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Batch details' })).toBeVisible();
+    await expect(page.getByRole('textbox', { name: 'Batch name' })).toHaveValue('Sample list â€” Chen Family');
+    await expect(page.getByRole('button', { name: 'Edit 1998 Dong Ding' })).toBeVisible();
     await page.getByRole('button', { name: 'Close Samples workspace' }).click();
     await expect(page.getByRole('dialog', { name: 'Samples workspace' })).toBeHidden();
     await expect(page).not.toHaveURL(/sampleOrder|set=/);
@@ -358,7 +620,7 @@ test.describe('Sample workflows remain reachable outside the capture method row'
   });
 
   test('makes historical sets, labels, tasting management, and purpose semantics reachable', async ({ page }) => {
-    await installCompassHarness(page, { sampleCart: [CART_ITEM] });
+    await installCompassHarness(page, { sampleCart: [CART_ITEM], customers: [{ id: 'customer-1', name: 'Mina Chen' }] });
     await openCompass(page);
     await page.getByRole('button', { name: 'Sample list (1)' }).first().click();
     await page.getByRole('button', { name: 'Save as sample batch' }).click();
@@ -370,15 +632,38 @@ test.describe('Sample workflows remain reachable outside the capture method row'
     await expect(page.getByRole('button', { name: 'Event', exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Panel', exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Gifted', exact: true }).click();
-    await page.getByPlaceholder('Select customer...').fill('Mina Chen');
-    await page.getByPlaceholder('Select customer...').blur();
-    await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('teajia-samples') || '{}').state.sampleSets[0].customerName)).toBe('Mina Chen');
+    const recipient = page.getByRole('combobox', { name: 'Customer', exact: true });
+    await expect(recipient).toHaveAccessibleDescription('Only on this device');
+    await recipient.fill('Mina');
+    const customer = page.getByRole('option', { name: 'Mina Chen' });
+    await expect(customer).toBeVisible();
+    await recipient.press('Escape');
+    await expect(customer).toBeHidden();
+    await expect(recipient).toBeFocused();
+    await recipient.press('ArrowDown');
+    await expect(customer).toHaveAttribute('aria-selected', 'true');
+    await recipient.press('Enter');
+    await expect(recipient).toHaveValue('Mina Chen');
+    await expect(recipient).toBeFocused();
+    await page.evaluate(() => window.dispatchEvent(new Event('online')));
+    await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('teajia-samples') || '{}').state.sampleSets[0]))
+      .toMatchObject({ synced: true, customerName: 'Mina Chen', customerId: 'customer-1' });
+    await expect(recipient).toHaveValue('Mina Chen');
+    await recipient.fill('Chen');
+    await customer.click();
+    await expect(recipient).toHaveValue('Mina Chen');
+    await expect(customer).toBeHidden();
     await expect(page.getByRole('button', { name: /Print labels/i })).toBeVisible();
-    await expect(page.getByText(/Untasted|Tasted/).filter({ visible: true }).first()).toBeVisible();
+    const filters = page.getByRole('group', { name: 'Filter samples by status' });
+    await expect(filters.getByRole('button', { name: 'Requested' })).toHaveAccessibleDescription('1 sample');
     await expect(page.getByRole('button', { name: 'Open in Curate to taste' })).toBeVisible();
     const visibleStatusControl = page.locator('button[title="Click to change status"]').filter({ visible: true });
     await expect(visibleStatusControl).toHaveCount(1);
-    for (let step = 0; step < 4; step += 1) await visibleStatusControl.click();
+    for (const stage of ['Requested', 'Received', 'Untasted', 'Tasted']) {
+      await expect(visibleStatusControl).toHaveText(stage);
+      await visibleStatusControl.click();
+    }
+    await expect(visibleStatusControl).toHaveText('Favorite');
     await expect(page.getByRole('button', { name: 'Graduate to inventory' })).toBeVisible();
     await page.evaluate(async () => {
       // @ts-expect-error Vite source modules are available in Playwright.

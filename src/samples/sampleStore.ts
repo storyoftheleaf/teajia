@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist, type PersistStorage } from 'zustand/middleware';
-import type { TeaSample, SampleSet, SampleTasting, SampleStatus } from './types';
+import { hasBeenTasted, type TeaSample, type SampleSet, type SampleTasting, type SampleStatus } from './types';
 import { useAppStore } from '../lib/store';
 
 const UNSCOPED_LEGACY_ACCOUNT = '__legacy_unscoped__';
@@ -53,7 +53,7 @@ interface SampleStoreState {
     type?: string;
     year?: number;
     originRegion?: string;
-    grams?: number;
+    grams?: number | null;
     vendorId?: string;
     vendorName?: string;
     teaKey?: string;
@@ -62,6 +62,8 @@ interface SampleStoreState {
   // Set actions
   addSampleSet: (set: SampleSet) => void;
   updateSampleSet: (id: string, updates: Partial<SampleSet>) => void;
+  setGiftRecipient: (id: string, name: string, customerId?: string) => void;
+  acceptShopBatchName: (id: string) => void;
   removeSampleSet: (id: string) => void;
   discardSampleSet: (id: string) => void;
 
@@ -78,15 +80,22 @@ interface SampleStoreState {
 
 /** True only when the local samples outbox contains work for D1. */
 export function selectSampleSyncPending(state: {
-  samples: Array<Pick<TeaSample, 'synced'>>;
-  sampleSets: Array<Pick<SampleSet, 'synced'>>;
+  samples: Array<Pick<TeaSample, 'synced'> & { setId?: string }>;
+  sampleSets: Array<Pick<SampleSet, 'synced' | 'pendingCreate'> & { id?: string }>;
   sampleTombstones: string[];
   sampleSetTombstones: string[];
 }): boolean {
-  return state.samples.some((sample) => !sample.synced)
-    || state.sampleSets.some((sampleSet) => sampleSet.synced !== true)
+  // A reported conflict waits for the operator, not another timer.
+  const waiting = new Set(state.sampleSets.filter(batch => batch.pendingCreate?.conflict).map(batch => batch.id));
+  return state.samples.some(sample => !sample.synced && !waiting.has(sample.setId))
+    || state.sampleSets.some(batch => !batch.synced && !waiting.has(batch.id))
     || state.sampleTombstones.length > 0
     || state.sampleSetTombstones.length > 0;
+}
+
+export function giftRecipientFor(batch: SampleSet | undefined, userId: string | null) {
+  if (!userId || batch?.purpose !== 'customer-gifted' || batch.customerUserId !== userId) return undefined;
+  return { customerName: batch.customerName, customerId: batch.customerId };
 }
 
 export function createSampleStore(storage?: PersistStorage<SampleStoreState>) {
@@ -176,6 +185,12 @@ export function createSampleStore(storage?: PersistStorage<SampleStoreState>) {
           for (const localSet of current.sampleSets) {
             if (localSet.synced !== true || setsWithLocalWork.has(localSet.id)) {
               setsById.set(localSet.id, localSet);
+              continue;
+            }
+            const remote = setsById.get(localSet.id);
+            if (remote?.purpose === 'customer-gifted' && localSet.purpose === 'customer-gifted' && localSet.customerUserId) {
+              const { customerName, customerId, customerUserId } = localSet;
+              setsById.set(localSet.id, { ...remote, customerName, customerId, customerUserId });
             }
           }
           const sampleSets = Array.from(setsById.values()).map((sampleSet) => ({
@@ -253,7 +268,7 @@ export function createSampleStore(storage?: PersistStorage<SampleStoreState>) {
             ? { ...sample, accountId, synced: true }
             : sample),
           sampleSets: state.sampleSets.map((sampleSet) => sampleSetIdSet.has(sampleSet.id)
-            ? { ...sampleSet, accountId, synced: true }
+            ? { ...sampleSet, accountId, synced: true, pendingCreate: undefined }
             : sampleSet),
         }));
         return true;
@@ -299,7 +314,7 @@ export function createSampleStore(storage?: PersistStorage<SampleStoreState>) {
               ? {
                   ...s,
                   tastings: [...s.tastings, tasting],
-                  status: ['requested', 'received', 'untasted'].includes(s.status) ? 'tasted' : s.status,
+                  status: hasBeenTasted(s) ? s.status : 'tasted',
                   updatedAt: new Date().toISOString(),
                   synced: false,
                 }
@@ -331,6 +346,29 @@ export function createSampleStore(storage?: PersistStorage<SampleStoreState>) {
           sampleSets: [{ ...sampleSet, synced: sampleSet.synced ?? false }, ...state.sampleSets],
           outboxRevision: state.outboxRevision + 1,
         })),
+
+      // Keep the label on this device without dirtying the batch or racing a pending save.
+      setGiftRecipient: (id, name, customerId) =>
+        set((state) => {
+          const { activeAccountId, activeUserId } = useAppStore.getState();
+          if (!activeUserId || !activeAccountId || state.accountScopeId !== activeAccountId) return state;
+          return {
+            sampleSets: state.sampleSets.map((batch) =>
+              batch.id === id && batch.purpose === 'customer-gifted'
+                ? { ...batch, customerUserId: activeUserId, customerName: name, customerId }
+                : batch
+            ),
+          };
+        }),
+
+      acceptShopBatchName: (id) => {
+        const { activeUserId, activeAccountId } = useAppStore.getState();
+        const pending = get().getSampleSet(id)?.pendingCreate;
+        const name = pending?.conflict?.shopName;
+        if (!activeUserId || activeAccountId !== get().accountScopeId || pending?.userId !== activeUserId || name === undefined) return;
+        // Confirm the name through the same guarded POST. Never PUT the draft name.
+        get().updateSampleSet(id, { name, pendingCreate: { userId: activeUserId, request: { ...pending.request, name } } });
+      },
 
       updateSampleSet: (id, updates) =>
         set((state) => ({
@@ -405,7 +443,7 @@ export function createSampleStore(storage?: PersistStorage<SampleStoreState>) {
           setId,
           tastings: [],
           status: 'untasted' as const,
-          grams: ce.grams || 10,
+          grams: ce.grams ?? null,
           photos: [],
           createdAt: now,
           updatedAt: now,
@@ -535,7 +573,7 @@ const useSampleStoreScope = globalThis as unknown as Record<string, UseSampleSto
 const LOCAL_ONLY_SAMPLE_FIELDS = [
   'inventoryHoldingProductId', 'lastHoldingUseAt',
   'holdingUsePendingIdempotencyKey', 'holdingUsePendingQuantity',
-  'holdingUsePendingExpectedBalance', 'holdingUsePendingProductId',
+  'holdingUsePendingExpectedBalance', 'holdingUsePendingProductId', 'holdingUsePendingSource',
   'completedHoldingMovement',
 ] as const satisfies ReadonlyArray<keyof TeaSample>;
 

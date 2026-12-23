@@ -2,6 +2,7 @@ import { useNotesStore, notesPersonKey } from './notesStore';
 import { noteToPayload, sessionToPayload } from './notesSync';
 import { canonicalCurrency } from './currency';
 import { useTeaCompassStore } from './teaCompassStore';
+import { useSampleStore } from '../samples/sampleStore';
 import { api, hasToken, isTokenScopedToAccount, isTransientApiError } from './api';
 import { normalizeCompassEntry, type TeaCompassEntry } from '../components/TeaCompass/types';
 import { CAMEL_TO_SNAKE, COMPASS_SYNC_COLUMNS, SNAKE_TO_CAMEL, changeHint, editsAfterAcknowledgement, syncValue } from './compassFieldEdits';
@@ -182,7 +183,19 @@ async function pushCompassEntries(accountId?: string): Promise<number> {
 
   const store = useTeaCompassStore.getState();
   if (store.accountScopeId !== requestedAccountId || store.accountScopeRevision !== requestedRevision) return 0;
-  const unsynced = store.entries.filter(e => !e.synced);
+  // A batch or its supplier can still be local when the Library timer fires.
+  // Sending its id early rejects the whole write, including unrelated teas.
+  // Samples sends the queued tea once the batch is confirmed.
+  const samples = useSampleStore.getState();
+  const pendingSets = new Set(samples.accountScopeId === requestedAccountId
+    ? samples.sampleSets.filter(set => !set.synced).map(set => set.id)
+    : []);
+  // Only a queued portion triggers that follow-up. A rename to a saved
+  // batch must not hold back independent Library edits on other teas.
+  const queuedTeas = new Set(samples.samples
+    .filter(sample => !sample.synced && pendingSets.has(sample.setId))
+    .map(sample => sample.compassEntryId));
+  const unsynced = store.entries.filter(e => !e.synced && !(e.sampleSetId && pendingSets.has(e.sampleSetId) && queuedTeas.has(e.id)));
 
   if (unsynced.length === 0) {
     // Nothing to push, but an explicit Inventory creation may still be queued.

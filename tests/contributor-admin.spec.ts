@@ -68,6 +68,26 @@ async function install(page: Page, initialRows: any[] = [fixture]) {
   };
 }
 
+test('a slow contributor list exposes a named status until the rows arrive', async ({ page }) => {
+  await install(page);
+  let release!: () => void;
+  const pending = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/api/admin/contributors', async route => {
+    await pending;
+    await route.fallback();
+  });
+
+  const loading = page.getByRole('status', { name: 'Loading contributors' });
+  try {
+    await page.goto('/admin/contributors');
+    await expect(loading).toBeVisible();
+  } finally {
+    release();
+  }
+  await expect(page.getByText('Publishing Fixture')).toBeVisible();
+  await expect(loading).toHaveCount(0);
+});
+
 for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
   test(`contributor administration works at ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport);

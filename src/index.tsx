@@ -1,6 +1,7 @@
 // The UX preview answers its own API calls; it must be in place before anything fetches.
 import './pages/preview/uxCurateStock/installStub';
 import { shouldRetryQuery } from './lib/serviceAvailability';
+import { rememberFailedModule } from './lib/recoverFromChunkError';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
@@ -24,6 +25,8 @@ import { useAppStore } from './lib/store';
 import './styles/tailwind.css';
 import './styles/card-utilities.css';
 
+// A failed preload reports a non-bubbling error on its link.
+window.addEventListener('error', rememberFailedModule, true);
 captureAfterSitCredential();
 // A way in kept on this phone leaves once its session has ended, on any visit
 // to the site, not only when a guest page is opened again (src/lib/keptWay.ts).
