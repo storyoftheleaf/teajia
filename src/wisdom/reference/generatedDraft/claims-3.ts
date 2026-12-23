@@ -29,14 +29,23 @@ export const PART: readonly DraftClaim[] = [
         "gloss": "old village"
       }
     ],
-    "rev": null,
-    "scope": "",
-    "text": "Bingdao is known for raw pu’er from large leaf trees, the Mengku variety. Its reputation is for sweetness. Drinkers often call it rock sugar sweetness, a clean sweetness that stays in the throat, with a quick sweet return and a mouth that keeps watering. Bitterness and roughness are usually described as light, which sets it apart from the forceful teas of places like Banzhang. These are descriptions of the village’s name tea, and one lot may not show them.",
+    "rev": 1,
+    "scope": "Raw pu’er sold as Bingdao, mainly Laozhai; reputation, not a lot",
+    "text": "Bingdao is known for raw pu’er from large leaf trees, the Mengku variety. Its reputation is for sweetness. Drinkers often call it rock sugar sweetness, a clean sweetness that stays in the throat, with a quick sweet return and a mouth that keeps watering. Bitterness and roughness are usually described as light.",
     "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Bingdao is known for raw pu’er from large leaf trees, the Mengku variety. Its reputation is for sweetness. Drinkers often call it rock sugar sweetness, a clean sweetness that stays in the throat, with a quick sweet return and a mouth that keeps watering. Bitterness and roughness are usually described as light, which sets it apart from the forceful teas of places like Banzhang. These are descriptions of the village’s name tea, and one lot may not show them.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Raw pu’er sold as Bingdao, mainly Laozhai; reputation, not a lot",
+        "text": "Bingdao is known for raw pu’er from large leaf trees, the Mengku variety. Its reputation is for sweetness. Drinkers often call it rock sugar sweetness, a clean sweetness that stays in the throat, with a quick sweet return and a mouth that keeps watering. Bitterness and roughness are usually described as light.",
+        "approvedAt": "2026-12-23",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Mengku large leaf raw pu’er, rock sugar sweetness, quick return, salivation and light bitterness are all in the agreed list (point 5), told as reputation.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
   },
   {
     "claimId": "bingdao:known-for-line",
@@ -63,14 +72,23 @@ export const PART: readonly DraftClaim[] = [
         "gloss": "old village"
       }
     ],
-    "rev": null,
-    "scope": "",
-    "text": "Bingdao raw pu’er is prized for a clean rock sugar sweetness and light bitterness.",
+    "rev": 1,
+    "scope": "Raw pu’er sold as Bingdao, mainly Laozhai; reputation, not a lot",
+    "text": "Bingdao raw pu’er is known for a clean rock sugar sweetness and light bitterness.",
     "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Bingdao raw pu’er is prized for a clean rock sugar sweetness and light bitterness.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Raw pu’er sold as Bingdao, mainly Laozhai; reputation, not a lot",
+        "text": "Bingdao raw pu’er is known for a clean rock sugar sweetness and light bitterness.",
+        "approvedAt": "2026-12-23",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Rock sugar sweetness and light bitterness are the reputation the research agrees on (5+ and 4 of 6), told as the village name, not a lot.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
   },
   {
     "claimId": "bingdao:old-trees",
@@ -97,14 +115,23 @@ export const PART: readonly DraftClaim[] = [
         "gloss": "old village"
       }
     ],
-    "rev": null,
-    "scope": "",
-    "text": "Bingdao is valued for its old tea gardens. The account usually given is that in 1485 the local Dai chief had tea seed planted here, and that these gardens later supplied seed across Mengku, so Bingdao is often called a home of the Mengku large leaf variety. Where the first seed came from, and whether tea already grew there, are argued. Old and young trees grow in the village, so the name Bingdao says nothing about a tree’s age.",
+    "rev": 1,
+    "scope": "Bingdao old tea gardens; the planting account is as usually told",
+    "text": "Bingdao is valued for its old tea gardens. The account usually given is that in 1485 the local Mengmeng chief had tea seed planted here, and that these gardens later supplied seed across Mengku, so Bingdao is often called a home of the Mengku large leaf variety. Where the first seed came from, and whether tea already grew there, are argued. Old and young trees grow in the village, so the name Bingdao says nothing about a tree’s age.",
     "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Bingdao is valued for its old tea gardens. The account usually given is that in 1485 the local Dai chief had tea seed planted here, and that these gardens later supplied seed across Mengku, so Bingdao is often called a home of the Mengku large leaf variety. Where the first seed came from, and whether tea already grew there, are argued. Old and young trees grow in the village, so the name Bingdao says nothing about a tree’s age.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Bingdao old tea gardens; the planting account is as usually told",
+        "text": "Bingdao is valued for its old tea gardens. The account usually given is that in 1485 the local Mengmeng chief had tea seed planted here, and that these gardens later supplied seed across Mengku, so Bingdao is often called a home of the Mengku large leaf variety. Where the first seed came from, and whether tea already grew there, are argued. Old and young trees grow in the village, so the name Bingdao says nothing about a tree’s age.",
+        "approvedAt": "2026-12-23",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: The 1485 planting and seed-source account is in the agreed list (point 6) and told as the usual account, with the disputed seed origin named as argued.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
   },
   {
     "claimId": "bingdao:old-trees-line",
@@ -131,53 +158,23 @@ export const PART: readonly DraftClaim[] = [
         "gloss": "old village"
       }
     ],
-    "rev": null,
-    "scope": "",
+    "rev": 1,
+    "scope": "Bingdao old tea gardens; the planting account is as usually told",
     "text": "Bingdao’s old gardens are often named as a seed source for the Mengku large leaf tea.",
     "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Bingdao’s old gardens are often named as a seed source for the Mengku large leaf tea.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "bingdao:old-trees-why",
-    "pageId": "bingdao",
-    "sectionKey": "old-trees-why",
-    "label": "What old gardens change in the leaf",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bingdao"
-      ]
-    },
-    "terms": [
+    "reviewState": "approved",
+    "previousRevisions": [
       {
-        "original": "冰岛",
-        "pinyin": "bīng dǎo",
-        "gloss": "Bingdao, village name"
-      },
-      {
-        "original": "老寨",
-        "pinyin": "lǎo zhài",
-        "gloss": "old village"
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Bingdao old tea gardens; the planting account is as usually told",
+        "text": "Bingdao’s old gardens are often named as a seed source for the Mengku large leaf tea.",
+        "approvedAt": "2026-12-23",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Agreed item 6 names Bingdao's gardens as a seed source for Mengku large leaf, and the line says it as an often told account.",
+        "evidenceIds": []
       }
     ],
-    "rev": null,
-    "scope": "",
-    "text": "Age in a tea garden can be measured. A 2022 study in Lincang compared leaf from gardens over 100 years old with leaf from modern plantations at five sites, Bingdao among them. The old gardens’ leaf held more free amino acids, the compounds behind a brothy sweetness, and had a lower ratio of tea polyphenols to free amino acids, which tea science reads as less bitter and sweeter. It also carried more caffeine, and the soil under the old gardens was richer. The study compares old gardens with plantations across Lincang as a group, so it does not show that Bingdao differs from its neighbours.",
-    "sourceIds": [
-      "ancient-tea-plantations-2022"
-    ],
-    "reviewState": "draft",
-    "pendingText": "Age in a tea garden can be measured. A 2022 study in Lincang compared leaf from gardens over 100 years old with leaf from modern plantations at five sites, Bingdao among them. The old gardens’ leaf held more free amino acids, the compounds behind a brothy sweetness, and had a lower ratio of tea polyphenols to free amino acids, which tea science reads as less bitter and sweeter. It also carried more caffeine, and the soil under the old gardens was richer. The study compares old gardens with plantations across Lincang as a group, so it does not show that Bingdao differs from its neighbours.",
-    "previousRevisions": [],
-    "pageVisibility": "draft",
-    "unresolvedSourceIds": [
-      "ancient-tea-plantations-2022"
-    ]
+    "pageVisibility": "public"
   },
   {
     "claimId": "bingdao:on-a-label",
@@ -204,14 +201,23 @@ export const PART: readonly DraftClaim[] = [
         "gloss": "old village"
       }
     ],
-    "rev": null,
-    "scope": "",
-    "text": "Much more tea is sold as Bingdao than the village can grow, and fakes are widely reported, including leaf carried in from elsewhere to be processed there. A label that says Bingdao may mean Laozhai, any of the five villages, or only a style of sweet Mengku tea. Ask which village, what age of tree and which year. Village, tree age and grade are three separate claims.",
+    "rev": 1,
+    "scope": "Teas labelled Bingdao",
+    "text": "Much more tea is sold as Bingdao than the village can grow, and fakes are widely reported, including leaf carried in from elsewhere to be processed there. A label that says Bingdao may mean Laozhai itself or any of the five villages. Ask which village, what age of tree and which year: each is its own question.",
     "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Much more tea is sold as Bingdao than the village can grow, and fakes are widely reported, including leaf carried in from elsewhere to be processed there. A label that says Bingdao may mean Laozhai, any of the five villages, or only a style of sweet Mengku tea. Ask which village, what age of tree and which year. Village, tree age and grade are three separate claims.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Teas labelled Bingdao",
+        "text": "Much more tea is sold as Bingdao than the village can grow, and fakes are widely reported, including leaf carried in from elsewhere to be processed there. A label that says Bingdao may mean Laozhai itself or any of the five villages. Ask which village, what age of tree and which year: each is its own question.",
+        "approvedAt": "2026-12-23",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: More tea sold as Bingdao than the village grows, with outside leaf processed there, is agreed item 8, the label covering Laozhai or any of the five villages rests on item 2, and the closing questions claim nothing about any lot.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
   },
   {
     "claimId": "bingdao:where-it-is",
@@ -238,14 +244,23 @@ export const PART: readonly DraftClaim[] = [
         "gloss": "old village"
       }
     ],
-    "rev": null,
-    "scope": "",
+    "rev": 1,
+    "scope": "Bingdao village, Mengku Township, and its name",
     "text": "Bingdao is a tea village in Mengku Township, Shuangjiang County, in Lincang, Yunnan. It sits in the mountains north of Mengku town. The name comes from the language of the Dai people who lived there, and it is read today as the Chinese for Iceland, although it has nothing to do with ice. Accounts differ on what the Dai name meant, with mossy place and bamboo gate among the readings.",
     "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Bingdao is a tea village in Mengku Township, Shuangjiang County, in Lincang, Yunnan. It sits in the mountains north of Mengku town. The name comes from the language of the Dai people who lived there, and it is read today as the Chinese for Iceland, although it has nothing to do with ice. Accounts differ on what the Dai name meant, with mossy place and bamboo gate among the readings.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Bingdao village, Mengku Township, and its name",
+        "text": "Bingdao is a tea village in Mengku Township, Shuangjiang County, in Lincang, Yunnan. It sits in the mountains north of Mengku town. The name comes from the language of the Dai people who lived there, and it is read today as the Chinese for Iceland, although it has nothing to do with ice. Accounts differ on what the Dai name meant, with mossy place and bamboo gate among the readings.",
+        "approvedAt": "2026-12-23",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: The location matches agreed item 1, and the Dai origin with its differing readings and the Iceland reading match item 4 and the Chinese names list, told without overclaiming.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
   },
   {
     "claimId": "bingdao:where-it-is-line",
@@ -272,14 +287,23 @@ export const PART: readonly DraftClaim[] = [
         "gloss": "old village"
       }
     ],
-    "rev": null,
-    "scope": "",
+    "rev": 1,
+    "scope": "Bingdao village, Mengku Township, and its name",
     "text": "Bingdao is a tea village in Mengku Township, Lincang, known for old large leaf trees and sweet raw pu’er.",
     "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Bingdao is a tea village in Mengku Township, Lincang, known for old large leaf trees and sweet raw pu’er.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Bingdao village, Mengku Township, and its name",
+        "text": "Bingdao is a tea village in Mengku Township, Lincang, known for old large leaf trees and sweet raw pu’er.",
+        "approvedAt": "2026-12-23",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Mengku Township, Lincang, old large leaf trees and sweet raw pu'er are all in agreed items 1, 5, 6 and 7.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
   },
   {
     "claimId": "bingdao:why-prized",
@@ -306,14 +330,23 @@ export const PART: readonly DraftClaim[] = [
         "gloss": "old village"
       }
     ],
-    "rev": null,
-    "scope": "",
-    "text": "Bingdao Laozhai sells among the highest prices in pu’er, and the trade pairs it with Lao Banzhang: Banzhang the king, Bingdao the queen. Two things carry the price. The sweetness is easy to love, even for someone new to young raw tea, and the old trees of one small village give very little leaf. Demand for the name grew as buyers moved from blends to tea from single villages and old trees.",
+    "rev": 1,
+    "scope": "Market standing of Bingdao Laozhai",
+    "text": "Bingdao Laozhai sells among the highest prices in pu’er, and the trade pairs it with Lao Banzhang: Banzhang the king, Bingdao the queen. Two things carry the price. The sweetness is what the name is sought for, and the old trees of one small village give very little leaf.",
     "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Bingdao Laozhai sells among the highest prices in pu’er, and the trade pairs it with Lao Banzhang: Banzhang the king, Bingdao the queen. Two things carry the price. The sweetness is easy to love, even for someone new to young raw tea, and the old trees of one small village give very little leaf. Demand for the name grew as buyers moved from blends to tea from single villages and old trees.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Market standing of Bingdao Laozhai",
+        "text": "Bingdao Laozhai sells among the highest prices in pu’er, and the trade pairs it with Lao Banzhang: Banzhang the king, Bingdao the queen. Two things carry the price. The sweetness is what the name is sought for, and the old trees of one small village give very little leaf.",
+        "approvedAt": "2026-12-23",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Laozhai among the highest prices, the king and queen pairing with Lao Banzhang, and few old trees with small output are all in the agreed list (point 7), with no figures.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
   },
   {
     "claimId": "bingdao:why-prized-line",
@@ -340,14 +373,23 @@ export const PART: readonly DraftClaim[] = [
         "gloss": "old village"
       }
     ],
-    "rev": null,
-    "scope": "",
+    "rev": 1,
+    "scope": "Market standing of Bingdao Laozhai",
     "text": "Bingdao Laozhai is among the highest priced names in pu’er, because old trees in one small village give little leaf.",
     "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Bingdao Laozhai is among the highest priced names in pu’er, because old trees in one small village give little leaf.",
-    "previousRevisions": [],
-    "pageVisibility": "draft"
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Market standing of Bingdao Laozhai",
+        "text": "Bingdao Laozhai is among the highest priced names in pu’er, because old trees in one small village give little leaf.",
+        "approvedAt": "2026-12-23",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Agreed item 7 gives Laozhai among the highest priced names in pu'er with few old trees and small output, which is exactly what the line says.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
   },
   {
     "claimId": "blue-seal-green-label:definition",
@@ -922,49 +964,6 @@ export const PART: readonly DraftClaim[] = [
         "origin": "approved",
         "scope": "The river route by which Liu Bao left Cangwu for Guangzhou, Hong Kong and Southeast Asia",
         "text": "Tea left the mountains by water. Merchants gathered it at the river landing of Hekou, below Liubao, and boats carried it down the Xijiang river through Wuzhou to Guangzhou, then on to Hong Kong, Macau and Southeast Asia. The trade calls this the tea boat road. It explains why Liu Bao was long drunk more in Malaysia and Singapore than in China, and why its history belongs to the overseas Chinese communities as much as to Guangxi.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "cangwu:where-it-is",
-    "pageId": "cangwu",
-    "sectionKey": "where-it-is",
-    "label": "Where Cangwu is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "cangwu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "苍梧",
-        "pinyin": "Cāngwú",
-        "gloss": "Cangwu"
-      },
-      {
-        "original": "六堡镇",
-        "pinyin": "Liùbǎo zhèn",
-        "gloss": "Liubao town"
-      }
-    ],
-    "rev": 1,
-    "scope": "Where Cangwu County lies and its link to the town of Liubao",
-    "text": "Cangwu is a county of Wuzhou city, in eastern Guangxi, close to the border with Guangdong. Its northern part is hill and mountain country, and that is where the tea is. The town of Liubao lies there, in the north of the county, and Liu Bao tea takes its name from the town. Cangwu is the original home of Liu Bao, the place the style comes from.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Where Cangwu County lies and its link to the town of Liubao",
-        "text": "Cangwu is a county of Wuzhou city, in eastern Guangxi, close to the border with Guangdong. Its northern part is hill and mountain country, and that is where the tea is. The town of Liubao lies there, in the north of the county, and Liu Bao tea takes its name from the town. Cangwu is the original home of Liu Bao, the place the style comes from.",
         "approvedAt": "2026-11-27",
         "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []

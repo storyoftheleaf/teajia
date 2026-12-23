@@ -333,12 +333,10 @@ export const PART: readonly DraftReferencePage[] = [
     "slug": "bingdao",
     "kind": "tea_area",
     "label": "Bingdao",
-    "visibility": "draft",
+    "visibility": "public",
     "nativeName": "冰岛",
     "parentId": "lincang",
-    "sourceIds": [
-      "ancient-tea-plantations-2022"
-    ],
+    "sourceIds": [],
     "sections": [
       {
         "key": "where-it-is",
@@ -379,16 +377,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "old-trees-line",
         "label": "Old trees in one line",
         "sourceIds": []
-      },
-      {
-        "key": "old-trees-why",
-        "label": "What old gardens change in the leaf",
-        "sourceIds": [
-          "ancient-tea-plantations-2022"
-        ],
-        "unresolvedSourceIds": [
-          "ancient-tea-plantations-2022"
-        ]
       },
       {
         "key": "why-prized",
@@ -541,7 +529,7 @@ export const PART: readonly DraftReferencePage[] = [
     "slug": "cha-wang-shu",
     "kind": "leaf_grade",
     "label": "Tea King Tree",
-    "visibility": "draft",
+    "visibility": "public",
     "nativeName": "茶王树",
     "classOf": "any",
     "sourceIds": [],

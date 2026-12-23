@@ -652,13 +652,22 @@ export const PART: readonly DraftClaim[] = [
         "gloss": "sun-dried red"
       }
     ],
-    "rev": null,
-    "scope": "",
+    "rev": 1,
+    "scope": "The word old-method (gu fa) on red tea; not a statement about any one lot",
     "text": "Old-method, gu fa in Chinese, is what a seller writes on a tea made in what they hold to be the older way, with more hand work and fewer newer machine steps. The word is used on pu’er as well as red tea, and no agreed definition says which steps it takes. On a Yunnan red it usually points to the last drying being done in the sun instead of in a hot drier, the finish also sold as shai hong. It matters because that finish changes the cup. The word alone does not tell you how a particular tea was made.",
     "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Old-method, gu fa in Chinese, is what a seller writes on a tea made in what they hold to be the older way, with more hand work and fewer newer machine steps. The word is used on pu’er as well as red tea, and no agreed definition says which steps it takes. On a Yunnan red it usually points to the last drying being done in the sun instead of in a hot drier, the finish also sold as shai hong. It matters because that finish changes the cup. The word alone does not tell you how a particular tea was made.",
-    "previousRevisions": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The word old-method (gu fa) on red tea; not a statement about any one lot",
+        "text": "Old-method, gu fa in Chinese, is what a seller writes on a tea made in what they hold to be the older way, with more hand work and fewer newer machine steps. The word is used on pu’er as well as red tea, and no agreed definition says which steps it takes. On a Yunnan red it usually points to the last drying being done in the sun instead of in a hot drier, the finish also sold as shai hong. It matters because that finish changes the cup. The word alone does not tell you how a particular tea was made.",
+        "approvedAt": "2026-12-23",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: It says gu fa is a seller’s word with no agreed steps, used on pu’er and red, and that on Yunnan red it usually points to sun drying, all in the agreed list (points 1 to 4), and it promises nothing about a lot.",
+        "evidenceIds": []
+      }
+    ],
     "pageVisibility": "public"
   },
   {
@@ -688,13 +697,22 @@ export const PART: readonly DraftClaim[] = [
         "gloss": "sun-dried red"
       }
     ],
-    "rev": null,
-    "scope": "",
-    "text": "Old-method, gu fa, says a tea was made the older way; on a Yunnan red it usually points to drying in the sun.",
+    "rev": 1,
+    "scope": "The seller's word old-method (gu fa) on a tea; the sun-drying sense is for Yunnan red only",
+    "text": "Old-method, gu fa, is a seller's word with no fixed steps; on a Yunnan red it usually points to drying in the sun.",
     "sourceIds": [],
-    "reviewState": "draft",
-    "pendingText": "Old-method, gu fa, says a tea was made the older way; on a Yunnan red it usually points to drying in the sun.",
-    "previousRevisions": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The seller's word old-method (gu fa) on a tea; the sun-drying sense is for Yunnan red only",
+        "text": "Old-method, gu fa, is a seller's word with no fixed steps; on a Yunnan red it usually points to drying in the sun.",
+        "approvedAt": "2026-12-23",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: A seller's word with no agreed steps that on Yunnan red usually points to sun drying is agreed points 1 and 3, in one whole sentence of 23 words kept to the Yunnan sense.",
+        "evidenceIds": []
+      }
+    ],
     "pageVisibility": "public"
   },
   {
@@ -726,10 +744,10 @@ export const PART: readonly DraftClaim[] = [
     ],
     "rev": null,
     "scope": "",
-    "text": "The clearest difference is heat. Red tea dried in a hot drier has its leaf enzymes stopped quickly, its last grassy smells driven off and its aroma lifted. Sun drying comes after the same withering, rolling and oxidising, but it is far slower and cooler. The trade holds that this leaves the leaf less fixed, so the tea goes on changing in storage, and that its aroma is quieter than that of oven-dried red, sometimes with a sour edge while young. It also waits on the weather, because it needs sun. Which other steps were done by hand is something only the maker can say.",
+    "text": "The clearest difference is heat. Sun-dried red is withered, rolled and oxidised like any red tea, then laid out in the sun to dry instead of going into a hot drier. The trade holds that red dried this way goes on changing in storage, and that its aroma is quieter than oven-dried red. On a Yunnan red, the old method a seller means is usually this sun drying, sold as shai hong. The word itself sets no steps. Outside Yunnan, gu fa, old method, has also been put on a Guizhou red baked over pine wood and on Fujian teas baked over longan charcoal, so it says the older way in general rather than naming one finish. On a Yunnan red, sun drying is the step to ask about.",
     "sourceIds": [],
     "reviewState": "draft",
-    "pendingText": "The clearest difference is heat. Red tea dried in a hot drier has its leaf enzymes stopped quickly, its last grassy smells driven off and its aroma lifted. Sun drying comes after the same withering, rolling and oxidising, but it is far slower and cooler. The trade holds that this leaves the leaf less fixed, so the tea goes on changing in storage, and that its aroma is quieter than that of oven-dried red, sometimes with a sour edge while young. It also waits on the weather, because it needs sun. Which other steps were done by hand is something only the maker can say.",
+    "pendingText": "The clearest difference is heat. Sun-dried red is withered, rolled and oxidised like any red tea, then laid out in the sun to dry instead of going into a hot drier. The trade holds that red dried this way goes on changing in storage, and that its aroma is quieter than oven-dried red. On a Yunnan red, the old method a seller means is usually this sun drying, sold as shai hong. The word itself sets no steps. Outside Yunnan, gu fa, old method, has also been put on a Guizhou red baked over pine wood and on Fujian teas baked over longan charcoal, so it says the older way in general rather than naming one finish. On a Yunnan red, sun drying is the step to ask about.",
     "previousRevisions": [],
     "pageVisibility": "public"
   },
@@ -923,42 +941,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-15FF408CEBEE1FB22D9133A5",
           "EVIDENCE-032891B0557E265ACEF9BA27",
           "EVIDENCE-5A3694521BEEDB837DC86DA9"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "san-he-liu-bao:export-buyers",
-    "pageId": "san-he-liu-bao",
-    "sectionKey": "export-buyers",
-    "label": "What buyers wanted from the leaf",
-    "axis": "named_tea_history",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "named_tea": "san-he-liu-bao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Cangwu County export trade in 1959.",
-    "text": "In July 1959, Guangxi’s trade department circulated an account from tea makers in Buyi, in Cangwu County. Export buyers wanted a brighter, deeper red in the cup and a tighter twist to the leaf. The makers lowered the heat of the firing pan and rolled the leaves more firmly. The circular records how they changed their work in response to buyers overseas.",
-    "sourceIds": [
-      "guangxi-archives-liubao"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Cangwu County export trade in 1959.",
-        "text": "In July 1959, Guangxi’s trade department circulated an account from tea makers in Buyi, in Cangwu County. Export buyers wanted a brighter, deeper red in the cup and a tighter twist to the leaf. The makers lowered the heat of the firing pan and rolled the leaves more firmly. The circular records how they changed their work in response to buyers overseas.",
-        "approvedAt": "2026-11-23",
-        "reason": "Verified the retained source and reviewed the scope for the named-tea listing.",
-        "evidenceIds": [
-          "EVIDENCE-E2B7E17EF2EC4C244C0DE398",
-          "EVIDENCE-FC7A270106D6F64BE874A1FA",
-          "EVIDENCE-3390025E05FABA35E65109A2"
         ]
       }
     ],

@@ -5,6 +5,12 @@
 // everything himself is not the right workflow.
 //
 //   node scripts/tea-wisdom-compose/judge.mjs [--pages a,b] [--no-entries] [--dry-run]
+//     [--exchange <dir>] [--notes <dir>]
+//
+// Where the claude CLI is not signed in (a cloud session), --exchange <dir> writes each
+// prompt to <dir>/<item>.judge.prompt.txt and reads the verdict from <item>.judge.reply.txt,
+// written by another Opus; an item with no reply yet is left out of this run.
+// --notes <dir> reads research notes from there instead of the Mac's vault.
 //
 // Writes, under .tea-wisdom-review/judge-<run>/:
 //   decisions/<item>.json  one per approved item, in apply-review.mjs's format
@@ -22,11 +28,11 @@ import { readJson, reviewItems } from './lib/review-items.mjs';
 import { judgePrompt, parseVerdict } from './lib/judge.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const VAULT_NOTES = path.join(os.homedir(), 'Documents', 'Obsidian Vault', 'Teajia', 'Research', 'tea-wisdom');
 const args = Object.fromEntries(process.argv.slice(2).reduce((pairs, value, index, all) => (
   value.startsWith('--') ? [...pairs, [value.slice(2), all[index + 1]?.startsWith('--') ? 'true' : all[index + 1] ?? 'true']] : pairs
 ), []));
 
+const VAULT_NOTES = args.notes ? path.resolve(args.notes) : path.join(os.homedir(), 'Documents', 'Obsidian Vault', 'Teajia', 'Research', 'tea-wisdom');
 const log = (line) => process.stdout.write(`${new Date().toISOString().slice(11, 19)}  ${line}\n`);
 const rules = {
   pages: await fs.readFile(path.join(ROOT, 'docs', 'WISDOM_PAGE_STYLE.md'), 'utf8'),
@@ -37,7 +43,14 @@ const rules = {
 const scopes = await readJson(path.join(ROOT, '.tea-wisdom-review', 'scopes.json'), {});
 const items = await reviewItems(ROOT, { scopes, pages: args.pages ? new Set(args.pages.split(',')) : null, entries: args['no-entries'] !== 'true' });
 
-function opus(prompt) {
+class Waiting extends Error {}
+async function opus(prompt, key) {
+  if (args.exchange) {
+    const base = path.join(path.resolve(args.exchange), `${key.replace(/[^a-z0-9-]/gi, '_')}.judge`);
+    await fs.mkdir(path.dirname(base), { recursive: true });
+    await fs.writeFile(`${base}.prompt.txt`, prompt);
+    try { return await fs.readFile(`${base}.reply.txt`, 'utf8'); } catch { throw new Waiting(`waiting for ${base}.reply.txt`); }
+  }
   return new Promise((resolve, reject) => {
     const child = execFile('claude', ['-p', '--model', 'opus', '--no-session-persistence', '--output-format', 'text'], { maxBuffer: 4 << 20, timeout: 240_000 }, (error, stdout) => (
       error ? reject(error) : resolve(stdout)
@@ -73,8 +86,9 @@ for (const item of items) {
   } else {
     try {
       const note = item.kind === 'claim' ? await researchNote(item.group) : null;
-      verdict = parseVerdict(await opus(judgePrompt(item, rules, note)));
+      verdict = parseVerdict(await opus(judgePrompt(item, rules, note), item.key));
     } catch (error) {
+      if (error instanceof Waiting) { log(`waiting  ${item.key}`); continue; }
       verdict = { choice: 'ask', reason: `The judge could not decide (${error.message}).` };
     }
   }

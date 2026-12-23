@@ -19033,9 +19033,19 @@
           "gloss": "old village"
         }
       ],
-      "status": "draft",
-      "current_rev": null,
-      "revisions": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Bingdao village, Mengku Township, and its name",
+          "text": "Bingdao is a tea village in Mengku Township, Shuangjiang County, in Lincang, Yunnan. It sits in the mountains north of Mengku town. The name comes from the language of the Dai people who lived there, and it is read today as the Chinese for Iceland, although it has nothing to do with ice. Accounts differ on what the Dai name meant, with mossy place and bamboo gate among the readings.",
+          "approved_at": "2026-12-23",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: The location matches agreed item 1, and the Dai origin with its differing readings and the Iceland reading match item 4 and the Chinese names list, told without overclaiming.",
+          "evidence_ids": []
+        }
+      ],
       "withdrawn": null
     },
     {
@@ -19061,9 +19071,19 @@
           "gloss": "old village"
         }
       ],
-      "status": "draft",
-      "current_rev": null,
-      "revisions": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Bingdao village, Mengku Township, and its name",
+          "text": "Bingdao is a tea village in Mengku Township, Lincang, known for old large leaf trees and sweet raw pu’er.",
+          "approved_at": "2026-12-23",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Mengku Township, Lincang, old large leaf trees and sweet raw pu'er are all in agreed items 1, 5, 6 and 7.",
+          "evidence_ids": []
+        }
+      ],
       "withdrawn": null
     },
     {
@@ -19089,9 +19109,19 @@
           "gloss": "old village"
         }
       ],
-      "status": "draft",
-      "current_rev": null,
-      "revisions": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The administrative village of five hamlets and the old village",
+          "text": "Bingdao can mean one old village or five. The old village, Bingdao Laozhai, is the one the name began with. The administrative village around it takes in Laozhai, Dijie, Nanpo, Bawai and Nuowu. A river splits them: Laozhai, Dijie and Nanpo are on the western side of the valley, Bawai and Nuowu on the eastern. All five sell tea as Bingdao, and Laozhai tea is priced far above the other four.",
+          "approved_at": "2026-12-23",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: The two meanings of the name, the five hamlets and their sides of the valley match agreed items 2 and 3, the river is left unnamed where sources differ, and Laozhai's price lead rests on item 7.",
+          "evidence_ids": []
+        }
+      ],
       "withdrawn": null
     },
     {
@@ -19117,9 +19147,19 @@
           "gloss": "old village"
         }
       ],
-      "status": "draft",
-      "current_rev": null,
-      "revisions": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The administrative village of five hamlets and the old village",
+          "text": "The name Bingdao covers Laozhai, the old village, and also Dijie, Nanpo, Bawai and Nuowu around it.",
+          "approved_at": "2026-12-23",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Every name in the line is in the research note's agreed list (item 2, five or more places), and it reads as a clean single sentence.",
+          "evidence_ids": []
+        }
+      ],
       "withdrawn": null
     },
     {
@@ -19145,9 +19185,19 @@
           "gloss": "old village"
         }
       ],
-      "status": "draft",
-      "current_rev": null,
-      "revisions": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Raw pu’er sold as Bingdao, mainly Laozhai; reputation, not a lot",
+          "text": "Bingdao is known for raw pu’er from large leaf trees, the Mengku variety. Its reputation is for sweetness. Drinkers often call it rock sugar sweetness, a clean sweetness that stays in the throat, with a quick sweet return and a mouth that keeps watering. Bitterness and roughness are usually described as light.",
+          "approved_at": "2026-12-23",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Mengku large leaf raw pu’er, rock sugar sweetness, quick return, salivation and light bitterness are all in the agreed list (point 5), told as reputation.",
+          "evidence_ids": []
+        }
+      ],
       "withdrawn": null
     },
     {
@@ -19173,9 +19223,19 @@
           "gloss": "old village"
         }
       ],
-      "status": "draft",
-      "current_rev": null,
-      "revisions": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Raw pu’er sold as Bingdao, mainly Laozhai; reputation, not a lot",
+          "text": "Bingdao raw pu’er is known for a clean rock sugar sweetness and light bitterness.",
+          "approved_at": "2026-12-23",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Rock sugar sweetness and light bitterness are the reputation the research agrees on (5+ and 4 of 6), told as the village name, not a lot.",
+          "evidence_ids": []
+        }
+      ],
       "withdrawn": null
     },
     {
@@ -19201,9 +19261,19 @@
           "gloss": "old village"
         }
       ],
-      "status": "draft",
-      "current_rev": null,
-      "revisions": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Bingdao old tea gardens; the planting account is as usually told",
+          "text": "Bingdao is valued for its old tea gardens. The account usually given is that in 1485 the local Mengmeng chief had tea seed planted here, and that these gardens later supplied seed across Mengku, so Bingdao is often called a home of the Mengku large leaf variety. Where the first seed came from, and whether tea already grew there, are argued. Old and young trees grow in the village, so the name Bingdao says nothing about a tree’s age.",
+          "approved_at": "2026-12-23",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: The 1485 planting and seed-source account is in the agreed list (point 6) and told as the usual account, with the disputed seed origin named as argued.",
+          "evidence_ids": []
+        }
+      ],
       "withdrawn": null
     },
     {
@@ -19229,37 +19299,19 @@
           "gloss": "old village"
         }
       ],
-      "status": "draft",
-      "current_rev": null,
-      "revisions": [],
-      "withdrawn": null
-    },
-    {
-      "claim_id": "bingdao:old-trees-why",
-      "basis": "sourced",
-      "axis": "place",
-      "listing_eligible": true,
-      "applies_when": {
-        "origin_includes": [
-          "bingdao"
-        ]
-      },
-      "attribution": null,
-      "terms": [
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
         {
-          "original": "冰岛",
-          "pinyin": "bīng dǎo",
-          "gloss": "Bingdao, village name"
-        },
-        {
-          "original": "老寨",
-          "pinyin": "lǎo zhài",
-          "gloss": "old village"
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Bingdao old tea gardens; the planting account is as usually told",
+          "text": "Bingdao’s old gardens are often named as a seed source for the Mengku large leaf tea.",
+          "approved_at": "2026-12-23",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Agreed item 6 names Bingdao's gardens as a seed source for Mengku large leaf, and the line says it as an often told account.",
+          "evidence_ids": []
         }
       ],
-      "status": "draft",
-      "current_rev": null,
-      "revisions": [],
       "withdrawn": null
     },
     {
@@ -19285,9 +19337,19 @@
           "gloss": "old village"
         }
       ],
-      "status": "draft",
-      "current_rev": null,
-      "revisions": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Market standing of Bingdao Laozhai",
+          "text": "Bingdao Laozhai sells among the highest prices in pu’er, and the trade pairs it with Lao Banzhang: Banzhang the king, Bingdao the queen. Two things carry the price. The sweetness is what the name is sought for, and the old trees of one small village give very little leaf.",
+          "approved_at": "2026-12-23",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Laozhai among the highest prices, the king and queen pairing with Lao Banzhang, and few old trees with small output are all in the agreed list (point 7), with no figures.",
+          "evidence_ids": []
+        }
+      ],
       "withdrawn": null
     },
     {
@@ -19313,9 +19375,19 @@
           "gloss": "old village"
         }
       ],
-      "status": "draft",
-      "current_rev": null,
-      "revisions": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Market standing of Bingdao Laozhai",
+          "text": "Bingdao Laozhai is among the highest priced names in pu’er, because old trees in one small village give little leaf.",
+          "approved_at": "2026-12-23",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Agreed item 7 gives Laozhai among the highest priced names in pu'er with few old trees and small output, which is exactly what the line says.",
+          "evidence_ids": []
+        }
+      ],
       "withdrawn": null
     },
     {
@@ -19341,9 +19413,19 @@
           "gloss": "old village"
         }
       ],
-      "status": "draft",
-      "current_rev": null,
-      "revisions": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Teas labelled Bingdao",
+          "text": "Much more tea is sold as Bingdao than the village can grow, and fakes are widely reported, including leaf carried in from elsewhere to be processed there. A label that says Bingdao may mean Laozhai itself or any of the five villages. Ask which village, what age of tree and which year: each is its own question.",
+          "approved_at": "2026-12-23",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: More tea sold as Bingdao than the village grows, with outside leaf processed there, is agreed item 8, the label covering Laozhai or any of the five villages rests on item 2, and the closing questions claim nothing about any lot.",
+          "evidence_ids": []
+        }
+      ],
       "withdrawn": null
     },
     {
@@ -19362,9 +19444,19 @@
           "gloss": "tea king tree"
         }
       ],
-      "status": "draft",
-      "current_rev": null,
-      "revisions": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Line: what the words name",
+          "text": "A tea king tree, cha wang shu, is the one old tree a village or tea mountain names above its others.",
+          "approved_at": "2026-12-23",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: The line says only what agreed point 1 gives, the one old tree a village or tea mountain holds above its others, in one whole sentence under 25 words.",
+          "evidence_ids": []
+        }
+      ],
       "withdrawn": null
     },
     {
@@ -19383,9 +19475,19 @@
           "gloss": "tea king tree"
         }
       ],
-      "status": "draft",
-      "current_rev": null,
-      "revisions": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The village title for one notable tree; not a grade, variety or style; used across kinds of tea",
+          "text": "Many tea villages single out one old, large tree and call it their tea king tree, cha wang shu or cha shu wang. It stands for the village’s old gardens: people know it by name, visit it, and set its leaf apart from the rest. The title is given locally. It is not a grade, a variety or a way of making tea, and the name is used in pu’er villages and green tea country alike. On its own it says which tree, or which ground, the seller means, and nothing about how the leaf was made.",
+          "approved_at": "2026-12-23",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Every claim (a village's title for one old, large tree, not a grade or variety, used in pu'er and green tea places, and sometimes naming ground rather than a tree) is in the research note's agreed points 1, 3, 6 and 8, and the page says plainly that the word sits across types.",
+          "evidence_ids": []
+        }
+      ],
       "withdrawn": null
     },
     {
@@ -19404,9 +19506,19 @@
           "gloss": "tea king tree"
         }
       ],
-      "status": "draft",
-      "current_rev": null,
-      "revisions": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "How the title is given and can pass on (Nannuo), and why famous trees are protected",
+          "text": "No shared standard decides which tree is king, and the king need not be the oldest tree. Ages are usually told by villagers or estimated from the tree, so figures for one tree can differ by centuries. The title can also move. On Nannuo mountain, one of the old pu’er mountains of Xishuangbanna, the first tea king tree, held to be about eight hundred years old, died in the 1990s, and another old tree near Banpo village now carries the name. Famous trees draw visitors and buyers, so many are fenced, picked sparingly and cared for.",
+          "approved_at": "2026-12-23",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: No shared standard, told or estimated ages that differ widely, the Nannuo tree of about 800 years that died in the 1990s with Banpo taking the name, and fenced, sparingly picked trees are all in the research (points 2 and 7 and the disagreements).",
+          "evidence_ids": []
+        }
+      ],
       "withdrawn": null
     },
     {
@@ -19425,9 +19537,19 @@
           "gloss": "tea king tree"
         }
       ],
-      "status": "draft",
-      "current_rev": null,
-      "revisions": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "How little one king tree yields and how its picking right is sold",
+          "text": "A single tree gives little: even a large one makes a small lot beside a garden. So the leaf of a famous tree is often made on its own, and the right to pick it is auctioned or contracted for far more than other leaf. That is why tea from the tree itself is rare and costly by nature.",
+          "approved_at": "2026-12-23",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: A small harvest from one tree, leaf made on its own and picking rights sold by auction or contract are agreed (points 4 and 6), with no single-tree figure claimed.",
+          "evidence_ids": []
+        }
+      ],
       "withdrawn": null
     },
     {
@@ -19446,9 +19568,19 @@
           "gloss": "tea king tree"
         }
       ],
-      "status": "draft",
-      "current_rev": null,
-      "revisions": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Fresh to dry weight and reported single-tree harvests",
+          "text": "Fresh tea leaf is mostly water. It takes roughly four to five kilos of fresh leaf to make one kilo of finished tea, so a harvest that sounds large at the foot of the tree shrinks fast. Reported harvests differ widely from tree to tree, so there is no single figure for what a king tree gives. Knowing the tree’s harvest, and how much tea is offered under its name, tells you more than the title does.",
+          "approved_at": "2026-12-23",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Four to five kilos of fresh leaf to one of finished tea is agreed (point 5) and common trade knowledge, and the text rightly gives no single harvest figure since reports differ.",
+          "evidence_ids": []
+        }
+      ],
       "withdrawn": null
     },
     {
@@ -19467,9 +19599,19 @@
           "gloss": "tea king tree"
         }
       ],
-      "status": "draft",
-      "current_rev": null,
-      "revisions": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "A label may mean the single tree or the garden named for it",
+          "text": "On a label the words may mean the tree itself or the ground around it. At Guafengzhai in Yiwu, Tea King Tree is the name of a whole old forest garden, and tea sold under it comes from the garden’s trees. Since one tree gives so little, ask which is meant: leaf from the named tree alone, or old-tree leaf from its neighbours. The words on their own are the seller’s description and do not settle it.",
+          "approved_at": "2026-12-23",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Agreed point 8 supports Guafengzhai's Cha Wang Shu being a forest garden and tea under the name coming from its trees, and the section claims nothing more about any lot.",
+          "evidence_ids": []
+        }
+      ],
       "withdrawn": null
     },
     {
@@ -19497,9 +19639,19 @@
           "gloss": "sun-dried red"
         }
       ],
-      "status": "draft",
-      "current_rev": null,
-      "revisions": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The seller's word old-method (gu fa) on a tea; the sun-drying sense is for Yunnan red only",
+          "text": "Old-method, gu fa, is a seller's word with no fixed steps; on a Yunnan red it usually points to drying in the sun.",
+          "approved_at": "2026-12-23",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: A seller's word with no agreed steps that on Yunnan red usually points to sun drying is agreed points 1 and 3, in one whole sentence of 23 words kept to the Yunnan sense.",
+          "evidence_ids": []
+        }
+      ],
       "withdrawn": null
     },
     {
@@ -19527,9 +19679,19 @@
           "gloss": "sun-dried red"
         }
       ],
-      "status": "draft",
-      "current_rev": null,
-      "revisions": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The word old-method (gu fa) on red tea; not a statement about any one lot",
+          "text": "Old-method, gu fa in Chinese, is what a seller writes on a tea made in what they hold to be the older way, with more hand work and fewer newer machine steps. The word is used on pu’er as well as red tea, and no agreed definition says which steps it takes. On a Yunnan red it usually points to the last drying being done in the sun instead of in a hot drier, the finish also sold as shai hong. It matters because that finish changes the cup. The word alone does not tell you how a particular tea was made.",
+          "approved_at": "2026-12-23",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: It says gu fa is a seller’s word with no agreed steps, used on pu’er and red, and that on Yunnan red it usually points to sun drying, all in the agreed list (points 1 to 4), and it promises nothing about a lot.",
+          "evidence_ids": []
+        }
+      ],
       "withdrawn": null
     },
     {

@@ -32,7 +32,7 @@ Wild on a tea’s name is used loosely. Truly wild tea comes from trees that gre
 
 ## Old-method in one line {#old-method-line}
 
-Old-method, gu fa, says a tea was made the older way; on a Yunnan red it usually points to drying in the sun.
+Old-method, gu fa, is a seller's word with no fixed steps; on a Yunnan red it usually points to drying in the sun.
 
 ## What old-method means on a red tea {#old-method}
 
@@ -40,7 +40,7 @@ Old-method, gu fa in Chinese, is what a seller writes on a tea made in what they
 
 ## What sun drying changes {#old-method-why}
 
-The clearest difference is heat. Red tea dried in a hot drier has its leaf enzymes stopped quickly, its last grassy smells driven off and its aroma lifted. Sun drying comes after the same withering, rolling and oxidising, but it is far slower and cooler. The trade holds that this leaves the leaf less fixed, so the tea goes on changing in storage, and that its aroma is quieter than that of oven-dried red, sometimes with a sour edge while young. It also waits on the weather, because it needs sun. Which other steps were done by hand is something only the maker can say.
+The clearest difference is heat. Sun-dried red is withered, rolled and oxidised like any red tea, then laid out in the sun to dry instead of going into a hot drier. The trade holds that red dried this way goes on changing in storage, and that its aroma is quieter than oven-dried red. On a Yunnan red, the old method a seller means is usually this sun drying, sold as shai hong. The word itself sets no steps. Outside Yunnan, gu fa, old method, has also been put on a Guizhou red baked over pine wood and on Fujian teas baked over longan charcoal, so it says the older way in general rather than naming one finish. On a Yunnan red, sun drying is the step to ask about.
 
 ## Keeping red tea {#ageing}
 
