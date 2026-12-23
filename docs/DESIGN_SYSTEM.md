@@ -245,25 +245,22 @@ The bar's upper storey (`.nav-storey`, Adrian 2026-12-07, "Dark upper storey"): 
 
 ## 5. Page chrome — header pattern
 
-Every page starts with the same chrome shape; only the title and right-side actions vary.
-
-### Canonical header
+Every page starts with `PageTop` (`src/components/shared/PageTop.tsx`): one order, one left edge, one start (Adrian, 2026-12-23).
 
 ```
-┌─────────────────────────────────────────────────────────┐
-│                                                         │
-│  People                                            [⟳]  │  ← title row
-│  ALL CONTACTS · 142 PEOPLE                              │  ← optional subtitle
-│                                                         │
-└─────────────────────────────────────────────────────────┘
+‹ Back                     or a small gold label; the row keeps its height when empty
+Your tables                                              buttons or a figure
+One sentence, when it helps.
+ALL   DRAFTS 3   PUBLISHED
+────
 ```
 
-- Container: `px-4 md:px-6 lg:px-10 pt-6 pb-3 flex-shrink-0` (wide) or `px-4 md:px-6 pt-6 pb-3` (narrow).
-- **Title:** `h2` class (Cormorant Garamond 500, 24-32px clamped). Title case.
-- **Subtitle (optional):** `text-ui-11 uppercase tracking-[0.15em] text-tea-text-dim`. One line, descriptive ("ALL CONTACTS · 142 PEOPLE"), not a tagline.
-- **Right-side actions:** icon buttons (refresh, settings) at `p-1.5 rounded-md text-tea-text-dim hover:text-tea-text-sec`. Primary action button (see §7) goes furthest right.
-- **No border-bottom on the title row itself.** The tab strip below provides the separation.
-- **Sticky variant** (for heavy working tools like inventory): wrap in `sticky top-0 z-sticky bg-tea-bg/90 backdrop-blur-md border-b border-tea-border` and use `h-16` for the row.
+- **A page of the site** sits in `.page-column` (45rem of content). Title: `type-page-title`. No Back: pass `label`.
+- **A Manage room or working screen** passes `room`: the title is `type-section-heading`, set closer, with the buttons on its line. It keeps its own width.
+- **Tabs** go in `tabs`, as `CapsTabs` (§6). They stand on the hairline that closes the top. One row of tabs, never two.
+- **A Read room** (Stories, Lessons, Wisdom) uses `ReadRoomBar` and `ReadRoomMasthead`; the three share one column, `ROOM_WIDTH`.
+- **A photograph cover** (Offerings, Tea spaces) uses `CoverBand`. Covers and mastheads share one title size, `--fs-band-title`.
+- **Sticky variant** (for heavy working tools like inventory): `sticky top-0 z-sticky bg-tea-bg/90 backdrop-blur-md border-b border-tea-border`, `h-16` row.
 
 **Anti-patterns**: `<h1 className="text-sm font-semibold">` toolbar-style titles, leading icons inside the title, `text-3xl` outliers, hand-rolled font-family inline styles.
 
@@ -280,10 +277,9 @@ Under the page header, when the page has sub-views:
    ────                                          ← 1px gold under active
 ```
 
-- Container: `flex items-center gap-6 px-4 md:px-6 lg:px-10 border-b border-tea-border`
-- Tab: `py-2.5 text-ui-12 uppercase tracking-[0.15em] text-tea-text-sec hover:text-tea-text border-b border-transparent`
-- Active: `text-tea-text border-b border-tea-gold` (1px gold underline, no fill)
-- Count badge (when used): inline `ml-1.5 text-tea-text-dim` — `(3)` parenthesized, not a pill
+- Use `CapsTabs` (`src/components/shared/CapsTabs.tsx`), in `PageTop`'s `tabs`. It wraps, never scrolls.
+- Active: 1px gold underline on the hairline, no fill
+- Count: a plain dim figure after the word, left out when it is 0
 - Hover: color only — never a fill
 
 ### Banned
@@ -320,6 +316,8 @@ Modifiers: `btn-sm`, `btn-lg`; `btn-words` for a label that is a name or a figur
 ---
 
 ## 8. Surfaces — cards, list rows, tables
+
+In Manage, a group of settings or figures is a line over it (`room-group`) and a list stands between two lines (`room-list`), never a filled grey box (Adrian, 2026-12-23). A card is for one thing that can be opened or picked.
 
 ### Card
 

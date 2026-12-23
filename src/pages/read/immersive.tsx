@@ -77,9 +77,9 @@ import type { ReadPublishOverrides } from './articleLive';
 import PublishControl from './PublishControl';
 import { usePublicationChecking } from './PublicationCheck';
 import { useCardShare } from '../../components/shared/CardShare';
-import { C, F, S, ImmersiveRoot, ProgressTrack, ReadRoomBar, ReadRoomMasthead } from './readRoomFrame';
+import { C, F, S, ImmersiveRoot, ProgressTrack, ReadRoomBar, ReadRoomMasthead, ROOM_WIDTH } from './readRoomFrame';
 // The frame of a Read page lives in readRoomFrame.tsx so a page's loading outline can draw it without this file.
-export { C, F, S, ImmersiveRoot, ProgressTrack, ReadRoomBar, ReadRoomMasthead };
+export { C, F, S, ImmersiveRoot, ProgressTrack, ReadRoomBar, ReadRoomMasthead, ROOM_WIDTH };
 
 export const ACCENTS = ['#a58e63', '#b06a3c', '#6f8f6a', '#9a5246'] as const;
 

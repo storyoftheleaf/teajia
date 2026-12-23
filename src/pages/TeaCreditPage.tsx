@@ -1,5 +1,5 @@
+import { PageTop } from '../components/shared/PageTop';
 import React, { useEffect, useRef, useState } from 'react';
-import { PageBack } from '../components/shared/PageBack';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from 'react-router-dom';
 import { ApiError, hasToken } from '../lib/api';
@@ -162,15 +162,8 @@ export default function TeaCreditPage() {
   const showShop = new Set((data?.balances ?? []).map(balance => balance.account_id)).size > 1;
 
   return (
-    <div className="max-w-2xl mx-auto px-4 sm:px-6 pt-6 pb-nav-gap-lg">
-      <PageBack className="mb-4" />
-
-      <header className="mb-6">
-        <h1 className={`${TYPOGRAPHY_CLASSES.h1} text-tea-text mb-2`}>Tea credit</h1>
-        <p className="text-ui-14 leading-relaxed text-tea-text-sec">
-          When a guest orders tea from a table you hosted, a share comes back to you as credit. It is for tea from the shop, kept for as long as you like.
-        </p>
-      </header>
+    <div className="page-column pb-nav-gap-lg">
+      <PageTop back title="Tea credit" line="When a guest orders tea from a table you hosted, a share comes back to you as credit. It is for tea from the shop, kept for as long as you like." />
 
       {isLoading && <div className="h-40 rounded-xl border border-tea-border bg-tea-surface animate-pulse" aria-label="Loading your tea credit" />}
 

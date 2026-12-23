@@ -1,3 +1,5 @@
+import { ReadShelves } from '../../components/shared/ReadShelves';
+import type { ReadShelfId } from '../../components/navSections';
 import React from 'react';
 
 /**
@@ -108,18 +110,22 @@ export const ImmersiveRoot: React.FC<{ children: React.ReactNode; rootRef?: Reac
   </div>
 );
 
+/** The three shelves' one column: the width Wisdom's reference needs, gutter included, so stepping between them never moves the left edge. */
+export const ROOM_WIDTH = 'calc(78rem + 2 * clamp(24px, 5vw, 56px))';
+const ROOM_GUTTER = 'clamp(24px,5vw,56px)';
+
 /**
- * The top bar of Read's rooms (Stories, Lessons, Wisdom): the Teajia word on
- * the left, "Read · <room>" on the right, the reading progress along the
- * foot. One bar, so the three shelves wear the same header (Adrian,
- * 2026-12-02: "wisdom needs the header like the rest in read").
+ * The top bar of Read's rooms: the Teajia word on the left, the three shelves
+ * on the right with this one lit, the reading progress along the foot. One
+ * bar, so the three shelves wear the same header (Adrian, 2026-12-02), and
+ * the shelves stand in it instead of on a row of their own (2026-12-23).
  */
-export const ReadRoomBar: React.FC<{ room: string; progress: number }> = ({ room, progress }) => (
-  <nav style={{ position: 'sticky', top: 'env(safe-area-inset-top, 0px)', zIndex: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: '13px clamp(18px,4vw,44px)', background: 'rgb(var(--tj-read-bg-rgb) / 0.72)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)', borderBottom: '1px solid rgb(var(--tj-read-gold-rgb) / 0.12)' }}>
+export const ReadRoomBar: React.FC<{ here: ReadShelfId; progress: number }> = ({ here, progress }) => (
+  <header style={{ position: 'sticky', top: 'env(safe-area-inset-top, 0px)', zIndex: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: `0 ${ROOM_GUTTER}`, background: 'rgb(var(--tj-read-bg-rgb) / 0.72)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)', borderBottom: '1px solid rgb(var(--tj-read-gold-rgb) / 0.12)' }}>
     <span style={{ fontFamily: 'var(--font-masthead)', fontWeight: 500, fontSize: 17, letterSpacing: '0.14em', textTransform: 'uppercase', color: C.ink }}>Teajia</span>
-    <span style={{ fontFamily: F.mono, fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: C.dim, whiteSpace: 'nowrap' }}>Read · {room}</span>
+    <ReadShelves here={here} />
     <ProgressTrack progress={progress} />
-  </nav>
+  </header>
 );
 
 /**
@@ -127,18 +133,18 @@ export const ReadRoomBar: React.FC<{ room: string; progress: number }> = ({ room
  * eyebrow, the title with its italic gold end, and the italic line under it.
  */
 export const ReadRoomMasthead: React.FC<{ eyebrow: React.ReactNode; title: string; italic: string; lede: React.ReactNode; flush?: boolean }> = ({ eyebrow, title, italic, lede, flush = false }) => (
-  // `flush` drops the side padding for a page whose column already carries the room's gutter (Wisdom).
-  <header style={{ position: 'relative', maxWidth: 1240, margin: '0 auto', padding: flush ? 'clamp(54px,9vw,118px) 0 clamp(34px,5vw,56px)' : 'clamp(54px,9vw,118px) clamp(24px,5vw,56px) clamp(34px,5vw,56px)', overflow: 'hidden' }}>
+  // `flush` drops the side padding, and the 16px above, for a page whose column already carries them (Wisdom).
+  <header style={{ position: 'relative', maxWidth: ROOM_WIDTH, margin: flush ? '-16px auto 0' : '0 auto', padding: `clamp(40px,6vw,80px) ${flush ? '0' : ROOM_GUTTER} clamp(32px,4vw,48px)`, overflow: 'hidden' }}>
     <div aria-hidden="true" style={{ position: 'absolute', top: '-12%', right: '-2%', fontFamily: F.cn, fontWeight: 200, fontSize: 'min(46vw,440px)', lineHeight: 1, color: 'rgb(var(--tj-read-gold-rgb) / 0.05)', pointerEvents: 'none', userSelect: 'none' }}>茶</div>
     <div style={{ position: 'relative', maxWidth: 760 }}>
-      <div style={{ fontFamily: F.mono, fontSize: 11, letterSpacing: '0.42em', textTransform: 'uppercase', color: C.gold, marginBottom: 26 }}>
+      <div style={{ fontFamily: F.mono, fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: C.gold, marginBottom: 20 }}>
         {eyebrow}
       </div>
-      <h1 style={{ fontFamily: F.display, fontWeight: 500, fontSize: 'clamp(54px,10vw,124px)', lineHeight: 0.92, letterSpacing: '0.01em', color: 'var(--tj-read-cream)', margin: 0 }}>
+      <h1 style={{ fontFamily: F.display, fontWeight: 500, fontSize: 'var(--fs-band-title)', lineHeight: 0.96, letterSpacing: '0.01em', color: 'var(--tj-read-cream)', margin: 0 }}>
         {title}{' '}
-        <span className="font-display-italic" style={{ fontStyle: 'italic', color: C.gold }}>{italic}</span>
+        <span className="font-display-italic" style={{ fontStyle: 'italic', color: C.gold, whiteSpace: 'nowrap' }}>{italic}</span>
       </h1>
-      <p style={{ fontFamily: F.display, fontStyle: 'italic', fontWeight: 400, fontSize: 'clamp(19px,2.4vw,27px)', lineHeight: 1.45, color: 'var(--tj-read-taupe)', margin: '26px 0 0', maxWidth: 540 }}>
+      <p style={{ fontFamily: F.display, fontStyle: 'italic', fontWeight: 400, fontSize: 'clamp(19px,2.4vw,27px)', lineHeight: 1.45, color: 'var(--tj-read-taupe)', margin: '20px 0 0', maxWidth: 540, textWrap: 'pretty' }}>
         {lede}
       </p>
     </div>
@@ -194,7 +200,7 @@ export const readRoomCollapse = (room: string, rail: string) => `
 
 /** The two columns of a Read room front: contents, then the cover rail. */
 export const READ_ROOM_GRID: React.CSSProperties = {
-  maxWidth: 1240,
+  maxWidth: ROOM_WIDTH,
   margin: '0 auto',
   padding: 'clamp(20px,3vw,40px) clamp(24px,5vw,56px) clamp(40px,6vw,80px)',
   display: 'grid',

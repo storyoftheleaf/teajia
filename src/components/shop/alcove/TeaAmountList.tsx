@@ -201,6 +201,9 @@ export function AmountCellList({
   const isRail = variant === 'rail';
   const isDocked = variant === 'docked';
   const priceType = `font-sans tabular-nums lining-nums ${isRail ? 'text-ui-12' : 'text-ui-13'}`;
+  const rateCol = `shrink-0 text-right ${isRail ? 'w-[70px]' : 'w-[72px]'}`;
+  const totalCol = `shrink-0 text-right ${isRail ? 'w-[58px]' : 'w-[64px]'}`;
+  const rateUnit = cells.find(cell => cell.rate)?.rate?.unit;
   return (
     <div
       id={id}
@@ -234,11 +237,11 @@ export function AmountCellList({
       {title && (
         <div className="tea-amounts__head">
           <p className="tea-amounts__title">{title}</p>
-          <span className="tea-amounts__col">{cells.find(cell => cell.rate)?.rate?.unit ?? ''}</span>
+          <span className="tea-amounts__col">{rateUnit ?? ''}</span>
           {showCurrency ? <ShopCurrencyPicker /> : <span />}
         </div>
       )}
-      {!title && (!countedPieces || showCurrency) && <div className="flex items-center justify-between gap-2 px-3.5 pb-2 pt-3">
+      {!title && (!countedPieces || showCurrency) && <div className={`flex items-center px-3.5 pb-2 pt-3 ${isRail ? 'gap-2' : 'gap-3'}`}>
         {/* Wraps rather than truncates. Cut off at "a lower pri..."
             the sentence loses the only word that says what happens. */}
         {/* True for loose leaf all the way up. For a tea that comes
@@ -246,12 +249,16 @@ export function AmountCellList({
             nothing is opened to send it, so the sentence says where
             the bottom is rather than promising a discount that no
             longer arrives. */}
-        {!countedPieces && <span className="min-w-0 font-sans text-ui-10 leading-[1.35] tracking-[0.02em] text-tea-text-dim">
+        {!countedPieces && <span className="min-w-0 flex-1 font-sans text-ui-10 leading-[1.35] tracking-[0.02em] text-tea-text-dim">
           {wholePiece
             ? `Quantity provides a lower price, down to one ${wholePiece.label.toLowerCase()}.`
             : 'Quantity provides a lower price.'}
         </span>}
-        {showCurrency && <ShopCurrencyPicker />}
+        {/* The columns' own heads: the unit once over the rates, the currency once over the totals. */}
+        {rateUnit && <span className={`${rateCol} whitespace-nowrap font-sans text-ui-9 uppercase tracking-[0.1em] text-tea-text-dim`}>{rateUnit}</span>}
+        {(showCurrency || rateUnit) && (
+          <span className={rateUnit ? `flex justify-end ${totalCol}` : 'ml-auto'}>{showCurrency && <ShopCurrencyPicker />}</span>
+        )}
       </div>}
       {/* Said once, where it is true. Adding the same tea again puts
           the weight onto the line already there rather than starting a
@@ -308,27 +315,21 @@ export function AmountCellList({
               )
             )}
           </span>
-          {/* Two columns of numbers, each starting on its own left
-              edge, because a column of prices is read down and a ragged
-              left edge is read one figure at a time. Fixed widths are
-              what make the edge, and they hold now that the currency is
-              named once above rather than repeated on every figure:
-              "1295k" fits where "IDR 1295k" never did. */}
+          {/* Two columns of numbers read down like a menu's: every figure ends
+              on its column's right edge, under a head that names the unit once
+              (Adrian, 2026-12-23). */}
           {cell.rate && (
-            <span className={`shrink-0 text-left ${isRail ? 'w-[62px]' : 'w-[68px]'}`}>
+            <span className={rateCol}>
               <span
                 className={`block whitespace-nowrap ${priceType} ${cell.active ? 'text-tea-text' : 'text-tea-text-dim'}`}
               >
                 {cell.rate.value}
               </span>
-              <span className="mt-px block whitespace-nowrap font-sans text-ui-9 uppercase tracking-[0.14em] text-tea-text-dim/70">
-                {cell.rate.unit}
-              </span>
             </span>
           )}
           <span
             data-testid={`amount-total-${cell.key}`}
-            className={`shrink-0 whitespace-nowrap text-left ${priceType} ${isRail ? 'w-[58px]' : 'w-[64px]'} ${cell.active ? 'text-tea-text' : 'text-tea-text-sec'}`}
+            className={`${totalCol} whitespace-nowrap ${priceType} ${cell.active ? 'text-tea-text' : 'text-tea-text-sec'}`}
           >
             {cell.sub || '\u203A'}
           </span>

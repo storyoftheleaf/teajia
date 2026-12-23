@@ -1,9 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { pageTitleFor, useRememberTitleWhenDrawn, sectionWord } from '../../lib/pageTitles';
 import { TeaPageOutline } from './TeaPageOutline';
 import { ShimmerBar } from './ShimmerBar';
+import { PageTop } from './PageTop';
 
 interface SectionSkeletonProps {
   variant?: 'grid' | 'list' | 'hero' | 'magazine' | 'page' | 'tea' | 'article';
@@ -38,14 +38,13 @@ const PageShape: React.FC<{ variant: 'page' | 'article'; title?: string | null }
   const section = sectionWord(path);
   const eyebrow = section && section !== title ? section : null;
   return (
-    <div data-page-outline="" className="h-full w-full min-h-[45vh] px-4 pt-8 md:px-6 lg:px-10 max-w-3xl" role="status" aria-busy="true" aria-label={title ? `Opening ${title}` : 'Loading'}>
+    <div data-page-outline="" className="page-column h-full min-h-[45vh]" role="status" aria-busy="true" aria-label={title ? `Opening ${title}` : 'Loading'}>
       {variant === 'article' && <ShimmerBar className="outline-in w-full aspect-[4/3] md:aspect-[16/9] mb-8" />}
-      {eyebrow
-        ? <p className={`${TYPOGRAPHY_CLASSES.label} text-tea-text-sec mb-3`}>{eyebrow}</p>
-        : <ShimmerBar className="outline-in h-2 w-24 mb-4" />}
-      {title
-        ? <h1 className={`${TYPOGRAPHY_CLASSES.h1} mb-5`}>{title}</h1>
-        : <ShimmerBar className="outline-in h-8 w-3/5 mb-5" />}
+      <PageTop
+        className="!mb-5"
+        label={eyebrow ?? <ShimmerBar className="outline-in h-2 w-24" />}
+        title={title ?? <ShimmerBar className="outline-in h-8 w-3/5" />}
+      />
       <div className="outline-in">
         <ShimmerBar className="h-4 w-4/5 mb-10" />
         <OutlineParagraph />

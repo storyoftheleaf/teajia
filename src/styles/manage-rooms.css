@@ -1838,7 +1838,7 @@
 
 .purchase-tracking-button { flex-shrink:0; }
 
-.purchase-tracking-filters { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:0 12px 10px; padding:4px; border:1px solid var(--tea-border); border-radius:5px; background:var(--tea-surface); }
+.purchase-tracking-filters { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:0 12px 10px; border-bottom:1px solid var(--tea-keyline); }
 
 .purchase-tracking-tabs { display:flex; flex-wrap:wrap; align-items:center; gap:16px; flex:1; }
 
@@ -1850,9 +1850,9 @@
 
 .purchase-tracking-supplier { min-width:0; }
 
-.purchase-tracking-supplier select { min-height:36px; max-width:220px; padding:0 24px 0 8px; background:transparent; border:1px solid var(--tea-keyline); border-radius:0; color:var(--tea-text-sec); }
+.purchase-tracking-supplier select { min-height:36px; max-width:220px; padding:0 24px 0 8px; background:transparent; border:0; border-radius:0; color:var(--tea-text-sec); }
 
-.purchase-tracking-notice { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px; padding:12px; border:1px solid var(--tea-border); border-radius:5px; background:var(--tea-surface); }
+.purchase-tracking-notice { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:12px; padding-block:12px; }
 
 .purchase-tracking-list { display:grid; gap:8px; margin-inline:12px; }
 

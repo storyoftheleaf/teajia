@@ -1,3 +1,4 @@
+import { PageTop } from '../../components/shared/PageTop';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ShippingRoutesSection } from '../components/settings/ShippingRoutesSection';
 import { DriveLine } from '../../components/curate/DriveLine';
@@ -161,18 +162,16 @@ export const AccountSettingsView: React.FC<AccountSettingsViewProps> = ({ embedd
 
   return (
     <div className="h-full overflow-y-auto">
-    <div className="px-4 md:px-6 pt-6 pb-nav-gap max-w-3xl xl:max-w-6xl mx-auto">
+    <div className="px-4 md:px-6 pb-nav-gap max-w-3xl xl:max-w-6xl mx-auto">
       {!embedded && (
-        <div className="mb-8">
-          <h1 className={`${TYPOGRAPHY_CLASSES.h2} text-tea-text`}>
-            Settings
-          </h1>
-          <p className="label-caps text-tea-text-dim mt-1">
-            {account.name}
-          </p>
-          {/* The shop's other settings screens; Members is a tab above on a wide window. Agents, rates and platform had
-              no door in the Manage column; each link follows its route's gate. */}
-          <nav aria-label="More settings" className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-ui-13">
+        /* The shop's other settings screens; Members is a tab above on a wide window. Agents, rates and platform had
+           no door in the Manage column; each link follows its route's gate. */
+        <PageTop
+          room
+          title="Settings"
+          line={account.name}
+          aside={
+          <nav aria-label="More settings" className="flex flex-wrap gap-x-5 gap-y-2 text-ui-13">
             {[
               { to: '/admin/access', label: 'Members', show: true, tab: true },
               { to: '/admin/mcp-tokens', label: 'Agents', show: true },
@@ -188,7 +187,8 @@ export const AccountSettingsView: React.FC<AccountSettingsViewProps> = ({ embedd
               </Link>
             ))}
           </nav>
-        </div>
+          }
+        />
       )}
 
       {/* On a wide screen the shop's own settings stand on the left and the
@@ -249,7 +249,7 @@ export const AccountSettingsView: React.FC<AccountSettingsViewProps> = ({ embedd
           {saveMsg && <p role="status" className={`${TYPOGRAPHY_CLASSES.bodyLight} text-tea-text`}>{saveMsg}</p>}
         </div>}
         {/* Read-only section */}
-        <div className="bg-tea-surface rounded-xl border border-tea-border p-5 space-y-4">
+        <div className="room-group space-y-4">
           <h2 className="label-caps text-tea-text-dim">
             System
           </h2>
@@ -264,7 +264,7 @@ export const AccountSettingsView: React.FC<AccountSettingsViewProps> = ({ embedd
         </div>
 
         {/* Editable profile */}
-        <div className="bg-tea-surface rounded-xl border border-tea-border p-5 space-y-3">
+        <div className="room-group space-y-3">
           <h2 className="label-caps text-tea-text-dim">
             Profile
           </h2>
@@ -325,7 +325,7 @@ export const AccountSettingsView: React.FC<AccountSettingsViewProps> = ({ embedd
         </div>
 
         {/* Commerce */}
-        <div className="bg-tea-surface rounded-xl border border-tea-border p-5 space-y-3">
+        <div className="room-group space-y-3">
           <h2 className="label-caps text-tea-text-dim">
             Commerce
           </h2>
@@ -384,7 +384,7 @@ export const AccountSettingsView: React.FC<AccountSettingsViewProps> = ({ embedd
 
       <div className="min-w-0 xl:[&>*:first-child]:mt-0">
       {/* Where Curate photos are copied (the Curate and Waiting plan, slice 5). */}
-      <section aria-labelledby="curate-photos-heading" className="mt-6 bg-tea-surface rounded-xl border border-tea-border p-5 space-y-3">
+      <section aria-labelledby="curate-photos-heading" className="mt-6 room-group space-y-3">
         <h2 id="curate-photos-heading" className="label-caps text-tea-text-dim">Curate photos</h2>
         <DriveLine />
       </section>
@@ -562,7 +562,7 @@ const LaunchReadinessPanel: React.FC<{
   const nextStage = stages.find(item => !item.done);
 
   return (
-    <section className="mb-6 bg-tea-surface border border-tea-border rounded-xl p-5 space-y-6">
+    <section className="mb-6 room-group space-y-6">
       <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
         <div className="min-w-0">
           <h2 className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text`}>Launch center</h2>
@@ -591,7 +591,7 @@ const LaunchReadinessPanel: React.FC<{
       )}
 
       {nextStage && (
-        <div className="bg-tea-bg border border-tea-border rounded-md p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="label-caps text-tea-text-dim mb-1">Next useful step</p>
             <p className="text-ui-15 text-tea-text font-display">{nextStage.label}</p>
@@ -765,7 +765,7 @@ const IntegrationsSection: React.FC<{
   };
 
   return (
-    <div className="bg-tea-surface rounded-xl border border-tea-border p-5 space-y-3">
+    <div className="room-group space-y-3">
       <div>
         <h3 className="h3 text-tea-text">
           OpenAI API Key
@@ -910,8 +910,8 @@ const TransferOwnershipSection: React.FC<{
   };
 
   return (
-    <div className="bg-tea-surface rounded-xl border border-tea-border overflow-hidden">
-      <div className="px-5 py-4 flex items-start gap-4">
+    <div className="room-group">
+      <div className="flex items-start gap-4">
         <AlertTriangle size={16} className="text-tea-error mt-0.5 shrink-0" />
         <div className="flex-1 min-w-0">
           <p className="h3 text-tea-text">Transfer ownership</p>
@@ -1083,7 +1083,7 @@ interface OrderContactsSectionProps {
 export const OrderContactsSection: React.FC<OrderContactsSectionProps> = ({
   whatsappNumber, email, onWhatsAppChange, onEmailChange, disabled,
 }) => (
-  <section id="order-contacts" aria-labelledby="order-contacts-heading" className="scroll-mt-6 bg-tea-surface rounded-xl border border-tea-border p-5 space-y-4">
+  <section id="order-contacts" aria-labelledby="order-contacts-heading" className="scroll-mt-6 room-group space-y-4">
     <div>
       <h2 id="order-contacts-heading" className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text`}>Order contacts</h2>
       <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-2 text-tea-text-sec`}>

@@ -1,3 +1,4 @@
+import { PageTop } from '../components/shared/PageTop';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
@@ -48,16 +49,12 @@ const SECTIONS: Array<{ title: string; body: string[] }> = [
 /** What the site keeps about people, in plain words. Linked from Google's sign-in screen. */
 export default function PrivacyPage() {
   return (
-    <div className="animate-[fadeIn_0.6s_ease-out] max-w-3xl mx-auto px-4 md:px-6 pt-12 pb-24 pb-nav-gap-lg">
+    <div className="animate-[fadeIn_0.6s_ease-out] page-column pb-nav-gap-lg">
       <Helmet>
         <title>Privacy · Teajia</title>
         <meta name="description" content="What Teajia keeps about you, why, who helps run it, and how to have it changed or removed." />
       </Helmet>
-      <header className="mb-12 text-center">
-        <p className="label-caps mb-3">Privacy</p>
-        <h1 className="h1 mb-4">What we keep, and why</h1>
-        <p className="subtitle">Updated 8 October 2026</p>
-      </header>
+      <PageTop label="Privacy" title="What we keep, and why" line="Updated 8 October 2026" />
       <div className="space-y-12">
         {SECTIONS.map((s) => (
           <section key={s.title} className="space-y-4 [&>p]:max-w-[68ch] border-t border-tea-border pt-8">

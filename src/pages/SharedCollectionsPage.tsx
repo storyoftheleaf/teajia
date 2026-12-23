@@ -1,5 +1,5 @@
+import { PageTop } from '../components/shared/PageTop';
 import { WhatThereIs, tableDoors } from '../components/teaTable/WhatThereIs';
-import { PageBack } from '../components/shared/PageBack';
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -53,14 +53,13 @@ export function SharedCollectionsSection({ embedded = false }: { embedded?: bool
       {embedded ? (
         <h2 className="font-display text-ui-20 text-tea-text mb-4">Shared with you</h2>
       ) : (
-        <>
-          <h1 className="font-display text-3xl text-tea-text mb-1">Collections</h1>
-          {!needsSignIn && !isError && !showEmpty && (
-            <p className="font-body italic text-ui-14 text-tea-text-dim mb-8">
-              {showCount ? `${rows.length} ${rows.length === 1 ? 'collection' : 'collections'} shared with you` : 'Loading…'}
-            </p>
-          )}
-        </>
+        <PageTop
+          back
+          title="Collections"
+          line={!needsSignIn && !isError && !showEmpty
+            ? showCount ? `${rows.length} ${rows.length === 1 ? 'collection' : 'collections'} shared with you` : 'Loading…'
+            : undefined}
+        />
       )}
 
       {needsSignIn ? (
@@ -151,10 +150,8 @@ export function SharedCollectionsSection({ embedded = false }: { embedded?: bool
 }
 
 export default function SharedCollectionsPage() {
-  const navigate = useNavigate();
   return (
-    <div className="max-w-sm mx-auto pt-6 pb-nav-gap px-4">
-      <PageBack className="mb-4" />
+    <div className="page-column pb-nav-gap">
       <SharedCollectionsSection />
     </div>
   );

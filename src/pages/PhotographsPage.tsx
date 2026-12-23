@@ -1,3 +1,4 @@
+import { PageTop } from '../components/shared/PageTop';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 
@@ -33,15 +34,12 @@ export const PHOTOGRAPH_SECTIONS: Array<{ title: string; body: string[] }> = [
 /** The short page the photograph notice in the tasting links to. Not in any menu. */
 export default function PhotographsPage() {
   return (
-    <div className="animate-[fadeIn_0.6s_ease-out] max-w-3xl mx-auto px-4 md:px-6 pt-12 pb-24 pb-nav-gap-lg">
+    <div className="animate-[fadeIn_0.6s_ease-out] page-column pb-nav-gap-lg">
       <Helmet>
         <title>How we use photographs · Teajia</title>
         <meta name="description" content="How Teajia uses the photographs you add to a tasting, how to remove one, and how to ask for one to be taken down." />
       </Helmet>
-      <header className="mb-12 text-center">
-        <p className="label-caps mb-3">Photographs</p>
-        <h1 className="h1 mb-4">How we use photographs</h1>
-      </header>
+      <PageTop label="Photographs" title="How we use photographs" />
       <div className="space-y-12">
         {PHOTOGRAPH_SECTIONS.map((s) => (
           <section key={s.title} className="space-y-4 border-t border-tea-border pt-8">

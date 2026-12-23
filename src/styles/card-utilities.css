@@ -6478,8 +6478,8 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
   border: var(--border-w) solid rgb(var(--tea-gold-rgb) / 0.14);
 }
 .order-ledger__name { margin: 0 0 var(--space-3); font-family: var(--font-display); font-size: var(--fs-ui-22); line-height: 1.2; color: var(--tea-text); }
-.order-ledger [role="group"][aria-label="Amount"] { padding: 0; border-color: var(--tea-keyline); }
-.order-ledger [role="group"][aria-label="Amount"] > div:first-child { padding-inline: 0; }
+.order-ledger [role="group"][aria-label="Amount"] { margin-inline: calc(-1 * var(--space-3)); padding: 0; border-color: var(--tea-keyline); }
+.order-ledger [role="group"][aria-label="Amount"] > :is(div, p, button) { padding-inline: var(--space-3); }
 .order-ledger [role="group"][aria-label="Amount"] > button { padding-block: var(--space-3); }
 .order-ledger__foot { display: flex; align-items: center; gap: var(--space-2); padding-block: var(--space-4) var(--space-3); }
 .order-ledger__total { display: grid; margin: 0 auto 0 0; }
@@ -7569,7 +7569,6 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
   :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button > span:nth-child(2) > span:first-child {
     font-family: var(--font-sans); font-size: var(--fs-ui-12); color: var(--tea-text-sec); font-variant-numeric: lining-nums tabular-nums;
   }
-  :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button > span:nth-child(2) > span + span { display: none; }
   :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button > span:last-child { inline-size: auto; text-align: end; }
   :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button[data-active='true'] > span:first-child > span,
   :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button[data-active='true'] > span:nth-child(2) > span:first-child,
@@ -7633,6 +7632,40 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 /* Inside a bled page the edges are already reached, so a bled part within
    it (the page header) stays put. */
 .page-bleed > * { --main-pad-x: 0px; }
+
+/* ── The one top of a page (PageTop.tsx, Adrian 2026-12-23) ─────────────────
+   One column, one start, one order: Back or a small label, the title, a line,
+   the tabs over a hairline. The lead row holds its height when it is empty,
+   so titles stand in the same place on every page. */
+.page-column {
+  --column-pad: max(0px, var(--space-4) - var(--main-pad-x, 0px)); /* main may already hold the page off the edge */
+  inline-size: 100%; max-inline-size: calc(45rem + 2 * var(--column-pad)); margin-inline: auto; padding-inline: var(--column-pad);
+}
+@media (min-width: 768px) { .page-column { --column-pad: max(0px, var(--space-6) - var(--main-pad-x, 0px)); } }
+.page-top { padding-block-start: var(--space-6); margin-block-end: var(--space-8); }
+.page-top__lead { display: flex; align-items: center; min-block-size: var(--tap-min); }
+.page-top__lead .label-caps { color: var(--tea-gold); }
+.page-top__title { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-block-start: var(--space-2); }
+.page-top__words { flex: 1 1 9rem; min-inline-size: 0; }
+.page-top__words > h1 { text-wrap: balance; }
+.page-top__line {
+  text-wrap: pretty;
+  margin: var(--space-3) 0 0; max-inline-size: 60ch;
+  font-family: var(--font-body); font-size: var(--fs-body); line-height: 1.55; color: var(--tea-text-sec);
+}
+.page-top__tabs { margin-block-start: var(--space-4); border-block-end: var(--border-w) solid var(--tea-keyline); }
+.page-top--room { padding-block-start: var(--space-4); margin-block-end: var(--space-4); }
+.page-top--room .page-top__lead[data-empty] { display: none; }
+.page-top--room .page-top__title { align-items: flex-start; margin: 0; }
+.page-top--room .page-top__words > h1 { padding-block: var(--space-1); }
+.page-top--room .page-top__aside { display: flex; align-items: center; min-block-size: var(--tap-min); }
+.page-top--room .page-top__line { margin-block-start: 0; font-size: var(--fs-small); }
+.page-top--room .page-top__tabs { margin-block-start: var(--space-2); }
+/* A group of settings or figures in Manage: a line over it, never a filled box. */
+.room-group { border-block-start: var(--border-w) solid var(--tea-keyline); padding-block: var(--space-6) var(--space-2); }
+.room-list { border-block: var(--border-w) solid var(--tea-keyline); }
+@media (max-width: 767px) { .page-top__lead[data-empty] { min-block-size: 0; } }
+@media (min-width: 1024px) { .page-top:not(.page-top--room) { padding-block-start: var(--space-8); margin-block-end: calc(var(--space-6) + var(--space-4)); } }
 
 .tea-notes__guests > :has([data-framed-byline]) { inline-size: 100%; }
 [data-framed-byline] {

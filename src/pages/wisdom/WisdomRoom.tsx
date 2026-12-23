@@ -1,6 +1,5 @@
 import React from 'react';
 import { Outlet } from 'react-router-dom';
-import { ReadShelves } from '../../components/shared/ReadShelves';
 import { ACCENTS, ImmersiveRoot, ReadRoomBar, useImmersiveChrome, useReadingProgress } from '../read/immersive';
 
 /**
@@ -14,9 +13,8 @@ const WisdomRoom: React.FC = () => {
   const progress = useReadingProgress();
   return (
     <ImmersiveRoot>
-      <ReadRoomBar room="Wisdom" progress={progress} />
+      <ReadRoomBar here="wisdom" progress={progress} />
       <div style={{ position: 'relative', zIndex: 1 }}>
-        <ReadShelves here="wisdom" />
         {/* The room's gutter, the same as Stories' and Lessons' columns. */}
         <div style={{ padding: '0 clamp(24px,5vw,56px)' }}>
           <Outlet />

@@ -126,7 +126,7 @@
   --fs-carousel-colophon-credit: 34px;
   /* The tea space bands (src/components/teaSpace/): Open a tea space and the
      three ways in beside it. */
-  --fs-band-title: clamp(54px, 10vw, 124px);    /* the title set over the cover */
+  --fs-band-title: clamp(48px, 6.2vw, 88px);     /* the title set over the cover */
   --fs-band-lede: clamp(19px, 2.4vw, 27px);     /* the italic line under it */
   --fs-band-heading: clamp(30px, 3.4vw, 44px);  /* a band's own heading */
   --fs-band-numeral: clamp(60px, 7.4vw, 100px); /* a step's italic numeral */

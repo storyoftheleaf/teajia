@@ -16,7 +16,7 @@ test.beforeEach(async ({ page }) => {
 
 test('People tabs step back and forward with the browser and the Back row', async ({ page }) => {
   await page.goto('/admin/people?tab=customers');
-  const tabs = page.locator('nav').filter({ hasText: /Suppliers/i }).last();
+  const tabs = page.getByRole('group', { name: 'People' });
   // First page of the visit: nothing to go back to, so no Back row.
   await expect(page.getByRole('button', { name: 'Back', exact: true })).toHaveCount(0);
 

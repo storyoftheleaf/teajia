@@ -13,7 +13,6 @@
  * placeholder cards), gated by real login, never a demo toggle.
  */
 import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
-import { ReadShelves } from '../../components/shared/ReadShelves';
 import { EmblemLoader } from '../../components/shared/EmblemLoader';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -22,7 +21,7 @@ import { api } from '../../lib/api';
 import { hostArticlesOpen } from '../../lib/hostArticles';
 import { OFFER_A_PIECE_PATH } from '../start/startWays';
 import {
-  C, F, ImmersiveRoot, ReadRoomBar, ReadRoomMasthead, ProgressTrack,
+  C, F, ImmersiveRoot, ReadRoomBar, ReadRoomMasthead, ROOM_WIDTH, ProgressTrack,
   useReadingProgress, useImmersiveChrome, useReveals,
   ACCENTS,
 } from './immersive';
@@ -361,12 +360,10 @@ const ReadIndex: React.FC = () => {
       <style>{ROOM_RESPONSIVE_STYLE}</style>
 
       {/* NAV, index variant: no back arrow, no owner toggle */}
-      <ReadRoomBar room={ROOM.room} progress={progress} />
+      <ReadRoomBar here="stories" progress={progress} />
       {!ready && checking && <EmblemLoader className="fixed inset-0 z-popover pointer-events-none" />}
 
       <article style={{ position: 'relative', zIndex: 1 }}>
-
-        <ReadShelves here="stories" />
 
         {/* MASTHEAD */}
         <ReadRoomMasthead
@@ -472,7 +469,7 @@ const ReadIndex: React.FC = () => {
         {/* TEMPLATES ROOM, owner only, real login gate */}
         {isAdmin && (
           <section style={{ position: 'relative', borderTop: '1px dashed rgb(var(--tj-read-gold-rgb) / 0.4)', background: 'var(--tj-read-bg)', backgroundImage: 'linear-gradient(rgb(var(--tj-read-gold-rgb) / 0.04) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--tj-read-gold-rgb) / 0.04) 1px, transparent 1px)', backgroundSize: '26px 26px' }}>
-            <div style={{ maxWidth: 1240, margin: '0 auto', padding: 'clamp(40px,6vw,72px) clamp(24px,5vw,56px) clamp(48px,7vw,88px)' }}>
+            <div style={{ maxWidth: ROOM_WIDTH, margin: '0 auto', padding: 'clamp(40px,6vw,72px) clamp(24px,5vw,56px) clamp(48px,7vw,88px)' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 8 }}>
                 <span style={{ fontFamily: F.mono, fontSize: 11, letterSpacing: '0.26em', textTransform: 'uppercase', color: C.gold }}>Owner only · Unpublished</span>
                 <span style={{ flex: 1, borderTop: '1px dashed rgb(var(--tj-read-gold-rgb) / 0.3)' }} />

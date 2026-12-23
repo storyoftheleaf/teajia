@@ -1,5 +1,5 @@
+import { PageTop } from '../components/shared/PageTop';
 import { WhatThereIs, tableDoors } from '../components/teaTable/WhatThereIs';
-import { PageBack } from '../components/shared/PageBack';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { api, hasToken } from '../lib/api';
@@ -89,9 +89,8 @@ export default function YourSitsPage() {
 
   return (
     <div className="page-bleed min-h-screen bg-tea-bg">
-      <div className="max-w-3xl mx-auto px-4 md:px-6 pt-6 pb-nav-gap">
-        <PageBack />
-        <h1 className={`${TYPOGRAPHY_CLASSES.h1} mt-4`}>Your tables</h1>
+      <div className="page-column pb-nav-gap">
+        <PageTop back title="Your tables" className="!mb-0" />
 
         {seats.isError && <LoadFailed className="mt-6" sentence="We could not open your tables just now." onRetry={() => void seats.refetch()} />}
         {past.length > 0 && (

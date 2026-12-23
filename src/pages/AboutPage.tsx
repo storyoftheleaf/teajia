@@ -1,3 +1,4 @@
+import { PageTop } from '../components/shared/PageTop';
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
@@ -40,16 +41,12 @@ function AboutContent() {
     { title: 'Find a tea', line: 'Teas and teaware, found by hand and shared from the shelf.', to: '/shop' },
   ];
   return (
-    <div className="animate-[fadeIn_0.6s_ease-out] max-w-3xl mx-auto px-4 md:px-6 pt-12 pb-24 pb-nav-gap-lg">
+    <div className="animate-[fadeIn_0.6s_ease-out] page-column pb-nav-gap-lg">
       <Helmet>
         <title>About · Teajia</title>
         <meta name="description" content="A space for people who love tea to learn deeper, share what they find, and stay connected wherever they are." />
       </Helmet>
-      <header className="mb-12 md:mb-16 text-center">
-        <p className="label-caps mb-3">About Teajia</p>
-        <h1 className="h1 mb-4">Connected over tea, wherever you are.</h1>
-        <p className="subtitle">A space for people who love tea to learn deeper and share what they find.</p>
-      </header>
+      <PageTop label="About Teajia" title="Connected over tea, wherever you are." line="A space for people who love tea to learn deeper and share what they find." />
 
       <div className="relative aspect-[3/2] md:aspect-[16/7] bg-tea-elevated rounded-xl mb-12 md:mb-16 overflow-hidden border border-tea-border">
         <AboutPhoto name="hero" y={0.6} />

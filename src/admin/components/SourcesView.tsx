@@ -1246,7 +1246,7 @@ export const SourcesView = () => {
 
         {/* MOBILE CARDS, canonical list rows §8 + identity-card-in-miniature §19 */}
         <div className={`md:hidden pb-nav-gap ${layout === 'faces' ? 'hidden' : ''}`}>
-          <ul className="divide-y divide-tea-border bg-tea-surface border border-tea-border rounded-xl overflow-hidden mx-3 mt-3">
+          <ul className="room-list divide-y divide-tea-border mx-4 mt-3">
             {processedSources.map((source) => {
               const isExpanded = expandedCardId === source.id;
               const status = sourceStatus(source);
@@ -1375,14 +1375,14 @@ export const SourcesView = () => {
           </ul>
 
           {processedSources.length === 0 && (
-            <div className="bg-tea-surface border border-tea-border rounded-xl mx-3 mt-3 text-center py-16 text-ui-13 text-tea-text-sec font-serif italic">
+            <div className="mx-4 mt-3 text-center py-16 text-ui-13 text-tea-text-sec font-serif italic">
               {searchQuery ? 'No sources match your search.' : 'No sources yet. Add your first vendor.'}
             </div>
           )}
         </div>
 
         {/* DESKTOP TABLE */}
-        <div className={`w-full max-w-7xl mx-auto bg-tea-surface min-h-full hidden ${layout === 'faces' ? '' : 'md:block'}`}>
+        <div className={`w-full max-w-7xl mx-auto min-h-full lg:px-7 hidden ${layout === 'faces' ? '' : 'md:block'}`}>
 
           {/* --- GROUPED VIEW --- */}
           {groupedSources ? (

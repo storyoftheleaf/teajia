@@ -1,3 +1,5 @@
+import { PageTop } from '../../components/shared/PageTop';
+import { CapsTabs } from '../../components/shared/CapsTabs';
 import React, { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -36,11 +38,9 @@ export const CollectionsView: React.FC = () => {
   // A step in history, in the address (CLAUDE.md, "Back and forward").
   const [modeParam, stepMode] = useStepParam('list', 'mine');
   const mode: ListMode = (['mine', 'inbound'] as const).includes(modeParam as ListMode) ? modeParam as ListMode : 'mine';
-  const setMode = (next: ListMode) => stepMode(next);
   // A step in history, in the address (CLAUDE.md, "Back and forward").
   const [tabParam, stepTab] = useStepParam('tab', 'all');
   const tab: TabFilter = (['all', 'draft', 'active', 'archived'] as const).includes(tabParam as TabFilter) ? tabParam as TabFilter : 'all';
-  const setTab = (next: TabFilter) => stepTab(next);
   // Auto-open the create form when arriving via "Send a Collection" (?new=1),
   // so the profile-panel entry lands straight in the build flow, not the list.
   const [creating, setCreating] = useState(() => searchParams.get('new') === '1');
@@ -86,14 +86,6 @@ export const CollectionsView: React.FC = () => {
     }
   };
 
-  const subtitleCount = mode === 'inbound'
-    ? inbound.length
-    : (tab === 'all' ? collections.length : filtered.length);
-  const subtitleScope = mode === 'inbound'
-    ? 'INBOUND'
-    : (tab === 'all' ? 'ALL' : tab.toUpperCase());
-  const subtitle = `${subtitleScope} · ${subtitleCount} COLLECTION${subtitleCount === 1 ? '' : 'S'}`;
-
   const handleRefresh = () => {
     if (mode === 'mine') refetch();
     else inboundQuery.refetch();
@@ -102,18 +94,17 @@ export const CollectionsView: React.FC = () => {
 
   return (
     <div className="h-full flex flex-col overflow-hidden bg-tea-bg">
-      {/* Page chrome, narrow */}
-      <div className="max-w-3xl mx-auto w-full px-4 md:px-6 pt-6 md:pt-8 pb-4 flex-shrink-0">
-        <div className="flex items-start justify-between gap-4 flex-wrap">
-          <div className="min-w-0">
-            <h1 className="h2">Collections</h1>
-            <p className="label-caps text-tea-text-dim mt-1">{subtitle}</p>
-          </div>
-          <div className="flex items-center gap-2 shrink-0">
+      <div className="mx-auto w-full max-w-3xl flex-shrink-0 px-4 md:px-6">
+        {/* One row of tabs: this shop's own by where they stand, then what other shops sent. */}
+        <PageTop
+          room
+          className="!mb-0"
+          title="Collections"
+          aside={<div className="flex items-center gap-2">
             <button
               onClick={handleRefresh}
               disabled={refreshSpinning}
-              className="tap-target p-1.5 text-tea-text-dim hover:text-tea-text-sec transition-colors disabled:opacity-50"
+              className="tap-target p-1.5 text-tea-text-dim hover:text-tea-text-sec transition-colors disabled:opacity-50 max-md:order-last"
               title="Refresh"
             >
               <RefreshCw size={14} className={refreshSpinning ? 'animate-spin' : ''} />
@@ -126,70 +117,18 @@ export const CollectionsView: React.FC = () => {
                 <Plus size={13} /> New Collection
               </button>
             )}
-          </div>
-        </div>
+          </div>}
+          tabs={<CapsTabs
+            ariaLabel="Collections"
+            tabs={[
+              ...TABS.map(t => ({ ...t, count: (t.id === 'all' ? collections.length : collections.filter(c => c.status === t.id).length) || undefined })),
+              { id: 'inbound' as const, label: 'Inbound', count: unreadCount > 0 ? <>{inbound.length} <span className="text-tea-gold">{unreadCount} new</span></> : inbound.length || undefined },
+            ]}
+            active={mode === 'inbound' ? 'inbound' : tab}
+            onChange={id => id === 'inbound' ? stepMode('inbound', { only: true }) : stepTab(id === 'all' ? null : id, { only: true })}
+          />}
+        />
       </div>
-
-      {/* Mine vs Inbound, underline tabs §6 */}
-      <div className="max-w-3xl mx-auto w-full px-4 md:px-6 flex-shrink-0">
-        <div className="flex items-center gap-6 border-b border-tea-border flex-wrap">
-          <button
-            onClick={() => setMode('mine')}
-            className={`whitespace-nowrap py-2.5 text-ui-12 uppercase tracking-caps font-sans border-b transition-colors inline-flex items-center gap-1.5 ${
-              mode === 'mine'
-                ? 'text-tea-text border-tea-gold'
-                : 'text-tea-text-sec hover:text-tea-text border-transparent'
-            }`}
-          >
-            <BookOpen size={12} /> Mine
-            <span className="text-tea-text-dim normal-case tracking-normal">({collections.length})</span>
-          </button>
-          <button
-            onClick={() => setMode('inbound')}
-            className={`whitespace-nowrap py-2.5 text-ui-12 uppercase tracking-caps font-sans border-b transition-colors inline-flex items-center gap-1.5 ${
-              mode === 'inbound'
-                ? 'text-tea-text border-tea-gold'
-                : 'text-tea-text-sec hover:text-tea-text border-transparent'
-            }`}
-          >
-            <Inbox size={12} /> Inbound
-            <span className="text-tea-text-dim normal-case tracking-normal">({inbound.length})</span>
-            {unreadCount > 0 && (
-              <span className="ml-0.5 inline-flex items-center justify-center min-w-[16px] h-[16px] px-1 rounded-full solid-mark text-ui-9 font-semibold tabular-nums normal-case tracking-normal">
-                {unreadCount}
-              </span>
-            )}
-          </button>
-        </div>
-      </div>
-
-      {/* Status filter, only for mine */}
-      {mode === 'mine' && (
-        <div className="max-w-3xl mx-auto w-full px-4 md:px-6 flex-shrink-0 mt-3">
-          <div className="flex items-center gap-6 border-b border-tea-border flex-wrap">
-            {TABS.map(t => {
-              const count = t.id === 'all'
-                ? collections.length
-                : collections.filter(c => c.status === t.id).length;
-              const isActive = tab === t.id;
-              return (
-                <button
-                  key={t.id}
-                  onClick={() => setTab(t.id)}
-                  className={`whitespace-nowrap py-2.5 text-ui-12 uppercase tracking-caps font-sans border-b transition-colors ${
-                    isActive
-                      ? 'text-tea-text border-tea-gold'
-                      : 'text-tea-text-sec hover:text-tea-text border-transparent'
-                  }`}
-                >
-                  {t.label}
-                  <span className="ml-1.5 text-tea-text-dim normal-case tracking-normal">({count})</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      )}
 
       <div className="flex-1 overflow-y-auto pb-nav-gap-lg">
         <div className="max-w-3xl mx-auto w-full px-4 md:px-6 py-6">
@@ -209,7 +148,7 @@ export const CollectionsView: React.FC = () => {
                 </button>
               </div>
             ) : inbound.length === 0 ? (
-              <div className="bg-tea-surface border border-tea-border rounded-xl">
+              <div>
                 <div className="flex flex-col items-center justify-center py-16 px-6 gap-4 text-center">
                   <Inbox size={32} strokeWidth={1.25} className="text-tea-text-dim" />
                   <div>
@@ -221,7 +160,7 @@ export const CollectionsView: React.FC = () => {
                 </div>
               </div>
             ) : (
-              <ul className="divide-y divide-tea-border bg-tea-surface border border-tea-border rounded-xl overflow-hidden">
+              <ul className="divide-y divide-tea-border room-list">
                 {inbound.map(row => (
                   <li key={row.publication_id}>
                     <button
@@ -271,7 +210,7 @@ export const CollectionsView: React.FC = () => {
               </button>
             </div>
           ) : filtered.length === 0 ? (
-            <div className="bg-tea-surface border border-tea-border rounded-xl">
+            <div>
               <div className="flex flex-col items-center justify-center py-16 px-6 gap-4 text-center">
                 <BookOpen size={32} strokeWidth={1.25} className="text-tea-text-dim" />
                 <div>
@@ -295,7 +234,7 @@ export const CollectionsView: React.FC = () => {
               </div>
             </div>
           ) : (
-            <ul className="divide-y divide-tea-border bg-tea-surface border border-tea-border rounded-xl overflow-hidden">
+            <ul className="divide-y divide-tea-border room-list">
               {filtered.map(c => {
                 const variant = statusVariant(c.status);
                 const metaParts: string[] = [];

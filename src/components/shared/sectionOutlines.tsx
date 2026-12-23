@@ -1,3 +1,4 @@
+import { PageTop } from './PageTop';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
@@ -5,7 +6,6 @@ import { LogoEmblem } from '../Logos/LogoEmblem';
 import { PhotoCard } from './PhotoCard';
 import { ShimmerBar } from './ShimmerBar';
 import { ArticleOutline } from './SectionSkeleton';
-import { ReadShelves } from './ReadShelves';
 import { BAR_WORDS } from '../navSections';
 import { CoverBand, TeaSpaceGround } from '../teaSpace/CoverBand';
 import {
@@ -143,9 +143,8 @@ export const ReadRoomOutline: React.FC<{ room: ReadRoomId }> = ({ room }) => {
     <Outline label={words.room} testId={`read-${room}`}>
       <ImmersiveRoot>
         <style>{readRoomCollapse('tj-room-outline', 'tj-rail-outline')}</style>
-        <ReadRoomBar room={words.room} progress={0} />
+        <ReadRoomBar here={room} progress={0} />
         <article style={{ position: 'relative', zIndex: 1 }}>
-          <ReadShelves here={room} />
           <ReadRoomMasthead
             eyebrow={<>{words.eyebrow} · <Shape className="inline-block h-2 w-16 align-middle" /></>}
             title={words.title}
@@ -202,11 +201,8 @@ export const TeaTablePieceOutline: React.FC = () => (
 export const TeaTableOutline: React.FC = () => (
   <Outline label={TEA_TABLE_FRONT.title} testId="tea-table">
     <TeaSpaceGround padNav>
-      <div className="mx-auto max-w-3xl px-4 pt-10 md:px-6 lg:pt-16">
-        <header>
-          <h1 className="font-display text-ui-48 leading-none text-tea-text">{TEA_TABLE_FRONT.title}</h1>
-          <p className={`${TYPOGRAPHY_CLASSES.body} mt-3 text-tea-text-sec`}>{TEA_TABLE_FRONT.line}</p>
-        </header>
+      <div className="page-column">
+        <PageTop title={TEA_TABLE_FRONT.title} line={TEA_TABLE_FRONT.line} />
         <TeaTablePieceOutline />
       </div>
     </TeaSpaceGround>
