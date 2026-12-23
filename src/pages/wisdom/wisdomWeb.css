@@ -1,0 +1,35 @@
+/* The Wisdom web's drawings (webDraw.ts), as in the pictures Adrian picked, 2026-12-23. */
+.wisdom-web { --web-ground: var(--tea-bg); }
+.wisdom-web svg { display: block; width: 100%; overflow: visible; }
+.wisdom-web svg text { font-family: var(--font-serif); fill: var(--tea-text); font-variant-numeric: lining-nums; }
+.wisdom-web svg .cap-t { font-family: var(--font-sans); font-size: calc(var(--fs-ui-10) * 0.875); letter-spacing: 0.14em; text-transform: uppercase; fill: var(--tea-text-dim); }
+.wisdom-web svg .sub-t { fill: var(--tea-text-sec); fill-opacity: 0.75; }
+.wisdom-web svg .gold-t, .wisdom-web svg .more-t { fill: var(--tea-gold); }
+.wisdom-web svg .tip-t { fill: var(--tea-gold); paint-order: stroke; stroke: var(--web-ground); stroke-width: 5px; }
+.wisdom-web .hit { fill: transparent; cursor: pointer; }
+.wisdom-web .hit:focus-visible { outline: 1px solid var(--tea-gold); }
+
+.wisdom-web .tie { fill: none; stroke: var(--tea-text); transition: opacity 0.2s; }
+.wisdom-web .t-sits { stroke-width: 1.1; stroke-opacity: 0.6; }
+.wisdom-web .t-kind .o { stroke-width: 4.4; stroke-opacity: 0.62; }
+.wisdom-web .t-kind .i { stroke: var(--web-ground); stroke-width: 2; stroke-opacity: 1; }
+.wisdom-web .t-found { stroke-width: 2; stroke-dasharray: 0.1 5.5; stroke-linecap: round; stroke-opacity: 0.85; }
+.wisdom-web .t-tastes { stroke-width: 0.85; stroke-dasharray: 5 4; stroke-opacity: 0.5; }
+.wisdom-web .tie.on { stroke: var(--tea-gold); stroke-opacity: 1; }
+.wisdom-web .tie.on .o { stroke: var(--tea-gold); stroke-opacity: 1; }
+.wisdom-web .tie.dim { opacity: 0.16; }
+.wisdom-web .lab { transition: opacity 0.2s; }
+.wisdom-web .lab.dim { opacity: 0.42; }
+.wisdom-web .lab.sel text { fill: var(--tea-gold); }
+.wisdom-web .hide-sits .t-sits, .wisdom-web .hide-kind .t-kind, .wisdom-web .hide-found .t-found, .wisdom-web .hide-tastes .t-tastes { display: none; }
+
+.wisdom-web .pill { fill: var(--tea-surface); stroke: var(--tea-gold); stroke-width: 1; }
+.wisdom-web .dot { fill: var(--tea-text); }
+.wisdom-web .node:hover text { fill: var(--tea-gold); }
+.wisdom-web .node:hover .dot { fill: var(--tea-gold); }
+
+.wisdom-web .wn { fill: var(--tea-text); }
+.wisdom-web .wn.ring { fill: var(--web-ground); stroke: var(--tea-text); stroke-width: 1.2; }
+.wisdom-web .wn.on { fill: var(--tea-gold); stroke: var(--tea-gold); fill-opacity: 1; }
+.wisdom-web .we { stroke: var(--tea-text); stroke-opacity: 0.14; stroke-width: 0.8; fill: none; }
+.wisdom-web .we.on { stroke: var(--tea-gold); stroke-opacity: 1; stroke-width: 1.4; }

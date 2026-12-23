@@ -5,6 +5,462 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "bingdao:known-for",
+    "pageId": "bingdao",
+    "sectionKey": "known-for",
+    "label": "The tea Bingdao is known for",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Raw pu’er sold as Bingdao, mainly Laozhai; reputation, not a lot",
+    "text": "Bingdao is known for raw pu’er from large leaf trees, the Mengku variety. Its reputation is for sweetness. Drinkers often call it rock sugar sweetness, a clean sweetness that stays in the throat, with a quick sweet return and a mouth that keeps watering. Bitterness and roughness are usually described as light.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Raw pu’er sold as Bingdao, mainly Laozhai; reputation, not a lot",
+        "text": "Bingdao is known for raw pu’er from large leaf trees, the Mengku variety. Its reputation is for sweetness. Drinkers often call it rock sugar sweetness, a clean sweetness that stays in the throat, with a quick sweet return and a mouth that keeps watering. Bitterness and roughness are usually described as light.",
+        "approvedAt": "2026-12-23",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Mengku large leaf raw pu’er, rock sugar sweetness, quick return, salivation and light bitterness are all in the agreed list (point 5), told as reputation.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bingdao:known-for-line",
+    "pageId": "bingdao",
+    "sectionKey": "known-for-line",
+    "label": "Bingdao in the cup",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Raw pu’er sold as Bingdao, mainly Laozhai; reputation, not a lot",
+    "text": "Bingdao raw pu’er is known for a clean rock sugar sweetness and light bitterness.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Raw pu’er sold as Bingdao, mainly Laozhai; reputation, not a lot",
+        "text": "Bingdao raw pu’er is known for a clean rock sugar sweetness and light bitterness.",
+        "approvedAt": "2026-12-23",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Rock sugar sweetness and light bitterness are the reputation the research agrees on (5+ and 4 of 6), told as the village name, not a lot.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bingdao:old-trees",
+    "pageId": "bingdao",
+    "sectionKey": "old-trees",
+    "label": "Old trees and the seed garden",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Bingdao old tea gardens; the planting account is as usually told",
+    "text": "Bingdao is valued for its old tea gardens. The account usually given is that in 1485 the local Mengmeng chief had tea seed planted here, and that these gardens later supplied seed across Mengku, so Bingdao is often called a home of the Mengku large leaf variety. Where the first seed came from, and whether tea already grew there, are argued. Old and young trees grow in the village, so the name Bingdao says nothing about a tree’s age.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Bingdao old tea gardens; the planting account is as usually told",
+        "text": "Bingdao is valued for its old tea gardens. The account usually given is that in 1485 the local Mengmeng chief had tea seed planted here, and that these gardens later supplied seed across Mengku, so Bingdao is often called a home of the Mengku large leaf variety. Where the first seed came from, and whether tea already grew there, are argued. Old and young trees grow in the village, so the name Bingdao says nothing about a tree’s age.",
+        "approvedAt": "2026-12-23",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: The 1485 planting and seed-source account is in the agreed list (point 6) and told as the usual account, with the disputed seed origin named as argued.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bingdao:old-trees-line",
+    "pageId": "bingdao",
+    "sectionKey": "old-trees-line",
+    "label": "Old trees in one line",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Bingdao old tea gardens; the planting account is as usually told",
+    "text": "Bingdao’s old gardens are often named as a seed source for the Mengku large leaf tea.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Bingdao old tea gardens; the planting account is as usually told",
+        "text": "Bingdao’s old gardens are often named as a seed source for the Mengku large leaf tea.",
+        "approvedAt": "2026-12-23",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Agreed item 6 names Bingdao's gardens as a seed source for Mengku large leaf, and the line says it as an often told account.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bingdao:on-a-label",
+    "pageId": "bingdao",
+    "sectionKey": "on-a-label",
+    "label": "Bingdao on a label",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Teas labelled Bingdao",
+    "text": "Much more tea is sold as Bingdao than the village can grow, and fakes are widely reported, including leaf carried in from elsewhere to be processed there. A label that says Bingdao may mean Laozhai itself or any of the five villages. Ask which village, what age of tree and which year: each is its own question.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Teas labelled Bingdao",
+        "text": "Much more tea is sold as Bingdao than the village can grow, and fakes are widely reported, including leaf carried in from elsewhere to be processed there. A label that says Bingdao may mean Laozhai itself or any of the five villages. Ask which village, what age of tree and which year: each is its own question.",
+        "approvedAt": "2026-12-23",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: More tea sold as Bingdao than the village grows, with outside leaf processed there, is agreed item 8, the label covering Laozhai or any of the five villages rests on item 2, and the closing questions claim nothing about any lot.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bingdao:where-it-is",
+    "pageId": "bingdao",
+    "sectionKey": "where-it-is",
+    "label": "Where Bingdao is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Bingdao village, Mengku Township, and its name",
+    "text": "Bingdao is a tea village in Mengku Township, Shuangjiang County, in Lincang, Yunnan. It sits in the mountains north of Mengku town. The name comes from the language of the Dai people who lived there, and it is read today as the Chinese for Iceland, although it has nothing to do with ice. Accounts differ on what the Dai name meant, with mossy place and bamboo gate among the readings.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Bingdao village, Mengku Township, and its name",
+        "text": "Bingdao is a tea village in Mengku Township, Shuangjiang County, in Lincang, Yunnan. It sits in the mountains north of Mengku town. The name comes from the language of the Dai people who lived there, and it is read today as the Chinese for Iceland, although it has nothing to do with ice. Accounts differ on what the Dai name meant, with mossy place and bamboo gate among the readings.",
+        "approvedAt": "2026-12-23",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: The location matches agreed item 1, and the Dai origin with its differing readings and the Iceland reading match item 4 and the Chinese names list, told without overclaiming.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bingdao:where-it-is-line",
+    "pageId": "bingdao",
+    "sectionKey": "where-it-is-line",
+    "label": "Bingdao in one line",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Bingdao village, Mengku Township, and its name",
+    "text": "Bingdao is a tea village in Mengku Township, Lincang, known for old large leaf trees and sweet raw pu’er.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Bingdao village, Mengku Township, and its name",
+        "text": "Bingdao is a tea village in Mengku Township, Lincang, known for old large leaf trees and sweet raw pu’er.",
+        "approvedAt": "2026-12-23",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Mengku Township, Lincang, old large leaf trees and sweet raw pu'er are all in agreed items 1, 5, 6 and 7.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bingdao:why-prized",
+    "pageId": "bingdao",
+    "sectionKey": "why-prized",
+    "label": "Why Bingdao costs so much",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Market standing of Bingdao Laozhai",
+    "text": "Bingdao Laozhai sells among the highest prices in pu’er, and the trade pairs it with Lao Banzhang: Banzhang the king, Bingdao the queen. Two things carry the price. The sweetness is what the name is sought for, and the old trees of one small village give very little leaf.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Market standing of Bingdao Laozhai",
+        "text": "Bingdao Laozhai sells among the highest prices in pu’er, and the trade pairs it with Lao Banzhang: Banzhang the king, Bingdao the queen. Two things carry the price. The sweetness is what the name is sought for, and the old trees of one small village give very little leaf.",
+        "approvedAt": "2026-12-23",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Laozhai among the highest prices, the king and queen pairing with Lao Banzhang, and few old trees with small output are all in the agreed list (point 7), with no figures.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bingdao:why-prized-line",
+    "pageId": "bingdao",
+    "sectionKey": "why-prized-line",
+    "label": "The price in one line",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Market standing of Bingdao Laozhai",
+    "text": "Bingdao Laozhai is among the highest priced names in pu’er, because old trees in one small village give little leaf.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Market standing of Bingdao Laozhai",
+        "text": "Bingdao Laozhai is among the highest priced names in pu’er, because old trees in one small village give little leaf.",
+        "approvedAt": "2026-12-23",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Agreed item 7 gives Laozhai among the highest priced names in pu'er with few old trees and small output, which is exactly what the line says.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "blue-seal-green-label:definition",
+    "pageId": "blue-seal-green-label",
+    "sectionKey": "definition",
+    "label": "What the name means",
+    "axis": "terminology",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "blue-seal-green-label"
+    },
+    "terms": [
+      {
+        "original": "蓝印绿标",
+        "pinyin": "lányìn lǜbiāo",
+        "gloss": "blue seal, green label"
+      }
+    ],
+    "rev": null,
+    "scope": "",
+    "text": "Blue Seal Green Label is a collector's name for raw pu’er cakes sold under the China National Tea Corporation mark in the mid twentieth century. It belongs to the family of colour-named designations, Red Seal, Blue Seal, Green Seal and Yellow Seal, which the trade uses to tell old Zhong Cha cakes apart. The colour comes from the print on the wrapper, not from the tea. The exact wording Blue Seal Green Label is not used the same way everywhere, and some sellers treat Blue Seal and Green Seal as one thing and others as two.",
+    "sourceIds": [],
+    "reviewState": "draft",
+    "pendingText": "Blue Seal Green Label is a collector's name for raw pu’er cakes sold under the China National Tea Corporation mark in the mid twentieth century. It belongs to the family of colour-named designations, Red Seal, Blue Seal, Green Seal and Yellow Seal, which the trade uses to tell old Zhong Cha cakes apart. The colour comes from the print on the wrapper, not from the tea. The exact wording Blue Seal Green Label is not used the same way everywhere, and some sellers treat Blue Seal and Green Seal as one thing and others as two.",
+    "previousRevisions": [],
+    "pageVisibility": "draft"
+  },
+  {
+    "claimId": "blue-seal-green-label:not-a-grade",
+    "pageId": "blue-seal-green-label",
+    "sectionKey": "not-a-grade",
+    "label": "A name for a wrapper, not a grade",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "blue-seal-green-label"
+    },
+    "terms": [],
+    "rev": null,
+    "scope": "",
+    "text": "Despite the page type, this is not a leaf grade in the sense of Gong Ting or special grade. It does not say how fine the leaf is. The Blue Seal wrappers are marked with a class, usually written as grade A and grade B, but that class belongs to the wrapper and the batch, and the trade does not read it as a standard that holds across years. The colour tells a collector which wrapper is in hand, and nothing more.",
+    "sourceIds": [],
+    "reviewState": "draft",
+    "pendingText": "Despite the page type, this is not a leaf grade in the sense of Gong Ting or special grade. It does not say how fine the leaf is. The Blue Seal wrappers are marked with a class, usually written as grade A and grade B, but that class belongs to the wrapper and the batch, and the trade does not read it as a standard that holds across years. The colour tells a collector which wrapper is in hand, and nothing more.",
+    "previousRevisions": [],
+    "pageVisibility": "draft"
+  },
+  {
+    "claimId": "blue-seal-green-label:what-it-does-not-prove",
+    "pageId": "blue-seal-green-label",
+    "sectionKey": "what-it-does-not-prove",
+    "label": "What the label does not prove",
+    "axis": "terminology",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "blue-seal-green-label"
+    },
+    "terms": [],
+    "rev": null,
+    "scope": "",
+    "text": "The mark belongs to China National Tea Corporation, which was the trader and brand owner, so the label says who sold the tea and not which factory made it or which leaf went in. Teas under old colour names vary a great deal from one era and one maker to the next, and the name carries no promise of age, origin or quality. Wrappers are also copied and reused, so the same words on a cake are not proof that it is old. Age and authenticity come from the cake itself and from its record, never from the name alone.",
+    "sourceIds": [],
+    "reviewState": "draft",
+    "pendingText": "The mark belongs to China National Tea Corporation, which was the trader and brand owner, so the label says who sold the tea and not which factory made it or which leaf went in. Teas under old colour names vary a great deal from one era and one maker to the next, and the name carries no promise of age, origin or quality. Wrappers are also copied and reused, so the same words on a cake are not proof that it is old. Age and authenticity come from the cake itself and from its record, never from the name alone.",
+    "previousRevisions": [],
+    "pageVisibility": "draft"
+  },
+  {
     "claimId": "bulang-mountain:history",
     "pageId": "bulang-mountain",
     "sectionKey": "history",
@@ -508,455 +964,6 @@ export const PART: readonly DraftClaim[] = [
         "origin": "approved",
         "scope": "The river route by which Liu Bao left Cangwu for Guangzhou, Hong Kong and Southeast Asia",
         "text": "Tea left the mountains by water. Merchants gathered it at the river landing of Hekou, below Liubao, and boats carried it down the Xijiang river through Wuzhou to Guangzhou, then on to Hong Kong, Macau and Southeast Asia. The trade calls this the tea boat road. It explains why Liu Bao was long drunk more in Malaysia and Singapore than in China, and why its history belongs to the overseas Chinese communities as much as to Guangxi.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "cangwu:where-it-is",
-    "pageId": "cangwu",
-    "sectionKey": "where-it-is",
-    "label": "Where Cangwu is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "cangwu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "苍梧",
-        "pinyin": "Cāngwú",
-        "gloss": "Cangwu"
-      },
-      {
-        "original": "六堡镇",
-        "pinyin": "Liùbǎo zhèn",
-        "gloss": "Liubao town"
-      }
-    ],
-    "rev": 1,
-    "scope": "Where Cangwu County lies and its link to the town of Liubao",
-    "text": "Cangwu is a county of Wuzhou city, in eastern Guangxi, close to the border with Guangdong. Its northern part is hill and mountain country, and that is where the tea is. The town of Liubao lies there, in the north of the county, and Liu Bao tea takes its name from the town. Cangwu is the original home of Liu Bao, the place the style comes from.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Where Cangwu County lies and its link to the town of Liubao",
-        "text": "Cangwu is a county of Wuzhou city, in eastern Guangxi, close to the border with Guangdong. Its northern part is hill and mountain country, and that is where the tea is. The town of Liubao lies there, in the north of the county, and Liu Bao tea takes its name from the town. Cangwu is the original home of Liu Bao, the place the style comes from.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "china-national-tea-corporation:many-factories",
-    "pageId": "china-national-tea-corporation",
-    "sectionKey": "many-factories",
-    "label": "Many factories, one mark",
-    "axis": "maker_history",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "zhongcha",
-        "cnnp"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Which makers produced pu'er under the mark, and how that changed",
-    "text": "Through the state era, pu’er from several Yunnan factories reached the market under the Zhong Cha mark, chiefly Kunming, Menghai and Xiaguan. The company was the trader and brand owner, and the factories made the tea. After the factories moved to their own brands in the 1980s and 1990s, Zhong Cha was also put on tea from smaller and newer makers. For that reason the mark belongs to the company, not to one factory or one style of tea.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Which makers produced pu'er under the mark, and how that changed",
-        "text": "Through the state era, pu’er from several Yunnan factories reached the market under the Zhong Cha mark, chiefly Kunming, Menghai and Xiaguan. The company was the trader and brand owner, and the factories made the tea. After the factories moved to their own brands in the 1980s and 1990s, Zhong Cha was also put on tea from smaller and newer makers. For that reason the mark belongs to the company, not to one factory or one style of tea.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "china-national-tea-corporation:mark-and-tea",
-    "pageId": "china-national-tea-corporation",
-    "sectionKey": "mark-and-tea",
-    "label": "Reading the mark on a tea",
-    "axis": "maker_history",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "zhongcha",
-        "cnnp"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "What a Zhong Cha label does and does not tell you about one tea",
-    "text": "A Zhong Cha label says who sold the tea. It does not say which factory made it, which leaf went in, or how good it is, and teas under the mark vary a great deal from one era and one maker to the next. A factory’s history is not a fact about every tea under this name. What a given cake is, and what its own designation such as Red Seal or Blue Seal Green Label means, belongs on that tea’s own page, not here.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What a Zhong Cha label does and does not tell you about one tea",
-        "text": "A Zhong Cha label says who sold the tea. It does not say which factory made it, which leaf went in, or how good it is, and teas under the mark vary a great deal from one era and one maker to the next. A factory’s history is not a fact about every tea under this name. What a given cake is, and what its own designation such as Red Seal or Blue Seal Green Label means, belongs on that tea’s own page, not here.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "china-national-tea-corporation:today",
-    "pageId": "china-national-tea-corporation",
-    "sectionKey": "today",
-    "label": "Where the company stands now",
-    "axis": "maker_history",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "zhongcha",
-        "cnnp"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Present ownership by COFCO and the brand's current use",
-    "text": "The company is now part of COFCO, the state grain and food group, and it still sells tea, pu’er among it, under the Zhong Cha name. The sources differ on when it became a COFCO subsidiary, with dates in the mid 2000s given, and one account says the brand was briefly set aside and then brought back. That brief gap is reported by only a few places, so it is not stated as settled.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Present ownership by COFCO and the brand's current use",
-        "text": "The company is now part of COFCO, the state grain and food group, and it still sells tea, pu’er among it, under the Zhong Cha name. The sources differ on when it became a COFCO subsidiary, with dates in the mid 2000s given, and one account says the brand was briefly set aside and then brought back. That brief gap is reported by only a few places, so it is not stated as settled.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "china-national-tea-corporation:what-it-is",
-    "pageId": "china-national-tea-corporation",
-    "sectionKey": "what-it-is",
-    "label": "What the company is",
-    "axis": "maker_history",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "zhongcha",
-        "cnnp"
-      ]
-    },
-    "terms": [
-      {
-        "original": "中国茶叶公司",
-        "pinyin": "Zhōngguó Cháyè Gōngsī",
-        "gloss": "China Tea Company"
-      },
-      {
-        "original": "中茶",
-        "pinyin": "Zhōngchá",
-        "gloss": "short name of the company and its brand"
-      }
-    ],
-    "rev": 1,
-    "scope": "State tea trading company founded 1949, parent of the Zhong Cha brand",
-    "text": "China National Tea Corporation, known in pu’er circles as Zhong Cha, CNNP or China Tea, began in 1949 as the state’s national tea trading company, set up soon after the People’s Republic was founded. It organised tea production, export and sales across the country, and in Yunnan it stood above the big state factories. The name has changed with the state’s trade bodies over the years, and the sources do not agree on every step, so this page does not try to give one clean chain of names.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "State tea trading company founded 1949, parent of the Zhong Cha brand",
-        "text": "China National Tea Corporation, known in pu’er circles as Zhong Cha, CNNP or China Tea, began in 1949 as the state’s national tea trading company, set up soon after the People’s Republic was founded. It organised tea production, export and sales across the country, and in Yunnan it stood above the big state factories. The name has changed with the state’s trade bodies over the years, and the sources do not agree on every step, so this page does not try to give one clean chain of names.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "china-national-tea-corporation:zhong-cha-mark",
-    "pageId": "china-national-tea-corporation",
-    "sectionKey": "zhong-cha-mark",
-    "label": "The Zhong Cha mark",
-    "axis": "maker_history",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "zhongcha",
-        "cnnp"
-      ]
-    },
-    "terms": [
-      {
-        "original": "八中",
-        "pinyin": "bā zhōng",
-        "gloss": "eight zhong, nickname of the mark"
-      },
-      {
-        "original": "中茶牌",
-        "pinyin": "Zhōngchá pái",
-        "gloss": "Zhong Cha trademark"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Zhong Cha trademark and its design, early 1950s",
-    "text": "The Zhong Cha trademark is a green character for tea, cha, ringed by eight red characters for zhong, which is why the trade also calls it the “eight zhong” mark. It dates from the early 1950s. Sources give 1951 for the trademark and 1952 for the finished look of the logo, so the exact year is not settled. It is one of the oldest tea marks in China and is the sign most people mean when they say a pu’er is “Zhong Cha”.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The Zhong Cha trademark and its design, early 1950s",
-        "text": "The Zhong Cha trademark is a green character for tea, cha, ringed by eight red characters for zhong, which is why the trade also calls it the “eight zhong” mark. It dates from the early 1950s. Sources give 1951 for the trademark and 1952 for the finished look of the logo, so the exact year is not settled. It is one of the oldest tea marks in China and is the sign most people mean when they say a pu’er is “Zhong Cha”.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "draft"
-  },
-  {
-    "claimId": "da-xue-shan:on-a-label",
-    "pageId": "da-xue-shan",
-    "sectionKey": "on-a-label",
-    "label": "Da Xue Shan on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "da xue shan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Reading Da Xue Shan on a label",
-    "text": "Treat Da Xue Shan on a label as a lead, not a source. Ask which county the leaf came from, whether the trees are wild, ancient or planted, and what the seller means by wild. Menghai is sometimes named in this context, but a Da Xue Shan in Menghai is not established by the places read.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Reading Da Xue Shan on a label",
-        "text": "Treat Da Xue Shan on a label as a lead, not a source. Ask which county the leaf came from, whether the trees are wild, ancient or planted, and what the seller means by wild. Menghai is sometimes named in this context, but a Da Xue Shan in Menghai is not established by the places read.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-xue-shan:where-it-is",
-    "pageId": "da-xue-shan",
-    "sectionKey": "where-it-is",
-    "label": "One name, several mountains",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "da xue shan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大雪山",
-        "pinyin": "dàxuěshān",
-        "gloss": "Big Snow Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "The name Da Xue Shan in Yunnan tea, across Lincang's four mountains of that name",
-    "text": "Da Xue Shan means Big Snow Mountain, and Yunnan has more than one mountain called that. In Lincang alone, trade writing lists four: the Mengku one on the Bangma ridge in Shuangjiang County, the Bangdong one east of Lincang County, the Yongde one in the south-east of Yongde County, and the Fengqing one near Sanchahu. The name on a label does not settle which of them the leaf came from.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The name Da Xue Shan in Yunnan tea, across Lincang's four mountains of that name",
-        "text": "Da Xue Shan means Big Snow Mountain, and Yunnan has more than one mountain called that. In Lincang alone, trade writing lists four: the Mengku one on the Bangma ridge in Shuangjiang County, the Bangdong one east of Lincang County, the Yongde one in the south-east of Yongde County, and the Fengqing one near Sanchahu. The name on a label does not settle which of them the leaf came from.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-xue-shan:which-one",
-    "pageId": "da-xue-shan",
-    "sectionKey": "which-one",
-    "label": "The one the trade usually means",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "da xue shan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Which Da Xue Shan Chinese trade writing usually means (Mengku, Shuangjiang)",
-    "text": "When pu'er writing says Da Xue Shan, it most often means the Mengku mountain: the main peak of the Bangma ridge, on the border of Shuangjiang and Gengma counties. Teas from it are often sold under the Mengku name. The Yongde mountain is the next most common, and sellers of its tea name Yongde or the reserve there. A seller who writes only Da Xue Shan has not said which one, and the other three are not rare enough to rule out.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Which Da Xue Shan Chinese trade writing usually means (Mengku, Shuangjiang)",
-        "text": "When pu'er writing says Da Xue Shan, it most often means the Mengku mountain: the main peak of the Bangma ridge, on the border of Shuangjiang and Gengma counties. Teas from it are often sold under the Mengku name. The Yongde mountain is the next most common, and sellers of its tea name Yongde or the reserve there. A seller who writes only Da Xue Shan has not said which one, and the other three are not rare enough to rule out.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-xue-shan:wild-and-old",
-    "pageId": "da-xue-shan",
-    "sectionKey": "wild-and-old",
-    "label": "Wild tea is not the same as old garden tea",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "da xue shan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Wild, ancient and plantation tea sold under the Da Xue Shan name",
-    "text": "Wild tree tea, ancient garden tea and ordinary plantation tea are three different things, and Da Xue Shan is sold under all three. A cake described as wild arbor may come from trees tens of years old rather than from the ancient forest itself. Sellers describe raw tea from the mountain as strong and bitter, with a lasting sweet return, but taste varies by which mountain and which trees.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Wild, ancient and plantation tea sold under the Da Xue Shan name",
-        "text": "Wild tree tea, ancient garden tea and ordinary plantation tea are three different things, and Da Xue Shan is sold under all three. A cake described as wild arbor may come from trees tens of years old rather than from the ancient forest itself. Sellers describe raw tea from the mountain as strong and bitter, with a lasting sweet return, but taste varies by which mountain and which trees.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-xue-shan:wild-trees",
-    "pageId": "da-xue-shan",
-    "sectionKey": "wild-trees",
-    "label": "Wild trees in the forest",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "da xue shan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The Mengku Da Xue Shan wild tea forest and its protection",
-    "text": "People value Da Xue Shan for its wild tea trees. On the Mengku mountain a wild ancient tree community grows on the mid slopes in dense forest, at roughly 2,200 to 2,750 metres, and is described as large and well kept. The tea there is left to grow without pruning, fertilizer or managed picking paths. The core of that forest is now closed and protected, so it is no longer picked. Tea sold from the mountain comes from lower and managed ground.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The Mengku Da Xue Shan wild tea forest and its protection",
-        "text": "People value Da Xue Shan for its wild tea trees. On the Mengku mountain a wild ancient tree community grows on the mid slopes in dense forest, at roughly 2,200 to 2,750 metres, and is described as large and well kept. The tea there is left to grow without pruning, fertilizer or managed picking paths. The core of that forest is now closed and protected, so it is no longer picked. Tea sold from the mountain comes from lower and managed ground.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dali:grown-in-dali",
-    "pageId": "dali",
-    "sectionKey": "grown-in-dali",
-    "label": "Tea grown in Dali",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "dali"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大理",
-        "pinyin": "Dàlǐ",
-        "gloss": "Dali"
-      }
-    ],
-    "rev": 1,
-    "scope": "Tea grown within Dali Prefecture, mainly Cang mountains and Nanjian.",
-    "text": "Dali makes only a small amount of tea itself. Gardens lie mainly on the Cang mountains and on the Wuliang range in Nanjian County, and what is sold locally is often green tea. Dali sits north of the zone where Yunnan’s large leaf tea trees are most concentrated, in a belt where large and smaller leaf plants grow side by side. Dali is not usually named as a source of prized pu’er leaf.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tea grown within Dali Prefecture, mainly Cang mountains and Nanjian.",
-        "text": "Dali makes only a small amount of tea itself. Gardens lie mainly on the Cang mountains and on the Wuliang range in Nanjian County, and what is sold locally is often green tea. Dali sits north of the zone where Yunnan’s large leaf tea trees are most concentrated, in a belt where large and smaller leaf plants grow side by side. Dali is not usually named as a source of prized pu’er leaf.",
         "approvedAt": "2026-11-27",
         "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []

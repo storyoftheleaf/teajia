@@ -113,6 +113,9 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "安化黑茶",
     "parentId": "dark",
+    "madeIn": [
+      "anhua"
+    ],
     "sourceIds": [],
     "sections": [
       {
@@ -215,6 +218,7 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Anxi",
     "visibility": "public",
     "nativeName": "安溪",
+    "parentId": "fujian",
     "sourceIds": [],
     "sections": [
       {
@@ -324,6 +328,73 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "in-hsinchu",
         "label": "Beipu and the rest of Hsinchu",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "bingdao",
+    "slug": "bingdao",
+    "kind": "tea_area",
+    "label": "Bingdao",
+    "visibility": "public",
+    "nativeName": "冰岛",
+    "parentId": "lincang",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Bingdao is",
+        "sourceIds": []
+      },
+      {
+        "key": "where-it-is-line",
+        "label": "Bingdao in one line",
+        "sourceIds": []
+      },
+      {
+        "key": "five-villages",
+        "label": "The five villages",
+        "sourceIds": []
+      },
+      {
+        "key": "five-villages-line",
+        "label": "Five villages in one line",
+        "sourceIds": []
+      },
+      {
+        "key": "known-for",
+        "label": "The tea Bingdao is known for",
+        "sourceIds": []
+      },
+      {
+        "key": "known-for-line",
+        "label": "Bingdao in the cup",
+        "sourceIds": []
+      },
+      {
+        "key": "old-trees",
+        "label": "Old trees and the seed garden",
+        "sourceIds": []
+      },
+      {
+        "key": "old-trees-line",
+        "label": "Old trees in one line",
+        "sourceIds": []
+      },
+      {
+        "key": "why-prized",
+        "label": "Why Bingdao costs so much",
+        "sourceIds": []
+      },
+      {
+        "key": "why-prized-line",
+        "label": "The price in one line",
+        "sourceIds": []
+      },
+      {
+        "key": "on-a-label",
+        "label": "Bingdao on a label",
         "sourceIds": []
       }
     ]
@@ -458,6 +529,48 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "cha-wang-shu",
+    "slug": "cha-wang-shu",
+    "kind": "leaf_grade",
+    "label": "Tea King Tree",
+    "visibility": "public",
+    "nativeName": "茶王树",
+    "classOf": "any",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition-line",
+        "label": "What it is, in one line",
+        "sourceIds": []
+      },
+      {
+        "key": "definition",
+        "label": "What tea king tree means",
+        "sourceIds": []
+      },
+      {
+        "key": "definition-why",
+        "label": "How a tree gets the title, and loses it",
+        "sourceIds": []
+      },
+      {
+        "key": "harvest",
+        "label": "One tree, very little tea",
+        "sourceIds": []
+      },
+      {
+        "key": "harvest-why",
+        "label": "Why the finished weight is so small",
+        "sourceIds": []
+      },
+      {
+        "key": "on-a-label",
+        "label": "Tree or garden",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "china-national-tea-corporation",
     "slug": "china-national-tea-corporation",
     "kind": "reference_topic",
@@ -570,6 +683,9 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "凤凰单丛",
     "parentId": "oolong",
+    "madeIn": [
+      "phoenix-mountain"
+    ],
     "sourceIds": [
       "dancong-aroma-2020",
       "global-tea-hut-2022-06-p11",
@@ -748,6 +864,9 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "滇红",
     "parentId": "red",
+    "madeIn": [
+      "lincang"
+    ],
     "sourceIds": [
       "black-tea-assamica-processing-metabolomics-2024",
       "global-tea-hut-2017-02-p3",
@@ -850,119 +969,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "on-a-label",
         "label": "Fuding on a label",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "fujian",
-    "slug": "fujian",
-    "kind": "major_region",
-    "label": "Fujian",
-    "visibility": "public",
-    "nativeName": "福建",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Fujian is",
-        "sourceIds": []
-      },
-      {
-        "key": "why-diverse",
-        "label": "Why so many teas come from one province",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for",
-        "label": "What Fujian is known for",
-        "sourceIds": []
-      },
-      {
-        "key": "areas",
-        "label": "The four areas, and how they differ",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "Where black tea and oolong began",
-        "sourceIds": []
-      },
-      {
-        "key": "word-tea",
-        "label": "The word tea",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Fujian on a label",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "fujian-white",
-    "slug": "fujian-white",
-    "kind": "tea_type",
-    "label": "Fujian white",
-    "visibility": "public",
-    "nativeName": "福建白茶",
-    "parentId": "white",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Fujian white is",
-        "sourceIds": []
-      },
-      {
-        "key": "cultivars",
-        "label": "The bushes",
-        "sourceIds": []
-      },
-      {
-        "key": "fuding-and-zhenghe",
-        "label": "Fuding and Zhenghe",
-        "sourceIds": []
-      },
-      {
-        "key": "grades",
-        "label": "Grades",
-        "sourceIds": []
-      },
-      {
-        "key": "making",
-        "label": "How Fujian white is made",
-        "sourceIds": []
-      },
-      {
-        "key": "cakes",
-        "label": "White tea cakes",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How Fujian white began",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping and ageing Fujian white",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing Fujian white",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in aged Fujian white",
         "sourceIds": []
       }
     ]

@@ -6,6 +6,7 @@
  * the mountain and the vintage) is said plainly rather than left to read as a
  * blank. That is the nature of this kind of record, not a deficiency in it.
  */
+import { WebCorner } from './WisdomWeb';
 import React, { useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -158,6 +159,7 @@ const NamedTeaPage: React.FC = () => {
 
       <EntryResearchSection entryKind="namedTea" entryId={tea.id} entry={tea} />
 
+      <WebCorner at={tea.id} className={SPACE.section} />
       <WisdomRelatedMaterial identity={{ nodeType: 'named_tea', nodeId: tea.id }} />
       <EntryAuthorship id={tea.id} />
 

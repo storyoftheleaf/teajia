@@ -5,6 +5,8 @@ kind: tea_type
 label: Tieguanyin
 native_name: 铁观音
 parent: oolong
+made_in:
+  - anxi
 visibility: public
 source_ids:
 ---

@@ -4,6 +4,7 @@ import { AlertTriangle, Check, Link2, Loader2, Plus, X } from 'lucide-react';
 import { Modal } from '../../../components/shared/Modal';
 import { api } from '../../../lib/api';
 import { WISDOM_TYPE } from './config';
+import { WebGaps } from './WebGaps';
 import {
   wisdomRelationsApi,
   type WisdomIntegrityFinding,
@@ -454,6 +455,7 @@ export const WisdomIntegrityQueue: React.FC<QueueProps> = ({ isOpen, selectedFin
               </ul>
             </section>
           ))}
+          <WebGaps />
         </div>
       </div>
     </Modal>

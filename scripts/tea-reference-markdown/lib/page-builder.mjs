@@ -21,6 +21,7 @@ const PAGE_KINDS = new Set([
 ]);
 /** Pages for a word in a tea's name: each must say where a tea it names sits in the hierarchy. */
 const CLASSED_KINDS = new Set(['leaf_grade', 'named_tea']);
+const MADE_KINDS = new Set(['tea_type', 'named_tea']);
 const GEOGRAPHIC_KINDS = new Set(['major_region', 'tea_area']);
 const NON_PLACE_SOURCE_SHAPES = new Set(['route', 'list', 'grouping']);
 const FRONT_MATTER_KEYS = new Set([
@@ -31,6 +32,7 @@ const FRONT_MATTER_KEYS = new Set([
   'native_name',
   'parent',
   'class',
+  'made_in',
   'source_ids',
   'visibility',
 ]);
@@ -75,8 +77,8 @@ function parseFrontMatter(lines, fileName) {
     const [, key, rawValue = ''] = scalar;
     if (!FRONT_MATTER_KEYS.has(key)) fail(fileName, `unknown front matter key ${key}`);
     if (Object.hasOwn(frontMatter, key)) fail(fileName, `duplicate front matter key ${key}`);
-    if (key === 'source_ids') {
-      if (rawValue) fail(fileName, 'source_ids must use an indented list');
+    if (key === 'source_ids' || key === 'made_in') {
+      if (rawValue) fail(fileName, `${key} must use an indented list`);
       frontMatter[key] = [];
       activeList = key;
     } else {
@@ -125,6 +127,9 @@ export function parsePageMarkdown(markdown, fileName = '<markdown>') {
   // Where a tea named by this word truly sits: a family or type id, `any` (a word used across types)
   // or `own` (a tea of its own, under no family). Researched, never assumed (Adrian, 2026-11-30).
   const classOf = typeof frontMatter.class === 'string' ? frontMatter.class.trim() : undefined;
+  // Where a type or named tea is made: the place pages its own words name as its home
+  // (Tieguanyin, Anxi). The Wisdom web draws it as "made in" (Adrian, 2026-12-23).
+  const madeIn = Array.isArray(frontMatter.made_in) ? frontMatter.made_in : undefined;
 
   if (!ID_PATTERN.test(id)) fail(fileName, `invalid page id ${id}`);
   if (!ID_PATTERN.test(slug)) fail(fileName, `invalid page slug ${slug}`);
@@ -140,6 +145,8 @@ export function parsePageMarkdown(markdown, fileName = '<markdown>') {
   if (parent !== 'none' && !ID_PATTERN.test(parent)) fail(fileName, `invalid parent ${parent}`);
   if (CLASSED_KINDS.has(kind) && !classOf) fail(fileName, `${kind} pages must say where the tea sits: class: <family or type id> | any | own`);
   if (classOf !== undefined && !CLASSED_KINDS.has(kind)) fail(fileName, `class is only for ${[...CLASSED_KINDS].join(' and ')} pages`);
+  if (madeIn && !MADE_KINDS.has(kind)) fail(fileName, `made_in is only for ${[...MADE_KINDS].join(' and ')} pages`);
+  if ((madeIn ?? []).some(placeId => !ID_PATTERN.test(placeId))) fail(fileName, 'made_in contains an invalid page id');
   if (classOf !== undefined && classOf !== 'any' && classOf !== 'own' && !ID_PATTERN.test(classOf)) fail(fileName, `invalid class ${classOf}`);
 
   const bodyLines = match[2].trim().split('\n');
@@ -183,6 +190,7 @@ export function parsePageMarkdown(markdown, fileName = '<markdown>') {
     ...(nativeName ? { nativeName } : {}),
     parentId: parent === 'none' ? undefined : parent,
     ...(classOf ? { classOf } : {}),
+    ...(madeIn?.length ? { madeIn } : {}),
     sourceIds: declaredSourceIds,
     sections,
   };
@@ -314,6 +322,10 @@ export async function loadSourcePages({ pagesDirectory, translationsPath }) {
     if (page.classOf && !['any', 'own'].includes(page.classOf)) {
       const home = pagesById.get(page.classOf);
       if (!home || !['tea_family', 'tea_type'].includes(home.kind)) throw new Error(`${page.id} class ${page.classOf} must be a tea_family or tea_type page, any or own`);
+    }
+    for (const placeId of page.madeIn ?? []) {
+      const place = pagesById.get(placeId);
+      if (!place || !['major_region', 'tea_area', 'mountain', 'village', 'locality'].includes(place.kind)) throw new Error(`${page.id} made_in ${placeId} must be a place page`);
     }
     if (page.kind === 'tea_area' && (!parent || !['major_region', 'tea_area'].includes(parent.kind))) {
       throw new Error(`tea_area ${page.id} must have a major_region or tea_area parent`);

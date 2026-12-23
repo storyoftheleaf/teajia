@@ -5,6 +5,8 @@ kind: tea_type
 label: Liu An
 native_name: 六安篓茶
 parent: dark
+made_in:
+  - qimen
 visibility: public
 source_ids:
 ---

@@ -5,6 +5,8 @@ kind: tea_type
 label: Wuyi rock tea (yancha)
 native_name: 武夷岩茶
 parent: oolong
+made_in:
+  - wuyi-mountains
 visibility: public
 source_ids:
   - global-tea-hut-2018-10-p35

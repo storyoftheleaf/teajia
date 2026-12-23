@@ -19,6 +19,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
 import { buildWisdom } from '../tea-reference-markdown/lib/page-builder.mjs';
+import { exchange } from './lib/exchange.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const ENTRIES = path.join(ROOT, 'data', 'tea-reference', 'entries');
@@ -48,14 +49,9 @@ const wisdom = await buildWisdom({
 // Drafts are composed against draft claims too; approving an entry later requires its claims approved.
 const claims = wisdom.draftClaims.map(claim => ({ ...claim, text: claim.pendingText ?? claim.text }));
 
-// Where the claude CLI is not signed in (a cloud session), --exchange <dir> writes each
-// prompt to <dir>/<productId>.<step>.prompt.txt and reads the answer from
-// <dir>/<productId>.<step>.reply.txt, written by another model; a missing answer stops that tea.
+// --exchange <dir> (lib/exchange.mjs): files are <productId>.<step>; a missing answer stops that tea.
 async function ask(model, prompt, productId, step) {
-  if (!args.exchange) return claude(model, prompt);
-  const base = path.join(path.resolve(args.exchange), `${productId}.${step}`);
-  await fs.writeFile(`${base}.prompt.txt`, prompt);
-  try { return await fs.readFile(`${base}.reply.txt`, 'utf8'); } catch { throw new Error(`waiting for ${base}.reply.txt`); }
+  return args.exchange ? exchange(args.exchange, `${productId}.${step}`, prompt) : claude(model, prompt);
 }
 
 function claude(model, prompt) {

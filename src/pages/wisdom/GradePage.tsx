@@ -15,6 +15,7 @@
  * articles cite (WisdomCitedIn). A signed-out reader gets published articles
  * and public pages only.
  */
+import { WebCorner } from './WisdomWeb';
 import React, { useEffect, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useLocation, useParams } from 'react-router-dom';
@@ -189,6 +190,7 @@ export const ClaimPage: React.FC<{ kind?: ClaimPageKind }> = ({ kind = 'leaf_gra
             )}
           </div>
 
+          <WebCorner at={page.id} className={SPACE.section} />
           <WisdomCitedIn pageId={page.id} always />
 
           <ReferenceFactSections

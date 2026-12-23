@@ -1,0 +1,95 @@
+{
+  "status": "approved",
+  "composedAt": "2026-12-23T00:51:30.561Z",
+  "writer": "claude opus",
+  "checker": "claude opus",
+  "record": {
+    "id": "69769868-398d-4613-b350-eafe69f306ab",
+    "name": "Bingdao Tea King Tree Old-Method Red Tea",
+    "chineseName": "冰岛茶王树古法红茶",
+    "type": "Red",
+    "form": null,
+    "year": null,
+    "origin": "Bingdao, Mengku, Lincang, Yunnan, China",
+    "stockGrams": null,
+    "pricePerGramUsd": null,
+    "tags": []
+  },
+  "entry": {
+    "productId": "69769868-398d-4613-b350-eafe69f306ab",
+    "paragraphs": [
+      {
+        "layer": "grade",
+        "label": "The grade",
+        "text": "A [tea king tree](cha-wang-shu:definition), cha wang shu, is the old, large tree a village singles out and names above its others. People know it by name and visit it, and its leaf is set apart from the rest. The title is given locally, so it is not a variety or a way of making tea. [On a label](cha-wang-shu:on-a-label) the words can mean the named tree itself or the old ground around it, as at Guafengzhai in Yiwu, where Tea King Tree is the name of a whole forest garden. [One tree gives very little leaf](cha-wang-shu:harvest), which is why a famous tree's leaf is often made on its own and the right to pick it fetches far more than other leaf."
+      },
+      {
+        "layer": "place",
+        "label": "The place",
+        "text": "[Bingdao](bingdao:where-it-is) is a tea village in Mengku Township, Shuangjiang County, in Lincang, set in the mountains north of Mengku town. Its name comes from the language of the Dai people who lived there, and it reads today as the Chinese for Iceland, though it has nothing to do with ice. The name can mean [one village or five](bingdao:five-villages): Laozhai, the old village it began with, and Dijie, Nanpo, Bawai and Nuowu around it, with a river running between them. People value the place for its [old gardens](bingdao:old-trees). The usual account is that in 1485 the local Mengmeng chief had tea seed planted here, and that these gardens later supplied seed across Mengku. The village made its name with [raw pu’er](bingdao:known-for); this tea is a [red tea](red:definition) from the same place."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "[Old Method](red:old-method), gu fa, is the word put on a tea to say it was made the older way, with more hand work and fewer machine steps. No agreed definition says which steps it takes, and it appears on pu’er as well as red tea. On a Yunnan red it usually points to the last drying being done in the sun instead of in a hot drier, a finish also sold as shai hong."
+      }
+    ],
+    "notice": {
+      "layer": "notice",
+      "styleName": "red tea",
+      "text": "A sweet cup, often with honey, floral or fruity notes, malt in many, and a brisk strength in the stronger teas. The liquor runs red, bright to deep."
+    },
+    "missing": [
+      "The year it was made: unlocks the age paragraph",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
+      "A voice note from you on this lot",
+      "Photos"
+    ]
+  },
+  "claimUses": [
+    {
+      "claimId": "cha-wang-shu:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "cha-wang-shu:on-a-label",
+      "rev": 1
+    },
+    {
+      "claimId": "cha-wang-shu:harvest",
+      "rev": 1
+    },
+    {
+      "claimId": "bingdao:where-it-is",
+      "rev": 1
+    },
+    {
+      "claimId": "bingdao:five-villages",
+      "rev": 1
+    },
+    {
+      "claimId": "bingdao:old-trees",
+      "rev": 1
+    },
+    {
+      "claimId": "bingdao:known-for",
+      "rev": 1
+    },
+    {
+      "claimId": "red:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "red:old-method",
+      "rev": 1
+    },
+    {
+      "claimId": "red:common-impressions",
+      "rev": 1
+    }
+  ],
+  "problems": [],
+  "unsupported": [],
+  "approvedAt": "2026-12-23T00:53:06.750Z"
+}

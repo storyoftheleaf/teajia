@@ -4,7 +4,7 @@ slug: phoenix-mountain
 kind: major_region
 label: Phoenix Mountain
 native_name: 凤凰山
-parent: none
+parent: guangdong
 visibility: public
 source_ids:
   - tea-shading-2022

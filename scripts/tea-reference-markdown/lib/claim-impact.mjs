@@ -1,9 +1,6 @@
-import fs from 'node:fs/promises';
-import os from 'node:os';
 import path from 'node:path';
 
-import { buildGraph } from '@mnstry/atelier/graph';
-import { resolveProjectConfig } from '@mnstry/atelier/project';
+import { compileGraph } from '../../wisdom-graph/lib/atelier-graph.mjs';
 
 import { readEntries } from '../../tea-wisdom-compose/lib/entries.mjs';
 
@@ -54,34 +51,13 @@ export async function claimImpact(claims, entriesDirectory, articles = []) {
 }
 
 async function dependencyGraph(revisionIds, documents) {
-  // Enroll identifiers and relations only. The source records stay in Teajia.
-  const workspace = await fs.mkdtemp(path.join(os.tmpdir(), 'teajia-claim-impact-'));
-  try {
-    const content = path.join(workspace, 'content');
-    await fs.mkdir(content);
-    const config = path.join(workspace, 'atelier.project.json');
-    await fs.writeFile(config, JSON.stringify({
-      schema: 'mnstry.atelier-project-config@v1',
-      name: 'teajia-claim-impact',
-      roots: { workspace: '.', repoOps: '.' },
-      repos: [{ name: 'content', path: 'content', readBoundary: 'private' }],
-    }));
-    const nodes = [
-      ...[...revisionIds].map(id => ({ id })),
-      ...[...documents].map(([id, { dependencies }]) => ({ id, dependencies })),
-    ];
-    await Promise.all(nodes.map(({ id, dependencies }, index) => {
-      const relations = dependencies ? `  relations:\n    depends_on: ${JSON.stringify(dependencies)}\n` : '';
-      const frontMatter = `title: ${JSON.stringify(id)}\nkg:\n  id: ${JSON.stringify(id)}\n  audience: private\n  type: document\n  status: active\n`;
-      return fs.writeFile(path.join(content, `${index}.md`), `---\n${frontMatter}${relations}---\n`);
-    }));
-    const project = resolveProjectConfig({ cwd: workspace, argv: ['--project=' + config] });
-    const graph = buildGraph(project);
-    if (graph.errors.length) throw new Error(`Claim impact graph failed: ${JSON.stringify(graph.errors)}`);
-    return graph.edges;
-  } finally {
-    await fs.rm(workspace, { recursive: true, force: true });
-  }
+  // Identifiers and relations only. The source records stay in Teajia.
+  const graph = await compileGraph([
+    ...[...revisionIds].map(id => ({ id })),
+    ...[...documents].map(([id, { dependencies }]) => ({ id, relations: { depends_on: dependencies } })),
+  ]);
+  if (graph.errors.length) throw new Error(`Claim impact graph failed: ${JSON.stringify(graph.errors)}`);
+  return graph.edges;
 }
 
 export async function reportClaimImpact({ ledger, claimId, entriesDirectory, articles }) {
