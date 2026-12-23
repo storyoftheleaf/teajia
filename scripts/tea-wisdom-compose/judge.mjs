@@ -25,6 +25,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readJson, reviewItems } from './lib/review-items.mjs';
+import { exchange, Waiting } from './lib/exchange.mjs';
 import { judgePrompt, parseVerdict } from './lib/judge.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -43,14 +44,8 @@ const rules = {
 const scopes = await readJson(path.join(ROOT, '.tea-wisdom-review', 'scopes.json'), {});
 const items = await reviewItems(ROOT, { scopes, pages: args.pages ? new Set(args.pages.split(',')) : null, entries: args['no-entries'] !== 'true' });
 
-class Waiting extends Error {}
 async function opus(prompt, key) {
-  if (args.exchange) {
-    const base = path.join(path.resolve(args.exchange), `${key.replace(/[^a-z0-9-]/gi, '_')}.judge`);
-    await fs.mkdir(path.dirname(base), { recursive: true });
-    await fs.writeFile(`${base}.prompt.txt`, prompt);
-    try { return await fs.readFile(`${base}.reply.txt`, 'utf8'); } catch { throw new Waiting(`waiting for ${base}.reply.txt`); }
-  }
+  if (args.exchange) return exchange(args.exchange, `${key.replace(/[^a-z0-9-]/gi, '_')}.judge`, prompt);
   return new Promise((resolve, reject) => {
     const child = execFile('claude', ['-p', '--model', 'opus', '--no-session-persistence', '--output-format', 'text'], { maxBuffer: 4 << 20, timeout: 240_000 }, (error, stdout) => (
       error ? reject(error) : resolve(stdout)
