@@ -7,6 +7,10 @@ import React, {
   useState,
 } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
+import { useQuery } from '@tanstack/react-query';
+import { TeaPickDialog, usePickStep } from '../../components/shared/TeaPickDialog';
+import type { PickTea } from '../../components/shared/teaPick';
+import { shopLeafPhoto } from '../../lib/photoPlaces';
 import { wholesaleCurrenciesMatch, wholesaleLineTotal } from '../../lib/wholesaleQuote';
 import { api, ApiError, isTokenScopedToAccount } from '../../lib/api';
 import { usePrivateQueryScope } from '../hooks/usePrivateQueryScope';
@@ -119,18 +123,8 @@ const SkeletonLines: React.FC = () => (
 );
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Catalog picker (inline, opens below "+ Add a tea")
+// Choosing teas from the network's catalog (the shared tea list)
 // ─────────────────────────────────────────────────────────────────────────────
-
-interface CatalogPickerProps {
-  /** Picker hands back both the line item and the curator (supplier) of that profile,
-   *  so the parent can lock supplier_account_id on first add. */
-  onAdd: (item: DraftItem, supplier: { id: string; name: string }) => void;
-  onClose: () => void;
-  existingProfileIds: Set<string>;
-  orderCurrency: string | null;
-  supplierAccountId: string | null;
-}
 
 /**
  * A listing with no recorded quantity purchased returns a null per-gram
@@ -154,160 +148,42 @@ export function wholesaleQuoteIssue(
   return null;
 }
 
-const CatalogPicker: React.FC<CatalogPickerProps> = ({
-  onAdd,
-  onClose,
-  existingProfileIds,
-  orderCurrency,
-  supplierAccountId,
-}) => {
-  const [profiles, setProfiles] = useState<NetworkCatalogProfile[] | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [query, setQuery] = useState('');
-  const inputRef = useRef<HTMLInputElement>(null);
+interface CatalogPickDialogProps {
+  items: DraftItem[];
+  /** Puts exactly this many grams of a listing on the draft; 0 takes it off. The first one fixes the supplier. */
+  onSet: (profile: NetworkCatalogProfile, grams: number) => void;
+  onClose: () => void;
+  orderCurrency: string | null;
+  supplierAccountId: string | null;
+}
 
-  useEffect(() => {
-    inputRef.current?.focus();
-    (async () => {
-      try {
-        const res = await api.network.catalog();
-        setProfiles(res.profiles);
-      } catch {
-        setProfiles([]);
-      } finally {
-        setLoading(false);
-      }
-    })();
-  }, []);
-
-  // Close on Escape
-  useEffect(() => {
-    const handler = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+const CatalogPickDialog: React.FC<CatalogPickDialogProps> = ({ items, onSet, onClose, orderCurrency, supplierAccountId }) => {
+  const scope = usePrivateQueryScope();
+  const catalog = useQuery({ queryKey: ['wholesale-catalog', ...scope.key], queryFn: () => api.network.catalog(), enabled: scope.ready });
+  const profiles = useMemo(() => new Map((catalog.data?.profiles ?? []).map(profile => [profile.id, profile])), [catalog.data]);
+  const teas = useMemo(() => [...profiles.values()].map((profile): PickTea => {
+    const photo = profile.image_url ?? profile.canonical_photos[0] ?? null;
+    return {
+      id: profile.id, name: profile.name, type: profile.type ?? 'Tea', unit: profile.type === 'Teaware' ? 'pcs' : 'g', left: null,
+      year: profile.harvest_year, chineseName: profile.chinese_name, origin: [profile.origin_region, profile.origin_country].filter(Boolean).join(', '),
+      photo, leaf: shopLeafPhoto(photo, profile.canonical_photos),
+      rate: profile.wholesale_price_per_gram_caller == null ? null : `${formatMoney(profile.wholesale_price_per_gram_caller, profile.wholesale_currency_caller, 2)}/g`,
+      note: profile.curator_account_name,
+      closed: wholesaleQuoteIssue(profile, orderCurrency, supplierAccountId),
     };
-    document.addEventListener('keydown', handler);
-    return () => document.removeEventListener('keydown', handler);
-  }, [onClose]);
-
-  const filtered = useMemo(() => {
-    if (!profiles) return [];
-    const q = query.trim().toLowerCase();
-    return profiles.filter(p => {
-      if (existingProfileIds.has(p.id)) return false;
-      if (!q) return true;
-      return (
-        p.name.toLowerCase().includes(q) ||
-        (p.origin_region ?? '').toLowerCase().includes(q) ||
-        (p.origin_country ?? '').toLowerCase().includes(q) ||
-        (p.type ?? '').toLowerCase().includes(q)
-      );
-    });
-  }, [profiles, query, existingProfileIds]);
-
-  const handleAdd = (profile: NetworkCatalogProfile) => {
-    // Guards the click handler below, and is the last line of defense if
-    // this is ever called some other way: a listing with no recorded price
-    // refuses to be added rather than joining the draft at 0.
-    if (wholesaleQuoteIssue(profile, orderCurrency, supplierAccountId) || profile.wholesale_price_per_gram_caller == null) return;
-    const item: DraftItem = {
-      key: `draft-${profile.id}-${Date.now()}`,
-      profile_id: profile.id,
-      // The catalog endpoint exposes the curator's listing_id directly.
-      // If null (rare: profile without a curator listing), the worker rejects
-      // the wholesale order on submit.
-      supplier_listing_id: profile.curator_listing_id ?? '',
-      profile_name: profile.name,
-      origin_line: joinParts(
-        profile.origin_region || profile.origin_country,
-        profile.chinese_name,
-        profile.varietal,
-      ) || null,
-      unit_price_amount: profile.wholesale_price_per_gram_caller,
-      unit_price_currency: profile.wholesale_currency_caller,
-      retail_amount: profile.retail_price_per_gram_curator,
-      retail_currency: profile.retail_currency,
-      grams: 100,
-    };
-    onAdd(item, { id: profile.curator_account_id, name: profile.curator_account_name });
-    // Keep picker open so buyer can add more teas in sequence.
-  };
-
+  }), [profiles, orderCurrency, supplierAccountId]);
   return (
-    <div className="border-t border-tea-border mt-4 pt-6">
-      {/* Picker header */}
-      <div className="flex items-baseline justify-between mb-4">
-        <p className="font-body text-ui-14 text-tea-text-sec">
-          Pick a tea to add.
-        </p>
-        <button
-          type="button"
-          onClick={onClose}
-          className="text-tea-text-sec hover:text-tea-text transition-colors text-ui-13"
-        >
-          Close
-        </button>
-      </div>
-
-      {/* Search */}
-      <input
-        ref={inputRef}
-        type="text"
-        placeholder="Search by name, origin, or type…"
-        value={query}
-        onChange={e => setQuery(e.target.value)}
-        className="w-full bg-transparent border-b border-tea-border focus:border-tea-gold outline-none text-tea-text font-body text-ui-14 py-1.5 mb-4 transition-colors placeholder:italic placeholder:text-tea-text-sec"
-      />
-
-      {loading && (
-        <div className="animate-pulse space-y-3">
-          {[1, 2, 3].map(i => (
-            <div key={i} className="h-10 bg-tea-surface rounded-[2px]" />
-          ))}
-        </div>
-      )}
-
-      {!loading && filtered.length === 0 && (
-        <p className="font-body italic text-ui-13 text-tea-text-sec leading-[1.6]">
-          {profiles?.length === 0
-            ? 'No teas available in the catalog right now.'
-            : 'No matching teas. Try a different search.'}
-        </p>
-      )}
-
-      {!loading && filtered.length > 0 && (
-        <ul className="divide-y divide-tea-border">
-          {filtered.map(profile => {
-            // Disable when the curator has no active listing for this profile.
-            // The worker requires supplier_listing_id and would 404 on submit.
-            const quoteIssue = wholesaleQuoteIssue(profile, orderCurrency, supplierAccountId);
-            const canAdd = quoteIssue === null;
-            return (
-              <li key={profile.id}>
-                <button
-                  type="button"
-                  onClick={() => canAdd && handleAdd(profile)}
-                  disabled={!canAdd}
-                  className={`w-full text-left py-3 group ${!canAdd ? 'cursor-not-allowed opacity-60' : ''}`}
-                >
-                  <div className={`font-display text-ui-16 leading-[1.2] ${!canAdd ? 'text-tea-text-dim' : 'text-tea-text group-hover:text-tea-gold transition-colors'}`}>
-                    {profile.name}
-                  </div>
-                  <div className="font-body text-ui-12 text-tea-text-sec mt-0.5 leading-[1.4]">
-                    {joinParts(profile.origin_region || profile.origin_country, profile.chinese_name, profile.varietal)}
-                    {canAdd && profile.wholesale_price_per_gram_caller != null ? (
-                      <span className="font-mono ml-2 text-ui-11">
-                        {formatMoney(profile.wholesale_price_per_gram_caller * 100, profile.wholesale_currency_caller, 2)}/100g
-                      </span>
-                    ) : null}
-                    {quoteIssue && <span className="italic ml-2">({quoteIssue})</span>}
-                  </div>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-    </div>
+    <TeaPickDialog title="Add teas" param="wholesale_tea" onClose={onClose} teas={teas}
+      status={catalog.isPending ? 'Loading teas' : catalog.isError ? 'Teas could not load' : null}
+      amounts={{
+        on: id => items.find(item => item.profile_id === id)?.grams ?? 0,
+        set: (tea, grams) => { const profile = profiles.get(tea.id); if (profile) onSet(profile, grams); },
+        price: (tea, grams) => {
+          const profile = profiles.get(tea.id);
+          const each = items.find(item => item.profile_id === tea.id)?.unit_price_amount ?? profile?.wholesale_price_per_gram_caller;
+          return profile && each != null ? formatMoney(each * grams, profile.wholesale_currency_caller, 2) : null;
+        },
+      }} />
   );
 };
 
@@ -482,7 +358,7 @@ function ScopedDraft({ orderId, accountId, userId }: { orderId: string; accountI
   const [supplierAccountId, setSupplierAccountId] = useState<string | null>(null);
 
   // UI state
-  const [pickerOpen, setPickerOpen] = useState(false);
+  const picking = usePickStep('wholesale_tea');
   const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
   const [saveTime, setSaveTime] = useState<string | null>(null);
   const [submitConfirming, setSubmitConfirming] = useState(false);
@@ -544,10 +420,6 @@ function ScopedDraft({ orderId, accountId, userId }: { orderId: string; accountI
   const hasMixedCurrency = items.some(it => !wholesaleCurrenciesMatch(it.unit_price_currency, orderCurrency));
   const subtotal = items.reduce((sum, it) => sum + wholesaleLineTotal(it.grams, it.unit_price_amount), 0);
 
-  const existingProfileIds = useMemo(
-    () => new Set(items.map(it => it.profile_id)),
-    [items],
-  );
 
   // ── Validation ─────────────────────────────────────────────────────────────
 
@@ -686,17 +558,31 @@ function ScopedDraft({ orderId, accountId, userId }: { orderId: string; accountI
 
   // ── Item mutations ─────────────────────────────────────────────────────────
 
-  const handleAddItem = useCallback((item: DraftItem, supplier: { id: string; name: string }) => {
-    setItems(prev => {
-      // Deduplicate by profile_id
-      if (prev.some(it => it.profile_id === item.profile_id)) return prev;
-      return [...prev, item];
-    });
-    // Lock supplier on first item add for new drafts; ignore mismatched suppliers
-    // (the picker only shows profiles from one curator at small network scale today).
-    setSupplierAccountId(prev => prev ?? supplier.id);
-    setSupplierName(prev => prev ?? supplier.name);
-  }, []);
+  const handleSetGrams = useCallback((profile: NetworkCatalogProfile, grams: number) => {
+    const there = items.find(item => item.profile_id === profile.id);
+    if (there) {
+      setItems(prev => grams > 0 ? prev.map(item => item === there ? { ...item, grams } : item) : prev.filter(item => item !== there));
+      return;
+    }
+    // The last line of defense: a listing with no recorded price refuses to be added rather than joining the draft at 0.
+    if (grams <= 0 || wholesaleQuoteIssue(profile, items.length ? orderCurrency : null, supplierAccountId) || profile.wholesale_price_per_gram_caller == null) return;
+    const item: DraftItem = {
+      key: `draft-${profile.id}-${Date.now()}`,
+      profile_id: profile.id,
+      supplier_listing_id: profile.curator_listing_id ?? '',
+      profile_name: profile.name,
+      origin_line: joinParts(profile.origin_region || profile.origin_country, profile.chinese_name, profile.varietal) || null,
+      unit_price_amount: profile.wholesale_price_per_gram_caller,
+      unit_price_currency: profile.wholesale_currency_caller,
+      retail_amount: profile.retail_price_per_gram_curator,
+      retail_currency: profile.retail_currency,
+      grams,
+    };
+    setItems(prev => prev.some(one => one.profile_id === item.profile_id) ? prev : [...prev, item]);
+    // The first tea on a new draft fixes its supplier.
+    setSupplierAccountId(prev => prev ?? profile.curator_account_id);
+    setSupplierName(prev => prev ?? profile.curator_account_name);
+  }, [items, orderCurrency, supplierAccountId]);
 
   const handleGramsChange = useCallback((key: string, grams: number) => {
     setItems(prev =>
@@ -834,25 +720,10 @@ function ScopedDraft({ orderId, accountId, userId }: { orderId: string; accountI
         {/* Add a tea */}
         {isEditable && (
           <div className="pt-4">
-            {!pickerOpen ? (
-              <button
-                type="button"
-                onClick={() => setPickerOpen(true)}
-                className="font-body text-ui-14 text-tea-text-sec hover:text-tea-gold transition-colors group"
-              >
-                {'+ Add a tea'}
-                <span className="inline-block transition-transform group-hover:translate-x-0.5 ml-0.5">
-                  {'→'}
-                </span>
-              </button>
-            ) : (
-              <CatalogPicker
-                onAdd={handleAddItem}
-                onClose={() => setPickerOpen(false)}
-                existingProfileIds={existingProfileIds}
-                orderCurrency={items.length ? orderCurrency : null}
-                supplierAccountId={supplierAccountId}
-              />
+            <button type="button" onClick={picking.show} className="btn-secondary">Add a tea</button>
+            {picking.open && (
+              <CatalogPickDialog items={items} onSet={handleSetGrams} onClose={picking.hide}
+                orderCurrency={items.length ? orderCurrency : null} supplierAccountId={supplierAccountId} />
             )}
           </div>
         )}

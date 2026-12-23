@@ -26,9 +26,10 @@ test('a draft committed before a shop switch stays in its own shop after the lat
   const tea = 'Fixture Yuan tea ' + width + ' pending';
   await page.goto(draftPath, { waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { name: /Add a tea/ }).click();
-  await page.getByPlaceholder('Search by name, origin, or type…').fill(tea);
-  await page.getByRole('button', { name: new RegExp('^' + tea) }).click();
-  await page.getByRole('button', { name: 'Close', exact: true }).click();
+  const teas = page.getByRole('dialog', { name: 'Add teas' });
+  await teas.getByRole('searchbox', { name: 'Search teas' }).fill(tea);
+  await teas.getByRole('button', { name: new RegExp('^Add .* of ' + tea) }).click();
+  await teas.getByRole('button', { name: 'Done' }).click();
   const field = page.getByRole('textbox', { name: 'Shipping address' });
   await field.fill(newAddress);
 

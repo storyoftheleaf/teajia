@@ -25,6 +25,10 @@ export interface PickTea {
   source?: PickSource;
   /** The price a gram or a piece, as it is read: "$0.36/g". */
   rate?: string | null;
+  /** A few words on the line: where it would come from, or that they have had it. */
+  note?: string | null;
+  /** Why this one cannot be chosen; it stays on the list, saying so. */
+  closed?: string | null;
 }
 export interface PickGroup { key: string; title: string; ware: boolean; source?: PickSource; teas: PickTea[] }
 export type PickBy = 'type' | 'seller';

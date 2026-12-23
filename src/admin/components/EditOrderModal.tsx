@@ -1,13 +1,22 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Pencil, Loader2, Plus, Trash2, Search } from 'lucide-react';
+import { Pencil, Loader2, Plus, Trash2 } from 'lucide-react';
 import { api } from '../../lib/api';
 import { useProducts } from '../hooks/useAdminData';
-import Fuse from 'fuse.js';
 import { OrderPayLink } from './OrderPayLink';
 import { enteredNumber } from '../productUpdatePayload';
 import { discountLinePercent } from '../../../shared/invoiceDiscountLine';
 import { Modal } from '../../components/shared/Modal';
 import { updateInvoiceDetails } from '../../lib/invoiceEditApi';
+import { teaAmountTotalUsd } from '../../lib/shopPurchase';
+import { fmtShopPrice } from '../../utils/formatNumber';
+import { usePickStep } from '../../components/shared/TeaPickDialog';
+import type { PickAmounts } from '../../components/shared/TeaPickList';
+import type { PickTea } from '../../components/shared/teaPick';
+import type { Product } from '../types';
+import { productToInventoryItem } from '../utils';
+import { effectivePurpose } from './inventory/domain';
+import { spreadAmount } from './invoiceLineAmounts';
+import { StockPickDialog } from './StockPickDialog';
 
 /**
  * The invoice editor (Adrian, 2026-11-28: "It's not very easy for me to edit
@@ -37,8 +46,12 @@ interface LineItem {
   // else. Loading and saving must both carry it, or editing an order silently
   // erases the name of every custom line on it.
   custom_name?: string | null;
+  /** Added here from the list and still at the shop's price, which follows the amount. */
+  picked?: boolean;
 }
 
+/** A Private tea is the owner's own cabinet and never goes on an invoice. */
+const mayBeSold = (product: Product) => product.status === 'Active' && effectivePurpose(product) !== 'personal';
 const money = (value: number) => `$${value.toFixed(2)}`;
 const dayOf = (stamp: unknown) => (typeof stamp === 'string' ? stamp.slice(0, 10) : '');
 const field = 'w-full min-h-tap bg-tea-surface border border-tea-border rounded-md px-3 py-2 text-ui-14 text-tea-text placeholder:text-tea-text-dim focus:border-tea-gold focus:ring-2 focus:ring-tea-gold/30 focus:outline-none transition-colors disabled:text-tea-text-sec';
@@ -61,22 +74,11 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
   const [loadError, setLoadError] = useState(false);
   const [loadedInvoiceId, setLoadedInvoiceId] = useState<string | null>(null);
   const [loadAttempt, setLoadAttempt] = useState(0);
-  const [addingProduct, setAddingProduct] = useState(false); // history: in-page
-  const [productSearch, setProductSearch] = useState('');
+  const picking = usePickStep('line_tea');
+  const productById = useMemo(() => new Map<string, Product>(products.map(product => [product.id, product])), [products]);
   const status = String(invoice?.status ?? '');
   const itemsLocked = (status !== '' && !['Draft', 'Pending'].includes(status))
     || (invoice?.payment_status && invoice.payment_status !== 'unpaid') || !!invoice?.inventory_deducted;
-
-  const fuse = useMemo(() => new Fuse(products, {
-    keys: ['givenName', 'productName', 'type'],
-    threshold: 0.3,
-    ignoreLocation: true,
-  }), [products]);
-
-  const searchResults = useMemo(() => {
-    if (!productSearch.trim()) return products.slice(0, 10);
-    return fuse.search(productSearch).map(r => r.item).slice(0, 10);
-  }, [productSearch, fuse, products]);
 
   useEffect(() => {
     if (!isOpen || !invoice) return;
@@ -85,8 +87,6 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
     setLoadedInvoiceId(null);
     setLoadError(false);
     setFetching(true);
-    setAddingProduct(false);
-    setProductSearch('');
     setCustomerName(invoice.customer_name || '');
     setInvoiceDate(dayOf(invoice.created_at));
     setShippingCost(invoice.shipping_cost_usd == null ? '0' : String(invoice.shipping_cost_usd));
@@ -123,7 +123,7 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
   if (!isOpen) return null;
 
   const updateItem = (index: number, key: 'quantity' | 'price_at_sale', value: string) => {
-    setItems(prev => prev.map((item, i) => i === index ? { ...item, [key]: value } : item));
+    setItems(prev => prev.map((item, i) => i === index ? { ...item, [key]: value, picked: item.picked && key !== 'price_at_sale' } : item));
   };
 
   const removeItem = (index: number) => {
@@ -134,16 +134,35 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
     setItems(prev => prev.filter((_, i) => i !== index));
   };
 
-  const addProduct = (product: any) => {
-    setItems(prev => [...prev, {
-      product_id: product.id,
-      product_name: product.productName,
-      given_name: product.givenName || product.productName,
-      quantity: '10',
-      price_at_sale: String(product.pricePerGramUSD),
-    }]);
-    setAddingProduct(false);
-    setProductSearch('');
+  // The picker sets how much of a tea is on the invoice. A new line is priced as a new
+  // invoice prices it, on the shop's curve; a line already there keeps its own price.
+  const linePrice = (productId: string, amount: number): string => {
+    const product = productById.get(productId);
+    const rate = product?.fixedRetailPriceUSD ?? product?.pricePerGramUSD ?? null;
+    if (!product || rate === null) return '';
+    return String(product.type === 'Teaware' ? rate : Number((teaAmountTotalUsd(productToInventoryItem(product), rate, amount) / amount).toFixed(6)));
+  };
+  /** The lines with `amount` of a tea in all. */
+  const withAmount = (lines: LineItem[], tea: PickTea, amount: number): LineItem[] => {
+    const mine = lines.filter(item => item.product_id === tea.id);
+    if (!mine.length) return amount > 0 ? [...lines, {
+      product_id: tea.id, product_name: productById.get(tea.id)?.productName ?? tea.name, given_name: tea.name,
+      quantity: String(amount), price_at_sale: linePrice(tea.id, amount), picked: true,
+    }] : lines;
+    const spread = spreadAmount(mine.map(item => enteredNumber(item.quantity) ?? 0), amount);
+    return lines.flatMap(item => {
+      const take = item.product_id === tea.id ? spread[mine.indexOf(item)] : null;
+      if (take === null) return [item];
+      return take > 0 ? [{ ...item, quantity: String(take), price_at_sale: item.picked ? linePrice(tea.id, take) : item.price_at_sale }] : [];
+    });
+  };
+  const pickAmounts: PickAmounts = {
+    on: id => items.reduce((sum, item) => item.product_id === id ? sum + (enteredNumber(item.quantity) ?? 0) : sum, 0),
+    set: (tea, amount) => setItems(prev => withAmount(prev, tea, amount)),
+    price: (tea, amount) => {
+      const mine = withAmount(items, tea, amount).filter(item => item.product_id === tea.id);
+      return mine.some(item => enteredNumber(item.price_at_sale) === null) ? null : fmtShopPrice(mine.reduce((sum, item) => sum + lineTotal(item), 0));
+    },
   };
 
   const lineTotal = (item: LineItem) => (enteredNumber(item.quantity) ?? 0) * (enteredNumber(item.price_at_sale) ?? 0);
@@ -240,42 +259,12 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
                   <span className="label-caps text-tea-text-sec">Lines</span>
                   {!itemsLocked && <button
                     type="button"
-                    onClick={() => setAddingProduct(!addingProduct)}
+                    onClick={picking.show}
                     className="inline-flex items-center gap-1.5 min-h-tap px-2 text-ui-13 text-tea-gold hover:text-tea-gold-lt transition-colors"
                   >
                     <Plus size={14} /> Add tea
                   </button>}
                 </div>
-
-                {!itemsLocked && addingProduct && (
-                  <div className="bg-tea-bg border border-tea-border rounded-md p-3 mb-3">
-                    <div className="relative mb-2">
-                      <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-tea-text-sec" />
-                      <input
-                        type="text"
-                        value={productSearch}
-                        onChange={(e) => setProductSearch(e.target.value)}
-                        placeholder="Find a tea"
-                        aria-label="Find a tea"
-                        className={`${field} pl-9`}
-                        autoFocus
-                      />
-                    </div>
-                    <div className="max-h-48 overflow-y-auto custom-scrollbar space-y-1">
-                      {searchResults.map(product => (
-                        <button
-                          type="button"
-                          key={product.id}
-                          onClick={() => addProduct(product)}
-                          className="w-full min-h-tap text-left px-2 text-ui-13 hover:bg-tea-accent-sub transition-colors flex justify-between items-center gap-2"
-                        >
-                          <span className="text-tea-text truncate">{product.givenName || product.productName}</span>
-                          <span className="text-tea-text-sec text-ui-12 shrink-0 num">${product.pricePerGramUSD.toFixed(2)}/g</span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
 
                 <div className="space-y-2">
                   {items.map((item, index) => {
@@ -402,6 +391,9 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
             {loading ? <Loader2 size={13} className="animate-spin" /> : <Pencil size={13} />} Save changes
           </button>
         </div>
+        {picking.open && !itemsLocked && loadedInvoiceId === invoice?.id && (
+          <StockPickDialog title="Add tea" param="line_tea" onClose={picking.hide} amounts={pickAmounts} keep={mayBeSold} />
+        )}
       </>
     </Modal>
   );

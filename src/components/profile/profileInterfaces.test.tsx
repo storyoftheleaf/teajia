@@ -2,10 +2,10 @@ import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { ProfileEditor } from './ProfileEditor';
-import { ProfileFavoritesEditor } from './ProfileFavoritesEditor';
 import { PublicFavoritesCollection } from './PublicFavoritesCollection';
 import { PaymentChooser } from './PaymentChooser';
 import {
+  favoriteChoices,
   buildPaymentPageUrl,
   canManageHostedMasterSelection,
   canStartProfileDraft,
@@ -17,6 +17,7 @@ import {
   visiblePublicFavorites,
 } from './profileDomain';
 import type {
+  FavoriteTea,
   PaymentMethod,
   ProfileFavorite,
   SelfProfile,
@@ -150,48 +151,12 @@ describe('profile interfaces', () => {
     expect(html).toContain('Please add your current location.');
   });
 
-  it('offers only public teas that have a usable public representation', () => {
-    const html = renderToStaticMarkup(
-      <ProfileFavoritesEditor
-        favorites={[]}
-        availableTeas={[
-          { id: 'public-listing', name: 'Public Listing', is_public: true, public_path: '/shop/product/public-listing' },
-          { id: 'public-profile', name: 'Public Profile', is_public: true, public_path: '/tea/public-profile' },
-          { id: 'hidden', name: 'Hidden Tea', is_public: false, public_path: '/tea/hidden' },
-          { id: 'unrepresented', name: 'Unrepresented Tea', is_public: true, public_path: null },
-        ]}
-        onCreate={async () => {}}
-        onUpdate={async () => {}}
-        onDelete={async () => {}}
-        onReorder={async () => {}}
-      />,
-    );
-
-    expect(html).toContain('Public Listing');
-    expect(html).toContain('Public Profile');
-    expect(html).not.toContain('Hidden Tea');
-    expect(html).not.toContain('Unrepresented Tea');
-  });
-
-  it('uses a name-first public favorites picker instead of exposing canonical ids', () => {
-    const html = renderToStaticMarkup(
-      <ProfileFavoritesEditor
-        favorites={[]}
-        availableTeas={[
-          { id: 'tp_019cf41', name: 'Spring Rou Gui', type: 'Oolong', origin: 'Wuyi', is_public: true, public_path: '/tea/spring-rou-gui' },
-        ]}
-        onCreate={async () => {}}
-        onUpdate={async () => {}}
-        onDelete={async () => {}}
-        onReorder={async () => {}}
-      />,
-    );
-
-    expect(html).toContain('Public favorites');
-    expect(html).toContain('Choose Spring Rou Gui');
-    expect(html).toContain('Spring Rou Gui');
-    expect(html).not.toContain('Canonical tea ID');
-    expect(html).not.toContain('tp_019cf41');
+  it('offers only public teas that have a usable public representation and are not favorites yet', () => {
+    const tea = (id: string, patch: Partial<FavoriteTea> = {}): FavoriteTea => ({ id, name: id, is_public: true, public_path: `/tea/${id}`, ...patch });
+    const choices = favoriteChoices([
+      tea('public-listing'), tea('public-profile'), tea('hidden', { is_public: false }), tea('unrepresented', { public_path: null }), tea('chosen'),
+    ], [{ tea_profile_id: 'chosen' }]);
+    expect(choices.map(choice => choice.id)).toEqual(['public-listing', 'public-profile']);
   });
 
   it('reorders favorites without changing their identity', () => {

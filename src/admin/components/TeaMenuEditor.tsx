@@ -1,12 +1,17 @@
 import React, { useState } from 'react';
-import { Plus, Trash2, ArrowUp, ArrowDown, Search, Leaf, Loader2, X } from 'lucide-react';
+import { Plus, Trash2, ArrowUp, ArrowDown, Leaf, Loader2, X } from 'lucide-react';
 import { api } from '../../lib/api';
 import { useTeaMenu } from '../hooks/useEventData';
-import { useProducts } from '../hooks/useAdminData';
 import { useToast } from './Toast';
 import { TeaMenuItem } from '../../types/events';
 import { ConfirmModal } from './ConfirmModal';
 import { GuestTeaRequests } from './GuestTeaRequests';
+import { usePickStep } from '../../components/shared/TeaPickDialog';
+import type { PickTea } from '../../components/shared/teaPick';
+import type { Product } from '../types';
+import { StockPickDialog } from './StockPickDialog';
+
+const onMenu = (product: Product) => product.type !== 'Teaware' && product.type !== 'Misc' && product.status === 'Active';
 
 interface TeaMenuEditorProps {
   eventId: string;
@@ -15,10 +20,8 @@ interface TeaMenuEditorProps {
 export const TeaMenuEditor: React.FC<TeaMenuEditorProps> = ({ eventId }) => {
   const { showToast } = useToast();
   const { data: menuItems = [], refetch } = useTeaMenu(eventId);
-  const { data: products = [] } = useProducts();
-  const [showPicker, setShowPicker] = useState(false);
+  const picking = usePickStep('menu_tea');
   const [showCustom, setShowCustom] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
   const [customName, setCustomName] = useState('');
   const [customDescription, setCustomDescription] = useState('');
   const [customTeaType, setCustomTeaType] = useState('');
@@ -28,18 +31,18 @@ export const TeaMenuEditor: React.FC<TeaMenuEditorProps> = ({ eventId }) => {
 
   const sortedItems = [...menuItems].sort((a, b) => (a.brewOrder ?? 0) - (b.brewOrder ?? 0));
 
-  const handleAddFromInventory = async (productId: string, productName: string) => {
+  const toggleFromStock = async (tea: PickTea) => {
+    if (loadingAction) return;
+    const there = menuItems.find(item => item.productId === tea.id);
+    if (there) { await handleRemove(there.id); return; }
     setLoadingAction('add');
     try {
       await api.events.upsertTeaMenu(eventId, [{
-        product_id: productId,
-        custom_name: productName,
+        product_id: tea.id,
+        custom_name: tea.name,
         brew_order: menuItems.length,
       }]);
-      refetch();
-      setShowPicker(false);
-      setSearchQuery('');
-      showToast(`${productName} added to menu`, 'success');
+      await refetch();
     } catch (err: any) {
       showToast(err.message || 'Could not add tea to menu. Try again.', 'error');
     } finally {
@@ -143,13 +146,6 @@ export const TeaMenuEditor: React.FC<TeaMenuEditorProps> = ({ eventId }) => {
     }
   };
 
-  // Filter products for picker
-  const teaProducts = products.filter(p =>
-    p.type !== 'Teaware' && p.type !== 'Misc' &&
-    p.status === 'Active' &&
-    (!searchQuery || p.productName.toLowerCase().includes(searchQuery.toLowerCase()) || p.givenName.toLowerCase().includes(searchQuery.toLowerCase()))
-  );
-
   return (
     <div className="relative">
       <GuestTeaRequests eventId={eventId} onAccepted={() => { void refetch(); }} />
@@ -236,61 +232,22 @@ export const TeaMenuEditor: React.FC<TeaMenuEditorProps> = ({ eventId }) => {
       {/* Add Buttons */}
       <div className="flex gap-2">
         <button
-          onClick={() => { setShowPicker(true); setShowCustom(false); }}
+          onClick={() => { setShowCustom(false); picking.show(); }}
           className="btn-secondary"
         >
           <Plus size={12} /> Add from Stock
         </button>
         <button
-          onClick={() => { setShowCustom(true); setShowPicker(false); }}
+          onClick={() => setShowCustom(true)}
           className="btn-secondary"
         >
           <Plus size={12} /> Add custom tea
         </button>
       </div>
 
-      {/* Product Picker */}
-      {showPicker && (
-        <div className="mt-3 bg-tea-bg border border-tea-border rounded-md p-3">
-          <div className="flex items-center justify-between mb-3">
-            <div className="flex items-center gap-2 flex-1">
-              <Search size={14} className="text-tea-text-sec shrink-0" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full border-b border-tea-border bg-transparent focus:border-tea-gold outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50 focus-visible:ring-offset-1 focus-visible:ring-offset-tea-bg text-sm text-tea-text py-1 placeholder:text-tea-text-sec/50"
-                placeholder="Search inventory..."
-                autoFocus
-              />
-            </div>
-            <button onClick={() => setShowPicker(false)} className="text-tea-text-sec hover:text-tea-text p-1 ml-2">
-              <X size={14} />
-            </button>
-          </div>
-          <div className="max-h-48 overflow-y-auto space-y-1">
-            {teaProducts.slice(0, 20).map(product => (
-              <button
-                key={product.id}
-                onClick={() => handleAddFromInventory(product.id, product.productName)}
-                disabled={loadingAction === 'add'}
-                className="w-full flex items-center gap-3 px-3 py-2 hover:bg-tea-elevated/50 transition-colors text-left"
-              >
-                <Leaf size={12} className="text-tea-text-sec shrink-0" />
-                <div className="flex-1 min-w-0">
-                  <span className="text-sm text-tea-text">{product.productName}</span>
-                  {product.givenName && (
-                    <span className="text-xs text-tea-text-sec ml-2">{product.givenName}</span>
-                  )}
-                </div>
-                <span className="text-ui-10 text-tea-text-sec">{product.type}</span>
-              </button>
-            ))}
-            {teaProducts.length === 0 && (
-              <div className="text-center py-4 text-tea-text-sec text-xs">No matching products</div>
-            )}
-          </div>
-        </div>
+      {picking.open && (
+        <StockPickDialog title="Add to the menu" param="menu_tea" onClose={picking.hide} keep={onMenu}
+          toggle={{ on: id => menuItems.some(item => item.productId === id), toggle: tea => void toggleFromStock(tea) }} />
       )}
 
       {/* Custom Tea Form */}

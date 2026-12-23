@@ -30,7 +30,7 @@
 .tea-pick-typed { margin-top: var(--space-3); }
 .tea-pick-typed ~ .tea-pick-empty { display: none; }
 
-.tea-pick-facts { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-body); font-size: var(--fs-ui-13); line-height: 1.4; color: var(--tea-text-sec); }
+.tea-pick-facts { font-family: var(--font-body); font-size: var(--fs-ui-13); line-height: 1.4; color: var(--tea-text-sec); }
 .tea-pick-row { position: relative; }
 .tea-pick-row[data-on]::before { content: ''; position: absolute; inset: 0 auto 0 calc(-1 * var(--space-4)); z-index: 1; width: calc(var(--space-1) / 2); background: var(--tea-gold); }
 .tea-pick-row[data-on] .tea-ledger-row { background-color: rgb(var(--tea-gold-rgb) / 0.12); }

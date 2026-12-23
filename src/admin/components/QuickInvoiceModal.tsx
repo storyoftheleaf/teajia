@@ -20,10 +20,11 @@ import { useStepParam } from '../../hooks/useStepParam';
 import { rateToUsd } from '../../lib/currency';
 import { CapsTabs } from '../../components/shared/CapsTabs';
 import { PickPhoto, TeaPickList, type PickAmounts } from '../../components/shared/TeaPickList';
+import { pickKeys } from '../../components/shared/TeaPickDialog';
 import { useAdminBack } from '../hooks/useAdminBack';
 import { wholePieceOf } from '../../lib/teaPricing';
 import { useSupplierCards } from './inventory/useSupplierCards';
-import { amountWords, invoiceAmountTotal } from './invoiceLineAmounts';
+import { amountWords, invoiceAmountTotal, spreadAmount } from './invoiceLineAmounts';
 import { invoicePickTeas } from './invoicePickTeas';
 import { startAmount } from '../../components/shared/teaPick';
 import { InvoiceLineStrip } from './InvoiceLineStrip';
@@ -224,19 +225,11 @@ const newItem = (): QuickLineItem => ({
   price: 0,
 });
 
-/**
- * The lines with exactly `amount` of a tea being added. Two lines of one tea
- * (two prices) keep their own amounts: the last takes what is added, and what
- * is taken away comes off the end.
- */
+/** The lines with exactly `amount` of a tea being added. */
 function linesWithAmount(lines: QuickLineItem[], productId: string, amount: number): QuickLineItem[] {
   const mine = lines.filter(item => item.productId === productId && !item.saved);
-  let rest = amount;
-  const takes = new Map(mine.map((item, at) => {
-    const take = at === mine.length - 1 ? rest : Math.min(item.quantity, rest);
-    rest = Number((rest - take).toFixed(6));
-    return [item.localId, take];
-  }));
+  const spread = spreadAmount(mine.map(item => item.quantity), amount);
+  const takes = new Map(mine.map((item, at) => [item.localId, spread[at]]));
   return lines.flatMap(item => {
     const take = takes.get(item.localId);
     return take === undefined ? [item] : take > 0 ? [{ ...item, quantity: take }] : [];
@@ -611,7 +604,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
     draftViewRevision.current += 1;
     setSearchParams(current => {
       const out = new URLSearchParams(current);
-      ['invoice_by', 'invoice_ware', 'invoice_type', 'invoice_seller', 'invoice_q', 'invoice_page', 'invoice_open', 'invoice_more'].forEach(key => out.delete(key));
+      [...pickKeys('invoice'), 'invoice_page', 'invoice_open', 'invoice_more'].forEach(key => out.delete(key));
       return out;
     // history: refine
     }, { replace: true });

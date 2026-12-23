@@ -50,3 +50,16 @@ export function invoiceStartAmount(tea: EligibleQuickInvoiceSuggestion): number 
   const options = invoiceAmountOptions(tea, tea.price ?? 0);
   return options.find(o => o.grams === 50)?.grams ?? options[0]?.grams ?? 50;
 }
+
+/**
+ * One tea on several lines (two prices), told to be `amount` in all: each keeps
+ * its own amount, the last takes what is added, and what is taken away comes off the end.
+ */
+export function spreadAmount(quantities: number[], amount: number): number[] {
+  let rest = amount;
+  return quantities.map((quantity, at) => {
+    const take = at === quantities.length - 1 ? rest : Math.min(quantity, rest);
+    rest = Number((rest - take).toFixed(6));
+    return take;
+  });
+}

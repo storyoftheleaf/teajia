@@ -5,6 +5,9 @@ import { api } from '../../lib/api';
 import { LEARN_CURRICULUM } from '../../constants';
 import { adviseProjects } from '../../data/adviseProjects';
 import { Product } from '../types';
+import { Button } from '../../components/shared/Button';
+import { usePickStep } from '../../components/shared/TeaPickDialog';
+import { StockPickDialog } from './StockPickDialog';
 import type { DbArticle } from '../../types';
 
 /**
@@ -65,8 +68,7 @@ interface ContentLinksEditorProps {
 export const ContentLinksEditor: React.FC<ContentLinksEditorProps> = ({ products, onClose }) => {
   const [entityType, setEntityType] = useState<EntityType>('article');
   const [entityId, setEntityId] = useState('');
-  const [adding, setAdding] = useState(false);
-  const [pickerQuery, setPickerQuery] = useState('');
+  const picking = usePickStep('linked_tea');
   const [busy, setBusy] = useState<string | null>(null); // productId being linked/unlinked
   const queryClient = useQueryClient();
   const articlesQuery = useQuery({
@@ -92,22 +94,9 @@ export const ContentLinksEditor: React.FC<ContentLinksEditorProps> = ({ products
     [products, linkedIds],
   );
 
-  const pickerResults = useMemo(() => {
-    if (!pickerQuery.trim()) return [];
-    const q = pickerQuery.toLowerCase();
-    return products
-      .filter(p => !linkedIds.has(p.id) && (
-        p.productName.toLowerCase().includes(q) ||
-        (p.type || '').toLowerCase().includes(q)
-      ))
-      .slice(0, 8);
-  }, [products, linkedIds, pickerQuery]);
-
   const handleEntityTypeChange = (t: EntityType) => {
     setEntityType(t);
     setEntityId('');
-    setPickerQuery('');
-    setAdding(false);
   };
 
   const handleLink = async (productId: string) => {
@@ -116,8 +105,6 @@ export const ContentLinksEditor: React.FC<ContentLinksEditorProps> = ({ products
     try {
       await linkProduct(entityType, entityId, productId);
       await queryClient.invalidateQueries({ queryKey: qKey });
-      setPickerQuery('');
-      setAdding(false);
     } finally {
       setBusy(null);
     }
@@ -179,7 +166,7 @@ export const ContentLinksEditor: React.FC<ContentLinksEditorProps> = ({ products
           <div className="relative">
             <select
               value={entityId}
-              onChange={e => { setEntityId(e.target.value); setAdding(false); setPickerQuery(''); }}
+              onChange={e => { setEntityId(e.target.value); }}
               className="w-full appearance-none bg-tea-elevated border border-tea-border rounded px-3 py-2 text-sm text-tea-text pr-8 focus:outline-none focus:ring-1 focus:ring-tea-gold/40"
               disabled={entityType === 'article' && articlesQuery.isLoading}
             >
@@ -232,57 +219,7 @@ export const ContentLinksEditor: React.FC<ContentLinksEditorProps> = ({ products
                 </ul>
               )}
 
-              {/* Add product */}
-              {!adding ? (
-                <button
-                  onClick={() => setAdding(true)}
-                  className="flex items-center gap-1.5 text-xs text-tea-gold hover:text-tea-gold/80 transition-colors"
-                >
-                  <Plus className="w-3.5 h-3.5" />
-                  Add product
-                </button>
-              ) : (
-                <div className="border border-tea-border rounded bg-tea-elevated p-3">
-                  <input
-                    autoFocus
-                    type="text"
-                    value={pickerQuery}
-                    onChange={e => setPickerQuery(e.target.value)}
-                    placeholder="Search by name or type…"
-                    className="w-full bg-transparent text-sm text-tea-text placeholder:text-tea-text-dim focus:outline-none"
-                  />
-                  {pickerResults.length > 0 && (
-                    <ul className="mt-2 space-y-1 max-h-40 overflow-y-auto border-t border-tea-border pt-2">
-                      {pickerResults.map(p => (
-                        <li key={p.id}>
-                          <button
-                            onClick={() => handleLink(p.id)}
-                            disabled={!!busy}
-                            className="w-full text-left px-2 py-1.5 hover:bg-tea-surface transition-colors disabled:opacity-40 flex items-center gap-2"
-                          >
-                            {busy === p.id ? (
-                              <Loader2 className="w-3 h-3 animate-spin text-tea-gold shrink-0" />
-                            ) : (
-                              <Plus className="w-3 h-3 text-tea-gold shrink-0" />
-                            )}
-                            <span className="font-serif text-sm text-tea-text italic truncate">{p.productName}</span>
-                            <span className="text-ui-11 text-tea-text-sec shrink-0">{p.type}</span>
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  {pickerQuery.trim() && pickerResults.length === 0 && (
-                    <p className="text-xs text-tea-text-dim mt-2">No matching products.</p>
-                  )}
-                  <button
-                    onClick={() => { setAdding(false); setPickerQuery(''); }}
-                    className="mt-2 text-xs text-tea-text-dim hover:text-tea-text transition-colors"
-                  >
-                    Cancel
-                  </button>
-                </div>
-              )}
+              <Button type="button" variant="secondary" size="sm" icon={<Plus size={14} />} onClick={picking.show}>Add product</Button>
             </>
           )}
         </div>
@@ -295,6 +232,10 @@ export const ContentLinksEditor: React.FC<ContentLinksEditorProps> = ({ products
               {' '}· {linkedProducts.length} product{linkedProducts.length === 1 ? '' : 's'} linked
             </p>
           </div>
+        )}
+        {picking.open && entityId && (
+          <StockPickDialog title="Products on this page" param="linked_tea" onClose={picking.hide}
+            toggle={{ on: id => linkedIds.has(id), toggle: tea => void (linkedIds.has(tea.id) ? handleUnlink(tea.id) : handleLink(tea.id)) }} />
         )}
       </div>
     </div>

@@ -216,24 +216,26 @@ for (const who of ['ana', 'jun'] as const) {
     const added = isAna ? { status: 0, body: 'fixture' } : await call(page, session, '/api/me/cellar', { method: 'POST', data: { name: ownTea, type: 'Oolong', grams: 50, costAmount: 10, costCurrency: 'USD' } });
     note(w, 'setup', `${who}'s chest tea ${ownTea}: ${added.status} ${JSON.stringify(added.body).slice(0, 120)}`);
     await step(w, '4a', 'add one of the shop’s teas', { clicks: 2 }, async () => {
-      await w.page.getByLabel('Add a tea').fill('white');
-      const match = w.page.locator('[data-host-tea-match="shop"]').first();
+      await w.page.getByRole('button', { name: 'Add a tea', exact: true }).click();
+      await w.page.getByRole('searchbox', { name: 'Search teas' }).fill('white');
+      const match = w.page.getByTestId('tea-pick-row').getByRole('button', { name: /^Add / }).first();
       await expect(match).toBeVisible({ timeout: 15_000 });
       await match.click();
       await expect(w.page.locator('[data-host-tea]')).toHaveCount(1);
     });
     await step(w, '4b', 'add one of her own', { clicks: 2 }, async () => {
-      await w.page.getByLabel('Add a tea').fill(isAna ? 'chest oolong' : 'Own chest');
-      const match = w.page.locator('[data-host-tea-match="chest"]').first();
+      await w.page.getByRole('searchbox', { name: 'Search teas' }).fill(isAna ? 'chest oolong' : 'Own chest');
+      const match = w.page.getByTestId('tea-pick-row').filter({ hasText: 'Your Tea Chest' }).getByRole('button', { name: /^Add / }).first();
       const found = await match.isVisible({ timeout: 8_000 }).catch(() => false);
       if (isAna) expect.soft(found, 'ana\u2019s chest tea is offered').toBe(true); else note(w, 'jun', `a first-time host has no Tea Chest stock to pour from: found=${found}`);
       if (found) await match.click(); else await w.page.getByRole('button', { name: /as written/ }).click();
       await expect(w.page.locator('[data-host-tea]')).toHaveCount(2);
     });
     await step(w, '4c', 'add one by name only', { clicks: 2 }, async () => {
-      await w.page.getByLabel('Add a tea').fill('Jasmine pearls from my neighbour');
+      await w.page.getByRole('searchbox', { name: 'Search teas' }).fill('Jasmine pearls from my neighbour');
       await w.page.getByRole('button', { name: /as written/ }).click();
       await expect(w.page.locator('[data-host-tea]')).toHaveCount(3);
+      await w.page.getByRole('dialog', { name: 'Teas for the table' }).getByRole('button', { name: 'Done' }).click();
     });
 
     // ── 5. The way to the house, three photographs through the shared editor (per photograph 2) ──
