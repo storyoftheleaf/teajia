@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Papa from 'papaparse';
-import { Upload, X, CheckCircle, Trash2, Loader2, Download, AlertTriangle, ChevronDown } from 'lucide-react';
-import { api } from '../../lib/api';
+import { Upload, X, Trash2, Download, Pencil } from 'lucide-react';
+import { api, ApiError } from '../../lib/api';
 import { useToast } from './Toast';
-import { useFocusTrap } from '../../hooks/useFocusTrap';
+import { Modal } from '../../components/shared/Modal';
 import { BatchPicker } from './BatchPicker';
 import { enteredCostCell } from '../productUpdatePayload';
 import { plainCostWords } from '../../lib/costRefusalWords';
@@ -16,6 +16,15 @@ import {
 } from '../lib/csvImportRows';
 
 type StagingRow = CsvStagingRow;
+const isWare = (row: StagingRow) => row.type.trim().toLowerCase() === 'teaware';
+const inputClass = 'admin-input h-tap mt-1 px-2 w-full min-w-0 text-ui-14';
+const purposeOptions = (
+  <>
+    <option value="working">Working</option>
+    <option value="sample">Sample</option>
+    <option value="personal">Personal</option>
+  </>
+);
 
 // Helper to normalize and find keys
 const getSafeValue = (row: any, keys: string[]) => {
@@ -38,26 +47,34 @@ const getSafeValue = (row: any, keys: string[]) => {
 
 export const CsvImportModal = ({ isOpen, onClose, onComplete }: { isOpen: boolean; onClose: () => void; onComplete: () => void }) => {
   const { showToast } = useToast();
-  const focusTrapRef = useFocusTrap<HTMLDivElement>(isOpen);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const [reading, setReading] = useState(false);
+  const [readError, setReadError] = useState('');
+  const [interruption, setInterruption] = useState('');
   const [stage, setStage] = useState<'upload' | 'staging' | 'uploading'>('upload');
   const [editingBatch, setEditingBatch] = useState(false);
   const [intakeBatchId, setIntakeBatchId] = useState<string | null>(null);
   const [stagingData, setStagingData] = useState<StagingRow[]>([]);
-  const [issueFilter, setIssueFilter] = useState<'all' | 'ready' | 'issues'>('all');
-  const [defaultPurpose, setDefaultPurpose] = useState<'working' | 'sample' | 'personal'>('working');
+  // Keep the chosen rows in place while correcting them. Filtering again
+  // uses the current validation results, including any newly fixed rows.
+  const [filter, setFilter] = useState<{ kind: 'all' | 'ready' | 'issues'; ids?: Set<string> }>({ kind: 'all' });
+  const chooseFilter = (kind: typeof filter.kind, rows = stagingData) => {
+    const ids = kind === 'all' ? undefined : new Set(rows.filter(row => row.isValid === (kind === 'ready')).map(row => row.id));
+    setFilter({ kind, ids });
+  };
+  const [editing, setEditing] = useState<StagingRow | null>(null);
   const [receiptLabel, setReceiptLabel] = useState('');
   
   // Progress State
   const [uploadProgress, setUploadProgress] = useState(0);
   const [totalRecords, setTotalRecords] = useState(0);
 
-  // Mobile expanded card state (only one open at a time)
-  const [expandedRowId, setExpandedRowId] = useState<string | null>(null);
-
   useEffect(() => {
     if (!isOpen) {
       setStage('upload');
       setStagingData([]);
+      setFilter({ kind: 'all' });
+      setEditing(null);
       setUploadProgress(0);
     }
   }, [isOpen]);
@@ -133,16 +150,34 @@ export const CsvImportModal = ({ isOpen, onClose, onComplete }: { isOpen: boolea
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
+    URL.revokeObjectURL(url);
   };
 
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (!file) return;
-
+    if (!file || reading) return;
+    e.target.value = '';
+    setReading(true);
+    setInterruption('');
+    setReadError('');
     Papa.parse(file, {
       header: true,
       skipEmptyLines: 'greedy',
-      complete: (results: any) => {
+      error: () => {
+        setReading(false);
+        setReadError('Couldn’t read this file. Choose a CSV file and try again.');
+      },
+      complete: (results: Papa.ParseResult<Record<string, string>>) => {
+        setReading(false);
+        if (!results.data.length) {
+          setReadError('This file has no stock rows. Add a tea below the column names and try again.');
+          return;
+        }
+        const issue = results.errors.find(error => error.type === 'Quotes' || error.code === 'TooManyFields');
+        if (issue) {
+          setReadError('Check the commas and quotation marks in the CSV file, then try again.');
+          return;
+        }
         const rows = results.data.map((row: any, index: number) => {
           
           const getType = () => getSafeValue(row, ['Type', 'Category']);
@@ -178,6 +213,8 @@ export const CsvImportModal = ({ isOpen, onClose, onComplete }: { isOpen: boolea
              return ['yes', 'true', '1', 'y'].includes(val.toString().toLowerCase().trim());
           };
 
+          const purpose = purposeValue === 'sample' || purposeValue === 'personal' || purposeValue === 'working'
+            ? purposeValue : (isYes(getPersonal()) ? 'personal' : 'working');
           const newRow: StagingRow = {
             id: `row-${index}`,
             type: (getType() || '').trim(),
@@ -193,9 +230,8 @@ export const CsvImportModal = ({ isOpen, onClose, onComplete }: { isOpen: boolea
             vendor: (getVendor() || '').trim(),
             originCountry: (getOriginCountry() || '').trim(),
             originRegion: (getOriginRegion() || '').trim(),
-            isPersonal: isYes(getPersonal()),
-            purpose: purposeValue === 'sample' || purposeValue === 'personal' || purposeValue === 'working'
-              ? purposeValue : (isYes(getPersonal()) ? 'personal' : defaultPurpose),
+            isPersonal: purpose === 'personal',
+            purpose,
             canReorder: isYes(getRestockable()),
             description: (getSafeValue(row, ['Description', 'Desc']) || '').trim(),
             lore: (getSafeValue(row, ['Lore', 'Story', 'Stories', 'History', 'Background']) || '').trim(),
@@ -219,6 +255,7 @@ export const CsvImportModal = ({ isOpen, onClose, onComplete }: { isOpen: boolea
           newRow.errors = validation.errors;
           return newRow;
         });
+        setFilter({ kind: 'all' });
         setStagingData(rows);
         setStage('staging');
       }
@@ -228,12 +265,13 @@ export const CsvImportModal = ({ isOpen, onClose, onComplete }: { isOpen: boolea
   const deleteRow = (id: string) => {
     const newData = stagingData.filter(r => r.id !== id);
     setStagingData(newData);
+    if (!newData.length) setStage('upload');
   };
 
   const updateRow = (id: string, patch: Partial<StagingRow>) => {
     const next = stagingData.map(row => {
       if (row.id !== id) return row;
-      const updated = { ...row, ...patch };
+      const updated = { ...row, ...patch, serverIssue: undefined };
       const validation = validateRow(updated);
       return { ...updated, ...validation };
     });
@@ -241,12 +279,11 @@ export const CsvImportModal = ({ isOpen, onClose, onComplete }: { isOpen: boolea
   };
 
   const applyPurposeToAll = (purpose: 'working' | 'sample' | 'personal') => {
-    setDefaultPurpose(purpose);
     setStagingData(rows => rows.map(row => ({ ...row, purpose, isPersonal: purpose === 'personal' })));
   };
 
   const handleCommit = async () => {
-    if (editingBatch) return;
+    if (editingBatch || stage !== 'staging') return;
     setStage('uploading');
     setUploadProgress(0);
 
@@ -259,356 +296,238 @@ export const CsvImportModal = ({ isOpen, onClose, onComplete }: { isOpen: boolea
       return;
     }
 
-    // Helper: Chunk array into smaller batches
-    const chunkArray = (arr: any[], size: number) => {
-        return Array.from({ length: Math.ceil(arr.length / size) }, (v, i) =>
-            arr.slice(i * size, i * size + size)
-        );
-    };
-
-    /* Sanitize and prepare, in `csvRowToProduct`, which is exported so a test
-       can call it with a blank price cell and read back what it sends. */
-    const preparedRows = rowsToInsert.map(csvRowToProduct);
-
-    // Batch Insert
-    const BATCH_SIZE = 50;
-    const batches = chunkArray(preparedRows, BATCH_SIZE);
-    let processedCount = 0;
+    const products = rowsToInsert.map(csvRowToProduct);
     const confirmedIds = new Set<string>();
     const skippedReasons = new Map<string, string>();
-
-    try {
-        for (let i = 0; i < batches.length; i++) {
-            const batch = batches[i];
-            const outcome = await api.products.bulkCreate(batch, intakeBatchId ?? undefined, receiptLabel.trim() || undefined) as { results?: Array<{ client_row_id: string | null; status: string; reason?: string }> };
-            for (const result of outcome.results || []) {
-              if (!result.client_row_id) continue;
-              if (result.status === 'inserted' || result.status === 'replayed') confirmedIds.add(result.client_row_id);
-              /* The reason lands on the line in the review grid, where a person
-                 reads it, so it arrives in words rather than in column names. */
-              else if (result.status === 'skipped') skippedReasons.set(result.client_row_id, plainCostWords(result.reason) || 'Not imported');
-            }
-            processedCount = confirmedIds.size;
-            setUploadProgress(processedCount);
+    let interrupted = false;
+    const batchSize = 50;
+    for (let start = 0; start < products.length; start += batchSize) {
+      const batch = products.slice(start, start + batchSize);
+      const pending = new Set(batch.map(row => row.client_row_id));
+      let results: unknown;
+      try {
+        const reply = await api.products.bulkCreate(batch, intakeBatchId ?? undefined, receiptLabel.trim() || undefined);
+        results = reply?.results;
+      } catch (error) {
+        // The Worker commits each line separately. An interrupted request can
+        // still report earlier rows that must not be submitted again.
+        if (error instanceof ApiError) results = error.data?.results;
+        interrupted = true;
+      }
+      if (Array.isArray(results)) {
+        for (const result of results) {
+          const id = result?.client_row_id;
+          if (!pending.has(id)) continue;
+          if (result.status === 'inserted' || result.status === 'replayed') confirmedIds.add(id);
+          else if (result.status === 'skipped') skippedReasons.set(id, plainCostWords(result.reason) || 'Not imported');
+          else continue;
+          pending.delete(id);
         }
-
-        // Keep unresolved lines in the review surface; a ready-only commit must
-        // never discard evidence merely because other lines were complete.
-        onComplete();
-        const unresolved = stagingData.filter(row => !confirmedIds.has(row.id)).map(row => {
-          const reason = skippedReasons.get(row.id);
-          return reason ? { ...row, isValid: false, serverIssue: reason, errors: [...row.errors, reason] } : row;
-        });
-        if (unresolved.length > 0) {
-          setStagingData(unresolved);
-          setIssueFilter('issues');
-          setStage('staging');
-          showToast(`${processedCount} ready row${processedCount === 1 ? '' : 's'} imported. ${unresolved.length} still need review.`, 'success');
-        } else {
-          onClose();
-        }
-
-    } catch (error: any) {
-        showToast(`Import stopped: ${error.message}`, 'error');
-        setStage('staging');
+      }
+      setUploadProgress(confirmedIds.size);
+      if (pending.size) interrupted = true;
+      if (interrupted) break;
     }
+
+    const unresolved = stagingData.filter(row => !confirmedIds.has(row.id)).map(row => {
+      const reason = skippedReasons.get(row.id);
+      return reason ? { ...row, isValid: false, serverIssue: reason, errors: [...row.errors, reason] } : row;
+    });
+    if (confirmedIds.size) onComplete();
+    if (!unresolved.length) {
+      onClose();
+      return;
+    }
+    setStagingData(unresolved);
+    chooseFilter(interrupted ? 'all' : 'issues', unresolved);
+    setStage('staging');
+    const count = confirmedIds.size;
+    const message = `${count} row${count === 1 ? '' : 's'} confirmed. ${unresolved.length} left to review.`;
+    setInterruption(interrupted ? `Import interrupted. ${message} Check stock before retrying the remaining rows.` : '');
+    if (!interrupted) showToast(message, count ? 'success' : 'error');
   };
 
   if (!isOpen) return null;
 
-  const visibleRows = stagingData.filter(row => issueFilter === 'all' || (issueFilter === 'ready' ? row.isValid : !row.isValid));
+  const visibleRows = stagingData.filter(row => !filter.ids || filter.ids.has(row.id));
+  const issueFilter = filter.kind;
+  const ready = stagingData.filter(row => row.isValid).length;
+  const issues = stagingData.length - ready;
+  const sharedPurpose = stagingData.every(row => row.purpose === stagingData[0]?.purpose) ? stagingData[0]?.purpose : '';
   const physicalCount = stagingData.filter(row => {
-    const value = row.type.toLowerCase() === 'teaware' ? row.quantityUnits : row.stockAmount;
+    const value = isWare(row) ? row.quantityUnits : row.stockAmount;
     return Number(String(value).replace(/[^0-9.-]/g, '')) > 0;
   }).length;
-
-  const stepNumber = stage === 'upload' ? 1 : stage === 'staging' ? 2 : 3;
-  const stepLabel = stage === 'upload' ? 'Upload' : stage === 'staging' ? 'Review' : 'Import';
+  const submitting = stage === 'uploading';
+  const filters = [
+    ['all', `${stagingData.length} Total`],
+    ['ready', `${ready} Ready`],
+    ['issues', `${issues} ${issues === 1 ? 'Issue' : 'Issues'}`],
+  ] as const;
 
   return (
-    <div className="fixed inset-0 z-modal flex items-center justify-center p-4">
-      <button type="button" aria-hidden onClick={onClose} className="absolute inset-0 bg-tea-bg/70 backdrop-blur-[2px]" />
-      <div ref={focusTrapRef} role="dialog" aria-modal="true" aria-label="CSV import" className="relative bg-tea-surface border border-tea-border rounded-xl shadow-2xl w-full max-w-7xl h-[85vh] flex flex-col">
-        <div className="px-5 pt-5 pb-3 border-b border-tea-border flex items-start justify-between gap-3">
-          <div className="flex-1 min-w-0">
-            <p className="label-caps text-tea-text-dim mb-1">Step {stepNumber} of 3 · {stepLabel}</p>
-            <h3 className="h3 text-tea-text">Import stock</h3>
-            <p className="text-ui-13 text-tea-text-sec mt-1">
-              {stage === 'upload' && 'Select your CSV file.'}
-              {stage === 'staging' && 'Review data before importing.'}
-              {stage === 'uploading' && `Importing ${uploadProgress} of ${totalRecords} records…`}
-            </p>
-          </div>
-          {stage !== 'uploading' && (
-            <button onClick={onClose} className="text-tea-text-sec hover:text-tea-text transition-colors p-1.5 tap-target shrink-0" aria-label="Close">
+    <>
+      <Modal key={stage} isOpen clearBottomNav ariaLabel="CSV import" hideClose initialFocus="container"
+        onClose={() => { if (!submitting) onClose(); }} disableBackdropClose={stage !== 'upload'}
+        className={stage === 'staging' ? '!max-w-6xl' : undefined}>
+        <div className="flex items-center justify-between gap-2 px-3 sm:px-5 py-2 border-b border-tea-border">
+          <h2 className="h3 text-tea-text">Import stock</h2>
+          {!submitting && (
+            <button type="button" onClick={onClose} className="tap-target text-tea-text-sec hover:text-tea-text" aria-label="Close">
               <X size={16} />
             </button>
           )}
         </div>
 
-        <div className="flex-1 overflow-hidden p-6 relative">
-          {stage === 'upload' && (
-            <div className="h-full flex flex-col items-center justify-center gap-6">
-              <div className="w-full max-w-md border-2 border-dashed border-tea-border rounded-xl hover:border-tea-text-sec transition-colors p-10 flex flex-col items-center bg-tea-bg">
-                <Upload size={48} className="text-tea-text-sec mb-4" strokeWidth={1.25} />
-                <label className="btn-primary">
-                  Select CSV File
-                  <input type="file" accept=".csv" className="hidden" onChange={handleFileUpload} />
-                </label>
-                <p className="mt-4 text-tea-text-sec text-ui-13 text-center font-serif italic">
-                    Required: Product Name, Type<br/>
-                    Optional: Stock, Cost, Year, Vendor
-                </p>
-              </div>
-
-              <div className="flex flex-col items-center gap-2">
-                 <button onClick={handleDownloadTemplate} className="btn-secondary">
-                    <Download size={13} /> Download Template
-                 </button>
-              </div>
-            </div>
-          )}
-
-          {stage === 'staging' && (
-            <div className="h-full flex flex-col">
-              <div className="flex flex-wrap justify-between items-center mb-4 gap-3 text-sm">
-                 <div className="flex flex-wrap gap-2" aria-label="Import review counts">
-                    <button type="button" onClick={() => setIssueFilter('all')} className="btn-secondary btn-words">{stagingData.length} Total</button>
-                    <button type="button" onClick={() => setIssueFilter('ready')} className="btn-secondary btn-words"><CheckCircle size={14} className="inline mr-1" />{stagingData.filter(r => r.isValid).length} Ready</button>
-                    <button type="button" onClick={() => setIssueFilter('issues')} className="btn-secondary btn-words"><AlertTriangle size={14} className="inline mr-1" />{stagingData.filter(r => !r.isValid).length} Issues</button>
-                    <span className="px-2 py-1 text-tea-text-sec">{physicalCount} opening balance{physicalCount === 1 ? '' : 's'}</span>
-                 </div>
-                 <label className="flex items-center gap-2 text-ui-12 text-tea-text-sec">
-                   Purpose for all
-                   <select aria-label="Purpose for all rows" value={defaultPurpose} onChange={e => applyPurposeToAll(e.target.value as 'working' | 'sample' | 'personal')} className="bg-tea-surface border border-tea-border rounded-md px-2 py-1 text-tea-text">
-                     <option value="working">Working</option><option value="sample">Sample</option><option value="personal">Personal</option>
-                   </select>
-                 </label>
-              </div>
-
-              {/* Mobile card list */}
-              <div className="block md:hidden flex-1 overflow-auto pb-24">
-                <div className="label-caps text-tea-text-sec px-1 pb-2">
-                  Reviewing {stagingData.length} item{stagingData.length !== 1 ? 's' : ''}
-                </div>
-                {visibleRows.map((row, idx) => {
-                  const isExpanded = expandedRowId === row.id;
-                  const hasErrors = row.errors.length > 0;
-                  return (
-                    <div key={row.id} className={`border border-tea-border rounded-xl mb-2 overflow-hidden ${hasErrors ? 'border-tea-gold/40' : ''}`}>
-                      {/* Collapsed header, tap to expand */}
-                      <button
-                        className={`w-full text-left px-4 py-2.5 flex items-center gap-3 transition-colors ${isExpanded ? 'bg-tea-surface/60' : idx % 2 === 0 ? 'bg-transparent' : 'bg-tea-surface/20'} active:bg-tea-surface/80`}
-                        onClick={() => setExpandedRowId(isExpanded ? null : row.id)}
-                      >
-                        {/* Status indicator */}
-                        <span className="flex-shrink-0">
-                          {hasErrors ? (
-                            <AlertTriangle size={14} className="text-tea-gold" aria-label={row.errors.join(', ')} />
-                          ) : row.status === 'Draft' ? (
-                            <span className="text-ui-9 font-mono text-tea-text-sec bg-tea-text-sec/10 px-1.5 py-0.5 rounded-md">DRAFT</span>
-                          ) : (
-                            <span className="text-ui-9 font-mono text-tea-text bg-tea-text/10 px-1.5 py-0.5 rounded-md">ACTIVE</span>
-                          )}
-                        </span>
-
-                        {/* Name + type */}
-                        <div className="flex-1 min-w-0">
-                          <div className="text-sm font-medium text-tea-text truncate">
-                            {row.givenName || row.productName || <span className="text-tea-text-sec/50 italic">Unnamed</span>}
-                          </div>
-                          <div className="flex items-center gap-1.5 text-ui-10 text-tea-text-sec/70 mt-0.5">
-                            <span className={isMissingOrUnknown(row.type) ? 'text-tea-gold/80 italic' : ''}>{row.type || 'No type'}</span>
-                            {row.costAmount && !isMissingOrUnknown(row.costAmount) && (
-                              <>
-                                <span className="opacity-40">·</span>
-                                <span className="font-mono">{row.costAmount} {row.currency}</span>
-                              </>
-                            )}
-                            {row.stockAmount && !isMissingOrUnknown(row.stockAmount) && (
-                              <>
-                                <span className="opacity-40">·</span>
-                                <span className="font-mono">{row.stockAmount}g stock</span>
-                              </>
-                            )}
-                          </div>
-                        </div>
-
-                        <ChevronDown size={14} className={`flex-shrink-0 text-tea-text-sec/30 transition-transform duration-200 ${isExpanded ? 'rotate-180' : ''}`} />
-                      </button>
-
-                      {/* Expanded detail */}
-                      {isExpanded && (
-                        <div className="bg-tea-surface/40 border-t border-tea-border px-4 py-3">
-                          {hasErrors && (
-                            <div className="mb-3 px-3 py-2 bg-tea-gold/10 rounded-xl text-xs text-tea-gold">
-                              {row.errors.join(' · ')}
-                            </div>
-                          )}
-                          {Number(row.type.toLowerCase() === 'teaware' ? row.quantityUnits : row.stockAmount) > 0 && (
-                            <p className="mb-3 text-ui-12 text-tea-text-sec">Opening balance: 0 → {row.type.toLowerCase() === 'teaware' ? row.quantityUnits : row.stockAmount}{row.type.toLowerCase() === 'teaware' ? ' units' : 'g'} · one receipt movement</p>
-                          )}
-                          <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
-                            <label>Purpose<select aria-label={`Purpose for ${row.productName || row.givenName || `row ${idx + 1}`}`} value={row.purpose} onChange={e => updateRow(row.id, { purpose: e.target.value as StagingRow['purpose'], isPersonal: e.target.value === 'personal' })} className="block mt-1 bg-tea-surface border border-tea-border rounded-md px-2 py-1"><option value="working">Working</option><option value="sample">Sample</option><option value="personal">Personal</option></select></label>
-                            <div>
-                              <dt className="label-caps text-tea-text-dim">Product name</dt>
-                              <dd><input aria-label={`Product name row ${idx + 1}`} value={row.productName} onChange={e => updateRow(row.id, { productName: e.target.value })} className="w-full mt-1 bg-tea-surface border border-tea-border rounded-md px-2 py-1 text-tea-text" /></dd>
-                            </div>
-                            <div>
-                              <dt className="label-caps text-tea-text-dim">Type</dt>
-                              <dd><input aria-label={`Type row ${idx + 1}`} value={row.type} onChange={e => updateRow(row.id, { type: e.target.value })} className="w-full mt-1 bg-tea-surface border border-tea-border rounded-md px-2 py-1 text-tea-text" /></dd>
-                            </div>
-                            {row.year && (
-                              <div>
-                                <dt className="label-caps text-tea-text-dim">Year</dt>
-                                <dd className="text-tea-text-sec font-serif italic mt-0.5">{row.year}</dd>
-                              </div>
-                            )}
-                            <div>
-                              <dt className="label-caps text-tea-text-dim">Grams purchased</dt>
-                              <dd className={`font-mono mt-0.5 ${isMissingOrUnknown(row.grams) ? 'text-tea-text-sec/50 italic' : 'text-tea-text'}`}>{row.grams || '—'}</dd>
-                            </div>
-                            <div>
-                              <dt className="label-caps text-tea-text-dim">Stock</dt>
-                              <dd className={`font-mono mt-0.5 ${isMissingOrUnknown(row.stockAmount) ? 'text-tea-text-sec/50 italic' : 'text-tea-text'}`}>{row.stockAmount || '—'}</dd>
-                            </div>
-                            <div>
-                              <dt className="label-caps text-tea-text-dim">Cost</dt>
-                              <dd className={`font-mono mt-0.5 ${isMissingOrUnknown(row.costAmount) ? 'text-tea-text-sec/50 italic' : 'text-tea-text'}`}>{row.costAmount || '—'}</dd>
-                            </div>
-                            <div>
-                              <dt className="label-caps text-tea-text-dim">Currency</dt>
-                              <dd className={`font-mono mt-0.5 ${isMissingOrUnknown(row.currency) ? 'text-tea-text-sec/50 italic' : 'text-tea-text'}`}>{row.currency || '—'}</dd>
-                            </div>
-                            {row.vendor && (
-                              <div>
-                                <dt className="label-caps text-tea-text-dim">Vendor</dt>
-                                <dd className="text-tea-text-sec mt-0.5">{row.vendor}</dd>
-                              </div>
-                            )}
-                            <div>
-                              <dt className="label-caps text-tea-text-dim">Restock</dt>
-                              <dd className="mt-0.5">{row.canReorder ? <span className="text-tea-text font-serif italic">Yes</span> : <span className="text-tea-text-sec/50">—</span>}</dd>
-                            </div>
-                            <div>
-                              <dt className="label-caps text-tea-text-dim">Personal</dt>
-                              <dd className="mt-0.5">{row.isPersonal ? <span className="text-tea-text font-serif italic">Yes</span> : <span className="text-tea-text-sec/50">—</span>}</dd>
-                            </div>
-                          </dl>
-                          <div className="mt-3 pt-3 border-t border-tea-border flex justify-end">
-                            <button
-                              onClick={() => deleteRow(row.id)}
-                              className="flex items-center gap-1.5 text-xs text-tea-text-sec hover:text-tea-gold transition-colors"
-                            >
-                              <Trash2 size={13} /> Remove
-                            </button>
-                          </div>
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Desktop table */}
-              <div className="hidden md:block flex-1 overflow-auto border border-tea-border rounded-xl bg-tea-surface">
-                <table className="w-full text-left text-xs whitespace-nowrap">
-                  <thead className="bg-tea-bg label-caps text-tea-text-dim sticky top-0 z-sticky">
-                    <tr>
-                      <th className="p-3 border-b border-tea-border">State</th>
-                      <th className="p-3 border-b border-tea-border">Purpose</th>
-                      <th className="p-3 border-b border-tea-border">Type</th>
-                      <th className="p-3 border-b border-tea-border">Given name</th>
-                      <th className="p-3 border-b border-tea-border">Product name</th>
-                      <th className="p-3 border-b border-tea-border">Year</th>
-                      <th className="p-3 border-b border-tea-border bg-tea-bg/50">Grams</th>
-                      <th className="p-3 border-b border-tea-border bg-tea-bg/50">Stock</th>
-                      <th className="p-3 border-b border-tea-border bg-tea-bg/50">Cost</th>
-                      <th className="p-3 border-b border-tea-border bg-tea-bg/50">Curr</th>
-                      <th className="p-3 border-b border-tea-border">Vendor</th>
-                      <th className="p-3 border-b border-tea-border">Restock?</th>
-                      <th className="p-3 border-b border-tea-border">Personal?</th>
-                      <th className="p-3 border-b border-tea-border"></th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-tea-border">
-                    {visibleRows.map(row => (
-                      <tr key={row.id} className="hover:bg-tea-bg/30 transition-colors">
-                        <td className="p-2 text-center">
-                            {row.errors.length > 0 ? (
-                                <div title={row.errors.join(', ')} className="flex justify-center cursor-help">
-                                    <AlertTriangle size={14} className="text-tea-gold" />
-                                </div>
-                            ) : row.status === 'Draft' ? (
-                                <span className="px-1.5 py-0.5 rounded-md bg-tea-text-sec/10 text-tea-text-sec border border-tea-text-sec/20 text-ui-10 font-mono">DRAFT</span>
-                            ) : (
-                                <span className="px-1.5 py-0.5 rounded-md bg-tea-text/10 text-tea-text border border-tea-text/20 text-ui-10 font-mono">ACTIVE</span>
-                            )}
-                        </td>
-                        <td className="p-2"><select aria-label={`Purpose for ${row.productName || row.givenName}`} value={row.purpose} onChange={e => updateRow(row.id, { purpose: e.target.value as StagingRow['purpose'], isPersonal: e.target.value === 'personal' })} className="bg-tea-surface border border-tea-border rounded-md px-2 py-1 text-tea-text"><option value="working">Working</option><option value="sample">Sample</option><option value="personal">Personal</option></select></td>
-                        <td className={`p-2 text-tea-text-sec ${isMissingOrUnknown(row.type) ? 'bg-tea-gold/10' : ''}`}><input aria-label={`Type for ${row.productName || row.givenName || 'unnamed row'}`} value={row.type} onChange={e => updateRow(row.id, { type: e.target.value })} className="w-28 bg-transparent border-b border-tea-border px-1 py-1 text-tea-text" /></td>
-                        <td className="p-2 text-tea-text">{row.givenName}</td>
-                        <td className="p-2 text-tea-text font-serif"><input aria-label={`Product name for ${row.productName || row.givenName || 'unnamed row'}`} value={row.productName} onChange={e => updateRow(row.id, { productName: e.target.value })} className="w-40 bg-transparent border-b border-tea-border px-1 py-1 text-tea-text" /></td>
-                        <td className="p-2 text-tea-text-sec font-serif italic">{row.year}</td>
-
-                        <td className={`p-2 bg-tea-bg/30 font-mono ${isMissingOrUnknown(row.grams) ? 'text-tea-text-sec italic' : 'text-tea-text'}`}>{row.grams}</td>
-                        <td className={`p-2 bg-tea-bg/30 font-mono ${isMissingOrUnknown(row.stockAmount) ? 'text-tea-text-sec italic' : 'text-tea-text'}`}>{row.stockAmount}</td>
-                        <td className={`p-2 bg-tea-bg/30 font-mono ${isMissingOrUnknown(row.costAmount) ? 'text-tea-text-sec italic' : 'text-tea-text'}`}>{row.costAmount}</td>
-                        <td className={`p-2 bg-tea-bg/30 font-mono ${isMissingOrUnknown(row.currency) ? 'text-tea-text-sec italic' : 'text-tea-text'}`}>{row.currency}</td>
-
-                        <td className="p-2 text-tea-text-sec">{row.vendor}</td>
-
-                        <td className="p-2 text-center">
-                            {row.canReorder ? <span className="text-tea-text font-serif italic">Yes</span> : <span className="text-tea-text-sec/50">-</span>}
-                        </td>
-                        <td className="p-2 text-center">
-                             {row.isPersonal ? <span className="text-tea-gold font-serif italic">Yes</span> : <span className="text-tea-text-sec/50">-</span>}
-                        </td>
-
-                        <td className="p-2 text-center"><button onClick={() => deleteRow(row.id)} className="text-tea-text-sec hover:text-tea-gold transition-colors"><Trash2 size={14} /></button></td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          )}
-
-          {stage === 'uploading' && (
-            <div className="h-full flex flex-col items-center justify-center">
-              <Loader2 size={48} className="text-tea-gold animate-spin mb-4" />
-              <h3 className="text-xl font-serif text-tea-text">Importing Data...</h3>
-              <div className="w-64 h-1 bg-tea-border rounded-full mt-6 overflow-hidden">
-                 <div 
-                    className="h-full bg-tea-gold transition-all duration-300"
-                    style={{ width: `${totalRecords > 0 ? (uploadProgress / totalRecords) * 100 : 0}%` }}
-                 ></div>
-              </div>
-              <p className="text-xs text-tea-text-sec mt-4 font-mono">{uploadProgress} / {totalRecords}</p>
-            </div>
-          )}
-        </div>
-
-        {stage === 'staging' && (
-          <div className="border-t border-tea-border bg-tea-bg/40 rounded-b-xl flex-shrink-0">
-            <div className="px-5 pt-3 pb-1 flex flex-wrap gap-3">
-              <div className="w-full max-w-sm"><BatchPicker value={intakeBatchId} onChange={setIntakeBatchId} onEditingChange={setEditingBatch} label="Add this import to batch" /></div>
-              <label className="w-full max-w-sm text-ui-12 text-tea-text-sec">Receipt / invoice label
-                <input value={receiptLabel} onChange={e => setReceiptLabel(e.target.value)} placeholder="Invoice, WeChat order, or delivery" className="mt-1 w-full bg-tea-surface border border-tea-border rounded-md px-3 py-2 text-tea-text" />
-              </label>
-            </div>
-            <div className="flex justify-between gap-2 px-5 py-3">
-              <div className="flex items-center gap-3">
-                <button onClick={onClose} className="px-2 py-1 text-xs text-tea-text-sec hover:text-tea-text transition-colors">Cancel</button>
-                <button onClick={() => setStage('upload')} className="px-2 py-1 text-xs text-tea-text-sec hover:text-tea-text transition-colors">Back</button>
-              </div>
-              <button onClick={handleCommit} disabled={editingBatch || !stagingData.some(row => row.isValid)} className="btn-primary btn-words">
-                  Import Ready ({stagingData.filter(row => row.isValid).length})
+        {stage === 'upload' && (
+          <div className="p-4 space-y-3">
+            <p className="text-ui-14 text-tea-text">Choose a CSV with the product name, type, cost and currency. Include stock in grams, or units for teaware.</p>
+            {readError && <p role="alert" className="text-ui-13 text-tea-text-sec">{readError}</p>}
+            <input ref={fileInput} type="file" accept=".csv" className="hidden" onChange={handleFileUpload} />
+            <div className="flex flex-wrap items-center justify-end gap-2">
+              <button type="button" onClick={handleDownloadTemplate} className="btn-secondary tap-target !min-h-tap">
+                <Download size={14} /> Download template
+              </button>
+              <button type="button" className="btn-primary tap-target !min-h-tap" disabled={reading} onClick={() => fileInput.current?.click()}>
+                <Upload size={14} /> {reading ? 'Reading file…' : 'Select CSV file'}
               </button>
             </div>
           </div>
         )}
-      </div>
-    </div>
+
+        {stage === 'staging' && (
+          <>
+            {interruption && <p role="alert" className="text-ui-13 text-tea-text px-3 sm:px-5 pt-3">{interruption}</p>}
+            <div className="flex flex-wrap items-center justify-between gap-2 px-3 sm:px-5 py-2">
+              <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Filter stock rows">
+                {filters.map(([filter, label]) => (
+                  <button type="button" key={filter} aria-pressed={issueFilter === filter}
+                    onClick={() => chooseFilter(filter)}
+                    className={`tap-target text-ui-12 px-2 ${issueFilter === filter ? 'pill-active' : 'pill'}`}>
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <span className="text-ui-12 text-tea-text-sec">{physicalCount} opening balance{physicalCount === 1 ? '' : 's'}</span>
+              <label className="flex items-center gap-2 text-ui-12 text-tea-text-sec">
+                <span className="shrink-0">Purpose for all</span>
+                <select aria-label="Purpose for all rows" value={sharedPurpose}
+                  onChange={e => applyPurposeToAll(e.target.value as StagingRow['purpose'])}
+                  className={inputClass}>
+                  {!sharedPurpose && <option value="" disabled>Mixed</option>}
+                  {purposeOptions}
+                </select>
+              </label>
+            </div>
+
+            <ul aria-label="Stock rows" className="divide-y divide-tea-border border-y border-tea-border">
+              {visibleRows.map(row => {
+                const name = row.productName || row.givenName || 'unnamed row';
+                const stock = isWare(row) ? row.quantityUnits : row.stockAmount;
+                const stockText = isMissingOrUnknown(stock) ? 'No count' : `${stock} ${isWare(row) ? 'units' : 'g'}`;
+                const costText = isMissingOrUnknown(row.costAmount) ? 'No cost' : `${row.costAmount} ${row.currency || '—'}`;
+                return (
+                  <li key={row.id} className="px-3 sm:px-5 py-2 space-y-1">
+                    <div className="flex items-center gap-2 text-ui-12 text-tea-text-sec">
+                      <p className="min-w-0 break-words flex-1">
+                        {[row.isValid ? row.status : 'Check row', row.givenName !== row.productName && row.givenName, row.year,
+                          row.vendor, !isWare(row) && !isMissingOrUnknown(row.grams) && `${row.grams} g purchased`,
+                          row.canReorder && 'Restockable'].filter(Boolean).join(' · ')}
+                      </p>
+                      <button type="button" onClick={() => deleteRow(row.id)} className="tap-target shrink-0 text-tea-text-sec hover:text-tea-text" aria-label={`Remove ${name}`}>
+                        <Trash2 size={15} />
+                      </button>
+                    </div>
+                    {row.errors.length > 0 && <p className="text-ui-13 text-tea-text" title={row.errors.join(', ')}>{row.errors.join(' · ')}</p>}
+                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-6 items-end">
+                      <label className="col-span-2 min-w-0 text-ui-12 text-tea-text-sec">
+                        Product name
+                        <input aria-label={`Product name for ${name}`} value={row.productName} placeholder={row.givenName || undefined}
+                          onChange={e => updateRow(row.id, { productName: e.target.value })} className={inputClass} />
+                      </label>
+                      <label className="min-w-0 text-ui-12 text-tea-text-sec">
+                        Type
+                        <input aria-label={`Type for ${name}`} value={row.type} onChange={e => updateRow(row.id, { type: e.target.value })} className={inputClass} />
+                      </label>
+                      <label className="min-w-0 text-ui-12 text-tea-text-sec">
+                        Purpose
+                        <select aria-label={`Purpose for ${name}`} value={row.purpose}
+                          onChange={e => updateRow(row.id, { purpose: e.target.value as StagingRow['purpose'], isPersonal: e.target.value === 'personal' })}
+                          className={inputClass}>{purposeOptions}</select>
+                      </label>
+                      <button type="button" className="btn-secondary btn-words tap-target !min-h-tap col-span-2 min-w-0"
+                        aria-label={`Edit stock and cost for ${name}, ${stockText}, ${costText}`}
+                        onClick={event => { event.currentTarget.focus(); setEditing(row); }}>
+                        <Pencil size={13} className="shrink-0" />
+                        <span className="min-w-0 truncate">{stockText} · {costText}</span>
+                      </button>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+            {!visibleRows.length && <p role="status" className="px-3 sm:px-5 py-3 text-ui-13 text-tea-text-sec">
+              {issueFilter === 'issues' ? 'No rows need review.' : 'No rows are ready yet.'}
+            </p>}
+
+            <div className="px-3 sm:px-5 py-3 space-y-3">
+              <div className="grid sm:grid-cols-2 gap-3">
+                <div className="min-w-0">
+                  <BatchPicker value={intakeBatchId} onChange={setIntakeBatchId} onEditingChange={setEditingBatch} label="Add this import to batch" />
+                </div>
+                <label className="min-w-0 text-ui-12 text-tea-text-sec">Receipt / invoice label
+                  <input value={receiptLabel} onChange={e => setReceiptLabel(e.target.value)} placeholder="Invoice or delivery" className={inputClass} />
+                </label>
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-1">
+                <div className="flex items-center gap-1">
+                  <button type="button" onClick={onClose} className="tap-target text-ui-12 text-tea-text-sec hover:text-tea-text">Cancel</button>
+                  <button type="button" onClick={() => setStage('upload')} className="tap-target text-ui-12 text-tea-text-sec hover:text-tea-text">Back</button>
+                </div>
+                <button type="button" onClick={handleCommit} disabled={editingBatch || ready === 0} className="btn-primary btn-words tap-target !min-h-tap">
+                  Import Ready ({ready})
+                </button>
+              </div>
+            </div>
+          </>
+        )}
+
+        {submitting && (
+          <div className="p-5 space-y-2" role="status">
+            <p className="text-ui-14 text-tea-text">Importing {uploadProgress} of {totalRecords} rows…</p>
+            <progress className="w-full" aria-label="Imported rows" value={uploadProgress} max={totalRecords} />
+          </div>
+        )}
+      </Modal>
+      {editing && (
+        <Modal isOpen clearBottomNav title="Stock and cost" onClose={() => setEditing(null)}>
+          <form className="p-4 space-y-3 text-ui-13 text-tea-text-sec" onSubmit={event => {
+            event.preventDefault();
+            updateRow(editing.id, { costAmount: editing.costAmount, currency: editing.currency.trim(),
+              quantityUnits: editing.quantityUnits, stockAmount: editing.stockAmount });
+            setEditing(null);
+          }}>
+            <p className="break-words text-tea-text">{editing.productName || editing.givenName || 'Unnamed row'}</p>
+            <label className="block">
+              {isWare(editing) ? 'Units in stock' : 'Stock in grams'}
+              <input inputMode="decimal" value={isWare(editing) ? editing.quantityUnits : editing.stockAmount}
+                onChange={e => setEditing({ ...editing, [isWare(editing) ? 'quantityUnits' : 'stockAmount']: e.target.value })} className={inputClass} />
+            </label>
+            <div className="grid grid-cols-2 gap-2">
+              <label className="min-w-0">Total cost
+                <input inputMode="decimal" value={editing.costAmount} onChange={e => setEditing({ ...editing, costAmount: e.target.value })} className={inputClass} />
+              </label>
+              <label className="min-w-0">Currency
+                <input value={editing.currency} onChange={e => setEditing({ ...editing, currency: e.target.value })} className={inputClass} />
+              </label>
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <button type="button" onClick={() => setEditing(null)} className="tap-target text-tea-text-sec hover:text-tea-text">Cancel</button>
+              <button type="submit" className="btn-primary tap-target !min-h-tap">Save row</button>
+            </div>
+          </form>
+        </Modal>
+      )}
+    </>
   );
 };

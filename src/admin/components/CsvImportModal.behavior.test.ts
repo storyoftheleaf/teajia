@@ -31,6 +31,11 @@ beforeAll(async () => {
   if (!address || typeof address === 'string') throw new Error('Missing test port');
   origin = `http://127.0.0.1:${address.port}`;
   browser = await chromium.launch({ headless: true });
+  // Compile the real modal, its dependencies and styles before the interactions.
+  const first = await browser.newPage();
+  await first.goto(`${origin}/__csv-import-modal-test`);
+  await first.waitForFunction(() => Boolean((window as any).csvImportModalTest));
+  await first.close();
 }, 30_000);
 
 afterAll(async () => { await browser?.close(); await server?.close(); }, 30_000);
@@ -69,12 +74,9 @@ describe('CsvImportModal cost refusal in plain words', () => {
     await expect.poll(() => page.getByRole('button', { name: /Import Ready/ }).count()).toBeGreaterThan(0);
     await page.getByRole('button', { name: /Import Ready/ }).click();
 
-    // The desktop review table shows the reason as the issue icon's title
-    // (row.errors.join(', ')), not as always-visible text, so read that
-    // attribute rather than searching rendered text nodes for it.
-    await expect.poll(() => page.locator('td div[title]').count(),
-      { message: 'the skipped row never grew an issue marker' }).toBeGreaterThan(0);
-    const reason = await page.locator('td div[title]').first().getAttribute('title');
+    const issue = page.getByRole('list', { name: 'Stock rows' }).locator('p[title]');
+    await issue.waitFor({ state: 'visible' });
+    const reason = await issue.innerText();
     expect(reason, 'the operator-facing plain-words sentence never reached the row')
       .toContain('What did this cost? Enter the price, or 0 if it was a gift.');
     expect(reason, 'the raw server marker leaked onto the screen instead of the plain-words sentence')
