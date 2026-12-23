@@ -42,8 +42,8 @@ export function StudioReferralForm({ shipment, line, busy, save, saved, cancel }
       <label>Observed quantity ({u(line.unit)}, optional)<input name="observed" type="number" min="0" step={line.unit === 'unit' ? '1' : 'any'} disabled={busy}/></label>
     </div>
     <div className="flex flex-wrap justify-between gap-2">
-      <Button variant="plain" className="tap-target purchase-tracking-button" type="button" disabled={busy} onClick={cancel}>Cancel</Button>
-      <Button variant="plain" className="tap-target purchase-tracking-button" type="submit" disabled={busy}>Save referral</Button>
+      <Button variant="plain" className="btn-secondary btn-sm btn-words purchase-tracking-button" type="button" disabled={busy} onClick={cancel}>Cancel</Button>
+      <Button variant="plain" className="btn-secondary btn-sm btn-words purchase-tracking-button" type="submit" disabled={busy}>Save referral</Button>
     </div>
     <LogisticsActionError message={error} recovery="Check the report and use Save referral to try again."/>
   </form>;
@@ -79,13 +79,13 @@ export function StudioReferralReview({ shipment, line, referral, canResolve, bus
     }}>
       <label>Resolution<textarea className="admin-input w-full resize-none" name="resolution" rows={2} maxLength={1000} required disabled={busy}/></label>
       <p className="text-tea-text-sec">Resolving the discrepancy leaves stock unchanged.</p>
-      <div className="flex justify-end"><Button variant="plain" className="tap-target purchase-tracking-button" type="submit" disabled={busy}>Resolve referral</Button></div>
+      <div className="flex justify-end"><Button variant="plain" className="btn-secondary btn-sm btn-words purchase-tracking-button" type="submit" disabled={busy}>Resolve referral</Button></div>
       <LogisticsActionError message={error} recovery="Check the resolution and try again."/>
     </form>}
     {referral.resolved_at && onReturnToReceipt && (shipment.state === 'in_transit' || shipment.state === 'partially_received') &&
       line.quantity > line.received_quantity && <div className="flex flex-wrap items-center justify-between gap-2">
         <p role="status" className="text-tea-text-sec">Discrepancy resolved. Confirm the remaining stock after counting it.</p>
-        <Button variant="plain" className="tap-target purchase-tracking-button" type="button" disabled={busy}
+        <Button variant="plain" className="btn-secondary btn-sm btn-words purchase-tracking-button" type="button" disabled={busy}
           onClick={onReturnToReceipt}>Return to this receipt</Button>
       </div>}
   </div>;

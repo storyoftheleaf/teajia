@@ -352,8 +352,7 @@ export const TastingCardModal: React.FC<TastingCardModalProps> = ({ entry, onClo
             type="button"
             onClick={handleDownload}
             disabled={exporting}
-            className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-xl bg-tea-surface border border-tea-border text-tea-text text-ui-13 font-medium transition-opacity disabled:opacity-50"
-            style={{ fontFamily: 'var(--font-display)' }}
+            className="btn-secondary flex-1"
           >
             <Download size={15} />
             {done ? 'Saved' : 'Download'}
@@ -362,8 +361,7 @@ export const TastingCardModal: React.FC<TastingCardModalProps> = ({ entry, onClo
             type="button"
             onClick={handleShare}
             disabled={exporting}
-            className="flex-1 flex items-center justify-center gap-2 py-3.5 rounded-xl bg-tea-gold text-ui-13 font-semibold transition-opacity disabled:opacity-50"
-            style={{ fontFamily: 'var(--font-display)', color: '#171410' }}
+            className="btn-primary flex-1"
           >
             <Share2 size={15} />
             {exporting ? 'Generating…' : 'Share'}

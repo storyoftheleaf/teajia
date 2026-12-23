@@ -110,7 +110,7 @@ export function LegacyLocalRecovery() {
   };
 
   return <>
-    <button type="button" onClick={() => setOpen(true)} className="min-h-tap rounded-md border border-tea-border px-3 text-ui-12 text-tea-text-sec hover:text-tea-text">
+    <button type="button" onClick={() => setOpen(true)} className="btn-secondary">
       Recover older local work
     </button>
     {open && <div className="fixed inset-0 z-modal flex items-center justify-center bg-tea-bg p-4 pb-nav-gap" role="dialog" aria-modal="true" aria-label="Older local work recovery">

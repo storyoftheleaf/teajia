@@ -106,8 +106,8 @@ const Row: React.FC<{ tea: PickTea; by: PickBy; amounts?: PickAmounts; toggle?: 
             spoken={{ add: picked ? `Take ${tea.name} off` : `Add ${say(amount)} of ${tea.name}`, amount: `${say(amount)} of ${tea.name}. Choose another amount`, less: `Less ${tea.name}`, more: `More ${tea.name}` }} />
         ) : toggle && (
           <div className="tea-weigh flex w-[92px] flex-col items-stretch sm:w-[116px]">
-            <button type="button" className="tea-weigh-price flex items-center border" aria-pressed={picked} aria-label={picked ? `Take ${tea.name} off` : `Add ${tea.name}`} onClick={() => toggle.toggle(tea)}>
-              <span className="text-ui-11 text-tea-text-sec">{picked ? 'Added' : 'Add'}</span>
+            <button type="button" className="tea-weigh-price flex items-center" aria-pressed={picked} aria-label={picked ? `Take ${tea.name} off` : `Add ${tea.name}`} onClick={() => toggle.toggle(tea)}>
+              <span>{picked ? 'Added' : 'Add'}</span>
             </button>
           </div>
         )} />

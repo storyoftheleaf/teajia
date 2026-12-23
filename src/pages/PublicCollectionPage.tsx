@@ -480,7 +480,7 @@ const CardFooter: React.FC<{
                 type="button"
                 onClick={() => setIndex(i)}
                 aria-pressed={i === index}
-                className={`tap-target px-3 py-1.5 rounded-md text-ui-12 font-medium transition-colors ${i === index ? 'bg-tea-accent-sub text-tea-gold' : 'bg-tea-elevated text-tea-text-sec hover:text-tea-text'}`}
+                className={`btn-chip tap-target${i === index ? ' is-active' : ''}`}
               >
                 {option.grams}g
               </button>

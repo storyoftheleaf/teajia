@@ -277,10 +277,10 @@ export default function ProfilePaymentPage({ onAddToCart }: {
     : <>Pay <span className="italic text-tea-readgold">{access.contributor.display_name}</span></>;
   const accountLinks = associationRows.length > 0 && (
     <nav aria-label="Payment account" className="mt-4 flex flex-wrap gap-2">
-      <a href={(() => { const url = new URL(buildPaymentPageUrl(slug, null, 'https://teajia.com', context)); return `${url.pathname}${withToken(url.search, shareToken)}`; })()} className={`tap-target rounded-md border px-3 py-2 text-ui-12 ${!accountSlug ? 'border-tea-gold bg-tea-accent-sub text-tea-text' : 'border-tea-border text-tea-text-sec hover:text-tea-text'}`}>Personal default</a>
+      <a href={(() => { const url = new URL(buildPaymentPageUrl(slug, null, 'https://teajia.com', context)); return `${url.pathname}${withToken(url.search, shareToken)}`; })()} className={`btn-chip tap-target${!accountSlug ? ' is-active' : ''}`}>Personal default</a>
       {associationRows.map(association => {
         const url = new URL(buildPaymentPageUrl(slug, association.account_slug, 'https://teajia.com', context));
-        return <a key={association.account_id} href={`${url.pathname}${withToken(url.search, shareToken)}`} className={`tap-target rounded-md border px-3 py-2 text-ui-12 ${accountSlug === association.account_slug ? 'border-tea-gold bg-tea-accent-sub text-tea-text' : 'border-tea-border text-tea-text-sec hover:text-tea-text'}`}>{association.account_name}</a>;
+        return <a key={association.account_id} href={`${url.pathname}${withToken(url.search, shareToken)}`} className={`btn-chip tap-target${accountSlug === association.account_slug ? ' is-active' : ''}`}>{association.account_name}</a>;
       })}
     </nav>
   );

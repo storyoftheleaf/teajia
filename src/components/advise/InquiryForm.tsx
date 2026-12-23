@@ -367,7 +367,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, prese
                       type="button"
                       aria-pressed={service === key}
                       onClick={() => chooseService(key)}
-                      className={`min-h-[52px] rounded-md border px-3 py-3 text-left text-ui-14 leading-snug transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold ${service === key ? 'border-tea-gold bg-tea-accent-sub text-tea-text' : 'border-tea-border bg-tea-surface text-tea-text-sec hover:bg-tea-accent-sub'}`}
+                      className={`min-h-[52px] border px-3 py-3 text-left text-ui-14 leading-snug transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold ${service === key ? 'border-tea-gold bg-tea-accent-sub text-tea-text' : 'border-tea-border bg-tea-surface text-tea-text-sec hover:bg-tea-accent-sub'}`}
                     >
                       {SERVICE_GUIDANCE[key].title}
                     </button>
@@ -388,7 +388,7 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, prese
                             type="button"
                             aria-pressed={guidanceAnswers[question.id] === option}
                             onClick={() => setGuidanceAnswers(prev => ({ ...prev, [question.id]: option }))}
-                            className={`min-h-tap rounded-md border px-3 py-2 text-left text-ui-14 leading-snug transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold ${guidanceAnswers[question.id] === option ? 'border-tea-gold bg-tea-accent-sub text-tea-text' : 'border-tea-border text-tea-text-sec hover:bg-tea-accent-sub'}`}
+                            className={`min-h-tap border px-3 py-2 text-left text-ui-14 leading-snug transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold ${guidanceAnswers[question.id] === option ? 'border-tea-gold bg-tea-accent-sub text-tea-text' : 'border-tea-border text-tea-text-sec hover:bg-tea-accent-sub'}`}
                           >
                             {option}
                           </button>

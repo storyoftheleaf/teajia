@@ -78,7 +78,7 @@ export function BatchPicker({
           <button
             type="button"
             onClick={() => setCreating(true)}
-            className="inline-flex items-center gap-1 px-2.5 py-2 rounded-md bg-tea-elevated text-tea-text-sec hover:text-tea-text text-ui-12 transition-colors tap-target"
+            className="btn-secondary tap-target"
           >
             <Plus size={13} /> New
           </button>
@@ -119,7 +119,7 @@ export function BatchPicker({
               type="button"
               disabled={!newLabel.trim() || createMutation.isPending}
               onClick={() => createMutation.mutate()}
-              className="btn-primary"
+              className="btn-primary btn-words"
             >
               <Check size={13} /> Create
             </button>

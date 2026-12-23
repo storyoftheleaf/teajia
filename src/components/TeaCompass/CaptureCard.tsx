@@ -744,7 +744,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
           <button
             type="button"
             onClick={() => { setTastingOverlayOpen(true); }}
-            className={`shrink-0 rounded-md border border-tea-border p-2 transition-colors ${
+            className={`shrink-0 border border-tea-border p-2 transition-colors ${
               hasTastingC ? 'bg-tea-accent-sub text-tea-gold' : 'bg-tea-bg text-tea-text-dim hover:bg-tea-accent-sub hover:text-tea-text'
             }`}
             title="Quick taste"
@@ -754,7 +754,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
           <button
             type="button"
             onClick={() => setCollapsed(false)}
-            className="shrink-0 rounded-md border border-tea-border bg-tea-bg p-2 text-tea-text-dim transition-colors hover:text-tea-text"
+            className="shrink-0 border border-tea-border bg-tea-bg p-2 text-tea-text-dim transition-colors hover:text-tea-text"
             title="Expand"
           >
             <ChevronDown size={14} />
@@ -1075,7 +1075,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
                 type="button"
                 onClick={decrementBuyingQty}
                 disabled={!validBuyingQty || buyingQty <= buyStep}
-                className="curate-action tap-target h-11 w-11 rounded-md bg-tea-surface text-tea-text-sec active:bg-tea-elevated"
+                className="curate-action tap-target h-11 w-11 bg-tea-surface text-tea-text-sec active:bg-tea-elevated"
                 aria-label="Decrease buying quantity"
               >
                 <Minus size={12} />
@@ -1096,7 +1096,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
               <button
                 type="button"
                 onClick={incrementBuyingQty}
-                className="curate-action tap-target h-11 w-11 rounded-md bg-tea-surface text-tea-text-sec active:bg-tea-elevated"
+                className="curate-action tap-target h-11 w-11 bg-tea-surface text-tea-text-sec active:bg-tea-elevated"
                 aria-label="Increase buying quantity"
               >
                 <Plus size={12} />
@@ -1658,7 +1658,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
                   key={type}
                   type="button"
                   onClick={() => handleTypeSelect(type)}
-                  className={`flex min-h-[52px] items-center gap-2 rounded-md border px-3 py-2 text-left transition-colors ${
+                  className={`flex min-h-[52px] items-center gap-2 border px-3 py-2 text-left transition-colors ${
                     selected
                       ? 'border-tea-gold/30 bg-tea-accent-sub text-tea-text'
                       : 'border-tea-border bg-tea-bg text-tea-text-sec hover:bg-tea-accent-sub hover:text-tea-text'
@@ -1940,7 +1940,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
                       type="button"
                       onClick={decrementBuyingQty}
                       disabled={!validBuyingQty || buyingQty <= buyStep}
-                      className="curate-action tap-target h-11 w-11 rounded-md bg-tea-surface text-tea-text-sec active:bg-tea-elevated"
+                      className="curate-action tap-target h-11 w-11 bg-tea-surface text-tea-text-sec active:bg-tea-elevated"
                       data-curate-action
                       aria-label="Decrease buying quantity"
                     >
@@ -1964,7 +1964,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
                     <button
                       type="button"
                       onClick={incrementBuyingQty}
-                      className="curate-action tap-target h-11 w-11 rounded-md bg-tea-surface text-tea-text-sec active:bg-tea-elevated"
+                      className="curate-action tap-target h-11 w-11 bg-tea-surface text-tea-text-sec active:bg-tea-elevated"
                       data-curate-action
                       aria-label="Increase buying quantity"
                     >
@@ -1990,9 +1990,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
                         type="button"
                         onClick={() => setBuyingQty(g)}
                         {...(flowLayout ? { 'aria-pressed': buyingQty === g } : {})}
-                        className={`curate-support tap-target min-h-tap rounded px-2 tabular-nums transition-colors ${
-                          buyingQty === g ? 'bg-tea-accent-sub text-tea-text' : 'text-tea-text-dim hover:text-tea-text-sec'
-                        }`}
+                        className={`btn-chip tap-target${buyingQty === g ? ' is-active' : ''}`}
                         data-curate-action
                       >
                         {g}g
@@ -2038,7 +2036,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
                   type="button"
                   onClick={handleAddToLedger}
                   disabled={receiptBusy || !validBuyingQty}
-                  className="curate-action w-full rounded-md cta-solid px-3 font-semibold active:opacity-80"
+                  className="btn-primary btn-words w-full"
                   data-curate-action
                 >
                   {saveAcquisitionLabel}

@@ -63,7 +63,7 @@ export const InlineField: React.FC<{
         variant="plain"
         onClick={() => setEditing(true)}
         aria-label={`Edit ${label.toLowerCase()}`}
-        className="group flex w-full min-h-tap items-start gap-3 rounded-md px-2 py-2 -mx-2 text-left transition-colors hover:bg-tea-accent-sub focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50"
+        className="group flex w-full min-h-tap items-start gap-3 px-2 py-2 -mx-2 text-left transition-colors hover:bg-tea-accent-sub focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50"
       >
         <span className="w-24 shrink-0 pt-0.5 text-ui-12 text-tea-text-sec">{label}</span>
         <span className={`min-w-0 flex-1 break-words text-ui-14 ${current ? 'text-tea-text' : 'text-tea-text-sec'} ${multiline ? 'whitespace-pre-line' : ''}`}>

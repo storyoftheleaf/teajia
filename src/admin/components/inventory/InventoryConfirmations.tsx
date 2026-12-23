@@ -107,7 +107,7 @@ export function InventoryConfirmations({
                 <button
                   onClick={onConfirmDatabaseReset}
                   disabled={resetInput !== 'delete' || isResetting}
-                  className="flex-1 py-3 bg-tea-gold/20 border border-tea-accent-sub text-tea-gold text-xs font-semibold rounded-md hover:bg-tea-gold/30 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                  className="flex-1 py-3 bg-tea-gold/20 border border-tea-accent-sub text-tea-gold text-xs font-semibold hover:bg-tea-gold/30 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
                 >
                   {isResetting ? 'Deleting...' : 'Confirm Wipe'}
                 </button>
@@ -134,7 +134,7 @@ export function InventoryConfirmations({
                 <button
                   onClick={onConfirmDelete}
                   disabled={isDeleting}
-                  className="flex-1 py-3 bg-tea-gold/20 border border-tea-accent-sub text-tea-gold text-xs font-semibold rounded-md hover:bg-tea-gold/30 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                  className="flex-1 py-3 bg-tea-gold/20 border border-tea-accent-sub text-tea-gold text-xs font-semibold hover:bg-tea-gold/30 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
                 >
                   {isDeleting ? 'Deleting…' : 'Delete'}
                 </button>

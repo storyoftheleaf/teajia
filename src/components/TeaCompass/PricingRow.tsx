@@ -211,7 +211,7 @@ export const PricingRow: React.FC<PricingRowProps> = ({
           </div>
           {showQuoteLabels && !weights && <Modal isOpen={weightPresetsOpen} onClose={() => setWeightPresetsOpen(false)} title="Quoted weight">
             <div className="grid grid-cols-2 gap-2 px-4 pb-4 sm:grid-cols-3">
-              {gramPresets.map(grams => <Button key={grams} type="button" size="sm"
+              {gramPresets.map(grams => <Button className="btn-words" key={grams} type="button" size="sm"
                 variant={grams === unit.pricePerUnitGrams ? 'secondary' : 'ghost'} aria-pressed={grams === unit.pricePerUnitGrams}
                 onClick={() => { unit.onGramsChange(grams); setWeightPresetsOpen(false); }}>{grams} g</Button>)}
             </div>
@@ -235,7 +235,7 @@ export const PricingRow: React.FC<PricingRowProps> = ({
       <Modal isOpen={currencyOpen} onClose={() => setCurrencyOpen(false)} title="Quote currency">
         <div className="grid grid-cols-2 gap-2 px-4 pb-4">
           {Object.entries(CURRENCY_LABELS).filter(([key]) => key !== 'UNK').map(([value, label]) => (
-            <Button key={value} type="button" variant="secondary" aria-pressed={priceCurrency === value} className={priceCurrency === value ? 'border-tea-gold' : ''}
+            <Button key={value} type="button" variant="secondary" aria-pressed={priceCurrency === value} className={`btn-words ${priceCurrency === value ? 'is-active' : ''}`}
               onClick={() => { onCurrencyChange(value as Currency); setCurrencyOpen(false); }}>
               {label} · {isoCurrencyCode(value)}
             </Button>
@@ -259,7 +259,7 @@ export const PricingRow: React.FC<PricingRowProps> = ({
                   key={f}
                   type="button"
                   onClick={() => { unit.onFormChange?.(f); setFormSheetOpen(false); }}
-                  className={`flex min-h-[52px] items-center gap-2 rounded-md border px-3 py-2 text-left transition-colors ${
+                  className={`flex min-h-[52px] items-center gap-2 border px-3 py-2 text-left transition-colors ${
                     selected
                       ? 'border-tea-gold/30 bg-tea-accent-sub text-tea-text'
                       : 'border-tea-border bg-tea-bg text-tea-text-sec hover:bg-tea-accent-sub hover:text-tea-text'

@@ -1049,7 +1049,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
             </div>
             <Button variant="plain" onClick={() => setOpenSheet('1')} disabled={openingInvoice}
               aria-label={number ? `Invoice ${number}. Add to another invoice` : 'Add to another invoice'} data-testid="invoice-number"
-              className="tap-target shrink-0 gap-1.5 rounded-md border border-tea-border px-2.5 text-tea-text-sec hover:border-tea-gold">
+              className="btn-secondary shrink-0">
               {openingInvoice ? <Loader2 size={14} className="animate-spin" /> : <span className="num text-ui-13 font-medium tabular-nums text-tea-text">{number ?? 'Number'}</span>}
               <ChevronDown size={12} aria-hidden />
             </Button>
@@ -1180,11 +1180,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
                       key={c}
                       type="button"
                       onClick={() => setCurrency(c)}
-                      className={`px-3 py-1 rounded-full text-ui-12 font-medium transition-all duration-150 ${
-                        currency === c
-                          ? 'cta-solid'
-                          : 'bg-tea-surface text-tea-text-sec hover:text-tea-text hover:bg-tea-elevated border border-tea-border'
-                      }`}
+                      className={`btn-chip ${currency === c ? 'is-active' : ''}`}
                     >
                       {c}
                     </button>
@@ -1250,7 +1246,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
                 {formatCurrency(total, currency, rates)}
               </span>
             </span>
-            <Button className="min-w-0 flex-1" disabled={recoveringCreate || creationUnconfirmed || !firstNameFor || (opened ? freshCount === 0 && lineItems.length === 0 : lineItems.length === 0)} loading={saving}
+            <Button className="min-w-0 flex-1 btn-words" disabled={recoveringCreate || creationUnconfirmed || !firstNameFor || (opened ? freshCount === 0 && lineItems.length === 0 : lineItems.length === 0)} loading={saving}
               onClick={() => {
                 // Open the tab inside the tap, so a pop-up blocker allows it.
                 const tab = window.open('', '_blank');

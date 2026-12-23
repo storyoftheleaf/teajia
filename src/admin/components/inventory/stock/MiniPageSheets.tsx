@@ -39,7 +39,7 @@ export function MiniEditSheet({ product, field, onSave, onClose }: {product:Prod
     <label className={`${T.label} block text-tea-text-dim`} htmlFor="stock-mini-value">{label}</label>
     <input id="stock-mini-value" aria-label={label} type={numeric?'number':'text'} inputMode={numeric?'decimal':field==='year'?'text':undefined} value={value} disabled={saving} onChange={e=>setValue(e.target.value)} className="w-full min-h-tap rounded-md border border-tea-border bg-tea-surface px-3 text-ui-16 text-tea-text focus:border-tea-gold focus:outline-none"/>
     {error&&<p role="alert" className={`${T.link} text-tea-text-sec`}>{error}</p>}
-    <button type="button" disabled={saving} onClick={save} className={`${T.nav} cta-solid min-h-tap rounded-md w-full px-3 py-3 disabled:opacity-50`}>{saving?'Saving…':'Save'}</button>
+    <button type="button" disabled={saving} onClick={save} className="btn-primary w-full">{saving?'Saving…':'Save'}</button>
   </div></BottomSheet>
 }
 
@@ -74,10 +74,10 @@ export function MiniMoreSheet({product,journal,place,onClose,onEdit,onDelete,onH
  {product.inTransit&&row('Incoming',`${product.inTransitGrams??'—'} g${product.inTransitEta?' · '+date(product.inTransitEta):''}`,onEdit)}
  {row('Restockable',product.canReorder?'Yes':'No',()=>{if(savingRef.current)return;savingRef.current=true;setSaving(true);setError('');void onSave('canReorder',!product.canReorder).catch(e=>setError(e instanceof Error?e.message:'Could not save.')).finally(()=>{savingRef.current=false;setSaving(false)})})}
  </dl>
- <fieldset disabled={saving}><legend className={`${T.label} mb-2 text-tea-text-dim`}>Purpose</legend><div className="grid grid-cols-3 gap-1">{(['working','sample','personal'] as const).map(v=><button type="button" key={v} aria-pressed={effectivePurpose(product)===v} onClick={()=>{void purpose(v)}} className={`${T.link} min-h-tap rounded-md border border-tea-border px-2 ${effectivePurpose(product)===v?'bg-tea-accent-sub text-tea-text':'text-tea-text-sec'}`}>{v==='working'?'Shop stock':v==='sample'?'Sample':'Personal'}</button>)}</div></fieldset>
+ <fieldset disabled={saving}><legend className={`${T.label} mb-2 text-tea-text-dim`}>Purpose</legend><div className="grid grid-cols-3 gap-1">{(['working','sample','personal'] as const).map(v=><button type="button" key={v} aria-pressed={effectivePurpose(product)===v} onClick={()=>{void purpose(v)}} className={`btn-chip ${effectivePurpose(product)===v ? 'is-active' : ''}`}>{v==='working'?'Shop stock':v==='sample'?'Sample':'Personal'}</button>)}</div></fieldset>
  {error&&<p role="alert" className={`${T.link} text-tea-text-sec`}>{error}</p>}
- <div className="grid grid-cols-2 gap-2">{[[`Freight ${product.type==='Teaware'?'included':freightUsd==null?'—':'$'+freightUsd.toFixed(2)+'/kg'}`,onFreight],['Stock history',onHistory],['Personal journal',onJournal],['Full editor',onEdit]].map(([label,action])=><button type="button" key={label as string} disabled={saving} onClick={action as ()=>void} className={`${T.link} min-h-tap rounded-md border border-tea-border bg-tea-surface px-2 text-tea-text`}>{label as string}</button>)}</div>
- <button type="button" disabled={saving} onClick={onDelete} className={`${T.link} flex items-center justify-center gap-2 min-h-tap w-full rounded-md border border-tea-border bg-tea-surface text-tea-text-sec hover:text-tea-text`}><Trash2 size={16} aria-hidden="true"/>Delete {product.type==='Teaware'?'item':'tea'}</button>
+ <div className="grid grid-cols-2 gap-2">{[[`Freight ${product.type==='Teaware'?'included':freightUsd==null?'—':'$'+freightUsd.toFixed(2)+'/kg'}`,onFreight],['Stock history',onHistory],['Personal journal',onJournal],['Full editor',onEdit]].map(([label,action])=><button type="button" key={label as string} disabled={saving} onClick={action as ()=>void} className="btn-chip">{label as string}</button>)}</div>
+ <button type="button" disabled={saving} onClick={onDelete} className="btn-secondary btn-danger w-full"><Trash2 size={16} aria-hidden="true"/>Delete {product.type==='Teaware'?'item':'tea'}</button>
  <p className={`${T.link} text-tea-text-sec`}>The full editor keeps pricing, brewing and tasting profiles, linked writing, shop visibility, collections and sales tools available.</p>
  </div></BottomSheet>
 }

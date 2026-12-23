@@ -68,7 +68,7 @@ export function EditorSheet({ id, title, note, open, onClose, children, mode = '
         className="absolute inset-x-0 bottom-0 top-6 flex flex-col rounded-t-xl border-t border-tea-border bg-tea-bg lg:inset-y-0 lg:left-auto lg:right-0 lg:w-[480px] lg:rounded-none lg:border-l lg:border-t-0"
       >
         <header className="flex h-14 shrink-0 items-center gap-2 border-b border-tea-border px-3 sm:px-5">
-          <button id={`sheet-${id}-close`} type="button" onClick={onClose} aria-label={`Close ${title}`} className="tap-target rounded-md p-2 text-tea-text-sec hover:text-tea-text"><X size={18} strokeWidth={1.5} /></button>
+          <button id={`sheet-${id}-close`} type="button" onClick={onClose} aria-label={`Close ${title}`} className="tap-target p-2 text-tea-text-sec hover:text-tea-text"><X size={18} strokeWidth={1.5} /></button>
           <h3 id={`sheet-${id}-title`} className="font-display text-ui-26 font-normal leading-none text-tea-text">{title}</h3>
         </header>
         <div className="min-h-0 flex-1 overflow-y-auto px-6 pb-10 pt-6 sm:px-8">

@@ -189,7 +189,7 @@ function ScopedNewPoForm({ onClose, onSubmit, submitting, slot }: NewPoFormProps
       >
         <div className="flex items-center justify-between px-5 py-4 border-b border-tea-border flex-shrink-0">
           <h2 className={T.h2} id="supplier-order-heading">Place a supplier order</h2>
-          <button onClick={onClose} className="tap-target p-1.5 text-tea-text-sec hover:text-tea-text transition-colors rounded-md" aria-label="Close">
+          <button onClick={onClose} className="tap-target p-1.5 text-tea-text-sec hover:text-tea-text transition-colors" aria-label="Close">
             <X size={15} />
           </button>
         </div>

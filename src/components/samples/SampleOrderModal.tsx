@@ -256,11 +256,7 @@ export const SampleOrderModal: React.FC<SampleOrderModalProps> = ({
                           key={q}
                           type="button"
                           onClick={() => { setQuantity(q); setIsCustom(false); }}
-                          className={`px-3 py-1.5 text-sm rounded-full transition-all duration-150 ${
-                            !isCustom && quantity === q
-                              ? 'cta-solid'
-                              : 'bg-tea-elevated text-tea-text-sec hover:text-tea-text'
-                          }`}
+                          className={`btn-chip ${!isCustom && quantity === q ? 'is-active' : ''}`}
                         >
                           {q}
                         </button>
@@ -268,11 +264,7 @@ export const SampleOrderModal: React.FC<SampleOrderModalProps> = ({
                       <button
                         type="button"
                         onClick={() => setIsCustom(true)}
-                        className={`px-3 py-1.5 text-sm rounded-full transition-all duration-150 ${
-                          isCustom
-                            ? 'cta-solid'
-                            : 'bg-tea-elevated text-tea-text-sec hover:text-tea-text'
-                        }`}
+                        className={`btn-chip ${isCustom ? 'is-active' : ''}`}
                       >
                         Custom
                       </button>
@@ -378,7 +370,7 @@ export const SampleOrderModal: React.FC<SampleOrderModalProps> = ({
                   <div className="flex flex-col gap-2">
                     <button
                       onClick={handleWhatsAppResend}
-                      className="w-full flex items-center justify-center gap-2 py-3 border border-tea-border text-tea-text-sec text-xs rounded-md hover:bg-tea-surface transition-colors"
+                      className="btn-secondary w-full"
                     >
                       <MessageCircle size={14} />
                       Resend message

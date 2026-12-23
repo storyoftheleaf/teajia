@@ -936,7 +936,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({ isOpen, onClos
                     <div className="flex-1 overflow-hidden">
                       <p className="text-xs text-tea-text-sec font-mono truncate">{formData.imageUrl}</p>
                     </div>
-                    <button type="button" onClick={handleRemoveImage} className="p-1.5 text-tea-text-sec hover:text-tea-gold hover:bg-tea-bg rounded transition-colors" title="Remove Image">
+                    <button type="button" onClick={handleRemoveImage} className="p-1.5 text-tea-text-sec hover:text-tea-gold hover:bg-tea-bg transition-colors" title="Remove Image">
                       <Trash2 size={14} />
                     </button>
                   </div>
@@ -1298,7 +1298,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({ isOpen, onClos
                   <button
                     type="button"
                     onClick={() => setTastingOpen(true)}
-                    className="w-full flex items-center justify-between px-4 py-3 bg-tea-surface rounded-xl text-sm text-tea-text hover:bg-tea-elevated transition-colors"
+                    className="w-full flex items-center justify-between px-4 py-3 bg-tea-surface text-sm text-tea-text hover:bg-tea-elevated transition-colors"
                   >
                     <span style={{ fontFamily: 'var(--font-body)' }}>
                       {flattenTastingNotes(tastingData).length > 0

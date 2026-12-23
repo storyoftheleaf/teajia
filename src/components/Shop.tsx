@@ -542,7 +542,7 @@ export const Shop: React.FC<ShopProps> = ({
             {browseRetry && (
               <button
                 onClick={browseRetry}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-tea-border text-tea-text-sec hover:text-tea-text hover:bg-tea-accent-sub transition-colors text-xs"
+                className="btn-secondary"
               >
                 Try again
               </button>

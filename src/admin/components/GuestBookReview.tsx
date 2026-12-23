@@ -164,7 +164,7 @@ function ReviewActions({ subject, status, busy, host, onReview }: {
           onClick={() => onReview('pass')}>{pass}</Button>
       )}
       {status !== 'included' && (
-        <Button type="button" size="sm" variant="secondary" className="tap-target" disabled={busy}
+        <Button type="button" size="sm" variant="secondary" className="tap-target btn-words" disabled={busy}
           aria-label={`${include} ${subject}`} onClick={() => onReview('include')}>{include}</Button>
       )}
     </div>

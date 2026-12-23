@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 import type { CurateReceiptProposal } from '../../types';
 import { sharedTeaRecordHref } from '../../lib/sharedTeaRecord';
 
-const primary = 'tap-target min-h-tap rounded-md cta-solid px-3 text-ui-12 font-semibold';
+const primary = 'btn-primary tap-target btn-words';
 
 function receiptAmount(receipt: CurateReceiptProposal) {
   return `${receipt.quantity.toLocaleString()} ${receipt.unit === 'g' ? 'g' : receipt.quantity === 1 ? 'piece' : 'pieces'}`;
@@ -45,7 +45,7 @@ export function CapturePurchaseResult({ entryId, teaName, teaType, supplierName,
             trailing={<><strong className="text-tea-text">{receiptAmount(receipt)}</strong> · Private sample</>} />} />
         <div className="flex flex-wrap items-center justify-between gap-2">
           <Button type="button" variant="ghost" size="sm" disabled={busy} onClick={cancel}>Cancel</Button>
-          <Button type="button" size="sm" disabled={busy} onClick={() => onReview('accept')}>{busy ? 'Saving…' : `Record ${receiptAmount(receipt)}`}</Button>
+          <Button className="btn-words" type="button" size="sm" disabled={busy} onClick={() => onReview('accept')}>{busy ? 'Saving…' : `Record ${receiptAmount(receipt)}`}</Button>
         </div>
         <p className="text-ui-12 text-tea-text-sec">Confirm only what you received. This sample stays private.</p>
         {error && <p role="alert" className="text-ui-12 text-tea-text-sec">{error}</p>}

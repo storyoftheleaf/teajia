@@ -245,7 +245,7 @@ export const ContactTagsView: React.FC<ContactTagsViewProps> = ({ embedded = fal
                       <button
                         type="button"
                         onClick={() => startMerge(t.tag)}
-                        className="text-ui-12 text-tea-text-sec hover:text-tea-text transition-colors px-2 py-1 rounded-md hover:bg-tea-surface"
+                        className="text-ui-12 text-tea-text-sec hover:text-tea-text transition-colors px-2 py-1 hover:bg-tea-surface"
                         title="Merge into another tag"
                       >
                         Merge
@@ -295,7 +295,7 @@ export const ContactTagsView: React.FC<ContactTagsViewProps> = ({ embedded = fal
                       key={t.tag}
                       type="button"
                       onClick={() => setMergeTarget(t.tag)}
-                      className={`w-full text-left px-3 py-2 text-sm rounded-md transition-colors ${
+                      className={`w-full text-left px-3 py-2 text-sm transition-colors ${
                         mergeTarget.toLowerCase() === t.tag.toLowerCase()
                           ? 'bg-tea-gold/10 border border-tea-gold/40 text-tea-text'
                           : 'hover:bg-tea-elevated text-tea-text'
@@ -319,7 +319,7 @@ export const ContactTagsView: React.FC<ContactTagsViewProps> = ({ embedded = fal
                   setMergeSource(null);
                 }}
                 disabled={busy}
-                className="px-4 py-2 text-sm text-tea-text-sec hover:text-tea-text transition-colors rounded-xl hover:bg-tea-surface"
+                className="px-4 py-2 text-sm text-tea-text-sec hover:text-tea-text transition-colors hover:bg-tea-surface"
               >
                 Cancel
               </button>

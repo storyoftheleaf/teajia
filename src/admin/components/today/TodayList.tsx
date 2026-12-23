@@ -191,13 +191,13 @@ export const TodayList: React.FC<{
                 ? item.kind === 'request' && item.whatsapp
                   ? <a href={buildWhatsAppUrl(item.whatsapp, `Hi ${item.person ?? ''}, `)} target="_blank" rel="noopener noreferrer" className="btn-secondary btn-sm">Reply</a>
                   : <Settled>Done</Settled>
-                : <Button variant="secondary" size="sm" loading={busy === id} data-testid={`today-act-${id}`} onClick={() => press(item)}>{actionLabel(item)}</Button>}>
+                : <Button className="btn-words" variant="secondary" size="sm" loading={busy === id} data-testid={`today-act-${id}`} onClick={() => press(item)}>{actionLabel(item)}</Button>}>
               {question && (
                 <UnderRow>
                   <span className={`${NOTE} mr-auto text-ui-14`}>{question.question}</span>
                   <Button variant="quiet" size="sm" onClick={() => setAsking(null)}>Not yet</Button>
                   {item.kind === 'unpriced' && <Button variant="secondary" size="sm" onClick={() => { setAsking(null); setOpen(`edit-${item.id}`); }}>Edit</Button>}
-                  <Button size="sm" loading={busy === id} data-testid={`today-yes-${id}`} onClick={() => void run(item)}>{question.yes}</Button>
+                  <Button className="btn-words" size="sm" loading={busy === id} data-testid={`today-yes-${id}`} onClick={() => void run(item)}>{question.yes}</Button>
                 </UnderRow>
               )}
               {failed?.id === id && <UnderRow><p role="alert" className="mr-auto text-ui-13 text-tea-text">{failed.message}</p></UnderRow>}
@@ -259,7 +259,7 @@ export const TodayList: React.FC<{
       <IndexRow key={step} testId={`today-${step}`} word="Count" caption={String(group.count)} ground={group.products[0]?.type ?? ''} name={group.label}
         note={left.length === 0 ? 'All counted' : [`${left.length} to count`, noAmount ? `${noAmount} with no amount yet` : ''].filter(Boolean).join(' · ')}
         dim={left.length === 0} open={opened} onToggle={() => setOpen(open === step ? null : step)}
-        press={left.length === 0 ? <Settled>Done</Settled> : <Button variant="secondary" size="sm" data-testid={`today-count-${group.key}`}
+        press={left.length === 0 ? <Settled>Done</Settled> : <Button className="btn-words" variant="secondary" size="sm" data-testid={`today-count-${group.key}`}
           onClick={() => { setOpen(step); setCounting({ ids: left.map(product => product.id), group: group.key }); }}>Count {left.length}</Button>}>
         {opened && (
           <ul className="bg-tea-surface pb-2" data-testid={`today-open-${step}`}>

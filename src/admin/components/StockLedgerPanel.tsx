@@ -125,7 +125,7 @@ const FullStockLedger: React.FC<StockLedgerPanelProps> = ({
     <div className="inset-panel p-4">
       <div className="flex items-center justify-between mb-3">
         {onClose && (
-          <button onClick={onClose} className="text-xs text-tea-text-sec active:text-tea-text transition-colors py-1.5 px-3 -ml-3 rounded-xl">Close</button>
+          <button onClick={onClose} className="text-xs text-tea-text-sec active:text-tea-text transition-colors py-1.5 px-3 -ml-3">Close</button>
         )}
         <h4 className="text-ui-13 uppercase tracking-[0.1em] text-tea-text-sec font-medium">Stock history</h4>
         {onClose && <div className="w-12" />}
@@ -133,7 +133,7 @@ const FullStockLedger: React.FC<StockLedgerPanelProps> = ({
       <p className="text-sm text-tea-text font-serif mb-3">{productName}</p>
       <div role="group" aria-label="Who moved the stock" className="mb-3 flex flex-wrap gap-1.5">
         {(Object.keys(WHO_LABEL) as Who[]).map(key => <button key={key} type="button" aria-pressed={who === key} onClick={() => setWho(key)}
-          className={`tap-target rounded-md border px-2.5 text-ui-11 transition-colors ${who === key ? 'border-tea-gold bg-tea-accent-sub text-tea-text' : 'border-tea-border text-tea-text-sec hover:text-tea-text'}`}>{WHO_LABEL[key]}</button>)}
+          className={`btn-chip ${who === key ? 'is-active' : ''}`}>{WHO_LABEL[key]}</button>)}
       </div>
 
       {isLoading ? (

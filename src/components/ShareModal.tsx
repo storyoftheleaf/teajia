@@ -289,7 +289,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({ story, onClose }) => {
               {/* Copy Link Button */}
               <button
                 onClick={handleCopy}
-                className={`flex flex-col items-center justify-center p-2 border-2 rounded-md transition-all duration-300 gap-2 h-20 group ${
+                className={`flex flex-col items-center justify-center p-2 border-2 transition-all duration-300 gap-2 h-20 group ${
                   copied
                     ? 'bg-tea-green/10 border-tea-green text-tea-green'
                     : 'border-tea-text/20 hover:border-tea-text/40 hover:bg-tea-text/5'
@@ -305,7 +305,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({ story, onClose }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={openIntent(twitterHref)}
-                className="flex flex-col items-center justify-center p-2 border-2 border-tea-text/20 hover:border-tea-text/40 bg-tea-text/5 hover:bg-tea-text/10 transition-all duration-300 gap-2 h-20 group rounded-md text-tea-text-sec hover:text-tea-text"
+                className="flex flex-col items-center justify-center p-2 border-2 border-tea-text/20 hover:border-tea-text/40 bg-tea-text/5 hover:bg-tea-text/10 transition-all duration-300 gap-2 h-20 group text-tea-text-sec hover:text-tea-text"
                 aria-label="Share on Twitter"
               >
                 <Icons.Twitter className="w-5 h-5 transition-transform" />
@@ -318,7 +318,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({ story, onClose }) => {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={openIntent(facebookHref)}
-                className="flex flex-col items-center justify-center p-2 border-2 border-tea-text/20 hover:border-tea-text/40 bg-tea-text/5 hover:bg-tea-text/10 transition-all duration-300 gap-2 h-20 group rounded-md text-tea-text-sec hover:text-tea-text"
+                className="flex flex-col items-center justify-center p-2 border-2 border-tea-text/20 hover:border-tea-text/40 bg-tea-text/5 hover:bg-tea-text/10 transition-all duration-300 gap-2 h-20 group text-tea-text-sec hover:text-tea-text"
                 aria-label="Share on Facebook"
               >
                 <span className="font-serif text-lg leading-none transition-transform">f</span>
@@ -328,7 +328,7 @@ export const ShareModal: React.FC<ShareModalProps> = ({ story, onClose }) => {
               {/* WhatsApp Button */}
               <button
                 onClick={handleWhatsApp}
-                className="flex flex-col items-center justify-center p-2 border-2 border-tea-text/20 hover:border-tea-text/40 bg-tea-text/5 hover:bg-tea-text/10 transition-all duration-300 gap-2 h-20 group rounded-md"
+                className="flex flex-col items-center justify-center p-2 border-2 border-tea-text/20 hover:border-tea-text/40 bg-tea-text/5 hover:bg-tea-text/10 transition-all duration-300 gap-2 h-20 group"
               >
                 <Icons.Message className="w-5 h-5 text-tea-text-sec transition-transform" />
                 <span className="text-ui-9 uppercase tracking-wider font-semibold text-tea-text-sec">Chat</span>

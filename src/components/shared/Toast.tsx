@@ -47,7 +47,7 @@ const ToastItem: React.FC<ToastProps> = ({ toast, onDismiss }) => {
       )}
       <button
         onClick={() => onDismiss(id)}
-        className="shrink-0 hover:bg-tea-elevated/20 p-1 rounded-md transition-colors"
+        className="shrink-0 hover:bg-tea-elevated/20 p-1 transition-colors"
         aria-label="Dismiss notification"
       >
         <Icons.Close className="w-4 h-4" />

@@ -155,7 +155,7 @@ export const WisdomChip: React.FC<{ label: string; onClick?: () => void }> = ({ 
     <button
       type="button"
       onClick={onClick}
-      className="tap-target rounded-md bg-tea-accent-sub px-2 py-1 text-ui-12 text-tea-gold transition-colors hover:text-tea-gold-lt"
+      className="btn-secondary btn-words tap-target"
     >
       {label}
     </button>
@@ -243,7 +243,7 @@ export const WisdomPanelNav: React.FC<NavProps> = ({ position, total, onPrev, on
       disabled={!onPrev}
       aria-label="Previous entry"
       title="Previous (left arrow)"
-      className="tap-target rounded-md p-2 text-tea-text-sec transition-colors hover:text-tea-text disabled:opacity-30"
+      className="tap-target p-2 text-tea-text-sec transition-colors hover:text-tea-text disabled:opacity-30"
     >
       <ChevronLeft size={17} aria-hidden="true" />
     </button>
@@ -253,7 +253,7 @@ export const WisdomPanelNav: React.FC<NavProps> = ({ position, total, onPrev, on
       disabled={!onNext}
       aria-label="Next entry"
       title="Next (right arrow)"
-      className="tap-target rounded-md p-2 text-tea-text-sec transition-colors hover:text-tea-text disabled:opacity-30"
+      className="tap-target p-2 text-tea-text-sec transition-colors hover:text-tea-text disabled:opacity-30"
     >
       <ChevronRight size={17} aria-hidden="true" />
     </button>
@@ -314,7 +314,7 @@ export const UsageProducts: React.FC<{ usage?: WisdomEntryUsage }> = ({ usage })
           <Link
             key={product.id}
             to={withInventoryPanel(usage.href, product.id)}
-            className="tap-target rounded-md bg-tea-accent-sub px-2 py-1 text-ui-12 text-tea-gold transition-colors hover:text-tea-gold-lt"
+            className="btn-secondary btn-words tap-target"
           >
             {product.name}
           </Link>
@@ -329,7 +329,7 @@ export const UsageProducts: React.FC<{ usage?: WisdomEntryUsage }> = ({ usage })
           <button
             type="button"
             onClick={() => setAll(true)}
-            className="tap-target self-center rounded-md px-2 py-1 text-ui-12 text-tea-gold transition-colors hover:text-tea-gold-lt"
+            className="tap-target self-center px-2 py-1 text-ui-12 text-tea-gold transition-colors hover:text-tea-gold-lt"
           >
             and {rest} more
           </button>
@@ -339,7 +339,7 @@ export const UsageProducts: React.FC<{ usage?: WisdomEntryUsage }> = ({ usage })
             type="button"
             onClick={() => setAll(false)}
             data-testid="wisdom-usage-fewer"
-            className="tap-target self-center rounded-md px-2 py-1 text-ui-12 text-tea-text-sec transition-colors hover:text-tea-text"
+            className="tap-target self-center px-2 py-1 text-ui-12 text-tea-text-sec transition-colors hover:text-tea-text"
           >
             Show fewer
           </button>
@@ -347,7 +347,7 @@ export const UsageProducts: React.FC<{ usage?: WisdomEntryUsage }> = ({ usage })
         <Link
           to={usage.href}
           data-testid="wisdom-usage-inventory"
-          className="tap-target self-center rounded-md px-2 py-1 text-ui-12 text-tea-gold transition-colors hover:text-tea-gold-lt"
+          className="tap-target self-center px-2 py-1 text-ui-12 text-tea-gold transition-colors hover:text-tea-gold-lt"
         >
           Open all {usage.count} in the inventory
         </Link>

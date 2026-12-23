@@ -92,7 +92,7 @@ export default function OrderHistoryPage() {
               <button
                 type="button"
                 onClick={() => navigate(`/account/orders/${encodeURIComponent(order.id)}`)}
-                className="w-full min-h-tap rounded border border-tea-border bg-tea-surface px-4 py-3 flex items-center justify-between gap-4 text-left hover:border-tea-gold/30 transition-colors"
+                className="w-full min-h-tap border border-tea-border bg-tea-surface px-4 py-3 flex items-center justify-between gap-4 text-left hover:border-tea-gold/30 transition-colors"
                 aria-label={`${order.invoice_number}, ${journey?.label ?? order.status}, ${formatOrderAmount(order.total_amount_usd, order.currency, rates)}`}
               >
                 <div className="min-w-0 flex-1">

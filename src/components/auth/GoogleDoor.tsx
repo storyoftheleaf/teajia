@@ -9,7 +9,7 @@ import { LogoEmblem } from '../Logos/LogoEmblem';
 export function GoogleDoor({ href, onClick, children }: { href: string; onClick?: () => void; children: ReactNode }) {
   return (
     <a href={href} onClick={onClick} data-testid="google-door"
-      className="flex min-h-tap w-full items-center justify-center gap-2.5 rounded-md border border-tea-border bg-tea-accent-sub px-3 py-2 font-sans text-ui-14 text-tea-text transition-colors hover:bg-tea-elevated focus-visible:border-tea-gold focus-visible:outline-none">
+      className="btn-secondary btn-words w-full">
       <LogoEmblem size={22} className="shrink-0 text-tea-gold-lt" ariaLabel="" />
       {children}
     </a>

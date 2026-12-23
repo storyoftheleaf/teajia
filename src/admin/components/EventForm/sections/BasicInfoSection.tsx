@@ -354,7 +354,7 @@ const BasicInfoSection: React.FC<BasicInfoSectionProps> = ({
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
                     disabled={uploading}
-                    className="w-full h-40 border border-dashed border-tea-border rounded-md flex flex-col items-center justify-center gap-2 text-tea-text-sec hover:border-tea-gold/50 hover:text-tea-text-sec transition-colors"
+                    className="w-full h-40 border border-dashed border-tea-border flex flex-col items-center justify-center gap-2 text-tea-text-sec hover:border-tea-gold/50 hover:text-tea-text-sec transition-colors"
                   >
                     {uploading ? <Loader2 size={18} className="animate-spin" /> : <Upload size={18} />}
                     <span className="text-xs">{uploading ? 'Uploading...' : 'Upload flyer'}</span>

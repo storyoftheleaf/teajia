@@ -156,7 +156,7 @@ const RsvpSheet: React.FC<{ attendee: PendingAttendee; group: EventGroup; onRefr
       {whatsappNotifyUrl ? (
         <SheetFoot>
           <a href={whatsappNotifyUrl} target="_blank" rel="noopener noreferrer" onClick={done}
-            className={`inline-flex min-h-9 items-center rounded-md border border-tea-border px-3.5 ${CAPS} text-tea-text hover:border-tea-gold/50`}>Tell them on WhatsApp</a>
+            className="btn-secondary">Tell them on WhatsApp</a>
           <Settled>{answered === 'denied' ? 'Denied' : 'Approved'}</Settled>
           <BoxAction onClick={done}>Done</BoxAction>
         </SheetFoot>

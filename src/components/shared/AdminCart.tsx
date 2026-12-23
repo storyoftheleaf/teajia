@@ -512,12 +512,12 @@ export const AdminCart: React.FC<AdminCartProps> = ({
               )}
               {isPurchase && lastInvoice._vendorPhone && lastInvoice._vendorPhone.length >= 7 ? (
                 <a href={buildWhatsAppUrl(lastInvoice._vendorPhone, lastInvoice._purchaseMessage || '')} target="_blank" rel="noreferrer"
-                  className="flex w-full py-3 rounded-xl font-medium items-center justify-center gap-2 text-sm bg-tea-gold/10 hover:bg-tea-gold/20 text-tea-gold border border-tea-border transition-colors">
+                  className="btn-secondary w-full">
                   <Share2 size={16} /> Send to Vendor via WhatsApp
                 </a>
               ) : !isPurchase && customerPhone ? (
                 <a href={generateWhatsAppLink()} target="_blank" rel="noreferrer"
-                  className="flex w-full py-3 rounded-xl font-medium items-center justify-center gap-2 text-sm bg-tea-gold/10 hover:bg-tea-gold/20 text-tea-gold border border-tea-border transition-colors">
+                  className="btn-secondary w-full">
                   <Share2 size={16} /> Share on WhatsApp
                 </a>
               ) : !isPurchase ? (
@@ -528,7 +528,7 @@ export const AdminCart: React.FC<AdminCartProps> = ({
               <button
                 onClick={handleDownloadPdf}
                 disabled={pdfLoading}
-                className="flex w-full py-3 rounded-xl font-medium items-center justify-center gap-2 text-sm bg-tea-surface hover:bg-tea-elevated/50 text-tea-text border border-tea-border transition-colors"
+                className="btn-secondary w-full"
               >
                 {pdfLoading ? <Loader2 size={16} className="animate-spin" /> : <FileDown size={16} />}
                 {pdfLoading ? 'Generating...' : isPurchase ? 'Download PO as PDF' : 'Download Invoice PDF'}
@@ -541,7 +541,7 @@ export const AdminCart: React.FC<AdminCartProps> = ({
               {!isPurchase && (
                 <button
                   onClick={() => { onClose(); navigate(`/admin/orders?search=${encodeURIComponent(lastInvoice.invoice_number)}`); }}
-                  className="w-full bg-transparent border border-tea-border text-tea-text-sec py-2.5 rounded-xl font-medium hover:text-tea-text hover:bg-tea-surface transition-colors flex items-center justify-center gap-2 text-xs mt-2"
+                  className="btn-secondary w-full mt-2"
                 >
                   <ExternalLink size={14} /> View in Orders
                 </button>
@@ -581,7 +581,7 @@ export const AdminCart: React.FC<AdminCartProps> = ({
           {isEmpty && (
             <button
               onClick={() => setCartDirection(isPurchase ? 'sale' : 'purchase')}
-              className="text-ui-10 text-tea-text-sec hover:text-tea-gold transition-colors flex items-center gap-1 px-2 py-1.5 hover:bg-tea-surface rounded border border-tea-border"
+              className="btn-secondary"
               title={isPurchase ? 'Switch to Sale' : 'Switch to Purchase'}
             >
               {isPurchase ? <ArrowUpRight size={12} /> : <ArrowDownLeft size={12} />}
@@ -590,7 +590,7 @@ export const AdminCart: React.FC<AdminCartProps> = ({
           )}
           {!isEmpty && (
             <button onClick={onClearCart}
-              className="text-ui-10 text-tea-text-sec hover:text-tea-gold transition-colors flex items-center gap-1 px-2 py-1 hover:bg-tea-surface rounded">
+              className="text-ui-10 text-tea-text-sec hover:text-tea-gold transition-colors flex items-center gap-1 px-2 py-1 hover:bg-tea-surface">
               <Trash2 size={12} /> Clear
             </button>
           )}
@@ -705,7 +705,7 @@ export const AdminCart: React.FC<AdminCartProps> = ({
               <p className="text-ui-10 uppercase tracking-[0.2em] text-tea-text-sec/70 mb-4">{isPurchase ? 'Add items to order from vendor' : 'Select items from catalog'}</p>
               <button
                 onClick={() => { onClose(); navigate('/admin/stock'); }}
-                className="text-xs text-tea-gold hover:text-tea-gold/80 transition-colors flex items-center gap-1.5 mx-auto px-3 py-1.5 rounded-xl hover:bg-tea-surface border border-tea-border"
+                className="btn-secondary mx-auto"
               >
                 <Package size={12} /> Browse Stock
               </button>
@@ -826,11 +826,7 @@ export const AdminCart: React.FC<AdminCartProps> = ({
           <button
             onClick={handleCompleteSale}
             disabled={isProcessing || isEmpty}
-            className={`w-full py-4 text-xs font-semibold rounded-md flex items-center justify-center gap-2 transition-all ${
-              isEmpty
-                ? 'bg-tea-bg text-tea-text-sec cursor-not-allowed border border-tea-border'
-                : 'cta-solid shadow-lg shadow-tea-gold/10'
-            }`}
+            className="btn-primary btn-lg w-full"
           >
             {isProcessing ? <Loader2 className="animate-spin" size={14} /> : isPurchase ? 'Send purchase order' : 'Create invoice'}
           </button>

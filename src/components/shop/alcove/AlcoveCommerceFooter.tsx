@@ -426,7 +426,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
       {/* The selected quantity, its total and the add action stay together. */}
       {isLedger ? (
         /* The ledger's foot (Adrian, 2026-12-17): the total for the chosen amount, keep and share
-           beside it, then the one gold Add to order across the width. */
+           beside it, then Add to order across the width. */
         <>
           <div className="order-ledger__foot">
             <p className="order-ledger__total">
@@ -440,7 +440,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
               <Share size={18} strokeWidth={1.2} />
             </button>
           </div>
-          <button type="button" className="order-ledger__add" onClick={handleAdd} disabled={isSoldOut} data-state={added ? 'added' : isSoldOut ? 'sold-out' : 'default'}>
+          <button type="button" className="btn-primary btn-lg order-ledger__add" onClick={handleAdd} disabled={isSoldOut} data-state={added ? 'added' : isSoldOut ? 'sold-out' : 'default'}>
             {isSoldOut ? (Number.isFinite(pricePerGram) ? 'Sold out' : 'Unavailable') : added ? 'Added ✓' : 'Add to order'}
           </button>
         </>
@@ -470,7 +470,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
                   target={availabilityContact.opensNewTab ? '_blank' : undefined}
                   rel={availabilityContact.opensNewTab ? 'noopener noreferrer' : undefined}
                   aria-label="Notify me when it’s back in stock"
-                  className="inline-flex min-h-tap min-w-tap items-center whitespace-nowrap rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold">
+                  className="inline-flex min-h-tap min-w-tap items-center whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold">
                   <span className="inline-flex h-7 items-center rounded border border-tea-border px-2.5 text-ui-11 text-tea-text-sec transition-colors hover:border-tea-gold hover:text-tea-text">Notify me</span>
                 </a>
               )}

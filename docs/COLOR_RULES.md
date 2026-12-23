@@ -348,28 +348,24 @@ One thing round nine found while clearing `src/components/reader/`, worth repeat
 
 Light mode is the mode a customer is most likely reading in outdoors, and this is the pairing on primary actions across the app.
 
-The fix is one class, in `card-utilities.css`:
+No button is a solid gold block: a button is `btn-primary` ([Buttons](DESIGN_SYSTEM.md#7-buttons)). What stays solid is a small mark, a count badge or a tick, and it takes one class from `tokens.css`:
 
 ```tsx
 // ❌ Blocked by lint:colors Rule 12
 className="bg-tea-gold text-tea-bg hover:bg-tea-gold-lt"
 
-// ✅ The measured treatment. Carries colour only; compose shape and type yourself.
-className="cta-solid rounded-xl"
+// ✅ The measured treatment. Carries colour only; compose shape and type yourself. For a badge or a tick.
+className="solid-mark rounded-full"
 
-// ✅ Or just use the shared button, which points at it
+// ✅ A button
 <Button variant="primary">Add to basket</Button>
 ```
 
-`.cta-solid` fills with `--tea-gold-solid`, which is identical to `--tea-gold` on espresso and darkens to `#806229` on parchment: **4.91:1** with the same cream, still visibly bronze rather than brown. Dark mode is untouched. The hover moves away from the page in both modes via `--tea-gold-solid-hover`, which is why it needs a token of its own: lightening a bronze fill is right on espresso (6.6:1) and wrong on parchment, where `--tea-gold-lt` under cream measures 3.0:1, so the button became unreadable exactly while the cursor was on it.
-
-For an outline button that fills on hover, use `.cta-solid-hover` rather than writing `hover:bg-tea-gold hover:text-tea-bg`.
+`.solid-mark` fills with `--tea-gold-solid`, which is identical to `--tea-gold` on espresso and darkens to `#806229` on parchment: **4.91:1** with the same cream, still visibly bronze rather than brown. Dark mode is untouched.
 
 **Ratchet:** blocking on `src/components/**`, `src/admin/**`, `src/pages/**` and `src/App.tsx`. Round nine cleared 101 sites in `src/components`; round ten cleared the remaining 171, of which 44 were in `src/pages` across 22 files. Three sites are left, in `src/samples/**`, which nobody has owned yet; they are a notice with a count.
 
-Four of the `src/pages` sites were not buttons at all but selected-state chips (`tasted ? 'bg-tea-gold text-tea-bg' : 'border border-tea-border'`). They take the same class: it carries colour only, so a chip composes it exactly as a button does.
-
-Converting is mechanical but not blind. Delete any `hover:bg-tea-gold/90` or `active:bg-tea-gold/80` sitting alongside the pair rather than keeping it. `.cta-solid` already owns its hover through `--tea-gold-solid-hover`, and a leftover Tailwind hover puts the 4.10:1 pairing back at exactly the moment the pointer is on the button.
+A chosen chip is `btn-chip` with `aria-pressed` or `is-active`, a quiet fill, never this pairing. Delete any leftover `hover:bg-tea-gold/90` when converting.
 
 ---
 

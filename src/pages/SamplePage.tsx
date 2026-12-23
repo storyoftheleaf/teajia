@@ -391,7 +391,7 @@ const SamplePage: React.FC = () => {
             </button>
             <button
               onClick={() => setShowTasting(true)}
-              className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-md border border-tea-border text-tea-text-sec text-xs font-semibold hover:text-tea-text hover:bg-tea-accent-sub transition-colors"
+              className="btn-secondary"
             >
               <Leaf size={14} />
               Taste and add to Journal
@@ -416,7 +416,7 @@ const SamplePage: React.FC = () => {
               {sample.sourceContact?.whatsapp && (
                 <button
                   onClick={handleWhatsAppAsk}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-tea-green/10 text-tea-green text-xs font-semibold hover:bg-tea-green/20 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-tea-green/10 text-tea-green text-xs font-semibold hover:bg-tea-green/20 transition-colors"
                 >
                   <MessageCircle size={14} /> WhatsApp
                 </button>
@@ -424,7 +424,7 @@ const SamplePage: React.FC = () => {
               {sample.sourceContact?.phone && (
                 <a
                   href={`tel:${sample.sourceContact.phone}`}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-tea-border text-tea-text-sec text-xs font-semibold hover:text-tea-text hover:bg-tea-accent-sub transition-colors"
+                  className="btn-secondary"
                 >
                   <Phone size={14} /> Call
                 </a>
@@ -460,11 +460,7 @@ const SamplePage: React.FC = () => {
                   <button
                     key={s}
                     onClick={() => handleStatusChange(s)}
-                    className={`inline-flex px-2 py-0.5 rounded-full text-ui-10 uppercase tracking-[0.15em] transition-colors ${
-                      active
-                        ? `${cfg.color} ring-1 ring-inset ring-tea-gold/40`
-                        : 'bg-tea-elevated text-tea-text-dim hover:bg-tea-accent-sub'
-                    }`}
+                    className={`btn-chip tap-target ${active ? 'is-active' : ''}`}
                   >
                     {cfg.label}
                   </button>
@@ -557,7 +553,7 @@ const SamplePage: React.FC = () => {
           >
             <button
               onClick={() => setShowTasting(true)}
-              className="w-full inline-flex items-center justify-between px-4 py-3 bg-tea-surface border border-tea-border rounded-xl text-ui-14 font-semibold text-tea-text hover:bg-tea-accent-sub transition-colors"
+              className="w-full inline-flex items-center justify-between px-4 py-3 bg-tea-surface border border-tea-border text-ui-14 font-semibold text-tea-text hover:bg-tea-accent-sub transition-colors"
             >
               <span className="flex items-center gap-2">
                 <Leaf size={14} className="text-tea-gold" />

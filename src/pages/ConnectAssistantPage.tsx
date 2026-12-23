@@ -81,7 +81,7 @@ export default function ConnectAssistantPage() {
       {request && signedIn && (
         <div className="mt-8 flex flex-wrap items-center justify-between gap-2">
           <Link to="/account/host" className="btn-quiet tap-target">Cancel</Link>
-          <Button type="button" className="tap-target" disabled={sending} onClick={allow} data-testid="connect-assistant-allow">
+          <Button type="button" className="tap-target btn-words" disabled={sending} onClick={allow} data-testid="connect-assistant-allow">
             {sending ? 'Connecting…' : `Connect ${name}`}
           </Button>
         </div>

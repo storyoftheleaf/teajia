@@ -71,8 +71,8 @@ export function ShopFreightDefault({ accountId, account, busy, run, startEditing
       <label>Rate per kg<input aria-label="Shop default rate" inputMode="decimal" value={rateText} placeholder={String(FALLBACK_SHIPPING_RATE_PER_KG)} onChange={event => setRateText(event.target.value)}/></label>
       <label>Currency<input aria-label="Shop default currency" value={currencyText} placeholder={FALLBACK_SHIPPING_RATE_CURRENCY} onChange={event => setCurrencyText(event.target.value)}/></label>
     </div><div className="logistics-actions">
-      <button type="submit" className="tap-target purchase-tracking-button" disabled={busy || !valid}>Save shop default</button>
-      <button type="button" className="tap-target purchase-tracking-button" disabled={busy} onClick={() => setEditing(false)}>Close</button>
+      <button type="submit" className="btn-secondary btn-sm btn-words purchase-tracking-button" disabled={busy || !valid}>Save shop default</button>
+      <button type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button" disabled={busy} onClick={() => setEditing(false)}>Close</button>
       <span className="text-tea-text-dim">{hint}</span>
     </div></form>}
   </div>;

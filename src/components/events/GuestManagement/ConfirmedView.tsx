@@ -292,11 +292,7 @@ const ConfirmedView: React.FC<ConfirmedViewProps> = ({
               <button
                 onClick={onTogglePlusOne}
                 disabled={updateGuestsPending}
-                className={`flex items-center gap-2 px-4 py-2 rounded-md text-xs border transition-colors duration-200 ${
-                  currentPlusOne
-                    ? 'bg-tea-gold/10 border-tea-border text-tea-gold'
-                    : 'bg-tea-surface border-tea-border text-tea-text-sec hover:border-tea-gold/30 hover:text-tea-text'
-                }`}
+                className={`btn-chip ${currentPlusOne ? 'is-active' : ''}`}
               >
                 {currentPlusOne ? <Check className="w-3.5 h-3.5" /> : null}
                 {currentPlusOne ? '1 guest added' : 'Add +1'}

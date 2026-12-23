@@ -66,7 +66,7 @@ const PhotoStrip: React.FC<PhotoStripProps> = ({ photos, onAdd, onRemove, upload
         type="button"
         onClick={() => fileRef.current?.click()}
         disabled={uploading}
-        className="w-24 h-24 border border-dashed border-tea-border rounded-md flex flex-col items-center justify-center gap-1.5 text-tea-text-dim hover:border-tea-gold/40 hover:text-tea-text-sec transition-colors flex-shrink-0"
+        className="w-24 h-24 border border-dashed border-tea-border flex flex-col items-center justify-center gap-1.5 text-tea-text-dim hover:border-tea-gold/40 hover:text-tea-text-sec transition-colors flex-shrink-0"
       >
         {uploading ? <Loader2 size={16} className="animate-spin text-tea-gold" /> : <Upload size={16} />}
         <span className="text-ui-9 tracking-wide">{uploading ? 'Uploading…' : 'Add photo'}</span>
@@ -155,9 +155,7 @@ const SpaceForm: React.FC<SpaceFormProps> = ({ venueId, space, onSaved, onCancel
                 type="button"
                 aria-pressed={active}
                 onClick={() => setTeaStyles(prev => active ? prev.filter(s => s !== style) : [...prev, style])}
-                className={`px-2.5 py-1 rounded-full text-ui-11 transition-colors ${
-                  active ? 'bg-tea-gold/10 text-tea-text' : 'bg-tea-elevated text-tea-text-sec hover:text-tea-text'
-                }`}
+                className={`btn-chip ${active ? 'is-active' : ''}`}
               >
                 {style}
               </button>
@@ -648,7 +646,7 @@ export const VenueManager: React.FC = () => {
         {!adding && (
           <button
             onClick={() => setAdding(true)}
-            className="flex items-center gap-1.5 text-sm text-tea-text-sec hover:text-tea-text border border-tea-border px-3 py-1.5 rounded-md hover:border-tea-gold/40 transition-colors"
+            className="btn-secondary"
           >
             <Plus size={14} />
             Add venue

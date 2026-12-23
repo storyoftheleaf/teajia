@@ -494,11 +494,7 @@ export const SampleLabelSheet: React.FC<SampleLabelSheetProps> = ({
               type="button"
               onClick={() => window.print()}
               disabled={!hasSelection}
-              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors ${
-                hasSelection
-                  ? 'bg-tea-gold text-tea-bg hover:bg-tea-gold/90'
-                  : 'bg-tea-surface text-tea-text-dim cursor-not-allowed'
-              }`}
+              className="btn-primary"
             >
               <Printer size={12} />
               Print

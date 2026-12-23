@@ -54,7 +54,7 @@ export function FreightSheet({ product, onSave, onClose }: FreightSheetProps) {
           <p className={`${T.link} text-tea-text-sec`}>Clearing hands it to {follows}, {usd(fallbackUsd)}/kg. Tea cost × {SHOP_MARKUP_MULTIPLIER}, plus freight at cost.{product.fixedRetailPriceUSD != null ? ` Your fixed retail of ${usd(product.fixedRetailPriceUSD)}/g stays unchanged.` : ''}</p>
         </div>}
         {saveError && <p role="alert" className={`${T.link} text-tea-text-sec`}>{saveError}</p>}
-        {ownRate && <button type="button" onClick={clear} disabled={saving} className={`${T.nav} min-h-tap w-full rounded-md cta-solid px-4 py-3 disabled:opacity-50`}>{saving ? 'Clearing…' : 'Clear this tea’s rate'}</button>}
+        {ownRate && <button type="button" onClick={clear} disabled={saving} className="btn-primary w-full">{saving ? 'Clearing…' : 'Clear this tea’s rate'}</button>}
         <Link to={product.freightSource && product.freightSource !== 'shop' ? shippingRatesHref : shopDefaultHref} onClick={onClose} className={`${T.link} tap-target inline-block text-tea-gold`}>Shipping rates</Link>
       </>}
     </div>

@@ -236,7 +236,7 @@ export const SampleCartPanel: React.FC<SampleCartPanelProps> = ({ onClose, onCap
               type="button"
               onClick={clear}
               disabled={operationLocked}
-              className="tap-target inline-flex min-h-tap min-w-tap items-center justify-center rounded-md text-tea-text-sec hover:text-tea-text hover:bg-tea-elevated transition-colors disabled:opacity-40"
+              className="tap-target inline-flex min-h-tap min-w-tap items-center justify-center text-tea-text-sec hover:text-tea-text hover:bg-tea-elevated transition-colors disabled:opacity-40"
               aria-label="Clear all"
               title={operationLocked ? 'Finish the pending batch before clearing this list' : 'Clear all'}
             >
@@ -247,7 +247,7 @@ export const SampleCartPanel: React.FC<SampleCartPanelProps> = ({ onClose, onCap
             <button
               type="button"
               onClick={onClose}
-              className="tap-target inline-flex min-h-tap min-w-tap items-center justify-center rounded-md text-tea-text-sec hover:text-tea-text transition-colors"
+              className="tap-target inline-flex min-h-tap min-w-tap items-center justify-center text-tea-text-sec hover:text-tea-text transition-colors"
               aria-label="Close"
             >
               <X size={15} />
@@ -272,8 +272,8 @@ export const SampleCartPanel: React.FC<SampleCartPanelProps> = ({ onClose, onCap
             </p>
             {(onCaptureTea || onBrowseLibrary) && (
               <div className="mt-5 flex flex-wrap justify-center gap-2">
-                {onCaptureTea && <button type="button" onClick={onCaptureTea} className="tap-target min-h-tap rounded-md bg-tea-accent-sub px-4 text-ui-12 text-tea-gold">Capture tea</button>}
-                {onBrowseLibrary && <button type="button" onClick={onBrowseLibrary} className="tap-target min-h-tap rounded-md px-4 text-ui-12 text-tea-text-sec hover:bg-tea-accent-sub hover:text-tea-text">Browse library</button>}
+                {onCaptureTea && <button type="button" onClick={onCaptureTea} className="btn-secondary tap-target">Capture tea</button>}
+                {onBrowseLibrary && <button type="button" onClick={onBrowseLibrary} className="tap-target min-h-tap px-4 text-ui-12 text-tea-text-sec hover:bg-tea-accent-sub hover:text-tea-text">Browse library</button>}
               </div>
             )}
           </div>
@@ -303,7 +303,7 @@ export const SampleCartPanel: React.FC<SampleCartPanelProps> = ({ onClose, onCap
                           type="button"
                           onClick={() => removeSample(item.id, item.compassEntryId)}
                           disabled={operationLocked}
-                          className="tap-target shrink-0 inline-flex min-h-tap min-w-tap items-center justify-center rounded-md text-tea-text-sec hover:text-tea-text hover:bg-tea-elevated transition-colors disabled:opacity-40"
+                          className="tap-target shrink-0 inline-flex min-h-tap min-w-tap items-center justify-center text-tea-text-sec hover:text-tea-text hover:bg-tea-elevated transition-colors disabled:opacity-40"
                           aria-label={`Remove ${item.name || 'sample'} from Sample list`}
                         >
                           <X size={12} />
@@ -318,11 +318,7 @@ export const SampleCartPanel: React.FC<SampleCartPanelProps> = ({ onClose, onCap
                             type="button"
                             onClick={() => updateGrams(item.id, g)}
                             disabled={operationLocked}
-                            className={`tap-target min-h-tap px-2.5 rounded-md text-ui-12 font-medium transition-colors ${
-                              item.grams === g
-                                ? 'bg-tea-gold/15 text-tea-gold'
-                                : 'bg-tea-elevated text-tea-text-dim hover:text-tea-text-sec hover:bg-tea-surface'
-                            }`}
+                            className={`btn-chip tap-target${item.grams === g ? ' is-active' : ''}`}
                           >
                             {g}g
                           </button>
@@ -368,7 +364,7 @@ export const SampleCartPanel: React.FC<SampleCartPanelProps> = ({ onClose, onCap
                   type="button"
                   onClick={handleSaveAsSet}
                   disabled={saving || discarding}
-                  className="tap-target min-h-tap flex-1 flex items-center justify-center gap-2 rounded-md bg-tea-accent-sub text-tea-gold text-ui-12 font-semibold hover:bg-tea-gold/10 transition-colors disabled:opacity-50"
+                  className="tap-target min-h-tap flex-1 flex items-center justify-center gap-2 bg-tea-accent-sub text-tea-gold text-ui-12 font-semibold hover:bg-tea-gold/10 transition-colors disabled:opacity-50"
                 >
                   <BookOpen size={13} />
                   {saving ? 'Saving sample batch…' : saveError ? 'Retry saving sample batch' : operationLocked ? 'Retry saved batch' : 'Save as sample batch'}
@@ -381,7 +377,7 @@ export const SampleCartPanel: React.FC<SampleCartPanelProps> = ({ onClose, onCap
               type="button"
               onClick={handlePrint}
               aria-label="Print sample list"
-              className="tap-target min-h-tap flex-1 flex items-center justify-center gap-1.5 rounded-md border border-tea-border text-tea-text-sec text-ui-12 hover:bg-tea-surface transition-colors"
+              className="btn-secondary flex-1"
             >
               <Printer size={13} />
               Print
@@ -390,7 +386,7 @@ export const SampleCartPanel: React.FC<SampleCartPanelProps> = ({ onClose, onCap
               type="button"
               onClick={handleWhatsApp}
               aria-label="Share sample list on WhatsApp"
-              className="tap-target min-h-tap flex-1 flex items-center justify-center gap-1.5 rounded-md border border-tea-border text-tea-text-sec text-ui-12 hover:bg-tea-surface transition-colors"
+              className="btn-secondary flex-1"
             >
               <MessageCircle size={13} />
               WhatsApp

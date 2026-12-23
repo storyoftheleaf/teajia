@@ -257,7 +257,7 @@ export function sortByWaiting(items: AttentionItem[]): AttentionItem[] {
 const Tile: React.FC<LaunchpadTile> = ({ verb, hint, icon, badge, accent, onClick }) => (
   <button
     onClick={onClick}
-    className={`group relative w-full min-h-[96px] rounded-xl flex flex-col justify-between text-left p-4 transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/40 ${
+    className={`group relative w-full min-h-[96px] flex flex-col justify-between text-left p-4 transition-all duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/40 ${
       accent
         ? 'bg-tea-surface border border-tea-gold/40 hover:border-tea-gold/60'
         : 'bg-tea-surface border border-tea-border hover:border-tea-gold/30'
@@ -278,7 +278,7 @@ const Tile: React.FC<LaunchpadTile> = ({ verb, hint, icon, badge, accent, onClic
         {icon}
       </div>
       {badge !== undefined && badge > 0 && (
-        <span className="min-w-[20px] h-5 px-1.5 cta-solid text-ui-10 font-bold rounded-full flex items-center justify-center leading-none">
+        <span className="min-w-[20px] h-5 px-1.5 solid-mark text-ui-10 font-bold rounded-full flex items-center justify-center leading-none">
           {badge > 99 ? '99+' : badge}
         </span>
       )}
@@ -606,7 +606,7 @@ export const LaunchpadView: React.FC<LaunchpadViewProps> = ({
           </div>
           <button
             onClick={() => { onClose(); navigate(setupNext.route); }}
-            className="w-full rounded-xl border border-tea-border bg-tea-surface px-4 py-4 text-left transition-colors hover:bg-tea-gold/6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50"
+            className="w-full border border-tea-border bg-tea-surface px-4 py-4 text-left transition-colors hover:bg-tea-gold/6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50"
             style={{ WebkitTapHighlightColor: 'transparent' }}
           >
             <span className="block font-sans text-ui-12 text-tea-text-sec">

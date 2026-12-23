@@ -123,11 +123,11 @@ export const CompassShareModal: React.FC<CompassShareModalProps> = ({
         </div>
 
         {/* Tabs */}
-        <div className="flex gap-0 mb-4 rounded-md bg-tea-surface/40 p-0.5">
+        <div className="flex gap-0 mb-4 bg-tea-surface/40 p-0.5">
           <button
             type="button"
             onClick={() => setTab('direct')}
-            className={`flex-1 py-1.5 rounded-[5px] text-ui-11 font-medium transition-colors ${
+            className={`flex-1 py-1.5 text-ui-11 font-medium transition-colors ${
               tab === 'direct' ? 'bg-tea-surface text-tea-text ' : 'text-tea-text-dim'
             }`}
           >
@@ -136,7 +136,7 @@ export const CompassShareModal: React.FC<CompassShareModalProps> = ({
           <button
             type="button"
             onClick={() => setTab('link')}
-            className={`flex-1 py-1.5 rounded-[5px] text-ui-11 font-medium transition-colors ${
+            className={`flex-1 py-1.5 text-ui-11 font-medium transition-colors ${
               tab === 'link' ? 'bg-tea-surface text-tea-text ' : 'text-tea-text-dim'
             }`}
           >
@@ -145,7 +145,7 @@ export const CompassShareModal: React.FC<CompassShareModalProps> = ({
           <button
             type="button"
             onClick={() => setTab('table')}
-            className={`flex-1 py-1.5 rounded-[5px] text-ui-11 font-medium transition-colors ${
+            className={`flex-1 py-1.5 text-ui-11 font-medium transition-colors ${
               tab === 'table' ? 'bg-tea-surface text-tea-text ' : 'text-tea-text-dim'
             }`}
           >
@@ -244,7 +244,7 @@ export const CompassShareModal: React.FC<CompassShareModalProps> = ({
                     <button
                       type="button"
                       onClick={handleCopyLink}
-                      className="flex-1 py-2.5 rounded-md bg-tea-gold/10 text-tea-gold text-xs font-semibold uppercase tracking-[0.08em] hover:bg-tea-gold/15 transition-colors flex items-center justify-center gap-2"
+                      className="flex-1 py-2.5 bg-tea-gold/10 text-tea-gold text-xs font-semibold uppercase tracking-[0.08em] hover:bg-tea-gold/15 transition-colors flex items-center justify-center gap-2"
                     >
                       <Copy size={12} />
                       {copiedLink ? 'Copied!' : 'Copy link'}
@@ -252,9 +252,7 @@ export const CompassShareModal: React.FC<CompassShareModalProps> = ({
                     <button
                       type="button"
                       onClick={() => setShowQr(v => !v)}
-                      className={`px-3 py-2.5 rounded-md text-xs font-semibold uppercase tracking-[0.08em] transition-colors flex items-center gap-1.5 ${
-                        showQr ? 'cta-solid' : 'bg-tea-gold/10 text-tea-gold hover:bg-tea-gold/15'
-                      }`}
+                      className={`btn-chip ${showQr ? 'is-active' : ''}`}
                     >
                       <QrCode size={12} />
                       QR
@@ -324,7 +322,7 @@ export const CompassShareModal: React.FC<CompassShareModalProps> = ({
                       setCopiedTable(true);
                       setTimeout(() => setCopiedTable(false), 2000);
                     }}
-                    className="w-full flex items-center justify-center gap-2 py-2.5 rounded-md bg-tea-surface border border-tea-border text-tea-text-sec text-xs font-medium hover:text-tea-text transition-colors"
+                    className="btn-secondary w-full"
                   >
                     {copiedTable ? <Check size={13} className="text-tea-gold" /> : <Copy size={13} />}
                     {copiedTable ? 'Copied' : 'Copy link'}

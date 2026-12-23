@@ -137,7 +137,7 @@ export const SampleDecideBar: React.FC<{ holding: SampleHolding; onTaste: () => 
           <button type="button" onClick={onTaste} className="h-10 text-tea-text-sec hover:text-tea-text">Taste</button>
           <button type="button" onClick={() => run(async () => setSampleRejected(await ensure(), true))} className="h-10 text-tea-error border-l border-tea-border">Reject</button>
           <button type="button" onClick={() => (wanted ? undefined : ask())} aria-pressed={!!wanted}
-            className={`h-10 border-l border-tea-border ${wanted ? 'cta-solid' : 'text-tea-gold-lt'}`}>
+            className={`h-10 border-l border-tea-border ${wanted ? 'bg-tea-gold/20 text-tea-text' : 'text-tea-gold-lt'}`}>
             {wanted ? `${whole(wanted.amount)} ${wanted.unit}` : 'Want'}
           </button>
         </div>

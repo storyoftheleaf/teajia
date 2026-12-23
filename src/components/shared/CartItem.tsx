@@ -199,14 +199,14 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
                   setCustomGrams(String(next));
                   setGrams(next);
                 }}
-                className="num w-[72px] bg-tea-surface border-0 text-ui-15 text-tea-text text-center py-1.5 focus:outline-none focus:ring-1 focus:ring-tea-gold [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                className="num w-[72px] bg-transparent border border-tea-border text-ui-15 text-tea-text text-center py-1.5 focus:outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
               />
             </span>
         </div>
       )}
 
       <div className="flex items-center gap-3">
-        {!fixedPack && <div className="flex items-center bg-tea-surface">
+        {!fixedPack && <div className="checkout-stepper">
           <button
             type="button"
             onClick={() => (isTea ? setPacks(packs - 1) : setGrams(item.quantityGrams - 1))}

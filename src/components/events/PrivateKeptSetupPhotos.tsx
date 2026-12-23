@@ -163,7 +163,7 @@ function SubjectPhotos({ scope, endpoint, setupId, teaId, memberSit, lead }: {
           </p>
           {failed.length > 0 && (
             <>
-              <Button variant="secondary" type="button" className="tap-target"
+              <Button variant="secondary" type="button" className="btn-words tap-target"
                 onClick={() => upload.mutate(failed)}>Retry {failed.length} {failed.length === 1 ? 'photo' : 'photos'}</Button>
               <Button variant="quiet" type="button" className="tap-target" onClick={() => upload.reset()}>Dismiss</Button>
             </>
@@ -217,7 +217,7 @@ function SetupPhotoTile({ url, scope, label, publicPermission, onRemoved, readOn
 
   return (
     <>
-      <Button variant="plain" type="button" className="photo-thumb rounded-md" data-size="tasting"
+      <Button variant="plain" type="button" className="photo-thumb" data-size="tasting"
         aria-label={label} onClick={() => setOpen(true)}>
         <img src={src} alt="" />
       </Button>

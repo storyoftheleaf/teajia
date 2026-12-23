@@ -71,7 +71,7 @@ export const SplitOrderModal: React.FC<SplitOrderModalProps> = ({
       >
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-tea-text-sec hover:text-tea-text transition-colors rounded-md p-1.5 tap-target"
+          className="absolute top-4 right-4 text-tea-text-sec hover:text-tea-text transition-colors p-1.5 tap-target"
           aria-label="Close"
         >
           <X size={16} />
@@ -98,7 +98,7 @@ export const SplitOrderModal: React.FC<SplitOrderModalProps> = ({
                   <button
                     key={item.id}
                     onClick={() => toggleItem(item.id)}
-                    className={`w-full flex items-center gap-3 p-3 rounded-md border transition-colors text-left ${
+                    className={`w-full flex items-center gap-3 p-3 border transition-colors text-left ${
                       isChecked ? 'bg-tea-gold/8 border-tea-border' : 'bg-tea-surface border-tea-border hover:bg-tea-accent-sub'
                     }`}
                   >

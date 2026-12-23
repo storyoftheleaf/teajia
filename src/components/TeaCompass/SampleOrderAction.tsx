@@ -109,7 +109,7 @@ export const SampleOrderAction: React.FC<SampleOrderActionProps> = ({
           type="button"
           onClick={() => (oneSheet ? setSamplesParam('1') : onOpenChange(true))}
           aria-label={`Sample list (${count})`}
-          className="curate-samples-pill tap-target ml-1 inline-flex min-h-8 shrink-0 items-center gap-1 self-center whitespace-nowrap rounded-full bg-tea-accent-sub px-3 text-ui-12 text-tea-text transition-colors hover:text-tea-gold"
+          className="curate-samples-pill btn-chip tap-target ml-1 shrink-0 self-center"
         >
           <span>Samples</span>
           <span className="tabular-nums">{count}</span>
@@ -125,7 +125,7 @@ export const SampleOrderAction: React.FC<SampleOrderActionProps> = ({
                 type="button"
                 onClick={close}
                 aria-label="Close Samples workspace"
-                className="tap-target inline-flex h-8 w-8 items-center justify-center rounded-md text-tea-text-sec transition-colors hover:bg-tea-accent-sub hover:text-tea-text"
+                className="tap-target inline-flex h-8 w-8 items-center justify-center text-tea-text-sec transition-colors hover:bg-tea-accent-sub hover:text-tea-text"
               >
                 <X size={17} />
               </button>
@@ -134,7 +134,7 @@ export const SampleOrderAction: React.FC<SampleOrderActionProps> = ({
               {!oneSheet && <button
                 type="button"
                 onClick={() => onManagingChange(!managing)}
-                className="tap-target min-h-tap rounded-md px-3 text-ui-12 text-tea-gold transition-colors hover:bg-tea-accent-sub"
+                className="tap-target min-h-tap px-3 text-ui-12 text-tea-gold transition-colors hover:bg-tea-accent-sub"
               >
                 {managing ? 'Back to Sample list' : 'View Sample batches'}
               </button>}

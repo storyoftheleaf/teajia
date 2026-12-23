@@ -681,7 +681,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
       <button
         onClick={() => handleSwitchLocation(membership)}
         disabled={!!switchingTo}
-        className="w-full rounded-xl border border-tea-border bg-tea-surface px-4 py-3.5 flex items-center justify-between hover:bg-tea-accent-sub transition-colors group text-left disabled:opacity-60"
+        className="w-full border border-tea-border bg-tea-surface px-4 py-3.5 flex items-center justify-between hover:bg-tea-accent-sub transition-colors group text-left disabled:opacity-60"
       >
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2">

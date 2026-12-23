@@ -99,11 +99,7 @@ export const CatalogView: React.FC = () => {
                 key={t}
                 type="button"
                 onClick={() => setTypeFilter(t)}
-                className={`px-2.5 py-1 rounded-md text-ui-11 font-medium transition-colors whitespace-nowrap ${
-                  typeFilter === t
-                    ? 'bg-tea-gold/10 text-tea-text ring-1 ring-tea-gold/40 font-semibold'
-                    : 'text-tea-text-dim hover:text-tea-text-sec hover:bg-tea-surface/60'
-                }`}
+                className={`btn-chip whitespace-nowrap${typeFilter === t ? ' is-active' : ''}`}
               >
                 {t}
               </button>
@@ -180,7 +176,7 @@ export const CatalogView: React.FC = () => {
                         href={waLink}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="block w-full mt-3 py-2 text-xs text-center border border-tea-border rounded-xl text-tea-text-sec hover:border-tea-gold hover:text-tea-gold transition-colors"
+                        className="block w-full mt-3 py-2 text-xs text-center border border-tea-border text-tea-text-sec hover:border-tea-gold hover:text-tea-gold transition-colors"
                       >
                         Request to Stock
                       </a>

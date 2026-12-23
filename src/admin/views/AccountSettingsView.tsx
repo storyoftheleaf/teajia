@@ -243,7 +243,7 @@ export const AccountSettingsView: React.FC<AccountSettingsViewProps> = ({ embedd
           disabled={disabled}
         />
         {canEdit && <div className="flex flex-wrap items-center gap-3">
-          <button type="submit" disabled={saving} className={`${TYPOGRAPHY_CLASSES.label} tap-target cta-solid rounded-md px-4 py-2 disabled:opacity-40`}>
+          <button type="submit" disabled={saving} className="btn-primary">
             {saving ? 'Saving…' : 'Save contacts and settings'}
           </button>
           {saveMsg && <p role="status" className={`${TYPOGRAPHY_CLASSES.bodyLight} text-tea-text`}>{saveMsg}</p>}
@@ -575,7 +575,7 @@ const LaunchReadinessPanel: React.FC<{
             type="button"
             onClick={onRefresh}
             disabled={audit.loading}
-            className="p-1.5 rounded-md text-tea-text-dim hover:text-tea-text-sec transition-colors tap-target"
+            className="p-1.5 text-tea-text-dim hover:text-tea-text-sec transition-colors tap-target"
             aria-label="Refresh launch status"
             title="Refresh"
           >
@@ -615,18 +615,18 @@ const LaunchReadinessPanel: React.FC<{
         </div>
       </details>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_auto] gap-4">
+      <div className="grid grid-cols-1 items-end gap-4 md:grid-cols-2 lg:grid-cols-[1fr_auto]">
         <div className="min-w-0">
           <p className="label-caps text-tea-text-dim mb-2">Storefront</p>
-          <div className="flex flex-col sm:flex-row gap-2">
-            <code className="flex-1 min-w-0 bg-tea-bg border border-tea-border rounded-md px-3 py-2 text-ui-11 text-tea-text-sec font-mono truncate">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+            <code className="flex-1 min-w-0 border-b border-tea-border py-1.5 text-ui-12 text-tea-text-sec font-mono truncate">
               {storefrontUrl}
             </code>
             <div className="flex gap-2 shrink-0">
               <button
                 type="button"
                 onClick={onCopy}
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md border border-tea-border text-tea-text-sec hover:text-tea-text transition-colors text-ui-12 tap-target"
+                className="btn-secondary"
               >
                 <Copy size={12} />
                 {copied ? 'Copied' : 'Copy'}
@@ -635,7 +635,7 @@ const LaunchReadinessPanel: React.FC<{
                 href={storefrontUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md border border-tea-border text-tea-text-sec hover:text-tea-text transition-colors text-ui-12 tap-target"
+                className="btn-secondary"
               >
                 <ExternalLink size={12} />
                 Open
@@ -651,7 +651,7 @@ const LaunchReadinessPanel: React.FC<{
             <a
               key={step.href}
               href={step.href}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-tea-border text-tea-text-sec hover:text-tea-text hover:bg-tea-accent-sub transition-colors text-ui-12"
+              className="btn-secondary"
             >
               {step.label}
               <ArrowRight size={11} />
@@ -714,7 +714,7 @@ const LaunchActionLink: React.FC<{ stage: LaunchStage }> = ({ stage }) => (
     href={stage.href}
     target={stage.external ? '_blank' : undefined}
     rel={stage.external ? 'noreferrer' : undefined}
-    className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md border border-tea-border text-tea-text-sec hover:text-tea-text hover:bg-tea-accent-sub transition-colors text-ui-12 shrink-0"
+    className="btn-secondary shrink-0"
   >
     {stage.action}
     {stage.external ? <ExternalLink size={11} /> : <ArrowRight size={11} />}
@@ -784,7 +784,7 @@ const IntegrationsSection: React.FC<{
               type="button"
               onClick={() => { setEditing(true); setKeyInput(''); setErr(null); }}
               disabled={busy}
-              className="px-3 py-1.5 text-ui-12 rounded-md border border-tea-border text-tea-text-sec hover:text-tea-text hover:bg-tea-accent-sub transition-colors"
+              className="btn-secondary"
             >
               Replace
             </button>
@@ -838,7 +838,7 @@ const IntegrationsSection: React.FC<{
               type="button"
               onClick={save}
               disabled={busy || keyInput.trim().length < 10}
-              className="inline-flex items-center gap-1.5 min-h-10 px-3 py-1.5 rounded-md cta-solid text-xs font-semibold transition-colors disabled:opacity-40"
+              className="btn-primary"
             >
               {busy && <Loader2 className="animate-spin" size={12} />}
               Save key
@@ -923,7 +923,7 @@ const TransferOwnershipSection: React.FC<{
           <button
             type="button"
             onClick={openFlow}
-            className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-ui-12 border border-tea-border text-tea-text-sec hover:text-tea-text hover:bg-tea-accent-sub transition-colors"
+            className="btn-secondary shrink-0"
           >
             Transfer <ArrowRight size={11} />
           </button>
@@ -1060,7 +1060,7 @@ const TransferOwnershipSection: React.FC<{
               type="button"
               onClick={handleTransfer}
               disabled={!passwordInput || transferring}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-tea-error text-tea-bg text-xs font-semibold hover:bg-tea-error/90 transition-colors disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-tea-error text-tea-bg text-xs font-semibold hover:bg-tea-error/90 transition-colors disabled:opacity-40"
             >
               {transferring ? <Loader2 size={11} className="animate-spin" /> : <AlertTriangle size={11} />}
               Transfer ownership
