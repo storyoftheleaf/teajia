@@ -42,8 +42,10 @@ export function WayPhoneList({ products, cell, mark, head, onOpen, onSupplier }:
     const key = product.vendor?.trim() || NO_SUPPLIER;
     groups.set(key, [...(groups.get(key) ?? []), product]);
   }
+  // The same order as the table's boxes: by name, the unnamed last.
+  const listed = [...groups].sort(([a], [b]) => Number(a === NO_SUPPLIER) - Number(b === NO_SUPPLIER) || a.localeCompare(b));
   return <div data-testid="way-phone-list">
-    {[...groups].map(([key, teas]) => {
+    {listed.map(([key, teas]) => {
       const top = head(key);
       const name = key === NO_SUPPLIER ? 'Unknown supplier' : key;
       return <section key={key} aria-label={name}>

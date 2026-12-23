@@ -1,0 +1,85 @@
+import type { Page } from '@playwright/test';
+import { expect, test } from './fixtures';
+import { injectAuth, mockInventoryApi, MOCK_PRODUCTS } from './helpers/inventoryMocks';
+
+// Stock's On the way tab (Adrian, 2026-12-23): what is coming, by supplier, and
+// one tap that puts what arrived in the Tea chest.
+const shelf = MOCK_PRODUCTS.slice(0, 8);
+const noted = (id: string, name: string, quantity: number, state: string) => ({
+  id: `proposal:${id}`, purchase: null, receipt: null, attention: [], history: [], source_document: null,
+  arrival_proposal: { id, compass_entry_id: `entry-${id}`, vendor_name: 'Huang Wei', tea_name: name, product_type: 'White', quantity, unit: 'g', purpose: 'working', acquisition_state: state },
+});
+const order = {
+  id: 'po', attention: [], history: [], source_document: null,
+  purchase: { id: 'po', vendor_name: 'Lao Zhang', vendor_id: null, status: 'ordered', created_at: '2026-12-01T00:00:00Z', items_json: '[]' },
+  receipt: { id: 'po_po', state: 'ordered', source_kind: 'purchase_order', lines: [{ id: 'line', product_id: shelf[1].id, product_name: shelf[1].product_name, expected_quantity: 1071, received_quantity: 0, cancelled_quantity: 0, unit: 'g', intended_purpose: 'working', original_cost_amount: 1140, original_cost_currency: 'Yuan' }] },
+};
+
+async function openWay(page: Page) {
+  let rows: unknown[] = [noted('a', 'Moonlight', 500, 'ordered'), noted('b', 'Peony', 821, 'in_transit'), order];
+  const arrived: Array<Record<string, unknown>> = [];
+  await page.route('**/api/**', route => route.fulfill({ json: [] }));
+  await injectAuth(page);
+  await mockInventoryApi(page);
+  await page.route('**/api/products', route => route.fulfill({ json: shelf }));
+  await page.route('**/api/purchase-orders/tracking', route => route.fulfill({ json: { rows } }));
+  await page.route('**/api/on-the-way/arrived', route => route.fulfill({ json: { arrived: [] } }));
+  await page.route('**/api/on-the-way/arrive', route => {
+    const body = route.request().postDataJSON();
+    arrived.push(body);
+    rows = rows.filter(row => (row as { id: string }).id !== `proposal:${body.id}`);
+    return route.fulfill({ json: { product_id: 'new', quantity: body.quantity, sample_grams_joined: 0 } });
+  });
+  await page.goto('/admin/stock?view=way&fold=-');
+  await expect(page.getByText('Moonlight', { exact: true }).filter({ visible: true }).first()).toBeVisible();
+  return arrived;
+}
+
+test('what is coming stands by supplier, and a step narrows it', async ({ page }) => {
+  await openWay(page);
+  const steps = page.getByRole('group', { name: 'On the way steps' }).filter({ visible: true });
+  await expect(steps.getByRole('button', { name: /^Ordered/ })).toContainText('2');
+  await expect(page.getByText('¥1,140').filter({ visible: true }).first()).toBeVisible();
+  await steps.getByRole('button', { name: /^Shipped/ }).click();
+  await expect(page).toHaveURL(/step=shipped/);
+  await expect(page.getByText('Peony', { exact: true }).filter({ visible: true }).first()).toBeVisible();
+  await expect(page.getByText('Moonlight', { exact: true }).filter({ visible: true })).toHaveCount(0);
+});
+
+test('it arrived: fix a weight, untick what did not come, one tap', async ({ page }) => {
+  const arrived = await openWay(page);
+  await page.getByRole('button', { name: 'It arrived', exact: true }).filter({ visible: true }).first().click();
+  await expect(page).toHaveURL(/way=came/);
+  const panel = page.getByTestId('way-arrival');
+  await expect(panel.getByRole('checkbox')).toHaveCount(2);
+  await expect(panel.getByTestId('way-put-in-stock')).toHaveText('Put 2 teas in the Tea chest');
+
+  const weight = panel.getByLabel('How much Moonlight came');
+  await weight.fill('');
+  await expect(panel.getByTestId('way-put-in-stock')).toBeDisabled();
+  await weight.fill('480');
+  await panel.getByRole('button', { name: 'Rest still coming' }).click();
+  await panel.getByRole('checkbox', { name: /Peony/ }).uncheck();
+  await panel.getByTestId('way-put-in-stock').click();
+
+  await expect(panel).toHaveCount(0);
+  expect(arrived).toMatchObject([{ kind: 'proposal', id: 'a', quantity: 480, rest: 'coming' }]);
+  await expect(page.getByText('Peony', { exact: true }).filter({ visible: true }).first()).toBeVisible();
+});
+
+test('one tea arrives from its own row, and Back closes it', async ({ page }) => {
+  await openWay(page);
+  await page.getByRole('button', { name: /change where Peony is/ }).filter({ visible: true }).click();
+  await page.getByRole('menuitem', { name: 'Arrived' }).click();
+  await expect(page.getByTestId('way-arrival').getByRole('checkbox')).toHaveCount(1);
+  await page.goBack();
+  await expect(page.getByTestId('way-arrival')).toHaveCount(0);
+  await expect(page).toHaveURL(/view=way/);
+});
+
+test('a tea let go on the Tea chest tab has arrived', async ({ page }) => {
+  test.skip(page.viewportSize()!.width < 768, 'Dragging is for the computer');
+  await openWay(page);
+  await page.locator('tr[data-product-id]').filter({ hasText: 'Peony' }).dragTo(page.getByTestId('stock-path-words').getByRole('button', { name: /^(Private|Tea chest)/ }));
+  await expect(page.getByTestId('way-arrival').getByRole('checkbox', { name: /Peony/ })).toBeChecked();
+});
