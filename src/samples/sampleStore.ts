@@ -63,6 +63,7 @@ interface SampleStoreState {
   addSampleSet: (set: SampleSet) => void;
   updateSampleSet: (id: string, updates: Partial<SampleSet>) => void;
   setGiftRecipient: (id: string, name: string, customerId?: string) => void;
+  acceptShopBatchName: (id: string) => void;
   removeSampleSet: (id: string) => void;
   discardSampleSet: (id: string) => void;
 
@@ -79,13 +80,15 @@ interface SampleStoreState {
 
 /** True only when the local samples outbox contains work for D1. */
 export function selectSampleSyncPending(state: {
-  samples: Array<Pick<TeaSample, 'synced'>>;
-  sampleSets: Array<Pick<SampleSet, 'synced'>>;
+  samples: Array<Pick<TeaSample, 'synced'> & { setId?: string }>;
+  sampleSets: Array<Pick<SampleSet, 'synced' | 'pendingCreate'> & { id?: string }>;
   sampleTombstones: string[];
   sampleSetTombstones: string[];
 }): boolean {
-  return state.samples.some((sample) => !sample.synced)
-    || state.sampleSets.some((sampleSet) => sampleSet.synced !== true)
+  // A reported conflict waits for the operator, not another timer.
+  const waiting = new Set(state.sampleSets.filter(batch => batch.pendingCreate?.conflict).map(batch => batch.id));
+  return state.samples.some(sample => !sample.synced && !waiting.has(sample.setId))
+    || state.sampleSets.some(batch => !batch.synced && !waiting.has(batch.id))
     || state.sampleTombstones.length > 0
     || state.sampleSetTombstones.length > 0;
 }
@@ -265,7 +268,7 @@ export function createSampleStore(storage?: PersistStorage<SampleStoreState>) {
             ? { ...sample, accountId, synced: true }
             : sample),
           sampleSets: state.sampleSets.map((sampleSet) => sampleSetIdSet.has(sampleSet.id)
-            ? { ...sampleSet, accountId, synced: true }
+            ? { ...sampleSet, accountId, synced: true, pendingCreate: undefined }
             : sampleSet),
         }));
         return true;
@@ -357,6 +360,15 @@ export function createSampleStore(storage?: PersistStorage<SampleStoreState>) {
             ),
           };
         }),
+
+      acceptShopBatchName: (id) => {
+        const { activeUserId, activeAccountId } = useAppStore.getState();
+        const pending = get().getSampleSet(id)?.pendingCreate;
+        const name = pending?.conflict?.shopName;
+        if (!activeUserId || activeAccountId !== get().accountScopeId || pending?.userId !== activeUserId || name === undefined) return;
+        // Confirm the name through the same guarded POST. Never PUT the draft name.
+        get().updateSampleSet(id, { name, pendingCreate: { userId: activeUserId, request: { ...pending.request, name } } });
+      },
 
       updateSampleSet: (id, updates) =>
         set((state) => ({

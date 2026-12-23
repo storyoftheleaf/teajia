@@ -23960,10 +23960,21 @@ const handleCreateSampleSet: Handler = async (request, env) => {
   const created = await env.DB.prepare(
     'SELECT * FROM tea_sample_sets WHERE id = ? AND account_id = ?'
   ).bind(id, accountId).first<Record<string, unknown>>();
-  if (!created || (insert.meta?.changes === 0 && !allCols.every((key, i) => created[key] === values[i]))) {
-    return json({ error: 'This batch could not be confirmed. Refresh Samples before retrying.' }, 409);
+  const conflict = { error: 'This batch could not be confirmed. Check the saved batch before retrying.' };
+  if (!created) return json(conflict, 409);
+  if (insert.meta?.changes === 0) {
+    // Check the fields left blank too. Someone may have chosen a supplier
+    // or archived the batch while the original reply was missing.
+    const expected: Record<string, unknown> = {
+      name: '', purpose: 'sourcing', shared_with: '[]', archived: 0,
+      ...Object.fromEntries(allCols.map((key, index) => [key, values[index]])),
+    };
+    if (created.user_id !== userId || cols.some(key => key !== 'name' && (created[key] ?? null) !== (expected[key] ?? null))) {
+      return json(conflict, 409);
+    }
+    if (created.name !== expected.name) return json({ ...conflict, shop_name: created.name }, 409);
+    return json(parseSampleSetRow(created), 200);
   }
-  if (insert.meta?.changes === 0) return json(parseSampleSetRow(created), 200);
 
   const userEmail = getUserEmail(request);
   await buildActivityLog(env, 'sample_set_created', `Sample set ${body.name || id} created`, userEmail, 'sample_set', id, accountId).run();

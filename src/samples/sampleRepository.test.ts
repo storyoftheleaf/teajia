@@ -1,8 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { createSampleRepository, sampleFromApi, sampleSetFromApi } from './sampleRepository';
-import { api } from '../lib/api';
+import { ApiError, api, type SampleSetApiRow, type SampleSetApiWrite } from '../lib/api';
+import { createJSONStorage } from 'zustand/middleware';
+import { useAppStore } from '../lib/store';
+import { useTeaCompassStore } from '../lib/teaCompassStore';
 import * as compass from '../lib/teaCompassSync';
-import { useSampleStore } from './sampleStore';
+import { createSampleStore, selectSampleSyncPending, useSampleStore } from './sampleStore';
 import { createEmptySample, createEmptySampleSet } from './types';
 
 const remoteSet = {
@@ -27,6 +30,100 @@ describe('sample repository', () => {
       sampleTombstones: [], sampleSetTombstones: [],
       accountScopeId: null, dataByAccount: {},
     });
+  });
+
+  it.each(['unchanged', 'renamed', 'first supplier', 'lost supplier reply', 'missed supplier request'])(
+    'confirms the batch after reloading a lost reply (%s)', async scenario => {
+    const previous = useAppStore.getState();
+    const library = useTeaCompassStore.getState();
+    useAppStore.setState({ activeAccountId: 'acct-a', activeUserId: 'mei' });
+    useTeaCompassStore.setState({ accountScopeId: 'acct-a', userScopeId: 'mei' });
+    let stored: string | null = null;
+    const reload = () => createSampleStore(createJSONStorage<ReturnType<typeof useSampleStore.getState>>(() => ({
+      getItem: () => stored, setItem: (_key, value) => { stored = value; }, removeItem: () => { stored = null; },
+    })));
+    const batches = new Map<string, SampleSetApiRow>();
+    const remote = {
+      sampleSets: {
+        list: async () => ({ sets: [...batches.values()] }),
+        create: vi.fn(async (write: SampleSetApiWrite) => {
+          const id = write.id!;
+          const saved = batches.get(id);
+          if (saved && saved.source_id !== write.source_id) throw new ApiError('Conflict', 409);
+          if (saved && saved.name !== write.name) throw new ApiError('Conflict', 409, { shop_name: saved.name });
+          const row = saved ?? { ...write, id, name: write.name!, purpose: 'sourcing', user_id: 'mei',
+            account_id: 'acct-a', created_at: 'now', updated_at: 'now' };
+          batches.set(id, row);
+          if (id === 'batch' && !saved) throw new Error('Lost reply');
+          return row;
+        }),
+        update: vi.fn(async (id: string, write: SampleSetApiWrite) => Object.assign(batches.get(id)!, write)),
+        remove: vi.fn(),
+      },
+      samples: { list: async () => ({ samples: [] }), create: vi.fn(), update: vi.fn(), remove: vi.fn() },
+    };
+    const repository = (store: typeof useSampleStore) => createSampleRepository({ store, remote, isReady: () => true });
+    try {
+      const first = reload();
+      first.getState().switchAccount('acct-a');
+      first.getState().addSampleSet({ ...createEmptySampleSet(), id: 'batch', name: 'Original' });
+      await expect(repository(first).sync('acct-a')).rejects.toThrow('Lost reply');
+      const saved = batches.get('batch')!;
+      if (scenario === 'renamed') saved.name = 'New shop name';
+      if (scenario.includes('supplier')) first.getState().updateSampleSet('batch', { sourceId: 'vendor', sourceName: 'Wuyi' });
+      let store = reload();
+      const sync = () => repository(store).sync('acct-a');
+      useTeaCompassStore.setState({ userScopeId: 'other' });
+      await sync();
+      expect(remote.sampleSets.create).toHaveBeenCalledTimes(1);
+      expect(remote.sampleSets.update).not.toHaveBeenCalled();
+      useTeaCompassStore.setState({ userScopeId: 'mei' });
+      if (scenario === 'lost supplier reply' || scenario === 'missed supplier request') {
+        remote.sampleSets.update.mockImplementationOnce(async (_id, edits) => {
+          if (scenario === 'lost supplier reply') Object.assign(saved, edits);
+          throw new Error('Lost update');
+        });
+        await expect(sync()).rejects.toThrow('Lost update');
+        store = reload();
+      }
+      await sync();
+      expect(remote.sampleSets.create.mock.calls[1][0]).toEqual(remote.sampleSets.create.mock.calls[0][0]);
+      if (scenario === 'renamed') {
+        store.getState().addSampleSet({ ...createEmptySampleSet(), id: 'other', name: 'Another batch' });
+        await sync();
+        expect(batches.get('other')?.name).toBe('Another batch');
+        expect(remote.sampleSets.create).toHaveBeenCalledTimes(3);
+        expect(saved.name).toBe('New shop name');
+        expect(store.getState().getSampleSet('batch')).toMatchObject({ name: 'Original', synced: false });
+        expect(selectSampleSyncPending(store.getState())).toBe(false);
+        useAppStore.setState({ activeUserId: 'other' });
+        store.getState().acceptShopBatchName('batch');
+        expect(store.getState().getSampleSet('batch')?.name).toBe('Original');
+        useAppStore.setState({ activeUserId: 'mei' });
+        store.getState().acceptShopBatchName('batch');
+        expect(selectSampleSyncPending(store.getState())).toBe(true);
+        await sync();
+        expect(remote.sampleSets.update).not.toHaveBeenCalled();
+        expect(batches.size).toBe(2);
+      } else if (scenario.includes('supplier')) {
+        expect(remote.sampleSets.update).toHaveBeenCalledTimes(scenario === 'missed supplier request' ? 2 : 1);
+        expect(remote.sampleSets.update).toHaveBeenLastCalledWith('batch',
+          { source_id: 'vendor', source_name: 'Wuyi' }, expect.anything());
+        expect(saved.source_id).toBe('vendor');
+        if (scenario === 'lost supplier reply') expect(remote.sampleSets.create.mock.calls[2][0]).toMatchObject({
+          id: 'batch', name: 'Original', source_id: 'vendor', source_name: 'Wuyi',
+        });
+      } else {
+        expect(remote.sampleSets.update).not.toHaveBeenCalled();
+      }
+      expect(store.getState().getSampleSet('batch')).toMatchObject({ name: saved.name, synced: true });
+      store.getState().updateSampleSet('batch', { name: 'Intentional rename' });
+      await sync();
+      expect(saved.name).toBe('Intentional rename');
+    } finally {
+      useAppStore.setState(previous);
+      useTeaCompassStore.setState(library);
+    }
   });
 
   it('omits unweighed grams on create and edit, while sending zero and fractional measurements', async () => {

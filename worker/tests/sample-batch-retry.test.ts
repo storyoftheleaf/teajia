@@ -29,12 +29,25 @@ describe('Samples staff saving a batch', () => {
       expect((await send(path, { ...batch, purpose: 'event' })).status).toBe(409);
 
       for (const other of [await staff(db, 'rui'), await staff(db, 'li', 'java')]) {
-        const conflict = await other(path, batch);
+        const conflict = await other(path, { ...batch, name: 'Different name' });
         expect(conflict.status).toBe(409);
-        expect(await conflict.text()).not.toContain('panel-a');
+        const refusal = await conflict.json();
+        expect(refusal).not.toHaveProperty('shop_name');
+        expect(JSON.stringify(refusal)).not.toContain('panel-a');
       }
       db.exec("UPDATE tea_sample_sets SET name = 'After a later edit' WHERE id = 'january'");
-      expect((await send(path, batch)).status).toBe(409);
+      const renamed = await send(path, batch);
+      expect(renamed.status).toBe(409);
+      expect(await renamed.json()).toMatchObject({ shop_name: 'After a later edit' });
+      const accepted = await send(path, { ...batch, name: 'After a later edit' });
+      expect(accepted.status).toBe(200);
+      const changedPurpose = await send(path, { ...batch, purpose: 'event' });
+      expect(changedPurpose.status).toBe(409);
+      expect(await changedPurpose.json()).not.toHaveProperty('shop_name');
+      db.exec("UPDATE tea_sample_sets SET source_id = 'another-source' WHERE id = 'january'");
+      const changedSupplier = await send(path, batch);
+      expect(changedSupplier.status).toBe(409);
+      expect(await changedSupplier.json()).not.toHaveProperty('shop_name');
       expect(db.sqlite.prepare('SELECT name, purpose, account_id, user_id FROM tea_sample_sets').all())
         .toEqual([{ name: 'After a later edit', purpose: 'panel', account_id: 'bali', user_id: 'mei' }]);
       expect(db.sqlite.prepare("SELECT id FROM activity_logs WHERE action = 'sample_set_created'").all()).toHaveLength(1);

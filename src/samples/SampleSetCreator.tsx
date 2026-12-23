@@ -830,6 +830,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
 
   const navigate = useNavigate();
   const compassEntries = useTeaCompassStore((s) => s.entries);
+  const staffId = useAppStore(state => state.activeAccountId === accountScopeId ? state.activeUserId : null);
   const updateCompassEntry = useTeaCompassStore((s) => s.updateEntry);
 
   const notes = useNotesStore((s) => s.notes);
@@ -863,6 +864,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
   const [ledgerPromptName, setLedgerPromptName] = useState<string | null>(null);
   const [creatingBatch, setCreatingBatch] = useState(false);
   const [newBatchName, setNewBatchName] = useState('');
+  const batchNameInput = useRef<HTMLInputElement>(null);
   /* The one question a sample cannot answer for itself, asked at the moment it
      is needed and not a step earlier. Null when nothing is being graduated. */
   const [costPrompt, setCostPrompt] = useState<
@@ -898,6 +900,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
   const visibleSets = sampleSets.filter(s => !s.archived);
   const toList = () => { if (onBackToList) onBackToList(); else setView('batches'); };
   const activeSet = visibleSets.find((s) => s.id === activeSetId);
+  const conflict = staffId && activeSet?.pendingCreate?.userId === staffId ? activeSet.pendingCreate.conflict : undefined;
   const activeSamples = activeSetId ? getSamplesForSet(activeSetId) : [];
 
 
@@ -1263,6 +1266,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
           {/* Inline-editable batch name */}
           <input
             type="text"
+            ref={batchNameInput}
             value={activeSet.name}
             onChange={(e) => updateSampleSet(activeSet.id, { name: e.target.value })}
             placeholder="Batch name..."
@@ -1318,6 +1322,25 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
             <button onClick={() => setLedgerPromptName(null)} className="tap-target text-tea-text-sec hover:text-tea-text" aria-label="Dismiss">
               <X size={14} />
             </button>
+          </div>
+        )}
+
+        {conflict && (
+          <div className="flex flex-wrap items-center gap-2 px-4 py-2">
+            <p role="alert" className="min-w-0 flex-1 basis-40 break-words text-ui-13 text-tea-text">
+              {conflict.shopName !== undefined
+                ? `The shop calls this batch “${conflict.shopName}”. Your draft is still on this device.`
+                : 'This batch changed in the shop. Your draft is still on this device.'}
+            </p>
+            {conflict.shopName !== undefined && (
+              <button type="button" className="btn-secondary btn-sm tap-target ml-auto"
+                onClick={event => {
+                  useSampleStore.getState().acceptShopBatchName(activeSet.id);
+                  if (event.detail === 0) batchNameInput.current?.focus();
+                }}>
+                Use shop name
+              </button>
+            )}
           </div>
         )}
 

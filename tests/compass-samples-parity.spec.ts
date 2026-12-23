@@ -247,6 +247,60 @@ test.describe('Sample workflows remain reachable outside the capture method row'
     await expect(page.getByRole('tab', { name: 'Library', exact: true })).toHaveAttribute('aria-selected', 'true');
   });
 
+  test('a lost batch reply never overwrites a newer name on reload', async ({ page }) => {
+    await installCompassHarness(page, { preserveSamplesOnNavigation: true });
+    const nameAtShop = 'Updated at the shop';
+    let saved: Record<string, unknown> | undefined;
+    const updates: string[] = [];
+    await page.route(/\/api\/admin\/sample-sets(?:\/[^/?]+)?$/, async route => {
+      const request = route.request();
+      if (request.method() === 'GET') return route.fulfill({ json: { sets: saved ? [saved] : [] } });
+      const input = request.postDataJSON();
+      if (request.method() === 'PUT') {
+        updates.push(input.name);
+        saved = { ...saved, ...input };
+        return route.fulfill({ json: saved });
+      }
+      if (request.method() !== 'POST') return route.fallback();
+      if (!saved) {
+        // Another window renamed the batch after the insert but before the retry.
+        const now = new Date().toISOString();
+        saved = { ...input, name: nameAtShop, account_id: 'acct-bali', user_id: 'test-admin-uid', created_at: now, updated_at: now };
+        return route.abort('failed');
+      }
+      if (input.id !== saved.id || input.name !== saved.name) {
+        return route.fulfill({ status: 409, json: { error: 'Batch changed', shop_name: nameAtShop } });
+      }
+      return route.fulfill({ json: saved });
+    });
+
+    await page.goto('/admin/compass?sampleOrder=manage');
+    const workspace = page.getByRole('dialog', { name: 'Samples workspace' });
+    await workspace.getByRole('button', { name: 'New batch' }).click();
+    await workspace.getByPlaceholder('e.g. July Wuyi samples').fill('Original name');
+    await workspace.getByRole('button', { name: 'Create batch' }).click();
+    await expect.poll(() => saved?.id, { timeout: 15000 }).toBeTruthy();
+    await page.reload();
+    const name = workspace.getByRole('textbox', { name: 'Batch name' });
+    const conflict = workspace.getByRole('alert').filter({ hasText: nameAtShop });
+    await expect(conflict).toBeVisible();
+    await expect(name).toHaveValue('Original name');
+    const accept = workspace.getByRole('button', { name: 'Use shop name' });
+    await accept.focus();
+    await page.keyboard.press('Enter');
+    await expect(name).toBeFocused();
+    await page.evaluate(() => window.dispatchEvent(new Event('online')));
+    await expect(name).toHaveValue(nameAtShop);
+    await expect(conflict).toHaveCount(0);
+    await expect.poll(() => page.evaluate(() =>
+      JSON.parse(localStorage.getItem('teajia-samples') || '{}').state?.sampleSets?.[0]?.synced
+    )).toBe(true);
+    expect(updates).toEqual([]);
+    await page.reload();
+    await expect(name).toHaveValue(nameAtShop);
+    expect(updates).toEqual([]);
+  });
+
   test('a link waits for its own batch and never substitutes the newest one', async ({ page }) => {
     await installCompassHarness(page);
     const base = { account_id: 'acct-bali', purpose: 'sourcing', created_at: '2026-12-01', updated_at: '2026-12-01' };

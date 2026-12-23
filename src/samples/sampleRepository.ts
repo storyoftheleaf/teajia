@@ -2,6 +2,8 @@ import { hydrateCompassEntries, syncCompassEntries } from '../lib/teaCompassSync
 import { useTeaCompassStore } from '../lib/teaCompassStore';
 import {
   api,
+  ApiError,
+  type ApiRequestInit,
   isTokenScopedToAccount,
   type SampleApiRow,
   type SampleApiWrite,
@@ -16,7 +18,7 @@ import type { TastingData } from '../types';
 
 export type SyncedTeaSample = TeaSample & { accountId: string };
 export type SyncedSampleSet = SampleSet & { accountId: string; synced: true };
-type BackgroundOptions = { background?: boolean };
+type BackgroundOptions = Pick<ApiRequestInit, 'background' | 'expectedAuth'>;
 
 const BACKGROUND_REQUEST = { background: true } as const;
 
@@ -172,16 +174,16 @@ function sampleUpdatesToApi(updates: Partial<TeaSample>): Partial<SampleApiWrite
 
 export function createSampleRepository(options: {
   remote?: SampleRemoteApi;
-  isReady?: (accountId: string) => boolean;
+  isReady?: (accountId: string, userId?: string | null) => boolean;
   store?: typeof useSampleStore;
 } = {}) {
   const remote: SampleRemoteApi = options.remote ?? { sampleSets: api.sampleSets, samples: api.samples };
   const isReady = options.isReady ?? isTokenScopedToAccount;
   const store = options.store ?? useSampleStore;
   let operationGeneration = 0;
-  const canApply = (generation: number, accountId: string) => (
+  const canApply = (generation: number, accountId: string, userId?: string | null) => (
     generation === operationGeneration
-    && isReady(accountId)
+    && isReady(accountId, userId)
     && store.getState().accountScopeId === accountId
   );
 
@@ -191,10 +193,10 @@ export function createSampleRepository(options: {
     const requestGeneration = ++operationGeneration;
     // Even a second person signing in to the same shop owns a different
     // Library queue. Never resume this save using their pending work.
-    const revision = useTeaCompassStore.getState().accountScopeRevision;
-    const stillCurrent = () => canApply(requestGeneration, accountId)
+    const { accountScopeRevision: revision, userScopeId } = useTeaCompassStore.getState();
+    const stillCurrent = () => canApply(requestGeneration, accountId, userScopeId)
       && useTeaCompassStore.getState().accountScopeRevision === revision;
-    if (!isReady(accountId)) return { status: 'not-ready' };
+    if (!isReady(accountId, userScopeId)) return { status: 'not-ready' };
     const [initialSets, initialSamples] = await Promise.all([
       remote.sampleSets.list(BACKGROUND_REQUEST),
       remote.samples.list(undefined, BACKGROUND_REQUEST),
@@ -253,20 +255,74 @@ export function createSampleRepository(options: {
       ? library.entries.filter(entry => !entry.synced && linked.has(entry.id))
       : [];
     const neededSets = new Set(pendingTeas.map(entry => entry.sampleSetId));
+    const batchRequest = userScopeId
+      ? { background: true, expectedAuth: { accountId, userId: userScopeId } }
+      : BACKGROUND_REQUEST;
+    const deferred = new Set<string>();
+    const rememberCreate = (id: string, pendingCreate: SampleSet['pendingCreate']) => {
+      // Bookkeeping only. Do not schedule another sync or touch the edit time.
+      store.setState(state => ({
+        sampleSets: state.sampleSets.map(batch => batch.id === id ? { ...batch, pendingCreate } : batch),
+      }));
+    };
     for (const sampleSet of snapshot.sampleSets.filter((item) => item.synced !== true)) {
       if (!stillCurrent()) return { status: 'stale' };
+      const pending = sampleSet.pendingCreate;
+      if (pending && (pending.userId !== library.userScopeId || pending.conflict)) {
+        deferred.add(sampleSet.id);
+        continue;
+      }
       const members = snapshot.samples.filter((sample) => sample.setId === sampleSet.id);
-      if (!neededSets.has(sampleSet.id) && !remoteSetsById.has(sampleSet.id)
+      if (!pending && !neededSets.has(sampleSet.id) && !remoteSetsById.has(sampleSet.id)
         && members.length > 0 && members.every(sample => sample.compassEntryId)) continue;
       const saved = remoteSetsById.get(sampleSet.id);
-      const write = saved ? sampleSetUpdatesToApi(sampleSet) : sampleSetToApi(sampleSet);
+      // Seeing the id in a list is not an acknowledgement. After a lost
+      // reply, only the original POST checks the author and all saved values.
+      const updating = saved && sampleSet.accountId === accountId && !pending;
+      const write = updating ? sampleSetUpdatesToApi(sampleSet) : sampleSetToApi(sampleSet);
       // Older databases return an empty panel list even without the optional
       // column. An ordinary edit must not try to write it. Explicitly clearing
       // an existing invitation list still sends the empty array.
       if (!saved?.panel_account_ids?.length && !write.panel_account_ids?.length) delete write.panel_account_ids;
-      const row = saved
-        ? await remote.sampleSets.update(sampleSet.id, write, BACKGROUND_REQUEST)
-        : await remote.sampleSets.create(write, BACKGROUND_REQUEST);
+      let row: SampleSetApiRow;
+      if (updating) {
+        row = await remote.sampleSets.update(sampleSet.id, write, batchRequest);
+      } else {
+        // A follow-up PUT can lose its reply too. The list only selects which
+        // exact request to check. The guarded POST must still confirm it.
+        const update = pending?.attemptedUpdate;
+        const appearsApplied = saved && update && Object.entries(update).every(([key, value]) =>
+          JSON.stringify(saved[key as keyof SampleSetApiWrite]) === JSON.stringify(value));
+        const original = {
+          request: pending && appearsApplied ? { ...pending.request, ...update } : pending?.request ?? write,
+          userId: library.userScopeId,
+        };
+        if (!pending) rememberCreate(sampleSet.id, original);
+        try {
+          row = await remote.sampleSets.create(original.request, batchRequest);
+        } catch (error) {
+          if (!stillCurrent()) return { status: 'stale' };
+          if (!(error instanceof ApiError) || error.status !== 409) throw error;
+          const shopName = error.data?.shop_name;
+          rememberCreate(sampleSet.id, { ...original, conflict: typeof shopName === 'string' ? { shopName } : {} });
+          deferred.add(sampleSet.id);
+          continue;
+        }
+        if (!stillCurrent()) return { status: 'stale' };
+        if (row.id !== sampleSet.id || row.account_id !== accountId) throw new Error('The batch could not be confirmed.');
+        // Follow the acknowledgement with just the edits made since the
+        // original POST, e.g. the first tea supplying a vendor to an empty set.
+        if (pending) {
+          const edits = sampleSetUpdatesToApi(sampleSet);
+          for (const key of Object.keys(edits) as Array<keyof SampleSetApiWrite>) {
+            if (JSON.stringify(write[key]) === JSON.stringify(original.request[key])) delete edits[key];
+          }
+          if (Object.keys(edits).length) {
+            rememberCreate(sampleSet.id, { ...original, attemptedUpdate: edits });
+            row = await remote.sampleSets.update(sampleSet.id, edits, batchRequest);
+          }
+        }
+      }
       wroteRemote = true;
       remoteSetsById.set(row.id, row);
       if (!stillCurrent()) return { status: 'stale' };
@@ -276,15 +332,17 @@ export function createSampleRepository(options: {
         store.getState().markRemoteCommitted(accountId, [], [sampleSet.id]);
       }
     }
-    if (pendingTeas.length) {
+    const readyTeas = pendingTeas.filter(entry => !entry.sampleSetId || !deferred.has(entry.sampleSetId));
+    if (readyTeas.length) {
       await syncCompassEntries(accountId);
       const current = useTeaCompassStore.getState();
       if (!stillCurrent()) return { status: 'stale' };
       const saved = new Set(current.entries.filter(entry => entry.synced).map(entry => entry.id));
-      if (pendingTeas.some(entry => !saved.has(entry.id))) throw new Error('The tea is still waiting to save to the Library.');
+      if (readyTeas.some(entry => !saved.has(entry.id))) throw new Error('The tea is still waiting to save to the Library.');
     }
     const canonicalIds = new Map<string, string>();
-    for (const sample of snapshot.samples.filter((item) => !item.synced)) {
+    const readySamples = snapshot.samples.filter(sample => !deferred.has(sample.setId));
+    for (const sample of readySamples.filter((item) => !item.synced)) {
       if (!stillCurrent()) return { status: 'stale' };
       if (!sample.compassEntryId && !remoteSetsById.has(sample.setId)) {
         throw new Error(`Cannot sync sample ${sample.id}: set ${sample.setId} is not persisted`);
@@ -304,7 +362,7 @@ export function createSampleRepository(options: {
         tastings: row.tastings ?? previous?.tastings ?? [],
       });
     }
-    for (const sample of snapshot.samples) {
+    for (const sample of readySamples) {
       const canonicalId = canonicalIds.get(sample.id) ?? sample.id;
       const remoteSample = remoteSamplesById.get(canonicalId);
       if (!remoteSample) continue;
@@ -337,12 +395,12 @@ export function createSampleRepository(options: {
     const samples = finalSamples.samples.map(sampleFromApi);
     const sampleSets = finalSets.sets.map((set) => sampleSetFromApi(set, samples));
     const current = store.getState();
-    const committedSampleIds = snapshot.samples.filter((sample) => (
+    const committedSampleIds = readySamples.filter((sample) => (
       !sample.synced
       && current.samples.find((candidate) => candidate.id === (canonicalIds.get(sample.id) ?? sample.id))?.updatedAt === (remoteSamplesById.get(canonicalIds.get(sample.id) ?? sample.id)?.updated_at ?? sample.updatedAt)
     )).map((sample) => canonicalIds.get(sample.id) ?? sample.id);
     const committedSetIds = snapshot.sampleSets.filter((sampleSet) => (
-      sampleSet.synced !== true
+      sampleSet.synced !== true && !deferred.has(sampleSet.id)
       && current.sampleSets.find((candidate) => candidate.id === sampleSet.id)?.updatedAt === sampleSet.updatedAt
     )).map((sampleSet) => sampleSet.id);
     if (!store.getState().markRemoteCommitted(
@@ -361,7 +419,7 @@ export function createSampleRepository(options: {
     if (active && options.remote === undefined && (!hydrateFirst || wroteRemote)) {
       await hydrateCompassEntries(accountId).catch(() => {});
     }
-    return { status: active ? 'synced' : 'stale' };
+    return { status: active && (deferred.size === 0 || wroteRemote) ? 'synced' : 'stale' };
   }
 
   return {

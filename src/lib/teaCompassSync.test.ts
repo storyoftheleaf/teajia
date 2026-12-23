@@ -132,6 +132,34 @@ describe('Compass sync acknowledgements', () => {
     expect(useSampleStore.getState().samples).toEqual([expect.objectContaining({ id: 'canonical', synced: true, grams: 8.25 })]);
   });
 
+  it('saves a first supplier picked while the empty batch is saving before its new tea', async () => {
+    const { remote, batch, repository } = queuedBatch();
+    useSampleStore.setState(state => ({
+      sampleSets: state.sampleSets.map(set => ({ ...set, updatedAt: '2026-01-01', sampleIds: [] })),
+      samples: [],
+    }));
+    const portion = { ...createEmptySample(batch.id), id: 'draft', compassEntryId: 'tea', sourceId: 'vendor' };
+    remote.sampleSets.create.mockImplementationOnce(async () => {
+      useSampleStore.getState().updateSampleSet(batch.id, { sourceId: 'vendor', sourceName: 'Chen', sampleIds: ['draft'] });
+      useSampleStore.getState().addSample(portion);
+      useTeaCompassStore.getState().updateEntry('tea', { vendorId: 'vendor', vendorName: 'Chen' });
+      return batch;
+    });
+    await repository.sync('acct-a');
+    expect(syncMock).not.toHaveBeenCalled();
+    expect(useSampleStore.getState().getSampleSet(batch.id)).toMatchObject({ sourceId: 'vendor', synced: false });
+    remote.sampleSets.update.mockResolvedValue({ ...batch, source_id: 'vendor', source_name: 'Chen' });
+    syncMock.mockResolvedValueOnce({ syncedIds: ['tea', 'other'] });
+    await repository.sync('acct-a');
+    const batchRequest = { background: true, expectedAuth: { accountId: 'acct-a', userId: 'user-a' } };
+    expect(remote.sampleSets.create).toHaveBeenLastCalledWith(expect.objectContaining({ id: batch.id }), batchRequest);
+    expect(remote.sampleSets.update).toHaveBeenCalledExactlyOnceWith(batch.id,
+      { source_id: 'vendor', source_name: 'Chen' }, batchRequest);
+    expect(remote.sampleSets.update.mock.invocationCallOrder[0]).toBeLessThan(syncMock.mock.invocationCallOrder[0]);
+    expect(syncMock.mock.calls[0][0]).toContainEqual(expect.objectContaining({ id: 'tea', vendor_id: 'vendor' }));
+    expect(remote.samples.create).toHaveBeenCalledOnce();
+  });
+
   it('does not send a second person’s Library queue if sign-in changes while saving a batch', async () => {
     const { remote, batch, repository } = queuedBatch();
     remote.sampleSets.create.mockImplementationOnce(async () => {
