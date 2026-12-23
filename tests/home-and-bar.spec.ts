@@ -92,10 +92,11 @@ test('the four words, in order, with nothing spilling sideways', async ({ page }
       if (i === 2) continue; // the emblem sits between the second and third
       expect(boxes[i]!.x, `word ${i} overlaps the one before`).toBeGreaterThanOrEqual(boxes[i - 1]!.x + boxes[i - 1]!.width);
     }
-    const size = await labels.first().evaluate(el => getComputedStyle(el).fontSize);
+    const size = await labels.first().evaluate(el => parseFloat(getComputedStyle(el).fontSize));
     const width = test.info().project.use.viewport!.width;
-    const expected = barOn() && width < 340 ? '13px' : width >= 400 ? '15px' : '14px';
-    expect(size, 'one size smaller under 340px, with the new words only').toBe(expected);
+    // The words are Lora at 0.88 of the type step (--display-small-scale, 2026-12-20).
+    const step = barOn() && width < 340 ? 13 : width >= 400 ? 15 : 14;
+    expect(size, 'one size smaller under 340px, with the new words only').toBeCloseTo(step * 0.88, 2);
   }
 });
 

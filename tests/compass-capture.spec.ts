@@ -71,10 +71,11 @@ test.describe('Curate field capture preservation', () => {
     // One label style. The box labels (`curate-floating-label`) were 10px bold
     // and the "Tea details & sourcing" labels the site's shared 11px label, so
     // Source carried two label styles and four sizes. Adrian chose the shared
-    // 11px for both on 2026-10-10, so the scale here is 11 (labels), 12
-    // (buttons and choices) and 16 (what is typed). A label at any other size
+    // 11px for both on 2026-10-10. His sturdier small text of 2026-12-20 (PR
+    // 1171) draws that step at 12 and the next at 13, so the scale here is 12
+    // (labels), 13 (buttons and choices) and 16 (what is typed). A label at any other size
     // fails this, which is how a second label style would come back.
-    expect([...new Set(visibleTextStyles.map(({ size }) => size))].sort((a, b) => a - b), JSON.stringify(visibleTextStyles.filter(({ size }) => ![11, 12, 16].includes(size)), null, 2)).toEqual([11, 12, 16]);
+    expect([...new Set(visibleTextStyles.map(({ size }) => size))].sort((a, b) => a - b), JSON.stringify(visibleTextStyles.filter(({ size }) => ![12, 13, 16].includes(size)), null, 2)).toEqual([12, 13, 16]);
 
     for (const control of await page.locator('[data-curate-source] button, [data-curate-source] input:not([type="file"]):not([type="range"]), [data-curate-source] select, [data-curate-source] textarea').filter({ visible: true }).all()) {
       const box = await control.boundingBox();
@@ -94,7 +95,7 @@ test.describe('Curate field capture preservation', () => {
       page.getByRole('button', { name: /Chen Family/ }),
     ]) {
       await expect.poll(async () => (await option.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(tapFloor());
-      expect(parseFloat(await option.evaluate((element) => getComputedStyle(element).fontSize))).toBe(12);
+      expect(parseFloat(await option.evaluate((element) => getComputedStyle(element).fontSize))).toBe(13);
     }
     await page.keyboard.press('Escape');
 
@@ -121,7 +122,7 @@ test.describe('Curate field capture preservation', () => {
     });
     const detected = page.getByText('Detected:', { exact: true }).filter({ visible: true }).first();
     await expect(detected).toBeVisible();
-    expect(parseFloat(await detected.evaluate((element) => getComputedStyle(element).fontSize))).toBe(12);
+    expect(parseFloat(await detected.evaluate((element) => getComputedStyle(element).fontSize))).toBe(13);
 
     for (const label of ['NT500', '100g', '2019']) {
       for (const control of [
@@ -129,7 +130,7 @@ test.describe('Curate field capture preservation', () => {
         page.getByRole('button', { name: `Dismiss detected ${label}`, exact: true }).filter({ visible: true }).first(),
       ]) {
         await expect.poll(async () => (await control.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(tapFloor());
-        expect(parseFloat(await control.evaluate((element) => getComputedStyle(element).fontSize))).toBe(12);
+        expect(parseFloat(await control.evaluate((element) => getComputedStyle(element).fontSize))).toBe(13);
       }
     }
   });
@@ -145,17 +146,17 @@ test.describe('Curate field capture preservation', () => {
       });
     });
 
-    // 11px, not 12: these section legends moved with the rest of the Curate
+    // The label step (12px), not the button step (13px): these section legends moved with the rest of the Curate
     // type scale. Same drift as the floating labels above, same TODO entry.
     for (const legend of ['BODY', 'FINISH', 'FLAVOR']) {
       const label = page.getByText(legend, { exact: true }).filter({ visible: true }).first();
       await expect(label).toBeVisible();
-      expect(parseFloat(await label.evaluate((element) => getComputedStyle(element).fontSize))).toBe(11);
+      expect(parseFloat(await label.evaluate((element) => getComputedStyle(element).fontSize))).toBe(12);
     }
     for (const term of ['Thick', 'Long', 'Floral']) {
       const chip = page.getByRole('button', { name: `Remove ${term}` }).filter({ visible: true }).first();
       await expect.poll(async () => (await chip.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(tapFloor());
-      expect(parseFloat(await chip.evaluate((element) => getComputedStyle(element).fontSize))).toBe(12);
+      expect(parseFloat(await chip.evaluate((element) => getComputedStyle(element).fontSize))).toBe(13);
     }
   });
 
@@ -205,7 +206,7 @@ test.describe('Curate field capture preservation', () => {
       const control = page.getByRole('button', { name, exact: true }).filter({ visible: true }).first();
       await expect(control).toBeVisible({ timeout: 5_000 });
       await expect.poll(async () => (await control.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(floor);
-      expect(parseFloat(await control.evaluate((element) => getComputedStyle(element).fontSize))).toBe(12);
+      expect(parseFloat(await control.evaluate((element) => getComputedStyle(element).fontSize))).toBe(13);
     }
   });
 
@@ -222,7 +223,7 @@ test.describe('Curate field capture preservation', () => {
     await expect.poll(async () => (await closeScanner.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(tapFloor());
     const instruction = page.getByText('Align the tea label within the frame');
     await expect(instruction).toBeVisible();
-    expect(parseFloat(await instruction.evaluate((element) => getComputedStyle(element).fontSize))).toBe(12);
+    expect(parseFloat(await instruction.evaluate((element) => getComputedStyle(element).fontSize))).toBe(13);
     await closeScanner.click();
 
     await page.evaluate(() => {
