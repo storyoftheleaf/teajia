@@ -30,8 +30,6 @@ import { BAR_WORDS } from '../../components/navSections';
 import { HomeFind } from './HomeFind';
 import { HomeYourTeas, type AddToOrder } from './HomeWelcomeBack';
 import { PORCELAIN_PIECE } from './magazinePiece';
-import { HomeDay } from '../../lookPreview/HomeDay';
-import { useLook } from '../../lookPreview/look';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../../lib/siteMeta';
 
 function OwnerEditorBar() {
@@ -147,8 +145,6 @@ const pickTea = (products: PublicProduct[]): PublicProduct | null => {
 const HomePage: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => {
   // The shop's own hook, so the rows arrive normalised. A raw fetch under the
   // same key showed the tea only when another page had filled the cache first.
-  const look = useLook();
-  const newLook = look > 0;
   const { data: products } = usePublicProducts();
   const { data: excerpts = [] } = useQuery<ProductImpression[]>({
     queryKey: ['main-tasting-excerpts', DEFAULT_PUBLIC_STORE_SLUG],
@@ -215,7 +211,6 @@ const HomePage: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => {
           in as owner, the editor bar turns editing on, a photograph drops,
           pastes or is chosen into it, and Publish makes it live. Until one is
           published the table photograph stands in. */}
-      {look ? <HomeDay key={look} view={look} /> : <>
       <section aria-label="Teajia" className="grid grid-cols-1 lg:grid-cols-[var(--teajia-sidebar-w)_minmax(0,1.45fr)_minmax(0,1fr)] lg:min-h-[88vh]">
         <div className={`lg:col-start-2 px-6 sm:px-10 lg:pl-[4rem] lg:pr-16 ${launchFour ? 'pt-10' : 'pt-14'} sm:pt-20 lg:pt-0 ${launchFour ? 'pb-7' : 'pb-10'} lg:pb-0 relative flex flex-col justify-center`}>
           {/* Placeholder words until Adrian names the line above the sentence (asked 2026-11-29). */}
@@ -265,7 +260,6 @@ const HomePage: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => {
           />
         </div>
       </section>
-      </>}
       {/* The cover ends on a hairline across the text column, so the full-bleed photo lands somewhere (Adrian, 2026-12-18: "Let's go with the hairline"). */}
       <div aria-hidden className={`${EDGE} px-6 sm:px-10`}><div className="border-t border-tea-border" /></div>
 
@@ -273,7 +267,7 @@ const HomePage: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => {
       {launchFour && <HomeYourTeas className={`${EDGE} px-6 sm:px-10 mt-4 lg:mt-10`} onAddToOrder={onAddToCart} />}
 
       {/* The contents: the four doors, each a row with its picture. */}
-      {launchFour && !newLook && <HomeFourDoors className={`${EDGE} px-6 sm:px-10 mt-2 lg:mt-12`} />}
+      {launchFour && <HomeFourDoors className={`${EDGE} px-6 sm:px-10 mt-2 lg:mt-12`} />}
       {launchFour && <HomeFind className={`${EDGE} px-6 sm:px-10 mt-2`} />}
 
       {/* The table: three plates of equal width, in the order the line under

@@ -11,7 +11,6 @@ import { sellUnitOf, wholePieceOf } from '../../lib/teaPricing';
 import { TeaWeighControl, type WeighOption } from './TeaWeighControl';
 import { useTheme } from '../../context/ThemeContext';
 import type { InventoryItem } from '../../types';
-import { LeafWalls } from '../../lookPreview/LeafWalls';
 
 const SHOP_RECOMMENDATIONS = new Set([
   '186380ba-6839-448f-baaf-2b84ef7e5556', // Mahei Gushu Red
@@ -289,11 +288,6 @@ export function TeaLedger({
   const teaCount = groups.reduce((sum, group) => sum + group.items.length, 0);
   return (
     <div className={`flex flex-col${shopList ? ' tea-ledger-shop' : ''}`}>
-      {shopList && view && headed && groups.length > 1 && (
-        <LeafWalls groups={groups} han={TYPE_HAN} notes={TYPE_NOTES} onOpenProduct={onOpenProduct}
-          price={item => teaPurchaseQuote(item, priceWeight) && <TeaWeighControl item={item} preferredGrams={priceWeight} formatPrice={formatPrice}
-            onAddToCart={onAddToCart} onChooseAmount={onChooseAmount} lastOfStock />} />
-      )}
       {shopList && (headed && groups.length > 1 || view) && (
         <div className="tea-ledger-jump-row">
         {headed && groups.length > 1 && (

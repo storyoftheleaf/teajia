@@ -25,8 +25,6 @@ import { useTeaFamily } from './useTeaFamily';
 import { TeaPhotographRow } from './TeaFamilyStrips';
 import { teaTableOpen } from '../../lib/teaTable';
 import { useIsWide } from '../../hooks/useIsWide';
-import { teaLiquor } from '../../lookPreview/teaLiquor';
-import { useNewLook } from '../../lookPreview/look';
 
 interface ProductPageContextValue {
   shopHref: string;
@@ -111,8 +109,6 @@ export function ProductDetailLayout({
     },
     onSettled: () => queryClient.invalidateQueries({ queryKey: ['family', 'my-tea', item.id] }),
   });
-  const newLook = useNewLook();
-  const liquor = newLook ? teaLiquor(gallery.allImages) : undefined;
   const hasShopPhotos = gallery.allImages.length > 0;
   const hasMemberPhotos = photos.row.length > 0;
   // Only a tea's square gallery carries the family in its thumbnail strip.
@@ -204,7 +200,7 @@ export function ProductDetailLayout({
       </div>}
       {underNav}
 
-      <article className="tea-product-page mx-auto w-full max-w-screen-xl" data-sold-out={soldOut || undefined} data-liquor={liquor}>
+      <article className="tea-product-page mx-auto w-full max-w-screen-xl" data-sold-out={soldOut || undefined}>
         {/* Folio (Adrian, 2026-12-16): on a laptop the photos fill the left half and
             the plate the right; on a phone the plate comes first and the photos
             under it, where tapping a small one shows it in the large place and the row stays put. */}

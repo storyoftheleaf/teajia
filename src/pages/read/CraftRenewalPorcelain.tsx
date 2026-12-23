@@ -5,10 +5,8 @@
  */
 import React from 'react';
 import ConversationArticle from './conversation/ConversationArticle';
-import { StoryScroll } from '../../lookPreview/StoryScroll';
-import { useNewLook } from '../../lookPreview/look';
 import { porcelainAndTea } from './conversation/pieces/porcelainAndTea';
 
-const CraftRenewalPorcelain: React.FC = () => <>{useNewLook() && <StoryScroll />}<ConversationArticle spec={porcelainAndTea} /></>;
+const CraftRenewalPorcelain: React.FC = () => <ConversationArticle spec={porcelainAndTea} />;
 
 export default CraftRenewalPorcelain;
