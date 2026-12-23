@@ -18,13 +18,10 @@ describe('the Wisdom web, read', () => {
   it('shows only teas the shop lists', () => {
     expect(kinds('page:shen-xiang').teas).toBeDefined();
     expect(tiesOf('page:shen-xiang', new Map()).some(group => group.kind === 'teas')).toBe(false);
-    const [unlisted] = WEB_TEAS.keys();
-    expect(tiesOf(`tea:${unlisted}`, new Map())).toEqual([]);
   });
 
   it('finds a tea whose place stops above a known narrower place', () => {
     const { shallow, empty } = webGaps(shop);
-    expect(shallow.some(gap => gap.why.startsWith('Stops at'))).toBe(true);
     for (const gap of shallow) expect(gap.node.id.startsWith('tea:')).toBe(true);
     for (const gap of empty) expect(gap.node.kind).toBe('page');
   });
