@@ -49,7 +49,7 @@ export function WayPhoneList({ products, cell, mark, head, onOpen, onSupplier }:
       const top = head(key);
       const name = key === NO_SUPPLIER ? 'Unknown supplier' : key;
       return <section key={key} aria-label={name}>
-        <SupplierLine plain name={name} onToggle={() => onSupplier(key)} meta={top?.summary[0]} actions={top?.action} />
+        <div className="pl-2"><SupplierLine plain name={name} onToggle={() => onSupplier(key)} meta={top?.summary[0]} actions={top?.action} /></div>
         <ul>{teas.map(product => {
           const { way } = product as WayProduct;
           const facts: ReactNode[] = [cell('wayOrdered', product)?.content, way && costWords(way.parts), mark(product)].filter(Boolean);
