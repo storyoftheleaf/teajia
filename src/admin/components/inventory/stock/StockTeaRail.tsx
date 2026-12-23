@@ -22,7 +22,7 @@ import { GhostInput, GhostTextarea } from '../../ProductEditPanel';
 import { TYPE_OPTIONS } from '../config';
 import { RailAddToOrder } from './RailAddToOrder';
 import { StockTeaSource, useTeaSource } from './StockTeaSource';
-import { StockTeaYours, useTalkOpensYours } from './StockTeaYours';
+import { StockTeaYours, TeaSideSwitch, useTalkOpensYours } from './StockTeaYours';
 import { mediaUrl } from '../../../../lib/mediaUrl';
 import { WHOLE_UNIT_LABEL, quoteGrams } from '../../../../lib/teaPricing';
 
@@ -125,11 +125,7 @@ export function StockTeaRail({ tea, back, supplierCode, order, onOpen, onClose, 
 
     <h2 className="stock-tea-rail-name"><span className="min-w-0 flex-1">{edit('productName', tea.productName, 'Name')}</span> <WrittenMark product={tea} /></h2>
 
-    <div role="group" aria-label="Quick, deep or yours" className="stock-group-switch stock-group-switch-rail stock-tea-rail-side">
-      <Button variant="plain" type="button" className="tap-target" aria-pressed={!deep && !yours} onClick={() => setSide(null)}>Quick</Button>
-      <Button variant="plain" type="button" className="tap-target" aria-pressed={deep} onClick={() => setSide('deep')}>Deep</Button>
-      <Button variant="plain" type="button" className="tap-target" aria-pressed={yours} onClick={() => setSide('yours')}>Yours</Button>
-    </div>
+    <TeaSideSwitch sides={['quick', 'deep', 'yours']} side={side} onSide={setSide} label="Quick, deep or yours" className="stock-group-switch stock-group-switch-rail stock-tea-rail-side" />
 
     {yours ? <StockTeaYours key={tea.id} tea={tea} onTaste={onTaste} onPhoto={onPhoto} /> : deep ? <>
       {missing.length > 0 ? <div className="stock-tea-rail-missing">

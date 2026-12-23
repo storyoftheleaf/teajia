@@ -12,6 +12,7 @@ import { useTeaCompassStore } from '../../../../lib/teaCompassStore';
 import { hydrateCompassEntries } from '../../../../lib/teaCompassSync';
 import type { Product } from '../../../types';
 import { withParam } from '../helpers';
+import { countedOn } from '../TeaPlace';
 import { CURATE_ROW_PREFIX, linkedEntryId } from '../sampleRows';
 
 /** The record a stocked tea was bought from, once this device has read it. */
@@ -22,10 +23,9 @@ export function useTeaSource(tea: Product) {
   const entry = id ? entries.find(item => item.id === id) : undefined;
   const unread = !!id && !entry;
   useEffect(() => { if (unread) void hydrateCompassEntries(accountId ?? undefined).catch(() => {}); }, [unread, accountId]);
-  return { id, entry };
+  const status = useTeaCompassStore(state => state.hydrationStatus);
+  return { id, entry, status };
 }
-
-export const day = (date: string) => new Date(date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
 /** What was quoted and ordered before a tea was stock, at the foot of Deep, so
  *  buying it again starts from here. Its tastings are in StockTeaYours. */
@@ -38,8 +38,10 @@ export function StockTeaSource({ tea, source, line }: {
   const navigate = useNavigate();
   const [, setParams] = useSearchParams();
   const purchases = useLibraryPurchases();
-  const { id, entry } = source;
-  if (!id || !entry) return <p role="status" className="py-4 text-ui-13 text-tea-text-sec">Opening its record…</p>;
+  const { id, entry, status } = source;
+  // Read and not there (removed, or not this person's to see): nothing to show.
+  if (!id || (!entry && status === 'ready')) return null;
+  if (!entry) return <p role="status" className="py-4 text-ui-13 text-tea-text-sec">{status === 'error' ? 'Its record could not be opened.' : 'Opening its record…'}</p>;
   // A step of its own: Back, and the record's own way back, return to this tea.
   const whole = () => setParams(current => withParam(withParam(current, 'side', null), 'panel', `${CURATE_ROW_PREFIX}${id}`), { state: { panelOpenedHere: true, backTo: tea.productName } });
   const amounts = libraryCardAmounts(entry, 'source');
@@ -52,7 +54,7 @@ export function StockTeaSource({ tea, source, line }: {
       {line('Quote', entry.priceAmount == null ? 'None' : `${moneyMark(entry.priceCurrency)}${amounts.quote.replace(/\.00$/, '')}`, undefined,
         [entry.pricePerUnitGrams ? `for ${entry.pricePerUnitGrams.toLocaleString()} g` : '', amounts.perGram === '—' || entry.category === 'teaware' ? '' : `${amounts.perGram} a gram`].filter(Boolean).join(' · ') || undefined)}
       {orders.length ? null : line('Orders', bought || 'None yet')}
-      {orders.map(order => <div key={order.id}>{line(`Ordered ${day(order.createdAt)}`, amountIn(order), () => navigate(`/admin/purchase-orders?purchaseId=${encodeURIComponent(order.id)}`), [`${order.status[0].toUpperCase()}${order.status.slice(1)}`, order.vendorName].join(' · '))}</div>)}
+      {orders.map(order => <div key={order.id}>{line(`Ordered ${countedOn(order.createdAt)}`, amountIn(order), () => navigate(`/admin/purchase-orders?purchaseId=${encodeURIComponent(order.id)}`), [`${order.status[0].toUpperCase()}${order.status.slice(1)}`, order.vendorName].join(' · '))}</div>)}
     </div>
     <Button variant="plain" type="button" className="stock-tea-rail-all" onClick={whole}>The whole record<ChevronRight size={14} aria-hidden="true" /></Button>
   </>;

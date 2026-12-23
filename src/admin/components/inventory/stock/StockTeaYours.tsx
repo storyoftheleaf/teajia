@@ -24,6 +24,22 @@ export function useTalkOpensYours(teaId: string, setSide: (side: string, options
   }, [teaId, setSide]);
 }
 
+const SIDE_WORDS = { quick: 'Quick', deep: 'Deep', yours: 'Yours' } as const;
+
+/** The sides of an opened tea, one switch for the side bar and the phone sheet. Quick is the address with no side. */
+export function TeaSideSwitch({ sides, side, onSide, label, className }: {
+  sides: ReadonlyArray<keyof typeof SIDE_WORDS>;
+  side: string;
+  onSide: (side: string | null) => void;
+  label: string;
+  className: string;
+}) {
+  const open = sides.find(item => item === side) ?? 'quick';
+  return <div role="group" aria-label={label} className={className}>
+    {sides.map(item => <Button key={item} variant="plain" type="button" className="tap-target" aria-pressed={open === item} onClick={() => onSide(item === 'quick' ? null : item)}>{SIDE_WORDS[item]}</Button>)}
+  </div>;
+}
+
 type Tasted = { id: string; at: string; undated?: boolean; data: TastingData; words?: string; open?: () => void };
 
 /** What a person puts into a tea by hand: talk, type, taste, a photo, then all

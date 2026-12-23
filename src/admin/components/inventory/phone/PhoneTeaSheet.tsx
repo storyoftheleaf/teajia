@@ -1,8 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { X as XIcon } from 'lucide-react';
-import { Button } from '../../../../components/shared/Button';
 import { useStepParam } from '../../../../hooks/useStepParam';
-import { useTalkOpensYours } from '../stock/StockTeaYours';
+import { TeaSideSwitch, useTalkOpensYours } from '../stock/StockTeaYours';
 import { TeaNotes } from '../../../../components/tea/TeaNotes';
 import { ApiError, api } from '../../../../lib/api';
 import { useAppStore } from '../../../../lib/store';
@@ -280,10 +279,7 @@ export const PhoneTeaSheet: React.FC<PhoneTeaSheetProps> = ({
         {product.vendor ? <><span aria-hidden="true">·</span><button type="button" onClick={() => onOpenSource(product)} className="truncate py-1.5 -my-1 text-tea-text-sec underline decoration-tea-border underline-offset-2">{product.vendor}</button></> : null}
       </div>
 
-      {yours && <div role="group" aria-label="Quick or yours" className="phone-tea-side">
-        <Button variant="plain" type="button" className="tap-target" aria-pressed={!mine} onClick={() => setSide(null)}>Quick</Button>
-        <Button variant="plain" type="button" className="tap-target" aria-pressed={mine} onClick={() => setSide('yours')}>Yours</Button>
-      </div>}
+      {yours && <TeaSideSwitch sides={['quick', 'yours']} side={side} onSide={setSide} label="Quick or yours" className="phone-tea-side" />}
 
       {mine ? <div className="max-h-[52dvh] overflow-y-auto">{yours}</div> : <>
       {/* One ruled band that reads like the list: a small label over each value.
