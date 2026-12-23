@@ -96,6 +96,7 @@ const PurchaseOrdersPage = lazyPreload(() => import('./views/PurchaseOrdersPage'
 const LogisticsMapPage = lazyPreload(() => import('./views/LogisticsMapPage').then((m) => ({ default: m.LogisticsMapPage })));
 const PeopleAuditView = lazyPreload(() => import('./components/PeopleAuditView'));
 const FairCapture = lazyPreload(() => import('../components/curate/fair/FairCapture'));
+const StockBringIn = React.lazy(() => import('./components/inventory/stock/StockBringIn'));
 const TeaCompass = lazyPreload(() => import('../components/TeaCompass'), ViewFallback);
 import type { CompassMode } from '../components/TeaCompass';
 import { CurateRedesignProvider, NEW_CURATE } from '../components/curate/curateRedesign';
@@ -118,6 +119,15 @@ const WholesaleOrderTimeline = lazyPreload(() => import('./views/WholesaleOrderT
 // Only Stock and Capture can open the CSV importer. Keep its parser off the
 // critical path for every Manage room, including Stock until Import is tapped.
 const CsvImportModal = lazyPreload(() => import('./components/CsvImportModal').then(m => ({ default: m.CsvImportModal })));
+
+const withBringIn = (search: string) => { const next = new URLSearchParams(search); next.set('bring', '1'); return `?${next}`; };
+/** Stock's Bring in, loaded the first time + is tapped and kept, since a tea's seller is picked between its two steps. */
+const BringInDoor: React.FC = () => {
+  const asked = useSearchParams()[0].has('bring');
+  const [used, setUsed] = useState(asked);
+  if (asked && !used) setUsed(true);
+  return used ? <React.Suspense fallback={null}><StockBringIn /></React.Suspense> : null;
+};
 
 /** Reads ?tab= and ?entry= query params and passes them to TeaCompass */
 const CompassWithMode: React.FC<{ onBack: () => void }> = ({ onBack }) => {
@@ -583,7 +593,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
                       isError={productsError}
                       error={productsErrorObj}
                       onImportClick={() => setIsImportOpen(true)}
-                      onAddClick={() => navigate('/admin/compass?tab=library&bring=1')}
+                      onAddClick={() => navigate({ pathname: location.pathname, search: withBringIn(location.search) })}
                       onRefresh={refetchProducts}
                       onProductsChanged={reconcileProducts}
                       onProductDeleted={removeProduct}
@@ -595,6 +605,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
                       externalShowOptions={inventoryOptionsOpen}
                       onOptionsToggle={setInventoryOptionsOpen}
                     />
+                    <BringInDoor />
                   </AdminPage>
                 </ProtectedRoute>
               } />
@@ -701,7 +712,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
         )}
 
         <UndoKey say={showToast} />
-        <CommandPalette onAddProduct={() => navigate('/admin/compass?tab=library&bring=1')} externalOpen={isCommandPaletteOpen} onOpenChange={setIsCommandPaletteOpen} />
+        <CommandPalette onAddProduct={() => navigate(canManageInventory ? '/admin/stock?bring=1' : '/admin/compass?tab=library&bring=1')} externalOpen={isCommandPaletteOpen} onOpenChange={setIsCommandPaletteOpen} />
 
       </main>
     </div>

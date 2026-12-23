@@ -12,6 +12,7 @@ import { useStockLayout, useStockGroupFolds, useStockNextStep } from './inventor
 import { StockCardGrid } from './inventory/stock/StockCardGrid';
 import { StockDeskTop } from './inventory/stock/StockDeskTop';
 import { StockDraftsRow, StockListChips } from './inventory/stock/StockDraftsRow';
+import { StockSampleSheet } from './inventory/stock/StockSampleRail';
 import { AssignSupplierButton, StockGroupFlags, StockGroupSwitch, StockPlaceSwitch, readStockPlace, useStockRowEditing, ROOMS_MIN_WIDTH, colsBesideRail, yearUnderName, photoBesideName, useStockRooms, RoomShelfTools } from './inventory/stock/StockRowEditing';
 import { StockViewOptions } from './inventory/stock/StockViewOptions';
 import { UnknownSupplierSheet } from './inventory/stock/UnknownSupplierSheet';
@@ -1075,7 +1076,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     [rates],
   );
   const isEditModeRef = useRef(isEditMode);
-  const panelProductRef = useRef(panelProduct), roomsOnRef = useRef(false);
+  const panelProductRef = useRef(panelProduct);
   useLayoutEffect(() => { selectedIdsRef.current = selectedIds; }, [selectedIds]);
   useLayoutEffect(() => { processedProductsRef.current = processedProducts; }, [processedProducts]);
   const groupedProductsRef = useRef(groupedProducts);
@@ -1085,13 +1086,11 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   useLayoutEffect(() => { productIndexMapRef.current = productIndexMap; }, [productIndexMap]);
   useLayoutEffect(() => { ratesRef.current = rates; }, [rates]);
   useLayoutEffect(() => { isEditModeRef.current = isEditMode; }, [isEditMode]);
-  useLayoutEffect(() => { panelProductRef.current = panelProduct; roomsOnRef.current = rooms.rail !== null; }, [panelProduct, rooms.rail]);
+  useLayoutEffect(() => { panelProductRef.current = panelProduct; }, [panelProduct]);
 
   // Stable open-panel, row passes the product object directly.
   // stableRowClick and stableLongPressSelect are declared after toggleSelectId below.
   const stableOpenPanel = useCallback((product: Product) => {
-    // A Curate-only sample has no product panel: it opens in the side bar, or in Curate without one.
-    if (isCurateRow(product.id) && !roomsOnRef.current) { navigate(`/admin/compass?entry=${encodeURIComponent(curateIdOfRow(product.id))}`); return; }
     setSourcePanelProduct(null);
     setPanelProduct(product);
   }, [setPanelProduct]);
@@ -3249,6 +3248,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
           (optimistic local state, derived retail recalc, isFeatured collection
           routing, error revert) is preserved by passing handleProductUpdate
           via onUpdate. */}
+      {!rooms.rail && <StockSampleSheet entryId={panelProduct && isCurateRow(panelProduct.id) ? curateIdOfRow(panelProduct.id) : null} onClose={() => setPanelProduct(null)} />}
       <ProductEditPanel
         product={rooms.rail && !rooms.full ? null : livePanelProduct}
         rates={rates}

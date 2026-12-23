@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ChevronLeft, X } from 'lucide-react';
+import { BottomSheet } from '../../../../components/shared/BottomSheet';
 import { Button } from '../../../../components/shared/Button';
 import { useAppStore } from '../../../../lib/store';
 import { useTeaCompassStore } from '../../../../lib/teaCompassStore';
@@ -18,11 +19,8 @@ const CurateRecord = lazy(async () => {
   return { default: (props: RecordProps) => <CurateRedesignProvider value={NEW_CURATE}><CompassEntryDetailPanel embedded {...props} /></CurateRedesignProvider> };
 });
 
-/** A sample opened from Stock's Samples tab (Adrian, 2026-12-22: Samples stay
- *  in the same sheet, not a jump to another page). It takes the side bar's
- *  place like any tea, and shows Curate's own record of it, so tasting, steps,
- *  photos and voice notes work exactly as they do in Curate. */
-export function StockSampleRail({ entryId, back, onClose }: { entryId: string; back: string; onClose: () => void }) {
+/** Curate's record of a sample, fetched first when this device has not met it yet. */
+function SampleRecord({ entryId, onClose }: { entryId: string; onClose: () => void }) {
   const navigate = useNavigate();
   const accountId = useAppStore(state => state.activeAccountId);
   const known = useTeaCompassStore(state => state.entries.some(entry => entry.id === entryId) || state.pendingEntries.some(entry => entry.id === entryId));
@@ -35,6 +33,16 @@ export function StockSampleRail({ entryId, back, onClose }: { entryId: string; b
       .catch(() => setFailed(true));
   }, [known, accountId, entryId]);
   const waiting = <p className="px-1 py-6 text-ui-13 text-tea-text-sec" role={failed ? 'alert' : 'status'}>{failed ? 'This sample could not be loaded. Close it and open it again.' : 'Opening the sample…'}</p>;
+  return known ? <Suspense fallback={waiting}>
+    <CurateRecord entryId={entryId} onClose={onClose} onOpenInventory={productId => navigate(`/admin/stock?panel=${encodeURIComponent(productId)}`)} />
+  </Suspense> : waiting;
+}
+
+/** A sample opened from Stock's Samples tab (Adrian, 2026-12-22: Samples stay
+ *  in the same sheet, not a jump to another page). It takes the side bar's
+ *  place like any tea, and shows Curate's own record of it, so tasting, steps,
+ *  photos and voice notes work exactly as they do in Curate. */
+export function StockSampleRail({ entryId, back, onClose }: { entryId: string; back: string; onClose: () => void }) {
   return <aside aria-label="Sample" data-testid="stock-sample-rail" className="stock-rooms-rail stock-tea-rail custom-scrollbar">
     <div className="stock-tea-rail-top">
       <Button variant="plain" type="button" className="tap-target inline-flex items-center gap-1 text-ui-13 text-tea-text-sec hover:text-tea-text" onClick={onClose}>
@@ -42,8 +50,14 @@ export function StockSampleRail({ entryId, back, onClose }: { entryId: string; b
       </Button>
       <Button variant="plain" type="button" className="tap-target ml-auto text-tea-text-sec hover:text-tea-text" aria-label="Close" onClick={onClose}><X size={16} aria-hidden="true" /></Button>
     </div>
-    {known ? <Suspense fallback={waiting}>
-      <CurateRecord entryId={entryId} onClose={onClose} onOpenInventory={productId => navigate(`/admin/stock?panel=${encodeURIComponent(productId)}`)} />
-    </Suspense> : waiting}
+    <SampleRecord entryId={entryId} onClose={onClose} />
   </aside>;
+}
+
+/** The same record where there is no side bar (a phone, a narrow window): a
+ *  sheet over Stock, so the list is still there when it closes. */
+export function StockSampleSheet({ entryId, onClose }: { entryId: string | null; onClose: () => void }) {
+  return <BottomSheet open={!!entryId} onOpenChange={open => { if (!open) onClose(); }} title="Tea details" large full slim className="library-details-sheet">
+    {entryId && <SampleRecord entryId={entryId} onClose={onClose} />}
+  </BottomSheet>;
 }

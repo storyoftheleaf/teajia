@@ -2,7 +2,7 @@ import { compassHolding, COMPASS_SAMPLE_HOLDING } from './compassHoldings';
 import { compassValuesFromImport } from './compassCodec';
 import { analysisProviderFailure, AnalysisProviderError, buildAnalysisProviderBody, CURATE_IMPORT_ANALYSIS_DEFAULT_MODEL, sanitizedProviderDetail } from './curateAnalysisProvider';
 import { validateCurateContextPair } from './curateContextValidation';
-import { applyImportRecordHints, buildImportAnalysisPrompt, buildImportRecordFallbackProposal, buildImportRecordHints, decodeImportAnalysisProposal, IMPORT_ANALYSIS_OUTPUT_SCHEMA, inferSilentFills, normalizeImportProposal, renormalizeImportItemData, type ImportAnalysisProposal, type ImportMatchCandidates } from './curateImportAnalysis';
+import { applyImportRecordHints, buildImportAnalysisPrompt, buildImportRecordFallbackProposal, buildImportRecordHints, decodeImportAnalysisProposal, IMPORT_ANALYSIS_OUTPUT_SCHEMA, inferSilentFills, NO_TEAS_FOUND, normalizeImportProposal, renormalizeImportItemData, type ImportAnalysisProposal, type ImportMatchCandidates } from './curateImportAnalysis';
 import { canonicalImportToCompassValues, canonicalImportToProductValues, normalizeCanonicalImportRecord } from './curateImportCanonical';
 import {
   buildGroqTextInput, buildGroqVisionInput, exactEvidenceExcerpt, normalizeImportSources,
@@ -843,7 +843,8 @@ export async function analyzeCurateImport(request: Request, env: ImportEnv, ctx:
            home: see worker/src/curateAnalysisProvider.ts for what sending a
            parameter the model refuses cost this shop. */
         body: JSON.stringify(buildAnalysisProviderBody({
-          model, maxTokens: 8192, prompt: boundedPrompt, media, schema: IMPORT_ANALYSIS_OUTPUT_SCHEMA,
+          // Room for fifty teas with every field, and the thinking before them.
+          model, maxTokens: 32_000, prompt: boundedPrompt, media, schema: IMPORT_ANALYSIS_OUTPUT_SCHEMA,
         })),
       });
       if (!ai.ok) {
@@ -911,8 +912,8 @@ export async function analyzeCurateImport(request: Request, env: ImportEnv, ctx:
           analysisAttempts.push({ stage: 'provider', provider: 'groq', model: fallbackModel, modality, outcome: 'succeeded', sourceIds: analyzedSourceIds });
         } catch (error) {
           const failure = analysisProviderFailure(error);
-          providerFailure = failure.code;
-          providerFailureMessage = failure.message;
+          // Read, and no tea in it: that is the answer, whatever the second reader stumbled on.
+          if (providerFailure !== NO_TEAS_FOUND) { providerFailure = failure.code; providerFailureMessage = failure.message; }
           analysisAttempts.push({ stage: 'provider', provider: 'groq', model: fallbackModel, modality, outcome: 'failed', failureClass: failure.code, ...(failure.detail ? { providerDetail: failure.detail } : {}), sourceIds: analyzedSourceIds });
           console.error(`Curate import fallback analysis failed: ${failure.message.slice(0, 500)}`);
         }

@@ -1,0 +1,89 @@
+import { useEffect, useRef, type MutableRefObject } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
+import { BottomSheet } from '../../../../components/shared/BottomSheet';
+import { BringInSheet, usePendingCaptureAction, type BringInKind } from '../../../../components/curate/BringInSheet';
+import type { CaptureCardActions } from '../../../../components/curate/captureCardTypes';
+import { CurateRedesignProvider, NEW_CURATE } from '../../../../components/curate/curateRedesign';
+import { useSavedImports } from '../../../../components/curate/useSavedImports';
+import { CaptureCard } from '../../../../components/TeaCompass/CaptureCard';
+import { LibraryImportsSection } from '../../../../components/TeaCompass/LibraryImportsSection';
+import type { CompassCategory } from '../../../../components/TeaCompass/types';
+import { useStepParam } from '../../../../hooks/useStepParam';
+import { useVoiceRecorder } from '../../../../hooks/useVoiceRecorder';
+import { saveRecordedTeaNote } from '../../../../lib/recordedTeaNote';
+import { useAppStore } from '../../../../lib/store';
+import { useTeaCompassStore } from '../../../../lib/teaCompassStore';
+import { syncCompassEntries } from '../../../../lib/teaCompassSync';
+import { useToast } from '../../Toast';
+import { withParam } from '../helpers';
+
+/** Stock's +: Curate's own Bring in, opened over Stock (Adrian, 2026-12-23: a
+ *  tea, a sample or a list comes in without leaving Stock). `?bring=1` is the
+ *  question, `?bring=<record>` the form it opens; both are steps. */
+export default function StockBringIn() {
+  const [bring, setBring] = useStepParam('bring');
+  const accountId = useAppStore(state => state.activeAccountId);
+  const userId = useAppStore(state => state.activeUserId);
+  const { setLastVendor, startNewCapture } = useTeaCompassStore.getState();
+  const lastVendorName = useTeaCompassStore(state => state.lastVendorName);
+  const lists = useSavedImports(accountId, userId);
+  const kind = useRef<BringInKind | null>(null);
+  const begin = (as: BringInKind, category: CompassCategory) => { kind.current = as; setBring(startNewCapture(category)); };
+  const entryId = bring && bring !== '1' ? bring : null;
+  const { showToast } = useToast();
+  const queryClient = useQueryClient();
+  const kept = (id: string) => {
+    const name = useTeaCompassStore.getState().getEntry(id)?.name;
+    showToast(name ? `${name} is in Samples` : 'Saved in Samples', 'success');
+    void syncCompassEntries().catch(() => {}).then(() => queryClient.invalidateQueries({ queryKey: ['curate-samples-only'] }));
+  };
+  // The form saves itself when it is left (useAutosaveOnLeave); say so, since Save was not tapped.
+  const shown = useRef<string | null>(null);
+  useEffect(() => {
+    const left = shown.current;
+    shown.current = entryId;
+    if (left && left !== entryId && useTeaCompassStore.getState().entries.some(entry => entry.id === left)) kept(left);
+  });
+
+  return <CurateRedesignProvider value={NEW_CURATE}>
+    <BringInSheet open={bring === '1'} onOpenChange={open => { if (!open) setBring(null); }} onImport={lists.beginNewImport}
+      onPickVendor={vendor => setLastVendor(vendor?.id ?? null, vendor?.name ?? null)} lastVendorName={lastVendorName ?? undefined}
+      onNewTea={as => begin(as, 'tea')} onNewTeaware={as => begin(as, 'teaware')}>
+      <LibraryImportsSection embedded {...lists.section} fallbackFocusRef={{ current: null }} onOpen={(detail, trigger) => { setBring(null); lists.openSavedImport(detail, trigger); }} />
+    </BringInSheet>
+    <BottomSheet open={!!entryId} onOpenChange={open => { if (!open) setBring(null); }} title="Bring in" large full slim className="library-details-sheet">
+      {entryId && <NewTea key={entryId} entryId={entryId} kind={kind} onSaved={() => { shown.current = null; kept(entryId); }} />}
+    </BottomSheet>
+    {lists.panel}
+  </CurateRedesignProvider>;
+}
+
+/** Curate's form for a new tea. Save shows it in Samples. */
+function NewTea({ entryId, kind, onSaved }: { entryId: string; kind: MutableRefObject<BringInKind | null>; onSaved: () => void }) {
+  const [, setParams] = useSearchParams();
+  const userId = useAppStore(state => state.activeUserId) ?? 'guest';
+  const accountId = useAppStore(state => state.activeAccountId) ?? 'guest';
+  const entry = useTeaCompassStore(state => state.getEntry(entryId));
+  const actions = useRef<CaptureCardActions | null>(null);
+  usePendingCaptureAction(kind, [actions], entryId);
+  const context = `curate:${userId}:${accountId}:${entryId}`;
+  const voice = useVoiceRecorder(async (_text, captured, recording) => captured === context && saveRecordedTeaNote(entryId, recording), context, userId);
+  // A link to a form that was never saved on this device has nothing to show.
+  const gone = !entry;
+  const saved = useRef(false);
+  // history: refine (a redirect off an empty place)
+  useEffect(() => { if (gone && !saved.current) setParams(current => withParam(current, 'bring', null), { replace: true }); }, [gone, setParams]);
+  if (!entry) return null;
+
+  const done = () => {
+    saved.current = true;
+    // history: refine (the finished form gives its place to the samples it joined)
+    setParams(current => withParam(withParam(current, 'bring', null), 'view', 'samples'), { replace: true });
+    onSaved();
+  };
+  return <div className="px-4">
+    <CaptureCard entryId={entryId} actionRef={actions} onCommit={done} purchasePickerId={`stock-bring-in-buy-${entryId}`}
+      voiceRecorder={{ state: voice.state, handlePress: voice.handlePress, hasPendingRecording: !!voice.pendingRecording }} />
+  </div>;
+}
