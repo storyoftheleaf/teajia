@@ -233,3 +233,19 @@ export const productToInventoryItem = (product: Product): InventoryItem => {
     tasting: product.tasting,
   };
 };
+
+/** A tea of the shop's own that the public shop does not show yet. */
+export const isUnpublished = (product: Product): boolean =>
+  product.status !== 'Archived' && (product.status === 'Draft' || !product.isPublic || !product.shownInShop);
+
+/**
+ * An unpublished tea as its owner's preview draws it: named even before it has
+ * a given name, without its cost, with the photos still waiting in Stock.
+ */
+export const unpublishedTeaItem = (product: Product, stagedPhotos: readonly string[] = []): InventoryItem => ({
+  ...productToInventoryItem(product),
+  name: product.givenName || product.productName,
+  cost_price: '',
+  cost_currency: undefined,
+  ...(stagedPhotos.length ? { image: stagedPhotos[0], additionalImages: stagedPhotos.slice(1) } : {}),
+});

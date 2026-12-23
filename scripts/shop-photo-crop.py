@@ -63,7 +63,7 @@ def crop(kind: str, src: str, out: str):
 
 
 def measure(path: str):
-    img = Image.open(path).convert('RGB')
+    img = ImageOps.exif_transpose(Image.open(path)).convert('RGB')
     cx, cy, r = find_rim(img)
     print(f'{path}: rim fills {2 * r / img.width:.0%}, centre off by '
           f'{(cx / img.width - 0.5):+.1%} across, {(cy / img.height - 0.5):+.1%} down')

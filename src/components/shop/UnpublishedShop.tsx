@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Product } from '../../admin/types';
-import { productToInventoryItem } from '../../admin/utils';
+import { isUnpublished, unpublishedTeaItem } from '../../admin/utils';
 import { usePrivateQueryScope } from '../../admin/hooks/usePrivateQueryScope';
 import { API_URL, authedFetch } from '../../lib/api';
 import { canonicalYixingClay, TEAWARE_CLAY_CHOICES } from '../../wisdom/teawareClay';
@@ -140,10 +140,7 @@ function UnpublishedDetail({ product, onBack, onEdit, onSaved }: {
   const yixingNeedsSave = Boolean(review) && !savedClay?.confirmedYixing && product.teawareDetails?.is_yixing !== true;
   const staged = useStockGalleryPhotos(product.id);
   const item = {
-    ...productToInventoryItem(product),
-    name: product.givenName || product.productName,
-    cost_price: '',
-    cost_currency: undefined,
+    ...unpublishedTeaItem(product, staged),
     ...(review ? {
       description: product.description?.trim() || review.description || '',
       form: product.form?.trim() || review.form || '',
@@ -154,7 +151,6 @@ function UnpublishedDetail({ product, onBack, onEdit, onSaved }: {
       is_yixing: isYixing ? true : teawareDetails.is_yixing,
       mark: teawareDetails.mark?.trim() || review?.mark,
     },
-    ...(staged.length ? { image: staged[0], additionalImages: staged.slice(1) } : {}),
   };
   const countKnown = Boolean(product.stockKnownAt);
   const underNav = (
@@ -192,8 +188,7 @@ export default function UnpublishedShop({ products, pending, failed, onRetry, dr
     <Button type="button" variant="secondary" size="sm" onClick={onRetry}>Try again</Button>
   </div>;
 
-  const product = (products ?? []).find(candidate => candidate.id === draftId && candidate.status !== 'Archived'
-    && (candidate.status === 'Draft' || !candidate.isPublic || !candidate.shownInShop));
+  const product = (products ?? []).find(candidate => candidate.id === draftId && isUnpublished(candidate));
   if (product) return <UnpublishedDetail key={product.id} product={product} onBack={() => openDraft(null)} onEdit={onEdit} onSaved={onRetry} />;
 
   return <section className="mx-4 my-6 text-tea-text">

@@ -69,6 +69,18 @@ function inventoryPublicationFacts(product: Product) {
   };
 }
 
+/**
+ * What keeps a tea out of the public shop, as the server judges it
+ * (worker/src/productPublication.ts): a tea, unlike teaware, must also have been
+ * counted by hand.
+ */
+export function shopPublicationRefusal(product: Product, incoming = legacyIncomingSummary(product)) {
+  return publicationRefusal({
+    ...inventoryPublicationFacts(product),
+    ...(product.type === 'Teaware' ? {} : { countedAt: product.stockVerifiedAt }),
+  }, incoming.hasOpenIncoming ? incoming.remainingQuantity : 0);
+}
+
 export type EffectivePublication = {
   state: 'published' | 'hidden';
   operatorGate: boolean;

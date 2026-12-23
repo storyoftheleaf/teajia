@@ -24,9 +24,10 @@ import { resolveContactChannels } from '../lib/contact';
 import { teawareOrderSizes, teawareUnitPrice } from '../lib/teawareOrder';
 import { quoteGrams, sellUnitOf, wholePieceOf } from '../lib/teaPricing';
 import { useProducts } from '../admin/hooks/useAdminData';
-import { productToInventoryItem } from '../admin/utils';
-import { publicationRequirements } from '../lib/productPublication';
-import wisdomEntryIds from '../../shared/needsYou/wisdomEntryIds.json';
+import { isUnpublished, unpublishedTeaItem } from '../admin/utils';
+import { shopPublicationRefusal } from '../admin/components/inventory/domain';
+import { useWisdomEntryIds } from '../components/curate/useWisdomEntryIds';
+import { useStockGalleryPhotos } from '../components/shop/useStockGalleryPreviews';
 import { api } from '../lib/api';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import { ProductDetailPageContext } from '../components/shop/ProductDetailLayout';
@@ -93,17 +94,14 @@ const PUBLISHED_CURRENCY = 'USD';
  * reading content on the right; below lg it is a single column with the
  * commerce bar fixed above the bottom nav.
  */
-const WRITTEN = new Set<string>(wisdomEntryIds as string[]);
 const WAITING_WORDS = { name: 'a name', type: 'its kind', price: 'a cost and price', stock: 'a hand count' } as const;
 
 /** What an unpublished tea still waits for, said on top of the owner's own view of it. */
-function waitingLine(product: Product): string {
-  const waits: string[] = publicationRequirements({
-    givenName: product.givenName, supplierName: product.productName, type: product.type,
-    retailPrice: product.fixedRetailPriceUSD ?? product.pricePerGramUSD ?? undefined,
-    onHand: product.stockGrams, stockKnownAt: product.stockKnownAt, countedAt: product.stockVerifiedAt,
-  }).map(need => WAITING_WORDS[need]);
-  if (!WRITTEN.has(product.id)) waits.push('its write-up');
+function waitingLine(product: Product, written: ReadonlySet<string> | null): string {
+  const details = shopPublicationRefusal(product)?.details;
+  const waits: string[] = !details ? []
+    : 'missing' in details ? details.missing.map(need => WAITING_WORDS[need]) : ['its stock to arrive'];
+  if (product.type !== 'Teaware' && written && !written.has(product.id)) waits.push('its write-up');
   return waits.length ? `Only you see this · waiting for ${waits.join(', ')}` : 'Only you see this · ready to publish';
 }
 
@@ -164,13 +162,15 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
   // display like not a draft and just wait for the final parts to come in").
   const ownerRecord = isAdmin && !link && routeKey && !browseItem && !privatePurchase && !publicListing
     && (linkedProduct.isError || linkedProduct.isFetchedAfterMount)
-    ? adminProducts.find((p: Product) => p.id === routeKey || p.slug === routeKey) ?? null
+    ? adminProducts.find((p: Product) => (p.id === routeKey || p.slug === routeKey) && isUnpublished(p)) ?? null
     : null;
+  const writtenTeas = useWisdomEntryIds(Boolean(ownerRecord));
+  const stagedPhotos = useStockGalleryPhotos(ownerRecord?.id ?? null);
   const item = link
     ? (linkListing ?? link.fallbackItem)
-    : browseItem ?? (checkingSeller ? null : publicListing ?? privatePurchase ?? (ownerRecord ? productToInventoryItem(ownerRecord) : null));
+    : browseItem ?? (checkingSeller ? null : publicListing ?? privatePurchase ?? (ownerRecord ? unpublishedTeaItem(ownerRecord, stagedPhotos) : null));
   const bought = item ? boughtById.get(item.id) : undefined;
-  const yoursLine = link ? link.yoursLine : ownerRecord ? waitingLine(ownerRecord) : state?.fromSit ? 'Poured at this sit' : bought ? boughtTopLine(bought) : undefined;
+  const yoursLine = link ? link.yoursLine : ownerRecord ? waitingLine(ownerRecord, writtenTeas) : state?.fromSit ? 'Poured at this sit' : bought ? boughtTopLine(bought) : undefined;
   const sitTeas: string[] = state?.fromSit && Array.isArray(state.sitTeas)
     ? state.sitTeas.filter((path: unknown) => typeof path === 'string' && path.startsWith('/shop/product/')) : [];
   const sitPosition = sitTeas.findIndex(path => path.split('?')[0] === window.location.pathname &&
