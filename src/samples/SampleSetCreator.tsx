@@ -1611,8 +1611,10 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
   const holdingRequestInFlightRef = useRef(false);
   const useHoldingButtonRef = useRef<HTMLButtonElement>(null);
   const cancelHoldingUseRef = useRef<HTMLButtonElement>(null);
-  const confirmHoldingUseRef = useRef<HTMLButtonElement>(null);
+  const holdingStatusRef = useRef<HTMLParagraphElement>(null);
+  const useDescription = React.useId();
   const linkedHolding = products.find((product) => product.id === sample?.inventoryHoldingProductId);
+  const showingUse = confirmingUse && !!linkedHolding;
 
   const editTeaType = sample?.type && sample.type !== 'Teaware'
     ? sample.type as Exclude<TeaType, 'Teaware'>
@@ -1635,33 +1637,35 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
 
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape' || confirmingUse) return;
+      if (e.key !== 'Escape' || showingUse) return;
       onClose();
     };
     window.addEventListener('keydown', handleEsc);
     return () => window.removeEventListener('keydown', handleEsc);
-  }, [onClose, confirmingUse]);
+  }, [onClose, showingUse]);
 
   useEffect(() => {
-    if (confirmingUse) window.requestAnimationFrame(() => cancelHoldingUseRef.current?.focus());
-  }, [confirmingUse]);
+    if (showingUse) cancelHoldingUseRef.current?.focus();
+  }, [showingUse]);
 
   if (!sample) return null;
+  // A lost reply leaves a use pending even if the portion has since been edited.
+  const quantity = sample.holdingUsePendingQuantity ?? sample.grams;
 
+  const holdingChanged = (sample.inventoryHoldingProductId || '') !== holdingProductId;
   const saveHoldingLink = () => {
-    const changed = sample.inventoryHoldingProductId !== (holdingProductId || undefined);
+    if (!holdingChanged) return;
     updateSample(sampleId, {
       inventoryHoldingProductId: holdingProductId || undefined,
-      ...(changed ? {
-        holdingUsePendingIdempotencyKey: undefined,
-        holdingUsePendingQuantity: undefined,
-        holdingUsePendingExpectedBalance: undefined,
-        holdingUsePendingProductId: undefined,
-        completedHoldingMovement: undefined,
-        lastHoldingUseAt: undefined,
-      } : {}),
+      holdingUsePendingIdempotencyKey: undefined,
+      holdingUsePendingQuantity: undefined,
+      holdingUsePendingExpectedBalance: undefined,
+      holdingUsePendingProductId: undefined,
+      completedHoldingMovement: undefined,
+      lastHoldingUseAt: undefined,
     });
     setHoldingMessage(holdingProductId ? 'Linked without changing stock' : 'Holding link removed');
+    window.requestAnimationFrame(() => holdingStatusRef.current?.focus());
   };
 
   const confirmHoldingUse = async () => {
@@ -1670,7 +1674,6 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
     setUsingHolding(true);
     setHoldingMessage('');
     const idempotencyKey = sample.holdingUsePendingIdempotencyKey || `sample:${sample.id}:${crypto.randomUUID()}`;
-    const quantity = sample.holdingUsePendingQuantity ?? sample.grams;
     const expectedBalance = sample.holdingUsePendingExpectedBalance ?? linkedHolding.stockGrams;
     const productId = sample.holdingUsePendingProductId ?? linkedHolding.id;
     updateSample(sampleId, {
@@ -1707,6 +1710,7 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
       });
       setHoldingMessage(`${quantity}g recorded in Inventory history`);
       setConfirmingUse(false);
+      window.requestAnimationFrame(() => holdingStatusRef.current?.focus());
     } catch (error) {
       setHoldingMessage(error instanceof Error ? error.message : 'Could not record sample use');
       setConfirmingUse(false);
@@ -1718,6 +1722,7 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
   };
 
   const closeHoldingUseConfirmation = () => {
+    if (holdingRequestInFlightRef.current) return;
     setConfirmingUse(false);
     window.requestAnimationFrame(() => useHoldingButtonRef.current?.focus());
   };
@@ -1727,18 +1732,6 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
       event.preventDefault();
       event.stopPropagation();
       closeHoldingUseConfirmation();
-      return;
-    }
-    if (event.key !== 'Tab') return;
-    const first = cancelHoldingUseRef.current;
-    const last = confirmHoldingUseRef.current;
-    if (!first || !last) return;
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
     }
   };
 
@@ -1751,6 +1744,7 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
       completedHoldingMovement: undefined,
     });
     setHoldingMessage('Ready to record a separate sample use');
+    window.requestAnimationFrame(() => useHoldingButtonRef.current?.focus());
   };
 
   return (
@@ -1759,7 +1753,7 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       className="fixed inset-0 z-modal flex items-end lg:items-center justify-center bg-black/60"
-      onClick={onClose}
+      onClick={showingUse ? undefined : onClose}
     >
       <motion.div
         initial={{ y: '100%' }}
@@ -1770,14 +1764,15 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
         ref={dialog} role="dialog" aria-modal="true" aria-label="Edit sample"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-2 mb-4">
+        {/* The editor's shared focus trap should see only the confirmation while it is open. */}
+        <div inert={showingUse} className="flex items-center gap-2 mb-4">
           <button onClick={onClose} className="tap-target nav-control nav-control-close" aria-label="Close">
             <X size={14} />
           </button>
           <h3 className="text-ui-16 font-semibold text-tea-text">Edit sample</h3>
         </div>
 
-        <div className="min-h-0 space-y-3 overflow-y-auto overscroll-contain">
+        <div inert={showingUse} className="min-h-0 space-y-3 overflow-y-auto overscroll-contain">
           <div>
             <label className="text-ui-12 text-tea-text-sec block mb-1">Name</label>
             <AutocompleteInput
@@ -1914,26 +1909,28 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
                 id={`sample-holding-${sampleId}`}
                 value={holdingProductId}
                 onChange={(event) => { setHoldingProductId(event.target.value); setHoldingMessage(''); }}
-                className="min-h-tap min-w-0 flex-1 bg-tea-bg text-tea-text rounded px-2 py-2 text-ui-16 border border-tea-border focus:border-tea-gold outline-none"
+                className="h-tap min-h-tap w-full min-w-0 sm:w-auto sm:flex-1 bg-tea-bg text-tea-text rounded px-2 text-ui-16 border border-tea-border focus:border-tea-gold outline-none"
               >
                 <option value="">No physical holding</option>
                 {products.map((product) => (
                   <option key={product.id} value={product.id}>{product.givenName || product.productName} · {product.stockGrams}g</option>
                 ))}
               </select>
-              <button type="button" onClick={saveHoldingLink} className="btn-secondary tap-target">
-                Save holding link
-              </button>
+              {holdingChanged && (
+                <button type="button" onClick={saveHoldingLink} className="btn-secondary ml-auto">
+                  Save holding link
+                </button>
+              )}
             </div>
-            {holdingMessage && <p role="status" className="mt-2 text-ui-12 text-tea-text-sec">{holdingMessage}</p>}
-            {linkedHolding && !sample.completedHoldingMovement && (
+            {holdingMessage && <p ref={holdingStatusRef} tabIndex={-1} role="status" className="mt-2 text-ui-12 text-tea-text-sec">{holdingMessage}</p>}
+            {linkedHolding && !holdingChanged && !sample.completedHoldingMovement && (
               <button ref={useHoldingButtonRef} type="button" onClick={() => setConfirmingUse(true)} className="tap-target mt-2 text-ui-12 text-tea-gold hover:text-tea-gold-lt">
-                {sample.holdingUsePendingIdempotencyKey ? `Retry ${sample.holdingUsePendingQuantity ?? sample.grams}g sample use` : `Use ${sample.grams}g from holding`}
+                {sample.holdingUsePendingIdempotencyKey ? `Retry ${quantity}g sample use` : `Use ${quantity}g from holding`}
               </button>
             )}
-            {linkedHolding && sample.completedHoldingMovement && (
+            {linkedHolding && !holdingChanged && sample.completedHoldingMovement && (
               <div className="mt-2">
-                <p className="text-ui-12 text-tea-text-sec">This portion’s {sample.completedHoldingMovement.quantity}g use is recorded.</p>
+                {!holdingMessage && <p className="text-ui-12 text-tea-text-sec">This portion’s {sample.completedHoldingMovement.quantity}g use is recorded.</p>}
                 <button type="button" onClick={prepareAnotherHoldingUse} className="tap-target mt-1 text-ui-12 text-tea-gold hover:text-tea-gold-lt">
                   Record another sample use
                 </button>
@@ -1942,15 +1939,29 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
           </div>
         </div>
 
-        {confirmingUse && linkedHolding && (
-          <div role="dialog" aria-modal="true" aria-label="Confirm sample use" onKeyDown={handleHoldingUseDialogKeyDown} className="fixed inset-x-4 top-4 bottom-nav-gap z-10 flex items-end justify-center rounded bg-black/50 p-3">
-            <div className="w-full rounded bg-tea-elevated p-3">
-              <p className="text-ui-16 text-tea-text">Record {sample.grams}g used from {linkedHolding.givenName || linkedHolding.productName}?</p>
-              <p className="mt-1 text-ui-12 text-tea-text-sec">This is the only action here that changes Inventory stock.</p>
-              <div className="mt-3 flex justify-between gap-3">
-                <button ref={cancelHoldingUseRef} type="button" onClick={closeHoldingUseConfirmation} className="tap-target text-ui-12 text-tea-text-sec hover:text-tea-text" aria-label="Cancel sample use">Cancel</button>
-                <button ref={confirmHoldingUseRef} type="button" disabled={usingHolding} onClick={confirmHoldingUse} className="btn-primary btn-words">
-                  {usingHolding ? 'Recording…' : `Confirm ${sample.grams}g sample use`}
+        {showingUse && (
+          <div
+            role="dialog" aria-modal="true" aria-label="Confirm sample use" aria-describedby={useDescription}
+            onKeyDown={handleHoldingUseDialogKeyDown}
+            className="fixed inset-x-0 top-0 bottom-nav z-10 flex items-end lg:items-center justify-center bg-black/50 p-4"
+          >
+            <div className="flex max-h-full min-w-0 w-full max-w-md flex-col rounded bg-tea-elevated p-3">
+              <div id={useDescription} className="min-h-0 overflow-y-auto overscroll-contain break-words">
+                <p className="text-ui-16 text-tea-text">Record {quantity}g used from {linkedHolding.givenName || linkedHolding.productName}?</p>
+                <p className="mt-1 text-ui-12 text-tea-text-sec">
+                  {usingHolding ? 'Waiting for Inventory to confirm the change.' : sample.holdingUsePendingIdempotencyKey
+                    ? 'Retry the original amount. A recorded use will not be deducted twice.'
+                    : 'Confirming deducts this amount from stock.'}
+                </p>
+              </div>
+              <div className="mt-3 flex shrink-0 flex-wrap items-center justify-between gap-2">
+                <button ref={cancelHoldingUseRef} type="button" disabled={usingHolding} onClick={closeHoldingUseConfirmation} className="btn-quiet" aria-label="Cancel sample use">Cancel</button>
+                <button
+                  type="button" aria-disabled={usingHolding}
+                  onClick={event => { event.currentTarget.focus(); void confirmHoldingUse(); }}
+                  className="btn-primary btn-sm btn-words ml-auto"
+                >
+                  {usingHolding ? 'Recording…' : `Confirm ${quantity}g sample use`}
                 </button>
               </div>
             </div>
