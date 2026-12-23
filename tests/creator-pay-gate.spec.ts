@@ -121,6 +121,52 @@ test.describe('the pay gate', () => {
     await page.screenshot({ path: 'test-results/creator-pay-sheet-approved.png', fullPage: true });
   });
 
+  test('a link opens by itself after reads that did not get through, says nothing is unavailable, and records what held it up', async ({ page }) => {
+    const { calls } = await mockCreatorApi(page, { viewer: 'approved' });
+    await signInAs(page);
+    let reads = 0;
+    await page.route('**/api/public/people/kenji-tanaka/pay-access**', route => {
+      reads += 1;
+      return reads <= 4 ? route.fulfill({ status: 503, json: { error: 'busy' } }) : route.fallback();
+    });
+    await page.addInitScript(() => {
+      new MutationObserver(() => {
+        if (document.body?.innerText.includes('unavailable')) (window as unknown as { saidNo?: boolean }).saidNo = true;
+      }).observe(document, { subtree: true, childList: true });
+    });
+    await page.goto(`/people/kenji-tanaka/pay?t=${KENJI_SHARE_TOKEN}`);
+    await expect(page.getByTestId('pay-opening')).toBeVisible();
+    await expect(page.getByTestId('pay-sheet')).toContainText(KENJI_BANK_DETAIL, { timeout: 15_000 });
+    expect(await page.evaluate(() => (window as unknown as { saidNo?: boolean }).saidNo)).toBeUndefined();
+    await expect.poll(() => calls.some(call => call.startsWith('POST /api/incidents'))).toBe(true);
+  });
+
+  test('an open invoice stays open when a later read does not get through', async ({ page, context }) => {
+    await mockCreatorApi(page, { viewer: 'stranger' });
+    await page.goto(`/people/kenji-tanaka/pay?t=${KENJI_SHARE_TOKEN}`);
+    await expect(page.getByTestId('pay-sheet')).toContainText(KENJI_BANK_DETAIL);
+    let failed = 0;
+    await page.route('**/api/public/people/kenji-tanaka/pay-access**', route => { failed += 1; return route.fulfill({ status: 503, json: {} }); });
+    await context.setOffline(true);
+    await context.setOffline(false);
+    await expect.poll(() => failed, { timeout: 10_000 }).toBeGreaterThan(1);
+    await expect(page.getByTestId('pay-sheet')).toContainText(KENJI_BANK_DETAIL);
+  });
+
+  test('a cancelled order says so at once, and is not asked again', async ({ page }) => {
+    await mockCreatorApi(page, { viewer: 'stranger' });
+    let reads = 0;
+    await page.route('**/api/public/people/kenji-tanaka/pay-access**', route => {
+      reads += 1;
+      return route.fulfill({ status: 409, json: { error: 'This order has been cancelled', code: 'invoice_void' } });
+    });
+    await page.goto(`/people/kenji-tanaka/pay?t=${KENJI_SHARE_TOKEN}`);
+    await expect(page.getByTestId('pay-unavailable-reason')).toHaveText('This order has been cancelled');
+    const asked = reads;
+    await page.waitForTimeout(2_500);
+    expect(reads).toBe(asked);
+  });
+
   test('a link simply opens: no gate, no pasting, the token carried on every read', async ({ page }) => {
     const { calls } = await mockCreatorApi(page, { viewer: 'stranger' });
     await page.goto(`/people/kenji-tanaka/pay?t=${KENJI_SHARE_TOKEN}`);
