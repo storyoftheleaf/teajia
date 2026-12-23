@@ -90,6 +90,7 @@ export const GENERATED_ENTRY_OPENERS: Readonly<Record<string, string>> = {
   "66fba2fb-e53e-4600-8963-e277516d0261": "This leaf comes from Banzhang, a group of tea villages on Bulang Mountain in the south of Menghai County, Xishuangbanna.",
   "6876236c-bcc5-49d8-b918-5c5db02ca2a5": "This is ripe pu’er from Yunnan, made in the 1990s and kept as loose leaf rather than pressed into a cake.",
   "696f9f29-b0e4-4920-abcc-5348ca20eec2": "Bai Liang, a hundred liang, is one of Anhua’s flower rolls, the tall columns pressed by hand inside a woven bamboo basket lined with leaf.",
+  "69769868-398d-4613-b350-eafe69f306ab": "A tea king tree, cha wang shu, is the old, large tree a village singles out and names above its others.",
   "69ec73c7-88b8-4ebb-a2e0-8a0c06fb33d5": "This leaf comes from Yiwu, in the north of Mengla County in Xishuangbanna, on the east side of the Lancang River.",
   "6a3661dd-b5fe-40b5-932b-bf4ad0e65e13": "A loose red tea from Yuchi, the township that holds Sun Moon Lake in the middle of Nantou County.",
   "6a512a71-2013-4be6-bcf4-102628a5cea5": "A loose raw pu’er from Yunnan, made in the 1980s.",
