@@ -5,7 +5,7 @@
 const SALES = '/admin/activity?tab=orders';
 
 export function sentInvoicePath(invoiceId: string, step?: 'delete'): string {
-  return `${SALES}&invoice=${encodeURIComponent(invoiceId)}${step === 'delete' ? '&remove=1' : ''}`;
+  return `${SALES}&invoice=${encodeURIComponent(invoiceId)}${step === 'delete' ? `&remove=${encodeURIComponent(invoiceId)}` : ''}`;
 }
 
 export const SENT_PATH = SALES;
@@ -19,7 +19,7 @@ export function salesPathFromSent(search: string): string {
   const next = new URLSearchParams({ tab: 'orders' });
   if (kind === 'invoice' && id) {
     next.set('invoice', id);
-    if (old.has('remove')) next.set('remove', '1');
+    if (old.has('remove')) next.set('remove', id);
   } else if (kind === 'collection' || old.get('kind') === 'collection') {
     next.set('show', 'links');
     if (id) next.set('send', `collection:${id}`);

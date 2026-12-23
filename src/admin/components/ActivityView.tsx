@@ -125,7 +125,7 @@ export const ActivityView: React.FC<ActivityViewProps> = ({ products, canManageI
 
   return (
     <div className="h-full flex flex-col overflow-hidden bg-tea-bg">
-      {/* Page header and tabs, */}
+      {/* Page header and tabs */}
       <div className="flex-shrink-0">
         <div className="mx-auto w-full max-w-6xl px-4 md:px-6">
           <header className="flex min-w-0 items-center gap-4 pb-1 pt-4 lg:items-baseline lg:pt-6">

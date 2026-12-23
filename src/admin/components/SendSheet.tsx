@@ -96,10 +96,8 @@ export const SendSheet: React.FC<{
   send: SendSummary;
   isCopy: boolean;
   onRemove: () => void;
-  /** The next move on a send that waits (confirm, remind, paid). It sits above the actions. */
-  nextMove?: React.ReactNode;
   className?: string;
-}> = ({ send, isCopy, onRemove, nextMove, className = '' }) => {
+}> = ({ send, isCopy, onRemove, className = '' }) => {
   const words = sendStates(send).filter(state => state.part !== 'pay');
   return (
     <Sheet
@@ -119,7 +117,6 @@ export const SendSheet: React.FC<{
 
       {send.live && (
         <div className="mt-6 border-t border-tea-border pt-2">
-          {nextMove && <div className="pb-1 pt-1">{nextMove}</div>}
           <SendActions send={send} onRemove={onRemove} />
         </div>
       )}

@@ -172,7 +172,8 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
   const setShow = (next: Show) => setShowParam(next === 'all' ? null : next, { refine: true }); // history: refine
   const [searchOpen, setSearchOpen] = useState(false);
   const [settlements, setSettlements] = useStepParam('settlements');
-  // `?remove=1` asks the delete question of the open invoice (Your Table, the pay link).
+  // `?remove=<invoice id>` asks that invoice's delete question (Your Table, the pay link).
+  // Named, so a question left in the address is never asked of the next invoice opened.
   const [removing, setRemoving] = useStepParam('remove');
   const { data: products = [] } = useProducts();
   const isWide = useIsWide();
@@ -252,7 +253,14 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
     enabled: tokenScoped,
     queryFn: async () => {
       const requestAccount = activeAccountId;
-      const result = await api.invoices.list(pageSize) as DbOrder[];
+      // The server hands over at most ORDERS_READ at once, so a longer list is read in turns.
+      const result: DbOrder[] = [];
+      for (let offset = 0; offset < pageSize; offset += ORDERS_READ) {
+        const turn = await api.invoices.list(ORDERS_READ, offset) as DbOrder[];
+        if (!Array.isArray(turn)) break;
+        result.push(...turn);
+        if (turn.length < ORDERS_READ) break;
+      }
       if (useAppStore.getState().activeAccountId !== requestAccount || !isTokenScopedToAccount(requestAccount)) {
         throw new Error('Account scope changed');
       }
@@ -646,10 +654,10 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
           </div>
         )}
         {orderPlace(viewingInvoice) !== 'void' && orderTotal(viewingInvoice) > 0 && viewingInvoice.payment_status !== 'paid' && (
-          <div className="py-1"><SendNextMove send={viewedSend} /></div>
+          <div className="py-1"><SendNextMove key={viewedSend.id} send={viewedSend} /></div>
         )}
         {viewedSend.live
-          ? <SendActions send={viewedSend} onEdit={() => setEditInvoice(viewingInvoice)} onRemove={() => setRemoving('1')} />
+          ? <SendActions send={viewedSend} onEdit={() => setEditInvoice(viewingInvoice)} onRemove={() => setRemoving(viewingInvoice.id)} />
           : <div className="flex justify-end"><ActionWord onClick={() => setConfirmState({ type: 'delete', invoice: viewingInvoice })}>Delete record</ActionWord></div>}
       </div>
 
@@ -1027,7 +1035,7 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
       </ConfirmModal>
 
       <ConfirmDialog
-        isOpen={removing === '1' && Boolean(viewingInvoice && viewedSend && canRemove(viewedSend))}
+        isOpen={removing === viewingInvoice?.id && Boolean(viewingInvoice && viewedSend && canRemove(viewedSend))}
         title={`Delete ${viewingInvoice?.invoice_number}?`}
         message={`${viewingInvoice?.invoice_number} for ${viewingInvoice?.customer_name || 'this person'} is voided and leaves this list. Its pay link stops working and any stock it held comes back.`}
         confirmText="Delete it"
