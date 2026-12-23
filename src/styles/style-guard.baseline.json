@@ -1,8 +1,8 @@
 {
   "master": "src/styles/tokens.css",
   "totals": {
-    "colors": 1320,
-    "sizes": 1344,
+    "colors": 1319,
+    "sizes": 1334,
     "fonts": 657
   },
   "files": {
@@ -428,7 +428,7 @@
     },
     "src/components/shared/CartItem.tsx": {
       "colors": 0,
-      "sizes": 3,
+      "sizes": 1,
       "fonts": 0
     },
     "src/components/shared/InProcess.tsx": {
@@ -723,7 +723,7 @@
     },
     "src/pages/read/LeafToLiquor.tsx": {
       "colors": 20,
-      "sizes": 85,
+      "sizes": 78,
       "fonts": 90
     },
     "src/pages/read/LegendImmortalsCliff.tsx": {
@@ -837,13 +837,13 @@
       "fonts": 0
     },
     "src/styles/card-utilities.css": {
-      "colors": 162,
+      "colors": 161,
       "sizes": 196,
       "fonts": 15
     },
     "src/styles/manage-rooms.css": {
       "colors": 4,
-      "sizes": 347,
+      "sizes": 346,
       "fonts": 3
     },
     "src/styles/reader-animations.css": {

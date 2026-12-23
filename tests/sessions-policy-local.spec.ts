@@ -3,6 +3,7 @@ import { expect, test, type BrowserContext } from './fixtures';
 // This acceptance fixture uses the disposable seeded D1 sandbox described in DELIVERY.
 test.skip(process.env.TEAJIA_SESSION_POLICY_FIXTURES !== '1', 'Requires the isolated Sessions D1 fixture');
 test('approved Sessions and member policy through real local Worker and D1', async ({ browser, request, baseURL }, info) => {
+  test.setTimeout(120_000);
   expect(new URL(baseURL!).hostname).toMatch(/^(127\.0\.0\.1|localhost)$/);
   const origin = new URL(baseURL!).origin;
   const contexts: BrowserContext[] = [];
@@ -56,17 +57,22 @@ test('approved Sessions and member policy through real local Worker and D1', asy
     await member.goto('/m/policy-attendee-token');
     await expect(member.getByText('Chosen attendee recap', { exact: true }).first()).toBeVisible();
     await expect(member.getByText('Unshared replacement draft')).toHaveCount(0);
+    // The attendee has an email but has never claimed this seat.
+    const claim = member.getByRole('button', { name: 'Keep this sit', exact: true });
+    await expect(claim).toBeVisible();
     const reflection = member.getByRole('region', { name: 'Private reflection' });
+    await expect(reflection).toHaveCount(0);
+    await claim.click();
     await reflection.getByRole('textbox').fill('Only my private reflection');
     await expect(reflection.getByRole('textbox')).toHaveValue('Only my private reflection');
-    const privateWrite = member.waitForRequest(req => req.url().endsWith('/reflection') && req.method() === 'PUT');
+    const privateWrite = member.waitForRequest(req => new URL(req.url()).pathname.endsWith('/reflection') && req.method() === 'PUT');
     await reflection.getByRole('button', { name: 'Save reflection', exact: true }).click();
     expect((await privateWrite).postDataJSON()).toEqual({ reflection: 'Only my private reflection' });
     await expect(reflection.getByRole('status')).toHaveText('Private reflection saved');
     await member.screenshot({ path: info.outputPath('private-reflection.png'), animations: 'disabled', scale: 'css' });
     await member.reload();
     await expect(member.getByRole('region', { name: 'Private reflection' }).getByRole('textbox')).toHaveValue('Only my private reflection');
-    await member.getByRole('link', { name: 'My session archive' }).click();
+    await reflection.getByRole('link', { name: 'Your tables', exact: true }).click();
     const archive = member.getByRole('region', { name: 'Private session archive' });
     await expect(archive.getByText('Only my private reflection', { exact: true })).toBeVisible();
     await archive.getByRole('button', { name: 'Edit reflection' }).click();
@@ -127,8 +133,15 @@ test('approved Sessions and member policy through real local Worker and D1', asy
     await host.getByRole('button', { name: 'Create group tasting', exact: true }).click();
     await expect(host.getByText('RSVP event · Fixture Tea Evening')).toBeVisible();
     const sessionId = new URL(host.url()).pathname.split('/').pop()!;
-    const invite = await request.post(`/api/sessions/${sessionId}/join`, { headers: headers(memberToken), data: {} });
-    expect(invite.ok()).toBe(true);
+    // A session id alone is not an invitation. Use the code actually shown by the host.
+    const code = host.getByRole('button', { name: 'Copy code', exact: true });
+    await expect(code).toHaveText(/^\d{6}$/);
+    await freshMember.goto('/join/' + (await code.innerText()).trim());
+    await freshMember.getByLabel('First name').fill('Fixture');
+    await freshMember.getByLabel('Email').fill('member@test.invalid');
+    await freshMember.getByRole('button', { name: 'Join the Tasting' }).click();
+    await freshMember.getByRole('button', { name: 'Enter the Tasting' }).click();
+    await expect(freshMember).toHaveURL(origin + '/session/' + sessionId);
     const sessionState = await request.get(`/api/sessions/${sessionId}`, { headers: headers(memberToken) });
     const teaId = (await sessionState.json()).teas[0].id;
     const verdict = await request.post(`/api/sessions/${sessionId}/teas/${teaId}/verdict`, {
@@ -149,6 +162,6 @@ test('approved Sessions and member policy through real local Worker and D1', asy
     await expect(freshMember.getByText(/Fixture Oolong/).first()).toBeVisible();
     expect(await freshMember.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   } finally {
-    await Promise.all(contexts.map(context => context.close()));
+    await Promise.allSettled(contexts.map(context => context.close()));
   }
 });

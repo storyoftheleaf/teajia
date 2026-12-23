@@ -278,7 +278,12 @@ input.htc-name:focus { outline: none; }
 /* ── Under the card: your tables, your spaces, the quiet doors ────────── */
 .htc-foot { margin-top: var(--space-8); }
 .htc-foot-head { margin: 0 0 var(--space-1); font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-18); color: var(--tj-read-taupe); }
-.htc-foot-list { margin: 0 0 var(--space-6); padding: 0; list-style: none; }
+/* Keep the six-row footprint without losing older tables. */
+.htc-foot-list {
+  max-height: calc(6 * var(--space-12)); overflow-y: auto;
+  margin: 0 0 var(--space-6); padding: 0; list-style: none;
+}
+.htc-foot-row span { overflow-wrap: anywhere; }
 .htc-foot-row {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-3); min-height: var(--space-12); padding: var(--space-2) 0;
   border-bottom: 1px solid rgb(var(--tj-read-gold-rgb) / 0.14);

@@ -39,7 +39,7 @@ export function TastingEventForm() {
   };
 
   return (
-    <div className="h-full flex flex-col overflow-hidden">
+    <div className="fit-sheet h-full flex flex-col overflow-hidden">
       <header className="px-4 py-2 border-b border-tea-border flex items-center gap-2">
         <button
           type="button"
@@ -53,7 +53,7 @@ export function TastingEventForm() {
       </header>
 
       <form onSubmit={create} className="flex-1 min-h-0 flex flex-col overflow-y-auto scroll-pb-nav-gap-lg">
-        <div className="flex-1 overflow-auto px-6 py-6 [@media(max-height:600px)]:overflow-visible">
+        <div className="fit-sheet-body flex-1 px-6 py-6">
           <div className="max-w-xl mx-auto space-y-8">
             <div className="space-y-1">
               <h2 className={TYPOGRAPHY_CLASSES.h3}>Taste together</h2>

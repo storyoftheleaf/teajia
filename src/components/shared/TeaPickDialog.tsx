@@ -37,9 +37,9 @@ interface Props extends TeaPickListProps {
 }
 
 export const TeaPickDialog: React.FC<Props> = ({ title, onClose, confirm, status, failure, ...list }) => (
-  <Modal isOpen onClose={onClose} title={title} variant="sheet" initialFocus="container" clearBottomNav className="tea-pick-sheet flex h-[92dvh] flex-col !overflow-hidden !bg-tea-bg sm:!max-w-3xl">
+  <Modal isOpen onClose={onClose} title={title} variant="sheet" initialFocus="container" clearBottomNav className="fit-sheet fit-sheet-bars flex h-[92dvh] flex-col !overflow-hidden !bg-tea-bg sm:!max-w-3xl">
     {/* Where a name can be typed in, the list stays while the teas load or fail. */}
-    <div className="tea-pick-window flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain">
+    <div className="fit-sheet-window flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain">
       {failure && <LoadFailed {...failure} className="px-4 py-2" />}
       {!failure && status && <p role="status" className={`tea-pick-empty px-4 ${list.typed ? '' : 'flex-1'}`}>{status}</p>}
       {((!status && !failure) || list.typed || list.teas.length > 0) && <TeaPickList {...list} />}

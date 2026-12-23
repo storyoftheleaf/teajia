@@ -13,28 +13,40 @@ import {
  * A maker that is closed and fully sent is handed to the import's analysis,
  * which reads the card and the bags, translates and matches the vendor.
  */
-export async function sendFairShots(accountId: string, onProgress: () => void): Promise<void> {
-  let day = loadFairDay(accountId);
-  if (!day) return;
-  const save = (next: FairDay) => { day = next; saveFairDay(accountId, next); onProgress(); };
+export async function sendFairShots(accountId: string, onProgress: () => void, stillActive: () => boolean): Promise<void> {
+  const day = loadFairDay(accountId);
+  if (!day || !stillActive()) return;
+  // A response can arrive after another photo, a new fair or a shop switch.
+  // Only patch the latest copy of the fair that started this round.
+  const current = () => {
+    const latest = stillActive() && loadFairDay(accountId);
+    return latest && latest.fairId === day.fairId ? latest : null;
+  };
+  const save = (next: FairDay) => { saveFairDay(accountId, next); onProgress(); };
 
   if (!day.journeyId) {
+    let created = false;
     try {
       await api.curateContext.createJourney({ id: day.fairId, name: day.name, started_at: new Date(day.startedAt).toISOString() } as never);
-      save({ ...day, journeyId: day.fairId });
+      created = true;
     } catch {
       // A retry after the first call landed: the journey is already there.
+      if (!current()) return;
       const { journeys } = await api.curateContext.listJourneys();
-      if (journeys.some(j => j.id === day!.fairId)) save({ ...day, journeyId: day.fairId });
+      created = journeys.some(j => j.id === day.fairId);
       // Otherwise carry on without one: the journey only groups the imports.
     }
+    const latest = current();
+    if (!latest) return;
+    if (created) save({ ...latest, journeyId: day.fairId });
   }
 
   // A maker taken out: set its import aside, once.
   for (const maker of Object.values(day.makers)) {
     if (!maker.removed || maker.abandoned || !maker.importId) continue;
     await api.curateImports.abandon(maker.importId);
-    const latest = loadFairDay(accountId) ?? day;
+    const latest = current();
+    if (!latest) return;
     save({ ...latest, makers: { ...latest.makers, [maker.n]: { ...latest.makers[maker.n], abandoned: true } } });
   }
 
@@ -44,8 +56,13 @@ export async function sendFairShots(accountId: string, onProgress: () => void): 
     // A price line is not a photo: it must not move the numbers in the photos' file names.
     const key = shot.kind === 'bag' ? `bag-${shot.maker}-${shot.bag}` : shot.kind === 'card' ? `card-${shot.maker}` : '';
     if (key) counts.set(key, (counts.get(key) ?? 0) + 1);
-    if (shot.sent || (loadFairDay(accountId) ?? day!).makers[shot.maker]?.removed) continue;
-    const importId = await ensureImport(accountId, day!, shot.maker, save);
+    const latest = current();
+    if (!latest) return;
+    if (shot.sent || latest.makers[shot.maker]?.removed) continue;
+    const importId = await ensureImport(latest, shot.maker, current, save);
+    const ready = current();
+    if (!importId || !ready) return;
+    if (ready.makers[shot.maker]?.removed) continue;
     try {
       let fileName: string | undefined;
       if (shot.kind === 'price' || shot.kind === 'note') {
@@ -76,25 +93,32 @@ export async function sendFairShots(accountId: string, onProgress: () => void): 
 
   // Read each closed maker whose shots are all sent, one at a time.
   const after = await fairShots.list(accountId, day.fairId);
-  day = loadFairDay(accountId) ?? day;
-  for (const maker of Object.values(day.makers)) {
+  const remaining = current();
+  if (!remaining) return;
+  for (const key of Object.keys(remaining.makers)) {
+    const before = current();
+    if (!before) return;
+    const maker = before.makers[Number(key)];
     if (!maker.closed || !maker.importId || maker.reading !== 'none' || maker.removed) continue;
     const mine = after.filter(s => s.maker === maker.n);
     if (!mine.length || mine.some(s => !s.sent)) continue;
-    save({ ...day!, makers: { ...day!.makers, [maker.n]: { ...maker, reading: 'asked' } } });
+    save({ ...before, makers: { ...before.makers, [maker.n]: { ...maker, reading: 'asked' } } });
+    let reading: 'done' | 'failed';
     try {
       await api.curateImports.analyze(maker.importId);
-      const latest = loadFairDay(accountId) ?? day!;
-      save({ ...latest, makers: { ...latest.makers, [maker.n]: { ...latest.makers[maker.n], reading: 'done' } } });
+      reading = 'done';
     } catch {
-      const latest = loadFairDay(accountId) ?? day!;
-      save({ ...latest, makers: { ...latest.makers, [maker.n]: { ...latest.makers[maker.n], reading: 'failed' } } });
+      reading = 'failed';
+    }
+    const latest = current();
+    if (!latest) return;
+    if (latest.makers[maker.n]?.reading === 'asked') {
+      save({ ...latest, makers: { ...latest.makers, [maker.n]: { ...latest.makers[maker.n], reading } } });
     }
   }
 }
 
-async function ensureImport(accountId: string, day: FairDay, maker: number, save: (d: FairDay) => void): Promise<string> {
-  const latest = loadFairDay(accountId) ?? day!;
+async function ensureImport(latest: FairDay, maker: number, current: () => FairDay | null, save: (d: FairDay) => void): Promise<string | null> {
   const known = latest.makers[maker]?.importId;
   if (known) return known;
   const created = await api.curateImports.create({
@@ -107,8 +131,10 @@ async function ensureImport(accountId: string, day: FairDay, maker: number, save
   // The journey is set after the create, never inside it: a replay of the create
   // is matched on its whole body, so a journey that arrived between two tries
   // would make the replay a conflict for good.
+  if (!current()) return null;
   if (latest.journeyId) await api.curateImports.setJourney(importId, latest.journeyId);
-  const now = loadFairDay(accountId) ?? latest;
+  const now = current();
+  if (!now) return null;
   save({ ...now, makers: { ...now.makers, [maker]: { ...(now.makers[maker] ?? { n: maker, closed: false, reading: 'none' }), importId } } });
   return importId;
 }

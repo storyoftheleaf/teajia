@@ -190,6 +190,25 @@ test('A recap can be retried and a slow save preserves continued typing', async 
   await noSideScroll(page, 'the saved private recap');
 });
 
+test('A host can reopen a table older than six newer ones', async ({ page }) => {
+  await signIn(page, 'ana');
+  await page.route('**/api/me/tables', async route => {
+    if (route.request().method() !== 'GET') return route.fallback();
+    const response = await route.fetch();
+    const body = await response.json();
+    const first = body.tables.find((table: { id: string }) => table.id === 'fh-event');
+    expect(first).toBeDefined();
+    const newer = Array.from({ length: 7 }, (_, i) => ({ ...first, id: 'new-' + i, title: 'Table' + 'X'.repeat(50) + i }));
+    await route.fulfill({ response, json: { ...body, tables: [...newer, first] } });
+  });
+  await page.goto('/account/host');
+  const history = page.getByRole('region', { name: 'Your tables' }).getByRole('list');
+  await expect(history.getByRole('link')).toHaveCount(8);
+  expect(await history.evaluate(list => list.scrollHeight > list.clientHeight && list.scrollWidth <= list.clientWidth)).toBe(true);
+  await history.getByRole('link').last().click();
+  await expect(page).toHaveURL(/\/account\/host\/fh-event/);
+});
+
 test('An unfinished table returns to the missing choice and the seat choices work by keyboard', async ({ page }) => {
   await signIn(page, 'ana');
   await page.goto('/account/host');
@@ -205,6 +224,10 @@ test('An unfinished table returns to the missing choice and the seat choices wor
     if (part === 'day') await page.locator('input[name=date]').fill(day(7));
   }
   const choices = page.getByRole('radiogroup', { name: 'Seat options' }).getByRole('radio');
+  // A returning host starts on their last table's rule. Set a known starting
+  // point for the arrow-key check even if another walkthrough picked Open.
+  await expect(choices.and(page.getByRole('radio', { checked: true }))).toHaveCount(1);
+  await choices.first().click();
   await expect(choices.first()).toBeChecked();
   await choices.first().focus();
   await page.keyboard.press('ArrowDown');

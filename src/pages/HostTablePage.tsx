@@ -123,7 +123,7 @@ function HostFoot({ record }: { record: boolean }) {
   const [, setCircleStep] = useStepParam('circle');
   const circles = useQuery({ queryKey: ['host-circles', user?.email], queryFn: () => api.circles.list(), enabled: circlesOpen(), ...PART_QUERY });
   const circlesView = partView(circles);
-  const list = history.state === 'ready' ? history.data.tables.slice(0, 6) : [];
+  const list = history.state === 'ready' ? history.data.tables : [];
   return (
     <div className="htc-foot" data-testid="host-foot">
       {history.state === 'failed' && (

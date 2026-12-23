@@ -383,6 +383,22 @@
 /* Home's door words: small and close-set on a phone so the photograph shows; body size beside it from lg. */
 .type-door-words      { font-family: var(--font-body); font-size: var(--fs-small); font-weight: var(--fw-medium); line-height: 1.375; }
 @media (min-width: 1024px) { .type-door-words { font-size: var(--fs-body); line-height: var(--lh-body); } }
+
+/* Use the space left for the sheet, including when the keyboard is open.
+   On a short sheet its contents share one scroll area. CSS queries cannot
+   take a var() breakpoint, so the threshold lives here with its size rules. */
+.fit-sheet { container: sheet / size; }
+.fit-sheet-body { overflow: auto; }
+@container sheet (max-height: 600px) {
+  .fit-sheet-body { overflow: visible; }
+  .fit-sheet-bars > :first-child, .fit-sheet-bars > :last-child { padding-block: var(--space-1); }
+  .fit-sheet-window {
+    --sheet-list-flex: none;
+    --sheet-list-height: none;
+    --sheet-list-overflow: visible;
+    --sheet-heading-position: static;
+  }
+}
 .type-door-title      { font-family: var(--font-display); font-size: clamp(32px, 3.2vw, 46px); font-weight: var(--fw-medium); line-height: 1.06; }
 .type-small-caps      { font-family: var(--font-body); font-size: var(--fs-small-caps); font-weight: var(--fw-medium); line-height: var(--lh-label); letter-spacing: var(--ls-small-caps); text-transform: lowercase; font-variant-caps: small-caps; font-style: normal; }
 .type-label           { font-family: var(--font-sans); font-size: var(--fs-label); font-weight: var(--fw-semibold); line-height: var(--lh-label); letter-spacing: var(--ls-label); text-transform: uppercase; }
@@ -1424,6 +1440,9 @@ html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-fl
   --fair-side-button: 88px;
   --fair-chip-h: 48px;
 }
+/* A bag number grows throughout the fair. Fit the camera and the shutter separately. */
+.fair-bag-code { font-size: min(var(--fair-code), 135cqi / var(--fair-digits)); }
+.fair-shutter-code { font-size: min(var(--fs-ui-32), 125cqi / var(--fair-digits)); }
 
 /* ═══ Home's opening day (src/pages/home/HomeDay.tsx) ═══
    How far above the screen's bottom edge its words start: over the phone's bar, or near the desk's edge. */

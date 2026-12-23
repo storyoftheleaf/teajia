@@ -103,13 +103,34 @@ async function withStore<T>(mode: IDBTransactionMode, run: (store: IDBObjectStor
   }
 }
 
+// Some WebKit storage modes accept bytes but reject Blob values. Keep the same
+// key and record, and turn bytes back into a Blob before display or upload.
+type StoredShot = Omit<FairShot, 'blob'> & { blob?: Blob | ArrayBuffer; blobType?: string };
+
+function readShot({ blob, blobType, ...fields }: StoredShot): FairShot {
+  if (blob instanceof ArrayBuffer) return { ...fields, blob: new Blob([blob], { type: blobType }) };
+  return blob ? { ...fields, blob } : fields;
+}
+
 export const fairShots = {
-  put: (shot: FairShot) => withStore('readwrite', store => store.put(shot)).then(() => undefined),
+  async put(shot: FairShot): Promise<void> {
+    try {
+      await withStore('readwrite', store => store.put(shot));
+    } catch (error) {
+      if (!shot.blob || !(error instanceof DOMException)
+        || (error.name !== 'DataCloneError' && !(error.name === 'UnknownError' && /blob|file/i.test(error.message)))) throw error;
+      const stored: StoredShot = { ...shot, blob: await shot.blob.arrayBuffer(), blobType: shot.blob.type };
+      await withStore('readwrite', store => store.put(stored));
+    }
+  },
   delete: (id: string) => withStore('readwrite', store => store.delete(id)).then(() => undefined),
-  get: (id: string) => withStore<FairShot | undefined>('readonly', store => store.get(id) as IDBRequest<FairShot | undefined>),
+  async get(id: string): Promise<FairShot | undefined> {
+    const row = await withStore<StoredShot | undefined>('readonly', store => store.get(id));
+    return row && readShot(row);
+  },
   async list(accountId: string, fairId: string): Promise<FairShot[]> {
-    const all = await withStore<FairShot[]>('readonly', store => store.getAll() as IDBRequest<FairShot[]>);
-    return all.filter(s => s.accountId === accountId && s.fairId === fairId).sort((a, b) => a.createdAt - b.createdAt);
+    const all = await withStore<StoredShot[]>('readonly', store => store.getAll());
+    return all.filter(s => s.accountId === accountId && s.fairId === fairId).map(readShot).sort((a, b) => a.createdAt - b.createdAt);
   },
 };
 

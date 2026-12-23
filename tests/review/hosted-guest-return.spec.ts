@@ -155,7 +155,9 @@ test('the guest keeps a reflection private and controls their contribution', asy
     await signInFromSeat(peer, otherSeat, 'sol');
     // Sol's seat starts unclaimed. Signing in alone must not attach a guest's
     // attendance to an account. Later widths can reuse the same fixture shop.
-    const keep = peer.getByRole('button', { name: 'Keep this sit', exact: true });
+    // A seat already linked to Sol can separately offer to keep its setup.
+    const keep = peer.getByRole('region', { name: 'Keep this sit' }).filter({ hasText: 'Its teas, your photos and your words' })
+      .getByRole('button', { name: 'Keep this sit', exact: true });
     const peerEntry = peer.getByRole('region', { name: 'Your Guest Book entry' });
     await expect(keep.or(peerEntry)).toBeVisible();
     if (await keep.isVisible()) {
