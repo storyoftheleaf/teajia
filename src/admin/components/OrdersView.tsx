@@ -319,7 +319,9 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
     const requestIsCurrent = () => useAppStore.getState().activeAccountId === requestAccount && isTokenScopedToAccount(requestAccount);
     if (!requestIsCurrent()) return;
     try {
-      const items = await api.invoices.getItems(invoice.id);
+      const answer = await api.invoices.getItems(invoice.id);
+      // The first order opens by itself now, so an odd answer must not take the page down.
+      const items = Array.isArray(answer) ? answer : [];
       if (!requestIsCurrent()) return;
       // Closed (or Back pressed) while the lines were loading: stay closed.
       if (openingInvoice.current !== invoice.id) return;
