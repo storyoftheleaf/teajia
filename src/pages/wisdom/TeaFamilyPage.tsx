@@ -1,5 +1,4 @@
 import React from 'react';
-import { WebCorner } from './WisdomWeb';
 import { Helmet } from 'react-helmet-async';
 import { Link, useParams } from 'react-router-dom';
 import { useTeaReferenceCatalogue } from '../../wisdom/reference/client';
@@ -45,7 +44,7 @@ const TeaFamilyPage: React.FC = () => {
       <Helmet><title>{family ? `${family.name} · Tea Types · Teajia` : 'Tea family · Teajia'}</title></Helmet>
       <WisdomSubNav active="types" />
       <div className="mt-7">
-        <PageHead kind="Tea family" title={family?.name ?? 'Tea family'} />
+        <PageHead kind="Tea family" title={family?.name ?? 'Tea family'} at={family?.id} />
       </div>
       {isLoading && !catalogue && <div className={`${SPACE.section} ${AXIS_INDENT}`}><ProseSkeleton /></div>}
       {isError && !catalogue && (
@@ -71,7 +70,6 @@ const TeaFamilyPage: React.FC = () => {
               ))}
             </IndexList>
           </section>
-          <WebCorner at={family.id} className={SPACE.section} />
           <WisdomCitedIn pageId={family.id} />
           <ReferenceFactSections
             facts={family.facts}

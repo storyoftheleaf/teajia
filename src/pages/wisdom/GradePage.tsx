@@ -15,7 +15,6 @@
  * articles cite (WisdomCitedIn). A signed-out reader gets published articles
  * and public pages only.
  */
-import { WebCorner } from './WisdomWeb';
 import React, { useEffect, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useLocation, useParams } from 'react-router-dom';
@@ -170,7 +169,7 @@ export const ClaimPage: React.FC<{ kind?: ClaimPageKind }> = ({ kind = 'leaf_gra
       </Helmet>
       <WisdomSubNav active={copy.nav} />
       <div className="mt-7">
-        <PageHead kind={copy.label} title={page?.label ?? copy.label} chineseName={page?.nativeName} />
+        <PageHead kind={copy.label} title={page?.label ?? copy.label} chineseName={page?.nativeName} at={page?.id} />
         {page?.visibility === 'draft' && (
           <p className={`${FOOTNOTE} mt-3 ${MEASURE}`} data-wisdom-draft-notice>
             Draft. Shown in preview only{data?.usesFixtures ? ', from pilot fixtures' : ''}.
@@ -190,7 +189,6 @@ export const ClaimPage: React.FC<{ kind?: ClaimPageKind }> = ({ kind = 'leaf_gra
             )}
           </div>
 
-          <WebCorner at={page.id} className={SPACE.section} />
           <WisdomCitedIn pageId={page.id} always />
 
           <ReferenceFactSections

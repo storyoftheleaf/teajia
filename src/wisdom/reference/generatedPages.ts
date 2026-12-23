@@ -3802,6 +3802,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Wuyi Mountains",
       "nativeName": "武夷山",
       "parentId": "fujian",
+      "photo": "/photos/wisdom/wuyi-mountains.webp",
       "sourceIds": [],
       "sections": [
         {

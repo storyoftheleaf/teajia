@@ -52,7 +52,7 @@ import { listingFactsFromInventoryItem } from '../../wisdom/reference/listingFac
 import { productGallery, productIdentity, productShareCard, teaFacts, teaReading, teaRegionFields } from './productDetailFields';
 
 /** The tea's corner of the Wisdom web (Adrian, 2026-12-23), loaded with its web only on a tea page. */
-const WebCorner = lazy(() => import('../../pages/wisdom/WisdomWeb'));
+const WebCorner = lazy(() => import('../../pages/wisdom/WisdomPlate'));
 
 interface AlcoveCardProps {
   item: InventoryItem;

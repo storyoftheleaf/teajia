@@ -145,6 +145,8 @@ export async function wisdomGraph() {
     const found = [...(foundOn.get(page.id) ?? [])].filter(id => id !== page.id).sort();
     return {
       id: page.id, label: page.label, kind: page.kind,
+      ...(page.nativeName ? { cn: page.nativeName } : {}),
+      ...(page.photo ? { photo: page.photo } : {}),
       ...(upEdge ? { [prefixOf(upEdge.target) === 'country' ? 'country' : 'parent']: upEdge.target.slice(upEdge.target.indexOf(':') + 1) } : {}),
       ...(kindOf ? { kindOf } : {}),
       ...(page.classOf === 'any' || page.classOf === 'own' ? { open: page.classOf } : {}),

@@ -25,6 +25,10 @@ export interface WebNode {
   kind: NodeKind;
   href: string | null;
   parent?: string;
+  /** Its name in characters, as the page or the tea carries it. */
+  cn?: string;
+  /** Its picture: a place's own trip photograph, a type's dry leaf, a tea's first shop photograph. */
+  photo?: string;
 }
 export interface Tie { a: string; b: string; k: TieKind; derived?: boolean }
 export interface ShopTeaInput {
@@ -34,15 +38,19 @@ export interface ShopTeaInput {
   type: string;
   originRegion?: string;
   notes: string[];
+  chineseName?: string;
+  image?: string;
 }
 export interface TeaFacts { placeIds: string[]; typeIds: string[]; grades: string[]; named: string[]; words: Record<string, string[]> }
 
-interface RawPage { id: string; label: string; kind: string; parent?: string; country?: string; kindOf?: string; open?: string; foundOn?: string[]; madeIn?: string[] }
+interface RawPage { id: string; label: string; kind: string; cn?: string; photo?: string; parent?: string; country?: string; kindOf?: string; open?: string; foundOn?: string[]; madeIn?: string[] }
 const DATA = web as unknown as { countries: Array<{ id: string; name: string }>; pages: RawPage[]; teas: Array<{ id: string; pages: string[] }> };
 
 const KIND: Record<string, NodeKind> = { major_region: 'place', tea_area: 'place', mountain: 'place', village: 'place', locality: 'place', tea_family: 'family', tea_type: 'type', leaf_grade: 'grade', named_tea: 'named' };
-export const KIND_WORD: Record<NodeKind, string> = { place: 'Place', family: 'Family', type: 'Type', grade: 'Grade, mark or aroma', named: 'Named tea', tea: 'Tea', note: 'Note from the cup' };
 const TYPE_FALL: Record<string, string> = { 'Shou Puer': 'shou', 'Sheng Puer': 'sheng', Oolong: 'oolong', White: 'white', Red: 'red', Dark: 'dark', Green: 'green' };
+const COUNTRY_CN: Record<string, string> = { china: '中國', taiwan: '臺灣', vietnam: '越南' };
+/** The dry leaf a family's types and grades are shown with (public/photos/pour-leaves). */
+const LEAF: Record<string, string> = { puer: 'sheng', sheng: 'sheng', shou: 'shou', oolong: 'oolong', red: 'red', dark: 'dark', white: 'white', green: 'green', yellow: 'yellow' };
 const STOP = new Set('dark deep light long warm thick clean aged dried lingering lasting evolving roasted toasted'.split(' '));
 const STEM: Record<string, string> = { woody: 'wood', earthy: 'earth' };
 
@@ -71,9 +79,12 @@ export function buildWeb(shop: ShopTeaInput[]): Web {
   for (const page of DATA.pages) {
     const kind = KIND[page.kind];
     if (!kind) continue;
-    N.set(page.id, { id: page.id, label: page.label, short: shortOf(page.label), kind, href: wisdomPageHref(page.id, page.kind as DraftReferencePage['kind']) });
+    N.set(page.id, {
+      id: page.id, label: page.label, short: shortOf(page.label), kind, href: wisdomPageHref(page.id, page.kind as DraftReferencePage['kind']),
+      ...(page.cn ? { cn: page.cn } : {}), ...(page.photo ? { photo: page.photo } : {}),
+    });
   }
-  for (const country of DATA.countries) N.set(`c:${country.id}`, { id: `c:${country.id}`, label: country.name, short: country.name, kind: 'place', href: null });
+  for (const country of DATA.countries) N.set(`c:${country.id}`, { id: `c:${country.id}`, label: country.name, short: country.name, kind: 'place', href: null, ...(COUNTRY_CN[country.id] ? { cn: COUNTRY_CN[country.id] } : {}) });
   // Each node's one parent: the place or type above it.
   for (const node of N.values()) {
     const page = raw.get(node.id);
@@ -83,6 +94,12 @@ export function buildWeb(shop: ShopTeaInput[]): Web {
       : page.kindOf && N.has(page.kindOf) ? page.kindOf : undefined;
     if (parent) { node.parent = parent; E.push({ a: node.id, b: parent, k: node.kind === 'place' ? 'sits' : 'kind' }); }
     for (const placeId of page.madeIn ?? []) if (N.has(placeId)) E.push({ a: node.id, b: placeId, k: 'made' });
+  }
+  // A type, grade or named tea without its own photograph shows its family's dry leaf.
+  for (const node of N.values()) {
+    if (node.photo || node.kind === 'place') continue;
+    const leaf = [node.id, ...chainOf({ N }, node.id)].map(id => LEAF[id]).find(Boolean);
+    if (leaf) node.photo = `/photos/pour-leaves/${leaf}.jpg`;
   }
   const narrowest = (ids: string[]) => ids.filter(id => !ids.some(other => other !== id && chainOf({ N }, other).includes(id)));
   const placeByLabel = new Map([...N.values()].filter(node => node.kind === 'place').map(node => [node.short.toLowerCase(), node.id]));
@@ -106,7 +123,7 @@ export function buildWeb(shop: ShopTeaInput[]): Web {
     for (const note of tea.notes) for (const word of noteWords(note)) (words[word] ??= []).push(note);
     const facts: TeaFacts = { placeIds: narrowest(of(['place'])), typeIds, grades: of(['grade']), named: of(['named']), words };
     teas.set(id, facts);
-    N.set(id, { id, label: tea.name, short: tea.name, kind: 'tea', href: tea.href });
+    N.set(id, { id, label: tea.name, short: tea.name, kind: 'tea', href: tea.href, ...(tea.chineseName ? { cn: tea.chineseName } : {}), ...(tea.image ? { photo: tea.image } : {}) });
     for (const word of Object.keys(words)) wordTeas.set(word, [...(wordTeas.get(word) ?? []), id]);
   }
   const shared = [...wordTeas.keys()].filter(word => wordTeas.get(word)!.length > 1)
@@ -127,6 +144,12 @@ export function buildWeb(shop: ShopTeaInput[]): Web {
     for (const type of types) if (!E.some(tie => tie.a === node.id && tie.b === type)) E.push({ a: node.id, b: type, k: 'found', derived: true });
   }
   return { N, E, teas, shared };
+}
+
+/** The characters drawn large: the name without a leading year or count. */
+export function brushName(node: Pick<WebNode, 'cn'> | undefined): string {
+  const cn = node?.cn?.replace(/^[0-9０-９年代\s]+/, '') ?? '';
+  return /[\u3400-\u9fff]/.test(cn) ? cn : '';
 }
 
 export function chainOf(webData: Pick<Web, 'N'>, id: string): string[] {
@@ -160,7 +183,7 @@ export function noteCounts(webData: Web, id: string): Map<string, number> {
   return counts;
 }
 
-export function mapHref(id: string, view?: 'named' | 'whole'): string {
+export function mapHref(id: string, view?: 'named'): string {
   return `/wisdom/map?at=${encodeURIComponent(id)}${view ? `&view=${view}` : ''}`;
 }
 

@@ -23,6 +23,7 @@ const PAGE_KINDS = new Set([
 const CLASSED_KINDS = new Set(['leaf_grade', 'named_tea']);
 const MADE_KINDS = new Set(['tea_type', 'named_tea']);
 const GEOGRAPHIC_KINDS = new Set(['major_region', 'tea_area']);
+const PHOTO_PATTERN = /^\/photos\/wisdom\/[a-z0-9-]+\.webp$/;
 const NON_PLACE_SOURCE_SHAPES = new Set(['route', 'list', 'grouping']);
 const FRONT_MATTER_KEYS = new Set([
   'id',
@@ -33,6 +34,7 @@ const FRONT_MATTER_KEYS = new Set([
   'parent',
   'class',
   'made_in',
+  'photo',
   'source_ids',
   'visibility',
 ]);
@@ -130,6 +132,9 @@ export function parsePageMarkdown(markdown, fileName = '<markdown>') {
   // Where a type or named tea is made: the place pages its own words name as its home
   // (Tieguanyin, Anxi). The Wisdom web draws it as "made in" (Adrian, 2026-12-23).
   const madeIn = Array.isArray(frontMatter.made_in) ? frontMatter.made_in : undefined;
+  // A place's own photograph, one of Adrian's from the trip, shown on its page and in the
+  // Wisdom web (Adrian, 2026-12-23: "the direction with the photos in the mountains").
+  const photo = typeof frontMatter.photo === 'string' && frontMatter.photo.trim() ? frontMatter.photo.trim() : undefined;
 
   if (!ID_PATTERN.test(id)) fail(fileName, `invalid page id ${id}`);
   if (!ID_PATTERN.test(slug)) fail(fileName, `invalid page slug ${slug}`);
@@ -147,6 +152,8 @@ export function parsePageMarkdown(markdown, fileName = '<markdown>') {
   if (classOf !== undefined && !CLASSED_KINDS.has(kind)) fail(fileName, `class is only for ${[...CLASSED_KINDS].join(' and ')} pages`);
   if (madeIn && !MADE_KINDS.has(kind)) fail(fileName, `made_in is only for ${[...MADE_KINDS].join(' and ')} pages`);
   if ((madeIn ?? []).some(placeId => !ID_PATTERN.test(placeId))) fail(fileName, 'made_in contains an invalid page id');
+  if (photo && !GEOGRAPHIC_KINDS.has(kind)) fail(fileName, `photo is only for ${[...GEOGRAPHIC_KINDS].join(' and ')} pages`);
+  if (photo && !PHOTO_PATTERN.test(photo)) fail(fileName, 'photo must be /photos/wisdom/<name>.webp');
   if (classOf !== undefined && classOf !== 'any' && classOf !== 'own' && !ID_PATTERN.test(classOf)) fail(fileName, `invalid class ${classOf}`);
 
   const bodyLines = match[2].trim().split('\n');
@@ -191,6 +198,7 @@ export function parsePageMarkdown(markdown, fileName = '<markdown>') {
     parentId: parent === 'none' ? undefined : parent,
     ...(classOf ? { classOf } : {}),
     ...(madeIn?.length ? { madeIn } : {}),
+    ...(photo ? { photo } : {}),
     sourceIds: declaredSourceIds,
     sections,
   };
