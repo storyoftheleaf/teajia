@@ -1,6 +1,5 @@
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
@@ -8,15 +7,13 @@ import RegionPage from './RegionPage';
 
 function render(path: string): string {
   return renderToStaticMarkup(
-    <QueryClientProvider client={new QueryClient()}>
-      <HelmetProvider>
-        <MemoryRouter initialEntries={[path]}>
-          <Routes>
-            <Route path="/wisdom/region/:id" element={<RegionPage />} />
-          </Routes>
-        </MemoryRouter>
-      </HelmetProvider>
-    </QueryClientProvider>,
+    <HelmetProvider>
+      <MemoryRouter initialEntries={[path]}>
+        <Routes>
+          <Route path="/wisdom/region/:id" element={<RegionPage />} />
+        </Routes>
+      </MemoryRouter>
+    </HelmetProvider>,
   );
 }
 

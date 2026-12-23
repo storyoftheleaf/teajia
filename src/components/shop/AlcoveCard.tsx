@@ -1,5 +1,5 @@
 import { GENERATED_ENTRIES, useWisdomData } from '../../wisdom/reference/wisdomData';
-import React, { Suspense, lazy, useState, useRef, useMemo } from 'react';
+import React, { useState, useRef, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useScrollFade } from './alcove/hooks/useScrollFade';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -50,9 +50,6 @@ import { GENERATED_CLAIMS } from '../../wisdom/reference/wisdomData';
 import { EMPTY_LISTING_PASSAGES, resolveListingPassages } from '../../wisdom/reference/listingPassages';
 import { listingFactsFromInventoryItem } from '../../wisdom/reference/listingFacts';
 import { productGallery, productIdentity, productShareCard, teaFacts, teaReading, teaRegionFields } from './productDetailFields';
-
-/** The tea's corner of the Wisdom web (Adrian, 2026-12-23), loaded with its web only on a tea page. */
-const WebCorner = lazy(() => import('../../pages/wisdom/WisdomWeb'));
 
 interface AlcoveCardProps {
   item: InventoryItem;
@@ -646,12 +643,7 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
           favourite={wisdomPilot?.externalReference || privatePreview ? undefined : <FavouriteButton productId={item.id} name={item.name} icon={<Heart aria-hidden="true" className="tea-cup__icon" size={18} strokeWidth={1.1} />} />}
           share={wisdomPilot?.externalReference || privatePreview || publicHref === null ? undefined : <Button variant="quiet" onClick={handleShare}><Share aria-hidden="true" className="tea-cup__icon" size={18} strokeWidth={1.1} />{shareCopied ? 'Copied' : 'Share'}</Button>} /> : undefined}
         reading={reading}
-        related={<>
-          {composed && !privatePreview && (
-            <Suspense fallback={null}><WebCorner at={`tea:${item.id}`} className="alcove-body-section mt-7" /></Suspense>
-          )}
-          {tableSection}{threadSection}
-        </>}
+        related={<>{tableSection}{threadSection}</>}
         styleReference={<AlcoveWisdomStyleReferences listing={wisdomPassages} />}
         soldOut={isSoldOut && !item.ordersPaused && (!privatePreview || privatePreview.countKnown)}
         modals={privatePreview ? shareSheet : modals}

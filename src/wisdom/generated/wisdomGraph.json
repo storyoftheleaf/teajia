@@ -18,8 +18,7 @@
       "id": "7572",
       "label": "\"7572\"",
       "kind": "leaf_grade",
-      "parent": "shou",
-      "kindOf": "shou"
+      "parent": "shou"
     },
     {
       "id": "alishan",
@@ -84,11 +83,7 @@
     {
       "id": "cha-wang-shu",
       "label": "Tea King Tree",
-      "kind": "leaf_grade",
-      "open": "any",
-      "foundOn": [
-        "red"
-      ]
+      "kind": "leaf_grade"
     },
     {
       "id": "da-xue-shan",
@@ -147,17 +142,12 @@
       "id": "gong-ting",
       "label": "Gong Ting",
       "kind": "leaf_grade",
-      "parent": "shou",
-      "kindOf": "shou"
+      "parent": "shou"
     },
     {
       "id": "gongjian",
       "label": "Gongjian",
-      "kind": "leaf_grade",
-      "open": "any",
-      "foundOn": [
-        "liu-an"
-      ]
+      "kind": "leaf_grade"
     },
     {
       "id": "greater-yiwu",
@@ -185,16 +175,7 @@
     {
       "id": "gushu",
       "label": "Gushu",
-      "kind": "leaf_grade",
-      "open": "any",
-      "foundOn": [
-        "dancong",
-        "red",
-        "shai-hong",
-        "sheng",
-        "shou",
-        "yunnan-white"
-      ]
+      "kind": "leaf_grade"
     },
     {
       "id": "hsinchu",
@@ -259,14 +240,12 @@
     {
       "id": "mahei-gushu-red",
       "label": "Mahei Gushu Red",
-      "kind": "named_tea",
-      "kindOf": "red"
+      "kind": "named_tea"
     },
     {
       "id": "malaysian-returned-liu-bao",
       "label": "Malaysian Returned Liu Bao",
-      "kind": "named_tea",
-      "kindOf": "liu-bao"
+      "kind": "named_tea"
     },
     {
       "id": "menghai-county",
@@ -277,8 +256,7 @@
     {
       "id": "mother-tree",
       "label": "Mother tree",
-      "kind": "leaf_grade",
-      "open": "any"
+      "kind": "leaf_grade"
     },
     {
       "id": "muzha",
@@ -290,8 +268,7 @@
       "id": "nanqiao-ruigong-brick",
       "label": "Nanqiao Ruigong Brick",
       "kind": "named_tea",
-      "parent": "shou",
-      "kindOf": "shou"
+      "parent": "shou"
     },
     {
       "id": "nantou",
@@ -319,11 +296,7 @@
     {
       "id": "pre-qingming",
       "label": "Pre-Qingming",
-      "kind": "leaf_grade",
-      "open": "any",
-      "foundOn": [
-        "shou"
-      ]
+      "kind": "leaf_grade"
     },
     {
       "id": "puer",
@@ -344,8 +317,7 @@
     {
       "id": "san-he-liu-bao",
       "label": "San He Liu Bao",
-      "kind": "named_tea",
-      "kindOf": "liu-bao"
+      "kind": "named_tea"
     },
     {
       "id": "shai-hong",
@@ -356,12 +328,7 @@
     {
       "id": "shen-xiang",
       "label": "Ginseng aroma",
-      "kind": "leaf_grade",
-      "open": "any",
-      "foundOn": [
-        "sheng",
-        "shou"
-      ]
+      "kind": "leaf_grade"
     },
     {
       "id": "sheng",
@@ -384,29 +351,22 @@
     {
       "id": "single-bush",
       "label": "Single bush",
-      "kind": "leaf_grade",
-      "open": "any"
+      "kind": "leaf_grade"
     },
     {
       "id": "sticky-rice",
       "label": "Sticky rice",
-      "kind": "leaf_grade",
-      "open": "any",
-      "foundOn": [
-        "shou"
-      ]
+      "kind": "leaf_grade"
     },
     {
       "id": "suan-gan-cha",
       "label": "Suan Gan Cha",
-      "kind": "leaf_grade",
-      "open": "own"
+      "kind": "leaf_grade"
     },
     {
       "id": "tai-di-cha",
       "label": "Garden bushes",
-      "kind": "leaf_grade",
-      "open": "any"
+      "kind": "leaf_grade"
     },
     {
       "id": "taiwan",
@@ -429,18 +389,13 @@
     {
       "id": "tender-bud",
       "label": "Tender bud",
-      "kind": "leaf_grade",
-      "open": "any",
-      "foundOn": [
-        "shou"
-      ]
+      "kind": "leaf_grade"
     },
     {
       "id": "three-cranes",
       "label": "Three Cranes",
       "kind": "leaf_grade",
-      "parent": "liu-bao",
-      "kindOf": "liu-bao"
+      "parent": "liu-bao"
     },
     {
       "id": "tieguanyin",
@@ -456,17 +411,7 @@
     {
       "id": "wild",
       "label": "Wild",
-      "kind": "leaf_grade",
-      "open": "any",
-      "foundOn": [
-        "dark",
-        "liu-an",
-        "red",
-        "shai-hong",
-        "sheng",
-        "taiwan-oolong",
-        "yunnan-white"
-      ]
+      "kind": "leaf_grade"
     },
     {
       "id": "wuliang-mountain",
@@ -490,8 +435,7 @@
       "id": "y562",
       "label": "Y562",
       "kind": "named_tea",
-      "parent": "shou",
-      "kindOf": "shou"
+      "parent": "shou"
     },
     {
       "id": "ya-an",
@@ -502,8 +446,7 @@
     {
       "id": "ya-bao",
       "label": "Ya Bao",
-      "kind": "leaf_grade",
-      "open": "own"
+      "kind": "leaf_grade"
     },
     {
       "id": "yancha",
@@ -515,8 +458,7 @@
       "id": "yellow-label",
       "label": "Yellow Label",
       "kind": "leaf_grade",
-      "parent": "shou",
-      "kindOf": "shou"
+      "parent": "shou"
     },
     {
       "id": "yuchi",
@@ -546,11 +488,7 @@
       "id": "zhong-cha-pai",
       "label": "Zhong Cha Pai",
       "kind": "leaf_grade",
-      "parent": "shou",
-      "open": "any",
-      "foundOn": [
-        "shou"
-      ]
+      "parent": "shou"
     }
   ],
   "teas": [
@@ -2184,437 +2122,5 @@
         "yunnan-white"
       ]
     }
-  ],
-  "layout": {
-    "country:china": [
-      570,
-      443,
-      -39
-    ],
-    "page:anhua": [
-      518,
-      110,
-      -87
-    ],
-    "page:anhui": [
-      527,
-      312,
-      -82
-    ],
-    "page:qimen": [
-      555,
-      114,
-      -82
-    ],
-    "page:fujian": [
-      570,
-      323,
-      -68
-    ],
-    "page:anxi": [
-      591,
-      121,
-      -77
-    ],
-    "page:fuding": [
-      626,
-      131,
-      -71
-    ],
-    "page:wuyi-mountains": [
-      660,
-      144,
-      -66
-    ],
-    "page:zhenghe": [
-      693,
-      161,
-      -60
-    ],
-    "page:guangdong": [
-      609,
-      344,
-      -55
-    ],
-    "page:phoenix-mountain": [
-      724,
-      180,
-      -55
-    ],
-    "page:guangxi": [
-      630,
-      361,
-      -47
-    ],
-    "page:cangwu": [
-      752,
-      203,
-      -50
-    ],
-    "page:wuzhou": [
-      779,
-      228,
-      -44
-    ],
-    "page:ya-an": [
-      804,
-      255,
-      -39
-    ],
-    "page:yunnan": [
-      686,
-      461,
-      -12
-    ],
-    "page:da-xue-shan": [
-      825,
-      285,
-      -34
-    ],
-    "page:dali": [
-      844,
-      316,
-      -28
-    ],
-    "page:greater-yiwu": [
-      767,
-      388,
-      -23
-    ],
-    "page:mahei": [
-      860,
-      349,
-      -23
-    ],
-    "page:jingmai": [
-      872,
-      384,
-      -17
-    ],
-    "page:kunlu-mountain": [
-      881,
-      419,
-      -12
-    ],
-    "page:lincang": [
-      788,
-      467,
-      -7
-    ],
-    "page:bingdao": [
-      887,
-      455,
-      -7
-    ],
-    "page:menghai-county": [
-      790,
-      507,
-      1
-    ],
-    "page:banzhang": [
-      890,
-      492,
-      -1
-    ],
-    "page:bulang-mountain": [
-      889,
-      528,
-      4
-    ],
-    "page:wuliang-mountain": [
-      885,
-      565,
-      10
-    ],
-    "country:taiwan": [
-      579,
-      543,
-      28
-    ],
-    "page:taiwan": [
-      667,
-      590,
-      28
-    ],
-    "page:alishan": [
-      877,
-      600,
-      15
-    ],
-    "page:hsinchu": [
-      772,
-      601,
-      20
-    ],
-    "page:beipu": [
-      866,
-      635,
-      20
-    ],
-    "page:li-shan": [
-      852,
-      669,
-      26
-    ],
-    "page:muzha": [
-      834,
-      701,
-      31
-    ],
-    "page:nantou": [
-      725,
-      683,
-      39
-    ],
-    "page:lugu": [
-      814,
-      732,
-      36
-    ],
-    "page:yuchi": [
-      791,
-      760,
-      42
-    ],
-    "country:vietnam": [
-      561,
-      566,
-      47
-    ],
-    "page:northern-vietnam-highlands": [
-      765,
-      786,
-      47
-    ],
-    "page:dark": [
-      532,
-      584,
-      69
-    ],
-    "page:anhua-dark": [
-      718,
-      823,
-      56
-    ],
-    "page:liu-an": [
-      687,
-      842,
-      61
-    ],
-    "page:liu-bao": [
-      558,
-      681,
-      72
-    ],
-    "page:malaysian-returned-liu-bao": [
-      654,
-      858,
-      67
-    ],
-    "page:san-he-liu-bao": [
-      620,
-      871,
-      72
-    ],
-    "page:three-cranes": [
-      584,
-      881,
-      78
-    ],
-    "page:sichuan-dark": [
-      548,
-      887,
-      83
-    ],
-    "page:green": [
-      512,
-      890,
-      88
-    ],
-    "page:oolong": [
-      478,
-      587,
-      104
-    ],
-    "page:gaba": [
-      475,
-      889,
-      94
-    ],
-    "page:dancong": [
-      439,
-      885,
-      99
-    ],
-    "page:taiwan-oolong": [
-      403,
-      878,
-      104
-    ],
-    "page:tieguanyin": [
-      368,
-      867,
-      110
-    ],
-    "page:yancha": [
-      334,
-      853,
-      115
-    ],
-    "page:puer": [
-      432,
-      559,
-      139
-    ],
-    "page:sheng": [
-      302,
-      836,
-      121
-    ],
-    "page:shou": [
-      356,
-      624,
-      139
-    ],
-    "page:7572": [
-      271,
-      816,
-      126
-    ],
-    "page:gong-ting": [
-      242,
-      793,
-      131
-    ],
-    "page:nanqiao-ruigong-brick": [
-      216,
-      767,
-      137
-    ],
-    "page:y562": [
-      192,
-      740,
-      142
-    ],
-    "page:yellow-label": [
-      171,
-      710,
-      147
-    ],
-    "page:zhong-cha-pai": [
-      153,
-      678,
-      153
-    ],
-    "page:tea-heads": [
-      138,
-      645,
-      158
-    ],
-    "page:red": [
-      411,
-      513,
-      172
-    ],
-    "page:dian-hong": [
-      126,
-      610,
-      164
-    ],
-    "page:lapsang": [
-      117,
-      575,
-      169
-    ],
-    "page:mahei-gushu-red": [
-      112,
-      538,
-      174
-    ],
-    "page:shai-hong": [
-      110,
-      502,
-      180
-    ],
-    "page:white": [
-      411,
-      488,
-      188
-    ],
-    "page:fujian-white": [
-      112,
-      465,
-      185
-    ],
-    "page:yunnan-white": [
-      117,
-      429,
-      190
-    ],
-    "page:tai-di-cha": [
-      132,
-      371,
-      199
-    ],
-    "page:shen-xiang": [
-      146,
-      337,
-      205
-    ],
-    "page:gongjian": [
-      163,
-      305,
-      210
-    ],
-    "page:gushu": [
-      182,
-      274,
-      215
-    ],
-    "page:mother-tree": [
-      205,
-      245,
-      221
-    ],
-    "page:pre-qingming": [
-      230,
-      218,
-      226
-    ],
-    "page:single-bush": [
-      258,
-      194,
-      232
-    ],
-    "page:sticky-rice": [
-      287,
-      173,
-      237
-    ],
-    "page:suan-gan-cha": [
-      319,
-      155,
-      242
-    ],
-    "page:cha-wang-shu": [
-      352,
-      139,
-      248
-    ],
-    "page:tender-bud": [
-      387,
-      127,
-      253
-    ],
-    "page:wild": [
-      422,
-      118,
-      258
-    ],
-    "page:ya-bao": [
-      458,
-      112,
-      264
-    ]
-  }
+  ]
 }
