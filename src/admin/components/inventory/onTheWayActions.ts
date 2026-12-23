@@ -1,6 +1,8 @@
 import type { QueryClient } from '@tanstack/react-query';
 import { SHOP_ORDERS_KEY } from '../../../components/curate/shopOrders';
 import { addTeaToDraftOrder } from '../../../components/curate/orderBuy';
+import { addToNextOrder, takeOffNextOrder } from '../../../components/curate/nextOrder';
+import { useLedgerStore } from '../../../lib/ledgerStore';
 import { AGENT_KEYS } from '../../../components/curate/AgentInbox';
 import { api } from '../../../lib/api';
 import { LIBRARY_RECEIPTS_KEY } from '../../../lib/libraryPurchaseState';
@@ -62,6 +64,19 @@ export async function setWayTracking(parts: readonly WayPart[], number: string):
     if (text) await api.purchaseOrders.updateStatus(orderId, 'shipped');
   }
   for (const part of parts) if (part.kind === 'arrival') await api.onTheWay.setArrival(part.id, { tracking_number: text });
+}
+
+/** How much of a wanted tea to order, in the unit the row shows. Grams go through Buy's own
+ *  door, which turns them into whole cakes for a tea priced by the cake; an emptied amount
+ *  takes it off the order, still wanted. */
+export function sayHowMuch(part: WayPart, amount: number | null): void {
+  if (!part.entryId) return;
+  if (amount === null) { if (part.kind === 'draft') takeOffNextOrder(part.entryId); return; }
+  if (part.unit === 'g') { addToNextOrder(part.entryId, amount); return; }
+  const order = addTeaToDraftOrder(part.entryId);
+  const ledger = useLedgerStore.getState();
+  const line = ledger.transactions.find(tx => tx.id === order)?.items.find(item => item.compassEntryId === part.entryId);
+  if (order && line) ledger.updateLineItem(order, line.id, { quantityUnits: Math.max(1, Math.round(amount)) });
 }
 
 /** Wanted teas join their supplier's draft order, ready for the basket. */

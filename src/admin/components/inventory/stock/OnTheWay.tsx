@@ -17,7 +17,8 @@ import { withParam } from '../helpers';
 import { curateHoldingAsProduct, linkedEntryId } from '../sampleRows';
 import type { SampleHolding } from '../phone/PhoneSamplesList';
 import { NO_SUPPLIER, WAY_STEPS, amountWords, arrivable, readOnTheWay, supplierNote, wayAmounts, wayCostPerGram, wayCosts, waySuppliers, wayStepLabel, type WayRow, type WayStep, type WaySupplier } from '../onTheWay';
-import { readyTheOrder, refreshOnTheWay, setWayStep } from '../onTheWayActions';
+import { typedGrams } from '../../../../components/curate/nextOrder';
+import { readyTheOrder, refreshOnTheWay, sayHowMuch, setWayStep } from '../onTheWayActions';
 import { WayCards, WayPhoneList } from './OnTheWayLists';
 import { WayArrivalList, WayRail, WaySupplierCard, costWords } from './OnTheWayPanel';
 
@@ -70,6 +71,24 @@ const sampleHere = (holding: SampleHolding | undefined, live: TeaCompassEntry | 
   return (state === 'received' || state === 'tasted') && holding?.sample_grams !== 0;
 };
 
+/** How much to order, typed right on the tea. */
+export function WayAmountField({ row }: { row: WayRow }) {
+  const part = row.parts[0];
+  const [typed, setTyped] = useState<string | null>(null);
+  const save = () => {
+    if (typed === null) return;
+    const amount = typedGrams(typed);
+    if (amount !== null || !typed.trim()) sayHowMuch(part, amount);
+    setTyped(null);
+  };
+  return <label className="way-amount" onClick={event => event.stopPropagation()}>
+    <input inputMode="decimal" aria-label={`How much ${row.name} to order`} placeholder="how much" value={typed ?? (part.kind === 'draft' ? part.quantity ?? '' : '')}
+      onFocus={event => event.currentTarget.select()} onChange={event => setTyped(event.target.value)} onBlur={save}
+      onKeyDown={event => { event.stopPropagation(); if (event.key === 'Enter') event.currentTarget.blur(); if (event.key === 'Escape') setTyped(null); }} />
+    <span>{part.unit === 'g' ? 'g' : part.quantity === 1 ? 'piece' : 'pieces'}</span>
+  </label>;
+}
+
 function rowProduct(row: WayRow, shelf: ReadonlyMap<string, Product>, holdings: ReadonlyMap<string, SampleHolding>, entries: ReadonlyMap<string, TeaCompassEntry>): WayProduct {
   const held = row.productId ? shelf.get(row.productId) : undefined;
   const holding = row.entryId ? holdings.get(row.entryId) : undefined;
@@ -94,8 +113,8 @@ export interface OnTheWay {
   mark: (product: Product) => string | undefined;
   /** The head of a supplier's box: how much is coming, what it costs, and its one next step. */
   head: (label: string) => { summary: string[]; action: ReactNode } | null;
-  /** The supplier's few words and amount in the side bar. */
-  line: (label: string) => { note: string; amount: string } | null;
+  /** The supplier's one next step, in the side bar. */
+  line: (label: string) => { note: string } | null;
   openSupplier: (label: string) => void;
   /** A tea opened from the list: its record, or its arrival when it has none. */
   openTea: (product: Product) => void;
@@ -151,6 +170,7 @@ export function useOnTheWay({ view, accountId, products, entries, holdings, teaw
     }
     const add = <span className="text-tea-text-dim">add</span>;
     if (colKey === 'wayOrdered') { const days = [...new Set(way.parts.flatMap(part => part.orderedAt ? [noteDay(part.orderedAt)] : []))]; return { content: days.length ? <span className="block truncate" title={days.join(', ')}>{days.join(', ')}</span> : null }; }
+    if (colKey === 'wayAmount' && way.step === 'next' && way.parts[0]?.entryId) return { number: true, content: <WayAmountField row={way} /> };
     if (colKey === 'wayAmount') { const { grams, pieces } = wayAmounts(way.parts); return { number: true, content: grams || pieces ? <span className="text-tea-text">{grams && pieces ? amountWords(way.parts) : Number((grams || pieces).toFixed(1)).toLocaleString('en-US')}</span> : add }; }
     if (colKey === 'wayCost') { const cost = costWords(way.parts); return { number: true, content: cost ? <span className="text-tea-text">{cost}</span> : wayCosts(way.parts).missing ? (way.step === 'next' ? null : add) : <span className="text-tea-text">0</span> }; }
     if (colKey === 'wayCostPerGram') { const each = wayCostPerGram(way); return { number: true, content: each === null ? null : each.toFixed(2) }; }
@@ -182,9 +202,7 @@ export function useOnTheWay({ view, accountId, products, entries, holdings, teaw
   const line: OnTheWay['line'] = label => {
     const group = step === 'arrived' ? undefined : supplierOf(label);
     if (!group) return null;
-    const parts = group.rows.flatMap(row => row.parts);
-    // A real order is known by what it cost; teas only noted in Curate, by their weight.
-    return { note: supplierNote(group, noteDay), amount: (parts.some(part => part.kind === 'line') && costWords(parts)) || amountWords(parts) };
+    return { note: supplierNote(group) };
   };
 
   const counts = (value: Step) => rows.filter(row => row.step === value).length;

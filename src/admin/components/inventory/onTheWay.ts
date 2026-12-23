@@ -227,13 +227,9 @@ export function waySuppliers(rows: readonly WayRow[]): WaySupplier[] {
   }
   return [...groups.values()];
 }
-/** "3 to order · 2 ordered", "shipped", "ordered 1 Dec": the supplier's line in the side bar. */
-export function supplierNote(group: WaySupplier, day: (at: string) => string): string {
-  const count = (step: WayStep) => group.rows.filter(row => row.step === step).length;
-  const said = (['next', 'ordered', 'shipped'] as const).filter(step => count(step));
-  if (said.length === 1 && said[0] !== 'next') {
-    const days = new Set(group.rows.flatMap(row => row.parts).map(part => part.orderedAt && day(part.orderedAt)).filter(Boolean));
-    return said[0] === 'ordered' && days.size === 1 ? `ordered ${[...days][0]}` : said[0];
-  }
-  return said.map(step => `${count(step)} ${step === 'next' ? 'to order' : step}`).join(' · ');
+/** "3 to order", "shipped" or "ordered": the one next thing with a supplier, in the side bar (Adrian, 2026-12-23: only what helps him do something). */
+export function supplierNote(group: WaySupplier): string {
+  const wanted = group.rows.filter(row => row.step === 'next').length;
+  if (wanted) return `${wanted} to order`;
+  return group.rows.some(row => row.step === 'shipped') ? 'shipped' : 'ordered';
 }
