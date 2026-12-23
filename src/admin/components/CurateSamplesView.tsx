@@ -13,6 +13,7 @@ import type { PhoneGroupBy } from './inventory/phone/groupStock';
 import type { Product } from '../types';
 import { curateHoldingAsProduct, linkedEntryId, productSampleHolding } from './inventory/sampleRows';
 import { linkProductToCurate } from './inventory/phone/sampleDecisions';
+import { notInStockHoldingsQuery } from './inventory/sampleHoldings';
 
 type Portion = { id: string; name: string; grams: number | null; status: string; compass_entry_id: string };
 type Holding = { entry: Record<string, any>; stock_grams: number; sample_grams: number | null; samples: Portion[] };
@@ -25,7 +26,8 @@ const categories = TASTING_TAXONOMY.categories.filter(c => ['body','finish','fee
 export function CurateSamplesView({ search = '', groupBy = 'vendor', embedded = false, rowsOnly = false, sortKey = null, sortDir = 'asc', onCount, products = [], allProducts = products, matchesHolding, onOpenProduct, onProductUpdate, onOpenSupplier }: { search?: string; groupBy?: PhoneGroupBy; embedded?: boolean; rowsOnly?: boolean; sortKey?: string | null; sortDir?: 'asc' | 'desc'; onCount?: (n: number) => void; products?: Product[]; allProducts?: Product[]; matchesHolding?: (product: Product, holding: Holding) => boolean; onOpenProduct?: (p: Product) => void; onProductUpdate?: (id: string, field: keyof Product, value: unknown) => void; onOpenSupplier?: (vendorId: string | null, name: string) => void }) {
  const accountId = useAppStore(s => s.activeAccountId);
  const client = useQueryClient();
- const holdings = useQuery<Holding[]>({ queryKey: ['curate-samples-only', accountId], queryFn: () => api.curateWorkspace.allHoldings(true), enabled: !!accountId });
+ const holdings = useQuery<Holding[]>({ ...(embedded ? notInStockHoldingsQuery(accountId) // inside Stock: the same list as the laptop's Samples
+  : { queryKey: ['curate-samples-only', accountId], queryFn: () => api.curateWorkspace.allHoldings(true) }), enabled: !!accountId });
  const [editing, setEditing] = useState<string | null>(null);
  const [action, setAction] = useState<Action | null>(null);
  const [amount, setAmount] = useState('');
@@ -121,7 +123,7 @@ export function CurateSamplesView({ search = '', groupBy = 'vendor', embedded = 
   {holdings.isLoading && <p role="status" className="flex items-center gap-2 p-4 text-ui-14 text-tea-text-dim"><Loader2 size={16} className="animate-spin" />Loading samples…</p>}
   {holdings.isError && <div role="alert" className="p-4 text-ui-14 text-tea-text">Samples could not be loaded.<button className={button} onClick={() => { void refresh(); }}>Try again</button></div>}
   {!holdings.isLoading && !holdings.isError && !rows.length && <p className={`${TYPOGRAPHY_CLASSES.bodyLight} p-4 text-tea-text-dim`}>{search ? 'No samples match this search.' : 'No received or tasted samples without full stock yet.'}</p>}
-  {rows.length > 0 && <PhoneSamplesList holdings={rows} groupBy={groupBy} rowsOnly={rowsOnly} sortKey={sortKey} sortDir={sortDir} writesFor={writesFor} onOpenHolding={openHolding} onEditTea={id => { void edit(id); }} onOrder={holding => start({ kind: 'order', holding })} onChanged={refresh} onOpenSupplier={onOpenSupplier} />}
+  {rows.length > 0 && <PhoneSamplesList holdings={rows} groupBy={groupBy} rowsOnly={rowsOnly} sortKey={sortKey} sortDir={sortDir} writesFor={writesFor} onOpenHolding={openHolding} onEditTea={id => { const held = embedded && onOpenProduct ? rows.find(h => h.entry.id === id) : null; if (held) onOpenProduct!(curateHoldingAsProduct(held, compassEntries.find(entry => entry.id === id) ?? null)); else void edit(id); }} onOrder={holding => start({ kind: 'order', holding })} onChanged={refresh} onOpenSupplier={onOpenSupplier} />}
  </section>;
  const shownRows = isMobile && action?.kind === 'order' ? rows.filter(h => h.entry.id === action.holding.entry.id) : rows;
  return <section aria-label="Samples-only inventory" className="min-w-0 flex-1 overflow-y-auto pb-nav-gap">

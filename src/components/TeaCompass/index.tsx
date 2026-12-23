@@ -5,7 +5,7 @@ import { buildImportReviewModel } from './import/importReviewDomain';
 import { ArrivalReview } from '../curate/ArrivalReview';
 import { ArTranscriptHandoff } from './ArTranscriptHandoff';
 import { ArCreatePairing } from './ArTeaSources';
-import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useStepParam } from '../../hooks/useStepParam';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -24,7 +24,7 @@ import { BringInSheet, usePendingCaptureAction, type BringInKind } from '../cura
 import { selectHasBundle, selectIsOwnerTier, useAppStore } from '../../lib/store';
 import { useSampleStore } from '../../samples/sampleStore';
 import type { SampleTasting } from '../../samples/types';
-import { api, hasToken, type CurateImportDetail, type CurateImportFinalizeResult } from '../../lib/api';
+import { api, hasToken } from '../../lib/api';
 import type { CompassCategory, TeaType } from './types';
 import { entryIsSample } from './types';
 import { CompassIcon } from './CompassIcon';
@@ -43,8 +43,8 @@ import { CompassShareModal } from './CompassShareModal';
 import { BatchCaptureRow } from './BatchCaptureRow';
 import { CompassEntryDetailPanel } from './CompassEntryDetailPanel';
 import { LedgerOverviewPanel } from './LedgerOverviewPanel';
-import { ImportPanel } from './import/ImportPanel';
-import { LibraryImportsSection, nextLibraryImportFocusId, type LibraryImportFocusRequest } from './LibraryImportsSection';
+import { useSavedImports } from '../curate/useSavedImports';
+import { LibraryImportsSection } from './LibraryImportsSection';
 import { SampleOrderAction } from './SampleOrderAction';
 import { CaptureActionFooter } from './CaptureActionFooter';
 import { useModeInAddress } from '../../hooks/useModeInAddress';
@@ -235,87 +235,12 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
     setSampleOrderOpen(initialSampleOrder != null);
     setSampleOrderManaging(initialSampleOrder === 'manage');
   }, [initialSampleOrder, initialSampleSetId]);
-  const [importOpen, setImportOpen] = useState(false);
-  const [importDetail, setImportDetail] = useState<CurateImportDetail | null>(null);
-  const [importDetails, setImportDetails] = useState<CurateImportDetail[]>([]);
-  const [importAccountId, setImportAccountId] = useState<string | null>(null);
-  const [importPanelVersion, setImportPanelVersion] = useState(0);
-  const [busyLibraryImportId, setBusyLibraryImportId] = useState<string | null>(null);
-  const [libraryImportErrors, setLibraryImportErrors] = useState<Record<string, string>>({});
-  const [libraryDeleteFocusRequest, setLibraryDeleteFocusRequest] = useState<LibraryImportFocusRequest | null>(null);
-  const [importPointerId, setImportPointerId] = useState<string | null>(null);
-  const importTriggerRef = useRef<HTMLButtonElement>(null);
   // The Add to Library button that opened the sheet. An import opened from the
   // sheet returns focus here on close: the row it was opened from lives in the
   // sheet, which has closed and taken that button with it.
   const libraryAddTriggerRef = useRef<HTMLButtonElement | null>(null);
-  const { data: incompleteImports } = useQuery({
-    queryKey: ['curate-imports', 'incomplete', activeAccountId],
-    queryFn: () => api.curateImports.listIncomplete(),
-    enabled: hasToken() && !!activeAccountId,
-  });
-  useLayoutEffect(() => {
-    setImportOpen(false); setImportDetail(null); setImportDetails([]); setImportAccountId(activeAccountId); setImportPanelVersion(version => version + 1);
-    setBusyLibraryImportId(null); setLibraryImportErrors({}); setLibraryDeleteFocusRequest(null);
-    importTriggerRef.current = null;
-    setImportPointerId(activeAccountId ? localStorage.getItem(`teajia-curate-import:${activeAccountId}`) : null);
-  }, [activeAccountId, activeUserId]);
-  const { data: pointedImport } = useQuery({
-    queryKey: ['curate-import', importPointerId, activeAccountId],
-    queryFn: () => api.curateImports.get(importPointerId!),
-    enabled: hasToken() && !!activeAccountId && !!importPointerId,
-  });
-  useEffect(() => {
-    if (importAccountId !== activeAccountId) return;
-    if (importDetail?.batch.review_state === 'completed' || importDetail?.batch.review_state === 'abandoned') {
-      setImportDetails(current => current.filter(detail => detail.batch.id !== importDetail.batch.id));
-      if (importPointerId === importDetail.batch.id) setImportPointerId(null);
-      setImportDetail(null);
-      if (activeAccountId) localStorage.removeItem(`teajia-curate-import:${activeAccountId}`);
-      return;
-    }
-    const imports = (incompleteImports?.imports ?? []).filter(detail => detail.batch.review_state !== 'completed' && detail.batch.review_state !== 'abandoned');
-    const selected = importPointerId && pointedImport && pointedImport.batch.review_state !== 'completed' && pointedImport.batch.review_state !== 'abandoned' ? pointedImport : imports[0] ?? null;
-    const queried = selected && !imports.some(detail => detail.batch.id === selected.batch.id) ? [selected, ...imports] : imports;
-    const activeDetail = importDetail;
-    const merged = queried.map(detail => activeDetail?.batch.id === detail.batch.id ? activeDetail : detail);
-    setImportDetails(activeDetail && !merged.some(detail => detail.batch.id === activeDetail.batch.id) ? [activeDetail, ...merged] : merged);
-  }, [activeAccountId, importAccountId, importDetail, importOpen, importPointerId, incompleteImports, pointedImport]);
-  const rememberImportDetail = useCallback((detail: CurateImportDetail) => {
-    if (detail.batch.review_state === 'completed' || detail.batch.review_state === 'abandoned') {
-      setImportDetails(current => current.filter(candidate => candidate.batch.id !== detail.batch.id));
-      if (activeAccountId) {
-        queryClient.setQueryData<{ imports: CurateImportDetail[] }>(['curate-imports', 'incomplete', activeAccountId], current => current
-          ? { ...current, imports: current.imports.filter(candidate => candidate.batch.id !== detail.batch.id) }
-          : current);
-        queryClient.setQueryData(['curate-import', detail.batch.id, activeAccountId], detail);
-      }
-      if (activeAccountId) localStorage.removeItem(`teajia-curate-import:${activeAccountId}`);
-      setImportDetail(detail);
-      return;
-    } else {
-      setImportDetails(current => [detail, ...current.filter(candidate => candidate.batch.id !== detail.batch.id)]);
-      if (activeAccountId) {
-        queryClient.setQueryData<{ imports: CurateImportDetail[] }>(['curate-imports', 'incomplete', activeAccountId], current => current
-          ? { ...current, imports: [detail, ...current.imports.filter(candidate => candidate.batch.id !== detail.batch.id)] }
-          : { imports: [detail] });
-        queryClient.setQueryData(['curate-import', detail.batch.id, activeAccountId], detail);
-      }
-    }
-    setImportDetail(detail);
-    if (activeAccountId) {
-      localStorage.setItem(`teajia-curate-import:${activeAccountId}`, detail.batch.id);
-      setImportPointerId(detail.batch.id);
-    }
-  }, [activeAccountId, queryClient]);
-  const beginNewImport = useCallback(() => {
-    setImportDetail(null); setImportPointerId(null); setImportPanelVersion(version => version + 1); setImportOpen(true);
-    if (activeAccountId) localStorage.removeItem(`teajia-curate-import:${activeAccountId}`);
-  }, [activeAccountId]);
-  const beginNewImportFrom = useCallback((trigger: HTMLButtonElement) => {
-    importTriggerRef.current = trigger;
-    beginNewImport();
-  }, [beginNewImport]);
+  const saved = useSavedImports(activeAccountId, activeUserId);
+  const { beginNewImport, beginNewImportFrom, openSavedImport, importDetails } = saved;
 
   // Auto-collapse the header on scroll. We hide it when the user scrolls
   // down (engaged with the form) and reveal on scroll up. Threshold + a
@@ -420,35 +345,6 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
     setMode('sourcing');
   }, [startNewCapture, activeEntryId, getEntry, getSessionEntries, setActiveEntry, updateEntry]);
 
-  const closeImport = useCallback(() => {
-    setImportOpen(false);
-    setImportDetail(null);
-    const returnTarget = importTriggerRef.current;
-    window.requestAnimationFrame(() => {
-      if (returnTarget?.isConnected && returnTarget.getClientRects().length) returnTarget.focus();
-    });
-  }, []);
-
-  const handleFinalizedImport = useCallback(async (result: CurateImportFinalizeResult) => {
-    const finalizedId = result.batch?.id ?? result.batchId ?? importDetail?.batch.id ?? null;
-    localStorage.removeItem(`teajia-curate-import:${activeAccountId}`);
-    if (finalizedId) {
-      queryClient.setQueryData<{ imports: CurateImportDetail[] }>(['curate-imports', 'incomplete', activeAccountId], current => current
-        ? { ...current, imports: current.imports.filter(detail => detail.batch.id !== finalizedId) }
-        : current);
-    }
-    setImportDetails(current => finalizedId ? current.filter(detail => detail.batch.id !== finalizedId) : current);
-    setImportDetail(null);
-    setImportPointerId(null);
-    await queryClient.invalidateQueries({ queryKey: ['curate-imports'] });
-  }, [activeAccountId, importDetail, queryClient]);
-
-  const openSavedImport = useCallback((detail: CurateImportDetail, trigger: HTMLButtonElement) => {
-    importTriggerRef.current = trigger;
-    setImportDetail(detail);
-    setImportPanelVersion(version => version + 1);
-    setImportOpen(true);
-  }, []);
 
   // Shares and imports wait in the Library's Waiting with everything else
   // (the Curate and Waiting plan, slice 11), not as a number on the tab.
@@ -460,56 +356,12 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
     actingShare: actingShareId,
     onTakeShare: id => acceptShareMutation.mutate(id),
     onDeclineShare: id => declineShareMutation.mutate(id),
-    imports: (importAccountId === activeAccountId ? importDetails : []).map(detail => ({
+    imports: importDetails.map(detail => ({
       id: detail.batch.id, title: detail.batch.title || 'Untitled import', toConfirm: detail.items.length - buildImportReviewModel(detail).readyCount,
     })),
     onContinueImport: (id, trigger) => { const detail = importDetails.find(item => item.batch.id === id); if (detail) openSavedImport(detail, trigger); },
-  }), [visibleShares, actingShareId, acceptShareMutation, declineShareMutation, importAccountId, activeAccountId, importDetails, openSavedImport]);
+  }), [visibleShares, actingShareId, acceptShareMutation, declineShareMutation, importDetails, openSavedImport]);
 
-  const deleteSavedImport = useCallback(async (detail: CurateImportDetail) => {
-    const accountId = activeAccountId;
-    const importId = detail.batch.id;
-    const targetImportId = nextLibraryImportFocusId(importDetails, importId);
-    if (!accountId) return;
-
-    setBusyLibraryImportId(importId);
-    setLibraryImportErrors(current => {
-      const next = { ...current };
-      delete next[importId];
-      return next;
-    });
-
-    try {
-      await api.curateImports.abandon(importId);
-      queryClient.setQueryData<{ imports: CurateImportDetail[] }>(['curate-imports', 'incomplete', accountId], current => current
-        ? { ...current, imports: current.imports.filter(candidate => candidate.batch.id !== importId) }
-        : current);
-
-      if (useAppStore.getState().activeAccountId !== accountId) return;
-      setImportDetails(current => current.filter(candidate => candidate.batch.id !== importId));
-      setImportDetail(current => current?.batch.id === importId ? null : current);
-      setImportPointerId(current => current === importId ? null : current);
-      const storageKey = `teajia-curate-import:${accountId}`;
-      if (localStorage.getItem(storageKey) === importId) localStorage.removeItem(storageKey);
-      setLibraryDeleteFocusRequest(current => ({ requestId: (current?.requestId ?? 0) + 1, targetImportId }));
-      setLibraryImportErrors(current => {
-        const next = { ...current };
-        delete next[importId];
-        return next;
-      });
-    } catch (error) {
-      if (useAppStore.getState().activeAccountId === accountId) {
-        setLibraryImportErrors(current => ({
-          ...current,
-          [importId]: error instanceof Error ? error.message : 'Delete import failed. Try again.',
-        }));
-      }
-    } finally {
-      if (useAppStore.getState().activeAccountId === accountId) {
-        setBusyLibraryImportId(current => current === importId ? null : current);
-      }
-    }
-  }, [activeAccountId, importDetails, queryClient]);
 
   const handleSelectEntry = useCallback(
     (id: string) => {
@@ -910,7 +762,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
                 { id: 'teaware', label: 'Teaware' },
                 { id: 'import', label: 'Import' },
               ] as const).map((opt) => {
-                const active = opt.id === 'import' ? importOpen : captureOption === opt.id;
+                const active = opt.id === 'import' ? !!saved.panel : captureOption === opt.id;
                 return (
                   <button
                     key={opt.id}
@@ -1532,9 +1384,8 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
       <BringInSheet open={libraryAddOpen} onOpenChange={setLibraryAddOpen} onImport={beginNewImport}
         onPickVendor={vendor => setLastVendor(vendor?.id ?? null, vendor?.name ?? null)} lastVendorName={lastVendorName ?? undefined}
         onNewTea={kind => { pendingCaptureAction.current = kind; handleNewCapture(); }} onNewTeaware={kind => { pendingCaptureAction.current = kind; handleNewCapture('teaware'); }}>
-        <LibraryImportsSection embedded imports={importAccountId === activeAccountId ? importDetails : []} busyImportId={busyLibraryImportId}
-          errorByImportId={libraryImportErrors} focusRequest={libraryDeleteFocusRequest} fallbackFocusRef={visibleSearchInputRef}
-          onOpen={(detail, trigger) => { setLibraryAddOpen(false); openSavedImport(detail, libraryAddTriggerRef.current ?? trigger); }} onDelete={deleteSavedImport} />
+        <LibraryImportsSection embedded {...saved.section} fallbackFocusRef={visibleSearchInputRef}
+          onOpen={(detail, trigger) => { setLibraryAddOpen(false); openSavedImport(detail, libraryAddTriggerRef.current ?? trigger); }} />
       </BringInSheet>
 
       {/* Share modal, global, unchanged */}
@@ -1552,17 +1403,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
         })()}
       </AnimatePresence>
       {mode === 'library' && tagsStep === '1' && <React.Suspense fallback={null}><LazyTeaTagList /></React.Suspense>}
-      {importOpen && (
-        <ImportPanel
-          key={importPanelVersion}
-          accountId={activeAccountId || 'guest'}
-          initialDetail={importDetail}
-          onDetailChange={rememberImportDetail}
-          onFinalized={handleFinalizedImport}
-          onClose={closeImport}
-          onNew={beginNewImport}
-        />
-      )}
+      {saved.panel}
     </div>
   );
 };

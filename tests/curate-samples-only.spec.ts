@@ -111,13 +111,15 @@ test.describe('Curate samples in Stock (phone)', () => {
     expect(sent[1].body.confirm).toBe('correct-token');
   });
 
-  test('Full page opens a legacy Loose Leaf tea in the Curate form, and Back returns to the samples', async ({ page }) => {
+  test('Full page opens a legacy Loose Leaf tea record over Stock, and Back returns to the samples', async ({ page }) => {
     await seed(page, { form: 'Loose Leaf' });
     const sheet = await openSheet(page);
     await sheet.getByRole('button', { name: /Full page/ }).click();
-    await expect(page.getByRole('button', { name: 'Back to samples' })).toBeVisible();
-    await expect(page.locator('input[value="Mountain Oolong"]')).toBeVisible();
-    await page.getByRole('button', { name: 'Back to samples' }).click();
-    await expect(page.getByTestId('samples-phone').getByRole('button', { name: 'Open Mountain Oolong' })).toBeVisible();
+    await expect(page).toHaveURL(/\/admin\/stock\?.*panel=curate/);
+    const record = page.getByRole('dialog', { name: 'Tea details' });
+    await expect(record).toContainText('Mountain Oolong');
+    await page.goBack();
+    await expect(record).toHaveCount(0);
+    await expect(sheet).toBeVisible();
   });
 });

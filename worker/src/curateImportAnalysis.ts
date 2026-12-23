@@ -428,10 +428,14 @@ function decodeItem(value: unknown, groupIndex: number, itemIndex: number): Impo
   };
 }
 
+/** Said when the record was read and holds no tea (a photo of a cabinet, 2026-12-08), which used to surface as "Invalid groups". */
+export const NO_TEAS_FOUND = 'No teas were found in this. Add a clearer photo, or paste or say the list.';
+
 export function decodeImportAnalysisProposal(value: unknown): ImportAnalysisProposal {
   const input = record(value, 'proposal');
   rejectUnknown(input, ['overview', 'language', 'annotations', 'groups'], 'proposal');
-  if (!Array.isArray(input.groups) || !input.groups.length || input.groups.length > 100) throw new Error('Invalid groups');
+  if (Array.isArray(input.groups) && !input.groups.length) throw new Error(NO_TEAS_FOUND);
+  if (!Array.isArray(input.groups) || input.groups.length > 100) throw new Error('Invalid groups');
   if (input.annotations != null && (!Array.isArray(input.annotations) || input.annotations.length > 500)) throw new Error('Invalid annotations');
   const annotationKinds = new Set<ImportAnalysisAnnotationKind>(['heading', 'note', 'fee', 'subtotal', 'total', 'ignored_duplicate']);
   const proposal = {
