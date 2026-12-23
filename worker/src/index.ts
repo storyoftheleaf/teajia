@@ -1,4 +1,5 @@
 import { keepRecordingOnProduct, setNotesUsed } from './teaNotes';
+import { WORDS_SORT_BATCH_SIZE } from '../../src/lib/yourWords';
 import { askYourWords, readYourWords, setHighlights, setPractical, sortNotes } from './yourWords';
 import { parseMarks } from '../../src/lib/wordMarks';
 import { closeWisdomEntryRequests, listingNeedsEntryRefusal, readWisdomEntryRequests, requestRewrite, requestWisdomEntry } from './wisdomEntryRequests';
@@ -21003,15 +21004,21 @@ const handlePracticalNote = yourWords(async (env, { accountId, userId }, body) =
   if (typeof body?.note_id !== 'string' || typeof body.practical !== 'boolean') return restError(400, 'Choose the note', 'validation_failed');
   return await setPractical(env, accountId, userId, body.note_id, body.practical) ? json({ ok: true }) : restError(404, 'Note not found', 'note_not_found');
 });
-const handleSortWords = yourWords(async (env, { accountId, userId }) => {
-  const sorted = await sortNotes(env, accountId, userId);
+const handleSortWords = yourWords(async (env, { accountId, userId }, body) => {
+  const ids = body?.note_ids;
+  if (!Array.isArray(ids) || !ids.length || ids.length > WORDS_SORT_BATCH_SIZE || ids.some(id => typeof id !== 'string' || !id.trim())) {
+    return restError(400, 'Choose unsorted notes to classify', 'validation_failed');
+  }
+  const sorted = await sortNotes(env, accountId, userId, ids);
   return sorted ? json(sorted) : restError(502, 'Could not sort the notes', 'provider_error');
 }, true);
 const handleAskWords = yourWords(async (env, { accountId, userId }, body) => {
   const question = typeof body?.question === 'string' ? body.question.trim().slice(0, 2000) : '';
-  const ask = body?.kind === 'ask' && question ? { kind: 'ask' as const, question }
-    : (body?.kind === 'best' || body?.kind === 'write') && typeof body.tea === 'string' ? { kind: body.kind as 'best' | 'write', tea: body.tea as string } : null;
-  if (!ask) return restError(400, 'Ask a question', 'validation_failed');
+  const tea = typeof body?.tea === 'string' ? body.tea : '';
+  if (!tea.trim()) return restError(400, 'Choose a tea to ask about', 'validation_failed');
+  const ask = body?.kind === 'ask' && question ? { kind: 'ask' as const, question, tea }
+    : body?.kind === 'best' || body?.kind === 'write' ? { kind: body.kind as 'best' | 'write', tea } : null;
+  if (!ask) return restError(400, 'Ask a question about the selected tea', 'validation_failed');
   const answer = await askYourWords(env, accountId, userId, ask);
   if (answer === 'no_words') return restError(404, 'There are no words to read yet', 'words_not_found');
   return answer ? json(answer) : restError(502, 'Could not read your words just now', 'provider_error');

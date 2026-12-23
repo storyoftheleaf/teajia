@@ -9,7 +9,7 @@ export const yourWordsApi = {
   read: (): Promise<{ teas: TeaWords[] }> => call('', 'GET'),
   highlight: (piece: string, marks: WordMark[]): Promise<{ marks: WordMark[] }> => call('/highlights', 'PUT', { piece, marks }),
   setPractical: (noteId: string, practical: boolean): Promise<{ ok: true }> => call('/practical', 'PUT', { note_id: noteId, practical }),
-  /** Sorts the notes nobody has sorted yet, a hundred at a time. */
-  sort: (): Promise<{ sorted: string[]; practical: string[] }> => call('/sort', 'POST'),
+  /** Classifies the explicitly requested unsorted notes. */
+  sort: (noteIds: string[]): Promise<{ sorted: string[]; practical: string[] }> => call('/sort', 'POST', { note_ids: noteIds }),
   ask: (ask: WordsAsk): Promise<WordsAnswer> => call('/ask', 'POST', ask),
 };
