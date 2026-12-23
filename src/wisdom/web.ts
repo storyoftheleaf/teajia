@@ -116,7 +116,7 @@ export function tiesOf(id: string, shop: Map<string, ShopTea>): TieGroup[] {
   const add = (kind: TieKind, list: WebNode[]) => { if (list.length) groups.push({ kind, nodes: list }); };
   if (prefix === 'tea') {
     const tea = WEB_TEAS.get(key);
-    if (!tea) return [];
+    if (!tea || !shop.has(key)) return [];
     const pages = tea.pages.filter(pageId => WEB_PAGES.has(pageId));
     const kindOfPage = (pageId: string) => WEB_PAGES.get(pageId)!.kind;
     add('sits-in', nodes(narrowest(pages.filter(pageId => PLACE_KINDS.has(kindOfPage(pageId))))));
