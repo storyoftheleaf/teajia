@@ -177,7 +177,7 @@ export function ShopTypeHead({ type, count, face, code, note: ownNote }: {
   return (
     <>
       <span ref={line} className="tea-ledger-head-line" aria-hidden="true" />
-      <div ref={head} data-held={held || undefined} className="tea-ledger-head flex items-baseline justify-between gap-4">
+      <div ref={head} data-held={held || undefined} className={`tea-ledger-head flex justify-between gap-4 ${face ? 'items-center' : 'items-baseline'}`}>
         <div className={`tea-ledger-head-words flex min-w-0 gap-3 ${face ? 'items-center' : 'items-baseline'}`}>
           {face}
           <h2 className="font-display text-ui-26 font-normal tracking-[0.02em] text-tea-text">{type}</h2>

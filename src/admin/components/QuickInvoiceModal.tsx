@@ -314,7 +314,8 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
   const [more, setMore] = useStepParam('invoice_more');
   // On a phone the invoice itself is a second page behind Review; a wide screen shows both.
   const [page, setPage] = useStepParam('invoice_page', prefill?.items?.length ? 'review' : 'teas');
-  const reviewing = page === 'review';
+  // A save that may not have landed is answered on the invoice, so a phone opens there.
+  const reviewing = page === 'review' || creationUnconfirmed;
   const fromTeas = (useLocation().state as { invoiceFromTeas?: boolean } | null)?.invoiceFromTeas === true;
   const stepBack = useAdminBack();
   const supplierCard = useSupplierCards();
@@ -889,7 +890,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
   const totalSaid = total === null ? null : formatCurrency(total, currency, rates);
   // Dollars or Rupiah in one tap (Adrian, 2026-12-18); the list's prices follow. The
   // other currencies stay under "Currency, shipping, notes".
-  const asRate = (usd: number) => formatCurrency(usd, currency, rates, { rate: true });
+  const asRate = (usd: number) => formatCurrency(usd, currency, rates, { rate: true }).replace(/^[A-Z]{3}\s/, '');
   const pickTeas = invoicePickTeas(eligibleSuggestions, supplierCard, asRate);
   const pickAmounts: PickAmounts = {
     on: amountOn,
@@ -902,7 +903,8 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
         ? mine.reduce<number | null>((sum, item) => { const line = lineTotalUsd(item, productById.get(tea.id)); return sum === null || line === null ? null : sum + line; }, 0)
         : !suggestion || suggestion.price === null ? null : invoiceAmountTotal(suggestion, suggestion.price, amount);
       if (usd === null) return null;
-      return currency === 'USD' ? fmtShopPrice(usd) : formatCurrency(usd, currency, rates);
+      // The currency is chosen above the list, so its code is not said on every row.
+      return currency === 'USD' ? fmtShopPrice(usd) : formatCurrency(usd, currency, rates).replace(/^[A-Z]{3}\s/, '');
     },
     whole: tea => {
       const product = productById.get(tea.id);

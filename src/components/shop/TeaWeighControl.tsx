@@ -171,7 +171,7 @@ export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart
           <span className="text-ui-12 text-tea-gold-lt">{addWord}</span>
         ) : stepsShown ? (
           <>
-            {onAddToCart && (picked ? <Check size={14} weight="bold" aria-hidden="true" className="self-center" /> : <span>Add</span>)}
+            {onAddToCart && (picked ? <Check size={14} weight="bold" aria-hidden="true" className="self-center" /> : <span>{priceText.length > 4 && current.price ? '+' : 'Add'}</span>)}
             <span data-testid="grid-price" className="num text-ui-12 font-medium tabular-nums text-tea-text">
               {priceText}
             </span>

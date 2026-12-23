@@ -93,7 +93,7 @@ const Row: React.FC<{ tea: PickTea; by: PickBy; amounts?: PickAmounts; toggle?: 
   const note = amounts?.note?.(tea);
   const vessel = tea.unit === 'pcs' ? teawareVesselFor({ name: tea.name }) : null;
   const mark = tea.unit !== 'pcs' ? undefined : tea.photo || !vessel ? <PickPhoto tea={tea} />
-    : <TeawareGlyph vessel={vessel} className="h-[30px] w-[36px] text-tea-text-sec" />;
+    : <TeawareGlyph vessel={vessel} className="h-8 w-9 text-tea-text-sec" />;
   return (
     <div className="tea-pick-row" data-testid="tea-pick-row" data-on={picked || undefined}>
       <TeaLedgerRow item={item} showType={by === 'seller' && tea.unit === 'g'} label={by === 'seller' && tea.unit === 'g' ? pickType(tea.type) : null} saved={false} kindless photoLook="leaf" photo={tea.leaf}

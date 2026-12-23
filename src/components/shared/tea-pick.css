@@ -37,6 +37,7 @@
 
 /* A piece of teaware shows itself in the tile. */
 .tea-pick-photo { display: grid; width: var(--pick-photo-h); height: var(--pick-photo-h); overflow: hidden; place-items: center; border-radius: var(--radius-base); background: var(--tea-elevated); font-size: var(--fs-ui-13); color: var(--tea-text-sec); }
+.tea-save-tile .tea-pick-photo:not(:has(img)) { background: none; font-family: var(--font-brush); font-size: var(--fs-ui-17); color: var(--tea-gold-lt); }
 .tea-pick-photo img { inline-size: 100%; block-size: 100%; object-fit: cover; }
 
 .tea-pick-amounts { display: grid; grid-template-columns: repeat(auto-fit, minmax(50px, 1fr)); gap: var(--space-1); margin: 0 calc(-1 * var(--space-4)); padding: var(--space-2) var(--space-4) var(--space-3); background: rgb(var(--tea-gold-rgb) / 0.06); }
