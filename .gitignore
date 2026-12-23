@@ -40,3 +40,4 @@ worker/wrangler.practice.toml
 __pycache__/
 outputs/
 todo/review/screens/
+.tea-cards/

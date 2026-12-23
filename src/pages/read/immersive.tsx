@@ -320,7 +320,7 @@ export const ShareButton: React.FC<{ variant: 'bar' | 'end' }> = ({ variant }) =
   // Read off the page once it is drawn, and held steady: the bar re-renders on every scroll tick.
   const [target, setTarget] = useState<ShareTarget | null>(null);
   useEffect(() => { setTarget({ card: readShareArticle(pathname, known), url: window.location.href }); }, [pathname, known]);
-  const { share, sheet } = useCardShare(target, { piece: true });
+  const { share, sheet } = useCardShare({ piece: true });
   const shareTrigger = React.useRef<HTMLButtonElement>(null);
   const press = () => share({ card: readShareArticle(pathname, known), url: window.location.href });
 
