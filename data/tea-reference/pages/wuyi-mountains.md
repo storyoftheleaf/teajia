@@ -5,6 +5,7 @@ kind: major_region
 label: Wuyi Mountains
 native_name: 武夷山
 parent: fujian
+photo: /photos/wisdom/wuyi-mountains.webp
 visibility: public
 source_ids:
 ---

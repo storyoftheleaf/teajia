@@ -171,6 +171,7 @@ export interface DraftReferencePage {
   classOf?: string;
   /** Place pages a type or named tea calls its home (front matter `made_in`). */
   madeIn?: string[];
+  photo?: string;
   sourceIds: readonly string[];
   sections: readonly { key: string; label: string; sourceIds: readonly string[]; unresolvedSourceIds?: readonly string[] }[];
 }
