@@ -4,8 +4,9 @@ import { Button } from '../../../../components/shared/Button';
 import type { Product } from '../../../types';
 import { isLow, isUnchecked } from '../phone/groupStock';
 import { StockCountBar, teasOnScreen } from './StockCount';
-import { inSavedOrder } from '../../../../components/shared/useDragReorder';
-import { moveSeller, savedSellerOrder, sellerDragProps, teaDropTarget } from './teaDrag';
+import { moveKey } from '../../../../components/shared/useDragReorder';
+import type { SupplierOrder } from '../supplierOrder';
+import { sellerDragProps, teaDropTarget } from './teaDrag';
 import { PointerMenu, type PointerMenuItem } from '../../../../components/shared/PointerMenu';
 import { ConfirmDialog } from '../../../../components/shared/ConfirmDialog';
 import { useCopyTeaLink } from '../teaLink';
@@ -58,6 +59,8 @@ export interface RoomActions {
   dropSupplier?: (group: RoomGroup, withTeas: boolean) => Promise<void>;
   /** A supplier's face photo, at the left edge of its rail line. */
   supplierPhoto?: (group: RoomGroup) => string | null | undefined;
+  /** The one order of suppliers, the same on every tab. */
+  supplierOrder?: SupplierOrder;
   /** On the way: each supplier says what is coming, opens its orders beside the list, and `rail` is what is open there. */
   way?: { line: (label: string) => { note: string } | null; openSupplier: (label: string) => void; rail: ReactNode } | null;
 }
@@ -203,7 +206,6 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
   // A supplier deleted (Adrian, 2026-12-19: "I might want to do that with some of the vendors";
   // 2026-12-20: its card goes too, "or potentially I can remove the T's as well").
   const [dropping, setDropping] = useState<RoomGroup | null>(null);
-  const [sellerOrder, setSellerOrder] = useState(savedSellerOrder);
   const [withTeas, setWithTeas] = useState(false);
   // "Everything else" is a step of its own: Back returns to the short view.
   const [fullParam, setFull] = useStepParam('details');
@@ -215,12 +217,14 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
   const full = open && (!!fullParam || actions?.tea?.id === arrivedFor);
   const active = room !== null && groups.some(group => group.key === room) ? room : null;
   const only = active && flag ? FLAG_TEST[flag] : null;
-  // Suppliers read biggest first, as on the phone and in the drawing; types and
-  // stages keep the order the list itself uses.
-  // Adrian can drag them into his own order, which stays (2026-12-20); the rest follow, biggest first.
-  // On the way keeps the list's own order, so the two read down together.
-  const listed = groupBy === 'vendor' && !actions?.way ? inSavedOrder([...groups].sort((a, b) => b.items.length - a.items.length || a.label.localeCompare(b.label)), group => group.key, sellerOrder) : groups;
-  const placeSeller = (dragged: string, target: string) => setSellerOrder(moveSeller(listed.map(group => group.key), dragged, target));
+  // Suppliers stand in one order on every tab, the Published one or his own; types
+  // and stages keep the order the list itself uses.
+  const order = groupBy === 'vendor' ? actions?.supplierOrder : undefined;
+  const listed = order ? order.sort(groups, group => group.key) : groups;
+  const placeSeller = (dragged: string, target: string) => {
+    const keys = listed.map(group => group.key);
+    order?.keep(moveKey(keys, dragged, Math.max(0, keys.indexOf(target))));
+  };
 
   const supplierMenu = groupBy === 'vendor' && actions ? (event: MouseEvent, group: RoomGroup) => {
     event.preventDefault();

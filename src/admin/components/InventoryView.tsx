@@ -16,6 +16,7 @@ import { StockDeskTop } from './inventory/stock/StockDeskTop';
 import { StockDraftsRow, StockListChips } from './inventory/stock/StockDraftsRow';
 import { StockSampleSheet } from './inventory/stock/StockSampleRail';
 import { notInStockHoldingsQuery } from './inventory/sampleHoldings';
+import { useSupplierOrder } from './inventory/supplierOrder';
 import { AssignSupplierButton, StockGroupFlags, StockGroupSwitch, StockPlaceSwitch, StockCorpusSwitch, readStockPlace, useStockRowEditing, ROOMS_MIN_WIDTH, colsBesideRail, yearUnderName, photoBesideName, useStockRooms, RoomShelfTools } from './inventory/stock/StockRowEditing';
 import { StockViewOptions } from './inventory/stock/StockViewOptions';
 import { UnknownSupplierSheet } from './inventory/stock/UnknownSupplierSheet';
@@ -744,7 +745,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   }, [samplesOnTable, localProducts, curateSampleHoldings.data, compassEntries, rates, showRejectedSamples, vendorFilter, inventoryCategory, archivedStep]);
   // Private · Shop · Published narrows the list to one place (?place=); samples narrow to one step (?step=).
   const sampleSteps = useSampleSteps(tableProducts, compassEntries, curateSampleHoldings.data, filterType === 'Samples' && !isMobile);
-  const way = useOnTheWay({ view: filterType === 'Way' ? 'way' : filterType === 'Samples' ? 'samples' : null, accountId: sampleAccountId, products: localProducts, entries: compassEntries, holdings: curateSampleHoldings.data, teaware: inventoryCategory === 'teaware', phone: isMobile, onOpenTea: p => setPanelProduct(p), say: (message, type) => showToast(message, type) });
+  const supplierOrder = useSupplierOrder(localProducts, inventoryCategory === 'teaware');
+  const way = useOnTheWay({ order: supplierOrder, view: filterType === 'Way' ? 'way' : filterType === 'Samples' ? 'samples' : null, accountId: sampleAccountId, products: localProducts, entries: compassEntries, holdings: curateSampleHoldings.data, teaware: inventoryCategory === 'teaware', phone: isMobile, onOpenTea: p => setPanelProduct(p), say: (message, type) => showToast(message, type) });
   const { placeProducts, writing, toWrite, writeMode } = useStockShown(way.on ? way.products : sampleSteps.shown, localProducts, stockPlace, inventoryCategory === 'tea' && searchParams.get('view') === 'write', canReviewDrafts && !isMobile);
 
   const {
@@ -798,7 +800,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   // On the way is always the sheet, whatever the other tabs show (Adrian, 2026-12-23).
   const cardLayout = stockLayout === 'cards' && !isEditMode && !draftMode && !way.on;
   const [phoneGroupBy, setPhoneGroupByState] = useState<PhoneGroupBy>(readPhoneGroupBy);
-  const rooms = useStockRooms(!isMobile && winWidth >= ROOMS_MIN_WIDTH && !isEditMode, groupedProducts, processedProducts.length, inventoryCategory === 'teaware' ? 'All wares' : 'All teas', inventoryGroupBy || 'vendor', setInventoryGroupBy, { rename: p => renameSupplier(p), details: p => stableOpenSupplier(p), assign: items => setUnknownSupplierProducts(items), open: p => stableOpenPanel(p), recount: (p, from) => stableStockRecount(p, from), photo: p => rowEditing.editorExtras(p).onPhoto(p), taste: p => rowEditing.editorExtras(p).onTaste(p), writing: canReviewDrafts ? writing : undefined, counted: (id, after, unit) => handleMovementRecorded(id, after, unit), moveTea: (id, key) => { void moveTea(id, key); }, tea: panelProduct && (localProducts.find(p => p.id === panelProduct.id) ?? panelProduct), closeTea: () => setPanelProduct(null), share: () => setShareToNetworkOpen(true), write: (id, field, value) => handleProductUpdate(id, field, value, { throwOnError: true }), supplierCode: g => supplierCodeOf(g.label, g.items, supplierCard), supplierPhoto: g => supplierPhotoOf(g.label, g.items, supplierCard), dropSupplier: async (g, withTeas) => { try { if (withTeas) { for (const p of g.items) await api.products.delete(p.id); setLocalProducts(prev => prev.filter(p => !g.items.some(item => item.id === p.id))); } const card = supplierCard(g.label, g.items.find(p => p.vendorId)?.vendorId); if (card) await api.customers.delete(card.id); showToast(`${g.label} deleted`, 'success'); } catch (err: any) { showToast(`Delete failed: ${err.message}`, 'error'); } }, remove: p => { setDeleteTarget({ id: p.id, name: p.givenName || p.productName }); setDeleteInput(''); }, sale: p => { setSaleTeaId(p.id); setInvoiceFromInventoryOpen(true); }, way: way.on ? way : null });
+  const rooms = useStockRooms(!isMobile && winWidth >= ROOMS_MIN_WIDTH && !isEditMode, groupedProducts, processedProducts.length, inventoryCategory === 'teaware' ? 'All wares' : 'All teas', inventoryGroupBy || 'vendor', setInventoryGroupBy, { supplierOrder, rename: p => renameSupplier(p), details: p => stableOpenSupplier(p), assign: items => setUnknownSupplierProducts(items), open: p => stableOpenPanel(p), recount: (p, from) => stableStockRecount(p, from), photo: p => rowEditing.editorExtras(p).onPhoto(p), taste: p => rowEditing.editorExtras(p).onTaste(p), writing: canReviewDrafts ? writing : undefined, counted: (id, after, unit) => handleMovementRecorded(id, after, unit), moveTea: (id, key) => { void moveTea(id, key); }, tea: panelProduct && (localProducts.find(p => p.id === panelProduct.id) ?? panelProduct), closeTea: () => setPanelProduct(null), share: () => setShareToNetworkOpen(true), write: (id, field, value) => handleProductUpdate(id, field, value, { throwOnError: true }), supplierCode: g => supplierCodeOf(g.label, g.items, supplierCard), supplierPhoto: g => supplierPhotoOf(g.label, g.items, supplierCard), dropSupplier: async (g, withTeas) => { try { if (withTeas) { for (const p of g.items) await api.products.delete(p.id); setLocalProducts(prev => prev.filter(p => !g.items.some(item => item.id === p.id))); } const card = supplierCard(g.label, g.items.find(p => p.vendorId)?.vendorId); if (card) await api.customers.delete(card.id); showToast(`${g.label} deleted`, 'success'); } catch (err: any) { showToast(`Delete failed: ${err.message}`, 'error'); } }, remove: p => { setDeleteTarget({ id: p.id, name: p.givenName || p.productName }); setDeleteInput(''); }, sale: p => { setSaleTeaId(p.id); setInvoiceFromInventoryOpen(true); }, way: way.on ? way : null });
   // A laptop's Stock opens with every supplier folded to one line (useStockGroupFolds).
   const [collapsedGroups, toggleCollapsedGroup, setFolds] = useStockGroupFolds(searchParams, setSearchParams, {
     foldsByDefault: !isMobile && !way.on && (inventoryGroupBy || 'vendor') === 'vendor', searching: !!searchQuery?.trim() || writeMode, groups: groupedProducts,
@@ -866,12 +868,10 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
       }
       return ordered;
     }
-    // A sample's Stock column holds its quote, and its Retail column what a gram costs.
-    if (filterType === 'Samples') {
-      return visibleCols.map((c) => c.key === 'stockGrams' ? { ...c, label: 'Quote' } : c.key === 'pricePerGramUSD' ? { ...c, label: 'Cost/g' } : c);
-    }
     // Private teas are never sold, so a Retail column says nothing there (Adrian, 2026-12-18).
-    const placeCols = stockPlace === 'private' ? visibleCols.filter(c => c.key !== 'pricePerGramUSD') : visibleCols;
+    // A sample's Stock column holds its quote, and its Retail column what a gram costs; the columns stand as on every other tab.
+    const placeCols = filterType === 'Samples' ? visibleCols.map((c) => c.key === 'stockGrams' ? { ...c, label: 'Quote' } : c.key === 'pricePerGramUSD' ? { ...c, label: 'Cost/g' } : c)
+      : stockPlace === 'private' ? visibleCols.filter(c => c.key !== 'pricePerGramUSD') : visibleCols;
     return photoBesideName(yearUnderName(rooms.rail ? colsBesideRail(placeCols, winWidth, (inventoryGroupBy || 'vendor') === 'vendor') : placeCols, isEditMode), !isMobile && !isEditMode);
   }, [way.on, besideWay, isMobile, splitView, splitViewCols, visibleCols, unifiedLayout, inventoryCategory, filterType, rooms.rail !== null, winWidth, inventoryGroupBy, isEditMode, stockPlace]);
   const renderSplitCols = useMemo(() => filterType === 'Samples'
@@ -2357,6 +2357,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
             cards={cardLayout ? (teas, open) => <StockCardGrid items={teas} {...stockCards} onOpen={tea => (isCurateRow(tea.id) ? stableOpenPanel(tea) : open(tea))} bySupplier={phoneGroupBy === 'vendor'} /> : undefined}
             samples={filterType === 'Samples'}
             groupBy={phoneGroupBy}
+            supplierOrder={supplierOrder}
             priceMode={priceMode}
             searchActive={searchQuery.trim().length > 0}
             selectedIds={selectedIds}
@@ -2385,6 +2386,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
             <CurateSamplesView
               search={searchQuery}
               groupBy={phoneGroupBy}
+              supplierOrder={supplierOrder}
               embedded
               rowsOnly
               products={processedProducts}

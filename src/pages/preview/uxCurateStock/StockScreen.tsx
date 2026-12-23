@@ -11,6 +11,7 @@ import type { Product } from '../../../admin/types';
 import { StockBrowseBar } from '../../../admin/components/inventory/stock/StockBrowseBar';
 import { StockViewOptions } from '../../../admin/components/inventory/stock/StockViewOptions';
 import { StockCountBar } from '../../../admin/components/inventory/stock/StockCount';
+import { useSupplierOrder } from '../../../admin/components/inventory/supplierOrder';
 import { PhoneTeaTools } from '../../../admin/components/inventory/stock/PhoneTeaTools';
 import { PhoneGroupSwitch, PhoneStockList, type PhoneSortKey } from '../../../admin/components/inventory/phone/PhoneStockList';
 import type { PhoneGroupBy } from '../../../admin/components/inventory/phone/groupStock';
@@ -64,6 +65,7 @@ export function StockScreen({ version }: { version: 'now' | '1' | '2' }) {
   const [priceMode, setPriceMode] = useState<'retail' | 'cost'>('retail');
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
   const steps = version !== 'now';
+  const supplierOrder = useSupplierOrder(useMemo(() => teas.map(tea => tea.product), [teas]), false);
 
   // Today the View sheet is the page's own state; in the versions it is a step.
   const [ownView, setOwnView] = useState(false);
@@ -128,6 +130,7 @@ export function StockScreen({ version }: { version: 'now' | '1' | '2' }) {
           products={shown}
           emptyText={query ? `Nothing in stock matches "${query}".` : 'Nothing on the shelf yet.'}
           groupBy={groupBy}
+          supplierOrder={supplierOrder}
           priceMode={priceMode}
           searchActive={!!query}
           selectedIds={selected}

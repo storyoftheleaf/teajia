@@ -5,6 +5,7 @@ import { api } from '../../../../lib/api';
 import { fmtNum } from '../../../../utils/formatNumber';
 import { getThemeTextColor } from '../../../themeUtils';
 import { TASTING_TAXONOMY } from '../../../../data/tastingTaxonomy';
+import type { SupplierOrder } from '../supplierOrder';
 import { TapField } from './PhoneTeaSheet';
 import { SampleDecideRow, type SampleRowWrites } from './SampleDecide';
 import { BuyingEntry } from '../../../../components/shared/BuyingEntry';
@@ -42,6 +43,8 @@ export interface PhoneSamplesListProps {
   holdings: SampleHolding[];
   /** The Stock page's Supplier / Kind / Stage switch. Samples have no stage, so Stage groups by supplier. */
   groupBy?: 'vendor' | 'type' | 'stage' | 'none';
+  /** The one order of suppliers across Stock; without it the biggest come first. */
+  supplierOrder?: SupplierOrder;
   /** Inside the Stock list: no header of its own, Stock's columns, and Stock's sort. */
   rowsOnly?: boolean;
   sortKey?: string | null;
@@ -57,13 +60,13 @@ export interface PhoneSamplesListProps {
   onOpenSupplier?: (vendorId: string | null, name: string) => void;
 }
 
-type SampleSort = 'name' | 'year' | 'grams' | 'quote' | 'perGram';
+type SampleSort = 'name' | 'type' | 'year' | 'grams' | 'quote' | 'perGram';
 
-export const PhoneSamplesList: React.FC<PhoneSamplesListProps> = ({ holdings, groupBy = 'vendor', rowsOnly = false, sortKey = null, sortDir = 'asc', onEditTea, onOrder, onChanged, writesFor, onOpenHolding, onOpenSupplier }) => {
+export const PhoneSamplesList: React.FC<PhoneSamplesListProps> = ({ holdings, groupBy = 'vendor', supplierOrder, rowsOnly = false, sortKey = null, sortDir = 'asc', onEditTea, onOrder, onChanged, writesFor, onOpenHolding, onOpenSupplier }) => {
   const [ownSort, setSort] = useState<{ key: SampleSort; dir: 'asc' | 'desc' }>({ key: 'name', dir: 'asc' });
   // In the Stock list the column headings above sort these rows too.
   const sort: { key: SampleSort; dir: 'asc' | 'desc' } = rowsOnly
-    ? { key: sortKey === 'year' ? 'year' : sortKey === 'stockGrams' ? 'quote' : sortKey === 'costPerGramUSD' ? 'perGram' : 'name', dir: sortDir }
+    ? { key: sortKey === 'year' ? 'year' : sortKey === 'type' ? 'type' : sortKey === 'stockGrams' ? 'quote' : sortKey === 'costPerGramUSD' ? 'perGram' : 'name', dir: sortDir }
     : ownSort;
   const cols = rowsOnly ? 'grid grid-cols-[minmax(0,1fr)_34px_40px_36px] gap-x-2.5 items-stretch' : COLS;
   const onSort = (key: SampleSort) => setSort(prev => ({ key, dir: prev.key === key && prev.dir === 'asc' ? 'desc' : 'asc' }));
@@ -89,10 +92,11 @@ export const PhoneSamplesList: React.FC<PhoneSamplesListProps> = ({ holdings, gr
       if (!byVendor.has(key)) byVendor.set(key, { label, rows: [] });
       byVendor.get(key)!.rows.push(h);
     }
-    return [...byVendor.entries()]
+    const listed = [...byVendor.entries()]
       .map(([key, g]) => ({ key, ...g, rows: g.rows.sort((a, b) => {
         const d = sort.dir === 'asc' ? 1 : -1;
         if (sort.key === 'year') return d * (Number(a.entry.year || 0) - Number(b.entry.year || 0)) || teaName(a).localeCompare(teaName(b));
+        if (sort.key === 'type') return Number(!a.entry.type) - Number(!b.entry.type) || d * String(a.entry.type ?? '').localeCompare(String(b.entry.type ?? '')) || teaName(a).localeCompare(teaName(b));
         if (sort.key === 'grams') return d * (Number(a.sample_grams ?? -1) - Number(b.sample_grams ?? -1)) || teaName(a).localeCompare(teaName(b));
         if (sort.key === 'quote') return d * (Number(a.entry.price_amount ?? -1) - Number(b.entry.price_amount ?? -1)) || teaName(a).localeCompare(teaName(b));
         if (sort.key === 'perGram') {
@@ -102,7 +106,8 @@ export const PhoneSamplesList: React.FC<PhoneSamplesListProps> = ({ holdings, gr
         return d * teaName(a).localeCompare(teaName(b));
       }) }))
       .sort((a, b) => b.rows.length - a.rows.length || a.label.localeCompare(b.label));
-  }, [shown, groupBy, sort, rates]); // eslint-disable-line react-hooks/exhaustive-deps
+    return supplierOrder && groupBy === 'vendor' ? supplierOrder.sort(listed, group => group.label) : listed;
+  }, [shown, groupBy, sort, rates, supplierOrder]); // eslint-disable-line react-hooks/exhaustive-deps
   const expandAll = holdings.length <= 25;
   const focused = focusedId ? holdings.find(h => h.entry.id === focusedId) ?? null : null;
 

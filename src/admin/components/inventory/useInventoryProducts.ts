@@ -182,15 +182,17 @@ export function useInventoryProducts({
         const aVal = a[key];
         const bVal = b[key];
         if (aVal === bVal) continue;
-        if (aVal == null) return 1;
-        if (bVal == null) return -1;
+        // Nothing written goes last, whichever way the column runs.
+        if (aVal == null || aVal === '') return 1;
+        if (bVal == null || bVal === '') return -1;
         const comparison = typeof aVal === 'number' && typeof bVal === 'number'
           ? aVal - bVal
           : String(aVal).localeCompare(String(bVal));
         const dir = sort.direction === 'asc' ? comparison : -comparison;
         if (dir !== 0) return dir;
       }
-      return 0;
+      // Equal teas read by name on every tab, wherever they were read from.
+      return Number(!a.productName) - Number(!b.productName) || (a.productName ?? '').localeCompare(b.productName ?? '');
     });
 
     // Edit mode freeze: pin the visible order so an inline rename / value edit
