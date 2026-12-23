@@ -15,7 +15,6 @@ interface DraftsViewProps {
   isError?: boolean;
   error?: Error | null;
   onDraftCreated: () => void;
-  onImportClick: () => void;
   onAddClick: () => void;
   showTeaReading?: boolean;
   rates?: any;
@@ -52,7 +51,7 @@ function isReadyToApprove(p: Product): boolean {
 }
 
 export const DraftsView: React.FC<DraftsViewProps> = ({
-  products, isLoading, isError, error, onDraftCreated, onImportClick, onAddClick, showTeaReading,
+  products, isLoading, isError, error, onDraftCreated, onAddClick, showTeaReading,
 }) => {
   const navigate = useNavigate();
   const [filter, setFilter] = useState<FilterMode>('all');
@@ -161,7 +160,6 @@ export const DraftsView: React.FC<DraftsViewProps> = ({
             isLoading={isLoading}
             isError={isError}
             error={error}
-            onImportClick={onImportClick}
             onAddClick={onAddClick}
             onRefresh={onDraftCreated}
           />

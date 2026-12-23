@@ -135,8 +135,6 @@ export function useInventoryProducts({
     } else if (filterType === 'Drafts') {
       result = result.filter(p => p.status === 'Draft' && (!draftTriage
         || isInventoryDraftReady(p, incomingByProductId[p.id]) === (draftTriage === 'ready')));
-    } else if (filterType === 'Pending') {
-      result = result.filter(p => p.lore && !p.showWisdom);
     } else if (filterType === 'Unverified') {
       result = result.filter(p => !p.stockVerifiedAt);
     } else if (filterType === 'Unpublished') {
@@ -272,11 +270,6 @@ export function useInventoryProducts({
     return list.sort((a, b) => Number(a.key === 'Unknown') - Number(b.key === 'Unknown'));
   }, [processedProducts, inventoryGroupBy, incomingByProductId, filterType]);
 
-  const pendingCount = useMemo(
-    () => localProducts.filter(p => p.lore && !p.showWisdom).length,
-    [localProducts]
-  );
-
   const verificationStats = useMemo(() => {
     const categoryProducts = inventoryCategory === 'teaware'
       ? localProducts.filter(p => p.type === 'Teaware')
@@ -293,7 +286,6 @@ export function useInventoryProducts({
     visibleCols,
     productIndexMap,
     groupedProducts,
-    pendingCount,
     verificationStats,
   };
 }

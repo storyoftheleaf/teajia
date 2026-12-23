@@ -39,7 +39,7 @@ export function StockGroupSwitch({ value, onChange, placement }: { value: string
 }
 
 const STOCK_PLACES = [
-  { value: 'private', label: 'Private' },
+  { value: 'private', label: 'Tea chest' }, // the private teas (Adrian, 2026-12-23)
   { value: 'shop', label: 'Shop' },
   { value: 'published', label: 'Published' },
 ] as const;
@@ -56,7 +56,7 @@ export function inStockPlace(product: Product, place: StockPlaceFilter | null): 
   return !place || teaPlace(product) === place;
 }
 
-/** Private · Shop · Published, three words that narrow Stock to one place
+/** Tea chest · Shop · Published, three words that narrow Stock to one place
  *  (Adrian, 2026-12-17: "only show stock in store vs personal"). Choosing the
  *  open one again shows every tea. The 'path' placement is the far left of
  *  Stock's top row (2026-12-19), with Samples first: it opens Curate's Library
@@ -106,8 +106,8 @@ export function StockPlaceSwitch({ placement, products, allLabel = 'All teas', s
   return <div role="group" aria-label="Show teas in" className="stock-group-switch stock-group-switch-line" data-testid="stock-place-switch-line">{words}</div>;
 }
 
-/** Tea | Wares at the head of the supplier list (Adrian, 2026-12-19): each side
- *  has its own suppliers, so the switch sits with them. */
+/** Tea | Wares over the supplier list, level with the tabs (Adrian, 2026-12-23):
+ *  each side has its own suppliers, so the switch sits with them. */
 export function StockCorpusSwitch({ value, onChange }: { value: 'tea' | 'teaware'; onChange: (value: 'tea' | 'teaware') => void }) {
   return <div role="group" aria-label="Tea or wares" className="stock-group-switch stock-group-switch-rail" data-testid="stock-corpus-switch">
     {([['tea', 'Tea'], ['teaware', 'Wares']] as const).map(([key, label]) => <Button key={key} variant="plain" type="button" aria-pressed={value === key} onClick={() => onChange(key)}>{label}</Button>)}

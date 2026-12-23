@@ -27,7 +27,8 @@ test('inventory purpose labels fit at tablet and desktop widths', async ({ page 
   await page.goto('/admin/stock');
 
   const row = page.getByTestId('stock-path-words');
-  const personal = row.getByRole('button', { name: 'Private', exact: true });
+  // The private place is the Tea chest (Adrian, 2026-12-23).
+  const personal = row.getByRole('button', { name: /^Tea chest( \d+)?$/ });
   await personal.click();
   await expect(personal).toHaveAttribute('aria-pressed', 'true');
   for (const width of [768, 1440]) {
@@ -42,7 +43,7 @@ test('inventory purpose labels fit at tablet and desktop widths', async ({ page 
     await page.evaluate(() => document.fonts.ready);
     await expect.poll(
       () => personal.evaluate(element => element.scrollWidth - element.clientWidth),
-      { message: `Private fits its box at ${width}px`, timeout: 5_000 },
+      { message: `Tea chest fits its box at ${width}px`, timeout: 5_000 },
     ).toBeLessThanOrEqual(0);
     await page.screenshot({ path: testInfo.outputPath(`inventory-purpose-${width}.png`), fullPage: false });
   }

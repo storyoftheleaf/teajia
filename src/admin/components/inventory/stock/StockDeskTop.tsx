@@ -1,51 +1,49 @@
 import '../../../../styles/manage-rooms.css';
-import { useState, type ReactNode, type RefObject } from 'react';
-import { MoreHorizontal, Plus, Receipt, Search } from 'lucide-react';
-import { AnchoredMenu } from '../../../../components/shared/AnchoredMenu';
+import type { ReactNode, RefObject } from 'react';
+import { Plus, Receipt, Search, SlidersHorizontal } from 'lucide-react';
 
 type Props = {
   search: { value: string; onChange: (value: string) => void; label: string; inputRef?: RefObject<HTMLInputElement | null>; extra?: ReactNode };
   onAdd: () => void;
   onSale: () => void;
-  more: { open: boolean; onOpenChange: (open: boolean) => void; items: ReactNode };
+  /** Opens View options: order, prices, columns, currency and the few tools. */
+  onView: () => void;
+  /** Things for the whole of Stock, before Quick sale (Notes, Sheet or Cards). */
+  tools?: ReactNode;
+  /** Sits over the side bar, level with the tabs (Tea or Wares). */
+  corner?: ReactNode;
   /** The folder tabs, on the list's top edge. */
   tabs: ReactNode;
-  /** Filter chips at the tab row's end. The tabs do the work of Back and
-   *  Forward here, so the row carries no arrows (Adrian, 2026-12-23); the
-   *  browser's own back and forward still walk tabs and panels. */
+  /** Filter chips at the tab row's end. */
   trail?: ReactNode;
 };
 
-/** Stock's desktop top row beside the supplier list (Adrian, 2026-12-20): over
- *  the side bar, Add, Search, Quick sale and More as icons; over the list, its
- *  folder tabs. The left cell is exactly the side bar's width, so the first tab
- *  starts where the list does. Add comes first and Search is a button that
- *  opens into a typing field (Adrian, 2026-12-22); it stays open while it
- *  holds words. */
-export function StockDeskTop({ search, onAdd, onSale, more, tabs, trail }: Props) {
-  const [typing, setTyping] = useState(false);
-  const open = typing || search.value !== '';
-  return <div className="stock-desk-top" data-testid="inventory-primary-row" data-inventory-header-row>
-    <div className="stock-desk-tools">
+/** Stock's desktop top (Adrian, 2026-12-23). One bar over everything holds what
+ *  is for the whole of Stock: Add, Search, then Notes, Sheet or Cards, Quick
+ *  sale and View options. Under it the side bar's Tea or Wares sits level with
+ *  the folder tabs, and each tab's own choices sit under the tabs. No menu
+ *  hides anything. The tabs do the work of Back and Forward, so there are no
+ *  arrows; the browser's own back and forward still walk tabs and panels. */
+export function StockDeskTop({ search, onAdd, onSale, onView, tools, corner, tabs, trail }: Props) {
+  return <div className="stock-desk" data-testid="inventory-primary-row" data-inventory-header-row>
+    <div className="stock-desk-bar">
       <button type="button" onClick={onAdd} aria-label="Add new tea" title="Add" className="stock-desk-icon stock-desk-add"><Plus size={16} aria-hidden="true" /></button>
-      {open
-        ? <label className="stock-desk-search">
-          <Search size={14} aria-hidden="true" />
-          <input ref={search.inputRef} autoFocus={typing} value={search.value} onChange={event => search.onChange(event.target.value)}
-            onFocus={() => setTyping(true)} onBlur={() => setTyping(false)}
-            onKeyDown={event => { if (event.key === 'Escape') event.currentTarget.blur(); }}
-            aria-label={search.label} placeholder="Search" />
-          {search.extra}
-        </label>
-        : <button type="button" onClick={() => setTyping(true)} aria-label="Search inventory" title="Search" className="stock-desk-icon"><Search size={16} aria-hidden="true" /></button>}
+      <label className="stock-desk-search">
+        <Search size={14} aria-hidden="true" />
+        <input ref={search.inputRef} value={search.value} onChange={event => search.onChange(event.target.value)}
+          onKeyDown={event => { if (event.key === 'Escape') event.currentTarget.blur(); }}
+          aria-label={search.label} placeholder="Search teas and sellers" />
+        {search.extra}
+      </label>
       <span className="stock-desk-gap" aria-hidden="true" />
+      {tools}
       <button type="button" data-testid="stock-quick-sale" onClick={onSale} aria-label="Quick sale" title="Quick sale" className="stock-desk-icon"><Receipt size={16} aria-hidden="true" /></button>
-      <AnchoredMenu align="left" width={208} open={more.open} onOpenChange={more.onOpenChange}
-        trigger={props => <button {...props} aria-label="Open inventory actions" title="More" className="stock-desk-icon"><MoreHorizontal size={16} aria-hidden="true" /></button>}>
-        {() => <div className="flex flex-col py-1">{more.items}</div>}
-      </AnchoredMenu>
+      <button type="button" onClick={onView} aria-label="View options" title="View options" aria-haspopup="dialog" className="stock-desk-icon"><SlidersHorizontal size={16} aria-hidden="true" /></button>
     </div>
-    {tabs}
-    <div className="stock-desk-trail">{trail}</div>
+    <div className="stock-desk-top">
+      <div className="stock-desk-tools">{corner}</div>
+      {tabs}
+      <div className="stock-desk-trail">{trail}</div>
+    </div>
   </div>;
 }

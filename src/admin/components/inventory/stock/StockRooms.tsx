@@ -3,7 +3,6 @@ import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
 import { Button } from '../../../../components/shared/Button';
 import type { Product } from '../../../types';
 import { isLow, isUnchecked } from '../phone/groupStock';
-import { StockCorpusSwitch } from './StockRowEditing';
 import { StockCountBar, teasOnScreen } from './StockCount';
 import { inSavedOrder } from '../../../../components/shared/useDragReorder';
 import { moveSeller, savedSellerOrder, sellerDragProps, teaDropTarget } from './teaDrag';
@@ -17,7 +16,7 @@ import { curateIdOfRow, isCurateRow } from '../sampleRows';
 import type { TeaPageSection } from './TeaPage';
 import { useStepParam } from '../../../../hooks/useStepParam';
 import { ThumbImage } from '../../../../components/shared/ThumbImage';
-import { Layers, Leaf, UserRound } from 'lucide-react';
+import { Leaf, UserRound } from 'lucide-react';
 import { STOCK_GROUP_SWITCH } from '../config';
 
 // Stock as rooms (Adrian, 2026-11-25): on a laptop the groups stand in a room of
@@ -59,8 +58,6 @@ export interface RoomActions {
   dropSupplier?: (group: RoomGroup, withTeas: boolean) => Promise<void>;
   /** A supplier's face photo, at the left edge of its rail line. */
   supplierPhoto?: (group: RoomGroup) => string | null | undefined;
-  /** Tea or Wares, switched at the head of the list (each has its own suppliers). */
-  corpus?: { value: 'tea' | 'teaware'; onChange: (value: 'tea' | 'teaware') => void };
   /** On the way: each supplier says what is coming, opens its orders beside the list, and `rail` is what is open there. */
   way?: { line: (label: string) => { note: string; amount: string } | null; openSupplier: (label: string) => void; rail: ReactNode } | null;
 }
@@ -140,10 +137,10 @@ type Menu = { x: number; y: number; label: string; items: readonly PointerMenuIt
 /** How the list is arranged, as three small icons where "All teas" stood (Adrian, 2026-12-19:
  *  "a little toggle ... the icon bar to arrange by type, which looks like a leaf"). The options
  *  are the page's own STOCK_GROUP_SWITCH; only the icons are added here. */
-const ARRANGE_ICON = { vendor: UserRound, type: Leaf, stage: Layers } as const;
+const ARRANGE_ICON = { vendor: UserRound, type: Leaf } as const;
 
 /** The left room: every group by name, with its count and what needs attention. */
-export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, allLabel, groupBy, onGroupBy, onMenu, onCount, onMoveTea, onPlace, codeOf, photoOf, corpus, way }: {
+export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, allLabel, groupBy, onGroupBy, onMenu, onCount, onMoveTea, onPlace, codeOf, photoOf, way }: {
   groups: readonly RoomGroup[]; value: string | null; flag: Flag | null; total: number; allLabel: string;
   onChange: (key: string | null) => void; onFlag: (key: string, flag: Flag) => void;
   groupBy: string; onGroupBy?: (value: string) => void; onMenu?: (event: MouseEvent, group: RoomGroup) => void; onCount?: () => void;
@@ -152,7 +149,6 @@ export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, a
   onPlace?: (dragged: string, target: string) => void;
   codeOf?: (group: RoomGroup) => string | null | undefined;
   photoOf?: (group: RoomGroup) => string | null | undefined;
-  corpus?: RoomActions['corpus'];
   way?: RoomActions['way'];
 }) {
   // Side bar 5 (Adrian, 2026-12-19): each supplier's small face, name and what is
@@ -162,11 +158,9 @@ export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, a
   const wares = groups.length > 0 && groups.every(group => group.items.every(product => product.type === 'Teaware'));
   const shelfText = (n: number) => `${Math.round(n).toLocaleString('en-US')}${wares ? '' : ' g'}`;
   const biggest = faces ? Math.max(1, ...groups.map(group => onShelf(group.items))) : 1;
-  // The path (Samples, Private, Shop, Published) sits in the top row and
-  // grouping lives in View (Adrian, 2026-12-19: "I wanna be getting into the
-  // supplier sooner"), so the list starts with Tea | Wares and the suppliers.
+  // The tabs sit in the top row and Tea | Wares stands level with them, above
+  // this rail (Adrian, 2026-12-23), so the list starts with the suppliers.
   return <nav aria-label="Groups" data-testid="stock-rooms-rail" className="stock-rooms-rail custom-scrollbar">
-    {corpus ? <StockCorpusSwitch value={corpus.value} onChange={corpus.onChange} /> : null}
     {onGroupBy ? <div role="group" aria-label="Arrange by" className="stock-room-arrange" data-testid="stock-room-arrange">
       {STOCK_GROUP_SWITCH.map(({ value: by, label }) => { const Icon = ARRANGE_ICON[by]; return <Button key={by} variant="plain" type="button" aria-pressed={groupBy === by} aria-label={`By ${label.toLowerCase()}`} title={`By ${label.toLowerCase()}`}
         onClick={() => { onChange(null); if (groupBy !== by) onGroupBy(by); }}><Icon size={16} aria-hidden="true" /></Button>; })}
@@ -315,6 +309,6 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
       onChange={key => { setRoom(key); setFlag(null); setCount(null); }}
       onCount={actions?.counted && !actions.way ? () => setCount({ ids: countOrder(), from: 0 }) : undefined}
       onFlag={(key, kind) => { setFlag(active === key && flag === kind ? null : kind); setRoom(key); setCount(null); }}
-      groupBy={groupBy} onGroupBy={onGroupBy} onMenu={supplierMenu} onMoveTea={actions?.way ? undefined : actions?.moveTea} codeOf={actions?.supplierCode} photoOf={actions?.supplierPhoto} corpus={actions?.corpus} />,
+      groupBy={groupBy} onGroupBy={onGroupBy} onMenu={supplierMenu} onMoveTea={actions?.way ? undefined : actions?.moveTea} codeOf={actions?.supplierCode} photoOf={actions?.supplierPhoto} />,
   };
 }

@@ -1,4 +1,4 @@
-import { AlertOctagon, AlertTriangle, Loader2, RefreshCw, Sparkles, Trash2, X } from 'lucide-react';
+import { AlertOctagon, AlertTriangle, Loader2, RefreshCw, Trash2, X } from 'lucide-react';
 
 type VerificationStats = {
   total: number;
@@ -7,10 +7,6 @@ type VerificationStats = {
 };
 
 type InventoryConfirmationsProps = {
-  showEnrichConfirm: boolean;
-  onCloseEnrichConfirm: () => void;
-  onConfirmEnrich: () => void;
-  isEnriching: boolean;
   showVerificationResetConfirm: boolean;
   onCloseVerificationResetConfirm: () => void;
   onConfirmVerificationReset: () => void;
@@ -35,10 +31,6 @@ type InventoryConfirmationsProps = {
 };
 
 export function InventoryConfirmations({
-  showEnrichConfirm,
-  onCloseEnrichConfirm,
-  onConfirmEnrich,
-  isEnriching,
   showVerificationResetConfirm,
   onCloseVerificationResetConfirm,
   onConfirmVerificationReset,
@@ -61,34 +53,6 @@ export function InventoryConfirmations({
 }: InventoryConfirmationsProps) {
   return (
     <>
-      {showEnrichConfirm && (
-        <div className="fixed inset-0 z-modal flex items-center justify-center bg-tea-bg/90 backdrop-blur-sm p-4 animate-in fade-in duration-200" role="presentation">
-          <div className="bg-tea-bg border border-tea-border rounded-xl max-w-sm w-full p-6 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="enrich-confirm-title">
-            <div className="flex items-start gap-3">
-              <div className="p-2 rounded-xl border border-tea-border text-tea-gold bg-tea-accent-sub">
-                <Sparkles size={18} />
-              </div>
-              <div>
-                <h3 id="enrich-confirm-title" className="text-lg font-serif text-tea-text">Generate missing wisdom?</h3>
-                <p className="mt-2 text-sm text-tea-text-sec">
-                  This will generate draft wisdom for teas with no existing lore. You will still review it before publishing.
-                </p>
-              </div>
-            </div>
-            <div className="flex justify-between items-center gap-3 pt-6">
-              <button onClick={onCloseEnrichConfirm} className="px-1 py-2 text-tea-text-sec hover:text-tea-text transition-colors text-xs uppercase tracking-[0.2em]">Cancel</button>
-              <button
-                onClick={onConfirmEnrich}
-                disabled={isEnriching}
-                className="btn-primary"
-              >
-                {isEnriching ? 'Generating...' : 'Generate'}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
       {showVerificationResetConfirm && (
         <div className="fixed inset-0 z-modal flex items-center justify-center bg-tea-bg/90 backdrop-blur-sm p-4 animate-in fade-in duration-200" role="presentation">
           <div className="bg-tea-bg border border-tea-border rounded-xl max-w-sm w-full p-6 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="verification-reset-title">
