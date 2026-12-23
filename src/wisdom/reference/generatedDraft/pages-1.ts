@@ -458,6 +458,48 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "cha-wang-shu",
+    "slug": "cha-wang-shu",
+    "kind": "leaf_grade",
+    "label": "Tea King Tree",
+    "visibility": "draft",
+    "nativeName": "茶王树",
+    "classOf": "any",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition-line",
+        "label": "What it is, in one line",
+        "sourceIds": []
+      },
+      {
+        "key": "definition",
+        "label": "What tea king tree means",
+        "sourceIds": []
+      },
+      {
+        "key": "definition-why",
+        "label": "How a tree gets the title, and loses it",
+        "sourceIds": []
+      },
+      {
+        "key": "harvest",
+        "label": "One tree, very little tea",
+        "sourceIds": []
+      },
+      {
+        "key": "harvest-why",
+        "label": "Why the finished weight is so small",
+        "sourceIds": []
+      },
+      {
+        "key": "on-a-label",
+        "label": "Tree or garden",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "china-national-tea-corporation",
     "slug": "china-national-tea-corporation",
     "kind": "reference_topic",
@@ -896,73 +938,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "on-a-label",
         "label": "Fujian on a label",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "fujian-white",
-    "slug": "fujian-white",
-    "kind": "tea_type",
-    "label": "Fujian white",
-    "visibility": "public",
-    "nativeName": "福建白茶",
-    "parentId": "white",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Fujian white is",
-        "sourceIds": []
-      },
-      {
-        "key": "cultivars",
-        "label": "The bushes",
-        "sourceIds": []
-      },
-      {
-        "key": "fuding-and-zhenghe",
-        "label": "Fuding and Zhenghe",
-        "sourceIds": []
-      },
-      {
-        "key": "grades",
-        "label": "Grades",
-        "sourceIds": []
-      },
-      {
-        "key": "making",
-        "label": "How Fujian white is made",
-        "sourceIds": []
-      },
-      {
-        "key": "cakes",
-        "label": "White tea cakes",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How Fujian white began",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping and ageing Fujian white",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing Fujian white",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in aged Fujian white",
         "sourceIds": []
       }
     ]

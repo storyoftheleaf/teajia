@@ -19009,6 +19009,132 @@
         }
       ],
       "withdrawn": null
+    },
+    {
+      "claim_id": "cha-wang-shu:definition-line",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "cha-wang-shu"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "茶王树",
+          "pinyin": "chá wáng shù",
+          "gloss": "tea king tree"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "cha-wang-shu:definition",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "cha-wang-shu"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "茶王树",
+          "pinyin": "chá wáng shù",
+          "gloss": "tea king tree"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "cha-wang-shu:definition-why",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "cha-wang-shu"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "茶王树",
+          "pinyin": "chá wáng shù",
+          "gloss": "tea king tree"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "cha-wang-shu:harvest",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "cha-wang-shu"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "茶王树",
+          "pinyin": "chá wáng shù",
+          "gloss": "tea king tree"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "cha-wang-shu:harvest-why",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "cha-wang-shu"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "茶王树",
+          "pinyin": "chá wáng shù",
+          "gloss": "tea king tree"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "cha-wang-shu:on-a-label",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "cha-wang-shu"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "茶王树",
+          "pinyin": "chá wáng shù",
+          "gloss": "tea king tree"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
     }
   ]
 }
