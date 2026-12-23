@@ -8,6 +8,7 @@ export default defineConfig({
       'src/admin/components/QuickInvoiceModal.behavior.test.ts',
       'src/admin/components/SettlementLedger.behavior.test.ts',
       'src/admin/components/OrderAttribution.behavior.test.ts',
+      'src/admin/views/IntakeWorkspace.behavior.test.ts',
     ],
     setupFiles: ['./tests/helpers/adminBehaviorIsolation.ts'],
     fileParallelism: false,

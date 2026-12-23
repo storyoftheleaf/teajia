@@ -26,14 +26,13 @@ beforeAll(async () => {
       configureServer(vite) {
         vite.middlewares.use('/__intake-operations', (req, res) => {
           const send = (status: number, value: any) => { res.statusCode = status; res.setHeader('Content-Type', 'application/json'); res.end(JSON.stringify(value)); };
-          if (req.method === 'GET') return send(200, { plan: plans.get('test-import'), calls: operationCalls });
           let body = '';
           req.on('data', chunk => { body += chunk; });
           req.on('end', () => {
             const { kind, payload, id='test-import' } = JSON.parse(body);
-            if (kind === 'reset') { plans.clear(); drafts.clear(); operationCalls.length = 0; purchaseFailures = 0; getFailures = 0; purchaseReview=false; bulkResult = { inserted: 1, skipped: 0, results: [] }; return send(200, {}); }
             if (kind === 'configure') { if(payload.plan) plans.set('test-import',payload.plan);purchaseReview=payload.purchaseReview ?? purchaseReview; purchaseFailures = payload.purchaseFailures ?? purchaseFailures; getFailures = payload.getFailures ?? getFailures; bulkResult = payload.bulkResult ?? bulkResult; return send(200, {}); }
             if (kind === 'create') { const nextId=payload.idempotency_key?.startsWith('intake-corrections:') ? 'correction-import' : 'test-import'; if (!drafts.has(nextId)) drafts.set(nextId,{batch:{id:nextId,intake_revision:0},sources:[],items:[]}); return send(200,drafts.get(nextId)); }
+            if (kind === 'list') return send(200, { imports: [...drafts.values()] });
             if (kind === 'draftGet') return send(200,drafts.get(id) || {batch:{id,intake_revision:0},sources:[],items:[]});
             if (kind === 'draftSave') { const draft=drafts.get(id) || {batch:{id,intake_revision:0},sources:[],items:[]}; if (payload.expectedRevision !== undefined && payload.expectedRevision !== draft.batch.intake_revision) return send(409,{error:'Revision conflict'}); draft.batch.intake_state=payload.state;draft.batch.intake_revision++;drafts.set(id,draft);return send(200,{intake_revision:draft.batch.intake_revision}); }
             if (kind === 'get') { if (getFailures-- > 0) return send(503, { error: 'Lookup unavailable' }); return plans.has(id) ? send(200, plans.get(id)) : send(404, { error: 'No plan' }); }
@@ -57,23 +56,194 @@ beforeAll(async () => {
   if (!address || typeof address === 'string') throw new Error('Missing test port');
   origin = `http://127.0.0.1:${address.port}`;
   browser = await chromium.launch({ headless: true });
+  // Warm the fixture graph before timing the first interaction.
+  const first = await browser.newPage();
+  await first.goto(`${origin}/__intake-workspace-test`);
+  await first.waitForFunction(() => Boolean((window as any).intakeWorkspaceTest));
+  await first.close();
 }, 30_000);
 
 afterAll(async () => { await browser?.close(); await server?.close(); }, 30_000);
 afterEach(async () => { await page?.close(); });
 
-async function open() {
-  await fetch(`${origin}/__intake-operations`, { method: 'POST', body: JSON.stringify({ kind: 'reset' }) });
-  page = await browser.newPage();
+async function open(setup?: (page: Page) => Promise<void>, entry = '/admin/intake', hasTouch = false) {
+  plans.clear();
+  drafts.clear();
+  operationCalls.length = 0;
+  purchaseFailures = getFailures = 0;
+  purchaseReview = false;
+  bulkResult = { inserted: 1, skipped: 0, results: [] };
+  page = await browser.newPage({ hasTouch });
   await page.goto(`${origin}/__intake-workspace-test`);
   await page.waitForFunction(() => Boolean((window as any).intakeWorkspaceTest));
-  await page.evaluate(() => (window as any).intakeWorkspaceTest.mount());
+  await setup?.(page);
+  await page.evaluate(path => (window as any).intakeWorkspaceTest.mount(path), entry);
 }
 
 async function calls() {
-  const result = await fetch(`${origin}/__intake-operations`).then(response => response.json());
-  return result.calls as Array<{ kind: string; payload: any }>;
+  return structuredClone(operationCalls);
 }
+
+describe('Intake draft recovery', () => {
+  const existing = {
+    batch: { id: 'earlier', title: 'Mountain harvest', intake_revision: 3 },
+    sources: [], groups: [],
+    items: [{ id: 'row', review_state: 'pending', name: 'Mountain tea', category: 'tea', parsed_data: { type: 'Oolong' } }],
+  };
+  const empty = {
+    version: 1, savedAt: 100, sources: [], items: [], batchId: null,
+    pendingPurchaseRecords: [], rowErrors: {}, shippingTotal: 0, shippingCurrency: '', savePurchaseRecord: true,
+  };
+  it('opens without creating anything and resumes only the chosen draft', async () => {
+    await open(async page => {
+      await page.setViewportSize({ width: 320, height: 568 });
+      drafts.set('earlier', existing);
+      drafts.set('empty', { batch: { id: 'empty', title: 'Intake', intake_state: empty }, items: [], sources: [], groups: [] });
+      await page.evaluate(blank => {
+        localStorage.setItem('teajia:intake:no-account:no-user:new', JSON.stringify(blank));
+      }, empty);
+    });
+    const resume = page.getByRole('button', { name: /Mountain harvest/ });
+    await resume.waitFor({ state: 'visible', timeout: 3000 });
+    expect(drafts.has('test-import')).toBe(false);
+    expect(await page.getByRole('button', { name: /Intake 0 items/i }).count()).toBe(0);
+    await resume.click();
+    await expect.poll(() => page.getByRole('textbox', { name: 'English name' }).count()).toBe(1);
+    expect(await page.getByRole('textbox', { name: 'English name' }).inputValue()).toBe('Mountain tea');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+
+  it('recovers a failed read before allowing a save into that import', async () => {
+    const writes: unknown[] = [];
+    await open(async page => {
+      drafts.set('earlier', existing);
+      let interrupt = true;
+      await page.route('**/__intake-operations', route => {
+        const { kind, payload } = route.request().postDataJSON();
+        if (kind === 'draftGet' && interrupt) {
+          interrupt = false;
+          return route.fulfill({ status: 503, json: { error: 'Interrupted' } });
+        }
+        if (kind === 'draftSave') writes.push(payload);
+        return route.continue();
+      });
+    }, '/admin/intake?importId=earlier');
+    await expect.poll(() => page.getByRole('alert').count()).toBe(1);
+    expect(await page.getByRole('button', { name: /Save now|Browse files/ }).count()).toBe(0);
+    expect(writes).toEqual([]);
+    await page.getByRole('button', { name: 'Try again' }).click();
+    await expect.poll(() => page.getByRole('textbox', { name: 'English name' }).count()).toBe(1);
+    expect(await page.getByRole('textbox', { name: 'English name' }).inputValue()).toBe('Mountain tea');
+    await page.getByRole('button', { name: 'Save now' }).click();
+    await expect.poll(() => writes[0]).toMatchObject({ expectedRevision: 3, state: { items: [{ givenName: 'Mountain tea' }] } });
+  });
+
+  it('keeps the chosen file and request identity when starting a draft needs a retry', async () => {
+    const keys: string[] = [];
+    await open(async page => {
+      await page.route('**/__intake-operations', route => {
+        const { kind, payload } = route.request().postDataJSON();
+        if (kind === 'create') {
+          keys.push(payload.idempotency_key);
+          if (keys.length === 1) return route.fulfill({ status: 503, json: { error: 'Interrupted' } });
+        }
+        return route.continue();
+      });
+    });
+    await page.setInputFiles('input[type="file"]', { name: 'orchard.csv', mimeType: 'text/csv', buffer: Buffer.from('Product Name,Type\nOrchard tea,Oolong\n') });
+    await expect.poll(() => page.getByRole('button', { name: 'Try again' }).count()).toBe(1);
+    await page.getByRole('button', { name: 'Try again' }).click();
+    await expect.poll(() => page.getByRole('textbox', { name: 'English name' }).count()).toBe(1);
+    expect(await page.getByRole('textbox', { name: 'English name' }).getAttribute('placeholder')).toBe('Orchard tea');
+    expect(keys[0]).toBeTruthy();
+    expect(keys).toEqual([keys[0], keys[0]]);
+  });
+
+  it('only stages photos still in the import when a slow extraction finishes', async () => {
+    await open();
+    const upload = page.locator('input[type=file]');
+    const photo = (name: string) => ({ name, mimeType: 'image/png', buffer: Buffer.from('test-image') });
+    await upload.setInputFiles([photo('discard.png'), photo('keep.png')]);
+    const reading = page.getByText('Reading the photo…');
+    await expect.poll(() => reading.count()).toBe(2);
+    await page.getByRole('button', { name: 'Remove discard.png' }).click();
+    await page.evaluate(() => (window as any).intakeWorkspaceTest.finishPhotos());
+    await page.getByText(/Details extracted/).waitFor();
+    const names = page.getByRole('textbox', { name: 'English name' });
+    expect(await names.evaluateAll(els => els.map(el => (el as HTMLInputElement).value))).toEqual(['keep.png']);
+    await upload.setInputFiles(photo('later.png'));
+    await reading.waitFor();
+    expect(await page.getByRole('button', { name: /Add 1 to inventory/ }).isDisabled()).toBe(true);
+    await page.getByRole('button', { name: 'Clear all' }).click();
+    await page.evaluate(() => (window as any).intakeWorkspaceTest.finishPhotos());
+    await upload.setInputFiles(photo('replacement.png'));
+    await reading.waitFor();
+    await page.evaluate(() => (window as any).intakeWorkspaceTest.finishPhotos());
+    await page.getByText(/Details extracted/).waitFor();
+    expect(await names.evaluateAll(els => els.map(el => (el as HTMLInputElement).value))).toEqual(['replacement.png']);
+    expect(operationCalls).toEqual([]);
+  });
+
+  it('keeps touch controls reachable and restores focus and cost when the editor is cancelled', async () => {
+    await open(undefined, '/admin/intake', true);
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.setInputFiles('input[type=file]', {
+      name: 'incoming.csv', mimeType: 'text/csv',
+      buffer: Buffer.from('Product Name,Type,Cost Amount,Cost Currency\nOrchard tea,Oolong,0,USD\n'),
+    });
+    const mapping = page.getByRole('button', { name: 'Map columns' });
+    await mapping.click();
+    const productName = page.getByLabel('Map Product Name');
+    await productName.click({ trial: true });
+    expect((await productName.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await page.keyboard.press('Escape');
+    await expect.poll(() => mapping.evaluate(el => el === document.activeElement)).toBe(true);
+    const details = page.getByRole('button', { name: 'Edit details' });
+    await details.click();
+    await page.getByRole('spinbutton', { name: /Total purchase cost/ }).fill('49');
+    await page.getByRole('dialog').getByRole('button', { name: 'Cancel' }).click();
+    await expect.poll(() => details.evaluate(el => el === document.activeElement)).toBe(true);
+    await page.getByText('0 USD', { exact: true }).first().waitFor();
+    expect(await page.getByRole('combobox', { name: 'Intake batch' }).count()).toBe(1);
+    const add = page.getByRole('button', { name: 'Add 1 to inventory' });
+    for (const [width, height] of [[320, 568], [390, 844], [667, 320], [1280, 800]]) {
+      await page.setViewportSize({ width, height });
+      await add.click({ trial: true });
+      const box = (await add.boundingBox())!;
+      expect(box.y + box.height).toBeLessThanOrEqual(height);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    }
+    expect(operationCalls).toEqual([]);
+  });
+
+  it('keeps a spreadsheet sample selection and a zero cost through mapping, reload and submission', async () => {
+    await open();
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.setInputFiles('input[type=file]', {
+      name: 'sample.csv', mimeType: 'text/csv',
+      buffer: Buffer.from('Product Name,Type,Cost Amount,Cost Currency,Quantity Purchased,Stock,Source\nOrchard tea,Oolong,0,USD,50,50,Chen\n'),
+    });
+    const samples = page.getByRole('button', { name: 'Sample', exact: true });
+    await samples.first().click();
+    await expect.poll(() => samples.evaluateAll(buttons => buttons.map(button => button.getAttribute('aria-pressed')))).toEqual(['true', 'true']);
+    const name = page.getByRole('textbox', { name: 'English name' });
+    await name.fill('Edited tea');
+    await page.getByRole('button', { name: 'Map columns' }).click();
+    await page.getByLabel('Map Source', { exact: true }).selectOption('vendor');
+    await page.getByRole('button', { name: 'Apply mapping' }).click();
+    expect(await name.inputValue()).toBe('Edited tea');
+    await page.getByRole('button', { name: 'Save now' }).click();
+    await expect.poll(() => drafts.get('test-import')?.batch.intake_state?.items[0]).toMatchObject({
+      inventoryPurpose: 'sample', vendor: 'Chen', costAmount: 0, givenName: 'Edited tea',
+    });
+    await page.evaluate(() => (window as any).intakeWorkspaceTest.mount(false));
+    await page.getByText('0 USD', { exact: true }).first().waitFor();
+    expect(await samples.last().getAttribute('aria-pressed')).toBe('true');
+    await page.getByRole('button', { name: 'Add 1 to inventory' }).click();
+    await expect.poll(() => operationCalls.find(call => call.kind === 'save')?.payload.products[0])
+      .toMatchObject({ inventory_purpose: 'sample', is_personal: false, cost_amount: 0, cost_currency: 'USD' });
+  });
+});
 
 describe('IntakeWorkspace cost refusal in plain words', () => {
   it('shows the operator plain words, not the raw server marker, when a line is skipped for its cost', async () => {
@@ -150,12 +320,12 @@ describe('IntakeWorkspace cost refusal in plain words', () => {
   it('restores spreadsheet fields and shipping metadata after remounting the saved draft', async()=>{
     await open();
     await page.setInputFiles('input[type="file"]',{name:'costs.csv',mimeType:'text/csv',buffer:Buffer.from('Product Name,Type,Cost Amount,Cost Currency,Vendor,Quantity Purchased,Stock\nSaved Tea,Oolong,40,USD,Lin,100,100\n')});
-    await page.getByPlaceholder('Unnamed item').fill('Corrected Tea');
+    await page.getByRole('textbox', { name: 'English name' }).fill('Corrected Tea');
     await page.getByPlaceholder('Total',{exact:true}).fill('12');
     await page.getByRole('button',{name:'Save now'}).click();
     await expect.poll(()=>page.evaluate(()=>(window as any).intakeWorkspaceTest.savedDraft()?.items?.[0]?.givenName)).toBe('Corrected Tea');
     await page.evaluate(()=>(window as any).intakeWorkspaceTest.mount(false));
-    await expect.poll(()=>page.getByPlaceholder('Unnamed item').inputValue()).toBe('Corrected Tea');
+    await expect.poll(()=>page.getByRole('textbox', { name: 'English name' }).inputValue()).toBe('Corrected Tea');
     expect(await page.getByPlaceholder('Total',{exact:true}).inputValue()).toBe('12');
     const saved=await page.evaluate(()=>(window as any).intakeWorkspaceTest.savedDraft());
     expect(saved.items[0]).toMatchObject({costAmount:40,costCurrency:'USD',vendor:'Lin',quantityPurchased:100});
@@ -188,7 +358,7 @@ describe('IntakeWorkspace cost refusal in plain words', () => {
     await page.getByPlaceholder('Total',{exact:true}).fill('12');
     await page.getByRole('button',{name:/Add 2 to inventory/}).click();
     await expect.poll(()=>page.getByRole('button',{name:/Add 1 to inventory/}).count()).toBe(1);
-    expect(await page.getByPlaceholder('Unnamed item').inputValue()).toBe('Second Tea');
+    expect(await page.getByRole('textbox', { name: 'English name' }).inputValue()).toBe('Second Tea');
     expect(Number(await page.getByPlaceholder('Total',{exact:true}).inputValue())).toBe(6);
     const purchase=(await calls()).find(call=>call.kind==='purchase')!.payload;
     expect(purchase.total_usd).toBe(40);
@@ -197,7 +367,7 @@ describe('IntakeWorkspace cost refusal in plain words', () => {
     expect(correction.items).toHaveLength(1);expect(correction.committedRowIds).toHaveLength(1);
     await page.getByRole('button',{name:'Save now'}).click();
     await page.evaluate(()=>(window as any).intakeWorkspaceTest.mount('/admin/intake?importId=correction-import'));
-    await expect.poll(()=>page.getByPlaceholder('Unnamed item').inputValue()).toBe('Second Tea');
+    await expect.poll(()=>page.getByRole('textbox', { name: 'English name' }).inputValue()).toBe('Second Tea');
     expect((await calls()).filter(call=>call.kind==='bulk')).toHaveLength(1);
     await page.screenshot({path:'/tmp/teajia-intake-corrections-integrated.png',animations:'disabled'});
   });

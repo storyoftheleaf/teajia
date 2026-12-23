@@ -28,10 +28,15 @@ api.curateImports.get = async id => operation('draftGet',undefined,id);
 Object.assign(api.curateImports,{saveIntakeState:async(id:string,state:unknown,expectedRevision?:number)=>{
  const result=await operation('draftSave',{state,expectedRevision},id);draftState=state;return result;
 }});
-api.curateImports.listIncomplete = async () => ({ imports: [] } as any);
+api.curateImports.listIncomplete = async () => operation('list');
 let abandonCalls = 0;
 api.curateImports.abandon = async () => { abandonCalls++; return {} as any; };
 api.curateImports.uploadEvidence = async () => ({} as any);
+const pendingPhotos: Array<() => void> = [];
+api.uploadImage = async () => '';
+api.extractFromImage = file => new Promise(resolve => {
+  pendingPhotos.push(() => resolve({ givenName: file.name, type: 'Oolong' }));
+});
 api.batches.list = async () => ({ batches: [] } as any);
 const operation = async (kind: string, payload?: unknown, id?: string) => {
   const response = await fetch('/__intake-operations', { method: 'POST', body: JSON.stringify({ kind, payload, id }) });
@@ -55,6 +60,9 @@ const root = createRoot(document.getElementById('root')!);
 const editorProduct:Product={id:'tea',type:'Oolong',givenName:'Cloud',productName:'Cloud Oolong',originCountry:'Taiwan',originRegion:'Alishan',pricePerGramUSD:.4,costPerGramUSD:.1,costAmount:20,stockGrams:100,lowStockThreshold:10,description:'Floral tea',tastingNotes:[],imageUrl:'',status:'Active',costCurrency:'USD',quantityPurchased:100,isPersonal:false,canReorder:true,isPublic:false,shownInShop:false};
 let saveFailures=0;
 api.customers.list=async()=>[];
+api.products.list=async()=>[];
+api.collections.list=async()=>({ collections: [] });
+api.logistics.tracking=async()=>({ orders: [], shipments: [], services: [], addresses: [] });
 api.products.getEvents=async()=>[];
 api.rates.list=async()=>[];
 api.accounts.get=async()=>({id:'account',default_shipping_rate_per_kg:85,default_shipping_rate_currency:'Yuan'}) as any;
@@ -86,6 +94,7 @@ function EditorHarness(){
     root.render(<QueryClientProvider key={++mountRevision} client={client}><MemoryRouter><ToastProvider><EditorHarness/></ToastProvider></MemoryRouter></QueryClientProvider>);
   },
   failSave(){saveFailures=1;},
+  finishPhotos() { pendingPhotos.splice(0).forEach(finish => finish()); },
   savedDraft(){return draftState;},
   abandonCalls() { return abandonCalls; },
 };

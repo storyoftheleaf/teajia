@@ -1,7 +1,9 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Plus, Check } from 'lucide-react';
 import { api } from '../../lib/api';
+import { useAppStore } from '../../lib/store';
+import { LoadFailed } from '../../components/shared/LoadFailed';
 
 export interface IntakeBatch {
   id: string;
@@ -30,12 +32,16 @@ export function BatchPicker({
   label?: string;
 }) {
   const queryClient = useQueryClient();
+  const fieldId = useId();
+  const accountId = useAppStore(state => state.activeAccountId);
+  const userId = useAppStore(state => state.activeUserId);
+  const batchKey = ['batches', accountId, userId];
   const [creating, setCreating] = useState(false);
   const [newLabel, setNewLabel] = useState('');
   const [newDate, setNewDate] = useState('');
 
-  const { data } = useQuery<{ batches: IntakeBatch[] }>({
-    queryKey: ['batches'],
+  const { data, isError, refetch } = useQuery<{ batches: IntakeBatch[] }>({
+    queryKey: batchKey,
     queryFn: () => api.batches.list(),
   });
   const batches = data?.batches ?? [];
@@ -44,7 +50,7 @@ export function BatchPicker({
     mutationFn: () =>
       api.batches.create({ label: newLabel.trim(), intake_date: newDate || null }),
     onSuccess: (created: IntakeBatch) => {
-      queryClient.invalidateQueries({ queryKey: ['batches'] });
+      queryClient.invalidateQueries({ queryKey: batchKey });
       onChange(created.id);
       setCreating(false);
       setNewLabel('');
@@ -54,16 +60,17 @@ export function BatchPicker({
 
   return (
     <div className="space-y-1.5">
-      <label className="block text-ui-11 font-medium text-tea-text-sec uppercase tracking-wide">
-        {label}
+      <label htmlFor={fieldId} className="block text-ui-11 font-medium text-tea-text-sec uppercase tracking-wide">
+        {creating ? 'New batch name' : label}
       </label>
 
       {!creating ? (
         <div className="flex items-center gap-2">
           <select
+            id={fieldId}
             value={value ?? ''}
             onChange={(e) => onChange(e.target.value || null)}
-            className="flex-1 px-3 py-2 rounded-md bg-tea-surface text-tea-text text-ui-14 border border-tea-border focus:border-tea-gold outline-none"
+            className="flex-1 min-w-0 h-tap px-3 rounded-md bg-tea-surface text-tea-text text-ui-14 border border-tea-border focus:border-tea-gold outline-none"
           >
             <option value="">Unsorted</option>
             {batches
@@ -77,7 +84,7 @@ export function BatchPicker({
           </select>
           <button
             type="button"
-            onClick={() => setCreating(true)}
+            onClick={() => { createMutation.reset(); setCreating(true); }}
             className="btn-secondary tap-target"
           >
             <Plus size={13} /> New
@@ -86,6 +93,7 @@ export function BatchPicker({
       ) : (
         <div className="space-y-2 p-3 rounded-md bg-tea-elevated">
           <input
+            id={fieldId}
             autoFocus
             value={newLabel}
             onChange={(e) => setNewLabel(e.target.value)}
@@ -93,16 +101,18 @@ export function BatchPicker({
             className="w-full px-3 py-2 rounded-md bg-tea-surface text-tea-text text-ui-14 border border-tea-border focus:border-tea-gold outline-none"
           />
           <div className="space-y-1">
-            <span className="block text-ui-11 text-tea-text-dim">
-              Acquisition date (optional, leave blank for old stock you can't date)
-            </span>
+            <label htmlFor={fieldId + '-date'} className="block text-ui-11 text-tea-text-sec">
+              Acquisition date (optional)
+            </label>
             <input
+              id={fieldId + '-date'}
               type="date"
               value={newDate}
               onChange={(e) => setNewDate(e.target.value)}
               className="w-full px-3 py-2 rounded-md bg-tea-surface text-tea-text text-ui-14 border border-tea-border focus:border-tea-gold outline-none"
             />
           </div>
+          {createMutation.isError && <p role="alert" className="text-ui-13 text-tea-text-sec">Couldn’t confirm the new batch. Check the batch list before trying again.</p>}
           <div className="flex justify-between items-center pt-1">
             <button
               type="button"
@@ -111,7 +121,8 @@ export function BatchPicker({
                 setNewLabel('');
                 setNewDate('');
               }}
-              className="text-ui-13 text-tea-text-sec hover:text-tea-text transition-colors"
+              disabled={createMutation.isPending}
+              className="tap-target text-ui-13 text-tea-text-sec hover:text-tea-text transition-colors"
             >
               Cancel
             </button>
@@ -119,13 +130,14 @@ export function BatchPicker({
               type="button"
               disabled={!newLabel.trim() || createMutation.isPending}
               onClick={() => createMutation.mutate()}
-              className="btn-primary btn-words"
+              className="btn-primary btn-words tap-target"
             >
               <Check size={13} /> Create
             </button>
           </div>
         </div>
       )}
+      {!creating && isError && <LoadFailed sentence="Couldn’t load batches." onRetry={() => void refetch()} />}
     </div>
   );
 }

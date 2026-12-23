@@ -19,7 +19,7 @@ const config: Config = {
       // tokens.css (--tap-min); never write min-h-[44px] again.
       minHeight: { tap: 'var(--tap-min)', control: 'var(--control-h)' },
       minWidth: { tap: 'var(--tap-min)' },
-      height: { control: 'var(--control-h)', 'control-sm': 'var(--control-h-sm)', 'control-lg': 'var(--control-h-lg)' },
+      height: { tap: 'var(--tap-min)', control: 'var(--control-h)', 'control-sm': 'var(--control-h-sm)', 'control-lg': 'var(--control-h-lg)' },
       width: { control: 'var(--control-h)', 'control-sm': 'var(--control-h-sm)', 'control-lg': 'var(--control-h-lg)' },
       // Text needs the deeper bronze on parchment. Structural accents keep
       // the original gold, including button outlines and selected indicators.
