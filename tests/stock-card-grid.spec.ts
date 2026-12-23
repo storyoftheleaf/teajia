@@ -75,3 +75,21 @@ test('Stock below 768px is the 8 October supplier list, then becomes a spreadshe
   await expect(page.locator('.stock-record')).toHaveCount(0);
   await expect(page.getByTestId('inventory-column-row')).toBeVisible();
 });
+
+test('Stock opens when the teas arrive after the screen', async ({ page }) => {
+  await page.route('**/api/**', route => route.fulfill({ json: [] }));
+  await injectAuth(page);
+  await mockInventoryApi(page);
+  let release = () => {};
+  const held = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/api/products', async route => { await held; await route.fulfill({ json: MOCK_PRODUCTS.slice(0, 2) }); });
+  const screen = page.waitForResponse(/InventoryView/);
+  await page.goto('/admin/stock?fold=-');
+  // Stock draws its outline while it waits; let it, so the teas are truly late.
+  await screen;
+  await page.waitForTimeout(1500);
+  release();
+  const list = page.viewportSize()!.width >= 768 ? page.getByTestId('inventory-column-row') : page.locator('[data-testid="stock-phone"] [role="row"]');
+  await expect(list.first()).toBeVisible();
+  await expect(page.getByText('Something went wrong')).toHaveCount(0);
+});

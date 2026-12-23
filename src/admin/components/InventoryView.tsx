@@ -2101,6 +2101,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     return groupStock(processedProducts, phoneGroupBy, effectiveIncomingByProductId).find(g => g.products.some(p => p.id === panelProduct.id)) ?? null;
   }, [phoneList, panelProduct, phoneGroupBy, processedProducts, effectiveIncomingByProductId]);
 
+  const cardNextStep = useStockNextStep(stableOpenPanel, id => { setListingReviewProductId(id); rooms.openFull?.(id); });
+
   const receiptId = searchParams.get('receipt');
 
   if (searchParams.get('incoming') === '1' && !receiptId) return <Navigate to="/admin/purchase-orders?view=coming" replace/>;
@@ -2290,7 +2292,6 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                       );
   })();
   // With the supplier side bar, the filters are the list's own first row (Adrian, 2026-12-20), and Drafts is a chip at its end.
-  const cardNextStep = useStockNextStep(stableOpenPanel, id => { setListingReviewProductId(id); rooms.openFull?.(id); });
   const rejectedToggle = <RejectedSamplesToggle count={rejectedSampleCount} shown={showRejectedSamples} onToggle={() => setShowRejectedSamples(v => !v)} />;
   const stockCards = { incomingByProductId: effectiveIncomingByProductId, openId: panelProduct?.id, onOpen: stableOpenPanel, onAction: cardNextStep,
     onPhoto: (p: Product) => rowEditing.editorExtras(p).onPhoto(p), onTaste: (p: Product) => rowEditing.editorExtras(p).onTaste(p) };
