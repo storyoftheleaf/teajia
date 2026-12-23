@@ -235,10 +235,9 @@ test('action views include tasting, reorder, and missing location', async ({ pag
     await selectView(page, view);
     await expect(page.getByText(product)).toBeVisible();
   }
-  // Incoming is among View options' tools and opens the Purchases tracking view.
-  await page.getByRole('button', { name: 'View options' }).click();
-  await page.getByRole('dialog', { name: 'View options' }).getByRole('button', { name: 'Incoming', exact: true }).click();
-  await expect(page).toHaveURL(/\/admin\/purchase-orders\?view=coming/);
+  // What is coming is a tab of its own.
+  await page.getByRole('button', { name: /^On the way/ }).click();
+  await expect(page).toHaveURL(/view=way/);
 });
 
 test('development handoff opens the exact linked Curate entry', async ({ page }) => {

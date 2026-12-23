@@ -327,11 +327,9 @@ test.describe('Inventory page — scroll regression guard', () => {
     await page.getByRole('navigation', { name: 'Groups', exact: true }).getByRole('button', { name: 'By type', exact: true }).click();
     await expect(page.getByTestId('inventory-column-row').first()).toBeVisible();
 
-    // Incoming is among View options' tools until On the way is a tab, and
-    // opens the Purchases tracking view.
-    await openStockViewOptions(page);
-    await page.getByRole('dialog', { name: 'View options' }).getByRole('button', { name: 'Incoming', exact: true }).click();
-    await expect(page).toHaveURL(/\/admin\/purchase-orders\?view=coming/);
+    // What is coming is a tab of its own.
+    await page.getByRole('button', { name: /^On the way/ }).click();
+    await expect(page).toHaveURL(/view=way/);
   });
 
   test('three-row inventory header remains available in alternate modes', async ({ page }, testInfo) => {

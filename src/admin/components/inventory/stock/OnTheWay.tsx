@@ -52,7 +52,7 @@ function useWayRows(accountId: string | null, products: readonly Product[], entr
   const tracking = useQuery({ queryKey: ['purchase-tracking', accountId], queryFn: () => api.purchaseOrders.tracking(), enabled: on && !!accountId, staleTime: 15_000 });
   const transactions = useLedgerStore(state => state.transactions);
   const rows = useMemo(() => {
-    if (!on || !tracking.data) return [];
+    if (!on || !tracking.data?.rows) return [];
     const byId = new Map(products.map(product => [product.id, product]));
     return readOnTheWay({ tracking: tracking.data.rows, transactions, entries, shelf: id => { const product = byId.get(id); return product && { type: product.type, entryId: linkedEntryId(product, entries) }; } });
   }, [on, tracking.data, transactions, products, entries]);

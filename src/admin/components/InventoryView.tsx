@@ -1977,8 +1977,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     onType: value => setSearchParams(params => withParam(params, 'teaType', value || null), { replace: true }),
     suppliers: [...new Set([...vendorSuggestions.map(supplier => supplier.name), ...(filterType === 'Samples' ? (curateSampleHoldings.data ?? []).map(holding => String(holding.entry.vendor_name ?? '').trim()).filter(Boolean) : []), ...(vendorFilter ? [vendorFilter] : [])])].sort((a, b) => a.localeCompare(b)),
     onSupplier: value => setSearchParams(params => withParam(params, 'vendor', value || null), { replace: true }),
-    view: way.on ? 'way' : selectedStockViewId || stockViews[0]?.id || '', views: [...stockViews.map(view => ({ value: view.id, label: stockViewLabel(view), filter: view.filterType as string })), { value: 'way', label: 'On the way', filter: 'Way' }],
-    onView: id => { if (id === 'way') return openIncoming(); const view = stockViews.find(view => view.id === id); if (view) selectStockView(view); },
+    view: way.on ? 'stock-way' : selectedStockViewId || stockViews[0]?.id || '', views: [...stockViews.map(view => ({ value: view.id, label: stockViewLabel(view), filter: view.filterType as string })), { value: 'stock-way', label: 'On the way', filter: 'Way' }],
+    onView: id => { if (id === 'stock-way') return openIncoming(); const view = stockViews.find(view => view.id === id); if (view) selectStockView(view); },
     onTasting: value => setSearchParams(params => withParam(params, 'tasting', value || null), { replace: true }),
     onClearAll: () => {
       const everything = stockViews.find(view => view.filterType === 'All');
