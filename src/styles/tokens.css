@@ -155,7 +155,7 @@
   --fs-wisdom-brush-long-phone: 52px;
   --fs-wisdom-title: 56px;                        /* a Wisdom plate's name */
   --fs-wisdom-title-phone: 40px;
-  --fs-wisdom-ring-title: 46px;                   /* the map's name of the page you stand on */
+  --fs-wisdom-map-title: 46px;                    /* the map's name of the page you stand on */
   --fs-wisdom-family: 150px;                      /* the faint family characters in the whole web */
   --fs-wisdom-tiny: 10px;                         /* small caps and notes inside the drawn web */
 

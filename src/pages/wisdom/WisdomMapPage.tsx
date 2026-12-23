@@ -67,10 +67,10 @@ const WisdomMapPage: React.FC = () => {
         <meta name="description" content={`${label} and what it ties to in the Tea Wisdom Base: where it sits, what kind it is, what it is found on, what it tastes of and the teas that carry it.`} />
       </Helmet>
       <WisdomSubNav active="overview" />
-      <header className={`ring-head ${SPACE.section}`}>
+      <header className={`map-head ${SPACE.section}`}>
         <div className="plate-kind">The web</div>
-        <h1 className="ring-title">{node?.short ?? label}{brush && <span className="ring-title-cn" lang="zh">{brush}</span>}</h1>
-        <nav aria-label="Where it sits" className="ring-path">
+        <h1 className="map-title">{node?.short ?? label}{brush && <span className="map-title-cn" lang="zh">{brush}</span>}</h1>
+        <nav aria-label="Where it sits" className="map-path">
           {[...chainOf(web, here)].reverse().map(id => (
             <React.Fragment key={id}>
               <button type="button" className="tap-target" onClick={() => go(id, view)}>{web.N.get(id)?.short}</button>

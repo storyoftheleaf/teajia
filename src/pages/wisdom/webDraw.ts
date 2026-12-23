@@ -17,6 +17,9 @@ import { brushName, noteCounts, teasUnder, type NodeKind, type TieKind, type Web
 const HIT_ROW = 22;
 const NS = 'http://www.w3.org/2000/svg';
 const FONT = "Lora, Georgia, serif";
+/** The faces the whole web's names are set in (wisdomWeb.css), so they measure true. */
+const SANS = "'Plus Jakarta Sans', system-ui, sans-serif";
+const DISPLAY = "'Cormorant Garamond', Georgia, serif";
 
 type Attrs = Record<string, string | number>;
 function el<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Attrs, parent?: Element | null, text?: string): SVGElementTagNameMap[K] {
@@ -29,10 +32,10 @@ function el<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Attrs, parent?:
 function clear(node: Element) { while (node.firstChild) node.removeChild(node.firstChild); }
 
 let measure: CanvasRenderingContext2D | null = null;
-function tw(text: string, size: number): number {
+function tw(text: string, size: number, font = FONT): number {
   if (!measure) measure = document.createElement('canvas').getContext('2d');
   if (!measure) return text.length * size * 0.5;
-  measure.font = `${size}px ${FONT}`;
+  measure.font = `${size}px ${font}`;
   return measure.measureText(text).width;
 }
 function fit(text: string, size: number, maxW: number): string {
@@ -75,7 +78,7 @@ interface Group { cap: string; kind: TieKind; ids: string[]; more?: number }
 
 const byLabel = (web: Web) => (a: string, b: string) => web.N.get(a)!.label.localeCompare(web.N.get(b)!.label);
 
-export function groupsFor(web: Web, id: string, opts: { allTeas?: boolean; maxTeas?: number; maxNotes?: number } = {}): Group[] {
+export function groupsFor(web: Web, id: string, opts: { allTeas?: boolean; maxTeas?: number } = {}): Group[] {
   const node = web.N.get(id);
   if (!node) return [];
   const groups: Group[] = [];
@@ -101,7 +104,7 @@ export function groupsFor(web: Web, id: string, opts: { allTeas?: boolean; maxTe
   else if (node.kind !== 'note') {
     const counts = noteCounts(web, id);
     notes = [...counts.keys()].filter(word => web.N.has(`n:${word}`))
-      .sort((a, b) => counts.get(b)! - counts.get(a)! || a.localeCompare(b)).slice(0, opts.maxNotes ?? 6).map(word => `n:${word}`);
+      .sort((a, b) => counts.get(b)! - counts.get(a)! || a.localeCompare(b)).slice(0, 6).map(word => `n:${word}`);
   }
   push('tastes of', 'tastes', notes);
   let teas: string[] = [];
@@ -174,8 +177,8 @@ const lastBox = new WeakMap<SVGSVGElement, number[]>();
 const SPAN = 2000;
 
 /**
- * The whole web as a wide band, lit around `at` and its trail (Adrian picked it as the
- * top of the map, 2026-12-23). Teas are their photographs, types their dry leaf, places
+ * The whole web, lit around `at` and its trail (Adrian picked it as the map,
+ * 2026-12-23). Teas are their photographs, types their dry leaf, places
  * their characters; the families sit behind as large faint characters. A tap goes to `onTap`.
  */
 export function drawNight(svg: SVGSVGElement, web: Web, at: string, trail: string[], size: { width: number; height: number }, onTap: (id: string) => void) {
@@ -218,24 +221,28 @@ export function drawNight(svg: SVGSVGElement, web: Web, at: string, trail: strin
   let patterns = 0;
   /** Names already written, so a crowded tea's name gives way instead of overlapping. */
   const taken: Array<[number, number, number, number]> = [];
-  const free = (x: number, y: number, text: string, size: number) => {
-    const w = tw(text, size) / 2; const box: [number, number, number, number] = [x - w, y - size, x + w, y + 2];
+  const free = (x: number, y: number, text: string, size: number, font: string, spacing = 0) => {
+    const half = (tw(text, size, font) + text.length * size * spacing) / 2;
+    const box: [number, number, number, number] = [x - half, y - size, x + half, y + size * 0.25];
     if (taken.some(t => box[0] < t[2] && box[2] > t[0] && box[1] < t[3] && box[3] > t[1])) return false;
     taken.push(box); return true;
   };
   const first = (id: string) => (id === at ? 0 : web.N.get(id)!.kind === 'tea' ? 2 : 1);
+  const drawn = new Map<string, SVGGElement>();
   for (const id of [...L.ids].sort((a, b) => first(a) - first(b))) {
     const node = web.N.get(id)!;
     const p = P(id);
     const here = id === at; const close = near.has(id);
-    const g = el('g', { class: `night-node k-${node.kind}${close ? ' near' : ''}${here ? ' here' : ''}`, transform: `translate(${p.x} ${p.y})` }, gN);
+    const g = el('g', { class: `night-node k-${node.kind}${close ? ' near' : ''}${here ? ' here' : ''}`, transform: `translate(${p.x} ${p.y})` });
+    drawn.set(id, g);
     if (node.kind === 'place') {
       const brush = brushName(node);
       const fs = (node.parent ? 22 : 34) * Math.max(1, k * 0.8);
       if (here) el('circle', { r: fs * 1.3, class: 'night-halo' }, g);
       if (brush) el('text', { y: fs * 0.35, 'font-size': fs, class: 'night-brush' }, g, brush);
       else el('circle', { r: 3 * k, class: 'night-dot' }, g);
-      if ((close || here) && free(p.x, p.y + fs * 0.35 + 14 * k, node.short, 10 * k)) el('text', { y: fs * 0.35 + 14 * k, class: 'night-sub' }, g, node.short);
+      if (close && free(p.x, p.y + fs * 0.35 + 14 * k, node.short, 10 * k, SANS, 0.06)) el('text', { y: fs * 0.35 + 14 * k, class: 'night-sub' }, g, node.short);
+      else if (close) el('title', {}, g, node.short);
     } else if (node.kind === 'note') {
       el('circle', { r: 2.5 * k, class: 'night-dot' }, g);
       if (close) el('text', { x: 6 * k, y: 3 * k, class: 'night-note' }, g, node.label);
@@ -247,9 +254,10 @@ export function drawNight(svg: SVGSVGElement, web: Web, at: string, trail: strin
         fill = photoFill(defs, `night-p${patterns += 1}`, node.photo);
       }
       el('circle', { r, class: 'night-disc', ...(fill ? { fill } : {}) }, g);
-      const size = (node.kind === 'family' ? 16 : 11) * k;
-      if ((here || node.kind === 'family' || close) && (free(p.x, p.y + r + 14 * k, node.short, size) || here)) el('text', { y: r + 14 * k, class: 'night-label' }, g, node.short);
-      else if (close) el('title', {}, g, node.short);
+      const family = node.kind === 'family';
+      const named = family || close;
+      if (named && free(p.x, p.y + r + 14 * k, node.short, (family ? 16 : 11) * k, family ? DISPLAY : SANS)) el('text', { y: r + 14 * k, class: 'night-label' }, g, node.short);
+      else if (named) el('title', {}, g, node.short);
     }
     if (node.kind === 'tea' && !close) continue;
     g.setAttribute('tabindex', close || node.kind !== 'tea' ? '0' : '-1');
@@ -258,6 +266,8 @@ export function drawNight(svg: SVGSVGElement, web: Web, at: string, trail: strin
     g.addEventListener('click', () => onTap(id));
     g.addEventListener('keydown', event => { if ((event as KeyboardEvent).key === 'Enter') onTap(id); });
   }
+  // Names are claimed in order of importance, but the web is painted in its own order.
+  for (const id of L.ids) gN.appendChild(drawn.get(id)!);
   glide(svg, box);
 }
 
