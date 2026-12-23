@@ -278,7 +278,7 @@ const CollectionShelf: React.FC<{ data: PublicCollectionResponse } & CartHooks> 
       `Chosen by ${curatorName || storeName} · ${visible.length} ${visible.length === 1 ? 'tea' : 'teas'}`),
     url: hereUrl(),
   }), [collection.title, collection.hero_image_url, visible, curatorName, storeName]);
-  const { share, copied: shareCopied, sheet: shareSheet } = useCardShare(shareTarget);
+  const { share, copied: shareCopied, sheet: shareSheet } = useCardShare();
   const handleShare = () => { void share(shareTarget); };
 
   return (

@@ -345,7 +345,7 @@ export const CollectionShareSheet: React.FC<CollectionShareSheetProps> = ({
 /** Copy the tea's shop link to paste anywhere, or send it with its picture card (Adrian, 2026-12-20). */
 const TeaLinkRow: React.FC<{ tea: Product }> = ({ tea }) => {
   const target = useMemo(() => teaShareTarget(tea), [tea]);
-  const { share, copy, copied, sheet } = useCardShare(target);
+  const { share, copy, copied, sheet } = useCardShare();
   return (
     <div className="mx-5 mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-tea-border bg-tea-bg px-3 py-2" data-testid="share-tea-link">
       <span className="min-w-0 text-ui-12 text-tea-text-sec">{target ? 'This tea\'s link' : NO_TEA_LINK}</span>

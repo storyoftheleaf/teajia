@@ -29,7 +29,7 @@ export function SendAsCollection({ productIds, startOpen = false, onMade, onClos
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [made, setMade] = useState<{ url: string; title: string; leftOut: number } | null>(null);
-  const { copied, copy, share, sheet } = useCardShare(made ? { card: collectionCard(made.title), url: made.url } : null);
+  const { copied, copy, share, sheet } = useCardShare();
 
   if (!productIds.length) return null;
   const count = `${productIds.length} ${productIds.length === 1 ? 'tea' : 'teas'}`;

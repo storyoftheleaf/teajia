@@ -557,7 +557,7 @@ function SitSheet({ open, sit, busy, onClose, onChange, api }: {
   };
   const canShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
   const shareTarget = useMemo(() => link ? { card: { title: sit.title, kicker: 'Teajia · A tea sit' }, url: link } : null, [link, sit.title]);
-  const { share } = useCardShare(open ? shareTarget : null, { inSheet: true });
+  const { share } = useCardShare({ inSheet: true });
 
   return (
     <BottomSheet open={open} onOpenChange={next => { if (!next) onClose(); }} title="Send this sit" large>

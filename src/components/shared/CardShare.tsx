@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import type { ShareArticle } from '../article/SharePanel';
 
@@ -6,13 +6,12 @@ import type { ShareArticle } from '../article/SharePanel';
  * The one way anything on the site is shared (Adrian, 2026-12-20: "The share
  * makes much more sense if you can actually see the tea with the share. This
  * should be throughout my whole site"). Every share carries a picture card,
- * drawn by the Read share's own poster (`renderShareCard`), with the link.
+ * drawn by the Read share's own poster (`renderShareCard`): the link's preview on a phone, the sheet's picture on a computer.
  *
- * On a phone, Share opens the phone's own share menu with the card and the
- * link. The card is drawn ahead of the press: a phone opens its menu only
- * while the tap is fresh, and drawing it after the tap can outlast that. On a
- * computer, or when the menu refuses, the share sheet opens with the card,
- * Copy link, Save image and the rest.
+ * On a phone, Share opens the phone's own share menu with the link alone;
+ * the card shows as the link's preview. On a computer, or when the menu
+ * refuses, the share sheet opens with the card, Copy link, Save image and the
+ * rest.
  */
 export type ShareCard = Pick<ShareArticle, 'title' | 'kicker' | 'image' | 'line' | 'plate'> & {
   subtitle?: string;
@@ -45,33 +44,7 @@ function asArticle(card: ShareCard): ShareArticle {
   return { id: slug, slug, title: card.title, subtitle: card.subtitle, kicker: card.kicker, image: card.image, line: card.line, plate: card.plate };
 }
 
-const keyOf = ({ card, url }: ShareTarget) => `${url}|${card.title}|${card.subtitle ?? ''}|${card.image ?? ''}|${card.line?.text ?? ''}|${JSON.stringify(card.plate ?? '')}`;
-const cards = new Map<string, Blob | null>();
-const drawing = new Map<string, Promise<void>>();
-
-/** Draws the card for a share ahead of the press. Safe to call often. */
-export function prepareShareCard(target: ShareTarget) {
-  const key = keyOf(target);
-  if (cards.has(key) || drawing.has(key)) return drawing.get(key);
-  const done = import('../article/SharePanel')
-    .then(m => m.renderShareCard(asArticle(target.card)))
-    .then(blob => { cards.set(key, blob); })
-    .catch(() => { cards.set(key, null); })
-    .finally(() => { drawing.delete(key); });
-  drawing.set(key, done);
-  return done;
-}
-
-// A card still being drawn gets this long before the menu opens without it.
-const LATE_CARD_MS = 400;
-
-/**
- * `ready` is the share this screen offers up front (a tea page's own tea): its
- * card is drawn a moment after the screen settles. A list of shares (a Share
- * beside each collection) passes none; each card is drawn as a finger lands
- * on its button (`prepare`).
- */
-export function useCardShare(ready?: ShareTarget | null, { inSheet = false, piece = false }: {
+export function useCardShare({ inSheet = false, piece = false }: {
   /** A piece of Read: its sheet offers "This page" and "The article". */
   piece?: boolean;
   /** Shared from inside a bottom sheet or a menu, which holds every tap or closes on one: off a phone the link is copied instead of opening a second sheet. */
@@ -80,16 +53,6 @@ export function useCardShare(ready?: ShareTarget | null, { inSheet = false, piec
   const [open, setOpen] = useState<ShareTarget | null>(null);
   const [copied, setCopied] = useState(false);
   const returnFocus = useRef<HTMLElement | null>(null);
-  const readyKey = ready ? keyOf(ready) : '';
-  const readyRef = useRef(ready);
-  readyRef.current = ready;
-
-  useEffect(() => {
-    if (!readyKey || !isPhone()) return;
-    const t = window.setTimeout(() => { if (readyRef.current) void prepareShareCard(readyRef.current); }, 1200);
-    return () => window.clearTimeout(t);
-  }, [readyKey]);
-
   const copy = useCallback(async (url: string) => {
     try {
       await navigator.clipboard.writeText(url);
@@ -101,28 +64,19 @@ export function useCardShare(ready?: ShareTarget | null, { inSheet = false, piec
   const share = useCallback(async (target: ShareTarget) => {
     returnFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     if (isPhone()) {
-      const key = keyOf(target);
-      if (!cards.has(key)) {
-        const pending = prepareShareCard(target);
-        if (pending) await Promise.race([pending, new Promise(r => window.setTimeout(r, LATE_CARD_MS))]);
-      }
-      // The link and the card, no words: words beside a link make a phone
-      // send them as a text file and drop the link's own preview.
-      const data: ShareData = { title: target.card.title, url: target.url };
-      const blob = cards.get(key);
-      if (blob) {
-        const file = new File([blob], `teajia-${slugOf(target.card)}.png`, { type: 'image/png' });
-        if (typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) data.files = [file];
-      }
-      try { await navigator.share(data); return; }
+      // The link alone, no picture and no words (Adrian, 2026-12-23: "The most
+      // important thing is that they click on it and it takes them there").
+      // Instagram, and WhatsApp on an iPhone, keep only the picture when one
+      // goes with the link, and words beside a link make a phone send a text
+      // file. The card is the link's own preview instead: a tea's is drawn by
+      // scripts/tea-share-cards.mjs and named by functions/teaShareCard.ts.
+      try { await navigator.share({ title: target.card.title, url: target.url }); return; }
       catch (e) { if ((e as Error).name === 'AbortError') return; }
       // The menu refused (an old phone, or the tap went stale): the sheet.
     }
     if (inSheet) { await copy(target.url); return; }
     setOpen(target);
   }, [copy, inSheet]);
-
-  const prepare = useCallback((target: ShareTarget) => { if (isPhone()) void prepareShareCard(target); }, []);
 
   // Portalled to the body, so no page's own stacking puts the sheet under the bottom bar.
   const sheet = open && typeof document !== 'undefined' ? createPortal(
@@ -133,5 +87,5 @@ export function useCardShare(ready?: ShareTarget | null, { inSheet = false, piec
     document.body,
   ) : null;
 
-  return { share, prepare, copy, copied, sheet };
+  return { share, copy, copied, sheet };
 }

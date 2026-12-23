@@ -31,6 +31,7 @@
 // nothing but that object and a pure function, so importing it here adds
 // nothing else to the bundle.
 import { hasOwnGivenName } from '../shared/catalog/teaIdentity';
+import { teaCardInputs, teaCardKey } from './teaShareCard';
 import { reviewedLotProse } from '../src/wisdom/reference/namedTeaLots';
 import { GENERATED_ENTRY_OPENERS } from '../src/wisdom/reference/generatedEntryOpeners';
 import { isCuratedReadPath, isReadPathPublic, type ReadPublishOverrides } from '../src/pages/read/articleLive';
@@ -335,10 +336,31 @@ interface PublicProduct {
   description?: string;
   lore?: string;
   image_url?: string;
+  chinese_name?: string | null;
+  additional_images?: string[] | null;
   stock_grams?: number | null;
   retail_price_per_gram_usd?: number | null;
   fixed_retail_price_usd?: number | null;
   orders_paused?: boolean;
+}
+
+/**
+ * The tea's own share card, when one has been drawn for what the tea says now
+ * (functions/teaShareCard.ts, drawn by scripts/tea-share-cards.mjs). Asked
+ * for crawlers only, with a short wait: no card, or a slow answer, leaves the
+ * tea's photo as the preview.
+ */
+export async function teaCardUrl(p: PublicProduct, id: string, workerOrigin: URL): Promise<string | null> {
+  const inputs = teaCardInputs(p);
+  const productId = p.id || id;
+  if (!inputs || !productId) return null;
+  const key = teaCardKey(productId, inputs);
+  try {
+    const res = await fetch(new URL(`/api/media/${key}`, workerOrigin), { method: 'HEAD', signal: AbortSignal.timeout(800) });
+    return res.ok ? `${SITE}/api/media/${key}` : null;
+  } catch {
+    return null;
+  }
 }
 
 async function productMeta(id: string, workerOrigin: URL, path: string): Promise<Meta | null> {
@@ -365,7 +387,8 @@ async function productMeta(id: string, workerOrigin: URL, path: string): Promise
       GENERATED_ENTRY_OPENERS[p.id || id] || p.description || reviewedLotProse(p.id || id, 'lore', p.lore) ||
       (isTeaware ? `${name}, teaware from Teajia.` : `${name}, ${[p.type, 'tea'].filter(Boolean).join(' ')}${origin ? ` from ${origin}` : ''}.`)
     ).slice(0, 300);
-    const image = absoluteMediaUrl(p.image_url);
+    const photo = absoluteMediaUrl(p.image_url);
+    const image = (await teaCardUrl(p, id, workerOrigin)) ?? photo;
     const soldOut = (p.stock_grams ?? 0) <= 0;
     // Tea is priced per gram (50 g reference serving); teaware per unit.
     const price = p.fixed_retail_price_usd != null && p.fixed_retail_price_usd > 0
@@ -377,7 +400,7 @@ async function productMeta(id: string, workerOrigin: URL, path: string): Promise
       '@type': 'Product',
       name,
       description,
-      ...(image && { image }),
+      ...(photo && { image: photo }),
       brand: { '@type': 'Brand', name: 'Teajia' },
       category: isTeaware ? 'Teaware' : `${p.type || ''} Tea`.trim(),
       ...(p.origin_country && { countryOfOrigin: { '@type': 'Country', name: p.origin_country } }),

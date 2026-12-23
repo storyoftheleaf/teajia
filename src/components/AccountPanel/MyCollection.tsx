@@ -45,7 +45,7 @@ export const MyCollection: React.FC<MyCollectionProps> = ({ onBack, onViewItem }
     url: buildShareUrl(),
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }), [favoriteItems, favoriteTeas]);
-  const { share, copy, copied, sheet } = useCardShare(authUser ? null : shareTarget);
+  const { share, copy, copied, sheet } = useCardShare();
   const handleShare = () => { void share(shareTarget); };
   const handleCopyLink = () => { void copy(buildShareUrl()); };
 
