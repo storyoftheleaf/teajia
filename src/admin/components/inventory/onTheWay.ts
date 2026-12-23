@@ -62,19 +62,22 @@ export interface WayRow {
 
 export const NO_SUPPLIER = 'Unknown';
 type Entry = Pick<TeaCompassEntry, 'id' | 'name' | 'shopName' | 'chineseName' | 'type' | 'category' | 'vendorName' | 'vendorId' | 'status' | 'decision'
-  | 'priceAmount' | 'priceCurrency' | 'pricePerUnitGrams'>;
+  | 'priceAmount' | 'priceCurrency' | 'pricePerUnitGrams' | 'buyTotal' | 'buyQuantityGrams' | 'buyQuantityUnits'>;
 const text = (value: unknown) => (typeof value === 'string' && value.trim() ? value.trim() : null);
 const number = (value: unknown) => (value === null || value === undefined || value === '' || !Number.isFinite(Number(value)) ? null : Number(value));
 const money = (value: unknown) => { const code = text(value); return code && code !== 'UNK' ? canonicalCurrency(code) ?? code : null; };
 
-/** The quote for this much of the tea, or null when no price or no size was said. */
-export function quotedCost(entry: Pick<Entry, 'priceAmount' | 'pricePerUnitGrams' | 'priceCurrency' | 'category'> | undefined, quantity: number | null, unit: 'g' | 'unit'): { cost: number; currency: string } | null {
-  const price = number(entry?.priceAmount);
+/** This much of the tea at what was paid, else at the price agreed: the worker's
+ *  own rule (capturedHolding.ts). Null when no price or no size was said. */
+export function quotedCost(entry: Pick<Entry, 'priceAmount' | 'pricePerUnitGrams' | 'priceCurrency' | 'category' | 'buyTotal' | 'buyQuantityGrams' | 'buyQuantityUnits'> | undefined, quantity: number | null, unit: 'g' | 'unit'): { cost: number; currency: string } | null {
+  const paid = number(entry?.buyTotal);
+  const amount = paid ?? number(entry?.priceAmount);
   const currency = money(entry?.priceCurrency);
-  if (!entry || price === null || quantity === null || !currency) return null;
-  if (unit === 'unit') return { cost: price * quantity, currency };
-  const per = number(entry.pricePerUnitGrams);
-  return per !== null && per > 0 ? { cost: price * quantity / per, currency } : null;
+  if (!entry || amount === null || quantity === null || !currency) return null;
+  const basis = paid !== null ? number(unit === 'unit' ? entry.buyQuantityUnits : entry.buyQuantityGrams)
+    : unit === 'unit' ? 1 : number(entry.pricePerUnitGrams);
+  if (basis !== null && basis > 0) return { cost: amount * quantity / basis, currency };
+  return amount === 0 ? { cost: 0, currency } : null;
 }
 
 /** What the shelf already says about a product: its type and the Curate tea it came from. */

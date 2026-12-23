@@ -122,11 +122,10 @@ export function useOnTheWay({ view, accountId, products, entries, holdings, teaw
   const [params, setParams] = useSearchParams();
   const raw = params.get('step');
   const step = on && isStep(raw) ? raw : null;
-  // What is open beside the list is a step: seller:<name>, came:<name> or tea:<row id>.
+  // What is open beside the list is a step: seller:<name>, came:<name>, tea:<row id> or order (the basket).
   const [open, setOpen] = useStepParam('way');
   const { rows: everyRow, tracking } = useWayRows(accountId, products, entries, view !== null);
   const lately = useQuery({ queryKey: ['on-the-way-arrived', accountId], queryFn: () => api.onTheWay.arrived(), enabled: on && !!accountId, staleTime: 30_000 });
-  const [basket, setBasket] = useState(false);
   const [menu, setMenu] = useState<{ x: number; y: number; row: WayRow } | null>(null);
   const rows = useMemo(() => everyRow.filter(row => (row.type === 'Teaware' || row.parts.every(part => part.unit === 'unit')) === teaware), [everyRow, teaware]);
   const held = useMemo(() => new Map((holdings ?? []).map(holding => [String(holding.entry.id), holding])), [holdings]);
@@ -168,7 +167,7 @@ export function useOnTheWay({ view, accountId, products, entries, holdings, teaw
     return grams ? `sample here, ${grams} g` : 'sample here';
   }, [view, ofEntry, entries, held, known, sampleGrams]);
 
-  const placeOrder = (group: WaySupplier) => { readyTheOrder(group.rows.flatMap(row => row.parts)); setBasket(true); };
+  const placeOrder = (group: WaySupplier) => { readyTheOrder(group.rows.flatMap(row => row.parts)); setOpen('order'); };
   const head: OnTheWay['head'] = label => {
     const group = !on || step === 'arrived' ? undefined : supplierOf(label);
     if (!group) return null;
@@ -236,10 +235,10 @@ export function useOnTheWay({ view, accountId, products, entries, holdings, teaw
     arrived: productId => { const row = coming.find(product => product.id === productId)?.way; if (row && arrivable(row.parts).length) setOpen(`tea:${row.id}`); else if (row) say('Place the order first, then it can arrive.', 'info'); },
     over: on ? <>
       {phone ? <BottomSheet open={!!body} onOpenChange={value => { if (!value) close(); }} title={list ? 'It arrived' : 'On the way'} large><div className="px-4 pb-nav-gap">{body}</div></BottomSheet> : null}
-      {basket ? <CartPanel mode="buying" isOpen onClose={() => setBasket(false)} /> : null}
+      {open === 'order' ? <CartPanel mode="buying" isOpen onClose={close} /> : null}
       {menu ? <PointerMenu at={menu} label={menu.row.name} testId="way-step-menu" onClose={() => setMenu(null)} items={menu.row.step === 'next'
         ? [{ label: 'Place the order', run: () => { const found = supplierOf(menu.row.vendorName); if (found) placeOrder(found); } }]
-        : [...(menu.row.step === 'shipped' ? [{ label: 'Ordered', run: () => { void move(menu.row, 'ordered'); } }] : [{ label: 'Shipped', run: () => { void move(menu.row, 'shipped'); } }]),
+        : [...(menu.row.step === 'shipped' ? (arrivable(menu.row.parts).some(part => part.kind === 'line' && !part.orderId) ? [] : [{ label: 'Ordered', run: () => { void move(menu.row, 'ordered'); } }]) : [{ label: 'Shipped', run: () => { void move(menu.row, 'shipped'); } }]),
           { label: 'Arrived', run: () => setOpen(`tea:${menu.row.id}`) }]} /> : null}
     </> : null,
   };

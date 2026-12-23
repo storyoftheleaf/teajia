@@ -1,5 +1,6 @@
 import { capturedHoldingFields } from './capturedHolding';
 import { compassHolding } from './compassHoldings';
+import { receiptHoldingTeaId } from './curateMergeLink';
 import { effectiveInventoryPurpose, remainingReceiptQuantity } from './inventoryDomain';
 
 /**
@@ -109,7 +110,7 @@ async function arriveOrderLine(deps: OnTheWayDeps, input: ArriveInput): Promise<
   }
   await closeCovered(deps, input.covers, line);
   const joined = line.unit === 'g' && line.intended_purpose !== 'sample' && line.source_compass_entry_id
-    ? await joinLeftoverSample(deps, String(line.source_compass_entry_id), String(line.product_id)) : 0;
+    ? await joinLeftoverSample(deps, String(line.source_compass_entry_id), String(line.product_id), input.key) : 0;
   return { status: 200, value: { product_id: line.product_id, quantity: input.quantity, sample_grams_joined: joined } };
 }
 
@@ -122,40 +123,44 @@ async function arriveProposal(deps: OnTheWayDeps, input: ArriveInput): Promise<R
   if (before.unit === 'unit' && !Number.isInteger(input.quantity)) return refuse(400, 'Pieces are whole numbers');
   const ordered = Number(before.quantity);
   const short = before.status === 'pending' ? ordered - input.quantity : 0;
-  if (before.status === 'pending' && short !== 0) {
-    await db.prepare(`UPDATE curate_receipt_proposals SET quantity = ?, updated_at = datetime('now') WHERE id = ? AND account_id = ? AND status = 'pending'`)
-      .bind(input.quantity, before.id, accountId).run();
+  // The split is one write made before the receipt, so a request that dies part
+  // way leaves two arrivals that still add up to what was ordered.
+  const restId = input.rest === 'coming' && short > 0 ? crypto.randomUUID() : null;
+  if (short !== 0) {
+    const weigh = db.prepare(`UPDATE curate_receipt_proposals SET quantity = ?, updated_at = datetime('now') WHERE id = ? AND account_id = ? AND status = 'pending'`)
+      .bind(input.quantity, before.id, accountId);
+    await db.batch(restId ? [db.prepare(`INSERT INTO curate_receipt_proposals
+        (id, account_id, compass_entry_id, import_id, import_item_id, product_id, batch_id, product_name, product_type,
+         purpose, quantity, unit, acquisition_kind, acquisition_state, tracking_number, idempotency_key, proposed_by_user_id)
+      SELECT ?, account_id, compass_entry_id, import_id, import_item_id, product_id, batch_id, product_name, product_type,
+         purpose, ?, unit, acquisition_kind, acquisition_state, tracking_number, ?, ? FROM curate_receipt_proposals WHERE id = ? AND account_id = ? AND status = 'pending'`)
+      .bind(restId, short, `curate:rest:${before.id}:${input.key}`, deps.userId, before.id, accountId), weigh] : [weigh]);
   }
   if (before.status === 'pending' && before.purpose !== 'sample') {
     const holding = before.product_id
       ? await db.prepare('SELECT * FROM products WHERE id = ? AND account_id = ?').bind(before.product_id, accountId).first<Row>()
-      : before.compass_entry_id ? await compassHolding(db, accountId, String(before.compass_entry_id)) as Row | null : null;
+      : before.compass_entry_id ? await compassHolding(db, accountId, await receiptHoldingTeaId(db, accountId, String(before.compass_entry_id))) as Row | null : null;
     const purpose = await landsIn(deps, holding);
     if (purpose !== before.purpose) await db.prepare(`UPDATE curate_receipt_proposals SET purpose = ? WHERE id = ? AND account_id = ? AND status = 'pending'`).bind(purpose, before.id, accountId).run();
   }
   const accepted = await deps.acceptProposal(before.id);
   const value = await accepted.json() as Row;
   if (!accepted.ok) {
-    if (short !== 0) await db.prepare(`UPDATE curate_receipt_proposals SET quantity = ?, updated_at = datetime('now') WHERE id = ? AND account_id = ? AND status = 'pending'`)
-      .bind(ordered, before.id, accountId).run();
+    if (short !== 0) await db.batch([
+      db.prepare(`DELETE FROM curate_receipt_proposals WHERE id = ? AND account_id = ? AND status = 'pending'`).bind(restId ?? '', accountId),
+      db.prepare(`UPDATE curate_receipt_proposals SET quantity = ?, updated_at = datetime('now') WHERE id = ? AND account_id = ? AND status = 'pending'`)
+        .bind(ordered, before.id, accountId),
+    ]);
     return { status: accepted.status, value };
   }
   if (before.status === 'pending' && before.purpose !== 'sample' && before.compass_entry_id) await carryCost(deps, before, input.quantity, String(value.product_id));
-  if (input.rest === 'coming' && short > 0) {
-    await db.prepare(`INSERT INTO curate_receipt_proposals
-        (id, account_id, compass_entry_id, import_id, import_item_id, product_id, batch_id, product_name, product_type,
-         purpose, quantity, unit, acquisition_kind, acquisition_state, idempotency_key, proposed_by_user_id)
-      SELECT ?, account_id, compass_entry_id, import_id, import_item_id, product_id, batch_id, product_name, product_type,
-         purpose, ?, unit, acquisition_kind, acquisition_state, ?, ? FROM curate_receipt_proposals WHERE id = ? AND account_id = ?`)
-      .bind(crypto.randomUUID(), short, `curate:rest:${before.id}`, deps.userId, before.id, accountId).run();
-  }
   const joined = before.unit === 'g' && before.purpose !== 'sample' && before.compass_entry_id
-    ? await joinLeftoverSample(deps, String(before.compass_entry_id), String(value.product_id)) : 0;
+    ? await joinLeftoverSample(deps, String(before.compass_entry_id), String(value.product_id), String(before.id)) : 0;
   return { status: 200, value: { product_id: value.product_id, quantity: input.quantity, sample_grams_joined: joined } };
 }
 
 /** The cost On the way showed (what was paid, else the price agreed) goes with the tea.
- *  Only onto a holding with no cost and nothing but this leaf: stock is never repriced. */
+ *  Only onto a holding with no cost and nothing but this leaf, and never onto a tea the shop is showing: no customer price moves. */
 async function carryCost(deps: OnTheWayDeps, arrival: Row, quantity: number, productId: string) {
   const { db, accountId } = deps;
   const entry = await db.prepare('SELECT * FROM tea_compass_entries WHERE id = ? AND account_id = ?').bind(arrival.compass_entry_id, accountId).first<Row>();
@@ -164,7 +169,7 @@ async function carryCost(deps: OnTheWayDeps, arrival: Row, quantity: number, pro
   if (cost.cost_amount == null || cost.quantity_purchased == null) return;
   const held = arrival.unit === 'g' ? 'stock_grams' : 'quantity_units';
   const put = await db.prepare(`UPDATE products SET cost_amount = ?, cost_currency = ?, cost_currency_source = 'stated', quantity_purchased = ?
-    WHERE id = ? AND account_id = ? AND cost_amount IS NULL AND ${held} = ?`)
+    WHERE id = ? AND account_id = ? AND cost_amount IS NULL AND COALESCE(is_public, 0) = 0 AND ${held} = ?`)
     .bind(cost.cost_amount, cost.cost_currency, cost.quantity_purchased, productId, accountId, quantity).run();
   if (put.meta?.changes) await db.prepare(`UPDATE product_listings SET cost_amount = ?, cost_currency = ?, cost_currency_source = 'stated', quantity_purchased = ?
     WHERE legacy_product_id = ? AND account_id = ?`).bind(cost.cost_amount, cost.cost_currency, cost.quantity_purchased, productId, accountId).run();
@@ -185,14 +190,15 @@ async function closeCovered(deps: OnTheWayDeps, ids: string[], line: Row) {
  * once and its portion archived, so its tastings stay readable. A portion
  * nobody weighed adds nothing.
  */
-export async function joinLeftoverSample(deps: OnTheWayDeps, entryId: string, productId: string): Promise<number> {
+export async function joinLeftoverSample(deps: OnTheWayDeps, entryId: string, productId: string, arrivalKey: string): Promise<number> {
   const { db, accountId } = deps;
   const portions = (await db.prepare(`SELECT s.id, s.grams, s.grams_known, s.status FROM tea_samples s
       JOIN tea_sample_sets ss ON ss.id = s.set_id AND ss.account_id = s.account_id
      WHERE s.account_id = ? AND s.compass_entry_id = ? AND s.archived_at IS NULL AND ss.archived = 0 AND ss.purpose = 'sourcing' ORDER BY s.id`)
     .bind(accountId, entryId).all<Row>()).results;
   const holdings = (await db.prepare(`SELECT id, stock_grams FROM products WHERE account_id = ? AND source_compass_entry_id = ? AND id <> ?
-      AND COALESCE(inventory_purpose, CASE WHEN COALESCE(is_sample, 0) = 1 THEN 'sample' ELSE 'working' END) = 'sample' AND COALESCE(stock_grams, 0) > 0 ORDER BY id`)
+      AND COALESCE(inventory_purpose, CASE WHEN COALESCE(is_sample, 0) = 1 THEN 'sample' ELSE 'working' END) = 'sample'
+      AND (COALESCE(stock_grams, 0) > 0 OR EXISTS (SELECT 1 FROM stock_ledger l WHERE l.account_id = products.account_id AND l.product_id = products.id)) ORDER BY id`)
     .bind(accountId, entryId, productId).all<Row>()).results;
   let joined = 0;
   const archive = (ids: string[], guard: string) => ids.map(id => db.prepare(`UPDATE tea_samples SET archived_at = datetime('now'), updated_at = datetime('now')
@@ -200,14 +206,19 @@ export async function joinLeftoverSample(deps: OnTheWayDeps, entryId: string, pr
     .bind(id, accountId, accountId, guard));
   for (const holding of holdings) {
     const grams = Number(holding.stock_grams);
+    if (!(grams > 0)) continue; // Drunk to the last gram: its portion holds nothing more.
     const moved = await deps.move(String(holding.id), {
       movement_type: 'transfer', unit: 'g', quantity: grams, expected_balance: grams, destination_product_id: productId,
-      idempotency_key: `sample-joins:${holding.id}:${productId}`, note: 'The rest of the sample joined the stock',
+      idempotency_key: `sample-joins:${holding.id}:${arrivalKey}`, note: 'The rest of the sample joined the stock',
     }, guard => archive(portions.map(portion => String(portion.id)), guard));
     if (moved.status < 400) joined += grams;
   }
   // The shelf holding above was the same bag as its portion, so it is not added again.
-  if (holdings.length) return joined;
+  if (holdings.length) {
+    if (portions.length && holdings.every(holding => !(Number(holding.stock_grams) > 0))) await db.batch(portions.map(portion =>
+      db.prepare(`UPDATE tea_samples SET archived_at = datetime('now'), updated_at = datetime('now') WHERE id = ? AND account_id = ? AND archived_at IS NULL`).bind(portion.id, accountId)));
+    return joined;
+  }
   for (const portion of portions) {
     const grams = Number(portion.grams);
     if (portion.status === 'requested' || !Number(portion.grams_known) || !(grams > 0)) continue;

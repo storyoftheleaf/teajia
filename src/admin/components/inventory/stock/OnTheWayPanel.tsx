@@ -139,7 +139,8 @@ export function WaySupplierCard({ group, documents, onArrived, onOrder, onOpen, 
   const [messaging, setMessaging] = useState<LedgerTransaction | null>(null);
   const parts = group.rows.flatMap(row => row.parts);
   const placed = arrivable(parts);
-  const parcels = parcelsOf(group.rows);
+  // A delivery with no order behind it has nowhere to keep a number.
+  const parcels = parcelsOf(group.rows).filter(parcel => parcel.parts.some(part => part.kind === 'arrival' || part.orderId));
   const steps = [...new Set(group.rows.map(row => row.step))];
   const shipped = placed.length > 0 && placed.every(part => part.step === 'shipped');
   const listed = placed.length ? placed : parts;
@@ -152,7 +153,7 @@ export function WaySupplierCard({ group, documents, onArrived, onOrder, onOpen, 
     <h2 className="stock-tea-rail-name">{group.label}</h2>
     {placed.length > 0 ? <div className="stock-tea-rail-acts">
       <Button variant="plain" type="button" className="stock-tea-rail-act" onClick={message}><MessageSquare size={16} aria-hidden="true" /><span>Message</span></Button>
-      <Button variant="plain" type="button" className="stock-tea-rail-act" aria-expanded={tracking} onClick={() => setTracking(open => !open)}><Truck size={16} aria-hidden="true" /><span>Tracking</span></Button>
+      {parcels.length ? <Button variant="plain" type="button" className="stock-tea-rail-act" aria-expanded={tracking} onClick={() => setTracking(open => !open)}><Truck size={16} aria-hidden="true" /><span>Tracking</span></Button> : null}
       {documents.map(document => <PurchaseInvoiceEvidence key={document.import_id} look="square" importId={document.import_id} title={document.title} />)}
     </div> : null}
     {tracking ? parcels.map(parcel => <TrackingLine key={parcel.key} parcel={parcel} alone={parcels.length === 1} say={say} />) : null}
