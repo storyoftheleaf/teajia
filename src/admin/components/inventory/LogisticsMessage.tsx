@@ -11,16 +11,16 @@ export function LogisticsMessage({ manifest }: { manifest: LogisticsManifest }) 
   const [draft, setDraft] = useState('');
   const [notice, setNotice] = useState('');
   return <>
-    <button type="button" className="tap-target purchase-tracking-button" onClick={() => { setDraft(manifestMessage(manifest)); setNotice(''); setOpen(true); }}>Message</button>
+    <button type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button" onClick={() => { setDraft(manifestMessage(manifest)); setNotice(''); setOpen(true); }}>Message</button>
     <TrackingTask open={open} onClose={() => setOpen(false)} title="Message to logistics">
       <div className="space-y-3">
         <p className={`${T.body} text-tea-text-sec`}>Chinese + English. Review the details, then copy into your conversation with {manifest.company}. Changes here affect this message only.</p>
         <div className="logistics-actions">
-          <button type="button" className="tap-target purchase-tracking-button" onClick={async () => {
+          <button type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button" onClick={async () => {
             try { await navigator.clipboard.writeText(draft); setNotice('Copied. Paste into your message.'); }
             catch { setNotice('Copy was unavailable. Select the text below or save the text file.'); }
           }}>Copy message</button>
-          <button type="button" className="tap-target purchase-tracking-button" onClick={() => downloadMessage(manifest.title, draft)}>Save text</button>
+          <button type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button" onClick={() => downloadMessage(manifest.title, draft)}>Save text</button>
           {notice && <span role="status" className="text-tea-text-sec">{notice}</span>}
         </div>
         <label className={`block ${T.label}`} htmlFor={draftId}>Message</label>

@@ -110,7 +110,7 @@ const BuyingLine: React.FC<{ tx: LedgerTransaction; item: LedgerLineItem }> = ({
         )}
       </div>
       <div className="flex items-center gap-2 mt-2">
-        <div role="radiogroup" aria-label={`How ${item.name} ships`} className="grid grid-cols-3 w-[168px] bg-tea-surface">
+        <div role="radiogroup" aria-label={`How ${item.name} ships`} className="grid grid-cols-3 w-[168px]">
           {SHIP.map((m) => (
             <button key={m.value} type="button" role="radio" aria-checked={shipBy === m.value} onClick={() => updateLineItem(tx.id, item.id, { shipBy: m.value })}
               className={`h-[34px] text-ui-12 transition-colors ${tileFill(shipBy === m.value)}`}>{m.label}</button>
@@ -215,7 +215,7 @@ export const BuyingBasket: React.FC<{ onClose: () => void }> = ({ onClose }) => 
             {totals.modes.map((mode) => {
               const route = routes.find((r) => r.mode === mode);
               return (
-                <div key={mode} data-testid="receiving-tile" className="min-h-[48px] px-3 py-2 bg-tea-surface flex flex-col justify-center">
+                <div key={mode} data-testid="receiving-tile" className="checkout-tile min-h-[48px] px-3 py-2 flex flex-col justify-center">
                   <span className="block font-body text-ui-14 leading-tight text-tea-text truncate">{route?.destination || (mode === 'air' ? 'The shop' : 'No boat route yet')}</span>
                   <span className="font-body text-ui-11 leading-tight text-tea-text-sec">{route?.destination || mode === 'air' ? (mode === 'air' ? 'air arrives here' : 'boat leaves from here') : 'add one in Settings'}</span>
                 </div>
@@ -238,7 +238,7 @@ export const BuyingBasket: React.FC<{ onClose: () => void }> = ({ onClose }) => 
               {unpriced ? ` · ${unpriced} without a price` : ''}
             </span>
           </div>
-          <Button type="button" fullWidth className="flex-1 min-w-0 whitespace-nowrap !px-4" loading={placing} onClick={placeAll}>{placing ? 'Placing…' : 'Place order'}</Button>
+          <Button type="button" fullWidth className="flex-1 min-w-0 " loading={placing} onClick={placeAll}>{placing ? 'Placing…' : 'Place order'}</Button>
         </div>
       )}
     </div></div>

@@ -46,7 +46,7 @@ export const PayInvoicePaid: React.FC<{
   return (
     <div className="mt-4 rounded-md border border-tea-border bg-tea-surface px-4 py-4" data-testid="pay-paid">
       <p className="text-ui-14 text-tea-text-sec">Sent it? Let {seller} know in one tap.</p>
-      <Button className="mt-3" fullWidth loading={state === 'sending'} onClick={send} data-testid="pay-paid-button">
+      <Button className="mt-3 btn-words" fullWidth loading={state === 'sending'} onClick={send} data-testid="pay-paid-button">
         I've paid{amountLabel ? ` ${amountLabel}` : ''}
       </Button>
       {state === 'error' && <p role="alert" className="mt-2 text-ui-13 text-tea-text-sec">That did not reach {seller}. Try again, or tell them on WhatsApp.</p>}

@@ -36,7 +36,7 @@ export function SampleChoice({ item, inHand, onItIsHere, weigh }: {
         <div className="flex flex-wrap items-center gap-1" aria-label="How much to ask for">
           {SAMPLE_LIST_GRAMS.map(g => (
             <button key={g} type="button" aria-pressed={listed.grams === g} onClick={() => updateGrams(item.id, g)}
-              className={`tap-target min-h-tap rounded px-2 text-ui-12 tabular-nums ${listed.grams === g ? 'bg-tea-accent-sub text-tea-text' : 'text-tea-text-sec hover:text-tea-text'}`}>{g}g</button>
+              className={`btn-chip tap-target${listed.grams === g ? ' is-active' : ''}`}>{g}g</button>
           ))}
           <button type="button" className="tap-target min-h-tap px-2 text-ui-12 text-tea-text-sec hover:text-tea-text" onClick={() => { removeItem(item.id); setShown(null); }}>Remove</button>
         </div>

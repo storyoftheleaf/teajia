@@ -38,7 +38,7 @@ function TeaUiReference() {
           <button type="button" className="tap-target text-ui-13 text-tea-text-sec" onClick={toggleTheme}>{light ? 'Dark mode' : 'Light mode'}</button>
         </header>
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <button type="button" className="cta-solid min-h-11 rounded-md px-4 text-ui-13" onClick={() => setTasting(cards[0])}>Open full tasting</button>
+          <button type="button" className="btn-primary" onClick={() => setTasting(cards[0])}>Open full tasting</button>
           <span className="text-ui-12 text-tea-text-sec">Preview saves stay on this page.</span>
         </div>
         <section aria-labelledby="reference-library">

@@ -207,7 +207,7 @@ const TableCardPage: React.FC = () => {
                     disabled={submitting}
                     onClick={() => handleVerdictClick(value)}
                     className={[
-                      'relative py-5 px-6 rounded-md text-left transition-all duration-200 disabled:opacity-60',
+                      'relative py-5 px-6 text-left transition-all duration-200 disabled:opacity-60',
                       isSelected
                         ? 'bg-tea-gold/10 border border-tea-gold'
                         : isOther

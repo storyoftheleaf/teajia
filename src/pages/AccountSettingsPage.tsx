@@ -326,7 +326,7 @@ export default function AccountSettingsPage() {
           <section aria-labelledby="appearance-heading" className="border border-tea-border rounded-md bg-tea-surface p-4 md:p-5">
             <h2 id="appearance-heading" className={TYPOGRAPHY_CLASSES.h3}>Appearance</h2>
             <div role="radiogroup" aria-label="Theme" className="mt-3 grid grid-cols-2 gap-2 rounded-md border border-tea-border p-1">
-              {(['light', 'dark'] as const).map(option => <button key={option} type="button" role="radio" aria-checked={theme === option} onClick={e => { if (theme !== option) toggleTheme(e); }} className={`min-h-tap flex items-center justify-center gap-2 rounded text-ui-13 transition-colors ${theme === option ? 'cta-solid' : 'text-tea-text-sec hover:text-tea-text hover:bg-tea-accent-sub'}`}>
+              {(['light', 'dark'] as const).map(option => <button key={option} type="button" role="radio" aria-checked={theme === option} onClick={e => { if (theme !== option) toggleTheme(e); }} className="btn-chip">
                 {option === 'light' ? <Icons.Sun className="h-4 w-4" /> : <Icons.Moon className="h-4 w-4" />}{option === 'light' ? 'Light' : 'Dark'}
               </button>)}
             </div>
@@ -347,7 +347,7 @@ export default function AccountSettingsPage() {
           <div><label htmlFor="delete-confirm" className={labelClass}>Type DELETE to confirm</label><input id="delete-confirm" type="text" value={deleteConfirmText} onChange={e => setDeleteConfirmText(e.target.value)} className={inputClass} autoComplete="off" /></div>
           <div><label htmlFor="delete-password" className={labelClass}>Your password</label><input id="delete-password" type="password" autoComplete="current-password" value={deletePassword} onChange={e => setDeletePassword(e.target.value)} className={inputClass} required /></div>
           <FormError error={deleteError} />
-          <button type="submit" disabled={deleteLoading || deleteConfirmText !== 'DELETE' || hasPassword !== true} className="min-h-tap inline-flex items-center gap-2 rounded-md border border-tea-border px-4 py-2 text-ui-13 text-tea-text hover:bg-tea-accent-sub disabled:opacity-40 disabled:cursor-not-allowed">{deleteLoading && <Loader2 size={14} className="animate-spin" />}Permanently delete account</button>
+          <button type="submit" disabled={deleteLoading || deleteConfirmText !== 'DELETE' || hasPassword !== true} className="btn-secondary">{deleteLoading && <Loader2 size={14} className="animate-spin" />}Permanently delete account</button>
         </form>
       </details>
       </>

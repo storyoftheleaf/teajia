@@ -58,7 +58,7 @@ export const VendorCurateTeasCard: React.FC<{ vendorId: string; stockedIds: Set<
           <Link
             key={tea.id}
             to={vendorLinks.curateTea(tea.id)}
-            className="flex items-center gap-3 py-3 border-b border-tea-border last:border-0 -mx-2 px-2 rounded-md transition-colors hover:bg-tea-accent-sub focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50"
+            className="flex items-center gap-3 py-3 border-b border-tea-border last:border-0 -mx-2 px-2 transition-colors hover:bg-tea-accent-sub focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50"
           >
             <div className="min-w-0 flex-1">
               <p className="text-ui-13 text-tea-text truncate">{tea.given_name || tea.name || tea.chinese_name || 'A tea'}</p>

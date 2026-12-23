@@ -160,7 +160,7 @@ const EditorSheet: React.FC<EditorSheetProps> = ({ member, isViewerOwner, onClos
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 -ml-1.5 rounded-md text-tea-text-sec hover:text-tea-text transition-colors tap-target"
+            className="p-1.5 -ml-1.5 text-tea-text-sec hover:text-tea-text transition-colors tap-target"
             aria-label="Close"
             title="Close"
           >
@@ -196,7 +196,7 @@ const EditorSheet: React.FC<EditorSheetProps> = ({ member, isViewerOwner, onClos
                       key={preset.id}
                       type="button"
                       onClick={() => applyPreset(preset.bundles)}
-                      className={`w-full text-left py-2.5 px-3 -mx-3 rounded-[2px] transition-colors hover:bg-tea-elevated/50 ${
+                      className={`w-full text-left py-2.5 px-3 -mx-3 transition-colors hover:bg-tea-elevated/50 ${
                         active ? 'text-tea-gold' : 'text-tea-text-sec hover:text-tea-text'
                       }`}
                     >
@@ -220,7 +220,7 @@ const EditorSheet: React.FC<EditorSheetProps> = ({ member, isViewerOwner, onClos
                       type="button"
                       onClick={() => toggle(bundle)}
                       aria-pressed={active}
-                      className={`w-full text-left py-3 px-3 -mx-3 rounded-[2px] transition-colors hover:bg-tea-elevated/50 ${
+                      className={`w-full text-left py-3 px-3 -mx-3 transition-colors hover:bg-tea-elevated/50 ${
                         active ? 'text-tea-gold' : 'text-tea-text-sec hover:text-tea-text'
                       }`}
                     >
@@ -244,7 +244,7 @@ const EditorSheet: React.FC<EditorSheetProps> = ({ member, isViewerOwner, onClos
                 aria-checked={atlas}
                 onClick={() => { if (!atlasLocked) setAtlas(v => !v); }}
                 disabled={atlasLocked}
-                className={`w-full text-left py-3 px-3 -mx-3 rounded-[2px] transition-colors hover:bg-tea-elevated/50 disabled:hover:bg-transparent ${
+                className={`w-full text-left py-3 px-3 -mx-3 transition-colors hover:bg-tea-elevated/50 disabled:hover:bg-transparent ${
                   atlas ? 'text-tea-gold' : 'text-tea-text-sec hover:text-tea-text'
                 }`}
               >
@@ -506,7 +506,7 @@ export const AccessView: React.FC = () => {
             <button
               type="button"
               onClick={copyInviteLink}
-              className="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-tea-border text-tea-text-sec hover:text-tea-text transition-colors text-ui-12 tap-target"
+              className="btn-secondary shrink-0"
             >
               {inviteLink.copied ? <Check size={12} /> : <Copy size={12} />}
               {inviteLink.copied ? 'Copied' : 'Copy'}
@@ -591,7 +591,7 @@ export const AccessView: React.FC = () => {
                         key={preset.id}
                         type="button"
                         onClick={() => setAddPreset(preset.id)}
-                        className={`text-left rounded-md border px-3 py-2 transition-colors ${
+                        className={`text-left border px-3 py-2 transition-colors ${
                           active
                             ? 'border-tea-gold/40 bg-tea-gold/10 text-tea-text'
                             : 'border-tea-border text-tea-text-sec hover:text-tea-text hover:bg-tea-accent-sub'
@@ -664,7 +664,7 @@ const RosterRow: React.FC<RosterRowProps> = ({ member, onClick, isSelf }) => {
 
   const Wrap: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     onClick ? (
-      <button type="button" onClick={onClick} className="w-full text-left py-4 -mx-3 px-3 rounded-[2px] hover:bg-tea-elevated/40 transition-colors group">
+      <button type="button" onClick={onClick} className="w-full text-left py-4 -mx-3 px-3 hover:bg-tea-elevated/40 transition-colors group">
         {children}
       </button>
     ) : (

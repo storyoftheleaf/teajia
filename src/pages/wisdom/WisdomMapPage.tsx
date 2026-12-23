@@ -246,7 +246,7 @@ const NamedView: React.FC<{
       <div className="flex flex-wrap gap-2">
         {TIE_KEY.map(([kind, words]) => (
           <button key={kind} type="button" aria-pressed={!hidden.has(kind)} onClick={() => toggle(kind)}
-            className={`wisdom-web tap-target inline-flex items-center gap-2 rounded-full border border-tea-border px-3 py-1 font-sans text-ui-13 transition-colors ${hidden.has(kind) ? 'text-tea-text-dim opacity-60' : 'bg-tea-surface text-tea-gold'}`}>
+            className={`wisdom-web btn-chip tap-target ${hidden.has(kind) ? 'opacity-60' : 'is-active'}`}>
             <TieSample kind={kind} />{words}
           </button>
         ))}

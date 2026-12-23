@@ -279,18 +279,18 @@ const FormatToolbar = ({ position, onFormat }: { position: { top: number; left: 
       onMouseDown={(e) => e.preventDefault()}
     >
         <div className="flex gap-1 border-r border-tea-border pr-2 mr-1">
-            <button onClick={() => onFormat('font', 'font-body')} className="p-2 hover:bg-tea-gold/10 rounded-md text-tea-text/70 hover:text-tea-text" title="Serif"><span className="font-body text-sm">S</span></button>
-            <button onClick={() => onFormat('font', 'font-sans')} className="p-2 hover:bg-tea-gold/10 rounded-md text-tea-text/70 hover:text-tea-text" title="Sans"><span className="font-sans text-sm">S</span></button>
-            <button onClick={() => onFormat('font', 'font-mono')} className="p-2 hover:bg-tea-gold/10 rounded-md text-tea-text/70 hover:text-tea-text" title="Mono"><span className="font-mono text-sm">M</span></button>
+            <button onClick={() => onFormat('font', 'font-body')} className="p-2 hover:bg-tea-gold/10 text-tea-text/70 hover:text-tea-text" title="Serif"><span className="font-body text-sm">S</span></button>
+            <button onClick={() => onFormat('font', 'font-sans')} className="p-2 hover:bg-tea-gold/10 text-tea-text/70 hover:text-tea-text" title="Sans"><span className="font-sans text-sm">S</span></button>
+            <button onClick={() => onFormat('font', 'font-mono')} className="p-2 hover:bg-tea-gold/10 text-tea-text/70 hover:text-tea-text" title="Mono"><span className="font-mono text-sm">M</span></button>
         </div>
         <div className="flex gap-1 border-r border-tea-border pr-2 mr-1">
-            <button onClick={() => onFormat('weight', 'font-bold')} className="p-2 hover:bg-tea-gold/10 rounded-md text-tea-text/70 hover:text-tea-text font-bold text-sm">B</button>
-            <button onClick={() => onFormat('style', 'italic')} className="p-2 hover:bg-tea-gold/10 rounded-md text-tea-text/70 hover:text-tea-text italic font-body text-sm">I</button>
+            <button onClick={() => onFormat('weight', 'font-bold')} className="p-2 hover:bg-tea-gold/10 text-tea-text/70 hover:text-tea-text font-bold text-sm">B</button>
+            <button onClick={() => onFormat('style', 'italic')} className="p-2 hover:bg-tea-gold/10 text-tea-text/70 hover:text-tea-text italic font-body text-sm">I</button>
         </div>
         <div className="flex gap-1">
-             <button onClick={() => onFormat('size', 'text-2xl')} className="p-2 hover:bg-tea-gold/10 rounded-md text-tea-text/70 hover:text-tea-text text-xs">S</button>
-             <button onClick={() => onFormat('size', 'text-4xl')} className="p-2 hover:bg-tea-gold/10 rounded-md text-tea-text/70 hover:text-tea-text text-sm">M</button>
-             <button onClick={() => onFormat('size', 'text-6xl')} className="p-2 hover:bg-tea-gold/10 rounded-md text-tea-text/70 hover:text-tea-text text-base">L</button>
+             <button onClick={() => onFormat('size', 'text-2xl')} className="p-2 hover:bg-tea-gold/10 text-tea-text/70 hover:text-tea-text text-xs">S</button>
+             <button onClick={() => onFormat('size', 'text-4xl')} className="p-2 hover:bg-tea-gold/10 text-tea-text/70 hover:text-tea-text text-sm">M</button>
+             <button onClick={() => onFormat('size', 'text-6xl')} className="p-2 hover:bg-tea-gold/10 text-tea-text/70 hover:text-tea-text text-base">L</button>
         </div>
     </div>,
     document.body
@@ -1103,7 +1103,7 @@ export const SinglePageRenderer: React.FC<SinglePageRendererProps> = ({ page, st
                                     href={link.url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className={`block p-6 border ${theme.border} rounded-md hover:bg-current/5 transition-all duration-300 group cursor-pointer`}
+                                    className={`block p-6 border ${theme.border} hover:bg-current/5 transition-all duration-300 group cursor-pointer`}
                                     onClick={(e) => e.stopPropagation()}
                                 >
                                     <div className="flex items-start justify-between gap-4 mb-3">
@@ -1958,7 +1958,7 @@ export const SinglePageRenderer: React.FC<SinglePageRendererProps> = ({ page, st
                             {/* Annotation circles */}
                             {annotations.map((ann, i) => (
                                 <div key={i} className="absolute z-20 pointer-events-none" style={{ left: `${ann.x}%`, top: `${ann.y}%`, transform: 'translate(-50%, -50%)' }}>
-                                    <div className="w-8 h-8 rounded-full cta-solid flex items-center justify-center text-ui-14 font-bold shadow-lg border-2 border-tea-bg">
+                                    <div className="w-8 h-8 rounded-full solid-mark flex items-center justify-center text-ui-14 font-bold shadow-lg border-2 border-tea-bg">
                                         {i + 1}
                                     </div>
                                 </div>

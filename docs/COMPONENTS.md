@@ -278,7 +278,7 @@ Never write `/signin?returnTo=...` by hand.
 | A part the page can live without (search, background sync) that must never take the page down if its file fails to load | `ErrorBoundary fallback={null}` (the shared one, not the admin one that reloads) around its `Suspense` | `src/components/shared/ErrorBoundary.tsx` |
 | Every style value (colours, sizes, corners, the seven button looks) | tokens | `src/styles/tokens.css` (read `docs/COLOR_RULES.md`) |
 | Heading and body text | `TYPOGRAPHY_CLASSES` | `src/designTokens.ts` |
-| A button | `Button` with `variant` | `src/components/shared/Button.tsx` |
+| A button: Fine keyline, square, one height with its neighbours; `btn-words` for names and figures, `btn-afloat` over a photo, `solid-mark` for a count or tick ([Buttons](DESIGN_SYSTEM.md#7-buttons)) | `Button` with `variant`, or its `btn-*` class | `src/components/shared/Button.tsx` |
 | A centred dialog | `Modal` | `src/components/shared/Modal.tsx` |
 | A sheet from the bottom, its options (`quiet` leaves the page behind undimmed; `full` opens to the top of the screen and hides the bottom bars while open; `slim` puts the X and drag handle in one thin row, for a record whose own top names it) | `BottomSheet`, `SheetOption`, `SheetRow` (label left, value and › right; `to` makes it a link, `hint` a small line under the value) | `src/components/shared/BottomSheet.tsx` |
 | A phone list's one row of controls: tabs or chips, then search (opens in place), view (gold when changed) and + as icons | `ListControls` | `src/components/shared/ListControls.tsx` |

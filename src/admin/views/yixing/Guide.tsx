@@ -62,10 +62,10 @@ export function Guide({ board, onClay, onReload }: { board: Board; onClay: Chang
     {entries.map(e => <section key={e.id} id={e.id} className={RULE_FULL + ' scroll-mt-1 py-4 ' + (e.id === anchor ? 'bg-tea-accent-sub px-3' : '')}>
       <h2 className={NAME_CLASS}>{e.name} {e.chinese && <span lang="zh" className="text-tea-text-sec">{e.chinese}</span>}</h2>
       {chooseForPot && anchor === e.id && <div className="mt-2 flex flex-wrap items-center gap-2">
-        <Button variant="primary" type="button" disabled={saving || conflict}
+        <Button className="btn-words" variant="primary" type="button" disabled={saving || conflict}
           onClick={() => void applyClay(e.id)}>Use {e.name} for this pot</Button>
         {pot.comparisonIds.includes(e.id) && board.decisions[pot.id]?.clay !== e.id && !board.decisions[pot.id]?.rejectedClays?.includes(e.id) &&
-          <Button variant="secondary" type="button" disabled={saving || conflict}
+          <Button className="btn-words" variant="secondary" type="button" disabled={saving || conflict}
             onClick={() => void applyClay(e.id, 'deny')}>Deny {e.name}</Button>}
       </div>}
       <p className={LABEL + ' mt-1'}>{e.status}</p><p className={FACT + ' mt-2'}>{e.summary}</p>

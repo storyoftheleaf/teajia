@@ -58,7 +58,7 @@ export function StockPublication({ product, isOwner, canList, canPublish, canSho
   const displayOnly = canShowWhileCountPending && isOwner && status === 'Active' && isPublic && !shownInShop;
   const action = (label: string, gate: Gate, value: boolean, primary = false) => (
     <button type="button"
-      className={`tap-target min-h-tap rounded px-3 text-ui-13 disabled:cursor-not-allowed disabled:opacity-50 ${primary ? 'cta-solid' : 'text-tea-text-sec hover:text-tea-text'}`}
+      className={`tap-target ${primary ? 'btn-primary' : 'btn-quiet'}`}
       disabled={pending || (value && ((!canPublish && !(gate === 'shownInShop' && displayOnly)) || !available))}
       onClick={() => void update(() => save(gate, value))}>
       {label}
@@ -84,9 +84,9 @@ export function StockPublication({ product, isOwner, canList, canPublish, canSho
               : 'About this tea is not written yet. It is the part of the page that explains what the tea is, and it goes on before the tea does.'}
           </p>
           <div className="flex flex-wrap items-center justify-end gap-x-2">
-            <button type="button" className="tap-target min-h-tap rounded px-3 text-ui-13 text-tea-text-sec hover:text-tea-text"
+            <button type="button" className="tap-target min-h-tap px-3 text-ui-13 text-tea-text-sec hover:text-tea-text"
               disabled={pending} onClick={() => void update(() => listAnyway!(liveGate))}>List it anyway</button>
-            {entry!.state === 'missing' && <button type="button" className="tap-target min-h-tap rounded px-3 text-ui-13 cta-solid"
+            {entry!.state === 'missing' && <button type="button" className="btn-primary"
               disabled={pending} onClick={() => void update(entry!.request)}>Write it now</button>}
           </div>
         </div>

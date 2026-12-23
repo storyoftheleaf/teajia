@@ -256,11 +256,7 @@ function ReviewCard({
             type="button"
             aria-pressed={decision === option.id}
             onClick={() => onDecision(option.id)}
-            className={`${TYPOGRAPHY_CLASSES.link} min-h-tap rounded-md border px-3 transition-colors ${
-              decision === option.id
-                ? 'border-tea-gold bg-tea-gold/10 text-tea-gold'
-                : 'border-tea-border text-tea-text-sec hover:border-tea-gold hover:text-tea-text'
-            }`}
+            className={`btn-chip ${decision === option.id ? 'is-active' : ''}`}
           >
             {option.label}
           </button>
@@ -379,11 +375,7 @@ export const TeaReferenceReviewView: React.FC<TeaReferenceReviewViewProps> = ({ 
               type="button"
               aria-pressed={filter === option.id}
               onClick={() => setFilter(option.id)}
-              className={`${TYPOGRAPHY_CLASSES.link} min-h-tap rounded-md border px-3 transition-colors ${
-                filter === option.id
-                  ? 'border-tea-gold bg-tea-gold/10 text-tea-gold'
-                  : 'border-tea-border text-tea-text-sec hover:border-tea-gold hover:text-tea-text'
-              }`}
+              className={`btn-chip ${filter === option.id ? 'is-active' : ''}`}
             >
               {option.label} · {count}
             </button>

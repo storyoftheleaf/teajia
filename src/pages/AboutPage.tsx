@@ -66,7 +66,7 @@ function AboutContent() {
 
       <section aria-label="What people do here" className="mb-16 md:mb-20 grid grid-cols-1 md:grid-cols-2 gap-4">
         {ways.map((way) => (
-          <Link key={way.title} to={way.to} className="group block bg-tea-surface border border-tea-border rounded-xl p-5 hover:border-tea-gold focus-visible:outline-tea-gold">
+          <Link key={way.title} to={way.to} className="group block bg-tea-surface border border-tea-border p-5 hover:border-tea-gold focus-visible:outline-tea-gold">
             <h2 className="h3 mb-2 text-tea-text group-hover:text-tea-gold">{way.title}</h2>
             <p className="body-light">{way.line}</p>
           </Link>

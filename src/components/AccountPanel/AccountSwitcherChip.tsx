@@ -56,11 +56,7 @@ export const AccountSwitcherChip: React.FC<AccountSwitcherChipProps> = ({
             {...menuProps}
             type="button"
             aria-label={`Switch table. Current table: ${activeName}`}
-            className={`tap-target inline-flex items-center gap-2 max-w-full pl-3 pr-2 py-1.5 rounded-full border text-ui-12 font-medium transition-colors ${
-              open
-                ? 'border-tea-gold bg-tea-gold/8 text-tea-text'
-                : 'border-tea-border bg-tea-surface text-tea-text hover:bg-tea-gold/5'
-            }`}
+            className="btn-secondary btn-sm btn-words max-w-full"
             style={{ WebkitTapHighlightColor: 'transparent' }}
           >
             <span className="w-1.5 h-1.5 rounded-full bg-tea-gold shrink-0" />

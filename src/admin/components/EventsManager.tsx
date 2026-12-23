@@ -160,19 +160,19 @@ function SessionsList({ linkedSearch, onClearLinkedSearch }: { linkedSearch: str
               own tabs (ManageRoomTabs) already carry Tastings and Venues. */}
           <Button variant="plain" type="button"
             onClick={() => navigate('/admin/pour')}
-            className="tap-target inline-flex items-center px-2 rounded-md text-xs text-tea-text-sec hover:text-tea-text transition-colors"
+            className="tap-target inline-flex items-center px-2 text-xs text-tea-text-sec hover:text-tea-text transition-colors"
           >
             Pour
           </Button>
           <button
             onClick={() => navigate('/admin/tasting-events')}
-            className="tap-target inline-flex lg:!hidden items-center px-2 rounded-md text-xs text-tea-text-sec hover:text-tea-text transition-colors"
+            className="tap-target inline-flex lg:!hidden items-center px-2 text-xs text-tea-text-sec hover:text-tea-text transition-colors"
           >
             Tastings
           </button>
           <button
             onClick={() => navigate('/admin/venues')}
-            className="tap-target inline-flex lg:!hidden items-center px-2 rounded-md text-xs text-tea-text-sec hover:text-tea-text transition-colors"
+            className="tap-target inline-flex lg:!hidden items-center px-2 text-xs text-tea-text-sec hover:text-tea-text transition-colors"
           >
             Venues
           </button>

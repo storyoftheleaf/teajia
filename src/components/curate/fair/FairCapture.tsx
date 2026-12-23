@@ -256,7 +256,7 @@ export const FairCapture: React.FC = () => {
             <div className="flex items-center justify-between gap-3 px-4 pb-[max(env(safe-area-inset-bottom),16px)] pt-2">
               <button type="button" className="btn btn-secondary min-w-[var(--fair-side-button)]" onClick={() => void shoot('card')} data-testid="fair-card">Card</button>
               <button type="button" onClick={() => void shoot('bag')} data-testid="fair-bag"
-                className="flex h-[var(--fair-shutter)] w-[var(--fair-shutter)] shrink-0 flex-col items-center justify-center rounded-full border-4 border-tea-surface cta-solid shadow-lg active:scale-95">
+                className="flex h-[var(--fair-shutter)] w-[var(--fair-shutter)] shrink-0 flex-col items-center justify-center rounded-full border-4 border-tea-surface solid-mark shadow-lg active:scale-95">
                 <span className="text-ui-11 uppercase tracking-[0.1em]">Bag</span>
                 <span className="font-serif text-ui-32 leading-none [font-variant-numeric:lining-nums]">{nextCode(day)}</span>
               </button>
@@ -280,7 +280,7 @@ function useBlobUrl(blob?: Blob) {
 const Thumb: React.FC<{ shot: FairShot; onPeek: (s: FairShot) => void; size?: number }> = ({ shot, onPeek, size = 44 }) => {
   const url = useBlobUrl(shot.blob);
   return (
-    <button type="button" onClick={() => onPeek(shot)} className="relative shrink-0 overflow-hidden rounded-md border border-tea-border bg-tea-elevated" style={{ width: size, height: size }} aria-label={shot.kind === 'bag' ? `Bag ${shot.bag}` : 'Card'}>
+    <button type="button" onClick={() => onPeek(shot)} className="relative shrink-0 overflow-hidden border border-tea-border bg-tea-elevated" style={{ width: size, height: size }} aria-label={shot.kind === 'bag' ? `Bag ${shot.bag}` : 'Card'}>
       {url && <img src={url} alt="" className="h-full w-full object-cover" />}
       <span className="absolute bottom-0 right-0.5 font-serif text-ui-11 text-tea-text drop-shadow">{shot.kind === 'bag' ? shot.bag : 'card'}</span>
     </button>
@@ -331,12 +331,12 @@ const ShotPeek: React.FC<{ shot: FairShot; onClose: () => void; onRemove: () => 
   );
 };
 
-/** The kinds as twelve fixed chips, two rows of six; the chosen one is gold and stays chosen. */
+/** The kinds as twelve fixed chips, two rows of six; the chosen one is filled and stays chosen. */
 const KindChips: React.FC<{ chosen: string; onChoose: (letter: string) => void }> = ({ chosen, onChoose }) => (
   <div className="grid grid-cols-6 gap-1 px-3 pt-2" role="radiogroup" aria-label="Kind of tea" data-testid="fair-kinds">
     {FAIR_KINDS.map(k => (
       <button key={k.letter} type="button" role="radio" aria-checked={chosen === k.letter} onClick={() => onChoose(k.letter)}
-        className={`flex h-[var(--fair-chip-h)] flex-col items-center justify-center rounded-md border ${chosen === k.letter ? 'cta-solid border-transparent' : 'border-tea-border text-tea-text'}`}>
+        className={`flex h-[var(--fair-chip-h)] flex-col items-center justify-center border border-tea-border text-tea-text ${chosen === k.letter ? 'bg-tea-gold/20' : ''}`}>
         <span className="font-serif text-ui-18 leading-none">{k.letter}</span>
         <span className="text-ui-10 leading-tight">{k.word}</span>
       </button>

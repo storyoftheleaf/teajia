@@ -334,7 +334,7 @@ export const ReportPaymentAction: React.FC<ReportPaymentActionProps> = ({
               type="submit"
               data-testid="order-payment-claim-send"
               disabled={sending}
-              className="btn-primary"
+              className="btn-primary btn-words"
             >
               {sending ? 'Sending' : recipient ? `Let ${recipient} know` : 'Let the tea house know'}
             </button>

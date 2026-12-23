@@ -55,7 +55,7 @@ export function RoomShelfTools({ product, canPublish, onUpdate, onTasting, onPho
     <Button variant="plain" type="button" role="switch" aria-checked={!!product.isPublic} aria-label="List in shop" disabled={blocked}
       title={blocked ? 'Arrival status must be ready before publication' : undefined}
       onClick={() => { if (!blocked) onUpdate(product.id, 'isPublic', !product.isPublic); }}>
-      <span aria-hidden="true" className={`stock-room-tick ${product.isPublic ? 'cta-solid' : ''}`}>{product.isPublic && <Check size={11} strokeWidth={3} />}</span>
+      <span aria-hidden="true" className={`stock-room-tick ${product.isPublic ? 'solid-mark' : ''}`}>{product.isPublic && <Check size={11} strokeWidth={3} />}</span>
       List in shop
     </Button>
     <Button variant="plain" type="button" onClick={() => onPhoto(product)}>Photo</Button>

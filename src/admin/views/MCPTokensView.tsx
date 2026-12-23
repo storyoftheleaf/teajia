@@ -272,7 +272,7 @@ const TokenRowView: React.FC<TokenRowViewProps> = ({ row, onChange }) => {
                   type="button"
                   disabled={busy}
                   onClick={revoke}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-tea-error text-tea-bg text-xs font-semibold hover:bg-tea-error/90 active:bg-tea-error/80 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-tea-error text-tea-bg text-xs font-semibold hover:bg-tea-error/90 active:bg-tea-error/80 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   Confirm revoke
                 </button>

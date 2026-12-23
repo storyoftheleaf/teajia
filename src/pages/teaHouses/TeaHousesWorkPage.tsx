@@ -22,7 +22,7 @@ function HouseRow({ house }: { house: TeaHouseWorkItem }) {
     <li>
       <Link
         to={teaHousePagePath(house.slug)}
-        className="flex flex-col sm:flex-row gap-4 p-4 bg-tea-surface border border-tea-border rounded-xl hover:border-tea-gold focus-visible:border-tea-gold transition-colors"
+        className="flex flex-col sm:flex-row gap-4 p-4 bg-tea-surface border border-tea-border hover:border-tea-gold focus-visible:border-tea-gold transition-colors"
         data-testid="work-house"
       >
         {house.photograph && (

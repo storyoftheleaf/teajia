@@ -1654,7 +1654,7 @@ export const WisdomBrowser: React.FC<Props> = ({
                       key={`${miss.holding.id}:${miss.holding.idOf(miss.row)}`}
                       type="button"
                       onClick={() => onJump({ holding: miss.holding.id, entry: miss.holding.idOf(miss.row) })}
-                      className="tap-target rounded-md bg-tea-accent-sub px-2 py-1 text-ui-12 text-tea-gold transition-colors hover:text-tea-gold-lt"
+                      className="btn-secondary tap-target"
                     >
                       {miss.name}
                       {!miss.own && <span className="text-tea-text-dim"> in {miss.holding.label}</span>}

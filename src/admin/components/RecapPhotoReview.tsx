@@ -59,7 +59,7 @@ function ReviewPanel({ eventId, scope }: { eventId: string; scope: Scope }) {
                     ? ' · Also offered for the Tea Table and the photo essay'
                     : ' · Also offered for Brewing experiences and the photo essay')}
                 </p>
-                <Button type="button" variant="secondary" size="sm" onClick={() => setSelected(item)}>
+                <Button className="btn-words" type="button" variant="secondary" size="sm" onClick={() => setSelected(item)}>
                   Preview<span className="sr-only"> photo by {item.credit}</span>
                 </Button>
               </li>

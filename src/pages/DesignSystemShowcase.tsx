@@ -210,7 +210,7 @@ const SecondaryButton: React.FC<{ children: React.ReactNode; icon?: React.Compon
   <button
     onClick={onClick}
     disabled={disabled}
-    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-tea-border text-tea-text-sec hover:text-tea-text hover:bg-tea-accent-sub transition-colors disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50"
+    className="btn-secondary"
   >
     {IconCmp && <IconCmp size={13} />}
     <span className="text-xs">{children}</span>
@@ -883,7 +883,7 @@ function ZIndexSection() {
             <div className="absolute inset-x-10 top-12 h-10 rounded bg-tea-elevated border border-tea-border z-dropdown flex items-center px-3 text-ui-11 text-tea-text-sec">z-dropdown · 10</div>
             <div className="absolute inset-x-14 top-20 h-10 rounded bg-tea-gold/15 border border-tea-gold/40 z-sticky flex items-center px-3 text-ui-11 text-tea-text">z-sticky · 20</div>
             <div className="absolute inset-x-16 top-28 h-10 rounded bg-tea-gold/20 border border-tea-gold/40 z-modal flex items-center px-3 text-ui-11 text-tea-text">z-modal · 40</div>
-            <div className="absolute inset-x-20 top-36 h-10 rounded cta-solid border border-tea-gold-lt z-toast flex items-center px-3 text-ui-11 font-semibold">z-toast · 50</div>
+            <div className="absolute inset-x-20 top-36 h-10 rounded solid-mark border border-tea-gold-lt z-toast flex items-center px-3 text-ui-11 font-semibold">z-toast · 50</div>
           </div>
         </div>
       </div>
@@ -956,7 +956,7 @@ function ElevationSection() {
       <div className="mt-6">
         <Demo label="Allowed exception · gold CTA at modal-footer scale">
           <div className="flex items-center gap-4 flex-wrap">
-            <button className="btn-primary shadow-gold-cta">
+            <button className="btn-primary">
               <Check size={13} />
               <span>Save changes</span>
             </button>
@@ -1948,7 +1948,7 @@ function TweaksPanel({
       {!open && (
         <button
           onClick={() => setOpen(true)}
-          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-tea-surface border border-tea-border shadow-lg text-ui-12 text-tea-text-sec hover:text-tea-text"
+          className="btn-secondary"
         >
           <SettingsIcon size={13} /> Tweaks
         </button>

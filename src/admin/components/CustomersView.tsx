@@ -139,16 +139,6 @@ const TAG_COLORS: Record<CustomerTag, string> = {
   inactive: 'bg-tea-elevated/60 text-tea-text-dim',
 };
 
-// Active (selected) tag chip style, used in the edit modal
-const TAG_ACTIVE_COLORS: Record<CustomerTag, string> = {
-  wholesale: 'bg-tea-elevated text-tea-text',
-  retail: 'bg-tea-elevated text-tea-text',
-  friend: 'bg-tea-gold-lt text-tea-text',
-  vendor: 'bg-tea-elevated text-tea-gold',
-  vip: 'bg-tea-gold-lt text-tea-text',
-  inactive: 'bg-tea-elevated/60 text-tea-text-dim',
-};
-
 const RELATIONSHIP_BADGE_CLASSES: Record<ContactRelationshipKind, string> = {
   buyer: 'bg-tea-gold-lt text-tea-text',
   vendor: 'bg-tea-elevated text-tea-gold',
@@ -312,17 +302,13 @@ const CustomerModal = ({
 
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           {/* Type toggle */}
-          <div className="flex rounded-xl overflow-hidden border border-tea-border">
+          <div className="flex gap-2">
             {(['customer', 'supplier'] as ContactType[]).map(t => (
               <button
                 key={t}
                 type="button"
                 onClick={() => setForm(prev => ({ ...prev, type: t }))}
-                className={`flex-1 py-2 text-xs uppercase tracking-[0.15em] transition-colors ${
-                  form.type === t
-                    ? 'bg-tea-elevated text-tea-text font-medium'
-                    : 'text-tea-text-sec hover:text-tea-text'
-                }`}
+                className={`btn-chip flex-1${form.type === t ? ' is-active' : ''}`}
               >
                 {t === 'customer' ? 'Customer' : 'Supplier'}
               </button>
@@ -339,7 +325,7 @@ const CustomerModal = ({
                     key={kind}
                     type="button"
                     onClick={() => toggleRelationship(kind)}
-                    className={`text-ui-11 px-2 py-1 rounded-full transition-colors ${active ? (RELATIONSHIP_BADGE_CLASSES[kind] || 'bg-tea-elevated text-tea-text') : 'bg-tea-surface text-tea-text-sec hover:text-tea-text'}`}
+                    className={`btn-chip${active ? ' is-active' : ''}`}
                   >
                     {relationshipLabel(kind)}
                   </button>
@@ -410,7 +396,7 @@ const CustomerModal = ({
                 setForm(prev => ({ ...prev, contacts: [...prev.contacts, { channel: newChannel, handle: newHandle.trim() }] }));
                 setNewHandle('');
               }}
-              className="px-3 py-2 text-xs bg-tea-elevated text-tea-text-sec rounded-xl hover:text-tea-text transition-colors disabled:opacity-40 shrink-0"
+              className="btn-secondary shrink-0"
             >
               Add
             </button>
@@ -456,11 +442,7 @@ const CustomerModal = ({
                           key={tag}
                           type="button"
                           onClick={() => toggleTag(tag)}
-                          className={`text-xs px-3 py-1.5 rounded-full transition-all ${
-                            isActive
-                              ? TAG_ACTIVE_COLORS[tag]
-                              : 'bg-tea-elevated/60 text-tea-text-dim hover:bg-tea-elevated hover:text-tea-text-sec'
-                          }`}
+                          className={`btn-chip${isActive ? ' is-active' : ''}`}
                         >
                           {isActive && <span className="mr-1 opacity-60">✓</span>}{tag}
                         </button>
@@ -472,7 +454,7 @@ const CustomerModal = ({
                         key={tag}
                         type="button"
                         onClick={() => toggleTag(tag)}
-                        className="text-xs px-3 py-1.5 rounded-full bg-tea-elevated text-tea-text transition-all"
+                        className="btn-secondary"
                       >
                         <span className="mr-1 opacity-60">✓</span>{tag}
                       </button>
@@ -492,7 +474,7 @@ const CustomerModal = ({
                       type="button"
                       onClick={addCustomTag}
                       disabled={!customTagInput.trim()}
-                      className="px-3 py-1.5 text-xs bg-tea-elevated text-tea-text-sec rounded-xl hover:text-tea-text transition-colors disabled:opacity-40"
+                      className="btn-secondary"
                     >
                       Add
                     </button>
@@ -718,7 +700,7 @@ export const CustomerDetail = ({
           <div className={`grid gap-3 grid-cols-2 ${(customer.eventCount || 0) > 0 ? 'sm:grid-cols-4' : 'sm:grid-cols-3'}`}>
             <button
               onClick={() => { onClose(); navigate(`/admin/activity?tab=orders&search=${encodeURIComponent(customer.name || '')}`); }}
-              className="bg-tea-surface border border-tea-border rounded-xl p-4 text-center hover:bg-tea-elevated transition-colors group"
+              className="bg-tea-surface border border-tea-border p-4 text-center hover:bg-tea-elevated transition-colors group"
               title="View orders for this customer"
             >
               <div className="font-mono tabular-nums text-2xl text-tea-gold">{customer.orderCount || 0}</div>
@@ -1256,7 +1238,7 @@ export const CustomerDetail = ({
                     <button
                       key={order.id}
                       onClick={() => { onClose(); navigate(`/admin/activity?tab=orders&search=${encodeURIComponent(customer.name || '')}`); }}
-                      className="w-full flex justify-between items-center text-sm py-2 border-b border-tea-border last:border-0 hover:bg-tea-accent-sub/50 rounded px-2 -mx-2 transition-colors group"
+                      className="w-full flex justify-between items-center text-sm py-2 border-b border-tea-border last:border-0 hover:bg-tea-accent-sub/50 px-2 -mx-2 transition-colors group"
                       title="View orders in Activity"
                     >
                       <div>
@@ -1359,7 +1341,7 @@ export const CustomerDetail = ({
                       onClose();
                     } finally { setLinkingAccount(false); }
                   }}
-                  className="px-3 py-1.5 text-xs bg-tea-elevated text-tea-text-sec rounded-xl hover:text-tea-text transition-colors disabled:opacity-40"
+                  className="btn-secondary"
                 >
                   {linkingAccount ? <Loader2 size={12} className="animate-spin" /> : 'Save'}
                 </button>
@@ -1836,7 +1818,7 @@ export const CustomersView = () => {
                 trigger={(props) => (
                   <button
                     {...props}
-                    className={`w-9 h-9 flex items-center justify-center transition-colors rounded-md ${showMobileSort ? 'text-tea-gold' : 'text-tea-text-dim hover:text-tea-text-sec'}`}
+                    className={`w-9 h-9 flex items-center justify-center transition-colors ${showMobileSort ? 'text-tea-gold' : 'text-tea-text-dim hover:text-tea-text-sec'}`}
                     aria-label="Sort customers"
                   >
                     <ArrowUpDown size={15} />
@@ -1892,7 +1874,7 @@ export const CustomersView = () => {
                 trigger={(props) => (
                   <button
                     {...props}
-                    className={`flex items-center gap-1 px-2 py-1.5 rounded-xl text-xs transition-colors ${showColumnsPopover ? 'text-tea-gold bg-tea-surface' : 'text-tea-text-sec hover:text-tea-text hover:bg-tea-surface'}`}
+                    className={`btn-chip${showColumnsPopover ? ' is-active' : ''}`}
                     title="Show/Hide Columns"
                     aria-label="Show or hide columns"
                   >
@@ -1935,7 +1917,7 @@ export const CustomersView = () => {
                 trigger={(props) => (
                   <button
                     {...props}
-                    className="p-1.5 text-tea-text-sec hover:text-tea-text transition-colors rounded-xl hover:bg-tea-surface"
+                    className="p-1.5 text-tea-text-sec hover:text-tea-text transition-colors hover:bg-tea-surface"
                     aria-label="More options"
                   >
                     <MoreHorizontal size={16} />
@@ -1957,14 +1939,14 @@ export const CustomersView = () => {
             {/* Add button */}
             <button
               onClick={() => { setEditingCustomer(null); setIsModalOpen(true); }}
-              className="w-9 h-9 flex items-center justify-center text-tea-text-sec hover:text-tea-gold transition-colors rounded-md md:hidden"
+              className="w-9 h-9 flex items-center justify-center text-tea-text-sec hover:text-tea-gold transition-colors md:hidden"
               title="Add customer"
             >
               <Plus size={16} />
             </button>
             <button
               onClick={() => { setEditingCustomer(null); setIsModalOpen(true); }}
-              className="hidden md:inline-flex items-center gap-1.5 min-h-10 px-3 py-1.5 rounded-md cta-solid text-xs font-semibold transition-colors"
+              className="btn-primary hidden md:inline-flex"
             >
               <Plus size={13} />
               <span>New</span>

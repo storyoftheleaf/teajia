@@ -242,7 +242,7 @@ function DrawnAnswer({ lines, onSave, onClose }: AnswerProps) {
         aria-label={W.drawn.field}
       />
       <div className="mt-2 flex flex-wrap items-center gap-2">
-        <Button
+        <Button className="btn-words"
           variant="secondary" size="sm" type="button"
           onClick={() => { setSpokenFailed(false); void (recording ? voice.stop() : voice.start()); }}
           disabled={writing}

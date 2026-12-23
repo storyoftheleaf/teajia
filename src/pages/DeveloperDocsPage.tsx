@@ -183,7 +183,7 @@ export default function DeveloperDocsPage() {
                 <button
                   key={d.path}
                   onClick={() => setActive(d.path)}
-                  className="text-left py-2.5 border-b border-tea-border hover:bg-tea-gold/[0.04] -mx-2 px-2 rounded transition-colors"
+                  className="text-left py-2.5 border-b border-tea-border hover:bg-tea-gold/[0.04] -mx-2 px-2 transition-colors"
                 >
                   <span className="font-serif text-ui-15 text-tea-text">{d.title}</span>
                 </button>

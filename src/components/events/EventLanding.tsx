@@ -662,7 +662,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M19 12H5m7-7l-7 7 7 7"/></svg>
           </button>
           {isAdmin && event.id && (
-            <button onClick={() => navigate(`/admin/events/${event.id}`)} className="btn-primary absolute right-4 top-3 z-dropdown">
+            <button onClick={() => navigate(`/admin/events/${event.id}`)} className="btn-primary btn-afloat absolute right-4 top-3 z-dropdown">
               <Edit3 size={13} /> Edit
             </button>
           )}
@@ -835,7 +835,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
         {isAdmin && event.id && (
           <button
             onClick={() => navigate(`/admin/events/${event.id}`)}
-            className="btn-primary absolute top-3 right-4 z-dropdown backdrop-blur-md"
+            className="btn-primary btn-afloat absolute top-3 right-4 z-dropdown"
           >
             <Edit3 size={13} /> Edit
           </button>
@@ -1001,7 +1001,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
                 </Link>
                 <button
                   onClick={() => setShowCancelConfirm(true)}
-                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md border border-tea-border text-tea-text-sec text-xs font-semibold hover:text-tea-error hover:bg-tea-error/10 transition-colors"
+                  className="btn-secondary"
                 >
                   Cancel {myAttendee.status === 'confirmed' ? 'My Seat' : 'Registration'}
                 </button>
@@ -1036,7 +1036,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
                         }
                       }}
                       disabled={cancelling}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-tea-error text-tea-bg text-xs font-semibold hover:bg-tea-error/90 transition-colors disabled:opacity-40"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 bg-tea-error text-tea-bg text-xs font-semibold hover:bg-tea-error/90 transition-colors disabled:opacity-40"
                     >
                       {cancelling ? 'Cancelling…' : 'Yes, cancel'}
                     </button>
@@ -1072,7 +1072,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
               </p>
               <button
                 onClick={() => setShowRSVP(true)}
-                className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-md border border-tea-border text-tea-text-sec text-xs font-semibold hover:text-tea-text hover:bg-tea-accent-sub transition-colors"
+                className="btn-secondary w-full"
               >
                 Join the waitlist
               </button>
@@ -1125,7 +1125,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
               {isClosed && ev.recap_published === true && slug && (
                 <button
                   onClick={() => navigate(`/event/${slug}/recap`)}
-                  className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md border border-tea-border text-tea-text-sec text-xs font-semibold hover:text-tea-text hover:bg-tea-accent-sub transition-colors group"
+                  className="btn-secondary w-full group"
                 >
                   <BookOpen className="w-3.5 h-3.5" />
                   View session recap

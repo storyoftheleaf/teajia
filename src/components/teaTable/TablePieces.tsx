@@ -173,7 +173,7 @@ export function SpacePiece({ space }: { space: PublicTeaSpace }) {
   const path = teaSpacePath(space.id);
   return (
     <article className="pt-12" data-testid="tea-table-space">
-      <Link to={path} className="group block overflow-hidden rounded-md border border-tea-border bg-tea-surface"
+      <Link to={path} className="group block overflow-hidden border border-tea-border bg-tea-surface"
         aria-label={`${space.name}: see the space`}>
         {lead && (
           <img src={mediaUrl(lead)} alt="" loading="lazy" className="block aspect-[3/2] w-full object-cover" />

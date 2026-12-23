@@ -131,7 +131,7 @@ export const RecommendationModal: React.FC<RecommendationModalProps> = ({
                   <button
                     key={p.id}
                     onClick={() => toggle(p.id)}
-                    className={`w-full flex items-center gap-3 p-2.5 rounded-xl border transition-all text-left ${
+                    className={`w-full flex items-center gap-3 p-2.5 border transition-all text-left ${
                       isSelected
                         ? 'bg-tea-gold/8 border-tea-gold/25'
                         : 'bg-tea-surface border-tea-border hover:bg-tea-elevated'
@@ -151,7 +151,7 @@ export const RecommendationModal: React.FC<RecommendationModalProps> = ({
                       {isTried && <p className="text-ui-10 text-tea-text-dim">already tried</p>}
                     </div>
                     <div className={`w-5 h-5 rounded border flex items-center justify-center shrink-0 transition-colors ${
-                      isSelected ? 'cta-solid border-tea-gold' : 'border-tea-border'
+                      isSelected ? 'solid-mark border-tea-gold' : 'border-tea-border'
                     }`}>
                       {isSelected && <Check size={10} />}
                     </div>
@@ -191,7 +191,7 @@ export const RecommendationModal: React.FC<RecommendationModalProps> = ({
               <button
                 onClick={handleCopy}
                 disabled={selected.length === 0}
-                className="flex items-center justify-center gap-2 w-full py-2 rounded-xl bg-tea-elevated text-tea-text-sec hover:text-tea-text text-sm transition-colors disabled:opacity-30"
+                className="flex items-center justify-center gap-2 w-full py-2 bg-tea-elevated text-tea-text-sec hover:text-tea-text text-sm transition-colors disabled:opacity-30"
               >
                 <Copy size={13} />
                 {copied ? 'Copied!' : 'Copy message'}
@@ -201,7 +201,7 @@ export const RecommendationModal: React.FC<RecommendationModalProps> = ({
                 onClick={e => { if (!whatsappUrl) e.preventDefault(); }}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`flex items-center justify-center gap-2 w-full py-2 rounded-xl bg-tea-leaf/10 text-tea-leaf hover:bg-tea-leaf/15 text-sm transition-colors ${
+                className={`flex items-center justify-center gap-2 w-full py-2 bg-tea-leaf/10 text-tea-leaf hover:bg-tea-leaf/15 text-sm transition-colors ${
                   !whatsappUrl ? 'pointer-events-none opacity-30' : ''
                 }`}
               >

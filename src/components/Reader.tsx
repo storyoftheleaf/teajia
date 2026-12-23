@@ -670,7 +670,7 @@ export const Reader: React.FC<ReaderProps> = ({ story, onBack, onNavigate, isSav
               <button
                 type="button"
                 onClick={() => { onNavigate(s); setShowNav(false); }}
-                className="group w-full text-left flex gap-5 py-4 px-2 -mx-2 rounded-md hover:bg-tea-accent-sub/40 transition-colors"
+                className="group w-full text-left flex gap-5 py-4 px-2 -mx-2 hover:bg-tea-accent-sub/40 transition-colors"
               >
                 <div className="w-16 h-20 bg-tea-surface shrink-0 relative overflow-hidden rounded-md">
                   <img src={s.thumbnailUrl} className="w-full h-full object-cover sepia-[0.3] group-hover:sepia-0 transition-all duration-500" alt="" loading="lazy" />
@@ -733,7 +733,7 @@ export const Reader: React.FC<ReaderProps> = ({ story, onBack, onNavigate, isSav
                 <button
                   key={i}
                   onClick={() => { goToPage(ch.pageIndex); setShowChapterDrawer(false); }}
-                  className="w-full text-left flex items-baseline gap-3 px-4 py-3 rounded-md hover:bg-tea-accent-sub/40 transition-colors"
+                  className="w-full text-left flex items-baseline gap-3 px-4 py-3 hover:bg-tea-accent-sub/40 transition-colors"
                 >
                   <span className="label-caps text-tea-text-dim shrink-0">{String(i + 1).padStart(2, '0')}</span>
                   <span className="font-display text-ui-17 text-tea-text" style={{ fontWeight: 400 }}>{ch.title}</span>
@@ -976,7 +976,7 @@ export const Reader: React.FC<ReaderProps> = ({ story, onBack, onNavigate, isSav
               <button
                 onClick={prev}
                 disabled={currentPageIndex === 0}
-                className="hidden lg:flex absolute left-4 top-1/2 -translate-y-1/2 z-50 w-12 h-32 items-center justify-center transition-all disabled:opacity-0 rounded-xl"
+                className="hidden lg:flex absolute left-4 top-1/2 -translate-y-1/2 z-50 w-12 h-32 items-center justify-center transition-all disabled:opacity-0"
                 aria-label="Previous page"
               >
                 <Icons.Back className="w-6 h-6 text-tea-text-dim/30 hover:text-tea-text-dim/60 transition-colors" />
@@ -984,7 +984,7 @@ export const Reader: React.FC<ReaderProps> = ({ story, onBack, onNavigate, isSav
               <button
                 onClick={next}
                 disabled={currentPageIndex >= pages.length - 1}
-                className="hidden lg:flex absolute right-4 top-1/2 -translate-y-1/2 z-50 w-12 h-32 items-center justify-center transition-all disabled:opacity-0 rounded-xl"
+                className="hidden lg:flex absolute right-4 top-1/2 -translate-y-1/2 z-50 w-12 h-32 items-center justify-center transition-all disabled:opacity-0"
                 aria-label="Next page"
               >
                 <Icons.Next className="w-6 h-6 text-tea-text-dim/30 hover:text-tea-text-dim/60 transition-colors" />

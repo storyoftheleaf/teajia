@@ -571,7 +571,7 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
             <button
               type="button"
               onClick={closeScanner}
-              className="tap-target mt-2 min-h-tap px-4 py-2 rounded-xl border border-tea-border text-tea-text/70 text-ui-12 hover:bg-tea-text/10 transition-colors"
+              className="btn-secondary mt-2"
             >
               Close
             </button>
@@ -618,7 +618,7 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
               <button
                 type="button"
                 onClick={handleRetake}
-                className="tap-target flex min-h-tap items-center justify-center gap-1.5 flex-1 py-3 rounded-xl border border-tea-border text-tea-text-sec text-ui-12 font-medium hover:bg-tea-elevated transition-colors"
+                className="btn-secondary flex-1"
               >
                 <RefreshCw size={13} />
                 Retake
@@ -670,7 +670,7 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
               <button
                 type="button"
                 onClick={handleRetake}
-                className="tap-target flex min-h-tap items-center justify-center gap-1.5 flex-1 py-3 rounded-xl border border-tea-border text-tea-text-sec text-ui-12 font-medium hover:bg-tea-elevated transition-colors"
+                className="btn-secondary flex-1"
               >
                 <RefreshCw size={13} />
                 {capturedImageUrl ? 'Retake' : 'Try again'}
@@ -849,7 +849,7 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
                     lightboxTriggerRef.current = event.currentTarget;
                     if (onPhotoReplaced) setEditingPhotoUrl(url); else setLightboxIndex(i);
                   }}
-                  className="relative block rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/60"
+                  className="relative block focus:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/60"
                   aria-haspopup="dialog"
                   aria-label={onPhotoReplaced ? `Frame photo ${i + 1}` : `View photo ${i + 1}`}
                   title={onPhotoReplaced ? 'Adjust photo framing' : 'View photo'}
@@ -885,7 +885,7 @@ export const PhotoCapture: React.FC<PhotoCaptureProps> = ({
                   <button
                     type="button"
                     onClick={() => setPendingPreviews((prev) => prev.filter((p) => p.localUrl !== preview.localUrl))}
-                    className="absolute inset-0 flex items-center justify-center rounded-md text-tea-error"
+                    className="absolute inset-0 flex items-center justify-center text-tea-error"
                     aria-label="Upload failed"
                   >
                     <X size={10} />

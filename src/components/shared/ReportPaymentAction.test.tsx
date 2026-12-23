@@ -24,7 +24,7 @@ describe('ReportPaymentAction', () => {
   it('offers the report as a quiet line, never as a second solid button', () => {
     const html = renderToStaticMarkup(<ReportPaymentAction payment={payment()} source={source} />);
     expect(html).toContain("I&#x27;ve sent payment");
-    expect(html).not.toContain('cta-solid');
+    expect(html).not.toContain('btn-primary');
   });
 
   it('renders nothing when the request has not been priced yet', () => {

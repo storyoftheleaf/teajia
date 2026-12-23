@@ -34,7 +34,7 @@ export const QrCodeModal: React.FC<QrCodeModalProps> = ({ isOpen, onClose, produ
       >
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-tea-text-sec hover:text-tea-text transition-colors print:hidden focus-visible:ring-2 focus-visible:ring-tea-gold/50 focus-visible:outline-none rounded-md p-1.5 tap-target"
+          className="absolute top-4 right-4 text-tea-text-sec hover:text-tea-text transition-colors print:hidden focus-visible:ring-2 focus-visible:ring-tea-gold/50 focus-visible:outline-none p-1.5 tap-target"
           aria-label="Close"
         >
           <X size={16} />

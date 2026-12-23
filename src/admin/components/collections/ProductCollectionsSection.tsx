@@ -132,7 +132,7 @@ export const ProductCollectionsSection: React.FC<ProductCollectionsSectionProps>
                         type="button"
                         onClick={() => addToExisting(c.id)}
                         disabled={busy}
-                        className="w-full text-left px-2 py-1.5 rounded text-ui-12 text-tea-text hover:bg-tea-elevated transition-colors disabled:opacity-40"
+                        className="w-full text-left px-2 py-1.5 text-ui-12 text-tea-text hover:bg-tea-elevated transition-colors disabled:opacity-40"
                       >
                         {c.title}
                         <span className="text-tea-text-dim ml-2 text-ui-10">

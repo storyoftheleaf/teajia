@@ -257,13 +257,13 @@ export const VendorFaceGallery: React.FC<{ vendors: FaceVendor[] }> = ({ vendors
           variant="plain"
           type="button"
           onClick={() => void place(heldFace.key, v)}
-          className="group block w-full text-left rounded-xl p-1.5 transition-colors hover:bg-tea-accent-sub focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50"
+          className="group block w-full text-left p-1.5 transition-colors hover:bg-tea-accent-sub focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50"
           aria-label={`Make this ${v.name}'s face`}
         >
           {tileBody(v)}
         </Button>
       ) : v.id ? (
-        <Link to={`/admin/vendors/${v.id}`} className="group block rounded-xl p-1.5 transition-colors hover:bg-tea-accent-sub focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50">
+        <Link to={`/admin/vendors/${v.id}`} className="group block p-1.5 transition-colors hover:bg-tea-accent-sub focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50">
           {tileBody(v)}
         </Link>
       ) : (
@@ -281,7 +281,7 @@ export const VendorFaceGallery: React.FC<{ vendors: FaceVendor[] }> = ({ vendors
               disabled={!!savingOn}
               aria-label={`Remove face photo: ${v.name}`}
               title="Remove face photo"
-              className="rounded-full bg-tea-surface border-tea-border hover:border-tea-gold"
+              className="btn-secondary btn-afloat"
               icon={<Trash2 size={15} strokeWidth={1.5} />}
             />
           )}
@@ -337,7 +337,7 @@ export const VendorFaceGallery: React.FC<{ vendors: FaceVendor[] }> = ({ vendors
             variant="plain"
             type="button"
             onClick={() => fileInput.current?.click()}
-            className="mx-1.5 flex w-[calc(100%-0.75rem)] flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-tea-border px-4 py-8 text-center text-tea-text-sec transition-colors hover:border-tea-gold hover:text-tea-text"
+            className="mx-1.5 flex w-[calc(100%-0.75rem)] flex-col items-center justify-center gap-2 border-2 border-dashed border-tea-border px-4 py-8 text-center text-tea-text-sec transition-colors hover:border-tea-gold hover:text-tea-text"
             data-testid="face-drop-zone"
           >
             <ImagePlus size={28} strokeWidth={1.25} aria-hidden="true" />
@@ -360,7 +360,7 @@ export const VendorFaceGallery: React.FC<{ vendors: FaceVendor[] }> = ({ vendors
                   aria-pressed={held === face.key}
                   aria-label={`Face from ${face.file.name}`}
                   title={face.file.name}
-                  className={`block w-24 h-24 rounded-xl overflow-hidden border cursor-grab active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50 ${held === face.key ? 'border-tea-gold ring-2 ring-tea-gold/60' : 'border-tea-border hover:border-tea-gold'}`}
+                  className={`block w-24 h-24 overflow-hidden border cursor-grab active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50 ${held === face.key ? 'border-tea-gold ring-2 ring-tea-gold/60' : 'border-tea-border hover:border-tea-gold'}`}
                 >
                   <img src={face.preview} alt="" className="w-full h-full object-cover pointer-events-none" />
                 </Button>
@@ -369,7 +369,7 @@ export const VendorFaceGallery: React.FC<{ vendors: FaceVendor[] }> = ({ vendors
                   variant="icon"
                   onClick={() => removeLoose(face.key)}
                   aria-label={`Take ${face.file.name} out of the tray`}
-                  className="tap-target absolute -top-2 -right-2 rounded-full bg-tea-surface border-tea-border hover:border-tea-gold"
+                  className="tap-target absolute -top-2 -right-2 btn-secondary btn-afloat"
                   icon={<X size={12} strokeWidth={1.75} />}
                 />
               </li>

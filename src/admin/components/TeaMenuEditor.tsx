@@ -237,13 +237,13 @@ export const TeaMenuEditor: React.FC<TeaMenuEditorProps> = ({ eventId }) => {
       <div className="flex gap-2">
         <button
           onClick={() => { setShowPicker(true); setShowCustom(false); }}
-          className="flex items-center gap-1.5 text-xs text-tea-gold hover:text-tea-gold-lt transition-colors px-3 py-2 border border-tea-border rounded-md hover:border-tea-gold/30"
+          className="btn-secondary"
         >
           <Plus size={12} /> Add from Stock
         </button>
         <button
           onClick={() => { setShowCustom(true); setShowPicker(false); }}
-          className="flex items-center gap-1.5 text-xs text-tea-text-sec hover:text-tea-text transition-colors px-3 py-2 border border-tea-border rounded-md hover:border-tea-gold/30"
+          className="btn-secondary"
         >
           <Plus size={12} /> Add custom tea
         </button>
@@ -274,7 +274,7 @@ export const TeaMenuEditor: React.FC<TeaMenuEditorProps> = ({ eventId }) => {
                 key={product.id}
                 onClick={() => handleAddFromInventory(product.id, product.productName)}
                 disabled={loadingAction === 'add'}
-                className="w-full flex items-center gap-3 px-3 py-2 rounded hover:bg-tea-elevated/50 transition-colors text-left"
+                className="w-full flex items-center gap-3 px-3 py-2 hover:bg-tea-elevated/50 transition-colors text-left"
               >
                 <Leaf size={12} className="text-tea-text-sec shrink-0" />
                 <div className="flex-1 min-w-0">

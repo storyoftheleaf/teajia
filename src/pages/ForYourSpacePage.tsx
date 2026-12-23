@@ -346,11 +346,7 @@ export const ForYourSpacePage: React.FC = () => {
                         set('contactMethod')(method);
                         set('contactValue')('');
                       }}
-                      className={`flex-1 py-2.5 px-4 text-ui-11 uppercase tracking-[0.1em] border transition-all duration-200 min-h-tap
-                        ${form.contactMethod === method
-                          ? 'border-tea-gold bg-tea-gold/8 text-tea-gold'
-                          : 'border-tea-border text-tea-text-sec hover:border-tea-gold/40'
-                        }`}
+                      className={`btn-chip flex-1${form.contactMethod === method ? ' is-active' : ''}`}
                       style={{ fontFamily: 'var(--font-sans)' }}
                     >
                       {method === 'email' ? 'Email' : 'WhatsApp'}

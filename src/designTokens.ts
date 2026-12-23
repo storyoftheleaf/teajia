@@ -691,7 +691,7 @@ export const BORDER_RADIUS = {
   '2xl': 'var(--radius-2xl)',    // 14px, cards
   '3xl': 'var(--radius-3xl)',    // 18px, large panels, modals
   full: '9999px',                // pills, tags, avatars
-  control: 'var(--radius-control)', // buttons, inputs, tabs (4px)
+  control: 'var(--radius-control)', // buttons, inputs, tabs (square)
 } as const;
 
 

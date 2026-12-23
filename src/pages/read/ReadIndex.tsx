@@ -418,7 +418,7 @@ const ReadIndex: React.FC = () => {
             </div>
 
             {placedStory && <Link to={`/article/${encodeURIComponent(placedStory.slug)}`}
-              className="mb-4 block rounded-md border border-tea-border bg-tea-surface p-3 text-tea-text">
+              className="mb-4 block border border-tea-border bg-tea-surface p-3 text-tea-text">
               {placedStory.cover_image_url && <img src={placedStory.cover_image_url} alt="" className="mb-2 aspect-video w-full rounded-md object-cover" />}
               <span className="block font-semibold">{placedStory.title}</span>
               {placedStory.author_name && <span className="block text-ui-13 text-tea-text-sec">By {placedStory.author_name}</span>}

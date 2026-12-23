@@ -58,7 +58,7 @@ function atMost(n: number, ceiling: number, name: string, instead: string) {
 const COLOUR = 'Add the colour to src/styles/tokens.css (a palette entry in section 2 or 3, or a role in section 5) and read it with a tea-* class or var(--...).';
 const SIZE = 'Use a role (text-body, text-card-title, type-* via TYPOGRAPHY_CLASSES) or a step (text-ui-N, var(--fs-ui-N)); add a new step to tokens.css if none fits.';
 const FONT_SIZE_INLINE = 768;
-const BUTTON_PAD = 103;
+const BUTTON_PAD = 77;
 
 describe('hard-coded colours outside tokens.css', () => {
   it('hex colours in components and modules do not rise', () => {

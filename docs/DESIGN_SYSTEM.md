@@ -1,7 +1,7 @@
 # Teajia Design System
 
 > **The values live in [`src/styles/tokens.css`](../src/styles/tokens.css)**, the master style file. This document describes it; if the two disagree, the file wins. Buttons are one of seven classes there: `btn-primary`, `btn-secondary`, `btn-quiet`, `btn-icon`, `btn-tab`, `btn-chip`, `btn-field` (map: [docs/design/master-style-2026-11-19/BUTTON-MAP.md](design/master-style-2026-11-19/BUTTON-MAP.md)).
-> Size modifiers: `btn-sm`, `btn-lg`, and `btn-face` (the visible face inside a `tap-target` button or link that supplies the 44px touch area, so the face keeps its own height).
+> The look and when to use each: [§7](#7-buttons). Size modifiers: `btn-sm`, `btn-lg`, and `btn-face` (the visible face inside a `tap-target` button or link that supplies the 44px touch area, so the face keeps its own height).
 
 A portable, self-contained spec for the Teajia visual language. Paste this whole document into a design tool (Claude Design, Figma, v0, etc.) to generate or evaluate a canonical page. Different page types compose these rules differently — the **rules are universal, the layouts vary**.
 
@@ -71,7 +71,7 @@ All colors are stored as CSS variables that switch with mode. Components referen
 | `--tea-text` | `#ede4d4` | Primary text — cream white |
 | `--tea-text-sec` | `#cdc0a8` | Secondary text — **raised floor** for outdoor / low-light legibility (was `#b5a892`) |
 | `--tea-text-dim` | `#80735f` | Dimmed text — eyebrow labels, helper text, meta |
-| `--tea-gold` | `#a58e63` | **Structural** accent — primary buttons, active borders, focus rings, dots, button fills |
+| `--tea-gold` | `#a58e63` | **Structural** accent — button hairlines, focus rings, dots, small marks |
 | `--tea-gold-lt` | `#baa581` | Light gold — hover states only |
 | `--tea-readgold` | `#a58e63` | **Reading** gold — pinned for text. Type token names, eyebrow `§` markers, inline code, hover links |
 | `--tea-border` | `rgb(var(--tea-gold-rgb) / 0.08)` ≈ `rgba(165,142,99,0.08)` | Subtle gold borders — derived from tea-gold so they shift with accent palette |
@@ -104,7 +104,7 @@ The split exists so structural accent can shift toward aged brass (or another to
 
 | Use `tea-gold` for (structural) | Use `tea-readgold` for (text) |
 |---|---|
-| Primary button fills | Type token names in code blocks |
+| Count badges and ticks (`solid-mark`) | Type token names in code blocks |
 | Active borders / focus rings | Inline `<code>` accent |
 | Status pill rings | Hover state on inline links |
 | Sidebar gold left-bar | Eyebrow `§` markers |
@@ -296,67 +296,26 @@ Under the page header, when the page has sub-views:
 
 ## 7. Buttons
 
-### Primary
+The look is **Fine keyline** (Adrian, 2026-12-23: "Yes, fine key line is perfect"): a hairline gold frame, square corners, small spaced capitals, almost no fill. Every button is a `btn-*` class or `<Button variant>`; nothing about its frame, height, corner, fill or lettering is written on the element. The values are section 6 of [`tokens.css`](../src/styles/tokens.css).
 
-```
-[ + New Article ]
-```
+| Use | Class | What it looks like |
+|---|---|---|
+| The one main step on a page or panel | `btn-primary` | A bright hairline and a faint wash. Never a solid gold block. |
+| Every other step | `btn-secondary` | A quiet hairline |
+| Cancel, Back, undo, see more | `btn-quiet` | Words alone, never below `text-tea-text-sec` |
+| Delete and other destructive steps | `btn-secondary btn-danger` | The same frame in the error colour, after a confirm dialog |
+| An icon alone | `btn-icon` | No frame; always an `aria-label` |
+| A choice in a row (filters, amounts) | `btn-chip` | Fainter hairline; chosen is a quiet fill |
+| A section of the page | `btn-tab` | Words over a hairline |
+| A field | `btn-field` | A hairline under it, or the keyline box |
 
-- `inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-tea-gold text-tea-bg text-xs font-semibold hover:bg-tea-gold/90 transition-colors`
-- **Title case**, no uppercase, no letter-spacing tracking.
-- Icon (when present) sits left of the label at `size={13}`.
-- Disabled: `disabled:opacity-40 disabled:cursor-not-allowed`.
-- Loading: replace icon with `<Loader2 className="animate-spin" size={13} />`.
+Modifiers: `btn-sm`, `btn-lg`; `btn-words` for a label that is a name or a figure (sentence case instead of capitals); `btn-afloat` for a button over a photograph or a scrolling page (solid ground behind it); `btn-face` for the visible face inside a larger touch area. A count badge or a tick is not a button: it takes `solid-mark`.
 
-### Secondary
-
-```
-[ Cancel ]
-```
-
-- `px-3 py-2 rounded-md border border-tea-border text-tea-text-sec hover:text-tea-text hover:bg-tea-accent-sub transition-colors`
-- Title case, normal weight.
-
-### Ghost / text-only
-
-```
-   Cancel
-```
-
-- `px-2 py-1 text-tea-text-sec hover:text-tea-text transition-colors`
-- Reserved for Cancel/Back inline, undo links, and "see more" affordances.
-- **Minimum color is `text-tea-text-sec`.** Never `text-tea-text-dim` or `text-tea-text/50` — they vanish against most surfaces.
-
-### Icon-only
-
-```
-[⟳]
-```
-
-- `p-1.5 rounded-md text-tea-text-dim hover:text-tea-text-sec` (idle/refresh)
-- `p-1.5 rounded-md text-tea-text-sec hover:text-tea-text` (settings/menu)
-- Always paired with `aria-label` and `title`.
-- Add `tap-target` class if the visible element is under 44×44.
-
-### Destructive
-
-```
-[ Delete ]
-```
-
-- Primary shape but `bg-tea-error text-tea-bg hover:bg-tea-error/90`.
-- Used only after a confirm dialog has loaded — never as a top-of-page action.
-
-### A chosen word in a row of buttons (Reject, Want, Have)
-
-Square corners, a quiet fill (`--tea-accent-sub`, or the calm gold `--tea-gold-calm`) and no underline; the words stay readable without a line under the box. The main next step on a tea is that same `--tea-gold-calm`, never the solid gold (the sheet in Stock and Curate; the old record view keeps its button until it goes). Round versions were drawn and turned down. (Adrian, 2026-12-23.)
-
-### Banned variants
-
-- `uppercase tracking-[0.15em]` on any primary button. (Reserved for eyebrow *labels*, not actions.)
-- `font-bold uppercase tracking-[0.2em]` ("approve all" style). Reads as a warning sign.
-- `rounded-xl` / `rounded-lg` on dense toolbar buttons. (`rounded-md` is canonical for ≤ `py-2`.)
-- `font-medium` on a primary button. `font-semibold` is the canonical weight.
+- **Neighbours are one height.** Touch is 36px and the mouse 30px, inside a 44px touch area (`tap-target`). Buttons in one row share a size.
+- **A chosen word** (Reject, Want, Have, a filter, an amount) is a quiet fill, `--wash-chosen`, with no underline and no brighter frame. Say it with `aria-pressed`, `aria-selected` or `is-active`.
+- **No slabs.** A full-width button stops at 22rem, except inside a dialog or sheet.
+- **Icons** sit left of the label at the size the class sets. Loading is `<Button loading>`.
+- **Never on a button:** `rounded-*`, `border-*`, `bg-*`, `shadow-*`, a hand-written height, or a pill. The phone's bottom bar keeps its own pill.
 
 ---
 
@@ -467,15 +426,13 @@ Square corners, a quiet fill (`--tea-accent-sub`, or the calm gold `--tea-gold-c
 | Active row | `bg-tea-gold/8` |
 | List row (default) | `bg-tea-accent-sub` |
 | Table row | `bg-tea-accent-sub` |
-| Button (primary) | `bg-tea-gold/90` |
-| Button (secondary) | `bg-tea-accent-sub` |
-| Icon button | text color shift only (`text-tea-text-dim → text-tea-text-sec`) |
+| Buttons, chips, tabs | in their `btn-*` class: a warmer hairline and a light wash |
 
 **No** `hover:scale-105`, `hover:translate-y-[-2px]`, `hover:shadow-lg`. The interface holds still.
 
 ### Active / pressed
 
-- Primary button: `active:bg-tea-gold/80`
+- Buttons: `--wash-pressed`, in the class
 - Other: same as hover (no extra state)
 
 ### Focus
@@ -509,7 +466,7 @@ Square corners, a quiet fill (`--tea-accent-sub`, or the calm gold `--tea-gold-c
 - Card-level `shadow-2xl` (way too heavy for a content tile).
 - Hover-only shadows.
 
-The CTA gold button is the one allowed exception: `shadow-lg shadow-tea-gold/10` when the action is the page-level commitment (e.g. modal-footer Save). Toolbar gold buttons remain flat.
+Buttons carry no shadow.
 
 ---
 
@@ -858,7 +815,7 @@ Before shipping any page, run through this list. Any match is a violation.
 - [ ] Arbitrary `tracking-[Xem]` outside the scale
 - [ ] `bg-tea-gold/15` (the chip pill — banned for tabs)
 - [ ] `bg-tea-bg shadow-sm` on an active tab (the OS-segmented pill — banned)
-- [ ] Primary button with `uppercase tracking-[0.15em]` or `font-medium`
+- [ ] A button's frame, corner, fill or height written on the element instead of a `btn-*` class (§7)
 - [ ] `rounded-2xl` on a modal (use `rounded-xl`)
 - [ ] Cancel button to the right of confirm
 - [ ] `text-tea-text-dim` or `text-tea-text/50` on a cancel/back/close

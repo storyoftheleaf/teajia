@@ -128,11 +128,7 @@ export const ShareSheet: React.FC<ShareSheetProps> = ({ isOpen, onClose, event }
               <div className="flex gap-2">
                 <button
                   onClick={() => copyToClipboard(whatsappMessage, 'Message')}
-                  className={`tap-target flex items-center gap-1.5 text-xs px-3 py-1.5 rounded transition-colors ${
-                    copiedLabel === 'Message'
-                      ? 'bg-tea-gold/20 text-tea-gold'
-                      : 'bg-tea-elevated text-tea-text-sec hover:text-tea-text'
-                  }`}
+                  className={`btn-chip tap-target${copiedLabel === 'Message' ? ' is-active' : ''}`}
                 >
                   {copiedLabel === 'Message' ? <Check size={11} /> : <Copy size={11} />}
                   Copy message
@@ -142,7 +138,7 @@ export const ShareSheet: React.FC<ShareSheetProps> = ({ isOpen, onClose, event }
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="tap-target flex items-center gap-1.5 text-xs px-3 py-1.5 rounded bg-tea-elevated text-tea-text-sec hover:text-tea-text transition-colors"
+                  className="btn-secondary tap-target"
                 >
                   <Send size={11} />
                   Open WhatsApp
@@ -172,11 +168,7 @@ export const ShareSheet: React.FC<ShareSheetProps> = ({ isOpen, onClose, event }
               <div className="flex items-center gap-3 flex-wrap">
                 <button
                   onClick={() => copyToClipboard(eventUrl, 'Link')}
-                  className={`tap-target flex items-center gap-1.5 text-xs px-3 py-1.5 rounded transition-colors ${
-                    copiedLabel === 'Link'
-                      ? 'bg-tea-gold/20 text-tea-gold'
-                      : 'bg-tea-elevated text-tea-text-sec hover:text-tea-text'
-                  }`}
+                  className={`btn-chip tap-target${copiedLabel === 'Link' ? ' is-active' : ''}`}
                 >
                   {copiedLabel === 'Link' ? <Check size={11} /> : <Link2 size={11} />}
                   Copy link
@@ -184,7 +176,7 @@ export const ShareSheet: React.FC<ShareSheetProps> = ({ isOpen, onClose, event }
 
                 <button
                   onClick={handleDownloadQR}
-                  className="tap-target flex items-center gap-1.5 text-xs px-3 py-1.5 rounded bg-tea-elevated text-tea-text-sec hover:text-tea-text transition-colors"
+                  className="btn-secondary tap-target"
                 >
                   <Download size={11} />
                   Download QR

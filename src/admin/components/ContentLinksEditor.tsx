@@ -149,7 +149,7 @@ export const ContentLinksEditor: React.FC<ContentLinksEditorProps> = ({ products
             <Link2 className="w-4 h-4 text-tea-gold" />
             <h2 className="font-serif text-base text-tea-text">Content links</h2>
           </div>
-          <button onClick={onClose} className="text-tea-text-sec hover:text-tea-text transition-colors p-1 rounded" aria-label="Close">
+          <button onClick={onClose} className="text-tea-text-sec hover:text-tea-text transition-colors p-1" aria-label="Close">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -258,7 +258,7 @@ export const ContentLinksEditor: React.FC<ContentLinksEditorProps> = ({ products
                           <button
                             onClick={() => handleLink(p.id)}
                             disabled={!!busy}
-                            className="w-full text-left px-2 py-1.5 rounded hover:bg-tea-surface transition-colors disabled:opacity-40 flex items-center gap-2"
+                            className="w-full text-left px-2 py-1.5 hover:bg-tea-surface transition-colors disabled:opacity-40 flex items-center gap-2"
                           >
                             {busy === p.id ? (
                               <Loader2 className="w-3 h-3 animate-spin text-tea-gold shrink-0" />

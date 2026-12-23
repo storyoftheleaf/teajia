@@ -96,7 +96,7 @@ function RecordToolsInner({ entityType, entityId, onChanged, flat = false }: Pro
       </div>)}
       <div className="flex flex-wrap gap-3 items-center">
         {/* Private to the shop. JPEG, PNG, WebP or PDF up to 6 MiB (checked on attach). */}
-        <label className="btn-secondary cursor-pointer min-w-0 max-w-full"><span className="truncate">{file ? file.name : 'Choose file'}</span><input aria-label="Choose file" className="sr-only" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" disabled={busy||!!pending} onChange={e=>setFile(e.target.files?.[0]||null)} /></label>
+        <label className="btn-secondary cursor-pointer min-w-0 max-w-full btn-words"><span className="truncate">{file ? file.name : 'Choose file'}</span><input aria-label="Choose file" className="sr-only" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" disabled={busy||!!pending} onChange={e=>setFile(e.target.files?.[0]||null)} /></label>
         <select aria-label="Attachment role" className="min-h-tap bg-tea-surface border border-tea-border rounded-md px-2 text-ui-14 text-tea-text" value={role} disabled={busy||!!pending} onChange={e=>setRole(e.target.value)}>{Object.entries(roles).filter(([key])=>entityType==='vendor' ? VENDOR_ROLES.has(key) : key!=='businesscard').map(([key,name])=><option key={key} value={key}>{name}</option>)}</select>
         <button type="button" className="btn-secondary" disabled={busy||!file||!!pending} onClick={()=>void previewUpload()}>Attach</button>
       </div>

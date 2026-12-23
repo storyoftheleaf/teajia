@@ -80,7 +80,7 @@ export const BatchCaptureRow: React.FC<BatchCaptureRowProps> = ({ onAdded }) => 
           type="button"
           onClick={handleAdd}
           disabled={!name.trim()}
-          className="shrink-0 w-8 h-8 flex items-center justify-center rounded-xl bg-tea-gold/10 text-tea-gold hover:bg-tea-gold/20 transition-colors disabled:opacity-30 disabled:cursor-default"
+          className="shrink-0 w-8 h-8 flex items-center justify-center bg-tea-gold/10 text-tea-gold hover:bg-tea-gold/20 transition-colors disabled:opacity-30 disabled:cursor-default"
           title="Add to session"
         >
           <Plus size={14} />

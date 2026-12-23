@@ -48,7 +48,7 @@ export function LibraryQuoteWeight({ title, weight, packWeight, form, readOnly, 
         </label>
         <p className="text-ui-12 text-tea-text-dim">{unit === 'Jin' ? 'Choose 500g or 600g to match the supplier’s jin.' : unit === 'Grams' ? 'Type a total, or tap a weight above.' : `Choose the approximate weight of the ${unit.toLowerCase()}. For multiple pieces, enter their combined weight.`} Used for pricing, not received stock.</p>
         {error && <p role="alert" className="text-ui-12 text-tea-text-sec">{error}</p>}
-        <div className="flex gap-2"><button type="button" className="tap-target min-h-tap flex-1 rounded-md border border-tea-border" disabled={busy} onClick={() => setOpen(false)}>Cancel</button><button type="submit" disabled={busy} className="btn-primary tap-target flex-1">{busy ? 'Saving…' : 'Confirm weight'}</button></div>
+        <div className="flex gap-2"><button type="button" className="tap-target min-h-tap flex-1 border border-tea-border" disabled={busy} onClick={() => setOpen(false)}>Cancel</button><button type="submit" disabled={busy} className="btn-primary tap-target flex-1">{busy ? 'Saving…' : 'Confirm weight'}</button></div>
       </form>
     </BottomSheet>
   </>;

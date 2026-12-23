@@ -338,7 +338,7 @@ export const CsvImportModal = ({ isOpen, onClose, onComplete }: { isOpen: boolea
             </p>
           </div>
           {stage !== 'uploading' && (
-            <button onClick={onClose} className="text-tea-text-sec hover:text-tea-text transition-colors rounded-md p-1.5 tap-target shrink-0" aria-label="Close">
+            <button onClick={onClose} className="text-tea-text-sec hover:text-tea-text transition-colors p-1.5 tap-target shrink-0" aria-label="Close">
               <X size={16} />
             </button>
           )}
@@ -349,7 +349,7 @@ export const CsvImportModal = ({ isOpen, onClose, onComplete }: { isOpen: boolea
             <div className="h-full flex flex-col items-center justify-center gap-6">
               <div className="w-full max-w-md border-2 border-dashed border-tea-border rounded-xl hover:border-tea-text-sec transition-colors p-10 flex flex-col items-center bg-tea-bg">
                 <Upload size={48} className="text-tea-text-sec mb-4" strokeWidth={1.25} />
-                <label className="cursor-pointer inline-flex items-center gap-1.5 min-h-10 px-3 py-1.5 rounded-md cta-solid text-xs font-semibold transition-colors shadow-lg shadow-tea-gold/10">
+                <label className="btn-primary">
                   Select CSV File
                   <input type="file" accept=".csv" className="hidden" onChange={handleFileUpload} />
                 </label>
@@ -360,7 +360,7 @@ export const CsvImportModal = ({ isOpen, onClose, onComplete }: { isOpen: boolea
               </div>
 
               <div className="flex flex-col items-center gap-2">
-                 <button onClick={handleDownloadTemplate} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-tea-border text-tea-text-sec hover:text-tea-text hover:bg-tea-accent-sub text-xs transition-colors">
+                 <button onClick={handleDownloadTemplate} className="btn-secondary">
                     <Download size={13} /> Download Template
                  </button>
               </div>
@@ -371,9 +371,9 @@ export const CsvImportModal = ({ isOpen, onClose, onComplete }: { isOpen: boolea
             <div className="h-full flex flex-col">
               <div className="flex flex-wrap justify-between items-center mb-4 gap-3 text-sm">
                  <div className="flex flex-wrap gap-2" aria-label="Import review counts">
-                    <button type="button" onClick={() => setIssueFilter('all')} className="tap-target px-2 py-1 rounded-md border border-tea-border text-tea-text">{stagingData.length} Total</button>
-                    <button type="button" onClick={() => setIssueFilter('ready')} className="tap-target px-2 py-1 rounded-md border border-tea-border text-tea-text"><CheckCircle size={14} className="inline mr-1" />{stagingData.filter(r => r.isValid).length} Ready</button>
-                    <button type="button" onClick={() => setIssueFilter('issues')} className="tap-target px-2 py-1 rounded-md border border-tea-border text-tea-text-sec"><AlertTriangle size={14} className="inline mr-1" />{stagingData.filter(r => !r.isValid).length} Issues</button>
+                    <button type="button" onClick={() => setIssueFilter('all')} className="btn-secondary btn-words">{stagingData.length} Total</button>
+                    <button type="button" onClick={() => setIssueFilter('ready')} className="btn-secondary btn-words"><CheckCircle size={14} className="inline mr-1" />{stagingData.filter(r => r.isValid).length} Ready</button>
+                    <button type="button" onClick={() => setIssueFilter('issues')} className="btn-secondary btn-words"><AlertTriangle size={14} className="inline mr-1" />{stagingData.filter(r => !r.isValid).length} Issues</button>
                     <span className="px-2 py-1 text-tea-text-sec">{physicalCount} opening balance{physicalCount === 1 ? '' : 's'}</span>
                  </div>
                  <label className="flex items-center gap-2 text-ui-12 text-tea-text-sec">

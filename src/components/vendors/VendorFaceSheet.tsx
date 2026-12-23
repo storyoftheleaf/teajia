@@ -45,7 +45,7 @@ export const VendorFaceSheet: React.FC<{
           onClick={() => { onPick(v); onClose(); }}
           aria-pressed={isSelected}
           data-testid="vendor-face-option"
-          className={`group w-full text-left rounded-xl p-1.5 transition-colors hover:bg-tea-accent-sub focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50 ${isSelected ? 'bg-tea-accent-sub' : ''}`}
+          className={`group w-full text-left p-1.5 transition-colors hover:bg-tea-accent-sub focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50 ${isSelected ? 'bg-tea-accent-sub' : ''}`}
         >
           <VendorFace name={v.name} photo={v.photo} shape="tile" className={isSelected ? 'border-tea-gold' : 'group-hover:border-tea-gold'} />
           <span className={`mt-1.5 flex items-baseline gap-1.5 text-ui-13 ${isSelected ? 'text-tea-gold' : 'text-tea-text'}`}>
@@ -109,7 +109,7 @@ export const VendorFacesButton: React.FC<{ onClick: () => void; className?: stri
     aria-label="Pick a vendor by face"
     title="Pick a vendor by face"
     data-testid="vendor-faces-button"
-    className={`shrink-0 ${className}`}
+    className={`btn-words shrink-0 ${className}`}
     icon={<ScanFace size={16} strokeWidth={1.5} aria-hidden="true" />}
   >
     {label || undefined}

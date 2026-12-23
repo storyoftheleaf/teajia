@@ -140,9 +140,9 @@ export function InventorySourcePanel({ product, products, onClose, onOpenTea, on
             ))}
           </dl>
           <div className="grid grid-cols-2 gap-2 mt-3">
-            {onSelectAll && <button type="button" onClick={() => { onSelectAll(suppliedProducts.map(p => p.id)); onClose(); }} disabled={suppliedProducts.length === 0} className="min-h-tap rounded-md border border-tea-border text-ui-13 text-tea-text disabled:opacity-40">Select all {suppliedProducts.length}</button>}
-            {onOpenIncoming && <button type="button" onClick={() => { onOpenIncoming(); onClose(); }} className="min-h-tap rounded-md border border-tea-border text-ui-13 text-tea-text">Deliveries coming</button>}
-            <button type="button" onClick={() => { if (onEditSupplier) { onEditSupplier(); return; } navigate(`/admin/people?tab=sources&search=${encodeURIComponent(sourceName)}`); }} className="min-h-tap rounded-md border border-tea-border text-ui-13 text-tea-text">Edit supplier</button>
+            {onSelectAll && <button type="button" onClick={() => { onSelectAll(suppliedProducts.map(p => p.id)); onClose(); }} disabled={suppliedProducts.length === 0} className="btn-secondary">Select all {suppliedProducts.length}</button>}
+            {onOpenIncoming && <button type="button" onClick={() => { onOpenIncoming(); onClose(); }} className="btn-secondary">Deliveries coming</button>}
+            <button type="button" onClick={() => { if (onEditSupplier) { onEditSupplier(); return; } navigate(`/admin/people?tab=sources&search=${encodeURIComponent(sourceName)}`); }} className="btn-secondary">Edit supplier</button>
           </div>
         </section>
 

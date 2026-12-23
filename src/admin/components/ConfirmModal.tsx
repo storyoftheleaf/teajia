@@ -48,18 +48,14 @@ export const ConfirmModal: React.FC<ConfirmModalProps> = ({
           <button
             onClick={onClose}
             disabled={isLoading}
-            className="px-4 py-2 text-sm text-tea-text-sec hover:text-tea-text transition-colors rounded-xl hover:bg-tea-surface"
+            className="px-4 py-2 text-sm text-tea-text-sec hover:text-tea-text transition-colors hover:bg-tea-surface"
           >
             {cancelLabel}
           </button>
           <button
             onClick={onConfirm}
             disabled={isLoading}
-            className={`px-5 py-2 text-sm font-medium rounded-xl transition-all flex items-center gap-2 ${
-              isDestructive
-                ? 'bg-tea-surface text-tea-text hover:bg-tea-elevated border border-tea-border'
-                : 'cta-solid shadow-lg shadow-tea-gold/10'
-            } ${isLoading ? 'opacity-50 cursor-not-allowed' : ''}`}
+            className={isDestructive ? 'btn-secondary btn-danger' : 'btn-primary'}
           >
             {isLoading && <span className="animate-spin inline-block w-3 h-3 border-2 border-current border-t-transparent rounded-full" />}
             {confirmLabel}

@@ -60,7 +60,7 @@ function EditSitRecaps({ slug, scope }: { slug: string; scope: Scope }) {
             <p className="min-w-0 break-words text-ui-13 text-tea-text-sec">
               {sit.title} <span className="whitespace-nowrap">· {sitProfileCreditVerb(sit.role)}</span>
             </p>
-            <Button type="button" variant={sit.shown ? 'quiet' : 'secondary'} size="sm" className="tap-target"
+            <Button type="button" variant={sit.shown ? 'quiet' : 'secondary'} size="sm" className="tap-target btn-words"
               disabled={placement.isPending} onClick={() => placement.mutate(sit)}>
               {sit.shown ? 'Remove from my profile' : 'Show on my profile'}
               <span className="sr-only"> · {sit.title}</span>

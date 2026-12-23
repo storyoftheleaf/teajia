@@ -158,7 +158,7 @@ export default function SignUpPage() {
           <button
             type="submit"
             disabled={loading || verificationCode.length !== 6 || verificationExpired || verificationFailures >= 3}
-            className="w-full inline-flex items-center justify-center px-3 py-2.5 rounded-md cta-solid text-xs font-semibold transition-colors disabled:opacity-50"
+            className="btn-primary w-full"
           >
             {loading ? 'Verifying…' : 'Verify email'}
           </button>

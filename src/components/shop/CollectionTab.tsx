@@ -165,9 +165,6 @@ const ItemCard: React.FC<{
                   size={15}
                 />
               )}
-              {/* The buy button reads the one measured solid-CTA treatment
-                  (.cta-solid) rather than spelling the gold fill and the cream
-                  text out by hand: that pairing is 4.1:1 in light mode. */}
               <button
                 type="button"
                 onClick={(e) => {
@@ -180,11 +177,7 @@ const ItemCard: React.FC<{
                   }
                 }}
                 disabled={isSoldOut}
-                className={`${LABEL} min-h-tap rounded-md px-4 py-2 font-medium transition-all ${
-                  isSoldOut
-                    ? 'cursor-not-allowed bg-tea-accent-sub text-tea-text-sec'
-                    : 'cta-solid active:scale-95'
-                }`}
+                className={`btn-primary ${isSoldOut ? 'cursor-not-allowed' : ''}`}
               >
                 {isSoldOut ? 'Sold Out' : isTea ? 'Add 50g' : 'Add to Cart'}
               </button>

@@ -13,7 +13,7 @@ export function TrackingTask({ open, onClose, title, children, compact = false, 
 }) {
   return <Modal isOpen={open} onClose={onClose} title={title} variant={compact ? 'center' : 'panel'} initialFocus={initialFocus}
     className={`tracking-task font-sans text-ui-12 text-tea-text ${compact ? 'flex flex-col sm:!max-w-2xl' : ''}`}
-    headerActions={!compact && <button type="button" className="tap-target purchase-tracking-button" onClick={onClose}>Done</button>}>
+    headerActions={!compact && <button type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button" onClick={onClose}>Done</button>}>
     <div className="tracking-task-scroll pb-nav-gap"><div className="tracking-task-content">{children}</div></div>
   </Modal>;
 }

@@ -217,7 +217,7 @@ function SetupPhotoTile({ url, scope, label, publicPermission, onRemoved, readOn
 
   return (
     <>
-      <Button variant="plain" type="button" className="photo-thumb rounded-md" data-size="tasting"
+      <Button variant="plain" type="button" className="photo-thumb" data-size="tasting"
         aria-label={label} onClick={() => setOpen(true)}>
         <img src={src} alt="" />
       </Button>

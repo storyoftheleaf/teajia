@@ -311,7 +311,7 @@ fi
 #     4.84:1 and clears AA. In light mode the same two tokens resolve to #f4ec e0
 #     on #8e6d2e, which is 4.10:1, under the floor, on whatever the surface calls
 #     its primary action. Round eight measured it on the shop's buy button and
-#     fixed it there with `--tea-gold-solid` and the `.cta-solid` class. Round
+#     fixed it there with `--tea-gold-solid` and the `.solid-mark` class. Round
 #     nine found the same pairing spelled out by hand 101 more times, including
 #     in the shared `<Button variant="primary">`, which meant the one surface
 #     that had been fixed was the only one that was right.
@@ -330,7 +330,7 @@ fi
 #     does. What is left is a handful in src/samples, which nobody owned.
 #
 #     Converting is mechanical but not blind. `bg-tea-gold text-tea-bg` becomes
-#     `cta-solid` and any `hover:bg-tea-gold/90` or `active:bg-tea-gold/80`
+#     `solid-mark` (a count badge or tick) or `btn-primary` (a button) and any `hover:bg-tea-gold/90` or `active:bg-tea-gold/80`
 #     alongside it is deleted rather than kept: the class already owns its hover
 #     via --tea-gold-solid-hover, and a leftover Tailwind hover would have put
 #     the 4.10:1 pairing back exactly while the pointer was on the button.
@@ -354,7 +354,7 @@ CTA_PAIR_REST=$(printf '%s\n' "$CTA_PAIR_HITS" | grep -vE "$CTA_PAIR_ENFORCED" |
 
 if [ -n "$CTA_PAIR_BLOCKING" ]; then
   echo ""
-  echo "COLOR RULE VIOLATION: Hand-written solid-CTA pairing (bg-tea-gold + text-tea-bg) is 4.10:1 in light mode. Use the .cta-solid class, or <Button variant=\"primary\">. See COLOR_RULES.md Rule 12."
+  echo "COLOR RULE VIOLATION: Hand-written solid-CTA pairing (bg-tea-gold + text-tea-bg) is 4.10:1 in light mode. Use the shared button (btn-primary), .solid-mark for a count badge or tick, or <Button variant=\"primary\">. See COLOR_RULES.md Rule 12."
   echo "$CTA_PAIR_BLOCKING"
   ERRORS=$((ERRORS + 1))
 fi

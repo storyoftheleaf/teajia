@@ -15,7 +15,7 @@ export function LogisticsTrackingUpdate({ update, emptyLabel = 'No parcel update
     <div className="logistics-reported-update">
       <span className="min-w-0"><strong>{update.status}</strong>{update.location && <span className="text-tea-text-sec"> · {update.location}</span>}</span>
       <span className="logistics-report-time text-tea-text-dim" title={date(update.reported_at || update.recorded_at)}>{update.reported_at ? 'Reported' : 'Saved'} {shortDate(update.reported_at || update.recorded_at)}</span>
-      <button type="button" className="tap-target purchase-tracking-button" onClick={() => setOpen(true)}>{showCarrierSource ? 'Carrier report' : 'Updates'}</button>
+      <button type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button" onClick={() => setOpen(true)}>{showCarrierSource ? 'Carrier report' : 'Updates'}</button>
     </div>
     {showCarrierSource && <p className="line-clamp-2 whitespace-pre-wrap break-words px-2 text-tea-text-sec">{update.source_text}</p>}
     <TrackingTask open={open} onClose={() => setOpen(false)} title={showCarrierSource ? 'Carrier report' : 'Tracking updates'}>

@@ -29,8 +29,8 @@ export function TeaPathLine({ path, actions, lead = false, children }: { path: T
     {!next && !path.passed && <p className="text-ui-12 text-tea-text-sec">All the way through: in Stock, written up and on the site.</p>}
     {next && <div className="flex min-h-tap flex-wrap items-center justify-between gap-x-3 gap-y-1">
       <span className="text-ui-13 text-tea-text">Next: {next.todoLabel}{action?.hint ? <span className="text-ui-12 text-tea-text-sec"> · {action.hint}</span> : null}</span>
-      {action?.to ? <Link to={action.to} className="btn-secondary tap-target">{action.label}</Link>
-        : action?.run && action.label ? <button type="button" onClick={action.run} className="btn-secondary tap-target">{action.label}</button> : null}
+      {action?.to ? <Link to={action.to} className="btn-secondary tap-target btn-words">{action.label}</Link>
+        : action?.run && action.label ? <button type="button" onClick={action.run} className="btn-secondary tap-target btn-words">{action.label}</button> : null}
     </div>}
   </section>;
 }
@@ -40,7 +40,7 @@ function TeaPathLead({ path, action, steps, children }: { path: TeaPath; action?
   const next = path.next;
   const listId = React.useId();
   // The gold shows at the small button size; the 44px tap area around it stays clear.
-  const face = <span className="btn-primary btn-face" aria-hidden="true">{action?.label}</span>;
+  const face = <span className="btn-primary btn-face btn-words" aria-hidden="true">{action?.label}</span>;
   const button = action?.to ? <Link to={action.to} className="tea-path-go tap-target" aria-label={action.label}>{face}</Link>
     : action?.run && action.label ? <button type="button" onClick={action.run} className="tea-path-go tap-target" aria-label={action.label}>{face}</button> : null;
   return <section aria-label="Where this tea is" className="tea-path-lead" data-testid="tea-path" data-next={next?.id}>

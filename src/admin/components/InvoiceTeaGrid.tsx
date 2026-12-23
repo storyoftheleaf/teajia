@@ -189,7 +189,7 @@ const GroupTile: React.FC<{ group: InvoiceTeaGroup; onInvoice: number; strip?: b
   if (strip) return (
     <button type="button" onClick={onOpen} aria-pressed={on} data-testid="invoice-shelf-tile"
       aria-label={`${group.kicker ? `${group.kicker} ` : ''}${group.title}, ${count}`}
-      className={`flex min-h-tap min-w-0 items-center gap-1.5 rounded-md border px-2 text-left transition-colors ${on ? 'border-tea-border bg-tea-surface shadow-[inset_2px_0_0_var(--tea-gold-lt)]' : 'border-transparent hover:bg-tea-surface'}`}>
+      className={`flex min-h-tap min-w-0 items-center gap-1.5 border px-2 text-left transition-colors ${on ? 'border-tea-border bg-tea-surface shadow-[inset_2px_0_0_var(--tea-gold-lt)]' : 'border-transparent hover:bg-tea-surface'}`}>
       {seller && <VendorFace name={group.title} photo={face} size={28} label={face ? undefined : group.kicker || undefined} />}
       <span className="min-w-0 flex-1">
         <span className={`block max-w-full truncate text-ui-13 leading-tight ${on ? 'text-tea-text' : 'text-tea-text-sec'}`}>{group.title}</span>
@@ -202,7 +202,7 @@ const GroupTile: React.FC<{ group: InvoiceTeaGroup; onInvoice: number; strip?: b
   // A seller is read by face first: the square photo (or the V code on gold), the name and count under it.
   if (seller) return (
     <button type="button" onClick={onOpen} data-testid="invoice-grid-tile" aria-label={`${group.kicker ? `${group.kicker} ` : ''}${group.title}, ${count} in stock`}
-      className="flex min-w-0 flex-col gap-1.5 rounded-md border border-tea-border bg-tea-surface p-1.5 text-left transition-colors hover:border-tea-gold active:bg-tea-elevated">
+      className="flex min-w-0 flex-col gap-1.5 border border-tea-border bg-tea-surface p-1.5 text-left transition-colors hover:border-tea-gold active:bg-tea-elevated">
       <VendorFace name={group.title} photo={face} shape="tile" label={group.kicker || undefined} />
       <span className="min-w-0 px-0.5 pb-0.5">
         <span className="block truncate font-display text-ui-15 font-semibold leading-tight text-tea-text">{group.title}</span>
@@ -214,7 +214,7 @@ const GroupTile: React.FC<{ group: InvoiceTeaGroup; onInvoice: number; strip?: b
   );
   return (
     <button type="button" onClick={onOpen} data-testid="invoice-grid-tile" aria-label={`${group.kicker ? `${group.kicker} ` : ''}${group.title}, ${count} in stock`}
-      className={`flex min-w-0 flex-col rounded-md border border-tea-border bg-tea-surface p-2.5 text-left transition-colors hover:border-tea-gold active:bg-tea-elevated ${group.kicker ? 'h-20 justify-between' : 'h-16 justify-center'}`}>
+      className={`flex min-w-0 flex-col border border-tea-border bg-tea-surface p-2.5 text-left transition-colors hover:border-tea-gold active:bg-tea-elevated ${group.kicker ? 'h-20 justify-between' : 'h-16 justify-center'}`}>
       {group.kicker && <span className={`${CAPS} text-tea-gold`}>{group.kicker}</span>}
       <span className="min-w-0">
         <span className="block truncate font-display text-ui-18 font-semibold leading-tight text-tea-text" style={tint}>{group.title}</span>
@@ -344,7 +344,7 @@ export const InvoiceTeaGrid: React.FC<Props> = ({ teas, money, amountOn, onAdd }
           <nav ref={stripRef} aria-label={by === 'seller' ? 'Sellers' : 'Types'} data-testid="invoice-shelf-switch"
             className="sticky top-0 z-sticky -mx-4 grid grid-cols-3 gap-1.5 bg-tea-bg px-4 pb-2 pt-1">
             <button type="button" onClick={backToTiles} aria-label={`Back to all ${all}`} data-testid="invoice-shelf-back"
-              className="flex min-h-tap min-w-0 items-center gap-1 rounded-md border border-tea-border px-2 text-left text-tea-text transition-colors hover:border-tea-gold">
+              className="flex min-h-tap min-w-0 items-center gap-1 border border-tea-border px-2 text-left text-tea-text transition-colors hover:border-tea-gold">
               <ChevronLeft size={16} aria-hidden className="shrink-0 text-tea-gold" />
               <span className="min-w-0">
                 <span className="block truncate text-ui-13 leading-tight">All {all}</span>

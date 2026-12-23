@@ -21,7 +21,7 @@ function InvoiceFile({ source }: { source: CurateImportSource }) {
     } catch { setError('The original file could not be opened. Try again.'); }
     finally { setBusy(false); }
   };
-  return <div><span>{filename}</span><button type="button" className="tap-target purchase-tracking-button" disabled={busy} onClick={() => void download()}>{busy ? 'Opening…' : 'Download original'}</button>{error && <p role="alert">{error}</p>}</div>;
+  return <div><span>{filename}</span><button type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button" disabled={busy} onClick={() => void download()}>{busy ? 'Opening…' : 'Download original'}</button>{error && <p role="alert">{error}</p>}</div>;
 }
 
 /** Read source evidence without opening the mutable intake workspace. */

@@ -297,7 +297,7 @@ const AccountRow: React.FC<{ account: PlatformAccount; onChange: () => Promise<v
               disabled={busy}
               aria-label={isSuspended ? 'Reactivate account' : 'Suspend account'}
               title={isSuspended ? 'Reactivate' : 'Suspend'}
-              className="inline-flex items-center justify-center w-8 h-8 rounded-md text-tea-text-sec hover:text-tea-text hover:bg-tea-accent-sub transition-colors tap-target"
+              className="inline-flex items-center justify-center w-8 h-8 text-tea-text-sec hover:text-tea-text hover:bg-tea-accent-sub transition-colors tap-target"
             >
               <MoreHorizontal size={16} />
             </button>
@@ -333,11 +333,7 @@ const AccountRow: React.FC<{ account: PlatformAccount; onChange: () => Promise<v
               type="button"
               onClick={handleConfirm}
               disabled={busy}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-colors disabled:opacity-40 ${
-                confirming === 'suspend'
-                  ? 'bg-tea-error text-tea-bg hover:bg-tea-error/90'
-                  : 'cta-solid'
-              }`}
+              className={confirming === 'suspend' ? 'btn-secondary btn-danger' : 'btn-primary'}
             >
               {busy ? `${confirming === 'suspend' ? 'Suspending' : 'Reactivating'}…` : `Confirm ${confirming === 'suspend' ? 'Suspend' : 'Reactivate'}`}
             </button>
@@ -425,7 +421,7 @@ const PendingRow: React.FC<{ application: AccountApplication; onChange: () => Pr
             type="button"
             onClick={() => { setMode('decline'); setError(null); }}
             disabled={busy !== null}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-tea-error text-tea-bg text-xs font-semibold hover:bg-tea-error/90 transition-colors disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-tea-error text-tea-bg text-xs font-semibold hover:bg-tea-error/90 transition-colors disabled:opacity-40"
           >
             Decline
           </button>
@@ -442,11 +438,7 @@ const PendingRow: React.FC<{ application: AccountApplication; onChange: () => Pr
                   key={t}
                   type="button"
                   onClick={() => setTrustTier(t)}
-                  className={`px-3 py-1.5 rounded-md text-ui-12 transition-colors ${
-                    trustTier === t
-                      ? 'bg-tea-gold/10 text-tea-text ring-1 ring-inset ring-tea-gold/40'
-                      : 'border border-tea-border text-tea-text-sec hover:text-tea-text hover:bg-tea-accent-sub'
-                  }`}
+                  className={`btn-chip ${trustTier === t ? 'is-active' : ''}`}
                 >
                   {TIER_LABEL[t]}
                 </button>
@@ -500,7 +492,7 @@ const PendingRow: React.FC<{ application: AccountApplication; onChange: () => Pr
               type="button"
               onClick={handleDecline}
               disabled={busy !== null}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-tea-error text-tea-bg text-xs font-semibold hover:bg-tea-error/90 transition-colors disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-tea-error text-tea-bg text-xs font-semibold hover:bg-tea-error/90 transition-colors disabled:opacity-40"
             >
               {busy === 'decline' ? 'Declining…' : 'Confirm Decline'}
             </button>

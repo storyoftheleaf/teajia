@@ -1912,7 +1912,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
         </p>
         <button
           onClick={onRefresh}
-          className="mt-4 inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-tea-border text-tea-text-sec hover:text-tea-text hover:bg-tea-accent-sub transition-colors text-xs"
+          className="btn-secondary mt-4"
         >
           <RefreshCw size={13} aria-hidden="true" />
           <span>Try again</span>

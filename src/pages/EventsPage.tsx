@@ -66,7 +66,7 @@ const EventRow: React.FC<EventRowProps> = React.memo(({ event, isPast, to }) => 
   return (
     <button
       onClick={() => navigate(to ?? `/event/${event.slug}`)}
-      className="group w-full flex items-center gap-4 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/40 rounded-md transition-colors"
+      className="group w-full flex items-center gap-4 py-5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/40 transition-colors"
     >
       {/* Date column */}
       <div className="shrink-0 w-14 flex flex-col items-center justify-center">

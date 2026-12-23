@@ -335,7 +335,7 @@ export const StockMovementPanel: React.FC<StockMovementPanelProps> = ({
               <div role="group" aria-label="Movement type" className="inline-flex self-start rounded-md border border-tea-border p-0.5">
                 {MODES.map(option => (
                   <button key={option.value} type="button" aria-pressed={mode === option.value} onClick={() => selectMode(option.value)}
-                    className={`tap-target rounded-md px-4 text-ui-13 transition-colors ${mode === option.value ? 'bg-tea-accent-sub text-tea-text ring-1 ring-tea-gold' : 'text-tea-text-sec hover:text-tea-text'}`}>
+                    className={`btn-chip tap-target${mode === option.value ? ' is-active' : ''}`}>
                     {option.label}
                   </button>
                 ))}
