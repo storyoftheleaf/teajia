@@ -21,10 +21,11 @@
  *   state  TEAJIA_OFFLINE_FIXTURES_STATE=<dir> node --experimental-sqlite --experimental-strip-types sandbox/offline-fixtures.mjs --prepare-only
  *   ON     SANDBOX_PORT=8891 SANDBOX_INSPECTOR_PORT=9291 FIRST_TABLE_OPEN=true FEW_HOSTS_OPEN=true ANYONE_HOSTS_OPEN=true
  *          FAVOURITES_OPEN=true CIRCLES_OPEN=true HOST_TOKENS_OPEN=true HOST_CREDIT_OPEN=true TABLE_CARD_OPEN=true (same command, no --prepare-only)
- *   OFF    SANDBOX_PORT=8892 SANDBOX_INSPECTOR_PORT=9292 with Launch 1 to 4 only
+ *   OFF    SANDBOX_PORT=8892 SANDBOX_INSPECTOR_PORT=9292 with Launch 1 to 4 open and
+ *          CIRCLES_OPEN=false HOST_TOKENS_OPEN=false HOST_CREDIT_OPEN=false TABLE_CARD_OPEN=false
  *   sites  vite --port 7891 (VITE_API_URL and TEAJIA_API_PROXY at 8891, every VITE_ switch of ON plus
  *          VITE_CIRCLES_OPEN, VITE_HOST_TOKENS_OPEN, VITE_HOST_CREDIT_OPEN, VITE_TABLE_CARD_OPEN)
- *          and vite --port 7892 (at 8892, Launch 1 to 4 only).
+ *          and vite --port 7892 (at 8892, matching OFF including the four explicit false values).
  * Then set L5_ON_URL, L5_OFF_URL, L5_ON_API and L5_OFF_API (the walk is skipped without L5_ON_API).
  * People: ana / ana (an approved host), sandbox / sandbox (the shop's owner).
  */
@@ -56,11 +57,21 @@ const SIZES = [
 
 type Session = { token: string; account: string };
 
+// The journey revisits each actor in several fresh browser contexts. Sign in
+// once per local Worker and actor so the walk itself doesn't trip the login
+// limit. A test may select an account without changing the next test's session.
+const sessions = new Map<string, Session>();
+
 async function login(page: Page, identifier: string, password: string, api = ON_API): Promise<Session> {
+  const key = JSON.stringify([api, identifier]);
+  const existing = sessions.get(key);
+  if (existing) return { ...existing };
   const response = await page.request.post(`${api}/api/auth/login`, { data: { identifier, password } });
   expect(response.status(), `sign in ${identifier}`).toBe(200);
   const body = await response.json() as { token: string; active_account_id: string | null };
-  return { token: body.token, account: body.active_account_id ?? '' };
+  const session = { token: body.token, account: body.active_account_id ?? '' };
+  sessions.set(key, session);
+  return { ...session };
 }
 
 async function signedInPage(browser: Browser, size: { width: number; height: number }, baseURL: string, session: Session) {

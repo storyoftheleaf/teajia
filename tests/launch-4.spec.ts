@@ -9,7 +9,7 @@
  * seeds worker/sandbox/launch-4-fixture.mjs), two workers on it.
  *   worker ON   port 8881, FIRST_TABLE_OPEN FEW_HOSTS_OPEN ANYONE_HOSTS_OPEN and
  *               all seven Launch 4 switches true (TEAJIA_OFFLINE_FIXTURES_PORT=8881)
- *   worker OFF  port 8882, the same without the Launch 4 switches
+ *   worker OFF  port 8882, the same with all seven Launch 4 switches explicitly false
  *   site  L4_ON_URL   (default http://127.0.0.1:7881, TEAJIA_API_PROXY=http://127.0.0.1:8881,
  *                      every VITE_ switch above true)
  *   site  L4_OFF_URL  (default http://127.0.0.1:7882, TEAJIA_API_PROXY=http://127.0.0.1:8882,
@@ -116,12 +116,27 @@ async function check(person: Person, label: string, shot: string, body: () => Pr
   }
 }
 
+// Exercise the sign-in form for each actor on each site and screen size, then reuse that
+// actor's session in memory. The two switch settings have separate origins.
+const signedIn = new Map<string, string>();
+
 async function signIn(page: Page, identifier: string, password: string) {
   await page.goto('/signin');
-  await page.locator('#signin-identifier').fill(identifier);
-  await page.locator('#signin-password').fill(password);
-  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+  const key = JSON.stringify([new URL(page.url()).origin, page.viewportSize()?.width, identifier]);
+  const saved = signedIn.get(key);
+  if (saved) {
+    await page.evaluate(token => localStorage.setItem('teajia_token', token), saved);
+    await page.reload();
+  } else {
+    await page.locator('#signin-identifier').fill(identifier);
+    await page.locator('#signin-password').fill(password);
+    await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+  }
+  await expect(page).not.toHaveURL(/\/signin(?:[?#]|$)/);
   await expect(page.locator('#signin-identifier')).toHaveCount(0);
+  const token = await page.evaluate(() => localStorage.getItem('teajia_token'));
+  if (!token) throw new Error('The signed-in fixture has no session');
+  signedIn.set(key, token);
 }
 
 /** A page that says it does not exist, the way an address nobody made does. */
@@ -162,9 +177,10 @@ for (const size of SIZES) {
       await clean(mei, 'journal');
       await check(mei, 'on the table, newest first, with her words', shot, async () => {
         await mei.page.goto('/tea-table');
-        const items = mei.page.getByTestId('tea-table-day');
+        const items = mei.page.getByRole('region', { name: 'On the table' }).getByTestId('tea-table-piece');
         await expect(items.first()).toContainText(MEI_TEA);
         await expect(items.first()).toContainText('Honey on the lid');
+        await expect(items.filter({ hasText: JUN_TEA })).toBeVisible();
         const text = await mei.page.getByTestId('tea-table-page').innerText();
         expect.soft(text.indexOf(MEI_TEA), 'newest first').toBeLessThan(text.indexOf(JUN_TEA));
         expect.soft(text, 'nothing about what is coming').not.toMatch(/Next at a table/);

@@ -77,7 +77,7 @@ export function siteEnv(set: string): Record<string, string> {
   return Object.fromEntries(ALL_SWITCHES.map(s => [`VITE_${s}`, open.has(s) ? 'true' : 'false']));
 }
 
-/** The worker's environment for a set (offline-fixtures.mjs passes each 'true' as a --var). */
+/** The worker's environment for a set (offline-fixtures.mjs passes both settings as --var). */
 export function workerEnv(set: string): Record<string, string> {
   const open = new Set(openSwitches(set));
   return Object.fromEntries(ALL_SWITCHES.filter(s => !SITE_ONLY.includes(s)).map(s => [s, open.has(s) ? 'true' : 'false']));
