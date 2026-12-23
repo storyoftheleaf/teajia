@@ -1,4 +1,4 @@
-import { READ_SHELVES, tableDoor, teaSpacesDoor } from '../../components/navSections';
+import { READ_SHELVES, SECTION_PAGES, tableDoor, teaSpacesPages } from '../../components/navSections';
 import { SHOP_TEAWARE_PATH } from '../../lib/publicProductNavigation';
 import { OFFERINGS_PATH } from '../../lib/routes';
 
@@ -10,20 +10,19 @@ import { OFFERINGS_PATH } from '../../lib/routes';
  * bar word goes (navSections.ts), so Deepen follows tableDoor() and Create
  * opens Offerings (Adrian, 2026-12-07). `links` are the pages behind the door,
  * said plainly under it (Adrian, 2026-12-23: "obvious links inside of each one"),
- * in the footer's own words.
+ * shared with the footer (SECTION_PAGES).
  */
 export interface HomeDoor { accent: string; words: string; to: string; links: { label: string; to: string }[] }
 
 export function homeDoorsLaunchFour(): HomeDoor[] {
-  const spaces = teaSpacesDoor();
   return [
     { accent: 'Discover', words: 'teachings, conversations and tea wisdom', to: '/read',
       links: READ_SHELVES.map(shelf => ({ label: shelf.label, to: shelf.path })) },
     { accent: 'Source', words: 'fine tea and teaware, old and new, found by hand', to: '/shop',
-      links: [{ label: 'Tea', to: '/shop' }, { label: 'Teaware', to: SHOP_TEAWARE_PATH }] },
+      links: [SECTION_PAGES.tea, { label: 'Teaware', to: SHOP_TEAWARE_PATH }] },
     { accent: 'Deepen', words: 'journal your tastings, sit at a table, share what you found', to: tableDoor(),
-      links: [{ label: 'Tables', to: '/events' }, ...(spaces ? [{ label: 'Tea spaces', to: spaces }] : []), { label: 'Host a table', to: '/account/host' }] },
+      links: [SECTION_PAGES.tables, ...teaSpacesPages(), SECTION_PAGES.hostTable] },
     { accent: 'Create', words: 'your tea space, designed with us or inspired to make your own', to: OFFERINGS_PATH,
-      links: [{ label: 'Open a tea space', to: '/advise' }, { label: 'Tea for your business', to: '/for-your-space' }] },
+      links: [SECTION_PAGES.openSpace, SECTION_PAGES.business] },
   ];
 }

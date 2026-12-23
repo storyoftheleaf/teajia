@@ -80,7 +80,7 @@ export const HomeDay: React.FC = () => {
           {doors.map((door, index) => (
             <div key={door.accent} className="home-day__words" onFocus={bringHour(index + 1)}>
               <span className="home-day__han" lang="zh-Hant" aria-hidden="true">{HOURS[index + 1].han}</span>
-              <h2 className="home-day__title"><Link to={door.to}>{door.accent}</Link></h2>
+              <h2 className="home-day__title"><Link to={door.to} data-glide><span data-glide="title">{door.accent}</span></Link></h2>
               <p className="home-day__line">{door.words}</p>
               <div className="home-day__links">
                 {door.links.map(link => <Link key={link.to} to={link.to} className="btn-primary">{link.label}</Link>)}

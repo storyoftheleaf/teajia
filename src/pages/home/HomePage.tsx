@@ -83,8 +83,7 @@ const PIECE_PORTRAIT: PhotoVal = { url: HOME_PHOTO.bowl, crop: { scale: 1, x: 0.
  *  public/home, so it ships with the build and never waits on the API. */
 const TABLE_PHOTO = HOME_PHOTO.pots;
 // A phone shows the opener about 390 px wide: it gets the 640 px copy, not the
-// 1496 px original (280 KB, the largest thing on a first visit, 2026-12-15).
-// index.html preloads the same choice before any script runs.
+// 1496 px original (280 KB, 2026-12-15).
 const TABLE_SRCSET = '/home/teapots-sepia-640.webp 640w, /home/teapots-sepia-960.webp 960w, /home/teapots-sepia-1200.webp 1200w, /home/teapots-sepia.webp 1496w';
 const TABLE_SIZES = '(min-width: 1024px) 40vw, 100vw';
 

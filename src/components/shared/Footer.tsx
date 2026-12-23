@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { LogoEmblem } from '../Logos';
 import { PUBLIC_REFERENCE_ROUTES } from '../navigationConnections';
 import { useManageNav } from '../manageNav';
-import { BAR_WORDS, READ_SHELVES, tableDoor, teaSpacesDoor } from '../navSections';
+import { BAR_WORDS, READ_SHELVES, SECTION_PAGES, tableDoor, teaSpacesPages } from '../navSections';
 import { OFFERINGS_PATH } from '../../lib/routes';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { INSTAGRAM_URL } from '../../lib/siteMeta';
@@ -29,22 +29,22 @@ function sections(): { name: string; to: string; links: FooterLinkItem[] }[] {
       name: BAR_WORDS.table,
       to: tableDoor(),
       links: [
-        { label: 'Tables', to: '/events' },
+        SECTION_PAGES.tables,
         { label: 'People', to: PUBLIC_REFERENCE_ROUTES.people },
-        ...(teaSpacesDoor() ? [{ label: 'Tea spaces', to: teaSpacesDoor() as string }] : []),
-        { label: 'Host a table', to: '/account/host' },
+        ...teaSpacesPages(),
+        SECTION_PAGES.hostTable,
       ],
     },
     {
       name: BAR_WORDS.offerings,
       to: OFFERINGS_PATH,
       links: [
-        { label: 'Open a tea space', to: '/advise' },
-        { label: 'Tea for your business', to: '/for-your-space' },
+        SECTION_PAGES.openSpace,
+        SECTION_PAGES.business,
         { label: 'Open a tea shop', to: '/store-launch-playbook' },
       ],
     },
-    { name: BAR_WORDS.shop, to: '/shop', links: [{ label: 'Tea', to: '/shop' }, { label: 'Your Table', to: '/account' }] },
+    { name: BAR_WORDS.shop, to: '/shop', links: [SECTION_PAGES.tea, { label: 'Your Table', to: '/account' }] },
   ];
 }
 
