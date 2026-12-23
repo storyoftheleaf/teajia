@@ -24,7 +24,7 @@ export function useTalkOpensYours(teaId: string, setSide: (side: string, options
   }, [teaId, setSide]);
 }
 
-const SIDE_WORDS = { quick: 'Quick', deep: 'Deep', yours: 'Yours' } as const;
+const SIDE_WORDS = { quick: 'Quick', deep: 'Deep', yours: 'Mine' } as const;
 
 /** The sides of an opened tea, one switch for the side bar and the phone sheet. Quick is the address with no side. */
 export function TeaSideSwitch({ sides, side, onSide, label, className }: {

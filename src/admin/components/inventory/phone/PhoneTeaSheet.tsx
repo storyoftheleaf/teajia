@@ -279,7 +279,7 @@ export const PhoneTeaSheet: React.FC<PhoneTeaSheetProps> = ({
         {product.vendor ? <><span aria-hidden="true">·</span><button type="button" onClick={() => onOpenSource(product)} className="truncate py-1.5 -my-1 text-tea-text-sec underline decoration-tea-border underline-offset-2">{product.vendor}</button></> : null}
       </div>
 
-      {yours && <TeaSideSwitch sides={['quick', 'yours']} side={side} onSide={setSide} label="Quick or yours" className="phone-tea-side" />}
+      {yours && <TeaSideSwitch sides={['quick', 'yours']} side={side} onSide={setSide} label="Quick or mine" className="phone-tea-side" />}
 
       {mine ? <div className="max-h-[52dvh] overflow-y-auto">{yours}</div> : <>
       {/* One ruled band that reads like the list: a small label over each value.
