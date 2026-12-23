@@ -23,7 +23,7 @@ test('a tea holds what a person says and tastes on its own side, newest first', 
   await page.getByText(tea.product_name, { exact: true }).filter({ visible: true }).first().click();
   const side = phone ? page.getByRole('region', { name: `${tea.product_name}, at a glance` }) : page.getByTestId('stock-tea-rail');
   await expect(side.getByTestId('tea-notes')).toHaveCount(0);
-  await side.getByRole('button', { name: 'Yours', exact: true }).click();
+  await side.getByRole('button', { name: 'Mine', exact: true }).click();
   await expect(page).toHaveURL(/side=yours/);
 
   const yours = side.getByTestId('tea-notes');
