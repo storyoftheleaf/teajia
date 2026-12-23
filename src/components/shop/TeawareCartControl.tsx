@@ -26,7 +26,7 @@ export function TeawareCartControl({ item, formatPrice, onAddToCart }: TeawareCa
   useEffect(() => () => clearTimeout(addedTimer.current), []);
 
   if (inStock <= 0 || !(unitPrice > 0)) {
-    return <span className="text-ui-11 uppercase tracking-[0.1em] text-tea-text-dim">Sold out</span>;
+    return <span className="tea-ledger-closed text-ui-11 uppercase tracking-[0.1em] text-tea-text-dim">Sold out</span>;
   }
 
   const count = Math.min(units, inStock);
@@ -77,7 +77,7 @@ export function TeawareCartControl({ item, formatPrice, onAddToCart }: TeawareCa
           <button type="button" aria-label="One fewer" disabled={count <= 1} onClick={step(-1)} onKeyDown={stopKeys} className={`${stepClass} text-tea-text-dim enabled:hover:border-tea-gold`}>
             &minus;
           </button>
-          <span className="num text-ui-12 tabular-nums text-tea-text-sec" aria-live="polite" aria-label={`${count} ${count === 1 ? 'piece' : 'pieces'}`}>{count}</span>
+          <span className="num text-ui-12 tabular-nums text-tea-text-sec" aria-live="polite">{count}<span className="sr-only">{count === 1 ? ' piece' : ' pieces'}</span></span>
           <button type="button" aria-label="One more" disabled={count >= inStock} onClick={step(1)} onKeyDown={stopKeys} className={`${stepClass} text-tea-gold-lt enabled:hover:border-tea-gold`}>
             +
           </button>

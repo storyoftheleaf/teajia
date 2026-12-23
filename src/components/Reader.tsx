@@ -826,10 +826,10 @@ export const Reader: React.FC<ReaderProps> = ({ story, onBack, onNavigate, isSav
           </button>
           <button
             onClick={onToggleSave}
-            className={`p-2 rounded-full hover:bg-tea-surface/40 transition-colors ${isSaved ? 'text-tea-gold' : ''}`}
+            className={`tap-target justify-center p-2 rounded-full hover:bg-tea-surface/40 transition-colors ${isSaved ? 'text-tea-gold' : 'text-tea-text-sec'}`}
             aria-label={isSaved ? 'Kept' : 'Keep'}
           >
-            <Icons.Heart filled={isSaved} className="w-5 h-5 text-tea-text-dim" />
+            <Icons.Heart filled={isSaved} className="w-5 h-5" />
           </button>
           {chapters.length > 0 && (
             <button

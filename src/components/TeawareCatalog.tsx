@@ -61,7 +61,9 @@ function teawareMeta(item: InventoryItem): string | null {
 
   // The category is a weak third: rows are already grouped under it, so it
   // tends to restate the heading. Better than nothing, better than the name.
-  if (item.subcategory?.trim()) return item.subcategory.trim();
+  // It is a stored id ('pot'), and the shop list no longer capitalises it.
+  const category = item.subcategory?.trim();
+  if (category) return category.charAt(0).toUpperCase() + category.slice(1);
   if (variant && variant.toLowerCase() !== name) return variant;
   return null;
 }
