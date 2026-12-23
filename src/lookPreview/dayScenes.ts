@@ -63,7 +63,7 @@ export function windowLight(canvas: HTMLCanvasElement, redraw: () => void): (hou
   branch.width = 900; branch.height = 900;
   const b = branch.getContext('2d');
   if (b) {
-    b.shadowColor = '#000'; b.shadowBlur = 16; b.shadowOffsetX = 2000;
+    b.shadowColor = 'black'; b.shadowBlur = 16; b.shadowOffsetX = 2000;
     // A thin twig coming in from the corner, with its leaves hanging in small fans.
     const twig = (t: number) => [930 * (1 - t) ** 2 + 1200 * t * (1 - t) + 230 * t ** 2, 40 * (1 - t) ** 2 + 140 * t * (1 - t) + 330 * t ** 2];
     b.lineWidth = 5; b.beginPath();
@@ -125,7 +125,7 @@ export function windowLight(canvas: HTMLCanvasElement, redraw: () => void): (hou
     for (let i = 0; i < cols * rows; i++) {
       const col = i % cols; const row = Math.floor(i / cols);
       ctx.save(); path(col, row); ctx.clip();
-      ctx.fillStyle = '#14110e'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = 'black'; ctx.fillRect(0, 0, w, h);
       // The next hour comes in one pane at a time, from the side the light comes from.
       const turn = ease(turning * 2.1 - (col * rows + row) / (cols * rows) * 1.1);
       place(now, 1); place(now + 1, turn);
