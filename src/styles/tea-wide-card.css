@@ -120,7 +120,7 @@
 .tea-wide-foot .decision-pair { display: inline-flex; width: auto; }
 .tea-wide-foot .decision-pair[data-look] { border: var(--border-w) solid rgb(var(--tea-gold-rgb) / 0.24); border-radius: var(--radius-control); overflow: hidden; }
 html .tea-wide-foot .decision-pair[data-look] > .decision-pair-word { min-height: var(--tap-min); padding-inline: var(--space-3); font-family: var(--font-sans); font-size: var(--fs-ui-13); letter-spacing: 0; text-transform: none; }
-html .tea-wide-foot .decision-pair[data-look] > .decision-pair-word[data-answer='want'][aria-pressed='true'] { background: var(--tea-gold); box-shadow: none; color: var(--tea-bg); font-weight: 600; }
+html .tea-wide-foot .decision-pair[data-look] > .decision-pair-word[data-answer='want'][aria-pressed='true'] { background: var(--tea-gold-calm); color: var(--tea-text); font-weight: var(--fw-medium); }
 .tea-wide-foot .decision-pair-line { flex: 1 0 100%; text-align: right; }
 .tea-wide-action { min-height: var(--tap-min); margin-left: auto; padding-inline: var(--space-1); font-size: var(--fs-ui-13); color: var(--tea-gold-lt); }
 .tea-wide-action:hover { color: var(--tea-text); }

@@ -625,6 +625,13 @@
   --tea-error-rgb: 196 106 90;
 }
 
+/* The calm gold of a tea's next step and a chosen Want (Adrian, 2026-12-23).
+   Listed for every palette wrapper so it follows that wrapper's gold. */
+:root, .light, .dark {
+  --tea-gold-calm: rgb(var(--tea-gold-rgb) / 0.2);
+  --tea-gold-calm-hover: rgb(var(--tea-gold-rgb) / 0.3);
+}
+
 /* ============================================================
    3. COLOURS: state, solid buttons, footer band, the magazine reader
    ============================================================ */
