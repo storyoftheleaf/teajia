@@ -25,9 +25,14 @@ test.describe('structured stock import review', () => {
     await page.getByRole('button', { name: /A stock sheet/ }).click();
     const dialog = page.getByRole('dialog', { name: 'CSV import' });
     const picker = dialog.getByRole('button', { name: 'Select CSV file' });
-    await picker.focus();
+    await picker.click({ trial: true });
+    await expect(dialog).toBeFocused();
     const choosing = page.waitForEvent('filechooser');
-    await page.keyboard.press('Enter');
+    for (const name of ['Close', 'Download template', 'Select CSV file']) {
+      await page.keyboard.press('Tab');
+      await expect(dialog.getByRole('button', { name, exact: true })).toBeFocused();
+    }
+    await picker.press('Enter');
     await (await choosing).setFiles({
       name: 'small.csv', mimeType: 'text/csv',
       buffer: Buffer.from('Type,Product Name,Cost Amount,Cost Currency,Stock,Purpose\nOolong,Cloud,0,USD,35,sample\n,Missing Type,,USD,30,personal\n'),
@@ -100,10 +105,69 @@ test.describe('structured stock import review', () => {
     await expect(dialog.getByRole('alert')).toContainText('51 rows confirmed');
     await expect(dialog.getByRole('button', { name: '1 Total' })).toBeVisible();
     await expect(dialog.getByLabel('Product name for Tea 51')).toHaveValue('Tea 51');
-    await dialog.getByRole('button', { name: 'Import Ready (1)' }).click();
+    await dialog.getByRole('button', { name: 'Retry 1 row' }).click();
     await expect(dialog).toHaveCount(0);
     expect(requests.map(ids => ids.length)).toEqual([50, 2, 1]);
     expect(requests[2]).toEqual(['row-51']);
+  });
+
+  test('freezes only uncertain rows with the original receipt until the reply is confirmed', async ({ page }) => {
+    const attempts: Array<{ products: Record<string, unknown>[]; batch_id: string; receipt_label: string }> = [];
+    await page.route('**/api/batches**', r => r.fulfill({ json: { batches: [{ id: 'may', label: 'May' }] } }));
+    await page.route('**/api/products/bulk', route => {
+      attempts.push(route.request().postDataJSON());
+      if (attempts.length === 1) return route.fulfill({ status: 500, json: { results: [
+        { client_row_id: 'row-1', status: 'skipped', reason: 'cost_amount (missing: amount)' },
+      ] } });
+      return route.fulfill({ json: { results: [{ client_row_id: 'row-0', status: 'replayed' }] } });
+    });
+    await page.goto('/admin/stock?bring=1');
+    await page.getByRole('button', { name: /A stock sheet/ }).click();
+    const dialog = page.getByRole('dialog', { name: 'CSV import' });
+    await dialog.locator('input[type=file]').setInputFiles({
+      name: 'unknown.csv', mimeType: 'text/csv',
+      buffer: Buffer.from('Type,Product Name,Stock,Cost Amount,Cost Currency\nOolong,Cloud,20,15,USD\nOolong,Mist,10,,USD'),
+    });
+    const receipt = dialog.getByLabel('Receipt / invoice label');
+    const batch = dialog.getByLabel('Add this import to batch');
+    await receipt.fill('Invoice 27');
+    await batch.selectOption('may');
+    await dialog.getByRole('button', { name: 'Import Ready (2)' }).click();
+    await expect(dialog.getByRole('alert')).toContainText('Import interrupted');
+    await expect(dialog.getByLabel('Product name for Cloud')).toBeDisabled();
+    await expect(dialog.getByLabel('Product name for Mist')).toBeEnabled();
+    await expect(dialog.getByLabel('Purpose for all rows')).toBeDisabled();
+    await expect(receipt).toBeDisabled();
+    await expect(batch).toBeDisabled();
+    await dialog.getByRole('button', { name: 'Retry 1 row' }).click();
+    await expect(dialog.getByLabel('Product name for Cloud')).toHaveCount(0);
+    await expect(dialog.getByLabel('Product name for Mist')).toBeEditable();
+    expect(attempts[1]).toEqual({ ...attempts[0], products: [attempts[0].products[0]] });
+    await expect(receipt).toBeEditable();
+  });
+
+  test('checks the count used for the chosen type and keeps rejected requests editable', async ({ page }) => {
+    let sent: Record<string, unknown>[] = [];
+    await page.route('**/api/products/bulk', route => {
+      sent = route.request().postDataJSON().products;
+      return route.fulfill({ status: 400, json: { error: 'Intake batch does not belong to the active account', code: 'batch_account_mismatch' } });
+    });
+    await page.goto('/admin/stock?bring=1');
+    await page.getByRole('button', { name: /A stock sheet/ }).click();
+    const dialog = page.getByRole('dialog', { name: 'CSV import' });
+    await dialog.locator('input[type=file]').setInputFiles({
+      name: 'counts.csv', mimeType: 'text/csv',
+      buffer: Buffer.from('Type,Product Name,Stock,Units\nOolong,Cloud,10,N/A\nOolong,Mist,-3,\nTeaware,Cup,,0.5\nTeaware,Bowl,N/A,1'),
+    });
+    await expect(dialog.getByText('2 Issues')).toBeVisible();
+    await expect(dialog.getByText('Stock cannot be negative.')).toBeVisible();
+    await expect(dialog.getByText('Enter a whole number of units.')).toBeVisible();
+    await dialog.getByRole('button', { name: 'Import Ready (2)' }).click();
+    await expect(dialog.getByRole('alert')).toContainText('batch');
+    await expect(dialog.getByLabel('Product name for Cloud')).toBeEditable();
+    expect(sent.map(row => row.product_name)).toEqual(['Cloud', 'Bowl']);
+    expect(sent[0]).not.toHaveProperty('quantity_units');
+    expect(sent[1]).not.toHaveProperty('stock_grams');
   });
 
   test('repairs a rejected gift and sends the selected purpose with its zero values', async ({ page }) => {

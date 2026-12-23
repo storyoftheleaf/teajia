@@ -705,7 +705,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
 
         {isImportOpen && (
           <Suspense fallback={<ViewFallback />}>
-            <CsvImportModal isOpen onClose={() => setIsImportOpen(false)} onComplete={refetchProducts} />
+            <CsvImportModal key={JSON.stringify([scopeAccount, scopeUser])} isOpen onClose={() => setIsImportOpen(false)} onComplete={refetchProducts} />
           </Suspense>
         )}
 

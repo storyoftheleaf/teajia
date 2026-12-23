@@ -16,6 +16,7 @@ import {
 } from '../lib/csvImportRows';
 
 type StagingRow = CsvStagingRow;
+type StockRequest = { products: ReturnType<typeof csvRowToProduct>[]; batchId?: string; receipt?: string };
 const isWare = (row: StagingRow) => row.type.trim().toLowerCase() === 'teaware';
 const inputClass = 'admin-input h-tap mt-1 px-2 w-full min-w-0 text-ui-14';
 const purposeOptions = (
@@ -48,6 +49,13 @@ const getSafeValue = (row: any, keys: string[]) => {
 export const CsvImportModal = ({ isOpen, onClose, onComplete }: { isOpen: boolean; onClose: () => void; onComplete: () => void }) => {
   const { showToast } = useToast();
   const fileInput = useRef<HTMLInputElement>(null);
+  const mounted = useRef(false);
+  React.useLayoutEffect(() => {
+    mounted.current = true;
+    return () => { mounted.current = false; };
+  }, []);
+  const [awaitingReply, setAwaitingReply] = useState<StockRequest | null>(null);
+  const waitingIds = new Set(awaitingReply?.products.map(product => product.client_row_id));
   const [reading, setReading] = useState(false);
   const [readError, setReadError] = useState('');
   const [interruption, setInterruption] = useState('');
@@ -74,6 +82,7 @@ export const CsvImportModal = ({ isOpen, onClose, onComplete }: { isOpen: boolea
       setStage('upload');
       setStagingData([]);
       setFilter({ kind: 'all' });
+      setAwaitingReply(null);
       setEditing(null);
       setUploadProgress(0);
     }
@@ -86,14 +95,19 @@ export const CsvImportModal = ({ isOpen, onClose, onComplete }: { isOpen: boolea
     // 1. Critical Identity Fields (Must exist to be valid row)
     if (isMissingOrUnknown(row.type)) errors.push('Missing Type');
     if (isMissingOrUnknown(row.productName) && isMissingOrUnknown(row.givenName)) errors.push('Missing Name'); 
-    for (const [label, value] of [['Stock', row.stockAmount], ['Units', row.quantityUnits]] as const) {
-      const numeric = String(value).replace(/[^0-9.-]/g, '');
-      if (!isMissingOrUnknown(value) && (numeric === '' || !Number.isFinite(Number(numeric)))) errors.push(`Invalid ${label}`);
+    const units = isWare(row);
+    const stock = units ? row.quantityUnits : row.stockAmount;
+    if (!isMissingOrUnknown(stock)) {
+      const numeric = stock.replace(/[^0-9.-]/g, '');
+      const quantity = Number(numeric);
+      if (!numeric || !Number.isFinite(quantity)) errors.push(units ? 'Invalid units' : 'Invalid stock');
+      else if (quantity < 0) errors.push('Stock cannot be negative.');
+      else if (units && !Number.isInteger(quantity)) errors.push('Enter a whole number of units.');
     }
 
     // 2. Draft Logic (Incomplete Data)
-    const missingGrams = isMissingOrUnknown(row.grams);
-    const missingStock = isMissingOrUnknown(row.stockAmount);
+    const missingGrams = !units && isMissingOrUnknown(row.grams);
+    const missingStock = isMissingOrUnknown(stock);
     /* Read by the same helper the row's payload is built with, so the badge in
        the review grid and the figure that goes on the wire cannot disagree
        about whether a price was written. */
@@ -288,32 +302,52 @@ export const CsvImportModal = ({ isOpen, onClose, onComplete }: { isOpen: boolea
     setUploadProgress(0);
 
     const rowsToInsert = stagingData.filter(r => r.isValid);
-    setTotalRecords(rowsToInsert.length);
-
     if (rowsToInsert.length === 0) {
       showToast("No valid rows to import.", 'error');
       setStage('staging');
       return;
     }
 
-    const products = rowsToInsert.map(csvRowToProduct);
+    // The Worker uses both the receipt and the submitted row to recognise
+    // retries. Keep those exact values until it acknowledges the row.
+    const request = awaitingReply || {
+      products: rowsToInsert.map(row => csvRowToProduct({ ...row, type: row.type.trim() })),
+      batchId: intakeBatchId ?? undefined,
+      receipt: receiptLabel.trim() || undefined,
+    };
+    const { products, batchId, receipt } = request;
+    setTotalRecords(products.length);
     const confirmedIds = new Set<string>();
     const skippedReasons = new Map<string, string>();
     let interrupted = false;
+    let retry: StockRequest | null = null;
+    let rejection = '';
     const batchSize = 50;
     for (let start = 0; start < products.length; start += batchSize) {
       const batch = products.slice(start, start + batchSize);
       const pending = new Set(batch.map(row => row.client_row_id));
       let results: unknown;
       try {
-        const reply = await api.products.bulkCreate(batch, intakeBatchId ?? undefined, receiptLabel.trim() || undefined);
+        const reply = await api.products.bulkCreate(batch, batchId, receipt);
         results = reply?.results;
       } catch (error) {
-        // The Worker commits each line separately. An interrupted request can
-        // still report earlier rows that must not be submitted again.
-        if (error instanceof ApiError) results = error.data?.results;
+        // Earlier rows of the request may have committed before a failure.
+        // A new request rejected during validation never reached insertion.
+        if (error instanceof ApiError) {
+          results = error.data?.results;
+          if (error.status === 400 && !awaitingReply) {
+            rejection = error.data?.code === 'batch_account_mismatch'
+              ? 'Choose a batch for the current shop and try again.'
+              : 'Check the stock values and batch, then try again.';
+          }
+          if (!awaitingReply && typeof error.data?.failed_client_row_id === 'string') {
+            pending.delete(error.data.failed_client_row_id);
+          }
+        }
         interrupted = true;
       }
+      // Unmounting (including a change of shop) ends this import session.
+      if (!mounted.current) return;
       if (Array.isArray(results)) {
         for (const result of results) {
           const id = result?.client_row_id;
@@ -325,9 +359,13 @@ export const CsvImportModal = ({ isOpen, onClose, onComplete }: { isOpen: boolea
         }
       }
       setUploadProgress(confirmedIds.size);
-      if (pending.size) interrupted = true;
+      if (pending.size && !rejection) {
+        retry = { batchId, receipt, products: batch.filter(row => pending.has(row.client_row_id)) };
+        interrupted = true;
+      }
       if (interrupted) break;
     }
+    setAwaitingReply(retry);
 
     const unresolved = stagingData.filter(row => !confirmedIds.has(row.id)).map(row => {
       const reason = skippedReasons.get(row.id);
@@ -339,11 +377,12 @@ export const CsvImportModal = ({ isOpen, onClose, onComplete }: { isOpen: boolea
       return;
     }
     setStagingData(unresolved);
-    chooseFilter(interrupted ? 'all' : 'issues', unresolved);
+    chooseFilter(interrupted || unresolved.some(row => row.isValid) ? 'all' : 'issues', unresolved);
     setStage('staging');
     const count = confirmedIds.size;
     const message = `${count} row${count === 1 ? '' : 's'} confirmed. ${unresolved.length} left to review.`;
-    setInterruption(interrupted ? `Import interrupted. ${message} Check stock before retrying the remaining rows.` : '');
+    const next = retry ? 'Retry unchanged rows to confirm what was saved.' : rejection || 'Check stock before retrying the remaining rows.';
+    setInterruption(interrupted ? `Import interrupted. ${message} ${next}` : '');
     if (!interrupted) showToast(message, count ? 'success' : 'error');
   };
 
@@ -383,7 +422,7 @@ export const CsvImportModal = ({ isOpen, onClose, onComplete }: { isOpen: boolea
           <div className="p-4 space-y-3">
             <p className="text-ui-14 text-tea-text">Choose a CSV with the product name, type, cost and currency. Include stock in grams, or units for teaware.</p>
             {readError && <p role="alert" className="text-ui-13 text-tea-text-sec">{readError}</p>}
-            <input ref={fileInput} type="file" accept=".csv" className="hidden" onChange={handleFileUpload} />
+            <input ref={fileInput} type="file" accept=".csv" hidden onChange={handleFileUpload} />
             <div className="flex flex-wrap items-center justify-end gap-2">
               <button type="button" onClick={handleDownloadTemplate} className="btn-secondary tap-target !min-h-tap">
                 <Download size={14} /> Download template
@@ -411,7 +450,7 @@ export const CsvImportModal = ({ isOpen, onClose, onComplete }: { isOpen: boolea
               <span className="text-ui-12 text-tea-text-sec">{physicalCount} opening balance{physicalCount === 1 ? '' : 's'}</span>
               <label className="flex items-center gap-2 text-ui-12 text-tea-text-sec">
                 <span className="shrink-0">Purpose for all</span>
-                <select aria-label="Purpose for all rows" value={sharedPurpose}
+                <select aria-label="Purpose for all rows" value={sharedPurpose} disabled={!!awaitingReply}
                   onChange={e => applyPurposeToAll(e.target.value as StagingRow['purpose'])}
                   className={inputClass}>
                   {!sharedPurpose && <option value="" disabled>Mixed</option>}
@@ -423,6 +462,7 @@ export const CsvImportModal = ({ isOpen, onClose, onComplete }: { isOpen: boolea
             <ul aria-label="Stock rows" className="divide-y divide-tea-border border-y border-tea-border">
               {visibleRows.map(row => {
                 const name = row.productName || row.givenName || 'unnamed row';
+                const waiting = waitingIds.has(row.id);
                 const stock = isWare(row) ? row.quantityUnits : row.stockAmount;
                 const stockText = isMissingOrUnknown(stock) ? 'No count' : `${stock} ${isWare(row) ? 'units' : 'g'}`;
                 const costText = isMissingOrUnknown(row.costAmount) ? 'No cost' : `${row.costAmount} ${row.currency || '—'}`;
@@ -430,11 +470,11 @@ export const CsvImportModal = ({ isOpen, onClose, onComplete }: { isOpen: boolea
                   <li key={row.id} className="px-3 sm:px-5 py-2 space-y-1">
                     <div className="flex items-center gap-2 text-ui-12 text-tea-text-sec">
                       <p className="min-w-0 break-words flex-1">
-                        {[row.isValid ? row.status : 'Check row', row.givenName !== row.productName && row.givenName, row.year,
+                        {[waiting ? 'Awaiting confirmation' : row.isValid ? row.status : 'Check row', row.givenName !== row.productName && row.givenName, row.year,
                           row.vendor, !isWare(row) && !isMissingOrUnknown(row.grams) && `${row.grams} g purchased`,
                           row.canReorder && 'Restockable'].filter(Boolean).join(' · ')}
                       </p>
-                      <button type="button" onClick={() => deleteRow(row.id)} className="tap-target shrink-0 text-tea-text-sec hover:text-tea-text" aria-label={`Remove ${name}`}>
+                      <button type="button" disabled={waiting} onClick={() => deleteRow(row.id)} className="tap-target shrink-0 text-tea-text-sec hover:text-tea-text" aria-label={`Remove ${name}`}>
                         <Trash2 size={15} />
                       </button>
                     </div>
@@ -442,21 +482,21 @@ export const CsvImportModal = ({ isOpen, onClose, onComplete }: { isOpen: boolea
                     <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-6 items-end">
                       <label className="col-span-2 min-w-0 text-ui-12 text-tea-text-sec">
                         Product name
-                        <input aria-label={`Product name for ${name}`} value={row.productName} placeholder={row.givenName || undefined}
+                        <input disabled={waiting} aria-label={`Product name for ${name}`} value={row.productName} placeholder={row.givenName || undefined}
                           onChange={e => updateRow(row.id, { productName: e.target.value })} className={inputClass} />
                       </label>
                       <label className="min-w-0 text-ui-12 text-tea-text-sec">
                         Type
-                        <input aria-label={`Type for ${name}`} value={row.type} onChange={e => updateRow(row.id, { type: e.target.value })} className={inputClass} />
+                        <input disabled={waiting} aria-label={`Type for ${name}`} value={row.type} onChange={e => updateRow(row.id, { type: e.target.value })} className={inputClass} />
                       </label>
                       <label className="min-w-0 text-ui-12 text-tea-text-sec">
                         Purpose
-                        <select aria-label={`Purpose for ${name}`} value={row.purpose}
+                        <select disabled={waiting} aria-label={`Purpose for ${name}`} value={row.purpose}
                           onChange={e => updateRow(row.id, { purpose: e.target.value as StagingRow['purpose'], isPersonal: e.target.value === 'personal' })}
                           className={inputClass}>{purposeOptions}</select>
                       </label>
                       <button type="button" className="btn-secondary btn-words tap-target !min-h-tap col-span-2 min-w-0"
-                        aria-label={`Edit stock and cost for ${name}, ${stockText}, ${costText}`}
+                        disabled={waiting} aria-label={`Edit stock and cost for ${name}, ${stockText}, ${costText}`}
                         onClick={event => { event.currentTarget.focus(); setEditing(row); }}>
                         <Pencil size={13} className="shrink-0" />
                         <span className="min-w-0 truncate">{stockText} · {costText}</span>
@@ -471,21 +511,21 @@ export const CsvImportModal = ({ isOpen, onClose, onComplete }: { isOpen: boolea
             </p>}
 
             <div className="px-3 sm:px-5 py-3 space-y-3">
-              <div className="grid sm:grid-cols-2 gap-3">
+              <fieldset disabled={!!awaitingReply} className="grid sm:grid-cols-2 gap-3 min-w-0">
                 <div className="min-w-0">
                   <BatchPicker value={intakeBatchId} onChange={setIntakeBatchId} onEditingChange={setEditingBatch} label="Add this import to batch" />
                 </div>
                 <label className="min-w-0 text-ui-12 text-tea-text-sec">Receipt / invoice label
                   <input value={receiptLabel} onChange={e => setReceiptLabel(e.target.value)} placeholder="Invoice or delivery" className={inputClass} />
                 </label>
-              </div>
+              </fieldset>
               <div className="flex flex-wrap items-center justify-between gap-1">
                 <div className="flex items-center gap-1">
                   <button type="button" onClick={onClose} className="tap-target text-ui-12 text-tea-text-sec hover:text-tea-text">Cancel</button>
-                  <button type="button" onClick={() => setStage('upload')} className="tap-target text-ui-12 text-tea-text-sec hover:text-tea-text">Back</button>
+                  <button type="button" disabled={!!awaitingReply} onClick={() => setStage('upload')} className="tap-target text-ui-12 text-tea-text-sec hover:text-tea-text">Back</button>
                 </div>
                 <button type="button" onClick={handleCommit} disabled={editingBatch || ready === 0} className="btn-primary btn-words tap-target !min-h-tap">
-                  Import Ready ({ready})
+                  {awaitingReply ? `Retry ${waitingIds.size} row${waitingIds.size === 1 ? '' : 's'}` : `Import Ready (${ready})`}
                 </button>
               </div>
             </div>
