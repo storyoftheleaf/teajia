@@ -110,7 +110,7 @@ test.describe('Samples on the phone', () => {
     // Grouping lives in View options, the same place it lives for the rest of Stock.
     const groupBy = async (label: string) => {
       await page.getByRole('button', { name: 'View options' }).click();
-      await page.getByRole('combobox', { name: 'Group by' }).selectOption({ label });
+      await page.getByRole('group', { name: 'Group by' }).getByRole('button', { name: label, exact: true }).click();
       await page.keyboard.press('Escape');
     };
     await groupBy('Kind');
@@ -210,7 +210,8 @@ test.describe('Samples on the laptop', () => {
   test('Samples is a view of the one table: every sample is a Stock row with its quote, and the sampling folds out beneath', async ({ page }) => {
     await page.goto('/admin/stock', { waitUntil: 'domcontentloaded' });
     await expect(page.getByRole('button', { name: 'Samples only' })).toHaveCount(0);
-    await page.getByRole('combobox', { name: 'Show teas' }).selectOption({ label: 'Samples' });
+    // Samples is a tab of its own (the Show words hold only what narrows a tab).
+    await page.getByTestId('stock-path-words').getByRole('button', { name: /^Samples( \d+)?$/ }).click();
     // One list: no separate "Curate samples" block, and the columns say what a sample holds.
     await expect(page.getByText('Curate samples')).toHaveCount(0);
     await page.getByRole('button', { name: 'Expand Boyuan Tea Shop', exact: true }).click();

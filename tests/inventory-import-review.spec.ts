@@ -29,10 +29,16 @@ test.describe('structured stock import review', () => {
       ] } });
     });
     await page.goto('/admin/stock');
-    await page.getByRole('button', { name: 'Open inventory actions' }).first().click();
-    // The actions panel's entries are plain buttons, not menuitems, so a role
-    // query for menuitem waited on something that does not exist.
-    const importAction = page.getByRole('button', { name: /Import CSV/i }).first();
+    // A stock sheet comes in through + (Bring in) since Stock lost its menu (Adrian, 2026-12-23).
+    const add = page.getByRole('button', { name: 'Add new tea' }).filter({ visible: true }).first();
+    const actions = page.getByRole('button', { name: 'Open inventory actions' }).filter({ visible: true }).first();
+    await add.or(actions).first().waitFor();
+    // Stock draws its laptop top once the teas arrive, so try + first.
+    try { await add.click({ timeout: 3000 }); } catch {
+      await actions.click();
+      await page.getByRole('button', { name: 'Add tea' }).click();
+    }
+    const importAction = page.getByRole('button', { name: /A stock sheet/ });
     await importAction.scrollIntoViewIfNeeded();
     await importAction.click();
     await page.locator('input[type=file]').setInputFiles({

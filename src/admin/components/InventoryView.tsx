@@ -2214,7 +2214,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
           <button type="button" onClick={() => { handleExport(); setShowOptions(false); setShowAdjust(false); }} className={toolButton}><Download size={15} aria-hidden="true" />Export CSV</button>
   </>;
   const adjustSheet = <StockViewOptions open={showAdjust} onOpenChange={setShowAdjust}
-      group={phoneList ? { value: phoneGroupBy, options: Object.entries(PHONE_GROUP_LABELS).map(([value, label]) => ({ value, label })), onChange: value => setPhoneGroupBy(value as PhoneGroupBy) } : undefined}
+      group={phoneList ? { value: phoneGroupBy, options: Object.entries(PHONE_GROUP_LABELS).map(([value, label]) => ({ value, label })), onChange: value => setPhoneGroupBy(value as PhoneGroupBy) }
+        : rooms.rail ? undefined : { value: inventoryGroupBy || 'vendor', options: GROUPBY_OPTIONS, onChange: value => setInventoryGroupBy(value || 'vendor') }}
       tools={phoneList ? undefined : deskMoreItems}
       sortValue={currentSort.key} sortDirection={currentSort.direction} sortOptions={SORT_OPTIONS}
       onSortChange={key => setInventorySortConfig([{ key: key as keyof Product, direction: currentSort.direction }])}
