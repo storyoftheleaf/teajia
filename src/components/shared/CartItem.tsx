@@ -7,6 +7,7 @@ import { useShopPrice } from '../shop/shopPrice';
 import { lineKeyOf, normalizeCartPackGrams } from '../../lib/store';
 import { buildPublicProductHref, DEFAULT_PUBLIC_STORE_SLUG } from '../../lib/publicProductNavigation';
 import { formatPersonalTeaMoney } from '../../lib/personalTeaMoney';
+import { tileFill } from './tileFill';
 
 interface CartItemProps {
   item: PublicCartItemType;
@@ -156,11 +157,7 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
                 onClick={() => { setShowOther(false); setGrams(q.grams); }}
                 aria-pressed={on}
                 aria-label={`${q.whole ? 'Whole piece, ' : ''}${q.grams}g pack, ${displayPrice(q.totalUsd)}`}
-                className={`flex flex-col items-center gap-0.5 min-h-[48px] px-1 py-2 transition-colors ${
-                  on
-                    ? 'bg-tea-elevated text-tea-text shadow-[inset_0_-2px_0_rgb(var(--tea-gold-rgb))]'
-                    : 'bg-tea-surface text-tea-text-sec hover:text-tea-text'
-                }`}
+                className={`flex flex-col items-center gap-0.5 min-h-[48px] px-1 py-2 transition-colors ${tileFill(on)}`}
               >
                 <span className="num text-ui-13 leading-none">{q.whole ? `Whole ${q.grams}g` : `${q.grams}g`}</span>
                 <span className="num text-ui-12 leading-none text-tea-text-sec">{tilePrice(q.totalUsd)}</span>
@@ -172,11 +169,7 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
             onClick={() => { setCustomGrams(String(packGrams)); setShowOther(v => !v); }}
             aria-expanded={otherIsLive}
             aria-label="A different weight"
-            className={`flex flex-col items-center justify-center gap-0.5 min-h-[48px] px-1 py-2 transition-colors ${
-              otherIsLive
-                ? 'bg-tea-elevated text-tea-text shadow-[inset_0_-2px_0_rgb(var(--tea-gold-rgb))]'
-                : 'bg-tea-surface text-tea-text-sec hover:text-tea-text'
-            }`}
+            className={`flex flex-col items-center justify-center gap-0.5 min-h-[48px] px-1 py-2 transition-colors ${tileFill(otherIsLive)}`}
           >
             <span className="font-body text-ui-13 leading-none">Other</span>
             <span className="font-body text-ui-12 leading-none text-tea-text-sec">weight</span>

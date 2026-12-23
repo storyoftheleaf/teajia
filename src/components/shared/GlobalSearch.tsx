@@ -281,8 +281,14 @@ export const GlobalSearch: React.FC<GlobalSearchProps> = ({ isOpen, onClose }) =
         id: `product-${item.id}`,
         type: 'product' as const,
         title: item.name,
-        // The name is already the title: a variant that only repeats it is left out.
-        subtitle: [item.variant !== item.name ? item.variant : '', item.type, item.origin].filter(Boolean).join(' · '),
+        // The name is already the title: a variant that only repeats it is left out, and so is
+        // an origin an import filled in as "Unknown". Teaware sits under its own heading, so its
+        // line says what it is made of rather than "Teaware" again.
+        subtitle: [
+          item.variant !== item.name ? item.variant : '',
+          item.category === 'ware' ? item.material : item.type,
+          item.origin,
+        ].filter(part => part && part !== 'Unknown').join(' · '),
         category: item.category === 'ware' ? 'Teaware' : item.type,
         teaware: item.category === 'ware',
         image: item.image,

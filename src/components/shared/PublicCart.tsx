@@ -26,6 +26,7 @@ import { createHumanOrderRef, createInquiryPayloadKey, createTrackingToken, matc
 import { checkoutDetailsStorageKey, checkoutLocation, isUsDelivery, readCheckoutDetails, validateCheckoutDetails, type CheckoutDetails, type DeliveryChoice, type ReplyChannel } from '../../lib/checkoutDetails';
 import { readRecentOrderRequests, rememberRecentOrderRequest, recentOrderRequestPath, type RecentOrderRequest } from '../../lib/recentOrderRequests';
 import { PhoneNumberInput } from './PhoneNumberInput';
+import { tileFill } from './tileFill';
 
 export interface PublicCartProps {
   storeSlug: string;
@@ -81,7 +82,7 @@ const REPLY_TILES: ['whatsapp' | 'website', string, string][] = [
   ['website', 'Email', 'reply by email'],
 ];
 const checkoutTile = (on: boolean) => `relative flex flex-col justify-center gap-0.5 min-h-[52px] px-3 py-2.5 cursor-pointer transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-tea-gold ${
-  on ? 'bg-tea-elevated text-tea-text shadow-[inset_0_-2px_0_rgb(var(--tea-gold-rgb))]' : 'bg-tea-surface text-tea-text-sec hover:text-tea-text'
+  tileFill(on)
 }`;
 
 type CheckoutUpdates = { whatsappConsent: boolean; updateEmail: string };

@@ -12,6 +12,7 @@ import { releaseTeaFromOrder } from '../curate/orderBuy';
 import { confirmPurchase, purchaseNeedsVendor, recordPurchase, splitDraftByRoute } from '../curate/placeOrder';
 import { Button } from './Button';
 import { Icons } from '../Icons';
+import { tileFill } from './tileFill';
 
 // The owner's basket: the shop's own "Your order" turned around, so buying from
 // a supplier looks like a customer buying from us (locked 2026-10-10, canvas
@@ -47,7 +48,7 @@ export function sizeChoices(item: LedgerLineItem): { amount: number; label: stri
 
 const amountOf = (item: LedgerLineItem) => (item.priceIsPerGram ? item.quantityGrams ?? 0 : item.quantityUnits ?? 1);
 const tile = (on: boolean) => `relative flex flex-col items-center justify-center min-h-[40px] px-1 transition-colors ${
-  on ? 'bg-tea-elevated text-tea-text shadow-[inset_0_-2px_0_rgb(var(--tea-gold-rgb))]' : 'bg-tea-surface text-tea-text-sec hover:text-tea-text'
+  tileFill(on)
 }`;
 const SHIP: { value: 'air' | 'boat' | 'both'; label: string }[] = [
   { value: 'air', label: 'Air' }, { value: 'boat', label: 'Boat' }, { value: 'both', label: 'Both' },
@@ -112,7 +113,7 @@ const BuyingLine: React.FC<{ tx: LedgerTransaction; item: LedgerLineItem }> = ({
         <div role="radiogroup" aria-label={`How ${item.name} ships`} className="grid grid-cols-3 w-[168px] bg-tea-surface">
           {SHIP.map((m) => (
             <button key={m.value} type="button" role="radio" aria-checked={shipBy === m.value} onClick={() => updateLineItem(tx.id, item.id, { shipBy: m.value })}
-              className={`h-[34px] text-ui-12 transition-colors ${shipBy === m.value ? 'bg-tea-elevated text-tea-text shadow-[inset_0_-2px_0_rgb(var(--tea-gold-rgb))]' : 'text-tea-text-sec hover:text-tea-text'}`}>{m.label}</button>
+              className={`h-[34px] text-ui-12 transition-colors ${tileFill(shipBy === m.value)}`}>{m.label}</button>
           ))}
         </div>
         <button type="button" onClick={remove} className="ml-auto checkout-text-action text-ui-12">Remove</button>
@@ -214,7 +215,7 @@ export const BuyingBasket: React.FC<{ onClose: () => void }> = ({ onClose }) => 
             {totals.modes.map((mode) => {
               const route = routes.find((r) => r.mode === mode);
               return (
-                <div key={mode} data-testid="receiving-tile" className="min-h-[48px] px-3 py-2 bg-tea-surface shadow-[inset_0_-2px_0_rgb(var(--tea-gold-rgb))] flex flex-col justify-center">
+                <div key={mode} data-testid="receiving-tile" className="min-h-[48px] px-3 py-2 bg-tea-surface flex flex-col justify-center">
                   <span className="block font-body text-ui-14 leading-tight text-tea-text truncate">{route?.destination || (mode === 'air' ? 'The shop' : 'No boat route yet')}</span>
                   <span className="font-body text-ui-11 leading-tight text-tea-text-sec">{route?.destination || mode === 'air' ? (mode === 'air' ? 'air arrives here' : 'boat leaves from here') : 'add one in Settings'}</span>
                 </div>
