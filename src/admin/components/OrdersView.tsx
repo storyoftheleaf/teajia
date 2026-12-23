@@ -4,7 +4,6 @@ import { createPortal } from 'react-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { OrderRefund } from './OrderRefund';
-import { refundProgress } from '../../lib/orderTrackingDomain';
 import { api, AUTH_TOKEN_CHANGED_EVENT, isTokenScopedToAccount } from '../../lib/api';
 import type { InvoiceWithItems, Product } from '../types';
 import { openWhatsAppStatus, buildQuickInvoiceDraftParam } from '../../lib/whatsapp';
@@ -16,25 +15,32 @@ import { ConfirmModal } from './ConfirmModal';
 import { SplitOrderModal } from './SplitOrderModal';
 import { EditOrderModal } from './EditOrderModal';
 import { useStepParam } from '../../hooks/useStepParam';
+import { sendsApi } from '../../lib/sendsApi';
 import { QuickInvoiceModal } from './QuickInvoiceModal';
 import { Button } from '../../components/shared/Button';
 import { OrderAttribution } from './OrderAttribution';
-import { OrderPayLink, OrderPayRecipientLine } from './OrderPayLink';
+import { OrderPayLink } from './OrderPayLink';
 import { OrderPaymentsPanel } from './OrderPayments';
 import { useAppStore } from '../../lib/store';
 import { SettlementLedger } from './SettlementLedger';
 import { OrderShipping } from './OrderShipping';
 import { SendRecordPanel } from './SendRecordPanel';
+import { SendActions } from './SendSheet';
+import { SendNextMove } from './SendNextMove';
+import { SentLinks } from './SentLinks';
+import { canRemove, copiesOf, earlierViews, keyOf, sentDay } from './sendStates';
+import { canShip, canShipNoChargeOrder, orderOwed, orderPlace, orderTotal, orderWords, sendFromOrder, type OrderPlace } from './orderRows';
+import { MarkPaidButton } from '../../components/shared/MarkPaidButton';
+import { ConfirmDialog } from '../../components/shared/ConfirmDialog';
 import { CapsTabs } from '../../components/shared/CapsTabs';
 import { Book, Figure, IndexFrame, IndexRow, Settled, SheetSlot, SubHead, useIsWide, useSheetHost } from './IndexRow';
-import { ActionWord, BoxAction, Sheet, SheetFoot, SheetLine, SheetSection } from './Sheet';
-import { CAPS, Dot, MICRO, NOTE, Waits } from './sendType';
+import { ActionWord, BoxAction, Sheet, SheetFold, SheetLine, SheetSection } from './Sheet';
+import { CAPS, Dot, MICRO, NOTE, Waits, usd } from './sendType';
 import { InvoiceStockPlaces } from './inventory/InvoiceStockPlaces';
 
-// The tile takes one of the shop's liquor grounds by the order's status, so the kinds differ at a glance; the word says which.
-const ORDER_GROUND: Record<string, string> = { Draft: 'White', Pending: 'Oolong', Filled: 'Green', Void: 'Dark' };
-
-type StatusFilter = 'all' | 'Draft' | 'Pending' | 'Filled' | 'Void';
+type Show = 'all' | OrderPlace | 'paid' | 'links';
+const SHOWS: Show[] = ['all', 'draft', 'unpaid', 'ship', 'done', 'void', 'paid', 'links'];
+const SHOW_WORD: Record<Show, string> = { all: 'All', draft: 'Draft', unpaid: 'Not paid', ship: 'To ship', done: 'Done', void: 'Void', paid: 'Paid', links: 'Links' };
 type QuickInvoiceUrlPrefill = React.ComponentProps<typeof QuickInvoiceModal>['prefill'];
 
 const VALID_DRAFT_CURRENCIES = new Set(['USD', 'NT', 'Yuan', 'IDR', 'JPY', 'MYR', 'HKD', 'AUD']);
@@ -84,37 +90,15 @@ function parseQuickInvoiceDraft(value: string | null): QuickInvoiceUrlPrefill | 
 
 function paymentLabel(order: Pick<DbOrder, 'payment_status' | 'payment_method'>): string {
   const status = order.payment_status || 'unpaid';
-  if (status === 'paid') return order.payment_method ? `Paid · ${order.payment_method}` : 'Paid';
-  if (status === 'partial') return 'Partial';
-  return 'Unpaid';
+  if (status === 'paid') return order.payment_method ? `Paid by ${order.payment_method}` : 'Paid';
+  if (status === 'partial') return 'Part paid';
+  return 'Not paid yet';
 }
 
 function stockLabel(order: Pick<DbOrder, 'inventory_deducted' | 'status' | 'stock_exception'>): string {
   if (order.status === 'Void') return 'Void';
   if (order.stock_exception) return 'Stock needs attention';
-  return order.inventory_deducted ? 'Deducted on payment' : 'Stock pending';
-}
-
-function orderStatusLabel(order: DbOrder): string {
-  if (order.status === 'Void') return refundProgress(order) || 'Cancelled';
-  if (order.status === 'Draft' && order.source_inquiry_id) return 'Pending request';
-  if (canShipNoChargeOrder(order)) return 'No charge, ready to ship';
-  if ((order.status === 'Pending' || order.status === 'Draft') && order.payment_status === 'paid' && order.stock_exception) return 'Paid, stock needs attention';
-  if (order.status === 'Pending' && order.payment_status === 'paid' && order.shipping_quote_status === 'requested') return 'Tea paid, shipping quote needed';
-  if (order.status === 'Pending' && Number(order.payment?.outstanding_usd || 0) > 0 && order.inventory_deducted) return 'Shipping balance due';
-  if (order.status === 'Pending' && order.payment_status === 'paid') return 'Paid, awaiting shipment';
-  if (order.status === 'Filled') return 'Shipped';
-  return order.status;
-}
-
-function canShip(order: DbOrder): boolean {
-  return order.status === 'Pending' && order.shipping_quote_status !== 'requested' && order.payment_status === 'paid' && order.inventory_deducted && Number(order.payment?.outstanding_usd || 0) <= 0;
-}
-
-function canShipNoChargeOrder(order: DbOrder): boolean {
-  // The dedicated ship RPC rechecks a zero balance and deducts stock before
-  // changing status. A shortage leaves the invoice Pending and stock intact.
-  return order.status === 'Pending' && order.shipping_quote_status !== 'requested' && !order.stock_exception && Number(order.computed_total) === 0 && Number(order.shipping_cost_usd || 0) === 0;
+  return order.inventory_deducted ? 'Taken out when it was paid' : 'Comes out when it is paid';
 }
 
 function notificationLabel(order: DbOrder): string | null {
@@ -135,6 +119,7 @@ function notificationLabel(order: DbOrder): string | null {
 /** DB row shape returned by GET /api/invoices, extends InvoiceWithItems with computed fields */
 interface DbOrder extends InvoiceWithItems {
   computed_total?: number;
+  buyer_received_at?: string | null;
   items?: DbOrderItem[];
 }
 
@@ -152,6 +137,8 @@ interface DbOrderItem {
 }
 
 /** Activity log entry for the invoice timeline */
+const ORDERS_READ = 200;
+
 interface ActivityLogEntry {
   id?: string;
   action: string;
@@ -160,7 +147,16 @@ interface ActivityLogEntry {
   created_at: string;
 }
 
-export const OrdersView = () => {
+/**
+ * Sales > Orders: every invoice, and what each person did with it, in one list
+ * (Adrian, 2026-12-23: "I will follow your recommendation"). It joins what were
+ * two pages, Orders and Everything sent. The words over it say where an order
+ * stands; Links holds the collection links that were sent.
+ *
+ * `headSlot` is the room beside the page's title: on a phone the page's few
+ * actions go there, so only the tabs and these words stand before the first order.
+ */
+export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSlot }) => {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -168,10 +164,17 @@ export const OrdersView = () => {
   const activeAccountId = useAppStore(state => state.activeAccountId);
   const [tokenRevision, setTokenRevision] = useState(0);
   const tokenScoped = isTokenScopedToAccount(activeAccountId);
-  const [search, setSearch] = useState(searchParams.get('search') || '');
+  const [search, setSearchParam] = useStepParam('search');
+  const setSearch = (words: string) => setSearchParam(words || null, { refine: true }); // history: refine
   const [viewingInvoice, setViewingInvoice] = useState<DbOrder | null>(null);
-  const [statusFilter, setStatusFilter] = useState<StatusFilter>('all');
-  const [showSettlements, setShowSettlements] = useState(false);
+  const [showParam, setShowParam] = useStepParam('show', 'all');
+  const show: Show = SHOWS.includes(showParam as Show) ? showParam as Show : 'all';
+  const setShow = (next: Show) => setShowParam(next === 'all' ? null : next, { refine: true }); // history: refine
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [settlements, setSettlements] = useStepParam('settlements');
+  // `?remove=<invoice id>` asks that invoice's delete question (Your Table, the pay link).
+  // Named, so a question left in the address is never asked of the next invoice opened.
+  const [removing, setRemoving] = useStepParam('remove');
   const { data: products = [] } = useProducts();
   const isWide = useIsWide();
   const sheetHost = useSheetHost();
@@ -242,7 +245,7 @@ export const OrdersView = () => {
     return () => window.removeEventListener(AUTH_TOKEN_CHANGED_EVENT, handleTokenChange);
   }, []);
 
-  const [pageSize, setPageSize] = useState(50);
+  const [pageSize, setPageSize] = useState(ORDERS_READ);
   const ordersQuery = useQuery<DbOrder[]>({
     queryKey: ['orders', activeAccountId, tokenRevision, pageSize],
     staleTime: 1000 * 60 * 5,
@@ -250,7 +253,14 @@ export const OrdersView = () => {
     enabled: tokenScoped,
     queryFn: async () => {
       const requestAccount = activeAccountId;
-      const result = await api.invoices.list(pageSize) as DbOrder[];
+      // The server hands over at most ORDERS_READ at once, so a longer list is read in turns.
+      const result: DbOrder[] = [];
+      for (let offset = 0; offset < pageSize; offset += ORDERS_READ) {
+        const turn = await api.invoices.list(ORDERS_READ, offset) as DbOrder[];
+        if (!Array.isArray(turn)) break;
+        result.push(...turn);
+        if (turn.length < ORDERS_READ) break;
+      }
       if (useAppStore.getState().activeAccountId !== requestAccount || !isTokenScopedToAccount(requestAccount)) {
         throw new Error('Account scope changed');
       }
@@ -269,26 +279,57 @@ export const OrdersView = () => {
     if (invoiceParam) setInvoiceParam(null);
   };
   const isLoading = !tokenScoped || ordersQuery.isPending;
+  // What each person did with their invoice, and the collection links.
+  const sendsQuery = useQuery({
+    queryKey: ['sends', 'invoice', activeAccountId, tokenRevision],
+    queryFn: () => sendsApi.list({ kind: 'invoice', limit: 200 }),
+    staleTime: 30_000,
+    enabled: tokenScoped,
+  });
+  const linksQuery = useQuery({
+    queryKey: ['sends', 'collection', activeAccountId, tokenRevision, show === 'links' ? search : ''],
+    queryFn: () => sendsApi.list({ kind: 'collection', q: search || undefined, limit: 200 }),
+    staleTime: 30_000,
+    enabled: tokenScoped && show === 'links',
+  });
+  const sends = useMemo(() => (tokenScoped && Array.isArray(sendsQuery.data?.sends) ? sendsQuery.data.sends : []), [tokenScoped, sendsQuery.data]);
+  const sendById = useMemo(() => new Map(sends.map(send => [send.id, send])), [sends]);
+  const copies = useMemo(() => copiesOf(sends), [sends]);
   const refetch = ordersQuery.refetch;
 
-  // Pipeline summary
-  const summary = useMemo(() => {
-    const draft = orders.filter((o) => o.status === 'Draft').length;
-    const pending = orders.filter((o) => o.status === 'Pending').length;
-    const filled = orders.filter((o) => o.status === 'Filled').length;
-    const voided = orders.filter((o) => o.status === 'Void').length;
-    const filledTotal = orders
-      .filter((o) => o.status === 'Filled')
-      .reduce((sum: number, o) => sum + (Number(o.computed_total) || 0) + (Number(o.shipping_cost_usd) || 0), 0);
-    return { draft, pending, filled, voided, filledTotal };
+  const counts = useMemo(() => {
+    const at: Record<OrderPlace, number> = { draft: 0, unpaid: 0, ship: 0, done: 0, void: 0 };
+    for (const order of orders) at[orderPlace(order)] += 1;
+    return at;
   }, [orders]);
+
+  const words = search.trim().toLowerCase();
+  const filteredOrders = orders.filter(order => {
+    const place = orderPlace(order);
+    if (show === 'paid' ? order.payment_status !== 'paid' || place === 'void' : show !== 'all' && show !== 'links' && place !== show) return false;
+    if (!words) return true;
+    // The invoice id is matched exactly as well as by name or number: an
+    // inquiry that has already been converted knows only the id of the order
+    // it became, and "open that order" has to land on it.
+    if (order.id?.toLowerCase() === words) return true;
+    return order.customer_name?.toLowerCase().includes(words) || order.invoice_number?.toLowerCase().includes(words);
+  });
+  const claimsOf = (order: DbOrder) => Number(order.payment?.claims_pending) || 0;
+  // A payment the buyer reported waits on a confirmation, so those orders lead the list.
+  const awaiting = filteredOrders.filter(order => order.status !== 'Void' && claimsOf(order) > 0);
+  const rest = awaiting.length > 0 ? filteredOrders.filter(order => !awaiting.includes(order)) : filteredOrders;
+  // Beside the list one order is always written out: the opened one, or the first until one is opened.
+  const besideId = isWide && show !== 'links' && !settlements ? (awaiting[0] ?? rest[0])?.id ?? '' : '';
+  const shownId = invoiceParam || besideId;
 
   const handleView = async (invoice: DbOrder) => {
     const requestAccount = activeAccountId;
     const requestIsCurrent = () => useAppStore.getState().activeAccountId === requestAccount && isTokenScopedToAccount(requestAccount);
     if (!requestIsCurrent()) return;
     try {
-      const items = await api.invoices.getItems(invoice.id);
+      const answer = await api.invoices.getItems(invoice.id);
+      // The first order opens by itself now, so an odd answer must not take the page down.
+      const items = Array.isArray(answer) ? answer : [];
       if (!requestIsCurrent()) return;
       // Closed (or Back pressed) while the lines were loading: stay closed.
       if (openingInvoice.current !== invoice.id) return;
@@ -312,21 +353,26 @@ export const OrdersView = () => {
   // items already loaded into it.
   // Open the invoice the address names; leaving the step (Back) closes it.
   useEffect(() => {
-    if (!invoiceParam) {
+    if (!shownId) {
       openingInvoice.current = null;
       if (viewingInvoice) { setViewingInvoice(null); setInvoiceTimeline([]); }
       return;
     }
-    if (viewingInvoice?.id === invoiceParam || openingInvoice.current === invoiceParam) return;
-    const order = orders.find(candidate => candidate.id === invoiceParam);
+    if (viewingInvoice?.id === shownId || openingInvoice.current === shownId) return;
+    const order = orders.find(candidate => candidate.id === shownId);
     if (!order) {
-      // Your Table lists up to 200 invoices; the page shows 50. Read more once.
-      if (!ordersQuery.isFetching && pageSize < 200) setPageSize(200);
       return;
     }
-    openingInvoice.current = invoiceParam;
+    openingInvoice.current = shownId;
     void handleView(order);
-  }, [invoiceParam, orders]);
+  }, [shownId, orders]);
+  // Money or a parcel recorded from a row changes the list; the open order says the same.
+  useEffect(() => {
+    setViewingInvoice(prev => {
+      const fresh = prev && orders.find(order => order.id === prev.id);
+      return prev && fresh ? { ...prev, ...fresh, items: prev.items } : prev;
+    });
+  }, [ordersQuery.data]);
 
   const refreshViewedInvoice = async (requireFresh = false) => {
     const result = await refetch();
@@ -430,6 +476,8 @@ export const OrdersView = () => {
         showToast('Invoice deleted.', 'success');
       }
       refetch();
+      queryClient.invalidateQueries({ queryKey: ['sends'] });
+      queryClient.invalidateQueries({ queryKey: ['send-record', 'invoice', confirmState.invoice.id] });
     } catch (err: any) {
       const action = confirmState?.type === 'void' ? 'void order' : confirmState?.type === 'delete' ? 'delete invoice' : confirmState?.type === 'ship' ? 'mark shipped' : 'update order status';
       showToast(`Could not ${action}: ${err.message}`, 'error');
@@ -472,27 +520,37 @@ export const OrdersView = () => {
     }
   };
 
-  const filteredOrders = orders.filter((o) => {
-    if (statusFilter !== 'all' && o.status !== statusFilter) return false;
-    if (!search) return true;
-    const q = search.toLowerCase();
-    // The invoice id is matched exactly as well as by name or number: an
-    // inquiry that has already been converted knows only the id of the order
-    // it became, and "open that order" has to land on it.
-    if (o.id?.toLowerCase() === q) return true;
-    return o.customer_name?.toLowerCase().includes(q) || o.invoice_number?.toLowerCase().includes(q);
-  });
-
-  const getDaysAge = (dateStr: string) => {
-    const diff = Date.now() - new Date(dateStr).getTime();
-    return Math.floor(diff / (1000 * 60 * 60 * 24));
+  /** Void and take away an invoice with no money on it, in one question. */
+  const removeInvoice = async (order: DbOrder) => {
+    try {
+      if (order.status !== 'Void') await api.rpc.cancelInvoice(order.id);
+      await api.invoices.delete(order.id);
+      showToast(`${order.invoice_number} is deleted.`, 'success');
+      queryClient.invalidateQueries({ queryKey: ['products'] });
+      queryClient.invalidateQueries({ queryKey: ['sends'] });
+      setViewingInvoice(null);
+      openingInvoice.current = null;
+      // One write for both steps: two in a tick would each undo the other.
+      setSearchParams(current => {
+        const next = new URLSearchParams(current);
+        next.delete('invoice');
+        next.delete('remove');
+        return next;
+      });
+      void refetch();
+      return;
+    } catch (err) {
+      showToast(`Could not delete ${order.invoice_number}${err instanceof Error && err.message ? `: ${err.message}` : '.'}`, 'error');
+    }
+    setRemoving(null);
+    void refetch();
   };
 
-  if (showSettlements) return (
+  if (settlements) return (
     <div className="h-full min-w-0 overflow-auto bg-tea-bg pb-nav">
       <div className="sticky top-0 z-sticky border-b border-tea-border bg-tea-bg/90 px-4 py-2 backdrop-blur-md md:px-6">
         <div className="mx-auto flex min-h-tap w-full max-w-5xl items-center">
-          <button type="button" onClick={() => setShowSettlements(false)} className="tap-target text-ui-12 font-medium text-tea-text-sec hover:text-tea-text active:scale-[0.98]">Back to orders</button>
+          <button type="button" onClick={() => setSettlements(null)} className="tap-target text-ui-12 font-medium text-tea-text-sec hover:text-tea-text active:scale-[0.98]">Back to orders</button>
         </div>
       </div>
       <SettlementLedger />
@@ -501,13 +559,9 @@ export const OrdersView = () => {
 
   if (isLoading) return <div className="p-12 text-center text-tea-text-sec font-serif italic"><Loader2 className="animate-spin inline" /></div>;
 
-  const claimsOf = (order: DbOrder) => Number(order.payment?.claims_pending) || 0;
-  // A payment the buyer reported waits on a confirmation, so those orders lead the list.
-  const awaiting = filteredOrders.filter(order => order.status !== 'Void' && claimsOf(order) > 0);
-  const rest = awaiting.length > 0 ? filteredOrders.filter(order => !awaiting.includes(order)) : filteredOrders;
   const toggleInvoice = (order: DbOrder) => {
     // Pressing the open one closes it; one that is still loading stays on its way open.
-    if (viewingInvoice?.id === order.id) closeInvoice(); else setInvoiceParam(order.id);
+    if (invoiceParam === order.id && viewingInvoice?.id === order.id) closeInvoice(); else setInvoiceParam(order.id);
   };
   const openCustomer = (order: DbOrder) => {
     navigate(order.customer_id
@@ -515,36 +569,31 @@ export const OrdersView = () => {
       : `/admin/people?search=${encodeURIComponent(order.customer_name || '')}`);
   };
 
-  const sheet = viewingInvoice ? (
+  const shipButton = (order: DbOrder, variant: 'secondary' | 'quiet') => (
+    <Button size="sm" variant={variant} icon={<Check size={15} />}
+      onClick={() => { if (canShip(order)) openShipConfirm(order); else void openNoChargeShipConfirm(order); }}>Mark shipped</Button>
+  );
+
+  // The open order as the send it is: what both share, copying its link, opening it, deleting it.
+  const viewedSend = viewingInvoice && sendFromOrder(viewingInvoice, sendById.get(viewingInvoice.id));
+  const unlinked = (viewingInvoice?.items ?? []).some(item => !item.product_id);
+  const viewedWords = viewingInvoice ? orderWords(viewingInvoice, sendById.get(viewingInvoice.id) ?? null) : [];
+
+  const sheet = viewingInvoice && viewedSend ? (
     <Sheet
       label="Order details"
-      kind="Invoice Details"
+      kind="Invoice"
       refText={viewingInvoice.invoice_number}
       refIsFigure
       title={viewingInvoice.customer_name || 'No name'}
-      titleLink={{ title: 'View customer profile', onClick: () => { setViewingInvoice(null); navigate(`/admin/people?search=${encodeURIComponent(viewingInvoice.customer_name || '')}`); } }}
-      sub={<>
-        {new Date(viewingInvoice.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
-        <Dot />{orderStatusLabel(viewingInvoice)}<Dot />{paymentLabel(viewingInvoice)}
-        {viewingInvoice.website_order_reference && <><Dot />Website order {viewingInvoice.website_order_reference}</>}
-      </>}
-      next={viewingInvoice.status === 'Draft' ? (
-        <>
-          <span className={`${NOTE} min-w-0 flex-1 basis-full text-ui-13`}>Review the requested teas, prices and delivery details before accepting. No stock has been reserved yet.</span>
-          <BoxAction onClick={() => acceptDraft(viewingInvoice)}><Check size={12} /> Accept &amp; Make Order</BoxAction>
-          <ActionWord onClick={() => setEditInvoice(viewingInvoice)}>Edit draft invoice</ActionWord>
-        </>
-      ) : canShip(viewingInvoice) ? (
-        <>
-          <span className={`${NOTE} text-ui-13`}>{orderStatusLabel(viewingInvoice)}</span>
-          <BoxAction onClick={() => { closeInvoice(); openShipConfirm(viewingInvoice); }}><PackageCheck size={12} /> Mark Shipped</BoxAction>
-        </>
-      ) : canShipNoChargeOrder(viewingInvoice) ? (
-        <>
-          <span className={`${NOTE} text-ui-13`}>{orderStatusLabel(viewingInvoice)}</span>
-          <BoxAction onClick={() => { void openNoChargeShipConfirm(viewingInvoice); }}><PackageCheck size={12} /> Fulfill no-charge order</BoxAction>
-        </>
-      ) : undefined}
+      titleLink={{ title: 'Open their page', onClick: () => openCustomer(viewingInvoice) }}
+      sub={[
+        sentDay(viewingInvoice.created_at, true),
+        `${viewedSend.teas} ${viewedSend.teas === 1 ? 'tea' : 'teas'}`,
+        ...viewedWords,
+        viewingInvoice.display_currency && viewingInvoice.display_currency !== 'USD' ? `shown in ${viewingInvoice.display_currency}` : null,
+        viewingInvoice.website_order_reference ? `Website order ${viewingInvoice.website_order_reference}` : null,
+      ].filter(Boolean).map((word, index) => <React.Fragment key={index}>{index > 0 && <Dot />}{word}</React.Fragment>)}
     >
       <ActionWord className="absolute right-2 top-1 lg:hidden" aria-label="Close" onClick={closeInvoice}><X size={18} /></ActionWord>
 
@@ -561,22 +610,71 @@ export const OrdersView = () => {
         </div>
       )}
 
-      {/* Payments live here, on the order detail, rather than in
-          EditOrderModal. That modal holds an unsaved form for the line
-          items of a Pending order; money should not be committed from
-          inside an edit that has not been saved, and a Filled order
-          never opens it at all. A reported payment waits on a
-          confirmation, so the panel comes before the items. */}
-      <div className={`mt-6 flex flex-col ${claimsOf(viewingInvoice) > 0 ? '' : 'flex-col-reverse'}`}>
-        <section className="border-t border-tea-border pt-4">
+      {/* The teas, the money and what the person did, as the invoice itself reads. */}
+      <SendRecordPanel kind="invoice" id={viewingInvoice.id} shippingQuoteRevision={viewingInvoice.shipping_quote_revision} plain className="mt-6" />
+
+      {/* Notes */}
+      {viewingInvoice.notes && (
+        <SheetSection label="Notes">
+          <p className="whitespace-pre-wrap font-body text-ui-13 italic leading-relaxed text-tea-text">{viewingInvoice.notes}</p>
+        </SheetSection>
+      )}
+
+      {/* Source Event */}
+      {viewingInvoice.source_event_title && (
+        <SheetSection label="Source Event">
+          <Button
+            variant="plain"
+            onClick={() => { setViewingInvoice(null); navigate(viewingInvoice.source_event_id ? `/admin/events/${encodeURIComponent(viewingInvoice.source_event_id)}` : `/admin/events?search=${encodeURIComponent(viewingInvoice.source_event_title ?? '')}`); }}
+            className="text-left font-display text-ui-17 text-tea-text hover:text-tea-gold-lt transition-colors"
+          >
+            {viewingInvoice.source_event_title}
+          </Button>
+        </SheetSection>
+      )}
+
+      {/* From collection */}
+      {viewingInvoice.source_collection_id && (
+        <SheetSection label="From collection">
+          <p className={`${NOTE} text-ui-13`}>From a shared collection</p>
+        </SheetSection>
+      )}
+
+      <div className="mt-6 border-t border-tea-border pt-2">
+        {viewingInvoice.status === 'Draft' && (
+          <div className="flex flex-wrap items-center gap-2 py-1">
+            <span className="mr-auto min-w-0 text-ui-13 text-tea-text-sec">Not accepted yet, so no stock is held</span>
+            <Button size="sm" variant="secondary" icon={<Check size={15} />} onClick={() => acceptDraft(viewingInvoice)}>Accept &amp; Make Order</Button>
+          </div>
+        )}
+        {(canShip(viewingInvoice) || canShipNoChargeOrder(viewingInvoice)) && (
+          <div className="flex flex-wrap items-center gap-2 py-1">
+            <span className="mr-auto text-ui-13 text-tea-text-sec">{canShip(viewingInvoice) ? 'Paid, ready to go' : 'No charge, ready to go'}</span>
+            {shipButton(viewingInvoice, 'secondary')}
+          </div>
+        )}
+        {orderPlace(viewingInvoice) !== 'void' && orderTotal(viewingInvoice) > 0 && viewingInvoice.payment_status !== 'paid' && (
+          <div className="py-1"><SendNextMove key={viewedSend.id} send={viewedSend} /></div>
+        )}
+        {viewedSend.live
+          ? <SendActions send={viewedSend} onEdit={() => setEditInvoice(viewingInvoice)} onRemove={() => setRemoving(viewingInvoice.id)} />
+          : <div className="flex justify-end"><ActionWord onClick={() => setConfirmState({ type: 'delete', invoice: viewingInvoice })}>Delete record</ActionWord></div>}
+      </div>
+
+      {/* Everything an order can still need, each put away under one word that says how it stands. */}
+      <div className="mt-4 border-t border-tea-border" key={viewingInvoice.id}>
+        <SheetFold
+          label="Payments"
+          note={claimsOf(viewingInvoice) > 0 ? <Waits>Reported, check it</Waits> : paymentLabel(viewingInvoice)}
+          startOpen={viewingInvoice.status === 'Void' && Boolean(viewingInvoice.refund_required)}
+        >
           <OrderPaymentsPanel
-            key={viewingInvoice.id}
             readOnly={viewingInvoice.status === 'Void' || viewingInvoice.status === 'Draft'}
             invoiceId={viewingInvoice.id}
             invoiceNumber={viewingInvoice.invoice_number}
             payment={viewingInvoice.payment}
             onChanged={() => { void refreshViewedInvoice(); }}
-            className="mb-0"
+            plain
           />
           {viewingInvoice.status === 'Void' && (viewingInvoice.refund_required || Number(viewingInvoice.refunded_usd) > 0) && <OrderRefund
             key={`${activeAccountId}:${viewingInvoice.id}:${viewingInvoice.refunded_usd || 0}`}
@@ -585,10 +683,25 @@ export const OrdersView = () => {
             due={Number(viewingInvoice.refund_due_usd ?? Math.max(0, Number(viewingInvoice.payment?.paid_usd || 0) - Number(viewingInvoice.refunded_usd || 0)))}
             onChanged={() => { void refreshViewedInvoice(); }}
           />}
-        </section>
-
-        <section className={`border-t border-tea-border pt-4 ${claimsOf(viewingInvoice) > 0 ? 'mt-6' : 'mb-6'}`}>
-          <h3 className={`${CAPS} pb-1.5 text-tea-text-sec`}>Items</h3>
+          {viewingInvoice.status !== 'Void' && viewingInvoice.status !== 'Draft' && (
+            <OrderPayLink
+              payment={viewingInvoice.payment}
+              invoiceNumber={viewingInvoice.invoice_number}
+              customerWhatsapp={viewingInvoice.customer_whatsapp ?? null}
+              layout="block"
+              className="mt-3"
+            />
+          )}
+        </SheetFold>
+        <SheetFold
+          label="Shipping"
+          note={viewingInvoice.shipping_quote_status === 'requested' ? <Waits>Quote needed</Waits>
+            : viewingInvoice.tracking_number || (Number(viewingInvoice.shipping_cost_usd) > 0 ? usd(Number(viewingInvoice.shipping_cost_usd)) : viewingInvoice.shipping_destination || undefined)}
+          startOpen={viewingInvoice.shipping_quote_status === 'requested' && viewingInvoice.status !== 'Void'}
+        >
+          <OrderShipping order={viewingInvoice} onChanged={() => refreshViewedInvoice(true)} />
+        </SheetFold>
+        <SheetFold label="Lines and stock" note={unlinked && viewingInvoice.status !== 'Void' ? <Waits>Not linked to stock</Waits> : stockLabel(viewingInvoice)}>
           <ul>
             {viewingInvoice.items?.map((item, i) => (
               <SheetLine
@@ -646,86 +759,9 @@ export const OrdersView = () => {
             ))}
           </ul>
           {viewingInvoice.status !== 'Void' && <InvoiceStockPlaces invoiceId={viewingInvoice.id} className="mt-3 border-t border-tea-border pt-3" />}
-          <p className="flex flex-wrap items-baseline justify-end gap-x-3 pt-3">
-            <span className={`${CAPS} text-tea-text-sec`}>Total (Shipping included)</span>
-            <span className="num text-ui-20 font-medium tabular-nums text-tea-text">
-              ${((viewingInvoice.items || []).reduce((sum, item) => sum + (item.quantity * item.price_at_sale), 0) + (Number(viewingInvoice.shipping_cost_usd) || 0)).toFixed(2)} USD
-            </span>
-          </p>
-        </section>
-      </div>
-
-      {viewingInvoice.status !== 'Void' && viewingInvoice.status !== 'Draft' && (
-        <SheetSection>
-          <OrderPayLink
-            payment={viewingInvoice.payment}
-            invoiceNumber={viewingInvoice.invoice_number}
-            customerWhatsapp={viewingInvoice.customer_whatsapp ?? null}
-            layout="block"
-          />
-        </SheetSection>
-      )}
-
-      <SheetSection>
-        <OrderShipping key={viewingInvoice.id} order={viewingInvoice} onChanged={() => refreshViewedInvoice(true)} />
-      </SheetSection>
-
-      {viewingInvoice.status !== 'Void' && <SendRecordPanel kind="invoice" id={viewingInvoice.id} shippingQuoteRevision={viewingInvoice.shipping_quote_revision} plain className="mt-6" />}
-
-      {/* Notes */}
-      {viewingInvoice.notes && (
-        <SheetSection label="Notes">
-          <p className="whitespace-pre-wrap font-body text-ui-13 italic leading-relaxed text-tea-text">{viewingInvoice.notes}</p>
-        </SheetSection>
-      )}
-
-      {/* Source Event */}
-      {viewingInvoice.source_event_title && (
-        <SheetSection label="Source Event">
-          <Button
-            variant="plain"
-            onClick={() => { setViewingInvoice(null); navigate(viewingInvoice.source_event_id ? `/admin/events/${encodeURIComponent(viewingInvoice.source_event_id)}` : `/admin/events?search=${encodeURIComponent(viewingInvoice.source_event_title ?? '')}`); }}
-            className="text-left font-display text-ui-17 text-tea-text hover:text-tea-gold-lt transition-colors"
-          >
-            {viewingInvoice.source_event_title}
-          </Button>
-        </SheetSection>
-      )}
-
-      {/* From collection */}
-      {viewingInvoice.source_collection_id && (
-        <SheetSection label="From collection">
-          <p className={`${NOTE} text-ui-13`}>From a shared collection</p>
-        </SheetSection>
-      )}
-
-      {/* Timeline */}
-      {invoiceTimeline.length > 0 && (
-        <SheetSection label="Activity">
-          <ul className="space-y-1.5">
-            {invoiceTimeline.map((log, i) => (
-              <li key={log.id || i} className="flex flex-wrap items-baseline gap-x-3">
-                <span className="num shrink-0 whitespace-nowrap text-ui-11 tabular-nums text-tea-text-dim sm:w-[150px]">{stampMoment(log.created_at)}</span>
-                <span className="order-last min-w-0 basis-full break-words font-body text-ui-13 text-tea-text sm:order-none sm:flex-1 sm:basis-0"><span className={`${MICRO} pr-2 text-tea-text-sec`}>{log.action}</span>{log.details}</span>
-                {log.user_email && <span className="ml-auto font-sans text-ui-12 tracking-[0.02em] text-tea-text-sec sm:ml-0">{log.user_email}</span>}
-              </li>
-            ))}
-          </ul>
-        </SheetSection>
-      )}
-
-      <details className="mt-6 border-t border-tea-border pt-2">
-        <summary className={`tap-target cursor-pointer ${CAPS} text-tea-text-sec`}>Order history and attribution</summary>
-        <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 my-3 text-ui-13 text-tea-text-sec">
-          <div><dt>Created</dt><dd>{stampMoment(viewingInvoice.created_at)}</dd></div>
-          {viewingInvoice.payment_date && <div><dt>Paid at</dt><dd>{stampMoment(viewingInvoice.payment_date)}</dd></div>}
-          <div><dt>Stock</dt><dd>{stockLabel(viewingInvoice)}</dd></div>
-        </dl>
-        {activeAccountId && <OrderAttribution invoiceId={viewingInvoice.id} accountId={activeAccountId} />}
-      </details>
-
-      <SheetFoot>
-        {/* WhatsApp status notification, available for Pending/Filled orders with phone */}
+        </SheetFold>
+        <SheetFold label="More">
+          <div className="flex flex-wrap items-center gap-x-5">
         {viewingInvoice.customer_whatsapp && viewingInvoice.status !== 'Void' && (
           <ActionWord
             onClick={() => {
@@ -748,7 +784,7 @@ export const OrdersView = () => {
               });
             }}
           >
-            Notify Customer via WhatsApp
+            Tell them where it is on WhatsApp
           </ActionWord>
         )}
 
@@ -775,45 +811,65 @@ export const OrdersView = () => {
             Copy draft link
           </ActionWord>
         )}
-        {viewingInvoice.status !== 'Draft' && viewingInvoice.status !== 'Void' && <ActionWord onClick={() => setEditInvoice(viewingInvoice)}>Edit invoice</ActionWord>}
         {viewingInvoice.status === 'Pending' && viewingInvoice.payment_status === 'unpaid' && !viewingInvoice.inventory_deducted && <ActionWord onClick={() => setSplitInvoice(viewingInvoice)}>Split order</ActionWord>}
-        {viewingInvoice.status !== 'Void' && viewingInvoice.status !== 'Filled' && <ActionWord className="ml-auto" onClick={() => setConfirmState({ type: 'void', invoice: viewingInvoice })}>Void Order</ActionWord>}
-        {viewingInvoice.status === 'Void' && <ActionWord className="ml-auto" onClick={() => setConfirmState({ type: 'delete', invoice: viewingInvoice })}>Delete record</ActionWord>}
-      </SheetFoot>
+            {viewingInvoice.status !== 'Void' && viewingInvoice.status !== 'Filled' && <ActionWord onClick={() => setConfirmState({ type: 'void', invoice: viewingInvoice })}>Void order</ActionWord>}
+          </div>
+          <dl className="my-3 grid grid-cols-1 gap-3 text-ui-13 text-tea-text-sec sm:grid-cols-2">
+            <div><dt>Created</dt><dd>{stampMoment(viewingInvoice.created_at)}</dd></div>
+            {viewingInvoice.payment_date && <div><dt>Paid at</dt><dd>{stampMoment(viewingInvoice.payment_date)}</dd></div>}
+          </dl>
+          {invoiceTimeline.length > 0 && (
+          <ul className="space-y-1.5">
+            {invoiceTimeline.map((log, i) => (
+              <li key={log.id || i} className="flex flex-wrap items-baseline gap-x-3">
+                <span className="num shrink-0 whitespace-nowrap text-ui-11 tabular-nums text-tea-text-dim sm:w-[150px]">{stampMoment(log.created_at)}</span>
+                <span className="order-last min-w-0 basis-full break-words font-body text-ui-13 text-tea-text sm:order-none sm:flex-1 sm:basis-0"><span className={`${MICRO} pr-2 text-tea-text-sec`}>{log.action}</span>{log.details}</span>
+                {log.user_email && <span className="ml-auto font-sans text-ui-12 tracking-[0.02em] text-tea-text-sec sm:ml-0">{log.user_email}</span>}
+              </li>
+            ))}
+          </ul>
+          )}
+          {activeAccountId && <OrderAttribution invoiceId={viewingInvoice.id} accountId={activeAccountId} />}
+        </SheetFold>
+      </div>
     </Sheet>
   ) : null;
 
   const row = (order: DbOrder) => {
-    const isPending = order.status === 'Pending';
     const isVoid = order.status === 'Void';
-    const total = (Number(order.computed_total) || 0) + (Number(order.shipping_cost_usd) || 0);
-    const daysAge = isPending ? getDaysAge(order.created_at) : 0;
     const claims = claimsOf(order);
     const isOpen = invoiceParam === order.id;
-    const words = [
-      orderStatusLabel(order),
-      isVoid ? null : stockLabel(order),
-      Number(order.shipping_cost_usd) > 0 ? `+$${Number(order.shipping_cost_usd).toFixed(0)} ship` : null,
-      isPending && daysAge >= 7 ? `${daysAge}d` : null,
-      order.display_currency && order.display_currency !== 'USD' ? order.display_currency : null,
-    ].filter(Boolean) as string[];
+    const send = sendById.get(order.id) ?? null;
+    const line = orderWords(order, send);
+    const isCopy = Boolean(send && copies.has(keyOf(send)));
+    const canMarkPaid = !isVoid && order.payment_status !== 'paid' && orderTotal(order) > 0;
     return (
       <IndexRow
         key={order.id}
-        word={order.status}
-        caption={new Date(order.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
-        ground={ORDER_GROUND[order.status] ?? 'Oolong'}
+        testId="sales-row"
+        word="Invoice"
+        caption={sentDay(order.created_at)}
+        ground="Oolong"
         name={order.customer_name || 'No name'}
         after={order.invoice_number}
         afterIsFigure
-        note={words.map((word, index) => <React.Fragment key={word}>{index > 0 && <Dot />}{word}</React.Fragment>)}
-        figure={<Figure>${total.toFixed(2)}</Figure>}
+        noteOneLine
+        note={<>
+          {line.map((word, index) => <React.Fragment key={word}>{index > 0 && <Dot />}{word}</React.Fragment>)}
+          {isCopy && <>{line.length > 0 && <Dot />}<Waits>Looks like a copy</Waits></>}
+        </>}
+        extra={(send && earlierViews(send)) || undefined}
+        figure={<Figure>{usd(orderTotal(order))}</Figure>}
         state={isVoid ? <Settled dim>Void</Settled>
           : claims > 0 ? <span title={claims === 1 ? 'The customer reported one payment. It is not confirmed yet.' : `The customer reported ${claims} payments. They are not confirmed yet.`}><Waits>Awaiting confirmation</Waits></span>
-          : order.payment_status === 'paid' ? <Settled>{paymentLabel(order)}</Settled> : <Waits>{paymentLabel(order)}</Waits>}
-        aside={(order.source_event_title || order.notes || order.payment) ? (
+          : order.payment_status === 'paid' ? <Settled>Paid</Settled>
+          : orderTotal(order) === 0 ? <Settled>No charge</Settled> : <Waits>{paymentLabel(order)}</Waits>}
+        press={canShip(order) || canShipNoChargeOrder(order) ? shipButton(order, 'quiet')
+          : order.status === 'Draft' ? <Button size="sm" variant="quiet" icon={<Check size={15} />} onClick={() => acceptDraft(order)}>Accept</Button>
+          : canMarkPaid ? <MarkPaidButton invoiceId={order.id} variant="quiet" /> : undefined}
+        pressUnder
+        aside={(order.source_event_title || order.notes) ? (
           <>
-            <OrderPayRecipientLine payment={order.payment} className="!inline text-ui-11" />
             {order.source_event_title && (
               <Button
                 variant="plain"
@@ -827,6 +883,7 @@ export const OrdersView = () => {
         ) : undefined}
         onToggle={() => toggleInvoice(order)}
         open={isOpen}
+        shown={!invoiceParam && besideId === order.id}
         dim={isVoid}
       >
         {/* One sheet, placed by the width of the screen: under its row here, beside the index on a wide one. */}
@@ -835,73 +892,88 @@ export const OrdersView = () => {
     );
   };
 
-  const STATUS_TABS: { id: StatusFilter; label: string; count: number }[] = [
-    { id: 'all', label: 'All', count: orders.length },
-    { id: 'Draft', label: 'Draft', count: summary.draft },
-    { id: 'Pending', label: 'Pending', count: summary.pending },
-    { id: 'Filled', label: 'Filled', count: summary.filled },
-    { id: 'Void', label: 'Void', count: summary.voided },
-  ];
+  // A phone has room for the words that hold something; a laptop shows every one.
+  const tabs = ([['all', orders.length], ['draft', counts.draft], ['unpaid', counts.unpaid], ['ship', counts.ship], ['done', counts.done], ['void', counts.void], ['links', null]] as const)
+    .filter(([id, count]) => isWide || count !== 0 || id === show || id === 'all')
+    .map(([id, count]) => ({ id: id as Show, label: SHOW_WORD[id], count: count ?? undefined }));
+  const owedTotal = filteredOrders.reduce((sum, order) => sum + orderOwed(order), 0);
+  const soldTotal = filteredOrders.reduce((sum, order) => sum + orderTotal(order), 0);
+  const openedCount = filteredOrders.filter(order => (sendById.get(order.id)?.opened_times ?? 0) > 0).length;
+  // The one figure that goes with the word chosen: what is still to come in, or what came in.
+  const heading = filteredOrders.length === 0 ? null
+    : show === 'unpaid' ? <SubHead small title="Still to come in" note={<><span className="num not-italic">{usd(owedTotal)}</span><Dot />{openedCount} of {filteredOrders.length} opened</>} />
+    : show === 'done' || show === 'paid' ? <SubHead small title={show === 'done' ? 'Paid and shipped' : 'Paid'} note={<span className="num not-italic">{usd(soldTotal)}</span>} />
+    : null;
+
+  const searchField = (
+    <label className="flex min-h-tap basis-full items-center gap-2 lg:max-w-[220px] lg:basis-auto">
+      <Search aria-hidden className="h-3.5 w-3.5 shrink-0 text-tea-text-sec" />
+      <input
+        type="search"
+        placeholder={show === 'links' ? 'Search links...' : 'Search orders...'}
+        aria-label={show === 'links' ? 'Search links' : 'Search orders'}
+        value={search}
+        autoFocus={searchOpen && !isWide}
+        onChange={(e) => setSearch(e.target.value)}
+        className="w-full min-w-0 flex-1 appearance-none !border-0 bg-transparent font-body text-ui-14 text-tea-text outline-none placeholder:text-tea-text-sec focus:!shadow-none focus:!outline-none"
+      />
+    </label>
+  );
+  const settlementsWord = <ActionWord onClick={() => setSettlements('1')}>Settlements</ActionWord>;
+  const newInvoice = <BoxAction onClick={() => setShowQuickInvoice(true)}><Plus size={11} /> Invoice</BoxAction>;
+  const phoneActions = (
+    <span className="ml-auto flex items-center gap-x-4">
+      {settlementsWord}
+      <ActionWord aria-label="Search orders" aria-pressed={searchOpen} className="min-w-9 justify-center" onClick={() => { if (searchOpen) setSearch(''); setSearchOpen(!searchOpen); }}>
+        {searchOpen ? <X size={16} /> : <Search size={16} />}
+      </ActionWord>
+      {newInvoice}
+    </span>
+  );
 
   return (
     <div className="h-full flex flex-col overflow-hidden bg-tea-bg">
       <div className="flex-1 overflow-auto custom-scrollbar bg-tea-bg">
         <div className="mx-auto w-full max-w-6xl px-4 pb-nav-gap md:px-6">
 
-          {/* The bar: the pipeline as words with counts, then what the page can do */}
+          {/* The words, then what the page can do. On a phone those few actions sit beside the page's title. */}
+          {!isWide && headSlot && createPortal(phoneActions, headSlot)}
           <div className="flex flex-wrap items-center gap-x-5 border-b border-tea-border">
-            <div className="basis-full lg:basis-auto">
-              <CapsTabs ariaLabel="Orders by status" active={statusFilter} onChange={id => setStatusFilter(id as StatusFilter)} tabs={STATUS_TABS} />
-            </div>
-            {summary.filledTotal > 0 && (
-              <span className="hidden items-baseline gap-2 md:flex">
-                <span className={`${CAPS} text-tea-text-sec`}>Revenue:</span>
-                <span className="num text-ui-14 font-medium tabular-nums text-tea-text">${summary.filledTotal.toFixed(0)}</span>
-              </span>
-            )}
-            <span className="flex items-center gap-x-5 lg:ml-auto">
-              <ActionWord onClick={() => navigate('/admin/sent')}>Sent</ActionWord>
-              <ActionWord onClick={() => setShowSettlements(true)}>Settlements</ActionWord>
-            </span>
-            <BoxAction className="ml-auto lg:order-last lg:ml-0" onClick={() => setShowQuickInvoice(true)}><Plus size={11} /> Invoice</BoxAction>
-            <label className="flex min-h-tap basis-full items-center gap-2 border-t border-tea-border lg:max-w-[220px] lg:basis-auto lg:border-t-0">
-              <Search aria-hidden className="h-3.5 w-3.5 shrink-0 text-tea-text-sec" />
-              <input
-                type="search"
-                placeholder="Search orders..."
-                aria-label="Search orders"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="w-full min-w-0 flex-1 appearance-none !border-0 bg-transparent font-body text-ui-14 text-tea-text outline-none placeholder:text-tea-text-sec"
-              />
-            </label>
+            <CapsTabs ariaLabel="Orders by where they stand" active={show} onChange={setShow} tabs={tabs} />
+            {isWide ? <><span className="ml-auto">{settlementsWord}</span>{searchField}{newInvoice}</> : !headSlot && phoneActions}
+            {!isWide && (searchOpen || search) && searchField}
           </div>
 
+          {show === 'links' ? (
+            <SentLinks links={Array.isArray(linksQuery.data?.sends) ? linksQuery.data.sends : []} loading={linksQuery.isPending} failed={linksQuery.isError} search={search} />
+          ) : (
           <Book sheet={isWide && sheet ? <SheetSlot host={sheetHost} /> : null}>
             {sheetHost && sheet && createPortal(sheet, sheetHost)}
             <IndexFrame className="mt-6">
               {filteredOrders.length === 0 ? (
                 <li className="flex flex-col items-center gap-2 px-3 py-12 text-center">
-                  <span className={`${NOTE} text-ui-14`}>{search || statusFilter !== 'all' ? 'Nothing matched, try different words.' : 'No orders yet.'}</span>
-                  {(search || statusFilter !== 'all') && (
-                    <ActionWord strong onClick={() => { setSearch(''); setStatusFilter('all'); }}>Clear filters</ActionWord>
+                  <span className={`${NOTE} text-ui-14`}>{search ? 'Nothing matched, try different words.' : show !== 'all' ? 'Nothing here right now.' : 'No orders yet.'}</span>
+                  {(search || show !== 'all') && (
+                    <ActionWord strong onClick={() => setSearchParams({ tab: 'orders' }, { replace: true })}>{/* history: refine */}Show every order</ActionWord>
                   )}
                 </li>
               ) : (
                 <>
+                  {heading}
                   {awaiting.length > 0 && <SubHead small title="Awaiting confirmation" count={awaiting.length} />}
                   {awaiting.map(row)}
-                  {awaiting.length > 0 && rest.length > 0 && <SubHead small title={STATUS_TABS.find(tab => tab.id === statusFilter)?.label ?? 'All'} />}
+                  {awaiting.length > 0 && rest.length > 0 && <SubHead small title={SHOW_WORD[show]} />}
                   {rest.map(row)}
                 </>
               )}
               {orders.length >= pageSize && (
                 <li className="flex justify-center border-t border-tea-border px-3">
-                  <ActionWord onClick={() => setPageSize(prev => prev + 50)}>Load more</ActionWord>
+                  <ActionWord onClick={() => setPageSize(prev => prev + ORDERS_READ)}>Load more</ActionWord>
                 </li>
               )}
             </IndexFrame>
           </Book>
+          )}
         </div>
       </div>
 
@@ -961,6 +1033,16 @@ export const OrdersView = () => {
         </div>}
 
       </ConfirmModal>
+
+      <ConfirmDialog
+        isOpen={removing === viewingInvoice?.id && Boolean(viewingInvoice && viewedSend && canRemove(viewedSend))}
+        title={`Delete ${viewingInvoice?.invoice_number}?`}
+        message={`${viewingInvoice?.invoice_number} for ${viewingInvoice?.customer_name || 'this person'} is voided and leaves this list. Its pay link stops working and any stock it held comes back.`}
+        confirmText="Delete it"
+        confirmVariant="danger"
+        onConfirm={() => { if (viewingInvoice) void removeInvoice(viewingInvoice); }}
+        onCancel={() => setRemoving(null)}
+      />
 
       {/* SPLIT ORDER MODAL */}
       <SplitOrderModal

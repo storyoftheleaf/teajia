@@ -87,6 +87,7 @@ export const ActivityView: React.FC<ActivityViewProps> = ({ products, canManageI
   const [, stepTab] = useStepParam('tab', activeTab);
   const setActiveTab = (tab: ActivityTab) => stepTab(tab, { only: true });
   const pendingCount = usePendingCount();
+  const [headSlot, setHeadSlot] = React.useState<HTMLElement | null>(null);
   const activeAccountId = useAppStore(state => state.activeAccountId);
   const scope = usePrivateQueryScope();
   const inquiryAccountReady = scope.ready;
@@ -124,12 +125,14 @@ export const ActivityView: React.FC<ActivityViewProps> = ({ products, canManageI
 
   return (
     <div className="h-full flex flex-col overflow-hidden bg-tea-bg">
-      {/* Page header and tabs, in the hand of Everything sent */}
+      {/* Page header and tabs */}
       <div className="flex-shrink-0">
         <div className="mx-auto w-full max-w-6xl px-4 md:px-6">
-          <header className="flex min-w-0 flex-col gap-0.5 pb-1 pt-6 lg:flex-row lg:items-baseline lg:gap-4">
+          <header className="flex min-w-0 items-center gap-4 pb-1 pt-4 lg:items-baseline lg:pt-6">
             <h1 className="h2">Sales</h1>
-            <p className={`${NOTE} text-ui-13`}>Orders, payments, and customer inquiries</p>
+            {/* On a phone the open tab's few actions sit here, beside the title. */}
+            <div ref={setHeadSlot} className="ml-auto flex lg:hidden" />
+            <p className={`${NOTE} hidden text-ui-13 lg:block`}>Orders, payments, and customer inquiries</p>
           </header>
           <div className="flex flex-wrap items-center gap-x-2 border-b border-tea-border">
             <CapsTabs ariaLabel="Sales" active={activeTab} onChange={setActiveTab} tabs={tabs} />
@@ -155,7 +158,7 @@ export const ActivityView: React.FC<ActivityViewProps> = ({ products, canManageI
             {inquiries => <PendingView inquiries={inquiries} />}
           </InquiriesView>
         )}
-        {activeTab === 'orders' && <OrdersView />}
+        {activeTab === 'orders' && <OrdersView headSlot={headSlot} />}
         {activeTab === 'wholesale' && <WholesaleOrdersList embedded />}
         {/* One Ledger: the stock ledger, the activity log and the sold-out
             archive, switched inside it rather than as three Sales tabs. */}
