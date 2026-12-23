@@ -1,4 +1,6 @@
-import { remainingReceiptQuantity } from './inventoryDomain';
+import { capturedHoldingFields } from './capturedHolding';
+import { compassHolding } from './compassHoldings';
+import { effectiveInventoryPurpose, remainingReceiptQuantity } from './inventoryDomain';
 
 /**
  * Stock's On the way tab: putting one tea that arrived on the shelf.
@@ -9,6 +11,10 @@ import { remainingReceiptQuantity } from './inventoryDomain';
  * what the person says as the box is opened: the weight that really came, and
  * whether the rest is still coming. What is left of the sample then joins the
  * new stock, so the tea is one holding and leaves Samples.
+ *
+ * It lands in the Tea chest (a private holding), never on sale: Adrian moves it to
+ * the shop when he is ready (2026-12-23). More of a tea the shop already holds
+ * joins it where it stands.
  *
  * Every step is safe to send again: the receipt, the leftover and the rest are
  * each keyed by the record they come from.
@@ -55,6 +61,19 @@ export async function arriveFromTheWay(deps: OnTheWayDeps, input: ArriveInput): 
   return input.kind === 'line' ? arriveOrderLine(deps, input) : arriveProposal(deps, input);
 }
 
+/** Where bought leaf lands: beside the tea when the shop already holds or shows it, else the Tea chest. */
+async function landsIn(deps: OnTheWayDeps, holding: Row | null): Promise<'working' | 'personal'> {
+  if (!holding || effectiveInventoryPurpose(holding).purpose !== 'working') return 'personal';
+  const { db, accountId } = deps;
+  if (holding.is_public || holding.status !== 'Draft' || Number(holding.stock_grams) > 0 || Number(holding.quantity_units) > 0) return 'working';
+  // An empty draft made for the order has never been in the shop.
+  await db.batch(['products WHERE id', 'product_listings WHERE legacy_product_id'].map(target => {
+    const [table, key] = target.split(' WHERE ');
+    return db.prepare(`UPDATE ${table} SET inventory_purpose = 'personal', is_sample = 0, is_personal = 1 WHERE ${key} = ? AND account_id = ?`).bind(holding.id, accountId);
+  }));
+  return 'personal';
+}
+
 async function arriveOrderLine(deps: OnTheWayDeps, input: ArriveInput): Promise<Result> {
   const { db, accountId } = deps;
   const line = await db.prepare(`SELECT l.*, p.source_compass_entry_id FROM inventory_receipt_lines l
@@ -73,6 +92,10 @@ async function arriveOrderLine(deps: OnTheWayDeps, input: ArriveInput): Promise<
       .bind(more, line.id, accountId, line.expected_quantity, line.received_quantity, line.cancelled_quantity).run();
     if (!raised.meta?.changes) return refuse(409, 'This order just changed. Look again before you put it in Stock.');
   }
+  if (!already && line.intended_purpose !== 'sample') {
+    const purpose = await landsIn(deps, await db.prepare('SELECT * FROM products WHERE id = ? AND account_id = ?').bind(line.product_id, accountId).first<Row>());
+    if (purpose !== line.intended_purpose) await db.prepare('UPDATE inventory_receipt_lines SET intended_purpose = ? WHERE id = ? AND account_id = ?').bind(purpose, line.id, accountId).run();
+  }
   const received = await deps.receiveLine(line.id, { quantity: input.quantity, idempotency_key: input.key });
   const value = await received.json() as Row;
   if (!received.ok) {
@@ -85,7 +108,7 @@ async function arriveOrderLine(deps: OnTheWayDeps, input: ArriveInput): Promise<
     if (!closed.ok) return { status: closed.status, value: await closed.json() as Row };
   }
   await closeCovered(deps, input.covers, line);
-  const joined = line.unit === 'g' && line.intended_purpose === 'working' && line.source_compass_entry_id
+  const joined = line.unit === 'g' && line.intended_purpose !== 'sample' && line.source_compass_entry_id
     ? await joinLeftoverSample(deps, String(line.source_compass_entry_id), String(line.product_id)) : 0;
   return { status: 200, value: { product_id: line.product_id, quantity: input.quantity, sample_grams_joined: joined } };
 }
@@ -103,6 +126,13 @@ async function arriveProposal(deps: OnTheWayDeps, input: ArriveInput): Promise<R
     await db.prepare(`UPDATE curate_receipt_proposals SET quantity = ?, updated_at = datetime('now') WHERE id = ? AND account_id = ? AND status = 'pending'`)
       .bind(input.quantity, before.id, accountId).run();
   }
+  if (before.status === 'pending' && before.purpose !== 'sample') {
+    const holding = before.product_id
+      ? await db.prepare('SELECT * FROM products WHERE id = ? AND account_id = ?').bind(before.product_id, accountId).first<Row>()
+      : before.compass_entry_id ? await compassHolding(db, accountId, String(before.compass_entry_id)) as Row | null : null;
+    const purpose = await landsIn(deps, holding);
+    if (purpose !== before.purpose) await db.prepare(`UPDATE curate_receipt_proposals SET purpose = ? WHERE id = ? AND account_id = ? AND status = 'pending'`).bind(purpose, before.id, accountId).run();
+  }
   const accepted = await deps.acceptProposal(before.id);
   const value = await accepted.json() as Row;
   if (!accepted.ok) {
@@ -110,6 +140,7 @@ async function arriveProposal(deps: OnTheWayDeps, input: ArriveInput): Promise<R
       .bind(ordered, before.id, accountId).run();
     return { status: accepted.status, value };
   }
+  if (before.status === 'pending' && before.purpose !== 'sample' && before.compass_entry_id) await carryCost(deps, before, input.quantity, String(value.product_id));
   if (input.rest === 'coming' && short > 0) {
     await db.prepare(`INSERT INTO curate_receipt_proposals
         (id, account_id, compass_entry_id, import_id, import_item_id, product_id, batch_id, product_name, product_type,
@@ -118,9 +149,25 @@ async function arriveProposal(deps: OnTheWayDeps, input: ArriveInput): Promise<R
          purpose, ?, unit, acquisition_kind, acquisition_state, ?, ? FROM curate_receipt_proposals WHERE id = ? AND account_id = ?`)
       .bind(crypto.randomUUID(), short, `curate:rest:${before.id}`, deps.userId, before.id, accountId).run();
   }
-  const joined = before.unit === 'g' && before.purpose === 'working' && before.compass_entry_id
+  const joined = before.unit === 'g' && before.purpose !== 'sample' && before.compass_entry_id
     ? await joinLeftoverSample(deps, String(before.compass_entry_id), String(value.product_id)) : 0;
   return { status: 200, value: { product_id: value.product_id, quantity: input.quantity, sample_grams_joined: joined } };
+}
+
+/** The cost On the way showed (what was paid, else the price agreed) goes with the tea.
+ *  Only onto a holding with no cost and nothing but this leaf: stock is never repriced. */
+async function carryCost(deps: OnTheWayDeps, arrival: Row, quantity: number, productId: string) {
+  const { db, accountId } = deps;
+  const entry = await db.prepare('SELECT * FROM tea_compass_entries WHERE id = ? AND account_id = ?').bind(arrival.compass_entry_id, accountId).first<Row>();
+  if (!entry || arrival.acquisition_kind !== 'purchase') return;
+  const cost = capturedHoldingFields(entry, arrival.unit === 'g' ? quantity : 1);
+  if (cost.cost_amount == null || cost.quantity_purchased == null) return;
+  const held = arrival.unit === 'g' ? 'stock_grams' : 'quantity_units';
+  const put = await db.prepare(`UPDATE products SET cost_amount = ?, cost_currency = ?, cost_currency_source = 'stated', quantity_purchased = ?
+    WHERE id = ? AND account_id = ? AND cost_amount IS NULL AND ${held} = ?`)
+    .bind(cost.cost_amount, cost.cost_currency, cost.quantity_purchased, productId, accountId, quantity).run();
+  if (put.meta?.changes) await db.prepare(`UPDATE product_listings SET cost_amount = ?, cost_currency = ?, cost_currency_source = 'stated', quantity_purchased = ?
+    WHERE legacy_product_id = ? AND account_id = ?`).bind(cost.cost_amount, cost.cost_currency, cost.quantity_purchased, productId, accountId).run();
 }
 
 /** A purchase noted in Curate and ordered at the shop is one parcel: closed, never deleted. */

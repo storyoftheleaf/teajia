@@ -288,9 +288,9 @@ function InventoryRowBase(props: InventoryRowProps) {
                 </span>
               )}
               <span className="font-sans text-ui-11 text-tea-text-dim mt-0 leading-tight truncate block" style={{ letterSpacing: '0.02em' }}>
-                {needLabel ? <span className="flex min-w-0 items-baseline gap-1.5"><span data-testid="row-need" className="shrink-0 text-tea-gold">{needLabel} ·</span>{subtitle}</span> : subtitle}
+                {needLabel && !props.ownCell ? <span className="flex min-w-0 items-baseline gap-1.5"><span data-testid="row-need" className="shrink-0 text-tea-gold">{needLabel} ·</span>{subtitle}</span> : subtitle}
               </span>
-              {holdingLabel && <span className="text-ui-11 text-tea-text-sec leading-tight">{[holdingLabel, sampleAcquisitionLabel(product)].filter(Boolean).join(' · ')}</span>}
+              {holdingLabel && !props.ownCell && <span className="text-ui-11 text-tea-text-sec leading-tight">{[holdingLabel, sampleAcquisitionLabel(product)].filter(Boolean).join(' · ')}</span>}
             </div>
             </div>
           </td>

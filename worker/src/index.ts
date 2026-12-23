@@ -20385,8 +20385,8 @@ async function acceptCurateReceipt(env: Env, ctx: { accountId: string; userId: s
   const existingProduct = proposal.product_id
     ? await env.DB.prepare('SELECT * FROM products WHERE id = ? AND account_id = ?').bind(proposal.product_id, ctx.accountId).first<Record<string, any>>()
     : freeSample && source && inventoryPurposeConflict(source, 'sample') === 'working' ? null
-      // A tea held only as a sample gets its own working holding when the bought leaf arrives.
-      : decoded.purpose === 'working' && source && inventoryPurposeConflict(source, 'working') === 'sample' ? null : source;
+      // A tea held only as a sample gets its own holding when the bought leaf arrives.
+      : decoded.purpose !== 'sample' && source && inventoryPurposeConflict(source, decoded.purpose) === 'sample' ? null : source;
   if (proposal.product_id && !existingProduct) return json({ error: 'Linked product not found' }, 404);
   if(existingProduct&&decoded.unit!==(existingProduct.type==='Teaware'?'unit':'g'))return json({error:'Receipt unit does not match the holding'},400);
   const conflict = purposeConflict(existingProduct, decoded.purpose);

@@ -78,7 +78,49 @@ describe('a tea noted in Curate arrives', () => {
     db.sqlite.prepare(`INSERT INTO products (id, account_id, type, product_name, status, stock_grams, inventory_purpose, is_sample, source_compass_entry_id) VALUES ('bag', ?, 'Sheng Puer', 'Yiwu', 'Draft', 50, 'sample', 1, 'entry')`).run(ACCOUNT);
     const { status, body } = await arrive(db, { kind: 'proposal', id: 'arrival', quantity: 1000 });
     expect({ status, joined: body.sample_grams_joined }).toEqual({ status: 200, joined: 50 });
-    expect(db.sqlite.prepare('SELECT inventory_purpose, stock_grams FROM products ORDER BY stock_grams').all()).toMatchObject([{ inventory_purpose: 'sample', stock_grams: 0 }, { inventory_purpose: 'working', stock_grams: 1050 }]);
+    expect(db.sqlite.prepare('SELECT inventory_purpose, stock_grams FROM products ORDER BY stock_grams').all()).toMatchObject([{ inventory_purpose: 'sample', stock_grams: 0 }, { inventory_purpose: 'personal', stock_grams: 1050 }]);
+  });
+});
+
+describe('where it lands', () => {
+  const place = "SELECT inventory_purpose, is_personal, is_public, stock_grams FROM products";
+  it('is the Tea chest, for a tea noted in Curate and for one on an order, the second parcel too', async () => {
+    const noted = shop(); arrival(noted);
+    await arrive(noted, { kind: 'proposal', id: 'arrival', quantity: 400, rest: 'coming' });
+    const rest = one(noted, "SELECT id FROM curate_receipt_proposals WHERE status = 'pending'").id;
+    expect((await arrive(noted, { kind: 'proposal', id: rest, quantity: 600, idempotency_key: 'tap-2' })).status).toBe(200);
+    expect(noted.sqlite.prepare(place).all()).toMatchObject([{ inventory_purpose: 'personal', is_personal: 1, is_public: 0, stock_grams: 1000 }]);
+    const ordered = shop(); order(ordered);
+    await arrive(ordered, { kind: 'line', id: 'line', quantity: 300, rest: 'coming' });
+    expect((await arrive(ordered, { kind: 'line', id: 'line', quantity: 700, idempotency_key: 'tap-2' })).status).toBe(200);
+    expect(ordered.sqlite.prepare(place).all()).toMatchObject([{ inventory_purpose: 'personal', stock_grams: 1000 }]);
+  });
+
+  it('never takes a tea out of the shop: more of it joins what is there', async () => {
+    for (const kind of ['line', 'proposal'] as const) {
+      const db = shop(); order(db); arrival(db);
+      db.sqlite.prepare("UPDATE products SET is_public = 1, shown_in_shop = 1, status = 'Active', stock_grams = 50").run();
+      expect((await arrive(db, { kind, id: kind === 'line' ? 'line' : 'arrival', quantity: 1000 })).status).toBe(200);
+      expect(db.sqlite.prepare(place).all()).toMatchObject([{ inventory_purpose: 'working', is_public: 1, stock_grams: 1050 }]);
+    }
+  });
+
+  it('follows the first parcel when he has already moved it to the shop', async () => {
+    const db = shop(); order(db);
+    await arrive(db, { kind: 'line', id: 'line', quantity: 300, rest: 'coming' });
+    db.sqlite.prepare("UPDATE products SET inventory_purpose = 'working', is_personal = 0").run();
+    expect((await arrive(db, { kind: 'line', id: 'line', quantity: 700, idempotency_key: 'tap-2' })).status).toBe(200);
+    expect(db.sqlite.prepare(place).all()).toMatchObject([{ inventory_purpose: 'working', stock_grams: 1000 }]);
+  });
+
+  it('carries the agreed price of what came, and leaves an unsaid one unsaid', async () => {
+    const db = shop(); arrival(db);
+    db.sqlite.prepare("UPDATE tea_compass_entries SET price_amount = 800, price_per_unit_grams = 500, price_currency = 'Yuan'").run();
+    await arrive(db, { kind: 'proposal', id: 'arrival', quantity: 950 });
+    expect(one(db, 'SELECT cost_amount, cost_currency, quantity_purchased FROM products')).toMatchObject({ cost_amount: 1520, cost_currency: 'Yuan', quantity_purchased: 950 });
+    const unsaid = shop(); arrival(unsaid);
+    await arrive(unsaid, { kind: 'proposal', id: 'arrival', quantity: 950 });
+    expect(one(unsaid, 'SELECT cost_amount FROM products').cost_amount).toBeNull();
   });
 });
 
