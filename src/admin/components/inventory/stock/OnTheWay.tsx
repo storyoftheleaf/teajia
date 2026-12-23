@@ -24,8 +24,8 @@ import { WayArrivalList, WayRail, WaySupplierCard, costWords } from './OnTheWayP
 
 // Stock's On the way tab (Adrian, 2026-12-23: "yes" to the pictures in
 // on-the-way/same-table.png). It is Stock's own table: each tea on its way
-// becomes a row like any other, so search, sort, suppliers and cards work as
-// they do everywhere, and only the columns after Type are its own.
+// becomes a row like any other, so search, sort and suppliers work as they
+// do everywhere (always the sheet, never cards), and only the columns after Type are its own.
 
 /** A Stock row that is on its way. The figures it shows come from `way`, never from the shelf. */
 export type WayProduct = Product & { way?: WayRow; arrivedAt?: string;
@@ -199,7 +199,8 @@ export function useOnTheWay({ view, accountId, products, entries, holdings, teaw
       ...(next && !(step && step !== 'next') ? [{ label: 'Place the order', run: () => placeOrder(group) }] : []),
       ...(placed && step !== 'next' ? [{ label: 'It arrived', run: () => setOpen(`came:${group.key}`) }] : []),
     ];
-    return { summary: [amountWords(parts), costWords(parts)].filter(Boolean),
+    // Two actions leave a phone's line no room for the amount; each tea says its own.
+    return { summary: phone && acts.length > 1 ? [] : [amountWords(parts), costWords(parts)].filter(Boolean),
       action: acts.length ? <>{acts.map(act => <button key={act.label} type="button" className="tap-target whitespace-nowrap px-2 text-ui-13 !text-tea-gold-lt" onClick={event => { event.stopPropagation(); act.run(); }}>{act.label}</button>)}</> : null };
   };
   const line: OnTheWay['line'] = label => {
