@@ -119,7 +119,7 @@ export function TastingControlRoom() {
             <button
               type="button"
               onClick={() => setConfirmComplete(true)}
-              className="tap-target px-3 rounded-md text-tea-text-sec hover:text-tea-text text-ui-13 transition-colors"
+              className="tap-target px-3 text-tea-text-sec hover:text-tea-text text-ui-13 transition-colors"
             >
               Complete tasting
             </button>
@@ -144,7 +144,7 @@ export function TastingControlRoom() {
             <button
               type="button"
               onClick={() => setConfirmComplete(false)}
-              className="tap-target px-3 rounded-md text-tea-text-sec hover:text-tea-text text-ui-13 transition-colors"
+              className="tap-target px-3 text-tea-text-sec hover:text-tea-text text-ui-13 transition-colors"
             >
               Cancel
             </button>

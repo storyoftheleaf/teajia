@@ -233,11 +233,7 @@ export const DiscoveryResult: React.FC<DiscoveryResultProps> = ({ profile, onRet
                   key={opt.id}
                   type="button"
                   onClick={() => onReanswer(TEMPERAMENT_Q.id, opt.id)}
-                  className={`rounded-xl border px-3 py-1.5 font-body text-ui-13 transition-colors ${
-                    isCurrent
-                      ? 'border-tea-gold bg-tea-gold/8 text-tea-text'
-                      : 'border-tea-border bg-tea-surface text-tea-text-sec hover:border-tea-gold/40 hover:text-tea-text'
-                  }`}
+                  className={`btn-chip ${isCurrent ? 'is-active' : ''}`}
                 >
                   {opt.label}
                 </button>

@@ -112,13 +112,13 @@ export function EditorialPilotReview({ article, onClose, onSaved, expectedAuth }
       </header>
       <div role="group" aria-label="Compare editions" className="grid grid-cols-2 gap-2 border-b border-tea-border p-3">
         <Button variant="plain" type="button" aria-pressed={edition === 'current'} onClick={() => setEdition('current')}
-          className={`min-w-0 rounded-md border border-tea-border p-2 text-left ${edition === 'current' ? 'bg-tea-accent-sub' : 'bg-tea-surface'}`}>
+          className={`min-w-0 border border-tea-border p-2 text-left ${edition === 'current' ? 'bg-tea-accent-sub' : 'bg-tea-surface'}`}>
           <span className="block text-ui-12 text-tea-text-sec">{publicNow ? 'Public edition' : 'Stored draft'}
             {pilot.approved_source_revision != null && ` · Revision ${pilot.approved_source_revision}`}</span>
           <span className="block break-words font-semibold">{current.title}</span>
         </Button>
         <Button variant="plain" type="button" aria-pressed={edition === 'candidate'} onClick={() => setEdition('candidate')}
-          className={`min-w-0 rounded-md border border-tea-border p-2 text-left ${edition === 'candidate' ? 'bg-tea-accent-sub' : 'bg-tea-surface'}`}>
+          className={`min-w-0 border border-tea-border p-2 text-left ${edition === 'candidate' ? 'bg-tea-accent-sub' : 'bg-tea-surface'}`}>
           <span className="block text-ui-12 text-tea-text-sec">WordForge revision {pilot.source_revision}</span>
           <span className="block break-words font-semibold">{pilot.candidate.title}</span>
         </Button>

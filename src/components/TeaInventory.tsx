@@ -697,7 +697,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
                              }}
                              className={[
                                'flex items-center gap-1 text-ui-11 transition-colors py-0.5',
-                               'focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-tea-gold/50 rounded-md',
+                               'focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-tea-gold/50 ',
                                isActive
                                  ? 'text-tea-text border-b border-tea-gold/60'
                                  : 'text-tea-text-dim hover:text-tea-text-sec border-b border-transparent',
@@ -739,7 +739,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
                              }}
                              className={[
                                'flex items-center gap-1 text-ui-11 transition-colors py-0.5',
-                               'focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-tea-gold/50 rounded-md',
+                               'focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-tea-gold/50 ',
                                isActive
                                  ? 'text-tea-text border-b border-tea-gold/60'
                                  : 'text-tea-text-dim hover:text-tea-text-sec border-b border-transparent',
@@ -875,7 +875,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
         <div className="fixed bottom-24 left-1/2 -translate-x-1/2 z-sticky animate-[fadeIn_0.3s_ease-out]">
           <button
             onClick={() => setShowCompare(true)}
-            className="btn-primary flex shadow-lg active:scale-95"
+            className="btn-primary btn-afloat"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round">
               <rect x="3" y="3" width="7" height="18" rx="1" />

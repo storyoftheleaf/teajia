@@ -191,7 +191,7 @@ export function TeawareSheets({
             <button
               type="button"
               onClick={() => setEraInputOpen(true)}
-              className="flex items-center gap-2 px-3 py-3 rounded-xl text-base font-medium text-tea-gold hover:bg-tea-gold/[0.08] transition-colors"
+              className="flex items-center gap-2 px-3 py-3 text-base font-medium text-tea-gold hover:bg-tea-gold/[0.08] transition-colors"
             >
               <Plus size={16} />
               Add new era
@@ -244,7 +244,7 @@ export function TeawareSheets({
                 type="button"
                 onClick={() => handleClayPick(clay.name)}
                 aria-pressed={sel}
-                className={`group relative flex flex-col items-start gap-2 p-3 rounded-xl border transition-all duration-200 text-left ${
+                className={`group relative flex flex-col items-start gap-2 p-3 border transition-all duration-200 text-left ${
                   sel
                     ? 'border-tea-gold/60 bg-tea-gold/[0.10]'
                     : 'border-tea-border bg-tea-elevated/40 hover:border-tea-gold/40 hover:bg-tea-gold/[0.05]'

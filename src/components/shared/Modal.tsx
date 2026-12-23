@@ -90,7 +90,7 @@ export const Modal: React.FC<ModalProps> = ({
       type="button"
       onClick={onClose}
       aria-label="Close"
-      className="tap-target text-tea-text-sec hover:text-tea-text transition-colors rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-tea-gold/50"
+      className="tap-target text-tea-text-sec hover:text-tea-text transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-tea-gold/50"
     >
       <Icons.Close className="w-5 h-5" />
     </button>

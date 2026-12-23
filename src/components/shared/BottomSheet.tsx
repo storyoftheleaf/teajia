@@ -166,7 +166,7 @@ export const SheetOption: React.FC<SheetOptionProps> = ({
     type="button"
     onClick={onSelect}
     aria-pressed={selected}
-    className={`sheet-option w-full flex items-center gap-3 px-3 py-3 rounded-xl text-left transition-colors ${
+    className={`sheet-option w-full flex items-center gap-3 px-3 py-3 text-left transition-colors ${
       selected
         ? 'bg-tea-gold/[0.10] text-tea-gold'
         : 'text-tea-text hover:bg-tea-gold/[0.06] active:bg-tea-gold/[0.10]'

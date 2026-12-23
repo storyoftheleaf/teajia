@@ -79,7 +79,7 @@ const AttendeeActions: React.FC<{
     <>
       {attendee.status === 'waitlist' && (
         <button onClick={() => onUpdate(attendee, 'confirmed')} disabled={!!loadingId}
-          className={`text-ui-10 ${px} py-1 rounded bg-tea-leaf/10 text-tea-leaf hover:bg-tea-leaf/20 transition-colors disabled:opacity-50`}>
+          className={`text-ui-10 ${px} py-1 bg-tea-leaf/10 text-tea-leaf hover:bg-tea-leaf/20 transition-colors disabled:opacity-50`}>
           Promote
         </button>
       )}
@@ -99,19 +99,19 @@ const AttendeeActions: React.FC<{
       )}
       {(attendee.status === 'confirmed' || attendee.status === 'waitlist') && (
         <button onClick={() => onUpdate(attendee, 'cancelled')} disabled={!!loadingId}
-          className={`text-ui-10 ${px} py-1 rounded bg-tea-text-sec/10 text-tea-text-sec hover:bg-tea-text-sec/20 transition-colors disabled:opacity-50`}>
+          className={`text-ui-10 ${px} py-1 bg-tea-text-sec/10 text-tea-text-sec hover:bg-tea-text-sec/20 transition-colors disabled:opacity-50`}>
           Cancel
         </button>
       )}
       {attendee.status === 'cancelled' && (
         <button onClick={() => onUpdate(attendee, 'confirmed')} disabled={!!loadingId}
-          className={`text-ui-10 ${px} py-1 rounded bg-tea-gold/10 text-tea-gold hover:bg-tea-gold/20 transition-colors disabled:opacity-50`}>
+          className={`text-ui-10 ${px} py-1 bg-tea-gold/10 text-tea-gold hover:bg-tea-gold/20 transition-colors disabled:opacity-50`}>
           Restore
         </button>
       )}
       {attendee.status === 'denied' && (
         <button onClick={() => onUpdate(attendee, 'waitlist')} disabled={!!loadingId}
-          className={`text-ui-10 ${px} py-1 rounded bg-tea-elevated text-tea-text-dim hover:text-tea-text-sec transition-colors disabled:opacity-50`}>
+          className={`text-ui-10 ${px} py-1 bg-tea-elevated text-tea-text-dim hover:text-tea-text-sec transition-colors disabled:opacity-50`}>
           Reconsider
         </button>
       )}
@@ -290,7 +290,7 @@ const LinkCustomerModal: React.FC<LinkCustomerModalProps> = ({ attendee, onClose
                   <button
                     onClick={() => handleLink(customer)}
                     disabled={linking}
-                    className="w-full text-left px-3 py-2.5 rounded-xl hover:bg-tea-elevated transition-colors disabled:opacity-50 group"
+                    className="w-full text-left px-3 py-2.5 hover:bg-tea-elevated transition-colors disabled:opacity-50 group"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-sm text-tea-text font-medium group-hover:text-tea-gold transition-colors">{customer.name}</span>
@@ -503,7 +503,7 @@ export const AttendeeTable: React.FC<AttendeeTableProps> = ({ attendees, eventId
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex gap-0.5 mb-4 border-b border-tea-border overflow-x-auto scrollbar-hide">
+      <div className="mb-4 flex flex-wrap gap-x-6 border-b border-tea-border">
         {FILTER_TABS.map(tab => {
           const count = tab.key === 'all'
             ? attendees.filter(a => a.status !== 'requested').length
@@ -512,11 +512,7 @@ export const AttendeeTable: React.FC<AttendeeTableProps> = ({ attendees, eventId
             <button
               key={tab.key}
               onClick={() => setFilter(tab.key)}
-              className={`flex items-center gap-1 px-3 py-2 text-xs transition-colors border-b-2 -mb-px whitespace-nowrap ${
-                filter === tab.key
-                  ? 'border-tea-gold text-tea-gold'
-                  : 'border-transparent text-tea-text-sec hover:text-tea-text-sec'
-              }`}
+              className={`btn-tab whitespace-nowrap${filter === tab.key ? ' is-active' : ''}`}
             >
               {tab.label}
               {count > 0 && (
@@ -571,11 +567,7 @@ export const AttendeeTable: React.FC<AttendeeTableProps> = ({ attendees, eventId
                   <button
                     onClick={() => toggleAttended(attendee)}
                     disabled={loadingId === attendee.id || attendee.isDenied}
-                    className={`flex items-center gap-1.5 text-ui-11 px-2.5 py-1 rounded transition-colors disabled:opacity-30 ${
-                      attendee.attended
-                        ? 'bg-tea-gold/10 text-tea-text ring-1 ring-tea-gold/40'
-                        : 'bg-tea-elevated text-tea-text-sec hover:text-tea-text'
-                    }`}
+                    className={`btn-chip${attendee.attended ? ' is-active' : ''}`}
                   >
                     {loadingId === attendee.id ? (
                       <Loader2 size={10} className="animate-spin" />
@@ -693,8 +685,8 @@ export const AttendeeTable: React.FC<AttendeeTableProps> = ({ attendees, eventId
                       <button
                         onClick={() => toggleAttended(attendee)}
                         disabled={loadingId === attendee.id || attendee.isDenied}
-                        className={`w-5 h-5 rounded border flex items-center justify-center transition-colors ${
-                          attendee.attended ? 'cta-solid border-tea-gold' : 'border-tea-border text-tea-text-sec hover:border-tea-gold/50'
+                        className={`w-5 h-5 border flex items-center justify-center transition-colors ${
+                          attendee.attended ? 'solid-mark border-tea-gold' : 'border-tea-border text-tea-text-sec hover:border-tea-gold/50'
                         } disabled:opacity-30`}
                       >
                         {loadingId === attendee.id ? <Loader2 size={10} className="animate-spin" /> : attendee.attended ? <Check size={10} /> : null}

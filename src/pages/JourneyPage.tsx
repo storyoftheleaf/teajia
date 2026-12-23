@@ -577,7 +577,7 @@ const PreferencesPanel: React.FC<{ contact: string; token: string }> = ({ contac
             </button>
             <button
               onClick={handleDelete}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-tea-error text-tea-bg text-xs font-semibold hover:bg-tea-error/90 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-tea-error text-tea-bg text-xs font-semibold hover:bg-tea-error/90 transition-colors"
             >
               Delete
             </button>

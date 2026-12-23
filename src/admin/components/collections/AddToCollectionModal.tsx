@@ -122,7 +122,7 @@ export const AddToCollectionModal: React.FC<AddToCollectionModalProps> = ({
                         type="button"
                         onClick={() => addToExisting(c.id)}
                         disabled={busy}
-                        className="w-full text-left px-3 py-2.5 rounded-md text-ui-13 text-tea-text hover:bg-tea-elevated transition-colors disabled:opacity-40 flex items-center justify-between gap-2"
+                        className="w-full text-left px-3 py-2.5 text-ui-13 text-tea-text hover:bg-tea-elevated transition-colors disabled:opacity-40 flex items-center justify-between gap-2"
                       >
                         <span className="truncate">{c.title}</span>
                         <span className="text-tea-text-dim text-ui-10 shrink-0">

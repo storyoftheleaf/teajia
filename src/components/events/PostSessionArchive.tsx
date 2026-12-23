@@ -152,7 +152,7 @@ const PostSessionArchive: React.FC<PostSessionArchiveProps> = ({
               href={playlistUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 px-5 py-3 bg-tea-surface border border-tea-border rounded-md text-tea-text hover:border-tea-gold/40 hover:text-tea-gold transition-colors duration-300 group"
+              className="btn-secondary group"
             >
               <Music className="w-4 h-4 text-tea-text-sec group-hover:text-tea-gold transition-colors" />
               <span className="text-ui-14">Listen to the session playlist</span>
@@ -174,7 +174,7 @@ const PostSessionArchive: React.FC<PostSessionArchiveProps> = ({
               <button
                 key={idx}
                 onClick={() => setLightboxImage(url)}
-                className="aspect-square overflow-hidden rounded-md border border-tea-border hover:border-tea-gold/30 transition-colors duration-300 group"
+                className="aspect-square overflow-hidden border border-tea-border hover:border-tea-gold/30 transition-colors duration-300 group"
                 aria-label={`View photo ${idx + 1}`}
               >
                 <img

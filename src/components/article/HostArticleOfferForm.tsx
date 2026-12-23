@@ -193,7 +193,7 @@ function ArticleOfferPhoto({ scope, offerId, photo, disabled, onEdit, onRemove }
   return (
     <li className="flex items-start gap-1">
       {blob && preview ? (
-        <Button type="button" variant="plain" className="photo-thumb rounded-md" data-size="page"
+        <Button type="button" variant="plain" className="photo-thumb" data-size="page"
           aria-label="Edit photograph" disabled={disabled} onClick={() => onEdit(blob)}>
           <img src={preview} alt="" />
         </Button>

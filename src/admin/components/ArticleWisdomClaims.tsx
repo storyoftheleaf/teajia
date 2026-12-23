@@ -94,7 +94,7 @@ const UseRow: React.FC<{
       )}
       <div className="flex flex-wrap gap-2 pt-1">
         {review.status === 'changed' && review.currentRev !== null && (
-          <Button type="button" variant="secondary" size="sm" disabled={busy} onClick={() => onReviewed(review.currentRev as number)} data-mark-reviewed>
+          <Button className="btn-words" type="button" variant="secondary" size="sm" disabled={busy} onClick={() => onReviewed(review.currentRev as number)} data-mark-reviewed>
             Mark reviewed at rev {review.currentRev}
           </Button>
         )}
@@ -133,7 +133,7 @@ const AddClaimUse: React.FC<{
       </p>
       <p className="text-ui-11 text-tea-text-sec leading-relaxed break-words line-clamp-2">{claim.text}</p>
       <Button type="button"
-        variant="secondary" size="sm" className="mt-1"
+        variant="secondary" size="sm" className="btn-words mt-1"
         disabled={busy}
         onClick={() => onAdd(blockIndex, claim, useKind)}
         data-add-claim={claim.claimId}

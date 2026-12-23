@@ -81,7 +81,7 @@ const REPLY_TILES: ['whatsapp' | 'website', string, string][] = [
   ['whatsapp', 'WhatsApp', 'chat with us'],
   ['website', 'Email', 'reply by email'],
 ];
-const checkoutTile = (on: boolean) => `relative flex flex-col justify-center gap-0.5 min-h-[52px] px-3 py-2.5 cursor-pointer transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-tea-gold ${
+const checkoutTile = (on: boolean) => `relative flex flex-col justify-center gap-0.5 min-h-[52px] px-3 py-2.5 cursor-pointer ${
   tileFill(on)
 }`;
 
@@ -581,7 +581,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
               {elsewhere ? <div className="space-y-3">
                 <div className="space-y-1">
                   <label className="block font-body text-ui-13 text-tea-text-sec" htmlFor="checkout-elsewhere-country">Where are you?</label>
-                  <input id="checkout-elsewhere-country" value={elsewhereCountry} onChange={event => setElsewhereCountry(event.target.value)} autoComplete="country-name" maxLength={80} placeholder="Country" className="w-full bg-tea-elevated px-3 py-3 font-body text-ui-15 text-tea-text" />
+                  <input id="checkout-elsewhere-country" value={elsewhereCountry} onChange={event => setElsewhereCountry(event.target.value)} autoComplete="country-name" maxLength={80} placeholder="Country" className="checkout-input" />
                 </div>
                 <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">We send to the United States today. Send us this order on WhatsApp and we will tell you what is possible where you are.</p>
               </div> : <>
@@ -636,7 +636,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
       {checkoutError && <p role="alert" className="font-body text-ui-13 leading-snug text-tea-text bg-tea-elevated px-3 py-2">{checkoutError}</p>}
       {placedOrder?.paymentDeadline ? <a href={recentOrderRequestPath(placedOrder.request)} onClick={onClose} className="btn-primary btn-primary-lg w-full">View order and pay</a>
         : placedOrder ? receiptWhatsApp && placedOrder.viaWhatsApp && !placedOrder.paymentDeadline
-        ? <a className="btn-primary btn-primary-lg w-full whitespace-nowrap" href={buildWhatsAppUrl(receiptWhatsApp, receiptMessage)} target="_blank" rel="noopener noreferrer">Discuss this order on WhatsApp</a>
+        ? <a className="btn-primary btn-primary-lg w-full whitespace-nowrap btn-words" href={buildWhatsAppUrl(receiptWhatsApp, receiptMessage)} target="_blank" rel="noopener noreferrer">Discuss this order on WhatsApp</a>
         : <Button fullWidth onClick={onClose}>Continue browsing</Button> : cart.length > 0 ? <>
         <div className="flex items-center gap-4">
           <div className="flex flex-col gap-1 shrink-0">
@@ -645,7 +645,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
           </div>
           {elsewhere && askElsewhere
             ? <a className="btn-primary btn-primary-lg flex-1 min-w-0 whitespace-nowrap" href={buildWhatsAppUrl(whatsappNumber!, elsewhereMessage)} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
-            : <Button type="submit" form="checkout-form" fullWidth className="flex-1 min-w-0 whitespace-nowrap !px-4" loading={isPersisting} disabled={unavailable}>{isPersisting ? 'Saving request…' : 'Place order request'}</Button>}
+            : <Button type="submit" form="checkout-form" fullWidth className="flex-1 min-w-0 " loading={isPersisting} disabled={unavailable}>{isPersisting ? 'Saving request…' : 'Place order request'}</Button>}
         </div>
       </> : <Button variant="secondary" fullWidth onClick={onClose}>Continue browsing</Button>}
     </div></div>

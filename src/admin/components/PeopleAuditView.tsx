@@ -124,7 +124,7 @@ const PeopleAuditView: React.FC = () => {
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => auditQuery.refetch()}
-              className="flex items-center gap-2 px-3 py-2 rounded-xl border border-tea-border bg-tea-surface text-tea-text-sec hover:text-tea-text text-sm transition-colors"
+              className="btn-secondary"
             >
               <RefreshCw size={14} />
               Refresh

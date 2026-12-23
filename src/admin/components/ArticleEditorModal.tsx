@@ -324,7 +324,7 @@ const BlockEditor: React.FC<BlockEditorProps & { showDials: boolean }> = ({ bloc
           <button
             onClick={onMoveUp}
             disabled={index === 0}
-            className="p-1 rounded text-tea-text-dim hover:text-tea-text-sec transition-colors disabled:opacity-30"
+            className="p-1 text-tea-text-dim hover:text-tea-text-sec transition-colors disabled:opacity-30"
             title="Move up"
           >
             <ArrowUp size={12} />
@@ -332,14 +332,14 @@ const BlockEditor: React.FC<BlockEditorProps & { showDials: boolean }> = ({ bloc
           <button
             onClick={onMoveDown}
             disabled={index === total - 1}
-            className="p-1 rounded text-tea-text-dim hover:text-tea-text-sec transition-colors disabled:opacity-30"
+            className="p-1 text-tea-text-dim hover:text-tea-text-sec transition-colors disabled:opacity-30"
             title="Move down"
           >
             <ArrowDown size={12} />
           </button>
           <button
             onClick={onDelete}
-            className="p-1 rounded text-tea-text-dim hover:text-red-400 transition-colors ml-1"
+            className="p-1 text-tea-text-dim hover:text-red-400 transition-colors ml-1"
             title="Delete block"
           >
             <Trash2 size={12} />
@@ -879,7 +879,7 @@ const NativeArticleEditor: React.FC<ArticleEditorModalProps> = ({
           ref={closeControl}
           onClick={handleClose}
           disabled={publishing}
-          className="tap-target p-1.5 rounded-md text-tea-text-sec hover:text-tea-text transition-colors shrink-0"
+          className="tap-target p-1.5 text-tea-text-sec hover:text-tea-text transition-colors shrink-0"
           title="Close"
           aria-label="Close"
         >
@@ -898,15 +898,13 @@ const NativeArticleEditor: React.FC<ArticleEditorModalProps> = ({
         {/* Render-mode toggle, the single most important wire: choose the
             immersive scroll reader vs the 4:5 carousel. Persists via
             layout_template on save. Text-only segments per brand law. */}
-        <div className="hidden md:flex items-center rounded-full border border-tea-border bg-tea-elevated p-0.5 shrink-0" role="group" aria-label="Article render mode">
+        <div className="hidden md:flex items-center border border-tea-border bg-tea-elevated p-0.5 shrink-0" role="group" aria-label="Article render mode">
           <button
             type="button"
             data-testid="render-mode-carousel"
             aria-pressed={!isImmersive}
             onClick={() => { setLayoutTemplate('default'); scheduleAutoSave(); }}
-            className={`px-3 py-1 rounded-full text-ui-10 uppercase tracking-[0.12em] transition-colors ${
-              !isImmersive ? 'cta-solid' : 'text-tea-text-sec hover:text-tea-text'
-            }`}
+            className={`btn-chip ${!isImmersive ? 'is-active' : ''}`}
           >
             Carousel
           </button>
@@ -915,9 +913,7 @@ const NativeArticleEditor: React.FC<ArticleEditorModalProps> = ({
             data-testid="render-mode-immersive"
             aria-pressed={isImmersive}
             onClick={() => { setLayoutTemplate(IMMERSIVE_TEMPLATE); scheduleAutoSave(); }}
-            className={`px-3 py-1 rounded-full text-ui-10 uppercase tracking-[0.12em] transition-colors ${
-              isImmersive ? 'cta-solid' : 'text-tea-text-sec hover:text-tea-text'
-            }`}
+            className={`btn-chip ${isImmersive ? 'is-active' : ''}`}
           >
             Immersive
           </button>
@@ -952,11 +948,7 @@ const NativeArticleEditor: React.FC<ArticleEditorModalProps> = ({
         <button
           onClick={() => { void setPublication(status !== 'published' || pendingPublication); }}
           disabled={publishing || savingClaims || !articleId}
-          className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors disabled:opacity-40 shrink-0 ${
-            status === 'published' && !pendingPublication
-              ? 'text-tea-text-sec hover:text-tea-text bg-tea-elevated'
-              : 'cta-solid'
-          }`}
+          className={`${status === 'published' && !pendingPublication ? 'btn-secondary' : 'btn-primary'} btn-sm shrink-0`}
           title={pendingPublication ? 'Publish changes' : status === 'published' ? 'Unpublish' : 'Publish'}
         >
           {publishing ? <Loader2 size={12} className="animate-spin" /> : status === 'published' && !pendingPublication ? <EyeOff size={12} /> : <Eye size={12} />}
@@ -1016,7 +1008,7 @@ const NativeArticleEditor: React.FC<ArticleEditorModalProps> = ({
             <div className="relative" ref={addBlockRef}>
               <button
                 onClick={() => setAddBlockOpen(v => !v)}
-                className="flex items-center gap-1.5 px-3 py-2 rounded-md border border-dashed border-tea-border text-tea-text-sec hover:text-tea-text hover:border-tea-text-sec transition-colors text-xs w-full justify-center"
+                className="flex items-center gap-1.5 px-3 py-2 border border-dashed border-tea-border text-tea-text-sec hover:text-tea-text hover:border-tea-text-sec transition-colors text-xs w-full justify-center"
               >
                 <Plus size={13} />
                 Add block
@@ -1050,45 +1042,29 @@ const NativeArticleEditor: React.FC<ArticleEditorModalProps> = ({
         <div className="hidden lg:flex flex-col w-[45%] max-w-sm border-l border-tea-border overflow-hidden">
 
           {/* Tab bar */}
-          <div className="flex border-b border-tea-border shrink-0">
+          <div className="flex shrink-0 gap-6 border-b border-tea-border px-4">
             <button
               onClick={() => setRightTab('metadata')}
-              className={`px-4 py-2.5 text-ui-11 uppercase tracking-[0.15em] font-medium transition-colors ${
-                rightTab === 'metadata'
-                  ? 'text-tea-text border-b-2 border-tea-gold -mb-px'
-                  : 'text-tea-text-sec hover:text-tea-text'
-              }`}
+              className={`btn-tab${rightTab === 'metadata' ? ' is-active' : ''}`}
             >
               Metadata
             </button>
             <button
               onClick={() => setRightTab('preview')}
-              className={`px-4 py-2.5 text-ui-11 uppercase tracking-[0.15em] font-medium transition-colors ${
-                rightTab === 'preview'
-                  ? 'text-tea-text border-b-2 border-tea-gold -mb-px'
-                  : 'text-tea-text-sec hover:text-tea-text'
-              }`}
+              className={`btn-tab${rightTab === 'preview' ? ' is-active' : ''}`}
             >
               Preview
             </button>
             <button
               onClick={() => setRightTab('immersive')}
-              className={`px-4 py-2.5 text-ui-11 uppercase tracking-[0.15em] font-medium transition-colors ${
-                rightTab === 'immersive'
-                  ? 'text-tea-text border-b-2 border-tea-gold -mb-px'
-                  : 'text-tea-text-sec hover:text-tea-text'
-              }`}
+              className={`btn-tab${rightTab === 'immersive' ? ' is-active' : ''}`}
             >
               Reader
             </button>
             {articleId && (
               <button
                 onClick={() => setRightTab('wisdom')}
-                className={`px-4 py-2.5 text-ui-11 uppercase tracking-[0.15em] font-medium transition-colors ${
-                  rightTab === 'wisdom'
-                    ? 'text-tea-text border-b-2 border-tea-gold -mb-px'
-                    : 'text-tea-text-sec hover:text-tea-text'
-                }`}
+                className={`btn-tab${rightTab === 'wisdom' ? ' is-active' : ''}`}
               >
                 Wisdom
               </button>
@@ -1316,13 +1292,13 @@ const NativeArticleEditor: React.FC<ArticleEditorModalProps> = ({
           </summary>
           <div className="pb-4 space-y-4">
             <Field label="Reader">
-              <div className="flex items-center rounded-full border border-tea-border bg-tea-elevated p-0.5 w-fit" role="group" aria-label="Article render mode">
+              <div className="flex items-center border border-tea-border bg-tea-elevated p-0.5 w-fit" role="group" aria-label="Article render mode">
                 <button
                   type="button"
                   data-testid="render-mode-carousel-mobile"
                   aria-pressed={!isImmersive}
                   onClick={() => { setLayoutTemplate('default'); scheduleAutoSave(); }}
-                  className={`px-3 py-1 rounded-full text-ui-10 uppercase tracking-[0.12em] transition-colors ${!isImmersive ? 'cta-solid' : 'text-tea-text-sec'}`}
+                  className={`btn-chip ${!isImmersive ? 'is-active' : ''}`}
                 >
                   Carousel
                 </button>
@@ -1331,7 +1307,7 @@ const NativeArticleEditor: React.FC<ArticleEditorModalProps> = ({
                   data-testid="render-mode-immersive-mobile"
                   aria-pressed={isImmersive}
                   onClick={() => { setLayoutTemplate(IMMERSIVE_TEMPLATE); scheduleAutoSave(); }}
-                  className={`px-3 py-1 rounded-full text-ui-10 uppercase tracking-[0.12em] transition-colors ${isImmersive ? 'cta-solid' : 'text-tea-text-sec'}`}
+                  className={`btn-chip ${isImmersive ? 'is-active' : ''}`}
                 >
                   Immersive
                 </button>

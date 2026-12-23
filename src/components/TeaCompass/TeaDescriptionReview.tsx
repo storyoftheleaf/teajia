@@ -121,7 +121,7 @@ function DescriptionReview({ entry, sources, stagedArSources, onSelection }: Des
   }, [draft, keep, review, visibleConflict, onSelection]);
   return <section aria-label="Draft tea description" className="min-w-0 space-y-3" data-testid="tea-description-review">
     <button type="button" onClick={() => void generate()} disabled={busy || !ready || !sources.length || oversized}
-      className="tap-target min-h-tap inline-flex items-center gap-2 rounded-md border border-tea-border px-3 text-left text-ui-12 text-tea-text disabled:opacity-50">
+      className="btn-secondary btn-words">
       {busy ? <Loader2 size={14} className="shrink-0 animate-spin" /> : <Sparkles size={14} className="shrink-0" />}
       {busy ? 'Drafting description…' : 'Draft description from selected material'}
     </button>

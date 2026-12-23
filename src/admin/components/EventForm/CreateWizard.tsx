@@ -286,7 +286,7 @@ const CreateWizard: React.FC<CreateWizardProps> = ({ onClose, onSuccess }) => {
                               key={space.id}
                               type="button"
                               onClick={() => toggleSpace(space.id, space.capacity)}
-                              className={`w-full flex items-start gap-3 p-3 rounded-md border text-left transition-colors ${
+                              className={`w-full flex items-start gap-3 p-3 border text-left transition-colors ${
                                 active
                                   ? 'border-tea-gold bg-tea-gold/5 text-tea-text'
                                   : 'border-tea-border hover:border-tea-border text-tea-text-sec'
@@ -544,7 +544,7 @@ const CreateWizard: React.FC<CreateWizardProps> = ({ onClose, onSuccess }) => {
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={uploading}
-                className="w-full border border-dashed border-tea-border rounded-md flex flex-col items-center justify-center gap-3 py-16 text-tea-text-sec hover:border-tea-gold/40 hover:text-tea-text-sec transition-colors"
+                className="w-full border border-dashed border-tea-border flex flex-col items-center justify-center gap-3 py-16 text-tea-text-sec hover:border-tea-gold/40 hover:text-tea-text-sec transition-colors"
               >
                 {uploading ? (
                   <Loader2 size={24} className="animate-spin text-tea-gold" />
@@ -598,7 +598,7 @@ const CreateWizard: React.FC<CreateWizardProps> = ({ onClose, onSuccess }) => {
             type="button"
             onClick={() => { setIsVenueManagerOpen(false); queryClient.invalidateQueries({ queryKey: ['venues'] }); }}
             aria-label="Close"
-            className="text-tea-text-sec hover:text-tea-text transition-colors rounded-md p-1.5 tap-target"
+            className="text-tea-text-sec hover:text-tea-text transition-colors p-1.5 tap-target"
           >
             <X size={16} />
           </button>

@@ -28,7 +28,7 @@ export function GuestBookPhotoTile({ queryKey, load, alt, title, previewId }: {
   if (!src) return <p role="status" className="text-ui-12 text-tea-text-sec">Loading photo…</p>;
   return (
     <>
-      <Button variant="plain" type="button" className="photo-thumb rounded-md" data-size="tasting"
+      <Button variant="plain" type="button" className="photo-thumb" data-size="tasting"
         aria-label={`Open ${title}`} onClick={() => setPreview(previewId)}>
         <img src={src} alt={alt} />
       </Button>

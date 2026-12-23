@@ -84,7 +84,7 @@ export const ShopBarHeadContext = createContext<ShopBarHead | null>(null);
 const CAPS = 'text-ui-11 uppercase tracking-[0.15em]';
 const tone = (on: boolean) => (on ? 'text-tea-gold' : 'text-tea-text-sec hover:text-tea-text');
 const count = (n: number) => (
-  <span className="cta-solid absolute right-0 top-2 flex h-4 w-4 items-center justify-center rounded-full text-ui-9 font-bold">{n > 9 ? '9+' : n}</span>
+  <span className="solid-mark absolute right-0 top-2 flex h-4 w-4 items-center justify-center rounded-full text-ui-9 font-bold">{n > 9 ? '9+' : n}</span>
 );
 
 const MenuRows: React.FC<{ options: Option[]; current: string; pick: (id: string) => void; close: () => void }> = ({ options, current, pick, close }) => (
@@ -268,9 +268,7 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
                 type="button"
                 aria-pressed={filters.weight.value === grams}
                 onClick={() => filters.weight.set(grams)}
-                className={`num min-h-tap px-2.5 text-ui-11 uppercase tracking-wider transition-colors ${
-                  filters.weight.value === grams ? 'bg-tea-gold/10 text-tea-gold' : 'text-tea-text-sec hover:text-tea-text'
-                }`}
+                className={`btn-chip${filters.weight.value === grams ? ' is-active' : ''}`}
               >
                 {grams}g
               </button>

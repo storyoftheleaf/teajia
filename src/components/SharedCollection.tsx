@@ -77,7 +77,7 @@ export const SharedCollection: React.FC = () => {
             key={item.id}
             type="button"
             onClick={() => setViewItem(item)}
-            className="group text-left bg-tea-surface border border-tea-border rounded-md overflow-hidden transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50"
+            className="group text-left bg-tea-surface border border-tea-border overflow-hidden transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50"
           >
             <div className="relative aspect-square overflow-hidden bg-tea-elevated">
               {item.image ? (

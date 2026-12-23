@@ -259,7 +259,7 @@ function BuyerOrderDetail({ id, userId }: { id: string; userId: string }) {
               <section className="border-t border-tea-border pt-6">
                 <h2 className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text mb-2`}>Questions about this order?</h2>
                 <p className="text-ui-13 text-tea-text-sec mb-4">Contact the tea house for an update or inquiry.</p>
-                <a data-testid="order-contact-action" href={action.href} className="btn-primary"
+                <a data-testid="order-contact-action" href={action.href} className="btn-primary btn-words"
                   {...(action.external ? { target: '_blank', rel: 'noreferrer' } : {})}>{action.label}</a>
               </section>
             );

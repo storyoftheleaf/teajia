@@ -58,7 +58,7 @@ function Comparison({ change, auth, selected, disabled, onSelect }: {
         const label = `${pot}, ${slot.toLowerCase()}, ${heading.toLowerCase()} ${photo.role.toLowerCase()}`;
         return <figure key={heading} className="m-0 min-w-0">
           <Button variant="plain" type="button" aria-label={'Enlarge ' + label} disabled={!url}
-            className="block aspect-square w-full overflow-hidden rounded-md border border-tea-border bg-tea-bg focus-visible:ring-2 focus-visible:ring-tea-gold/50"
+            className="block aspect-square w-full overflow-hidden border border-tea-border bg-tea-bg focus-visible:ring-2 focus-visible:ring-tea-gold/50"
             onClick={() => setZoom({ url, label })}>
             {url && <img alt={label} src={url} className="h-full w-full object-contain" />}
           </Button>
@@ -133,7 +133,7 @@ function Selection({ proposal, auth, onApplied, reload }: BatchProps & {
         <Button type="button" variant="secondary" disabled={saving || needsReload || !routine.some(change => !selected.has(changeKey(change)))}
           onClick={() => setSelected(current => new Set([...current, ...routine.map(changeKey)]))}>Select routine changes</Button>
         {picked.length > 0 && <Button type="button" variant="quiet" disabled={saving} onClick={() => setSelected(new Set())}>Clear selection</Button>}
-        <Button type="button" variant="primary" disabled={saving || needsReload || !picked.length} onClick={() => void apply()}>
+        <Button className="btn-words" type="button" variant="primary" disabled={saving || needsReload || !picked.length} onClick={() => void apply()}>
           {saving ? 'Saving…' : picked.length ? `Apply ${countLabel(picked.length)}` : 'Apply selected photos'}
         </Button>
       </div>

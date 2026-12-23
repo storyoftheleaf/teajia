@@ -151,7 +151,7 @@ export const TeaLineage: React.FC<{ product: TeaLineageProduct }> = ({ product }
       <div className={SUMMARY_ROW}>
         <Link
           to={cultivarPath(cultivar.id)}
-          className="group flex min-h-tap min-w-0 flex-1 flex-col justify-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tea-gold/50"
+          className="group flex min-h-tap min-w-0 flex-1 flex-col justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tea-gold/50"
         >
           {/* Wrapping happens between whole names, never inside one, so the
               Chinese name cannot break against the Latin name at 390px. */}
@@ -182,7 +182,7 @@ export const TeaLineage: React.FC<{ product: TeaLineageProduct }> = ({ product }
               // Only points at the panel while the panel is in the DOM.
               aria-controls={expanded ? panelId : undefined}
               aria-label={expanded ? `Hide what is recorded about ${cultivar.name}` : `Show what is recorded about ${cultivar.name}`}
-              className="tap-target rounded-md text-tea-text-dim hover:text-tea-text-sec focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tea-gold/50"
+              className="tap-target text-tea-text-dim hover:text-tea-text-sec focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tea-gold/50"
             >
               <ChevronDown
                 className={`h-4 w-4 transition-transform duration-200 ${expanded ? 'rotate-180' : ''}`}

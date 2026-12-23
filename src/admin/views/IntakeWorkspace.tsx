@@ -761,7 +761,7 @@ const HeroDropzone: React.FC<{ onBrowse: () => void; dragging: boolean }> = ({ o
   <button
     type="button"
     onClick={onBrowse}
-    className={`w-full rounded-xl border-2 border-dashed transition-colors py-16 px-6 flex flex-col items-center text-center ${
+    className={`w-full border-2 border-dashed transition-colors py-16 px-6 flex flex-col items-center text-center ${
       dragging ? 'border-tea-gold bg-tea-accent-sub' : 'border-tea-border hover:border-tea-text-sec admin-card'
     }`}
   >
@@ -778,7 +778,7 @@ const HeroDropzone: React.FC<{ onBrowse: () => void; dragging: boolean }> = ({ o
       Drop a CSV or .xlsx export, or a photo of an item. Paste a screenshot
       too. Anything you load is staged for review before it touches inventory.
     </p>
-    <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md cta-solid text-ui-13 font-semibold">
+    <span className="btn-primary">
       Browse files
     </span>
     <div className="flex items-center gap-2 mt-6">
@@ -800,7 +800,7 @@ const SlimAdd: React.FC<{ onBrowse: () => void; dragging: boolean }> = ({ onBrow
   <button
     type="button"
     onClick={onBrowse}
-    className={`w-full rounded-xl border border-dashed transition-colors py-3 px-4 flex items-center justify-center gap-2 text-ui-12 ${
+    className={`w-full border border-dashed transition-colors py-3 px-4 flex items-center justify-center gap-2 text-ui-12 ${
       dragging ? 'border-tea-gold bg-tea-accent-sub text-tea-text' : 'border-tea-border hover:border-tea-text-sec text-tea-text-sec hover:text-tea-text'
     }`}
   >
@@ -918,7 +918,7 @@ const Segmented: React.FC<{
   options: { value: string; label: string }[];
   size?: 'sm' | 'md';
 }> = ({ value, onChange, options, size = 'md' }) => (
-  <div className="inline-flex p-0.5 rounded-md bg-tea-bg border border-tea-border flex-shrink-0">
+  <div className="inline-flex p-0.5 bg-tea-bg border border-tea-border flex-shrink-0">
     {options.map((o) => {
       const on = o.value === value;
       return (
@@ -927,7 +927,7 @@ const Segmented: React.FC<{
           type="button"
           onClick={() => onChange(o.value)}
           aria-pressed={on}
-          className={`tap-target rounded-md transition-colors ${size === 'sm' ? 'px-2 py-1 text-ui-10' : 'px-2.5 py-1 text-ui-11'} ${
+          className={`tap-target transition-colors ${size === 'sm' ? 'px-2 py-1 text-ui-10' : 'px-2.5 py-1 text-ui-11'} ${
             on ? 'bg-tea-gold/15 text-tea-text' : 'text-tea-text-sec hover:text-tea-text'
           }`}
         >
@@ -1137,7 +1137,7 @@ const ResumePicker: React.FC<{
               key={detail.batch.id}
               type="button"
               onClick={() => onResume(detail.batch.id)}
-              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-tea-elevated border border-tea-border hover:border-tea-text-sec text-ui-12 text-tea-text-sec hover:text-tea-text transition-colors tap-target"
+              className="btn-secondary btn-words"
               title={`Resume "${label}"`}
             >
               <span className="truncate max-w-[200px]">{label}</span>

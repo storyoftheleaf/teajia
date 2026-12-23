@@ -192,7 +192,7 @@ export const ContactTagEditor: React.FC<ContactTagEditorProps> = ({
           <button
             type="button"
             onClick={() => setAdding(true)}
-            className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md ${sizeChip} text-tea-text-sec hover:text-tea-text hover:bg-tea-elevated/60 transition-colors`}
+            className={`inline-flex items-center gap-1 px-2 py-0.5 ${sizeChip} text-tea-text-sec hover:text-tea-text hover:bg-tea-elevated/60 transition-colors`}
           >
             <Plus size={11} />
             add tag

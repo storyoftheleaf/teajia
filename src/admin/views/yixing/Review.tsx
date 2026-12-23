@@ -138,8 +138,8 @@ export function Review({ board, pot, auth, draft: pending, onDraft, onSave, onRe
                 {approved ? <Button variant="secondary" type="button" disabled={conflict} onClick={() => void chooseClay('', 'approve')}>Clear approval</Button>
                   : denied ? <Button variant="secondary" type="button" disabled={conflict} onClick={() => void chooseClay(entry.id, 'undo')}>Undo denial</Button>
                     : <>
-                      <Button variant="primary" type="button" disabled={conflict} onClick={() => void chooseClay(entry.id, 'approve')}>Approve {entry.name}</Button>
-                      <Button variant="secondary" type="button" disabled={conflict} onClick={() => void chooseClay(entry.id, 'deny')}>Deny {entry.name}</Button>
+                      <Button className="btn-words" variant="primary" type="button" disabled={conflict} onClick={() => void chooseClay(entry.id, 'approve')}>Approve {entry.name}</Button>
+                      <Button className="btn-words" variant="secondary" type="button" disabled={conflict} onClick={() => void chooseClay(entry.id, 'deny')}>Deny {entry.name}</Button>
                     </>}
               </div>
             </div>;

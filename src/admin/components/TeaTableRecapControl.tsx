@@ -64,7 +64,7 @@ function RecapControl({ eventId }: { eventId: string }) {
             <Button type="button" variant="quiet" size="sm" className="tap-target" disabled={busy} onClick={() => put.mutate(false)}>Take it off</Button>
             {data.held_until
               ? <Button type="button" variant="secondary" size="sm" className="tap-target" disabled={busy} onClick={() => hold.mutate(null)}>Let it go</Button>
-              : <Button type="button" variant="secondary" size="sm" className="tap-target" disabled={busy} onClick={() => hold.mutate(TEA_TABLE_HOLD_DAYS.usual)}>Hold at the top for {TEA_TABLE_HOLD_DAYS.usual} days</Button>}
+              : <Button type="button" variant="secondary" size="sm" className="tap-target btn-words" disabled={busy} onClick={() => hold.mutate(TEA_TABLE_HOLD_DAYS.usual)}>Hold at the top for {TEA_TABLE_HOLD_DAYS.usual} days</Button>}
           </div>
         </div>
       )}

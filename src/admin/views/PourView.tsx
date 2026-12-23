@@ -453,7 +453,7 @@ function PourShelf({ tableId, slot }: { tableId?: string; slot: string }) {
         )}
         {teas !== null && typedName && (
           <div>
-            <Button type="button" variant="secondary" className="tap-target" onClick={() => setTeaId('name')}>
+            <Button type="button" variant="secondary" className="tap-target btn-words" onClick={() => setTeaId('name')}>
               Pour “{typedName}” by name
             </Button>
           </div>
@@ -526,7 +526,7 @@ function NumberPad({ open, name, shelf, canWeigh, busy, onClose, onPour, recover
             No weight
           </Button>
           <Button type="button" disabled={busy || weight === null} onClick={() => onPour(weight)}
-            className="col-span-2 !h-12 !rounded-none !text-xl sm:!h-20">
+            className="col-span-2 !h-12 !text-xl sm:!h-20">
             Enter
           </Button>
         </div>

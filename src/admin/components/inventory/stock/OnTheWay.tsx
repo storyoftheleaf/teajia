@@ -215,7 +215,7 @@ export function useOnTheWay({ view, accountId, products, entries, holdings, teaw
     ];
     // Two actions leave a phone's line no room for the amount; each tea says its own.
     return { summary: phone && acts.length > 1 ? [] : [amountWords(parts), costWords(parts)].filter(Boolean),
-      action: acts.length ? <>{acts.map(act => <Button key={act.label} variant="secondary" type="button" className="way-act" onClick={event => { event.stopPropagation(); act.run(); }}>{act.label}</Button>)}</> : null };
+      action: acts.length ? <>{acts.map(act => <Button key={act.label} variant="secondary" type="button" className="way-act btn-words" onClick={event => { event.stopPropagation(); act.run(); }}>{act.label}</Button>)}</> : null };
   };
   const line: OnTheWay['line'] = label => {
     const group = step === 'arrived' ? undefined : supplierOf(label);

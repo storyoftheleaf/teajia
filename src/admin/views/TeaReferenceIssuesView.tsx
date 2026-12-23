@@ -236,7 +236,7 @@ export const TeaReferenceIssuesContent: React.FC<TeaReferenceIssuesContentProps>
               type="button"
               onClick={onResolve}
               disabled={selectedCount === 0 || isResolving}
-              className="btn-primary"
+              className="btn-primary btn-words"
             >
               {isResolving ? 'Resolving…' : selectedCount > 0 ? `Resolve ${selectedCount} selected` : 'Resolve selected'}
             </button>

@@ -279,7 +279,7 @@ export function AmountCellList({
           }}
           className={`tap-target flex w-full items-baseline border-t border-tea-border text-left transition-colors ${
             isRail ? 'min-h-[40px] gap-2 px-3.5' : 'min-h-tap gap-3 px-3.5'
-          } ${cell.active ? 'bg-tea-gold/8 shadow-[inset_0_0_0_1px_rgb(var(--tea-gold-rgb)/0.5)]' : 'hover:bg-tea-gold/6'}`}
+          } ${cell.active ? 'bg-[color:var(--wash-chosen)]' : 'hover:bg-[color:var(--wash)]'}`}
         >
           <span className="min-w-0 flex-1 text-left">
             <span
@@ -297,7 +297,7 @@ export function AmountCellList({
                  claimed an order existed the moment a size was tapped,
                  with an empty basket underneath. What is really in the
                  order is stated once, above, where it can be true. */
-              <span className="mt-px block font-sans text-ui-9 uppercase tracking-[0.16em] text-tea-gold-lt">
+              <span className="mt-px block font-sans text-ui-9 uppercase tracking-[0.16em] text-tea-text-sec">
                 {'\u2713'} your amount
               </span>
             ) : (
@@ -317,7 +317,7 @@ export function AmountCellList({
           {cell.rate && (
             <span className={`shrink-0 text-left ${isRail ? 'w-[62px]' : 'w-[68px]'}`}>
               <span
-                className={`block whitespace-nowrap ${priceType} ${cell.active ? 'text-tea-gold-lt' : 'text-tea-text-dim'}`}
+                className={`block whitespace-nowrap ${priceType} ${cell.active ? 'text-tea-text' : 'text-tea-text-dim'}`}
               >
                 {cell.rate.value}
               </span>
@@ -328,7 +328,7 @@ export function AmountCellList({
           )}
           <span
             data-testid={`amount-total-${cell.key}`}
-            className={`shrink-0 whitespace-nowrap text-left ${priceType} ${isRail ? 'w-[58px]' : 'w-[64px]'} ${cell.active ? 'text-tea-gold-lt' : 'text-tea-text-sec'}`}
+            className={`shrink-0 whitespace-nowrap text-left ${priceType} ${isRail ? 'w-[58px]' : 'w-[64px]'} ${cell.active ? 'text-tea-text' : 'text-tea-text-sec'}`}
           >
             {cell.sub || '\u203A'}
           </span>

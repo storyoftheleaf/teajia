@@ -46,7 +46,7 @@ export const CurrencySelect: React.FC = () => {
              re-prices the whole shop was the quietest thing on it. A keyline,
              a faint wash and full-strength type: the same grammar the amount
              picker on a product page uses, for the same job. */
-          className="tap-target inline-flex items-center gap-1.5 rounded-[3px] border border-tea-border bg-tea-gold/6 px-2.5 py-1.5 text-ui-12 text-tea-text transition-colors hover:border-tea-gold hover:bg-tea-gold/8"
+          className="btn-secondary"
         >
           <span className="font-mono tracking-wide text-tea-text-sec">{active.symbol}</span>
           <span className="tracking-[0.06em]">{active.code}</span>

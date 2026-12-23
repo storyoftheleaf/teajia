@@ -3,7 +3,7 @@
  * Centred on the reading column, set apart by a hairline above and below so it
  * reads as the editor's note at the foot of the piece, not as part of the
  * story. Colours come only from the reader's own tokens and the site's one
- * solid button treatment (.cta-solid); no literal.
+ * button treatment (.btn-primary); no literal.
  */
 .tj-publish {
   max-width: calc(592px + 48px);
@@ -25,22 +25,8 @@
   line-height: 1.5;
   color: var(--tj-read-taupe);
 }
-/* The site's solid button, squared like every other Read control: no pill. */
-.tj-publish-button {
-  min-height: 48px;
-  min-width: 180px;
-  padding: 0 32px;
-  border: 0;
-  border-radius: 2px;
-  font-family: var(--font-sans);
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-.tj-publish-button:disabled { opacity: 0.7; cursor: default; }
-.tj-publish-button:focus-visible,
+/* The commitment, a little wider than its word. */
+.tj-publish-button { min-width: 180px; }
 .tj-publish-quiet:focus-visible { outline: 1px solid var(--tj-gold, var(--tj-read-gold-default)); outline-offset: 4px; }
 /* Unpublish, Cancel and Take it down: text, never louder than the story. */
 .tj-publish-quiet {

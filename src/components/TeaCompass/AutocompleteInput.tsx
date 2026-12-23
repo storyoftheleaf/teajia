@@ -250,7 +250,7 @@ export const AutocompleteInput: React.FC<AutocompleteInputProps> = ({
                 key={hint}
                 type="button"
                 onMouseDown={(e) => { e.preventDefault(); handleSelect(hint); }}
-                className="text-ui-12 text-tea-text-sec bg-tea-elevated px-2.5 py-1 rounded-full hover:text-tea-text transition-colors"
+                className="btn-chip"
               >
                 {hint}
               </button>

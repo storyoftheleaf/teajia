@@ -85,7 +85,7 @@ export function WayArrivalList({ rows, sampleGrams, onDone, say }: {
         {short && !inStock.has(part.key) ? <div role="group" aria-label={`The rest of ${row.name}`} className="flex justify-end gap-1 pb-1">
           {([['none', "That's all"], ['coming', 'Rest still coming']] as const).map(([value, label]) => <button key={value} type="button" aria-pressed={coming.has(part.key) === (value === 'coming')}
             onClick={() => setComing(current => (current.has(part.key) === (value === 'coming') ? current : flip(current, part.key)))}
-            className="tap-target rounded-md px-3 py-1 text-ui-12 text-tea-text-sec hover:text-tea-text aria-pressed:bg-tea-elevated aria-pressed:text-tea-text">{label}</button>)}
+            className="tap-target px-3 py-1 text-ui-12 text-tea-text-sec hover:text-tea-text aria-pressed:bg-tea-elevated aria-pressed:text-tea-text">{label}</button>)}
         </div> : null}
         {errors[part.key] ? <p role="alert" className="pb-1 text-ui-12 text-tea-error">{errors[part.key]}</p> : null}
       </li>;

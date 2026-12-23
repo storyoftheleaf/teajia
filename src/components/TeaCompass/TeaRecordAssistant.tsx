@@ -51,7 +51,7 @@ export function TeaRecordAssistant({ entry, compact = false, openSignal = 0, hid
     {open && <AssistantReview key={`${accountId}:${userId}:${revision}:${entry.id}`} entry={entry} onClose={() => setOpen(false)} onCommitChange={setCommitting} />}
   </TeaReviewDialog>;
   return <section className={`border-t border-tea-border ${compact ? 'py-1' : 'py-4'}`}>
-    <div className="flex flex-wrap items-center justify-between gap-2">{!compact && <h3 className={T.h3}>Build this tea</h3>}<button type="button" className="tap-target min-h-tap rounded-md border border-tea-border px-3 text-ui-13 text-tea-text" onClick={() => setOpen(true)}>Build this tea</button></div>
+    <div className="flex flex-wrap items-center justify-between gap-2">{!compact && <h3 className={T.h3}>Build this tea</h3>}<button type="button" className="btn-secondary" onClick={() => setOpen(true)}>Build this tea</button></div>
     {!compact && <p className="mt-1 text-ui-12 text-tea-text-sec">Bring your sources, reviewed details and description together.</p>}
     <TeaReviewDialog open={open} onClose={() => { if (!committing) setOpen(false); }} title="Build this tea">
       {open && <AssistantReview key={`${accountId}:${userId}:${revision}:${entry.id}`} entry={entry} onClose={() => setOpen(false)} onCommitChange={setCommitting} />}
@@ -282,7 +282,7 @@ export function AssistantReview({ entry, onClose, onCommitChange, initialSource 
           <div className="space-y-3"><h3 className={T.h3}>Public description</h3><p className="text-ui-12 text-tea-text-sec">Write for the shop from the material you have reviewed. Supplier claims stay attributed; uncertain details and unrecorded tasting notes stay out.</p><TeaDescriptionReview entry={entry} sources={descriptionSources} stagedArSources={stagedForProposal} onSelection={setDescription} /></div>
           <details className="border-t border-tea-border pt-3"><summary className="min-h-tap cursor-pointer text-ui-12 text-tea-text-sec">Fill missing record details from notes or a passage</summary>
           <div className="space-y-2 border-b border-tea-border pb-3"><h3 className={T.h3}>Suggested details</h3><p className="text-ui-12 text-tea-text-sec">Choose the details to add. Existing answers are kept.</p>
-            <button type="button" onClick={() => void find()} disabled={busy || saving || !scoped || !material.text || alreadyReviewed || oversized} className="tap-target inline-flex min-h-tap items-center gap-2 rounded-md border border-tea-border px-3 text-ui-12 text-tea-text disabled:opacity-50">
+            <button type="button" onClick={() => void find()} disabled={busy || saving || !scoped || !material.text || alreadyReviewed || oversized} className="btn-secondary">
               {busy ? <Loader2 size={14} /> : <Sparkles size={14} />}{busy ? 'Finding details…' : alreadyReviewed ? 'Material reviewed' : 'Find tea details'}
             </button>
           </div>

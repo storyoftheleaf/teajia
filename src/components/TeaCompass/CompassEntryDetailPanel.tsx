@@ -618,7 +618,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
         {onEdit && <button
           type="button"
           onClick={() => onEdit(entryId)}
-          className="tap-target min-h-tap rounded-md px-3 text-ui-12 font-medium text-tea-text-sec hover:bg-tea-accent-sub hover:text-tea-text"
+          className="tap-target min-h-tap px-3 text-ui-12 font-medium text-tea-text-sec hover:bg-tea-accent-sub hover:text-tea-text"
           aria-label="Edit entry"
         >
           Full capture editor
@@ -627,7 +627,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
         <button
           type="button"
           onClick={() => updateEntry(entry.id, { tasteOrder: entry.tasteOrder ? undefined : Date.now() })}
-          className="tap-target min-h-tap rounded-md px-3 text-ui-12 font-medium text-tea-text-sec hover:bg-tea-accent-sub hover:text-tea-text"
+          className="tap-target min-h-tap px-3 text-ui-12 font-medium text-tea-text-sec hover:bg-tea-accent-sub hover:text-tea-text"
           aria-label={entry.tasteOrder ? 'Remove from queue' : 'Queue'}
         >
           <Star size={14} className="inline mr-1.5" fill={entry.tasteOrder ? 'currentColor' : 'none'} />{entry.tasteOrder ? 'Queued' : 'Queue'}
@@ -649,15 +649,15 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
         )}
 
         <Button variant="plain" type="button" onClick={onTags}
-          className="tap-target min-h-tap rounded-md px-3 text-ui-12 font-medium text-tea-text-sec hover:bg-tea-accent-sub hover:text-tea-text">
+          className="tap-target min-h-tap px-3 text-ui-12 font-medium text-tea-text-sec hover:bg-tea-accent-sub hover:text-tea-text">
           <Tag size={14} className="inline mr-1.5" aria-hidden="true" />{tagWords}
         </Button>
-        {onShare && <button type="button" onClick={() => onShare(entryId)} className="tap-target min-h-tap rounded-md px-3 text-ui-12 font-medium text-tea-text-sec hover:bg-tea-accent-sub hover:text-tea-text" aria-label="Share"><Share2 size={14} className="inline mr-1.5" />Share</button>}
+        {onShare && <button type="button" onClick={() => onShare(entryId)} className="tap-target min-h-tap px-3 text-ui-12 font-medium text-tea-text-sec hover:bg-tea-accent-sub hover:text-tea-text" aria-label="Share"><Share2 size={14} className="inline mr-1.5" />Share</button>}
         {confirmDelete ? (
           <button
             type="button"
             onClick={() => { removeEntry(entry.id); onClose(); }}
-            className="tap-target min-h-tap rounded-md px-3 text-ui-12 font-medium text-tea-error hover:bg-tea-accent-sub"
+            className="tap-target min-h-tap px-3 text-ui-12 font-medium text-tea-error hover:bg-tea-accent-sub"
             aria-label="Confirm delete entry"
           >
             <Trash2 size={14} className="inline mr-1.5" />Confirm delete
@@ -666,7 +666,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
           <button
             type="button"
             onClick={() => setConfirmDelete(true)}
-            className="tap-target min-h-tap rounded-md px-3 text-ui-12 font-medium text-tea-text-sec hover:bg-tea-accent-sub hover:text-tea-error"
+            className="tap-target min-h-tap px-3 text-ui-12 font-medium text-tea-text-sec hover:bg-tea-accent-sub hover:text-tea-error"
             aria-label="Delete entry"
           >
             <Trash2 size={14} className="inline mr-1.5" />Delete

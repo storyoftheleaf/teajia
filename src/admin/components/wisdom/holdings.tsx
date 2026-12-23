@@ -245,7 +245,7 @@ const relationChips = (
           <button
             type="button"
             onClick={() => ctx.jump({ holding: holdingId, query })}
-            className="tap-target self-center rounded-md px-2 py-1 text-ui-12 text-tea-gold transition-colors hover:text-tea-gold-lt"
+            className="tap-target self-center px-2 py-1 text-ui-12 text-tea-gold transition-colors hover:text-tea-gold-lt"
           >
             and {rest} more
           </button>

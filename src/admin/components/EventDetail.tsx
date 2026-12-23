@@ -210,7 +210,7 @@ const TastingNotesTab: React.FC<TastingNotesTabProps> = ({ notes }) => {
               <button
                 onClick={() => setConfirmNote(null)}
                 aria-label="Close"
-                className="absolute top-4 right-4 text-tea-text-sec hover:text-tea-text transition-colors rounded-md p-1.5 tap-target"
+                className="absolute top-4 right-4 text-tea-text-sec hover:text-tea-text transition-colors p-1.5 tap-target"
               >
                 <X size={16} />
               </button>
@@ -322,7 +322,7 @@ function FinishSessionAction({ eventId, refreshEvent }: {
             type="button"
             onClick={finish}
             disabled={finishing}
-            className="tap-target inline-flex items-center gap-1.5 rounded-md cta-solid px-3 text-ui-13 font-semibold disabled:opacity-40"
+            className="btn-primary"
           >
             {finishing && <Loader2 size={13} className="animate-spin" aria-hidden="true" />}
             Finish session
@@ -449,7 +449,7 @@ export const EventDetail: React.FC = () => {
           <h2 className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text`}>Event could not be loaded</h2>
           <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-2 text-tea-text-sec`}>The event may have been removed, or the request failed. Try again or return to events.</p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <button type="button" onClick={() => navigate('/admin/events')} className="tap-target rounded-md border border-tea-border px-4 py-2 text-tea-text-sec hover:text-tea-text">
+            <button type="button" onClick={() => navigate('/admin/events')} className="btn-secondary">
               Back to events
             </button>
             <button type="button" onClick={() => { void refetchEvent(); }} disabled={isFetching} className="btn-primary tap-target">
@@ -705,7 +705,7 @@ export const EventDetail: React.FC = () => {
       <div
         role="tablist"
         aria-label="Event sections"
-        className="flex flex-wrap items-end gap-0.5 border-b border-tea-border mb-6"
+        className="flex flex-wrap items-end gap-x-6 border-b border-tea-border mb-6"
       >
         {PRIMARY_TABS.map((tab, index) => (
           <Button variant="plain" type="button"
@@ -718,11 +718,7 @@ export const EventDetail: React.FC = () => {
             tabIndex={activeTab === tab.key ? 0 : -1}
             onClick={() => setActiveTab(tab.key)}
             onKeyDown={e => handleTabKeyDown(e, index)}
-            className={`tap-target relative flex-shrink-0 items-center gap-1.5 px-3 md:px-4 py-2.5 text-xs md:text-sm transition-colors border-b-2 -mb-px whitespace-nowrap ${
-              activeTab === tab.key
-                ? 'border-tea-gold text-tea-gold'
-                : 'border-transparent text-tea-text-sec hover:text-tea-text'
-            }`}
+            className={`btn-tab tap-target flex-shrink-0 whitespace-nowrap${activeTab === tab.key ? ' is-active' : ''}`}
           >
             {tab.label}
             {tab.badge !== undefined && tab.badge > 0 && (
@@ -746,11 +742,7 @@ export const EventDetail: React.FC = () => {
               <Button variant="plain" type="button"
                 {...props}
                 aria-label="More tabs"
-                className={`tap-target flex-shrink-0 items-center gap-1 px-3 py-2.5 text-xs transition-colors border-b-2 -mb-px whitespace-nowrap ${
-                  overflowActive
-                    ? 'border-tea-gold text-tea-gold'
-                    : 'border-transparent text-tea-text-sec hover:text-tea-text'
-                }`}
+                className={`btn-tab tap-target flex-shrink-0 whitespace-nowrap${overflowActive ? ' is-active' : ''}`}
               >
                 <MoreHorizontal size={14} />
                 {overflowActive && (
@@ -1047,7 +1039,7 @@ export const EventDetail: React.FC = () => {
                             onClick={() => setSelectedSpaceIds(prev =>
                               prev.includes(space.id) ? prev.filter(id => id !== space.id) : [...prev, space.id]
                             )}
-                            className={`w-full flex items-start gap-3 p-3 rounded-md border text-left transition-colors ${
+                            className={`w-full flex items-start gap-3 p-3 border text-left transition-colors ${
                               active ? 'border-tea-gold/50 bg-tea-gold/5 text-tea-text' : 'border-tea-border text-tea-text-sec'
                             }`}
                           >
@@ -1190,7 +1182,7 @@ export const EventDetail: React.FC = () => {
               <button
                 onClick={() => setConfirmClose(false)}
                 aria-label="Close"
-                className="absolute top-4 right-4 text-tea-text-sec hover:text-tea-text transition-colors rounded-md p-1.5 tap-target"
+                className="absolute top-4 right-4 text-tea-text-sec hover:text-tea-text transition-colors p-1.5 tap-target"
               >
                 <X size={16} />
               </button>

@@ -1,9 +1,9 @@
 {
   "master": "src/styles/tokens.css",
   "totals": {
-    "colors": 1331,
-    "sizes": 1364,
-    "fonts": 667
+    "colors": 1320,
+    "sizes": 1344,
+    "fonts": 657
   },
   "files": {
     "index.html": {
@@ -363,8 +363,8 @@
     },
     "src/components/article/SharePanel.tsx": {
       "colors": 10,
-      "sizes": 12,
-      "fonts": 7
+      "sizes": 11,
+      "fonts": 6
     },
     "src/components/curate/AgentInbox.tsx": {
       "colors": 0,
@@ -582,7 +582,7 @@
       "fonts": 0
     },
     "src/components/tasting/TastingCard.tsx": {
-      "colors": 24,
+      "colors": 23,
       "sizes": 9,
       "fonts": 10
     },
@@ -637,9 +637,9 @@
       "fonts": 0
     },
     "src/pages/ArticlePage.tsx": {
-      "colors": 50,
-      "sizes": 28,
-      "fonts": 86
+      "colors": 48,
+      "sizes": 25,
+      "fonts": 79
     },
     "src/pages/ContributorProfilePage.tsx": {
       "colors": 0,
@@ -793,8 +793,8 @@
     },
     "src/pages/read/publishControl.css": {
       "colors": 0,
-      "sizes": 4,
-      "fonts": 5
+      "sizes": 2,
+      "fonts": 4
     },
     "src/pages/read/readRoomFrame.tsx": {
       "colors": 0,
@@ -842,14 +842,14 @@
       "fonts": 0
     },
     "src/styles/card-utilities.css": {
-      "colors": 170,
+      "colors": 162,
       "sizes": 196,
       "fonts": 15
     },
     "src/styles/manage-rooms.css": {
       "colors": 4,
-      "sizes": 361,
-      "fonts": 4
+      "sizes": 347,
+      "fonts": 3
     },
     "src/styles/reader-animations.css": {
       "colors": 4,

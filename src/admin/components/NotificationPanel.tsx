@@ -133,7 +133,7 @@ export const NotificationPanel: React.FC<NotificationPanelProps> = ({ eventId, e
           <button
             onClick={copyAllMessages}
             disabled={pendingCount === 0}
-            className="tap-target inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-tea-border text-tea-text-sec hover:text-tea-text hover:bg-tea-accent-sub text-xs transition-colors disabled:opacity-40"
+            className="btn-secondary tap-target"
           >
             <Copy size={12} /> Copy all pending
           </button>
@@ -185,7 +185,7 @@ export const NotificationPanel: React.FC<NotificationPanelProps> = ({ eventId, e
                   <div className="flex flex-col gap-1 shrink-0">
                     <button
                       onClick={() => copyMessage(notif)}
-                      className="tap-target flex items-center gap-1 text-ui-10 px-2 py-1 rounded border border-tea-border text-tea-text-sec hover:text-tea-text hover:border-tea-gold/30 transition-colors"
+                      className="btn-secondary tap-target"
                     >
                       {copiedId === notif.id ? <Check size={10} className="text-tea-text-sec" /> : <Copy size={10} />}
                       {copiedId === notif.id ? 'Copied' : 'Copy'}

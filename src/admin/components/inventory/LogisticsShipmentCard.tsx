@@ -101,7 +101,7 @@ function ShipmentLineEditor({ line, shipment, busy, mutate: save }: { line: Logi
   return <form aria-label={`Packing and references for ${line.product_name}`} className="logistics-fields" onSubmit={event => {
     event.preventDefault(); const form = new FormData(event.currentTarget);
     void mutate(() => api.logistics.updateShipment(shipment.id, { lines: [{ id: line.id, weight_kg: nullableNumber(form.get('weight')), weight_estimated: form.get('weightEstimated') === 'on', volume_m3: volume.trim() === '' ? null : Number(volume), volume_estimated: estimated, image_url: String(form.get('image') || '').trim() || null, source_url: String(form.get('source') || '').trim() || null }] }));
-  }}><label>Packed kg<input name="weight" type="number" min="0" step="any" defaultValue={line.weight_kg ?? ''} disabled={busy}/></label><label><input name="weightEstimated" type="checkbox" defaultChecked={line.weight_estimated}/>Estimated weight</label><label>Packed m³<input name="volume" type="number" min="0" step="any" value={volume} onChange={event => setVolume(event.target.value)} disabled={busy}/></label><label><input type="checkbox" checked={estimated} onChange={event => setEstimated(event.target.checked)}/>Estimated volume</label><label>Estimate for<select value={kind} onChange={event => setKind(event.target.value as PackedItemKind)}><option value="loose_tea">Loose tea</option><option value="pressed_tea">Pressed tea</option><option value="gaiwan">Gaiwan</option><option value="cup">Cup</option><option value="teapot">Teapot</option><option value="other">Other</option></select></label><button type="button" className="tap-target purchase-tracking-button" disabled={busy || kind === 'other'} onClick={() => { const estimate = kind === line.packing_kind && line.packing_estimate?.volume_m3 != null ? line.packing_estimate : estimatePackedVolume({ kind, quantity: line.quantity, unit: line.unit }); if (estimate.volume_m3 != null) { setVolume(String(estimate.volume_m3)); setEstimated(true); } setNote(estimate.note); }}>Estimate volume</button>{note && <p className="logistics-field-note text-tea-text-dim">{note}</p>}<label>Reference image URL<input name="image" type="url" defaultValue={line.image_url || ''} placeholder="https://"/></label><label>Source URL<input name="source" type="url" defaultValue={line.source_url || ''} placeholder="https://"/></label><button type="submit" className="tap-target purchase-tracking-button" disabled={busy}>Save packing</button><LogisticsActionError message={error} recovery="Your entries are kept. Use Save packing again to retry."/></form>;
+  }}><label>Packed kg<input name="weight" type="number" min="0" step="any" defaultValue={line.weight_kg ?? ''} disabled={busy}/></label><label><input name="weightEstimated" type="checkbox" defaultChecked={line.weight_estimated}/>Estimated weight</label><label>Packed m³<input name="volume" type="number" min="0" step="any" value={volume} onChange={event => setVolume(event.target.value)} disabled={busy}/></label><label><input type="checkbox" checked={estimated} onChange={event => setEstimated(event.target.checked)}/>Estimated volume</label><label>Estimate for<select value={kind} onChange={event => setKind(event.target.value as PackedItemKind)}><option value="loose_tea">Loose tea</option><option value="pressed_tea">Pressed tea</option><option value="gaiwan">Gaiwan</option><option value="cup">Cup</option><option value="teapot">Teapot</option><option value="other">Other</option></select></label><button type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button" disabled={busy || kind === 'other'} onClick={() => { const estimate = kind === line.packing_kind && line.packing_estimate?.volume_m3 != null ? line.packing_estimate : estimatePackedVolume({ kind, quantity: line.quantity, unit: line.unit }); if (estimate.volume_m3 != null) { setVolume(String(estimate.volume_m3)); setEstimated(true); } setNote(estimate.note); }}>Estimate volume</button>{note && <p className="logistics-field-note text-tea-text-dim">{note}</p>}<label>Reference image URL<input name="image" type="url" defaultValue={line.image_url || ''} placeholder="https://"/></label><label>Source URL<input name="source" type="url" defaultValue={line.source_url || ''} placeholder="https://"/></label><button type="submit" className="btn-secondary btn-sm btn-words purchase-tracking-button" disabled={busy}>Save packing</button><LogisticsActionError message={error} recovery="Your entries are kept. Use Save packing again to retry."/></form>;
 }
 function ShipmentReceive({ shipment, orders, busy, mutate: save, accountId, receiptLineId, onCloseReceipt, autoOpenRetry, onReceived }: {
   shipment: LogisticsShipment;
@@ -157,7 +157,7 @@ function ShipmentReceive({ shipment, orders, busy, mutate: save, accountId, rece
   const summary = [totals.grams ? `${n(totals.grams)} g` : '', totals.pieces ? `${n(totals.pieces)} pc` : ''].filter(Boolean).join(' + ');
   if (completed && !pending) return null;
   return <div className="logistics-receive"><div className="logistics-actions">
-    <button type="button" className="tap-target purchase-tracking-button logistics-record-arrival"
+    <button type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button logistics-record-arrival"
       aria-label={pending ? 'Retry studio arrival' : 'Record studio arrival'} aria-haspopup="dialog" onClick={() => setOpenedManually(true)}>
       {pending ? 'Retry arrival' : 'Receive at studio'}
     </button>
@@ -215,7 +215,7 @@ function ShipmentReceive({ shipment, orders, busy, mutate: save, accountId, rece
                   </label>
                   {inputError && <p id={errorLabel} role="alert" className="mt-1 text-tea-text-sec">{inputError}</p>}
                 </div>
-                <Button variant="plain" type="button" className="tap-target purchase-tracking-button" disabled={busy}
+                <Button variant="plain" type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button" disabled={busy}
                   aria-label={`Refer to Adrian for ${line.product_name}`} onClick={() => setReferringId(line.id)}>Refer to Adrian</Button>
               </div>}
             />;
@@ -225,9 +225,9 @@ function ShipmentReceive({ shipment, orders, busy, mutate: save, accountId, rece
     </>}
     {invalid && lineErrors.size === 0 && <p role="alert">Check the quantities. They cannot exceed what is due.</p>}
     <div className="flex flex-wrap items-center justify-end gap-2">
-      {!pending && dueToReceive.length > 1 && <button type="button" className="tap-target purchase-tracking-button mr-auto"
+      {!pending && dueToReceive.length > 1 && <button type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button mr-auto"
         disabled={busy} onClick={() => setQuantities(remainingReceiptQuantities(receivable))}>Fill all due amounts</button>}
-      <Button type="button" size="sm" disabled={busy || (!pending && (invalid || !picked.length))} onClick={() => void mutate(async () => {
+      <Button className="btn-words" type="button" size="sm" disabled={busy || (!pending && (invalid || !picked.length))} onClick={() => void mutate(async () => {
       const input = pending || { idempotency_key: crypto.randomUUID(), lines: picked };
       setPending(input);
       try {
@@ -275,7 +275,7 @@ function ShipmentDispatch({ shipment, busy, mutate: save, onDispatched, onEdit }
           setSending(false);
         }
       })}>{sending ? 'Sending…' : 'Mark sent to studio'}</Button>
-      <Button variant="plain" type="button" className="tap-target purchase-tracking-button" disabled={busy} onClick={onEdit}>
+      <Button variant="plain" type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button" disabled={busy} onClick={onEdit}>
         {shipment.tracking_number ? 'Edit costs & shipment' : 'Add tracking & shipment details'}
       </Button>
     </TeaCardControlRow>
@@ -349,7 +349,7 @@ export function LogisticsShipmentCard({ shipment, orders, addresses = [], busy, 
               <TeaCardMetric label="Due">{`${n(line.quantity - line.received_quantity)} ${u(line.unit)}`}</TeaCardMetric>
             </>}
             actions={referral && onReviewReferral && <TeaCardControlRow>
-              <Button variant="plain" type="button" className="tap-target purchase-tracking-button"
+              <Button variant="plain" type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button"
                 aria-label={`${line.product_name} · Studio referral`} onClick={() => onReviewReferral(referral.id)}>
                 {canResolveReferral ? 'Review discrepancy' : 'View discrepancy'}
               </Button>
@@ -372,7 +372,7 @@ export function LogisticsShipmentCard({ shipment, orders, addresses = [], busy, 
       {(state === 'in_transit' || state === 'partially_received' || state === 'received') &&
         <ShipmentReceive key={`${accountId}:${shipment.id}`} shipment={displayed} orders={orders} busy={busy}
           mutate={mutate} accountId={accountId} receiptLineId={receiptLineId} onCloseReceipt={onCloseReceipt} autoOpenRetry={autoOpenReceiptRetry} onReceived={onReceived}/>}
-      {state !== 'draft' && <button type="button" className="tap-target purchase-tracking-button" aria-haspopup="dialog"
+      {state !== 'draft' && <button type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button" aria-haspopup="dialog"
         onClick={() => setEditor('shipment')}>{state === 'cancelled' ? 'View record' : 'Edit costs & shipment'}</button>}
       {!grouped && <ManifestButtons manifest={shipmentManifest(shipment, orders)}/>}
     </div>
@@ -409,18 +409,18 @@ export function LogisticsShipmentCard({ shipment, orders, addresses = [], busy, 
         {shipment.freight_issue && <p className="logistics-shipment-issue">{shipment.freight_issue}</p>}
         {shipment.state !== 'cancelled' && <ShipmentEditor key={JSON.stringify([shipment.freight, shipment.tracking_number, shipment.outbound_courier, shipment.eta, shipment.delivery_address])} shipment={shipment} addresses={addresses} busy={busy} mutate={mutate} onUpdated={onShipmentChanged}/>}
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-tea-border pt-2">
-          {state === 'draft' && <Button variant="plain" type="button" className="tap-target purchase-tracking-button" disabled={busy} onClick={() => void cancel(() => api.logistics.cancelShipment(shipment.id))}>Cancel shipment</Button>}
-          <Button variant="plain" type="button" className="tap-target purchase-tracking-button" onClick={() => setEditor('packing')}>Packing & item costs</Button>
+          {state === 'draft' && <Button variant="plain" type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button" disabled={busy} onClick={() => void cancel(() => api.logistics.cancelShipment(shipment.id))}>Cancel shipment</Button>}
+          <Button variant="plain" type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button" onClick={() => setEditor('packing')}>Packing & item costs</Button>
         </div>
         <LogisticsActionError message={cancelError} recovery="Use Cancel shipment again to retry."/>
       </div></div>
       <div hidden={editor !== 'packing'}><div className="logistics-form">
-        <Button variant="plain" type="button" className="tap-target purchase-tracking-button" onClick={() => setEditor('shipment')}>Back to shipment</Button>
-        {planning.lines.some(line => line.suggestedVolume) && <button type="button" className="tap-target purchase-tracking-button" disabled={busy} onClick={() => void saveEstimate(() => api.logistics.updateShipment(shipment.id, { lines: planning.lines.filter(line => line.suggestedVolume).map(suggestion => { const line = shipment.lines.find(line => line.id === suggestion.id)!; return { id: line.id, weight_kg: line.weight_kg, weight_estimated: line.weight_estimated, volume_m3: suggestion.volumeM3, volume_estimated: true }; }) }))}>Use estimated packing volumes</button>}
+        <Button variant="plain" type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button" onClick={() => setEditor('shipment')}>Back to shipment</Button>
+        {planning.lines.some(line => line.suggestedVolume) && <button type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button" disabled={busy} onClick={() => void saveEstimate(() => api.logistics.updateShipment(shipment.id, { lines: planning.lines.filter(line => line.suggestedVolume).map(suggestion => { const line = shipment.lines.find(line => line.id === suggestion.id)!; return { id: line.id, weight_kg: line.weight_kg, weight_estimated: line.weight_estimated, volume_m3: suggestion.volumeM3, volume_estimated: true }; }) }))}>Use estimated packing volumes</button>}
         <LogisticsActionError message={estimateError} recovery="Use estimated packing volumes again to retry."/>
         <ManifestButtons manifest={shipmentManifest(shipment, orders)}/>
         {purchases.map(id => <section className="logistics-purchase-group" key={id}>
-          <button className="tap-target purchase-tracking-button" type="button" onClick={() => { setEditor(null); openPurchase(id); }}>{orders.find(order => order.purchase_id === id)?.vendor_name || 'Purchase'} · order details</button>
+          <button className="btn-secondary btn-sm btn-words purchase-tracking-button" type="button" onClick={() => { setEditor(null); openPurchase(id); }}>{orders.find(order => order.purchase_id === id)?.vendor_name || 'Purchase'} · order details</button>
           {shipment.lines.filter(line => line.purchase_id === id).map(line => <div className="logistics-line" key={line.id}>
             <div className="logistics-line-summary">
               {referenceUrl(line.image_url) && <img src={referenceUrl(line.image_url)!} alt={`Reference for ${line.product_name}`} loading="lazy" referrerPolicy="no-referrer"/>}

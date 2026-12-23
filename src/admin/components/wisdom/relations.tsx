@@ -309,7 +309,7 @@ const RelationEditor: React.FC<EditorProps> = ({ identity, onCancel, onSave, pen
               <ul className="max-h-48 overflow-y-auto rounded-md border border-tea-border bg-tea-elevated p-1">
                 {matchingOptions.map(option => (
                   <li key={option.id}>
-                    <button type="button" onClick={() => { setTargetId(option.id); if (option.subtype) setTargetSubtype(option.subtype); setTargetQuery(option.label); }} className="tap-target w-full rounded-md px-2 py-2 text-left text-ui-12 text-tea-text-sec hover:bg-tea-accent-sub hover:text-tea-text">
+                    <button type="button" onClick={() => { setTargetId(option.id); if (option.subtype) setTargetSubtype(option.subtype); setTargetQuery(option.label); }} className="tap-target w-full px-2 py-2 text-left text-ui-12 text-tea-text-sec hover:bg-tea-accent-sub hover:text-tea-text">
                       <span className="block text-tea-text">{option.label}</span>
                       <span className="block font-mono text-ui-10 text-tea-text-dim">{option.id}</span>
                     </button>

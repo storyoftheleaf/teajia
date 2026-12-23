@@ -144,7 +144,7 @@ export function StockCountBar({ ids, from, find, onCounted, onClose, phone = fal
     </> : <span className="text-ui-15 text-tea-text" data-testid="stock-count-summary">
       {saved === 0 ? 'Nothing counted.' : `Counted ${saved} of ${ids.length}.`}
     </span>}
-    <Button ref={done} variant="plain" type="button" onClick={onClose} className="rounded-md px-3 py-2 text-ui-13 text-tea-text-sec hover:bg-tea-surface hover:text-tea-text">Done</Button>
+    <Button ref={done} variant="plain" type="button" onClick={onClose} className="px-3 py-2 text-ui-13 text-tea-text-sec hover:bg-tea-surface hover:text-tea-text">Done</Button>
     {error ? <span role="alert" className="basis-full text-ui-12 text-tea-error">{error}</span> : null}
   </div>;
 }

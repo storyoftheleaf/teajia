@@ -195,7 +195,7 @@ export const PostSessionEditor: React.FC<PostSessionEditorProps> = ({ eventId, c
                 <div key={`${url}-${index}`} className="relative aspect-square overflow-hidden rounded-md border border-tea-border">
                   <img src={url} alt={`Recap photo ${index + 1}`} className="h-full w-full object-cover" loading="lazy" />
                   <Button type="button" variant="icon" size="sm" aria-label={`Remove recap photo ${index + 1}`}
-                    className="tap-target absolute right-1 top-1 bg-tea-bg"
+                    className="tap-target btn-afloat absolute right-1 top-1"
                     icon={<X size={14} />} onClick={() => removeGalleryImage(index)} />
                 </div>
               ))}

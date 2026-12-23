@@ -335,7 +335,7 @@ export const StockMovementPanel: React.FC<StockMovementPanelProps> = ({
               <div role="group" aria-label="Movement type" className="inline-flex self-start rounded-md border border-tea-border p-0.5">
                 {MODES.map(option => (
                   <button key={option.value} type="button" aria-pressed={mode === option.value} onClick={() => selectMode(option.value)}
-                    className={`tap-target rounded-md px-4 text-ui-13 transition-colors ${mode === option.value ? 'bg-tea-accent-sub text-tea-text ring-1 ring-tea-gold' : 'text-tea-text-sec hover:text-tea-text'}`}>
+                    className={`btn-chip tap-target${mode === option.value ? ' is-active' : ''}`}>
                     {option.label}
                   </button>
                 ))}
@@ -441,7 +441,7 @@ export const StockMovementPanel: React.FC<StockMovementPanelProps> = ({
             {error && <div role="alert" className="rounded-md border border-tea-border bg-tea-surface px-3 py-2 text-ui-12 text-tea-error">{error}</div>}
             <div className="mt-auto flex justify-between items-center pt-2">
               <button type="button" onClick={onClose} className="tap-target text-ui-13 text-tea-text-sec hover:text-tea-text">Cancel</button>
-              <button type="submit" disabled={mode === 'move' ? !canMove : !canSubmit} className="btn-primary tap-target">
+              <button type="submit" disabled={mode === 'move' ? !canMove : !canSubmit} className="btn-primary btn-words tap-target">
                 {primary}
               </button>
             </div>

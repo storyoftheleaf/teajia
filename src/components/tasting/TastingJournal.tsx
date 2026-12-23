@@ -428,7 +428,7 @@ export const TastingJournal: React.FC<TastingJournalProps> = ({ onOrderTea, init
                               <button
                                 onClick={(e) => { e.stopPropagation(); onOrderTea!(entry.productId); }}
                                 aria-label={`Open ${entry.productName}`}
-                                className="shrink-0 rounded-xl ring-1 ring-transparent hover:ring-tea-gold/30 transition-[box-shadow,transform] duration-150 active:scale-[0.98]"
+                                className="shrink-0 ring-1 ring-transparent hover:ring-tea-gold/30 transition-[box-shadow,transform] duration-150 active:scale-[0.98]"
                               >
                                 {swatch}
                               </button>

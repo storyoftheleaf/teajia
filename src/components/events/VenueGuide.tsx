@@ -195,7 +195,7 @@ const VenueGuide: React.FC<VenueGuideProps> = ({ venueGuide, mapLink, className 
             </div>
           ))}
           {phone && (
-            <a href={`tel:${dial}`} className="flex items-start gap-3 rounded-md border border-tea-border bg-tea-surface p-4 tap-target">
+            <a href={`tel:${dial}`} className="flex items-start gap-3 border border-tea-border bg-tea-surface p-4 tap-target">
               <Phone className="mt-0.5 h-4 w-4 shrink-0 text-tea-gold" aria-hidden />
               <span className="min-w-0">
                 <span className="mb-1 block text-ui-12 uppercase tracking-[0.15em] text-tea-text-sec">If you are lost</span>

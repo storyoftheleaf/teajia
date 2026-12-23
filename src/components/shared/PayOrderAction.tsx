@@ -85,7 +85,7 @@ export const PayOrderAction: React.FC<PayOrderActionProps> = ({ payment, referen
           rememberPayOrderToken(handoffReference, trackingToken);
         }}
         data-testid="order-pay-link"
-        className="btn-primary"
+        className="btn-primary btn-words"
       >
         {label}
       </a>

@@ -104,7 +104,7 @@ export const SiteMenu: React.FC<SiteMenuProps> = ({ isOpen, onClose, onSearchCli
               <button
                 type="button"
                 onClick={() => { onClose(); onSearchClick(); }}
-                className="mx-4 my-2 flex items-center gap-3 w-[calc(100%-2rem)] min-h-tap px-4 border border-tea-border rounded-md text-tea-text-sec hover:text-tea-text transition-colors duration-200"
+                className="mx-4 my-2 flex items-center gap-3 w-[calc(100%-2rem)] min-h-tap px-4 border border-tea-border text-tea-text-sec hover:text-tea-text transition-colors duration-200"
                 aria-label="Search"
               >
                 <svg viewBox="0 0 24 24" className="w-[18px] h-[18px] shrink-0" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

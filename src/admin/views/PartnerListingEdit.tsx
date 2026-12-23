@@ -217,7 +217,7 @@ const CanonicalDrawer: React.FC<CanonicalDrawerProps> = ({ profile, onClose }) =
                       key={url}
                       type="button"
                       onClick={() => setPhotoIdx(i)}
-                      className={`w-12 h-12 rounded-[2px] overflow-hidden border transition-colors ${
+                      className={`w-12 h-12 overflow-hidden border transition-colors ${
                         i === photoIdx ? 'border-tea-gold' : 'border-tea-border hover:border-tea-gold/40'
                       }`}
                     >

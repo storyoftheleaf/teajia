@@ -81,14 +81,14 @@ export default function ImmersiveArticlePage({ article, verifiedAt }: { article:
         onClick={goBack}
         aria-label="Back"
         data-testid="immersive-back"
-        className="tap-target fixed top-3 left-3 z-popover flex items-center gap-1.5 rounded-full bg-tea-bg/70 px-3 py-1.5 text-tea-text-sec backdrop-blur-sm transition-colors hover:text-tea-text"
+        className="btn-secondary btn-afloat tap-target fixed left-3 top-3 z-popover"
         style={{ top: 'calc(env(safe-area-inset-top, 0px) + 0.75rem)' }}
       >
-        <span aria-hidden="true" className="text-ui-15 leading-none">&#8592;</span>
-        <span className="text-ui-12 tracking-wide">Back</span>
+        <span aria-hidden="true">&#8592;</span>
+        Back
       </button>
       {favouritesOpen() && <div
-        className="fixed right-3 z-popover rounded-full bg-tea-bg/70 px-3 backdrop-blur-sm"
+        className="fixed right-3 z-popover bg-tea-bg/80 px-3 backdrop-blur-sm"
         style={{ top: 'calc(env(safe-area-inset-top, 0px) + 0.75rem)' }}
       >
         <KeepArticle articleId={article.id} />

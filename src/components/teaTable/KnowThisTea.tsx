@@ -89,7 +89,7 @@ export function QuestionPiece({ item, mine, onOpen, onGone }: {
         : item.person.name}</>} />}
       actions={<div className="flex flex-wrap items-center gap-2">
         {onOpen && openWords && (
-          <Button variant="secondary" size="sm" type="button" className="tap-target" onClick={onOpen} data-testid="know-this-tea-open">
+          <Button variant="secondary" size="sm" type="button" className="tap-target btn-words" onClick={onOpen} data-testid="know-this-tea-open">
             {openWords}
           </Button>
         )}
@@ -279,7 +279,7 @@ function TellForm({ item }: { item: TeaTableQuestion }) {
         </label>
         {error && <p role="alert" className="text-ui-13 text-tea-text-sec">{error}</p>}
         <div className="flex flex-wrap items-center justify-end gap-3">
-          <Button type="submit" variant="primary" className="tap-target" loading={tell.isPending} data-testid="know-this-tea-send">
+          <Button type="submit" variant="primary" className="tap-target btn-words" loading={tell.isPending} data-testid="know-this-tea-send">
             Tell {item.person.name}
           </Button>
         </div>
@@ -315,7 +315,7 @@ function NoteRow({ item, note, onUse }: { item: TeaTableQuestion; note: KnowThis
               Take the thanks back
             </Button>
           </>
-          : <Button variant="secondary" size="sm" type="button" className="tap-target" disabled={thank.isPending}
+          : <Button variant="secondary" size="sm" type="button" className="tap-target btn-words" disabled={thank.isPending}
             onClick={() => thank.mutate(true)} data-testid="know-this-tea-thank">
             Thank {note.by}
           </Button>)}

@@ -446,8 +446,8 @@ export const VendorStrip: React.FC<VendorStripProps> = ({
           <button
             type="button"
             onClick={() => setContactMenuOpen((o) => !o)}
-            className={`tap-target flex min-h-tap min-w-tap items-center justify-center rounded-md text-ui-12 transition-colors ${
-              contactMenuOpen || hasDetails ? 'bg-tea-gold/15 text-tea-gold rounded-md' : 'bg-tea-surface text-tea-text-sec hover:text-tea-text'
+            className={`tap-target flex min-h-tap min-w-tap items-center justify-center text-ui-12 transition-colors ${
+              contactMenuOpen || hasDetails ? 'bg-tea-gold/15 text-tea-gold ' : 'bg-tea-surface text-tea-text-sec hover:text-tea-text'
             }`}
             aria-label="Vendor contact options"
           >
@@ -468,7 +468,7 @@ export const VendorStrip: React.FC<VendorStripProps> = ({
                     type="button"
                     onClick={() => storefrontRef.current?.click()}
                     disabled={photoUploading != null}
-                    className="tap-target flex min-h-tap items-center gap-2.5 w-full px-3 py-2.5 rounded-md text-left text-ui-12 text-tea-text-sec hover:bg-tea-bg hover:text-tea-text transition-colors disabled:opacity-60"
+                    className="tap-target flex min-h-tap items-center gap-2.5 w-full px-3 py-2.5 text-left text-ui-12 text-tea-text-sec hover:bg-tea-bg hover:text-tea-text transition-colors disabled:opacity-60"
                   >
                     <Image size={14} strokeWidth={1.5} />
                     <span>{photoUploading === 'storefrontUrl' ? 'Uploading…' : vendorDetails?.storefrontUrl ? 'Update storefront' : 'Storefront photo'}</span>
@@ -487,7 +487,7 @@ export const VendorStrip: React.FC<VendorStripProps> = ({
                   <button
                     type="button"
                     onClick={() => { handleGeoPin(); setContactMenuOpen(false); }}
-                    className="tap-target flex min-h-tap items-center gap-2.5 w-full px-3 py-2.5 rounded-md text-left text-ui-12 text-tea-text-sec hover:bg-tea-bg hover:text-tea-text transition-colors"
+                    className="tap-target flex min-h-tap items-center gap-2.5 w-full px-3 py-2.5 text-left text-ui-12 text-tea-text-sec hover:bg-tea-bg hover:text-tea-text transition-colors"
                   >
                     <MapPin size={14} strokeWidth={1.5} />
                     <span>{vendorDetails?.lat != null ? 'Update location' : 'Drop pin'}</span>
@@ -497,7 +497,7 @@ export const VendorStrip: React.FC<VendorStripProps> = ({
                   <button
                     type="button"
                     onClick={() => { setDetailsOpen((o) => !o); setContactMenuOpen(false); }}
-                    className="tap-target flex min-h-tap items-center gap-2.5 w-full px-3 py-2.5 rounded-md text-left text-ui-12 text-tea-text-sec hover:bg-tea-bg hover:text-tea-text transition-colors"
+                    className="tap-target flex min-h-tap items-center gap-2.5 w-full px-3 py-2.5 text-left text-ui-12 text-tea-text-sec hover:bg-tea-bg hover:text-tea-text transition-colors"
                   >
                     <Phone size={14} strokeWidth={1.5} />
                     <span>{(vendorDetails?.phone || vendorDetails?.whatsapp || vendorDetails?.wechat || vendorDetails?.line) ? 'Contact details' : 'Add contact link'}</span>
@@ -848,7 +848,7 @@ export const VendorStrip: React.FC<VendorStripProps> = ({
                       <a
                         href={`https://wa.me/${vendorDetails.whatsapp.replace(/[^\d]/g, '')}`}
                         target="_blank" rel="noopener noreferrer"
-                        className="tap-target inline-flex min-h-tap items-center gap-1 px-2 py-1 rounded-md bg-tea-gold/[0.08] text-tea-gold text-ui-12 hover:bg-tea-gold/[0.14] transition-colors"
+                        className="btn-secondary tap-target"
                       >
                         <MessageCircle size={11} /> WhatsApp
                       </a>
@@ -857,7 +857,7 @@ export const VendorStrip: React.FC<VendorStripProps> = ({
                       <button
                         type="button"
                         onClick={() => { navigator.clipboard?.writeText(vendorDetails.wechat!); }}
-                        className="tap-target inline-flex min-h-tap items-center gap-1 px-2 py-1 rounded-md bg-tea-gold/[0.08] text-tea-gold text-ui-12 hover:bg-tea-gold/[0.14] transition-colors"
+                        className="btn-secondary tap-target"
                         title="Copy WeChat ID"
                       >
                         <MessageCircle size={11} /> WeChat
@@ -867,7 +867,7 @@ export const VendorStrip: React.FC<VendorStripProps> = ({
                       <a
                         href={`https://line.me/ti/p/~${vendorDetails.line.replace(/^[@~]/, '')}`}
                         target="_blank" rel="noopener noreferrer"
-                        className="tap-target inline-flex min-h-tap items-center gap-1 px-2 py-1 rounded-md bg-tea-gold/[0.08] text-tea-gold text-ui-12 hover:bg-tea-gold/[0.14] transition-colors"
+                        className="btn-secondary tap-target"
                       >
                         <MessageCircle size={11} /> LINE
                       </a>
@@ -875,7 +875,7 @@ export const VendorStrip: React.FC<VendorStripProps> = ({
                     {vendorDetails?.phone && (
                       <a
                         href={`tel:${vendorDetails.phone.replace(/[^\d+]/g, '')}`}
-                        className="tap-target inline-flex min-h-tap items-center gap-1 px-2 py-1 rounded-md bg-tea-gold/[0.08] text-tea-gold text-ui-12 hover:bg-tea-gold/[0.14] transition-colors"
+                        className="btn-secondary tap-target"
                       >
                         <Phone size={11} /> Call
                       </a>

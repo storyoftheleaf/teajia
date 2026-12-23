@@ -624,7 +624,7 @@ const EditForm: React.FC<EditFormProps> = ({ initialData, onClose, onSuccess }) 
             type="button"
             onClick={() => { setIsVenueManagerOpen(false); queryClient.invalidateQueries({ queryKey: ['venues'] }); }}
             aria-label="Close"
-            className="text-tea-text-sec hover:text-tea-text transition-colors rounded-md p-1.5 tap-target"
+            className="text-tea-text-sec hover:text-tea-text transition-colors p-1.5 tap-target"
           >
             <X size={16} />
           </button>

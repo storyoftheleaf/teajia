@@ -30,7 +30,7 @@ export const PhotoCard: React.FC<{
   heightClass?: string;
   testId?: string;
 }> = ({ to, photo, title, line, kicker, numeral, heightClass = 'h-44', testId }) => (
-  <Link to={to} data-testid={testId} className={`group block rounded-md ${FOCUS}`}>
+  <Link to={to} data-testid={testId} className={`group block ${FOCUS}`}>
     <span className={`relative isolate block overflow-hidden rounded-md ${heightClass}`}>
       {photo}
       <span aria-hidden="true" className="pointer-events-none absolute inset-2 scale-[.97] rounded-md border border-tea-gold opacity-0 transition-all duration-500 group-hover:scale-100 group-hover:opacity-60 group-focus-visible:scale-100 group-focus-visible:opacity-60" />
