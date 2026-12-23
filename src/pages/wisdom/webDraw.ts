@@ -225,21 +225,21 @@ export function drawClose(svg: SVGSVGElement, web: Web, id: string, opts: CloseO
       else { const lx = cx + sign * row.lane!; tiePath(gT, `M${lx} ${cy + ph / 2}V${y - 10}Q${lx} ${y} ${lx + sign * 10} ${y}H${x}`, row.kind!); }
       const g = el('g', { class: 'node' }, gN);
       const hitBox = { class: 'hit', x: s === 0 ? 0 : x - 8, y: y - row.h! / 2, width: s === 0 ? x + 8 : W - x + 8, height: row.h! };
+      const press = (hit: SVGRectElement, act: () => void) => {
+        hit.addEventListener('click', act);
+        hit.addEventListener('keydown', event => { if (event.key === 'Enter') act(); });
+      };
       if (row.more) {
         el('text', { x: tx, y: y + FS * 0.34, 'font-size': FS, 'text-anchor': anchor, class: 'more-t' }, g, `and ${row.more} more`);
         el('circle', { cx: x, cy: y, r: 2.2, class: 'dot' }, g);
-        const hit = el('rect', hitBox, g);
-        hit.addEventListener('click', () => opts.onMore?.());
+        press(el('rect', { ...hitBox, role: 'link', tabindex: 0, 'aria-label': `and ${row.more} more` }, g), () => opts.onMore?.());
         continue;
       }
       ties += 1;
       el('circle', { cx: x, cy: y, r: web.N.get(row.id!)!.kind === 'tea' ? 3 : 3.8, class: 'dot' }, g);
       let ty = y - (row.lines!.length * LH) / 2 + LH * 0.76;
       for (const line of row.lines!) { el('text', { x: tx, y: ty, 'font-size': FS, 'text-anchor': anchor }, g, line); ty += LH; }
-      const hit = el('rect', { ...hitBox, role: 'link', tabindex: 0, 'aria-label': web.N.get(row.id!)!.label }, g);
-      const open = () => opts.onTap?.(row.id!);
-      hit.addEventListener('click', open);
-      hit.addEventListener('keydown', event => { if (event.key === 'Enter') open(); });
+      press(el('rect', { ...hitBox, role: 'link', tabindex: 0, 'aria-label': web.N.get(row.id!)!.label }, g), () => opts.onTap?.(row.id!));
     }
   });
   el('text', { x: cx, y: cy - ph / 2 - 9, class: 'cap-t', 'text-anchor': 'middle' }, gN, KIND_WORD[node.kind]);
@@ -317,6 +317,14 @@ export function drawWhole(svg: SVGSVGElement, web: Web, trail: string[], width: 
   const gE = el('g', {}, svg);
   const gN = el('g', {}, svg);
   const gL = el('g', {}, svg);
+  const tip = el('text', { 'font-size': 13.5, 'text-anchor': 'middle', class: 'tip-t' }, svg, '');
+  const showTip = (i: number) => {
+    const text = web.N.get(L.ids[i])!.label;
+    const half = tw(text, 13.5) / 2;
+    tip.textContent = text;
+    tip.setAttribute('x', String(Math.max(half + 2, Math.min(W - half - 2, X(i)))));
+    tip.setAttribute('y', String(Y(i) - 11));
+  };
   for (const [a, b] of L.ed) el('path', { class: 'we', d: `M${X(a)} ${Y(a)}L${X(b)} ${Y(b)}` }, gE);
   for (let i = 1; i < walked.length; i += 1) {
     const a = L.ix.get(walked[i - 1])!; const b = L.ix.get(walked[i])!;
@@ -342,7 +350,15 @@ export function drawWhole(svg: SVGSVGElement, web: Web, trail: string[], width: 
     const node = web.N.get(id)!;
     const r = id === current ? 6 : node.kind === 'family' ? 5.5 : node.kind === 'type' ? 4.2 : node.kind === 'place' ? (node.parent ? 3.2 : 4.6) : node.kind === 'tea' ? 2.4 : node.kind === 'note' ? 2 : 2.8;
     const ring = node.kind === 'family' || node.kind === 'type';
-    el('circle', { cx: X(i), cy: Y(i), r, class: `wn${ring ? ' ring' : ''}${onTrail.has(id) ? ' on' : ''}` }, gN);
+    const dot = el('circle', { cx: X(i), cy: Y(i), r, class: `wn${ring ? ' ring' : ''}${onTrail.has(id) ? ' on' : ''}` }, gN);
+    // The keyboard walks the pages and places; teas and notes are reached through their ties.
+    if (node.kind === 'tea' || node.kind === 'note') return;
+    dot.setAttribute('tabindex', '0');
+    dot.setAttribute('role', 'link');
+    dot.setAttribute('aria-label', node.label);
+    dot.addEventListener('focus', () => showTip(i));
+    dot.addEventListener('blur', () => { tip.textContent = ''; });
+    dot.addEventListener('keydown', event => { if (event.key === 'Enter') onTap(id); });
   });
   walked.forEach(id => label(L.ix.get(id)!, true));
   const weight = (i: number) => {
@@ -351,7 +367,6 @@ export function drawWhole(svg: SVGSVGElement, web: Web, trail: string[], width: 
   };
   L.ids.map((_, i) => i).filter(i => !onTrail.has(L.ids[i])).sort((a, b) => weight(b) - weight(a))
     .forEach(i => { const kind = kindOf(i); if (kind === 'tea' || (kind === 'note' && !wide)) return; label(i, false); });
-  const tip = el('text', { 'font-size': 13.5, 'text-anchor': 'middle', class: 'tip-t' }, svg, '');
   const nearest = (event: MouseEvent) => {
     const rect = svg.getBoundingClientRect();
     const mx = ((event.clientX - rect.left) * W) / rect.width; const my = ((event.clientY - rect.top) * H) / rect.height;
@@ -362,12 +377,8 @@ export function drawWhole(svg: SVGSVGElement, web: Web, trail: string[], width: 
   svg.onmousemove = event => {
     const i = nearest(event);
     svg.style.cursor = i < 0 ? 'default' : 'pointer';
-    if (i < 0) { tip.textContent = ''; return; }
-    const text = web.N.get(L.ids[i])!.label;
-    const half = tw(text, 13.5) / 2;
-    tip.textContent = text;
-    tip.setAttribute('x', String(Math.max(half + 2, Math.min(W - half - 2, X(i)))));
-    tip.setAttribute('y', String(Y(i) - 11));
+    if (i < 0) tip.textContent = '';
+    else showTip(i);
   };
   svg.onmouseleave = () => { tip.textContent = ''; };
   svg.onclick = event => { const i = nearest(event); if (i >= 0) onTap(L.ids[i]); };
@@ -423,6 +434,8 @@ export interface NamedOptions {
 
 /** Draws the columns and every page-level tie between them. */
 export function drawNamed(svg: SVGSVGElement, web: Web, opts: NamedOptions) {
+  // A redraw replaces every name, so the keyboard's place is put back after it.
+  const focused = svg.contains(document.activeElement) ? document.activeElement!.getAttribute('aria-label') : null;
   clear(svg);
   const W = opts.width;
   const wide = W >= 820;
@@ -506,11 +519,18 @@ export function drawNamed(svg: SVGSVGElement, web: Web, opts: NamedOptions) {
     const g = el('g', { class: `lab${p.id === selected ? ' sel' : selected && !near.has(p.id) ? ' dim' : ''}` }, gL);
     const big = node.kind === 'family' || (node.kind === 'place' && p.d === 0);
     el('text', { x: p.x, y: p.y + FS * 0.34, 'font-size': FS + (big ? 1 : 0) }, g, p.label);
-    const hit = el('rect', { class: 'hit', x: p.x - 6, y: p.y - 11, width: Math.max(p.R - p.x + 4, 44), height: HIT_ROW, role: 'button', tabindex: 0, 'aria-label': node.label }, g);
+    const hit = el('rect', { class: 'hit', x: p.x - 6, y: p.y - 11, width: Math.max(p.R - p.x + 4, 44), height: HIT_ROW, role: 'button', tabindex: 0, 'aria-label': node.label, 'aria-pressed': String(p.id === selected) }, g);
     const pick = (event: Event) => { event.stopPropagation(); opts.onSelect(selected === p.id ? null : p.id); };
     hit.addEventListener('click', pick);
-    hit.addEventListener('keydown', event => { if ((event as KeyboardEvent).key === 'Enter') pick(event); });
+    hit.addEventListener('keydown', event => {
+      const { key } = event as KeyboardEvent;
+      if (key !== 'Enter' && key !== ' ') return;
+      event.preventDefault();
+      pick(event);
+    });
+    if (focused === node.label) hit.focus({ preventScroll: true });
   }
-  svg.onclick = () => opts.onSelect(null);
+  // The empty ground only lets go of a name; with none chosen it must not add a history step.
+  svg.onclick = () => { if (selected) opts.onSelect(null); };
 }
 

@@ -84,8 +84,7 @@ export function buildWeb(shop: ShopTeaInput[]): Web {
     if (parent) { node.parent = parent; E.push({ a: node.id, b: parent, k: node.kind === 'place' ? 'sits' : 'kind' }); }
     for (const placeId of page.madeIn ?? []) if (N.has(placeId)) E.push({ a: node.id, b: placeId, k: 'made' });
   }
-  const chain = (id: string) => { const out: string[] = []; let at = N.get(id)?.parent; while (at && !out.includes(at)) { out.push(at); at = N.get(at)?.parent; } return out; };
-  const narrowest = (ids: string[]) => ids.filter(id => !ids.some(other => other !== id && chain(other).includes(id)));
+  const narrowest = (ids: string[]) => ids.filter(id => !ids.some(other => other !== id && chainOf({ N }, other).includes(id)));
   const placeByLabel = new Map([...N.values()].filter(node => node.kind === 'place').map(node => [node.short.toLowerCase(), node.id]));
   const entryPages = new Map(DATA.teas.map(tea => [tea.id, tea.pages]));
 
@@ -130,7 +129,7 @@ export function buildWeb(shop: ShopTeaInput[]): Web {
   return { N, E, teas, shared };
 }
 
-export function chainOf(webData: Web, id: string): string[] {
+export function chainOf(webData: Pick<Web, 'N'>, id: string): string[] {
   const out: string[] = [];
   let at = webData.N.get(id)?.parent;
   while (at && !out.includes(at)) { out.push(at); at = webData.N.get(at)?.parent; }

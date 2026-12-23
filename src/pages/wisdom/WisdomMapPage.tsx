@@ -39,9 +39,13 @@ const WisdomMapPage: React.FC = () => {
     const cut = before.indexOf(here);
     return cut >= 0 ? before.slice(0, cut + 1) : [...before, here].slice(-6);
   }, [state, here, web]);
+  const hide = params.get('hide');
+  /** The tie switches stay as set while the Named ties view is walked. */
+  const namedAddress = useCallback((address: string) => (hide ? `${address}&hide=${encodeURIComponent(hide)}` : address), [hide]);
   const go = useCallback((id: string, nextView?: View) => {
-    navigate(mapHref(id, nextView && nextView !== 'close' ? nextView : undefined), { state: { trail } });
-  }, [navigate, trail]);
+    const address = mapHref(id, nextView && nextView !== 'close' ? nextView : undefined);
+    navigate(nextView === 'named' ? namedAddress(address) : address, { state: { trail } });
+  }, [navigate, namedAddress, trail]);
   const label = web.N.get(here)?.label ?? '';
   const href = web.N.get(here)?.href;
   const [allTeas, setAllTeas] = React.useState(false);
@@ -55,7 +59,7 @@ const WisdomMapPage: React.FC = () => {
       const out = new URLSearchParams(current);
       if (next.size) out.set('hide', [...next].join(',')); else out.delete('hide');
       return out;
-    }, { replace: true }); // history: refine
+    }, { replace: true, state }); // history: refine
   };
 
   return (
@@ -79,14 +83,14 @@ const WisdomMapPage: React.FC = () => {
                   : <button type="button" className="tap-target text-tea-gold hover:text-tea-gold-lt" onClick={() => go(id, view)}>{web.N.get(id)?.short}</button>}
               </React.Fragment>
             ))}
-            {href && <Link to={href} className="ml-4 font-sans text-ui-13 text-tea-gold hover:text-tea-gold-lt">{here.startsWith('t:') ? 'Open the tea' : 'Read the page'}</Link>}
+            {href && <Link to={href} className="tap-target ml-4 font-sans text-ui-13 text-tea-gold hover:text-tea-gold-lt">{here.startsWith('t:') ? 'Open the tea' : 'Read the page'}</Link>}
           </nav>
-          <CapsTabs ariaLabel="Which view" tabs={VIEWS} active={view} onChange={id => setView(id === 'close' ? null : id)} />
+          <CapsTabs ariaLabel="Which view" tabs={VIEWS} active={view} onChange={id => setView(id === 'close' ? null : id, { state: { trail } })} />
         </div>
 
         {view === 'named' && (
-          <NamedView hidden={hidden} toggle={toggle} selected={params.get('at') ? here : null}
-            onSelect={id => (id ? go(id, 'named') : navigate('/wisdom/map?view=named'))} />
+          <NamedView hidden={hidden} toggle={toggle} selected={params.get('at') && !here.startsWith('t:') ? here : null}
+            onSelect={id => (id ? go(id, 'named') : navigate(namedAddress('/wisdom/map?view=named'), { state: { trail } }))} />
         )}
         {view === 'whole' && <WholeView trail={trail} onTap={id => go(id)} />}
         {view === 'close' && (
