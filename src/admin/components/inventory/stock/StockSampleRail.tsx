@@ -1,6 +1,8 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ChevronLeft, X } from 'lucide-react';
+import { useQueryClient } from '@tanstack/react-query';
+import { refreshSamples } from '../sampleHoldings';
 import { BottomSheet } from '../../../../components/shared/BottomSheet';
 import { Button } from '../../../../components/shared/Button';
 import { useAppStore } from '../../../../lib/store';
@@ -22,6 +24,9 @@ const CurateRecord = lazy(async () => {
 /** Curate's record of a sample, fetched first when this device has not met it yet. */
 function SampleRecord({ entryId, onClose }: { entryId: string; onClose: () => void }) {
   const navigate = useNavigate();
+  // What was changed in the record shows in the list once it is left.
+  const queryClient = useQueryClient();
+  useEffect(() => () => refreshSamples(queryClient), [entryId, queryClient]);
   const accountId = useAppStore(state => state.activeAccountId);
   const known = useTeaCompassStore(state => state.entries.some(entry => entry.id === entryId) || state.pendingEntries.some(entry => entry.id === entryId));
   const [failed, setFailed] = useState(false);

@@ -118,7 +118,6 @@ test.describe('Curate samples in Stock (phone)', () => {
     await expect(page).toHaveURL(/\/admin\/stock\?.*panel=curate/);
     const record = page.getByRole('dialog', { name: 'Tea details' });
     await expect(record).toContainText('Mountain Oolong');
-    await page.screenshot({ path: '/tmp/fullpage.png' });
     await page.goBack();
     await expect(record).toHaveCount(0);
     await expect(sheet).toBeVisible();

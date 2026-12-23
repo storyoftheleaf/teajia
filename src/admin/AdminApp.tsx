@@ -100,6 +100,7 @@ const StockBringIn = React.lazy(() => import('./components/inventory/stock/Stock
 const TeaCompass = lazyPreload(() => import('../components/TeaCompass'), ViewFallback);
 import type { CompassMode } from '../components/TeaCompass';
 import { CurateRedesignProvider, NEW_CURATE } from '../components/curate/curateRedesign';
+import { withParam } from './components/inventory/helpers';
 const VendorProfileView = lazyPreload(() => import('./views/VendorProfileView').then((m) => ({ default: m.VendorProfileView })));
 const ProductStoryView = lazyPreload(() => import('./views/ProductStoryView').then((m) => ({ default: m.ProductStoryView })));
 const PlatformAuditLogPage = lazyPreload(() => import('./views/PlatformAuditLogPage').then((m) => ({ default: m.PlatformAuditLogPage })));
@@ -120,7 +121,6 @@ const WholesaleOrderTimeline = lazyPreload(() => import('./views/WholesaleOrderT
 // critical path for every Manage room, including Stock until Import is tapped.
 const CsvImportModal = lazyPreload(() => import('./components/CsvImportModal').then(m => ({ default: m.CsvImportModal })));
 
-const withBringIn = (search: string) => { const next = new URLSearchParams(search); next.set('bring', '1'); return `?${next}`; };
 /** Stock's Bring in, loaded the first time + is tapped and kept, since a tea's seller is picked between its two steps. */
 const BringInDoor: React.FC = () => {
   const asked = useSearchParams()[0].has('bring');
@@ -593,7 +593,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
                       isError={productsError}
                       error={productsErrorObj}
                       onImportClick={() => setIsImportOpen(true)}
-                      onAddClick={() => navigate({ pathname: location.pathname, search: withBringIn(location.search) })}
+                      onAddClick={() => navigate({ pathname: location.pathname, search: `?${withParam(new URLSearchParams(location.search), 'bring', '1')}` })}
                       onRefresh={refetchProducts}
                       onProductsChanged={reconcileProducts}
                       onProductDeleted={removeProduct}

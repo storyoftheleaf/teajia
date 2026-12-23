@@ -14,9 +14,9 @@ import { useVoiceRecorder } from '../../../../hooks/useVoiceRecorder';
 import { saveRecordedTeaNote } from '../../../../lib/recordedTeaNote';
 import { useAppStore } from '../../../../lib/store';
 import { useTeaCompassStore } from '../../../../lib/teaCompassStore';
-import { syncCompassEntries } from '../../../../lib/teaCompassSync';
 import { useToast } from '../../Toast';
 import { withParam } from '../helpers';
+import { refreshSamples } from '../sampleHoldings';
 
 /** Stock's +: Curate's own Bring in, opened over Stock (Adrian, 2026-12-23: a
  *  tea, a sample or a list comes in without leaving Stock). `?bring=1` is the
@@ -36,7 +36,7 @@ export default function StockBringIn() {
   const kept = (id: string) => {
     const name = useTeaCompassStore.getState().getEntry(id)?.name;
     showToast(name ? `${name} is in Samples` : 'Saved in Samples', 'success');
-    void syncCompassEntries().catch(() => {}).then(() => queryClient.invalidateQueries({ queryKey: ['curate-samples-only'] }));
+    refreshSamples(queryClient);
   };
   // The form saves itself when it is left (useAutosaveOnLeave); say so, since Save was not tapped.
   const shown = useRef<string | null>(null);

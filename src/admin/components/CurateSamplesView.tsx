@@ -13,6 +13,7 @@ import type { PhoneGroupBy } from './inventory/phone/groupStock';
 import type { Product } from '../types';
 import { curateHoldingAsProduct, linkedEntryId, productSampleHolding } from './inventory/sampleRows';
 import { linkProductToCurate } from './inventory/phone/sampleDecisions';
+import { notInStockHoldingsQuery } from './inventory/sampleHoldings';
 
 type Portion = { id: string; name: string; grams: number | null; status: string; compass_entry_id: string };
 type Holding = { entry: Record<string, any>; stock_grams: number; sample_grams: number | null; samples: Portion[] };
@@ -25,8 +26,8 @@ const categories = TASTING_TAXONOMY.categories.filter(c => ['body','finish','fee
 export function CurateSamplesView({ search = '', groupBy = 'vendor', embedded = false, rowsOnly = false, sortKey = null, sortDir = 'asc', onCount, products = [], allProducts = products, matchesHolding, onOpenProduct, onProductUpdate, onOpenSupplier }: { search?: string; groupBy?: PhoneGroupBy; embedded?: boolean; rowsOnly?: boolean; sortKey?: string | null; sortDir?: 'asc' | 'desc'; onCount?: (n: number) => void; products?: Product[]; allProducts?: Product[]; matchesHolding?: (product: Product, holding: Holding) => boolean; onOpenProduct?: (p: Product) => void; onProductUpdate?: (id: string, field: keyof Product, value: unknown) => void; onOpenSupplier?: (vendorId: string | null, name: string) => void }) {
  const accountId = useAppStore(s => s.activeAccountId);
  const client = useQueryClient();
- const holdings = useQuery<Holding[]>({ queryKey: embedded ? ['curate-samples-only', accountId, 'not-in-stock'] : ['curate-samples-only', accountId], // inside Stock: every Curate tea not on the shelf, as the laptop's Samples lists
-  queryFn: () => embedded ? api.curateWorkspace.allHoldings(false).then(list => list.filter((holding: Holding) => !(Number(holding.stock_grams) > 0))) : api.curateWorkspace.allHoldings(true), enabled: !!accountId });
+ const holdings = useQuery<Holding[]>({ ...(embedded ? notInStockHoldingsQuery(accountId) // inside Stock: the same list as the laptop's Samples
+  : { queryKey: ['curate-samples-only', accountId], queryFn: () => api.curateWorkspace.allHoldings(true) }), enabled: !!accountId });
  const [editing, setEditing] = useState<string | null>(null);
  const [action, setAction] = useState<Action | null>(null);
  const [amount, setAmount] = useState('');

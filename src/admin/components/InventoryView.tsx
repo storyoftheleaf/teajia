@@ -13,6 +13,7 @@ import { StockCardGrid } from './inventory/stock/StockCardGrid';
 import { StockDeskTop } from './inventory/stock/StockDeskTop';
 import { StockDraftsRow, StockListChips } from './inventory/stock/StockDraftsRow';
 import { StockSampleSheet } from './inventory/stock/StockSampleRail';
+import { notInStockHoldingsQuery } from './inventory/sampleHoldings';
 import { AssignSupplierButton, StockGroupFlags, StockGroupSwitch, StockPlaceSwitch, readStockPlace, useStockRowEditing, ROOMS_MIN_WIDTH, colsBesideRail, yearUnderName, photoBesideName, useStockRooms, RoomShelfTools } from './inventory/stock/StockRowEditing';
 import { StockViewOptions } from './inventory/stock/StockViewOptions';
 import { UnknownSupplierSheet } from './inventory/stock/UnknownSupplierSheet';
@@ -719,8 +720,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   const sampleAccountId = useAppStore((st) => st.activeAccountId);
   const samplesOnTable = filterType === 'Samples' && !(isMobile && !isEditMode && !glossaryMode && stockLayout !== 'cards');
   const curateSampleHoldings = useQuery<SampleHolding[]>({
-    queryKey: ['curate-samples-only', sampleAccountId, 'not-in-stock'], // every Curate tea not on the shelf: noted, wanted, asked for, held (Adrian, 2026-12-22)
-    queryFn: () => api.curateWorkspace.allHoldings(false).then(list => list.filter(holding => !(Number(holding.stock_grams) > 0))),
+    ...notInStockHoldingsQuery(sampleAccountId),
     enabled: filterType === 'Samples' && !!sampleAccountId,
   });
   const [showRejectedSamples, setShowRejectedSamples] = useState(false);
