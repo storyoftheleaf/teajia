@@ -1,6 +1,6 @@
 ---
-id: 92529236-e4c2-4c62-826c-cd989474954b
-slug: 92529236-e4c2-4c62-826c-cd989474954b
+id: bingdao
+slug: bingdao
 kind: tea_area
 label: Bingdao
 native_name: 冰岛

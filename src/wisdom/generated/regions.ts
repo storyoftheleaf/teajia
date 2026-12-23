@@ -80,8 +80,8 @@ export const RESEARCH_REGIONS: Region[] = [
     "climate": "Mediterranean climate ideal for bergamot citrus cultivation"
   },
   {
-    "id": "bingdao-mengku",
-    "name": "Bingdao, Mengku",
+    "id": "bingdao",
+    "name": "Bingdao",
     "country": "China",
     "province": "Yunnan",
     "description": "Village in Mengku Township, Shuangjiang County, Lincang, known for old large leaf tea trees and raw pu’er. The name covers an administrative village of five hamlets as well as the old village, Laozhai."

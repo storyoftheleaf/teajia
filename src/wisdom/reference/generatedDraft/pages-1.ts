@@ -38,85 +38,6 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
-    "id": "92529236-e4c2-4c62-826c-cd989474954b",
-    "slug": "92529236-e4c2-4c62-826c-cd989474954b",
-    "kind": "tea_area",
-    "label": "Bingdao",
-    "visibility": "draft",
-    "nativeName": "冰岛",
-    "parentId": "lincang",
-    "sourceIds": [
-      "ancient-tea-plantations-2022"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Bingdao is",
-        "sourceIds": []
-      },
-      {
-        "key": "where-it-is-line",
-        "label": "Bingdao in one line",
-        "sourceIds": []
-      },
-      {
-        "key": "five-villages",
-        "label": "The five villages",
-        "sourceIds": []
-      },
-      {
-        "key": "five-villages-line",
-        "label": "Five villages in one line",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for",
-        "label": "The tea Bingdao is known for",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for-line",
-        "label": "Bingdao in the cup",
-        "sourceIds": []
-      },
-      {
-        "key": "old-trees",
-        "label": "Old trees and the seed garden",
-        "sourceIds": []
-      },
-      {
-        "key": "old-trees-line",
-        "label": "Old trees in one line",
-        "sourceIds": []
-      },
-      {
-        "key": "old-trees-why",
-        "label": "What old gardens change in the leaf",
-        "sourceIds": [
-          "ancient-tea-plantations-2022"
-        ],
-        "unresolvedSourceIds": [
-          "ancient-tea-plantations-2022"
-        ]
-      },
-      {
-        "key": "why-prized",
-        "label": "Why Bingdao costs so much",
-        "sourceIds": []
-      },
-      {
-        "key": "why-prized-line",
-        "label": "The price in one line",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Bingdao on a label",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
     "id": "alishan",
     "slug": "alishan",
     "kind": "tea_area",
@@ -403,6 +324,85 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "in-hsinchu",
         "label": "Beipu and the rest of Hsinchu",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "bingdao",
+    "slug": "bingdao",
+    "kind": "tea_area",
+    "label": "Bingdao",
+    "visibility": "draft",
+    "nativeName": "冰岛",
+    "parentId": "lincang",
+    "sourceIds": [
+      "ancient-tea-plantations-2022"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Bingdao is",
+        "sourceIds": []
+      },
+      {
+        "key": "where-it-is-line",
+        "label": "Bingdao in one line",
+        "sourceIds": []
+      },
+      {
+        "key": "five-villages",
+        "label": "The five villages",
+        "sourceIds": []
+      },
+      {
+        "key": "five-villages-line",
+        "label": "Five villages in one line",
+        "sourceIds": []
+      },
+      {
+        "key": "known-for",
+        "label": "The tea Bingdao is known for",
+        "sourceIds": []
+      },
+      {
+        "key": "known-for-line",
+        "label": "Bingdao in the cup",
+        "sourceIds": []
+      },
+      {
+        "key": "old-trees",
+        "label": "Old trees and the seed garden",
+        "sourceIds": []
+      },
+      {
+        "key": "old-trees-line",
+        "label": "Old trees in one line",
+        "sourceIds": []
+      },
+      {
+        "key": "old-trees-why",
+        "label": "What old gardens change in the leaf",
+        "sourceIds": [
+          "ancient-tea-plantations-2022"
+        ],
+        "unresolvedSourceIds": [
+          "ancient-tea-plantations-2022"
+        ]
+      },
+      {
+        "key": "why-prized",
+        "label": "Why Bingdao costs so much",
+        "sourceIds": []
+      },
+      {
+        "key": "why-prized-line",
+        "label": "The price in one line",
+        "sourceIds": []
+      },
+      {
+        "key": "on-a-label",
+        "label": "Bingdao on a label",
         "sourceIds": []
       }
     ]

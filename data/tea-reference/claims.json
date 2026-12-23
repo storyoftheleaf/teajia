@@ -19011,14 +19011,13 @@
       "withdrawn": null
     },
     {
-      "claim_id": "92529236-e4c2-4c62-826c-cd989474954b:where-it-is",
+      "claim_id": "bingdao:where-it-is",
       "basis": "trade_knowledge",
       "axis": "place",
       "listing_eligible": true,
       "applies_when": {
         "origin_includes": [
-          "Bingdao",
-          "冰岛"
+          "bingdao"
         ]
       },
       "attribution": null,
@@ -19040,14 +19039,13 @@
       "withdrawn": null
     },
     {
-      "claim_id": "92529236-e4c2-4c62-826c-cd989474954b:where-it-is-line",
+      "claim_id": "bingdao:where-it-is-line",
       "basis": "trade_knowledge",
       "axis": "place",
       "listing_eligible": true,
       "applies_when": {
         "origin_includes": [
-          "Bingdao",
-          "冰岛"
+          "bingdao"
         ]
       },
       "attribution": null,
@@ -19069,14 +19067,13 @@
       "withdrawn": null
     },
     {
-      "claim_id": "92529236-e4c2-4c62-826c-cd989474954b:five-villages",
+      "claim_id": "bingdao:five-villages",
       "basis": "trade_knowledge",
       "axis": "place",
       "listing_eligible": true,
       "applies_when": {
         "origin_includes": [
-          "Bingdao",
-          "冰岛"
+          "bingdao"
         ]
       },
       "attribution": null,
@@ -19098,14 +19095,13 @@
       "withdrawn": null
     },
     {
-      "claim_id": "92529236-e4c2-4c62-826c-cd989474954b:five-villages-line",
+      "claim_id": "bingdao:five-villages-line",
       "basis": "trade_knowledge",
       "axis": "place",
       "listing_eligible": true,
       "applies_when": {
         "origin_includes": [
-          "Bingdao",
-          "冰岛"
+          "bingdao"
         ]
       },
       "attribution": null,
@@ -19127,14 +19123,13 @@
       "withdrawn": null
     },
     {
-      "claim_id": "92529236-e4c2-4c62-826c-cd989474954b:known-for",
+      "claim_id": "bingdao:known-for",
       "basis": "trade_knowledge",
       "axis": "place",
       "listing_eligible": true,
       "applies_when": {
         "origin_includes": [
-          "Bingdao",
-          "冰岛"
+          "bingdao"
         ]
       },
       "attribution": null,
@@ -19156,14 +19151,13 @@
       "withdrawn": null
     },
     {
-      "claim_id": "92529236-e4c2-4c62-826c-cd989474954b:known-for-line",
+      "claim_id": "bingdao:known-for-line",
       "basis": "trade_knowledge",
       "axis": "place",
       "listing_eligible": true,
       "applies_when": {
         "origin_includes": [
-          "Bingdao",
-          "冰岛"
+          "bingdao"
         ]
       },
       "attribution": null,
@@ -19185,14 +19179,13 @@
       "withdrawn": null
     },
     {
-      "claim_id": "92529236-e4c2-4c62-826c-cd989474954b:old-trees",
+      "claim_id": "bingdao:old-trees",
       "basis": "trade_knowledge",
       "axis": "place",
       "listing_eligible": true,
       "applies_when": {
         "origin_includes": [
-          "Bingdao",
-          "冰岛"
+          "bingdao"
         ]
       },
       "attribution": null,
@@ -19214,14 +19207,13 @@
       "withdrawn": null
     },
     {
-      "claim_id": "92529236-e4c2-4c62-826c-cd989474954b:old-trees-line",
+      "claim_id": "bingdao:old-trees-line",
       "basis": "trade_knowledge",
       "axis": "place",
       "listing_eligible": true,
       "applies_when": {
         "origin_includes": [
-          "Bingdao",
-          "冰岛"
+          "bingdao"
         ]
       },
       "attribution": null,
@@ -19243,14 +19235,13 @@
       "withdrawn": null
     },
     {
-      "claim_id": "92529236-e4c2-4c62-826c-cd989474954b:old-trees-why",
+      "claim_id": "bingdao:old-trees-why",
       "basis": "sourced",
       "axis": "place",
       "listing_eligible": true,
       "applies_when": {
         "origin_includes": [
-          "Bingdao",
-          "冰岛"
+          "bingdao"
         ]
       },
       "attribution": null,
@@ -19272,14 +19263,13 @@
       "withdrawn": null
     },
     {
-      "claim_id": "92529236-e4c2-4c62-826c-cd989474954b:why-prized",
+      "claim_id": "bingdao:why-prized",
       "basis": "trade_knowledge",
       "axis": "place",
       "listing_eligible": true,
       "applies_when": {
         "origin_includes": [
-          "Bingdao",
-          "冰岛"
+          "bingdao"
         ]
       },
       "attribution": null,
@@ -19301,14 +19291,13 @@
       "withdrawn": null
     },
     {
-      "claim_id": "92529236-e4c2-4c62-826c-cd989474954b:why-prized-line",
+      "claim_id": "bingdao:why-prized-line",
       "basis": "trade_knowledge",
       "axis": "place",
       "listing_eligible": true,
       "applies_when": {
         "origin_includes": [
-          "Bingdao",
-          "冰岛"
+          "bingdao"
         ]
       },
       "attribution": null,
@@ -19330,14 +19319,13 @@
       "withdrawn": null
     },
     {
-      "claim_id": "92529236-e4c2-4c62-826c-cd989474954b:on-a-label",
+      "claim_id": "bingdao:on-a-label",
       "basis": "trade_knowledge",
       "axis": "place",
       "listing_eligible": false,
       "applies_when": {
         "origin_includes": [
-          "Bingdao",
-          "冰岛"
+          "bingdao"
         ]
       },
       "attribution": null,
