@@ -14,6 +14,8 @@
  */
 import { KIND_WORD, noteCounts, teasUnder, type NodeKind, type TieKind, type Web } from '../../wisdom/web';
 
+/** How tall a name's tap area is in the columns. */
+const HIT_ROW = 22;
 const NS = 'http://www.w3.org/2000/svg';
 const FONT = "Lora, Georgia, serif";
 
@@ -504,7 +506,7 @@ export function drawNamed(svg: SVGSVGElement, web: Web, opts: NamedOptions) {
     const g = el('g', { class: `lab${p.id === selected ? ' sel' : selected && !near.has(p.id) ? ' dim' : ''}` }, gL);
     const big = node.kind === 'family' || (node.kind === 'place' && p.d === 0);
     el('text', { x: p.x, y: p.y + FS * 0.34, 'font-size': FS + (big ? 1 : 0) }, g, p.label);
-    const hit = el('rect', { class: 'hit', x: p.x - 6, y: p.y - 11, width: Math.max(p.R - p.x + 4, 44), height: 22, role: 'button', tabindex: 0, 'aria-label': node.label }, g);
+    const hit = el('rect', { class: 'hit', x: p.x - 6, y: p.y - 11, width: Math.max(p.R - p.x + 4, 44), height: HIT_ROW, role: 'button', tabindex: 0, 'aria-label': node.label }, g);
     const pick = (event: Event) => { event.stopPropagation(); opts.onSelect(selected === p.id ? null : p.id); };
     hit.addEventListener('click', pick);
     hit.addEventListener('keydown', event => { if ((event as KeyboardEvent).key === 'Enter') pick(event); });

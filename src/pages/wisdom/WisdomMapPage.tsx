@@ -70,7 +70,7 @@ const WisdomMapPage: React.FC = () => {
       </div>
       <div className={SPACE.section}>
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <nav aria-label="Where you have walked" className="flex min-h-[30px] flex-wrap items-baseline gap-y-1 font-serif text-ui-15 text-tea-text-sec">
+          <nav aria-label="Where you have walked" className="flex flex-wrap items-baseline gap-y-1 font-serif text-ui-15 text-tea-text-sec">
             {trail.map((id, index) => (
               <React.Fragment key={id}>
                 {index > 0 && <span aria-hidden className="mx-2 opacity-60">›</span>}
@@ -125,7 +125,7 @@ const NamedView: React.FC<{
           </button>
         ))}
       </div>
-      <p className="mt-4 min-h-[54px] font-serif text-ui-17 leading-snug text-tea-text">
+      <p className="mt-4 font-serif text-ui-17 leading-snug text-tea-text">
         {selected ? <>{sayTies(web, selected)} <button type="button" className="tap-target ml-3 font-sans text-ui-13 text-tea-gold" onClick={() => onSelect(null)}>Show everything</button></>
           : <span className="text-tea-text-sec">Tap any name to read its ties in words.</span>}
       </p>

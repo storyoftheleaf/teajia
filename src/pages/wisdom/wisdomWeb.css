@@ -2,7 +2,7 @@
 .wisdom-web { --web-ground: var(--tea-bg); }
 .wisdom-web svg { display: block; width: 100%; overflow: visible; }
 .wisdom-web svg text { font-family: var(--font-serif); fill: var(--tea-text); font-variant-numeric: lining-nums; }
-.wisdom-web svg .cap-t { font-family: var(--font-sans); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; fill: var(--tea-text-dim); }
+.wisdom-web svg .cap-t { font-family: var(--font-sans); font-size: calc(var(--fs-ui-10) * 0.875); letter-spacing: 0.14em; text-transform: uppercase; fill: var(--tea-text-dim); }
 .wisdom-web svg .sub-t { fill: var(--tea-text-sec); fill-opacity: 0.75; }
 .wisdom-web svg .gold-t, .wisdom-web svg .more-t { fill: var(--tea-gold); }
 .wisdom-web svg .tip-t { fill: var(--tea-gold); paint-order: stroke; stroke: var(--web-ground); stroke-width: 5px; }
