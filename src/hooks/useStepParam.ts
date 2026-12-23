@@ -18,6 +18,9 @@ import { useSearchParams } from 'react-router-dom';
  *   const [q, setQ] = useStepParam('q');
  *   setQ(text, { refine: true });         // a refinement: no new history entry
  *
+ * `drop` removes other keys in the same move. Two setters called one after the
+ * other do not add up (the second starts from the old address).
+ *
  * `null` or '' removes the key. Other keys in the address are kept
  * unless `only` is set, which writes this key alone (a tab change that should
  * drop the previous tab's filters).
@@ -27,17 +30,19 @@ export function useStepParam(key: string, fallback = '') {
   const raw = params.get(key);
   const value = raw ?? fallback;
   const set = useCallback(
-    (next: string | null, options: { refine?: boolean; only?: boolean; state?: unknown } = {}) => {
+    (next: string | null, options: { refine?: boolean; only?: boolean; state?: unknown; drop?: string[] } = {}) => {
       // Choosing what is already showing is not a step.
-      if ((next || fallback) === (raw ?? fallback)) return;
+      const same = (next || fallback) === (raw ?? fallback);
+      if (same && !options.drop?.some(other => params.has(other))) return;
       setParams(current => {
         const out = options.only ? new URLSearchParams() : new URLSearchParams(current);
         if (next === null || next === '') out.delete(key);
         else out.set(key, next);
+        options.drop?.forEach(other => out.delete(other));
         return out;
-      }, { replace: options.refine, state: options.state });
+      }, { replace: options.refine || same, state: options.state });
     },
-    [key, fallback, raw, setParams],
+    [key, fallback, raw, params, setParams],
   );
   return [value, set] as const;
 }

@@ -141,28 +141,27 @@ test('Home: today\'s lines, or the four doors and "Come to a table"', async ({ p
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Tea deepens with what you bring to the table and what you leave behind.');
   const lines = page.getByRole('navigation', { name: 'Homepage destinations' });
   if (barOn()) {
-    const doors = lines.getByRole('link');
-    await expect(doors).toHaveText([
-      'Discover teachings, conversations and tea wisdom',
-      'Source fine tea and teaware, old and new, found by hand',
-      'Deepen journal your tastings, sit at a table, share what you found',
-      'Create your tea space, designed with us or inspired to make your own',
-    ]);
+    const doors = lines.getByRole('heading', { level: 2 }).getByRole('link');
+    await expect(doors).toHaveText(['Discover', 'Source', 'Deepen', 'Create']);
     // Each door goes where its bar word goes, in the order the line under the headline names them.
     const bar = [DOORS.Read, DOORS.Shop, DOORS['Tea table'], DOORS.Offerings];
     for (const [index, href] of bar.entries()) await expect(doors.nth(index)).toHaveAttribute('href', href);
-    for (let index = 0; index < 4; index++) {
-      const box = await doors.nth(index).boundingBox();
-      expect(box!.height, 'a door is at least 44 tall').toBeGreaterThanOrEqual(44);
-    }
     await expect(page.getByTestId('home-four-doors').locator('xpath=following::*[@data-testid="home-come-to-a-table"]')).toHaveCount(1);
     for (const [index, href] of bar.entries()) {
+      // Reaching a door from the keyboard brings its hour onto the screen, with its links under it.
+      await doors.nth(index).focus();
+      const hour = lines.locator('.home-day__words').nth(index);
+      await expect(hour).toHaveCSS('opacity', '1');
+      expect(await hour.locator('.home-day__links a').count(), 'clear links inside each hour').toBeGreaterThanOrEqual(2);
       await doors.nth(index).click();
       await expect(page).toHaveURL(new RegExp(`${href.replace(/\//g, '\\/')}(\\?.*)?$`));
-      // Every door lands, Create included: it goes to Advise until Tea Houses opens (4.20).
+      // Every door lands, Create included.
       await expect(page.getByRole('heading', { name: '404', exact: true })).toHaveCount(0);
       await page.goto('/');
     }
+    // The night holds: a screen of scrolling after it arrives, Create is still there.
+    await page.evaluate(() => { const day = document.querySelector('[data-testid="home-day"]') as HTMLElement; window.scrollTo(0, day.offsetHeight - window.innerHeight * 1.1); });
+    await expect(lines.locator('.home-day__words').last()).toHaveCSS('opacity', '1');
     const door = page.getByTestId('home-come-to-a-table').getByRole('link');
     await expect(door).toHaveAttribute('href', '/events');
     await door.click();

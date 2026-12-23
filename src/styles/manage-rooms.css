@@ -3373,6 +3373,9 @@ tr[draggable="true"]:active { cursor:grabbing; }
 /* The Show words under the tabs (Adrian, 2026-12-23): no drop-down, each view a word to tap. */
 .stock-show-words { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-2); }
 .stock-show-words>.stock-drafts-chip { margin-left:0; }
+/* Who sees the Tea chest, said once where its teas are (Adrian, 2026-12-23). */
+.stock-about { margin-left:auto; color:var(--tea-text-sec); font-size:var(--fs-ui-13); }
+.list-controls + .stock-about { margin:0; padding:var(--space-2) var(--space-3); }
 /* One bar over the whole of Stock (Adrian, 2026-12-23); the side bar's Tea or Wares sits level with the tabs under it. */
 .stock-desk-bar { display:flex; align-items:center; gap:var(--space-2); padding:var(--space-2) var(--space-4) var(--space-2) var(--space-3); border-bottom:var(--border-w) solid var(--tea-border); }
 .stock-desk-bar>.stock-desk-search { flex:0 1 calc(var(--space-12) * 7); }

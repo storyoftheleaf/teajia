@@ -4740,6 +4740,8 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
   justify-content: space-between;
   padding-inline: var(--space-2);
 }
+/* On the invoice or the order: the box stays lit until it is tapped off. */
+.tea-ledger-shop .tea-weigh-price[aria-pressed="true"] { background: rgb(var(--tea-gold-rgb) / 0.3); color: var(--tea-gold-lt); }
 .tea-ledger-shop .tea-weigh-price > :only-child { margin-inline: auto; }
 .tea-ledger-shop .tea-weigh-price .num { font-size: var(--fs-ui-14); }
 /* Gold figures on the dark ground only: on cream they are too pale to read. */
@@ -4802,7 +4804,7 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
 @media (min-width: 390px) and (max-width: 639px) { .tea-ledger-jump-row .tea-ledger-jump { column-gap: 13px; } }
 @media (max-width: 359px) {
   .tea-ledger-jump-row .tea-ledger-jump { column-gap: 5px; }
-  .tea-ledger-jump-row .tea-ledger-jump a { font-size: calc(var(--fs-ui-14) * var(--display-small-scale)); }
+  .tea-ledger-jump-row .tea-ledger-jump :is(a, button) { font-size: calc(var(--fs-ui-14) * var(--display-small-scale)); }
 }
 
 /* The amount list on a phone: the tea page's ledge in its own brown, running
@@ -4996,7 +4998,7 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
   .tea-square-han { font-size: var(--fs-ui-30); }
   .tea-square-price { font-size: var(--fs-ui-20); }
 }
-.tea-ledger-jump a {
+.tea-ledger-jump :is(a, button) {
   display: inline-flex;
   align-items: center;
   min-height: var(--tap-min);
@@ -5006,8 +5008,9 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
   transition: color 160ms ease;
   font-weight: var(--fw-medium);
 }
-.tea-ledger-jump a:hover,
-.tea-ledger-jump a:focus-visible {
+.tea-ledger-jump :is(a, button):hover,
+.tea-ledger-jump :is(a, button):focus-visible,
+.tea-ledger-jump button[aria-pressed="true"] {
   color: var(--tea-gold-lt);
 }
 /* The list ends on a line of its own, then leads on, instead of an empty block. */
@@ -6305,12 +6308,14 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
 /* Curator's notes: the shop's own words about the tea, under the taste band. */
 .curator-notes { display: grid; gap: var(--space-2); padding-inline-start: var(--space-4); border-inline-start: var(--border-w) solid var(--tea-gold); }
 
-/* Notes on a tea's page, above the facts (Adrian, 2026-12-11): his note in
-   three lines with Read more, his name, one row of taste words, then the
-   guests' quotes. The sunken ground ties it to the facts bar below. */
-.tea-notes { display: grid; gap: var(--space-3); margin: var(--space-4) var(--space-4) 0; padding: var(--space-4); background: var(--tea-sunken); border: var(--border-w) solid var(--tea-keyline); }
+/* Notes on a tea's page (Adrian, 2026-12-11): his note in three lines with
+   Read more, his name, then the guests' quotes. */
+/* His words on a tea, set into the page with a gold hairline instead of a box (Adrian's pick, 2026-12-23:
+   "Gold hairline is good, it can be a little bit smaller"): prominent, larger than the body, no fill. */
+.tea-notes { display: grid; gap: var(--space-3); margin: var(--space-4) var(--space-4) 0; padding: var(--space-1) 0 var(--space-1) var(--space-6); border-inline-start: var(--border-w) solid var(--tea-gold); }
 .tea-notes__own { display: grid; gap: var(--space-2); justify-items: start; }
-.tea-notes__own > blockquote { text-wrap: pretty; }
+.tea-notes__own > blockquote { text-wrap: pretty; font-size: var(--fs-ui-20); line-height: 1.4; }
+@media (min-width: 64rem) { .tea-notes__own > blockquote { font-size: var(--fs-ui-24); } }
 .tea-notes__more { padding: 0; font-weight: var(--fw-medium); font-size: var(--fs-ui-12); line-height: 1.4; font-family: var(--font-sans); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--tea-gold); }
 .tea-notes__more:hover { color: var(--tea-gold-lt); }
 .tea-notes__name { color: var(--tea-gold); text-decoration: none; }
@@ -6611,11 +6616,20 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
     margin: var(--space-4) 0 0; border: var(--border-w) solid var(--tea-keyline);
     background: rgb(var(--tea-surface-rgb) / 0.35);
   }
+  /* One line, always (Adrian, 2026-12-23: "How do we keep this only one line up there?"): the small
+     photos shrink together to fit, down to a floor, and the plus is a slim tile after them. Only past
+     the floor (many photos in a narrow window) does a second line start; nothing scrolls sideways. */
   .tea-product-strip__photos .alcove-page-lead__side { display: flex; flex-wrap: wrap; gap: 0; }
   .tea-product-strip__photos .alcove-page-lead__thumb,
   .tea-product-strip__photos .alcove-page-lead__side > .product-photo-add.btn-secondary {
-    position: relative; inline-size: var(--strip-cell); block-size: var(--strip-cell); padding: 0;
+    position: relative; padding: 0;
     border: 0; border-inline-end: var(--border-w) solid var(--tea-keyline); border-radius: 0;
+  }
+  .tea-product-strip__photos .alcove-page-lead__thumb {
+    flex: 1 1 var(--space-12); min-inline-size: var(--space-12); max-inline-size: var(--strip-cell); aspect-ratio: 1;
+  }
+  .tea-product-strip__photos .alcove-page-lead__side > .product-photo-add.btn-secondary {
+    flex: 0 0 calc(var(--strip-cell) / 2); align-self: stretch;
   }
   .tea-product-strip__photos .alcove-page-lead__thumb img { inline-size: 100%; block-size: 100%; object-fit: cover; border-radius: 0; }
   /* Add a photo: a square with a plus, the word kept for screen readers. */
@@ -7678,7 +7692,8 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 @media (min-width: 64rem) and (max-width: 74.99rem) {
   .tea-product-reading[data-ledger] { --ledger-w: 18rem; column-gap: var(--space-8); padding-inline: var(--space-4); }
   .tea-product-reading[data-ledger] .order-ledger { padding: var(--space-4); }
-  .tea-product-page { --folio-pad: var(--space-8); }
+  /* The title keeps a full step inside the frame (whose inset is --space-6), never a hair from it (2026-12-23). */
+  .tea-product-page { --folio-pad: var(--space-12); }
   .tea-product-layout[data-photos] .tea-plate:has(.tea-plate__han) { padding-inline-end: calc(var(--space-12) * 2); }
   .tea-plate__title { font-size: clamp(var(--fs-ui-34), 3.3vw, var(--fs-ui-48)); }
   .tea-product-reading[data-ledger] .tea-entry__part { grid-template-columns: calc(var(--space-12) * 2) minmax(0, 1fr); column-gap: var(--space-6); }

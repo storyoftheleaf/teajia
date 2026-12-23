@@ -29,8 +29,9 @@ test('a committed draft reply stays with its original shop when the owner switch
   const invoice = page.getByRole('dialog', { name: NEW_INVOICE });
   const name = invoice.getByRole('textbox', { name: 'Customer name' });
   await name.fill(oldBuyer);
-  await invoice.getByRole('button', { name: /^White, .*in stock/ }).click();
-  await invoice.getByRole('button', { name: /^Add 25 g of Old tree white/ }).click();
+  await invoice.getByTestId('tea-pick-type').filter({ hasText: 'White' }).click();
+  await invoice.getByRole('button', { name: /^Add .* of Old tree white/ }).click();
+  await invoice.getByTestId('invoice-review').click();
 
   const switchTab = await context.newPage();
   await switchTab.goto('/shop');

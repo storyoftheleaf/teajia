@@ -1,0 +1,63 @@
+/* The shared tea picker (TeaPickList.tsx). Its rows, headings, type words and
+   price box are the shop list's own (.tea-ledger-shop in card-utilities.css);
+   here is only what a picker adds: the bar, the sellers' faces, the facts line,
+   the lit row and the big amounts. */
+.tea-pick { position: relative; z-index: 1; display: flex; flex-direction: column; min-height: 0; flex: 1; }
+.tea-pick button { touch-action: manipulation; }
+.tea-pick button:focus-visible { outline: var(--border-w) solid var(--tea-gold-lt); outline-offset: 1px; }
+
+.tea-pick-bar { display: flex; align-items: center; gap: var(--space-4); padding: 0 var(--space-4); border-bottom: var(--border-w) solid var(--tea-border); }
+.tea-pick-search { display: flex; flex: 1; min-width: 0; align-items: center; gap: var(--space-2); height: var(--pick-h); color: var(--tea-text-sec); }
+.tea-pick-search:focus-within { color: var(--tea-gold-lt); }
+.tea-pick-search svg { flex: none; }
+.tea-pick-search input { width: 100%; min-width: 0; padding: 0; border: 0; background: transparent; font-family: var(--font-body); font-size: var(--fs-ui-16); color: var(--tea-text); outline: 0; box-shadow: none !important; -webkit-appearance: none; appearance: none; }
+.tea-pick-search input::placeholder { font-size: var(--fs-ui-14); font-style: italic; color: var(--tea-text-sec); }
+
+.tea-pick-side { flex: none; margin: 0 var(--space-4); }
+.tea-pick-faces { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-2) var(--space-1); max-height: 46dvh; overflow-y: auto; padding: var(--space-3) 0 var(--space-2); border-bottom: var(--border-w) solid rgb(var(--tea-gold-rgb) / 0.2); }
+.tea-pick-faces button { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: var(--space-1); color: var(--tea-text-sec); }
+.tea-pick-faces button > span:not([style]) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-body); font-size: var(--fs-ui-12); line-height: 1.3; }
+.tea-pick-faces button:hover, .tea-pick-faces button[aria-pressed='true'] { color: var(--tea-gold-lt); }
+.tea-pick-faces button[aria-pressed='true'] > :first-child { outline: var(--border-w) solid var(--tea-gold-lt); outline-offset: 2px; }
+.tea-pick-faces button[data-fold] { display: none; }
+.tea-pick-all { display: grid; width: var(--pick-h); height: var(--pick-h); flex: none; place-items: center; border-radius: 50%; background: var(--tea-elevated); font-family: var(--font-body); font-size: var(--fs-ui-13); font-style: normal; color: var(--tea-text); }
+
+.tea-pick-list { flex: 1; min-height: 0; overflow-y: auto; overflow-x: clip; overscroll-behavior: contain; padding: 0 var(--space-4) var(--space-4); }
+/* The headings hold at the top of the list itself, not under the shop's bar. */
+.tea-pick.tea-ledger-shop .tea-ledger-head { top: 0; }
+.tea-pick-empty { padding: var(--space-8) 0; text-align: center; font-family: var(--font-body); font-size: var(--fs-ui-15); font-style: italic; color: var(--tea-text-sec); }
+/* What the typed words would add says enough on its own. */
+.tea-pick-typed { margin-top: var(--space-3); }
+.tea-pick-typed ~ .tea-pick-empty { display: none; }
+
+.tea-pick-facts { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-body); font-size: var(--fs-ui-13); line-height: 1.4; color: var(--tea-text-sec); }
+.tea-pick-row { position: relative; }
+.tea-pick-row[data-on]::before { content: ''; position: absolute; inset: 0 auto 0 calc(-1 * var(--space-4)); z-index: 1; width: calc(var(--space-1) / 2); background: var(--tea-gold); }
+.tea-pick-row[data-on] .tea-ledger-row { background-color: rgb(var(--tea-gold-rgb) / 0.12); }
+
+/* A piece of teaware shows itself in the tile. */
+.tea-pick-photo { display: grid; width: var(--pick-photo-h); height: var(--pick-photo-h); overflow: hidden; place-items: center; border-radius: var(--radius-base); background: var(--tea-elevated); font-size: var(--fs-ui-13); color: var(--tea-text-sec); }
+.tea-save-tile .tea-pick-photo:not(:has(img)) { background: none; font-family: var(--font-brush); font-size: var(--fs-ui-17); color: var(--tea-gold-lt); }
+.tea-pick-photo img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+
+.tea-pick-amounts { display: grid; grid-template-columns: repeat(auto-fit, minmax(50px, 1fr)); gap: var(--space-1); margin: 0 calc(-1 * var(--space-4)); padding: var(--space-2) var(--space-4) var(--space-3); background: rgb(var(--tea-gold-rgb) / 0.06); }
+.tea-pick-amounts > button, .tea-pick-amounts label { display: flex; height: var(--pick-head-h); min-width: 0; flex-direction: column; align-items: center; justify-content: center; border: var(--border-w) solid rgb(var(--tea-gold-rgb) / 0.3); border-radius: var(--radius-control); font-family: var(--font-body); color: var(--tea-text); }
+.tea-pick-amounts > button:hover, .tea-pick-amounts label:focus-within { border-color: var(--tea-gold); }
+.tea-pick-amounts > button[aria-pressed='true'] { border-color: transparent; background: rgb(var(--tea-gold-rgb) / 0.3); }
+.tea-pick-amounts b { white-space: nowrap; font-size: var(--fs-ui-14); font-weight: 500; line-height: 1.35; }
+.tea-pick-amounts small { font-size: var(--fs-ui-12); line-height: 1.35; color: var(--tea-gold-lt); }
+.tea-pick-amounts label { flex-direction: row; gap: calc(var(--space-1) / 2); padding: 0 var(--space-1); }
+.tea-pick-amounts label > button { min-height: var(--tap-min); font-size: var(--fs-ui-12); color: var(--tea-gold-lt); }
+.tea-pick-amounts input { width: 100%; min-width: 0; padding: 0; border: 0; background: transparent; text-align: center; font-size: var(--fs-ui-16); color: var(--tea-text); outline: 0; box-shadow: none !important; }
+.tea-pick-amounts input::placeholder { font-size: var(--fs-ui-14); font-style: italic; color: var(--tea-text-sec); }
+
+@media (min-width: 1024px) {
+  .tea-pick-bar, .tea-pick-side { gap: var(--space-6); }
+  .tea-pick-search input { font-size: var(--fs-ui-15); }
+  /* Every seller at once: a wide screen has the room. */
+  .tea-pick-faces { display: flex; flex-wrap: wrap; max-height: none; }
+  .tea-pick-faces button { width: 68px; }
+  .tea-pick-faces button[data-fold] { display: flex; }
+  .tea-pick-more { display: none !important; }
+  .tea-pick-amounts { grid-template-columns: repeat(auto-fit, minmax(80px, 104px)); justify-content: end; }
+}

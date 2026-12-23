@@ -384,8 +384,6 @@
 .type-door-words      { font-family: var(--font-body); font-size: var(--fs-small); font-weight: var(--fw-medium); line-height: 1.375; }
 @media (min-width: 1024px) { .type-door-words { font-size: var(--fs-body); line-height: var(--lh-body); } }
 .type-door-title      { font-family: var(--font-display); font-size: clamp(32px, 3.2vw, 46px); font-weight: var(--fw-medium); line-height: 1.06; }
-.type-door-mark::after { content: '家'; font-family: var(--font-brush); font-size: 44px; line-height: 1; }
-@media (min-width: 1024px) { .type-door-mark::after { font-size: 60px; } }
 .type-small-caps      { font-family: var(--font-body); font-size: var(--fs-small-caps); font-weight: var(--fw-medium); line-height: var(--lh-label); letter-spacing: var(--ls-small-caps); text-transform: lowercase; font-variant-caps: small-caps; font-style: normal; }
 .type-label           { font-family: var(--font-sans); font-size: var(--fs-label); font-weight: var(--fw-semibold); line-height: var(--lh-label); letter-spacing: var(--ls-label); text-transform: uppercase; }
 .type-nav             { font-family: var(--font-sans); font-size: var(--fs-nav); font-weight: var(--fw-semibold); line-height: 1.4; letter-spacing: var(--ls-nav); text-transform: uppercase; }
@@ -457,6 +455,9 @@
   --control-h-lg: 36px;
   /* Curate's slim gold Save, and a Curate card's one-line row. */
   --control-h-slim: 34px;
+  --pick-h: 40px;           /* the picker's search, − amount + and price, under a thumb */
+  --pick-head-h: 46px;      /* its headings and big amounts */
+  --pick-photo-h: 52px;     /* a leaf photo beside two lines */
   --radius-control: 0;
 }
 @media (hover: hover) and (pointer: fine) {
@@ -1417,3 +1418,8 @@ html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-fl
   --fair-side-button: 88px;
   --fair-chip-h: 48px;
 }
+
+/* ═══ Home's opening day (src/pages/home/HomeDay.tsx) ═══
+   How far above the screen's bottom edge its words start: over the phone's bar, or near the desk's edge. */
+:root { --home-day-words: 370px; }
+@media (min-width: 1024px) { :root { --home-day-words: 290px; } }

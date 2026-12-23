@@ -72,6 +72,21 @@ export function teaSpacesDoor(): string | null {
   return teaHousesOpen() ? '/tea-houses' : null;
 }
 
+/** The pages named under a section's word, where more than one place lists them: the footer and Home's opening. */
+export const SECTION_PAGES = {
+  tables: { label: 'Tables', to: '/events' },
+  hostTable: { label: 'Host a table', to: '/account/host' },
+  openSpace: { label: 'Open a tea space', to: '/advise' },
+  business: { label: 'Tea for your business', to: '/for-your-space' },
+  tea: { label: 'Tea', to: '/shop' },
+} as const;
+
+/** The Tea spaces page as a listed link: none while teaSpacesDoor() is shut. */
+export function teaSpacesPages(): { label: string; to: string }[] {
+  const to = teaSpacesDoor();
+  return to ? [{ label: 'Tea spaces', to }] : [];
+}
+
 const READ_LIGHTS = ['/read', '/article', '/craft', '/learn', '/wisdom', '/magazine'] as const;
 const TABLE_LIGHTS = ['/tea-table', '/tea-feed', '/events', '/event', '/people', '/sits', '/session', '/tea-houses', '/spaces'] as const;
 const OFFERINGS_LIGHTS = [OFFERINGS_PATH, '/start', '/advise', '/consult', '/for-your-space', '/store-launch-playbook', '/discover'] as const;

@@ -22,11 +22,12 @@ const HangingScroll = lazyWithRetry(() => import('./HangingScroll'));
 import HomeTeaSpaces from './HomeTeaSpaces';
 import type { PublicProduct } from '../../types';
 import { homeBarOpen } from '../../lib/homeBar';
-import { ComeToATable, FromTheTeaTable, HOME_LINES_TODAY, HOME_PHOTO, HomeFourDoors, TABLE_DOOR, TableDoorArrow, TeaHousesStrip } from './HomeLaunchFour';
+import { ComeToATable, FromTheTeaTable, HOME_LINES_TODAY, HOME_PHOTO, TABLE_DOOR, TableDoorArrow, TeaHousesStrip } from './HomeLaunchFour';
 import { useTeaSpaceRooms } from '../../components/teaSpace/useTeaSpaceRooms';
 import { mediaUrl } from '../../lib/mediaUrl';
 import { OFFERINGS_PATH } from '../../lib/routes';
 import { BAR_WORDS } from '../../components/navSections';
+import { HomeDay } from './HomeDay';
 import { HomeFind } from './HomeFind';
 import { HomeYourTeas, type AddToOrder } from './HomeWelcomeBack';
 import { PORCELAIN_PIECE } from './magazinePiece';
@@ -44,11 +45,10 @@ function OwnerEditorBar() {
  *
  * The cover and its contents (Adrian chose this direction, 2026-11-29):
  *
- *   The opener: the statement, three lines at every width, beside the
- *   photograph of the table on desktop and above it on a phone.
- *
- *   The contents: the four doors, one row a door, each with its few words
- *   and a small picture (HomeFourDoors).
+ *   The opening: one quiet day of tea, dawn to night (Adrian chose it,
+ *   2026-12-23). The statement, then the four doors, each a still picture out
+ *   of the dark with its links under it; the night pauses before the page goes
+ *   on (HomeDay).
  *
  *   The table: three plates of equal width, the piece to read, the tea on
  *   the table, the consult. Each is a photograph with its words under it.
@@ -83,8 +83,7 @@ const PIECE_PORTRAIT: PhotoVal = { url: HOME_PHOTO.bowl, crop: { scale: 1, x: 0.
  *  public/home, so it ships with the build and never waits on the API. */
 const TABLE_PHOTO = HOME_PHOTO.pots;
 // A phone shows the opener about 390 px wide: it gets the 640 px copy, not the
-// 1496 px original (280 KB, the largest thing on a first visit, 2026-12-15).
-// index.html preloads the same choice before any script runs.
+// 1496 px original (280 KB, 2026-12-15).
 const TABLE_SRCSET = '/home/teapots-sepia-640.webp 640w, /home/teapots-sepia-960.webp 960w, /home/teapots-sepia-1200.webp 1200w, /home/teapots-sepia.webp 1496w';
 const TABLE_SIZES = '(min-width: 1024px) 40vw, 100vw';
 
@@ -114,8 +113,6 @@ const EDGE = 'lg:pl-[calc(var(--teajia-sidebar-w)+4rem)] lg:pr-16';
 const TITLE = 'font-display font-normal text-[clamp(28px,2.9vw,42px)] leading-[1.06] tracking-[0.005em]';
 const BODY = 'font-body text-ui-16 leading-[1.65]';
 const META = 'font-sans text-ui-12 leading-[1.5] tracking-[0.02em]';
-/** The opener's line above the headline. */
-const KICKER = `${META} uppercase tracking-[0.14em] text-tea-gold`;
 
 /** One treatment on every photograph, so stand-ins and the night shot read as one set. Applies to the frame, so an owner's own upload gets it too. */
 const PHOTO = '[&_img]:saturate-[.85]';
@@ -206,25 +203,20 @@ const HomePage: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => {
         <meta name="twitter:description" content={SITE_DESCRIPTION} />
       </Helmet>
 
-      {/* The opener: the statement beside the photograph of the table, the
-          height of the first screen. The frame is the Read pages' own: signed
-          in as owner, the editor bar turns editing on, a photograph drops,
-          pastes or is chosen into it, and Publish makes it live. Until one is
-          published the table photograph stands in. */}
+      {/* The opening: one quiet day of tea, a door at each hour. Until the new bar is open, the statement beside the
+          photograph of the table: the Read pages' own frame, so the owner can change the photograph in place. */}
+      {launchFour ? <HomeDay /> : <>
       <section aria-label="Teajia" className="grid grid-cols-1 lg:grid-cols-[var(--teajia-sidebar-w)_minmax(0,1.45fr)_minmax(0,1fr)] lg:min-h-[88vh]">
-        <div className={`lg:col-start-2 px-6 sm:px-10 lg:pl-[4rem] lg:pr-16 ${launchFour ? 'pt-10' : 'pt-14'} sm:pt-20 lg:pt-0 ${launchFour ? 'pb-7' : 'pb-10'} lg:pb-0 relative flex flex-col justify-center`}>
-          {/* Placeholder words until Adrian names the line above the sentence (asked 2026-11-29). */}
-          {launchFour && <p className={`${KICKER} mb-3`}>A home for tea</p>}
+        <div className={`lg:col-start-2 px-6 sm:px-10 lg:pl-[4rem] lg:pr-16 pt-14 sm:pt-20 lg:pt-0 pb-10 lg:pb-0 relative flex flex-col justify-center`}>
           {/* Three lines at every width (Adrian, 2026-11-29: never so big it runs to six). */}
           <h1
-            className={`font-display font-light text-tea-text ${launchFour ? 'max-w-[22ch] text-[clamp(26px,6.9vw,34px)] lg:text-[clamp(38px,3.5vw,54px)]' : 'max-w-[26ch] text-[clamp(38px,3.9vw,66px)]'} leading-[1.1] tracking-[0.005em]`}
+            className={`font-display font-light text-tea-text max-w-[26ch] text-[clamp(38px,3.9vw,66px)] leading-[1.1] tracking-[0.005em]`}
             style={{ textWrap: 'balance' }}
           >
             Tea deepens with what you bring to the table and what you leave behind.
           </h1>
-          {!launchFour && <p className={`${BODY} mt-5 max-w-[52ch] text-tea-text-sec`}>{SITE_DESCRIPTION}</p>}
+          <p className={`${BODY} mt-5 max-w-[52ch] text-tea-text-sec`}>{SITE_DESCRIPTION}</p>
           {/* No tap-target here: it sets a 44px floor per line, which read as a blank line between each. The 26px line box clears the 24px AA target size on its own. */}
-          {!launchFour && (
           <nav aria-label="Homepage destinations" className="mt-8 flex flex-col items-start gap-0">
             {HOME_LINES_TODAY.map(item => (
               <Link
@@ -237,7 +229,6 @@ const HomePage: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => {
               </Link>
             ))}
           </nav>
-          )}
           {/* The opener's way in: the Start Here page, six paths into the
               practice, shown to everyone (Adrian, 2026-11-30: "one of the most
               important things"). */}
@@ -263,11 +254,11 @@ const HomePage: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => {
       {/* The cover ends on a hairline across the text column, so the full-bleed photo lands somewhere (Adrian, 2026-12-18: "Let's go with the hairline"). */}
       <div aria-hidden className={`${EDGE} px-6 sm:px-10`}><div className="border-t border-tea-border" /></div>
 
-      {/* Your teas, for a returning buyer: right under the cover, full width (Adrian, 2026-11-29). */}
+      </>}
+
+      {/* Your teas, for a returning buyer: right under the opening, full width (Adrian, 2026-11-29). */}
       {launchFour && <HomeYourTeas className={`${EDGE} px-6 sm:px-10 mt-4 lg:mt-10`} onAddToOrder={onAddToCart} />}
 
-      {/* The contents: the four doors, each a row with its picture. */}
-      {launchFour && <HomeFourDoors className={`${EDGE} px-6 sm:px-10 mt-2 lg:mt-12`} />}
       {launchFour && <HomeFind className={`${EDGE} px-6 sm:px-10 mt-2`} />}
 
       {/* The table: three plates of equal width, in the order the line under
