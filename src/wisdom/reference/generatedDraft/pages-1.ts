@@ -215,6 +215,7 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Anxi",
     "visibility": "public",
     "nativeName": "安溪",
+    "parentId": "fujian",
     "sourceIds": [],
     "sections": [
       {

@@ -411,6 +411,7 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Phoenix Mountain",
     "visibility": "public",
     "nativeName": "凤凰山",
+    "parentId": "guangdong",
     "sourceIds": [
       "tea-shading-2022"
     ],

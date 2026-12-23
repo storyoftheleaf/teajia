@@ -4,7 +4,7 @@ slug: anxi
 kind: major_region
 label: Anxi
 native_name: 安溪
-parent: none
+parent: fujian
 visibility: public
 ---
 
