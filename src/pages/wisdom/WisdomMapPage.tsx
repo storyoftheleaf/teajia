@@ -9,12 +9,14 @@
 import React, { useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { CapsTabs } from '../../components/shared/CapsTabs';
 import { useStepParam } from '../../hooks/useStepParam';
 import { TIE_KINDS, WEB_LAYOUT, WEB_PAGES, labelOf, mapHref, pageNode, type TieKind, type WebPage } from '../../wisdom/web';
 import { PAGE, PageHead, SPACE, WisdomSubNav } from './wisdomShared';
 import { TieSample, WebStem, useWebShop } from './WisdomWeb';
 
 const START = 'country:china';
+const VIEWS = [{ id: 'walk', label: 'From here' }, { id: 'whole', label: 'Whole web' }];
 const KEY: TieKind[] = ['sits-in', 'kind-of', 'found-on'];
 const NAMED_KINDS = new Set(['tea_type', 'tea_family', 'major_region']);
 
@@ -108,24 +110,16 @@ const WisdomMapPage: React.FC = () => {
       <div className={SPACE.section}>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <nav aria-label="Where you have walked" className="flex flex-wrap items-center gap-x-2 gap-y-1 font-sans text-ui-13 text-tea-text-sec">
-            {trail.map(id => (
+            {trail.map((id, index) => (
               <React.Fragment key={id}>
-                <Link to={mapHref(id)} className="hover:text-tea-gold transition-colors">{labelOf(id, shop)}</Link>
+                <Link to={mapHref(id)} state={{ trail: trail.slice(0, index) }} className="hover:text-tea-gold transition-colors">{labelOf(id, shop)}</Link>
                 <span aria-hidden>·</span>
               </React.Fragment>
             ))}
             {trail.length > 0 && <span className="text-tea-text">{here}</span>}
           </nav>
-          <div className="flex gap-2">
-            <button type="button" aria-pressed={!whole} onClick={() => setView(null)}
-              className={`tap-target rounded-full border px-3 py-1 font-sans text-ui-13 transition-colors ${!whole ? 'border-tea-gold text-tea-text' : 'border-tea-border text-tea-text-sec hover:text-tea-text'}`}>
-              From here
-            </button>
-            <button type="button" aria-pressed={whole} onClick={() => setView('whole')}
-              className={`tap-target rounded-full border px-3 py-1 font-sans text-ui-13 transition-colors ${whole ? 'border-tea-gold text-tea-text' : 'border-tea-border text-tea-text-sec hover:text-tea-text'}`}>
-              Whole web
-            </button>
-          </div>
+          <CapsTabs ariaLabel="Which view" tabs={VIEWS} active={whole ? 'whole' : 'walk'}
+            onChange={id => setView(id === 'walk' ? null : id)} />
         </div>
 
         <div className="mt-5 rounded-xl border border-tea-border bg-tea-surface p-4 sm:p-8">
