@@ -14,7 +14,7 @@ import { syncNotes } from './notesSync';
 
 /** His own words, spoken or typed: not a tasting's copy, not a supplier's line. */
 export const isHisNote = (note: Note) => !note.deleted && (note.sourceType === 'voice' || note.sourceType === 'manual');
-export const isWaitingNote = (note: Note) => isHisNote(note) && !note.usedAt;
+export const isWaitingNote = (note: Note) => isHisNote(note) && !note.usedAt && !note.practical;
 
 /** A note's day, "22 Dec". */
 export const noteDay = (at: string) => serverStampDate(at)?.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) ?? '';
@@ -47,6 +47,18 @@ export function useWaitingNotes(): ReadonlyMap<string, number> {
   const userId = useAppStore(state => state.activeUserId);
   if (last?.notes !== notes || last.entries !== entries || last.userId !== userId) last = { notes, entries, userId, counts: countWaitingNotes(notes, entries, userId) };
   return last.counts;
+}
+
+/** How many of your own notes wait, on any tea or sample. */
+export const useWaitingNoteCount = (): number => {
+  const userId = useAppStore(state => state.activeUserId);
+  return useNotesStore(state => state.notes.filter(note => isWaitingNote(note) && note.authorId === userId && (note.teaKey || note.compassEntryId)).length);
+};
+
+/** The notes on this device follow what Your words was just told: practical ones stop waiting. */
+export function showNotesPractical(ids: readonly string[], practical: boolean) {
+  const wanted = new Set(ids);
+  useNotesStore.setState(state => ({ notes: state.notes.map(note => wanted.has(note.id) ? { ...note, practical } : note) }));
 }
 
 /** Mark notes used in the writing, or waiting again. */

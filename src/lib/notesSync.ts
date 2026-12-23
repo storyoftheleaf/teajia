@@ -116,6 +116,7 @@ export async function hydrateNotes(): Promise<void> {
       visibility: r.visibility,
       createdAt: r.created_at,
       usedAt: r.used_at ?? undefined,
+      practical: r.practical == null ? undefined : !!r.practical,
       synced: true,
       deleted: false,
     }));

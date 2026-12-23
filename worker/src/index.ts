@@ -1,4 +1,6 @@
 import { keepRecordingOnProduct, setNotesUsed } from './teaNotes';
+import { askYourWords, readYourWords, setHighlights, setPractical, sortNotes } from './yourWords';
+import { parseMarks } from '../../src/lib/wordMarks';
 import { closeWisdomEntryRequests, listingNeedsEntryRefusal, readWisdomEntryRequests, requestRewrite, requestWisdomEntry } from './wisdomEntryRequests';
 import { withVisitorAddress } from './visitorAddress';
 import { PUBLIC_PRODUCT_BASE_SQL, PUBLIC_PRODUCT_DETAIL_STATUS_SQL, PUBLIC_PRODUCT_LINK_SQL } from './publicProductSql';
@@ -20948,6 +20950,7 @@ const handleSyncNotes: Handler = async (request, env) => {
       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
       ON CONFLICT(id) DO UPDATE SET
         used_at = CASE WHEN notes.text = excluded.text THEN notes.used_at END,
+        practical = CASE WHEN notes.text = excluded.text THEN notes.practical END,
         text = excluded.text,
         tea_key = excluded.tea_key,
         visibility = excluded.visibility
@@ -20977,6 +20980,42 @@ const handleSetNotesUsed: Handler = async (request, env) => {
   }
   return json({ changed: await setNotesUsed(env, ctx.accountId, ctx.userId, body.note_ids as string[], body.used) });
 };
+
+/** Your words (worker/src/yourWords.ts): one person's own words on teas, for whoever works the shop's teas. */
+const yourWords = (act: (env: Env, ctx: AccountCtx, body: any) => Promise<Response>, asksReader = false): Handler => async (request, env) => {
+  const ctx = await requireAccount(request, env);
+  if ('error' in ctx) return ctx.error;
+  if (!ctx.bundles.includes('catalog') && !ctx.bundles.includes('stock')) return restError(403, 'Your words needs the catalog or stock permission', 'insufficient_bundle', { required_bundle: 'catalog' });
+  if (asksReader) {
+    if (!env.ANTHROPIC_API_KEY) return restError(503, 'AI provider unavailable', 'provider_unavailable');
+    const limited = await enforceDurableLimit(env.PROVIDER_LIMITER, 'PROVIDER_LIMITER', `${ctx.accountId}:${ctx.userId}:your-words`);
+    if (limited) return limited;
+  }
+  return act(env, ctx, request.method === 'GET' ? null : await request.json().catch(() => null));
+};
+const handleYourWords = yourWords(async (env, { accountId, userId }) => json({ teas: await readYourWords(env, accountId, userId) }));
+const handleHighlightWords = yourWords(async (env, { accountId, userId }, body) => {
+  if (typeof body?.piece !== 'string' || !Array.isArray(body.marks)) return restError(400, 'Choose the words to highlight', 'validation_failed');
+  const marks = await setHighlights(env, accountId, userId, body.piece, parseMarks(body.marks));
+  return marks ? json({ marks }) : restError(404, 'Those words are not here any more', 'words_not_found');
+});
+const handlePracticalNote = yourWords(async (env, { accountId, userId }, body) => {
+  if (typeof body?.note_id !== 'string' || typeof body.practical !== 'boolean') return restError(400, 'Choose the note', 'validation_failed');
+  return await setPractical(env, accountId, userId, body.note_id, body.practical) ? json({ ok: true }) : restError(404, 'Note not found', 'note_not_found');
+});
+const handleSortWords = yourWords(async (env, { accountId, userId }) => {
+  const sorted = await sortNotes(env, accountId, userId);
+  return sorted ? json(sorted) : restError(502, 'Could not sort the notes', 'provider_error');
+}, true);
+const handleAskWords = yourWords(async (env, { accountId, userId }, body) => {
+  const question = typeof body?.question === 'string' ? body.question.trim().slice(0, 2000) : '';
+  const ask = body?.kind === 'ask' && question ? { kind: 'ask' as const, question }
+    : (body?.kind === 'best' || body?.kind === 'write') && typeof body.tea === 'string' ? { kind: body.kind as 'best' | 'write', tea: body.tea as string } : null;
+  if (!ask) return restError(400, 'Ask a question', 'validation_failed');
+  const answer = await askYourWords(env, accountId, userId, ask);
+  if (answer === 'no_words') return restError(404, 'There are no words to read yet', 'words_not_found');
+  return answer ? json(answer) : restError(502, 'Could not read your words just now', 'provider_error');
+}, true);
 
 const handleSyncNoteSessions: Handler = async (request, env) => {
   const ctx = await requireAccount(request, env);
@@ -36328,6 +36367,11 @@ const routes: [string, string, Handler][] = [
   ['GET',  '/api/notes',              handleGetNotes],
   ['POST', '/api/notes/sync',         handleSyncNotes],
   ['POST', '/api/notes/used',         handleSetNotesUsed],
+  ['GET',  '/api/your-words',            handleYourWords],
+  ['PUT',  '/api/your-words/highlights', handleHighlightWords],
+  ['PUT',  '/api/your-words/practical',  handlePracticalNote],
+  ['POST', '/api/your-words/sort',       handleSortWords],
+  ['POST', '/api/your-words/ask',        handleAskWords],
   ['POST', '/api/note-sessions/sync', handleSyncNoteSessions],
 
   // Compass Sharing

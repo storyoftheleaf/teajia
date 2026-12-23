@@ -1,0 +1,6 @@
+/* Words that stay highlighted once selected (HighlightText). The selection wears
+   the highlight's own colour, so nothing changes when it is kept. */
+.highlight-text { white-space: pre-wrap; overflow-wrap: anywhere; -webkit-user-select: text; user-select: text; }
+.highlight-text mark { padding-block: calc(var(--space-1) / 2); color: inherit; background: rgb(var(--tea-gold-rgb) / 0.32); -webkit-box-decoration-break: clone; box-decoration-break: clone; cursor: pointer; }
+.highlight-text ::selection, .highlight-text::selection { color: inherit; background: rgb(var(--tea-gold-rgb) / 0.32); }
+.highlight-text mark:focus-visible { outline: 1px solid var(--tea-gold); outline-offset: 1px; }

@@ -1,6 +1,7 @@
 import { useActivateDrafts } from '../../../hooks/useActivateDrafts';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Button } from '../../../../components/shared/Button';
+import { useWaitingNoteCount } from '../../../../lib/teaNotes';
 import { withParam } from '../helpers';
 import type { Product } from '../../../types';
 
@@ -30,16 +31,17 @@ export function StockDraftsRow({ drafts, ready, triage, onTriage, onActivated }:
   </div>;
 }
 
-/** The lists kept at the end of Stock's filters: Notes (only while a tea holds a
- *  note not used yet) and To write (only while a tea is on the writing list),
- *  each whole, wherever its teas stand, and Drafts. */
-export type StockListView = 'notes' | 'write' | 'drafts';
-export function StockListChips({ open, notes, toWrite, drafts }: { open: StockListView | null; notes: number; toWrite: number; drafts: number }) {
+/** What stands at the end of Stock's filters: Notes, which opens Your words, and
+ *  two lists: To write (only while a tea is on the writing list), whole wherever
+ *  its teas stand, and Drafts. */
+export type StockListView = 'write' | 'drafts';
+export function StockListChips({ open, toWrite, drafts }: { open: StockListView | null; toWrite: number; drafts: number }) {
   const [, setParams] = useSearchParams();
+  const notes = useWaitingNoteCount();
   const chip = (view: StockListView, label: string, count: number) => <Button variant="plain" type="button" className="stock-drafts-chip" aria-pressed={open === view}
     onClick={() => setParams(current => {
       const next = withParam(withParam(current, 'view', open === view ? null : view), 'triage', null);
       return view === 'drafts' ? next : withParam(next, 'place', null);
     })}>{label} <span>{count}</span></Button>;
-  return <>{(notes > 0 || open === 'notes') && chip('notes', 'Notes', notes)}{toWrite > 0 && chip('write', 'To write', toWrite)}{chip('drafts', 'Drafts', drafts)}</>;
+  return <><Link to="/admin/stock/words" className="stock-drafts-chip">Notes {notes > 0 && <span>{notes}</span>}</Link>{toWrite > 0 && chip('write', 'To write', toWrite)}{chip('drafts', 'Drafts', drafts)}</>;
 }
