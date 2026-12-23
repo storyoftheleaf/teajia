@@ -1,0 +1,70 @@
+import type { QueryClient } from '@tanstack/react-query';
+import { SHOP_ORDERS_KEY } from '../../../components/curate/shopOrders';
+import { addTeaToDraftOrder } from '../../../components/curate/orderBuy';
+import { AGENT_KEYS } from '../../../components/curate/AgentInbox';
+import { api } from '../../../lib/api';
+import { LIBRARY_RECEIPTS_KEY } from '../../../lib/libraryPurchaseState';
+import { refreshCommerceQueries } from '../../../lib/refreshCommerce';
+import { useTeaCompassStore } from '../../../lib/teaCompassStore';
+import type { WayPart, WayStep } from './onTheWay';
+
+// What a tap in Stock's On the way tab does. Each one goes through the door the
+// record already has: the order, its receipt line, or the arrival.
+
+/** Everything that reads orders, arrivals, samples or the shelf, once. */
+export async function refreshOnTheWay(client: QueryClient, accountId: string | null): Promise<void> {
+  for (const queryKey of [['purchase-tracking'], ['on-the-way-arrived'], ['curate-samples-only'], ['library-purchase-history'], LIBRARY_RECEIPTS_KEY, SHOP_ORDERS_KEY, AGENT_KEYS.arriving]) {
+    void client.invalidateQueries({ queryKey });
+  }
+  await refreshCommerceQueries(client, accountId);
+}
+
+export interface CameIn { part: WayPart; quantity: number; rest: 'none' | 'coming' }
+
+/** Puts each tea that came on the shelf, one after the other. One that fails is
+ *  said by name and stays on the way; the others are still in. `tap` is the
+ *  same for a retry, so nothing is ever added twice. */
+export async function putInStock(came: readonly CameIn[], tap: string, onProgress: (done: number) => void): Promise<{ done: WayPart[]; failed: { part: WayPart; why: string }[]; sampleGrams: number }> {
+  const done: WayPart[] = [];
+  const failed: { part: WayPart; why: string }[] = [];
+  let sampleGrams = 0;
+  for (const { part, quantity, rest } of came) {
+    try {
+      const result = await api.onTheWay.arrive({ kind: part.kind === 'line' ? 'line' : 'proposal', id: part.id, quantity, rest, covers: part.covers, idempotency_key: `${tap}:${part.id}` });
+      sampleGrams += result.sample_grams_joined;
+      done.push(part);
+      if (part.entryId && rest === 'none') useTeaCompassStore.getState().updateEntry(part.entryId, { status: 'in_stock' });
+    } catch (error) {
+      failed.push({ part, why: error instanceof Error ? error.message : 'It could not be saved. Try again.' });
+    }
+    onProgress(done.length + failed.length);
+  }
+  return { done, failed, sampleGrams };
+}
+
+/** Ordered or shipped. A tea on an order travels in that order's parcel, so the order says it. */
+export async function setWayStep(parts: readonly WayPart[], step: Exclude<WayStep, 'next'>): Promise<void> {
+  const lines = parts.filter(part => part.kind === 'line');
+  for (const orderId of new Set(lines.flatMap(part => part.orderId ?? []))) await api.purchaseOrders.updateStatus(orderId, step);
+  // The receipt says it too when it was marked there, or when no order stands behind it.
+  for (const receiptId of new Set(lines.filter(part => !part.orderId || step === 'ordered').flatMap(part => part.receiptId ?? []))) {
+    await api.inventoryReceipts.updateState(receiptId, step === 'shipped' ? 'in_transit' : 'ordered').catch(error => { if (step === 'shipped') throw error; });
+  }
+  const arrivals = parts.flatMap(part => part.kind === 'arrival' ? [part.id] : part.covers);
+  for (const id of arrivals) await api.onTheWay.setArrival(id, { step: step === 'shipped' ? 'in_transit' : 'ordered' });
+}
+
+/** One parcel's number. A number means it has left. */
+export async function setWayTracking(parts: readonly WayPart[], number: string): Promise<void> {
+  const text = number.trim();
+  for (const orderId of new Set(parts.filter(part => part.kind === 'line' && part.orderId).map(part => part.orderId!))) {
+    await api.purchaseOrders.setTracking(orderId, text);
+    if (text) await api.purchaseOrders.updateStatus(orderId, 'shipped');
+  }
+  for (const part of parts) if (part.kind === 'arrival') await api.onTheWay.setArrival(part.id, { tracking_number: text });
+}
+
+/** Wanted teas join their supplier's draft order, ready for the basket. */
+export function readyTheOrder(parts: readonly WayPart[]): void {
+  for (const part of parts) if (part.kind === 'want' && part.entryId) addTeaToDraftOrder(part.entryId);
+}

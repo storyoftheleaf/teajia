@@ -1,0 +1,223 @@
+import { useCallback, useMemo, useState, type MouseEvent, type ReactNode } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { BottomSheet } from '../../../../components/shared/BottomSheet';
+import { CapsTabs } from '../../../../components/shared/CapsTabs';
+import { CartPanel } from '../../../../components/shared/CartPanel';
+import { PointerMenu } from '../../../../components/shared/PointerMenu';
+import { money } from '../../../../components/shared/BuyingBasket';
+import type { TeaCompassEntry } from '../../../../components/curate/types';
+import { useStepParam } from '../../../../hooks/useStepParam';
+import { api } from '../../../../lib/api';
+import { useLedgerStore } from '../../../../lib/ledgerStore';
+import { noteDay } from '../../../../lib/teaNotes';
+import type { Product } from '../../../types';
+import { withParam } from '../helpers';
+import { CURATE_ROW_PREFIX, curateHoldingAsProduct, isCurateRow, linkedEntryId } from '../sampleRows';
+import type { SampleHolding } from '../phone/PhoneSamplesList';
+import { WAY_STEPS, amountWords, arrivable, readOnTheWay, supplierNote, wayAmounts, wayCostPerGram, wayCosts, waySuppliers, wayStepLabel, type WayRow, type WayStep, type WaySupplier } from '../onTheWay';
+import { readyTheOrder, refreshOnTheWay, setWayStep } from '../onTheWayActions';
+import { WayArrivalList, WayRail, WaySupplierCard, costWords } from './OnTheWayPanel';
+
+// Stock's On the way tab (Adrian, 2026-12-23: "yes" to the pictures in
+// on-the-way/same-table.png). It is Stock's own table: each tea on its way
+// becomes a row like any other, so search, sort, suppliers and cards work as
+// they do everywhere, and only the columns after Type are its own.
+
+/** A Stock row that is on its way. The figures it shows come from `way`, never from the shelf. */
+export type WayProduct = Product & { way?: WayRow; arrivedAt?: string };
+const WAY_ROW_PREFIX = 'way:';
+/** A tea on the way with neither a shelf product nor a Curate record: it only arrives. */
+export const isWayOnlyRow = (id: string) => id.startsWith(WAY_ROW_PREFIX);
+
+export const WAY_COLUMNS = [
+  { key: 'productName', label: 'Product', defaultWidth: 'w-[31%]', alwaysVisible: true },
+  { key: 'photo', label: 'Photo', defaultWidth: 'w-[5%]' },
+  { key: 'type', label: 'Type', defaultWidth: 'w-[11%]' },
+  { key: 'wayOrdered', label: 'Ordered', defaultWidth: 'w-[10%]' },
+  { key: 'wayAmount', label: 'Amount', defaultWidth: 'w-[11%]' },
+  { key: 'wayCost', label: 'Cost', defaultWidth: 'w-[11%]' },
+  { key: 'wayCostPerGram', label: 'Cost/g', defaultWidth: 'w-[8%]' },
+  { key: 'wayStep', label: 'Step', defaultWidth: 'w-[13%]' },
+] as const;
+type Step = WayStep | 'arrived';
+const isStep = (value: string | null): value is Step => WAY_STEPS.some(step => step.value === value);
+
+/** The orders, arrivals and next order, read once and shared by On the way and by Samples' marks. */
+export function useWayRows(accountId: string | null, products: readonly Product[], entries: readonly TeaCompassEntry[], on: boolean) {
+  const tracking = useQuery({ queryKey: ['purchase-tracking', accountId], queryFn: () => api.purchaseOrders.tracking(), enabled: on && !!accountId, staleTime: 15_000 });
+  const transactions = useLedgerStore(state => state.transactions);
+  const rows = useMemo(() => {
+    if (!on || !tracking.data) return [];
+    const byId = new Map(products.map(product => [product.id, product]));
+    return readOnTheWay({ tracking: tracking.data.rows, transactions, entries, shelf: id => { const product = byId.get(id); return product && { type: product.type, entryId: linkedEntryId(product, entries) }; } });
+  }, [on, tracking.data, transactions, products, entries]);
+  return { rows, tracking };
+}
+
+/** "on the way, 1,400 g" beside a sample whose order is still coming; "sample here" beside a tea on the way that he already holds. */
+export function wayMark(row: WayRow | undefined): string | undefined {
+  if (!row || row.step === 'next') return undefined;
+  const amount = amountWords(arrivable(row.parts));
+  return `on the way${amount ? `, ${amount}` : ''}`;
+}
+const sampleHere = (holding: SampleHolding | undefined, live: TeaCompassEntry | undefined) => {
+  const state = live?.sampleState ?? holding?.entry.sample_state;
+  return (state === 'received' || state === 'tasted') && holding?.sample_grams !== 0;
+};
+
+function rowProduct(row: WayRow, shelf: ReadonlyMap<string, Product>, holdings: ReadonlyMap<string, SampleHolding>, entries: ReadonlyMap<string, TeaCompassEntry>): WayProduct {
+  const held = row.productId ? shelf.get(row.productId) : undefined;
+  const holding = row.entryId ? holdings.get(row.entryId) : undefined;
+  const live = row.entryId ? entries.get(row.entryId) : undefined;
+  const base = held ?? (holding ? curateHoldingAsProduct(holding, live ?? null)
+    : live ? curateHoldingAsProduct({ entry: { id: live.id }, stock_grams: 0, sample_grams: null, samples: [] } as unknown as SampleHolding, live)
+      : { id: `${WAY_ROW_PREFIX}${row.id}`, productName: row.name, givenName: '', year: '', form: '', originRegion: '', originCountry: '', status: 'Draft', lowStockThreshold: 0, costPerGramUSD: 0, pricePerGramUSD: 0 } as unknown as Product);
+  const { grams, pieces } = wayAmounts(row.parts);
+  return { ...base, type: (base.type || row.type) as Product['type'], vendor: row.vendorName === 'Unknown' ? base.vendor : row.vendorName, vendorId: row.vendorId ?? base.vendorId, stockGrams: grams, quantityUnits: pieces || undefined, way: row } as WayProduct;
+}
+
+export interface OnTheWay {
+  /** The rows for Stock's table, already narrowed to the chosen step. */
+  products: WayProduct[];
+  /** The caps row under the tabs. */
+  bar: ReactNode;
+  cell: (colKey: string, product: Product) => { content: ReactNode; number?: boolean } | undefined;
+  mark: (product: Product) => string | undefined;
+  /** The head of a supplier's box: how much is coming, what it costs, and its one next step. */
+  head: (label: string) => { summary: string[]; action: ReactNode } | null;
+  /** The supplier's few words and amount in the side bar. */
+  line: (label: string) => { note: string; amount: string } | null;
+  openSupplier: (label: string) => void;
+  /** One tea arrived: from its row, or dropped on the Tea chest tab. */
+  arrived: (productId: string) => void;
+  /** The side bar while a supplier or an arrival is open; null leaves it to the suppliers. */
+  rail: ReactNode;
+  /** The basket, the step menu, and on a phone the same panel as a sheet. */
+  over: ReactNode;
+  loading: boolean; failed: boolean; retry: () => void;
+}
+
+export function useOnTheWay({ on, accountId, products, entries, holdings, teaware, phone, onOpenTea, say }: {
+  on: boolean; accountId: string | null; products: readonly Product[]; entries: readonly TeaCompassEntry[]; holdings: readonly SampleHolding[] | undefined;
+  teaware: boolean; phone: boolean; onOpenTea: (product: Product) => void; say: (message: string, type: 'success' | 'error' | 'info') => void;
+}): OnTheWay {
+  const client = useQueryClient();
+  const [params, setParams] = useSearchParams();
+  const raw = params.get('step');
+  const step = on && isStep(raw) ? raw : null;
+  // What is open beside the list is a step: seller:<name>, came:<name> or tea:<row id>.
+  const [open, setOpen] = useStepParam('way');
+  const { rows: everyRow, tracking } = useWayRows(accountId, products, entries, on);
+  const lately = useQuery({ queryKey: ['on-the-way-arrived', accountId], queryFn: () => api.onTheWay.arrived(), enabled: on && !!accountId, staleTime: 30_000 });
+  const [basket, setBasket] = useState(false);
+  const [menu, setMenu] = useState<{ x: number; y: number; row: WayRow } | null>(null);
+  const rows = useMemo(() => everyRow.filter(row => (row.type === 'Teaware' || row.parts.every(part => part.unit === 'unit')) === teaware), [everyRow, teaware]);
+  const held = useMemo(() => new Map((holdings ?? []).map(holding => [String(holding.entry.id), holding])), [holdings]);
+  const known = useMemo(() => new Map(entries.map(entry => [entry.id, entry])), [entries]);
+  const sampleGrams = useMemo(() => new Map([...held].map(([id, holding]) => [id, sampleHere(holding, known.get(id)) ? holding.sample_grams : null])), [held, known]);
+  const shelf = useMemo(() => new Map(products.map(product => [product.id, product])), [products]);
+  const coming = useMemo(() => rows.map(row => rowProduct(row, shelf, held, known)), [rows, shelf, held, known]);
+  const arrivedProducts = useMemo(() => (lately.data?.arrived ?? []).flatMap(line => {
+    const product = shelf.get(line.product_id);
+    return product && (product.type === 'Teaware') === teaware ? [{ ...product, ...(teaware ? { quantityUnits: line.quantity } : { stockGrams: line.quantity }), arrivedAt: line.arrived_at } as WayProduct] : [];
+  }), [lately.data, shelf, teaware]);
+  const shown = step === 'arrived' ? arrivedProducts : step ? coming.filter(product => product.way!.step === step) : coming;
+  const suppliers = useMemo(() => waySuppliers(rows), [rows]);
+  const supplierOf = useCallback((label: string): WaySupplier | undefined => suppliers.find(group => group.label === label || group.key === label), [suppliers]);
+
+  const cell = useCallback<OnTheWay['cell']>((colKey, product) => {
+    const { way, arrivedAt } = product as WayProduct;
+    if (!colKey.startsWith('way')) return undefined;
+    if (!way) {
+      if (colKey === 'wayAmount') return { number: true, content: <span className="text-tea-text">{Number(product.type === 'Teaware' ? product.quantityUnits : product.stockGrams).toLocaleString('en-US')}</span> };
+      if (colKey === 'wayStep') return { content: <span className="block truncate">{arrivedAt ? `Arrived ${noteDay(arrivedAt)}` : 'Arrived'}</span> };
+      return { content: null };
+    }
+    const add = <span className="text-tea-text-dim">add</span>;
+    if (colKey === 'wayOrdered') { const days = [...new Set(way.parts.flatMap(part => part.orderedAt ? [noteDay(part.orderedAt)] : []))]; return { content: <span className="block truncate" title={days.join(', ')}>{days.join(', ')}</span> }; }
+    if (colKey === 'wayAmount') { const { grams, pieces } = wayAmounts(way.parts); return { number: true, content: grams || pieces ? <span className="text-tea-text">{grams && pieces ? amountWords(way.parts) : Number((grams || pieces).toFixed(1)).toLocaleString('en-US')}</span> : add }; }
+    if (colKey === 'wayCost') { const cost = costWords(way.parts); return { number: true, content: cost ? <span className="text-tea-text">{cost}</span> : wayCosts(way.parts).missing ? (way.step === 'next' ? null : add) : <span className="text-tea-text">0</span> }; }
+    if (colKey === 'wayCostPerGram') { const each = wayCostPerGram(way); return { number: true, content: each === null ? null : each.toFixed(2) }; }
+    return { content: <button type="button" className="tap-target max-w-full truncate text-left text-tea-text-sec hover:text-tea-text" aria-haspopup="menu" aria-label={`${wayStepLabel(way.step)}: change where ${way.name} is`}
+      onClick={(event: MouseEvent) => { event.stopPropagation(); setMenu({ x: event.clientX, y: event.clientY, row: way }); }}>{wayStepLabel(way.step)}</button> };
+  }, []);
+
+  const mark = useCallback((product: Product) => {
+    const way = (product as WayProduct).way;
+    if (!way?.entryId || !sampleHere(held.get(way.entryId), known.get(way.entryId))) return undefined;
+    const grams = sampleGrams.get(way.entryId);
+    return grams ? `sample here, ${grams} g` : 'sample here';
+  }, [held, known, sampleGrams]);
+
+  const placeOrder = (group: WaySupplier) => { readyTheOrder(group.rows.flatMap(row => row.parts)); setBasket(true); };
+  const head: OnTheWay['head'] = label => {
+    const group = step === 'arrived' ? undefined : supplierOf(label);
+    if (!group) return null;
+    const parts = group.rows.flatMap(row => row.parts);
+    const next = group.rows.some(row => row.step === 'next');
+    const placed = arrivable(parts).length > 0;
+    // One action on the head: an order waiting to be placed comes first, as nothing can arrive before it.
+    const act = next && !(step && step !== 'next') ? { label: 'Place the order', run: () => placeOrder(group) } : placed ? { label: 'It arrived', run: () => setOpen(`came:${group.key}`) } : null;
+    return { summary: [amountWords(parts), costWords(parts)].filter(Boolean),
+      action: act && <button type="button" className="tap-target whitespace-nowrap px-2 text-ui-13 text-tea-gold-lt" onClick={event => { event.stopPropagation(); act.run(); }}>{act.label}</button> };
+  };
+  const line: OnTheWay['line'] = label => {
+    const group = step === 'arrived' ? undefined : supplierOf(label);
+    if (!group) return null;
+    const parts = group.rows.flatMap(row => row.parts);
+    return { note: supplierNote(group, noteDay), amount: amountWords(parts) };
+  };
+
+  const counts = (value: Step) => rows.filter(row => row.step === value).length;
+  const choose = (next: Step | null) => setParams(current => withParam(current, 'step', next), { replace: true }); // history: refine
+  const bar = on ? <CapsTabs<Step | 'all'> ariaLabel="On the way steps" active={step ?? 'all'} onChange={id => choose(id === 'all' || id === step ? null : id)}
+    tabs={[{ id: 'all', label: 'All' }, ...WAY_STEPS.map(option => ({ id: option.value, label: option.label, count: option.value === 'arrived' ? undefined : counts(option.value) }))]} /> : null;
+
+  const move = async (row: WayRow, to: 'ordered' | 'shipped') => {
+    try { await setWayStep(arrivable(row.parts), to); await refreshOnTheWay(client, accountId); }
+    catch (error) { say(error instanceof Error ? error.message : 'It could not be saved. Try again.', 'error'); }
+  };
+  const documentsOf = (group: WaySupplier) => {
+    const receipts = new Set(group.rows.flatMap(row => row.parts).flatMap(part => part.receiptId ?? []));
+    const found = (tracking.data?.rows ?? []).flatMap(row => row.source_document && row.receipt && receipts.has(row.receipt.id) ? [row.source_document] : []);
+    return [...new Map(found.map(document => [document.import_id, document])).values()];
+  };
+
+  const at = open.indexOf(':');
+  const kind = open.slice(0, at), id = open.slice(at + 1);
+  const group = on && (kind === 'seller' || kind === 'came') ? supplierOf(id) : undefined;
+  const one = on && kind === 'tea' ? rows.find(row => row.id === id) : undefined;
+  const close = () => setOpen(null);
+  // Arriving from the supplier's card goes back to it; the list keeps its rows until it is left.
+  const [held_, setHeld] = useState<{ open: string; rows: WayRow[]; title: string } | null>(null);
+  const arriving = on && (kind === 'came' || kind === 'tea');
+  const subject = kind === 'came' ? group && { open, rows: group.rows, title: group.label } : one && { open, rows: [one], title: one.name };
+  if (arriving && subject && held_?.open !== open) setHeld(subject);
+  const list = arriving ? (held_?.open === open ? held_ : subject) : undefined;
+  const openRow = (row: WayRow) => { const product = coming.find(candidate => candidate.way === row); if (product && !isWayOnlyRow(product.id)) onOpenTea(product); else setOpen(`tea:${row.id}`); };
+  const body = list ? <><h2 className="stock-tea-rail-name">{list.title}</h2><p className="mb-1 mt-1 text-ui-13 text-tea-text-sec">What came?</p>
+      <WayArrivalList key={open} rows={list.rows} sampleGrams={sampleGrams} onDone={close} say={say} /></>
+    : group ? <WaySupplierCard key={group.key} group={group} documents={documentsOf(group)} onArrived={() => setOpen(`came:${group.key}`)} onOrder={() => placeOrder(group)} onOpen={openRow} say={say} /> : null;
+  const position = group ? suppliers.indexOf(group) : -1;
+  const rail = body && !phone ? <WayRail back="Suppliers" onClose={close} {...(kind === 'seller' ? { onStep: (by: number) => { const next = suppliers[position + by]; if (next) setOpen(`seller:${next.key}`); }, first: position <= 0, last: position === suppliers.length - 1 } : {})}>{body}</WayRail> : null;
+
+  return {
+    products: shown, bar, cell, mark, head, line, rail,
+    openSupplier: label => { const found = supplierOf(label); if (found) setOpen(`seller:${found.key}`); },
+    arrived: productId => { const row = coming.find(product => product.id === productId)?.way; if (row && arrivable(row.parts).length) setOpen(`tea:${row.id}`); else if (row) say('Place the order first, then it can arrive.', 'info'); },
+    over: on ? <>
+      {phone ? <BottomSheet open={!!body} onOpenChange={value => { if (!value) close(); }} title={list ? 'It arrived' : 'On the way'} large><div className="px-4 pb-nav-gap">{body}</div></BottomSheet> : null}
+      {basket ? <CartPanel mode="buying" isOpen onClose={() => setBasket(false)} /> : null}
+      {menu ? <PointerMenu at={menu} label={menu.row.name} testId="way-step-menu" onClose={() => setMenu(null)} items={menu.row.step === 'next'
+        ? [{ label: 'Place the order', run: () => { const found = supplierOf(menu.row.vendorName); if (found) placeOrder(found); } }]
+        : [...(menu.row.step === 'shipped' ? [{ label: 'Ordered', run: () => { void move(menu.row, 'ordered'); } }] : [{ label: 'Shipped', run: () => { void move(menu.row, 'shipped'); } }]),
+          { label: 'Arrived', run: () => setOpen(`tea:${menu.row.id}`) }]} /> : null}
+    </> : null,
+    loading: on && tracking.isPending, failed: on && tracking.isError, retry: () => { void tracking.refetch(); },
+  };
+}
+
+/** What a click on a row opens: a tea with no record of its own opens its arrival. */
+export const opensAsArrival = (product: Product) => isWayOnlyRow(product.id) && !isCurateRow(product.id);
+export { CURATE_ROW_PREFIX };

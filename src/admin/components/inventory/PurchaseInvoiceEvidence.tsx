@@ -25,14 +25,14 @@ function InvoiceFile({ source }: { source: CurateImportSource }) {
 }
 
 /** Read source evidence without opening the mutable intake workspace. */
-export function PurchaseInvoiceEvidence({ importId, title }: { importId: string; title: string | null }) {
+export function PurchaseInvoiceEvidence({ importId, title, look }: { importId: string; title: string | null; /** Drawn as a named square, as the side bar's other actions are. */ look?: 'square' }) {
   const accountId = useAppStore(state => state.activeAccountId);
   const [open, setOpen] = useState(false);
   const { data, isPending, isError, refetch } = useQuery({
     queryKey: ['purchase-invoice-evidence', accountId, importId],
     queryFn: () => api.curateImports.get(importId), enabled: open, staleTime: 60_000,
   });
-  return <><button type="button" className="tap-target" aria-label="Invoice" onClick={() => setOpen(true)}><FileText size={17} aria-hidden="true" /></button><TrackingTask open={open} onClose={() => setOpen(false)} title={title || "Source invoice"}>
+  return <><button type="button" className={look === 'square' ? 'stock-tea-rail-act' : 'tap-target'} aria-label="Invoice" onClick={() => setOpen(true)}><FileText size={17} aria-hidden="true" />{look === 'square' && <span>Invoice</span>}</button><TrackingTask open={open} onClose={() => setOpen(false)} title={title || "Source invoice"}>
     {open && <div className="purchase-tracking-history-content">
       <p>{data?.batch.title || title || 'Source invoice'}</p>
       {isPending && <p role="status">Loading source…</p>}

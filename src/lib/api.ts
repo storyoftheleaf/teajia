@@ -2371,6 +2371,16 @@ export const api = {
       }),
   },
 
+  /** Stock's On the way tab (worker/src/onTheWay.ts). The caller refreshes the shelf once, after its last tea. */
+  onTheWay: {
+    arrive: (body: { kind: 'line' | 'proposal'; id: string; quantity: number; rest: 'none' | 'coming'; covers: string[]; idempotency_key: string }): Promise<{ product_id: string; quantity: number; sample_grams_joined: number }> =>
+      authedFetch(`${API_URL}/api/on-the-way/arrive`, { method: 'POST', body: JSON.stringify(body), retryTimeouts: true }),
+    arrived: (): Promise<{ arrived: Array<{ product_id: string; quantity: number; arrived_at: string }> }> => authedFetch(`${API_URL}/api/on-the-way/arrived`),
+    /** Ordered or shipped, or the parcel's number, for a tea noted in Curate. */
+    setArrival: (id: string, body: { step?: 'ordered' | 'in_transit'; tracking_number?: string }): Promise<{ id: string }> =>
+      authedFetch(`${API_URL}/api/on-the-way/arrivals/${encodeURIComponent(id)}/step`, { method: 'PUT', body: JSON.stringify(body) }),
+  },
+
   /** How bought tea travels home (Settings). The buying basket estimates freight from these. */
   shippingRoutes: {
     list: async (): Promise<ShippingRoute[]> => authedFetch(`${API_URL}/api/shipping-routes`),

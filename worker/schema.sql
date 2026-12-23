@@ -999,6 +999,8 @@ CREATE TABLE IF NOT EXISTS curate_receipt_proposals (
     -- Ordered, on the way, or already here (migration 0044). NULL means nobody
     -- said; the order rows written before the column existed are honestly NULL.
     acquisition_state TEXT CHECK (acquisition_state IS NULL OR acquisition_state IN ('ordered', 'in_transit', 'received')),
+    -- The parcel's number, for a tea bought outside an order (migration 0201).
+    tracking_number TEXT,
     status TEXT NOT NULL DEFAULT 'pending' CHECK (status IN ('pending', 'accepted', 'rejected')),
     idempotency_key TEXT NOT NULL,
     ledger_id TEXT REFERENCES stock_ledger(id) ON DELETE SET NULL,
