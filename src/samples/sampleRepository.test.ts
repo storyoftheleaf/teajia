@@ -46,6 +46,23 @@ describe('sample repository', () => {
     expect(remote.samples.update.mock.calls.slice(1).map(([, write]) => write)).toEqual([{ grams: 0 }, { grams: 8.25 }]);
   });
 
+  it.each([{ invitations: [] as string[] }, { invitations: ['panel-a'] }])('sends an empty list only to clear existing invitations $invitations', async ({ invitations }) => {
+    const set = { ...remoteSet, panel_account_ids: invitations };
+    const remote = {
+      sampleSets: { list: vi.fn(async () => ({ sets: [set] })), update: vi.fn().mockResolvedValue(set), create: vi.fn(), remove: vi.fn() },
+      samples: { list: vi.fn(async () => ({ samples: [] })), update: vi.fn(), create: vi.fn(), remove: vi.fn() },
+    };
+    const repository = createSampleRepository({ remote, isReady: () => true });
+    useSampleStore.getState().switchAccount('acct-a');
+    await repository.hydrate('acct-a');
+    useSampleStore.getState().updateSampleSet(set.id, { name: 'Renamed', panelAccountIds: [] });
+    await repository.sync('acct-a');
+    const [, write] = remote.sampleSets.update.mock.calls[0];
+    expect(write.name).toBe('Renamed');
+    if (invitations.length) expect(write.panel_account_ids).toEqual([]);
+    else expect(write).not.toHaveProperty('panel_account_ids');
+  });
+
   it('preserves the Library measurement when importing portions without inventing a weight', () => {
     const store = useSampleStore.getState();
     store.switchAccount('acct-a');

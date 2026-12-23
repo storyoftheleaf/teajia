@@ -2,6 +2,7 @@ import { captureCurateSampleGuards, type CurateRecordedChange, type CurateGuard 
 /** Statement builders: callers batch these with the originating Curate/sample write. */
 export type CompassSampleState = 'requested' | 'received' | 'tasted';
 const SAMPLE_STATES = new Set(['requested', 'received', 'untasted', 'tasted', 'favorite', 'ordering', 'ordered', 'passed']);
+const QUICK_ADD_BATCHES = new Set(['customer-gifted', 'event', 'panel']);
 export function compassStateForSample(status: string): CompassSampleState {
   if (!SAMPLE_STATES.has(status)) throw new Error('Invalid sample status');
   return status === 'requested' ? 'requested' : status === 'received' || status === 'untasted' ? 'received' : 'tasted';
@@ -34,21 +35,45 @@ export async function prepareCompassSampleWrite(
   if (vendorId && scope.pendingVendorId !== vendorId && !await db.prepare('SELECT id FROM customers WHERE id = ? AND account_id = ?').bind(vendorId, accountId).first()) throw new Error('Sample vendor is outside this account');
   const productId = entry.draft_product_id || null;
   if (productId && !await db.prepare('SELECT id FROM products WHERE id = ? AND account_id = ?').bind(productId, accountId).first()) throw new Error('Sample product is outside this account');
-  let sample: Record<string, any> | null = null;
+  // Quick Add names the batch on the first Library sync. The weight POST and
+  // subsequent edits can omit it, so follow only the tea's saved link then.
+  const selectedId = input.preferredSetId ?? stored?.sample_set_id;
+  const selected = selectedId
+    ? await db.prepare('SELECT * FROM tea_sample_sets WHERE id = ?').bind(selectedId).first<Record<string, any>>()
+    : null;
+  const operational = QUICK_ADD_BATCHES.has(selected?.purpose);
+  let set: Record<string, any> | null = null;
+  if (input.preferredSetId || operational) {
+    if (!selected || selected.account_id !== accountId || selected.archived || selected.source_id !== vendorId ||
+        (!operational && selected.purpose !== 'sourcing')) throw new Error('Sample set is not open for this account/vendor');
+    set = selected;
+  }
   if (input.preferredSampleId) {
     const preferred = await db.prepare('SELECT * FROM tea_samples WHERE id = ?').bind(input.preferredSampleId).first<Record<string, any>>();
-    if (preferred && (preferred.account_id !== accountId || preferred.compass_entry_id !== input.entryId)) throw new Error('Sample link is outside this Curate tea');
+    if (preferred && (preferred.account_id !== accountId || preferred.compass_entry_id !== input.entryId ||
+        (operational && (preferred.set_id !== selectedId || preferred.archived_at)))) throw new Error('Sample link is outside this Curate tea');
   }
-  sample = await db.prepare(`SELECT s.* FROM tea_samples s JOIN tea_sample_sets ss ON ss.id = s.set_id AND ss.account_id = s.account_id
-    WHERE s.account_id = ? AND s.compass_entry_id = ? AND s.archived_at IS NULL AND ss.archived = 0 AND ss.purpose = 'sourcing' ORDER BY s.created_at, s.id LIMIT 1`).bind(accountId, input.entryId).first<Record<string, any>>();
-  let set: Record<string, any> | null = null;
-  if (input.preferredSetId) {
-    set = await db.prepare('SELECT * FROM tea_sample_sets WHERE id = ?').bind(input.preferredSetId).first<Record<string, any>>();
-    if (!set || set.account_id !== accountId || set.archived || set.purpose !== 'sourcing' || set.source_id !== vendorId) throw new Error('Sample set is not an open sourcing set for this account/vendor');
-  }
-  if (sample && !set) {
-    const existingSet = await db.prepare('SELECT * FROM tea_sample_sets WHERE id = ? AND account_id = ?').bind(sample.set_id, accountId).first<Record<string, any>>();
-    if (existingSet?.source_id === vendorId) set = existingSet;
+  let sample: Record<string, any> | null = null;
+  if (operational) {
+    // Never repurpose a sourcing portion or create a second portion on edit.
+    const { results } = await db.prepare(`SELECT * FROM tea_samples WHERE account_id = ? AND compass_entry_id = ?
+      AND set_id = ? AND archived_at IS NULL LIMIT 2`).bind(accountId, input.entryId, selectedId).all<Record<string, any>>();
+    if (stored) {
+      if (stored.sample_set_id !== selectedId || results.length !== 1 || results[0].user_id !== userId || results[0].source_id !== vendorId) {
+        throw new Error('Sample set has no unique matching portion for this tea');
+      }
+      sample = results[0];
+    } else if (state !== 'received' || results.length) {
+      throw new Error('This sample set requires a new received tea');
+    }
+  } else {
+    sample = await db.prepare(`SELECT s.* FROM tea_samples s JOIN tea_sample_sets ss ON ss.id = s.set_id AND ss.account_id = s.account_id
+      WHERE s.account_id = ? AND s.compass_entry_id = ? AND s.archived_at IS NULL AND ss.archived = 0 AND ss.purpose = 'sourcing' ORDER BY s.created_at, s.id LIMIT 1`).bind(accountId, input.entryId).first<Record<string, any>>();
+    if (sample && !set) {
+      const existingSet = selected?.id === sample.set_id ? selected
+        : await db.prepare('SELECT * FROM tea_sample_sets WHERE id = ? AND account_id = ?').bind(sample.set_id, accountId).first<Record<string, any>>();
+      if (existingSet?.source_id === vendorId) set = existingSet;
+    }
   }
   if (!set && vendorId) set = await db.prepare("SELECT * FROM tea_sample_sets WHERE account_id = ? AND source_id = ? AND purpose = 'sourcing' AND archived = 0 ORDER BY created_at, id LIMIT 1").bind(accountId, vendorId).first<Record<string, any>>();
   const group = vendorId ?? `entry:${input.entryId}`;
@@ -69,12 +94,13 @@ export async function prepareCompassSampleWrite(
   // A pre-existing collision must fail before any entry/link mutation is queued.
   const candidateSet = await db.prepare('SELECT * FROM tea_sample_sets WHERE id = ?')
     .bind(setId).first<Record<string, any>>();
-  if (candidateSet && (candidateSet.account_id !== accountId || candidateSet.source_id !== vendorId || candidateSet.purpose !== 'sourcing' || candidateSet.archived)) {
+  if (candidateSet && (candidateSet.account_id !== accountId || candidateSet.source_id !== vendorId || candidateSet.purpose !== (operational ? selected?.purpose : 'sourcing') || candidateSet.archived)) {
     throw new Error('Generated sample set identity conflicts with this account/vendor');
   }
   const candidateSample = await db.prepare('SELECT * FROM tea_samples WHERE id = ?')
     .bind(sampleId).first<Record<string, any>>();
-  if (candidateSample && (candidateSample.account_id !== accountId || candidateSample.compass_entry_id !== input.entryId || candidateSample.archived_at)) {
+  if (candidateSample && (candidateSample.account_id !== accountId || candidateSample.compass_entry_id !== input.entryId || candidateSample.archived_at ||
+      (operational && (!sample || candidateSample.set_id !== setId)))) {
     throw new Error('Generated sample identity conflicts with this account/Curate tea');
   }
   const now=new Date().toISOString();

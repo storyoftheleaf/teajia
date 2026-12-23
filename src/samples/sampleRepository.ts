@@ -260,10 +260,15 @@ export function createSampleRepository(options: {
       const members = snapshot.samples.filter((sample) => sample.setId === sampleSet.id);
       if (!neededSets.has(sampleSet.id) && !remoteSetsById.has(sampleSet.id)
         && members.length > 0 && members.every(sample => sample.compassEntryId)) continue;
-      const persisted = sampleSet.accountId === accountId || remoteSetsById.has(sampleSet.id);
-      const row = persisted && remoteSetsById.has(sampleSet.id)
-        ? await remote.sampleSets.update(sampleSet.id, sampleSetUpdatesToApi(sampleSet), BACKGROUND_REQUEST)
-        : await remote.sampleSets.create(sampleSetToApi(sampleSet), BACKGROUND_REQUEST);
+      const saved = remoteSetsById.get(sampleSet.id);
+      const write = saved ? sampleSetUpdatesToApi(sampleSet) : sampleSetToApi(sampleSet);
+      // Older databases return an empty panel list even without the optional
+      // column. An ordinary edit must not try to write it. Explicitly clearing
+      // an existing invitation list still sends the empty array.
+      if (!saved?.panel_account_ids?.length && !write.panel_account_ids?.length) delete write.panel_account_ids;
+      const row = saved
+        ? await remote.sampleSets.update(sampleSet.id, write, BACKGROUND_REQUEST)
+        : await remote.sampleSets.create(write, BACKGROUND_REQUEST);
       wroteRemote = true;
       remoteSetsById.set(row.id, row);
       if (!stillCurrent()) return { status: 'stale' };

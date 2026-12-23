@@ -20019,10 +20019,10 @@ async function validateCompassContext(env: Env, accountId: string, values: Parti
   return sampleSet ? null : json({ error: 'Sample set not found' }, 404);
 }
 
-async function compassSampleStatements(env: Env, accountId: string, userId: string, entry: Record<string, any>, tastingChanged = false) {
+async function compassSampleStatements(env: Env, accountId: string, userId: string, entry: Record<string, any>, tastingChanged = false, preferredSetId?: string) {
   if (!entry.sample_state) return [];
   return (await prepareCompassSampleWrite(env.DB, { accountId, userId }, entry, {
-    entryId: entry.id, state: tastingChanged && tastingHasTerms(tastingForShop(entry.tasting)) ? 'tasted' : entry.sample_state,
+    entryId: entry.id, state: tastingChanged && tastingHasTerms(tastingForShop(entry.tasting)) ? 'tasted' : entry.sample_state, preferredSetId,
   })).statements;
 }
 
@@ -21138,7 +21138,11 @@ const handleSyncCompassEntries: Handler = async (request, env, _params, execCtx)
         const updates = present.filter(column => column !== 'created_at').map(column => column === 'audio_clips' ? `audio_clips = ${mergeRecordingClipsSql('excluded.audio_clips', 'tea_compass_entries.audio_clips')}` : `${column} = excluded.${column}`);
         stmts.push(env.DB.prepare(`INSERT INTO tea_compass_entries (${columns.join(', ')}) VALUES (${columns.map(() => '?').join(', ')}) ON CONFLICT(id) DO UPDATE SET ${(updates.length ? updates : ['id = excluded.id']).join(', ')} WHERE tea_compass_entries.user_id = excluded.user_id AND tea_compass_entries.account_id = excluded.account_id`)
           .bind(entry.id, entryOwner, accountId, ...present.map(column => decoded.values[column])));
-        stmts.push(...await compassSampleStatements(env, accountId, entryOwner, after, decoded.values.tasting !== undefined));
+        // Gather staff can add a new tea directly to a batch. Leave existing
+        // tea assignments and all other roles on the normal supplier path.
+        const batch = !owner && ctx.bundles.includes('gather') && decoded.values.sample_state === 'received'
+          && typeof decoded.values.sample_set_id === 'string' ? decoded.values.sample_set_id : undefined;
+        stmts.push(...await compassSampleStatements(env, accountId, entryOwner, after, decoded.values.tasting !== undefined, batch));
       }
     } catch (error) { return json({ error: (error as Error).message }, 400); }
   }
@@ -23930,10 +23934,9 @@ const handleCreateSampleSet: Handler = async (request, env) => {
   delete body.account_id;
   const id = body.id || crypto.randomUUID();
 
-  const cols = ['name', 'source_id', 'source_name', 'purpose', 'notes', 'shared_with', 'panel_account_ids', 'archived', 'user_id'];
+  const cols = ['name', 'source_id', 'source_name', 'purpose', 'notes', 'shared_with', 'panel_account_ids', 'archived'];
   const present = cols.filter(c => body[c] !== undefined);
-  const allCols = ['id', 'account_id', ...present];
-  if (!present.includes('user_id')) allCols.push('user_id');
+  const allCols = ['id', 'account_id', ...present, 'user_id'];
 
   const placeholders = allCols.map(() => '?').join(', ');
   const colNames = allCols.join(', ');
@@ -23947,19 +23950,24 @@ const handleCreateSampleSet: Handler = async (request, env) => {
     if (c === 'archived') val = val ? 1 : 0;
     values.push(val);
   }
-  if (!present.includes('user_id')) values.push(userId);
+  values.push(userId);
 
-  await env.DB.prepare(
-    `INSERT INTO tea_sample_sets (${colNames}) VALUES (${placeholders})`
+  // A connection can drop after the insert. Replay the acknowledgement only
+  // for the same shop, authenticated author and values. Never replace a batch.
+  const insert = await env.DB.prepare(
+    `INSERT INTO tea_sample_sets (${colNames}) VALUES (${placeholders}) ON CONFLICT(id) DO NOTHING`
   ).bind(...values).run();
+  const created = await env.DB.prepare(
+    'SELECT * FROM tea_sample_sets WHERE id = ? AND account_id = ?'
+  ).bind(id, accountId).first<Record<string, unknown>>();
+  if (!created || (insert.meta?.changes === 0 && !allCols.every((key, i) => created[key] === values[i]))) {
+    return json({ error: 'This batch could not be confirmed. Refresh Samples before retrying.' }, 409);
+  }
+  if (insert.meta?.changes === 0) return json(parseSampleSetRow(created), 200);
 
   const userEmail = getUserEmail(request);
   await buildActivityLog(env, 'sample_set_created', `Sample set ${body.name || id} created`, userEmail, 'sample_set', id, accountId).run();
-
-  const created = await env.DB.prepare(
-    'SELECT * FROM tea_sample_sets WHERE id = ? AND account_id = ?'
-  ).bind(id, accountId).first();
-  return json(parseSampleSetRow(created as Record<string, any>), 201);
+  return json(parseSampleSetRow(created), 201);
 };
 
 // Admin: PUT /api/admin/sample-sets/:id
