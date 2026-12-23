@@ -4,6 +4,7 @@ import { Icons } from '../Icons';
 import { teaStyleWord } from '../../../shared/teaStyle';
 import { TeaSaveTile, type TeaPhotoLook } from './TeaSaveTile';
 import { shopLeafPhoto } from '../../lib/photoPlaces';
+import { TEA_TYPE_HAN } from '../../lib/teaTypeHan';
 import { smallShopPhoto } from '../../lib/smallShopPhoto';
 import { getTeaLedgerTones } from '../../designTokens';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
@@ -143,18 +144,6 @@ const TYPE_NOTES: Record<string, string> = {
   Herbal: 'No tea leaf, brewed the same way',
 };
 
-/** Each type's Chinese name, in the brush hand beside its heading (Adrian, 2026-12-23). */
-const TYPE_HAN: Record<string, string> = {
-  Green: '绿茶',
-  Yellow: '黄茶',
-  White: '白茶',
-  Oolong: '乌龙',
-  Red: '红茶',
-  Dark: '黑茶',
-  Sheng: '生普',
-  Shou: '熟普',
-};
-
 /**
  * The shop list's type heading. It stays under the shop bar while its teas
  * pass (Adrian, 2026-12-23), and takes a solid ground only while it does, so
@@ -182,7 +171,7 @@ function ShopTypeHead({ type, count }: { type: string; count: number }) {
       <div ref={head} data-held={held || undefined} className="tea-ledger-head flex items-baseline justify-between gap-4">
         <div className="tea-ledger-head-words flex min-w-0 items-baseline gap-3">
           <h2 className="font-display text-ui-26 font-normal tracking-[0.02em] text-tea-text">{type}</h2>
-          {TYPE_HAN[type] && <span className="tea-ledger-head-han" lang="zh" aria-hidden="true">{TYPE_HAN[type]}</span>}
+          {TEA_TYPE_HAN[type] && <span className="tea-ledger-head-han" lang="zh" aria-hidden="true">{TEA_TYPE_HAN[type]}</span>}
           {TYPE_NOTES[type] && (
             <p className="hidden truncate font-body text-ui-13 italic leading-snug text-tea-text-sec sm:block">{TYPE_NOTES[type]}</p>
           )}

@@ -12,6 +12,8 @@ import { vendorInitials } from './vendorFaces';
  *
  * `label` replaces the initials with a short word, such as the supplier's
  * code (V40). With a photo it sits as a small tag on the face's lower edge.
+ *
+ * `quiet` sets the initials on warm grey instead of gold, for a long column of faces.
  */
 export const VendorFace: React.FC<{
   name: string;
@@ -20,7 +22,8 @@ export const VendorFace: React.FC<{
   shape?: 'round' | 'tile';
   className?: string;
   label?: string;
-}> = ({ name, photo, size = 40, shape = 'round', className = '', label }) => {
+  quiet?: boolean;
+}> = ({ name, photo, size = 40, shape = 'round', className = '', label, quiet }) => {
   const tile = shape === 'tile';
   const box = tile ? undefined : { width: size, height: size };
   return (
@@ -35,9 +38,9 @@ export const VendorFace: React.FC<{
         </>
       ) : (
         <span
-          className="absolute inset-0 flex items-center justify-center font-display text-tea-bg"
+          className={`absolute inset-0 flex items-center justify-center font-display ${quiet ? 'text-tea-text-sec' : 'text-tea-bg'}`}
           style={{
-            background: 'var(--tea-gold-solid)',
+            background: quiet ? 'var(--tea-elevated)' : 'var(--tea-gold-solid)',
             fontSize: tile ? 'clamp(18px, 6vw, 32px)' : Math.max(10, Math.round(size * (label && label.length > 2 ? 0.3 : 0.32))),
             letterSpacing: '0.04em',
           }}
