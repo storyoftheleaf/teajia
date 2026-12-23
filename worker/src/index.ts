@@ -130,6 +130,7 @@ import { promoteCompassEntry, CompassPromotionError } from './curatePromotion';
 import { applySupplierRename, cleanSupplierName, listSupplierFreight, previewSupplierRename, SupplierRenameRefusal } from './supplierRename';
 import { capturedHoldingFields, recordedImageKey, capturedRetailUsd } from './capturedHolding';
 import { invoiceRefundTotals } from './refundDomain';
+import { arriveFromTheWay, readArriveInput, readArrivedLately, setArrivalStep } from './onTheWay';
 import { PLACED_PURCHASE_STATUSES, placePurchaseReceipt, preparePurchaseReceipt, updatePurchaseReceiptStatus } from './purchaseContinuity';
 import { authPagePath } from '../../src/lib/authNavigation';
 import {
@@ -20383,7 +20384,9 @@ async function acceptCurateReceipt(env: Env, ctx: { accountId: string; userId: s
     ? await compassHolding(env.DB, ctx.accountId, holdingTeaId, freeSample) : null;
   const existingProduct = proposal.product_id
     ? await env.DB.prepare('SELECT * FROM products WHERE id = ? AND account_id = ?').bind(proposal.product_id, ctx.accountId).first<Record<string, any>>()
-    : freeSample && source && inventoryPurposeConflict(source, 'sample') === 'working' ? null : source;
+    : freeSample && source && inventoryPurposeConflict(source, 'sample') === 'working' ? null
+      // A tea held only as a sample gets its own holding when the bought leaf arrives.
+      : decoded.purpose !== 'sample' && source && inventoryPurposeConflict(source, decoded.purpose) === 'sample' ? null : source;
   if (proposal.product_id && !existingProduct) return json({ error: 'Linked product not found' }, 404);
   if(existingProduct&&decoded.unit!==(existingProduct.type==='Teaware'?'unit':'g'))return json({error:'Receipt unit does not match the holding'},400);
   const conflict = purposeConflict(existingProduct, decoded.purpose);
@@ -26765,6 +26768,32 @@ const logisticsTrackingUpdateHandler: Handler = async (request, env) => {
 const handlePurchaseTracking: Handler = async (request, env) => {
   const ctx = await requireBundle(request, env, 'stock'); if ('error' in ctx) return ctx.error;
   return json(await readPurchaseTracking(env, ctx.accountId));
+};
+
+/** Stock's On the way tab (worker/src/onTheWay.ts). */
+const handleArriveFromTheWay: Handler = async (request, env) => {
+  const ctx = await requireBundle(request, env, 'stock'); if ('error' in ctx) return ctx.error;
+  let input;
+  try { input = readArriveInput(await request.json() as Record<string, unknown>); }
+  catch (error) { return json({ error: (error as Error).message }, 400); }
+  const result = await arriveFromTheWay({
+    db: env.DB, accountId: ctx.accountId, userId: ctx.userId,
+    receiveLine: (id, body) => receiveInventoryLine(env, ctx, id, body),
+    cancelRest: id => cancelInventoryLine(env, ctx, id),
+    acceptProposal: id => acceptCurateReceipt(env, ctx, id),
+    move: (productId, body, statementFactory) => applyStockMovement(env, ctx, productId, decodeStockMovement(body), { statementFactory }),
+  }, input);
+  return json(result.value, result.status);
+};
+const handleArrivalStep: Handler = async (request, env, params) => {
+  const ctx = await requireBundle(request, env, 'stock'); if ('error' in ctx) return ctx.error;
+  const body = await request.json().catch(() => ({})) as Record<string, unknown>;
+  const result = await setArrivalStep(env.DB, ctx.accountId, params.id, body);
+  return json(result.value, result.status);
+};
+const handleArrivedLately: Handler = async (request, env) => {
+  const ctx = await requireBundle(request, env, 'stock'); if ('error' in ctx) return ctx.error;
+  return json(await readArrivedLately(env.DB, ctx.accountId));
 };
 
 const handleListPurchaseOrders: Handler = async (request, env) => {
@@ -35898,6 +35927,9 @@ const routes: [string, string, Handler][] = [
   ['POST', '/api/intake-commits/:id/complete', handleCompleteIntakeCommit],
   ['GET', '/api/purchase-orders', handleListPurchaseOrders],
   ['GET', '/api/purchase-orders/tracking', handlePurchaseTracking],
+  ['POST', '/api/on-the-way/arrive', handleArriveFromTheWay],
+  ['GET', '/api/on-the-way/arrived', handleArrivedLately],
+  ['PUT', '/api/on-the-way/arrivals/:id/step', handleArrivalStep],
   ['GET','/api/logistics',logisticsHandler()],
   ['POST','/api/logistics/tracking-updates',logisticsTrackingUpdateHandler],
   ['POST','/api/logistics/addresses',logisticsHandler('address_create')],

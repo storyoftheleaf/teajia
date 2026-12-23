@@ -55,15 +55,15 @@ const PLACE_VIEWS = new Set(['Working', 'ForSale', 'Personal']);
 export function activeStockChoices(props: Pick<Props, 'tea' | 'type' | 'supplier' | 'view' | 'views' | 'tasting' | 'placeSwitch'>): string[] {
   const active: string[] = [];
   const view = props.views.find(choice => choice.value === props.view);
-  // With the tabs on screen, Samples is a tab of its own, not a choice hiding teas.
-  if (view && view.filter !== 'All' && !(props.placeSwitch && view.filter === 'Samples')) active.push(`Stock: ${view.label}`);
+  // Samples (with the tabs on screen) and On the way are places of their own, not choices hiding teas.
+  if (view && view.filter !== 'All' && !(props.placeSwitch && view.filter === 'Samples') && view.filter !== 'Way') active.push(`Stock: ${view.label}`);
   if (props.tea && props.type) active.push(`Type: ${props.type}`);
   if (props.supplier) active.push(`Supplier: ${props.supplier}`);
   if (props.tea && props.tasting) active.push(`Tasting: ${TASTING_LABELS[props.tasting] ?? props.tasting}`);
   return active;
 }
 
-const viewSection = (filter: string) => ['All', 'Working', 'ForSale', 'Samples', 'Personal'].includes(filter) ? 'Collection'
+const viewSection = (filter: string) => ['All', 'Working', 'ForSale', 'Samples', 'Way', 'Personal'].includes(filter) ? 'Collection'
   : ['ToTaste', 'Untasted', 'Tasted', 'HasProductTasting', 'NeedsProductTasting'].includes(filter) ? 'Tasting'
   : ['Archived', 'SoldOut'].includes(filter) ? 'Archive' : 'Work to do';
 

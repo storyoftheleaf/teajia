@@ -62,6 +62,10 @@ export interface InventoryRowProps {
   isPanelOpen: boolean;
   /** What an unfinished tea still needs ("needs a cost"), shown beside its name. */
   needLabel?: string;
+  /** A few quiet words under the name ("sample here", "on the way, 1,400 g"). */
+  mark?: string;
+  /** A list with columns of its own (On the way) draws those cells; undefined leaves the column to the row. */
+  ownCell?: (colKey: string, product: Product) => { content: React.ReactNode; number?: boolean } | undefined;
   /** The small square before the name: the tea's photo, or a tap to add one. */
   onQuickPhoto?: (product: Product) => void;
   /** Grouped by supplier: the row can be dragged onto another supplier, and
@@ -174,6 +178,8 @@ function InventoryRowBase(props: InventoryRowProps) {
   const renderCell = (colKey: string, colIndex: number, columnLabel?: string) => {
     const sampleQuotes = sampling && (columnLabel === 'Quote' || columnLabel === 'Cost/g');
     const fr = focusedCol === colIndex ? 'ring-1 ring-tea-gold/50 rounded' : '';
+    const own = props.ownCell?.(colKey, product);
+    if (own !== undefined) return <td key={colKey} id={cellId(colIndex)} className={`px-3 py-1 text-ui-13 text-tea-text-sec align-middle overflow-hidden ${own.number ? `num ${numCellAlign}` : ''} ${fr}`}>{own.content}</td>;
     switch (colKey) {
       case 'productName': {
         // On mobile the name column is pinned while the rest of the row swipes
@@ -227,6 +233,7 @@ function InventoryRowBase(props: InventoryRowProps) {
               {!yearHasColumn && product.year && <span data-stock-inline-year className="num opacity-80">{product.year}</span>}
               {houseName && <HouseNameField value={houseName} aria={`House name for ${displayName}`} onSave={(val) => onProductUpdate(product.id, 'givenName', val)} className="text-ui-11" />}
               <ItemCode code={coded.code} />
+              {props.mark && <span data-testid="row-mark" className="min-w-0 truncate text-tea-text-sec">{props.mark}</span>}
               {/* The tea's code trails its other name; the name above stands on its own (Adrian, 2026-12-18). */}
               {teaCode && <TeaCodeButton code={teaCode} short={inSupplier} name={displayName} onOpen={() => onOpenPanel(product)} className="stock-row-code" />}
               {likedScore != null && <span aria-label={`Liked ${likedScore} of 10`} className="shrink-0 num text-tea-gold-lt">{likedScore}/10</span>}
@@ -282,9 +289,9 @@ function InventoryRowBase(props: InventoryRowProps) {
                 </span>
               )}
               <span className="font-sans text-ui-11 text-tea-text-dim mt-0 leading-tight truncate block" style={{ letterSpacing: '0.02em' }}>
-                {needLabel ? <span className="flex min-w-0 items-baseline gap-1.5"><span data-testid="row-need" className="shrink-0 text-tea-gold">{needLabel} ·</span>{subtitle}</span> : subtitle}
+                {needLabel && !props.ownCell ? <span className="flex min-w-0 items-baseline gap-1.5"><span data-testid="row-need" className="shrink-0 text-tea-gold">{needLabel} ·</span>{subtitle}</span> : subtitle}
               </span>
-              {holdingLabel && <span className="text-ui-11 text-tea-text-sec leading-tight">{[holdingLabel, sampleAcquisitionLabel(product)].filter(Boolean).join(' · ')}</span>}
+              {holdingLabel && !props.ownCell && <span className="text-ui-11 text-tea-text-sec leading-tight">{[holdingLabel, sampleAcquisitionLabel(product)].filter(Boolean).join(' · ')}</span>}
             </div>
             </div>
           </td>
@@ -600,5 +607,7 @@ export const InventoryRow = React.memo(InventoryRowBase, (prev, next) =>
   prev.isPanelOpen === next.isPanelOpen &&
   prev.isDropdownOpen === next.isDropdownOpen &&
   prev.needLabel === next.needLabel &&
+  prev.mark === next.mark &&
+  prev.ownCell === next.ownCell &&
   !!prev.onQuickPhoto === !!next.onQuickPhoto && prev.inSupplier === next.inSupplier
 );

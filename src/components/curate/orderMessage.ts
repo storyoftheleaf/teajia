@@ -35,6 +35,13 @@ export function orderMessage(tx: Pick<LedgerTransaction, 'counterpartyName' | 'i
   return { zh, en, both: `${zh}\n\n${en}` };
 }
 
+/** Asking after teas already ordered: has it left, or where is it now. Never a second order. */
+export function parcelMessage(who: string, teas: readonly string[], shipped: boolean): string {
+  const name = isPlaceholderVendor(who) || /^unknown/i.test(who.trim()) ? '' : who.trim();
+  const list = teas.join('\n');
+  return `${name ? `${name}您好！` : '您好！'}我订的这些茶：\n${list}\n${shipped ? '请问现在到哪里了？' : '请问寄出了吗？有快递单号吗？'}谢谢！\n\nHello${name ? ` ${name}` : ''}, about the teas I ordered:\n${list}\n${shipped ? 'Where are they now?' : 'Have they been sent, and is there a tracking number?'} Thank you!`;
+}
+
 /** A wa.me link: to the vendor's number when there is one, else to WhatsApp's own picker. */
 export function whatsappLink(text: string, number?: string | null): string {
   const digits = (number ?? '').replace(/[^\d]/g, '');

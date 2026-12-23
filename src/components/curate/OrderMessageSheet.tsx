@@ -8,6 +8,8 @@ import { isPlaceholderVendor, orderMessage, whatsappLink } from './orderMessage'
 interface OrderMessageSheetProps {
   tx: LedgerTransaction | null;
   onOpenChange: (open: boolean) => void;
+  /** Words to start from in place of the order itself (asking after a parcel). */
+  words?: string;
 }
 
 /**
@@ -15,14 +17,14 @@ interface OrderMessageSheetProps {
  * can be edited; Copy is one tap and says so; WhatsApp opens to the vendor's
  * own number when their card has one.
  */
-export const OrderMessageSheet: React.FC<OrderMessageSheetProps> = ({ tx, onOpenChange }) => {
+export const OrderMessageSheet: React.FC<OrderMessageSheetProps> = ({ tx, onOpenChange, words }) => {
   const [text, setText] = useState('');
   const [copied, setCopied] = useState(false);
   const [number, setNumber] = useState<string | null>(null);
 
   useEffect(() => {
     if (!tx) return;
-    setText(orderMessage(tx).both);
+    setText(words ?? orderMessage(tx).both);
     setCopied(false);
     setNumber(null);
     if (tx.counterpartyId && hasToken()) {
@@ -30,7 +32,7 @@ export const OrderMessageSheet: React.FC<OrderMessageSheetProps> = ({ tx, onOpen
         .then((c: any) => setNumber(c?.whatsapp || c?.phone || null))
         .catch(() => {});
     }
-  }, [tx]);
+  }, [tx, words]);
 
   const copy = async () => {
     try {
