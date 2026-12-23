@@ -88,7 +88,9 @@ export interface SampleSet {
   panelAccountIds?: string[];  // Account IDs invited to taste as a panel
   notes?: string;
   archived?: boolean;
-  customerId?: string;      // Customer ID for customer-gifted batches
+  // A local gift label belongs to one staff member. The API has no recipient fields.
+  customerUserId?: string;
+  customerId?: string;
   customerName?: string;    // Denormalized customer name
   createdAt: string;
   updatedAt: string;

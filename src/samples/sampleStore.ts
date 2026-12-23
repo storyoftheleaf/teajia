@@ -62,6 +62,7 @@ interface SampleStoreState {
   // Set actions
   addSampleSet: (set: SampleSet) => void;
   updateSampleSet: (id: string, updates: Partial<SampleSet>) => void;
+  setGiftRecipient: (id: string, name: string, customerId?: string) => void;
   removeSampleSet: (id: string) => void;
   discardSampleSet: (id: string) => void;
 
@@ -87,6 +88,11 @@ export function selectSampleSyncPending(state: {
     || state.sampleSets.some((sampleSet) => sampleSet.synced !== true)
     || state.sampleTombstones.length > 0
     || state.sampleSetTombstones.length > 0;
+}
+
+export function giftRecipientFor(batch: SampleSet | undefined, userId: string | null) {
+  if (!userId || batch?.purpose !== 'customer-gifted' || batch.customerUserId !== userId) return undefined;
+  return { customerName: batch.customerName, customerId: batch.customerId };
 }
 
 export function createSampleStore(storage?: PersistStorage<SampleStoreState>) {
@@ -176,6 +182,12 @@ export function createSampleStore(storage?: PersistStorage<SampleStoreState>) {
           for (const localSet of current.sampleSets) {
             if (localSet.synced !== true || setsWithLocalWork.has(localSet.id)) {
               setsById.set(localSet.id, localSet);
+              continue;
+            }
+            const remote = setsById.get(localSet.id);
+            if (remote?.purpose === 'customer-gifted' && localSet.purpose === 'customer-gifted' && localSet.customerUserId) {
+              const { customerName, customerId, customerUserId } = localSet;
+              setsById.set(localSet.id, { ...remote, customerName, customerId, customerUserId });
             }
           }
           const sampleSets = Array.from(setsById.values()).map((sampleSet) => ({
@@ -331,6 +343,20 @@ export function createSampleStore(storage?: PersistStorage<SampleStoreState>) {
           sampleSets: [{ ...sampleSet, synced: sampleSet.synced ?? false }, ...state.sampleSets],
           outboxRevision: state.outboxRevision + 1,
         })),
+
+      // Keep the label on this device without dirtying the batch or racing a pending save.
+      setGiftRecipient: (id, name, customerId) =>
+        set((state) => {
+          const { activeAccountId, activeUserId } = useAppStore.getState();
+          if (!activeUserId || !activeAccountId || state.accountScopeId !== activeAccountId) return state;
+          return {
+            sampleSets: state.sampleSets.map((batch) =>
+              batch.id === id && batch.purpose === 'customer-gifted'
+                ? { ...batch, customerUserId: activeUserId, customerName: name, customerId }
+                : batch
+            ),
+          };
+        }),
 
       updateSampleSet: (id, updates) =>
         set((state) => ({

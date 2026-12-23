@@ -213,6 +213,23 @@ describe('built scripts and styles', () => {
     expect(res.headers.get('content-type')).not.toContain('html');
   });
 
+  it('always checks the cleanup script again, including conditional requests', async () => {
+    const routes = JSON.parse((await import('node:fs')).readFileSync(new URL('../public/_routes.json', import.meta.url), 'utf8'));
+    expect(routes.include).toContain('/sw.js');
+    const stale = { 'Content-Type': 'application/javascript', 'Cache-Control': 'max-age=14400' };
+    const script = 'self.registration.unregister()';
+    for (const status of [200, 304]) {
+      const answer = await ask('/sw.js?update=1', new Response(status === 304 ? null : script, { status, headers: stale }));
+      expect(answer.status).toBe(status);
+      expect(answer.headers.get('cache-control')).toContain('no-store');
+      expect(answer.headers.get('content-type')).toBe(stale['Content-Type']);
+      expect(await answer.text()).toBe(status === 304 ? '' : script);
+    }
+    const fallback = await ask('/sw.js', new Response('<html></html>', { headers: { 'Content-Type': 'text/html' } }));
+    expect(fallback.status).toBe(404);
+    expect(fallback.headers.get('cache-control')).toContain('no-store');
+  });
+
   it('a real script passes with its long caching', async () => {
     const js = new Response('export {}', { status: 200, headers: { 'Content-Type': 'application/javascript' } });
     const res = await ask('/assets/index-B2nVYaFK.js', js);

@@ -520,7 +520,7 @@ test.describe('Sample workflows remain reachable outside the capture method row'
   });
 
   test('makes historical sets, labels, tasting management, and purpose semantics reachable', async ({ page }) => {
-    await installCompassHarness(page, { sampleCart: [CART_ITEM] });
+    await installCompassHarness(page, { sampleCart: [CART_ITEM], customers: [{ id: 'customer-1', name: 'Mina Chen' }] });
     await openCompass(page);
     await page.getByRole('button', { name: 'Sample list (1)' }).first().click();
     await page.getByRole('button', { name: 'Save as sample batch' }).click();
@@ -532,15 +532,38 @@ test.describe('Sample workflows remain reachable outside the capture method row'
     await expect(page.getByRole('button', { name: 'Event', exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Panel', exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'Gifted', exact: true }).click();
-    await page.getByPlaceholder('Select customer...').fill('Mina Chen');
-    await page.getByPlaceholder('Select customer...').blur();
-    await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('teajia-samples') || '{}').state.sampleSets[0].customerName)).toBe('Mina Chen');
+    const recipient = page.getByRole('combobox', { name: 'Customer', exact: true });
+    await expect(recipient).toHaveAccessibleDescription('Only on this device');
+    await recipient.fill('Mina');
+    const customer = page.getByRole('option', { name: 'Mina Chen' });
+    await expect(customer).toBeVisible();
+    await recipient.press('Escape');
+    await expect(customer).toBeHidden();
+    await expect(recipient).toBeFocused();
+    await recipient.press('ArrowDown');
+    await expect(customer).toHaveAttribute('aria-selected', 'true');
+    await recipient.press('Enter');
+    await expect(recipient).toHaveValue('Mina Chen');
+    await expect(recipient).toBeFocused();
+    await page.evaluate(() => window.dispatchEvent(new Event('online')));
+    await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('teajia-samples') || '{}').state.sampleSets[0]))
+      .toMatchObject({ synced: true, customerName: 'Mina Chen', customerId: 'customer-1' });
+    await expect(recipient).toHaveValue('Mina Chen');
+    await recipient.fill('Chen');
+    await customer.click();
+    await expect(recipient).toHaveValue('Mina Chen');
+    await expect(customer).toBeHidden();
     await expect(page.getByRole('button', { name: /Print labels/i })).toBeVisible();
-    await expect(page.getByText(/Untasted|Tasted/).filter({ visible: true }).first()).toBeVisible();
+    const filters = page.getByRole('group', { name: 'Filter samples by status' });
+    await expect(filters.getByRole('button', { name: 'Requested' })).toHaveAccessibleDescription('1 sample');
     await expect(page.getByRole('button', { name: 'Open in Curate to taste' })).toBeVisible();
     const visibleStatusControl = page.locator('button[title="Click to change status"]').filter({ visible: true });
     await expect(visibleStatusControl).toHaveCount(1);
-    for (let step = 0; step < 4; step += 1) await visibleStatusControl.click();
+    for (const stage of ['Requested', 'Received', 'Untasted', 'Tasted']) {
+      await expect(visibleStatusControl).toHaveText(stage);
+      await visibleStatusControl.click();
+    }
+    await expect(visibleStatusControl).toHaveText('Favorite');
     await expect(page.getByRole('button', { name: 'Graduate to inventory' })).toBeVisible();
     await page.evaluate(async () => {
       // @ts-expect-error Vite source modules are available in Playwright.

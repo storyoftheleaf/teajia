@@ -91,6 +91,21 @@ describe('Compass sync acknowledgements', () => {
     return { remote, batch, repository: createSampleRepository({ remote, isReady: () => true }) };
   }
 
+  it('does not strand an edited Library tea behind an existing batch rename', async () => {
+    queuedBatch();
+    // Only the batch and Library tea have changed. No pending portion will
+    // ask the Samples writer to send the tea after the rename.
+    useSampleStore.setState(state => ({
+      samples: state.samples.map(sample => ({ ...sample, synced: true, accountId: 'acct-a' })),
+      sampleSets: state.sampleSets.map(batch => ({ ...batch, accountId: 'acct-a', synced: false })),
+    }));
+    syncMock.mockResolvedValueOnce({ syncedIds: ['tea', 'other'] });
+    listMock.mockResolvedValueOnce({ entries: [{ id: 'other', name: 'Other' }, { id: 'tea', name: 'Tea', sample_set_id: 'batch' }] });
+    await syncCompassEntries('acct-a');
+    expect(syncMock.mock.calls[0][0].map(({ id }: { id: string }) => id)).toEqual(['tea', 'other']);
+    expect(useTeaCompassStore.getState().entries.find(e => e.id === 'tea')?.synced).toBe(true);
+  });
+
   it('saves unrelated teas while a new batch is pending, then retries a failed tea before writing its portion', async () => {
     const { remote, repository } = queuedBatch();
     syncMock.mockResolvedValueOnce({ syncedIds: ['other'] })

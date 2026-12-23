@@ -2,7 +2,8 @@ import React, { useState, useCallback, useEffect, useMemo, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Printer, Trash2, Edit3, Package, Leaf, X, ChevronDown, ChevronUp, ArrowLeft, Archive, Info, Compass, ShoppingBag, Download } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import { useSampleStore } from './sampleStore';
+import { giftRecipientFor, useSampleStore } from './sampleStore';
+import { useAppStore } from '../lib/store';
 import { createEmptySample, createEmptySampleSet, hasBeenTasted, SAMPLE_STATUSES, SAMPLE_STATUS_CONFIG } from './types';
 import { SampleWeightField, readSampleWeight, type SampleWeight } from './SampleWeightField';
 import { SampleLabelSheet } from './SampleLabelSheet';
@@ -406,7 +407,7 @@ function SampleCard({ sample, editId, onEdit, onDelete, onStatusChange, onTaste,
       )}
 
       <div className="min-w-0 flex-1 basis-36">
-        <div className="text-ui-16 text-tea-text truncate">{sample.name || 'Unnamed'}</div>
+        <div className="text-ui-16 text-tea-text break-words">{sample.name || 'Unnamed'}</div>
         <div className="flex items-center gap-2 text-ui-12 text-tea-text-dim">
           {sample.year && <span className="num">{sample.year}</span>}
           <span className="num shrink-0">{sample.grams == null ? 'Not weighed' : `${sample.grams}g`}</span>
@@ -702,6 +703,97 @@ function CompassImportModal({ setId, onClose, defaultVendorId, defaultVendorName
   );
 }
 
+// This picker also accepts a name that isn't in Customers. Never store a
+// recipient in the general autocomplete history or send it in the batch notes.
+function GiftRecipient({ batch, accountId }: { batch: SampleSet; accountId: string | null }) {
+  const staffId = useAppStore(state => state.activeAccountId === accountId ? state.activeUserId : null);
+  const setGiftRecipient = useSampleStore(state => state.setGiftRecipient);
+  const { data: customers = [] } = useCustomers({ enabled: !!staffId });
+  const recipient = giftRecipientFor(batch, staffId);
+  const value = recipient?.customerName ?? '';
+  const id = React.useId();
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(-1);
+  const query = value.trim().toLowerCase();
+  const choices = open && staffId
+    ? customers.filter(c => !c.tags?.includes('vendor') && c.name.toLowerCase().includes(query)).slice(0, 8)
+    : [];
+  const close = () => { setOpen(false); setActive(-1); };
+  const choose = (customer: typeof customers[number]) => {
+    setGiftRecipient(batch.id, customer.name, customer.id);
+    close();
+  };
+  const focused = choices[active] ? id + '-option-' + active : undefined;
+  useEffect(() => {
+    if (focused) document.getElementById(focused)?.scrollIntoView({ block: 'nearest' });
+  }, [focused]);
+  return (
+    <div>
+      <div className="flex flex-wrap items-center justify-between gap-x-2 mb-1 text-ui-12 text-tea-text-sec">
+        <label htmlFor={id}>Customer</label>
+        <span id={id + '-storage'}>Only on this device</span>
+      </div>
+      <input
+        id={id}
+        role="combobox"
+        autoComplete="off"
+        aria-autocomplete="list"
+        aria-describedby={id + '-storage'}
+        aria-expanded={choices.length > 0}
+        aria-controls={choices.length ? id + '-choices' : undefined}
+        aria-activedescendant={focused}
+        value={value}
+        disabled={!staffId}
+        onChange={event => {
+          setGiftRecipient(batch.id, event.target.value);
+          setActive(-1);
+          setOpen(true);
+        }}
+        onFocus={() => setOpen(true)}
+        onClick={() => setOpen(true)}
+        onBlur={close}
+        onKeyDown={event => {
+          if (event.nativeEvent.isComposing) return;
+          if (event.key === 'Escape' && open) {
+            event.preventDefault();
+            event.stopPropagation();
+            close();
+          } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+            event.preventDefault();
+            setOpen(true);
+            setActive(event.key === 'ArrowDown' ? Math.min(active + 1, Math.max(0, choices.length - 1)) : Math.max(0, active - 1));
+          } else if (event.key === 'Enter' && choices[active]) {
+            event.preventDefault();
+            choose(choices[active]);
+          }
+        }}
+        placeholder="Select customer..."
+        className="min-h-tap w-full bg-tea-surface text-tea-text rounded-md px-2 py-1.5 text-ui-16
+                   placeholder:text-tea-text-dim focus:outline-none focus:ring-1 focus:ring-tea-gold/30"
+      />
+      {recipient?.customerId && <span className="text-ui-12 text-tea-text-sec" role="status">Customer selected</span>}
+      {choices.length > 0 && (
+        <ul id={id + '-choices'} role="listbox" aria-label="Matching customers" className="bg-tea-elevated border border-tea-border rounded mt-1 max-h-40 overflow-y-auto">
+          {choices.map((customer, index) => (
+            <li
+              key={customer.id}
+              role="option"
+              id={id + '-option-' + index}
+              aria-selected={active === index}
+              className={`min-h-tap cursor-pointer break-words px-3 py-2 text-ui-16 text-tea-text hover:bg-tea-surface ${active === index ? 'bg-tea-accent-sub' : ''}`}
+              onMouseDown={event => event.preventDefault()}
+              onClick={() => choose(customer)}
+            >
+              <span className="block">{customer.name}</span>
+              {customer.company && <span className="block text-ui-12 text-tea-text-sec">{customer.company}</span>}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 // ── Main Component ─────────────────────────────────────────────────────
 
 export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedOverlayChange, onOpenBatch, onBackToList }: {
@@ -737,7 +829,6 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
   const setStoreActiveSet = useSampleStore((s) => s.setActiveSet);
 
   const navigate = useNavigate();
-  const { data: allCustomers = [] } = useCustomers();
   const compassEntries = useTeaCompassStore((s) => s.entries);
   const updateCompassEntry = useTeaCompassStore((s) => s.updateEntry);
 
@@ -769,8 +860,6 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
   const [showCompassImport, setShowCompassImport] = useState(false);
   const [showQuickAdd, setShowQuickAdd] = useState(false);
   const [batchDetailsOpen, setBatchDetailsOpen] = useState(false);
-  const [customerSearchOpen, setCustomerSearchOpen] = useState(false);
-  const [customerQuery, setCustomerQuery] = useState('');
   const [ledgerPromptName, setLedgerPromptName] = useState<string | null>(null);
   const [creatingBatch, setCreatingBatch] = useState(false);
   const [newBatchName, setNewBatchName] = useState('');
@@ -812,6 +901,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
   const toList = () => { if (onBackToList) onBackToList(); else setView('batches'); };
   const activeSet = visibleSets.find((s) => s.id === activeSetId);
   const activeSamples = activeSetId ? getSamplesForSet(activeSetId) : [];
+
 
   useEffect(() => {
     setStatusFilter('all');
@@ -1262,6 +1352,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
                     {PURPOSE_OPTIONS.map((p) => (
                       <button
                         key={p.value}
+                        aria-pressed={activeSet.purpose === p.value}
                         className={`pill ${activeSet.purpose === p.value ? 'pill-active' : ''}`}
                         onClick={() => updateSampleSet(activeSet.id, { purpose: p.value })}
                       >
@@ -1270,58 +1361,8 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
                     ))}
                   </div>
 
-                  {/* Customer picker — customer-gifted only */}
                   {activeSet.purpose === 'customer-gifted' && (
-                    <div className="flex items-center gap-2 relative">
-                      <span className="text-ui-12 text-tea-text-sec shrink-0">Customer</span>
-                      <div className="flex-1 relative">
-                        <input
-                          type="text"
-                          value={activeSet.customerName || ''}
-                          onChange={(e) => {
-                            updateSampleSet(activeSet.id, { customerName: e.target.value, customerId: undefined });
-                            setCustomerQuery(e.target.value);
-                            setCustomerSearchOpen(true);
-                          }}
-                          onFocus={() => setCustomerSearchOpen(true)}
-                          onBlur={() => setTimeout(() => setCustomerSearchOpen(false), 150)}
-                          placeholder="Select customer..."
-                          className="min-h-tap w-full bg-tea-surface text-tea-text rounded-md px-2 py-1.5 text-ui-16
-                                     placeholder:text-tea-text-dim focus:outline-none focus:ring-1 focus:ring-tea-gold/30"
-                        />
-                        {activeSet.customerId && (
-                          <span className="absolute right-2 top-1/2 -translate-y-1/2 text-ui-12 text-tea-gold">✓ linked</span>
-                        )}
-                        {customerSearchOpen && (
-                          <div className="absolute top-full left-0 right-0 z-50 bg-tea-elevated rounded shadow-lg mt-0.5 max-h-40 overflow-y-auto"
-                               style={{ border: '1px solid var(--tea-border)' }}>
-                            {allCustomers
-                              .filter(c => !c.tags?.includes('vendor'))
-                              .filter(c => !customerQuery.trim() || c.name.toLowerCase().includes(customerQuery.toLowerCase()))
-                              .slice(0, 8)
-                              .map(c => (
-                                <button
-                                  key={c.id}
-                                  className="tap-target min-h-tap w-full text-left px-3 py-2 text-ui-16 text-tea-text hover:bg-tea-surface transition-colors"
-                                  onMouseDown={(e) => {
-                                    e.preventDefault();
-                                    updateSampleSet(activeSet.id, { customerName: c.name, customerId: c.id });
-                                    setCustomerSearchOpen(false);
-                                    setCustomerQuery('');
-                                  }}
-                                >
-                                  <div>{c.name}</div>
-                                  {c.company && <div className="text-ui-12 text-tea-text-dim">{c.company}</div>}
-                                </button>
-                              ))
-                            }
-                            {customerQuery && !allCustomers.find(c => c.name.toLowerCase() === customerQuery.toLowerCase()) && (
-                              <div className="px-3 py-2 text-ui-12 text-tea-text-dim italic">Type to search or enter a name</div>
-                            )}
-                          </div>
-                        )}
-                      </div>
-                    </div>
+                    <GiftRecipient key={activeSet.id} accountId={accountScopeId} batch={activeSet} />
                   )}
 
                   {/* Notes */}

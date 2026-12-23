@@ -262,17 +262,18 @@ export async function installCompassHarness(page: Page, options?: { staffBundles
       return route.fulfill({ status: previous ? 200 : 201, contentType: 'application/json', body: JSON.stringify(row) });
     }
     const sampleSetMatch = path.match(/^\/api\/admin\/sample-sets\/([^/]+)$/);
-    if (sampleSetMatch && route.request().method() === 'PUT') {
-      const index = sampleSets.findIndex(row => row.id === sampleSetMatch[1]);
-      const row = { ...(sampleSets[index] ?? { id: sampleSetMatch[1], account_id: accountId }), ...route.request().postDataJSON(), updated_at: new Date().toISOString() };
+    const matchedSetId = sampleSetMatch && decodeURIComponent(sampleSetMatch[1]);
+    if (matchedSetId && route.request().method() === 'PUT') {
+      const index = sampleSets.findIndex(row => row.id === matchedSetId);
+      const row = { ...(sampleSets[index] ?? { id: matchedSetId, account_id: accountId }), ...route.request().postDataJSON(), updated_at: new Date().toISOString() };
       if (index >= 0) sampleSets[index] = row; else sampleSets.push(row);
       return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(row) });
     }
-    if (sampleSetMatch && route.request().method() === 'DELETE') {
-      const index = sampleSets.findIndex(row => row.id === sampleSetMatch[1]);
+    if (matchedSetId && route.request().method() === 'DELETE') {
+      const index = sampleSets.findIndex(row => row.id === matchedSetId);
       if (index >= 0) sampleSets.splice(index, 1);
       for (let sampleIndex = samples.length - 1; sampleIndex >= 0; sampleIndex -= 1) {
-        if (samples[sampleIndex].set_id === sampleSetMatch[1]) samples.splice(sampleIndex, 1);
+        if (samples[sampleIndex].set_id === matchedSetId) samples.splice(sampleIndex, 1);
       }
       return route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ success: true }) });
     }
