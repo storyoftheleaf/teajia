@@ -3400,3 +3400,5 @@ tr[draggable="true"]:active { cursor:grabbing; }
 .stock-view .stock-desk-tools>.stock-group-switch-rail { flex:1; margin:0; }
 /* The desk holds two bars now (Adrian, 2026-12-23), so it takes its own height. */
 .stock-view .stock-desk[data-testid=inventory-primary-row] { display:block; block-size:auto; height:auto; min-height:0; padding-inline:0; }
+/* "Tea chest" is longer than "Private" was: on a narrow laptop the tabs close up so all five fit. */
+@media (max-width:1099px) { .stock-tabs { gap:0; } .stock-tab { padding-inline:var(--space-3); } }
