@@ -250,8 +250,12 @@
   --wisdom-shadow-brush: 0 4px 30px rgb(0 0 0 / 0.9);
   --wisdom-plate-hero-h: 560px;
   --wisdom-plate-hero-h-phone: 420px;
-  --wisdom-band-h: 660px;
-  --wisdom-band-h-phone: 520px;
+  --wisdom-panel-w: 560px;                       /* the plate beside the full-screen web */
+  --wisdom-panel-hero-h: 340px;
+  --wisdom-search-w: 240px;
+  --wisdom-tools-w: 520px;                       /* room the map's head leaves for the search and views */
+  --wisdom-full-top: 140px;                      /* Named ties start under the map's head */
+  --wisdom-full-bottom: 80px;                    /* on a phone the views sit over the foot of Named ties */
   --wisdom-thumb: 54px;
   --wisdom-hairline: 1px;
   --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
