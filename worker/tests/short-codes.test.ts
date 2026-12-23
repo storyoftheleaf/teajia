@@ -70,6 +70,20 @@ describe('short codes', () => {
     db.close();
   });
 
+  it('gives the code only to someone who may see where teas come from', async () => {
+    const { db, run } = setup();
+    seedIdentity(db, { userId: 'seller', accountId: 'acc-seller', role: 'owner' });
+    run(`INSERT INTO account_members(account_id,user_id,role,status) VALUES (?,'seller','staff','active')`, ACCOUNT);
+    run(`INSERT INTO customers(id,name,account_id,tags) VALUES ('huang','Huang Wei',?,'["vendor"]')`, ACCOUNT);
+    run(`INSERT INTO tea_compass_entries(id,user_id,account_id,name,vendor_id) VALUES ('a','seller',?,'Tea a','huang')`, ACCOUNT);
+    const as = (who: typeof auth) => async (query: string) => (await curateIntakeTools.handlers.curate_find({ DB: db } as any, who, { query }) as R).teas.map((t: R) => [t.id, t.code]);
+    const seller = as({ ...auth, userId: 'seller' });
+    expect(await seller('Tea a')).toEqual([['a', null]]);
+    expect(await seller('V1T1')).toEqual([]);
+    expect(await as(auth)('V1T1')).toEqual([['a', 'V1T1']]);
+    db.close();
+  });
+
   it('gives a new vendor the lowest free number, never one still held or typed by hand', () => {
     // Adrian (2026-11-29): "make sure there's no holes earlier in the list".
     const { db, run, get } = setup();

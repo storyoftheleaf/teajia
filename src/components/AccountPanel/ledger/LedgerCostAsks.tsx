@@ -50,9 +50,9 @@ function CostAsk({ tea }: { tea: NeedsCost['teas'][number] }) {
   return (
     <LedgerAsk
       testId="ledger-ask-cost"
-      tile={<LedgerTile mark={[tea.code ? teaNumberOnly(tea.code) : '·']} />}
+      tile={<LedgerTile mark={[tea.short_code ? teaNumberOnly(tea.short_code) : '·']} />}
       title={tea.name}
-      meta={[tea.code, `${tea.grams} g`].filter(Boolean).join(' · ')}
+      meta={[tea.short_code, `${tea.grams} g`].filter(Boolean).join(' · ')}
       actions={[{ label: open ? 'Close' : 'Add cost', onClick: () => setOpen(value => !value), primary: !open }]}
       below={open ? <CostForm tea={tea} onDone={() => setOpen(false)} /> : null}
     />

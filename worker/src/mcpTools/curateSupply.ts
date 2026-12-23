@@ -409,6 +409,9 @@ async function commitOrder(env: ToolEnv, auth: ToolAuth, t: OrderTicket) {
 // ── Tool: curate_get_vendor ───────────────────────────────────────────────────
 
 const toolGetVendor: ToolHandler = async (env, auth, args) => {
+  // A vendor card is the source itself, and its name and phone sit under keys
+  // sourceLock.ts does not know, so only a curate manager reads one.
+  if (!await curateManagerAccess(env, auth)) return { error: 'curate_management_required' };
   let id = str(args?.vendor_id, 80);
   if (!id) {
     const name = str(args?.name, 200);
@@ -421,11 +424,10 @@ const toolGetVendor: ToolHandler = async (env, auth, args) => {
   }
   const card = await vendorById(env, auth, id);
   if (!card) return { error: 'not_found' };
-  const manager = await curateManagerAccess(env, auth);
   const [profile, teas, orders, todos, rates, photos] = await Promise.all([
     env.DB.prepare('SELECT * FROM curate_vendor_profiles WHERE vendor_id = ? AND account_id = ?').bind(id, auth.accountId).first<Record<string, any>>(),
-    env.DB.prepare(`SELECT * FROM tea_compass_entries WHERE account_id = ? AND vendor_id = ? AND deleted_at IS NULL AND archived_at IS NULL AND merged_into_id IS NULL ${manager ? '' : 'AND user_id = ?'} ORDER BY updated_at DESC LIMIT 50`)
-      .bind(auth.accountId, id, ...(manager ? [] : [auth.userId])).all<Record<string, any>>(),
+    env.DB.prepare(`SELECT * FROM tea_compass_entries WHERE account_id = ? AND vendor_id = ? AND deleted_at IS NULL AND archived_at IS NULL AND merged_into_id IS NULL ORDER BY updated_at DESC LIMIT 50`)
+      .bind(auth.accountId, id).all<Record<string, any>>(),
     env.DB.prepare('SELECT id, status, total_usd, display_currency, items_json, message_text, receipt_id, created_at FROM purchase_orders WHERE account_id = ? AND vendor_id = ? ORDER BY created_at DESC LIMIT 20')
       .bind(auth.accountId, id).all<Record<string, any>>(),
     env.DB.prepare('SELECT id, text, created_at FROM curate_todos WHERE account_id = ? AND vendor_id = ? AND done_at IS NULL').bind(auth.accountId, id).all(),

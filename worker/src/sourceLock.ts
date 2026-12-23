@@ -16,13 +16,15 @@
 /**
  * A key that names where a tea came from: any key with vendor or supplier in
  * it (vendor_name, from_vendor_name, proposedVendorName, by_vendor,
- * current_vendor_id, lowStockSuppliers) and the Curate seller link. The words
+ * current_vendor_id, lowStockSuppliers), the Curate seller link, and a tea's
+ * `short_code` ("V1T2"), whose first half is the vendor's own number: with it
+ * anyone can group the teas by who they came from. The words
  * are matched anywhere in the key, because a route that renames the column
  * (`from_vendor_name`, `current_vendor_id`) must not walk past the lock.
  */
 export function isSourceKey(key: string): boolean {
   const k = key.toLowerCase();
-  return k.includes('vendor') || k.includes('supplier') || k === 'linked_customer_id';
+  return k.includes('vendor') || k.includes('supplier') || k === 'linked_customer_id' || k === 'short_code';
 }
 
 // A sample's `source_name` and `source_contact` are not locked here: the
@@ -34,7 +36,7 @@ export function isSourceKey(key: string): boolean {
  * may be escaped any number of times: the connector puts each answer in a text
  * part as JSON inside a string, and rows keep JSON in text columns.
  */
-const SOURCE_KEY_IN_JSON = /\\*"(?:[A-Za-z0-9_]*(?:vendor|supplier)[A-Za-z0-9_]*|linked_customer_id)\\*"\s*:/i;
+const SOURCE_KEY_IN_JSON = /\\*"(?:[A-Za-z0-9_]*(?:vendor|supplier)[A-Za-z0-9_]*|linked_customer_id|short_code)\\*"\s*:/i;
 export function jsonMentionsSource(text: string): boolean {
   return SOURCE_KEY_IN_JSON.test(text);
 }

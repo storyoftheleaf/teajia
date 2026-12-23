@@ -14,7 +14,7 @@ describe('the source lock', () => {
   it('takes every vendor and supplier key out, at any depth', () => {
     const row = {
       id: 't1', product_name: 'Dancong', vendor: 'Huang Wei', vendor_id: 'v1', linked_customer_id: 'c1',
-      lines: [{ name: 'Dancong', supplier_name: 'Huang Wei', vendor_code: 'V1', price: 0.82 }],
+      lines: [{ name: 'Dancong', supplier_name: 'Huang Wei', vendor_code: 'V1', short_code: 'V1T2', price: 0.82 }],
       seller_name: 'Teajia',
     };
     expect(withoutSource(row)).toEqual({ id: 't1', product_name: 'Dancong', lines: [{ name: 'Dancong', price: 0.82 }], seller_name: 'Teajia' });
@@ -63,6 +63,11 @@ describe('the source lock', () => {
     expect(search.length).toBeGreaterThan(200);
     expect(search).toContain('maySeeSource ? p.vendor : null');
     expect(search.replace('maySeeSource ? p.vendor : null', '')).not.toMatch(/scoreMatch\([^)]*vendor/);
+  });
+
+  it('hides a tea code on its own, since its first half is the vendor', async () => {
+    const hidden = await lockSource(new Response('[{"name":"Dancong","short_code":"V1T2"}]', { headers: { 'Content-Type': 'application/json' } }), async () => false);
+    expect(await hidden.json()).toEqual([{ name: 'Dancong' }]);
   });
 
   it('answers without the source unless the viewer may see it', async () => {
