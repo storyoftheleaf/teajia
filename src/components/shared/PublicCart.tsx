@@ -8,7 +8,6 @@ import { QRCodeSVG } from 'qrcode.react';
 import { buildOrderMessage, buildWhatsAppUrl } from '../../lib/whatsapp';
 import { internationalWhatsAppNumber } from '../../lib/whatsappContact';
 import { resolveContactChannels } from '../../lib/contact';
-import { useRates } from '../../admin/hooks/useAdminData';
 import { useShopPrice } from '../shop/shopPrice';
 import { useCartCatalogue } from '../../hooks/useCartCatalogue';
 import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';
@@ -178,7 +177,6 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
   const saving = useRef(false);
   const formRef = useRef<HTMLFormElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const currency = useAppStore(s => s.currency);
   const setCurrency = useAppStore(s => s.setCurrency);
   const clearPublicCart = useAppStore(s => s.clearPublicCart);
   // The basket is kept in the browser: price it again from today's catalogue each time it opens.
@@ -190,7 +188,6 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
     const moved = repricePublicCart(catalogue);
     if (moved.length) setRepricedIds(previous => [...new Set([...previous, ...moved])]);
   }, [catalogue, repricePublicCart]);
-  const { data: rates = [] } = useRates();
   const shopPrice = useShopPrice();
   const isFixedPackOrder = (placedOrder?.items ?? cart).some(item => item.exactPackPriceUsd != null);
   const channels = resolveContactChannels({ whatsappNumber: isFixedPackOrder ? undefined : whatsappNumber, email: contactEmail, message: '' });
@@ -489,8 +486,8 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
         <Icons.Close className="w-5 h-5" />
       </button>
       <h2 className="flex-1 min-w-0 font-display text-ui-22 leading-none text-tea-text">{placedOrder ? 'Request received' : 'Your order'}</h2>
-      {!placedOrder && !isFixedPackOrder && rates.length > 0 && <select aria-label="Currency" value={currency} onChange={event => setCurrency(event.target.value as Currency)} disabled={isPersisting} className="checkout-currency">
-        {rates.map(rate => <option key={rate.currency} value={rate.currency}>{rate.currency}</option>)}
+      {!placedOrder && !isFixedPackOrder && <select aria-label="Currency" value={shopPrice.code} onChange={event => setCurrency(event.target.value as Currency)} disabled={isPersisting} className="checkout-currency">
+        {shopPrice.currencyCodes.map(code => <option key={code} value={code}>{code}</option>)}
       </select>}
     </div>
     <div ref={scrollRef} className="flex-1 min-h-0 overflow-y-auto tea-card-scroll px-4 pt-1 pb-6">

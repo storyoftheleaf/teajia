@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { X as XIcon } from 'lucide-react';
 import { useStepParam } from '../../../../hooks/useStepParam';
+import { stockQuantityLabel } from '../domain';
 import { TeaSideSwitch, useTalkOpensYours } from '../stock/StockTeaYours';
 import { TeaNotes } from '../../../../components/tea/TeaNotes';
 import { ApiError, api } from '../../../../lib/api';
@@ -28,9 +29,6 @@ type OutWhy = 'sample_use' | 'gift' | 'waste';
 const OUT_WHY: ReadonlyArray<readonly [OutWhy, string]> = [
   ['sample_use', 'Sampled'], ['gift', 'Gift'], ['waste', 'Waste'],
 ];
-
-/** Whole numbers stay whole: 300 g, not 300.00 g. */
-const whole = (n: number): string => fmtNum(n, Number.isInteger(n) ? 0 : 2);
 
 export interface PhoneTeaSheetProps {
   product: Product;
@@ -284,15 +282,15 @@ export const PhoneTeaSheet: React.FC<PhoneTeaSheetProps> = ({
       {mine ? <div className="max-h-[52dvh] overflow-y-auto">{yours}</div> : <>
       {/* One ruled band that reads like the list: a small label over each value.
           Whether it needs a recount rides in the Shelf label, not a line of its own. */}
-      <div className="mt-2 grid grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto] gap-x-3 border-y border-tea-border py-2.5">
-        <div className="min-w-0">
+      <div className="mt-2 flex flex-wrap items-start justify-between gap-x-2 gap-y-1 border-y border-tea-border py-2.5">
+        <div className="flex flex-[1_0_min-content] flex-wrap items-center justify-between gap-x-2">
           <div className={term}>
             Shelf{' '}
             <span className={counted ? 'text-tea-text-sec normal-case tracking-normal' : 'text-tea-error normal-case tracking-normal'}>
               · {counted ?? (isUnchecked(product) ? 'recount' : '—')}
             </span>
           </div>
-          <div className="flex items-center gap-1 mt-0.5 -ml-2">
+          <div className="flex shrink-0 items-center gap-1 mt-0.5 -ml-2">
             <button type="button" disabled={Boolean(pending)} onClick={() => openWay('out')} aria-label={`Take some ${product.productName} out`}
               className={`relative flex h-8 w-8 shrink-0 items-center justify-center text-ui-20 leading-none before:absolute before:inset-x-0 before:-inset-y-1.5 ${way === 'out' ? 'text-tea-gold' : 'text-tea-text-sec hover:text-tea-text'}`}>−</button>
             <button
@@ -300,63 +298,65 @@ export const PhoneTeaSheet: React.FC<PhoneTeaSheetProps> = ({
               onClick={() => openWay('count')}
               aria-label={`Type a new count for ${product.productName}`}
               disabled={Boolean(pending)}
-              className={`${editBtn} min-w-[2.5rem] text-center ${numVal} ${isLow(product) ? 'text-tea-error' : ''}`}
+              className={`${editBtn} shrink-0 min-w-[2.5rem] whitespace-nowrap text-center ${numVal} ${isLow(product) ? 'text-tea-error' : ''}`}
             >
-              {ware && product.quantityUnits == null ? '—' : whole(current)}
+              {ware && product.quantityUnits == null ? '—' : stockQuantityLabel(current)}
               <span className="ml-0.5 font-sans text-ui-10 text-tea-text-dim">{unitWord}</span>
             </button>
             <button type="button" disabled={Boolean(pending)} onClick={() => openWay('in')} aria-label={`Add some ${product.productName}`}
               className={`relative flex h-8 w-8 shrink-0 items-center justify-center text-ui-20 leading-none before:absolute before:inset-x-0 before:-inset-y-1.5 ${way === 'in' ? 'text-tea-gold' : 'text-tea-text-sec hover:text-tea-text'}`}>+</button>
           </div>
         </div>
-        <div className="min-w-0 text-right">
-          <div className={term}>Year</div>
-          <div className="mt-0.5">
-            <TapField
-              value={product.year != null ? String(product.year) : ''}
-              label={`Year of ${product.productName}`}
-              numeric
-              allowEmpty
-              display={product.year || '—'}
-              className={`${editBtn} min-w-[2.5rem] text-right ${numVal}`}
-              inputClassName={`${numVal} w-14 text-right`}
-              onSave={v => onUpdate(product.id, 'year', v)}
-            />
+        <div className="flex flex-auto justify-between gap-2">
+          <div className="min-w-0 text-right">
+            <div className={term}>Year</div>
+            <div className="mt-0.5">
+              <TapField
+                value={product.year != null ? String(product.year) : ''}
+                label={`Year of ${product.productName}`}
+                numeric
+                allowEmpty
+                display={product.year || '—'}
+                className={`${editBtn} min-w-[2.5rem] text-right ${numVal}`}
+                inputClassName={`${numVal} w-14 text-right`}
+                onSave={v => onUpdate(product.id, 'year', v)}
+              />
+            </div>
           </div>
-        </div>
-        <div className="min-w-0 text-right">
-          <div className={term}>{ware ? '$ ea' : '$/g'}</div>
-          <div className="mt-0.5">
-            <TapField
-              value={product.fixedRetailPriceUSD != null ? String(product.fixedRetailPriceUSD) : ''}
-              label={`Shop price per ${ware ? 'piece' : 'gram'} for ${product.productName}`}
-              numeric
-              allowEmpty
-              display={shopPrice == null ? '—' : fmtNum(shopPrice)}
-              className={`${editBtn} min-w-[2.5rem] text-right ${numVal}`}
-              inputClassName={`${numVal} w-14 text-right`}
-              onSave={v => onUpdate(product.id, 'fixedRetailPriceUSD', v)}
-            />
+          <div className="min-w-0 text-right">
+            <div className={term}>{ware ? '$ ea' : '$/g'}</div>
+            <div className="mt-0.5">
+              <TapField
+                value={product.fixedRetailPriceUSD != null ? String(product.fixedRetailPriceUSD) : ''}
+                label={`Shop price per ${ware ? 'piece' : 'gram'} for ${product.productName}`}
+                numeric
+                allowEmpty
+                display={shopPrice == null ? '—' : fmtNum(shopPrice)}
+                className={`${editBtn} min-w-[2.5rem] text-right ${numVal}`}
+                inputClassName={`${numVal} w-14 text-right`}
+                onSave={v => onUpdate(product.id, 'fixedRetailPriceUSD', v)}
+              />
+            </div>
           </div>
-        </div>
-        {/* What it cost per gram in dollars, beside what it sells for. The invoice
-            itself is edited on the full page, where amount, currency and weight sit together. */}
-        <div className="min-w-0 text-right">
-          <div className={term}>{ware ? 'Cost ea' : 'Cost'}</div>
-          <div className={`mt-0.5 inline-block py-1 border-b border-transparent ${numVal} text-tea-text-sec`}>{costPerUnit == null ? '—' : fmtNum(costPerUnit)}</div>
-        </div>
-        <div className="text-right">
-          <div className={term}>Shop</div>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={shopOn}
-            aria-label={`Show ${product.productName} in the shop`}
-            onClick={() => onUpdate(product.id, 'isPublic', !shopOn)}
-            className={`relative mt-2.5 inline-flex h-4 w-7 items-center rounded-full transition-colors before:absolute before:-inset-3 ${shopOn ? 'bg-tea-gold' : 'bg-tea-elevated'}`}
-          >
-            <span aria-hidden="true" className={`h-3 w-3 rounded-full bg-tea-text transition-transform ${shopOn ? 'translate-x-3.5' : 'translate-x-0.5'}`} />
-          </button>
+          {/* What it cost per gram in dollars, beside what it sells for. The invoice
+              itself is edited on the full page, where amount, currency and weight sit together. */}
+          <div className="min-w-0 text-right">
+            <div className={term}>{ware ? 'Cost ea' : 'Cost'}</div>
+            <div className={`mt-0.5 inline-block py-1 border-b border-transparent ${numVal} text-tea-text-sec`}>{costPerUnit == null ? '—' : fmtNum(costPerUnit)}</div>
+          </div>
+          <div className="text-right">
+            <div className={term}>Shop</div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={shopOn}
+              aria-label={`Show ${product.productName} in the shop`}
+              onClick={() => onUpdate(product.id, 'isPublic', !shopOn)}
+              className={`relative mt-2.5 inline-flex h-4 w-7 items-center rounded-full transition-colors before:absolute before:-inset-3 ${shopOn ? 'bg-tea-gold' : 'bg-tea-elevated'}`}
+            >
+              <span aria-hidden="true" className={`h-3 w-3 rounded-full bg-tea-text transition-transform ${shopOn ? 'translate-x-3.5' : 'translate-x-0.5'}`} />
+            </button>
+          </div>
         </div>
       </div>
 
@@ -373,8 +373,8 @@ export const PhoneTeaSheet: React.FC<PhoneTeaSheetProps> = ({
       </div>}
       {way && !pending && (
         <form onSubmit={e => { e.preventDefault(); void saveStock(); }} className="border-b border-tea-border">
-          <div className="flex items-center h-14 gap-1.5 text-ui-14 text-tea-text-sec">
-            <span className="shrink-0">{way === 'count' ? 'On the shelf' : way === 'in' ? 'Added' : 'Took out'}</span>
+          <div className="flex min-h-14 flex-wrap items-center gap-x-1.5 text-ui-14 text-tea-text-sec">
+            <span className="shrink-0">{way === 'count' ? 'Count' : way === 'in' ? 'Added' : 'Took out'}</span>
             <input
               ref={amountRef}
               aria-label={way === 'count' ? 'What is on the shelf' : way === 'in' ? 'How much was added' : 'How much went out'}
@@ -383,12 +383,12 @@ export const PhoneTeaSheet: React.FC<PhoneTeaSheetProps> = ({
               value={amount}
               onChange={e => setAmount(e.target.value)}
               onKeyDown={e => { if (e.key === 'Escape') { setWay(null); setError(''); } }}
-              className={`h-10 ${way === 'count' && readCount ? 'w-[6.5rem] min-w-0' : 'w-[4.5rem]'} rounded-md bg-tea-bg border border-tea-border focus:border-tea-gold outline-none px-2 text-right font-mono text-ui-17 tabular-nums text-tea-text`}
+              className="h-10 w-24 min-w-0 flex-auto rounded-md bg-tea-bg border border-tea-border focus:border-tea-gold outline-none px-1 text-right font-mono text-ui-17 tabular-nums text-tea-text"
             />
             <span className="shrink-0">{unitWord}</span>
-            <span className={`min-w-0 truncate text-ui-12 ${tooMuch ? 'text-tea-error' : 'text-tea-text-dim'}`}>
-              {tooMuch ? `only ${whole(current)} there` : next != null && way !== 'count' ? `leaves ${whole(next)}` : ''}
-            </span>
+            {next != null && way !== 'count' && <span className={`order-last w-full pb-1 text-ui-12 min-[390px]:order-none min-[390px]:w-auto min-[390px]:pb-0 ${tooMuch ? 'text-tea-error' : 'text-tea-text-dim'}`}>
+              {tooMuch ? `only ${stockQuantityLabel(current)} ${unitWord} there` : `leaves ${stockQuantityLabel(next)} ${unitWord}`}
+            </span>}
             <button type="button" onClick={() => { setWay(null); setError(''); }} className="tap-target ml-auto shrink-0 px-1 text-ui-14 text-tea-text-sec hover:text-tea-text">Cancel</button>
             <button type="submit" disabled={!valid || tooMuch || saving} className="tap-target -mr-2 shrink-0 px-1 text-ui-14 text-tea-gold disabled:text-tea-text-dim">{saving ? 'Saving' : 'Save'}</button>
           </div>

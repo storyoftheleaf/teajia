@@ -5,7 +5,7 @@
 // open their choices in place. Sealed, the same card is the table as made.
 // Design: Fable's option 1, "The card writes itself"
 // (project files host-table-facelift/options.md).
-import { useEffect, useId, useRef, useState, type FormEvent, type MouseEvent, type PointerEvent, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type FormEvent, type MouseEvent, type PointerEvent, type Ref, type ReactNode } from 'react';
 import { DoorDrawing, SeatCup, TeaTableDrawing } from '../../teaSpace/drawings';
 import { mediaUrl } from '../../../lib/mediaUrl';
 import type { HostedTableDoor } from '../../../lib/hostingApi';
@@ -358,14 +358,25 @@ export function DoorChoice({ value, doors, onChange }: { value: HostedTableDoor;
   const id = useId();
   return (
     <div className="htc-doors" role="group" aria-label="How guests get a seat">
-      {shown.map(door => (
-        <button key={door} type="button" role="radio" aria-checked={value === door}
-          aria-labelledby={`${id}-${door}-name`} aria-describedby={`${id}-${door}`}
-          className="htc-door" data-door={door} onClick={() => onChange(door)}>
-          <DoorDrawing kind={door} />
-          <span><span id={`${id}-${door}-name`}>{DOOR_WORDS[door]}</span><i id={`${id}-${door}`}>{DOOR_HAPPENS[door]}</i></span>
-        </button>
-      ))}
+      <div className="htc-doors" role="radiogroup" aria-label="Seat options">
+        {shown.map((door, index) => (
+          <button key={door} type="button" role="radio" aria-checked={value === door} tabIndex={value === door ? 0 : -1}
+            aria-labelledby={`${id}-${door}-name`} aria-describedby={`${id}-${door}`}
+            className="htc-door" data-door={door} onClick={() => onChange(door)}
+            onKeyDown={event => {
+              const step = event.key === 'ArrowDown' || event.key === 'ArrowRight' ? 1
+                : event.key === 'ArrowUp' || event.key === 'ArrowLeft' ? -1 : 0;
+              if (!step) return;
+              event.preventDefault();
+              const next = (index + step + shown.length) % shown.length;
+              onChange(shown[next]);
+              event.currentTarget.parentElement?.querySelectorAll('button')[next]?.focus();
+            }}>
+            <DoorDrawing kind={door} />
+            <span><span id={`${id}-${door}-name`}>{DOOR_WORDS[door]}</span><i id={`${id}-${door}`}>{DOOR_HAPPENS[door]}</i></span>
+          </button>
+        ))}
+      </div>
       {linkLater && (
         <p className="htc-door htc-door-later" data-door="link">
           <DoorDrawing kind="link" />
@@ -439,7 +450,8 @@ function Tray({ children }: { children: ReactNode }) {
  * The card while the host writes it. One tray is open at a time; choosing
  * closes it, and choosing a day opens the hour when none is set yet.
  */
-export function TableCardEditor({ value, onChange, spaces, otherSpaces = [], doors, open, onOpen, onAddSpace, timing, onTiming }: {
+export function TableCardEditor({ value, onChange, spaces, otherSpaces = [], doors, open, onOpen, onAddSpace, timing, onTiming, dayButton, timeButton }: {
+  dayButton?: Ref<HTMLButtonElement>; timeButton?: Ref<HTMLButtonElement>;
   value: TableCardValue; onChange: (next: Partial<TableCardValue>) => void;
   /** The end of the hour and the plan (GatheringTiming.tsx); both show when these are given. */
   timing?: GatheringTimingValue; onTiming?: (next: Partial<GatheringTimingValue>) => void;
@@ -465,7 +477,7 @@ export function TableCardEditor({ value, onChange, spaces, otherSpaces = [], doo
   // A line's words, with a quieter tail where the words have one ("4:00 to 6:00" and "in the afternoon").
   const line = (tray: TableCardTray, glyph: ReactNode, words: string, ask: string, tail = '') => (
     <button type="button" className="htc-line" aria-expanded={open === tray} onClick={() => onOpen(open === tray ? null : tray)}
-      data-testid={`table-card-${tray}`}>
+      ref={tray === 'day' ? dayButton : tray === 'time' ? timeButton : undefined} data-testid={`table-card-${tray}`}>
       {glyph}
       <span key={words || ask} className={`htc-w${words ? (written === tray ? ' htc-written' : '') : ' htc-ask'}`}>
         {words || ask}{words && tail && <i className="htc-w-tail"> {tail}</i>}

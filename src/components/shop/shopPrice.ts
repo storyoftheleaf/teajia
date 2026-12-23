@@ -5,7 +5,7 @@ import { formatCurrency } from '../../admin/utils';
 import type { Currency, ExchangeRate } from '../../admin/types';
 import { fmtShopPrice, fmtShopPricePerGram } from '../../utils/formatNumber';
 import { CURRENCY_SYMBOLS } from '../../utils/currency';
-import { isoCurrencyCode, rateToUsd } from '../../lib/currency';
+import { canonicalCurrency, isoCurrencyCode, rateToUsd } from '../../lib/currency';
 import type { CostCurrency } from '../../types';
 
 /**
@@ -105,6 +105,8 @@ export interface ShopPrice {
    * message so the basket the customer sends names its own currency.
    */
   code: string;
+  /** Only currencies this quote can actually show. Dollar figures need no exchange row. */
+  currencyCodes: string[];
   /**
    * The symbol of the money the figures are actually printed in, for a list
    * that names its currency once and shows bare numbers under it.
@@ -166,7 +168,14 @@ export function useShopPrice(): ShopPrice {
   // chosen currency they are printed in dollars, so the order and its WhatsApp
   // message must say dollars too, not "in HKD" over a column of "$" figures.
   const hasRate = localised && rateToUsd(rates, currency) !== null;
-  const code = hasRate ? currency : 'USD';
+  const code = hasRate ? canonicalCurrency(currency) ?? 'USD' : 'USD';
+  const currencyCodes = useMemo(() => Array.from(new Set([
+    'USD',
+    ...rates.flatMap(row => {
+      const key = canonicalCurrency(row.currency);
+      return key && key !== 'UNK' && Number.isFinite(row.rateToUSD) && row.rateToUSD > 0 ? [key] : [];
+    }),
+  ])), [rates]);
   const quotedIn = hasRate ? isoCurrencyCode(currency) : 'USD';
   const symbol = CURRENCY_SYMBOLS[quotedIn as CostCurrency] ?? quotedIn;
 
@@ -240,7 +249,7 @@ export function useShopPrice(): ShopPrice {
   );
 
   return useMemo(
-    () => ({ localised, code, symbol, symbolTotal, total, plainTotal, perGram, rate, perGramExact }),
-    [localised, code, symbol, symbolTotal, total, plainTotal, perGram, rate, perGramExact],
+    () => ({ localised, code, currencyCodes, symbol, symbolTotal, total, plainTotal, perGram, rate, perGramExact }),
+    [localised, code, currencyCodes, symbol, symbolTotal, total, plainTotal, perGram, rate, perGramExact],
   );
 }

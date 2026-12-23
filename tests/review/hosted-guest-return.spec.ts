@@ -116,7 +116,8 @@ test('a failed seat recap can be retried after reloading a saved private reflect
   await page.context().setOffline(false);
   expect(await unsolicitedRetry).toBe(false);
   expect(attempts).toBe(1);
-  await retry.tap();
+  if (test.info().project.use.hasTouch) await retry.tap();
+  else await retry.click();
   await expect(note).toHaveValue(savedNote);
   expect(attempts).toBe(2);
 });
@@ -136,7 +137,7 @@ test('the guest keeps a reflection private and controls their contribution', asy
   const entry = page.getByRole('region', { name: 'Your Guest Book entry' });
   await entry.getByRole('textbox', { name: /Note/ }).fill(contribution);
   await expect(entry.getByRole('checkbox', { name: /public recap/ })).not.toBeChecked();
-  await entry.getByRole('button', { name: 'Send for review' }).click();
+  await entry.getByRole('button', { name: 'Send to the host', exact: true }).click();
   await expect(entry.getByText(contribution)).toBeVisible();
 
   const peerContext = await browser.newContext({ viewport: page.viewportSize()!, isMobile: true, hasTouch: true });

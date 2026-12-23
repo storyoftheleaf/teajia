@@ -1,4 +1,4 @@
-import { createElement } from 'react';
+import { createElement, useState } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import type { Product } from '../../types';
@@ -34,6 +34,14 @@ function read(overrides: Partial<Parameters<typeof useInventoryProducts>[0]> = {
 }
 
 describe('independent Stock filters', () => {
+  it('retains the full weight of a fractional sample in every stock grouping', () => {
+    const localProducts = [tea('small sample', { vendor: 'Hill', stockGrams: 0.375 })];
+    for (const inventoryGroupBy of ['vendor', 'type', 'stage'] as const) {
+      const groups = read({ localProducts, filterType: 'Samples', inventoryGroupBy }).groupedProducts!;
+      expect(groups.find(group => group.items.length)?.totalStock).toBe(0.375);
+    }
+  });
+
   it('combines purpose, tea type and personal tasting state', () => {
     expect(read({ filterType: 'Samples', teaTypeFilter: 'Oolong', tastingFilter: 'Untasted' }).processedProducts.map(product => product.id)).toEqual(['sample-untasted']);
     expect(read({ filterType: 'Samples', teaTypeFilter: 'Oolong', tastingFilter: 'Tasted' }).processedProducts.map(product => product.id)).toEqual(['sample-tasted']);
@@ -41,6 +49,21 @@ describe('independent Stock filters', () => {
 
   it('keeps the tea type and purpose constraints when searching', () => {
     expect(read({ searchQuery: 'Mountain tea', teaTypeFilter: 'Red', filterType: 'Samples', tastingFilter: 'Untasted' }).processedProducts.map(product => product.id)).toEqual(['red-untasted']);
+  });
+
+  it('drops the old holdings immediately when the rows change during a search', () => {
+    const original = [tea('previous', { stockGrams: 80.125 })];
+    const refreshed = [tea('current', { stockGrams: 75 })];
+    function Capture() {
+      const [rows, setRows] = useState(original);
+      const { processedProducts } = useInventoryProducts({
+        localProducts: rows, inventoryCategory: 'tea', searchQuery: 'Mountain tea', filterType: 'All',
+        inventorySortConfig: [], inventoryColumns: [], inventoryGroupBy: 'vendor', priceMode: 'retail', isEditMode: false,
+      });
+      if (rows === original) setRows(refreshed);
+      return createElement('p', null, processedProducts.map(product => `${product.id} ${product.stockGrams}`).join(', '));
+    }
+    expect(renderToStaticMarkup(createElement(Capture))).toBe('<p>current 75</p>');
   });
 
   it('does not classify unavailable tasting summaries as untasted', () => {

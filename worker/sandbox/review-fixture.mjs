@@ -209,12 +209,15 @@ export const reviewStatements = [
   ...[320, 390].flatMap(width => {
     const id = `rv-paid-chest-${width}`;
     return [
+      // A private purchase must not unpublish the shared tea used by other guests and widths.
+      `INSERT INTO products (id, account_id, product_name, type, status, is_public, shown_in_shop, catalog_visible, cost_amount, cost_currency, shipping_rate_per_kg, markup_multiplier)
+        VALUES ('rv-private-tea-${width}', 'acc_teajia_bali', 'Fixture paid chest tea ${width}', 'White', 'Active', 0, 0, 0, 120, 'Yuan', NULL, NULL)`,
       `INSERT INTO invoices (id, account_id, invoice_number, status, payment_status, customer_name,
           sold_by_user_id, display_currency, payment_date)
         VALUES ('${id}', 'acc_teajia_bali', 'RV-CHEST-${width}', 'Filled', 'paid', 'Fixture shared receipt',
           'rv-invoice-seller-user', 'USD', datetime('now'))`,
       `INSERT INTO invoice_line_items (id, account_id, invoice_id, product_id, custom_name, quantity, price_at_sale, quantity_unit)
-        VALUES ('line-${id}', 'acc_teajia_bali', '${id}', 'ft-tea-white', 'Fixture paid chest tea ${width}', 50.125, 0.4, 'g')`,
+        VALUES ('line-${id}', 'acc_teajia_bali', '${id}', 'rv-private-tea-${width}', 'Fixture paid chest tea ${width}', 50.125, 0.4, 'g')`,
       `INSERT INTO payment_share_links (id, account_id, contributor_id, invoice_id, token)
         VALUES ('share-${id}', 'acc_teajia_bali', 'rv-invoice-seller', '${id}', '${String(width).repeat(10)}cc')`,
       `INSERT INTO invoice_payments (id, invoice_id, account_id, amount_usd, currency, status, claimed_by, confirmed_at)
@@ -229,7 +232,7 @@ export const reviewStatements = [
             ('rv-linked-invoice-${width}', 'acc_teajia_bali', 'RV-LINKED-${width}', 'Pending', 'unpaid', 'Fixture Buyer', 'rv-invoice-seller-user', 'USD', 'rv-independent-buyer')`,
     `INSERT INTO invoice_line_items (id, account_id, invoice_id, product_id, quantity, price_at_sale, quantity_unit)
      VALUES ('rv-release-tea-${width}', 'acc_teajia_bali', 'rv-released-invoice-${width}', 'ft-tea-red', 13.25, 0.4, 'g'),
-            ('rv-retained-tea-${width}', 'acc_teajia_bali', 'rv-linked-invoice-${width}', 'ft-tea-white', 17.5, 0.5, 'g')`,
+            ('rv-retained-tea-${width}', 'acc_teajia_bali', 'rv-linked-invoice-${width}', 'rv-private-tea-${width}', 17.5, 0.5, 'g')`,
     `INSERT INTO payment_share_links (id, account_id, contributor_id, invoice_id, token)
      VALUES ('rv-release-link-${width}', 'acc_teajia_bali', 'rv-invoice-seller', 'rv-released-invoice-${width}', '${String(width).repeat(10)}bb')`,
   ]),

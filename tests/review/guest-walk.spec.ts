@@ -12,15 +12,16 @@
  * Then the same with `--set live`, where only Launch 1 is open and the walk
  * checks that the closed launches stay closed.
  *
- * Every step is one task(...) (tap budget in brackets in its name). Known
- * holes are marked test.fail with the finding's id (todo/review/findings/W1.md).
- * No mocked routes. Ana's part (the yes, who came, the thank-you link) goes
+ * Each walk step records a tap budget. Only the separate recovery tests
+ * interrupt requests. Ana's part (the yes, who came, the thank-you link) goes
  * through the worker's own API, as she would.
  */
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Browser, Page } from '@playwright/test';
 import { expect, stubBrowserServices, test } from '../fixtures';
+import { openYourTable, primaryNav } from '../helpers/navigation';
+import { expectTableSet, writeTableCard } from '../helpers/tableCard';
 import { noSideScroll, quiet, REVIEW_API, REVIEW_SITE, SITE_SET, task, WORKER_SET } from './helpers';
 
 
@@ -38,8 +39,6 @@ const picture = readFileSync(join(process.cwd(), 'public', 'icon-192.png'));
 type State = {
   table?: { id: string; slug: string; path: string; fixture: boolean };
   token?: string;
-  thanks?: string;
-  liveToken?: string;
 };
 const STATE: Record<string, State> = {};
 const mine = (project: string) => (STATE[project] ??= {});
@@ -123,9 +122,90 @@ async function anonContext(browser: Browser, page: Page) {
   return { context, page: await context.newPage() };
 }
 
-test.describe.configure({ mode: 'serial' });
+test.use({ timezoneId: 'America/Los_Angeles' });
+
+test.describe('Invitation recovery', () => {
+  test.skip(!ALL, 'Uses the hosted invitation fixture');
+
+  test('An interrupted lookup keeps the pass, a retry reopens it, and a withdrawn pass clears it', async ({ page }) => {
+    await stubBrowserServices(page.context());
+    const key = 'teajia_rsvp_fh-ana-table-next';
+    const path = '/event/fh-ana-table-next';
+    const route = '**/api/rsvp/fh-magic-mei';
+    await page.goto(path);
+    await expect(page.getByTestId('pass-ask')).toBeVisible();
+    await page.evaluate(key => localStorage.setItem(key, 'fh-magic-mei'), key);
+    await page.route(route, request => request.fulfill({ status: 503, json: { error: 'Interrupted' } }), { times: 1 });
+    await page.reload();
+    const retry = page.getByTestId('load-failed').getByRole('button', { name: 'Try again' });
+    await expect(retry).toBeVisible();
+    await expect(page.getByTestId('pass-ask')).toHaveCount(0);
+    expect(await page.evaluate(key => localStorage.getItem(key), key)).toBe('fh-magic-mei');
+    await retry.click();
+    await expect(page.getByRole('link', { name: 'Open your pass' })).toHaveAttribute('href', '/m/fh-magic-mei');
+    await noSideScroll(page, 'recovered pass');
+    await page.route(route, request => request.fulfill({ status: 404, json: { error: 'RSVP not found' } }), { times: 1 });
+    await page.reload();
+    await expect(page.getByTestId('pass-ask')).toBeVisible();
+    expect(await page.evaluate(key => localStorage.getItem(key), key)).toBeNull();
+  });
+
+  test('A signed-in guest can retry an interrupted account lookup before asking for a seat', async ({ page }) => {
+    await signInWithToken(page, 'jun');
+    await page.route('**/api/events/fh-ana-table-next/find-rsvp', route =>
+      route.fulfill({ status: 503, json: { error: 'Interrupted' } }), { times: 1 });
+    await page.goto('/event/fh-ana-table-next');
+    const retry = page.getByTestId('load-failed').getByRole('button', { name: 'Try again' });
+    await expect(retry).toBeVisible();
+    await expect(page.getByTestId('pass-ask')).toHaveCount(0);
+    await retry.click();
+    await expect(page.getByTestId('pass-ask')).toContainText('Signed in as Jun Taster.');
+  });
+
+  test('After sign-in the displayed and submitted contacts match the guest’s choice', async ({ page }) => {
+    await stubBrowserServices(page.context());
+    const path = '/event/fh-ana-table-next';
+    await page.goto(path);
+    const ask = page.getByTestId('pass-ask');
+    await ask.getByLabel('Your name').fill('Visitor');
+    await ask.getByLabel('Country', { exact: true }).selectOption('ID');
+    await ask.getByLabel('WhatsApp number').fill('8129999777');
+    await ask.getByRole('button', { name: /Sign in/i }).click();
+    await expect(page).toHaveURL(/signin/);
+    await page.getByRole('button', { name: 'Use password instead' }).click();
+    await page.locator('#signin-identifier').fill('jun');
+    await page.locator('#signin-password').fill('jun');
+    await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+    await expect(ask).toContainText('Signed in as Jun Taster.');
+    await expect(ask).toContainText('WhatsApp at +628129999777');
+    await expect(ask.getByLabel('Your name')).toHaveValue('Visitor');
+    const sent: Record<string, unknown>[] = [];
+    await page.route('**/api/events/fh-ana-table-next/rsvp', route => {
+      sent.push(route.request().postDataJSON());
+      return route.fulfill({ status: 503, json: { error: 'Interrupted' } });
+    });
+    const submit = ask.getByRole('button', { name: 'Request my seat' });
+    await submit.click();
+    await expect.poll(() => sent.length).toBe(1);
+    expect(sent[0]).toMatchObject({ contact_method: 'whatsapp', phone_number: '+628129999777' });
+    expect(sent[0]).not.toHaveProperty('email');
+    await ask.getByRole('button', { name: 'Change', exact: true }).click();
+    const email = ask.getByRole('button', { name: 'Email', exact: true });
+    await email.click();
+    await ask.locator('#rsvp-email').fill('visitor@sandbox.test');
+    await ask.getByRole('button', { name: 'WhatsApp', exact: true }).click();
+    await email.click();
+    await expect(ask.locator('#rsvp-email')).toHaveValue('visitor@sandbox.test');
+    await submit.click();
+    await expect.poll(() => sent.length).toBe(2);
+    expect(sent[1]).toMatchObject({ contact_method: 'email', email: 'visitor@sandbox.test' });
+    expect(sent[1]).not.toHaveProperty('phone_number');
+    await noSideScroll(page, 'change contact');
+  });
+});
 
 test.describe(`W1 the guest (site ${SITE_SET}, worker ${WORKER_SET})`, () => {
+  test.describe.configure({ mode: 'serial' });
   test.beforeAll(() => {
     expect(ALL || LIVE, `W1 runs with --set all or --set live, not ${SITE_SET}/${WORKER_SET}`).toBe(true);
   });
@@ -166,31 +246,33 @@ test.describe(`W1 the guest (site ${SITE_SET}, worker ${WORKER_SET})`, () => {
     } else await page.goto(s.table!.path);
     if (ALL) await expect(page.getByTestId('session-host')).toHaveText(/Hosted by Ana/);
     else expect.soft(await page.getByTestId('session-host').count(), 'live: the host line is Launch 2').toBe(0);
-    await expect(page.getByRole('button', { name: /Request your seat|Reserve my seat/ }).first()).toBeVisible();
+    const ask = page.getByTestId('pass-ask');
+    await expect(ask.getByRole('button', { name: /Request my seat|Reserve my seat/ })).toBeVisible();
     const body = await page.locator('body').innerText();
     expectNoWay(body, 'the public page');
     if (!s.table!.fixture) {
       await expect(page.getByTestId('session-area')).toHaveText(AREA, { ignoreCase: true });
-      // W1-2: the page gives a time with no zone and no word that it is the viewer's own.
+      // A guest outside Bali sees the host’s time and zone.
       expect.soft(body, 'W1-2 the time says whose clock it is on').toMatch(/GMT|UTC|WITA|Makassar|Bali time|local time|time zone/i);
     }
     await noSideScroll(page, 'the invite page');
 
     const sent = page.waitForResponse(r => /\/api\/events\/[^/]+\/rsvp$/.test(r.url()) && r.request().method() === 'POST');
     await task(page, '1 ask for a seat (2)', { clicks: 2, fields: 3 }, async () => {
-      await page.getByRole('button', { name: /Request your seat|Reserve my seat/ }).first().click();
-      const sheet = page.getByRole('dialog', { name: /Request your seat|Reserve your seat/ });
+      if (ALL) await page.getByRole('link', { name: 'Join', exact: true }).click();
+      const sheet = ask;
       await sheet.getByLabel('Your name').fill('Mei Guest');
-      await sheet.getByLabel('Country code').fill('+62');
+      await sheet.getByLabel('Country', { exact: true }).selectOption('ID');
       await sheet.getByLabel('WhatsApp number').fill('812345678');
       await sheet.getByRole('button', { name: /Request my seat|Reserve my seat/ }).last().click();
-      await expect(sheet.getByRole('heading', { name: /Request received|You have a seat/ })).toBeVisible();
+      await expect(page.getByTestId('my-seat')).toHaveText(/Seat asked for|Your seat is held/);
     }, info);
     const response = await sent;
     expect([200, 201], await response.text().catch(() => '')).toContain(response.status());
     s.token = ((await response.json().catch(() => ({}))) as { magic_token?: string }).magic_token;
-    await page.getByRole('button', { name: /Done|Close/ }).first().click();
-    if (ALL) await expect(page.getByTestId('my-seat')).toContainText('You asked for a seat');
+    expect(s.token).toBeTruthy();
+    await expect(page.getByRole('link', { name: 'Open your pass' })).toHaveAttribute('href', `/m/${s.token}`);
+    if (ALL) await expect(page.getByTestId('my-seat')).toHaveText('Seat asked for');
     await noSideScroll(page, 'the invite page after the request');
     q.check('step 1');
   });
@@ -232,21 +314,18 @@ test.describe(`W1 the guest (site ${SITE_SET}, worker ${WORKER_SET})`, () => {
 
     // She opens the same invite link. Signed in now, does the page still know her seat?
     await page.goto(s.table!.path);
-    const link = page.getByRole('link', { name: 'Open your page' });
-    await page.waitForTimeout(1500);
-    // W1-1 (S2): a seat asked for signed out is forgotten the moment she signs in.
-    const known = await link.isVisible();
-    expect.soft(known, 'W1-1 after signing in, the invite shows her own seat and "Open your page"').toBe(true);
-    await expect.soft(page.getByRole('button', { name: 'Request your seat' }), 'W1-1 she is not offered the form again').toHaveCount(0);
+    const link = page.getByRole('link', { name: 'Open your pass' });
+    await expect(link, 'W1-1 signing in preserves her seat').toHaveAttribute('href', `/m/${s.token}`);
+    await expect(page.getByTestId('pass-ask'), 'W1-1 she is not offered the form again').toHaveCount(0);
 
     await task(page, '2b see the address and the way (1)', { clicks: 1 }, async () => {
-      if (known) await link.click(); else await page.goto(`/m/${s.token}`);
+      await link.click();
       await expect(page.getByRole('heading', { name: 'The way in' })).toBeVisible();
     }, info);
     const text = await page.locator('body').innerText();
     expect(text).toContain(ADDRESS);
     await expect(page.locator('[data-way-line]')).toHaveText(STEP_LINES[0]);
-    await expect(page.getByText('YOUR SEAT IS CONFIRMED', { exact: false })).toBeVisible();
+    await expect(page.getByText(/Your seat is confirmed/i)).toBeVisible();
     // Only a map link would be a way to open a map app; none was given, so none is offered.
     await noSideScroll(page, 'the guest page');
     q.check('step 2');
@@ -264,7 +343,7 @@ test.describe(`W1 the guest (site ${SITE_SET}, worker ${WORKER_SET})`, () => {
     await expect(page.getByRole('heading', { name: 'The way in' })).toBeVisible();
     await page.waitForTimeout(1500);
     // Leave the page by the site's own navigation (no reload), so the app stays loaded.
-    await page.getByRole('button', { name: /^shop$/i }).first().click();
+    await primaryNav(page).getByRole('button', { name: /^shop$/i }).click();
     await expect(page).not.toHaveURL(/\/m\//);
     await context.setOffline(true);
     try {
@@ -286,10 +365,8 @@ test.describe(`W1 the guest (site ${SITE_SET}, worker ${WORKER_SET})`, () => {
   });
 
   // ── 4 ────────────────────────────────────────────────────────────────────
-  test('4. during the session she adds a photograph (1); nothing asks her for anything', async ({ page, browser }, info) => {
-    test.fail(ALL, 'W1-4');
+  test('4. the active session stays quiet and only a finished table can issue a thank-you', async ({ page }) => {
     test.setTimeout(240_000);
-    const s = mine(info.project.name);
     const q = quiet(page);
     if (!ALL) {
       // Live: a table of someone's home is not served at all, so there is no session of Ana's to sit at.
@@ -306,69 +383,38 @@ test.describe(`W1 the guest (site ${SITE_SET}, worker ${WORKER_SET})`, () => {
 
     // Her seat at the table that is on now (Launch 1's guest page; the door is "link": a name is a seat).
     await page.goto('/event/rv-ana-table-now');
-    await page.waitForTimeout(1500);
-    const reserve = page.getByRole('button', { name: /Reserve my seat/ }).first();
-    if (await reserve.isVisible()) {
-      await reserve.click();
-      await page.getByRole('dialog').getByRole('button', { name: /Reserve my seat/ }).last().click();
-      await expect(page.getByRole('heading', { name: 'You have a seat.' })).toBeVisible({ timeout: 15_000 });
-      await page.getByRole('dialog').getByRole('button', { name: 'Close' }).first().click();
-      await expect(page.getByRole('link', { name: 'Open your page' })).toBeVisible({ timeout: 15_000 });
-    }
+    const reserve = page.getByTestId('pass-ask');
+    await reserve.getByRole('button', { name: 'Reserve my seat' }).click();
+    await expect(page.getByTestId('my-seat')).toHaveText('Your seat is held');
     await noSideScroll(page, 'the event that is on now');
     await asks.check('the event page, session on');
-    await page.getByRole('link', { name: 'Open your page' }).click();
-    await expect(page.getByText('YOUR SEAT IS CONFIRMED')).toBeVisible();
-    s.liveToken = new URL(page.url()).pathname.split('/').pop();
+    await page.getByRole('link', { name: 'Open your pass' }).click();
+    await expect(page.getByText(/Your seat is confirmed/i)).toBeVisible();
     await noSideScroll(page, 'her page, session on');
     await asks.check('her page, session on');
-    // Is there a photograph control on her own page? The walk says one tap.
-    const photoOnHerPage = await page.getByRole('button', { name: /photograph|photo/i }).count();
-
-    if (!ALL) {
-      expect(photoOnHerPage, 'live: no session gallery').toBe(0);
-      q.check('step 4 live');
-      return;
-    }
-
-    // Ana marks who came and gives Mei her thank-you link, as she would from her table page.
+    await expect(page.getByRole('button', { name: /photograph|photo/i })).toHaveCount(0);
+    // A live sit stays open. Only the after-sit page in step 5 can receive a photo.
     const guests = await api('ana', '/api/me/tables/rv-event-now');
     const seat = (guests.body.guests as Array<{ id: string; full_name: string }>).find(g => g.full_name === 'Mei Guest');
     expect(seat).toBeTruthy();
-    expect((await api('ana', '/api/me/tables/rv-event-now/came', { method: 'PUT', body: { attendee_ids: [seat!.id] } })).status).toBe(200);
+    const early = await api('ana', '/api/me/tables/rv-event-now/came', { method: 'PUT', body: { attendee_ids: [seat!.id] } });
+    expect(early.status).toBe(409);
+    expect(early.body.code).toBe('hosted_table_not_ended');
     const thanks = await api('ana', `/api/me/tables/rv-event-now/guests/${seat!.id}/thanks-link`, { method: 'POST' });
-    expect(thanks.status, JSON.stringify(thanks.body)).toBe(200);
-    s.thanks = thanks.body.credential as string;
-
-    // W1-4 (S2): from her own page there is no way to a photograph during the session.
-    expect.soft(photoOnHerPage, 'W1-4 her own page offers a photograph during the session').toBeGreaterThan(0);
-
-    await page.goto(`/after-sit#${s.thanks}`);
-    await expect(page.getByRole('button', { name: 'Add a photograph' })).toBeVisible({ timeout: 15_000 });
-    await asks.check('the thank-you link during the session');
-    await task(page, '4 add a photograph (1)', { clicks: 1 }, async () => {
-      const chooser = page.waitForEvent('filechooser');
-      await page.getByRole('button', { name: 'Add a photograph' }).click();
-      (await chooser).setFiles({ name: 'cup.png', mimeType: 'image/png', buffer: picture });
-      // The shared photo editor opens first (CLAUDE.md); its "Use photo" is the second tap.
-      await page.getByRole('dialog').getByRole('button', { name: 'Use photo' }).click();
-      await expect(page.getByText(/with the host/i)).toBeVisible({ timeout: 15_000 });
-    }, info);
-    await noSideScroll(page, 'the thank-you during the session');
+    expect(thanks.status).toBe(404);
+    expect(thanks.body).not.toHaveProperty('credential');
     q.check('step 4');
-    void browser;
   });
 
   // ── 5 ────────────────────────────────────────────────────────────────────
   test('5. after: the thank-you shows the teas with links and prices; she keeps a tea (1), leaves words and a photograph and chooses to be named (2 plus typing)', async ({ page }, info) => {
-    test.fail(true, 'W1-5');
     test.setTimeout(240_000);
     const q = quiet(page);
     await signInWithToken(page, 'mei');
     await page.goto(`/after-sit#${MEI_THANKS}`);
     const teas = page.getByRole('region', { name: 'Teas served' });
     await expect(teas).toBeVisible({ timeout: 15_000 });
-    await expect(teas.getByRole('button', { name: 'Old tree white, test', exact: true })).toBeVisible();
+    await expect(teas.getByRole('button', { name: 'Open Old tree white, test', exact: true })).toBeVisible();
     // W1-5 (S3): the poured teas carry no price; a guest opens each tea to learn it.
     expect.soft(await teas.innerText(), 'W1-5 the teas served show their prices').toMatch(/\$\s?\d/);
     // W1-6 (S4): the Guest Book says "to add a photo, choose a tea or the whole setup above", a third photograph place beside the gallery's.
@@ -376,8 +422,8 @@ test.describe(`W1 the guest (site ${SITE_SET}, worker ${WORKER_SET})`, () => {
     await noSideScroll(page, 'the thank-you');
 
     await task(page, '5a save a tea (1)', { clicks: 1 }, async () => {
-      await teas.getByRole('button', { name: 'Save Old tree white, test' }).click();
-      await expect(teas.getByRole('button', { name: 'Unsave Old tree white, test' })).toBeVisible();
+      await teas.getByRole('button', { name: 'Keep Old tree white, test' }).click();
+      await expect(teas.getByRole('button', { name: 'Stop keeping Old tree white, test' })).toBeVisible();
     }, info);
 
     // Words, and the choice of being named: one note, one tick, one send.
@@ -392,10 +438,11 @@ test.describe(`W1 the guest (site ${SITE_SET}, worker ${WORKER_SET})`, () => {
 
     if (ALL) {
       // The photograph from the table, and whether her first name goes with it.
-      await task(page, '5c add a photograph, named (2)', { clicks: 2 }, async () => {
+      await task(page, '5c add a photograph and choose a first name (3)', { clicks: 3 }, async () => {
+        await page.getByRole('checkbox', { name: 'Show my first name with it' }).check();
         const chooser = page.waitForEvent('filechooser');
         await page.getByRole('button', { name: 'Add a photograph' }).click();
-        (await chooser).setFiles({ name: 'cup.png', mimeType: 'image/png', buffer: picture });
+        await (await chooser).setFiles({ name: 'cup.png', mimeType: 'image/png', buffer: picture });
         await page.getByRole('dialog').getByRole('button', { name: 'Use photo' }).click();
         await expect(page.getByText(/with the host/i)).toBeVisible({ timeout: 15_000 });
       }, info);
@@ -417,7 +464,7 @@ test.describe(`W1 the guest (site ${SITE_SET}, worker ${WORKER_SET})`, () => {
     let fieldsAsked = 0;
     let knownAsked = 0;
     await task(page, '6 buy a tea from the thank-you (3)', { clicks: 3 }, async () => {
-      await page.getByRole('region', { name: 'Teas served' }).getByRole('button', { name: 'Old tree white, test', exact: true }).click();
+      await page.getByRole('region', { name: 'Teas served' }).getByRole('button', { name: 'Open Old tree white, test', exact: true }).click();
       await page.getByRole('button', { name: /add to order/i }).click();
       // From a thank-you the order sheet opens on Add to order, no toast to tap (U1-8, todo/review/fixes/taps.md).
       await expect(page.locator('#checkout-location')).toBeVisible();
@@ -443,13 +490,17 @@ test.describe(`W1 the guest (site ${SITE_SET}, worker ${WORKER_SET})`, () => {
     await signInWithToken(page, 'mei');
     if (!ALL) {
       await page.goto('/account/favourites');
-      await expect(page.getByRole('heading', { name: 'Favourites' }), 'live: no Favourites page').toHaveCount(0);
+      await expect(page.getByRole('heading', { name: 'Kept teas' }), 'live: no Favourites page').toHaveCount(0);
       await page.goto('/tea-table');
       await expect(page.getByTestId('tea-table-page'), 'live: no Tea Table page').toHaveCount(0);
       q.check('step 7 live');
       return;
     }
     await page.goto('/shop/product/ft-old-tree-white?store=bali');
+    const kept = page.getByRole('button', { name: 'Kept', exact: true }).first();
+    await expect(kept, 'the tea kept after the sit remains kept on its own page').toBeVisible();
+    await kept.click();
+    await expect(page.getByRole('button', { name: 'Keep', exact: true }).first()).toBeVisible();
     const heartSaved = page.waitForResponse(r => /\/api\/user\/favorites/.test(r.url()) && r.request().method() === 'PUT', { timeout: 8000 }).catch(() => null);
     await task(page, '7a keep a tea (1)', { clicks: 1 }, async () => {
       await page.getByRole('button', { name: 'Keep', exact: true }).first().click();
@@ -471,11 +522,11 @@ test.describe(`W1 the guest (site ${SITE_SET}, worker ${WORKER_SET})`, () => {
 
     await page.goto('/');
     await task(page, '7d reach favourites from Home (2)', { clicks: 2 }, async () => {
-      await page.getByRole('button', { name: 'Your Table' }).first().click();
-      await page.getByRole('button', { name: /remember/ }).click();
+      await openYourTable(page);
+      await page.getByRole('link', { name: 'Teas you kept' }).click();
       await expect(page).toHaveURL(/\/account\/favourites/);
     }, info);
-    await expect(page.getByRole('heading', { name: 'Favourites' })).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByRole('heading', { name: 'Kept teas' })).toBeVisible({ timeout: 15_000 });
     await page.waitForTimeout(4000);
     const text = await page.locator('body').innerText();
     expect.soft(text, 'W1-15 the kept tea is in Favourites').toContain('Old tree white');
@@ -487,7 +538,6 @@ test.describe(`W1 the guest (site ${SITE_SET}, worker ${WORKER_SET})`, () => {
 
   // ── 8 ────────────────────────────────────────────────────────────────────
   test('8. she shares a saved tasting to the Tea Table (2), sees it there signed out, takes it off (2)', async ({ page, browser }, info) => {
-    test.fail(ALL, 'W1-11');
     test.setTimeout(240_000);
     const q = quiet(page);
     await signInWithToken(page, 'mei');
@@ -508,7 +558,7 @@ test.describe(`W1 the guest (site ${SITE_SET}, worker ${WORKER_SET})`, () => {
     }, info);
     // W1-10 (S3), fixed: the choice itself shares (todo/review/fixes/tables.md).
     // W1-11 (S4): behind the sheet the row still says Private.
-    expect.soft(await page.getByText('Private', { exact: true }).count(), 'W1-11 the row stops saying Private once it is shared').toBe(0);
+    await expect(page.getByTestId('journal-share-line'), 'W1-11 the row updates when sharing succeeds').toHaveText('On your page and the Tea Table');
     await page.getByRole('button', { name: 'Close', exact: true }).click();
 
     const seen = await anonContext(browser, page);
@@ -530,7 +580,6 @@ test.describe(`W1 the guest (site ${SITE_SET}, worker ${WORKER_SET})`, () => {
 
   // ── 9 ────────────────────────────────────────────────────────────────────
   test('9. Home: a table to come to, the Tea Table, her favourites and her journal, each in two taps', async ({ page }, info) => {
-    test.fail(true, 'W1-12 and W1-18');
     test.setTimeout(240_000);
     const q = quiet(page);
     await signInWithToken(page, 'mei');
@@ -564,15 +613,15 @@ test.describe(`W1 the guest (site ${SITE_SET}, worker ${WORKER_SET})`, () => {
       expect.soft(await page.locator('main').count(), 'W1-18 one main landmark on the Tea Table').toBe(1);
       await home();
       await task(page, '9c her favourites (2)', { clicks: 2 }, async () => {
-        await page.getByRole('button', { name: 'Your Table' }).first().click();
-        await page.getByRole('button', { name: /remember/ }).click();
+        await openYourTable(page);
+        await page.getByRole('link', { name: 'Teas you kept' }).click();
         await expect(page).toHaveURL(/\/account\/favourites/);
       }, info);
       await home();
     }
     await task(page, '9d her journal (2)', { clicks: 2 }, async () => {
-      await page.getByRole('button', { name: 'Your Table' }).first().click();
-      await page.getByRole('button', { name: /journal/ }).click();
+      await openYourTable(page);
+      await page.getByRole('link', { name: 'Your journal' }).click();
       await expect(page.getByText('Tasting journal').first()).toBeVisible({ timeout: 15_000 });
     }, info);
     await noSideScroll(page, 'the journal');
@@ -601,10 +650,9 @@ test.describe(`W1 the guest (site ${SITE_SET}, worker ${WORKER_SET})`, () => {
       await page.getByRole('link', { name: /Host a table/ }).click();
       await expect(page.getByRole('heading', { level: 1, name: 'Host a table' })).toBeVisible();
       if (!ALL) return; // live: hosting stays closed; what she is told is checked below
-      await page.locator('input[name=date]').fill(day);
-      await page.locator('input[name=time]').fill('19:00');
+      await writeTableCard(page, { date: day });
       await page.getByRole('button', { name: 'Make the table' }).click();
-      await expect(page.getByRole('heading', { level: 1, name: 'Your table is ready' })).toBeVisible({ timeout: 15_000 });
+      await expectTableSet(page);
     }, info);
     if (!ALL) {
       expect(await page.locator('body').innerText(), 'live: she is told hosting is not open yet, or the page is not there').toMatch(/invitation|not open|opens|ask|Host a table/i);

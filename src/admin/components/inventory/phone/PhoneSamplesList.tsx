@@ -2,7 +2,7 @@ import '../../../../styles/manage-rooms.css';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown, ChevronRight, X as XIcon } from 'lucide-react';
 import { api } from '../../../../lib/api';
-import { fmtNum } from '../../../../utils/formatNumber';
+import { stockQuantityLabel } from '../domain';
 import { getThemeTextColor } from '../../../themeUtils';
 import { TASTING_TAXONOMY } from '../../../../data/tastingTaxonomy';
 import type { SupplierOrder } from '../supplierOrder';
@@ -32,7 +32,6 @@ export type SampleHolding = { entry: Record<string, any>; stock_grams: number; s
 export { DEFAULT_TASTE_GRAMS } from './groupStock';
 import { DEFAULT_TASTE_GRAMS } from './groupStock';
 
-const whole = (n: number): string => fmtNum(n, Number.isInteger(n) ? 0 : 2);
 const COLS = 'grid grid-cols-[minmax(0,1fr)_34px_48px] gap-x-2.5 items-stretch';
 
 function teaName(h: SampleHolding): string {
@@ -131,7 +130,7 @@ export const PhoneSamplesList: React.FC<PhoneSamplesListProps> = ({ holdings, gr
         const isOpen = expandAll || open.has(group.key);
         const grams = group.rows.reduce<number | null>((sum, holding) =>
           sum === null || holding.sample_grams == null ? null : sum + Number(holding.sample_grams), 0);
-        const weight = grams === null ? 'weight not recorded' : `${whole(grams)} g`;
+        const weight = grams === null ? 'weight not recorded' : `${stockQuantityLabel(grams)} g`;
         const supplier = groupBy !== 'type' && groupBy !== 'none' ? group.rows[0]?.entry : null;
         return (
           <section key={group.key} aria-label={group.label}>
@@ -245,7 +244,7 @@ const PortionLine: React.FC<{ portion: SamplePortion; label: string; onChanged: 
               className={`relative text-ui-16 leading-none before:absolute before:-inset-3 disabled:opacity-40 ${way === 'taste' ? 'text-tea-gold' : 'text-tea-text-sec hover:text-tea-text'}`}>−</button>
             <button type="button" onClick={() => open('measure')} aria-label={`Weigh ${label}`}
               className={`relative border-b border-dashed before:absolute before:-inset-y-2 before:-inset-x-1 font-mono text-ui-15 tabular-nums text-tea-text border-tea-border`}>
-              {grams == null ? '—' : whole(grams)}<span className="ml-0.5 font-sans text-ui-10 text-tea-text-dim">g</span>
+              {grams == null ? '—' : stockQuantityLabel(grams)}<span className="ml-0.5 font-sans text-ui-10 text-tea-text-dim">g</span>
             </button>
           </div>
         </div>
@@ -265,7 +264,7 @@ const PortionLine: React.FC<{ portion: SamplePortion; label: string; onChanged: 
           />
           <span className="shrink-0">g</span>
           <span className={`min-w-0 truncate text-ui-11 ${tooMuch ? 'text-tea-error' : 'text-tea-text-dim'}`}>
-            {tooMuch ? `only ${whole(grams ?? 0)} there` : left != null ? `leaves ${whole(left)}` : ''}
+            {tooMuch ? `only ${stockQuantityLabel(grams ?? 0)} there` : left != null ? `leaves ${stockQuantityLabel(left)}` : ''}
           </span>
           <button type="button" onClick={() => setWay(null)} className="ml-auto shrink-0 text-ui-13 text-tea-text-sec hover:text-tea-text">Cancel</button>
           <button type="submit" disabled={!valid || tooMuch || saving} className="shrink-0 text-ui-13 text-tea-gold disabled:text-tea-text-dim">{saving ? 'Saving' : 'Save'}</button>
@@ -364,7 +363,7 @@ const SampleSheet: React.FC<{
           : portions.map((p, i) => <PortionLine key={p.id} portion={p} label={p.name || (portions.length > 1 ? `Sample ${i + 1}` : 'Sample')} onChanged={onChanged} />)}
       </div>
       <div className="flex items-center justify-between gap-3 h-9">
-        <span className="text-ui-12 text-tea-text-sec">{holding.stock_grams > 0 ? `${whole(holding.stock_grams)} g in full stock` : 'none in full stock'}</span>
+        <span className="text-ui-12 text-tea-text-sec">{holding.stock_grams > 0 ? `${stockQuantityLabel(holding.stock_grams)} g in full stock` : 'none in full stock'}</span>
         <button type="button" disabled={!canOrder} onClick={onOrder} className="text-ui-13 text-tea-gold disabled:text-tea-text-dim">{canOrder ? 'Order this tea' : 'Add supplier and price to order'}</button>
       </div>
     </section>

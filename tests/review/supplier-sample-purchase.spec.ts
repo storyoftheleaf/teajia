@@ -1,7 +1,7 @@
 import { expect, stubBrowserServices, test } from '../fixtures';
 import { BALI, call, REVIEW_API, REVIEW_SITE, signIn } from './helpers';
 
-test('a fractional supplier sample and its purchased stock arrive independently', async ({ page, context }) => {
+test('a fractional supplier sample and its purchased stock arrive independently', async ({ page, context }, info) => {
   expect(new URL(REVIEW_SITE).hostname).toBe('localhost');
   expect(new URL(REVIEW_API).hostname).toBe('127.0.0.1');
   await context.route('**/*', route => [REVIEW_SITE, REVIEW_API].includes(new URL(route.request().url()).origin)
@@ -121,7 +121,17 @@ test('a fractional supplier sample and its purchased stock arrive independently'
   expect(stock.body.entries.filter((row: { inventory_receipt_line_id: string }) => row.inventory_receipt_line_id === order.lines[0].receipt_line_id)).toMatchObject([{ delta: 37.125 }]);
 
   await page.goto('/admin/stock');
-  await page.getByRole('combobox', { name: 'Show teas' }).selectOption({ label: 'Samples' });
-  const sampleGroup = page.getByTestId('samples-phone').getByRole('region', { name: vendor, exact: true });
-  await expect(sampleGroup.getByText('1 sample · 8.25 g', { exact: true })).toBeVisible();
+  if (info.project.name.startsWith('phone-')) {
+    await page.getByRole('combobox', { name: 'Show teas' }).selectOption({ label: 'Samples' });
+    const sampleGroup = page.getByTestId('samples-phone').getByRole('region', { name: vendor, exact: true });
+    await expect(sampleGroup.getByText('1 sample · 8.25 g', { exact: true })).toBeVisible();
+  } else {
+    await page.getByRole('navigation', { name: 'Where teas are on their path' }).getByRole('button', { name: /^Samples\b/ }).click();
+    const sampleGroup = page.locator(`[data-stock-group="${vendor}"]`);
+    await expect(sampleGroup.getByText('1 tea', { exact: true })).toBeVisible();
+    await expect(sampleGroup.getByText('8.25 g', { exact: true })).toBeVisible();
+    await sampleGroup.getByRole('button', { name: 'Expand ' + vendor, exact: true }).click();
+    await expect(sampleGroup.getByText(name, { exact: true })).toBeVisible();
+    await expect(sampleGroup).toContainText('on the way, 212.875 g');
+  }
 });

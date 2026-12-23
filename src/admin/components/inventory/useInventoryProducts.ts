@@ -1,6 +1,6 @@
 import { retailValueFor } from '../../lib/inventoryMetrics';
 import { inventoryTeaType } from '../../../wisdom/vocabulary';
-import { useEffect, useMemo, useRef } from 'react';
+import { useMemo, useRef } from 'react';
 import Fuse from 'fuse.js';
 import type { Product } from '../../types';
 import {
@@ -73,21 +73,14 @@ export function useInventoryProducts({
   if (!isEditMode && frozenOrderRef.current) {
     frozenOrderRef.current = null;
   }
-  // Fuse in a ref so it doesn't appear in processedProducts deps. Rebuilding only
-  // when local products change prevents edit keystrokes from double-recomputing.
-  const fuseRef = useRef<Fuse<Product>>(new Fuse(localProducts, {
+  // A search must use the rows for this render. Replacing an index in an
+  // effect leaves the previous holdings in the memoized results after refresh.
+  const searching = Boolean(searchQuery);
+  const searchIndex = useMemo(() => searching ? new Fuse(localProducts, {
     keys: ['givenName', 'productName', 'chineseName', 'originRegion', 'vendor'],
     threshold: 0.3,
     ignoreLocation: true,
-  }));
-
-  useEffect(() => {
-    fuseRef.current = new Fuse(localProducts, {
-      keys: ['givenName', 'productName', 'chineseName', 'originRegion', 'vendor'],
-      threshold: 0.3,
-      ignoreLocation: true,
-    });
-  }, [localProducts]);
+  }) : null, [localProducts, searching]);
 
   const activeColumnDefs = useMemo(
     () => inventoryCategory === 'teaware' ? TEAWARE_COLUMN_DEFS : TEA_COLUMN_DEFS,
@@ -108,8 +101,8 @@ export function useInventoryProducts({
       result = result.filter(p => p.type !== 'Teaware');
     }
 
-    if (searchQuery) {
-      result = fuseRef.current.search(searchQuery).map(r => r.item).filter(p =>
+    if (searchIndex) {
+      result = searchIndex.search(searchQuery).map(r => r.item).filter(p =>
         inventoryCategory === 'teaware' ? p.type === 'Teaware' : p.type !== 'Teaware'
       );
     }
@@ -215,7 +208,7 @@ export function useInventoryProducts({
     }
 
     return sorted;
-  }, [localProducts, searchQuery, filterType, draftTriage, teaTypeFilter, tastingFilter, inventorySortConfig, inventoryCategory, isEditMode, personalTastingByProductId, writingSummaryByProductId, incomingByProductId, summaryStatus]);
+  }, [localProducts, searchIndex, searchQuery, filterType, draftTriage, teaTypeFilter, tastingFilter, inventorySortConfig, inventoryCategory, isEditMode, personalTastingByProductId, writingSummaryByProductId, incomingByProductId, summaryStatus]);
 
   const visibleCols = useMemo(() => activeColumnDefs.filter(col => {
     const isCostCol = col.key === 'costAmount' || col.key === 'costPerGramUSD';
@@ -273,7 +266,6 @@ export function useInventoryProducts({
       const retail = retailValueFor(p);
       group.totalRetail = group.totalRetail === null || retail === null ? null : group.totalRetail + retail;
     }
-    for (const g of Object.values(groups)) g.totalStock = Math.round(g.totalStock);
     // Teas with no supplier collect at the bottom under a name that says so,
     // so they never disappear from the supplier view.
     if (inventoryGroupBy === 'vendor' && groups.Unknown) groups.Unknown.label = 'Unknown supplier';

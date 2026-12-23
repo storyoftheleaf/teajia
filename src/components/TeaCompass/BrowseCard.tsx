@@ -191,7 +191,9 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
   // The horizontal card has no column head to name the currency, so its mark stands with the amount.
   const mark = moneyMark(pricePreference.currency === 'source' ? entry.priceCurrency : pricePreference.currency);
   const perGram = Number(amounts.perGram.replace(/,/g, ''));
-  const priceValue = <LibraryInlineValue className="text-ui-16 font-semibold text-tea-text" value={entry.priceAmount == null ? '' : String(entry.priceAmount)} display={!wide ? amounts.quote : amounts.quote === '—' ? 'Add price' : `${mark}${amounts.quote.replace(/\.00$/, '')}`} label={`Edit quote in ${amounts.sourceCurrency} for ${title}`} hint={`Original ${amounts.sourceCurrency}`} numeric readOnly={readOnly} onSave={saveField('priceAmount')} />;
+  const displayQuote = !wide ? amounts.quote : entry.priceAmount == null ? 'Add price'
+    : amounts.quote === '—' ? '—' : `${mark}${amounts.quote.replace(/\.00$/, '')}`;
+  const priceValue = <LibraryInlineValue className="text-ui-16 font-semibold text-tea-text" value={entry.priceAmount == null ? '' : String(entry.priceAmount)} display={displayQuote} label={`Edit quote in ${amounts.sourceCurrency} for ${title}`} hint={`Original ${amounts.sourceCurrency}`} numeric readOnly={readOnly} onSave={saveField('priceAmount')} />;
   const weightValue = entry.category === 'teaware' ? '1 piece' : <LibraryQuoteWeight title={title} weight={entry.pricePerUnitGrams} packWeight={entry.packSizeGrams} form={entry.form} readOnly={readOnly} onSave={(value, form) => savePatch({ ...libraryInlinePatch(entry, 'pricePerUnitGrams', value), ...(form ? { form } : {}) })} />;
   const pair = redesign && <DecisionPair full look={redesign!.pairLook} value={pairAnswerOf(entry) ?? (libraryWanted(entry, purchaseState) ? 'want' : null)} note={entry.sampleState === 'requested' ? sampleStatus : null} disabled={actionBusy}
             label={`Want or reject ${title}`} testId="library-card-pair"
@@ -242,7 +244,8 @@ export const BrowseCard: React.FC<BrowseCardProps> = ({ entry, stockProductId, r
           <TeaCardMetric label={entry.category === 'teaware' ? 'Price / piece' : 'Per gram'}>
             <strong className="text-ui-16 text-tea-text" aria-label={entry.category === 'tea' && !knownWeight ? 'Per gram unknown, add weight' : undefined}>{entry.category === 'tea' && !knownWeight ? '—' : amounts.perGram}</strong>
           </TeaCardMetric>
-          <TeaCardMetric label={pricePreference.currency === 'source' ? `${priceWord} · ${amounts.currency}` : priceWord}>
+          <TeaCardMetric label={plain && amounts.quote !== '—' ? <span className="uppercase">{amounts.currency}</span>
+            : pricePreference.currency === 'source' ? `${priceWord} · ${amounts.currency}` : priceWord}>
             {priceValue}
           </TeaCardMetric>
           <TeaCardMetric label={entry.category === 'teaware' ? 'Quoted quantity' : plain ? 'g' : 'Weight (g)'}>

@@ -1353,6 +1353,18 @@ describe('searching every holding at once', () => {
     expect(hits[0].to).toMatch(/^\/wisdom\/cultivar\//);
   });
 
+  it('withholds a typed result before ranking the remaining matches and applying the limit', () => {
+    const [first, next] = searchHoldings('Wuyi');
+    const [, , kind, id] = first.to.split('/');
+    expect(kind).toBe('region');
+    expect(searchHoldings('Wuyi', 1, [
+      { node_type: 'region', node_id: id, public_state: 'inherit', is_public: false },
+    ])).toEqual([next]);
+    expect(searchHoldings('Wuyi', 1, [
+      { node_type: 'mark', node_id: id, public_state: 'hidden', is_public: false },
+    ])).toEqual([first]);
+  });
+
   it('reaches every holding', () => {
     expect(searchHoldings('7572')[0]?.holding).toBe('Marks');
     expect(searchHoldings('Menghai Tea Factory')[0]?.holding).toBe('Producers');

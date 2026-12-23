@@ -19,10 +19,15 @@ test('a guest opens and edits their own reflection in Your sits without a shop m
   await fixtureGuest(page, 'mei');
   await page.goto('/m/ft-magic-mei');
   const reflection = page.getByRole('region', { name: 'Private reflection', exact: true });
-  await reflection.getByRole('textbox', { name: 'Only you can read this' }).fill(ORIGINAL);
+  const note = reflection.getByRole('textbox', { name: 'Only you can read this' });
+  await expect(note).toBeVisible();
+  const bounds = await note.boundingBox();
+  expect(bounds!.x).toBeGreaterThan(0);
+  expect(bounds!.x + bounds!.width).toBeLessThan(page.viewportSize()!.width);
+  await note.fill(ORIGINAL);
   await reflection.getByRole('button', { name: 'Save reflection' }).click();
   await expect(reflection.getByRole('status')).toHaveText('Private reflection saved');
-  await reflection.getByRole('link', { name: 'Your sits', exact: true }).click();
+  await reflection.getByRole('link', { name: 'Your tables', exact: true }).click();
   await expect(page).toHaveURL(/\/account\/sits$/);
 
   const archive = page.getByRole('region', { name: 'Private session archive', exact: true });
@@ -59,6 +64,9 @@ test('a guest opens and edits their own reflection in Your sits without a shop m
     await other.close();
   }
 
+  await page.goBack();
+  await expect(note).toHaveValue(EDITED);
+  await reflection.getByRole('link', { name: 'Your tables', exact: true }).click();
   await page.reload();
   await expect(archive.getByText(EDITED, { exact: true })).toBeVisible();
 });

@@ -7506,7 +7506,8 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
   .commerce-dock[data-tea-product-order] .alcove-dock-collect[data-active='true'] { color: var(--tea-gold-lt); }
   .commerce-dock[data-tea-product-order] .alcove-dock-decision { flex: 1 1 auto; min-inline-size: 0; }
   .commerce-dock[data-tea-product-order] .alcove-dock-amount { flex: 1 1 auto; min-inline-size: 0; padding: 0 var(--space-2); }
-  .commerce-dock[data-tea-product-order] .alcove-dock-amount-text > span { align-items: baseline; gap: var(--space-2); }
+  /* Keep a long currency total visible. The full rate can sit under the weight. */
+  .commerce-dock[data-tea-product-order] .alcove-dock-amount-text > span { align-items: baseline; flex-wrap: wrap; gap: 0 var(--space-2); }
   .commerce-dock[data-tea-product-order] .alcove-dock-amount-text .font-display,
   .commerce-dock[data-tea-product-order] .alcove-dock-rate,
   .commerce-dock[data-tea-product-order] .alcove-dock-cta-total {
@@ -7524,7 +7525,6 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
   .commerce-dock[data-tea-product-order] .alcove-dock-decision { align-items: center; gap: var(--space-2); }
   .commerce-dock[data-tea-product-order] .alcove-dock-amount { align-self: center; block-size: var(--ledge-field-h); min-block-size: 0; border-width: 0; padding: 0 var(--space-3); }
   .commerce-dock[data-tea-product-order] .alcove-dock-amount-text { flex: 1 1 auto; min-inline-size: 0; }
-  .commerce-dock[data-tea-product-order] .alcove-dock-amount-text > span { gap: var(--space-3); }
   .commerce-dock[data-tea-product-order] .alcove-dock-caret { margin-inline-start: auto; align-self: center; }
   .commerce-dock[data-tea-product-order] .alcove-dock-decision:has(.alcove-dock-add-total) .alcove-dock-cta-total { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0; }
   .commerce-dock[data-tea-product-order] .alcove-dock-add { 
@@ -7576,7 +7576,7 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
     font-variant-numeric: lining-nums tabular-nums; color: var(--tea-text);
   }
   :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button > span:first-child > span + span {
-    min-inline-size: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    min-inline-size: 0; margin: 0; white-space: normal; line-height: 1.25; text-wrap: balance;
     font-family: var(--font-display); font-size: var(--ledge-word); text-transform: none; letter-spacing: 0.01em; color: var(--tea-text-sec);
   }
   /* "Other amount" and "The cake" are words, not figures: they take the first two columns. */
@@ -7593,6 +7593,12 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
   :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > p {
     padding-inline: 0; font-family: var(--font-display); font-size: var(--ledge-word); color: var(--tea-text-sec);
   }
+}
+
+@media (max-width: 374px) {
+  .commerce-dock[data-tea-product-order] .alcove-dock-amount { padding-inline: var(--space-2); gap: var(--space-1); }
+  .commerce-dock[data-tea-product-order] .alcove-dock-add { padding-inline: var(--space-2); }
+  :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button { padding-block: var(--space-2); column-gap: var(--space-2); }
 }
 
 /* The whole piece as it comes (a cake, a brick, one sealed box) is boxed in

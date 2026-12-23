@@ -13,7 +13,7 @@ test('a private purchased tea opens from its receipt and responds to withdrawn a
   const id = 'rv-paid-chest-' + width;
   const number = 'RV-CHEST-' + width;
   const tea = 'Fixture paid chest tea ' + width;
-  const product = 'ft-tea-white';
+  const product = 'rv-private-tea-' + width;
   const productPath = '/api/s/bali/products/' + product;
   const receipt = '/account/orders/' + id;
   const owner = { ...await login(page, 'owner'), account: BALI };
@@ -22,10 +22,6 @@ test('a private purchased tea opens from its receipt and responds to withdrawn a
     method: 'POST', data: { token: width.repeat(10) + 'cc' },
   });
   expect(kept.status).toBe(200);
-  const unpublished = await call(page, owner, '/api/products/' + product + '/publication', {
-    method: 'PUT', data: { is_public: false, catalog_visible: false },
-  });
-  expect(unpublished.status, JSON.stringify(unpublished.body)).toBe(200);
   expect((await call(page, null, productPath)).status).toBe(404);
   const boughtPath = '/api/me/bought-teas';
   const watched = (data: { teas: Array<{ product_id: string }> }) => data.teas.find(item => item.product_id === product);
@@ -34,19 +30,22 @@ test('a private purchased tea opens from its receipt and responds to withdrawn a
   });
 
   await page.goto(receipt, { waitUntil: 'domcontentloaded' });
-  const buyAgain = page.getByRole('link', { name: 'Buy again', exact: true });
-  await expect(buyAgain).toBeVisible({ timeout: 25_000 });
-  await buyAgain.tap();
+  const viewTea = page.getByRole('button', { name: 'View ' + tea, exact: true });
+  await expect(viewTea).toBeVisible({ timeout: 25_000 });
+  await expect(page.getByRole('link', { name: 'Buy again', exact: true })).toHaveCount(0);
+  await viewTea.tap();
   await expect(page).toHaveURL(new RegExp('/shop/product/' + product + '\\?store=bali$'));
   const privateTea = page.getByRole('heading', { name: tea, exact: true });
   await expect(privateTea).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Add to order' })).toHaveCount(0);
+  await expect(page.locator('.commerce-dock[data-page-order]')).toHaveCount(0);
   await page.reload({ waitUntil: 'domcontentloaded' });
   const returnControl = page.getByRole('button', { name: 'Back to receipt', exact: true });
   await expect(returnControl).toBeVisible();
   await returnControl.tap();
   await expect(page).toHaveURL(REVIEW_SITE + receipt);
   await expect(page.getByRole('heading', { name: 'Order ' + number })).toBeVisible();
-  await buyAgain.tap();
+  await viewTea.tap();
 
   // Older code reached the fallback on a failed public request but skipped it
   // on a genuine 404. This probe also verifies that transient catalogue errors

@@ -5,7 +5,7 @@
  *   set -a; . test-results/review/slot-3.env; set +a
  *   REVIEW_CHROMIUM=... npx playwright test -c tests/review/review.config.ts --trace off owner-walk
  *
- * Every task starts at Manage's front page (Today, /admin/dashboard) and counts real taps.
+ * Every task starts at Your Table (/account), where Manage lives, and counts real taps.
  * Data the fixture does not hold (a report, host credit) is filed through the real routes
  * as the guest or the host, as a person would. Tests and findings only; no product code.
  */
@@ -13,25 +13,29 @@ import { expect, test } from '../fixtures';
 import type { Page } from '@playwright/test';
 import { BALI, REVIEW_API, call, login, noSideScroll, quiet, signIn, task } from './helpers';
 
-const TODAY = '/admin/dashboard';
+const TODAY = '/account';
 const RUN = Date.now().toString(36).slice(-4);
 
 async function settle(page: Page) { await page.waitForLoadState('networkidle').catch(() => {}); }
 
-/** A Manage room by its word: the desktop rail, or the phone's bar, or the phone's Menu. */
-async function room(page: Page, name: string | RegExp) {
-  const direct = page.getByRole('link', { name, exact: typeof name === 'string' }).or(page.getByRole('button', { name, exact: typeof name === 'string' })).filter({ visible: true } as any);
-  if (await direct.count()) { await direct.first().click(); return; }
-  await page.getByRole('button', { name: 'Menu' }).click();
-  await page.getByRole('link', { name, exact: typeof name === 'string' }).or(page.getByRole('button', { name, exact: typeof name === 'string' })).first().click();
+/** Manage opens from Your Table. Settings is personal first, then the shop. */
+async function room(page: Page, name: 'Settings' | 'Publish' | 'Sales' | 'Sessions') {
+  const main = page.getByRole('main').first();
+  await main.getByRole('link', { name, exact: true }).click();
+  if (name === 'Settings') {
+    await page.getByRole('group', { name: 'Settings' }).getByRole('button', { name: 'Your shop' }).click();
+    await page.getByRole('link', { name: 'Open shop settings' }).click();
+    await expect(page).toHaveURL(/\/admin\/account-settings$/);
+  }
 }
 
 /**
  * A page that lives under a room (Guest notes under Publish). On the desktop the room's column lists
  * it. If a size shows no door to it, that is recorded as a finding and the walk goes on by address.
  */
-async function child(page: Page, roomName: string, childName: string, fallback: string, info: { project: { name: string } }) {
+async function child(page: Page, roomName: 'Publish', childName: string, fallback: string, info: { project: { name: string } }) {
   await room(page, roomName);
+  await expect(page.getByRole('heading', { name: 'Magazine', level: 1 })).toBeVisible();
   const door = page.getByRole('link', { name: childName, exact: true }).or(page.getByRole('button', { name: childName, exact: true })).filter({ visible: true } as any);
   await door.first().waitFor({ timeout: 4000 }).catch(() => {});
   if (await door.count()) { await door.first().click(); return; }
@@ -46,7 +50,8 @@ async function child(page: Page, roomName: string, childName: string, fallback: 
  */
 async function fresh(page: Page) {
   const next = await page.context().newPage();
-  await next.goto(TODAY); await settle(next);
+  await next.goto(TODAY);
+  await expect(next.getByRole('main').first().getByRole('link', { name: 'Publish', exact: true })).toBeVisible({ timeout: 20_000 });
   return next;
 }
 
@@ -55,7 +60,7 @@ async function ownerPage(page: Page) {
   return s;
 }
 
-// ── 7. The same three actions through /mcp (runs first: it must see the order still waiting) ──
+// ── 7. The same three actions through /mcp ──
 
 test.describe('the owner by tool', () => {
   test.beforeEach(({}, info) => test.skip(info.project.name !== 'desktop-1280', 'tool calls do not depend on the size'));
@@ -63,65 +68,74 @@ test.describe('the owner by tool', () => {
   test('7. host approval, a Tea Table hold, and a Filled order, each previews then needs the confirm', async ({ page }) => {
     const owner = await login(page, 'owner'); owner.account = BALI;
     const minted = await call(page, owner, '/api/admin/mcp-tokens', { method: 'POST', data: { label: `w3-${RUN}`, scopes: ['admin:write', 'stock:write', 'inventory:read', 'catalog:write', 'sales:write', 'orders:write'] } });
-    console.log('MINT', minted.status, JSON.stringify(minted.body).replace(/"token":"[^"]+"/, '"token":"..."'));
     expect(minted.status).toBe(201);
-    const token = minted.body.token as string;
-    let id = 1;
-    const rpc = async (method: string, params: unknown) => {
-      const res = await page.request.post(`${REVIEW_API}/mcp`, {
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream', Authorization: `Bearer ${token}` },
-        data: { jsonrpc: '2.0', id: id++, method, params },
-      });
-      const text = (await res.text()).trim();
-      const line = text.startsWith('data:') ? text.split('\n').find(l => l.startsWith('data:'))!.slice(5) : text;
-      return { status: res.status(), json: JSON.parse(line) };
-    };
-    const tool = async (name: string, args: unknown) => {
-      const r = await rpc('tools/call', { name, arguments: args });
-      const t = r.json?.result?.content?.[0]?.text;
-      let body: any = t; try { body = JSON.parse(t); } catch { /* text */ }
-      return { status: r.status, error: r.json?.error, isError: r.json?.result?.isError, body };
-    };
-    const listed = await rpc('tools/list', {});
-    const names: string[] = (listed.json?.result?.tools ?? []).map((t: any) => t.name);
-    console.log('OWNER TOOLS (new ones):', names.filter(n => /host|tea_table|credit|stop|let_host|report|house|top_tea|article|card|fulfill|invoice/.test(n)).join(', '));
-    const hasTool = (n: string) => names.includes(n);
-    console.log('ALL TOOLS:', names.join(' '));
+    try {
+      const token = minted.body.token as string;
+      let id = 1;
+      const rpc = async (method: string, params: unknown) => {
+        const res = await page.request.post(`${REVIEW_API}/mcp`, {
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json, text/event-stream', Authorization: `Bearer ${token}` },
+          data: { jsonrpc: '2.0', id: id++, method, params },
+        });
+        const text = (await res.text()).trim();
+        const line = text.startsWith('data:') ? text.split('\n').find(l => l.startsWith('data:'))!.slice(5) : text;
+        return { status: res.status(), json: JSON.parse(line) };
+      };
+      const tool = async (name: string, args: unknown) => {
+        const r = await rpc('tools/call', { name, arguments: args });
+        const t = r.json?.result?.content?.[0]?.text;
+        let body: any = t; try { body = JSON.parse(t); } catch { /* text */ }
+        return { status: r.status, error: r.json?.error, isError: r.json?.result?.isError, body };
+      };
+      const listed = await rpc('tools/list', {});
+      const names: string[] = (listed.json?.result?.tools ?? []).map((t: any) => t.name);
+      console.log('OWNER TOOLS (new ones):', names.filter(n => /host|tea_table|credit|stop|let_host|report|house|top_tea|article|card|fulfill|invoice/.test(n)).join(', '));
+      const hasTool = (n: string) => names.includes(n);
+      console.log('ALL TOOLS:', names.join(' '));
 
-    const twoStep = async (name: string, args: Record<string, unknown>, label: string, confirmWith: Record<string, unknown> = {}) => {
-      if (!hasTool(name)) { console.log(`NO TOOL: ${name} (${label})`); return null; }
-      const preview = await tool(name, args);
-      console.log(`${label} PREVIEW:`, JSON.stringify(preview.body).slice(0, 300));
-      const ticket = preview.body?.confirmation_token ?? preview.body?.confirm ?? preview.body?.ticket;
-      expect(ticket, `${label}: a preview carries a confirmation token`).toBeTruthy();
-      // A preview alone changes nothing; the confirm commits.
-      const done = await tool(name, { ...confirmWith, confirm: ticket });
-      console.log(`${label} CONFIRM:`, String(JSON.stringify(done.body ?? { status: done.status, error: done.error, isError: done.isError })).slice(0, 300));
-      return { preview, done };
-    };
-    const jun = await login(page, 'jun');
-    await twoStep('set_host_approval', { user_id: (await call(page, jun, '/api/auth/me')).body.user?.id ?? (await call(page, jun, '/api/auth/me')).body.id, approved: true }, 'approve host');
-    await twoStep('stop_host', { user_id: (await call(page, jun, '/api/auth/me')).body.user?.id ?? (await call(page, jun, '/api/auth/me')).body.id }, 'stop host');
-    await twoStep('let_host_again', { user_id: (await call(page, jun, '/api/auth/me')).body.user?.id ?? (await call(page, jun, '/api/auth/me')).body.id }, 'let host again');
-    // Tea Table: find a piece through the owner's own route.
-    const manage = await call(page, owner, '/api/admin/tea-table');
-    console.log('TEA TABLE MANAGE ROUTE', manage.status);
-    const items = (manage.body?.items ?? []) as any[];
-    console.log('TEA TABLE PIECES', JSON.stringify(items.map(i => ({ kind: i.kind, id: i.id, hidden: i.hidden, showing: i.showing }))));
-    expect(items[0], 'the fixture has a piece on the Tea Table').toBeTruthy();
-    await twoStep('hold_tea_table_piece', { kind: items[0].kind, id: items[0].id, days: 2 }, 'hold piece');
-    await twoStep('hide_tea_table_piece', { kind: items[0].kind, id: items[0].id }, 'hide piece');
-    const after = await call(page, owner, '/api/admin/tea-table');
-    expect(after.body.items[0], 'the tool hide is seen by the owner screen').toMatchObject({ hidden: true });
-    await call(page, owner, '/api/admin/tea-table/hide', { method: 'POST', data: { kind: items[0].kind, id: items[0].id, hidden: false } });
-    // Sales: Filled.
-    await twoStep('fulfill_invoice', { invoice_id: 'l5-guest-order' }, 'fill order', { invoice_id: 'l5-guest-order' });
-    // What the owner can do in Manage from the five launches, and whether any tool does it.
-    const owned = names.filter(n => /credit|reach|report|house|portfolio|top_tea|offer|card|wisdom_claim/.test(n));
-    console.log('TOOLS FOR CREDIT / REACH / REPORTS / HOUSES / TOP TEAS / OFFERS / CARD:', owned.join(', ') || 'none');
-    expect.soft(owned.filter(n => /credit/.test(n)), 'a tool to approve or decline host credit').not.toEqual([]);
-    expect.soft(owned.filter(n => /reach/.test(n)), 'a tool to set a host\'s reach').not.toEqual([]);
-    expect.soft(owned.filter(n => /report/.test(n) && n !== 'report'), 'a tool to read and resolve reports').not.toEqual([]);
+      const twoStep = async (name: string, args: Record<string, unknown>, label: string, confirmWith: Record<string, unknown> = {}) => {
+        expect(hasTool(name), `Owner can ${label} with ${name}`).toBe(true);
+        const preview = await tool(name, args);
+        const ticket = preview.body?.confirmation_token ?? preview.body?.confirm ?? preview.body?.ticket;
+        expect(Boolean(ticket), `${label}: a preview carries a confirmation token`).toBe(true);
+        // A preview alone changes nothing; the confirm commits.
+        const done = await tool(name, { ...confirmWith, confirm: ticket });
+        expect(done.body?.committed, `${label} confirmation succeeds`).toBe(true);
+        return { preview, done };
+      };
+      const jun = await login(page, 'jun');
+      await twoStep('set_host_approval', { user_id: (await call(page, jun, '/api/auth/me')).body.user?.id ?? (await call(page, jun, '/api/auth/me')).body.id, approved: true }, 'approve host');
+      await twoStep('stop_host', { user_id: (await call(page, jun, '/api/auth/me')).body.user?.id ?? (await call(page, jun, '/api/auth/me')).body.id }, 'stop host');
+      await twoStep('let_host_again', { user_id: (await call(page, jun, '/api/auth/me')).body.user?.id ?? (await call(page, jun, '/api/auth/me')).body.id }, 'let host again');
+      // Tea Table: find a piece through the owner's own route.
+      const manage = await call(page, owner, '/api/admin/tea-table');
+      console.log('TEA TABLE MANAGE ROUTE', manage.status);
+      const items = (manage.body?.items ?? []) as any[];
+      console.log('TEA TABLE PIECES', JSON.stringify(items.map(i => ({ kind: i.kind, id: i.id, hidden: i.hidden, showing: i.showing }))));
+      expect(items[0], 'the fixture has a piece on the Tea Table').toBeTruthy();
+      await twoStep('hold_tea_table_piece', { kind: items[0].kind, id: items[0].id, days: 2 }, 'hold piece');
+      await twoStep('hide_tea_table_piece', { kind: items[0].kind, id: items[0].id }, 'hide piece');
+      const after = await call(page, owner, '/api/admin/tea-table');
+      expect(after.body.items[0], 'the tool hide is seen by the owner screen').toMatchObject({ hidden: true });
+      await call(page, owner, '/api/admin/tea-table/hide', { method: 'POST', data: { kind: items[0].kind, id: items[0].id, hidden: false } });
+      // Keep this independent of the phone walk, which may already have filled the guest orders.
+      const draft = await call(page, owner, '/api/invoices', { method: 'POST', data: {
+        invoice: { customer_name: 'Review buyer ' + RUN, display_currency: 'USD', status: 'Draft' },
+        lineItems: [{ product_id: 'ft-tea-white', quantity: 1, price_at_sale: 0.5 }],
+      } });
+      expect(draft.status).toBe(201);
+      const order = { invoice_id: draft.body.id };
+      const filled = await twoStep('fulfill_invoice', order, 'fill order', order);
+      expect(filled.done.body).toMatchObject({ ...order, status: 'Filled', items_fulfilled: 1 });
+      // What the owner can do in Manage from the five launches, and whether any tool does it.
+      const owned = names.filter(n => /credit|reach|report|house|portfolio|top_tea|offer|card|wisdom_claim/.test(n));
+      console.log('TOOLS FOR CREDIT / REACH / REPORTS / HOUSES / TOP TEAS / OFFERS / CARD:', owned.join(', ') || 'none');
+      expect.soft(owned.filter(n => /credit/.test(n)), 'a tool to approve or decline host credit').not.toEqual([]);
+      expect.soft(owned.filter(n => /reach/.test(n)), 'a tool to set a host\'s reach').not.toEqual([]);
+      expect.soft(owned.filter(n => /report/.test(n) && n !== 'report'), 'a tool to read and resolve reports').not.toEqual([]);
+    } finally {
+      expect((await call(page, owner, '/api/admin/mcp-tokens/' + minted.body.id, { method: 'DELETE' })).status).toBe(200);
+    }
   });
 });
 
@@ -174,9 +188,14 @@ test.describe('the owner walk', () => {
     }, info);
     // The guest-facing effect: Jun may not make a table now.
     const jun = await login(page, 'jun');
-    const made = await call(page, jun, '/api/me/tables', { method: 'POST', data: { title: 'Stopped table' } });
-    expect([403, 404, 409, 400, 405, 422]).toContain(made.status);
+    const made = await call(page, jun, '/api/me/tables', { method: 'POST', data: {
+      date: new Date(Date.now() + 7 * 86_400_000).toISOString().slice(0, 10),
+      time: '15:30', timezone: 'Asia/Makassar', seats: 4, door: 'request',
+    } });
+    // A stopped host with no earlier table sees a closed route. A host with a record gets a refusal.
+    expect([403, 404], 'A stopped host cannot create an otherwise valid table').toContain(made.status);
     await page.getByRole('button', { name: /Let them host again/ }).click();
+    await expect(page.getByTestId('hosting-panel').getByRole('button', { name: 'Stop all hosting' })).toBeVisible();
   });
 
   test('2. reads a report about a session and acts on it', async ({ page: first }, info) => {
@@ -299,7 +318,7 @@ test.describe('the owner walk', () => {
     page = await fresh(page);
     await task(page, 'owner: print the card for a table', 2, async () => {
       await room(page, 'Sessions');
-      await page.getByText('A card for the table, test').first().click();
+      await page.getByRole('button', { name: /^A card for the table, test,/ }).click();
       await page.getByRole('link', { name: /Print a card for the table/ }).click();
       await expect(page).toHaveURL(/\/card$/);
     }, info);

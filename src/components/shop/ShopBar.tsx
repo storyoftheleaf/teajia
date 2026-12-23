@@ -5,6 +5,7 @@ import { AnchoredMenu } from '../shared/AnchoredMenu';
 import { Button } from '../shared/Button';
 import { useAppStore } from '../../lib/store';
 import { CURRENCY_OPTIONS } from './CurrencySelect';
+import { useShopPrice } from './shopPrice';
 import { ShareCollectionButton } from './ShareCollection';
 
 /**
@@ -156,7 +157,7 @@ const DrawerMark: React.FC<{
 );
 
 export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFilters; ware?: ShopWareFilters }> = ({ head, filters, ware }) => {
-  const currency = useAppStore(s => s.currency);
+  const { code: currency, currencyCodes } = useShopPrice();
   const setCurrency = useAppStore(s => s.setCurrency);
   const saved = head?.activeTab === 'collection' ? head.saved : undefined;
   const [drawer, setDrawer] = useState<DrawerId | null>(saved ? 'saved' : null);
@@ -230,7 +231,7 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
     price: (
       <div className="flex w-full flex-wrap items-center gap-x-3 lg:gap-x-5">
         <div role="group" aria-label="Currency" className="flex min-w-0 flex-1 flex-wrap gap-x-2.5 min-[390px]:gap-x-3 lg:gap-x-5">
-          {CURRENCY_OPTIONS.map(option => (
+          {CURRENCY_OPTIONS.filter(option => currencyCodes.includes(option.code)).map(option => (
             <button
               key={option.code}
               type="button"

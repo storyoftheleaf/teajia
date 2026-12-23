@@ -49,6 +49,19 @@ async function seedRecords(page: Page, role: 'owner' | 'staff' = 'owner', accoun
   await page.route('**/api/admin/events/pending-attendees', route => route.fulfill({ json: [] }));
 }
 
+test('the sessions toolbar keeps New session alongside the other actions on a narrow phone', async ({ page }) => {
+  await seedRecords(page);
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('/admin/events');
+  await expect(page.getByText('Unrelated tea', { exact: true })).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const actions = ['Pour', 'Tastings', 'Venues', 'New session'].map(name => page.getByRole('button', { name, exact: true }));
+  for (const action of actions) await expect(action).toBeInViewport({ ratio: 1 });
+  const boxes = await Promise.all(actions.map(action => action.boundingBox()));
+  expect(Math.max(...boxes.map(box => box!.y)) - Math.min(...boxes.map(box => box!.y))).toBeLessThan(10);
+  await actions[3].click({ trial: true });
+});
+
 test('a saved sale finds a past session by title on click and fresh entry', async ({ page }) => {
   await seedRecords(page);
   await page.goto('/admin/activity?tab=orders');

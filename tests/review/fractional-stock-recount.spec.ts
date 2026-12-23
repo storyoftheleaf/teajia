@@ -23,11 +23,12 @@ async function openFixtureTeaStock(page: Page) {
   });
   expect(created.status, JSON.stringify(created.body)).toBe(201);
   const id = created.body.id as string;
-  const row = page.getByRole('button', { name: new RegExp(tea) }).first();
+  const row = page.getByTestId('stock-phone').getByRole('button', { name: new RegExp('^' + tea) });
   const open = async () => {
-    const supplier = page.getByRole('navigation', { name: 'Groups' }).getByRole('button', { name: /^Unknown supplier,/ });
-    await expect(supplier).toBeVisible({ timeout: 20_000 });
-    await supplier.tap();
+    // A single supplier has no Groups rail. Search also finds this exact tea
+    // when another supplier has already been added by a different walk.
+    await page.getByRole('button', { name: 'Search stock', exact: true }).tap();
+    await page.getByRole('textbox', { name: 'Search stock', exact: true }).fill(tea);
     await expect(row).toBeVisible({ timeout: 20_000 });
     await row.tap();
   };
@@ -40,9 +41,16 @@ async function openFixtureTeaStock(page: Page) {
 
 test('confirming the current phone count keeps the exact fractional grams', async ({ page }) => {
   const { owner, id, tea, stock, path } = await openFixtureTeaStock(page);
-  await page.getByRole('button', { name: 'Type a new count for ' + tea }).tap();
+  const count = page.getByRole('button', { name: 'Type a new count for ' + tea });
+  await expect(count).toHaveText('80.125g');
+  const plus = page.getByRole('button', { name: 'Add some ' + tea, exact: true });
+  const countBox = (await count.boundingBox())!;
+  const plusBox = (await plus.boundingBox())!;
+  expect(countBox.x + countBox.width).toBeLessThanOrEqual(plusBox.x);
+  await count.tap();
   const amount = page.getByRole('textbox', { name: 'What is on the shelf' });
   await expect.soft(amount).toHaveValue(String(stock));
+  await expect.poll(() => amount.evaluate(input => input.scrollWidth - input.clientWidth)).toBeLessThanOrEqual(1);
   const [recorded] = await Promise.all([
     page.waitForResponse(response => new URL(response.url()).pathname === path),
     amount.press('Enter'),
@@ -62,6 +70,7 @@ test('an interrupted phone stock movement is still identifiable after reloading 
   await sheet.getByRole('button', { name: 'Take some ' + tea + ' out' }).tap();
   const amount = sheet.getByRole('textbox', { name: 'How much went out' });
   await amount.fill('5.125');
+  await expect(sheet.getByText('leaves 75 g', { exact: true })).toBeVisible();
   const requests: unknown[] = [];
   await page.route('**' + path, async route => {
     if (route.request().method() !== 'POST') return route.continue();

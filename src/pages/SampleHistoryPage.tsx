@@ -5,6 +5,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { api, hasToken } from '../lib/api';
 import { useAppStore } from '../lib/store';
+import { usePrivateQueryScope } from '../admin/hooks/usePrivateQueryScope';
 
 function formatDate(iso: string): string {
   const d = new Date(iso);
@@ -31,13 +32,17 @@ function statusTone(status: string): string {
  * where the Your Table tile now leads. `embedded` stays silent when empty.
  */
 export function SampleHistorySection({ embedded = false }: { embedded?: boolean }) {
-  const authed = hasToken();
-  const { data, isLoading, isError } = useQuery({
-    queryKey: ['me', 'samples'],
+  // Sample records belong to the selected shop. A guest can read orders
+  // without a membership, so don't ask for samples until a shop is active.
+  const scope = usePrivateQueryScope();
+  const { data, isLoading, isError, refetch } = useQuery({
+    queryKey: ['me', 'samples', ...scope.key],
     queryFn: () => api.me.samples(),
-    enabled: authed,
+    enabled: scope.ready,
+    retry: false,
+    gcTime: 0,
   });
-  const samples = data?.samples ?? [];
+  const samples = scope.ready ? data?.samples ?? [] : [];
   if (embedded && (isLoading || isError || samples.length === 0)) return null;
 
   return (
@@ -52,15 +57,17 @@ export function SampleHistorySection({ embedded = false }: { embedded?: boolean 
       )}
 
       {isError && !isLoading && (
-        <div className="rounded border border-tea-border bg-tea-surface p-6 text-center">
-          <p className="text-ui-16 text-tea-text-sec">We couldn't load your samples right now. Please try again in a moment.</p>
+        <div role="status" className="rounded border border-tea-border bg-tea-surface p-6 text-center">
+          <p className="text-ui-16 text-tea-text-sec">We couldn’t load your samples.</p>
+          <button type="button" className="btn-quiet tap-target" onClick={() => void refetch()}>Try again</button>
         </div>
       )}
 
       {!isLoading && !isError && samples.length === 0 && (
         <div data-testid="samples-onward">
           <p className="text-ui-14 text-tea-text-sec">
-            Samples Teajia curates for you will appear here once they're sent.
+            {scope.ready ? "Samples Teajia curates for you will appear here once they're sent."
+              : 'Sample history is available when you have an active shop.'}
           </p>
           <WhatThereIs rooms={1} doors={tableDoors()} />
         </div>

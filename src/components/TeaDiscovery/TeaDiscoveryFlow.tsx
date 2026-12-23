@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { ChevronLeft } from 'lucide-react';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { QUESTIONS } from './questions';
@@ -31,6 +31,14 @@ function isAnswered(q: DiscoveryQuestion, answers: TeaDiscoveryAnswers): boolean
   return q.multiSelect ? Array.isArray(a) && a.length > 0 : a != null;
 }
 
+// The next question can be much shorter than the previous one. When its
+// heading mounts, bring it into view and give keyboard readers a starting point.
+function focusQuestion(heading: HTMLHeadingElement | null) {
+  if (!heading) return;
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  heading.focus({ preventScroll: true });
+}
+
 export const TeaDiscoveryFlow: React.FC<TeaDiscoveryFlowProps> = ({
   onComplete,
   onExit,
@@ -39,6 +47,7 @@ export const TeaDiscoveryFlow: React.FC<TeaDiscoveryFlowProps> = ({
   const [stepIndex, setStepIndex] = useState(0);
   const [direction, setDirection] = useState(1);
   const [answers, setAnswers] = useState<TeaDiscoveryAnswers>(initialAnswers ?? {});
+  const reducedMotion = useReducedMotion();
   const advanceTimer = useRef<number | null>(null);
 
   useEffect(() => () => {
@@ -55,7 +64,7 @@ export const TeaDiscoveryFlow: React.FC<TeaDiscoveryFlowProps> = ({
   const goNext = () => {
     if (advanceTimer.current) window.clearTimeout(advanceTimer.current);
     setDirection(1);
-    setStepIndex((i) => Math.min(i + 1, QUESTIONS.length - 1));
+    setStepIndex(Math.min(stepIndex + 1, QUESTIONS.length - 1));
   };
 
   const goBack = () => {
@@ -81,6 +90,9 @@ export const TeaDiscoveryFlow: React.FC<TeaDiscoveryFlowProps> = ({
     }
     setAnswers((prev) => ({ ...prev, [q.id]: optId }));
     if (!isLast) {
+      // A quick correction replaces the pending advance. Back must also be
+      // able to cancel the only remaining timer.
+      if (advanceTimer.current !== null) window.clearTimeout(advanceTimer.current);
       advanceTimer.current = window.setTimeout(goNext, 240);
     }
   };
@@ -129,12 +141,12 @@ export const TeaDiscoveryFlow: React.FC<TeaDiscoveryFlowProps> = ({
             key={q.id}
             custom={direction}
             variants={variants}
-            initial="enter"
+            initial={reducedMotion ? false : 'enter'}
             animate="center"
             exit="exit"
-            transition={transition}
+            transition={reducedMotion ? { duration: 0 } : transition}
           >
-            <h2 className={`${TYPOGRAPHY_CLASSES.h2} text-tea-text`}>{q.prompt}</h2>
+            <h2 ref={focusQuestion} tabIndex={-1} className={`${TYPOGRAPHY_CLASSES.h2} text-tea-text`}>{q.prompt}</h2>
             {q.helper && (
               <p className="mt-2 font-body text-ui-14 italic leading-relaxed text-tea-text-sec">
                 {q.helper}

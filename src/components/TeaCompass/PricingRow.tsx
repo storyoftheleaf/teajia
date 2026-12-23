@@ -113,6 +113,7 @@ export const PricingRow: React.FC<PricingRowProps> = ({
           <input
             type="number"
             inputMode="decimal"
+            step="any"
             placeholder="Price"
             value={priceAmount ?? ''}
             onChange={handlePriceInput}
@@ -129,7 +130,8 @@ export const PricingRow: React.FC<PricingRowProps> = ({
             <div className={`min-h-tap flex-1 min-w-0 flex items-center ${fieldShellClass}`}>
               <input
                 type="number"
-                inputMode="numeric"
+                inputMode="decimal"
+                step="any"
                 placeholder="Grams"
                 value={unit.pricePerUnitGrams ?? ''}
                 onChange={(e) => {

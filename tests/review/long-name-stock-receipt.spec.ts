@@ -42,6 +42,10 @@ test('Source records a weighed sample with its full tea name in Stock', async ({
   await page.goto('/admin/stock');
   await page.getByRole('combobox', { name: 'Show teas' }).selectOption({ label: 'Samples' });
   const group = page.getByTestId('samples-phone').getByRole('region', { name: vendor, exact: true });
-  await expect(group.getByText('1 sample · 42.13 g', { exact: true })).toBeVisible();
+  await expect(group.getByText('1 sample · 42.125 g', { exact: true })).toBeVisible();
   await expect(group.getByRole('button', { name: 'Open ' + name, exact: true })).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  const stage = await page.getByRole('group', { name: 'Group teas by' }).getByRole('button', { name: 'Stage' }).boundingBox();
+  const search = await page.getByRole('button', { name: 'Search stock', exact: true }).boundingBox();
+  expect(stage!.x + stage!.width).toBeLessThanOrEqual(search!.x);
 });

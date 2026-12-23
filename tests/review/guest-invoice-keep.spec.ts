@@ -15,7 +15,7 @@ test('a guest keeps the invoice tea through sign-in and a table switch without g
   await stubBrowserServices(context);
   await page.goto(invoice);
   await expect(page.getByTestId('pay-sheet-invoice')).toContainText('RV-GUEST-001');
-  await page.getByRole('button', { name: `Save ${tea}`, exact: true }).click();
+  await page.getByRole('button', { name: `Keep ${tea}`, exact: true }).click();
   await expect(page.getByRole('button', { name: 'Use password instead' })).toBeVisible();
   expect.soft(page.url()).not.toContain(share);
   expect.soft(await page.getByRole('link', { name: 'Continue with Google' }).getAttribute('href')).not.toContain(share);
@@ -27,7 +27,7 @@ test('a guest keeps the invoice tea through sign-in and a table switch without g
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
   await expect(page.getByTestId('pay-your-teas')).toBeVisible();
   await expect(page.getByTestId('pay-sheet-invoice')).toContainText('RV-GUEST-001');
-  await expect(page.getByRole('button', { name: `Unsave ${tea}`, exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: `Stop keeping ${tea}`, exact: true })).toBeVisible();
   await page.screenshot({ path: info.outputPath('invoice-saved.png') });
 
   const buyer = await login(page, 'guestbuyer');

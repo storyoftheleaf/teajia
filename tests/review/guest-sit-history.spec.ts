@@ -15,7 +15,7 @@ async function openHistory(page: Page, guest: string) {
   expect(session.account).toBe('');
   await page.goto('/shop');
   await openYourTable(page);
-  const history = page.getByRole('link', { name: 'Your sits', exact: true })
+  const history = page.getByRole('link', { name: 'Your tables', exact: true })
     .or(page.getByRole('button', { name: 'journey the tables you sat at', exact: true }));
   await history.click();
   await expect(page).toHaveURL(/\/account\/sits$/);

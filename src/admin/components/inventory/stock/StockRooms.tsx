@@ -2,6 +2,7 @@ import '../../../../styles/manage-rooms.css';
 import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
 import { Button } from '../../../../components/shared/Button';
 import type { Product } from '../../../types';
+import { stockQuantityLabel } from '../domain';
 import { isLow, isUnchecked } from '../phone/groupStock';
 import { StockCountBar, teasOnScreen } from './StockCount';
 import { moveKey } from '../../../../components/shared/useDragReorder';
@@ -157,7 +158,7 @@ export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, a
   const faces = groupBy === 'vendor' && !!photoOf;
   const onShelf = (items: readonly Product[]) => items.reduce((sum, product) => sum + (product.type === 'Teaware' ? Number(product.quantityUnits) || 0 : Number(product.stockGrams) || 0), 0);
   const wares = groups.length > 0 && groups.every(group => group.items.every(product => product.type === 'Teaware'));
-  const shelfText = (n: number) => `${Math.round(n).toLocaleString('en-US')}${wares ? '' : ' g'}`;
+  const shelfText = (n: number) => `${stockQuantityLabel(n)}${wares ? '' : ' g'}`;
   const biggest = faces ? Math.max(1, ...groups.map(group => onShelf(group.items))) : 1;
   // The tabs sit in the top row and Tea | Wares stands level with them, above
   // this rail (Adrian, 2026-12-23), so the list starts with the suppliers.

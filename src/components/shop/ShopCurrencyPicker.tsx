@@ -1,6 +1,6 @@
 import React from 'react';
 import { useAppStore } from '../../lib/store';
-import { useRates } from '../../admin/hooks/useAdminData';
+import { useShopPrice } from './shopPrice';
 import type { Currency } from '../../admin/types';
 
 /**
@@ -21,13 +21,8 @@ import type { Currency } from '../../admin/types';
  * supports styling its picker, the options open clear of the amount rows.
  */
 export const ShopCurrencyPicker: React.FC<{ className?: string }> = ({ className }) => {
-  const currency = useAppStore(s => s.currency);
+  const { code: currency, currencyCodes: codes } = useShopPrice();
   const setCurrency = useAppStore(s => s.setCurrency);
-  const { data: rates = [] } = useRates();
-
-  // USD needs no rate table and must always be offered; the rest are whatever
-  // the live table holds, so a currency we cannot convert is never listed.
-  const codes = ['USD', ...rates.map(r => r.currency).filter(c => c !== 'USD' && c !== 'UNK')];
 
   return (
     /* The visible control is a chip the size of the label beside it; the

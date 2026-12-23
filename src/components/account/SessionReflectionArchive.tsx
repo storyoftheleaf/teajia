@@ -42,7 +42,7 @@ function Archive({ userId }: { userId: string }) {
             <h3 className="h3 text-tea-text">{editing.title}</h3>
             <label className="block mt-3 text-ui-13 text-tea-text-sec">
               Only you can read this
-              <textarea value={text} onChange={event => setText(event.target.value)} rows={5} maxLength={12000}
+              <textarea readOnly={saving} value={text} onChange={event => { setText(event.target.value); setFeedback(''); }} rows={5} maxLength={12000}
                 className="mt-2 w-full block rounded-md border border-tea-border bg-tea-surface p-3 text-ui-14 text-tea-text" />
             </label>
             <div className="mt-2 flex flex-wrap items-center justify-between gap-2">

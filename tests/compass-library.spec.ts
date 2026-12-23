@@ -423,6 +423,26 @@ test.describe('Curate Library decisions and retrieval', () => {
     await expect(page.getByText('Old Kiln Cup', { exact: true }).filter({ visible: true })).toHaveCount(0);
   });
 
+  test('Waiting and Search are separate targets on a narrow Library screen', async ({ page }) => {
+    const controls = page.getByTestId('library-controls').filter({ visible: true });
+    const waiting = controls.getByRole('button', { name: /^Waiting/ });
+    const search = controls.getByRole('button', { name: 'Search Library', exact: true });
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [320, 360, 375, 390, 430]) {
+      await page.setViewportSize({ width, height: 740 });
+      await expect(search).toBeVisible();
+      const lastTab = (await waiting.boundingBox())!;
+      const icon = (await search.boundingBox())!;
+      expect(lastTab.x + lastTab.width, 'Waiting finishes before Search at ' + width).toBeLessThanOrEqual(icon.x);
+      await waiting.click();
+      await expect(waiting).toHaveAttribute('aria-pressed', 'true');
+      await search.click();
+      await expect(controls.getByRole('textbox', { name: 'Search Library' })).toBeFocused();
+      await controls.getByRole('button', { name: 'Close search' }).click();
+      await controls.getByRole('button', { name: /^All/ }).click();
+    }
+  });
+
   test('keeps dimensional filters, sorting, and List/Photos as separate controls', async ({ page }) => {
     await showTransferred(page, true);
     await openLibraryFilters(page);

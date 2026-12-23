@@ -3,6 +3,7 @@ import type { Currency } from '../../admin/types';
 import { useAppStore } from '../../lib/store';
 import { AnchoredMenu } from '../shared/AnchoredMenu';
 import { Icons } from '../Icons';
+import { useShopPrice } from './shopPrice';
 
 /**
  * Currencies the shop can display a price in. Mirrors the cart/account
@@ -13,6 +14,7 @@ export const CURRENCY_OPTIONS: { code: Currency; label: string; symbol: string }
   { code: 'Yuan', label: 'Chinese Yuan', symbol: 'CN¥' },
   { code: 'IDR', label: 'Indonesian Rupiah', symbol: 'Rp' },
   { code: 'NT', label: 'Taiwan Dollar', symbol: 'NT$' },
+  { code: 'HKD', label: 'Hong Kong Dollar', symbol: 'HK$' },
   { code: 'JPY', label: 'Japanese Yen', symbol: 'JP¥' },
   { code: 'MYR', label: 'Malaysian Ringgit', symbol: 'RM' },
   { code: 'AUD', label: 'Australian Dollar', symbol: 'A$' },
@@ -25,9 +27,9 @@ export const CURRENCY_OPTIONS: { code: Currency; label: string; symbol: string }
  * Defaults to USD. Ads a check to the active code.
  */
 export const CurrencySelect: React.FC = () => {
-  const currency = useAppStore(s => s.currency);
+  const { code: currency, symbol, currencyCodes } = useShopPrice();
   const setCurrency = useAppStore(s => s.setCurrency);
-  const active = CURRENCY_OPTIONS.find(o => o.code === currency) ?? CURRENCY_OPTIONS[0];
+  const active = CURRENCY_OPTIONS.find(o => o.code === currency) ?? { code: currency, symbol };
 
   return (
     <AnchoredMenu
@@ -56,7 +58,7 @@ export const CurrencySelect: React.FC = () => {
     >
       {(close) => (
         <div className="py-1" role="listbox" aria-label="Currency">
-          {CURRENCY_OPTIONS.map((opt) => (
+          {CURRENCY_OPTIONS.filter(option => currencyCodes.includes(option.code)).map((opt) => (
             <button
               key={opt.code}
               type="button"

@@ -27,7 +27,7 @@ test('the former host can reach and download only their own record after foregro
   const restarted = await setStopped(false);
   expect(restarted.status, JSON.stringify(restarted.body)).toBe(200);
   await page.goto('/account/sits', { waitUntil: 'domcontentloaded' });
-  const archive = page.getByRole('region', { name: 'Sits and tables' });
+  const archive = page.getByRole('region', { name: 'Tables', exact: true });
   const start = archive.getByRole('link', { name: 'Host a table' });
   await expect(start).toBeVisible({ timeout: 25_000 });
 

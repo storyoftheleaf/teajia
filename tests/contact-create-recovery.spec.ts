@@ -40,6 +40,14 @@ test('a new contact commits once with its relationships even if a separate relat
   });
 
   await page.goto('/admin/people?tab=customers');
+  const initialSize = page.viewportSize()!;
+  await page.setViewportSize({ width: 320, height: 640 });
+  await expect(page.getByRole('button', { name: 'Customers', exact: true, pressed: true })).toBeVisible();
+  await page.evaluate(() => document.fonts.ready);
+  for (const name of ['Customers', 'Suppliers', 'Tags']) {
+    await expect(page.getByRole('button', { name, exact: true })).toBeInViewport({ ratio: 1 });
+  }
+  await page.setViewportSize(initialSize);
   await expect(page.getByRole('heading', { name: 'People' })).toBeVisible();
   if ((page.viewportSize()?.width ?? 1440) < 768) await page.locator('button[title="Add customer"]').click();
   else await page.getByRole('button', { name: 'New', exact: true }).click();

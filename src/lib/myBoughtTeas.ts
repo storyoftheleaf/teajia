@@ -26,12 +26,12 @@ export interface BoughtTea {
   tea: Omit<PayLinkTeaLine, 'quantity' | 'unit' | 'line_total_usd'>;
 }
 
-export function useMyBoughtTeas() {
+export function useMyBoughtTeas(enabled = true) {
   const userId = useAppStore(s => s.activeUserId);
   const accountId = useAppStore(s => s.activeAccountId);
   const query = useQuery({
     queryKey: ['me', 'bought-teas', userId, accountId],
-    enabled: Boolean(userId),
+    enabled: enabled && Boolean(userId),
     ...REVOCABLE_QUERY,
     retry: false,
     queryFn: async ({ signal }): Promise<BoughtTea[]> => {
@@ -42,7 +42,7 @@ export function useMyBoughtTeas() {
       return Array.isArray(data?.teas) ? data.teas : [];
     },
   });
-  const teas = userId && !query.isError ? query.data ?? [] : [];
+  const teas = enabled && userId && !query.isError ? query.data ?? [] : [];
   return { teas, byId: new Map(teas.map(tea => [tea.product_id, tea])), isLoading: query.isLoading };
 }
 

@@ -55,8 +55,8 @@ test('table switching hydrates the destination and ignores a late saved-tea repl
   } finally {
     release();
   }
-  await page.getByRole('button', { name: /^Close/ }).first().click();
-  await expect(page.getByRole('button', { name: 'Save Mountain red, test', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Back', exact: true }).first().click();
+  await expect(page.getByRole('button', { name: 'Keep Mountain red, test', exact: true })).toBeVisible();
   expect(requests.filter(req => req.method !== 'GET')).toEqual([]);
   expect((await call(page, buyer, favorites, { account: destination })).body.favorites).toEqual(['fixture-other-table-tea']);
 });
@@ -92,15 +92,15 @@ test('different tabs keep different teas, and retrying a committed save across a
     }
     await route.abort('failed');
   });
-  await page.getByRole('button', { name: 'Save Mountain red, test', exact: true }).click();
+  await page.getByRole('button', { name: 'Keep Mountain red, test', exact: true }).click();
   await expect.poll(() => firstSaveCommitted).toBe(true);
   const reload = page.reload();
   reloading = true;
   await reload;
-  await expect(page.getByRole('button', { name: 'Unsave Mountain red, test', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Stop keeping Mountain red, test', exact: true })).toBeVisible();
   await expect.poll(() => retriedAfterReload).toBe(true);
 
-  const addWhite = shop.getByRole('button', { name: /add to collection|add to favorites/i }).first();
+  const addWhite = shop.getByRole('button', { name: 'Keep', exact: true }).first();
   await addWhite.click();
   await expect.poll(async () => (await call(page, buyer, favorites)).body.favorites.slice().sort())
     .toEqual(['ft-tea-red', 'ft-tea-white']);
@@ -145,7 +145,7 @@ test('an old save from another tab cannot return a removed Favourites entry afte
     await route.abort('failed');
   });
   await shop.goto('/shop/product/ft-old-tree-white?store=bali');
-  await shop.getByRole('button', { name: /add to collection|add to favorites/i }).first().click();
+  await shop.getByRole('button', { name: 'Keep', exact: true }).first().click();
   await expect.poll(() => committed).toBe(true);
 
   await page.goto('/account/favourites');
@@ -159,6 +159,6 @@ test('an old save from another tab cannot return a removed Favourites entry afte
   retryAfterReload = true;
   await reloaded;
   await expect.poll(() => retryValue).toBe(false);
-  await expect(shop.getByRole('button', { name: /add to collection|add to favorites/i }).first()).toBeVisible();
+  await expect(shop.getByRole('button', { name: 'Keep', exact: true }).first()).toBeVisible();
   expect((await call(page, owner, favorites)).body.favorites).toEqual([]);
 });

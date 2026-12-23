@@ -18,7 +18,7 @@ export const BYLINE_AUTHOR: BylinePerson = { name: 'Adrian Rasmussen', href: '/p
 /** A person's name as the byline writes it: linked to their page when they have one, the Chinese name beside it. Also the names over the links at the piece's end. */
 export const BylineName: React.FC<{ person: BylinePerson }> = ({ person }) => (
   <>
-    {person.href ? <Link to={person.href}>{person.name}</Link> : person.name}
+    {person.href ? <Link className="tap-target" to={person.href}>{person.name}</Link> : person.name}
     {person.nameCn && <span lang="zh-Hans" className="tj-conv-cn"> {person.nameCn}</span>}
   </>
 );

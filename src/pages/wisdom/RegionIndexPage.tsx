@@ -12,7 +12,7 @@
  * which is a scroll no country heading survives, so a country that large is
  * split again by province and both headings stick.
  */
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { REGIONS, regionElevationPresentation, type Region } from '../../wisdom';
 import {
@@ -33,6 +33,7 @@ import {
   RunningHead,
   SPACE,
   SearchEverywhere,
+  useWisdomFilters,
   ViewSwitch,
   WisdomSubNav,
   WisdomToolbar,
@@ -143,8 +144,7 @@ const GroupSection: React.FC<{ group: Group }> = ({ group }) => (
 );
 
 const RegionIndexPage: React.FC = () => {
-  const [view, setView] = useState<View>('country');
-  const [query, setQuery] = useState('');
+  const { view, setView, query, setQuery } = useWisdomFilters(VIEWS);
   const publicState = usePublicWisdomEntries('region', REGIONS);
 
   const visible = useMemo(

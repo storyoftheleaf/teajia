@@ -95,7 +95,7 @@ export function StockBrowseBar(props: Props) {
     // line (2026-11-29): the rail beside the list says how many.
     return <><ListControls testId="inventory-purpose-row" leading={props.phone.leading} search={props.phone.search}
       onView={props.phone.onView} viewChanged={active.length > 0} viewLabel="View options">
-      <label className="tap-target relative inline-flex min-w-0 shrink-0 items-center gap-1 pr-1 font-display text-ui-17 font-medium leading-none text-tea-text">
+      <label className="tap-target relative inline-flex min-w-0 items-center gap-1 pr-1 font-display text-ui-17 font-medium leading-none text-tea-text">
         <span className="truncate">{name}</span>
         <ChevronDown size={14} className="shrink-0 text-tea-text-sec" aria-hidden="true" />
         <select aria-label="Show teas" value={props.view} onChange={event => props.onView(event.target.value)} className="absolute inset-0 h-full w-full cursor-pointer opacity-0">{viewOptions}</select>

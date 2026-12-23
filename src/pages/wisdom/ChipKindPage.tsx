@@ -8,13 +8,13 @@
  */
 import React, { useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { useParams, useSearchParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { GENERATED_CLAIMS } from '../../wisdom/reference/generatedClaims';
 import { GENERATED_TEA_REFERENCE_PAGES } from '../../wisdom/reference/generatedPages';
 import { sectionHref } from '../../wisdom/reference/composedEntry';
 import { CHIP_KINDS, chipKindOf, type ChipKind } from '../../wisdom/reference/depths';
 import { ChipKindRow } from './ChipKindRow';
-import { HoldingRow, IndexList, NoMatch, PAGE, PageHead, SPACE, WisdomSubNav, WisdomToolbar } from './wisdomShared';
+import { HoldingRow, IndexList, NoMatch, PAGE, PageHead, SPACE, WisdomSubNav, WisdomToolbar, useWisdomQuery } from './wisdomShared';
 // Fills the Wisdom data before this screen draws (wisdomData.ts).
 import '../../wisdom/reference/wisdomDataEager';
 
@@ -47,8 +47,7 @@ export function chipsOfKind(kind: ChipKind, claims = GENERATED_CLAIMS): ChipRow[
 const ChipKindPage: React.FC = () => {
   const { kind: raw = 'why' } = useParams();
   const kind: ChipKind = raw in CHIP_KINDS ? (raw as ChipKind) : 'why';
-  const [params, setParams] = useSearchParams();
-  const query = params.get('q') ?? '';
+  const { query, setQuery } = useWisdomQuery();
   const all = useMemo(() => chipsOfKind(kind), [kind]);
   const needle = query.trim().toLowerCase();
   const rows = needle ? all.filter(row => `${row.label} ${row.page} ${row.preview}`.toLowerCase().includes(needle)) : all;
@@ -67,8 +66,7 @@ const ChipKindPage: React.FC = () => {
       <div className={SPACE.section}>
         <WisdomToolbar
           query={query}
-          // history: refine
-          onQueryChange={value => setParams(value ? { q: value } : {}, { replace: true })}
+          onQueryChange={setQuery}
           placeholder={`Search ${name.toLowerCase()}`}
           searchLabel={`Search ${name.toLowerCase()} by heading, page or words`}
           visible={rows.length}

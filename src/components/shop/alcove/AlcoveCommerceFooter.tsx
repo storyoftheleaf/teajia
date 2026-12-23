@@ -505,10 +505,10 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
                 <span className="flex min-w-0 items-center gap-2">
                   <span className="min-w-0 truncate font-display text-ui-17 tabular-nums text-tea-text">{activeCell?.label ?? `${grams} g`}</span>
                   {isTea && activeCell?.rate && <span className="alcove-dock-rate">{activeCell.rate.value}<small> {activeCell.rate.unit.toLowerCase()}</small></span>}
-                  <span aria-hidden="true" className="alcove-dock-caret shrink-0 font-sans text-ui-9 text-tea-text-dim">
-                    {amountsOpen ? '▴' : '▾'}
-                  </span>
                 </span>
+              </span>
+              <span aria-hidden="true" className="alcove-dock-caret shrink-0 font-sans text-ui-9 text-tea-text-dim">
+                {amountsOpen ? '▴' : '▾'}
               </span>
             </Button>}
             <span className="alcove-dock-cta-total shrink-0 tabular-nums" data-testid="buyer-selected-total">

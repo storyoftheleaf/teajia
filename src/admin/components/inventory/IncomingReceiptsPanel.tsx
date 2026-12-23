@@ -1,5 +1,5 @@
 import '../../../styles/manage-rooms.css';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { refreshCommerceQueries } from '../../../lib/refreshCommerce';
 import { Link } from 'react-router-dom';
@@ -36,6 +36,16 @@ function validReceiveQuantity(quantity: number, remaining: number, unit: string)
     && (unit !== 'unit' || Number.isInteger(quantity));
 }
 
+// Resolve the original line before narrowing to the receipt being viewed.
+// Only the existing request identifiers and quantity go into session storage.
+function describeReceive(receipts: InventoryReceipt[], intent: PendingReceive) {
+  for (const receipt of receipts) {
+    const line = receipt.lines.find(item => item.id === intent.lineId);
+    if (line) return [`${intent.quantity} ${line.unit === 'unit' ? 'pc' : 'g'}`, line.product_name, receipt.vendor_name].filter(Boolean).join(' · ');
+  }
+  return '';
+}
+
 export function IncomingReceiptsPanel({ onClose, receiptId, backLabel = 'Back to inventory' }: { onClose: () => void; receiptId?: string | null; backLabel?: string }) {
   const queryClient = useQueryClient();
   const accountId = useAppStore(state => state.activeAccountId);
@@ -50,6 +60,8 @@ export function IncomingReceiptsPanel({ onClose, receiptId, backLabel = 'Back to
   const [stale, setStale] = useState(false);
   const [modeFilter, setModeFilter] = useState<'all' | ReceiptTransportMode>('all');
   const [pendingReceive, setPendingReceive] = useState<PendingReceive | null>(() => readPendingReceive(pendingKey));
+  const [pendingLabel, setPendingLabel] = useState('');
+  const retryDescriptionId = useId();
   const pendingReceiveRef = useRef<PendingReceive | null>(pendingReceive);
   const workingRef = useRef(false);
   const scopeRef = useRef(pendingKey);
@@ -63,6 +75,7 @@ export function IncomingReceiptsPanel({ onClose, receiptId, backLabel = 'Back to
     setReceipts([]);
     setReceiptsScope(null);
     setQuantities({});
+    setPendingLabel('');
     setError(null);
     setStale(false);
     setLoading(true);
@@ -89,14 +102,18 @@ export function IncomingReceiptsPanel({ onClose, receiptId, backLabel = 'Back to
     const isCurrent = () => scopeRef.current === scopeKey && scopeEpochRef.current === scopeEpoch && loadIdRef.current === loadId;
     setLoading(true);
     try {
-      const loaded = await api.inventoryReceipts.list(Boolean(receiptId));
+      // A lost reply can leave a fully received line outside the incoming list.
+      const recovering = pendingReceiveRef.current && !pendingReceiveRef.current.confirmed;
+      const loaded: InventoryReceipt[] = await api.inventoryReceipts.list(Boolean(receiptId || recovering));
       if (!isCurrent()) return false;
-      setReceipts(receiptId ? loaded.filter(receipt => receipt.id === receiptId) : loaded);
+      setReceipts(receiptId ? loaded.filter(receipt => receipt.id === receiptId)
+        : recovering ? loaded.filter(receipt => receipt.state !== 'received' && receipt.state !== 'cancelled') : loaded);
       setReceiptsScope(scopeKey);
-      setError(pendingReceiveRef.current && !pendingReceiveRef.current.confirmed
-        ? 'This receive has not been confirmed. Retry receive with the original request before changing stock again.'
-        : null);
-      setStale(Boolean(pendingReceiveRef.current && !pendingReceiveRef.current.confirmed));
+      const pending = pendingReceiveRef.current;
+      const retry = pending && !pending.confirmed ? pending : null;
+      setPendingLabel(retry ? describeReceive(loaded, retry) : '');
+      setError(retry ? 'An earlier delivery has not been confirmed. Retry the original request before changing stock.' : null);
+      setStale(Boolean(retry));
       if (pendingReceiveRef.current?.confirmed) {
         const completedLineId = pendingReceiveRef.current.lineId;
         setQuantities(current => {
@@ -154,6 +171,7 @@ export function IncomingReceiptsPanel({ onClose, receiptId, backLabel = 'Back to
         return;
       }
       intent = { lineId, quantity, key: crypto.randomUUID(), confirmed: false };
+      setPendingLabel(describeReceive(receipts, intent));
       rememberReceive(intent, scopeKey, scopeEpoch);
     }
     workingRef.current = true;
@@ -175,7 +193,7 @@ export function IncomingReceiptsPanel({ onClose, receiptId, backLabel = 'Back to
         return;
       }
       setStale(true);
-      setError(`Could not confirm whether stock was received: ${cause instanceof Error ? cause.message : 'request failed'}. Retry receive to reuse the same request; other stock changes are paused.`);
+      setError(`Could not confirm whether stock was received. ${cause instanceof Error ? cause.message : 'Request failed'}. Retry the original request before changing stock.`);
     } finally {
       if (isCurrent()) {
         workingRef.current = false;
@@ -186,6 +204,8 @@ export function IncomingReceiptsPanel({ onClose, receiptId, backLabel = 'Back to
 
   const title = receiptId ? 'Receipt details' : 'Incoming stock';
   const visibleReceipts = receiptsScope === pendingKey ? receipts : [];
+  const retry = pendingReceive && !pendingReceive.confirmed ? pendingReceive : null;
+  const retryDescription = retry && receiptsScope === pendingKey ? pendingLabel : '';
 
   return <section className="purchase-tracking font-sans text-ui-12 flex-1 min-h-0 overflow-auto pb-nav-gap bg-tea-bg" aria-label={title}>
     <div className="sticky top-0 z-10 bg-tea-bg border-b border-tea-border px-4 py-3 flex items-center gap-3">
@@ -195,9 +215,13 @@ export function IncomingReceiptsPanel({ onClose, receiptId, backLabel = 'Back to
       </div>
     </div>
     <div className="max-w-3xl mx-auto p-4 space-y-3">
-      {error && <div role="alert" className="border border-tea-border bg-tea-elevated rounded-md px-3 py-2 text-ui-12 text-tea-text">{error} {pendingReceive && !pendingReceive.confirmed
-        ? <button disabled={Boolean(working)} onClick={() => void receive(pendingReceive.lineId, pendingReceive.quantity)} className="ml-2 min-h-tap underline text-tea-text-sec hover:text-tea-text disabled:opacity-50">Retry receive</button>
-        : <button onClick={() => void load()} className="ml-2 min-h-tap underline text-tea-text-sec hover:text-tea-text">Try again</button>}</div>}
+      {error && <div role="alert" className="border border-tea-border bg-tea-elevated rounded-md px-3 py-2 text-ui-12 text-tea-text break-words">
+        {retryDescription && <p id={retryDescriptionId} className="font-medium mb-1">{retryDescription}</p>}
+        <span>{error}</span>{' '}
+        {retry
+          ? <button aria-describedby={retryDescription ? retryDescriptionId : undefined} disabled={Boolean(working)} onClick={() => void receive(retry.lineId, retry.quantity)} className="ml-2 min-h-tap underline text-tea-text-sec hover:text-tea-text disabled:opacity-50">Retry receive</button>
+          : <button onClick={() => void load()} className="ml-2 min-h-tap underline text-tea-text-sec hover:text-tea-text">Try again</button>}
+      </div>}
       {loading && <div className="py-16 flex justify-center"><Loader2 className="animate-spin text-tea-gold"/></div>}
       {!loading && visibleReceipts.length === 0 && <div className="py-16 text-center"><PackageCheck className="mx-auto text-tea-text-sec mb-3"/><p className="font-display text-ui-17 text-tea-text">{receiptId ? 'Receipt not found' : 'Nothing on the way'}</p></div>}
       {visibleReceipts.length > 0 && <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-ui-12 text-tea-text-sec">

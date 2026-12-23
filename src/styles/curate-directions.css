@@ -477,6 +477,11 @@ html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] .curat
 html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] .curate-flow-card .curate-flow-band { background: linear-gradient(180deg, var(--cc-tint-hi), var(--cc-tint) 30%, var(--cc-tint-lo)); border-top: var(--border-w) solid color-mix(in srgb, var(--library-accent, var(--tea-gold)) 42%, var(--tea-bg)); }
 html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] .curate-flow-band > *,
 html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] .capture-quote-grid.capture-quote-with-form:not(.capture-quote-labels) > * { padding-inline: var(--space-3) var(--space-2); }
+/* A decimal quote needs room for both the currency picker and the number.
+   Keep the three columns equal whenever the card is wide enough. */
+html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] .capture-quote-grid.capture-quote-with-form:not(.capture-quote-labels) {
+  grid-template-columns: minmax(calc(var(--space-12) * 2 + var(--space-8)), 1fr) repeat(2, minmax(0, 1fr));
+}
 html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] .curate-flow-purchase { background: var(--tea-bg); }
 html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] .capture-mobile-weight-tools { padding-inline: var(--space-3); background: var(--cd-ground-2); border-top: var(--border-w) solid var(--tea-border); }
 html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] [data-arrangement='panel'] > .curate-panel-note-row { padding-inline: 0 var(--space-1); }
@@ -509,6 +514,58 @@ html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-
 html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-ribbon-metric :is(strong, .library-inline-value) { line-height: var(--cc-fig-line); }
 html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-tea-actions { min-height: var(--cc-foot-line); }
 html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-quick-actions { margin-bottom: calc(var(--cc-foot-line) * -1); padding-block: var(--space-1); }
+
+/* A supplier order can carry four figures, or an editable quantity and
+   a total. Keep each value with its label even in a narrow order card. */
+html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-ribbon-prices {
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+/* Keep the original-currency hint, input and save feedback together. The
+   normal single-line height must not place the editor on top of the grams. */
+html[data-curate-dir='B'][data-curate-card='4'] .library-workspace .library-tea-card .library-ribbon-prices .library-ribbon-metric:has(input, [role='alert'], [role='status']) {
+  order: 1;
+  flex: 1 0 100%;
+  height: auto;
+  align-items: center;
+  gap: var(--space-2);
+  padding-block: var(--space-1);
+}
+html[data-curate-dir='B'][data-curate-card='4'] .library-workspace .library-tea-card .library-ribbon-metric .library-inline-value:has(input, [role='alert'], [role='status']) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  flex: 1;
+  min-width: 0;
+  gap: var(--space-2);
+  line-height: var(--lh-tight);
+}
+html[data-curate-dir='B'][data-curate-card='4'] .library-workspace .library-tea-card .library-ribbon-metric .library-inline-value input {
+  flex: 1 0 calc(var(--space-12) * 2);
+}
+html[data-curate-dir='B'][data-curate-card='4'] .library-workspace .library-tea-card .library-ribbon-prices .library-ribbon-metric:has(input) > span:first-child {
+  display: none;
+}
+html[data-curate-dir='B'][data-curate-card='4'] .library-tea-card.tea-order-line .library-ribbon-metric input {
+  width: calc(var(--space-12) + var(--space-8));
+}
+@media (max-width: 639px) {
+  html[data-curate-dir='B'][data-curate-card='4'] .library-tea-card.tea-order-line .library-ribbon-prices {
+    align-items: center;
+    padding-block: var(--space-1);
+  }
+  html[data-curate-dir='B'][data-curate-card='4'] .library-tea-card.tea-order-line .library-ribbon-prices .library-ribbon-metric {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    height: auto;
+    min-height: var(--cc-fig-line);
+  }
+  html[data-curate-dir='B'][data-curate-card='4'] .library-tea-card.tea-order-line .library-ribbon-prices .library-ribbon-metric > :is(strong, span:first-child) {
+    line-height: var(--lh-tight);
+  }
+}
 html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .library-guided-card .tea-card-guide { min-height: calc(var(--space-8) + var(--space-1)); }
 html[data-curate-dir='B'][data-curate-card='4'] .library-workspace .library-card-grid,
 html[data-curate-dir='B'][data-curate-wait='4'][data-curate-card='4'] .library-waiting .library-waiting-cards { gap: var(--space-3); }
@@ -548,7 +605,31 @@ html[data-curate-dir='B'][data-curate-card='4'] .library-waiting .next-order-add
 html[data-curate-dir='B'] .library-segments { gap: var(--space-3); }
 html[data-curate-dir='B'] .library-segment { position: relative; flex: none; min-width: 0; border-bottom: 0; }
 /* The word is as wide as it reads; its tap reaches into the gap on each side. */
-html[data-curate-dir='B'] .library-segment::after { content: ''; position: absolute; inset: 0 calc(var(--space-2) * -1); }
+html[data-curate-dir='B'] .library-segment::after { content: ''; position: absolute; inset: 0 calc(var(--space-3) / -2); }
 html[data-curate-dir='B'] .library-segment:first-child::after { inset-inline-start: calc(var(--space-6) * -1); }
+html[data-curate-dir='B'] .library-segment:last-child::after { inset-inline-end: 0; }
 html[data-curate-dir='B'] .library-segment[aria-pressed='true'] { color: var(--tea-gold); }
 html[data-curate-dir='B'] .library-controls .list-controls-icons { margin-inline-start: var(--space-2); }
+
+/* On small phones the four filters otherwise run under the Search button.
+   Use the outer gutter while keeping the full height of every target. */
+@media (max-width: 374px) {
+  html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] .capture-quote-grid.capture-quote-with-form:not(.capture-quote-labels) {
+    grid-template-columns: minmax(calc(var(--space-12) * 2 + var(--space-6)), 1fr) minmax(calc(var(--space-12) * 2), 1fr) minmax(0, 1fr);
+  }
+  html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] .capture-quote-grid.capture-quote-with-form:not(.capture-quote-labels) > * {
+    padding-inline: var(--space-2) var(--space-1);
+  }
+  html[data-curate-dir='B'][data-curate-card='4'] :is(.library-workspace .library-tea-card[data-testid^='library-entry-'], .library-tea-card.tea-order-line) .library-ribbon-prices {
+    padding-inline: var(--space-2);
+    column-gap: var(--space-1);
+  }
+  html[data-curate-dir='B'] .library-controls { margin-inline: calc(var(--space-2) * -1); }
+}
+@media (max-width: 359px) {
+  html[data-curate-dir='B'] .library-controls { margin-inline: calc(var(--space-3) * -1); gap: 0; }
+  html[data-curate-dir='B'] .library-controls .list-controls-icons { margin-inline-start: 0; }
+  html[data-curate-dir='B'] .library-segments { gap: calc(var(--space-1) * 1.5); }
+  html[data-curate-dir='B'] .library-segment { font-size: var(--fs-ui-11); }
+  html[data-curate-dir='B'] .library-segment::after { inset-inline: calc(var(--space-1) * -0.75); }
+}

@@ -1,5 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { api } from '../../lib/api';
+import { usePrivateQueryScope } from '../hooks/usePrivateQueryScope';
 import { useAppStore, selectHasBundle } from '../../lib/store';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import type { ProfileSuggestion, ProfileSuggestionDecision, ProfileSuggestionFieldStatus } from '../../types';
@@ -73,7 +75,8 @@ const FilterTab: React.FC<FilterTabProps> = ({ active, onClick, children }) => (
   <button
     type="button"
     onClick={onClick}
-    className={`text-ui-14 transition-colors ${
+    aria-pressed={active}
+    className={`tap-target text-ui-14 transition-colors ${
       active ? 'text-tea-gold' : 'text-tea-text-sec hover:text-tea-text'
     }`}
   >
@@ -496,33 +499,16 @@ export const SuggestionsInbox: React.FC<SuggestionsInboxProps> = ({ embedded = f
     ? 'px-4 md:px-6 max-w-[720px] mx-auto'
     : 'px-4 md:px-6 pt-6 pb-nav-gap max-w-[720px] mx-auto';
   const [filter, setFilter] = useState<FilterStatus>('default');
-  const [suggestions, setSuggestions] = useState<ProfileSuggestion[] | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const statusParam =
-        filter === 'resolved' ? 'resolved'
-        : filter === 'withdrawn' ? 'withdrawn'
-        : filter === 'partial' ? 'partial'
-        : undefined; // default = pending + partial
-      const data = await api.network.incomingSuggestions(statusParam);
-      setSuggestions(data.suggestions);
-    } catch (err: unknown) {
-      // Keep stale data visible; show error as prose
-      if (suggestions === null) setSuggestions([]);
-      setError("Couldn't reach the server. Showing the last known state.");
-    } finally {
-      setLoading(false);
-    }
-  }, [filter]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  useEffect(() => {
-    void load();
-  }, [load]);
+  const scope = usePrivateQueryScope();
+  // A late response from another shop or filter must never become the current list.
+  const { data, isLoading: loading, isError, refetch } = useQuery({
+    queryKey: ['incoming-suggestions', ...scope.key, filter],
+    enabled: scope.ready && hasCatalog,
+    queryFn: () => api.network.incomingSuggestions(filter === 'default' ? undefined : filter),
+    gcTime: 0,
+    retry: false,
+  });
+  const suggestions = scope.ready && !isError ? data?.suggestions ?? null : null;
 
   // Permission gate
   if (!hasCatalog) {
@@ -556,37 +542,32 @@ export const SuggestionsInbox: React.FC<SuggestionsInboxProps> = ({ embedded = f
         <h1 className={`${TYPOGRAPHY_CLASSES.h2} text-tea-text mb-2`}>
           Suggestions waiting for you
         </h1>
-        {loading && suggestions === null ? null : countLine ? (
+        {countLine && (
           <p className="text-tea-text-sec italic text-ui-14 leading-[1.6]">{countLine}</p>
-        ) : filter === 'default' && !loading ? (
-          <p className="text-tea-text-sec italic text-ui-14 leading-[1.6]">
-            Quiet for now. Partners haven't proposed any edits.
-          </p>
-        ) : null}
+        )}
       </header>
 
       {/* Filter line: text-link tabs, no chrome */}
-      <div className="flex items-baseline gap-3 mb-8 text-ui-14">
+      <div role="group" aria-label="Suggestion status" className="flex flex-wrap items-center justify-between gap-x-2 sm:justify-start sm:gap-x-6 mb-4 text-ui-14">
         <FilterTab active={filter === 'default'} onClick={() => setFilter('default')}>
           Pending
         </FilterTab>
-        <span className="text-tea-border" aria-hidden>·</span>
         <FilterTab active={filter === 'partial'} onClick={() => setFilter('partial')}>
           Partial
         </FilterTab>
-        <span className="text-tea-border" aria-hidden>·</span>
         <FilterTab active={filter === 'resolved'} onClick={() => setFilter('resolved')}>
           Resolved
         </FilterTab>
-        <span className="text-tea-border" aria-hidden>·</span>
         <FilterTab active={filter === 'withdrawn'} onClick={() => setFilter('withdrawn')}>
           Withdrawn
         </FilterTab>
       </div>
 
-      {/* Error prose */}
-      {error && (
-        <p className="text-tea-text-sec italic text-ui-14 mb-6 leading-[1.6]">{error}</p>
+      {isError && (
+        <div role="status" className="flex flex-wrap items-center gap-x-3">
+          <p className="text-tea-text-sec text-ui-14">Couldn’t load suggestions.</p>
+          <button type="button" className="btn-quiet tap-target" onClick={() => void refetch()}>Try again</button>
+        </div>
       )}
 
       {/* Loading skeletons */}
@@ -601,7 +582,9 @@ export const SuggestionsInbox: React.FC<SuggestionsInboxProps> = ({ embedded = f
       {/* Bundle list */}
       {suggestions !== null && suggestions.length === 0 && !loading && (
         <p className="text-tea-text-sec italic text-ui-15 leading-[1.65]">
-          {filter === 'resolved'
+          {filter === 'partial'
+            ? 'No partially reviewed suggestions.'
+            : filter === 'resolved'
             ? 'No resolved suggestions.'
             : filter === 'withdrawn'
               ? 'No withdrawn suggestions.'
@@ -612,7 +595,7 @@ export const SuggestionsInbox: React.FC<SuggestionsInboxProps> = ({ embedded = f
       {suggestions !== null && suggestions.length > 0 && (
         <div>
           {suggestions.map(s => (
-            <BundleRow key={s.id} suggestion={s} onRefetch={load} />
+            <BundleRow key={s.id} suggestion={s} onRefetch={() => void refetch()} />
           ))}
         </div>
       )}

@@ -373,7 +373,7 @@ export const ImmersiveNav: React.FC<{
       borderBottom: '1px solid rgb(var(--tj-read-gold-rgb) / 0.12)',
     }}
   >
-    {backTo === null ? <span>Teajia</span> : <Link to={backTo} aria-label="Back to Read" style={{ display: 'flex', alignItems: 'center', gap: 9, textDecoration: 'none', color: 'inherit' }}>
+    {backTo === null ? <span>Teajia</span> : <Link to={backTo} aria-label="Back to Read" className="tap-target shrink-0 -my-2 lg:my-0" style={{ display: 'flex', alignItems: 'center', gap: 9, textDecoration: 'none', color: 'inherit' }}>
       <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
         <path d="M9.5 3.5L5 7.5l4.5 4" stroke={C.gold} strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
@@ -387,7 +387,7 @@ export const ImmersiveNav: React.FC<{
           {current}
         </span>
       ) : eyebrow ? (
-        <span style={{ fontFamily: F.mono, fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', color: C.dim, whiteSpace: 'nowrap' }}>
+        <span className="min-w-0 text-right text-balance" style={{ fontFamily: F.mono, fontSize: 12, letterSpacing: '0.2em', textTransform: 'uppercase', color: C.dim }}>
           {eyebrow}
         </span>
       ) : null}

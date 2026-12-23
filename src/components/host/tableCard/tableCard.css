@@ -54,6 +54,7 @@ input.htc-name:focus { outline: none; }
 
 /* ── The written lines ─────────────────────────────────────────────────── */
 .htc-line {
+  scroll-margin-block-start: var(--space-3);
   width: 100%; min-height: var(--table-card-line-h); display: grid; grid-template-columns: 30px minmax(0, 1fr) 16px; align-items: center; gap: 10px;
   padding: var(--space-1) var(--space-4); border-top: 1px solid var(--htc-hair); background: none;
 }
@@ -175,6 +176,7 @@ input.htc-name:focus { outline: none; }
   font-family: var(--font-display); font-size: var(--fs-ui-22); line-height: var(--lh-snug); color: var(--tj-read-cream);
 }
 .htc-sealed-lines p:first-child { border-top: 0; }
+.htc-sealed-seats { flex-wrap: wrap; row-gap: var(--space-1); }
 .htc-sealed-seats .htc-cups { justify-content: flex-start; flex: 0 1 auto; }
 .htc-sealed-seats span:last-child { font-style: italic; color: var(--tj-read-taupe); white-space: nowrap; }
 .htc-moon-word { margin-left: auto; white-space: nowrap; font-style: italic; font-size: var(--fs-ui-15); color: var(--htc-gold-lt); }

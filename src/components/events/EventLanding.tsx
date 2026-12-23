@@ -9,7 +9,8 @@ import { buildWhatsAppUrl } from '../../lib/whatsapp';
 import { mediaUrl } from '../../lib/mediaUrl';
 import { useQuery } from '@tanstack/react-query';
 import { MapPin, ChevronDown, Users, BookOpen, Edit3, UserCheck } from 'lucide-react';
-import { api, hasToken } from '../../lib/api';
+import { api, ApiError, hasToken, isTransientApiError } from '../../lib/api';
+import { LoadFailed } from '../shared/LoadFailed';
 import { anyoneHostsOpen } from '../../lib/anyoneHosts';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { useAppStore } from '../../lib/store';
@@ -408,6 +409,13 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
   // state and a way back to their page instead of the form (H13 finding 3).
   // Asked again when the seat sheet closes, so a request just sent shows at once.
   const [seatLookups, setSeatLookups] = useState(0);
+  const [seatLookup, setSeatLookup] = useState<'checking' | 'ready' | 'failed'>('checking');
+  const seatNotice = seatLookup === 'failed'
+    ? <LoadFailed sentence="We couldn’t open your seat just now." onRetry={() => {
+      setSeatLookup('checking');
+      setSeatLookups(n => n + 1);
+    }} />
+    : seatLookup === 'checking' ? <p role="status" className="subtitle">Checking your seat…</p> : null;
 
   // Back from "Keep this sit": the seat asked for on this
   // device becomes the account's (worker/src/seatKeep.ts), once.
@@ -425,40 +433,44 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
   useEffect(() => {
     if (!slug || !event) return;
     let live = true;
-    const keep = (data: any) => {
-      if (!live) return true;
-      const seat = usableSeat(data);
-      if (seat) {
-        setMyAttendee(seat);
-        return true;
+    const key = `teajia_rsvp_${slug}`;
+    const lookup = async () => {
+      let token: string | null = null;
+      try { token = localStorage.getItem(key); } catch { /* private mode */ }
+      if (hasToken()) {
+        // A seat requested before sign-in may only be known to this device.
+        const account = await api.rsvp.findByAccount(slug).catch(error => {
+          if (!token && isTransientApiError(error)) throw error;
+          return null;
+        });
+        if (!live) return;
+        const seat = usableSeat(account);
+        if (seat) { setMyAttendee(seat); return; }
       }
-      return false;
-    };
-    // A token saved from a seat taken on this device.
-    const fromThisDevice = () => {
-      let storedToken: string | null = null;
-      try { storedToken = localStorage.getItem(`teajia_rsvp_${slug}`); } catch { /* private mode */ }
-      if (!storedToken) return;
-      api.rsvp.get(storedToken).then((data: any) => {
-        const seat = data?.attendee ?? data;
-        if (!keep(seat)) {
-          try { localStorage.removeItem(`teajia_rsvp_${slug}`); } catch { /* ignore */ }
+      if (!token) return;
+      try {
+        const response = await api.rsvp.get(token);
+        if (!live) return;
+        const data = response?.attendee ?? response;
+        const seat = usableSeat(data);
+        if (seat) { setMyAttendee(seat); return; }
+        if (data?.status !== 'cancelled' && data?.status !== 'denied') {
+          throw new Error('Incomplete seat response');
         }
-      }).catch(() => {
-        try { localStorage.removeItem(`teajia_rsvp_${slug}`); } catch { /* ignore */ }
-      });
+      } catch (error) {
+        // A timeout or service interruption must never erase a guest's only way back.
+        if (!(error instanceof ApiError && (error.status === 404 || error.status === 410))) throw error;
+      }
+      if (!live) return;
+      try {
+        if (localStorage.getItem(key) === token) localStorage.removeItem(key);
+      } catch { /* private mode */ }
+      setMyAttendee(null);
     };
-    if (hasToken()) {
-      // Signed in, the account answers; no seat is an answer, not an error (magic_token null).
-      // A seat asked for on this device before signing in has no account on
-      // it, so when the account has none the device's own token still finds
-      // it (review W1-1): she sees her request, not the form a second time.
-      api.rsvp.findByAccount(slug)
-        .then(data => { if (!keep(data) && live) fromThisDevice(); })
-        .catch(() => { if (live) fromThisDevice(); });
-    } else {
-      fromThisDevice();
-    }
+    lookup().then(
+      () => { if (live) setSeatLookup('ready'); },
+      () => { if (live) setSeatLookup('failed'); },
+    );
     return () => { live = false; };
   }, [slug, event, seatLookups]);
 
@@ -590,7 +602,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
                 ownLink={door === 'link' ? (myAttendee.link ?? null) : null}>
                 {myToken && <AskForATea token={myToken} hostName={hostFirst} />}
               </YourPass>
-            ) : (canRSVP || showWaitlist) && slug ? (
+            ) : seatNotice ?? ((canRSVP || showWaitlist) && slug ? (
               <>
                 {showWaitlist && <p className="subtitle mb-4">The table is full. Ask for a place on the waiting list.</p>}
                 <Suspense fallback={null}>
@@ -613,7 +625,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
               </>
             ) : (
               <p className="subtitle" data-testid="table-full">This table is full.</p>
-            )}
+            ))}
       </>
     );
     const flow: Array<{ title: string; description?: string; duration_minutes?: number }> = (() => {
@@ -673,7 +685,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
               <TableGuestCard title={event.title} area={areaHint ?? ''} space={cardSpace} date={clock.date} time={clock.time} until={endDate ? tableClock(endDate, ev.timezone ?? null).time : ''}
                 zone={zoneIfElsewhere(eventDate, ev.timezone)}
                 seats={capacity ?? 0} taken={Math.max(0, (capacity ?? 0) - seatsRemaining)} door={door}>
-                {(canRSVP || showWaitlist) && !myAttendee && (
+                {(canRSVP || showWaitlist) && !myAttendee && !seatNotice && (
                   <a href="#table-join" className="btn-primary tap-target">{showWaitlist ? 'Join the waiting list' : 'Join'}</a>
                 )}
                 {hostWhatsapp && (
@@ -1047,7 +1059,8 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
           )}
 
           {/* CTA block */}
-          {canRSVP && !myAttendee && (
+          {!myAttendee && seatNotice}
+          {canRSVP && !myAttendee && !seatNotice && (
             // Default CTA, canonical primary button
             <div className="space-y-2.5">
               <button
@@ -1065,7 +1078,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
           )}
 
           {/* Full / waitlist state */}
-          {showWaitlist && !myAttendee && (
+          {showWaitlist && !myAttendee && !seatNotice && (
             <div className="space-y-4">
               <p className="subtitle">
                 This session is fully gathered.
@@ -1086,7 +1099,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
           )}
 
           {/* A full table at a by-link door: said plainly, with no waiting list in this launch. */}
-          {tableFull && !myAttendee && (
+          {tableFull && !myAttendee && !seatNotice && (
             <p className="subtitle" data-testid="table-full">This table is full.</p>
           )}
 
@@ -1099,7 +1112,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
             />
           )}
 
-          {!myAttendee && (canRSVP || showWaitlist) && (
+          {!myAttendee && !seatNotice && (canRSVP || showWaitlist) && (
             <p className="text-center text-ui-12 text-tea-text-sec py-2">
               Asked already?{' '}
               <button
@@ -1245,7 +1258,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
       </div>
 
       {/* RSVP Form Sheet */}
-      {showRSVP && slug && (
+      {showRSVP && slug && !myAttendee && !seatNotice && (
         <Suspense fallback={null}>
           <RSVPFormSheet slug={slug} onClose={() => { setShowRSVP(false); setSeatLookups(n => n + 1); }} accountLocationCountry={(event as any).account_location_country} timezone={ev.timezone} requiresApproval={!isInstantConfirm} door={door} title={ev.title} />
         </Suspense>

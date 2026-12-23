@@ -10,9 +10,10 @@ test('Stock Cards shows the counted weight below one gram and above', async ({ p
     ? route.continue() : route.abort());
   const owner = await signIn(page, 'owner', { account: BALI });
   const countedTeas = [];
+  const batch = 'Fixture counted tea ' + crypto.randomUUID().slice(0, 8);
   for (const grams of [0.375, 73.125]) {
     const created = await call(page, owner, '/api/products', { method: 'POST', data: {
-      product_name: 'Fixture counted tea ' + crypto.randomUUID().slice(0, 8),
+      product_name: batch + ' ' + grams,
       type: 'White', status: 'Active', stock_grams: grams, cost_amount: 15,
       cost_currency: 'Yuan', fixed_retail_price_usd: 0.5, is_public: false, shown_in_shop: false,
     } });
@@ -28,6 +29,9 @@ test('Stock Cards shows the counted weight below one gram and above', async ({ p
   await page.goto('/admin/stock', { waitUntil: 'domcontentloaded' });
   await page.getByRole('button', { name: 'View options', exact: true }).tap();
   await page.getByRole('button', { name: 'Cards', exact: true }).tap();
+  // The first supplier selected in a populated shop need not own either card.
+  await page.getByRole('button', { name: 'Search stock', exact: true }).tap();
+  await page.getByRole('textbox', { name: 'Search stock', exact: true }).fill(batch);
   for (const { id, grams } of countedTeas) {
     await expect(page.getByTestId('stock-card-' + id).getByText(grams + ' g on hand', { exact: true })).toBeVisible();
   }

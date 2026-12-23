@@ -133,7 +133,6 @@ const RegionPage: React.FC = () => {
     : plantsWithin;
 
   const legacyPage = (
-    <WisdomPublicStateGate identity={{ nodeType: 'region', nodeId: region.id }}>
     <article className={REGION_PAGE} data-wisdom-region-page="true">
       <Helmet>
         <title>{`${region.name} · Growing Regions · Teajia`}</title>
@@ -246,18 +245,19 @@ const RegionPage: React.FC = () => {
 
       <Invitation subject={`Growing place: ${region.name}`} />
     </article>
-    </WisdomPublicStateGate>
   );
 
-  if (!TEA_REFERENCE_PREVIEW_ENABLED && GENERATED_ORIGIN_IDS.has(id ?? '')) {
-    return (
-      <React.Suspense fallback={<WisdomFallback />}>
-        <ReferenceOriginPage id={id ?? ''} fallback={legacyPage} />
-      </React.Suspense>
-    );
-  }
-
-  return legacyPage;
+  // A matching shop tea can switch a region to the generated layout. Both
+  // presentations of a registered place share the same publication decision.
+  return (
+    <WisdomPublicStateGate identity={{ nodeType: 'region', nodeId: region.id }}>
+      {!TEA_REFERENCE_PREVIEW_ENABLED && GENERATED_ORIGIN_IDS.has(id ?? '') ? (
+        <React.Suspense fallback={<WisdomFallback />}>
+          <ReferenceOriginPage id={id ?? ''} fallback={legacyPage} />
+        </React.Suspense>
+      ) : legacyPage}
+    </WisdomPublicStateGate>
+  );
 };
 
 export default RegionPage;

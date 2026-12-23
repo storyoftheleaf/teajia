@@ -14,7 +14,6 @@ type View = 'intro' | 'flow' | 'result';
 export default function DiscoverPage() {
   const profile = useAppStore((s) => s.teaDiscoveryProfile);
   const setProfile = useAppStore((s) => s.setTeaDiscoveryProfile);
-  const clearProfile = useAppStore((s) => s.clearTeaDiscoveryProfile);
   const [view, setView] = useState<View>(profile ? 'result' : 'intro');
 
   const handleComplete = (answers: TeaDiscoveryAnswers) => {
@@ -34,7 +33,8 @@ export default function DiscoverPage() {
   };
 
   const handleRetake = () => {
-    clearProfile();
+    // Start with blank answers. Only the final confirmation replaces the
+    // saved profile, so Back, refresh or leaving partway through is safe.
     setView('flow');
     window.scrollTo({ top: 0 });
   };
@@ -75,8 +75,7 @@ export default function DiscoverPage() {
       {view === 'flow' && (
         <TeaDiscoveryFlow
           onComplete={handleComplete}
-          onExit={() => setView('intro')}
-          initialAnswers={profile?.answers}
+          onExit={() => setView(profile ? 'result' : 'intro')}
         />
       )}
 

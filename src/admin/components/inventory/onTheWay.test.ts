@@ -18,6 +18,11 @@ const read = (tracking: PurchaseTrackingRow[], transactions: unknown[] = [], ent
   readOnTheWay({ tracking, transactions: transactions as LedgerTransaction[], entries: entries as never });
 
 describe('one row a tea', () => {
+  it('keeps the exact amount due after a partial delivery', () => {
+    const [row] = read([order('1', [{ id: 'l1', entry: 'a', expected_quantity: 250, received_quantity: 37.125 }])]);
+    expect(amountWords(row.parts)).toBe('212.875 g');
+  });
+
   it('counts a purchase once when it is noted in Curate and ordered at the shop', () => {
     const rows = read([order('1', [{ id: 'l1', entry: 'a', expected_quantity: 2499, original_cost_amount: 500 }]), arrival('x', 'a', 2499, { acquisition_state: 'in_transit' })]);
     expect(rows).toHaveLength(1);

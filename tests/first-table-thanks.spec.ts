@@ -62,8 +62,13 @@ test('after-sit thank-you shows linked and plain teas, reading, and playlist wit
   await expect(page.getByText('To read').getByRole('link', { name: 'Water before leaves' }))
     .toHaveAttribute('href', '/article/water-before-leaves');
   await expect(page.getByRole('heading', { name: 'Session playlist' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Listen to the session playlist' }))
-    .toHaveAttribute('href', 'https://example.test/first-table-playlist');
+  const playlist = page.getByRole('link', { name: 'Listen to the session playlist' });
+  await expect(playlist).toHaveAttribute('href', 'https://example.test/first-table-playlist');
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.evaluate(() => document.fonts.ready);
+  const playlistBox = (await playlist.boundingBox())!;
+  expect(playlistBox.x).toBeGreaterThanOrEqual(0);
+  expect(playlistBox.x + playlistBox.width).toBeLessThanOrEqual(320);
 
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(0);

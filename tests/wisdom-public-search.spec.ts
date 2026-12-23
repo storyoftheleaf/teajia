@@ -1,0 +1,76 @@
+import { expect, test } from './fixtures';
+
+test.use({ serviceWorkers: 'block', reducedMotion: 'reduce' });
+
+const plant = '/wisdom/cultivar/rou-gui';
+
+test.beforeEach(async ({ page, baseURL }) => {
+  const origin = new URL(baseURL!).origin;
+  await page.route('**/*', route => {
+    const { pathname, origin: requestedOrigin } = new URL(route.request().url());
+    if (requestedOrigin !== origin) return route.abort();
+    if (pathname.startsWith('/api/media/')) return route.fallback();
+    if (pathname === '/api/public/wisdom/states') return route.fulfill({ json: { states: [] } });
+    if (pathname.endsWith('/state')) return route.fulfill({ json: { public_state: 'inherit', is_public: true } });
+    if (pathname.startsWith('/api/')) return route.fulfill({ json: [] });
+    return route.continue();
+  });
+});
+
+for (const path of ['/wisdom', '/wisdom/cultivars']) {
+  test(path + ' keeps search and grouping on Back and reload, without a history step per keystroke', async ({ page }) => {
+    await page.goto(path);
+    const search = page.locator('main input[type="search"]').first();
+    await expect(search).toBeVisible();
+    const history = await page.evaluate(() => window.history.length);
+    const alphabetical = page.getByRole('button', { name: 'A to Z' });
+    if (path.endsWith('cultivars')) await alphabetical.click();
+    await search.pressSequentially('Rou Gui');
+    await expect(search).toHaveValue('Rou Gui');
+    expect(await page.evaluate(() => window.history.length)).toEqual(history);
+    await page.locator(`a[href="${plant}"]`).first().click();
+    await expect(page.getByRole('heading', { name: /Rou Gui/i }).first()).toBeVisible();
+    await page.goBack();
+    await expect(search).toHaveValue('Rou Gui');
+    await page.reload();
+    await expect(search).toHaveValue('Rou Gui');
+    if (path.endsWith('cultivars')) await expect(alphabetical).toHaveAttribute('aria-pressed', 'true');
+    await search.fill('z'.repeat(85));
+    const noMatch = page.getByRole('status').filter({ hasText: /No .+(matches|answers)/ });
+    await expect(noMatch).toBeVisible();
+    expect(await noMatch.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
+    if (path === '/wisdom') await expect(noMatch.getByRole('link')).toHaveCount(0);
+  });
+}
+
+test('search withholds unverified matches and honors hidden entries when access recovers', async ({ page }) => {
+  let ready = false;
+  await page.route('**/api/public/wisdom/states', route => ready
+    ? route.fulfill({ json: { states: [{ node_type: 'cultivar', node_id: 'rou-gui', public_state: 'hidden', is_public: false }] } })
+    : route.fulfill({ status: 503, json: { error: 'Unavailable' } }));
+  await page.goto('/wisdom?q=Rou%20Gui');
+  const retry = page.getByRole('button', { name: 'Try again' });
+  await expect(retry).toBeVisible();
+  await expect(page.locator(`a[href="${plant}"]`)).toHaveCount(0);
+  ready = true;
+  await retry.click();
+  await expect(page.getByText(/No entry matches/)).toBeVisible();
+  await expect(page.locator(`a[href="${plant}"]`)).toHaveCount(0);
+});
+
+test('an active tea cannot uncover a hidden region, and inherited entries honor the public flag', async ({ page }) => {
+  await page.route('**/api/products/public', route => route.fulfill({ json: [{
+    id: 'fixture-tea', product_name: 'Synthetic Yunnan green', type: 'Green', origin_country: 'China',
+    origin_region: 'Yunnan', status: 'Active', stock_grams: 200, retail_price_per_gram_usd: 0.5,
+  }] }));
+  await page.route('**/api/public/wisdom/region/yunnan/state', route =>
+    route.fulfill({ json: { public_state: 'hidden', is_public: false } }));
+  await page.route('**/api/public/wisdom/cultivar/rou-gui/state', route =>
+    route.fulfill({ json: { public_state: 'inherit', is_public: false } }));
+  for (const path of ['/wisdom/region/yunnan', plant]) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { name: 'This Wisdom entry is not public' })).toBeVisible();
+    await expect(page.getByRole('main')).toHaveCount(1);
+    await expect(page.getByRole('heading', { name: /Yunnan|Rou Gui/i })).toHaveCount(0);
+  }
+});

@@ -3,6 +3,8 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 import { ShopBar, type ShopBarFilters, type ShopBarHead } from './ShopBar';
 
+vi.mock('../../admin/hooks/useRates', () => ({ useRates: () => ({ data: [] }) }));
+
 // The menu opens through a portal, which a server render has no document for.
 vi.mock('../shared/AnchoredMenu', () => ({
   AnchoredMenu: ({ trigger }: { trigger: (props: object) => React.ReactNode }) => <>{trigger({})}</>,
