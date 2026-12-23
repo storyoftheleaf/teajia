@@ -1,4 +1,3 @@
-import { useWisdomData } from '../../wisdom/reference/wisdomData';
 import { Suspense, useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTastingCounts } from '../../hooks/useTastingCount';
@@ -49,8 +48,6 @@ export function PayInvoiceTeas({ lines, invoiceNumber = null, onAddToCart, disco
   /** Tasting while signed out: go and join, and come back to the same address. Left out, rows carry no teacup. */
   onJoin?: (mode: 'signup' | 'signin', teas: { name: string; amount?: string }[]) => void;
 }) {
-  // Wisdom data arrives after the page (wisdomData.ts); draw again when it does.
-  useWisdomData();
   const { openId, open: setOpenId, move: moveTea, close: closeTea } = useOpenLinkTea();
   // The tasting open over the list is a step in the address, so Back closes
   // it and joining returns to it.

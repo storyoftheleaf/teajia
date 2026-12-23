@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { mediaUrl } from '../../../lib/mediaUrl';
+import { smallShopPhoto } from '../../../lib/smallShopPhoto';
 
 interface AlcoveGalleryProps {
   allImages: string[];
@@ -63,7 +64,7 @@ export const AlcoveGallery: React.FC<AlcoveGalleryProps> = ({
                 onClick={() => setSelectedImage(url)}
                 className={`alcove-thumb-btn w-16 !flex-none !border !border-solid ${i === activeIndex ? '!border-tea-gold' : '!border-tea-border'}`}
               >
-                <img src={url} alt="" className="alcove-thumb-img" />
+                <img src={smallShopPhoto(url)} alt="" className="alcove-thumb-img" />
               </button>
             ))}
             {addPhoto}
@@ -95,7 +96,7 @@ export const AlcoveGallery: React.FC<AlcoveGalleryProps> = ({
             aria-pressed={index === leadIndex}
             onClick={() => setSelectedImage(url)}
           >
-            <img src={url} alt="" loading="lazy" className="alcove-thumb-img !opacity-100" />
+            <img src={smallShopPhoto(url)} alt="" loading="lazy" className="alcove-thumb-img !opacity-100" />
           </button>
         ))}
         {trailing}

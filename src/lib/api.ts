@@ -1890,8 +1890,8 @@ export const api = {
     get: async (id: string) => authedFetch(`${API_URL}/api/products/${encodeURIComponent(id)}`),
     list: () => sharedList('products', () => authedFetch(`${API_URL}/api/products`)),
     listPublic: () => sharedList('products/public', async () => {
-      const res = await fetchWithTimeout(`${API_URL}/api/products/public`);
-      return handleResponse(res);
+      const url = `${API_URL}/api/products/public`;
+      return await takeEarlyRead(url, null) ?? handleResponse(await fetchWithTimeout(url));
     }),
     // Lane F / Surface 3: published creators whose public tea selection
     // includes this product, each with their own "why" note. Public, no
