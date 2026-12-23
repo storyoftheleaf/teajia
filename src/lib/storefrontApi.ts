@@ -7,6 +7,7 @@ import type { Account, PublicProduct, PublicProductType, InventoryItem } from '.
 import type { TeaEvent } from '../types/events';
 import { publicProductToInventoryItem } from './adapters';
 import { splitNameYear } from './teaNameYear';
+import { takeEarlyRead } from './earlyRead';
 
 // In production, call the API on the app's own origin (relative paths) so it
 // rides the China-reachable hostname via the Pages Function proxy, see the
@@ -164,7 +165,8 @@ async function requestStoreProduct(slug: string, address: string): Promise<Inven
     ? `/api/products/public/${product}`
     : `/api/s/${encodeURIComponent(slug)}/products/${product}`;
   try {
-    const raw = await fetchJson<{ id?: unknown } | null>(endpoint);
+    const early = await takeEarlyRead(`${API_URL}${endpoint}`, null) as { id?: unknown } | null;
+    const raw = early ?? await fetchJson<{ id?: unknown } | null>(endpoint);
     if (!raw || typeof raw.id !== 'string' || !raw.id) return null;
     return publicProductToInventoryItem(normalizeProduct(raw));
   } catch (error) {

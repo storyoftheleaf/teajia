@@ -3,6 +3,7 @@ import { Leaf } from 'lucide-react';
 import { teaStyleWord } from '../../../shared/teaStyle';
 import { TeaSaveTile, type TeaPhotoLook } from './TeaSaveTile';
 import { shopLeafPhoto } from '../../lib/photoPlaces';
+import { smallShopPhoto } from '../../lib/smallShopPhoto';
 import { getTeaLedgerTones } from '../../designTokens';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
 import { sellUnitOf, wholePieceOf } from '../../lib/teaPricing';
@@ -389,7 +390,7 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
             {shown && (
               <span className="tea-ledger-leaf">
                 <img
-                  src={shown}
+                  src={smallShopPhoto(shown)}
                   alt=""
                   loading="lazy"
                   decoding="async"
@@ -539,7 +540,7 @@ function TeaSquare({ item, saved, onToggleSave, collectId, onOpen, inOrder, boug
     <div className="tea-square" data-tea-square>
       <div className="tea-square-photo">
         <button type="button" onClick={onOpen} aria-label={`View ${item.name}`} className="tea-square-open">
-          {photo ? <img src={photo} alt="" loading="lazy" decoding="async" draggable={false} />
+          {photo ? <img src={smallShopPhoto(photo)} alt="" loading="lazy" decoding="async" draggable={false} />
             : han ? (
               <span className="tea-square-han" lang="zh" aria-hidden="true">
                 {han.map((column, index) => <span key={index}>{column.join('')}</span>)}

@@ -44,6 +44,9 @@ export const PUBLIC_EDGE_RULES: readonly PublicEdgeRule[] = [
   { pattern: /^\/api\/rates$/, fresh: 10 * MINUTE, stale: HOUR },
   // Shown tea spaces: an owner can take one off at any moment (max-age 120).
   { pattern: /^\/api\/tea-spaces$/, fresh: 30, stale: 2 * MINUTE },
+  // The shop's teas, and one tea by its address: stock and prices move, so a
+  // copy is never more than a minute old (max-age 60).
+  { pattern: /^\/api\/products\/public(\/[^/]+)?$/, fresh: 20, stale: MINUTE },
   // The stores and a store's page with its people (max-age 300).
   { pattern: /^\/api\/network\/stores$/, fresh: MINUTE, stale: 5 * MINUTE },
   { pattern: /^\/api\/s\/[^/]+$/, fresh: MINUTE, stale: 5 * MINUTE },
