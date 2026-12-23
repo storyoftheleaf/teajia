@@ -2,7 +2,6 @@ import '../../../../styles/manage-rooms.css';
 import { useState, type ReactNode, type RefObject } from 'react';
 import { MoreHorizontal, Plus, Receipt, Search } from 'lucide-react';
 import { AnchoredMenu } from '../../../../components/shared/AnchoredMenu';
-import { AdminHistoryArrows } from '../../AdminHistoryBar';
 
 type Props = {
   search: { value: string; onChange: (value: string) => void; label: string; inputRef?: RefObject<HTMLInputElement | null>; extra?: ReactNode };
@@ -11,7 +10,9 @@ type Props = {
   more: { open: boolean; onOpenChange: (open: boolean) => void; items: ReactNode };
   /** The folder tabs, on the list's top edge. */
   tabs: ReactNode;
-  /** Filter chips; Back and Forward end the tab row. */
+  /** Filter chips at the tab row's end. The tabs do the work of Back and
+   *  Forward here, so the row carries no arrows (Adrian, 2026-12-23); the
+   *  browser's own back and forward still walk tabs and panels. */
   trail?: ReactNode;
 };
 
@@ -45,6 +46,6 @@ export function StockDeskTop({ search, onAdd, onSale, more, tabs, trail }: Props
       </AnchoredMenu>
     </div>
     {tabs}
-    <div className="stock-desk-trail">{trail}<AdminHistoryArrows size={16} /></div>
+    <div className="stock-desk-trail">{trail}</div>
   </div>;
 }
