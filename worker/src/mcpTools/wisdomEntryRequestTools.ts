@@ -46,7 +46,7 @@ export const wisdomEntryRequestTools: ToolModule = {
   defs: [{
     name: 'wisdom_entry_requests',
     scope: 'inventory:read',
-    description: 'The writing list: teas Adrian pressed "Write it now" or "Rewrite" on. to_write: run /tea-wisdom for all of them together and ship the entries; his tap is his word to ship. rewrite: true means the tea already has its About this tea and he wants it written again; once live, take it off with finish_tea_rewrites. ready_to_list: entry shipped and he asked for the tea to go on the shop once ready: put it on with set_tea_visibility. Each with product id, name, Chinese name, type and when he asked. his_notes: what he said about that tea and no writing has used yet; write from them, then mark_tea_notes_used. Reads only.',
+    description: 'The writing list: teas Adrian pressed "Write it now" or "Rewrite" on. to_write: run /tea-wisdom for all of them together and ship the entries; his tap is his word to ship. rewrite: true means the tea already has its About this tea and he wants it written again; once live, take it off with finish_tea_rewrites. ready_to_list: entry shipped and he asked for the tea to go on the shop once ready: put it on with set_tea_visibility. Each with product id, name, Chinese name, type and when he asked. his_notes: what he said about that tea and no writing has used yet, highlighted being the parts he marked as relevant; write from them, then mark_tea_notes_used. Reads only.',
     inputSchema: { type: 'object', properties: {}, additionalProperties: false },
   }, {
     name: 'finish_tea_rewrites',

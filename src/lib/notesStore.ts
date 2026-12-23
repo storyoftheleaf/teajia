@@ -44,6 +44,8 @@ export interface Note {
   createdAt: string;
   /** When its words went into the tea's writing; empty while the note waits. */
   usedAt?: string;
+  /** It asks for something to be done, so it is not words for the writing; empty while nobody has sorted it. */
+  practical?: boolean;
 
   // Sync
   synced: boolean;
@@ -166,7 +168,7 @@ export const useNotesStore = create<NotesState>()(
       updateNote: (id, text) => {
         set(s => ({
           notes: s.notes.map(n =>
-            n.id === id ? { ...n, text, usedAt: n.text === text ? n.usedAt : undefined, synced: false } : n // new words wait to be used
+            n.id === id ? { ...n, text, ...(n.text === text ? {} : { usedAt: undefined, practical: undefined }), synced: false } : n // new words wait to be used
           ),
         }));
       },

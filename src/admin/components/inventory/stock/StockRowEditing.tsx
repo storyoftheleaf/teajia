@@ -77,7 +77,7 @@ export function StockPlaceSwitch({ placement, products, allLabel = 'All teas', s
     if (samples?.on) {
       samples.leave();
       setParams(current => withParam(withParam(current, 'view', null), 'place', place));
-    } else setParams(current => withParam(['write', 'notes'].includes(current.get('view') ?? '') ? withParam(current, 'view', null) : current, 'place', place), { replace: true }); // history: refine
+    } else setParams(current => withParam(current.get('view') === 'write' ? withParam(current, 'view', null) : current, 'place', place), { replace: true }); // history: refine
   };
   const openSamples = () => {
     if (!samples?.on) setParams(current => withParam(withParam(withParam(current, 'view', 'samples'), 'triage', null), 'place', null));
