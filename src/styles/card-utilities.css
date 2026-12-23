@@ -4721,6 +4721,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   overflow: hidden;
 }
 .tea-ledger-shop .tea-ledger-place:not(:has(.tea-ledger-place-part, .tea-ledger-pick)) { display: none; }
+.tea-ledger-shop .tea-ledger-place-part .uppercase { text-transform: none; }
 .tea-ledger-shop .tea-ledger-place-parts { display: contents; }
 .tea-ledger-shop .tea-ledger-place-part { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 /* The square: Keep in the row's own serif with no broken line above it, long
@@ -4750,7 +4751,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   color: var(--tea-text-sec);
 }
 .tea-square .tea-ledger-closed { width: auto; text-align: left; }
-@media (min-width: 640px) { .tea-ledger-tray .tea-ledger-closed { width: auto; } }
+@media (min-width: 640px) { .tea-ledger-shop .tea-ledger-closed { width: auto; } }
 .tea-ledger-tray .tea-ledger-row:has(.tea-ledger-closed) :is(.tea-ledger-identity, .tea-save-tile, .tea-ledger-underlay) { opacity: 0.7; }
 /* On a wide screen the note keeps to a readable measure (Adrian, 2026-12-23). */
 @media (min-width: 1024px) {
