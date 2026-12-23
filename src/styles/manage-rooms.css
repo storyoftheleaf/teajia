@@ -1169,7 +1169,7 @@
 
 .library-tea-card .library-tea-actions .library-tea-primary { box-shadow:inset 0 -1px var(--library-accent); font-weight:600; color:var(--tea-text); }
 
-.library-tea-card .library-tea-actions .library-choose[aria-pressed='true'] { background:var(--tea-accent-sub); color:var(--tea-text); box-shadow:inset 0 -2px var(--tea-gold); }
+.library-tea-card .library-tea-actions .library-choose[aria-pressed='true'] { background:var(--tea-accent-sub); color:var(--tea-text); }
 
 .library-tea-card .library-card-title-row { display:flex; align-items:center; gap:4px; }
 
@@ -2716,7 +2716,7 @@
 [data-form-layout='flow'] .curate-flow-quality-scale > button[aria-checked='true'] { color: var(--tea-text); font-weight: 600; }
 
 [data-form-layout='flow'] .curate-flow-quality-scale > button[aria-checked='true']::after {
-  content: ''; position: absolute; inset: 7px 0; background: var(--tea-accent-sub); box-shadow: inset 0 -2px 0 var(--tea-gold); pointer-events: none;
+  content: ''; position: absolute; inset: 7px 0; background: var(--tea-accent-sub); pointer-events: none;
 }
 
 [data-form-layout='flow'] .curate-flow-quality-scale > button:focus-visible { outline: 1px solid var(--tea-gold); outline-offset: -8px; }
@@ -2804,7 +2804,7 @@
 
 [data-form-layout='flow'] .curate-flow-buy button[aria-pressed='true'] { color: var(--tea-text); font-weight: 600; }
 
-[data-form-layout='flow'] .curate-flow-buy button[aria-pressed='true']::before { background: var(--tea-accent-sub); box-shadow: inset 0 -2px 0 var(--tea-gold); }
+[data-form-layout='flow'] .curate-flow-buy button[aria-pressed='true']::before { background: var(--tea-accent-sub); }
 
 @media (hover: hover) {
   [data-form-layout='flow'] .curate-flow-buy :is(button[aria-label$='buying quantity'], button[aria-pressed]):hover::before { border-color: var(--tea-gold); }
@@ -3099,7 +3099,7 @@
 
 .decision-pair[data-look='1'] > .decision-pair-word + .decision-pair-word { border-inline-start: var(--border-w) solid var(--tea-keyline); }
 
-.decision-pair[data-look='1'] > .decision-pair-word[aria-pressed='true'] { background: var(--tea-elevated); color: var(--tea-text); box-shadow: inset 0 -2px var(--tea-gold); }
+.decision-pair[data-look='1'] > .decision-pair-word[aria-pressed='true'] { background: var(--tea-elevated); color: var(--tea-text); }
 
 .decision-pair[data-look='2'] { gap: var(--space-2); }
 

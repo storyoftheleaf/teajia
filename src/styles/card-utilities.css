@@ -6688,7 +6688,7 @@ div[data-product-id][data-counting] { background:var(--tea-elevated); }
 .tea-record-choose { display: inline-flex; align-items: center; gap: var(--space-1); }
 .tea-record-choose > button { display: inline-flex; align-items: center; min-height: var(--tap-min); padding-inline: var(--space-3); border-radius: var(--space-2); color: var(--tea-text-sec); font-size: var(--fs-ui-13); }
 .tea-record-choose > button:hover { background: var(--tea-accent-sub); color: var(--tea-text); }
-.tea-record-choose > button[aria-pressed='true'] { background: var(--tea-accent-sub); color: var(--tea-text); box-shadow: inset 0 -2px var(--tea-gold); }
+.tea-record-choose > button[aria-pressed='true'] { background: var(--tea-accent-sub); color: var(--tea-text); }
 .list-controls-search-input:focus, .list-controls-search-input:focus-visible { outline: none; box-shadow: none; }
 
 /* Hold a supplier on the phone rail and drag it (Adrian, 2026-11-29). */
@@ -7030,7 +7030,7 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 .tea-sheet-ruled .decision-pair[data-look] { border: 0; border-radius: 0; box-shadow: none; }
 .tea-sheet-ruled .decision-pair[data-look] > .decision-pair-word { min-height: var(--tap-min); font-family: var(--font-sans); font-size: var(--fs-ui-11); font-weight: var(--fw-medium); letter-spacing: var(--ls-label); text-transform: uppercase; color: var(--tea-text-sec); border: 0; border-radius: 0; }
 .tea-sheet-ruled .decision-pair[data-look] > .decision-pair-word + .decision-pair-word { border-inline-start: var(--border-w) solid var(--tea-border); }
-.tea-sheet-ruled .decision-pair[data-look] > .decision-pair-word[aria-pressed='true'] { background: var(--tea-accent-sub); color: var(--tea-gold-lt); box-shadow: inset 0 -2px var(--tea-gold); }
+.tea-sheet-ruled .decision-pair[data-look] > .decision-pair-word[aria-pressed='true'] { background: var(--tea-accent-sub); color: var(--tea-gold-lt); }
 .tea-sheet-ruled .decision-pair-line { padding: var(--space-2) var(--space-4); border-top: var(--border-w) solid var(--tea-border); }
 .tea-sheet-words { display: flex; flex-wrap: wrap; }
 .tea-sheet-words__word { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; min-height: var(--tap-min); padding-inline: var(--space-2); font-family: var(--font-body); font-size: var(--fs-ui-14); color: var(--tea-text-sec); }
@@ -7210,8 +7210,8 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 .tea-sheet-choice .decision-pair[data-look] { padding: var(--border-w); background: var(--tea-sunken); border: 0; border-radius: var(--radius-md); }
 .tea-sheet-choice .decision-pair[data-look] > .decision-pair-word { font-size: var(--fs-ui-15); font-weight: var(--fw-normal); letter-spacing: 0; text-transform: none; color: var(--tea-text); border: 0; border-radius: var(--radius-base); }
 .tea-sheet-choice .decision-pair[data-look] > .decision-pair-word[aria-pressed='true'] { background: var(--tea-elevated); font-weight: var(--fw-medium); }
-.tea-sheet-next { display: flex; flex: 1; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--tap-min); border-radius: var(--radius-base); background: var(--tea-gold); color: var(--tea-sunken); font-family: var(--font-sans); font-size: var(--fs-ui-15); font-weight: var(--fw-semibold); }
-.tea-sheet-next:hover { background: var(--tea-gold-lt); }
+.tea-sheet-next { display: flex; flex: 1; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--tap-min); border-radius: var(--radius-base); background: rgb(var(--tea-gold-rgb) / 0.2); color: var(--tea-text); font-family: var(--font-sans); font-size: var(--fs-ui-15); font-weight: var(--fw-medium); }
+.tea-sheet-next:hover { background: rgb(var(--tea-gold-rgb) / 0.3); }
 
 /* The leaves: each opens with its mark in a ring and its name in the display face. */
 .tea-leaf { margin-top: var(--space-6); }
@@ -7262,7 +7262,8 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 .tea-sheet-names-block .tea-sheet-names .library-inline-value > button { text-align: left; }
 .tea-sheet-choice--next .tea-path-toggle, .tea-sheet-choice--next .tea-path-hint { display: none; }
 .tea-sheet-choice--next .tea-path-lead, .tea-sheet-choice--next .tea-path-actions, .tea-sheet-choice--next .tea-path-go { display: block; inline-size: 100%; }
-.tea-sheet-choice--next .tea-path-go .btn-face { display: flex; align-items: center; justify-content: center; inline-size: 100%; min-height: var(--tap-min); font-size: var(--fs-ui-15); }
+.tea-sheet-choice--next .tea-path-go .btn-face { display: flex; align-items: center; justify-content: center; inline-size: 100%; min-height: var(--tap-min); font-size: var(--fs-ui-15); background: rgb(var(--tea-gold-rgb) / 0.2); color: var(--tea-text); font-weight: var(--fw-medium); }
+.tea-sheet-choice--next .tea-path-go:hover .btn-face { background: rgb(var(--tea-gold-rgb) / 0.3); }
 /* What opens under a paragraph of About this tea, closed until tapped (Adrian, 2026-12-15):
    each chip names its kind in a word; one note place under the row holds the open note, in a box (2026-12-16). */
 /* Ruled rows (Adrian, 2026-12-16, kept from Broadside for Folio): each opener is
