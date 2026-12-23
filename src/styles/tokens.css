@@ -455,6 +455,9 @@
   --control-h-lg: 36px;
   /* Curate's slim gold Save, and a Curate card's one-line row. */
   --control-h-slim: 34px;
+  --pick-h: 40px;           /* the picker's search, − amount + and price, under a thumb */
+  --pick-head-h: 46px;      /* its headings and big amounts */
+  --pick-photo-h: 52px;     /* a leaf photo beside two lines */
   --radius-control: 0;
 }
 @media (hover: hover) and (pointer: fine) {

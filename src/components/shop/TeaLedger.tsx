@@ -4,6 +4,7 @@ import { Icons } from '../Icons';
 import { teaStyleWord } from '../../../shared/teaStyle';
 import { TeaSaveTile, type TeaPhotoLook } from './TeaSaveTile';
 import { shopLeafPhoto } from '../../lib/photoPlaces';
+import { TEA_TYPE_HAN } from '../../lib/teaTypeHan';
 import { smallShopPhoto } from '../../lib/smallShopPhoto';
 import { getTeaLedgerTones } from '../../designTokens';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
@@ -143,25 +144,22 @@ const TYPE_NOTES: Record<string, string> = {
   Herbal: 'No tea leaf, brewed the same way',
 };
 
-/** Each type's Chinese name, in the brush hand beside its heading (Adrian, 2026-12-23). */
-const TYPE_HAN: Record<string, string> = {
-  Green: '绿茶',
-  Yellow: '黄茶',
-  White: '白茶',
-  Oolong: '乌龙',
-  Red: '红茶',
-  Dark: '黑茶',
-  Sheng: '生普',
-  Shou: '熟普',
-};
-
 /**
  * The shop list's type heading. It stays under the shop bar while its teas
  * pass (Adrian, 2026-12-23), and takes a solid ground only while it does, so
  * at rest it is still plain words on the page. The unseen line above it is
  * what tells the two apart: once that line has gone under the bar, it is held.
  */
-function ShopTypeHead({ type, count }: { type: string; count: number }) {
+export function ShopTypeHead({ type, count, face, code, note: ownNote }: {
+  type: string;
+  count: number | string;
+  /** The seller's face and code before their name, where the teas are gathered by seller (the picker). */
+  face?: ReactNode;
+  code?: string;
+  /** False for a heading that is not a kind of tea. */
+  note?: boolean;
+}) {
+  const note = ownNote === false ? undefined : TYPE_NOTES[type];
   const line = useRef<HTMLSpanElement>(null);
   const head = useRef<HTMLDivElement>(null);
   const [held, setHeld] = useState(false);
@@ -179,19 +177,21 @@ function ShopTypeHead({ type, count }: { type: string; count: number }) {
   return (
     <>
       <span ref={line} className="tea-ledger-head-line" aria-hidden="true" />
-      <div ref={head} data-held={held || undefined} className="tea-ledger-head flex items-baseline justify-between gap-4">
-        <div className="tea-ledger-head-words flex min-w-0 items-baseline gap-3">
+      <div ref={head} data-held={held || undefined} className={`tea-ledger-head flex justify-between gap-4 ${face ? 'items-center' : 'items-baseline'}`}>
+        <div className={`tea-ledger-head-words flex min-w-0 gap-3 ${face ? 'items-center' : 'items-baseline'}`}>
+          {face}
           <h2 className="font-display text-ui-26 font-normal tracking-[0.02em] text-tea-text">{type}</h2>
-          {TYPE_HAN[type] && <span className="tea-ledger-head-han" lang="zh" aria-hidden="true">{TYPE_HAN[type]}</span>}
-          {TYPE_NOTES[type] && (
-            <p className="hidden truncate font-body text-ui-13 italic leading-snug text-tea-text-sec sm:block">{TYPE_NOTES[type]}</p>
+          {TEA_TYPE_HAN[type] && <span className="tea-ledger-head-han" lang="zh" aria-hidden="true">{TEA_TYPE_HAN[type]}</span>}
+          {code && <span className="num text-ui-13 text-tea-gold-lt">{code}</span>}
+          {note && (
+            <p className="hidden truncate font-body text-ui-13 italic leading-snug text-tea-text-sec sm:block">{note}</p>
           )}
         </div>
-        <span className="num shrink-0 text-ui-11 text-tea-text-dim tabular-nums">{count} {count === 1 ? 'tea' : 'teas'}</span>
+        <span className="num shrink-0 text-ui-11 text-tea-text-dim tabular-nums">{typeof count === 'string' ? count : `${count} ${count === 1 ? 'tea' : 'teas'}`}</span>
       </div>
       {/* On a phone the note sits below, so it scrolls on and only the name is held. */}
-      {TYPE_NOTES[type] && (
-        <p className="tea-ledger-head-note font-body text-ui-13 italic leading-snug text-tea-text-sec sm:hidden">{TYPE_NOTES[type]}</p>
+      {note && (
+        <p className="tea-ledger-head-note font-body text-ui-13 italic leading-snug text-tea-text-sec sm:hidden">{note}</p>
       )}
     </>
   );
