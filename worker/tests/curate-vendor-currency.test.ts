@@ -3,6 +3,7 @@ import { SqliteD1, seedIdentity } from './helpers/sqliteD1';
 import { curateIntakeTools } from '../src/mcpTools/curateIntake';
 import { curateManageModule } from '../src/mcpTools/curateManage';
 import { confirmCurateMutation, previewCurateUndo, readCurateHistory } from '../src/curateMutations';
+import { curateSupplyTools } from '../src/mcpTools/curateSupply';
 
 const auth = { accountId: 'a', userId: 'owner', tokenId: 'token', creatorTier: 'owner', userEmail: 'owner@test.dev' };
 function setup() {
@@ -93,8 +94,9 @@ describe('explicit vendor contact currency', () => {
     await expect(correct(env, { action: 'edit', entity: 'vendor', id: 'foreign', fields: { preferred_currency: 'Yuan' } })).rejects.toThrow(/in this shop/);
     const reader = { ...auth, userId: 'reader' };
     await expect(correct(env, { action: 'edit', entity: 'vendor', id: 'xwt', fields: { preferred_currency: 'Yuan' } }, reader)).rejects.toThrow(/ownership/);
-    const p = await save(env, { vendor_id: 'xwt', preferred_currency: 'Yuan' }, reader);
-    await expect(save(env, { confirm: p.confirmation_token }, reader)).rejects.toThrow(/ownership/);
+    // The preview reads the vendor's card back, so it is refused too.
+    await expect(save(env, { vendor_id: 'xwt', preferred_currency: 'Yuan' }, reader)).rejects.toThrow(/ownership/);
+    expect(await curateSupplyTools.handlers.curate_get_vendor(env, reader, { vendor_id: 'xwt' })).toEqual({ error: 'curate_management_required' });
     expect(row(db).preferred_currency).toBe('USD');
   });
 });

@@ -1023,6 +1023,8 @@ const toolSaveVendor: ToolHandler = async (env, auth, args) => {
     if (!t) return INVALID_TICKET;
     return commitSaveVendor(env, auth, t);
   }
+  // The preview reads back the card already in the shop, so it asks as the commit does.
+  await requireCurateManager(env.DB, auth);
   const clear: string[] = Array.isArray(args?.clear) ? args.clear.map(String) : [];
   if (args?.clear !== undefined && !Array.isArray(args.clear)) throw new Error('clear must be a field list');
   for (const field of clear) if (!VENDOR_CLEARABLE.has(field)) throw new Error(`${field} cannot be cleared on a vendor`);
