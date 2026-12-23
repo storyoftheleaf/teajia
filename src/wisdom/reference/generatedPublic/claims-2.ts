@@ -294,6 +294,347 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "bingdao:five-villages",
+    "pageId": "bingdao",
+    "sectionKey": "five-villages",
+    "label": "The five villages",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "The administrative village of five hamlets and the old village",
+    "text": "Bingdao can mean one old village or five. The old village, Bingdao Laozhai, is the one the name began with. The administrative village around it takes in Laozhai, Dijie, Nanpo, Bawai and Nuowu. A river splits them: Laozhai, Dijie and Nanpo are on the western side of the valley, Bawai and Nuowu on the eastern. All five sell tea as Bingdao, and Laozhai tea is priced far above the other four.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bingdao:five-villages-line",
+    "pageId": "bingdao",
+    "sectionKey": "five-villages-line",
+    "label": "Five villages in one line",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "The administrative village of five hamlets and the old village",
+    "text": "The name Bingdao covers Laozhai, the old village, and also Dijie, Nanpo, Bawai and Nuowu around it.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bingdao:known-for",
+    "pageId": "bingdao",
+    "sectionKey": "known-for",
+    "label": "The tea Bingdao is known for",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Raw pu’er sold as Bingdao, mainly Laozhai; reputation, not a lot",
+    "text": "Bingdao is known for raw pu’er from large leaf trees, the Mengku variety. Its reputation is for sweetness. Drinkers often call it rock sugar sweetness, a clean sweetness that stays in the throat, with a quick sweet return and a mouth that keeps watering. Bitterness and roughness are usually described as light.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bingdao:known-for-line",
+    "pageId": "bingdao",
+    "sectionKey": "known-for-line",
+    "label": "Bingdao in the cup",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Raw pu’er sold as Bingdao, mainly Laozhai; reputation, not a lot",
+    "text": "Bingdao raw pu’er is known for a clean rock sugar sweetness and light bitterness.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bingdao:old-trees",
+    "pageId": "bingdao",
+    "sectionKey": "old-trees",
+    "label": "Old trees and the seed garden",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Bingdao old tea gardens; the planting account is as usually told",
+    "text": "Bingdao is valued for its old tea gardens. The account usually given is that in 1485 the local Mengmeng chief had tea seed planted here, and that these gardens later supplied seed across Mengku, so Bingdao is often called a home of the Mengku large leaf variety. Where the first seed came from, and whether tea already grew there, are argued. Old and young trees grow in the village, so the name Bingdao says nothing about a tree’s age.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bingdao:old-trees-line",
+    "pageId": "bingdao",
+    "sectionKey": "old-trees-line",
+    "label": "Old trees in one line",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Bingdao old tea gardens; the planting account is as usually told",
+    "text": "Bingdao’s old gardens are often named as a seed source for the Mengku large leaf tea.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bingdao:on-a-label",
+    "pageId": "bingdao",
+    "sectionKey": "on-a-label",
+    "label": "Bingdao on a label",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Teas labelled Bingdao",
+    "text": "Much more tea is sold as Bingdao than the village can grow, and fakes are widely reported, including leaf carried in from elsewhere to be processed there. A label that says Bingdao may mean Laozhai itself or any of the five villages. Ask which village, what age of tree and which year: each is its own question.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bingdao:where-it-is",
+    "pageId": "bingdao",
+    "sectionKey": "where-it-is",
+    "label": "Where Bingdao is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Bingdao village, Mengku Township, and its name",
+    "text": "Bingdao is a tea village in Mengku Township, Shuangjiang County, in Lincang, Yunnan. It sits in the mountains north of Mengku town. The name comes from the language of the Dai people who lived there, and it is read today as the Chinese for Iceland, although it has nothing to do with ice. Accounts differ on what the Dai name meant, with mossy place and bamboo gate among the readings.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bingdao:where-it-is-line",
+    "pageId": "bingdao",
+    "sectionKey": "where-it-is-line",
+    "label": "Bingdao in one line",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Bingdao village, Mengku Township, and its name",
+    "text": "Bingdao is a tea village in Mengku Township, Lincang, known for old large leaf trees and sweet raw pu’er.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bingdao:why-prized",
+    "pageId": "bingdao",
+    "sectionKey": "why-prized",
+    "label": "Why Bingdao costs so much",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Market standing of Bingdao Laozhai",
+    "text": "Bingdao Laozhai sells among the highest prices in pu’er, and the trade pairs it with Lao Banzhang: Banzhang the king, Bingdao the queen. Two things carry the price. The sweetness is what the name is sought for, and the old trees of one small village give very little leaf.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bingdao:why-prized-line",
+    "pageId": "bingdao",
+    "sectionKey": "why-prized-line",
+    "label": "The price in one line",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Market standing of Bingdao Laozhai",
+    "text": "Bingdao Laozhai is among the highest priced names in pu’er, because old trees in one small village give little leaf.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "bulang-mountain:history",
     "pageId": "bulang-mountain",
     "sectionKey": "history",
@@ -621,322 +962,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "The river route by which Liu Bao left Cangwu for Guangzhou, Hong Kong and Southeast Asia",
     "text": "Tea left the mountains by water. Merchants gathered it at the river landing of Hekou, below Liubao, and boats carried it down the Xijiang river through Wuzhou to Guangzhou, then on to Hong Kong, Macau and Southeast Asia. The trade calls this the tea boat road. It explains why Liu Bao was long drunk more in Malaysia and Singapore than in China, and why its history belongs to the overseas Chinese communities as much as to Guangxi.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "cangwu:where-it-is",
-    "pageId": "cangwu",
-    "sectionKey": "where-it-is",
-    "label": "Where Cangwu is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "cangwu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "苍梧",
-        "pinyin": "Cāngwú",
-        "gloss": "Cangwu"
-      },
-      {
-        "original": "六堡镇",
-        "pinyin": "Liùbǎo zhèn",
-        "gloss": "Liubao town"
-      }
-    ],
-    "rev": 1,
-    "scope": "Where Cangwu County lies and its link to the town of Liubao",
-    "text": "Cangwu is a county of Wuzhou city, in eastern Guangxi, close to the border with Guangdong. Its northern part is hill and mountain country, and that is where the tea is. The town of Liubao lies there, in the north of the county, and Liu Bao tea takes its name from the town. Cangwu is the original home of Liu Bao, the place the style comes from.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "da-xue-shan:on-a-label",
-    "pageId": "da-xue-shan",
-    "sectionKey": "on-a-label",
-    "label": "Da Xue Shan on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "da xue shan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Reading Da Xue Shan on a label",
-    "text": "Treat Da Xue Shan on a label as a lead, not a source. Ask which county the leaf came from, whether the trees are wild, ancient or planted, and what the seller means by wild. Menghai is sometimes named in this context, but a Da Xue Shan in Menghai is not established by the places read.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "da-xue-shan:where-it-is",
-    "pageId": "da-xue-shan",
-    "sectionKey": "where-it-is",
-    "label": "One name, several mountains",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "da xue shan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大雪山",
-        "pinyin": "dàxuěshān",
-        "gloss": "Big Snow Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "The name Da Xue Shan in Yunnan tea, across Lincang's four mountains of that name",
-    "text": "Da Xue Shan means Big Snow Mountain, and Yunnan has more than one mountain called that. In Lincang alone, trade writing lists four: the Mengku one on the Bangma ridge in Shuangjiang County, the Bangdong one east of Lincang County, the Yongde one in the south-east of Yongde County, and the Fengqing one near Sanchahu. The name on a label does not settle which of them the leaf came from.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "da-xue-shan:which-one",
-    "pageId": "da-xue-shan",
-    "sectionKey": "which-one",
-    "label": "The one the trade usually means",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "da xue shan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Which Da Xue Shan Chinese trade writing usually means (Mengku, Shuangjiang)",
-    "text": "When pu'er writing says Da Xue Shan, it most often means the Mengku mountain: the main peak of the Bangma ridge, on the border of Shuangjiang and Gengma counties. Teas from it are often sold under the Mengku name. The Yongde mountain is the next most common, and sellers of its tea name Yongde or the reserve there. A seller who writes only Da Xue Shan has not said which one, and the other three are not rare enough to rule out.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "da-xue-shan:wild-and-old",
-    "pageId": "da-xue-shan",
-    "sectionKey": "wild-and-old",
-    "label": "Wild tea is not the same as old garden tea",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "da xue shan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Wild, ancient and plantation tea sold under the Da Xue Shan name",
-    "text": "Wild tree tea, ancient garden tea and ordinary plantation tea are three different things, and Da Xue Shan is sold under all three. A cake described as wild arbor may come from trees tens of years old rather than from the ancient forest itself. Sellers describe raw tea from the mountain as strong and bitter, with a lasting sweet return, but taste varies by which mountain and which trees.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "da-xue-shan:wild-trees",
-    "pageId": "da-xue-shan",
-    "sectionKey": "wild-trees",
-    "label": "Wild trees in the forest",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "da xue shan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The Mengku Da Xue Shan wild tea forest and its protection",
-    "text": "People value Da Xue Shan for its wild tea trees. On the Mengku mountain a wild ancient tree community grows on the mid slopes in dense forest, at roughly 2,200 to 2,750 metres, and is described as large and well kept. The tea there is left to grow without pruning, fertilizer or managed picking paths. The core of that forest is now closed and protected, so it is no longer picked. Tea sold from the mountain comes from lower and managed ground.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dali:grown-in-dali",
-    "pageId": "dali",
-    "sectionKey": "grown-in-dali",
-    "label": "Tea grown in Dali",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "dali"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大理",
-        "pinyin": "Dàlǐ",
-        "gloss": "Dali"
-      }
-    ],
-    "rev": 1,
-    "scope": "Tea grown within Dali Prefecture, mainly Cang mountains and Nanjian.",
-    "text": "Dali makes only a small amount of tea itself. Gardens lie mainly on the Cang mountains and on the Wuliang range in Nanjian County, and what is sold locally is often green tea. Dali sits north of the zone where Yunnan’s large leaf tea trees are most concentrated, in a belt where large and smaller leaf plants grow side by side. Dali is not usually named as a source of prized pu’er leaf.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dali:on-a-label",
-    "pageId": "dali",
-    "sectionKey": "on-a-label",
-    "label": "Pressed in Dali, grown elsewhere",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "dali"
-      ]
-    },
-    "terms": [
-      {
-        "original": "沱茶",
-        "pinyin": "tuóchá",
-        "gloss": "bowl tea, a bowl shaped compressed tea"
-      },
-      {
-        "original": "下关",
-        "pinyin": "Xiàguān",
-        "gloss": "Xiaguan, the tea town of Dali"
-      }
-    ],
-    "rev": 1,
-    "scope": "A Dali or Xiaguan name on pressed pu'er; not a statement about any one maker's blends.",
-    "text": "Dali on a tuocha or cake says where the tea was pressed, not where the leaf grew. The Xiaguan trade has long blended leaf brought in from other parts of Yunnan, with Lincang counties such as Fengqing often named among them. Reading a Xiaguan tuocha as Dali leaf is a mistake. It is better read as a Dali pressing of Yunnan leaf, and the maker is a separate question from the place.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dali:tuocha-trade",
-    "pageId": "dali",
-    "sectionKey": "tuocha-trade",
-    "label": "The tuocha trade at Xiaguan",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "dali"
-      ]
-    },
-    "terms": [
-      {
-        "original": "沱茶",
-        "pinyin": "tuóchá",
-        "gloss": "bowl tea, a bowl shaped compressed tea"
-      },
-      {
-        "original": "下关",
-        "pinyin": "Xiàguān",
-        "gloss": "Xiaguan, the tea town of Dali"
-      }
-    ],
-    "rev": 1,
-    "scope": "Xiaguan as a compressed tea trading and pressing town; the tuocha tied to it. Not the factory's own history, which has its own page.",
-    "text": "Xiaguan stood on the old caravan routes that carried Yunnan tea north to Sichuan and Tibet, and from the early twentieth century it was a gathering and pressing town for compressed tea. The bowl shaped tuocha is tied to Xiaguan: trading houses there are credited with developing it, and it is pressed there still. Sources give different years for when the shape first appeared, so no date is settled here. The trade at Xiaguan is the reason the name Dali shows up on pu’er at all.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dali:where-it-is",
-    "pageId": "dali",
-    "sectionKey": "where-it-is",
-    "label": "Where Dali is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "dali"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大理",
-        "pinyin": "Dàlǐ",
-        "gloss": "Dali"
-      }
-    ],
-    "rev": 1,
-    "scope": "Dali Prefecture as a place in tea; Xiaguan's position.",
-    "text": "Dali is a prefecture in western Yunnan, north of Lincang and well north of the pu’er mountains of Xishuangbanna. Its best known tea place is the town of Xiaguan, which sits between the Cang mountains and Erhai lake. Dali is a place in tea mostly because of what was pressed and traded there, and much less because of what grows there.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:aged",
-    "pageId": "dancong",
-    "sectionKey": "aged",
-    "label": "Aged Dancong",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [
-      {
-        "original": "陈年",
-        "pinyin": "chénnián",
-        "gloss": "aged, kept for years"
-      },
-      {
-        "original": "陈香",
-        "pinyin": "chénxiāng",
-        "gloss": "aged aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "Chen nian, aged Dancong",
-    "text": "Chen nian, aged, on a Dancong means tea kept for years after it was made, not sold in its first season. Dancong is roasted well enough to keep. Over the years the high flower scent settles, the cup turns rounder and sweeter, and an aged aroma, chen xiang, comes in. How many years that takes is not agreed.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:aged-tcm",
-    "pageId": "dancong",
-    "sectionKey": "aged-tcm",
-    "label": "Warmer with age",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "What Chinese medicine says of aged oolong",
-    "text": "Chinese medicine sorts tea by how it sits in the body, from cooling to warming, judged by long use rather than measured. By that tradition, roasting and years move an oolong toward the warm side, which is why aged oolong is the one reached for in the cold months.",
     "sourceIds": [],
     "reviewState": "approved"
   }

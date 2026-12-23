@@ -5,6 +5,123 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "fujian",
+    "slug": "fujian",
+    "kind": "major_region",
+    "label": "Fujian",
+    "visibility": "public",
+    "nativeName": "福建",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Fujian is",
+        "sourceIds": []
+      },
+      {
+        "key": "why-diverse",
+        "label": "Why so many teas come from one province",
+        "sourceIds": []
+      },
+      {
+        "key": "known-for",
+        "label": "What Fujian is known for",
+        "sourceIds": []
+      },
+      {
+        "key": "areas",
+        "label": "The four areas, and how they differ",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "Where black tea and oolong began",
+        "sourceIds": []
+      },
+      {
+        "key": "word-tea",
+        "label": "The word tea",
+        "sourceIds": []
+      },
+      {
+        "key": "on-a-label",
+        "label": "Fujian on a label",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "fujian-white",
+    "slug": "fujian-white",
+    "kind": "tea_type",
+    "label": "Fujian white",
+    "visibility": "public",
+    "nativeName": "福建白茶",
+    "parentId": "white",
+    "madeIn": [
+      "fuding",
+      "zhenghe"
+    ],
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Fujian white is",
+        "sourceIds": []
+      },
+      {
+        "key": "cultivars",
+        "label": "The bushes",
+        "sourceIds": []
+      },
+      {
+        "key": "fuding-and-zhenghe",
+        "label": "Fuding and Zhenghe",
+        "sourceIds": []
+      },
+      {
+        "key": "grades",
+        "label": "Grades",
+        "sourceIds": []
+      },
+      {
+        "key": "making",
+        "label": "How Fujian white is made",
+        "sourceIds": []
+      },
+      {
+        "key": "cakes",
+        "label": "White tea cakes",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "How Fujian white began",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing",
+        "label": "Keeping and ageing Fujian white",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing Fujian white",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      },
+      {
+        "key": "notice-aged",
+        "label": "What people often notice in aged Fujian white",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "gaba",
     "slug": "gaba",
     "kind": "tea_type",
@@ -576,6 +693,9 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "正山小种",
     "parentId": "red",
+    "madeIn": [
+      "wuyi-mountains"
+    ],
     "sourceIds": [
       "global-tea-hut-2017-06-p33",
       "souchong-smoking-stages-2024"
@@ -727,6 +847,9 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "六安篓茶",
     "parentId": "dark",
+    "madeIn": [
+      "qimen"
+    ],
     "sourceIds": [],
     "sections": [
       {
@@ -773,176 +896,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "notice-aged",
         "label": "What people often notice in Liu An kept for years",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "liu-bao",
-    "slug": "liu-bao",
-    "kind": "tea_type",
-    "label": "Liu Bao",
-    "visibility": "public",
-    "nativeName": "六堡茶",
-    "parentId": "dark",
-    "sourceIds": [
-      "global-tea-hut-2017-12-p29",
-      "liupao-piling-du-2022"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Liu Bao is",
-        "sourceIds": []
-      },
-      {
-        "key": "nanyang-trade",
-        "label": "Who drank it, and why",
-        "sourceIds": []
-      },
-      {
-        "key": "nanyang-trade-history",
-        "label": "Tea for the tin mines",
-        "sourceIds": [
-          "global-tea-hut-2017-12-p29"
-        ]
-      },
-      {
-        "key": "making-traditional",
-        "label": "The farmhouse way",
-        "sourceIds": []
-      },
-      {
-        "key": "making-factory",
-        "label": "The factory way",
-        "sourceIds": []
-      },
-      {
-        "key": "making-factory-why",
-        "label": "What piling does to the taste",
-        "sourceIds": [
-          "liupao-piling-du-2022"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "How the trade fell and returned",
-        "sourceIds": []
-      },
-      {
-        "key": "age-young",
-        "label": "Young Liu Bao",
-        "sourceIds": []
-      },
-      {
-        "key": "age-settling",
-        "label": "Five to ten years",
-        "sourceIds": []
-      },
-      {
-        "key": "age-aged",
-        "label": "Ten years and more",
-        "sourceIds": []
-      },
-      {
-        "key": "old-stock",
-        "label": "Old stock",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing Liu Bao",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in aged Liu Bao",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "lugu",
-    "slug": "lugu",
-    "kind": "tea_area",
-    "label": "Lugu",
-    "visibility": "public",
-    "nativeName": "鹿谷",
-    "parentId": "nantou",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Lugu is",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for",
-        "label": "Why people value Lugu tea",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How tea came to Lugu",
-        "sourceIds": []
-      },
-      {
-        "key": "dong-ding-and-dalunshan",
-        "label": "Dong Ding and the higher gardens",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Lugu on a label",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "mahei",
-    "slug": "mahei",
-    "kind": "tea_area",
-    "label": "Mahei",
-    "visibility": "public",
-    "nativeName": "麻黑",
-    "parentId": "greater-yiwu",
-    "sourceIds": [
-      "ma-zhefeng-mahei-road",
-      "mengla-mahei-spring"
-    ],
-    "sections": [
-      {
-        "key": "village-road-and-harvest",
-        "label": "The road through Mahei",
-        "sourceIds": [
-          "ma-zhefeng-mahei-road",
-          "mengla-mahei-spring"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mahei-gushu-red",
-    "slug": "mahei-gushu-red",
-    "kind": "named_tea",
-    "label": "Mahei Gushu Red",
-    "visibility": "public",
-    "nativeName": "麻黑古树红茶",
-    "classOf": "red",
-    "sourceIds": [
-      "teajia-mahei-red"
-    ],
-    "sections": [
-      {
-        "key": "tea-name",
-        "label": "Reading the tea’s name",
-        "sourceIds": [
-          "teajia-mahei-red"
-        ]
       }
     ]
   }

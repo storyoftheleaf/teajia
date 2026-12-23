@@ -5,6 +5,179 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "liu-bao",
+    "slug": "liu-bao",
+    "kind": "tea_type",
+    "label": "Liu Bao",
+    "visibility": "public",
+    "nativeName": "六堡茶",
+    "parentId": "dark",
+    "madeIn": [
+      "cangwu"
+    ],
+    "sourceIds": [
+      "global-tea-hut-2017-12-p29",
+      "liupao-piling-du-2022"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Liu Bao is",
+        "sourceIds": []
+      },
+      {
+        "key": "nanyang-trade",
+        "label": "Who drank it, and why",
+        "sourceIds": []
+      },
+      {
+        "key": "nanyang-trade-history",
+        "label": "Tea for the tin mines",
+        "sourceIds": [
+          "global-tea-hut-2017-12-p29"
+        ]
+      },
+      {
+        "key": "making-traditional",
+        "label": "The farmhouse way",
+        "sourceIds": []
+      },
+      {
+        "key": "making-factory",
+        "label": "The factory way",
+        "sourceIds": []
+      },
+      {
+        "key": "making-factory-why",
+        "label": "What piling does to the taste",
+        "sourceIds": [
+          "liupao-piling-du-2022"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "How the trade fell and returned",
+        "sourceIds": []
+      },
+      {
+        "key": "age-young",
+        "label": "Young Liu Bao",
+        "sourceIds": []
+      },
+      {
+        "key": "age-settling",
+        "label": "Five to ten years",
+        "sourceIds": []
+      },
+      {
+        "key": "age-aged",
+        "label": "Ten years and more",
+        "sourceIds": []
+      },
+      {
+        "key": "old-stock",
+        "label": "Old stock",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing Liu Bao",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      },
+      {
+        "key": "notice-aged",
+        "label": "What people often notice in aged Liu Bao",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "lugu",
+    "slug": "lugu",
+    "kind": "tea_area",
+    "label": "Lugu",
+    "visibility": "public",
+    "nativeName": "鹿谷",
+    "parentId": "nantou",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Lugu is",
+        "sourceIds": []
+      },
+      {
+        "key": "known-for",
+        "label": "Why people value Lugu tea",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "How tea came to Lugu",
+        "sourceIds": []
+      },
+      {
+        "key": "dong-ding-and-dalunshan",
+        "label": "Dong Ding and the higher gardens",
+        "sourceIds": []
+      },
+      {
+        "key": "on-a-label",
+        "label": "Lugu on a label",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "mahei",
+    "slug": "mahei",
+    "kind": "tea_area",
+    "label": "Mahei",
+    "visibility": "public",
+    "nativeName": "麻黑",
+    "parentId": "greater-yiwu",
+    "sourceIds": [
+      "ma-zhefeng-mahei-road",
+      "mengla-mahei-spring"
+    ],
+    "sections": [
+      {
+        "key": "village-road-and-harvest",
+        "label": "The road through Mahei",
+        "sourceIds": [
+          "ma-zhefeng-mahei-road",
+          "mengla-mahei-spring"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mahei-gushu-red",
+    "slug": "mahei-gushu-red",
+    "kind": "named_tea",
+    "label": "Mahei Gushu Red",
+    "visibility": "public",
+    "nativeName": "麻黑古树红茶",
+    "classOf": "red",
+    "sourceIds": [
+      "teajia-mahei-red"
+    ],
+    "sections": [
+      {
+        "key": "tea-name",
+        "label": "Reading the tea’s name",
+        "sourceIds": [
+          "teajia-mahei-red"
+        ]
+      }
+    ]
+  },
+  {
     "id": "malaysian-returned-liu-bao",
     "slug": "malaysian-returned-liu-bao",
     "kind": "named_tea",
@@ -411,6 +584,7 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Phoenix Mountain",
     "visibility": "public",
     "nativeName": "凤凰山",
+    "parentId": "guangdong",
     "sourceIds": [
       "tea-shading-2022"
     ],
@@ -586,6 +760,21 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "wild",
         "label": "What wild means on a tea",
+        "sourceIds": []
+      },
+      {
+        "key": "old-method-line",
+        "label": "Old-method in one line",
+        "sourceIds": []
+      },
+      {
+        "key": "old-method",
+        "label": "What old-method means on a red tea",
+        "sourceIds": []
+      },
+      {
+        "key": "old-method-why",
+        "label": "What sun drying changes",
         "sourceIds": []
       },
       {
@@ -783,113 +972,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2017-11-p49"
         ]
-      }
-    ]
-  },
-  {
-    "id": "sheng",
-    "slug": "sheng",
-    "kind": "tea_type",
-    "label": "Sheng Pu’er",
-    "visibility": "public",
-    "nativeName": "生普洱",
-    "parentId": "puer",
-    "sourceIds": [
-      "global-tea-hut-2017-05-p17",
-      "global-tea-hut-2021-07-p27",
-      "marshaln-young-puer-2013",
-      "teaguardian-raw-cooked-puer"
-    ],
-    "sections": [
-      {
-        "key": "identity",
-        "label": "What sheng means",
-        "sourceIds": [
-          "teaguardian-raw-cooked-puer"
-        ]
-      },
-      {
-        "key": "processing",
-        "label": "From maocha to finished tea",
-        "sourceIds": [
-          "teaguardian-raw-cooked-puer"
-        ]
-      },
-      {
-        "key": "aging",
-        "label": "Change through storage",
-        "sourceIds": [
-          "marshaln-young-puer-2013"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "How raw pu’er is made",
-        "sourceIds": []
-      },
-      {
-        "key": "pressing",
-        "label": "Pressing",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How the trade grew",
-        "sourceIds": []
-      },
-      {
-        "key": "history-modern",
-        "label": "Collectors and mountains",
-        "sourceIds": []
-      },
-      {
-        "key": "storage",
-        "label": "Storage",
-        "sourceIds": []
-      },
-      {
-        "key": "age-young",
-        "label": "Young raw pu’er",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Raw pu’er with age",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing-tcm",
-        "label": "Cold when young, warm when old",
-        "sourceIds": [
-          "global-tea-hut-2017-05-p17"
-        ]
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing raw pu’er",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing-pressed",
-        "label": "Breaking a pressed cake",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions-mind",
-        "label": "Three mouths",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p27"
-        ]
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in aged raw pu’er",
-        "sourceIds": []
       }
     ]
   }

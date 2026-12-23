@@ -122,6 +122,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Anhua dark tea",
       "nativeName": "安化黑茶",
       "parentId": "dark",
+      "madeIn": [
+        "anhua"
+      ],
       "sourceIds": [],
       "sections": [
         {
@@ -238,6 +241,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "kind": "major_region",
       "label": "Anxi",
       "nativeName": "安溪",
+      "parentId": "fujian",
       "sourceIds": [],
       "sections": [
         {
@@ -367,6 +371,83 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "bingdao",
+      "slug": "bingdao",
+      "kind": "tea_area",
+      "label": "Bingdao",
+      "nativeName": "冰岛",
+      "parentId": "lincang",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Where Bingdao is",
+          "text": "Bingdao is a tea village in Mengku Township, Shuangjiang County, in Lincang, Yunnan. It sits in the mountains north of Mengku town. The name comes from the language of the Dai people who lived there, and it is read today as the Chinese for Iceland, although it has nothing to do with ice. Accounts differ on what the Dai name meant, with mossy place and bamboo gate among the readings.",
+          "sourceIds": []
+        },
+        {
+          "key": "where-it-is-line",
+          "label": "Bingdao in one line",
+          "text": "Bingdao is a tea village in Mengku Township, Lincang, known for old large leaf trees and sweet raw pu’er.",
+          "sourceIds": []
+        },
+        {
+          "key": "five-villages",
+          "label": "The five villages",
+          "text": "Bingdao can mean one old village or five. The old village, Bingdao Laozhai, is the one the name began with. The administrative village around it takes in Laozhai, Dijie, Nanpo, Bawai and Nuowu. A river splits them: Laozhai, Dijie and Nanpo are on the western side of the valley, Bawai and Nuowu on the eastern. All five sell tea as Bingdao, and Laozhai tea is priced far above the other four.",
+          "sourceIds": []
+        },
+        {
+          "key": "five-villages-line",
+          "label": "Five villages in one line",
+          "text": "The name Bingdao covers Laozhai, the old village, and also Dijie, Nanpo, Bawai and Nuowu around it.",
+          "sourceIds": []
+        },
+        {
+          "key": "known-for",
+          "label": "The tea Bingdao is known for",
+          "text": "Bingdao is known for raw pu’er from large leaf trees, the Mengku variety. Its reputation is for sweetness. Drinkers often call it rock sugar sweetness, a clean sweetness that stays in the throat, with a quick sweet return and a mouth that keeps watering. Bitterness and roughness are usually described as light.",
+          "sourceIds": []
+        },
+        {
+          "key": "known-for-line",
+          "label": "Bingdao in the cup",
+          "text": "Bingdao raw pu’er is known for a clean rock sugar sweetness and light bitterness.",
+          "sourceIds": []
+        },
+        {
+          "key": "old-trees",
+          "label": "Old trees and the seed garden",
+          "text": "Bingdao is valued for its old tea gardens. The account usually given is that in 1485 the local Mengmeng chief had tea seed planted here, and that these gardens later supplied seed across Mengku, so Bingdao is often called a home of the Mengku large leaf variety. Where the first seed came from, and whether tea already grew there, are argued. Old and young trees grow in the village, so the name Bingdao says nothing about a tree’s age.",
+          "sourceIds": []
+        },
+        {
+          "key": "old-trees-line",
+          "label": "Old trees in one line",
+          "text": "Bingdao’s old gardens are often named as a seed source for the Mengku large leaf tea.",
+          "sourceIds": []
+        },
+        {
+          "key": "why-prized",
+          "label": "Why Bingdao costs so much",
+          "text": "Bingdao Laozhai sells among the highest prices in pu’er, and the trade pairs it with Lao Banzhang: Banzhang the king, Bingdao the queen. Two things carry the price. The sweetness is what the name is sought for, and the old trees of one small village give very little leaf.",
+          "sourceIds": []
+        },
+        {
+          "key": "why-prized-line",
+          "label": "The price in one line",
+          "text": "Bingdao Laozhai is among the highest priced names in pu’er, because old trees in one small village give little leaf.",
+          "sourceIds": []
+        },
+        {
+          "key": "on-a-label",
+          "label": "Bingdao on a label",
+          "text": "Much more tea is sold as Bingdao than the village can grow, and fakes are widely reported, including leaf carried in from elsewhere to be processed there. A label that says Bingdao may mean Laozhai itself or any of the five villages. Ask which village, what age of tree and which year: each is its own question.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
       "id": "bulang-mountain",
       "slug": "bulang-mountain",
       "kind": "tea_area",
@@ -480,6 +561,53 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "cha-wang-shu",
+      "slug": "cha-wang-shu",
+      "kind": "leaf_grade",
+      "label": "Tea King Tree",
+      "nativeName": "茶王树",
+      "classOf": "any",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition-line",
+          "label": "What it is, in one line",
+          "text": "A tea king tree, cha wang shu, is the one old tree a village or tea mountain names above its others.",
+          "sourceIds": []
+        },
+        {
+          "key": "definition",
+          "label": "What tea king tree means",
+          "text": "Many tea villages single out one old, large tree and call it their tea king tree, cha wang shu or cha shu wang. It stands for the village’s old gardens: people know it by name, visit it, and set its leaf apart from the rest. The title is given locally. It is not a grade, a variety or a way of making tea, and the name is used in pu’er villages and green tea country alike. On its own it says which tree, or which ground, is meant, and nothing about how the leaf was made.",
+          "sourceIds": []
+        },
+        {
+          "key": "definition-why",
+          "label": "How a tree gets the title, and loses it",
+          "text": "No shared standard decides which tree is king, and the king need not be the oldest tree. Ages are usually told by villagers or estimated from the tree, so figures for one tree can differ by centuries. The title can also move. On Nannuo mountain, one of the old pu’er mountains of Xishuangbanna, the first tea king tree, said to be about eight hundred years old, died in the 1990s, and another old tree near Banpo village now carries the name. Famous trees draw visitors and buyers, so many are fenced, picked sparingly and cared for.",
+          "sourceIds": []
+        },
+        {
+          "key": "harvest",
+          "label": "One tree, very little tea",
+          "text": "A single tree gives little: even a large one makes a small lot beside a garden. So the leaf of a famous tree is often made on its own, and the right to pick it is auctioned or contracted for far more than other leaf. That is why tea from the tree itself is rare and costly by nature.",
+          "sourceIds": []
+        },
+        {
+          "key": "harvest-why",
+          "label": "Why the finished weight is so small",
+          "text": "Fresh tea leaf is mostly water. It takes roughly four to five kilos of fresh leaf to make one kilo of finished tea, so a harvest that sounds large at the foot of the tree shrinks fast. Reported harvests differ widely from tree to tree, so there is no single figure for what a king tree gives. Knowing the tree’s harvest, and how much tea is offered under its name, tells you more than the title does.",
+          "sourceIds": []
+        },
+        {
+          "key": "on-a-label",
+          "label": "Tree or garden",
+          "text": "On a label the words may mean the tree itself or the ground around it. At Guafengzhai in Yiwu, Tea King Tree is the name of a whole old forest garden, and tea sold under it comes from the garden’s trees. Since one tree gives so little, ask which is meant: leaf from the named tree alone, or old-tree leaf from its neighbours. The words on their own do not settle it.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
       "id": "da-xue-shan",
       "slug": "da-xue-shan",
       "kind": "tea_area",
@@ -562,6 +690,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Phoenix Dancong",
       "nativeName": "凤凰单丛",
       "parentId": "oolong",
+      "madeIn": [
+        "phoenix-mountain"
+      ],
       "sourceIds": [
         "dancong-aroma-2020",
         "global-tea-hut-2022-06-p11",
@@ -766,6 +897,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Dian Hong (Yunnan red)",
       "nativeName": "滇红",
       "parentId": "red",
+      "madeIn": [
+        "lincang"
+      ],
       "sourceIds": [
         "black-tea-assamica-processing-metabolomics-2024",
         "global-tea-hut-2017-02-p3",
@@ -946,6 +1080,10 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Fujian white",
       "nativeName": "福建白茶",
       "parentId": "white",
+      "madeIn": [
+        "fuding",
+        "zhenghe"
+      ],
       "sourceIds": [],
       "sections": [
         {
@@ -1559,6 +1697,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Lapsang Souchong (Zhengshan Xiaozhong)",
       "nativeName": "正山小种",
       "parentId": "red",
+      "madeIn": [
+        "wuyi-mountains"
+      ],
       "sourceIds": [
         "global-tea-hut-2017-06-p33",
         "souchong-smoking-stages-2024"
@@ -1726,6 +1867,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Liu An",
       "nativeName": "六安篓茶",
       "parentId": "dark",
+      "madeIn": [
+        "qimen"
+      ],
       "sourceIds": [],
       "sections": [
         {
@@ -1791,6 +1935,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Liu Bao",
       "nativeName": "六堡茶",
       "parentId": "dark",
+      "madeIn": [
+        "cangwu"
+      ],
       "sourceIds": [
         "global-tea-hut-2017-12-p29",
         "liupao-piling-du-2022"
@@ -2381,6 +2528,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "kind": "major_region",
       "label": "Phoenix Mountain",
       "nativeName": "凤凰山",
+      "parentId": "guangdong",
       "sourceIds": [
         "tea-shading-2022"
       ],
@@ -2569,6 +2717,18 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "key": "history",
           "label": "How red tea spread",
           "text": "By the trade’s own telling, red tea began in the Wuyi mountains of northern Fujian, around Tongmu, in the seventeenth century, though no record says exactly how or when it was first made. Dutch traders and then the British East India Company carried it to Europe under the names Bohea and Souchong. In the nineteenth century the craft spread to other Chinese provinces, among them Anhui, where Keemun began late in the Qing dynasty, and the British, having taken Chinese plants and tea makers to India, planted red tea in Assam and later Darjeeling. Taiwan’s red tea dates from the Japanese period, at Yuchi near Sun Moon Lake, and Yunnan’s Dian Hong from the late 1930s.",
+          "sourceIds": []
+        },
+        {
+          "key": "old-method-line",
+          "label": "Old-method in one line",
+          "text": "Old-method, gu fa, is a word with no fixed steps; on a Yunnan red it usually points to drying in the sun.",
+          "sourceIds": []
+        },
+        {
+          "key": "old-method",
+          "label": "What old-method means on a red tea",
+          "text": "Old-method, gu fa in Chinese, is written on a tea to say it was made the older way, with more hand work and fewer newer machine steps. The word is used on pu’er as well as red tea, and no agreed definition says which steps it takes. On a Yunnan red it usually points to the last drying being done in the sun instead of in a hot drier, the finish also sold as shai hong. It matters because that finish changes the cup. The word alone does not tell you how a particular tea was made.",
           "sourceIds": []
         },
         {
@@ -3018,6 +3178,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Sichuan border tea",
       "nativeName": "南路边茶",
       "parentId": "dark",
+      "madeIn": [
+        "ya-an"
+      ],
       "sourceIds": [],
       "sections": [
         {
@@ -3239,6 +3402,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Taiwan oolong",
       "nativeName": "台灣烏龍茶",
       "parentId": "oolong",
+      "madeIn": [
+        "taiwan"
+      ],
       "sourceIds": [],
       "sections": [
         {
@@ -3416,6 +3582,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Tieguanyin",
       "nativeName": "铁观音",
       "parentId": "oolong",
+      "madeIn": [
+        "anxi"
+      ],
       "sourceIds": [],
       "sections": [
         {
@@ -3632,6 +3801,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "kind": "major_region",
       "label": "Wuyi Mountains",
       "nativeName": "武夷山",
+      "parentId": "fujian",
       "sourceIds": [],
       "sections": [
         {
@@ -3861,6 +4031,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Wuyi rock tea (yancha)",
       "nativeName": "武夷岩茶",
       "parentId": "oolong",
+      "madeIn": [
+        "wuyi-mountains"
+      ],
       "sourceIds": [
         "global-tea-hut-2018-10-p35",
         "qidan-roast-aroma-2024"

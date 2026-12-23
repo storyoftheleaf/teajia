@@ -3,8 +3,8 @@
 ## What this is
 
 A public export of Teajia's tea wisdom base: 81 cultivars with
-breeding lineage and descriptions, 185 growing regions,
-10 producers, 22 marks, 10 styles,
+breeding lineage and descriptions, 186 growing regions,
+10 producers, 27 marks, 10 styles,
 22 teas known only by the name they were given,
 316 tea varieties, and the controlled vocabulary that ties
 them together (25 terms across type, form, season and
@@ -27,7 +27,7 @@ not included in this dataset and remain his.
 ## Citation
 
 Teajia Tea Wisdom Base (teajia.com), version 1.0.0, generated
-2026-12-15, CC BY 4.0.
+2026-12-23, CC BY 4.0.
 
 ## Files
 
@@ -36,12 +36,12 @@ Teajia Tea Wisdom Base (teajia.com), version 1.0.0, generated
   never have to guess what exists or download something to find out.
 - `tea-wisdom.json`: everything in one file, with a `meta` block carrying
   the version, a record count per holding, and the generation date. Roughly
-  600 records. Compressed in transit, so it costs far less than its
+  700 records. Compressed in transit, so it costs far less than its
   size on disk suggests.
 - One file per record, at the same address as its human page with `.json`
   added: `cultivar/{id}.json`, `region/{id}.json`, `variety/{id}.json`,
   `producer/{id}.json`, `mark/{id}.json`, `style/{id}.json`,
-  `named/{id}.json`. 646 of them. Asking about one plant should not
+  `named/{id}.json`. 652 of them. Asking about one plant should not
   mean downloading every plant.
 - `tea-wisdom-*.csv`: flat, one file per holding, for spreadsheet tools.
 - `LICENSE.txt`

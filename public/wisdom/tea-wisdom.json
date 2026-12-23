@@ -2,17 +2,17 @@
   "meta": {
     "name": "Teajia Tea Wisdom Base",
     "version": "1.0.0",
-    "generatedAt": "2026-12-15",
+    "generatedAt": "2026-12-23",
     "license": "CC BY 4.0, see LICENSE.txt",
     "homepage": "https://teajia.com",
     "contact": "hello@teajia.com",
     "counts": {
       "cultivars": 81,
-      "regions": 185,
+      "regions": 186,
       "teaVarieties": 316,
       "producers": 10,
       "styles": 10,
-      "marks": 22,
+      "marks": 27,
       "namedTeas": 22,
       "vocabulary": 25,
       "researchSources": 1,
@@ -251,6 +251,15 @@
       "province": "Calabria",
       "altitude": "200-600m",
       "climate": "Mediterranean climate ideal for bergamot citrus cultivation"
+    },
+    {
+      "id": "bingdao",
+      "name": "Bingdao",
+      "country": "China",
+      "province": "Yunnan",
+      "altitude": null,
+      "climate": null,
+      "description": "Village in Mengku Township, Shuangjiang County, Lincang, known for old large leaf tea trees and raw pu’er. The name covers an administrative village of five hamlets as well as the old village, Laozhai."
     },
     {
       "id": "bitaco-valle-del-cauca",
@@ -7647,6 +7656,37 @@
       "description": "A colored seal and label designation used by the China National Tea Corporation to classify pu-erh production batches during the era of state-controlled production."
     },
     {
+      "id": "tai-di-cha",
+      "name": "Garden bushes",
+      "chineseName": "台地茶",
+      "altNames": [
+        "Tai Di Cha",
+        "Taidi Cha",
+        "Taidicha",
+        "Terrace Tea",
+        "Plantation Tea",
+        "臺地茶"
+      ],
+      "appliesToTypes": [],
+      "description": "A word about the plant: leaf from low, clipped bushes planted in rows on terraces, the other end from gushu."
+    },
+    {
+      "id": "shen-xiang",
+      "name": "Ginseng aroma",
+      "chineseName": "参香",
+      "altNames": [
+        "Shen Xiang",
+        "Shenxiang",
+        "Ginseng Scent",
+        "Ginseng Aroma",
+        "Ginseng-scented",
+        "蔘香",
+        "參香"
+      ],
+      "appliesToTypes": [],
+      "description": "A scent word: the dry, rooty, faintly bittersweet scent of tea kept a long time, likened to ginseng root. No ginseng in the tea."
+    },
+    {
       "id": "golden-bull",
       "name": "Golden Bull",
       "chineseName": "金牛",
@@ -7723,6 +7763,20 @@
       "description": "A first/A-grade leaf classification indicating higher-quality selection than standard production. Appears in this collection under more than one producer (Menghai, Liao Fu), so it is a shared grading term rather than one producer's exclusive mark."
     },
     {
+      "id": "mother-tree",
+      "name": "Mother tree",
+      "chineseName": "母树",
+      "altNames": [
+        "Mu Shu",
+        "Mushu",
+        "Mother Tree",
+        "Mother-tree",
+        "母樹"
+      ],
+      "appliesToTypes": [],
+      "description": "A word about the plant: leaf picked from the first tree a line of tea was grown from, not from its cuttings. Seen most on Phoenix Dancong."
+    },
+    {
       "id": "pre-qingming",
       "name": "Pre-Qingming",
       "chineseName": "明前",
@@ -7749,6 +7803,20 @@
       "description": "One of the most revered designations in pu-erh history, originally referring to cakes marked with a red seal on the wrapper by the China National Tea Corporation. The name persisted for high-grade productions after the original Red Seal era passed."
     },
     {
+      "id": "single-bush",
+      "name": "Single bush",
+      "chineseName": "单株",
+      "altNames": [
+        "Dan Zhu",
+        "Danzhu",
+        "Single Bush",
+        "Single Plant",
+        "單株"
+      ],
+      "appliesToTypes": [],
+      "description": "A word about the plant: leaf of one bush picked and made on its own. Seen on Phoenix Dancong."
+    },
+    {
       "id": "sticky-rice",
       "name": "Sticky Rice",
       "chineseName": "糯米香",
@@ -7772,6 +7840,22 @@
       ],
       "appliesToTypes": [],
       "description": "Hakka sour citrus tea from Taiwan: a tiger head citrus filled with its own flesh, tea leaf and herbs, steamed, pressed, roasted and sun dried for about half a year."
+    },
+    {
+      "id": "cha-wang-shu",
+      "name": "Tea King Tree",
+      "chineseName": "茶王树",
+      "altNames": [
+        "Cha Wang Shu",
+        "Chawangshu",
+        "King Tea Tree",
+        "Tea-King Tree",
+        "茶王樹",
+        "茶树王",
+        "茶樹王"
+      ],
+      "appliesToTypes": [],
+      "description": "A word about the plant: the one tree a village or tea mountain names as king of its tea trees, usually its biggest or oldest. Also used for the garden around such a tree."
     },
     {
       "id": "tender-bud",

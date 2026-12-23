@@ -1,0 +1,18 @@
+{
+  "id": "tai-di-cha",
+  "name": "Garden bushes",
+  "chineseName": "台地茶",
+  "altNames": [
+    "Tai Di Cha",
+    "Taidi Cha",
+    "Taidicha",
+    "Terrace Tea",
+    "Plantation Tea",
+    "臺地茶"
+  ],
+  "appliesToTypes": [],
+  "description": "A word about the plant: leaf from low, clipped bushes planted in rows on terraces, the other end from gushu.",
+  "holding": "marks",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

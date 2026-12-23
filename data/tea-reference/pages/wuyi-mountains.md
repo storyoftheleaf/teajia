@@ -4,7 +4,7 @@ slug: wuyi-mountains
 kind: major_region
 label: Wuyi Mountains
 native_name: 武夷山
-parent: none
+parent: fujian
 visibility: public
 source_ids:
 ---

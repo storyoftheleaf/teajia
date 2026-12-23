@@ -5,6 +5,8 @@ kind: tea_type
 label: Anhua dark tea
 native_name: 安化黑茶
 parent: dark
+made_in:
+  - anhua
 visibility: public
 source_ids:
 ---
