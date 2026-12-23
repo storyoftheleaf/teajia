@@ -1,3 +1,4 @@
+import { PageTop } from '../components/shared/PageTop';
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useQuery } from '@tanstack/react-query';
@@ -37,7 +38,7 @@ export default function ContactPage() {
   const ways = (
       <nav aria-label="Ways to reach Teajia" className="flex flex-wrap gap-3">
           {channels.whatsapp && (
-            <a href={channels.whatsapp.href} target="_blank" rel="noopener noreferrer" className="btn-primary btn-lg w-full gap-2">
+            <a href={channels.whatsapp.href} target="_blank" rel="noopener noreferrer" className="btn-primary btn-lg w-full !max-w-none gap-2">
               <Icons.Message className="h-4 w-4" aria-hidden="true" />WhatsApp
             </a>
           )}
@@ -52,16 +53,12 @@ export default function ContactPage() {
       </nav>
   );
   return (
-    <div className="animate-[fadeIn_0.6s_ease-out] max-w-3xl mx-auto px-4 md:px-6 pt-12 pb-24 pb-nav-gap-lg">
+    <div className="animate-[fadeIn_0.6s_ease-out] page-column pb-nav-gap-lg">
       <Helmet>
         <title>Contact · Teajia</title>
         <meta name="description" content="Write to Teajia on WhatsApp or by email, or follow along on Instagram." />
       </Helmet>
-      <header className="mb-12 text-center">
-        <p className="label-caps mb-3">Contact</p>
-        <h1 className="h1">Write to Teajia</h1>
-        {about && <p className="subtitle mt-3" data-testid="contact-about">About {about}</p>}
-      </header>
+      <PageTop label="Contact" title="Write to Teajia" line={about ? <span data-testid="contact-about">About {about}</span> : undefined} />
       {ways}
       <section aria-label="Write here">
         <GroupHead label="Or write here" />

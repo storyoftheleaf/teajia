@@ -1727,7 +1727,7 @@ export const CustomersView = () => {
 
       {/* --- STICKY HEADER (filter + actions only; parent PeopleView owns the page title) --- */}
       <div className="sticky top-0 z-sticky bg-tea-bg/90 backdrop-blur-md border-b border-tea-border flex-shrink-0">
-        <div className="px-3 md:px-6 lg:px-10 max-w-7xl mx-auto flex flex-wrap md:flex-nowrap items-center gap-x-3 gap-y-2 md:gap-4 py-3">
+        <div className="px-4 md:px-6 lg:px-10 max-w-7xl mx-auto flex flex-wrap md:flex-nowrap items-center gap-x-3 gap-y-2 md:gap-4 py-3">
           <div className="flex items-center gap-2 shrink-0 md:hidden">
             <Users size={16} className="text-tea-gold" />
             <span className="text-tea-text-sec text-xs">
@@ -1736,7 +1736,7 @@ export const CustomersView = () => {
           </div>
 
           {/* Tag filter pills: multi-select. On a phone they take a line of their own under the count and search. */}
-          <div className="order-last flex w-full min-w-0 flex-wrap items-center gap-1 md:order-none md:ml-2 md:w-auto">
+          <div className="order-last flex w-full min-w-0 flex-wrap items-center gap-1 md:order-none md:w-auto">
             {/* Customer / Supplier segment */}
             <button onClick={() => setTypeFilter('all')} className={typeFilter === 'all' ? 'pill-active' : 'pill'}>
               All
@@ -1956,7 +1956,7 @@ export const CustomersView = () => {
       </div>
 
       {/* --- CONTENT --- */}
-      <div className="flex-1 overflow-auto custom-scrollbar bg-tea-bg md:px-6">
+      <div className="flex-1 overflow-auto custom-scrollbar bg-tea-bg">
 
         {/* Empty state */}
         {filtered.length === 0 ? (
@@ -2040,7 +2040,7 @@ export const CustomersView = () => {
             </div>
 
             {/* DESKTOP TABLE */}
-            <div className="w-full max-w-7xl mx-auto bg-tea-surface min-h-full hidden md:block">
+            <div className="w-full max-w-7xl mx-auto min-h-full hidden md:block md:px-6 lg:px-10 [&_td:first-child]:pl-0 [&_th:first-child]:pl-0">
               <table className="w-full table-fixed border-collapse">
                 <colgroup>
                   {visibleCols.map(col => <col key={col.key} className={col.defaultWidth} />)}

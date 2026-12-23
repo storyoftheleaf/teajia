@@ -1,5 +1,5 @@
+import { PageTop } from '../components/shared/PageTop';
 import { authPagePath } from '../lib/authNavigation';
-import { PageBack } from '../components/shared/PageBack';
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -243,27 +243,24 @@ export default function AccountSettingsPage() {
   }
 
   return (
-    <div className="max-w-5xl mx-auto px-4 md:px-6 pt-6 pb-nav-gap">
-      <PageBack className="mb-4" />
-      <header className="mb-5">
-        <h1 className={TYPOGRAPHY_CLASSES.h1}>Settings</h1>
-        {isOwnerTier && (
-          <div className="mt-2 border-b border-tea-border">
-            <CapsTabs ariaLabel="Settings" tabs={SETTINGS_STEPS} active={step} onChange={id => setStep(id === 'you' ? null : id)} />
-          </div>
-        )}
-      </header>
+    <div className="page-column !max-w-5xl pb-nav-gap">
+      <PageTop
+        back
+        title="Settings"
+        className="!mb-6"
+        tabs={isOwnerTier && <CapsTabs ariaLabel="Settings" tabs={SETTINGS_STEPS} active={step} onChange={id => setStep(id === 'you' ? null : id)} />}
+      />
 
       {step === 'shop' ? (
-        <section aria-labelledby="shop-settings-heading" className="max-w-2xl border border-tea-border rounded-md bg-tea-surface p-4 md:p-5">
+        <section aria-labelledby="shop-settings-heading" className="max-w-2xl">
           <h2 id="shop-settings-heading" className={TYPOGRAPHY_CLASSES.h3}>{activeAccountName ?? 'Your shop'}</h2>
           <p className="mt-2 text-ui-13 text-tea-text-sec">The storefront, contacts for orders, shipping, Drive and the people who help run it.</p>
           <Link to={SHOP_SETTINGS_PATH} className="btn-primary tap-target mt-4">Open shop settings</Link>
         </section>
       ) : (
       <>
-      <div className="grid min-w-0 items-start gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-        <section aria-labelledby="profile-heading" className="min-w-0 border border-tea-border rounded-md bg-tea-surface p-4 md:p-5">
+      <div className="grid min-w-0 items-start gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+        <section aria-labelledby="profile-heading" className="min-w-0 room-group !border-t-0 !pt-0">
           <h2 id="profile-heading" className={TYPOGRAPHY_CLASSES.h3}>Your details</h2>
           <form onSubmit={handleEditProfile} className="mt-4 space-y-3">
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-1 xl:grid-cols-2">
@@ -301,7 +298,7 @@ export default function AccountSettingsPage() {
         </section>
 
         <div className="min-w-0 space-y-5">
-          <section aria-labelledby="security-heading" className="min-w-0 border border-tea-border rounded-md bg-tea-surface p-4 md:p-5">
+          <section aria-labelledby="security-heading" className="min-w-0 room-group lg:!border-t-0 lg:!pt-0">
             <h2 id="security-heading" className={TYPOGRAPHY_CLASSES.h3}>Sign-in &amp; security</h2>
             <dl className="mt-3 divide-y divide-tea-border text-ui-13">
               <div className="flex flex-wrap items-center justify-between gap-2 py-2.5"><dt className="text-tea-text-sec">Email</dt><dd className="text-tea-text">{emailVerified === null ? unknownStatus : emailVerified ? 'Verified' : 'Not verified'}</dd></div>
@@ -323,7 +320,7 @@ export default function AccountSettingsPage() {
             </details>
           </section>
 
-          <section aria-labelledby="appearance-heading" className="border border-tea-border rounded-md bg-tea-surface p-4 md:p-5">
+          <section aria-labelledby="appearance-heading" className="room-group">
             <h2 id="appearance-heading" className={TYPOGRAPHY_CLASSES.h3}>Appearance</h2>
             <div role="radiogroup" aria-label="Theme" className="mt-3 grid grid-cols-2 gap-2 rounded-md border border-tea-border p-1">
               {(['light', 'dark'] as const).map(option => <button key={option} type="button" role="radio" aria-checked={theme === option} onClick={e => { if (theme !== option) toggleTheme(e); }} className="btn-chip">

@@ -22,11 +22,10 @@
  * every photograph Adrian already placed on Craft's covers stays where it is.
  */
 import React, { useMemo, useState } from 'react';
-import { ReadShelves } from '../../components/shared/ReadShelves';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import {
-  C, F, ImmersiveRoot, ReadRoomBar, ReadRoomMasthead, useImmersiveChrome, useReveals, useReadingProgress,
+  C, F, ImmersiveRoot, ReadRoomBar, ReadRoomMasthead, ROOM_WIDTH, useImmersiveChrome, useReveals, useReadingProgress,
   ProgressTrack, ACCENTS,
 } from '../read/immersive';
 import { READ_ROOMS, READ_ROOM_LABEL, readRoomCollapse } from '../read/readRoomFrame';
@@ -437,11 +436,9 @@ const LessonsIndex: React.FC = () => {
       <style>{LESSONS_RESPONSIVE_STYLE}</style>
 
       {/* NAV: same chrome as the Read index, no back arrow, no owner toggle */}
-      <ReadRoomBar room={ROOM.room} progress={progress} />
+      <ReadRoomBar here="lessons" progress={progress} />
 
       <article style={{ position: 'relative', zIndex: 1 }}>
-
-        <ReadShelves here="lessons" />
 
         {/* MASTHEAD */}
         <ReadRoomMasthead
@@ -456,7 +453,7 @@ const LessonsIndex: React.FC = () => {
           className="tj-craft-room"
           data-reveal
           style={{
-            maxWidth: 1240,
+            maxWidth: ROOM_WIDTH,
             margin: '0 auto',
             padding: 'clamp(1.25rem,3vw,2.5rem) clamp(1.5rem,5vw,3.5rem) clamp(2.5rem,6vw,5rem)',
             display: 'grid',

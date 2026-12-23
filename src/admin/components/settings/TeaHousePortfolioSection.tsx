@@ -297,7 +297,7 @@ function OwnerSection() {
     if (houseId && query.isSuccess) sectionRef.current?.scrollIntoView?.({ block: 'start' });
   }, [houseId, query.isSuccess]);
   return (
-    <section ref={sectionRef} id="tea-houses" aria-labelledby="tea-houses-heading" className="mt-10 scroll-mt-6 bg-tea-surface rounded-xl border border-tea-border p-5" data-testid="tea-house-portfolio-manage">
+    <section ref={sectionRef} id="tea-houses" aria-labelledby="tea-houses-heading" className="mt-10 scroll-mt-6 room-group" data-testid="tea-house-portfolio-manage">
       <h2 id="tea-houses-heading" className="label-caps text-tea-text-dim">{TEA_HOUSES_TITLE}: your part in them</h2>
       <p className="mt-1 mb-4 text-ui-12 text-tea-text-sec">
         A house's page shows only the parts you say were yours, in your words. Nobody sees it until you show it.

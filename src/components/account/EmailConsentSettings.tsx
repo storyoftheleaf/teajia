@@ -23,7 +23,7 @@ export function EmailConsentSettings() {
   const failed = teajia.isError || host.isError || needsYou.isError;
 
   return (
-    <section aria-labelledby="email-heading" className="border border-tea-border rounded-md bg-tea-surface p-4 md:p-5" data-testid="email-consent-settings">
+    <section aria-labelledby="email-heading" className="room-group" data-testid="email-consent-settings">
       <h2 id="email-heading" className={TYPOGRAPHY_CLASSES.h3}>Email</h2>
       {consent.isPending && <p role="status" className="mt-3 text-ui-12 text-tea-text-dim">Checking…</p>}
       {consent.isError && (

@@ -1,7 +1,7 @@
+import { PageTop } from '../components/shared/PageTop';
 import { useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import { useStepParam } from '../hooks/useStepParam';
 import { useAuth } from '../hooks/useAuth';
 import { authPagePath } from '../lib/authNavigation';
@@ -202,11 +202,8 @@ export default function TeaTablePage() {
 
   return (
     <TeaSpaceRoot testId="tea-table-page" revealDeps={[pieces, rooms.length, people.length]} padNav>
-      <div className="mx-auto max-w-3xl px-4 pt-10 md:px-6 lg:pt-16">
-        <header>
-          <h1 className="font-display text-ui-48 leading-none text-tea-text">{TEA_TABLE_FRONT.title}</h1>
-          <p className={`${TYPOGRAPHY_CLASSES.body} mt-3 text-tea-text-sec`}>{TEA_TABLE_FRONT.line}</p>
-        </header>
+      <div className="page-column">
+        <PageTop title={TEA_TABLE_FRONT.title} line={TEA_TABLE_FRONT.line} />
 
         {questions && questionId ? <QuestionPage id={questionId} onBack={() => setQuestion(null)} /> : questions && asking ? (
           <AskForm onCancel={() => setAsking(null)} onAsked={question => setQuestion(question.id, { only: true })} />

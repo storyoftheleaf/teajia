@@ -1,5 +1,5 @@
+import { PageTop } from '../components/shared/PageTop';
 import { WhatThereIs } from '../components/teaTable/WhatThereIs';
-import { PageBack } from '../components/shared/PageBack';
 import { useEffect, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -133,10 +133,8 @@ function OpenFavouritesPage() {
 
   return (
     <main data-testid="favourites-page" className="page-bleed min-h-screen bg-tea-bg pb-nav-gap-lg">
-      <div className="mx-auto max-w-3xl px-4 pt-6 md:px-6">
-        <PageBack />
-        <h1 className={`${TYPOGRAPHY_CLASSES.h1} mt-4 text-tea-text`}>Kept teas</h1>
-        <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-2 text-tea-text-sec`}>Only you can see these.</p>
+      <div className="page-column">
+        <PageTop back title="Kept teas" line="Only you can see these." />
 
         {isLoading && <p className="mt-8 text-ui-14 text-tea-text-sec">Opening your kept teas.</p>}
         {isError && (

@@ -1,3 +1,4 @@
+import { PageTop } from '../../components/shared/PageTop';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -22,12 +23,9 @@ export default function TeaHousesBuildPage() {
   // Open on the site, not yet on the worker: the address is not a page yet (A10-3).
   if (view.state === 'closed') return <SiteNotFound />;
   return (
-    <div className="w-full max-w-3xl mx-auto pt-12 pb-16" data-testid="tea-houses-build">
+    <div className="page-column pb-16" data-testid="tea-houses-build">
       <Helmet><title>{`Build · ${TEA_HOUSES_TITLE} · Teajia`}</title></Helmet>
-      <header className="text-center mb-10">
-        <Link to="/tea-houses" className={`${T.label} text-tea-text-dim tap-target inline-flex items-center`}>{TEA_HOUSES_TITLE}</Link>
-        <h1 className={`${T.h1} mt-3`}>This is what I can do for your room</h1>
-      </header>
+      <PageTop label={<Link to="/tea-houses" className="tap-target inline-flex items-center">{TEA_HOUSES_TITLE}</Link>} title="This is what I can do for your room" />
       {query.isPending && <SectionSkeleton variant="grid" />}
       {view.state === 'failed' && <LoadFailed className="justify-center py-12" sentence="This could not be loaded just now." onRetry={view.retry} />}
       {parts.length > 0 && (
@@ -46,7 +44,7 @@ export default function TeaHousesBuildPage() {
           ))}
         </ol>
       )}
-      <p className="mt-10 text-center">
+      <p className="mt-10">
         <Link to="/advise" className={`${T.link} tap-target inline-flex items-center`}>Start the conversation</Link>
       </p>
     </div>

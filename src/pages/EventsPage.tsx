@@ -1,10 +1,11 @@
+import { PageTop } from '../components/shared/PageTop';
 import React, { useMemo } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { ChevronRight } from 'lucide-react';
 import { publicEventsQuery } from '../lib/publicEventsQuery';
 import type { TeaEvent } from '../types/events';
-import { PageHeader } from '../components/shared/PageHeader';
+import { CapsTabs } from '../components/shared/CapsTabs';
 import { Button } from '../components/shared/Button';
 import { useStepParam } from '../hooks/useStepParam';
 import { recapPath } from '../lib/publicSitConnections';
@@ -138,50 +139,6 @@ const EventRowSkeleton: React.FC = () => (
 // ── Filter tabs (§6, bottom-border underline) ──────────────────────────────
 type Filter = 'upcoming' | 'past';
 
-interface FilterTabsProps {
-  active: Filter;
-  onChange: (f: Filter) => void;
-  counts: { upcoming: number; past: number };
-}
-
-const FilterTabs: React.FC<FilterTabsProps> = ({ active, onChange, counts }) => {
-  const tabs: { id: Filter; label: string; count: number }[] = [
-    { id: 'upcoming', label: 'Upcoming', count: counts.upcoming },
-    { id: 'past', label: 'Past', count: counts.past },
-  ];
-  return (
-    <div className="flex gap-6 border-b border-tea-border">
-      {tabs.map((t) => {
-        const isActive = active === t.id;
-        return (
-          <button
-            key={t.id}
-            type="button"
-            onClick={() => onChange(t.id)}
-            className={`tap-target relative -mb-px pb-3 pt-1 transition-colors ${
-              isActive ? 'text-tea-text' : 'text-tea-text-sec hover:text-tea-text'
-            }`}
-          >
-            <span
-              className="text-ui-13"
-              style={{ fontFamily: 'var(--font-display)', fontWeight: isActive ? 500 : 400 }}
-            >
-              {t.label}
-            </span>
-            {t.count > 0 && (
-              <span className="ml-2 text-ui-10 text-tea-text-dim">{t.count}</span>
-            )}
-            <span
-              className={`absolute left-0 right-0 -bottom-px h-px transition-colors ${
-                isActive ? 'bg-tea-gold' : 'bg-transparent'
-              }`}
-            />
-          </button>
-        );
-      })}
-    </div>
-  );
-};
 
 // ── Page ─────────────────────────────────────────────────────────────────────
 const EventsPage: React.FC = () => {
@@ -259,19 +216,22 @@ const EventsPage: React.FC = () => {
       className="page-bleed min-h-screen bg-tea-bg pb-nav-gap-lg"
       style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
     >
-      <PageHeader title="Tables" />
-
-      <div className="px-4 md:px-6 lg:px-10 max-w-3xl mx-auto">
-        {/* Filter tabs */}
-        {!quiet && (
-          <div className="mb-2">
-            <FilterTabs
+      <div className="page-column">
+        <PageTop
+          title="Tables"
+          className={quiet ? '!mb-0' : '!mb-2'}
+          tabs={!quiet && (
+            <CapsTabs
+              ariaLabel="Tables"
+              tabs={[
+                { id: 'upcoming', label: 'Upcoming', count: upcoming.length || undefined },
+                { id: 'past', label: 'Past', count: past.length || undefined },
+              ]}
               active={filter}
               onChange={setFilter}
-              counts={{ upcoming: upcoming.length, past: past.length }}
             />
-          </div>
-        )}
+          )}
+        />
 
         {led.length > 0 && (
           <section aria-label="Tables that happened" data-testid="sessions-happened">

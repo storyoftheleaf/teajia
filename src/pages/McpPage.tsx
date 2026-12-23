@@ -1,3 +1,4 @@
+import { PageTop } from '../components/shared/PageTop';
 import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
@@ -110,12 +111,11 @@ export default function McpPage() {
         <meta name="description" content={DESCRIPTION} />
       </Helmet>
 
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-16 px-4 py-12 pb-nav-gap md:px-8 lg:gap-20 lg:py-16">
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-16 px-4 py-6 pb-nav-gap md:px-6 lg:gap-20 lg:py-8">
         {/* What it is */}
-        <header className="max-w-3xl">
-          <p className="label-caps mb-4">The Teajia connector</p>
-          <h1 className="h1 text-tea-text">Run your tea shop from a conversation.</h1>
-          <p className="body-prose mt-6 text-tea-text-sec">
+        <div className="max-w-3xl">
+          <PageTop className="!mb-0 !pt-0" label="The Teajia connector" title="Run your tea shop from a conversation." />
+          <p className="body-prose mt-4 text-tea-text-sec">
             Connect Claude, ChatGPT or your own agent to your Teajia shop. It works the same records you do:
             it brings a sample in, prices it, writes the invoice and sends the parcel. Every change is shown
             to you first and happens only when you say yes.
@@ -123,7 +123,7 @@ export default function McpPage() {
           <p className="mt-6 text-ui-14 text-tea-text-dim">
             {toolCount} tools across the whole shop, from the first sample to the cup after.
           </p>
-        </header>
+        </div>
 
         {/* Connect */}
         <section aria-labelledby="connect" className="grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">

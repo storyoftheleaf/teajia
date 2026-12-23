@@ -1,3 +1,5 @@
+import { PageTop } from '../../components/shared/PageTop';
+import { CapsTabs } from '../../components/shared/CapsTabs';
 import React, { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -164,14 +166,16 @@ function MagazineForScope({ scope }: { scope: ReturnType<typeof usePrivateQueryS
 
   return (
     <div className="h-full flex flex-col overflow-hidden bg-tea-bg">
-      {/* Header */}
-      <div className={`px-4 md:px-6 lg:px-10 pt-6 pb-3 flex-shrink-0 flex items-center gap-3 ${canReviewOffers ? 'flex-wrap' : ''}`}>
-        <h1 className="h2 flex-1">Magazine</h1>
-
+      <div className="flex-shrink-0 px-4 md:px-6 lg:px-10">
+        <PageTop
+          room
+          className="!mb-0"
+          title="Magazine"
+          aside={<div className="flex flex-wrap items-center gap-2">
         <button
           onClick={handleRefresh}
           disabled={!scope.ready || isRefetching}
-          className="tap-target p-1.5 text-tea-text-dim hover:text-tea-text-sec transition-colors disabled:opacity-50"
+          className="tap-target p-1.5 text-tea-text-dim hover:text-tea-text-sec transition-colors disabled:opacity-50 max-md:order-last"
           title="Refresh"
         >
           <RefreshCw size={14} className={isRefetching ? 'animate-spin' : ''} />
@@ -193,28 +197,14 @@ function MagazineForScope({ scope }: { scope: ReturnType<typeof usePrivateQueryS
           <Plus size={13} />
           New article
         </button>
-      </div>
-
-      {/* Tab strip, bottom-border underline per §6 */}
-      <div className="flex items-center gap-6 px-4 md:px-6 lg:px-10 border-b border-tea-border flex-shrink-0">
-        {TABS.map(t => (
-          <button
-            key={t.id}
-            onClick={() => setTab(t.id)}
-            className={`min-w-tap py-2.5 text-ui-12 uppercase tracking-[0.15em] border-b transition-colors whitespace-nowrap ${
-              tab === t.id
-                ? 'text-tea-text border-tea-gold'
-                : 'text-tea-text-sec hover:text-tea-text border-transparent'
-            }`}
-          >
-            {t.label}
-            {t.id !== 'all' && (
-              <span className="ml-1.5 text-tea-text-dim">
-                ({articles.filter(a => a.status === t.id).length})
-              </span>
-            )}
-          </button>
-        ))}
+          </div>}
+          tabs={<CapsTabs
+            ariaLabel="Articles"
+            tabs={TABS.map(t => ({ ...t, count: t.id === 'all' ? undefined : articles.filter(a => a.status === t.id).length || undefined }))}
+            active={tab}
+            onChange={setTab}
+          />}
+        />
       </div>
 
       {/* Content */}

@@ -1,3 +1,4 @@
+import { PageTop } from '../../components/shared/PageTop';
 import React, { useMemo, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { CheckCircle2, Link2, Loader2, RefreshCw, UserRoundCheck, Wand2 } from 'lucide-react';
@@ -110,17 +111,12 @@ const PeopleAuditView: React.FC = () => {
 
   return (
     <div className="min-h-full bg-tea-bg pb-nav-gap">
-      <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-10 py-6 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
-            <p className="text-ui-10 uppercase tracking-[0.16em] text-tea-text-sec mb-2">Owner relationship audit</p>
-            <h2 className="text-2xl text-tea-text" style={{ fontFamily: 'var(--font-display)' }}>
-              Keep the people layer honest
-            </h2>
-            <p className="text-sm text-tea-text-sec mt-2 max-w-2xl leading-relaxed">
-              This checks where real product behavior implies a relationship that has not been made explicit yet.
-            </p>
-          </div>
+      <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-10 space-y-6">
+        <PageTop
+          room
+          title="Keep the people layer honest"
+          line="This checks where real product behavior implies a relationship that has not been made explicit yet."
+          aside={
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => auditQuery.refetch()}
@@ -132,31 +128,32 @@ const PeopleAuditView: React.FC = () => {
             <button
               onClick={() => applyMutation.mutate()}
               disabled={suggestions.length === 0 || applyMutation.isPending}
-              className="btn-primary btn-primary-lg flex"
+              className="btn-primary"
             >
               {applyMutation.isPending ? <Loader2 size={14} className="animate-spin" /> : <Wand2 size={14} />}
               Apply suggestions
             </button>
           </div>
-        </div>
+          }
+        />
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="bg-tea-surface border border-tea-border rounded-xl p-4">
+        <div className="room-group flex flex-wrap gap-x-12 gap-y-4 !pt-4">
+          <div>
             <p className="text-ui-10 uppercase tracking-[0.14em] text-tea-text-sec">Missing meaning</p>
-            <p className="text-3xl font-serif text-tea-text mt-2">{relationshipSuggestions.length}</p>
+            <p className="mt-1 font-display text-ui-28 lining-nums text-tea-text">{relationshipSuggestions.length}</p>
           </div>
-          <div className="bg-tea-surface border border-tea-border rounded-xl p-4">
+          <div>
             <p className="text-ui-10 uppercase tracking-[0.14em] text-tea-text-sec">Contributor links</p>
-            <p className="text-3xl font-serif text-tea-text mt-2">{contributorLinkSuggestions.length}</p>
+            <p className="mt-1 font-display text-ui-28 lining-nums text-tea-text">{contributorLinkSuggestions.length}</p>
           </div>
-          <div className="bg-tea-surface border border-tea-border rounded-xl p-4">
+          <div>
             <p className="text-ui-10 uppercase tracking-[0.14em] text-tea-text-sec">Contributors</p>
-            <p className="text-3xl font-serif text-tea-text mt-2">{contributors.length}</p>
+            <p className="mt-1 font-display text-ui-28 lining-nums text-tea-text">{contributors.length}</p>
           </div>
         </div>
 
-        <section className="bg-tea-surface border border-tea-border rounded-xl overflow-hidden">
-          <div className="px-4 py-3 border-b border-tea-border flex items-center justify-between gap-3">
+        <section className="room-list !border-b-0">
+          <div className="py-3 border-b border-tea-border flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <CheckCircle2 size={16} className="text-tea-gold" />
               <h3 className="font-serif text-tea-text">Suggested relationship updates</h3>
@@ -164,11 +161,11 @@ const PeopleAuditView: React.FC = () => {
             <span className="text-ui-10 uppercase tracking-[0.14em] text-tea-text-sec">{relationshipSuggestions.length}</span>
           </div>
           {relationshipSuggestions.length === 0 ? (
-            <div className="p-5 text-sm text-tea-text-sec">No missing relationship meanings found.</div>
+            <div className="py-5 text-sm text-tea-text-sec">No missing relationship meanings found.</div>
           ) : (
             <div className="divide-y divide-tea-border">
               {relationshipSuggestions.map(suggestion => (
-                <div key={suggestion.id} className="px-4 py-3 flex flex-col md:flex-row md:items-center justify-between gap-2">
+                <div key={suggestion.id} className="py-3 flex flex-col md:flex-row md:items-center justify-between gap-2">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="text-sm font-medium text-tea-text">{suggestion.customer_name}</span>
@@ -187,8 +184,8 @@ const PeopleAuditView: React.FC = () => {
           )}
         </section>
 
-        <section className="bg-tea-surface border border-tea-border rounded-xl overflow-hidden">
-          <div className="px-4 py-3 border-b border-tea-border flex items-center justify-between gap-3">
+        <section className="room-list !border-b-0">
+          <div className="py-3 border-b border-tea-border flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <Link2 size={16} className="text-tea-gold" />
               <h3 className="font-serif text-tea-text">Contributor contact bridge</h3>
@@ -196,11 +193,11 @@ const PeopleAuditView: React.FC = () => {
             <span className="text-ui-10 uppercase tracking-[0.14em] text-tea-text-sec">{contributors.length}</span>
           </div>
           {contributors.length === 0 ? (
-            <div className="p-5 text-sm text-tea-text-sec">No contributor profiles exist yet.</div>
+            <div className="py-5 text-sm text-tea-text-sec">No contributor profiles exist yet.</div>
           ) : (
             <div className="divide-y divide-tea-border">
               {contributors.map(contributor => (
-                <div key={contributor.id} className="px-4 py-3 grid grid-cols-1 md:grid-cols-[1fr_320px] gap-3 md:items-center">
+                <div key={contributor.id} className="py-3 grid grid-cols-1 md:grid-cols-[1fr_320px] gap-3 md:items-center">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="text-sm font-medium text-tea-text">{contributor.display_name}</span>
@@ -218,7 +215,7 @@ const PeopleAuditView: React.FC = () => {
                       value={contributor.contact_customer_id ?? ''}
                       onChange={e => handleContributorContactChange(contributor.id, e.target.value)}
                       disabled={savingContributorId === contributor.id}
-                      className="w-full bg-tea-bg border border-tea-border rounded-xl px-3 py-2 text-sm text-tea-text focus:outline-none focus:border-tea-gold/50"
+                      className="w-full min-h-control bg-transparent border border-tea-border px-3 text-sm text-tea-text focus:outline-none focus:border-tea-gold/50"
                     >
                       <option value="">No linked contact</option>
                       {customerOptions.map(customer => (

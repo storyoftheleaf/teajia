@@ -222,21 +222,21 @@ interface SavedSourceView {
 const DEFAULT_SOURCE_VIEWS: SavedSourceView[] = [
   {
     id: 'default-all',
-    name: 'All Sources',
+    name: 'All sources',
     columns: ['name', 'company', 'country', 'contact', 'teaCount', 'created'],
     sortConfig: [{ key: 'name', direction: 'asc' }],
     groupBy: null,
   },
   {
     id: 'default-most-teas',
-    name: 'Most Teas',
+    name: 'Most teas',
     columns: ['name', 'company', 'country', 'teaCount'],
     sortConfig: [{ key: 'teaCount', direction: 'desc' }],
     groupBy: null,
   },
   {
     id: 'default-by-country',
-    name: 'By Country',
+    name: 'By country',
     columns: ['name', 'company', 'country', 'contact', 'teaCount'],
     sortConfig: [{ key: 'name', direction: 'asc' }],
     groupBy: 'country',
@@ -881,9 +881,9 @@ export const SourcesView = () => {
   return (
     <div className={`h-full flex flex-col overflow-hidden bg-tea-bg ${panelSource ? 'md:mr-[420px]' : ''} transition-all duration-300`}>
 
-      {/* --- SAVED VIEWS TAB BAR (desktop only: underline tabs, §6 canonical) --- */}
-      <div className="hidden md:block px-4 md:px-8 border-b border-tea-border bg-tea-bg flex-shrink-0">
-        <div className="flex items-center gap-5 overflow-x-auto hide-scrollbar flex-wrap">
+      {/* --- SAVED VIEWS (desktop only): plain words, so the room keeps one row of tabs --- */}
+      <div className="hidden md:block bg-tea-bg flex-shrink-0">
+        <div className="mx-auto flex w-full max-w-7xl flex-wrap items-center gap-x-5 px-4 pt-1 md:px-6 lg:px-10">
           {savedViews.map(view => {
             const isActive = activeViewId === view.id;
             return (
@@ -895,10 +895,9 @@ export const SourcesView = () => {
                   setSortConfig(view.sortConfig);
                   setGroupBy(view.groupBy);
                 }}
-                className={`whitespace-nowrap py-2.5 text-ui-12 uppercase tracking-caps font-sans border-b transition-colors flex items-center gap-1.5 ${
-                  isActive
-                    ? 'text-tea-text border-tea-gold'
-                    : 'text-tea-text-sec hover:text-tea-text border-transparent'
+                aria-pressed={isActive}
+                className={`whitespace-nowrap py-2.5 text-ui-13 font-sans transition-colors flex items-center gap-1.5 ${
+                  isActive ? 'text-tea-text' : 'text-tea-text-dim hover:text-tea-text'
                 }`}
               >
                 {view.name}
@@ -939,9 +938,9 @@ export const SourcesView = () => {
           ) : (
             <button
               onClick={() => setShowSaveViewPrompt(true)}
-              className="flex items-center gap-1 py-2.5 text-ui-12 text-tea-text-sec hover:text-tea-text uppercase tracking-caps transition-colors"
+              className="flex items-center gap-1.5 py-2.5 text-ui-13 text-tea-text-dim hover:text-tea-text transition-colors"
             >
-              <Save size={10} /> Save View
+              <Save size={12} /> Save view
             </button>
           )}
         </div>
@@ -949,8 +948,8 @@ export const SourcesView = () => {
 
       {/* --- MOBILE CONTROL BAR --- */}
       <div className={`md:hidden sticky top-0 z-sticky transition-colors flex-shrink-0 ${isEditMode ? 'bg-tea-surface/95' : 'bg-tea-bg/95 backdrop-blur-md'}`}>
-        <div className="flex flex-wrap items-center px-2 py-1.5 gap-1">
-          <Users size={14} className="text-tea-gold shrink-0 ml-1" />
+        <div className="flex flex-wrap items-center px-4 py-1.5 gap-x-2 gap-y-1">
+          <Users size={14} className="text-tea-gold shrink-0" />
           <span className="text-ui-11 text-tea-text-sec uppercase tracking-[0.08em] shrink-0">
             {processedSources.length}
           </span>{sellerTabs}
@@ -1086,7 +1085,7 @@ export const SourcesView = () => {
 
       {/* --- DESKTOP HEADER CONTROLS (filter + actions only; parent PeopleView owns the page title) --- */}
       <div className={`hidden md:block sticky top-0 z-sticky border-b border-tea-border transition-colors flex-shrink-0 ${isEditMode ? 'bg-tea-surface/95 border-b-tea-gold/20' : 'bg-tea-bg/90 backdrop-blur-md'}`}>
-        <div className="px-4 md:px-8 py-3 flex items-center gap-4 flex-wrap">
+        <div className="mx-auto w-full max-w-7xl px-4 md:px-6 lg:px-10 py-3 flex items-center gap-4 flex-wrap">
           <span className="label-caps text-tea-text-dim shrink-0">
             {isEditMode ? 'CLICK CELLS TO EDIT' : `${processedSources.length} VENDORS`}
           </span>{sellerTabs}
@@ -1238,7 +1237,7 @@ export const SourcesView = () => {
       {/* --- SCROLL CONTAINER --- */}
       <div
         ref={scrollContainerRef}
-        className="flex-1 overflow-auto custom-scrollbar bg-tea-bg md:px-6"
+        className={`flex-1 overflow-auto custom-scrollbar bg-tea-bg ${layout === 'faces' ? 'md:px-6' : ''}`}
       >
         {layout === 'faces' && (
           <VendorFaceGallery vendors={processedSources.map(source => toFaceVendor(source))} />
@@ -1246,7 +1245,7 @@ export const SourcesView = () => {
 
         {/* MOBILE CARDS, canonical list rows §8 + identity-card-in-miniature §19 */}
         <div className={`md:hidden pb-nav-gap ${layout === 'faces' ? 'hidden' : ''}`}>
-          <ul className="divide-y divide-tea-border bg-tea-surface border border-tea-border rounded-xl overflow-hidden mx-3 mt-3">
+          <ul className={`${processedSources.length ? 'room-list ' : ''}divide-y divide-tea-border mx-4 mt-3`}>
             {processedSources.map((source) => {
               const isExpanded = expandedCardId === source.id;
               const status = sourceStatus(source);
@@ -1375,14 +1374,14 @@ export const SourcesView = () => {
           </ul>
 
           {processedSources.length === 0 && (
-            <div className="bg-tea-surface border border-tea-border rounded-xl mx-3 mt-3 text-center py-16 text-ui-13 text-tea-text-sec font-serif italic">
+            <div className="mx-4 mt-3 text-center py-16 text-ui-13 text-tea-text-sec font-serif italic">
               {searchQuery ? 'No sources match your search.' : 'No sources yet. Add your first vendor.'}
             </div>
           )}
         </div>
 
         {/* DESKTOP TABLE */}
-        <div className={`w-full max-w-7xl mx-auto bg-tea-surface min-h-full hidden ${layout === 'faces' ? '' : 'md:block'}`}>
+        <div className={`w-full max-w-7xl mx-auto min-h-full md:px-6 lg:px-10 [&_td:first-child]:pl-0 [&_th:first-child]:pl-0 hidden ${layout === 'faces' ? '' : 'md:block'}`}>
 
           {/* --- GROUPED VIEW --- */}
           {groupedSources ? (

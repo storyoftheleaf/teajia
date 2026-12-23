@@ -1,6 +1,5 @@
+import { PageTop } from '../components/shared/PageTop';
 import { WhatThereIs, tableDoors } from '../components/teaTable/WhatThereIs';
-import { PageBack } from '../components/shared/PageBack';
-import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -162,15 +161,8 @@ export default function SampleHistoryPage() {
   if (!authed) return null;
 
   return (
-    <div className="max-w-2xl mx-auto px-4 sm:px-6 pt-6 pb-nav-gap-lg animate-[fadeIn_0.5s_ease-out]">
-      <PageBack className="mb-4" />
-
-      <header className="mb-8 max-w-xl">
-        <h1 className={`${TYPOGRAPHY_CLASSES.h1} text-tea-text mb-2`}>Your samples</h1>
-        <p className="text-ui-16 text-tea-text-sec">
-          Follow each sample from request to arrival, then continue into its tasting record.
-        </p>
-      </header>
+    <div className="page-column pb-nav-gap-lg animate-[fadeIn_0.5s_ease-out]">
+      <PageTop back title="Your samples" line="Follow each sample from request to arrival, then continue into its tasting record." />
 
       <SampleHistorySection />
       <SampleRequest />

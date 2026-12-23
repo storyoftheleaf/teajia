@@ -187,7 +187,7 @@ export const ContactTagsView: React.FC<ContactTagsViewProps> = ({ embedded = fal
             </p>
           </div>
         ) : (
-          <ul className="divide-y divide-tea-border border border-tea-border rounded-xl overflow-hidden bg-tea-surface">
+          <ul className="room-list divide-y divide-tea-border">
             {filtered.map(t => {
               const isEditing = editing === t.tag;
               const targetExists = isEditing && draft.trim() && draft.trim() !== t.tag &&

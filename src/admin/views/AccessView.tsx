@@ -1,3 +1,4 @@
+import { PageTop } from '../../components/shared/PageTop';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Check, Copy, X } from 'lucide-react';
 import { api, getTokenClaims } from '../../lib/api';
@@ -463,19 +464,14 @@ export const AccessView: React.FC = () => {
   }
 
   return (
-    <div className="px-4 md:px-6 pt-6 pb-nav-gap max-w-3xl mx-auto">
-      {/* Header, quiet location name + summary sentence */}
-      <header className="mb-8">
-        <h1 className={`${TYPOGRAPHY_CLASSES.h2} text-tea-text`}>
-          {activeAccount?.name || 'Access'}
-        </h1>
-        <p className="label-caps text-tea-text-dim mt-1">Members & access</p>
-        {members && (
-          <p className="text-tea-text-sec text-ui-14 mt-3">
-            {sentenceForCount(totalCount, fullAccessCount)}
-          </p>
-        )}
-      </header>
+    <div className="px-4 md:px-6 pb-nav-gap max-w-3xl mx-auto">
+      <PageTop
+        room
+        className="!mb-8"
+        label="Members & access"
+        title={activeAccount?.name || 'Access'}
+        line={members ? sentenceForCount(totalCount, fullAccessCount) : undefined}
+      />
 
       {error && (
         <div className="mb-6 text-ui-12 text-tea-error">{error}</div>

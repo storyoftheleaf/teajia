@@ -16,7 +16,7 @@ test.beforeEach(async ({ page }) => {
 
 test('People tabs step back and forward with the browser and the Back row', async ({ page }) => {
   await page.goto('/admin/people?tab=customers');
-  const tabs = page.locator('nav').filter({ hasText: /Suppliers/i }).last();
+  const tabs = page.getByRole('group', { name: 'People' });
   // First page of the visit: nothing to go back to, so no Back row.
   await expect(page.getByRole('button', { name: 'Back', exact: true })).toHaveCount(0);
 
@@ -49,4 +49,15 @@ test('a Stock record opened from the list closes with browser back and reopens w
   await expect(page).not.toHaveURL(/panel=/);
   await page.goForward();
   await expect(page).toHaveURL(/panel=test-product-1/);
+});
+
+test('Collections: All, in the one row of filters, leads back out of Inbound', async ({ page }) => {
+  await page.goto('/admin/collections');
+  const inbound = page.getByRole('button', { name: /^inbound/i });
+  const all = page.getByRole('button', { name: /^all/i });
+  await inbound.click();
+  await expect(inbound).toHaveAttribute('aria-pressed', 'true');
+  await all.click();
+  await expect(all).toHaveAttribute('aria-pressed', 'true');
+  await expect(inbound).toHaveAttribute('aria-pressed', 'false');
 });
