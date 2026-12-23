@@ -24,6 +24,7 @@ import { PayInvoicePaid } from '../components/profile/PayInvoicePaid';
 import { formatUsd } from '../components/shared/paymentClaimDomain';
 import { api, ApiError } from '../lib/api';
 import { classifyIncident } from '../lib/incidents';
+import { shouldReportServiceIncident } from '../lib/serviceAvailability';
 import { isPassingFailure, untilItLoads } from '../lib/keepTrying';
 
 // /people/:slug/pay. Pay is private, and approval is permanent.
@@ -110,9 +111,10 @@ export default function ProfilePaymentPage({ onAddToCart }: {
   useEffect(() => {
     if (failure && isPassingFailure(failure)) { heldUpBy.current = failure; return; }
     if (!loaded || !heldUpBy.current) return;
-    const incident = classifyIncident(heldUpBy.current, { route: '/people/pay' });
+    const held = heldUpBy.current;
     heldUpBy.current = null;
-    if (auth.isAuthenticated) void api.incidents.report({ ...incident, severity: 'low' }).catch(() => {});
+    const incident = classifyIncident(held, { route: '/people/pay' });
+    if (auth.isAuthenticated && shouldReportServiceIncident(held)) void api.incidents.report({ ...incident, severity: 'low' }).catch(() => {});
   }, [failure, loaded, auth.isAuthenticated]);
   const destination = buildPaymentPageUrl(slug, accountSlug, undefined, context);
 

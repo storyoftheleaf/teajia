@@ -1,4 +1,4 @@
-import { ApiError } from './api';
+import { ApiError, isTransientApiError } from './api';
 
 /**
  * A page somebody was sent (an invoice) must open by itself once it can. These
@@ -7,13 +7,17 @@ import { ApiError } from './api';
  * unavailable (Adrian, 2026-12-23: "resolves immediately... taking care of
  * everything").
  */
-const WORTH_ANOTHER_TRY = new Set([401, 408, 425, 429]);
 
-/** True when the failure says nothing about the thing itself: no answer, a server fault, a busy site. */
+/**
+ * True when the failure says nothing about the thing itself: no answer, a server
+ * fault, a busy site. A server's answer is judged by `isTransientApiError`; a
+ * page somebody was sent also tries again after a 401, a 425 or an answer cut
+ * off part way (a success status with no readable body).
+ */
 export function isPassingFailure(error: unknown): boolean {
   if (!error) return false;
   if (!(error instanceof ApiError)) return true;
-  return error.status >= 500 || WORTH_ANOTHER_TRY.has(error.status);
+  return isTransientApiError(error) || error.status === 401 || error.status === 425 || error.status < 400;
 }
 
 const WAITS_MS = [1_000, 2_000, 4_000, 8_000, 15_000];
