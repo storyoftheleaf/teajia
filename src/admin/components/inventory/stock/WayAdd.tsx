@@ -5,15 +5,17 @@ import { typedGrams } from '../../../../components/curate/nextOrder';
 import type { TeaCompassEntry } from '../../../../components/curate/types';
 import { useAppStore } from '../../../../lib/store';
 import type { Product } from '../../../types';
+import { effectivePurpose } from '../domain';
 import { linkedEntryId, splitItemCode } from '../sampleRows';
 import { putOnTheWay, refreshOnTheWay } from '../onTheWayActions';
 
 /** A tea that can be put on the way: one on the shelf, one still in Samples, or both at once. */
 export interface WayChoice { id: string; name: string; vendor: string; ware: boolean; product: Product | null; entryId: string | null }
 
-/** Every tea once: the shelf's, then the ones only Curate knows. */
+/** Every tea once: the shelf's, then the ones only Curate knows. Bought leaf never joins a
+ *  sample's own holding, so a sample is found by its Curate record. */
 export function wayChoices(products: readonly Product[], entries: readonly TeaCompassEntry[], teaware: boolean): WayChoice[] {
-  const shelf = products.filter(product => (product.type === 'Teaware') === teaware && product.status !== 'Archived')
+  const shelf = products.filter(product => (product.type === 'Teaware') === teaware && product.status !== 'Archived' && effectivePurpose(product) !== 'sample')
     .map(product => ({ id: product.id, name: splitItemCode(product.givenName || product.productName).name || 'Unnamed tea', vendor: product.vendor?.trim() || '', ware: teaware, product, entryId: linkedEntryId(product, entries) }));
   const known = new Set(shelf.flatMap(choice => choice.entryId ?? []));
   return [...shelf, ...entries.filter(entry => (entry.category === 'teaware') === teaware && !known.has(entry.id))
@@ -29,10 +31,13 @@ export function WayAdd({ choices, chosen, onChoose, onDone, say }: {
   const client = useQueryClient();
   const accountId = useAppStore(state => state.activeAccountId);
   const [words, setWords] = useState('');
-  const [typed, setTyped] = useState('');
-  const [step, setStep] = useState<'ordered' | 'shipped'>('ordered');
+  const [typed, setTypedText] = useState('');
+  const [step, setStepWord] = useState<'ordered' | 'shipped'>('ordered');
   const [busy, setBusy] = useState(false);
+  // One key for one set of facts: a retry repeats it, a changed amount or step is a new ask.
   const tap = useRef(crypto.randomUUID());
+  const setTyped = (value: string) => { tap.current = crypto.randomUUID(); setTypedText(value); };
+  const setStep = (value: 'ordered' | 'shipped') => { tap.current = crypto.randomUUID(); setStepWord(value); };
   const wanted = words.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const found = choices.filter(choice => wanted.every(word => `${choice.name} ${choice.vendor}`.toLowerCase().includes(word))).slice(0, 12);
   const amount = typedGrams(typed);
@@ -70,7 +75,7 @@ export function WayAdd({ choices, chosen, onChoose, onDone, say }: {
       <span>{chosen.ware ? 'pc' : 'g'}</span>
     </label>
     <div role="group" aria-label="Where it is" className="stock-tea-rail-acts">
-      {([['ordered', 'Ordered'], ['shipped', 'Shipped']] as const).map(([value, label]) => <Button key={value} variant="plain" type="button" aria-pressed={step === value} className="way-act" onClick={() => setStep(value)}>{label}</Button>)}
+      {([['ordered', 'Ordered'], ['shipped', 'Shipped']] as const).map(([value, label]) => <Button key={value} variant="chip" type="button" aria-pressed={step === value} onClick={() => setStep(value)}>{label}</Button>)}
     </div>
     <button type="submit" className="tea-sheet-next mt-4 w-full disabled:opacity-60" disabled={!good || busy}>Put on the way</button>
     <Button variant="plain" type="button" className="tap-target mt-2 text-ui-13 text-tea-text-sec hover:text-tea-text" onClick={() => onChoose(null)}>Another tea</Button>

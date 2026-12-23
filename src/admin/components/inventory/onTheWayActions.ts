@@ -1,12 +1,13 @@
 import type { QueryClient } from '@tanstack/react-query';
 import { SHOP_ORDERS_KEY } from '../../../components/curate/shopOrders';
-import { addTeaToDraftOrder, releaseTeaFromOrder } from '../../../components/curate/orderBuy';
+import { addTeaToDraftOrder, releaseTeaFromOrder, removeTeaFromDraftOrders } from '../../../components/curate/orderBuy';
 import { addToNextOrder, takeOffNextOrder } from '../../../components/curate/nextOrder';
 import { AGENT_KEYS } from '../../../components/curate/AgentInbox';
 import { api } from '../../../lib/api';
 import { LIBRARY_RECEIPTS_KEY } from '../../../lib/libraryPurchaseState';
 import { refreshCommerceQueries } from '../../../lib/refreshCommerce';
 import { useTeaCompassStore } from '../../../lib/teaCompassStore';
+import { effectivePurpose } from './domain';
 import { NO_SUPPLIER, type WayPart, type WayStep } from './onTheWay';
 import type { WayChoice } from './stock/WayAdd';
 
@@ -80,17 +81,19 @@ export function readyTheOrder(parts: readonly WayPart[]): void {
   for (const part of parts) if (part.kind === 'want' && part.entryId) addTeaToDraftOrder(part.entryId);
 }
 
-/** It is not coming, or no longer wanted. A tea to order goes back to Samples; what is still
- *  due on an order is cancelled there, and a purchase noted in Curate is turned down. */
-export async function takeOffTheWay(parts: readonly WayPart[]): Promise<void> {
+/** It is not coming, or no longer wanted. What is still due on an order is cancelled there, a
+ *  purchase noted in Curate is turned down, and a tea to order goes back to Samples. A tea with
+ *  leaf on the shelf (`held`) stays in stock; one that is also on Next order (`still`) stays wanted. */
+export async function takeOffTheWay(parts: readonly WayPart[], { held, still }: { held: boolean; still: boolean }): Promise<void> {
   for (const part of parts) {
     if (part.kind === 'line') await api.inventoryReceipts.cancelRemaining(part.id);
     for (const id of part.kind === 'arrival' ? [part.id] : part.covers) await api.compass.rejectReceiptProposal(id);
-    if (!part.entryId) continue;
-    if (part.kind === 'draft') takeOffNextOrder(part.entryId);
-    releaseTeaFromOrder(part.entryId);
-    const { getEntry, updateEntry } = useTeaCompassStore.getState();
-    if (['want', 'incoming'].includes(getEntry(part.entryId)?.status ?? '')) updateEntry(part.entryId, { status: 'noted' });
+  }
+  const { getEntry, updateEntry } = useTeaCompassStore.getState();
+  for (const entryId of still ? [] : new Set(parts.flatMap(part => part.entryId ?? []))) {
+    removeTeaFromDraftOrders(entryId);
+    releaseTeaFromOrder(entryId);
+    if (['want', 'incoming', 'noted'].includes(getEntry(entryId)?.status ?? '')) updateEntry(entryId, { status: held ? 'in_stock' : 'noted' });
   }
 }
 
@@ -100,16 +103,23 @@ export async function putOnTheWay({ product, entryId, name, vendor, ware }: WayC
   const unit = ware ? 'unit' as const : 'g' as const;
   if (entryId) {
     const noted = await api.compass.proposeReceipt(entryId, {
-      purpose: product?.inventoryPurpose === 'personal' ? 'personal' : 'working', quantity, unit, acquisition_kind: 'purchase', idempotency_key: `way:${tap}`, product_name: name,
+      purpose: product && effectivePurpose(product) === 'personal' ? 'personal' : 'working', quantity, unit, acquisition_kind: 'purchase', idempotency_key: `way:${tap}`, product_name: name, separate_holding: true,
       ...(product ? { product_id: product.id, product_type: product.type } : {}),
     });
     if (step === 'shipped') await api.onTheWay.setArrival(noted.id, { step: 'in_transit' });
-    if (!product) useTeaCompassStore.getState().updateEntry(entryId, { status: 'incoming' });
+    // It is bought now, so it leaves Next order.
+    removeTeaFromDraftOrders(entryId);
+    const { getEntry, updateEntry } = useTeaCompassStore.getState();
+    if (getEntry(entryId)?.status !== 'in_stock') updateEntry(entryId, { status: 'incoming' });
     return;
   }
   if (!product) return;
-  await api.purchaseOrders.create({
+  const placed = await api.purchaseOrders.create({
     vendor_name: vendor || NO_SUPPLIER, vendor_id: product.vendorId ?? undefined, status: step, idempotency_key: `way:${tap}`,
     items_json: JSON.stringify([{ product_id: product.id, product_name: name, quantity, unit, ...(ware ? {} : { quantity_grams: quantity }) }]),
   });
+  if (placed.receipt_id) return;
+  // The shop could not match the tea, so the order it opened goes too.
+  await api.purchaseOrders.updateStatus(placed.id, 'cancelled').catch(() => {});
+  throw new Error(placed.unresolved_items?.[0]?.reason ?? 'It could not be put on the way. Try again.');
 }

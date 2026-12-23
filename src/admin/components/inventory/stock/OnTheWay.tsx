@@ -16,6 +16,7 @@ import { useLedgerStore } from '../../../../lib/ledgerStore';
 import { noteDay } from '../../../../lib/teaNotes';
 import type { Product } from '../../../types';
 import { withParam } from '../helpers';
+import { effectivePurpose } from '../domain';
 import { curateHoldingAsProduct, linkedEntryId } from '../sampleRows';
 import type { SampleHolding } from '../phone/PhoneSamplesList';
 import { NO_SUPPLIER, WAY_STEPS, amountWords, arrivable, readOnTheWay, supplierNote, wayAmounts, wayCostPerGram, wayCosts, waySuppliers, wayStepLabel, type WayRow, type WayStep, type WaySupplier } from '../onTheWay';
@@ -185,7 +186,7 @@ export function useOnTheWay({ view, accountId, products, entries, holdings, teaw
     return { content: <span className="way-step" onClick={event => event.stopPropagation()}>
       {next ? <span className="flex-1" /> : <button type="button" className="tap-target way-step-word" aria-haspopup="menu" aria-label={`${wayStepLabel(way.step)}: change where ${way.name} is`}
         onClick={(event: MouseEvent) => setMenu({ x: event.clientX, y: event.clientY, row: way })}>{wayStepLabel(way.step)}</button>}
-      <Button variant="plain" type="button" className="way-act" aria-label={next ? `Order ${way.name}` : `${way.name} arrived`} onClick={() => next ? doRow.current.order(way) : setOpen(`tea:${way.id}`)}>{next ? 'Order' : 'It arrived'}</Button>
+      <Button variant="secondary" type="button" className="way-act" aria-label={next ? `Order ${way.name}` : `${way.name} arrived`} onClick={() => next ? doRow.current.order(way) : setOpen(`tea:${way.id}`)}>{next ? 'Order' : 'It arrived'}</Button>
       <Button variant="plain" type="button" className="tap-target way-off" aria-label={`Take ${way.name} off`} title="Take off" onClick={() => next ? doRow.current.off(way) : setLeaving(way)}><X size={16} aria-hidden="true" /></Button>
     </span> };
   }, [setOpen]);
@@ -213,7 +214,7 @@ export function useOnTheWay({ view, accountId, products, entries, holdings, teaw
     ];
     // Two actions leave a phone's line no room for the amount; each tea says its own.
     return { summary: phone && acts.length > 1 ? [] : [amountWords(parts), costWords(parts)].filter(Boolean),
-      action: acts.length ? <>{acts.map(act => <button key={act.label} type="button" className="way-act" onClick={event => { event.stopPropagation(); act.run(); }}>{act.label}</button>)}</> : null };
+      action: acts.length ? <>{acts.map(act => <Button key={act.label} variant="secondary" type="button" className="way-act" onClick={event => { event.stopPropagation(); act.run(); }}>{act.label}</Button>)}</> : null };
   };
   const line: OnTheWay['line'] = label => {
     const group = step === 'arrived' ? undefined : supplierOf(label);
@@ -225,15 +226,21 @@ export function useOnTheWay({ view, accountId, products, entries, holdings, teaw
   const choose = (next: Step | null) => setParams(current => withParam(current, 'step', next), { replace: true }); // history: refine
   const bar = on ? <div className="way-bar"><CapsTabs<Step | 'all'> ariaLabel="On the way steps" active={step ?? 'all'} onChange={id => choose(id === 'all' || id === step ? null : id)}
     tabs={[{ id: 'all', label: 'All' }, ...WAY_STEPS.map(option => ({ id: option.value, label: option.label, count: option.value === 'arrived' ? undefined : counts(option.value) }))]} />
-    <Button variant="plain" type="button" className="way-act" onClick={() => setOpen('add:')}><Plus size={14} aria-hidden="true" /><span className="max-md:sr-only">Put on the way</span></Button></div> : null;
+    <Button variant="secondary" type="button" className="way-act" icon={<Plus size={14} aria-hidden="true" />} onClick={() => setOpen('add:')}><span className="max-md:sr-only">Put on the way</span></Button></div> : null;
 
   const move = async (row: WayRow, to: 'ordered' | 'shipped') => {
     try { await setWayStep(arrivable(row.parts), to); await refreshOnTheWay(client, accountId); }
     catch (error) { say(error instanceof Error ? error.message : 'It could not be saved. Try again.', 'error'); }
   };
   const takeOff = async (row: WayRow) => {
-    try { await takeOffTheWay(row.parts); await refreshOnTheWay(client, accountId); say(`${row.name} is off the list.`, 'success'); }
+    const coming = arrivable(row.parts);
+    const off = row.step === 'next' ? row.parts : coming;
+    const held = products.some(product => (product.id === row.productId || (!!row.entryId && linkedEntryId(product, entries) === row.entryId))
+      && effectivePurpose(product) !== 'sample' && (Number(product.stockGrams) > 0 || Number(product.quantityUnits) > 0));
+    try { await takeOffTheWay(off, { held, still: off.length < row.parts.length }); say(`${row.name} is off${off.length < row.parts.length ? ', and still on Next order' : ' the list'}.`, 'success'); }
     catch (error) { say(error instanceof Error ? error.message : 'It could not be saved. Try again.', 'error'); }
+    // A tea bought twice can come half off, so the list is read again either way.
+    finally { await refreshOnTheWay(client, accountId).catch(() => {}); }
   };
   doRow.current = { order: row => { const found = supplierOf(row.vendorName); if (found) placeOrder(found); }, off: row => { void takeOff(row); } };
   const documentsOf = (group: WaySupplier) => {
@@ -257,7 +264,7 @@ export function useOnTheWay({ view, accountId, products, entries, holdings, teaw
   const openRow = (row: WayRow) => { const product = coming.find(candidate => candidate.way === row); if (product) openTea(product); };
   const adding = on && kind === 'add';
   const choices = useMemo(() => adding ? wayChoices(products, entries, teaware) : [], [adding, products, entries, teaware]);
-  const body = adding ? <WayAdd choices={choices} chosen={choices.find(choice => choice.id === id) ?? null} onChoose={next => setOpen(`add:${next ?? ''}`)} onDone={close} say={say} />
+  const body = adding ? <WayAdd key={id} choices={choices} chosen={choices.find(choice => choice.id === id) ?? null} onChoose={next => setOpen(`add:${next ?? ''}`)} onDone={close} say={say} />
     : list ? <><h2 className="stock-tea-rail-name">{list.title}</h2><p className="mb-1 mt-1 text-ui-13 text-tea-text-sec">What came?</p>
       <WayArrivalList key={open} rows={list.rows} sampleGrams={sampleGrams} onDone={close} say={say} /></>
     : group ? <WaySupplierCard key={group.key} group={group} documents={documentsOf(group)} onArrived={() => setOpen(`came:${group.key}`)} onOrder={() => placeOrder(group)} onOpen={openRow} say={say} /> : null;

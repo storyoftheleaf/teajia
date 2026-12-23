@@ -3417,11 +3417,8 @@ td .way-amount input { width:7ch; text-align:right; }
 .way-step-word { flex:1; justify-content:flex-start; min-width:0; overflow:hidden; text-align:left; text-overflow:ellipsis; white-space:nowrap; color:var(--tea-text-sec); }
 .way-step-word:hover, .way-off:hover { color:var(--tea-text); }
 .way-off { flex-shrink:0; color:var(--tea-text-sec); }
+.way-act { --btn-weight:var(--fw-normal); flex-shrink:0; white-space:nowrap; }
 .way-act, .stock-view .stock-group-actions .way-act { color:var(--tea-text); }
-.way-act { display:inline-flex; gap:var(--space-1); flex-shrink:0; align-items:center; justify-content:center; min-height:var(--space-8); padding-inline:var(--space-3); border:var(--border-w) solid var(--tea-border); border-radius:var(--radius-md); font-family:var(--font-sans); font-size:var(--fs-ui-13); white-space:nowrap; position:relative; }
-.way-act::after { content:''; position:absolute; inset:calc(var(--space-2) * -1) 0; }
-.way-act:hover { border-color:var(--tea-gold); }
-.way-act[aria-pressed=true] { background:var(--tea-elevated); }
 .way-bar { display:flex; flex:1; align-items:center; gap:var(--space-2); }
 .way-bar > :first-child { flex:1; min-width:0; }
 .stock-group-actions .way-act { margin-inline-start:var(--space-2); }

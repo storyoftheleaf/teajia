@@ -185,3 +185,28 @@ describe('the doors', () => {
     expect((await arrive(db, { kind: 'line', id: 'not-mine', quantity: 5 })).status).toBe(404);
   });
 });
+
+describe('a tea is put on the way by hand', () => {
+  it('orders a Tea chest tea again, and it lands back in the Tea chest', async () => {
+    const db = shop(); order(db);
+    db.sqlite.prepare("UPDATE products SET source_compass_entry_id = NULL, inventory_purpose = 'personal', is_personal = 1, stock_grams = 100").run();
+    const placed = await call(db, 'POST', '/api/purchase-orders', { vendor_name: 'Lao Zhang', status: 'shipped', idempotency_key: 'way:tap', items_json: JSON.stringify([{ product_id: 'tea', product_name: 'Yiwu', quantity: 300, quantity_grams: 300, unit: 'g' }]) });
+    expect(placed.status).toBe(201);
+    expect(placed.body.receipt_id).toBeTruthy();
+    const line = one(db, `SELECT id, intended_purpose FROM inventory_receipt_lines WHERE receipt_id = '${placed.body.receipt_id}'`);
+    expect(line.intended_purpose).toBe('personal');
+    expect((await arrive(db, { kind: 'line', id: line.id, quantity: 300 })).status).toBe(200);
+    expect(one(db, 'SELECT stock_grams, inventory_purpose FROM products')).toMatchObject({ stock_grams: 400, inventory_purpose: 'personal' });
+  });
+
+  it('gives bought leaf its own place when the tea is only a sample on the shelf', async () => {
+    const db = shop(); order(db);
+    db.sqlite.prepare("DELETE FROM inventory_receipt_lines").run();
+    db.sqlite.prepare("UPDATE products SET inventory_purpose = 'sample', is_sample = 1").run();
+    db.sqlite.prepare("UPDATE tea_compass_entries SET draft_product_id = 'tea'").run();
+    const noted = await call(db, 'POST', '/api/compass/entries/entry/receipt-proposals', { purpose: 'working', quantity: 500, unit: 'g', acquisition_kind: 'purchase', idempotency_key: 'way:tap', separate_holding: true });
+    expect(noted).toMatchObject({ status: 201, body: { product_id: null } });
+    expect(await arrive(db, { kind: 'proposal', id: noted.body.id, quantity: 500 })).toMatchObject({ status: 200 });
+    expect(db.sqlite.prepare('SELECT inventory_purpose, stock_grams FROM products ORDER BY stock_grams').all()).toMatchObject([{ inventory_purpose: 'sample', stock_grams: 0 }, { inventory_purpose: 'personal', stock_grams: 500 }]);
+  });
+});

@@ -157,7 +157,7 @@ test('a tea on the shelf is put on the way, already shipped', async ({ page }) =
   await page.route('**/api/purchase-orders', route => {
     if (route.request().method() !== 'POST') return route.fallback();
     orders.push(route.request().postDataJSON());
-    return route.fulfill({ status: 201, json: { id: 'new' } });
+    return route.fulfill({ status: 201, json: { id: 'new', receipt_id: 'po_new' } });
   });
   await page.getByRole('button', { name: 'Put on the way' }).filter({ visible: true }).first().click();
   await expect(page).toHaveURL(/way=add/);
