@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
@@ -23,6 +23,8 @@ import { useAuth } from '../hooks/useAuth';
 import { PayInvoicePaid } from '../components/profile/PayInvoicePaid';
 import { formatUsd } from '../components/shared/paymentClaimDomain';
 import { api, ApiError } from '../lib/api';
+import { classifyIncident } from '../lib/incidents';
+import { isPassingFailure, untilItLoads } from '../lib/keepTrying';
 
 // /people/:slug/pay. Pay is private, and approval is permanent.
 //
@@ -65,6 +67,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
     enabled: Boolean(slug) && auth.isSessionReady,
     staleTime: 0,
     refetchOnMount: 'always',
+    refetchInterval: untilItLoads,
   });
   const access = accessQuery.data;
   useReturnPlace(Boolean(access?.invoice?.lines?.length));
@@ -96,7 +99,21 @@ export default function ProfilePaymentPage({ onAddToCart }: {
     queryKey: ['profile', slug, 'public-payment-methods', accountSlug, context.amount, context.display, shareToken, viewerKey],
     queryFn: () => api.profile.getPublicPaymentMethods(slug, accountSlug, { amount: context.amount, display: context.display, token: shareToken }),
     enabled: Boolean(slug) && open,
+    refetchInterval: untilItLoads,
   });
+
+  // What held the page up is written down once it opens, for the builder and
+  // never on the page: a drop cannot be reported while it is happening.
+  const heldUpBy = useRef<unknown>(null);
+  const failure = accessQuery.error ?? query.error;
+  const loaded = Boolean(access) && (!open || Boolean(query.data));
+  useEffect(() => {
+    if (failure && isPassingFailure(failure)) { heldUpBy.current = failure; return; }
+    if (!loaded || !heldUpBy.current) return;
+    const incident = classifyIncident(heldUpBy.current, { route: '/people/pay' });
+    heldUpBy.current = null;
+    if (auth.isAuthenticated) void api.incidents.report({ ...incident, severity: 'low' }).catch(() => {});
+  }, [failure, loaded, auth.isAuthenticated]);
   const destination = buildPaymentPageUrl(slug, accountSlug, undefined, context);
 
   const ask = useMutation({
@@ -162,10 +179,14 @@ export default function ProfilePaymentPage({ onAddToCart }: {
 
   const profileHref = `/people/${encodeURIComponent(slug)}`;
 
-  if (!auth.isSessionReady || accessQuery.isLoading) return <PaymentPageLoading />;
-  if (accessQuery.isError || !access) {
+  // Only a real answer takes the page away. A read that did not get through
+  // keeps what is already open, or the outline while the page tries again.
+  if (!auth.isSessionReady) return <PaymentPageLoading />;
+  if (accessQuery.isError && !isPassingFailure(accessQuery.error)) {
     return <Unavailable refusal={payRefusal(accessQuery.error)} onRetry={() => accessQuery.refetch()} message={accessQuery.error instanceof Error ? accessQuery.error.message : 'The payment page could not be loaded.'} />;
   }
+
+  if (!access) return <PaymentPageLoading onRetry={() => { void accessQuery.refetch(); }} />;
 
   const first = firstName(access.contributor.display_name);
 
@@ -229,8 +250,8 @@ export default function ProfilePaymentPage({ onAddToCart }: {
   }
 
   // ── The sheet ───────────────────────────────────────────────────────────
-  if (query.isLoading) return <PaymentPageLoading />;
-  if (query.isError || !query.data) return <Unavailable refusal={payRefusal(query.error)} message={query.error instanceof Error ? query.error.message : 'The payment methods could not be loaded.'} onRetry={() => query.refetch()} />;
+  if (query.isError && !isPassingFailure(query.error)) return <Unavailable refusal={payRefusal(query.error)} message={query.error instanceof Error ? query.error.message : 'The payment methods could not be loaded.'} onRetry={() => query.refetch()} />;
+  if (!query.data) return <PaymentPageLoading onRetry={() => { void query.refetch(); }} />;
   const data = query.data;
   const associationRows = data.contributor.associations ?? [];
   const visibleCount = data.methods.filter(method => method.is_published).length;
@@ -409,9 +430,29 @@ function Sheet({ portrait, closeHref, children, testId }: { portrait: string | n
   );
 }
 
-function PaymentPageLoading() { return <main className="mx-auto w-full max-w-2xl animate-pulse pb-nav-gap-lg"><div className="h-[220px] w-full bg-tea-surface" /><div className="mt-2 h-96 rounded-t-[12px] bg-tea-surface" /></main>; }
+const STILL_OPENING_MS = 8_000;
+// The outline, for as long as it takes: the page asks again by itself. After a
+// while it says it is still opening, with a way to ask right now.
+function PaymentPageLoading({ onRetry }: { onRetry?: () => void }) {
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSlow(true), STILL_OPENING_MS);
+    return () => window.clearTimeout(timer);
+  }, []);
+  return (
+    <main className="mx-auto w-full max-w-2xl pb-nav-gap-lg" data-testid="pay-opening">
+      {slow && onRetry && (
+        <p role="status" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 py-3 font-body text-ui-14 italic text-tea-text-sec">
+          Still opening.
+          <button type="button" onClick={onRetry} className="tap-target text-ui-13 not-italic text-tea-gold hover:text-tea-gold-lt">Try now</button>
+        </p>
+      )}
+      <div className="animate-pulse"><div className="h-[220px] w-full bg-tea-surface" /><div className="mt-2 h-96 rounded-t-[12px] bg-tea-surface" /></div>
+    </main>
+  );
+}
 // A refusal the worker put into words (a cancelled order, one the store has
 // not confirmed, an expired hold) is said as it is and has nothing to retry.
-// Anything else is a failed load.
+// A load that did not get through never comes here: the page keeps trying.
 function Unavailable({ refusal, onRetry }: { message: string; refusal?: string | null; onRetry: () => void }) { return <main className="mx-auto w-full max-w-2xl px-4 py-20 pb-nav-gap-lg text-center md:px-6"><h1 className="font-display text-ui-26 text-tea-text">Payment page unavailable</h1><p role="alert" className="subtitle mt-3 text-tea-text-sec" data-testid="pay-unavailable-reason">{refusal || 'We could not load the payment page. Nothing has been changed.'}</p>{!refusal && <button type="button" onClick={onRetry} className="tap-target mt-5 text-ui-13 text-tea-gold hover:text-tea-gold-lt">Retry</button>}</main>; }
 function payRefusal(error: unknown): string | null { return error instanceof ApiError && error.status === 409 && typeof error.data?.code === 'string' ? error.message : null; }
