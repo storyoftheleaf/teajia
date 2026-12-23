@@ -1,6 +1,6 @@
 import { useWisdomData } from '../wisdom/reference/wisdomData';
 import React, { useEffect, useMemo, useState, useCallback } from 'react';
-import { useParams, useNavigate, useLocation, Link, useSearchParams } from 'react-router-dom';
+import { useParams, useNavigate, useLocation, Link, Navigate, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { AnimatePresence } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
@@ -294,6 +294,13 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
       </div>
     );
   }
+
+  // The owner's own tea that isn't public yet opens in the shop's private
+  // preview instead of Not Found (Adrian, 2026-12-23: "even if it's a draft,
+  // it should display like not a draft").
+  const ownDraft = !item && isAdmin && !link && routeKey
+    ? adminProducts.find((p: Product) => p.id === routeKey || p.slug === routeKey) : undefined;
+  if (ownDraft) return <Navigate replace to={`/shop?visibility=unpublished&draft=${encodeURIComponent(ownDraft.id)}`} />;
 
   if (!item) {
     return (
