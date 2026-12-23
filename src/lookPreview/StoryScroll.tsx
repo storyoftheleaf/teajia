@@ -1,40 +1,45 @@
 import React from 'react';
+import { LabelStockFilter } from '../components/shared/LabelStockFilter';
+import { TEA_PLATE_CLASS, TEA_PLATE_TITLE_CLASS } from '../components/shared/teaPlate';
+import { porcelainAndTea as story } from '../pages/read/conversation/pieces/porcelainAndTea';
+import { ease } from './dayScenes';
 import { useScrollStage } from './useScrollStage';
 import './looks.css';
 
-const AT = '/read/porcelain-and-tea/';
-type Panel = { photo: string; alt: string } | { words: React.ReactNode; wide?: boolean };
-const PANELS: Panel[] = [
-  { photo: 'portrait.jpg', alt: 'Yan Jinwen in his shop' },
-  { words: <><h1 className="unroll-title">Porcelain<br />and Tea</h1><p className="unroll-say">“Nine out of ten old things are damaged. But I think these are all marks of history.”</p><p className="unroll-by">Yan Jinwen 严金文</p></>, wide: true },
-  { photo: 'gold-mended-bowl.jpg', alt: 'A bowl mended with a gold seam' },
-  { photo: 'setting-cups.jpg', alt: 'Setting out cups' },
-  { words: <><span className="unroll-han" lang="zh">缘分</span><p className="unroll-say">“It’s probably a kind of fate.”</p></> },
-  { photo: 'stapled-bowl-grasses.jpg', alt: 'A stapled bowl before dry grasses' },
-  { photo: 'kettle-over-charcoal.jpg', alt: 'A kettle over charcoal' },
-  { words: <p className="unroll-title">Tea is like an invisible language.</p>, wide: true },
-  { photo: 'cup-on-wood.jpg', alt: 'A cup of tea on wood' },
-  { photo: 'by-the-stream.jpg', alt: 'Tea by a stream' },
-];
-
-/** The story's opening unrolled sideways like a handscroll as the reader scrolls; the whole story reads down below it. */
+/**
+ * A story's two opening cards, set like the tea card in the shop: what it is and
+ * who it is with, then a picture with his words. One scroll turns them: the
+ * picture goes sideways as the words go up. Then the story begins.
+ */
 export const StoryScroll: React.FC = () => {
   const section = useScrollStage<HTMLElement>((progress, root) => {
-    const sheet = root.querySelector<HTMLElement>('.unroll-sheet');
-    const stage = root.querySelector<HTMLElement>('.unroll-stage');
-    if (!sheet || !stage) return;
-    const run = Math.max(0, sheet.scrollWidth - stage.clientWidth);
-    // One pixel down the page moves the scroll one pixel along.
-    root.style.setProperty('--unroll-run', `${run}px`);
-    sheet.style.transform = `translate3d(${-progress * run}px,0,0)`;
+    root.style.setProperty('--turn', String(ease((progress - 0.1) / 0.8)));
+    root.querySelectorAll<HTMLElement>('.opening-words > *').forEach((el, index) => { el.inert = (progress > 0.5) !== (index === 1); });
   });
   return (
-    <section ref={section} className="unroll" aria-label="Porcelain and Tea">
-      <div className="unroll-stage">
-        <div className="unroll-sheet">
-          {PANELS.map((panel, index) => 'photo' in panel
-            ? <img key={panel.photo} className="unroll-photo" src={`${AT}${panel.photo}`} alt={panel.alt} fetchPriority={index < 3 ? 'high' : 'low'} />
-            : <div key={index} className="unroll-words" data-wide={panel.wide ? '' : undefined}>{panel.words}</div>)}
+    <section ref={section} className="opening" aria-label="Porcelain and Tea">
+      <div className="opening-stage">
+        <div className="opening-card">
+          <div className="opening-photos">
+            <img src={`${story.images}portrait.jpg`} alt="Yan Jinwen in his shop" fetchPriority="high" />
+            <img src={`${story.images}gold-mended-bowl.jpg`} alt="A bowl mended with a gold seam" />
+          </div>
+          <div className="opening-words">
+            <header className={`${TEA_PLATE_CLASS} label-plate--tea`} data-tea-class="" data-tea-vintage="">
+              <LabelStockFilter />
+              <span aria-hidden="true" className="label-plate__stock" /><span aria-hidden="true" className="label-plate__veil" />
+              <h1 className={TEA_PLATE_TITLE_CLASS}>{story.title.join(' ')}</h1>
+              <p className="tea-plate__pinyin plate-ink-sec">With {story.subject.name}</p>
+              <p lang="zh" className="tea-plate__han plate-ink-han font-calligraphy" style={{ '--han-n': 3 } as React.CSSProperties}>{story.subject.nameCn}</p>
+              <p className="opening-about plate-ink-body">{story.dek}</p>
+              <p className="label-plate__edge label-plate__edge--class"><span>Story</span><span className="label-plate__rule" aria-hidden="true" /></p>
+              <p className="label-plate__edge label-plate__edge--vintage"><span className="label-plate__rule" aria-hidden="true" /><span>By {story.author.name}</span></p>
+            </header>
+            <blockquote className="opening-quote">
+              <p>“Nine out of ten old things are damaged. But I think these are all marks of history.”</p>
+              <footer>{story.subject.name}</footer>
+            </blockquote>
+          </div>
         </div>
       </div>
     </section>

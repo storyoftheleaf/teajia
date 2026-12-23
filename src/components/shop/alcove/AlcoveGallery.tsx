@@ -15,8 +15,6 @@ interface AlcoveGalleryProps {
   trailing?: React.ReactNode;
   /** Where the small photos go instead of beside the large one: a tea's row under its facts on a laptop (Folio, 2026-12-17). Tapping one shows it in the large place; the row never moves. */
   thumbsInto?: HTMLElement | null;
-  /** A photo shown cut out along its own edge when it stands in the large place (the cup). */
-  cutout?: { photo: string; cutout: string } | null;
 }
 
 export const AlcoveGallery: React.FC<AlcoveGalleryProps> = ({
@@ -29,7 +27,6 @@ export const AlcoveGallery: React.FC<AlcoveGalleryProps> = ({
   addPhoto,
   trailing,
   thumbsInto,
-  cutout,
 }) => {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   if (allImages.length === 0) return null;
@@ -86,7 +83,6 @@ export const AlcoveGallery: React.FC<AlcoveGalleryProps> = ({
     // opens full size. Photos are shown as taken; the writing leads the page.
     const leadIndex = Math.max(0, selectedImage === null ? 0 : imageUrls.indexOf(selectedImage));
     const leadUrl = imageUrls[leadIndex];
-    const leadCutout = cutout && allImages[leadIndex] === cutout.photo ? cutout.cutout : null;
     const thumbs = imageUrls.length > 1 ? imageUrls : [];
     const hasSide = thumbs.length > 0 || Boolean(addPhoto) || Boolean(trailing);
     const side = (
@@ -114,11 +110,10 @@ export const AlcoveGallery: React.FC<AlcoveGalleryProps> = ({
           <button
             type="button"
             className="alcove-thumb-btn-single !aspect-square !h-auto min-w-0"
-            data-cutout={leadCutout ? '' : undefined}
             onClick={() => onExpandImage(leadUrl)}
             aria-label={itemName ? `View ${itemName} larger` : 'View photo larger'}
           >
-            <img key={leadCutout ?? leadUrl} src={leadCutout ?? leadUrl} alt={altFor(leadIndex)} className="alcove-thumb-img !opacity-100" />
+            <img src={leadUrl} alt={altFor(leadIndex)} className="alcove-thumb-img !opacity-100" />
           </button>
           {hasSide && !thumbsInto && side}
           {hasSide && thumbsInto && createPortal(side, thumbsInto)}

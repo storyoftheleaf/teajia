@@ -31,7 +31,7 @@ import { HomeFind } from './HomeFind';
 import { HomeYourTeas, type AddToOrder } from './HomeWelcomeBack';
 import { PORCELAIN_PIECE } from './magazinePiece';
 import { HomeDay } from '../../lookPreview/HomeDay';
-import { useNewLook } from '../../lookPreview/look';
+import { useLook } from '../../lookPreview/look';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../../lib/siteMeta';
 
 function OwnerEditorBar() {
@@ -147,7 +147,8 @@ const pickTea = (products: PublicProduct[]): PublicProduct | null => {
 const HomePage: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => {
   // The shop's own hook, so the rows arrive normalised. A raw fetch under the
   // same key showed the tea only when another page had filled the cache first.
-  const newLook = useNewLook();
+  const look = useLook();
+  const newLook = look > 0;
   const { data: products } = usePublicProducts();
   const { data: excerpts = [] } = useQuery<ProductImpression[]>({
     queryKey: ['main-tasting-excerpts', DEFAULT_PUBLIC_STORE_SLUG],
@@ -214,7 +215,7 @@ const HomePage: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => {
           in as owner, the editor bar turns editing on, a photograph drops,
           pastes or is chosen into it, and Publish makes it live. Until one is
           published the table photograph stands in. */}
-      {newLook ? <HomeDay /> : <>
+      {look ? <HomeDay key={look} view={look} /> : <>
       <section aria-label="Teajia" className="grid grid-cols-1 lg:grid-cols-[var(--teajia-sidebar-w)_minmax(0,1.45fr)_minmax(0,1fr)] lg:min-h-[88vh]">
         <div className={`lg:col-start-2 px-6 sm:px-10 lg:pl-[4rem] lg:pr-16 ${launchFour ? 'pt-10' : 'pt-14'} sm:pt-20 lg:pt-0 ${launchFour ? 'pb-7' : 'pb-10'} lg:pb-0 relative flex flex-col justify-center`}>
           {/* Placeholder words until Adrian names the line above the sentence (asked 2026-11-29). */}
