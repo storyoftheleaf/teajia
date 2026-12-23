@@ -24,7 +24,7 @@ function read(overrides: Partial<Parameters<typeof useInventoryProducts>[0]> = {
   function Capture() {
     result = useInventoryProducts({
       localProducts: products, inventoryCategory: 'tea', searchQuery: '', filterType: 'All',
-      inventorySortConfig: [], inventoryColumns: [], inventoryGroupBy: 'vendor', priceMode: 'retail', isEditMode: false,
+      inventorySortConfig: [], inventoryColumns: [], inventoryGroupBy: 'vendor', supplierOrder: { sort: items => [...items], keep: () => {} }, priceMode: 'retail', isEditMode: false,
       personalTastingByProductId: { 'sample-tasted': { count: 1 } }, ...overrides,
     });
     return null;
@@ -87,10 +87,12 @@ describe('Stock opens grouped by supplier (2026-11-25)', () => {
     tea('chen-b', { vendor: 'chen family ' }),
   ];
 
-  it('puts suppliers in name order, one group per supplier whatever the capitals, Unknown last', () => {
-    const groups = read({ localProducts }).groupedProducts!;
-    expect(groups.map(group => group.label)).toEqual(['Chen Family', 'Old Tree Co', 'Unknown supplier']);
-    expect(groups[0].items.map(product => product.id).sort()).toEqual(['chen-a', 'chen-b']);
+  it('lists suppliers in the side bar order, one group per supplier whatever the capitals', () => {
+    const order = ['Old Tree Co', 'Chen Family', 'Unknown'];
+    const supplierOrder = { sort: <T,>(items: readonly T[], nameOf: (item: T) => string) => [...items].sort((a, b) => order.indexOf(nameOf(a)) - order.indexOf(nameOf(b))), keep: () => {} };
+    const groups = read({ localProducts, supplierOrder }).groupedProducts!;
+    expect(groups.map(group => group.label)).toEqual(['Old Tree Co', 'Chen Family', 'Unknown supplier']);
+    expect(groups[1].items.map(product => product.id).sort()).toEqual(['chen-a', 'chen-b']);
   });
 
   it('keeps Stage and None as real choices', () => {
