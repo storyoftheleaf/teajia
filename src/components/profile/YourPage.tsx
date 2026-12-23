@@ -203,7 +203,7 @@ function ProfileSectionState({ title, loading = false, message, onRetry }: { tit
     <section aria-busy={loading || undefined} className="border-y border-tea-border py-8">
       <h2 className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text`}>{title}</h2>
       {loading ? (
-        <div aria-label={`Loading ${title.toLowerCase()}`} className="mt-5 animate-pulse space-y-3">
+        <div role="status" aria-label={`Loading ${title.toLowerCase()}`} className="mt-5 animate-pulse space-y-3">
           <div className="h-4 w-48 max-w-full rounded-md bg-tea-surface" />
           <div className="h-12 rounded-md bg-tea-surface" />
         </div>

@@ -52,7 +52,7 @@ export const ContributorsView: React.FC = () => {
         />
 
         {query.isLoading ? (
-          <div aria-label="Loading contributors" className="mt-8 space-y-2">{[0, 1, 2].map(item => <div key={item} className="h-16 animate-pulse border-b border-tea-border bg-tea-surface/40" />)}</div>
+          <div role="status" aria-label="Loading contributors" className="mt-8 space-y-2">{[0, 1, 2].map(item => <div key={item} className="h-16 animate-pulse border-b border-tea-border bg-tea-surface/40" />)}</div>
         ) : query.isError ? (
           <div className="py-20 text-center"><p className="text-ui-14 text-tea-text">Could not load contributors.</p><p className="mx-auto mt-2 max-w-[44ch] text-ui-13 leading-relaxed text-tea-text-sec" data-testid="contributors-load-reason">{contributorsLoadError(query.error)}</p><button type="button" onClick={() => query.refetch()} className="tap-target mt-3 text-ui-13 text-tea-gold hover:text-tea-gold-lt">Retry</button></div>
         ) : contributors.length === 0 ? (

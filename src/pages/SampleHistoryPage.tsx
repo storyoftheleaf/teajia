@@ -50,7 +50,7 @@ export function SampleHistorySection({ embedded = false }: { embedded?: boolean 
     <section aria-label="Samples sent to you" data-testid="sample-history">
       {embedded && <h2 className="font-display text-ui-20 text-tea-text mb-4">Samples sent to you</h2>}
       {isLoading && (
-        <div className="space-y-3" aria-label="Loading samples">
+        <div className="space-y-3" role="status" aria-label="Loading samples">
           {[0, 1, 2].map(i => (
             <div key={i} className="h-20 rounded border border-tea-border bg-tea-surface/40 animate-pulse" />
           ))}

@@ -230,7 +230,7 @@ export const CultivarDetailPanel: React.FC<Props> = ({
         <section className="mx-auto grid max-w-6xl gap-px bg-tea-border lg:grid-cols-[minmax(0,1.65fr)_minmax(18rem,0.75fr)]" data-testid="wisdom-monograph-overview">
           <div className="bg-tea-elevated px-4 py-9 sm:px-6 sm:py-11 lg:px-10 lg:py-14">
             {loadingStory ? (
-              <div className="animate-pulse space-y-3" aria-label="Loading cultivar research">
+              <div className="animate-pulse space-y-3" role="status" aria-label="Loading cultivar research">
                 <div className="h-4 w-full bg-tea-surface" />
                 <div className="h-4 w-11/12 bg-tea-surface" />
                 <div className="h-4 w-4/5 bg-tea-surface" />

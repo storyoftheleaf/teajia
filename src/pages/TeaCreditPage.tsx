@@ -165,7 +165,7 @@ export default function TeaCreditPage() {
     <div className="page-column pb-nav-gap-lg">
       <PageTop back title="Tea credit" line="When a guest orders tea from a table you hosted, a share comes back to you as credit. It is for tea from the shop, kept for as long as you like." />
 
-      {isLoading && <div className="h-40 rounded-xl border border-tea-border bg-tea-surface animate-pulse" aria-label="Loading your tea credit" />}
+      {isLoading && <div className="h-40 rounded-xl border border-tea-border bg-tea-surface animate-pulse" role="status" aria-label="Loading your tea credit" />}
 
       {isError && !isLoading && (
         <LoadFailed className="rounded-xl border border-tea-border bg-tea-surface p-5" sentence="Your tea credit could not be read just now." onRetry={() => void refetch()} />

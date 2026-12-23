@@ -50,7 +50,7 @@ export default function OrderHistoryPage() {
       <PageTop back title="Order history" line="Follow your requests, payments, deliveries and refunds here." />
 
       {isLoading && (
-        <div className="space-y-3" aria-label="Loading orders">
+        <div className="space-y-3" role="status" aria-label="Loading orders">
           {[0, 1, 2].map(i => (
             <div key={i} className="h-20 rounded border border-tea-border bg-tea-surface/40 animate-pulse" />
           ))}
