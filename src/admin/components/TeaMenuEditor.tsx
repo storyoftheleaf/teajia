@@ -297,7 +297,7 @@ export const TeaMenuEditor: React.FC<TeaMenuEditorProps> = ({ eventId }) => {
       {showCustom && (
         <div className="mt-3 bg-tea-bg border border-tea-border rounded-md p-3 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="label-caps text-tea-text-sec">Custom Tea</span>
+            <span className="label-caps text-tea-text-sec">Custom tea</span>
             <button onClick={() => setShowCustom(false)} className="text-tea-text-sec hover:text-tea-text p-1">
               <X size={14} />
             </button>

@@ -199,7 +199,7 @@ const LocationSection: React.FC<LocationSectionProps> = ({
           </div>
 
           <div className="flex items-center justify-between pt-1">
-            <label className="label-caps text-tea-text-sec">Manual Location</label>
+            <label className="label-caps text-tea-text-sec">Manual location</label>
             {locationName?.trim() && addressText?.trim() && !selectedLocationId && (
               <button
                 type="button"
@@ -248,7 +248,7 @@ const LocationSection: React.FC<LocationSectionProps> = ({
                   className="btn-primary"
                 >
                   {savingLocation ? <Loader2 size={11} className="animate-spin" /> : <Bookmark size={11} />}
-                  Save Location
+                  Save location
                 </button>
               </div>
             </div>

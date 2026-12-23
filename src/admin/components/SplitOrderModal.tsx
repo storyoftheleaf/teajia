@@ -80,7 +80,7 @@ export const SplitOrderModal: React.FC<SplitOrderModalProps> = ({
         <div className="px-5 pt-5 pb-3">
           <div className="flex items-center gap-2">
             <Scissors size={14} className="text-tea-gold" />
-            <h3 className="h3 text-tea-text">Split Order</h3>
+            <h3 className="h3 text-tea-text">Split order</h3>
           </div>
           <p className="text-ui-13 text-tea-text-sec mt-1">
             Select items to move to a new invoice. Remaining items stay on {invoice?.invoice_number}.

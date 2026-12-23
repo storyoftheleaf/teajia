@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { PageBack } from '../components/shared/PageBack';
 import { buildPublicProductHref } from '../lib/publicProductNavigation';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -7,7 +8,6 @@ import { refundProgress } from '../lib/orderTrackingDomain';
 import { api, ApiError, getTokenClaims, hasToken } from '../lib/api';
 import { useAppStore } from '../lib/store';
 import { REVOCABLE_QUERY } from '../lib/revocableQuery';
-import { Icons } from '../components/Icons';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import { useRates } from '../admin/hooks/useAdminData';
 import { formatOrderAmount } from '../lib/orderMoney';
@@ -112,16 +112,8 @@ function BuyerOrderDetail({ id, userId }: { id: string; userId: string }) {
   const offersPayment = offersOrderPayment(order?.status, journey, order?.payment);
 
   return (
-    <div className="max-w-2xl mx-auto px-4 sm:px-6 pt-8 pb-nav-gap-lg animate-[fadeIn_0.5s_ease-out]">
-      <button
-        type="button"
-        onClick={() => navigate('/account/orders')}
-        className="tap-target flex items-center gap-2 text-tea-text-sec hover:text-tea-text transition-colors mb-8"
-        aria-label="Back"
-      >
-        <Icons.Back className="w-4 h-4" aria-hidden="true" />
-        <span className="text-ui-12 uppercase tracking-[0.15em]">Back</span>
-      </button>
+    <div className="max-w-2xl mx-auto px-4 sm:px-6 pt-6 pb-nav-gap-lg animate-[fadeIn_0.5s_ease-out]">
+      <PageBack fallback="/account/orders" className="mb-4" />
 
       {query.isLoading && (
         <div className="space-y-4" aria-label="Loading order details">

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { stampMoment } from '../../lib/serverStamp';
 import { Bell, Copy, Check, Loader2, CheckCircle, AlertCircle, Clock, Mail } from 'lucide-react';
 import { api } from '../../lib/api';
 import { useEventNotifications, useEventSeatNotices } from '../hooks/useEventData';
@@ -143,7 +144,7 @@ export const NotificationPanel: React.FC<NotificationPanelProps> = ({ eventId, e
               className="btn-primary tap-target"
             >
               {generating ? <Loader2 size={13} className="animate-spin" /> : <Bell size={13} />}
-              Generate Reminders
+              Generate reminders
             </button>
           )}
         </div>
@@ -176,7 +177,7 @@ export const NotificationPanel: React.FC<NotificationPanelProps> = ({ eventId, e
                     </pre>
                     {notif.sentAt && (
                       <span className="text-ui-10 text-tea-text-sec mt-1 block">
-                        Sent: {new Date(notif.sentAt).toLocaleString()}
+                        Sent: {stampMoment(notif.sentAt)}
                       </span>
                     )}
                   </div>

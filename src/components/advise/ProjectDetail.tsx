@@ -146,7 +146,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, o
       {/* The Story */}
       <div ref={reveal2.ref} className={`${SECTION_GAP_LG} max-w-[640px] ${reveal2.className}`} style={reveal2.style}>
         <h2 className="font-serif text-xl font-medium mb-4 text-tea-text">
-          The Story
+          The story
         </h2>
         <p className="font-sans text-sm leading-relaxed text-tea-text-sec">
           {project.description}
@@ -156,7 +156,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, o
       {/* The Work */}
       <div ref={reveal3.ref} className={`${SECTION_GAP_LG} max-w-[640px] ${reveal3.className}`} style={reveal3.style}>
         <h2 className="font-serif text-xl font-medium mb-4 text-tea-text">
-          The Work
+          The work
         </h2>
         <p className="font-sans text-sm leading-relaxed text-tea-text-sec">
           {project.work}
@@ -219,7 +219,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, o
       {/* The Result */}
       <div ref={reveal4.ref} className={`${SECTION_GAP_LG} max-w-[640px] ${reveal4.className}`} style={reveal4.style}>
         <h2 className="font-serif text-xl font-medium mb-4 text-tea-text">
-          The Result
+          The result
         </h2>
         <p className="font-sans text-sm leading-relaxed text-tea-text-sec">
           {project.result}

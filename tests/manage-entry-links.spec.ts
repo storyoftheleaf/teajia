@@ -102,7 +102,7 @@ test('a sales-only member cannot open linked Stock or Sessions records', async (
   await expect(page.getByRole('link', { name: 'Previous tea name', exact: true })).toHaveCount(0);
   for (const path of [stockPath, sessionPath]) {
     await page.goto(path);
-    await expect(page.getByText('Access Restricted', { exact: true })).toBeVisible();
+    await expect(page.getByText('Access restricted', { exact: true })).toBeVisible();
     await expect(page.getByRole('dialog', { name: product.product_name, exact: true })).toHaveCount(0);
     await expect(page.getByText(title, { exact: true })).toHaveCount(0);
   }

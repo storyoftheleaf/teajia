@@ -26,6 +26,7 @@ import { dayWords, tableClock } from '../lib/tableWords';
 import { tableFormDefaults } from '../lib/tableDefaults';
 import { SiteNotFound } from '../components/SiteNotFound';
 import { LoadFailed } from '../components/shared/LoadFailed';
+import { PageBack } from '../components/shared/PageBack';
 import { PART_QUERY, partView } from '../lib/closedPart';
 import { isTeajiaWork, useTeaSpaces } from '../lib/teaHousesApi';
 import { mediaUrl } from '../lib/mediaUrl';
@@ -98,6 +99,7 @@ function HostingAccess() {
   return (
     <TeaSpaceRoot padNav>
       <main className="htc-page">
+        <PageBack className="mb-3" />
         {content}
         {/* A person who no longer hosts keeps the door to their record (the host's own sits under the card). */}
         {view.state === 'ready' && isSessionReady && !view.data.doors?.length && view.data.record_only && (

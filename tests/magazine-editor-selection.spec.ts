@@ -63,7 +63,7 @@ test('a slow earlier selection cannot replace the newer article open in the edit
   await page.getByRole('button', { name: new RegExp(earlier.title) }).click();
   try {
     await expect.poll(() => secondStarted).toBe(true);
-    await page.getByRole('button', { name: 'New Article', exact: true }).click();
+    await page.getByRole('button', { name: 'New article', exact: true }).click();
     const title = page.getByPlaceholder('Article title');
     await expect(title).toHaveValue('');
     const late = page.waitForResponse(response => new URL(response.url()).pathname === earlierEndpoint);

@@ -573,7 +573,7 @@ test.describe(`W1 the guest (site ${SITE_SET}, worker ${WORKER_SET})`, () => {
     await task(page, '9d her journal (2)', { clicks: 2 }, async () => {
       await page.getByRole('button', { name: 'Your Table' }).first().click();
       await page.getByRole('button', { name: /journal/ }).click();
-      await expect(page.getByText('Tasting Journal').first()).toBeVisible({ timeout: 15_000 });
+      await expect(page.getByText('Tasting journal').first()).toBeVisible({ timeout: 15_000 });
     }, info);
     await noSideScroll(page, 'the journal');
     q.check('step 9');

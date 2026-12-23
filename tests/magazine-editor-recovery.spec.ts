@@ -71,7 +71,7 @@ test('close waits for the pending private editor save and leaves the draft open 
 test('entering the first title schedules a private autosave for a new article', async ({ page, request }) => {
   const { title } = await prepare(page, request);
   await page.goto(site + '/admin/magazine');
-  await page.getByRole('button', { name: 'New Article', exact: true }).first().click();
+  await page.getByRole('button', { name: 'New article', exact: true }).first().click();
   const saved = page.waitForResponse(response => response.request().method() === 'POST' &&
     new URL(response.url()).pathname === '/api/admin/articles', { timeout: 5000 });
   await page.getByPlaceholder('Article title').fill(title);

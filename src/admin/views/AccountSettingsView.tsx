@@ -170,18 +170,18 @@ export const AccountSettingsView: React.FC<AccountSettingsViewProps> = ({ embedd
           <p className="label-caps text-tea-text-dim mt-1">
             {account.name}
           </p>
-          {/* The shop's other settings screens. Agents, rates and platform had
+          {/* The shop's other settings screens; Members is a tab above on a wide window. Agents, rates and platform had
               no door in the Manage column; each link follows its route's gate. */}
           <nav aria-label="More settings" className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-ui-13">
             {[
-              { to: '/admin/access', label: 'Members', show: true },
+              { to: '/admin/access', label: 'Members', show: true, tab: true },
               { to: '/admin/mcp-tokens', label: 'Agents', show: true },
               { to: '/admin/currency', label: 'Rates', show: !!platformRole },
               { to: '/admin/platform', label: 'Platform', show: !!platformRole },
               // Adoption requests from other houses (a Network tab, platform staff only).
               { to: '/admin/network?tab=adoptions', label: 'Adoptions', show: !!platformRole },
             ].filter(l => l.show).map(l => (
-              <Link key={l.to} to={l.to} className="text-tea-text-sec hover:text-tea-text underline-offset-4 hover:underline">
+              <Link key={l.to} to={l.to} className={`text-tea-text-sec hover:text-tea-text underline-offset-4 hover:underline ${l.tab ? 'lg:hidden' : ''}`}>
                 {l.label}
               </Link>
             ))}
@@ -373,7 +373,7 @@ export const AccountSettingsView: React.FC<AccountSettingsViewProps> = ({ embedd
               className="btn-primary"
             >
               {saving ? <Loader2 className="animate-spin" size={13} /> : <Save size={13} />}
-              Save Changes
+              Save changes
             </button>
           </div>
         )}
@@ -411,7 +411,7 @@ export const AccountSettingsView: React.FC<AccountSettingsViewProps> = ({ embedd
       {canEdit && (
         <div className="mt-10">
           <h2 className="label-caps text-tea-text-dim mb-3">
-            Danger Zone
+            Danger zone
           </h2>
           <TransferOwnershipSection account={account} accountId={activeAccountId!} />
         </div>
@@ -563,7 +563,7 @@ const LaunchReadinessPanel: React.FC<{
     <section className="mb-6 bg-tea-surface border border-tea-border rounded-xl p-5 space-y-6">
       <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
         <div className="min-w-0">
-          <h2 className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text`}>Launch Center</h2>
+          <h2 className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text`}>Launch center</h2>
         </div>
         <div className="flex items-center gap-3 shrink-0">
           <div className="text-ui-12 text-tea-text-sec">
@@ -806,7 +806,7 @@ const IntegrationsSection: React.FC<{
             onClick={() => { setEditing(true); setKeyInput(''); setErr(null); }}
             className="btn-primary"
           >
-            Add Key
+            Add key
           </button>
         </div>
       )}
@@ -839,7 +839,7 @@ const IntegrationsSection: React.FC<{
               className="inline-flex items-center gap-1.5 min-h-10 px-3 py-1.5 rounded-md cta-solid text-xs font-semibold transition-colors disabled:opacity-40"
             >
               {busy && <Loader2 className="animate-spin" size={12} />}
-              Save Key
+              Save key
             </button>
           </div>
         </div>
@@ -912,7 +912,7 @@ const TransferOwnershipSection: React.FC<{
       <div className="px-5 py-4 flex items-start gap-4">
         <AlertTriangle size={16} className="text-tea-error mt-0.5 shrink-0" />
         <div className="flex-1 min-w-0">
-          <p className="h3 text-tea-text">Transfer Ownership</p>
+          <p className="h3 text-tea-text">Transfer ownership</p>
           <p className="text-ui-12 text-tea-text-dim mt-0.5 leading-[1.5]">
             Transfer this account to another team member. You will lose owner access.
           </p>
@@ -942,7 +942,7 @@ const TransferOwnershipSection: React.FC<{
             <>
               <div>
                 <label className="label-caps text-tea-text-sec mb-1.5 block">
-                  New Owner
+                  New owner
                 </label>
                 <select
                   value={selectedMemberId}
@@ -1061,7 +1061,7 @@ const TransferOwnershipSection: React.FC<{
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-tea-error text-tea-bg text-xs font-semibold hover:bg-tea-error/90 transition-colors disabled:opacity-40"
             >
               {transferring ? <Loader2 size={11} className="animate-spin" /> : <AlertTriangle size={11} />}
-              Transfer Ownership
+              Transfer ownership
             </button>
           </div>
         </div>

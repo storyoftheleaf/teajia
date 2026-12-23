@@ -496,7 +496,7 @@ for (const [index, size] of SIZES.entries()) {
       await shop.page.goto('/admin/events/l5-card-test/card');
       await expect(shop.page.locator('.session-card')).toHaveCount(0);
       await shop.page.goto('/admin/activity?tab=waiting');
-      await expect(shop.page.getByText('Pending Orders', { exact: true })).toBeVisible({ timeout: 20_000 });
+      await expect(shop.page.getByText('Pending orders', { exact: true })).toBeVisible({ timeout: 20_000 });
       await expect(shop.page.getByRole('region', { name: 'Tea credit' })).toHaveCount(0);
       await shop.context.close();
     });

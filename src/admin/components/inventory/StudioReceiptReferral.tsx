@@ -1,4 +1,5 @@
 import '../../../styles/manage-rooms.css';
+import { stampMoment } from '../../../lib/serverStamp';
 import React, { useRef } from 'react';
 import { Button } from '../../../components/shared/Button';
 import { api } from '../../../lib/api';
@@ -68,8 +69,8 @@ export function StudioReferralReview({ shipment, line, referral, canResolve, bus
         ? <a href={sourceUrl} target="_blank" rel="noreferrer" className="underline">{referral.source_reference}</a>
         : referral.source_reference}</dd></div>
       <div><dt className="text-tea-text-dim">Observed quantity</dt><dd>{referral.observed_quantity == null ? 'Unknown' : `${n(referral.observed_quantity)} ${u(line.unit)}`}</dd></div>
-      <div><dt className="text-tea-text-dim">Reported by</dt><dd>{referral.recorded_by_name} · <time dateTime={referral.recorded_at}>{new Date(referral.recorded_at).toLocaleString()}</time></dd></div>
-      {referral.resolved_at && <div><dt className="text-tea-text-dim">Resolution</dt><dd className="[overflow-wrap:anywhere]">{referral.resolution}</dd><dd>{referral.resolved_by_name} · <time dateTime={referral.resolved_at}>{new Date(referral.resolved_at).toLocaleString()}</time></dd></div>}
+      <div><dt className="text-tea-text-dim">Reported by</dt><dd>{referral.recorded_by_name} · <time dateTime={referral.recorded_at}>{stampMoment(referral.recorded_at)}</time></dd></div>
+      {referral.resolved_at && <div><dt className="text-tea-text-dim">Resolution</dt><dd className="[overflow-wrap:anywhere]">{referral.resolution}</dd><dd>{referral.resolved_by_name} · <time dateTime={referral.resolved_at}>{stampMoment(referral.resolved_at)}</time></dd></div>}
     </dl>
     {canResolve && !referral.resolved_at && <form className="logistics-form" onSubmit={event => {
       event.preventDefault();

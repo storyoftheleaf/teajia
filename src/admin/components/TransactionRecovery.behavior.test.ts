@@ -49,7 +49,7 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
       await expect.poll(() => call('requests')).toEqual(['A', 'B']);
       await call('rejectOrder', 1);
       await page.getByRole('button', { name: 'Retry loading items' }).waitFor();
-      expect(await page.getByRole('button', { name: 'Save Changes' }).isDisabled()).toBe(true);
+      expect(await page.getByRole('button', { name: 'Save changes' }).isDisabled()).toBe(true);
       await page.screenshot({ path: `test-results/order-load-failed-${size}.png`, animations: 'disabled' });
       await page.getByRole('button', { name: 'Retry loading items' }).click();
       await expect.poll(() => call('requests')).toEqual(['A', 'B', 'B']);
@@ -61,7 +61,7 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
       await expect.poll(() => call('requests')).toEqual(['A', 'B', 'B', 'A', 'B']);
       await call('resolveOrder', 4, rows('B'));
       await call('resolveOrder', 3, rows('A'));
-      await page.getByRole('button', { name: 'Save Changes' }).click();
+      await page.getByRole('button', { name: 'Save changes' }).click();
       await expect.poll(() => call('orderWrites')).toHaveLength(1);
       expect(await call('orderWrites')).toEqual([{ id: 'B', body: expect.objectContaining({ lineItems: [expect.objectContaining({ product_id: 'B-tea' })] }) }]);
     });
@@ -96,7 +96,7 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
       await call('setMode', 'order');
       await call('setMode', 'receipt');
       await page.getByRole('alert').getByText(/not been confirmed/).waitFor();
-      await page.getByRole('button', { name: 'Retry Receive' }).click();
+      await page.getByRole('button', { name: 'Retry receive' }).click();
       await page.getByText('Arrived 5 g', { exact: true }).waitFor();
       await page.getByText('Coming 15 g', { exact: true }).waitFor();
       const calls = await call('receiveCalls') as Array<{ key: string; quantity: number }>;
@@ -112,7 +112,7 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
       await call('failNextReceiveResponse');
       await page.getByRole('button', { name: 'Receive' }).click();
       await page.getByRole('alert').getByText(/Could not confirm whether stock was received/).waitFor();
-      await page.getByRole('button', { name: 'Retry Receive' }).click();
+      await page.getByRole('button', { name: 'Retry receive' }).click();
       await page.getByText('Arrived 20 g', { exact: true }).waitFor();
       await page.getByText('Coming 0 g', { exact: true }).waitFor();
       const calls = await call('receiveCalls') as Array<{ key: string; quantity: number }>;
@@ -214,12 +214,12 @@ for (const [size, viewport] of Object.entries({ desktop: { width: 1440, height: 
       await call('setAccount', 'account-b');
       await page.getByText('account-b tea').waitFor();
       await call('setAccount', 'account-a');
-      await page.getByRole('button', { name: 'Retry Receive' }).waitFor();
+      await page.getByRole('button', { name: 'Retry receive' }).waitFor();
       await call('resolveReceive', 0);
       await expect.poll(() => call('receivedFor', 'account-a')).toBe(20);
       const pending = JSON.parse(await call('pendingFor', 'account-a') as string);
       expect(pending.confirmed).toBe(false);
-      expect(await page.getByRole('button', { name: 'Retry Receive' }).isEnabled()).toBe(true);
+      expect(await page.getByRole('button', { name: 'Retry receive' }).isEnabled()).toBe(true);
     });
 
     it('retries an unchanged partner listing value after a failed save', async () => {

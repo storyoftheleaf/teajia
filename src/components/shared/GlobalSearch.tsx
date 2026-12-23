@@ -30,6 +30,7 @@ interface SearchResult {
   title: string;
   subtitle: string;
   category?: string;
+  teaware?: boolean;
   image?: string;
   action: () => void;
 }
@@ -283,6 +284,7 @@ export const GlobalSearch: React.FC<GlobalSearchProps> = ({ isOpen, onClose }) =
         // The name is already the title: a variant that only repeats it is left out.
         subtitle: [item.variant !== item.name ? item.variant : '', item.type, item.origin].filter(Boolean).join(' · '),
         category: item.category === 'ware' ? 'Teaware' : item.type,
+        teaware: item.category === 'ware',
         image: item.image,
         // Plain navigation to the real product page (cold load, no modal).
         action: () => navigateAndClose(buildPublicProductHref({ id: item.id, slug: item.slug })),
@@ -386,7 +388,10 @@ export const GlobalSearch: React.FC<GlobalSearchProps> = ({ isOpen, onClose }) =
     const stories = results.filter(r => r.type === 'story' || r.type === 'article');
     const events = results.filter(r => r.type === 'event');
 
-    if (products.length > 0) groups.push({ label: 'Products', items: products });
+    const teaware = products.filter(r => r.teaware);
+    const teas = products.filter(r => !r.teaware);
+    if (teas.length > 0) groups.push({ label: 'Teas', items: teas });
+    if (teaware.length > 0) groups.push({ label: 'Teaware', items: teaware });
     if (dbArticles.length > 0) groups.push({ label: 'Articles', items: dbArticles });
     if (events.length > 0) groups.push({ label: 'Tables', items: events });
     const of = (type: SearchResult['type']) => results.filter(r => r.type === type);

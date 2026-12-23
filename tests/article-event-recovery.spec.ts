@@ -192,7 +192,7 @@ test('switching events through admin search saves only the selected event briefi
   await expect(page.getByRole('heading', { name: 'Briefing Event B', exact: true })).toBeVisible();
   await page.getByRole('tab', { name: 'Briefing', exact: true }).click();
   await expect(page.locator('textarea')).toHaveValue('Briefing exclusively for B');
-  await page.getByRole('button', { name: 'Save Briefing Cards', exact: true }).click();
+  await page.getByRole('button', { name: 'Save briefing cards', exact: true }).click();
   await page.screenshot({ path: testInfo.outputPath('event-b-briefing-saved.png'), animations: 'disabled' });
   await expect.poll(() => saves).toEqual([{
     path: '/api/admin/events/event-b', cards: [{ text: 'Briefing exclusively for B', order: 0 }],

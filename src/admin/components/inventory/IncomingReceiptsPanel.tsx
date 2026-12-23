@@ -196,7 +196,7 @@ export function IncomingReceiptsPanel({ onClose, receiptId, backLabel = 'Back to
     </div>
     <div className="max-w-3xl mx-auto p-4 space-y-3">
       {error && <div role="alert" className="border border-tea-border bg-tea-elevated rounded-md px-3 py-2 text-ui-12 text-tea-text">{error} {pendingReceive && !pendingReceive.confirmed
-        ? <button disabled={Boolean(working)} onClick={() => void receive(pendingReceive.lineId, pendingReceive.quantity)} className="ml-2 min-h-tap underline text-tea-text-sec hover:text-tea-text disabled:opacity-50">Retry Receive</button>
+        ? <button disabled={Boolean(working)} onClick={() => void receive(pendingReceive.lineId, pendingReceive.quantity)} className="ml-2 min-h-tap underline text-tea-text-sec hover:text-tea-text disabled:opacity-50">Retry receive</button>
         : <button onClick={() => void load()} className="ml-2 min-h-tap underline text-tea-text-sec hover:text-tea-text">Try again</button>}</div>}
       {loading && <div className="py-16 flex justify-center"><Loader2 className="animate-spin text-tea-gold"/></div>}
       {!loading && visibleReceipts.length === 0 && <div className="py-16 text-center"><PackageCheck className="mx-auto text-tea-text-sec mb-3"/><p className="font-display text-ui-17 text-tea-text">{receiptId ? 'Receipt not found' : 'Nothing on the way'}</p></div>}

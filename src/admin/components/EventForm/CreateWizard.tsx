@@ -148,7 +148,7 @@ const CreateWizard: React.FC<CreateWizardProps> = ({ onClose, onSuccess }) => {
 
             {/* Identity: Title always visible */}
             <section className="space-y-5 pb-8">
-              <h3 className="label-caps text-tea-text-sec">Event Details</h3>
+              <h3 className="label-caps text-tea-text-sec">Event details</h3>
               <Field label="Title" required>
                 <input
                   ref={titleRef}
@@ -356,7 +356,7 @@ const CreateWizard: React.FC<CreateWizardProps> = ({ onClose, onSuccess }) => {
                   className={`transition-transform duration-200 ${detailsOpen ? 'rotate-180' : ''}`}
                 />
                 <span className="label-caps">
-                  Add Details
+                  Add details
                 </span>
               </button>
             </div>
@@ -366,7 +366,7 @@ const CreateWizard: React.FC<CreateWizardProps> = ({ onClose, onSuccess }) => {
 
                 {/* Subtitle + Description */}
                 <section className="space-y-5 pb-8">
-                  <h3 className="label-caps text-tea-text-sec">Event Details</h3>
+                  <h3 className="label-caps text-tea-text-sec">Event details</h3>
                   <Field label="Subtitle">
                     <input
                       type="text"
@@ -498,8 +498,8 @@ const CreateWizard: React.FC<CreateWizardProps> = ({ onClose, onSuccess }) => {
                       onChange={e => setFormat(e.target.value as EventFormat)}
                       className={selectClass}
                     >
-                      <option value="private_tasting">Private Tasting</option>
-                      <option value="public_tasting">Public Tasting</option>
+                      <option value="private_tasting">Private tasting</option>
+                      <option value="public_tasting">Public tasting</option>
                       <option value="workshop">Workshop</option>
                       <option value="pop_up">Pop-up</option>
                       <option value="wholesale_showing">Wholesale Showing</option>
@@ -585,7 +585,7 @@ const CreateWizard: React.FC<CreateWizardProps> = ({ onClose, onSuccess }) => {
           className="btn-primary tap-target"
         >
           {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
-          Create Event
+          Create event
         </button>
       </div>
     </form>
@@ -602,7 +602,7 @@ const CreateWizard: React.FC<CreateWizardProps> = ({ onClose, onSuccess }) => {
           >
             <X size={16} />
           </button>
-          <h3 className="h3 text-tea-text">Manage Venues</h3>
+          <h3 className="h3 text-tea-text">Manage venues</h3>
         </div>
         <div className="flex-1 overflow-y-auto">
           <VenueManager />

@@ -35,7 +35,7 @@ export function TastingEventsList() {
   return (
     <div className="h-full flex flex-col overflow-hidden">
       <header className="px-6 py-4 border-b border-tea-border flex items-center justify-between">
-        <h1 className="font-display font-normal text-ui-20 text-tea-text">Tasting events</h1>
+        <h1 className="h2">Tasting events</h1>
         <button
           type="button"
           onClick={() => navigate('/admin/tasting-events/new')}

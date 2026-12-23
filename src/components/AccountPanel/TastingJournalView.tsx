@@ -1,5 +1,6 @@
 
 import React, { useMemo, useState, useEffect, useRef, useCallback } from 'react';
+import { stampMoment } from '../../lib/serverStamp';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Pencil } from 'lucide-react';
 import { WhatThereIs, tableDoors } from '../teaTable/WhatThereIs';
@@ -243,7 +244,7 @@ const EntryDetail: React.FC<{
                   onClick={() => openTasting(t)}
                   className="inline-flex h-11 w-11 shrink-0 items-center justify-center text-tea-text-sec hover:text-tea-text"
                   title="Edit tasting"
-                  aria-label={`Edit tasting from ${new Date(t.createdAt).toLocaleString()}`}
+                  aria-label={`Edit tasting from ${stampMoment(t.createdAt)}`}
                 >
                   <Pencil size={16} aria-hidden="true" />
                 </button>
@@ -339,7 +340,7 @@ export const TastingJournalView: React.FC<TastingJournalViewProps> = ({ onBack, 
         {/* Header */}
         <div className="flex items-end justify-between mb-5 gap-3">
           <div className="min-w-0">
-            <h3 className="h3">Tasting Journal</h3>
+            <h3 className="h3">Tasting journal</h3>
             <p className="text-ui-12 text-tea-text-dim mt-0.5">
               {entries.length} {entries.length === 1 ? 'tea' : 'teas'} kept
             </p>

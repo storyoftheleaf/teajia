@@ -81,7 +81,7 @@ test('host finishes a closed session and can retry a lost completion response', 
 test('viewer does not see the host action', async ({ page }) => {
   const writes = await install(page, false);
   await page.goto('/admin/events/ordinary-fixture');
-  await expect(page.getByText('Access Restricted', { exact: true })).toBeVisible();
+  await expect(page.getByText('Access restricted', { exact: true })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Finish session', exact: true })).toHaveCount(0);
   expect(writes).toEqual([]);
 });

@@ -4,6 +4,7 @@ import { usePublicProducts } from '../../hooks/usePublicProducts';
 import { buildGeneratedTeaReferenceCatalogue, buildTeaReferenceCatalogue } from './catalogue';
 import type { WebsiteReceivingPublicTransport } from '../receiving/previewImporter';
 import { TEA_REFERENCE_PREVIEW_ENABLED } from './previewMode';
+import { useWisdomData } from './wisdomData';
 
 export {
   ACTIVE_TEA_REFERENCE_ROUTE_PATHS,
@@ -44,21 +45,24 @@ export function useTeaReferenceCatalogue(enabled = true) {
   });
   const productsQuery = usePublicProducts(enabled);
   const products = productsQuery.data ?? [];
+  // The generated pages arrive after the first draw; built before that, the
+  // catalogue is empty and stays empty (Wisdom's Tea Types, 2026-12-23).
+  const wisdomReady = useWisdomData();
   const catalogue = useMemo(
     () => {
       if (!enabled || !productsQuery.data) return null;
       if (TEA_REFERENCE_PREVIEW_ENABLED && previewQuery.data) {
         return buildTeaReferenceCatalogue(previewQuery.data.publicPreview, products);
       }
-      return TEA_REFERENCE_PREVIEW_ENABLED ? null : buildGeneratedTeaReferenceCatalogue(products);
+      return TEA_REFERENCE_PREVIEW_ENABLED || !wisdomReady ? null : buildGeneratedTeaReferenceCatalogue(products);
     },
-    [enabled, previewQuery.data, productsQuery.data, products],
+    [enabled, previewQuery.data, productsQuery.data, products, wisdomReady],
   );
 
   return {
     catalogue,
     products,
-    isLoading: productsQuery.isPending || (TEA_REFERENCE_PREVIEW_ENABLED && previewQuery.isPending),
+    isLoading: productsQuery.isPending || (!TEA_REFERENCE_PREVIEW_ENABLED && !wisdomReady) || (TEA_REFERENCE_PREVIEW_ENABLED && previewQuery.isPending),
     isError: productsQuery.isError || (TEA_REFERENCE_PREVIEW_ENABLED && previewQuery.isError),
   };
 }

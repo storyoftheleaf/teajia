@@ -1,8 +1,9 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
+import { PageBack } from '../components/shared/PageBack';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  ArrowLeft, Leaf, MessageCircle, Phone, Star,
+  Leaf, MessageCircle, Phone, Star,
   ShoppingCart, Edit3, Check, ExternalLink,
   Heart, ThumbsUp, Minus, ThumbsDown,
 } from 'lucide-react';
@@ -267,14 +268,7 @@ const SamplePage: React.FC = () => {
       <div className="max-w-2xl mx-auto px-4 md:px-6 pt-6 pb-nav-gap">
         {/* Back + admin edit toggle */}
         <div className="flex items-center justify-between mb-8">
-          <button
-            onClick={() => navigate(-1)}
-            className="inline-flex min-h-tap items-center gap-1.5 text-tea-text-sec hover:text-tea-text transition-colors"
-            aria-label="Back"
-          >
-            <ArrowLeft size={14} />
-            <span className="text-ui-12">Back</span>
-          </button>
+          <PageBack fallback="/account/samples" />
           {isAdmin && (
             <button
               onClick={() => editing ? handleSaveEdit() : setEditing(true)}

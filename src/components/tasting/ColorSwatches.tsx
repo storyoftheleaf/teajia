@@ -159,7 +159,7 @@ const ColorSwatchesInner: React.FC<ColorSwatchesProps> = ({ flow, compact = fals
           className="text-ui-11 uppercase tracking-[0.15em] text-tea-text-dim font-medium"
           style={{ fontFamily: 'var(--font-display)' }}
         >
-          Liquor Color
+          Liquor color
         </div>
         {colorCount > 0 && (
           <button

@@ -123,7 +123,7 @@ export function InventoryConfirmations({
               <div className="p-4 rounded-full border border-tea-accent-sub text-tea-gold bg-tea-gold/10">
                 {isResetting ? <Loader2 className="animate-spin" size={32} /> : <AlertOctagon size={32} />}
               </div>
-              <h3 id="database-wipe-title" className="text-xl font-serif text-tea-text">Danger Zone</h3>
+              <h3 id="database-wipe-title" className="text-xl font-serif text-tea-text">Danger zone</h3>
               <p className="text-tea-text-sec text-sm">
                 Confirm full database wipe? This is irreversible.
               </p>

@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef, useCallback } from 'react';
+import { stampDay } from '../../lib/serverStamp';
 import { mediaUrl } from '../../lib/mediaUrl';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -747,7 +748,7 @@ export const SourcesView = () => {
         return (
           <td className="px-4 py-2 align-middle overflow-hidden">
             <span className="text-ui-12 text-tea-text-sec tabular-nums">
-              {source.createdAt ? new Date(source.createdAt).toLocaleDateString() : '—'}
+              {source.createdAt ? stampDay(source.createdAt) : '—'}
             </span>
           </td>
         );
@@ -1164,7 +1165,7 @@ export const SourcesView = () => {
               >
                 {() => (
                   <>
-                    <div className="px-3 pb-1.5 text-ui-9 text-tea-text-sec/60 uppercase tracking-[0.2em]">Visible Columns</div>
+                    <div className="px-3 pb-1.5 text-ui-9 text-tea-text-sec/60 uppercase tracking-[0.2em]">Visible columns</div>
                     {SOURCE_COLUMN_DEFS.map(col => (
                       <label key={col.key} className={`flex items-center gap-2 px-3 py-1.5 text-xs hover:bg-tea-bg transition-colors cursor-pointer ${'alwaysVisible' in col && col.alwaysVisible ? 'opacity-50 cursor-not-allowed' : ''}`}>
                         <input
@@ -1826,7 +1827,7 @@ export const SourcesView = () => {
                                 )}
 
                                 <div className="text-ui-10 text-tea-text-dim mt-1.5">
-                                  {new Date(tx.createdAt).toLocaleDateString()}
+                                  {stampDay(tx.createdAt)}
                                 </div>
                               </div>
                             );
@@ -1870,7 +1871,7 @@ export const SourcesView = () => {
                             )}
                             {vendorDetails.businessCardUrl && (
                               <div className="flex-1">
-                                <div className="text-ui-9 text-tea-text-sec/50 uppercase tracking-wider mb-1">Business Card</div>
+                                <div className="text-ui-9 text-tea-text-sec/50 uppercase tracking-wider mb-1">Business card</div>
                                 <img src={mediaUrl(vendorDetails.businessCardUrl)} alt="Business card" className="w-full h-24 rounded-xl object-cover border border-tea-border" loading="lazy" />
                               </div>
                             )}
@@ -2099,7 +2100,7 @@ export const SourcesView = () => {
                     {/* Summary stats */}
                     <div className="grid grid-cols-3 gap-3 mb-3">
                       <div>
-                        <div className="text-ui-9 text-tea-text-sec/50 uppercase tracking-wider">Total Spend</div>
+                        <div className="text-ui-9 text-tea-text-sec/50 uppercase tracking-wider">Total spend</div>
                         <div className="text-sm text-tea-text tabular-nums font-medium">
                           {fmtPrice(totalSpend, primaryCurrency)}
                         </div>
@@ -2111,7 +2112,7 @@ export const SourcesView = () => {
                         </div>
                       </div>
                       <div>
-                        <div className="text-ui-9 text-tea-text-sec/50 uppercase tracking-wider">Total Stock</div>
+                        <div className="text-ui-9 text-tea-text-sec/50 uppercase tracking-wider">Total stock</div>
                         <div className="text-sm text-tea-text tabular-nums font-medium">
                           {totalGrams > 0 ? `${totalGrams.toLocaleString()}g` : '—'}
                         </div>
@@ -2138,7 +2139,7 @@ export const SourcesView = () => {
                     {/* Best value */}
                     {valueRanked.length > 0 && (
                       <div>
-                        <div className="text-ui-9 text-tea-text-sec/50 uppercase tracking-wider mb-1.5">Best Value</div>
+                        <div className="text-ui-9 text-tea-text-sec/50 uppercase tracking-wider mb-1.5">Best value</div>
                         {valueRanked.slice(0, 3).map((p) => (
                           <div key={p.id} className="flex items-center justify-between text-ui-11 py-0.5">
                             <button
@@ -2301,7 +2302,7 @@ export const SourcesView = () => {
                                 ) : evt.label}
                               </div>
                               <div className="flex items-center gap-2 text-ui-9 text-tea-text-dim mt-0.5">
-                                {evt.date && <span>{new Date(evt.date).toLocaleDateString()}</span>}
+                                {evt.date && <span>{stampDay(evt.date)}</span>}
                                 {evt.detail && <span>{evt.detail}</span>}
                               </div>
                             </div>

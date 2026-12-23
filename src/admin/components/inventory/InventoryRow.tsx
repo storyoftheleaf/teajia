@@ -1,4 +1,5 @@
 import '../../../styles/manage-rooms.css';
+import { stampDay } from '../../../lib/serverStamp';
 import { mediaUrl } from '../../../lib/mediaUrl';
 import { ThumbImage } from '../../../components/shared/ThumbImage';
 import { NotesWaitingMark } from '../../../components/tea/TeaNotes';
@@ -482,7 +483,7 @@ function InventoryRowBase(props: InventoryRowProps) {
                   onProductUpdate(product.id, 'stockVerifiedAt', null);
                 }
               }}
-              title={isVerified ? `Verified ${new Date(product.stockVerifiedAt!).toLocaleDateString()}` : 'Mark as verified'}
+              title={isVerified ? `Verified ${stampDay(product.stockVerifiedAt)}` : 'Mark as verified'}
               aria-label={isVerified ? `Clear verification for ${product.productName}` : `Mark ${product.productName} as verified`}
               className="group/verified"
             >

@@ -51,7 +51,7 @@ export const CompareView: React.FC<CompareViewProps> = ({ items, onClose }) => {
       },
     },
     {
-      label: 'Tasting Notes',
+      label: 'Tasting notes',
       render: (item) =>
         item.tags && item.tags.length > 0 ? (
           <div className="flex flex-wrap gap-1">
@@ -104,7 +104,7 @@ export const CompareView: React.FC<CompareViewProps> = ({ items, onClose }) => {
                 onClick={clearCompare}
                 className="text-xs uppercase tracking-wider text-tea-text-sec hover:text-tea-gold transition-colors"
               >
-                Clear All
+                Clear all
               </button>
               <button
                 onClick={onClose}

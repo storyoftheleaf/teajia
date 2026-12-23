@@ -220,7 +220,7 @@ export const SampleOrderModal: React.FC<SampleOrderModalProps> = ({
             {/* Header */}
             <div className="flex items-center justify-between px-5 pt-5 pb-4 border-b border-tea-border">
               <h2 className="text-base text-tea-text" style={{ fontFamily: 'var(--font-display)' }}>
-                Order This Tea
+                Order this tea
               </h2>
               <button
                 onClick={onClose}
@@ -293,7 +293,7 @@ export const SampleOrderModal: React.FC<SampleOrderModalProps> = ({
                   {/* Contact fields */}
                   <div className="space-y-2">
                     <p className="text-ui-10 uppercase tracking-[0.2em] text-tea-text-sec" style={{ fontFamily: 'var(--font-display)' }}>
-                      Your Details
+                      Your details
                     </p>
                     <input
                       type="text"
@@ -338,7 +338,7 @@ export const SampleOrderModal: React.FC<SampleOrderModalProps> = ({
                       ) : (
                         <>
                           <ShoppingCart size={14} />
-                          Send Request
+                          Send request
                         </>
                       )}
                     </button>

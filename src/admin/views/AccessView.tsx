@@ -560,7 +560,7 @@ export const AccessView: React.FC = () => {
               onClick={() => setAdding(true)}
               className="btn-primary"
             >
-              Add Member
+              Add member
             </button>
           ) : (
             <div className="space-y-3 bg-tea-surface border border-tea-border rounded-xl p-5">

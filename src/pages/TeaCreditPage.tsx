@@ -1,11 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { PageBack } from '../components/shared/PageBack';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from 'react-router-dom';
 import { ApiError, hasToken } from '../lib/api';
-import { Icons } from '../components/Icons';
 import { Button } from '../components/shared/Button';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
-import { historyIndex } from '../admin/components/adminHistory';
 import { formatCredit, hostCreditApi, type CreditLineStatus, type HostCreditBalanceView, type HostCreditLine, type OwnCreditOrder, type OwnSpendRequest } from '../lib/hostCreditApi';
 import { hostCreditOpen } from '../lib/hostCredit';
 import { fewHostsOpen } from '../lib/fewHosts';
@@ -160,15 +159,14 @@ export default function TeaCreditPage() {
   if (!open || !authed) return null;
   if (closed) return <SiteNotFound />;
 
-  const back = () => (historyIndex() > 0 ? navigate(-1) : navigate('/account'));
   const showShop = new Set((data?.balances ?? []).map(balance => balance.account_id)).size > 1;
 
   return (
-    <div className="max-w-2xl mx-auto px-4 sm:px-6 pt-8 pb-nav-gap-lg">
-      <Button variant="quiet" size="sm" onClick={back} icon={<Icons.Back className="w-4 h-4" />} className="mb-6">Back</Button>
+    <div className="max-w-2xl mx-auto px-4 sm:px-6 pt-6 pb-nav-gap-lg">
+      <PageBack className="mb-4" />
 
       <header className="mb-6">
-        <h1 className={`${TYPOGRAPHY_CLASSES.h2} text-tea-text mb-2`}>Tea credit</h1>
+        <h1 className={`${TYPOGRAPHY_CLASSES.h1} text-tea-text mb-2`}>Tea credit</h1>
         <p className="text-ui-14 leading-relaxed text-tea-text-sec">
           When a guest orders tea from a table you hosted, a share comes back to you as credit. It is for tea from the shop, kept for as long as you like.
         </p>

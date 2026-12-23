@@ -288,7 +288,7 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({ attendee, onRefresh 
                 className="text-xs text-tea-text-sec hover:text-tea-text px-3 py-1.5 rounded border border-tea-border hover:border-tea-border transition-colors disabled:opacity-50 flex items-center gap-1.5"
               >
                 {loading === 'deny' ? <Loader2 size={11} className="animate-spin" /> : null}
-                Confirm Deny
+                Confirm deny
               </button>
             </div>
           </motion.div>

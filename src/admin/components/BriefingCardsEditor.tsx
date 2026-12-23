@@ -75,7 +75,7 @@ export const BriefingCardsEditor: React.FC<BriefingCardsEditorProps> = ({
       <div className="flex items-center justify-between">
         <div>
           <h3 className="text-ui-11 uppercase tracking-[0.18em] text-tea-text-sec font-medium">
-            Guest Briefing
+            Guest briefing
           </h3>
           <p className="text-ui-11 text-tea-text-dim mt-0.5">
             Cards shown to guests after approval.

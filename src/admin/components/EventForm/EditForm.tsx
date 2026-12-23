@@ -611,7 +611,7 @@ const EditForm: React.FC<EditFormProps> = ({ initialData, onClose, onSuccess }) 
           className="btn-primary tap-target"
         >
           {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
-          Update Event
+          Update event
         </button>
       </div>
     </form>
@@ -628,7 +628,7 @@ const EditForm: React.FC<EditFormProps> = ({ initialData, onClose, onSuccess }) 
           >
             <X size={16} />
           </button>
-          <h3 className="h3 text-tea-text">Manage Venues</h3>
+          <h3 className="h3 text-tea-text">Manage venues</h3>
         </div>
         <div className="flex-1 overflow-y-auto">
           <VenueManager />

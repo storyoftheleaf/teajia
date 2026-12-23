@@ -138,7 +138,7 @@ export const PageHead: React.FC<{
   <header>
     <div className="flex items-baseline gap-2.5">
       <span className={`${LABEL} whitespace-nowrap`}>
-        {kind === 'Holding' ? 'Reference section' : kind}
+        {kind === 'Holding' ? 'The Wisdom Base' : kind}
       </span>
     </div>
     {/* min-w-0 and break-words together: a flex item's default min-width is its
@@ -152,7 +152,7 @@ export const PageHead: React.FC<{
       <p className={`${NAME_CLASS} text-tea-text-sec mt-1.5 min-w-0 break-words`}>{chineseName}</p>
     )}
     {aka && <p className={`${CELL_CLASS} text-tea-text-dim mt-2 min-w-0 break-words`}>{aka}</p>}
-    {note && <p className={`${FACT} ${MEASURE} ${AXIS_INDENT} mt-4 min-w-0 break-words`}>{note}</p>}
+    {note && <p className={`${FACT} ${MEASURE} mt-4 min-w-0 break-words`}>{note}</p>}
   </header>
 );
 

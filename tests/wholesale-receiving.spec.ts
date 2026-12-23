@@ -55,7 +55,7 @@ test('Stock and Sell operators complete separate actions on the same incoming wh
   const stock = await stockContext.newPage();
   const stockWrites = await signIn(stock, 'stock', shipment);
   await stock.goto('/admin/activity?tab=orders');
-  await expect(stock.getByText('Access Restricted')).toBeVisible();
+  await expect(stock.getByText('Access restricted')).toBeVisible();
   if (testInfo.project.use.isMobile) {
     await stock.goto(listPath);
   } else {

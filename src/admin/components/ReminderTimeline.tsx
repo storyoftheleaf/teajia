@@ -94,7 +94,7 @@ export const ReminderTimeline: React.FC<ReminderTimelineProps> = ({ event }) => 
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h3 className="text-ui-11 uppercase tracking-[0.18em] text-tea-text-sec font-medium">
-          Reminder Timeline
+          Reminder timeline
         </h3>
         <button
           type="button"
@@ -104,7 +104,7 @@ export const ReminderTimeline: React.FC<ReminderTimelineProps> = ({ event }) => 
           }`}
         >
           {copiedAll ? <Check size={11} /> : <Copy size={11} />}
-          Copy All
+          Copy all
         </button>
       </div>
 

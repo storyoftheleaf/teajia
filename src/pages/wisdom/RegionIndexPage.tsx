@@ -78,7 +78,7 @@ const REGION_INDEX_PAGE = import.meta.env.MODE === 'tea-reference-preview' ? PRE
 const SPLIT_ABOVE = 40;
 
 /** Three words, so it stays inside the micro-caps rule the group heads enforce. */
-const NO_PROVINCE = 'Province not recorded';
+const NO_PROVINCE = 'Elsewhere';
 
 const matchKey = (value: string) => value.normalize('NFKD').toLowerCase();
 
@@ -159,7 +159,10 @@ const RegionIndexPage: React.FC = () => {
           group.rows.length > SPLIT_ABOVE
             ? {
                 ...group,
-                parts: groupBy(group.rows, region => region.province || NO_PROVINCE, [group.label]).sort(bySize),
+                // The places held without a province close the country, whatever their number.
+                parts: groupBy(group.rows, region => region.province || NO_PROVINCE, [group.label]).sort(
+                  (left, right) => Number(left.label === NO_PROVINCE) - Number(right.label === NO_PROVINCE) || bySize(left, right),
+                ),
               }
             : group,
         ),

@@ -384,7 +384,7 @@ const VenueCard: React.FC<VenueCardProps> = ({ venue, onRefresh }) => {
                 </Field>
               </div>
               <div>
-                <label className="label-caps text-tea-text-sec block mb-1">Venue Photos</label>
+                <label className="label-caps text-tea-text-sec block mb-1">Venue photos</label>
                 <p className="text-ui-10 text-tea-text-dim mb-2">First photo is the hero. Add more to show the vibe from past events.</p>
                 <PhotoStrip photos={photos} onAdd={handleUpload} onRemove={handleRemovePhoto} uploading={uploading} />
               </div>
@@ -497,7 +497,7 @@ const VenueCard: React.FC<VenueCardProps> = ({ venue, onRefresh }) => {
           <div className="p-4 border-t border-tea-border space-y-2">
             <div className="flex items-center gap-2">
               <Calendar size={12} className="text-tea-text-dim" />
-              <p className="label-caps text-tea-text-dim">Events Hosted Here</p>
+              <p className="label-caps text-tea-text-dim">Events hosted here</p>
             </div>
             {loadingEvents ? (
               <Loader2 size={14} className="animate-spin text-tea-text-dim" />
@@ -590,7 +590,7 @@ const NewVenueForm: React.FC<NewVenueFormProps> = ({ onSaved, onCancel }) => {
 
   return (
     <div className="border border-tea-border rounded-md p-4 space-y-4">
-      <p className="label-caps text-tea-text-sec">New Venue</p>
+      <p className="label-caps text-tea-text-sec">New venue</p>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Field label="Venue Name *">
           <input type="text" value={name} onChange={e => setName(e.target.value)} className={inputClass} placeholder="Studio Flat" autoFocus />
@@ -611,7 +611,7 @@ const NewVenueForm: React.FC<NewVenueFormProps> = ({ onSaved, onCancel }) => {
         </button>
         <button type="button" onClick={handleSave} disabled={saving} className="btn-primary">
           {saving ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
-          Create Venue
+          Create venue
         </button>
       </div>
     </div>
@@ -642,7 +642,7 @@ export const VenueManager: React.FC = () => {
     <div className="max-w-2xl mx-auto px-4 py-8 pb-nav-gap space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-lg font-serif text-tea-text">Venues</h1>
+          <h1 className="h2">Venues</h1>
           <p className="text-xs text-tea-text-sec mt-0.5">Tea houses and spaces available for events</p>
         </div>
         {!adding && (

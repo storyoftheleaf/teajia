@@ -63,7 +63,7 @@ test('a partial invoice receipt survives a failed attempt, lost response and rel
   await expect(page.getByRole('heading', { name: 'Receipt details' })).toBeVisible({ timeout: 25_000 });
   await page.getByLabel('Quantity received for ' + tea).fill('30');
   await page.getByRole('button', { name: 'Receive', exact: true }).click();
-  const retry = page.getByRole('button', { name: 'Retry Receive', exact: true });
+  const retry = page.getByRole('button', { name: 'Retry receive', exact: true });
   await expect(retry).toBeVisible();
   expect(await movements()).toEqual([]);
 
@@ -138,7 +138,7 @@ test('a shared phone preserves an interrupted receipt only for the Stock operato
   };
   const settings = await context.newPage();
   try {
-    const retry = page.getByRole('button', { name: 'Retry Receive', exact: true });
+    const retry = page.getByRole('button', { name: 'Retry receive', exact: true });
     await enter('sandbox');
     const quantity = page.getByLabel('Quantity received for ' + tea);
     await quantity.fill('30.125');

@@ -32,5 +32,5 @@ test('Catalog-only staff cannot open saved purchases', async ({ page }) => {
   await expect(page.getByText('No orders yet. Tap Order on a tea.').filter({ visible: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'View saved purchases' })).toHaveCount(0);
   await page.goto(savedPurchases);
-  await expect(page.getByText('Access Restricted', { exact: true })).toBeVisible();
+  await expect(page.getByText('Access restricted', { exact: true })).toBeVisible();
 });

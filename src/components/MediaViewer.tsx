@@ -416,7 +416,7 @@ const AudioLayout: React.FC<{ story: Story; isMobile: boolean; onBack: () => voi
             {/* Controls & Info - Right Side */}
             <div className="flex flex-col flex-1 max-w-lg">
                <div className="flex flex-col mb-10">
-                    <span className="text-xs tracking-[0.3em] uppercase text-tea-text/50 mb-4 border-l-2 border-tea-gold pl-3">Now Playing</span>
+                    <span className="text-xs tracking-[0.3em] uppercase text-tea-text/50 mb-4 border-l-2 border-tea-gold pl-3">Now playing</span>
                     <h2 className="text-5xl xl:text-6xl font-serif text-tea-text mb-4 leading-[1.1] tracking-tight">{story.title}</h2>
                     <p className="text-2xl font-serif italic text-tea-text/60 font-normal">{story.subtitle}</p>
                </div>

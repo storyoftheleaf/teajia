@@ -1,4 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query';
+import { stampDay } from '../../lib/serverStamp';
 import { applySupplierRenameLocally } from '../../components/shared/supplierRenameCaches';
 import React, { useState, useMemo, useEffect } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
@@ -499,7 +500,7 @@ const CustomerModal = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs text-tea-text-sec mb-1 uppercase tracking-wider">Preferred Currency</label>
+                  <label className="block text-xs text-tea-text-sec mb-1 uppercase tracking-wider">Preferred currency</label>
                   <select
                     value={form.preferred_currency}
                     onChange={e => setForm(prev => ({ ...prev, preferred_currency: e.target.value }))}
@@ -725,7 +726,7 @@ export const CustomerDetail = ({
             </button>
             <div className="bg-tea-surface border border-tea-border rounded-xl p-4 text-center">
               <div className="font-mono tabular-nums text-ui-15 text-tea-gold leading-tight">{formatUSD(customer.totalSpentUSD)}</div>
-              <div className="text-ui-10 text-tea-text-sec uppercase tracking-wider mt-1">Total Spent</div>
+              <div className="text-ui-10 text-tea-text-sec uppercase tracking-wider mt-1">Total spent</div>
             </div>
             {(customer.eventCount || 0) > 0 && (
               <div className="bg-tea-surface border border-tea-border rounded-xl p-4 text-center">
@@ -738,9 +739,9 @@ export const CustomerDetail = ({
                 {relativeTime(customer.lastOrderDate)}
               </div>
               {customer.lastOrderDate && (
-                <div className="font-mono tabular-nums text-ui-10 text-tea-text-dim mt-0.5">{new Date(customer.lastOrderDate).toLocaleDateString()}</div>
+                <div className="font-mono tabular-nums text-ui-10 text-tea-text-dim mt-0.5">{stampDay(customer.lastOrderDate)}</div>
               )}
-              <div className="text-ui-10 text-tea-text-sec uppercase tracking-wider mt-1">Last Order</div>
+              <div className="text-ui-10 text-tea-text-sec uppercase tracking-wider mt-1">Last order</div>
             </div>
           </div>
 
@@ -777,7 +778,7 @@ export const CustomerDetail = ({
                             </div>
                             <div className="bg-tea-bg rounded-xl p-3 text-center">
                               <div className="text-sm font-serif text-tea-gold">{formatUSD(totalValue)}</div>
-                              <div className="text-ui-9 uppercase tracking-[0.15em] text-tea-text-sec mt-0.5">Total Value</div>
+                              <div className="text-ui-9 uppercase tracking-[0.15em] text-tea-text-sec mt-0.5">Total value</div>
                             </div>
                             <div className="bg-tea-bg rounded-xl p-3 text-center">
                               <div className="text-sm font-serif text-tea-text">{avgCostPerGram != null ? `$${avgCostPerGram.toFixed(3)}/g` : '—'}</div>
@@ -974,7 +975,7 @@ export const CustomerDetail = ({
                           {evt.title}
                         </button>
                         <div className="text-xs text-tea-text-sec flex items-center gap-2 mt-0.5">
-                          {evt.event_date && <span>{new Date(evt.event_date).toLocaleDateString()}</span>}
+                          {evt.event_date && <span>{stampDay(evt.event_date)}</span>}
                           {evt.location_name && <span>· {evt.location_name}</span>}
                         </div>
                       </div>
@@ -1028,7 +1029,7 @@ export const CustomerDetail = ({
                         {(journey.totalTeas ?? 0) > 0 && (
                           <div className="bg-tea-accent-sub/30 rounded px-2.5 py-1.5">
                             <p className="text-lg font-mono text-tea-gold">{journey.totalTeas}</p>
-                            <p className="text-ui-10 font-sans text-tea-text-dim uppercase">Teas Tasted</p>
+                            <p className="text-ui-10 font-sans text-tea-text-dim uppercase">Teas tasted</p>
                           </div>
                         )}
                         {(journey.milestones?.length ?? 0) > 0 && (
@@ -1089,7 +1090,7 @@ export const CustomerDetail = ({
                     {/* Member since */}
                     {journey.memberSince && (
                       <p className="text-ui-10 font-sans text-tea-text-dim">
-                        Member since {new Date(journey.memberSince).toLocaleDateString()}
+                        Member since {stampDay(journey.memberSince)}
                       </p>
                     )}
                   </>
@@ -1175,7 +1176,7 @@ export const CustomerDetail = ({
                                 {evt.title}
                               </div>
                               <div className="text-xs text-tea-text-dim">
-                                {evt.event_date ? new Date(evt.event_date).toLocaleDateString() : ''} · Tasting details in event record
+                                {evt.event_date ? stampDay(evt.event_date) : ''} · Tasting details in event record
                               </div>
                             </button>
                           </div>
@@ -1240,7 +1241,7 @@ export const CustomerDetail = ({
               onClick={() => setShowOrders(!showOrders)}
               className="w-full flex justify-between items-center"
             >
-              <h4 className="text-xs uppercase tracking-[0.2em] text-tea-text-sec">Order History</h4>
+              <h4 className="text-xs uppercase tracking-[0.2em] text-tea-text-sec">Order history</h4>
               {showOrders ? <ChevronUp size={14} className="text-tea-text-sec" /> : <ChevronDown size={14} className="text-tea-text-sec" />}
             </button>
 
@@ -1263,7 +1264,7 @@ export const CustomerDetail = ({
                           {order.invoice_number}
                           <ExternalLink size={10} className="opacity-0 group-hover:opacity-100 transition-opacity" />
                         </span>
-                        <span className="text-tea-text-sec text-xs ml-2">{new Date(order.created_at).toLocaleDateString()}</span>
+                        <span className="text-tea-text-sec text-xs ml-2">{stampDay(order.created_at)}</span>
                       </div>
                       <StatusPill
                         variant={
@@ -1314,7 +1315,7 @@ export const CustomerDetail = ({
                 <p className="text-sm text-tea-text font-mono">{customer.userId}</p>
                 {customer.userLinkedAt && (
                   <p className="text-ui-10 text-tea-text-sec mt-0.5">
-                    Linked {new Date(customer.userLinkedAt).toLocaleDateString()}
+                    Linked {stampDay(customer.userLinkedAt)}
                   </p>
                 )}
               </div>
@@ -1372,7 +1373,7 @@ export const CustomerDetail = ({
           <div className="text-ui-11 text-tea-text-dim space-y-1 pt-2 border-t border-tea-border">
             <p>Type: <span className="text-tea-text-sec">{customer.type || 'customer'}</span></p>
             {customer.source && <p>Source: <span className="text-tea-text-sec">{customer.source}</span></p>}
-            <p>Added: <span className="text-tea-text-sec font-mono tabular-nums">{new Date(customer.createdAt).toLocaleDateString()}</span></p>
+            <p>Added: <span className="text-tea-text-sec font-mono tabular-nums">{stampDay(customer.createdAt)}</span></p>
             <p>Currency: <span className="text-tea-text-sec font-mono">{customer.preferredCurrency}</span></p>
           </div>
         </div>
@@ -1703,7 +1704,7 @@ export const CustomersView = () => {
         return (
           <td key="added" className="px-4 align-middle overflow-hidden">
             <span className="text-xs text-tea-text-sec font-sans tabular-nums">
-              {customer.createdAt ? new Date(customer.createdAt).toLocaleDateString() : '—'}
+              {customer.createdAt ? stampDay(customer.createdAt) : '—'}
             </span>
           </td>
         );
@@ -1744,7 +1745,7 @@ export const CustomersView = () => {
 
       {/* --- STICKY HEADER (filter + actions only; parent PeopleView owns the page title) --- */}
       <div className="sticky top-0 z-sticky bg-tea-bg/90 backdrop-blur-md border-b border-tea-border flex-shrink-0">
-        <div className="px-3 md:px-6 lg:px-10 max-w-7xl mx-auto flex items-center gap-3 md:gap-4 py-3">
+        <div className="px-3 md:px-6 lg:px-10 max-w-7xl mx-auto flex flex-wrap md:flex-nowrap items-center gap-x-3 gap-y-2 md:gap-4 py-3">
           <div className="flex items-center gap-2 shrink-0 md:hidden">
             <Users size={16} className="text-tea-gold" />
             <span className="text-tea-text-sec text-xs">
@@ -1752,8 +1753,8 @@ export const CustomersView = () => {
             </span>
           </div>
 
-          {/* Tag filter pills: multi-select, scrollable on mobile */}
-          <div className="flex items-center gap-1 overflow-x-auto hide-scrollbar md:ml-2">
+          {/* Tag filter pills: multi-select. On a phone they take a line of their own under the count and search. */}
+          <div className="order-last flex w-full min-w-0 flex-wrap items-center gap-1 md:order-none md:ml-2 md:w-auto">
             {/* Customer / Supplier segment */}
             <button onClick={() => setTypeFilter('all')} className={typeFilter === 'all' ? 'pill-active' : 'pill'}>
               All
@@ -1769,7 +1770,7 @@ export const CustomersView = () => {
                 </button>
               );
             })}
-            <span className="w-px h-4 bg-tea-border flex-shrink-0" />
+            {customers.some(c => c.relationshipKinds?.length) && <span className="w-px h-4 bg-tea-border flex-shrink-0" />}
             {CONTACT_RELATIONSHIP_ORDER.map(kind => {
               const count = customers.filter(c => c.relationshipKinds?.includes(kind)).length;
               if (count === 0) return null;
@@ -1784,7 +1785,7 @@ export const CustomersView = () => {
                 </button>
               );
             })}
-            <span className="w-px h-4 bg-tea-border flex-shrink-0" />
+            {customers.some(c => c.tags.length) && <span className="w-px h-4 bg-tea-border flex-shrink-0" />}
             {TAG_OPTIONS.map(tag => {
               const count = customers.filter(c => c.tags.includes(tag)).length;
               if (count === 0) return null;
@@ -1902,7 +1903,7 @@ export const CustomersView = () => {
               >
                 {() => (
                   <>
-                    <div className="px-3 pb-1.5 text-ui-9 text-tea-text-sec/60 uppercase tracking-[0.2em]">Visible Columns</div>
+                    <div className="px-3 pb-1.5 text-ui-9 text-tea-text-sec/60 uppercase tracking-[0.2em]">Visible columns</div>
                     {CUSTOMER_COLUMN_DEFS.map(col => (
                       <label
                         key={col.key}

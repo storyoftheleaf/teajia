@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { stampDay } from '../../lib/serverStamp';
 import { Command } from 'cmdk';
 import { useNavigate } from 'react-router-dom';
 import { Search, Leaf,  Settings, UserCheck, History, FolderOpen, Plus, Sparkles } from 'lucide-react';
@@ -185,7 +186,7 @@ export const CommandPalette = ({ onAddProduct, externalOpen, onOpenChange }: { o
                           <span className="text-xs font-mono text-tea-text-dim w-12 shrink-0">Event</span>
                           <span className="text-sm font-sans text-tea-text truncate">{e.title}</span>
                           <span className="text-xs font-sans text-tea-text-dim ml-auto">
-                            {e.event_date ? new Date(e.event_date).toLocaleDateString() : ''}
+                            {e.event_date ? stampDay(e.event_date) : ''}
                           </span>
                         </span>
                       </Command.Item>

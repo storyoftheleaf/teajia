@@ -42,8 +42,8 @@ const VIEWS: Array<{ id: View; label: string }> = [
   { id: 'alphabetical', label: 'A to Z' },
 ];
 
-/** Three words. A mark nobody is recorded as owning is a fact, not a blank. */
-const NO_PRODUCER = 'No producer recorded';
+/** The marks held without a maker: many are grades and tree words that never had one. */
+const NO_PRODUCER = 'Other marks';
 
 const anchorId = (label: string) =>
   `mark-${label.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
@@ -63,10 +63,9 @@ const byName = (left: Mark, right: Mark) => left.name.localeCompare(right.name);
 const MarkRows: React.FC<{ rows: Mark[] }> = ({ rows }) => (
   <IndexList>
     {rows.map(mark => {
-      // The producer column is a real relation, so it is a real link. A mark
-      // whose producer the base does not hold says so: an empty cell reads as
-      // a rendering fault, and the entry page has always said "Not recorded"
-      // in the same position.
+      // The producer is a real relation, so it is a real link. What the base
+      // does not hold is left out of the row, never written as a gap: the group
+      // heading already says when no producer is known.
       const producer = findProducerById(mark.producerId);
       return (
         <HoldingRow
@@ -75,8 +74,8 @@ const MarkRows: React.FC<{ rows: Mark[] }> = ({ rows }) => (
           name={mark.name}
           chineseName={mark.chineseName}
           cells={[
-            mark.era || { absent: 'Not dated' },
-            producer ? { text: producer.name, to: `/wisdom/producer/${producer.id}` } : { absent: 'Not recorded' },
+            mark.era,
+            producer ? { text: producer.name, to: `/wisdom/producer/${producer.id}` } : undefined,
           ]}
         />
       );

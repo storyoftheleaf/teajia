@@ -59,14 +59,14 @@ test('the session editor offers published readings, saves one, reloads it, and c
   await expect(reading.locator('option')).toHaveText(['None', 'Before a white tea', 'Water and waiting']);
   await page.screenshot({ path: testInfo.outputPath('event-reading-editor.png'), animations: 'disabled', scale: 'css' });
   await reading.selectOption('published-1');
-  await page.getByRole('button', { name: 'Update Event' }).click();
+  await page.getByRole('button', { name: 'Update event' }).click();
   await expect.poll(() => writes.at(-1)?.reading_article_id).toBe('published-1');
 
   await page.reload();
   await page.getByRole('button', { name: 'Edit', exact: true }).click();
   await expect(page.getByLabel('A reading for guests')).toHaveValue('published-1');
   await page.getByLabel('A reading for guests').selectOption('');
-  await page.getByRole('button', { name: 'Update Event' }).click();
+  await page.getByRole('button', { name: 'Update event' }).click();
   await expect.poll(() => writes.at(-1)?.reading_article_id).toBeNull();
 });
 

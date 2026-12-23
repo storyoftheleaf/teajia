@@ -306,7 +306,7 @@ for (const size of SIZES) {
       const owner = await page.context().newPage();
       await asOwner(owner);
       await owner.goto(`${OFF_URL}/admin/activity?tab=waiting`);
-      await expect(owner.getByText('Pending Orders', { exact: true })).toBeVisible();
+      await expect(owner.getByText('Pending orders', { exact: true })).toBeVisible();
       await expect(owner.getByRole('region', { name: 'Tea credit' })).toHaveCount(0);
       await assertNoOverflow(owner);
     });

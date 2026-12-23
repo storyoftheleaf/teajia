@@ -51,7 +51,7 @@ export class ErrorBoundary extends Component<Props, State> {
               onClick={this.handleReset}
               className="btn-primary"
             >
-              Try Again
+              Try again
             </button>
           </div>
         </div>

@@ -9,6 +9,7 @@
  * monochrome printer at a supplier's office.
  */
 import React from 'react';
+import { stampDay } from '../../lib/serverStamp';
 import { Page, Text, View, Document, StyleSheet, Font } from '@react-pdf/renderer';
 import { CartItem, ExchangeRate, Currency } from '../types';
 import { isoCurrencyCode, rateToUsd } from '../../lib/currency';
@@ -151,7 +152,7 @@ export const PurchaseOrderPdfDocument: React.FC<PurchaseOrderPdfProps> = ({
           <View style={styles.poDetails}>
             <Text style={{ fontWeight: 'bold' }}>PURCHASE ORDER</Text>
             <Text>{poNumber}</Text>
-            <Text>{new Date().toLocaleDateString()}</Text>
+            <Text>{stampDay(new Date())}</Text>
           </View>
         </View>
 

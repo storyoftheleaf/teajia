@@ -330,7 +330,7 @@ export const CsvImportModal = ({ isOpen, onClose, onComplete }: { isOpen: boolea
         <div className="px-5 pt-5 pb-3 border-b border-tea-border flex items-start justify-between gap-3">
           <div className="flex-1 min-w-0">
             <p className="label-caps text-tea-text-dim mb-1">Step {stepNumber} of 3 · {stepLabel}</p>
-            <h3 className="h3 text-tea-text">Import Stock</h3>
+            <h3 className="h3 text-tea-text">Import stock</h3>
             <p className="text-ui-13 text-tea-text-sec mt-1">
               {stage === 'upload' && 'Select your CSV file.'}
               {stage === 'staging' && 'Review data before importing.'}
@@ -449,7 +449,7 @@ export const CsvImportModal = ({ isOpen, onClose, onComplete }: { isOpen: boolea
                           <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
                             <label>Purpose<select aria-label={`Purpose for ${row.productName || row.givenName || `row ${idx + 1}`}`} value={row.purpose} onChange={e => updateRow(row.id, { purpose: e.target.value as StagingRow['purpose'], isPersonal: e.target.value === 'personal' })} className="block mt-1 bg-tea-surface border border-tea-border rounded-md px-2 py-1"><option value="working">Working</option><option value="sample">Sample</option><option value="personal">Personal</option></select></label>
                             <div>
-                              <dt className="label-caps text-tea-text-dim">Product Name</dt>
+                              <dt className="label-caps text-tea-text-dim">Product name</dt>
                               <dd><input aria-label={`Product name row ${idx + 1}`} value={row.productName} onChange={e => updateRow(row.id, { productName: e.target.value })} className="w-full mt-1 bg-tea-surface border border-tea-border rounded-md px-2 py-1 text-tea-text" /></dd>
                             </div>
                             <div>
@@ -463,7 +463,7 @@ export const CsvImportModal = ({ isOpen, onClose, onComplete }: { isOpen: boolea
                               </div>
                             )}
                             <div>
-                              <dt className="label-caps text-tea-text-dim">Grams Purchased</dt>
+                              <dt className="label-caps text-tea-text-dim">Grams purchased</dt>
                               <dd className={`font-mono mt-0.5 ${isMissingOrUnknown(row.grams) ? 'text-tea-text-sec/50 italic' : 'text-tea-text'}`}>{row.grams || '—'}</dd>
                             </div>
                             <div>
@@ -516,8 +516,8 @@ export const CsvImportModal = ({ isOpen, onClose, onComplete }: { isOpen: boolea
                       <th className="p-3 border-b border-tea-border">State</th>
                       <th className="p-3 border-b border-tea-border">Purpose</th>
                       <th className="p-3 border-b border-tea-border">Type</th>
-                      <th className="p-3 border-b border-tea-border">Given Name</th>
-                      <th className="p-3 border-b border-tea-border">Product Name</th>
+                      <th className="p-3 border-b border-tea-border">Given name</th>
+                      <th className="p-3 border-b border-tea-border">Product name</th>
                       <th className="p-3 border-b border-tea-border">Year</th>
                       <th className="p-3 border-b border-tea-border bg-tea-bg/50">Grams</th>
                       <th className="p-3 border-b border-tea-border bg-tea-bg/50">Stock</th>

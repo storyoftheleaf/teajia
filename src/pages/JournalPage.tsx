@@ -62,7 +62,6 @@ export default function JournalPage() {
       )}
       <TastingJournal
         key={JSON.stringify([scopeKey, deepLink])}
-        onBack={() => navigate(-1)}
         onOrderTea={(teaId) => navigate(`/shop/product/${teaId}`)}
         initialProductId={deepLink.productId}
         initialEntryId={deepLink.entryId}

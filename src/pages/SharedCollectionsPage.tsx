@@ -1,8 +1,8 @@
 import { WhatThereIs, tableDoors } from '../components/teaTable/WhatThereIs';
+import { PageBack } from '../components/shared/PageBack';
 import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Icons } from '../components/Icons';
 import { BookOpen, X as XIcon } from 'lucide-react';
 import { api, ApiError } from '../lib/api';
 import { myCollectionsQuery, useCollectionOwner } from '../hooks/useMyCollections';
@@ -153,14 +153,8 @@ export function SharedCollectionsSection({ embedded = false }: { embedded?: bool
 export default function SharedCollectionsPage() {
   const navigate = useNavigate();
   return (
-    <div className="max-w-sm mx-auto pt-12 pb-nav-gap px-4">
-      <button
-        onClick={() => navigate(-1)}
-        className="flex items-center gap-2 text-tea-text-sec hover:text-tea-text transition-colors mb-8 tap-target"
-      >
-        <Icons.Back className="w-4 h-4" />
-        <span className="text-ui-12 uppercase tracking-[0.15em]">Back</span>
-      </button>
+    <div className="max-w-sm mx-auto pt-6 pb-nav-gap px-4">
+      <PageBack className="mb-4" />
       <SharedCollectionsSection />
     </div>
   );
