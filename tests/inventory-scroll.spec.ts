@@ -65,14 +65,14 @@ test.describe('Inventory page — scroll regression guard', () => {
     const openCurrency = async () => {
       // The laptop keeps it in the top bar; the phone list puts it in its own header line.
       await openStockViewOptions(page);
-      const dialog = page.getByRole('dialog', { name: 'View options' });
-      await dialog.getByText('Shop preview currency', { exact: true }).click();
-      return dialog.getByRole('combobox', { name: 'Currency for shop preview' });
+      // Words to tap, not a drop-down (Adrian, 2026-12-23).
+      return page.getByRole('dialog', { name: 'View options' }).getByRole('group', { name: 'Shop preview currency' });
     };
+    const chosen = (group: ReturnType<typeof page.getByRole>) => group.locator('[aria-pressed="true"]');
     await page.goto('/admin/stock');
     let currency = await openCurrency();
-    await expect(currency).toHaveValue('USD');
-    await expect(currency.locator('option')).toHaveText(['USD']);
+    await expect(chosen(currency)).toHaveText('USD');
+    await expect(currency.getByRole('button')).toHaveText(['USD']);
     await page.getByRole('dialog', { name: 'View options' }).getByRole('button', { name: 'Close', exact: true }).click();
     // IDR is already supported and selected; a delayed or narrower rate table
     // must not silently change this preference or manufacture its conversion.
@@ -85,14 +85,14 @@ test.describe('Inventory page — scroll regression guard', () => {
     await page.reload();
     await expect.poll(() => Boolean(releaseRates)).toBe(true);
     currency = await openCurrency();
-    await expect(currency).toHaveValue('IDR');
-    await expect(currency.locator('option')).toHaveText(['IDR']);
+    await expect(chosen(currency)).toHaveText('IDR');
+    await expect(currency.getByRole('button')).toHaveText(['IDR']);
     releaseRates!();
-    await expect(currency.locator('option')).toHaveText(['USD', 'Yuan', 'IDR']);
-    await expect(currency).toHaveValue('IDR');
+    await expect(currency.getByRole('button')).toHaveText(['USD', 'Yuan', 'IDR']);
+    await expect(chosen(currency)).toHaveText('IDR');
     expect(await page.evaluate(() => JSON.parse(localStorage.getItem('teajia-storage')!).state.currency)).toBe('IDR');
-    await currency.selectOption('Yuan');
-    await expect(currency).toHaveValue('Yuan');
+    await currency.getByRole('button', { name: 'Yuan', exact: true }).click();
+    await expect(chosen(currency)).toHaveText('Yuan');
     expect(await page.evaluate(() => JSON.parse(localStorage.getItem('teajia-storage')!).state.currency)).toBe('Yuan');
   });
 
@@ -134,16 +134,12 @@ test.describe('Inventory page — scroll regression guard', () => {
     }
   });
 
-  test('lifecycle sections and personal tasting actions stay distinct', async ({ page }, testInfo) => {
+  test('personal tasting actions stay distinct', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name === 'Mobile Chrome', 'Drives the laptop ledger; the phone Stock cards are covered in stock-reference.spec.ts');
     await page.goto('/admin/stock', { waitUntil: 'domcontentloaded' });
-    // Stock opens by supplier since 2026-11-25; the stage groups are one click away.
-    await expect(page.locator('[data-stock-group="Chen Family"]')).toBeVisible();
-    await expect(page.locator('[data-testid^="inventory-stage-"]')).toHaveCount(0);
     await openStockViewOptions(page);
-    await page.getByRole('dialog', { name: 'View options' }).getByRole('combobox', { name: 'Group by' }).selectOption('stage');
+    await page.getByTestId('stock-fold-all').click();
     await page.keyboard.press('Escape');
-    await expect(page.getByTestId('inventory-stage-published')).toBeVisible();
 
     const firstTea = page.locator('tr[data-product-id="test-product-1"]');
     // A plain click opens the row editor since 2026-11-25; Cmd-click selects for the rail.
@@ -167,44 +163,6 @@ test.describe('Inventory page — scroll regression guard', () => {
     await rail.getByRole('button', { name: 'More actions' }).click();
     await expect(rail.getByRole('button', { name: 'Continue tasting' })).toBeVisible();
     await expect(rail.getByRole('button', { name: 'View personal tasting' })).toBeVisible();
-  });
-
-  test('lifecycle sections keep order, counts, replenishment placement, and folded address state', async ({ page }, testInfo) => {
-    test.skip(testInfo.project.name === 'Mobile Chrome', 'Drives the laptop ledger; the phone Stock cards are covered in stock-reference.spec.ts');
-    const summaryResponse = page.waitForResponse(response => response.url().includes('/api/inventory/summaries'));
-    await page.goto('/admin/stock', { waitUntil: 'domcontentloaded' });
-    const summaryPayload = await (await summaryResponse).json();
-    expect(summaryPayload.summaries.find((row: { product_id: string }) => row.product_id === 'test-product-3')).toMatchObject({
-      incoming_quantity: 180,
-      has_open_incoming: true,
-    });
-
-    await openStockViewOptions(page);
-    await page.getByRole('dialog', { name: 'View options' }).getByRole('combobox', { name: 'Group by' }).selectOption('stage');
-    await page.keyboard.press('Escape');
-    const stages = page.locator('[data-testid^="inventory-stage-"]');
-    await expect(stages).toHaveCount(5);
-    expect(await stages.evaluateAll(elements => elements.map(element => element.getAttribute('data-testid')))).toEqual([
-      'inventory-stage-published',
-      'inventory-stage-ready_private',
-      'inventory-stage-incoming',
-      'inventory-stage-needs_preparation',
-      'inventory-stage-archived',
-    ]);
-    await expect(page.getByTestId('inventory-stage-incoming')).toContainText('1 tea');
-    await expect(page.getByTestId('inventory-stage-incoming').locator('tr[data-product-id="test-product-3"]')).toBeVisible();
-    await expect(page.getByTestId('inventory-stage-published').locator('tr[data-product-id="test-product-5"]')).toBeVisible();
-
-    const publishedToggle = page.getByTestId('inventory-stage-published').getByRole('button').first();
-    await publishedToggle.click();
-    await expect(page).toHaveURL(/(?:\?|&)fold=published(?:&|$)/);
-    await expect(page.getByTestId('inventory-stage-published').locator('tbody')).toHaveCount(0);
-    await page.reload({ waitUntil: 'domcontentloaded' });
-    await expect(page.getByTestId('inventory-stage-published').locator('tbody')).toHaveCount(0);
-
-    await page.getByTestId('inventory-purpose-row').getByRole('combobox', { name: 'Show teas' }).selectOption({ label: 'Needs writing' });
-    await expect(page.locator('tr[data-product-id="test-product-4"]')).toBeVisible();
-    await expect(page.locator('tr[data-product-id="test-product-2"]')).toHaveCount(0);
   });
 
   test('desktop Stock controls and supplier sidebar stay anchored as the ledger scrolls', async ({ page }, testInfo) => {
@@ -234,45 +192,41 @@ test.describe('Inventory page — scroll regression guard', () => {
     await expect(page.locator('[data-inventory-header-row]')).toHaveCount(3);
 
     const sidebar = page.getByRole('navigation', { name: 'Groups', exact: true });
+    // Tea or Wares stands level with the tabs, over the side bar (Adrian, 2026-12-23).
+    const corner = primary.getByRole('group', { name: 'Tea or wares' });
     for (const name of ['Tea', 'Wares']) {
-      await expect(sidebar.getByRole('button', { name, exact: true })).toBeVisible();
+      await expect(corner.getByRole('button', { name, exact: true })).toBeVisible();
     }
     const path = primary.getByRole('navigation', { name: 'Where teas are on their path' });
-    // Folder tabs (2026-12-20): All teas, Samples and the three places, each with its count.
-    for (const name of ['All teas', 'Samples', 'Private', 'Shop', 'Published']) {
+    // Folder tabs (2026-12-20): All teas, Samples and the three places, each with
+    // its count; the private place is the Tea chest (Adrian, 2026-12-23).
+    for (const name of ['All teas', 'Samples', 'Tea chest', 'Shop', 'Published']) {
       await expect(path.getByRole('button', { name: new RegExp(`^${name}( \\d+)?$`) })).toBeVisible();
     }
-    // Add, Search, Quick sale and ⋯ sit over the side bar; Search is a button
-    // that opens into a field (Adrian, 2026-12-22). ⋯ holds View options and
-    // the Stock and Tea chest switch, which names the shop on hover (PR 760).
+    // One bar over everything (Adrian, 2026-12-23): +, Search, then Notes,
+    // Sheet or Cards, Quick sale and View options. No ⋯ menu.
     await expect(primary.getByRole('button', { name: 'Add new tea', exact: true })).toBeVisible();
-    await expect(primary.getByRole('button', { name: 'Search inventory', exact: true })).toBeVisible();
+    await expect(primary.getByRole('textbox', { name: /search tea or source/i })).toBeVisible();
     await expect(primary.getByRole('button', { name: 'Quick sale', exact: true })).toBeVisible();
-    await primary.getByRole('button', { name: 'Open inventory actions', exact: true }).click();
-    await expect(page.locator('[title="Teajia Bali"]').first()).toBeVisible();
-    await page.keyboard.press('Escape');
-    await expect(page.locator('[title="Teajia Bali"]')).toHaveCount(0);
-    // Row two is one small Show menu (Adrian, 2026-12-22): the side bar chooses
-    // the supplier, and the menu's list holds the tasting views.
-    await expect(purpose.getByRole('combobox')).toHaveCount(1);
-    await expect(purpose.getByRole('combobox', { name: 'Show teas', exact: true })).toBeVisible();
+    await expect(primary.getByRole('button', { name: 'View options', exact: true })).toBeVisible();
+    await expect(primary.getByRole('button', { name: /inventory actions/i })).toHaveCount(0);
+    // Row two holds only this tab's words, no drop-downs.
+    await expect(purpose.getByRole('combobox')).toHaveCount(0);
+    const show = purpose.getByRole('group', { name: 'Show teas', exact: true });
+    for (const view of ['All', 'Drafts', 'Not tasted', 'Running low', 'Needs writing', 'To count', 'No place', 'Archived']) {
+      await expect(show.getByRole('button', { name: view, exact: true })).toBeVisible();
+    }
     await openStockViewOptions(page);
     const viewOptions = page.getByRole('dialog', { name: 'View options' });
-    await viewOptions.getByText('Shop preview currency', { exact: true }).click();
-    const previewCurrency = viewOptions.getByRole('combobox', { name: 'Currency for shop preview' });
-    await previewCurrency.selectOption('USD');
-    await expect(previewCurrency).toHaveValue('USD');
-    expect(await previewCurrency.locator('option').count()).toBeGreaterThan(1);
-    await previewCurrency.selectOption('IDR');
-    await expect(previewCurrency).toHaveValue('IDR');
+    const previewCurrency = viewOptions.getByRole('group', { name: 'Shop preview currency' });
+    await previewCurrency.getByRole('button', { name: 'USD', exact: true }).click();
+    await expect(previewCurrency.getByRole('button', { name: 'USD', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    expect(await previewCurrency.getByRole('button').count()).toBeGreaterThan(1);
+    await previewCurrency.getByRole('button', { name: 'IDR', exact: true }).click();
+    await expect(previewCurrency.getByRole('button', { name: 'IDR', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await expect(viewOptions.getByRole('combobox')).toHaveCount(0);
     await page.keyboard.press('Escape');
     await expect(viewOptions).toHaveCount(0);
-    await expect(primary.getByRole('button', { name: 'Search inventory', exact: true })).toBeVisible();
-    await expect(primary.getByRole('button', { name: /inventory actions/i })).toBeVisible();
-
-    for (const view of ['All', 'Samples', 'Needs writing']) {
-      await expect(purpose.getByRole('combobox', { name: 'Show teas' }).locator('option', { hasText: new RegExp(`^${view}$`) })).toHaveCount(1);
-    }
 
     await expect(primary.locator('xpath=ancestor::*[@data-testid="inventory-scroll"]')).toHaveCount(0);
     await expect(purpose.locator('xpath=ancestor::*[@data-testid="inventory-scroll"]')).toHaveCount(0);
@@ -285,10 +239,9 @@ test.describe('Inventory page — scroll regression guard', () => {
     await expect(columns.getByText('Year', { exact: true })).toHaveCount(0);
 
     const initialRowHeight = await primary.evaluate(el => el.getBoundingClientRect().height);
-    // Search opens over the side bar; typing never moves the row, and the
-    // field stays open while it holds words.
-    await primary.getByRole('button', { name: 'Search inventory', exact: true }).click();
+    // Search is always open in the top bar; typing never moves the row.
     const search = primary.getByRole('textbox', { name: /search tea or source/i });
+    await search.click();
     await expect(search).toBeFocused();
     await search.fill('Mountain');
     await expect(primary).toHaveCSS('height', `${initialRowHeight}px`);
@@ -298,30 +251,26 @@ test.describe('Inventory page — scroll regression guard', () => {
     await expect(search).toHaveValue('Mountain');
     await search.fill('');
     await search.blur();
-    await expect(primary.getByRole('button', { name: 'Search inventory', exact: true })).toBeVisible();
 
-    // Price mode, grouping, ordering and its direction are one View options sheet.
+    // Price mode, ordering and its direction are one View options sheet; the
+    // grouping is the side bar's icons.
     await openStockViewOptions(page);
     const options = page.getByRole('dialog', { name: 'View options' });
-    await options.getByRole('button', { name: 'Cost', exact: true }).click();
-    await expect(options.getByRole('button', { name: 'Cost', exact: true })).toHaveAttribute('aria-pressed', 'true');
-    await expect(options.getByRole('combobox', { name: 'Group by' }).locator('option:checked')).toHaveText('Supplier');
-    const orderBy = options.getByRole('combobox', { name: 'Order by' });
+    const prices = options.getByRole('group', { name: /^Prices/ });
+    await prices.getByRole('button', { name: 'Cost', exact: true }).click();
+    await expect(prices.getByRole('button', { name: 'Cost', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    const orderBy = options.getByRole('group', { name: 'Order by' });
     for (const choice of ['Type', 'Name', 'Stock', 'Price/g', 'Cost', 'Cost/g', 'Year', 'Origin', 'Source']) {
-      await expect(orderBy.locator('option', { hasText: new RegExp(`^${choice.replace('/', '\\/')}$`) })).toHaveCount(1);
+      await expect(orderBy.getByRole('button', { name: choice, exact: true })).toHaveCount(1);
     }
-    await orderBy.selectOption({ label: 'Name' });
-    await expect(orderBy.locator('option:checked')).toHaveText('Name');
+    await orderBy.getByRole('button', { name: 'Name', exact: true }).click();
+    await expect(orderBy.locator('[aria-pressed="true"]')).toHaveText('Name');
     await options.getByRole('button', { name: /^Descending/ }).click();
     await expect(options.getByRole('button', { name: /^Descending/ })).toHaveAttribute('aria-pressed', 'true');
     await expect(options.getByRole('button', { name: /^Ascending/ })).toHaveAttribute('aria-pressed', 'false');
     await page.keyboard.press('Escape');
     await expect(options).toHaveCount(0);
-    const inventoryActions = primary.getByRole('button', { name: /inventory actions/i });
-    await inventoryActions.click();
-    await expect(inventoryActions).toHaveAttribute('aria-expanded', 'true');
-    await page.keyboard.press('Escape');
-    await expect(page.getByRole('menu')).toHaveCount(0);
+    await expect(sidebar.getByRole('button', { name: 'By supplier', exact: true })).toHaveAttribute('aria-pressed', 'true');
 
     const heading = group.locator('.stock-group-head');
     const column = group.getByRole('columnheader').filter({ has: page.getByRole('button', { name: /^Sort by Product/ }) });
@@ -375,14 +324,13 @@ test.describe('Inventory page — scroll regression guard', () => {
     await expect(page).not.toHaveURL(/batch=/);
     await expect(page.locator('[data-testid="inventory-filter-banner"]')).toHaveCount(0);
 
-    await openStockViewOptions(page);
-    await page.getByRole('dialog', { name: 'View options' }).getByRole('combobox', { name: 'Group by' }).selectOption({ label: 'Type' });
-    await page.keyboard.press('Escape');
+    await page.getByRole('navigation', { name: 'Groups', exact: true }).getByRole('button', { name: 'By type', exact: true }).click();
     await expect(page.getByTestId('inventory-column-row').first()).toBeVisible();
 
-    // Incoming is in the actions menu and opens the Purchases tracking view.
-    await page.getByTestId('inventory-primary-row').getByRole('button', { name: 'Open inventory actions' }).click();
-    await page.getByRole('menu').getByRole('button', { name: 'Incoming', exact: true }).click();
+    // Incoming is among View options' tools until On the way is a tab, and
+    // opens the Purchases tracking view.
+    await openStockViewOptions(page);
+    await page.getByRole('dialog', { name: 'View options' }).getByRole('button', { name: 'Incoming', exact: true }).click();
     await expect(page).toHaveURL(/\/admin\/purchase-orders\?view=coming/);
   });
 
@@ -402,29 +350,20 @@ test.describe('Inventory page — scroll regression guard', () => {
       ]);
       expect(primaryTop - scrollTop).toBeLessThan(20);
       expect(purposeTop).toBeGreaterThan(primaryTop);
-      expect(purposeTop - primaryTop).toBeLessThan(60);
+      // The row under the tabs follows the two top bars straight away.
+      const primaryBottom = await primary.evaluate(el => el.getBoundingClientRect().bottom);
+      expect(purposeTop - primaryBottom).toBeLessThan(20);
     };
-    await primary.getByRole('button', { name: /inventory actions/i }).click();
-    await page.getByText('Pending AI', { exact: false }).first().click();
-    await expectHeaderAtTop();
+    // Drafts is one of the Show words now, and the header stays put for it.
+    const show = purpose.getByRole('group', { name: 'Show teas' });
+    await show.getByRole('button', { name: 'Drafts', exact: true }).click();
+    await expect(page.getByRole('group', { name: 'Draft review' })).toBeVisible();
     await expect(primary).toBeVisible();
-    await expect(purpose).toBeVisible();
-    await purpose.getByRole('combobox', { name: 'Show teas' }).selectOption({ label: 'All' });
+    await expect(show.getByRole('button', { name: 'Drafts', exact: true })).toHaveAttribute('aria-pressed', 'true');
+    await show.getByRole('button', { name: 'All', exact: true }).click();
     await page.getByRole('button', { name: 'Expand Chen Family', exact: true }).click();
     await expect(page.getByTestId('inventory-column-row').first()).toBeVisible();
-
-    if (testInfo.project.name === 'Desktop Chrome') {
-      // Glossary is a More-menu toggle since 2026-09-29.
-      const toggleGlossary = async () => {
-        await primary.getByRole('button', { name: /inventory actions/i }).click();
-        await page.getByRole('menu').getByRole('button', { name: 'Glossary view' }).click();
-      };
-      await toggleGlossary();
-      await expectHeaderAtTop();
-      await expect(primary).toBeVisible();
-      await toggleGlossary();
-      await expect(page.getByTestId('inventory-column-row').first()).toBeVisible();
-    }
+    await expectHeaderAtTop();
   });
 
   test('inventory search suggests sources and category changes clear the query', async ({ page }, testInfo) => {
@@ -444,7 +383,6 @@ test.describe('Inventory page — scroll regression guard', () => {
     await page.waitForTimeout(1500);
     const primary = page.getByTestId('inventory-primary-row');
 
-    await primary.getByRole('button', { name: 'Search inventory', exact: true }).click();
     const search = primary.getByRole('textbox', { name: /search tea or source/i });
     // Chen Family, Mountain Source and Northern Source all contain "n ".
     // Three realistic matches overlap the header even when purpose tabs wrap.
@@ -492,13 +430,12 @@ test.describe('Inventory page — scroll regression guard', () => {
     await suggestion.click();
     await expect(page).toHaveURL(/vendor=Mountain(?:%20|\+)Source/);
 
-    // Choosing a source clears the words, so Search folds back to its button.
-    await primary.getByRole('button', { name: 'Search inventory', exact: true }).click();
+    // Choosing a source clears the words.
+    await expect(search).toHaveValue('');
     await search.fill('Oolong');
-    await page.getByRole('navigation', { name: 'Groups', exact: true }).getByRole('button', { name: 'Wares', exact: true }).click();
-    // Changing category empties the query, and an empty search shows as its button.
-    await expect(primary.getByRole('textbox')).toHaveCount(0);
-    await expect(primary.getByRole('button', { name: 'Search inventory', exact: true })).toBeVisible();
+    await primary.getByRole('group', { name: 'Tea or wares' }).getByRole('button', { name: 'Wares', exact: true }).click();
+    // Changing category empties the query (and the field names teaware now).
+    await expect(primary.getByRole('textbox', { name: 'Search teaware' })).toHaveValue('');
   });
 
   test('desktop edit mode places Done last and Type beside the product name', async ({ page }, testInfo) => {

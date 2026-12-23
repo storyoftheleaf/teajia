@@ -180,6 +180,8 @@ export const AccountSettingsView: React.FC<AccountSettingsViewProps> = ({ embedd
               { to: '/admin/platform', label: 'Platform', show: !!platformRole },
               // Adoption requests from other houses (a Network tab, platform staff only).
               { to: '/admin/network?tab=adoptions', label: 'Adoptions', show: !!platformRole },
+              // Stock's rare repairs, the database wipe among them (it left Stock's menu, Adrian 2026-12-23).
+              { to: '/admin/stock?tool=maintenance', label: 'Stock maintenance', show: true },
             ].filter(l => l.show).map(l => (
               <Link key={l.to} to={l.to} className="text-tea-text-sec hover:text-tea-text underline-offset-4 hover:underline">
                 {l.label}

@@ -40,6 +40,14 @@ const TASTING_LABELS: Record<string, string> = {
   Untasted: 'To taste', Tasted: 'Tasted', HasProductTasting: 'Has profile', NeedsProductTasting: 'Needs profile',
 };
 
+/** The laptop's Show words under the tabs (Adrian, 2026-12-23: "I really don't
+ *  like drop-downs"): only views that narrow the tab you are on. The phone keeps
+ *  its full list. */
+const SHOW_WORDS: readonly (readonly [string, string])[] = [
+  ['All', 'All'], ['Drafts', 'Drafts'], ['ToTaste', 'Not tasted'], ['LowStock', 'Running low'],
+  ['NeedsWriting', 'Needs writing'], ['Unverified', 'To count'], ['MissingLocation', 'No place'], ['Archived', 'Archived'],
+];
+
 /** Only built-in views duplicate the path buttons. Saved views can also carry columns, grouping and order. */
 const PLACE_VIEWS = new Set(['Working', 'ForSale', 'Personal']);
 
@@ -92,8 +100,18 @@ export function StockBrowseBar(props: Props) {
       {props.children}
     </ListControls>{note}</>;
   }
+  const current = props.views.find(view => view.value === props.view)?.filter ?? 'All';
+  const saved = props.views.filter(view => !view.value.startsWith('default-') && !view.value.startsWith('stock-'));
+  const word = (key: string, label: string, view: Choice & { filter: string }, on: boolean) => <Button key={key} variant="plain" type="button" className="stock-drafts-chip" aria-pressed={on}
+    onClick={() => props.onView(on && view.filter !== 'All' ? props.views[0].value : view.value)}>{label}</Button>;
+  const builtIn = SHOW_WORDS.flatMap(([filter, label]) => {
+    const view = props.views.find(choice => choice.filter === filter);
+    return view ? [word(filter, label, view, current === filter && !saved.some(choice => choice.value === props.view))] : [];
+  });
+  // Views Adrian saved himself keep their own word after the built-in ones.
+  const words = [...builtIn, ...saved.map(view => word(view.value, view.label, view, props.view === view.value))];
   return <><div className="stock-browse-bar stock-browse-show" data-testid="inventory-purpose-row" data-inventory-header-row>
-    {props.steps ?? <label className="stock-show"><span>Show</span><select aria-label="Show teas" value={props.view} onChange={event => props.onView(event.target.value)}>{viewOptions}</select></label>}
+    {props.steps ?? <div role="group" aria-label="Show teas" className="stock-show-words">{words}</div>}
     {props.children}
   </div>{note}</>;
 }

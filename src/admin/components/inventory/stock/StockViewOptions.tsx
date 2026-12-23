@@ -6,9 +6,8 @@ import { TYPOGRAPHY_CLASSES as T } from '../../../../designTokens';
 type Props = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  groupValue: string;
-  groupOptions: readonly { value: string; label: string }[];
-  onGroupChange: (value: string) => void;
+  /** The phone has no side bar, so its grouping stays here (the laptop's is the side bar's icons). */
+  group?: { value: string; options: readonly { value: string; label: string }[]; onChange: (value: string) => void };
   sortValue: string;
   sortDirection: 'asc' | 'desc';
   sortOptions: readonly (readonly [string, string])[];
@@ -26,7 +25,16 @@ type Props = {
   /** The laptop's view choices, folded here off the top row (Adrian, 2026-12-19). */
   fold?: { folded: boolean; onToggle: () => void };
   onEdit?: () => void;
+  /** The few tools that stay with Stock (Export, Incoming), at the foot. */
+  tools?: ReactNode;
 };
+
+/** One choice among several, as words to tap rather than a drop-down (Adrian, 2026-12-23). */
+function Words({ label, value, options, onChange }: { label: string; value: string; options: readonly (readonly [string, string])[]; onChange: (value: string) => void }) {
+  return <fieldset><legend className={T.label}>{label}</legend><div className="stock-show-words">
+    {options.map(([key, name]) => <button key={key} type="button" className="stock-drafts-chip" aria-pressed={value === key} onClick={() => onChange(key)}>{name}</button>)}
+  </div></fieldset>;
+}
 
 export function StockViewOptions(props: Props) {
   return <BottomSheet open={props.open} onOpenChange={props.onOpenChange} title="View options" description="Arrange the list. Your tea details stay the same.">
@@ -37,14 +45,13 @@ export function StockViewOptions(props: Props) {
       </div>}
       {props.onCount && <div className="border-t border-tea-border"><SheetRow label="Count" value="the teas in view" onSelect={props.onCount} /></div>}
       {props.filters}
-      <div className="grid grid-cols-2 gap-3">
-        <label className="min-w-0"><span className={T.label}>Group by</span><select aria-label="Group by" className="stock-view-select" value={props.groupValue} onChange={event => props.onGroupChange(event.target.value)}>{props.groupOptions.map(option => <option key={option.value} value={option.value}>{option.value === 'vendor' ? 'Supplier' : option.label}</option>)}</select></label>
-        <label className="min-w-0"><span className={T.label}>Order by</span><select aria-label="Order by" className="stock-view-select" value={props.sortValue} onChange={event => props.onSortChange(event.target.value)}>{props.sortOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
-      </div>
+      {props.group && <Words label="Group by" value={props.group.value} options={props.group.options.map(option => [option.value, option.label] as const)} onChange={props.group.onChange} />}
+      <Words label="Order by" value={props.sortValue} options={props.sortOptions} onChange={props.onSortChange} />
       <fieldset><legend className={T.label}>Direction</legend><div className="stock-view-segments">{(['asc', 'desc'] as const).map(value => <button key={value} type="button" aria-pressed={props.sortDirection === value} onClick={() => props.onSortDirectionChange(value)}>{value === 'asc' ? 'Ascending ↑' : 'Descending ↓'}</button>)}</div></fieldset>
       <fieldset><legend className={T.label}>Prices · USD</legend><div className="stock-view-segments">{(['retail', 'cost'] as const).map(value => <button key={value} type="button" aria-pressed={props.priceMode === value} onClick={() => props.onPriceModeChange(value)}>{value === 'retail' ? 'Retail' : 'Cost'}</button>)}</div></fieldset>
       {props.columns && <details className="stock-view-details"><summary>Table columns</summary><div className="grid grid-cols-2 gap-x-3 pt-2">{props.columns.map(column => <label key={column.key} className="flex min-h-tap items-center gap-2 text-ui-14"><input type="checkbox" className="accent-tea-gold" checked={column.checked} disabled={column.disabled} onChange={() => props.onColumnChange(column.key)} />{column.label}</label>)}</div></details>}
-      <details className="stock-view-details"><summary>Shop preview currency</summary><label className="block pt-2"><span className={T.label}>Currency for shop preview</span><select className="stock-view-select" value={props.previewCurrency.value} onChange={event => props.previewCurrency.onChange(event.target.value)}>{props.previewCurrency.options.map(value => <option key={value} value={value}>{value}</option>)}</select></label><p className="mt-2 text-ui-13 text-tea-text-sec">Stock prices are shown in USD.</p></details>
+      <Words label="Shop preview currency" value={props.previewCurrency.value} options={props.previewCurrency.options.map(value => [value, value] as const)} onChange={props.previewCurrency.onChange} />
+      {props.tools && <fieldset><legend className={T.label}>Tools</legend><div className="stock-show-words">{props.tools}</div></fieldset>}
     </div>
   </BottomSheet>;
 }

@@ -158,9 +158,7 @@ export function StockScreen({ version }: { version: 'now' | '1' | '2' }) {
       <StockViewOptions
         open={viewOpen}
         onOpenChange={setViewOpen}
-        groupValue={groupBy}
-        groupOptions={GROUPS}
-        onGroupChange={value => setGroupBy(value as PhoneGroupBy)}
+        group={{ value: groupBy, options: GROUPS, onChange: value => setGroupBy(value as PhoneGroupBy) }}
         sortValue={sortKey ?? 'productName'}
         sortDirection={sortDir}
         sortOptions={SORTS}

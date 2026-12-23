@@ -1,7 +1,7 @@
 import { useEffect, useRef, type MutableRefObject } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
-import { BottomSheet } from '../../../../components/shared/BottomSheet';
+import { BottomSheet, SheetOption } from '../../../../components/shared/BottomSheet';
 import { BringInSheet, usePendingCaptureAction, type BringInKind } from '../../../../components/curate/BringInSheet';
 import type { CaptureCardActions } from '../../../../components/curate/captureCardTypes';
 import { CurateRedesignProvider, NEW_CURATE } from '../../../../components/curate/curateRedesign';
@@ -20,8 +20,9 @@ import { refreshSamples } from '../sampleHoldings';
 
 /** Stock's +: Curate's own Bring in, opened over Stock (Adrian, 2026-12-23: a
  *  tea, a sample or a list comes in without leaving Stock). `?bring=1` is the
- *  question, `?bring=<record>` the form it opens; both are steps. */
-export default function StockBringIn() {
+ *  question, `?bring=<record>` the form it opens; both are steps. A stock sheet
+ *  (CSV with counts) opens Stock's own importer, which left Stock's menu for here. */
+export default function StockBringIn({ onStockSheet }: { onStockSheet?: () => void }) {
   const [bring, setBring] = useStepParam('bring');
   const accountId = useAppStore(state => state.activeAccountId);
   const userId = useAppStore(state => state.activeUserId);
@@ -50,6 +51,7 @@ export default function StockBringIn() {
     <BringInSheet open={bring === '1'} onOpenChange={open => { if (!open) setBring(null); }} onImport={lists.beginNewImport}
       onPickVendor={vendor => setLastVendor(vendor?.id ?? null, vendor?.name ?? null)} lastVendorName={lastVendorName ?? undefined}
       onNewTea={as => begin(as, 'tea')} onNewTeaware={as => begin(as, 'teaware')}>
+      {onStockSheet && <SheetOption label="A stock sheet" hint="A spreadsheet of teas you hold, with their counts (CSV)" onSelect={() => { setBring(null); onStockSheet(); }} />}
       <LibraryImportsSection embedded {...lists.section} fallbackFocusRef={{ current: null }} onOpen={(detail, trigger) => { setBring(null); lists.openSavedImport(detail, trigger); }} />
     </BringInSheet>
     <BottomSheet open={!!entryId} onOpenChange={open => { if (!open) setBring(null); }} title="Bring in" large full slim className="library-details-sheet">

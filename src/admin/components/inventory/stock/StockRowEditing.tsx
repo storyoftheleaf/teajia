@@ -38,7 +38,7 @@ export function StockGroupSwitch({ value, onChange, placement }: { value: string
 }
 
 const STOCK_PLACES = [
-  { value: 'private', label: 'Private' },
+  { value: 'private', label: 'Tea chest' }, // the private teas (Adrian, 2026-12-23)
   { value: 'shop', label: 'Shop' },
   { value: 'published', label: 'Published' },
 ] as const;

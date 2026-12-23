@@ -31,11 +31,11 @@ export function StockDraftsRow({ drafts, ready, triage, onTriage, onActivated }:
   </div>;
 }
 
-/** What stands at the end of Stock's filters: Notes, which opens Your words, and
- *  two lists: To write (only while a tea is on the writing list), whole wherever
- *  its teas stand, and Drafts. */
+/** Notes, which opens Your words, and To write (only while a tea is on the
+ *  writing list), whole wherever its teas stand. Drafts joins them where the
+ *  Show words do not already carry it. */
 export type StockListView = 'write' | 'drafts';
-export function StockListChips({ open, toWrite, drafts }: { open: StockListView | null; toWrite: number; drafts: number }) {
+export function StockListChips({ open, toWrite, drafts }: { open: StockListView | null; toWrite: number; drafts?: number }) {
   const [, setParams] = useSearchParams();
   const notes = useWaitingNoteCount();
   const chip = (view: StockListView, label: string, count: number) => <Button variant="plain" type="button" className="stock-drafts-chip" aria-pressed={open === view}
@@ -43,5 +43,5 @@ export function StockListChips({ open, toWrite, drafts }: { open: StockListView 
       const next = withParam(withParam(current, 'view', open === view ? null : view), 'triage', null);
       return view === 'drafts' ? next : withParam(next, 'place', null);
     })}>{label} <span>{count}</span></Button>;
-  return <><Link to="/admin/stock/words" className="stock-drafts-chip">Notes {notes > 0 && <span>{notes}</span>}</Link>{toWrite > 0 && chip('write', 'To write', toWrite)}{chip('drafts', 'Drafts', drafts)}</>;
+  return <><Link to="/admin/stock/words" className="stock-drafts-chip">Notes {notes > 0 && <span>{notes}</span>}</Link>{toWrite > 0 && chip('write', 'To write', toWrite)}{drafts !== undefined && chip('drafts', 'Drafts', drafts)}</>;
 }
