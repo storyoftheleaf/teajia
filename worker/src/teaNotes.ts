@@ -17,6 +17,10 @@ type Env = { DB: D1Database };
 /** The notes that count as his words on a tea: spoken or typed, not a tasting's copy or a supplier's line. */
 export const HIS_WORDS = "n.source_type IN ('voice', 'manual') AND COALESCE(n.deleted, 0) = 0";
 
+/** A note's tea: its Curate record as e, and the tea in Stock as p. */
+export const NOTE_TEA = `LEFT JOIN tea_compass_entries e ON e.id = n.compass_entry_id AND e.account_id = n.account_id AND e.deleted_at IS NULL
+    LEFT JOIN products p ON p.account_id = n.account_id AND p.id = COALESCE(e.draft_product_id, n.tea_key)`;
+
 export interface WaitingNote { note_id: string; words: string; how: 'voice' | 'typed'; left_at: string; audio_url: string | null; highlighted: string[] }
 export interface TeaWithNotes {
   /** The tea in Stock, or null while it is only a sample. */
@@ -31,9 +35,7 @@ export async function readWaitingTeaNotes(env: Env, accountId: string, userId: s
   const { results } = await env.DB.prepare(`SELECT n.id, n.text, n.source_type, n.created_at,
       p.id AS product_id, e.id AS entry_id, h.marks,
       COALESCE(NULLIF(p.given_name, ''), NULLIF(p.product_name, ''), NULLIF(e.name, ''), NULLIF(e.chinese_name, ''), 'Unnamed tea') AS name
-    FROM notes n
-    LEFT JOIN tea_compass_entries e ON e.id = n.compass_entry_id AND e.account_id = n.account_id AND e.deleted_at IS NULL
-    LEFT JOIN products p ON p.account_id = n.account_id AND p.id = COALESCE(e.draft_product_id, n.tea_key)
+    FROM notes n ${NOTE_TEA}
     LEFT JOIN word_highlights h ON h.account_id = n.account_id AND h.user_id = n.author_id AND h.piece_id = 'note:' || n.id
     WHERE n.account_id = ? AND n.author_id = ? AND n.used_at IS NULL AND COALESCE(n.practical, 0) = 0 AND ${HIS_WORDS}
       AND (e.id IS NOT NULL OR p.id IS NOT NULL)

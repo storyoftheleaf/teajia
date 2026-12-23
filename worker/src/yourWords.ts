@@ -1,7 +1,7 @@
 import { marksOn, parseMarks, type WordMark } from '../../src/lib/wordMarks';
 import type { TeaWords, WordPiece, WordsAnswer, WordsAsk } from '../../src/lib/yourWords';
 import { feedbackFromRow } from './familyFeedback';
-import { HIS_WORDS } from './teaNotes';
+import { HIS_WORDS, NOTE_TEA } from './teaNotes';
 
 // Everything one person has said or written about teas, in one place to read,
 // highlight and ask (Adrian, 2026-12-22: "so I can read them, highlight direct
@@ -20,6 +20,14 @@ const fromSomeoneElse = (note: any) => !!note && typeof note === 'object' && !!(
 /** A tasting without the notes that came from someone else. Their places stay, since a note without an id is known by its place. */
 function ownTasting(tasting: any) {
   return tasting && Array.isArray(tasting.notes) ? { ...tasting, notes: tasting.notes.map((note: unknown) => fromSomeoneElse(note) ? '' : note) } : tasting;
+}
+
+/** A tasting's personal note is every note joined, line by line: take the lines that are someone else's back out. */
+function ownJoined(joined: unknown, tastings: any[]) {
+  if (typeof joined !== 'string') return joined;
+  const theirs = tastings.flatMap(tasting => Array.isArray(tasting?.notes) ? tasting.notes : [])
+    .filter(fromSomeoneElse).map((note: any) => String(note.text ?? '').trim()).filter(Boolean);
+  return theirs.reduce((text, line) => `\n${text}\n`.split(`\n${line}\n`).join('\n').trim(), joined);
 }
 
 /** A piece and every place its words are kept. */
@@ -51,9 +59,7 @@ async function findWords(env: Env, accountId: string, userId: string) {
   const all = async (sql: string, ...binds: unknown[]) => (await env.DB.prepare(sql).bind(...binds).all<Row>()).results;
   const [notes, tastings, pages, saved] = await Promise.all([
     all(`SELECT n.id, n.text, n.source_type, n.created_at, n.used_at, n.practical, ${TEA_COLUMNS}
-      FROM notes n
-      LEFT JOIN tea_compass_entries e ON e.id = n.compass_entry_id AND e.account_id = n.account_id AND e.deleted_at IS NULL
-      LEFT JOIN products p ON p.account_id = n.account_id AND p.id = COALESCE(e.draft_product_id, n.tea_key)
+      FROM notes n ${NOTE_TEA}
       WHERE n.account_id = ? AND n.author_id = ? AND ${HIS_WORDS} AND TRIM(n.text) <> ''`, accountId, userId),
     // A tasting is kept under the person's email, or under their person id for a tea of their own.
     all(`SELECT j.id, j.product_id AS journal_tea, j.product_name AS journal_name, j.product_image, j.note, j.tasting, j.tastings, j.personal_note, j.created_at, ${TEA_COLUMNS}
@@ -74,7 +80,11 @@ async function findWords(env: Env, accountId: string, userId: string) {
   });
   for (const row of tastings) {
     const note = parse(row.note);
-    const own = { ...row, product_id: row.journal_tea, note: note?.tasting ? { ...note, tasting: ownTasting(parse(note.tasting)) } : note, tasting: ownTasting(parse(row.tasting)) };
+    const current = [parse(note?.tasting), parse(row.tasting)];
+    const own = {
+      ...row, product_id: row.journal_tea, tasting: ownTasting(current[1]), personal_note: ownJoined(row.personal_note, current),
+      note: note && { ...note, ...(note.tasting ? { tasting: ownTasting(current[0]) } : {}), ...(typeof note.personalNote === 'string' ? { personalNote: ownJoined(note.personalNote, current) } : {}) },
+    };
     const tea = teaOf({ ...row, image_url: row.image_url || row.product_image }, row.journal_name || undefined);
     for (const said of feedbackFromRow(own, new Map())) gather(teas, tea, {
       id: `tasting:${row.id}:${said.note_key}`, text: said.text.trim(), at: said.written_at, how: 'tasting', noteId: null, usedAt: null, onPage: false, practical: null,

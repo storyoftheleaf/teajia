@@ -24,7 +24,7 @@ async function shop() {
   run("INSERT INTO products (id, account_id, product_name, type, status) VALUES ('oolong', 'shop', 'Oolong', 'Oolong', 'Active')");
   const tasting = { notes: [{ id: 'n1', text: LONG, capturedAt: '2026-12-20T08:00:00Z' }, { id: 'n2', text: 'Words from a friend', sourceAuthor: 'Mei' }] };
   run('INSERT INTO customer_tasting_journal (id, account_id, user_id, product_id, product_name, note, tastings, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-    'j1', 'shop', email, 'shou', 'Shou', JSON.stringify({ tasting, personalNote: LONG }), JSON.stringify([{ createdAt: '2026-12-20T08:00:00Z', tasting }]), '2026-12-20 08:00:00');
+    'j1', 'shop', email, 'shou', 'Shou', JSON.stringify({ tasting, personalNote: `${LONG}\nWords from a friend` }), JSON.stringify([{ createdAt: '2026-12-20T08:00:00Z', tasting }]), '2026-12-20 08:00:00');
   const note = (id: string, tea: string, text: string, at: string, who = 'adrian') => run("INSERT INTO notes (id, account_id, tea_key, text, source_type, author_id, author_name, created_at) VALUES (?, 'shop', ?, ?, 'voice', ?, 'You', ?)", id, tea, text, who, at);
   note('good', 'oolong', 'It does taste very good.', '2026-12-15T10:00:00Z');
   note('ask', 'oolong', 'Give me all the numbers of the other cakes', '2026-12-14T10:00:00Z');

@@ -12,7 +12,7 @@ import { useStepParam } from '../../../hooks/useStepParam';
 import { syncNotes } from '../../../lib/notesSync';
 import { useAppStore } from '../../../lib/store';
 import { noteDay, showNotesPractical } from '../../../lib/teaNotes';
-import type { WordMark } from '../../../lib/wordMarks';
+import { marksOn, type WordMark } from '../../../lib/wordMarks';
 import { isUnused, type TeaWords, type WordPiece } from '../../../lib/yourWords';
 import { yourWordsApi } from '../../../lib/yourWordsApi';
 import { useAdminBack } from '../../hooks/useAdminBack';
@@ -72,7 +72,11 @@ export function YourWordsView() {
       showToast('That highlight did not save. Try again.', 'error');
       void queryClient.invalidateQueries({ queryKey });
     });
-    if (removed) showToast('Highlight taken off', 'success', { action: { label: 'Undo', onClick: () => highlight(piece, piece.marks) } });
+    // Undo puts back only the one taken off, beside whatever has been highlighted since.
+    if (removed) showToast('Highlight taken off', 'success', { action: { label: 'Undo', onClick: () => {
+      const held = queryClient.getQueryData<{ teas: TeaWords[] }>(queryKey)?.teas.flatMap(item => item.pieces).find(item => item.id === piece.id);
+      if (held) highlight(held, marksOn(held.text, [...held.marks, removed]));
+    } } });
   };
   const setPractical = async (piece: WordPiece, practical: boolean) => {
     if (!piece.noteId) return;
@@ -101,7 +105,9 @@ export function YourWordsView() {
   const reading = useRef<HTMLDivElement>(null);
   const openLine = (teaId: string, quote: string) => {
     setSought({ tea: teaId, quote });
-    setParams(current => withParam(withParam(withParam(withParam(current, 'tea', teaId), 'show', null), 'ask', null), 'q', null));
+    // Everything leaves practical notes out, so a line from one opens its own tab.
+    const from = teas?.find(item => item.id === teaId)?.pieces.find(piece => piece.text.includes(quote));
+    setParams(current => withParam(withParam(withParam(withParam(current, 'tea', teaId), 'show', from?.practical ? 'practical' : null), 'ask', null), 'q', null));
   };
   useEffect(() => { reading.current?.scrollTo({ top: 0 }); }, [tea?.id]);
   useEffect(() => {
