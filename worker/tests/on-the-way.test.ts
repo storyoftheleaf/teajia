@@ -76,7 +76,7 @@ describe('a tea noted in Curate arrives', () => {
   it('adds nothing from a sample its own shelf says is finished, and the sample still leaves', async () => {
     const db = shop(); sample(db, 25); arrival(db);
     db.sqlite.prepare(`INSERT INTO products (id, account_id, type, product_name, status, stock_grams, inventory_purpose, source_compass_entry_id) VALUES ('cup', ?, 'Sheng Puer', 'Yiwu', 'Draft', 0, 'sample', 'entry')`).run(ACCOUNT);
-    db.sqlite.prepare(`INSERT INTO stock_ledger (id, account_id, product_id, delta, reason, created_at) VALUES ('drunk', ?, 'cup', -25, 'tasting', datetime('now'))`).run(ACCOUNT);
+    db.sqlite.prepare(`INSERT INTO stock_ledger (id, account_id, product_id, delta, balance_after, reason, created_at) VALUES ('drunk', ?, 'cup', -25, 0, 'tasting', datetime('now'))`).run(ACCOUNT);
     expect((await arrive(db, { kind: 'proposal', id: 'arrival', quantity: 1000 })).body.sample_grams_joined).toBe(0);
     expect(one(db, "SELECT archived_at FROM tea_samples WHERE id = 'portion'").archived_at).toBeTruthy();
   });
