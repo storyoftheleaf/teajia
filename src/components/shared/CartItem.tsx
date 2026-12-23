@@ -158,7 +158,7 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
                 aria-label={`${q.whole ? 'Whole piece, ' : ''}${q.grams}g pack, ${displayPrice(q.totalUsd)}`}
                 className={`flex flex-col items-center gap-0.5 min-h-[48px] px-1 py-2 transition-colors ${
                   on
-                    ? 'bg-tea-elevated text-tea-text shadow-[inset_0_-2px_0_rgb(var(--tea-gold-rgb))]'
+                    ? 'bg-tea-elevated text-tea-text'
                     : 'bg-tea-surface text-tea-text-sec hover:text-tea-text'
                 }`}
               >
@@ -174,7 +174,7 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
             aria-label="A different weight"
             className={`flex flex-col items-center justify-center gap-0.5 min-h-[48px] px-1 py-2 transition-colors ${
               otherIsLive
-                ? 'bg-tea-elevated text-tea-text shadow-[inset_0_-2px_0_rgb(var(--tea-gold-rgb))]'
+                ? 'bg-tea-elevated text-tea-text'
                 : 'bg-tea-surface text-tea-text-sec hover:text-tea-text'
             }`}
           >
