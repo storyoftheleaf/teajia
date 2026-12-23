@@ -102,6 +102,15 @@ test('it arrived: fix a weight, untick what did not come, one tap', async ({ pag
   await expect(page.getByText('Peony', { exact: true }).filter({ visible: true }).first()).toBeVisible();
 });
 
+test('teas still to order leave It arrived in reach, and cards elsewhere leave this tab a sheet', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('teajia-stock-layout', 'cards'));
+  await openWay(page, [{ id: 'want', name: 'Silver Tips', category: 'tea', status: 'want', decision: 'selected', vendorName: 'Huang Wei' }]);
+  await expect(page.locator('.tea-wide-card, [data-testid^="way-card"]')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Cards', exact: true }).filter({ visible: true })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Place the order', exact: true }).filter({ visible: true })).toHaveCount(1);
+  await expect(page.getByRole('button', { name: 'It arrived', exact: true }).filter({ visible: true })).toHaveCount(2);
+});
+
 test('one tea arrives from its own row, and Back closes it', async ({ page }) => {
   await openWay(page);
   await page.getByRole('button', { name: /change where Peony is/ }).filter({ visible: true }).click();

@@ -19,7 +19,7 @@ import type { SampleHolding } from '../phone/PhoneSamplesList';
 import { NO_SUPPLIER, WAY_STEPS, amountWords, arrivable, readOnTheWay, supplierNote, wayAmounts, wayCostPerGram, wayCosts, waySuppliers, wayStepLabel, type WayRow, type WayStep, type WaySupplier } from '../onTheWay';
 import { typedGrams } from '../../../../components/curate/nextOrder';
 import { readyTheOrder, refreshOnTheWay, sayHowMuch, setWayStep } from '../onTheWayActions';
-import { WayCards, WayPhoneList } from './OnTheWayLists';
+import { WayPhoneList } from './OnTheWayLists';
 import { WayArrivalList, WayRail, WaySupplierCard, costWords } from './OnTheWayPanel';
 
 // Stock's On the way tab (Adrian, 2026-12-23: "yes" to the pictures in
@@ -111,7 +111,7 @@ export interface OnTheWay {
   bar: ReactNode;
   cell: (colKey: string, product: Product) => { content: ReactNode; number?: boolean } | undefined;
   mark: (product: Product) => string | undefined;
-  /** The head of a supplier's box: how much is coming, what it costs, and its one next step. */
+  /** The head of a supplier's box: how much is coming, what it costs, and what can be done now. */
   head: (label: string) => { summary: string[]; action: ReactNode } | null;
   /** The supplier's one next step, in the side bar. */
   line: (label: string) => { note: string } | null;
@@ -126,9 +126,8 @@ export interface OnTheWay {
   over: ReactNode;
   /** Said in place of the list while there is nothing to show; null when there is. */
   empty: ReactNode;
-  /** The phone's whole body: the steps, then the teas by supplier or as cards. */
-  phoneList: (products: readonly Product[], openId: string | null | undefined, asCards: boolean) => ReactNode;
-  cards: (products: readonly Product[], openId?: string | null) => ReactNode;
+  /** The phone's whole body: the steps, then the teas by supplier. */
+  phoneList: (products: readonly Product[]) => ReactNode;
 }
 
 export function useOnTheWay({ view, accountId, products, entries, holdings, teaware, phone, onOpenTea, say }: {
@@ -195,10 +194,13 @@ export function useOnTheWay({ view, accountId, products, entries, holdings, teaw
     const parts = group.rows.flatMap(row => row.parts);
     const next = group.rows.some(row => row.step === 'next');
     const placed = arrivable(parts).length > 0;
-    // One action on the head: an order waiting to be placed comes first, as nothing can arrive before it.
-    const act = next && !(step && step !== 'next') ? { label: 'Place the order', run: () => placeOrder(group) } : placed ? { label: 'It arrived', run: () => setOpen(`came:${group.key}`) } : null;
+    // Teas still to order never hide that the ones already ordered can arrive.
+    const acts = [
+      ...(next && !(step && step !== 'next') ? [{ label: 'Place the order', run: () => placeOrder(group) }] : []),
+      ...(placed && step !== 'next' ? [{ label: 'It arrived', run: () => setOpen(`came:${group.key}`) }] : []),
+    ];
     return { summary: [amountWords(parts), costWords(parts)].filter(Boolean),
-      action: act && <button type="button" className="tap-target whitespace-nowrap px-2 text-ui-13 text-tea-gold-lt" onClick={event => { event.stopPropagation(); act.run(); }}>{act.label}</button> };
+      action: acts.length ? <>{acts.map(act => <button key={act.label} type="button" className="tap-target whitespace-nowrap px-2 text-ui-13 !text-tea-gold-lt" onClick={event => { event.stopPropagation(); act.run(); }}>{act.label}</button>)}</> : null };
   };
   const line: OnTheWay['line'] = label => {
     const group = step === 'arrived' ? undefined : supplierOf(label);
@@ -247,9 +249,8 @@ export function useOnTheWay({ view, accountId, products, entries, holdings, teaw
 
   return {
     on, products: shown, bar, cell, mark, head, line, rail, openTea, empty,
-    phoneList: (list, openId, asCards) => <><div className="px-3">{bar}</div>{empty ? <p className="px-3 py-10 text-center text-ui-14 text-tea-text-sec">{empty}</p>
-      : asCards ? <WayCards products={list} openId={openId} {...lines} /> : <WayPhoneList products={list} {...lines} />}</>,
-    cards: (list, openId) => <WayCards products={list} openId={openId} {...lines} />,
+    phoneList: list => <><div className="px-3">{bar}</div>{empty ? <p className="px-3 py-10 text-center text-ui-14 text-tea-text-sec">{empty}</p>
+      : <WayPhoneList products={list} {...lines} />}</>,
     openSupplier: label => { const found = supplierOf(label); if (found) setOpen(`seller:${found.key}`); },
     arrived: productId => { const row = coming.find(product => product.id === productId)?.way; if (row && arrivable(row.parts).length) setOpen(`tea:${row.id}`); else if (row) say('Place the order first, then it can arrive.', 'info'); },
     over: on ? <>
