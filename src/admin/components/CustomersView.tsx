@@ -1736,7 +1736,7 @@ export const CustomersView = () => {
           </div>
 
           {/* Tag filter pills: multi-select. On a phone they take a line of their own under the count and search. */}
-          <div className="order-last flex w-full min-w-0 flex-wrap items-center gap-1 md:order-none md:ml-2 md:w-auto">
+          <div className="order-last flex w-full min-w-0 flex-wrap items-center gap-1 md:order-none md:w-auto">
             {/* Customer / Supplier segment */}
             <button onClick={() => setTypeFilter('all')} className={typeFilter === 'all' ? 'pill-active' : 'pill'}>
               All
@@ -1956,7 +1956,7 @@ export const CustomersView = () => {
       </div>
 
       {/* --- CONTENT --- */}
-      <div className="flex-1 overflow-auto custom-scrollbar bg-tea-bg md:px-6">
+      <div className="flex-1 overflow-auto custom-scrollbar bg-tea-bg">
 
         {/* Empty state */}
         {filtered.length === 0 ? (
@@ -2040,7 +2040,7 @@ export const CustomersView = () => {
             </div>
 
             {/* DESKTOP TABLE */}
-            <div className="w-full max-w-7xl mx-auto min-h-full hidden md:block lg:px-7">
+            <div className="w-full max-w-7xl mx-auto min-h-full hidden md:block md:px-6 lg:px-10 [&_td:first-child]:pl-0 [&_th:first-child]:pl-0">
               <table className="w-full table-fixed border-collapse">
                 <colgroup>
                   {visibleCols.map(col => <col key={col.key} className={col.defaultWidth} />)}

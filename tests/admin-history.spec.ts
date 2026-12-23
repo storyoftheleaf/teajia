@@ -50,3 +50,14 @@ test('a Stock record opened from the list closes with browser back and reopens w
   await page.goForward();
   await expect(page).toHaveURL(/panel=test-product-1/);
 });
+
+test('Collections: All, in the one row of filters, leads back out of Inbound', async ({ page }) => {
+  await page.goto('/admin/collections');
+  const inbound = page.getByRole('button', { name: /^inbound/i });
+  const all = page.getByRole('button', { name: /^all/i });
+  await inbound.click();
+  await expect(inbound).toHaveAttribute('aria-pressed', 'true');
+  await all.click();
+  await expect(all).toHaveAttribute('aria-pressed', 'true');
+  await expect(inbound).toHaveAttribute('aria-pressed', 'false');
+});
