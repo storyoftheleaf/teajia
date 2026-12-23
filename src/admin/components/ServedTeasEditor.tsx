@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from 'react';
+import { useId, useMemo, useRef, useState } from 'react';
 import { emptyMoneyFields, TeaChestMoneyFields, type MoneyFieldsValue } from '../../components/AccountPanel/TeaChestMoneyFields';
 import { readPersonalTeaMoney } from '../../lib/personalTeaMoney';
 import { enteredNumber } from '../productUpdatePayload';
@@ -48,20 +48,21 @@ export function ServedTeasEditor({ eventId, value, onChange, disabled = false }:
   const picking = usePickStep('served_tea');
   const served = useMemo(() => readServedTeas(value), [value]);
   const legacyNames = useMemo(() => readLegacyTeaNames(value), [value]);
-  const { slug, menuTeas, choices, chest, loading, failed } = useServedChoices(eventId, picking.open);
+  const { menuTeas, choices, chest, loading, failed } = useServedChoices(eventId, picking.open);
 
+  // Read at the time of the call: a tea named and kept in the Tea Chest answers later.
+  const latest = useRef(value);
+  latest.current = value;
   const add = (candidates: ServedTea[]) => {
-    const next = [...served];
+    const next = [...readServedTeas(latest.current)];
     for (const candidate of candidates) {
       if (!next.some(current => duplicateServedTea(current, candidate))) next.push({ ...candidate, id: candidate.id || crypto.randomUUID() });
     }
-    onChange(updateServedTeas(value, next));
+    onChange(updateServedTeas(latest.current, next));
   };
-  const remove = (gone: (tea: ServedTea) => boolean) => onChange(updateServedTeas(value, served.filter(tea => !gone(tea))));
-  const asServed = (id: string): ServedTea | null => {
-    const choice = choices.get(id);
-    return choice ? { id: '', source: choice.source, source_id: id, name: choice.tea.name, ...(choice.source === 'shop' ? { product_id: id, shop_slug: slug } : {}) } : null;
-  };
+  const remove = (gone: (tea: ServedTea) => boolean) =>
+    onChange(updateServedTeas(latest.current, readServedTeas(latest.current).filter(tea => !gone(tea))));
+  const asServed = (id: string) => choices.get(id)?.served ?? null;
   const isOn = (id: string) => { const tea = asServed(id); return Boolean(tea && served.some(current => duplicateServedTea(current, tea))); };
 
   return (
@@ -108,7 +109,7 @@ export function ServedTeasEditor({ eventId, value, onChange, disabled = false }:
             if (isOn(tea.id)) remove(current => duplicateServedTea(current, chosen));
             else add([chosen]);
           } }}
-          typed={(text, clear) => <NamedTea key={eventId} name={text} chest={chest} onAdd={tea => { add([tea]); clear(); }} />} />
+          typed={(text, clear) => <NamedTea key={`${eventId}:${JSON.stringify(scope.key)}`} name={text} chest={chest} onAdd={tea => { add([tea]); clear(); }} />} />
       )}
     </section>
   );
@@ -137,15 +138,28 @@ function useServedChoices(eventId: string, open: boolean) {
     enabled: scope.ready && open,
   });
   const slug = shop.data?.slug ?? activeSlug;
-  const choices = useMemo(() => new Map<string, { source: 'shop' | 'chest'; tea: PickTea }>([
-    ...(shop.data?.teas ?? []).map(tea => [tea.id, { source: 'shop', tea: shopPickTea(tea) }] as const),
-    ...(chest.data?.items ?? []).map(tea => [tea.id, { source: 'chest', tea: chestPickTea(tea) }] as const),
-  ]), [shop.data, chest.data]);
+  const menuTeas = useMemo(() => (menu.data ?? []).flatMap(item => servedTeaFromMenu(item, slug) ?? []), [menu.data, slug]);
+  const choices = useMemo(() => {
+    const out = new Map<string, { served: ServedTea; tea: PickTea }>([
+      ...(shop.data?.teas ?? []).map(tea => [tea.id, {
+        served: { id: '', source: 'shop', source_id: tea.id, name: tea.name, product_id: tea.id, shop_slug: shop.data?.slug },
+        tea: shopPickTea(tea),
+      }] as const),
+      ...(chest.data?.items ?? []).map(tea => [tea.id, {
+        served: { id: '', source: 'chest', source_id: tea.id, name: tea.name }, tea: chestPickTea(tea),
+      }] as const),
+    ]);
+    // A menu tea that is in neither list is offered as the menu names it.
+    for (const served of menuTeas) {
+      if (served.product_id && out.has(served.product_id)) continue;
+      out.set(served.id, { served, tea: { id: served.id, name: served.name, type: 'Tea', unit: 'g', left: null, note: 'Session menu' } });
+    }
+    return out;
+  }, [shop.data, chest.data, menuTeas]);
   return {
-    slug, choices, chest: chest.data?.items,
-    menuTeas: (menu.data ?? []).flatMap(item => servedTeaFromMenu(item, slug) ?? []),
-    loading: chest.isPending || shop.isPending,
-    failed: chest.isError || shop.isError,
+    choices, menuTeas, chest: chest.data?.items,
+    loading: chest.isPending || shop.isPending || menu.isPending,
+    failed: chest.isError || shop.isError || menu.isError,
   };
 }
 

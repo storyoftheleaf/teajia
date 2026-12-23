@@ -194,7 +194,8 @@ export interface HostedTableTea {
   /** The host's own photograph of the tea. */
   photo_url?: string | null;
 }
-/** A tea the host may add: Teajia's shop first, then their own chest. */
+/** A tea of the host's own chest, as the table's list offers it. */
+export interface HostedTableTeaMatch { source: 'shop' | 'chest'; id: string; name: string; type: string | null; year: string | null }
 /** One tea of the list the host saves, in pouring order. A tea without an id is new. */
 export interface HostedTableTeaInput {
   id?: string | null;
@@ -362,6 +363,9 @@ export function createTablesApi({ apiUrl, authedFetch }: HostingApiDependencies)
     thanksLink: (id: string, guestId: string): Promise<{ credential: string; expires_at: string }> =>
       authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/guests/${encodeURIComponent(guestId)}/thanks-link`, { method: 'POST', body: '{}' }),
     // A tea for the table (slice H6), from Teajia's shop, the host's chest, or named as written.
+    // The chest is the table account's own teas, which only this lists (not the personal Tea Chest rows).
+    chestTeas: (id: string): Promise<{ matches: HostedTableTeaMatch[] }> =>
+      authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/tea-search`),
     saveTeas: (id: string, teas: HostedTableTeaInput[]): Promise<{ teas: HostedTableTea[] }> =>
       authedFetch(`${apiUrl}/api/me/tables/${encodeURIComponent(id)}/teas`, { method: 'PUT', body: JSON.stringify({ teas }) }),
     /** A photograph already framed in the shared photo editor. */

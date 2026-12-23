@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { matchesPick, pickGroups, pickSteps, quickAmounts, startAmount, type PickTea } from './teaPick';
+import { findTeas, matchesPick, pickGroups, pickSteps, quickAmounts, startAmount, type PickTea } from './teaPick';
 
 const tea = (over: Partial<PickTea>): PickTea => ({ id: over.name ?? 'a', name: 'A', type: 'Dark', unit: 'g', left: 950, ...over });
 const huang = { key: 'V12', title: 'Huang Wei', code: 'V12' };
@@ -22,6 +22,15 @@ describe('the teas in the picker', () => {
     expect(matchesPick(one, 'puer 1990')).toBe(true);
     expect(matchesPick(one, 'v1t2')).toBe(true);
     expect(matchesPick(one, 'puer 1991')).toBe(false);
+  });
+});
+
+describe('a search', () => {
+  const teas = [tea({ name: 'Mahei Gushu Red' }), tea({ name: 'Bamboo Leaf Old Tea' }), tea({ name: 'Inward', aka: 'Cangwu Liu Bao' })];
+  it('finds a misspelt tea only when nothing is spelt that way', () => {
+    expect(findTeas(teas, 'bambo leef').map(t => t.name)).toEqual(['Bamboo Leaf Old Tea']);
+    expect(findTeas(teas, 'liu bao').map(t => t.name)).toEqual(['Inward']);
+    expect(findTeas(teas, 'Spring green from Mei')).toEqual([]);
   });
 });
 

@@ -15,6 +15,7 @@ import { ConfirmModal } from './ConfirmModal';
 import { SplitOrderModal } from './SplitOrderModal';
 import { EditOrderModal } from './EditOrderModal';
 import { StockPickDialog } from './StockPickDialog';
+import { anyProduct } from './stockPickTeas';
 import { usePickStep } from '../../components/shared/TeaPickDialog';
 import type { PickTea } from '../../components/shared/teaPick';
 import { useStepParam } from '../../hooks/useStepParam';
@@ -938,7 +939,7 @@ export const OrdersView = () => {
 
       {/* EDIT ORDER MODAL */}
       {linking.open && linkingLine !== null && viewingInvoice && (
-        <StockPickDialog title={`Link “${viewingInvoice.items?.[linkingLine]?.custom_name || 'this line'}”`} param="link_tea" onClose={linking.hide} choose={tea => void handleLinkProduct(tea)} />
+        <StockPickDialog title={`Link “${viewingInvoice.items?.[linkingLine]?.custom_name || 'this line'}”`} param="link_tea" onClose={linking.hide} keep={anyProduct} choose={tea => void handleLinkProduct(tea)} />
       )}
       <EditOrderModal
         isOpen={!!editInvoice}

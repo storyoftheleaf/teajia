@@ -639,6 +639,8 @@ export const SourcesView = () => {
   useEffect(() => {
     if (!panelSource) return;
     const handler = (e: KeyboardEvent) => {
+      // The tea list over the panel takes its own keys.
+      if (linking.open) return;
       if (e.key === 'Escape') { setPanelSource(null); e.preventDefault(); }
       else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
         const idx = processedSources.findIndex(s => s.id === panelSource.id);
@@ -652,7 +654,7 @@ export const SourcesView = () => {
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
-  }, [panelSource, processedSources]);
+  }, [panelSource, processedSources, linking.open]);
 
   // --- SORT HEADER COMPONENT ---
   const SortHeader = ({ colKey, label, align = 'left' }: { colKey: SourceSortKey, label: string, align?: 'left' | 'right' | 'center' }) => {

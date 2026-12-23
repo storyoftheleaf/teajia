@@ -30,7 +30,7 @@ type Tea = {
 };
 
 const SHOP = [{ id: 'p-shou', given_name: 'Shou Brick', type: 'Shou', year: '2015', category: 'tea', is_public: 1, status: 'Active' }];
-const CHEST = [{ id: 'p-ana', name: 'Shoulder of the mountain oolong', type: 'Oolong', year: null, category: 'tea' }];
+const CHEST = [{ source: 'chest', id: 'p-ana', name: 'Shoulder of the mountain oolong', type: 'Oolong', year: null }];
 
 function tableState() {
   return {
@@ -55,7 +55,7 @@ async function openTeas(page: Page, state: ReturnType<typeof tableState>, saves:
     if (url.pathname === '/api/me/tables/t-ana' && request.method() === 'GET') return route.fulfill({ json: state });
     if (/^\/api\/s\/[^/]+\/products$/.test(url.pathname)) return route.fulfill({ json: { products: SHOP } });
     if (url.pathname === '/api/me/tables/t-ana/reading') return route.fulfill({ json: { reading: null, pieces: [] } });
-    if (url.pathname === '/api/me/cellar') return route.fulfill({ json: { items: CHEST } });
+    if (url.pathname === '/api/me/tables/t-ana/tea-search') return route.fulfill({ json: { matches: CHEST } });
     if (url.pathname === '/api/me/tables/t-ana/teas' && request.method() === 'PUT') {
       const body = request.postDataJSON() as { teas: Array<Partial<Tea>> };
       saves.push(body.teas);

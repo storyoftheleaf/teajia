@@ -117,6 +117,18 @@ export async function searchTableTeas(db: D1Database, table: Table, query: strin
   ].slice(0, TABLE_TEA_SEARCH_LIMIT);
 }
 
+/** Every tea of the host's own chest, for the list they pick from. No price, stock or cost. */
+export async function chestTableTeas(db: D1Database, table: Table): Promise<TableTeaMatch[]> {
+  const { results } = await db.prepare(`SELECT p.id, ${teaName('p')} AS name, p.type, p.year FROM products p
+    WHERE p.account_id = ? AND ${chestTeaSql('p')} AND ${teaName('p')} IS NOT NULL
+    ORDER BY ${teaName('p')} COLLATE NOCASE, p.id`).bind(table.account_id)
+    .all<{ id: string; name: string; type: string | null; year: number | string | null }>();
+  return results.map(row => ({
+    source: 'chest', id: row.id, name: row.name, type: row.type || null,
+    year: row.year == null || row.year === '' ? null : String(row.year),
+  }));
+}
+
 /** The teas on one of the host's tables, in pouring order, for the host. No price, stock or cost. */
 export async function hostTableTeas(db: D1Database, table: Table): Promise<HostTableTea[]> {
   const { results } = await db.prepare(`

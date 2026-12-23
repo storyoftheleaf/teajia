@@ -1,3 +1,4 @@
+import Fuse from 'fuse.js';
 import { TEA_TYPES } from '../../wisdom/vocabulary';
 
 /** Who a tea came from. Given only to someone who may see it (worker/src/sourceLock.ts); left out for everyone else. */
@@ -14,6 +15,8 @@ export interface PickTea {
   left: number | null;
   year?: string | null;
   chineseName?: string | null;
+  /** The product's own name where it differs from the given one; search reads it. */
+  aka?: string | null;
   /** Where it grew, as the shop's row reads it: "Wuzhou, Guangxi, China". */
   origin?: string | null;
   /** The shop's own note, on a list wide enough for it. */
@@ -64,10 +67,17 @@ export function pickGroups(teas: PickTea[], by: PickBy): PickGroup[] {
 }
 
 const plain = (value: string) => value.normalize('NFKD').replace(/[\u0300-\u036f'’]/g, '').toLowerCase();
-/** Every word typed has to be somewhere in the tea: its names, type, year, code or who it came from. */
+/** Every word typed has to be somewhere in the tea: its names, type, origin, year, code or who it came from. */
 export function matchesPick(tea: PickTea, typed: string): boolean {
-  const text = plain([tea.name, tea.chineseName, tea.type, tea.year, tea.code, tea.source?.title, tea.source?.code].filter(Boolean).join(' '));
+  const text = plain([tea.name, tea.aka, tea.chineseName, tea.origin, tea.type, tea.year, tea.code, tea.source?.title, tea.source?.code].filter(Boolean).join(' '));
   return plain(typed).split(/\s+/).filter(Boolean).every(word => text.includes(word));
+}
+
+/** The teas what was typed finds. Only when no tea holds it as typed, the nearest spelling. */
+export function findTeas(teas: PickTea[], typed: string): PickTea[] {
+  const exact = teas.filter(tea => matchesPick(tea, typed));
+  if (exact.length || typed.trim().length < 4) return exact;
+  return new Fuse(teas, { keys: ['name', 'aka', 'origin'], threshold: 0.3, ignoreLocation: true }).search(typed.trim()).map(found => found.item);
 }
 
 const RUNGS = [25, 50, 100, 250, 500, 1000];

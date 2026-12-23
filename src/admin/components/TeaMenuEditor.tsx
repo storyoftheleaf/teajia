@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Plus, Trash2, ArrowUp, ArrowDown, Leaf, Loader2, X } from 'lucide-react';
 import { api } from '../../lib/api';
 import { useTeaMenu } from '../hooks/useEventData';
+import { useProducts } from '../hooks/useAdminData';
 import { useToast } from './Toast';
 import { TeaMenuItem } from '../../types/events';
 import { ConfirmModal } from './ConfirmModal';
@@ -21,6 +22,7 @@ export const TeaMenuEditor: React.FC<TeaMenuEditorProps> = ({ eventId }) => {
   const { showToast } = useToast();
   const { data: menuItems = [], refetch } = useTeaMenu(eventId);
   const picking = usePickStep('menu_tea');
+  const { data: products = [] } = useProducts();
   const [showCustom, setShowCustom] = useState(false);
   const [customName, setCustomName] = useState('');
   const [customDescription, setCustomDescription] = useState('');
@@ -34,12 +36,15 @@ export const TeaMenuEditor: React.FC<TeaMenuEditorProps> = ({ eventId }) => {
   const toggleFromStock = async (tea: PickTea) => {
     if (loadingAction) return;
     const there = menuItems.find(item => item.productId === tea.id);
+    // Words or a reveal date written for it would go with it, so that is asked first.
+    if (there && (there.customDescription || there.revealDate)) { picking.hide(); setPendingRemoveId(there.id); return; }
     if (there) { await handleRemove(there.id); return; }
     setLoadingAction('add');
     try {
       await api.events.upsertTeaMenu(eventId, [{
         product_id: tea.id,
-        custom_name: tea.name,
+        // Guests read the product's own name, not the name it was given in Stock.
+        custom_name: products.find(product => product.id === tea.id)?.productName || tea.name,
         brew_order: menuItems.length,
       }]);
       await refetch();

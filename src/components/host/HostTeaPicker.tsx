@@ -16,7 +16,7 @@ import { api } from '../../lib/api';
 import { DEFAULT_STORE_SLUG } from '../../lib/publicCartDomain';
 import { fetchStoreProducts } from '../../lib/storefrontApi';
 import { TeaPickDialog, usePickStep } from '../shared/TeaPickDialog';
-import { chestPickTea, shopPickTea } from '../shared/shopPickTea';
+import { shopPickTea } from '../shared/shopPickTea';
 import type { PickTea } from '../shared/teaPick';
 import type {
   HostedTableDetail, HostedTableTea, HostedTableTeaInput, HostedTableTeaSource,
@@ -47,10 +47,12 @@ export function HostTeaPicker({ tableId, detail }: HostTablePartProps) {
     queryFn: () => fetchStoreProducts(DEFAULT_STORE_SLUG),
     enabled: picking.open,
   });
-  const chest = useQuery({ queryKey: ['cellar', 'host-table-teas'], queryFn: () => api.cellar.list(), enabled: picking.open, retry: false });
+  const chest = useQuery({ queryKey: ['host-table-chest', tableId], queryFn: () => api.tables.chestTeas(tableId), enabled: picking.open, retry: false });
   const choices = useMemo(() => new Map<string, { source: 'shop' | 'chest'; tea: PickTea }>([
     ...(shop.data ?? []).filter(tea => tea.category === 'tea').map(tea => [tea.id, { source: 'shop', tea: shopPickTea(tea) }] as const),
-    ...(chest.data?.items ?? []).map(tea => [tea.id, { source: 'chest', tea: chestPickTea(tea) }] as const),
+    ...(chest.data?.matches ?? []).map(tea => [tea.id, { source: 'chest', tea: {
+      id: tea.id, name: tea.name, type: tea.type || 'Tea', unit: 'g', left: null, year: tea.year, note: 'Your Tea Chest',
+    } }] as const),
   ]), [shop.data, chest.data]);
 
   async function save(next: HostedTableTeaInput[], done: string) {
@@ -100,7 +102,7 @@ export function HostTeaPicker({ tableId, detail }: HostTablePartProps) {
       <Button type="button" variant="secondary" icon={<Plus size={14} />} onClick={picking.show}>Add a tea</Button>
       {picking.open && (
         <TeaPickDialog title="Teas for the table" param="host_tea" onClose={picking.hide} teas={[...choices.values()].map(choice => choice.tea)}
-          status={!choices.size && (shop.isPending || chest.isPending) ? 'Loading teas' : null}
+          status={choices.size ? null : shop.isPending || chest.isPending ? 'Loading teas' : shop.isError || chest.isError ? 'Teas could not load' : null}
           toggle={{ on: id => teas.some(tea => tea.product_id === id), toggle }}
           typed={(text, clear) => (
             <div className="tea-pick-typed border-b border-tea-border pb-3">

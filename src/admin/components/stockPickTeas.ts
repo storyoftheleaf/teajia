@@ -20,6 +20,7 @@ export function stockPickTea(product: Product, supplierCard: SupplierCard, vendo
   return {
     id: product.id,
     name: product.givenName || product.productName,
+    aka: product.productName,
     type: product.type,
     unit: ware ? 'pcs' : 'g',
     left: ware ? product.quantityUnits ?? product.stockGrams : product.stockGrams,
@@ -34,6 +35,8 @@ export function stockPickTea(product: Product, supplierCard: SupplierCard, vendo
   };
 }
 
+/** `keep` for a page that may link any Stock record, on sale or not. */
+export const anyProduct = () => true;
 const onSale = (product: Product) => product.status === 'Active';
 /** The teas on sale (or those `keep` lets through) for the shared picker. */
 export function useStockPickTeas(products: Product[], keep = onSale): PickTea[] {

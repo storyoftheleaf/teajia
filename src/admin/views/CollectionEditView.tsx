@@ -887,7 +887,7 @@ const AddProductsSheet: React.FC<{
   };
 
   return (
-    <StockPickDialog title="Add to collection" param="add_tea" onClose={onClose} keep={keep}
+    <StockPickDialog title="Add to collection" param="add_tea" onClose={submitting ? () => undefined : onClose} keep={keep}
       toggle={{ on: id => selected.has(id), toggle }}
       confirm={{ label: `Add ${selected.size || ''}`.trim(), onConfirm: submit, disabled: selected.size === 0, busy: submitting }} />
   );

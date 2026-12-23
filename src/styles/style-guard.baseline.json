@@ -71,11 +71,6 @@
       "sizes": 7,
       "fonts": 11
     },
-    "src/admin/components/RecommendationModal.tsx": {
-      "colors": 0,
-      "sizes": 1,
-      "fonts": 0
-    },
     "src/admin/components/ReminderTimeline.tsx": {
       "colors": 0,
       "sizes": 1,

@@ -16,7 +16,7 @@ import { TeawareGlyph, teawareVesselFor } from '../shop/TeawareGlyph';
 import { TeaWeighControl, type WeighOption } from '../shop/TeaWeighControl';
 import { CapsTabs } from './CapsTabs';
 import { VendorFace } from '../vendors/VendorFace';
-import { matchesPick, pickGroups, pickSteps, pickType, quickAmounts, startAmount, type PickBy, type PickGroup, type PickTea } from './teaPick';
+import { findTeas, pickGroups, pickSteps, pickType, quickAmounts, startAmount, type PickBy, type PickGroup, type PickTea } from './teaPick';
 
 /** Picking with an amount and a price: an invoice, an order. */
 export interface PickAmounts {
@@ -24,6 +24,8 @@ export interface PickAmounts {
   on: (id: string) => number;
   /** Puts exactly this much on; 0 takes the tea off. */
   set: (tea: PickTea, amount: number) => void;
+  /** What the price button adds first, where it is not the usual 50 g or one piece. */
+  start?: (tea: PickTea) => number;
   /** What an amount costs, as it is read. */
   price: (tea: PickTea, amount: number) => string | null;
   /** A whole cake or brick, offered among the big amounts. */
@@ -69,7 +71,7 @@ const asShopItem = (tea: PickTea): InventoryItem => ({
 }) as InventoryItem;
 
 const Row: React.FC<{ tea: PickTea; by: PickBy; amounts?: PickAmounts; toggle?: PickToggle; open: boolean; onOpen: (open: boolean) => void }> = ({ tea, by, amounts, toggle, open, onOpen }) => {
-  const [waiting, setWaiting] = useState(() => startAmount(tea));
+  const [waiting, setWaiting] = useState(() => amounts?.start?.(tea) ?? startAmount(tea));
   const [other, setOther] = useState('');
   const item = useMemo(() => asShopItem(tea), [tea]);
   const on = amounts ? amounts.on(tea.id) : 0;
@@ -152,7 +154,7 @@ export const TeaPickList: React.FC<TeaPickListProps> = ({ teas, param, amounts, 
   const type = (by === 'type' ? types : kinds).find(group => group.key === typeParam);
   const searching = q.trim() !== '';
   const shown = useMemo(() => {
-    if (searching) return pickGroups(teas.filter(tea => matchesPick(tea, q)), by);
+    if (searching) return pickGroups(findTeas(teas, q), by);
     if (by === 'type') return ware ? pickGroups(sold, 'type') : type ? [type] : types;
     if (!seller) return sellers;
     return type ? [{ ...seller, teas: type.teas }] : [seller];

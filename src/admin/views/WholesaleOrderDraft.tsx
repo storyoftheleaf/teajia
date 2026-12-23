@@ -167,7 +167,9 @@ const CatalogPickDialog: React.FC<CatalogPickDialogProps> = ({ items, onSet, onC
       id: profile.id, name: profile.name, type: profile.type ?? 'Tea', unit: profile.type === 'Teaware' ? 'pcs' : 'g', left: null,
       year: profile.harvest_year, chineseName: profile.chinese_name, origin: [profile.origin_region, profile.origin_country].filter(Boolean).join(', '),
       photo, leaf: shopLeafPhoto(photo, profile.canonical_photos),
-      rate: profile.wholesale_price_per_gram_caller == null ? null : `${formatMoney(profile.wholesale_price_per_gram_caller, profile.wholesale_currency_caller, 2)}/g`,
+      // Up to four places, so a rate of a fraction of a cent is not rounded away.
+      rate: profile.wholesale_price_per_gram_caller == null ? null
+        : `${profile.wholesale_currency_caller} ${profile.wholesale_price_per_gram_caller.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 4 })}/g`,
       note: profile.curator_account_name,
       closed: wholesaleQuoteIssue(profile, orderCurrency, supplierAccountId),
     };
@@ -177,6 +179,8 @@ const CatalogPickDialog: React.FC<CatalogPickDialogProps> = ({ items, onSet, onC
       status={catalog.isPending ? 'Loading teas' : catalog.isError ? 'Teas could not load' : null}
       amounts={{
         on: id => items.find(item => item.profile_id === id)?.grams ?? 0,
+        // A wholesale line has always started at 100 g.
+        start: tea => tea.unit === 'pcs' ? 1 : 100,
         set: (tea, grams) => { const profile = profiles.get(tea.id); if (profile) onSet(profile, grams); },
         price: (tea, grams) => {
           const profile = profiles.get(tea.id);

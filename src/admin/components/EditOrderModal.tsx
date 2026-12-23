@@ -8,7 +8,6 @@ import { discountLinePercent } from '../../../shared/invoiceDiscountLine';
 import { Modal } from '../../components/shared/Modal';
 import { updateInvoiceDetails } from '../../lib/invoiceEditApi';
 import { teaAmountTotalUsd } from '../../lib/shopPurchase';
-import { fmtShopPrice } from '../../utils/formatNumber';
 import { usePickStep } from '../../components/shared/TeaPickDialog';
 import type { PickAmounts } from '../../components/shared/TeaPickList';
 import type { PickTea } from '../../components/shared/teaPick';
@@ -161,7 +160,7 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
     set: (tea, amount) => setItems(prev => withAmount(prev, tea, amount)),
     price: (tea, amount) => {
       const mine = withAmount(items, tea, amount).filter(item => item.product_id === tea.id);
-      return mine.some(item => enteredNumber(item.price_at_sale) === null) ? null : fmtShopPrice(mine.reduce((sum, item) => sum + lineTotal(item), 0));
+      return mine.some(item => enteredNumber(item.price_at_sale) === null) ? null : money(mine.reduce((sum, item) => sum + lineTotal(item), 0));
     },
   };
 

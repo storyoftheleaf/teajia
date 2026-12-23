@@ -8,6 +8,7 @@ import { Product } from '../types';
 import { Button } from '../../components/shared/Button';
 import { usePickStep } from '../../components/shared/TeaPickDialog';
 import { StockPickDialog } from './StockPickDialog';
+import { anyProduct } from './stockPickTeas';
 import type { DbArticle } from '../../types';
 
 /**
@@ -234,7 +235,7 @@ export const ContentLinksEditor: React.FC<ContentLinksEditorProps> = ({ products
           </div>
         )}
         {picking.open && entityId && (
-          <StockPickDialog title="Products on this page" param="linked_tea" onClose={picking.hide}
+          <StockPickDialog title="Products on this page" param="linked_tea" onClose={picking.hide} keep={anyProduct}
             toggle={{ on: id => linkedIds.has(id), toggle: tea => void (linkedIds.has(tea.id) ? handleUnlink(tea.id) : handleLink(tea.id)) }} />
         )}
       </div>

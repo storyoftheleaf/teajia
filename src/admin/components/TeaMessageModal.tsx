@@ -15,7 +15,9 @@ import { StockPickDialog } from './StockPickDialog';
 
 type About = 'recommend' | 'sample';
 
-const toSend = (product: Product) => product.status === 'Active' && product.type !== 'Teaware' && product.stockGrams > 0;
+// A sample may be offered of any tea on sale; only teas in stock are recommended.
+const toSample = (product: Product) => product.status === 'Active' && product.type !== 'Teaware';
+const toRecommend = (product: Product) => toSample(product) && product.stockGrams > 0;
 
 /** The message as it goes out; empty until a tea is chosen. */
 export function teaMessage(about: About, firstName: string, teas: Product[], note: string, lastEventTitle?: string): string {
@@ -71,7 +73,7 @@ export const TeaMessageModal: React.FC<{
   };
 
   if (open) return (
-    <StockPickDialog title={about === 'sample' ? `A sample for ${firstName}` : `Teas for ${firstName}`} param="person_tea" keep={toSend} note={known}
+    <StockPickDialog title={about === 'sample' ? `A sample for ${firstName}` : `Teas for ${firstName}`} param="person_tea" keep={about === 'sample' ? toSample : toRecommend} note={known}
       toggle={{ on: id => chosen.includes(id), toggle }}
       onClose={() => { hide(); if (!chosen.length) onClose(); }}
       confirm={{ label: 'Write the message', onConfirm: hide, disabled: !chosen.length }} />
