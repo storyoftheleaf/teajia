@@ -71,7 +71,7 @@ const TeaFamilyPage: React.FC = () => {
               ))}
             </IndexList>
           </section>
-          <WebCorner at={`page:${family.id}`} className={SPACE.section} />
+          <WebCorner at={family.id} className={SPACE.section} />
           <WisdomCitedIn pageId={family.id} />
           <ReferenceFactSections
             facts={family.facts}

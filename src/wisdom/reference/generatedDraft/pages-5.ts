@@ -190,6 +190,9 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "武夷岩茶",
     "parentId": "oolong",
+    "madeIn": [
+      "wuyi-mountains"
+    ],
     "sourceIds": [
       "global-tea-hut-2018-10-p35",
       "qidan-roast-aroma-2024"

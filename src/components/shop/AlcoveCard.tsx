@@ -648,7 +648,7 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
         reading={reading}
         related={<>
           {composed && !privatePreview && (
-            <Suspense fallback={null}><WebCorner at={`tea:${item.id}`} className="alcove-body-section mt-7" /></Suspense>
+            <Suspense fallback={null}><WebCorner at={`t:${item.id}`} className="alcove-body-section mt-7" /></Suspense>
           )}
           {tableSection}{threadSection}
         </>}

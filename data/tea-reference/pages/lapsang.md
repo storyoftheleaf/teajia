@@ -5,6 +5,8 @@ kind: tea_type
 label: Lapsang Souchong (Zhengshan Xiaozhong)
 native_name: 正山小种
 parent: red
+made_in:
+  - wuyi-mountains
 visibility: public
 source_ids:
   - global-tea-hut-2017-06-p33

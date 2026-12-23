@@ -58,6 +58,10 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "福建白茶",
     "parentId": "white",
+    "madeIn": [
+      "fuding",
+      "zhenghe"
+    ],
     "sourceIds": [],
     "sections": [
       {
@@ -689,6 +693,9 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "正山小种",
     "parentId": "red",
+    "madeIn": [
+      "wuyi-mountains"
+    ],
     "sourceIds": [
       "global-tea-hut-2017-06-p33",
       "souchong-smoking-stages-2024"
@@ -840,6 +847,9 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "六安篓茶",
     "parentId": "dark",
+    "madeIn": [
+      "qimen"
+    ],
     "sourceIds": [],
     "sections": [
       {
@@ -885,95 +895,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "notice-aged",
         "label": "What people often notice in Liu An kept for years",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "liu-bao",
-    "slug": "liu-bao",
-    "kind": "tea_type",
-    "label": "Liu Bao",
-    "visibility": "public",
-    "nativeName": "六堡茶",
-    "parentId": "dark",
-    "sourceIds": [
-      "global-tea-hut-2017-12-p29",
-      "liupao-piling-du-2022"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Liu Bao is",
-        "sourceIds": []
-      },
-      {
-        "key": "nanyang-trade",
-        "label": "Who drank it, and why",
-        "sourceIds": []
-      },
-      {
-        "key": "nanyang-trade-history",
-        "label": "Tea for the tin mines",
-        "sourceIds": [
-          "global-tea-hut-2017-12-p29"
-        ]
-      },
-      {
-        "key": "making-traditional",
-        "label": "The farmhouse way",
-        "sourceIds": []
-      },
-      {
-        "key": "making-factory",
-        "label": "The factory way",
-        "sourceIds": []
-      },
-      {
-        "key": "making-factory-why",
-        "label": "What piling does to the taste",
-        "sourceIds": [
-          "liupao-piling-du-2022"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "How the trade fell and returned",
-        "sourceIds": []
-      },
-      {
-        "key": "age-young",
-        "label": "Young Liu Bao",
-        "sourceIds": []
-      },
-      {
-        "key": "age-settling",
-        "label": "Five to ten years",
-        "sourceIds": []
-      },
-      {
-        "key": "age-aged",
-        "label": "Ten years and more",
-        "sourceIds": []
-      },
-      {
-        "key": "old-stock",
-        "label": "Old stock",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing Liu Bao",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in aged Liu Bao",
         "sourceIds": []
       }
     ]

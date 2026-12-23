@@ -5,6 +5,8 @@ kind: tea_type
 label: Liu Bao
 native_name: 六堡茶
 parent: dark
+made_in:
+  - cangwu
 visibility: public
 source_ids:
   - global-tea-hut-2017-12-p29

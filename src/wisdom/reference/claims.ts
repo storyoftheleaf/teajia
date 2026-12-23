@@ -169,6 +169,8 @@ export interface DraftReferencePage {
   parentId?: string;
   /** Where a tea this word names sits: a family or type id, `any`, or `own` (under no family). Name-word pages only. */
   classOf?: string;
+  /** Place pages a type or named tea calls its home (front matter `made_in`). */
+  madeIn?: string[];
   sourceIds: readonly string[];
   sections: readonly { key: string; label: string; sourceIds: readonly string[]; unresolvedSourceIds?: readonly string[] }[];
 }

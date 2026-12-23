@@ -113,6 +113,9 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "安化黑茶",
     "parentId": "dark",
+    "madeIn": [
+      "anhua"
+    ],
     "sourceIds": [],
     "sections": [
       {
@@ -680,6 +683,9 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "凤凰单丛",
     "parentId": "oolong",
+    "madeIn": [
+      "phoenix-mountain"
+    ],
     "sourceIds": [
       "dancong-aroma-2020",
       "global-tea-hut-2022-06-p11",
@@ -858,6 +864,9 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "滇红",
     "parentId": "red",
+    "madeIn": [
+      "lincang"
+    ],
     "sourceIds": [
       "black-tea-assamica-processing-metabolomics-2024",
       "global-tea-hut-2017-02-p3",

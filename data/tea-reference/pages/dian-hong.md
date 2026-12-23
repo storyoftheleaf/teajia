@@ -5,6 +5,8 @@ kind: tea_type
 label: Dian Hong (Yunnan red)
 native_name: 滇红
 parent: red
+made_in:
+  - lincang
 visibility: public
 source_ids:
   - global-tea-hut-2017-02-p3

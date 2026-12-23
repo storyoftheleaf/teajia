@@ -190,7 +190,7 @@ export const ClaimPage: React.FC<{ kind?: ClaimPageKind }> = ({ kind = 'leaf_gra
             )}
           </div>
 
-          <WebCorner at={`page:${page.id}`} className={SPACE.section} />
+          <WebCorner at={page.id} className={SPACE.section} />
           <WisdomCitedIn pageId={page.id} always />
 
           <ReferenceFactSections

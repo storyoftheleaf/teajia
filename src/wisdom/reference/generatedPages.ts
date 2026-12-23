@@ -122,6 +122,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Anhua dark tea",
       "nativeName": "安化黑茶",
       "parentId": "dark",
+      "madeIn": [
+        "anhua"
+      ],
       "sourceIds": [],
       "sections": [
         {
@@ -687,6 +690,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Phoenix Dancong",
       "nativeName": "凤凰单丛",
       "parentId": "oolong",
+      "madeIn": [
+        "phoenix-mountain"
+      ],
       "sourceIds": [
         "dancong-aroma-2020",
         "global-tea-hut-2022-06-p11",
@@ -891,6 +897,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Dian Hong (Yunnan red)",
       "nativeName": "滇红",
       "parentId": "red",
+      "madeIn": [
+        "lincang"
+      ],
       "sourceIds": [
         "black-tea-assamica-processing-metabolomics-2024",
         "global-tea-hut-2017-02-p3",
@@ -1071,6 +1080,10 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Fujian white",
       "nativeName": "福建白茶",
       "parentId": "white",
+      "madeIn": [
+        "fuding",
+        "zhenghe"
+      ],
       "sourceIds": [],
       "sections": [
         {
@@ -1684,6 +1697,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Lapsang Souchong (Zhengshan Xiaozhong)",
       "nativeName": "正山小种",
       "parentId": "red",
+      "madeIn": [
+        "wuyi-mountains"
+      ],
       "sourceIds": [
         "global-tea-hut-2017-06-p33",
         "souchong-smoking-stages-2024"
@@ -1851,6 +1867,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Liu An",
       "nativeName": "六安篓茶",
       "parentId": "dark",
+      "madeIn": [
+        "qimen"
+      ],
       "sourceIds": [],
       "sections": [
         {
@@ -1916,6 +1935,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Liu Bao",
       "nativeName": "六堡茶",
       "parentId": "dark",
+      "madeIn": [
+        "cangwu"
+      ],
       "sourceIds": [
         "global-tea-hut-2017-12-p29",
         "liupao-piling-du-2022"
@@ -3156,6 +3178,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Sichuan border tea",
       "nativeName": "南路边茶",
       "parentId": "dark",
+      "madeIn": [
+        "ya-an"
+      ],
       "sourceIds": [],
       "sections": [
         {
@@ -3377,6 +3402,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Taiwan oolong",
       "nativeName": "台灣烏龍茶",
       "parentId": "oolong",
+      "madeIn": [
+        "taiwan"
+      ],
       "sourceIds": [],
       "sections": [
         {
@@ -3554,6 +3582,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Tieguanyin",
       "nativeName": "铁观音",
       "parentId": "oolong",
+      "madeIn": [
+        "anxi"
+      ],
       "sourceIds": [],
       "sections": [
         {
@@ -4000,6 +4031,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Wuyi rock tea (yancha)",
       "nativeName": "武夷岩茶",
       "parentId": "oolong",
+      "madeIn": [
+        "wuyi-mountains"
+      ],
       "sourceIds": [
         "global-tea-hut-2018-10-p35",
         "qidan-roast-aroma-2024"

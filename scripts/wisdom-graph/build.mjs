@@ -50,68 +50,6 @@ function parseCsv(text) {
   return body.filter(cells => cells.length > 1).map(cells => Object.fromEntries(head.map((key, at) => [key, cells[at] ?? ''])));
 }
 
-/**
- * Where each country and page sits in the whole-web view, worked out once here so the
- * page draws at once. A radial tree: places grow out from their countries, kinds from
- * their families, and the words open to any tea sit in their own wedge, so a found-on
- * tie crosses the middle. Each wedge is as wide as the pages it holds. Every entry is
- * [x, y, angle in degrees] in a 1000 by 1000 box; the angle turns its label outward.
- */
-function layoutWeb(countries, pages) {
-  const byId = new Map(pages.map(page => [page.id, page]));
-  const up = page => page.parent && byId.has(page.parent) ? `page:${page.parent}`
-    : page.country ? `country:${page.country}`
-    : page.kindOf && byId.has(page.kindOf) ? `page:${page.kindOf}`
-    : page.open ? 'wedge:open' : 'wedge:kinds';
-  const children = new Map();
-  const add = (parent, child) => { if (!children.has(parent)) children.set(parent, []); children.get(parent).push(child); };
-  for (const country of countries) add('wedge:places', `country:${country.id}`);
-  for (const page of pages) add(up(page), `page:${page.id}`);
-  const labelOf = id => id.startsWith('country:') ? id : byId.get(id.slice(5))?.label ?? id;
-  for (const list of children.values()) list.sort((a, b) => labelOf(a).localeCompare(labelOf(b)));
-  const leaves = new Map();
-  const count = id => {
-    if (leaves.has(id)) return leaves.get(id);
-    const kids = children.get(id) ?? [];
-    const total = kids.length ? kids.reduce((sum, kid) => sum + count(kid), 0) : 1;
-    leaves.set(id, total);
-    return total;
-  };
-  const wedges = ['wedge:places', 'wedge:kinds', 'wedge:open'].filter(id => children.has(id));
-  const all = wedges.reduce((sum, id) => sum + count(id), 0);
-  const depthOf = new Map();
-  const walkDepth = (id, depth) => { depthOf.set(id, depth); for (const kid of children.get(id) ?? []) walkDepth(kid, depth + 1); };
-  for (const wedge of wedges) walkDepth(wedge, 0);
-  // Every leaf sits on the outer ring, so the words have the most room; the pages
-  // that hold others sit on inner rings by depth.
-  const deepest = Math.max(...depthOf.values());
-  const step = 300 / Math.max(deepest - 1, 1);
-  const out = {};
-  const gap = 0.06; // radians left empty between wedges
-  const usable = Math.PI * 2 - gap * wedges.length;
-  let start = -Math.PI / 2;
-  const place = (id, from, to) => {
-    const depth = depthOf.get(id);
-    if (depth > 0) {
-      const angle = (from + to) / 2;
-      const radius = children.has(id) ? 90 + (depth - 1) * step : 390;
-      out[id] = [Math.round(500 + Math.cos(angle) * radius), Math.round(500 + Math.sin(angle) * radius), Math.round((angle * 180) / Math.PI)];
-    }
-    let at = from;
-    for (const kid of children.get(id) ?? []) {
-      const width = ((to - from) * count(kid)) / count(id);
-      place(kid, at, at + width);
-      at += width;
-    }
-  };
-  for (const wedge of wedges) {
-    const width = (usable * count(wedge)) / all;
-    place(wedge, start, start + width);
-    start += width + gap;
-  }
-  return out;
-}
-
 const slug = value => value.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 export async function wisdomGraph() {
@@ -138,7 +76,11 @@ export async function wisdomGraph() {
       relations: {
         belongs_to: page.parentId ? [`page:${page.parentId}`] : country ? [`country:${slug(country)}`] : [],
         // "is a kind of": a grade or named tea that truly sits under one family or type.
-        related: page.classOf && !['any', 'own'].includes(page.classOf) ? [`page:${page.classOf}`] : [],
+        related: [
+          ...(page.classOf && !['any', 'own'].includes(page.classOf) ? [`page:${page.classOf}`] : []),
+          // "made in": the place a type or named tea calls its home.
+          ...(page.madeIn ?? []).map(placeId => `page:${placeId}`),
+        ],
       },
     });
   }
@@ -207,11 +149,12 @@ export async function wisdomGraph() {
       ...(kindOf ? { kindOf } : {}),
       ...(page.classOf === 'any' || page.classOf === 'own' ? { open: page.classOf } : {}),
       ...(found.length ? { foundOn: found } : {}),
+      ...(page.madeIn?.some(placeId => isPublic(`page:${placeId}`)) ? { madeIn: page.madeIn.filter(placeId => isPublic(`page:${placeId}`)) } : {}),
     };
   });
   const countryList = [...countries].filter(([id]) => isPublic(id)).map(([id, name]) => ({ id: id.slice('country:'.length), name }))
     .sort((a, b) => a.id.localeCompare(b.id));
-  const result = { countries: countryList, pages: publicPages, teas, layout: layoutWeb(countryList, publicPages) };
+  const result = { countries: countryList, pages: publicPages, teas };
   return { result, problems };
 }
 

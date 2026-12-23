@@ -5,6 +5,8 @@ kind: tea_type
 label: Sichuan border tea
 native_name: 南路边茶
 parent: dark
+made_in:
+  - ya-an
 visibility: public
 source_ids:
 ---

@@ -7,7 +7,7 @@
  */
 import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { useWebShop } from '../../../pages/wisdom/WisdomWeb';
+import { useWebData } from '../../../pages/wisdom/WisdomWeb';
 import { mapHref, webGaps, type WebGap } from '../../../wisdom/web';
 import { WISDOM_TYPE } from './config';
 
@@ -30,8 +30,8 @@ const GapList: React.FC<{ title: string; gaps: WebGap[] }> = ({ title, gaps }) =
 );
 
 export const WebGaps: React.FC = () => {
-  const shop = useWebShop();
-  const gaps = useMemo(() => (shop.size ? webGaps(shop) : null), [shop]);
+  const web = useWebData();
+  const gaps = useMemo(() => (web.teas.size ? webGaps(web) : null), [web]);
   if (!gaps) return null;
   return (
     <div className="mt-10 border-t border-tea-border pt-6">

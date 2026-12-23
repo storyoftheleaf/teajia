@@ -5,6 +5,9 @@ kind: tea_type
 label: Fujian white
 native_name: 福建白茶
 parent: white
+made_in:
+  - fuding
+  - zhenghe
 visibility: public
 source_ids:
 ---

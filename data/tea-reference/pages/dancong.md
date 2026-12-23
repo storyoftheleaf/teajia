@@ -5,6 +5,8 @@ kind: tea_type
 label: Phoenix Dancong
 native_name: 凤凰单丛
 parent: oolong
+made_in:
+  - phoenix-mountain
 visibility: public
 source_ids:
   - global-tea-hut-2022-06-p11

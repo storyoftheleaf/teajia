@@ -159,7 +159,7 @@ const NamedTeaPage: React.FC = () => {
 
       <EntryResearchSection entryKind="namedTea" entryId={tea.id} entry={tea} />
 
-      <WebCorner at={`page:${tea.id}`} className={SPACE.section} />
+      <WebCorner at={tea.id} className={SPACE.section} />
       <WisdomRelatedMaterial identity={{ nodeType: 'named_tea', nodeId: tea.id }} />
       <EntryAuthorship id={tea.id} />
 

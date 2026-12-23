@@ -100,7 +100,7 @@ const TeaTypePage: React.FC = () => {
               </IndexList>
             </section>
           )}
-          <WebCorner at={`page:${type.id}`} className={SPACE.section} />
+          <WebCorner at={type.id} className={SPACE.section} />
           <WisdomCitedIn pageId={type.id} />
           <ReferenceFactSections
             facts={type.facts}

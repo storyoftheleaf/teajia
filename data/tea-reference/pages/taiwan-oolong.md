@@ -5,6 +5,8 @@ kind: tea_type
 label: Taiwan oolong
 native_name: 台灣烏龍茶
 parent: oolong
+made_in:
+  - taiwan
 visibility: public
 source_ids:
 ---

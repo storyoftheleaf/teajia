@@ -241,7 +241,7 @@ const RegionPage: React.FC = () => {
 
       <EntryResearchSection entryKind="region" entryId={region.id} entry={region} />
 
-      <WebCorner at={`page:${region.id}`} className={SPACE.section} />
+      <WebCorner at={region.id} className={SPACE.section} />
       <WisdomRelatedMaterial identity={{ nodeType: 'region', nodeId: region.id }} />
       <EntryAuthorship id={region.id} />
 

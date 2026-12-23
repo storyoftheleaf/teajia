@@ -240,6 +240,9 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "南路边茶",
     "parentId": "dark",
+    "madeIn": [
+      "ya-an"
+    ],
     "sourceIds": [],
     "sections": [
       {
@@ -441,6 +444,9 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "台灣烏龍茶",
     "parentId": "oolong",
+    "madeIn": [
+      "taiwan"
+    ],
     "sourceIds": [],
     "sections": [
       {
@@ -600,6 +606,9 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "铁观音",
     "parentId": "oolong",
+    "madeIn": [
+      "anxi"
+    ],
     "sourceIds": [],
     "sections": [
       {
