@@ -30,6 +30,18 @@ By the trade’s own telling, red tea began in the Wuyi mountains of northern Fu
 
 Wild on a tea’s name is used loosely. Truly wild tea comes from trees that grew up by themselves in forest and were never planted or tended, and very little of it reaches the market. Much of what is sold as wild comes from gardens that were planted and then left alone for years, which the trade calls huang ye, wild-grown tea. The word on the label is the seller’s, and on its own it does not say which of the two a tea is.
 
+## Old-method in one line {#old-method-line}
+
+Old-method, gu fa, says a tea was made the older way; on a Yunnan red it usually points to drying in the sun.
+
+## What old-method means on a red tea {#old-method}
+
+Old-method, gu fa in Chinese, is what a seller writes on a tea made in what they hold to be the older way, with more hand work and fewer newer machine steps. The word is used on pu’er as well as red tea, and no agreed definition says which steps it takes. On a Yunnan red it usually points to the last drying being done in the sun instead of in a hot drier, the finish also sold as shai hong. It matters because that finish changes the cup. The word alone does not tell you how a particular tea was made.
+
+## What sun drying changes {#old-method-why}
+
+The clearest difference is heat. Red tea dried in a hot drier has its leaf enzymes stopped quickly, its last grassy smells driven off and its aroma lifted. Sun drying comes after the same withering, rolling and oxidising, but it is far slower and cooler. The trade holds that this leaves the leaf less fixed, so the tea goes on changing in storage, and that its aroma is quieter than that of oven-dried red, sometimes with a sour edge while young. It also waits on the weather, because it needs sun. Which other steps were done by hand is something only the maker can say.
+
 ## Keeping red tea {#ageing}
 
 Red tea has no tradition of ageing. It is a tea to drink fresh: sealed, it keeps its quality for about a year and a half to three years, and after that it turns flatter.
