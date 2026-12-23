@@ -282,8 +282,8 @@ const BasicInfoSection: React.FC<BasicInfoSectionProps> = ({
                   onChange={e => onUpdateField('format', e.target.value as EventFormat)}
                   className={selectClass}
                 >
-                  <option value="private_tasting">Private Tasting</option>
-                  <option value="public_tasting">Public Tasting</option>
+                  <option value="private_tasting">Private tasting</option>
+                  <option value="public_tasting">Public tasting</option>
                   <option value="workshop">Workshop</option>
                   <option value="pop_up">Pop-up</option>
                   <option value="wholesale_showing">Wholesale Showing</option>

@@ -127,7 +127,7 @@ const FullStockLedger: React.FC<StockLedgerPanelProps> = ({
         {onClose && (
           <button onClick={onClose} className="text-xs text-tea-text-sec active:text-tea-text transition-colors py-1.5 px-3 -ml-3 rounded-xl">Close</button>
         )}
-        <h4 className="text-ui-13 uppercase tracking-[0.1em] text-tea-text-sec font-medium">Stock History</h4>
+        <h4 className="text-ui-13 uppercase tracking-[0.1em] text-tea-text-sec font-medium">Stock history</h4>
         {onClose && <div className="w-12" />}
       </div>
       <p className="text-sm text-tea-text font-serif mb-3">{productName}</p>

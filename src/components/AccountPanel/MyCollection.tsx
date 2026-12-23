@@ -1,4 +1,5 @@
 
+import { PageBack } from '../shared/PageBack';
 import React, { useState, useMemo } from 'react';
 import { Icons } from '../Icons';
 import { AnimatePresence } from 'framer-motion';
@@ -48,25 +49,13 @@ export const MyCollection: React.FC<MyCollectionProps> = ({ onBack, onViewItem }
   const handleShare = () => { void share(shareTarget); };
   const handleCopyLink = () => { void copy(buildShareUrl()); };
 
-  // Back button, top-left, matches Cancel/Back/Close rules
-  const BackButton = (
-    <button
-      onClick={onBack}
-      className="inline-flex min-h-tap items-center gap-1.5 text-tea-text-sec hover:text-tea-text transition-colors mb-6"
-      aria-label="Back"
-    >
-      <Icons.Back className="w-4 h-4" />
-      <span className="text-ui-13">Back</span>
-    </button>
-  );
-
   // With nothing saved, the one way to start, then what there is to see.
   if (favoriteItems.length === 0) {
     return (
       <div className="animate-[fadeIn_0.3s_ease-out]">
-        {BackButton}
+        <PageBack onBack={onBack} className="mb-4" />
         <p className="text-ui-14 text-tea-text-sec leading-relaxed">
-          Tap the heart icon on any tea in the shop to start building your collection.
+          Tap Keep on any tea in the shop and it waits here.
         </p>
         <WhatThereIs rooms={1} doors={tableDoors()} />
       </div>
@@ -75,12 +64,12 @@ export const MyCollection: React.FC<MyCollectionProps> = ({ onBack, onViewItem }
 
   return (
     <div className="animate-[fadeIn_0.3s_ease-out]">
-      {BackButton}
+      <PageBack onBack={onBack} className="mb-4" />
 
       {/* Header, narrow form chrome, title left, share right */}
       <div className="flex items-end justify-between mb-5 gap-3">
         <div className="min-w-0">
-          <h3 className="h3">My Collection</h3>
+          <h1 className="h1">Kept teas</h1>
           <p className="text-ui-12 text-tea-text-dim mt-0.5">
             {favoriteItems.length} {favoriteItems.length === 1 ? 'tea' : 'teas'} kept
           </p>

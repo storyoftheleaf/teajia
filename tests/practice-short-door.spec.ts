@@ -71,7 +71,7 @@ test('a stranger joins from Add your tasting with three fields, lands in the tas
     await page.getByLabel('Name').fill(`Neo ${tag}`);
     await page.getByLabel('Email').fill(email);
     await page.getByLabel('Password', { exact: true }).fill('door-fixture-1');
-    await page.getByRole('button', { name: 'Create Account' }).click();
+    await page.getByRole('button', { name: 'Create account' }).click();
     await expect(page.getByLabel('Verification code')).toBeVisible();
     await expect.poll(() => code).toMatch(/^\d{6}$/);
     await page.getByLabel('Verification code').fill(code);

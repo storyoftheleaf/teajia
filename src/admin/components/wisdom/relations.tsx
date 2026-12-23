@@ -324,7 +324,7 @@ const RelationEditor: React.FC<EditorProps> = ({ identity, onCancel, onSave, pen
             <span>Stable target ID</span>
             <input value={targetId} onChange={event => setTargetId(event.target.value)} placeholder="Stable target ID" className="min-h-tap w-full rounded-md border border-tea-border bg-tea-bg px-3 text-ui-12 text-tea-text placeholder:text-tea-text-dim focus:border-tea-gold focus:outline-none" />
             <span className="block text-ui-10">{relationTargetGuidance(targetType)}</span>
-            {targetType === 'tea_profile' && <a href="/admin/catalog" className="tap-target inline-block pt-1 text-ui-11 text-tea-gold hover:text-tea-gold-lt">Open Catalog</a>}
+            {targetType === 'tea_profile' && <a href="/admin/catalog" className="tap-target inline-block pt-1 text-ui-11 text-tea-gold hover:text-tea-gold-lt">Open catalog</a>}
           </label>
         )}
       </div>

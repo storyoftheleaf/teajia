@@ -83,7 +83,7 @@ test('the host can set, reload, and clear the wording guests see', async ({ page
   const save = async () => {
     const updated = page.waitForResponse(response =>
       response.request().method() === 'PUT' && new URL(response.url()).pathname === adminApiPath);
-    await page.getByRole('button', { name: 'Update Event' }).click();
+    await page.getByRole('button', { name: 'Update event' }).click();
     expect((await updated).ok()).toBe(true);
   };
 
@@ -147,7 +147,7 @@ test('a 141-character note is refused before the event update', async ({ page })
 
   await note.evaluate(input => input.removeAttribute('maxlength'));
   await note.fill(limit + 'y');
-  await page.getByRole('button', { name: 'Update Event' }).click();
+  await page.getByRole('button', { name: 'Update event' }).click();
   await expect(page.getByText('Keep the contribution note to 140 characters or fewer.')).toBeVisible();
   expect(writes).toHaveLength(0);
 });
@@ -156,7 +156,7 @@ test('the launch flag hides the editor control and the saved public line', async
   const writes = await installFixture(page, false);
   await openEditor(page);
   await expect(page.getByRole('combobox', { name: 'Contribution', exact: true })).toHaveCount(0);
-  await page.getByRole('button', { name: 'Update Event' }).click();
+  await page.getByRole('button', { name: 'Update event' }).click();
   await expect.poll(() => writes.length).toBe(1);
   expect(writes[0]).not.toHaveProperty('contribution_kind');
   expect(writes[0]).not.toHaveProperty('contribution_note');

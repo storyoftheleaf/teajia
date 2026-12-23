@@ -217,7 +217,7 @@ const AdminPage = ({ children }: { children: React.ReactNode }) => (
 const ProtectedRoute = ({ hasAccess, isLoggingIn, children }: { hasAccess: boolean; isLoggingIn?: boolean; children: React.ReactNode }) => {
   if (!hasAccess) {
     if (isLoggingIn) return null;
-    return <div className="p-12 text-center text-tea-text-sec font-serif">Access Restricted</div>;
+    return <div className="p-12 text-center text-tea-text-sec font-serif">Access restricted</div>;
   }
   return <>{children}</>;
 };
@@ -444,7 +444,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
                 <AlertTriangle className="text-tea-gold" size={32} />
               </div>
             </div>
-            <h2 className="text-xl font-serif text-tea-text mb-2">Setup Required</h2>
+            <h2 className="text-xl font-serif text-tea-text mb-2">Setup required</h2>
             <p className="text-tea-text-sec text-sm mb-6 leading-relaxed">
                 The application cannot connect to the database. Please configure your API credentials to continue.
             </p>

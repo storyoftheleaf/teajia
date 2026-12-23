@@ -1,4 +1,5 @@
 import React from 'react';
+import { stampMoment } from '../../lib/serverStamp';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useStepParam } from '../../hooks/useStepParam';
@@ -127,7 +128,7 @@ export const ActivityView: React.FC<ActivityViewProps> = ({ products, canManageI
       <div className="flex-shrink-0">
         <div className="mx-auto w-full max-w-6xl px-4 md:px-6">
           <header className="flex min-w-0 flex-col gap-0.5 pb-1 pt-6 lg:flex-row lg:items-baseline lg:gap-4">
-            <h1 className="font-display text-ui-26 font-normal leading-tight tracking-[0.02em] text-tea-text lg:text-ui-32">Sales</h1>
+            <h1 className="h2">Sales</h1>
             <p className={`${NOTE} text-ui-13`}>Orders, payments, and customer inquiries</p>
           </header>
           <div className="flex flex-wrap items-center gap-x-2 border-b border-tea-border">
@@ -332,7 +333,7 @@ function InquiriesView({ accountId, accountReady, children }: { accountId: strin
         kind="Inquiry"
         refText={inq.source && inq.source !== 'cart' ? inq.source : undefined}
         title={inq.name}
-        sub={<>{inq.email}{inq.phone && <><Dot />{inq.phone}</>}<Dot />{new Date(inq.created_at).toLocaleString()}</>}
+        sub={<>{inq.email}{inq.phone && <><Dot />{inq.phone}</>}<Dot />{stampMoment(inq.created_at)}</>}
       >
         <SheetSection>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">

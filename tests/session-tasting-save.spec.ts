@@ -209,7 +209,7 @@ test('quick and full tasting share the same impression, wheel and journal record
   });
 
   await page.goto('/m/quick-full');
-  await expect(page.getByRole('heading', { name: 'Session Complete', exact: true })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Session complete', exact: true })).toBeVisible();
   await expect(quick).toHaveCount(0);
 
   attended = 1;

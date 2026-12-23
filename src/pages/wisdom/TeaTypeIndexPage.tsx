@@ -1,6 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useTeaReferenceCatalogue } from '../../wisdom/reference/client';
+import '../../wisdom/reference/wisdomDataEager';
 import {
   AXIS_INDENT,
   FACT,
@@ -53,7 +54,7 @@ const TeaTypeIndexPage: React.FC = () => {
                     key={family.id}
                     to={`/wisdom/family/${family.id}`}
                     name={family.name}
-                    cells={[`${children.length} ${children.length === 1 ? 'type' : 'types'}`]}
+                    cells={[children.length ? `${children.length} ${children.length === 1 ? 'type' : 'types'}` : undefined]}
                   />
                 );
               })}

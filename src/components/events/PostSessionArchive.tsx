@@ -36,7 +36,7 @@ const PostSessionArchive: React.FC<PostSessionArchiveProps> = ({
     <div className={`${className}`}>
       <div className="text-center mb-8">
         <p className="text-ui-10 uppercase tracking-[0.3em] text-tea-gold mb-2">Archive</p>
-        <h3 className="font-serif text-2xl text-tea-text">Session Complete</h3>
+        <h3 className="font-serif text-2xl text-tea-text">Session complete</h3>
       </div>
 
       {/* Tea Ledger */}
@@ -44,7 +44,7 @@ const PostSessionArchive: React.FC<PostSessionArchiveProps> = ({
         <div className="mb-10">
           <div className="flex items-center gap-2 mb-5">
             <TeaLeafIcon className="w-4 h-4 text-tea-gold" />
-            <h4 className="text-ui-11 uppercase tracking-[0.2em] text-tea-text-sec">Tea Ledger</h4>
+            <h4 className="text-ui-11 uppercase tracking-[0.2em] text-tea-text-sec">Tea ledger</h4>
           </div>
           <div className="space-y-5">
             {[...teaMenu!].sort((a, b) => (a.brewOrder ?? 0) - (b.brewOrder ?? 0)).map((item, idx) => (
@@ -88,7 +88,7 @@ const PostSessionArchive: React.FC<PostSessionArchiveProps> = ({
         <div className="mb-10">
           <div className="flex items-center gap-2 mb-5">
             <MessageCircle className="w-4 h-4 text-tea-gold" />
-            <h4 className="text-ui-11 uppercase tracking-[0.2em] text-tea-text-sec">Guests Said</h4>
+            <h4 className="text-ui-11 uppercase tracking-[0.2em] text-tea-text-sec">Guests said</h4>
           </div>
           <div className="bg-tea-surface border border-tea-border rounded-md p-5">
             <div className="space-y-3">
@@ -120,7 +120,7 @@ const PostSessionArchive: React.FC<PostSessionArchiveProps> = ({
         <div className="mb-10">
           <div className="flex items-center gap-2 mb-5">
             <Music className="w-4 h-4 text-tea-gold" />
-            <h4 className="text-ui-11 uppercase tracking-[0.2em] text-tea-text-sec">Session Playlist</h4>
+            <h4 className="text-ui-11 uppercase tracking-[0.2em] text-tea-text-sec">Session playlist</h4>
           </div>
           {playlistUrl!.includes('spotify.com') ? (
             <div className="rounded-md overflow-hidden border border-tea-border">

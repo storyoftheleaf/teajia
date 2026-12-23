@@ -102,10 +102,10 @@ test('synthetic contributor and article publish through the complete workflow', 
   await page.goto('/admin/magazine');
   await page.reload();
   const contributorsResponse = page.waitForResponse(response => new URL(response.url()).pathname === '/api/admin/contributor-options' && response.request().method() === 'GET');
-  await page.getByRole('button', { name: 'New Article' }).first().click();
+  await page.getByRole('button', { name: 'New article' }).first().click();
   await expect((await contributorsResponse).json()).resolves.toMatchObject({ contributors: [{ id: contributorFixture.id }] });
   await page.getByPlaceholder('Article title').fill(articleFixture.title);
-  const mobileMetadata = page.getByText('Article Metadata', { exact: true });
+  const mobileMetadata = page.getByText('Article metadata', { exact: true });
   if (await mobileMetadata.isVisible()) await mobileMetadata.click();
   await page.locator('select[aria-label="Author"]:visible').selectOption(articleFixture.author_id);
   await page.locator('select[aria-label="Pull quote subject"]:visible').selectOption(articleFixture.pull_quote_subject);

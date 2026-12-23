@@ -1027,7 +1027,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({ isOpen, onClos
 
               <div className="grid grid-cols-3 gap-4">
                 <div>
-                  <label className={labelStyle}>Batch Cost</label>
+                  <label className={labelStyle}>Batch cost</label>
                   <div className="flex items-baseline gap-1.5 border-b border-tea-border focus-within:border-tea-accent-sub transition-colors">
                     <select
                       name="costCurrency" value={formData.costCurrency} onChange={handleChange}
@@ -1180,11 +1180,11 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({ isOpen, onClos
           >
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className={labelStyle}>Given Name</label>
+                <label className={labelStyle}>Given name</label>
                 <input name="givenName" value={formData.givenName} onChange={handleChange} autoComplete="off" onFocus={(e) => { setTimeout(() => { e.target.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 300); }} className={inputStyle} placeholder="e.g. Mist Walker" />
               </div>
               <div>
-                <label className={labelStyle}>Chinese Name</label>
+                <label className={labelStyle}>Chinese name</label>
                 <input name="chineseName" value={formData.chineseName} onChange={handleChange} autoComplete="off" onFocus={(e) => { setTimeout(() => { e.target.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 300); }} className={inputStyle} placeholder="e.g. 阿里山" />
               </div>
               <div>
@@ -1251,7 +1251,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({ isOpen, onClos
                       <div className={`block w-7 h-3.5 rounded-full transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-tea-gold/50 peer-focus-visible:ring-offset-1 peer-focus-visible:ring-offset-tea-bg ${formData.showWisdom ? 'bg-tea-gold/30' : 'bg-tea-border'}`}></div>
                       <div className={`absolute left-0.5 top-0.5 bg-tea-text w-2.5 h-2.5 rounded-full transition-transform ${formData.showWisdom ? 'translate-x-3.5 bg-tea-gold' : ''}`}></div>
                     </div>
-                    <span className="text-ui-10 uppercase tracking-wider text-tea-text-sec group-hover/toggle:text-tea-text transition-colors">Show Publicly</span>
+                    <span className="text-ui-10 uppercase tracking-wider text-tea-text-sec group-hover/toggle:text-tea-text transition-colors">Show publicly</span>
                   </label>
                 </div>
               )}
@@ -1279,7 +1279,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({ isOpen, onClos
                 {/* Tasting Taxonomy Picker */}
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className={`${labelStyle} mb-0`}>Tasting Notes</label>
+                    <label className={`${labelStyle} mb-0`}>Tasting notes</label>
                     {(() => {
                       const hasTerms = flattenTastingNotes(tastingData).length > 0;
                       const isOwner = productTastingIsOwner(initialData?.tastingSource, tastingExplicitlyEdited);
@@ -1367,7 +1367,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({ isOpen, onClos
 
                 {/* Experience */}
                 <div>
-                  <label className={labelStyle}>Experience Description</label>
+                  <label className={labelStyle}>Experience description</label>
                   <textarea
                     name="experience" value={formData.experience}
                     onChange={(e) => { handleChange(e); setFormData(prev => ({ ...prev, isCustomWisdom: true })); }}
@@ -1421,7 +1421,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({ isOpen, onClos
                 {/* Tea Key, cross-account review anchor */}
                 <div className="pt-2 border-t border-tea-border">
                   <label className={labelStyle}>
-                    Network Tea Key
+                    Network tea key
                     <span className="text-tea-text-dim text-xs font-normal ml-2">for shared reviews across stores</span>
                   </label>
                   <input
@@ -1459,7 +1459,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({ isOpen, onClos
               >
                 <option value="Active" className="bg-tea-surface text-tea-text">Active</option>
                 <option value="Draft" className="bg-tea-surface text-tea-text">Draft</option>
-                <option value="Sold Out" className="bg-tea-surface text-tea-text">Sold Out</option>
+                <option value="Sold Out" className="bg-tea-surface text-tea-text">Sold out</option>
               </select>
             </div>
 
@@ -1565,7 +1565,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({ isOpen, onClos
           <div className="px-6 py-4 border-t border-tea-border">
             <div className="flex items-center gap-2 mb-3">
               <Compass size={13} className="text-tea-gold shrink-0" />
-              <h3 className="text-xs uppercase tracking-wider text-tea-gold/70 font-bold">Field Origin</h3>
+              <h3 className="text-xs uppercase tracking-wider text-tea-gold/70 font-bold">Field origin</h3>
             </div>
             {compassSourceLoading ? (
               <div className="flex items-center gap-2 text-tea-text-dim text-xs">
@@ -1636,7 +1636,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({ isOpen, onClos
         {isEditMode && formData.teaKey && (
           <div className="px-6 py-4 border-t border-tea-border">
             <h3 className="text-xs uppercase tracking-wider text-tea-gold/70 font-bold mb-3">
-              Network Reviews
+              Network reviews
             </h3>
             <TeaReviewsPanel
               teaKey={formData.teaKey}

@@ -155,7 +155,7 @@ const StoryCardsBriefing: React.FC<StoryCardsBriefingProps> = ({
                 onClick={onComplete}
                 className="btn-primary btn-primary btn-primary-lg tap-target cta-solid-hover pointer-events-auto mt-10 flex border border-tea-gold text-tea-gold"
               >
-                View Your Ticket
+                View your ticket
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             )}

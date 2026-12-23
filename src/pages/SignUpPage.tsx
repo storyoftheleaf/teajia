@@ -300,7 +300,7 @@ export default function SignUpPage() {
           {loading ? (
             <div className="w-4 h-4 border-2 border-tea-bg/30 border-t-tea-bg rounded-full animate-spin" />
           ) : (
-            'Create Account'
+            'Create account'
           )}
         </button>
       </form>

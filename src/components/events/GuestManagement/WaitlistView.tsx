@@ -165,7 +165,7 @@ const WaitlistView: React.FC<WaitlistViewProps> = ({
 
         <div className="p-6 bg-tea-surface border border-tea-border rounded-md mb-8 text-center">
           <p className="text-ui-10 uppercase tracking-[0.3em] text-tea-text-sec mb-3">
-            Your Status
+            Your status
           </p>
           <h2 className="font-serif text-xl text-tea-text-sec mb-2">
             {personsTableWords ? "You're on the waiting list." : "You're on the list."}

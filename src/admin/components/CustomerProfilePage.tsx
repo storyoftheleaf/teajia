@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { stampDay } from '../../lib/serverStamp';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useAdminBack } from '../hooks/useAdminBack';
 import {
@@ -146,7 +147,7 @@ const OwnerPrivateNote: React.FC<{
         <div>
           <div className="flex items-center gap-2">
             <Lock size={13} className="text-tea-gold" />
-            <h3 className="h3">Owner Private Note</h3>
+            <h3 className="h3">Owner private note</h3>
           </div>
           <p className="text-ui-12 text-tea-text-dim mt-1">
             Visible only to owner-tier accounts.
@@ -227,7 +228,7 @@ const SampleOfferModal: React.FC<{
           >
             <X size={18} />
           </button>
-          <h3 className="h3">Send Sample to {firstName}</h3>
+          <h3 className="h3">Send sample to {firstName}</h3>
           <span className="w-7" aria-hidden="true" />
         </div>
         <div className="p-4 flex-1 overflow-y-auto space-y-4">
@@ -487,7 +488,7 @@ const CustomerProfile = ({ customerId }: { customerId: string }) => {
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-tea-surface border border-tea-border text-tea-text-sec hover:text-tea-text text-xs font-semibold transition-colors"
             >
               <Edit3 size={13} />
-              <span>Edit Profile</span>
+              <span>Edit profile</span>
             </button>
           </div>
         </div>
@@ -526,21 +527,21 @@ const CustomerProfile = ({ customerId }: { customerId: string }) => {
                 className="btn-primary"
               >
                 <Leaf size={13} />
-                <span>Recommend Teas</span>
+                <span>Recommend teas</span>
               </button>
               <button
                 onClick={() => setShowSample(true)}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-tea-surface border border-tea-border text-tea-text-sec hover:text-tea-text text-xs font-semibold transition-colors"
               >
                 <Package size={13} />
-                <span>Send Sample</span>
+                <span>Send sample</span>
               </button>
               <button
                 onClick={() => setShowInvoice(true)}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-tea-surface border border-tea-border text-tea-text-sec hover:text-tea-text text-xs font-semibold transition-colors"
               >
                 <ShoppingBag size={13} />
-                <span>Create Invoice</span>
+                <span>Create invoice</span>
               </button>
               {whatsappHandle && (
                 <a
@@ -594,7 +595,7 @@ const CustomerProfile = ({ customerId }: { customerId: string }) => {
               : disc.dispositionName || 'Tea profile';
             return (
               <section className="bg-tea-surface border border-tea-border rounded-xl p-5">
-                <h3 className="h3 mb-1">Tea Profile</h3>
+                <h3 className="h3 mb-1">Tea profile</h3>
                 <p className="label-caps text-tea-text-dim mb-4">What draws them · from onboarding</p>
                 <div className="bg-tea-bg border border-tea-border rounded-xl p-4">
                   <div className="font-display text-ui-20 text-tea-text leading-tight">{name}</div>
@@ -611,7 +612,7 @@ const CustomerProfile = ({ customerId }: { customerId: string }) => {
                     {disc.level && <StatusPill variant="draft">{disc.level}</StatusPill>}
                     {disc.completedAt && (
                       <span className="label-caps text-tea-text-dim">
-                        {new Date(disc.completedAt).toLocaleDateString()}
+                        {stampDay(disc.completedAt)}
                       </span>
                     )}
                   </div>
@@ -649,7 +650,7 @@ const CustomerProfile = ({ customerId }: { customerId: string }) => {
           {/* Relationship portrait */}
           {orderedRelationshipKinds.length > 0 && (
             <section className="bg-tea-surface border border-tea-border rounded-xl p-5">
-              <h3 className="h3 mb-1">Relationship Portrait</h3>
+              <h3 className="h3 mb-1">Relationship portrait</h3>
               <p className="label-caps text-tea-text-dim mb-4">How we know them</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {orderedRelationshipKinds.map(kind => (
@@ -668,7 +669,7 @@ const CustomerProfile = ({ customerId }: { customerId: string }) => {
           {orders.length > 0 && (
             <section className="bg-tea-surface border border-tea-border rounded-xl p-5">
               <div className="flex items-baseline justify-between mb-4">
-                <h3 className="h3">Recent Orders</h3>
+                <h3 className="h3">Recent orders</h3>
                 <span className="label-caps text-tea-text-dim">{orders.length}</span>
               </div>
               <div className="border-t border-tea-border">
@@ -719,7 +720,7 @@ const CustomerProfile = ({ customerId }: { customerId: string }) => {
           {teas.length > 0 && (
             <section className="bg-tea-surface border border-tea-border rounded-xl p-5">
               <div className="flex items-baseline justify-between mb-4">
-                <h3 className="h3">Teas Tried</h3>
+                <h3 className="h3">Teas tried</h3>
                 <span className="label-caps text-tea-text-dim">{teas.length}</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -751,7 +752,7 @@ const CustomerProfile = ({ customerId }: { customerId: string }) => {
           {/* Last session highlight */}
           {lastEvent && (
             <section className="bg-tea-surface border border-tea-border rounded-xl p-5">
-              <h3 className="h3 mb-1">Last Session</h3>
+              <h3 className="h3 mb-1">Last session</h3>
               <p className="label-caps text-tea-text-dim mb-4">Most recent event attended</p>
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
@@ -767,7 +768,7 @@ const CustomerProfile = ({ customerId }: { customerId: string }) => {
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-tea-bg border border-tea-border text-tea-text-sec hover:text-tea-text text-xs font-semibold transition-colors shrink-0"
                 >
                   <Calendar size={13} />
-                  <span>View Event</span>
+                  <span>View event</span>
                 </button>
               </div>
               {attendedEvents.length > 1 && (

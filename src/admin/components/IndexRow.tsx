@@ -141,7 +141,7 @@ export const GroupHead: React.FC<{ id?: string; label: string; count?: number | 
   <li id={id} className="flex scroll-mt-4 flex-wrap items-center justify-between gap-x-4 border-b border-tea-border bg-tea-bg px-3 pt-2">
     <h2 className="flex min-h-tap items-center gap-2">
       <span className={`${CAPS} text-tea-text`}>{label}</span>
-      {count != null && <span className="num text-ui-11 tabular-nums text-tea-text-dim">{typeof count === 'number' ? String(count).padStart(2, '0') : count}</span>}
+      {count != null && <span className="num text-ui-11 tabular-nums text-tea-text-dim">{count}</span>}
     </h2>
     {children}
   </li>
@@ -162,7 +162,7 @@ export const SubHead: React.FC<{
       {small
         ? <span className={`${MICRO} ${folded ? 'text-tea-text-dim' : 'text-tea-text-sec'}`}>{title}</span>
         : <span className="truncate font-display text-ui-17 leading-tight text-tea-text">{title}</span>}
-      {count != null && <span className="num text-ui-11 tabular-nums text-tea-text-dim">{String(count).padStart(2, '0')}</span>}
+      {count != null && <span className="num text-ui-11 tabular-nums text-tea-text-dim">{count}</span>}
       {note && <span className={`${NOTE} shrink-0 text-ui-12`}>{note}</span>}
       {mark}
     </span>

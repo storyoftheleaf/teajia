@@ -78,7 +78,7 @@ export const SheetSection: React.FC<{ label?: string; count?: number; children: 
   <section className={`mt-6 border-t border-tea-border pt-4 ${className}`}>
     {label && (
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 pb-1.5">
-        <h3 className={`${CAPS} text-tea-text-sec`}>{label}{count != null && <span className="num pl-2 text-ui-11 tabular-nums tracking-normal text-tea-text-dim">{String(count).padStart(2, '0')}</span>}</h3>
+        <h3 className={`${CAPS} text-tea-text-sec`}>{label}{count != null && <span className="num pl-2 text-ui-11 tabular-nums tracking-normal text-tea-text-dim">{count}</span>}</h3>
         {trailing}
       </div>
     )}

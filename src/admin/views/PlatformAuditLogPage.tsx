@@ -157,7 +157,7 @@ export const PlatformAuditLogPage: React.FC = () => {
           <ArrowLeft size={16} />
         </button>
         <div>
-          <h1 className="text-lg text-tea-text font-serif">Platform Audit Log</h1>
+          <h1 className="h2">Platform audit log</h1>
           <p className="text-ui-11 text-tea-text-dim uppercase tracking-[0.12em]">
             All platform-level actions
           </p>

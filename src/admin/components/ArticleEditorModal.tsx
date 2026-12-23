@@ -1311,7 +1311,7 @@ const NativeArticleEditor: React.FC<ArticleEditorModalProps> = ({
       <div className="lg:hidden border-t border-tea-border bg-tea-surface/80 pb-nav">
         <details className="px-4">
           <summary className="py-3 text-ui-10 uppercase tracking-[0.2em] text-tea-text-sec font-medium cursor-pointer list-none flex items-center justify-between">
-            Article Metadata
+            Article metadata
             <ChevronDown size={13} className="text-tea-text-dim" />
           </summary>
           <div className="pb-4 space-y-4">

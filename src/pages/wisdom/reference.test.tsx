@@ -1061,10 +1061,12 @@ describe('a toolbar with nothing on it', () => {
 });
 
 describe('an empty cell', () => {
-  it('says a mark has no producer rather than leaving the column blank', () => {
+  it('groups the marks of no one maker last, and never writes a gap on a row', () => {
     const html = render('/wisdom/marks');
-    expect(html).toContain('No producer recorded');
-    expect(html).toContain('Not recorded');
+    expect(html).toContain('Other marks');
+    expect(html.indexOf('id="mark-other-marks"')).toBeGreaterThan(html.indexOf('id="mark-menghai-tea-factory"'));
+    expect(html).not.toContain('Not recorded');
+    expect(html).not.toContain('Not dated');
   });
 });
 
@@ -1096,7 +1098,9 @@ describe('growing regions', () => {
     // The country head, then the provinces inside it, then somewhere to jump.
     expect(html).toContain('id="place-china"');
     expect(html).toContain('id="place-china-fujian"');
-    expect(html).toContain('Province not recorded');
+    expect(html).not.toContain('not recorded');
+    // The places held without a province close the country, however many they are.
+    expect(html.indexOf('id="place-china-elsewhere"')).toBeGreaterThan(html.indexOf('id="place-china-fujian"'));
     expect(html).toMatch(/<select[^>]*aria-label="Jump to a group of places"/);
     // A heading that leaves with the first screenful is no heading at all, so
     // one thin running head carries the current group. See the block below.

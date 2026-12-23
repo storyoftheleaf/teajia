@@ -278,7 +278,7 @@ for (const size of SIZES) {
           await host.page.locator('#signup-email').fill(email);
           await host.page.locator('#signup-password').fill(PASSWORD);
           const sent = host.page.waitForResponse(r => r.url().endsWith('/api/auth/signup') && r.request().method() === 'POST');
-          await host.page.getByRole('button', { name: 'Create Account' }).click();
+          await host.page.getByRole('button', { name: 'Create account' }).click();
           const answer = await (await sent).json() as { verification_code?: string };
           expect(answer.verification_code, 'the sandbox hands the test the code it would have emailed').toBeTruthy();
           await host.page.locator('#signup-verification-code').fill(answer.verification_code!);

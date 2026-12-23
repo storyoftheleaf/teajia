@@ -758,7 +758,7 @@ export const Reader: React.FC<ReaderProps> = ({ story, onBack, onNavigate, isSav
           className="reader-keyboard-hint z-panel-modal"
         >
           <div className="reader-keyboard-hint-card">
-            <div className="label-caps text-tea-text-dim mb-4">Keyboard Shortcuts</div>
+            <div className="label-caps text-tea-text-dim mb-4">Keyboard shortcuts</div>
             {[
               { key: '→ / Space', label: 'Next page' },
               { key: '←', label: 'Previous page' },

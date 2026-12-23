@@ -566,7 +566,7 @@ const PlatformRegister: React.FC<{ onChange: () => Promise<void> | void }> = ({ 
             onClick={() => { setInviting(true); setResult(null); }}
             className="btn-primary"
           >
-            Invite Host
+            Invite host
           </button>
         ) : (
           <div className="space-y-3 max-w-md bg-tea-surface border border-tea-border rounded-xl p-5">

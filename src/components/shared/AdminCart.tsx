@@ -1,5 +1,6 @@
 
 import React, { useState, useMemo, useEffect, useRef, useCallback } from 'react';
+import { stampDay } from '../../lib/serverStamp';
 import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { Trash2, Share2, Loader2, RefreshCcw, Clock, Package, X, ExternalLink, ArrowDownLeft, ArrowUpRight, FileDown } from 'lucide-react';
@@ -176,7 +177,7 @@ export const AdminCart: React.FC<AdminCartProps> = ({
   // ── Purchase order message generation ─────────────────────────────────
 
   const generatePurchaseMessage = (): string => {
-    const date = new Date().toLocaleDateString();
+    const date = stampDay(new Date());
     let msg = `PURCHASE ORDER [TEAJIA]\nDate: ${date}\nVendor: ${customerName}\n\nITEMS:\n`;
     cart.forEach(item => {
       const unit = item.product.type === 'Teaware' ? 'units' : 'g';
@@ -450,7 +451,7 @@ export const AdminCart: React.FC<AdminCartProps> = ({
             </div>
             <h2 className="text-2xl font-serif text-tea-text mb-2 print:text-black">{isPurchase ? 'Purchase Order Ready' : 'Order Submitted'}</h2>
             <p className="text-tea-text-sec mb-6 text-xs print:text-gray-600 print:mb-4">
-              {lastInvoice.invoice_number} • {new Date().toLocaleDateString()}
+              {lastInvoice.invoice_number} • {stampDay(new Date())}
             </p>
             {isPurchase ? (
               <div className="bg-tea-gold/10 border border-tea-border p-3 rounded mb-6 text-xs text-tea-gold print:hidden text-left font-serif italic">
@@ -458,7 +459,7 @@ export const AdminCart: React.FC<AdminCartProps> = ({
               </div>
             ) : (
               <div className="bg-tea-gold/10 border border-tea-border p-3 rounded mb-6 text-xs text-tea-gold print:hidden text-left font-serif italic">
-                Status: <strong className="font-sans not-italic">Pending Fulfillment</strong>.<br />
+                Status: <strong className="font-sans not-italic">Pending fulfillment</strong>.<br />
                 Stock has not been deducted yet. Mark as "Filled" in Orders view when packing.
               </div>
             )}
@@ -660,7 +661,7 @@ export const AdminCart: React.FC<AdminCartProps> = ({
                 }}
                 className="text-tea-gold font-semibold uppercase tracking-wider text-ui-10 ml-2 hover:text-tea-gold/80"
               >
-                Use This
+                Use this
               </button>
             </div>
           )}
@@ -808,7 +809,7 @@ export const AdminCart: React.FC<AdminCartProps> = ({
                   .slice(0, 20)
                   .map(ev => (
                     <option key={ev.id} value={ev.id}>
-                      {ev.title} ({new Date(ev.eventDate).toLocaleDateString()})
+                      {ev.title} ({stampDay(ev.eventDate)})
                     </option>
                   ))}
               </select>
@@ -831,7 +832,7 @@ export const AdminCart: React.FC<AdminCartProps> = ({
                 : 'cta-solid shadow-lg shadow-tea-gold/10'
             }`}
           >
-            {isProcessing ? <Loader2 className="animate-spin" size={14} /> : isPurchase ? 'Send Purchase Order' : 'Create Invoice'}
+            {isProcessing ? <Loader2 className="animate-spin" size={14} /> : isPurchase ? 'Send purchase order' : 'Create invoice'}
           </button>
         </div>
       </div>

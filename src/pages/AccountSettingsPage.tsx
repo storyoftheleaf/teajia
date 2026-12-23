@@ -1,11 +1,12 @@
 import { authPagePath } from '../lib/authNavigation';
+import { PageBack } from '../components/shared/PageBack';
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { useAuth } from '../hooks/useAuth';
 import { api, setToken } from '../lib/api';
 import { passwordProblem, PASSWORD_HINT, PASSWORD_MIN_LENGTH } from '../../shared/passwordStrength';
-import { ArrowLeft, AlertCircle, Loader2 } from 'lucide-react';
+import { AlertCircle, Loader2 } from 'lucide-react';
 import { Icons } from '../components/Icons';
 import { useTheme } from '../context/ThemeContext';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
@@ -16,7 +17,6 @@ import { CapsTabs } from '../components/shared/CapsTabs';
 import { MyHostArticleOffers } from '../components/article/MyHostArticleOffers';
 import { ARTICLE_OFFER_STEP, YourPage } from '../components/profile/YourPage';
 import { useStepParam } from '../hooks/useStepParam';
-import { useAdminBack } from '../admin/hooks/useAdminBack';
 import { hostArticlesOpen } from '../lib/hostArticles';
 import { selectIsOwnerTier, useAppStore } from '../lib/store';
 
@@ -64,7 +64,6 @@ function PrimarySubmit({ label, loading, disabled = false }: { label: string; lo
 
 export default function AccountSettingsPage() {
   const navigate = useNavigate();
-  const back = useAdminBack('/account');
   const { pathname, search, hash } = useLocation();
   const auth = useAuth();
   const isOwnerTier = useAppStore(selectIsOwnerTier) || auth.isAdmin;
@@ -244,12 +243,10 @@ export default function AccountSettingsPage() {
   }
 
   return (
-    <div className="max-w-5xl mx-auto px-4 md:px-6 pt-4 pb-nav-gap">
-      <button onClick={back} className="tap-target inline-flex min-h-tap items-center gap-1.5 text-ui-12 text-tea-text-sec hover:text-tea-text transition-colors" aria-label="Back">
-        <ArrowLeft size={14} /> Back
-      </button>
+    <div className="max-w-5xl mx-auto px-4 md:px-6 pt-6 pb-nav-gap">
+      <PageBack className="mb-4" />
       <header className="mb-5">
-        <h1 className={TYPOGRAPHY_CLASSES.h2}>Settings</h1>
+        <h1 className={TYPOGRAPHY_CLASSES.h1}>Settings</h1>
         {isOwnerTier && (
           <div className="mt-2 border-b border-tea-border">
             <CapsTabs ariaLabel="Settings" tabs={SETTINGS_STEPS} active={step} onChange={id => setStep(id === 'you' ? null : id)} />

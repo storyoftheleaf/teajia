@@ -20,7 +20,7 @@ test.describe('Sample workflows remain reachable outside the capture method row'
     await expect(page.getByRole('dialog', { name: 'Samples workspace' })).toBeHidden();
     await expect(page.getByPlaceholder('Tea name').filter({ visible: true })).toBeFocused();
     await page.goto('/admin/compass?sampleOrder=open', { waitUntil: 'domcontentloaded' });
-    await page.getByRole('button', { name: 'Browse Library' }).click();
+    await page.getByRole('button', { name: 'Browse library' }).click();
     await expect(page.getByRole('tab', { name: 'Library', exact: true })).toHaveAttribute('aria-selected', 'true');
   });
 

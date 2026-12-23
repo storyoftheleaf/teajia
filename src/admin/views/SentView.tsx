@@ -121,7 +121,7 @@ const SentView: React.FC = () => {
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pb-nav md:px-6 lg:pb-16">
       <header className="flex min-w-0 flex-col gap-0.5 pb-3 pt-6 lg:flex-row lg:items-baseline lg:gap-4">
-        <h1 className="font-display text-ui-26 font-normal leading-tight tracking-[0.02em] text-tea-text lg:text-ui-32">Everything sent</h1>
+        <h1 className="h2">Everything sent</h1>
         <p className={`${NOTE} text-ui-13`}>Every invoice and collection link, and what each person did with it.</p>
       </header>
 

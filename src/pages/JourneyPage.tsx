@@ -209,7 +209,7 @@ const JourneyEditorial: React.FC<{ onVerify: () => void }> = ({ onVerify }) => (
 
     {/* Eyebrow */}
     <p className="label-caps text-tea-text-dim mb-4">
-      The Journey
+      The journey
     </p>
 
     {/* Page title */}
@@ -408,7 +408,7 @@ const JourneyPage: React.FC = () => {
         {/* Header */}
         <div className="mb-12">
           <p className="label-caps text-tea-text-dim mb-3">
-            Your Journey
+            Your journey
           </p>
           <h1 className="h2 mb-2">
             {journey.sessionsAttended} gathering{journey.sessionsAttended !== 1 ? 's' : ''}

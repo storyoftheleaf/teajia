@@ -66,7 +66,7 @@ test('a missing production AdminApp chunk settles without a reload loop', async 
   // failing for the same reason the first load did.
   await page.unroute('**/assets/AdminApp-*.js');
   await page.unroute('**/src/admin/AdminApp.tsx*');
-  await page.getByRole('button', { name: 'Reload Application' }).click();
+  await page.getByRole('button', { name: 'Reload application' }).click();
   await expect(page.getByRole('tab', { name: 'Source', exact: true })).toHaveAttribute('aria-selected', 'true', { timeout: 30_000 });
   await page.waitForTimeout(2_000);
   expect(adminNavigations).toBeLessThanOrEqual(settledNavigations + 1);

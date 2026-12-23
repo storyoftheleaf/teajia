@@ -156,7 +156,7 @@ const VenuePhotosSection: React.FC<VenuePhotosProps> = ({ photos }) => {
   if (visible.length === 0) return null;
   return (
     <div className="mb-10">
-      <p className="label-caps text-tea-text-dim mb-4">The Space</p>
+      <p className="label-caps text-tea-text-dim mb-4">The space</p>
       <div className={`grid gap-2 ${visible.length > 1 ? 'grid-cols-2' : 'grid-cols-1'}`}>
         {visible.map((url, idx) => (
           <div key={idx} className="rounded-xl overflow-hidden border border-tea-border aspect-[4/3]">
@@ -179,7 +179,7 @@ const VenueGuide = lazy(() => import('./VenueGuide'));
 const InterestCapture = lazy(() => import('./InterestCapture'));
 
 const EVENT_FORMAT_LABELS: Record<string, string> = {
-  private_tasting: 'Private Tasting',
+  private_tasting: 'Private tasting',
   public_tasting: 'Tasting',
   workshop: 'Workshop',
   pop_up: 'Pop-up',
@@ -853,10 +853,10 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
         {/* Title block */}
         <div className="text-center mb-10">
           {isCancelled && (
-            <p className="label-caps text-tea-error mb-4">Event Cancelled</p>
+            <p className="label-caps text-tea-error mb-4">Event cancelled</p>
           )}
           {isCompleted && (
-            <p className="label-caps text-tea-text-dim mb-4">Session Complete</p>
+            <p className="label-caps text-tea-text-dim mb-4">Session complete</p>
           )}
 
           {/* Date eyebrow */}
@@ -1185,7 +1185,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
               aria-controls="session-guidelines-panel"
             >
               <h3 className="h3 group-hover:text-tea-readgold transition-colors">
-                Session Guidelines
+                Session guidelines
               </h3>
               <ChevronDown
                 className={`w-5 h-5 text-tea-text-sec transition-transform duration-300 ${

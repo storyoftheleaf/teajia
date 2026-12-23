@@ -350,7 +350,7 @@ export const TeaGlossary: React.FC<TeaGlossaryProps> = ({
             onClick={onExpandClick}
             className="inline-flex items-center gap-2 px-5 py-2.5 bg-tea-text/[0.04] text-tea-text-sec rounded-xl hover:bg-tea-gold/10 hover:text-tea-gold transition-colors text-xs uppercase tracking-[0.12em] font-sans"
           >
-            View Full Glossary
+            View full glossary
             <Icons.ChevronRight className="w-3.5 h-3.5" />
           </button>
           <p className="mt-2 text-tea-text-sec text-ui-10 font-mono">

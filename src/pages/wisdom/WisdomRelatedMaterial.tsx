@@ -59,7 +59,7 @@ export const WisdomHiddenEntryNotice: React.FC = () => (
   <main className="mx-auto flex min-h-[60vh] max-w-xl flex-col items-center justify-center px-6 text-center">
     <h1 className="font-display text-ui-28 text-tea-text">This Wisdom entry is not public</h1>
     <p className="mt-3 text-ui-13 leading-relaxed text-tea-text-sec">It is being reviewed and may return to the reference later.</p>
-    <Link to="/wisdom" className="tap-target mt-5 text-ui-12 text-tea-gold hover:text-tea-gold-lt">Browse Wisdom</Link>
+    <Link to="/wisdom" className="tap-target mt-5 text-ui-12 text-tea-gold hover:text-tea-gold-lt">Browse wisdom</Link>
   </main>
 );
 

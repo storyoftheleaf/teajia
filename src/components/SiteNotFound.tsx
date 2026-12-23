@@ -24,7 +24,7 @@ export const SiteNotFound: React.FC<{ onReturnHome?: () => void }> = ({ onReturn
       <p aria-hidden="true" className="font-display text-ui-48 leading-none text-tea-text-dim mb-4 num">404</p>
       <h1 className={`${TYPOGRAPHY_CLASSES.h2} text-tea-text mb-2`}>Page not found</h1>
       <p className={`${TYPOGRAPHY_CLASSES.bodyLight} text-tea-text-sec mb-8 max-w-md`}>The page you're looking for doesn't exist or may have been moved.</p>
-      <button onClick={() => (onReturnHome ? onReturnHome() : navigate('/'))} className="btn-primary">Return Home</button>
+      <button onClick={() => (onReturnHome ? onReturnHome() : navigate('/'))} className="btn-primary">Return home</button>
       {sections.length > 0 && (
         <nav aria-label="Sections" className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2">
           {sections.map(section => (

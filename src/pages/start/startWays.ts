@@ -94,7 +94,7 @@ export const START_WAYS: StartWay[] = [
     photo: '/read/porcelain-and-tea/class-at-the-table.jpg',
     position: '50% 40%',
     things: [
-      { title: 'The tables coming up', line: 'pick a day and take a seat', to: '/events', photo: row('new-to-tea', 4) },
+      { title: 'The tables', line: 'in homes and tea spaces', to: '/events', photo: row('new-to-tea', 4) },
       { title: 'The tea table', line: 'what happened at the tables', to: '/tea-table', photo: row('practice', 4), open: teaTableOpen },
       { title: 'Enter the code', line: 'if you sat at one already', to: '/join', photo: row('discover', 3) },
     ],
@@ -111,7 +111,7 @@ export const START_WAYS: StartWay[] = [
     things: [
       { title: 'On the shelf', line: 'fine tea, old and new, found by hand', to: '/shop', photo: row('discover', 1) },
       { title: 'Lessons', line: 'what to read first', to: '/read/lessons', photo: row('discover', 2) },
-      { title: 'Come to a table', line: 'the tables coming up', to: '/events', photo: row('discover', 3) },
+      { title: 'Come to a table', line: 'in homes and tea spaces', to: '/events', photo: row('discover', 3) },
     ],
   },
   {
@@ -176,7 +176,7 @@ export const START_WAYS: StartWay[] = [
     things: [
       { title: 'Enter the code', line: 'the six digits your host read out', to: '/join', photo: row('discover', 3) },
       { title: 'The tea table', line: 'what happened at the tables', to: '/tea-table', photo: row('practice', 4), open: teaTableOpen },
-      { title: 'Come to another table', line: 'the tables coming up', to: '/events', photo: row('new-to-tea', 4) },
+      { title: 'Come to another table', line: 'in homes and tea spaces', to: '/events', photo: row('new-to-tea', 4) },
     ],
   },
 ];

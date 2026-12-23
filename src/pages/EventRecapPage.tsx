@@ -76,7 +76,7 @@ const EventRecapPage: React.FC = () => {
     return (
       <div className="flex min-h-screen items-center justify-center bg-tea-bg px-6">
         <div className="mx-auto flex max-w-sm flex-col items-center px-6 py-20 text-center">
-          <p className="label-caps mb-4 text-tea-readgold">Session Archive</p>
+          <p className="label-caps mb-4 text-tea-readgold">Session archive</p>
           <h1 className="h1 mb-3">Recap not available</h1>
           <p className="body-light mb-8">
             The host hasn't published a recap for this session yet, or this session is still upcoming.

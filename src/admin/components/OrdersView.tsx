@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
+import { stampMoment } from '../../lib/serverStamp';
 import { createPortal } from 'react-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -704,7 +705,7 @@ export const OrdersView = () => {
           <ul className="space-y-1.5">
             {invoiceTimeline.map((log, i) => (
               <li key={log.id || i} className="flex flex-wrap items-baseline gap-x-3">
-                <span className="num shrink-0 whitespace-nowrap text-ui-11 tabular-nums text-tea-text-dim sm:w-[150px]">{new Date(log.created_at).toLocaleString()}</span>
+                <span className="num shrink-0 whitespace-nowrap text-ui-11 tabular-nums text-tea-text-dim sm:w-[150px]">{stampMoment(log.created_at)}</span>
                 <span className="order-last min-w-0 basis-full break-words font-body text-ui-13 text-tea-text sm:order-none sm:flex-1 sm:basis-0"><span className={`${MICRO} pr-2 text-tea-text-sec`}>{log.action}</span>{log.details}</span>
                 {log.user_email && <span className="ml-auto font-sans text-ui-12 tracking-[0.02em] text-tea-text-sec sm:ml-0">{log.user_email}</span>}
               </li>
@@ -716,8 +717,8 @@ export const OrdersView = () => {
       <details className="mt-6 border-t border-tea-border pt-2">
         <summary className={`tap-target cursor-pointer ${CAPS} text-tea-text-sec`}>Order history and attribution</summary>
         <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 my-3 text-ui-13 text-tea-text-sec">
-          <div><dt>Created</dt><dd>{new Date(viewingInvoice.created_at).toLocaleString()}</dd></div>
-          {viewingInvoice.payment_date && <div><dt>Paid at</dt><dd>{new Date(viewingInvoice.payment_date).toLocaleString()}</dd></div>}
+          <div><dt>Created</dt><dd>{stampMoment(viewingInvoice.created_at)}</dd></div>
+          {viewingInvoice.payment_date && <div><dt>Paid at</dt><dd>{stampMoment(viewingInvoice.payment_date)}</dd></div>}
           <div><dt>Stock</dt><dd>{stockLabel(viewingInvoice)}</dd></div>
         </dl>
         {activeAccountId && <OrderAttribution invoiceId={viewingInvoice.id} accountId={activeAccountId} />}
@@ -771,13 +772,13 @@ export const OrdersView = () => {
               });
             }}
           >
-            Copy Draft Link
+            Copy draft link
           </ActionWord>
         )}
         {viewingInvoice.status !== 'Draft' && viewingInvoice.status !== 'Void' && <ActionWord onClick={() => setEditInvoice(viewingInvoice)}>Edit invoice</ActionWord>}
-        {viewingInvoice.status === 'Pending' && viewingInvoice.payment_status === 'unpaid' && !viewingInvoice.inventory_deducted && <ActionWord onClick={() => setSplitInvoice(viewingInvoice)}>Split Order</ActionWord>}
+        {viewingInvoice.status === 'Pending' && viewingInvoice.payment_status === 'unpaid' && !viewingInvoice.inventory_deducted && <ActionWord onClick={() => setSplitInvoice(viewingInvoice)}>Split order</ActionWord>}
         {viewingInvoice.status !== 'Void' && viewingInvoice.status !== 'Filled' && <ActionWord className="ml-auto" onClick={() => setConfirmState({ type: 'void', invoice: viewingInvoice })}>Void Order</ActionWord>}
-        {viewingInvoice.status === 'Void' && <ActionWord className="ml-auto" onClick={() => setConfirmState({ type: 'delete', invoice: viewingInvoice })}>Delete Record</ActionWord>}
+        {viewingInvoice.status === 'Void' && <ActionWord className="ml-auto" onClick={() => setConfirmState({ type: 'delete', invoice: viewingInvoice })}>Delete record</ActionWord>}
       </SheetFoot>
     </Sheet>
   ) : null;
@@ -896,7 +897,7 @@ export const OrdersView = () => {
               )}
               {orders.length >= pageSize && (
                 <li className="flex justify-center border-t border-tea-border px-3">
-                  <ActionWord onClick={() => setPageSize(prev => prev + 50)}>Load More</ActionWord>
+                  <ActionWord onClick={() => setPageSize(prev => prev + 50)}>Load more</ActionWord>
                 </li>
               )}
             </IndexFrame>

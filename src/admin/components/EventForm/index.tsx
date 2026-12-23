@@ -45,7 +45,7 @@ export const EventForm: React.FC<EventFormProps> = ({ isOpen, onClose, initialDa
             <button onClick={onClose} aria-label="Close" className="text-tea-text-sec hover:text-tea-text transition-colors rounded-md p-1.5 tap-target">
               <X size={16} />
             </button>
-            <h3 className="h3 text-tea-text">Create Event</h3>
+            <h3 className="h3 text-tea-text">Create event</h3>
           </div>
           <div className="flex-1 min-h-0">
             <CreateWizard onClose={onClose} onSuccess={onSuccess} />
@@ -69,7 +69,7 @@ export const EventForm: React.FC<EventFormProps> = ({ isOpen, onClose, initialDa
           <button onClick={onClose} aria-label="Close" className="text-tea-text-sec hover:text-tea-text transition-colors rounded-md p-1.5 tap-target">
             <X size={16} />
           </button>
-          <h3 className="h3 text-tea-text">Edit Event</h3>
+          <h3 className="h3 text-tea-text">Edit event</h3>
         </div>
         <div className="flex-1 min-h-0">
           <EditForm

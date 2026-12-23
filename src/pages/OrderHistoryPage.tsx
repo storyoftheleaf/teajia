@@ -1,4 +1,5 @@
 import { WhatThereIs, tableDoors } from '../components/teaTable/WhatThereIs';
+import { PageBack } from '../components/shared/PageBack';
 import React, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -46,17 +47,11 @@ export default function OrderHistoryPage() {
   const orders = data?.orders ?? [];
 
   return (
-    <div className="max-w-2xl mx-auto px-4 sm:px-6 pt-8 pb-nav-gap-lg animate-[fadeIn_0.5s_ease-out]">
-      <button
-        onClick={() => navigate(-1)}
-        className="flex min-h-tap items-center gap-2 text-tea-text-sec hover:text-tea-text transition-colors mb-6"
-      >
-        <Icons.Back className="w-4 h-4" />
-        <span className="text-ui-12 uppercase tracking-[0.15em]">Back</span>
-      </button>
+    <div className="max-w-2xl mx-auto px-4 sm:px-6 pt-6 pb-nav-gap-lg animate-[fadeIn_0.5s_ease-out]">
+      <PageBack className="mb-4" />
 
       <header className="mb-8">
-        <h1 className={`${TYPOGRAPHY_CLASSES.h2} text-tea-text mb-2`}>Order History</h1>
+        <h1 className={`${TYPOGRAPHY_CLASSES.h1} text-tea-text mb-2`}>Order history</h1>
         <p className="text-ui-14 text-tea-text-sec">
           Follow your requests, payments, deliveries and refunds here.
         </p>

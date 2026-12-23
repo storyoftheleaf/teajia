@@ -34,7 +34,7 @@ export const PhotoCard: React.FC<{
     <span className={`relative isolate block overflow-hidden rounded-md ${heightClass}`}>
       {photo}
       <span aria-hidden="true" className="pointer-events-none absolute inset-2 scale-[.97] rounded-md border border-tea-gold opacity-0 transition-all duration-500 group-hover:scale-100 group-hover:opacity-60 group-focus-visible:scale-100 group-focus-visible:opacity-60" />
-      {numeral && <span aria-hidden="true" className="absolute left-4 top-3 font-display text-ui-18 italic text-tea-gold-lt [text-shadow:0_1px_3px_rgb(var(--tea-bg-rgb)/0.9)]">{numeral}</span>}
+      {numeral && <span aria-hidden="true" className="absolute left-4 top-3 font-display text-ui-18 italic text-tea-gold-lt [text-shadow:0_0_3px_rgb(var(--tea-bg-rgb)/0.95),0_0_12px_rgb(var(--tea-bg-rgb)/0.9)]">{numeral}</span>}
     </span>
     <span className="block px-1 pb-2 pt-3">
       {kicker && <span className="label-caps mb-2 block text-tea-gold-lt">{kicker}</span>}

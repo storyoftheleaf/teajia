@@ -580,7 +580,7 @@ export const IntakeWorkspace: React.FC<{ onRefresh?: () => void; rates?: Rate[] 
             <Layers size={15} className="text-tea-gold" />
             <span className="label-caps text-tea-text-dim">Inventory intake</span>
           </div>
-          <h1 className={`${TYPOGRAPHY_CLASSES.h2} text-tea-text`}>Intake Workspace</h1>
+          <h1 className={`${TYPOGRAPHY_CLASSES.h2} text-tea-text`}>Intake workspace</h1>
           <p className="text-ui-13 text-tea-text-sec mt-1 max-w-xl">
             Load a CSV or .xlsx spreadsheet, or an item photo. Map columns once, then sort each item
             into your <span className="text-tea-text">Shop</span> list (available for sale) or your{' '}

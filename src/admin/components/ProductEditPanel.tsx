@@ -1,4 +1,5 @@
 import '../../styles/manage-rooms.css';
+import { stampDay } from '../../lib/serverStamp';
 import { CapturePhotoImage, getStockCapturePhotoId, useCapturePhotoUrl } from '../../components/curate/CapturePhotoImage';
 import { VendorFace } from '../../components/vendors/VendorFace';
 import { VendorFaceSheet, VendorFacesButton } from '../../components/vendors/VendorFaceSheet';
@@ -1778,7 +1779,7 @@ const ProductEditPanelImpl: React.FC<ProductEditPanelProps> = ({
                     <button onClick={() => navigate(`/admin/compass?tab=buying&entry=${encodeURIComponent(linkId)}`)} className="w-full flex items-center justify-between gap-3 py-3 text-ui-13 text-admin-text-sec hover:text-admin-text transition-colors">
                       <span className="truncate">
                         Encounter <span className="text-admin-text-dim">·</span> {compassEntry?.vendorName || 'Entry'}
-                        {compassEntry && <span className="text-admin-text-dim"> · {new Date(compassEntry.createdAt).toLocaleDateString()}</span>}
+                        {compassEntry && <span className="text-admin-text-dim"> · {stampDay(compassEntry.createdAt)}</span>}
                       </span>
                       <ChevronRight size={12} className="text-admin-text-dim shrink-0" />
                     </button>

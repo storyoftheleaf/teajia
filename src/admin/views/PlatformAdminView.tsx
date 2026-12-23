@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
+import { stampDay } from '../../lib/serverStamp';
 import { useNavigate } from 'react-router-dom';
 import {
   Shield, ShieldCheck, Store, Users, Check, Loader2,
@@ -84,7 +85,7 @@ const PlatformRoleBadge: React.FC<{ role: PlatformRole }> = ({ role }) => {
   return (
     <span className={`badge-status ${role === 'platform_owner' ? 'badge-status-gold' : 'badge-status-default'} flex items-center gap-1`}>
       {role === 'platform_owner' ? <ShieldCheck size={10} /> : <Shield size={10} />}
-      {role === 'platform_owner' ? 'Super Owner' : 'Platform Admin'}
+      {role === 'platform_owner' ? 'Super owner' : 'Platform admin'}
     </span>
   );
 };
@@ -278,7 +279,7 @@ const UsersPanel: React.FC<{ isPlatformOwner: boolean }> = ({ isPlatformOwner })
               <p className="text-tea-text text-sm font-medium truncate">{hostUser.name || hostUser.email}</p>
               <p className="text-ui-12 text-tea-text-sec">
                 {hostUser.may_host
-                  ? `Hosts by link${hostUser.host_approved_at ? ` since ${new Date(hostUser.host_approved_at).toLocaleDateString()}` : ''}. Their tables open to anyone holding the link.`
+                  ? `Hosts by link${hostUser.host_approved_at ? ` since ${stampDay(hostUser.host_approved_at)}` : ''}. Their tables open to anyone holding the link.`
                   : 'Does not host by link. Their table links stay closed until you let them.'}
               </p>
               <p className="text-ui-11 text-tea-text-dim">Seen here only. Nothing on the site says it.</p>
@@ -304,7 +305,7 @@ const UsersPanel: React.FC<{ isPlatformOwner: boolean }> = ({ isPlatformOwner })
             <div className="flex flex-wrap items-center justify-between gap-1.5 border-t border-tea-border pt-2" data-testid="hosting-stop">
               <p className="text-ui-12 text-tea-text-sec min-w-0">
                 {hostUser.hosting_stopped_at
-                  ? `Hosting stopped ${new Date(hostUser.hosting_stopped_at).toLocaleDateString()}. No new table, no new seat. Confirmed guests keep theirs.`
+                  ? `Hosting stopped ${stampDay(hostUser.hosting_stopped_at)}. No new table, no new seat. Confirmed guests keep theirs.`
                   : 'May host by request, like anyone signed in.'}
               </p>
               {hostUser.hosting_stopped_at ? (
@@ -394,7 +395,7 @@ const UsersPanel: React.FC<{ isPlatformOwner: boolean }> = ({ isPlatformOwner })
                   <ConfirmButton
                     onConfirm={() => handleToggleAdmin(user)}
                     busy={busy === user.id}
-                    idleLabel={<><Shield size={10} />Make Admin</>}
+                    idleLabel={<><Shield size={10} />Make admin</>}
                     confirmLabel={<>Grant platform-wide access?</>}
                     confirmVariant="primary"
                     title="Grants platform-wide admin access, not account-level"
@@ -600,7 +601,7 @@ const AccountsPanel: React.FC = () => {
                 {/* Profile edit */}
                 {editing === account.id ? (
                   <div className="space-y-3">
-                    <Eyebrow>Edit Profile</Eyebrow>
+                    <Eyebrow>Edit profile</Eyebrow>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <Field label="Name" value={editDraft.name || ''} onChange={v => setEditDraft(d => ({ ...d, name: v }))} required />
                       <Field label="City" value={editDraft.location_city || ''} onChange={v => setEditDraft(d => ({ ...d, location_city: v }))} />
@@ -625,7 +626,7 @@ const AccountsPanel: React.FC = () => {
 
                 {/* Trust tier */}
                 <div className="space-y-2">
-                  <Eyebrow>Trust Tier</Eyebrow>
+                  <Eyebrow>Trust tier</Eyebrow>
                   <div className="flex gap-1.5 flex-wrap">
                     {TRUST_TIERS.map(tier => (
                       <button key={tier.value} type="button"
@@ -921,7 +922,7 @@ const NewAccountPanel: React.FC<{ onCreated: () => void }> = ({ onCreated }) => 
       </div>
 
       <div className="inset-panel p-4 space-y-3">
-        <Eyebrow>First Owner</Eyebrow>
+        <Eyebrow>First owner</Eyebrow>
         <Field label="Owner email" value={form.owner_email} onChange={set('owner_email')} placeholder="owner@example.com" type="email"
           hint="A new user is created if this email doesn't exist. An invite link will be generated." />
       </div>
@@ -939,7 +940,7 @@ const NewAccountPanel: React.FC<{ onCreated: () => void }> = ({ onCreated }) => 
       <button type="submit" disabled={busy || !form.name || !form.slug || !form.invoice_prefix}
         className="btn-primary btn-primary-lg w-full flex">
         {busy ? <Loader2 size={14} className="animate-spin" /> : <Plus size={14} />}
-        Create Account
+        Create account
       </button>
     </form>
   );
@@ -976,9 +977,9 @@ export const PlatformAdminView: React.FC<PlatformAdminViewProps> = ({ embedded =
         <div className="flex items-center gap-3">
           <ShieldCheck size={18} className="text-tea-gold shrink-0" />
           <div>
-            <h1 className="text-tea-text font-serif text-lg">Platform Admin</h1>
+            <h1 className="h2">Platform admin</h1>
             <p className="text-tea-text-sec text-ui-12">
-              {isPlatformOwner ? 'Super Owner' : 'Platform Admin'} · Full network access
+              {isPlatformOwner ? 'Super owner' : 'Platform admin'} · Full network access
             </p>
           </div>
         </div>

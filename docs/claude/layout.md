@@ -98,3 +98,9 @@ Adrian, 2026-11-25: "my web browser is not recorded backs and forwards ... once 
 - `src/hooks/useModeInAddress.ts` keeps a component's internal screen and the address in step both ways, for a large view (Curate) where the screen is set from many places.
 
 **Guards.** `src/admin/guards/historySteps.test.ts` fails when a file in `src/admin` adds a tab/mode/view/screen held in `useState`, adds an unmarked `replace: true`, or calls `navigate(-1)` outside the allowed files. It counts against a snapshot of what was there on 2026-11-25, so lower a number when you convert an old one. If a state truly is not a place (a form mode, a confirm step in one card), end its line with `// history: not a step`. `tests/admin-history.spec.ts` walks People tabs and a Stock record with the browser's back and forward.
+
+## Page titles (2026-12-23)
+
+- A page of Your Table opens with `PageBack`, then its name in `TYPOGRAPHY_CLASSES.h1`. A Manage room's name is `TYPOGRAPHY_CLASSES.h2` (or `.h2`). Never a hand-set size.
+- Titles, buttons and labels are in sentence case (Order history, New article). Only names keep their capitals (Tea Chest, Guest Book, The Tea Table).
+- A list never writes a gap as a value ("Not recorded"): leave the value out, and put the group without one last.
