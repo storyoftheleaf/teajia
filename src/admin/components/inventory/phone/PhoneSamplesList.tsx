@@ -106,7 +106,7 @@ export const PhoneSamplesList: React.FC<PhoneSamplesListProps> = ({ holdings, gr
         return d * teaName(a).localeCompare(teaName(b));
       }) }))
       .sort((a, b) => b.rows.length - a.rows.length || a.label.localeCompare(b.label));
-    return supplierOrder && groupBy === 'vendor' ? supplierOrder.sort(listed, group => group.label) : listed;
+    return supplierOrder && groupBy !== 'type' && groupBy !== 'none' ? supplierOrder.sort(listed, group => group.label) : listed;
   }, [shown, groupBy, sort, rates, supplierOrder]); // eslint-disable-line react-hooks/exhaustive-deps
   const expandAll = holdings.length <= 25;
   const focused = focusedId ? holdings.find(h => h.entry.id === focusedId) ?? null : null;

@@ -36,9 +36,8 @@ const RAIL_KEY = 'teajia.stockPhone.railClosed';
 // button, still at the top left, brings it back. A preference on this phone,
 // not a place, so it is kept on the device rather than in the address.
 // The rail's order is his to set (Adrian, 2026-11-29): hold a supplier and drag
-// it up or down. Kept on this phone for each way of grouping; groups he has not
-// moved keep their place, biggest first, after the ones he has.
-// Suppliers have one order across Stock, kept by `supplierOrder`.
+// it up or down. Suppliers have one order across Stock, kept by `supplierOrder`;
+// the other ways of grouping are kept on this phone here.
 const ORDER_KEY = 'teajia.stockPhone.order.';
 /** Longest supplier name that fits the rail at its usual size (about 11 letters in 76px of Lora at 12px). */
 const RAIL_FIT_CHARS = 11;

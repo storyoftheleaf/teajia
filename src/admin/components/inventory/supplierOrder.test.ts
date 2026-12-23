@@ -30,6 +30,6 @@ describe('one order of suppliers for every Stock tab', () => {
     expect(first).toEqual(['one', 'two', 'big private', 'unknown']);
     const second = afterDrag(everySupplier(published, first, ['Big Private', 'One']), ['Big Private', 'One']);
     expect(second).toEqual(['big private', 'two', 'one', 'unknown']);
-    expect(everySupplier(published, second, ['New One'])).toEqual([...second, 'new one']);
+    expect(everySupplier(published, second, ['New One'])).toEqual(['big private', 'two', 'one', 'new one', 'unknown']);
   });
 });

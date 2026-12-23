@@ -50,13 +50,15 @@ export function everySupplier(published: readonly string[], saved: readonly stri
   const known = new Set(published);
   const others = [...new Set([...names.map(supplierKey), ...saved])].filter(key => !known.has(key)).sort((a, b) => a.localeCompare(b));
   const all = [...published, ...others].sort((a, b) => Number(a === NOBODY) - Number(b === NOBODY));
-  return inSavedOrder(all, key => key, saved);
+  // No supplier stays last for suppliers added since a drag, unless he dragged it up.
+  return inSavedOrder(all, key => key, saved[saved.length - 1] === NOBODY ? saved.slice(0, -1) : saved);
 }
 
 /** The whole order after a drag: `shown` is one tab's suppliers as they now stand; the others keep their places. */
 export function afterDrag(everyone: readonly string[], shown: readonly string[]): string[] {
-  const moved = shown.map(supplierKey);
-  const here = new Set(moved);
+  // Two spellings of one supplier on a tab are one place.
+  const here = new Set(shown.map(supplierKey));
+  const moved = [...here];
   let at = 0;
   return everyone.map(key => (here.has(key) ? moved[at++] : key));
 }
