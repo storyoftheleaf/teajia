@@ -1,5 +1,11 @@
 import { test, expect } from './fixtures';
 
+// Phones draw letters at fractions of a pixel. Chromium on the CI runner rounds
+// every letter to whole pixels instead, which at 11px makes "offerings" 5px wider
+// than a phone draws it (54 against 48.7) and the smallest gap 2.8px instead of 5.3px.
+// Measure the bar the way a phone draws it.
+test.use({ launchOptions: { args: ['--font-render-hinting=none'] } });
+
 test('bottom bar keeps the menu, the words, the logo and the account equidistant', async ({ page }, info) => {
   // One load, then each width by resizing: the bar is laid out by CSS, and six
   // cold loads of the site took close to the whole 30s under a parallel run.
