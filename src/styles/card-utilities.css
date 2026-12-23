@@ -4721,6 +4721,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   overflow: hidden;
 }
 .tea-ledger-shop .tea-ledger-place:not(:has(.tea-ledger-place-part, .tea-ledger-pick)) { display: none; }
+.tea-ledger-shop .tea-ledger-place-part .uppercase { text-transform: none; }
 .tea-ledger-shop .tea-ledger-place-parts { display: contents; }
 .tea-ledger-shop .tea-ledger-place-part { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 /* The square: Keep in the row's own serif with no broken line above it, long

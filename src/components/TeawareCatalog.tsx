@@ -55,7 +55,7 @@ function teawareMeta(item: InventoryItem): string | null {
   // buyer weighs between two kettles, and neither is in the title.
   const facts = [
     item.material?.trim(),
-    item.capacityMl ? `${item.capacityMl}ml` : null,
+    item.capacityMl ? `${item.capacityMl}\u00a0ml` : null,
   ].filter(Boolean);
   if (facts.length) return facts.join(' \u00b7 ');
 
@@ -326,7 +326,7 @@ export const TeawareCatalog: React.FC<TeawareCatalogProps> = ({ onAddToCart, ext
 
           {/* === LIST VIEW, matching tea's row pattern === */}
           {viewMode === 'LIST' && filteredItems.length > 0 && (
-            <div className="flex flex-col px-0 animate-[fadeIn_0.5s_ease-out]">
+            <div className="tea-ledger-shop flex flex-col px-0 animate-[fadeIn_0.5s_ease-out]">
               {groupedItems.map((group) => (
                 <React.Fragment key={group.id}>
 
@@ -335,7 +335,7 @@ export const TeawareCatalog: React.FC<TeawareCatalogProps> = ({ onAddToCart, ext
                     <>
                       <div className="flex items-baseline justify-between gap-4 pt-9 first:pt-2 pb-2.5">
                         <h2 className="font-display text-ui-26 font-normal tracking-[0.02em] text-tea-text first-letter:uppercase">{group.label}</h2>
-                        <span className="num text-ui-11 text-tea-text-dim tabular-nums">{String(group.items.length).padStart(2, '0')}</span>
+                        <span className="num text-ui-11 text-tea-text-dim tabular-nums">{group.items.length}</span>
                       </div>
                       <div className="-mx-4 px-4 h-px bg-tea-gold/20" aria-hidden="true" />
                     </>
