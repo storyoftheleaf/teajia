@@ -376,7 +376,7 @@ const FairToday: React.FC<{ day: FairDay; shots: FairShot[]; onPeek: (s: FairSho
                 {asking === n ? (
                   <div className="mt-2 flex items-center gap-2">
                     <button type="button" className="btn btn-secondary btn-sm" onClick={() => setAsking(null)}>Cancel</button>
-                    <button type="button" className="btn btn-secondary btn-danger btn-sm" onClick={() => { setAsking(null); onRemoveMaker(n); }} data-testid="fair-remove-maker-yes">Remove maker {n}</button>
+                    <button type="button" className="btn btn-secondary btn-danger btn-words btn-sm" onClick={() => { setAsking(null); onRemoveMaker(n); }} data-testid="fair-remove-maker-yes">Remove maker {n}</button>
                   </div>
                 ) : null}
               </div>

@@ -155,7 +155,7 @@ export const WisdomChip: React.FC<{ label: string; onClick?: () => void }> = ({ 
     <button
       type="button"
       onClick={onClick}
-      className="btn-secondary tap-target"
+      className="btn-secondary btn-words tap-target"
     >
       {label}
     </button>
@@ -314,7 +314,7 @@ export const UsageProducts: React.FC<{ usage?: WisdomEntryUsage }> = ({ usage })
           <Link
             key={product.id}
             to={withInventoryPanel(usage.href, product.id)}
-            className="btn-secondary tap-target"
+            className="btn-secondary btn-words tap-target"
           >
             {product.name}
           </Link>

@@ -9,7 +9,7 @@ import type { InventoryItem } from '../../types';
 import { useShopPrice } from './shopPrice';
 import { quoteForDisplay } from '../../lib/teaPricing';
 import { AddToSampleButton } from '../samples/AddToSampleButton';
-import { BODY, HEADING, LABEL, NUMERAL } from '../shared/typeRoles';
+import { BODY, HEADING, NUMERAL } from '../shared/typeRoles';
 import { SendAsCollection } from './SendAsCollection';
 
 interface CollectionTabProps {

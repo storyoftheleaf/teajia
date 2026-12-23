@@ -600,7 +600,7 @@ export const CsvImportModal = ({ isOpen, onClose, onComplete }: { isOpen: boolea
                 <button onClick={onClose} className="px-2 py-1 text-xs text-tea-text-sec hover:text-tea-text transition-colors">Cancel</button>
                 <button onClick={() => setStage('upload')} className="px-2 py-1 text-xs text-tea-text-sec hover:text-tea-text transition-colors">Back</button>
               </div>
-              <button onClick={handleCommit} disabled={!stagingData.some(row => row.isValid)} className="btn-primary">
+              <button onClick={handleCommit} disabled={!stagingData.some(row => row.isValid)} className="btn-primary btn-words">
                   Import Ready ({stagingData.filter(row => row.isValid).length})
               </button>
             </div>

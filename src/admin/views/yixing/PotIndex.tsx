@@ -80,7 +80,7 @@ export function PotIndex({ board, auth, onClay, onRefresh }: Props) {
       </select>
     </label>
     {group && visible.length > 0 && <div className="mb-3 flex flex-wrap items-center gap-2">
-      <Button variant="primary" type="button" disabled={saving || !selected.length} onClick={() => void apply('approve')}>Approve selected ({selected.length})</Button>
+      <Button className="btn-words" variant="primary" type="button" disabled={saving || !selected.length} onClick={() => void apply('approve')}>Approve selected ({selected.length})</Button>
       <Button variant="secondary" type="button" disabled={saving || !selected.length} onClick={() => void apply('deny')}>Deny selected</Button>
     </div>}
     {(saving || message) && <p className="mb-2" role="status">{saving ? 'Saving decisions…' : message}</p>}

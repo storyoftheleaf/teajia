@@ -1341,7 +1341,7 @@ export const SourcesView = () => {
                           </button>
                           <button
                             onClick={() => handleDelete(source)}
-                            className="btn-secondary"
+                            className="btn-secondary btn-danger"
                           >
                             <Trash2 size={12} /> Delete
                           </button>

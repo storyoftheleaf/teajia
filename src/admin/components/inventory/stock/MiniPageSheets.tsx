@@ -77,7 +77,7 @@ export function MiniMoreSheet({product,journal,place,onClose,onEdit,onDelete,onH
  <fieldset disabled={saving}><legend className={`${T.label} mb-2 text-tea-text-dim`}>Purpose</legend><div className="grid grid-cols-3 gap-1">{(['working','sample','personal'] as const).map(v=><button type="button" key={v} aria-pressed={effectivePurpose(product)===v} onClick={()=>{void purpose(v)}} className={`btn-chip ${effectivePurpose(product)===v ? 'is-active' : ''}`}>{v==='working'?'Shop stock':v==='sample'?'Sample':'Personal'}</button>)}</div></fieldset>
  {error&&<p role="alert" className={`${T.link} text-tea-text-sec`}>{error}</p>}
  <div className="grid grid-cols-2 gap-2">{[[`Freight ${product.type==='Teaware'?'included':freightUsd==null?'—':'$'+freightUsd.toFixed(2)+'/kg'}`,onFreight],['Stock history',onHistory],['Personal journal',onJournal],['Full editor',onEdit]].map(([label,action])=><button type="button" key={label as string} disabled={saving} onClick={action as ()=>void} className="btn-chip">{label as string}</button>)}</div>
- <button type="button" disabled={saving} onClick={onDelete} className="btn-secondary w-full"><Trash2 size={16} aria-hidden="true"/>Delete {product.type==='Teaware'?'item':'tea'}</button>
+ <button type="button" disabled={saving} onClick={onDelete} className="btn-secondary btn-danger w-full"><Trash2 size={16} aria-hidden="true"/>Delete {product.type==='Teaware'?'item':'tea'}</button>
  <p className={`${T.link} text-tea-text-sec`}>The full editor keeps pricing, brewing and tasting profiles, linked writing, shop visibility, collections and sales tools available.</p>
  </div></BottomSheet>
 }

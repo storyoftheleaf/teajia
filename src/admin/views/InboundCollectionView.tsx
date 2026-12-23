@@ -160,7 +160,7 @@ export const InboundCollectionView: React.FC = () => {
               <button
                 onClick={importAll}
                 disabled={remaining.length === 0 || bulkImporting}
-                className="btn-primary flex"
+                className="btn-primary btn-words flex"
               >
                 {bulkImporting
                   ? <><Loader2 size={11} className="animate-spin" /> Importing…</>

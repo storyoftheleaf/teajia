@@ -140,7 +140,7 @@ export function InventorySourcePanel({ product, products, onClose, onOpenTea, on
             ))}
           </dl>
           <div className="grid grid-cols-2 gap-2 mt-3">
-            {onSelectAll && <button type="button" onClick={() => { onSelectAll(suppliedProducts.map(p => p.id)); onClose(); }} disabled={suppliedProducts.length === 0} className="btn-secondary">Select all {suppliedProducts.length}</button>}
+            {onSelectAll && <button type="button" onClick={() => { onSelectAll(suppliedProducts.map(p => p.id)); onClose(); }} disabled={suppliedProducts.length === 0} className="btn-secondary btn-words">Select all {suppliedProducts.length}</button>}
             {onOpenIncoming && <button type="button" onClick={() => { onOpenIncoming(); onClose(); }} className="btn-secondary">Deliveries coming</button>}
             <button type="button" onClick={() => { if (onEditSupplier) { onEditSupplier(); return; } navigate(`/admin/people?tab=sources&search=${encodeURIComponent(sourceName)}`); }} className="btn-secondary">Edit supplier</button>
           </div>

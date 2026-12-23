@@ -454,7 +454,7 @@ const CustomerModal = ({
                         key={tag}
                         type="button"
                         onClick={() => toggleTag(tag)}
-                        className="btn-secondary"
+                        className="btn-chip is-active"
                       >
                         <span className="mr-1 opacity-60">✓</span>{tag}
                       </button>

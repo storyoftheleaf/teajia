@@ -94,11 +94,6 @@
   color: rgb(var(--tea-text-sec-rgb));
 }
 
-/* Bronze CTA glow, only allowed at modal-footer scale (see §11) */
-.shadow-gold-cta {
-  box-shadow: 0 6px 18px -8px rgb(var(--tea-gold-rgb) / 0.45);
-}
-
 /* Anti-pattern demo helpers (used by DesignSystemShowcase only) */
 .hover-lift-bad { transition: transform 200ms, box-shadow 200ms; }
 .hover-lift-bad:hover {

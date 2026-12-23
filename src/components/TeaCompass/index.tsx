@@ -92,7 +92,6 @@ const CompassRightEmptyState: React.FC<{
           type="button"
           onClick={onNewCapture}
           className="btn-secondary"
-          style={{ fontFamily: 'var(--font-display)', letterSpacing: '0.06em' }}
         >
           <Plus size={12} />
           New Entry
@@ -1231,7 +1230,6 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
                   type="button"
                   onClick={() => handleNewCapture()}
                   className="btn-secondary w-full"
-                  style={{ fontFamily: 'var(--font-display)' }}
                 >
                   <Plus size={13} />
                   New Entry

@@ -91,7 +91,7 @@ const TeaTagList: React.FC = () => {
         )}
         <div className="flex shrink-0 items-center justify-between gap-3 border-t border-tea-border px-4 py-3 pb-nav-gap lg:pb-3">
           <Button variant="quiet" type="button" disabled={listed.length === 0} onClick={() => clear(account)}>Clear</Button>
-          <Button variant="primary" type="button" disabled={tags.length === 0} onClick={() => window.print()}>Print {plural(tags.length, 'tag')}</Button>
+          <Button className="btn-words" variant="primary" type="button" disabled={tags.length === 0} onClick={() => window.print()}>Print {plural(tags.length, 'tag')}</Button>
         </div>
       </div>
       {tags.length > 0 && <TeaTagPrintRoot tags={tags} />}

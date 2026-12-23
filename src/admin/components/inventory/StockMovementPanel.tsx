@@ -441,7 +441,7 @@ export const StockMovementPanel: React.FC<StockMovementPanelProps> = ({
             {error && <div role="alert" className="rounded-md border border-tea-border bg-tea-surface px-3 py-2 text-ui-12 text-tea-error">{error}</div>}
             <div className="mt-auto flex justify-between items-center pt-2">
               <button type="button" onClick={onClose} className="tap-target text-ui-13 text-tea-text-sec hover:text-tea-text">Cancel</button>
-              <button type="submit" disabled={mode === 'move' ? !canMove : !canSubmit} className="btn-primary tap-target">
+              <button type="submit" disabled={mode === 'move' ? !canMove : !canSubmit} className="btn-primary btn-words tap-target">
                 {primary}
               </button>
             </div>

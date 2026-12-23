@@ -79,7 +79,7 @@ export const LibraryImportsSection: React.FC<LibraryImportsSectionProps> = ({ em
           panel.style.left = `${Math.max(12, Math.min(rect.right - 352, window.innerWidth - 364))}px`;
           panel.style.maxHeight = `${Math.max(100, Math.min(360, window.innerHeight - rect.bottom - 88))}px`;
         }}
-        className="btn-secondary"
+        className="btn-secondary btn-words"
       >
         Imports <span className="tabular-nums">({activeImports.length})</span>
       </button>

@@ -454,7 +454,7 @@ function SectionRow(p: RowProps) {
             key={id}
             type="button"
             onClick={() => p.onTopics(p.chosen.filter(x => x !== id))}
-            className="btn-secondary"
+            className="btn-secondary btn-words"
             title="Remove this topic"
           >
             {byId.get(id)?.name ?? id} <span aria-hidden="true" className="text-tea-text-sec">×</span>

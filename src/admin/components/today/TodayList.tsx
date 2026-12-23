@@ -259,7 +259,7 @@ export const TodayList: React.FC<{
       <IndexRow key={step} testId={`today-${step}`} word="Count" caption={String(group.count)} ground={group.products[0]?.type ?? ''} name={group.label}
         note={left.length === 0 ? 'All counted' : [`${left.length} to count`, noAmount ? `${noAmount} with no amount yet` : ''].filter(Boolean).join(' · ')}
         dim={left.length === 0} open={opened} onToggle={() => setOpen(open === step ? null : step)}
-        press={left.length === 0 ? <Settled>Done</Settled> : <Button variant="secondary" size="sm" data-testid={`today-count-${group.key}`}
+        press={left.length === 0 ? <Settled>Done</Settled> : <Button className="btn-words" variant="secondary" size="sm" data-testid={`today-count-${group.key}`}
           onClick={() => { setOpen(step); setCounting({ ids: left.map(product => product.id), group: group.key }); }}>Count {left.length}</Button>}>
         {opened && (
           <ul className="bg-tea-surface pb-2" data-testid={`today-open-${step}`}>

@@ -1001,7 +1001,7 @@ const EventLanding: React.FC<{ onAddToCart?: CartAdd }> = ({ onAddToCart }) => {
                 </Link>
                 <button
                   onClick={() => setShowCancelConfirm(true)}
-                  className="btn-secondary"
+                  className="btn-secondary btn-danger"
                 >
                   Cancel {myAttendee.status === 'confirmed' ? 'My Seat' : 'Registration'}
                 </button>
