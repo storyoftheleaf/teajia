@@ -1,3 +1,14 @@
+---
+title: "How AR Create opens and cites teas and wisdom in Teajia"
+kg:
+  id: teajia:ar-create-link
+  type: document
+  status: active
+  audience: private
+  relations:
+    depends_on: ["ar-create:teajia-link"]
+---
+
 # Transcript-first tea linking
 
 Owner request: while reading transcripts in AR Create's Transcript Library,
