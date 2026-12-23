@@ -1269,9 +1269,9 @@
 
 .stock-view [data-testid=inventory-purpose-lenses]{flex-wrap:nowrap;gap:14px}
 
-.stock-view [data-testid=inventory-scroll]{overflow-x:hidden!important;padding-top:6px}
+.stock-view [data-testid=inventory-scroll]{overflow-x:hidden!important;padding-top:0}
 
-.stock-view [data-testid=inventory-scroll]>.relative{padding:0 12px;max-width:none}
+.stock-view [data-testid=inventory-scroll]>.relative{padding:6px 12px 0;max-width:none}
 
 .stock-view [data-testid=inventory-scroll]>.relative>div{background:var(--tea-surface);border:1px solid var(--stock-keyline);border-radius:6px;overflow:clip}
 
@@ -1307,7 +1307,7 @@
 .stock-view [data-testid=inventory-purpose-row]>span{display:none}
 .stock-view [data-testid=inventory-purpose-row]>div.relative>button{font-size: var(--fs-ui-14);gap:2px}
 .stock-view [data-testid=inventory-purpose-row]>div.relative>button>span:last-child{padding-inline:3px}
-.stock-view [data-testid=inventory-scroll]>.relative{padding:0 8px}
+.stock-view [data-testid=inventory-scroll]>.relative{padding:6px 8px 0}
 .stock-view [data-testid=inventory-scroll]>.relative>div{border:0;background:transparent;border-radius:0;overflow:visible}
 .stock-view table.inv-tight,.stock-view table.inv-tight tbody{display:block}
 .stock-view table.inv-tight :is(colgroup,thead){display:none}
