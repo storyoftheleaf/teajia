@@ -83,14 +83,12 @@
          Ma Shan Zheng) is cut into unicode-range files by scripts/build-brush-font.py. -->
     <link rel="stylesheet" href="/fonts/fonts.css?v=5">
     <!-- The home opener is the largest thing on a first visit: fetch it with
-         the page, not after the scripts (same srcset as HomePage). -->
+         the page, not after the scripts (HomeDay's dawn). -->
     <script>
       if (location.pathname === '/') {
         const l = document.createElement('link');
         l.rel = 'preload'; l.as = 'image'; l.fetchPriority = 'high';
-        l.href = '/home/teapots-sepia.webp';
-        l.imageSrcset = '/home/teapots-sepia-640.webp 640w, /home/teapots-sepia-960.webp 960w, /home/teapots-sepia-1200.webp 1200w, /home/teapots-sepia.webp 1496w';
-        l.imageSizes = '(min-width: 1024px) 40vw, 100vw';
+        l.href = '/photos/wisdom/wuyi-mountains.webp';
         document.head.appendChild(l);
       }
     </script>

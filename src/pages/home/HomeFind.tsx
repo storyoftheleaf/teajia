@@ -3,9 +3,9 @@ import { Search } from 'lucide-react';
 import { useFindStep } from '../../hooks/useFindStep';
 
 /**
- * Find a tea from Home (UX upgrade 2, Adrian chose it 2026-11-29): the last
- * row of the four doors, in their columns and hairline, a glass where their
- * numeral stands. It opens the site's one search, the GlobalSearch App owns:
+ * Find a tea from Home (UX upgrade 2, Adrian chose it 2026-11-29): one row
+ * on a hairline under the opening, a glass before its words. It opens the
+ * site's one search, the GlobalSearch App owns:
  * open is a step in the address (?find=1), so Back closes it.
  */
 export const HomeFind: React.FC<{ className?: string }> = ({ className = '' }) => {
