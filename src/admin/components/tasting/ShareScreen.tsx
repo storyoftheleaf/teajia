@@ -3,10 +3,11 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { QRCodeSVG } from 'qrcode.react';
 import { Copy, Check, RefreshCw } from 'lucide-react';
 import { api } from '../../../lib/api';
+import { LoadFailed } from '../../../components/shared/LoadFailed';
 
 interface ShareScreenProps {
   sessionId: string;
-  sessionTitle?: string | null;
+  completed: boolean;
 }
 
 interface HostLive {
@@ -15,106 +16,112 @@ interface HostLive {
   members: { user_id: string; name?: string | null; user_name?: string | null }[];
 }
 
-export function ShareScreen({ sessionId }: ShareScreenProps) {
+function JoinInvitation({ sessionId }: { sessionId: string }) {
   const queryClient = useQueryClient();
-  const [copied, setCopied] = useState(false);
-
-  const codeQuery = useQuery<{ code: string; expires_at: string }>({
-    queryKey: ['tasting-join-code', sessionId],
+  const [copy, setCopy] = useState<'copied' | 'failed' | null>(null);
+  const key = ['tasting-join-code', sessionId];
+  const invitation = useQuery({
+    queryKey: key,
     queryFn: () => api.sessions.issueJoinCode(sessionId),
+    retry: false,
+    gcTime: 0,
     staleTime: Infinity,
   });
 
+  const code = invitation.data?.code;
+  const expires = Date.parse(invitation.data?.expires_at ?? '');
+  const revoke = useMutation({
+    mutationFn: (current: string) => api.sessions.revokeJoinCode(current),
+    // Even a lost reply can mean the code changed. Remove it and ask once.
+    onSettled: () => queryClient.resetQueries({ queryKey: key }),
+  });
+
+  useEffect(() => {
+    if (!code || !Number.isFinite(expires) || expires <= Date.now()) return;
+    const timer = window.setTimeout(() => {
+      void queryClient.resetQueries({ queryKey: ['tasting-join-code', sessionId] });
+    }, Math.min(expires - Date.now(), 2_147_483_647));
+    return () => window.clearTimeout(timer);
+  }, [code, expires, queryClient, sessionId]);
+
+  useEffect(() => { setCopy(null); }, [code]);
+  useEffect(() => {
+    if (copy !== 'copied') return;
+    const timer = window.setTimeout(() => setCopy(null), 1800);
+    return () => window.clearTimeout(timer);
+  }, [copy]);
+
+  if (invitation.isLoading || revoke.isPending) {
+    return <p role="status" className="text-center text-ui-14 text-tea-text-sec">Getting the code…</p>;
+  }
+  if (!code || expires <= Date.now() || invitation.isError) {
+    return <LoadFailed sentence="The tasting code couldn’t be loaded." onRetry={() => void invitation.refetch()} />;
+  }
+
+  const onCopyCode = async () => {
+    try {
+      await navigator.clipboard.writeText(code);
+      setCopy('copied');
+    } catch {
+      setCopy('failed');
+    }
+  };
+
+  return (
+    <div className="flex flex-wrap items-center justify-center gap-4 text-center">
+      <div className="min-w-0">
+        <p className="text-ui-11 uppercase tracking-[0.18em] text-tea-text-sec">Code</p>
+        <button
+          type="button"
+          onClick={onCopyCode}
+          className="tasting-share-code font-display font-normal leading-none select-all text-tea-text"
+          aria-label="Copy code"
+          aria-describedby="tasting-code"
+        >
+          <span id="tasting-code">{code}</span>
+        </button>
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
+          <button type="button" onClick={onCopyCode} className="btn-quiet tap-target">
+            {copy === 'copied' ? <Check aria-hidden /> : <Copy aria-hidden />}
+            <span role="status">{copy === 'copied' ? 'Copied' : 'Copy'}</span>
+          </button>
+          <button type="button" onClick={() => revoke.mutate(code)} className="btn-quiet tap-target">
+            <RefreshCw aria-hidden /> Revoke + new
+          </button>
+        </div>
+        {copy === 'failed' && <p role="alert" className="text-ui-13 text-tea-text-sec">Couldn’t copy. Select the code above to copy it.</p>}
+        {revoke.isError && <p role="alert" className="text-ui-13 text-tea-text-sec">Couldn’t confirm the change. Check the current code above.</p>}
+        <p className="mt-2 text-ui-13 text-tea-text-sec break-words">
+          Guests enter the code at <span className="text-tea-text">{window.location.host}/join</span>
+        </p>
+      </div>
+      <QRCodeSVG
+        value={`${window.location.origin}/join/${code}`}
+        includeMargin
+        bgColor="var(--tag-paper)"
+        fgColor="var(--tag-ink)"
+        className="tasting-share-qr"
+        role="img"
+        aria-label="Join this tasting by QR code"
+        level="M"
+      />
+    </div>
+  );
+}
+
+export function ShareScreen({ sessionId, completed }: ShareScreenProps) {
   const liveQuery = useQuery<HostLive>({
     queryKey: ['tasting-host-live', sessionId, 'share'],
     queryFn: () => api.sessions.hostLive(sessionId),
-    refetchInterval: 5_000,
-    staleTime: 0,
+    refetchInterval: completed ? false : 5_000,
   });
-
-  const revoke = useMutation({
-    mutationFn: () => api.sessions.revokeJoinCode(codeQuery.data!.code),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ['tasting-join-code', sessionId] });
-      await codeQuery.refetch();
-    },
-  });
-
-  const code = codeQuery.data?.code ?? '';
-  const joinUrl = code ? `${window.location.origin}/join/${code}` : '';
-
-  const onCopyCode = () => {
-    if (!code) return;
-    navigator.clipboard.writeText(code);
-    setCopied(true);
-  };
-
-  useEffect(() => {
-    if (!copied) return;
-    const t = setTimeout(() => setCopied(false), 1800);
-    return () => clearTimeout(t);
-  }, [copied]);
-
   const teas = (liveQuery.data?.teas ?? []).slice().sort((a, b) => a.position - b.position);
   const members = liveQuery.data?.members ?? [];
 
   return (
-    <div className="max-w-3xl mx-auto py-8 px-6 space-y-12">
-      {/* Code */}
-      <div className="text-center">
-        <p className="text-ui-11 uppercase tracking-[0.18em] text-tea-text-sec mb-4">
-          Code
-        </p>
-        <button
-          type="button"
-          onClick={onCopyCode}
-          className="font-display font-normal text-tea-text tracking-[0.08em] leading-none cursor-pointer"
-          style={{ fontSize: '88px' }}
-          aria-label="Copy code"
-        >
-          {codeQuery.isLoading ? '…' : code}
-        </button>
-        <div className="mt-3 flex items-center justify-center gap-3 text-ui-12 text-tea-text-sec">
-          <button
-            type="button"
-            onClick={onCopyCode}
-            disabled={!code}
-            className="inline-flex items-center gap-1.5 hover:text-tea-text"
-          >
-            {copied ? <Check className="w-3.5 h-3.5 text-tea-gold-lt" /> : <Copy className="w-3.5 h-3.5" />}
-            {copied ? 'Copied' : 'Copy'}
-          </button>
-          <span>·</span>
-          <button
-            type="button"
-            onClick={() => revoke.mutate()}
-            disabled={!code || revoke.isPending}
-            className="inline-flex items-center gap-1.5 hover:text-tea-text disabled:opacity-50"
-          >
-            <RefreshCw className="w-3.5 h-3.5" />
-            {revoke.isPending ? 'Revoking…' : 'Revoke + new'}
-          </button>
-        </div>
-      </div>
-
-      {/* QR */}
-      <div className="flex flex-col items-center">
-        <div className="rounded-xl bg-tea-elevated p-6">
-          {joinUrl && (
-            <QRCodeSVG
-              value={joinUrl}
-              size={240}
-              bgColor="transparent"
-              fgColor="currentColor"
-              className="text-tea-text"
-              level="M"
-            />
-          )}
-        </div>
-        <p className="mt-4 text-ui-12 text-tea-text-sec text-center">
-          Guests open <span className="text-tea-text">teajia.app/join</span> and enter this code
-        </p>
-      </div>
+    <div className="max-w-3xl mx-auto py-4 px-4 space-y-6">
+      {!completed && <JoinInvitation key={sessionId} sessionId={sessionId} />}
+      {liveQuery.isError && <LoadFailed sentence="The tasting list couldn’t be refreshed." onRetry={() => void liveQuery.refetch()} />}
 
       {/* Tea list */}
       {teas.length > 0 && (
@@ -128,7 +135,7 @@ export function ShareScreen({ sessionId }: ShareScreenProps) {
                 <span className="font-display text-tea-gold-lt w-7 text-right">
                   {romanShort(i)}
                 </span>
-                <span className="text-tea-text">
+                <span className="min-w-0 break-words text-tea-text">
                   {t.tea_metadata?.name || t.tea_name}
                 </span>
               </li>
@@ -137,28 +144,27 @@ export function ShareScreen({ sessionId }: ShareScreenProps) {
         </div>
       )}
 
-      {/* Joined strip */}
-      <div>
+      {liveQuery.data && <div>
         <p className="text-ui-11 uppercase tracking-[0.14em] text-tea-text-sec mb-3 text-center">
           Joined ({members.length})
         </p>
         {members.length === 0 ? (
           <p className="text-ui-12 text-tea-text-sec text-center">
-            Waiting for first guest…
+            {completed ? 'No guests joined.' : 'Waiting for first guest…'}
           </p>
         ) : (
           <div className="flex flex-wrap gap-2 justify-center">
             {members.map((m) => (
               <span
                 key={m.user_id}
-                className="rounded-full bg-tea-elevated px-3 py-1 text-ui-12 text-tea-text"
+                className="max-w-full break-words rounded-full bg-tea-elevated px-3 py-1 text-ui-12 text-tea-text"
               >
                 {m.user_name || m.name || 'Guest'}
               </span>
             ))}
           </div>
         )}
-      </div>
+      </div>}
     </div>
   );
 }

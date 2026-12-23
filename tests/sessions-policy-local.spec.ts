@@ -136,12 +136,18 @@ test('approved Sessions and member policy through real local Worker and D1', asy
     // A session id alone is not an invitation. Use the code actually shown by the host.
     const code = host.getByRole('button', { name: 'Copy code', exact: true });
     await expect(code).toHaveText(/^\d{6}$/);
-    await freshMember.goto('/join/' + (await code.innerText()).trim());
-    await freshMember.getByLabel('First name').fill('Fixture');
-    await freshMember.getByLabel('Email').fill('member@test.invalid');
-    await freshMember.getByRole('button', { name: 'Join the Tasting' }).click();
-    await freshMember.getByRole('button', { name: 'Enter the Tasting' }).click();
-    await expect(freshMember).toHaveURL(origin + '/session/' + sessionId);
+    const joinPath = '/join/' + (await code.innerText()).trim();
+    await visitor.goto(joinPath);
+    await visitor.getByRole('button', { name: /Already on Teajia/ }).click();
+    await visitor.locator('#signin-identifier').fill('member');
+    await visitor.locator('#signin-password').fill('sandbox');
+    await visitor.locator('#signin-password').press('Enter');
+    await expect(visitor).toHaveURL(origin + joinPath);
+    await visitor.getByLabel('First name').fill('Fixture');
+    await visitor.getByLabel('Email').fill('member@test.invalid');
+    await visitor.getByRole('button', { name: 'Join the Tasting' }).click();
+    await visitor.getByRole('button', { name: 'Enter the Tasting' }).click();
+    await expect(visitor).toHaveURL(origin + '/session/' + sessionId);
     const sessionState = await request.get(`/api/sessions/${sessionId}`, { headers: headers(memberToken) });
     const teaId = (await sessionState.json()).teas[0].id;
     const verdict = await request.post(`/api/sessions/${sessionId}/teas/${teaId}/verdict`, {

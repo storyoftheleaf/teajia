@@ -1444,6 +1444,10 @@ html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-fl
 .fair-bag-code { font-size: min(var(--fair-code), 135cqi / var(--fair-digits)); }
 .fair-shutter-code { font-size: min(var(--fs-ui-32), 125cqi / var(--fair-digits)); }
 
+/* A six-digit invitation and its scannable, theme-independent print surface. */
+.tasting-share-code { font-size: clamp(var(--fs-ui-32), 19vw, 88px); letter-spacing: 0.08em; }
+.tasting-share-qr { display: block; width: min(100%, clamp(180px, 58dvh, 240px)); height: auto; }
+
 /* ═══ Home's opening day (src/pages/home/HomeDay.tsx) ═══
    How far above the screen's bottom edge its words start: over the phone's bar, or near the desk's edge. */
 :root { --home-day-words: 370px; }

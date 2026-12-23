@@ -10,6 +10,7 @@ import {
 import { ShareScreen } from './ShareScreen';
 import { LiveMatrix } from './LiveMatrix';
 import { Modal } from '../../../components/shared/Modal';
+import { LoadFailed } from '../../../components/shared/LoadFailed';
 import { TabList, TabPanel, useTabsIds, type TabItem } from '../../../components/shared/Tabs';
 
 type Tab = 'share' | 'live';
@@ -34,7 +35,7 @@ export function TastingControlRoom() {
   // Derived from the URL: no separate state, so browser back/forward stays in sync.
   const tab: Tab = location.pathname.endsWith('/live') ? 'live' : 'share';
 
-  const { data, isLoading } = useQuery<SessionEnvelope>({
+  const { data, isLoading, isError, refetch } = useQuery<SessionEnvelope>({
     queryKey: ['session', sessionId],
     queryFn: () => api.sessions.get(sessionId!),
     enabled: !!sessionId,
@@ -48,6 +49,11 @@ export function TastingControlRoom() {
       queryClient.invalidateQueries({ queryKey: ['tasting-sessions'] });
       queryClient.invalidateQueries({ queryKey: ['tasting-host-live', sessionId] });
       setConfirmComplete(false);
+    },
+    onError: async () => {
+      // A lost reply may still have ended the tasting. Check before offering a retry.
+      const latest = await refetch();
+      if (latest.data?.session.status === 'completed') setConfirmComplete(false);
     },
   });
 
@@ -64,9 +70,9 @@ export function TastingControlRoom() {
   };
 
   return (
-    <div className="h-full flex flex-col overflow-hidden bg-tea-bg">
+    <div className="fit-sheet h-full flex flex-col overflow-y-auto bg-tea-bg">
       {/* Title bar, narrow chrome */}
-      <header className="px-4 md:px-6 lg:px-10 max-w-5xl w-full mx-auto h-16 flex items-end pb-3 gap-3">
+      <header className="shrink-0 px-4 md:px-6 lg:px-10 max-w-5xl w-full mx-auto h-16 flex items-end pb-3 gap-3">
         <button
           type="button"
           onClick={() => navigate('/admin/tasting-events')}
@@ -100,26 +106,27 @@ export function TastingControlRoom() {
         onChange={setTab}
         ariaLabel="Tasting control room sections"
         baseId={tabsId}
-        className="px-4 md:px-6 lg:px-10 max-w-5xl w-full mx-auto"
+        className="shrink-0 px-4 md:px-6 lg:px-10 max-w-5xl w-full mx-auto"
       />
 
       {/* Body */}
-      <main className="flex-1 overflow-auto">
+      <div className="fit-sheet-body flex-1">
+        {isError && <LoadFailed sentence="The tasting couldn’t be loaded." onRetry={() => void refetch()} className="px-4 py-3" />}
         <TabPanel tabId="share" baseId={tabsId} isActive={tab === 'share'}>
-          <ShareScreen sessionId={sessionId} sessionTitle={session?.title} />
+          {session && !isError && <ShareScreen sessionId={sessionId} completed={isCompleted} />}
         </TabPanel>
         <TabPanel tabId="live" baseId={tabsId} isActive={tab === 'live'}>
-          <LiveMatrix sessionId={sessionId} />
+          {session && !isError && <LiveMatrix sessionId={sessionId} />}
         </TabPanel>
-      </main>
+      </div>
 
-      {!isCompleted && (
-        <footer className="border-t border-tea-border bg-tea-bg">
+      {session && !isError && !isCompleted && (
+        <footer className="shrink-0 border-t border-tea-border bg-tea-bg">
           <div className="px-4 md:px-6 lg:px-10 max-w-5xl w-full mx-auto py-3 flex items-center justify-end pb-nav-gap lg:pb-3">
             <button
               type="button"
-              onClick={() => setConfirmComplete(true)}
-              className="tap-target px-3 text-tea-text-sec hover:text-tea-text text-ui-13 transition-colors"
+              onClick={() => { completeMutation.reset(); setConfirmComplete(true); }}
+              className="btn-quiet tap-target"
             >
               Complete tasting
             </button>
@@ -129,7 +136,7 @@ export function TastingControlRoom() {
 
       <Modal
         isOpen={confirmComplete}
-        onClose={() => setConfirmComplete(false)}
+        onClose={() => { if (!completeMutation.isPending) setConfirmComplete(false); }}
         title="End the session for everyone?"
         variant="center"
         hideClose
@@ -140,11 +147,15 @@ export function TastingControlRoom() {
           <p className="text-ui-13 text-tea-text-sec mb-6">
             Guests can reopen their own tasting notes after the session ends. New verdicts close when you end the session.
           </p>
+          {completeMutation.isError && (
+            <p role="alert" className="text-ui-13 text-tea-text mb-3">Couldn’t confirm the tasting ended. Try again.</p>
+          )}
           <div className="flex items-center justify-between gap-2 pt-4 border-t border-tea-border">
             <button
               type="button"
               onClick={() => setConfirmComplete(false)}
-              className="tap-target px-3 text-tea-text-sec hover:text-tea-text text-ui-13 transition-colors"
+              disabled={completeMutation.isPending}
+              className="btn-quiet tap-target"
             >
               Cancel
             </button>

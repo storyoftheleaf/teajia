@@ -3,7 +3,7 @@
   "totals": {
     "colors": 1319,
     "sizes": 1334,
-    "fonts": 657
+    "fonts": 656
   },
   "files": {
     "index.html": {
@@ -145,11 +145,6 @@
       "colors": 0,
       "sizes": 1,
       "fonts": 0
-    },
-    "src/admin/components/tasting/ShareScreen.tsx": {
-      "colors": 0,
-      "sizes": 0,
-      "fonts": 1
     },
     "src/admin/components/wisdom/WisdomBrowser.tsx": {
       "colors": 0,
