@@ -31,7 +31,7 @@ export async function readNeedsCost(db: D1Database, accountId: string): Promise<
     teas: (rows.results ?? []).map(row => ({
       id: row.id,
       name: (row.name ?? '').trim() || 'A tea',
-      code: teaShortCode(row.vendor_code, row.tea_number == null ? null : Number(row.tea_number), row.tea_category),
+      short_code: teaShortCode(row.vendor_code, row.tea_number == null ? null : Number(row.tea_number), row.tea_category),
       grams: Number(row.grams),
       purchased: row.purchased != null && Number(row.purchased) > 0 ? Number(row.purchased) : null,
     })),

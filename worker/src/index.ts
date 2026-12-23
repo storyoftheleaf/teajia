@@ -4727,6 +4727,7 @@ const handleGetEligibleSalesProducts: Handler = async (request, env) => {
         price_floor: row.price_floor == null ? null : Number(row.price_floor),
         grant_id: row.grant_id ?? null, permission_reason: permission.reason,
         // "V1T2", so the invoice can add a tea by its code (Adrian, 2026-11-29).
+        // It carries the vendor's number, so sourceLock.ts drops it for a seller who is not the curator.
         short_code: teaShortCode(row.vendor_code, row.vendor_tea_number == null ? null : Number(row.vendor_tea_number), row.tea_category),
         vendor_name: row.vendor_name ?? null,
       }];

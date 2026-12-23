@@ -23,7 +23,7 @@ it('lists only the shop\'s own teas with stock and no cost, newest first', async
   const needs = await readNeedsCost(db as unknown as D1Database, 'shop');
   expect(needs.total).toBe(2);
   expect(needs.teas.map(tea => tea.id)).toEqual(['new', 'older']);
-  expect(needs.teas[0]).toMatchObject({ name: 'Rock oolong', grams: 500, code: null });
+  expect(needs.teas[0]).toMatchObject({ name: 'Rock oolong', grams: 500, short_code: null });
 });
 
 it('keeps a typed zero as a cost', async () => {

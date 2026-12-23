@@ -210,7 +210,7 @@ describe('Tea Master sales grants and eligibility', () => {
     expect(await eligible()).not.toContainEqual(expect.objectContaining({ product_id: 'person-tea' }));
   });
 
-  it('gives each eligible tea its code, so an invoice can add it as V1T2, but never its vendor', async () => {
+  it('gives the owner each tea code for the invoice, and a seller neither the vendor nor the code that numbers them', async () => {
     const db = database(); seed(db); await createGrant(db);
     db.sqlite.prepare(`INSERT INTO tea_compass_entries (id,account_id,user_id,name,vendor_id,vendor_name,vendor_tea_number)
       VALUES ('entry-a','account-a','owner','Iron Arhat','vendor-a','Rock Garden',2)`).run();
@@ -218,9 +218,11 @@ describe('Tea Master sales grants and eligibility', () => {
     db.sqlite.prepare(`UPDATE products SET source_compass_entry_id='entry-a' WHERE id='person-tea'`).run();
     const rows = await (await call(db, '/api/sales/eligible-products', { userId: 'seller' })).json() as any[];
     // The seller is not the curator: the source stays locked to the shop that owns the tea (Adrian, 2026-12-15).
-    expect(rows.find(row => row.product_id === 'person-tea')).toMatchObject({ short_code: 'V1T2' });
-    expect(rows.find(row => row.product_id === 'location-tea')).toMatchObject({ short_code: null });
-    expect(JSON.stringify(rows)).not.toMatch(/Rock Garden|"vendor/);
+    expect(rows.find(row => row.product_id === 'person-tea')).toBeDefined();
+    expect(JSON.stringify(rows)).not.toMatch(/Rock Garden|"vendor|short_code|V1T2/);
+    // The owner still adds it by its code.
+    const own = await (await call(db, '/api/sales/eligible-products', {})).json() as any[];
+    expect(own.find(row => row.product_id === 'person-tea')).toMatchObject({ short_code: 'V1T2', vendor_name: 'Rock Garden' });
   });
 
   it('returns only operational labels for products the actor may sell', async () => {
