@@ -404,18 +404,19 @@ for (const size of SIZES) {
         await signIn(host.page, 'ana', 'ana');
         await host.page.goto(`/account/host/${table!.id}?part=teas`);
         await expect(host.page.getByRole('heading', { name: 'Teas', level: 2 })).toBeVisible();
-        const field = host.page.getByLabel('Add a tea');
+        await host.page.getByRole('button', { name: 'Add a tea', exact: true }).click();
+        const field = host.page.getByRole('searchbox', { name: 'Search teas' });
 
         await field.fill('Old tree white');
-        await host.page.locator('[data-host-tea-match="shop"]').filter({ hasText: SHOP_TEA }).click();
+        await host.page.getByRole('button', { name: `Add ${SHOP_TEA}`, exact: true }).click();
         await expect(host.page.getByText(`Added ${SHOP_TEA}.`)).toBeVisible();
 
         await field.fill('chest oolong');
-        await host.page.locator('[data-host-tea-match="chest"]').filter({ hasText: CHEST_TEA }).click();
+        await host.page.getByRole('button', { name: `Add ${CHEST_TEA}`, exact: true }).click();
         await expect(host.page.getByText(`Added ${CHEST_TEA}.`)).toBeVisible();
 
         await field.fill(TYPED_TEA);
-        await host.page.locator('[data-host-tea-match="name"]').click();
+        await host.page.getByRole('button', { name: `Add “${TYPED_TEA}” as written` }).click();
         await expect(host.page.getByText(`Added ${TYPED_TEA}.`)).toBeVisible();
 
         // The host's list, and after a reload.

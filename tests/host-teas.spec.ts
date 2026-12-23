@@ -29,10 +29,8 @@ type Tea = {
   brew_order: number; from: string | null; photo_url: string | null;
 };
 
-const MATCHES = [
-  { source: 'shop', id: 'p-shou', name: '2015 Shou Brick', type: 'Shou', year: '2015' },
-  { source: 'chest', id: 'p-ana', name: 'Shoulder of the mountain oolong', type: 'Oolong', year: null },
-];
+const SHOP = [{ id: 'p-shou', given_name: 'Shou Brick', type: 'Shou', year: '2015', category: 'tea', is_public: 1, status: 'Active' }];
+const CHEST = [{ source: 'chest', id: 'p-ana', name: 'Shoulder of the mountain oolong', type: 'Oolong', year: null }];
 
 function tableState() {
   return {
@@ -55,10 +53,9 @@ async function openTeas(page: Page, state: ReturnType<typeof tableState>, saves:
     const request = route.request();
     const url = new URL(request.url());
     if (url.pathname === '/api/me/tables/t-ana' && request.method() === 'GET') return route.fulfill({ json: state });
-    if (url.pathname === '/api/me/tables/t-ana/tea-search') {
-      const q = (url.searchParams.get('q') ?? '').toLowerCase();
-      return route.fulfill({ json: { matches: MATCHES.filter(match => match.name.toLowerCase().includes(q)) } });
-    }
+    if (/^\/api\/s\/[^/]+\/products$/.test(url.pathname)) return route.fulfill({ json: { products: SHOP } });
+    if (url.pathname === '/api/me/tables/t-ana/reading') return route.fulfill({ json: { reading: null, pieces: [] } });
+    if (url.pathname === '/api/me/tables/t-ana/tea-search') return route.fulfill({ json: { matches: CHEST } });
     if (url.pathname === '/api/me/tables/t-ana/teas' && request.method() === 'PUT') {
       const body = request.postDataJSON() as { teas: Array<Partial<Tea>> };
       saves.push(body.teas);
@@ -92,30 +89,31 @@ test('a shop tea, a chest tea and a typed name are added, one is taken off, and 
   await expect(page.getByText('No teas listed. That is fine.')).toBeVisible();
   await noSideScroll(page);
 
-  const field = page.getByLabel('Add a tea');
-  await field.fill('sho');
-  const options = page.locator('[data-host-tea-matches] button');
-  await expect(options).toHaveCount(3);
-  await expect(options.nth(0)).toContainText('2015 Shou Brick');
-  await expect(options.nth(0)).toContainText('From Teajia’s shop');
-  await expect(options.nth(1)).toContainText('Shoulder of the mountain oolong');
-  await expect(options.nth(1)).toContainText('From your Tea Chest');
-  await expect(options.nth(2)).toHaveText("Add 'sho' as written");
+  await page.getByRole('button', { name: 'Add a tea', exact: true }).click();
+  const list = page.getByRole('dialog', { name: 'Teas for the table' });
+  await expect(list.getByTestId('tea-pick-row')).toHaveCount(2);
+  await expect(list).not.toContainText(/\$|left/i);
+  const field = list.getByRole('searchbox', { name: 'Search teas' });
+  await field.fill('shoulder');
+  await expect(list.getByTestId('tea-pick-row')).toHaveCount(1);
+  await expect(list.getByTestId('tea-pick-row')).toContainText('Your Tea Chest');
   await noSideScroll(page);
 
-  await options.nth(0).click();
-  await expect(teaNames(page)).toHaveText(['1. 2015 Shou Brick']);
-  await expect(field).toHaveValue('');
-
-  await field.fill('shoulder');
-  await page.locator('[data-host-tea-match="chest"]').click();
-  await expect(teaNames(page)).toHaveText(['1. 2015 Shou Brick', '2. Shoulder of the mountain oolong']);
+  await field.fill('');
+  await list.getByRole('button', { name: 'Add Shou Brick' }).click();
+  await expect(list.getByRole('button', { name: 'Take Shou Brick off' })).toBeEnabled();
+  await expect(teaNames(page)).toHaveText(['1. Shou Brick']);
+  await list.getByRole('button', { name: 'Add Shoulder of the mountain oolong' }).click();
+  await expect(teaNames(page)).toHaveText(['1. Shou Brick', '2. Shoulder of the mountain oolong']);
 
   await field.fill('Spring green from Mei');
-  await page.getByRole('button', { name: "Add 'Spring green from Mei' as written" }).click();
-  await expect(teaNames(page)).toHaveText(['1. 2015 Shou Brick', '2. Shoulder of the mountain oolong', '3. Spring green from Mei']);
+  await list.getByRole('button', { name: 'Add “Spring green from Mei” as written' }).click();
+  await expect(teaNames(page)).toHaveText(['1. Shou Brick', '2. Shoulder of the mountain oolong', '3. Spring green from Mei']);
+  await expect(field).toHaveValue('');
+  await list.getByRole('button', { name: 'Done' }).click();
+  await expect(list).toHaveCount(0);
   expect(saves.at(-1)).toEqual([
-    expect.objectContaining({ source: 'shop', product_id: 'p-shou', name: '2015 Shou Brick' }),
+    expect.objectContaining({ source: 'shop', product_id: 'p-shou', name: 'Shou Brick' }),
     expect.objectContaining({ source: 'chest', product_id: 'p-ana', name: 'Shoulder of the mountain oolong' }),
     expect.objectContaining({ source: 'name', name: 'Spring green from Mei' }),
   ]);
@@ -124,11 +122,11 @@ test('a shop tea, a chest tea and a typed name are added, one is taken off, and 
   await expect(page.locator('[data-host-part="teas"]')).not.toContainText(/\$|price|stock|cost|grams/i);
 
   await page.getByRole('button', { name: 'Take Shoulder of the mountain oolong off the table' }).click();
-  await expect(teaNames(page)).toHaveText(['1. 2015 Shou Brick', '2. Spring green from Mei']);
+  await expect(teaNames(page)).toHaveText(['1. Shou Brick', '2. Spring green from Mei']);
   await noSideScroll(page);
 
   await page.reload();
-  await expect(teaNames(page)).toHaveText(['1. 2015 Shou Brick', '2. Spring green from Mei']);
+  await expect(teaNames(page)).toHaveText(['1. Shou Brick', '2. Spring green from Mei']);
   await noSideScroll(page);
 });
 

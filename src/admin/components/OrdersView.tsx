@@ -8,12 +8,15 @@ import { api, AUTH_TOKEN_CHANGED_EVENT, isTokenScopedToAccount } from '../../lib
 import type { InvoiceWithItems, Product } from '../types';
 import { openWhatsAppStatus, buildQuickInvoiceDraftParam } from '../../lib/whatsapp';
 import { ArrowUpRight, Loader2, Search, X, PackageCheck, Plus, StickyNote, Check } from 'lucide-react';
-import Fuse from 'fuse.js';
 import { useProducts } from '../hooks/useAdminData';
 import { useToast } from './Toast';
 import { ConfirmModal } from './ConfirmModal';
 import { SplitOrderModal } from './SplitOrderModal';
 import { EditOrderModal } from './EditOrderModal';
+import { StockPickDialog } from './StockPickDialog';
+import { anyProduct } from './stockPickTeas';
+import { usePickStep } from '../../components/shared/TeaPickDialog';
+import type { PickTea } from '../../components/shared/teaPick';
 import { useStepParam } from '../../hooks/useStepParam';
 import { sendsApi } from '../../lib/sendsApi';
 import { QuickInvoiceModal } from './QuickInvoiceModal';
@@ -218,18 +221,9 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
       }, { replace: true });
     }
   }, [searchParams, setSearchParams, showToast]);
-  const [linkState, setLinkState] = useState<{ itemIndex: number; query: string } | null>(null);
-
-  const productFuse = useMemo(() => new Fuse(products, {
-    keys: ['givenName', 'productName'],
-    threshold: 0.35,
-    ignoreLocation: true,
-  }), [products]);
-
-  const linkSuggestions = useMemo(() => {
-    if (!linkState?.query.trim()) return products.filter(p => p.status === 'Active').slice(0, 8);
-    return productFuse.search(linkState.query).map(r => r.item).slice(0, 8);
-  }, [linkState?.query, productFuse, products]);
+  // The custom line being tied to a Stock tea; the list itself is a step (`link_tea`).
+  const [linkingLine, setLinkingLine] = useState<number | null>(null);
+  const linking = usePickStep('link_tea');
 
   // Timeline state for invoice detail
   const [invoiceTimeline, setInvoiceTimeline] = useState<ActivityLogEntry[]>([]);
@@ -500,18 +494,19 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
     }
   };
 
-  const handleLinkProduct = async (product: { id: string; givenName?: string; productName?: string }) => {
-    if (!viewingInvoice || !linkState) return;
-    const targetItem = (viewingInvoice.items || [])[linkState.itemIndex];
+  const handleLinkProduct = async (tea: PickTea) => {
+    const product = products.find(one => one.id === tea.id);
+    if (!viewingInvoice || linkingLine === null || !product) return;
+    const targetItem = (viewingInvoice.items || [])[linkingLine];
     if (!targetItem?.id) return;
     try {
       const result = await api.rpc.linkLineItem(viewingInvoice.id, targetItem.id, product.id);
       const updatedItems = (viewingInvoice.items || []).map((item, idx) => {
-        if (idx !== linkState.itemIndex) return item;
+        if (idx !== linkingLine) return item;
         return { ...item, product_id: product.id, given_name: product.givenName, product_name: product.productName, custom_name: null };
       });
       setViewingInvoice((prev) => prev ? { ...prev, items: updatedItems } : null);
-      setLinkState(null);
+      setLinkingLine(null);
       const msg = result?.inventory_deducted ? 'Item linked & stock deducted.' : 'Item linked to inventory.';
       showToast(msg, 'success');
       queryClient.invalidateQueries({ queryKey: ['products'] });
@@ -719,40 +714,11 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
                 under={(item.product_name && item.product_id) || !item.product_id ? (
                   <>
                     {item.product_name && item.product_id && <span>{item.product_name}</span>}
-                    {!item.product_id && (linkState?.itemIndex === i ? (
-                      <span className="relative block w-full">
-                        <input
-                          autoFocus
-                          type="text"
-                          value={linkState.query}
-                          onChange={e => setLinkState(s => s ? { ...s, query: e.target.value } : null)}
-                          placeholder="Search inventory…"
-                          className="w-full bg-tea-bg border border-tea-border rounded-md px-2 py-1 text-xs text-tea-text outline-none focus:border-tea-gold/50 transition-colors"
-                        />
-                        {linkSuggestions.length > 0 && (
-                          <span className="absolute top-full left-0 right-0 mt-0.5 block bg-tea-elevated border border-tea-border rounded-md shadow-lg z-10 max-h-32 overflow-y-auto custom-scrollbar">
-                            {linkSuggestions.map((p) => (
-                              <Button
-                                variant="plain"
-                                key={p.id}
-                                onMouseDown={() => handleLinkProduct(p)}
-                                className="w-full text-left px-3 py-1.5 text-xs hover:bg-tea-surface transition-colors flex justify-between"
-                              >
-                                <span className="text-tea-text truncate">{p.givenName || p.productName}</span>
-                                <span className="text-tea-text-dim shrink-0 ml-2">{p.stockGrams}g</span>
-                              </Button>
-                            ))}
-                          </span>
-                        )}
-                        <Button variant="plain" aria-label="Stop linking" onClick={() => setLinkState(null)} className="tap-target absolute -top-1 -right-1 text-tea-text-sec hover:text-tea-text">
-                          <X size={10} />
-                        </Button>
-                      </span>
-                    ) : (
-                      <ActionWord strong className="!min-h-0 py-1" onClick={() => setLinkState({ itemIndex: i, query: item.custom_name || item.given_name || '' })}>
+                    {!item.product_id && (
+                      <ActionWord strong className="!min-h-0 py-1" onClick={() => { setLinkingLine(i); linking.show(); }}>
                         Link to inventory
                       </ActionWord>
-                    ))}
+                    )}
                   </>
                 ) : undefined}
               />
@@ -1054,6 +1020,9 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
       />
 
       {/* EDIT ORDER MODAL */}
+      {linking.open && linkingLine !== null && viewingInvoice && (
+        <StockPickDialog title={`Link “${viewingInvoice.items?.[linkingLine]?.custom_name || 'this line'}”`} param="link_tea" onClose={linking.hide} keep={anyProduct} choose={tea => void handleLinkProduct(tea)} />
+      )}
       <EditOrderModal
         isOpen={!!editInvoice}
         onClose={() => setEditInvoice(null)}

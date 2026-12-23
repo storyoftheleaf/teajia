@@ -2,19 +2,15 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { stampDay } from '../../lib/serverStamp';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useAdminBack } from '../hooks/useAdminBack';
-import {
-  ArrowLeft, MessageCircle, Leaf, Loader2, ShoppingBag,
-  Calendar, Edit3, Package, Search, Check, Copy, X,
-  Lock, Save,
-} from 'lucide-react';
+import { ArrowLeft, MessageCircle, Leaf, Loader2, ShoppingBag, Calendar, Edit3, Package, Lock, Save } from 'lucide-react';
 import { api } from '../../lib/api';
 import { selectHasBundle, selectIsOwnerTier, useAppStore } from '../../lib/store';
 import { CONTACT_RELATIONSHIP_ORDER, CONTACT_RELATIONSHIP_TAXONOMY } from '../../lib/contactTaxonomy';
-import { ContactRelationshipKind, Customer, Product } from '../types';
+import { ContactRelationshipKind, Customer } from '../types';
 import { useProducts } from '../hooks/useAdminData';
 import { usePrivateQueryScope } from '../hooks/usePrivateQueryScope';
 import { useToast } from './Toast';
-import { RecommendationModal } from './RecommendationModal';
+import { TeaMessageModal } from './TeaMessageModal';
 import { QuickInvoiceModal } from './QuickInvoiceModal';
 import { ContactTagEditor } from './contactTags/ContactTagEditor';
 import { OrderPayRecipientLine } from './OrderPayLink';
@@ -173,144 +169,6 @@ const OwnerPrivateNote: React.FC<{
   );
 };
 
-// ── Sample offer modal (admin-side WhatsApp sample pitch) ──────────────────
-const SampleOfferModal: React.FC<{
-  customer: Customer;
-  products: Product[];
-  onClose: () => void;
-}> = ({ customer, products, onClose }) => {
-  const [search, setSearch] = useState('');
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [note, setNote] = useState('');
-  const [copied, setCopied] = useState(false);
-
-  const eligible = products.filter(
-    p => p.status === 'Active' && p.type !== 'Teaware' &&
-      (!search || (p.givenName + ' ' + p.productName).toLowerCase().includes(search.toLowerCase()))
-  );
-
-  const selected = selectedId ? products.find(p => p.id === selectedId) : null;
-  const firstName = customer.name.split(' ')[0];
-
-  const whatsappHandle =
-    customer.contacts.find(c => c.channel === 'whatsapp')?.handle ||
-    customer.whatsapp ||
-    customer.phone;
-
-  const message = selected
-    ? [
-        `Hi ${firstName}!`,
-        '',
-        `I have a sample of ${selected.givenName || selected.productName} I'd love to send you: ${[selected.type, selected.originRegion].filter(Boolean).join(', ')}.`,
-        note.trim() ? note.trim() : '',
-        `Would you be interested? Just let me know and I'll get it sorted.`,
-      ].filter(l => l !== undefined).join('\n')
-    : '';
-
-  const whatsappUrl = whatsappHandle && selected
-    ? `https://wa.me/${whatsappHandle.replace(/\D/g, '')}?text=${encodeURIComponent(message)}`
-    : null;
-
-  const handleCopy = () => {
-    navigator.clipboard.writeText(message);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  };
-
-  return (
-    <div className="fixed inset-0 z-modal flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-md p-0 sm:p-4">
-      <div className="bg-tea-bg border border-tea-border rounded-t-xl sm:rounded-xl w-full sm:max-w-lg shadow-2xl flex flex-col max-h-[88vh]">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-tea-border flex-shrink-0">
-          <button
-            onClick={onClose}
-            className="text-tea-text-sec hover:text-tea-text transition-colors p-1 tap-target"
-            aria-label="Close"
-          >
-            <X size={18} />
-          </button>
-          <h3 className="h3">Send sample to {firstName}</h3>
-          <span className="w-7" aria-hidden="true" />
-        </div>
-        <div className="p-4 flex-1 overflow-y-auto space-y-4">
-          <div className="relative">
-            <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-tea-text-dim" />
-            <input
-              value={search}
-              onChange={e => setSearch(e.target.value)}
-              placeholder="Pick a tea to sample…"
-              className="w-full bg-tea-surface border border-tea-border rounded-md pl-8 pr-3 py-1.5 text-ui-13 text-tea-text focus:outline-none focus:border-tea-gold placeholder:text-tea-text-dim"
-            />
-          </div>
-          <div className="space-y-1.5 max-h-44 overflow-y-auto">
-            {eligible.map(p => (
-              <button
-                key={p.id}
-                onClick={() => setSelectedId(p.id === selectedId ? null : p.id)}
-                className={`w-full flex items-center gap-3 p-2.5 border transition-all text-left ${
-                  selectedId === p.id
-                    ? 'bg-tea-gold/8 border-tea-gold'
-                    : 'bg-tea-surface border-tea-border hover:bg-tea-elevated'
-                }`}
-              >
-                {p.imageUrl && (
-                  <img
-                    src={p.imageUrl}
-                    alt=""
-                    className="w-8 h-8 rounded-md object-cover shrink-0"
-                  />
-                )}
-                <div className="flex-1 min-w-0">
-                  <p className="text-ui-13 text-tea-text truncate">
-                    {p.givenName || p.productName}
-                  </p>
-                  <p className="text-ui-11 text-tea-text-sec">
-                    {[p.type, p.originRegion].filter(Boolean).join(' · ')}
-                  </p>
-                </div>
-                {selectedId === p.id && <Check size={14} className="text-tea-gold shrink-0" />}
-              </button>
-            ))}
-          </div>
-          {selected && (
-            <>
-              <textarea
-                value={note}
-                onChange={e => setNote(e.target.value)}
-                placeholder="Add a personal note…"
-                rows={2}
-                className="w-full bg-tea-surface border border-tea-border rounded-md p-2.5 text-ui-13 text-tea-text resize-none focus:outline-none focus:border-tea-gold placeholder:text-tea-text-dim"
-              />
-              <pre className="text-ui-11 text-tea-text-sec leading-relaxed whitespace-pre-wrap bg-tea-surface rounded-xl p-3 font-sans">
-                {message}
-              </pre>
-              <div className="flex gap-2">
-                <button
-                  onClick={handleCopy}
-                  className="btn-secondary flex-1"
-                >
-                  <Copy size={13} />
-                  {copied ? 'Copied' : 'Copy'}
-                </button>
-                {whatsappUrl && (
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-primary flex-1"
-                  >
-                    <MessageCircle size={13} />
-                    WhatsApp
-                  </a>
-                )}
-              </div>
-            </>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-};
-
 // ── Main profile page ──────────────────────────────────────────────────────
 /** The server sends computed_total; total is kept as a fallback. A zero is shown. */
 function orderAmount(order: { computed_total?: unknown; total?: unknown }): number | null {
@@ -345,10 +203,9 @@ const CustomerProfile = ({ customerId }: { customerId: string }) => {
   const [journey, setJourney] = useState<CustomerJourney | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const [showRecommend, setShowRecommend] = useState(false);
-  const [showSample, setShowSample] = useState(false);
+  const [writing, setWriting] = useState<'recommend' | 'sample' | null>(null);
   const [showInvoice, setShowInvoice] = useState(false);
-  const { data: allProducts = [] } = useProducts({ enabled: showRecommend || showSample || showInvoice });
+  const { data: allProducts = [] } = useProducts({ enabled: showInvoice });
 
   useEffect(() => {
     let current = true;
@@ -523,14 +380,14 @@ const CustomerProfile = ({ customerId }: { customerId: string }) => {
             {/* Quick action bar */}
             <div className="flex flex-wrap gap-2 mt-5 pt-5 border-t border-tea-border">
               <button
-                onClick={() => setShowRecommend(true)}
+                onClick={() => setWriting('recommend')}
                 className="btn-primary"
               >
                 <Leaf size={13} />
                 <span>Recommend teas</span>
               </button>
               <button
-                onClick={() => setShowSample(true)}
+                onClick={() => setWriting('sample')}
                 className="btn-secondary"
               >
                 <Package size={13} />
@@ -825,23 +682,14 @@ const CustomerProfile = ({ customerId }: { customerId: string }) => {
         </div>
       </div>
 
-      {showRecommend && (
-        <RecommendationModal
-          isOpen
-          onClose={() => setShowRecommend(false)}
+      {writing && (
+        <TeaMessageModal
+          about={writing}
+          onClose={() => setWriting(null)}
           customer={customer}
-          products={allProducts}
           triedTeaIds={teas.map(t => t.id)}
           preferredTypes={preferredTypes}
           lastEventTitle={lastEvent?.title}
-        />
-      )}
-
-      {showSample && (
-        <SampleOfferModal
-          customer={customer}
-          products={allProducts}
-          onClose={() => setShowSample(false)}
         />
       )}
 

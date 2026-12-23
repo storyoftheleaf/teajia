@@ -1,11 +1,11 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { stampDay } from '../../lib/serverStamp';
 import { applySupplierRenameLocally } from '../../components/shared/supplierRenameCaches';
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
-import { Search, Plus, X, Trash2, Edit3, Phone, Mail, MessageCircle, MapPin, Loader2, ChevronDown, ChevronUp, Leaf, ExternalLink, Users, ArrowUpDown, ArrowUp, ArrowDown, Check, Calendar, Link, AtSign, Send, Lock, Hash, MessagesSquare, Columns, Download, MoreHorizontal } from 'lucide-react';
+import { Search, Plus, X, Trash2, Edit3, Phone, Mail, MessageCircle, MapPin, Loader2, ChevronDown, ChevronUp, Leaf, ExternalLink, Users, ArrowUpDown, ArrowUp, ArrowDown, Calendar, Link, AtSign, Send, Lock, Hash, MessagesSquare, Columns, Download, MoreHorizontal } from 'lucide-react';
 import Papa from 'papaparse';
-import { useCustomers, useProducts } from '../hooks/useAdminData';
+import { useCustomers } from '../hooks/useAdminData';
 import { useToast } from './Toast';
 import { api } from '../../lib/api';
 import { CONTACT_RELATIONSHIP_ORDER, CONTACT_RELATIONSHIP_TAXONOMY } from '../../lib/contactTaxonomy';
@@ -14,6 +14,8 @@ import { useSampleStore } from '../../samples/sampleStore';
 import { SAMPLE_STATUS_CONFIG } from '../../samples/types';
 import { STATUS_PILL_BASE, STATUS_PILL_VARIANTS, type StatusPillVariant } from '../constants';
 import { ConfirmModal } from './ConfirmModal';
+import { usePickStep } from '../../components/shared/TeaPickDialog';
+import { StockPickDialog } from './StockPickDialog';
 import { AnchoredMenu } from '../../components/shared/AnchoredMenu';
 
 /** Canonical status pill, see DesignSystemShowcase §8 */
@@ -523,13 +525,12 @@ const CustomerModal = ({
 
 // ── Customer Detail Panel ──
 export const CustomerDetail = ({
-  customer, onClose, onEdit, onDelete, allProducts, filterAttendedEvents,
+  customer, onClose, onEdit, onDelete, filterAttendedEvents,
 }: {
   customer: Customer;
   onClose: () => void;
   onEdit: () => void;
   onDelete: () => void;
-  allProducts?: Product[];
   filterAttendedEvents?: boolean;
 }) => {
   const navigate = useNavigate();
@@ -546,8 +547,8 @@ export const CustomerDetail = ({
   const [showTeas, setShowTeas] = useState(true);
   const [showEvents, setShowEvents] = useState(!!filterAttendedEvents);
   const [showSupplied, setShowSupplied] = useState(true);
-  const [showLinkDropdown, setShowLinkDropdown] = useState(false);
-  const [linkSearch, setLinkSearch] = useState('');
+  const linking = usePickStep('vendor_tea');
+  const notSupplied = useCallback((product: Product) => !suppliedProducts.some(tea => tea.id === product.id), [suppliedProducts]);
   const [linkAccountInput, setLinkAccountInput] = useState('');
   const [showLinkAccount, setShowLinkAccount] = useState(false);
   const [linkingAccount, setLinkingAccount] = useState(false);
@@ -821,52 +822,19 @@ export const CustomerDetail = ({
                       {/* Link a product */}
                       <div className="relative">
                         <button
-                          onClick={() => setShowLinkDropdown(!showLinkDropdown)}
+                          onClick={linking.show}
                           className="flex items-center gap-2 text-xs text-tea-text-sec hover:text-tea-gold transition-colors"
                         >
                           <Plus size={12} /> Link a tea to this vendor
                         </button>
 
-                        {showLinkDropdown && allProducts && (
-                          <div className="absolute left-0 top-full mt-2 w-full bg-tea-bg border border-tea-border rounded-xl shadow-2xl z-20 max-h-60 overflow-y-auto">
-                            <div className="sticky top-0 bg-tea-bg p-2 border-b border-tea-border">
-                              <input
-                                type="text"
-                                placeholder="Search teas..."
-                                value={linkSearch}
-                                onChange={e => setLinkSearch(e.target.value)}
-                                className="w-full input-warm rounded-xl px-3 py-1.5 text-base md:text-xs outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50 focus-visible:ring-offset-1 focus-visible:ring-offset-tea-bg"
-                                autoFocus
-                              />
-                            </div>
-                            {allProducts
-                              .filter(p => {
-                                const q = linkSearch.toLowerCase();
-                                const alreadyLinked = suppliedProducts.some((sp) => sp.id === p.id);
-                                if (alreadyLinked) return false;
-                                if (!q) return true;
-                                return (p.givenName || '').toLowerCase().includes(q)
-                                  || (p.productName || '').toLowerCase().includes(q)
-                                  || (p.type || '').toLowerCase().includes(q);
-                              })
-                              .slice(0, 20)
-                              .map(p => (
-                                <button
-                                  key={p.id}
-                                  onClick={async () => {
-                                    await api.customers.linkProduct(customer.id, p.id);
-                                    refreshSupplied();
-                                    setShowLinkDropdown(false);
-                                    setLinkSearch('');
-                                    showToast(`Linked "${p.givenName || p.productName}"`, 'success');
-                                  }}
-                                  className="w-full text-left px-3 py-2 text-sm hover:bg-tea-surface transition-colors flex items-center gap-2"
-                                >
-                                  <span className="text-tea-text">{p.givenName || p.productName}</span>
-                                  <span className="text-ui-10 text-tea-text-sec uppercase">{p.type}</span>
-                                </button>
-                              ))}
-                          </div>
+                        {linking.open && (
+                          <StockPickDialog title={`Teas from ${customer.name}`} param="vendor_tea" onClose={linking.hide} keep={notSupplied}
+                            choose={async tea => {
+                              await api.customers.linkProduct(customer.id, tea.id);
+                              refreshSupplied();
+                              showToast(`Linked "${tea.name}"`, 'success');
+                            }} />
                         )}
                       </div>
                     </>
@@ -1383,7 +1351,6 @@ export const CustomersView = () => {
   const [editingCustomer, setEditingCustomer] = useState<Customer | null>(null);
   const [viewingCustomer, setViewingCustomer] = useState<Customer | null>(null);
   // Only the vendor detail panel offers the product linking picker.
-  const { data: allProducts = [] } = useProducts({ enabled: viewingCustomer?.tags.includes('vendor') === true });
   const [pendingDeleteCustomer, setPendingDeleteCustomer] = useState<Customer | null>(null);
   const [deleteLoading, setDeleteLoading] = useState(false);
 
@@ -2094,7 +2061,6 @@ export const CustomersView = () => {
           onClose={() => setViewingCustomer(null)}
           onEdit={() => openEdit(viewingCustomer)}
           onDelete={() => handleDelete(viewingCustomer)}
-          allProducts={allProducts}
           filterAttendedEvents={filterAttendedEvents}
         />
       )}

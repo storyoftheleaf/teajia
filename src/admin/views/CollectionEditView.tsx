@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
@@ -8,11 +8,9 @@ import {
   CheckCircle2, MessageCircle, GripVertical, Link as LinkIcon,
 } from 'lucide-react';
 import { api, collectionShareUrl } from '../../lib/api';
-import { TEA_TYPES } from '../../wisdom';
 import { buildWhatsAppUrl } from '../../lib/whatsapp';
 import { useAppStore } from '../../lib/store';
 import { useToast } from '../components/Toast';
-import { useProducts } from '../hooks/useAdminData';
 import { RecipientTypeahead } from '../components/collections/RecipientTypeahead';
 import { STATUS_PILL_VARIANTS, STATUS_PILL_BASE, type StatusPillVariant } from '../constants';
 import { ConfirmModal } from '../components/ConfirmModal';
@@ -22,6 +20,9 @@ import type {
 } from '../../types';
 import { usePhotoEditor } from '../../components/shared/usePhotoEditor';
 import { SendRecordPanel } from '../components/SendRecordPanel';
+import { usePickStep } from '../../components/shared/TeaPickDialog';
+import { StockPickDialog } from '../components/StockPickDialog';
+import type { Product } from '../types';
 
 function formatWhen(iso?: string | null): string {
   if (!iso) return '—';
@@ -274,7 +275,7 @@ export const CollectionEditView: React.FC = () => {
   const [noteDraft, setNoteDraft] = useState('');
   const [savingMeta, setSavingMeta] = useState(false);
   const [uploadingHero, setUploadingHero] = useState(false);
-  const [addOpen, setAddOpen] = useState(false);
+  const adding = usePickStep('add_tea');
   const [publishOpen, setPublishOpen] = useState(false);
   const [working, setWorking] = useState(false);
   const [pendingRemoveId, setPendingRemoveId] = useState<string | null>(null);
@@ -565,7 +566,7 @@ export const CollectionEditView: React.FC = () => {
                 </p>
               </div>
               <button
-                onClick={() => setAddOpen(true)}
+                onClick={adding.show}
                 className="btn-primary"
               >
                 <Plus size={13} /> Add products
@@ -577,7 +578,7 @@ export const CollectionEditView: React.FC = () => {
                   <p className="font-display text-ui-16 text-tea-text">No products yet</p>
                   <p className="text-ui-12 text-tea-text-dim">Add some to make this collection shareable.</p>
                   <button
-                    onClick={() => setAddOpen(true)}
+                    onClick={adding.show}
                     className="btn-primary"
                   >
                     <Plus size={13} /> Add products
@@ -704,12 +705,12 @@ export const CollectionEditView: React.FC = () => {
         </div>
       </div>
 
-      {addOpen && id && (
+      {adding.open && id && (
         <AddProductsSheet
           collectionId={id}
           existingProductIds={new Set(detail.items.map(i => i.product_id))}
-          onClose={() => setAddOpen(false)}
-          onAdded={() => { setAddOpen(false); invalidate(); }}
+          onClose={adding.hide}
+          onAdded={() => { adding.hide(); invalidate(); }}
         />
       )}
 
@@ -852,63 +853,18 @@ const PublicationRow: React.FC<{
 };
 
 // ── Add products sheet ──
-// 'Misc' is composed on top of the shared wisdom vocabulary rather than
-// redeclared. See docs/TEA_WISDOM_BASE.md.
-const TEA_TYPE_FILTERS = [...TEA_TYPES, 'Misc'] as const;
-type TopFilter = 'all' | 'tea' | 'teaware';
-
 const AddProductsSheet: React.FC<{
   collectionId: string;
   existingProductIds: Set<string>;
   onClose: () => void;
   onAdded: () => void;
 }> = ({ collectionId, existingProductIds, onClose, onAdded }) => {
-  const { data: products } = useProducts();
-  const [query, setQuery] = useState('');
-  const [topFilter, setTopFilter] = useState<TopFilter>('all');
-  const [teaSubFilter, setTeaSubFilter] = useState<string | null>(null);
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [submitting, setSubmitting] = useState(false);
   const { showToast } = useToast();
+  const keep = useCallback((product: Product) => product.status === 'Active' && !existingProductIds.has(product.id), [existingProductIds]);
 
-  // Eligible pool = active products not already in the collection.
-  const pool = useMemo(() => {
-    return (products ?? []).filter(p =>
-      p.status === 'Active' && !existingProductIds.has(p.id)
-    );
-  }, [products, existingProductIds]);
-
-  // Counts for the chip badges, derived from the un-filtered pool so the
-  // numbers stay stable as the user narrows.
-  const counts = useMemo(() => {
-    const c = { all: pool.length, tea: 0, teaware: 0, byType: new Map<string, number>() };
-    for (const p of pool) {
-      const t = p.type || 'Misc';
-      if (t === 'Teaware') c.teaware++;
-      else { c.tea++; c.byType.set(t, (c.byType.get(t) ?? 0) + 1); }
-    }
-    return c;
-  }, [pool]);
-
-  const available = useMemo(() => {
-    const q = query.toLowerCase().trim();
-    return pool.filter(p => {
-      const t = p.type || 'Misc';
-      if (topFilter === 'tea' && t === 'Teaware') return false;
-      if (topFilter === 'teaware' && t !== 'Teaware') return false;
-      if (teaSubFilter && t !== teaSubFilter) return false;
-      if (!q) return true;
-      const hay = `${p.givenName ?? ''} ${p.productName ?? ''} ${p.chineseName ?? ''}`.toLowerCase();
-      return hay.includes(q);
-    });
-  }, [pool, query, topFilter, teaSubFilter]);
-
-  // When switching to Teaware, drop any tea-only sub-filter.
-  useEffect(() => {
-    if (topFilter === 'teaware' && teaSubFilter) setTeaSubFilter(null);
-  }, [topFilter, teaSubFilter]);
-
-  const toggle = (id: string) => {
+  const toggle = ({ id }: { id: string }) => {
     setSelected(s => {
       const n = new Set(s);
       if (n.has(id)) n.delete(id); else n.add(id);
@@ -930,133 +886,10 @@ const AddProductsSheet: React.FC<{
     }
   };
 
-  const topChip = (key: TopFilter, label: string, count: number) => (
-    <button
-      type="button"
-      onClick={() => setTopFilter(key)}
-      className={`btn-chip${topFilter === key ? ' is-active' : ''}`}
-    >
-      {label} <span className="text-tea-text-dim num ml-0.5">{count}</span>
-    </button>
-  );
-
   return (
-    <div className="fixed inset-0 z-modal flex items-center justify-center p-4">
-      <button aria-label="Close" className="absolute inset-0 bg-tea-bg/80 backdrop-blur-sm" onClick={submitting ? undefined : onClose} />
-      <div className="relative w-full max-w-md bg-tea-surface border border-tea-border rounded-xl shadow-2xl flex flex-col max-h-[85vh]">
-        <header className="flex items-start justify-between gap-3 px-5 pt-5 pb-3">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-xl bg-tea-gold/10 flex items-center justify-center flex-shrink-0">
-              <Plus size={14} className="text-tea-gold" />
-            </div>
-            <div className="min-w-0">
-              <h2 className="text-sm font-medium text-tea-text tracking-wide">Add to collection</h2>
-              <p className="text-ui-11 text-tea-text-sec mt-0.5 num">{pool.length} available</p>
-            </div>
-          </div>
-          <button onClick={onClose} disabled={submitting} className="text-tea-text-sec hover:text-tea-text transition-colors disabled:opacity-40 p-1 -mr-1" aria-label="Close">
-            <XIcon size={15} />
-          </button>
-        </header>
-
-        <div className="px-5 pb-3 flex flex-col gap-2.5">
-          <div className="relative">
-            <Search size={12} className="absolute left-3 top-1/2 -translate-y-1/2 text-tea-text-dim pointer-events-none" />
-            <input
-              type="text"
-              value={query}
-              onChange={e => setQuery(e.target.value)}
-              placeholder="Filter by name…"
-              autoFocus
-              className="w-full pl-8 pr-3 py-2 text-xs bg-tea-bg border border-tea-border rounded-xl outline-none text-tea-text placeholder:text-tea-text-dim focus:ring-1 focus:ring-tea-gold/40"
-            />
-          </div>
-
-          <div className="flex flex-wrap gap-1.5">
-            {topChip('all', 'All', counts.all)}
-            {topChip('tea', 'Tea', counts.tea)}
-            {topChip('teaware', 'Teaware', counts.teaware)}
-          </div>
-
-          {topFilter !== 'teaware' && (
-            <div className="flex flex-wrap gap-1">
-              {TEA_TYPE_FILTERS.filter(t => (counts.byType.get(t) ?? 0) > 0).map(t => {
-                const active = teaSubFilter === t;
-                const c = counts.byType.get(t) ?? 0;
-                return (
-                  <button
-                    key={t}
-                    type="button"
-                    onClick={() => setTeaSubFilter(active ? null : t)}
-                    className={`btn-chip${active ? ' is-active' : ''}`}
-                  >
-                    {t} <span className={`num ml-0.5 ${active ? 'text-tea-gold/70' : 'text-tea-text-dim'}`}>{c}</span>
-                  </button>
-                );
-              })}
-              {teaSubFilter && (
-                <button
-                  type="button"
-                  onClick={() => setTeaSubFilter(null)}
-                  className="px-2 py-0.5 text-ui-11 text-tea-text-dim hover:text-tea-text transition-colors"
-                >
-                  Clear
-                </button>
-              )}
-            </div>
-          )}
-        </div>
-
-        <div className="flex-1 min-h-0 overflow-y-auto px-5 pb-3">
-          {available.length === 0 ? (
-            <p className="py-6 text-xs text-tea-text-dim text-center italic">
-              {query || teaSubFilter || topFilter !== 'all'
-                ? 'Nothing matches these filters.'
-                : 'All products are already in this collection.'}
-            </p>
-          ) : (
-            <ul className="space-y-0.5">
-              {available.map(p => {
-                const isSelected = selected.has(p.id);
-                return (
-                  <li key={p.id}>
-                    <button
-                      onClick={() => toggle(p.id)}
-                      className={`w-full flex items-center gap-3 px-2 py-1.5 text-left transition-colors ${
-                        isSelected ? 'bg-tea-gold-lt' : 'hover:bg-tea-bg'
-                      }`}
-                    >
-                      <div className={`w-4 h-4 rounded-md flex-shrink-0 flex items-center justify-center transition-colors ${
-                        isSelected ? 'bg-tea-gold' : 'bg-tea-surface border border-tea-border'
-                      }`}>
-                        {isSelected && <Check size={9} className="text-tea-bg" strokeWidth={3} />}
-                      </div>
-                      <div className="w-8 h-8 flex-shrink-0 rounded bg-tea-elevated overflow-hidden">
-                        {p.imageUrl && <img src={p.imageUrl} alt="" className="w-full h-full object-cover" loading="lazy" />}
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <p className="text-xs text-tea-text truncate">{p.givenName || p.productName}</p>
-                        <p className="text-ui-10 text-tea-text-dim truncate">{p.type}{p.year ? ` · ${p.year}` : ''}</p>
-                      </div>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </div>
-        <footer className="flex justify-between gap-2 px-6 py-4 border-t border-tea-border flex-shrink-0">
-          <button onClick={onClose} disabled={submitting} className="px-2 py-1 text-xs text-tea-text-sec hover:text-tea-text transition-colors disabled:opacity-40">Cancel</button>
-          <button
-            onClick={submit}
-            disabled={selected.size === 0 || submitting}
-            className="btn-primary"
-          >
-            {submitting ? <><Loader2 size={13} className="animate-spin" /> Adding…</> : <>Add {selected.size || ''}</>}
-          </button>
-        </footer>
-      </div>
-    </div>
+    <StockPickDialog title="Add to collection" param="add_tea" onClose={submitting ? () => undefined : onClose} keep={keep}
+      toggle={{ on: id => selected.has(id), toggle }}
+      confirm={{ label: `Add ${selected.size || ''}`.trim(), onConfirm: submit, disabled: selected.size === 0, busy: submitting }} />
   );
 };
 

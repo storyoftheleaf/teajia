@@ -115,6 +115,12 @@ describe('finding a tea', () => {
     expect(JSON.stringify(matches)).not.toMatch(MONEY);
   });
 
+  it('lists the host’s whole chest, and only that, when nothing is asked', async () => {
+    const { matches } = await (await call('/api/me/tables/t-ana/tea-search', { actor: ana })).json() as { matches: Array<Record<string, unknown>> };
+    expect(matches).toEqual([{ source: 'chest', id: 'p-ana', name: 'Shoulder of the mountain oolong', type: 'Oolong', year: '2015' }]);
+    expect((await call('/api/me/tables/t-ana/tea-search', { actor: bo })).status).toBe(404);
+  });
+
   it('asks nothing for one letter, escapes wildcards, and answers 404 to anyone but the host', async () => {
     expect(await (await call('/api/me/tables/t-ana/tea-search?q=s', { actor: ana })).json()).toEqual({ matches: [] });
     expect(await (await call('/api/me/tables/t-ana/tea-search?q=%25%25', { actor: ana })).json()).toEqual({ matches: [] });

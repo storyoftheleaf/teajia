@@ -48,6 +48,8 @@ const VARIANT_PANEL: Record<ModalVariant, string> = {
 };
 
 let modalTitleSeq = 0;
+/** The dialogs open now, the newest last: Escape closes only that one. */
+const openDialogs: symbol[] = [];
 
 /**
  * Accessible modal primitive. Handles focus trap, focus restore, Escape-to-close,
@@ -70,15 +72,22 @@ export const Modal: React.FC<ModalProps> = ({
   const trapRef = useFocusTrap<HTMLDivElement>(isOpen, { initialFocus });
   useScrollLock(isOpen);
   const titleId = React.useMemo(() => `modal-title-${++modalTitleSeq}`, []);
+  const [me] = React.useState(() => Symbol('dialog'));
+
+  useEffect(() => {
+    if (!isOpen) return;
+    openDialogs.push(me);
+    return () => { openDialogs.splice(openDialogs.indexOf(me), 1); };
+  }, [isOpen, me]);
 
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape' && openDialogs[openDialogs.length - 1] === me) onClose();
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, me]);
 
   if (!isOpen) return null;
 

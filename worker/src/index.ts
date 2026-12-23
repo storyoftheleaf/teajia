@@ -77,7 +77,7 @@ import { approvedSeatSourceSql, createsCustomer, hasApprovedSeatSourceSql, linkD
 import { guestNotesFor, saveGuestNote } from './hostGuestNotes';
 import { hostRecord, hostRecordFileName, hostsAnyTable } from './hostRecord';
 import { advanceWaitingLists, cancelGuestSeat, NEXT_WAITLIST_POSITION_SQL, offerFreedSeats, offerNextAsMain, offerOn, offerShownUntil, recordSeatNotice, releaseSeats, seatNoticesFor, sessionHasBegun } from './waitingList';
-import { hostTableTeas, menuProductJoins, readTableTeas, saveTableTeas, searchTableTeas, shopTeaAddressColumns, shopTeaPath, tableTeaPhotoPrefix } from './hostTableTeas';
+import { hostTableTeas, menuProductJoins, readTableTeas, saveTableTeas, chestTableTeas, searchTableTeas, shopTeaAddressColumns, shopTeaPath, tableTeaPhotoPrefix } from './hostTableTeas';
 import { guardGuideWrite, keepTableWay, readTableWay, readTableWayInput, saveTableWay, signWayForHost } from './hostTableWay';
 import { addTeaSpace, chooseYourTable, findTeaSpace, readNewTableSpace, readYourTable, setTableTeaSpace, setTeaSpacePhoto, teaSpaceTimeZone, undoYourTable, withYourTable, yourTableAreaSql, type YourTablePlace } from './yourTablePlace';
 import { yourTablePlaceOpen } from '../../src/lib/yourTablePlace';
@@ -19315,12 +19315,13 @@ const handleHostRecord: Handler = async (request, env) => {
 // requireOwnHostedTable. No price, stock or cost in any answer.
 
 // GET /api/me/tables/:id/tea-search?q=. Up to five teas: Teajia's shop first
-// (public, active, shown teas only), then the host's own chest.
+// (public, active, shown teas only), then the host's own chest. With nothing
+// asked, the whole chest: the page's list reads the shop from the storefront.
 const handleHostedTableTeaSearch: Handler = async (request, env, params) => {
   const own = await requireOwnHostedTable(request, env, params.id);
   if ('error' in own) return own.error;
   const query = new URL(request.url).searchParams.get('q') ?? '';
-  return hostTableJson({ matches: await searchTableTeas(env.DB, own.table, query) });
+  return hostTableJson({ matches: query ? await searchTableTeas(env.DB, own.table, query) : await chestTableTeas(env.DB, own.table) });
 };
 
 // PUT /api/me/tables/:id/teas {teas: [{id?, source, product_id?, name, from?, photo_url?}]}.

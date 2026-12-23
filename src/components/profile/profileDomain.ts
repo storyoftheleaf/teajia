@@ -1,3 +1,5 @@
+import { shopLeafPhoto } from '../../lib/photoPlaces';
+import type { PickTea } from '../shared/teaPick';
 import { referenceFromPayUrl } from '../shared/paymentClaimDomain';
 import type {
   FavoriteTea,
@@ -311,6 +313,16 @@ export function canManageHostedMasterSelection(
 
 export function canStartProfileDraft(canCreate: boolean, _activeAccountId: string | null): boolean {
   return canCreate;
+}
+
+/** The teas a host may still add: public ones with a page of their own, not already a favorite. */
+export function favoriteChoices(teas: FavoriteTea[], favorites: Pick<ProfileFavorite, 'tea_profile_id'>[]): PickTea[] {
+  const there = new Set(favorites.map(item => item.tea_profile_id));
+  return teas.filter(tea => tea.is_public && tea.public_path && !there.has(tea.id)).map(tea => ({
+    id: tea.id, name: tea.name, type: tea.type || 'Tea', unit: tea.type === 'Teaware' ? 'pcs' : 'g', left: null,
+    year: tea.year ? String(tea.year) : null, chineseName: tea.chinese_name, origin: tea.origin,
+    photo: tea.image_url, leaf: shopLeafPhoto(tea.image_url),
+  }));
 }
 
 export function favoriteWriteFromTea(tea: FavoriteTea): FavoriteWrite {

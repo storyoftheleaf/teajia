@@ -1,20 +1,25 @@
 // The `teas` part of /account/host/:id (Launch 2, slice H6): a tea for the
-// table. The host types a few letters; a tea of Teajia's shop is offered
-// first, a tea of their own Tea Chest second, and the last row always adds
-// what they typed, as written. A name alone is a complete entry.
+// table. The host opens the shared tea list (TeaPickDialog): the teas of
+// Teajia's shop and of their own Tea Chest, by type, and what they type can
+// always be added as written. A name alone is a complete entry.
 //
 // After a tea is added the host may give one line, "Where it is from", and a
 // photograph (opened in the shared photo editor, freeShape). Both may stay
 // empty for ever and nothing asks for them. No price, stock or cost here.
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Plus } from 'lucide-react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Button } from '../shared/Button';
 import { usePhotoEditor } from '../shared/usePhotoEditor';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import { api } from '../../lib/api';
-import { useSettled } from '../../hooks/useSettled';
+import { DEFAULT_STORE_SLUG } from '../../lib/publicCartDomain';
+import { fetchStoreProducts } from '../../lib/storefrontApi';
+import { TeaPickDialog, usePickStep } from '../shared/TeaPickDialog';
+import { shopPickTea } from '../shared/shopPickTea';
+import type { PickTea } from '../shared/teaPick';
 import type {
-  HostedTableDetail, HostedTableTea, HostedTableTeaInput, HostedTableTeaMatch, HostedTableTeaSource,
+  HostedTableDetail, HostedTableTea, HostedTableTeaInput, HostedTableTeaSource,
 } from '../../lib/hostingApi';
 import { hostSmallText, hostTableQueryKey, hostText, type HostTablePartProps } from './hostTableParts';
 
@@ -30,23 +35,25 @@ const sourceOf = (tea: HostedTableTea): HostedTableTeaSource => tea.source ?? 'n
 const asInput = (tea: HostedTableTea): HostedTableTeaInput => ({
   id: tea.id, source: sourceOf(tea), product_id: tea.product_id, name: tea.name ?? '', from: tea.from ?? null, photo_url: tea.photo_url ?? null,
 });
-const matchDetail = (match: HostedTableTeaMatch) => [match.year, match.type].filter(Boolean).join(' · ');
 
 export function HostTeaPicker({ tableId, detail }: HostTablePartProps) {
   const queryClient = useQueryClient();
   const teas = inOrder(detail.teas).filter(tea => tea.name);
-  const [typed, setTyped] = useState('');
+  const picking = usePickStep('host_tea');
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState('');
-  const query = useSettled(typed.trim());
-  const search = useQuery({
-    queryKey: ['host-table-tea-search', tableId, query],
-    queryFn: () => api.tables.teaSearch(tableId, query),
-    enabled: query.length >= 2,
-    retry: false,
-    staleTime: 30_000,
+  const shop = useQuery({
+    queryKey: ['storefront', 'products', DEFAULT_STORE_SLUG],
+    queryFn: () => fetchStoreProducts(DEFAULT_STORE_SLUG),
+    enabled: picking.open,
   });
-  const matches = query.length >= 2 && query === typed.trim() ? search.data?.matches ?? [] : [];
+  const chest = useQuery({ queryKey: ['host-table-chest', tableId], queryFn: () => api.tables.chestTeas(tableId), enabled: picking.open, retry: false });
+  const choices = useMemo(() => new Map<string, { source: 'shop' | 'chest'; tea: PickTea }>([
+    ...(shop.data ?? []).filter(tea => tea.category === 'tea').map(tea => [tea.id, { source: 'shop', tea: shopPickTea(tea) }] as const),
+    ...(chest.data?.matches ?? []).map(tea => [tea.id, { source: 'chest', tea: {
+      id: tea.id, name: tea.name, type: tea.type || 'Tea', unit: 'g', left: null, year: tea.year, note: 'Your Tea Chest',
+    } }] as const),
+  ]), [shop.data, chest.data]);
 
   async function save(next: HostedTableTeaInput[], done: string) {
     setBusy(true);
@@ -65,14 +72,19 @@ export function HostTeaPicker({ tableId, detail }: HostTablePartProps) {
   }
 
   async function add(tea: HostedTableTeaInput) {
-    if (await save([...teas.map(asInput), tea], `Added ${tea.name}.`)) setTyped('');
+    return save([...teas.map(asInput), tea], `Added ${tea.name}.`);
   }
 
   const remove = (tea: HostedTableTea) => save(teas.filter(row => row.id !== tea.id).map(asInput), `Took off ${tea.name}.`);
   const change = (tea: HostedTableTea, patch: Partial<HostedTableTeaInput>) =>
     save(teas.map(row => (row.id === tea.id ? { ...asInput(row), ...patch } : asInput(row))), 'Saved.');
 
-  const words = typed.trim();
+  const toggle = (tea: PickTea) => {
+    const there = teas.find(row => row.product_id === tea.id);
+    const source = choices.get(tea.id)?.source;
+    if (busy || !source) return;
+    void (there ? remove(there) : add({ source, product_id: tea.id, name: tea.name }));
+  };
   return (
     <section aria-labelledby="host-part-teas" data-host-part="teas" className="space-y-4">
       <h2 id="host-part-teas" className={TYPOGRAPHY_CLASSES.h2}>Teas</h2>
@@ -87,40 +99,20 @@ export function HostTeaPicker({ tableId, detail }: HostTablePartProps) {
           </ol>
         )}
 
-      <div className="space-y-2">
-        <label htmlFor="host-tea-field" className={`${TYPOGRAPHY_CLASSES.label} text-tea-text-sec`}>Add a tea</label>
-        <input id="host-tea-field" type="text" className="btn-field block min-h-tap w-full min-w-0" autoComplete="off"
-          maxLength={240} value={typed} onChange={event => setTyped(event.target.value)}
-          placeholder="A few letters of its name"
-          onKeyDown={event => {
-            if (event.key === 'Enter' && words && !busy) {
-              event.preventDefault();
-              void add({ source: 'name', name: words });
-            }
-          }} />
-        {words && (
-          <ul className="space-y-1" aria-label="Teas to add" data-host-tea-matches>
-            {matches.map(match => (
-              <li key={`${match.source}-${match.id}`}>
-                {/* plain: the quiet look, laid out as a row of its own parts. */}
-                <Button type="button" variant="plain" className="btn-quiet tap-target flex w-full min-w-0 flex-wrap items-baseline justify-start gap-x-2 text-left"
-                  disabled={busy} data-host-tea-match={match.source}
-                  onClick={() => void add({ source: match.source, product_id: match.id, name: match.name })}>
-                  <span className="text-tea-text">{match.name}</span>
-                  {matchDetail(match) && <span className={hostSmallText}>{matchDetail(match)}</span>}
-                  <span className={hostSmallText}>{SOURCE_WORDS[match.source]}</span>
-                </Button>
-              </li>
-            ))}
-            <li>
-              <Button type="button" variant="plain" className="btn-quiet tap-target flex w-full min-w-0 justify-start text-left break-words"
-                disabled={busy} data-host-tea-match="name" onClick={() => void add({ source: 'name', name: words })}>
-                Add &apos;{words}&apos; as written
+      <Button type="button" variant="secondary" icon={<Plus size={14} />} onClick={picking.show}>Add a tea</Button>
+      {picking.open && (
+        <TeaPickDialog title="Teas for the table" param="host_tea" onClose={picking.hide} teas={[...choices.values()].map(choice => choice.tea)}
+          status={choices.size ? null : shop.isPending || chest.isPending ? 'Loading teas' : shop.isError || chest.isError ? 'Teas could not load' : null}
+          toggle={{ on: id => teas.some(tea => tea.product_id === id), toggle }}
+          typed={(text, clear) => (
+            <div className="tea-pick-typed border-b border-tea-border pb-3">
+              <Button type="button" variant="secondary" className="btn-words" disabled={busy}
+                onClick={() => void add({ source: 'name', name: text.trim() }).then(saved => { if (saved) clear(); })}>
+                Add “{text.trim()}” as written
               </Button>
-            </li>
-          </ul>
-        )}
-      </div>
+            </div>
+          )} />
+      )}
       {status && <p className={hostSmallText} role="status">{status}</p>}
     </section>
   );

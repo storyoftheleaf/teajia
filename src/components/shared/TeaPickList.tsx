@@ -16,7 +16,7 @@ import { TeawareGlyph, teawareVesselFor } from '../shop/TeawareGlyph';
 import { TeaWeighControl, type WeighOption } from '../shop/TeaWeighControl';
 import { CapsTabs } from './CapsTabs';
 import { VendorFace } from '../vendors/VendorFace';
-import { matchesPick, pickGroups, pickSteps, pickType, quickAmounts, startAmount, type PickBy, type PickGroup, type PickTea } from './teaPick';
+import { findTeas, pickGroups, pickSteps, pickType, quickAmounts, startAmount, type PickBy, type PickGroup, type PickTea } from './teaPick';
 
 /** Picking with an amount and a price: an invoice, an order. */
 export interface PickAmounts {
@@ -24,6 +24,8 @@ export interface PickAmounts {
   on: (id: string) => number;
   /** Puts exactly this much on; 0 takes the tea off. */
   set: (tea: PickTea, amount: number) => void;
+  /** What the price button adds first, where it is not the usual 50 g or one piece. */
+  start?: (tea: PickTea) => number;
   /** What an amount costs, as it is read. */
   price: (tea: PickTea, amount: number) => string | null;
   /** A whole cake or brick, offered among the big amounts. */
@@ -34,7 +36,7 @@ export interface PickAmounts {
 /** Picking without one: a table, a menu, a collection. */
 export interface PickToggle { on: (id: string) => boolean; toggle: (tea: PickTea) => void }
 
-interface Props {
+export interface TeaPickListProps {
   teas: PickTea[];
   /** Names this picker's places in the address: `invoice` gives invoice_by, invoice_type, invoice_seller, invoice_q. */
   param: string;
@@ -69,17 +71,18 @@ const asShopItem = (tea: PickTea): InventoryItem => ({
 }) as InventoryItem;
 
 const Row: React.FC<{ tea: PickTea; by: PickBy; amounts?: PickAmounts; toggle?: PickToggle; open: boolean; onOpen: (open: boolean) => void }> = ({ tea, by, amounts, toggle, open, onOpen }) => {
-  const [waiting, setWaiting] = useState(() => startAmount(tea));
+  const [waiting, setWaiting] = useState(() => amounts?.start?.(tea) ?? startAmount(tea));
   const [other, setOther] = useState('');
   const item = useMemo(() => asShopItem(tea), [tea]);
   const on = amounts ? amounts.on(tea.id) : 0;
   const picked = amounts ? on > 0 : Boolean(toggle?.on(tea.id));
-  const none = tea.left !== null && tea.left <= 0;
+  // What is gone cannot be sold, but it can still be chosen for a page or a menu.
+  const none = Boolean(amounts) && tea.left !== null && tea.left <= 0;
   const amount = on || waiting;
   const say = (n: number) => (tea.unit === 'pcs' ? `${n} ${n === 1 ? 'piece' : 'pieces'}` : `${n} g`);
   const price = (n: number) => amounts?.price(tea, n) ?? (picked ? 'On' : '');
   // An amount typed by hand stands among the steps, so − and + leave from it.
-  const options: WeighOption[] = amounts && !none
+  const options: WeighOption[] = amounts && !none && !tea.closed
     ? [...new Set([...pickSteps(tea), amount])].sort((a, b) => a - b).map(n => ({ grams: n, totalUsd: 0, price: price(n), label: tea.unit === 'pcs' ? `${n} pc` : `${figure(n)}g` }))
     : [];
   const choose = (next: number) => { amounts?.set(tea, next); setWaiting(next); onOpen(false); setOther(''); };
@@ -90,7 +93,7 @@ const Row: React.FC<{ tea: PickTea; by: PickBy; amounts?: PickAmounts; toggle?: 
     none || tea.rate === undefined ? null : tea.rate ?? '—',
     by === 'type' ? tea.source?.code : null,
   ].filter(Boolean).join(' · ');
-  const note = amounts?.note?.(tea);
+  const note = tea.closed ?? amounts?.note?.(tea) ?? tea.note;
   const vessel = tea.unit === 'pcs' ? teawareVesselFor({ name: tea.name }) : null;
   const mark = tea.unit !== 'pcs' ? undefined : tea.photo || !vessel ? <PickPhoto tea={tea} />
     : <TeawareGlyph vessel={vessel} className="h-8 w-9 text-tea-text-sec" />;
@@ -99,7 +102,7 @@ const Row: React.FC<{ tea: PickTea; by: PickBy; amounts?: PickAmounts; toggle?: 
       <TeaLedgerRow item={item} showType={by === 'seller' && tea.unit === 'g'} label={by === 'seller' && tea.unit === 'g' ? pickType(tea.type) : null} saved={false} kindless photoLook="leaf" photo={tea.leaf}
         mark={mark}
         below={(facts || note) && <p className="tea-pick-facts num">{facts}{note && <span className="text-tea-gold-lt">{facts && ' · '}{note}</span>}</p>}
-        trailing={none ? <span className="tea-ledger-closed">None left</span> : amounts ? (
+        trailing={tea.closed ? null : none ? <span className="tea-ledger-closed">None left</span> : amounts ? (
           <TeaWeighControl item={item} preferredGrams={amount} formatPrice={String} options={options} picked={picked} lastOfStock amountsOpen={open}
             onStep={option => { if (on) amounts.set(tea, option.grams); setWaiting(option.grams); }}
             onAddToCart={() => amounts.set(tea, picked ? 0 : amount)} onChooseAmount={() => onOpen(!open)}
@@ -111,7 +114,7 @@ const Row: React.FC<{ tea: PickTea; by: PickBy; amounts?: PickAmounts; toggle?: 
             </button>
           </div>
         )} />
-      {amounts && open && !none && (
+      {amounts && open && !none && !tea.closed && (
         <form className="tea-pick-amounts" data-testid="tea-pick-amounts" onSubmit={event => { event.preventDefault(); if (typedFits) choose(typed); }}>
           {quickAmounts(tea, amounts.whole?.(tea)).map(option => (
             <button key={option.amount} type="button" aria-pressed={on === option.amount} onClick={() => choose(option.amount)}>
@@ -129,7 +132,7 @@ const Row: React.FC<{ tea: PickTea; by: PickBy; amounts?: PickAmounts; toggle?: 
   );
 };
 
-export const TeaPickList: React.FC<Props> = ({ teas, param, amounts, toggle, typed }) => {
+export const TeaPickList: React.FC<TeaPickListProps> = ({ teas, param, amounts, toggle, typed }) => {
   const [byParam, setBy] = useStepParam(`${param}_by`, rememberedBy());
   const [wareParam, setWare] = useStepParam(`${param}_ware`);
   const [typeParam, setType] = useStepParam(`${param}_type`);
@@ -151,7 +154,7 @@ export const TeaPickList: React.FC<Props> = ({ teas, param, amounts, toggle, typ
   const type = (by === 'type' ? types : kinds).find(group => group.key === typeParam);
   const searching = q.trim() !== '';
   const shown = useMemo(() => {
-    if (searching) return pickGroups(teas.filter(tea => matchesPick(tea, q)), by);
+    if (searching) return pickGroups(findTeas(teas, q), by);
     if (by === 'type') return ware ? pickGroups(sold, 'type') : type ? [type] : types;
     if (!seller) return sellers;
     return type ? [{ ...seller, teas: type.teas }] : [seller];

@@ -19,6 +19,8 @@ import { Customer, CustomerTag, Product } from '../types';
 import { useAppStore } from '../store';
 import { TeaTable } from './TeaTable';
 import { ConfirmModal } from './ConfirmModal';
+import { usePickStep } from '../../components/shared/TeaPickDialog';
+import { StockPickDialog } from './StockPickDialog';
 import { resolveTermLabel, flattenTastingNotes, LIQUOR_COLORS } from '../../data/tastingTaxonomy';
 import { useLedgerStore, type LedgerTransaction, type LedgerLineItem } from '../../lib/ledgerStore';
 import { useTeaCompassStore } from '../../lib/teaCompassStore';
@@ -395,8 +397,8 @@ export const SourcesView = () => {
   // Panel supplied teas state
   const [panelSupplied, setPanelSupplied] = useState<any[]>([]);
   const [panelSuppliedLoading, setPanelSuppliedLoading] = useState(false);
-  const [showLinkSearch, setShowLinkSearch] = useState(false);
-  const [linkSearch, setLinkSearch] = useState('');
+  const linking = usePickStep('vendor_tea');
+  const notSupplied = useCallback((product: Product) => !panelSupplied.some(tea => tea.id === product.id), [panelSupplied]);
 
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
@@ -630,8 +632,6 @@ export const SourcesView = () => {
   useEffect(() => {
     if (panelSource) {
       refreshSupplied();
-      setShowLinkSearch(false);
-      setLinkSearch('');
     }
   }, [panelSource?.id]);
 
@@ -639,6 +639,8 @@ export const SourcesView = () => {
   useEffect(() => {
     if (!panelSource) return;
     const handler = (e: KeyboardEvent) => {
+      // The tea list over the panel takes its own keys.
+      if (linking.open) return;
       if (e.key === 'Escape') { setPanelSource(null); e.preventDefault(); }
       else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
         const idx = processedSources.findIndex(s => s.id === panelSource.id);
@@ -652,7 +654,7 @@ export const SourcesView = () => {
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
-  }, [panelSource, processedSources]);
+  }, [panelSource, processedSources, linking.open]);
 
   // --- SORT HEADER COMPONENT ---
   const SortHeader = ({ colKey, label, align = 'left' }: { colKey: SourceSortKey, label: string, align?: 'left' | 'right' | 'center' }) => {
@@ -1669,57 +1671,16 @@ export const SourcesView = () => {
 
                     {/* Link a tea */}
                     <div className="relative">
-                      {!showLinkSearch ? (
-                        <button
-                          onClick={() => setShowLinkSearch(true)}
-                          className="flex items-center gap-1.5 text-xs text-tea-text-sec hover:text-tea-gold transition-colors"
-                        >
-                          <Plus size={12} /> Link a tea
-                        </button>
-                      ) : (
-                        <div className="bg-tea-bg border border-tea-border rounded-xl shadow-lg overflow-hidden max-w-sm">
-                          <div className="p-2 border-b border-tea-border flex items-center gap-2">
-                            <Search size={12} className="text-tea-text-sec" />
-                            <input
-                              type="text"
-                              placeholder="Search teas..."
-                              value={linkSearch}
-                              onChange={e => setLinkSearch(e.target.value)}
-                              className="flex-1 bg-transparent text-base md:text-xs text-tea-text outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50 focus-visible:ring-offset-1 focus-visible:ring-offset-tea-bg"
-                              autoFocus
-                            />
-                            <button onClick={() => { setShowLinkSearch(false); setLinkSearch(''); }} className="text-tea-text-sec hover:text-tea-text"><XIcon size={12} /></button>
-                          </div>
-                          <div className="max-h-40 overflow-y-auto">
-                            {allProducts
-                              .filter(p => {
-                                const q = linkSearch.toLowerCase();
-                                const alreadyLinked = panelSupplied.some((sp: any) => sp.id === p.id);
-                                if (alreadyLinked) return false;
-                                if (!q) return true;
-                                return (p.givenName || '').toLowerCase().includes(q)
-                                  || (p.productName || '').toLowerCase().includes(q)
-                                  || (p.type || '').toLowerCase().includes(q);
-                              })
-                              .slice(0, 15)
-                              .map(p => (
-                                <button
-                                  key={p.id}
-                                  onClick={async () => {
-                                    await api.customers.linkProduct(panelSource.id, p.id);
-                                    refreshSupplied();
-                                    setShowLinkSearch(false);
-                                    setLinkSearch('');
-                                    showToast(`Linked "${p.givenName || p.productName}"`, 'success');
-                                  }}
-                                  className="w-full text-left px-3 py-1.5 text-xs hover:bg-tea-surface transition-colors flex items-center gap-2"
-                                >
-                                  <span className="text-tea-text">{p.givenName || p.productName}</span>
-                                  <span className="text-ui-9 text-tea-text-sec uppercase">{p.type}</span>
-                                </button>
-                              ))}
-                          </div>
-                        </div>
+                      <button onClick={linking.show} className="flex items-center gap-1.5 text-xs text-tea-text-sec hover:text-tea-gold transition-colors">
+                        <Plus size={12} /> Link a tea
+                      </button>
+                      {linking.open && (
+                        <StockPickDialog title={`Teas from ${panelSource.name}`} param="vendor_tea" onClose={linking.hide} keep={notSupplied}
+                          choose={async tea => {
+                            await api.customers.linkProduct(panelSource.id, tea.id);
+                            refreshSupplied();
+                            showToast(`Linked "${tea.name}"`, 'success');
+                          }} />
                       )}
                     </div>
                   </>
