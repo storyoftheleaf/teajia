@@ -29,6 +29,11 @@ describe('a read sent before the scripts arrive', () => {
     expect(await takeEarlyRead(URL_PATH, null, 2_000)).toBeNull();
   });
 
+  it('gives up a stalled one, so the page asks again itself', async () => {
+    early({ body: new Promise(() => undefined) });
+    expect(await takeEarlyRead(URL_PATH, null, 15_990)).toBeNull();
+  });
+
   it('is sent by index.html for an invoice link, exactly as the page asks', async () => {
     const html = readFileSync('index.html', 'utf8');
     const script = html.slice(html.indexOf('// An invoice link asks'));

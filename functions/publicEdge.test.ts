@@ -28,6 +28,13 @@ describe('the /api proxy keeps public reads near the visitor', () => {
     expect(await visit('/api/s/teajia-bali')).toEqual({ read: 3 });
   });
 
+  it('reads the copy as nobody, so an owner\'s own answer is never the one kept', async () => {
+    await visit('/api/tea-spaces', { headers: { Authorization: 'Bearer owner', 'X-Teajia-Account': 'shop' } });
+    const [sent] = vi.mocked(fetch).mock.calls[0] as [Request];
+    expect(sent.headers.has('Authorization')).toBe(false);
+    expect(sent.headers.has('X-Teajia-Account')).toBe(false);
+  });
+
   it('never keeps an invoice', async () => {
     const path = '/api/public/people/kenji/pay-access?t=abc&with=payment';
     expect(await visit(path)).toEqual({ read: 1 });

@@ -307,6 +307,8 @@ Never write `/signin?returnTo=...` by hand.
 | A page somebody was sent keeps trying until it opens, instead of saying it is unavailable | `isPassingFailure` (no answer, a fault or a busy site, never a real no; builds on `isTransientApiError`), `untilItLoads` (for `refetchInterval`, spaced out to 15 seconds) | `src/lib/keepTrying.ts` |
 | A page's code loaded on demand, fetched ahead of the tap | `lazyPreload` (a lazy page with `.preload()`), `preloadWhenIdle` (fetch only what is always in view, while idle) | `src/lib/lazyWithRetry.ts` |
 | A page's code loaded the moment someone reaches for its link (touch, press, focus, 65 ms hover) | `registerRoutePreloads`, `installIntentPreload`, `preloadRoute`; a button that navigates carries `data-preload="/path"` | `src/lib/routePreload.ts` |
+| A page's code asked for with the page itself, on a cold open of its address (written into `index.html` by the build; a new section or Manage room is added to the list) | `ROUTE_MODULES` in `routeFilesPlugin` | `scripts/route-files-plugin.mjs` |
+| A read `index.html` sends before the scripts arrive, handed to the page once, only for the same person and address | `takeEarlyRead` | `src/lib/earlyRead.ts` |
 | A short message, with one `action` to press where it needs one; the `note` type is the quiet one. It stands above the cart's confirmation when both are up | `useToast`, `ToastContainer` | `src/hooks/useToast.ts`, `src/components/shared/Toast.tsx` |
 | The tea cup icon (never a coffee cup) | `TeaCup` | `src/components/TeaCupIcon.tsx` |
 | Every other icon | `Icons` or `lucide-react` | `src/components/Icons.tsx` |

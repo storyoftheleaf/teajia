@@ -19,11 +19,11 @@ export const ROUTE_MODULES = [
   ['^/offerings/?$', ['src/pages/StartHerePage.tsx']],
   ['^/read/?$', ['src/pages/read/ReadIndex.tsx']],
   ['^/read/lessons/?$', ['src/pages/lessons/LessonsHub.tsx']],
-  ['^/wisdom/?$', ['src/pages/wisdom/WisdomHomePage.tsx']],
+  ['^/wisdom/?$', ['src/pages/wisdom/WisdomRoom.tsx', 'src/pages/wisdom/WisdomHomePage.tsx']],
   ['^/admin/stock/?$', ['src/admin/AdminApp.tsx', 'src/admin/components/InventoryView.tsx']],
   ['^/admin/activity', ['src/admin/AdminApp.tsx', 'src/admin/components/ActivityView.tsx']],
   ['^/admin/people/?$', ['src/admin/AdminApp.tsx', 'src/admin/components/PeopleView.tsx']],
-  ['^/admin/(compass/?)?$', ['src/admin/AdminApp.tsx', 'src/components/TeaCompass/index.tsx']],
+  ['^/admin(/(compass/?)?)?$', ['src/admin/AdminApp.tsx', 'src/components/TeaCompass/index.tsx']],
   ['^/admin', ['src/admin/AdminApp.tsx']],
 ];
 
@@ -67,7 +67,8 @@ export function routeFilesPlugin() {
   let root = process.cwd();
   return {
     name: 'teajia-route-files',
-    apply: 'build',
+    // The Tea Reference preview build swaps pages this list names.
+    apply: (_config, { command, mode }) => command === 'build' && mode !== 'tea-reference-preview',
     configResolved(config) { root = config.root; },
     transformIndexHtml: {
       order: 'post',

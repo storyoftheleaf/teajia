@@ -70,7 +70,9 @@ export default function ProfilePaymentPage({ onAddToCart }: {
     queryKey: ['profile', slug, 'pay-access', shareToken, viewerKey],
     queryFn: async () => {
       const answer = await api.people.getPayAccess(slug, search);
-      if (answer.payment) queryClient.setQueryData(methodsKey, answer.payment);
+      // A link asking for its own currency a second time is not converted (parsePaymentContext
+      // drops it), but the address went to the worker whole: leave that one to its own read.
+      if (answer.payment && (context.display || !search.get('display'))) queryClient.setQueryData(methodsKey, answer.payment);
       return answer;
     },
     enabled: Boolean(slug) && sessionUsable,

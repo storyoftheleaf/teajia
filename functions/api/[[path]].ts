@@ -51,11 +51,20 @@ function configuredWorkerOrigin(value?: string): URL | null {
 // edge nearest the visitor.
 export const onRequest: PagesFunction<Env> = async ({ request, env, waitUntil }) => {
   const rule = publicEdgeRule(request.method, new URL(request.url), request);
-  if (rule) return servePublicEdge(request, rule, { waitUntil }, () => forwardToWorker(request, env));
+  // A copy is handed to everyone, so it is always read as nobody: a signed-in
+  // visitor's answer (which the worker's source lock would leave whole for an
+  // owner) is never the one kept.
+  if (rule) return servePublicEdge(request, rule, { waitUntil }, () => forwardToWorker(asNobody(request), env));
   const response = await forwardToWorker(request, env);
   if (response.ok && request.method !== 'GET' && request.headers.has('Authorization')) await bumpPublicEdgeGeneration(new URL(request.url).origin);
   return response;
 };
+
+function asNobody(request: Request): Request {
+  const anonymous = new Request(request);
+  for (const name of ['Authorization', 'Cookie', 'X-Teajia-Account']) anonymous.headers.delete(name);
+  return anonymous;
+}
 
 async function forwardToWorker(request: Request, env: Env): Promise<Response> {
   const workerOrigin = configuredWorkerOrigin(env.WORKER_ORIGIN);

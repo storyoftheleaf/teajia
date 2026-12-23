@@ -18,5 +18,9 @@ export async function takeEarlyRead(url: string, token: string | null, now = Dat
   delete window.__teajiaEarlyRead;
   if (!early || early.token !== token || now - early.at > GOOD_FOR_MS) return null;
   if (new URL(early.url, window.location.origin).href !== new URL(url, window.location.origin).href) return null;
-  return early.body.catch(() => null);
+  // The early request has no deadline of its own: one that stalls is given up,
+  // so the page can ask again instead of waiting on it for good.
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const givenUp = new Promise<null>(resolve => { timer = setTimeout(() => resolve(null), GOOD_FOR_MS - (now - early.at)); });
+  return Promise.race([early.body.catch(() => null), givenUp]).finally(() => clearTimeout(timer));
 }
