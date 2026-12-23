@@ -40,6 +40,7 @@ export const CsvImportModal = ({ isOpen, onClose, onComplete }: { isOpen: boolea
   const { showToast } = useToast();
   const focusTrapRef = useFocusTrap<HTMLDivElement>(isOpen);
   const [stage, setStage] = useState<'upload' | 'staging' | 'uploading'>('upload');
+  const [editingBatch, setEditingBatch] = useState(false);
   const [intakeBatchId, setIntakeBatchId] = useState<string | null>(null);
   const [stagingData, setStagingData] = useState<StagingRow[]>([]);
   const [issueFilter, setIssueFilter] = useState<'all' | 'ready' | 'issues'>('all');
@@ -245,6 +246,7 @@ export const CsvImportModal = ({ isOpen, onClose, onComplete }: { isOpen: boolea
   };
 
   const handleCommit = async () => {
+    if (editingBatch) return;
     setStage('uploading');
     setUploadProgress(0);
 
@@ -590,7 +592,7 @@ export const CsvImportModal = ({ isOpen, onClose, onComplete }: { isOpen: boolea
         {stage === 'staging' && (
           <div className="border-t border-tea-border bg-tea-bg/40 rounded-b-xl flex-shrink-0">
             <div className="px-5 pt-3 pb-1 flex flex-wrap gap-3">
-              <div className="w-full max-w-sm"><BatchPicker value={intakeBatchId} onChange={setIntakeBatchId} label="Add this import to batch" /></div>
+              <div className="w-full max-w-sm"><BatchPicker value={intakeBatchId} onChange={setIntakeBatchId} onEditingChange={setEditingBatch} label="Add this import to batch" /></div>
               <label className="w-full max-w-sm text-ui-12 text-tea-text-sec">Receipt / invoice label
                 <input value={receiptLabel} onChange={e => setReceiptLabel(e.target.value)} placeholder="Invoice, WeChat order, or delivery" className="mt-1 w-full bg-tea-surface border border-tea-border rounded-md px-3 py-2 text-tea-text" />
               </label>
@@ -600,7 +602,7 @@ export const CsvImportModal = ({ isOpen, onClose, onComplete }: { isOpen: boolea
                 <button onClick={onClose} className="px-2 py-1 text-xs text-tea-text-sec hover:text-tea-text transition-colors">Cancel</button>
                 <button onClick={() => setStage('upload')} className="px-2 py-1 text-xs text-tea-text-sec hover:text-tea-text transition-colors">Back</button>
               </div>
-              <button onClick={handleCommit} disabled={!stagingData.some(row => row.isValid)} className="btn-primary btn-words">
+              <button onClick={handleCommit} disabled={editingBatch || !stagingData.some(row => row.isValid)} className="btn-primary btn-words">
                   Import Ready ({stagingData.filter(row => row.isValid).length})
               </button>
             </div>

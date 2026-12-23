@@ -95,6 +95,7 @@ const IntakeEditor: React.FC<IntakeProps & { firstUpload: React.RefObject<FirstU
   const [sources, setSources] = useState<Source[]>([]);
   const [items, setItems] = useState<StagedItem[]>([]);
   // Intake batch (BatchPicker), separate concept from the curate-import draft (importId).
+  const [editingBatch, setEditingBatch] = useState(false);
   const [batchId, setBatchId] = useState<string | null>(null);
   const [committing, setCommitting] = useState(false);
   const [savePurchaseRecord, setSavePurchaseRecord] = useState(true);
@@ -229,7 +230,7 @@ const IntakeEditor: React.FC<IntakeProps & { firstUpload: React.RefObject<FirstU
     }
   }, [draftKey, importId]);
   useEffect(() => {
-    if (!importId || !draftReady || loadedKey !== draftKey || planLookup !== 'ready') return;
+    if (committing || !importId || !draftReady || loadedKey !== draftKey || planLookup !== 'ready') return;
     if (savedPlan && snapshotRef.current) return;
     const snapshot: IntakeSnapshot = {...snapshotRef.current,version:1, savedAt:Date.now(),sources,items,batchId,savePurchaseRecord,shippingTotal,shippingCurrency,pendingPurchaseRecords,rowErrors};
     snapshotRef.current = snapshot;
@@ -240,7 +241,7 @@ const IntakeEditor: React.FC<IntakeProps & { firstUpload: React.RefObject<FirstU
     try { localStorage.setItem(draftKey, JSON.stringify(snapshot)); } catch { /* Server persistence still runs. */ }
     const timer = setTimeout(() => { void persistSnapshot(snapshot).catch(() => {}); }, 450);
     return () => clearTimeout(timer);
-  }, [importId, loadedKey, draftReady, planLookup, savedPlan, sources, items, batchId, savePurchaseRecord, shippingTotal, shippingCurrency, pendingPurchaseRecords, rowErrors, draftKey, persistSnapshot]);
+  }, [committing, importId, loadedKey, draftReady, planLookup, savedPlan, sources, items, batchId, savePurchaseRecord, shippingTotal, shippingCurrency, pendingPurchaseRecords, rowErrors, draftKey, persistSnapshot]);
   // Load the resume list so the user can jump between incomplete drafts across
   // devices / tabs.
   const refreshIncomplete = useCallback(async () => {
@@ -611,7 +612,7 @@ const IntakeEditor: React.FC<IntakeProps & { firstUpload: React.RefObject<FirstU
   },[importId,committing,savedPlan,runSavedPlan]);
 
   const commit = useCallback(async () => {
-    if (!importId || !draftReady || loadedKey!==draftKey || planLookup!=='ready' || included.length===0 || committing || savedPlan || pendingFiles.current.size) return;
+    if (!importId || !draftReady || loadedKey!==draftKey || planLookup!=='ready' || included.length===0 || committing || editingBatch || savedPlan || pendingFiles.current.size) return;
     setCommitting(true);
     try {
       const {products,priced,unconvertible}=prepareIntakeProducts(included, shipCur, shareShip, rates);
@@ -629,7 +630,7 @@ const IntakeEditor: React.FC<IntakeProps & { firstUpload: React.RefObject<FirstU
     } catch(error:any) {
       setPlanLookup('error');showToast(`Import failed: ${error?.message || 'error'}`,'error');
     } finally { setCommitting(false); }
-  },[importId,draftReady,loadedKey,draftKey,planLookup,included,committing,savedPlan,shipCur,shareShip,rates,savePurchaseRecord,sourceName,sources,items,batchId,shippingTotal,shippingCurrency,persistSnapshot,runSavedPlan,showToast]);
+  },[importId,draftReady,loadedKey,draftKey,planLookup,included,committing,editingBatch,savedPlan,shipCur,shareShip,rates,savePurchaseRecord,sourceName,sources,items,batchId,shippingTotal,shippingCurrency,persistSnapshot,runSavedPlan,showToast]);
 
   const hasContent=sources.length>0 || items.length>0 || !!savedPlan;
 
@@ -655,10 +656,12 @@ const IntakeEditor: React.FC<IntakeProps & { firstUpload: React.RefObject<FirstU
         </div>
       )}
 
+      {/* The durable request and its source rows must stay identical while saving. */}
+      <fieldset disabled={committing} className="min-w-0">
       {/* Header */}
       <header className="px-4 md:px-7 py-3 flex items-center justify-between gap-3">
         <h1 className={`${TYPOGRAPHY_CLASSES.h2} text-tea-text`}>Inventory intake</h1>
-        {hasContent && !savedPlan && planLookup === 'ready' && (
+        {hasContent && draftReady && !savedPlan && planLookup === 'ready' && (
           <div className="flex items-center gap-5 flex-shrink-0">
             <div className="hidden md:flex items-center gap-5">
               <Stat value={counts.forSale} label="Shop" />
@@ -775,7 +778,7 @@ const IntakeEditor: React.FC<IntakeProps & { firstUpload: React.RefObject<FirstU
             {committing ? <><Loader2 size={14} className="animate-spin" /> Resuming…</> : <><RotateCw size={14} /> Resume import</>}
           </button>
         </div>
-      ) : hasContent && planLookup === 'ready' && (
+      ) : hasContent && draftReady && planLookup === 'ready' && (
         <div className="flex-shrink-0 glass-panel border-t border-tea-border px-4 md:px-7 py-3">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <div className="flex items-baseline gap-1.5">
@@ -783,7 +786,7 @@ const IntakeEditor: React.FC<IntakeProps & { firstUpload: React.RefObject<FirstU
               <span className="text-ui-12 text-tea-text-sec">selected</span>
             </div>
             <div className="hidden md:block w-px h-7 bg-tea-border" aria-hidden />
-            <div className="min-w-0 max-w-full"><BatchPicker value={batchId} onChange={setBatchId} /></div>
+            <div className="min-w-0 max-w-full"><BatchPicker value={batchId} onChange={setBatchId} onEditingChange={setEditingBatch} /></div>
             <button
               type="button"
               onClick={() => setSavePurchaseRecord((v) => !v)}
@@ -798,7 +801,7 @@ const IntakeEditor: React.FC<IntakeProps & { firstUpload: React.RefObject<FirstU
             <button
               type="button"
               onClick={commit}
-              disabled={!draftReady || loadedKey !== draftKey || committing || readingFiles || planLookup !== 'ready' || !importId || counts.total === 0}
+              disabled={!draftReady || loadedKey !== draftKey || committing || editingBatch || readingFiles || planLookup !== 'ready' || !importId || counts.total === 0}
               className="ml-auto btn-primary tap-target inline-flex items-center gap-2 disabled:opacity-50"
             >
               {committing
@@ -809,12 +812,14 @@ const IntakeEditor: React.FC<IntakeProps & { firstUpload: React.RefObject<FirstU
         </div>
       )}
 
+      </fieldset>
+
       {!starting && !committing && resumeFailed && (
         <LoadFailed className="px-4 md:px-7 mt-3" sentence="Couldn’t load other drafts." onRetry={() => void refreshIncomplete()} />
       )}
       {!starting && !committing && incompleteImports.length > 0 && (
         <div className="px-4 md:px-7 mt-3">
-          <ResumePicker imports={incompleteImports} currentImportId={importId} onResume={resumeImport} />
+          <ResumePicker imports={incompleteImports} currentImportId={importId} onResume={resumeImport} disabled={readingFiles || editingBatch} />
         </div>
       )}
       {chatItem && importId && (
@@ -1204,7 +1209,8 @@ const ResumePicker: React.FC<{
   imports: CurateImportDetail[];
   currentImportId: string | null;
   onResume: (id: string) => void;
-}> = ({ imports, currentImportId, onResume }) => {
+  disabled: boolean;
+}> = ({ imports, currentImportId, onResume, disabled }) => {
   const account = useAppStore(state => state.activeAccountId);
   const user = useAppStore(state => state.activeUserId);
   const others = useMemo(() => imports.filter(d => d.batch.id !== currentImportId)
@@ -1223,7 +1229,8 @@ const ResumePicker: React.FC<{
               key={id}
               type="button"
               onClick={() => onResume(id)}
-              className="btn-secondary btn-words tap-target min-w-0 max-w-full"
+              disabled={disabled}
+              className="btn-secondary btn-words tap-target min-w-0 max-w-full disabled:opacity-50"
               title={`Resume "${name}"`}
             >
               <span className="min-w-0 truncate">{name}</span>

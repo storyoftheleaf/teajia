@@ -44,6 +44,18 @@ async function open() {
 }
 
 describe('CsvImportModal cost refusal in plain words', () => {
+  it('waits for the batch choice before importing stock', async () => {
+    await open();
+    await page.setInputFiles('input[type=file]', {
+      name: 'stock.csv', mimeType: 'text/csv', buffer: Buffer.from('Product Name,Type\nTest Tea,Oolong\n'),
+    });
+    const submit = page.getByRole('button', { name: /Import Ready/ });
+    await page.getByRole('button', { name: 'New', exact: true }).click();
+    expect(await submit.isDisabled()).toBe(true);
+    await page.getByRole('button', { name: 'Cancel', exact: true }).first().click();
+    await submit.click({ trial: true });
+  });
+
   it('shows the operator plain words, not the raw server marker, for a row the server skipped', async () => {
     await open();
     await page.evaluate(() => (window as any).csvImportModalTest.setBulkCreateResult({

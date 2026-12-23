@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useId, useLayoutEffect, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Plus, Check } from 'lucide-react';
 import { api } from '../../lib/api';
@@ -25,10 +25,12 @@ export interface IntakeBatch {
 export function BatchPicker({
   value,
   onChange,
+  onEditingChange,
   label = 'Intake batch',
 }: {
   value: string | null;
   onChange: (batchId: string | null) => void;
+  onEditingChange?: (editing: boolean) => void;
   label?: string;
 }) {
   const queryClient = useQueryClient();
@@ -49,14 +51,22 @@ export function BatchPicker({
   const createMutation = useMutation({
     mutationFn: () =>
       api.batches.create({ label: newLabel.trim(), intake_date: newDate || null }),
-    onSuccess: (created: IntakeBatch) => {
-      queryClient.invalidateQueries({ queryKey: batchKey });
-      onChange(created.id);
-      setCreating(false);
-      setNewLabel('');
-      setNewDate('');
-    },
+    // A lost response can mean the batch already exists. Refresh the list
+    // before the operator decides whether to try again.
+    onSettled: () => queryClient.invalidateQueries({ queryKey: batchKey }),
   });
+
+  useLayoutEffect(() => {
+    if (!creating) return;
+    onEditingChange?.(true);
+    return () => onEditingChange?.(false);
+  }, [creating, onEditingChange]);
+
+  const closeEditor = () => {
+    setCreating(false);
+    setNewLabel('');
+    setNewDate('');
+  };
 
   return (
     <div className="space-y-1.5">
@@ -96,6 +106,7 @@ export function BatchPicker({
             id={fieldId}
             autoFocus
             value={newLabel}
+            disabled={createMutation.isPending}
             onChange={(e) => setNewLabel(e.target.value)}
             placeholder="e.g. June 2026 order"
             className="w-full px-3 py-2 rounded-md bg-tea-surface text-tea-text text-ui-14 border border-tea-border focus:border-tea-gold outline-none"
@@ -108,6 +119,7 @@ export function BatchPicker({
               id={fieldId + '-date'}
               type="date"
               value={newDate}
+              disabled={createMutation.isPending}
               onChange={(e) => setNewDate(e.target.value)}
               className="w-full px-3 py-2 rounded-md bg-tea-surface text-tea-text text-ui-14 border border-tea-border focus:border-tea-gold outline-none"
             />
@@ -116,11 +128,7 @@ export function BatchPicker({
           <div className="flex justify-between items-center pt-1">
             <button
               type="button"
-              onClick={() => {
-                setCreating(false);
-                setNewLabel('');
-                setNewDate('');
-              }}
+              onClick={closeEditor}
               disabled={createMutation.isPending}
               className="tap-target text-ui-13 text-tea-text-sec hover:text-tea-text transition-colors"
             >
@@ -128,8 +136,14 @@ export function BatchPicker({
             </button>
             <button
               type="button"
-              disabled={!newLabel.trim() || createMutation.isPending}
-              onClick={() => createMutation.mutate()}
+              disabled={!newLabel.trim() || createMutation.isPending || createMutation.isError}
+              onClick={() => createMutation.mutate(undefined, {
+                // Only the still-mounted picker may change its selection.
+                onSuccess: (created: IntakeBatch) => {
+                  onChange(created.id);
+                  closeEditor();
+                },
+              })}
               className="btn-primary btn-words tap-target"
             >
               <Check size={13} /> Create

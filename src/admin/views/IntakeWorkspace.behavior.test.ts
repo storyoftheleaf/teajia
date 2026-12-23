@@ -159,16 +159,76 @@ describe('Intake draft recovery', () => {
     expect(keys).toEqual([keys[0], keys[0]]);
   });
 
-  it('only stages photos still in the import when a slow extraction finishes', async () => {
+  it('keeps the submitted rows and batch frozen while saving the inventory request', async () => {
+    let release!: () => void;
+    const held = new Promise<void>(resolve => { release = resolve; });
+    let saving = false;
+    await open(async page => {
+      await page.route('**/__intake-operations', async route => {
+        if (route.request().postDataJSON().kind === 'save') {
+          saving = true;
+          await held;
+        }
+        await route.continue();
+      });
+    });
+    await page.setInputFiles('input[type=file]', {
+      name: 'single.csv', mimeType: 'text/csv',
+      buffer: Buffer.from('Product Name,Type,Cost Amount,Cost Currency,Quantity Purchased,Stock\nMisty tea,Oolong,12,USD,50,50\n'),
+    });
+    await page.getByRole('button', { name: 'Add 1 to inventory' }).click();
+    try {
+      await expect.poll(() => saving).toBe(true);
+      for (const control of [
+        page.getByRole('button', { name: 'Clear all' }),
+        page.getByRole('button', { name: 'Map columns' }),
+        page.getByRole('button', { name: 'Purchase record' }),
+        page.getByRole('combobox', { name: 'Intake batch' }),
+        page.getByRole('textbox', { name: 'English name' }),
+      ]) expect(await control.isDisabled()).toBe(true);
+      expect(drafts.get('test-import').batch.intake_state.items).toHaveLength(1);
+    } finally { release(); }
+    await expect.poll(() => operationCalls.filter(call => call.kind === 'complete')).toHaveLength(1);
+    const saved = operationCalls.find(call => call.kind === 'save')!.payload;
+    const sent = operationCalls.filter(call => call.kind === 'bulk');
+    expect(sent).toHaveLength(1);
+    expect(sent[0].payload.products).toEqual(saved.products);
+  });
+
+  it('refreshes the batch list when the create reply is lost before adding inventory', async () => {
     await open();
+    await page.setInputFiles('input[type=file]', {
+      name: 'batch.csv', mimeType: 'text/csv',
+      buffer: Buffer.from('Product Name,Type,Cost Amount,Cost Currency\nMisty tea,Oolong,12,USD\n'),
+    });
+    const add = page.getByRole('button', { name: 'Add 1 to inventory' });
+    await page.getByRole('button', { name: 'New', exact: true }).click();
+    await page.getByRole('textbox', { name: 'New batch name' }).fill('May shipment');
+    await page.getByRole('button', { name: 'Create', exact: true }).click();
+    await page.getByText(/Couldn’t confirm the new batch/).waitFor();
+    await page.getByRole('button', { name: 'Cancel', exact: true }).click();
+    const batch = page.getByRole('combobox', { name: 'Intake batch' });
+    await expect.poll(() => batch.locator('option').allTextContents()).toContain('May shipment');
+    await batch.selectOption('may');
+    await add.click();
+    await expect.poll(() => operationCalls.find(call => call.kind === 'save')?.payload.batch_id).toBe('may');
+    expect(await page.evaluate(() => (window as any).intakeWorkspaceTest.createdBatches())).toBe(1);
+  });
+
+  it('only stages photos still in the import when a slow extraction finishes', async () => {
+    await open(async () => { drafts.set('earlier', existing); });
     const upload = page.locator('input[type=file]');
     const photo = (name: string) => ({ name, mimeType: 'image/png', buffer: Buffer.from('test-image') });
     await upload.setInputFiles([photo('discard.png'), photo('keep.png')]);
     const reading = page.getByText('Reading the photo…');
     await expect.poll(() => reading.count()).toBe(2);
+    const resume = page.getByRole('button', { name: /Mountain harvest/ });
+    await resume.waitFor();
+    expect(await resume.isDisabled()).toBe(true);
     await page.getByRole('button', { name: 'Remove discard.png' }).click();
     await page.evaluate(() => (window as any).intakeWorkspaceTest.finishPhotos());
     await page.getByText(/Details extracted/).waitFor();
+    expect(await resume.isEnabled()).toBe(true);
     const names = page.getByRole('textbox', { name: 'English name' });
     expect(await names.evaluateAll(els => els.map(el => (el as HTMLInputElement).value))).toEqual(['keep.png']);
     await upload.setInputFiles(photo('later.png'));

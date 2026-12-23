@@ -37,7 +37,12 @@ api.uploadImage = async () => '';
 api.extractFromImage = file => new Promise(resolve => {
   pendingPhotos.push(() => resolve({ givenName: file.name, type: 'Oolong' }));
 });
-api.batches.list = async () => ({ batches: [] } as any);
+const addedBatches: Array<{ id: string; label: string }> = [];
+api.batches.list = async () => ({ batches: addedBatches.slice() });
+api.batches.create = async batch => {
+  addedBatches.push({ id: 'may', label: batch.label });
+  throw new Error('Reply lost');
+};
 const operation = async (kind: string, payload?: unknown, id?: string) => {
   const response = await fetch('/__intake-operations', { method: 'POST', body: JSON.stringify({ kind, payload, id }) });
   const result = await response.json();
@@ -94,6 +99,7 @@ function EditorHarness(){
     root.render(<QueryClientProvider key={++mountRevision} client={client}><MemoryRouter><ToastProvider><EditorHarness/></ToastProvider></MemoryRouter></QueryClientProvider>);
   },
   failSave(){saveFailures=1;},
+  createdBatches() { return addedBatches.length; },
   finishPhotos() { pendingPhotos.splice(0).forEach(finish => finish()); },
   savedDraft(){return draftState;},
   abandonCalls() { return abandonCalls; },
