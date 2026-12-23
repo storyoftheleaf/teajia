@@ -6695,7 +6695,7 @@ div[data-product-id][data-counting] { background:var(--tea-elevated); }
 /* The Reject and Want pair (curate/DecisionControl.tsx, DecisionPair). Three
    looks for Adrian's pick; every one keeps Reject left and Want right, one tap,
    and the quiet line under it. */
-/* Look 1: one thin frame, a hairline between, the lit word lifted with the gold underline of today's "Chosen". */
+/* Look 1: one thin frame, a hairline between, the lit word lifted on a quiet fill, no underline. */
 /* Look 2: two outlined buttons apart, the lit one filled. */
 /* Look 3: two words on the card, no frame, the lit one gold with a check. */
 /* The slider's marks as words you tap (the redesign's question 6). */
@@ -7203,15 +7203,15 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 .tea-price-tag__freight { display: flex; flex: none; flex-direction: column; align-items: flex-start; justify-content: center; min-height: var(--tap-min); padding-inline-start: var(--space-3); border-inline-start: var(--border-w) solid var(--tea-keyline); text-align: left; color: var(--tea-text); }
 .tea-price-tag__freight-value { font-family: var(--font-sans); font-size: var(--fs-ui-15); }
 
-/* Decision and Next: two labelled rows, a dark track and the one gold button. */
+/* Decision and Next: two labelled rows, a dark track and the one calm gold button. */
 .tea-sheet-choice { display: flex; align-items: center; gap: var(--space-2); margin: var(--space-3) calc(var(--space-4) + var(--space-1)) 0; }
 .tea-sheet-choice + .tea-sheet-choice { margin-top: var(--space-2); }
 .tea-sheet-choice__label { flex: none; inline-size: var(--tea-sheet-label-w); font-family: var(--font-sans); font-size: var(--fs-ui-13); color: var(--tea-text-dim); }
 .tea-sheet-choice .decision-pair[data-look] { padding: var(--border-w); background: var(--tea-sunken); border: 0; border-radius: var(--radius-md); }
 .tea-sheet-choice .decision-pair[data-look] > .decision-pair-word { font-size: var(--fs-ui-15); font-weight: var(--fw-normal); letter-spacing: 0; text-transform: none; color: var(--tea-text); border: 0; border-radius: var(--radius-base); }
 .tea-sheet-choice .decision-pair[data-look] > .decision-pair-word[aria-pressed='true'] { background: var(--tea-elevated); font-weight: var(--fw-medium); }
-.tea-sheet-next { display: flex; flex: 1; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--tap-min); border-radius: var(--radius-base); background: rgb(var(--tea-gold-rgb) / 0.2); color: var(--tea-text); font-family: var(--font-sans); font-size: var(--fs-ui-15); font-weight: var(--fw-medium); }
-.tea-sheet-next:hover { background: rgb(var(--tea-gold-rgb) / 0.3); }
+.tea-sheet-next { display: flex; flex: 1; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--tap-min); border-radius: var(--radius-base); background: var(--tea-gold-calm); color: var(--tea-text); font-family: var(--font-sans); font-size: var(--fs-ui-15); font-weight: var(--fw-medium); }
+.tea-sheet-next:hover { background: var(--tea-gold-calm-hover); }
 
 /* The leaves: each opens with its mark in a ring and its name in the display face. */
 .tea-leaf { margin-top: var(--space-6); }
@@ -7262,8 +7262,8 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 .tea-sheet-names-block .tea-sheet-names .library-inline-value > button { text-align: left; }
 .tea-sheet-choice--next .tea-path-toggle, .tea-sheet-choice--next .tea-path-hint { display: none; }
 .tea-sheet-choice--next .tea-path-lead, .tea-sheet-choice--next .tea-path-actions, .tea-sheet-choice--next .tea-path-go { display: block; inline-size: 100%; }
-.tea-sheet-choice--next .tea-path-go .btn-face { display: flex; align-items: center; justify-content: center; inline-size: 100%; min-height: var(--tap-min); font-size: var(--fs-ui-15); background: rgb(var(--tea-gold-rgb) / 0.2); color: var(--tea-text); font-weight: var(--fw-medium); }
-.tea-sheet-choice--next .tea-path-go:hover .btn-face { background: rgb(var(--tea-gold-rgb) / 0.3); }
+.tea-sheet-choice--next .tea-path-go .btn-face { display: flex; align-items: center; justify-content: center; inline-size: 100%; min-height: var(--tap-min); font-size: var(--fs-ui-15); background: var(--tea-gold-calm); color: var(--tea-text); font-weight: var(--fw-medium); }
+.tea-sheet-choice--next .tea-path-go:hover .btn-face { background: var(--tea-gold-calm-hover); }
 /* What opens under a paragraph of About this tea, closed until tapped (Adrian, 2026-12-15):
    each chip names its kind in a word; one note place under the row holds the open note, in a box (2026-12-16). */
 /* Ruled rows (Adrian, 2026-12-16, kept from Broadside for Folio): each opener is

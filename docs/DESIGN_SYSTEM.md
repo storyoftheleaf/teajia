@@ -349,7 +349,7 @@ Under the page header, when the page has sub-views:
 
 ### A chosen word in a row of buttons (Reject, Want, Have)
 
-Square corners, a quiet fill (`--tea-accent-sub`, or gold at 20%) and no underline; the words stay readable without a line under the box. The main next step on a tea is that same calm gold at 20%, never the solid gold. Round versions were drawn and turned down. (Adrian, 2026-12-23.)
+Square corners, a quiet fill (`--tea-accent-sub`, or the calm gold `--tea-gold-calm`) and no underline; the words stay readable without a line under the box. The main next step on a tea is that same `--tea-gold-calm`, never the solid gold (the sheet in Stock and Curate; the old record view keeps its button until it goes). Round versions were drawn and turned down. (Adrian, 2026-12-23.)
 
 ### Banned variants
 

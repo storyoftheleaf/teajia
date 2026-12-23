@@ -330,7 +330,7 @@ export const CompassEntryDetailPanel: React.FC<CompassEntryDetailPanelProps> = (
         onChange={next => { if (next === 'reject' && !redesign!.rejectAtOnce) { setReasonOpen(true); return; } return savePatch(pairPatch(entry, next)); }} />;
     // His words, newest first, every one in full: nothing he said is ever cut (Adrian, 2026-12-15).
     const newestFirst = [...notes].sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
-    // The one gold button: the path's next step (Taste, Stock, Write it up…), else the order's.
+    // The one calm gold button: the path's next step (Taste, Stock, Write it up…), else the order's.
     const pathLead = !previewEntry && !purchases.isLoading && path.next ? <TeaPathLine lead path={path} actions={pathActions} /> : null;
     const next = previewEntry || pathLead ? null : nextAction;
     // The four steps on one line, the next one marked: the Ledger's first row.
