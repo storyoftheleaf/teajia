@@ -230,6 +230,12 @@ export function useInventoryProducts({
     [processedProducts]
   );
 
+  // The supplier boxes hold still while editing too: a status changed inline
+  // moves the published counts the order is read from.
+  const heldOrder = useRef(supplierOrder);
+  if (!isEditMode) heldOrder.current = supplierOrder;
+  const boxOrder = heldOrder.current;
+
   const groupedProducts = useMemo(() => {
     if (filterType === 'Drafts') return null;
     if (inventoryGroupBy === 'none') return null;
@@ -272,9 +278,9 @@ export function useInventoryProducts({
     // so they never disappear from the supplier view.
     if (inventoryGroupBy === 'vendor' && groups.Unknown) groups.Unknown.label = 'Unknown supplier';
     const list = Object.values(groups);
-    if (inventoryGroupBy === 'vendor') return supplierOrder.sort(list, group => group.key);
+    if (inventoryGroupBy === 'vendor') return boxOrder.sort(list, group => group.key);
     return list.sort((a, b) => Number(a.key === 'Unknown') - Number(b.key === 'Unknown'));
-  }, [processedProducts, inventoryGroupBy, incomingByProductId, filterType, supplierOrder]);
+  }, [processedProducts, inventoryGroupBy, incomingByProductId, filterType, boxOrder]);
 
   const verificationStats = useMemo(() => {
     const categoryProducts = inventoryCategory === 'teaware'
