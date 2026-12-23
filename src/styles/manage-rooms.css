@@ -3391,3 +3391,7 @@ tr[draggable="true"]:active { cursor:grabbing; }
 .stock-desk-gap { flex:1; }
 .stock-desk-search + .stock-desk-gap { display:none; }
 .stock-desk-search input:focus, .stock-desk-search input:focus-visible { outline:none; box-shadow:none; }
+/* The phone sheet's two sides, the same raised word as the side bar's switch. */
+.phone-tea-side { display: flex; gap: calc(var(--space-1) / 2); margin-block: var(--space-3) var(--space-1); padding: calc(var(--space-1) * .75); border-radius: var(--radius-3xl); background: var(--tea-bg); }
+.phone-tea-side > button { flex: 1; height: var(--space-8); border-radius: var(--radius-3xl); color: var(--tea-text-sec); font-size: var(--fs-ui-13); }
+.phone-tea-side > button[aria-pressed='true'] { background: var(--tea-elevated); color: var(--tea-text); }

@@ -6,6 +6,7 @@ import { renderedRowIds, shiftRangeIds } from './inventory/selectionRange';
 import { preparationHeadings, preparationHeadingText, summaryStatusOnRefetch } from './inventory/domain';
 import { StockBrowseBar, type StockBrowseProps } from './inventory/stock/StockBrowseBar';
 import { useSampleSteps } from './inventory/stock/StockSampleSteps';
+import { StockTeaYours } from './inventory/stock/StockTeaYours';
 import { PhoneTeaTools, phoneCardStudy } from './inventory/stock/PhoneTeaTools';
 import { SupplierActionsMenu } from './inventory/stock/SupplierActionsMenu';
 import { useStockLayout, useStockGroupFolds, useStockNextStep } from './inventory/stock/StockCardSections';
@@ -2855,6 +2856,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
             codeOf={product => teaShortCodeOf(product, compassEntries, supplierCodes)}
             onPhoto={product => rowEditing.editorExtras(product).onPhoto?.(product)}
             groupActions={(label, items) => <SupplierActionsMenu phone label={label} items={items} onRename={renameSupplier} onAssign={setUnknownSupplierProducts} onDetails={stableOpenSupplier} />}
+            yours={product => <StockTeaYours key={product.id} tea={product} onTaste={setPersonalTastingProduct} onPhoto={rowEditing.editorExtras(product).onPhoto} />}
             tools={product => <PhoneTeaTools product={product} onSavePricing={changes => handleFormPricingUpdate(product.id, changes)} onSaveChange={async (field, value) => { await handleProductUpdate(product.id, field, value, { throwOnError: true }); }} onTaste={() => setPersonalTastingProduct(product)} onJournal={() => navigate(`/account/journal?tea=${encodeURIComponent(product.id)}`)} onHistory={() => stableStockHistory(product.id, product.productName)} onDelete={() => { setDeleteTarget({ id: product.id, name: product.givenName || product.productName }); setDeleteInput(''); }} onEdit={() => stableOpenPanel(product)} onCount={trigger => stableStockRecount(product, trigger)} costRateToUsd={costRateToUsd} shopFreightPerKgUsd={teaFallbackFreightUsd(product, shopFreight.perKgUsd)} />}
             sortKey={(inventorySortConfig[0]?.key as PhoneSortKey | undefined) ?? null}
             sortDir={inventorySortConfig[0]?.direction ?? 'asc'}

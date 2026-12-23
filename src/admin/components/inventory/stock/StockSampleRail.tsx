@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { ChevronLeft, X } from 'lucide-react';
 import { useQueryClient } from '@tanstack/react-query';
 import { refreshSamples } from '../sampleHoldings';
@@ -48,10 +48,12 @@ function SampleRecord({ entryId, onClose }: { entryId: string; onClose: () => vo
  *  place like any tea, and shows Curate's own record of it, so tasting, steps,
  *  photos and voice notes work exactly as they do in Curate. */
 export function StockSampleRail({ entryId, back, onClose }: { entryId: string; back: string; onClose: () => void }) {
+  // Opened from the tea it became, it goes back to that tea.
+  const backTo = (useLocation().state as { backTo?: string } | null)?.backTo;
   return <aside aria-label="Sample" data-testid="stock-sample-rail" className="stock-rooms-rail stock-tea-rail custom-scrollbar">
     <div className="stock-tea-rail-top">
       <Button variant="plain" type="button" className="tap-target inline-flex items-center gap-1 text-ui-13 text-tea-text-sec hover:text-tea-text" onClick={onClose}>
-        <ChevronLeft size={14} aria-hidden="true" />{back}
+        <ChevronLeft size={14} aria-hidden="true" />{backTo ?? back}
       </Button>
       <Button variant="plain" type="button" className="tap-target ml-auto text-tea-text-sec hover:text-tea-text" aria-label="Close" onClick={onClose}><X size={16} aria-hidden="true" /></Button>
     </div>

@@ -2,7 +2,6 @@ import { ChevronLeft, ChevronRight, ExternalLink, Plus, Receipt, Share2, X } fro
 import { useState, type MouseEvent, type ReactNode } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Button } from '../../../../components/shared/Button';
-import { TeaNotes } from '../../../../components/tea/TeaNotes';
 import { TeaCup } from '../../../../components/TeaCupIcon';
 import { TeaPlaceSwitch, countedOn, type PlaceWrite } from '../TeaPlace';
 import { CountFreshness, unknownAmount } from '../CountFreshness';
@@ -22,6 +21,8 @@ import { useTeaShortCode } from '../../../hooks/useTeaShortCode';
 import { GhostInput, GhostTextarea } from '../../ProductEditPanel';
 import { TYPE_OPTIONS } from '../config';
 import { RailAddToOrder } from './RailAddToOrder';
+import { StockTeaSource, useTeaSource } from './StockTeaSource';
+import { StockTeaYours, useTalkOpensYours } from './StockTeaYours';
 import { mediaUrl } from '../../../../lib/mediaUrl';
 import { WHOLE_UNIT_LABEL, quoteGrams } from '../../../../lib/teaPricing';
 
@@ -29,8 +30,9 @@ import { WHOLE_UNIT_LABEL, quoteGrams } from '../../../../lib/teaPricing';
  * A tea opened beside the list takes the rail's place, for editing, not for
  * show (Adrian, 2026-12-19: "The whole point of this section is editing
  * information"). One row of photos, the name typed over in place, then a
- * Quick | Deep switch: Quick holds what is changed day to day, Deep the names,
- * origin and story, with Everything else for the rest. The list never moves.
+ * Quick | Deep | Yours switch: Quick holds what is changed day to day, Deep the
+ * names, origin, story, quote and orders, with Everything else for the rest, and
+ * Yours what a person says and tastes. The list never moves.
  */
 export function StockTeaRail({ tea, back, supplierCode, order, onOpen, onClose, onAll, onPhoto, onRecount, onTaste, onShare, onWrite, onRemove }: {
   tea: Product;
@@ -67,7 +69,12 @@ export function StockTeaRail({ tea, back, supplierCode, order, onOpen, onClose, 
   const [ordering, setOrdering] = useState(false);
   // Quick or Deep is a step in the address, so Back walks it (Adrian, 2026-12-19: "I like Toggle. For quick or deep").
   const [side, setSide] = useStepParam('side');
+  const source = useTeaSource(tea);
+  useTalkOpensYours(tea.id, setSide);
   const deep = side === 'deep';
+  // The third side holds what a person puts in: talking, tasting, photos (Adrian, 2026-12-23:
+  // "this is where I talk into it and where I taste it"). Quick and Deep are filled by machine and corrected.
+  const yours = side === 'yours';
   // Last counted, in words: no stock history here (Adrian, 2026-12-19: "We can just have a simple last counted").
   const counted = tea.stockVerifiedAt ? `Counted ${countedOn(tea.stockVerifiedAt)}` : 'Never counted';
   // Every value shown here is typed over in place (Adrian, 2026-12-18: "All the things that are displaying should be editable").
@@ -118,15 +125,13 @@ export function StockTeaRail({ tea, back, supplierCode, order, onOpen, onClose, 
 
     <h2 className="stock-tea-rail-name"><span className="min-w-0 flex-1">{edit('productName', tea.productName, 'Name')}</span> <WrittenMark product={tea} /></h2>
 
-    <div role="group" aria-label="Quick or deep" className="stock-group-switch stock-group-switch-rail stock-tea-rail-side">
-      <Button variant="plain" type="button" className="tap-target" aria-pressed={!deep} onClick={() => setSide(null)}>Quick</Button>
+    <div role="group" aria-label="Quick, deep or yours" className="stock-group-switch stock-group-switch-rail stock-tea-rail-side">
+      <Button variant="plain" type="button" className="tap-target" aria-pressed={!deep && !yours} onClick={() => setSide(null)}>Quick</Button>
       <Button variant="plain" type="button" className="tap-target" aria-pressed={deep} onClick={() => setSide('deep')}>Deep</Button>
+      <Button variant="plain" type="button" className="tap-target" aria-pressed={yours} onClick={() => setSide('yours')}>Yours</Button>
     </div>
 
-    {/* In Quick and Deep alike, so a card's mic always finds its recorder. */}
-    <TeaNotes key={`${tea.id}-notes`} productId={tea.id} />
-
-    {deep ? <>
+    {yours ? <StockTeaYours key={tea.id} tea={tea} onTaste={onTaste} onPhoto={onPhoto} /> : deep ? <>
       {missing.length > 0 ? <div className="stock-tea-rail-missing">
         {missing.map(item => <Button key={item.key} variant="plain" type="button" onClick={() => item.key === 'photo' && onPhoto ? onPhoto(tea) : onAll(item.section)}>{item.label}<ChevronRight size={12} aria-hidden="true" /></Button>)}
       </div> : null}
@@ -141,6 +146,7 @@ export function StockTeaRail({ tea, back, supplierCode, order, onOpen, onClose, 
         <span className="stock-switch-label">Story</span>
         <GhostTextarea key={`${tea.id}-story`} variant="bordered" ariaLabel={`Introduction for ${tea.productName}`} value={tea.description || ''} placeholder="Your introduction to this tea…" rows={5} onSave={value => onWrite(tea.id, 'description', value)} />
       </div>
+      {source.id ? <StockTeaSource tea={tea} source={source} line={line} /> : null}
       <Button variant="plain" type="button" className="stock-tea-rail-all" onClick={() => onAll()}>Everything else<ChevronRight size={14} aria-hidden="true" /></Button>
     </> : <>
       <div className="stock-tea-rail-acts">
