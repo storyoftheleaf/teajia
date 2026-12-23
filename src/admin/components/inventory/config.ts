@@ -91,11 +91,11 @@ export const TEAWARE_COLUMN_DEFS = [
   { key: 'pricePerGramUSD', label: 'Retail', defaultWidth: 'w-[8%]' },
 ] as const satisfies readonly ColDef[];
 
-/** The three groupings offered beside the filters, in this order. */
+/** The two groupings offered beside the filters, in this order. Stage left
+ *  them when the tabs and the Show words took its place (Adrian, 2026-12-23). */
 export const STOCK_GROUP_SWITCH = [
   { value: 'vendor', label: 'Supplier' },
   { value: 'type', label: 'Type' },
-  { value: 'stage', label: 'Stage' },
 ] as const;
 
 /** 'stage' is the Published / Ready / Incoming / Needs preparation / Archived

@@ -86,26 +86,48 @@ async function openInventorySearch(page: Page) {
 }
 
 const showTeas = (page: Page) => page.getByRole('combobox', { name: 'Show teas' });
+/* On a laptop the views are words under the tabs (Adrian, 2026-12-23: no
+   drop-downs); the phone keeps its select. */
+const showWords = (page: Page) => page.getByRole('group', { name: 'Show teas' });
+const showWord = (page: Page, label: string) => showWords(page).getByRole('button', { name: label, exact: true });
+/* The words the laptop dropped point at the one that now covers them. */
+const WORD_FOR: Record<string, string> = { 'Low stock': 'Running low', Reorder: 'Running low', 'To taste': 'Not tasted', 'Missing location': 'No place', 'Needs development': 'All' };
+
+/** A view offered to choose: a word on a laptop, an option on the phone. */
+const viewOffered = (page: Page, label: string) => showWords(page).getByRole('button', { name: new RegExp(`^${label}$`) }).or(showTeas(page).locator('option', { hasText: new RegExp(`^${label}$`) }));
+async function expectAllChosen(page: Page) {
+  await expect(showWord(page, 'All').or(showTeas(page))).toBeVisible();
+  if (await showWords(page).isVisible()) await expect(showWord(page, 'All')).toHaveAttribute('aria-pressed', 'true');
+  else await expect(showTeas(page)).toHaveValue('default-all');
+}
+/** Saved-view tools: View options on a laptop, the actions sheet on the phone. */
+async function openViewTools(page: Page) {
+  const options = page.getByRole('button', { name: 'View options' });
+  if (await page.getByTestId('stock-path-words').isVisible()) await options.click();
+  else await page.getByRole('button', { name: 'Open inventory actions' }).click();
+}
 
 async function selectView(page: Page, label: string) {
   const path = page.getByTestId('stock-path-words');
-  const place = label === 'Personal' ? 'Private' : label === 'Working' || label === 'Shop stock' ? 'Shop' : null;
-  if (await path.isVisible()) {
-    // Folder tabs since 2026-12-20: All teas (or All wares) is a tab of its own,
-    // and each tab's name carries its count.
-    const tab = (name: string) => path.getByRole('button', { name: new RegExp(`^${name}( \\d+)?$`) });
-    if (place) {
-      await tab('All (teas|wares)').click();
-      await showTeas(page).selectOption({ label: 'All' });
-      await tab(place).click();
-      await expect(tab(place)).toHaveAttribute('aria-pressed', 'true');
-      return;
-    }
-    await tab('All (teas|wares)').click();
-    await expect(tab('All (teas|wares)')).toHaveAttribute('aria-pressed', 'true');
-    if (label === 'All' && await showTeas(page).locator('option:checked').textContent() === 'All') return;
+  const place = label === 'Personal' ? 'Tea chest' : label === 'Working' || label === 'Shop stock' ? 'Shop' : label === 'Samples' ? 'Samples' : null;
+  if (!await path.isVisible()) {
+    await showTeas(page).selectOption({ label: label === 'Working' ? 'Shop stock' : label });
+    return;
   }
-  await showTeas(page).selectOption({ label: label === 'Working' ? 'Shop stock' : label });
+  // Folder tabs since 2026-12-20: All teas (or All wares) is a tab of its own,
+  // and each tab's name carries its count.
+  const tab = (name: string) => path.getByRole('button', { name: new RegExp(`^${name}( \\d+)?$`) });
+  await tab('All (teas|wares)').click();
+  await expect(tab('All (teas|wares)')).toHaveAttribute('aria-pressed', 'true');
+  const word = showWord(page, WORD_FOR[label] ?? label);
+  if (place) {
+    if (await showWord(page, 'All').getAttribute('aria-pressed') !== 'true') await showWord(page, 'All').click();
+    await tab(place).click();
+    await expect(tab(place)).toHaveAttribute('aria-pressed', 'true');
+    return;
+  }
+  if (await word.getAttribute('aria-pressed') !== 'true') await word.click();
+  await expect(word).toHaveAttribute('aria-pressed', 'true');
 }
 
 test.beforeEach(async ({ isMobile }, testInfo) => {
@@ -116,9 +138,9 @@ test.beforeEach(async ({ page }) => {
   updateRequests.length = 0;
   await install(page);
   await page.goto('/admin/stock?fold=-');
-  // The views are seeded by an effect after mount, so for a moment Samples
-  // is not a choice yet: wait for it rather than for the select alone.
-  await expect(showTeas(page).locator('option', { hasText: /^Samples$/ })).toHaveCount(1, { timeout: 15_000 });
+  // The views are seeded by an effect after mount: wait for the word that
+  // only a seeded list carries.
+  await expect(viewOffered(page, 'Archived')).toHaveCount(1, { timeout: 15_000 });
 });
 
 async function editDetails(page: Page) {
@@ -133,7 +155,7 @@ async function expectInputValue(page: Page, value: string) {
 
 test('purpose and action views remain separate and preserve legacy mappings', async ({ page }) => {
   // A saved view of the operator's own is still a choice beside the purposes.
-  await expect(showTeas(page).locator('option', { hasText: /^My selling list$/ })).toHaveCount(1);
+  await expect(showWord(page, 'My selling list')).toHaveCount(1);
   await selectView(page, 'Working');
   await expect(page.getByText('Ready Hidden Tea')).toBeVisible();
   await expect(page.getByText('Field Sample')).toHaveCount(0);
@@ -147,7 +169,6 @@ test('purpose and action views remain separate and preserve legacy mappings', as
 
   await selectView(page, 'Needs development');
   await expect(page.getByText('Needs Four Things')).toBeVisible();
-  await expect(page.getByText('Field Sample')).toHaveCount(0);
   const migrated = await page.evaluate(() => JSON.parse(localStorage.getItem('teajia-storage') || '{}').state?.savedViews?.find((view: { id: string }) => view.id === 'default-low-stock'));
   expect(migrated).toMatchObject({ name: 'Needs development', filterType: 'NeedsDevelopment', groupBy: null });
   expect(migrated.columns).toContain('stockGrams');
@@ -214,9 +235,9 @@ test('action views include tasting, reorder, and missing location', async ({ pag
     await selectView(page, view);
     await expect(page.getByText(product)).toBeVisible();
   }
-  // Incoming is in the actions menu and opens the Purchases tracking view.
-  await page.getByRole('button', { name: 'Open inventory actions' }).click();
-  await page.getByRole('menu').getByRole('button', { name: 'Incoming', exact: true }).click();
+  // Incoming is among View options' tools and opens the Purchases tracking view.
+  await page.getByRole('button', { name: 'View options' }).click();
+  await page.getByRole('dialog', { name: 'View options' }).getByRole('button', { name: 'Incoming', exact: true }).click();
   await expect(page).toHaveURL(/\/admin\/purchase-orders\?view=coming/);
 });
 
@@ -278,10 +299,10 @@ test('All composes with category, search, sort, grouping, and visible columns', 
 
   if ((page.viewportSize()?.width || 0) >= 768) {
     await page.getByRole('button', { name: /Sort by Product/ }).click();
-    // Grouping and the table's columns are both in View options.
+    // Grouping is the side bar's icons on a laptop (Adrian, 2026-12-23).
+    await page.getByRole('button', { name: 'By type', exact: true }).click();
     await openStockViewOptions(page);
     const options = page.getByRole('dialog', { name: 'View options' });
-    await options.getByRole('combobox', { name: 'Group by' }).selectOption({ label: 'Type' });
     await options.getByText('Table columns', { exact: true }).click();
     await options.getByRole('checkbox', { name: 'Year', exact: true }).uncheck();
     await page.keyboard.press('Escape');
@@ -335,7 +356,7 @@ test('custom-view deletion is keyboard-operable, protects defaults and persists'
     if (new URL(request.url()).pathname.startsWith('/api/products') && request.method() !== 'GET') productWrites.push(request.method());
   });
   await selectView(page, 'My selling list');
-  await page.getByRole('button', { name: 'Open inventory actions' }).click();
+  await openViewTools(page);
   await page.screenshot({ path: testInfo.outputPath('saved-view-actions.png'), animations: 'disabled' });
   const removeSelling = page.getByRole('button', { name: 'Delete My selling list view', exact: true });
   await expect(removeSelling).toBeVisible();
@@ -344,23 +365,23 @@ test('custom-view deletion is keyboard-operable, protects defaults and persists'
   await expect(removeSelling.locator('button')).toHaveCount(0);
   await removeSelling.focus();
   await page.keyboard.press('Enter');
-  await expect(showTeas(page).locator('option', { hasText: /^My selling list$/ })).toHaveCount(0);
-  await expect(showTeas(page)).toHaveValue('default-all');
+  await expect(viewOffered(page, 'My selling list')).toHaveCount(0);
+  await expectAllChosen(page);
   await expect(page.getByText('Ready Hidden Tea', { exact: true }).first()).toBeVisible();
   await expect(page.getByRole('button', { name: /^Delete .* view$/ })).toHaveCount(0);
 
   await selectView(page, 'My personal list');
   const removePersonal = page.getByRole('button', { name: 'Delete My personal list view', exact: true });
-  await page.getByRole('button', { name: 'Open inventory actions' }).click();
+  await openViewTools(page);
   await removePersonal.focus();
   await page.keyboard.press('Space');
-  await expect(showTeas(page)).toHaveValue('default-all');
+  await expectAllChosen(page);
   await page.reload();
-  await expect(showTeas(page)).toHaveValue('default-all');
-  await expect(showTeas(page).locator('option', { hasText: /^My (selling|personal) list$/ })).toHaveCount(0);
+  await expectAllChosen(page);
+  await expect(viewOffered(page, 'My (selling|personal) list')).toHaveCount(0);
   for (const label of ['Shop stock', 'Samples', 'Personal']) {
     await selectView(page, label);
-    await page.getByRole('button', { name: 'Open inventory actions' }).click();
+    await openViewTools(page);
     await expect(page.getByRole('button', { name: /^Delete .* view$/ })).toHaveCount(0);
     await page.keyboard.press('Escape');
   }

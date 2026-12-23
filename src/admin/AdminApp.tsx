@@ -122,11 +122,11 @@ const WholesaleOrderTimeline = lazyPreload(() => import('./views/WholesaleOrderT
 const CsvImportModal = lazyPreload(() => import('./components/CsvImportModal').then(m => ({ default: m.CsvImportModal })));
 
 /** Stock's Bring in, loaded the first time + is tapped and kept, since a tea's seller is picked between its two steps. */
-const BringInDoor: React.FC = () => {
+const BringInDoor: React.FC<{ onStockSheet: () => void }> = ({ onStockSheet }) => {
   const asked = useSearchParams()[0].has('bring');
   const [used, setUsed] = useState(asked);
   if (asked && !used) setUsed(true);
-  return used ? <React.Suspense fallback={null}><StockBringIn /></React.Suspense> : null;
+  return used ? <React.Suspense fallback={null}><StockBringIn onStockSheet={onStockSheet} /></React.Suspense> : null;
 };
 
 /** Reads ?tab= and ?entry= query params and passes them to TeaCompass */
@@ -551,7 +551,6 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
                       products={products}
                       isLoading={loading}
                       onDraftCreated={refetchProducts}
-                      onImportClick={() => setIsImportOpen(true)}
                       onAddClick={() => navigate('/admin/compass?tab=library&bring=1')}
                       rates={rates}
                     />
@@ -592,7 +591,6 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
                       isLoading={loading}
                       isError={productsError}
                       error={productsErrorObj}
-                      onImportClick={() => setIsImportOpen(true)}
                       onAddClick={() => navigate({ pathname: location.pathname, search: `?${withParam(new URLSearchParams(location.search), 'bring', '1')}` })}
                       onRefresh={refetchProducts}
                       onProductsChanged={reconcileProducts}
@@ -605,7 +603,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
                       externalShowOptions={inventoryOptionsOpen}
                       onOptionsToggle={setInventoryOptionsOpen}
                     />
-                    <BringInDoor />
+                    <BringInDoor onStockSheet={() => setIsImportOpen(true)} />
                   </AdminPage>
                 </ProtectedRoute>
               } />

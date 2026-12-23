@@ -1469,10 +1469,6 @@
 
 .stock-view-options { display:grid; gap:1rem; }
 
-.stock-view-select { display:block; width:100%; min-width:0; height:44px; margin-top:6px; padding:0 10px; border:1px solid var(--tea-border); border-radius:6px; background:var(--tea-surface); color:var(--tea-text); font-size: var(--fs-ui-16); }
-
-.stock-view-select:focus-visible { outline:2px solid var(--tea-gold); outline-offset:2px; }
-
 .stock-view-segments { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:6px; }
 
 .stock-view-segments button { min-height:var(--tap-min); border:1px solid var(--tea-border); border-radius:6px; background:var(--tea-surface); color:var(--tea-text-sec); font-size: var(--fs-ui-14); }
@@ -3310,7 +3306,6 @@ tr[draggable="true"]:active { cursor:grabbing; }
 .stock-path-word[aria-pressed="true"] { color:var(--tea-text); }
 .stock-path-word[aria-pressed="true"]::after { content:''; position:absolute; inset-inline:0; bottom:calc(var(--space-1) * -1.5); border-bottom:var(--border-w) solid var(--tea-gold); }
 @media (max-width:1279px) { .stock-path-words { gap:var(--space-4); } .stock-path-word { font-size:var(--fs-ui-18); } }
-.stock-rooms-rail [data-testid="stock-corpus-switch"] { margin:0 var(--space-1) var(--space-3); }
 /* Suppliers read as one box: each supplier one row about 46 tall, hairline
    between, face, name, V code, the summary to the right (Adrian, 2026-12-19,
    look A). Opening one keeps its row exactly where it was and its teas drop in
@@ -3339,8 +3334,8 @@ tr[draggable="true"]:active { cursor:grabbing; }
 .stock-rooms [data-stock-group] .stock-group-face>button>span:not(:has(img))::after { content:none; }
 .stock-rooms [data-stock-group]>.stock-group-head:hover .stock-group-face img { filter:none; }
 /* Tea | Wares: two equal halves, each word centred in its own (Adrian, 2026-12-19: "needs to be balanced"). */
-.stock-view .stock-rooms-rail [data-testid="stock-corpus-switch"] { display:grid; grid-template-columns:1fr 1fr; }
-.stock-view .stock-rooms-rail [data-testid="stock-corpus-switch"]>button { justify-content:center; text-align:center; }
+.stock-view .stock-desk-tools [data-testid="stock-corpus-switch"] { display:grid; grid-template-columns:1fr 1fr; }
+.stock-view .stock-desk-tools [data-testid="stock-corpus-switch"]>button { justify-content:center; text-align:center; }
 
 /* Stock's desktop top beside the side bar (Adrian, 2026-12-20): over the side
    bar, search with Add, Quick sale and More as icons; over the list, folder
@@ -3383,15 +3378,27 @@ tr[draggable="true"]:active { cursor:grabbing; }
    the list's own surface, so tab, filters and list read as one sheet. */
 .stock-view .stock-desk-top[data-inventory-header-row] { padding-inline:0; gap:0; }
 .stock-view .stock-list-top [data-testid="inventory-purpose-row"] { background:transparent; }
-/* The laptop filter row (Adrian, 2026-12-22): one small Show menu. */
+/* The laptop filter row under the tabs. */
 .stock-browse-bar.stock-browse-show { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-1) var(--space-6); }
-.stock-browse-show>.stock-show { display:inline-flex; align-items:center; gap:var(--space-2); }
-.stock-browse-show>.stock-show>span { position:static; font-size:var(--fs-ui-11); line-height:1; }
-/* With the search closed, the icons after it sit at the side bar's right edge. */
 .stock-desk-gap { flex:1; }
-.stock-desk-search + .stock-desk-gap { display:none; }
 .stock-desk-search input:focus, .stock-desk-search input:focus-visible { outline:none; box-shadow:none; }
 /* The phone sheet's two sides, the same raised word as the side bar's switch. */
 .phone-tea-side { display: flex; gap: calc(var(--space-1) / 2); margin-block: var(--space-3) var(--space-1); padding: calc(var(--space-1) * .75); border-radius: var(--radius-3xl); background: var(--tea-bg); }
 .phone-tea-side > button { flex: 1; height: var(--space-8); border-radius: var(--radius-3xl); color: var(--tea-text-sec); font-size: var(--fs-ui-13); }
 .phone-tea-side > button[aria-pressed='true'] { background: var(--tea-elevated); color: var(--tea-text); }
+/* The Show words under the tabs (Adrian, 2026-12-23): no drop-down, each view a word to tap. */
+.stock-show-words { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-2); }
+.stock-show-words>.stock-drafts-chip { margin-left:0; }
+.stock-show-words>.stock-drafts-chip[aria-pressed="true"] { background:var(--tea-elevated); }
+/* One bar over the whole of Stock (Adrian, 2026-12-23); the side bar's Tea or Wares sits level with the tabs under it. */
+.stock-desk-bar { display:flex; align-items:center; gap:var(--space-2); padding:var(--space-2) var(--space-4) var(--space-2) var(--space-3); border-bottom:var(--border-w) solid var(--tea-border); }
+.stock-desk-bar>.stock-desk-search { flex:0 1 calc(var(--space-12) * 7); }
+.stock-desk-bar>.stock-desk-gap { flex:1; }
+.stock-desk-bar>.stock-drafts-chip { margin:0; align-self:center; }
+.stock-desk-bar .stock-layout-pair { margin-left:0; }
+.stock-desk-top>.stock-desk-tools { align-self:stretch; align-items:flex-end; padding-top:var(--space-2); }
+.stock-view .stock-desk-tools>.stock-group-switch-rail { flex:1; margin:0; }
+/* The desk holds two bars now (Adrian, 2026-12-23), so it takes its own height. */
+.stock-view .stock-desk[data-testid=inventory-primary-row] { display:block; block-size:auto; height:auto; min-height:0; padding-inline:0; }
+/* "Tea chest" is longer than "Private" was: on a narrow laptop the tabs close up so all five fit. */
+@media (max-width:1099px) { .stock-tabs { gap:0; } .stock-tab { padding-inline:var(--space-3); } }

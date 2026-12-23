@@ -247,7 +247,8 @@ describe('list_my_tables and get_table_guests', () => {
       { attendee_id: 'g-tao', name: 'Tao', status: 'requested', party_guests: 0, came: null, asked_at: expect.any(String), no_photographs: false },
     ]);
     const raw = JSON.stringify(out);
-    for (const secret of ['Secret Lane', 'maps.test', '912', 'guest.test', 'magic-', 'First time', 'Likes it strong', 'phone', 'email', 'note', 'address']) {
+    // The phone is checked by its own digits: '912' alone also turns up in a timestamp's milliseconds.
+    for (const secret of ['Secret Lane', 'maps.test', '912 000', 'guest.test', 'magic-', 'First time', 'Likes it strong', 'phone', 'email', 'note', 'address']) {
       expect(raw).not.toContain(secret);
     }
   });

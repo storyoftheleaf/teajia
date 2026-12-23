@@ -151,13 +151,18 @@ export async function mockInventoryApi(page: Page) {
 }
 
 
-/** Opens Stock's View options sheet wherever this width keeps it: a visible
- *  button on the phone and older layouts, the ⋯ menu over the supplier list on
- *  a laptop (Adrian, 2026-12-20: search, + Add, Quick sale and ⋯ over the rail). */
+/** Opens Stock's View options sheet wherever this width keeps it: a button in
+ *  the top bar on a laptop (Adrian, 2026-12-23), the ⋯ menu on older layouts.
+ *  Stock draws its laptop top once the teas arrive, so a ⋯ seen while loading
+ *  may be gone a moment later: try the button first. */
 export async function openStockViewOptions(page: import('@playwright/test').Page): Promise<void> {
   const direct = page.getByRole('button', { name: 'View options', exact: true }).filter({ visible: true }).first();
   const more = page.getByRole('button', { name: 'Open inventory actions', exact: true }).filter({ visible: true }).first();
   await direct.or(more).first().waitFor();
-  if (!(await direct.count())) await more.click();
-  await direct.click();
+  try {
+    await direct.click({ timeout: 3000 });
+  } catch {
+    await more.click();
+    await direct.click();
+  }
 }

@@ -93,33 +93,36 @@ test('Stock reference cards resize and persist naming and photos, and continue a
   await page.screenshot({ path: test.info().outputPath('stock-phone.png') });
 
   const viewBar = page.getByTestId('inventory-purpose-row');
-  // One small Show menu (Adrian, 2026-12-22).
-  await expect(viewBar.getByRole('combobox')).toHaveCount(1);
+  // Show words, no drop-down (Adrian, 2026-12-23).
+  await expect(viewBar.getByRole('combobox')).toHaveCount(0);
   await expect(viewBar).not.toContainText('Flagged');
-  // Shop stock moved to the Show switch (Private · Shop · Published); the menu keeps the rest.
-  await viewBar.getByLabel('Show teas', { exact: true }).selectOption({ label: 'Low stock' });
-  await expect(viewBar.getByLabel('Show teas', { exact: true })).toHaveValue('default-low-stock-action');
-  await viewBar.getByLabel('Show teas', { exact: true }).selectOption({ label: 'All' });
+  const show = viewBar.getByRole('group', { name: 'Show teas', exact: true });
+  await show.getByRole('button', { name: 'Running low', exact: true }).click();
+  await expect(show.getByRole('button', { name: 'Running low', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await show.getByRole('button', { name: 'All', exact: true }).click();
   await page.getByRole('button', { name: 'View options', exact: true }).click();
   const viewSheet = page.getByRole('dialog', { name: 'View options', exact: true });
-  await viewSheet.getByLabel('Group by', { exact: true }).selectOption('type');
-  await viewSheet.getByLabel('Order by', { exact: true }).selectOption('year');
+  await viewSheet.getByRole('group', { name: 'Group by' }).getByRole('button', { name: 'Type', exact: true }).click();
+  await viewSheet.getByRole('group', { name: 'Order by' }).getByRole('button', { name: 'Year', exact: true }).click();
   await viewSheet.getByRole('button', { name: 'Descending', exact: false }).click();
   await expect(viewSheet.getByRole('button', { name: 'Descending', exact: false })).toHaveAttribute('aria-pressed', 'true');
   await page.screenshot({ path: test.info().outputPath('stock-view-options.png'), animations: 'disabled' });
-  await viewSheet.getByRole('button', { name: 'Cost', exact: true }).click();
+  await viewSheet.getByRole('group', { name: /^Prices/ }).getByRole('button', { name: 'Cost', exact: true }).click();
   await viewSheet.getByRole('button', { name: 'Close', exact: true }).click();
   await expect(row.locator('.stock-figures')).toContainText('Cost / g');
   await expect(row.getByRole('button', { name: 'Source for Cloud Oolong: Cloud Mountain', exact: true })).toBeVisible();
   await page.screenshot({ path: test.info().outputPath('stock-type-source.png') });
   await page.getByRole('button', { name: 'View options', exact: true }).click();
-  await viewSheet.getByLabel('Group by', { exact: true }).selectOption('vendor');
+  await viewSheet.getByRole('group', { name: 'Group by' }).getByRole('button', { name: 'Supplier', exact: true }).click();
   await viewSheet.getByRole('button', { name: 'Retail', exact: true }).click();
   await viewSheet.getByRole('button', { name: 'Close', exact: true }).click();
   for (const width of [320, 390, 768, 1280]) {
     await page.setViewportSize({ width, height: 844 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
-    expect((await viewBar.boundingBox())!.height).toBe(48);
+    // The Show words wrap rather than scroll on a narrow screen (CLAUDE.md: no
+    // horizontal scroll); on a laptop they keep to one line.
+    if (width >= 1280) expect((await viewBar.boundingBox())!.height).toBe(48);
+    expect(await viewBar.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
     await expect(page.locator('[data-vaul-drawer][data-state="closed"]')).toHaveCount(0);
     await page.screenshot({ path: test.info().outputPath(`stock-controls-${width}.png`), animations: 'disabled' });
   }
