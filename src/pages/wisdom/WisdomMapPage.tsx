@@ -1,8 +1,8 @@
 /**
- * /wisdom/map. The Wisdom web, in the three views Adrian picked from the pictures
- * (2026-12-23 02:42): Close ties (one thing in the middle, tap to walk outward),
- * Named ties (every tie by its name, in columns, said in words when tapped) and
- * the Whole web (everything at once, the walked path in gold).
+ * /wisdom/map. The Wisdom web as Adrian chose it (2026-12-23 10:06, the mix): the whole
+ * web as a band glowing over where you are, and below it the rings, one thing in the
+ * middle and its ties around it; a tap glides the tapped thing into the middle. The
+ * named ties stay a second view (his pick at 02:42).
  *
  * The thing in the middle (`?at=`) and the view (`?view=`) are steps; the tie
  * switches on Named ties (`?hide=`) refine. The walked trail rides in history state.
@@ -12,23 +12,24 @@ import { Helmet } from 'react-helmet-async';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { CapsTabs } from '../../components/shared/CapsTabs';
 import { useStepParam } from '../../hooks/useStepParam';
-import { mapHref, type TieKind } from '../../wisdom/web';
-import { PAGE, PageHead, SPACE, WisdomSubNav } from './wisdomShared';
-import { CloseTies, TieKey, TieSample, useBoxWidth, useWebData } from './WisdomWeb';
-import { TIE_KEY, drawNamed, drawWhole, sayTies } from './webDraw';
+import { chainOf, mapHref, type TieKind, type Web } from '../../wisdom/web';
+import { WisdomSubNav, PAGE, SPACE } from './wisdomShared';
+import { brushName } from './WisdomPlate';
+import { TieSample, useBoxWidth, useWebData } from './WisdomWeb';
+import { TIE_KEY, drawNamed, drawNight, drawRings, sayTies } from './webDraw';
+import './wisdomWeb.css';
 
 const START = 'c:china';
-type View = 'close' | 'named' | 'whole';
+type View = 'rings' | 'named';
 const VIEWS: Array<{ id: View; label: string }> = [
-  { id: 'close', label: 'Close ties' },
+  { id: 'rings', label: 'Rings' },
   { id: 'named', label: 'Named ties' },
-  { id: 'whole', label: 'Whole web' },
 ];
 
 const WisdomMapPage: React.FC = () => {
   const [at] = useStepParam('at', START);
-  const [rawView, setView] = useStepParam('view', 'close');
-  const view: View = rawView === 'named' || rawView === 'whole' ? rawView : 'close';
+  const [rawView, setView] = useStepParam('view', 'rings');
+  const view: View = rawView === 'named' ? 'named' : 'rings';
   const [params, setParams] = useSearchParams();
   const web = useWebData();
   const navigate = useNavigate();
@@ -43,14 +44,11 @@ const WisdomMapPage: React.FC = () => {
   /** The tie switches stay as set while the Named ties view is walked. */
   const namedAddress = useCallback((address: string) => (hide ? `${address}&hide=${encodeURIComponent(hide)}` : address), [hide]);
   const go = useCallback((id: string, nextView?: View) => {
-    const address = mapHref(id, nextView && nextView !== 'close' ? nextView : undefined);
+    const address = mapHref(id, nextView === 'named' ? 'named' : undefined);
     navigate(nextView === 'named' ? namedAddress(address) : address, { state: { trail } });
   }, [navigate, namedAddress, trail]);
-  const label = web.N.get(here)?.label ?? '';
-  const href = web.N.get(here)?.href;
-  const [allTeas, setAllTeas] = React.useState(false);
-  useEffect(() => setAllTeas(false), [here]);
-
+  const node = web.N.get(here);
+  const label = node?.label ?? '';
   const hidden = new Set((params.get('hide') ?? '').split(',').filter(Boolean) as TieKind[]);
   const toggle = (kind: TieKind) => {
     const next = new Set(hidden);
@@ -61,6 +59,7 @@ const WisdomMapPage: React.FC = () => {
       return out;
     }, { replace: true, state }); // history: refine
   };
+  const brush = brushName(node);
 
   return (
     <article className={PAGE}>
@@ -69,40 +68,61 @@ const WisdomMapPage: React.FC = () => {
         <meta name="description" content={`${label} and what it ties to in the Tea Wisdom Base: where it sits, what kind it is, what it is found on, what it tastes of and the teas that carry it.`} />
       </Helmet>
       <WisdomSubNav active="overview" />
-      <div className="mt-7">
-        <PageHead kind="The web" title={label} />
+      <NightBand web={web} at={here} trail={trail} onTap={id => go(id, view)} />
+      <header className="ring-head">
+        <div className="plate-kind">The web</div>
+        <h1 className="ring-title">{node?.short ?? label}{brush && <span className="ring-title-cn" lang="zh">{brush}</span>}</h1>
+        <nav aria-label="Where it sits" className="ring-path">
+          {[...chainOf(web, here)].reverse().map(id => (
+            <React.Fragment key={id}>
+              <button type="button" className="tap-target" onClick={() => go(id, view)}>{web.N.get(id)?.short}</button>
+              <span aria-hidden> · </span>
+            </React.Fragment>
+          ))}
+          <span>{node?.short}</span>
+        </nav>
+        {node?.href && <Link to={node.href} className="plate-walk-link tap-target">{here.startsWith('t:') ? 'Open the tea' : 'Open its page'}</Link>}
+      </header>
+      <div className={`${SPACE.section} flex justify-center`}>
+        <CapsTabs ariaLabel="Which view" tabs={VIEWS} active={view} onChange={id => setView(id === 'rings' ? null : id, { state: { trail } })} />
       </div>
-      <div className={SPACE.section}>
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <nav aria-label="Where you have walked" className="flex flex-wrap items-baseline gap-y-1 font-serif text-ui-15 text-tea-text-sec">
-            {trail.map((id, index) => (
-              <React.Fragment key={id}>
-                {index > 0 && <span aria-hidden className="mx-2 opacity-60">›</span>}
-                {id === here
-                  ? <span className="text-tea-text">{web.N.get(id)?.short}</span>
-                  : <button type="button" className="tap-target text-tea-gold hover:text-tea-gold-lt" onClick={() => go(id, view)}>{web.N.get(id)?.short}</button>}
-              </React.Fragment>
-            ))}
-            {href && <Link to={href} className="tap-target ml-4 font-sans text-ui-13 text-tea-gold hover:text-tea-gold-lt">{here.startsWith('t:') ? 'Open the tea' : 'Read the page'}</Link>}
-          </nav>
-          <CapsTabs ariaLabel="Which view" tabs={VIEWS} active={view} onChange={id => setView(id === 'close' ? null : id, { state: { trail } })} />
-        </div>
-
-        {view === 'named' && (
-          <NamedView hidden={hidden} toggle={toggle} selected={params.get('at') && !here.startsWith('t:') ? here : null}
-            onSelect={id => (id ? go(id, 'named') : navigate(namedAddress('/wisdom/map?view=named'), { state: { trail } }))} />
-        )}
-        {view === 'whole' && <WholeView trail={trail} onTap={id => go(id)} />}
-        {view === 'close' && (
-          <>
-            <div className="mt-3 rounded-xl border border-tea-border px-2 py-4 sm:px-4">
-              <CloseTies web={web} at={here} onTap={id => go(id)} allTeas={allTeas} onMore={() => setAllTeas(true)} minH={280} />
-            </div>
-            <TieKey className="mt-4" />
-          </>
-        )}
-      </div>
+      {view === 'named' ? (
+        <NamedView hidden={hidden} toggle={toggle} selected={params.get('at') && !here.startsWith('t:') ? here : null}
+          onSelect={id => (id ? go(id, 'named') : navigate(namedAddress('/wisdom/map?view=named'), { state: { trail } }))} />
+      ) : (
+        <Rings web={web} at={here} onTap={id => go(id)} />
+      )}
     </article>
+  );
+};
+
+/** The whole web as a band across the top, glowing around where you are. */
+const NightBand: React.FC<{ web: Web; at: string; trail: string[]; onTap: (id: string) => void }> = ({ web, at, trail, onTap }) => {
+  const [box, width] = useBoxWidth<HTMLDivElement>();
+  const svg = useRef<SVGSVGElement>(null);
+  const trailKey = trail.join('|');
+  useEffect(() => {
+    if (!svg.current || !width) return;
+    drawNight(svg.current, web, at, trailKey.split('|'), { width, height: width < 640 ? 240 : 340 }, onTap);
+  }, [web, at, trailKey, width, onTap]);
+  return (
+    <div ref={box} className="wisdom-web night-band mt-6">
+      <div className="night-caption"><span className="plate-kind">The whole web</span></div>
+      <svg ref={svg} preserveAspectRatio="xMidYMid slice" role="group" aria-label="The whole Wisdom web" />
+    </div>
+  );
+};
+
+const Rings: React.FC<{ web: Web; at: string; onTap: (id: string) => void }> = ({ web, at, onTap }) => {
+  const [box, width] = useBoxWidth<HTMLDivElement>();
+  const svg = useRef<SVGSVGElement>(null);
+  useEffect(() => {
+    if (svg.current && width) drawRings(svg.current, web, at, width, onTap);
+  }, [web, at, width, onTap]);
+  return (
+    <div ref={box} className="wisdom-web mt-2">
+      <svg ref={svg} role="group" aria-label={`${web.N.get(at)?.label ?? ''} and its ties`} />
+    </div>
   );
 };
 
@@ -136,21 +156,6 @@ const NamedView: React.FC<{
       <div ref={box} className="wisdom-web mt-3">
         <svg ref={svg} role="group" aria-label="Every tie by its name" />
       </div>
-    </div>
-  );
-};
-
-const WholeView: React.FC<{ trail: string[]; onTap: (id: string) => void }> = ({ trail, onTap }) => {
-  const web = useWebData();
-  const [box, width] = useBoxWidth<HTMLDivElement>();
-  const svg = useRef<SVGSVGElement>(null);
-  const trailKey = trail.join('|');
-  useEffect(() => {
-    if (svg.current && width) drawWhole(svg.current, web, trailKey.split('|'), width, onTap);
-  }, [web, width, trailKey, onTap]);
-  return (
-    <div ref={box} className="wisdom-web mt-3 rounded-xl border border-tea-border px-2 py-3">
-      <svg ref={svg} role="group" aria-label="The whole Wisdom web" />
     </div>
   );
 };

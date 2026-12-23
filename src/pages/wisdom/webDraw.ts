@@ -1,18 +1,19 @@
 /**
- * Drawing the Wisdom web, ported from the pictures Adrian picked (2026-12-23 02:42:
- * "Number two and the whole web is much nicer"; "Number one and the named ties are
- * pretty good too"). Three drawings into an <svg>, each sized to its box:
+ * Drawing the Wisdom web (Adrian, 2026-12-23: the plate on every page, the rings to walk,
+ * the whole web glowing at the top of the map). Three drawings into an <svg>:
  *
- *  - `drawClose`: one thing in a pill, its named ties curving out to either side
- *    (stacked under a stem on a phone). Used by the map and every page's corner.
- *  - `drawWhole`: every page, tea and shared note at once, the walked path in gold.
+ *  - `drawNight`: every page, tea and shared note at once as a wide band, lit around
+ *    where you are; a walk glides the view.
+ *  - `drawRings`: one thing in the middle, its close ties on the first ring and theirs
+ *    on the second; the thing tapped glides into the middle.
  *  - `drawNamed`: places, kinds, grades, named teas and notes in columns, every tie
  *    drawn by its name; tapping a name lights its ties and says them in words.
  *
- * Lines carry the meaning: sits in and made in are a fine line, is a kind of a double
- * line, found on a dotted line, tastes of a dashed line (wisdomWeb.css).
+ * In the named columns the lines carry the meaning: sits in and made in a fine line,
+ * is a kind of a double line, found on a dotted line, tastes of a dashed line
+ * (wisdomWeb.css).
  */
-import { KIND_WORD, noteCounts, teasUnder, type NodeKind, type TieKind, type Web } from '../../wisdom/web';
+import { noteCounts, teasUnder, type NodeKind, type TieKind, type Web } from '../../wisdom/web';
 
 /** How tall a name's tap area is in the columns. */
 const HIT_ROW = 22;
@@ -42,36 +43,6 @@ function fit(text: string, size: number, maxW: number): string {
   while (cut.length > 1 && tw(`${cut}…`, size) > maxW) cut = cut.slice(0, -1);
   return `${cut.replace(/[\s,]+$/, '')}…`;
 }
-function wrap(text: string, size: number, maxW: number, maxLines: number): string[] {
-  const words = text.split(/\s+/);
-  const lines: string[] = [];
-  let line = '';
-  for (const word of words) {
-    const next = line ? `${line} ${word}` : word;
-    if (tw(next, size) <= maxW || !line) line = next;
-    else { lines.push(line); line = word; }
-  }
-  if (line) lines.push(line);
-  if (lines.length > maxLines) {
-    const kept = lines.slice(0, maxLines);
-    kept[maxLines - 1] = fit(lines.slice(maxLines - 1).join(' '), size, maxW);
-    return kept;
-  }
-  return lines.map(each => fit(each, size, maxW));
-}
-const SHORT_CAP: Record<string, string> = { 'teas that carry it': 'teas', 'teas from here': 'teas', 'kinds of it': 'kinds', 'is a kind of': 'kind of', 'found on it': 'found on' };
-
-/** A small capitals caption cut to fit its room (the tracking adds about a seventh). */
-function fitCap(text: string, maxW: number): string {
-  const width = (value: string) => tw(value.toUpperCase(), 10.5) * 1.18;
-  if (width(text) <= maxW) return text;
-  const short = SHORT_CAP[text];
-  if (short && width(short) <= maxW) return short;
-  let cut = text;
-  while (cut.length > 1 && width(`${cut}…`) > maxW) cut = cut.slice(0, -1);
-  return `${cut.trimEnd()}…`;
-}
-
 export function listWords(items: string[]): string {
   return items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
 }
@@ -100,7 +71,7 @@ export function drawSample(svg: SVGSVGElement, kind: TieKind) {
   tiePath(svg, 'M1 5H33', kind);
 }
 
-// ─── Close ties around one thing ────────────────────────────────────────────
+// ─── The ties of one thing, by their names ─────────────────────────────────
 
 interface Group { cap: string; kind: TieKind; ids: string[]; more?: number }
 
@@ -149,107 +120,7 @@ export function groupsFor(web: Web, id: string, opts: { allTeas?: boolean; maxTe
   return groups;
 }
 
-export interface CloseOptions {
-  width: number;
-  onTap?: (id: string) => void;
-  onMore?: () => void;
-  allTeas?: boolean;
-  maxTeas?: number;
-  minH?: number;
-  /** The colour the double line's inner stroke takes, so it reads on the box behind it. */
-  ground?: string;
-}
-
-/** Draws one thing and its close ties. Returns how many ties it drew. */
-export function drawClose(svg: SVGSVGElement, web: Web, id: string, opts: CloseOptions): number {
-  clear(svg);
-  const node = web.N.get(id);
-  if (!node) return 0;
-  const W = opts.width;
-  const wide = W >= 640;
-  const FS = wide ? 15 : 13.5;
-  const LH = FS + 3;
-  const dx = wide ? Math.min(W * 0.2, 200) : 40;
-  const labW = W / 2 - dx - 14;
-  const groups = groupsFor(web, id, { allTeas: opts.allTeas, maxTeas: opts.maxTeas });
-  const sides: Group[][] = [[], []];
-  const count = [0, 0];
-  for (const group of groups) {
-    const side = count[0] <= count[1] ? 0 : 1;
-    sides[side].push(group);
-    count[side] += group.ids.length + (group.more ? 1 : 0) + 1.2;
-  }
-  interface Row { cap?: string; lane?: number; id?: string; kind?: TieKind; lines?: string[]; more?: number; y: number; h?: number }
-  const built = sides.map(side => {
-    let y = 0;
-    const rows: Row[] = [];
-    side.forEach((group, index) => {
-      const lane = 6 + (side.length - 1 - index) * 6;
-      rows.push({ cap: group.cap, y: y + 10 });
-      y += 20;
-      for (const other of group.ids) {
-        const lines = wrap(wide ? web.N.get(other)!.label : web.N.get(other)!.short, FS, labW, 2);
-        const h = lines.length * LH + 9;
-        rows.push({ lane, id: other, kind: group.kind, lines, y: y + h / 2, h });
-        y += h;
-      }
-      if (group.more) { rows.push({ lane, more: group.more, kind: group.kind, y: y + 15, h: 30 }); y += 30; }
-      y += 12;
-    });
-    return { rows, h: Math.max(0, y - 12) };
-  });
-  const centre = wrap(node.label, FS + 2, wide ? 190 : Math.min(W - 60, 230), 2);
-  const pw = Math.max(...centre.map(line => tw(line, FS + 2))) + 28;
-  const ph = centre.length * (LH + 3) + 18;
-  const stemTop = 22 + ph + 16;
-  const H = wide ? Math.max(built[0].h, built[1].h, ph + 40, opts.minH ?? 0) + 24 : stemTop + Math.max(built[0].h, built[1].h) + 10;
-  const cx = W / 2;
-  const cy = wide ? H / 2 : 22 + ph / 2;
-  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  svg.setAttribute('height', String(H));
-  if (opts.ground) svg.style.setProperty('--web-ground', opts.ground);
-  const gT = el('g', {}, svg);
-  const gN = el('g', {}, svg);
-  let ties = 0;
-  built.forEach((side, s) => {
-    const sign = s === 0 ? -1 : 1;
-    const y0 = wide ? cy - side.h / 2 : stemTop;
-    for (const row of side.rows) {
-      const y = y0 + row.y;
-      const t = Math.max(-1, Math.min(1, (y - cy) / (H / 2)));
-      const x = wide ? cx + sign * dx * Math.sqrt(1 - (t * 0.72) * (t * 0.72)) : cx + sign * dx;
-      const tx = x + sign * 11;
-      const anchor = s === 0 ? 'end' : 'start';
-      if (row.cap) { el('text', { x: tx, y: y + 4, class: 'cap-t', 'text-anchor': anchor }, gN, fitCap(row.cap, labW)); continue; }
-      if (wide) tiePath(gT, `M${cx + sign * pw / 2} ${cy}C${cx + sign * (pw / 2 + (x - cx) * sign * 0.35)} ${cy} ${x - sign * 46} ${y} ${x} ${y}`, row.kind!);
-      else { const lx = cx + sign * row.lane!; tiePath(gT, `M${lx} ${cy + ph / 2}V${y - 10}Q${lx} ${y} ${lx + sign * 10} ${y}H${x}`, row.kind!); }
-      const g = el('g', { class: 'node' }, gN);
-      const hitBox = { class: 'hit', x: s === 0 ? 0 : x - 8, y: y - row.h! / 2, width: s === 0 ? x + 8 : W - x + 8, height: row.h! };
-      const press = (hit: SVGRectElement, act: () => void) => {
-        hit.addEventListener('click', act);
-        hit.addEventListener('keydown', event => { if (event.key === 'Enter') act(); });
-      };
-      if (row.more) {
-        el('text', { x: tx, y: y + FS * 0.34, 'font-size': FS, 'text-anchor': anchor, class: 'more-t' }, g, `and ${row.more} more`);
-        el('circle', { cx: x, cy: y, r: 2.2, class: 'dot' }, g);
-        press(el('rect', { ...hitBox, role: 'link', tabindex: 0, 'aria-label': `and ${row.more} more` }, g), () => opts.onMore?.());
-        continue;
-      }
-      ties += 1;
-      el('circle', { cx: x, cy: y, r: web.N.get(row.id!)!.kind === 'tea' ? 3 : 3.8, class: 'dot' }, g);
-      let ty = y - (row.lines!.length * LH) / 2 + LH * 0.76;
-      for (const line of row.lines!) { el('text', { x: tx, y: ty, 'font-size': FS, 'text-anchor': anchor }, g, line); ty += LH; }
-      press(el('rect', { ...hitBox, role: 'link', tabindex: 0, 'aria-label': web.N.get(row.id!)!.label }, g), () => opts.onTap?.(row.id!));
-    }
-  });
-  el('text', { x: cx, y: cy - ph / 2 - 9, class: 'cap-t', 'text-anchor': 'middle' }, gN, KIND_WORD[node.kind]);
-  el('rect', { x: cx - pw / 2, y: cy - ph / 2, width: pw, height: ph, rx: 8, class: 'pill' }, gN);
-  let ty = cy - (centre.length * (LH + 3)) / 2 + (LH + 3) * 0.74;
-  for (const line of centre) { el('text', { x: cx, y: ty, 'font-size': FS + 2, 'text-anchor': 'middle' }, gN, line); ty += LH + 3; }
-  return ties;
-}
-
-// ─── The whole web ──────────────────────────────────────────────────────────
+// ─── Where everything sits in the web ──────────────────────────────────────
 
 interface Layout { ids: string[]; ix: Map<string, number>; ed: Array<[number, number]>; deg: Float64Array; u: number[]; v: number[] }
 const layouts = new WeakMap<Web, Layout>();
@@ -299,90 +170,245 @@ function layoutWeb(web: Web): Layout {
 }
 
 /** Draws every tie, the walked trail in gold. Tapping near a dot opens it. */
-export function drawWhole(svg: SVGSVGElement, web: Web, trail: string[], width: number, onTap: (id: string) => void) {
+// ─── The whole web, glowing over where you are ──────────────────────────────
+
+/** Where the band last looked, so a walk glides from there instead of jumping. */
+const lastBox = new WeakMap<SVGSVGElement, number[]>();
+const SPAN = 2000;
+
+/**
+ * The whole web as a wide band, lit around `at` and its trail (Adrian picked it as the
+ * top of the map, 2026-12-23). Teas are their photographs, types their dry leaf, places
+ * their characters; the families sit behind as large faint characters. A tap goes to `onTap`.
+ */
+export function drawNight(svg: SVGSVGElement, web: Web, at: string, trail: string[], size: { width: number; height: number }, onTap: (id: string) => void) {
   clear(svg);
   const L = layoutWeb(web);
-  const W = width;
-  const wide = W >= 640;
-  const H = wide ? 640 : Math.round(W * 1.5);
-  const px = wide ? 90 : 44;
-  const py = 26;
-  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-  svg.setAttribute('height', String(H));
-  const X = (i: number) => px + (wide ? L.u[i] : L.v[i]) * (W - 2 * px);
-  const Y = (i: number) => py + (wide ? L.v[i] : L.u[i]) * (H - 2 * py);
-  const walked = trail.filter(id => L.ix.has(id));
-  const current = walked[walked.length - 1];
-  const onTrail = new Set(walked);
-  const gE = el('g', {}, svg);
-  const gN = el('g', {}, svg);
-  const gL = el('g', {}, svg);
-  const tip = el('text', { 'font-size': 13.5, 'text-anchor': 'middle', class: 'tip-t' }, svg, '');
-  const showTip = (i: number) => {
-    const text = web.N.get(L.ids[i])!.label;
-    const half = tw(text, 13.5) / 2;
-    tip.textContent = text;
-    tip.setAttribute('x', String(Math.max(half + 2, Math.min(W - half - 2, X(i)))));
-    tip.setAttribute('y', String(Y(i) - 11));
-  };
-  for (const [a, b] of L.ed) el('path', { class: 'we', d: `M${X(a)} ${Y(a)}L${X(b)} ${Y(b)}` }, gE);
-  for (let i = 1; i < walked.length; i += 1) {
-    const a = L.ix.get(walked[i - 1])!; const b = L.ix.get(walked[i])!;
-    el('path', { class: 'we on', d: `M${X(a)} ${Y(a)}L${X(b)} ${Y(b)}` }, gE);
+  const P = (id: string) => { const i = L.ix.get(id)!; return { x: L.u[i] * SPAN * 1.6, y: L.v[i] * SPAN }; };
+  if (!L.ix.has(at)) return;
+  const near = new Set([at, ...trail]);
+  for (const group of groupsFor(web, at)) group.ids.forEach(id => near.add(id));
+  const lit = new Set(trail.filter(id => L.ix.has(id)));
+  lit.add(at);
+  const pts = [...near].filter(id => L.ix.has(id)).map(P);
+  const aspect = size.width / size.height;
+  let w = Math.max(Math.max(...pts.map(p => p.x)) - Math.min(...pts.map(p => p.x)) + 260, 900);
+  let h = Math.max(Math.max(...pts.map(p => p.y)) - Math.min(...pts.map(p => p.y)) + 200, 420);
+  if (w / h < aspect) w = h * aspect; else h = w / aspect;
+  const f = P(at);
+  const box = [f.x - w / 2, f.y - h / 2, w, h];
+  const k = w / size.width;
+  svg.style.setProperty('--k', String(k));
+  const defs = el('defs', {}, svg);
+  const glow = el('radialGradient', { id: 'web-glow' }, defs);
+  el('stop', { offset: 0, class: 'glow-in' }, glow);
+  el('stop', { offset: 1, class: 'glow-out' }, glow);
+  el('circle', { cx: f.x, cy: f.y, r: 260 * Math.max(1, k * 0.6), fill: 'url(#web-glow)' }, svg);
+  for (const [family, cn] of FAMILY_BRUSH) {
+    const teas = teasUnder(web, family).filter(id => L.ix.has(id)).map(P);
+    if (!teas.length) continue;
+    el('text', { x: teas.reduce((s, p) => s + p.x, 0) / teas.length, y: teas.reduce((s, p) => s + p.y, 0) / teas.length, class: 'night-family' }, svg, cn);
   }
-  const kindOf = (i: number) => web.N.get(L.ids[i])!.kind;
-  const placed: Array<{ x0: number; x1: number; y0: number; y1: number }> = [];
-  const dots = L.ids.map((_, i) => ({ x0: X(i) - 4, x1: X(i) + 4, y0: Y(i) - 4, y1: Y(i) + 4, i }));
-  const label = (i: number, strong: boolean) => {
-    const node = web.N.get(L.ids[i])!;
-    const fs = strong ? 14 : wide ? 12.5 : 11.5;
-    const w = tw(node.short, fs);
-    const mk = (anchor: 'start' | 'end') => { const lx = anchor === 'start' ? X(i) + 8 : X(i) - 8; return { lx, anchor, x0: anchor === 'start' ? lx : lx - w, x1: anchor === 'start' ? lx + w : lx, y0: Y(i) - fs * 0.7, y1: Y(i) + fs * 0.5 }; };
-    const hits = (box: { x0: number; x1: number; y0: number; y1: number }) => box.x0 < 2 || box.x1 > W - 2
-      || placed.some(other => !(box.x1 < other.x0 - 4 || box.x0 > other.x1 + 4 || box.y1 < other.y0 - 2 || box.y0 > other.y1 + 2))
-      || dots.some(other => other.i !== i && !(box.x1 < other.x0 || box.x0 > other.x1 || box.y1 < other.y0 || box.y0 > other.y1));
-    let box = mk('start');
-    if (hits(box)) { const alt = mk('end'); if (!hits(alt)) box = alt; else if (!strong) return; else if (box.x1 > W - 2) box = alt; }
-    placed.push(box);
-    el('text', { x: box.lx, y: Y(i) + fs * 0.34, 'font-size': fs, 'text-anchor': box.anchor, class: strong ? 'gold-t' : node.kind === 'family' ? '' : 'sub-t' }, gL, node.short);
-  };
-  L.ids.forEach((id, i) => {
+  const gE = el('g', {}, svg);
+  for (const tie of web.E) {
+    if (!L.ix.has(tie.a) || !L.ix.has(tie.b)) continue;
+    const p = P(tie.a); const q = P(tie.b);
+    const on = (lit.has(tie.a) && lit.has(tie.b)) || tie.a === at || tie.b === at;
+    const close = near.has(tie.a) && near.has(tie.b);
+    el('path', { class: `night-tie${tie.k === 'tastes' ? ' is-taste' : ''}${on ? ' on' : close ? ' near' : ''}`, d: `M${p.x} ${p.y}Q${(p.x + q.x) / 2 + (q.y - p.y) * 0.12} ${(p.y + q.y) / 2 - (q.x - p.x) * 0.12} ${q.x} ${q.y}` }, gE);
+  }
+  const gN = el('g', {}, svg);
+  let patterns = 0;
+  for (const id of L.ids) {
     const node = web.N.get(id)!;
-    const r = id === current ? 6 : node.kind === 'family' ? 5.5 : node.kind === 'type' ? 4.2 : node.kind === 'place' ? (node.parent ? 3.2 : 4.6) : node.kind === 'tea' ? 2.4 : node.kind === 'note' ? 2 : 2.8;
-    const ring = node.kind === 'family' || node.kind === 'type';
-    const dot = el('circle', { cx: X(i), cy: Y(i), r, class: `wn${ring ? ' ring' : ''}${onTrail.has(id) ? ' on' : ''}` }, gN);
-    // The keyboard walks the pages and places; teas and notes are reached through their ties.
-    if (node.kind === 'tea' || node.kind === 'note') return;
-    dot.setAttribute('tabindex', '0');
-    dot.setAttribute('role', 'link');
-    dot.setAttribute('aria-label', node.label);
-    dot.addEventListener('focus', () => showTip(i));
-    dot.addEventListener('blur', () => { tip.textContent = ''; });
-    dot.addEventListener('keydown', event => { if (event.key === 'Enter') onTap(id); });
-  });
-  walked.forEach(id => label(L.ix.get(id)!, true));
-  const weight = (i: number) => {
-    const node = web.N.get(L.ids[i])!;
-    return (node.kind === 'family' ? 100 : node.kind === 'place' && !node.parent ? 80 : node.kind === 'type' ? 40 : node.kind === 'place' ? 30 : node.kind === 'tea' ? 0 : 10) + L.deg[i];
-  };
-  L.ids.map((_, i) => i).filter(i => !onTrail.has(L.ids[i])).sort((a, b) => weight(b) - weight(a))
-    .forEach(i => { const kind = kindOf(i); if (kind === 'tea' || (kind === 'note' && !wide)) return; label(i, false); });
-  const nearest = (event: MouseEvent) => {
-    const rect = svg.getBoundingClientRect();
-    const mx = ((event.clientX - rect.left) * W) / rect.width; const my = ((event.clientY - rect.top) * H) / rect.height;
-    let best = -1; let bd = 26 * 26;
-    L.ids.forEach((_, i) => { const d = (X(i) - mx) ** 2 + (Y(i) - my) ** 2; if (d < bd) { bd = d; best = i; } });
-    return best;
-  };
-  svg.onmousemove = event => {
-    const i = nearest(event);
-    svg.style.cursor = i < 0 ? 'default' : 'pointer';
-    if (i < 0) tip.textContent = '';
-    else showTip(i);
-  };
-  svg.onmouseleave = () => { tip.textContent = ''; };
-  svg.onclick = event => { const i = nearest(event); if (i >= 0) onTap(L.ids[i]); };
+    const p = P(id);
+    const here = id === at; const close = near.has(id);
+    const g = el('g', { class: `night-node k-${node.kind}${close ? ' near' : ''}${here ? ' here' : ''}`, transform: `translate(${p.x} ${p.y})` }, gN);
+    if (node.kind === 'place') {
+      const brush = node.cn && /[\u3400-\u9fff]/.test(node.cn) ? node.cn : '';
+      const fs = (node.parent ? 22 : 34) * Math.max(1, k * 0.8);
+      if (here) el('circle', { r: fs * 1.3, class: 'night-halo' }, g);
+      if (brush) el('text', { y: fs * 0.35, 'font-size': fs, class: 'night-brush' }, g, brush);
+      else el('circle', { r: 3 * k, class: 'night-dot' }, g);
+      if (close || here) el('text', { y: fs * 0.35 + 14 * k, class: 'night-sub' }, g, node.short);
+    } else if (node.kind === 'note') {
+      el('circle', { r: 2.5 * k, class: 'night-dot' }, g);
+      if (close) el('text', { x: 6 * k, y: 3 * k, class: 'night-note' }, g, node.label);
+    } else {
+      const r = ({ family: 24, type: 16, named: 13, grade: 8, tea: 12 } as Record<string, number>)[node.kind] * (here ? 1.5 : 1) * Math.max(1, k * 0.7);
+      if (here) el('circle', { r: r + 14 * k, class: 'night-halo' }, g);
+      let fill = '';
+      if (node.photo) {
+        fill = photoFill(defs, `night-p${patterns += 1}`, node.photo);
+      }
+      el('circle', { r, class: 'night-disc', ...(fill ? { fill } : {}) }, g);
+      if (here || node.kind === 'family' || (close && node.kind !== 'tea')) el('text', { y: r + 14 * k, class: 'night-label' }, g, node.short);
+    }
+    if (node.kind === 'tea' && !close) continue;
+    g.setAttribute('tabindex', close || node.kind !== 'tea' ? '0' : '-1');
+    g.setAttribute('role', 'link');
+    g.setAttribute('aria-label', node.label);
+    g.addEventListener('click', () => onTap(id));
+    g.addEventListener('keydown', event => { if ((event as KeyboardEvent).key === 'Enter') onTap(id); });
+  }
+  glide(svg, box);
 }
+
+const FAMILY_BRUSH: Array<[string, string]> = [['puer', '普洱'], ['oolong', '烏龍'], ['red', '紅茶'], ['dark', '黑茶'], ['white', '白茶'], ['green', '綠茶']];
+
+/** Moves the band's view to `to` over most of a second, from wherever it last was. */
+function glide(svg: SVGSVGElement, to: number[]) {
+  const from = lastBox.get(svg);
+  lastBox.set(svg, to);
+  const reduce = typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  if (!from || reduce) { svg.setAttribute('viewBox', to.join(' ')); return; }
+  const start = performance.now(); const D = 900;
+  const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+  const step = (now: number) => {
+    const t = Math.min(1, (now - start) / D); const e = ease(t);
+    if (lastBox.get(svg) !== to) return;
+    svg.setAttribute('viewBox', from.map((v, i) => v + (to[i] - v) * e).join(' '));
+    if (t < 1) requestAnimationFrame(step);
+  };
+  svg.setAttribute('viewBox', from.join(' '));
+  requestAnimationFrame(step);
+}
+
+// ─── The rings: one thing in the middle, its ties around it ─────────────────
+
+/** Where each thing last stood in the rings, so the one tapped glides to the middle. */
+const lastSpot = new WeakMap<SVGSVGElement, Map<string, { x: number; y: number }>>();
+
+/**
+ * One thing in the middle of rings like an old tree's, its close ties on the first ring
+ * and theirs on the second (Adrian, 2026-12-23). A tap walks: the tapped thing glides
+ * into the middle, its threads draw in gold and the rest settle around it.
+ */
+/** The whole of a disc's bounding box, in the pattern's own units. */
+const WHOLE = { width: 1, ['height']: 1 } as const;
+
+/** A photo cut to fill a disc: returns the fill to give the circle. */
+function photoFill(defs: SVGDefsElement, id: string, href: string): string {
+  const pattern = el('pattern', { id, ...WHOLE, patternContentUnits: 'objectBoundingBox' }, defs);
+  el('image', { href, ...WHOLE, preserveAspectRatio: 'xMidYMid slice' }, pattern);
+  return `url(#${id})`;
+}
+
+/** A long name split near its middle word break, so a phone ring keeps its labels apart. */
+function twoLines(label: string, max: number): string[] {
+  if (label.length <= max || !label.includes(' ')) return [label];
+  const words = label.split(' ');
+  let best = 1; let gap = Infinity;
+  for (let i = 1; i < words.length; i += 1) {
+    const diff = Math.abs(words.slice(0, i).join(' ').length - words.slice(i).join(' ').length);
+    if (diff < gap) { gap = diff; best = i; }
+  }
+  return [words.slice(0, best).join(' '), words.slice(best).join(' ')];
+}
+
+export function drawRings(svg: SVGSVGElement, web: Web, at: string, width: number, onTap: (id: string) => void) {
+  const before = lastSpot.get(svg) ?? new Map<string, { x: number; y: number }>();
+  clear(svg);
+  const node = web.N.get(at);
+  if (!node) return;
+  const phone = width < 640;
+  const S = phone ? 0.82 : 1;
+  const R1 = (phone ? 168 : 200); const R2 = 330;
+  const first: Array<{ id: string; cap: string }> = [];
+  for (const group of groupsFor(web, at, { maxTeas: 6, maxNotes: 3 })) for (const id of group.ids.slice(0, 7)) first.push({ id, cap: group.cap });
+  const ring1 = first.slice(0, phone ? 8 : 16);
+  const seen = new Set([at, ...ring1.map(item => item.id)]);
+  const ring2 = ring1.map(({ id }) => {
+    const kids: string[] = [];
+    if (phone) return kids;
+    for (const group of groupsFor(web, id, { maxTeas: 3, maxNotes: 0 })) for (const other of group.ids) {
+      if (kids.length < 3 && !seen.has(other) && web.N.get(other)?.kind !== 'note') { kids.push(other); seen.add(other); }
+    }
+    return kids;
+  });
+  const V = phone ? R1 + 78 : R2 + 170;
+  const VH = phone ? V : V * 0.86;
+  svg.setAttribute('viewBox', `${-V} ${-VH} ${V * 2} ${VH * 2}`);
+  svg.setAttribute('height', String(Math.round((width * VH) / V)));
+  const defs = el('defs', {}, svg);
+  let patterns = 0;
+  const fillOf = (id: string) => {
+    const photo = web.N.get(id)?.photo;
+    if (!photo) return '';
+    return photoFill(defs, `ring-p${patterns += 1}`, photo);
+  };
+  const gR = el('g', { 'aria-hidden': 'true' }, svg);
+  for (let i = 0; i < 26; i += 1) {
+    const rr = (40 + i * 15) * S;
+    const points = Array.from({ length: 49 }, (_, j) => { const a = (j / 48) * Math.PI * 2; const d = rr + Math.sin(a * 3 + i) * 2 * S + Math.sin(a * 7 + i * 2) * 1.2 * S; return `${(Math.cos(a) * d).toFixed(1)},${(Math.sin(a) * d).toFixed(1)}`; }).join(' ');
+    el('polygon', { class: `ring-line${i % 5 === 0 ? ' is-dark' : ''}`, points }, gR);
+  }
+  const gT = el('g', {}, svg);
+  const gN = el('g', {}, svg);
+  const spots = new Map<string, { x: number; y: number }>([[at, { x: 0, y: 0 }]]);
+  let order = 0;
+  const place = (id: string, r: number, x: number, y: number, label: string, cap: string, side: number, ring: number) => {
+    const other = web.N.get(id)!;
+    const radius = other.kind === 'note' ? r * 0.45 : r;
+    const from = before.get(id) ?? { x: 0, y: 0 };
+    spots.set(id, { x, y });
+    const g = el('g', { class: `ring-node k-${other.kind}`, tabindex: 0, role: 'link', 'aria-label': other.label }, gN);
+    g.style.transform = `translate(${from.x}px, ${from.y}px) scale(0.3)`;
+    g.style.opacity = '0';
+    g.style.transitionDelay = `${(ring === 1 ? 120 : 380) + (order += 1) * 28}ms`;
+    g.dataset.to = `translate(${x}px, ${y}px) scale(1)`;
+    const fill = other.kind === 'note' ? '' : fillOf(id);
+    el('circle', { r: radius, class: 'ring-disc', ...(fill ? { fill } : {}) }, g);
+    const brush = other.cn && /[\u3400-\u9fff]/.test(other.cn) ? other.cn.replace(/^[0-9年代\s]+/, '').slice(0, 2) : '';
+    if (!fill && other.kind !== 'note') el('text', { y: radius * 0.28, 'font-size': radius * 0.8, class: 'ring-brush' }, g, brush || other.short.slice(0, 1));
+    const anchor = side < 0 ? 'end' : side > 0 ? 'start' : 'middle';
+    const lx = side ? side * (radius + 8) : 0; const ly = side ? 4 : radius + 16;
+    if (cap) el('text', { x: lx, y: side ? ly - 13 : -radius - 8, 'text-anchor': anchor, class: 'ring-cap' }, g, cap);
+    if (label) {
+      const text = el('text', { x: lx, y: ly, 'text-anchor': anchor, class: 'ring-label' }, g);
+      twoLines(label, phone ? 11 : 99).forEach((line, n) => el('tspan', { x: lx, dy: n ? '1.1em' : 0 }, text, line));
+    }
+    const walk = () => { g.classList.add('is-tapped'); onTap(id); };
+    g.addEventListener('click', walk);
+    g.addEventListener('keydown', event => { if ((event as KeyboardEvent).key === 'Enter') walk(); });
+  };
+  const step = (2 * Math.PI) / Math.max(ring1.length, 1);
+  const sideOf = (a: number) => (Math.abs(Math.cos(a)) < 0.3 ? 0 : Math.cos(a) > 0 ? 1 : -1);
+  ring1.forEach(({ id, cap }, i) => {
+    const a = -Math.PI / 2 + i * step;
+    const x = Math.cos(a) * R1; const y = Math.sin(a) * R1;
+    const tie = el('path', { class: 'ring-tie is-first', pathLength: 1, d: `M0 0Q${Math.cos(a - 0.25) * R1 * 0.55} ${Math.sin(a - 0.25) * R1 * 0.55} ${x} ${y}` }, gT);
+    tie.style.animationDelay = `${200 + i * 40}ms`;
+    const firstOfGroup = i === 0 || ring1[i - 1].cap !== cap;
+    place(id, (web.N.get(id)!.kind === 'tea' ? 22 : 26) * S, x, y, web.N.get(id)!.short, firstOfGroup && !phone ? cap : '', phone ? 0 : sideOf(a), 1);
+    ring2[i].forEach((other, j) => {
+      const b = a + (j - (ring2[i].length - 1) / 2) * (step / 3.2);
+      const x2 = Math.cos(b) * R2; const y2 = Math.sin(b) * R2;
+      const line = el('path', { class: 'ring-tie', pathLength: 1, d: `M${x} ${y}L${x2} ${y2}` }, gT);
+      line.style.animationDelay = `${500 + i * 40}ms`;
+      place(other, 14 * S, x2, y2, phone ? '' : web.N.get(other)!.short, '', sideOf(b), 2);
+    });
+  });
+  const centre = el('g', { class: 'ring-centre' }, svg);
+  const from = before.get(at);
+  centre.style.transform = from ? `translate(${from.x}px, ${from.y}px) scale(0.35)` : 'scale(0.8)';
+  centre.style.opacity = from ? '1' : '0';
+  centre.dataset.to = 'translate(0px, 0px) scale(1)';
+  const CR = 72 * S;
+  const fill = fillOf(at);
+  el('circle', { r: CR, class: 'ring-disc is-centre', ...(fill ? { fill } : {}) }, centre);
+  if (!fill) {
+    const brush = node.cn && /[\u3400-\u9fff]/.test(node.cn) ? node.cn.replace(/^[0-9年代\s]+/, '') : '';
+    el('text', { y: 16 * S, 'font-size': ([...brush].length > 2 ? 34 : 50) * S, class: 'ring-brush is-centre' }, centre, brush || node.short.slice(0, 1));
+  }
+  el('circle', { r: CR + 7, class: 'ring-shine', pathLength: 1 }, centre);
+  lastSpot.set(svg, spots);
+  // Two frames later everything moves to where it belongs, so the change is seen.
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    svg.querySelectorAll<SVGGElement>('[data-to]').forEach(g => { g.style.transform = g.dataset.to!; g.style.opacity = '1'; });
+  }));
+}
+
 
 // ─── Named ties: every tie by its name, in columns ─────────────────────────
 

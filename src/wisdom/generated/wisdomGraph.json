@@ -18,6 +18,7 @@
       "id": "7572",
       "label": "\"7572\"",
       "kind": "leaf_grade",
+      "cn": "\"\"",
       "parent": "shou",
       "kindOf": "shou"
     },
@@ -25,18 +26,21 @@
       "id": "alishan",
       "label": "Alishan",
       "kind": "tea_area",
+      "cn": "阿里山",
       "parent": "taiwan"
     },
     {
       "id": "anhua",
       "label": "Anhua",
       "kind": "major_region",
+      "cn": "安化",
       "country": "china"
     },
     {
       "id": "anhua-dark",
       "label": "Anhua dark tea",
       "kind": "tea_type",
+      "cn": "安化黑茶",
       "parent": "dark",
       "madeIn": [
         "anhua"
@@ -46,48 +50,56 @@
       "id": "anhui",
       "label": "Anhui",
       "kind": "major_region",
+      "cn": "安徽",
       "country": "china"
     },
     {
       "id": "anxi",
       "label": "Anxi",
       "kind": "major_region",
+      "cn": "安溪",
       "parent": "fujian"
     },
     {
       "id": "banzhang",
       "label": "Banzhang",
       "kind": "tea_area",
+      "cn": "班章",
       "parent": "menghai-county"
     },
     {
       "id": "beipu",
       "label": "Beipu",
       "kind": "tea_area",
+      "cn": "北埔",
       "parent": "hsinchu"
     },
     {
       "id": "bingdao",
       "label": "Bingdao",
       "kind": "tea_area",
+      "cn": "冰岛",
       "parent": "lincang"
     },
     {
       "id": "bulang-mountain",
       "label": "Bulang Mountain",
       "kind": "tea_area",
+      "cn": "布朗山",
       "parent": "menghai-county"
     },
     {
       "id": "cangwu",
       "label": "Cangwu",
       "kind": "major_region",
+      "cn": "苍梧",
       "parent": "guangxi"
     },
     {
       "id": "cha-wang-shu",
       "label": "Tea King Tree",
       "kind": "leaf_grade",
+      "cn": "茶王树",
       "open": "any",
       "foundOn": [
         "red"
@@ -97,18 +109,21 @@
       "id": "da-xue-shan",
       "label": "Da Xue Shan",
       "kind": "tea_area",
+      "cn": "大雪山",
       "parent": "yunnan"
     },
     {
       "id": "dali",
       "label": "Dali",
       "kind": "major_region",
+      "cn": "大理",
       "parent": "yunnan"
     },
     {
       "id": "dancong",
       "label": "Phoenix Dancong",
       "kind": "tea_type",
+      "cn": "凤凰单丛",
       "parent": "oolong",
       "madeIn": [
         "phoenix-mountain"
@@ -117,12 +132,14 @@
     {
       "id": "dark",
       "label": "Dark tea (hei cha)",
-      "kind": "tea_family"
+      "kind": "tea_family",
+      "cn": "黑茶"
     },
     {
       "id": "dian-hong",
       "label": "Dian Hong (Yunnan red)",
       "kind": "tea_type",
+      "cn": "滇红",
       "parent": "red",
       "madeIn": [
         "lincang"
@@ -132,18 +149,21 @@
       "id": "fuding",
       "label": "Fuding",
       "kind": "major_region",
+      "cn": "福鼎",
       "parent": "fujian"
     },
     {
       "id": "fujian",
       "label": "Fujian",
       "kind": "major_region",
+      "cn": "福建",
       "country": "china"
     },
     {
       "id": "fujian-white",
       "label": "Fujian white",
       "kind": "tea_type",
+      "cn": "福建白茶",
       "parent": "white",
       "madeIn": [
         "fuding",
@@ -154,12 +174,14 @@
       "id": "gaba",
       "label": "GABA oolong",
       "kind": "tea_type",
+      "cn": "佳葉龍茶",
       "parent": "oolong"
     },
     {
       "id": "gong-ting",
       "label": "Gong Ting",
       "kind": "leaf_grade",
+      "cn": "宫廷",
       "parent": "shou",
       "kindOf": "shou"
     },
@@ -167,6 +189,7 @@
       "id": "gongjian",
       "label": "Gongjian",
       "kind": "leaf_grade",
+      "cn": "贡尖",
       "open": "any",
       "foundOn": [
         "liu-an"
@@ -176,29 +199,34 @@
       "id": "greater-yiwu",
       "label": "Greater Yiwu",
       "kind": "tea_area",
+      "cn": "易武",
       "parent": "yunnan"
     },
     {
       "id": "green",
       "label": "Green tea (lü cha)",
-      "kind": "tea_family"
+      "kind": "tea_family",
+      "cn": "绿茶"
     },
     {
       "id": "guangdong",
       "label": "Guangdong",
       "kind": "major_region",
+      "cn": "广东",
       "country": "china"
     },
     {
       "id": "guangxi",
       "label": "Guangxi",
       "kind": "major_region",
+      "cn": "广西",
       "country": "china"
     },
     {
       "id": "gushu",
       "label": "Gushu",
       "kind": "leaf_grade",
+      "cn": "古树",
       "open": "any",
       "foundOn": [
         "dancong",
@@ -213,24 +241,28 @@
       "id": "hsinchu",
       "label": "Hsinchu",
       "kind": "major_region",
+      "cn": "新竹",
       "parent": "taiwan"
     },
     {
       "id": "jingmai",
       "label": "Jingmai",
       "kind": "tea_area",
+      "cn": "景迈山",
       "parent": "yunnan"
     },
     {
       "id": "kunlu-mountain",
       "label": "Kunlu Mountain",
       "kind": "tea_area",
+      "cn": "困鹿山",
       "parent": "yunnan"
     },
     {
       "id": "lapsang",
       "label": "Lapsang Souchong (Zhengshan Xiaozhong)",
       "kind": "tea_type",
+      "cn": "正山小种",
       "parent": "red",
       "madeIn": [
         "wuyi-mountains"
@@ -240,18 +272,21 @@
       "id": "li-shan",
       "label": "Li Shan",
       "kind": "tea_area",
+      "cn": "梨山",
       "parent": "taiwan"
     },
     {
       "id": "lincang",
       "label": "Lincang",
       "kind": "major_region",
+      "cn": "临沧",
       "parent": "yunnan"
     },
     {
       "id": "liu-an",
       "label": "Liu An",
       "kind": "tea_type",
+      "cn": "六安篓茶",
       "parent": "dark",
       "madeIn": [
         "qimen"
@@ -261,6 +296,7 @@
       "id": "liu-bao",
       "label": "Liu Bao",
       "kind": "tea_type",
+      "cn": "六堡茶",
       "parent": "dark",
       "madeIn": [
         "cangwu"
@@ -270,48 +306,56 @@
       "id": "lugu",
       "label": "Lugu",
       "kind": "tea_area",
+      "cn": "鹿谷",
       "parent": "nantou"
     },
     {
       "id": "mahei",
       "label": "Mahei",
       "kind": "tea_area",
+      "cn": "麻黑",
       "parent": "greater-yiwu"
     },
     {
       "id": "mahei-gushu-red",
       "label": "Mahei Gushu Red",
       "kind": "named_tea",
+      "cn": "麻黑古树红茶",
       "kindOf": "red"
     },
     {
       "id": "malaysian-returned-liu-bao",
       "label": "Malaysian Returned Liu Bao",
       "kind": "named_tea",
+      "cn": "马来回流六堡茶",
       "kindOf": "liu-bao"
     },
     {
       "id": "menghai-county",
       "label": "Menghai County",
       "kind": "tea_area",
+      "cn": "勐海县",
       "parent": "yunnan"
     },
     {
       "id": "mother-tree",
       "label": "Mother tree",
       "kind": "leaf_grade",
+      "cn": "母树",
       "open": "any"
     },
     {
       "id": "muzha",
       "label": "Muzha",
       "kind": "tea_area",
+      "cn": "木柵",
       "parent": "taiwan"
     },
     {
       "id": "nanqiao-ruigong-brick",
       "label": "Nanqiao Ruigong Brick",
       "kind": "named_tea",
+      "cn": "南峤瑞贡金砖",
       "parent": "shou",
       "kindOf": "shou"
     },
@@ -319,6 +363,7 @@
       "id": "nantou",
       "label": "Nantou",
       "kind": "major_region",
+      "cn": "南投",
       "parent": "taiwan"
     },
     {
@@ -330,18 +375,21 @@
     {
       "id": "oolong",
       "label": "Oolong (wulong)",
-      "kind": "tea_family"
+      "kind": "tea_family",
+      "cn": "乌龙茶"
     },
     {
       "id": "phoenix-mountain",
       "label": "Phoenix Mountain",
       "kind": "major_region",
+      "cn": "凤凰山",
       "parent": "guangdong"
     },
     {
       "id": "pre-qingming",
       "label": "Pre-Qingming",
       "kind": "leaf_grade",
+      "cn": "明前",
       "open": "any",
       "foundOn": [
         "shou"
@@ -350,35 +398,41 @@
     {
       "id": "puer",
       "label": "Pu’er",
-      "kind": "tea_family"
+      "kind": "tea_family",
+      "cn": "普洱茶"
     },
     {
       "id": "qimen",
       "label": "Qimen",
       "kind": "major_region",
+      "cn": "祁门",
       "parent": "anhui"
     },
     {
       "id": "red",
       "label": "Red tea (hong cha)",
-      "kind": "tea_family"
+      "kind": "tea_family",
+      "cn": "红茶"
     },
     {
       "id": "san-he-liu-bao",
       "label": "San He Liu Bao",
       "kind": "named_tea",
+      "cn": "三鹤六堡茶",
       "kindOf": "liu-bao"
     },
     {
       "id": "shai-hong",
       "label": "Shai Hong (sun-dried red)",
       "kind": "tea_type",
+      "cn": "晒红",
       "parent": "red"
     },
     {
       "id": "shen-xiang",
       "label": "Ginseng aroma",
       "kind": "leaf_grade",
+      "cn": "参香",
       "open": "any",
       "foundOn": [
         "sheng",
@@ -389,18 +443,21 @@
       "id": "sheng",
       "label": "Sheng Pu’er",
       "kind": "tea_type",
+      "cn": "生普洱",
       "parent": "puer"
     },
     {
       "id": "shou",
       "label": "Shou (ripe pu’er)",
       "kind": "tea_type",
+      "cn": "熟普洱",
       "parent": "puer"
     },
     {
       "id": "sichuan-dark",
       "label": "Sichuan border tea",
       "kind": "tea_type",
+      "cn": "南路边茶",
       "parent": "dark",
       "madeIn": [
         "ya-an"
@@ -410,12 +467,14 @@
       "id": "single-bush",
       "label": "Single bush",
       "kind": "leaf_grade",
+      "cn": "单株",
       "open": "any"
     },
     {
       "id": "sticky-rice",
       "label": "Sticky rice",
       "kind": "leaf_grade",
+      "cn": "糯米香",
       "open": "any",
       "foundOn": [
         "shou"
@@ -425,24 +484,28 @@
       "id": "suan-gan-cha",
       "label": "Suan Gan Cha",
       "kind": "leaf_grade",
+      "cn": "酸柑茶",
       "open": "own"
     },
     {
       "id": "tai-di-cha",
       "label": "Garden bushes",
       "kind": "leaf_grade",
+      "cn": "台地茶",
       "open": "any"
     },
     {
       "id": "taiwan",
       "label": "Taiwan",
       "kind": "major_region",
+      "cn": "台湾",
       "country": "taiwan"
     },
     {
       "id": "taiwan-oolong",
       "label": "Taiwan oolong",
       "kind": "tea_type",
+      "cn": "台灣烏龍茶",
       "parent": "oolong",
       "madeIn": [
         "taiwan"
@@ -452,12 +515,14 @@
       "id": "tea-heads",
       "label": "Tea heads",
       "kind": "tea_type",
+      "cn": "老茶头",
       "parent": "puer"
     },
     {
       "id": "tender-bud",
       "label": "Tender bud",
       "kind": "leaf_grade",
+      "cn": "嫩芽",
       "open": "any",
       "foundOn": [
         "shou"
@@ -467,6 +532,7 @@
       "id": "three-cranes",
       "label": "Three Cranes",
       "kind": "leaf_grade",
+      "cn": "三鹤",
       "parent": "liu-bao",
       "kindOf": "liu-bao"
     },
@@ -474,6 +540,7 @@
       "id": "tieguanyin",
       "label": "Tieguanyin",
       "kind": "tea_type",
+      "cn": "铁观音",
       "parent": "oolong",
       "madeIn": [
         "anxi"
@@ -482,12 +549,14 @@
     {
       "id": "white",
       "label": "White tea (bai cha)",
-      "kind": "tea_family"
+      "kind": "tea_family",
+      "cn": "白茶"
     },
     {
       "id": "wild",
       "label": "Wild",
       "kind": "leaf_grade",
+      "cn": "野生",
       "open": "any",
       "foundOn": [
         "dark",
@@ -503,24 +572,29 @@
       "id": "wuliang-mountain",
       "label": "Wuliang Mountain",
       "kind": "tea_area",
+      "cn": "无量山",
       "parent": "yunnan"
     },
     {
       "id": "wuyi-mountains",
       "label": "Wuyi Mountains",
       "kind": "major_region",
+      "cn": "武夷山",
+      "photo": "/photos/wisdom/wuyi-mountains.webp",
       "parent": "fujian"
     },
     {
       "id": "wuzhou",
       "label": "Wuzhou",
       "kind": "major_region",
+      "cn": "梧州",
       "parent": "guangxi"
     },
     {
       "id": "y562",
       "label": "Y562",
       "kind": "named_tea",
+      "cn": "中茶吉幸Y562",
       "parent": "shou",
       "kindOf": "shou"
     },
@@ -528,18 +602,21 @@
       "id": "ya-an",
       "label": "Ya'an",
       "kind": "major_region",
+      "cn": "雅安",
       "country": "china"
     },
     {
       "id": "ya-bao",
       "label": "Ya Bao",
       "kind": "leaf_grade",
+      "cn": "芽苞",
       "open": "own"
     },
     {
       "id": "yancha",
       "label": "Wuyi rock tea (yancha)",
       "kind": "tea_type",
+      "cn": "武夷岩茶",
       "parent": "oolong",
       "madeIn": [
         "wuyi-mountains"
@@ -549,6 +626,7 @@
       "id": "yellow-label",
       "label": "Yellow Label",
       "kind": "leaf_grade",
+      "cn": "黄标",
       "parent": "shou",
       "kindOf": "shou"
     },
@@ -556,30 +634,35 @@
       "id": "yuchi",
       "label": "Yuchi",
       "kind": "tea_area",
+      "cn": "魚池",
       "parent": "nantou"
     },
     {
       "id": "yunnan",
       "label": "Yunnan Pu’er Regions",
       "kind": "major_region",
+      "cn": "云南",
       "country": "china"
     },
     {
       "id": "yunnan-white",
       "label": "Yunnan white",
       "kind": "tea_type",
+      "cn": "云南白茶",
       "parent": "white"
     },
     {
       "id": "zhenghe",
       "label": "Zhenghe",
       "kind": "major_region",
+      "cn": "政和",
       "parent": "fujian"
     },
     {
       "id": "zhong-cha-pai",
       "label": "Zhong Cha Pai",
       "kind": "leaf_grade",
+      "cn": "中茶牌",
       "parent": "shou",
       "open": "any",
       "foundOn": [

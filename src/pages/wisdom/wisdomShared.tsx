@@ -16,6 +16,7 @@
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { WisdomPlate } from './WisdomPlate';
 import { Helmet } from 'react-helmet-async';
 import { ChevronDown, Search } from 'lucide-react';
 import {
@@ -134,7 +135,21 @@ export const PageHead: React.FC<{
   /** Alternative spellings. Metadata, not a deck. */
   aka?: string;
   rungFor?: string;
-}> = ({ kind, title, chineseName, note, aka }) => (
+  /** Its place in the Wisdom web. Given, the head is the plate (WisdomPlate.tsx). */
+  at?: string;
+}> = ({ kind, title, chineseName, note, aka, at }) => {
+  const plain = <PlainHead kind={kind} title={title} chineseName={chineseName} note={note} aka={aka} />;
+  if (!at) return plain;
+  return (
+    <>
+      <WisdomPlate at={at} kind={kind === 'Holding' ? 'Reference section' : kind} title={title} chineseName={chineseName} fallback={plain} />
+      {aka && <p className={`${CELL_CLASS} text-tea-text-dim mt-3 min-w-0 break-words`}>{aka}</p>}
+      {note && <p className={`${FACT} ${MEASURE} ${AXIS_INDENT} mt-4 min-w-0 break-words`}>{note}</p>}
+    </>
+  );
+};
+
+const PlainHead: React.FC<{ kind: string; title: string; chineseName?: string; note?: string; aka?: string }> = ({ kind, title, chineseName, note, aka }) => (
   <header>
     <div className="flex items-baseline gap-2.5">
       <span className={`${LABEL} whitespace-nowrap`}>

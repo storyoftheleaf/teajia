@@ -832,6 +832,7 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "武夷山",
     "parentId": "fujian",
+    "photo": "/photos/wisdom/wuyi-mountains.webp",
     "sourceIds": [],
     "sections": [
       {
