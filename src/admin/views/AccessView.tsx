@@ -468,8 +468,9 @@ export const AccessView: React.FC = () => {
       <PageTop
         room
         className="!mb-8"
+        label="Members & access"
         title={activeAccount?.name || 'Access'}
-        line={members ? sentenceForCount(totalCount, fullAccessCount) : 'Members & access'}
+        line={members ? sentenceForCount(totalCount, fullAccessCount) : undefined}
       />
 
       {error && (

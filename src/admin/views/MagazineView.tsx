@@ -200,7 +200,7 @@ function MagazineForScope({ scope }: { scope: ReturnType<typeof usePrivateQueryS
           </div>}
           tabs={<CapsTabs
             ariaLabel="Articles"
-            tabs={TABS.map(t => ({ ...t, count: t.id === 'all' ? undefined : articles.filter(a => a.status === t.id).length }))}
+            tabs={TABS.map(t => ({ ...t, count: t.id === 'all' ? undefined : articles.filter(a => a.status === t.id).length || undefined }))}
             active={tab}
             onChange={setTab}
           />}

@@ -17,7 +17,7 @@ export const ReadShelves: React.FC<{ here: ReadShelfId }> = ({ here }) => {
     <nav
       aria-label="Read's shelves"
       data-testid="read-shelves"
-      className="flex items-center gap-x-4 sm:gap-x-6"
+      className="flex flex-wrap items-center justify-end gap-x-4 sm:gap-x-6"
     >
       {READ_SHELVES.map(shelf => {
         const active = shelf.id === here;

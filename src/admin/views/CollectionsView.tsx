@@ -125,7 +125,12 @@ export const CollectionsView: React.FC = () => {
               { id: 'inbound' as const, label: 'Inbound', count: unreadCount > 0 ? <>{inbound.length} <span className="text-tea-gold">{unreadCount} new</span></> : inbound.length || undefined },
             ]}
             active={mode === 'inbound' ? 'inbound' : tab}
-            onChange={id => id === 'inbound' ? stepMode('inbound', { only: true }) : stepTab(id === 'all' ? null : id, { only: true })}
+            onChange={id => {
+              if (id === 'inbound') stepMode('inbound', { only: true });
+              // From Inbound the address holds no tab, so All has to step the list back, not the tab.
+              else if (id === 'all' && mode === 'inbound') stepMode(null, { only: true });
+              else stepTab(id === 'all' ? null : id, { only: true });
+            }}
           />}
         />
       </div>

@@ -28,7 +28,8 @@ export const PageTop: React.FC<PageTopProps> = ({ title, back, label, line, asid
   <header className={`page-top ${room ? 'page-top--room' : ''} ${className}`}>
     <div className="page-top__lead" data-empty={!back && !label ? '' : undefined}>
       {back && <PageBack {...(back === true ? {} : back)} />}
-      {label && <p className="label-caps m-0">{label}</p>}
+      {/* A div, not a paragraph: a loading outline sets a shimmer bar here. */}
+      {label && <div className="label-caps">{label}</div>}
     </div>
     <div className="page-top__title">
       <div className="page-top__words">
