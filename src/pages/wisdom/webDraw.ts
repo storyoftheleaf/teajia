@@ -13,7 +13,7 @@
  * is a kind of a double line, found on a dotted line, tastes of a dashed line
  * (wisdomWeb.css).
  */
-import { noteCounts, teasUnder, type NodeKind, type TieKind, type Web } from '../../wisdom/web';
+import { brushName, noteCounts, teasUnder, type NodeKind, type TieKind, type Web } from '../../wisdom/web';
 
 /** How tall a name's tap area is in the columns. */
 const HIT_ROW = 22;
@@ -169,7 +169,6 @@ function layoutWeb(web: Web): Layout {
   return layout;
 }
 
-/** Draws every tie, the walked trail in gold. Tapping near a dot opens it. */
 // ─── The whole web, glowing over where you are ──────────────────────────────
 
 /** Where the band last looked, so a walk glides from there instead of jumping. */
@@ -225,7 +224,7 @@ export function drawNight(svg: SVGSVGElement, web: Web, at: string, trail: strin
     const here = id === at; const close = near.has(id);
     const g = el('g', { class: `night-node k-${node.kind}${close ? ' near' : ''}${here ? ' here' : ''}`, transform: `translate(${p.x} ${p.y})` }, gN);
     if (node.kind === 'place') {
-      const brush = node.cn && /[\u3400-\u9fff]/.test(node.cn) ? node.cn : '';
+      const brush = brushName(node);
       const fs = (node.parent ? 22 : 34) * Math.max(1, k * 0.8);
       if (here) el('circle', { r: fs * 1.3, class: 'night-halo' }, g);
       if (brush) el('text', { y: fs * 0.35, 'font-size': fs, class: 'night-brush' }, g, brush);
@@ -279,11 +278,6 @@ function glide(svg: SVGSVGElement, to: number[]) {
 /** Where each thing last stood in the rings, so the one tapped glides to the middle. */
 const lastSpot = new WeakMap<SVGSVGElement, Map<string, { x: number; y: number }>>();
 
-/**
- * One thing in the middle of rings like an old tree's, its close ties on the first ring
- * and theirs on the second (Adrian, 2026-12-23). A tap walks: the tapped thing glides
- * into the middle, its threads draw in gold and the rest settle around it.
- */
 /** The whole of a disc's bounding box, in the pattern's own units. */
 const WHOLE = { width: 1, ['height']: 1 } as const;
 
@@ -306,6 +300,11 @@ function twoLines(label: string, max: number): string[] {
   return [words.slice(0, best).join(' '), words.slice(best).join(' ')];
 }
 
+/**
+ * One thing in the middle of rings like an old tree's, its close ties on the first ring
+ * and theirs on the second (Adrian, 2026-12-23). A tap walks: the tapped thing glides
+ * into the middle, its threads draw in gold and the rest settle around it.
+ */
 export function drawRings(svg: SVGSVGElement, web: Web, at: string, width: number, onTap: (id: string) => void) {
   const before = lastSpot.get(svg) ?? new Map<string, { x: number; y: number }>();
   clear(svg);
@@ -359,7 +358,7 @@ export function drawRings(svg: SVGSVGElement, web: Web, at: string, width: numbe
     g.dataset.to = `translate(${x}px, ${y}px) scale(1)`;
     const fill = other.kind === 'note' ? '' : fillOf(id);
     el('circle', { r: radius, class: 'ring-disc', ...(fill ? { fill } : {}) }, g);
-    const brush = other.cn && /[\u3400-\u9fff]/.test(other.cn) ? other.cn.replace(/^[0-9年代\s]+/, '').slice(0, 2) : '';
+    const brush = brushName(other).slice(0, 2);
     if (!fill && other.kind !== 'note') el('text', { y: radius * 0.28, 'font-size': radius * 0.8, class: 'ring-brush' }, g, brush || other.short.slice(0, 1));
     const anchor = side < 0 ? 'end' : side > 0 ? 'start' : 'middle';
     const lx = side ? side * (radius + 8) : 0; const ly = side ? 4 : radius + 16;
@@ -398,7 +397,7 @@ export function drawRings(svg: SVGSVGElement, web: Web, at: string, width: numbe
   const fill = fillOf(at);
   el('circle', { r: CR, class: 'ring-disc is-centre', ...(fill ? { fill } : {}) }, centre);
   if (!fill) {
-    const brush = node.cn && /[\u3400-\u9fff]/.test(node.cn) ? node.cn.replace(/^[0-9年代\s]+/, '') : '';
+    const brush = brushName(node);
     el('text', { y: 16 * S, 'font-size': ([...brush].length > 2 ? 34 : 50) * S, class: 'ring-brush is-centre' }, centre, brush || node.short.slice(0, 1));
   }
   el('circle', { r: CR + 7, class: 'ring-shine', pathLength: 1 }, centre);

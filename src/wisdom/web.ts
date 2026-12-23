@@ -47,7 +47,6 @@ interface RawPage { id: string; label: string; kind: string; cn?: string; photo?
 const DATA = web as unknown as { countries: Array<{ id: string; name: string }>; pages: RawPage[]; teas: Array<{ id: string; pages: string[] }> };
 
 const KIND: Record<string, NodeKind> = { major_region: 'place', tea_area: 'place', mountain: 'place', village: 'place', locality: 'place', tea_family: 'family', tea_type: 'type', leaf_grade: 'grade', named_tea: 'named' };
-export const KIND_WORD: Record<NodeKind, string> = { place: 'Place', family: 'Family', type: 'Type', grade: 'Grade, mark or aroma', named: 'Named tea', tea: 'Tea', note: 'Note from the cup' };
 const TYPE_FALL: Record<string, string> = { 'Shou Puer': 'shou', 'Sheng Puer': 'sheng', Oolong: 'oolong', White: 'white', Red: 'red', Dark: 'dark', Green: 'green' };
 const COUNTRY_CN: Record<string, string> = { china: '中國', taiwan: '臺灣', vietnam: '越南' };
 /** The dry leaf a family's types and grades are shown with (public/photos/pour-leaves). */
@@ -145,6 +144,12 @@ export function buildWeb(shop: ShopTeaInput[]): Web {
     for (const type of types) if (!E.some(tie => tie.a === node.id && tie.b === type)) E.push({ a: node.id, b: type, k: 'found', derived: true });
   }
   return { N, E, teas, shared };
+}
+
+/** The characters drawn large: the name without a leading year or count. */
+export function brushName(node: Pick<WebNode, 'cn'> | undefined): string {
+  const cn = node?.cn?.replace(/^[0-9０-９年代\s]+/, '') ?? '';
+  return /[\u3400-\u9fff]/.test(cn) ? cn : '';
 }
 
 export function chainOf(webData: Pick<Web, 'N'>, id: string): string[] {

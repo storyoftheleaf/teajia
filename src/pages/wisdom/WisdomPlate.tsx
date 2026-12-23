@@ -7,17 +7,12 @@
  */
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { chainOf, mapHref, teasUnder, type Web, type WebNode } from '../../wisdom/web';
+import { ThumbImage } from '../../components/shared/ThumbImage';
+import { brushName, chainOf, mapHref, teasUnder, type Web } from '../../wisdom/web';
 import { groupsFor } from './webDraw';
 import { useWebData } from './WisdomWeb';
 import './wisdomWeb.css';
 
-const HAN = /[\u3400-\u9fff]/;
-/** The characters drawn large: the name without a leading year or count. */
-export function brushName(node: WebNode | undefined): string {
-  const cn = node?.cn?.replace(/^[0-9０-９年代\s]+/, '') ?? '';
-  return HAN.test(cn) ? cn : '';
-}
 const capWord = (cap: string) => cap.charAt(0).toUpperCase() + cap.slice(1);
 const plural = (count: number, word: string) => `${count} ${word}${count === 1 ? '' : 's'}`;
 
@@ -39,7 +34,8 @@ const TieCard: React.FC<{ web: Web; id: string }> = ({ web, id }) => {
   const href = node.href ?? mapHref(id);
   return (
     <Link to={href} className="plate-card">
-      <span className={`plate-thumb${picture ? '' : ' is-brush'}`} style={picture ? { backgroundImage: `url(${picture})` } : undefined} aria-hidden>
+      <span className={`plate-thumb${picture ? '' : ' is-brush'}`} aria-hidden>
+        {picture && <ThumbImage src={picture} size={54} />}
         {picture ? (node.kind === 'place' && brush ? <b>{brush.slice(0, 2)}</b> : null) : (brush.slice(0, 2) || node.short.slice(0, 1))}
       </span>
       <span className="min-w-0">
@@ -132,7 +128,7 @@ export const WisdomPlate: React.FC<{ at: string; kind: string; title: string; ch
       )}
       <div ref={body} className="plate-body">
         <div ref={hero} className="plate-hero">
-          {picture && <div className="plate-photo" style={{ backgroundImage: `url(${picture})` }} />}
+          {picture && <div className="plate-photo" style={{ backgroundImage: `url("${picture}")` }} />}
           <div className="plate-shade" />
           <div className="plate-words">
             {brush && <div className={`plate-brush${[...brush].length > 3 ? ' is-long' : ''}`} lang="zh">{brush}</div>}

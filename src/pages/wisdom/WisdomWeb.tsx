@@ -5,6 +5,7 @@
  */
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { usePublicProducts } from '../../hooks/usePublicProducts';
+import { mediaUrl } from '../../lib/mediaUrl';
 import { buildPublicProductHref } from '../../lib/publicProductNavigation';
 import { NON_TEA_TYPES } from '../../types';
 import { buildWeb, type TieKind, type Web } from '../../wisdom/web';
@@ -24,7 +25,7 @@ export function useWebData(): Web {
       originRegion: product.originRegion,
       notes: product.tastingNotes ?? [],
       chineseName: product.chineseName,
-      image: product.imageUrl || undefined,
+      image: mediaUrl(product.imageUrl),
     }))), [products]);
 }
 

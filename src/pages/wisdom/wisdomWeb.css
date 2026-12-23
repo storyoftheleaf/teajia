@@ -56,8 +56,9 @@
 .wisdom-plate .plate-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 25%, rgb(var(--tea-text-rgb) / 0.16) 50%, transparent 75%); transform: translateX(-100%); pointer-events: none; }
 .wisdom-plate .plate-card:active::after { animation: plate-sweep 0.45s ease; }
 @keyframes plate-sweep { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
-.wisdom-plate .plate-thumb { flex: none; display: flex; align-items: flex-end; justify-content: flex-end; width: var(--wisdom-thumb); height: var(--wisdom-thumb); border-radius: 6px; background-size: cover; background-position: center; background-color: var(--tea-sunken); }
-.wisdom-plate .plate-thumb b { font-family: var(--font-brush); font-weight: 400; font-size: var(--fs-ui-15); color: var(--tea-text); background: rgb(var(--tea-bg-rgb) / 0.7); padding: 0 var(--space-1); border-radius: 4px 0 6px 0; }
+.wisdom-plate .plate-thumb { position: relative; overflow: hidden; flex: none; display: flex; align-items: flex-end; justify-content: flex-end; width: var(--wisdom-thumb); height: var(--wisdom-thumb); border-radius: 6px; background-color: var(--tea-sunken); }
+.wisdom-plate .plate-thumb > :first-child:not(b) { position: absolute; inset: 0; width: 100%; block-size: 100%; object-fit: cover; }
+.wisdom-plate .plate-thumb b { position: relative; font-family: var(--font-brush); font-weight: 400; font-size: var(--fs-ui-15); color: var(--tea-text); background: rgb(var(--tea-bg-rgb) / 0.7); padding: 0 var(--space-1); border-radius: 4px 0 6px 0; }
 .wisdom-plate .plate-thumb.is-brush { align-items: center; justify-content: center; font-family: var(--font-brush); font-size: var(--fs-ui-22); color: var(--tea-gold-lt); }
 .wisdom-plate .plate-card-name { display: block; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-ui-19); line-height: 1.15; color: var(--tea-text); }
 .wisdom-plate .plate-card-sub { display: block; margin-top: 3px; font-family: var(--font-sans); font-size: var(--fs-ui-12); color: var(--tea-text-dim); font-variant-numeric: lining-nums; }
