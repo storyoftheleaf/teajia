@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { bumpPublicEdgeGeneration, publicEdgeRule, servePublicEdge } from '../src/publicEdgeCache';
+import { bumpPublicEdgeGeneration, publicEdgeRule, servePublicEdge } from '../../shared/publicEdgeCache';
 
 /** A stand-in for caches.default: one location's kept copies, by URL. */
 class FakeCache {

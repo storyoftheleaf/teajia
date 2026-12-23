@@ -19,6 +19,14 @@ workers_dev = true
 pattern = "api.teajia.com"
 custom_domain = true
 
+# Run beside the database, not beside the visitor (Adrian, 2026-12-23). D1 and
+# the shared allowance live in Singapore, and one page asks them many times in
+# a row: from the US each ask cost about 230 ms. Here a visitor crosses the
+# world once. Reads that are the same for everyone are kept at the visitor's
+# own edge by the site's /api proxy (functions/api/[[path]].ts).
+[placement]
+region = "aws:ap-southeast-1"
+
 # Non-secret public config. Safe as [vars] — these are NOT secrets, so they
 # don't trigger the shadowing problem described below.
 #   OAUTH_REDIRECT_ORIGIN — host used to build the Google OAuth redirect_uri.

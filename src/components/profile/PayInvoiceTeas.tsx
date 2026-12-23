@@ -1,12 +1,11 @@
 import { useWisdomData } from '../../wisdom/reference/wisdomData';
-import { useMemo, useRef, type ReactNode } from 'react';
+import { Suspense, useEffect, useMemo, useRef, type ReactNode } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTastingCounts } from '../../hooks/useTastingCount';
 import { useQuery } from '@tanstack/react-query';
 import { fetchStoreProducts } from '../../lib/storefrontApi';
 import { useInventory } from '../../context/InventoryContext';
-import { LinkTeaPage } from '../shop/LinkTeaPage';
-import { ListTasting } from '../shop/ListTasting';
+import { lazyPreload } from '../../lib/lazyWithRetry';
 import { useOpenLinkTea } from '../shop/useOpenLinkTea';
 import { linkTeaInventoryItem, type LinkTeaSource } from '../shop/linkTea';
 import { TeaLedger, type TeaLedgerGroup } from '../shop/TeaLedger';
@@ -17,6 +16,11 @@ import type { InventoryItem } from '../../types';
 import type { PayLinkTeaLine } from './types';
 import { invoiceKeepTeas } from './PayInvoiceGuide';
 import { invoiceSumLines, type InvoiceSums } from './payInvoiceSums';
+
+// The tea's own page and the tasting come after the invoice is on the screen:
+// they are most of its code, and nobody has asked for them yet.
+const LinkTeaPage = lazyPreload(() => import('../shop/LinkTeaPage').then(m => ({ default: m.LinkTeaPage })));
+const ListTasting = lazyPreload(() => import('../shop/ListTasting').then(m => ({ default: m.ListTasting })));
 
 /**
  * The teas on an invoice, at the top of its pay page, drawn as the shop draws
@@ -66,6 +70,10 @@ export function PayInvoiceTeas({ lines, invoiceNumber = null, onAddToCart, disco
     next.delete(TASTING_PARAM);
     setSearch(next, { replace: true });
   };
+  useEffect(() => {
+    const timer = window.setTimeout(() => { void LinkTeaPage.preload(); void ListTasting.preload(); }, 1_500);
+    return () => window.clearTimeout(timer);
+  }, []);
   const favoriteTeas = useAppStore(s => s.favoriteTeas);
   const toggleFavoriteTea = useAppStore(s => s.toggleFavoriteTea);
   // One row per invoice line, as the invoice was written: two 100g packs of
@@ -202,23 +210,25 @@ export function PayInvoiceTeas({ lines, invoiceNumber = null, onAddToCart, disco
         </div>
       )}
       {tastingRow?.line.product_id && onJoin && (
-        <ListTasting item={{ ...tastingRow.product, id: tastingRow.line.product_id }} signedIn={signedIn} teas={joinTeas}
-          onClose={closeTasting} onJoin={mode => onJoin(mode, joinTeas)} />
+        <Suspense fallback={null}><ListTasting item={{ ...tastingRow.product, id: tastingRow.line.product_id }} signedIn={signedIn} teas={joinTeas}
+          onClose={closeTasting} onJoin={mode => onJoin(mode, joinTeas)} /></Suspense>
       )}
       {openRow && (
-        <LinkTeaPage
-          item={openRow.product}
-          sellerSlug={sellerSlug}
-          onClose={closeTea}
-          onAddToCart={onAddToCart}
-          yoursLine={['Yours', openRow.amount.label ?? `${openRow.amount.grams}g`, invoiceNumber].filter(Boolean).join(' · ')}
-          yoursNav={at >= 0 ? {
-            index: at + 1,
-            count: order.length,
-            onPrev: before ? () => moveTea(before.id) : undefined,
-            onNext: after ? () => moveTea(after.id) : undefined,
-          } : undefined}
-        />
+        <Suspense fallback={null}>
+          <LinkTeaPage
+            item={openRow.product}
+            sellerSlug={sellerSlug}
+            onClose={closeTea}
+            onAddToCart={onAddToCart}
+            yoursLine={['Yours', openRow.amount.label ?? `${openRow.amount.grams}g`, invoiceNumber].filter(Boolean).join(' · ')}
+            yoursNav={at >= 0 ? {
+              index: at + 1,
+              count: order.length,
+              onPrev: before ? () => moveTea(before.id) : undefined,
+              onNext: after ? () => moveTea(after.id) : undefined,
+            } : undefined}
+          />
+        </Suspense>
       )}
     </section>
   );

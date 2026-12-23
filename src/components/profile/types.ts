@@ -246,6 +246,8 @@ export interface PayAccessResponse {
   via: 'owner' | 'approved' | 'link' | null;
   contributor: { id: string; display_name: string; business_name: string | null; portrait_url: string | null };
   viewer: { signed_in: boolean; is_owner: boolean; request_status: 'pending' | 'approved' | null };
+  /** The ways to pay, carried with an open sheet so the page waits on one read. */
+  payment?: PublicPaymentMethodsResponse | null;
   /** Set when the link came from an invoice: the sheet names the order. */
   invoice: { invoice_number: string | null; shop_slug?: string | null; shop_name?: string | null; /** Who the invoice is to, and the day it was written. */ customer_name?: string | null; date?: string | null; /** Once the order is sent: the day, and the carrier's number when there is one. */ sent?: { at: string; tracking_number: string | null } | null; outstanding_usd: number; /** The invoice's sums from the ledger: shipping, the whole total, money received and tea credit used. */ shipping_usd?: number; total_usd?: number; paid_usd?: number; credit_usd?: number; /** Reports of payment the seller has not answered yet. */ claims_pending?: number; /** Nothing left to pay, and the worker said so; a missing figure is never read as paid. */ settled?: boolean; /** Money came in and nothing is owed (a $0 invoice is settled, not paid): the link is the buyer's receipt. */ paid?: boolean; lines?: PayLinkTeaLine[]; kept?: boolean; yours_to_send?: boolean; /** The shop's own view only: the invoice, and whether it can still be deleted. */ id?: string; deletable?: boolean; collection?: { title: string; path: string } | null;
     discount?: { percent: number; amount_usd: number; subtotal_usd: number } | null; discount_editable?: boolean } | null;

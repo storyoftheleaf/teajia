@@ -44,6 +44,8 @@ import type {
 import type { CompassDecision, CurateJourney, CurateVisit } from '../components/TeaCompass/types';
 import type { WisdomEntryKind } from '../wisdom/types';
 
+import { takeEarlyRead } from './earlyRead';
+
 export interface WisdomVerificationReceipt {
   entry_kind: WisdomEntryKind;
   entry_id: string;
@@ -685,6 +687,11 @@ export function shouldProactivelyRefreshToken(): boolean {
   if (!claims?.exp) return false;
   const secondsLeft = claims.exp - Math.floor(Date.now() / 1000);
   return secondsLeft > 0 && secondsLeft < PROACTIVE_REFRESH_THRESHOLD_SECONDS;
+}
+
+/** True when the session in this browser can be sent as it is: present, in date, and not close to its end. */
+export function sessionReadyToSend(): boolean {
+  return hasToken() && !isTokenExpired() && !shouldProactivelyRefreshToken();
 }
 
 function authHeaders(): Record<string, string> {
@@ -1371,6 +1378,47 @@ export function singleProductWrite(url: string, method?: string): string[] | und
 async function optionallyAuthedFetch(url: string): Promise<any> {
   if (getToken()) return authedFetch(url);
   return handleResponse(await fetchWithTimeout(url));
+}
+
+/** The ways to pay as the pay page reads them, from their own read or carried in pay-access. */
+function publicPaymentMethodsFrom(slug: string, data: any): PublicPaymentMethodsResponse {
+  const rows = Array.isArray(data?.methods) ? data.methods : Array.isArray(data?.payment_methods) ? data.payment_methods : [];
+  const account = data?.account ?? data?.store ?? data?.resolved_store ?? null;
+  const associationRows = Array.isArray(data?.available_accounts)
+    ? data.available_accounts
+    : Array.isArray(data?.associations)
+    ? data.associations
+    : Array.isArray(data?.accounts)
+      ? data.accounts
+      : Array.isArray(data?.contributor?.accounts)
+        ? data.contributor.accounts
+        : Array.isArray(data?.contributor?.associations)
+          ? data.contributor.associations
+          : [];
+  return {
+    contributor: {
+      slug,
+      display_name: String(data?.contributor?.display_name ?? slug),
+      portrait_url: data?.contributor?.portrait_url ?? null,
+      associations: associationRows.map((account: any) => ({
+        account_id: String(account.account_id ?? account.id ?? account.slug ?? ''),
+        account_slug: String(account.account_slug ?? account.slug ?? ''),
+        account_name: String(account.account_name ?? account.name ?? ''),
+        public_role: account.public_role ?? null,
+        is_host: Boolean(account.is_host),
+        display_order: Number.isFinite(Number(account.display_order)) ? Number(account.display_order) : 0,
+        account_kind: account.account_kind ?? undefined,
+      })),
+    },
+    account: account ? { slug: String(account.slug), name: String(account.name) } : null,
+    resolution: data?.resolution === 'account' ? 'account' : 'default',
+    hasAnyMethod: data?.has_any_method === true,
+    methods: rows.map(normalizePaymentMethod),
+    // Passed through rather than rebuilt. This mapper hand-writes its
+    // result, so a field the worker adds reaches nothing until it is named
+    // here, and dropping one raises no type error at all.
+    context: data?.context ?? null,
+  };
 }
 
 // Tea Atlas (docs/TEA_ATLAS.md). Answers the raw Response so the reader can
@@ -5098,44 +5146,7 @@ export const api = {
       // through the Authorization header instead, so this read is authed.
       if (context?.token) params.set('t', context.token);
       const suffix = params.size ? `?${params.toString()}` : '';
-      const data = await optionallyAuthedFetch(`${API_URL}/api/public/people/${encodeURIComponent(slug)}/payment-methods${suffix}`);
-      const rows = Array.isArray(data?.methods) ? data.methods : Array.isArray(data?.payment_methods) ? data.payment_methods : [];
-      const account = data?.account ?? data?.store ?? data?.resolved_store ?? null;
-      const associationRows = Array.isArray(data?.available_accounts)
-        ? data.available_accounts
-        : Array.isArray(data?.associations)
-        ? data.associations
-        : Array.isArray(data?.accounts)
-          ? data.accounts
-          : Array.isArray(data?.contributor?.accounts)
-            ? data.contributor.accounts
-            : Array.isArray(data?.contributor?.associations)
-              ? data.contributor.associations
-              : [];
-      return {
-        contributor: {
-          slug,
-          display_name: String(data?.contributor?.display_name ?? slug),
-          portrait_url: data?.contributor?.portrait_url ?? null,
-          associations: associationRows.map((account: any) => ({
-            account_id: String(account.account_id ?? account.id ?? account.slug ?? ''),
-            account_slug: String(account.account_slug ?? account.slug ?? ''),
-            account_name: String(account.account_name ?? account.name ?? ''),
-            public_role: account.public_role ?? null,
-            is_host: Boolean(account.is_host),
-            display_order: Number.isFinite(Number(account.display_order)) ? Number(account.display_order) : 0,
-            account_kind: account.account_kind ?? undefined,
-          })),
-        },
-        account: account ? { slug: String(account.slug), name: String(account.name) } : null,
-        resolution: data?.resolution === 'account' ? 'account' : 'default',
-        hasAnyMethod: data?.has_any_method === true,
-        methods: rows.map(normalizePaymentMethod),
-        // Passed through rather than rebuilt. This mapper hand-writes its
-        // result, so a field the worker adds reaches nothing until it is named
-        // here, and dropping one raises no type error at all.
-        context: data?.context ?? null,
-      };
+      return publicPaymentMethodsFrom(slug, await optionallyAuthedFetch(`${API_URL}/api/public/people/${encodeURIComponent(slug)}/payment-methods${suffix}`));
     },
   },
 
@@ -5152,10 +5163,16 @@ export const api = {
     // viewer open the sheet, and why. Sends the session when there is one, so
     // an approved account is recognised, and the share token when the link
     // carried one, so a stranger holding a link is too.
-    getPayAccess: async (slug: string, token?: string | null): Promise<PayAccessResponse> => {
-      const suffix = token ? `?t=${encodeURIComponent(token)}` : '';
-      const data = await optionallyAuthedFetch(`${API_URL}/api/public/people/${encodeURIComponent(slug)}/pay-access${suffix}`);
+    // Sends the page's own address, so the ways to pay come in the same answer.
+    getPayAccess: async (slug: string, pageSearch: URLSearchParams): Promise<PayAccessResponse> => {
+      const search = new URLSearchParams(pageSearch);
+      search.set('with', 'payment');
+      const url = `${API_URL}/api/public/people/${encodeURIComponent(slug)}/pay-access?${search}`;
+      const token = getToken();
+      const early = token && !sessionReadyToSend() ? null : await takeEarlyRead(url, token);
+      const data = (early ?? await optionallyAuthedFetch(url)) as any;
       return {
+        payment: data?.payment ? publicPaymentMethodsFrom(slug, data.payment) : null,
         access: data?.access === 'open' ? 'open' : 'gate',
         via: data?.via ?? null,
         contributor: {

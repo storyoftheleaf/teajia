@@ -1,0 +1,22 @@
+/**
+ * A read index.html sent while the page's scripts were still downloading, so
+ * the answer is here when the page is ready to draw. Taken once, and only by
+ * the page that would have sent the very same request as the same person;
+ * anything else (an error, an old answer, a session about to be refreshed) is
+ * left alone and the page asks for itself, with its usual retries.
+ */
+interface EarlyRead { url: string; token: string | null; at: number; body: Promise<unknown> }
+
+const GOOD_FOR_MS = 15_000;
+
+declare global {
+  interface Window { __teajiaEarlyRead?: EarlyRead }
+}
+
+export async function takeEarlyRead(url: string, token: string | null, now = Date.now()): Promise<unknown> {
+  const early = window.__teajiaEarlyRead;
+  delete window.__teajiaEarlyRead;
+  if (!early || early.token !== token || now - early.at > GOOD_FOR_MS) return null;
+  if (new URL(early.url, window.location.origin).href !== new URL(url, window.location.origin).href) return null;
+  return early.body.catch(() => null);
+}

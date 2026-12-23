@@ -22,7 +22,7 @@ import { recallPayOrderToken } from '../components/shared/payOrderHandoff';
 import { useAuth } from '../hooks/useAuth';
 import { PayInvoicePaid } from '../components/profile/PayInvoicePaid';
 import { formatUsd } from '../components/shared/paymentClaimDomain';
-import { api, ApiError } from '../lib/api';
+import { api, ApiError, sessionReadyToSend } from '../lib/api';
 import { classifyIncident } from '../lib/incidents';
 import { shouldReportServiceIncident } from '../lib/serviceAvailability';
 import { isPassingFailure, untilItLoads } from '../lib/keepTrying';
@@ -58,14 +58,22 @@ export default function ProfilePaymentPage({ onAddToCart }: {
   // Keyed on the viewer too: signing in changes the answer, and the page has
   // to notice without a reload.
   const viewerKey = auth.isAuthenticated ? auth.user?.email ?? 'signed-in' : 'signed-out';
+  const methodsKey = ['profile', slug, 'public-payment-methods', accountSlug, context.amount, context.display, shareToken, viewerKey];
+  // The worker checks the session on the pay read itself, so one that needs no
+  // refresh is not first checked by a read of its own.
+  const sessionUsable = auth.isSessionReady || sessionReadyToSend();
   // Never served stale: an approval can land a minute after the ask, and the
   // page must show the sheet on the next open. So this query is always fresh,
   // always refetched on mount, and (by 'pay-access' in the persister's
   // exclusion list) never written to disk. Found on the sandbox 2026-09-20.
   const accessQuery = useQuery({
     queryKey: ['profile', slug, 'pay-access', shareToken, viewerKey],
-    queryFn: () => api.people.getPayAccess(slug, shareToken),
-    enabled: Boolean(slug) && auth.isSessionReady,
+    queryFn: async () => {
+      const answer = await api.people.getPayAccess(slug, search);
+      if (answer.payment) queryClient.setQueryData(methodsKey, answer.payment);
+      return answer;
+    },
+    enabled: Boolean(slug) && sessionUsable,
     staleTime: 0,
     refetchOnMount: 'always',
     refetchInterval: untilItLoads,
@@ -97,7 +105,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
   // hour it was refreshed, and a rate worked out on this side would be a second
   // opinion about money.
   const query = useQuery({
-    queryKey: ['profile', slug, 'public-payment-methods', accountSlug, context.amount, context.display, shareToken, viewerKey],
+    queryKey: methodsKey,
     queryFn: () => api.profile.getPublicPaymentMethods(slug, accountSlug, { amount: context.amount, display: context.display, token: shareToken }),
     enabled: Boolean(slug) && open,
     refetchInterval: untilItLoads,
@@ -183,7 +191,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
 
   // Only a real answer takes the page away. A read that did not get through
   // keeps what is already open, or the outline while the page tries again.
-  if (!auth.isSessionReady) return <PaymentPageLoading />;
+  if (!sessionUsable) return <PaymentPageLoading />;
   if (accessQuery.isError && !isPassingFailure(accessQuery.error)) {
     return <Unavailable refusal={payRefusal(accessQuery.error)} onRetry={() => accessQuery.refetch()} message={accessQuery.error instanceof Error ? accessQuery.error.message : 'The payment page could not be loaded.'} />;
   }

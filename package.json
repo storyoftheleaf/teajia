@@ -22,7 +22,7 @@
     "preview": "vite preview",
     "lint": "tsc --noEmit",
     "preflight": "node scripts/preflight.mjs",
-    "test:read-delivery": "node --test scripts/read-delivery-plugin.test.mjs",
+    "test:read-delivery": "node --test scripts/read-delivery-plugin.test.mjs scripts/route-files-plugin.test.mjs",
     "test:admin-behavior": "vitest run --config vitest.admin-behavior.config.ts",
     "test:src": "vitest run src functions shared --exclude='**/*.behavior.test.ts' --exclude='**/.claude/worktrees/**' --exclude='**/.worktrees/**'",
     "share:cards": "node scripts/share-cards.mjs",
