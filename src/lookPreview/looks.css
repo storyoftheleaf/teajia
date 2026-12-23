@@ -9,50 +9,38 @@
 .look-bar__rule { inline-size: 1px; block-size: var(--space-look-24); background: var(--tea-border); margin-inline: 4px; }
 @media (min-width: 1024px) { .look-bar { inset-block: 2px auto; } .look-bar > a, .look-bar > button { padding: var(--space-look-11) var(--space-look-16); } }
 
-/* Day */
-.day { position: relative; block-size: 460vh; color: var(--look-ede4d4); }
-.day-stage { position: sticky; inset-block-start: 0; block-size: 100vh; block-size: 100dvh; overflow: hidden; background: var(--look-1a1613); }
-.day-words { position: absolute; inset-inline: 24px; inset-block-end: 164px; transform: translateY(var(--day-lift, 0)); }
-.day-hour { display: flex; align-items: flex-end; gap: 14px; margin-block-end: 12px; }
-.day-han { margin-inline-start: -4px; font-family: var(--font-brush); font-size: var(--fs-look-84); line-height: 1; }
-.day-name { padding-block-end: var(--space-look-10); font-family: var(--font-sans); font-size: var(--fs-look-12); font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--look-ddd2bd); }
-.day-say { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-look-30); line-height: 1.12; max-inline-size: 22ch; text-wrap: balance; }
-.day-title { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-look-52); line-height: 1.08; }
-.day-door { display: block; }
-.day-line { margin-block-start: 8px; font-family: var(--font-body); font-style: italic; font-size: var(--fs-look-17); line-height: 1.5; color: var(--look-ddd2bd); max-inline-size: 24em; }
+/* Day: one still picture in a round opening, a few words, and the rest left empty. */
+.day { position: relative; block-size: 400vh; color: var(--look-e6dccb); }
+.day-stage { position: sticky; inset-block-start: 0; block-size: 100vh; block-size: 100dvh; overflow: hidden; background: var(--look-171411); }
+.day-round { position: absolute; inline-size: var(--round); aspect-ratio: 1; inset-block-start: var(--round-y); inset-inline-start: var(--round-x); transform: translate(-50%, -50%); --round: 66vw; --round-x: 50%; --round-y: 33%; }
+.day-round img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; max-inline-size: none; object-fit: cover; border-radius: 50%; opacity: 0; }
+.day-words { position: absolute; inset-inline: 28px; inset-block-start: calc(33% + 33vw + 44px); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.day-han { display: block; margin-block-end: 14px; font-family: var(--font-brush); font-size: var(--fs-look-26); line-height: 1; color: var(--tea-gold); }
+.day-say { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-look-26); line-height: 1.26; max-inline-size: 23ch; text-wrap: balance; }
+.day-title { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-look-36); line-height: 1.1; }
+.day-door { display: block; padding: var(--space-look-6) var(--space-look-12); margin: -6px -12px; }
+.day-line { margin-block-start: 12px; font-family: var(--font-body); font-size: var(--fs-look-16); line-height: 1.6; color: var(--look-b9ad99); max-inline-size: 25em; text-wrap: balance; }
 .day-line a { display: inline-block; padding-block: var(--space-look-10); margin-block: -10px; }
-.day-go { font-style: normal; border-block-end: 1px solid var(--look-rgb-186-165-129-7); }
+.day-go { color: var(--look-e6dccb); border-block-end: 1px solid var(--look-rgb-186-165-129-5); }
 .day-door:hover .day-title { color: var(--tea-gold-lt); }
-.day-shade { position: absolute; inset: 0; background: linear-gradient(0deg, var(--look-rgb-15-12-9-82), var(--look-rgb-15-12-9-5) 34%, transparent 56%); pointer-events: none; }
-.moon-photo { position: absolute; inset: 0; }
-.moon-photo img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; max-inline-size: none; object-fit: cover; }
-.moon-rim { position: absolute; border-radius: 50%; box-shadow: 0 0 0 1px var(--look-rgb-226-203-157-5), 0 0 0 10px var(--look-rgb-15-12-9-18), 0 30px 90px 10px var(--look-rgb-0-0-0-45); }
-.moon-rim i { position: absolute; inset: 0; transform: rotate(var(--sun-turn, -90deg)); }
-.moon-rim i::after { content: ""; position: absolute; inset-block-start: -7px; inset-inline-start: 50%; inline-size: 14px; aspect-ratio: 1; margin-inline-start: -7px; border-radius: 50%; background: var(--look-f3d9a6); box-shadow: 0 0 24px 6px var(--look-rgb-243-217-166-45); }
-.window-light { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; }
-.day[data-view="2"] .day-stage { background: radial-gradient(circle at 62% 45%, var(--look-2b241e), var(--look-15110e) 85%); }
-.valley, .valley-stars, .valley-shade { position: absolute; inset: 0; }
-.valley-stars { background-image: radial-gradient(1px 1px at 12% 18%, var(--look-ede4d4), transparent), radial-gradient(1.5px 1.5px at 78% 12%, var(--look-ede4d4), transparent), radial-gradient(1px 1px at 34% 44%, var(--look-ede4d4), transparent), radial-gradient(1px 1px at 58% 72%, var(--look-ede4d4), transparent), radial-gradient(1px 1px at 88% 58%, var(--look-ede4d4), transparent), radial-gradient(1.5px 1.5px at 22% 82%, var(--look-ede4d4), transparent); background-size: 290px 230px; mask-image: linear-gradient(black, transparent 55%); opacity: 0; }
-.valley-stars::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(1px 1px at 20% 30%, var(--look-ede4d4), transparent), radial-gradient(1px 1px at 63% 81%, var(--look-ede4d4), transparent), radial-gradient(1.5px 1.5px at 81% 22%, var(--look-ede4d4), transparent); background-size: 373px 311px; opacity: .7; }
-.valley-sun, .valley-moon { position: absolute; inset: 0 auto auto 0; aspect-ratio: 1; }
-.valley-sun img, .valley-moon img { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; max-inline-size: none; object-fit: contain; }
-.valley-sun::before { content: ""; position: absolute; inset: -110%; background: radial-gradient(circle, var(--look-rgb-255-214-150-85), var(--look-rgb-255-190-110-3) 32%, transparent 68%); opacity: var(--glow, .6); }
-.valley-sun img { opacity: var(--clear, 1); }
-.valley-sun img + img { opacity: var(--deep, 0); }
-.valley-moon::before { content: ""; position: absolute; inset: -70%; background: radial-gradient(circle, var(--look-rgb-190-205-220-3), transparent 66%); }
-.valley-moon img { filter: brightness(.86); }
-.valley-land { position: absolute; inset-inline: 0; inset-block-start: 38%; inline-size: 100%; block-size: 70%; max-inline-size: none; object-fit: cover; object-position: 38% 0; }
-.valley-shade { background: linear-gradient(0deg, var(--look-rgb-15-12-9-78), var(--look-rgb-15-12-9-35) 38%, transparent 58%); }
+.day-ring { position: absolute; inset: -22px; inline-size: calc(100% + 44px); block-size: calc(100% + var(--space-look-44)); max-inline-size: none; transform: rotate(-90deg); color: var(--tea-gold); }
+/* 3: no edge at all; the picture comes up out of the dark as if by candle. */
+.day[data-view="3"] .day-round { --round: 108vw; --round-y: 34%; }
+.day[data-view="3"] .day-round img { border-radius: 0; }
+.day[data-view="3"] .day-round { mask-image: radial-gradient(closest-side, black 34%, var(--look-rgb-0-0-0-72) 56%, transparent 98%); }
 @media (min-width: 1000px) {
-  .day-words { inset-inline: calc(var(--teajia-sidebar-w) + 4rem) auto; inline-size: 30%; inset-block-end: 14vh; }
-  .day-han { font-size: var(--fs-look-120-19-180); }
-  .day-name { padding-block-end: var(--space-look-18); font-size: var(--fs-look-13); }
-  .day-say { font-size: var(--fs-look-36-3-3-52); }
-  .day-title { font-size: var(--fs-look-60-5-4-86); }
-  .day-line { font-size: var(--fs-look-19); }
-  .day-shade { background: linear-gradient(90deg, var(--look-rgb-15-12-9-72), var(--look-rgb-15-12-9-3) 36%, transparent 58%); }
-  .valley-land { inset-block-start: 47%; block-size: 82vh; }
-  .valley-shade { background: linear-gradient(60deg, var(--look-rgb-15-12-9-82), var(--look-rgb-15-12-9-3) 40%, transparent 62%); }
+  .day-round { --round: min(50vh, 34vw); --round-x: calc(50% + var(--teajia-sidebar-w) / 2); --round-y: 39%; }
+  .day-words { inset-inline: var(--teajia-sidebar-w) 0; inset-block-start: calc(39% + min(25vh, 17vw) + 52px); }
+  .day-say { font-size: var(--fs-look-32); max-inline-size: 40ch; }
+  .day-title { font-size: var(--fs-look-44); }
+  .day-han { font-size: var(--fs-look-28); }
+  .day-line { font-size: var(--fs-look-17); }
+  /* 1: the opening to one side, the words level with it, set small in the empty half. */
+  .day[data-view="1"] .day-round { --round: min(60vh, 38vw); --round-x: 68%; --round-y: 50%; }
+  .day[data-view="1"] .day-words { inset-inline: calc(var(--teajia-sidebar-w) + 9vw) auto; inset-block: 0; inline-size: 27%; justify-content: center; align-items: flex-start; text-align: start; }
+  .day[data-view="1"] .day-say { max-inline-size: 22ch; font-size: var(--fs-look-34); }
+  .day[data-view="3"] .day-round { --round: min(88vh, 62vw); --round-y: 41%; }
+  .day[data-view="3"] .day-words { inset-block-start: calc(41% + min(36vh, 25vw) + 12px); }
 }
 
 /* Leaf */

@@ -2,8 +2,7 @@ import React from 'react';
 import { LabelStockFilter } from '../components/shared/LabelStockFilter';
 import { TEA_PLATE_CLASS, TEA_PLATE_TITLE_CLASS } from '../components/shared/teaPlate';
 import { porcelainAndTea as story } from '../pages/read/conversation/pieces/porcelainAndTea';
-import { ease } from './dayScenes';
-import { useScrollStage } from './useScrollStage';
+import { ease, useScrollStage } from './useScrollStage';
 import './looks.css';
 
 /**

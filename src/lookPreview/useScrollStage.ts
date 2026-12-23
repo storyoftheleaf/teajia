@@ -1,5 +1,8 @@
 import { useEffect, useRef } from 'react';
 
+/** A soft start and a soft stop, 0 to 1. */
+export const ease = (value: number) => { const x = Math.max(0, Math.min(1, value)); return x * x * (3 - 2 * x); };
+
 /**
  * A tall section whose stage stays on the screen while the page scrolls through
  * it. `draw` gets how far through it is, 0 to 1, once a frame while it moves.
