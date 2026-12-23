@@ -5,6 +5,73 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "fujian-white",
+    "slug": "fujian-white",
+    "kind": "tea_type",
+    "label": "Fujian white",
+    "visibility": "public",
+    "nativeName": "福建白茶",
+    "parentId": "white",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Fujian white is",
+        "sourceIds": []
+      },
+      {
+        "key": "cultivars",
+        "label": "The bushes",
+        "sourceIds": []
+      },
+      {
+        "key": "fuding-and-zhenghe",
+        "label": "Fuding and Zhenghe",
+        "sourceIds": []
+      },
+      {
+        "key": "grades",
+        "label": "Grades",
+        "sourceIds": []
+      },
+      {
+        "key": "making",
+        "label": "How Fujian white is made",
+        "sourceIds": []
+      },
+      {
+        "key": "cakes",
+        "label": "White tea cakes",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "How Fujian white began",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing",
+        "label": "Keeping and ageing Fujian white",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing Fujian white",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      },
+      {
+        "key": "notice-aged",
+        "label": "What people often notice in aged Fujian white",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "gaba",
     "slug": "gaba",
     "kind": "tea_type",
@@ -899,50 +966,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "on-a-label",
         "label": "Lugu on a label",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "mahei",
-    "slug": "mahei",
-    "kind": "tea_area",
-    "label": "Mahei",
-    "visibility": "public",
-    "nativeName": "麻黑",
-    "parentId": "greater-yiwu",
-    "sourceIds": [
-      "ma-zhefeng-mahei-road",
-      "mengla-mahei-spring"
-    ],
-    "sections": [
-      {
-        "key": "village-road-and-harvest",
-        "label": "The road through Mahei",
-        "sourceIds": [
-          "ma-zhefeng-mahei-road",
-          "mengla-mahei-spring"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mahei-gushu-red",
-    "slug": "mahei-gushu-red",
-    "kind": "named_tea",
-    "label": "Mahei Gushu Red",
-    "visibility": "public",
-    "nativeName": "麻黑古树红茶",
-    "classOf": "red",
-    "sourceIds": [
-      "teajia-mahei-red"
-    ],
-    "sections": [
-      {
-        "key": "tea-name",
-        "label": "Reading the tea’s name",
-        "sourceIds": [
-          "teajia-mahei-red"
-        ]
       }
     ]
   }

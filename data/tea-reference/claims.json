@@ -19009,6 +19009,354 @@
         }
       ],
       "withdrawn": null
+    },
+    {
+      "claim_id": "92529236-e4c2-4c62-826c-cd989474954b:where-it-is",
+      "basis": "trade_knowledge",
+      "axis": "place",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "Bingdao",
+          "冰岛"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "冰岛",
+          "pinyin": "bīng dǎo",
+          "gloss": "Bingdao, village name"
+        },
+        {
+          "original": "老寨",
+          "pinyin": "lǎo zhài",
+          "gloss": "old village"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "92529236-e4c2-4c62-826c-cd989474954b:where-it-is-line",
+      "basis": "trade_knowledge",
+      "axis": "place",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "Bingdao",
+          "冰岛"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "冰岛",
+          "pinyin": "bīng dǎo",
+          "gloss": "Bingdao, village name"
+        },
+        {
+          "original": "老寨",
+          "pinyin": "lǎo zhài",
+          "gloss": "old village"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "92529236-e4c2-4c62-826c-cd989474954b:five-villages",
+      "basis": "trade_knowledge",
+      "axis": "place",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "Bingdao",
+          "冰岛"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "冰岛",
+          "pinyin": "bīng dǎo",
+          "gloss": "Bingdao, village name"
+        },
+        {
+          "original": "老寨",
+          "pinyin": "lǎo zhài",
+          "gloss": "old village"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "92529236-e4c2-4c62-826c-cd989474954b:five-villages-line",
+      "basis": "trade_knowledge",
+      "axis": "place",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "Bingdao",
+          "冰岛"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "冰岛",
+          "pinyin": "bīng dǎo",
+          "gloss": "Bingdao, village name"
+        },
+        {
+          "original": "老寨",
+          "pinyin": "lǎo zhài",
+          "gloss": "old village"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "92529236-e4c2-4c62-826c-cd989474954b:known-for",
+      "basis": "trade_knowledge",
+      "axis": "place",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "Bingdao",
+          "冰岛"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "冰岛",
+          "pinyin": "bīng dǎo",
+          "gloss": "Bingdao, village name"
+        },
+        {
+          "original": "老寨",
+          "pinyin": "lǎo zhài",
+          "gloss": "old village"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "92529236-e4c2-4c62-826c-cd989474954b:known-for-line",
+      "basis": "trade_knowledge",
+      "axis": "place",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "Bingdao",
+          "冰岛"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "冰岛",
+          "pinyin": "bīng dǎo",
+          "gloss": "Bingdao, village name"
+        },
+        {
+          "original": "老寨",
+          "pinyin": "lǎo zhài",
+          "gloss": "old village"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "92529236-e4c2-4c62-826c-cd989474954b:old-trees",
+      "basis": "trade_knowledge",
+      "axis": "place",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "Bingdao",
+          "冰岛"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "冰岛",
+          "pinyin": "bīng dǎo",
+          "gloss": "Bingdao, village name"
+        },
+        {
+          "original": "老寨",
+          "pinyin": "lǎo zhài",
+          "gloss": "old village"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "92529236-e4c2-4c62-826c-cd989474954b:old-trees-line",
+      "basis": "trade_knowledge",
+      "axis": "place",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "Bingdao",
+          "冰岛"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "冰岛",
+          "pinyin": "bīng dǎo",
+          "gloss": "Bingdao, village name"
+        },
+        {
+          "original": "老寨",
+          "pinyin": "lǎo zhài",
+          "gloss": "old village"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "92529236-e4c2-4c62-826c-cd989474954b:old-trees-why",
+      "basis": "sourced",
+      "axis": "place",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "Bingdao",
+          "冰岛"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "冰岛",
+          "pinyin": "bīng dǎo",
+          "gloss": "Bingdao, village name"
+        },
+        {
+          "original": "老寨",
+          "pinyin": "lǎo zhài",
+          "gloss": "old village"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "92529236-e4c2-4c62-826c-cd989474954b:why-prized",
+      "basis": "trade_knowledge",
+      "axis": "place",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "Bingdao",
+          "冰岛"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "冰岛",
+          "pinyin": "bīng dǎo",
+          "gloss": "Bingdao, village name"
+        },
+        {
+          "original": "老寨",
+          "pinyin": "lǎo zhài",
+          "gloss": "old village"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "92529236-e4c2-4c62-826c-cd989474954b:why-prized-line",
+      "basis": "trade_knowledge",
+      "axis": "place",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "Bingdao",
+          "冰岛"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "冰岛",
+          "pinyin": "bīng dǎo",
+          "gloss": "Bingdao, village name"
+        },
+        {
+          "original": "老寨",
+          "pinyin": "lǎo zhài",
+          "gloss": "old village"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "92529236-e4c2-4c62-826c-cd989474954b:on-a-label",
+      "basis": "trade_knowledge",
+      "axis": "place",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "Bingdao",
+          "冰岛"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "冰岛",
+          "pinyin": "bīng dǎo",
+          "gloss": "Bingdao, village name"
+        },
+        {
+          "original": "老寨",
+          "pinyin": "lǎo zhài",
+          "gloss": "old village"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
     }
   ]
 }
