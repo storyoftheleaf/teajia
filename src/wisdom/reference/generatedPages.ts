@@ -238,6 +238,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "kind": "major_region",
       "label": "Anxi",
       "nativeName": "安溪",
+      "parentId": "fujian",
       "sourceIds": [],
       "sections": [
         {
@@ -2505,6 +2506,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "kind": "major_region",
       "label": "Phoenix Mountain",
       "nativeName": "凤凰山",
+      "parentId": "guangdong",
       "sourceIds": [
         "tea-shading-2022"
       ],
@@ -3768,6 +3770,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "kind": "major_region",
       "label": "Wuyi Mountains",
       "nativeName": "武夷山",
+      "parentId": "fujian",
       "sourceIds": [],
       "sections": [
         {

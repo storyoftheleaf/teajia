@@ -822,6 +822,7 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Wuyi Mountains",
     "visibility": "public",
     "nativeName": "武夷山",
+    "parentId": "fujian",
     "sourceIds": [],
     "sections": [
       {
