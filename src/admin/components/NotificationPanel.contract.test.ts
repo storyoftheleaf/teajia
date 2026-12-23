@@ -12,7 +12,7 @@ function containingButton(label: string): string {
 
 describe('NotificationPanel compact controls', () => {
   it.each([
-    'Copy All Pending',
+    'Copy all pending',
     'Generate reminders',
     "copiedId === notif.id ? 'Copied' : 'Copy'",
   ])('gives %s a mandatory tap target', label => {

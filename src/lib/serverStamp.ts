@@ -14,11 +14,16 @@ export function serverStampDate(stamp: string | null | undefined): Date | null {
 }
 
 function readDay(value: string | number | Date | null | undefined): Date | null {
+  let input = value;
   if (typeof value === 'string') {
     // A day with no hour is that same day everywhere, so it is read as local noon.
-    return serverStampDate(value) && (/^\d{4}-\d{2}-\d{2}$/.test(value.trim()) ? new Date(`${value.trim()}T12:00:00`) : serverStampDate(value));
+    // "2026-12-23T19:00" is what a date field saves (a session's start): the clock
+    // on the wall, not UTC. Every other stamp is read by serverStampDate.
+    const text = value.trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(text)) input = `${text}T12:00:00`;
+    else if (!/^\d{4}-\d{2}-\d{2}T[\d:.]+$/.test(text)) input = serverStampDate(text);
   }
-  const date = value == null ? null : new Date(value);
+  const date = input == null ? null : new Date(input);
   return date && !Number.isNaN(date.getTime()) ? date : null;
 }
 

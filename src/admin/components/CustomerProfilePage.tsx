@@ -228,7 +228,7 @@ const SampleOfferModal: React.FC<{
           >
             <X size={18} />
           </button>
-          <h3 className="h3">Send Sample to {firstName}</h3>
+          <h3 className="h3">Send sample to {firstName}</h3>
           <span className="w-7" aria-hidden="true" />
         </div>
         <div className="p-4 flex-1 overflow-y-auto space-y-4">

@@ -418,7 +418,7 @@ async function assertPageHealthy(page: Page, label: string, consoleErrors: strin
 const PUBLIC_ROUTES = [
   ['/account/profile',    'Tea Master Profile'],
   ['/account/journal',    'Tasting journal'],
-  ['/account/collection', 'My Collection'],
+  ['/account/collection', 'Kept teas'],
   ['/account/orders',     'Order history'],
   ['/account/samples',    'Samples'],
   ['/account/collections','Shared Collections'],

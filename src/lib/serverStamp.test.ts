@@ -23,6 +23,10 @@ describe('stampDay and stampMoment', () => {
     expect(stampDay(new Date(2026, 11, 23, 9))).toBe('Dec 23, 2026');
     expect(stampMoment(new Date(2026, 11, 23, 10, 16))).toMatch(/^Dec 23, 2026, 10:16\sAM$/);
   });
+  it('keeps a session start typed into a date field on its own day and hour', () => {
+    expect(stampDay('2026-12-23T23:30')).toBe('Dec 23, 2026');
+    expect(stampMoment('2026-12-23T00:15')).toMatch(/^Dec 23, 2026, 12:15\sAM$/);
+  });
   it('writes nothing for nothing', () => {
     expect(stampDay(null)).toBe('');
     expect(stampDay('soon')).toBe('');

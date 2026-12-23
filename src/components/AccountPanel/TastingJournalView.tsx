@@ -145,7 +145,7 @@ const EntryDetail: React.FC<{
       transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
       className="animate-[fadeIn_0.24s_ease-out]"
     >
-      <BackButton onClick={onClose} label="Tasting Journal" />
+      <BackButton onClick={onClose} label="Tasting journal" />
 
       {/* Tea identity, sensory card pattern §34 */}
       <div className="bg-tea-surface border border-tea-border rounded-xl p-5 mb-5 flex items-start gap-4">

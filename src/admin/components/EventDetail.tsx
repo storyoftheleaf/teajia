@@ -1160,7 +1160,7 @@ export const EventDetail: React.FC = () => {
             <Modal
               isOpen={isVenueManagerOpen}
               onClose={() => { setIsVenueManagerOpen(false); loadVenues(); }}
-              title="Manage Venues"
+              title="Manage venues"
               variant="panel"
             >
               <div className="flex-1 overflow-y-auto">

@@ -172,7 +172,7 @@ const RsvpSheet: React.FC<{ attendee: PendingAttendee; group: EventGroup; onRefr
           />
           <div className="flex flex-wrap items-center gap-x-5 pt-2">
             <BoxAction disabled={!!loading} onClick={handleDeny}>
-              {loading === 'deny' && <Loader2 size={11} className="animate-spin" />}Confirm Deny
+              {loading === 'deny' && <Loader2 size={11} className="animate-spin" />}Confirm deny
             </BoxAction>
             <ActionWord disabled={!!loading} onClick={handleApprove}>Approve</ActionWord>
             <ActionWord disabled={!!loading} onClick={handleWaitlist}>Waitlist</ActionWord>
@@ -266,6 +266,8 @@ export const PendingView: React.FC<{ inquiries?: InquirySlot }> = ({ inquiries }
   const anyToday = eventGroups.some(group => isToday(group.date));
 
   // What waits stands first; a group with nothing in it goes under the ones that have something.
+  // Inquiries keep their place: their count follows their own filter, and the row must not move under a finger.
+  const stands = (group: { id: string; count: number }) => group.count > 0 || group.id === 'inquiries';
   const groups = [
     { id: 'orders', count: orders.length, jump: { label: 'Pending orders', count: orders.length, to: 'waiting-orders' }, body: <>
       <GroupHead id="waiting-orders" label="Pending orders" count={orders.length > 0 ? orders.length : undefined}>
@@ -336,7 +338,7 @@ export const PendingView: React.FC<{ inquiries?: InquirySlot }> = ({ inquiries }
     ...(inquiries ? [{ id: 'inquiries', count: Number(inquiries.count) || 0, jump: { label: 'Inquiries', count: inquiries.count as number | string, to: 'waiting-inquiries' }, body: inquiries.group({ open, shown, toggle }) }] : []),
     // Tea credit for hosts (Launch 5): owner only, and only while it is open.
     { id: 'credit', count: creditWaiting ?? 0, jump: creditWaiting != null ? { label: 'Tea credit', count: creditWaiting, to: 'waiting-credit' } : null, body: <TeaCreditSection id="waiting-credit" onCount={setCreditWaiting} /> },
-  ].sort((left, right) => Number(right.count > 0) - Number(left.count > 0));
+  ].sort((left, right) => Number(stands(right)) - Number(stands(left)));
 
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pb-nav-gap md:px-6">

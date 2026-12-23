@@ -245,7 +245,7 @@ export const TeaMenuEditor: React.FC<TeaMenuEditorProps> = ({ eventId }) => {
           onClick={() => { setShowCustom(true); setShowPicker(false); }}
           className="flex items-center gap-1.5 text-xs text-tea-text-sec hover:text-tea-text transition-colors px-3 py-2 border border-tea-border rounded-md hover:border-tea-gold/30"
         >
-          <Plus size={12} /> Add Custom Tea
+          <Plus size={12} /> Add custom tea
         </button>
       </div>
 

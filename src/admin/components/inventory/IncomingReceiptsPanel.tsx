@@ -94,7 +94,7 @@ export function IncomingReceiptsPanel({ onClose, receiptId, backLabel = 'Back to
       setReceipts(receiptId ? loaded.filter(receipt => receipt.id === receiptId) : loaded);
       setReceiptsScope(scopeKey);
       setError(pendingReceiveRef.current && !pendingReceiveRef.current.confirmed
-        ? 'This receive has not been confirmed. Retry Receive with the original request before changing stock again.'
+        ? 'This receive has not been confirmed. Retry receive with the original request before changing stock again.'
         : null);
       setStale(Boolean(pendingReceiveRef.current && !pendingReceiveRef.current.confirmed));
       if (pendingReceiveRef.current?.confirmed) {
@@ -175,7 +175,7 @@ export function IncomingReceiptsPanel({ onClose, receiptId, backLabel = 'Back to
         return;
       }
       setStale(true);
-      setError(`Could not confirm whether stock was received: ${cause instanceof Error ? cause.message : 'request failed'}. Retry Receive to reuse the same request; other stock changes are paused.`);
+      setError(`Could not confirm whether stock was received: ${cause instanceof Error ? cause.message : 'request failed'}. Retry receive to reuse the same request; other stock changes are paused.`);
     } finally {
       if (isCurrent()) {
         workingRef.current = false;

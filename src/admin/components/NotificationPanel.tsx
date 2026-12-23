@@ -135,7 +135,7 @@ export const NotificationPanel: React.FC<NotificationPanelProps> = ({ eventId, e
             disabled={pendingCount === 0}
             className="tap-target inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-tea-border text-tea-text-sec hover:text-tea-text hover:bg-tea-accent-sub text-xs transition-colors disabled:opacity-40"
           >
-            <Copy size={12} /> Copy All Pending
+            <Copy size={12} /> Copy all pending
           </button>
           {remindersOpen && (
             <button

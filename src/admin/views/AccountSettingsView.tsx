@@ -1121,7 +1121,7 @@ export const OrderContactsSection: React.FC<OrderContactsSectionProps> = ({
       </div>
     </div>
     <p className={`${TYPOGRAPHY_CLASSES.bodyLight} text-tea-text-sec`}>
-      Save Changes applies these contacts. Entering an address does not verify email delivery.
+      Save changes applies these contacts. Entering an address does not verify email delivery.
       Saved website requests are also available in Order requests.
     </p>
     <div className="flex flex-wrap gap-x-6 gap-y-1">

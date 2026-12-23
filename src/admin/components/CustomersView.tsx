@@ -1170,7 +1170,7 @@ export const CustomerDetail = ({
                             <button
                               onClick={() => { onClose(); navigate(`/admin/events/${evt.slug || evt.id}`); }}
                               className="flex-1 min-w-0 text-left hover:opacity-80 transition-opacity"
-                              title="View Event"
+                              title="View event"
                             >
                               <div className="text-sm text-tea-text font-medium truncate hover:text-tea-gold transition-colors">
                                 {evt.title}

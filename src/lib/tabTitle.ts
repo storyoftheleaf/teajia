@@ -21,7 +21,7 @@ const PAGES: Record<string, string> = {
   '/account/samples': 'Your samples',
   '/account/host': 'Host a table',
   '/account/fixes': 'Site fixes',
-  '/collection': 'Kept teas',
+  '/collection': 'Shared collection',
   '/photographs': 'Photographs',
   '/journey': 'Your journey',
 };
