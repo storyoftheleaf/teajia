@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { WebCorner } from './WisdomWeb';
 import { Helmet } from 'react-helmet-async';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { useTeaReferenceCatalogue } from '../../wisdom/reference/client';
@@ -99,6 +100,7 @@ const TeaTypePage: React.FC = () => {
               </IndexList>
             </section>
           )}
+          <WebCorner at={`page:${type.id}`} className={SPACE.section} />
           <WisdomCitedIn pageId={type.id} />
           <ReferenceFactSections
             facts={type.facts}
