@@ -1,7 +1,7 @@
 import { test, expect } from './fixtures';
 
 // Phones draw letters at fractions of a pixel. Chromium on the CI runner rounds
-// every letter to whole pixels instead, which at 11px makes "offerings" 5px wider
+// every letter to whole pixels instead, which at 11.4px makes "offerings" 5px wider
 // than a phone draws it (54 against 48.7) and the smallest gap 2.8px instead of 5.3px.
 // Measure the bar the way a phone draws it.
 test.use({ launchOptions: { args: ['--font-render-hinting=none'] } });
