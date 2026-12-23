@@ -45,7 +45,7 @@ export const MyCollection: React.FC<MyCollectionProps> = ({ onBack, onViewItem }
     url: buildShareUrl(),
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }), [favoriteItems, favoriteTeas]);
-  const { share, copy, copied, sheet } = useCardShare(authUser ? null : shareTarget);
+  const { share, copy, copied, sheet } = useCardShare();
   const handleShare = () => { void share(shareTarget); };
   const handleCopyLink = () => { void copy(buildShareUrl()); };
 
@@ -76,7 +76,7 @@ export const MyCollection: React.FC<MyCollectionProps> = ({ onBack, onViewItem }
         </div>
         {!authUser && <button
           onClick={handleShare}
-          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md border border-tea-border text-tea-text-sec hover:text-tea-text hover:bg-tea-accent-sub transition-colors text-xs font-semibold shrink-0"
+          className="btn-secondary shrink-0"
         >
           {copied ? (
             <>
@@ -95,7 +95,7 @@ export const MyCollection: React.FC<MyCollectionProps> = ({ onBack, onViewItem }
       {authUser ? <SendAsCollection productIds={favoriteItems.map(item => item.id)} /> : (
       <button
         onClick={handleCopyLink}
-        className="w-full flex items-center gap-3 px-3 py-3 mb-4 bg-tea-surface border border-tea-border rounded-md hover:bg-tea-accent-sub transition-colors group"
+        className="w-full flex items-center gap-3 px-3 py-3 mb-4 bg-tea-surface border border-tea-border hover:bg-tea-accent-sub transition-colors group"
       >
         <Icons.Link className="w-3.5 h-3.5 text-tea-text-sec group-hover:text-tea-text transition-colors" />
         <span className="text-ui-12 text-tea-text-sec truncate flex-1 text-left">
@@ -129,7 +129,7 @@ export const MyCollection: React.FC<MyCollectionProps> = ({ onBack, onViewItem }
           const leading = item.image ? (
             <button
               onClick={() => onViewItem?.(item)}
-              className="w-10 h-10 rounded-md bg-tea-bg/5 overflow-hidden block"
+              className="w-10 h-10 bg-tea-bg/5 overflow-hidden block"
               title={item.name}
             >
               <img src={item.image} alt={item.name} className="w-full h-full object-cover" loading="lazy" />

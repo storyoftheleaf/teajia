@@ -1004,7 +1004,7 @@ export const TastingSession: React.FC<TastingSessionProps> = ({
                 </div>
                 <button
                   onClick={handleWouldBuyToggle}
-                  className={`w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm transition-all border ${
+                  className={`w-full flex items-center justify-center gap-2 py-2.5 text-sm transition-all border ${
                     wouldBuy
                       ? 'border-tea-gold/30 bg-tea-gold/8 text-tea-gold font-medium'
                       : 'border-tea-border text-tea-text-dim hover:text-tea-text-sec'
@@ -1046,7 +1046,7 @@ export const TastingSession: React.FC<TastingSessionProps> = ({
                     setSavingDescription(false);
                   }}
                   disabled={!descriptionDraft.trim() || savingDescription}
-                  className="mt-2 w-full flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold border border-tea-border text-tea-gold hover:border-tea-gold hover:bg-tea-gold/8 focus-visible:border-tea-gold disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                  className="btn-secondary mt-2 w-full"
                 >
                   {savingDescription ? (
                     <span className="w-4 h-4 border-2 border-tea-gold/30 border-t-tea-gold rounded-full animate-spin" />
@@ -1083,7 +1083,7 @@ export const TastingSession: React.FC<TastingSessionProps> = ({
               {(!adminMode || onCreatePO || onWriteDescription) && (
                 <button
                   onClick={onClose}
-                  className="w-full py-3 rounded-xl text-sm text-tea-text-sec hover:text-tea-text transition-colors"
+                  className="w-full py-3 text-sm text-tea-text-sec hover:text-tea-text transition-colors"
                 >
                   Done
                 </button>

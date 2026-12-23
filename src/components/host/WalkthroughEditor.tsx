@@ -237,7 +237,7 @@ function WayForm({ tableId, answer, tableArea }: { tableId: string; answer: Host
           <h3 className={TYPOGRAPHY_CLASSES.h3}>A way you kept</h3>
           <div className="flex flex-wrap gap-2">
             {reusable.map(place => (
-              <Button key={place.id} type="button" size="sm" variant="secondary" className="tap-target" disabled={busy} onClick={() => copyWayFrom(place)}>
+              <Button key={place.id} type="button" size="sm" variant="secondary" className="tap-target btn-words" disabled={busy} onClick={() => copyWayFrom(place)}>
                 Use the way to {place.name}
               </Button>
             ))}

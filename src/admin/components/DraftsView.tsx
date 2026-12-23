@@ -181,9 +181,7 @@ const SegmentChip: React.FC<{
   <button
     type="button"
     onClick={onClick}
-    className={`tap-target inline-flex items-center gap-1.5 px-0.5 border-b text-ui-11 uppercase tracking-[0.1em] whitespace-nowrap transition-colors ${
-      active ? 'border-tea-gold text-tea-text' : 'border-transparent text-tea-text-sec hover:text-tea-text'
-    }`}
+    className={`btn-tab tap-target whitespace-nowrap${active ? ' is-active' : ''}`}
   >
     {label}
     {(count > 0 || showZero) && (

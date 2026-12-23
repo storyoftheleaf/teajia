@@ -270,7 +270,7 @@ const ProfileDrawer: React.FC<DrawerProps> = ({ profile, callerCurrency, onClose
                       key={url}
                       type="button"
                       onClick={() => setPhotoIdx(i)}
-                      className={`w-12 h-12 rounded-[2px] overflow-hidden border transition-colors ${i === photoIdx ? 'border-tea-gold' : 'border-tea-border hover:border-tea-gold/40'}`}
+                      className={`w-12 h-12 overflow-hidden border transition-colors ${i === photoIdx ? 'border-tea-gold' : 'border-tea-border hover:border-tea-gold/40'}`}
                     >
                       <img src={url} alt="" className="w-full h-full object-cover" />
                     </button>

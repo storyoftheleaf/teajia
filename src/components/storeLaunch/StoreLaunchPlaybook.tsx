@@ -372,7 +372,7 @@ export const StoreLaunchPlaybook: React.FC<{
               <button
                 type="button"
                 onClick={copyBrief}
-                className="inline-flex items-center justify-center gap-2 rounded-md border border-tea-border px-3 py-2 text-ui-12 text-tea-text-sec hover:text-tea-text hover:bg-tea-accent-sub transition-colors"
+                className="btn-secondary"
               >
                 <Copy size={12} />
                 {copied ? 'Copied' : 'Copy brief'}

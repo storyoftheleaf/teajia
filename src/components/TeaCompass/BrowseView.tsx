@@ -110,7 +110,7 @@ interface BrowseViewProps {
   runningLow?: { title: string; isLow: (product: Product) => boolean };
 }
 
-const sheetChip = (on: boolean) => `tap-target inline-flex min-h-tap items-center rounded-full border px-4 text-ui-13 ${on ? 'border-tea-gold bg-tea-accent-sub text-tea-text' : 'border-tea-border text-tea-text-sec hover:text-tea-text'}`;
+const sheetChip = (on: boolean) => `btn-chip tap-target${on ? ' is-active' : ''}`;
 
 // ─── Photo tile, the bag-shot view of an entry ──────────────────────────────
 // Image-led card for the Photos layout: capture photo (the bag), title or

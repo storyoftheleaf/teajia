@@ -113,7 +113,7 @@ export const CollectionsView: React.FC = () => {
             <button
               onClick={handleRefresh}
               disabled={refreshSpinning}
-              className="tap-target p-1.5 rounded-md text-tea-text-dim hover:text-tea-text-sec transition-colors disabled:opacity-50"
+              className="tap-target p-1.5 text-tea-text-dim hover:text-tea-text-sec transition-colors disabled:opacity-50"
               title="Refresh"
             >
               <RefreshCw size={14} className={refreshSpinning ? 'animate-spin' : ''} />
@@ -155,7 +155,7 @@ export const CollectionsView: React.FC = () => {
             <Inbox size={12} /> Inbound
             <span className="text-tea-text-dim normal-case tracking-normal">({inbound.length})</span>
             {unreadCount > 0 && (
-              <span className="ml-0.5 inline-flex items-center justify-center min-w-[16px] h-[16px] px-1 rounded-full cta-solid text-ui-9 font-semibold tabular-nums normal-case tracking-normal">
+              <span className="ml-0.5 inline-flex items-center justify-center min-w-[16px] h-[16px] px-1 rounded-full solid-mark text-ui-9 font-semibold tabular-nums normal-case tracking-normal">
                 {unreadCount}
               </span>
             )}

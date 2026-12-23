@@ -76,7 +76,7 @@ const RailButton: React.FC<RailButtonProps> = ({ label, accessibleLabel, onClick
       disabled={disabled}
       title={label}
       aria-label={accessibleLabel ?? label}
-      className={`tap-target flex flex-col items-center justify-center gap-1 w-[52px] min-h-[48px] rounded-[10px] px-0.5 py-1.5 transition-colors hover:bg-tea-surface disabled:opacity-40 disabled:cursor-not-allowed ${tone}`}
+      className={`tap-target flex flex-col items-center justify-center gap-1 w-[52px] min-h-[48px] px-0.5 py-1.5 transition-colors hover:bg-tea-surface disabled:opacity-40 disabled:cursor-not-allowed ${tone}`}
     >
       {children}
       <span className="text-ui-9 leading-none text-center" style={{ letterSpacing: '0.02em' }}>{label}</span>
@@ -213,7 +213,7 @@ export const InventoryActionRail: React.FC<InventoryActionRailProps> = ({
         aria-expanded={moreOpen}
         aria-label={moreOpen ? 'Fewer actions' : 'More actions'}
         title={moreOpen ? 'Fewer actions' : 'More actions'}
-        className="tap-target flex flex-col items-center justify-center gap-1 w-[52px] min-h-[48px] rounded-[10px] px-0.5 py-1.5 text-tea-text-sec transition-colors hover:bg-tea-surface"
+        className="tap-target flex flex-col items-center justify-center gap-1 w-[52px] min-h-[48px] px-0.5 py-1.5 text-tea-text-sec transition-colors hover:bg-tea-surface"
       >
         <MoreHorizontal size={19} aria-hidden="true" />
         <span className="text-ui-9 leading-none text-center" style={{ letterSpacing: '0.02em' }}>{moreOpen ? 'Less' : 'More'}</span>

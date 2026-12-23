@@ -6,7 +6,8 @@ import { LoadingSpinner } from './LoadingSpinner';
  * master style file, section 6), which decides shape, height, padding, type
  * and colour; this component only picks the class. `ghost` is the old name
  * for `quiet`; `danger` is the secondary outline in the error tone; `plain`
- * renders a bare <button> for callers that style themselves.
+ * renders a bare <button> for callers that style themselves. Add `btn-words`
+ * when a primary or secondary label carries a name, a figure or a sentence.
  */
 type ButtonVariant =
   | 'primary' | 'secondary' | 'quiet' | 'icon' | 'tab' | 'chip' | 'field'
@@ -62,7 +63,7 @@ export const Button: React.FC<ButtonProps> = ({
   return (
     <button className={classes} disabled={disabled || loading} {...props}>
       {loading ? (
-        <LoadingSpinner size="sm" className={variant === 'primary' ? 'border-t-tea-bg' : 'border-t-tea-gold'} />
+        <LoadingSpinner size="sm" className="border-t-tea-gold" />
       ) : (
         <>
           {icon && <span className="flex-shrink-0">{icon}</span>}

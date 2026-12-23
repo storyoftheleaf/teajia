@@ -345,7 +345,7 @@ function DropZone({ onFile, error }: { onFile: (f: File) => void; error?: string
           const file = e.dataTransfer.files?.[0];
           if (file) onFile(file);
         }}
-        className={`w-full rounded-md border border-dashed px-6 py-16 text-center transition-colors ${over ? 'border-tea-gold bg-tea-surface' : 'border-tea-border hover:border-tea-gold'}`}
+        className={`w-full border border-dashed px-6 py-16 text-center transition-colors ${over ? 'border-tea-gold bg-tea-surface' : 'border-tea-border hover:border-tea-gold'}`}
       >
         <span className="block text-tea-text text-ui-17 mb-1">Drop a PDF here</span>
         <span className="block text-tea-text-sec text-ui-14">or choose one</span>
@@ -454,7 +454,7 @@ function SectionRow(p: RowProps) {
             key={id}
             type="button"
             onClick={() => p.onTopics(p.chosen.filter(x => x !== id))}
-            className="text-ui-13 text-tea-text bg-tea-surface hover:bg-tea-elevated rounded px-2 py-0.5 transition-colors"
+            className="btn-secondary btn-words"
             title="Remove this topic"
           >
             {byId.get(id)?.name ?? id} <span aria-hidden="true" className="text-tea-text-sec">×</span>
@@ -488,7 +488,7 @@ function SectionRow(p: RowProps) {
                   onClick={() => p.onTogglePicture(pic.url)}
                   aria-pressed={!out}
                   aria-label={out ? 'Picture left out; click to keep it' : 'Picture kept; click to leave it out'}
-                  className={`relative h-20 rounded-[2px] overflow-hidden transition-opacity ${out ? 'opacity-30' : 'opacity-100'}`}
+                  className={`relative h-20 overflow-hidden transition-opacity ${out ? 'opacity-30' : 'opacity-100'}`}
                 >
                   <img src={pic.url} alt="" className="h-20 w-auto object-cover" />
                 </button>

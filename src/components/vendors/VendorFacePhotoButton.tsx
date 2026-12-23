@@ -84,11 +84,11 @@ export const VendorFacePhotoButton: React.FC<{
           disabled={saving}
           aria-label={`${label}: ${vendorName}`}
           title={label}
-          className="rounded-full bg-tea-surface border-tea-border hover:border-tea-gold"
+          className="btn-secondary btn-afloat"
           icon={saving ? <Loader2 size={15} className="animate-spin" /> : <Camera size={15} strokeWidth={1.5} />}
         />
       ) : (
-        <Button
+        <Button className="btn-words"
           type="button"
           variant={look === 'inline' ? 'quiet' : 'secondary'}
           size={look === 'inline' ? 'sm' : undefined}
@@ -157,7 +157,7 @@ export const VendorFaceAdjustButton: React.FC<{
           disabled={saving}
           aria-label={`${label}: ${vendorName}`}
           title={label}
-          className="rounded-full bg-tea-surface border-tea-border hover:border-tea-gold"
+          className="btn-secondary btn-afloat"
           icon={saving ? <Loader2 size={15} className="animate-spin" /> : <Crop size={15} strokeWidth={1.5} />}
         />
       ) : (

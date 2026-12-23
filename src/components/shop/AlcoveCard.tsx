@@ -347,7 +347,7 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
     card: productShareCard(item),
     url: siteUrl(publicHref || buildPublicProductHref({ id: item.id, slug: item.slug })),
   }), [item, publicHref]);
-  const { copied: shareCopied, share, sheet: shareSheet } = useCardShare(privatePreview ? null : shareTarget);
+  const { copied: shareCopied, share, sheet: shareSheet } = useCardShare();
   const handleShare = () => { void share(shareTarget); };
 
   void onClose;

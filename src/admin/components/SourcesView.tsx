@@ -959,7 +959,7 @@ export const SourcesView = () => {
             <button
               type="button"
               onClick={() => setShowOnlyIncomplete(v => !v)}
-              className={`shrink-0 ml-1.5 px-2 h-6 rounded-md text-ui-10 font-medium tabular-nums transition-colors ${showOnlyIncomplete ? 'bg-tea-gold/15 text-tea-gold' : 'bg-tea-gold/[0.07] text-tea-gold/80'}`}
+              className={`btn-chip shrink-0 ml-1.5${showOnlyIncomplete ? ' is-active' : ''}`}
               aria-pressed={showOnlyIncomplete}
             >
               {incompleteCount} need info
@@ -991,7 +991,7 @@ export const SourcesView = () => {
             trigger={(props) => (
               <button
                 {...props}
-                className={`w-9 h-9 flex items-center justify-center transition-colors rounded-md ${showMobileSort ? 'text-tea-gold' : 'text-tea-text-dim hover:text-tea-text-sec'}`}
+                className={`w-9 h-9 flex items-center justify-center transition-colors ${showMobileSort ? 'text-tea-gold' : 'text-tea-text-dim hover:text-tea-text-sec'}`}
               >
                 <ArrowUpDown size={15} />
               </button>
@@ -1041,7 +1041,7 @@ export const SourcesView = () => {
             trigger={(props) => (
               <button
                 {...props}
-                className={`w-9 h-9 flex items-center justify-center transition-colors rounded-md ${showOptions ? 'text-tea-gold' : 'text-tea-text-dim hover:text-tea-text-sec'}`}
+                className={`w-9 h-9 flex items-center justify-center transition-colors ${showOptions ? 'text-tea-gold' : 'text-tea-text-dim hover:text-tea-text-sec'}`}
               >
                 <MoreHorizontal size={15} />
               </button>
@@ -1095,7 +1095,7 @@ export const SourcesView = () => {
             <button
               type="button"
               onClick={() => setShowOnlyIncomplete(v => !v)}
-              className={`shrink-0 inline-flex items-center gap-1.5 px-2.5 h-7 rounded-md text-ui-11 font-medium tabular-nums transition-colors ${showOnlyIncomplete ? 'bg-tea-gold/15 text-tea-gold' : 'bg-tea-gold/[0.07] text-tea-gold/80 hover:bg-tea-gold/[0.12]'}`}
+              className={`btn-chip shrink-0${showOnlyIncomplete ? ' is-active' : ''}`}
               aria-pressed={showOnlyIncomplete}
               title="Vendors with no contact yet, tap to show only these"
             >
@@ -1122,11 +1122,7 @@ export const SourcesView = () => {
               {/* Toggle Edit Mode */}
               <button
                 onClick={() => setIsEditMode(!isEditMode)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs transition-colors ${
-                  isEditMode
-                    ? 'cta-solid font-semibold'
-                    : 'border border-tea-border text-tea-text-sec hover:text-tea-text hover:bg-tea-accent-sub'
-                }`}
+                className={`btn-chip ${isEditMode ? 'is-active' : ''}`}
               >
                 {isEditMode ? <Check size={13} /> : <Pencil size={13} />}
                 <span>{isEditMode ? 'Done' : 'Edit'}</span>
@@ -1156,7 +1152,7 @@ export const SourcesView = () => {
                     {...props}
                     aria-label="Show/Hide Columns"
                     title="Show/Hide Columns"
-                    className={`tap-target flex items-center gap-1 px-2 py-1.5 rounded-md text-xs transition-colors ${showColumnsPopover ? 'text-tea-gold bg-tea-surface' : 'text-tea-text-sec hover:text-tea-text hover:bg-tea-surface'}`}
+                    className={`btn-chip tap-target${showColumnsPopover ? ' is-active' : ''}`}
                   >
                     <Columns size={14} />
                     <span className="hidden xl:inline tracking-wide">Cols</span>
@@ -1191,7 +1187,7 @@ export const SourcesView = () => {
                     {...props}
                     aria-label="Group By"
                     title="Group By"
-                    className={`tap-target flex items-center gap-1 px-2 py-1.5 rounded-md text-xs transition-colors ${groupBy ? 'text-tea-gold bg-tea-surface' : 'text-tea-text-sec hover:text-tea-text hover:bg-tea-surface'}`}
+                    className={`btn-chip tap-target${groupBy ? ' is-active' : ''}`}
                   >
                     <Layers size={14} />
                     <span className="hidden xl:inline tracking-wide">Group</span>
@@ -1222,7 +1218,7 @@ export const SourcesView = () => {
                   <button
                     {...props}
                     aria-label="More options"
-                    className="tap-target p-1.5 text-tea-text-sec hover:text-tea-text transition-colors rounded-md hover:bg-tea-surface"
+                    className="tap-target p-1.5 text-tea-text-sec hover:text-tea-text transition-colors hover:bg-tea-surface"
                   >
                     <MoreHorizontal size={16} />
                   </button>
@@ -1332,20 +1328,20 @@ export const SourcesView = () => {
                       <div className="flex items-center gap-2 mt-2 pt-3 border-t border-tea-border">
                         <button
                           onClick={() => navigate(`/admin/vendors/${source.id}`)}
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs text-tea-text-sec hover:text-tea-text hover:bg-tea-surface transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs text-tea-text-sec hover:text-tea-text hover:bg-tea-surface transition-colors"
                         >
                           <ExternalLink size={12} /> Profile
                         </button>
                         <div className="ml-auto flex items-center gap-2">
                           <button
                             onClick={() => { setEditingSource(source); setIsModalOpen(true); }}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-tea-border text-xs text-tea-text-sec hover:text-tea-text hover:bg-tea-surface transition-colors"
+                            className="btn-secondary"
                           >
                             <Pencil size={12} /> Edit
                           </button>
                           <button
                             onClick={() => handleDelete(source)}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-tea-border text-xs text-tea-text-sec hover:text-tea-error transition-colors"
+                            className="btn-secondary btn-danger"
                           >
                             <Trash2 size={12} /> Delete
                           </button>
@@ -1924,7 +1920,7 @@ export const SourcesView = () => {
                             key={entry.id}
                             type="button"
                             onClick={() => navigate(`/admin/compass?tab=sourcing&entry=${encodeURIComponent(entry.id)}`)}
-                            className="w-full flex items-center gap-2 py-1.5 text-xs rounded-md hover:bg-tea-surface/50 transition-colors text-left -mx-1 px-1"
+                            className="w-full flex items-center gap-2 py-1.5 text-xs hover:bg-tea-surface/50 transition-colors text-left -mx-1 px-1"
                           >
                             {entry.photos?.[0] && (
                               <img src={mediaUrl(entry.photos[0])} alt="" className="w-6 h-6 rounded object-cover flex-shrink-0 border border-tea-border" loading="lazy" />

@@ -215,22 +215,14 @@ const GuestInviteClaimPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setMethod('whatsapp')}
-              className={`flex-1 py-2 rounded-md text-ui-12 font-medium border transition-colors ${
-                method === 'whatsapp'
-                  ? 'cta-solid border-tea-gold'
-                  : 'bg-tea-surface text-tea-text-sec border-tea-border hover:text-tea-text'
-              }`}
+              className={`btn-chip flex-1 ${method === 'whatsapp' ? 'is-active' : ''}`}
             >
               WhatsApp
             </button>
             <button
               type="button"
               onClick={() => setMethod('email')}
-              className={`flex-1 py-2 rounded-md text-ui-12 font-medium border transition-colors ${
-                method === 'email'
-                  ? 'cta-solid border-tea-gold'
-                  : 'bg-tea-surface text-tea-text-sec border-tea-border hover:text-tea-text'
-              }`}
+              className={`btn-chip flex-1 ${method === 'email' ? 'is-active' : ''}`}
             >
               Email
             </button>

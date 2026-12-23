@@ -267,7 +267,7 @@ export const EditOrderModal: React.FC<EditOrderModalProps> = ({
                           type="button"
                           key={product.id}
                           onClick={() => addProduct(product)}
-                          className="w-full min-h-tap text-left px-2 rounded-md text-ui-13 hover:bg-tea-accent-sub transition-colors flex justify-between items-center gap-2"
+                          className="w-full min-h-tap text-left px-2 text-ui-13 hover:bg-tea-accent-sub transition-colors flex justify-between items-center gap-2"
                         >
                           <span className="text-tea-text truncate">{product.givenName || product.productName}</span>
                           <span className="text-tea-text-sec text-ui-12 shrink-0 num">${product.pricePerGramUSD.toFixed(2)}/g</span>

@@ -337,6 +337,7 @@ describe('QuickInvoiceModal linked sales behavior', () => {
       await page.getByRole('button', { name: 'Retry sharing' }).click();
       await expect.poll(() => page.evaluate(() => (window as any).shareCalls)).toBe(2);
       expect(await page.evaluate(() => (window as any).quickInvoiceTest.invoiceCalls().length)).toBe(1);
-    });
+    // The first PDF loads the PDF code cold, so the test gets longer than the 20s its own waits allow.
+    }, 45_000);
   }
 });

@@ -102,7 +102,7 @@ const Known: React.FC<{ label: string; value: unknown; children: React.ReactNode
   if (filled || open) return <>{children}</>;
   return (
     <button type="button" onClick={() => setOpen(true)}
-      className="tap-target inline-flex items-center py-1.5 rounded-full border border-admin-border px-3 text-ui-12 text-admin-text-dim hover:text-admin-text">
+      className="btn-chip tap-target">
       + {label}
     </button>
   );

@@ -593,7 +593,7 @@ const TastingNoteRow: React.FC<{
         onClick={onDelete}
         aria-label="Delete note"
         title="Delete note"
-        className="shrink-0 p-1 mt-0.5 text-admin-text-dim hover:text-admin-text rounded-md transition-colors"
+        className="shrink-0 p-1 mt-0.5 text-admin-text-dim hover:text-admin-text transition-colors"
       >
         <XIcon size={13} />
       </button>
@@ -917,7 +917,7 @@ export const ImageManager = ({ product, onUpdate }: {
                 onClick={() => pickFile(i, false)}
                 disabled={uploadingSlot !== null}
                 aria-label={`Add ${slotLabels[i].toLowerCase()} image`}
-                className="w-full h-full rounded-md bg-admin-input hover:bg-admin-elevated transition-colors flex flex-col items-center justify-center gap-1.5 cursor-pointer group"
+                className="w-full h-full bg-admin-input hover:bg-admin-elevated transition-colors flex flex-col items-center justify-center gap-1.5 cursor-pointer group"
               >
                 {uploadingSlot === i ? (
                   <Loader2 size={16} className="text-admin-text-dim animate-spin" aria-hidden="true" />
@@ -1423,7 +1423,7 @@ const ProductEditPanelImpl: React.FC<ProductEditPanelProps> = ({
               onClick={onClose}
               aria-label="Close product panel"
               title="Close (Esc)"
-              className="p-2 -ml-0.5 text-admin-text-sec hover:text-admin-text transition-colors rounded-md hover:bg-admin-elevated"
+              className="p-2 -ml-0.5 text-admin-text-sec hover:text-admin-text transition-colors hover:bg-admin-elevated"
             >
               <XIcon size={17} aria-hidden="true" />
             </button>
@@ -1442,14 +1442,14 @@ const ProductEditPanelImpl: React.FC<ProductEditPanelProps> = ({
                 onClick={() => prevProduct && onNavigate?.(prevProduct)}
                 aria-label="Previous product"
                 title="Previous (←)"
-                className="p-2 text-admin-text-sec hover:text-admin-text transition-colors rounded-md hover:bg-admin-elevated disabled:opacity-30"
+                className="p-2 text-admin-text-sec hover:text-admin-text transition-colors hover:bg-admin-elevated disabled:opacity-30"
                 disabled={!prevProduct || !onNavigate}
               ><ChevronLeft size={17} aria-hidden="true" /></button>
               <button
                 onClick={() => nextProduct && onNavigate?.(nextProduct)}
                 aria-label="Next product"
                 title="Next (→)"
-                className="p-2 text-admin-text-sec hover:text-admin-text transition-colors rounded-md hover:bg-admin-elevated disabled:opacity-30"
+                className="p-2 text-admin-text-sec hover:text-admin-text transition-colors hover:bg-admin-elevated disabled:opacity-30"
                 disabled={!nextProduct || !onNavigate}
               ><ChevronRight size={17} aria-hidden="true" /></button>
             </div>

@@ -47,7 +47,7 @@ const TrackingField: React.FC<{ order: ShopOrder; onSave: (text: string) => Prom
       className="min-w-0 truncate text-left text-ui-12 text-tea-text-sec">Tracking <span className="font-mono text-tea-text">{order.trackingNumber}</span></button>;
   }
   return <button type="button" onClick={() => { setDraft(''); setEditing(true); }}
-    className="h-8 flex-1 min-w-0 px-2.5 border border-dashed border-tea-border rounded-md text-left text-ui-12 text-tea-text-sec hover:text-tea-text">Paste a tracking number</button>;
+    className="h-8 flex-1 min-w-0 px-2.5 border border-dashed border-tea-border text-left text-ui-12 text-tea-text-sec hover:text-tea-text">Paste a tracking number</button>;
 };
 
 const OrderRow: React.FC<{ order: ShopOrder; onReceived: (text: string) => void; onReview: (orderId: string) => void }> = ({ order, onReceived, onReview }) => {

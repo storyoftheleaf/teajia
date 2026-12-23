@@ -101,7 +101,7 @@ function TrackingField({purchase, busy, save}: {purchase:PurchaseOrder; busy:boo
   const [value,setValue] = useState(purchase.tracking_number || '');
   useEffect(() => setValue(purchase.tracking_number || ''), [purchase.id,purchase.tracking_number]);
   const dirty = value.trim() !== (purchase.tracking_number || '');
-  return <label>Tracking<input aria-label={`Tracking for ${purchase.vendor_name}`} value={value} onChange={event=>setValue(event.target.value)} disabled={busy}/>{dirty && <button type="button" className="tap-target purchase-tracking-button" disabled={busy} onClick={()=>void save(value.trim())}>Save</button>}</label>;
+  return <label>Tracking<input aria-label={`Tracking for ${purchase.vendor_name}`} value={value} onChange={event=>setValue(event.target.value)} disabled={busy}/>{dirty && <button type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button" disabled={busy} onClick={()=>void save(value.trim())}>Save</button>}</label>;
 }
 
 type NewFormProps = { onClose: () => void; onSubmit: (data: Parameters<typeof api.purchaseOrders.create>[0]) => Promise<void>; submitting: boolean };
@@ -432,7 +432,7 @@ export function PurchaseTrackingView({ NewForm, MatchForm, initialOpen }: { NewF
   return <section className="purchase-tracking font-sans text-ui-12 text-tea-text bg-tea-bg pb-nav-gap" aria-label="Purchases and deliveries">
     <header className="purchase-tracking-header">
       <div><h1 className={T.h2}>Purchases</h1></div>
-      <div className="purchase-tracking-tools">{canResolveReferral && <Link to="/admin/purchase-orders/map" className="tap-target purchase-tracking-button">Map</Link>}<button type="button" className="tap-target purchase-tracking-button" disabled={isFetching} onClick={() => { void refetch(); void logisticsQuery.refetch(); }} aria-label="Refresh purchases"><RefreshCw size={14} className={isFetching ? 'animate-spin' : ''}/></button><button type="button" className="tap-target purchase-tracking-button purchase-tracking-add" aria-label="Add purchase" onClick={() => setNewForm(true)}><Plus size={14}/><span>Add purchase</span></button></div>
+      <div className="purchase-tracking-tools">{canResolveReferral && <Link to="/admin/purchase-orders/map" className="btn-secondary btn-sm btn-words purchase-tracking-button">Map</Link>}<button type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button" disabled={isFetching} onClick={() => { void refetch(); void logisticsQuery.refetch(); }} aria-label="Refresh purchases"><RefreshCw size={14} className={isFetching ? 'animate-spin' : ''}/></button><button type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button purchase-tracking-add" aria-label="Add purchase" onClick={() => setNewForm(true)}><Plus size={14}/><span>Add purchase</span></button></div>
       {logistics && <LogisticsServices key={`services:${accountId}`} services={logistics.services || []} tracking={logistics} accountId={accountId} busy={busy} mutate={mutate}/>}
       {logistics && <LogisticsAddresses key={`addresses:${accountId}`} addresses={logistics.addresses || []} services={logistics.services || []} accountId={accountId} busy={busy} mutate={mutate}/>}
     </header>
@@ -443,18 +443,18 @@ export function PurchaseTrackingView({ NewForm, MatchForm, initialOpen }: { NewF
     </div>
     {shipmentsForPurchaseId && <div className="purchase-tracking-notice flex flex-wrap items-center justify-between gap-2">
       <p>{logisticsQuery.isPending ? 'Opening shipments…' : visibleShipments.length ? 'Shipments for this supplier order' : 'No active shipment for this supplier order'}</p>
-      <Button variant="plain" type="button" className="tap-target purchase-tracking-button" onClick={clearPurchaseShipmentFilter}>Show all purchases</Button>
+      <Button variant="plain" type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button" onClick={clearPurchaseShipmentFilter}>Show all purchases</Button>
     </div>}
-    {logisticsQuery.isError && <p role="alert" className="purchase-tracking-notice">Logistics tracking could not be refreshed.<button type="button" className="tap-target purchase-tracking-button" onClick={() => void logisticsQuery.refetch()}>Refresh logistics</button></p>}
-    {error && <p role="alert" className="purchase-tracking-notice">{error}<button type="button" className="tap-target purchase-tracking-button" onClick={() => setError('')}>Dismiss</button></p>}
-    {isError && <p role="alert" className="purchase-tracking-notice">Purchases could not be refreshed.<button type="button" className="tap-target purchase-tracking-button" onClick={() => void refetch()}>Refresh purchases</button></p>}
+    {logisticsQuery.isError && <p role="alert" className="purchase-tracking-notice">Logistics tracking could not be refreshed.<button type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button" onClick={() => void logisticsQuery.refetch()}>Refresh logistics</button></p>}
+    {error && <p role="alert" className="purchase-tracking-notice">{error}<button type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button" onClick={() => setError('')}>Dismiss</button></p>}
+    {isError && <p role="alert" className="purchase-tracking-notice">Purchases could not be refreshed.<button type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button" onClick={() => void refetch()}>Refresh purchases</button></p>}
     {isPending && <p role="status" className="purchase-tracking-notice"><Loader2 size={16} className="animate-spin"/>{reviewId ? 'Opening supplier order…' : 'Loading purchases…'}</p>}
-    {!isPending && !isError && reviewId && !selectedPurchase && <p role="status" className="purchase-tracking-notice">Purchase unavailable in this shop.<button type="button" className="tap-target purchase-tracking-button" onClick={() => setOpen(null)}>Back to purchases</button></p>}
-    {!isPending && !isError && !visible.length && !visibleShipments.length && <p className="purchase-tracking-notice">{hasFilters ? 'No purchases match these filters.' : 'No purchases recorded yet.'}{hasFilters && <button type="button" className="tap-target purchase-tracking-button" onClick={clearFilters}>Clear filters</button>}</p>}
+    {!isPending && !isError && reviewId && !selectedPurchase && <p role="status" className="purchase-tracking-notice">Purchase unavailable in this shop.<button type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button" onClick={() => setOpen(null)}>Back to purchases</button></p>}
+    {!isPending && !isError && !visible.length && !visibleShipments.length && <p className="purchase-tracking-notice">{hasFilters ? 'No purchases match these filters.' : 'No purchases recorded yet.'}{hasFilters && <button type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button" onClick={clearFilters}>Clear filters</button>}</p>}
     {(attentionRows.length > 0 || queuedReferrals.length > 0) && <section className="purchase-review-queue">
       <header><h2 className={T.label}>Needs attention <span>{attentionRows.length + queuedReferrals.length}</span></h2></header>
       <div>{queuedReferrals.map(({ referral, shipment, line }) => <Button variant="plain" key={referral.id} type="button"
-        className="tap-target purchase-tracking-button flex flex-wrap justify-between w-full gap-x-3 text-left"
+        className="btn-secondary btn-sm btn-words purchase-tracking-button flex flex-wrap justify-between w-full gap-x-3 text-left"
         aria-haspopup="dialog" onClick={() => setReviewingReferral({ id: referral.id, accountId })}>
         <strong>{line.product_name}</strong><span>Studio referral · {shipment.tracking_number || shipment.logistics_company_name}</span>
       </Button>)}{attentionRows.map(row => renderPurchase(row))}</div>
@@ -497,7 +497,7 @@ export function PurchaseTrackingView({ NewForm, MatchForm, initialOpen }: { NewF
           {places.incoming.length > 0 && <section className="purchase-place min-w-0 flex-1" aria-label={`Coming to ${group.name}`}>
             <header><h3 className={T.label}>Supplier → {group.name}</h3><span>{places.incoming.length} {places.incoming.length === 1 ? 'parcel' : 'parcels'}</span></header>
             <div className="purchase-place-body">{places.incoming.map(order => <div className="purchase-parcel" key={order.purchase_id}>
-              <div className="purchase-parcel-heading"><button type="button" className="tap-target purchase-place-link" onClick={() => setOpen(order.purchase_id)}>{order.vendor_name || 'Supplier'}</button><button type="button" className="tap-target purchase-tracking-button" disabled={busy} aria-label={`Arrived at ${group.name}: ${order.vendor_name}`} onClick={() => void mutatePurchase(order.purchase_id, () => api.logistics.markAtLogistics(order.purchase_id))}>Arrived</button></div>
+              <div className="purchase-parcel-heading"><button type="button" className="tap-target purchase-place-link" onClick={() => setOpen(order.purchase_id)}>{order.vendor_name || 'Supplier'}</button><button type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button" disabled={busy} aria-label={`Arrived at ${group.name}: ${order.vendor_name}`} onClick={() => void mutatePurchase(order.purchase_id, () => api.logistics.markAtLogistics(order.purchase_id))}>Arrived</button></div>
               <LogisticsTrackingUpdate update={order.tracking_update} emptyLabel={order.inbound_tracking_number ? 'No parcel update reported' : 'Awaiting tracking number'}/>
               <ParcelContents order={order} openPurchase={setOpen}/>
               {order.warehouse_address && <p className="purchase-parcel-reference"><span>To {order.warehouse_address.label}</span><span>{[order.warehouse_address.address_lines, order.warehouse_address.city].filter(Boolean).join(', ')}</span></p>}

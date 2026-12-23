@@ -427,7 +427,7 @@ export const RecipientTypeahead: React.FC<RecipientTypeaheadProps> = ({
                     <button
                       type="button"
                       onClick={() => setTagsExpanded(v => !v)}
-                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-ui-12 text-tea-text-sec hover:text-tea-text hover:bg-tea-elevated/70 transition-colors"
+                      className="inline-flex items-center gap-1 px-2 py-0.5 text-ui-12 text-tea-text-sec hover:text-tea-text hover:bg-tea-elevated/70 transition-colors"
                     >
                       +{overflowTags.length} more
                     </button>

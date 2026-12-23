@@ -529,7 +529,7 @@ export const CollectionEditView: React.FC = () => {
                 />
                 <button
                   onClick={handleHeroRemove}
-                  className="absolute top-2 right-2 p-1.5 bg-tea-bg/80 rounded-md text-tea-text-sec hover:text-tea-text transition-colors"
+                  className="absolute top-2 right-2 p-1.5 bg-tea-bg/80 text-tea-text-sec hover:text-tea-text transition-colors"
                   aria-label="Remove hero image"
                 >
                   <XIcon size={14} />
@@ -934,11 +934,7 @@ const AddProductsSheet: React.FC<{
     <button
       type="button"
       onClick={() => setTopFilter(key)}
-      className={`px-2.5 py-1 rounded-md text-ui-11 tracking-wide transition-colors ${
-        topFilter === key
-          ? 'bg-tea-gold/15 text-tea-text'
-          : 'bg-tea-elevated/60 text-tea-text-sec hover:text-tea-text hover:bg-tea-elevated'
-      }`}
+      className={`btn-chip${topFilter === key ? ' is-active' : ''}`}
     >
       {label} <span className="text-tea-text-dim num ml-0.5">{count}</span>
     </button>
@@ -992,11 +988,7 @@ const AddProductsSheet: React.FC<{
                     key={t}
                     type="button"
                     onClick={() => setTeaSubFilter(active ? null : t)}
-                    className={`px-2 py-0.5 rounded-md text-ui-11 transition-colors ${
-                      active
-                        ? 'bg-tea-gold/12 text-tea-gold'
-                        : 'text-tea-text-sec hover:text-tea-text hover:bg-tea-elevated/60'
-                    }`}
+                    className={`btn-chip${active ? ' is-active' : ''}`}
                   >
                     {t} <span className={`num ml-0.5 ${active ? 'text-tea-gold/70' : 'text-tea-text-dim'}`}>{c}</span>
                   </button>
@@ -1006,7 +998,7 @@ const AddProductsSheet: React.FC<{
                 <button
                   type="button"
                   onClick={() => setTeaSubFilter(null)}
-                  className="px-2 py-0.5 rounded-md text-ui-11 text-tea-text-dim hover:text-tea-text transition-colors"
+                  className="px-2 py-0.5 text-ui-11 text-tea-text-dim hover:text-tea-text transition-colors"
                 >
                   Clear
                 </button>
@@ -1030,7 +1022,7 @@ const AddProductsSheet: React.FC<{
                   <li key={p.id}>
                     <button
                       onClick={() => toggle(p.id)}
-                      className={`w-full flex items-center gap-3 px-2 py-1.5 rounded-md text-left transition-colors ${
+                      className={`w-full flex items-center gap-3 px-2 py-1.5 text-left transition-colors ${
                         isSelected ? 'bg-tea-gold-lt' : 'hover:bg-tea-bg'
                       }`}
                     >
@@ -1205,7 +1197,7 @@ const AddPublicationSheet: React.FC<{
               role="tab"
               aria-selected={mode === 'person'}
               onClick={() => { setMode('person'); setError(null); }}
-              className={`flex items-center justify-center gap-1.5 py-2 text-ui-11 uppercase tracking-wide rounded-md transition-colors ${
+              className={`flex items-center justify-center gap-1.5 py-2 text-ui-11 uppercase tracking-wide transition-colors ${
                 mode === 'person' ? 'bg-tea-surface text-tea-text' : 'text-tea-text-sec hover:text-tea-text'
               }`}
             >
@@ -1216,7 +1208,7 @@ const AddPublicationSheet: React.FC<{
               role="tab"
               aria-selected={mode === 'tag'}
               onClick={() => { setMode('tag'); setError(null); }}
-              className={`flex items-center justify-center gap-1.5 py-2 text-ui-11 uppercase tracking-wide rounded-md transition-colors ${
+              className={`flex items-center justify-center gap-1.5 py-2 text-ui-11 uppercase tracking-wide transition-colors ${
                 mode === 'tag' ? 'bg-tea-surface text-tea-text' : 'text-tea-text-sec hover:text-tea-text'
               }`}
             >
@@ -1227,7 +1219,7 @@ const AddPublicationSheet: React.FC<{
               role="tab"
               aria-selected={mode === 'store'}
               onClick={() => { setMode('store'); setError(null); }}
-              className={`flex items-center justify-center gap-1.5 py-2 text-ui-11 uppercase tracking-wide rounded-md transition-colors ${
+              className={`flex items-center justify-center gap-1.5 py-2 text-ui-11 uppercase tracking-wide transition-colors ${
                 mode === 'store' ? 'bg-tea-surface text-tea-text' : 'text-tea-text-sec hover:text-tea-text'
               }`}
             >
@@ -1273,7 +1265,7 @@ const AddPublicationSheet: React.FC<{
                         <button
                           type="button"
                           onClick={() => setSelectedTag(t.tag)}
-                          className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-colors ${
+                          className={`w-full flex items-center gap-3 px-3 py-2.5 text-left transition-colors ${
                             isSel ? 'bg-tea-gold-lt' : 'bg-tea-bg hover:bg-tea-elevated'
                           }`}
                         >
@@ -1323,7 +1315,7 @@ const AddPublicationSheet: React.FC<{
                         <button
                           type="button"
                           onClick={() => setSelectedStoreId(s.id)}
-                          className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-colors ${
+                          className={`w-full flex items-center gap-3 px-3 py-2.5 text-left transition-colors ${
                             isSel ? 'bg-tea-gold-lt' : 'bg-tea-bg hover:bg-tea-elevated'
                           }`}
                         >
@@ -1352,7 +1344,7 @@ const AddPublicationSheet: React.FC<{
           <button
             onClick={submit}
             disabled={!canSubmit || submitting || disabled}
-            className="btn-primary"
+            className="btn-primary btn-words"
           >
             {submitting
               ? <><Loader2 size={13} className="animate-spin" /> Sending…</>
@@ -1425,7 +1417,7 @@ const PublicationSuccessCard: React.FC<{
               </div>
               <button
                 onClick={copyUrl}
-                className="flex items-center gap-1.5 px-3 py-2 bg-tea-elevated text-tea-text rounded-xl text-ui-11 uppercase tracking-wide hover:bg-tea-gold-lt hover:text-tea-gold transition-colors"
+                className="btn-secondary"
               >
                 {copied ? <><Check size={11} /> Copied</> : <><Copy size={11} /> Copy</>}
               </button>
@@ -1444,7 +1436,7 @@ const PublicationSuccessCard: React.FC<{
                       href={buildWhatsAppUrl(r.phone || '', messageFor(r))}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2.5 px-3 py-2.5 bg-tea-bg border border-tea-border rounded-xl hover:border-tea-gold/40 hover:bg-tea-elevated transition-colors group"
+                      className="flex items-center gap-2.5 px-3 py-2.5 bg-tea-bg border border-tea-border hover:border-tea-gold/40 hover:bg-tea-elevated transition-colors group"
                     >
                       <MessageCircle size={13} className="text-tea-gold flex-shrink-0" />
                       <div className="flex-1 min-w-0">

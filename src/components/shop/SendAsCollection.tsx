@@ -29,7 +29,7 @@ export function SendAsCollection({ productIds, startOpen = false, onMade, onClos
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [made, setMade] = useState<{ url: string; title: string; leftOut: number } | null>(null);
-  const { copied, copy, share, sheet } = useCardShare(made ? { card: collectionCard(made.title), url: made.url } : null);
+  const { copied, copy, share, sheet } = useCardShare();
 
   if (!productIds.length) return null;
   const count = `${productIds.length} ${productIds.length === 1 ? 'tea' : 'teas'}`;
@@ -112,7 +112,7 @@ export function SendAsCollection({ productIds, startOpen = false, onMade, onClos
           {error && <p className="font-body text-ui-12 text-tea-error" role="alert">{error}</p>}
           <div className="flex items-center justify-between gap-3">
             <button type="button" onClick={() => { setOpen(false); onClose?.(); }} className="btn-quiet tap-target">Cancel</button>
-            <button type="button" onClick={make} disabled={busy} className="btn-primary tap-target">
+            <button type="button" onClick={make} disabled={busy} className="btn-primary tap-target btn-words">
               <Send size={13} /> {busy ? 'Making the link' : `Make the link for ${count}`}
             </button>
           </div>

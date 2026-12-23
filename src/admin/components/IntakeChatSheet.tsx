@@ -244,7 +244,7 @@ export const IntakeChatSheet: React.FC<Props> = ({ importId, itemId, itemLabel, 
                 type="button"
                 onClick={() => void post('unknown')}
                 disabled={busy}
-                className="tap-target inline-flex items-center gap-1.5 text-ui-11 px-2.5 py-1 rounded-full bg-tea-elevated border border-tea-border text-tea-text-sec hover:text-tea-text transition-colors disabled:opacity-50"
+                className="btn-secondary"
               >
                 <HelpCircle size={11} /> Unknown
               </button>
@@ -252,7 +252,7 @@ export const IntakeChatSheet: React.FC<Props> = ({ importId, itemId, itemLabel, 
                 type="button"
                 onClick={() => void post('skip')}
                 disabled={busy}
-                className="tap-target inline-flex items-center gap-1.5 text-ui-11 px-2.5 py-1 rounded-full bg-tea-elevated border border-tea-border text-tea-text-sec hover:text-tea-text transition-colors disabled:opacity-50"
+                className="btn-secondary"
               >
                 <SkipForward size={11} /> Skip
               </button>

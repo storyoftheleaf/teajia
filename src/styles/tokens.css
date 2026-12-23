@@ -108,7 +108,7 @@
   --fs-price: 14px;          /* prices, specs (Lora figures) */
   --fs-button: 13px;
   --fs-button-sm: 13px;
-  --fs-button-lg: 14px;
+  --fs-button-caps: 12px;    /* the spaced capitals of primary and secondary */
   --fs-admin-table: 13px;    /* manage-room table rows */
   --fs-field: 13px;          /* text inside inputs, selects, field buttons */
   --fs-article-body: clamp(16px, 2vw, 18px);   /* magazine story paragraphs */
@@ -250,8 +250,12 @@
   --wisdom-shadow-brush: 0 4px 30px rgb(0 0 0 / 0.9);
   --wisdom-plate-hero-h: 560px;
   --wisdom-plate-hero-h-phone: 420px;
-  --wisdom-band-h: 660px;
-  --wisdom-band-h-phone: 520px;
+  --wisdom-panel-w: 560px;                       /* the plate beside the full-screen web */
+  --wisdom-panel-hero-h: 340px;
+  --wisdom-search-w: 240px;
+  --wisdom-tools-w: 520px;                       /* room the map's head leaves for the search and views */
+  --wisdom-full-top: 140px;                      /* Named ties start under the map's head */
+  --wisdom-full-bottom: 80px;                    /* on a phone the views sit over the foot of Named ties */
   --wisdom-thumb: 54px;
   --wisdom-hairline: 1px;
   --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
@@ -435,9 +439,10 @@
 
    A finger needs 44px (WCAG 2.5.5); a mouse does not. On a phone or tablet the
    floor stays 44px. With a precise pointer (mouse, trackpad) it drops to 28px,
-   so desktop controls sit at their own padding, 28-34px, instead of being
+   so desktop controls sit at their own height, 30px, instead of being
    inflated to a finger target nobody is using (Adrian's density rule,
-   UI audit 2026-11-18). */
+   UI audit 2026-11-18). --control-h is the height a control is drawn at:
+   36px on a touch screen, inside the 44px a finger gets. */
 :root {
   --tap-min: 44px;
   /* The table card on Host a table (src/components/host/tableCard). */
@@ -447,15 +452,15 @@
   --table-card-cal-day-h: 64px;
   --table-card-door-h: 68px;
   --table-card-tile-h: 104px;
-  --control-h-sm: 28px;
-  --control-h: 32px;
+  --control-h-sm: 30px;
+  --control-h: 36px;
   --control-h-lg: 36px;
   /* Curate's slim gold Save, and a Curate card's one-line row. */
   --control-h-slim: 34px;
-  --radius-control: 4px;
+  --radius-control: 0;
 }
 @media (hover: hover) and (pointer: fine) {
-  :root { --tap-min: 28px; }
+  :root { --tap-min: 28px; --control-h: 30px; }
 }
 /* The Curate capture form is a field tool, built on 44px rows whose pairs
    (Type and Year, Origin and Era, Journey/Scan/Photo) align by sharing that
@@ -468,14 +473,6 @@
 
 :root {
   color-scheme: dark;
-
-  /* The order block on the standing bar. Tan rather than the bronze accent:
-     browner and less yellow, so a solid block of it can never read as a
-     louder version of the gold used for links and marks. */
-  --tea-plate-tan: #a08a66;
-  /* One step up for press and hover, so the state change is felt without
-     the button jumping into a different colour family. */
-  --tea-plate-tan-lift: #b09a76;
 
   /* Fine grain, shared by the paper ground and the label plate. Same figure
      as TEXTURES.alcoveGrain in designTokens, held here so CSS can reach it. */
@@ -620,6 +617,9 @@
      every existing surface is lighter than --tea-bg. */
   --tea-sunken: #191714;
   --tea-sunken-rgb: 25 23 20;
+  /* The tea's order bar on a phone is a dark island in light mode; without this
+     its ground stayed cream under cream words. */
+  --tea-ledger-rgb: 46 39 32;
   --tea-elevated: #423d36;
   --tea-elevated-rgb: 66 61 54;
   --tea-text: #ede4d4;
@@ -921,7 +921,6 @@
   --text-link: var(--tea-readgold);
   --text-price: var(--tea-text);
   --text-error: var(--tea-error);
-  --text-on-primary: var(--tea-bg);    /* words on the solid bronze button */
   --text-article-body: var(--tj-read-taupe);
   --text-article-lead: var(--tj-read-ink);
   --text-article-heading: var(--tj-read-cream);
@@ -940,112 +939,156 @@ body {
    6. BUTTONS: the only place a button's shape, size and colour are written
    ============================================================ */
 
-/* The one solid buy-button treatment, so a surface cannot opt out of the
-   measurement by writing the gold fill and the cream text out by hand. Compose
-   it with whatever shape and type role the surface needs; this carries colour
-   only.
+/* Fine keyline (Adrian, 2026-12-23: "Yes, fine key line is perfect"). Every
+   button is one hairline frame with square corners. Nothing is filled until it
+   is chosen or touched, and the one gold is only ever a line or a wash.
 
-   Round nine pointed the shared `<Button variant="primary">` at this class and
-   swept 101 hand-written spellings out of src/components. lint-colors.sh
-   rule 12 blocks the pair from being written again on those paths. */
-.cta-solid {
-  background: var(--tea-gold-solid);
-  color: var(--tea-bg);
-}
-.cta-solid:hover:not(:disabled) {
-  background: var(--tea-gold-solid-hover);
-}
-
-/* Outline button that fills on hover. Same measured pair, applied on hover
-   only, so an outline CTA does not have to spell the fill and the text out and
-   reintroduce the 4.10:1 light-mode pairing at the exact moment the pointer is
-   on it. */
-.cta-solid-hover:hover:not(:disabled) {
-  background: var(--tea-gold-solid);
-  color: var(--tea-bg);
-}
-
-/* ---- The seven button variants -------------------------------------------
+   ---- The seven button variants -------------------------------------------
    Every button on the site is one of these. The shared <Button> component
    (src/components/shared/Button.tsx) hands them out; a raw <button> takes the
    class directly. Shape, height, padding, type and colour are decided here
-   only, so a button never carries px-/py-/text-/rounded- utilities of its own.
+   only, so a button never carries px-/py-/text-/rounded-/border- utilities of
+   its own.
 
-     primary    solid bronze, the one main action on a screen
-     secondary  hairline outline, the alternative to primary
-     quiet      no box until hover, for low-weight actions (Cancel, Edit)
+     primary    the brighter frame over a faint wash, the one main action
+     secondary  a fainter frame, the alternative to primary
+     quiet      the word alone, for low-weight actions (Cancel, Edit)
      icon       square, an icon alone
      tab        underlined word, one of a set of views
-     chip       small outlined toggle, one of a set of filters
+     chip       small framed toggle, one of a set of filters
      field      looks like an input: a select, date or picker trigger
 
-   Sizes: add .btn-sm (28px) or .btn-lg (36px); the default is 32px with a
-   mouse. Every size stays 44px tall on a touch screen through --tap-min.
-   Tone: add .btn-danger to secondary or quiet for a destructive action. */
+   Primary and secondary are small spaced capitals. Add .btn-words when the
+   label carries a name, a figure or a sentence ("Approve Mei", "85 Yuan/kg").
+   Sizes: every button on a row is one height (30px with a mouse, 36px drawn
+   inside a 44px touch area on a phone). .btn-sm only closes up the sides;
+   .btn-lg is 36px everywhere. Add .btn-afloat to a button that sits over a
+   photo or over a page that scrolls beneath it: it gets a solid ground.
+   Tone: add .btn-danger to secondary or quiet for a destructive action.
+
+   How the touch area works: the box is as tall as the finger needs and its top
+   and bottom borders are clear, so the frame (an inset shadow) and the wash
+   (clipped to the padding box) draw at --btn-face. A border- utility on the
+   element breaks that. */
 :root {
-  --btn-pad-x: 12px;
-  --btn-pad-x-sm: 10px;
-  --btn-pad-x-lg: 16px;
-  --btn-gap: 6px;
+  --btn-pad-x: 16px;
+  --btn-pad-x-sm: 12px;
+  --btn-pad-x-lg: 20px;
+  --btn-pad-x-quiet: 8px;
+  --btn-gap: 7px;
   --btn-weight: var(--fw-semibold);
+  --btn-track: 0.12em;
+  --btn-icon-size: 14px;
+  --btn-icon-size-alone: 16px;
   --btn-disabled-opacity: 0.4;
-  --chip-pad-x: 10px;
-  --tab-underline: 2px;
+  --btn-slab-max: 22rem;        /* a full-width button never grows into a slab */
+  --chip-pad-x: 12px;
+  --tab-underline: 1px;
+  --key-strong: rgb(var(--tea-gold-rgb) / 0.72);
+  --key: rgb(var(--tea-gold-rgb) / 0.3);
+  --key-touched: rgb(var(--tea-gold-rgb) / 0.55);
+  --key-faint: rgb(var(--tea-gold-rgb) / 0.2);
+  --wash: rgb(var(--tea-gold-rgb) / 0.08);
+  --wash-lead: rgb(var(--tea-gold-rgb) / 0.09);
+  --wash-pressed: rgb(var(--tea-gold-rgb) / 0.16);
+  --wash-chosen: rgb(var(--tea-gold-rgb) / 0.2);
+  --focus-frame: inset 0 0 0 var(--border-w) var(--tea-gold-lt), inset 0 0 0 3px rgb(var(--tea-gold-rgb) / 0.34);
 }
 
 .btn-primary, .btn-secondary, .btn-quiet, .btn-icon, .btn-chip, .btn-field, .btn-tab {
+  --btn-face: var(--control-h);
+  --btn-box: max(var(--tap-min), var(--btn-face));
+  --btn-inset: calc((var(--btn-box) - var(--btn-face)) / 2);
+  --btn-ring: transparent;
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--btn-gap);
-  height: var(--control-h);
-  min-height: var(--tap-min);
+  height: var(--btn-box);
+  min-height: var(--btn-box);
   padding: 0 var(--btn-pad-x);
-  border: var(--border-w) solid transparent;
-  border-radius: var(--radius-control);
+  border: solid transparent;
+  border-width: var(--btn-inset) 0;
+  border-radius: 0;
+  background-color: transparent;
+  background-clip: padding-box;
+  box-shadow: inset 0 0 0 var(--border-w) var(--btn-ring);
+  color: var(--tea-text-sec);
   font-family: var(--font-sans);
   font-size: var(--fs-button);
   font-weight: var(--btn-weight);
+  font-variant-numeric: lining-nums tabular-nums;
   line-height: 1;
   letter-spacing: 0;
   text-transform: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color var(--dur-micro) ease, color var(--dur-micro) ease, border-color var(--dur-micro) ease;
+  transition: background-color var(--dur-micro) ease, color var(--dur-micro) ease, box-shadow var(--dur-micro) ease;
 }
+:is(.btn-primary, .btn-secondary, .btn-quiet, .btn-chip) :where(svg) { width: var(--btn-icon-size); height: var(--btn-icon-size); flex: none; stroke-width: 1.5; }
 .btn-primary:disabled, .btn-secondary:disabled, .btn-quiet:disabled, .btn-icon:disabled,
 .btn-chip:disabled, .btn-field:disabled, .btn-tab:disabled {
   opacity: var(--btn-disabled-opacity);
   cursor: not-allowed;
 }
+/* One focus frame, drawn inside the face, so nothing changes size. */
 .btn-primary:focus-visible, .btn-secondary:focus-visible, .btn-quiet:focus-visible, .btn-icon:focus-visible,
-.btn-chip:focus-visible, .btn-field:focus-visible, .btn-tab:focus-visible {
-  outline: 2px solid rgb(var(--tea-gold-rgb) / 0.5);
-  outline-offset: 2px;
+.btn-chip:focus-visible, .btn-field:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-frame);
 }
 
-/* primary: solid bronze. --tea-gold-solid is darkened in light mode so the
-   cream words measure 4.91:1 (see section 3). */
-.btn-primary { background: var(--tea-gold-solid); color: var(--text-on-primary); }
-.btn-primary:hover:not(:disabled) { background: var(--tea-gold-solid-hover); }
+/* A short word ("10g", "Add") is still as wide as a finger. */
+.btn-primary, .btn-secondary, .btn-chip { min-width: var(--tap-min); }
 
-/* secondary: hairline outline, fills faintly on hover. */
-.btn-secondary { background: transparent; border-color: var(--tea-border); color: var(--tea-text-sec); }
-.btn-secondary:hover:not(:disabled) { background: var(--tea-accent-sub); color: var(--tea-text); }
+/* Capitals sit high in their line, so the word is let down a little. */
+.btn-primary, .btn-secondary {
+  padding-block-start: 1px;
+  font-size: var(--fs-button-caps);
+  letter-spacing: var(--btn-track);
+  text-transform: uppercase;
+}
 
-/* quiet: words only until the pointer arrives. */
-.btn-quiet { background: transparent; color: var(--tea-text-sec); }
-.btn-quiet:hover:not(:disabled) { background: var(--tea-accent-sub); color: var(--tea-text); }
+.btn-primary { --btn-ring: var(--key-strong); background-color: var(--wash-lead); color: var(--tea-text); }
+.btn-primary:hover:not(:disabled) { --btn-ring: var(--tea-gold-lt); background-color: var(--wash-chosen); }
+.btn-primary:active:not(:disabled) { background-color: rgb(var(--tea-gold-rgb) / 0.28); }
+
+.btn-secondary { --btn-ring: var(--key); }
+.btn-secondary:hover:not(:disabled) { --btn-ring: var(--key-touched); background-color: var(--wash); color: var(--tea-text); }
+.btn-secondary:active:not(:disabled) { background-color: var(--wash-pressed); }
+/* One of a pair of choices written as secondary buttons: the chosen one is filled. */
+.btn-secondary:is([aria-pressed="true"], [aria-checked="true"]) { background-color: var(--wash-chosen); color: var(--tea-text); }
+
+/* A label that carries a name, a figure or a sentence reads as written. */
+.btn-words {
+  padding-block-start: 0;
+  font-size: var(--fs-button);
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.01em;
+  text-transform: none;
+}
+
+/* Over a photo, or over a page moving beneath: the same frame on solid ground. */
+.btn-afloat { background-color: color-mix(in srgb, var(--tea-gold) 12%, var(--tea-elevated)); }
+.btn-afloat:hover:not(:disabled) { background-color: color-mix(in srgb, var(--tea-gold) 24%, var(--tea-elevated)); }
+
+/* quiet: the word alone, a wash when the pointer arrives. */
+.btn-quiet { padding-inline: var(--btn-pad-x-quiet); font-weight: var(--fw-medium); }
+.btn-quiet:hover:not(:disabled) { background-color: var(--wash); color: var(--tea-text); }
+.btn-quiet:active:not(:disabled) { background-color: var(--wash-pressed); }
 /* The quiet ribbon on a tea page (Adrian, 2026-11-24): quiet buttons as spaced
    gold capitals, equal cells between two hairlines, a hairline between them. */
 .tea-product-ribbon > .btn-quiet {
   flex: 1 1 0;
   min-inline-size: 0;
+  block-size: auto;
   min-block-size: var(--tap-min);
+  border-width: 0;
   justify-content: center;
-  border-radius: 0;
   font-size: var(--fs-ui-12);
-  letter-spacing: var(--ls-label);
+  font-weight: var(--btn-weight);
+  letter-spacing: var(--btn-track);
   text-transform: uppercase;
   color: var(--tea-gold-lt);
 }
@@ -1056,96 +1099,111 @@ body {
   .tea-product-ribbon > .btn-quiet { padding-inline: var(--space-1); font-size: var(--fs-ui-11); letter-spacing: 0.5px; }
 }
 
-/* icon: square, the height of its size. */
-.btn-icon { width: var(--control-h); min-width: var(--tap-min); padding: 0; background: transparent; color: var(--tea-text-sec); }
-.btn-icon:hover:not(:disabled) { background: var(--tea-accent-sub); color: var(--tea-text); }
+/* icon: a square the height of its row. */
+.btn-icon { width: var(--btn-box); min-width: var(--btn-box); padding: 0; border-width: var(--btn-inset); }
+.btn-icon :where(svg) { width: var(--btn-icon-size-alone); height: var(--btn-icon-size-alone); flex: none; stroke-width: 1.5; }
+.btn-icon:hover:not(:disabled) { background-color: var(--wash); color: var(--tea-text); }
+.btn-icon:active:not(:disabled) { background-color: var(--wash-pressed); }
+/* An icon beside framed buttons takes the same frame. */
+.btn-icon.btn-secondary { font-size: inherit; }
+.btn-icon.btn-secondary:not(:focus-visible) { --btn-ring: var(--key); }
 
 /* tab: an underlined word. Selected by aria-selected, aria-pressed,
    aria-current, data-active="true" or .is-active. */
 .btn-tab {
+  height: var(--control-h);
+  min-height: var(--tap-min);
   padding: 0 2px;
   border-width: 0 0 var(--tab-underline);
-  border-radius: 0;
-  background: transparent;
+  background-clip: border-box;
+  box-shadow: none;
   color: var(--tea-text-dim);
 }
 .btn-tab:hover:not(:disabled) { color: var(--tea-text); }
+.btn-tab:focus-visible { outline: none; box-shadow: inset 0 -2px 0 rgb(var(--tea-gold-rgb) / 0.9); }
 .btn-tab[aria-selected="true"], .btn-tab[aria-pressed="true"], .btn-tab[aria-current="page"],
 .btn-tab[data-active="true"], .btn-tab.is-active {
   color: var(--tea-text);
-  border-bottom-color: var(--tea-gold);
+  border-bottom-color: var(--tea-gold-lt);
 }
 
 /* A joined switch: quiet buttons inside one keyline, a hairline between them,
-   the chosen one lifted and gold. Wisdom's modes (WisdomView) use it. */
+   the chosen one filled. Wisdom's modes (WisdomView) use it. */
 .mode-switch {
   display: inline-flex;
   flex-shrink: 0;
-  border: var(--border-w) solid var(--tea-keyline);
-  border-radius: var(--radius-control);
-  overflow: hidden;
-}
-.mode-switch > .btn-quiet {
+  box-shadow: inset 0 0 0 var(--border-w) var(--key);
   border-radius: 0;
-  font-size: var(--fs-ui-12);
 }
-.mode-switch > .btn-quiet + .btn-quiet { border-inline-start: var(--border-w) solid var(--tea-keyline); }
-.mode-switch > .btn-quiet[aria-pressed="true"] {
-  background: var(--tea-elevated);
-  color: var(--tea-gold);
-  font-weight: 600;
-}
+.mode-switch > .btn-quiet { height: var(--btn-box); padding-inline: var(--chip-pad-x); }
+.mode-switch > .btn-quiet + .btn-quiet { border-inline-start: var(--border-w) solid var(--key-faint); background-clip: padding-box; }
+.mode-switch > .btn-quiet[aria-pressed="true"] { background-color: var(--wash-chosen); color: var(--tea-text); }
 
 /* Curate's Sample and Order choices (curate-directions.css): the secondary
    button drawn as a slim hairline outline inside its full tap height. */
 html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buy .btn-secondary { min-height: var(--tap-min); padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; font-family: var(--font-sans); font-size: var(--fs-ui-12); font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--tea-text-sec); }
 html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buy .btn-secondary::before,
 html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buy .btn-secondary::after { content: none; }
-html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buy .btn-secondary > span { display: flex; align-items: center; justify-content: center; width: 100%; height: var(--cc-chrome); border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); }
-html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buy .btn-secondary[aria-pressed='true'] > span { background: var(--tea-accent-sub); color: var(--tea-gold-lt); }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buy .btn-secondary > span { display: flex; align-items: center; justify-content: center; width: 100%; height: var(--cc-chrome); box-shadow: inset 0 0 0 var(--border-w) var(--key); }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buy .btn-secondary[aria-pressed='true'] > span { background: var(--wash-chosen); color: var(--tea-text); }
+html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-flow-buy .btn-secondary:focus-visible > span { box-shadow: var(--focus-frame); }
 
-/* chip: a small outlined toggle. On by the same signals as a tab. */
-.btn-chip {
-  height: var(--control-h-sm);
-  padding: 0 var(--chip-pad-x);
-  border-color: var(--tea-border);
-  background: transparent;
-  color: var(--tea-text-sec);
-  font-weight: var(--fw-medium);
-}
-.btn-chip:hover:not(:disabled) { color: var(--tea-text); background: var(--tea-accent-sub); }
-.btn-chip[aria-pressed="true"], .btn-chip[aria-selected="true"], .btn-chip[data-active="true"], .btn-chip.is-active {
-  background: var(--tea-accent-sub);
-  border-color: rgb(var(--tea-gold-rgb) / 0.5);
+/* chip: a small framed toggle. On by the same signals as a tab; the chosen
+   one is a quiet fill, never an underline or a brighter edge. */
+.btn-chip { --btn-ring: var(--key-faint); padding: 0 var(--chip-pad-x); font-weight: var(--fw-medium); }
+.btn-chip:hover:not(:disabled) { background-color: var(--wash); color: var(--tea-text); }
+.btn-chip[aria-pressed="true"], .btn-chip[aria-selected="true"], .btn-chip[aria-checked="true"], .btn-chip[data-active="true"], .btn-chip.is-active {
+  background-color: var(--wash-chosen);
   color: var(--tea-text);
 }
 
 /* field: the trigger of a select, date or picker, drawn as an input. */
 .btn-field {
+  --btn-ring: var(--tea-keyline);
   justify-content: space-between;
+  padding-inline: var(--btn-pad-x-sm);
   text-align: left;
-  border-color: var(--tea-border);
-  background: var(--field-bg);
   color: var(--tea-text);
   font-size: var(--fs-field);
   font-weight: var(--fw-normal);
 }
-.btn-field:hover:not(:disabled) { border-color: rgb(var(--tea-gold-rgb) / 0.4); }
+.btn-field:hover:not(:disabled) { --btn-ring: rgb(var(--tea-gold-rgb) / 0.42); }
 
 /* Sizes */
-.btn-sm { height: var(--control-h-sm); padding: 0 var(--btn-pad-x-sm); font-size: var(--fs-button-sm); }
-.btn-lg, .btn-primary-lg { height: var(--control-h-lg); padding: 0 var(--btn-pad-x-lg); font-size: var(--fs-button-lg); }
+.btn-sm { padding-inline: var(--btn-pad-x-sm); }
+.btn-quiet.btn-sm { padding-inline: var(--btn-pad-x-quiet); }
+.btn-lg, .btn-primary-lg { --btn-face: var(--control-h-lg); padding-inline: var(--btn-pad-x-lg); }
+.btn-icon.btn-sm, .btn-icon.btn-lg { padding: 0; }
 /* .btn-face: the visible face of a button whose 44px touch area is the wrapper
    around it (a .tap-target button or link holding this span), so the face can
    stay at its own height on a touch screen. */
-.btn-face { min-height: 0; }
-.btn-icon.btn-sm { width: var(--control-h-sm); padding: 0; }
-.btn-icon.btn-lg { width: var(--control-h-lg); padding: 0; }
+.btn-face { --btn-box: var(--btn-face); }
+/* A full-width button keeps its proportions on a wide panel. */
+:is(.btn-primary, .btn-secondary).w-full { max-width: var(--btn-slab-max); }
+/* Inside a dialog or a sheet the panel already holds the width. */
+:is([role="dialog"], dialog, .z-modal) :is(.btn-primary, .btn-secondary).w-full { max-width: none; }
 
 /* Tone */
 .btn-danger { color: var(--tea-error); }
-.btn-secondary.btn-danger { border-color: rgb(var(--tea-error-rgb) / 0.4); }
-.btn-danger:hover:not(:disabled) { background: rgb(var(--tea-error-rgb) / 0.1); color: var(--tea-error); }
+.btn-secondary.btn-danger { --btn-ring: rgb(var(--tea-error-rgb) / 0.4); }
+.btn-danger:hover:not(:disabled) { background-color: rgb(var(--tea-error-rgb) / 0.1); color: var(--tea-error); }
+
+/* A solid bronze mark: a count in a basket badge, a filled tick. Never a
+   button. --tea-gold-solid is darkened in light mode so the cream words
+   measure 4.91:1 (see section 3); lint-colors.sh blocks writing the pair out
+   by hand. */
+.solid-mark { background: var(--tea-gold-solid); color: var(--tea-bg); }
+
+/* Inputs, selects and text areas drawn with a frame share the buttons' line
+   and corner, and let the page show through. Loads before the utilities, so a
+   focus: or error colour on the element still wins. */
+:where(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea).border.border-tea-border {
+  border-color: var(--tea-keyline);
+  border-radius: 0;
+  background-color: transparent;
+}
+:where(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea).border.border-tea-border:hover:not(:disabled, :focus) { border-color: rgb(var(--tea-gold-rgb) / 0.42); }
+:where(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea).border.border-tea-border:focus { border-color: var(--tea-gold-lt); }
 
 /* Compact private photo attachments. Saved aspect choices share one height. */
 .capture-photo-thumbnail {

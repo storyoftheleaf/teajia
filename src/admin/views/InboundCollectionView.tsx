@@ -160,7 +160,7 @@ export const InboundCollectionView: React.FC = () => {
               <button
                 onClick={importAll}
                 disabled={remaining.length === 0 || bulkImporting}
-                className="btn-primary flex"
+                className="btn-primary btn-words flex"
               >
                 {bulkImporting
                   ? <><Loader2 size={11} className="animate-spin" /> Importing…</>
@@ -208,7 +208,7 @@ export const InboundCollectionView: React.FC = () => {
                         <button
                           onClick={() => importOne(item.product_id)}
                           disabled={isImporting || bulkImporting}
-                          className="flex items-center gap-1 px-2.5 py-1 rounded-md text-ui-10 uppercase tracking-[1.2px] text-tea-text-sec hover:text-tea-gold hover:bg-tea-gold-lt transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                          className="flex items-center gap-1 px-2.5 py-1 text-ui-10 uppercase tracking-[1.2px] text-tea-text-sec hover:text-tea-gold hover:bg-tea-gold-lt transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                         >
                           {isImporting
                             ? <Loader2 size={10} className="animate-spin" />

@@ -280,7 +280,7 @@ function InventoryRowBase(props: InventoryRowProps) {
                       onOpenPanel(product);
                     }}
                     aria-label={`Open ${displayName} editor`}
-                    className={`${nameWeightCls} ${nameTone} self-start w-fit max-w-full text-left hover:text-tea-gold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-tea-gold/50 rounded transition-colors`}
+                    className={`${nameWeightCls} ${nameTone} self-start w-fit max-w-full text-left hover:text-tea-gold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-tea-gold/50 transition-colors`}
                   >
                     {draftNames?.primary ?? displayName}
                   </button>
@@ -366,7 +366,7 @@ function InventoryRowBase(props: InventoryRowProps) {
               type="button"
               aria-label={`Change stock for ${product.productName || product.givenName}${isLow ? ", low stock" : ""}`}
               onClick={(event) => { event.stopPropagation(); onStockMovement(product, event.currentTarget); }}
-              className={`tap-target flex-col justify-center w-full max-w-full ${alignLeft ? 'items-start' : 'items-end'} ${numCellAlign} num text-ui-13 hover:text-tea-gold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-tea-gold/50 rounded transition-colors ${stockTone}`}
+              className={`tap-target flex-col justify-center w-full max-w-full ${alignLeft ? 'items-start' : 'items-end'} ${numCellAlign} num text-ui-13 hover:text-tea-gold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-tea-gold/50 transition-colors ${stockTone}`}
             >
               {/* How current the count is sits beside the number it is about (Adrian, 2026-12-17). */}
               <span className="inline-flex items-center gap-1.5">{/* Nothing counted yet is unknown, not zero (Adrian, 2026-12-20: "don't put zero grams, just question mark"). */}{unknownAmount(product) ? '?' : isOut ? 0 : Number(Number(product.stockGrams).toFixed(2))}<CountFreshness product={product} /></span>
@@ -467,7 +467,7 @@ function InventoryRowBase(props: InventoryRowProps) {
       );
       case 'quantityUnits': return (
         <td key={colKey} id={cellId(colIndex)} style={{ paddingTop: 0, paddingBottom: 0 }} className={`px-2 py-0 text-ui-13 ${numCellAlign} num align-middle overflow-hidden ${fr} ${numTone}`}>
-          <button type="button" aria-label={`Change stock for ${product.productName || product.givenName}`} onClick={(event) => { event.stopPropagation(); onStockMovement(product, event.currentTarget); }} className={`tap-target w-full max-w-full ${alignLeft ? 'justify-start' : 'justify-end'} ${numCellAlign} num text-ui-13 hover:text-tea-gold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-tea-gold/50 rounded transition-colors ${numTone}`}>
+          <button type="button" aria-label={`Change stock for ${product.productName || product.givenName}`} onClick={(event) => { event.stopPropagation(); onStockMovement(product, event.currentTarget); }} className={`tap-target w-full max-w-full ${alignLeft ? 'justify-start' : 'justify-end'} ${numCellAlign} num text-ui-13 hover:text-tea-gold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-tea-gold/50 transition-colors ${numTone}`}>
             {product.quantityUnits ?? 0}
           </button>
         </td>
@@ -508,7 +508,7 @@ function InventoryRowBase(props: InventoryRowProps) {
                 type="button"
                 onClick={(event) => { event.stopPropagation(); onOpenSource(product); }}
                 aria-label={`Open supplier ${product.vendor}`}
-                className="tap-target w-full max-w-full justify-start text-left text-tea-text-sec hover:text-tea-gold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-tea-gold/50 rounded transition-colors truncate"
+                className="tap-target w-full max-w-full justify-start text-left text-tea-text-sec hover:text-tea-gold focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-tea-gold/50 transition-colors truncate"
               >
                 <span className="truncate">{product.vendor}</span>
               </button>

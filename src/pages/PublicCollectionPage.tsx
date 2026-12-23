@@ -278,7 +278,7 @@ const CollectionShelf: React.FC<{ data: PublicCollectionResponse } & CartHooks> 
       `Chosen by ${curatorName || storeName} · ${visible.length} ${visible.length === 1 ? 'tea' : 'teas'}`),
     url: hereUrl(),
   }), [collection.title, collection.hero_image_url, visible, curatorName, storeName]);
-  const { share, copied: shareCopied, sheet: shareSheet } = useCardShare(shareTarget);
+  const { share, copied: shareCopied, sheet: shareSheet } = useCardShare();
   const handleShare = () => { void share(shareTarget); };
 
   return (
@@ -480,7 +480,7 @@ const CardFooter: React.FC<{
                 type="button"
                 onClick={() => setIndex(i)}
                 aria-pressed={i === index}
-                className={`tap-target px-3 py-1.5 rounded-md text-ui-12 font-medium transition-colors ${i === index ? 'bg-tea-accent-sub text-tea-gold' : 'bg-tea-elevated text-tea-text-sec hover:text-tea-text'}`}
+                className={`btn-chip tap-target${i === index ? ' is-active' : ''}`}
               >
                 {option.grams}g
               </button>

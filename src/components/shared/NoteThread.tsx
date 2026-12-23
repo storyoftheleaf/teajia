@@ -272,7 +272,7 @@ const NoteCard: React.FC<{
             type="button"
             onClick={handleConvertToJournal}
             title="Save to tasting journal"
-            className="p-1 text-tea-text-dim opacity-0 group-hover:opacity-60 hover:!opacity-100 hover:text-tea-gold transition-all rounded"
+            className="p-1 text-tea-text-dim opacity-0 group-hover:opacity-60 hover:!opacity-100 hover:text-tea-gold transition-all"
             aria-label="Convert to journal entry"
           >
             <BookOpen size={11} />
@@ -286,7 +286,7 @@ const NoteCard: React.FC<{
           <button
             type="button"
             onClick={handleRemove}
-            className="p-1 text-tea-text-dim opacity-0 group-hover:opacity-60 hover:!opacity-100 hover:text-tea-text transition-all rounded"
+            className="p-1 text-tea-text-dim opacity-0 group-hover:opacity-60 hover:!opacity-100 hover:text-tea-text transition-all"
             aria-label="Remove note"
           >
             <X size={11} />

@@ -33,7 +33,7 @@ export const OptionCard: React.FC<OptionCardProps> = ({ option, display, selecte
         type="button"
         onClick={onSelect}
         aria-pressed={selected}
-        className="flex w-full items-center gap-3.5 rounded-xl p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50 focus-visible:ring-offset-1"
+        className="flex w-full items-center gap-3.5 p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50 focus-visible:ring-offset-1"
       >
         {display === 'icon' && Icon && (
           <span className={`shrink-0 ${selected ? 'text-tea-gold' : 'text-tea-text-sec'}`}>
@@ -52,7 +52,7 @@ export const OptionCard: React.FC<OptionCardProps> = ({ option, display, selecte
         </span>
         <span
           className={`grid h-5 w-5 shrink-0 place-items-center rounded-full border transition-colors ${
-            selected ? 'border-tea-gold cta-solid' : 'border-tea-border text-transparent'
+            selected ? 'border-tea-gold solid-mark' : 'border-tea-border text-transparent'
           }`}
           aria-hidden="true"
         >

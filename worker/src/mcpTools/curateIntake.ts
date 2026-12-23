@@ -454,11 +454,12 @@ function askFor(e: Record<string, any>, missing: string[]): string {
   }
 }
 
-function teaSummary(e: Record<string, any>) {
+/** `maySeeSource` false leaves the code out: its first half is the vendor's number (sourceLock.ts). */
+function teaSummary(e: Record<string, any>, maySeeSource = true) {
   const missing = teaMissing(e);
   return {
     id: e.id,
-    code: teaShortCode(e.vendor_code, e.vendor_tea_number, e.category),
+    code: maySeeSource ? teaShortCode(e.vendor_code, e.vendor_tea_number, e.category) : null,
     name: e.name,
     vendor: e.vendor_name ?? null,
     vendor_id: e.vendor_id ?? null,
@@ -759,7 +760,7 @@ const toolFind: ToolHandler = async (env, auth, args) => {
   const q = str(args?.query, 120);
   const limit = Math.min(Math.max(Number(args?.limit) || 20, 1), 50);
   // "V1T12" is vendor V1's twelfth tea, "V1" the vendor (Adrian, 2026-11-27).
-  const code = q ? parseShortCode(q) : null;
+  const code = q && manager ? parseShortCode(q) : null;
   const like = q && !code ? `%${q.toLowerCase()}%` : null;
   const teaFilter = code
     ? `AND ${TEA_VENDOR_CODES_MATCH}${code.tea != null ? ` AND vendor_tea_number = ? AND COALESCE(category, 'tea') ${code.kind === 'O' ? "= 'teaware'" : "<> 'teaware'"}` : ''}`
@@ -779,7 +780,7 @@ const toolFind: ToolHandler = async (env, auth, args) => {
      ORDER BY updated_at DESC LIMIT ?`
   ).bind(auth.accountId, ...(code ? [code.vendor] : like ? [like, like] : []), limit).all<VendorRow>();
   return {
-    teas: (teas.results ?? []).map(teaSummary),
+    teas: (teas.results ?? []).map(e => teaSummary(e, manager)),
     vendors: (vendors.results ?? []).map(vendorSummary),
   };
 };
@@ -828,11 +829,12 @@ const toolGetTea: ToolHandler = async (env, auth, args) => {
   // The score on someone else's tea is theirs; this reader gets the words.
   const stored = readStoredTasting(e.tasting);
   const tasting = e.user_id === auth.userId ? stored : tastingWithoutScores(stored);
-  const recentHistory = await curateManagerAccess(env, auth)
+  const manager = await curateManagerAccess(env, auth);
+  const recentHistory = manager
     ? (await readCurateHistory(env, auth, { entity_type: 'tea', entity_id: id, limit: 5 })).history
     : [];
   return {
-    tea: teaSummary(e),
+    tea: teaSummary(e, manager),
     details: {
       chinese_name: e.chinese_name, form: e.form, season: e.season, storage: e.storage,
       cultivar: e.cultivar, description: e.description, notes_field: e.notes,
@@ -1021,6 +1023,8 @@ const toolSaveVendor: ToolHandler = async (env, auth, args) => {
     if (!t) return INVALID_TICKET;
     return commitSaveVendor(env, auth, t);
   }
+  // The preview reads back the card already in the shop, so it asks as the commit does.
+  await requireCurateManager(env.DB, auth);
   const clear: string[] = Array.isArray(args?.clear) ? args.clear.map(String) : [];
   if (args?.clear !== undefined && !Array.isArray(args.clear)) throw new Error('clear must be a field list');
   for (const field of clear) if (!VENDOR_CLEARABLE.has(field)) throw new Error(`${field} cannot be cleared on a vendor`);

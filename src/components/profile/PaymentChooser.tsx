@@ -249,7 +249,7 @@ export function PaymentChooser({ contributorName, methods, context, local, summa
               type="button"
               aria-pressed={code === chosenCurrency}
               onClick={() => setCurrency((canonicalCurrency(code) ?? code) as Currency)}
-              className={`tap-target rounded-md px-3 py-1 font-sans text-ui-12 ${code === chosenCurrency ? 'bg-tea-accent-sub text-tea-gold' : 'bg-tea-elevated text-tea-text-sec hover:text-tea-text'}`}
+              className={`btn-chip tap-target${code === chosenCurrency ? ' is-active' : ''}`}
             >
               {code}
             </button>

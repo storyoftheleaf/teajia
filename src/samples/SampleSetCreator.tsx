@@ -328,7 +328,7 @@ function QuickAddSheet({ setId, sourceName, sourceId, onClose }: QuickAddSheetPr
           <button
             onClick={handleAdd}
             disabled={!name.trim()}
-            className="tap-target min-h-tap w-full rounded-md bg-tea-accent-sub text-tea-gold flex items-center justify-center gap-1.5 text-ui-12 font-semibold disabled:opacity-30 disabled:cursor-default"
+            className="tap-target min-h-tap w-full bg-tea-accent-sub text-tea-gold flex items-center justify-center gap-1.5 text-ui-12 font-semibold disabled:opacity-30 disabled:cursor-default"
           >
             <Plus size={14} />
             Add sample
@@ -517,7 +517,7 @@ function BatchCard({ sampleSet, tastedCount, totalCount, favoriteCount, graduate
   return (
     <button
       onClick={onClick}
-      className={`tap-target min-h-tap flex w-full flex-col items-stretch text-left rounded-md border border-tea-border px-4 py-3 hover:bg-tea-elevated transition-colors ${isActive ? 'bg-tea-elevated ring-1 ring-inset ring-tea-gold/25' : 'bg-tea-surface'}`}
+      className={`tap-target min-h-tap flex w-full flex-col items-stretch text-left border border-tea-border px-4 py-3 hover:bg-tea-elevated transition-colors ${isActive ? 'bg-tea-elevated ring-1 ring-inset ring-tea-gold/25' : 'bg-tea-surface'}`}
     >
       <div className="flex items-start justify-between gap-2 mb-1">
         <div className="flex-1 min-w-0">
@@ -1012,7 +1012,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
             </button>
           )}
         </div>
-        <button onClick={() => setCreatingBatch(true)} className="tap-target min-h-tap rounded-md bg-tea-accent-sub px-3 text-ui-12 text-tea-gold hover:bg-tea-gold/10 inline-flex items-center gap-1">
+        <button onClick={() => setCreatingBatch(true)} className="btn-secondary tap-target">
           <Plus size={12} />
           New batch
         </button>
@@ -1034,7 +1034,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
               className="min-h-tap min-w-0 flex-1 rounded-md border border-tea-border bg-tea-surface px-3 text-ui-16 text-tea-text outline-none placeholder:text-tea-text-dim focus:border-tea-gold"
             />
             <button type="button" onClick={() => { setCreatingBatch(false); setNewBatchName(''); }} className="tap-target min-h-tap px-3 text-ui-12 text-tea-text-sec hover:text-tea-text">Cancel</button>
-            <button type="submit" disabled={!newBatchName.trim()} className="tap-target min-h-tap rounded-md bg-tea-accent-sub px-3 text-ui-12 text-tea-gold hover:bg-tea-gold/10 disabled:opacity-40">Create batch</button>
+            <button type="submit" disabled={!newBatchName.trim()} className="btn-secondary tap-target">Create batch</button>
           </div>
         </form>
       )}
@@ -1662,7 +1662,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
                   type="button"
                   disabled={costPromptSaving}
                   onClick={submitCostPrompt}
-                  className="tap-target min-h-tap rounded-md bg-tea-accent-sub px-3 text-ui-12 text-tea-gold hover:bg-tea-gold/10 disabled:opacity-40"
+                  className="btn-secondary tap-target"
                 >
                   {costPromptSaving ? 'Adding' : 'Add to inventory'}
                 </button>
@@ -1998,7 +1998,7 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
                   <option key={product.id} value={product.id}>{product.givenName || product.productName} · {product.stockGrams}g</option>
                 ))}
               </select>
-              <button type="button" onClick={saveHoldingLink} className="tap-target px-3 py-2 rounded bg-tea-elevated text-ui-12 text-tea-text hover:text-tea-gold">
+              <button type="button" onClick={saveHoldingLink} className="btn-secondary tap-target">
                 Save holding link
               </button>
             </div>
@@ -2026,7 +2026,7 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
               <p className="mt-1 text-ui-12 text-tea-text-sec">This is the only action here that changes Inventory stock.</p>
               <div className="mt-3 flex justify-between gap-3">
                 <button ref={cancelHoldingUseRef} type="button" onClick={closeHoldingUseConfirmation} className="tap-target text-ui-12 text-tea-text-sec hover:text-tea-text" aria-label="Cancel sample use">Cancel</button>
-                <button ref={confirmHoldingUseRef} type="button" disabled={usingHolding} onClick={confirmHoldingUse} className="tap-target rounded bg-tea-gold px-3 py-2 text-ui-12 text-tea-bg disabled:opacity-50">
+                <button ref={confirmHoldingUseRef} type="button" disabled={usingHolding} onClick={confirmHoldingUse} className="btn-primary btn-words">
                   {usingHolding ? 'Recording…' : `Confirm ${sample.grams}g sample use`}
                 </button>
               </div>

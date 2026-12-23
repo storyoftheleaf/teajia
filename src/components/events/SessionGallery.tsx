@@ -169,7 +169,7 @@ function GalleryTile({ photo, index, imageKey, load, onOpen }: {
     return <Button variant="quiet" size="sm" className="tap-target" onClick={() => void image.refetch()}>Retry photograph</Button>;
   }
   return (
-    <Button variant="plain" type="button" className="photo-thumb rounded-md" data-size="page"
+    <Button variant="plain" type="button" className="photo-thumb" data-size="page"
       aria-label={`Open photograph ${index + 1}`} onClick={onOpen}>
       {src ? <img src={src} alt={photo.alt_text} /> : <span className="sr-only">Loading photograph</span>}
     </Button>

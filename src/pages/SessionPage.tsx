@@ -212,7 +212,7 @@ export default function SessionPage() {
                 <button
                   type="button"
                   onClick={() => setActiveTeaId(tea.id)}
-                  className="w-full flex items-center gap-4 rounded-xl bg-tea-elevated px-4 py-3 text-left hover:bg-tea-surface transition-colors"
+                  className="w-full flex items-center gap-4 bg-tea-elevated px-4 py-3 text-left hover:bg-tea-surface transition-colors"
                 >
                   <div className="w-14 h-14 rounded-xl bg-tea-surface overflow-hidden flex-shrink-0 flex items-center justify-center">
                     {teaPhoto(tea) ? (
@@ -235,7 +235,7 @@ export default function SessionPage() {
                   <span
                     className={[
                       'flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center transition-colors',
-                      tasted ? 'cta-solid' : 'border border-tea-border',
+                      tasted ? 'solid-mark' : 'border border-tea-border',
                     ].join(' ')}
                     aria-label={tasted ? 'Tasted' : 'Not yet'}
                   >

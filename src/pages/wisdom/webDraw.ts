@@ -181,13 +181,26 @@ const SPAN = 2000;
  * 2026-12-23). Teas are their photographs, types their dry leaf, places
  * their characters; the families sit behind as large faint characters. A tap goes to `onTap`.
  */
-export function drawNight(svg: SVGSVGElement, web: Web, at: string, trail: string[], size: { width: number; height: number }, onTap: (id: string) => void) {
+export interface NightOptions {
+  /** The thing whose plate is open: it and its ties light up too. */
+  picked?: string | null;
+  /** Where the view goes: onto where you stand, onto the picked thing, or stays where the hand left it. */
+  frame?: 'at' | 'picked' | 'keep';
+  /** Screen pixels on the right that a panel covers, so the view centres in what is left. */
+  cover?: number;
+  /** A double tap walks there. */
+  onWalk?: (id: string) => void;
+}
+
+export function drawNight(svg: SVGSVGElement, web: Web, at: string, trail: string[], size: { width: number; height: number }, onTap: (id: string) => void, opts: NightOptions = {}) {
   clear(svg);
   const L = layoutWeb(web);
   const P = (id: string) => { const i = L.ix.get(id)!; return { x: L.u[i] * SPAN * 1.6, y: L.v[i] * SPAN }; };
   if (!L.ix.has(at)) return;
+  const picked = opts.picked && L.ix.has(opts.picked) ? opts.picked : null;
   const near = new Set([at, ...trail]);
   for (const group of groupsFor(web, at)) group.ids.forEach(id => near.add(id));
+  if (picked) { near.add(picked); for (const group of groupsFor(web, picked)) group.ids.forEach(id => near.add(id)); }
   const lit = new Set(trail.filter(id => L.ix.has(id)));
   lit.add(at);
   const pts = [...near].filter(id => L.ix.has(id)).map(P);
@@ -197,9 +210,15 @@ export function drawNight(svg: SVGSVGElement, web: Web, at: string, trail: strin
   if (w / h < aspect) w = h * aspect; else h = w / aspect;
   /** A phone shows less of the web, closer up, so names keep apart; the rest is a tap away. */
   if (size.width < 640) { w = Math.min(w, 560); h = w / aspect; }
-  const f = P(at);
-  const box = [f.x - w / 2, f.y - h / 2, w, h];
+  const before = lastBox.get(svg);
+  const frame = before ? (opts.frame ?? 'at') : 'at';
+  if (frame !== 'at') { w = before![2]; h = w / aspect; }
+  const f = P(frame === 'picked' && picked ? picked : at);
+  const shift = ((opts.cover ?? 0) / 2) * (w / size.width);
+  const box = frame === 'keep' ? [before![0], before![1], w, h] : [f.x - w / 2 + shift, f.y - h / 2, w, h];
   const k = w / size.width;
+  /** Close in, every name that has room is written; far out, only those near where you are. */
+  const zoomed = k < 0.8;
   svg.style.setProperty('--k', String(k));
   const defs = el('defs', {}, svg);
   const glow = el('radialGradient', { id: 'web-glow' }, defs);
@@ -215,8 +234,11 @@ export function drawNight(svg: SVGSVGElement, web: Web, at: string, trail: strin
   for (const tie of web.E) {
     if (!L.ix.has(tie.a) || !L.ix.has(tie.b)) continue;
     const p = P(tie.a); const q = P(tie.b);
-    const on = (lit.has(tie.a) && lit.has(tie.b)) || tie.a === at || tie.b === at;
+    const on = (lit.has(tie.a) && lit.has(tie.b)) || tie.a === at || tie.b === at || (picked !== null && (tie.a === picked || tie.b === picked));
     const close = near.has(tie.a) && near.has(tie.b);
+    // Far from where you are, a tea's own ties and the taste ties stay undrawn, so the
+    // lines that remain cross less (Adrian, 12:50: "overlapping happens less").
+    if (!on && !close && (tie.k === 'tastes' || web.N.get(tie.a)!.kind === 'tea' || web.N.get(tie.b)!.kind === 'tea')) continue;
     el('path', { class: `night-tie${tie.k === 'tastes' ? ' is-taste' : ''}${on ? ' on' : close ? ' near' : ''}`, d: `M${p.x} ${p.y}Q${(p.x + q.x) / 2 + (q.y - p.y) * 0.12} ${(p.y + q.y) / 2 - (q.x - p.x) * 0.12} ${q.x} ${q.y}` }, gE);
   }
   const gN = el('g', {}, svg);
@@ -229,12 +251,12 @@ export function drawNight(svg: SVGSVGElement, web: Web, at: string, trail: strin
     if (taken.some(t => box[0] < t[2] && box[2] > t[0] && box[1] < t[3] && box[3] > t[1])) return false;
     taken.push(box); return true;
   };
-  const first = (id: string) => (id === at ? 0 : web.N.get(id)!.kind === 'tea' ? 2 : 1);
+  const first = (id: string) => (id === at || id === picked ? 0 : near.has(id) ? 1 : web.N.get(id)!.kind === 'tea' ? 3 : 2);
   const drawn = new Map<string, SVGGElement>();
   for (const id of [...L.ids].sort((a, b) => first(a) - first(b))) {
     const node = web.N.get(id)!;
     const p = P(id);
-    const here = id === at; const close = near.has(id);
+    const here = id === at || id === picked; const close = near.has(id);
     const g = el('g', { class: `night-node k-${node.kind}${close ? ' near' : ''}${here ? ' here' : ''}`, transform: `translate(${p.x} ${p.y})` });
     drawn.set(id, g);
     if (node.kind === 'place') {
@@ -243,8 +265,8 @@ export function drawNight(svg: SVGSVGElement, web: Web, at: string, trail: strin
       if (here) el('circle', { r: fs * 1.3, class: 'night-halo' }, g);
       if (brush) el('text', { y: fs * 0.35, 'font-size': fs, class: 'night-brush' }, g, brush);
       else el('circle', { r: 3 * k, class: 'night-dot' }, g);
-      if (close && free(p.x, p.y + fs * 0.35 + 14 * k, node.short, 10 * k, SANS, 0.06)) el('text', { y: fs * 0.35 + 14 * k, class: 'night-sub' }, g, node.short);
-      else if (close) el('title', {}, g, node.short);
+      if ((close || zoomed) && free(p.x, p.y + fs * 0.35 + 14 * k, node.short, 10 * k, SANS, 0.06)) el('text', { y: fs * 0.35 + 14 * k, class: 'night-sub' }, g, node.short);
+      else el('title', {}, g, node.short);
     } else if (node.kind === 'note') {
       el('circle', { r: 2.5 * k, class: 'night-dot' }, g);
       if (close) el('text', { x: 6 * k, y: 3 * k, class: 'night-note' }, g, node.label);
@@ -257,12 +279,13 @@ export function drawNight(svg: SVGSVGElement, web: Web, at: string, trail: strin
       }
       el('circle', { r, class: 'night-disc', ...(fill ? { fill } : {}) }, g);
       const family = node.kind === 'family';
-      const named = family || close;
+      const named = family || close || zoomed;
       if (named && free(p.x, p.y + r + 14 * k, node.short, (family ? 16 : 11) * k, family ? DISPLAY : SANS)) el('text', { y: r + 14 * k, class: 'night-label' }, g, node.short);
       else if (named) el('title', {}, g, node.short);
     }
-    if (node.kind === 'tea' && !close) continue;
+    if (node.kind === 'tea' && !close && !zoomed) continue;
     g.setAttribute('tabindex', close || node.kind !== 'tea' ? '0' : '-1');
+    if (opts.onWalk) { const walk = opts.onWalk; g.addEventListener('dblclick', () => walk(id)); }
     g.setAttribute('role', 'link');
     g.setAttribute('aria-label', node.label);
     g.addEventListener('click', () => onTap(id));
@@ -270,7 +293,91 @@ export function drawNight(svg: SVGSVGElement, web: Web, at: string, trail: strin
   }
   // Names are claimed in order of importance, but the web is painted in its own order.
   for (const id of L.ids) gN.appendChild(drawn.get(id)!);
-  glide(svg, box);
+  if (frame === 'keep') { lastBox.set(svg, box); svg.setAttribute('viewBox', box.join(' ')); } else glide(svg, box);
+}
+
+/** The widest and closest the hand may take the view. */
+const MIN_W = 220;
+const MAX_W = SPAN * 2.4;
+
+/** Moves the view to `box` at once, keeping names their size on screen. */
+function setView(svg: SVGSVGElement, box: number[]) {
+  lastBox.set(svg, box);
+  svg.setAttribute('viewBox', box.join(' '));
+  const width = svg.getBoundingClientRect().width || 1;
+  svg.style.setProperty('--k', String(box[2] / width));
+}
+
+/** Zooms the view by `factor` about a point given in screen pixels inside the svg (the middle when left out). */
+export function zoomNight(svg: SVGSVGElement, factor: number, at?: { x: number; y: number }) {
+  const box = lastBox.get(svg);
+  if (!box) return;
+  const rect = svg.getBoundingClientRect();
+  const w = Math.min(MAX_W, Math.max(MIN_W, box[2] / factor));
+  const h = w * (box[3] / box[2]);
+  const px = (at?.x ?? rect.width / 2) / rect.width; const py = (at?.y ?? rect.height / 2) / rect.height;
+  const next = [box[0] + (box[2] - w) * px, box[1] + (box[3] - h) * py, w, h];
+  setView(svg, next);
+}
+
+/**
+ * Drag to move the whole web, pinch or scroll to come closer (Adrian, 11:34: "much more full
+ * screen"). A drag never counts as a tap. `onSettle` runs once the hand has stopped, so the
+ * names can be written again for the new closeness.
+ */
+export function panZoomNight(svg: SVGSVGElement, onSettle: () => void): () => void {
+  const down = new Map<number, { x: number; y: number }>();
+  let moved = false;
+  let pinch = 0;
+  let settle = 0;
+  const later = () => { window.clearTimeout(settle); settle = window.setTimeout(onSettle, 220); };
+  const local = (event: { clientX: number; clientY: number }) => { const r = svg.getBoundingClientRect(); return { x: event.clientX - r.left, y: event.clientY - r.top }; };
+  const onDown = (event: PointerEvent) => {
+    down.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (down.size === 1) moved = false;
+    if (down.size === 2) { const [a, b] = [...down.values()]; pinch = Math.hypot(a.x - b.x, a.y - b.y); }
+  };
+  const onMove = (event: PointerEvent) => {
+    const last = down.get(event.pointerId);
+    const box = lastBox.get(svg);
+    if (!last || !box) return;
+    const dx = event.clientX - last.x; const dy = event.clientY - last.y;
+    if (!moved && Math.hypot(dx, dy) < 5) return;
+    moved = true;
+    down.set(event.pointerId, { x: event.clientX, y: event.clientY });
+    if (down.size === 2) {
+      const [a, b] = [...down.values()];
+      const span = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinch) zoomNight(svg, span / pinch, local({ clientX: (a.x + b.x) / 2, clientY: (a.y + b.y) / 2 }));
+      pinch = span;
+    } else {
+      const scale = box[2] / (svg.getBoundingClientRect().width || 1);
+      setView(svg, [box[0] - dx * scale, box[1] - dy * scale, box[2], box[3]]);
+    }
+    later();
+  };
+  const onUp = (event: PointerEvent) => { down.delete(event.pointerId); if (down.size < 2) pinch = 0; };
+  const onClick = (event: MouseEvent) => { if (moved) { event.stopPropagation(); event.preventDefault(); moved = false; } };
+  const onWheel = (event: WheelEvent) => {
+    event.preventDefault();
+    zoomNight(svg, Math.exp(-event.deltaY * 0.0015), local(event));
+    later();
+  };
+  svg.addEventListener('pointerdown', onDown);
+  window.addEventListener('pointermove', onMove);
+  window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', onUp);
+  svg.addEventListener('click', onClick, true);
+  svg.addEventListener('wheel', onWheel, { passive: false });
+  return () => {
+    window.clearTimeout(settle);
+    svg.removeEventListener('pointerdown', onDown);
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onUp);
+    svg.removeEventListener('click', onClick, true);
+    svg.removeEventListener('wheel', onWheel);
+  };
 }
 
 const FAMILY_BRUSH: Array<[string, string]> = [['puer', '普洱'], ['oolong', '烏龍'], ['red', '紅茶'], ['dark', '黑茶'], ['white', '白茶'], ['green', '綠茶']];

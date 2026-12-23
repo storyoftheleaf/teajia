@@ -1339,7 +1339,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSwitchToLed
                         type="button"
                         onClick={() => handleClayPick(clay.name)}
                         aria-pressed={sel}
-                        className={`flex flex-col items-start gap-2 rounded-[3px] border p-3 text-left transition-colors ${
+                        className={`flex flex-col items-start gap-2 border p-3 text-left transition-colors ${
                           sel ? 'border-tea-gold' : 'border-tea-border hover:border-tea-gold'
                         }`}
                       >

@@ -51,9 +51,9 @@ export function InquiryNote({ data, set, toggleTopic, errors, submitting, failur
               data-note-topic
               aria-pressed={on}
               onClick={() => toggleTopic(topic)}
-              className={`flex min-h-tap w-full items-center gap-4 rounded-md border px-4 py-3.5 text-left transition-colors ${on ? 'border-tea-gold bg-tea-accent-sub' : 'border-tea-border bg-tea-surface hover:bg-tea-accent-sub'}`}
+              className={`flex min-h-tap w-full items-center gap-4 border px-4 py-3.5 text-left transition-colors ${on ? 'border-tea-gold bg-tea-accent-sub' : 'border-tea-border bg-tea-surface hover:bg-tea-accent-sub'}`}
             >
-              <span aria-hidden="true" className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border transition-colors ${on ? 'cta-solid border-tea-gold' : 'border-tea-text-dim'}`}>
+              <span aria-hidden="true" className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border transition-colors ${on ? 'solid-mark border-tea-gold' : 'border-tea-text-dim'}`}>
                 {on && <Icons.Check className="h-3.5 w-3.5" />}
               </span>
               <span className="min-w-0">

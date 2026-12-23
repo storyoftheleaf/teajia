@@ -29,7 +29,7 @@ export const StoryWorkshopLink: React.FC = () => (
     target="_blank"
     rel="noreferrer"
     title="Your story workshop on the studio Mac (needs Tailscale on this device)"
-    className="tap-target inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-tea-border text-tea-text-sec hover:text-tea-text text-xs font-semibold transition-colors shrink-0"
+    className="btn-secondary shrink-0"
   >
     <ExternalLink size={13} />
     Story workshop
@@ -171,7 +171,7 @@ function MagazineForScope({ scope }: { scope: ReturnType<typeof usePrivateQueryS
         <button
           onClick={handleRefresh}
           disabled={!scope.ready || isRefetching}
-          className="tap-target p-1.5 rounded-md text-tea-text-dim hover:text-tea-text-sec transition-colors disabled:opacity-50"
+          className="tap-target p-1.5 text-tea-text-dim hover:text-tea-text-sec transition-colors disabled:opacity-50"
           title="Refresh"
         >
           <RefreshCw size={14} className={isRefetching ? 'animate-spin' : ''} />

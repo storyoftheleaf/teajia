@@ -453,7 +453,7 @@ function PourShelf({ tableId, slot }: { tableId?: string; slot: string }) {
         )}
         {teas !== null && typedName && (
           <div>
-            <Button type="button" variant="secondary" className="tap-target" onClick={() => setTeaId('name')}>
+            <Button type="button" variant="secondary" className="tap-target btn-words" onClick={() => setTeaId('name')}>
               Pour “{typedName}” by name
             </Button>
           </div>
@@ -526,7 +526,7 @@ function NumberPad({ open, name, shelf, canWeigh, busy, onClose, onPour, recover
             No weight
           </Button>
           <Button type="button" disabled={busy || weight === null} onClick={() => onPour(weight)}
-            className="col-span-2 !h-12 !rounded-none !text-xl sm:!h-20">
+            className="col-span-2 !h-12 !text-xl sm:!h-20">
             Enter
           </Button>
         </div>
@@ -557,7 +557,7 @@ function SitSheet({ open, sit, busy, onClose, onChange, api }: {
   };
   const canShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
   const shareTarget = useMemo(() => link ? { card: { title: sit.title, kicker: 'Teajia · A tea sit' }, url: link } : null, [link, sit.title]);
-  const { share } = useCardShare(open ? shareTarget : null, { inSheet: true });
+  const { share } = useCardShare({ inSheet: true });
 
   return (
     <BottomSheet open={open} onOpenChange={next => { if (!next) onClose(); }} title="Send this sit" large>

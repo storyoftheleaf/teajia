@@ -222,7 +222,7 @@ function Reply({ token, invite, onDone }: { token: string; invite: PourInvite; o
       )}
       {(problem && (from || until)) && <p className="font-sans text-ui-12 text-tea-text-sec" data-testid="pour-window-problem">{problem}</p>}
       {error && <p className="font-sans text-ui-13 text-tea-text" role="alert">{error}</p>}
-      <Button type="submit" fullWidth disabled={Boolean(problem) || yes.isPending} data-testid="pour-yes">
+      <Button className="btn-words" type="submit" fullWidth disabled={Boolean(problem) || yes.isPending} data-testid="pour-yes">
         {!signedIn && !codeSent ? 'Yes, send my code' : problem ? 'Yes, I’ll join' : `Yes, I’ll join, ${clockWords(from)} to ${clockWords(until)}`}
       </Button>
       <div className="flex flex-wrap justify-between gap-2">

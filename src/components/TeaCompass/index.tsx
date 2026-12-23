@@ -91,8 +91,7 @@ const CompassRightEmptyState: React.FC<{
         <button
           type="button"
           onClick={onNewCapture}
-          className="flex items-center gap-1.5 px-4 py-2 rounded-full border border-tea-gold/40 text-tea-gold text-ui-12 font-semibold hover:bg-tea-gold/10 transition-colors"
-          style={{ fontFamily: 'var(--font-display)', letterSpacing: '0.06em' }}
+          className="btn-secondary"
         >
           <Plus size={12} />
           New Entry
@@ -720,7 +719,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
               <button
                 type="button"
                 onClick={() => handleNewCapture()}
-                className="flex min-h-tap items-center gap-1 rounded-md border border-tea-gold/40 bg-tea-gold/10 px-3 text-ui-12 text-tea-text"
+                className="btn-secondary"
               >
                 <Plus size={11} />
                 New
@@ -738,7 +737,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
               <button
                 type="button"
                 onClick={() => handleNewCapture()}
-                className="tap-target ml-auto flex min-h-tap items-center gap-1 rounded-md border border-tea-gold/40 bg-tea-gold/10 px-3 text-ui-12 text-tea-text"
+                className="btn-secondary ml-auto"
               >
                 <Plus size={12} />
                 New entry
@@ -802,7 +801,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
                   : voiceState === 'transcribing' ? 'Transcribing…'
                   : 'Record voice note'
                 }
-                className={flowForm ? 'tap-target group relative inline-flex h-11 w-11 shrink-0 items-center justify-center' : `tap-target relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md transition-colors ${
+                className={flowForm ? 'tap-target group relative inline-flex h-11 w-11 shrink-0 items-center justify-center' : `tap-target relative inline-flex h-11 w-11 shrink-0 items-center justify-center transition-colors ${
                   voiceState === 'recording'
                     ? 'border border-tea-gold/60 bg-tea-gold/10 text-tea-gold'
                     : voiceState === 'error'
@@ -816,7 +815,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
                   <span
                     className={`inline-flex items-center justify-center transition-colors ${
                       voiceState === 'recording'
-                        ? 'rounded-full border border-tea-gold/60 bg-tea-gold/10 px-2.5 py-1 text-tea-gold'
+                        ? 'bg-tea-gold/10 px-2.5 py-1 text-tea-gold'
                         : voiceState === 'error'
                           ? 'text-tea-error'
                           : voiceState === 'transcribing'
@@ -910,7 +909,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
                             <div className="font-display text-ui-15 text-tea-text">Develop {initialDevelopmentProduct.name} in Curate</div>
                             <div className="text-ui-12 text-tea-text-sec">No encounter is linked yet. Start one deliberately from this inventory record.</div>
                           </div>
-                          <button type="button" onClick={startInventoryDevelopment} className="min-h-tap px-3 rounded-md bg-tea-accent-sub text-ui-12 text-tea-text hover:bg-tea-gold/10">
+                          <button type="button" onClick={startInventoryDevelopment} className="btn-secondary">
                             Start development
                           </button>
                         </div>
@@ -1085,7 +1084,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
                     type="button"
                     onClick={event => { libraryAddTriggerRef.current = event.currentTarget; setLibraryAddOpen(true); }}
                     aria-label="Add to Library"
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-tea-border bg-tea-surface text-tea-text hover:bg-tea-elevated"
+                    className="btn-icon btn-secondary shrink-0"
                   >
                     <Plus size={18} />
                   </button>
@@ -1167,7 +1166,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
                     <button
                         type="button"
                         onClick={() => handleNewCapture()}
-                        className="flex items-center gap-1.5 px-3 py-2 rounded-md border border-dashed border-tea-border text-tea-text-sec hover:text-tea-text hover:border-tea-gold/40 text-ui-12 transition-colors"
+                        className="flex items-center gap-1.5 px-3 py-2 border border-dashed border-tea-border text-tea-text-sec hover:text-tea-text hover:border-tea-gold/40 text-ui-12 transition-colors"
                       >
                         <Plus size={12} />
                         New Entry
@@ -1230,8 +1229,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
                 <button
                   type="button"
                   onClick={() => handleNewCapture()}
-                  className="w-full flex items-center justify-center gap-1.5 py-2.5 rounded-xl border border-tea-gold/40 text-tea-gold bg-tea-gold/5 hover:bg-tea-gold/10 text-ui-12 font-semibold tracking-[0.06em] transition-colors"
-                  style={{ fontFamily: 'var(--font-display)' }}
+                  className="btn-secondary w-full"
                 >
                   <Plus size={13} />
                   New Entry
@@ -1272,7 +1270,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
                           <div className="font-display text-ui-15 text-tea-text">Develop {initialDevelopmentProduct.name} in Curate</div>
                           <div className="text-ui-12 text-tea-text-sec">No encounter is linked yet. Start one deliberately from this inventory record.</div>
                         </div>
-                        <button type="button" onClick={startInventoryDevelopment} className="min-h-tap px-3 rounded-md bg-tea-accent-sub text-ui-12 text-tea-text hover:bg-tea-gold/10">
+                        <button type="button" onClick={startInventoryDevelopment} className="btn-secondary">
                           Start development
                         </button>
                       </div>

@@ -107,7 +107,7 @@ export const QuickEditFields: React.FC<QuickEditFieldsProps> = ({
             type="button"
             aria-label={`Recount stock for ${product.productName || product.givenName}`}
             onClick={(event) => onStockMovement?.(product, event.currentTarget)}
-            className="tap-target w-full rounded-md bg-tea-bg border border-tea-border px-2 py-1 text-ui-13 text-right num text-tea-text hover:border-tea-gold transition-colors"
+            className="tap-target w-full bg-tea-bg border border-tea-border px-2 py-1 text-ui-13 text-right num text-tea-text hover:border-tea-gold transition-colors"
           >
             {key === 'quantityUnits' ? Math.round(product.quantityUnits ?? 0) : Number(Number(product.stockGrams ?? 0).toFixed(2))}{key === 'quantityUnits' ? ' units' : 'g'} · Recount
           </button>
@@ -150,7 +150,7 @@ export const QuickEditFields: React.FC<QuickEditFieldsProps> = ({
     >
       <span
         className={`inline-flex items-center justify-center w-4 h-4 rounded-[4px] border transition-colors ${
-          product.isPublic ? 'cta-solid border-tea-gold' : 'border-tea-border'
+          product.isPublic ? 'solid-mark border-tea-gold' : 'border-tea-border'
         }`}
         aria-hidden="true"
       >

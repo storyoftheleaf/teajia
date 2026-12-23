@@ -39,7 +39,7 @@ export function HostRecordDownload({ door = false }: { door?: boolean } = {}) {
   }
   return (
     <div className="space-y-2">
-      <Button type="button" variant="secondary" className="tap-target" disabled={download.isPending}
+      <Button type="button" variant="secondary" className="btn-words tap-target" disabled={download.isPending}
         onClick={() => download.mutate()}>
         {words}
       </Button>

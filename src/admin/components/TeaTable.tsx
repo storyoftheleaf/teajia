@@ -187,12 +187,12 @@ export const TeaTable: React.FC<TeaTableProps> = ({
 
       {/* Filters */}
       <div className="bg-tea-bg border-b border-tea-border px-6">
-        <div className="max-w-7xl mx-auto flex flex-wrap gap-2 py-2.5" role="tablist" aria-label="Filter by tea type">
+        <div className="max-w-7xl mx-auto flex flex-wrap gap-x-6 gap-y-1 py-1" role="tablist" aria-label="Filter by tea type">
           <button
               onClick={() => setFilter('All')}
               role="tab"
               aria-selected={filter === 'All'}
-              className={`px-1 pb-1 text-ui-11 tracking-[0.08em] transition-colors border-b ${filter === 'All' ? 'text-tea-text border-tea-gold' : 'text-tea-text-sec border-transparent hover:text-tea-text hover:border-tea-border'}`}
+              className={`btn-tab${filter === 'All' ? ' is-active' : ''}`}
           >
               All
           </button>
@@ -201,7 +201,7 @@ export const TeaTable: React.FC<TeaTableProps> = ({
                   onClick={() => setFilter('Featured')}
                   role="tab"
                   aria-selected={filter === 'Featured'}
-                  className={`px-1 pb-1 text-ui-11 tracking-[0.08em] transition-colors border-b flex items-center gap-1.5 ${filter === 'Featured' ? 'text-tea-text border-tea-gold' : 'text-tea-text-sec border-transparent hover:text-tea-text hover:border-tea-border'}`}
+                  className={`btn-tab${filter === 'Featured' ? ' is-active' : ''}`}
               >
                   <Star className={`w-3 h-3 ${filter === 'Featured' ? 'fill-tea-gold text-tea-gold' : 'fill-tea-gold/40 text-tea-gold/40'}`} aria-hidden="true" />
                   Featured
@@ -217,7 +217,7 @@ export const TeaTable: React.FC<TeaTableProps> = ({
                   onClick={() => setFilter(type)}
                   role="tab"
                   aria-selected={isActive}
-                  className={`px-1 pb-1 text-ui-11 tracking-[0.08em] transition-colors border-b ${isActive ? 'text-tea-text border-tea-gold' : 'text-tea-text-sec border-transparent hover:text-tea-text hover:border-tea-border'}`}
+                  className={`btn-tab${isActive ? ' is-active' : ''}`}
               >
                   {type}
               </button>

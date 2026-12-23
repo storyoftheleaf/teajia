@@ -669,8 +669,7 @@ export function AudioBlock({ src, title }: { src?: string; title?: string }) {
               type="button"
               onClick={toggle}
               aria-label={playing ? 'Pause read-aloud' : 'Play read-aloud'}
-              className="shrink-0 rounded-full font-sans text-ui-11 tracking-[0.12em] uppercase text-tea-bg px-5 py-3"
-              style={{ background: 'var(--tea-gold)' }}
+              className="btn-primary shrink-0"
             >
               {playing ? 'Pause' : 'Listen'}
             </button>
@@ -707,7 +706,7 @@ export function Colophon({ lines, onShare }: { lines: string[]; onShare?: React.
   const inner = (
     <>
       <span className="font-sans text-ui-12 tracking-[0.14em] uppercase text-tea-text-sec">Share a card</span>
-      <span className="rounded-full font-sans text-ui-11 tracking-[0.12em] uppercase text-tea-bg px-4 py-2" style={{ background: 'var(--tea-gold)' }}>Open ↗</span>
+      <span className="btn-primary">Open ↗</span>
     </>
   );
   return (

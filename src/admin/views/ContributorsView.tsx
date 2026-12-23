@@ -46,7 +46,7 @@ export const ContributorsView: React.FC = () => {
             <h1 className={`${TYPOGRAPHY_CLASSES.h2} mt-1 text-tea-text`}>Hosts</h1>
           </div>
           <div className="flex items-center gap-2">
-            <button type="button" aria-label="Refresh contributors" onClick={() => query.refetch()} disabled={query.isFetching} className="tap-target rounded-md p-2 text-tea-text-sec hover:bg-tea-accent-sub hover:text-tea-text disabled:opacity-50"><RefreshCw size={16} className={query.isFetching ? 'animate-spin' : ''} /></button>
+            <button type="button" aria-label="Refresh contributors" onClick={() => query.refetch()} disabled={query.isFetching} className="tap-target p-2 text-tea-text-sec hover:bg-tea-accent-sub hover:text-tea-text disabled:opacity-50"><RefreshCw size={16} className={query.isFetching ? 'animate-spin' : ''} /></button>
             <button type="button" onClick={() => setSelected(null)} className="btn-primary tap-target"><Plus size={15} /> Create contributor</button>
           </div>
         </header>

@@ -195,7 +195,7 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({ attendee, onRefresh 
               type="button"
               onClick={() => setApprovedGuestCount(Math.max(0, approvedGuestCount - 1))}
               disabled={approvedGuestCount === 0}
-              className="w-5 h-5 flex items-center justify-center rounded text-tea-text-sec hover:text-tea-text disabled:opacity-30 transition-colors"
+              className="w-5 h-5 flex items-center justify-center text-tea-text-sec hover:text-tea-text disabled:opacity-30 transition-colors"
             >
               <Minus size={10} />
             </button>
@@ -204,7 +204,7 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({ attendee, onRefresh 
               type="button"
               onClick={() => setApprovedGuestCount(Math.min(maxGuests, approvedGuestCount + 1))}
               disabled={approvedGuestCount === maxGuests}
-              className="w-5 h-5 flex items-center justify-center rounded text-tea-text-sec hover:text-tea-text disabled:opacity-30 transition-colors"
+              className="w-5 h-5 flex items-center justify-center text-tea-text-sec hover:text-tea-text disabled:opacity-30 transition-colors"
             >
               <Plus size={10} />
             </button>
@@ -221,7 +221,7 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({ attendee, onRefresh 
             target="_blank"
             rel="noopener noreferrer"
             onClick={done}
-            className="flex items-center gap-1.5 text-xs bg-tea-leaf/10 text-tea-leaf hover:bg-tea-leaf/20 px-3 py-1.5 rounded transition-colors"
+            className="btn-secondary"
           >
             <Check size={11} />
             Tell them on WhatsApp
@@ -235,7 +235,7 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({ attendee, onRefresh 
             type="button"
             onClick={handleApprove}
             disabled={!!loading}
-            className="flex items-center gap-1.5 text-xs bg-tea-gold/10 text-tea-text ring-1 ring-tea-gold/40 hover:bg-tea-gold/25 px-3 py-1.5 rounded transition-colors disabled:opacity-50"
+            className="btn-secondary"
           >
             {loading === 'approve' ? <Loader2 size={11} className="animate-spin" /> : <Check size={11} />}
             Approve
@@ -245,7 +245,7 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({ attendee, onRefresh 
             type="button"
             onClick={handleWaitlist}
             disabled={!!loading}
-            className="flex items-center gap-1.5 text-xs bg-tea-elevated/50 text-tea-text-sec hover:text-tea-text hover:bg-tea-elevated px-3 py-1.5 rounded transition-colors disabled:opacity-50"
+            className="btn-secondary"
           >
             {loading === 'waitlist' ? <Loader2 size={11} className="animate-spin" /> : <Clock size={11} />}
             Waitlist
@@ -255,7 +255,7 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({ attendee, onRefresh 
             type="button"
             onClick={() => setDenyExpanded(!denyExpanded)}
             disabled={!!loading}
-            className="flex items-center gap-1.5 text-xs text-tea-text-dim hover:text-tea-text-sec px-3 py-1.5 rounded transition-colors disabled:opacity-50"
+            className="flex items-center gap-1.5 text-xs text-tea-text-dim hover:text-tea-text-sec px-3 py-1.5 transition-colors disabled:opacity-50"
           >
             {denyExpanded ? <ChevronUp size={11} /> : <ChevronDown size={11} />}
             Deny
@@ -285,7 +285,7 @@ export const ApprovalCard: React.FC<ApprovalCardProps> = ({ attendee, onRefresh 
                 type="button"
                 onClick={handleDeny}
                 disabled={!!loading}
-                className="text-xs text-tea-text-sec hover:text-tea-text px-3 py-1.5 rounded border border-tea-border hover:border-tea-border transition-colors disabled:opacity-50 flex items-center gap-1.5"
+                className="btn-secondary"
               >
                 {loading === 'deny' ? <Loader2 size={11} className="animate-spin" /> : null}
                 Confirm deny

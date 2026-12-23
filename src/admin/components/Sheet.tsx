@@ -23,7 +23,7 @@ export const ActionWord: React.FC<ButtonProps & { strong?: boolean }> = ({ stron
 /** The one boxed control on a surface, as the shop boxes its price. */
 export const BoxAction: React.FC<ButtonProps> = ({ className = '', children, ...rest }) => (
   <Button variant="plain" type="button" {...rest}
-    className={`inline-flex min-h-9 items-center gap-1.5 rounded-md border border-tea-border px-3.5 ${CAPS} text-tea-text transition-colors hover:border-tea-gold/50 focus:outline-none focus-visible:border-tea-gold/50 disabled:opacity-50 ${className}`}>
+    className={`inline-flex min-h-9 items-center gap-1.5 border border-tea-border px-3.5 ${CAPS} text-tea-text transition-colors hover:border-tea-gold/50 focus:outline-none focus-visible:border-tea-gold/50 disabled:opacity-50 ${className}`}>
     {children}
   </Button>
 );

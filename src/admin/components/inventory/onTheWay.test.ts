@@ -72,9 +72,8 @@ describe('money', () => {
 });
 
 it('says each supplier in a few words', () => {
-  const day = () => '1 Dec';
   const [zhang] = waySuppliers(read([order('1', [{ id: 'l1', entry: 'a', expected_quantity: 100 }])]));
-  expect(supplierNote(zhang, day)).toBe('ordered 1 Dec');
+  expect(supplierNote(zhang)).toBe('ordered');
   const [mixed] = waySuppliers(read([arrival('x', 'a', 100, { vendor_name: 'Huang Wei' })], [], [{ id: 'b', name: 'B', status: 'want', vendorName: 'Huang Wei' }]));
-  expect(supplierNote(mixed, day)).toBe('1 to order · 1 ordered');
+  expect(supplierNote(mixed)).toBe('1 to order');
 });

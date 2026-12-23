@@ -98,7 +98,7 @@ const LocationSection: React.FC<LocationSectionProps> = ({
                 <button
                   type="button"
                   onClick={onOpenVenueManager}
-                  className="flex items-center gap-1.5 text-xs text-tea-text-sec hover:text-tea-text border border-tea-border px-2.5 py-1.5 rounded-md hover:border-tea-gold/40 transition-colors"
+                  className="btn-secondary"
                 >
                   <MapPin size={11} /> Add venue
                 </button>
@@ -145,7 +145,7 @@ const LocationSection: React.FC<LocationSectionProps> = ({
                             key={space.id}
                             type="button"
                             onClick={() => onToggleSpace(space.id, space.capacity)}
-                            className={`w-full flex items-start gap-3 p-3 rounded-md border text-left transition-colors ${
+                            className={`w-full flex items-start gap-3 p-3 border text-left transition-colors ${
                               active ? 'border-tea-gold bg-tea-gold/5 text-tea-text' : 'border-tea-border hover:border-tea-border text-tea-text-sec'
                             }`}
                           >

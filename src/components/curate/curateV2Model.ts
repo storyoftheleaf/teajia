@@ -44,7 +44,7 @@ export function listName(name: string | null | undefined): string {
 
 // ── Price, the way the vendor said it ────────────────────────────────────
 
-const PIECE_FORMS = ['Cake', 'Brick', 'Tuo'];
+export const PIECE_FORMS = ['Cake', 'Brick', 'Tuo'];
 
 /**
  * What one piece weighs, only when someone recorded its weight. A form's usual

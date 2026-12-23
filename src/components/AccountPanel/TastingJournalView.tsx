@@ -195,7 +195,7 @@ const EntryDetail: React.FC<{
           <button
             type="button"
             onClick={() => { setDraft(entry.note.personalNote ?? ''); setEditing(true); }}
-            className="w-full text-left rounded-md p-3 -mx-3 hover:bg-tea-accent-sub transition-colors"
+            className="w-full text-left p-3 -mx-3 hover:bg-tea-accent-sub transition-colors"
           >
             {entry.note.personalNote ? (
               <p className="font-body italic text-ui-14 leading-relaxed text-tea-text">

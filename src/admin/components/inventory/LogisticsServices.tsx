@@ -103,14 +103,14 @@ export function LogisticsServices({ services, tracking, accountId, busy, mutate:
       </div>}
       {draftError && <p role="alert" className="logistics-field-note text-tea-text-sec">{draftError}</p>}
       <div className="logistics-actions">
-        <button type="submit" className="tap-target purchase-tracking-button" disabled={busy}>Save</button>
-        <button type="button" className="tap-target purchase-tracking-button" disabled={busy} onClick={() => setEditing(null)}>Close</button>
-        {!details && <button type="button" className="tap-target purchase-tracking-button" onClick={() => setDetails(true)}>More details</button>}
-        {edit && <button type="button" className="tap-target purchase-tracking-button" disabled={busy} onClick={() => void mutate(async () => { await api.logistics.archiveService(edit.id); setEditing(null); })}>Archive service</button>}
+        <button type="submit" className="btn-secondary btn-sm btn-words purchase-tracking-button" disabled={busy}>Save</button>
+        <button type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button" disabled={busy} onClick={() => setEditing(null)}>Close</button>
+        {!details && <button type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button" onClick={() => setDetails(true)}>More details</button>}
+        {edit && <button type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button" disabled={busy} onClick={() => void mutate(async () => { await api.logistics.archiveService(edit.id); setEditing(null); })}>Archive service</button>}
         <span className="text-tea-text-dim">{details ? 'Saved rates fill new shipment estimates. Existing quotes and final bills stay as recorded.' : `${draft.mode === 'sea' ? 'By boat' : 'By air'}, ${draft.basis === 'fixed' ? 'a fixed price' : draft.basis === 'm3' ? 'per m³' : 'per kg'}, in ${draft.currency || shopCurrency}. More details to change.`}</span>
       </div>
     </form>;
-  return <><button type="button" className="tap-target purchase-tracking-button" aria-label="Shipping rates" onClick={openRates}>Shipping rates <span className="text-tea-text-dim">{shopDefault.data ? shopDefaultLabel(shopDefault.data).replace(' (platform default)', '') : active.length}</span></button><TrackingTask open={open} onClose={close} title="Shipping rates"><div className="logistics-form journey-list">
+  return <><button type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button" aria-label="Shipping rates" onClick={openRates}>Shipping rates <span className="text-tea-text-dim">{shopDefault.data ? shopDefaultLabel(shopDefault.data).replace(' (platform default)', '') : active.length}</span></button><TrackingTask open={open} onClose={close} title="Shipping rates"><div className="logistics-form journey-list">
     <p className="text-tea-text-sec" data-testid="shipping-rates-rule">Every tea pays the shop default, unless it travels by one of the services below. Freight is added at cost, after the tea cost × 3.</p>
     <ShopFreightDefault accountId={accountId} account={shopDefault.data} busy={busy} run={action => mutate(action)} startEditing={linkedService === 'shop'} teasFollowing={products.length ? onShopDefault : null}/>
     {active.length > 0 && <h3 className="label-caps text-tea-text-dim">Logistics services</h3>}
@@ -119,7 +119,7 @@ export function LogisticsServices({ services, tracking, accountId, busy, mutate:
       addable={products.filter(product => product.type !== 'Teaware' && product.freightServiceId !== service.id).map(product => ({ id: product.id, label: teaLabel(product) }))}
       onAddTea={addTea(service.id)}>{editing === service.id && editorForm}</ServiceJourneyCard>)}
     {!active.length && <p className="text-tea-text-sec">Save a company's services and quoted rates here, then choose one when preparing a shipment.</p>}
-    {!editing && <div className="logistics-actions"><button type="button" className="tap-target purchase-tracking-button logistics-add-service" onClick={() => chooseEditor()}>+ Logistics company</button>{!hasSuitcase(services) && <button type="button" className="tap-target purchase-tracking-button" disabled={busy || shopDefault.isLoading} onClick={addSuitcase}>+ My suitcase</button>}</div>}
+    {!editing && <div className="logistics-actions"><button type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button logistics-add-service" onClick={() => chooseEditor()}>+ Logistics company</button>{!hasSuitcase(services) && <button type="button" className="btn-secondary btn-sm btn-words purchase-tracking-button" disabled={busy || shopDefault.isLoading} onClick={addSuitcase}>+ My suitcase</button>}</div>}
     {editing === 'new' && editorForm}
     {ownRate.length > 0 && <section className="journey-card journey-card-quiet" data-testid="teas-with-own-rate">
       <div className="text-ui-16 text-tea-text">Teas with their own older rate</div>

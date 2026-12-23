@@ -52,6 +52,19 @@ describe('a wanted tea and its supplier\'s next order', () => {
     expect(nextOrderFacts(cake, 'draft', orders()).grams).toBe(1071);
   });
 
+  it('a loose tea with no price yet keeps the grams, and takes its price later', () => {
+    const loose = put({ id: 'l', priceAmount: undefined, pricePerUnitGrams: undefined });
+    addToNextOrder('l', 500);
+    expect(orders()[0].items[0]).toMatchObject({ quantityGrams: 500, priceIsPerGram: true, unpriced: true });
+    expect(orders()[0].items[0].quantityUnits).toBeUndefined();
+    expect(nextOrderFacts(loose, 'draft', orders()).grams).toBe(500);
+    addToNextOrder('l', 300);
+    expect(orders()[0].items[0].quantityGrams).toBe(300);
+    useTeaCompassStore.setState(s => ({ entries: s.entries.map(entry => ({ ...entry, priceAmount: 120, pricePerUnitGrams: 100 })) }));
+    addToNextOrder('l', 300);
+    expect(orders()[0].items[0]).toMatchObject({ quantityGrams: 300, pricePerUnit: 1.2, priceIsPerGram: true });
+  });
+
   it('taken off the order, the tea is still wanted and an emptied order goes', () => {
     const tea = put({ id: 'a' });
     addToNextOrder('a', 200);

@@ -75,19 +75,19 @@ export const WalkthroughDock: React.FC = () => {
 
           <div className="flex items-center gap-2 mt-3 flex-wrap">
             {step.to && (
-              <button onClick={() => navigate(step.to!)} className="btn-primary tap-target">
+              <button onClick={() => navigate(step.to!)} className="btn-primary tap-target btn-words">
                 {step.goLabel || 'Go there'} <ArrowRight className="w-3.5 h-3.5" weight="bold" />
               </button>
             )}
             {/* Verdict buttons */}
-            <div className="inline-flex rounded-full bg-tea-surface p-0.5 gap-0.5">
+            <div className="inline-flex bg-tea-surface p-0.5 gap-0.5">
               {VERDICTS.map((vd) => {
                 const on = entry.verdict === vd.v;
                 return (
                   <button
                     key={vd.v}
                     onClick={() => setVerdict(current, on ? 'unset' : vd.v)}
-                    className={`inline-flex items-center gap-1 font-sans text-ui-12 px-2.5 py-1 rounded-full transition-colors tap-target ${on ? `bg-tea-gold/15 ${vd.cls}` : 'text-tea-text-dim hover:text-tea-text-sec'}`}
+                    className={`btn-chip tap-target ${on ? `is-active ${vd.cls}` : ''}`}
                   >
                     {vd.icon} {vd.label}
                   </button>

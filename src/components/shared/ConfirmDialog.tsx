@@ -50,8 +50,8 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
 
   const confirmButtonClass =
     confirmVariant === 'danger'
-      ? 'bg-tea-error hover:bg-tea-error dark:bg-tea-error'
-      : 'bg-tea-gold hover:bg-tea-gold/90';
+      ? 'btn-secondary btn-danger'
+      : 'btn-primary';
 
   return createPortal(
     <div
@@ -71,7 +71,7 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
           <h2 id="confirm-dialog-title" className="text-xl font-serif text-tea-text">{title}</h2>
           <button
             onClick={handleCancel}
-            className="p-2 hover:bg-tea-text/10 rounded-xl transition-colors"
+            className="p-2 hover:bg-tea-text/10 transition-colors"
             aria-label="Close dialog"
           >
             <Icons.Close className="w-5 h-5 text-tea-text-sec" />
@@ -112,14 +112,14 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
         <div className="flex items-center justify-between gap-3 px-6 py-4" style={{ boxShadow: 'inset 0 1px 0 var(--tea-accent-sub)' }}>
           <button
             onClick={handleCancel}
-            className="px-4 py-2 text-tea-text-sec hover:text-tea-text text-sm uppercase tracking-wider font-medium transition-colors"
+            className="btn-quiet"
           >
             {cancelText}
           </button>
           <button
             onClick={handleConfirm}
             disabled={!isTypingValid}
-            className={`px-6 py-2 ${confirmButtonClass} text-tea-bg text-sm uppercase tracking-wider font-medium rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed`}
+            className={confirmButtonClass}
           >
             {confirmText}
           </button>

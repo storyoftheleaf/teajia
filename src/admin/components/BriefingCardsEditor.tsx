@@ -148,7 +148,7 @@ export const BriefingCardsEditor: React.FC<BriefingCardsEditorProps> = ({
                   type="button"
                   onClick={() => fileRefs.current[idx]?.click()}
                   disabled={uploadingIdx === idx}
-                  className="w-full h-16 border border-dashed border-tea-border rounded flex items-center justify-center gap-2 text-tea-text-dim hover:text-tea-text-sec hover:border-tea-gold/30 transition-colors text-xs"
+                  className="w-full h-16 border border-dashed border-tea-border flex items-center justify-center gap-2 text-tea-text-dim hover:text-tea-text-sec hover:border-tea-gold/30 transition-colors text-xs"
                 >
                   {uploadingIdx === idx ? (
                     <Loader2 size={13} className="animate-spin" />

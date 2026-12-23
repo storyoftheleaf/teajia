@@ -62,7 +62,7 @@ const CancelConfirmModal: React.FC<CancelConfirmModalProps> = ({
             type="button"
             onClick={onConfirm}
             disabled={isPending}
-            className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-md bg-tea-error text-tea-bg text-xs font-semibold hover:bg-tea-error/90 disabled:opacity-50 transition-colors min-w-[140px]"
+            className="inline-flex items-center justify-center gap-2 px-4 py-3 bg-tea-error text-tea-bg text-xs font-semibold hover:bg-tea-error/90 disabled:opacity-50 transition-colors min-w-[140px]"
           >
             {isPending ? (
               <span role="status">Cancelling…</span>

@@ -4727,6 +4727,7 @@ const handleGetEligibleSalesProducts: Handler = async (request, env) => {
         price_floor: row.price_floor == null ? null : Number(row.price_floor),
         grant_id: row.grant_id ?? null, permission_reason: permission.reason,
         // "V1T2", so the invoice can add a tea by its code (Adrian, 2026-11-29).
+        // It carries the vendor's number, so sourceLock.ts drops it for a seller who is not the curator.
         short_code: teaShortCode(row.vendor_code, row.vendor_tea_number == null ? null : Number(row.vendor_tea_number), row.tea_category),
         vendor_name: row.vendor_name ?? null,
       }];
@@ -20247,7 +20248,10 @@ const handleCreateReceiptProposal: Handler = async (request, env, params) => {
   const key = typeof body.idempotency_key === 'string' ? body.idempotency_key.trim() : '';
   if (!key) return json({ error: 'idempotency_key is required' }, 400);
   const sampleReceipt = decoded.purpose === 'sample' && decoded.acquisition_kind === 'free_sample' && body.product_id == null;
-  const requestedProductId = body.product_id ?? (sampleReceipt ? null : entry.draft_product_id) ?? null;
+  // `separate_holding`: bought leaf is not to join the tea's sample holding, so accepting makes its own.
+  const draftIsSample = body.separate_holding === true && body.product_id == null && decoded.purpose !== 'sample' && entry.draft_product_id
+    && inventoryPurposeConflict(await env.DB.prepare('SELECT * FROM products WHERE id = ? AND account_id = ?').bind(entry.draft_product_id, ctx.accountId).first() as Record<string, any> | null, decoded.purpose) === 'sample';
+  const requestedProductId = body.product_id ?? (sampleReceipt || draftIsSample ? null : entry.draft_product_id) ?? null;
   const requestedName = body.product_name ?? entry.name ?? null;
   const requestedType = body.product_type ?? (entry.category === 'teaware' ? 'Teaware' : entry.type) ?? null;
   if (requestedProductId) {

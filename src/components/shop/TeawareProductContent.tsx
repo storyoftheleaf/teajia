@@ -40,7 +40,7 @@ export function TeawareProductContent({
   const units = Math.max(0, Math.floor(item.stock_g));
   const unitPrice = teawareUnitPrice(item);
   const shareTarget = useMemo(() => ({ card: productShareCard(item), url: siteUrl(publicHref ?? buildPublicProductHref(item)) }), [item, publicHref]);
-  const { copied: shareCopied, share, sheet: shareSheet } = useCardShare(shareTarget);
+  const { copied: shareCopied, share, sheet: shareSheet } = useCardShare();
   const handleShare = () => { void share(shareTarget); };
 
   function handleAdd() {

@@ -401,7 +401,7 @@ const TransactionPhotos: React.FC<{ txId: string; photos: string[]; inOrderActio
               type="button"
               onClick={handleCapture}
               disabled={uploading}
-              className={`w-16 h-16 flex flex-col items-center justify-center shrink-0 rounded-xl bg-tea-surface ${
+              className={`w-16 h-16 flex flex-col items-center justify-center shrink-0 bg-tea-surface ${
                 uploading ? 'animate-pulse' : ''
               }`}
             >
@@ -415,7 +415,7 @@ const TransactionPhotos: React.FC<{ txId: string; photos: string[]; inOrderActio
           <SheetOption label={uploading ? 'Uploading…' : 'Add photo'} leading={<Camera size={17} aria-hidden="true" />} onSelect={handleCapture} />
         ) : (
           <button type="button" onClick={handleCapture} disabled={uploading}
-            className="tap-target gap-1.5 rounded-xl bg-tea-surface px-3 text-ui-11 text-tea-text-sec"
+            className="btn-secondary tap-target"
           >
             <Camera size={14} aria-hidden="true" />
             {uploading ? 'Uploading…' : 'Add photo'}
@@ -902,13 +902,13 @@ export const LedgerView: React.FC<LedgerViewProps> = ({ embedded, onOpenEntry, s
           <div className="flex gap-2">
             <button
               onClick={() => createTransaction('purchase', '', 'NT')}
-              className="flex-1 px-4 py-2.5 bg-tea-surface text-tea-text-sec text-ui-10 font-semibold uppercase tracking-[0.08em] transition-colors active:text-tea-text"
+              className="btn-secondary flex-1"
             >
               Quick Note
             </button>
             <button
               onClick={() => createTransaction('sale', '', 'USD')}
-              className="flex-1 px-4 py-2.5 bg-tea-surface text-tea-text-sec text-ui-10 font-semibold uppercase tracking-[0.08em] transition-colors active:text-tea-text"
+              className="btn-secondary flex-1"
             >
               Quick Sale
             </button>
@@ -981,7 +981,7 @@ export const LedgerView: React.FC<LedgerViewProps> = ({ embedded, onOpenEntry, s
             onClick={() => {
               createTransaction('purchase', '', 'NT');
             }}
-            className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-tea-gold/5 text-tea-text-sec text-ui-11 font-semibold uppercase tracking-[0.08em] active:text-tea-text transition-colors"
+            className="flex-1 flex items-center justify-center gap-1.5 py-2.5 bg-tea-gold/5 text-tea-text-sec text-ui-11 font-semibold uppercase tracking-[0.08em] active:text-tea-text transition-colors"
           >
             <ArrowDownLeft size={14} />
             Quick Note
@@ -990,7 +990,7 @@ export const LedgerView: React.FC<LedgerViewProps> = ({ embedded, onOpenEntry, s
             onClick={() => {
               createTransaction('sale', '', 'USD');
             }}
-            className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-tea-surface text-tea-text-sec text-ui-11 font-semibold uppercase tracking-[0.08em] active:text-tea-text transition-colors"
+            className="flex-1 flex items-center justify-center gap-1.5 py-2.5 bg-tea-surface text-tea-text-sec text-ui-11 font-semibold uppercase tracking-[0.08em] active:text-tea-text transition-colors"
           >
             <ArrowUpRight size={14} />
             Quick Sale

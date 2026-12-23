@@ -36,11 +36,7 @@ export const ImmersivePreview: React.FC<{ blocks: ArticleBlock[]; onFrameKeyDown
             type="button"
             onClick={() => setWidth(key)}
             aria-pressed={width === key}
-            className={`px-3 py-1 rounded-full text-ui-11 tracking-[0.06em] transition-colors ${
-              width === key
-                ? 'cta-solid'
-                : 'text-tea-text-sec hover:text-tea-text bg-tea-elevated'
-            }`}
+            className={`btn-chip ${width === key ? 'is-active' : ''}`}
           >
             {FRAME[key].label}
           </button>

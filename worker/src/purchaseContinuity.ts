@@ -40,7 +40,8 @@ async function planHolding(
   if ((entry && (otherEntry || (selected && sourceProduct && selected.id !== sourceProduct.id)
       || (entry.draft_product_id && !foundSample && found?.id !== entry.draft_product_id)
       || (selected?.source_compass_entry_id && selected.source_compass_entry_id !== entry.id)))
-      || inventoryPurposeConflict(existing, 'working')) {
+      // A tea in the Tea chest is ordered again into the Tea chest; only a sample's own holding stays a sample.
+      || inventoryPurposeConflict(existing, 'working') === 'sample') {
     return {reason: 'This order line conflicts with the tea’s linked Stock item'};
   }
   const isTeaware = existing ? existing.type === 'Teaware'

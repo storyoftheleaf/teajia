@@ -38,7 +38,7 @@ export function WorkingMaterialReview({ result, busy, stale, selected, onToggle,
   return <section aria-label="Working material" aria-busy={busy} className="min-w-0 text-tea-text">
     <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
       <h3 className={T.h3}>From your transcripts</h3>
-      <button type="button" onClick={onAnalyze} disabled={busy || !canAnalyze} className="tap-target min-h-tap rounded-md px-2 text-ui-12 text-tea-text-sec underline decoration-tea-border underline-offset-4 hover:text-tea-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold disabled:opacity-50">
+      <button type="button" onClick={onAnalyze} disabled={busy || !canAnalyze} className="tap-target min-h-tap px-2 text-ui-12 text-tea-text-sec underline decoration-tea-border underline-offset-4 hover:text-tea-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold disabled:opacity-50">
         {busy ? 'Reviewing transcripts…' : result ? 'Refresh working material' : 'Review full transcripts'}
       </button>
     </div>

@@ -345,7 +345,7 @@ export const CollectionShareSheet: React.FC<CollectionShareSheetProps> = ({
 /** Copy the tea's shop link to paste anywhere, or send it with its picture card (Adrian, 2026-12-20). */
 const TeaLinkRow: React.FC<{ tea: Product }> = ({ tea }) => {
   const target = useMemo(() => teaShareTarget(tea), [tea]);
-  const { share, copy, copied, sheet } = useCardShare(target);
+  const { share, copy, copied, sheet } = useCardShare();
   return (
     <div className="mx-5 mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-tea-border bg-tea-bg px-3 py-2" data-testid="share-tea-link">
       <span className="min-w-0 text-ui-12 text-tea-text-sec">{target ? 'This tea\'s link' : NO_TEA_LINK}</span>
@@ -451,7 +451,7 @@ const FormPhase: React.FC<FormPhaseProps> = ({
           role="tab"
           aria-selected={mode === 'new'}
           onClick={() => setMode('new')}
-          className={`flex items-center justify-center gap-1.5 py-2 text-ui-11 uppercase tracking-wide rounded-md transition-colors ${
+          className={`flex items-center justify-center gap-1.5 py-2 text-ui-11 uppercase tracking-wide transition-colors ${
             mode === 'new' ? 'bg-tea-surface text-tea-text' : 'text-tea-text-sec hover:text-tea-text'
           }`}
         >
@@ -462,7 +462,7 @@ const FormPhase: React.FC<FormPhaseProps> = ({
           role="tab"
           aria-selected={mode === 'existing'}
           onClick={() => setMode('existing')}
-          className={`flex items-center justify-center gap-1.5 py-2 text-ui-11 uppercase tracking-wide rounded-md transition-colors ${
+          className={`flex items-center justify-center gap-1.5 py-2 text-ui-11 uppercase tracking-wide transition-colors ${
             mode === 'existing' ? 'bg-tea-surface text-tea-text' : 'text-tea-text-sec hover:text-tea-text'
           }`}
         >
@@ -473,7 +473,7 @@ const FormPhase: React.FC<FormPhaseProps> = ({
           role="tab"
           aria-selected={mode === 'tea-house'}
           onClick={() => setMode('tea-house')}
-          className={`flex items-center justify-center gap-1.5 py-2 text-ui-11 uppercase tracking-wide rounded-md transition-colors ${
+          className={`flex items-center justify-center gap-1.5 py-2 text-ui-11 uppercase tracking-wide transition-colors ${
             mode === 'tea-house' ? 'bg-tea-surface text-tea-text' : 'text-tea-text-sec hover:text-tea-text'
           }`}
         >
@@ -575,7 +575,7 @@ const FormPhase: React.FC<FormPhaseProps> = ({
                       <button
                         type="button"
                         onClick={() => setSelectedCollectionId(c.id)}
-                        className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-colors ${
+                        className={`w-full flex items-center gap-3 px-3 py-2.5 text-left transition-colors ${
                           isSelected ? 'bg-tea-gold-lt' : 'bg-tea-bg hover:bg-tea-elevated'
                         }`}
                       >
@@ -663,7 +663,7 @@ const FormPhase: React.FC<FormPhaseProps> = ({
                       <button
                         type="button"
                         onClick={() => setSelectedTeaHouseId(isSelected ? null : h.id)}
-                        className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-colors ${
+                        className={`w-full flex items-center gap-3 px-3 py-2.5 text-left transition-colors ${
                           isSelected ? 'bg-tea-gold-lt' : 'bg-tea-bg hover:bg-tea-elevated'
                         }`}
                       >
@@ -832,7 +832,7 @@ const SuccessPhase: React.FC<{ success: SuccessState; onDone: () => void }> = ({
           <button
             type="button"
             onClick={() => { navigate(`/admin/collections/${success.collectionId}`); onDone(); }}
-            className="flex items-center justify-between px-3 py-2.5 bg-tea-bg border border-tea-border rounded-xl hover:border-tea-gold/40 hover:bg-tea-elevated transition-colors group"
+            className="flex items-center justify-between px-3 py-2.5 bg-tea-bg border border-tea-border hover:border-tea-gold/40 hover:bg-tea-elevated transition-colors group"
           >
             <span className="text-ui-12 text-tea-text">View collection</span>
             <ArrowRight size={13} className="text-tea-text-sec group-hover:text-tea-gold transition-colors" />
@@ -893,7 +893,7 @@ const SuccessPhase: React.FC<{ success: SuccessState; onDone: () => void }> = ({
               <button
                 type="button"
                 onClick={copyUrl}
-                className="flex items-center gap-1.5 px-3 py-2 bg-tea-elevated text-tea-text rounded-xl text-ui-11 uppercase tracking-wide hover:bg-tea-gold-lt hover:text-tea-gold transition-colors"
+                className="btn-secondary"
               >
                 {copied
                   ? <><Check size={11} /> Copied</>
@@ -916,7 +916,7 @@ const SuccessPhase: React.FC<{ success: SuccessState; onDone: () => void }> = ({
                     href={buildWhatsAppUrl(r.phone || '', buildRecipientMessage(r))}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2.5 px-3 py-2.5 bg-tea-bg border border-tea-border rounded-xl hover:border-tea-gold/40 hover:bg-tea-elevated transition-colors group"
+                    className="flex items-center gap-2.5 px-3 py-2.5 bg-tea-bg border border-tea-border hover:border-tea-gold/40 hover:bg-tea-elevated transition-colors group"
                   >
                     <MessageCircle size={13} className="text-tea-gold flex-shrink-0" />
                     <div className="flex-1 min-w-0">
@@ -965,7 +965,7 @@ const SuccessPhase: React.FC<{ success: SuccessState; onDone: () => void }> = ({
         <button
           type="button"
           onClick={() => { navigate(`/admin/collections/${success.collectionId}`); onDone(); }}
-          className="flex items-center justify-between px-3 py-2.5 bg-tea-bg border border-tea-border rounded-xl hover:border-tea-gold/40 hover:bg-tea-elevated transition-colors group"
+          className="flex items-center justify-between px-3 py-2.5 bg-tea-bg border border-tea-border hover:border-tea-gold/40 hover:bg-tea-elevated transition-colors group"
         >
           <span className="text-ui-12 text-tea-text">View collection</span>
           <ArrowRight size={13} className="text-tea-text-sec group-hover:text-tea-gold transition-colors" />

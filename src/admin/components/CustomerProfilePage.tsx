@@ -246,7 +246,7 @@ const SampleOfferModal: React.FC<{
               <button
                 key={p.id}
                 onClick={() => setSelectedId(p.id === selectedId ? null : p.id)}
-                className={`w-full flex items-center gap-3 p-2.5 rounded-xl border transition-all text-left ${
+                className={`w-full flex items-center gap-3 p-2.5 border transition-all text-left ${
                   selectedId === p.id
                     ? 'bg-tea-gold/8 border-tea-gold'
                     : 'bg-tea-surface border-tea-border hover:bg-tea-elevated'
@@ -286,7 +286,7 @@ const SampleOfferModal: React.FC<{
               <div className="flex gap-2">
                 <button
                   onClick={handleCopy}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md bg-tea-surface border border-tea-border text-tea-text-sec hover:text-tea-text text-xs font-semibold transition-colors"
+                  className="btn-secondary flex-1"
                 >
                   <Copy size={13} />
                   {copied ? 'Copied' : 'Copy'}
@@ -485,7 +485,7 @@ const CustomerProfile = ({ customerId }: { customerId: string }) => {
             </button>
             <button
               onClick={() => navigate(`/admin/people?customerId=${customerId}`)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-tea-surface border border-tea-border text-tea-text-sec hover:text-tea-text text-xs font-semibold transition-colors"
+              className="btn-secondary"
             >
               <Edit3 size={13} />
               <span>Edit profile</span>
@@ -531,14 +531,14 @@ const CustomerProfile = ({ customerId }: { customerId: string }) => {
               </button>
               <button
                 onClick={() => setShowSample(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-tea-surface border border-tea-border text-tea-text-sec hover:text-tea-text text-xs font-semibold transition-colors"
+                className="btn-secondary"
               >
                 <Package size={13} />
                 <span>Send sample</span>
               </button>
               <button
                 onClick={() => setShowInvoice(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-tea-surface border border-tea-border text-tea-text-sec hover:text-tea-text text-xs font-semibold transition-colors"
+                className="btn-secondary"
               >
                 <ShoppingBag size={13} />
                 <span>Create invoice</span>
@@ -548,7 +548,7 @@ const CustomerProfile = ({ customerId }: { customerId: string }) => {
                   href={`https://wa.me/${whatsappHandle.replace(/\D/g, '')}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-tea-surface border border-tea-border text-tea-text-sec hover:text-tea-text text-xs font-semibold transition-colors"
+                  className="btn-secondary"
                 >
                   <MessageCircle size={13} />
                   <span>WhatsApp</span>
@@ -765,7 +765,7 @@ const CustomerProfile = ({ customerId }: { customerId: string }) => {
                 </div>
                 <button
                   onClick={() => navigate(`/admin/events/${lastEvent.slug || lastEvent.id}`)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-tea-bg border border-tea-border text-tea-text-sec hover:text-tea-text text-xs font-semibold transition-colors shrink-0"
+                  className="btn-secondary shrink-0"
                 >
                   <Calendar size={13} />
                   <span>View event</span>

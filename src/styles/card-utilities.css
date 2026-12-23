@@ -94,11 +94,6 @@
   color: rgb(var(--tea-text-sec-rgb));
 }
 
-/* Bronze CTA glow, only allowed at modal-footer scale (see §11) */
-.shadow-gold-cta {
-  box-shadow: 0 6px 18px -8px rgb(var(--tea-gold-rgb) / 0.45);
-}
-
 /* Anti-pattern demo helpers (used by DesignSystemShowcase only) */
 .hover-lift-bad { transition: transform 200ms, box-shadow 200ms; }
 .hover-lift-bad:hover {
@@ -763,9 +758,9 @@ input[type="number"]::-webkit-outer-spin-button {
 /* --- Warm Input Field --- */
 /* Use on: text inputs, textareas, selects across public-facing UI */
 .input-warm {
-  background: rgb(var(--tea-gold-rgb) / 0.06);
-  border: 1px solid rgb(var(--tea-gold-rgb) / 0.15);
-  border-radius: 6px;
+  background: transparent;
+  border: 1px solid var(--tea-keyline);
+  border-radius: 0;
   color: var(--tea-text);
   outline: none;
   transition: border-color 150ms ease;
@@ -791,9 +786,9 @@ input[type="number"]::-webkit-outer-spin-button {
 .input-field {
   display: block;
   width: 100%;
-  background: rgb(var(--tea-gold-rgb) / 0.06);
-  border: 1px solid rgb(var(--tea-gold-rgb) / 0.15);
-  border-radius: 0.375rem; /* rounded-md */
+  background: transparent;
+  border: 1px solid var(--tea-keyline);
+  border-radius: 0;
   color: var(--tea-text);
   outline: none;
   transition: border-color 150ms ease, box-shadow 150ms ease;
@@ -881,15 +876,16 @@ input[type="number"]::-webkit-outer-spin-button {
   padding: 4px 10px;
   min-width: var(--tap-min);
   min-height: var(--tap-min);
-  border-radius: 6px;
+  border-radius: 0;
   border: none;
   font-size: var(--fs-ui-11);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   cursor: pointer;
-  transition: all 150ms ease;
+  transition: background-color 150ms ease, color 150ms ease;
   background: transparent;
-  color: var(--tea-text-dim);
+  color: var(--tea-text-sec);
+  box-shadow: inset 0 0 0 var(--border-w) var(--key-faint);
 }
 
 :where(.pill, .pill-active, .pill-quiet, .pill-dense) {
@@ -897,8 +893,8 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 .pill:hover {
-  background: rgb(var(--tea-gold-rgb) / 0.07);
-  color: var(--tea-text-sec);
+  background: var(--wash);
+  color: var(--tea-text);
 }
 
 /* Dense pill: the deliberate exception to the 44px floor.
@@ -922,16 +918,9 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 .pill-active {
-  /* Unified with InventoryView's active filter chip, ring pattern, no
-     underline shadow, so People and Inventory feel like one surface. */
-  background: rgb(var(--tea-gold-rgb) / 0.10);
-  color: rgb(var(--tea-text-rgb));
-  font-weight: 500;
-  box-shadow: inset 0 0 0 1px rgb(var(--tea-gold-rgb) / 0.40);
-}
-
-.pill-active:hover {
-  background: rgb(var(--tea-gold-rgb) / 0.14);
+  /* A chosen word is a quiet fill, the same as .btn-chip. */
+  background: var(--wash-chosen);
+  color: var(--tea-text);
 }
 
 .pill.curate-duplicate-action {
@@ -961,15 +950,16 @@ input[type="number"]::-webkit-outer-spin-button {
   background: rgb(var(--tea-warn-rgb) / 0.06);
 }
 
-/* Primary solid, reserve for ONE commit action per surface */
+/* The brighter frame, reserve for ONE commit action per surface */
 .pill-primary {
-  background: var(--tea-gold-solid);
-  color: var(--tea-bg);
+  background: var(--wash-lead);
+  color: var(--tea-text);
+  box-shadow: inset 0 0 0 var(--border-w) var(--key-strong);
   font-weight: 600;
 }
 
 .pill-primary:hover {
-  background: var(--tea-gold-solid-hover);
+  background: var(--wash-chosen);
 }
 
 .pill-primary:disabled {
@@ -990,7 +980,7 @@ input[type="number"]::-webkit-outer-spin-button {
      without it the call sites had to reach for `tap-target` to get one. */
   min-width: var(--tap-min);
   min-height: var(--tap-min);
-  border-radius: 6px;
+  border-radius: 0;
   border: none;
   /* Matches the Curate support tier (text-ui-12 uppercase tracking-[1.2px])
      so Run/Vendor/Suggest read at the same
@@ -999,14 +989,14 @@ input[type="number"]::-webkit-outer-spin-button {
   text-transform: uppercase;
   letter-spacing: 1.2px;
   cursor: pointer;
-  transition: color 150ms ease;
+  transition: background-color 150ms ease, color 150ms ease;
   background: transparent;
-  color: var(--tea-text-dim);
+  color: var(--tea-text-sec);
 }
 
 .pill-quiet:hover {
-  background: transparent;
-  color: var(--tea-text-sec);
+  background: var(--wash);
+  color: var(--tea-text);
 }
 
 .pill-quiet-on {
@@ -1099,7 +1089,7 @@ input[type="number"]::-webkit-outer-spin-button {
   align-items: center;
   gap: 6px;
   padding: 5px 8px;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
   border: none;
   font-size: var(--fs-ui-12);
   cursor: pointer;
@@ -1289,7 +1279,7 @@ input[type="number"]::-webkit-outer-spin-button {
   align-items: center;
   gap: 4px;
   padding: 2px 8px;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
   border: none;
   font-size: var(--fs-ui-11);
   font-weight: 700;
@@ -1913,7 +1903,7 @@ input[type="number"]::-webkit-outer-spin-button {
 /* ── Segment toggle (weight/finish), warm recessed track ── */
 .tasting-segment-toggle {
   display: flex;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   overflow: hidden;
   background:
     radial-gradient(ellipse 100% 80% at 50% 0%, rgba(200, 170, 120, 0.03) 0%, transparent 70%),
@@ -1967,7 +1957,7 @@ input[type="number"]::-webkit-outer-spin-button {
   align-items: center;
   gap: 2px;
   padding: 6px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   font-size: var(--fs-ui-11);
   font-weight: 500;
   white-space: nowrap;
@@ -2071,7 +2061,7 @@ input[type="number"]::-webkit-outer-spin-button {
   align-items: flex-start;
   gap: 0;
   background: rgb(var(--tea-gold-rgb) / 0.06);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--tea-border);
   overflow: hidden;
   transition: border-color 150ms ease, box-shadow 150ms ease;
@@ -2510,9 +2500,8 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 .alcove-seg-btn[data-active="true"] small { color: var(--tea-gold-lt); }
 
-/* Primary order button: the footer's single solid element. Flat gold,
-   square corners, tracked caps with fixed dark text (readable on gold in
-   both themes). Hover lightens; no opacity or transform tricks. */
+/* Primary order button: the site's brighter keyline frame over a faint wash
+   (Fine keyline, Adrian, 2026-12-23). */
 .alcove-order-btn {
   flex: 1;
   min-width: 0;
@@ -2523,27 +2512,23 @@ input[type="number"]::-webkit-outer-spin-button {
   justify-content: center;
   gap: 10px;
   font-family: var(--font-sans);
-  /* Tan, not the bronze accent. A solid block of the accent reads as a louder
-     version of the gold already carrying links, marks and the active nav tab,
-     so the one thing on the page asking to be pressed looked like emphasis
-     rather than an action. Browner and less yellow separates the two. */
-  background: var(--tea-plate-tan);
+  background: var(--wash-lead);
+  box-shadow: inset 0 0 0 var(--border-w) var(--key-strong);
   border: none;
   border-radius: 0;
   cursor: pointer;
-  transition: background-color 150ms ease;
+  transition: background-color var(--dur-micro) ease, box-shadow var(--dur-micro) ease;
   /* The bar is the reference for its own contents: when the action cluster
      beside it leaves too little room, the rate stands down rather than
      clipping mid-glyph. */
   container-type: inline-size;
 }
-/* Title case, no tracking: an action, not an eyebrow (DESIGN_SYSTEM.md §7). */
 .alcove-order-verb {
-  font-size: var(--fs-ui-12);
+  font-size: var(--fs-button-caps);
   font-weight: 600;
-  letter-spacing: 0;
-  text-transform: none;
-  color: #18130e;
+  letter-spacing: var(--btn-track);
+  text-transform: uppercase;
+  color: var(--tea-text);
   white-space: nowrap;
 }
 .alcove-order-amt {
@@ -2552,7 +2537,7 @@ input[type="number"]::-webkit-outer-spin-button {
   gap: 7px;
   min-width: 0;
   font-weight: 400;
-  color: #18130e;
+  color: var(--tea-text);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   overflow: hidden;
@@ -2566,55 +2551,23 @@ input[type="number"]::-webkit-outer-spin-button {
   letter-spacing: 0.01em;
 }
 /* The per-gram rate, kept as a footnote to the total rather than its equal.
-   Fixed blend rather than opacity so the contrast on gold stays predictable. */
+   Fixed blend rather than opacity so the contrast stays predictable. */
 .alcove-order-rate {
   font-size: var(--fs-ui-9);
   font-weight: 400;
   letter-spacing: 0.04em;
-  color: rgba(24, 19, 14, 0.72);
+  color: var(--tea-text-sec);
 }
 @container (max-width: 220px) {
   .alcove-order-rate { display: none; }
 }
-/* In the rail the order action is a pill sized to its words, centred, as on
-   the board. A full-width slab there read as a banner across the column
-   rather than as one thing to press. */
-.alcove-order-btn--rail {
-  flex: 0 0 auto;
-  align-self: center;
-  min-width: 0;
-  min-height: 42px;
-  padding: 0 24px;
-  gap: 8px;
-  /* Not a capsule. Everything around it is square, so the radius is half the
-     height and no more: it reads as a softened rectangle, which is what the
-     design file draws. */
-  border-radius: 21px;
-  /* Outlined, not filled. In the rail the tan slab was the loudest thing on a
-     page whose whole argument is restraint, and it sat directly under a column
-     of prices it was repeating. A keyline carries the same action at a
-     fraction of the voice. */
-  background: none;
-  border: 1px solid rgb(var(--tea-gold-rgb) / 0.55);
-}
-.alcove-order-btn--rail:hover:not(:disabled),
-.alcove-order-btn--rail:active:not(:disabled) {
-  background: rgb(var(--tea-gold-rgb) / 0.1);
-}
-.alcove-order-btn--rail .alcove-order-verb { color: var(--tea-text); }
-.alcove-order-btn--rail .alcove-order-total { color: var(--tea-text); }
+/* In the rail the order action is sized to its words, centred. */
+.alcove-order-btn--rail { flex: 0 0 auto; align-self: center; min-width: 0; padding: 0 24px; gap: 8px; }
 .alcove-order-btn--rail .alcove-order-rate { display: none; }
-
-.alcove-order-btn:hover:not(:disabled) { background: var(--tea-plate-tan-lift); }
-.alcove-order-btn:active:not(:disabled) { background: var(--tea-plate-tan-lift); }
-.alcove-order-btn[data-state="added"] { background: var(--tea-leaf); }
-.alcove-order-btn[data-state="added"] .alcove-order-verb { color: #ede4d4; }
-.alcove-order-btn:disabled {
-  background: var(--tea-accent-sub);
-  border: 1px solid var(--tea-border);
-  cursor: not-allowed;
-}
-.alcove-order-btn:disabled .alcove-order-verb { color: var(--tea-text-sec); }
+.alcove-order-btn:hover:not(:disabled) { background: var(--wash-chosen); box-shadow: inset 0 0 0 var(--border-w) var(--tea-gold-lt); }
+.alcove-order-btn:focus-visible { outline: none; box-shadow: var(--focus-frame); }
+.alcove-order-btn[data-state="added"] { background: var(--wash-chosen); box-shadow: inset 0 0 0 var(--border-w) var(--key); }
+.alcove-order-btn:disabled { opacity: var(--btn-disabled-opacity); cursor: not-allowed; }
 
 /* Gallery thumb wrapper, replaces div onClick. */
 .alcove-thumb-btn {
@@ -2622,7 +2575,7 @@ input[type="number"]::-webkit-outer-spin-button {
   border: none;
   padding: 0;
   cursor: pointer;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
   overflow: hidden;
   flex: 1 1 100px;
   max-width: 120px;
@@ -2637,7 +2590,7 @@ input[type="number"]::-webkit-outer-spin-button {
   border: none;
   padding: 0;
   cursor: pointer;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
   overflow: hidden;
   width: 100%;
   height: 180px;
@@ -3066,7 +3019,7 @@ input[type="number"]::-webkit-outer-spin-button {
   flex: 1;
   min-height: var(--tap-min);
   padding: 8px 4px;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--tea-border);
   background: var(--tea-bg);
   color: var(--tea-text);
@@ -3083,7 +3036,7 @@ input[type="number"]::-webkit-outer-spin-button {
   width: 100%;
   box-sizing: border-box;
   padding: 8px 10px;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--tea-border);
   background: var(--tea-bg);
   color: var(--tea-text);
@@ -3094,7 +3047,7 @@ input[type="number"]::-webkit-outer-spin-button {
   flex: 1;
   height: 44px;
   padding: 0 10px;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--tea-gold);
   background: var(--tea-bg);
   color: var(--tea-text);
@@ -3140,7 +3093,7 @@ input[type="number"]::-webkit-outer-spin-button {
   min-height: var(--tap-min);
   padding: 4px 10px;
   border: 1px solid var(--tea-border);
-  border-radius: 4px;
+  border-radius: var(--radius-control);
   background: none;
   color: var(--tea-text-sec);
   font-family: var(--font-sans);
@@ -3650,54 +3603,49 @@ input[type="number"]::-webkit-outer-spin-button {
 /* The one way in, before an amount is chosen. It runs to the strip's right
    edge rather than floating inside it, which is what stops it reading as a
    button dropped onto a bar. */
-/* The amount picker. A keyline and a fill, so the middle of the bar reads as
-   a field you can press rather than a figure you can only look at. Square,
-   because everything around it is. */
+/* The amount picker and Add: two halves of one control, so one height, one
+   corner and one keyline family (Fine keyline, Adrian, 2026-12-23). The amount
+   is a field, Add is the brighter frame. */
+.alcove-dock-amount,
+.alcove-dock-add {
+  align-self: center;
+  box-sizing: border-box;
+  min-height: max(var(--control-h-lg), var(--tap-min));
+  border: solid transparent;
+  border-width: calc((max(var(--control-h-lg), var(--tap-min)) - var(--control-h-lg)) / 2) 0;
+  border-radius: 0;
+  background-clip: padding-box;
+  white-space: nowrap;
+  transition: background-color var(--dur-micro) ease, box-shadow var(--dur-micro) ease, color var(--dur-micro) ease;
+}
 .alcove-dock-amount {
   display: flex;
   flex: 1 1 auto;
   min-width: var(--tap-min);
   align-items: center;
   gap: 8px;
-  align-self: center;
-  min-height: max(var(--control-h-lg), var(--tap-min));
   padding: 0 10px;
   overflow: hidden;
-  white-space: nowrap;
   text-align: left;
-  border: 1px solid rgb(var(--tea-gold-rgb) / 0.28);
-  border-radius: 2px;
-  background: rgb(var(--tea-gold-rgb) / 0.06);
-  transition: border-color 0.15s ease, background 0.15s ease;
+  box-shadow: inset 0 0 0 var(--border-w) var(--key);
 }
 .alcove-dock-amount:hover,
 .alcove-dock-amount[aria-expanded='true'] {
-  border-color: rgb(var(--tea-gold-rgb) / 0.5);
-  background: rgb(var(--tea-gold-rgb) / 0.1);
+  background-color: var(--wash);
+  box-shadow: inset 0 0 0 var(--border-w) var(--key-touched);
 }
-
-/* Add: the commit, and the only filled thing in the bar. */
 .alcove-dock-add {
   flex: 0 0 auto;
-  align-self: center;
-  min-height: max(var(--control-h-lg), var(--tap-min));
-  padding: 0 16px;
-  white-space: nowrap;
-  /* The same keyline, radius and wash as the amount picker beside it. It was
-     a solid tan block, which is the heaviest thing in the assembly sitting
-     next to the lightest, and the pair read as a button that had landed on a
-     bar rather than two halves of one control. Matching them makes the bar
-     one object: choose here, commit there. */
-  border: 1px solid rgb(var(--tea-gold-rgb) / 0.28);
-  border-radius: 2px;
-  background: rgb(var(--tea-gold-rgb) / 0.06);
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  font-size: var(--fs-ui-11);
-  font-weight: 500;
+  padding: 1px 16px 0;
+  background-color: var(--wash-lead);
+  box-shadow: inset 0 0 0 var(--border-w) var(--key-strong);
+  font-family: var(--font-sans);
+  font-size: var(--fs-button-caps);
+  font-weight: var(--fw-semibold);
+  font-variant-numeric: lining-nums tabular-nums;
   text-transform: uppercase;
-  letter-spacing: 0.16em;
+  letter-spacing: var(--btn-track);
   color: var(--tea-text);
-  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
 }
 @media (min-width: 640px) {
   .alcove-dock-add { padding: 0 22px; }
@@ -3714,18 +3662,18 @@ input[type="number"]::-webkit-outer-spin-button {
   .alcove-dock-divider { margin: 0 3px 0 1px; }
 }
 .alcove-dock-add:hover:not(:disabled) {
-  border-color: rgb(var(--tea-gold-rgb) / 0.5);
-  background: rgb(var(--tea-gold-rgb) / 0.1);
+  background-color: var(--wash-chosen);
+  box-shadow: inset 0 0 0 var(--border-w) var(--tea-gold-lt);
 }
+.alcove-dock-add:active:not(:disabled) { background-color: rgb(var(--tea-gold-rgb) / 0.28); }
+.alcove-dock-amount:focus-visible,
+.alcove-dock-add:focus-visible { outline: none; box-shadow: var(--focus-frame); }
 .alcove-dock-add[data-state='added'] {
-  border-color: var(--tea-leaf);
-  background: rgb(var(--tea-gold-rgb) / 0.06);
-  color: var(--tea-leaf);
+  background-color: var(--wash-chosen);
+  box-shadow: inset 0 0 0 var(--border-w) var(--key);
 }
 .alcove-dock-add:disabled {
-  border-color: var(--tea-border);
-  background: none;
-  color: var(--tea-text-sec);
+  opacity: var(--btn-disabled-opacity);
   cursor: not-allowed;
 }
 
@@ -4165,20 +4113,19 @@ body:has([data-tasting-session-overlay]) [data-testid="bottom-tab-bar"] {
    input reads as recessed. Border is the same ghosted line. Focus uses
    the brand gold ring as the single interactive accent. */
 .admin-input {
-  background: var(--admin-input-bg);
-  border: 1px solid var(--admin-border);
-  border-radius: 6px;
+  background: transparent;
+  border: 1px solid var(--tea-keyline);
+  border-radius: 0;
   color: var(--admin-text);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
   transition: border-color 120ms ease, box-shadow 120ms ease;
 }
 .admin-input::placeholder { color: var(--admin-text-dim); }
-.admin-input:hover { border-color: var(--admin-border-hover); }
+.admin-input:hover { border-color: rgb(var(--tea-gold-rgb) / 0.42); }
 .admin-input:focus,
 .admin-input:focus-visible {
   outline: none;
-  border-color: rgba(255, 244, 228, 0.30);
-  box-shadow: 0 0 0 2px rgba(255, 244, 228, 0.10);
+  border-color: var(--tea-gold-lt);
+  box-shadow: none;
 }
 
 /* Quiet pill (inside admin), ghosted by default, gold-tinted when on. */
@@ -4187,7 +4134,7 @@ body:has([data-tasting-session-overlay]) [data-testid="bottom-tab-bar"] {
   align-items: center;
   gap: 4px;
   padding: 4px 10px;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   border: 1px solid transparent;
   font-size: var(--fs-ui-11);
   letter-spacing: 0.04em;
@@ -4611,6 +4558,19 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .tea-ledger-row[data-photo-look] .tea-weigh-steps {
   height: var(--step-hold);
 }
+/* Add and the price: one small keyline frame on every tea, set and teaware row. */
+.tea-weigh-price {
+  border-radius: 0;
+  box-shadow: inset 0 0 0 var(--border-w) var(--key);
+  color: var(--tea-text-sec);
+  font-family: var(--font-sans); font-size: var(--fs-ui-11); font-weight: var(--fw-semibold);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  transition: background-color var(--dur-micro) ease, box-shadow var(--dur-micro) ease;
+}
+.tea-weigh-price .num { font-family: var(--font-body); font-weight: var(--fw-medium); letter-spacing: 0; text-transform: none; font-variant-numeric: lining-nums tabular-nums; }
+button.tea-weigh-price:hover:not(:disabled) { background: var(--wash); box-shadow: inset 0 0 0 var(--border-w) var(--key-touched); }
+button.tea-weigh-price:active:not(:disabled) { background: var(--wash-pressed); }
+button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-frame); }
 /* The price keeps a full-height place to tap above its shorter box. */
 .tea-ledger-row[data-photo-look] .tea-weigh-price {
   position: relative;
@@ -4779,11 +4739,9 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .tea-ledger-shop .tea-weigh-price {
   justify-content: space-between;
   padding-inline: var(--space-2);
-  border-color: rgb(var(--tea-gold-rgb) / 0.42);
-  border-radius: var(--radius-control);
 }
 .tea-ledger-shop .tea-weigh-price > :only-child { margin-inline: auto; }
-.tea-ledger-shop .tea-weigh-price .num { font-size: var(--fs-ui-15); }
+.tea-ledger-shop .tea-weigh-price .num { font-size: var(--fs-ui-14); }
 /* Gold figures on the dark ground only: on cream they are too pale to read. */
 .dark .tea-ledger-shop .tea-weigh-price .num,
 .dark .tea-ledger-shop .tea-weigh-last { color: var(--tea-gold-lt); }
@@ -5100,14 +5058,15 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 }
 
 /* Guest checkout: shared controls stay readable in both shop themes. */
-/* Gallery cart (2026-09-29): fields are set into the panel as tone, not
-   drawn with a keyline, the same ground as the pack and delivery tiles. */
+/* Fields, pack tiles and delivery tiles are all the site's keyline on the
+   panel's own ground (Fine keyline, Adrian, 2026-12-23). */
 .checkout-input {
   width: 100%;
   min-width: 0;
   min-height: var(--tap-min);
   border: 0;
-  background: var(--tea-surface);
+  box-shadow: inset 0 0 0 var(--border-w) var(--tea-keyline);
+  background: transparent;
   color: var(--tea-text);
   border-radius: 0;
   padding: 0.625rem 0.75rem;
@@ -5119,9 +5078,11 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .checkout-input[aria-invalid="true"] { box-shadow: inset 0 0 0 1px var(--tea-error); }
 .checkout-currency {
   max-width: 100%;
-  min-height: 36px;
+  height: var(--control-h);
+  min-height: 0;
   border: 0;
-  background: var(--tea-surface);
+  box-shadow: inset 0 0 0 var(--border-w) var(--tea-keyline);
+  background: transparent;
   color: var(--tea-text-sec);
   border-radius: 0;
   padding-inline: 0.5rem;
@@ -5154,8 +5115,22 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   text-decoration-color: var(--tea-border);
   text-underline-offset: 4px;
 }
+.checkout-input:hover:not(:disabled, :focus, [aria-invalid="true"]),
+.checkout-currency:hover:not(:disabled, :focus) { box-shadow: inset 0 0 0 var(--border-w) rgb(var(--tea-gold-rgb) / 0.42); }
 .checkout-input:focus-visible,
 .checkout-currency:focus-visible,
+.checkout-tile:focus-visible,
+.checkout-tile:has(> input:focus-visible),
+.checkout-stepper > button:focus-visible { outline: none; box-shadow: var(--focus-frame); }
+/* A tile to choose (a pack, a way to receive it): the chosen one is filled. */
+.checkout-tile { background: transparent; box-shadow: inset 0 0 0 var(--border-w) var(--key-faint); color: var(--tea-text); transition: background-color var(--dur-micro) ease; }
+.checkout-tile:hover { background: var(--wash); }
+.checkout-tile.is-on { background: var(--wash-chosen); }
+/* The minus, the count and the plus in one frame. */
+.checkout-stepper { display: flex; align-items: center; height: var(--control-h-lg); box-shadow: inset 0 0 0 var(--border-w) var(--key); }
+.checkout-stepper > button { position: relative; height: 100%; transition: background-color var(--dur-micro) ease; }
+.checkout-stepper > button::after { content: ''; position: absolute; inset: -4px 0; }
+.checkout-stepper > button:hover:not(:disabled) { background: var(--wash); }
 .checkout-text-action:focus-visible,
 .checkout-tracking-link:focus-visible {
   outline: 2px solid var(--tea-gold);
@@ -5169,7 +5144,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   display: block;
   min-height: var(--tap-min);
   padding: 0.75rem;
-  border-radius: 0.375rem;
+  border-radius: var(--radius-control);
   text-align: center;
 }
 .checkout-whatsapp-action:focus-visible {
@@ -5439,17 +5414,17 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .tasting-impression { min-width: 0; padding: 0 16px 24px; color: var(--tea-text); }
 .tasting-impression button { color: inherit; }
 .tasting-impression-verdicts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-.tasting-impression-verdicts button { min-width:0; min-height:54px; border:1px solid var(--tea-border); border-radius:12px; font-size: calc(var(--fs-ui-16) * var(--display-small-scale)); font-family: var(--font-body); background:var(--tea-surface); font-weight: var(--fw-medium); }
+.tasting-impression-verdicts button { min-width:0; min-height:54px; border:1px solid var(--tea-border); border-radius: var(--radius-control); font-size: calc(var(--fs-ui-16) * var(--display-small-scale)); font-family: var(--font-body); background:var(--tea-surface); font-weight: var(--fw-medium); }
 .tasting-impression button[aria-pressed="true"] { color:var(--tea-text); background:var(--tea-elevated); }
 .tasting-impression button:focus-visible, .tasting-impression textarea:focus-visible { outline: 2px solid var(--tea-gold); outline-offset: 2px; }
 .tasting-impression-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin:10px 0 14px; }
-.tasting-impression-actions button { min-width:0; min-height:52px; padding:8px 7px; font-size: calc(var(--fs-ui-15) * var(--display-small-scale)); line-height: 1.15; font-family: var(--font-body); border:1px solid var(--tea-border); border-radius:11px; background:var(--tea-surface); text-align:center; font-weight: var(--fw-medium); }
+.tasting-impression-actions button { min-width:0; min-height:52px; padding:8px 7px; font-size: calc(var(--fs-ui-15) * var(--display-small-scale)); line-height: 1.15; font-family: var(--font-body); border:1px solid var(--tea-border); border-radius: var(--radius-control); background:var(--tea-surface); text-align:center; font-weight: var(--fw-medium); }
 
 .tasting-impression-rating { border-top: 1px solid var(--tea-border); padding: 16px 0 22px; }
 .tasting-impression-heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--tea-text-dim); }
 .tasting-impression-heading h3 { margin: 0; }
 .tasting-impression-numbers { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); margin-top: 10px; }
-.tasting-impression-numbers button { min-width: 0; min-height: var(--tap-min); padding: 0; border-radius: 4px; font-variant-numeric: lining-nums tabular-nums; }
+.tasting-impression-numbers button { min-width: 0; min-height: var(--tap-min); padding: 0; border-radius: var(--radius-control); font-variant-numeric: lining-nums tabular-nums; }
 .tasting-impression-notes label { display: block; color: var(--tea-text-dim); margin-bottom: 10px; }
 .tasting-impression-notes textarea { display: block; width: 100%; min-height: 116px; resize: vertical; padding: 12px; border: 1px solid var(--tea-border); border-radius: 4px; background: var(--tea-surface); color: var(--tea-text); }
 .tasting-impression-notes textarea::placeholder { color: var(--tea-text-dim); }
@@ -5538,7 +5513,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .heading-study-sentence>span:first-child { margin-right:auto; }
 .heading-study-sheet { display:grid; gap:8px; max-width:560px; margin:auto; }
 .heading-study-sheet label { display:block; color:var(--tea-text-dim); }
-.heading-study-sheet select { display:block; width:100%; height:44px; background:var(--tea-surface); border:1px solid var(--tea-border); border-radius:5px; font-size: var(--fs-ui-16); color:var(--tea-text); padding:0 10px; margin-top:6px; }
+.heading-study-sheet select { display:block; width:100%; height:44px; background:var(--tea-surface); border:1px solid var(--tea-border); border-radius: var(--radius-control); font-size: var(--fs-ui-16); color:var(--tea-text); padding:0 10px; margin-top:6px; }
 .heading-study-sheet button { min-height:var(--tap-min); text-align:left; }
 .heading-study-options-host { display:contents; }
 .heading-study-options-host>button { display:none!important; }
@@ -5642,7 +5617,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 /* The tasting shell stays usable while its wheel loads separately. */
 .tasting-loading-state { display:flex; align-items:center; justify-content:center; gap:12px; padding:24px; color:var(--tea-text-sec); font-size: var(--fs-ui-13); }
 .tasting-wheel-loading { flex-direction:column; width:100%; aspect-ratio:1; border:1px solid var(--tea-border); border-radius:50%; background:radial-gradient(circle,var(--tea-surface),var(--tea-bg) 70%); }
-.tasting-wheel-loading button { min-height:var(--tap-min); padding:0 16px; border:1px solid var(--tea-border); border-radius:8px; }
+.tasting-wheel-loading button { min-height:var(--tap-min); padding:0 16px; border:1px solid var(--tea-border); border-radius: var(--radius-control); }
 
 /* Carry only the tasting emblem across the handoff while the site bar opens. */
 .tasting-return-emblem { position:absolute;left:50%;top:50%;width:42px;height:42px;transform:translate(-50%,-50%);pointer-events:none;animation:tasting-emblem-depart .55s ease-out both; }
@@ -5655,7 +5630,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .tasting-taste-qualities { display:flex; flex-direction:column; gap:8px; padding-top:8px; border-top:1px solid var(--tea-border); color:var(--tea-text); }
 .tasting-taste-qualities section>p { margin:4px 0 8px; }
 .tasting-basic-tastes { display:flex; flex-wrap:wrap; gap:6px; }
-.tasting-basic-tastes button { flex:1 0 auto; min-height:var(--tap-min); padding:8px 10px; border:1px solid var(--tea-border); border-radius:10px; background:var(--tea-surface); color:var(--tea-text-sec); }
+.tasting-basic-tastes button { flex:1 0 auto; min-height:var(--tap-min); padding:8px 10px; border:1px solid var(--tea-border); border-radius: var(--radius-control); background:var(--tea-surface); color:var(--tea-text-sec); }
 .tasting-basic-tastes button[aria-pressed=true] { background:var(--tea-elevated); color:var(--tea-text); border-color:var(--tea-text-dim); }
 .tasting-basic-tastes button:focus-visible { outline:2px solid var(--tea-gold); outline-offset:2px; }
 .tasting-huigan-labels { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); text-align:center; gap:2px; padding:3px 0 0; font-size: var(--fs-ui-11); line-height: 1.5; font-family: var(--font-body); color:var(--tea-text-dim); }
@@ -5683,7 +5658,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .tasting-family-record { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 12px; margin:0 16px 8px; }
 .tasting-family-record p { margin:0; }
 .tasting-family-record>div { flex:1 1 180px; min-width:0; }
-.tasting-family-record>button { min-height:var(--tap-min); padding:8px 12px; border:1px solid var(--tea-border); border-radius:10px; background:var(--tea-surface); color:var(--tea-text); }
+.tasting-family-record>button { min-height:var(--tap-min); padding:8px 12px; border:1px solid var(--tea-border); border-radius: var(--radius-control); background:var(--tea-surface); color:var(--tea-text); }
 .tasting-family-record>button[aria-pressed=true] { background:var(--tea-elevated); border-color:var(--tea-text-dim); }
 .tasting-family-record>button:focus-visible { outline:2px solid var(--tea-gold); outline-offset:2px; }
 .tasting-basic-tastes button[data-priority=secondary]:not([aria-pressed=true]) { background:transparent; color:var(--tea-text-dim); }
@@ -5714,7 +5689,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
     gap: 12px;
     min-height: 48px;
     padding: 12px;
-    border-radius: 8px;
+    border-radius: var(--radius-control);
     text-align: left;
     color: var(--tea-text-sec);
   }
@@ -5794,7 +5769,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   align-items: center;
   min-height: 48px;
   border: 1px solid transparent;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: transparent;
   transition: background-color 180ms ease, border-color 180ms ease;
 }
@@ -5834,8 +5809,8 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
    card. Fields carry no box: the text sits on the card, the field's own word
    is its placeholder. The band is the one tinted row (the tea type's colour).
    Buttons are quiet outlines on the card's surface: 34px of visible chrome,
-   6px corners, one hairline, inside a 44px touch area (curate-compact-target).
-   Save tea keeps cta-solid, the one gold control. Gold borders only on focus and
+   square corners, one hairline, inside a 44px touch area (curate-compact-target).
+   Save tea is the brighter frame, the one main action. Gold borders only on focus and
    hover. Scoped to [data-form-layout='flow'] so the classic form is untouched.
    ============================================ */
 
@@ -5926,7 +5901,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .tasting-session-quick .tasting-impression-notes label { margin-bottom:5px; }
 .tasting-session-quick .tasting-impression-notes textarea { min-height:74px; }
 .tasting-quick-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:12px; }
-.tasting-quick-actions button { min-height:var(--tap-min); padding:6px; border:1px solid var(--tea-border); border-radius:8px; font-size: var(--fs-ui-13); }
+.tasting-quick-actions button { min-height:var(--tap-min); padding:6px; border:1px solid var(--tea-border); border-radius: var(--radius-control); font-size: var(--fs-ui-13); }
 .tasting-quick-actions button:disabled { opacity:.45; }
 .tea-card-control-row {
   display: grid;
@@ -5979,7 +5954,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 
 
 .tasting-session-tools { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 8px; }
-.tasting-session-tools button { flex:1; min-height:var(--tap-min); padding:4px 8px; border:1px solid var(--tea-border); border-radius:8px; background:var(--tea-surface); color:var(--tea-text); font-size: var(--fs-ui-13); }
+.tasting-session-tools button { flex:1; min-height:var(--tap-min); padding:4px 8px; border:1px solid var(--tea-border); border-radius: var(--radius-control); background:var(--tea-surface); color:var(--tea-text); font-size: var(--fs-ui-13); }
 .tasting-session-tools button[aria-pressed="true"] { background:var(--tea-elevated); font-weight:600; }
 .tasting-session-tools button:disabled { opacity:.45; }
 
@@ -6035,9 +6010,10 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .tasting-share-step { position:absolute; left:0; right:0; bottom:0; z-index:10; padding:var(--space-4) var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom)); border-top:1px solid var(--tea-border); background:var(--tea-elevated); color:var(--tea-text); }
 .tasting-share-step h3 { margin:0 0 10px; color:var(--tea-text-dim); }
 .tasting-share-options { display:grid; gap:6px; }
-.tasting-share-options button { min-height:var(--tap-min); padding:var(--space-2) var(--space-3); text-align:left; border:1px solid var(--tea-border); border-radius:var(--radius-control); background:var(--tea-surface); color:var(--tea-text); }
-/* Sharing leads: the one gold button of the step. */
-.tasting-share-options .tasting-share-lead { justify-content:center; text-align:center; border-color:var(--tea-gold); background:var(--tea-gold); color:var(--tea-bg); font-family:var(--font-sans); font-size:var(--fs-button); font-weight:500; }
+.tasting-share-options button { min-height:var(--tap-min); padding:var(--space-2) var(--space-3); text-align:left; border:0; box-shadow:inset 0 0 0 var(--border-w) var(--key-faint); background:transparent; color:var(--tea-text); }
+.tasting-share-options button:hover:not(:disabled) { background:var(--wash); }
+/* Sharing leads: the brighter frame of the step. */
+.tasting-share-options .tasting-share-lead { justify-content:center; text-align:center; box-shadow:inset 0 0 0 var(--border-w) var(--key-strong); background:var(--wash-lead); color:var(--tea-text); font-family:var(--font-sans); font-size:var(--fs-button-caps); font-weight:var(--fw-semibold); letter-spacing:var(--btn-track); text-transform:uppercase; }
 .tasting-share-name { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 var(--space-3); margin:var(--space-1) 0 0; }
 .tasting-share-name p { margin:0; color:var(--tea-text-sec); }
 .tasting-share-name button { padding:0; font-family:var(--font-sans); font-size:var(--fs-button-sm); color:var(--tea-text-sec); text-decoration:underline; text-underline-offset:4px; background:transparent; }
@@ -6046,7 +6022,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .tasting-share-actions button { min-height:var(--tap-min); padding:0 var(--space-3); font-family:var(--font-sans); font-size:var(--fs-button); color:var(--tea-text-sec); background:transparent; }
 .tasting-share-actions .tasting-share-quiet { padding:0; font-size:var(--fs-button-sm); }
 .tasting-share-actions button:last-child { padding-right:0; }
-.tasting-share-actions .tasting-share-primary { margin-left:auto; color:var(--tea-text); border:1px solid var(--tea-border); border-radius:11px; background:var(--tea-surface); }
+.tasting-share-actions .tasting-share-primary { margin-left:auto; color:var(--tea-text); border:1px solid var(--tea-border); border-radius: var(--radius-control); background:var(--tea-surface); }
 .tasting-share-step button:focus-visible { outline:2px solid var(--tea-gold); outline-offset:2px; }
 
 /* Family photographs. One thumbnail and one zoom, used wherever a member's
@@ -6143,6 +6119,8 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   block-size: var(--photo-add-size);
   flex: none;
   padding: 0;
+  border: 0;
+  letter-spacing: 0;
 }
 .product-photo-add svg { inline-size: var(--space-4); block-size: var(--space-4); }
 .alcove-featured-thumbnails:has(.product-photo-add) {
@@ -6185,7 +6163,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 @media (max-width: 47.99rem) {
   .alcove-page-lead__side > .product-photo-add--line.btn-secondary {
     grid-column: 1 / -1; justify-self: start; inline-size: auto; aspect-ratio: auto;
-    min-block-size: var(--tap-min); padding: 0; border: 0; background: transparent; color: var(--tea-gold);
+    min-block-size: var(--tap-min); padding: 0; border: 0; box-shadow: none; background: transparent; color: var(--tea-gold);
   }
   .alcove-page-lead__side > .product-photo-add--line.btn-secondary:hover { background: transparent; color: var(--tea-gold-lt); }
   .product-photo-add--line .product-photo-add__tile { display: none; }
@@ -6508,16 +6486,14 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .order-ledger__sum { font-family: var(--font-display); font-size: var(--fs-ui-32); line-height: 1.05; color: var(--tea-text); font-variant-numeric: lining-nums tabular-nums; }
 .order-ledger__rate { margin-block-start: var(--space-1); font-family: var(--font-sans); font-size: var(--fs-ui-11); letter-spacing: 0.08em; color: var(--tea-text-sec); font-variant-numeric: lining-nums; }
 .order-ledger__icon {
-  display: grid; place-items: center; inline-size: var(--space-12); block-size: var(--space-12);
-  border: var(--border-w) solid var(--tea-keyline); color: var(--tea-gold); background: transparent; transition: border-color 0.2s, background 0.2s;
+  display: grid; place-items: center; inline-size: var(--control-h-lg); block-size: var(--control-h-lg);
+  box-shadow: inset 0 0 0 var(--border-w) var(--key); color: var(--tea-gold); background: transparent; transition: background-color var(--dur-micro) ease, box-shadow var(--dur-micro) ease;
 }
-.order-ledger__icon:hover { border-color: rgb(var(--tea-gold-rgb) / 0.6); background: rgb(var(--tea-gold-rgb) / 0.06); }
-.order-ledger__add {
-  inline-size: 100%; min-block-size: var(--space-12); border: 0; background: var(--tea-gold); color: var(--tea-bg);
-  font-family: var(--font-sans); font-size: var(--fs-ui-12); letter-spacing: 0.18em; text-transform: uppercase; transition: background 0.2s;
-}
-.order-ledger__add:hover:not(:disabled) { background: var(--tea-gold-lt); }
-.order-ledger__add:disabled { background: transparent; color: var(--tea-text-sec); border: var(--border-w) solid var(--tea-keyline); }
+.order-ledger__icon svg { inline-size: var(--btn-icon-size-alone); block-size: var(--btn-icon-size-alone); }
+.order-ledger__icon:hover { background: var(--wash); box-shadow: inset 0 0 0 var(--border-w) var(--key-touched); }
+.order-ledger__icon:focus-visible { outline: none; box-shadow: var(--focus-frame); }
+/* Add: the shared primary button, the width of the card. */
+.order-ledger .order-ledger__add { inline-size: 100%; max-inline-size: none; letter-spacing: 0.16em; }
 .tea-product-cup { margin: 0 var(--tea-page-gutter); }
 .tea-product-cup .tea-cup { justify-items: start; text-align: start; border-top: 0; }
 .tea-product-cup .tea-cup__words { font-style: normal; }
@@ -6785,7 +6761,7 @@ div[data-product-id][data-counting] { background:var(--tea-elevated); }
 .list-controls-icon:hover { color: var(--tea-text); }
 .list-controls-icon.list-controls-icon.text-tea-gold { color: var(--tea-gold); }
 .list-controls-icon:focus-visible { outline: 2px solid var(--tea-gold); outline-offset: -2px; }
-.list-controls-search { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); padding-left: var(--space-3); border: 1px solid var(--tea-gold); border-radius: var(--space-2); background: var(--tea-surface); }
+.list-controls-search { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--space-2); min-height: var(--tap-min); padding-left: var(--space-3); border: 1px solid var(--tea-gold); border-radius: var(--radius-control); background: var(--tea-surface); }
 .list-controls-search-icon { flex: none; color: var(--tea-text-dim); }
 .list-controls-search-input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: var(--tea-text); font-size: var(--fs-ui-16); }
 .list-controls-search-input::placeholder { color: var(--tea-text-dim); }
@@ -6802,7 +6778,7 @@ div[data-product-id][data-counting] { background:var(--tea-elevated); }
 .tea-record-figures small { font-size: var(--fs-ui-11); color: var(--tea-text-sec); }
 .tea-record-figures span { font-size: var(--fs-ui-11); color: var(--tea-text-sec); margin-top: var(--space-1); }
 .tea-record-choose { display: inline-flex; align-items: center; gap: var(--space-1); }
-.tea-record-choose > button { display: inline-flex; align-items: center; min-height: var(--tap-min); padding-inline: var(--space-3); border-radius: var(--space-2); color: var(--tea-text-sec); font-size: var(--fs-ui-13); }
+.tea-record-choose > button { display: inline-flex; align-items: center; min-height: var(--tap-min); padding-inline: var(--space-3); border-radius: var(--radius-control); color: var(--tea-text-sec); font-size: var(--fs-ui-13); }
 .tea-record-choose > button:hover { background: var(--tea-accent-sub); color: var(--tea-text); }
 .tea-record-choose > button[aria-pressed='true'] { background: var(--tea-accent-sub); color: var(--tea-text); }
 .list-controls-search-input:focus, .list-controls-search-input:focus-visible { outline: none; box-shadow: none; }
@@ -6865,12 +6841,13 @@ div[data-product-id][data-counting] { background:var(--tea-elevated); }
     min-height: var(--tap-min);
     padding: 0 var(--nav-storey-add-pad-end) 0 var(--nav-storey-add-pad);
     border: 0;
-    border-radius: 0;
     background: rgb(var(--tea-gold-rgb) / 0.12);
+    box-shadow: none;
     color: var(--tea-gold-lt);
     letter-spacing: 0.14em;
   }
-  .commerce-dock[data-page-order] .alcove-dock-add[data-state='added'] { color: var(--tea-leaf); }
+  .commerce-dock[data-page-order] .alcove-dock-add:focus-visible { box-shadow: var(--focus-frame); }
+  .commerce-dock[data-page-order] .alcove-dock-add[data-state='added'] { background: var(--wash-chosen); color: var(--tea-text); }
 }
 /* The narrowest phones: Add says only "Add", and the type closes up, so a
    total such as IDR 571k is never cut. */
@@ -7324,9 +7301,9 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 .tea-sheet-choice + .tea-sheet-choice { margin-top: var(--space-2); }
 .tea-sheet-choice__label { flex: none; inline-size: var(--tea-sheet-label-w); font-family: var(--font-sans); font-size: var(--fs-ui-13); color: var(--tea-text-dim); }
 .tea-sheet-choice .decision-pair[data-look] { padding: var(--border-w); background: var(--tea-sunken); border: 0; border-radius: var(--radius-md); }
-.tea-sheet-choice .decision-pair[data-look] > .decision-pair-word { font-size: var(--fs-ui-15); font-weight: var(--fw-normal); letter-spacing: 0; text-transform: none; color: var(--tea-text); border: 0; border-radius: var(--radius-base); }
+.tea-sheet-choice .decision-pair[data-look] > .decision-pair-word { font-size: var(--fs-ui-15); font-weight: var(--fw-normal); letter-spacing: 0; text-transform: none; color: var(--tea-text); border: 0; border-radius: var(--radius-control); }
 .tea-sheet-choice .decision-pair[data-look] > .decision-pair-word[aria-pressed='true'] { background: var(--tea-elevated); font-weight: var(--fw-medium); }
-.tea-sheet-next { display: flex; flex: 1; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--tap-min); border-radius: var(--radius-base); background: var(--tea-gold-calm); color: var(--tea-text); font-family: var(--font-sans); font-size: var(--fs-ui-15); font-weight: var(--fw-medium); }
+.tea-sheet-next { display: flex; flex: 1; align-items: center; justify-content: center; gap: var(--space-2); min-height: var(--tap-min); border-radius: var(--radius-control); background: var(--tea-gold-calm); color: var(--tea-text); font-family: var(--font-sans); font-size: var(--fs-ui-15); font-weight: var(--fw-medium); }
 .tea-sheet-next:hover { background: var(--tea-gold-calm-hover); }
 
 /* The leaves: each opens with its mark in a ring and its name in the display face. */
@@ -7471,7 +7448,7 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 @media (max-width: 1023px) {
   .tea-amount-sheet { --ledge-num: var(--fs-ui-16); --ledge-caps: var(--fs-ui-10); --ledge-word: var(--fs-ui-14); --ledge-pad: var(--space-6); }
   .commerce-dock[data-tea-product-order] {
-    --ledge-field-h: var(--space-8);
+    --ledge-field-h: var(--control-h-lg);
     --ledge-num: var(--fs-ui-16);
     --ledge-caps: var(--fs-ui-10);
     --ledge-word: var(--fs-ui-14);
@@ -7524,37 +7501,21 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
   .commerce-dock[data-tea-product-order] .alcove-dock-rate small { font-family: var(--font-display); font-size: var(--ledge-word); color: var(--tea-text-dim); }
   .commerce-dock[data-tea-product-order] .alcove-dock-caret { color: var(--tea-gold); }
   .commerce-dock[data-tea-product-order] .alcove-dock-cta-total { padding: 0 var(--space-3) 0 var(--space-2); color: var(--tea-text); }
-  /* Add stands out without shouting: a slim framed field in a wash of the gold. */
-  .commerce-dock[data-tea-product-order] .alcove-dock-add {
-    align-self: center;
-    min-block-size: var(--space-8); margin-block: calc((var(--tap-min) - var(--space-8)) / -2);
-    padding: 0 var(--space-3);
-    border: var(--border-w) solid rgb(var(--tea-gold-rgb) / 0.55);
-    border-radius: 2px;
-    background: rgb(var(--tea-gold-rgb) / 0.16);
-    font-size: var(--ledge-caps); font-weight: var(--fw-medium); letter-spacing: 0.18em;
-    color: var(--tea-gold-lt);
-  }
-  .commerce-dock[data-tea-product-order] .alcove-dock-add:hover:not(:disabled) { background: rgb(var(--tea-gold-rgb) / 0.26); color: var(--tea-text); }
   /* The amount is a sleek field and Add · total its button, one height and
-     one corner, side by side (Adrian, 2026-12-21: rectangular, not a pill). */
+     one corner, side by side (Adrian, 2026-12-21: rectangular, not a pill),
+     both on the site's keyline (Adrian, 2026-12-23). */
   .commerce-dock[data-tea-product-order] .alcove-dock-decision { align-items: center; gap: var(--space-2); }
-  .commerce-dock[data-tea-product-order] .alcove-dock-amount {
-    align-self: center; block-size: var(--ledge-field-h); min-block-size: 0; padding: 0 var(--space-3);
-    border: var(--border-w) solid var(--tea-keyline); border-radius: var(--radius-sm);
-    background: rgb(var(--tea-bg-rgb) / 0.35);
-  }
+  .commerce-dock[data-tea-product-order] .alcove-dock-amount { align-self: center; block-size: var(--ledge-field-h); min-block-size: 0; border-width: 0; padding: 0 var(--space-3); }
   .commerce-dock[data-tea-product-order] .alcove-dock-amount-text { flex: 1 1 auto; min-inline-size: 0; }
   .commerce-dock[data-tea-product-order] .alcove-dock-amount-text > span { gap: var(--space-3); }
   .commerce-dock[data-tea-product-order] .alcove-dock-caret { margin-inline-start: auto; align-self: center; }
   .commerce-dock[data-tea-product-order] .alcove-dock-decision:has(.alcove-dock-add-total) .alcove-dock-cta-total { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0; }
-  .commerce-dock[data-tea-product-order] .alcove-dock-add {
-    flex: none; block-size: var(--ledge-field-h); min-block-size: 0; margin-block: 0; padding: 0 var(--space-4);
-    border-color: transparent; background: var(--tea-gold); color: var(--tea-bg);
-    font-family: var(--font-display); font-size: var(--ledge-num); font-weight: var(--fw-semibold); letter-spacing: 0.01em; text-transform: none;
-    font-variant-numeric: lining-nums tabular-nums; white-space: nowrap;
+  .commerce-dock[data-tea-product-order] .alcove-dock-add { 
+    flex: none; align-self: center; block-size: var(--ledge-field-h); min-block-size: 0; border-width: 0; padding: 1px var(--space-4) 0; letter-spacing: 0.1em;
+    background: var(--wash-lead); box-shadow: inset 0 0 0 var(--border-w) var(--key-strong); color: var(--tea-text);
   }
-  .commerce-dock[data-tea-product-order] .alcove-dock-add:hover:not(:disabled) { background: var(--tea-gold-lt); color: var(--tea-bg); }
+  .commerce-dock[data-tea-product-order] .alcove-dock-add:is(:hover:not(:disabled), [data-state='added']) { background: var(--wash-chosen); }
+  .commerce-dock[data-tea-product-order] .alcove-dock-add:focus-visible { box-shadow: var(--focus-frame); }
   .commerce-dock[data-tea-product-order] .alcove-dock-add-total { display: inline; }
   /* Open: one line per amount in four columns (amount, its words, the rate,
      the total) under one quiet heading row (Adrian, 2026-12-17: the Hairline
@@ -7645,7 +7606,7 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 
 /* The one right-click menu (PointerMenu) and the keys on the ? sheet (ShortcutSheet). */
 .pointer-menu { position: fixed; left: var(--menu-x); top: var(--menu-y); display: grid; min-width: 12rem; max-height: min(70vh, 28rem); overflow-y: auto; padding: var(--space-1); border-radius: var(--radius-lg); background: var(--tea-elevated); box-shadow: var(--shadow-lg); }
-.pointer-menu > button { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); color: var(--tea-text-sec); font-size: var(--fs-ui-13); text-align: left; }
+.pointer-menu > button { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-2) var(--space-3); border-radius: var(--radius-control); color: var(--tea-text-sec); font-size: var(--fs-ui-13); text-align: left; }
 .pointer-menu > button:hover, .pointer-menu > button:focus-visible { background: var(--tea-surface); color: var(--tea-text); outline: none; }
 .pointer-menu > button[data-danger] { color: var(--tea-gold); }
 .pointer-menu > .pointer-menu-back { color: var(--tea-text); }
