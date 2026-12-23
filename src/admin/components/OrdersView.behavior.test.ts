@@ -29,6 +29,9 @@ async function loadFixture() {
   page = await browser.newPage({ viewport: { width: 390, height: 844 } }); page.on('pageerror', error => console.error('Browser error:', error.message)); await page.route('**/api/**', route => route.fulfill({status:200,contentType:'application/json',body:route.request().url().endsWith('/attribution') ? JSON.stringify({items:[],settlement_visibility:'full',payment_recipient_kind:'none'}) : '[]'})); await page.goto(`${origin}/__orders-view-test`);
   await page.waitForFunction(() => Boolean((window as any).ordersViewTest));
 }
+const details = () => page.getByRole('article', { name: 'Order details' });
+/** Shipping, Payments and Lines and stock each sit folded under their own word on the sheet. */
+const unfold = (word: string) => details().getByRole('button', { name: new RegExp(`^${word}`) }).click();
 async function open() {
   await loadFixture();
   await page.evaluate(() => (window as any).ordersViewTest.mount());
@@ -62,7 +65,7 @@ describe('OrdersView account request behavior', () => {
     await expect.poll(() => page.evaluate(() => (window as any).ordersViewTest.orderAccounts())).toEqual(['account-a', 'account-b']);
     await page.evaluate(() => (window as any).ordersViewTest.resolveItems(0, [{ id: 'line-a', custom_name: 'Account A tea', quantity: 1, price_at_sale: 20 }]));
     await page.waitForTimeout(100);
-    expect(await page.getByText('Invoice Details', { exact: true }).count()).toBe(0);
+    expect(await details().count()).toBe(0);
     expect(await page.evaluate(() => (window as any).ordersViewTest.timelineAccounts())).toEqual([]);
   });
 
@@ -82,7 +85,7 @@ describe('OrdersView account request behavior', () => {
     await page.getByRole('button', { name: 'INV-B' }).click();
     await expect.poll(() => page.evaluate(() => (window as any).ordersViewTest.itemAccounts())).toEqual(['account-a', 'account-b']);
     await page.evaluate(() => (window as any).ordersViewTest.resolveItems(1, [{ id: 'line-b', custom_name: 'Account B tea', quantity: 1, price_at_sale: 20 }]));
-    await expect.poll(() => page.getByText('Invoice Details', { exact: true }).count()).toBe(1);
+    await expect.poll(() => details().count()).toBe(1);
     expect(await page.getByText('Account A secret timeline', { exact: true }).count()).toBe(0);
   });
 });
@@ -160,7 +163,8 @@ describe('shipping and payment on one order screen', () => {
     await page.getByRole('button', { name: 'INV-A' }).click();
     await expect.poll(() => page.evaluate(() => (window as any).ordersViewTest.itemAccounts())).toEqual(['account-a']);
     await page.evaluate(() => (window as any).ordersViewTest.resolveItems(0, [{ id: 'line-a', custom_name: 'Oolong', quantity: 50, price_at_sale: 0.55 }]));
-    await expect.poll(() => page.getByText('Invoice Details', { exact: true }).count()).toBe(1);
+    await expect.poll(() => details().count()).toBe(1);
+    await unfold('Shipping');
   }
 
   it('saves shipping without closing payment management and refreshes the order', async () => {
@@ -175,16 +179,16 @@ describe('shipping and payment on one order screen', () => {
     await expect.poll(() => page.evaluate(() => (window as any).ordersViewTest.orderAccounts().length)).toBe(2);
     await page.evaluate(value => (window as any).ordersViewTest.resolveOrders(1, [value]), { ...order('account-a', 'INV-A', 'Account A buyer'), shipping_cost_usd: 12.5, shipping_destination: 'Ubud, Bali', tracking_number: 'EMS123', payment: { recipient_slug: 'adrian', recipient_name: 'Adrian', pay_url: null, has_methods: false, total_usd: 40, paid_usd: 0, outstanding_usd: 40, claims_pending: 0 } });
     await expect.poll(() => page.getByRole('status').allTextContents()).toContain('Shipping saved.');
-    expect(await page.getByText('Invoice Details', { exact: true }).count()).toBe(1);
-    expect(await page.getByRole('heading', { name: 'Payments', exact: true }).count()).toBe(1);
-    expect(await page.getByText('$40.00 USD', { exact: true }).count()).toBe(1);
+    expect(await details().count()).toBe(1);
+    await unfold('Payments');
+    expect(await details().getByText('$40.00', { exact: true }).count()).toBeGreaterThan(0);
     expect(await page.getByRole('button', { name: 'Record payment', exact: true }).count()).toBe(1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.screenshot({ path: '/tmp/teajia-order-mobile.png', fullPage: true });
-    await page.getByRole('heading', { name: 'Payments', exact: true }).scrollIntoViewIfNeeded();
+    await page.getByRole('button', { name: 'Record payment', exact: true }).scrollIntoViewIfNeeded();
     await page.screenshot({ path: '/tmp/teajia-order-mobile-payments.png', fullPage: true });
     await page.setViewportSize({ width: 1440, height: 1000 });
-    await page.getByText('Invoice Details', { exact: true }).scrollIntoViewIfNeeded();
+    await details().scrollIntoViewIfNeeded();
     await page.screenshot({ path: '/tmp/teajia-order-desktop.png', fullPage: true });
   });
 
@@ -246,6 +250,7 @@ describe('cancelled order refund recovery', () => {
     const first = await page.evaluate(() => (window as any).ordersViewTest.refundCalls()[0]);
     expect(first.amount_usd).toBe(27.5);
     expect(await page.getByLabel('Refund amount USD').isDisabled()).toBe(true);
+    await unfold('Lines and stock');
     expect(await page.getByText('1 pieces', { exact: true }).count()).toBe(1);
     await page.evaluate(() => (window as any).ordersViewTest.mount());
     await show();

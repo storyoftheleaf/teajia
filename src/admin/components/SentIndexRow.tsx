@@ -6,7 +6,7 @@ import type { SendSummary } from '../types';
 import { MarkPaidButton } from '../../components/shared/MarkPaidButton';
 
 /**
- * One line of the index on Everything sent, set to the rhythm of the shop's
+ * One line of the index on the Sales list, set to the rhythm of the shop's
  * tea row (TeaLedgerRow): the shop's tile on the left, the name in the display
  * face, and the figure on the right. Two lines to the tile's height. The tile
  * says what was sent and when; the number follows the name the way a weight

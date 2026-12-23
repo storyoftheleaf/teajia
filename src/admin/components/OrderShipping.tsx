@@ -118,7 +118,6 @@ export const OrderShipping: React.FC<{
 
   return (
     <section aria-label="Shipping" className="min-w-0">
-      <h4 className={`${T.h3} text-tea-text mb-3`}>Shipping</h4>
       {order.shipping_quote_status === 'requested' && !order.source_inquiry_id && <p className="mb-3 text-ui-13 text-tea-text-sec">Tea is paid separately. Enter the agreed shipping quote; the buyer pays the remaining balance on their existing order page before dispatch.</p>}
       {order.source_inquiry_id && !quoteLocked && <p className="mb-3 text-ui-13 text-tea-text-sec">Tea is paid separately. New shipping quotes send a payment link by agreed WhatsApp, otherwise email. Unchanged quotes are not resent.</p>}
       {order.delivery_address && <p className="mb-3 break-words whitespace-pre-line text-ui-13 text-tea-text-sec">{order.delivery_address}</p>}

@@ -1,12 +1,12 @@
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { Button } from '../../components/shared/Button';
 import { CAPS, NOTE } from './sendType';
 
 /**
  * One thing written out the way an invoice reads: what it is and its number,
  * who it is for, its parts under hairlines, and what can be done with it.
- * Beside the index on a wide screen, under its row on a phone. Everything sent
+ * Beside the index on a wide screen, under its row on a phone. The Sales list
  * and Sales both write their sheets with it.
  */
 
@@ -97,6 +97,24 @@ export const SheetLine: React.FC<{ name: React.ReactNode; amount?: React.ReactNo
     {under && <span className="flex basis-full flex-wrap items-center gap-x-4 font-sans text-ui-12 tracking-[0.02em] text-tea-text-sec">{under}</span>}
   </li>
 );
+
+/** A part of a sheet put away under its name, with how it stands said beside it. */
+export const SheetFold: React.FC<{ label: string; note?: React.ReactNode; startOpen?: boolean; children: React.ReactNode }> = ({ label, note, startOpen = false, children }) => {
+  const [open, setOpen] = React.useState(startOpen);
+  return (
+    <section className="border-b border-tea-border last:border-b-0">
+      <h3>
+        <Button variant="plain" type="button" aria-expanded={open} onClick={() => setOpen(!open)}
+          className="flex min-h-tap w-full items-center gap-3 text-left hover:text-tea-text focus:outline-none focus-visible:text-tea-gold-lt">
+          <span className={`${CAPS} text-tea-text-sec`}>{label}</span>
+          {note && <span className={`${NOTE} ml-auto min-w-0 truncate text-ui-13`}>{note}</span>}
+          <ChevronDown aria-hidden className={`h-3.5 w-3.5 shrink-0 text-tea-text-sec transition-transform ${note ? '' : 'ml-auto'} ${open ? 'rotate-180' : ''}`} />
+        </Button>
+      </h3>
+      {open && <div className="pb-5 pt-1">{children}</div>}
+    </section>
+  );
+};
 
 export const SheetFoot: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-tea-border pt-3">{children}</div>

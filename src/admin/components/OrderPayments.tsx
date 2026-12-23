@@ -255,20 +255,22 @@ export interface OrderPaymentsPanelViewProps {
   onRecord: (input: RecordPaymentInput) => void;
   /** After Mark paid on this order. */
   onMarkedPaid?: () => void;
+  /** No box and no heading: the sheet's own fold already names it. */
+  plain?: boolean;
   className?: string;
 }
 
 export const OrderPaymentsPanelView: React.FC<OrderPaymentsPanelViewProps> = ({
   payment, rows, mode, pendingRowId, recording, recordError, invoiceId, pendingRetry,
-  onRetry, onRequestConfirm, onReject, onRecord, onMarkedPaid, className = '', readOnly = false,
+  onRetry, onRequestConfirm, onReject, onRecord, onMarkedPaid, plain, className = '', readOnly = false,
 }) => {
   const totals = orderPaymentTotals(payment);
   const claims = rows.filter((row) => row.status === 'claimed');
   const settled = rows.filter((row) => row.status !== 'claimed');
 
   return (
-    <section className={`bg-tea-surface border border-tea-border rounded-xl p-4 ${className}`}>
-      <h4 className="text-ui-10 uppercase tracking-[0.2em] text-tea-text-sec mb-3">Payments</h4>
+    <section className={`${plain ? '' : 'bg-tea-surface border border-tea-border rounded-xl p-4'} ${className}`}>
+      {!plain && <h4 className="text-ui-10 uppercase tracking-[0.2em] text-tea-text-sec mb-3">Payments</h4>}
 
       <dl className="text-ui-13">
         <div className="flex justify-between gap-3 py-1">
@@ -432,11 +434,12 @@ export interface OrderPaymentsPanelProps {
    * it is showing. The three numbers live on the invoice, not on this list.
    */
   onChanged?: () => void;
+  plain?: boolean;
   className?: string;
 }
 
 export const OrderPaymentsPanel: React.FC<OrderPaymentsPanelProps> = ({
-  invoiceId, invoiceNumber, payment, onChanged, className, readOnly,
+  invoiceId, invoiceNumber, payment, onChanged, plain, className, readOnly,
 }) => {
   const queryClient = useQueryClient();
   const { showToast } = useToast();
@@ -564,6 +567,7 @@ export const OrderPaymentsPanel: React.FC<OrderPaymentsPanelProps> = ({
         onReject={(row) => rejectMutation.mutate(row)}
         onRecord={(input) => recordMutation.mutate(input)}
         onMarkedPaid={settleCaches}
+        plain={plain}
         className={className}
       />
       <ConfirmModal

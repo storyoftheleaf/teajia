@@ -7,7 +7,7 @@ import { Button } from './Button';
 /**
  * Mark paid: the seller's one tap that settles what an invoice still owes.
  * Every place a seller sees one of their own invoices uses this part (its
- * pay link, Everything sent, Your Table, Today), so the write is always the
+ * pay link, the Sales list, Your Table, Today), so the write is always the
  * same: `POST /api/invoices/:id/mark-paid`, or from the pay link its
  * `pay-access/mark-paid` twin. Any seller, on their own account.
  *

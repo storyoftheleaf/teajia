@@ -18,7 +18,7 @@ import type { SendRecord } from '../types';
  * as the person's. The Teajia connector reads the same record (get_send).
  *
  * Used on the order panel, under each link a collection was sent by, and
- * inside the sheet on Everything sent (`plain`: the sheet is the frame).
+ * inside the sheet on the Sales list (`plain`: the sheet is the frame).
  *
  * Set as the invoice reads: each tea in the display face with its amount
  * beside it and its price in figures, then the discount and the total, then

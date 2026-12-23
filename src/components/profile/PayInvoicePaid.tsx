@@ -7,7 +7,7 @@ import { Button } from '../shared/Button';
  * "I've paid" on the pay link itself (Adrian picked it from the UX preview,
  * 2026-11-29). One tap, no
  * account, no form: the buyer has just come back from their bank app and says
- * so, and the seller sees "Payment reported, check it" on Everything sent. It
+ * so, and the seller sees "Payment reported, check it" on the Sales list. It
  * is a report, never a confirmation: the words never say the money arrived.
  */
 export const PayInvoicePaid: React.FC<{

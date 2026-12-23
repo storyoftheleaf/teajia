@@ -28,7 +28,6 @@ const PAGES: Record<string, string> = {
 
 const MANAGE_PAGES: Record<string, string> = {
   '/admin/pour': 'Pour',
-  '/admin/sent': 'Everything sent',
   '/admin/currency': 'Exchange rates',
   '/admin/mcp-tokens': 'Agents',
   '/admin/contact-tags': 'Tags',

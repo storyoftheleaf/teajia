@@ -14,7 +14,7 @@ import { ActionWord, BoxAction, Sheet, SheetFoot, SheetLine, SheetSection } from
 import { CAPS, Dot, NOTE, Waits } from './sendType';
 
 /**
- * Sales > Waiting, in the hand of Everything sent: one framed index of what
+ * Sales > Waiting, in the hand of the Sales list: one framed index of what
  * someone is waiting on (tea credit, pending orders, RSVPs, inquiries), with
  * the chosen one written out on a sheet beside it, or under its row on a phone.
  * The open one is a step in the address (`open`).
