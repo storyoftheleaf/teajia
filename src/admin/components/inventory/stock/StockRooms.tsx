@@ -59,7 +59,7 @@ export interface RoomActions {
   /** A supplier's face photo, at the left edge of its rail line. */
   supplierPhoto?: (group: RoomGroup) => string | null | undefined;
   /** On the way: each supplier says what is coming, opens its orders beside the list, and `rail` is what is open there. */
-  way?: { line: (label: string) => { note: string; amount: string } | null; openSupplier: (label: string) => void; rail: ReactNode } | null;
+  way?: { line: (label: string) => { note: string } | null; openSupplier: (label: string) => void; rail: ReactNode } | null;
 }
 
 /** "low" or "never counted": the two warnings a group carries, each a filter. */
@@ -92,10 +92,8 @@ export function photoBesideName<T extends { key: string; label: string; defaultW
 /** The open tea's room listens for this to show one of its tabs. */
 export const ROOM_TAB_EVENT = 'stock-room-tab';
 
-function RailEntry({ label, note, code, face, amount, share, count, on, low, uncounted, flag, onClick, onFlag, onMenu, onDropTea, place }: {
+function RailEntry({ label, code, face, amount, share, count, on, low, uncounted, flag, onClick, onFlag, onMenu, onDropTea, place }: {
   label: string; code?: string | null;
-  /** A few words under the name in place of the shelf's warnings ("3 to order, 2 ordered"). */
-  note?: string;
   /** undefined: no face column. null or '': the column stays, empty, so the names line up. */
   face?: string | null;
   /** What is on the shelf ("538 g"), shown in place of the count, and its share of the biggest supplier's (0 to 1) as a quiet bar. */
@@ -123,7 +121,7 @@ function RailEntry({ label, note, code, face, amount, share, count, on, low, unc
     {face !== undefined ? <span className="stock-room-face" aria-hidden="true">{face ? <ThumbImage src={face} size={24} alt="" /> : null}</span> : null}
     <span className="line-clamp-2 font-display text-ui-17 leading-tight text-tea-text">{label}{code ? <span className="stock-room-code"> {code}</span> : null}</span>
     <span className="stock-room-amount font-mono text-ui-12 tabular-nums text-tea-text-sec">{amount ?? count}</span>
-    {note ? <span className="col-span-2 truncate text-ui-11 leading-snug text-tea-text-sec">{note}</span> : (low || uncounted) ? <span className="col-span-2 truncate text-ui-11 leading-snug text-tea-text-sec">
+    {(low || uncounted) ? <span className="col-span-2 truncate text-ui-11 leading-snug text-tea-text-sec">
       {low ? warn('low', `${low} low`, 'text-tea-gold-lt') : null}
       {low && uncounted ? ' · ' : null}
       {uncounted ? warn('uncounted', `${uncounted} uncounted`, '') : null}
@@ -169,8 +167,8 @@ export function StockRoomsRail({ groups, value, flag, onChange, onFlag, total, a
         {way && groupBy === 'vendor' ? `${groups.length} ${groups.length === 1 ? 'supplier' : 'suppliers'}` : faces ? shelfText(onShelf(groups.flatMap(group => group.items))) : total}</Button>
     </div>
     : <RailEntry label={allLabel} face={faces ? null : undefined} amount={faces ? shelfText(onShelf(groups.flatMap(group => group.items))) : undefined} count={total} on={value === null} onClick={() => onChange(null)} />}
-    {groups.map(group => { const coming = groupBy === 'vendor' ? way?.line(group.key) : null; return <RailEntry key={group.key} label={group.label} note={coming?.note} code={groupBy === 'vendor' ? codeOf?.(group) : null} face={faces ? photoOf?.(group) ?? null : undefined}
-      amount={coming ? coming.amount : faces ? shelfText(onShelf(group.items)) : undefined} share={faces ? onShelf(group.items) / biggest : undefined} count={group.items.length} on={value === group.key}
+    {groups.map(group => { const coming = groupBy === 'vendor' ? way?.line(group.key) : null; return <RailEntry key={group.key} label={group.label} code={groupBy === 'vendor' && !way ? codeOf?.(group) : null} face={faces ? photoOf?.(group) ?? null : undefined}
+      amount={coming ? coming.note : faces ? shelfText(onShelf(group.items)) : undefined} share={faces && !way ? onShelf(group.items) / biggest : undefined} count={group.items.length} on={value === group.key}
       low={way ? 0 : group.items.filter(FLAG_TEST.low).length} uncounted={way ? 0 : group.items.filter(FLAG_TEST.uncounted).length}
       flag={value === group.key ? flag : null}
       onClick={() => (coming ? way!.openSupplier(group.key) : onChange(value === group.key && !flag ? null : group.key))}
@@ -220,7 +218,8 @@ export function useStockRooms(on: boolean, groups: readonly RoomGroup[] | null, 
   // Suppliers read biggest first, as on the phone and in the drawing; types and
   // stages keep the order the list itself uses.
   // Adrian can drag them into his own order, which stays (2026-12-20); the rest follow, biggest first.
-  const listed = groupBy === 'vendor' ? inSavedOrder([...groups].sort((a, b) => b.items.length - a.items.length || a.label.localeCompare(b.label)), group => group.key, sellerOrder) : groups;
+  // On the way keeps the list's own order, so the two read down together.
+  const listed = groupBy === 'vendor' && !actions?.way ? inSavedOrder([...groups].sort((a, b) => b.items.length - a.items.length || a.label.localeCompare(b.label)), group => group.key, sellerOrder) : groups;
   const placeSeller = (dragged: string, target: string) => setSellerOrder(moveSeller(listed.map(group => group.key), dragged, target));
 
   const supplierMenu = groupBy === 'vendor' && actions ? (event: MouseEvent, group: RoomGroup) => {

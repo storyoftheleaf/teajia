@@ -15,12 +15,13 @@ const order = {
   receipt: { id: 'po_po', state: 'ordered', source_kind: 'purchase_order', lines: [{ id: 'line', product_id: shelf[1].id, product_name: shelf[1].product_name, expected_quantity: 1071, received_quantity: 0, cancelled_quantity: 0, unit: 'g', intended_purpose: 'working', original_cost_amount: 1140, original_cost_currency: 'Yuan' }] },
 };
 
-async function openWay(page: Page) {
+async function openWay(page: Page, wanted: unknown[] = []) {
   let rows: unknown[] = [noted('a', 'Moonlight', 500, 'ordered'), noted('b', 'Peony', 821, 'in_transit'), order];
   const arrived: Array<Record<string, unknown>> = [];
   await page.route('**/api/**', route => route.fulfill({ json: [] }));
   await injectAuth(page);
   await mockInventoryApi(page);
+  await page.route('**/api/compass/entries', route => route.fulfill({ json: { entries: wanted } }));
   await page.route('**/api/products', route => route.fulfill({ json: shelf }));
   await page.route('**/api/purchase-orders/tracking', route => route.fulfill({ json: { rows } }));
   await page.route('**/api/on-the-way/arrived', route => route.fulfill({ json: { arrived: [] } }));
@@ -56,6 +57,28 @@ test('a supplier\'s head sticks flush under the steps, with no slice of the teas
     return document.querySelector('[data-stock-group]>.stock-group-head')!.getBoundingClientRect().top - list.getBoundingClientRect().top;
   });
   await expect.poll(gap).toBe(0);
+});
+
+test('how much to order is typed on the tea itself', async ({ page }) => {
+  await openWay(page, [{ id: 'want', name: 'Silver Tips', category: 'tea', status: 'want', decision: 'selected', vendorName: 'Huang Wei', priceAmount: 1200, pricePerUnitGrams: 1000, priceCurrency: 'Yuan' }]);
+  const amount = page.getByLabel('How much Silver Tips to order').filter({ visible: true });
+  await amount.fill('500');
+  await amount.press('Enter');
+  await expect(amount).toHaveValue('500');
+  await expect(page.getByText('¥600').filter({ visible: true }).first()).toBeVisible();
+  await expect(page).not.toHaveURL(/tea=/);
+  await amount.fill('');
+  await amount.press('Enter');
+  await expect(amount).toHaveValue('');
+});
+
+test('a tea sold by the cake turns grams into cakes and stays with the teas', async ({ page }) => {
+  await openWay(page, [{ id: 'cake', name: 'Old Cake', category: 'tea', form: 'Cake', status: 'want', decision: 'selected', vendorName: 'Huang Wei', priceAmount: 380, pricePerUnitGrams: 357, priceCurrency: 'Yuan' }]);
+  const amount = page.getByLabel('How much Old Cake to order').filter({ visible: true });
+  await amount.fill('714');
+  await amount.press('Enter');
+  await expect(amount).toHaveValue('2');
+  await expect(page.locator('.way-amount').filter({ visible: true, hasText: 'pieces' })).toHaveCount(1);
 });
 
 test('it arrived: fix a weight, untick what did not come, one tap', async ({ page }) => {

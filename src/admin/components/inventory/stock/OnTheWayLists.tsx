@@ -6,7 +6,7 @@ import type { Product } from '../../../types';
 import { amountWords, NO_SUPPLIER } from '../onTheWay';
 import { splitItemCode } from '../sampleRows';
 import { costWords } from './OnTheWayPanel';
-import type { OnTheWay, WayProduct } from './OnTheWay';
+import { WayAmountField, type OnTheWay, type WayProduct } from './OnTheWay';
 
 // On the way as cards, and as the phone's list. The table is Stock's own.
 
@@ -17,9 +17,9 @@ function Figures({ product, cell }: { product: Product; cell: OnTheWay['cell'] }
   const { way } = product as WayProduct;
   const amount = way && amountWords(way.parts);
   return <>
-    {amount ? <strong>{amount}</strong> : <span>No amount yet</span>}
+    {way?.step === 'next' && way.parts[0]?.entryId ? <WayAmountField row={way} /> : amount ? <strong>{amount}</strong> : null}
     {way && costWords(way.parts) ? <span>{costWords(way.parts)}</span> : null}
-    <span className="tea-wide-end">{cell('wayOrdered', product)?.content}</span>
+    {way?.step === 'next' ? null : <><span>{cell('wayOrdered', product)?.content}</span><span className="tea-wide-end">{cell('wayStep', product)?.content}</span></>}
   </>;
 }
 
@@ -30,8 +30,8 @@ export function WayCards({ products, openId, cell, mark, onOpen }: Lines & { pro
       photo={product.imageUrl ? <ThumbImage src={product.imageUrl} size={240} alt="" /> : undefined}
       kind={product.type === 'Teaware' ? product.form : product.type} year={product.year || undefined}
       name={<button type="button" onClick={() => onOpen(product)}>{nameOf(product)}</button>}
-      place={product.originRegion || product.originCountry} note={mark(product)}
-      figures={<Figures product={product} cell={cell} />} foot={<span className="ml-auto">{cell('wayStep', product)?.content}</span>} />)}
+      note={mark(product)}
+      figures={<Figures product={product} cell={cell} />} />)}
   </div>;
 }
 
@@ -59,8 +59,10 @@ export function WayPhoneList({ products, cell, mark, head, onOpen, onSupplier }:
               <span className="flex flex-wrap gap-x-3 text-ui-12 text-tea-text-sec">{facts.map((fact, index) => <span key={index}>{fact}</span>)}</span>
             </button>
             <span className="flex shrink-0 flex-col items-end text-ui-13 text-tea-text-sec">
-              <span className="num text-tea-text">{way ? amountWords(way.parts) : cell('wayAmount', product)?.content}</span>
-              {cell('wayStep', product)?.content}
+              {way?.step === 'next' && way.parts[0]?.entryId ? <WayAmountField row={way} /> : <>
+                <span className="num text-tea-text">{way ? amountWords(way.parts) : cell('wayAmount', product)?.content}</span>
+                {cell('wayStep', product)?.content}
+              </>}
             </span>
           </li>;
         })}</ul>

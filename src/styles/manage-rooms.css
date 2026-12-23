@@ -1765,7 +1765,7 @@
    and a quiet bar for the supplier's share of the biggest shelf ("Tighten up around the photo"). */
 .stock-room-entry--face { grid-template-columns:calc(var(--space-1) * 5.5) minmax(0,1fr) auto; grid-template-areas:"face name amt" ". warn warn" ". bar bar"; align-items:center; column-gap:calc(var(--space-1) * 1.5); row-gap:calc(var(--space-1) / 2); padding:calc(var(--space-1) * 1.5) var(--space-2); }
 .stock-room-entry--face>.stock-room-face { grid-area:face; }
-.stock-room-entry--face>.line-clamp-2 { grid-area:name; display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; -webkit-line-clamp:unset; }
+.stock-room-entry--face>.line-clamp-2 { grid-area:name; padding-bottom:.15em; display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; -webkit-line-clamp:unset; }
 .stock-room-entry--face>.stock-room-amount { grid-area:amt; font-family:var(--font-sans); font-variant-numeric:lining-nums tabular-nums; }
 /* A seller with no photo yet: the row's own tone, quiet but still an empty spot (Adrian, 2026-12-23). */
 .stock-room-face:empty { background:rgb(var(--tea-ledger-rgb)); }
@@ -3404,3 +3404,11 @@ tr[draggable="true"]:active { cursor:grabbing; }
 @media (max-width:1099px) { .stock-tabs { gap:0; } .stock-tab { padding-inline:var(--space-3); } }
 /* On a small tablet On the way makes six tabs, so they give up their counts. */
 @media (max-width:899px) { .stock-tab { padding-inline:var(--space-2); } .stock-tab-count { display:none; } }
+
+/* On the way: how much to order, typed on the tea itself. */
+.way-amount { display:inline-flex; align-items:center; gap:var(--space-1); min-height:var(--tap-min); padding-inline:var(--space-2); border-radius:var(--radius-sm); background:rgb(var(--tea-sunken-rgb) / .5); font-family:var(--font-sans); font-style:normal; font-size:var(--fs-ui-14); color:var(--tea-text-sec); cursor:text; }
+.way-amount:focus-within { box-shadow:inset 0 0 0 var(--border-w) var(--tea-gold); }
+.way-amount input { width:9ch; min-width:0; padding:0; border:0; background:transparent; outline:0; font:inherit; font-size:var(--fs-ui-16); font-variant-numeric:lining-nums tabular-nums; color:var(--tea-text); }
+.way-amount input::placeholder { font-size:var(--fs-ui-14); color:var(--tea-text-sec); }
+.way-amount input:placeholder-shown:not(:focus) + span { display:none; }
+td .way-amount input { width:7ch; text-align:right; }

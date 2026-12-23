@@ -1,4 +1,4 @@
-import { beforeEach, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { WayPart } from './onTheWay';
 
 const calls = vi.hoisted(() => ({ arrive: vi.fn(), setArrival: vi.fn(), updateStatus: vi.fn(), setTracking: vi.fn(), updateState: vi.fn() }));
@@ -9,7 +9,10 @@ vi.mock('../../../lib/api', async original => {
     purchaseOrders: { ...real.api.purchaseOrders, updateStatus: calls.updateStatus, setTracking: calls.setTracking },
     inventoryReceipts: { ...real.api.inventoryReceipts, updateState: calls.updateState } } };
 });
-import { putInStock, setWayStep, setWayTracking } from './onTheWayActions';
+import { useLedgerStore } from '../../../lib/ledgerStore';
+import { useTeaCompassStore } from '../../../lib/teaCompassStore';
+import type { TeaCompassEntry } from '../../../components/curate/types';
+import { putInStock, sayHowMuch, setWayStep, setWayTracking } from './onTheWayActions';
 
 const part = (id: string, extra: Partial<WayPart> = {}) => ({ key: id, id, kind: 'arrival', name: id, orderId: null, receiptId: null, entryId: null, covers: [], quantity: 500, unit: 'g', step: 'ordered', ...extra }) as WayPart;
 beforeEach(() => { for (const call of Object.values(calls)) call.mockReset().mockResolvedValue({ sample_grams_joined: 0 }); });
@@ -37,4 +40,35 @@ it('marks a parcel shipped when it gets a number, and not when the number is tak
   await setWayTracking(parts, '');
   expect(calls.setTracking.mock.calls).toEqual([['o', 'SF1'], ['o', '']]);
   expect(calls.updateStatus.mock.calls).toEqual([['o', 'shipped']]);
+});
+
+describe('how much to order, typed on the tea', () => {
+  const lines = () => useLedgerStore.getState().transactions.flatMap(tx => tx.items);
+  const wanted = (id: string, extra: Partial<TeaCompassEntry>) => {
+    const entry = { id, name: id, category: 'tea', status: 'want', decision: 'selected', priceCurrency: 'Yuan', priceAmount: 1200, pricePerUnitGrams: 1000, vendorName: 'Huang Wei', vendorId: 'v1', ...extra } as TeaCompassEntry;
+    useTeaCompassStore.setState({ entries: [entry], pendingEntries: [] });
+    return part(id, { kind: 'want', entryId: id, step: 'next', quantity: null, unit: extra.category === 'teaware' ? 'unit' : 'g' });
+  };
+  beforeEach(() => useLedgerStore.setState({ transactions: [], activeTransactionId: null }));
+
+  it('goes on the next order, changes there, and comes off when emptied', () => {
+    const tea = wanted('white', {});
+    sayHowMuch(tea, 500);
+    expect(lines()).toMatchObject([{ quantityGrams: 500 }]);
+    sayHowMuch({ ...tea, kind: 'draft' }, 300);
+    expect(lines()).toMatchObject([{ quantityGrams: 300 }]);
+    sayHowMuch({ ...tea, kind: 'draft' }, null);
+    expect(lines()).toHaveLength(0);
+    expect(useTeaCompassStore.getState().getEntry('white')).toBeTruthy();
+  });
+
+  it('never orders 714 cakes when he types 714 grams of a tea sold by the cake', () => {
+    sayHowMuch(wanted('cake', { form: 'Cake', priceAmount: 380, pricePerUnitGrams: 357 }), 714);
+    expect(lines()).toMatchObject([{ priceIsPerGram: false, quantityUnits: 2 }]);
+  });
+
+  it('counts teaware in pieces', () => {
+    sayHowMuch(wanted('cup', { category: 'teaware', pricePerUnitGrams: undefined }), 6);
+    expect(lines()[0].quantityUnits).toBe(6);
+  });
 });
