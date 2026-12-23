@@ -221,10 +221,10 @@ test.describe('Samples on the laptop', () => {
     await expect(rows).toHaveCount(2);
     // Closed, a sample is an ordinary row; a click opens its sampling, one at a time.
     await expect(page.getByTestId('sample-fold')).toHaveCount(0);
-    await rows.filter({ hasText: '1958 Aged Raw' }).locator('td').nth(1).click();
+    await rows.filter({ hasText: '1958 Aged Raw' }).locator('td').nth(2).click();
     await expect(page.getByTestId('sample-fold')).toHaveCount(1);
     await expect(page.getByTestId('sample-fold').getByRole('button', { name: 'Want', exact: true })).toBeVisible();
-    await rows.filter({ hasText: 'Wild Moonlight' }).locator('td').nth(1).click();
+    await rows.filter({ hasText: 'Wild Moonlight' }).locator('td').nth(2).click();
     await expect(page.getByTestId('sample-fold')).toHaveCount(1);
     await expect(page.getByText('No products match the current filter.')).toHaveCount(0);
     const aged = rows.filter({ hasText: '1958 Aged Raw' });

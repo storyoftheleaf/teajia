@@ -2,24 +2,24 @@ import type { ReactNode } from 'react';
 import { SupplierLine } from '../../../../components/shared/SupplierLine';
 import type { Product } from '../../../types';
 import { amountWords, NO_SUPPLIER } from '../onTheWay';
+import type { SupplierOrder } from '../supplierOrder';
 import { splitItemCode } from '../sampleRows';
 import { costWords } from './OnTheWayPanel';
 import { WayAmountField, type OnTheWay, type WayProduct } from './OnTheWay';
 
 // On the way as the phone's list. The table is Stock's own.
 
-type Lines = Pick<OnTheWay, 'cell' | 'mark' | 'head'> & { onOpen: (product: Product) => void };
+type Lines = Pick<OnTheWay, 'cell' | 'mark' | 'head'> & { order: SupplierOrder; onOpen: (product: Product) => void };
 const nameOf = (product: Product) => splitItemCode(product.givenName || product.productName).name || 'Unnamed tea';
 
 /** By supplier, two short lines a tea: its name and amount, then when, how much and its step. */
-export function WayPhoneList({ products, cell, mark, head, onOpen, onSupplier }: Lines & { products: readonly Product[]; onSupplier: (label: string) => void }) {
+export function WayPhoneList({ products, cell, mark, head, order, onOpen, onSupplier }: Lines & { products: readonly Product[]; onSupplier: (label: string) => void }) {
   const groups = new Map<string, Product[]>();
   for (const product of products) {
     const key = product.vendor?.trim() || NO_SUPPLIER;
     groups.set(key, [...(groups.get(key) ?? []), product]);
   }
-  // The same order as the table's boxes: by name, the unnamed last.
-  const listed = [...groups].sort(([a], [b]) => Number(a === NO_SUPPLIER) - Number(b === NO_SUPPLIER) || a.localeCompare(b));
+  const listed = order.sort([...groups], ([name]) => name === NO_SUPPLIER ? '' : name);
   return <div data-testid="way-phone-list">
     {listed.map(([key, teas]) => {
       const top = head(key);

@@ -260,7 +260,8 @@ test('Stock reference cards resize and persist naming and photos, and continue a
   await editor.getByRole('button', { name: 'Use photo' }).click();
   await expect(photos).toHaveCount(0);
   await expect.poll(() => uploads.length).toBe(1);
-  expect(writes.at(-1)).toEqual({ image_url: 'https://media.teajia.com/stock-reference.jpg' });
+  // The photo is written after its upload answers, so the write is waited for too.
+  await expect.poll(() => writes.at(-1)).toEqual({ image_url: 'https://media.teajia.com/stock-reference.jpg' });
   await page.reload();
   await row.locator('.stock-camera-action').click();
   await expect(photos.getByRole('img', { name: 'Main photo', exact: true })).toBeVisible();

@@ -19,6 +19,7 @@ import {
   PHONE_GROUP_LABELS, groupStock, isLow, isTeaware, onHand, sellingPricePerGram,
   type PhoneGroupBy,
 } from './groupStock';
+import type { SupplierOrder } from '../supplierOrder';
 
 // The phone's stock list (design "2b", todo/plans/stock-phone-by-supplier.md).
 // Grouped by who the tea was bought from; a tap on a tea opens a panel under
@@ -35,8 +36,8 @@ const RAIL_KEY = 'teajia.stockPhone.railClosed';
 // button, still at the top left, brings it back. A preference on this phone,
 // not a place, so it is kept on the device rather than in the address.
 // The rail's order is his to set (Adrian, 2026-11-29): hold a supplier and drag
-// it up or down. Kept on this phone for each way of grouping; groups he has not
-// moved keep their place, biggest first, after the ones he has.
+// it up or down. Suppliers have one order across Stock, kept by `supplierOrder`;
+// the other ways of grouping are kept on this phone here.
 const ORDER_KEY = 'teajia.stockPhone.order.';
 /** Longest supplier name that fits the rail at its usual size (about 11 letters in 76px of Lora at 12px). */
 const RAIL_FIT_CHARS = 11;
@@ -97,6 +98,8 @@ export interface PhoneStockListProps {
   /** What to say when nothing matches; null says nothing (another list follows). */
   emptyText?: string | null;
   groupBy: PhoneGroupBy;
+  /** The one order of suppliers, the same on every tab and on the laptop. */
+  supplierOrder: SupplierOrder;
   priceMode: 'retail' | 'cost';
   searchActive: boolean;
   selectedIds: ReadonlySet<string>;
@@ -143,7 +146,7 @@ function money(n: number): string {
 }
 
 export const PhoneStockList: React.FC<PhoneStockListProps> = ({
-  products, emptyText = 'Nothing matches this view.', groupBy, priceMode, searchActive, selectedIds, incomingByProductId,
+  products, emptyText = 'Nothing matches this view.', groupBy, supplierOrder, priceMode, searchActive, selectedIds, incomingByProductId,
   onToggleSelect, onOpenEditor, onUpdate, onMovementRecorded, onOpenSource,
   sortKey, sortDir = 'asc', onSort, samples = false, tools, yours, groupActions, supplierCard, codeOf, onPhoto, sheet, sheetCount, cards,
 }) => {
@@ -156,8 +159,11 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
 
   const [order, setOrder] = useState(() => ({ by: groupBy, keys: readOrder(groupBy) }));
   const savedOrder = useMemo(() => (order.by === groupBy ? order.keys : readOrder(groupBy)), [order, groupBy]);
-  const groups = useMemo(() => inSavedOrder(groupStock(products, groupBy, incomingByProductId), group => group.key, savedOrder), [products, groupBy, incomingByProductId, savedOrder]);
-  const reorder = useDragReorder(groups.map(group => group.key), keys => { writeOrder(groupBy, keys); setOrder({ by: groupBy, keys }); });
+  const groups = useMemo(() => {
+    const found = groupStock(products, groupBy, incomingByProductId);
+    return groupBy === 'vendor' ? supplierOrder.sort(found, group => group.key) : inSavedOrder(found, group => group.key, savedOrder);
+  }, [products, groupBy, incomingByProductId, savedOrder, supplierOrder]);
+  const reorder = useDragReorder(groups.map(group => group.key), keys => { if (groupBy === 'vendor') { supplierOrder.keep(keys); return; } writeOrder(groupBy, keys); setOrder({ by: groupBy, keys }); });
   // A search, or a short list, shows every match without a second tap.
   const expandAll = groupBy === 'none' || searchActive || products.length <= 25;
   const focused = focusedId ? products.find(p => p.id === focusedId) ?? null : null;

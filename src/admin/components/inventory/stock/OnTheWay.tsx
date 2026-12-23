@@ -22,6 +22,7 @@ import type { SampleHolding } from '../phone/PhoneSamplesList';
 import { NO_SUPPLIER, WAY_STEPS, amountWords, arrivable, readOnTheWay, supplierNote, wayAmounts, wayCostPerGram, wayCosts, waySuppliers, wayStepLabel, type WayRow, type WayStep, type WaySupplier } from '../onTheWay';
 import { typedGrams } from '../../../../components/curate/nextOrder';
 import { readyTheOrder, refreshOnTheWay, sayHowMuch, setWayStep, takeOffTheWay } from '../onTheWayActions';
+import type { SupplierOrder } from '../supplierOrder';
 import { WayPhoneList } from './OnTheWayLists';
 import { WayAdd, wayChoices } from './WayAdd';
 import { WayArrivalList, WayRail, WaySupplierCard, costWords } from './OnTheWayPanel';
@@ -43,10 +44,10 @@ export const WAY_COLUMNS = [
   { key: 'productName', label: 'Product', defaultWidth: 'w-[25%]', alwaysVisible: true },
   { key: 'photo', label: 'Photo', defaultWidth: 'w-[5%]' },
   { key: 'type', label: 'Type', defaultWidth: 'w-[10%]' },
-  { key: 'wayOrdered', label: 'Ordered', defaultWidth: 'w-[8%]' },
   { key: 'wayAmount', label: 'Amount', defaultWidth: 'w-[11%]' },
   { key: 'wayCost', label: 'Cost', defaultWidth: 'w-[9%]' },
   { key: 'wayCostPerGram', label: 'Cost/g', defaultWidth: 'w-[8%]' },
+  { key: 'wayOrdered', label: 'Ordered', defaultWidth: 'w-[8%]' },
   { key: 'wayStep', label: 'Step', defaultWidth: 'w-[24%]' },
 ] as const;
 type Step = WayStep | 'arrived';
@@ -134,10 +135,10 @@ export interface OnTheWay {
   phoneList: (products: readonly Product[]) => ReactNode;
 }
 
-export function useOnTheWay({ view, accountId, products, entries, holdings, teaware, phone, onOpenTea, say }: {
+export function useOnTheWay({ view, accountId, products, entries, holdings, teaware, phone, order, onOpenTea, say }: {
   /** On the way itself, or Samples, which only borrows the marks. */
   view: 'way' | 'samples' | null; accountId: string | null; products: readonly Product[]; entries: readonly TeaCompassEntry[]; holdings: readonly SampleHolding[] | undefined;
-  teaware: boolean; phone: boolean; onOpenTea: (product: Product) => void; say: (message: string, type: 'success' | 'error' | 'info') => void;
+  teaware: boolean; phone: boolean; order: SupplierOrder; onOpenTea: (product: Product) => void; say: (message: string, type: 'success' | 'error' | 'info') => void;
 }): OnTheWay {
   const on = view === 'way';
   const client = useQueryClient();
@@ -162,7 +163,7 @@ export function useOnTheWay({ view, accountId, products, entries, holdings, teaw
     return product && (product.type === 'Teaware') === teaware ? [{ ...product, ...(teaware ? { quantityUnits: line.quantity } : { stockGrams: line.quantity }), arrivedAt: line.arrived_at } as WayProduct] : [];
   }), [lately.data, shelf, teaware]);
   const shown = step === 'arrived' ? arrivedProducts : step ? coming.filter(product => product.way!.step === step) : coming;
-  const suppliers = useMemo(() => waySuppliers(rows), [rows]);
+  const suppliers = useMemo(() => order.sort(waySuppliers(rows), group => group.label), [rows, order]);
   const supplierOf = useCallback((label: string): WaySupplier | undefined => suppliers.find(group => group.label === label || group.key === label), [suppliers]);
 
   // The cells keep one identity between renders, so what they do is read when tapped.
@@ -271,7 +272,7 @@ export function useOnTheWay({ view, accountId, products, entries, holdings, teaw
   const position = group ? suppliers.indexOf(group) : -1;
   const rail = body && !phone ? <WayRail back="Suppliers" onClose={close} {...(kind === 'seller' ? { onStep: (by: number) => { const next = suppliers[position + by]; if (next) setOpen(`seller:${next.key}`); }, first: position <= 0, last: position === suppliers.length - 1 } : {})}>{body}</WayRail> : null;
 
-  const lines = { cell, mark, head, onOpen: openTea, onSupplier: (label: string) => { const found = supplierOf(label); if (found) setOpen(`seller:${found.key}`); } };
+  const lines = { cell, mark, head, order, onOpen: openTea, onSupplier: (label: string) => { const found = supplierOf(label); if (found) setOpen(`seller:${found.key}`); } };
   const empty = !on || shown.length ? null : tracking.isError
     ? <Button variant="plain" type="button" onClick={() => { void tracking.refetch(); }} className="tap-target text-tea-text">Orders could not be read. Try again</Button>
     : tracking.isPending || (step === 'arrived' && lately.isPending) ? 'Reading the orders' : step === 'arrived' ? 'Nothing has arrived in the last 60 days.' : step ? `Nothing here is ${step === 'next' ? 'waiting to be ordered' : step}.` : 'Nothing is on the way.';

@@ -36,6 +36,14 @@ async function openWay(page: Page, wanted: unknown[] = []) {
   return arrived;
 }
 
+test('the columns run as on Published: type, amount, money, then the rest', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'The phone lists have no column heads of their own.');
+  await openWay(page);
+  const heads = async () => (await page.getByRole('columnheader').filter({ visible: true }).allInnerTexts()).map(text => text.replace(/[^A-Za-z/$ ]/g, '').trim().toUpperCase()).filter(Boolean);
+  const way = await heads();
+  expect(way.slice(0, 7)).toEqual(['PRODUCT', 'TYPE', 'AMOUNT', 'COST', 'COST/G', 'ORDERED', 'STEP']);
+});
+
 test('what is coming stands by supplier, and a step narrows it', async ({ page }) => {
   await openWay(page);
   const steps = page.getByRole('group', { name: 'On the way steps' }).filter({ visible: true });
