@@ -3,7 +3,7 @@
 
 The shop's rows and squares and a tea page's little photos show a photo at a few
 hundred pixels, and the full 1200 px one is about 300 KB. Each photo in
-public/photos/shop-teas/ gets a 480 px copy of the same name in its 480/ folder,
+public/photos/shop-teas/ gets a 640 px copy of the same name in its 640/ folder,
 which src/lib/smallShopPhoto.ts points to. The large photo stays full size.
 
     python3 scripts/shop-photo-small.py          # only the missing ones
@@ -15,7 +15,7 @@ from pathlib import Path
 from PIL import Image
 
 PHOTOS = Path(__file__).resolve().parent.parent / "public/photos/shop-teas"
-SIZE = 480
+SIZE = 640
 
 
 def main() -> None:
