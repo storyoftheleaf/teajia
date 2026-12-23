@@ -578,7 +578,7 @@ function hanColumns(name: string): string[][] {
 const HAN_KIND = /(旧?熟普洱茶|旧?普洱熟茶|普洱茶|旧?熟普洱|旧?熟普|旧?熟茶|生普|生茶|红茶|白茶|黑茶|绿茶|黄茶|普洱)$/;
 
 /** A Chinese name short enough for the row's square: its kind words dropped, or null past three characters. */
-export function shortHan(name?: string | null): string | null {
+function shortHan(name?: string | null): string | null {
   const full = (name ?? '').replace(/[^\u4e00-\u9fff]/g, '');
   const trim = (value: string, ending: RegExp) => {
     const rest = value.replace(ending, '');
