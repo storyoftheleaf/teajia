@@ -20,7 +20,7 @@ Many tea villages single out one old, large tree and call it their tea king tree
 
 ## How a tree gets the title, and loses it {#definition-why}
 
-No shared standard decides which tree is king, and the king need not be the oldest tree. Ages are usually told by villagers or estimated from the tree, so figures for one tree can differ by centuries. The title can also move. On Nannuo mountain, one of the old pu’er mountains of Xishuangbanna, the first tea king tree, held to be about eight hundred years old, died in the 1990s, and another old tree near Banpo village now carries the name. Famous trees draw visitors and buyers, so many are fenced, picked sparingly and cared for.
+No shared standard decides which tree is king, and the king need not be the oldest tree. Ages are usually told by villagers or estimated from the tree, so figures for one tree can differ by centuries. The title can also move. On Nannuo mountain, one of the old pu’er mountains of Xishuangbanna, the first tea king tree, said to be about eight hundred years old, died in the 1990s, and another old tree near Banpo village now carries the name. Famous trees draw visitors and buyers, so many are fenced, picked sparingly and cared for.
 
 ## One tree, very little tea {#harvest}
 
