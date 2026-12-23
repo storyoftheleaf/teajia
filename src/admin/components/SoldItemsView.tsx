@@ -17,7 +17,7 @@ import { Dot, NOTE } from './sendType';
 
 /**
  * The Ledger of Sales: the sold-out archive, the activity log and the stock
- * ledger, each a framed index in the hand of Everything sent, set to a reading
+ * ledger, each a framed index in the hand of the Sales list, set to a reading
  * measure. Which of the three is showing is a step in the address (`sub`); the
  * log's kind and search refine it.
  */

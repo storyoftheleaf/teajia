@@ -462,7 +462,7 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
         {shopAsks.length > 0 && <ul className="m-0 list-none p-0">{shopAsks}</ul>}
         {isOwnerTier && <LedgerCostAsks />}
         {invoicesTable && (
-          <LedgerBlock id="money" label="Invoices" to={`${SENT_PATH}?kind=invoice`}>
+          <LedgerBlock id="money" label="Invoices" to={SENT_PATH}>
             <InvoicesSection table={invoicesTable} inPlace openOnly onLeave={() => {}} />
           </LedgerBlock>
         )}

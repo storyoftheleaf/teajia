@@ -9,7 +9,7 @@ import { MarkPaidButton } from '../../components/shared/MarkPaidButton';
 import type { SendSummary } from '../types';
 
 /**
- * The one thing to do next with an invoice, on its card in Everything sent
+ * The one thing to do next with an invoice, on its card in the Sales list
  * (Adrian picked it from the UX preview, 2026-11-29). A buyer's "I've paid" is confirmed here in two taps (the
  * same question Your Table asks), a quiet invoice gets a reminder, and money
  * seen arriving is marked paid in one tap (`MarkPaidButton`, the same part
@@ -38,6 +38,8 @@ export const SendNextMove: React.FC<{ send: SendSummary }> = ({ send }) => {
     setAsking(null);
     queryClient.invalidateQueries({ queryKey: ['sends'] });
     queryClient.invalidateQueries({ queryKey: ['send-claims', send.id] });
+    for (const key of ['orders', 'invoices-pending-summary', 'invoices-claims-summary']) queryClient.invalidateQueries({ queryKey: [key] });
+    queryClient.invalidateQueries({ queryKey: ['invoice-payments', send.id] });
     // The record open beside it holds the same money: it must stop saying "reported, waiting for you".
     queryClient.invalidateQueries({ queryKey: ['send-record', send.kind, send.id] });
   };

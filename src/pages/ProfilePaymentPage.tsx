@@ -337,7 +337,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
             ) : (
               <span className="flex flex-wrap items-center gap-2">
                 {access.invoice.id && access.invoice.deletable && (
-                  /* The delete itself is Everything sent's, with its one question. */
+                  /* The delete itself is the Sales list's, with its one question. */
                   <Link to={sentInvoicePath(access.invoice.id, 'delete')} className="tap-target inline-flex items-center label-caps text-tea-text-sec hover:text-tea-text" data-testid="pay-sheet-delete">Delete</Link>
                 )}
                 <MarkPaidButton payLink={{ slug, token: shareToken }}

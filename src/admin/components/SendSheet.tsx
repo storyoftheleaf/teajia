@@ -21,7 +21,8 @@ import type { SendSummary } from '../types';
 
 const ACTION = `flex min-h-tap items-center ${CAPS} text-tea-text-sec transition-colors hover:text-tea-gold-lt focus:outline-none focus-visible:text-tea-gold-lt`;
 
-const SendActions: React.FC<{ send: SendSummary; onRemove: () => void }> = ({ send, onRemove }) => {
+/** What can be done with a send, as words: its link copied, sent, opened, the send edited or taken away. */
+export const SendActions: React.FC<{ send: SendSummary; onRemove: () => void; onEdit?: () => void }> = ({ send, onRemove, onEdit }) => {
   const navigate = useNavigate();
   const { showToast } = useToast();
   const [copied, setCopied] = React.useState(false);
@@ -74,9 +75,9 @@ const SendActions: React.FC<{ send: SendSummary; onRemove: () => void }> = ({ se
       showToast(err instanceof Error && err.message ? err.message : 'WhatsApp could not be opened.', 'error');
     }
   };
-  const edit = () => navigate(send.kind === 'invoice'
+  const edit = onEdit ?? (() => navigate(send.kind === 'invoice'
     ? `/admin/activity?tab=orders&edit=${encodeURIComponent(send.id)}`
-    : `/admin/collections/${encodeURIComponent(send.collection_id ?? '')}`);
+    : `/admin/collections/${encodeURIComponent(send.collection_id ?? '')}`));
 
   return (
     <div className="flex flex-wrap items-center gap-x-5">
@@ -95,10 +96,8 @@ export const SendSheet: React.FC<{
   send: SendSummary;
   isCopy: boolean;
   onRemove: () => void;
-  /** The next move on a send that waits (confirm, remind, paid). It sits above the actions. */
-  nextMove?: React.ReactNode;
   className?: string;
-}> = ({ send, isCopy, onRemove, nextMove, className = '' }) => {
+}> = ({ send, isCopy, onRemove, className = '' }) => {
   const words = sendStates(send).filter(state => state.part !== 'pay');
   return (
     <Sheet
@@ -118,7 +117,6 @@ export const SendSheet: React.FC<{
 
       {send.live && (
         <div className="mt-6 border-t border-tea-border pt-2">
-          {nextMove && <div className="pb-1 pt-1">{nextMove}</div>}
           <SendActions send={send} onRemove={onRemove} />
         </div>
       )}

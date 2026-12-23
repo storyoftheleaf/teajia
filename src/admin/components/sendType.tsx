@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * The small type Everything sent shares between its index, its sheet and the
+ * The small type the Sales list shares between its index, its sheet and the
  * record: the shop's spaced capitals, in the two sizes the shop uses them
  * (TeaInventory's filter words, TeaWeighControl's "Weigh").
  */

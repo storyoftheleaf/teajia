@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { canRemove, copiesOf, sendStates, sentList } from './SentView';
-import { reminderText } from '../components/SendNextMove';
+import { canRemove, copiesOf, sendStates } from './sendStates';
+import { reminderText } from './SendNextMove';
 import type { SendSummary } from '../types';
 
 const base: SendSummary = {
@@ -50,24 +50,6 @@ describe('canRemove', () => {
     expect(canRemove({ ...base, payment_reported: true })).toBe(false);
     expect(canRemove({ ...base, status: 'Filled' })).toBe(false);
     expect(canRemove({ ...link, live: false })).toBe(false);
-  });
-});
-
-describe('sentList', () => {
-  const owed = { ...base, id: 'owed' };
-  const paid = { ...base, id: 'paid', payment_status: 'paid' };
-  const reported = { ...base, id: 'reported', payment_reported: true };
-  const gone = { ...base, id: 'gone', live: false };
-  it('puts a buyer who says they paid first, then keeps newest first', () => {
-    expect(sentList([owed, paid, reported, link], { showRemoved: false, owedOnly: false }).map(s => s.id))
-      .toEqual(['reported', 'owed', 'paid', 'pub']);
-  });
-  it('shows only what is still owed when asked', () => {
-    expect(sentList([owed, paid, reported, link, gone], { showRemoved: true, owedOnly: true }).map(s => s.id))
-      .toEqual(['reported', 'owed']);
-  });
-  it('leaves removed sends out unless asked', () => {
-    expect(sentList([gone, owed], { showRemoved: false, owedOnly: false }).map(s => s.id)).toEqual(['owed']);
   });
 });
 

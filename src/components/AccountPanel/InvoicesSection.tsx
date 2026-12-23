@@ -192,7 +192,7 @@ export const InvoicesSectionView: React.FC<InvoicesSectionViewProps> = ({
       </button>
       <button
         type="button"
-        onClick={() => onGo(`${SENT_PATH}?kind=invoice`)}
+        onClick={() => onGo(SENT_PATH)}
         className="flex w-full min-h-tap items-center border-y border-tea-border px-1 text-left font-display text-ui-15 text-tea-text hover:bg-tea-accent-sub transition-colors"
         style={{ WebkitTapHighlightColor: 'transparent' }}
         data-testid="table-invoices-all"

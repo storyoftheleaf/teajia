@@ -25,6 +25,7 @@ import { adminListDemand } from './adminListDemand';
 import { authPagePath } from '../lib/authNavigation';
 import { adminShellNeedsProducts } from './productQueries';
 import { adminAuthReturnTo } from './authNavigation';
+import { salesPathFromSent } from '../lib/sentPaths';
 import { carryQuery } from './carryQuery';
 import { curateV2Target } from './curateV2Address';
 import { useAdminBack } from './hooks/useAdminBack';
@@ -109,7 +110,6 @@ const MagazineView = lazyPreload(() => import('./views/MagazineView').then((m) =
 const ContributorsView = lazyPreload(() => import('./views/ContributorsView').then((m) => ({ default: m.ContributorsView })));
 const CollectionsView = lazyPreload(() => import('./views/CollectionsView').then((m) => ({ default: m.CollectionsView })));
 const CollectionEditView = lazyPreload(() => import('./views/CollectionEditView').then((m) => ({ default: m.CollectionEditView })));
-const SentView = lazyPreload(() => import('./views/SentView'));
 const InboundCollectionView = lazyPreload(() => import('./views/InboundCollectionView').then((m) => ({ default: m.InboundCollectionView })));
 const NetworkLanding = lazyPreload(() => import('./views/NetworkLanding').then((m) => ({ default: m.NetworkLanding })));
 const PartnerListingEdit = lazyPreload(() => import('./views/PartnerListingEdit').then((m) => ({ default: m.PartnerListingEdit })));
@@ -194,7 +194,7 @@ const CompassWithMode: React.FC<{ onBack: () => void }> = ({ onBack }) => {
 const ADMIN_ROOM_PAGES: Array<[string, { preload: () => Promise<unknown> }]> = [
   ['/admin/compass', TeaCompass], ['/admin/stock', InventoryView], ['/admin/stock/words', YourWordsView], ['/admin/capture', DraftsView],
   ['/admin/activity', ActivityView], ['/admin/people', PeopleView], ['/admin/people/', CustomerProfilePage],
-  ['/admin/sent', SentView], ['/admin/events', EventsManager], ['/admin/events/', EventDetail], ['/admin/pour', PourView],
+  ['/admin/events', EventsManager], ['/admin/events/', EventDetail], ['/admin/pour', PourView],
   ['/admin/tasting-events', TastingEventsList], ['/admin/venues', VenueManager], ['/admin/magazine', MagazineView],
   ['/admin/collections', CollectionsView], ['/admin/collections/', CollectionEditView], ['/admin/tasting-notes', CustomerNotesView],
   ['/admin/wisdom', WisdomView], ['/admin/contributors', ContributorsView], ['/admin/account-settings', AccountSettingsView],
@@ -571,7 +571,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
               <Route path="samples" element={<Navigate to={carryQuery("/admin/compass?sampleOrder=manage", location.search)} replace />} />
 
               {/* Operations: staff, admin, owner */}
-              <Route path="sent" element={<ProtectedRoute hasAccess={hasSellBundle} isLoggingIn={!isLoggedIn}><AdminPage><SentView /></AdminPage></ProtectedRoute>} />
+              <Route path="sent" element={<Navigate to={salesPathFromSent(location.search)} replace />} />
               <Route path="activity" element={<ProtectedRoute hasAccess={canOpenActivity} isLoggingIn={!isLoggedIn}><AdminPage>{hasSellBundle ? <ActivityView products={products} canManageInventory={canManageInventory} /> : <StockWholesaleOrders />}</AdminPage></ProtectedRoute>} />
               <Route path="activity-logs" element={<Navigate to={carryQuery("/admin/activity?tab=log", location.search)} replace />} />
               <Route path="people" element={<ProtectedRoute hasAccess={canUsePeople} isLoggingIn={!isLoggedIn}><AdminPage><PeopleView userRole={userRole || 'user'} /></AdminPage></ProtectedRoute>} />
