@@ -1,3 +1,7 @@
+## 2026-12-23: Home opens as one quiet day of tea
+
+Adrian, choosing from three: "You can build number three I like. Obvious links inside of each one though and on the last one I should pause before you continue down." Home's cover and its four rows of doors are now one opening: a still picture at a time coming up out of the dark, dawn to night, with the door's name, its words and its links under it. The night holds for a screen before the page goes on. Parts: `HomeDay`, `usePinnedProgress`; `HomeFourDoors` is gone.
+
 ## 2026-12-04: A tea space is written on its own page
 
 Adrian: "It should look basically how it's gonna look for the public." A space's owner now edits it on its own page, `/tea-houses/space/:id`. The line and the three answers are written where they show and saved on leaving them. Photographs can be dropped onto the page or picked several at once, each opened in the one photo editor (crop, centre, zoom, straighten) and saved at 1600 pixels on the long edge. A bar over the page shows it on Tea spaces or takes it off, and "See it as a guest" shows the plain page. The hosting page shows each space as a small card that opens it. `WayStepPhoto` takes drops everywhere and several photographs with `many`. The owner's answer (`GET /api/me/your-table/:id/page`) now carries the space's name and area.

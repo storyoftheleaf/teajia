@@ -11,9 +11,6 @@ import { teaTableKey, type TeaTableItem } from '../../lib/teaTableContract';
 import { teaHousesOpen } from '../../lib/teaHouses';
 import { useTeaHouseWork } from '../../lib/teaHousesApi';
 import { teaHousePagePath } from '../../lib/teaHousesContract';
-import { homeDoorsLaunchFour } from './homeDoors';
-import EditablePhoto from '../read/EditablePhoto';
-import { useLiveStoryEdit } from '../read/storyEdit';
 
 /**
  * Home's Launch 4 parts (slice K7 of
@@ -33,62 +30,12 @@ export const HOME_LINES_TODAY = [
   { accent: 'Create', rest: ' the spaces to share.', to: '/advise' },
 ] as const;
 
-export { homeDoorsLaunchFour } from './homeDoors';
-
-/** The site's own home photographs, named once: the plates in HomePage and the door pictures below both use them. */
+/** The site's own home photographs, named once: the plates in HomePage and Offerings' ways both use them. */
 export const HOME_PHOTO = {
   bowl: '/home/porcelain-bowl.webp',
   pots: '/home/teapots-sepia.webp',
   pour: '/home/pour-hands.webp',
 } as const;
-
-/** The small picture beside each door, by its word: Adrian's own photographs, one a door (2026-11-29). */
-const DOOR_PICTURE: Record<string, { url: string; x?: number; y?: number } | undefined> = {
-  Discover: { url: '/photos/home/door-discover.webp' },
-  Source: { url: '/photos/home/door-source.webp' },
-  Deepen: { url: '/photos/home/door-deepen.webp' },
-  Create: { url: '/photos/home/door-create.webp' },
-};
-
-/**
- * The four doors as the page's contents (Adrian chose this direction,
- * 2026-11-29): under the opener, one row a door, numbered, each with its few
- * words and a small picture. One column on a phone, two from lg. The number
- * is drawn by a counter, so a door's text stays its word and its words.
- */
-export const HomeFourDoors: React.FC<{ className?: string }> = ({ className = '' }) => {
-  // While Adrian edits the page's photos, a door is a plain row, so a tap on its picture edits it instead of leaving.
-  const editingPhotos = useLiveStoryEdit();
-  return (
-  <nav aria-label="Homepage destinations" data-testid="home-four-doors" className={`grid grid-cols-1 lg:grid-cols-2 lg:gap-x-14 [counter-reset:door] ${className}`}>
-    {homeDoorsLaunchFour().map(door => {
-      const picture = DOOR_PICTURE[door.accent];
-      const Row = editingPhotos ? 'div' : Link;
-      return (
-        <Row
-          key={door.accent}
-          to={door.to}
-          data-glide
-          className="group grid grid-cols-[1.75rem_minmax(0,1fr)_5.25rem] lg:grid-cols-[2.25rem_minmax(0,1fr)_7.5rem] items-center gap-x-3 border-b border-tea-border py-5 lg:py-7 [counter-increment:door] before:content-[counter(door,lower-roman)] before:font-display before:italic before:text-ui-18 before:text-tea-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/40 focus-visible:ring-offset-2 focus-visible:ring-offset-tea-bg"
-        >
-          <span className="min-w-0">
-            <span data-glide="title" className="type-door-title block text-tea-text transition-colors duration-300 group-hover:text-tea-gold">{door.accent}</span>{' '}
-            <span className="type-door-words mt-1 block break-words text-tea-text-sec">{door.words}</span>
-          </span>
-          <span
-            aria-hidden={editingPhotos ? undefined : true}
-            className={`relative aspect-square w-full overflow-hidden bg-tea-surface ${picture ? 'block' : "type-door-mark flex items-center justify-center text-tea-gold"}`}
-          >
-            {picture && (
-              <EditablePhoto slot={`door-${door.accent.toLowerCase()}`} alt={`${door.accent} door`} fill compact placeholderBg="var(--tea-surface)" defaultPhoto={picture} imgClassName="saturate-[.85]" />
-            )}
-          </span>
-        </Row>
-      );
-    })}
-  </nav>
-  );
-};
 
 const STRIP_LINK = 'group block min-w-0 rounded-md border border-tea-border bg-tea-surface p-4 hover:border-tea-gold focus-visible:outline-tea-gold';
 

@@ -1,0 +1,41 @@
+/* Home's opening, one quiet day of tea (HomeDay.tsx). Always dark: the pictures come up out of the page's own night. */
+.home-day {
+  position: relative;
+  /* Four steps between the hours, the screen itself, and the night's pause. */
+  block-size: calc(100vh * (4 * 0.85 + 1 + 1));
+  background: var(--tea-bg); color: var(--tea-text);
+}
+.home-day__stage { position: sticky; inset-block-start: 0; block-size: 100vh; block-size: 100dvh; overflow: hidden; }
+.home-day__picture {
+  /* It fits the room above the words, so a short screen gets a smaller picture, never words over it. */
+  --room: calc(100dvh - var(--home-day-words));
+  position: absolute; inset-block-start: calc(var(--room) * 0.57); inset-inline-start: 50%; inline-size: min(108vw, var(--room) * 1.1); aspect-ratio: 1; transform: translate(-50%, -50%);
+  /* No edge anywhere, and gone by the line where the words begin. */
+  mask-image: radial-gradient(closest-side, black 34%, color-mix(in srgb, black 72%, transparent) 56%, transparent 98%),
+    linear-gradient(black calc(50% + var(--room) * 0.15), transparent calc(50% + var(--room) * 0.44));
+  mask-composite: intersect;
+}
+.home-day__frame { position: absolute; inset: 0; }
+.home-day__frame + .home-day__frame { opacity: 0; }
+.home-day__words {
+  position: absolute; inset-inline: var(--space-6); inset-block-start: calc(100% - var(--home-day-words));
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.home-day nav .home-day__words { opacity: 0; }
+.home-day__han { margin-block-end: var(--space-3); font-family: var(--font-brush); font-size: var(--fs-ui-28); line-height: 1; color: var(--tea-gold); }
+.home-day__say { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-ui-26); line-height: 1.24; max-inline-size: 23ch; text-wrap: balance; }
+.home-day__title { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-ui-40); line-height: 1.1; }
+.home-day__title a { transition: color 300ms ease; }
+.home-day__title a:hover { color: var(--tea-gold-lt); }
+.home-day__line { margin-block-start: var(--space-2); font-family: var(--font-body); font-size: var(--fs-ui-16); line-height: 1.55; color: var(--tea-text-sec); max-inline-size: 25em; text-wrap: balance; }
+.home-day__links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); margin-block-start: var(--space-6); }
+
+@media (min-width: 1024px) {
+  .home-day__picture { inset-inline-start: calc(50% + var(--teajia-sidebar-w) / 2); inline-size: min(62vw, var(--room) * 1.22); }
+  .home-day__words { inset-inline: var(--teajia-sidebar-w) 0; }
+  .home-day__say { font-size: var(--fs-ui-34); max-inline-size: 40ch; }
+  .home-day__title { font-size: var(--fs-ui-48); }
+}
+
+/* While the owner changes a picture it sits whole above the words, so its buttons show and can be reached. */
+.home-day__picture[data-editing] { inset-block-start: calc(var(--room) * 0.5); inline-size: min(100vw, var(--room) * 0.96); mask-image: none; }

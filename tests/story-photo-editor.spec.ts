@@ -36,13 +36,13 @@ test('a story photograph is framed in the shared photo editor', async ({ page },
       drafts.push(JSON.parse(request.postData()!).content);
       return route.fulfill({ json: { ok: true } });
     }
-    if (path.startsWith('/api/story-content/')) return route.fulfill({ json: { photos: { table: OLD } } });
+    if (path.startsWith('/api/story-content/')) return route.fulfill({ json: { photos: { 'day-dawn': OLD } } });
     if (path.startsWith('/api/products/public') || path.startsWith('/api/rates')) return route.fulfill({ json: [] });
     return route.fulfill({ json: {} });
   });
 
   await page.goto('/');
-  const frame = page.locator('[data-frame-slot="table"]');
+  const frame = page.locator('[data-frame-slot="day-dawn"]');
   const picture = frame.locator('img');
   // Placed with the old tools, it still shows where it was put.
   await expect(picture).toHaveAttribute('src', SEED);
@@ -50,7 +50,7 @@ test('a story photograph is framed in the shared photo editor', async ({ page },
   expect(await picture.evaluate(img => (img as HTMLElement).style.transform)).toBe('scale(1.4)');
 
   await page.getByTitle('Owner editing').click();
-  const edit = page.getByRole('region', { name: 'Teajia', exact: true }).getByTestId('story-photo-edit');
+  const edit = page.locator('.home-day__frame').first().getByTestId('story-photo-edit');
   await expect(edit).toBeVisible();
   // The old tools are gone from the frame.
   await expect(page.locator('[data-focal-dot]')).toHaveCount(0);
@@ -70,7 +70,7 @@ test('a story photograph is framed in the shared photo editor', async ({ page },
   // untouched picture and the editor's settings kept beside it.
   await expect(picture).toHaveAttribute('src', '/api/media/story/framed-1.jpg');
   await expect.poll(() => drafts.length, { timeout: 5_000 }).toBeGreaterThan(0);
-  const saved = drafts.at(-1).photos.table;
+  const saved = drafts.at(-1).photos['day-dawn'];
   expect(saved).toMatchObject({ url: '/api/media/story/framed-1.jpg', crop: { scale: 1, x: 0.5, y: 0.5 }, original: SEED });
   expect(saved.frame.rotation).toBe(3);
   expect(uploads).toBe(1);
