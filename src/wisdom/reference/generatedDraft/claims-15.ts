@@ -626,6 +626,114 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
+    "claimId": "red:old-method",
+    "pageId": "red",
+    "sectionKey": "old-method",
+    "label": "What old-method means on a red tea",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "process_in_name": [
+        "method",
+        "gufa"
+      ]
+    },
+    "terms": [
+      {
+        "original": "古法",
+        "pinyin": "gǔ fǎ",
+        "gloss": "old method"
+      },
+      {
+        "original": "晒红",
+        "pinyin": "shài hóng",
+        "gloss": "sun-dried red"
+      }
+    ],
+    "rev": null,
+    "scope": "",
+    "text": "Old-method, gu fa in Chinese, is what a seller writes on a tea made in what they hold to be the older way, with more hand work and fewer newer machine steps. The word is used on pu’er as well as red tea, and no agreed definition says which steps it takes. On a Yunnan red it usually points to the last drying being done in the sun instead of in a hot drier, the finish also sold as shai hong. It matters because that finish changes the cup. The word alone does not tell you how a particular tea was made.",
+    "sourceIds": [],
+    "reviewState": "draft",
+    "pendingText": "Old-method, gu fa in Chinese, is what a seller writes on a tea made in what they hold to be the older way, with more hand work and fewer newer machine steps. The word is used on pu’er as well as red tea, and no agreed definition says which steps it takes. On a Yunnan red it usually points to the last drying being done in the sun instead of in a hot drier, the finish also sold as shai hong. It matters because that finish changes the cup. The word alone does not tell you how a particular tea was made.",
+    "previousRevisions": [],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "red:old-method-line",
+    "pageId": "red",
+    "sectionKey": "old-method-line",
+    "label": "Old-method in one line",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "process_in_name": [
+        "method",
+        "gufa"
+      ]
+    },
+    "terms": [
+      {
+        "original": "古法",
+        "pinyin": "gǔ fǎ",
+        "gloss": "old method"
+      },
+      {
+        "original": "晒红",
+        "pinyin": "shài hóng",
+        "gloss": "sun-dried red"
+      }
+    ],
+    "rev": null,
+    "scope": "",
+    "text": "Old-method, gu fa, says a tea was made the older way; on a Yunnan red it usually points to drying in the sun.",
+    "sourceIds": [],
+    "reviewState": "draft",
+    "pendingText": "Old-method, gu fa, says a tea was made the older way; on a Yunnan red it usually points to drying in the sun.",
+    "previousRevisions": [],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "red:old-method-why",
+    "pageId": "red",
+    "sectionKey": "old-method-why",
+    "label": "What sun drying changes",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "process_in_name": [
+        "method",
+        "gufa"
+      ]
+    },
+    "terms": [
+      {
+        "original": "古法",
+        "pinyin": "gǔ fǎ",
+        "gloss": "old method"
+      },
+      {
+        "original": "晒红",
+        "pinyin": "shài hóng",
+        "gloss": "sun-dried red"
+      }
+    ],
+    "rev": null,
+    "scope": "",
+    "text": "The clearest difference is heat. Red tea dried in a hot drier has its leaf enzymes stopped quickly, its last grassy smells driven off and its aroma lifted. Sun drying comes after the same withering, rolling and oxidising, but it is far slower and cooler. The trade holds that this leaves the leaf less fixed, so the tea goes on changing in storage, and that its aroma is quieter than that of oven-dried red, sometimes with a sour edge while young. It also waits on the weather, because it needs sun. Which other steps were done by hand is something only the maker can say.",
+    "sourceIds": [],
+    "reviewState": "draft",
+    "pendingText": "The clearest difference is heat. Red tea dried in a hot drier has its leaf enzymes stopped quickly, its last grassy smells driven off and its aroma lifted. Sun drying comes after the same withering, rolling and oxidising, but it is far slower and cooler. The trade holds that this leaves the leaf less fixed, so the tea goes on changing in storage, and that its aroma is quieter than that of oven-dried red, sometimes with a sour edge while young. It also waits on the weather, because it needs sun. Which other steps were done by hand is something only the maker can say.",
+    "previousRevisions": [],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "red:whole-and-broken",
     "pageId": "red",
     "sectionKey": "whole-and-broken",
@@ -852,120 +960,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-FC7A270106D6F64BE874A1FA",
           "EVIDENCE-3390025E05FABA35E65109A2"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "san-he-liu-bao:three-cranes",
-    "pageId": "san-he-liu-bao",
-    "sectionKey": "three-cranes",
-    "label": "The three cranes",
-    "axis": "named_tea_history",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "named_tea": "san-he-liu-bao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Wuzhou Tea Factory and the Three Cranes mark.",
-    "text": "San He means “Three Cranes.” Wuzhou Tea Factory traces the birds on its trademark to Hegang Tower beside the factory. The works opened for the export trade in 1953. The factory registered the Three Cranes mark in October 1991, nearly four decades later.",
-    "sourceIds": [
-      "mofcom-three-cranes"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Wuzhou Tea Factory and the Three Cranes mark.",
-        "text": "San He means “Three Cranes.” Wuzhou Tea Factory traces the birds on its trademark to Hegang Tower beside the factory. The works opened for the export trade in 1953. The factory registered the Three Cranes mark in October 1991, nearly four decades later.",
-        "approvedAt": "2026-11-23",
-        "reason": "Verified the retained source and reviewed the scope for the named-tea listing.",
-        "evidenceIds": [
-          "EVIDENCE-AEDB9F86CC043681D5AA7735",
-          "EVIDENCE-5A42B40D3004267C273C17CB",
-          "EVIDENCE-D7706B13A0199430490E0D3A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shai-hong:ageing",
-    "pageId": "shai-hong",
-    "sectionKey": "ageing",
-    "label": "Keeping Shai Hong",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "type": "Red",
-      "name_any": [
-        "shai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Red tea from Yunnan sold as Shai Hong",
-    "text": "Because it never sees high heat, Shai Hong is made with keeping in mind. Makers say it goes on changing in storage, while oven-dried Yunnan red is usually drunk in its first few years.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Red tea from Yunnan sold as Shai Hong",
-        "text": "Because it never sees high heat, Shai Hong is made with keeping in mind. Makers say it goes on changing in storage, while oven-dried Yunnan red is usually drunk in its first few years.",
-        "approvedAt": "2026-11-30",
-        "reason": "Opus judge for Adrian, 2026-11-30: name words for the held teas, three sources each in tea-name-words/research.md",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shai-hong:definition",
-    "pageId": "shai-hong",
-    "sectionKey": "definition",
-    "label": "What Shai Hong is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "type": "Red",
-      "name_any": [
-        "shai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "晒红",
-        "pinyin": "shài hóng",
-        "gloss": "sun-dried red"
-      }
-    ],
-    "rev": 1,
-    "scope": "Red tea from Yunnan sold as Shai Hong",
-    "text": "Shai Hong, sun-dried red, is red tea from Yunnan’s large-leaf trees whose last drying is done in the sun instead of in a hot drier. Shai means to dry in the sun. The name says how the tea was finished, not where in Yunnan it grew or how old the trees were.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Red tea from Yunnan sold as Shai Hong",
-        "text": "Shai Hong, sun-dried red, is red tea from Yunnan’s large-leaf trees whose last drying is done in the sun instead of in a hot drier. Shai means to dry in the sun. The name says how the tea was finished, not where in Yunnan it grew or how old the trees were.",
-        "approvedAt": "2026-11-30",
-        "reason": "Opus judge for Adrian, 2026-11-30: name words for the held teas, three sources each in tea-name-words/research.md",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

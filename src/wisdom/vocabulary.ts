@@ -43,6 +43,7 @@ export const TEA_PROCESSES: readonly TeaProcess[] = [
   { id: 'tea-heads', name: 'Tea heads', altNames: ['Tea head', 'Lao cha tou', 'Laochatou', '老茶头', '老茶頭', '茶头', '茶頭'], pageId: 'tea-heads' },
   { id: 'wet-piling', name: 'Wet piling', altNames: ['Wet piled', 'Wo dui', 'Wodui', '渥堆'], pageId: 'shou', sectionKey: 'wet-piling' },
   { id: 'bamboo-tube', name: 'Bamboo tube', altNames: ['Zhu tong', 'Zhutong', '竹筒'], pageId: 'bamboo-tube' },
+  { id: 'old-method', name: 'Old-Method', altNames: ['Gu fa', 'Gufa', '古法'], pageId: 'red', sectionKey: 'old-method' },
 ];
 
 /** Categories that are not tea but share the same records. */

@@ -670,6 +670,21 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": []
       },
       {
+        "key": "old-method-line",
+        "label": "Old-method in one line",
+        "sourceIds": []
+      },
+      {
+        "key": "old-method",
+        "label": "What old-method means on a red tea",
+        "sourceIds": []
+      },
+      {
+        "key": "old-method-why",
+        "label": "What sun drying changes",
+        "sourceIds": []
+      },
+      {
         "key": "ageing",
         "label": "Keeping red tea",
         "sourceIds": []
@@ -864,113 +879,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2017-11-p49"
         ]
-      }
-    ]
-  },
-  {
-    "id": "sheng",
-    "slug": "sheng",
-    "kind": "tea_type",
-    "label": "Sheng Pu’er",
-    "visibility": "public",
-    "nativeName": "生普洱",
-    "parentId": "puer",
-    "sourceIds": [
-      "global-tea-hut-2017-05-p17",
-      "global-tea-hut-2021-07-p27",
-      "marshaln-young-puer-2013",
-      "teaguardian-raw-cooked-puer"
-    ],
-    "sections": [
-      {
-        "key": "identity",
-        "label": "What sheng means",
-        "sourceIds": [
-          "teaguardian-raw-cooked-puer"
-        ]
-      },
-      {
-        "key": "processing",
-        "label": "From maocha to finished tea",
-        "sourceIds": [
-          "teaguardian-raw-cooked-puer"
-        ]
-      },
-      {
-        "key": "aging",
-        "label": "Change through storage",
-        "sourceIds": [
-          "marshaln-young-puer-2013"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "How raw pu’er is made",
-        "sourceIds": []
-      },
-      {
-        "key": "pressing",
-        "label": "Pressing",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How the trade grew",
-        "sourceIds": []
-      },
-      {
-        "key": "history-modern",
-        "label": "Collectors and mountains",
-        "sourceIds": []
-      },
-      {
-        "key": "storage",
-        "label": "Storage",
-        "sourceIds": []
-      },
-      {
-        "key": "age-young",
-        "label": "Young raw pu’er",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Raw pu’er with age",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing-tcm",
-        "label": "Cold when young, warm when old",
-        "sourceIds": [
-          "global-tea-hut-2017-05-p17"
-        ]
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing raw pu’er",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing-pressed",
-        "label": "Breaking a pressed cake",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions-mind",
-        "label": "Three mouths",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p27"
-        ]
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in aged raw pu’er",
-        "sourceIds": []
       }
     ]
   }

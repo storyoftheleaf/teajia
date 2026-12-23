@@ -19483,6 +19483,96 @@
       "current_rev": null,
       "revisions": [],
       "withdrawn": null
+    },
+    {
+      "claim_id": "red:old-method-line",
+      "basis": "trade_knowledge",
+      "axis": "process",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Red",
+        "process_in_name": [
+          "method",
+          "gufa"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "古法",
+          "pinyin": "gǔ fǎ",
+          "gloss": "old method"
+        },
+        {
+          "original": "晒红",
+          "pinyin": "shài hóng",
+          "gloss": "sun-dried red"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "red:old-method",
+      "basis": "trade_knowledge",
+      "axis": "process",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Red",
+        "process_in_name": [
+          "method",
+          "gufa"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "古法",
+          "pinyin": "gǔ fǎ",
+          "gloss": "old method"
+        },
+        {
+          "original": "晒红",
+          "pinyin": "shài hóng",
+          "gloss": "sun-dried red"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "red:old-method-why",
+      "basis": "trade_knowledge",
+      "axis": "process",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Red",
+        "process_in_name": [
+          "method",
+          "gufa"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "古法",
+          "pinyin": "gǔ fǎ",
+          "gloss": "old method"
+        },
+        {
+          "original": "晒红",
+          "pinyin": "shài hóng",
+          "gloss": "sun-dried red"
+        }
+      ],
+      "status": "draft",
+      "current_rev": null,
+      "revisions": [],
+      "withdrawn": null
     }
   ]
 }
