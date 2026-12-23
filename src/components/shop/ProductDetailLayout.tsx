@@ -25,6 +25,8 @@ import { useTeaFamily } from './useTeaFamily';
 import { TeaPhotographRow } from './TeaFamilyStrips';
 import { teaTableOpen } from '../../lib/teaTable';
 import { useIsWide } from '../../hooks/useIsWide';
+import { teaLiquor } from '../../lookPreview/teaLiquor';
+import { useNewLook } from '../../lookPreview/look';
 
 interface ProductPageContextValue {
   shopHref: string;
@@ -109,6 +111,8 @@ export function ProductDetailLayout({
     },
     onSettled: () => queryClient.invalidateQueries({ queryKey: ['family', 'my-tea', item.id] }),
   });
+  const newLook = useNewLook();
+  const liquor = newLook ? teaLiquor(gallery.allImages) : null;
   const hasShopPhotos = gallery.allImages.length > 0;
   const hasMemberPhotos = photos.row.length > 0;
   // Only a tea's square gallery carries the family in its thumbnail strip.
@@ -200,7 +204,8 @@ export function ProductDetailLayout({
       </div>}
       {underNav}
 
-      <article className="tea-product-page mx-auto w-full max-w-screen-xl" data-sold-out={soldOut || undefined}>
+      <article className="tea-product-page mx-auto w-full max-w-screen-xl" data-sold-out={soldOut || undefined} data-liquor={liquor?.colour}>
+        {liquor && <div className="liquor-ground" aria-hidden="true" />}
         {/* Folio (Adrian, 2026-12-16): on a laptop the photos fill the left half and
             the plate the right; on a phone the plate comes first and the photos
             under it, where tapping a small one shows it in the large place and the row stays put. */}
@@ -209,7 +214,8 @@ export function ProductDetailLayout({
             <AlcoveIdentityHeader {...identity} variant="plate" pinyin={pinyin} line={wide ? teaLine('tea-plate__line plate-ink-body') : undefined} />
           </div>
           <div className="tea-product-photos">
-            <AlcoveGallery key={`gallery-${item.id}`} {...gallery} layout="page" onExpandImage={setExpandedImage}
+            <AlcoveGallery key={`gallery-${item.id}-${liquor ? 'cup' : ''}`} {...gallery}
+              allImages={liquor ? [liquor.photo, ...gallery.allImages.filter(url => url !== liquor.photo)] : gallery.allImages} cutout={liquor} layout="page" onExpandImage={setExpandedImage}
               trailing={joinStrip ? memberRow(true) : undefined}
               addPhoto={hasShopPhotos ? addPhoto : undefined}
               thumbsInto={folioStrip ? stripPhotos : undefined} />

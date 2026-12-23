@@ -234,6 +234,7 @@ import PhotographsPage from './pages/PhotographsPage';
 // with the page a round trip behind it. On a phone that is long enough for the
 // smoke test to find 38 characters of text where it expects 50.
 import HomePage from './pages/home/HomePage';
+import { LookBar } from './lookPreview/LookBar';
 import Footer from './components/shared/Footer';
 import { ErrorBoundary } from './admin/components/ErrorBoundary';
 // Draws nothing when its part fails (fallback={null}); the admin one above reloads the page.
@@ -995,6 +996,7 @@ const AppContent = () => {
         </Suspense>
       ) : (
       <>
+      <LookBar />
       <main id="main-content" className={`${isFocusedShareRoute || isImmersiveRead || isTeaSpaceBandRoute ? 'px-0 pb-0' : `${isCollectionLink ? 'px-0' : isProductPage || isPeopleRoute ? 'main-pad-desk' : 'main-pad'} ${isProductPage ? 'pb-0' : 'pb-nav-gap-lg'} lg:pb-8`} pt-0 lg:pt-0 min-h-screen w-full flex-1 transition-opacity duration-300`}>
           <AnimatePresence mode="wait">
           {viewState === 'BROWSE' && (
