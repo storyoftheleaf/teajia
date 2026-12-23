@@ -1,9 +1,10 @@
 import { WhatThereIs, tableDoors } from '../components/teaTable/WhatThereIs';
+import { PageBack } from '../components/shared/PageBack';
+import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { api, hasToken } from '../lib/api';
-import { Icons } from '../components/Icons';
 import { useAppStore } from '../lib/store';
 
 function formatDate(iso: string): string {
@@ -161,17 +162,11 @@ export default function SampleHistoryPage() {
   if (!authed) return null;
 
   return (
-    <div className="max-w-2xl mx-auto px-4 sm:px-6 pt-8 pb-nav-gap-lg animate-[fadeIn_0.5s_ease-out]">
-      <button
-        onClick={() => navigate(-1)}
-        className="flex min-h-tap items-center gap-2 text-tea-text-sec hover:text-tea-text transition-colors mb-6"
-      >
-        <Icons.Back className="w-4 h-4" />
-        <span className="text-ui-12 uppercase tracking-[0.15em]">Back</span>
-      </button>
+    <div className="max-w-2xl mx-auto px-4 sm:px-6 pt-6 pb-nav-gap-lg animate-[fadeIn_0.5s_ease-out]">
+      <PageBack className="mb-4" />
 
       <header className="mb-8 max-w-xl">
-        <h1 className="font-display text-ui-16 text-tea-text mb-2">Your samples</h1>
+        <h1 className={`${TYPOGRAPHY_CLASSES.h1} text-tea-text mb-2`}>Your samples</h1>
         <p className="text-ui-16 text-tea-text-sec">
           Follow each sample from request to arrival, then continue into its tasting record.
         </p>

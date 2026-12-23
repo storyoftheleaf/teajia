@@ -147,7 +147,7 @@ export const ContentLinksEditor: React.FC<ContentLinksEditorProps> = ({ products
         <div className="flex items-center justify-between px-5 py-4 border-b border-tea-border shrink-0">
           <div className="flex items-center gap-2">
             <Link2 className="w-4 h-4 text-tea-gold" />
-            <h2 className="font-serif text-base text-tea-text">Content Links</h2>
+            <h2 className="font-serif text-base text-tea-text">Content links</h2>
           </div>
           <button onClick={onClose} className="text-tea-text-sec hover:text-tea-text transition-colors p-1 rounded" aria-label="Close">
             <X className="w-4 h-4" />

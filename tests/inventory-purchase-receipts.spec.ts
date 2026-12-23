@@ -101,7 +101,7 @@ test('Purchases retries a partial arrival against the same Stock holding before 
   await expect(arrival).toBeDisabled();
   await expect(receive).toBeDisabled();
   expect(received).toBe(40);
-  await page.getByRole('button', { name: 'Retry Receive', exact: true }).click();
+  await page.getByRole('button', { name: 'Retry receive', exact: true }).click();
   await expect(quantities).toContainText('Arrived 40 g');
   await expect(quantities).toContainText('Coming 60 g');
   await expect(line).toContainText('Shelf stock: 40 g');

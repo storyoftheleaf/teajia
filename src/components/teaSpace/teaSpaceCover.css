@@ -30,6 +30,13 @@
   text-transform: uppercase;
   color: var(--tsb-gold);
 }
+/* Over a photograph the plain gold sinks into the picture, so it is the lighter
+   gold with the ground's own shadow behind it. */
+.tsb-cover-words > .tsb-kicker,
+.tsb-action-head > .tsb-kicker {
+  color: var(--tsb-gold-lt);
+  text-shadow: 0 0 2px rgb(var(--tj-read-bg-rgb) / 0.9), 0 0 14px rgb(var(--tj-read-bg-rgb) / 0.85);
+}
 .tsb-title {
   font-family: var(--font-display);
   font-weight: 500;

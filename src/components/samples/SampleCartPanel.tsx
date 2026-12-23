@@ -49,7 +49,7 @@ function buildPrintContent(items: ReturnType<typeof useSampleCartStore.getState>
     grouped.get(vendor)!.push(item);
   }
 
-  let html = `<html><head><title>Sample List</title><style>
+  let html = `<html><head><title>Sample list</title><style>
     body { font-family: Georgia, serif; padding: 40px; color: #222; max-width: 600px; }
     h1 { font-size: 22px; margin-bottom: 24px; }
     h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.1em; color: #777; margin: 20px 0 8px; border-bottom: 1px solid #eee; padding-bottom: 4px; }
@@ -57,7 +57,7 @@ function buildPrintContent(items: ReturnType<typeof useSampleCartStore.getState>
     .grams { color: #888; font-size: 12px; }
     .total { margin-top: 24px; font-size: 12px; color: #999; border-top: 1px solid #eee; padding-top: 12px; }
   </style></head><body>`;
-  html += `<h1>Sample List</h1>`;
+  html += `<h1>Sample list</h1>`;
   for (const [vendor, vendorItems] of grouped) {
     html += `<h2>${vendor}</h2><ul>`;
     for (const item of vendorItems) {
@@ -273,7 +273,7 @@ export const SampleCartPanel: React.FC<SampleCartPanelProps> = ({ onClose, onCap
             {(onCaptureTea || onBrowseLibrary) && (
               <div className="mt-5 flex flex-wrap justify-center gap-2">
                 {onCaptureTea && <button type="button" onClick={onCaptureTea} className="tap-target min-h-tap rounded-md bg-tea-accent-sub px-4 text-ui-12 text-tea-gold">Capture tea</button>}
-                {onBrowseLibrary && <button type="button" onClick={onBrowseLibrary} className="tap-target min-h-tap rounded-md px-4 text-ui-12 text-tea-text-sec hover:bg-tea-accent-sub hover:text-tea-text">Browse Library</button>}
+                {onBrowseLibrary && <button type="button" onClick={onBrowseLibrary} className="tap-target min-h-tap rounded-md px-4 text-ui-12 text-tea-text-sec hover:bg-tea-accent-sub hover:text-tea-text">Browse library</button>}
               </div>
             )}
           </div>

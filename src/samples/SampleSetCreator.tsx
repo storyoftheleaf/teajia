@@ -331,7 +331,7 @@ function QuickAddSheet({ setId, sourceName, sourceId, onClose }: QuickAddSheetPr
             className="tap-target min-h-tap w-full rounded-md bg-tea-accent-sub text-tea-gold flex items-center justify-center gap-1.5 text-ui-12 font-semibold disabled:opacity-30 disabled:cursor-default"
           >
             <Plus size={14} />
-            Add Sample
+            Add sample
           </button>
         </div>
       </motion.div>
@@ -1049,7 +1049,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
             onClick={() => { navigate('/admin/compass?tab=buying'); setLedgerPromptName(null); }}
             className="pill pill-active text-ui-12 shrink-0"
           >
-            Open Ledger
+            Open ledger
           </button>
           <button onClick={() => setLedgerPromptName(null)} className="tap-target text-tea-text-sec hover:text-tea-text" aria-label="Dismiss">
             <X size={14} />
@@ -1181,7 +1181,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
               onClick={() => { navigate('/admin/compass?tab=buying'); setLedgerPromptName(null); }}
               className="pill pill-active text-ui-12 shrink-0"
             >
-              Open Ledger
+              Open ledger
             </button>
             <button onClick={() => setLedgerPromptName(null)} className="tap-target text-tea-text-sec hover:text-tea-text" aria-label="Dismiss">
               <X size={14} />

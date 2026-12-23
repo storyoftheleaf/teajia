@@ -121,7 +121,8 @@ function SitsArchive({ scope }: { scope: MemberSitScope }) {
   return (
     <section className="my-6 border-y border-tea-border py-4" aria-labelledby="member-sits-title">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="member-sits-title" className="h2">{tablesOpen ? 'Tables' : 'Private tables'}</h2>
+        {/* The page is already titled Your tables, so the word stands here only over a list. */}
+        <h2 id="member-sits-title" className={tablesOpen && entries.length === 0 ? 'sr-only' : 'h2'}>{tablesOpen ? 'Tables' : 'Private tables'}</h2>
         {tablesOpen ? <HostTableDoor /> : <StartSit scope={scope} />}
         {hosting?.record_only && <HostRecordDownload />}
       </div>

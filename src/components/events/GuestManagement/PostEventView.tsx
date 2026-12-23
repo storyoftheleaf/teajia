@@ -101,7 +101,7 @@ const PostEventView: React.FC<PostEventViewProps> = ({
               <>
                 {/* Recap header */}
                 <div className="mb-6">
-                  <p className="text-ui-10 uppercase tracking-[0.3em] text-tea-gold mb-2">Session Recap</p>
+                  <p className="text-ui-10 uppercase tracking-[0.3em] text-tea-gold mb-2">Session recap</p>
                   {tastingNotesCount > 0 && (
                     <p className="text-xs text-tea-text-sec">
                       {tastingNotesCount} tasting {tastingNotesCount === 1 ? 'note' : 'notes'} collected from this session.

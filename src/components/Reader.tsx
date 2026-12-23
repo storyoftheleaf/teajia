@@ -758,12 +758,12 @@ export const Reader: React.FC<ReaderProps> = ({ story, onBack, onNavigate, isSav
           className="reader-keyboard-hint z-panel-modal"
         >
           <div className="reader-keyboard-hint-card">
-            <div className="label-caps text-tea-text-dim mb-4">Keyboard Shortcuts</div>
+            <div className="label-caps text-tea-text-dim mb-4">Keyboard shortcuts</div>
             {[
               { key: '→ / Space', label: 'Next page' },
               { key: '←', label: 'Previous page' },
               { key: 'Esc', label: 'Close reader' },
-              { key: 'B', label: 'Bookmark' },
+              { key: 'B', label: 'Keep' },
               { key: 'T', label: 'Chapters / Sidebar' },
             ].map(({ key, label }) => (
               <div key={key} className="reader-keyboard-hint-row">
@@ -826,10 +826,10 @@ export const Reader: React.FC<ReaderProps> = ({ story, onBack, onNavigate, isSav
           </button>
           <button
             onClick={onToggleSave}
-            className={`p-2 rounded-full hover:bg-tea-surface/40 transition-colors ${isSaved ? 'text-tea-gold' : ''}`}
-            aria-label="Bookmark"
+            className={`tap-target justify-center p-2 rounded-full hover:bg-tea-surface/40 transition-colors ${isSaved ? 'text-tea-gold' : 'text-tea-text-sec'}`}
+            aria-label={isSaved ? 'Kept' : 'Keep'}
           >
-            <Icons.Bookmark className="w-5 h-5 text-tea-text-dim" />
+            <Icons.Heart filled={isSaved} className="w-5 h-5" />
           </button>
           {chapters.length > 0 && (
             <button

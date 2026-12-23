@@ -1,4 +1,5 @@
 import { useEffect, useId, useState } from 'react';
+import { stampMoment } from '../../lib/serverStamp';
 import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';
 import { RecordVoice } from '../shared/RecordVoice';
 import { RecordingAudio } from '../curate/RecordingAudio';
@@ -88,7 +89,7 @@ export function TeaRecordFields({ entry, onChange, section = 'all', flat = false
     {show('provenance') && entry.audioClips.length > 0 && <Group className="border-t border-tea-border pt-3">
       <Heading className={`${T.label} ${flat ? 'mb-2' : 'min-h-tap cursor-pointer'}`}>Voice recordings ({entry.audioClips.length})</Heading>
       <div className="space-y-3">{entry.audioClips.map((clip, index) => <div key={`${clip.timestamp}:${index}`} className="space-y-2 min-w-0">
-        <p className="text-ui-11 text-tea-text-dim">{new Date(clip.timestamp).toLocaleString()}</p>
+        <p className="text-ui-11 text-tea-text-dim">{stampMoment(clip.timestamp)}</p>
         <RecordingAudio controls preload="none" src={clip.url} className="w-full max-w-full" aria-label={`Voice recording ${index + 1}`} />
         {clip.transcript && <p className="text-ui-12 text-tea-text-sec whitespace-pre-wrap">{clip.transcript}</p>}
       </div>)}</div>

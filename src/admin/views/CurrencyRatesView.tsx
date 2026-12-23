@@ -87,7 +87,7 @@ export const CurrencyRatesView: React.FC = () => {
                 onClick={() => setAdding(true)}
                 className="btn-primary"
               >
-                Add Currency
+                Add currency
               </button>
             ) : (
               <AddRateForm
@@ -320,7 +320,7 @@ const AddRateForm: React.FC<AddRateFormProps> = ({ onCancel, onSaved }) => {
           disabled={!canSubmit || busy}
           className="btn-primary"
         >
-          {busy ? 'Adding' : 'Add Currency'}
+          {busy ? 'Adding' : 'Add currency'}
         </button>
       </div>
       {error && (

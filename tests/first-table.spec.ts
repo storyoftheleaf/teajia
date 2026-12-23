@@ -143,7 +143,7 @@ for (const size of SIZES) {
             await start.fill(`${day}T12:00`);
           }
           const saved = page.waitForResponse(r => /\/api\/.*events/.test(r.url()) && ['PUT', 'PATCH', 'POST'].includes(r.request().method()));
-          await page.getByRole('button', { name: 'Update Event' }).click();
+          await page.getByRole('button', { name: 'Update event' }).click();
           expect((await saved).ok(), 'saving the session').toBe(true);
         };
 

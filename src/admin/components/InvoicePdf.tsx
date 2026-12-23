@@ -12,6 +12,7 @@
  * app's parchment and bronze, because it has to survive a monochrome printer.
  */
 import React from 'react';
+import { stampDay } from '../../lib/serverStamp';
 import { Page, Text, View, Document, StyleSheet, Font } from '@react-pdf/renderer';
 import { InvoiceDisplayItem, ExchangeRate, Currency } from '../types';
 import { isoCurrencyCode, rateToUsd } from '../../lib/currency';
@@ -170,12 +171,12 @@ export const InvoicePdfDocument: React.FC<InvoicePdfProps> = ({
           <View style={styles.invoiceDetails}>
             <Text style={{fontWeight: 'bold'}}>INVOICE</Text>
             <Text>{invoiceNumber}</Text>
-            <Text>{new Date().toLocaleDateString()}</Text>
+            <Text>{stampDay(new Date())}</Text>
           </View>
         </View>
 
         <View style={styles.section}>
-          <Text style={{color: '#666', fontSize: 8, textTransform: 'uppercase', marginBottom: 4}}>Bill To</Text>
+          <Text style={{color: '#666', fontSize: 8, textTransform: 'uppercase', marginBottom: 4}}>Bill to</Text>
           <Text style={{fontSize: 12}}>{customerName}</Text>
         </View>
 

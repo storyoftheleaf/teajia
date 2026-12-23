@@ -1028,7 +1028,7 @@ export const TastingSession: React.FC<TastingSessionProps> = ({
                   className="text-ui-10 uppercase tracking-[0.18em] text-tea-text-dim mb-2"
                   style={{ fontFamily: 'var(--font-display)' }}
                 >
-                  Product Description
+                  Product description
                 </div>
                 <textarea
                   value={descriptionDraft}
@@ -1053,7 +1053,7 @@ export const TastingSession: React.FC<TastingSessionProps> = ({
                   ) : (
                     <>
                       <Check size={14} />
-                      Save Description
+                      Save description
                     </>
                   )}
                 </button>
@@ -1068,7 +1068,7 @@ export const TastingSession: React.FC<TastingSessionProps> = ({
                   className="btn-primary btn-primary-lg w-full flex hover:opacity-90 active:scale-[0.98]"
                 >
                   <ShoppingCart size={16} />
-                  Create Purchase Order
+                  Create purchase order
                 </button>
               )}
               {onOrderTea && (
@@ -1077,7 +1077,7 @@ export const TastingSession: React.FC<TastingSessionProps> = ({
                   className="btn-primary btn-primary-lg w-full flex hover:opacity-90 active:scale-[0.98]"
                 >
                   <ShoppingCart size={16} />
-                  Order This Tea
+                  Order this tea
                 </button>
               )}
               {(!adminMode || onCreatePO || onWriteDescription) && (

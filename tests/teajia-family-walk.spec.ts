@@ -277,7 +277,7 @@ test('the Teajia family, walked end to end on a phone', async ({ page, browser }
       await page.getByLabel('Email').fill(strangerEmail);
       await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
       await page.screenshot({ path: shot(1, 'join-three-fields'), fullPage: true });
-      await page.getByRole('button', { name: 'Create Account' }).click();
+      await page.getByRole('button', { name: 'Create account' }).click();
       await expect(page.getByLabel('Verification code')).toBeVisible();
       await expect.poll(() => code).toMatch(/^\d{6}$/);
       await page.getByLabel('Verification code').fill(code);

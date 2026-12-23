@@ -55,7 +55,7 @@ export class ErrorBoundary extends React.Component<Props, State> {
               onClick={() => { void recoverAndReload(); }}
               className="btn-primary btn-primary-lg"
             >
-              Reload Application
+              Reload application
             </button>
           </div>
         </div>

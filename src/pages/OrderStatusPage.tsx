@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
+import { PageBack } from '../components/shared/PageBack';
 import { buildPublicProductHref } from '../lib/publicProductNavigation';
 import type { AgreedOrderItem } from '../lib/orderTrackingDomain';
 import { sameCurrency } from '../lib/currency';
 import { Link, useParams, useNavigate, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, Search } from 'lucide-react';
+import { Search } from 'lucide-react';
 import { api, hasToken } from '../lib/api';
 import { authPagePath } from '../lib/authNavigation';
 import { buildOrderMessage } from '../lib/whatsapp';
@@ -182,14 +183,7 @@ const OrderStatusPage: React.FC = () => {
   return (
     <div className="max-w-3xl mx-auto px-4 md:px-6 pt-6 pb-3 pb-nav-gap space-y-6">
       {/* Back */}
-      <button
-        onClick={() => navigate(-1)}
-        className="tap-target inline-flex items-center gap-1.5 text-tea-text-sec hover:text-tea-text transition-colors"
-        aria-label="Back"
-      >
-        <ArrowLeft size={14} />
-        <span className="text-ui-12">Back</span>
-      </button>
+      <PageBack fallback="/shop" />
 
       {/* Header */}
       <div>

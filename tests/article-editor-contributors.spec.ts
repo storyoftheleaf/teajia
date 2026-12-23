@@ -20,7 +20,7 @@ test('article editor selects account contributors while preserving the current l
   });
   await page.goto('/admin/magazine');
   await page.getByRole('button', { name: /Legacy Article/ }).click();
-  const mobileMetadata = page.getByText('Article Metadata', { exact: true });
+  const mobileMetadata = page.getByText('Article metadata', { exact: true });
   if (await page.evaluate(() => matchMedia('(max-width: 1023px)').matches)) await mobileMetadata.click();
   const author = page.locator('select[aria-label="Author"]:visible');
   await expect(author).toHaveValue('legacy-writer');

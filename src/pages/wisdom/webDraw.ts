@@ -1,11 +1,9 @@
 /**
- * Drawing the Wisdom web (Adrian, 2026-12-23: the plate on every page, the rings to walk,
- * the whole web glowing at the top of the map). Three drawings into an <svg>:
+ * Drawing the Wisdom web (Adrian, 2026-12-23: the plate on every page, the whole web as
+ * the map; 10:47 he took the rings out, "only two"). Two drawings into an <svg>:
  *
- *  - `drawNight`: every page, tea and shared note at once as a wide band, lit around
- *    where you are; a walk glides the view.
- *  - `drawRings`: one thing in the middle, its close ties on the first ring and theirs
- *    on the second; the thing tapped glides into the middle.
+ *  - `drawNight`: every page, tea and shared note at once, lit around where you are;
+ *    a tap glides the view to the thing tapped.
  *  - `drawNamed`: places, kinds, grades, named teas and notes in columns, every tie
  *    drawn by its name; tapping a name lights its ties and says them in words.
  *
@@ -19,6 +17,9 @@ import { brushName, noteCounts, teasUnder, type NodeKind, type TieKind, type Web
 const HIT_ROW = 22;
 const NS = 'http://www.w3.org/2000/svg';
 const FONT = "Lora, Georgia, serif";
+/** The faces the whole web's names are set in (wisdomWeb.css), so they measure true. */
+const SANS = "'Plus Jakarta Sans', system-ui, sans-serif";
+const DISPLAY = "'Cormorant Garamond', Georgia, serif";
 
 type Attrs = Record<string, string | number>;
 function el<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Attrs, parent?: Element | null, text?: string): SVGElementTagNameMap[K] {
@@ -31,10 +32,10 @@ function el<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Attrs, parent?:
 function clear(node: Element) { while (node.firstChild) node.removeChild(node.firstChild); }
 
 let measure: CanvasRenderingContext2D | null = null;
-function tw(text: string, size: number): number {
+function tw(text: string, size: number, font = FONT): number {
   if (!measure) measure = document.createElement('canvas').getContext('2d');
   if (!measure) return text.length * size * 0.5;
-  measure.font = `${size}px ${FONT}`;
+  measure.font = `${size}px ${font}`;
   return measure.measureText(text).width;
 }
 function fit(text: string, size: number, maxW: number): string {
@@ -77,7 +78,7 @@ interface Group { cap: string; kind: TieKind; ids: string[]; more?: number }
 
 const byLabel = (web: Web) => (a: string, b: string) => web.N.get(a)!.label.localeCompare(web.N.get(b)!.label);
 
-export function groupsFor(web: Web, id: string, opts: { allTeas?: boolean; maxTeas?: number; maxNotes?: number } = {}): Group[] {
+export function groupsFor(web: Web, id: string, opts: { allTeas?: boolean; maxTeas?: number } = {}): Group[] {
   const node = web.N.get(id);
   if (!node) return [];
   const groups: Group[] = [];
@@ -103,7 +104,7 @@ export function groupsFor(web: Web, id: string, opts: { allTeas?: boolean; maxTe
   else if (node.kind !== 'note') {
     const counts = noteCounts(web, id);
     notes = [...counts.keys()].filter(word => web.N.has(`n:${word}`))
-      .sort((a, b) => counts.get(b)! - counts.get(a)! || a.localeCompare(b)).slice(0, opts.maxNotes ?? 6).map(word => `n:${word}`);
+      .sort((a, b) => counts.get(b)! - counts.get(a)! || a.localeCompare(b)).slice(0, 6).map(word => `n:${word}`);
   }
   push('tastes of', 'tastes', notes);
   let teas: string[] = [];
@@ -176,8 +177,8 @@ const lastBox = new WeakMap<SVGSVGElement, number[]>();
 const SPAN = 2000;
 
 /**
- * The whole web as a wide band, lit around `at` and its trail (Adrian picked it as the
- * top of the map, 2026-12-23). Teas are their photographs, types their dry leaf, places
+ * The whole web, lit around `at` and its trail (Adrian picked it as the map,
+ * 2026-12-23). Teas are their photographs, types their dry leaf, places
  * their characters; the families sit behind as large faint characters. A tap goes to `onTap`.
  */
 export function drawNight(svg: SVGSVGElement, web: Web, at: string, trail: string[], size: { width: number; height: number }, onTap: (id: string) => void) {
@@ -218,18 +219,30 @@ export function drawNight(svg: SVGSVGElement, web: Web, at: string, trail: strin
   }
   const gN = el('g', {}, svg);
   let patterns = 0;
-  for (const id of L.ids) {
+  /** Names already written, so a crowded tea's name gives way instead of overlapping. */
+  const taken: Array<[number, number, number, number]> = [];
+  const free = (x: number, y: number, text: string, size: number, font: string, spacing = 0) => {
+    const half = (tw(text, size, font) + text.length * size * spacing) / 2;
+    const box: [number, number, number, number] = [x - half, y - size, x + half, y + size * 0.25];
+    if (taken.some(t => box[0] < t[2] && box[2] > t[0] && box[1] < t[3] && box[3] > t[1])) return false;
+    taken.push(box); return true;
+  };
+  const first = (id: string) => (id === at ? 0 : web.N.get(id)!.kind === 'tea' ? 2 : 1);
+  const drawn = new Map<string, SVGGElement>();
+  for (const id of [...L.ids].sort((a, b) => first(a) - first(b))) {
     const node = web.N.get(id)!;
     const p = P(id);
     const here = id === at; const close = near.has(id);
-    const g = el('g', { class: `night-node k-${node.kind}${close ? ' near' : ''}${here ? ' here' : ''}`, transform: `translate(${p.x} ${p.y})` }, gN);
+    const g = el('g', { class: `night-node k-${node.kind}${close ? ' near' : ''}${here ? ' here' : ''}`, transform: `translate(${p.x} ${p.y})` });
+    drawn.set(id, g);
     if (node.kind === 'place') {
       const brush = brushName(node);
       const fs = (node.parent ? 22 : 34) * Math.max(1, k * 0.8);
       if (here) el('circle', { r: fs * 1.3, class: 'night-halo' }, g);
       if (brush) el('text', { y: fs * 0.35, 'font-size': fs, class: 'night-brush' }, g, brush);
       else el('circle', { r: 3 * k, class: 'night-dot' }, g);
-      if (close || here) el('text', { y: fs * 0.35 + 14 * k, class: 'night-sub' }, g, node.short);
+      if (close && free(p.x, p.y + fs * 0.35 + 14 * k, node.short, 10 * k, SANS, 0.06)) el('text', { y: fs * 0.35 + 14 * k, class: 'night-sub' }, g, node.short);
+      else if (close) el('title', {}, g, node.short);
     } else if (node.kind === 'note') {
       el('circle', { r: 2.5 * k, class: 'night-dot' }, g);
       if (close) el('text', { x: 6 * k, y: 3 * k, class: 'night-note' }, g, node.label);
@@ -241,7 +254,10 @@ export function drawNight(svg: SVGSVGElement, web: Web, at: string, trail: strin
         fill = photoFill(defs, `night-p${patterns += 1}`, node.photo);
       }
       el('circle', { r, class: 'night-disc', ...(fill ? { fill } : {}) }, g);
-      if (here || node.kind === 'family' || (close && node.kind !== 'tea')) el('text', { y: r + 14 * k, class: 'night-label' }, g, node.short);
+      const family = node.kind === 'family';
+      const named = family || close;
+      if (named && free(p.x, p.y + r + 14 * k, node.short, (family ? 16 : 11) * k, family ? DISPLAY : SANS)) el('text', { y: r + 14 * k, class: 'night-label' }, g, node.short);
+      else if (named) el('title', {}, g, node.short);
     }
     if (node.kind === 'tea' && !close) continue;
     g.setAttribute('tabindex', close || node.kind !== 'tea' ? '0' : '-1');
@@ -250,6 +266,8 @@ export function drawNight(svg: SVGSVGElement, web: Web, at: string, trail: strin
     g.addEventListener('click', () => onTap(id));
     g.addEventListener('keydown', event => { if ((event as KeyboardEvent).key === 'Enter') onTap(id); });
   }
+  // Names are claimed in order of importance, but the web is painted in its own order.
+  for (const id of L.ids) gN.appendChild(drawn.get(id)!);
   glide(svg, box);
 }
 
@@ -273,11 +291,6 @@ function glide(svg: SVGSVGElement, to: number[]) {
   requestAnimationFrame(step);
 }
 
-// ─── The rings: one thing in the middle, its ties around it ─────────────────
-
-/** Where each thing last stood in the rings, so the one tapped glides to the middle. */
-const lastSpot = new WeakMap<SVGSVGElement, Map<string, { x: number; y: number }>>();
-
 /** The whole of a disc's bounding box, in the pattern's own units. */
 const WHOLE = { width: 1, ['height']: 1 } as const;
 
@@ -287,127 +300,6 @@ function photoFill(defs: SVGDefsElement, id: string, href: string): string {
   el('image', { href, ...WHOLE, preserveAspectRatio: 'xMidYMid slice' }, pattern);
   return `url(#${id})`;
 }
-
-/** A long name split near its middle word break, so a phone ring keeps its labels apart. */
-function twoLines(label: string, max: number): string[] {
-  if (label.length <= max || !label.includes(' ')) return [label];
-  const words = label.split(' ');
-  let best = 1; let gap = Infinity;
-  for (let i = 1; i < words.length; i += 1) {
-    const diff = Math.abs(words.slice(0, i).join(' ').length - words.slice(i).join(' ').length);
-    if (diff < gap) { gap = diff; best = i; }
-  }
-  return [words.slice(0, best).join(' '), words.slice(best).join(' ')];
-}
-
-/**
- * One thing in the middle of rings like an old tree's, its close ties on the first ring
- * and theirs on the second (Adrian, 2026-12-23). A tap walks: the tapped thing glides
- * into the middle, its threads draw in gold and the rest settle around it.
- */
-export function drawRings(svg: SVGSVGElement, web: Web, at: string, width: number, onTap: (id: string) => void) {
-  const before = lastSpot.get(svg) ?? new Map<string, { x: number; y: number }>();
-  clear(svg);
-  const node = web.N.get(at);
-  if (!node) return;
-  const phone = width < 640;
-  const S = phone ? 0.82 : 1;
-  const R1 = (phone ? 168 : 200); const R2 = 330;
-  const first: Array<{ id: string; cap: string }> = [];
-  for (const group of groupsFor(web, at, { maxTeas: 6, maxNotes: 3 })) for (const id of group.ids.slice(0, 7)) first.push({ id, cap: group.cap });
-  const ring1 = first.slice(0, phone ? 8 : 16);
-  const seen = new Set([at, ...ring1.map(item => item.id)]);
-  const ring2 = ring1.map(({ id }) => {
-    const kids: string[] = [];
-    if (phone) return kids;
-    for (const group of groupsFor(web, id, { maxTeas: 3, maxNotes: 0 })) for (const other of group.ids) {
-      if (kids.length < 3 && !seen.has(other) && web.N.get(other)?.kind !== 'note') { kids.push(other); seen.add(other); }
-    }
-    return kids;
-  });
-  const V = phone ? R1 + 78 : R2 + 170;
-  const VH = phone ? V : V * 0.86;
-  svg.setAttribute('viewBox', `${-V} ${-VH} ${V * 2} ${VH * 2}`);
-  svg.setAttribute('height', String(Math.round((width * VH) / V)));
-  const defs = el('defs', {}, svg);
-  let patterns = 0;
-  const fillOf = (id: string) => {
-    const photo = web.N.get(id)?.photo;
-    if (!photo) return '';
-    return photoFill(defs, `ring-p${patterns += 1}`, photo);
-  };
-  const gR = el('g', { 'aria-hidden': 'true' }, svg);
-  for (let i = 0; i < 26; i += 1) {
-    const rr = (40 + i * 15) * S;
-    const points = Array.from({ length: 49 }, (_, j) => { const a = (j / 48) * Math.PI * 2; const d = rr + Math.sin(a * 3 + i) * 2 * S + Math.sin(a * 7 + i * 2) * 1.2 * S; return `${(Math.cos(a) * d).toFixed(1)},${(Math.sin(a) * d).toFixed(1)}`; }).join(' ');
-    el('polygon', { class: `ring-line${i % 5 === 0 ? ' is-dark' : ''}`, points }, gR);
-  }
-  const gT = el('g', {}, svg);
-  const gN = el('g', {}, svg);
-  const spots = new Map<string, { x: number; y: number }>([[at, { x: 0, y: 0 }]]);
-  let order = 0;
-  const place = (id: string, r: number, x: number, y: number, label: string, cap: string, side: number, ring: number) => {
-    const other = web.N.get(id)!;
-    const radius = other.kind === 'note' ? r * 0.45 : r;
-    const from = before.get(id) ?? { x: 0, y: 0 };
-    spots.set(id, { x, y });
-    const g = el('g', { class: `ring-node k-${other.kind}`, tabindex: 0, role: 'link', 'aria-label': other.label }, gN);
-    g.style.transform = `translate(${from.x}px, ${from.y}px) scale(0.3)`;
-    g.style.opacity = '0';
-    g.style.transitionDelay = `${(ring === 1 ? 120 : 380) + (order += 1) * 28}ms`;
-    g.dataset.to = `translate(${x}px, ${y}px) scale(1)`;
-    const fill = other.kind === 'note' ? '' : fillOf(id);
-    el('circle', { r: radius, class: 'ring-disc', ...(fill ? { fill } : {}) }, g);
-    const brush = brushName(other).slice(0, 2);
-    if (!fill && other.kind !== 'note') el('text', { y: radius * 0.28, 'font-size': radius * 0.8, class: 'ring-brush' }, g, brush || other.short.slice(0, 1));
-    const anchor = side < 0 ? 'end' : side > 0 ? 'start' : 'middle';
-    const lx = side ? side * (radius + 8) : 0; const ly = side ? 4 : radius + 16;
-    if (cap) el('text', { x: lx, y: side ? ly - 13 : -radius - 8, 'text-anchor': anchor, class: 'ring-cap' }, g, cap);
-    if (label) {
-      const text = el('text', { x: lx, y: ly, 'text-anchor': anchor, class: 'ring-label' }, g);
-      twoLines(label, phone ? 11 : 99).forEach((line, n) => el('tspan', { x: lx, dy: n ? '1.1em' : 0 }, text, line));
-    }
-    const walk = () => { g.classList.add('is-tapped'); onTap(id); };
-    g.addEventListener('click', walk);
-    g.addEventListener('keydown', event => { if ((event as KeyboardEvent).key === 'Enter') walk(); });
-  };
-  const step = (2 * Math.PI) / Math.max(ring1.length, 1);
-  const sideOf = (a: number) => (Math.abs(Math.cos(a)) < 0.3 ? 0 : Math.cos(a) > 0 ? 1 : -1);
-  ring1.forEach(({ id, cap }, i) => {
-    const a = -Math.PI / 2 + i * step;
-    const x = Math.cos(a) * R1; const y = Math.sin(a) * R1;
-    const tie = el('path', { class: 'ring-tie is-first', pathLength: 1, d: `M0 0Q${Math.cos(a - 0.25) * R1 * 0.55} ${Math.sin(a - 0.25) * R1 * 0.55} ${x} ${y}` }, gT);
-    tie.style.animationDelay = `${200 + i * 40}ms`;
-    const firstOfGroup = i === 0 || ring1[i - 1].cap !== cap;
-    place(id, (web.N.get(id)!.kind === 'tea' ? 22 : 26) * S, x, y, web.N.get(id)!.short, firstOfGroup && !phone ? cap : '', phone ? 0 : sideOf(a), 1);
-    ring2[i].forEach((other, j) => {
-      const b = a + (j - (ring2[i].length - 1) / 2) * (step / 3.2);
-      const x2 = Math.cos(b) * R2; const y2 = Math.sin(b) * R2;
-      const line = el('path', { class: 'ring-tie', pathLength: 1, d: `M${x} ${y}L${x2} ${y2}` }, gT);
-      line.style.animationDelay = `${500 + i * 40}ms`;
-      place(other, 14 * S, x2, y2, phone ? '' : web.N.get(other)!.short, '', sideOf(b), 2);
-    });
-  });
-  const centre = el('g', { class: 'ring-centre' }, svg);
-  const from = before.get(at);
-  centre.style.transform = from ? `translate(${from.x}px, ${from.y}px) scale(0.35)` : 'scale(0.8)';
-  centre.style.opacity = from ? '1' : '0';
-  centre.dataset.to = 'translate(0px, 0px) scale(1)';
-  const CR = 72 * S;
-  const fill = fillOf(at);
-  el('circle', { r: CR, class: 'ring-disc is-centre', ...(fill ? { fill } : {}) }, centre);
-  if (!fill) {
-    const brush = brushName(node);
-    el('text', { y: 16 * S, 'font-size': ([...brush].length > 2 ? 34 : 50) * S, class: 'ring-brush is-centre' }, centre, brush || node.short.slice(0, 1));
-  }
-  el('circle', { r: CR + 7, class: 'ring-shine', pathLength: 1 }, centre);
-  lastSpot.set(svg, spots);
-  // Two frames later everything moves to where it belongs, so the change is seen.
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    svg.querySelectorAll<SVGGElement>('[data-to]').forEach(g => { g.style.transform = g.dataset.to!; g.style.opacity = '1'; });
-  }));
-}
-
 
 // ─── Named ties: every tie by its name, in columns ─────────────────────────
 

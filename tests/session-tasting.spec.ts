@@ -70,7 +70,7 @@ test('the session editor saves "this is a tasting", and it survives a reload', a
   const choice = page.getByLabel('This is a tasting. Guests can write about each tea as it is poured.');
   await expect(choice).not.toBeChecked();
   await choice.check();
-  await page.getByRole('button', { name: 'Update Event' }).click();
+  await page.getByRole('button', { name: 'Update event' }).click();
   await expect.poll(() => writes.at(-1)?.is_tasting).toBe(true);
   expect(writes.at(-1)?.event_format).toBe('private_tasting');
 
@@ -78,7 +78,7 @@ test('the session editor saves "this is a tasting", and it survives a reload', a
   await page.getByRole('button', { name: 'Edit', exact: true }).click();
   await expect(page.getByLabel('This is a tasting. Guests can write about each tea as it is poured.')).toBeChecked();
   await page.getByLabel('This is a tasting. Guests can write about each tea as it is poured.').uncheck();
-  await page.getByRole('button', { name: 'Update Event' }).click();
+  await page.getByRole('button', { name: 'Update event' }).click();
   await expect.poll(() => writes.at(-1)?.is_tasting).toBe(false);
 });
 

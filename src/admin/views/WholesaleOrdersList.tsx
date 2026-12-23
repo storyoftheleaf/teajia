@@ -149,7 +149,7 @@ export const WholesaleOrdersList: React.FC<WholesaleOrdersListProps> = ({ embedd
     <div className={outerClass}>
       <div className="max-w-[640px]">
         <header className="flex flex-wrap items-baseline gap-x-4 pb-2 pt-6">
-          <h1 className="font-display text-ui-26 font-normal tracking-[0.02em] text-tea-text">Wholesale</h1>
+          <h1 className="h2">Wholesale</h1>
           {subtitle && <p className={`${NOTE} text-ui-13`}>{subtitle}</p>}
         </header>
 

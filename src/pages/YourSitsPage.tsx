@@ -1,14 +1,13 @@
 import { WhatThereIs, tableDoors } from '../components/teaTable/WhatThereIs';
+import { PageBack } from '../components/shared/PageBack';
 import { Link, Navigate, useLocation } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowLeft } from 'lucide-react';
 import { api, hasToken } from '../lib/api';
 import { authPagePath } from '../lib/authNavigation';
 import { useAppStore } from '../lib/store';
 import { MY_SEATS_KEY, pastSeatPath } from '../lib/mySeatsTypes';
 import { fetchMySeats } from '../lib/mySeatsApi';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
-import { useAdminBack } from '../admin/hooks/useAdminBack';
 import { LoadFailed } from '../components/shared/LoadFailed';
 import { MemberSitsJourney } from '../components/account/MemberSitsJourney';
 import { KeptSetupsArchive } from '../components/account/KeptSetupsArchive';
@@ -64,7 +63,6 @@ function monthYear(iso: string): string {
  * /account/samples and the journal at /account/journal. No marks, no counts.
  */
 export default function YourSitsPage() {
-  const back = useAdminBack('/account');
   const { pathname, search } = useLocation();
   const signedIn = hasToken();
   const seats = useQuery({ queryKey: MY_SEATS_KEY, queryFn: fetchMySeats, enabled: signedIn, staleTime: 60_000, retry: false });
@@ -92,9 +90,7 @@ export default function YourSitsPage() {
   return (
     <div className="page-bleed min-h-screen bg-tea-bg">
       <div className="max-w-3xl mx-auto px-4 md:px-6 pt-6 pb-nav-gap">
-        <button type="button" onClick={back} className="btn-quiet tap-target" aria-label="Back">
-          <ArrowLeft size={14} /> Back
-        </button>
+        <PageBack />
         <h1 className={`${TYPOGRAPHY_CLASSES.h1} mt-4`}>Your tables</h1>
 
         {seats.isError && <LoadFailed className="mt-6" sentence="We could not open your tables just now." onRetry={() => void seats.refetch()} />}

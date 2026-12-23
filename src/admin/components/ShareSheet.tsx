@@ -105,7 +105,7 @@ export const ShareSheet: React.FC<ShareSheetProps> = ({ isOpen, onClose, event }
             >
               <X size={16} />
             </button>
-            <h2 className="text-sm font-serif text-tea-text tracking-wide">Share Event</h2>
+            <h2 className="text-sm font-serif text-tea-text tracking-wide">Share event</h2>
             <div className="w-4" />
           </div>
 
@@ -135,7 +135,7 @@ export const ShareSheet: React.FC<ShareSheetProps> = ({ isOpen, onClose, event }
                   }`}
                 >
                   {copiedLabel === 'Message' ? <Check size={11} /> : <Copy size={11} />}
-                  Copy Message
+                  Copy message
                 </button>
 
                 <a
@@ -179,7 +179,7 @@ export const ShareSheet: React.FC<ShareSheetProps> = ({ isOpen, onClose, event }
                   }`}
                 >
                   {copiedLabel === 'Link' ? <Check size={11} /> : <Link2 size={11} />}
-                  Copy Link
+                  Copy link
                 </button>
 
                 <button

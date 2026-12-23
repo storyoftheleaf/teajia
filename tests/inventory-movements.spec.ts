@@ -334,7 +334,7 @@ test('stock adjustment opens as a compact task with the note line and the latest
   // One note line; the reference only for what came in; the latest few changes beside, the whole ledger behind All history.
   await expect(dialog.getByLabel('Movement note')).toBeVisible();
   await expect(dialog.getByLabel('Movement reference')).toHaveCount(0);
-  await expect(dialog.getByRole('heading', { name: 'Stock History' })).toHaveCount(0);
+  await expect(dialog.getByRole('heading', { name: 'Stock history' })).toHaveCount(0);
   await chooseMovement(page, 'Receive');
   await expect(dialog.getByLabel('Movement reference')).toBeVisible();
 });

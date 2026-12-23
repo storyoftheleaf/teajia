@@ -1,4 +1,5 @@
 import React, { useState, useMemo } from 'react';
+import { stampMoment } from '../../lib/serverStamp';
 import { Archive, RotateCcw, BookOpen, Calendar, Filter, Search, X, Mic, Pencil, Share2 } from 'lucide-react';
 import { WhatThereIs, tableDoors } from '../teaTable/WhatThereIs';
 import { TastingCardModal } from './TastingCard';
@@ -25,9 +26,10 @@ import { JournalShareLine, JournalShareSheet, canShareFromJournal, useTastingSha
 import { useTeaTableMine } from '../../lib/teaTableApi';
 import { teaTableOpen } from '../../lib/teaTable';
 import { Button } from '../shared/Button';
+import { TYPOGRAPHY_CLASSES } from '../../designTokens';
+import { PageBack } from '../shared/PageBack';
 
 interface TastingJournalProps {
-  onBack: () => void;
   onOrderTea?: (productId: string) => void;
   initialProductId?: string | null;
   initialEntryId?: string | null;
@@ -49,7 +51,7 @@ export function journalEntriesForDeepLink(
   return entries;
 }
 
-export const TastingJournal: React.FC<TastingJournalProps> = ({ onBack, onOrderTea, initialProductId, initialEntryId, initialRecordId }) => {
+export const TastingJournal: React.FC<TastingJournalProps> = ({ onOrderTea, initialProductId, initialEntryId, initialRecordId }) => {
   const { tastingJournal, updateTasting } = useAppStore();
   const navigate = useNavigate();
   const isPlatformPrivileged = usePlatformPrivilege();
@@ -271,22 +273,19 @@ export const TastingJournal: React.FC<TastingJournalProps> = ({ onBack, onOrderT
         />
       )}
     </AnimatePresence>
-    <div className="flex flex-col h-full surface-warm">
-      {/* Header */}
-      <header className="px-4 pt-4 pb-3 border-b border-tea-border">
-        <div className="flex items-center gap-2.5 mb-1">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="text-tea-gold shrink-0">
-            <path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2zm20 0h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/>
-          </svg>
-          <h2 className="font-serif text-base font-normal text-tea-text flex-1">Tasting Journal</h2>
-          {tastingJournal.some(e => !e.archived) && <span className="text-ui-10 text-tea-text-dim tabular-nums">
+    <div className="mx-auto flex w-full max-w-3xl flex-col">
+      <header className="px-4 pt-6 pb-4 md:px-6">
+        <PageBack />
+        <div className="mt-4 flex items-baseline gap-3">
+          <h1 className={`${TYPOGRAPHY_CLASSES.h1} flex-1`}>Tasting journal</h1>
+          {tastingJournal.some(e => !e.archived) && <span className="text-ui-12 text-tea-text-sec tabular-nums">
             {tastingJournal.filter(e => !e.archived).length} {tastingJournal.filter(e => !e.archived).length === 1 ? 'tea' : 'teas'}
           </span>}
         </div>
       </header>
 
       {tastingJournal.length > 0 && (
-        <div className="px-4 pt-3 space-y-2">
+        <div className="px-4 pt-3 space-y-2 md:px-6">
           {/* Search bar */}
           <div className="relative">
             <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-tea-text-dim pointer-events-none" />
@@ -332,7 +331,7 @@ export const TastingJournal: React.FC<TastingJournalProps> = ({ onBack, onOrderT
         </div>
       )}
 
-      <div className="flex-1 overflow-auto px-4 py-3 space-y-2">
+      <div className="flex-1 overflow-auto px-4 md:px-6 py-3 space-y-2">
         {/* Stats row */}
         {stats && (
           <div className="text-ui-11 text-tea-text-dim tabular-nums mb-1 px-0.5 font-feature-settings-tnum">
@@ -616,7 +615,7 @@ export const TastingJournal: React.FC<TastingJournalProps> = ({ onBack, onOrderT
                                           onClick={() => setTastingEditor({ entryId: entry.id, record: t })}
                                           className="inline-flex h-11 w-11 shrink-0 items-center justify-center text-tea-text-sec hover:text-tea-text"
                                           title="Edit tasting"
-                                          aria-label={`Edit tasting from ${new Date(t.createdAt).toLocaleString()}`}
+                                          aria-label={`Edit tasting from ${stampMoment(t.createdAt)}`}
                                         >
                                           <Pencil size={16} aria-hidden="true" />
                                         </button>

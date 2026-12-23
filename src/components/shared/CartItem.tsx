@@ -7,6 +7,7 @@ import { useShopPrice } from '../shop/shopPrice';
 import { lineKeyOf, normalizeCartPackGrams } from '../../lib/store';
 import { buildPublicProductHref, DEFAULT_PUBLIC_STORE_SLUG } from '../../lib/publicProductNavigation';
 import { formatPersonalTeaMoney } from '../../lib/personalTeaMoney';
+import { tileFill } from './tileFill';
 
 interface CartItemProps {
   item: PublicCartItemType;
@@ -107,38 +108,40 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
 
   return (
     <article className="flex flex-col gap-3" aria-label={item.name}>
-      {photo && (
-        <Link to={productPath} onClick={onNavigate} tabIndex={-1} aria-hidden="true" className="block">
-          <img
-            src={photo}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            onError={() => setPhotoFailed(true)}
-            className="block w-full h-[150px] object-cover bg-tea-elevated"
-          />
-        </Link>
-      )}
-
-      <div className="flex flex-col gap-1">
-        <div className="flex items-baseline justify-between gap-3">
-          <h3 className="min-w-0">
-            <Link
-              to={productPath}
-              onClick={onNavigate}
-              className="font-display text-ui-26 leading-[1.1] text-tea-text hover:text-tea-gold-lt transition-colors"
-            >
-              {item.name}
-            </Link>
-          </h3>
-          <span className="num text-ui-20 leading-none text-tea-text shrink-0">{displayPrice(item.totalPrice)}</span>
+      {/* The photo sits small beside the name, so the whole order reads at a glance (Adrian, 2026-12-23). */}
+      <div className="flex items-center gap-3.5">
+        {photo && (
+          <Link to={productPath} onClick={onNavigate} tabIndex={-1} aria-hidden="true" className="block shrink-0">
+            <img
+              src={photo}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              onError={() => setPhotoFailed(true)}
+              className="block h-[72px] w-[72px] object-cover bg-tea-elevated"
+            />
+          </Link>
+        )}
+        <div className="flex min-w-0 flex-1 flex-col gap-1">
+          <div className="flex items-baseline justify-between gap-3">
+            <h3 className="min-w-0">
+              <Link
+                to={productPath}
+                onClick={onNavigate}
+                className="font-display text-ui-26 leading-[1.1] text-tea-text hover:text-tea-gold-lt transition-colors"
+              >
+                {item.name}
+              </Link>
+            </h3>
+            <span className="num text-ui-20 leading-none text-tea-text shrink-0">{displayPrice(item.totalPrice)}</span>
+          </div>
+          <p className="font-body text-ui-13 text-tea-text-sec">
+            {meta && <span>{meta}</span>}
+            {meta && isTea && <span aria-hidden="true">{' · '}</span>}
+            {isTea && <span className="num whitespace-nowrap">{fixedPack ? `${packGrams} g pack` : `${perGramExact(effectivePerGram)} per gram`}</span>}
+          </p>
+          {priceChanged && <p role="status" className="font-body text-ui-13 text-tea-text">The price changed since you added this.</p>}
         </div>
-        <p className="flex items-baseline gap-1.5 font-body text-ui-13 text-tea-text-sec">
-          {meta && <span>{meta}</span>}
-          {meta && isTea && <span aria-hidden="true">·</span>}
-          {isTea && <span className="num">{fixedPack ? `${packGrams} g pack` : `${perGramExact(effectivePerGram)} per gram`}</span>}
-        </p>
-        {priceChanged && <p role="status" className="font-body text-ui-13 text-tea-text">The price changed since you added this.</p>}
       </div>
 
       {isTea && !fixedPack && (
@@ -156,11 +159,7 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
                 onClick={() => { setShowOther(false); setGrams(q.grams); }}
                 aria-pressed={on}
                 aria-label={`${q.whole ? 'Whole piece, ' : ''}${q.grams}g pack, ${displayPrice(q.totalUsd)}`}
-                className={`flex flex-col items-center gap-0.5 min-h-[48px] px-1 py-2 transition-colors ${
-                  on
-                    ? 'bg-tea-elevated text-tea-text shadow-[inset_0_-2px_0_rgb(var(--tea-gold-rgb))]'
-                    : 'bg-tea-surface text-tea-text-sec hover:text-tea-text'
-                }`}
+                className={`flex flex-col items-center gap-0.5 min-h-[48px] px-1 py-2 transition-colors ${tileFill(on)}`}
               >
                 <span className="num text-ui-13 leading-none">{q.whole ? `Whole ${q.grams}g` : `${q.grams}g`}</span>
                 <span className="num text-ui-12 leading-none text-tea-text-sec">{tilePrice(q.totalUsd)}</span>
@@ -172,11 +171,7 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
             onClick={() => { setCustomGrams(String(packGrams)); setShowOther(v => !v); }}
             aria-expanded={otherIsLive}
             aria-label="A different weight"
-            className={`flex flex-col items-center justify-center gap-0.5 min-h-[48px] px-1 py-2 transition-colors ${
-              otherIsLive
-                ? 'bg-tea-elevated text-tea-text shadow-[inset_0_-2px_0_rgb(var(--tea-gold-rgb))]'
-                : 'bg-tea-surface text-tea-text-sec hover:text-tea-text'
-            }`}
+            className={`flex flex-col items-center justify-center gap-0.5 min-h-[48px] px-1 py-2 transition-colors ${tileFill(otherIsLive)}`}
           >
             <span className="font-body text-ui-13 leading-none">Other</span>
             <span className="font-body text-ui-12 leading-none text-tea-text-sec">weight</span>

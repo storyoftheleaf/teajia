@@ -64,7 +64,7 @@ const ResetPasswordPage: React.FC = () => {
           onClick={() => navigate('/')}
           className="btn-primary btn-primary-lg w-full"
         >
-          Go Home
+          Go home
         </button>
       </div>
     );

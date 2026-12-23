@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { Bookmark, ShoppingBag } from 'lucide-react';
+import { Heart, ShoppingBag } from 'lucide-react';
 import type { PublicSessionTea } from '../../../shared/sessionTea';
 import { publicProductToInventoryItem } from '../../lib/adapters';
 import { useAppStore } from '../../lib/store';
@@ -205,7 +205,7 @@ export function SessionTeaCard({ tea, onOpen, onTaste }: { tea: PublicSessionTea
         {hold => (
           <button {...hold.props} type="button" className={CARD_ACTION} aria-pressed={saved} data-testid="session-tea-save"
             onClick={() => { if (hold.swallowClick()) return; toggleFavorite(sale.id); hold.afterTap(saved); }}>
-            <Bookmark aria-hidden="true" className="h-4 w-4 text-tea-gold" strokeWidth={1.5} fill={saved ? 'currentColor' : 'none'} />{saved ? 'Kept' : 'Keep'}
+            <Heart aria-hidden="true" className="h-4 w-4 text-tea-gold" strokeWidth={1.5} fill={saved ? 'currentColor' : 'none'} />{saved ? 'Kept' : 'Keep'}
           </button>
         )}
       </SaveCollectionPicker>

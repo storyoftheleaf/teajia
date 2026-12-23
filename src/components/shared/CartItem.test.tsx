@@ -55,7 +55,7 @@ describe('the photo leads only when the tea has one', () => {
     expect(renderWith(undefined)).not.toContain('<img');
     expect(renderWith('')).not.toContain('<img');
   });
-  it('draws the photo above the name when there is one', () => {
+  it('draws the photo before the name when there is one', () => {
     const html = renderWith('https://example.com/leaf.jpg');
     expect(html).toContain('src="https://example.com/leaf.jpg"');
     expect(html.indexOf('<img')).toBeLessThan(html.indexOf('Red tea</a>'));

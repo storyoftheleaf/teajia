@@ -74,7 +74,7 @@ test('a staff browser drops Orders after the owner removes its table access', as
   try {
     await page.reload();
     expect((await (await denied).json()).code).toBe('account_access_denied');
-    await expect(page.getByText('Access Restricted', { exact: true })).toBeVisible({ timeout: 6000 });
+    await expect(page.getByText('Access restricted', { exact: true })).toBeVisible({ timeout: 6000 });
     expect(await page.evaluate(() => localStorage.getItem('teajia_token'))).toBe(staff.token);
   } finally {
     release();
@@ -142,12 +142,12 @@ test('a staff browser drops Sell and keeps Stock after an owner changes the same
   });
   await page.reload();
   expect((await (await denied).json()).details).toMatchObject({ required_bundle: 'sell' });
-  await expect(page.getByText('Access Restricted', { exact: true })).toBeVisible({ timeout: 6000 });
+  await expect(page.getByText('Access restricted', { exact: true })).toBeVisible({ timeout: 6000 });
   await expect.poll(() => page.evaluate(() => localStorage.getItem('teajia_token'))).not.toBe(staff.token);
   const currentToken = await page.evaluate(() => localStorage.getItem('teajia_token'));
   const claims = JSON.parse(Buffer.from(currentToken!.split('.')[1], 'base64url').toString('utf8'));
   expect(claims).toMatchObject({ active_account_id: BALI, memberships: [{ account_id: BALI, bundles: ['stock'] }] });
-  await expect(secondTab.getByText('Access Restricted', { exact: true })).toBeVisible({ timeout: 4000 });
+  await expect(secondTab.getByText('Access restricted', { exact: true })).toBeVisible({ timeout: 4000 });
   await secondTab.close();
 
   const productRead = page.waitForResponse(response => new URL(response.url()).pathname === '/api/products' && response.ok());

@@ -156,8 +156,8 @@ function SessionsList({ linkedSearch, onClearLinkedSearch }: { linkedSearch: str
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2 shrink-0">
-          {/* Tastings and Venues had no other door: venues showed on desktop
-              only, and tastings only in the command palette. */}
+          {/* Doors to the room's other screens. On a wide window the room's
+              own tabs (ManageRoomTabs) already carry Tastings and Venues. */}
           <Button variant="plain" type="button"
             onClick={() => navigate('/admin/pour')}
             className="tap-target inline-flex items-center px-2 rounded-md text-xs text-tea-text-sec hover:text-tea-text transition-colors"
@@ -166,13 +166,13 @@ function SessionsList({ linkedSearch, onClearLinkedSearch }: { linkedSearch: str
           </Button>
           <button
             onClick={() => navigate('/admin/tasting-events')}
-            className="tap-target inline-flex items-center px-2 rounded-md text-xs text-tea-text-sec hover:text-tea-text transition-colors"
+            className="tap-target inline-flex lg:!hidden items-center px-2 rounded-md text-xs text-tea-text-sec hover:text-tea-text transition-colors"
           >
             Tastings
           </button>
           <button
             onClick={() => navigate('/admin/venues')}
-            className="tap-target inline-flex items-center px-2 rounded-md text-xs text-tea-text-sec hover:text-tea-text transition-colors"
+            className="tap-target inline-flex lg:!hidden items-center px-2 rounded-md text-xs text-tea-text-sec hover:text-tea-text transition-colors"
           >
             Venues
           </button>

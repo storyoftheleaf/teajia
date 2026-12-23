@@ -100,7 +100,7 @@ export const MovementStockView: React.FC = () => {
           <ArrowLeft size={16} />
         </button>
         <div>
-          <h1 className="text-lg text-tea-text font-serif">The Movement: All Stock</h1>
+          <h1 className="h2">The Movement: All Stock</h1>
           <p className="text-ui-11 text-tea-text-dim uppercase tracking-[0.12em]">
             Read-only · every location · step into a location to change anything
           </p>

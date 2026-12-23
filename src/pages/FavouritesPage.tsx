@@ -1,8 +1,8 @@
 import { WhatThereIs } from '../components/teaTable/WhatThereIs';
+import { PageBack } from '../components/shared/PageBack';
 import { useEffect, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Icons } from '../components/Icons';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import { api, getTokenClaims, hasToken, type MyFavourites } from '../lib/api';
 import { useAppStore } from '../lib/store';
@@ -14,7 +14,6 @@ import { PART_QUERY, partView } from '../lib/closedPart';
 import { TEA_TABLE_MINE_KEY, teaTableApi, useTeaTableMine } from '../lib/teaTableApi';
 import { recapPath } from '../lib/publicSitConnections';
 import type { TeaTableItem, TeaTableMine } from '../lib/teaTableContract';
-import { historyIndex } from '../admin/components/adminHistory';
 
 // Launch 4, favourites in three kinds (https://github.com/storyoftheleaf/teajia/blob/4eb502f99c40509176472e9fede440243d23e3ef/todo/plans/guests-and-tea-masters-launch-4-run.md, K3).
 // Everything a person has marked, in one place: articles they kept, teas the
@@ -135,15 +134,8 @@ function OpenFavouritesPage() {
   return (
     <main data-testid="favourites-page" className="page-bleed min-h-screen bg-tea-bg pb-nav-gap-lg">
       <div className="mx-auto max-w-3xl px-4 pt-6 md:px-6">
-        <button
-          type="button"
-          onClick={() => (historyIndex() > 0 ? navigate(-1) : navigate('/account'))}
-          className="tap-target inline-flex items-center gap-1.5 text-ui-13 text-tea-text-sec transition-colors hover:text-tea-text"
-        >
-          <Icons.Back className="h-4 w-4" />
-          <span>Back</span>
-        </button>
-        <h1 className={`${TYPOGRAPHY_CLASSES.h1} mt-6 text-tea-text`}>Kept teas</h1>
+        <PageBack />
+        <h1 className={`${TYPOGRAPHY_CLASSES.h1} mt-4 text-tea-text`}>Kept teas</h1>
         <p className={`${TYPOGRAPHY_CLASSES.bodyLight} mt-2 text-tea-text-sec`}>Only you can see these.</p>
 
         {isLoading && <p className="mt-8 text-ui-14 text-tea-text-sec">Opening your kept teas.</p>}

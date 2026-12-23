@@ -179,7 +179,7 @@ test('publish-bundle staff cannot open contributor administration', async ({ pag
     localStorage.setItem('teajia-storage', JSON.stringify({ version: 2, state: { activeAccountId: 'acct-bali', memberships: [{ account_id: 'acct-bali', account_name: 'Teajia Bali', role: 'staff', bundles: ['publish'] }] } }));
   }, staffToken);
   await page.goto('/admin/contributors');
-  await expect(page.getByText('Access Restricted')).toBeVisible();
+  await expect(page.getByText('Access restricted')).toBeVisible();
 });
 
 test('retries a partially failed create as an update', async ({ page }) => {

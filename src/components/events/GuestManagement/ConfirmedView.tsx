@@ -217,7 +217,7 @@ const ConfirmedView: React.FC<ConfirmedViewProps> = ({
         {/* Venue photos, only shown to confirmed attendees */}
         {event.venuePhotos && event.venuePhotos.length > 0 && (
           <div className="mb-10">
-            <p className="text-ui-10 uppercase tracking-[0.3em] text-tea-text-sec mb-4">The Space</p>
+            <p className="text-ui-10 uppercase tracking-[0.3em] text-tea-text-sec mb-4">The space</p>
             <div className={`grid gap-2 ${event.venuePhotos.length > 1 ? 'grid-cols-2' : 'grid-cols-1'}`}>
               {event.venuePhotos.slice(0, 2).map((url, idx) => (
                 <div key={idx} className="rounded-md overflow-hidden border border-tea-border aspect-[4/3]">
@@ -252,7 +252,7 @@ const ConfirmedView: React.FC<ConfirmedViewProps> = ({
               className="flex items-center justify-between w-full py-3 text-left group"
             >
               <h3 className="font-serif text-lg text-tea-text group-hover:text-tea-gold transition-colors">
-                Session Guidelines
+                Session guidelines
               </h3>
               <ChevronDown
                 className={`w-5 h-5 text-tea-text-sec transition-transform duration-300 ${

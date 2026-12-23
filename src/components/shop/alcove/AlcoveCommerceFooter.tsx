@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import type { InventoryItem } from '../../../types';
-import { Bookmark, Heart, Pencil, FlaskConical, Share } from 'lucide-react';
+import { Heart, Pencil, FlaskConical, Share } from 'lucide-react';
 import { fmtShopPrice, fmtShopPricePerGram } from '../../../utils/formatNumber';
 import { quoteGrams, sellUnitOf, wholePieceOf } from '../../../lib/teaPricing';
 import { ORDERS_PAUSED_MESSAGE } from '../../../lib/shopPurchase';
@@ -451,7 +451,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
               (Adrian, 2026-12-17). Teaware keeps its heart and share. */}
           {isTea && !dockedSoldOut && (
             <CollectButton productId={item.id} name={item.name} kept={favorited} onShare={handleShare} shareCopied={shareCopied} className="alcove-dock-collect tap-target">
-              <Bookmark size={18} strokeWidth={1.2} fill={favorited ? 'currentColor' : 'none'} aria-hidden="true" />
+              <Heart size={18} strokeWidth={1.2} fill={favorited ? 'currentColor' : 'none'} aria-hidden="true" />
             </CollectButton>
           )}
           {!isTea && <div className="alcove-dock-icons flex shrink-0 items-center">

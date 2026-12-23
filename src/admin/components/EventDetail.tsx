@@ -521,13 +521,13 @@ export const EventDetail: React.FC = () => {
     { key: 'requests', label: 'Requests', badge: requestedCount },
     { key: 'attendees', label: 'Attendees' },
     { key: 'briefing', label: 'Briefing' },
-    { key: 'tasting-notes', label: 'Tasting Notes', badge: tastingNotes.length || undefined },
+    { key: 'tasting-notes', label: 'Tasting notes', badge: tastingNotes.length || undefined },
   ];
 
   const OVERFLOW_TABS: { key: TabKey; label: string; badge?: number }[] = [
     { key: 'interest', label: 'Interest', badge: interestSignups.filter(s => !s.converted_at).length || undefined },
     { key: 'venue', label: 'Venue' },
-    { key: 'tea-menu', label: 'Tea Menu' },
+    { key: 'tea-menu', label: 'Tea menu' },
     { key: 'reminders', label: 'Reminders' },
     { key: 'notifications', label: 'Notifications' },
     { key: 'post-session', label: 'Post-Session' },
@@ -859,7 +859,7 @@ export const EventDetail: React.FC = () => {
                   className="btn-primary tap-target"
                 >
                   {savingBriefing ? <Loader2 size={13} className="animate-spin" /> : <Check size={13} />}
-                  Save Briefing Cards
+                  Save briefing cards
                 </button>
               </div>
             )}
@@ -1098,7 +1098,7 @@ export const EventDetail: React.FC = () => {
             {/* Venue profile: photos + links */}
             {selectedVenueObj && (selectedVenueObj.photos.length > 0 || selectedVenueObj.website || selectedVenueObj.instagram) && (
               <div className="space-y-3 pt-2">
-                <p className="label-caps text-tea-text-sec">Venue Profile</p>
+                <p className="label-caps text-tea-text-sec">Venue profile</p>
                 {/* Profile links */}
                 {(selectedVenueObj.website || selectedVenueObj.instagram) && (
                   <div className="flex items-center gap-4 flex-wrap">
@@ -1152,7 +1152,7 @@ export const EventDetail: React.FC = () => {
                 className="btn-primary"
               >
                 {savingVenue ? <Loader2 size={13} className="animate-spin" /> : <Save size={13} />}
-                Save Venue
+                Save venue
               </button>
             </div>
 
@@ -1160,7 +1160,7 @@ export const EventDetail: React.FC = () => {
             <Modal
               isOpen={isVenueManagerOpen}
               onClose={() => { setIsVenueManagerOpen(false); loadVenues(); }}
-              title="Manage Venues"
+              title="Manage venues"
               variant="panel"
             >
               <div className="flex-1 overflow-y-auto">

@@ -48,7 +48,7 @@ test('render-mode toggle persists immersive_scroll and the reader preview render
     await expect(headerToggle).toHaveAttribute('aria-pressed', 'true');
   } else {
     // Mobile: open the Article Metadata details, then flip the Reader toggle.
-    await page.getByText('Article Metadata', { exact: true }).click();
+    await page.getByText('Article metadata', { exact: true }).click();
     const mobileToggle = page.getByTestId('render-mode-immersive-mobile');
     await mobileToggle.scrollIntoViewIfNeeded();
     await mobileToggle.click();

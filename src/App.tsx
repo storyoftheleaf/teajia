@@ -257,7 +257,8 @@ import AtlasGate from './atlas/AtlasGate';
 import OldAtlasRedirect from './atlas/OldAtlasRedirect';
 import { usePullToRefresh } from './hooks/usePullToRefresh';
 import { hostCreditOpen } from './lib/hostCredit';
-import { INSTAGRAM_HANDLE, INSTAGRAM_URL, sectionTitle } from './lib/siteMeta';
+import { INSTAGRAM_HANDLE, INSTAGRAM_URL } from './lib/siteMeta';
+import { tabTitle } from './lib/tabTitle';
 import { MovedTo } from './components/shared/MovedTo';
 
 // View Transitions API feature detection (#46)
@@ -433,10 +434,8 @@ const AppContent = () => {
   const shopOpening = useFrontKey('/shop');
 
   // Magazine editions set their own title, including on cached Back navigation.
-  const isArticleEdition = location.pathname.startsWith('/article/');
-  useEffect(() => {
-    if (!isArticleEdition) document.title = sectionTitle(activeSection);
-  }, [activeSection, isArticleEdition]);
+  const tab = location.pathname.startsWith('/article/') ? null : tabTitle(location.pathname, location.search, activeSection);
+  useEffect(() => { if (tab) document.title = tab; }, [activeSection, tab]);
 
   const setActiveSection = useCallback((section: Section) => {
     if (section === activeSection) {
@@ -1436,12 +1435,12 @@ const AppContent = () => {
         <div className="fixed inset-0 z-modal bg-black/80 backdrop-blur-sm flex items-center justify-center p-6 animate-[fadeIn_0.3s_ease-out]" role="dialog" aria-modal="true" aria-label="Contact Us" onClick={() => setShowContact(false)} onKeyDown={(e) => { if (e.key === 'Escape') setShowContact(false); }}>
             <div className="bg-tea-surface max-w-md w-full p-10 text-center relative shadow-2xl animate-[scaleIn_0.3s_ease-out]" onClick={e => e.stopPropagation()}>
                 <button onClick={() => setShowContact(false)} className="absolute top-4 right-4 p-2 text-tea-text-sec hover:text-tea-text transition-colors duration-300" aria-label="Close contact dialog"><Icons.Close className="w-5 h-5" /></button>
-                <h2 className="text-2xl font-serif text-tea-text mb-8 animate-[fadeIn_0.5s_ease-out]" style={{ animationDelay: '150ms' }}>Contact Us</h2>
+                <h2 className="text-2xl font-serif text-tea-text mb-8 animate-[fadeIn_0.5s_ease-out]" style={{ animationDelay: '150ms' }}>Contact us</h2>
 
                 <div className="space-y-6 animate-[fadeIn_0.5s_ease-out]" style={{ animationDelay: '200ms' }}>
                     <div className="flex flex-col items-center">
                         <Icons.Mail className="w-6 h-6 text-tea-gold mb-2 opacity-80 transition-transform duration-300" />
-                        <span className="text-sm uppercase tracking-widest text-tea-text-sec mb-1">General Inquiries</span>
+                        <span className="text-sm uppercase tracking-widest text-tea-text-sec mb-1">General inquiries</span>
                         <a href="mailto:hello@teajia.com" className="font-serif text-xl text-tea-text hover:text-tea-gold transition-colors duration-300">hello@teajia.com</a>
                     </div>
 
@@ -1449,7 +1448,7 @@ const AppContent = () => {
 
                     <div className="flex flex-col items-center">
                         <Icons.Instagram className="w-6 h-6 text-tea-gold mb-2 opacity-80 transition-transform duration-300" />
-                        <span className="text-sm uppercase tracking-widest text-tea-text-sec mb-1">Follow Us</span>
+                        <span className="text-sm uppercase tracking-widest text-tea-text-sec mb-1">Follow us</span>
                         <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="font-serif text-xl text-tea-text hover:text-tea-gold transition-colors duration-300">@{INSTAGRAM_HANDLE}</a>
                     </div>
                 </div>

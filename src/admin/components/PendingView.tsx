@@ -172,7 +172,7 @@ const RsvpSheet: React.FC<{ attendee: PendingAttendee; group: EventGroup; onRefr
           />
           <div className="flex flex-wrap items-center gap-x-5 pt-2">
             <BoxAction disabled={!!loading} onClick={handleDeny}>
-              {loading === 'deny' && <Loader2 size={11} className="animate-spin" />}Confirm Deny
+              {loading === 'deny' && <Loader2 size={11} className="animate-spin" />}Confirm deny
             </BoxAction>
             <ActionWord disabled={!!loading} onClick={handleApprove}>Approve</ActionWord>
             <ActionWord disabled={!!loading} onClick={handleWaitlist}>Waitlist</ActionWord>
@@ -195,7 +195,7 @@ const RsvpSheet: React.FC<{ attendee: PendingAttendee; group: EventGroup; onRefr
 
       {/* The rest of the table, so one evening is decided on one sheet. On a phone the same rows sit right below. */}
       {group.attendees.length > 1 && (
-        <SheetSection label="Pending Event RSVPs" count={group.attendees.length} trailing={isToday(group.date) ? <Waits>{TODAY_MARK}</Waits> : undefined} className="hidden lg:block">
+        <SheetSection label="Pending event RSVPs" count={group.attendees.length} trailing={isToday(group.date) ? <Waits>{TODAY_MARK}</Waits> : undefined} className="hidden lg:block">
           <p className={`${NOTE} pb-1 text-ui-13`}>{group.title}<Dot />{formatEventDate(group.date)}{group.seats != null && group.seatsTaken != null && <><Dot />{seatsTakenWord(group.seatsTaken, group.seats)}</>}</p>
           <ul>
             {group.attendees.map(other => (other.id === attendee.id
@@ -265,84 +265,87 @@ export const PendingView: React.FC<{ inquiries?: InquirySlot }> = ({ inquiries }
   const sheet = openSheet ?? sheetFor(firstKey);
   const anyToday = eventGroups.some(group => isToday(group.date));
 
-  return (
-    <div className="mx-auto w-full max-w-6xl px-4 pb-nav-gap md:px-6">
-      <JumpLine jumps={[
-        ...(creditWaiting != null ? [{ label: 'Tea credit', count: creditWaiting, to: 'waiting-credit' }] : []),
-        { label: 'Pending Orders', count: orders.length, to: 'waiting-orders' },
-        { label: 'Pending Event RSVPs', count: pendingAttendees.length, to: 'waiting-rsvps', mark: anyToday ? <Waits>{TODAY_MARK}</Waits> : undefined },
-        ...(inquiries ? [{ label: 'Inquiries', count: inquiries.count as number | string, to: 'waiting-inquiries' }] : []),
-      ]} />
-      <Book sheet={sheet}>
-        <IndexFrame className="mt-6">
-          {/* Tea credit for hosts (Launch 5): owner only, and only while it is open. */}
-          <TeaCreditSection id="waiting-credit" onCount={setCreditWaiting} />
-
-          <GroupHead id="waiting-orders" label="Pending Orders" count={orders.length > 0 ? orders.length : undefined}>
-            <ActionWord onClick={() => navigate('/admin/activity?tab=orders')}>View all <ArrowRight size={12} className="ml-1" /></ActionWord>
-          </GroupHead>
-          {loadingOrders ? (
-            <li className="flex items-center justify-center border-b border-tea-border py-6"><Loader2 size={18} className="animate-spin text-tea-text-dim" /></li>
-          ) : orders.length === 0 ? (
-            <li className={`${NOTE} border-b border-tea-border px-3 py-3 text-ui-13`}>No pending orders.</li>
-          ) : orders.map((order) => {
-            const total = (Number(order.computed_total) || 0) + (Number(order.shipping_cost_usd) || 0);
-            const age = getDaysAge(order.created_at);
+  // What waits stands first; a group with nothing in it goes under the ones that have something.
+  // Inquiries keep their place: their count follows their own filter, and the row must not move under a finger.
+  const stands = (group: { id: string; count: number }) => group.count > 0 || group.id === 'inquiries';
+  const groups = [
+    { id: 'orders', count: orders.length, jump: { label: 'Pending orders', count: orders.length, to: 'waiting-orders' }, body: <>
+      <GroupHead id="waiting-orders" label="Pending orders" count={orders.length > 0 ? orders.length : undefined}>
+        <ActionWord onClick={() => navigate('/admin/activity?tab=orders')}>View all <ArrowRight size={12} className="ml-1" /></ActionWord>
+      </GroupHead>
+      {loadingOrders ? (
+        <li className="flex items-center justify-center border-b border-tea-border py-6"><Loader2 size={18} className="animate-spin text-tea-text-dim" /></li>
+      ) : orders.length === 0 ? (
+        <li className={`${NOTE} border-b border-tea-border px-3 py-3 text-ui-13`}>No pending orders.</li>
+      ) : orders.map((order) => {
+        const total = (Number(order.computed_total) || 0) + (Number(order.shipping_cost_usd) || 0);
+        const age = getDaysAge(order.created_at);
+        return (
+          <IndexRow
+            key={order.id}
+            word={TILE_ORDER}
+            caption={shortDay(order.created_at)}
+            ground="Oolong"
+            name={order.customer_name || 'No name'}
+            after={order.invoice_number}
+            afterIsFigure
+            note={age >= 7 ? `${age}d` : undefined}
+            figure={total > 0 ? <Figure>${total.toFixed(2)}</Figure> : undefined}
+            // Requests awaiting review and accepted pending orders share this queue.
+            state={<Waits>{order.status === 'Draft' ? 'Pending request' : 'Pending'}</Waits>}
+            onToggle={() => navigate(`/admin/activity?tab=orders&search=${encodeURIComponent(order.invoice_number || '')}`)}
+          />
+        );
+      })}
+    </> },
+    { id: 'rsvps', count: pendingAttendees.length, jump: { label: 'Pending event RSVPs', count: pendingAttendees.length, to: 'waiting-rsvps', mark: anyToday ? <Waits>{TODAY_MARK}</Waits> : undefined }, body: <>
+      <GroupHead id="waiting-rsvps" label="Pending event RSVPs" count={pendingAttendees.length > 0 ? pendingAttendees.length : undefined} />
+      {loadingRSVPs ? (
+        <li className="flex items-center justify-center border-b border-tea-border py-6"><Loader2 size={18} className="animate-spin text-tea-text-dim" /></li>
+      ) : eventGroups.length === 0 ? (
+        <li className={`${NOTE} border-b border-tea-border px-3 py-3 text-ui-13`}>No pending RSVPs.</li>
+      ) : eventGroups.map((group) => (
+        <React.Fragment key={group.eventId}>
+          <SubHead title={group.title} note={group.seats != null && group.seatsTaken != null ? `${formatEventDate(group.date)} · ${seatsTakenWord(group.seatsTaken, group.seats)}` : formatEventDate(group.date)} mark={isToday(group.date) ? <Waits>{TODAY_MARK}</Waits> : undefined}>
+            <ActionWord className="!min-h-0 shrink-0" onClick={() => navigate(`/admin/events/${group.eventId}?tab=requests`)}>Open event</ActionWord>
+          </SubHead>
+          {group.attendees.map((attendee) => {
+            const key = rsvpKey(attendee.id);
+            const guests = attendee.guestRequests?.length ?? 0;
+            const after = [attendee.accessTier === 'golden' ? 'Golden' : null, guests > 0 ? guestsWord(guests) : null].filter(Boolean).join(' · ');
             return (
               <IndexRow
-                key={order.id}
-                word={TILE_ORDER}
-                caption={shortDay(order.created_at)}
-                ground="Oolong"
-                name={order.customer_name || 'No name'}
-                after={order.invoice_number}
-                afterIsFigure
-                note={age >= 7 ? `${age}d` : undefined}
-                figure={total > 0 ? <Figure>${total.toFixed(2)}</Figure> : undefined}
-                // Requests awaiting review and accepted pending orders share this queue.
-                state={<Waits>{order.status === 'Draft' ? 'Pending request' : 'Pending'}</Waits>}
-                onToggle={() => navigate(`/admin/activity?tab=orders&search=${encodeURIComponent(order.invoice_number || '')}`)}
-              />
+                key={attendee.id}
+                word={TILE_RSVP}
+                caption={shortDay(group.date)}
+                ground="Green"
+                name={attendee.fullName}
+                after={after || undefined}
+                note={journey(attendee) ?? undefined}
+                state={<Settled>{timeAgo(attendee.createdAt)}</Settled>}
+                press={<ApproveWord attendee={attendee} onRefresh={() => refreshRSVPs(group.eventId)} />}
+                onToggle={() => toggle(key)}
+                open={open === key}
+                shown={shown === key}
+              >
+                {open === key && <SheetUnder>{sheetFor(key)}</SheetUnder>}
+              </IndexRow>
             );
           })}
+        </React.Fragment>
+      ))}
+    </> },
+    ...(inquiries ? [{ id: 'inquiries', count: Number(inquiries.count) || 0, jump: { label: 'Inquiries', count: inquiries.count as number | string, to: 'waiting-inquiries' }, body: inquiries.group({ open, shown, toggle }) }] : []),
+    // Tea credit for hosts (Launch 5): owner only, and only while it is open.
+    { id: 'credit', count: creditWaiting ?? 0, jump: creditWaiting != null ? { label: 'Tea credit', count: creditWaiting, to: 'waiting-credit' } : null, body: <TeaCreditSection id="waiting-credit" onCount={setCreditWaiting} /> },
+  ].sort((left, right) => Number(stands(right)) - Number(stands(left)));
 
-          <GroupHead id="waiting-rsvps" label="Pending Event RSVPs" count={pendingAttendees.length > 0 ? pendingAttendees.length : undefined} />
-          {loadingRSVPs ? (
-            <li className="flex items-center justify-center border-b border-tea-border py-6"><Loader2 size={18} className="animate-spin text-tea-text-dim" /></li>
-          ) : eventGroups.length === 0 ? (
-            <li className={`${NOTE} border-b border-tea-border px-3 py-3 text-ui-13`}>No pending RSVPs.</li>
-          ) : eventGroups.map((group) => (
-            <React.Fragment key={group.eventId}>
-              <SubHead title={group.title} note={group.seats != null && group.seatsTaken != null ? `${formatEventDate(group.date)} · ${seatsTakenWord(group.seatsTaken, group.seats)}` : formatEventDate(group.date)} mark={isToday(group.date) ? <Waits>{TODAY_MARK}</Waits> : undefined}>
-                <ActionWord className="!min-h-0 shrink-0" onClick={() => navigate(`/admin/events/${group.eventId}?tab=requests`)}>Open event</ActionWord>
-              </SubHead>
-              {group.attendees.map((attendee) => {
-                const key = rsvpKey(attendee.id);
-                const guests = attendee.guestRequests?.length ?? 0;
-                const after = [attendee.accessTier === 'golden' ? 'Golden' : null, guests > 0 ? guestsWord(guests) : null].filter(Boolean).join(' · ');
-                return (
-                  <IndexRow
-                    key={attendee.id}
-                    word={TILE_RSVP}
-                    caption={shortDay(group.date)}
-                    ground="Green"
-                    name={attendee.fullName}
-                    after={after || undefined}
-                    note={journey(attendee) ?? undefined}
-                    state={<Settled>{timeAgo(attendee.createdAt)}</Settled>}
-                    press={<ApproveWord attendee={attendee} onRefresh={() => refreshRSVPs(group.eventId)} />}
-                    onToggle={() => toggle(key)}
-                    open={open === key}
-                    shown={shown === key}
-                  >
-                    {open === key && <SheetUnder>{sheetFor(key)}</SheetUnder>}
-                  </IndexRow>
-                );
-              })}
-            </React.Fragment>
-          ))}
-
-          {inquiries?.group({ open, shown, toggle })}
+  return (
+    <div className="mx-auto w-full max-w-6xl px-4 pb-nav-gap md:px-6">
+      <JumpLine jumps={groups.flatMap(group => group.jump ? [group.jump] : [])} />
+      <Book sheet={sheet}>
+        <IndexFrame className="mt-6">
+          {groups.map(group => <React.Fragment key={group.id}>{group.body}</React.Fragment>)}
         </IndexFrame>
       </Book>
     </div>

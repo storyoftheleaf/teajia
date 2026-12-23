@@ -3,7 +3,7 @@
  * (Adrian, 2026-12-23 10:06, the mix he chose: "the direction with the photos in the
  * mountains"). A large picture with the name in characters, the line of places or
  * kinds it sits in, and its ties as photo cards drawn to it by gold threads. A tap on
- * "Walk the web" opens the map's rings on it.
+ * "Walk the web" opens the map on it.
  */
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';

@@ -434,7 +434,7 @@ for (const size of SIZES) {
         const visitor = await newPerson(browser, size);
         try {
           await visitor.page.goto(`/m/${guest!.token}`);
-          const menu = visitor.page.getByRole('heading', { name: 'Tea Menu' }).locator('xpath=..');
+          const menu = visitor.page.getByRole('heading', { name: 'Tea menu' }).locator('xpath=..');
           await expect(menu).toContainText('3 selections curated for this session');
           await assertClean(visitor);
           await shoot(visitor, `6-${tag}`);
@@ -460,7 +460,7 @@ for (const size of SIZES) {
           expect((await visitor.page.request.get(photo)).status(), `the signed address after the end ${photo}`).toBe(404);
         }
         // The session's tea list on the guest's page, now the day has been: all three.
-        const menu = visitor.page.getByRole('heading', { name: 'Tea Menu' }).locator('xpath=..');
+        const menu = visitor.page.getByRole('heading', { name: 'Tea menu' }).locator('xpath=..');
         await expect(menu).toContainText(SHOP_TEA);
         await expect(menu).toContainText(CHEST_TEA);
         await expect(menu).toContainText(TYPED_TEA);

@@ -65,7 +65,7 @@ test('Incoming shows expected separately and supports partial receiving', async 
   await expect(page.getByRole('alert')).toContainText('requires a separate holding or deliberate purpose conversion');
   await expect(page.getByLabel('Quantity received for Spring Oolong')).toHaveValue('30');
   await expect(page.getByLabel('Quantity received for Spring Oolong')).toBeEnabled();
-  await expect(page.getByRole('button', { name: 'Retry Receive', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Retry receive', exact: true })).toHaveCount(0);
   expect(received).toBe(20);
   // The conflict rejected the attempt before any stock movement. Once the
   // holding purpose is corrected elsewhere, Receive starts a fresh request.

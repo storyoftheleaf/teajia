@@ -1,3 +1,5 @@
+import { stampDay } from './serverStamp';
+
 export interface WhatsAppOrderItem {
   name: string;
   variant?: string;
@@ -95,7 +97,7 @@ export function buildQuickInvoiceDraftParam(data: {
  * label and its value. An em-dash sets an aside, and none of these is an aside.
  */
 export function buildOrderMessage(opts: WhatsAppMessageOptions): string {
-  const date = opts.date || new Date().toLocaleDateString();
+  const date = opts.date || stampDay(new Date());
   const lines: string[] = [];
 
   /** One sentence, written once, for whichever message needs it. */

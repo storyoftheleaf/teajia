@@ -219,7 +219,7 @@ test.describe('Your Table as a page, closed', () => {
       // The panel's own journal view still opens inside the overlay.
       await page.locator('.z-panel-modal').getByRole('button', { name: /^journal/ }).click();
       await expect(page).toHaveURL(/\/account$/);
-      await expect(page.locator('.z-panel-modal').getByRole('heading', { name: 'Tasting Journal' })).toBeVisible();
+      await expect(page.locator('.z-panel-modal').getByRole('heading', { name: 'Tasting journal' })).toBeVisible();
 
       await page.goto('/account/journal');
       await expect(page.getByText('Quiet Oolong').first()).toBeVisible();

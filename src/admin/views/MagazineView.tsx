@@ -191,7 +191,7 @@ function MagazineForScope({ scope }: { scope: ReturnType<typeof usePrivateQueryS
           className="btn-primary shrink-0"
         >
           <Plus size={13} />
-          New Article
+          New article
         </button>
       </div>
 
@@ -241,7 +241,7 @@ function MagazineForScope({ scope }: { scope: ReturnType<typeof usePrivateQueryS
                 className="btn-primary flex"
               >
                 <Plus size={13} />
-                New Article
+                New article
               </button>
             )}
           </div>

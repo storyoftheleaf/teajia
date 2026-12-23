@@ -116,7 +116,7 @@ const WALKTHROUGHS: Walkthrough[] = [
     title: 'Tasting → profile → shop by mood',
     intent: 'See how a tasting feeds the tea\'s mood/flavor and surfaces it to shoppers.',
     steps: [
-      { text: 'Taste a tea and capture it (the mood/flavor taxonomy is part of the note).', to: '/account/journal', goLabel: 'Tasting Journal' },
+      { text: 'Taste a tea and capture it (the mood/flavor taxonomy is part of the note).', to: '/account/journal', goLabel: 'Tasting journal' },
       { text: 'On the product, confirm the mood/flavor that got promoted from tastings looks right.', to: '/admin/catalog', goLabel: 'Catalog' },
       { text: 'In the public shop, use "shop by mood" and check this tea shows up where it should.', to: '/shop', goLabel: 'Shop' },
     ],
