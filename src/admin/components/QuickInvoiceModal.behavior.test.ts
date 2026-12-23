@@ -331,6 +331,13 @@ describe('QuickInvoiceModal linked sales behavior', () => {
     await page.evaluate(row => (window as any).quickInvoiceTest.resolveRequest(0, [row]), eligible('tea-a', { short_code: 'V1T2', vendor_name: 'Rock Garden' }));
     await page.getByRole('button', { name: 'Seller', exact: true }).click();
     await expect.poll(() => page.getByTestId('tea-pick-seller').allInnerTexts()).toEqual([expect.stringContaining('Rock Garden')]);
+    // Tapping a face while searching ends the search.
+    const search = page.getByRole('searchbox', { name: 'Search teas' });
+    await search.fill('nothing like this');
+    await expect.poll(() => rows().count()).toBe(0);
+    await page.getByTestId('tea-pick-seller').click();
+    await expect.poll(() => search.inputValue()).toBe('');
+    await expect.poll(() => rows().count()).toBe(1);
   }, 20_000);
 
   it('lists only invoices that can still be added to under the number', async () => {

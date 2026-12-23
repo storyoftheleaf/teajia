@@ -1,3 +1,4 @@
+import { shopLeafPhoto } from '../../lib/photoPlaces';
 import type { PickTea } from '../../components/shared/teaPick';
 import type { useSupplierCards } from './inventory/useSupplierCards';
 import type { EligibleQuickInvoiceSuggestion } from './QuickInvoiceModal';
@@ -24,7 +25,10 @@ export function invoicePickTeas(
       left: tea.eligibility.available_quantity,
       year: product.year ? String(product.year) : null,
       chineseName: product.chineseName,
+      origin: [product.originRegion, product.originCountry].filter(Boolean).join(', '),
+      about: product.terroir || product.processingNotes || null,
       photo: product.imageUrl || null,
+      leaf: shopLeafPhoto(product.imageUrl, product.additionalImages),
       code: tea.code,
       source: code || known ? { key: code ?? `n:${known}`, title: known ?? code!, code: code ?? card?.code, photo: card?.photo } : undefined,
       rate: tea.price === null ? null : `${rate(tea.price)}${tea.unit === 'g' ? '/g' : ''}`,

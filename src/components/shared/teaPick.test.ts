@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { matchesPick, nextStep, pickGroups, pickSteps, quickAmounts, startAmount, type PickTea } from './teaPick';
+import { matchesPick, pickGroups, pickSteps, quickAmounts, startAmount, type PickTea } from './teaPick';
 
 const tea = (over: Partial<PickTea>): PickTea => ({ id: over.name ?? 'a', name: 'A', type: 'Dark', unit: 'g', left: 950, ...over });
 const huang = { key: 'V12', title: 'Huang Wei', code: 'V12' };
@@ -8,7 +8,7 @@ const edward = { key: 'V3', title: 'Edward', code: 'V3' };
 describe('the teas in the picker', () => {
   it('stand in the order the shop lists its types, with what is gone last', () => {
     const groups = pickGroups([tea({ name: 'Gone', left: 0 }), tea({ name: 'Liu Bao' }), tea({ name: 'S', type: 'Sheng Puer' }), tea({ name: 'O', type: 'Oolong' })], 'type');
-    expect(groups.map(group => group.title)).toEqual(['Sheng', 'Dark', 'Oolong']);
+    expect(groups.map(group => group.title)).toEqual(['Oolong', 'Dark', 'Sheng']);
     expect(groups[1].teas.map(t => t.name)).toEqual(['Liu Bao', 'Gone']);
   });
 
@@ -27,11 +27,7 @@ describe('the teas in the picker', () => {
 
 describe('the amounts', () => {
   it('climb in useful jumps and end at all that is left', () => {
-    const steps = pickSteps(tea({ left: 950 }));
-    expect(steps).toEqual([25, 50, 100, 250, 500, 950]);
-    expect(nextStep(steps, 50, true)).toBe(100);
-    expect(nextStep(steps, 60, false)).toBe(50);
-    expect(nextStep(steps, 950, true)).toBeNull();
+    expect(pickSteps(tea({ left: 950 }))).toEqual([25, 50, 100, 250, 500, 950]);
   });
 
   it('never start or offer more than there is', () => {

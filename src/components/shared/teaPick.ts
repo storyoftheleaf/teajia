@@ -14,7 +14,13 @@ export interface PickTea {
   left: number | null;
   year?: string | null;
   chineseName?: string | null;
+  /** Where it grew, as the shop's row reads it: "Wuzhou, Guangxi, China". */
+  origin?: string | null;
+  /** The shop's own note, on a list wide enough for it. */
+  about?: string | null;
   photo?: string | null;
+  /** The dry leaf the shop lays under the row; only a photo known to be one. */
+  leaf?: string | null;
   code?: string | null;
   source?: PickSource;
   /** The price a gram or a piece, as it is read: "$0.36/g". */
@@ -26,11 +32,11 @@ export type PickBy = 'type' | 'seller';
 export const NO_SELLER = 'none';
 export const pickType = (type: string) => type.replace(/ Pu'?er$/i, '');
 
-const TYPE_ORDER = ['Sheng', 'Shou', 'White', 'Red', 'Dark', 'Oolong', ...TEA_TYPES];
-const typeRank = (type: string) => { const at = TYPE_ORDER.indexOf(type); return at < 0 ? TYPE_ORDER.length : at; };
+/** The order the shop lists its types in. */
+const typeRank = (type: string) => { const at = (TEA_TYPES as readonly string[]).indexOf(type); return at < 0 ? TEA_TYPES.length : at; };
 const codeNumber = (code?: string) => Number(code?.replace(/\D/g, '')) || Infinity;
 
-/** The teas gathered by type (Sheng first) or by who they came from (those with a face first, then by number). What is gone sits last. */
+/** The teas gathered by type (in the shop's order) or by who they came from (those with a face first, then by number). What is gone sits last. */
 export function pickGroups(teas: PickTea[], by: PickBy): PickGroup[] {
   const groups = new Map<string, PickGroup>();
   for (const tea of teas) {
@@ -68,11 +74,8 @@ export function pickSteps(tea: PickTea): number[] {
   const rungs = RUNGS.filter(grams => grams < left);
   return Number.isFinite(left) && left > 0 ? [...rungs, left] : rungs;
 }
-export function nextStep(steps: number[], from: number, up: boolean): number | null {
-  return (up ? steps.find(step => step > from) : [...steps].reverse().find(step => step < from)) ?? null;
-}
 /** Where a tea starts: 50 g, or all of it when there is less; one piece. */
-export const startAmount = (tea: PickTea) => tea.unit === 'pcs' ? 1 : Math.min(50, tea.left ?? 50);
+export const startAmount = (tea: Pick<PickTea, 'unit' | 'left'>) => tea.unit === 'pcs' ? 1 : Math.min(50, tea.left ?? 50);
 
 /** The amounts one tap away once the number is tapped, a whole cake or brick among them. */
 export function quickAmounts(tea: PickTea, whole?: { grams: number; word: string }): { amount: number; label: string }[] {

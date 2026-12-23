@@ -25,6 +25,7 @@ import { wholePieceOf } from '../../lib/teaPricing';
 import { useSupplierCards } from './inventory/useSupplierCards';
 import { amountWords, invoiceAmountTotal } from './invoiceLineAmounts';
 import { invoicePickTeas } from './invoicePickTeas';
+import { startAmount } from '../../components/shared/teaPick';
 import { InvoiceLineStrip } from './InvoiceLineStrip';
 import { InvoiceWordsLine, InvoiceWordsSays } from './InvoiceWordsLine';
 import { OpenInvoiceSheet, loadOpenableInvoices, type OpenableInvoice } from './OpenInvoiceSheet';
@@ -222,6 +223,25 @@ const newItem = (): QuickLineItem => ({
   unit: 'g',
   price: 0,
 });
+
+/**
+ * The lines with exactly `amount` of a tea being added. Two lines of one tea
+ * (two prices) keep their own amounts: the last takes what is added, and what
+ * is taken away comes off the end.
+ */
+function linesWithAmount(lines: QuickLineItem[], productId: string, amount: number): QuickLineItem[] {
+  const mine = lines.filter(item => item.productId === productId && !item.saved);
+  let rest = amount;
+  const takes = new Map(mine.map((item, at) => {
+    const take = at === mine.length - 1 ? rest : Math.min(item.quantity, rest);
+    rest = Number((rest - take).toFixed(6));
+    return [item.localId, take];
+  }));
+  return lines.flatMap(item => {
+    const take = takes.get(item.localId);
+    return take === undefined ? [item] : take > 0 ? [{ ...item, quantity: take }] : [];
+  });
+}
 
 /** The price a gram stored on the line, so amount times it is the line's total. */
 function curvedPrice(item: QuickLineItem, product: Product | undefined): number {
@@ -508,7 +528,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
   // the same price grows its line rather than starting another.
   const addFromField = (suggestion: EligibleQuickInvoiceSuggestion, quantity?: number) => {
     const left = suggestion.eligibility.available_quantity;
-    const amount = quantity ?? (suggestion.unit === 'pcs' ? 1 : Math.min(50, left));
+    const amount = quantity ?? startAmount({ unit: suggestion.unit, left });
     setSalesValidationError(null);
     setLineItems(prev => {
       const same = prev.find(item => item.productId === suggestion.productId && item.price === suggestion.price && item.curve && !item.saved);
@@ -530,15 +550,9 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
   const setAmountOn = (productId: string, amount: number) => {
     const suggestion = suggestionById.get(productId);
     if (!suggestion) return;
-    const mine = lineItems.filter(item => item.productId === productId && !item.saved);
-    if (!mine.length) { if (amount > 0) addFromField(suggestion, amount); return; }
-    // Two lines of one tea (two prices) keep their own amounts; the last takes the change.
-    const last = mine[mine.length - 1];
-    const others = amountOn(productId) - last.quantity;
+    if (!lineItems.some(item => item.productId === productId && !item.saved)) { if (amount > 0) addFromField(suggestion, amount); return; }
     setSalesValidationError(null);
-    setLineItems(prev => amount <= 0 ? prev.filter(item => item.productId !== productId || item.saved)
-      : amount <= others ? prev.flatMap(item => item.productId !== productId || item.saved ? [item] : item === last ? [{ ...item, quantity: amount }] : [])
-      : prev.map(item => item === last ? { ...item, quantity: amount - others } : item));
+    setLineItems(prev => linesWithAmount(prev, productId, amount));
   };
 
   // Opening an unpaid invoice by its number: its lines come in as they are,
@@ -881,9 +895,13 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
     on: amountOn,
     set: (tea, amount) => setAmountOn(tea.id, amount),
     price: (tea, amount) => {
+      // A tea already being added is priced by its own lines, whose price may have been changed.
+      const mine = linesWithAmount(lineItems, tea.id, amount).filter(item => item.productId === tea.id && !item.saved);
       const suggestion = suggestionById.get(tea.id);
-      if (!suggestion || suggestion.price === null) return null;
-      const usd = invoiceAmountTotal(suggestion, suggestion.price, amount);
+      const usd = mine.length
+        ? mine.reduce<number | null>((sum, item) => { const line = lineTotalUsd(item, productById.get(tea.id)); return sum === null || line === null ? null : sum + line; }, 0)
+        : !suggestion || suggestion.price === null ? null : invoiceAmountTotal(suggestion, suggestion.price, amount);
+      if (usd === null) return null;
       return currency === 'USD' ? fmtShopPrice(usd) : formatCurrency(usd, currency, rates);
     },
     whole: tea => {
@@ -986,7 +1004,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
       onClick={e => { if (e.target === e.currentTarget) close(); }}
     >
       <div role="dialog" aria-modal="true" aria-label={opened ? `Invoice ${opened.invoice_number}` : 'New invoice'} data-page={reviewing ? 'review' : 'teas'}
-        className="bg-tea-bg w-full max-w-xl lg:max-w-[1440px] shadow-2xl relative flex flex-col h-[100dvh] sm:h-[88vh] sm:rounded-xl sm:overflow-hidden lg:grid lg:h-[92vh] lg:w-[96vw] lg:grid-cols-[minmax(0,1fr)_380px] lg:grid-rows-[auto_minmax(0,1fr)_auto] animate-in slide-in-from-bottom-8 sm:slide-in-from-bottom-0 duration-300">
+        className="surface-warm bg-tea-bg w-full max-w-xl lg:max-w-[1440px] shadow-2xl relative flex flex-col h-[100dvh] sm:h-[88vh] sm:rounded-xl sm:overflow-hidden lg:grid lg:h-[92vh] lg:w-[96vw] lg:grid-cols-[minmax(0,1fr)_380px] lg:grid-rows-[auto_minmax(0,1fr)_auto] animate-in slide-in-from-bottom-8 sm:slide-in-from-bottom-0 duration-300">
 
         {/* Head: who it is for, and the number, which opens another invoice */}
         <header className="shrink-0 border-b border-tea-border px-4 py-1.5 lg:col-start-2 lg:row-start-1 lg:border-l lg:bg-tea-surface" data-testid="invoice-head">
@@ -1048,7 +1066,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
             </div>
           )}
           {scopedEligibilityStatus === 'ready' && (
-            <TeaPickList teas={pickTeas} param="invoice" amounts={pickAmounts} rail
+            <TeaPickList teas={pickTeas} param="invoice" amounts={pickAmounts}
               typed={(text, clear) => <InvoiceWordsSays {...wordsProps} text={text} onDone={clear} notInList />} />
           )}
         </div>
@@ -1058,7 +1076,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
           <div className="shrink-0 px-2 pb-nav-gap pt-1 lg:hidden">
             <div className="flex h-14 items-center gap-3 rounded-xl border border-tea-border bg-tea-bg pl-2.5 pr-2 shadow-2xl" data-testid="invoice-plate">
               {lineItems.length > 0 && (
-                <span className="flex shrink-0 [&>*+*]:-ml-4 [&>*]:h-10" aria-hidden>
+                <span className="flex shrink-0 [&>*+*]:-ml-4 [&>*]:h-10 [&>*]:w-10" aria-hidden>
                   {lineItems.slice(-3).map(item => {
                     const product = productById.get(item.productId ?? '');
                     return <PickPhoto key={item.localId} tea={{ photo: product?.imageUrl, chineseName: product?.chineseName, unit: item.unit }} />;

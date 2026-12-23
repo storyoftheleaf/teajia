@@ -1,126 +1,62 @@
-/* The shared tea picker (TeaPickList.tsx): Stock's clean rows with the shop's
-   amounts and prices. Phone first; `--rail` stands the types in a left column
-   on a wide screen. Rows size to the list, not the window, so the same picker
-   fits a sheet and a page. */
-.tea-pick { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+/* The shared tea picker (TeaPickList.tsx). Its rows, headings, type words and
+   price box are the shop list's own (.tea-ledger-shop in card-utilities.css);
+   here is only what a picker adds: the bar, the sellers' faces, the facts line,
+   the lit row and the big amounts. */
+.tea-pick { position: relative; z-index: 1; display: flex; flex-direction: column; min-height: 0; flex: 1; }
 .tea-pick button { touch-action: manipulation; }
-.tea-pick em, .tea-pick i { font-style: normal; }
 .tea-pick button:focus-visible { outline: var(--border-w) solid var(--tea-gold-lt); outline-offset: 1px; }
 
-.tea-pick-bar { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); }
-.tea-pick-switch { display: flex; flex: none; padding: calc(var(--space-1) / 2); background: var(--tea-surface); border-radius: var(--radius-control); }
-.tea-pick-switch button { min-height: var(--control-h-lg); padding: 0 var(--space-2); border-radius: var(--radius-sm); font-size: var(--fs-ui-13); color: var(--tea-text-sec); }
-.tea-pick-switch button[aria-pressed='true'] { background: var(--tea-elevated); color: var(--tea-text); }
-.tea-pick-search { display: flex; flex: 1; min-width: 0; align-items: center; gap: var(--space-2); height: var(--pick-h); padding: 0 var(--space-2); background: var(--tea-surface); border: var(--border-w) solid transparent; border-radius: var(--radius-control); color: var(--tea-text-sec); }
-.tea-pick-search:focus-within { border-color: var(--tea-gold); }
+.tea-pick-bar { display: flex; align-items: center; gap: var(--space-4); padding: 0 var(--space-4); border-bottom: var(--border-w) solid var(--tea-border); }
+.tea-pick-search { display: flex; flex: 1; min-width: 0; align-items: center; gap: var(--space-2); height: var(--pick-h); color: var(--tea-text-sec); }
+.tea-pick-search:focus-within { color: var(--tea-gold-lt); }
 .tea-pick-search svg { flex: none; }
-.tea-pick-search input { width: 100%; min-width: 0; padding: 0; border: 0; background: transparent; font-size: var(--fs-ui-16); color: var(--tea-text); outline: 0; box-shadow: none !important; -webkit-appearance: none; appearance: none; }
-.tea-pick-search input::placeholder { font-size: var(--fs-ui-13); color: var(--tea-text-sec); }
+.tea-pick-search input { width: 100%; min-width: 0; padding: 0; border: 0; background: transparent; font-family: var(--font-body); font-size: var(--fs-ui-16); color: var(--tea-text); outline: 0; box-shadow: none !important; -webkit-appearance: none; appearance: none; }
+.tea-pick-search input::placeholder { font-size: var(--fs-ui-14); font-style: italic; color: var(--tea-text-sec); }
 
-.tea-pick-side { flex: none; border-bottom: var(--border-w) solid var(--tea-border); }
-.tea-pick-types, .tea-pick-kinds { display: flex; flex-wrap: wrap; justify-content: space-between; padding: 0 var(--space-2) var(--space-2); }
-.tea-pick-types button, .tea-pick-kinds button { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: var(--tap-min); height: var(--space-12); padding: 0 var(--space-2); border-radius: var(--radius-control); font-family: var(--font-body); font-size: var(--fs-ui-14); line-height: 1.25; color: var(--tea-text-sec); }
-.tea-pick-types em, .tea-pick-kinds em { font-size: var(--fs-ui-10); color: var(--tea-text-dim); }
-.tea-pick-types button[aria-pressed='true'], .tea-pick-kinds button[aria-pressed='true'] { background: var(--tea-elevated); color: var(--tea-text); }
-.tea-pick-kinds { justify-content: flex-start; gap: var(--space-1); padding: 0 0 var(--space-2); }
-
-.tea-pick-faces { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-2) var(--space-1); max-height: 46dvh; overflow-y: auto; padding: calc(var(--space-1) / 2) var(--space-2) var(--space-2); }
-.tea-pick-faces button { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: var(--space-1); border-radius: var(--radius-control); color: var(--tea-text-sec); }
-.tea-pick-faces button > span:not([style]) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--fs-ui-11); line-height: 1.2; }
-.tea-pick-faces button[aria-pressed='true'] { color: var(--tea-text); }
+.tea-pick-side { flex: none; margin: 0 var(--space-4); }
+.tea-pick-faces { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-2) var(--space-1); max-height: 46dvh; overflow-y: auto; padding: var(--space-3) 0 var(--space-2); border-bottom: var(--border-w) solid rgb(var(--tea-gold-rgb) / 0.2); }
+.tea-pick-faces button { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: var(--space-1); color: var(--tea-text-sec); }
+.tea-pick-faces button > span:not([style]) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-body); font-size: var(--fs-ui-12); line-height: 1.3; }
+.tea-pick-faces button:hover, .tea-pick-faces button[aria-pressed='true'] { color: var(--tea-gold-lt); }
 .tea-pick-faces button[aria-pressed='true'] > :first-child { outline: var(--border-w) solid var(--tea-gold-lt); outline-offset: 2px; }
 .tea-pick-faces button[data-fold] { display: none; }
-.tea-pick-faces em { display: none; }
-.tea-pick-all { display: grid; width: var(--pick-h); height: var(--pick-h); flex: none; place-items: center; border-radius: 50%; background: var(--tea-elevated); font-family: var(--font-body); font-size: var(--fs-ui-13); color: var(--tea-text); }
+.tea-pick-all { display: grid; width: var(--pick-h); height: var(--pick-h); flex: none; place-items: center; border-radius: 50%; background: var(--tea-elevated); font-family: var(--font-body); font-size: var(--fs-ui-13); font-style: normal; color: var(--tea-text); }
 
-.tea-pick-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-2); container-type: inline-size; }
-.tea-pick-list > section { margin-bottom: var(--space-2); overflow: hidden; border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-lg); background: var(--tea-surface); }
-.tea-pick-list > section > header { display: flex; align-items: center; gap: var(--space-2); height: var(--pick-head-h); padding-right: var(--space-3); border-bottom: var(--border-w) solid var(--tea-border); background: var(--tea-bg); }
-.tea-pick-list > section > header > :first-child:is(h2) { padding-left: var(--space-3); }
-.tea-pick-list > section > header > img, .tea-pick-list > section > header > i { display: grid; width: var(--pick-head-h); height: var(--pick-head-h); flex: none; place-items: center; object-fit: cover; background: var(--tea-elevated); color: var(--tea-text-sec); font-family: var(--font-display); font-size: var(--fs-ui-18); }
-.tea-pick-list h2 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-display); font-size: var(--fs-ui-22); font-weight: 500; line-height: 1.2; color: var(--tea-text); }
-.tea-pick-list header em { margin-left: auto; flex: none; font-size: var(--fs-ui-12); color: var(--tea-text-sec); }
-.tea-pick-code { font-size: var(--fs-ui-12); color: var(--tea-gold-lt); }
-.tea-pick-empty { padding: var(--space-8) var(--space-3); text-align: center; font-family: var(--font-body); font-size: var(--fs-ui-15); color: var(--tea-text-sec); }
-
+.tea-pick-list { flex: 1; min-height: 0; overflow-y: auto; overflow-x: clip; overscroll-behavior: contain; padding: 0 var(--space-4) var(--space-4); }
+/* The headings hold at the top of the list itself, not under the shop's bar. */
+.tea-pick.tea-ledger-shop .tea-ledger-head { top: 0; }
+.tea-pick-empty { padding: var(--space-8) 0; text-align: center; font-family: var(--font-body); font-size: var(--fs-ui-15); font-style: italic; color: var(--tea-text-sec); }
 /* What the typed words would add says enough on its own. */
+.tea-pick-typed { margin-top: var(--space-3); }
 .tea-pick-typed ~ .tea-pick-empty { display: none; }
 
-.tea-pick-row {
-  display: grid; align-items: center; column-gap: 6px; row-gap: 3px; padding: var(--space-2);
-  grid-template-columns: 40px minmax(0, 1fr) 98px 60px;
-  grid-template-areas: 'photo name name rate' 'photo facts step add' 'open open open open';
-}
-.tea-pick-row--plain { grid-template-columns: 40px minmax(0, 1fr) 76px; grid-template-areas: 'photo name add' 'photo facts add'; }
-.tea-pick-row--plain .tea-pick-rate { display: none; }
-.tea-pick-row + .tea-pick-row { border-top: var(--border-w) solid var(--tea-border); }
-.tea-pick-row[data-on] { background: var(--tea-elevated); box-shadow: inset 3px 0 0 var(--tea-gold); }
-.tea-pick-row[data-none] { opacity: 0.5; }
-.tea-pick-photo { grid-area: photo; display: grid; width: var(--pick-h); height: var(--pick-photo-h); overflow: hidden; place-items: center; border-radius: var(--radius-base); background: var(--tea-elevated); font-size: var(--fs-ui-13); color: var(--tea-text-sec); }
-.tea-pick-row[data-on] .tea-pick-photo { background: var(--tea-surface); }
-.tea-pick-photo img { inline-size: 100%; block-size: 100%; object-fit: cover; }
-.tea-pick-name { grid-area: name; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-body); font-size: var(--fs-ui-15); font-weight: 600; line-height: 1.35; color: var(--tea-text); }
-.tea-pick-facts { grid-area: facts; display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: var(--fs-ui-11); line-height: 1.35; color: var(--tea-text-sec); }
-.tea-pick-rate { grid-area: rate; justify-self: end; white-space: nowrap; font-size: var(--fs-ui-12); color: var(--tea-gold-lt); }
-.tea-pick-step { grid-area: step; display: grid; grid-template-columns: 28px minmax(0, 1fr) 28px; height: var(--pick-h); border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); background: var(--tea-bg); }
-/* The two ends reach past their marks, so a thumb finds them. */
-.tea-pick-step button { position: relative; }
-.tea-pick-step button:first-child::after { content: ''; position: absolute; inset: calc(var(--space-1) * -1) 0 calc(var(--space-1) * -1) calc(var(--space-4) * -1); }
-.tea-pick-step button:last-child::after { content: ''; position: absolute; inset: calc(var(--space-1) * -1) calc(var(--space-1) * -1) calc(var(--space-1) * -1) 0; }
-.tea-pick-step button { display: grid; place-items: center; color: var(--tea-text-sec); }
-.tea-pick-step button:hover { color: var(--tea-text); }
-.tea-pick-step button:disabled { opacity: 0.35; }
-.tea-pick-step .tea-pick-amount { white-space: nowrap; font-size: var(--fs-ui-13); color: var(--tea-text); }
-.tea-pick-step .tea-pick-amount[aria-expanded='true'] { color: var(--tea-gold-lt); }
-.tea-pick-add { grid-area: add; display: flex; height: var(--pick-h); align-items: center; justify-content: center; gap: 3px; border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); white-space: nowrap; font-family: var(--font-body); font-size: var(--fs-ui-14); color: var(--tea-gold-lt); transition: background-color 150ms, border-color 150ms; }
-.tea-pick-add:hover { border-color: var(--tea-gold); }
-.tea-pick-add[aria-pressed='true'] { border-color: transparent; background: rgb(var(--tea-gold-rgb) / 0.28); color: var(--tea-text); }
-.tea-pick-add svg { flex: none; }
+.tea-pick-facts { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-body); font-size: var(--fs-ui-13); line-height: 1.4; color: var(--tea-text-sec); }
+.tea-pick-row { position: relative; }
+.tea-pick-row[data-on]::before { content: ''; position: absolute; inset: 0 auto 0 calc(-1 * var(--space-4)); z-index: 1; width: calc(var(--space-1) / 2); background: var(--tea-gold); }
+.tea-pick-row[data-on] .tea-ledger-row { background-color: rgb(var(--tea-gold-rgb) / 0.12); }
 
-.tea-pick-amounts { grid-area: open; display: grid; grid-template-columns: repeat(auto-fit, minmax(50px, 1fr)); gap: 5px; padding-top: var(--space-1); }
-.tea-pick-amounts > button, .tea-pick-amounts label { display: flex; height: var(--pick-head-h); min-width: 0; flex-direction: column; align-items: center; justify-content: center; border: var(--border-w) solid var(--tea-border); border-radius: var(--radius-control); background: var(--tea-bg); color: var(--tea-text); }
+/* A piece of teaware shows itself in the tile. */
+.tea-pick-photo { display: grid; width: var(--pick-photo-h); height: var(--pick-photo-h); overflow: hidden; place-items: center; border-radius: var(--radius-base); background: var(--tea-elevated); font-size: var(--fs-ui-13); color: var(--tea-text-sec); }
+.tea-pick-photo img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+
+.tea-pick-amounts { display: grid; grid-template-columns: repeat(auto-fit, minmax(50px, 1fr)); gap: var(--space-1); margin: 0 calc(-1 * var(--space-4)); padding: var(--space-2) var(--space-4) var(--space-3); background: rgb(var(--tea-gold-rgb) / 0.06); }
+.tea-pick-amounts > button, .tea-pick-amounts label { display: flex; height: var(--pick-head-h); min-width: 0; flex-direction: column; align-items: center; justify-content: center; border: var(--border-w) solid rgb(var(--tea-gold-rgb) / 0.3); border-radius: var(--radius-control); font-family: var(--font-body); color: var(--tea-text); }
 .tea-pick-amounts > button:hover, .tea-pick-amounts label:focus-within { border-color: var(--tea-gold); }
-.tea-pick-amounts > button[aria-pressed='true'] { border-color: transparent; background: rgb(var(--tea-gold-rgb) / 0.28); }
-.tea-pick-amounts b { white-space: nowrap; font-size: var(--fs-ui-13); font-weight: 500; line-height: 1.35; }
-.tea-pick-amounts small { font-size: var(--fs-ui-11); line-height: 1.35; color: var(--tea-gold-lt); }
-.tea-pick-amounts label { flex-direction: row; gap: 2px; padding: 0 var(--space-1); }
+.tea-pick-amounts > button[aria-pressed='true'] { border-color: transparent; background: rgb(var(--tea-gold-rgb) / 0.3); }
+.tea-pick-amounts b { white-space: nowrap; font-size: var(--fs-ui-14); font-weight: 500; line-height: 1.35; }
+.tea-pick-amounts small { font-size: var(--fs-ui-12); line-height: 1.35; color: var(--tea-gold-lt); }
+.tea-pick-amounts label { flex-direction: row; gap: calc(var(--space-1) / 2); padding: 0 var(--space-1); }
 .tea-pick-amounts label > button { min-height: var(--tap-min); font-size: var(--fs-ui-12); color: var(--tea-gold-lt); }
 .tea-pick-amounts input { width: 100%; min-width: 0; padding: 0; border: 0; background: transparent; text-align: center; font-size: var(--fs-ui-16); color: var(--tea-text); outline: 0; box-shadow: none !important; }
-.tea-pick-amounts input::placeholder { font-size: var(--fs-ui-13); color: var(--tea-text-sec); }
-
-/* A wide list: everything on one line, the figures read straight down. */
-@container (min-width: 620px) {
-  .tea-pick-row {
-    column-gap: 14px; padding: var(--space-2) var(--space-3); row-gap: 0;
-    grid-template-columns: 44px auto minmax(0, 1fr) 72px 124px 84px;
-    grid-template-areas: 'photo name facts rate step add' 'open open open open open open';
-  }
-  .tea-pick-row--plain { grid-template-columns: 44px auto minmax(0, 1fr) 90px; grid-template-areas: 'photo name facts add'; }
-  .tea-pick-photo { width: var(--pick-h); height: var(--pick-h); }
-  .tea-pick-name { max-width: 24ch; font-size: var(--fs-ui-16); }
-  .tea-pick-facts, .tea-pick-rate { font-size: var(--fs-ui-13); }
-  .tea-pick-step { grid-template-columns: 36px minmax(0, 1fr) 36px; }
-  .tea-pick-amounts { justify-self: end; width: min(100%, 560px); padding: var(--space-2) 0 calc(var(--space-1) / 2); }
-}
+.tea-pick-amounts input::placeholder { font-size: var(--fs-ui-14); font-style: italic; color: var(--tea-text-sec); }
 
 @media (min-width: 1024px) {
-  .tea-pick--rail { display: grid; grid-template-columns: 224px minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: 'ware search' 'by list' 'side list'; }
-  .tea-pick--rail .tea-pick-bar { display: contents; }
-  .tea-pick--rail .tea-pick-switch { margin: var(--space-3) var(--space-3) 0; }
-  .tea-pick--rail .tea-pick-switch button { flex: 1; }
-  .tea-pick--rail .tea-pick-ware { grid-area: ware; }
-  .tea-pick--rail .tea-pick-by { grid-area: by; margin-top: var(--space-2); }
-  .tea-pick--rail .tea-pick-search { grid-area: search; margin: var(--space-3) var(--space-4) 0; }
-  .tea-pick--rail .tea-pick-search input { font-size: var(--fs-ui-14); }
-  .tea-pick--rail .tea-pick-side { grid-area: side; min-height: 0; overflow-y: auto; border: 0; padding: var(--space-2) var(--space-3); }
-  .tea-pick--rail .tea-pick-list { grid-area: list; padding: var(--space-3) var(--space-4); }
-  .tea-pick--rail .tea-pick-types, .tea-pick--rail .tea-pick-faces { display: flex; max-height: none; flex-flow: column nowrap; align-items: stretch; gap: 2px; padding: 0; overflow: visible; }
-  .tea-pick--rail .tea-pick-types button, .tea-pick--rail .tea-pick-faces button { flex: none; flex-direction: row; justify-content: flex-start; gap: var(--space-3); height: var(--pick-h); padding: 0 var(--space-2); text-align: left; font-family: var(--font-body); font-size: var(--fs-ui-14); }
-  .tea-pick--rail .tea-pick-faces button { height: var(--space-12); }
-  .tea-pick--rail .tea-pick-faces button[data-fold] { display: flex; }
-  .tea-pick--rail .tea-pick-more { display: none !important; }
-  .tea-pick--rail .tea-pick-faces button > span:not([style]) { font-size: var(--fs-ui-14); }
-  .tea-pick--rail .tea-pick-faces button[aria-pressed='true'] { background: var(--tea-elevated); }
-  .tea-pick--rail .tea-pick-faces button[aria-pressed='true'] > :first-child { outline: 0; }
-  .tea-pick--rail .tea-pick-side em { display: block; margin-left: auto; font-size: var(--fs-ui-12); color: var(--tea-gold-lt); }
+  .tea-pick-bar, .tea-pick-side { gap: var(--space-6); }
+  .tea-pick-search input { font-size: var(--fs-ui-15); }
+  /* Every seller at once: a wide screen has the room. */
+  .tea-pick-faces { display: flex; flex-wrap: wrap; max-height: none; }
+  .tea-pick-faces button { width: 68px; }
+  .tea-pick-faces button[data-fold] { display: flex; }
+  .tea-pick-more { display: none !important; }
+  .tea-pick-amounts { grid-template-columns: repeat(auto-fit, minmax(80px, 104px)); justify-content: end; }
 }

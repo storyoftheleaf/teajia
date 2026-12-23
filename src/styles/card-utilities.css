@@ -4782,6 +4782,8 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   border-color: rgb(var(--tea-gold-rgb) / 0.42);
   border-radius: var(--radius-control);
 }
+/* On the invoice or the order: the box stays lit until it is tapped off. */
+.tea-ledger-shop .tea-weigh-price[aria-pressed="true"] { border-color: transparent; background: rgb(var(--tea-gold-rgb) / 0.3); color: var(--tea-gold-lt); }
 .tea-ledger-shop .tea-weigh-price > :only-child { margin-inline: auto; }
 .tea-ledger-shop .tea-weigh-price .num { font-size: var(--fs-ui-15); }
 /* Gold figures on the dark ground only: on cream they are too pale to read. */
@@ -4844,7 +4846,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 @media (min-width: 390px) and (max-width: 639px) { .tea-ledger-jump-row .tea-ledger-jump { column-gap: 13px; } }
 @media (max-width: 359px) {
   .tea-ledger-jump-row .tea-ledger-jump { column-gap: 5px; }
-  .tea-ledger-jump-row .tea-ledger-jump a { font-size: calc(var(--fs-ui-14) * var(--display-small-scale)); }
+  .tea-ledger-jump-row .tea-ledger-jump :is(a, button) { font-size: calc(var(--fs-ui-14) * var(--display-small-scale)); }
 }
 
 /* The amount list on a phone: the tea page's ledge in its own brown, running
@@ -5038,7 +5040,7 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   .tea-square-han { font-size: var(--fs-ui-30); }
   .tea-square-price { font-size: var(--fs-ui-20); }
 }
-.tea-ledger-jump a {
+.tea-ledger-jump :is(a, button) {
   display: inline-flex;
   align-items: center;
   min-height: var(--tap-min);
@@ -5048,8 +5050,9 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   transition: color 160ms ease;
   font-weight: var(--fw-medium);
 }
-.tea-ledger-jump a:hover,
-.tea-ledger-jump a:focus-visible {
+.tea-ledger-jump :is(a, button):hover,
+.tea-ledger-jump :is(a, button):focus-visible,
+.tea-ledger-jump button[aria-pressed="true"] {
   color: var(--tea-gold-lt);
 }
 /* The list ends on a line of its own, then leads on, instead of an empty block. */
