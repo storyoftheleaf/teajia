@@ -692,7 +692,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
                     type="button"
                     role="tab"
                     id={`${screenId}-${tab.id}`}
-                    aria-controls={screenId}
+                    aria-controls={`${screenId}-compact ${screenId}-wide`}
                     tabIndex={active ? 0 : -1}
                     aria-selected={active}
                     onClick={() => handleSwitchMode(tab.id)}
@@ -870,12 +870,13 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
       </div>
 
       {/* ── BODY ── */}
-      <div className="flex-1 min-h-0 flex flex-col" id={screenId} role="tabpanel" aria-labelledby={`${screenId}-${mode}`}>
+      <div className="flex-1 min-h-0 flex flex-col">
 
         {/* ══════════════════════════════════════════════
             MOBILE PATH, hidden on lg+, original layout
             ══════════════════════════════════════════════ */}
-        <div className="flex flex-col flex-1 min-h-0 lg:hidden">
+        <div className="flex flex-col flex-1 min-h-0 lg:hidden"
+          role="tabpanel" id={`${screenId}-compact`} aria-labelledby={`${screenId}-${mode}`}>
 
           {/* Search bar for Orders. Library keeps its search, view and +
               in its own one row of controls; Source has the chips strip. */}
@@ -1060,7 +1061,8 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
         {/* ══════════════════════════════════════════════════
             DESKTOP PATH, hidden on mobile, two-column split
             ══════════════════════════════════════════════════ */}
-        <div className="hidden lg:flex flex-row flex-1 min-h-0 overflow-hidden">
+        <div className="hidden lg:flex flex-row flex-1 min-h-0 overflow-hidden"
+          role="tabpanel" id={`${screenId}-wide`} aria-labelledby={`${screenId}-${mode}`}>
 
           {/* ── LEFT COLUMN (list rail), widens at larger breakpoints so the
               cards breathe and the empty detail panel doesn't read as dead

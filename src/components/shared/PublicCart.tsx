@@ -635,14 +635,14 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
         : placedOrder ? receiptWhatsApp && placedOrder.viaWhatsApp && !placedOrder.paymentDeadline
         ? <a className="btn-primary btn-primary-lg w-full whitespace-nowrap btn-words" href={buildWhatsAppUrl(receiptWhatsApp, receiptMessage)} target="_blank" rel="noopener noreferrer">Discuss this order on WhatsApp</a>
         : <Button fullWidth onClick={onClose}>Continue browsing</Button> : cart.length > 0 ? <>
-        <div className="flex items-center gap-4">
-          <div className="flex flex-col gap-1 shrink-0">
-            <span className="num text-ui-26 leading-none text-tea-text"><span className="sr-only">{cart.every(item => item.category === 'tea') ? 'Tea subtotal' : 'Tea & teaware subtotal'} </span>{formatTotal(subtotal)}</span>
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <div className="flex flex-auto flex-col gap-1">
+            <span className="num whitespace-nowrap text-ui-26 leading-none text-tea-text"><span className="sr-only">{cart.every(item => item.category === 'tea') ? 'Tea subtotal' : 'Tea & teaware subtotal'} </span>{formatTotal(subtotal)}</span>
             <span className="font-body text-ui-11 leading-none text-tea-text-sec">{elsewhere ? 'We answer on WhatsApp' : details.delivery === 'bali-pickup' ? 'Free pickup' : 'Shipping charged later'}</span>
           </div>
           {elsewhere && askElsewhere
-            ? <a className="btn-primary btn-primary-lg flex-1 min-w-0 whitespace-nowrap" href={buildWhatsAppUrl(whatsappNumber!, elsewhereMessage)} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
-            : <Button type="submit" form="checkout-form" fullWidth className="flex-1 min-w-0 " loading={isPersisting} disabled={unavailable}>{isPersisting ? 'Saving request…' : 'Place order request'}</Button>}
+            ? <a className="btn-primary btn-words btn-sm grow shrink-0" href={buildWhatsAppUrl(whatsappNumber!, elsewhereMessage)} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+            : <Button type="submit" form="checkout-form" size="sm" className="btn-words grow shrink-0" loading={isPersisting} disabled={unavailable}>{isPersisting ? 'Saving request…' : 'Place order request'}</Button>}
         </div>
       </> : <Button variant="secondary" fullWidth onClick={onClose}>Continue browsing</Button>}
     </div></div>

@@ -11,11 +11,11 @@ import type { TeaSample, SampleSet, SampleSetPurpose, SampleStatus } from './typ
 import type { TeaType, TeaCompassEntry } from '../components/TeaCompass/types';
 import { TEA_TYPES, createEmptyEntry, generateTeaKey } from '../components/TeaCompass/types';
 import {
-  GRADUATION_FALLBACK_CURRENCY, graduationCurrencyDefault, graduationNeedsCost, graduationPayload,
+  graduationCurrencyDefault, graduationNeedsCost, graduationPayload,
 } from './graduation';
 import { plainCostWords } from '../lib/costRefusalWords';
-import { enteredNumber } from '../admin/productUpdatePayload';
-import { CURRENCY_LABELS } from '../components/TeaCompass/PricingRow';
+import { useFocusTrap } from '../hooks/useFocusTrap';
+import { SampleCostPrompt } from './SampleCostPrompt';
 import { useTeaCompassStore } from '../lib/teaCompassStore';
 import { useNotesStore } from '../lib/notesStore';
 import { AutocompleteInput } from '../components/TeaCompass/AutocompleteInput';
@@ -71,6 +71,8 @@ function QuickAddSheet({ setId, sourceName, sourceId, onClose }: QuickAddSheetPr
   const [grams, setGrams] = useState(10);
   const [region, setRegion] = useState('');
   const [addedFeedback, setAddedFeedback] = useState(false);
+  const field = React.useId();
+  const dialog = useFocusTrap(true, { visibleOnly: true });
 
   // Per-sample vendor state — initialized from batch source
   const [localVendorId, setLocalVendorId] = useState<string | undefined>(sourceId);
@@ -186,12 +188,13 @@ function QuickAddSheet({ setId, sourceName, sourceId, onClose }: QuickAddSheetPr
         animate={{ y: 0 }}
         exit={{ y: '100%' }}
         transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-        className="w-full max-w-lg bg-tea-surface rounded-t-xl lg:rounded-xl"
-        style={{ maxHeight: 'min(calc(100dvh - 60px), 90vh)' }}
+        className="flex max-h-full w-full max-w-lg flex-col bg-tea-surface rounded-t-xl lg:rounded-xl pb-nav"
+        ref={dialog} role="dialog" aria-modal="true" aria-label="Add sample"
+        onKeyDown={event => { if (event.key === 'Escape' && !event.defaultPrevented) onClose(); }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-4 pt-4 pb-3"
+        <div className="flex shrink-0 items-center justify-between px-4 pt-4 pb-3"
              style={{ borderBottom: '1px solid var(--tea-accent-sub)' }}>
           <div className="flex items-center gap-2">
             <button onClick={onClose} className="tap-target nav-control nav-control-close" aria-label="Close">
@@ -213,7 +216,7 @@ function QuickAddSheet({ setId, sourceName, sourceId, onClose }: QuickAddSheetPr
           </AnimatePresence>
         </div>
 
-        <div className="px-4 pt-3 pb-4 space-y-3">
+        <div className="min-h-0 overflow-y-auto overscroll-contain px-4 pt-3 pb-4 space-y-3">
           {/* Vendor — same row style as CaptureCard */}
           <VendorStrip
             vendorName={localVendorName}
@@ -226,10 +229,11 @@ function QuickAddSheet({ setId, sourceName, sourceId, onClose }: QuickAddSheetPr
 
           {/* Name — outside any overflow container so autocomplete dropdown isn't clipped */}
           <div>
-            <label className="text-ui-12 text-tea-text-sec block mb-1.5">
+            <label htmlFor={field + '-name'} className="text-ui-12 text-tea-text-sec block mb-1.5">
               Tea Name <span className="text-tea-text-dim normal-case tracking-normal">— required</span>
             </label>
             <AutocompleteInput
+              id={field + '-name'}
               value={name}
               onChange={setName}
               suggestions={varietySuggestions}
@@ -253,8 +257,8 @@ function QuickAddSheet({ setId, sourceName, sourceId, onClose }: QuickAddSheetPr
           {/* Type + Year on one row */}
           <div className="grid grid-cols-2 gap-2">
             <div>
-              <label className="text-ui-12 text-tea-text-sec block mb-1.5">Type</label>
-              <select
+              <label htmlFor={field + '-type'} className="text-ui-12 text-tea-text-sec block mb-1.5">Type</label>
+              <select id={field + '-type'}
                 value={type || ''}
                 onChange={(e) => setType((e.target.value as TeaType) || undefined)}
                 className={inputCls + ' appearance-none cursor-pointer'}
@@ -267,8 +271,8 @@ function QuickAddSheet({ setId, sourceName, sourceId, onClose }: QuickAddSheetPr
               </select>
             </div>
             <div>
-              <label className="text-ui-12 text-tea-text-sec block mb-1.5">Year</label>
-              <input
+              <label htmlFor={field + '-year'} className="text-ui-12 text-tea-text-sec block mb-1.5">Year</label>
+              <input id={field + '-year'}
                 type="number"
                 value={year}
                 onChange={(e) => setYear(e.target.value)}
@@ -281,8 +285,8 @@ function QuickAddSheet({ setId, sourceName, sourceId, onClose }: QuickAddSheetPr
 
           {/* Region */}
           <div>
-            <label className="text-ui-12 text-tea-text-sec block mb-1.5">Region</label>
-            <input
+            <label htmlFor={field + '-region'} className="text-ui-12 text-tea-text-sec block mb-1.5">Region</label>
+            <input id={field + '-region'}
               type="text"
               value={region}
               onChange={(e) => setRegion(e.target.value)}
@@ -294,18 +298,19 @@ function QuickAddSheet({ setId, sourceName, sourceId, onClose }: QuickAddSheetPr
 
           {/* Grams */}
           <div>
-            <label className="text-ui-12 text-tea-text-sec block mb-1.5">Grams</label>
+            <label htmlFor={field + '-grams'} className="text-ui-12 text-tea-text-sec block mb-1.5">Grams</label>
             <div className="flex flex-wrap gap-1 items-center">
               {SAMPLE_GRAM_PRESETS.map((g) => (
                 <button
                   key={g}
+                  aria-pressed={grams === g}
                   className={`pill num ${grams === g ? 'pill-active' : ''}`}
                   onClick={() => setGrams(g)}
                 >
                   {g}g
                 </button>
               ))}
-              <input
+              <input id={field + '-grams'}
                 type="number"
                 min="1"
                 max="500"
@@ -324,7 +329,7 @@ function QuickAddSheet({ setId, sourceName, sourceId, onClose }: QuickAddSheetPr
         </div>
 
         {/* Add button */}
-        <div className="px-4 pb-5 pt-1">
+        <div className="shrink-0 px-4 pb-5 pt-1">
           <button
             onClick={handleAdd}
             disabled={!name.trim()}
@@ -580,6 +585,7 @@ function CompassImportModal({ setId, onClose, defaultVendorId, defaultVendorName
 
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [query, setQuery] = useState('');
+  const dialog = useFocusTrap(true, { visibleOnly: true });
 
   const filtered = candidates.filter(e =>
     !query.trim() || e.name.toLowerCase().includes(query.toLowerCase())
@@ -615,8 +621,9 @@ function CompassImportModal({ setId, onClose, defaultVendorId, defaultVendorName
         animate={{ y: 0 }}
         exit={{ y: '100%' }}
         transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-        className="w-full max-w-lg bg-tea-surface rounded-t-xl lg:rounded-xl p-4"
-        style={{ maxHeight: 'min(calc(100dvh - 60px), 90vh)' }}
+        className="flex max-h-full w-full max-w-lg flex-col bg-tea-surface rounded-t-xl lg:rounded-xl p-4 pb-nav-gap"
+        ref={dialog} role="dialog" aria-modal="true" aria-label="Import from Library"
+        onKeyDown={event => { if (event.key === 'Escape' && !event.defaultPrevented) onClose(); }}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between mb-3">
@@ -637,11 +644,12 @@ function CompassImportModal({ setId, onClose, defaultVendorId, defaultVendorName
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
+          aria-label="Search Library"
           placeholder="search"
           className="min-h-tap w-full bg-tea-bg text-tea-text rounded-md px-3 py-1.5 text-ui-16 mb-3
                      placeholder:text-tea-text-dim focus:outline-none focus:ring-1 focus:ring-tea-gold/30"
         />
-        <div className="overflow-y-auto mb-3" style={{ maxHeight: '40vh' }}>
+        <div className="min-h-0 overflow-y-auto overscroll-contain mb-3">
           {filtered.length === 0 ? (
             <p className="text-ui-16 text-tea-text-dim text-center py-4">No Library entries to import</p>
           ) : (
@@ -751,10 +759,8 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
   /* The one question a sample cannot answer for itself, asked at the moment it
      is needed and not a step earlier. Null when nothing is being graduated. */
   const [costPrompt, setCostPrompt] = useState<
-    { sample: TeaSample; entry: TeaCompassEntry | null; amount: string; currency: string } | null
+    { sample: TeaSample; entry: TeaCompassEntry | null } | null
   >(null);
-  const [costPromptError, setCostPromptError] = useState(false);
-  const [costPromptSaving, setCostPromptSaving] = useState(false);
 
   // Persisted Zustand state may hydrate after a direct /admin/samples?set=…
   // route renders. Reconcile the requested historical set when it appears.
@@ -776,10 +782,11 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
     nestedTriggerRef.current = document.activeElement as HTMLElement | null;
     setEditingSampleId(sampleId);
   }, []);
+  const nestedOpen = showLabels || editingSampleId != null || showQuickAdd || showCompassImport || costPrompt != null;
   useEffect(() => {
-    onNestedOverlayChange?.(showLabels || editingSampleId != null);
+    onNestedOverlayChange?.(nestedOpen);
     return () => onNestedOverlayChange?.(false);
-  }, [showLabels, editingSampleId, onNestedOverlayChange]);
+  }, [nestedOpen, onNestedOverlayChange]);
 
   const visibleSets = sampleSets.filter(s => !s.archived);
   const toList = () => { if (onBackToList) onBackToList(); else setView('batches'); };
@@ -940,31 +947,11 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
        ask, here, once, and only when the capture card does not already hold the
        answer. */
     if (graduationNeedsCost(compassEntry)) {
-      setCostPromptError(false);
-      setCostPrompt({
-        sample,
-        entry: compassEntry,
-        amount: '',
-        currency: graduationCurrencyDefault(compassEntry),
-      });
+      setCostPrompt({ sample, entry: compassEntry });
       return;
     }
     await runGraduation(sample, compassEntry, null);
   }, [compassEntries, runGraduation]);
-
-  const submitCostPrompt = useCallback(async () => {
-    if (!costPrompt) return;
-    // A typed 0 is an answer, and `enteredNumber` is the rule that keeps it one.
-    const amount = enteredNumber(costPrompt.amount);
-    if (amount === null || amount < 0) {
-      setCostPromptError(true);
-      return;
-    }
-    setCostPromptSaving(true);
-    const landed = await runGraduation(costPrompt.sample, costPrompt.entry, { amount, currency: costPrompt.currency });
-    setCostPromptSaving(false);
-    if (landed) setCostPrompt(null);
-  }, [costPrompt, runGraduation]);
 
   const handleStatusChange = useCallback((sampleId: string, status: SampleStatus) => {
     updateSampleStatus(sampleId, status);
@@ -1596,79 +1583,12 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
           shelf, and only when the capture card does not already hold it. */}
       <AnimatePresence>
         {costPrompt && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-modal flex items-end lg:items-center justify-center bg-black/60"
-            onClick={() => { if (!costPromptSaving) setCostPrompt(null); }}
-          >
-            <motion.div
-              initial={{ y: 24, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              exit={{ y: 24, opacity: 0 }}
-              onClick={(event) => event.stopPropagation()}
-              className="w-full lg:max-w-sm rounded-t-xl lg:rounded-xl border border-tea-border bg-tea-elevated p-4 pb-nav-gap lg:pb-4"
-            >
-              <p className="text-ui-16 text-tea-text">What did this cost?</p>
-              <p className="mt-1 text-ui-12 text-tea-text-sec">
-                {costPrompt.sample.name} goes on the shelf at three times what it cost, so this is the one
-                thing a sample cannot say for itself. Enter 0 if it was a gift.
-              </p>
-
-              <div className="mt-4 flex items-center gap-2">
-                <select
-                  value={costPrompt.currency}
-                  onChange={(event) => setCostPrompt(current => current && { ...current, currency: event.target.value })}
-                  aria-label="Currency"
-                  className="min-h-tap shrink-0 cursor-pointer rounded-md border border-tea-border bg-tea-surface px-2 text-ui-16 text-tea-text outline-none focus:border-tea-gold"
-                >
-                  {Object.entries(CURRENCY_LABELS).filter(([code]) => code !== 'UNK').map(([code, label]) => (
-                    <option key={code} value={code}>{label}</option>
-                  ))}
-                </select>
-                <input
-                  autoFocus
-                  type="number"
-                  inputMode="decimal"
-                  value={costPrompt.amount}
-                  onChange={(event) => {
-                    setCostPromptError(false);
-                    setCostPrompt(current => current && { ...current, amount: event.target.value });
-                  }}
-                  onKeyDown={(event) => { if (event.key === 'Enter') submitCostPrompt(); }}
-                  placeholder="Price paid"
-                  aria-label="Price paid"
-                  aria-invalid={costPromptError}
-                  className={`min-h-tap w-full min-w-0 rounded-md border bg-tea-surface px-3 text-ui-16 text-tea-text outline-none placeholder:text-tea-text-dim focus:border-tea-gold ${costPromptError ? 'border-tea-gold' : 'border-tea-border'}`}
-                />
-              </div>
-              {costPromptError && (
-                <p className="mt-2 text-ui-12 text-tea-text-sec">
-                  Enter what it cost, or 0 if it was a gift. Leaving it empty is not an answer.
-                </p>
-              )}
-
-              <div className="mt-5 flex items-center justify-between">
-                <button
-                  type="button"
-                  disabled={costPromptSaving}
-                  onClick={() => setCostPrompt(null)}
-                  className="tap-target min-h-tap px-1 text-ui-12 text-tea-text-sec hover:text-tea-text disabled:opacity-40"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="button"
-                  disabled={costPromptSaving}
-                  onClick={submitCostPrompt}
-                  className="btn-secondary tap-target"
-                >
-                  {costPromptSaving ? 'Adding' : 'Add to inventory'}
-                </button>
-              </div>
-            </motion.div>
-          </motion.div>
+          <SampleCostPrompt
+            name={costPrompt.sample.name}
+            defaultCurrency={graduationCurrencyDefault(costPrompt.entry)}
+            onSave={cost => runGraduation(costPrompt.sample, costPrompt.entry, cost)}
+            onClose={() => setCostPrompt(null)}
+          />
         )}
       </AnimatePresence>
     </>
@@ -1684,6 +1604,7 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
   const [holdingProductId, setHoldingProductId] = useState(sample?.inventoryHoldingProductId || '');
   const [holdingMessage, setHoldingMessage] = useState('');
   const [confirmingUse, setConfirmingUse] = useState(false);
+  const dialog = useFocusTrap(true, { visibleOnly: true });
   const [usingHolding, setUsingHolding] = useState(false);
   const holdingRequestInFlightRef = useRef(false);
   const useHoldingButtonRef = useRef<HTMLButtonElement>(null);
@@ -1843,8 +1764,8 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
         animate={{ y: 0 }}
         exit={{ y: '100%' }}
         transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-        className="w-full max-w-lg bg-tea-surface rounded-t-xl lg:rounded-xl p-4 pb-nav-gap"
-        style={{ maxHeight: 'min(calc(100dvh - 44px - env(safe-area-inset-bottom, 0px) - 60px), 90vh)' }}
+        className="flex max-h-full w-full max-w-lg flex-col bg-tea-surface rounded-t-xl lg:rounded-xl p-4 pb-nav-gap"
+        ref={dialog} role="dialog" aria-modal="true" aria-label="Edit sample"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-2 mb-4">
@@ -1854,7 +1775,7 @@ function SampleEditModal({ sampleId, onClose }: { sampleId: string; onClose: () 
           <h3 className="text-ui-16 font-semibold text-tea-text">Edit sample</h3>
         </div>
 
-        <div className="space-y-3 overflow-y-auto" style={{ maxHeight: '60vh' }}>
+        <div className="min-h-0 space-y-3 overflow-y-auto overscroll-contain">
           <div>
             <label className="text-ui-12 text-tea-text-sec block mb-1">Name</label>
             <AutocompleteInput

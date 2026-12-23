@@ -6,6 +6,17 @@ test.describe('Curate responsive preservation', () => {
   test.beforeEach(async ({ page }) => { await installCompassHarness(page); });
   test.afterEach(async ({ page }) => expectNoUnhandledCompassApi(page));
 
+  test('fair capture lets a keyboard user choose and retain the next bag kind', async ({ page }) => {
+    await page.goto('/admin/compass/fair');
+    const fair = page.getByRole('region', { name: 'Tea fair capture' });
+    const kinds = fair.getByRole('radiogroup', { name: 'Kind of tea' });
+    await kinds.getByText('Green', { exact: true }).click();
+    await kinds.getByRole('radio', { name: /Green/ }).press('ArrowRight');
+    await expect(kinds.getByRole('radio', { name: /White/ })).toBeChecked();
+    await page.reload();
+    await expect(kinds.getByRole('radio', { name: /White/ })).toBeChecked();
+  });
+
   test('capture document never overflows horizontally', async ({ page }) => {
     await openCompass(page);
     const dimensions = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth }));
@@ -85,7 +96,11 @@ test.describe('Curate responsive preservation', () => {
       await expect(tabs.getByRole('tab', { name: 'Source', selected: true })).toBeVisible();
     }
     await page.keyboard.press('Enter');
-    await expect(page.getByRole('tabpanel', { name: 'Library', exact: true })).toBeVisible();
+    const panel = page.getByRole('tabpanel', { name: 'Library', exact: true });
+    await expect(panel).toHaveCount(1);
+    await expect(panel).toBeVisible();
+    const selected = page.getByRole('tab', { name: 'Library', selected: true });
+    expect((await selected.getAttribute('aria-controls'))?.split(' ')).toContain(await panel.getAttribute('id'));
     await expect(page.getByRole('heading', { name: 'No tea encounters yet' })).toBeVisible();
     await tabs.getByRole('tab', { name: 'Library', selected: true }).press('Home');
     await page.keyboard.press('Space');

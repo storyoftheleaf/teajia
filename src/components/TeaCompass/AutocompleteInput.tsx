@@ -22,6 +22,7 @@ function isNotDismissed(text: string): boolean {
 }
 
 interface AutocompleteInputProps {
+  id?: string;
   value: string;
   onChange: (value: string) => void;
   suggestions: string[];
@@ -36,6 +37,7 @@ interface AutocompleteInputProps {
 }
 
 export const AutocompleteInput: React.FC<AutocompleteInputProps> = ({
+  id,
   value,
   onChange,
   suggestions,
@@ -186,6 +188,7 @@ export const AutocompleteInput: React.FC<AutocompleteInputProps> = ({
   return (
     <div className="flex-1 min-w-0 relative" ref={containerRef}>
       <input
+        id={id}
         ref={inputRef}
         type="text"
         value={value}

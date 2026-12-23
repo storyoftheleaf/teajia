@@ -16,7 +16,6 @@
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { useStepParam } from '../../hooks/useStepParam';
 import { filterPublicWisdomEntries, type PublicWisdomNodeState } from './publicIndexVisibility';
 import { WisdomPlate } from './WisdomPlate';
 import { Helmet } from 'react-helmet-async';
@@ -291,23 +290,29 @@ export const SearchEverywhere: React.FC<{ query: string; className?: string }> =
 // page should find the original result set, without a step per keystroke.
 export function useWisdomQuery() {
   const [params, setParams] = useSearchParams();
-  const setQuery = (text: string) => {
-    const next = new URLSearchParams(params);
-    if (text) next.set('q', text);
-    else next.delete('q');
+  const refine = (key: 'q' | 'view', value: string) => {
+    // BrowserRouter writes the address before its transition renders. Typing
+    // immediately after sorting must retain the choice already in the URL.
+    const next = new URLSearchParams(window.location.search);
+    if (value) next.set(key, value);
+    else next.delete(key);
     setParams(next, { replace: true }); // history: refine
   };
-  return { query: params.get('q') ?? '', setQuery };
+  return {
+    query: params.get('q') ?? '',
+    setQuery: (text: string) => refine('q', text),
+    sort: params.get('view'),
+    setSort: (view: string) => refine('view', view),
+  };
 }
 
 export function useWisdomFilters<View extends string>(views: readonly { id: View }[]) {
-  const { query, setQuery } = useWisdomQuery();
-  const [sort, setSort] = useStepParam('view');
+  const { query, setQuery, sort, setSort } = useWisdomQuery();
   return {
     query,
     setQuery,
     view: views.find(option => option.id === sort)?.id ?? views[0].id,
-    setView: (next: View) => setSort(next === views[0].id ? null : next, { refine: true }), // history: refine
+    setView: (next: View) => setSort(next === views[0].id ? '' : next),
   };
 }
 

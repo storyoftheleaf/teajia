@@ -27,6 +27,11 @@ for (const path of ['/wisdom', '/wisdom/cultivars']) {
     if (path.endsWith('cultivars')) await alphabetical.click();
     await search.pressSequentially('Rou Gui');
     await expect(search).toHaveValue('Rou Gui');
+    if (path.endsWith('cultivars')) {
+      await expect.poll(() => Object.fromEntries(new URL(page.url()).searchParams)).toMatchObject({
+        q: 'Rou Gui', view: 'alphabetical',
+      });
+    }
     expect(await page.evaluate(() => window.history.length)).toEqual(history);
     await page.locator(`a[href="${plant}"]`).first().click();
     await expect(page.getByRole('heading', { name: /Rou Gui/i }).first()).toBeVisible();

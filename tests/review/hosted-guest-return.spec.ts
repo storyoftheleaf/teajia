@@ -145,7 +145,16 @@ test('the guest keeps a reflection private and controls their contribution', asy
     await localOnly(peerContext);
     const peer = await peerContext.newPage();
     await signInFromSeat(peer, otherSeat, 'sol');
-    await expect(peer.getByRole('region', { name: 'Your Guest Book entry' })).toBeVisible();
+    // Sol's seat starts unclaimed. Signing in alone must not attach a guest's
+    // attendance to an account. Later widths can reuse the same fixture shop.
+    const keep = peer.getByRole('button', { name: 'Keep this sit', exact: true });
+    const peerEntry = peer.getByRole('region', { name: 'Your Guest Book entry' });
+    await expect(keep.or(peerEntry)).toBeVisible();
+    if (await keep.isVisible()) {
+      await expect(peer.getByRole('region', { name: 'Private reflection' })).toHaveCount(0);
+      await keep.click();
+    }
+    await expect(peerEntry).toBeVisible();
     await expect(peer.getByText(contribution)).toHaveCount(0);
     await expect(peer.getByRole('textbox', { name: 'Only you can read this' })).toHaveValue('');
     const peerSession = await login(peer, 'sol');

@@ -204,7 +204,7 @@ export const FairCapture: React.FC = () => {
 
   // A full-screen takeover: the camera replaces the app, over the bottom bar.
   return createPortal(
-    <div className="fixed inset-0 z-takeover flex flex-col bg-tea-bg text-tea-text" data-testid="fair-capture">
+    <section className="fixed inset-0 z-takeover flex flex-col bg-tea-bg text-tea-text" data-testid="fair-capture" aria-label="Tea fair capture">
       <input ref={cameraInput} type="file" accept="image/*" capture="environment" className="hidden"
         onChange={e => { const files = e.target.files; const kind = pendingKind.current; const bag = pendingBag.current; void (async () => {
           await fromFiles(files, kind, bag);
@@ -216,7 +216,7 @@ export const FairCapture: React.FC = () => {
         <button type="button" className="btn btn-quiet btn-sm tap-target" onClick={() => (view === 'today' ? setView(null) : back())}>
           <ChevronLeft size={16} aria-hidden /> Back
         </button>
-        <p className="font-serif text-ui-18">{view === 'today' ? 'Today' : `Maker ${day.maker}`}</p>
+        <h1 className="font-serif text-ui-18">{view === 'today' ? 'Today' : `Maker ${day.maker}`}</h1>
         <button type="button" className="btn btn-quiet btn-sm tap-target text-tea-gold" onClick={() => setView(view === 'today' ? null : 'today')}>
           {view === 'today' ? `${bagsToday} bags` : `Today · ${bagsToday}`}
         </button>
@@ -266,7 +266,7 @@ export const FairCapture: React.FC = () => {
         )}
 
       {peek && <ShotPeek shot={peek} onClose={() => setPeek(null)} onRemove={() => void removeShot(peek)} />}
-    </div>,
+    </section>,
     document.body,
   );
 };
@@ -335,11 +335,12 @@ const ShotPeek: React.FC<{ shot: FairShot; onClose: () => void; onRemove: () => 
 const KindChips: React.FC<{ chosen: string; onChoose: (letter: string) => void }> = ({ chosen, onChoose }) => (
   <div className="grid grid-cols-6 gap-1 px-3 pt-2" role="radiogroup" aria-label="Kind of tea" data-testid="fair-kinds">
     {FAIR_KINDS.map(k => (
-      <button key={k.letter} type="button" role="radio" aria-checked={chosen === k.letter} onClick={() => onChoose(k.letter)}
-        className={`flex h-[var(--fair-chip-h)] flex-col items-center justify-center border border-tea-border text-tea-text ${chosen === k.letter ? 'bg-tea-gold/20' : ''}`}>
+      <label key={k.letter}
+        className={`flex h-[var(--fair-chip-h)] cursor-pointer flex-col items-center justify-center border border-tea-border text-tea-text focus-within:border-tea-gold ${chosen === k.letter ? 'bg-tea-gold/20' : ''}`}>
+        <input type="radio" className="sr-only" name="fair-kind" value={k.letter} checked={chosen === k.letter} onChange={() => onChoose(k.letter)} />
         <span className="font-serif text-ui-18 leading-none">{k.letter}</span>
         <span className="text-ui-10 leading-tight">{k.word}</span>
-      </button>
+      </label>
     ))}
   </div>
 );
