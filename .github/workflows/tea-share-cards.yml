@@ -15,7 +15,6 @@ on:
     paths:
       - functions/teaShareCard.ts
       - scripts/tea-share-cards.mjs
-      - src/components/article/SharePanel.tsx
 
 concurrency:
   group: tea-share-cards

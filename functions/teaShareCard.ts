@@ -13,6 +13,7 @@
  * it takes them there"; Share sends the link alone and the card rides on it.
  */
 import { hasOwnGivenName } from '../shared/catalog/teaIdentity';
+import { shopLeafPhoto } from '../src/lib/photoPlaces';
 
 /** Bump to redraw every card (a change to the drawing itself). */
 export const TEA_CARD_VERSION = 1;
@@ -35,17 +36,12 @@ export interface TeaCardInputs {
   plate: { kind?: string; pinyin?: string; chinese?: string; year?: string };
 }
 
-/** The leaf photo when the tea has one (a file named …leaf…), else its first photo. Same rule as shopLeafPhoto. */
-function leafPhoto(image?: string | null, more?: readonly string[] | null): string | undefined {
-  const photos = [image, ...(more ?? [])].filter((url): url is string => Boolean(url));
-  return photos.find(url => /(^|[-_/.])leaf([-_.]|$)/i.test(url.split('?')[0].split('/').pop() ?? '')) ?? photos[0];
-}
-
 export function teaCardInputs(p: TeaCardSource): TeaCardInputs | null {
   const given = (p.given_name ?? '').trim();
   const product = (p.product_name ?? '').trim();
   const title = hasOwnGivenName(given, product) ? given : product;
-  const image = leafPhoto(p.image_url, p.additional_images);
+  // The photo the Share sheet's card picks (productShareCard): the leaf shot, else the tea's own.
+  const image = shopLeafPhoto(p.image_url, p.additional_images) ?? (p.image_url || p.additional_images?.[0]);
   // The card is there to show the tea; a tea with no photo keeps the site's picture.
   if (!title || !image) return null;
   const year = p.year == null || p.year === '' ? undefined : String(p.year);
@@ -55,7 +51,8 @@ export function teaCardInputs(p: TeaCardSource): TeaCardInputs | null {
     plate: {
       kind: p.type?.trim() || undefined,
       pinyin: product && product !== title ? product : undefined,
-      chinese: p.chinese_name?.trim() || undefined,
+      // Characters only, as the Share sheet's card draws them (productIdentity).
+      chinese: p.chinese_name?.replace(/[0-9A-Za-z\s]/g, '') || undefined,
       year,
     },
   };

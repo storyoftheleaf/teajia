@@ -35,6 +35,7 @@ if (!res.ok) throw new Error(`the tea list answered ${res.status}`);
 const teas = await res.json();
 
 const todo = [];
+let failed = 0;
 for (const tea of teas) {
   const inputs = teaCardInputs(tea);
   if (!tea.id || !inputs) continue;
@@ -55,6 +56,15 @@ try {
       try {
         const b64 = await page.evaluate(async (card) => {
           await document.fonts.ready;
+          // The drawing goes on without a photo that will not load, and a card
+          // is kept for good under its name: load the photo first or draw nothing.
+          if (card.image) {
+            const { mediaUrl } = await import('/src/lib/mediaUrl.ts');
+            const photo = new Image();
+            photo.crossOrigin = 'anonymous';
+            photo.src = mediaUrl(card.image);
+            await photo.decode().catch(() => { throw new Error(`the photo did not load: ${card.image}`); });
+          }
           const { renderShareCard } = await import('/src/components/article/SharePanel.tsx');
           const { mediaUrl } = await import('/src/lib/mediaUrl.ts');
           const blob = await renderShareCard({ id: 'card', slug: 'card', kicker: 'Teajia · Shop', ...card, image: card.image ? mediaUrl(card.image) : undefined }, 'landscape');
@@ -73,6 +83,7 @@ try {
         }
         console.log(`drew ${name}: ${key}`);
       } catch (e) {
+        failed += 1;
         // One tea's photo that will not load leaves that tea on its photo; the rest go on.
         console.error(`could not draw ${name}: ${e instanceof Error ? e.message : e}`);
       }
@@ -81,4 +92,9 @@ try {
 } finally {
   await browser?.close();
   await server.close();
+}
+// A run that could not draw something shows red, so it is seen.
+if (failed) {
+  console.error(`${failed} of ${todo.length} cards were not drawn`);
+  process.exitCode = 1;
 }

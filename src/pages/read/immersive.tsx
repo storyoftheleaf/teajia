@@ -76,7 +76,7 @@ import { isArticleVisible, useIsReadOwner, useReadPublishState } from './publish
 import type { ReadPublishOverrides } from './articleLive';
 import PublishControl from './PublishControl';
 import { usePublicationChecking } from './PublicationCheck';
-import { useCardShare, type ShareTarget } from '../../components/shared/CardShare';
+import { useCardShare } from '../../components/shared/CardShare';
 import { C, F, S, ImmersiveRoot, ProgressTrack, ReadRoomBar, ReadRoomMasthead } from './readRoomFrame';
 // The frame of a Read page lives in readRoomFrame.tsx so a page's loading outline can draw it without this file.
 export { C, F, S, ImmersiveRoot, ProgressTrack, ReadRoomBar, ReadRoomMasthead };
@@ -317,9 +317,6 @@ export const ShareButton: React.FC<{ variant: 'bar' | 'end' }> = ({ variant }) =
   const checkingPublication = usePublicationChecking();
   const { pathname } = useLocation();
   const known = React.useContext(ReadShareContext);
-  // Read off the page once it is drawn, and held steady: the bar re-renders on every scroll tick.
-  const [target, setTarget] = useState<ShareTarget | null>(null);
-  useEffect(() => { setTarget({ card: readShareArticle(pathname, known), url: window.location.href }); }, [pathname, known]);
   const { share, sheet } = useCardShare({ piece: true });
   const shareTrigger = React.useRef<HTMLButtonElement>(null);
   const press = () => share({ card: readShareArticle(pathname, known), url: window.location.href });
