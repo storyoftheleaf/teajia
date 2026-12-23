@@ -274,7 +274,6 @@ function MakeTable({ doors }: { doors: HostedTableDoor[] }) {
         onAnother={() => { setEdits({}); setTiming({ flow: '', until: '', moments: [], pourersBy: '' }); setOpen('day'); create.reset(); setTableId(null); }} />
     );
   }
-  const ready = Boolean(value.date && value.time);
   /** A tea space named in the card's space tray: kept, and the table set in it. */
   async function addSpace(named: { name: string; area: string }): Promise<string> {
     const before = new Set((places.data?.places ?? []).map(place => place.id));
@@ -294,7 +293,7 @@ function MakeTable({ doors }: { doors: HostedTableDoor[] }) {
       {create.isError && <p className={`${textClass} mt-3`} role="alert">{create.error.message}</p>}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <Link to="/account" className="btn-quiet tap-target">Cancel</Link>
-        <Button type="button" className={`tap-target${ready ? '' : ' htc-waiting'}`} disabled={create.isPending} onClick={make}>
+        <Button type="button" className="tap-target" disabled={create.isPending} onClick={make}>
           {create.isPending ? 'Making the table…' : 'Make the table'}
         </Button>
       </div>

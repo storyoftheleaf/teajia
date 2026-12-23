@@ -30,17 +30,22 @@ const THEME_TEXT_OVERRIDES: Partial<Record<TeaType, string>> = {
   Red: '#BE9189',
 };
 
-export const getThemeTextColor = (type: string) => {
+const getDarkThemeTextColor = (type: string) => {
   const normalized = normalizeTeaType(type);
   if (normalized && THEME_TEXT_OVERRIDES[normalized]) return THEME_TEXT_OVERRIDES[normalized]!;
   return getThemeColor(type);
 };
+
+// The type tints are tuned for espresso. Parchment needs dark ink, while
+// the swatch and the always-dark stock strip keep the original hue.
+export const getThemeTextColor = (type: string) =>
+  `var(--stock-kind-label, ${getDarkThemeTextColor(type)})`;
 
 /** Stock strip surfaces and readable text have different colour needs. */
 export const getStockTypeFinish = (type: string) => {
   const normalized = normalizeTeaType(type);
   if (normalized === 'Dark') return { tint: '#9D704E', text: '#C0A086', lightness: '.315' };
   if (normalized === 'Shou') return { tint: '#191A19', text: '#B0ACA6', lightness: '.275' };
-  const colour = getThemeTextColor(type);
+  const colour = getDarkThemeTextColor(type);
   return { tint: colour, text: colour, lightness: '.32' };
 };

@@ -1,3 +1,4 @@
+import { Button } from '../shared/Button';
 import { authPagePath } from '../../lib/authNavigation';
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -180,26 +181,26 @@ export const DiscoveryResult: React.FC<DiscoveryResultProps> = ({ profile, onRet
                 >
                   Adopt this
                 </button>
-                <button
+                <Button variant="plain"
                   type="button"
                   onClick={onRetake}
                   className="btn-quiet tap-target"
                 >
                   Retake instead
-                </button>
+                </Button>
               </div>
             </div>
           )}
           {drifted && observed.flavorLean && (
             <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec mt-2">
               That's a turn toward {FAMILY_LABEL[observed.flavorLean]} since you started.{' '}
-              <button
+              <Button variant="plain"
                 type="button"
                 onClick={onRetake}
                 className="btn-quiet tap-target"
               >
                 Refresh your profile
-              </button>{' '}
+              </Button>{' '}
               when it feels true.
             </p>
           )}
@@ -285,14 +286,14 @@ export const DiscoveryResult: React.FC<DiscoveryResultProps> = ({ profile, onRet
 
       {/* Retake */}
       <div className="mt-8 flex justify-center">
-        <button
+        <Button variant="plain"
           type="button"
           onClick={onRetake}
           className="tap-target inline-flex items-center gap-1.5 font-sans text-ui-13 text-tea-text-sec transition-colors hover:text-tea-text"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           Not quite you? Start over
-        </button>
+        </Button>
       </div>
     </div>
   );

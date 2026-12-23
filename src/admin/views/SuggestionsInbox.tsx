@@ -1,3 +1,4 @@
+import { Button } from '../../components/shared/Button';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../../lib/api';
@@ -566,7 +567,7 @@ export const SuggestionsInbox: React.FC<SuggestionsInboxProps> = ({ embedded = f
       {isError && (
         <div role="status" className="flex flex-wrap items-center gap-x-3">
           <p className="text-tea-text-sec text-ui-14">Couldn’t load suggestions.</p>
-          <button type="button" className="btn-quiet tap-target" onClick={() => void refetch()}>Try again</button>
+          <Button variant="plain" type="button" className="btn-quiet tap-target" onClick={() => void refetch()}>Try again</Button>
         </div>
       )}
 

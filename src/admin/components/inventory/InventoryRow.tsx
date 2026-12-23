@@ -19,12 +19,13 @@ import { DRAFT_NAME_ACTION, distinctGivenName, draftDisplayNames, stripMatchingY
 import { isOutOfStock } from './domain';
 import { sampleAcquisitionLabel, stockHoldingLabel } from './stockHoldingLabel';
 import { shippingRateUsdFor } from '../../../lib/shippingRate';
-import { isSampleRow, joinItemCode, linkedEntryId, notesKeyOfRow, sampleQuote, splitItemCode } from './sampleRows';
+import { isSampleRow, joinItemCode, linkedEntryId, notesKeyOfRow, sampleQuote, sampleQuotePerGramUsd, splitItemCode } from './sampleRows';
 import { useTeaCompassStore } from '../../../lib/teaCompassStore';
 import { TeaCodeButton } from '../../../components/shared/TeaCodeButton';
 import { useTeaShortCode } from '../../hooks/useTeaShortCode';
 import { HouseNameField, ItemCode, QuoteField } from './phone/SampleDecide';
-import { moneyMark } from '../../../lib/currency';
+import { saveSampleRowQuote } from './phone/sampleDecisions';
+import { isUnrecordedCurrency, moneyMark, type RateRow } from '../../../lib/currency';
 import { startTeaDrag } from './stock/teaDrag';
 import { isLowStock } from '../../../../shared/lowStock';
 
@@ -56,6 +57,7 @@ export interface InventoryRowProps {
    * is 1 prints a yuan figure under a dollar heading.
    */
   costRateToUsd?: (product: Product) => number | null;
+  sampleQuoteRates?: readonly RateRow[];
   /** The shop's freight rate in USD/kg, for teas that have not entered one. */
   shopFreightPerKgUsd: number | null;
   rowHeight: number;
@@ -138,13 +140,19 @@ function InventoryRowBase(props: InventoryRowProps) {
   // name ("Aged Liu Bao 1960") is redundant. Strip it for display ONLY when it
   // matches product.year, never touch a trailing number that isn't the vintage.
   const sampling = isSampleRow(product);
-  // His score for a sample, shown small in gold beside the name once he has given one.
-  const likedScore = useTeaCompassStore((st) => {
+  const sampleEntry = useTeaCompassStore((st) => {
     if (!sampling) return null;
     const id = linkedEntryId(product, st.entries);
-    const q = id ? st.entries.find((e) => e.id === id)?.tasting?.quality : undefined;
-    return typeof q === 'number' ? q : ((product as Product & { sampleScore?: number | null }).sampleScore ?? null);
+    return id ? st.entries.find((e) => e.id === id) ?? null : null;
   });
+  const quality = sampleEntry?.tasting?.quality;
+  const likedScore = typeof quality === 'number' ? quality : ((product as Product & { sampleScore?: number | null }).sampleScore ?? null);
+  const quote = sampling ? sampleQuote(product, sampleEntry) : null;
+  const saveQuote = (field: 'amount' | 'grams', text: string) => {
+    const entryId = sampleEntry?.id ?? linkedEntryId(product, useTeaCompassStore.getState().entries);
+    void saveSampleRowQuote(product.id, entryId, field, text, onProductUpdate)
+      .catch(e => showToast(e instanceof Error ? e.message : 'Could not save the quote.', 'error'));
+  };
   // The item code ("LKY-PE1") is Adrian's identifier, shown small beside the
   // name and kept when the name is edited, never as the start of the name.
   const coded = splitItemCode(product.productName);
@@ -166,9 +174,6 @@ function InventoryRowBase(props: InventoryRowProps) {
                       {product.imageUrl ? <ThumbImage src={product.imageUrl} size={48} className="h-full w-full object-cover" /> : <Plus size={12} aria-hidden="true" />}
                     </span>
                   </button> : null;
-  /** A typed number, or null when the field was emptied: never zero for "nobody said". */
-  const typed = (text: string): number | null => (text.trim() === '' ? null : Number(text.trim()));
-
   // On the mobile swipe table numbers left-align (under their header) instead of
   // flush-right. These helpers swap the alignment classes / GhostInput align so
   // every numeric cell follows the same flag without per-cell branching.
@@ -339,17 +344,18 @@ function InventoryRowBase(props: InventoryRowProps) {
         if (sampleQuotes) {
           // A sample's stock does not matter; its quote does: how much, for how
           // many grams, in the money it was quoted in. Both figures are typed here.
-          const q = sampleQuote(product);
+          const q = quote;
+          if (!q) return <td key={colKey} id={cellId(colIndex)} className={`px-3 py-1 text-ui-13 ${numCellAlign} text-tea-text-sec`}><span aria-label="Supplier quote unavailable">—</span></td>;
           return (
-            <td key={colKey} id={cellId(colIndex)} className={`px-3 py-1 text-ui-13 ${numCellAlign} num align-middle overflow-hidden ${fr}`}>
+            <td key={colKey} id={cellId(colIndex)} className={`!px-1 py-1 text-ui-13 ${numCellAlign} num align-middle overflow-hidden ${fr}`}>
               <span className="flex flex-col leading-tight">
                 <span className="flex items-baseline gap-0.5 text-tea-text">
-                  <span className="text-tea-text-sec">{moneyMark(q.currency)}</span>
-                  <QuoteField small value={q.amount} aria={`Quote for ${displayName}`} display={q.amount == null ? <span className="text-tea-text-dim">add</span> : q.amount.toLocaleString()} onSave={(t) => onProductUpdate(product.id, 'costAmount', typed(t))} />
+                  {!isUnrecordedCurrency(q.currency) && <span className="text-tea-text-sec">{moneyMark(q.currency)}</span>}
+                  <QuoteField small value={q.amount} aria={`Quote for ${displayName}`} display={q.amount == null ? <span className="text-tea-text-dim">add</span> : q.amount.toLocaleString()} onSave={(t) => saveQuote('amount', t)} />
                 </span>
-                <span className="flex items-baseline gap-0.5 text-ui-11 text-tea-text-dim">
+                <span className="flex flex-wrap items-baseline gap-x-0.5 text-ui-11 text-tea-text-dim">
                   <span>per</span>
-                  <QuoteField small value={q.grams} aria={`Grams the quote is for, ${displayName}`} display={q.grams == null ? <span>add</span> : <span className="text-ui-11 text-tea-text-sec">{q.grams.toLocaleString()} g</span>} onSave={(t) => onProductUpdate(product.id, 'quantityPurchased', typed(t))} />
+                  <QuoteField small value={q.grams} aria={`Grams the quote is for, ${displayName}`} display={q.grams == null ? <span>add</span> : <span className="text-ui-11 text-tea-text-sec">{q.grams.toLocaleString()} g</span>} onSave={(t) => saveQuote('grams', t)} />
                 </span>
               </span>
             </td>
@@ -427,9 +433,10 @@ function InventoryRowBase(props: InventoryRowProps) {
       }
       case 'pricePerGramUSD': {
         // A sample has no shelf price yet; what matters is what a gram costs.
+        const quotedPerGram = sampleQuotes ? sampleQuotePerGramUsd(quote, props.sampleQuoteRates) : null;
         if (sampling) return (
           <td key={colKey} id={cellId(colIndex)} className={`px-3 py-1 text-ui-13 ${numCellAlign} num align-middle overflow-hidden ${fr} text-tea-text-sec`}>
-            {sampleQuotes && product.costPerGramUSD != null ? fmtNum(product.costPerGramUSD) : <span aria-label="Private sample, no retail price">—</span>}
+            {quotedPerGram != null ? fmtNum(quotedPerGram) : <span aria-label={sampleQuotes ? 'Quote per gram unavailable' : 'Private sample, no retail price'}>—</span>}
           </td>
         );
         const sellingPrice = product.fixedRetailPriceUSD ?? product.pricePerGramUSD;

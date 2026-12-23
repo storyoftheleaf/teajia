@@ -1,3 +1,4 @@
+import { Button } from '../shared/Button';
 import { Fragment, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { Leaf } from 'lucide-react';
 import { Icons } from '../Icons';
@@ -423,30 +424,17 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
   return (
     <div
       data-tea-ledger-row
-      role={onOpen ? "button" : undefined}
-      tabIndex={onOpen ? 0 : undefined}
-      aria-label={onOpen ? openLabel ?? `View ${item.name}` : undefined}
-      aria-description={recommended ? 'Adrian’s pick' : undefined}
-      aria-expanded={expanded}
-      aria-current={selected ? true : undefined}
       style={{
         backgroundImage: `linear-gradient(to right, ${rowTones.wash}, transparent 38%)`,
         ...(photoLook ? { '--tea-row-tint': rowTones.markBg, '--tea-row-ink': rowTones.savedBg } : null),
       } as CSSProperties}
       data-photo-look={photoLook}
       data-has-photo={photoLook ? Boolean(shown) : undefined}
-      className={`tea-ledger-row -mx-4 px-4 border-b border-tea-border transition-colors${onOpen ? ' cursor-pointer hover:bg-tea-text/5 focus:outline-none focus-visible:ring-1 focus-visible:ring-tea-gold/30' : ''}${selected ? ' bg-tea-accent-sub' : ''}`}
-      onClick={onOpen}
-      /* The ground and the rule reach back across the shop's
-         gutter, so the row is a field the content sits inside
-         rather than a band that begins where the block begins.
-         Same on both sides, so nothing lands on a rule's end. */
-      onKeyDown={event => {
-        if (onOpen && event.target === event.currentTarget && (event.key === 'Enter' || event.key === ' ')) {
-          event.preventDefault();
-          onOpen();
-        }
-      }}
+      className={`tea-ledger-row -mx-4 px-4 border-b border-tea-border transition-colors${onOpen ? ' cursor-pointer hover:bg-tea-text/5' : ''}${selected ? ' bg-tea-accent-sub' : ''}`}
+      // Preserve taps on the rest of the row without treating other actions as an open.
+      onClick={onOpen && (event => {
+        if (event.target instanceof Element && !event.target.closest('button, a, input, select, textarea, [role="button"]')) onOpen();
+      })}
     >
       <div className="tea-ledger-row-inner flex items-center gap-2 py-3 sm:gap-2.5">
         {/* Every row of a look carries its plate; without a photo the plate holds the kind's tint alone. */}
@@ -484,8 +472,25 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
 
         <div className="tea-ledger-identity min-w-0 flex-1">
           <div className="flex min-w-0 items-start gap-2">
-            <h3 id={headingId} tabIndex={headingId ? -1 : undefined} className="scroll-mt-24 min-w-0 truncate sm:overflow-visible sm:whitespace-normal sm:break-words font-display text-ui-18 font-medium leading-tight text-tea-text lg:text-ui-20">
-              {item.name}
+            <h3
+              id={headingId}
+              tabIndex={headingId ? -1 : undefined}
+              aria-label={onOpen ? item.name : undefined}
+              className={`scroll-mt-24 min-w-0 font-display text-ui-18 font-medium leading-tight text-tea-text lg:text-ui-20 ${onOpen ? 'flex break-words' : 'truncate sm:overflow-visible sm:whitespace-normal sm:break-words'}`}
+            >
+              {onOpen ? (
+                <Button variant="plain"
+                  type="button"
+                  aria-label={openLabel ?? `View ${item.name}`}
+                  aria-description={recommended ? 'Adrian’s pick' : undefined}
+                  aria-expanded={expanded}
+                  aria-current={selected ? true : undefined}
+                  className="tap-target -my-1 justify-start text-left focus-visible:outline focus-visible:outline-tea-gold sm:my-0"
+                  onClick={onOpen}
+                >
+                  {item.name}
+                </Button>
+              ) : item.name}
             </h3>
             {tastingCount > 0 && (
               <span

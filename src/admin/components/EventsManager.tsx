@@ -175,7 +175,7 @@ function SessionsList({ linkedSearch, onClearLinkedSearch }: { linkedSearch: str
             onClick={() => setIsFormOpen(true)}
             className="btn-primary btn-sm tap-target"
           >
-            <Plus size={13} />
+            <Plus size={13} aria-hidden="true" className="hidden sm:block" />
             <span>New session</span>
           </button>
         </div>

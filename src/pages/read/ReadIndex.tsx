@@ -419,7 +419,7 @@ const ReadIndex: React.FC = () => {
               piece is live; the owner always sees the full designed rail. When
               a visitor has no live featured pieces, the rail hides entirely so
               the page never shows a broken or empty feature. */}
-          <aside className="tj-rail" style={{ position: 'sticky', top: 88, display: (placedStory || canSee('/read/porcelain-and-tea') || canSee('/read/legend') || canSee('/read/tea-house')) ? 'block' : 'none' }}>
+          <section aria-label={ROOM.rail} className="tj-rail" style={{ position: 'sticky', top: 88, display: (placedStory || canSee('/read/porcelain-and-tea') || canSee('/read/legend') || canSee('/read/tea-house')) ? 'block' : 'none' }}>
             <div style={{ ...READ_ROOM_LABEL, marginBottom: 18 }}>
               {ROOM.rail}
             </div>
@@ -473,7 +473,7 @@ const ReadIndex: React.FC = () => {
                 Offer a piece
               </Link>
             )}
-          </aside>
+          </section>
         </div>
 
         {/* TEMPLATES ROOM, owner only, real login gate */}

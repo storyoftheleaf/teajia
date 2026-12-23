@@ -52,6 +52,23 @@ import { useCurateRedesign } from '../curate/curateRedesign';
 
 export type CompassMode = 'sourcing' | 'library' | 'buying';
 
+// Manual activation. Looking through the tabs must not change history, edit a draft or open Import.
+function moveTabFocus(event: React.KeyboardEvent<HTMLDivElement>) {
+  const tabs = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+  const current = tabs.indexOf(event.target as HTMLButtonElement);
+  if (current < 0) return;
+  let next: number;
+  switch (event.key) {
+    case 'ArrowRight': next = (current + 1) % tabs.length; break;
+    case 'ArrowLeft': next = (current + tabs.length - 1) % tabs.length; break;
+    case 'Home': next = 0; break;
+    case 'End': next = tabs.length - 1; break;
+    default: return;
+  }
+  event.preventDefault();
+  tabs[next].focus();
+}
+
 interface TeaCompassProps {
   onBack?: () => void;
   /** Start directly on the ledger tab */
@@ -601,7 +618,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
     { id: 'library', label: 'Library' },
     { id: 'buying', label: 'Orders' },
   ];
-  const currentTab = tabs.find((t) => t.id === mode);
+  const screenId = React.useId();
 
   // Inline mic, shown in the Compass header on the sourcing tab for
   // privileged accounts. Previously hijacked the global nav's center
@@ -628,6 +645,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
 
   return (
     <div className="flex flex-col relative h-full min-h-0 bg-tea-bg">
+      <h1 className="sr-only">Curate</h1>
       {/* One arrival sheet for a tea, from Waiting or the tea's own page (?arrival=tea:<id>). */}
       <ArrivalReview accepts="tea" />
       {/* ── HEADER (single row prototype) ──
@@ -651,7 +669,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
             Always visible, one tap between screens. The capture-type
             sub-tabs (Tea / Teaware / Samples) moved to Row 2 so this row
             stays single-purpose: which screen am I on. */}
-        <div className="curate-screen-nav border-b border-tea-border" role="tablist" aria-label="Screen">
+        <div className="curate-screen-nav border-b border-tea-border">
           <button
             type="button"
             onClick={handleHeaderBack}
@@ -665,32 +683,37 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
               active segment carries a gold-tinted fill + gold hairline so
               it reads at a glance; inactive segments stay quiet. */}
           <div className="curate-screen-tabs">
-            {tabs.map((tab) => {
-              const active = mode === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => handleSwitchMode(tab.id)}
-                  className="curate-compact-target min-w-0 flex-1 lg:flex-none"
-                  data-curate-compact-target
-                >
-                  <span
-                    className={flowForm ? `curate-compact-chrome w-full border-b text-ui-13 font-medium transition-colors lg:px-3 ${
-                      active ? 'border-tea-gold text-tea-gold' : 'border-transparent text-tea-text-sec hover:text-tea-text'
-                    }` : `curate-compact-chrome w-full border-b text-ui-12 font-medium transition-colors lg:px-3 ${
-                      active ? 'border-tea-gold bg-tea-accent-sub text-tea-text' : 'border-transparent text-tea-text-sec hover:text-tea-text'
-                    }`}
-                    data-curate-compact-chrome
+            <div className="col-span-3 grid grid-cols-3 items-center min-w-0" role="tablist" aria-label="Screen" onKeyDown={moveTabFocus}>
+              {tabs.map((tab) => {
+                const active = mode === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    id={`${screenId}-${tab.id}`}
+                    aria-controls={screenId}
+                    tabIndex={active ? 0 : -1}
+                    aria-selected={active}
+                    onClick={() => handleSwitchMode(tab.id)}
+                    className="curate-compact-target min-w-0 flex-1 lg:flex-none"
+                    data-curate-compact-target
                   >
-                    <span>{tab.label}</span>
-                    {tab.badge != null && <span className="text-tea-text-dim tabular-nums">({tab.badge})</span>}
-                  </span>
-                </button>
-              );
-            })}
+                    <span
+                      className={flowForm ? `curate-compact-chrome w-full border-b text-ui-13 font-medium transition-colors lg:px-3 ${
+                        active ? 'border-tea-gold text-tea-gold' : 'border-transparent text-tea-text-sec hover:text-tea-text'
+                      }` : `curate-compact-chrome w-full border-b text-ui-12 font-medium transition-colors lg:px-3 ${
+                        active ? 'border-tea-gold bg-tea-accent-sub text-tea-text' : 'border-transparent text-tea-text-sec hover:text-tea-text'
+                      }`}
+                      data-curate-compact-chrome
+                    >
+                      <span>{tab.label}</span>
+                      {tab.badge != null && <span className="text-tea-text-dim tabular-nums">({tab.badge})</span>}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
             <SampleOrderAction
               open={sampleOrderOpen}
               managing={sampleOrderManaging}
@@ -753,7 +776,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
             content below, so the header holds at two sticky rows. */}
         {mode === 'sourcing' && (
           <div className="flex h-10 items-center gap-1 border-b border-tea-border px-2 sm:px-4">
-            <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4" role="tablist" aria-label="Capture method">
+            <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4" role="tablist" aria-label="Capture method" onKeyDown={moveTabFocus}>
               {/* The samples panel still renders for deep links
                   (?tab=samples) until its migration lands. */}
               {([
@@ -761,13 +784,14 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
                 { id: 'teaware', label: 'Teaware' },
                 { id: 'import', label: 'Import' },
               ] as const).map((opt) => {
-                const active = opt.id === 'import' ? !!saved.panel : captureOption === opt.id;
+                const active = saved.panel ? opt.id === 'import' : captureOption === opt.id;
                 return (
                   <button
                     key={opt.id}
                     type="button"
                     role="tab"
                     aria-selected={active}
+                    tabIndex={active ? 0 : -1}
                     onClick={(event) => opt.id === 'import' ? beginNewImportFrom(event.currentTarget) : handleCaptureOption(opt.id)}
                     className="curate-compact-target shrink-0"
                     data-curate-compact-target
@@ -846,7 +870,7 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
       </div>
 
       {/* ── BODY ── */}
-      <div className="flex-1 min-h-0 flex flex-col">
+      <div className="flex-1 min-h-0 flex flex-col" id={screenId} role="tabpanel" aria-labelledby={`${screenId}-${mode}`}>
 
         {/* ══════════════════════════════════════════════
             MOBILE PATH, hidden on lg+, original layout
@@ -887,7 +911,6 @@ export const TeaCompass: React.FC<TeaCompassProps> = ({ onBack, initialMode, ini
           <div
             ref={scrollContainerRef}
             className={`flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 pt-3 ${mode === 'sourcing' ? 'pb-nav-gap-lg scroll-pb-nav-gap-lg' : 'pb-3'}`}
-            role="tabpanel"
             style={{ WebkitOverflowScrolling: 'touch' }}
           >
             <AnimatePresence mode={mode === 'buying' ? 'popLayout' : 'wait'}>

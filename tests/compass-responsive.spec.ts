@@ -21,7 +21,7 @@ test.describe('Curate responsive preservation', () => {
     await expect(newEntry).toBeVisible();
     const viewportWidth = page.viewportSize()!.width;
     const actions = [
-      screenTabs.getByRole('button', { name: 'Back', exact: true }),
+      page.locator('.curate-screen-nav').getByRole('button', { name: 'Back', exact: true }),
       screenTabs.getByRole('tab', { name: 'Source', exact: true }),
       screenTabs.getByRole('tab', { name: 'Library', exact: true }),
       screenTabs.getByRole('tab', { name: 'Orders', exact: true }),
@@ -69,6 +69,68 @@ test.describe('Curate responsive preservation', () => {
       expect(box?.height).toBeGreaterThanOrEqual(tapFloor());
       expect(box!.x).toBeGreaterThanOrEqual(0);
       expect(box!.x + box!.width).toBeLessThanOrEqual(viewportWidth);
+    }
+  });
+
+  test('Curate tabs support keyboard browsing and explicit activation', async ({ page }) => {
+    await openCompass(page);
+    const tabs = page.getByRole('tablist', { name: 'Screen' });
+    await expect(page.getByRole('heading', { name: 'Curate', level: 1 })).toBeVisible();
+    await expect(tabs.getByRole('tab')).toHaveCount(3);
+    await expect(tabs.getByRole('button').or(tabs.getByRole('link'))).toHaveCount(0);
+    await tabs.getByRole('tab', { name: 'Source' }).focus();
+    for (const [key, name] of [['ArrowLeft', 'Orders'], ['Home', 'Source'], ['End', 'Orders'], ['ArrowRight', 'Source'], ['ArrowRight', 'Library']]) {
+      await page.keyboard.press(key);
+      await expect(tabs.getByRole('tab', { name })).toBeFocused();
+      await expect(tabs.getByRole('tab', { name: 'Source', selected: true })).toBeVisible();
+    }
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('tabpanel', { name: 'Library', exact: true })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'No tea encounters yet' })).toBeVisible();
+    await tabs.getByRole('tab', { name: 'Library', selected: true }).press('Home');
+    await page.keyboard.press('Space');
+    await expect(page.getByRole('tabpanel', { name: 'Source', exact: true })).toBeVisible();
+    const methods = page.getByRole('tablist', { name: 'Capture method' });
+    await methods.getByRole('tab', { name: 'Tea', exact: true }).press('End');
+    await expect(methods.getByRole('tab', { name: 'Import' })).toBeFocused();
+    await expect(methods.getByRole('tab', { name: 'Tea', exact: true })).toHaveAttribute('aria-selected', 'true');
+    await page.keyboard.press('Home');
+    await expect(methods.getByRole('tab', { name: 'Tea', exact: true })).toBeFocused();
+  });
+
+  test('grams can be adjusted by keyboard or separate non-overlapping presets', async ({ page }) => {
+    if (test.info().project.use.hasTouch) await page.setViewportSize({ width: 320, height: 700 });
+    await openCompass(page);
+    const slider = page.getByRole('slider', { name: 'Grams' });
+    await expect(slider.locator('button')).toHaveCount(0);
+    const grams = page.getByRole('spinbutton', { name: 'Grams', exact: true });
+    for (const [key, value] of [['End', '1000'], ['ArrowLeft', '995'], ['Home', '50'], ['ArrowRight', '55']]) {
+      await slider.press(key);
+      await expect(slider).toHaveAttribute('aria-valuenow', value);
+      await expect(grams).toHaveValue(value);
+    }
+    const marks = page.getByRole('button', { name: /^\d+ grams$/ });
+    await expect(marks).toHaveCount(7);
+    await slider.click({ trial: true });
+    const boxes = await slider.or(marks).evaluateAll(elements => elements.map(element => {
+      const { x, y, width, height } = element.getBoundingClientRect();
+      return { x, y, width, height };
+    }));
+    for (const [i, box] of boxes.entries()) {
+      expect(box.width).toBeGreaterThanOrEqual(tapFloor());
+      expect(box.height).toBeGreaterThanOrEqual(tapFloor());
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+      for (const previous of boxes.slice(0, i)) {
+        expect(box.x >= previous.x + previous.width || box.y >= previous.y + previous.height).toBe(true);
+      }
+    }
+    for (const mark of await marks.all()) {
+      const value = (await mark.getAttribute('aria-label'))!.split(' ')[0];
+      if (test.info().project.use.hasTouch) await mark.tap();
+      else await mark.click();
+      await expect(grams).toHaveValue(value);
+      await expect(mark).toHaveAttribute('aria-pressed', 'true');
     }
   });
 

@@ -94,7 +94,7 @@ export default function YourSitsPage() {
 
         {seats.isError && <LoadFailed className="mt-6" sentence="We could not open your tables just now." onRetry={() => void seats.refetch()} />}
         {past.length > 0 && (
-          <LedgerBlock id="your-sits" label="Where you sat">
+          <LedgerBlock heading="h2" id="your-sits" label="Where you sat">
             <ul className="m-0 list-none p-0" data-testid="your-sits-past">
               {past.map(seat => {
                 const to = pastSeatPath(seat);
@@ -119,7 +119,7 @@ export default function YourSitsPage() {
 
         {record.isError && <LoadFailed className="mt-6" sentence="We could not open your tasting words just now." onRetry={() => void record.refetch()} />}
         {impressions.length > 0 && (
-          <LedgerBlock id="your-words" label="Your words at the table">
+          <LedgerBlock heading="h2" id="your-words" label="Your words at the table">
             <ul className="m-0 list-none p-0">
               {impressions.map((imp, i) => (
                 <li key={`${imp.eventTitle}-${imp.teaName}-${i}`} className="border-b border-tea-border py-4">
@@ -137,7 +137,7 @@ export default function YourSitsPage() {
         )}
 
         {marked.length > 0 && (
-          <LedgerBlock id="marked-at-the-table" label="Teas you marked at the table">
+          <LedgerBlock heading="h2" id="marked-at-the-table" label="Teas you marked at the table">
             <ul className="m-0 flex list-none flex-wrap gap-2 p-0 pt-3">
               {marked.map(tea => (
                 <li key={tea.name} className="rounded-full border border-tea-border bg-tea-surface px-3 py-1 font-display text-ui-14 text-tea-text">
@@ -149,7 +149,7 @@ export default function YourSitsPage() {
         )}
 
         {(kinds.length > 0 || places.length > 0) && (
-          <LedgerBlock id="teas-met" label="Teas you have met">
+          <LedgerBlock heading="h2" id="teas-met" label="Teas you have met">
             <dl className="m-0 divide-y divide-tea-border">
               {kinds.length > 0 && (
                 <div className="flex flex-wrap gap-x-4 gap-y-1 py-3">

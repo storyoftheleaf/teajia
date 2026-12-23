@@ -112,15 +112,18 @@ export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart
   const stopKeys = (event: React.KeyboardEvent) => {
     if (event.key === 'Enter' || event.key === ' ') event.stopPropagation();
   };
-  // The box is drawn at 24px; the before: layer grows the hit area to 44px tall
-  // without growing the box, which tap-target would do. Only 6px sideways, so a
-  // step never takes a tap meant for Weigh between them.
-  const stepClass = 'relative inline-flex h-6 w-6 before:absolute before:-inset-y-2.5 before:-inset-x-1.5 before:content-[\'\'] items-center justify-center text-ui-14 leading-none transition-colors disabled:cursor-default disabled:opacity-40 focus-visible:outline focus-visible:outline-tea-gold';
+  // A linked “Weigh” is wider than the shop's numeric amount. Give all three
+  // actions real tap targets so the word cannot squeeze either step.
+  const linkedSteps = href && options.length > 1;
+  const stepTarget = linkedSteps
+    ? 'tap-target shrink-0'
+    : 'relative inline-flex h-6 w-6 before:absolute before:-inset-y-2.5 before:-inset-x-1.5 before:content-[\'\']';
+  const stepClass = `${stepTarget} items-center justify-center text-ui-14 leading-none transition-colors disabled:cursor-default disabled:opacity-40 focus-visible:outline focus-visible:outline-tea-gold`;
 
   // Outside the shop every price box reads the same way, in the visitor's chosen currency.
   const priceText = current.price ?? (item.exactPackPriceUsd == null || href ? formatPrice(current.totalUsd) : formatPersonalTeaMoney(current.totalUsd, 'USD'));
   const priceBox = 'tea-weigh-price flex h-9 items-baseline justify-center gap-2 whitespace-nowrap px-1 pt-[10px]';
-  const countClass = 'rounded px-1.5 py-2 -my-1 focus-visible:outline focus-visible:outline-tea-gold';
+  const countClass = `rounded ${linkedSteps ? 'tap-target flex-1' : 'px-1.5 py-2 -my-1'} focus-visible:outline focus-visible:outline-tea-gold`;
   const countWord = (count ?? (item.exactPackPriceUsd == null ? 'weigh' : 'pack')) === 'pack' ? 'Pack' : 'Weigh';
   const weightText = current.label ?? `${current.grams}g`;
   // The steps show between them the weight they change, so the box above
@@ -131,12 +134,9 @@ export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart
   const lastOfIt = lastOfStock && stepsIdle && !href && item.category === 'tea' && (item.stock_g ?? 0) <= current.grams;
 
   return (
-    // 92px on a phone, what its widest line (the steps either side of Weigh)
-    // needs, so the name beside it gets the rest of the row. The two lines sit
-    // close so the price and the steps that change it read as one control.
     // `tea-weigh-price` draws the box; `tea-weigh` and `tea-weigh-steps` are
     // the names a row's photo look reseats the price by (card-utilities.css).
-    <div className="tea-weigh flex w-[92px] flex-col items-stretch gap-0.5 sm:w-[116px] sm:gap-1.5">
+    <div className={`tea-weigh flex flex-col items-stretch gap-0.5 sm:gap-1.5 ${linkedSteps ? 'w-[116px]' : 'w-[92px] sm:w-[116px]'}`}>
       {href ? (
         <Link to={href} onClick={event => event.stopPropagation()} onKeyDown={stopKeys}
           aria-label={`${item.name}, ${current.label ?? `${current.grams}g`} for ${priceText}`} className={priceBox}>
@@ -190,13 +190,13 @@ export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart
       </button>}
 
       {(href || (item.exactPackPriceUsd == null && (options.length > 1 || onChooseAmount))) && (
-        <div className="tea-weigh-steps flex items-center justify-between">
+        <div className={`tea-weigh-steps flex items-center justify-between${linkedSteps ? ' -mx-2 min-h-tap' : ''}`}>
           <button type="button" aria-label={spoken?.less ?? 'Weigh less'} disabled={atMin} onClick={step(-1)} onKeyDown={stopKeys} className={`${stepClass} text-tea-text-dim enabled:hover:bg-tea-gold/8 enabled:hover:text-tea-text ${stepsIdle ? 'invisible' : ''}`}>
             &minus;
           </button>
           {href ? (
             <Link to={href} onClick={event => event.stopPropagation()} onKeyDown={stopKeys} className={countClass}>
-              <span className="text-ui-11 uppercase tracking-[0.1em] text-tea-text-dim">{countWord}</span>
+              <span className={`text-ui-11 uppercase text-tea-text-dim ${linkedSteps ? 'tracking-normal' : 'tracking-[0.1em]'}`}>{countWord}</span>
             </Link>
           ) : <button
             type="button"

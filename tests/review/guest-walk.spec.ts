@@ -644,10 +644,11 @@ test.describe(`W1 the guest (site ${SITE_SET}, worker ${WORKER_SET})`, () => {
       return;
     }
     await page.goto('/');
-    await expect(page.getByRole('link', { name: /Host a table/ })).toBeVisible({ timeout: 15_000 });
+    const hostPlate = page.getByRole('link', { name: /^Host a table/ }).filter({ has: page.getByRole('heading', { name: 'Host a table' }) });
+    await expect(hostPlate).toBeVisible({ timeout: 15_000 });
     const day = new Date(Date.now() + 5 * 86_400_000).toISOString().slice(0, 10);
     await task(page, '10 host a table from Home (2)', { clicks: 2, fields: 2 }, async () => {
-      await page.getByRole('link', { name: /Host a table/ }).click();
+      await hostPlate.click();
       await expect(page.getByRole('heading', { level: 1, name: 'Host a table' })).toBeVisible();
       if (!ALL) return; // live: hosting stays closed; what she is told is checked below
       await writeTableCard(page, { date: day });

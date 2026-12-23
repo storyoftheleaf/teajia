@@ -593,8 +593,11 @@
   --tea-gold-rgb: 142 109 46;
   --tea-gold-lt: #a88340;
   --tea-gold-lt-rgb: 168 131 64;
-  --tea-readgold: #8e6d2e;
-  --tea-readgold-rgb: 142 109 46;
+  /* Use the existing, deeper solid bronzes for words on parchment.
+     Keep the lighter accent and keylines for marks, borders and backgrounds. */
+  --tea-readgold-rgb: 110 83 35;
+  --tea-readgold: rgb(var(--tea-readgold-rgb));
+  --tea-readgold-lt-rgb: 128 98 41;
   /* Derived from --tea-gold-rgb at canonical alpha (light mode uses slightly higher to read on parchment) */
   --tea-border: rgb(var(--tea-gold-rgb) / 0.16);
   --tea-accent-sub: rgb(var(--tea-gold-rgb) / 0.12);
@@ -797,8 +800,9 @@
   --tea-vignette-color: rgba(240, 235, 228, 0.10);
   --tea-warn: #8a5510;
   --tea-warn-rgb: 138 85 16;
-  --tea-gold-solid: #806229;
-  --tea-gold-solid-hover: #6e5323;
+  --stock-kind-label: var(--tea-text-sec);
+  --tea-gold-solid: rgb(var(--tea-readgold-lt-rgb));
+  --tea-gold-solid-hover: var(--tea-readgold);
   --tea-shadow-rgb: 24 19 14;
 
   /* Read section, light mode. `cream` and `ink` both land on --tea-text:
@@ -815,9 +819,9 @@
   --tj-read-taupe: var(--tea-text-sec);
   --tj-read-voice: #6b5432; /* about 6:1 on the light ground */
   --tj-read-dim: var(--tea-text-dim);
-  --tj-read-gold-default: var(--tea-gold);
-  --tj-read-gold-lt-default: var(--tea-gold-lt);
-  --tj-read-gold-rgb: var(--tea-gold-rgb);
+  --tj-read-gold-default: var(--tea-readgold);
+  --tj-read-gold-lt-default: rgb(var(--tea-readgold-lt-rgb));
+  --tj-read-gold-rgb: var(--tea-readgold-rgb);
   --tj-read-card-from: var(--tea-elevated);
   --tj-read-card-to: var(--tea-surface);
   --tj-read-plate-from: var(--tea-elevated);
@@ -850,6 +854,8 @@
    ============================================ */
 
 .dark {
+  --stock-kind-label: initial;
+  --tea-readgold-lt-rgb: var(--tea-gold-lt-rgb);
   /* HARMONIZED with the site-wide tea-* tokens (src/styles/tailwind.css).
      The admin-card structural system (bg → surface → input each lighter,
      gold as the sole accent, AA-contrast text floors) is preserved, only
@@ -1091,7 +1097,7 @@ body {
   font-weight: var(--btn-weight);
   letter-spacing: var(--btn-track);
   text-transform: uppercase;
-  color: var(--tea-gold-lt);
+  color: rgb(var(--tea-readgold-lt-rgb, var(--tea-gold-lt-rgb)));
 }
 .tea-product-ribbon > .btn-quiet:hover { color: var(--tea-text); }
 .tea-product-ribbon > .btn-quiet + .btn-quiet { border-inline-start: var(--border-w) solid var(--tea-keyline); }

@@ -1,4 +1,5 @@
 import { PageTop } from '../components/shared/PageTop';
+import { Button } from '../components/shared/Button';
 import { WhatThereIs, tableDoors } from '../components/teaTable/WhatThereIs';
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -59,7 +60,7 @@ export function SampleHistorySection({ embedded = false }: { embedded?: boolean 
       {isError && !isLoading && (
         <div role="status" className="rounded border border-tea-border bg-tea-surface p-6 text-center">
           <p className="text-ui-16 text-tea-text-sec">We couldn’t load your samples.</p>
-          <button type="button" className="btn-quiet tap-target" onClick={() => void refetch()}>Try again</button>
+          <Button variant="plain" type="button" className="btn-quiet tap-target" onClick={() => void refetch()}>Try again</Button>
         </div>
       )}
 

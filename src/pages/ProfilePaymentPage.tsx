@@ -313,7 +313,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
     // Paid in full, the same link is the buyer's receipt: it says so and asks for nothing.
     const receipt = access.invoice?.paid === true && !access.invoice?.yours_to_send;
     return (
-      <main className="mx-auto w-full max-w-6xl px-4 pb-nav-gap-lg pt-3 text-tea-text md:px-6 md:pt-6 lg:px-10" data-testid="pay-sheet">
+      <div className="mx-auto w-full max-w-6xl px-4 pb-nav-gap-lg pt-3 text-tea-text md:px-6 md:pt-6 lg:px-10" data-testid="pay-sheet">
         <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
           <nav aria-label="Where you are" className="flex flex-wrap items-center gap-x-2 gap-y-1 label-caps text-tea-text-sec">
             <a href={profileHref} className="tap-target hover:text-tea-text transition-colors">{access.contributor.display_name}</a>
@@ -389,7 +389,7 @@ export default function ProfilePaymentPage({ onAddToCart }: {
             )}
           </section>}
         </div>
-      </main>
+      </div>
     );
   }
 
@@ -428,7 +428,7 @@ function withToken(searchString: string, token: string | null): string {
 // head (canvas version 25: no caps line across the top).
 function Sheet({ portrait, closeHref, children, testId }: { portrait: string | null; closeHref: string; children: ReactNode; testId?: string }) {
   return (
-    <main className="relative mx-auto min-h-screen w-full max-w-2xl pb-nav-gap-lg" data-testid={testId}>
+    <div className="relative mx-auto min-h-screen w-full max-w-2xl pb-nav-gap-lg" data-testid={testId}>
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[320px] overflow-hidden bg-tea-bg">
         {portrait && <img src={portrait} alt="" className="h-full w-full object-cover opacity-35" />}
       </div>
@@ -438,7 +438,7 @@ function Sheet({ portrait, closeHref, children, testId }: { portrait: string | n
         </div>
         {children}
       </section>
-    </main>
+    </div>
   );
 }
 
@@ -452,7 +452,7 @@ function PaymentPageLoading({ onRetry }: { onRetry?: () => void }) {
     return () => window.clearTimeout(timer);
   }, []);
   return (
-    <main className="mx-auto w-full max-w-2xl pb-nav-gap-lg" data-testid="pay-opening">
+    <div className="mx-auto w-full max-w-2xl pb-nav-gap-lg" data-testid="pay-opening">
       {slow && onRetry && (
         <p role="status" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 py-3 font-body text-ui-14 italic text-tea-text-sec">
           Still opening.
@@ -460,11 +460,11 @@ function PaymentPageLoading({ onRetry }: { onRetry?: () => void }) {
         </p>
       )}
       <div className="animate-pulse"><div className="h-[220px] w-full bg-tea-surface" /><div className="mt-2 h-96 rounded-t-[12px] bg-tea-surface" /></div>
-    </main>
+    </div>
   );
 }
 // A refusal the worker put into words (a cancelled order, one the store has
 // not confirmed, an expired hold) is said as it is and has nothing to retry.
 // A load that did not get through never comes here: the page keeps trying.
-function Unavailable({ refusal, onRetry }: { message: string; refusal?: string | null; onRetry: () => void }) { return <main className="mx-auto w-full max-w-2xl px-4 py-20 pb-nav-gap-lg text-center md:px-6"><h1 className="font-display text-ui-26 text-tea-text">Payment page unavailable</h1><p role="alert" className="subtitle mt-3 text-tea-text-sec" data-testid="pay-unavailable-reason">{refusal || 'We could not load the payment page. Nothing has been changed.'}</p>{!refusal && <button type="button" onClick={onRetry} className="tap-target mt-5 text-ui-13 text-tea-gold hover:text-tea-gold-lt">Retry</button>}</main>; }
+function Unavailable({ refusal, onRetry }: { message: string; refusal?: string | null; onRetry: () => void }) { return <div className="mx-auto w-full max-w-2xl px-4 py-20 pb-nav-gap-lg text-center md:px-6"><h1 className="font-display text-ui-26 text-tea-text">Payment page unavailable</h1><p role="alert" className="subtitle mt-3 text-tea-text-sec" data-testid="pay-unavailable-reason">{refusal || 'We could not load the payment page. Nothing has been changed.'}</p>{!refusal && <button type="button" onClick={onRetry} className="tap-target mt-5 text-ui-13 text-tea-gold hover:text-tea-gold-lt">Retry</button>}</div>; }
 function payRefusal(error: unknown): string | null { return error instanceof ApiError && error.status === 409 && typeof error.data?.code === 'string' ? error.message : null; }

@@ -55,7 +55,7 @@ export const Sheet: React.FC<{
     <div className="h-px bg-tea-gold/40" aria-hidden />
     <div className="px-5 py-6 sm:px-9 sm:py-8">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <span className={`${CAPS} shrink-0 text-tea-gold`}>{kind}</span>
+        <span className={`${CAPS} shrink-0 text-tea-text-sec`}>{kind}</span>
         {refText && <span className={`min-w-0 text-ui-12 text-tea-text-sec ${refIsFigure ? 'num tabular-nums' : 'font-sans tracking-[0.02em]'}`}>{refText}</span>}
       </div>
       <h2 className="mt-3 font-display text-ui-32 font-normal leading-tight tracking-[0.02em] text-tea-text">

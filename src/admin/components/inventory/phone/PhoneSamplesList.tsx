@@ -112,12 +112,13 @@ export const PhoneSamplesList: React.FC<PhoneSamplesListProps> = ({ holdings, gr
 
   return (
     <div data-testid="samples-phone" className={`stock-phone-tone ${focused ? 'pb-[300px]' : ''}`}>
-      {!rowsOnly && <div role="row" className="sticky top-0 z-sticky flex items-center bg-tea-bg pl-4 pr-3 border-b border-tea-border">
+      {!rowsOnly && <div role="group" aria-label="Sort samples" data-stock-sort className="sticky top-0 z-sticky flex items-center bg-tea-bg pl-4 pr-3 border-b border-tea-border">
         <div className={`${COLS} flex-1`}>
           {([['name', 'Tea'], ['year', 'Year'], ['grams', 'Sample']] as const).map(([key, label], i) => {
             const on = sort.key === key;
             return (
-              <button key={key} type="button" role="columnheader" aria-sort={on ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'} onClick={() => onSort(key)}
+              <button key={key} type="button" aria-pressed={on}
+                aria-label={`Sort by ${label}${on ? (sort.dir === 'asc' ? ', ascending' : ', descending') : ''}`} onClick={() => onSort(key)}
                 className={`h-10 flex items-center ${i ? 'justify-end' : ''} text-ui-10 uppercase tracking-[0.06em] ${on ? 'text-tea-gold' : 'text-tea-text-dim'}`}>
                 {label}{on ? (sort.dir === 'asc' ? ' ↑' : ' ↓') : ''}
               </button>

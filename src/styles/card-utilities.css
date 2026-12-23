@@ -4802,7 +4802,7 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
   }
 }
 .tea-ledger-view button:hover { color: var(--tea-text); }
-.tea-ledger-view button[aria-pressed="true"] { color: var(--tea-gold); border-bottom-color: var(--tea-gold); }
+.tea-ledger-view button[aria-pressed="true"] { color: var(--tea-readgold); border-bottom-color: var(--tea-gold); }
 
 @media (min-width: 390px) and (max-width: 639px) { .tea-ledger-jump-row .tea-ledger-jump { column-gap: 13px; } }
 @media (max-width: 359px) {

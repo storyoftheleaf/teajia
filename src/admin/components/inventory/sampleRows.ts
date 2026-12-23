@@ -1,4 +1,6 @@
 import type { Product } from '../../types';
+import { enteredNumber } from '../../productUpdatePayload';
+import { isUnrecordedCurrency, rateToUsd, type RateRow } from '../../../lib/currency';
 import type { TeaCompassEntry } from '../../../components/curate/types';
 import { effectivePurpose } from './domain';
 import type { SampleHolding } from './phone/PhoneSamplesList';
@@ -45,13 +47,29 @@ export function linkedEntryId(product: Product, entries: readonly TeaCompassEntr
   return entries.find((e) => e.draftProductId === product.id)?.id ?? null;
 }
 
-/** The quote a sample row shows: an amount, for a number of grams, in its money. */
-export function sampleQuote(p: Product): { amount: number | null; grams: number | null; currency: string } {
+type QuoteEntry = Pick<TeaCompassEntry, 'id' | 'priceAmount' | 'pricePerUnitGrams' | 'priceCurrency'>;
+type SampleQuote = { amount: number | null; grams: number | null; currency: string };
+
+/** A linked sample can be free and still have a supplier quote. Only a shelf
+ * sample with no Curate record uses its own purchase figures as the quote. */
+export function sampleQuote(p: Product, live: QuoteEntry | null = null): SampleQuote | null {
+  if (live) return {
+    amount: enteredNumber(live.priceAmount),
+    grams: enteredNumber(live.pricePerUnitGrams),
+    currency: live.priceCurrency ?? '',
+  };
+  if (p.sourceCompassEntryId && !isCurateRow(p.id)) return null;
   return {
-    amount: p.costAmount == null || Number.isNaN(Number(p.costAmount)) ? null : Number(p.costAmount),
-    grams: p.quantityPurchased ? Number(p.quantityPurchased) : null,
+    amount: enteredNumber(p.costAmount),
+    grams: enteredNumber(p.quantityPurchased),
     currency: String(p.costCurrency ?? ''),
   };
+}
+
+export function sampleQuotePerGramUsd(quote: SampleQuote | null, rates?: readonly RateRow[]): number | null {
+  if (!quote || quote.amount == null || quote.grams == null || quote.grams <= 0 || isUnrecordedCurrency(quote.currency)) return null;
+  const rate = rateToUsd(rates, quote.currency);
+  return rate == null ? null : quote.amount / rate / quote.grams;
 }
 
 /**
@@ -94,7 +112,8 @@ export function curateHoldingAsProduct(h: SampleHolding, live: TeaCompassEntry |
  * has a Curate record, then the record answers by its id. `__product_id` lets
  * the list send its edits back to the product.
  */
-export function productSampleHolding(p: Product, entryId: string | null): SampleHolding {
+export function productSampleHolding(p: Product, entryId: string | null, live: QuoteEntry | null = null): SampleHolding {
+  const quote = entryId && !live ? null : sampleQuote(p, live);
   return {
     entry: {
       id: entryId ?? `product:${p.id}`,
@@ -106,9 +125,9 @@ export function productSampleHolding(p: Product, entryId: string | null): Sample
       form: p.form,
       vendor_name: p.vendor ?? '',
       vendor_id: p.vendorId ?? null,
-      price_amount: p.costAmount ?? null,
-      price_currency: p.costCurrency ?? '',
-      price_per_unit_grams: p.quantityPurchased ?? null,
+      price_amount: quote?.amount ?? null,
+      price_currency: quote?.currency ?? '',
+      price_per_unit_grams: quote?.grams ?? null,
       decision: null,
       tasting: null,
     },

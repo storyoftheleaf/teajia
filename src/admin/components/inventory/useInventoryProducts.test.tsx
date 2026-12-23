@@ -58,7 +58,7 @@ describe('independent Stock filters', () => {
       const [rows, setRows] = useState(original);
       const { processedProducts } = useInventoryProducts({
         localProducts: rows, inventoryCategory: 'tea', searchQuery: 'Mountain tea', filterType: 'All',
-        inventorySortConfig: [], inventoryColumns: [], inventoryGroupBy: 'vendor', priceMode: 'retail', isEditMode: false,
+        inventorySortConfig: [], inventoryColumns: [], inventoryGroupBy: 'vendor', supplierOrder: { sort: items => [...items], keep: () => {} }, priceMode: 'retail', isEditMode: false,
       });
       if (rows === original) setRows(refreshed);
       return createElement('p', null, processedProducts.map(product => `${product.id} ${product.stockGrams}`).join(', '));

@@ -128,7 +128,7 @@ export default function Footer() {
   // Manage shows only to someone with a room to manage (Adrian, 2026-12-07).
   const { hasManageRoom } = useManageNav();
   return (
-    <footer className="site-footer border-t border-tea-border bg-[var(--tea-footer-band)] px-6 pb-8 sm:px-10 lg:px-14 lg:pt-20 lg:pb-10">
+    <footer className="site-footer dark border-t border-tea-border bg-[var(--tea-footer-band)] px-6 pb-8 sm:px-10 lg:px-14 lg:pt-20 lg:pb-10">
       <div className="mx-auto max-w-[1160px]">
         <div ref={setOpeningNode} className="site-footer-opening" />
         <div className="lg:grid lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:items-center lg:gap-16">

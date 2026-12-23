@@ -351,19 +351,48 @@ test.describe('Curate Library decisions and retrieval', () => {
       [{ sampleState: 'requested' }, 'Cloud Peak'], [{ sampleState: 'tasted' }, 'Held Sample'], [{ photos: 'with' }, 'Cloud Peak'],
       [{ missing: 'price' }, 'Old Kiln Cup'],
     ];
+    // A closing drawer can already be offscreen while it still hides the page
+    // from the accessibility tree. Finish closing it before reading the next chip.
+    const view = page.getByRole('dialog', { name: 'View', exact: true, includeHidden: true });
+    const transferred = page.getByRole('button', { name: 'Stop showing transferred teas' });
+    const rejected = page.getByRole('button', { name: 'Stop showing rejected teas' });
     for (const [filters, expected] of cases) {
       await page.evaluate(async (next) => {
         // @ts-expect-error Vite source import.
         const { useTeaCompassStore } = await import('/src/lib/teaCompassStore.ts');
         useTeaCompassStore.getState().setLibraryFilters(next);
       }, filters);
-      await showTransferred(page, expected === 'Held Sample' || expected === 'Old Kiln Cup');
+      const isTransferred = expected === 'Held Sample' || expected === 'Old Kiln Cup';
+      await showTransferred(page, isTransferred);
+      await expect(view).toHaveCount(0);
+      await expect(transferred).toHaveCount(isTransferred ? 1 : 0);
       // The cup was passed on, so it lives in the Rejected view as well as Transferred.
-      await showRejected(page, expected === 'Old Kiln Cup');
+      const isRejected = expected === 'Old Kiln Cup';
+      await showRejected(page, isRejected);
+      await expect(view).toHaveCount(0);
+      await expect(rejected).toHaveCount(isRejected ? 1 : 0);
       await expect(page.getByText(expected, { exact: true }).filter({ visible: true })).toBeVisible();
       const excluded = expected === 'Old Kiln Cup' ? 'Cloud Peak' : 'Old Kiln Cup';
       await expect(page.getByText(excluded, { exact: true }).filter({ visible: true })).toHaveCount(0);
     }
+  });
+
+  test('clearing Transferred keeps the rejected view and its price filter', async ({ page }) => {
+    await showTransferred(page, true);
+    await showRejected(page, true);
+    await openLibraryFilters(page);
+    await page.getByLabel('Missing information', { exact: true }).selectOption('price');
+    await page.getByRole('button', { name: 'Apply filters' }).click();
+    const cup = page.getByText('Old Kiln Cup', { exact: true }).filter({ visible: true });
+    await expect(cup).toBeVisible();
+    const transferred = page.getByRole('button', { name: 'Stop showing transferred teas' });
+    await transferred.click();
+    await expect(transferred).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Remove Missing information: Price' })).toBeVisible();
+    await expect(cup).toBeVisible();
+    await page.getByRole('button', { name: 'Stop showing rejected teas' }).click();
+    await expect(cup).toHaveCount(0);
+    await expect(page.getByText('Held Sample', { exact: true }).filter({ visible: true })).toBeVisible();
   });
 
   test('never treats an incoming sample as possessed or received', async ({ page }) => {

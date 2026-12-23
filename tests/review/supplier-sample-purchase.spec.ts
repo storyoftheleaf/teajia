@@ -121,10 +121,12 @@ test('a fractional supplier sample and its purchased stock arrive independently'
   expect(stock.body.entries.filter((row: { inventory_receipt_line_id: string }) => row.inventory_receipt_line_id === order.lines[0].receipt_line_id)).toMatchObject([{ delta: 37.125 }]);
 
   await page.goto('/admin/stock');
-  if (info.project.name.startsWith('phone-')) {
+  const phone = info.project.name.startsWith('phone-');
+  if (phone) {
     await page.getByRole('combobox', { name: 'Show teas' }).selectOption({ label: 'Samples' });
     const sampleGroup = page.getByTestId('samples-phone').getByRole('region', { name: vendor, exact: true });
     await expect(sampleGroup.getByText('1 sample · 8.25 g', { exact: true })).toBeVisible();
+    await sampleGroup.getByRole('button', { name: 'Open ' + name, exact: true }).click();
   } else {
     await page.getByRole('navigation', { name: 'Where teas are on their path' }).getByRole('button', { name: /^Samples\b/ }).click();
     const sampleGroup = page.locator(`[data-stock-group="${vendor}"]`);
@@ -133,5 +135,25 @@ test('a fractional supplier sample and its purchased stock arrive independently'
     await sampleGroup.getByRole('button', { name: 'Expand ' + vendor, exact: true }).click();
     await expect(sampleGroup.getByText(name, { exact: true })).toBeVisible();
     await expect(sampleGroup).toContainText('on the way, 212.875 g');
+    await expect(sampleGroup.locator('[data-stock-column="stockGrams"]')).toContainText('¥');
   }
+  // The free sample's acquisition is separate from the supplier's quote for future orders.
+  const amount = (phone ? 'Cost of ' : 'Quote for ') + name;
+  const basis = (phone ? 'Grams that cost is for, ' : 'Grams the quote is for, ') + name;
+  await expect(page.getByRole('button', { name: amount, exact: true })).toHaveText('80');
+  await expect(page.getByRole('button', { name: basis, exact: true })).toHaveText(phone ? '100' : '100 g');
+  const original = await readSampleProduct();
+  for (const [label, value] of [[amount, '0'], [basis, '125']]) {
+    await page.getByRole('button', { name: label, exact: true }).click();
+    const editor = page.getByRole('textbox', { name: label, exact: true });
+    await editor.fill(value);
+    await editor.press('Enter');
+  }
+  await expect.poll(readHolding, { timeout: 15000 }).toMatchObject({
+    entry: { price_amount: 0, price_currency: 'Yuan', price_per_unit_grams: 125 }, stock_grams: 37.125, sample_grams: 8.25,
+  });
+  expect(await readSampleProduct()).toMatchObject({
+    cost_amount: original.cost_amount, cost_currency: original.cost_currency,
+    quantity_purchased: original.quantity_purchased, stock_grams_exact: 8.25,
+  });
 });

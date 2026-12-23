@@ -401,10 +401,10 @@ function SpaceTile({ space, picked, onPick }: { space: TableCardSpace | null; pi
 }
 
 /** The photograph and the words over it: area, name, and which space. */
-function CardTop({ value, space, editing, onChange, onOpen, open, canSwitch, areaTestId }: {
+function CardTop({ value, space, editing, onChange, onOpen, open, canSwitch, areaTestId, pageTitle }: {
   value: TableCardValue; space: TableCardSpace | undefined; editing: boolean;
   onChange?: (next: Partial<TableCardValue>) => void; onOpen?: (tray: TableCardTray | null) => void; open?: TableCardTray | null;
-  canSwitch?: boolean; areaTestId?: string;
+  canSwitch?: boolean; areaTestId?: string; pageTitle?: boolean;
 }) {
   const cover = useSpaceCover(space);
   const title = value.name.trim() || space?.name || 'A tea table';
@@ -433,7 +433,7 @@ function CardTop({ value, space, editing, onChange, onOpen, open, canSwitch, are
         <>
           {value.area.trim() && <span className="htc-area" data-testid={areaTestId}>{value.area.trim()}</span>}
           <span className="htc-words">
-            <span className="htc-name">{title}</span>
+            <span className="htc-name" role={pageTitle ? 'heading' : undefined} aria-level={pageTitle ? 1 : undefined}>{title}</span>
             {space && value.name.trim() && <span className="htc-at">at {space.name}</span>}
           </span>
         </>
@@ -591,7 +591,7 @@ export function TableGuestCard({ title, area, space, date, time, until = '', zon
   return (
     // Its own ground, so the card reads the same off a tea space page.
     <div className="tsb htc-guest-ground"><div className="htc-card htc-sealed htc-guest" data-testid="table-guest-card">
-      <CardTop value={value} space={shownSpace} editing={false} areaTestId="session-area" />
+      <CardTop value={value} space={shownSpace} editing={false} pageTitle areaTestId="session-area" />
       <div className="htc-sealed-lines">
         {date && <p><DayGlyph date={date} />{dayWords(date)}{moon && <span className="htc-moon-word">{moon} moon</span>}</p>}
         {time && <p><SunGlyph time={time} />{rangeWords(time, until)}{zone && `, ${zone}`}</p>}

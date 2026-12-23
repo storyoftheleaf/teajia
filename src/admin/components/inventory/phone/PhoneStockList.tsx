@@ -272,7 +272,7 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
         </Button>)}
       </nav>}
       <div className="stock-phone-room">
-      {!cards && <div role="row" className={`sticky top-0 z-sticky flex items-center bg-tea-bg ${onPhoto && !selectMode ? "pl-14" : "pl-4"} pr-3 border-b border-tea-border`}>
+      {!cards && <div role="group" aria-label="Sort stock" data-stock-sort className={`sticky top-0 z-sticky flex items-center bg-tea-bg ${onPhoto && !selectMode ? "pl-14" : "pl-4"} pr-3 border-b border-tea-border`}>
         <div className={`${COLS} flex-1 relative`}>
           {heads.map(([key, label, align]) => {
             const on = sortKey === key;
@@ -280,8 +280,8 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
               <button
                 key={key}
                 type="button"
-                role="columnheader"
-                aria-sort={on ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}
+                aria-pressed={on}
+                aria-label={`Sort by ${label}${on ? (sortDir === 'asc' ? ', ascending' : ', descending') : ''}`}
                 onClick={() => onSort?.(key)}
                 className={`h-10 whitespace-nowrap ${align === 'text-right' ? `${NUM} ` : 'text-left '}text-ui-10 uppercase tracking-[0.06em] ${on ? 'text-tea-gold' : 'text-tea-text-dim'}`}
               >

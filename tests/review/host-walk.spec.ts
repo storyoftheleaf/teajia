@@ -79,7 +79,7 @@ async function step<T>(w: Walk, id: string, name: string, budget: number | { cli
 
 async function openHome(w: Walk) {
   await w.page.goto('/');
-  await expect(w.page.getByRole('link', { name: /Host a table/ }).first()).toBeVisible({ timeout: 90_000 });
+  await expect(w.page.getByRole('link', { name: /^Host a table/ }).filter({ has: w.page.getByRole('heading', { name: 'Host a table' }) })).toBeVisible({ timeout: 90_000 });
 }
 
 /** Fills the make-a-table form: day and time are the only things a person must type. */
@@ -243,7 +243,7 @@ for (const who of ['ana', 'jun'] as const) {
     let first = '';
     let firstSent = { door: '', seats: '' } as { door: string | null; seats: string };
     await step(w, '1', 'from Home, start a table', { clicks: 2 }, async () => {
-      await w.page.getByRole('link', { name: /Host a table/ }).first().click();
+      await w.page.getByRole('link', { name: /^Host a table/ }).filter({ has: w.page.getByRole('heading', { name: 'Host a table' }) }).click();
       await expect(w.page.getByRole('heading', { name: 'Host a table' })).toBeVisible({ timeout: 20_000 });
       note(w, 'form', `fields on the make-a-table form: ${JSON.stringify(await formFieldsAsked(w))}`);
       const doors = await w.page.getByRole('radio').evaluateAll(els => els.map(el => el.getAttribute('data-door')));

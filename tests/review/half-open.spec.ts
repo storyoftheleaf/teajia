@@ -153,7 +153,7 @@ test.describe(`the doors, walked: site ${SITE_SET}, worker ${WORKER_SET}`, () =>
     }
     await task(page, 'A10 owner: Manage to the Tea Table pieces', 2, async () => {
       const publish = page.getByRole('link', { name: 'Publish', exact: true }).or(page.getByRole('button', { name: 'Publish', exact: true })).first();
-      if (page.viewportSize()!.width >= 1024) {
+      if (await publish.isVisible().catch(() => false)) {
         // Desktop: the Publish room, then its Guest notes tab.
         await publish.click();
         await settle(page);

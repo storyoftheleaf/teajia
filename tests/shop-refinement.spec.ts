@@ -495,7 +495,7 @@ test.describe('refined public shop', () => {
     const row = page.getByRole('button', { name: 'View Moonlight White' });
     // Each row leads its price with the currency's short symbol, touching,
     // not the code: "$10", not "USD 10" or "10 $".
-    const gridPrice = (await row.getByTestId('grid-price').textContent())?.trim();
+    const gridPrice = (await page.locator('[data-tea-ledger-row]').filter({ has: row }).getByTestId('grid-price').textContent())?.trim();
     expect(gridPrice).toBe('$10');
 
     await row.click();

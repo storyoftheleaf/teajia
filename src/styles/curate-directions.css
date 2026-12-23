@@ -46,7 +46,7 @@ html[data-curate-dir] .gram-slider-mark { font-variant-numeric: tabular-nums lin
 /* The screen tabs and Tea, Teaware, Import: the place you are in is the word in
    gold, as the site's own bar marks it. No line under it (Adrian, 2026-11-29). */
 html[data-curate-dir] [role='tab'] > .curate-compact-chrome { border-bottom-color: transparent; background: transparent; }
-html[data-curate-dir] [role='tab'][aria-selected='true'] > .curate-compact-chrome { color: var(--tea-gold); font-weight: 600; }
+html[data-curate-dir] [role='tab'][aria-selected='true'] > .curate-compact-chrome { color: var(--tea-readgold); font-weight: 600; }
 /* Samples: a slim hairline chip, not a round pill. The tap stays full height. */
 html[data-curate-dir] .curate-samples-pill {
   position: relative; min-height: var(--tap-min); margin-inline: var(--space-2) var(--space-2); padding-inline: var(--space-2); gap: var(--space-2);

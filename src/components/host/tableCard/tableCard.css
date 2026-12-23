@@ -213,7 +213,6 @@ input.htc-name:focus { outline: none; }
   border-bottom: 1px solid rgb(var(--tj-read-gold-rgb) / 0.3); overflow-wrap: anywhere;
   font-family: var(--font-display); font-style: italic; font-size: var(--fs-ui-20); color: var(--tj-read-cream);
 }
-.htc-waiting { opacity: 0.45; }
 /* The name and the area are written on the photograph: a hairline, not a ring. */
 .htc-card input.htc-name:focus-visible, .htc-card input.htc-area:focus-visible { outline: none; box-shadow: none; }
 .htc-card input.htc-name:focus { border-bottom: 1px solid var(--htc-keyline); }

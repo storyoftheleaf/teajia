@@ -198,7 +198,7 @@ export const HoldingAuthorship: React.FC<{ noun: string; className?: string }> =
  * other label, and the address sits on the value axis with everything else.
  */
 export const Invitation: React.FC<{ subject?: string }> = ({ subject }) => (
-  <aside className={`${SPACE.section} pt-6 ${RULE_FULL} ${AXIS}`}>
+  <div role="note" className={`${SPACE.section} pt-6 ${RULE_FULL} ${AXIS}`}>
     <p className={`${LABEL} mb-1 sm:mb-0`}>Corrections</p>
     <p className={`${FACT_CLASS} text-tea-text ${MEASURE}`}>
       If you notice any inaccuracies, please{' '}
@@ -207,7 +207,7 @@ export const Invitation: React.FC<{ subject?: string }> = ({ subject }) => (
       </a>
       . It helps us improve the reference for everyone.
     </p>
-  </aside>
+  </div>
 );
 
 // ─── The toolbar ─────────────────────────────────────────────────────────────

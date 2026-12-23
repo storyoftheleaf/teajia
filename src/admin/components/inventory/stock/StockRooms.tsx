@@ -106,12 +106,9 @@ function RailEntry({ label, code, face, amount, share, count, on, low, uncounted
   /** Its line can be dragged up or down the rail (suppliers only). */
   place?: { key: string; onPlace: (dragged: string, target: string) => void };
 }) {
-  // A warning is its own small button inside the line: it opens the group
-  // showing only those teas, and a second click shows the whole group again.
-  const warn = (kind: Flag, text: string, tone: string, name = text) => <span role="button" tabIndex={0} aria-pressed={flag === kind} aria-label={name} title={name}
-    data-room-flag={kind} className={`stock-room-flag ${tone}`}
-    onClick={event => { event.stopPropagation(); onFlag?.(kind); }}
-    onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); event.stopPropagation(); onFlag?.(kind); } }}>{text}</span>;
+  // Separate buttons give the supplier and each filter their own keyboard action.
+  const warn = (kind: Flag, text: string) => <Button variant="plain" type="button" aria-pressed={flag === kind}
+    aria-label={`${text} for ${label}`} data-room-flag={kind} className="stock-room-flag" onClick={() => onFlag?.(kind)}>{text}</Button>;
   // A tea dropped here moves to this supplier; another supplier dropped here goes just above it.
   const teaDrop = onDropTea ? teaDropTarget(onDropTea) : null;
   const sellerDrag = place ? sellerDragProps(place.key, place.onPlace) : null;
@@ -120,18 +117,20 @@ function RailEntry({ label, code, face, amount, share, count, on, low, uncounted
     ...(teaDrop ? { 'data-tea-drop': '' } : {}), draggable: sellerDrag?.draggable, onDragStart: sellerDrag?.onDragStart,
     onDragOver: both(teaDrop?.onDragOver, sellerDrag?.onDragOver), onDragLeave: both(teaDrop?.onDragLeave, sellerDrag?.onDragLeave), onDrop: both(teaDrop?.onDrop, sellerDrag?.onDrop),
   } : {};
-  return <Button variant="plain" type="button" aria-pressed={on} onClick={onClick} onContextMenu={onMenu} data-room-entry={label} {...drag}
+  return <div onContextMenu={onMenu} data-room-entry={label} {...drag}
     className={`stock-room-entry${face !== undefined ? ' stock-room-entry--face' : ''} ${on ? 'bg-tea-surface' : 'hover:bg-tea-surface'}`}>
     {face !== undefined ? <span className="stock-room-face" aria-hidden="true">{face ? <ThumbImage src={face} size={24} alt="" /> : null}</span> : null}
-    <span className="line-clamp-2 font-display text-ui-17 leading-tight text-tea-text">{label}{code ? <span className="stock-room-code"> {code}</span> : null}</span>
+    <Button variant="plain" type="button" aria-pressed={on} onClick={onClick}
+      className="line-clamp-2 text-left font-display text-ui-17 leading-tight text-tea-text">
+      {label}{code ? <span className="stock-room-code"> {code}</span> : null}
+    </Button>
     <span className="stock-room-amount font-mono text-ui-12 tabular-nums text-tea-text-sec">{amount ?? count}</span>
-    {(low || uncounted) ? <span className="col-span-2 truncate text-ui-11 leading-snug text-tea-text-sec">
-      {low ? warn('low', `${low} low`, 'text-tea-gold-lt') : null}
-      {low && uncounted ? ' · ' : null}
-      {uncounted ? warn('uncounted', `${uncounted} uncounted`, '') : null}
+    {(low || uncounted) ? <span className="col-span-2 flex flex-wrap items-center gap-x-2 text-ui-11 leading-snug text-tea-text-sec">
+      {low ? warn('low', `${low} low`) : null}
+      {uncounted ? warn('uncounted', `${uncounted} uncounted`) : null}
     </span> : null}
     {share !== undefined ? <span className="stock-room-bar" aria-hidden="true"><i style={{ inlineSize: `${Math.round(share * 100)}%` }} /></span> : null}
-  </Button>;
+  </div>;
 }
 
 type Menu = { x: number; y: number; label: string; items: readonly PointerMenuItem[] };

@@ -2097,6 +2097,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   </StockBrowseBar>;
   const unifiedHeaderRows = (
           <div className="bg-tea-bg">
+            <h1 className="sr-only">Stock</h1>
             {/* Tier 1: corpus, find, scope, actions */}
             {rooms.rail ? <StockDeskTop search={{ value: searchQuery, onChange: value => onSearchQueryChange?.(value), label: inventoryCategory === 'tea' ? 'Search tea or source' : 'Search teaware', inputRef: mobileSearchInputRef, extra: <SourceSuggestions sources={matchingVendorSuggestions} onPick={name => { onSearchQueryChange?.(''); setFilter('vendor', name); }} /> }}
               onAdd={onAddClick} onSale={() => setInvoiceFromInventoryOpen(true)} onView={() => setShowAdjust(true)}
@@ -2513,6 +2514,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                                   focusedCol={focusedCell?.row === globalIdx ? (focusedCell.col ?? null) : null}
                                   isEditMode={isEditMode}
                                   costRateToUsd={costRateToUsd}
+                                  sampleQuoteRates={rates}
                                   shopFreightPerKgUsd={teaFallbackFreightUsd(product, shopFreight.perKgUsd)}
                                   visibleCols={renderCols}
                                   splitViewCols={renderSplitCols}
@@ -2611,6 +2613,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                               focusedCol={focusedCell?.row === globalIdx ? (focusedCell.col ?? null) : null}
                               isEditMode={isEditMode}
                               costRateToUsd={costRateToUsd}
+                              sampleQuoteRates={rates}
                               shopFreightPerKgUsd={teaFallbackFreightUsd(product, shopFreight.perKgUsd)}
                               visibleCols={renderCols}
                               splitViewCols={renderSplitCols}
