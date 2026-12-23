@@ -347,6 +347,10 @@ Under the page header, when the page has sub-views:
 - Primary shape but `bg-tea-error text-tea-bg hover:bg-tea-error/90`.
 - Used only after a confirm dialog has loaded — never as a top-of-page action.
 
+### A chosen word in a row of buttons (Reject, Want, Have)
+
+Square corners, a quiet fill (`--tea-accent-sub`, or gold at 20%) and no underline; the words stay readable without a line under the box. The main next step on a tea is that same calm gold at 20%, never the solid gold. Round versions were drawn and turned down. (Adrian, 2026-12-23.)
+
 ### Banned variants
 
 - `uppercase tracking-[0.15em]` on any primary button. (Reserved for eyebrow *labels*, not actions.)
