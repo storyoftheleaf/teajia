@@ -195,6 +195,8 @@ export function drawNight(svg: SVGSVGElement, web: Web, at: string, trail: strin
   let w = Math.max(Math.max(...pts.map(p => p.x)) - Math.min(...pts.map(p => p.x)) + 260, 900);
   let h = Math.max(Math.max(...pts.map(p => p.y)) - Math.min(...pts.map(p => p.y)) + 200, 420);
   if (w / h < aspect) w = h * aspect; else h = w / aspect;
+  /** A phone shows less of the web, closer up, so names keep apart; the rest is a tap away. */
+  if (size.width < 640) { w = Math.min(w, 560); h = w / aspect; }
   const f = P(at);
   const box = [f.x - w / 2, f.y - h / 2, w, h];
   const k = w / size.width;
