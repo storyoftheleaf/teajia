@@ -2,6 +2,7 @@ import React from 'react';
 import type { InventoryItem } from '../types';
 import type { TeaLedgerGroup } from '../components/shop/TeaLedger';
 import { useStepParam } from '../hooks/useStepParam';
+import { useNewLook } from './look';
 import './looks.css';
 
 const LEAF = '/photos/shop-teas/';
@@ -22,7 +23,9 @@ export const LeafWalls: React.FC<{
   onOpenProduct: (item: InventoryItem) => void;
   price: (item: InventoryItem) => React.ReactNode;
 }> = ({ groups, han, notes, onOpenProduct, price }) => {
+  const newLook = useNewLook();
   const [open, setOpen] = useStepParam('leaf');
+  if (!newLook) return null;
   return (
     <div className="leaf-walls" data-open={open ? '' : undefined} role="group" aria-label="Teas by leaf">
       {groups.filter(group => PHOTO[group.type]).map(group => {
