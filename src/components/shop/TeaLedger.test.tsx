@@ -198,6 +198,22 @@ describe('TeaLedger as the shop list (Adrian, 2026-12-19)', () => {
     expect(shopLedger([item({ year: '2009' })])).toContain('>2009</span>');
   });
 
+  it('gives a yearless square the short Chinese name, and only when it is short', () => {
+    const tile = (chineseName: string) =>
+      shopLedger([item({ year: undefined, chineseName })]).match(/tea-save-tile-han[^>]*>([^<]*)</)?.[1] ?? null;
+    expect(tile('芽苞')).toBe('芽苞');
+    expect(tile('那卡古树熟茶')).toBe('那卡');
+    expect(tile('北越旧熟普')).toBe('北越');
+    expect(tile('红茶')).toBe('红茶');
+    expect(tile('冰岛老树圆茶')).toBeNull();
+    expect(shopLedger([item({ year: undefined, chineseName: '芽苞' })])).toContain('>芽苞</span>');
+    expect(shopLedger([item({ year: '2009', chineseName: '芽苞' })])).not.toContain('>芽苞</span>');
+  });
+
+  it('puts the dot inside the province, so a province that does not fit takes its dot along', () => {
+    expect(shopLedger([item({ origin: 'Phoenix Mountain, Guangdong, China' })])).toMatch(/tea-ledger-place-part[^>]*><span[^>]*>·<\/span><span>Guangdong/);
+  });
+
   it('says a tea is already in the order and its Add reads Add more', () => {
     const html = shopLedger([item()], 'In your order · 50g');
     expect(html).toContain('In your order · 50g');

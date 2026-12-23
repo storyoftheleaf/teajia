@@ -1,5 +1,6 @@
-import { Fragment, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
+import { Fragment, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react';
 import { Leaf } from 'lucide-react';
+import { Icons } from '../Icons';
 import { teaStyleWord } from '../../../shared/teaStyle';
 import { TeaSaveTile, type TeaPhotoLook } from './TeaSaveTile';
 import { shopLeafPhoto } from '../../lib/photoPlaces';
@@ -142,6 +143,60 @@ const TYPE_NOTES: Record<string, string> = {
   Herbal: 'No tea leaf, brewed the same way',
 };
 
+/** Each type's Chinese name, in the brush hand beside its heading (Adrian, 2026-12-23). */
+const TYPE_HAN: Record<string, string> = {
+  Green: '绿茶',
+  Yellow: '黄茶',
+  White: '白茶',
+  Oolong: '乌龙',
+  Red: '红茶',
+  Dark: '黑茶',
+  Sheng: '生普',
+  Shou: '熟普',
+};
+
+/**
+ * The shop list's type heading. It stays under the shop bar while its teas
+ * pass (Adrian, 2026-12-23), and takes a solid ground only while it does, so
+ * at rest it is still plain words on the page. The unseen line above it is
+ * what tells the two apart: once that line has gone under the bar, it is held.
+ */
+function ShopTypeHead({ type, count }: { type: string; count: number }) {
+  const line = useRef<HTMLSpanElement>(null);
+  const head = useRef<HTMLDivElement>(null);
+  const [held, setHeld] = useState(false);
+  useEffect(() => {
+    if (!line.current || !head.current || typeof IntersectionObserver === 'undefined') return undefined;
+    const top = Math.ceil(parseFloat(getComputedStyle(head.current).top) || 0);
+    const observer = new IntersectionObserver(
+      ([entry]) => setHeld(!entry.isIntersecting),
+      // Open far below the screen, so the only way out is up, under the bar, even on a jump.
+      { rootMargin: `-${top + 1}px 0px 100000px 0px` },
+    );
+    observer.observe(line.current);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <>
+      <span ref={line} className="tea-ledger-head-line" aria-hidden="true" />
+      <div ref={head} data-held={held || undefined} className="tea-ledger-head flex items-baseline justify-between gap-4">
+        <div className="tea-ledger-head-words flex min-w-0 items-baseline gap-3">
+          <h2 className="font-display text-ui-26 font-normal tracking-[0.02em] text-tea-text">{type}</h2>
+          {TYPE_HAN[type] && <span className="tea-ledger-head-han" lang="zh" aria-hidden="true">{TYPE_HAN[type]}</span>}
+          {TYPE_NOTES[type] && (
+            <p className="hidden truncate font-body text-ui-13 italic leading-snug text-tea-text-sec sm:block">{TYPE_NOTES[type]}</p>
+          )}
+        </div>
+        <span className="num shrink-0 text-ui-11 text-tea-text-dim tabular-nums">{count} {count === 1 ? 'tea' : 'teas'}</span>
+      </div>
+      {/* On a phone the note sits below, so it scrolls on and only the name is held. */}
+      {TYPE_NOTES[type] && (
+        <p className="tea-ledger-head-note font-body text-ui-13 italic leading-snug text-tea-text-sec sm:hidden">{TYPE_NOTES[type]}</p>
+      )}
+    </>
+  );
+}
+
 export function TeaLedger({
   groups,
   activeType,
@@ -186,7 +241,7 @@ export function TeaLedger({
         onAddToCart={onAddToCart} onChooseAmount={onChooseAmount} options={linkOptions} onTaste={acts ? onTaste : undefined}
         addWord={inOrder ? 'Add more' : undefined} lastOfStock={shopList} />
     ) : (
-      <span className="text-ui-11 uppercase tracking-[0.1em] text-tea-text-dim">
+      <span className="tea-ledger-closed text-ui-11 uppercase tracking-[0.1em] text-tea-text-dim">
         {preview ? 'Unpublished' : item.ordersPaused ? 'Ordering paused' : soldOut ? 'Sold out' : 'Unavailable'}
       </span>
     );
@@ -259,39 +314,47 @@ export function TeaLedger({
             ))}
           </div>
         )}
+        {view && (
+          /* On a phone the switch is one mark on the types' own line (Adrian, 2026-12-23). */
+          <button type="button" className="tea-ledger-view-mark" aria-label={squares ? 'Show as a list' : 'Show as squares'} onClick={() => view.set(squares ? 'list' : 'squares')}>
+            {squares ? <Icons.List className="h-4 w-4" aria-hidden="true" /> : <Icons.Grid className="h-4 w-4" aria-hidden="true" />}
+          </button>
+        )}
         </div>
       )}
       {groups.map(group => {
+        const rule = headed && <div className="tea-ledger-head-rule -mx-4 px-4 h-px bg-tea-gold/20" aria-hidden="true" />;
+        if (shopList) {
+          return (
+            /* In the shop a type's teas share one tray, so the list reads as sets, not loose cards. */
+            <section key={group.type} id={headed ? teaTypeAnchor(group.type) : undefined} className="tea-ledger-group">
+              {headed && <ShopTypeHead type={group.type} count={group.items.length} />}
+              {rule}
+              <div className={squares ? 'tea-ledger-squares' : 'tea-ledger-tray'}>{group.items.map(renderRow)}</div>
+            </section>
+          );
+        }
         return (
           <Fragment key={group.type}>
             {headed && (
-              <div id={shopList ? teaTypeAnchor(group.type) : undefined}
-                className={`tea-ledger-head flex items-baseline justify-between gap-4 pt-5 first:pt-2 pb-2${shopList ? ' scroll-mt-28' : ''}`}>
+              <div className="tea-ledger-head flex items-baseline justify-between gap-4 pt-5 first:pt-2 pb-2">
                 <div className="tea-ledger-head-words flex min-w-0 items-baseline gap-3">
                   <h2 className="font-display text-ui-26 font-normal tracking-[0.02em] text-tea-text">
                     {group.type}
                   </h2>
                   {TYPE_NOTES[group.type] && (
-                    <p className={`${shopList ? '' : 'hidden sm:block '}truncate font-body text-ui-13 italic leading-snug text-tea-text-sec`}>
+                    <p className="hidden sm:block truncate font-body text-ui-13 italic leading-snug text-tea-text-sec">
                       {TYPE_NOTES[group.type]}
                     </p>
                   )}
                 </div>
                 <span className="num shrink-0 text-ui-11 text-tea-text-dim tabular-nums">
-                  {shopList
-                    ? `${group.items.length} ${group.items.length === 1 ? 'tea' : 'teas'}`
-                    : String(group.items.length).padStart(2, '0')}
+                  {String(group.items.length).padStart(2, '0')}
                 </span>
               </div>
             )}
-            {headed && (
-              <div className="tea-ledger-head-rule -mx-4 px-4 h-px bg-tea-gold/20" aria-hidden="true" />
-            )}
-
-            {/* In the shop a type's teas share one tray, so the list reads as sets, not loose cards. */}
-            {shopList
-              ? <div className={squares ? 'tea-ledger-squares' : 'tea-ledger-tray'}>{group.items.map(renderRow)}</div>
-              : group.items.map(renderRow)}
+            {rule}
+            {group.items.map(renderRow)}
           </Fragment>
         );
       })}
@@ -349,6 +412,8 @@ interface TeaLedgerRowProps {
 export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tastingCount = 0, recommended, trailing, selected, expanded, openLabel, headingId, label, mark, bought, inOrder, kindless, tileAction, below, collectId, photoLook, photo }: TeaLedgerRowProps) {
   /* The shop list's square: with no year, the style the tea's name places it in (Yancha for a Rougui), else only its Keep. */
   const styleWord = kindless && !item.year && mark == null ? teaStyleWord({ name: item.name, chineseName: item.chineseName, type: item.type }) : null;
+  /* No year and no style either: the tea's short Chinese name, so no square stands empty (Adrian, 2026-12-23). */
+  const han = kindless && !item.year && mark == null && !styleWord ? shortHan(item.chineseName) : null;
   const { theme } = useTheme();
   const rowTones = getTeaLedgerTones(item.type, theme);
   const origin = splitOrigin(item.origin || '');
@@ -410,7 +475,7 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
           background={rowTones.markBg}
           savedColor={rowTones.savedBg}
           onToggle={onToggleSave}
-          mark={mark}
+          mark={mark ?? (han ? <span className="tea-save-tile-han" lang="zh" aria-hidden="true">{han}</span> : undefined)}
           type={kindless ? styleWord : item.type}
           kindless={kindless && !styleWord}
           actionLabel={tileAction}
@@ -438,23 +503,16 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
             {recommended && (
               <span className="tea-ledger-pick shrink-0 font-medium text-tea-text">
                 Adrian’s pick
-                {(leading || origin.near) && <span className="px-1.5 text-tea-text-dim" aria-hidden="true">&middot;</span>}
               </span>
             )}
-            <span className="min-w-0 truncate">
-            {leading && (
-              <>
-                <span className="uppercase">{leading}</span>
-                {origin.near && <span className="px-1.5 text-tea-text-dim">&middot;</span>}
-              </>
-            )}
-            <span className="whitespace-nowrap">{origin.near}</span>
-            {origin.mid && (
-              <>
-                <span className="px-1.5 text-tea-text-dim">&middot;</span>
-                <span className="whitespace-nowrap">{origin.mid}</span>
-              </>
-            )}
+            {/* Each part carries the dot before it, so in the shop a part that does not fit leaves whole, dot and all. */}
+            <span className="tea-ledger-place-parts min-w-0 truncate">
+              {[leading, origin.near, origin.mid].map((part, index, parts) => part && (
+                <span key={index} className="tea-ledger-place-part whitespace-nowrap">
+                  {(recommended || parts.slice(0, index).some(Boolean)) && <span className="px-1.5 text-tea-text-dim" aria-hidden="true">&middot;</span>}
+                  <span className={index === 0 ? 'uppercase' : undefined}>{part}</span>
+                </span>
+              ))}
             </span>
           </div>
           {inOrder && (
@@ -516,6 +574,20 @@ function hanColumns(name: string): string[][] {
   return Array.from({ length: cols }, (_, index) => parts.slice(index * per, (index + 1) * per));
 }
 
+/** Words a tea's Chinese name ends on that say its kind, not which tea it is. */
+const HAN_KIND = /(旧?熟普洱茶|旧?普洱熟茶|普洱茶|旧?熟普洱|旧?熟普|旧?熟茶|生普|生茶|红茶|白茶|黑茶|绿茶|黄茶|普洱)$/;
+
+/** A Chinese name short enough for the row's square: its kind words dropped, or null past three characters. */
+function shortHan(name?: string | null): string | null {
+  const full = (name ?? '').replace(/[^\u4e00-\u9fff]/g, '');
+  const trim = (value: string, ending: RegExp) => {
+    const rest = value.replace(ending, '');
+    return rest.length >= 2 ? rest : value;
+  };
+  const short = trim(trim(full, HAN_KIND), /古树$/);
+  return short && short.length <= 3 ? short : null;
+}
+
 /**
  * The shop list as squares (Adrian, 2026-12-19): each tea a framed print, its
  * photo (or its Chinese name in the brush hand), the year or style and Keep on
@@ -561,7 +633,10 @@ function TeaSquare({ item, saved, onToggleSave, collectId, onOpen, inOrder, boug
         {(recommended || placeParts.length > 0) && (
           <p className="tea-square-place">
             {recommended && <span className="tea-ledger-pick">Adrian’s pick</span>}
-            {placeParts.map(part => <span key={part}>{part}</span>)}
+            {/* A part that does not fit beside the first is left off whole. */}
+            <span className="tea-square-spot">
+              {placeParts.map((part, index) => <span key={part}>{index > 0 && <span className="tea-square-dot" aria-hidden="true">&middot;</span>}{part}</span>)}
+            </span>
           </p>
         )}
       </div>

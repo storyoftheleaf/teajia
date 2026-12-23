@@ -9,7 +9,8 @@ describe('shouldShowGlobalScrollProgress', () => {
   });
 
   it('keeps the global progress bar on ordinary app routes', () => {
-    expect(shouldShowGlobalScrollProgress('/shop')).toBe(true);
+    expect(shouldShowGlobalScrollProgress('/shop')).toBe(false);
+    expect(shouldShowGlobalScrollProgress('/shop/product/a-tea')).toBe(true);
     expect(shouldShowGlobalScrollProgress('/article/quiet-hours')).toBe(true);
   });
 });

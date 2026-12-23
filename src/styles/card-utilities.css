@@ -4663,23 +4663,39 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .tea-save-tile-bare .tea-save-tile-action::before {
   display: none;
 }
-.tea-ledger-shop .tea-ledger-head {
-  padding-top: var(--space-6);
+/* A type's heading stays under the shop bar (48px) while its teas pass, with
+   a solid ground only while it is held (Adrian, 2026-12-23). */
+.tea-ledger-group {
+  position: relative;
+  padding-top: var(--space-3);
+  scroll-margin-top: calc(var(--page-header-h, 0px) + var(--status-strip-h, 0px) + var(--space-12));
 }
-.tea-ledger-shop .tea-ledger-jump-row + .tea-ledger-head {
-  padding-top: var(--space-4);
+.tea-ledger-head-line { position: absolute; inset: var(--space-3) 0 auto; border-top: var(--border-w) solid transparent; pointer-events: none; }
+.tea-ledger-shop .tea-ledger-head {
+  position: sticky;
+  top: calc(var(--page-header-h, 0px) + var(--status-strip-h, 0px) + var(--space-12));
+  z-index: 5;
+  margin-inline: calc(-1 * var(--space-4));
+  padding: var(--space-3) var(--space-4) var(--space-2);
+  transition: background-color 160ms ease;
+}
+.tea-ledger-shop .tea-ledger-head[data-held] {
+  background: var(--tea-bg);
+  box-shadow: 0 1px 0 rgb(var(--tea-gold-rgb) / 0.22);
 }
 .tea-ledger-shop .tea-ledger-head h2 {
   font-size: var(--fs-ui-24);
   line-height: 1.1;
 }
-@media (max-width: 639px) {
-  .tea-ledger-shop .tea-ledger-head-words {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
-  }
+.tea-ledger-head-han {
+  flex-shrink: 0;
+  font-family: var(--font-brush);
+  font-size: var(--fs-ui-20);
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: rgb(var(--tea-gold-rgb) / 0.85);
 }
+.tea-ledger-head-note { margin: calc(-1 * var(--space-1)) 0 var(--space-2); }
 .tea-ledger-shop .tea-ledger-identity h3 {
   overflow: visible;
   text-overflow: clip;
@@ -4695,6 +4711,57 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   font-style: italic;
   letter-spacing: 0;
 }
+/* A province that does not fit beside the mountain leaves the line whole,
+   never as "Gua..." (Adrian, 2026-12-23). */
+.tea-ledger-shop .tea-ledger-place {
+  flex-wrap: wrap;
+  align-items: baseline;
+  max-block-size: 1lh;
+  line-height: 1.45;
+  overflow: hidden;
+}
+.tea-ledger-shop .tea-ledger-place:not(:has(.tea-ledger-place-part, .tea-ledger-pick)) { display: none; }
+.tea-ledger-shop .tea-ledger-place-parts { display: contents; }
+.tea-ledger-shop .tea-ledger-place-part { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+/* The square: Keep in the row's own serif with no broken line above it, long
+   words given room, and the brush hand for a tea with no year. */
+.tea-ledger-shop .tea-save-tile { border-color: rgb(var(--tea-gold-rgb) / 0.22); }
+.tea-ledger-shop .tea-save-tile:hover,
+.tea-ledger-shop .tea-save-tile[aria-pressed="true"] { border-color: var(--tea-save-color); }
+.tea-ledger-shop .tea-ledger-row .tea-save-tile-action {
+  font-family: var(--font-body);
+  font-size: calc(var(--fs-ui-13) * var(--display-small-scale));
+  font-weight: var(--fw-medium);
+  letter-spacing: 0.02em;
+}
+.tea-ledger-shop .tea-ledger-row .tea-save-tile-action::before { display: none; }
+.tea-ledger-shop .tea-ledger-row .tea-save-tile-word { font-size: calc(var(--fs-ui-14) * var(--display-small-scale)); letter-spacing: 0; }
+.tea-save-tile-han { padding-top: var(--space-1); font-family: var(--font-brush); font-size: var(--fs-ui-17); letter-spacing: 0.04em; white-space: nowrap; color: var(--tea-gold-lt); }
+/* A tea that cannot be ordered steps back, its words kept to the price column. */
+.tea-ledger-shop .tea-ledger-closed {
+  width: min-content;
+  text-align: right;
+  font-family: var(--font-body);
+  font-size: var(--fs-ui-13);
+  font-style: italic;
+  line-height: 1.3;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--tea-text-sec);
+}
+.tea-square .tea-ledger-closed { width: auto; text-align: left; }
+@media (min-width: 640px) { .tea-ledger-tray .tea-ledger-closed { width: auto; } }
+.tea-ledger-tray .tea-ledger-row:has(.tea-ledger-closed) :is(.tea-ledger-identity, .tea-save-tile, .tea-ledger-underlay) { opacity: 0.7; }
+/* On a wide screen the note keeps to a readable measure (Adrian, 2026-12-23). */
+@media (min-width: 1024px) {
+  .tea-ledger-shop .tea-ledger-row:has(.tea-ledger-description) .tea-ledger-identity { flex: 0 0 min(21rem, 34%); }
+  .tea-ledger-shop .tea-ledger-description {
+    flex: 0 1 38rem;
+    font-size: var(--fs-ui-14);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+}
 .tea-ledger-shop .tea-ledger-pick {
   font-family: var(--font-body);
   font-style: normal;
@@ -4706,9 +4773,23 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 .tea-ledger-shop .tea-weigh-steps button {
   border-color: transparent;
 }
+/* Add at the left and the price at the right edge, so prices read straight
+   down the list; the steps beneath stand level (Adrian, 2026-12-23). */
 .tea-ledger-shop .tea-weigh-price {
-  border-color: rgb(var(--tea-gold-rgb) / 0.5);
+  justify-content: space-between;
+  padding-inline: var(--space-2);
+  border-color: rgb(var(--tea-gold-rgb) / 0.42);
+  border-radius: var(--radius-control);
 }
+.tea-ledger-shop .tea-weigh-price > :only-child { margin-inline: auto; }
+.tea-ledger-shop .tea-weigh-price .num { font-size: var(--fs-ui-15); }
+/* Gold figures on the dark ground only: on cream they are too pale to read. */
+.dark .tea-ledger-shop .tea-weigh-price .num,
+.dark .tea-ledger-shop .tea-weigh-last { color: var(--tea-gold-lt); }
+.tea-ledger-shop .tea-weigh-steps button { line-height: 1; }
+.tea-ledger-shop .tea-weigh-steps .group { display: inline-flex; align-items: center; }
+.tea-ledger-shop .tea-weigh-steps .num { line-height: 1; text-decoration: none; }
+.tea-ledger-shop .tea-weigh-last { font-style: italic; }
 .tea-ledger-shop .tea-ledger-row[data-has-photo="true"] .tea-ledger-identity {
   text-shadow: 0 0 8px rgb(var(--tea-bg-rgb) / 0.95), 0 0 3px rgb(var(--tea-bg-rgb) / 0.9);
 }
@@ -4740,8 +4821,30 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   color: var(--tea-text-sec);
   transition: color 160ms ease;
 }
+.tea-ledger-view-mark { display: none; }
+@media (max-width: 639px) {
+  .tea-ledger-jump-row { flex-wrap: nowrap; column-gap: var(--space-1); padding-block: 0; }
+  .tea-ledger-jump-row .tea-ledger-jump { column-gap: 7px; }
+  .tea-ledger-jump-row .tea-ledger-view { display: none; }
+  .tea-ledger-view-mark {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: flex-end;
+    width: var(--tap-min);
+    height: var(--tap-min);
+    margin-inline-start: auto;
+    color: var(--tea-gold);
+  }
+}
 .tea-ledger-view button:hover { color: var(--tea-text); }
 .tea-ledger-view button[aria-pressed="true"] { color: var(--tea-gold); border-bottom-color: var(--tea-gold); }
+
+@media (min-width: 390px) and (max-width: 639px) { .tea-ledger-jump-row .tea-ledger-jump { column-gap: 13px; } }
+@media (max-width: 359px) {
+  .tea-ledger-jump-row .tea-ledger-jump { column-gap: 5px; }
+  .tea-ledger-jump-row .tea-ledger-jump a { font-size: calc(var(--fs-ui-14) * var(--display-small-scale)); }
+}
 
 /* The amount list on a phone: the tea page's ledge in its own brown, running
    down behind the bottom bar, which floats over it (Adrian, 2026-12-19). */
@@ -4865,7 +4968,9 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   line-height: 1.3;
   color: var(--tea-text-sec);
 }
-.tea-square-place > span:not(.tea-ledger-pick) + span:not(.tea-ledger-pick)::before { content: '·'; margin-right: 0.45em; font-style: normal; }
+.tea-square-spot { display: flex; flex-wrap: wrap; min-width: 0; max-block-size: 1lh; overflow: hidden; }
+.tea-square-spot > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tea-square-dot { margin-inline: 0.45em; font-style: normal; }
 .tea-square-place .tea-ledger-pick { flex-basis: 100%; font-style: normal; font-variant: small-caps; letter-spacing: 0.06em; color: var(--tea-gold-lt); }
 .tea-square-status {
   align-self: end;
@@ -4898,7 +5003,9 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 }
 .tea-square-amount {
   min-width: 0;
-  line-height: 1;
+  /* Room below the line, or the hidden overflow cuts the foot off "50g". */
+  line-height: 1.5;
+  margin-block: -0.25em;
   overflow: hidden;
   text-overflow: ellipsis;
   font-family: var(--font-display);
@@ -4950,9 +5057,15 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   flex-direction: column;
   align-items: center;
   gap: var(--space-3);
-  padding-block: var(--space-12) var(--space-8);
+  /* It darkens into the footer's own ground, edge to edge, with no empty
+     block between them (Adrian, 2026-12-23). */
+  margin: 0 calc(50% - 50vw) calc(-1 * var(--space-4));
+  padding-block: var(--space-12) calc(var(--space-12) + var(--space-1));
   text-align: center;
 }
+.dark .tea-ledger-end { background: linear-gradient(to bottom, transparent, var(--tea-footer-band)); }
+.dark .tea-ledger-end-link { color: var(--tea-gold-lt); }
+#main-content:has(.tea-ledger-end) { padding-bottom: 0; }
 .tea-ledger-end-count {
   margin: 0;
   font-family: var(--font-sans);
@@ -4969,9 +5082,9 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   color: var(--tea-text-sec);
   transition: color 160ms ease;
 }
-.tea-ledger-end-link:hover,
-.tea-ledger-end-link:focus-visible {
-  color: var(--tea-gold-lt);
+.tea-ledger-end .tea-ledger-end-link:hover,
+.tea-ledger-end .tea-ledger-end-link:focus-visible {
+  color: var(--tea-text);
 }
 
 /* Name and origin sit together, centred on the save tile beside them.
