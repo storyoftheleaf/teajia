@@ -768,6 +768,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     inventorySortConfig,
     inventoryColumns,
     inventoryGroupBy,
+    supplierOrder,
     priceMode,
     isEditMode,
     personalTastingByProductId: effectivePersonalTastingByProductId,
@@ -1982,6 +1983,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
     onSupplier: value => setSearchParams(params => withParam(params, 'vendor', value || null), { replace: true }),
     view: way.on ? 'stock-way' : selectedStockViewId || stockViews[0]?.id || '', views: [...stockViews.map(view => ({ value: view.id, label: stockViewLabel(view), filter: view.filterType as string })), { value: 'stock-way', label: 'On the way', filter: 'Way' }],
     onView: id => { if (id === 'stock-way') return openIncoming(); const view = stockViews.find(view => view.id === id); if (view) selectStockView(view); },
+    about: stockPlace === 'private' || filterType === 'Personal' ? 'Not in the shop. Only your team sees these.' : undefined,
     onTasting: value => setSearchParams(params => withParam(params, 'tasting', value || null), { replace: true }),
     onClearAll: () => {
       const everything = stockViews.find(view => view.filterType === 'All');

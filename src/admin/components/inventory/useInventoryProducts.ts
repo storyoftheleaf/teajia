@@ -12,6 +12,7 @@ import {
 import { effectivePurpose, getTeaReadiness, isInventoryDraftReady, groupInventoryByLifecycle, inventoryMatchesFacetFilter, shouldApplyInventoryFacetFilter } from './domain';
 import type { IncomingInventorySummary, InventoryFacetFilter, InventorySummaryStatus, InventoryWritingSummary, PersonalTastingSummary } from './domain';
 import type { InventoryCategory, InventoryProductGroup, InventorySortDirection } from './types';
+import type { SupplierOrder } from './supplierOrder';
 import { isLowStock } from '../../../../shared/lowStock';
 
 type UseInventoryProductsArgs = {
@@ -25,6 +26,8 @@ type UseInventoryProductsArgs = {
   inventorySortConfig: { key: string; direction: InventorySortDirection }[];
   inventoryColumns: string[];
   inventoryGroupBy: string | null;
+  /** The one supplier order the side bar and every tab share (supplierOrder.ts). */
+  supplierOrder: SupplierOrder;
   priceMode: 'retail' | 'cost';
   /**
    * While edit mode is active, the visible row ORDER is frozen so an inline
@@ -54,6 +57,7 @@ export function useInventoryProducts({
   inventorySortConfig,
   inventoryColumns,
   inventoryGroupBy,
+  supplierOrder,
   priceMode,
   isEditMode,
   personalTastingByProductId = {},
@@ -268,9 +272,9 @@ export function useInventoryProducts({
     // so they never disappear from the supplier view.
     if (inventoryGroupBy === 'vendor' && groups.Unknown) groups.Unknown.label = 'Unknown supplier';
     const list = Object.values(groups);
-    if (inventoryGroupBy === 'vendor') list.sort((a, b) => a.label.localeCompare(b.label));
+    if (inventoryGroupBy === 'vendor') return supplierOrder.sort(list, group => group.key);
     return list.sort((a, b) => Number(a.key === 'Unknown') - Number(b.key === 'Unknown'));
-  }, [processedProducts, inventoryGroupBy, incomingByProductId, filterType]);
+  }, [processedProducts, inventoryGroupBy, incomingByProductId, filterType, supplierOrder]);
 
   const verificationStats = useMemo(() => {
     const categoryProducts = inventoryCategory === 'teaware'

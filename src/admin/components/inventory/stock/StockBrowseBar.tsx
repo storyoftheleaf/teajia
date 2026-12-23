@@ -18,6 +18,8 @@ export type StockBrowseProps = {
   onView: (value: string) => void;
   tasting: string;
   onTasting: (value: string) => void;
+  /** One plain line about the tab that is open, such as who sees the Tea chest. */
+  about?: string;
   /** Puts every choice back to All. Shown only while at least one choice narrows the list. */
   onClearAll?: () => void;
 };
@@ -74,6 +76,7 @@ const viewSection = (filter: string) => ['All', 'Working', 'ForSale', 'Samples',
 export function StockBrowseBar(props: Props) {
   const sections = ['Collection', 'Tasting', 'Work to do', 'Archive'];
   const active = props.onClearAll ? activeStockChoices(props) : [];
+  const about = props.about && <p className="stock-about" data-testid="stock-about">{props.about}</p>;
   const note = active.length > 0 && <p className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-tea-border px-3 py-2 text-ui-12 text-tea-text-sec" data-testid="stock-active-filters">
     <span>Showing only {active.join(' · ')}</span>
     <button type="button" className="tap-target text-tea-gold underline underline-offset-4" onClick={props.onClearAll}>Clear all</button>
@@ -98,7 +101,7 @@ export function StockBrowseBar(props: Props) {
         <select aria-label="Show teas" value={props.view} onChange={event => props.onView(event.target.value)} className="absolute inset-0 h-full w-full cursor-pointer opacity-0">{viewOptions}</select>
       </label>
       {props.children}
-    </ListControls>{note}</>;
+    </ListControls>{about}{note}</>;
   }
   const current = props.views.find(view => view.value === props.view)?.filter ?? 'All';
   const saved = props.views.filter(view => !view.value.startsWith('default-') && !view.value.startsWith('stock-'));
@@ -112,6 +115,7 @@ export function StockBrowseBar(props: Props) {
   const words = [...builtIn, ...saved.map(view => word(view.value, view.label, view, props.view === view.value))];
   return <><div className="stock-browse-bar stock-browse-show" data-testid="inventory-purpose-row" data-inventory-header-row>
     {props.steps ?? <div role="group" aria-label="Show teas" className="stock-show-words">{words}</div>}
+    {about}
     {props.children}
   </div>{note}</>;
 }
