@@ -50,7 +50,9 @@ for (const width of [320, 390, 1280]) {
         expect(placement.last).toBe(true);
         expect(placement.thumbnails).toBe(product.type === 'Teaware' || product.additional_images.length > 0
           ? product.additional_images.length + 1 : 0);
-        expect(placement.width).toBe(placement.height);
+        // In the folio band the plus is a slim tile as tall as the photos; elsewhere it is a square.
+        if (placement.strip === 'folio') expect(placement.height).toBeGreaterThanOrEqual(placement.width);
+        else expect(placement.width).toBe(placement.height);
         expect(placement.width).toBeGreaterThanOrEqual(44);
         if (product.id === 'photographed-tea') {
           const lead = page.getByRole('group', { name: 'Product gallery' }).locator('img.alcove-thumb-img').first();
