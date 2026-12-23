@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate, useParams, useLocation } from 'react-router-dom';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useMutation, useQueryClient, type UseQueryResult } from '@tanstack/react-query';
 import { ChevronLeft } from 'lucide-react';
 import { api } from '../../../lib/api';
 import {
@@ -9,6 +9,7 @@ import {
 } from '../../constants';
 import { ShareScreen } from './ShareScreen';
 import { LiveMatrix } from './LiveMatrix';
+import { usePrivateQueryScope } from '../../hooks/usePrivateQueryScope';
 import { Modal } from '../../../components/shared/Modal';
 import { LoadFailed } from '../../../components/shared/LoadFailed';
 import { TabList, TabPanel, useTabsIds, type TabItem } from '../../../components/shared/Tabs';
@@ -17,6 +18,25 @@ type Tab = 'share' | 'live';
 
 interface SessionEnvelope {
   session: { id: string; title?: string | null; status: 'active' | 'completed'; created_by_user_id: string; event_id?: string | null; event_title?: string | null };
+}
+
+interface HostLive {
+  session: { id: string; status: 'active' | 'completed'; title?: string | null };
+  teas: { id: string; tea_name: string; tea_metadata: { name?: string }; position: number }[];
+  members: { user_id: string; name?: string | null; user_name?: string | null }[];
+  verdicts: {
+    user_id: string;
+    session_tea_id: string;
+    verdict?: string;
+    tasting_data?: { wouldBuy?: boolean; quality?: number } | null;
+    notes?: string;
+  }[];
+  progress: { user_id: string; completed: number; total: number }[];
+}
+
+export interface HostLiveProps {
+  liveQuery: UseQueryResult<HostLive>;
+  completed: boolean;
 }
 
 const TABS: TabItem[] = [
@@ -29,6 +49,7 @@ export function TastingControlRoom() {
   const navigate = useNavigate();
   const location = useLocation();
   const queryClient = useQueryClient();
+  const scope = usePrivateQueryScope();
   const tabsId = useTabsIds();
   const [confirmComplete, setConfirmComplete] = useState(false);
 
@@ -36,11 +57,23 @@ export function TastingControlRoom() {
   const tab: Tab = location.pathname.endsWith('/live') ? 'live' : 'share';
 
   const { data, isLoading, isError, refetch } = useQuery<SessionEnvelope>({
-    queryKey: ['session', sessionId],
+    queryKey: ['session', sessionId, ...scope.key],
     queryFn: () => api.sessions.get(sessionId!),
-    enabled: !!sessionId,
+    enabled: !!sessionId && scope.ready,
     staleTime: 5_000,
   });
+
+  // A host on another device can end the tasting while this room is open.
+  const session = scope.ready ? data?.session : undefined;
+  const liveQuery = useQuery<HostLive>({
+    queryKey: ['tasting-host-live', sessionId, ...scope.key],
+    queryFn: () => api.sessions.hostLive(sessionId!),
+    enabled: !!sessionId && !!session && !isError,
+    staleTime: 0,
+    refetchInterval: query => session?.status === 'completed' || query.state.data?.session.status === 'completed'
+      ? false : tab === 'share' ? 5_000 : 7_000,
+  });
+  const isCompleted = session?.status === 'completed' || liveQuery.data?.session.status === 'completed';
 
   const completeMutation = useMutation({
     mutationFn: () => api.sessions.complete(sessionId!),
@@ -58,9 +91,6 @@ export function TastingControlRoom() {
   });
 
   if (!sessionId) return null;
-
-  const session = data?.session;
-  const isCompleted = session?.status === 'completed';
 
   const setTab = (next: string) => {
     const base = `/admin/tasting-events/${sessionId}`;
@@ -113,10 +143,10 @@ export function TastingControlRoom() {
       <div className="fit-sheet-body flex-1">
         {isError && <LoadFailed sentence="The tasting couldn’t be loaded." onRetry={() => void refetch()} className="px-4 py-3" />}
         <TabPanel tabId="share" baseId={tabsId} isActive={tab === 'share'}>
-          {session && !isError && <ShareScreen sessionId={sessionId} completed={isCompleted} />}
+          {session && !isError && <ShareScreen sessionId={sessionId} liveQuery={liveQuery} completed={isCompleted} />}
         </TabPanel>
         <TabPanel tabId="live" baseId={tabsId} isActive={tab === 'live'}>
-          {session && !isError && <LiveMatrix sessionId={sessionId} />}
+          {session && !isError && <LiveMatrix liveQuery={liveQuery} completed={isCompleted} />}
         </TabPanel>
       </div>
 
@@ -135,7 +165,7 @@ export function TastingControlRoom() {
       )}
 
       <Modal
-        isOpen={confirmComplete}
+        isOpen={confirmComplete && !!session && !isCompleted}
         onClose={() => { if (!completeMutation.isPending) setConfirmComplete(false); }}
         title="End the session for everyone?"
         variant="center"

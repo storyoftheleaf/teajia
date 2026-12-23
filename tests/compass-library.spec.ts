@@ -456,13 +456,34 @@ test.describe('Curate Library decisions and retrieval', () => {
     const controls = page.getByTestId('library-controls').filter({ visible: true });
     const waiting = controls.getByRole('button', { name: /^Waiting/ });
     const search = controls.getByRole('button', { name: 'Search Library', exact: true });
+    await expect(controls.getByTestId('library-waiting-dot')).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
     for (const width of [320, 360, 375, 390, 430]) {
       await page.setViewportSize({ width, height: 740 });
+      // The desktop rail retracts during a resize. Wait for the moving tab to
+      // stabilise, then measure both targets in the same animation frame.
+      await waiting.click({ trial: true });
       await expect(search).toBeVisible();
-      const lastTab = (await waiting.boundingBox())!;
-      const icon = (await search.boundingBox())!;
-      expect(lastTab.x + lastTab.width, 'Waiting finishes before Search at ' + width).toBeLessThanOrEqual(icon.x);
+      const checkTargets = async (enlarged = false) => {
+        const [lastTab, icon] = await waiting.or(search).evaluateAll(buttons =>
+          buttons.map(button => {
+            const { top, right, left, height } = button.getBoundingClientRect();
+            return { top, right, left, height };
+          }),
+        );
+        if (enlarged && icon.top > lastTab.top) {
+          expect(lastTab.top + lastTab.height, 'Search has a clear row at ' + width).toBeLessThanOrEqual(icon.top);
+        } else {
+          expect(lastTab.top, 'One row at ' + width).toBeCloseTo(icon.top);
+          expect(lastTab.right, 'Waiting finishes before Search at ' + width).toBeLessThanOrEqual(icon.left);
+        }
+        expect(Math.min(lastTab.height, icon.height)).toBeGreaterThanOrEqual(tapFloor());
+      };
+      await checkTargets();
+      // Wider lettering can use an extra line, but never cover an action.
+      const wider = await page.addStyleTag({ content: '.library-segment { letter-spacing: 0.12em !important }' });
+      await checkTargets(true);
+      await wider.evaluate(style => style.remove());
       await waiting.click();
       await expect(waiting).toHaveAttribute('aria-pressed', 'true');
       await search.click();

@@ -4,25 +4,22 @@ import { QRCodeSVG } from 'qrcode.react';
 import { Copy, Check, RefreshCw } from 'lucide-react';
 import { api } from '../../../lib/api';
 import { LoadFailed } from '../../../components/shared/LoadFailed';
+import { usePrivateQueryScope } from '../../hooks/usePrivateQueryScope';
+import type { HostLiveProps } from './TastingControlRoom';
 
-interface ShareScreenProps {
+interface ShareScreenProps extends HostLiveProps {
   sessionId: string;
-  completed: boolean;
-}
-
-interface HostLive {
-  session: { id: string; title?: string | null };
-  teas: { id: string; tea_name: string; tea_metadata: { name?: string }; position: number }[];
-  members: { user_id: string; name?: string | null; user_name?: string | null }[];
 }
 
 function JoinInvitation({ sessionId }: { sessionId: string }) {
   const queryClient = useQueryClient();
   const [copy, setCopy] = useState<'copied' | 'failed' | null>(null);
-  const key = ['tasting-join-code', sessionId];
+  const scope = usePrivateQueryScope();
+  const key = ['tasting-join-code', sessionId, ...scope.key];
   const invitation = useQuery({
     queryKey: key,
     queryFn: () => api.sessions.issueJoinCode(sessionId),
+    enabled: scope.ready,
     retry: false,
     gcTime: 0,
     staleTime: Infinity,
@@ -39,10 +36,10 @@ function JoinInvitation({ sessionId }: { sessionId: string }) {
   useEffect(() => {
     if (!code || !Number.isFinite(expires) || expires <= Date.now()) return;
     const timer = window.setTimeout(() => {
-      void queryClient.resetQueries({ queryKey: ['tasting-join-code', sessionId] });
+      void queryClient.resetQueries({ queryKey: key });
     }, Math.min(expires - Date.now(), 2_147_483_647));
     return () => window.clearTimeout(timer);
-  }, [code, expires, queryClient, sessionId]);
+  }, [code, expires, queryClient, key]);
 
   useEffect(() => { setCopy(null); }, [code]);
   useEffect(() => {
@@ -109,12 +106,7 @@ function JoinInvitation({ sessionId }: { sessionId: string }) {
   );
 }
 
-export function ShareScreen({ sessionId, completed }: ShareScreenProps) {
-  const liveQuery = useQuery<HostLive>({
-    queryKey: ['tasting-host-live', sessionId, 'share'],
-    queryFn: () => api.sessions.hostLive(sessionId),
-    refetchInterval: completed ? false : 5_000,
-  });
+export function ShareScreen({ sessionId, completed, liveQuery }: ShareScreenProps) {
   const teas = (liveQuery.data?.teas ?? []).slice().sort((a, b) => a.position - b.position);
   const members = liveQuery.data?.members ?? [];
 

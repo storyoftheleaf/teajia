@@ -36,7 +36,8 @@ test('People audit identifies each contributor’s own contact selector under it
 test('Audit log labels activate the correct filter and select the displayed local day', async ({ page }) => {
   const accountId = '998b55de-0a19-47fd-8c33-05b0eab62313';
   await page.route('**/api/platform/audit-log?*', route => route.fulfill({ json: { entries: [
-    { id: 'a', action: 'account.created', details: '{}', created_at: '2026-07-11T16:00:00Z',
+    // D1's datetime('now') is UTC without an offset. This is midnight on July 12 in Bali.
+    { id: 'a', action: 'account.created', details: '{}', created_at: '2026-07-11 16:00:00',
       actor_email: 'tea-room-owner@example.test', target_type: 'account', target_id: accountId },
     { id: 'b', action: 'account.suspended', details: '{}', created_at: '2026-07-12T16:00:00Z' },
   ] } }));
@@ -49,6 +50,7 @@ test('Audit log labels activate the correct filter and select the displayed loca
   await to.fill('2026-07-12');
   await expect(page.getByText('1 of 2 entries')).toBeVisible();
   await expect(page.getByText('Account created', { exact: true }).filter({ visible: true })).toBeVisible();
+  await expect(page.getByText('Jul 12, 2026, 12:00 AM', { exact: true })).toBeVisible();
   for (const value of [accountId, 'tea-room-owner@example.test']) {
     const line = page.locator('p').filter({ hasText: value });
     expect(await line.evaluate(text => text.scrollWidth <= text.clientWidth)).toBe(true);

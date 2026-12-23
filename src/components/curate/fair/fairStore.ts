@@ -37,6 +37,8 @@ export interface FairMaker {
   closed: boolean;
   /** none: not asked; asked: analysis requested; done / failed: its answer. */
   reading: 'none' | 'asked' | 'done' | 'failed';
+  /** Which analysis is still waiting for its answer, including across reloads. */
+  askedAt?: number;
   /** The whole maker taken out; its import is set aside once the phone can reach Curate. */
   removed?: boolean;
   abandoned?: boolean;

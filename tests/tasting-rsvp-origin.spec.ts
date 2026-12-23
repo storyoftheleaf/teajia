@@ -147,6 +147,46 @@ test('the host can retry an invitation, see a failed copy and replace a code onc
   await expect(page).toHaveURL(/structured-fixture\/live$/);
 });
 
+test('an unavailable live list keeps the host controls open and can be retried', async ({ page, baseURL }) => {
+  await install(page, new URL(baseURL!).origin);
+  let unavailable = true;
+  await page.route('**/api/sessions/structured-fixture/host-live', route => unavailable
+    ? route.fulfill({ status: 503, json: { retryable: false } })
+    : route.fallback());
+  await page.goto('/admin/tasting-events/structured-fixture');
+  const retry = page.getByRole('alert').getByRole('button', { name: 'Try again' });
+  await expect(retry).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Copy code', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Complete tasting' })).toBeVisible();
+  unavailable = false;
+  await retry.click();
+  await expect(page.getByText('Waiting for first guest…')).toBeVisible();
+  await expect(retry).toHaveCount(0);
+});
+
+test('a live update that the tasting ended on another device retires the invitation and Complete action', async ({ page, baseURL }) => {
+  await install(page, new URL(baseURL!).origin);
+  let respond!: () => void;
+  const held = new Promise<void>(resolve => { respond = resolve; });
+  await page.route('**/api/sessions/structured-fixture/host-live', async route => {
+    await held;
+    return route.fulfill({ json: {
+      session: { id: 'structured-fixture', status: 'completed' }, members: [], teas: [], verdicts: [], progress: [],
+    } });
+  });
+  await page.goto('/admin/tasting-events/structured-fixture');
+  const invitation = page.getByRole('button', { name: 'Copy code', exact: true });
+  try {
+    await expect(invitation).toBeVisible();
+  } finally {
+    respond();
+  }
+  await expect(page.getByText('Completed', { exact: true })).toBeVisible();
+  await expect(invitation).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Complete tasting' })).toHaveCount(0);
+  await expect(page.getByText('No guests joined.')).toBeVisible();
+});
+
 test('eight guests fit on a short phone and a completed tasting offers no invitation', async ({ page, baseURL }) => {
   await page.setViewportSize({ width: 320, height: 568 });
   await install(page, new URL(baseURL!).origin);

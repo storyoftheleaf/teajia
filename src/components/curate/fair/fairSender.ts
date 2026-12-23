@@ -99,21 +99,42 @@ export async function sendFairShots(accountId: string, onProgress: () => void, s
     const before = current();
     if (!before) return;
     const maker = before.makers[Number(key)];
-    if (!maker.closed || !maker.importId || maker.reading !== 'none' || maker.removed) continue;
+    if (!maker?.closed || !maker.importId || maker.removed || (maker.reading !== 'none' && maker.reading !== 'asked')) continue;
     const mine = after.filter(s => s.maker === maker.n);
     if (!mine.length || mine.some(s => !s.sent)) continue;
-    save({ ...before, makers: { ...before.makers, [maker.n]: { ...maker, reading: 'asked' } } });
+    const resume = maker.reading === 'asked';
+    const askedAt = resume ? maker.askedAt : Date.now();
     let reading: 'done' | 'failed';
-    try {
-      await api.curateImports.analyze(maker.importId);
-      reading = 'done';
-    } catch {
-      reading = 'failed';
+    if (resume) {
+      // Reload lost the response. Read the import without starting another
+      // analysis. Give an unfinished request its original two-minute window.
+      const expired = !askedAt || Date.now() - askedAt >= 120_000;
+      try {
+        const { batch } = await api.curateImports.get(maker.importId);
+        if (batch.analysis_state === 'complete' || batch.analysis_state === 'completed') reading = 'done';
+        else if (batch.analysis_state === 'failed' || expired) reading = 'failed';
+        else continue;
+      } catch {
+        if (!expired) continue;
+        reading = 'failed';
+      }
+    } else {
+      save({ ...before, makers: { ...before.makers, [maker.n]: { ...maker, reading: 'asked', askedAt } } });
+      try {
+        await api.curateImports.analyze(maker.importId);
+        reading = 'done';
+      } catch {
+        reading = 'failed';
+      }
     }
-    const latest = current();
-    if (!latest) return;
-    if (latest.makers[maker.n]?.reading === 'asked') {
-      save({ ...latest, makers: { ...latest.makers, [maker.n]: { ...latest.makers[maker.n], reading } } });
+    // A switched-away shop still owns this reply. Only the matching attempt
+    // may settle, and current() gates the next maker's network request.
+    const latest = loadFairDay(accountId);
+    if (latest?.fairId !== day.fairId) return;
+    const pending = latest.makers[maker.n];
+    if (!pending?.removed && pending?.importId === maker.importId && pending.reading === 'asked' && pending.askedAt === askedAt) {
+      saveFairDay(accountId, { ...latest, makers: { ...latest.makers, [maker.n]: { ...pending, reading, askedAt: undefined } } });
+      if (stillActive()) onProgress();
     }
   }
 }

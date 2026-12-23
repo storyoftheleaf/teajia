@@ -609,10 +609,19 @@ html[data-curate-dir='B'] .library-segment::after { content: ''; position: absol
 html[data-curate-dir='B'] .library-segment:first-child::after { inset-inline-start: calc(var(--space-6) * -1); }
 html[data-curate-dir='B'] .library-segment:last-child::after { inset-inline-end: 0; }
 html[data-curate-dir='B'] .library-segment[aria-pressed='true'] { color: var(--tea-gold); }
+/* Enlarged text may need a separate line. Keep the icons together instead
+   of letting the last filter spill into their tap targets. */
+html[data-curate-dir='B'] .library-controls { flex-wrap: wrap; justify-content: flex-end; }
+html[data-curate-dir='B'] .library-controls .list-controls-tabs { flex: 1 0 max-content; max-width: 100%; }
+html[data-curate-dir='B'] .library-controls .library-segments { flex-wrap: wrap; }
 html[data-curate-dir='B'] .library-controls .list-controls-icons { margin-inline-start: var(--space-2); }
 
 /* On small phones the four filters otherwise run under the Search button.
    Use the outer gutter while keeping the full height of every target. */
+@media (max-width: 389px) {
+  html[data-curate-dir='B'] .library-segments { gap: var(--space-2); }
+  html[data-curate-dir='B'] .library-segment::after { inset-inline: calc(var(--space-2) / -2); }
+}
 @media (max-width: 374px) {
   html[data-curate-dir='B'][data-curate-card='4'] [data-form-layout='flow'] .capture-quote-grid.capture-quote-with-form:not(.capture-quote-labels) {
     grid-template-columns: minmax(calc(var(--space-12) * 2 + var(--space-6)), 1fr) minmax(calc(var(--space-12) * 2), 1fr) minmax(0, 1fr);
@@ -632,4 +641,7 @@ html[data-curate-dir='B'] .library-controls .list-controls-icons { margin-inline
   html[data-curate-dir='B'] .library-segments { gap: calc(var(--space-1) * 1.5); }
   html[data-curate-dir='B'] .library-segment { font-size: var(--fs-ui-11); }
   html[data-curate-dir='B'] .library-segment::after { inset-inline: calc(var(--space-1) * -0.75); }
+  /* Keep the waiting indicator with its label without spending the width
+     needed by Search while a wider fallback font is in use. */
+  html[data-curate-dir='B'] .library-segment-dot { position: absolute; inset-block-start: var(--space-1); inset-inline-end: 0; }
 }

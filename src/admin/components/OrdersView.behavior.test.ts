@@ -182,10 +182,13 @@ describe('shipping and payment on one order screen', () => {
     expect(await details().count()).toBe(1);
     await unfold('Payments');
     expect(await details().getByText('$40.00', { exact: true }).count()).toBeGreaterThan(0);
-    expect(await page.getByRole('button', { name: 'Record payment', exact: true }).count()).toBe(1);
+    // Totals come from the invoice. The form waits for the separate payment history.
+    const recordPayment = details().getByRole('button', { name: 'Record payment', exact: true });
+    await recordPayment.waitFor({ state: 'visible' });
+    expect(await recordPayment.isEnabled()).toBe(true);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     await page.screenshot({ path: '/tmp/teajia-order-mobile.png', fullPage: true });
-    await page.getByRole('button', { name: 'Record payment', exact: true }).scrollIntoViewIfNeeded();
+    await recordPayment.scrollIntoViewIfNeeded();
     await page.screenshot({ path: '/tmp/teajia-order-mobile-payments.png', fullPage: true });
     await page.setViewportSize({ width: 1440, height: 1000 });
     await details().scrollIntoViewIfNeeded();

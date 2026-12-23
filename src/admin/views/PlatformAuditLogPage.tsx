@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowLeft, Loader2, Search, X as XIcon, RefreshCw } from 'lucide-react';
 import { api } from '../../lib/api';
+import { serverStampDate, stampMoment } from '../../lib/serverStamp';
 import type { AuditLogEntry } from '../../lib/api';
 import { useAppStore } from '../store';
 
@@ -43,17 +44,6 @@ const ACTION_LABELS: Record<string, string> = {
   'profile.suggested_for_network': 'Tea suggested for network',
   'profile.adoption_adopted': 'Tea adopted into network',
   'profile.adoption_declined': 'Network adoption declined',
-};
-
-const formatDate = (iso: string) => {
-  try {
-    return new Date(iso).toLocaleString(undefined, {
-      year: 'numeric', month: 'short', day: 'numeric',
-      hour: '2-digit', minute: '2-digit',
-    });
-  } catch {
-    return iso;
-  }
 };
 
 export const PlatformAuditLogPage: React.FC = () => {
@@ -128,7 +118,8 @@ export const PlatformAuditLogPage: React.FC = () => {
         return false;
       }
       if (from !== null || to !== null) {
-        const created = new Date(e.created_at).getTime();
+        const created = serverStampDate(e.created_at)?.getTime();
+        if (created == null) return false;
         if (from !== null && created < from) return false;
         if (to !== null && created > to) return false;
       }
@@ -286,7 +277,7 @@ export const PlatformAuditLogPage: React.FC = () => {
                     </p>
                   </div>
                   <span className="text-ui-10 text-tea-text-dim shrink-0 tabular-nums">
-                    {formatDate(entry.created_at)}
+                    {stampMoment(serverStampDate(entry.created_at))}
                   </span>
                 </div>
               </div>

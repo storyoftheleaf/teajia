@@ -1,26 +1,7 @@
 import { useMemo } from 'react';
-import { useQuery } from '@tanstack/react-query';
 import { Heart, ThumbsUp, Minus, ThumbsDown, Bookmark } from 'lucide-react';
-import { api } from '../../../lib/api';
 import { LoadFailed } from '../../../components/shared/LoadFailed';
-
-interface HostLive {
-  session: { id: string; status: 'active' | 'completed'; title?: string | null };
-  teas: { id: string; tea_name: string; tea_metadata: { name?: string }; position: number }[];
-  members: { user_id: string; name?: string | null; user_name?: string | null }[];
-  verdicts: {
-    user_id: string;
-    session_tea_id: string;
-    verdict?: string;
-    tasting_data?: any;
-    notes?: string;
-  }[];
-  progress: { user_id: string; completed: number; total: number }[];
-}
-
-interface LiveMatrixProps {
-  sessionId: string;
-}
+import type { HostLiveProps } from './TastingControlRoom';
 
 function VerdictDot({ v, wouldBuy, quality }: { v?: string; wouldBuy?: boolean; quality?: number | null }) {
   let icon: React.ReactNode = null;
@@ -44,13 +25,8 @@ function VerdictDot({ v, wouldBuy, quality }: { v?: string; wouldBuy?: boolean; 
   );
 }
 
-export function LiveMatrix({ sessionId }: LiveMatrixProps) {
-  const { data, isLoading, isError, refetch } = useQuery<HostLive>({
-    queryKey: ['tasting-host-live', sessionId, 'matrix'],
-    queryFn: () => api.sessions.hostLive(sessionId),
-    refetchInterval: query => query.state.data?.session.status === 'completed' ? false : 7_000,
-    staleTime: 0,
-  });
+export function LiveMatrix({ liveQuery, completed }: HostLiveProps) {
+  const { data, isLoading, isError, refetch } = liveQuery;
 
   const teas = useMemo(
     () => (data?.teas ?? []).slice().sort((a, b) => a.position - b.position),
@@ -81,7 +57,6 @@ export function LiveMatrix({ sessionId }: LiveMatrixProps) {
     return <LoadFailed sentence="The live tasting couldn’t be refreshed." onRetry={() => void refetch()} className="px-6 py-6" />;
   }
 
-  const completed = data?.session.status === 'completed';
   if (members.length === 0) {
     return (
       <div className="px-6 py-12 text-center max-w-md mx-auto">
