@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Plus, Printer, Trash2, Edit3, Package, Leaf, X, ChevronDown, ChevronUp, ArrowLeft, Archive, Info, Compass, ShoppingBag, Download } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useSampleStore } from './sampleStore';
-import { createEmptySample, createEmptySampleSet, SAMPLE_STATUS_CONFIG } from './types';
+import { createEmptySample, createEmptySampleSet, hasBeenTasted, SAMPLE_STATUSES, SAMPLE_STATUS_CONFIG } from './types';
 import { SampleWeightField, readSampleWeight, type SampleWeight } from './SampleWeightField';
 import { SampleLabelSheet } from './SampleLabelSheet';
 import { useCurateRedesign } from '../components/curate/curateRedesign';
@@ -81,6 +81,11 @@ function QuickAddSheet({ setId, sourceName, sourceId, onClose }: QuickAddSheetPr
   const [localVendorName, setLocalVendorName] = useState<string | undefined>(sourceName);
   const [localVendorDetails, setLocalVendorDetails] = useState<VendorDetails | undefined>(undefined);
 
+  // A batch and its linked tea need the same supplier. Assign the first
+  // selection only to an empty unassigned batch, never to someone else's teas.
+  const firstSupplier = !!localVendorId && !sourceId && !sourceName && getSampleSet(setId)?.sampleIds.length === 0;
+  const differentSupplier = !firstSupplier && (localVendorId ?? null) !== (sourceId ?? null);
+
   const handleVendorSelect = useCallback((vendorId: string | undefined, vendorName: string) => {
     setLocalVendorId(vendorId);
     setLocalVendorName(vendorName);
@@ -119,7 +124,7 @@ function QuickAddSheet({ setId, sourceName, sourceId, onClose }: QuickAddSheetPr
 
   const handleAdd = useCallback(() => {
     const trimmed = name.trim();
-    if (!trimmed || grams === undefined) return;
+    if (!trimmed || grams === undefined || differentSupplier) return;
 
     const sample = createEmptySample(setId, {
       sourceName: localVendorName,
@@ -156,6 +161,7 @@ function QuickAddSheet({ setId, sourceName, sourceId, onClose }: QuickAddSheetPr
     const set = getSampleSet(setId);
     if (set) {
       updateSampleSet(setId, {
+        ...(firstSupplier ? { sourceId: localVendorId, sourceName: localVendorName } : {}),
         sampleIds: [...set.sampleIds, sample.id],
       });
     }
@@ -169,7 +175,7 @@ function QuickAddSheet({ setId, sourceName, sourceId, onClose }: QuickAddSheetPr
     document.getElementById(field + '-name')?.focus();
     setAddedFeedback(true);
     setTimeout(() => setAddedFeedback(false), 1200);
-  }, [field, name, type, year, grams, region, chineseName, setId, localVendorName, localVendorId, addSample, updateSampleSet, getSampleSet, addCompassEntry]);
+  }, [field, name, type, year, grams, region, chineseName, setId, firstSupplier, differentSupplier, localVendorName, localVendorId, addSample, updateSampleSet, getSampleSet, addCompassEntry]);
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter') {
@@ -231,6 +237,26 @@ function QuickAddSheet({ setId, sourceName, sourceId, onClose }: QuickAddSheetPr
             onClear={handleVendorClear}
             onDetailsChange={handleVendorDetailsChange}
           />
+
+          {firstSupplier && (
+            <p role="status" className="text-ui-12 text-tea-text-sec">Adding this tea also sets the supplier for this empty batch.</p>
+          )}
+          {differentSupplier && (
+            <div className="flex flex-wrap items-center gap-2">
+              <p role="alert" className="text-ui-12 text-tea-text-sec break-words min-w-0">
+                {sourceName ? `This batch belongs to ${sourceName}. Use a separate batch for another supplier.`
+                  : 'This batch has no supplier. Use a separate batch for a different supplier.'}
+              </p>
+              <button type="button" className="pill tap-target" onClick={() => {
+                setLocalVendorId(sourceId);
+                setLocalVendorName(sourceName);
+                setLocalVendorDetails(undefined);
+                document.getElementById(field + '-name')?.focus();
+              }}>
+                {sourceName ? 'Use batch supplier' : 'Clear selection'}
+              </button>
+            </div>
+          )}
 
           {/* Name — outside any overflow container so autocomplete dropdown isn't clipped */}
           <div>
@@ -308,7 +334,7 @@ function QuickAddSheet({ setId, sourceName, sourceId, onClose }: QuickAddSheetPr
         <div className="shrink-0 px-4 pb-5 pt-1">
           <button
             onClick={handleAdd}
-            disabled={!name.trim() || grams === undefined}
+            disabled={!name.trim() || grams === undefined || differentSupplier}
             className="tap-target min-h-tap w-full bg-tea-accent-sub text-tea-gold flex items-center justify-center gap-1.5 text-ui-12 font-semibold disabled:opacity-30 disabled:cursor-default"
           >
             <Plus size={14} />
@@ -349,6 +375,7 @@ interface SampleCardProps {
 function SampleCard({ sample, editId, onEdit, onDelete, onStatusChange, onTaste, onGraduate, bulkMode, isSelected, onToggleSelect, noteCount }: SampleCardProps) {
   const navigate = useNavigate();
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const deleteTrigger = useRef<HTMLButtonElement>(null);
   const statusLabel = useStatusLabel();
   const statusCfg = { ...SAMPLE_STATUS_CONFIG[sample.status], label: statusLabel(sample.status) };
 
@@ -359,7 +386,7 @@ function SampleCard({ sample, editId, onEdit, onDelete, onStatusChange, onTaste,
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, x: -100 }}
       transition={{ duration: 0.2 }}
-      className={`flex flex-wrap items-center gap-2 px-3 py-2 bg-tea-surface rounded mb-1.5 ${sample.status === 'untasted' ? 'opacity-60' : ''}`}
+      className="flex flex-wrap items-center gap-2 px-3 py-2 bg-tea-surface rounded mb-1.5"
     >
       {bulkMode && (
         <button
@@ -372,15 +399,17 @@ function SampleCard({ sample, editId, onEdit, onDelete, onStatusChange, onTaste,
         </button>
       )}
 
-      <span className="badge-status badge-status-gold text-ui-12 shrink-0 w-8 text-center">
-        {sample.type ? TYPE_SHORT[sample.type] || sample.type.slice(0, 3).toUpperCase() : '---'}
-      </span>
+      {sample.type && (
+        <span className="badge-status badge-status-gold text-ui-12 shrink-0 whitespace-nowrap" title={sample.type}>
+          {TYPE_SHORT[sample.type] || sample.type.slice(0, 3).toUpperCase()}
+        </span>
+      )}
 
       <div className="min-w-0 flex-1 basis-36">
         <div className="text-ui-16 text-tea-text truncate">{sample.name || 'Unnamed'}</div>
         <div className="flex items-center gap-2 text-ui-12 text-tea-text-dim">
           {sample.year && <span className="num">{sample.year}</span>}
-          <span className="num">{sample.grams == null ? 'Not weighed' : `${sample.grams}g`}</span>
+          <span className="num shrink-0">{sample.grams == null ? 'Not weighed' : `${sample.grams}g`}</span>
           {sample.originRegion && <span className="truncate">{sample.originRegion}</span>}
         </div>
         {sample.tastings && sample.tastings.length > 0 && (
@@ -402,9 +431,8 @@ function SampleCard({ sample, editId, onEdit, onDelete, onStatusChange, onTaste,
 
       <button
         onClick={() => {
-          const order: SampleStatus[] = ['requested', 'received', 'untasted', 'tasted', 'favorite', 'ordering', 'ordered', 'passed'];
-          const idx = order.indexOf(sample.status);
-          const next = order[(idx + 1) % order.length];
+          const idx = SAMPLE_STATUSES.indexOf(sample.status);
+          const next = SAMPLE_STATUSES[(idx + 1) % SAMPLE_STATUSES.length];
           onStatusChange(sample.id, next);
         }}
         className={`tap-target min-h-tap badge-status text-ui-12 shrink-0 cursor-pointer hover:opacity-80 transition-opacity ${statusCfg.color}`}
@@ -453,24 +481,29 @@ function SampleCard({ sample, editId, onEdit, onDelete, onStatusChange, onTaste,
       )}
 
       {confirmDelete ? (
-        <div className="flex items-center gap-1">
+        <div role="group" aria-label={`Delete ${sample.name || 'sample'}?`} className="flex basis-full flex-wrap items-center justify-between gap-1">
           <button
-            onClick={() => onDelete(sample.id)}
-            className="tap-target p-1 text-tea-text-sec hover:text-tea-text transition-colors"
-            aria-label={`Confirm delete ${sample.name || 'sample'}`}
+            type="button" autoFocus
+            onClick={() => {
+              setConfirmDelete(false);
+              window.requestAnimationFrame(() => deleteTrigger.current?.focus());
+            }}
+            className="pill tap-target"
           >
-            <Trash2 size={14} />
+            Cancel
           </button>
           <button
-            onClick={() => setConfirmDelete(false)}
-            className="tap-target p-1 text-tea-text-sec hover:text-tea-text transition-colors"
-            aria-label="Close"
+            type="button"
+            onClick={() => onDelete(sample.id)}
+            className="pill tap-target"
+            aria-label={`Confirm delete ${sample.name || 'sample'}`}
           >
-            <X size={14} />
+            Delete sample
           </button>
         </div>
       ) : (
         <button
+          ref={deleteTrigger}
           onClick={() => setConfirmDelete(true)}
           className="tap-target p-1 text-tea-text-sec hover:text-tea-text transition-colors"
           aria-label={`Delete ${sample.name || 'sample'}`}
@@ -821,21 +854,48 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
     .filter(s => !searchQuery.trim() || s.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       s.originRegion?.toLowerCase().includes(searchQuery.toLowerCase()));
 
-  const batchComplete = useMemo(() =>
-    activeSamples.length > 0 && activeSamples.every(s => !['requested', 'received', 'untasted'].includes(s.status)),
-    [activeSamples]
-  );
+  const batchComplete = activeSamples.length > 0 && activeSamples.every(hasBeenTasted);
+  const graduated = activeSamples.filter(sample => sample.productId).length;
 
-  const statusCounts = useMemo(() => ({
-    requested: activeSamples.filter(s => s.status === 'requested').length,
-    received: activeSamples.filter(s => s.status === 'received').length,
-    untasted: activeSamples.filter(s => s.status === 'untasted').length,
-    tasted: activeSamples.filter(s => s.status === 'tasted').length,
-    favorite: activeSamples.filter(s => s.status === 'favorite').length,
-    ordering: activeSamples.filter(s => s.status === 'ordering' || s.status === 'ordered').length,
-    passed: activeSamples.filter(s => s.status === 'passed').length,
-    graduated: activeSamples.filter(s => s.productId).length,
-  }), [activeSamples]);
+  // Counts belong beside the filters. Keep a selected filter available even
+  // after its last tea changes status, so it can be cleared.
+  const renderFilters = (portions: TeaSample[], label: string) => {
+    const counts = new Map<SampleStatus, number>();
+    for (const { status } of portions) counts.set(status, (counts.get(status) ?? 0) + 1);
+    const options = ['all' as const, ...SAMPLE_STATUSES.filter(status => counts.has(status) || status === statusFilter)];
+    return (
+      <>
+        <input
+          type="search"
+          value={searchQuery}
+          onChange={event => setSearchQuery(event.target.value)}
+          placeholder="Search samples"
+          aria-label={label}
+          className="mb-2 min-h-tap w-full bg-tea-surface text-tea-text rounded-md px-3 py-1.5 text-ui-16 placeholder:text-tea-text-dim focus:outline-none focus:border-tea-gold border border-tea-border"
+        />
+        <div className="flex flex-wrap gap-1 mb-3" role="group" aria-label="Filter samples by status">
+          {options.map(status => {
+            const count = status === 'all' ? portions.length : counts.get(status) ?? 0;
+            const word = status === 'all' ? 'All' : statusLabel(status);
+            return (
+              <button
+                key={status}
+                type="button"
+                aria-label={word}
+                aria-description={`${count} ${count === 1 ? 'sample' : 'samples'}`}
+                aria-pressed={statusFilter === status}
+                onClick={() => setStatusFilter(status)}
+                className={`pill text-ui-12 ${statusFilter === status ? 'pill-active' : ''}`}
+              >
+                {word}
+                <span className="num ml-1">{count}</span>
+              </button>
+            );
+          })}
+        </div>
+      </>
+    );
+  };
 
   const handleNewSet = useCallback(() => {
     const name = newBatchName.trim();
@@ -1043,7 +1103,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
             {visibleSets.map((ss) => {
               const setsamples = getSamplesForSet(ss.id);
               const total = setsamples.length;
-              const tasted = setsamples.filter(s => s.status !== 'untasted').length;
+              const tasted = setsamples.filter(hasBeenTasted).length;
               const fav = setsamples.filter(s => s.status === 'favorite').length;
               const graduated = setsamples.filter(s => s.productId).length;
               const passed = setsamples.filter(s => s.status === 'passed').length;
@@ -1310,61 +1370,14 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
           </AnimatePresence>
         </div>
 
-        {/* Completion stats bar */}
-        {activeSamples.length > 0 && (
-          <div
-            className={`px-4 py-2 flex flex-wrap items-center gap-x-3 gap-y-1`}
-            style={batchComplete ? { background: 'color-mix(in srgb, var(--tea-gold) 8%, var(--tea-surface))' } : { borderBottom: '1px solid var(--tea-accent-sub)' }}
-          >
-            {batchComplete && (
-              <span className="text-ui-12 text-tea-gold font-medium w-full">Batch complete</span>
-            )}
-            {[
-              { label: 'requested', count: statusCounts.requested },
-              { label: 'received', count: statusCounts.received },
-              { label: 'untasted', count: statusCounts.untasted },
-              { label: 'tasted', count: statusCounts.tasted },
-              { label: 'favorite', count: statusCounts.favorite },
-              { label: redesign?.pair ? 'want' : 'to order', count: statusCounts.ordering },
-              { label: redesign?.pair ? 'rejected' : 'passed', count: statusCounts.passed },
-              { label: redesign ? 'in Stock' : 'graduated', count: statusCounts.graduated },
-            ].map(({ label, count }) => (
-              <span
-                key={label}
-                className={`text-ui-12 num ${count > 0 ? 'text-tea-gold' : 'text-tea-text-dim'}`}
-              >
-                {count} {label}
-              </span>
-            ))}
-          </div>
-        )}
-
-        {/* Scrollable content */}
         <div className="px-4 pt-3 pb-nav-gap">
-          {/* Search */}
-          <div className="mb-2">
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="search samples"
-              className="min-h-tap w-full bg-tea-surface text-tea-text rounded-md px-3 py-1.5 text-ui-16
-                         placeholder:text-tea-text-dim focus:outline-none focus:ring-1 focus:ring-tea-gold/30"
-            />
-          </div>
-
-          {/* Status filter pills */}
-          <div className="flex flex-wrap gap-1 mb-3">
-            {(['all', 'requested', 'received', 'untasted', 'tasted', 'favorite', 'ordering', 'ordered', 'passed'] as const).map((s) => (
-              <button
-                key={s}
-                onClick={() => setStatusFilter(s)}
-                className={`pill text-ui-12 ${statusFilter === s ? 'pill-active' : ''}`}
-              >
-                {s === 'all' ? 'All' : statusLabel(s)}
-              </button>
-            ))}
-          </div>
+          {(batchComplete || graduated > 0) && (
+            <div className="mb-2 flex flex-wrap items-center gap-3 text-ui-12 text-tea-gold">
+              {batchComplete && <span>Batch complete</span>}
+              {graduated > 0 && <span className="num">{graduated} {redesign ? 'in Stock' : 'graduated'}</span>}
+            </div>
+          )}
+          {activeSamples.length > 0 && renderFilters(activeSamples, 'Search this batch')}
 
           {/* Sample list */}
           <div className="inset-panel p-2 min-h-[120px]">
@@ -1419,31 +1432,7 @@ export default function SampleSetCreator({ embeddedMode, initialSetId, onNestedO
       </div>
 
       <div className="px-4 pt-3 pb-nav-gap">
-        {/* Search */}
-        <div className="mb-2">
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="search samples"
-            aria-label="Search all samples"
-            className="min-h-tap w-full bg-tea-surface text-tea-text rounded-md px-3 py-1.5 text-ui-16
-                       placeholder:text-tea-text-dim focus:outline-none focus:ring-1 focus:ring-tea-gold/30"
-          />
-        </div>
-
-        {/* Status filter */}
-        <div className="flex flex-wrap gap-1 mb-3">
-          {(['all', 'requested', 'received', 'untasted', 'tasted', 'favorite', 'ordering', 'ordered', 'passed'] as const).map((s) => (
-            <button
-              key={s}
-              onClick={() => setStatusFilter(s)}
-              className={`pill text-ui-12 ${statusFilter === s ? 'pill-active' : ''}`}
-            >
-              {s === 'all' ? 'All' : statusLabel(s)}
-            </button>
-          ))}
-        </div>
+        {renderFilters(allSamples, 'Search all samples')}
 
         <div className="inset-panel p-2 min-h-[120px]">
           {allFilteredSamples.length === 0 ? (

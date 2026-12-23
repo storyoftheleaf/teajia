@@ -153,6 +153,10 @@ export const VERDICT_CONFIG: Record<TastingVerdict, { label: string; color: stri
   pass: { label: 'Pass', color: 'text-tea-text-dim' },
 };
 
+export function hasBeenTasted({ status }: Pick<TeaSample, 'status'>) {
+  return !['requested', 'received', 'untasted'].includes(status);
+}
+
 // Status display config
 export const SAMPLE_STATUS_CONFIG: Record<SampleStatus, { label: string; color: string }> = {
   requested: { label: 'Requested', color: 'bg-tea-surface text-tea-text-sec' },
@@ -164,3 +168,5 @@ export const SAMPLE_STATUS_CONFIG: Record<SampleStatus, { label: string; color: 
   ordered: { label: 'Ordered', color: 'bg-tea-gold/15 text-tea-gold' },
   passed: { label: 'Passed', color: 'bg-tea-surface text-tea-text-dim' },
 };
+
+export const SAMPLE_STATUSES = Object.keys(SAMPLE_STATUS_CONFIG) as SampleStatus[];

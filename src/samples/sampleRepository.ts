@@ -11,7 +11,7 @@ import {
 } from '../lib/api';
 import type { TeaForm, TeaType, VendorDetails } from '../components/TeaCompass/types';
 import { selectSampleSyncPending, useSampleStore } from './sampleStore';
-import type { SampleSet, SampleSetPurpose, SampleStatus, SampleTasting, TeaSample } from './types';
+import { SAMPLE_STATUSES, type SampleSet, type SampleSetPurpose, type SampleStatus, type SampleTasting, type TeaSample } from './types';
 import type { TastingData } from '../types';
 
 export type SyncedTeaSample = TeaSample & { accountId: string };
@@ -46,8 +46,6 @@ function arrayValue(value: unknown): string[] {
   try { return arrayValue(JSON.parse(value)); } catch { return []; }
 }
 
-const SAMPLE_STATUSES = new Set<SampleStatus>(['requested', 'received', 'untasted', 'tasted', 'favorite', 'ordering', 'ordered', 'passed']);
-
 export function sampleFromApi(row: SampleApiRow): SyncedTeaSample {
   return {
     id: row.id,
@@ -66,7 +64,7 @@ export function sampleFromApi(row: SampleApiRow): SyncedTeaSample {
     teaKey: row.tea_key,
     setId: row.set_id,
     tastings: (row.tastings ?? []).map(tastingFromApi),
-    status: SAMPLE_STATUSES.has(row.status as SampleStatus) ? row.status as SampleStatus : 'untasted',
+    status: SAMPLE_STATUSES.includes(row.status as SampleStatus) ? row.status as SampleStatus : 'untasted',
     grams: row.grams ?? null,
     notes: row.notes,
     photos: arrayValue(row.photos),
@@ -272,7 +270,7 @@ export function createSampleRepository(options: {
       wroteRemote = true;
       remoteSetsById.set(row.id, row);
       if (!stillCurrent()) return { status: 'stale' };
-      if (neededSets.has(sampleSet.id) && !sampleSet.accountId) {
+      if (neededSets.has(sampleSet.id)) {
         if (row.id !== sampleSet.id || row.account_id !== accountId) throw new Error('The batch could not be confirmed.');
         if (store.getState().getSampleSet(sampleSet.id)?.updatedAt !== sampleSet.updatedAt) return { status: 'stale' };
         store.getState().markRemoteCommitted(accountId, [], [sampleSet.id]);

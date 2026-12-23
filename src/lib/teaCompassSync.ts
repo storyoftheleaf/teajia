@@ -183,12 +183,12 @@ async function pushCompassEntries(accountId?: string): Promise<number> {
 
   const store = useTeaCompassStore.getState();
   if (store.accountScopeId !== requestedAccountId || store.accountScopeRevision !== requestedRevision) return 0;
-  // A new batch can still be local when the Library timer fires. Sending its
-  // id early rejects the entire write, including unrelated teas. The Samples
-  // sync sends the queued tea once the batch exists in this account.
+  // A batch or its supplier can still be local when the Library timer fires.
+  // Sending its id early rejects the whole write, including unrelated teas.
+  // Samples sends the queued tea once the batch is confirmed.
   const samples = useSampleStore.getState();
   const pendingSets = new Set(samples.accountScopeId === requestedAccountId
-    ? samples.sampleSets.filter(set => !set.accountId && !set.synced).map(set => set.id)
+    ? samples.sampleSets.filter(set => !set.synced).map(set => set.id)
     : []);
   const unsynced = store.entries.filter(e => !e.synced && !(e.sampleSetId && pendingSets.has(e.sampleSetId)));
 

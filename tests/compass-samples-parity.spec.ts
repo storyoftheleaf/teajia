@@ -55,6 +55,72 @@ test.describe('Sample workflows remain reachable outside the capture method row'
     await expect(editTea).toBeFocused();
   });
 
+  test('Quick Add keeps the supplier, shows the first portion and counts only tasted teas', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await installCompassHarness(page);
+    await page.goto('/admin/compass?sampleOrder=manage');
+    const workspace = page.getByRole('dialog', { name: 'Samples workspace' });
+    await workspace.getByRole('button', { name: 'New batch' }).click();
+    await workspace.getByPlaceholder('e.g. July Wuyi samples').fill('Wuyi in spring');
+    await workspace.getByRole('button', { name: 'Create batch' }).click();
+    await workspace.getByRole('button', { name: 'Add', exact: true }).click();
+    const sheet = workspace.getByRole('dialog', { name: 'Add sample' });
+    await sheet.getByPlaceholder('Type a name').fill('Chen');
+    await sheet.getByRole('button', { name: /Chen Family/ }).first().click();
+    await expect(sheet.getByRole('status')).toContainText('supplier for this empty batch');
+    const name = sheet.getByLabel(/Tea Name/);
+    const submit = sheet.getByRole('button', { name: 'Add sample' });
+    await name.fill('Rou Gui');
+    await submit.click();
+    await expect(name).toHaveValue('');
+    await sheet.getByRole('button', { name: 'Clear supplier' }).click();
+    await name.fill('Shui Xian');
+    await expect(submit).toBeDisabled();
+    await name.press('Enter');
+    await expect(sheet.getByRole('alert')).toContainText('Chen Family');
+    await sheet.getByRole('button', { name: 'Use batch supplier' }).click();
+    await expect(name).toHaveValue('Shui Xian');
+    await expect(name).toBeFocused();
+    await expect(submit).toBeEnabled();
+    await sheet.getByRole('button', { name: 'Close', exact: true }).click();
+    await expect(sheet).toBeHidden();
+    await expect.poll(() => page.evaluate(() => {
+      const { sampleSets, samples } = JSON.parse(localStorage.getItem('teajia-samples') || '{}').state;
+      return samples.length === 1 && samples[0].synced && sampleSets[0].sourceId;
+    })).toBe('vendor-chen');
+
+    const edit = workspace.getByRole('button', { name: 'Edit Rou Gui' });
+    await expect(edit).toBeInViewport({ ratio: 1 });
+    await expect.poll(() => edit.evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+    })).toBe(true);
+    const remove = workspace.getByRole('button', { name: 'Delete Rou Gui', exact: true });
+    await remove.click();
+    const confirm = workspace.getByRole('group', { name: 'Delete Rou Gui?' });
+    await expect(confirm.getByRole('button', { name: 'Confirm delete Rou Gui' })).toHaveText('Delete sample');
+    await confirm.getByRole('button', { name: 'Cancel' }).click();
+    await expect(remove).toBeFocused();
+    const filters = workspace.getByRole('group', { name: 'Filter samples by status' });
+    await expect(filters.getByRole('button')).toHaveCount(2);
+    await filters.getByRole('button', { name: 'Untasted' }).click();
+    await workspace.getByTitle('Click to change status').click();
+    await expect(filters.getByRole('button', { name: 'Untasted' })).toHaveAccessibleDescription('0 samples');
+    await filters.getByRole('button', { name: 'All' }).click();
+    await expect(edit).toBeVisible();
+    await workspace.getByRole('button', { name: 'Back to batches' }).click();
+    const card = workspace.getByRole('button', { name: /Wuyi in spring/ });
+    await expect(card).toContainText('1 / 1 tasted');
+    await card.click();
+    await edit.click();
+    const dialog = workspace.getByRole('dialog', { name: 'Edit sample' });
+    await dialog.getByRole('button', { name: 'Received', exact: true }).click();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await workspace.getByRole('button', { name: 'Back to batches' }).click();
+    await expect(card).toContainText('0 / 1 tasted');
+  });
+
   test('a late first save keeps the editor open while typing a decimal', async ({ page }) => {
     await installCompassHarness(page);
     let release!: () => void;

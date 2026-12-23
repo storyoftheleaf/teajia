@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist, type PersistStorage } from 'zustand/middleware';
-import type { TeaSample, SampleSet, SampleTasting, SampleStatus } from './types';
+import { hasBeenTasted, type TeaSample, type SampleSet, type SampleTasting, type SampleStatus } from './types';
 import { useAppStore } from '../lib/store';
 
 const UNSCOPED_LEGACY_ACCOUNT = '__legacy_unscoped__';
@@ -299,7 +299,7 @@ export function createSampleStore(storage?: PersistStorage<SampleStoreState>) {
               ? {
                   ...s,
                   tastings: [...s.tastings, tasting],
-                  status: ['requested', 'received', 'untasted'].includes(s.status) ? 'tasted' : s.status,
+                  status: hasBeenTasted(s) ? s.status : 'tasted',
                   updatedAt: new Date().toISOString(),
                   synced: false,
                 }
