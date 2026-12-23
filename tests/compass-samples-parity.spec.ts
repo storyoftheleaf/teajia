@@ -291,11 +291,18 @@ test.describe('Sample workflows remain reachable outside the capture method row'
     await openCompass(page);
     await page.getByRole('button', { name: 'Sample list (1)' }).first().click();
     await page.getByRole('button', { name: 'Save as sample batch' }).click();
-    const setId = await page.evaluate(() => JSON.parse(localStorage.getItem('teajia-samples') || '{}').state.sampleSets[0].id);
+    // The list has a temporary id while saving. Only the acknowledged
+    // supplier batch has a link that can be opened in a new browser.
+    await expect(page.getByText('Saved as sample batch. List cleared.')).toBeVisible();
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('teajia-samples') || '{}').state.sampleSets[0]);
+    expect(saved).toMatchObject({ id: 'vendor-set-Chen Family', synced: true });
+    const setId = saved.id;
     await page.goto(`/admin/samples?set=${encodeURIComponent(setId)}`);
     // A link to a batch opens that batch in the Samples sheet.
     await expect(page.getByRole('dialog', { name: 'Samples workspace' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Batch details' })).toBeVisible();
+    await expect(page.getByRole('textbox', { name: 'Batch name' })).toHaveValue('Sample list — Chen Family');
+    await expect(page.getByRole('button', { name: 'Edit 1998 Dong Ding' })).toBeVisible();
     await page.getByRole('button', { name: 'Close Samples workspace' }).click();
     await expect(page.getByRole('dialog', { name: 'Samples workspace' })).toBeHidden();
     await expect(page).not.toHaveURL(/sampleOrder|set=/);
