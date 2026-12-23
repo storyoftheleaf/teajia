@@ -5,6 +5,7 @@ import { ArrowLeft, Loader2, RefreshCw, Search, MapPin, User, Store, Eye, EyeOff
 import { api } from '../../lib/api';
 import type { PlatformStockRow } from '../../lib/api';
 import { useAppStore } from '../store';
+import { stockQuantityLabel } from '../components/inventory/domain';
 
 // Stock spine step 3, the movement: Adrian's read-only master lens over every
 // location's stock at once, each tea labelled by where it lives and who owns it.
@@ -20,11 +21,11 @@ const ownerLabel = (row: PlatformStockRow): string =>
   row.owner_name || row.owner_email || 'House stock';
 
 const stockLabel = (row: PlatformStockRow): string => {
-  if (row.type === 'Teaware') {
-    const units = Number(row.quantity_units) || 0;
-    return `${units} unit${units === 1 ? '' : 's'}`;
-  }
-  return `${Math.round(Number(row.stock_grams) || 0)}g`;
+  const ware = row.type === 'Teaware';
+  const amount = ware ? row.quantity_units : row.stock_grams;
+  if (amount == null || !Number.isFinite(amount)) return 'Not counted';
+  const count = stockQuantityLabel(amount);
+  return ware ? `${count} unit${amount === 1 ? '' : 's'}` : `${count}g`;
 };
 
 const productLabel = (row: PlatformStockRow): string =>
@@ -122,6 +123,7 @@ export const MovementStockView: React.FC = () => {
           <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-tea-text-dim pointer-events-none" />
           <input
             type="text"
+            aria-label="Search tea, origin, owner"
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder="Search tea, origin, owner…"
@@ -129,9 +131,10 @@ export const MovementStockView: React.FC = () => {
           />
         </div>
         <select
+          aria-label="Filter by location"
           value={locationFilter}
           onChange={e => setLocationFilter(e.target.value)}
-          className="bg-tea-surface border border-tea-border rounded-md px-3 py-2 text-ui-14 text-tea-text outline-none focus:ring-2 focus:ring-tea-gold/40"
+          className="max-w-full bg-tea-surface border border-tea-border rounded-md px-3 py-2 text-ui-14 text-tea-text outline-none focus:ring-2 focus:ring-tea-gold/40"
         >
           <option value="">All locations</option>
           {locations.map(l => (
@@ -173,7 +176,7 @@ export const MovementStockView: React.FC = () => {
                       <User size={12} className="text-tea-text-dim" />
                       {ownerLabel(row)}
                     </div>
-                    <div className="text-ui-13 text-tea-text-sec tabular-nums w-[80px] text-right">
+                    <div className="text-ui-13 text-tea-text-sec tabular-nums min-w-20 text-right">
                       {stockLabel(row)}
                     </div>
                     <div className="flex items-center gap-1.5 w-[150px] justify-end">

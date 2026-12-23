@@ -100,10 +100,14 @@ test('the invoice tea picker respects same-day grant starts and expiries', async
   await page.goto('/admin/activity?tab=orders');
   await page.getByRole('button', { name: 'Invoice', exact: true }).click({ timeout: 15000 });
   const invoice = page.getByRole('dialog', { name: 'New invoice' });
-  await invoice.getByRole('button', { name: /^White, .*in stock/ }).click();
+  await invoice.getByRole('navigation', { name: 'Types of tea' }).getByRole('button', { name: 'White' }).click();
   await expect(invoice.getByText(started, { exact: true })).toBeVisible();
   await expect(invoice.getByText(expired, { exact: true })).toHaveCount(0);
-  await invoice.getByRole('button', { name: 'Add 25 g of ' + started }).click();
+  await invoice.getByRole('button', { name: '50 g of ' + started + '. Choose another amount' }).click();
+  const weight = invoice.getByLabel('Another amount of ' + started, { exact: true });
+  await weight.fill('25');
+  await weight.press('Enter');
+  await expect(invoice.getByRole('button', { name: '25 g of ' + started + '. Choose another amount' })).toBeVisible();
   await invoice.getByRole('textbox', { name: 'Customer name' }).fill('Fixture Date Buyer');
   const [draft] = await Promise.all([
     page.waitForResponse(response => new URL(response.url()).pathname === '/api/invoices' && response.request().method() === 'POST'),

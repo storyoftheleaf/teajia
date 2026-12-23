@@ -57,9 +57,13 @@ test('the former host can reach and download only their own record after foregro
       expect(record.tables.map((table: { title: string }) => table.title)).toContain('Ana’s table, a test sit');
       expect(raw).not.toMatch(/fh-magic|phone_number|@sandbox\.test|seat_token|First table, a test sit/);
     }
+    // Mei may have made a table during the owner walk. The query must return only her own record.
+    const baseline = await call(page, guest, '/api/me/record');
+    expect(baseline.status).toBe(200);
     const guestOwnRecord = await call(page, guest, '/api/me/record?host=fh-user-ana');
     expect(guestOwnRecord.status).toBe(200);
-    expect(guestOwnRecord.body.tables).toEqual([]);
+    expect(guestOwnRecord.body.tables).toEqual(baseline.body.tables);
+    expect(guestOwnRecord.body.tables).not.toContainEqual(expect.objectContaining({ title: 'Ana’s table, a test sit' }));
     expect(guestOwnRecord.body.host.name).not.toBe('Ana Host');
     expect((await call(page, null, '/api/me/record')).status).toBe(401);
   } finally {

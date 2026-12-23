@@ -156,7 +156,7 @@ const PeopleAuditView: React.FC = () => {
           <div className="py-3 border-b border-tea-border flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <CheckCircle2 size={16} className="text-tea-gold" />
-              <h3 className="font-serif text-tea-text">Suggested relationship updates</h3>
+              <h2 className="font-serif text-tea-text">Suggested relationship updates</h2>
             </div>
             <span className="text-ui-10 uppercase tracking-[0.14em] text-tea-text-sec">{relationshipSuggestions.length}</span>
           </div>
@@ -188,7 +188,7 @@ const PeopleAuditView: React.FC = () => {
           <div className="py-3 border-b border-tea-border flex items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <Link2 size={16} className="text-tea-gold" />
-              <h3 className="font-serif text-tea-text">Contributor contact bridge</h3>
+              <h2 className="font-serif text-tea-text">Contributor contact bridge</h2>
             </div>
             <span className="text-ui-10 uppercase tracking-[0.14em] text-tea-text-sec">{contributors.length}</span>
           </div>
@@ -209,13 +209,14 @@ const PeopleAuditView: React.FC = () => {
                       {contributor.contact_name ? `Linked to ${contributor.contact_name}` : 'No private contact link yet'}
                     </p>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex min-w-0 items-center gap-2">
                     <UserRoundCheck size={14} className="text-tea-text-sec shrink-0" />
                     <select
+                      aria-label={`Linked contact for ${contributor.display_name}`}
                       value={contributor.contact_customer_id ?? ''}
                       onChange={e => handleContributorContactChange(contributor.id, e.target.value)}
                       disabled={savingContributorId === contributor.id}
-                      className="w-full min-h-control bg-transparent border border-tea-border px-3 text-sm text-tea-text focus:outline-none focus:border-tea-gold/50"
+                      className="w-full min-w-0 min-h-control bg-transparent border border-tea-border px-3 text-sm text-tea-text focus:outline-none focus:border-tea-gold/50"
                     >
                       <option value="">No linked contact</option>
                       {customerOptions.map(customer => (

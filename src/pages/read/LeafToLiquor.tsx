@@ -76,10 +76,10 @@ const Manuscript: React.FC = () => (
       {/* SECTION I */}
       <section style={{ maxWidth: 680, margin: '0 auto', padding: 'clamp(40px,6vw,72px) 0 0' }}>
         <SectionRule numeral="I" label="The Pluck" />
-        <aside style={{ float: 'right', width: 'clamp(150px,38%,220px)', margin: '6px 0 14px 30px', paddingLeft: 16, borderLeft: '1px solid rgb(var(--tj-read-gold-rgb) / 0.28)' }}>
+        <div role="note" style={{ float: 'right', width: 'clamp(150px,38%,220px)', margin: '6px 0 14px 30px', paddingLeft: 16, borderLeft: '1px solid rgb(var(--tj-read-gold-rgb) / 0.28)' }}>
           <div style={{ fontFamily: F.cn, fontSize: 19, color: C.taupe, lineHeight: 1.4, marginBottom: 7 }}>一芽二叶</div>
           <p style={{ fontFamily: F.body, fontStyle: 'italic', fontSize: 13.5, lineHeight: 1.55, color: C.dim, margin: 0 }}>“One bud, two leaves”, the classical standard for a fine plucking. Only the tenderest tip is taken.</p>
-        </aside>
+        </div>
         <p data-reveal style={msBody}>Tea begins in the hands. In the high gardens of Yunnan and Fujian the spring flush is gathered leaf by leaf, two slender leaves and a single unopened bud, the most tender part of the plant. A skilled picker moves through the rows at the pace of a slow conversation, taking only what the season offers and leaving the rest to grow.</p>
         <p data-reveal style={{ ...msBody, margin: 0 }}>Timing is everything. Plucked a week early, the leaf has no body; a week late, it turns coarse and bitter. The finest harvests are measured not in weeks but in mornings, the cool hours before the mountain mist burns away.</p>
       </section>

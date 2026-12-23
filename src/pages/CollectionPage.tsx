@@ -10,12 +10,12 @@ export default function CollectionPage() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   if (params.get('card')) return (
-    <main className="mx-auto max-w-3xl px-4 pt-6 pb-nav-gap-lg md:px-6">
+    <div className="mx-auto max-w-3xl px-4 pt-6 pb-nav-gap-lg md:px-6">
       <ReceivedCards />
-    </main>
+    </div>
   );
   return (
-    <main className="mx-auto max-w-3xl px-4 pt-6 pb-nav-gap-lg md:px-6">
+    <div className="mx-auto max-w-3xl px-4 pt-6 pb-nav-gap-lg md:px-6">
       <MyCollection
         onBack={() => navigate(-1)}
         onViewItem={(item: InventoryItem) => navigate(`/shop/product/${item.id}`)}
@@ -27,6 +27,6 @@ export default function CollectionPage() {
         <SharedCollectionsSection embedded />
       </div>
       <PersonalTeaLinks current="favorites" />
-    </main>
+    </div>
   );
 }

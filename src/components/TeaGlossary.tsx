@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { GLOSSARY_TERMS, GLOSSARY_CATEGORIES, GlossaryTerm, GlossaryCategory } from '../data/glossary';
 import { Link } from 'react-router-dom';
 import { Icons } from './Icons';
@@ -21,6 +21,17 @@ export const TeaGlossary: React.FC<TeaGlossaryProps> = ({
   const [activeCategory, setActiveCategory] = useState<GlossaryCategory | 'all'>('all');
   const [expandedTermId, setExpandedTermId] = useState<string | null>(null);
   const [activeLetter, setActiveLetter] = useState<string | null>(null);
+  const searchField = useRef<HTMLInputElement>(null);
+  const expandedButton = useRef<HTMLButtonElement>(null);
+  const followRelated = useRef(false);
+
+  // Following a term clears filters and can move its entry many screens away.
+  useLayoutEffect(() => {
+    if (!followRelated.current) return;
+    followRelated.current = false;
+    expandedButton.current?.focus({ preventScroll: true });
+    expandedButton.current?.scrollIntoView({ block: 'center' });
+  }, [expandedTermId]);
 
   const alphabet = useMemo(() => {
     const letters = new Set(GLOSSARY_TERMS.map(t => t.term[0].toUpperCase()));
@@ -70,6 +81,12 @@ export const TeaGlossary: React.FC<TeaGlossaryProps> = ({
     setExpandedTermId(expandedTermId === termId ? null : termId);
   };
 
+  const clearSearch = () => {
+    setSearchQuery('');
+    searchField.current?.focus();
+    searchField.current?.scrollIntoView({ block: 'nearest' });
+  };
+
   const getRelatedTerm = (id: string): GlossaryTerm | undefined => {
     return GLOSSARY_TERMS.find(t => t.id === id);
   };
@@ -102,20 +119,24 @@ export const TeaGlossary: React.FC<TeaGlossaryProps> = ({
       <div className="relative mb-6">
         <Icons.Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-tea-text-sec" />
         <input
+          ref={searchField}
           type="text"
+          aria-label="Search glossary"
           placeholder="search"
           value={searchQuery}
           onChange={(e) => {
             setSearchQuery(e.target.value);
             setActiveLetter(null);
           }}
-          className="w-full pl-11 pr-4 py-3 bg-tea-surface rounded-[1px] text-tea-text text-sm placeholder-tea-text-sec focus:outline-none focus:ring-1 focus:ring-tea-gold/20 transition-colors"
+          className="w-full scroll-mt-16 px-11 py-3 bg-tea-surface rounded-[1px] text-tea-text text-sm placeholder-tea-text-sec focus:outline-none focus:ring-1 focus:ring-tea-gold/20 transition-colors"
           style={{ boxShadow: 'inset 0 1px 3px rgba(24,19,14,0.2), inset 0 1px 0 var(--tea-accent-sub)' }}
         />
         {searchQuery && (
           <button
-            onClick={() => setSearchQuery('')}
-            className="absolute right-4 top-1/2 -translate-y-1/2 text-tea-text-sec hover:text-tea-text"
+            type="button"
+            aria-label="Clear search"
+            onClick={clearSearch}
+            className="btn-icon absolute right-0 top-1/2 -translate-y-1/2"
           >
             <Icons.Close className="w-4 h-4" />
           </button>
@@ -128,6 +149,7 @@ export const TeaGlossary: React.FC<TeaGlossaryProps> = ({
           {categoryButtons.map((cat) => (
             <button
               key={cat.id}
+              aria-pressed={activeCategory === cat.id}
               onClick={() => {
                 setActiveCategory(cat.id);
                 setActiveLetter(null);
@@ -142,11 +164,12 @@ export const TeaGlossary: React.FC<TeaGlossaryProps> = ({
 
       {/* Alphabetical Index */}
       {isFullView && (
-        <div className="relative z-0 mb-8 overflow-x-auto hide-scrollbar">
-          <div className="flex gap-0.5 pb-1">
+        <div className="relative z-0 mb-8">
+          <div role="group" aria-label="Filter by first letter" className="grid grid-cols-[repeat(auto-fit,minmax(var(--tap-min),1fr))] pb-1">
             <button
+              aria-pressed={!activeLetter}
               onClick={() => setActiveLetter(null)}
-              className={`w-8 h-8 flex items-center justify-center text-xs font-sans transition-all
+              className={`tap-target text-xs font-sans transition-all
                 ${!activeLetter
                   ? 'bg-tea-gold/10 text-tea-text ring-1 ring-inset ring-tea-gold/40'
                   : 'text-tea-text-sec hover:text-tea-text-sec'
@@ -157,8 +180,9 @@ export const TeaGlossary: React.FC<TeaGlossaryProps> = ({
             {alphabet.map((letter) => (
               <button
                 key={letter}
+                aria-pressed={activeLetter === letter}
                 onClick={() => setActiveLetter(activeLetter === letter ? null : letter)}
-                className={`w-8 h-8 flex items-center justify-center text-xs font-mono transition-all
+                className={`tap-target text-xs font-mono transition-all
                   ${activeLetter === letter
                     ? 'bg-tea-gold/10 text-tea-text ring-1 ring-inset ring-tea-gold/40'
                     : 'text-tea-text-sec hover:text-tea-text-sec'
@@ -187,10 +211,9 @@ export const TeaGlossary: React.FC<TeaGlossaryProps> = ({
               {/* Terms Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                 {terms.map((term) => (
-                  <button
+                  <div
                     key={term.id}
-                    onClick={() => handleTermClick(term.id)}
-                    className={`text-left transition-all duration-300
+                    className={`relative min-w-0 text-left transition-all duration-300
                       ${expandedTermId === term.id
                         ? 'bg-tea-gold/[0.06]'
                         : 'bg-tea-text/[0.03] hover:bg-tea-text/[0.06]'
@@ -205,8 +228,16 @@ export const TeaGlossary: React.FC<TeaGlossaryProps> = ({
                       <div className="flex items-start justify-between gap-2 mb-2">
                         <div className="flex-1 min-w-0">
                           <div className="flex items-baseline gap-2 flex-wrap">
-                            <h2 className="text-base font-serif text-tea-text leading-tight">
-                              {term.term}
+                            <h2 className="min-w-0 text-base font-serif text-tea-text leading-tight">
+                              <button
+                                type="button"
+                                ref={expandedTermId === term.id ? expandedButton : undefined}
+                                aria-expanded={expandedTermId === term.id}
+                                onClick={() => handleTermClick(term.id)}
+                                className="tap-target -my-2 text-left after:absolute after:inset-0 sm:my-0"
+                              >
+                                {term.term}
+                              </button>
                             </h2>
                             {term.chineseCharacters && (
                               <span className="text-tea-text-dim text-ui-13 font-serif">
@@ -243,7 +274,7 @@ export const TeaGlossary: React.FC<TeaGlossaryProps> = ({
                                 const audio = new Audio(term.audioUrl);
                                 audio.play();
                               }}
-                              className="flex items-center gap-1.5 text-tea-gold text-xs hover:text-tea-gold/80 transition-colors"
+                              className="relative tap-target gap-1.5 text-tea-gold text-xs hover:text-tea-gold/80 transition-colors"
                             >
                               <Icons.Audio className="w-3.5 h-3.5" />
                               <span>Listen to pronunciation</span>
@@ -275,8 +306,8 @@ export const TeaGlossary: React.FC<TeaGlossaryProps> = ({
 
                           {/* The term's own Wisdom page: the glossary and the Wisdom Base are one taxonomy */}
                           {term.wisdomHref && (
-                            <Link to={term.wisdomHref} onClick={(e) => e.stopPropagation()}
-                              className="inline-block text-tea-gold text-ui-13 font-sans hover:text-tea-gold-lt transition-colors">
+                            <Link to={term.wisdomHref}
+                              className="relative tap-target text-tea-gold text-ui-13 font-sans hover:text-tea-gold-lt transition-colors">
                               Read in Wisdom
                             </Link>
                           )}
@@ -287,22 +318,23 @@ export const TeaGlossary: React.FC<TeaGlossaryProps> = ({
                               {term.relatedTerms.map((relatedId) => {
                                 const related = getRelatedTerm(relatedId);
                                 return related ? (
-                                  <span
+                                  <button
+                                    type="button"
                                     key={relatedId}
-                                    onClick={(e) => {
-                                      e.stopPropagation();
+                                    onClick={() => {
+                                      followRelated.current = true;
                                       setExpandedTermId(relatedId);
                                       setSearchQuery('');
                                       setActiveCategory('all');
                                       setActiveLetter(null);
                                     }}
-                                    className="px-2 py-1 text-tea-gold/80 text-ui-11 font-sans bg-tea-gold/[0.06] rounded-xl cursor-pointer hover:bg-tea-gold/[0.12] transition-colors"
+                                    className="btn-chip relative"
                                   >
                                     {related.term}
                                     {related.chineseCharacters && (
-                                      <span className="ml-1 text-tea-gold/40">{related.chineseCharacters}</span>
+                                      <span>{related.chineseCharacters}</span>
                                     )}
-                                  </span>
+                                  </button>
                                 ) : null;
                               })}
                             </div>
@@ -318,7 +350,7 @@ export const TeaGlossary: React.FC<TeaGlossaryProps> = ({
                         </div>
                       )}
                     </div>
-                  </button>
+                  </div>
                 ))}
               </div>
             </div>
@@ -331,11 +363,11 @@ export const TeaGlossary: React.FC<TeaGlossaryProps> = ({
             </p>
             <button
               onClick={() => {
-                setSearchQuery('');
+                clearSearch();
                 setActiveCategory('all');
                 setActiveLetter(null);
               }}
-              className="mt-3 text-tea-gold text-xs hover:underline"
+              className="tap-target mt-3 text-tea-gold text-xs hover:underline"
             >
               Clear filters
             </button>

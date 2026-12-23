@@ -269,6 +269,7 @@ export const AccountSettingsView: React.FC<AccountSettingsViewProps> = ({ embedd
             Profile
           </h2>
           <Field
+            id="account-name"
             label="Name"
             value={account.name}
             onChange={(v) => update('name', v)}
@@ -276,6 +277,7 @@ export const AccountSettingsView: React.FC<AccountSettingsViewProps> = ({ embedd
             hint="Shown at the top of the public store and in the network directory."
           />
           <Field
+            id="account-tagline"
             label="Tagline"
             value={account.tagline ?? ''}
             onChange={(v) => update('tagline', v)}
@@ -292,6 +294,7 @@ export const AccountSettingsView: React.FC<AccountSettingsViewProps> = ({ embedd
             hint="Use plain language. Visitors see this before they decide to message or buy."
           />
           <Field
+            id="account-logo-url"
             label="Logo URL"
             value={account.logo_url ?? ''}
             onChange={(v) => update('logo_url', v)}
@@ -299,6 +302,7 @@ export const AccountSettingsView: React.FC<AccountSettingsViewProps> = ({ embedd
             placeholder="https://..."
           />
           <Field
+            id="account-cover-image-url"
             label="Cover Image URL"
             value={account.cover_image_url ?? ''}
             onChange={(v) => update('cover_image_url', v)}
@@ -308,6 +312,7 @@ export const AccountSettingsView: React.FC<AccountSettingsViewProps> = ({ embedd
           />
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Field
+              id="account-city"
               label="City"
               value={account.location_city ?? ''}
               onChange={(v) => update('location_city', v)}
@@ -315,6 +320,7 @@ export const AccountSettingsView: React.FC<AccountSettingsViewProps> = ({ embedd
               placeholder="Melbourne"
             />
             <Field
+              id="account-country"
               label="Country"
               value={account.location_country ?? ''}
               onChange={(v) => update('location_country', v)}
@@ -331,6 +337,7 @@ export const AccountSettingsView: React.FC<AccountSettingsViewProps> = ({ embedd
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Field
+              id="account-default-currency"
               label="Default Currency"
               value={account.currency_default ?? ''}
               onChange={(v) => update('currency_default', v)}
@@ -341,6 +348,7 @@ export const AccountSettingsView: React.FC<AccountSettingsViewProps> = ({ embedd
                 the Purchases page with the services they belong to (Adrian,
                 2026-11-27), never here. */}
             <Field
+              id="account-timezone"
               label="Timezone"
               value={account.timezone ?? ''}
               onChange={(v) => update('timezone', v)}
@@ -349,7 +357,7 @@ export const AccountSettingsView: React.FC<AccountSettingsViewProps> = ({ embedd
               hint="Used for event timing and account operations."
             />
           </div>
-          <p className="text-ui-12 text-tea-text-sec">The shop's shipping rate, and each logistics service's, are in <Link to="/admin/purchase-orders?serviceId=shop" className="text-tea-gold-lt hover:text-tea-gold">Shipping rates</Link>.</p>
+          <p className="text-ui-12 text-tea-text-sec">The shop's shipping rate, and each logistics service's, are in <Link to="/admin/purchase-orders?serviceId=shop" className="text-tea-gold underline hover:text-tea-gold-lt">Shipping rates</Link>.</p>
           <label className="flex items-start gap-3 pt-2">
             <input
               type="checkbox"
@@ -817,6 +825,7 @@ const IntegrationsSection: React.FC<{
         <div className="space-y-3">
           <input
             type="password"
+            aria-label="API key"
             value={keyInput}
             onChange={(e) => setKeyInput(e.target.value)}
             placeholder="sk-…"
@@ -943,10 +952,11 @@ const TransferOwnershipSection: React.FC<{
           ) : (
             <>
               <div>
-                <label className="label-caps text-tea-text-sec mb-1.5 block">
+                <label htmlFor="transfer-new-owner" className="label-caps text-tea-text-sec mb-1.5 block">
                   New owner
                 </label>
                 <select
+                  id="transfer-new-owner"
                   value={selectedMemberId}
                   onChange={(e) => setSelectedMemberId(e.target.value)}
                   className="w-full bg-tea-bg border border-tea-border rounded-md px-3 py-2 text-ui-14 text-tea-text focus:border-tea-gold focus:ring-2 focus:ring-tea-gold/30 focus:outline-none"
@@ -993,11 +1003,12 @@ const TransferOwnershipSection: React.FC<{
             <p className="text-ui-12 text-tea-text-dim">{selectedMember.email} · current role: {selectedMember.role}</p>
           </div>
           <div>
-            <label className="label-caps text-tea-text-sec mb-1.5 block">
+            <label htmlFor="transfer-account-name" className="label-caps text-tea-text-sec mb-1.5 block">
               Type the account name to confirm
             </label>
             <input
               type="text"
+              id="transfer-account-name"
               value={confirmName}
               onChange={(e) => setConfirmName(e.target.value)}
               placeholder={account.name}
@@ -1033,11 +1044,12 @@ const TransferOwnershipSection: React.FC<{
         <div className="border-t border-tea-border px-5 py-4 space-y-3">
           <p className="label-caps text-tea-text-dim">Step 3 of 3: Authorise</p>
           <div>
-            <label className="label-caps text-tea-text-sec mb-1.5 block">
+            <label htmlFor="transfer-password" className="label-caps text-tea-text-sec mb-1.5 block">
               Re-enter your password to authorise
             </label>
             <input
               type="password"
+              id="transfer-password"
               value={passwordInput}
               onChange={(e) => { setPasswordInput(e.target.value); setTransferError(null); }}
               autoFocus
@@ -1140,7 +1152,7 @@ export const OrderContactsSection: React.FC<OrderContactsSectionProps> = ({
 // ─── Field helpers ────────────────────────────────────────────────────────────
 
 const Field: React.FC<{
-  id?: string;
+  id: string;
   type?: 'text' | 'tel' | 'email';
   label: string;
   value: string;
@@ -1176,10 +1188,11 @@ const TextAreaField: React.FC<{
   hint?: string;
 }> = ({ label, value, onChange, disabled, placeholder, hint }) => (
   <div>
-    <label className="label-caps text-tea-text-sec mb-1.5 block">
+    <label htmlFor="account-description" className="label-caps text-tea-text-sec mb-1.5 block">
       {label}
     </label>
     <textarea
+      id="account-description"
       value={value}
       rows={3}
       onChange={(e) => onChange(e.target.value)}

@@ -151,7 +151,7 @@ export default function ContributorsIndexPage() {
           <Dek className="mt-3.5 max-w-[32ch] text-ui-15">The people who pour, pick and teach. Each page is theirs, in their own words.</Dek>
         </header>
 
-        <main className="px-6">
+        <div className="px-6">
           {count === 0 ? (
             <p className="subtitle mt-10 py-16 text-center text-tea-text-sec">The first pages are being set in type. Come back soon.</p>
           ) : (
@@ -173,7 +173,7 @@ export default function ContributorsIndexPage() {
               )}
             </>
           )}
-        </main>
+        </div>
 
         <footer data-reveal className="px-6 pb-16 pt-12 text-center">
           <Dek className="text-ui-15">More are invited each season.</Dek>

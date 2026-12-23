@@ -1,6 +1,6 @@
 import { test, expect } from './fixtures';
 
-test.use({ viewport: { width: 320, height: 640 }, reducedMotion: 'reduce', serviceWorkers: 'block' });
+test.use({ viewport: { width: 320, height: 640 }, contextOptions: { reducedMotion: 'reduce' }, serviceWorkers: 'block' });
 
 test.beforeEach(async ({ page, baseURL }) => {
   const origin = new URL(baseURL!).origin;

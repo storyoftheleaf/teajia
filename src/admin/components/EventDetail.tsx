@@ -702,36 +702,34 @@ export const EventDetail: React.FC = () => {
       <div className="w-full h-px bg-tea-border mb-6" />
 
       {/* Tab Navigation */}
-      <div
-        role="tablist"
-        aria-label="Event sections"
-        className="flex flex-wrap items-end gap-x-6 border-b border-tea-border mb-6"
-      >
-        {PRIMARY_TABS.map((tab, index) => (
-          <Button variant="plain" type="button"
-            key={tab.key}
-            ref={el => { tabRefs.current[index] = el; }}
-            role="tab"
-            id={`event-tab-${tab.key}`}
-            aria-selected={activeTab === tab.key}
-            aria-controls="event-tabpanel"
-            tabIndex={activeTab === tab.key ? 0 : -1}
-            onClick={() => setActiveTab(tab.key)}
-            onKeyDown={e => handleTabKeyDown(e, index)}
-            className={`btn-tab tap-target flex-shrink-0 whitespace-nowrap${activeTab === tab.key ? ' is-active' : ''}`}
-          >
-            {tab.label}
-            {tab.badge !== undefined && tab.badge > 0 && (
-              <span className={`text-ui-10 font-mono leading-none ${
-                activeTab === tab.key ? 'text-tea-gold' : 'text-tea-text-sec'
-              }`}>
-                {tab.badge}
-              </span>
-            )}
-          </Button>
-        ))}
+      <div className="flex flex-wrap items-end gap-x-6 border-b border-tea-border mb-6">
+        <div role="tablist" aria-label="Event sections" className="flex min-w-0 flex-wrap items-end gap-x-6">
+          {PRIMARY_TABS.map((tab, index) => (
+            <Button variant="plain" type="button"
+              key={tab.key}
+              ref={el => { tabRefs.current[index] = el; }}
+              role="tab"
+              id={`event-tab-${tab.key}`}
+              aria-selected={activeTab === tab.key}
+              aria-controls="event-tabpanel"
+              tabIndex={activeTab === tab.key || (overflowActive && index === 0) ? 0 : -1}
+              onClick={() => setActiveTab(tab.key)}
+              onKeyDown={e => handleTabKeyDown(e, index)}
+              className={`btn-tab tap-target flex-shrink-0 whitespace-nowrap${activeTab === tab.key ? ' is-active' : ''}`}
+            >
+              {tab.label}
+              {tab.badge !== undefined && tab.badge > 0 && (
+                <span className={`text-ui-10 font-mono leading-none ${
+                  activeTab === tab.key ? 'text-tea-gold' : 'text-tea-text-sec'
+                }`}>
+                  {tab.badge}
+                </span>
+              )}
+            </Button>
+          ))}
+        </div>
 
-        {/* Overflow menu */}
+        {/* More opens a menu. Only the tabs belong in the tablist. */}
         <div className="ml-auto">
           <AnchoredMenu
             align="right"
@@ -786,7 +784,8 @@ export const EventDetail: React.FC = () => {
         role="tabpanel"
         id="event-tabpanel"
         tabIndex={0}
-        aria-labelledby={`event-tab-${activeTab}`}
+        aria-labelledby={overflowActive ? undefined : `event-tab-${activeTab}`}
+        aria-label={overflowActive ? OVERFLOW_TABS.find(tab => tab.key === activeTab)?.label : undefined}
         initial={{ opacity: 0, y: 6 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.2 }}

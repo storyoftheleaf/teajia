@@ -107,6 +107,7 @@ export function useArticleReturnLink<T extends HTMLElement = HTMLDivElement>(
       stopFocusing?.();
       visibleLink = undefined;
       window.cancelAnimationFrame(frame);
+      window.cancelAnimationFrame(afterFocus);
       window.clearTimeout(useAvailableHeight);
       window.removeEventListener('scroll', resume, true);
       window.removeEventListener('keydown', finish, true);
@@ -155,11 +156,22 @@ export function useArticleReturnLink<T extends HTMLElement = HTMLDivElement>(
       if (!saved.keyboard) {
         finish();
       } else if (link !== visibleLink) {
+        window.cancelAnimationFrame(afterFocus);
         stopFocusing?.();
         visibleLink = link;
-        stopFocusing = focusArticleTarget(link, finish);
+        stopFocusing = focusArticleTarget(link, () => {
+          if (saved.scrollY === undefined) return finish();
+          // The browser may anchor the page again as the reader settles on the
+          // focus frame. Recheck once after paint, unless the reader took over.
+          const offset = saved.scrollY;
+          afterFocus = window.requestAnimationFrame(() => {
+            if (link.isConnected) scrollToSavedOffset(offset, link);
+            finish();
+          });
+        });
       }
     };
+    let afterFocus = 0;
     let allowAvailableHeight = false;
     let visibleLink: HTMLAnchorElement | undefined;
     let stopFocusing: (() => void) | undefined;

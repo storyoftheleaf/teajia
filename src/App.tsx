@@ -106,7 +106,7 @@ const DeveloperDocsPage = import.meta.env.DEV
   ? lazyWithRetry(() => import('./pages/DeveloperDocsPage'))
   : () => (
       <div className="min-h-dvh flex items-center justify-center px-6 pb-nav text-center">
-        <p className="font-serif text-ui-15 text-tea-text-sec">The development library is available in local development only.</p>
+        <h1 className="font-serif text-ui-15 text-tea-text-sec">The development library is available in local development only.</h1>
       </div>
     );
 const BriefingPage = lazyWithRetry(() => import('./pages/BriefingPage'));

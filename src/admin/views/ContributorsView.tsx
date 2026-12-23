@@ -38,7 +38,7 @@ export const ContributorsView: React.FC = () => {
   };
 
   return (
-    <main className="h-full min-h-0 overflow-y-auto bg-tea-bg pb-nav-gap">
+    <div className="h-full min-h-0 overflow-y-auto bg-tea-bg pb-nav-gap">
       <div className="mx-auto max-w-5xl px-4 pb-6 md:px-6 lg:px-10">
         <PageTop
           room
@@ -69,6 +69,6 @@ export const ContributorsView: React.FC = () => {
         )}
       </div>
       {selected !== undefined && <ContributorEditorPanel contributor={selected} onClose={() => setSelected(undefined)} onSaved={saved} onWordChanged={() => void queryClient.invalidateQueries({ queryKey: ['admin-contributors'] })} />}
-    </main>
+    </div>
   );
 };

@@ -406,9 +406,18 @@ export const TastingJournal: React.FC<TastingJournalProps> = ({ onOrderTea, init
                       {typeColor && (
                         <div style={{ height: 2, background: `linear-gradient(90deg, ${typeColor}cc, ${typeColor}20)` }} />
                       )}
-                      {/* Card header */}
-                      <button onClick={() => setExpandedId(isExpanded ? null : entry.id)} className="w-full text-left p-3.5 hover:bg-tea-elevated transition-colors">
-                        <div className="flex items-start gap-3">
+                      {/* The header opens the note. Tea and event buttons have independent hit areas and tab stops. */}
+                      <div className="relative w-full text-left p-3.5 hover:bg-tea-elevated transition-colors">
+                        <Button
+                          variant="plain"
+                          type="button"
+                          aria-label={`Tasting details for ${entry.productName}`}
+                          aria-expanded={isExpanded}
+                          aria-controls={isExpanded ? `journal-details-${entry.id}` : undefined}
+                          onClick={() => setExpandedId(isExpanded ? null : entry.id)}
+                          className="absolute inset-0 w-full h-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-tea-gold focus-visible:-outline-offset-2"
+                        />
+                        <div className="relative pointer-events-none flex items-start gap-3">
                           {/* Thumbnail: product image → type color swatch → liquor color swatch → BookOpen fallback */}
                           {(() => {
                             const swatch = entry.productImage ? (
@@ -425,9 +434,10 @@ export const TastingJournal: React.FC<TastingJournalProps> = ({ onOrderTea, init
                             const linkable = !!onOrderTea && !!entry.productId && !entry.productId.startsWith('member-tea:');
                             return linkable ? (
                               <button
-                                onClick={(e) => { e.stopPropagation(); onOrderTea!(entry.productId); }}
+                                type="button"
+                                onClick={() => onOrderTea!(entry.productId)}
                                 aria-label={`Open ${entry.productName}`}
-                                className="shrink-0 ring-1 ring-transparent hover:ring-tea-gold/30 transition-[box-shadow,transform] duration-150 active:scale-[0.98]"
+                                className="pointer-events-auto shrink-0 ring-1 ring-transparent hover:ring-tea-gold/30 transition-[box-shadow,transform] duration-150 active:scale-[0.98]"
                               >
                                 {swatch}
                               </button>
@@ -441,8 +451,8 @@ export const TastingJournal: React.FC<TastingJournalProps> = ({ onOrderTea, init
                             <div className="flex items-center gap-2 mb-0.5">
                               {onOrderTea && entry.productId && !entry.productId.startsWith('member-tea:') ? (
                                 <Button variant="plain" type="button"
-                                  onClick={(e) => { e.stopPropagation(); onOrderTea(entry.productId); }}
-                                  className="tap-target group/tealink justify-start gap-1 text-sm font-serif text-tea-text hover:text-tea-gold focus-visible:text-tea-gold focus-visible:outline-none transition-colors text-left"
+                                  onClick={() => onOrderTea(entry.productId)}
+                                  className="pointer-events-auto tap-target group/tealink justify-start gap-1 text-sm font-serif text-tea-text hover:underline focus-visible:underline text-left"
                                 >
                                   <span className="truncate">{entry.productName}</span>
                                   <span
@@ -456,8 +466,8 @@ export const TastingJournal: React.FC<TastingJournalProps> = ({ onOrderTea, init
                               ) : (
                                 <span className="text-sm font-serif text-tea-text truncate">{entry.productName}</span>
                               )}
-                              {entry.productType && <span className="text-ui-9 text-tea-text-dim shrink-0">{entry.productType}</span>}
-                              {noteData.mood && <span className="text-ui-9 text-tea-text-dim/60 italic shrink-0">{noteData.mood}</span>}
+                              {entry.productType && <span className="text-ui-9 text-tea-text-sec shrink-0">{entry.productType}</span>}
+                              {noteData.mood && <span className="text-ui-9 text-tea-text-sec italic shrink-0">{noteData.mood}</span>}
                             </div>
 
                             {/* Impression */}
@@ -469,9 +479,9 @@ export const TastingJournal: React.FC<TastingJournalProps> = ({ onOrderTea, init
 
                             {/* Date + rating + huiGan + tastings count row */}
                             <div className="flex items-center gap-2 mb-1.5 flex-wrap">
-                              <span className="text-ui-10 text-tea-text-dim">{formatRelativeDate(entry.note.updatedAt || entry.createdAt)}</span>
+                              <span className="text-ui-10 text-tea-text-sec">{formatRelativeDate(entry.note.updatedAt || entry.createdAt)}</span>
                               {tastingsCount > 1 && (
-                                <span className="text-ui-9 text-tea-text-dim/60">{tastingsCount} tastings</span>
+                                <span className="text-ui-9 text-tea-text-sec">{tastingsCount} tastings</span>
                               )}
                               {rating > 0 && (
                                 <span className="text-ui-11 font-semibold tabular-nums" style={typeColor ? { color: typeColor } : undefined}>
@@ -482,10 +492,16 @@ export const TastingJournal: React.FC<TastingJournalProps> = ({ onOrderTea, init
                                 <span className="text-ui-10 text-tea-gold font-medium" title="Returning sweetness (回甘)">回甘</span>
                               )}
                               {ev.eventId && (ev.eventSlug ? (
-                                <button onClick={(e) => { e.stopPropagation(); navigate(`/event/${encodeURIComponent(ev.eventSlug!)}`); }} className="badge-status badge-status-gold hover:opacity-80 transition-opacity cursor-pointer">
-                                  <Calendar size={9} />
-                                  {ev.eventTitle || 'Event'}
-                                </button>
+                                <Button
+                                  variant="plain" type="button"
+                                  onClick={() => navigate(`/event/${encodeURIComponent(ev.eventSlug!)}`)}
+                                  className="pointer-events-auto tap-target max-w-full hover:opacity-80 transition-opacity"
+                                >
+                                  <span className="badge-status badge-status-gold max-w-full">
+                                    <Calendar size={9} />
+                                    <span className="truncate">{ev.eventTitle || 'Event'}</span>
+                                  </span>
+                                </Button>
                               ) : (
                                 <span className="badge-status badge-status-gold">
                                   <Calendar size={9} />
@@ -514,7 +530,7 @@ export const TastingJournal: React.FC<TastingJournalProps> = ({ onOrderTea, init
                             </div>
                           </div>
                         </div>
-                      </button>
+                      </div>
 
                       {shareLinesOn && canShareFromJournal(entry.productId) && (
                         <JournalShareLine
@@ -529,6 +545,7 @@ export const TastingJournal: React.FC<TastingJournalProps> = ({ onOrderTea, init
                       <AnimatePresence>
                         {isExpanded && (
                           <motion.div
+                            id={`journal-details-${entry.id}`}
                             initial={{ height: 0, opacity: 0 }}
                             animate={{ height: 'auto', opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}

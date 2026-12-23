@@ -59,13 +59,13 @@ const TieCard: React.FC<{ web: Web; id: string; onPick?: (id: string) => void }>
 };
 
 /** The ties of one thing, grouped by their names, as cards; notes as small words. */
-export const TieCards: React.FC<{ web: Web; at: string; maxTeas?: number; knots?: boolean; inMap?: InMap }> = ({ web, at, maxTeas = 8, knots, inMap }) => {
+export const TieCards: React.FC<{ web: Web; at: string; maxTeas?: number; knots?: boolean; inMap?: InMap; heading?: 'h2' | 'h3' }> = ({ web, at, maxTeas = 8, knots, inMap, heading: Heading = 'h3' }) => {
   const groups = useMemo(() => groupsFor(web, at, { maxTeas }), [web, at, maxTeas]);
   return (
     <div className="plate-groups">
       {groups.map(group => (
         <section key={group.cap} className="plate-group">
-          <h3 className="plate-cap">{knots && <i className="plate-knot" aria-hidden />}{capWord(group.cap)}</h3>
+          <Heading className="plate-cap">{knots && <i className="plate-knot" aria-hidden />}{capWord(group.cap)}</Heading>
           {group.kind === 'tastes' ? (
             <div className="flex flex-wrap gap-2">
               {group.ids.map(id => (inMap
@@ -161,7 +161,7 @@ export const WisdomPlate: React.FC<{ at: string; kind: string; title: string; ch
             ) : <Link to={mapHref(at)} className="plate-walk">Walk the web from here</Link>}
           </div>
         </div>
-        <TieCards web={web} at={at} knots inMap={inMap} />
+        <TieCards web={web} at={at} knots inMap={inMap} heading={inMap ? 'h3' : 'h2'} />
         {threads && (
           <svg className="plate-threads" aria-hidden>
             {threads.d.map(d => <path key={d} d={d} pathLength={1} />)}

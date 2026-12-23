@@ -53,6 +53,8 @@ for (const path of [fullPage, embeddedPage]) {
     });
     await page.goto(path);
     const section = page.getByRole('region', { name: 'Shared with you' });
+    await expect(page.getByRole('main')).toHaveCount(1);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText(path === fullPage ? 'Collections' : 'Kept teas');
     await expect(section.getByRole('alert')).toHaveText('Could not load your collections.');
     await expect(section.getByText('No collections yet')).toHaveCount(0);
     await expect(section.getByText('0 collections shared with you')).toHaveCount(0);
@@ -67,6 +69,31 @@ for (const path of [fullPage, embeddedPage]) {
     expect(reads).toBe(2);
   });
 }
+
+test('a keyboard user can remove a shared collection without opening it', async ({ page }) => {
+  await stubApp(page);
+  let removed = false;
+  await page.route(collectionAPI, route => route.fulfill({ json: { collections: removed ? [] : [shelf] } }));
+  await page.route(`**/api/me/collections/${shelf.id}`, route => {
+    expect(route.request().method()).toBe('DELETE');
+    removed = true;
+    return route.fulfill({ json: { ok: true } });
+  });
+  await page.goto(embeddedPage);
+  const section = page.getByRole('region', { name: 'Shared with you' });
+  const open = section.getByRole('button', { name: /^Spring teas/ });
+  const remove = section.getByRole('button', { name: `Remove ${shelf.title} from your collections` });
+  await expect(open).toBeVisible();
+  await expect(open.getByRole('button')).toHaveCount(0);
+  await open.focus();
+  await page.keyboard.press('Tab');
+  await expect(remove).toBeFocused();
+  expect((await remove.boundingBox())?.height).toBeGreaterThanOrEqual(tapFloor());
+  await page.keyboard.press('Space');
+  await expect(remove).toHaveCount(0);
+  expect(removed).toBe(true);
+  await expect(page).toHaveURL(embeddedPage);
+});
 
 test('keeps a genuinely empty shelf quiet in the embedded view', async ({ page }) => {
   await stubApp(page);
@@ -97,7 +124,24 @@ test('offers guests sign-in on the direct route and keeps the embedded view quie
   await page.goto(embeddedPage);
   await expect(page.getByRole('navigation', { name: 'Your tea' })).toBeVisible();
   await expect(section).toHaveCount(0);
+  await page.goto(embeddedPage + '?card=missing');
+  await expect(page.getByRole('main')).toHaveCount(1);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Received cards');
+  await expect(page.getByRole('link', { name: 'Sign in to open saved cards' })).toHaveAttribute(
+    'href', '/signin?returnTo=%2Faccount%2Fcollection%3Fcard%3Dmissing',
+  );
   expect(reads).toBe(0);
+});
+
+test('a signed-in recipient without an active table is not sent back to sign-in', async ({ page }) => {
+  await stubApp(page);
+  await page.goto(embeddedPage + '?card=missing');
+  await expect(page.getByText('This saved card is unavailable in this account.')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Received cards');
+  await expect(page.getByRole('link', { name: 'Sign in to open saved cards' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Back to cards' }).click();
+  await expect(page).toHaveURL(embeddedPage);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Kept teas');
 });
 
 test('a denied session exposes neither cached nor returned collection content', async ({ page }) => {

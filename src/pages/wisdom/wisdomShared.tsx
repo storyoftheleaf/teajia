@@ -698,10 +698,9 @@ export const HoldingRow: React.FC<{
                   </span>
                 )}
                 {isLink(cell) ? (
-                  /* `relative` lifts it above the name link's stretched
-                     ::after so it is its own destination. No block padding:
-                     it sits on the run-in line and the row is already 44px. */
-                  <Link to={cell.to} className={`relative ${QUIET_LINK}`}>
+                  /* The metadata link sits above the stretched name link.
+                     Use the row's lower padding for part of its tap target. */
+                  <Link to={cell.to} className={`relative tap-target max-w-full -mb-2 align-middle lg:-my-1 ${QUIET_LINK}`}>
                     {cell.text}
                   </Link>
                 ) : isAbsent(cell) ? (

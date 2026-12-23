@@ -622,8 +622,9 @@ test.describe('Tea Master profile routes — mobile', () => {
     }));
 
     await goto(page, '/people/mei-lin/favorites');
-    await expect(page.getByRole('heading', { name: 'Favorite teas' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Old Grove Dancong' })).toBeVisible();
+    await expect(page.getByRole('main')).toHaveCount(1);
+    await expect(page.getByRole('heading', { level: 1, name: 'Favorite teas' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Old Grove Dancong' })).toBeVisible();
     await expect(page.getByRole('link', { name: /Old Grove Dancong/ })).toHaveCount(0);
     await shot(page, 'profile_public_favorites');
     await assertPageHealthy(page, 'Public Tea Master favorites', []);

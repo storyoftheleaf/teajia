@@ -90,11 +90,8 @@ const linkCell = (label: string | null | undefined, link: WisdomLink, ctx?: Wisd
   return (
     <button
       type="button"
-      onClick={event => {
-        event.stopPropagation();
-        ctx.jump(link);
-      }}
-      className="max-w-full truncate text-tea-gold transition-colors hover:text-tea-gold-lt"
+      onClick={() => ctx.jump(link)}
+      className="relative max-w-full truncate text-tea-gold transition-colors hover:text-tea-gold-lt"
     >
       {label}
     </button>

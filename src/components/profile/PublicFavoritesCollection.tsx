@@ -16,6 +16,7 @@ export function PublicFavoritesCollection({ favorites, compact = false }: Public
   // No selection published: the block is not drawn.
   if (visible.length === 0) return null;
 
+  const Heading = compact ? 'h3' : 'h2';
   const shown = compact ? visible.slice(0, 4) : visible;
   return (
     <ol className="divide-y divide-tea-border border-y border-tea-border">
@@ -42,7 +43,7 @@ export function PublicFavoritesCollection({ favorites, compact = false }: Public
                   <ArrowRight size={19} className="shrink-0 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                 </a>
               ) : (
-                <h3 className={`${TYPOGRAPHY_CLASSES.h2} mt-2 truncate text-tea-text`}>{tea.name}</h3>
+                <Heading className={`${TYPOGRAPHY_CLASSES.h2} mt-2 truncate text-tea-text`}>{tea.name}</Heading>
               )}
               {tea.chinese_name && <p className="mt-1 font-display text-ui-17 text-tea-text-sec">{tea.chinese_name}</p>}
               {tea.sold_out && <div className="mt-3"><SoldOutLine productId={tea.product_id} name={tea.name} /></div>}

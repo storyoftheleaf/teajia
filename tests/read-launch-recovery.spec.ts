@@ -1,6 +1,6 @@
 import { expect, tapFloor, test } from './fixtures';
 
-test.use({ serviceWorkers: 'block', reducedMotion: 'reduce', launchOptions: { args: ['--mute-audio'] } });
+test.use({ serviceWorkers: 'block', contextOptions: { reducedMotion: 'reduce' }, launchOptions: { args: ['--mute-audio'] } });
 
 const curatedPath = '/read/porcelain-and-tea';
 
@@ -70,6 +70,8 @@ test('article controls, bylines and oxidation figures stay inside a narrow reade
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto('/read/leaf-to-liquor');
   await expect(page.getByText(/^Every tea in the world/)).toBeAttached();
+  await expect(page.getByRole('note').filter({ hasText: 'One bud, two leaves' })).toHaveCount(1);
+  await expect(page.getByRole('main').getByRole('complementary')).toHaveCount(0);
   const cue = page.getByText('Begin reading', { exact: true });
   await expect(cue).toBeInViewport();
   expect(await cue.evaluate(el => {

@@ -110,3 +110,17 @@ test('the sit opens the existing private tasting editor for the tea it serves', 
   await expect(page.getByText('Rock tea', { exact: true }).last()).toBeVisible();
   await expect(page.getByRole('button', { name: 'Close', exact: true })).toBeVisible();
 });
+
+test('a guest can retry a failed private sit read without rejoining or editing', async ({ page }) => {
+  await signedIn(page, 'guest');
+  const writes = await mockSits(page, 'guest');
+  await page.route('**' + endpoint + '/' + sitId, route =>
+    route.fulfill({ status: 503, json: { error: 'Fixture unavailable' } }), { times: 1 });
+  await page.goto(`${journey}/${sitId}`);
+  const problem = page.getByRole('alert').filter({ hasText: 'Couldn’t open this private sit.' });
+  await expect(problem).toBeVisible();
+  await problem.getByRole('button', { name: 'Try again' }).click();
+  await expect(page.getByRole('heading', { name: 'Tea sit' })).toBeVisible();
+  await expect(problem).toHaveCount(0);
+  expect(writes).toEqual([]);
+});

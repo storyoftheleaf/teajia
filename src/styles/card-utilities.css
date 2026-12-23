@@ -1300,8 +1300,8 @@ input[type="number"]::-webkit-outer-spin-button {
 }
 
 .light .pill-active {
-  background: rgba(142, 109, 46, 0.08);
-  color: var(--tea-gold);
+  background: var(--wash-chosen);
+  color: var(--tea-readgold);
 }
 
 .light .tag {
@@ -7667,7 +7667,7 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
 @media (min-width: 768px) { .page-column { --column-pad: max(0px, var(--space-6) - var(--main-pad-x, 0px)); } }
 .page-top { padding-block-start: var(--space-6); margin-block-end: var(--space-8); }
 .page-top__lead { display: flex; align-items: center; min-block-size: var(--tap-min); }
-.page-top__lead .label-caps { color: var(--tea-gold); }
+.page-top__lead .label-caps { color: var(--tea-readgold); }
 .page-top__title { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-block-start: var(--space-2); }
 .page-top__words { flex: 1 1 9rem; min-inline-size: 0; }
 .page-top__words > h1 { text-wrap: balance; }

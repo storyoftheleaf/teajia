@@ -118,18 +118,19 @@ export const PlatformAuditLogPage: React.FC = () => {
 
   // Client-side filtering
   const filtered = useMemo(() => {
+    // Dates are shown in local time. A date without a time parses as UTC,
+    // and adding 24 hours misses the end of a longer daylight-saving day.
+    const from = dateFrom ? new Date(`${dateFrom}T00:00:00`).getTime() : null;
+    const to = dateTo ? new Date(`${dateTo}T23:59:59.999`).getTime() : null;
     return allEntries.filter(e => {
       if (searchAction && !e.action.toLowerCase().includes(searchAction.toLowerCase()) &&
           !(ACTION_LABELS[e.action] || '').toLowerCase().includes(searchAction.toLowerCase())) {
         return false;
       }
-      if (dateFrom) {
-        const from = new Date(dateFrom).getTime();
-        if (new Date(e.created_at).getTime() < from) return false;
-      }
-      if (dateTo) {
-        const to = new Date(dateTo).getTime() + 86400_000; // include end of day
-        if (new Date(e.created_at).getTime() > to) return false;
+      if (from !== null || to !== null) {
+        const created = new Date(e.created_at).getTime();
+        if (from !== null && created < from) return false;
+        if (to !== null && created > to) return false;
       }
       return true;
     });
@@ -146,12 +147,12 @@ export const PlatformAuditLogPage: React.FC = () => {
   }
 
   return (
-    <div className="h-full overflow-y-auto hide-scrollbar px-4 md:px-6 py-6">
+    <div className="h-full overflow-y-auto hide-scrollbar px-4 md:px-6 py-6 pb-nav-gap">
       {/* Header */}
-      <div className="flex items-center gap-3 mb-6">
+      <div className="flex items-center gap-1 sm:gap-3 mb-6">
         <button
           onClick={() => navigate('/admin/platform')}
-          className="p-1.5 text-tea-text-dim hover:text-tea-text transition-colors"
+          className="tap-target p-1.5 text-tea-text-dim hover:text-tea-text transition-colors"
           aria-label="Back to platform admin"
         >
           <ArrowLeft size={16} />
@@ -166,7 +167,7 @@ export const PlatformAuditLogPage: React.FC = () => {
           type="button"
           onClick={handleRefresh}
           disabled={loading}
-          className="ml-auto p-1.5 text-tea-text-dim hover:text-tea-text transition-colors"
+          className="tap-target ml-auto p-1.5 text-tea-text-dim hover:text-tea-text transition-colors"
           aria-label="Refresh"
         >
           <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
@@ -180,11 +181,12 @@ export const PlatformAuditLogPage: React.FC = () => {
           <Search size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-tea-text-dim pointer-events-none" />
           <input
             type="text"
+            aria-label="Filter by action type"
             value={searchAction}
             onChange={e => setSearchAction(e.target.value)}
             placeholder="Filter by action type…"
             list="action-types-list"
-            className="w-full bg-tea-surface border border-tea-border rounded-md pl-8 pr-8 py-2 text-sm text-tea-text outline-none focus:ring-2 focus:ring-tea-gold/40 placeholder-tea-text-dim"
+            className="w-full bg-tea-surface border border-tea-border rounded-md pl-8 pr-11 py-2 text-sm text-tea-text outline-none focus:ring-2 focus:ring-tea-gold/40 placeholder-tea-text-dim"
           />
           <datalist id="action-types-list">
             {actionTypes.map(a => <option key={a} value={a}>{ACTION_LABELS[a] || a}</option>)}
@@ -193,7 +195,7 @@ export const PlatformAuditLogPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setSearchAction('')}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-tea-text-dim hover:text-tea-text"
+              className="tap-target absolute right-0 top-1/2 -translate-y-1/2 text-tea-text-dim hover:text-tea-text"
               aria-label="Clear filter"
             >
               <XIcon size={12} />
@@ -204,8 +206,9 @@ export const PlatformAuditLogPage: React.FC = () => {
         {/* Date range */}
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-ui-9 uppercase tracking-[0.2em] text-tea-text-dim mb-1">From</label>
+            <label htmlFor="audit-log-from" className="block text-ui-9 uppercase tracking-[0.2em] text-tea-text-dim mb-1">From</label>
             <input
+              id="audit-log-from"
               type="date"
               value={dateFrom}
               onChange={e => setDateFrom(e.target.value)}
@@ -213,8 +216,9 @@ export const PlatformAuditLogPage: React.FC = () => {
             />
           </div>
           <div>
-            <label className="block text-ui-9 uppercase tracking-[0.2em] text-tea-text-dim mb-1">To</label>
+            <label htmlFor="audit-log-to" className="block text-ui-9 uppercase tracking-[0.2em] text-tea-text-dim mb-1">To</label>
             <input
+              id="audit-log-to"
               type="date"
               value={dateTo}
               onChange={e => setDateTo(e.target.value)}
@@ -229,7 +233,7 @@ export const PlatformAuditLogPage: React.FC = () => {
             <button
               type="button"
               onClick={() => { setSearchAction(''); setDateFrom(''); setDateTo(''); }}
-              className="hover:text-tea-text transition-colors uppercase tracking-[0.15em]"
+              className="tap-target hover:text-tea-text transition-colors uppercase tracking-[0.15em]"
             >
               Clear filters
             </button>
@@ -263,12 +267,12 @@ export const PlatformAuditLogPage: React.FC = () => {
 
             return (
               <div key={entry.id} className="inset-panel px-3 py-2.5">
-                <div className="flex items-start gap-3">
-                  <div className="flex-1 min-w-0">
+                <div className="flex flex-col items-start gap-1 sm:flex-row sm:gap-3">
+                  <div className="min-w-0 max-w-full break-words sm:flex-1">
                     <p className="text-tea-text text-ui-13 font-medium">
                       {ACTION_LABELS[entry.action] || entry.action}
                     </p>
-                    <p className="text-tea-text-dim text-ui-11 truncate">
+                    <p className="text-tea-text-dim text-ui-11">
                       <span className="text-tea-text-sec">{entry.actor_email}</span>
                       {showActingAs && actingAsName && (
                         <span className="text-tea-text-sec"> · operating as {actingAsName}</span>

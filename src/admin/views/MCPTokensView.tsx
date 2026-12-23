@@ -172,7 +172,7 @@ export const MCPTokensView: React.FC = () => {
                 with the bearer token from above. Example:
               </li>
             </ol>
-            <pre className="mt-3 text-ui-12 bg-tea-bg p-3 rounded border border-tea-border overflow-x-auto leading-[1.5]">{`{
+            <pre className="mt-3 text-ui-12 bg-tea-bg p-3 rounded border border-tea-border whitespace-pre-wrap break-words leading-[1.5]">{`{
   "mcpServers": {
     "teajia-inventory": {
       "transport": {

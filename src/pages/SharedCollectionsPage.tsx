@@ -35,8 +35,7 @@ export function SharedCollectionsSection({ embedded = false }: { embedded?: bool
     if (row.slug) navigate(`/c/${row.slug}`);
   };
 
-  const remove = async (e: React.MouseEvent, collectionId: string) => {
-    e.stopPropagation();
+  const remove = async (collectionId: string) => {
     await api.collections.unsaveMine(collectionId);
     await queryClient.invalidateQueries({ queryKey });
   };
@@ -101,47 +100,50 @@ export function SharedCollectionsSection({ embedded = false }: { embedded?: bool
       ) : (
         <div className="border border-tea-border overflow-hidden rounded-md">
           {rows.map((row, i) => (
-            <button
+            <div
               key={row.id}
-              onClick={() => open(row)}
-              disabled={!row.slug}
-              className={`w-full flex items-center gap-3 px-3 py-3 hover:bg-tea-surface/50 transition-colors group text-left disabled:cursor-default ${
+              className={`flex items-center gap-3 px-3 py-3 ${
                 i < rows.length - 1 ? 'border-b border-tea-border' : ''
               }`}
             >
-              {row.hero_image_url || row.thumbnails[0] ? (
-                <img
-                  src={row.hero_image_url || row.thumbnails[0]}
-                  alt=""
-                  loading="lazy"
-                  className="w-12 h-12 rounded object-cover shrink-0 bg-tea-surface"
-                />
-              ) : (
-                <div className="w-12 h-12 rounded bg-tea-surface flex items-center justify-center shrink-0">
-                  <BookOpen className="w-4 h-4 text-tea-gold" />
+              <button
+                type="button"
+                onClick={() => open(row)}
+                disabled={!row.slug}
+                className="group flex min-w-0 flex-1 items-center gap-3 text-left hover:bg-tea-surface/50 transition-colors disabled:cursor-default"
+              >
+                {row.hero_image_url || row.thumbnails[0] ? (
+                  <img
+                    src={row.hero_image_url || row.thumbnails[0]}
+                    alt=""
+                    loading="lazy"
+                    className="w-12 h-12 rounded object-cover shrink-0 bg-tea-surface"
+                  />
+                ) : (
+                  <div className="w-12 h-12 rounded bg-tea-surface flex items-center justify-center shrink-0">
+                    <BookOpen className="w-4 h-4 text-tea-gold" />
+                  </div>
+                )}
+                <div className="flex-1 min-w-0">
+                  <div className="font-serif text-ui-14 text-tea-text group-hover:text-tea-gold transition-colors truncate">
+                    {row.title}
+                  </div>
+                  <div className="font-body text-ui-12 text-tea-text-sec truncate mt-0.5">
+                    {row.curator_display_name ? `${row.curator_display_name} · ` : ''}
+                    {row.item_count} {row.item_count === 1 ? 'tea' : 'teas'}
+                    {row.source === 'saved' ? ' · saved' : row.source === 'made' ? ' · made by you' : ''}
+                  </div>
                 </div>
-              )}
-              <div className="flex-1 min-w-0">
-                <div className="font-serif text-ui-14 text-tea-text group-hover:text-tea-gold transition-colors truncate">
-                  {row.title}
-                </div>
-                <div className="font-body text-ui-12 text-tea-text-sec truncate mt-0.5">
-                  {row.curator_display_name ? `${row.curator_display_name} · ` : ''}
-                  {row.item_count} {row.item_count === 1 ? 'tea' : 'teas'}
-                  {row.source === 'saved' ? ' · saved' : row.source === 'made' ? ' · made by you' : ''}
-                </div>
-              </div>
-              <span
-                role="button"
-                tabIndex={0}
-                onClick={(e) => remove(e, row.id)}
-                onKeyDown={(e) => { if (e.key === 'Enter') remove(e as unknown as React.MouseEvent, row.id); }}
-                className="text-tea-text-sec hover:text-tea-text transition-colors shrink-0 tap-target"
+              </button>
+              <Button
+                type="button"
+                variant="icon"
+                onClick={() => void remove(row.id)}
                 aria-label={`Remove ${row.title} from your collections`}
               >
-                <XIcon className="w-3.5 h-3.5" />
-              </span>
-            </button>
+                <XIcon aria-hidden="true" />
+              </Button>
+            </div>
           ))}
         </div>
       )}

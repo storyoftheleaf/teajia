@@ -54,10 +54,10 @@ import {
  * The column header row carries the same widths and breakpoints, so it degrades
  * with the columns it labels rather than drifting out of alignment.
  *
- * A row is a `div` with `role="button"`, not a `<button>`. Two things need that:
- * a held relation inside a row (a mark's producer) is its own control, and
- * nesting a button inside a button is invalid; and roving `tabIndex` gives the
- * list one tab stop instead of 316, so arrow keys can own movement.
+ * Each name is a native button whose hit area includes the whole row.
+ * Related places and producers have their own buttons beside it, so using
+ * the keyboard on a relation opens just that relation. The name buttons
+ * share one tab stop, with arrows to move the cursor.
  */
 
 /** How many rows enter the DOM at once. Varieties is 316 and still growing. */
@@ -332,7 +332,7 @@ export const WisdomBrowser: React.FC<Props> = ({
   /** True once the reader is past the top and the chrome should give room back. */
   const [condensed, setCondensed] = useState(false);
 
-  const rowNodes = useRef(new Map<string, HTMLDivElement>());
+  const rowNodes = useRef(new Map<string, HTMLButtonElement>());
   const wantFocus = useRef(false);
   const typeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -960,12 +960,8 @@ export const WisdomBrowser: React.FC<Props> = ({
     else if (event.key === 'ArrowUp') { moveFocus(focusIndex - 1); event.preventDefault(); }
     else if (event.key === 'Home') { moveFocus(0); event.preventDefault(); }
     else if (event.key === 'End') { moveFocus(ordered.length - 1); event.preventDefault(); }
-    else if (event.key === 'Enter' || event.key === ' ') {
-      const row = ordered[focusIndex];
-      if (row) { onSelect(holding.idOf(row)); event.preventDefault(); }
-    }
-    // Space is already Enter here, so it stays out of the buffer.
-    else if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    // Native button activation handles Enter and Space, including on a linked cell.
+    else if (event.key.length === 1 && event.key !== ' ' && !event.ctrlKey && !event.metaKey && !event.altKey) {
       typeAhead(event.key);
       event.preventDefault();
     }
@@ -1151,22 +1147,7 @@ export const WisdomBrowser: React.FC<Props> = ({
     return (
       <div
         key={id}
-        role="button"
-        tabIndex={isFocused ? 0 : -1}
-        data-wisdom-id={id}
-        aria-current={id === selectedId ? 'true' : undefined}
-        ref={node => {
-          if (node) rowNodes.current.set(id, node);
-          else rowNodes.current.delete(id);
-        }}
-        onClick={event => {
-          // Safari does not focus a clicked div, so the cursor would stay where
-          // it was and the panel would have nowhere to hand focus back to.
-          event.currentTarget.focus({ preventScroll: true });
-          onSelect(id);
-        }}
-        onFocus={() => setFocusIndex(index)}
-        className={`${WISDOM_ROW} cursor-pointer transition-colors hover:bg-tea-accent-sub focus:outline-none focus-visible:bg-tea-accent-sub ${
+        className={`${WISDOM_ROW} relative transition-colors hover:bg-tea-accent-sub focus-within:bg-tea-accent-sub ${
           id === selectedId ? 'bg-tea-accent-sub' : ''
         }`}
       >
@@ -1184,10 +1165,27 @@ export const WisdomBrowser: React.FC<Props> = ({
           const content = column.render?.(row, linkCtx) ?? wisdomShown(column, row);
           if (columnIndex === 0) {
             return (
-              <span key={column.key} className="flex min-w-0 flex-1 items-baseline gap-2 text-left">
+              <button
+                key={column.key}
+                type="button"
+                tabIndex={isFocused ? 0 : -1}
+                data-wisdom-id={id}
+                aria-current={id === selectedId ? 'true' : undefined}
+                ref={node => {
+                  if (node) rowNodes.current.set(id, node);
+                  else rowNodes.current.delete(id);
+                }}
+                onClick={event => {
+                  // On Safari focus the opener so closing the detail returns to this name.
+                  event.currentTarget.focus({ preventScroll: true });
+                  onSelect(id);
+                }}
+                onFocus={() => setFocusIndex(index)}
+                className="flex min-w-0 flex-1 items-baseline gap-2 text-left after:absolute after:inset-0"
+              >
                 {content}
                 <RungTag id={id} />
-              </span>
+              </button>
             );
           }
           return (
@@ -1235,18 +1233,7 @@ export const WisdomBrowser: React.FC<Props> = ({
       <div className="sticky top-0 z-sticky bg-tea-bg">
         {!condensed && tabs(false)}
 
-        {/* Toolbar: find on the left, utilities as micro-caps on the right.
-            From md the count rides here in the space the toolbar was wasting,
-            which buys the whole screen a line back.
-            It wraps rather than scrolls, per the project rule. In practice it
-            will not need to: the find field is the only elastic thing in the row
-            and it shrinks, so at 390px the row seats the condensed switcher, the
-            field and three 44px tap targets on one line with about 100px of
-            field left. The wrap is there for the phone narrower than any we
-            support, where a second row is right and a sideways scroll never is.
-            `min-h-[40px]` rather than `h-10`: the utilities carry `tap-target`,
-            which is a 44px floor, and a fixed 40px row was quietly letting them
-            overflow it by two pixels at each end. */}
+        {/* Leave room to type. The tools wrap as a group when the search would be squeezed. */}
         <div className="flex min-h-[40px] flex-wrap items-center gap-x-3 gap-y-1 px-3 md:gap-x-4 md:px-4">
           {condensed && <div className="shrink-0">{tabs(true)}</div>}
           <SearchBox value={query} onChange={changeQuery} placeholder={holding.placeholder} />
@@ -1256,7 +1243,7 @@ export const WisdomBrowser: React.FC<Props> = ({
           >
             {typed ? typedStatus(false) : statusLine(true, !condensed)}
           </p>
-          <div className="flex shrink-0 items-center gap-3">{tools}{foldAll}{sortMenu}{groupMenu}</div>
+          <div className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-3">{tools}{foldAll}{sortMenu}{groupMenu}</div>
         </div>
 
         {/* One band, two jobs at two sizes. A phone has no keyboard to hint at

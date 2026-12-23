@@ -1,7 +1,7 @@
 import { expect, test, type Page } from './fixtures';
 import type { ConversationSpec } from '../src/pages/read/conversation/spec';
 
-test.use({ launchOptions: { args: ['--mute-audio'] }, serviceWorkers: 'block', reducedMotion: 'reduce' });
+test.use({ launchOptions: { args: ['--mute-audio'] }, serviceWorkers: 'block', contextOptions: { reducedMotion: 'reduce' } });
 const path = '/read/porcelain-and-tea';
 const chapter = 'The fictional second part';
 const author = 'Fixture writer';

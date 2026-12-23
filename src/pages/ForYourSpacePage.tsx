@@ -224,7 +224,7 @@ export const ForYourSpacePage: React.FC = () => {
 
       <BandRun>
         {USE_CASES.map((uc) => (
-          <SplitBand key={uc.id} title={uc.label} media={USE_CASE_MEDIA[uc.id]}>
+          <SplitBand key={uc.id} level={2} title={uc.label} media={USE_CASE_MEDIA[uc.id]}>
             <BandLine>{uc.desc}</BandLine>
           </SplitBand>
         ))}
@@ -294,7 +294,7 @@ export const ForYourSpacePage: React.FC = () => {
               <div className="relative mb-7">
                 <label
                   className={`block font-sans text-ui-11 uppercase tracking-[0.12em] mb-2 ${
-                    form.inquiryType ? 'text-tea-gold' : 'text-tea-text/40'
+                    form.inquiryType ? 'text-tea-gold' : 'text-tea-text-sec'
                   }`}
                 >
                   Kind of place<span className="ml-0.5 text-tea-gold">*</span>
@@ -333,7 +333,7 @@ export const ForYourSpacePage: React.FC = () => {
               {/* Contact method */}
               <div className="mb-7">
                 <p
-                  className="font-sans text-ui-11 uppercase tracking-[0.12em] text-tea-text/40 mb-4"
+                  className="font-sans text-ui-11 uppercase tracking-[0.12em] text-tea-text-sec mb-4"
                 >
                   How should we reach you?
                 </p>

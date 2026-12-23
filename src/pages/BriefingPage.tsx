@@ -310,7 +310,7 @@ export default function BriefingPage() {
                 {open && (
                   <div className="px-5 pb-4 pt-1 border-t border-tea-border">
                     <p className="font-serif text-ui-15 text-tea-text-sec leading-[1.6] mt-3">{r.can}</p>
-                    <button onClick={() => navigate('/admin/access')} className="mt-3 inline-flex items-center gap-1 font-sans text-ui-13 font-medium text-tea-gold-lt hover:text-tea-gold tap-target">
+                    <button onClick={() => navigate('/admin/access')} className="mt-3 inline-flex items-center gap-1 font-sans text-ui-13 font-medium text-tea-gold dark:text-tea-gold-lt hover:text-tea-text tap-target">
                       Manage roles & access <ArrowRight className="w-3.5 h-3.5" weight="bold" />
                     </button>
                   </div>
@@ -370,12 +370,12 @@ export default function BriefingPage() {
                           {(step.to || step.href) && (
                             <div className="mt-1.5 ml-5">
                               {step.to && (
-                                <button onClick={() => navigate(step.to!)} className="inline-flex items-center gap-1 font-sans text-ui-13 font-medium text-tea-gold-lt hover:text-tea-gold tap-target">
+                                <button onClick={() => navigate(step.to!)} className="inline-flex items-center gap-1 font-sans text-ui-13 font-medium text-tea-gold dark:text-tea-gold-lt hover:text-tea-text tap-target">
                                   {step.goLabel || 'Try it'} <ArrowRight className="w-3.5 h-3.5" weight="bold" />
                                 </button>
                               )}
                               {step.href && (
-                                <a href={step.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-sans text-ui-13 font-medium text-tea-gold-lt hover:text-tea-gold tap-target">
+                                <a href={step.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-sans text-ui-13 font-medium text-tea-gold dark:text-tea-gold-lt hover:text-tea-text tap-target">
                                   {step.goLabel || 'Try it'} <ArrowRight className="w-3.5 h-3.5" weight="bold" />
                                 </a>
                               )}

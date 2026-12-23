@@ -27,7 +27,7 @@ const favoriteProduct = {
   is_public: 1, shown_in_shop: 1, can_reorder: 1,
 };
 
-async function prepare(page: Page) {
+async function prepare(page: Page, { withEvent = false } = {}) {
   await page.addInitScript(value => localStorage.setItem('teajia_token', value), token);
   await page.route('**/api/**', async route => {
     const pathname = new URL(route.request().url()).pathname;
@@ -35,6 +35,7 @@ async function prepare(page: Page) {
       return route.fulfill({ json: { entries: [{
         id: 'journal-1', product_id: 'journal-product', product_name: journalTea,
         product_type: 'Green', tasting: '{}', created_at: '2026-07-12T08:00:00.000Z',
+        ...(withEvent ? { event_id: 'sit-1', event_slug: 'summer-sit', event_title: 'Summer sit' } : {}),
       }] } });
     }
     if (pathname === '/api/me/favourites') {
@@ -66,6 +67,46 @@ async function expectNoOverflow(page: Page) {
 }
 
 test.describe('personal tea journeys', () => {
+  test('tasting details, tea and event are independent keyboard and pointer actions', async ({ page }) => {
+    await prepare(page, { withEvent: true });
+    await page.goto('/account/journal');
+    const row = page.locator('[data-journal-entry-id="journal-1"]');
+    const details = row.getByRole('button', { name: `Tasting details for ${journalTea}` });
+    const photo = row.getByRole('button', { name: `Open ${journalTea}`, exact: true });
+    const tea = row.getByRole('button', { name: journalTea, exact: true });
+    const event = row.getByRole('button', { name: 'Summer sit', exact: true });
+    const edit = row.getByRole('button', { name: 'Edit tasting note', exact: true });
+    await expect(details).toHaveAttribute('aria-expanded', 'false');
+    await expect(row.locator('button :is(button, a, [tabindex])')).toHaveCount(0);
+    await details.press('Enter');
+    await expect(details).toHaveAttribute('aria-expanded', 'true');
+    await expect(details).toHaveAttribute('aria-controls', 'journal-details-journal-1');
+    await expect(row.locator('#journal-details-journal-1')).toContainText('Edit tasting note');
+    await expect(edit).toBeVisible();
+    await expect(details).toBeFocused();
+    await page.keyboard.press('Space');
+    await expect(details).toHaveAttribute('aria-expanded', 'false');
+    await expect(edit).toBeHidden();
+    await expect(page).toHaveURL(/\/account\/journal$/);
+
+    await page.keyboard.press('Tab');
+    await expect(photo).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(tea).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(event).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(page).toHaveURL(/\/event\/summer-sit$/);
+    await page.goBack();
+    await tea.press('Space');
+    await expect(page).toHaveURL(/\/shop\/product\/journal-product$/);
+    await page.goBack();
+    await details.click({ position: { x: 8, y: 8 } });
+    await expect(edit).toBeVisible();
+    await photo.click();
+    await expect(page).toHaveURL(/\/shop\/product\/journal-product$/);
+  });
+
   test('Remember and the three distinct tea models stay correctly connected', async ({ page }) => {
     await prepare(page);
 

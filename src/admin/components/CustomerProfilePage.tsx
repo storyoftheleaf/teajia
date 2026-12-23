@@ -143,7 +143,7 @@ const OwnerPrivateNote: React.FC<{
         <div>
           <div className="flex items-center gap-2">
             <Lock size={13} className="text-tea-gold" />
-            <h3 className="h3">Owner private note</h3>
+            <h2 className="h3">Owner private note</h2>
           </div>
           <p className="text-ui-12 text-tea-text-dim mt-1">
             Visible only to owner-tier accounts.
@@ -353,29 +353,27 @@ const CustomerProfile = ({ customerId }: { customerId: string }) => {
         <div className="max-w-3xl mx-auto px-4 md:px-6 pb-12 space-y-6">
           {/* Identity card */}
           <section className="bg-tea-surface border border-tea-border rounded-xl p-5">
-            <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-full bg-tea-elevated text-tea-text-sec font-display text-ui-15 flex items-center justify-center flex-shrink-0">
+            <div className="flex min-w-0 items-center gap-3">
+              <div aria-hidden="true" className="w-12 h-12 shrink-0 rounded-full bg-tea-elevated text-tea-text-sec font-display text-ui-15 flex items-center justify-center">
                 {initials}
               </div>
-              <div className="flex-1 min-w-0">
-                <h3 className="h3">{customer.name}</h3>
-                {primaryContact && (
-                  <p className="text-ui-13 text-tea-text-sec mt-0.5 truncate">{primaryContact}</p>
-                )}
-                {memberSinceText && (
-                  <p className="text-ui-12 text-tea-text-dim mt-0.5">{memberSinceText}</p>
-                )}
-                {orderedRelationshipKinds.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5 mt-3">
-                    {orderedRelationshipKinds.map(kind => (
-                      <StatusPill key={kind} variant={RELATIONSHIP_PILL_VARIANT[kind] ?? 'draft'}>
-                        {relationshipLabel(kind)}
-                      </StatusPill>
-                    ))}
-                  </div>
-                )}
-              </div>
+              <h1 className="h3 min-w-0 truncate" title={customer.name}>{customer.name}</h1>
             </div>
+            {primaryContact && (
+              <p className="text-ui-13 text-tea-text-sec mt-0.5 truncate">{primaryContact}</p>
+            )}
+            {memberSinceText && (
+              <p className="text-ui-12 text-tea-text-dim mt-0.5">{memberSinceText}</p>
+            )}
+            {orderedRelationshipKinds.length > 0 && (
+              <div className="flex flex-wrap gap-1.5 mt-3">
+                {orderedRelationshipKinds.map(kind => (
+                  <StatusPill key={kind} variant={RELATIONSHIP_PILL_VARIANT[kind] ?? 'draft'}>
+                    {relationshipLabel(kind)}
+                  </StatusPill>
+                ))}
+              </div>
+            )}
 
             {/* Quick action bar */}
             <div className="flex flex-wrap gap-2 mt-5 pt-5 border-t border-tea-border">
@@ -417,7 +415,7 @@ const CustomerProfile = ({ customerId }: { customerId: string }) => {
           {/* Portrait, editorial detail */}
           {(journey?.portrait || preferredTypes.length > 0 || (journey?.milestones?.length ?? 0) > 0) && (
             <section className="bg-tea-surface border border-tea-border rounded-xl p-5">
-              <h3 className="h3 mb-1">Portrait</h3>
+              <h2 className="h3 mb-1">Portrait</h2>
               <p className="label-caps text-tea-text-dim mb-4">Tea preferences & history</p>
               {journey?.portrait && (
                 <p className="text-ui-13 text-tea-text-sec italic leading-relaxed">
@@ -452,7 +450,7 @@ const CustomerProfile = ({ customerId }: { customerId: string }) => {
               : disc.dispositionName || 'Tea profile';
             return (
               <section className="bg-tea-surface border border-tea-border rounded-xl p-5">
-                <h3 className="h3 mb-1">Tea profile</h3>
+                <h2 className="h3 mb-1">Tea profile</h2>
                 <p className="label-caps text-tea-text-dim mb-4">What draws them · from onboarding</p>
                 <div className="bg-tea-bg border border-tea-border rounded-xl p-4">
                   <div className="font-display text-ui-20 text-tea-text leading-tight">{name}</div>
@@ -480,7 +478,7 @@ const CustomerProfile = ({ customerId }: { customerId: string }) => {
 
           {/* Stats row */}
           <section className="bg-tea-surface border border-tea-border rounded-xl p-5">
-            <h3 className="h3 mb-4">At a Glance</h3>
+            <h2 className="h3 mb-4">At a Glance</h2>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               {[
                 { value: String(sessionsCount), label: 'Sessions' },
@@ -500,14 +498,14 @@ const CustomerProfile = ({ customerId }: { customerId: string }) => {
 
           {/* Tags row */}
           <section className="bg-tea-surface border border-tea-border rounded-xl p-5">
-            <h3 className="h3 mb-4">Tags</h3>
+            <h2 className="h3 mb-4">Tags</h2>
             <ContactTagEditor customerId={customer.id} />
           </section>
 
           {/* Relationship portrait */}
           {orderedRelationshipKinds.length > 0 && (
             <section className="bg-tea-surface border border-tea-border rounded-xl p-5">
-              <h3 className="h3 mb-1">Relationship portrait</h3>
+              <h2 className="h3 mb-1">Relationship portrait</h2>
               <p className="label-caps text-tea-text-dim mb-4">How we know them</p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 {orderedRelationshipKinds.map(kind => (
@@ -526,7 +524,7 @@ const CustomerProfile = ({ customerId }: { customerId: string }) => {
           {orders.length > 0 && (
             <section className="bg-tea-surface border border-tea-border rounded-xl p-5">
               <div className="flex items-baseline justify-between mb-4">
-                <h3 className="h3">Recent orders</h3>
+                <h2 className="h3">Recent orders</h2>
                 <span className="label-caps text-tea-text-dim">{orders.length}</span>
               </div>
               <div className="border-t border-tea-border">
@@ -577,7 +575,7 @@ const CustomerProfile = ({ customerId }: { customerId: string }) => {
           {teas.length > 0 && (
             <section className="bg-tea-surface border border-tea-border rounded-xl p-5">
               <div className="flex items-baseline justify-between mb-4">
-                <h3 className="h3">Teas tried</h3>
+                <h2 className="h3">Teas tried</h2>
                 <span className="label-caps text-tea-text-dim">{teas.length}</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -609,7 +607,7 @@ const CustomerProfile = ({ customerId }: { customerId: string }) => {
           {/* Last session highlight */}
           {lastEvent && (
             <section className="bg-tea-surface border border-tea-border rounded-xl p-5">
-              <h3 className="h3 mb-1">Last session</h3>
+              <h2 className="h3 mb-1">Last session</h2>
               <p className="label-caps text-tea-text-dim mb-4">Most recent event attended</p>
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
@@ -639,7 +637,7 @@ const CustomerProfile = ({ customerId }: { customerId: string }) => {
           {/* Activity timeline */}
           {timeline.length > 0 && (
             <section className="bg-tea-surface border border-tea-border rounded-xl p-5">
-              <h3 className="h3 mb-1">Activity</h3>
+              <h2 className="h3 mb-1">Activity</h2>
               <p className="text-ui-12 text-tea-text-dim mb-5">Customer audit thread</p>
               <ul className="relative pl-5 border-l border-tea-border space-y-5">
                 {timeline.map((e, i) => (
@@ -658,7 +656,7 @@ const CustomerProfile = ({ customerId }: { customerId: string }) => {
           {/* Notes (staff-facing) */}
           {customer.notes && (
             <section className="bg-tea-surface border border-tea-border rounded-xl p-5">
-              <h3 className="h3 mb-1">Notes</h3>
+              <h2 className="h3 mb-1">Notes</h2>
               <p className="label-caps text-tea-text-dim mb-4">Staff-facing</p>
               <p className="text-ui-13 text-tea-text-sec leading-relaxed">{customer.notes}</p>
             </section>

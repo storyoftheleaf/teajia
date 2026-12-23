@@ -356,7 +356,10 @@ test.describe('Manage on the phone', () => {
         window.history.pushState({ usr: null, key: `w3${idx}`, idx }, '', to);
         window.dispatchEvent(new PopStateEvent('popstate', { state: window.history.state }));
       }, p.path);
-      await settle(page); await page.waitForTimeout(2000);
+      const back = page.getByRole('button', { name: /^back$/i }).or(page.getByRole('link', { name: /^back$/i })).first();
+      await expect(back, `${p.name} has a Back control`).toBeVisible({ timeout: 15_000 });
+      await expect(page.getByRole('status', { name: /^Opening / })).toHaveCount(0, { timeout: 15_000 });
+      await settle(page);
       await noSideScroll(page, p.name);
       const scrolled = await page.evaluate(async () => {
         const cands = [document.scrollingElement as HTMLElement, ...Array.from(document.querySelectorAll<HTMLElement>('main, [class*="overflow-y"]'))];
@@ -366,13 +369,9 @@ test.describe('Manage on the phone', () => {
         return { scrollable: true, moved: el.scrollTop > before };
       });
       expect.soft(scrolled.scrollable ? scrolled.moved : true, `${p.name} scrolls`).toBe(true);
-      const back = page.getByRole('button', { name: /^back$/i }).or(page.getByRole('link', { name: /^back$/i })).first();
-      const hasBack = await back.count();
-      let leftmost = null as null | number;
-      if (hasBack) { const box = await back.boundingBox(); leftmost = box ? box.x : null; }
-      console.log(`BACK ${p.name}: present=${hasBack} x=${leftmost}`);
-      expect.soft(hasBack, `${p.name} has a Back control`).toBeGreaterThan(0);
-      if (leftmost !== null) expect.soft(leftmost, `${p.name} Back is at the top left`).toBeLessThan(120);
+      const box = await back.boundingBox();
+      expect(box, `${p.name} has a visible Back control`).not.toBeNull();
+      expect.soft(box!.x, `${p.name} Back is at the top left`).toBeLessThan(120);
       q.check(p.name);
     });
   }
