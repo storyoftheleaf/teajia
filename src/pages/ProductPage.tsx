@@ -1,6 +1,6 @@
 import { useWisdomData } from '../wisdom/reference/wisdomData';
 import React, { useEffect, useMemo, useState, useCallback } from 'react';
-import { useParams, useNavigate, useLocation, Link, Navigate, useSearchParams } from 'react-router-dom';
+import { useParams, useNavigate, useLocation, Link, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { AnimatePresence } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
@@ -24,6 +24,10 @@ import { resolveContactChannels } from '../lib/contact';
 import { teawareOrderSizes, teawareUnitPrice } from '../lib/teawareOrder';
 import { quoteGrams, sellUnitOf, wholePieceOf } from '../lib/teaPricing';
 import { useProducts } from '../admin/hooks/useAdminData';
+import { isUnpublished, unpublishedTeaItem } from '../admin/utils';
+import { shopPublicationRefusal } from '../admin/components/inventory/domain';
+import { useWisdomEntryIds } from '../components/curate/useWisdomEntryIds';
+import { useStockGalleryPhotos } from '../components/shop/useStockGalleryPreviews';
 import { api } from '../lib/api';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import { ProductDetailPageContext } from '../components/shop/ProductDetailLayout';
@@ -90,6 +94,17 @@ const PUBLISHED_CURRENCY = 'USD';
  * reading content on the right; below lg it is a single column with the
  * commerce bar fixed above the bottom nav.
  */
+const WAITING_WORDS = { name: 'a name', type: 'its kind', price: 'a cost and price', stock: 'a hand count' } as const;
+
+/** What an unpublished tea still waits for, said on top of the owner's own view of it. */
+function waitingLine(product: Product, written: ReadonlySet<string> | null): string {
+  const details = shopPublicationRefusal(product)?.details;
+  const waits: string[] = !details ? []
+    : 'missing' in details ? details.missing.map(need => WAITING_WORDS[need]) : ['its stock to arrive'];
+  if (product.type !== 'Teaware' && written && !written.has(product.id)) waits.push('its write-up');
+  return waits.length ? `Only you see this · waiting for ${waits.join(', ')}` : 'Only you see this · ready to publish';
+}
+
 export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartClick, cartItemCount = 0, link }) => {
   // Wisdom data arrives after the page (wisdomData.ts); draw again when it does.
   useWisdomData();
@@ -141,11 +156,21 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
   const privatePurchase = boughtFallback && (linkedProduct.isError || linkedProduct.isFetchedAfterMount)
     ? boughtTeaItem(boughtFallback)
     : null;
+  const { data: adminProducts = [], isPending: adminPending } = useProducts({ enabled: isAdmin });
+  // The owner opens a tea that is not public yet as its page will look, with
+  // only what it still waits for said on top (Adrian, 2026-12-23: "it should
+  // display like not a draft and just wait for the final parts to come in").
+  const ownerRecord = isAdmin && !link && routeKey && !browseItem && !privatePurchase && !publicListing
+    && (linkedProduct.isError || linkedProduct.isFetchedAfterMount)
+    ? adminProducts.find((p: Product) => (p.id === routeKey || p.slug === routeKey) && isUnpublished(p)) ?? null
+    : null;
+  const writtenTeas = useWisdomEntryIds(Boolean(ownerRecord));
+  const stagedPhotos = useStockGalleryPhotos(ownerRecord?.id ?? null);
   const item = link
     ? (linkListing ?? link.fallbackItem)
-    : browseItem ?? (checkingSeller ? null : publicListing ?? privatePurchase);
+    : browseItem ?? (checkingSeller ? null : publicListing ?? privatePurchase ?? (ownerRecord ? unpublishedTeaItem(ownerRecord, stagedPhotos) : null));
   const bought = item ? boughtById.get(item.id) : undefined;
-  const yoursLine = link ? link.yoursLine : state?.fromSit ? 'Poured at this sit' : bought ? boughtTopLine(bought) : undefined;
+  const yoursLine = link ? link.yoursLine : ownerRecord ? waitingLine(ownerRecord, writtenTeas) : state?.fromSit ? 'Poured at this sit' : bought ? boughtTopLine(bought) : undefined;
   const sitTeas: string[] = state?.fromSit && Array.isArray(state.sitTeas)
     ? state.sitTeas.filter((path: unknown) => typeof path === 'string' && path.startsWith('/shop/product/')) : [];
   const sitPosition = sitTeas.findIndex(path => path.split('?')[0] === window.location.pathname &&
@@ -195,7 +220,6 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
   // Editing this tea in place. The admin catalogue is fetched only when signed
   // in as an admin, so a reader's cold load never fires an authenticated
   // request it would only get a 401 from.
-  const { data: adminProducts = [] } = useProducts({ enabled: isAdmin });
   const adminRecord = useMemo(
     () => (isAdmin && item ? adminProducts.find((p: Product) => p.id === item.id) ?? null : null),
     [isAdmin, item, adminProducts],
@@ -272,7 +296,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
     else if (routeKey) void linkedProduct.refetch();
   };
 
-  if (!item && (checkingSeller || linkedProduct.isLoading || (!link && Boolean(routeKey) && isBoughtLoading))) {
+  if (!item && (checkingSeller || linkedProduct.isLoading || (!link && Boolean(routeKey) && isBoughtLoading) || (isAdmin && adminPending))) {
     return (
       <TeaOutline />
     );
@@ -294,13 +318,6 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
       </div>
     );
   }
-
-  // The owner's own tea that isn't public yet opens in the shop's private
-  // preview instead of Not Found (Adrian, 2026-12-23: "even if it's a draft,
-  // it should display like not a draft").
-  const ownDraft = !item && isAdmin && !link && routeKey
-    ? adminProducts.find((p: Product) => p.id === routeKey || p.slug === routeKey) : undefined;
-  if (ownDraft) return <Navigate replace to={`/shop?visibility=unpublished&draft=${encodeURIComponent(ownDraft.id)}`} />;
 
   if (!item) {
     return (

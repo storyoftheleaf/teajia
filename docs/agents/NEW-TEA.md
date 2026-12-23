@@ -32,6 +32,16 @@ the cost, the amount, his words, his photos, and the seller's answers.
 | 7 Photos | Every photo he sent of the tea, never the seller's bag | tea-story step 5 |
 | 8 Publish | Only once its entry is shipped and the tea is counted by hand (`count_stock` with its place; an arrival is not a count, Adrian 2026-12-16); on his yes; live link back with T code, total and place | tea-story step 6 |
 
+**Any ask about one tea finishes its whole path (Adrian, 2026-12-23: "first we have
+to understand where it went wrong in the process so we can create the right
+constraints").** Photos for V1T15 Bingdao red were asked for alone and added
+alone, so the tea sat with no research, no write-up and no plant or place fields.
+Whatever he asks about a tea (photos, a name, a price), start with `tea_path`, do
+the asked part, then carry every open step an agent can do (research, Wisdom pages,
+the entry, the records) and ask him only for what only he has (cost, count, his
+words). The page shows him the tea as it will look, with what it waits for on top
+(`/shop/product/<slug>` signed in), long before it is public.
+
 **The seller's bag is identification, nothing more (Adrian, 2026-12-16: "This is
 just how the tea seller bagged it when he sold it to me. You need to talk about the
 tea, not the label... I bag my own tea and I sell my own tea").** Read the package
@@ -150,8 +160,11 @@ he has now, where they are kept, and how the tea travelled.
   (Adrian, 2026-12-16), except the seller's bag. The agent crops and orders them, never Adrian (Adrian, 2026-12-15: "if
   I'm sending photos that I haven't cropped, are you able to bring them to a
   similar cropping size... as well as a similar order?"). Every shop photo is a
-  1200 px square webp, the subject centred and filling about three quarters of the
-  frame, like Wild Bulang 1990 and the Liu Bao grades in `public/photos/shop-teas/`.
+  1200 px square webp, the subject centred and filling the frame as Wild Bulang 1990's
+  bowl does. Crop only with `scripts/shop-photo-crop.py` (`bowl`, `cup` or `leaf`): it
+  finds the rim and lays the square around it, never by eye (Adrian, 2026-12-23, on
+  the Bingdao red: "cropped in too much... the circle is not exactly in the
+  center"). Look at the result beside Wild Bulang before committing.
   Order: the dry leaf in its bowl first (the main photo), then a close-up of the
   leaf, then the cup, then anything else. The package or label photo stays in
   Curate as evidence, not in the shop gallery. Until the connector can upload,

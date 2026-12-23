@@ -27,7 +27,7 @@ import { ToastProvider } from '../admin/components/Toast';
 import { selectIsOwnerTier, useAppStore } from '../lib/store';
 import { fetchNetworkStores } from '../lib/storefrontApi';
 import { resolveInventoryStoreSlug } from '../lib/publicProductNavigation';
-import { productToInventoryItem } from '../admin/utils';
+import { productToInventoryItem, isUnpublished } from '../admin/utils';
 import { useStockGalleryCovers } from './shop/useStockGalleryPreviews';
 
 import type { StarterSet } from '../types';
@@ -259,8 +259,7 @@ export const Shop: React.FC<ShopProps> = ({
   const selectedDraft = showUnpublished ? searchParams.get('draft') : null;
   const tabs = showUnpublished ? PREVIEW_TABS : TABS;
   const browseTab = tabs.some(tab => tab.id === activeTab) ? activeTab : 'tea';
-  const unpublishedProducts = useMemo(() => (unpublishedStock.data ?? EMPTY_PRODUCTS).filter(product =>
-    product.status !== 'Archived' && (product.status === 'Draft' || !product.isPublic || !product.shownInShop)),
+  const unpublishedProducts = useMemo(() => (unpublishedStock.data ?? EMPTY_PRODUCTS).filter(isUnpublished),
   [unpublishedStock.data]);
   const coverIds = useMemo(() => unpublishedProducts
     .filter(product => (product.type === 'Teaware') === (browseTab === 'teaware'))
