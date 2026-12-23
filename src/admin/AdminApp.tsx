@@ -426,7 +426,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
   if (isLocalTeaReferenceReview) {
     return (
       <div className="h-full min-h-0 flex flex-col bg-tea-bg">
-        <main className="flex-1 min-h-0 overflow-auto">
+        <main id="main-content" tabIndex={-1} className="flex-1 min-h-0 overflow-auto">
           <Suspense fallback={<ViewFallback />}><WisdomView /></Suspense>
         </main>
       </div>
@@ -502,7 +502,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
           not in a sticky admin bar. See AccountSwitcherChip there. The old
           top switcher bar was removed so no admin screen carries it. */}
 
-      <main className="flex-1 relative flex flex-col min-w-0 overflow-hidden">
+      <main id="main-content" tabIndex={-1} className="flex-1 relative flex flex-col min-w-0 overflow-hidden">
 
         <AdminHistoryBar />
         <ManageRoomTabs />
@@ -705,7 +705,7 @@ const AdminContent = ({ onAccountClick, onSearchClick }: AdminContentProps) => {
 
         {isImportOpen && (
           <Suspense fallback={<ViewFallback />}>
-            <CsvImportModal isOpen onClose={() => setIsImportOpen(false)} onComplete={refetchProducts} />
+            <CsvImportModal key={JSON.stringify([scopeAccount, scopeUser])} isOpen onClose={() => setIsImportOpen(false)} onComplete={refetchProducts} />
           </Suspense>
         )}
 

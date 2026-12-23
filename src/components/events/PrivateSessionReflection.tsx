@@ -29,6 +29,9 @@ function ReflectionEditor({ token, accountId, userId, seatScoped, returnTo, onSa
     queryKey: ['private-session-reflection', accountId, userId, token, seatScoped],
     queryFn: () => api.sessionReflections.get(token, seatScoped),
     enabled: Boolean(userId),
+    // An edit in Your tables can change this note while the seat is closed.
+    // Never seed the editor with an older draft on return.
+    gcTime: 0,
     retry: false,
   });
   useEffect(() => {
@@ -53,7 +56,7 @@ function ReflectionEditor({ token, accountId, userId, seatScoped, returnTo, onSa
   return (
     <section aria-label="Private reflection" className="mt-6 border-t border-tea-border pt-4">
       <h2 className="h2 text-tea-text mb-2">Private reflection</h2>
-      {!userId || !accountId ? (
+      {!userId ? (
         <Link to="/signin" state={{ sitReturn: { path: returnTo } }} className="tap-target inline-flex text-ui-13 text-tea-text-sec">
           Sign in to keep a private reflection
         </Link>
@@ -63,7 +66,7 @@ function ReflectionEditor({ token, accountId, userId, seatScoped, returnTo, onSa
         <>
           <label className="block text-ui-13 text-tea-text-sec">
             Only you can read this
-            <textarea value={reflection} onChange={event => { restored.current = true; setReflection(event.target.value); setFeedback(''); }}
+            <textarea readOnly={saving} value={reflection} onChange={event => { restored.current = true; setReflection(event.target.value); setFeedback(''); }}
               maxLength={12000} rows={4} className="mt-2 block w-full rounded-md border border-tea-border bg-tea-surface p-3 text-ui-14 text-tea-text" />
           </label>
           <div className="mt-2 flex flex-wrap items-center justify-between gap-2">

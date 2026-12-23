@@ -6,6 +6,78 @@ test.describe('Curate responsive preservation', () => {
   test.beforeEach(async ({ page }) => { await installCompassHarness(page); });
   test.afterEach(async ({ page }) => expectNoUnhandledCompassApi(page));
 
+  test('fair capture lets a keyboard user choose and retain the next bag kind', async ({ page }) => {
+    let respond!: () => void;
+    const held = new Promise<void>(resolve => { respond = resolve; });
+    await page.route('**/api/curate/journeys', async route => {
+      if (route.request().method() === 'POST') await held;
+      await route.fallback();
+    });
+    const starting = page.waitForRequest(request => request.url().endsWith('/api/curate/journeys') && request.method() === 'POST');
+    await page.goto('/admin/compass/fair');
+    const journey = (await starting).postDataJSON();
+    const fair = page.getByRole('region', { name: 'Tea fair capture' });
+    const kinds = fair.getByRole('radiogroup', { name: 'Kind of tea' });
+    await kinds.getByText('Green', { exact: true }).click();
+    await kinds.getByRole('radio', { name: /Green/ }).press('ArrowRight');
+    await expect(kinds.getByRole('radio', { name: /White/ })).toBeChecked();
+    respond();
+    await expect.poll(() => page.evaluate(id => Object.keys(localStorage).some(key =>
+      key.startsWith('teajia.fair.') && JSON.parse(localStorage.getItem(key)!).journeyId === id), journey.id)).toBe(true);
+    await page.reload();
+    await expect(kinds.getByRole('radio', { name: /White/ })).toBeChecked();
+  });
+
+  test('fair capture keeps a photo offline when the phone cannot store Blobs, and returns focus after preview', async ({ page }) => {
+    await page.setViewportSize({ width: 667, height: 320 });
+    await page.route('**/api/curate/imports', route => route.abort('internetdisconnected'));
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'onLine', { value: false });
+      if (navigator.mediaDevices) navigator.mediaDevices.getUserMedia = async () => { throw new Error('No camera'); };
+      let failFirst = true;
+      const put = IDBObjectStore.prototype.put;
+      IDBObjectStore.prototype.put = function (value, ...keys) {
+        if (this.name === 'shots' && value.blob instanceof Blob) {
+          if (failFirst) {
+            failFirst = false;
+            throw new DOMException('No room', 'QuotaExceededError');
+          }
+          throw new DOMException('Cannot store Blob', 'DataCloneError');
+        }
+        return put.call(this, value, ...keys);
+      };
+    });
+    await page.goto('/admin/compass/fair');
+    const fair = page.getByRole('region', { name: 'Tea fair capture' });
+    const back = fair.getByRole('button', { name: 'Back', exact: true });
+    const bag = fair.getByTestId('fair-bag');
+    await expect(back).toBeFocused();
+    await expect(bag).toBeInViewport({ ratio: 1 });
+    await back.press('Shift+Tab');
+    await expect(bag).toBeFocused();
+    await bag.press('Tab');
+    await expect(back).toBeFocused();
+
+    const card = {
+      name: 'card.png', mimeType: 'image/png',
+      buffer: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAFUlEQVR42mP8z8Dwn4EIwDiqkL4KAcT9GO0U4BxoAAAAAElFTkSuQmCC', 'base64'),
+    };
+    await fair.locator('input[type=file][multiple]').setInputFiles([{ ...card, name: 'missed.png' }, card]);
+    await expect(fair.getByTestId('fair-status')).toContainText('Couldn’t save missed.png.');
+    await page.reload();
+    await expect(fair.getByTestId('fair-status')).toContainText('1 on this phone');
+    const thumb = fair.locator('button').filter({ has: page.locator('img[src^="blob:"]') });
+    await expect.poll(() => thumb.locator('img').evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    await thumb.press('Enter');
+    const preview = page.getByRole('dialog', { name: 'Card' });
+    await expect(preview.getByRole('button', { name: 'Close' })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(thumb).toBeFocused();
+    await back.click();
+    await expect(fair).toHaveCount(0);
+    await expect(page.locator('#root')).toHaveJSProperty('inert', false);
+  });
+
   test('capture document never overflows horizontally', async ({ page }) => {
     await openCompass(page);
     const dimensions = await page.evaluate(() => ({ width: document.documentElement.clientWidth, scrollWidth: document.documentElement.scrollWidth }));
@@ -21,7 +93,7 @@ test.describe('Curate responsive preservation', () => {
     await expect(newEntry).toBeVisible();
     const viewportWidth = page.viewportSize()!.width;
     const actions = [
-      screenTabs.getByRole('button', { name: 'Back', exact: true }),
+      page.locator('.curate-screen-nav').getByRole('button', { name: 'Back', exact: true }),
       screenTabs.getByRole('tab', { name: 'Source', exact: true }),
       screenTabs.getByRole('tab', { name: 'Library', exact: true }),
       screenTabs.getByRole('tab', { name: 'Orders', exact: true }),
@@ -69,6 +141,72 @@ test.describe('Curate responsive preservation', () => {
       expect(box?.height).toBeGreaterThanOrEqual(tapFloor());
       expect(box!.x).toBeGreaterThanOrEqual(0);
       expect(box!.x + box!.width).toBeLessThanOrEqual(viewportWidth);
+    }
+  });
+
+  test('Curate tabs support keyboard browsing and explicit activation', async ({ page }) => {
+    await openCompass(page);
+    const tabs = page.getByRole('tablist', { name: 'Screen' });
+    await expect(page.getByRole('heading', { name: 'Curate', level: 1 })).toBeVisible();
+    await expect(tabs.getByRole('tab')).toHaveCount(3);
+    await expect(tabs.getByRole('button').or(tabs.getByRole('link'))).toHaveCount(0);
+    await tabs.getByRole('tab', { name: 'Source' }).focus();
+    for (const [key, name] of [['ArrowLeft', 'Orders'], ['Home', 'Source'], ['End', 'Orders'], ['ArrowRight', 'Source'], ['ArrowRight', 'Library']]) {
+      await page.keyboard.press(key);
+      await expect(tabs.getByRole('tab', { name })).toBeFocused();
+      await expect(tabs.getByRole('tab', { name: 'Source', selected: true })).toBeVisible();
+    }
+    await page.keyboard.press('Enter');
+    const panel = page.getByRole('tabpanel', { name: 'Library', exact: true });
+    await expect(panel).toHaveCount(1);
+    await expect(panel).toBeVisible();
+    const selected = page.getByRole('tab', { name: 'Library', selected: true });
+    expect((await selected.getAttribute('aria-controls'))?.split(' ')).toContain(await panel.getAttribute('id'));
+    await expect(page.getByRole('heading', { name: 'No tea encounters yet' })).toBeVisible();
+    await tabs.getByRole('tab', { name: 'Library', selected: true }).press('Home');
+    await page.keyboard.press('Space');
+    await expect(page.getByRole('tabpanel', { name: 'Source', exact: true })).toBeVisible();
+    const methods = page.getByRole('tablist', { name: 'Capture method' });
+    await methods.getByRole('tab', { name: 'Tea', exact: true }).press('End');
+    await expect(methods.getByRole('tab', { name: 'Import' })).toBeFocused();
+    await expect(methods.getByRole('tab', { name: 'Tea', exact: true })).toHaveAttribute('aria-selected', 'true');
+    await page.keyboard.press('Home');
+    await expect(methods.getByRole('tab', { name: 'Tea', exact: true })).toBeFocused();
+  });
+
+  test('grams can be adjusted by keyboard or separate non-overlapping presets', async ({ page }) => {
+    if (test.info().project.use.hasTouch) await page.setViewportSize({ width: 320, height: 700 });
+    await openCompass(page);
+    const slider = page.getByRole('slider', { name: 'Grams' });
+    await expect(slider.locator('button')).toHaveCount(0);
+    const grams = page.getByRole('spinbutton', { name: 'Grams', exact: true });
+    for (const [key, value] of [['End', '1000'], ['ArrowLeft', '995'], ['Home', '50'], ['ArrowRight', '55']]) {
+      await slider.press(key);
+      await expect(slider).toHaveAttribute('aria-valuenow', value);
+      await expect(grams).toHaveValue(value);
+    }
+    const marks = page.getByRole('button', { name: /^\d+ grams$/ });
+    await expect(marks).toHaveCount(7);
+    await slider.click({ trial: true });
+    const boxes = await slider.or(marks).evaluateAll(elements => elements.map(element => {
+      const { x, y, width, height } = element.getBoundingClientRect();
+      return { x, y, width, height };
+    }));
+    for (const [i, box] of boxes.entries()) {
+      expect(box.width).toBeGreaterThanOrEqual(tapFloor());
+      expect(box.height).toBeGreaterThanOrEqual(tapFloor());
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+      for (const previous of boxes.slice(0, i)) {
+        expect(box.x >= previous.x + previous.width || box.y >= previous.y + previous.height).toBe(true);
+      }
+    }
+    for (const mark of await marks.all()) {
+      const value = (await mark.getAttribute('aria-label'))!.split(' ')[0];
+      if (test.info().project.use.hasTouch) await mark.tap();
+      else await mark.click();
+      await expect(grams).toHaveValue(value);
+      await expect(mark).toHaveAttribute('aria-pressed', 'true');
     }
   });
 

@@ -123,7 +123,8 @@ export function YourWordsView() {
     tabs={TABS.filter(({ id }) => id !== 'practical' || anyPractical || tab.id === id).map(({ id, label }) => ({ id, label }))} />;
 
   return <div className="your-words h-full" data-open={teaParam ? true : undefined}>
-    <aside className="your-words__teas" aria-label="Teas with your words">
+    {!tea && <h1 className="sr-only">Your words</h1>}
+    <section className="your-words__teas" aria-label="Teas with your words">
       <div className="your-words__find">
         <button type="button" className="your-words__back tap-target" aria-label="Back" onClick={leave}><ChevronLeft size={20} aria-hidden="true" /></button>
         <input type="search" className="input-field" aria-label="Search your words" placeholder="Search your words" value={search} onChange={event => setSearch(event.target.value, { refine: true })} />{/* history: refine */}
@@ -138,9 +139,9 @@ export function YourWordsView() {
       </li>)}</ul>
       {!listed.length && <p className="your-words__none">{read.isError ? 'Your words did not load.' : !teas ? 'Loading your words…' : search ? 'No words match.' : tab.empty}
         {read.isError && <button type="button" className="tap-target" onClick={() => void read.refetch()}>Try again</button>}</p>}
-    </aside>
+    </section>
 
-    <main className="your-words__read" ref={reading}>
+    <div className="your-words__read" ref={reading}>
       <div className="your-words__tabs">
         <button type="button" className="your-words__back your-words__back--tea tap-target" aria-label="Back to your teas" onClick={backToList}><ChevronLeft size={20} aria-hidden="true" /></button>
         {tabs}
@@ -161,7 +162,7 @@ export function YourWordsView() {
           <HighlightText text={piece.text} marks={piece.marks} onMarks={(marks, removed) => highlight(piece, marks, removed)} className="your-words__text" />
         </section>)}
       </article>}
-    </main>
+    </div>
 
     <div className="your-words__ask"><AskWords key={tea?.id ? 'desk' : 'none'} tea={tea} onOpen={openLine} /></div>
     <button type="button" className="your-words__askbar" onClick={() => setAsking('1')}>Ask your words</button>

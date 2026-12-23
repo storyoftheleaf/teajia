@@ -266,24 +266,40 @@ function tastingsRead(db: D1Database, filter: Filter): TableRead<TeaTableTasting
   })) };
 }
 
-type RecapRow = SessionCardRow & { id: string; at: string };
+type RecapRow = SessionCardRow & { id: string; at: string; timezone: string | null };
+
+/** The printed day belongs to the sit. Keep the zone and venue out of the public card. */
+function recapDay(value: string, zone: string | null): string {
+  // A day or an unzoned wall time already names the day on the host's clock.
+  if (!/(?:Z|[+-]\d{2}:?\d{2})$/i.test(value)) return value.slice(0, 10);
+  const instant = new Date(value);
+  if (!Number.isFinite(instant.getTime())) return '';
+  try {
+    return new Intl.DateTimeFormat('en-CA', {
+      timeZone: zone?.trim() || 'UTC', year: 'numeric', month: '2-digit', day: '2-digit',
+    }).format(instant);
+  } catch {
+    return instant.toISOString().slice(0, 10);
+  }
+}
 
 function recapsRead(db: D1Database, filter: Filter): TableRead<TeaTableRecap> {
   const binds: unknown[] = [];
   const conditions = where('recap', 'e.tea_table_at', 'e.id', filter, binds);
   const statement = db.prepare(
-    `SELECT e.id, e.tea_table_at AS at, ${formalSessionCardColumns}, a.name AS host
+    `SELECT e.id, e.tea_table_at AS at, e.timezone, ${formalSessionCardColumns}, a.name AS host
        FROM events e JOIN accounts a ON a.id = e.account_id
       WHERE ${RECAP_ON_TABLE}${conditions}
       ORDER BY datetime(e.tea_table_at) DESC, e.id DESC LIMIT ?`,
   ).bind(...binds, filter.limit);
-  return { statement, pieces: rows => (sessionCards(rows as RecapRow[], false) as Array<ReturnType<typeof sessionCards>[number] & { id: string; at: string }>).map(card => ({
+  return { statement, pieces: rows => (sessionCards(rows as RecapRow[], false) as Array<ReturnType<typeof sessionCards>[number] & Pick<RecapRow, 'id' | 'at' | 'timezone'>>).map(card => ({
     kind: 'recap' as const,
     id: card.id,
     at: card.at,
     slug: card.slug,
     title: card.title,
     session_date: card.event_date,
+    session_day: recapDay(card.event_date, card.timezone),
     host: card.host ?? null,
     writing: card.writing,
     teas: card.teas.map(tea => tea.name),

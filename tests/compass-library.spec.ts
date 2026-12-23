@@ -351,19 +351,48 @@ test.describe('Curate Library decisions and retrieval', () => {
       [{ sampleState: 'requested' }, 'Cloud Peak'], [{ sampleState: 'tasted' }, 'Held Sample'], [{ photos: 'with' }, 'Cloud Peak'],
       [{ missing: 'price' }, 'Old Kiln Cup'],
     ];
+    // A closing drawer can already be offscreen while it still hides the page
+    // from the accessibility tree. Finish closing it before reading the next chip.
+    const view = page.getByRole('dialog', { name: 'View', exact: true, includeHidden: true });
+    const transferred = page.getByRole('button', { name: 'Stop showing transferred teas' });
+    const rejected = page.getByRole('button', { name: 'Stop showing rejected teas' });
     for (const [filters, expected] of cases) {
       await page.evaluate(async (next) => {
         // @ts-expect-error Vite source import.
         const { useTeaCompassStore } = await import('/src/lib/teaCompassStore.ts');
         useTeaCompassStore.getState().setLibraryFilters(next);
       }, filters);
-      await showTransferred(page, expected === 'Held Sample' || expected === 'Old Kiln Cup');
+      const isTransferred = expected === 'Held Sample' || expected === 'Old Kiln Cup';
+      await showTransferred(page, isTransferred);
+      await expect(view).toHaveCount(0);
+      await expect(transferred).toHaveCount(isTransferred ? 1 : 0);
       // The cup was passed on, so it lives in the Rejected view as well as Transferred.
-      await showRejected(page, expected === 'Old Kiln Cup');
+      const isRejected = expected === 'Old Kiln Cup';
+      await showRejected(page, isRejected);
+      await expect(view).toHaveCount(0);
+      await expect(rejected).toHaveCount(isRejected ? 1 : 0);
       await expect(page.getByText(expected, { exact: true }).filter({ visible: true })).toBeVisible();
       const excluded = expected === 'Old Kiln Cup' ? 'Cloud Peak' : 'Old Kiln Cup';
       await expect(page.getByText(excluded, { exact: true }).filter({ visible: true })).toHaveCount(0);
     }
+  });
+
+  test('clearing Transferred keeps the rejected view and its price filter', async ({ page }) => {
+    await showTransferred(page, true);
+    await showRejected(page, true);
+    await openLibraryFilters(page);
+    await page.getByLabel('Missing information', { exact: true }).selectOption('price');
+    await page.getByRole('button', { name: 'Apply filters' }).click();
+    const cup = page.getByText('Old Kiln Cup', { exact: true }).filter({ visible: true });
+    await expect(cup).toBeVisible();
+    const transferred = page.getByRole('button', { name: 'Stop showing transferred teas' });
+    await transferred.click();
+    await expect(transferred).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Remove Missing information: Price' })).toBeVisible();
+    await expect(cup).toBeVisible();
+    await page.getByRole('button', { name: 'Stop showing rejected teas' }).click();
+    await expect(cup).toHaveCount(0);
+    await expect(page.getByText('Held Sample', { exact: true }).filter({ visible: true })).toBeVisible();
   });
 
   test('never treats an incoming sample as possessed or received', async ({ page }) => {
@@ -421,6 +450,47 @@ test.describe('Curate Library decisions and retrieval', () => {
     await expect(page.getByText('River Stone', { exact: true }).filter({ visible: true })).toBeVisible();
     await expect(page.getByText('Cloud Peak', { exact: true }).filter({ visible: true })).toBeVisible();
     await expect(page.getByText('Old Kiln Cup', { exact: true }).filter({ visible: true })).toHaveCount(0);
+  });
+
+  test('Waiting and Search are separate targets on a narrow Library screen', async ({ page }) => {
+    const controls = page.getByTestId('library-controls').filter({ visible: true });
+    const waiting = controls.getByRole('button', { name: /^Waiting/ });
+    const search = controls.getByRole('button', { name: 'Search Library', exact: true });
+    await expect(controls.getByTestId('library-waiting-dot')).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [320, 360, 375, 390, 430]) {
+      await page.setViewportSize({ width, height: 740 });
+      // The desktop rail retracts during a resize. Wait for the moving tab to
+      // stabilise, then measure both targets in the same animation frame.
+      await waiting.click({ trial: true });
+      await expect(search).toBeVisible();
+      const checkTargets = async (enlarged = false) => {
+        const [lastTab, icon] = await waiting.or(search).evaluateAll(buttons =>
+          buttons.map(button => {
+            const { top, right, left, height } = button.getBoundingClientRect();
+            return { top, right, left, height };
+          }),
+        );
+        if (enlarged && icon.top > lastTab.top) {
+          expect(lastTab.top + lastTab.height, 'Search has a clear row at ' + width).toBeLessThanOrEqual(icon.top);
+        } else {
+          expect(lastTab.top, 'One row at ' + width).toBeCloseTo(icon.top);
+          expect(lastTab.right, 'Waiting finishes before Search at ' + width).toBeLessThanOrEqual(icon.left);
+        }
+        expect(Math.min(lastTab.height, icon.height)).toBeGreaterThanOrEqual(tapFloor());
+      };
+      await checkTargets();
+      // Wider lettering can use an extra line, but never cover an action.
+      const wider = await page.addStyleTag({ content: '.library-segment { letter-spacing: 0.12em !important }' });
+      await checkTargets(true);
+      await wider.evaluate(style => style.remove());
+      await waiting.click();
+      await expect(waiting).toHaveAttribute('aria-pressed', 'true');
+      await search.click();
+      await expect(controls.getByRole('textbox', { name: 'Search Library' })).toBeFocused();
+      await controls.getByRole('button', { name: 'Close search' }).click();
+      await controls.getByRole('button', { name: /^All/ }).click();
+    }
   });
 
   test('keeps dimensional filters, sorting, and List/Photos as separate controls', async ({ page }) => {

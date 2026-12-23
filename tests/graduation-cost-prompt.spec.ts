@@ -13,35 +13,30 @@ import { test, expect, type Page } from './fixtures';
  * Not part of `npm run test:mobile`: it needs a local API and a signed-in
  * admin. Run it against a sandbox you started yourself:
  *
- *   PLAYWRIGHT_BASE_URL=http://localhost:7791 npx playwright test tests/graduation-cost-prompt.spec.ts --project=Desktop
+ *   PLAYWRIGHT_BASE_URL=http://127.0.0.1:7777 npx playwright test tests/graduation-cost-prompt.spec.ts --project=Desktop
  */
 
-const TOKEN_PAYLOAD = {
-  sub: 'sandbox-operator',
-  email: 'sandbox@localhost',
-  name: 'Sandbox Operator',
-  role: 'owner',
-  platform_role: 'platform_owner',
-  memberships: [{
-    account_id: 'acc_teajia_bali', account_name: 'Teajia Bali', account_slug: 'bali',
-    role: 'owner', bundles: ['stock', 'sell', 'publish', 'curate'],
-  }],
-  active_account_id: 'acc_teajia_bali',
-  session_version: 0,
-};
+const api = process.env.TEAJIA_SANDBOX_API ?? 'http://127.0.0.1:8787';
 
 async function signIn(page: Page) {
-  await page.addInitScript((payload) => {
-    const b64 = (o: unknown) => btoa(JSON.stringify(o)).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_');
-    const now = Math.floor(Date.now() / 1000);
-    const token = [
-      b64({ alg: 'HS256', typ: 'JWT' }),
-      b64({ ...(payload as Record<string, unknown>), iat: now, exp: now + 86400 }),
-      'local-sandbox-only',
-    ].join('.');
-    localStorage.setItem('teajia_token', token);
-    localStorage.setItem('teajia_active_account', 'acc_teajia_bali');
-  }, TOKEN_PAYLOAD);
+  const origins = [new URL(sandbox!), new URL(api)];
+  for (const url of origins) expect(['localhost', '127.0.0.1']).toContain(url.hostname);
+  await page.route('**/*', route => {
+    const url = new URL(route.request().url());
+    if (!origins.some(local => local.origin === url.origin)) return route.abort();
+    // Keep all shop reads and writes on the same local Worker that issued the session.
+    if (url.pathname.startsWith('/api/')) return route.continue({ url: api + url.pathname + url.search });
+    return route.continue();
+  });
+  const response = await page.request.post(api + '/api/auth/login', {
+    data: { identifier: 'sandbox', password: 'sandbox' }, maxRedirects: 0,
+  });
+  expect(response.status()).toBe(200);
+  const { token, active_account_id } = await response.json();
+  await page.addInitScript(({ jwt, account }) => {
+    localStorage.setItem('teajia_token', jwt);
+    localStorage.setItem('teajia_active_account', account);
+  }, { jwt: token, account: active_account_id });
 }
 
 /* Skipped unless you point it at a sandbox you started. The managed dev server
@@ -50,9 +45,10 @@ async function signIn(page: Page) {
    fail for the environment rather than for the behaviour. A test that goes red
    for the wrong reason gets ignored, and then so do the others. */
 const sandbox = process.env.PLAYWRIGHT_BASE_URL;
+test.use({ serviceWorkers: 'block', contextOptions: { reducedMotion: 'reduce' } });
 test.skip(!sandbox, 'needs a local sandbox: set PLAYWRIGHT_BASE_URL');
 
-test('a sample cannot reach the shelf without saying what it cost', async ({ page }) => {
+test('a sample cannot reach the shelf without saying what it cost', async ({ page }, info) => {
   await signIn(page);
   page.on('dialog', dialog => dialog.accept());
 
@@ -80,13 +76,13 @@ test('a sample cannot reach the shelf without saying what it cost', async ({ pag
   await page.getByTitle('Graduate to inventory').first().click();
 
   // The prompt: a question, a currency, a price, and what a zero means.
-  const prompt = page.getByText('What did this cost?');
+  const prompt = page.getByRole('dialog', { name: 'What did this cost?', exact: true });
   await expect(prompt).toBeVisible();
   await expect(page.getByText('Enter 0 if it was a gift.')).toBeVisible();
-  await expect(page.getByLabel('Price paid')).toBeVisible();
+  await expect(prompt.getByLabel('Price paid')).toBeVisible();
 
   // Yuan by default, because nobody chose a currency on this entry.
-  await expect(page.getByLabel('Currency').last()).toHaveValue('Yuan');
+  await expect(prompt.getByLabel('Currency')).toHaveValue('Yuan');
 
   /* Let the sheet finish arriving before the picture is taken, and prove it is
      ON TOP rather than merely present: an element behind another one passes
@@ -101,14 +97,15 @@ test('a sample cannot reach the shelf without saying what it cost', async ({ pag
   });
   expect(onTop, 'something is drawn over the prompt').toBe(true);
 
-  await page.screenshot({ path: 'test-results/graduation-cost-prompt/asks.png', fullPage: false });
+  await page.screenshot({ path: info.outputPath('asks.png'), fullPage: false });
 
   // Empty is not an answer, and saying so is the point.
-  await page.getByRole('button', { name: 'Add to inventory' }).click();
+  await prompt.getByRole('button', { name: 'Add to inventory' }).click();
   await expect(page.getByText('Leaving it empty is not an answer.')).toBeVisible();
-  await page.screenshot({ path: 'test-results/graduation-cost-prompt/empty-refused.png', fullPage: false });
+  await page.screenshot({ path: info.outputPath('empty-refused.png'), fullPage: false });
 
   // A gift is a real tea.
-  await page.getByLabel('Price paid').fill('0');
-  await page.screenshot({ path: 'test-results/graduation-cost-prompt/zero-is-an-answer.png', fullPage: false });
+  await prompt.getByLabel('Price paid').fill('0');
+  await expect(prompt.getByLabel('Price paid')).toHaveValue('0');
+  await page.screenshot({ path: info.outputPath('zero-is-an-answer.png'), fullPage: false });
 });

@@ -265,6 +265,24 @@ test('loads stored product photos in the gallery and enlarged viewer', async ({ 
   }
 });
 
+test('a missing saved rate leaves every amount labelled in the actual quote currency', async ({ page }) => {
+  await mockPublicShop(page);
+  await page.addInitScript(() => {
+    localStorage.setItem('teajia-storage', JSON.stringify({ version: 6, state: { currency: 'IDR', hasCurrencyPreference: true } }));
+  });
+  await page.setViewportSize({ width: 320, height: 690 });
+  await page.goto('/shop');
+  await expect(page.getByRole('button', { name: /^Prices in USD/ })).toBeVisible();
+  await page.getByRole('button', { name: 'View Moonlight White' }).click();
+  await expect(page.locator('.alcove-dock-add-total')).toContainText('$10');
+  await page.getByRole('button', { name: /Change amount, currently/ }).click();
+  const picker = page.getByRole('combobox', { name: 'Currency for every price on this page' });
+  await expect(picker).toHaveValue('USD');
+  await expect(picker.locator('..').locator('span').first()).toHaveText('USD');
+  await expect(picker.locator('option[value="IDR"]')).toHaveCount(0);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('teajia-storage')!).state.currency)).toBe('IDR');
+});
+
 test('shows the product price with lining figures in IDR', async ({ page }) => {
   const updatedAt = new Date().toISOString();
   await mockPublicShop(page, PRODUCTS, [
@@ -401,6 +419,24 @@ test.describe('refined public shop', () => {
     // $10.
     await expect(selectionTotal).toContainText('$10');
     expect(await amount.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+    // The outer field can fit while its price unit is silently ellipsized.
+    const barSize = page.viewportSize()!;
+    await page.setViewportSize({ width: 320, height: 640 });
+    if (await page.evaluate(() => matchMedia('(pointer: coarse)').matches)) {
+      for (const choice of [amount, purchase.getByRole('button', { name: 'Add to order', exact: true })]) {
+        await expect.poll(() => choice.evaluate(el => el.getBoundingClientRect().height)).toBeGreaterThanOrEqual(44);
+      }
+    }
+    const rate = amount.locator('.alcove-dock-rate');
+    await expect(rate).toContainText('per gram');
+    await page.evaluate(() => document.fonts.ready);
+    expect(await rate.evaluate(el => {
+      const box = el.getBoundingClientRect();
+      const field = el.closest('button')!.getBoundingClientRect();
+      return el.scrollWidth <= el.clientWidth + 1 && box.top >= field.top && box.bottom <= field.bottom;
+    })).toBe(true);
+    await expect(page.locator('.alcove-dock-add-total')).toBeInViewport({ ratio: 1 });
+    await page.setViewportSize(barSize);
 
     // Choosing an amount chooses it; Add commits it. Both controls are in the
     // bar at every width. Nothing is in the order yet, so there is nothing to
@@ -464,7 +500,7 @@ test.describe('refined public shop', () => {
     const row = page.getByRole('button', { name: 'View Moonlight White' });
     // Each row leads its price with the currency's short symbol, touching,
     // not the code: "$10", not "USD 10" or "10 $".
-    const gridPrice = (await row.getByTestId('grid-price').textContent())?.trim();
+    const gridPrice = (await page.locator('[data-tea-ledger-row]').filter({ has: row }).getByTestId('grid-price').textContent())?.trim();
     expect(gridPrice).toBe('$10');
 
     await row.click();

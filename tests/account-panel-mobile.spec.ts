@@ -622,8 +622,9 @@ test.describe('Tea Master profile routes — mobile', () => {
     }));
 
     await goto(page, '/people/mei-lin/favorites');
-    await expect(page.getByRole('heading', { name: 'Favorite teas' })).toBeVisible();
-    await expect(page.getByRole('heading', { name: 'Old Grove Dancong' })).toBeVisible();
+    await expect(page.getByRole('main')).toHaveCount(1);
+    await expect(page.getByRole('heading', { level: 1, name: 'Favorite teas' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Old Grove Dancong' })).toBeVisible();
     await expect(page.getByRole('link', { name: /Old Grove Dancong/ })).toHaveCount(0);
     await shot(page, 'profile_public_favorites');
     await assertPageHealthy(page, 'Public Tea Master favorites', []);
@@ -670,6 +671,39 @@ test.describe('Tea Master profile routes — mobile', () => {
 });
 
 test.describe('Member sample continuation', () => {
+  test('a guest can visit samples and order history without calling a shop-only endpoint', async ({ page }) => {
+    const guest = makeFakeJWT({
+      sub: 'guest', name: 'Guest', role: 'user', exp: Math.floor(Date.now() / 1000) + 3600,
+      active_account_id: null, memberships: [],
+    });
+    await page.addInitScript(token => localStorage.setItem('teajia_token', token), guest);
+    let reads = 0;
+    await page.route('**/api/me/samples', route => {
+      reads++;
+      return route.fulfill({ status: 403, json: { error: 'No shop' } });
+    });
+    await page.route('**/api/me/orders', route => route.fulfill({ json: { orders: [] } }));
+    await goto(page, '/account/samples');
+    await expect(page.getByTestId('samples-onward')).toContainText('active shop');
+    await goto(page, '/account/orders');
+    await expect(page.getByRole('heading', { name: 'Order history' })).toBeVisible();
+    await expect(page.getByTestId('sample-history')).toHaveCount(0);
+    expect(reads).toBe(0);
+  });
+
+  test('a failed sample read is retryable without leaving the page', async ({ page }) => {
+    await injectAuth(page);
+    let reads = 0;
+    await page.route('**/api/me/samples', route => ++reads === 1
+      ? route.fulfill({ status: 503, json: { error: 'Unavailable' } })
+      : route.fulfill({ json: { samples: [] } }));
+    await goto(page, '/account/samples');
+    const history = page.getByTestId('sample-history');
+    await history.getByRole('button', { name: 'Try again' }).click();
+    await expect(history.getByTestId('samples-onward')).toBeVisible();
+    expect(reads).toBe(2);
+  });
+
   test('links lifecycle rows to detail and the tasting journal flow', async ({ page }) => {
     await injectAuth(page);
     await page.route('**/api/me/samples', route => route.fulfill({

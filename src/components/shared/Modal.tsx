@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useLayoutEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Icons } from '../Icons';
 import { useScrollLock } from '../../hooks/useScrollLock';
@@ -74,13 +74,15 @@ export const Modal: React.FC<ModalProps> = ({
   const titleId = React.useMemo(() => `modal-title-${++modalTitleSeq}`, []);
   const [me] = React.useState(() => Symbol('dialog'));
 
-  useEffect(() => {
+  // Arm Escape before the first visible frame, even when the panel opened
+  // through a route change and React defers passive effects.
+  useLayoutEffect(() => {
     if (!isOpen) return;
     openDialogs.push(me);
     return () => { openDialogs.splice(openDialogs.indexOf(me), 1); };
   }, [isOpen, me]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && openDialogs[openDialogs.length - 1] === me) onClose();

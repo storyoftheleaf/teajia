@@ -7,7 +7,7 @@
  * of the record rather than a gap in it. The framing sits under the list, not
  * above it, so the list itself is what the first screen carries.
  */
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { NAMED_TEAS, NAMING_TRADITIONS, namedTeasInTradition, type NamedTea } from '../../wisdom';
 import {
@@ -26,6 +26,7 @@ import {
   RunningHead,
   SPACE,
   SearchEverywhere,
+  useWisdomFilters,
   ViewSwitch,
   WisdomSubNav,
   WisdomToolbar,
@@ -111,8 +112,7 @@ const NamedTeaRows: React.FC<{ rows: NamedTea[] }> = ({ rows }) => (
 );
 
 const NamedTeaIndexPage: React.FC = () => {
-  const [view, setView] = useState<View>('tradition');
-  const [query, setQuery] = useState('');
+  const { view, setView, query, setQuery } = useWisdomFilters(VIEWS);
   const publicState = usePublicWisdomEntries('named_tea', NAMED_TEAS);
   const visible = useMemo(() => publicState.entries.filter(tea => matches(tea, query)), [publicState.entries, query]);
   const visibleIds = useMemo(() => new Set(visible.map(tea => tea.id)), [visible]);

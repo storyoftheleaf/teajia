@@ -70,7 +70,7 @@ export function writePhoneGroupBy(by: PhoneGroupBy): void {
  *  the phone's top is two short lines, not four. */
 export const PhoneGroupSwitch: React.FC<{ value: PhoneGroupBy; onChange: (by: PhoneGroupBy) => void }> = ({ value, onChange }) => (
   // Three words, a fine underline under the chosen one; each a full tap area.
-  <div role="group" aria-label="Group teas by" className="flex shrink-0 items-center gap-1">
+  <div role="group" aria-label="Group teas by" className="flex shrink-0 items-center sm:gap-1">
     {/* None stays in the Adjust sheet: four choices do not fit beside the view name at 375px. */}
     {(['vendor', 'type', 'stage'] as PhoneGroupBy[]).map(by => (
       <button
@@ -78,9 +78,9 @@ export const PhoneGroupSwitch: React.FC<{ value: PhoneGroupBy; onChange: (by: Ph
         type="button"
         aria-pressed={value === by}
         onClick={() => onChange(by)}
-        className="flex h-11 -my-2 items-center px-1.5"
+        className="flex h-11 min-w-11 -my-2 items-center justify-center sm:px-1.5"
       >
-        <span className={`relative text-ui-13 ${value === by ? 'text-tea-text after:absolute after:inset-x-0 after:-bottom-1.5 after:h-px after:bg-tea-gold' : 'text-tea-text-dim'}`}>{PHONE_GROUP_LABELS[by]}</span>
+        <span className={`relative text-ui-13 max-sm:!px-1 ${value === by ? 'text-tea-text after:absolute after:inset-x-0 after:-bottom-1.5 after:h-px after:bg-tea-gold' : 'text-tea-text-dim'}`}>{PHONE_GROUP_LABELS[by]}</span>
       </button>
     ))}
   </div>
@@ -272,29 +272,30 @@ export const PhoneStockList: React.FC<PhoneStockListProps> = ({
         </Button>)}
       </nav>}
       <div className="stock-phone-room">
-      {!cards && <div role="row" className={`sticky top-0 z-sticky flex items-center bg-tea-bg ${onPhoto && !selectMode ? "pl-14" : "pl-4"} pr-3 border-b border-tea-border`}>
-        <div className={`${COLS} flex-1 relative`}>
+      {!cards && <div role="group" aria-label="Sort stock" data-stock-sort
+        className={`sticky top-0 z-sticky flex items-center bg-tea-bg ${onPhoto && !selectMode && (!rooms || railClosed) ? 'pl-14' : 'pl-4'} pr-3 border-b border-tea-border`}>
+        <div className={`${samples ? COLS : 'flex items-center gap-1'} min-w-0 flex-1`}>
           {heads.map(([key, label, align]) => {
             const on = sortKey === key;
             return (
-              <button
-                key={key}
-                type="button"
-                role="columnheader"
-                aria-sort={on ? (sortDir === 'asc' ? 'ascending' : 'descending') : 'none'}
-                onClick={() => onSort?.(key)}
-                className={`h-10 whitespace-nowrap ${align === 'text-right' ? `${NUM} ` : 'text-left '}text-ui-10 uppercase tracking-[0.06em] ${on ? 'text-tea-gold' : 'text-tea-text-dim'}`}
-              >
-                {label}{on ? (sortDir === 'asc' ? ' ↑' : ' ↓') : ''}
-              </button>
+              <React.Fragment key={key}>
+                <button
+                  type="button"
+                  aria-pressed={on}
+                  aria-label={`Sort by ${label}${on ? (sortDir === 'asc' ? ', ascending' : ', descending') : ''}`}
+                  onClick={() => onSort?.(key)}
+                  className={`tap-target whitespace-nowrap ${align === 'text-right' ? 'justify-end' : 'flex-1 justify-start'} text-ui-10 uppercase ${on ? 'text-tea-gold' : 'text-tea-text-dim'}`}
+                >
+                  {label}{on ? (sortDir === 'asc' ? ' ↑' : ' ↓') : ''}
+                </button>
+                {key === 'productName' && !samples && <button
+                  type="button"
+                  onClick={() => { if (selectMode) { setEditMode(false); selectedIds.forEach(id => onToggleSelect(id)); } else { setEditMode(true); setFocusedId(null); } }}
+                  className="tap-target shrink-0 text-ui-12 text-tea-gold"
+                >{selectMode ? 'Done' : 'Select'}</button>}
+              </React.Fragment>
             );
           })}
-          {!samples && <button
-            type="button"
-            onClick={() => { if (selectMode) { setEditMode(false); selectedIds.forEach(id => onToggleSelect(id)); } else { setEditMode(true); setFocusedId(null); } }}
-            className="absolute left-[4.5rem] top-0 h-10 flex items-center text-ui-12 text-tea-gold before:absolute before:-inset-x-3 before:inset-y-0"
-            style={{ position: 'absolute' }}
-          >{selectMode ? 'Done' : 'Select'}</button>}
         </div>
       </div>}
 

@@ -424,7 +424,7 @@ export function mountLogisticsMap(el,data,opts){
  const wslug=n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40)||'way';
  function contactHTML(c){const s=String(c).trim();if(/^https?:\/\//i.test(s))return'<a href="'+esc(s)+'" target="_blank" rel="noopener noreferrer">'+esc(s.replace(/^https?:\/\/(www\.)?/i,'').split('/')[0])+'</a>';if(/^[^@\s]+@[^@\s]+$/.test(s))return'<a href="mailto:'+esc(s)+'">'+esc(s)+'</a>';return esc(s)}
  function passHTML(){const l=Ln(ui.lane);if(!l)return'';const ans=laneAns(l),ws=l.ways||[];
-  return'<aside class="lm-pass" data-lm="pass"><h3>'+esc(l.from)+' → '+esc(l.to)+'</h3><p class="lm-sub">'+STATUS[l.status]+' · '+what(l).replace(/<\/?b>/g,'')+'</p>'+
+  return'<section class="lm-pass" data-lm="pass"><h3>'+esc(l.from)+' → '+esc(l.to)+'</h3><p class="lm-sub">'+STATUS[l.status]+' · '+what(l).replace(/<\/?b>/g,'')+'</p>'+
   '<div class="lm-brd">'+[['Carried by',l.carrier],['Days',l.days],['Cost',l.cost]].concat(l.minOrder?[['Smallest order',l.minOrder]]:[]).map(x=>'<div><i class="lm-caps">'+x[0]+'</i><span>'+v(x[1])+'</span></div>').join('')+'</div>'+
   '<div class="lm-leg"><h4 class="lm-caps">Leaves '+esc(l.from)+' · '+(ws.length?ws.length+(ws.length===1?' way':' ways'):'no way recorded yet')+'</h4>'+
    (ws.length?'<div class="lm-tt"><div class="lm-tt-h"><span>Way</span><span>Cost</span><span>Days</span><span>Minimum</span></div>'+ws.map(w=>{const wk='way:'+l.id+':'+wslug(w.name)+':story',st=F.v[wk];return'<div class="lm-tt-r" style="--c:var(--lm-'+(WAYCOL[w.kind]||'none')+')"><span>'+esc(w.name)+'<small>'+(WAYWORD[w.kind]||'')+'</small></span><span data-l="Cost">'+v(w.cost)+'</span><span data-l="Days">'+v(w.days)+'</span><span data-l="Minimum">'+v(w.min)+'</span>'+(w.challenge?'<p>'+esc(w.challenge)+'</p>':'')+((w.contact||w.checked)?'<p>'+(w.contact?contactHTML(w.contact):'')+(w.contact&&w.checked?' · ':'')+(w.checked?'Checked '+esc(w.checked):'')+'</p>':'')+'<p><button class="lm-link'+(st?' lm-ok':'')+'" data-fillkey="'+esc(wk)+'" data-wayname="'+esc(w.name)+'">'+(st?'Used · '+esc(st):'Used it? Say how it went')+'</button></p></div>'}).join('')+'</div>':'')+
@@ -432,7 +432,7 @@ export function mountLogisticsMap(el,data,opts){
   '<div class="lm-leg"><h4 class="lm-caps">At the border</h4><dl class="lm-bd"><dt class="lm-caps">Duty</dt><dd>'+v(l.duty)+'</dd><dt class="lm-caps">Papers</dt><dd>'+v(l.paperwork)+'</dd><dt class="lm-caps">All in</dt><dd>'+v(l.allIn)+'</dd></dl></div>'+
   '<div class="lm-leg lm-end"><h4 class="lm-caps">Arrives '+esc(l.to)+(l.days?' · '+esc(l.days):'')+'</h4>'+(l.note?'<div class="lm-note" data-note></div>':'')+'</div>'+
   (l.next?'<button class="lm-ask" data-fillkey="lane:'+l.id+':answer"><span class="lm-caps">'+(ans?'What you found out':'Next to find out')+'</span><span class="lm-ask-q'+(ans?' lm-ok':'')+'">'+esc(ans||l.next)+'</span></button>':'')+
-  '</aside>'}
+  '</section>'}
  const tabsHTML=()=>'<div class="lm-views lm-tabs" role="group" aria-label="How to show routes"><button data-grid="0" aria-pressed="'+!ui.grid+'">Routes</button><button data-grid="1" aria-pressed="'+ui.grid+'">Grid</button></div>';
  const lead=l=>{const ws=l.ways||[];return ws.find(w=>w.cost)||ws[0]||null};
  const usedOn=l=>(l.ways||[]).some(w=>F.v['way:'+l.id+':'+wslug(w.name)+':story']);

@@ -53,7 +53,8 @@ const width = (page: Page) => String(page.viewportSize()?.width ?? 0);
 
 async function snapshot(page: Page) {
   return page.evaluate(() => {
-    const text = (document.querySelector('main') ?? document.body).innerText.replace(/\s+/g, ' ').trim();
+    // At the one-second sample the navigation may have committed before a body exists.
+    const text = ((document.querySelector('main') ?? document.body)?.innerText ?? '').replace(/\s+/g, ' ').trim();
     const buttons = [...document.querySelectorAll('main button, main a, [role=alert] button')]
       .map(e => (e as HTMLElement).innerText.trim()).filter(Boolean).slice(0, 12);
     return { text: text.slice(0, 400), textLength: text.length, buttons, url: location.pathname + location.search };

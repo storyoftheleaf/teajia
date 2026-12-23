@@ -15,7 +15,8 @@
  * re-exports the lot, so a page still imports from one place.
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
+import { filterPublicWisdomEntries, type PublicWisdomNodeState } from './publicIndexVisibility';
 import { WisdomPlate } from './WisdomPlate';
 import { Helmet } from 'react-helmet-async';
 import { ChevronDown, Search } from 'lucide-react';
@@ -196,7 +197,7 @@ export const HoldingAuthorship: React.FC<{ noun: string; className?: string }> =
  * other label, and the address sits on the value axis with everything else.
  */
 export const Invitation: React.FC<{ subject?: string }> = ({ subject }) => (
-  <aside className={`${SPACE.section} pt-6 ${RULE_FULL} ${AXIS}`}>
+  <div role="note" className={`${SPACE.section} pt-6 ${RULE_FULL} ${AXIS}`}>
     <p className={`${LABEL} mb-1 sm:mb-0`}>Corrections</p>
     <p className={`${FACT_CLASS} text-tea-text ${MEASURE}`}>
       If you notice any inaccuracies, please{' '}
@@ -205,7 +206,7 @@ export const Invitation: React.FC<{ subject?: string }> = ({ subject }) => (
       </a>
       . It helps us improve the reference for everyone.
     </p>
-  </aside>
+  </div>
 );
 
 // ─── The toolbar ─────────────────────────────────────────────────────────────
@@ -264,7 +265,7 @@ export const everywhereTo = (query: string): string =>
   query.trim() ? `/wisdom?q=${encodeURIComponent(query.trim())}` : '/wisdom';
 
 export const SearchEverywhere: React.FC<{ query: string; className?: string }> = ({ query, className = '' }) => (
-  <p className={`${FOOTNOTE} ${className}`}>
+  <p className={`${FOOTNOTE} break-words ${className}`}>
     {query.trim() ? (
       <>
         Wrong section?{' '}
@@ -284,6 +285,36 @@ export const SearchEverywhere: React.FC<{ query: string; className?: string }> =
     )}
   </p>
 );
+
+// Search and sort refine the current page. A reader returning from a detail
+// page should find the original result set, without a step per keystroke.
+export function useWisdomQuery() {
+  const [params, setParams] = useSearchParams();
+  const refine = (key: 'q' | 'view', value: string) => {
+    // BrowserRouter writes the address before its transition renders. Typing
+    // immediately after sorting must retain the choice already in the URL.
+    const next = new URLSearchParams(window.location.search);
+    if (value) next.set(key, value);
+    else next.delete(key);
+    setParams(next, { replace: true }); // history: refine
+  };
+  return {
+    query: params.get('q') ?? '',
+    setQuery: (text: string) => refine('q', text),
+    sort: params.get('view'),
+    setSort: (view: string) => refine('view', view),
+  };
+}
+
+export function useWisdomFilters<View extends string>(views: readonly { id: View }[]) {
+  const { query, setQuery, sort, setSort } = useWisdomQuery();
+  return {
+    query,
+    setQuery,
+    view: views.find(option => option.id === sort)?.id ?? views[0].id,
+    setView: (next: View) => setSort(next === views[0].id ? '' : next),
+  };
+}
 
 /**
  * How a holding is ordered and searched: one line, with a full-measure rule
@@ -321,7 +352,9 @@ export const WisdomToolbar: React.FC<{
         <Search size={14} aria-hidden className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-tea-text-dim" />
         <input
           type="search"
-          value={query}
+          // The router applies URL refinements in a transition. Let the native
+          // field keep rapid input while the results catch up with the URL.
+          defaultValue={query}
           onChange={event => onQueryChange(event.target.value)}
           placeholder={placeholder}
           aria-label={searchLabel}
@@ -665,10 +698,9 @@ export const HoldingRow: React.FC<{
                   </span>
                 )}
                 {isLink(cell) ? (
-                  /* `relative` lifts it above the name link's stretched
-                     ::after so it is its own destination. No block padding:
-                     it sits on the run-in line and the row is already 44px. */
-                  <Link to={cell.to} className={`relative ${QUIET_LINK}`}>
+                  /* The metadata link sits above the stretched name link.
+                     Use the row's lower padding for part of its tap target. */
+                  <Link to={cell.to} className={`relative tap-target max-w-full -mb-2 align-middle lg:-my-1 ${QUIET_LINK}`}>
                     {cell.text}
                   </Link>
                 ) : isAbsent(cell) ? (
@@ -701,14 +733,16 @@ export const IndexList: React.FC<{ children: React.ReactNode; plain?: boolean }>
  * can see the mistake instead of wondering whether the page broke. The count in
  * the toolbar reading zero is not an answer.
  */
-export const NoMatch: React.FC<{ noun: string; query?: string }> = ({ noun, query }) => (
+export const NoMatch: React.FC<{ noun: string; query?: string; allHoldings?: boolean }> = ({ noun, query, allHoldings }) => (
   /* On the value axis, where every record would have been. A message centred
      in the void the list left reads as the page having failed; a paragraph
      starting exactly where the first entry would have started reads as the
      reference having answered. */
   <div className={`py-10 ${AXIS_INDENT}`}>
-    <p className={`${FACT} max-w-[46ch]`}>
-      {query?.trim() ? (
+    <p role="status" className={`${FACT} max-w-[46ch] break-words`}>
+      {allHoldings && query?.trim() ? (
+        <>No entry matches &ldquo;{query.trim()}&rdquo;. Try another spelling or a shorter name.</>
+      ) : query?.trim() ? (
         <>
           No {noun} here answers to &ldquo;{query.trim()}&rdquo;.{' '}
           {/* The likeliest reason a holding has no answer is that the name
@@ -880,7 +914,7 @@ const rankAgainst = (fields: Array<string | undefined>, needle: string, ranks: r
   return rank;
 };
 
-export function searchHoldings(query: string, limit = 40): HoldingHit[] {
+export function searchHoldings(query: string, limit = 40, states: readonly PublicWisdomNodeState[] = []): HoldingHit[] {
   const needle = searchKey(query.trim());
   if (!needle) return [];
 
@@ -902,7 +936,10 @@ export function searchHoldings(query: string, limit = 40): HoldingHit[] {
     if (rank < MISS) hits.push({ name, chineseName, holding, to, where, rank });
   };
 
-  for (const cultivar of CULTIVARS) {
+  // A search must respect the same exclusions as the individual indexes,
+  // including when a mark matches by its producer rather than its own name.
+  const producers = filterPublicWisdomEntries('producer', PRODUCERS, states);
+  for (const cultivar of filterPublicWisdomEntries('cultivar', CULTIVARS, states)) {
     consider(
       sectionLabel('cultivars'),
       `/wisdom/cultivar/${cultivar.id}`,
@@ -913,7 +950,7 @@ export function searchHoldings(query: string, limit = 40): HoldingHit[] {
       cultivar.originRegion || cultivar.originCountry,
     );
   }
-  for (const region of REGIONS) {
+  for (const region of filterPublicWisdomEntries('region', REGIONS, states)) {
     consider(
       sectionLabel('regions'),
       `/wisdom/region/${region.id}`,
@@ -924,7 +961,7 @@ export function searchHoldings(query: string, limit = 40): HoldingHit[] {
       [region.province, region.country].filter(Boolean).join(', ') || undefined,
     );
   }
-  for (const producer of PRODUCERS) {
+  for (const producer of producers) {
     consider(
       sectionLabel('producers'),
       `/wisdom/producer/${producer.id}`,
@@ -935,10 +972,10 @@ export function searchHoldings(query: string, limit = 40): HoldingHit[] {
       [producer.region, producer.country].filter(Boolean).join(', ') || undefined,
     );
   }
-  for (const mark of MARKS) {
+  for (const mark of filterPublicWisdomEntries('mark', MARKS, states)) {
     // A mark's producer is a relation the base holds, so "Menghai" reaches the
     // marks that factory made and not only the factory itself.
-    const producer = PRODUCERS.find(entry => entry.id === mark.producerId);
+    const producer = producers.find(entry => entry.id === mark.producerId);
     consider(
       sectionLabel('marks'),
       `/wisdom/mark/${mark.id}`,
@@ -949,7 +986,7 @@ export function searchHoldings(query: string, limit = 40): HoldingHit[] {
       mark.era || producer?.name,
     );
   }
-  for (const style of STYLES) {
+  for (const style of filterPublicWisdomEntries('style', STYLES, states)) {
     consider(
       sectionLabel('styles'),
       `/wisdom/style/${style.id}`,
@@ -960,7 +997,7 @@ export function searchHoldings(query: string, limit = 40): HoldingHit[] {
       style.region,
     );
   }
-  for (const tea of NAMED_TEAS) {
+  for (const tea of filterPublicWisdomEntries('named_tea', NAMED_TEAS, states)) {
     consider(
       sectionLabel('named'),
       `/wisdom/named/${tea.id}`,

@@ -109,6 +109,16 @@ async function prepare(page: Page, state: State, { signedIn = true } = {}) {
   });
 }
 
+async function expectOnwardLinks(page: Page) {
+  await expect(page.getByRole('main')).toHaveCount(1);
+  const onward = page.getByTestId('favourites-onward');
+  await expect(onward).toBeVisible();
+  await expect(onward.getByRole('link')).toHaveCount(2);
+  for (const link of await onward.getByRole('link').all()) {
+    await expect(link).toHaveCSS('text-decoration-line', 'underline');
+  }
+}
+
 async function expectNoCountsOrOverflow(page: Page) {
   const main = await page.getByTestId('favourites-page').innerText();
   expect(main).not.toMatch(/\d/);
@@ -122,7 +132,7 @@ test.describe('favourites, open', () => {
     await prepare(page, { articles: [], shopTeas: [], chest: {} });
     await page.goto('/account/favourites');
     await expect(page.getByRole('heading', { level: 1, name: 'Kept teas' })).toBeVisible();
-    await expect(page.getByTestId('favourites-onward')).toBeVisible();
+    await expectOnwardLinks(page);
     await expect(page.getByText('Nothing kept yet.')).toHaveCount(0);
     await expect(page.getByRole('link', { name: 'Read' }).first()).toHaveAttribute('href', '/read');
     await expect(page.getByRole('link', { name: 'the shop' })).toHaveAttribute('href', '/shop');
@@ -174,7 +184,7 @@ test.describe('favourites, open', () => {
     await articles.getByRole('button', { name: `Take ${ARTICLE.title} off` }).click();
     await expect(page.getByRole('heading', { name: 'Articles' })).toHaveCount(0);
     expect(state.articles).toEqual([]);
-    await expect(page.getByTestId('favourites-onward')).toBeVisible();
+    await expectOnwardLinks(page);
   });
 
   test('the paged reader carries Keep in its top bar too', async ({ page }) => {

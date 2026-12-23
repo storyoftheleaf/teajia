@@ -103,7 +103,10 @@ test.describe('Samples on the phone', () => {
   test('Samples is a view of the Stock list: no separate bar, same headings, Kind regroups', async ({ page }) => {
     await openSamples(page);
     await expect(page.getByRole('button', { name: 'Samples only' })).toHaveCount(0);
-    await expect(page.getByRole('columnheader', { name: /Quote/ })).toBeVisible();
+    const quote = page.getByRole('group', { name: 'Sort stock' }).getByRole('button', { name: /^Sort by Quote/ });
+    await expect(quote).toBeVisible();
+    await quote.press('Enter');
+    await expect(quote).toHaveAccessibleName(/, (ascending|descending)$/);
     await expect(page.getByTestId('sample-decide-row')).toHaveCount(2);
     const list = page.getByTestId('samples-phone');
     await expect(list.getByRole('region', { name: 'Boyuan Tea Shop' })).toBeVisible();

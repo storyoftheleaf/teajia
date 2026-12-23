@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { api, type PublicWisdomNodeState, type PublicWisdomNodeType } from '../../lib/api';
-import { PAGE } from './wisdomShared';
+import { PAGE } from './frame';
 
 export type { PublicWisdomNodeState } from '../../lib/api';
 
@@ -52,10 +52,7 @@ export function buildWisdomCollectionData<T extends WisdomEntry>({
 
 type VisibilityStatus = 'loading' | 'ready' | 'error';
 
-export function usePublicWisdomEntries<T extends WisdomEntry>(
-  nodeType: PublicWisdomNodeType,
-  entries: readonly T[],
-) {
+export function usePublicWisdomVisibility() {
   const [request, setRequest] = useState<{ status: VisibilityStatus; states: PublicWisdomNodeState[]; retry: number }>(() =>
     typeof window === 'undefined'
       ? { status: 'ready', states: [], retry: 0 }
@@ -77,12 +74,20 @@ export function usePublicWisdomEntries<T extends WisdomEntry>(
     return () => { active = false; };
   }, [request.retry]);
 
-  const publicEntries = useMemo(
-    () => request.status === 'ready' ? filterPublicWisdomEntries(nodeType, entries, request.states) : [],
-    [entries, nodeType, request.states, request.status],
-  );
   const retry = useCallback(() => setRequest(current => ({ ...current, retry: current.retry + 1 })), []);
-  return { status: request.status, entries: publicEntries, retry };
+  return { status: request.status, states: request.states, retry };
+}
+
+export function usePublicWisdomEntries<T extends WisdomEntry>(
+  nodeType: PublicWisdomNodeType,
+  entries: readonly T[],
+) {
+  const { status, states, retry } = usePublicWisdomVisibility();
+  const publicEntries = useMemo(
+    () => status === 'ready' ? filterPublicWisdomEntries(nodeType, entries, states) : [],
+    [entries, nodeType, states, status],
+  );
+  return { status, entries: publicEntries, retry };
 }
 
 export const WisdomIndexVisibilityNotice: React.FC<{
@@ -91,11 +96,11 @@ export const WisdomIndexVisibilityNotice: React.FC<{
 }> = ({ status, onRetry }) => (
   <article className={PAGE}>
     {status === 'loading' ? (
-      <main className="mx-auto min-h-[60vh] max-w-3xl px-6 py-16" aria-label="Wisdom index loading">
+      <section className="mx-auto min-h-[60vh] max-w-3xl px-6 py-16" aria-label="Wisdom index loading">
         <div className="h-40 animate-pulse rounded-md bg-tea-accent-sub" />
-      </main>
+      </section>
     ) : (
-      <main className="mx-auto flex min-h-[60vh] max-w-xl flex-col items-center justify-center px-6 text-center" role="alert">
+      <section className="mx-auto flex min-h-[60vh] max-w-xl flex-col items-center justify-center px-6 text-center" role="alert">
         <h1 className="font-display text-ui-28 text-tea-text">Wisdom index cannot be checked</h1>
         <p className="mt-3 text-ui-13 leading-relaxed text-tea-text-sec">
           Its publication state is temporarily unavailable, so the index is withheld.
@@ -103,7 +108,7 @@ export const WisdomIndexVisibilityNotice: React.FC<{
         <button type="button" onClick={onRetry} className="tap-target mt-5 text-ui-12 text-tea-gold hover:text-tea-gold-lt">
           Try again
         </button>
-      </main>
+      </section>
     )}
   </article>
 );

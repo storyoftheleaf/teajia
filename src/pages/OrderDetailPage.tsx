@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { PageBack } from '../components/shared/PageBack';
 import { buildPublicProductHref } from '../lib/publicProductNavigation';
+import { boughtTeaHref, useMyBoughtTeas } from '../lib/myBoughtTeas';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { firstTableOpen } from '../lib/firstTable';
@@ -33,8 +34,8 @@ function formatDate(value: string | null): string | null {
 /** A tea the shop no longer has: ask the seller about it, or say it has gone when there is no way to ask. */
 export function AskAboutTea({ ask }: { ask: ReturnType<typeof resolveContactChannels> }) {
   const quiet = 'tap-target text-ui-12 text-tea-text-sec underline mr-3';
-  if (ask.whatsapp) return <a href={ask.whatsapp.href} target="_blank" rel="noreferrer" className={quiet} data-testid="ask-about-tea">Ask about this tea</a>;
-  if (ask.email) return <a href={ask.email.href} className={quiet} data-testid="ask-about-tea">Ask about this tea</a>;
+  if (ask.whatsapp) return <a href={ask.whatsapp.href} target="_blank" rel="noreferrer" onClick={event => event.stopPropagation()} className={quiet} data-testid="ask-about-tea">Ask about this tea</a>;
+  if (ask.email) return <a href={ask.email.href} onClick={event => event.stopPropagation()} className={quiet} data-testid="ask-about-tea">Ask about this tea</a>;
   return <span className="text-ui-12 text-tea-text-dim mr-3">Sold out</span>;
 }
 
@@ -101,9 +102,11 @@ function BuyerOrderDetail({ id, userId }: { id: string; userId: string }) {
     onSuccess: () => { void queryClient.invalidateQueries({ queryKey: ['me', 'orders'] }); },
   });
 
+  const order = query.data;
+  const needsPrivateTea = Boolean(order?.shop_slug && order.items.some(item => item.product_id && item.available === false));
+  const { byId: boughtTeas } = useMyBoughtTeas(needsPrivateTea);
   if (!isCurrentBuyer()) return null;
 
-  const order = query.data;
   const isMissing = order === null;
   const journey = normalizeJourney(order?.journey);
   const askChannel = (message: string) => resolveContactChannels({
@@ -168,6 +171,11 @@ function BuyerOrderDetail({ id, userId }: { id: string; userId: string }) {
             <div className="tea-plates flex flex-col" data-testid="order-items">
               {order.items.map(item => {
                 const again = item.product_id && order.shop_slug && item.available ? buildPublicProductHref({ id: item.product_id }, order.shop_slug) : null;
+                // An unlisted tea can still be read from this buyer's record for this shop.
+                const bought = item.product_id && item.available === false ? boughtTeas.get(item.product_id) : null;
+                const privateTea = bought && bought.shop_slug === order.shop_slug && bought.invoice_numbers.includes(order.invoice_number)
+                  ? boughtTeaHref(bought) : null;
+                const teaPage = again ?? privateTea;
                 const amount = `${item.quantity}${item.quantity_unit === 'unit' ? (item.quantity === 1 ? ' piece' : ' pieces') : 'g'}`;
                 const tea = linkTeaInventoryItem({ productId: item.product_id, name: item.name, type: item.type, year: item.year, originRegion: item.origin_region, originCountry: item.origin_country });
                 const chest = !firstTableOpen() ? null : item.chest_item_id ? (
@@ -184,20 +192,20 @@ function BuyerOrderDetail({ id, userId }: { id: string; userId: string }) {
                     photoLook="leaf"
                     photo={item.leaf_photo ? mediaUrl(item.leaf_photo) : null}
                     saved={false}
-                    onOpen={again ? () => navigate(again, { state: { backToBuyerOrder: true } }) : undefined}
-                    openLabel={`Buy ${item.name} again`}
+                    onOpen={teaPage ? () => navigate(teaPage, { state: privateTea ? { fromReceipt: true } : { backToBuyerOrder: true } }) : undefined}
+                    openLabel={again ? `Buy ${item.name} again` : undefined}
                     trailing={
                       /* What was bought is a fact, not a choice: plain words, no box (Adrian, 2026-12-16). */
                       <div className="flex shrink-0 flex-col items-end gap-0.5 text-right lining-nums">
                         <span className="whitespace-nowrap text-ui-15 font-semibold text-tea-text">{formatOrderAmount(item.line_total_usd, order.currency, rates)}</span>
                         <span className="whitespace-nowrap text-ui-12 text-tea-text-sec">{amount}</span>
-                        {chest ?? (again ? <Link to={again} state={{ backToBuyerOrder: true }} onClick={event => event.stopPropagation()} className={WEIGH_UNDER_WORD}>Buy again</Link> : null)}
+                        {chest ?? (again ? <Link to={again} state={{ backToBuyerOrder: true }} onClick={event => event.stopPropagation()} className={WEIGH_UNDER_WORD}>Buy again</Link> : privateTea ? <span className={WEIGH_UNDER_WORD}>View tea</span> : null)}
                       </div>
                     }
                     below={<>
                       {/* A tea the shop no longer has is asked about instead. */}
                       {item.product_id && item.available === false && (
-                        <span onClick={event => event.stopPropagation()}><AskAboutTea ask={askChannel(`Hello, I bought ${item.name} on order ${order.invoice_number}. Do you have more of it?`)} /></span>
+                        <AskAboutTea ask={askChannel(`Hello, I bought ${item.name} on order ${order.invoice_number}. Do you have more of it?`)} />
                       )}
                       {firstTableOpen() && keep.isError && keep.variables === item.id && (
                         <p role="status" className="text-ui-12 text-tea-text-sec">Could not add this tea. Please try again.</p>

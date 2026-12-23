@@ -22,7 +22,7 @@ test('a partial invoice receipt survives a failed attempt, lost response and rel
   const prepare = async (sourceRef: string) => {
     const created = await call(page, operator, receiptList, { method: 'POST', data: {
       idempotency_key: `${sourceRef}:${crypto.randomUUID()}`,
-      state: 'in_transit', source_kind: 'invoice', source_ref: sourceRef,
+      state: 'in_transit', source_kind: 'invoice', source_ref: sourceRef, vendor_name: 'Garden ' + sourceRef,
       lines: [{ product_id: product, quantity: 100, unit: 'g', intended_purpose: 'working' }],
     } });
     expect(created.status).toBe(201);
@@ -65,12 +65,21 @@ test('a partial invoice receipt survives a failed attempt, lost response and rel
   await page.getByRole('button', { name: 'Receive', exact: true }).click();
   const retry = page.getByRole('button', { name: 'Retry receive', exact: true });
   await expect(retry).toBeVisible();
+  await expect(retry).toHaveAccessibleDescription('30 g · ' + tea + ' · Garden RV-INBOUND-A');
   expect(await movements()).toEqual([]);
 
   await retry.click();
   await expect.poll(movements).toMatchObject([{ delta: 30, balance_after: initialStock + 30 }]);
+  await page.goto('/admin/stock?incoming=1&receipt=' + neighbour);
+  await expect(page.getByRole('heading', { name: 'Garden RV-INBOUND-B' })).toBeVisible({ timeout: 25_000 });
+  await expect(page.getByRole('button', { name: 'Receive', exact: true })).toBeDisabled();
+  await expect(retry).toHaveAccessibleDescription('30 g · ' + tea + ' · Garden RV-INBOUND-A');
+  await expect(page.getByRole('alert')).not.toContainText('Garden RV-INBOUND-B');
+  await page.screenshot({ path: info.outputPath('retry-on-another-receipt.png') });
+  await page.goto('/admin/stock?incoming=1&receipt=' + matching);
+  await expect(retry).toBeEnabled({ timeout: 25_000 });
   await page.reload();
-  await expect(retry).toBeEnabled();
+  await expect(retry).toBeEnabled({ timeout: 25_000 });
   dropResponses = false;
   await retry.click();
   const item = page.locator('.purchase-tracking-item').filter({ hasText: tea });

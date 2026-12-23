@@ -25,7 +25,7 @@ const items = teas.map(tea => ({
 }));
 const out = process.env.ORDER_REVIEW_OUTPUT;
 
-for (const size of [{ width: 390, height: 844 }, { width: 1360, height: 900 }]) {
+for (const size of [{ width: 320, height: 640 }, { width: 390, height: 844 }, { width: 1360, height: 900 }]) {
   test(`Library and Curate order reuse the same bands at ${size.width}`, async ({ page }) => {
     await page.setViewportSize(size);
     await page.emulateMedia({ reducedMotion: 'reduce' });
@@ -65,6 +65,10 @@ for (const size of [{ width: 390, height: 844 }, { width: 1360, height: 900 }]) 
     );
     const orderBands = await order.evaluate(bands);
     expect(orderBands).toEqual(referenceBands);
+    const details = order.getByRole('group', { name: 'Order details for Spring Oolong' });
+    await expect(details.getByText('Total · CNY')).toBeVisible();
+    await expect(details.getByText('240.00')).toBeVisible();
+    expect(await details.evaluate(row => row.scrollWidth - row.clientWidth)).toBeLessThanOrEqual(1);
     await expect(order.getByRole('button', { name: 'Open Spring Oolong in Library' })).toBeVisible();
     await expect(order.getByRole('link', { name: 'Open Spring Oolong in Stock' })).toHaveAttribute('href', /panel=stock-demo-spring-oolong/);
     await expect(order.getByText('Shipped Nov 13 · Est. Nov 19 (~6 days)')).toBeVisible();

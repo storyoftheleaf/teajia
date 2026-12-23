@@ -143,51 +143,46 @@ function SessionsList({ linkedSearch, onClearLinkedSearch }: { linkedSearch: str
 
   return (
     <>
-    {/* Sticky header, title + subtitle counts */}
+    {/* The filters carry the counts. Keep every action within the phone width. */}
     <div className="sticky top-0 z-dropdown bg-tea-bg/90 backdrop-blur-md border-b border-tea-border flex-shrink-0">
-      <div className="px-4 md:px-6 lg:px-10 max-w-5xl mx-auto pt-4 pb-3 flex flex-wrap items-end justify-between gap-x-4 gap-y-3">
-        <div className="flex-1 min-w-[15rem]">
+      <div className="px-4 md:px-6 lg:px-10 max-w-5xl mx-auto pt-4 pb-1 sm:pb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+        <div className="min-w-0 flex-1">
           <h1 className="h2 text-tea-text">Sessions</h1>
-          <div className="label-caps text-tea-text-dim mt-1">
-            UPCOMING · {upcomingCount} · PAST · {pastCount}
-            {activeMembership && (
-              <span className="hidden sm:inline"> · {activeMembership.account_name.toUpperCase()}</span>
-            )}
-          </div>
+          {activeMembership && <p className="hidden sm:block truncate label-caps text-tea-text-sec mt-1">{activeMembership.account_name}</p>}
         </div>
-        <div className="flex flex-wrap items-center gap-2 shrink-0">
+        <div className="flex w-full sm:w-auto flex-wrap items-center justify-between gap-x-1 sm:gap-x-2">
           {/* Doors to the room's other screens. On a wide window the room's
               own tabs (ManageRoomTabs) already carry Tastings and Venues. */}
           <Button variant="plain" type="button"
             onClick={() => navigate('/admin/pour')}
-            className="tap-target inline-flex items-center px-2 text-xs text-tea-text-sec hover:text-tea-text transition-colors"
+            className="tap-target inline-flex items-center sm:px-2 text-xs text-tea-text-sec hover:text-tea-text transition-colors"
           >
             Pour
           </Button>
           <button
             onClick={() => navigate('/admin/tasting-events')}
-            className="tap-target inline-flex lg:!hidden items-center px-2 text-xs text-tea-text-sec hover:text-tea-text transition-colors"
+            className="tap-target inline-flex lg:!hidden items-center sm:px-2 text-xs text-tea-text-sec hover:text-tea-text transition-colors"
           >
             Tastings
           </button>
           <button
             onClick={() => navigate('/admin/venues')}
-            className="tap-target inline-flex lg:!hidden items-center px-2 text-xs text-tea-text-sec hover:text-tea-text transition-colors"
+            className="tap-target inline-flex lg:!hidden items-center sm:px-2 text-xs text-tea-text-sec hover:text-tea-text transition-colors"
           >
             Venues
           </button>
           <button
             onClick={() => setIsFormOpen(true)}
-            className="btn-primary tap-target"
+            className="btn-primary btn-sm tap-target"
           >
-            <Plus size={13} />
+            <Plus size={13} aria-hidden="true" className="hidden sm:block" />
             <span>New session</span>
           </button>
         </div>
       </div>
 
       {/* Filter tabs, bottom-border underline */}
-      <div className="px-4 md:px-6 lg:px-10 max-w-5xl mx-auto flex items-center gap-6 overflow-x-auto hide-scrollbar border-b border-tea-border">
+      <div className="px-4 md:px-6 lg:px-10 max-w-5xl mx-auto flex flex-wrap items-center gap-x-4 sm:gap-x-6 border-b border-tea-border">
         {([
           { key: 'upcoming', label: 'Upcoming', count: upcomingCount },
           { key: 'past',     label: 'Past',     count: pastCount },
@@ -224,14 +219,14 @@ function SessionsList({ linkedSearch, onClearLinkedSearch }: { linkedSearch: str
             value={searchRaw}
             onChange={e => changeSearch(e.target.value)}
             onKeyDown={e => { if (e.key === 'Escape') changeSearch(''); }}
-            placeholder="Search by title, date, location, or status…"
+            placeholder="Title, date, location or status"
             aria-label="Search events"
-            className="w-full bg-transparent border-0 border-b border-tea-border rounded-none pl-6 pr-7 py-2 text-ui-14 font-serif text-tea-text placeholder:text-tea-text-dim focus:border-tea-gold focus:outline-none transition-colors"
+            className="w-full min-h-tap bg-transparent border-0 border-b border-tea-border rounded-none pl-6 pr-12 py-2 text-ui-14 font-serif text-tea-text placeholder:text-tea-text-dim focus:border-tea-gold focus:outline-none transition-colors"
           />
           {searchRaw && (
             <button
               onClick={() => changeSearch('')}
-              className="absolute right-0 top-1/2 -translate-y-1/2 text-tea-text-sec hover:text-tea-text transition-colors"
+              className="tap-target absolute right-0 top-1/2 -translate-y-1/2 text-tea-text-sec hover:text-tea-text transition-colors"
               aria-label="Clear search"
             >
               <X size={13} />
@@ -259,7 +254,7 @@ function SessionsList({ linkedSearch, onClearLinkedSearch }: { linkedSearch: str
           <p className="font-serif italic text-sm text-tea-text-sec mb-6">No gatherings yet.</p>
           <button
             onClick={() => setIsFormOpen(true)}
-            className="btn-primary tap-target"
+            className="btn-primary btn-sm tap-target"
           >
             <Plus size={13} />
             Create first session
@@ -296,7 +291,7 @@ function SessionsList({ linkedSearch, onClearLinkedSearch }: { linkedSearch: str
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: Math.min(index, 12) * 0.04 }}
-                className="relative group flex items-center"
+                className="relative group flex flex-wrap items-center"
               >
                 {/* Row body, single real button for navigation. The pending/
                     interest links live in the action cluster as siblings, never
@@ -307,7 +302,7 @@ function SessionsList({ linkedSearch, onClearLinkedSearch }: { linkedSearch: str
                   aria-label={`${event.title}, ${event.status}, ${formatEventDate(event.eventDate)}`}
                   className={`min-w-0 flex-1 text-left px-5 py-4 hover:bg-tea-accent-sub transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-inset focus-visible:ring-tea-gold/50 ${isPast ? 'opacity-60' : ''}`}
                 >
-                  <span className="block font-display text-ui-15 text-tea-text truncate">{event.title}</span>
+                  <span className="line-clamp-2 break-words font-display text-ui-15 text-tea-text">{event.title}</span>
                   <span className="block text-ui-12 text-tea-text-dim mt-1">
                     {dateLabel} · {timeStr}
                     {location && <span className="truncate"> · {location}</span>}
@@ -321,7 +316,7 @@ function SessionsList({ linkedSearch, onClearLinkedSearch }: { linkedSearch: str
                   )}
                 </button>
 
-                <div className="flex items-center gap-2 shrink-0 pr-3">
+                <div className={`flex flex-wrap items-center gap-x-2 pr-3 ${requested || interest ? 'w-full pl-5 sm:w-auto sm:pl-0' : ''}`}>
                   {requested > 0 && (
                     <button
                       type="button"

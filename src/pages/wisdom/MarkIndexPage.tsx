@@ -10,7 +10,7 @@
  * reason they use different devices for it is written out once, at the top of
  * ProducerIndexPage. Both open grouped; neither groups by the other.
  */
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { MARKS, findProducerById, type Mark } from '../../wisdom';
 import {
@@ -29,6 +29,7 @@ import {
   RunningHead,
   SPACE,
   SearchEverywhere,
+  useWisdomFilters,
   ViewSwitch,
   WisdomSubNav,
   WisdomToolbar,
@@ -84,8 +85,7 @@ const MarkRows: React.FC<{ rows: Mark[] }> = ({ rows }) => (
 );
 
 const MarkIndexPage: React.FC = () => {
-  const [view, setView] = useState<View>('producer');
-  const [query, setQuery] = useState('');
+  const { view, setView, query, setQuery } = useWisdomFilters(VIEWS);
   const publicState = usePublicWisdomEntries('mark', MARKS);
   const visible = useMemo(
     () => publicState.entries.filter(mark => matches(mark, query)).sort(byName),

@@ -177,6 +177,7 @@ export const InventoryActionRail: React.FC<InventoryActionRailProps> = ({
       role="toolbar"
       aria-label="Selection actions"
       aria-hidden={!open}
+      inert={!open}
     >
       {/* Count header */}
       <div className="text-ui-11 text-tea-gold-lt font-semibold text-center leading-tight pb-2 mb-1.5 border-b border-tea-border w-11">

@@ -151,3 +151,48 @@ test('where a tea is from and its photograph are optional, and the photograph op
   expect(saves.at(-1)).toEqual([expect.objectContaining({ id: 'm-1', from: 'A garden above Lishan', photo_url: PHOTO_URL })]);
   await noSideScroll(page);
 });
+
+test('a missing source can be retried and a delayed save accepts one choice', async ({ page }) => {
+  const saves: unknown[] = [];
+  await openTeas(page, tableState(), saves);
+  let readFailed = true;
+  await page.route('**/api/me/tables/t-ana/tea-search', route => readFailed
+    ? route.fulfill({ status: 503, json: { error: 'Synthetic read interruption' } })
+    : route.fallback());
+  let release!: () => void;
+  const held = new Promise<void>(resolve => { release = resolve; });
+  let writes = 0;
+  await page.route('**/api/me/tables/t-ana/teas', async route => {
+    if (++writes === 1) return route.fulfill({ status: 503, json: { error: 'Synthetic write interruption' } });
+    await held;
+    await route.fallback();
+  });
+
+  await page.getByRole('button', { name: 'Add a tea', exact: true }).click();
+  const list = page.getByRole('dialog', { name: 'Teas for the table' });
+  const add = list.getByRole('button', { name: 'Add Shou Brick' });
+  const other = list.getByRole('button', { name: /Add Shoulder of the mountain/ });
+  const done = list.getByRole('button', { name: 'Done' });
+  await expect(add).toBeEnabled();
+  await expect(list.getByRole('alert')).toContainText('Tea Chest');
+  readFailed = false;
+  await list.getByRole('button', { name: 'Try again' }).click();
+  await expect(other).toBeEnabled();
+  await expect(list.getByRole('alert')).toHaveCount(0);
+  await add.click();
+  await expect(list.getByRole('status')).toHaveText('Couldn’t save. Try again.');
+  await expect(add).toHaveAttribute('aria-pressed', 'false');
+  try {
+    await add.click();
+    await expect(list.getByRole('status')).toHaveText('Saving…');
+    await expect(other).toBeDisabled();
+    await expect(done).toBeDisabled();
+  } finally {
+    release();
+  }
+  await expect(list.getByRole('status')).toHaveText('Added Shou Brick.');
+  await done.click();
+  expect(writes).toBe(2);
+  expect(saves).toHaveLength(1);
+  await expect(teaNames(page)).toHaveText(['1. Shou Brick']);
+});

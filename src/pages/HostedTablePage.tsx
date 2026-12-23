@@ -84,10 +84,10 @@ function OwnTable() {
   else if (pouring) return <Suspense fallback={null}><PourView tableId={id} /></Suspense>;
   else content = <TableParts tableId={id} detail={view.data} />;
   return (
-    <main className="mx-auto w-full max-w-lg px-4 pt-6 pb-nav" data-host-page="table">
+    <div className="mx-auto w-full max-w-lg px-4 pt-6 pb-nav" data-host-page="table">
       <PageBack fallback="/account/host" className="mb-3" />
       {content}
-    </main>
+    </div>
   );
 }
 

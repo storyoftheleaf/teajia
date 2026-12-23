@@ -3,6 +3,7 @@ import type { PurchaseTrackingRow } from '../../../lib/api';
 import type { TeaCompassEntry } from '../../../components/curate/types';
 import { entryIsRejected } from '../../../components/curate/types';
 import { canonicalCurrency } from '../../../lib/currency';
+import { stockQuantityLabel } from './domain';
 import type { InventoryReceiptLine } from '../../types';
 
 // Stock's On the way tab (Adrian, 2026-12-23): everything bought or about to be
@@ -197,7 +198,7 @@ export function wayAmounts(parts: readonly WayPart[]): { grams: number; pieces: 
 }
 export function amountWords(parts: readonly WayPart[]): string {
   const { grams, pieces } = wayAmounts(parts);
-  return [grams ? `${Math.round(grams * 10) / 10 >= 1000 ? Math.round(grams).toLocaleString('en-US') : Math.round(grams * 10) / 10} g` : '', pieces ? `${pieces} ${pieces === 1 ? 'piece' : 'pieces'}` : ''].filter(Boolean).join(' + ');
+  return [grams ? `${stockQuantityLabel(grams)} g` : '', pieces ? `${pieces} ${pieces === 1 ? 'piece' : 'pieces'}` : ''].filter(Boolean).join(' + ');
 }
 /** What the parts cost, a total for each money. `missing` counts the parts nobody priced. */
 export function wayCosts(parts: readonly WayPart[]): { totals: { amount: number; currency: string }[]; missing: number } {

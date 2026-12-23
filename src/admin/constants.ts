@@ -31,7 +31,7 @@ export type StatusPillVariant = 'draft' | 'active' | 'archived' | 'success' | 'e
 export const STATUS_PILL_VARIANTS: Record<StatusPillVariant, string> = {
   draft:    'bg-tea-elevated text-tea-text-sec',
   active:   'bg-tea-gold/12 text-tea-text',
-  archived: 'bg-tea-elevated text-tea-text-dim',
+  archived: 'bg-tea-elevated text-tea-text-sec',
   success:  'bg-tea-green/15 text-tea-green',
   error:    'bg-tea-error/15 text-tea-error',
 };

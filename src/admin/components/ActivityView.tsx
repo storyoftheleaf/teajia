@@ -128,10 +128,10 @@ export const ActivityView: React.FC<ActivityViewProps> = ({ products, canManageI
       {/* Page header and tabs */}
       <div className="flex-shrink-0">
         <div className="mx-auto w-full max-w-6xl px-4 md:px-6">
-          <header className="flex min-w-0 items-center gap-4 pb-1 pt-4 lg:items-baseline lg:pt-6">
+          <header className="flex min-w-0 flex-wrap items-center gap-x-2 pb-1 pt-4 sm:gap-x-4 lg:items-baseline lg:pt-6">
             <h1 className="h2">Sales</h1>
             {/* On a phone the open tab's few actions sit here, beside the title. */}
-            <div ref={setHeadSlot} className="ml-auto flex lg:hidden" />
+            <div ref={setHeadSlot} className="ml-auto flex max-w-full lg:hidden" />
             <p className={`${NOTE} hidden text-ui-13 lg:block`}>Orders, payments, and customer inquiries</p>
           </header>
           <div className="flex flex-wrap items-center gap-x-2 border-b border-tea-border">

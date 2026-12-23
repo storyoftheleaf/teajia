@@ -43,7 +43,7 @@ import { useRates } from '../../admin/hooks/useAdminData';
 import { usePurchaseLogistics } from '../../admin/hooks/usePurchaseLogistics';
 import type { LogisticsTracking } from '../../lib/logisticsTypes';
 import { purchaseArrivalAction, purchaseArrivalTiming } from '../../lib/purchaseArrivalTiming';
-import { orderMoney } from './curatePricing';
+import { formatOrderAmount, orderMoney } from './curatePricing';
 import { TeaCard, TeaCardMeta, TeaCardMetric, TeaCardTitle } from '../tea/TeaCard';
 import { BottomSheet, SheetOption } from '../shared/BottomSheet';
 
@@ -55,8 +55,7 @@ const CURRENCY_SYMBOLS: Record<Currency, string> = {
 
 function fmtPrice(amount: number, currency: Currency, showSymbol = true): string {
   const sym = showSymbol ? CURRENCY_SYMBOLS[currency] || '' : '';
-  const decimals = ['NT', 'IDR', 'JPY'].includes(currency) ? 0 : 2;
-  return `${sym}${amount.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}`;
+  return `${sym}${formatOrderAmount(amount, currency)}`;
 }
 
 function lineTotal(item: LedgerLineItem): number {
@@ -226,7 +225,7 @@ const LineItemRow: React.FC<{
             <TeaCardMetric label="Received">{`${incomingLine.received_quantity.toLocaleString()} ${unitLabel}`}</TeaCardMetric>
             <TeaCardMetric label="Due">{`${incomingQuantity.toLocaleString()} ${unitLabel}`}</TeaCardMetric>
           </>}
-          <TeaCardMetric label={`Total · ${isoCurrencyCode(item.currency)}`}>{item.unpriced ? '—' : fmtPrice(total, item.currency, false)}</TeaCardMetric>
+          <TeaCardMetric label={<>Total · <span className="uppercase">{isoCurrencyCode(item.currency)}</span></>}>{item.unpriced ? '—' : fmtPrice(total, item.currency, false)}</TeaCardMetric>
         </>}
         actions={<>
           <div className="min-w-0 flex-1 py-1.5 text-ui-11 text-tea-text-sec">

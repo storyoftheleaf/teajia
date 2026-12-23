@@ -56,6 +56,12 @@ export function curateShelfPreview(input: {
   };
 }
 
+/** Capture and Orders show the same precision for a supplier amount. */
+export function formatOrderAmount(amount: number, currency: Currency): string {
+  const decimals = ['NT', 'IDR', 'JPY'].includes(currency) ? 0 : 2;
+  return amount.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+}
+
 /** One line's amount in its own currency. */
 export function ledgerItemAmount(item: LedgerLineItem): number {
   if (item.priceIsPerGram && item.quantityGrams) return item.pricePerUnit * item.quantityGrams;

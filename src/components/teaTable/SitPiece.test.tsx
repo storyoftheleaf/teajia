@@ -18,15 +18,20 @@ const recap = (more: Partial<PublicSitRecap>): PublicSitRecap => ({
   teas: [], table: [], guestBook: [], ...more,
 });
 
-function piece(answer: PublicSitRecap | null) {
+function piece(answer: PublicSitRecap | null, sit: TeaTableRecap = item) {
   const client = new QueryClient();
   client.setQueryData(['public-sit-recap', 'autumn-sit'], answer);
   return renderToStaticMarkup(
-    <QueryClientProvider client={client}><MemoryRouter><SitPiece item={item} /></MemoryRouter></QueryClientProvider>,
+    <QueryClientProvider client={client}><MemoryRouter><SitPiece item={sit} /></MemoryRouter></QueryClientProvider>,
   );
 }
 
 describe('a sit on the Tea table', () => {
+  it('uses the day at the table across midnight and preserves the stored day on older cards', () => {
+    const earlier = { ...item, session_date: '2026-11-20T18:00:00Z' };
+    expect(piece(null, earlier)).toContain('20 November');
+    expect(piece(null, { ...earlier, session_day: '2026-11-21' })).toContain('21 November');
+  });
   it('links the host and a published pourer, leaves an unpublished one as words, and opens the space', () => {
     const html = piece(recap({
       people: [{ slug: 'lin', name: 'Lin', role: 'lead_host' }],

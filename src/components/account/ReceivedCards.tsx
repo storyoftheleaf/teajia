@@ -25,8 +25,9 @@ export function ReceivedCards() {
     else current.delete('card');
     return current;
   });
-  if (!accountId || !userId) return (
+  if (!userId) return (
     <section aria-label="Received cards" className="mt-6">
+      {cardId && <h1 className="h2 text-tea-text">Received cards</h1>}
       <Link to={`/signin?returnTo=${encodeURIComponent('/account/collection' + (params.toString() ? '?' + params.toString() : ''))}`}
         className="tap-target inline-flex text-ui-13 text-tea-text-sec">
         Sign in to open saved cards
@@ -34,18 +35,23 @@ export function ReceivedCards() {
     </section>
   );
 
+  // An accountless guest is already signed in. Only a table can have received cards.
+  if (!accountId && !cardId) return null;
+  const Heading = cardId ? 'h1' : 'h2';
   const query = cardId ? detail : cards;
   return (
     <section aria-label="Received cards" className="mt-6 border-t border-tea-border pt-4">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <h2 className="h2 text-tea-text">Received cards</h2>
+        <Heading className="h2 text-tea-text">Received cards</Heading>
         {cardId && (
           <Button variant="plain" type="button" onClick={() => select(null)} className="tap-target text-ui-13 text-tea-text-sec">
             Back to cards
           </Button>
         )}
       </div>
-      {query.isLoading ? <p className="text-ui-13 text-tea-text-sec">Loading cards…</p> : query.isError ? (
+      {!accountId ? (
+        <p className="text-ui-13 text-tea-text-sec">This saved card is unavailable in this account.</p>
+      ) : query.isLoading ? <p className="text-ui-13 text-tea-text-sec">Loading cards…</p> : query.isError ? (
         <div className="flex flex-wrap items-center gap-3 text-ui-13 text-tea-text-sec">
           <p>{cardId ? 'This saved card is unavailable in this account.' : 'Could not load received cards.'}</p>
           <Button variant="plain" type="button" onClick={() => void query.refetch()} className="tap-target">Retry</Button>
@@ -71,7 +77,7 @@ export function ReceivedCards() {
 function CardDetails({ card }: { card: ReceivedTeaCard }) {
   return (
     <article className="rounded-md border border-tea-border bg-tea-surface p-4">
-      <h3 className="h3 text-tea-text break-words">{card.name}</h3>
+      <h2 className="h3 text-tea-text break-words">{card.name}</h2>
       {card.chinese_name && <p className="text-ui-15 text-tea-text-sec mt-1">{card.chinese_name}</p>}
       <p className="text-ui-13 text-tea-text-sec mt-2">
         {[card.type, card.form, card.year, card.origin_region, card.material,

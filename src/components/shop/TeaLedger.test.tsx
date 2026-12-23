@@ -1,5 +1,6 @@
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it, vi } from 'vitest';
 import type { InventoryItem } from '../../types';
 import { TeaLedger, TeaLedgerRow, splitOrigin } from './TeaLedger';
@@ -130,15 +131,40 @@ describe('catalogue quantity chooser', () => {
     expect(options[startingIndex(options, 50)].grams).toBe(50);
     expect(options[startingIndex(options, 100)].grams).toBe(100);
   });
-  it('does not let child keyboard events open the row', () => {
+  it('opens from a native button independent of Keep, Taste and the amount controls', () => {
     const p = props();
     const sharedRow = elements(TeaLedger(p)).find(node => node.type === TeaLedgerRow)!;
-    const row = elements(TeaLedgerRow(sharedRow.props as any)).find(node => node.props['aria-label'] === 'View Red tea')!;
-    const target = {};
-    row.props.onKeyDown({ key: 'Enter', target, currentTarget: {}, preventDefault: vi.fn() });
-    expect(p.onOpenProduct).not.toHaveBeenCalled();
-    row.props.onKeyDown({ key: 'Enter', target, currentTarget: target, preventDefault: vi.fn() });
+    const row = TeaLedgerRow({
+      ...sharedRow.props as React.ComponentProps<typeof TeaLedgerRow>,
+      below: <button>Taste</button>, selected: true, expanded: false,
+    });
+    expect(row.props.role).toBeUndefined();
+    expect(row.props.tabIndex).toBeUndefined();
+    expect(row.props.onKeyDown).toBeUndefined();
+    const heading = elements(row).find(node => node.type === 'h3')!;
+    expect(heading.props['aria-label']).toBe('Red tea');
+    const opener = elements(heading).find(node => node.props['aria-label'] === 'View Red tea')!;
+    expect(renderToStaticMarkup(opener)).toMatch(/^<button\b[^>]*aria-label="View Red tea"[^>]*>Red tea<\/button>$/);
+    expect(opener.props).toMatchObject({ type: 'button', 'aria-current': true, 'aria-expanded': false });
+    expect(elements(opener.props.children)).toEqual([]);
+    expect(opener.props.children).toBe(chooserItem.name);
+    opener.props.onClick();
     expect(p.onOpenProduct).toHaveBeenCalledWith(chooserItem);
+  });
+  it('does not add an opener when the caller only supplies a static invoice line', () => {
+    const line = <TeaLedgerRow item={chooserItem} saved={false} showType trailing={<button>Remove</button>} />;
+    const html = renderToStaticMarkup(line);
+    expect(html).not.toContain('View Red tea');
+    expect(html).toContain('<button>Remove</button>');
+  });
+  it('keeps a separate tap target for each step and the link between them', () => {
+    const html = renderToStaticMarkup(
+      <MemoryRouter>
+        <TeaWeighControl item={chooserItem} formatPrice={props().formatPrice} preferredGrams={50} href="/tea/red" />
+      </MemoryRouter>,
+    );
+    expect(html.match(/<(?:button|a) [^>]*\btap-target\b/g)).toHaveLength(3);
+    expect(html.match(/href="\/tea\/red"/g)).toHaveLength(2);
   });
   it('does not offer an amount chooser for unavailable tea', () => {
     const p = props();

@@ -143,7 +143,7 @@ async function fillOrder(page: Page) {
 }
 
 /** The owner in Sales > Waiting, with one held use of credit and one order over the ceiling. */
-async function asOwner(page: Page) {
+async function asOwner(page: Page, afterDecision?: () => Promise<void>) {
   const { claims, token } = ownerToken();
   const decisions: string[] = [];
   const shop = {
@@ -164,7 +164,10 @@ async function asOwner(page: Page) {
   await page.route('**/api/host-credit**', async route => {
     const request = route.request();
     const path = new URL(request.url()).pathname;
-    if (request.method() === 'GET' && path === '/api/host-credit') return json(route, shop);
+    if (request.method() === 'GET' && path === '/api/host-credit') {
+      if (decisions.length) await afterDecision?.();
+      return json(route, shop);
+    }
     decisions.push(`${request.method()} ${path}`);
     if (path === '/api/host-credit/spend-requests/hcs_1/approve') {
       shop.spend_requests = shop.spend_requests.map(row => ({ ...row, status: 'approved' }));
@@ -180,7 +183,7 @@ async function asOwner(page: Page) {
 }
 
 for (const firstResponse of [422, 502]) {
-  test(`an edited checkout recovers the existing order without reviving credit consent after ${firstResponse}`, async ({ page, context }) => {
+  test(`an edited checkout recovers the existing order without reviving credit consent after ${firstResponse}`, async ({ page, context, isMobile }) => {
     const origin = new URL(ON_URL).origin;
     if (new URL(origin).hostname !== '127.0.0.1') throw new Error('Use the local host credit fixture.');
     await context.route('**/*', route => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
@@ -204,7 +207,9 @@ for (const firstResponse of [422, 502]) {
     await submit.click();
     await expect(page.getByRole('alert')).toContainText('Fixture first response');
     await credit.uncheck();
-    await page.getByText('Add a note (optional)', { exact: true }).tap();
+    const addNote = page.getByText('Add a note (optional)', { exact: true });
+    if (isMobile) await addNote.tap();
+    else await addNote.click();
     const note = page.getByRole('textbox', { name: 'Order note' });
     await note.fill('Second version without credit');
     await submit.click();
@@ -258,7 +263,10 @@ for (const size of SIZES) {
     });
 
     test('the owner approves a use of credit and an order over the ceiling, in Sales > Waiting', async ({ page }) => {
-      const decisions = await asOwner(page);
+      let release!: () => void;
+      const pending = new Promise<void>(resolve => { release = resolve; });
+      let refreshing = false;
+      const decisions = await asOwner(page, () => { refreshing = true; return pending; });
       await page.goto(`${ON_URL}/admin/activity?tab=waiting`);
       const section = page.getByRole('region', { name: 'Tea credit' });
       await expect(section).toBeVisible();
@@ -266,7 +274,14 @@ for (const size of SIZES) {
       await expect(ask).toContainText('On order TJB-0042');
       await expect(ask.getByRole('button', { name: 'Decline' })).toBeVisible();
       await assertNoOverflow(page);
-      await ask.getByRole('button', { name: 'Approve' }).click();
+      try {
+        await ask.getByRole('button', { name: 'Approve' }).click();
+        await expect.poll(() => refreshing).toBe(true);
+        await expect(ask.getByRole('button', { name: 'Approve' })).toBeDisabled();
+        await expect(ask.getByRole('button', { name: 'Decline' })).toBeDisabled();
+      } finally {
+        release();
+      }
       await expect(section.getByText('No credit waiting for you.')).toBeVisible();
       const look = section.getByRole('listitem', { name: /Order TJB-0030/ });
       await look.getByRole('button', { name: 'Approve' }).click();

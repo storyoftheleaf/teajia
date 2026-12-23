@@ -13,6 +13,7 @@ import type { TeaCompassEntry } from '../../../../components/curate/types';
 import { useStepParam } from '../../../../hooks/useStepParam';
 import { api } from '../../../../lib/api';
 import { useLedgerStore } from '../../../../lib/ledgerStore';
+import { stockQuantityLabel } from '../domain';
 import { noteDay } from '../../../../lib/teaNotes';
 import type { Product } from '../../../types';
 import { withParam } from '../helpers';
@@ -179,7 +180,7 @@ export function useOnTheWay({ view, accountId, products, entries, holdings, teaw
     const add = <span className="text-tea-text-dim">add</span>;
     if (colKey === 'wayOrdered') { const days = [...new Set(way.parts.flatMap(part => part.orderedAt ? [noteDay(part.orderedAt)] : []))]; return { content: days.length ? <span className="block truncate" title={days.join(', ')}>{days.join(', ')}</span> : null }; }
     if (colKey === 'wayAmount' && way.step === 'next' && way.parts[0]?.entryId) return { number: true, content: <WayAmountField row={way} /> };
-    if (colKey === 'wayAmount') { const { grams, pieces } = wayAmounts(way.parts); return { number: true, content: grams || pieces ? <span className="text-tea-text">{grams && pieces ? amountWords(way.parts) : Number((grams || pieces).toFixed(1)).toLocaleString('en-US')}</span> : add }; }
+    if (colKey === 'wayAmount') { const { grams, pieces } = wayAmounts(way.parts); return { number: true, content: grams || pieces ? <span className="text-tea-text">{grams && pieces ? amountWords(way.parts) : stockQuantityLabel(grams || pieces)}</span> : add }; }
     if (colKey === 'wayCost') { const cost = costWords(way.parts); return { number: true, content: cost ? <span className="text-tea-text">{cost}</span> : wayCosts(way.parts).missing ? (way.step === 'next' ? null : add) : <span className="text-tea-text">0</span> }; }
     if (colKey === 'wayCostPerGram') { const each = wayCostPerGram(way); return { number: true, content: each === null ? null : each.toFixed(2) }; }
     // Where it is, the one thing to do about it, and the way off (Adrian, 2026-12-23).

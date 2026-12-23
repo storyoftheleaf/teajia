@@ -55,8 +55,8 @@ test('table switching hydrates the destination and ignores a late saved-tea repl
   } finally {
     release();
   }
-  await page.getByRole('button', { name: /^Close/ }).first().click();
-  await expect(page.getByRole('button', { name: 'Save Mountain red, test', exact: true })).toBeVisible();
+  await page.getByRole('button', { name: 'Back', exact: true }).first().click();
+  await expect(page.getByRole('button', { name: 'Keep Mountain red, test', exact: true })).toBeVisible();
   expect(requests.filter(req => req.method !== 'GET')).toEqual([]);
   expect((await call(page, buyer, favorites, { account: destination })).body.favorites).toEqual(['fixture-other-table-tea']);
 });
@@ -92,15 +92,15 @@ test('different tabs keep different teas, and retrying a committed save across a
     }
     await route.abort('failed');
   });
-  await page.getByRole('button', { name: 'Save Mountain red, test', exact: true }).click();
+  await page.getByRole('button', { name: 'Keep Mountain red, test', exact: true }).click();
   await expect.poll(() => firstSaveCommitted).toBe(true);
   const reload = page.reload();
   reloading = true;
   await reload;
-  await expect(page.getByRole('button', { name: 'Unsave Mountain red, test', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Stop keeping Mountain red, test', exact: true })).toBeVisible();
   await expect.poll(() => retriedAfterReload).toBe(true);
 
-  const addWhite = shop.getByRole('button', { name: /add to collection|add to favorites/i }).first();
+  const addWhite = shop.getByRole('button', { name: 'Keep', exact: true }).first();
   await addWhite.click();
   await expect.poll(async () => (await call(page, buyer, favorites)).body.favorites.slice().sort())
     .toEqual(['ft-tea-red', 'ft-tea-white']);
@@ -145,7 +145,7 @@ test('an old save from another tab cannot return a removed Favourites entry afte
     await route.abort('failed');
   });
   await shop.goto('/shop/product/ft-old-tree-white?store=bali');
-  await shop.getByRole('button', { name: /add to collection|add to favorites/i }).first().click();
+  await shop.getByRole('button', { name: 'Keep', exact: true }).first().click();
   await expect.poll(() => committed).toBe(true);
 
   await page.goto('/account/favourites');
@@ -159,6 +159,40 @@ test('an old save from another tab cannot return a removed Favourites entry afte
   retryAfterReload = true;
   await reloaded;
   await expect.poll(() => retryValue).toBe(false);
-  await expect(shop.getByRole('button', { name: /add to collection|add to favorites/i }).first()).toBeVisible();
+  await expect(shop.getByRole('button', { name: 'Keep', exact: true }).first()).toBeVisible();
   expect((await call(page, owner, favorites)).body.favorites).toEqual([]);
+});
+
+test('Your Table shows a newly kept public tea from another shop on the next visit', async ({ page, context }) => {
+  test.skip(![SITE_SET, WORKER_SET].every(set => openSwitches(set).includes('FAVOURITES_OPEN')), 'requires Favourites open');
+  await useLocalRig(context);
+  const buyer = await signIn(page, 'guestbuyer');
+  expect(buyer.account).not.toBe(BALI);
+  const white = 'ft-tea-white';
+  const list = '/api/me/favourites';
+  expect((await call(page, buyer, list + '/shop-teas/' + white, { method: 'DELETE' })).status).toBe(200);
+
+  await page.goto('/shop/product/ft-old-tree-white?store=bali');
+  const keep = page.getByRole('button', { name: 'Keep', exact: true }).first();
+  await expect(keep).toBeVisible();
+  const initial = page.waitForResponse(response => new URL(response.url()).pathname === list);
+  await openYourTable(page);
+  expect((await (await initial).json()).shop_teas).not.toContainEqual(expect.objectContaining({ id: white }));
+  await page.getByRole('button', { name: 'Back', exact: true }).first().click();
+
+  const save = page.waitForResponse(response =>
+    new URL(response.url()).pathname === favorites + '/' + white && response.request().method() === 'PUT');
+  await keep.click();
+  expect((await save).ok()).toBe(true);
+  expect((await call(page, buyer, favorites)).body.favorites).toContain(white);
+  expect((await call(page, buyer, favorites, { account: BALI })).body.favorites).not.toContain(white);
+
+  await openYourTable(page);
+  const section = page.getByRole('region', { name: 'Teas you kept' });
+  await expect(section.getByRole('link', { name: /Old tree white, test/ })).toHaveAttribute('href', '/shop/product/ft-old-tree-white?store=bali');
+  await section.getByRole('link', { name: 'Teas you kept' }).click();
+  const remove = page.getByRole('button', { name: 'Take Old tree white, test off', exact: true });
+  await remove.click();
+  await expect(remove).toHaveCount(0);
+  expect((await call(page, buyer, favorites)).body.favorites).not.toContain(white);
 });

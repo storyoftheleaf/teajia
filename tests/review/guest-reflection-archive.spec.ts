@@ -19,10 +19,15 @@ test('a guest opens and edits their own reflection in Your sits without a shop m
   await fixtureGuest(page, 'mei');
   await page.goto('/m/ft-magic-mei');
   const reflection = page.getByRole('region', { name: 'Private reflection', exact: true });
-  await reflection.getByRole('textbox', { name: 'Only you can read this' }).fill(ORIGINAL);
+  const note = reflection.getByRole('textbox', { name: 'Only you can read this' });
+  await expect(note).toBeVisible();
+  const bounds = await note.boundingBox();
+  expect(bounds!.x).toBeGreaterThan(0);
+  expect(bounds!.x + bounds!.width).toBeLessThan(page.viewportSize()!.width);
+  await note.fill(ORIGINAL);
   await reflection.getByRole('button', { name: 'Save reflection' }).click();
   await expect(reflection.getByRole('status')).toHaveText('Private reflection saved');
-  await reflection.getByRole('link', { name: 'Your sits', exact: true }).click();
+  await reflection.getByRole('link', { name: 'Your tables', exact: true }).click();
   await expect(page).toHaveURL(/\/account\/sits$/);
 
   const archive = page.getByRole('region', { name: 'Private session archive', exact: true });
@@ -46,6 +51,20 @@ test('a guest opens and edits their own reflection in Your sits without a shop m
   await expect(editor).toHaveCount(0);
   await expect(archive.getByText(EDITED, { exact: true })).toBeVisible();
 
+  // A cancelled edit must not leave its error attached to the saved reflection.
+  const edit = archive.getByRole('button', { name: 'Edit reflection', exact: true });
+  await edit.click();
+  await editor.fill('An unsaved draft.');
+  await page.route(/\/api\/me\/session-reflections\/[^?]+\?scope=person$/, route =>
+    route.fulfill({ status: 503, json: { error: 'Synthetic save interruption' } }), { times: 1 });
+  await save.click();
+  await expect(archive.getByRole('status')).toBeVisible();
+  await archive.getByRole('button', { name: 'Cancel', exact: true }).click();
+  await edit.click();
+  await expect(editor).toHaveValue(EDITED);
+  await expect(archive.getByRole('status')).toHaveCount(0);
+  await archive.getByRole('button', { name: 'Cancel', exact: true }).click();
+
   const other = await browser.newContext({ baseURL: REVIEW_SITE, viewport: page.viewportSize(), isMobile: true, hasTouch: true });
   try {
     const peer = await other.newPage();
@@ -59,6 +78,9 @@ test('a guest opens and edits their own reflection in Your sits without a shop m
     await other.close();
   }
 
+  await page.goBack();
+  await expect(note).toHaveValue(EDITED);
+  await reflection.getByRole('link', { name: 'Your tables', exact: true }).click();
   await page.reload();
   await expect(archive.getByText(EDITED, { exact: true })).toBeVisible();
 });

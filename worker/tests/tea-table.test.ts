@@ -201,14 +201,25 @@ describe('the consent gate', () => {
   });
 
   it('shows a recap only once its host puts the published recap on the table', async () => {
-    const { env } = setup();
+    const { env, db } = setup();
     expect(keys(await table(env))).toEqual([]);
     expect((await putRecap(env, HOST)).status).toBe(200);
     expect(keys(await table(env))).toEqual(['recap:event-1']);
     // A draft recap cannot go on.
     expect((await putRecap(env, HOST, 'event-draft')).status).toBe(409);
     const sessions = await table(env, '?show=sessions');
-    expect(sessions.items[0]).toMatchObject({ kind: 'recap', slug: 'autumn-sit', title: 'Autumn sit', writing: 'We poured three oolongs.' });
+    expect(sessions.items[0]).toMatchObject({ kind: 'recap', slug: 'autumn-sit', title: 'Autumn sit', writing: 'We poured three oolongs.', session_day: '2026-11-20' });
+    for (const [stamp, zone, day] of [
+      ['2026-11-20T18:00:00Z', 'Asia/Makassar', '2026-11-21'],
+      ['2026-11-20T02:00:00Z', 'America/Los_Angeles', '2026-11-19'],
+      ['2026-11-20 23:45:00', 'Asia/Makassar', '2026-11-20'],
+      ['2026-11-20T18:00:00Z', 'unknown', '2026-11-20'],
+    ]) {
+      db.sqlite.prepare("UPDATE events SET event_date = ?, timezone = ? WHERE id = 'event-1'").run(stamp, zone);
+      const card = (await table(env, '?show=sessions')).items[0];
+      expect(card).toMatchObject({ session_date: stamp, session_day: day });
+      expect(card).not.toHaveProperty('timezone');
+    }
     expect(keys(await table(env, '?show=tastings'))).toEqual([]);
   });
 });

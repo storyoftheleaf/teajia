@@ -58,7 +58,12 @@ function SitDetail({ id, scope, renderPhotos }: SitExtras & { id: string; scope:
   const sit = query.data;
   if (!sit) {
     return query.isError ? (
-      <p className="mt-4 text-tea-text-sec" role="alert">Couldn’t open this private sit.</p>
+      <div role="alert" className="mt-4">
+        <h1 className="h2">Couldn’t open this private sit.</h1>
+        <Button variant="quiet" size="sm" disabled={query.isFetching} onClick={() => void query.refetch()}>
+          {query.isFetching ? 'Trying…' : 'Try again'}
+        </Button>
+      </div>
     ) : (
       <p className="mt-4 text-tea-text-sec" role="status">Opening private sit…</p>
     );

@@ -116,7 +116,8 @@ test('a failed seat recap can be retried after reloading a saved private reflect
   await page.context().setOffline(false);
   expect(await unsolicitedRetry).toBe(false);
   expect(attempts).toBe(1);
-  await retry.tap();
+  if (test.info().project.use.hasTouch) await retry.tap();
+  else await retry.click();
   await expect(note).toHaveValue(savedNote);
   expect(attempts).toBe(2);
 });
@@ -134,9 +135,17 @@ test('the guest keeps a reflection private and controls their contribution', asy
   await page.screenshot({ path: info.outputPath('private-reflection.png') });
 
   const entry = page.getByRole('region', { name: 'Your Guest Book entry' });
-  await entry.getByRole('textbox', { name: /Note/ }).fill(contribution);
+  const guestNote = entry.getByRole('textbox', { name: /Note/ });
+  const withdraw = entry.getByRole('button', { name: 'Withdraw entry', exact: true });
+  // W1 can leave this same fixture guest's public entry pending. Begin with a new, private draft.
+  await expect(guestNote.or(withdraw)).toBeVisible();
+  if (await withdraw.isVisible()) {
+    await withdraw.click();
+    await expect(entry.getByText('Entry withdrawn.')).toBeVisible();
+  }
+  await guestNote.fill(contribution);
   await expect(entry.getByRole('checkbox', { name: /public recap/ })).not.toBeChecked();
-  await entry.getByRole('button', { name: 'Send for review' }).click();
+  await entry.getByRole('button', { name: 'Send to the host', exact: true }).click();
   await expect(entry.getByText(contribution)).toBeVisible();
 
   const peerContext = await browser.newContext({ viewport: page.viewportSize()!, isMobile: true, hasTouch: true });
@@ -144,7 +153,18 @@ test('the guest keeps a reflection private and controls their contribution', asy
     await localOnly(peerContext);
     const peer = await peerContext.newPage();
     await signInFromSeat(peer, otherSeat, 'sol');
-    await expect(peer.getByRole('region', { name: 'Your Guest Book entry' })).toBeVisible();
+    // Sol's seat starts unclaimed. Signing in alone must not attach a guest's
+    // attendance to an account. Later widths can reuse the same fixture shop.
+    // A seat already linked to Sol can separately offer to keep its setup.
+    const keep = peer.getByRole('region', { name: 'Keep this sit' }).filter({ hasText: 'Its teas, your photos and your words' })
+      .getByRole('button', { name: 'Keep this sit', exact: true });
+    const peerEntry = peer.getByRole('region', { name: 'Your Guest Book entry' });
+    await expect(keep.or(peerEntry)).toBeVisible();
+    if (await keep.isVisible()) {
+      await expect(peer.getByRole('region', { name: 'Private reflection' })).toHaveCount(0);
+      await keep.click();
+    }
+    await expect(peerEntry).toBeVisible();
     await expect(peer.getByText(contribution)).toHaveCount(0);
     await expect(peer.getByRole('textbox', { name: 'Only you can read this' })).toHaveValue('');
     const peerSession = await login(peer, 'sol');

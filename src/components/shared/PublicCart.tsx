@@ -8,7 +8,6 @@ import { QRCodeSVG } from 'qrcode.react';
 import { buildOrderMessage, buildWhatsAppUrl } from '../../lib/whatsapp';
 import { internationalWhatsAppNumber } from '../../lib/whatsappContact';
 import { resolveContactChannels } from '../../lib/contact';
-import { useRates } from '../../admin/hooks/useAdminData';
 import { useShopPrice } from '../shop/shopPrice';
 import { useCartCatalogue } from '../../hooks/useCartCatalogue';
 import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';
@@ -178,7 +177,6 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
   const saving = useRef(false);
   const formRef = useRef<HTMLFormElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const currency = useAppStore(s => s.currency);
   const setCurrency = useAppStore(s => s.setCurrency);
   const clearPublicCart = useAppStore(s => s.clearPublicCart);
   // The basket is kept in the browser: price it again from today's catalogue each time it opens.
@@ -190,7 +188,6 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
     const moved = repricePublicCart(catalogue);
     if (moved.length) setRepricedIds(previous => [...new Set([...previous, ...moved])]);
   }, [catalogue, repricePublicCart]);
-  const { data: rates = [] } = useRates();
   const shopPrice = useShopPrice();
   const isFixedPackOrder = (placedOrder?.items ?? cart).some(item => item.exactPackPriceUsd != null);
   const channels = resolveContactChannels({ whatsappNumber: isFixedPackOrder ? undefined : whatsappNumber, email: contactEmail, message: '' });
@@ -489,8 +486,8 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
         <Icons.Close className="w-5 h-5" />
       </button>
       <h2 className="flex-1 min-w-0 font-display text-ui-22 leading-none text-tea-text">{placedOrder ? 'Request received' : 'Your order'}</h2>
-      {!placedOrder && !isFixedPackOrder && rates.length > 0 && <select aria-label="Currency" value={currency} onChange={event => setCurrency(event.target.value as Currency)} disabled={isPersisting} className="checkout-currency">
-        {rates.map(rate => <option key={rate.currency} value={rate.currency}>{rate.currency}</option>)}
+      {!placedOrder && !isFixedPackOrder && <select aria-label="Currency" value={shopPrice.code} onChange={event => setCurrency(event.target.value as Currency)} disabled={isPersisting} className="checkout-currency">
+        {shopPrice.currencyCodes.map(code => <option key={code} value={code}>{code}</option>)}
       </select>}
     </div>
     <div ref={scrollRef} className="flex-1 min-h-0 overflow-y-auto tea-card-scroll px-4 pt-1 pb-6">
@@ -638,14 +635,14 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
         : placedOrder ? receiptWhatsApp && placedOrder.viaWhatsApp && !placedOrder.paymentDeadline
         ? <a className="btn-primary btn-primary-lg w-full whitespace-nowrap btn-words" href={buildWhatsAppUrl(receiptWhatsApp, receiptMessage)} target="_blank" rel="noopener noreferrer">Discuss this order on WhatsApp</a>
         : <Button fullWidth onClick={onClose}>Continue browsing</Button> : cart.length > 0 ? <>
-        <div className="flex items-center gap-4">
-          <div className="flex flex-col gap-1 shrink-0">
-            <span className="num text-ui-26 leading-none text-tea-text"><span className="sr-only">{cart.every(item => item.category === 'tea') ? 'Tea subtotal' : 'Tea & teaware subtotal'} </span>{formatTotal(subtotal)}</span>
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <div className="flex flex-auto flex-col gap-1">
+            <span className="num whitespace-nowrap text-ui-26 leading-none text-tea-text"><span className="sr-only">{cart.every(item => item.category === 'tea') ? 'Tea subtotal' : 'Tea & teaware subtotal'} </span>{formatTotal(subtotal)}</span>
             <span className="font-body text-ui-11 leading-none text-tea-text-sec">{elsewhere ? 'We answer on WhatsApp' : details.delivery === 'bali-pickup' ? 'Free pickup' : 'Shipping charged later'}</span>
           </div>
           {elsewhere && askElsewhere
-            ? <a className="btn-primary btn-primary-lg flex-1 min-w-0 whitespace-nowrap" href={buildWhatsAppUrl(whatsappNumber!, elsewhereMessage)} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
-            : <Button type="submit" form="checkout-form" fullWidth className="flex-1 min-w-0 " loading={isPersisting} disabled={unavailable}>{isPersisting ? 'Saving request…' : 'Place order request'}</Button>}
+            ? <a className="btn-primary btn-words btn-sm grow shrink-0" href={buildWhatsAppUrl(whatsappNumber!, elsewhereMessage)} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+            : <Button type="submit" form="checkout-form" size="sm" className="btn-words grow shrink-0" loading={isPersisting} disabled={unavailable}>{isPersisting ? 'Saving request…' : 'Place order request'}</Button>}
         </div>
       </> : <Button variant="secondary" fullWidth onClick={onClose}>Continue browsing</Button>}
     </div></div>

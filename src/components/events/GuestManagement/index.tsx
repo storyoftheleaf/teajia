@@ -148,7 +148,7 @@ const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: num
     || (isError && !(error instanceof ApiError));
   if (!data && keptWay && offline) {
     return (
-      <main className="page-bleed min-h-screen bg-tea-bg px-4 pt-8 pb-nav" data-kept-way>
+      <div className="page-bleed min-h-screen bg-tea-bg px-4 pt-8 pb-nav" data-kept-way>
         <div className="mx-auto max-w-lg">
           {keptWay.title && <h1 className="h1 mb-2">{keptWay.title}</h1>}
           <p className="body-light mb-6" role="status">No signal. This is the way in, kept on this phone.</p>
@@ -157,7 +157,7 @@ const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: num
             <VenueGuide venueGuide={keptWay.guide} mapLink={keptWay.map_link ?? undefined} fromKept={magicToken} />
           </Suspense>
         </div>
-      </main>
+      </div>
     );
   }
 
@@ -242,9 +242,9 @@ const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: num
   }
   if (isCompleted && afterSitCredential) {
     return (
-      <main className="page-bleed min-h-screen bg-tea-bg pb-nav">
+      <div className="page-bleed min-h-screen bg-tea-bg px-4 pb-nav md:px-6">
         <Suspense fallback={null}><AfterSitContent key={magicToken} credential={afterSitCredential} seatToken={magicToken} onAddToCart={onAddToCart} /></Suspense>
-      </main>
+      </div>
     );
   }
   if (isCompleted && afterSitError) {

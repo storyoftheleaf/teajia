@@ -13,7 +13,7 @@ import type { PhoneGroupBy } from './inventory/phone/groupStock';
 import type { SupplierOrder } from './inventory/supplierOrder';
 import type { Product } from '../types';
 import { curateHoldingAsProduct, linkedEntryId, productSampleHolding } from './inventory/sampleRows';
-import { linkProductToCurate } from './inventory/phone/sampleDecisions';
+import { linkProductToCurate, saveSampleRowQuote } from './inventory/phone/sampleDecisions';
 import { notInStockHoldingsQuery } from './inventory/sampleHoldings';
 
 type Portion = { id: string; name: string; grams: number | null; status: string; compass_entry_id: string };
@@ -87,7 +87,10 @@ export function CurateSamplesView({ search = '', groupBy = 'vendor', supplierOrd
  // Sampling is a state of a tea (Adrian, 2026-10-11): a shelf product bought to
  // sample is one more sample row here, and one that already has a Curate record
  // is never shown twice.
- const productRows = useMemo(() => products.map(p => productSampleHolding(p, linkedEntryId(p, compassEntries))), [products, compassEntries]);
+ const productRows = useMemo(() => products.map(p => {
+  const id = linkedEntryId(p, compassEntries);
+  return productSampleHolding(p, id, id ? compassEntries.find(entry => entry.id === id) : null);
+ }), [products, compassEntries]);
  const productById = useMemo(() => new Map(products.map(p => [p.id, p])), [products]);
  // Link against the whole shelf, not only the matching rows: filtering a bought
  // sample out must not bring its Curate holding back as a second route to it.
@@ -104,9 +107,9 @@ export function CurateSamplesView({ search = '', groupBy = 'vendor', supplierOrd
  const writesFor = (h: Holding) => {
   const p = productOf(h);
   if (!p || !onProductUpdate) return undefined;
-  const typed = (t: string) => (t.trim() === '' ? null : Number(t.trim()));
+  const entryId = linkedEntryId(p, compassEntries);
   return {
-   quote: async (field: 'amount' | 'grams', text: string) => onProductUpdate(p.id, field === 'amount' ? 'costAmount' : 'quantityPurchased', typed(text)),
+   quote: (field: 'amount' | 'grams', text: string) => saveSampleRowQuote(p.id, entryId, field, text, onProductUpdate),
    houseName: async (text: string) => onProductUpdate(p.id, 'givenName', text),
    resolveId: () => linkProductToCurate(p),
   };

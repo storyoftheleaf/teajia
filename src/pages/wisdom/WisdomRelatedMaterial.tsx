@@ -56,19 +56,19 @@ export const WisdomRelatedMaterialError: React.FC<{ onRetry: () => void }> = ({ 
 );
 
 export const WisdomHiddenEntryNotice: React.FC = () => (
-  <main className="mx-auto flex min-h-[60vh] max-w-xl flex-col items-center justify-center px-6 text-center">
+  <section className="mx-auto flex min-h-[60vh] max-w-xl flex-col items-center justify-center px-6 text-center">
     <h1 className="font-display text-ui-28 text-tea-text">This Wisdom entry is not public</h1>
     <p className="mt-3 text-ui-13 leading-relaxed text-tea-text-sec">It is being reviewed and may return to the reference later.</p>
     <Link to="/wisdom" className="tap-target mt-5 text-ui-12 text-tea-gold hover:text-tea-gold-lt">Browse wisdom</Link>
-  </main>
+  </section>
 );
 
 export const WisdomStateUnavailableNotice: React.FC<{ onRetry: () => void }> = ({ onRetry }) => (
-  <main className="mx-auto flex min-h-[60vh] max-w-xl flex-col items-center justify-center px-6 text-center" role="alert">
+  <section className="mx-auto flex min-h-[60vh] max-w-xl flex-col items-center justify-center px-6 text-center" role="alert">
     <h1 className="font-display text-ui-28 text-tea-text">Wisdom entry cannot be checked</h1>
     <p className="mt-3 text-ui-13 leading-relaxed text-tea-text-sec">Its publication state is temporarily unavailable, so the entry is withheld.</p>
     <button type="button" onClick={onRetry} className="tap-target mt-5 text-ui-12 text-tea-gold hover:text-tea-gold-lt">Try again</button>
-  </main>
+  </section>
 );
 
 type PublicRelatedState = { status: 'loading' | 'ready' | 'error'; data: PublicWisdomRelated | null; retry: number };
@@ -93,7 +93,7 @@ const useWisdomPublicState = (identity: WisdomNodeIdentity) => {
     let active = true;
     setState(current => ({ ...current, status: 'loading' }));
     wisdomRelationsApi.publicState(identity).then(
-      data => { if (active) setState(current => ({ ...current, status: 'ready', publicState: data.public_state })); },
+      data => { if (active) setState(current => ({ ...current, status: 'ready', publicState: data.is_public ? data.public_state : 'hidden' })); },
       () => { if (active) setState(current => ({ ...current, status: 'error' })); },
     );
     return () => { active = false; };
@@ -101,11 +101,19 @@ const useWisdomPublicState = (identity: WisdomNodeIdentity) => {
   return { ...state, refetch: () => setState(current => ({ ...current, retry: current.retry + 1 })) };
 };
 
-export const WisdomPublicStateGate: React.FC<{ identity: WisdomNodeIdentity; children: React.ReactNode }> = ({ identity, children }) => {
+type GateProps = { identity: WisdomNodeIdentity; children: React.ReactNode };
+
+// Moving directly between two entries of one kind must not reuse the first
+// entry's permission, even for the frame before the next effect runs.
+export const WisdomPublicStateGate: React.FC<GateProps> = props => (
+  <CheckedWisdomEntry key={`${props.identity.nodeType}/${props.identity.nodeId}`} {...props} />
+);
+
+const CheckedWisdomEntry: React.FC<GateProps> = ({ identity, children }) => {
   const query = useWisdomPublicState(identity);
   if (typeof window === 'undefined') return <>{children}</>;
   if (query.status === 'loading') {
-    return <main className="mx-auto min-h-[60vh] max-w-3xl px-6 py-16" aria-label="Wisdom entry loading"><div className="h-40 animate-pulse rounded-md bg-tea-accent-sub" /></main>;
+    return <section className="mx-auto min-h-[60vh] max-w-3xl px-6 py-16" aria-label="Wisdom entry loading"><div className="h-40 animate-pulse rounded-md bg-tea-accent-sub" /></section>;
   }
   if (query.status === 'error') return <WisdomStateUnavailableNotice onRetry={query.refetch} />;
   if (query.publicState === 'hidden') return <WisdomHiddenEntryNotice />;

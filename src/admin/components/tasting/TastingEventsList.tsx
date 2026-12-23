@@ -3,6 +3,8 @@ import { useQuery } from '@tanstack/react-query';
 import { Plus, Users } from 'lucide-react';
 import { TeaCup } from '../../../components/TeaCupIcon';
 import { api } from '../../../lib/api';
+import { usePrivateQueryScope } from '../../hooks/usePrivateQueryScope';
+import { Trouble } from '../Sheet';
 import { STATUS_PILL_BASE, STATUS_PILL_VARIANTS } from '../../constants';
 
 interface SessionRow {
@@ -24,8 +26,11 @@ function formatWhen(iso: string): string {
 
 export function TastingEventsList() {
   const navigate = useNavigate();
-  const { data, isLoading } = useQuery<{ sessions: SessionRow[] }>({
-    queryKey: ['tasting-sessions'],
+  const scope = usePrivateQueryScope();
+  const { data, isLoading, isError, refetch } = useQuery<{ sessions: SessionRow[] }>({
+    queryKey: ['tasting-sessions', ...scope.key],
+    enabled: scope.ready,
+    retry: false,
     queryFn: () => api.sessions.list({ limit: 50 }),
     staleTime: 15_000,
   });
@@ -46,9 +51,10 @@ export function TastingEventsList() {
         </button>
       </header>
 
-      <main className="flex-1 overflow-auto px-6 py-6 pb-nav-gap">
-        {isLoading && <p role="status" className="text-ui-13 text-tea-text-sec">Loading…</p>}
-        {!isLoading && sessions.length === 0 && (
+      <div className="flex-1 overflow-auto px-6 py-6 pb-nav-gap">
+        {(isLoading || !scope.ready) && <p role="status" className="text-ui-13 text-tea-text-sec">Loading…</p>}
+        {isError && <Trouble onRetry={() => void refetch()}>Couldn’t load tasting events.</Trouble>}
+        {scope.ready && !isLoading && !isError && sessions.length === 0 && (
           <div className="max-w-md mx-auto text-center py-16">
             <p className="font-display font-normal text-ui-20 text-tea-text mb-2">
               No tasting events yet
@@ -103,7 +109,7 @@ export function TastingEventsList() {
             );
           })}
         </ul>
-      </main>
+      </div>
     </div>
   );
 }

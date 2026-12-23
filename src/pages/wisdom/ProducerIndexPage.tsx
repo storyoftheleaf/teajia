@@ -21,7 +21,7 @@
  * relation to the other, because the relation only groups in one direction, and
  * pretending otherwise would be a device with nothing under it.
  */
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { PRODUCERS, marksOf, type Producer } from '../../wisdom';
 import {
@@ -40,6 +40,7 @@ import {
   RunningHead,
   SPACE,
   SearchEverywhere,
+  useWisdomFilters,
   ViewSwitch,
   WisdomSubNav,
   WisdomToolbar,
@@ -103,8 +104,7 @@ const ProducerRows: React.FC<{ rows: Producer[] }> = ({ rows }) => (
 
 const ProducerIndexPage: React.FC = () => {
   // Grouped by default, the same as Marks. See the note at the top of the file.
-  const [view, setView] = useState<View>('kind');
-  const [query, setQuery] = useState('');
+  const { view, setView, query, setQuery } = useWisdomFilters(VIEWS);
   const publicState = usePublicWisdomEntries('producer', PRODUCERS);
   const visible = useMemo(
     () => publicState.entries.filter(producer => matches(producer, query)).sort(byName),

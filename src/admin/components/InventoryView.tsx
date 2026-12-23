@@ -3,7 +3,7 @@ import { STOCK_RECORD_PARTS, type StockRecordPart } from '../../lib/sharedTeaRec
 import { StockHeadingStudy } from './inventory/stock/StockHeadingStudy';
 import type { InventoryFacetFilter } from './inventory/domain';
 import { renderedRowIds, shiftRangeIds } from './inventory/selectionRange';
-import { preparationHeadings, preparationHeadingText, summaryStatusOnRefetch } from './inventory/domain';
+import { preparationHeadings, preparationHeadingText, stockQuantityLabel, summaryStatusOnRefetch } from './inventory/domain';
 import { StockBrowseBar, type StockBrowseProps } from './inventory/stock/StockBrowseBar';
 import { useSampleSteps } from './inventory/stock/StockSampleSteps';
 import { useOnTheWay, WAY_COLUMNS } from './inventory/stock/OnTheWay';
@@ -2097,6 +2097,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
   </StockBrowseBar>;
   const unifiedHeaderRows = (
           <div className="bg-tea-bg">
+            <h1 className="sr-only">Stock</h1>
             {/* Tier 1: corpus, find, scope, actions */}
             {rooms.rail ? <StockDeskTop search={{ value: searchQuery, onChange: value => onSearchQueryChange?.(value), label: inventoryCategory === 'tea' ? 'Search tea or source' : 'Search teaware', inputRef: mobileSearchInputRef, extra: <SourceSuggestions sources={matchingVendorSuggestions} onPick={name => { onSearchQueryChange?.(''); setFilter('vendor', name); }} /> }}
               onAdd={onAddClick} onSale={() => setInvoiceFromInventoryOpen(true)} onView={() => setShowAdjust(true)}
@@ -2470,7 +2471,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                       <button type="button" className="stock-group-main-toggle" aria-label={`${isCollapsed ? 'Expand' : 'Collapse'} ${groupLabel}`} aria-expanded={!isCollapsed} onClick={() => toggleCollapsedGroup(groupKey)}>
                         <span className="stock-group-name">{groupLabel}</span>{inventoryGroupBy === 'vendor' && <SupplierCode label={groupLabel} items={items} cardOf={supplierCard} />}
                         {!way.on && <StockGroupFlags items={items} />}
-                        <span className="stock-group-summary"><span>{items.length} {inventoryCategory === 'teaware' ? (items.length === 1 ? 'item' : 'items') : items.length === 1 ? 'tea' : 'teas'}</span>{way.on ? coming?.summary.map(text => <span key={text}>{text}</span>) : <><span>{totalStock}{inventoryCategory === 'teaware' ? ' units' : ' g'}</span><span>{totalRetail === null ? '—' : `$${fmtNum(totalRetail)}`}</span></>}</span>
+                        <span className="stock-group-summary"><span>{items.length} {inventoryCategory === 'teaware' ? (items.length === 1 ? 'item' : 'items') : items.length === 1 ? 'tea' : 'teas'}</span>{way.on ? coming?.summary.map(text => <span key={text}>{text}</span>) : <><span>{stockQuantityLabel(totalStock)}{inventoryCategory === 'teaware' ? ' units' : ' g'}</span><span>{totalRetail === null ? '—' : `$${fmtNum(totalRetail)}`}</span></>}</span>
                       </button>
                       <div className="stock-group-actions">
                         {coming?.action}
@@ -2513,6 +2514,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                                   focusedCol={focusedCell?.row === globalIdx ? (focusedCell.col ?? null) : null}
                                   isEditMode={isEditMode}
                                   costRateToUsd={costRateToUsd}
+                                  sampleQuoteRates={rates}
                                   shopFreightPerKgUsd={teaFallbackFreightUsd(product, shopFreight.perKgUsd)}
                                   visibleCols={renderCols}
                                   splitViewCols={renderSplitCols}
@@ -2611,6 +2613,7 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                               focusedCol={focusedCell?.row === globalIdx ? (focusedCell.col ?? null) : null}
                               isEditMode={isEditMode}
                               costRateToUsd={costRateToUsd}
+                              sampleQuoteRates={rates}
                               shopFreightPerKgUsd={teaFallbackFreightUsd(product, shopFreight.perKgUsd)}
                               visibleCols={renderCols}
                               splitViewCols={renderSplitCols}

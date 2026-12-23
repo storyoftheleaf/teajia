@@ -11,10 +11,11 @@
  * need saying what they hold. It is set as prose in sentence case, not as the
  * 10px caps the reference used to run under every row on every page.
  */
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
+import { LoadFailed } from '../../components/shared/LoadFailed';
 import { useTeaReferenceCatalogue } from '../../wisdom/reference/client';
 import { ReadRoomMasthead } from '../read/immersive';
-import { useSearchParams } from 'react-router-dom';
+import { usePublicWisdomVisibility, type PublicWisdomNodeState } from './publicIndexVisibility';
 import { ChipKindRow } from './ChipKindRow';
 import { Helmet } from 'react-helmet-async';
 import { CULTIVARS, MARKS, NAMED_TEAS, PRODUCERS, REGIONS, STYLES } from '../../wisdom';
@@ -28,6 +29,7 @@ import {
   MEASURE,
   PAGE,
   NoMatch,
+  useWisdomQuery,
   QUIET_LINK,
   SPACE,
   SectionHead,
@@ -95,7 +97,8 @@ export const HIT_LIMIT = 40;
 
 export const WisdomHomeContent: React.FC<{
   holdings?: Holding[];
-  search?: (query: string, limit: number) => HoldingHit[];
+  search?: (query: string, limit: number, states?: readonly PublicWisdomNodeState[]) => HoldingHit[];
+  visibility?: ReturnType<typeof usePublicWisdomVisibility>;
   previewDiagnostic?: string;
   previewDataset?: boolean;
   pageClassName?: string;
@@ -105,6 +108,7 @@ export const WisdomHomeContent: React.FC<{
   holdings = PUBLISHED_WISDOM_HOLDINGS,
   leading = [],
   search = searchHoldings,
+  visibility,
   previewDiagnostic,
   previewDataset = false,
   pageClassName = PAGE,
@@ -112,10 +116,11 @@ export const WisdomHomeContent: React.FC<{
   // Every index carries a line across to this search, and it carries the words
   // already typed. Arriving here with the field empty would have made the trip
   // cost the reader their own question.
-  const [params] = useSearchParams();
-  const [query, setQuery] = useState(() => params.get('q') ?? '');
+  const { query, setQuery } = useWisdomQuery();
   const searching = query.trim().length > 0;
-  const hits = useMemo(() => search(query, HIT_LIMIT), [query, search]);
+  const searchReady = !visibility || visibility.status === 'ready';
+  const hits = useMemo(() => searchReady ? search(query, HIT_LIMIT, visibility?.states) : [],
+    [query, search, searchReady, visibility?.states]);
   const totalEntries = holdings.reduce((sum, holding) => sum + holding.count, 0);
 
   const structuredData = {
@@ -164,7 +169,7 @@ export const WisdomHomeContent: React.FC<{
           onQueryChange={setQuery}
           placeholder="Search every holding"
           searchLabel="Search every holding by name, Chinese name, alias, or the place and maker a record names"
-          visible={searching ? hits.length : totalEntries}
+          visible={searching && searchReady ? hits.length : totalEntries}
           total={totalEntries}
           noun="entries"
         >
@@ -192,7 +197,11 @@ export const WisdomHomeContent: React.FC<{
           </p>
         )}
 
-        {searching && hits.length === 0 && <NoMatch noun="entry" query={query} />}
+        {searching && visibility?.status === 'loading' && <p role="status" className={FACT}>Searching…</p>}
+        {searching && visibility?.status === 'error' && (
+          <LoadFailed sentence="Search results could not be loaded." onRetry={visibility.retry} />
+        )}
+        {searching && searchReady && hits.length === 0 && <NoMatch noun="entry" query={query} allHoldings />}
 
         {searching && hits.length > 0 && (
           <IndexList>
@@ -253,7 +262,8 @@ export function teaTypesHolding(catalogue: { families: unknown[]; types: unknown
 
 const WisdomHomePage: React.FC = () => {
   const { catalogue } = useTeaReferenceCatalogue();
-  return <WisdomHomeContent leading={[teaTypesHolding(catalogue)]} />;
+  const visibility = usePublicWisdomVisibility();
+  return <WisdomHomeContent leading={[teaTypesHolding(catalogue)]} visibility={visibility} />;
 };
 
 export default WisdomHomePage;

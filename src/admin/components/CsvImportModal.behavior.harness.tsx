@@ -4,6 +4,8 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { api } from '../../lib/api';
 import { ToastProvider } from './Toast';
 import { CsvImportModal } from './CsvImportModal';
+import '../../styles/tailwind.css';
+import '../../styles/card-utilities.css';
 
 /**
  * Harness for `CsvImportModal.behavior.test.ts`, following the pattern in

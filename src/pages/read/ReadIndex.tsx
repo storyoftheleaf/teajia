@@ -14,6 +14,7 @@
  */
 import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { EmblemLoader } from '../../components/shared/EmblemLoader';
+import { LoadFailed } from '../../components/shared/LoadFailed';
 import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import { useQuery } from '@tanstack/react-query';
@@ -325,6 +326,11 @@ const ReadIndex: React.FC = () => {
   // the map, so every count and filter below reads `states`. A visitor's list
   // waits for current publication state before showing the curated pieces.
   const { states, settled, verified } = useReadPublishState('/read');
+  const [retrying, setRetrying] = useState(false);
+  const retryContents = async () => {
+    setRetrying(true);
+    try { await loadReadPublishState(true); } finally { setRetrying(false); }
+  };
   const ready = isAdmin || (settled && verified && !checking);
   const room = useRef<HTMLDivElement>(null);
   const lastRoomHeight = useRef(0);
@@ -396,6 +402,10 @@ const ReadIndex: React.FC = () => {
             {ready && INDEX_GROUPS.map((group) => (
               <GroupBlock key={group.label} group={group} isAdmin={isAdmin} states={states} />
             ))}
+            {!isAdmin && !checking && settled && !verified && (
+              retrying ? <p role="status" className="text-ui-14 text-tea-text-sec">Loading stories…</p>
+                : <LoadFailed sentence="The stories could not be loaded." onRetry={retryContents} />
+            )}
             {/* Public empty state, only when a visitor has no live pieces yet. */}
             {!isAdmin && ready && liveCount === 0 && (
               <p style={{ fontFamily: F.display, fontStyle: 'italic', fontSize: 18, lineHeight: 1.55, color: C.dim, margin: '38px 2px 0', maxWidth: 460 }}>
@@ -409,7 +419,7 @@ const ReadIndex: React.FC = () => {
               piece is live; the owner always sees the full designed rail. When
               a visitor has no live featured pieces, the rail hides entirely so
               the page never shows a broken or empty feature. */}
-          <aside className="tj-rail" style={{ position: 'sticky', top: 88, display: (placedStory || canSee('/read/porcelain-and-tea') || canSee('/read/legend') || canSee('/read/tea-house')) ? 'block' : 'none' }}>
+          <section aria-label={ROOM.rail} className="tj-rail" style={{ position: 'sticky', top: 88, display: (placedStory || canSee('/read/porcelain-and-tea') || canSee('/read/legend') || canSee('/read/tea-house')) ? 'block' : 'none' }}>
             <div style={{ ...READ_ROOM_LABEL, marginBottom: 18 }}>
               {ROOM.rail}
             </div>
@@ -463,7 +473,7 @@ const ReadIndex: React.FC = () => {
                 Offer a piece
               </Link>
             )}
-          </aside>
+          </section>
         </div>
 
         {/* TEMPLATES ROOM, owner only, real login gate */}

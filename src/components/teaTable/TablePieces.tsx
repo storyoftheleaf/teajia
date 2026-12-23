@@ -23,11 +23,14 @@ const CHINESE_FONT_STACK = "'Noto Serif SC','Cormorant Garamond',serif";
 export const quietLink = 'tap-target text-tea-text underline decoration-tea-border underline-offset-4 hover:text-tea-gold-lt';
 
 /** "9 December", with the year only when it is not this one. */
-export function tableDay(value: string): string {
+export function tableDay(value: string, calendarDay = false): string {
   const date = teaTableMoment(value);
   if (Number.isNaN(date.getTime())) return '';
-  const sameYear = date.getFullYear() === new Date().getFullYear();
-  return date.toLocaleDateString('en-GB', sameYear ? { day: 'numeric', month: 'long' } : { day: 'numeric', month: 'long', year: 'numeric' });
+  const year = (d: Date) => calendarDay ? d.getUTCFullYear() : d.getFullYear();
+  return date.toLocaleDateString('en-GB', {
+    timeZone: calendarDay ? 'UTC' : undefined, day: 'numeric', month: 'long',
+    year: year(date) === year(new Date()) ? undefined : 'numeric',
+  });
 }
 
 /** The frame every piece shares: kicker, title, sheet, then its words and its doors. */
@@ -114,7 +117,7 @@ export function SitPiece({ item }: { item: TeaTableRecap }) {
   const showPourers = pourers.length > 0 && !severalPourers;
   return (
     <TablePiece
-      kicker={<>A sit · {tableDay(item.session_date)}</>}
+      kicker={<>A sit · {tableDay(item.session_day || item.session_date, true)}</>}
       title={<Link to={recapPath(item.slug)} className="hover:text-tea-gold">{item.title}</Link>}
       sheet={<PhotoSheet photos={photos} label={`Photographs from ${item.title}`} testId="tea-table-sheet" />}
       actions={<AddSitPhoto slug={item.slug} />}>

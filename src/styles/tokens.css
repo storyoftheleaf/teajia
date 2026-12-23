@@ -383,6 +383,22 @@
 /* Home's door words: small and close-set on a phone so the photograph shows; body size beside it from lg. */
 .type-door-words      { font-family: var(--font-body); font-size: var(--fs-small); font-weight: var(--fw-medium); line-height: 1.375; }
 @media (min-width: 1024px) { .type-door-words { font-size: var(--fs-body); line-height: var(--lh-body); } }
+
+/* Use the space left for the sheet, including when the keyboard is open.
+   On a short sheet its contents share one scroll area. CSS queries cannot
+   take a var() breakpoint, so the threshold lives here with its size rules. */
+.fit-sheet { container: sheet / size; }
+.fit-sheet-body { overflow: auto; }
+@container sheet (max-height: 600px) {
+  .fit-sheet-body { overflow: visible; }
+  .fit-sheet-bars > :first-child, .fit-sheet-bars > :last-child { padding-block: var(--space-1); }
+  .fit-sheet-window {
+    --sheet-list-flex: none;
+    --sheet-list-height: none;
+    --sheet-list-overflow: visible;
+    --sheet-heading-position: static;
+  }
+}
 .type-door-title      { font-family: var(--font-display); font-size: clamp(32px, 3.2vw, 46px); font-weight: var(--fw-medium); line-height: 1.06; }
 .type-small-caps      { font-family: var(--font-body); font-size: var(--fs-small-caps); font-weight: var(--fw-medium); line-height: var(--lh-label); letter-spacing: var(--ls-small-caps); text-transform: lowercase; font-variant-caps: small-caps; font-style: normal; }
 .type-label           { font-family: var(--font-sans); font-size: var(--fs-label); font-weight: var(--fw-semibold); line-height: var(--lh-label); letter-spacing: var(--ls-label); text-transform: uppercase; }
@@ -593,8 +609,11 @@
   --tea-gold-rgb: 142 109 46;
   --tea-gold-lt: #a88340;
   --tea-gold-lt-rgb: 168 131 64;
-  --tea-readgold: #8e6d2e;
-  --tea-readgold-rgb: 142 109 46;
+  /* Use the existing, deeper solid bronzes for words on parchment.
+     Keep the lighter accent and keylines for marks, borders and backgrounds. */
+  --tea-readgold-rgb: 110 83 35;
+  --tea-readgold: rgb(var(--tea-readgold-rgb));
+  --tea-readgold-lt-rgb: 128 98 41;
   /* Derived from --tea-gold-rgb at canonical alpha (light mode uses slightly higher to read on parchment) */
   --tea-border: rgb(var(--tea-gold-rgb) / 0.16);
   --tea-accent-sub: rgb(var(--tea-gold-rgb) / 0.12);
@@ -797,8 +816,9 @@
   --tea-vignette-color: rgba(240, 235, 228, 0.10);
   --tea-warn: #8a5510;
   --tea-warn-rgb: 138 85 16;
-  --tea-gold-solid: #806229;
-  --tea-gold-solid-hover: #6e5323;
+  --stock-kind-label: var(--tea-text-sec);
+  --tea-gold-solid: rgb(var(--tea-readgold-lt-rgb));
+  --tea-gold-solid-hover: var(--tea-readgold);
   --tea-shadow-rgb: 24 19 14;
 
   /* Read section, light mode. `cream` and `ink` both land on --tea-text:
@@ -815,9 +835,9 @@
   --tj-read-taupe: var(--tea-text-sec);
   --tj-read-voice: #6b5432; /* about 6:1 on the light ground */
   --tj-read-dim: var(--tea-text-dim);
-  --tj-read-gold-default: var(--tea-gold);
-  --tj-read-gold-lt-default: var(--tea-gold-lt);
-  --tj-read-gold-rgb: var(--tea-gold-rgb);
+  --tj-read-gold-default: var(--tea-readgold);
+  --tj-read-gold-lt-default: rgb(var(--tea-readgold-lt-rgb));
+  --tj-read-gold-rgb: var(--tea-readgold-rgb);
   --tj-read-card-from: var(--tea-elevated);
   --tj-read-card-to: var(--tea-surface);
   --tj-read-plate-from: var(--tea-elevated);
@@ -850,6 +870,8 @@
    ============================================ */
 
 .dark {
+  --stock-kind-label: initial;
+  --tea-readgold-lt-rgb: var(--tea-gold-lt-rgb);
   /* HARMONIZED with the site-wide tea-* tokens (src/styles/tailwind.css).
      The admin-card structural system (bg → surface → input each lighter,
      gold as the sole accent, AA-contrast text floors) is preserved, only
@@ -1091,7 +1113,7 @@ body {
   font-weight: var(--btn-weight);
   letter-spacing: var(--btn-track);
   text-transform: uppercase;
-  color: var(--tea-gold-lt);
+  color: rgb(var(--tea-readgold-lt-rgb, var(--tea-gold-lt-rgb)));
 }
 .tea-product-ribbon > .btn-quiet:hover { color: var(--tea-text); }
 .tea-product-ribbon > .btn-quiet + .btn-quiet { border-inline-start: var(--border-w) solid var(--tea-keyline); }
@@ -1290,18 +1312,41 @@ html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-fl
 
 /* Bottom capsule: keep the compact phone fit, then recover the balanced
    half-share spacing established in October as the bar grows. */
-.bottom-nav-label { font-family: var(--font-body); font-size: calc(var(--fs-ui-14) * var(--display-small-scale)); }
+.bottom-nav-label { flex: none; font-family: var(--font-body); font-size: calc(var(--fs-ui-14) * var(--display-small-scale)); }
 .bottom-nav-bar button { min-inline-size: var(--tap-min); }
-/* The end controls have their own touch area. Keep the word extensions
-   within their wing so they cannot intercept a tap on either icon. */
+/* Clip the two pairs at the neighbouring icons. Each button owns its
+   space. Extending its hit area over the following word made the end of
+   Read open Tea table and the end of Offerings open Shop. */
 .bottom-nav-wing { overflow: clip; }
-/* Equidistant (Adrian, 2026-11-27): no box is wider than what it draws, and an
-   equal spacer sits before, between and after the words of each half. Each
-   word's tap area reaches past its ink on a layer that takes no room. */
-.bottom-nav-center { padding-inline: 0; }
-.bottom-nav-bar .bottom-nav-word, .bottom-nav-bar .bottom-nav-center { min-inline-size: 0; }
-.bottom-nav-word::after { content: ''; position: absolute; inset-block: 0; inset-inline: calc(var(--space-2) * -1.25); }
-.bottom-nav-spacer { display: block; flex: 1 1 0; min-inline-size: 0; }
+.bottom-nav-center { padding-inline: var(--border-w); }
+.bottom-nav-bar .bottom-nav-word { flex: 1 1 auto; min-inline-size: min-content; }
+/* Two shares on the outside and one on each side of the middle gap keep
+   the ink equidistant. The small seams between controls take no taps. */
+.bottom-nav-spacer { flex: 0 1 calc(var(--border-w) / 2); }
+.bottom-nav-word::before, .bottom-nav-word::after { content: ''; flex: 1 1 0; }
+.bottom-nav-word:first-of-type::before, .bottom-nav-word:last-of-type::after { flex-grow: 2; }
+@media (pointer: coarse) {
+  /* A home indicator adds to the side inset. Keep that space tappable. */
+  .bottom-nav-bar { --nav-hit-edge: max(0px, calc(var(--bottom-nav-side) - var(--bottom-nav-side-base))); }
+  .bottom-nav-menu { margin-inline-start: calc(-1 * var(--nav-hit-edge)); }
+  .bottom-nav-account { margin-inline-end: calc(-1 * var(--nav-hit-edge)); }
+}
+@media (pointer: coarse) and (max-width: 389px) {
+  /* Borrow the inset beside the capsule, leaving the icons inside it. */
+  .bottom-nav-bar { --nav-hit-edge: min(calc(var(--bottom-nav-side) + var(--border-w)), var(--space-2)); }
+  .bottom-nav-center svg { max-block-size: var(--fs-ui-16); }
+}
+@media (pointer: coarse) and (max-width: 360px) {
+  .bottom-nav-bar .bottom-nav-word { min-inline-size: var(--tap-min); }
+}
+@media (pointer: coarse) and (max-width: 349px) {
+  .bottom-nav-wing:first-of-type .bottom-nav-word:first-of-type::before,
+  .bottom-nav-wing:last-of-type .bottom-nav-word:last-of-type::after { flex-grow: 1; }
+  .bottom-nav-center svg { max-block-size: var(--fs-ui-11); }
+}
+@media (pointer: coarse) and (max-width: 339px) {
+  .bottom-nav-bar .bottom-nav-label { letter-spacing: calc(var(--ls-nav) / -2); }
+}
 /* Where the capsule rests (Adrian, 2026-11-30: "fit on the iPhone
    aesthetic"). On a phone with a home indicator it sits low, just clear of
    the indicator, and a little in from the sides, so it floats inside the
@@ -1312,7 +1357,8 @@ html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-fl
    0 everywhere else, so the bars rest exactly where they always did. */
 :root {
   --bottom-nav-floor: calc(max(12px, calc(env(safe-area-inset-bottom, 0px) - 16px)) + var(--vv-lift, 0px));
-  --bottom-nav-side: 0.625rem;
+  --bottom-nav-side-base: 0.625rem;
+  --bottom-nav-side: var(--bottom-nav-side-base);
   /* The capsule's own height, stated once so what sits with it can match it. */
   --bottom-nav-h: 52px;
   /* The capsule's corner: half its height. */
@@ -1362,7 +1408,7 @@ html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-fl
 @media (max-width: 374px) { :root { --bottom-nav-side: 0.375rem; } }
 @media (max-width: 359px) { :root { --bottom-nav-side: var(--space-1); } }
 @media (min-width: 390px) {
-  :root { --bottom-nav-side: max(0.625rem, calc(env(safe-area-inset-bottom, 0px) / 2)); }
+  :root { --bottom-nav-side: max(var(--bottom-nav-side-base), calc(env(safe-area-inset-bottom, 0px) / 2)); }
 }
 /* The Launch 4 words (HOME_BAR_OPEN) are longer: one size smaller under 340px
    wide, Adrian's call of 2026-11-26. The shape of the bar stays the same. */
@@ -1418,6 +1464,13 @@ html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-fl
   --fair-side-button: 88px;
   --fair-chip-h: 48px;
 }
+/* A bag number grows throughout the fair. Fit the camera and the shutter separately. */
+.fair-bag-code { font-size: min(var(--fair-code), 135cqi / var(--fair-digits)); }
+.fair-shutter-code { font-size: min(var(--fs-ui-32), 125cqi / var(--fair-digits)); }
+
+/* A six-digit invitation and its scannable, theme-independent print surface. */
+.tasting-share-code { font-size: clamp(var(--fs-ui-32), 19vw, 88px); letter-spacing: 0.08em; }
+.tasting-share-qr { display: block; width: min(100%, clamp(180px, 58dvh, 240px)); height: auto; }
 
 /* ═══ Home's opening day (src/pages/home/HomeDay.tsx) ═══
    How far above the screen's bottom edge its words start: over the phone's bar, or near the desk's edge. */

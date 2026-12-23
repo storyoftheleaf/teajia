@@ -158,8 +158,7 @@ const CraftPotThatRemembers: React.FC = () => {
         {/* ── STANDFIRST ────────────────────────────────────────────────── */}
         <section data-reveal style={{ maxWidth: 680, margin: '0 auto', padding: 'clamp(56px,9vw,116px) 24px clamp(28px,5vw,52px)' }}>
           <p style={{ fontFamily: F.body, fontSize: S.lead, lineHeight: 1.74, color: C.ink, margin: 0 }}>
-            M
-            ost teapots are inert, glazed, sealed, forgetful. The little pots of Yixing are the opposite. Thrown from a rare unglazed stoneware called{' '}
+            Most teapots are inert, glazed, sealed, forgetful. The little pots of Yixing are the opposite. Thrown from a rare unglazed stoneware called{' '}
             <span style={{ fontFamily: F.cn, color: C.taupe }}>紫砂</span>
             , zǐshā or "purple sand," they are faintly{' '}
             <em style={{ fontStyle: 'italic', color: C.cream }}>porous</em>

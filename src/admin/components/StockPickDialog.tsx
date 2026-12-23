@@ -18,12 +18,13 @@ interface Props extends Pick<TeaPickListProps, 'param' | 'amounts' | 'toggle' | 
 }
 
 export const StockPickDialog: React.FC<Props> = ({ keep, note, choose, toggle, onClose, ...rest }) => {
-  const { data: products = [], isLoading, isError } = useProducts();
+  const { data: products = [], isLoading, isError, refetch } = useProducts();
   const stock = useStockPickTeas(products, keep);
   const teas = note ? stock.map(tea => ({ ...tea, note: note(tea) })) : stock;
   return (
     <TeaPickDialog {...rest} teas={teas} onClose={onClose}
-      status={products.length ? null : isLoading ? 'Loading teas' : isError ? 'Teas could not load' : null}
+      status={!products.length && isLoading ? 'Loading teas' : null}
+      failure={isError && !products.length ? { sentence: 'Couldn’t load Stock.', onRetry: () => void refetch() } : undefined}
       toggle={choose ? { on: () => false, toggle: tea => { onClose(); choose(tea); } } : toggle} />
   );
 };

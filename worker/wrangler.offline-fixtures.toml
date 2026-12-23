@@ -24,6 +24,11 @@ binding = "ATLAS_BUCKET"
 bucket_name = "teajia-offline-fixtures-private"
 
 [[ratelimits]]
+name = "JOIN_CODE_LIMITER"
+namespace_id = "1004"
+simple = { limit = 20, period = 60 }
+
+[[ratelimits]]
 name = "PROVIDER_LIMITER"
 namespace_id = "1005"
 simple = { limit = 30, period = 60 }

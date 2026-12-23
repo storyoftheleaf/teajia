@@ -47,7 +47,7 @@ const oxBar = 'linear-gradient(90deg,#7d8f5a 0%,#c9b061 26%,#bf8f4a 52%,#9a5a3a 
 const Manuscript: React.FC = () => (
   <article style={{ position: 'relative', zIndex: 1 }}>
     {/* COVER */}
-    <header style={{ position: 'relative', minHeight: '92vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: 'clamp(40px,8vw,90px) 24px', overflow: 'hidden' }}>
+    <header className="pb-nav px-6" style={{ position: 'relative', minHeight: '92vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', paddingTop: 'clamp(40px,8vw,90px)', overflow: 'hidden' }}>
       <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse 80% 60% at 50% 18%, rgb(var(--tj-read-gold-rgb) / 0.13) 0%, transparent 62%), radial-gradient(ellipse 60% 50% at 50% 100%, rgb(var(--tj-read-gold-rgb) / 0.06) 0%, transparent 60%)' }} />
       <div aria-hidden="true" style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%,-54%)', fontFamily: F.cn, fontWeight: 200, fontSize: 'min(58vw,560px)', lineHeight: 1, color: 'rgb(var(--tj-read-gold-rgb) / 0.05)', pointerEvents: 'none', userSelect: 'none' }}>茶</div>
       <div style={{ position: 'relative', maxWidth: 760 }}>
@@ -58,7 +58,7 @@ const Manuscript: React.FC = () => (
           How a single leaf becomes the six colours of tea, and why the whole craft turns on knowing when to stop.
         </p>
       </div>
-      <div style={{ position: 'absolute', bottom: 40, left: '50%', transform: 'translateX(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, animation: 'tjFloat 3.4s ease-in-out infinite' }}>
+      <div className="relative mt-8 flex flex-col items-center gap-3 motion-reduce:!animate-none" style={{ animation: 'tjFloat 3.4s ease-in-out infinite' }}>
         <span style={{ fontFamily: F.ui, fontSize: 10, fontWeight: 500, letterSpacing: '0.28em', textTransform: 'uppercase', color: C.dim }}>Begin reading</span>
         <svg width="13" height="20" viewBox="0 0 13 20" fill="none"><path d="M6.5 1v17M1 12.5l5.5 5.5 5.5-5.5" stroke="var(--tj-gold, var(--tj-read-gold-default))" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
       </div>
@@ -69,18 +69,17 @@ const Manuscript: React.FC = () => (
       {/* INTRO */}
       <section data-reveal style={{ maxWidth: 680, margin: '0 auto', padding: 'clamp(60px,9vw,120px) 0 clamp(20px,4vw,48px)' }}>
         <p style={{ fontFamily: F.body, fontSize: 'clamp(19px,2.3vw,23px)', lineHeight: 1.74, color: C.ink, margin: 0 }}>
-          E
-          very tea in the world, the grassy green of a Hangzhou spring, the honeyed dark of an aged Pu’er, the bright snap of a high Darjeeling, begins with the very same plant. <em style={{ fontStyle: 'italic', color: C.cream }}>Camellia sinensis</em>: an evergreen shrub, unremarkable to the passing eye. What separates one tea from another is not the leaf but what the maker chooses to do with it, and the precise moment they choose to stop.
+          Every tea in the world, the grassy green of a Hangzhou spring, the honeyed dark of an aged Pu’er, the bright snap of a high Darjeeling, begins with the very same plant. <em style={{ fontStyle: 'italic', color: C.cream }}>Camellia sinensis</em>: an evergreen shrub, unremarkable to the passing eye. What separates one tea from another is not the leaf but what the maker chooses to do with it, and the precise moment they choose to stop.
         </p>
       </section>
 
       {/* SECTION I */}
       <section style={{ maxWidth: 680, margin: '0 auto', padding: 'clamp(40px,6vw,72px) 0 0' }}>
         <SectionRule numeral="I" label="The Pluck" />
-        <aside style={{ float: 'right', width: 'clamp(150px,38%,220px)', margin: '6px 0 14px 30px', paddingLeft: 16, borderLeft: '1px solid rgb(var(--tj-read-gold-rgb) / 0.28)' }}>
+        <div role="note" style={{ float: 'right', width: 'clamp(150px,38%,220px)', margin: '6px 0 14px 30px', paddingLeft: 16, borderLeft: '1px solid rgb(var(--tj-read-gold-rgb) / 0.28)' }}>
           <div style={{ fontFamily: F.cn, fontSize: 19, color: C.taupe, lineHeight: 1.4, marginBottom: 7 }}>一芽二叶</div>
           <p style={{ fontFamily: F.body, fontStyle: 'italic', fontSize: 13.5, lineHeight: 1.55, color: C.dim, margin: 0 }}>“One bud, two leaves”, the classical standard for a fine plucking. Only the tenderest tip is taken.</p>
-        </aside>
+        </div>
         <p data-reveal style={msBody}>Tea begins in the hands. In the high gardens of Yunnan and Fujian the spring flush is gathered leaf by leaf, two slender leaves and a single unopened bud, the most tender part of the plant. A skilled picker moves through the rows at the pace of a slow conversation, taking only what the season offers and leaving the rest to grow.</p>
         <p data-reveal style={{ ...msBody, margin: 0 }}>Timing is everything. Plucked a week early, the leaf has no body; a week late, it turns coarse and bitter. The finest harvests are measured not in weeks but in mornings, the cool hours before the mountain mist burns away.</p>
       </section>
@@ -154,17 +153,17 @@ const Manuscript: React.FC = () => (
       <section style={{ maxWidth: 680, margin: '0 auto', padding: 'clamp(20px,4vw,40px) 0 clamp(40px,6vw,72px)' }}>
         <h2 data-reveal style={{ fontFamily: F.display, fontWeight: 400, fontSize: 'clamp(28px,4vw,42px)', lineHeight: 1.1, color: C.cream, margin: '0 0 8px', textAlign: 'center' }}>The Six Colours of Tea</h2>
         <p data-reveal style={{ fontFamily: F.body, fontStyle: 'italic', fontSize: 15, color: C.dim, textAlign: 'center', margin: '0 0 40px' }}>One plant. Six families. Each one a different answer to the same question.</p>
-        <div data-reveal style={{ display: 'grid', gridTemplateColumns: 'auto 1fr auto', gap: '0 22px' }}>
+        <div data-reveal className="sm:grid sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-x-6">
           <div style={{ gridColumn: '1/-1', height: 1, background: 'rgb(var(--tj-read-gold-rgb) / 0.16)' }} />
           {SIX.map((s, i) => (
             <React.Fragment key={s.name}>
-              <div style={{ display: 'contents' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '18px 0' }}>
+              <div className="grid grid-cols-[1fr_auto] items-center gap-y-1 py-4 sm:contents">
+                <div className="flex items-center gap-3 sm:py-4">
                   <span style={{ width: 13, height: 13, borderRadius: '50%', background: s.dot, boxShadow: `0 0 0 4px ${hexA(s.dot, 0.11)}` }} />
                   <span style={{ fontFamily: F.display, fontSize: 23, color: C.ink }}>{s.name}</span>
                 </div>
-                <p style={{ alignSelf: 'center', fontFamily: F.body, fontSize: 14.5, lineHeight: 1.55, color: C.dim, margin: 0, padding: '18px 0' }}>{s.char}</p>
-                <span style={{ alignSelf: 'center', fontFamily: F.mono, fontSize: 11, color: C.gold, padding: '18px 0', whiteSpace: 'nowrap' }}>{s.ox}</span>
+                <p className="col-span-full order-last sm:col-span-1 sm:order-none sm:py-4" style={{ alignSelf: 'center', fontFamily: F.body, fontSize: 14.5, lineHeight: 1.55, color: C.dim, margin: 0 }}>{s.char}</p>
+                <span style={{ alignSelf: 'center', fontFamily: F.mono, fontSize: 11, color: C.gold, whiteSpace: 'nowrap' }}>{s.ox}</span>
               </div>
               <div style={{ gridColumn: '1/-1', height: 1, background: i === SIX.length - 1 ? 'rgb(var(--tj-read-gold-rgb) / 0.16)' : 'rgb(var(--tj-read-gold-rgb) / 0.10)' }} />
             </React.Fragment>
@@ -297,9 +296,9 @@ const Gallery: React.FC = () => (
     <section style={{ padding: 'clamp(40px,6vw,72px) 0 clamp(60px,9vw,120px)' }}>
       <h2 data-reveal style={{ fontFamily: F.display, fontWeight: 400, fontSize: 'clamp(28px,4.5vw,48px)', lineHeight: 1.05, color: C.cream, textAlign: 'center', margin: '0 0 8px' }}>The Six Colours of Tea</h2>
       <p data-reveal style={{ fontFamily: F.body, fontStyle: 'italic', fontSize: 15, color: C.dim, textAlign: 'center', margin: '0 0 clamp(36px,5vw,60px)' }}>One plant. Six families. Six answers to the same question.</p>
-      <div data-reveal className="tj-tabs" style={{ display: 'flex', gap: 2, overflowX: 'auto', scrollSnapType: 'x proximity', padding: '0 clamp(16px,3vw,40px)' }}>
+      <div data-reveal className="grid grid-cols-2 gap-0.5 sm:grid-cols-3 lg:grid-cols-6" style={{ padding: '0 clamp(16px,3vw,40px)' }}>
         {SIX.map((s) => (
-          <div key={s.name} style={{ position: 'relative', flex: '1 0 clamp(140px,22vw,190px)', scrollSnapAlign: 'start', aspectRatio: '1/2.6', minHeight: 300, padding: '22px 16px', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', background: `linear-gradient(180deg, ${hexA(s.dot, 0.16)}, transparent 60%), #1a1610`, borderTop: `2px solid ${s.dot}` }}>
+          <div key={s.name} className="min-w-0 lg:aspect-[1/2.6]" style={{ position: 'relative', padding: '22px 16px', display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', background: `linear-gradient(180deg, ${hexA(s.dot, 0.16)}, transparent 60%), #1a1610`, borderTop: `2px solid ${s.dot}` }}>
             <div style={{ fontFamily: F.mono, fontSize: 10, color: C.gold, marginBottom: 10 }}>{s.tableOx}</div>
             <div style={{ fontFamily: F.display, fontSize: 'clamp(20px,2.4vw,28px)', color: C.cream }}>{s.name}</div>
             <p style={{ fontFamily: F.body, fontSize: 12.5, lineHeight: 1.5, color: C.dim, margin: '8px 0 0' }}>{s.short}</p>
@@ -382,7 +381,7 @@ const Folio: React.FC = () => (
         <div style={{ position: 'absolute', left: 0, right: 0, top: 78, height: 6, borderRadius: 3, background: 'linear-gradient(90deg,#7d8f5a 0%,#cfc18a 14%,#c9b061 26%,#bf8f4a 52%,#9a5a3a 80%,#3a2820 100%)' }} />
         <div style={{ position: 'absolute', left: '1%', top: 78 }}><div style={{ width: 1, height: 18, background: 'rgb(var(--tj-read-gold-rgb) / 0.5)', marginTop: -12 }} /><div style={{ position: 'absolute', bottom: 34, left: 0, fontFamily: F.display, fontStyle: 'italic', fontSize: 15, color: C.ink, whiteSpace: 'nowrap' }}>Green</div><div style={{ position: 'absolute', top: 24, left: 0, fontFamily: F.mono, fontSize: 10, color: C.gold }}>0%</div></div>
         <div style={{ position: 'absolute', left: '11%', top: 78 }}><div style={{ width: 1, height: 14, background: 'rgb(var(--tj-read-gold-rgb) / 0.4)', marginTop: -9 }} /><div style={{ position: 'absolute', bottom: 18, left: 0, transform: 'translateX(-50%)', fontFamily: F.display, fontStyle: 'italic', fontSize: 13, color: C.taupe, whiteSpace: 'nowrap' }}>White</div></div>
-        <div style={{ position: 'absolute', left: '50%', top: 78 }}><div style={{ width: 1, height: 18, background: 'rgb(var(--tj-read-gold-rgb) / 0.5)', marginTop: -12 }} /><div style={{ position: 'absolute', bottom: 34, left: 0, transform: 'translateX(-50%)', fontFamily: F.display, fontStyle: 'italic', fontSize: 15, color: C.ink, whiteSpace: 'nowrap' }}>Oolong</div><div style={{ position: 'absolute', top: 24, left: 0, transform: 'translateX(-50%)', fontFamily: F.mono, fontSize: 10, color: C.gold }}>15–80%</div></div>
+        <div style={{ position: 'absolute', left: '50%', top: 78 }}><div style={{ width: 1, height: 18, background: 'rgb(var(--tj-read-gold-rgb) / 0.5)', marginTop: -12 }} /><div style={{ position: 'absolute', bottom: 34, left: 0, transform: 'translateX(-50%)', fontFamily: F.display, fontStyle: 'italic', fontSize: 15, color: C.ink, whiteSpace: 'nowrap' }}>Oolong</div><div style={{ position: 'absolute', top: 24, left: 0, transform: 'translateX(-50%)', fontFamily: F.mono, fontSize: 10, color: C.gold }} className="whitespace-nowrap">15–80%</div></div>
         <div style={{ position: 'absolute', left: '99%', top: 78 }}><div style={{ width: 1, height: 18, background: 'rgb(var(--tj-read-gold-rgb) / 0.5)', marginTop: -12 }} /><div style={{ position: 'absolute', bottom: 34, right: 0, fontFamily: F.display, fontStyle: 'italic', fontSize: 15, color: C.ink, whiteSpace: 'nowrap' }}>Red</div><div style={{ position: 'absolute', top: 24, right: 0, fontFamily: F.mono, fontSize: 10, color: C.gold }}>100%</div></div>
       </div>
       <figcaption style={{ fontFamily: F.body, fontStyle: 'italic', fontSize: 13.5, lineHeight: 1.55, color: C.dim, marginTop: 14, maxWidth: 620 }}>Each family of tea occupies a position on a single continuum. Dark tea (Pu’er) sits outside it, oxidised, then fermented again by microbes over years.</figcaption>
@@ -394,19 +393,19 @@ const Folio: React.FC = () => (
         <h2 style={{ fontFamily: F.display, fontWeight: 400, fontSize: 'clamp(24px,3vw,34px)', color: C.cream, margin: 0 }}>The Six Colours</h2>
         <span style={{ fontFamily: F.ui, fontSize: 10, fontWeight: 500, letterSpacing: '0.18em', textTransform: 'uppercase', color: C.dim }}>Table I</span>
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: '1.1fr 0.7fr 2fr', gap: 0, fontFamily: F.body }}>
+      <div className="grid grid-cols-[1fr_auto] gap-x-4 sm:grid-cols-[1.1fr_0.7fr_2fr]" style={{ fontFamily: F.body }}>
         <div style={{ display: 'contents', fontFamily: F.ui }}>
           {['Family', 'Oxidation', 'Character'].map((h) => (
-            <div key={h} style={{ padding: '14px 0 12px', fontSize: 9.5, fontWeight: 500, letterSpacing: '0.18em', textTransform: 'uppercase', color: C.dim }}>{h}</div>
+            <div key={h} className={h === 'Character' ? 'hidden sm:block' : undefined} style={{ padding: '14px 0 12px', fontSize: 9.5, fontWeight: 500, letterSpacing: '0.18em', textTransform: 'uppercase', color: C.dim }}>{h}</div>
           ))}
         </div>
         <div style={{ gridColumn: '1/-1', height: 1, background: 'rgb(var(--tj-read-gold-rgb) / 0.18)' }} />
         {SIX.map((s, i) => (
           <React.Fragment key={s.name}>
             <div style={{ display: 'contents' }}>
-              <div style={{ padding: '17px 0', display: 'flex', alignItems: 'center', gap: 12 }}><span style={{ width: 11, height: 11, borderRadius: '50%', background: s.dot }} /><span style={{ fontSize: 18, color: C.ink }}>{s.name}</span></div>
-              <div style={{ padding: '17px 0', alignSelf: 'center', fontFamily: F.mono, fontSize: 12, color: C.gold }}>{s.tableOx}</div>
-              <div style={{ padding: '17px 0', alignSelf: 'center', fontSize: 14, color: C.dim, lineHeight: 1.5 }}>{s.char}</div>
+              <div className="flex items-center gap-3 pt-4 sm:pb-4"><span style={{ width: 11, height: 11, borderRadius: '50%', background: s.dot }} /><span style={{ fontSize: 18, color: C.ink }}>{s.name}</span></div>
+              <div className="self-center whitespace-nowrap pt-4 text-right sm:pb-4 sm:text-left" style={{ fontFamily: F.mono, fontSize: 12, color: C.gold }}>{s.tableOx}</div>
+              <div className="col-span-full self-center pb-4 pt-1 sm:col-span-1 sm:pt-4" style={{ fontSize: 14, color: C.dim, lineHeight: 1.5 }}>{s.char}</div>
             </div>
             <div style={{ gridColumn: '1/-1', height: 1, background: i === SIX.length - 1 ? 'rgb(var(--tj-read-gold-rgb) / 0.18)' : 'rgb(var(--tj-read-gold-rgb) / 0.09)' }} />
           </React.Fragment>
@@ -420,7 +419,7 @@ const Folio: React.FC = () => (
         <span style={{ fontFamily: F.mono, fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: C.gold }}>Fig. 3: Tasting</span>
         <span style={{ fontFamily: F.ui, fontSize: 10, fontWeight: 500, letterSpacing: '0.18em', textTransform: 'uppercase', color: C.dim }}>A worked example</span>
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))', gap: 'clamp(28px,5vw,56px)' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,240px),1fr))', gap: 'clamp(28px,5vw,56px)' }}>
         <div>
           <div style={{ fontFamily: F.cn, fontSize: 24, color: C.taupe, marginBottom: 6 }}>肉桂</div>
           <h3 style={{ fontFamily: F.display, fontWeight: 400, fontSize: 30, color: C.cream, margin: '0 0 4px' }}>Rou Gui</h3>
@@ -725,12 +724,12 @@ const LeafToLiquor: React.FC = () => {
 
       {/* NAV with direction switcher */}
       <nav style={{ position: 'sticky', top: 'env(safe-area-inset-top, 0px)', zIndex: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: '13px clamp(18px,4vw,40px)', background: 'rgb(var(--tj-read-bg-rgb) / 0.72)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)', borderBottom: '1px solid rgb(var(--tj-read-gold-rgb) / 0.12)' }}>
-        <a href="/read" style={{ display: 'flex', alignItems: 'center', gap: 9, textDecoration: 'none', color: 'inherit', minWidth: 0 }}>
+        <a href="/read" className="shrink-0 tap-target -my-2 lg:my-0" style={{ display: 'flex', alignItems: 'center', gap: 9, textDecoration: 'none', color: 'inherit' }}>
           <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M9.5 3.5L5 7.5l4.5 4" stroke="var(--tj-gold, var(--tj-read-gold-default))" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>
           <span style={{ fontFamily: 'var(--font-masthead)', fontWeight: 500, fontSize: 17, letterSpacing: '0.14em', textTransform: 'uppercase', color: C.ink }}>Teajia</span>
         </a>
-        <span style={{ fontFamily: F.mono, fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: C.dim, whiteSpace: 'nowrap' }}>
-          From Leaf to Liquor · {DIRECTIONS.find((d) => d.key === active)?.label}
+        <span className="min-w-0 text-right" style={{ fontFamily: F.mono, fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: C.dim }}>
+          From Leaf to Liquor <span className="whitespace-nowrap">· {DIRECTIONS.find((d) => d.key === active)?.label}</span>
         </span>
         <ProgressTrack progress={progress} />
       </nav>

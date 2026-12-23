@@ -98,14 +98,14 @@ function HostingAccess() {
   // The tea space look: the same ground and type as a space's own page.
   return (
     <TeaSpaceRoot padNav>
-      <main className="htc-page">
+      <div className="htc-page">
         <PageBack className="mb-3" />
         {content}
         {/* A person who no longer hosts keeps the door to their record (the host's own sits under the card). */}
         {view.state === 'ready' && isSessionReady && !view.data.doors?.length && view.data.record_only && (
           <div className="htc-foot htc-foot-doors" data-testid="host-record"><HostRecordDownload key={user?.email} door /></div>
         )}
-      </main>
+      </div>
     </TeaSpaceRoot>
   );
 }
@@ -119,12 +119,16 @@ function HostingAccess() {
 function HostFoot({ record }: { record: boolean }) {
   const { user } = useAuth();
   const tables = useQuery({ queryKey: ['host-tables-last', user?.email], queryFn: () => api.tables.list(), retry: false, staleTime: 0 });
+  const history = partView(tables, data => Array.isArray(data?.tables));
   const [, setCircleStep] = useStepParam('circle');
   const circles = useQuery({ queryKey: ['host-circles', user?.email], queryFn: () => api.circles.list(), enabled: circlesOpen(), ...PART_QUERY });
   const circlesView = partView(circles);
-  const list = Array.isArray(tables.data?.tables) ? tables.data.tables.slice(0, 6) : [];
+  const list = history.state === 'ready' ? history.data.tables : [];
   return (
     <div className="htc-foot" data-testid="host-foot">
+      {history.state === 'failed' && (
+        <LoadFailed sentence="We could not open your hosted tables just now." onRetry={history.retry} />
+      )}
       {list.length > 0 && (
         <section aria-labelledby="host-foot-tables">
           <h2 id="host-foot-tables" className="htc-foot-head">Your tables</h2>
@@ -158,7 +162,7 @@ function HostFoot({ record }: { record: boolean }) {
  */
 function HostingWelcome({ returnTo }: { returnTo: string }) {
   return (
-    <main className="mx-auto w-full max-w-lg px-4 pt-6 pb-nav space-y-6" data-testid="hosting-welcome">
+    <div className="mx-auto w-full max-w-lg px-4 pt-6 pb-nav space-y-6" data-testid="hosting-welcome">
       <header className="space-y-2">
         <h1 className={TYPOGRAPHY_CLASSES.h1}>Host a table</h1>
         <p className={textClass}>Pour for people you know, at home, in a studio or in a tea space.</p>
@@ -171,7 +175,7 @@ function HostingWelcome({ returnTo }: { returnTo: string }) {
       <div className="flex flex-wrap items-center gap-3">
         <Link to={authPagePath('signin', returnTo)} className="btn-primary tap-target">{HOST_WELCOME_ACTION}</Link>
       </div>
-    </main>
+    </div>
   );
 }
 
@@ -240,9 +244,19 @@ function MakeTable({ doors }: { doors: HostedTableDoor[] }) {
     ? { link: create.data.link, value, space, ask: create.data.space_ask ?? null, until: timing.until }
     : undefined;
 
+  const dayButton = useRef<HTMLButtonElement>(null);
+  const timeButton = useRef<HTMLButtonElement>(null);
   function make() {
-    if (!value.date) { setOpen('day'); return; }
-    if (!value.time) { setOpen('time'); return; }
+    if (!value.date || !value.time) {
+      const missing = !value.date ? dayButton : timeButton;
+      setOpen(!value.date ? 'day' : 'time');
+      // Opening a tray alone leaves it above the viewport on a phone.
+      requestAnimationFrame(() => {
+        missing.current?.focus({ preventScroll: true });
+        missing.current?.scrollIntoView({ block: 'start' });
+      });
+      return;
+    }
     if (saving.current) return;
     saving.current = true;
     create.mutate({
@@ -264,7 +278,6 @@ function MakeTable({ doors }: { doors: HostedTableDoor[] }) {
         onAnother={() => { setEdits({}); setTiming({ flow: '', until: '', moments: [], pourersBy: '' }); setOpen('day'); create.reset(); setTableId(null); }} />
     );
   }
-  const ready = Boolean(value.date && value.time);
   /** A tea space named in the card's space tray: kept, and the table set in it. */
   async function addSpace(named: { name: string; area: string }): Promise<string> {
     const before = new Set((places.data?.places ?? []).map(place => place.id));
@@ -277,14 +290,14 @@ function MakeTable({ doors }: { doors: HostedTableDoor[] }) {
   return (
     <div data-testid="make-table">
       <h1 className="sr-only">Host a table</h1>
-      <TableCardEditor value={value} onChange={next => setEdits(current => ({ ...current, ...next }))}
+      <TableCardEditor value={value} dayButton={dayButton} timeButton={timeButton} onChange={next => setEdits(current => ({ ...current, ...next }))}
         spaces={spaces} otherSpaces={otherSpaces} doors={doors} open={open} onOpen={setOpen}
         timing={timing} onTiming={next => setTiming(current => ({ ...current, ...next }))}
         onAddSpace={yourTablePlaceOpen() ? addSpace : undefined} />
       {create.isError && <p className={`${textClass} mt-3`} role="alert">{create.error.message}</p>}
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <Link to="/account" className="btn-quiet tap-target">Cancel</Link>
-        <Button type="button" className={`tap-target${ready ? '' : ' htc-waiting'}`} disabled={create.isPending} onClick={make}>
+        <Button type="button" className="tap-target" disabled={create.isPending} onClick={make}>
           {create.isPending ? 'Making the table…' : 'Make the table'}
         </Button>
       </div>

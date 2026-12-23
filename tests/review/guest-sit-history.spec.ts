@@ -3,7 +3,7 @@ import { openYourTable } from '../helpers/navigation';
 import { call, REVIEW_API, REVIEW_SITE, signIn } from './helpers';
 
 const FIRST_SIT = 'First table, a test sit';
-const MEI_WORDS = 'Fixture guest Mei remembers pale stone.';
+const MEI_WORDS = 'Fixture guest Mei remembers pale stone. ' + 'Nanjing'.repeat(12);
 const SOL_WORDS = 'Fixture guest Sol remembers apricot skin.';
 
 async function openHistory(page: Page, guest: string) {
@@ -15,7 +15,7 @@ async function openHistory(page: Page, guest: string) {
   expect(session.account).toBe('');
   await page.goto('/shop');
   await openYourTable(page);
-  const history = page.getByRole('link', { name: 'Your sits', exact: true })
+  const history = page.getByRole('link', { name: 'Your tables', exact: true })
     .or(page.getByRole('button', { name: 'journey the tables you sat at', exact: true }));
   await history.click();
   await expect(page).toHaveURL(/\/account\/sits$/);
@@ -35,7 +35,10 @@ test('a signed-in guest can see their own older tasting words without joining th
   }
 
   await openHistory(page, 'mei');
-  await expect(page.getByText(MEI_WORDS, { exact: false })).toBeVisible({ timeout: 4000 });
+  const words = page.getByText(MEI_WORDS, { exact: false });
+  await expect(words).toBeVisible({ timeout: 4000 });
+  await page.evaluate(() => document.fonts.ready);
+  expect(await words.evaluate(note => note.scrollWidth <= note.clientWidth)).toBe(true);
   await expect(page.getByText(SOL_WORDS, { exact: false })).toHaveCount(0);
 
   const other = await browser.newContext({ baseURL: REVIEW_SITE, viewport: page.viewportSize(), isMobile: true, hasTouch: true });

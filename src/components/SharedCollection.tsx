@@ -36,7 +36,7 @@ export const SharedCollection: React.FC = () => {
       <div className="max-w-3xl mx-auto px-4 md:px-6 pt-6 pb-3 pb-nav-gap">
         <div className="flex flex-col items-center text-center max-w-sm mx-auto py-20 px-6">
           <SealIcon className="w-7 h-7 text-tea-text-dim" />
-          <h3 className="font-display text-ui-17 text-tea-text mt-4">Collection not found</h3>
+          <h1 className="font-display text-ui-17 text-tea-text mt-4">Collection not found</h1>
           <p className="text-ui-12 text-tea-text-sec mt-1 leading-relaxed">
             This collection link appears to be invalid or expired.
           </p>

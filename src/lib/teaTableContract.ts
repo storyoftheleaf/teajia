@@ -30,6 +30,8 @@ export interface TeaTableRecap {
   slug: string;
   title: string;
   session_date: string;
+  /** Calendar day on the host's clock. Older responses only have session_date. */
+  session_day?: string;
   host: string | null;
   writing: string;
   teas: string[];

@@ -47,6 +47,42 @@ test.describe('Curate Source form, default layout', () => {
     await expect(button(page, 'Record a note')).toBeInViewport({ ratio: 1 });
   });
 
+  test('a narrow phone shows the full supplier quote alongside its currency and weight', async ({ page }) => {
+    await fill(page);
+    const price = page.getByPlaceholder('Price').filter({ visible: true });
+    const grams = page.getByPlaceholder('Grams').filter({ visible: true });
+    await price.fill('1234.56');
+    await grams.fill('250.125');
+    await grams.blur();
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [320, 375, 390, 430, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 844 });
+      await expect(price).toHaveValue('1234.56');
+      await expect(grams).toHaveValue('250.125');
+      for (const field of [price, grams]) {
+        await expect(field).toHaveAttribute('inputmode', 'decimal');
+        await expect(field).toHaveAttribute('step', 'any');
+        await expect.poll(() => field.evaluate(el => el.scrollWidth - el.clientWidth), { message: 'Entire figure fits at ' + width }).toBeLessThanOrEqual(1);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    }
+  });
+
+  test('a supplier preview distinguishes a blank quote from zero and keeps cents', async ({ page }) => {
+    await openCompass(page);
+    await page.getByPlaceholder('Tea name').filter({ visible: true }).fill('Tieguanyin');
+    const price = page.getByPlaceholder('Price').filter({ visible: true });
+    await page.getByPlaceholder('Grams').filter({ visible: true }).fill('250');
+    await button(page, 'Draft supplier order').click();
+    const total = page.getByTestId('supplier-order-total').filter({ visible: true });
+    await expect(total).toHaveCount(0);
+    await page.getByLabel('Purchase quantity').filter({ visible: true }).fill('250');
+    await price.fill('0');
+    await expect(total).toHaveText('= 0.00 Yuan');
+    await price.fill('125.45');
+    await expect(total).toHaveText('= 125.45 Yuan');
+  });
+
   test('the decision comes after the tea and its notes, with Save tea last', async ({ page }) => {
     await fill(page);
     const y = async (locator: import('@playwright/test').Locator) => (await locator.boundingBox())!.y;

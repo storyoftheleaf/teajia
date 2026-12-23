@@ -2,7 +2,7 @@ import type { Product } from '../../types';
 import { fmtNum } from '../../../utils/formatNumber';
 import { isoCurrencyCode } from '../../../lib/currency';
 import { isCurateRow } from './sampleRows';
-import { effectivePurpose } from './domain';
+import { effectivePurpose, stockQuantityLabel } from './domain';
 
 /** Says only what the Stock column can't: that a tea is a private sample or personal.
  *  Shop stock gets no line, since its grams are the Stock column (Adrian, 2026-12-01). */
@@ -11,7 +11,7 @@ export function stockHoldingLabel(product: Product): string | null {
   if (product.type === 'Teaware' || (!product.sourceCompassEntryId && purpose !== 'sample')) return null;
   const grams = product.stockGrams;
   const amount = typeof grams === 'number' && Number.isFinite(grams) && product.stockKnownAt
-    ? `${Math.round(grams)} g` : null;
+    ? `${stockQuantityLabel(grams)} g` : null;
   if (purpose === 'sample') return amount ? `Private sample · ${amount}` : 'Private sample';
   if (purpose === 'personal') return 'Personal stock';
   return null;

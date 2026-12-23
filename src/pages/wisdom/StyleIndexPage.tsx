@@ -9,7 +9,7 @@
  * dark-tea practices, three are pu-erh pressings and storages, one is an oolong
  * finish. A style can sit under more than one type, exactly as a plant can.
  */
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { STYLES, TEA_TYPES, type Style, type TeaType } from '../../wisdom';
 import {
@@ -28,6 +28,7 @@ import {
   RunningHead,
   SPACE,
   SearchEverywhere,
+  useWisdomFilters,
   ViewSwitch,
   WisdomSubNav,
   WisdomToolbar,
@@ -77,8 +78,7 @@ const StyleRows: React.FC<{ rows: Style[] }> = ({ rows }) => (
 );
 
 const StyleIndexPage: React.FC = () => {
-  const [view, setView] = useState<View>('type');
-  const [query, setQuery] = useState('');
+  const { view, setView, query, setQuery } = useWisdomFilters(VIEWS);
   const publicState = usePublicWisdomEntries('style', STYLES);
   const visible = useMemo(
     () => publicState.entries.filter(style => matches(style, query)).sort(byName),

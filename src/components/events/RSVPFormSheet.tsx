@@ -183,7 +183,11 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
       invalid?.focus();
       return;
     }
-    const asked = inline ? { ...formData, future_sits: futureSits } : formData;
+    // The account may have filled both fields. Send only the contact the guest sees and chose.
+    const contact = formData.contactMethod === 'whatsapp'
+      ? { ...formData, email: '' }
+      : { ...formData, phoneNumber: '' };
+    const asked = inline ? { ...contact, future_sits: futureSits } : contact;
     submitMutation.mutate(byLink ? { ...asked, seatKey } : asked);
   };
 
@@ -206,12 +210,7 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
   };
 
   const setContactMethod = (method: ContactMethod) => {
-    setFormData((prev) => ({
-      ...prev,
-      contactMethod: method,
-      phoneNumber: method === 'email' ? '' : prev.phoneNumber,
-      email: method === 'whatsapp' ? '' : prev.email,
-    }));
+    setFormData(prev => ({ ...prev, contactMethod: method }));
   };
 
   const handleSignIn = () => {
@@ -261,18 +260,18 @@ const RSVPFormSheet: React.FC<RSVPFormSheetProps> = ({ slug, onClose, accountLoc
               </div>
 
               {/* Contact Method, hidden if signed-in user already has contact saved */}
-              {isAuthenticated && (user?.phone || user?.email) && !overrideContact ? (
+              {isAuthenticated && contactValue && !overrideContact ? (
                 <div className="flex items-center justify-between gap-2 px-3 py-2.5 bg-tea-bg border border-tea-border rounded-md">
-                  <span className="text-ui-12 text-tea-text-sec truncate">
-                    {user?.phone
-                      ? <>We'll reach you on <span className="text-tea-text">WhatsApp</span> at <span className="text-tea-text">{user.phone}</span></>
-                      : <>We'll reach you at <span className="text-tea-text">{user?.email}</span></>
+                  <span className="min-w-0 break-words text-ui-12 text-tea-text-sec">
+                    {formData.contactMethod === 'whatsapp'
+                      ? <>We'll reach you on <span className="text-tea-text">WhatsApp</span> at <span className="text-tea-text">{contactValue}</span></>
+                      : <>We'll reach you at <span className="text-tea-text">{contactValue}</span></>
                     }
                   </span>
                   <button
                     type="button"
                     onClick={() => setOverrideContact(true)}
-                    className="label-caps text-tea-text-sec hover:text-tea-text transition-colors shrink-0"
+                    className="tap-target label-caps text-tea-text-sec hover:text-tea-text transition-colors shrink-0"
                   >
                     Change
                   </button>

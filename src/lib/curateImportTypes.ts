@@ -75,7 +75,7 @@ export type CurateImportItemUpdate = Partial<CurateImportItem> & { reviewed_fiel
 export interface CurateImportBatch {
   id: string; title: string; review_state: 'pending' | 'reviewing' | 'completed' | 'abandoned';
   journey_id: string | null; visit_id: string | null;
-  analysis_state?: 'pending' | 'analyzing' | 'complete' | 'completed' | 'failed' | null;
+  analysis_state?: 'not_started' | 'pending' | 'analyzing' | 'complete' | 'completed' | 'failed' | null;
   analysis_overview?: string | null; analysis_language?: string | null; analysis_version?: string | null;
   analysis_model?: string | null; analysis_error?: string | null; completed_at?: string | null;
   analysis_annotations?: CurateImportAnnotation[];

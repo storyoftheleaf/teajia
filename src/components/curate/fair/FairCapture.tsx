@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { ChevronLeft, X } from 'lucide-react';
 import { useAppStore } from '../../../lib/store';
 import { compressImage } from '../../../lib/imageCompressor';
+import { useFocusTrap } from '../../../hooks/useFocusTrap';
 import { useStepParam } from '../../../hooks/useStepParam';
 import { useAdminBack } from '../../../admin/hooks/useAdminBack';
 import {
@@ -20,6 +21,10 @@ import { sendFairShots, unsent } from './fairSender';
  */
 export const FairCapture: React.FC = () => {
   const accountId = useAppStore(s => s.activeAccountId) ?? 'none';
+  return <AccountFair key={accountId} accountId={accountId} />;
+};
+
+const AccountFair: React.FC<{ accountId: string }> = ({ accountId }) => {
   const back = useAdminBack('/admin/compass');
   const [view, setView] = useStepParam('fair');
   const [day, setDayState] = useState<FairDay>(() => loadFairDay(accountId) ?? newFairDay());
@@ -30,6 +35,16 @@ export const FairCapture: React.FC = () => {
   const [flash, setFlash] = useState(false);
   const [phoneError, setPhoneError] = useState<string | null>(null);
   const [peek, setPeek] = useState<FairShot | null>(null); // history: not a step
+
+  const capture = useFocusTrap<HTMLElement>(true, { visibleOnly: true });
+  // This page lives in a portal over the whole app, including the rails.
+  useEffect(() => {
+    const app = document.getElementById('root');
+    if (!app) return;
+    const wasInert = app.inert;
+    app.inert = true;
+    return () => { app.inert = wasInert; };
+  }, []);
 
   // The sender writes each maker's import into the same record, so every change
   // here starts from what is stored, never from this screen's older copy.
@@ -46,7 +61,10 @@ export const FairCapture: React.FC = () => {
     const latest = loadFairDay(accountId);
     if (!latest) return;
     setDayState(latest);
-    try { setShots(await fairShots.list(accountId, latest.fairId)); } catch (e) { setPhoneError(e instanceof Error ? e.message : 'This phone cannot keep photos right now.'); }
+    try {
+      const saved = await fairShots.list(accountId, latest.fairId);
+      if (loadFairDay(accountId)?.fairId === latest.fairId) setShots(saved);
+    } catch { setPhoneError('Couldn’t open the photos on this device.'); }
   }, [accountId]);
   useEffect(() => { void refresh(); }, [refresh]);
 
@@ -60,7 +78,10 @@ export const FairCapture: React.FC = () => {
     try {
       do {
         again.current = false;
-        try { await sendFairShots(accountId, () => { void refresh(); }); } catch { /* kept on the phone; the next round retries */ }
+        try {
+          await sendFairShots(accountId, () => { void refresh(); },
+            () => (useAppStore.getState().activeAccountId ?? 'none') === accountId);
+        } catch { /* kept on the phone; the next round retries */ }
       } while (again.current);
     } finally {
       running.current = false;
@@ -80,6 +101,8 @@ export const FairCapture: React.FC = () => {
 
   const visible = shownShots(shots, day);
   const makerShots = visible.filter(s => s.maker === day.maker);
+  const code = nextCode(day);
+  const codeStyle = { '--fair-digits': code.length } as React.CSSProperties;
   const lastBag = [...makerShots].reverse().find(s => s.kind === 'bag')?.bag ?? null;
   const waiting = unsent(shots);
   const bagsToday = new Set(visible.filter(s => s.kind === 'bag').map(s => s.bag)).size;
@@ -91,8 +114,10 @@ export const FairCapture: React.FC = () => {
       setShots(current => [...current, shot]);
       setPhoneError(null);
       void send();
-    } catch (e) {
-      setPhoneError(e instanceof Error ? e.message : 'This phone cannot keep photos right now.');
+      return true;
+    } catch {
+      setPhoneError('Couldn’t save on this device. Check available storage and try again.');
+      return false;
     }
   }, [accountId, day.fairId, day.maker, send]);
 
@@ -155,14 +180,14 @@ export const FairCapture: React.FC = () => {
 
   const fromFiles = useCallback(async (files: FileList | null, kind: FairShotKind, bag?: string) => {
     if (!files?.length) return;
+    const missed: string[] = [];
     for (const file of Array.from(files)) {
       const blob = await compressImage(file, 1600, 0.82).catch(() => file);
-      if (kind === 'bag' && bag == null) {
-        await keep('bag', blob, { bag: giveCode() });
-      } else {
-        await keep(kind, blob, bag != null ? { bag } : {});
-      }
+      const label = kind === 'bag' ? bag ?? giveCode() : bag;
+      if (!await keep(kind, blob, label != null ? { bag: label } : {})) missed.push(file.name);
     }
+    // A later successful write must not erase a failure from the same batch.
+    if (missed.length) setPhoneError(`Couldn’t save ${missed.join(', ')}. Check available storage and try again.`);
   }, [giveCode, keep]);
 
   /** Takes a shot out. Not sent yet: gone from the phone. Already sent: hidden here,
@@ -204,69 +229,73 @@ export const FairCapture: React.FC = () => {
 
   // A full-screen takeover: the camera replaces the app, over the bottom bar.
   return createPortal(
-    <div className="fixed inset-0 z-takeover flex flex-col bg-tea-bg text-tea-text" data-testid="fair-capture">
-      <input ref={cameraInput} type="file" accept="image/*" capture="environment" className="hidden"
-        onChange={e => { const files = e.target.files; const kind = pendingKind.current; const bag = pendingBag.current; void (async () => {
-          await fromFiles(files, kind, bag);
-        })(); e.target.value = ''; }} />
-      <input ref={galleryInput} type="file" accept="image/*" multiple className="hidden"
-        onChange={e => { void fromFiles(e.target.files, 'card'); e.target.value = ''; }} />
+    <main className="fixed inset-0 z-takeover flex flex-col bg-tea-bg text-tea-text">
+      <section ref={capture} className="flex min-h-0 flex-1 flex-col" data-testid="fair-capture" aria-label="Tea fair capture">
+        <input ref={cameraInput} type="file" accept="image/*" capture="environment" className="hidden"
+          onChange={e => { const files = e.target.files; const kind = pendingKind.current; const bag = pendingBag.current; void (async () => {
+            await fromFiles(files, kind, bag);
+          })(); e.target.value = ''; }} />
+        <input ref={galleryInput} type="file" accept="image/*" multiple className="hidden"
+          onChange={e => { void fromFiles(e.target.files, 'card'); e.target.value = ''; }} />
 
-      <header className="flex items-center justify-between px-2 pt-[max(env(safe-area-inset-top),8px)]">
-        <button type="button" className="btn btn-quiet btn-sm tap-target" onClick={() => (view === 'today' ? setView(null) : back())}>
-          <ChevronLeft size={16} aria-hidden /> Back
-        </button>
-        <p className="font-serif text-ui-18">{view === 'today' ? 'Today' : `Maker ${day.maker}`}</p>
-        <button type="button" className="btn btn-quiet btn-sm tap-target text-tea-gold" onClick={() => setView(view === 'today' ? null : 'today')}>
-          {view === 'today' ? `${bagsToday} bags` : `Today · ${bagsToday}`}
-        </button>
-      </header>
-      <p className="px-4 pb-1 text-ui-11 text-tea-text-sec" role="status" data-testid="fair-status">{phoneError ?? status}</p>
+        <header className="flex items-center justify-between px-2 pt-[max(env(safe-area-inset-top),8px)]">
+          <button type="button" className="btn btn-quiet btn-sm tap-target" onClick={() => (view === 'today' ? setView(null) : back())}>
+            <ChevronLeft size={16} aria-hidden /> Back
+          </button>
+          <h1 className="font-serif text-ui-18">{view === 'today' ? 'Today' : `Maker ${day.maker}`}</h1>
+          <button type="button" className="btn btn-quiet btn-sm tap-target text-tea-gold" onClick={() => setView(view === 'today' ? null : 'today')}>
+            {view === 'today' ? `${bagsToday} bags` : `Today · ${bagsToday}`}
+          </button>
+        </header>
+        <p className="max-h-20 overflow-y-auto break-words px-4 pb-1 text-ui-11 text-tea-text-sec" role="status" data-testid="fair-status">{phoneError ?? status}</p>
 
-      {view === 'today'
-        ? <FairToday day={day} shots={visible} onPeek={setPeek} onRemoveMaker={n => void removeMaker(n)} onFinish={finishDay} onNewFair={() => { updateDay(latest => newFairDay(Date.now(), latest)); setView(null); }} />
-        : (
-          <>
-            <MakerStrip shots={makerShots} onPeek={setPeek} />
-            <div className="relative min-h-0 flex-1 overflow-hidden bg-tea-surface">
-              <video ref={videoRef} playsInline muted autoPlay className={`absolute inset-0 h-full w-full object-cover ${live ? '' : 'hidden'}`} />
-              {!live && (
-                <p className="absolute inset-x-0 bottom-6 px-8 text-center text-ui-13 text-tea-text-sec">Each button opens the camera.</p>
-              )}
-              <div className="pointer-events-none absolute left-4 top-3 drop-shadow">
-                <p className="text-ui-11 uppercase tracking-[0.12em] text-tea-text">Write on bag</p>
-                <p className="font-serif font-light leading-none text-tea-text [font-size:var(--fair-code)] [font-variant-numeric:lining-nums]" data-testid="fair-next-bag">{nextCode(day)}</p>
-                <p className="font-serif text-ui-16 text-tea-text">{fairKindWord(day.kind)}</p>
+        {view === 'today'
+          ? <FairToday day={day} shots={visible} onPeek={setPeek} onRemoveMaker={n => void removeMaker(n)} onFinish={finishDay} onNewFair={() => { updateDay(latest => newFairDay(Date.now(), latest)); setView(null); }} />
+          : (
+            <div className="flex min-h-0 flex-1 flex-col overflow-y-auto min-[568px]:max-lg:landscape:flex-row">
+              <div className="flex min-h-52 min-w-0 flex-auto flex-col min-[568px]:max-lg:landscape:min-h-0 min-[568px]:max-lg:landscape:overflow-y-auto">
+                <MakerStrip shots={makerShots} onPeek={setPeek} />
+                <div className="relative min-h-40 flex-1 overflow-hidden bg-tea-surface">
+                  <video ref={videoRef} playsInline muted autoPlay className={`absolute inset-0 h-full w-full object-cover ${live ? '' : 'hidden'}`} />
+                  <div className="pointer-events-none absolute left-4 right-3 top-3 flex gap-2">
+                    <div className="min-w-0 flex-1 drop-shadow [container-type:inline-size]">
+                      <p className="text-ui-11 uppercase tracking-[0.12em] text-tea-text">Write on bag</p>
+                      <p className="font-serif font-light leading-none text-tea-text fair-bag-code [font-variant-numeric:lining-nums]" style={codeStyle} data-testid="fair-next-bag">{code}</p>
+                      <p className="font-serif text-ui-16 text-tea-text">{fairKindWord(day.kind)}</p>
+                    </div>
+                    {!live && <p className="max-w-24 text-right text-ui-13 text-tea-text-sec">Card and Bag open the camera.</p>}
+                  </div>
+                  {flash && <div className="absolute inset-0 bg-tea-text/40" aria-hidden />}
+                </div>
               </div>
-              {flash && <div className="absolute inset-0 bg-tea-text/40" aria-hidden />}
-            </div>
+              <div className="shrink-0 min-[568px]:max-lg:landscape:w-80 min-[568px]:max-lg:landscape:overflow-y-auto">
+                {priceOpen && lastBag != null && (
+                  <PriceLine bag={lastBag} onDone={text => { setPriceOpen(false); if (text) void keep('price', null, { bag: lastBag, text }); }} />
+                )}
 
-            {priceOpen && lastBag != null && (
-              <PriceLine bag={lastBag} onDone={text => { setPriceOpen(false); if (text) void keep('price', null, { bag: lastBag, text }); }} />
-            )}
-
-            <div className="flex items-center justify-between px-4 pt-2 text-ui-13">
-              <button type="button" className="btn btn-quiet btn-sm tap-target" onClick={() => galleryInput.current?.click()}>From photos</button>
-              <div className="flex items-center gap-1">
-                {lastBag != null && <button type="button" className="btn btn-quiet btn-sm tap-target" onClick={() => void shoot('bag', lastBag)}>Again bag {lastBag}</button>}
-                <button type="button" className="btn btn-quiet btn-sm tap-target" disabled={lastBag == null} onClick={() => setPriceOpen(true)}>Price</button>
+                <div className="flex flex-wrap items-center justify-between px-2 text-ui-13">
+                  <button type="button" className="btn btn-quiet btn-sm tap-target" onClick={() => galleryInput.current?.click()}>From photos</button>
+                  <div className="flex items-center gap-1">
+                    {lastBag != null && <button type="button" className="btn btn-quiet btn-sm tap-target" onClick={() => void shoot('bag', lastBag)}>Again bag {lastBag}</button>}
+                    <button type="button" className="btn btn-quiet btn-sm tap-target" disabled={lastBag == null} onClick={() => setPriceOpen(true)}>Price</button>
+                  </div>
+                </div>
+                <KindChips chosen={day.kind} onChoose={kind => updateDay(latest => ({ ...latest, kind }))} />
+                <div className="flex items-center justify-between gap-1 px-2 pb-[max(env(safe-area-inset-bottom),16px)] pt-1 landscape:max-lg:pt-0">
+                  <button type="button" className="btn btn-secondary btn-sm min-w-[var(--fair-side-button)]" onClick={() => void shoot('card')} data-testid="fair-card">Card</button>
+                  <button type="button" onClick={() => void shoot('bag')} data-testid="fair-bag"
+                    className="flex h-[var(--fair-shutter)] w-[var(--fair-shutter)] shrink-0 flex-col items-center justify-center rounded-full border-4 border-tea-surface solid-mark shadow-lg active:scale-95 [container-type:inline-size]">
+                    <span className="text-ui-11 uppercase tracking-[0.1em]">Bag</span>
+                    <span className="font-serif fair-shutter-code leading-none [font-variant-numeric:lining-nums]" style={codeStyle}>{code}</span>
+                  </button>
+                  <button type="button" className="btn btn-primary btn-sm btn-words min-w-[var(--fair-side-button)]" onClick={goNextMaker} disabled={!makerShots.length} data-testid="fair-next-maker">Next maker</button>
+                </div>
               </div>
             </div>
-            <KindChips chosen={day.kind} onChoose={kind => updateDay(latest => ({ ...latest, kind }))} />
-            <div className="flex items-center justify-between gap-3 px-4 pb-[max(env(safe-area-inset-bottom),16px)] pt-2">
-              <button type="button" className="btn btn-secondary min-w-[var(--fair-side-button)]" onClick={() => void shoot('card')} data-testid="fair-card">Card</button>
-              <button type="button" onClick={() => void shoot('bag')} data-testid="fair-bag"
-                className="flex h-[var(--fair-shutter)] w-[var(--fair-shutter)] shrink-0 flex-col items-center justify-center rounded-full border-4 border-tea-surface solid-mark shadow-lg active:scale-95">
-                <span className="text-ui-11 uppercase tracking-[0.1em]">Bag</span>
-                <span className="font-serif text-ui-32 leading-none [font-variant-numeric:lining-nums]">{nextCode(day)}</span>
-              </button>
-              <button type="button" className="btn btn-primary min-w-[var(--fair-side-button)]" onClick={goNextMaker} disabled={!makerShots.length} data-testid="fair-next-maker">Next maker</button>
-            </div>
-          </>
-        )}
-
+          )}
+      </section>
       {peek && <ShotPeek shot={peek} onClose={() => setPeek(null)} onRemove={() => void removeShot(peek)} />}
-    </div>,
+    </main>,
     document.body,
   );
 };
@@ -280,7 +309,7 @@ function useBlobUrl(blob?: Blob) {
 const Thumb: React.FC<{ shot: FairShot; onPeek: (s: FairShot) => void; size?: number }> = ({ shot, onPeek, size = 44 }) => {
   const url = useBlobUrl(shot.blob);
   return (
-    <button type="button" onClick={() => onPeek(shot)} className="relative shrink-0 overflow-hidden border border-tea-border bg-tea-elevated" style={{ width: size, height: size }} aria-label={shot.kind === 'bag' ? `Bag ${shot.bag}` : 'Card'}>
+    <button type="button" onClick={event => { event.currentTarget.focus({ preventScroll: true }); onPeek(shot); }} className="relative shrink-0 overflow-hidden border border-tea-border bg-tea-elevated" style={{ width: size, height: size }} aria-label={shot.kind === 'bag' ? `Bag ${shot.bag}` : 'Card'}>
       {url && <img src={url} alt="" className="h-full w-full object-cover" />}
       <span className="absolute bottom-0 right-0.5 font-serif text-ui-11 text-tea-text drop-shadow">{shot.kind === 'bag' ? shot.bag : 'card'}</span>
     </button>
@@ -293,7 +322,7 @@ const MakerStrip: React.FC<{ shots: FairShot[]; onPeek: (s: FairShot) => void }>
   const bags = new Set(shots.filter(s => s.kind === 'bag').map(s => s.bag)).size;
   return (
     <div className="flex items-center gap-2 px-4 pb-2">
-      <div className="flex min-h-[44px] flex-1 flex-wrap gap-1.5">
+      <div className="flex max-h-24 min-h-tap flex-1 flex-wrap gap-1.5 overflow-y-auto">
         {photos.length ? photos.map(s => <Thumb key={s.id} shot={s} onPeek={onPeek} />) : <p className="self-center text-ui-12 text-tea-text-dim">Card first, then each bag</p>}
       </div>
       <p className="shrink-0 text-ui-11 text-tea-text-sec">{cards ? 'Card' : 'No card'} · {bags} {bags === 1 ? 'bag' : 'bags'}</p>
@@ -316,8 +345,10 @@ const PriceLine: React.FC<{ bag: string; onDone: (text: string | null) => void }
 
 const ShotPeek: React.FC<{ shot: FairShot; onClose: () => void; onRemove: () => void }> = ({ shot, onClose, onRemove }) => {
   const url = useBlobUrl(shot.blob);
+  const dialog = useFocusTrap<HTMLDivElement>(true);
   return (
-    <div className="fixed inset-0 z-takeover flex flex-col bg-tea-bg" role="dialog" aria-label={shot.kind === 'bag' ? `Bag ${shot.bag}` : 'Card'}>
+    <div ref={dialog} className="fixed inset-0 z-takeover flex flex-col bg-tea-bg" role="dialog" aria-modal="true"
+      onKeyDown={event => { if (event.key === 'Escape') { event.stopPropagation(); onClose(); } }} aria-label={shot.kind === 'bag' ? `Bag ${shot.bag}` : 'Card'}>
       <div className="flex items-center justify-between px-2 pt-[max(env(safe-area-inset-top),8px)]">
         <p className="px-2 font-serif text-ui-18">{shot.kind === 'bag' ? `Bag ${shot.bag}` : shot.kind === 'card' ? 'Card' : `Bag ${shot.bag} price`}</p>
         <button type="button" className="btn btn-icon tap-target" aria-label="Close" onClick={onClose}><X size={18} /></button>
@@ -333,13 +364,14 @@ const ShotPeek: React.FC<{ shot: FairShot; onClose: () => void; onRemove: () => 
 
 /** The kinds as twelve fixed chips, two rows of six; the chosen one is filled and stays chosen. */
 const KindChips: React.FC<{ chosen: string; onChoose: (letter: string) => void }> = ({ chosen, onChoose }) => (
-  <div className="grid grid-cols-6 gap-1 px-3 pt-2" role="radiogroup" aria-label="Kind of tea" data-testid="fair-kinds">
+  <div className="grid grid-cols-6 gap-1 px-3 pt-1 landscape:max-lg:pt-0" role="radiogroup" aria-label="Kind of tea" data-testid="fair-kinds">
     {FAIR_KINDS.map(k => (
-      <button key={k.letter} type="button" role="radio" aria-checked={chosen === k.letter} onClick={() => onChoose(k.letter)}
-        className={`flex h-[var(--fair-chip-h)] flex-col items-center justify-center border border-tea-border text-tea-text ${chosen === k.letter ? 'bg-tea-gold/20' : ''}`}>
+      <label key={k.letter}
+        className={`flex h-[var(--fair-chip-h)] cursor-pointer flex-col items-center justify-center border border-tea-border text-tea-text focus-within:border-tea-gold ${chosen === k.letter ? 'bg-tea-gold/20' : ''}`}>
+        <input type="radio" className="sr-only" name="fair-kind" value={k.letter} checked={chosen === k.letter} onChange={() => onChoose(k.letter)} />
         <span className="font-serif text-ui-18 leading-none">{k.letter}</span>
         <span className="text-ui-10 leading-tight">{k.word}</span>
-      </button>
+      </label>
     ))}
   </div>
 );

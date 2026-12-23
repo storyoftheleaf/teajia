@@ -19,7 +19,8 @@ const LABEL_DOOR = 'tap-target inline-flex min-h-tap items-center gap-1.5 hover:
  * When the block's contents have a full page, the label is the door to it:
  * `to` for an address, `onOpen` for a door that has to do something first.
  */
-export function LedgerBlock({ id, label, line, to, onOpen, children }: {
+export function LedgerBlock({ id, label, line, to, onOpen, children, heading: Heading = 'h3' }: {
+  heading?: 'h2' | 'h3';
   id: string;
   label: string;
   line?: string | null;
@@ -31,13 +32,13 @@ export function LedgerBlock({ id, label, line, to, onOpen, children }: {
   return (
     <section className="mt-6" data-block={id} aria-label={label}>
       <div className="flex flex-wrap items-baseline gap-x-3 border-b border-tea-border pb-2">
-        <h3 className={`${LEDGER_LABEL} m-0`}>
+        <Heading className={`${LEDGER_LABEL} m-0`}>
           {to
             ? <Link to={to} className={LABEL_DOOR} data-testid={`ledger-door-${id}`}>{label}{arrow}</Link>
             : onOpen
               ? <button type="button" onClick={onOpen} className={`${LABEL_DOOR} uppercase`} data-testid={`ledger-door-${id}`}>{label}{arrow}</button>
               : label}
-        </h3>
+        </Heading>
         {line && <p className="m-0 font-body text-ui-13 italic text-tea-text-sec">{line}</p>}
       </div>
       {children}

@@ -42,6 +42,34 @@ test.describe('Library workspace handoffs', () => {
   });
   test.afterEach(async ({ page }) => expectNoUnhandledCompassApi(page));
 
+  test('the quote editor names the original currency and stays clear of weight and decisions', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await openLibrary(page);
+    const card = row(page);
+    const quote = card.getByRole('button', { name: 'Edit quote in CNY for Cloud Peak' });
+    const weight = card.getByRole('button', { name: 'Edit quoted grams for Cloud Peak' });
+    const editor = card.getByRole('textbox', { name: 'Edit quote in CNY for Cloud Peak' });
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [320, 390, 1280]) {
+      await page.setViewportSize({ width, height: 844 });
+      await expect(quote).toHaveText('10.00');
+      await expect(card.getByText('USD', { exact: true })).toBeVisible();
+      await quote.click();
+      await expect(editor).toHaveValue('70');
+      await expect(card.getByText('Original CNY', { exact: true })).toBeVisible();
+      await expect(card.getByText('USD', { exact: true })).toBeHidden();
+      const input = (await editor.boundingBox())!;
+      const other = (await weight.boundingBox())!;
+      const want = (await card.getByRole('button', { name: 'Want', exact: true }).boundingBox())!;
+      expect(other.y + other.height).toBeLessThanOrEqual(input.y);
+      expect(input.y + input.height).toBeLessThanOrEqual(want.y);
+      await editor.fill('125.45');
+      await editor.press('Escape');
+      await expect(quote).toHaveText('10.00');
+      await noOverflow(page);
+    }
+  });
+
   test('opens More directly into the same editable record and saves description separately from notes', async ({ page }, info) => {
     // One long walk through the record: three themes of the Library, every tab, and two saves.
     test.slow();

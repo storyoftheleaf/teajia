@@ -38,9 +38,8 @@ export function PlaylistSection({ playlistUrl }: { playlistUrl: string }) {
           href={playlistUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-secondary group"
+          className="btn-secondary btn-sm"
         >
-          <Music className="h-3.5 w-3.5 text-tea-text-sec transition-colors group-hover:text-tea-gold" />
           <span>Listen to the session playlist</span>
           <ExternalLink className="ml-auto h-3 w-3 text-tea-text-sec" />
         </a>

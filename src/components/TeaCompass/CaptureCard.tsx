@@ -30,7 +30,7 @@ import { buildVarietyDataMap, getTeaVarietyNames, getTeaVarietySuggestions } fro
 import { TEA_TYPES, TEA_FORMS, STORAGE_STYLES, REGION_NAMES } from '../../wisdom';
 import type { TeaType, TeaForm, TeawareCategory, TeawareMaterial, TeawareEra, YixingClayType, VendorDetails, TeaCompassEntry } from './types';
 import { entryIsSample } from './types';
-import { acquisitionDraftLine, acquisitionUsesUnits, validAcquisitionQuantity } from './acquisitionPricing';
+import { acquisitionDraftLine, acquisitionUsesUnits, ledgerLineTotal, validAcquisitionQuantity } from './acquisitionPricing';
 import { clearSampleReceiptAttempt, keepSampleReceiptAttempt, readSampleReceiptAttempt, sampleScopeForEntry } from '../curate/sampleReceiptAttempt';
 import { DEFAULT_GRAMS, TEAWARE_CATEGORIES, TEAWARE_MATERIALS, TEAWARE_ERAS, YIXING_CLAY_TYPES, MATERIAL_ORIGIN_DEFAULT, generateTeaKey } from './types';
 import { hasToken } from '../../lib/api';
@@ -54,7 +54,7 @@ import { EncounterContext } from './EncounterContext';
 import { DecisionControl } from './DecisionControl';
 import { CaptureContextChips, CaptureShareButton } from './CaptureContextChips';
 import { CaptureActionFooter } from './CaptureActionFooter';
-import { sameMoney } from './curatePricing';
+import { formatOrderAmount, sameMoney } from './curatePricing';
 import { layoutFromAddress } from '../curate/captureFormLayout';
 
 type ParseableField = 'type' | 'form' | 'year' | 'season' | 'storage' | 'region';
@@ -910,11 +910,15 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
   const isInLedger = transactions.some(
     (tx) => tx.status === 'draft' && tx.items.some((item) => item.compassEntryId === entry.id)
   );
-  const pricePerGram = entry.priceAmount && entry.pricePerUnitGrams && !unitBased
-    ? entry.priceAmount / entry.pricePerUnitGrams
-    : null;
   const validBuyingQty = validAcquisitionQuantity(buyingQty, unitBased && !measureSampleInGrams);
-  const totalPrice = validBuyingQty && pricePerGram ? buyingQty * pricePerGram : null;
+  const draft = showBuyPicker && validBuyingQty
+    ? acquisitionDraftLine(measureSampleInGrams ? { ...entry, form: undefined } : entry, buyingQty, receiptAcquisition)
+    : null;
+  const totalPreview = draft && !draft.unpriced && (
+    <span className="curate-support text-tea-text-dim" data-testid="supplier-order-total">
+      = <span className="font-medium text-tea-text-sec">{formatOrderAmount(ledgerLineTotal(draft), draft.currency)}</span> {draft.currency}
+    </span>
+  );
   const buyStep = unitBased ? 1 : 25;
   const incrementBuyingQty = () => setBuyingQty((validBuyingQty ? buyingQty : 0) + buyStep);
   const decrementBuyingQty = () => setBuyingQty(Math.max(buyStep, buyingQty - buyStep));
@@ -1102,11 +1106,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
                 <Plus size={12} />
               </button>
             </div>
-            {validBuyingQty && entry.priceAmount ? (
-              <span className="curate-support text-tea-text-dim">
-                = <span className="font-medium text-tea-text-sec">{(buyingQty * entry.priceAmount).toFixed(0)}</span> {entry.priceCurrency || 'NT'}
-              </span>
-            ) : null}
+            {totalPreview}
           </div>
 
           <div className={flowLayout ? 'curate-flow-cells' : 'grid grid-cols-2 gap-2'}>
@@ -1971,15 +1971,7 @@ export const CaptureCard: React.FC<CaptureCardProps> = ({ entryId, onSaveStateCh
                       <Plus size={12} />
                     </button>
                   </div>
-                  {totalPrice != null ? (
-                    <span className="curate-support text-tea-text-dim">
-                      = <span className="text-tea-text-sec font-medium">{totalPrice.toFixed(0)}</span> {entry.priceCurrency || 'NT'}
-                    </span>
-                  ) : validBuyingQty && entry.priceAmount && unitBased ? (
-                    <span className="curate-support text-tea-text-dim">
-                      = <span className="text-tea-text-sec font-medium">{(buyingQty * entry.priceAmount).toFixed(0)}</span> {entry.priceCurrency || 'NT'}
-                    </span>
-                  ) : null}
+                  {totalPreview}
                 </div>
 
                 {!unitBased && (

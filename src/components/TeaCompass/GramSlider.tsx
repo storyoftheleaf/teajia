@@ -138,8 +138,12 @@ export const GramSlider: React.FC<GramSliderProps> = ({ presets, value, onChange
     ? 'transform 160ms ease, box-shadow 160ms ease'
     : 'left 200ms cubic-bezier(0.22, 1, 0.36, 1), transform 160ms ease, box-shadow 160ms ease';
 
+  // On narrow phones use just enough of the empty side gutters for each
+  // preset to keep its full touch target. The buttons can still wrap below that.
+  const markMargin = `clamp(calc(-1 * var(--space-6)), (100% - ${presets.length} * var(--tap-min)) / 2, 0%)`;
+
   return (
-    <div className={`relative ${className}`}>
+    <div className={`relative ${className}`} style={tapMarks ? { marginInline: markMargin } : undefined}>
       <div
         role="slider"
         tabIndex={0}
@@ -152,8 +156,10 @@ export const GramSlider: React.FC<GramSliderProps> = ({ presets, value, onChange
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
         onKeyDown={handleKeyDown}
         className="gram-slider"
+        style={tapMarks ? { paddingInline: `${50 / presets.length}%` } : undefined}
       >
         <div ref={trackRef} className="gram-slider-inner">
           {/* Engraved rail with the aged-bronze fill and preset notches. */}
@@ -190,25 +196,8 @@ export const GramSlider: React.FC<GramSliderProps> = ({ presets, value, onChange
             aria-hidden
           />
 
-          {/* Preset numbers on a clean scale beneath the rail. */}
-          <div className="gram-slider-scale">
+          {!tapMarks && <div className="gram-slider-scale">
             {labels.map(({ p, pct: lpct }, i) => (
-              tapMarks ? (
-              <button
-                type="button"
-                key={p}
-                className={`gram-slider-num gram-slider-mark tap-target font-sans text-ui-12 tabular-nums ${
-                  isPreset && value === p ? 'text-tea-gold font-medium' : 'text-tea-text-sec'
-                }`}
-                style={{ left: `${lpct}%`, transform: 'translateX(-50%)' }}
-                aria-label={`${p} grams`}
-                aria-pressed={value === p}
-                onPointerDown={event => event.stopPropagation()}
-                onClick={() => onChange(p)}
-              >
-                {weightWord(p)}
-              </button>
-              ) : (
               <span
                 key={p}
                 className={`gram-slider-num font-sans text-ui-12 tabular-nums ${
@@ -227,11 +216,28 @@ export const GramSlider: React.FC<GramSliderProps> = ({ presets, value, onChange
               >
                 {p}
               </span>
-              )
             ))}
-          </div>
+          </div>}
         </div>
       </div>
+      {tapMarks && (
+        <div className="flex flex-wrap justify-evenly">
+          {presets.map(p => (
+            <button
+              type="button"
+              key={p}
+              className={`tap-target flex-1 justify-center first:pl-2 last:pr-2 font-sans text-ui-12 tabular-nums ${
+                value === p ? 'text-tea-gold font-medium' : 'text-tea-text-sec'
+              }`}
+              aria-label={`${p} grams`}
+              aria-pressed={value === p}
+              onClick={() => onChange(p)}
+            >
+              {weightWord(p)}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   );
 };

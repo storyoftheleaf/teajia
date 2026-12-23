@@ -1,3 +1,4 @@
+import { Button } from '../../components/shared/Button';
 import { useQueryClient } from '@tanstack/react-query';
 import { stampDay } from '../../lib/serverStamp';
 import { applySupplierRenameLocally } from '../../components/shared/supplierRenameCaches';
@@ -135,15 +136,15 @@ const CHANNEL_CONFIG: Record<ContactChannel, { label: string; Icon: React.Elemen
 const TAG_COLORS: Record<CustomerTag, string> = {
   wholesale: 'bg-tea-elevated text-tea-text',
   retail: 'bg-tea-elevated text-tea-text-sec',
-  friend: 'bg-tea-gold-lt text-tea-text',
-  vendor: 'bg-tea-elevated text-tea-gold',
-  vip: 'bg-tea-gold-lt text-tea-text',
+  friend: 'bg-tea-accent-sub text-tea-text',
+  vendor: 'bg-tea-elevated text-tea-text-sec',
+  vip: 'bg-tea-accent-sub text-tea-text',
   inactive: 'bg-tea-elevated/60 text-tea-text-dim',
 };
 
 const RELATIONSHIP_BADGE_CLASSES: Record<ContactRelationshipKind, string> = {
-  buyer: 'bg-tea-gold-lt text-tea-text',
-  vendor: 'bg-tea-elevated text-tea-gold',
+  buyer: 'bg-tea-accent-sub text-tea-text',
+  vendor: 'bg-tea-elevated text-tea-text-sec',
   event_guest: 'bg-tea-surface text-tea-text',
   collection_recipient: 'bg-tea-elevated text-tea-text-sec',
   contributor: 'bg-tea-surface text-tea-text-sec',
@@ -1564,9 +1565,9 @@ export const CustomersView = () => {
       case 'name':
         return (
           <td key="name" className="px-4 align-middle overflow-hidden">
-            <span className="text-sm font-serif text-tea-text tracking-wide group-hover:text-tea-gold transition-colors truncate block">
+            <Button variant="plain" type="button" className="max-w-full text-sm font-serif text-tea-text tracking-wide group-hover:text-tea-gold transition-colors truncate block" onClick={event => { event.stopPropagation(); setViewingCustomer(customer); }}>
               {customer.name}
-            </span>
+            </Button>
           </td>
         );
       case 'company':
@@ -1644,7 +1645,7 @@ export const CustomersView = () => {
             <span className={`text-xs tabular-nums ${(customer.orderCount || 0) > 0 ? 'text-tea-text' : 'text-tea-text-dim'}`}>
               {customer.orderCount || 0}
               {(customer.eventCount || 0) > 0 && (
-                <span className="ml-1 text-tea-gold text-ui-9">+{customer.eventCount}e</span>
+                <span className="ml-1 text-tea-text-sec text-ui-9">+{customer.eventCount}e</span>
               )}
             </span>
           </td>
@@ -1671,7 +1672,7 @@ export const CustomersView = () => {
     >
       {visibleCols.map(col => renderCell(customer, col.key))}
       <td className="px-3 py-2 align-middle text-right">
-        <div className="flex justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity" onClick={e => e.stopPropagation()}>
+        <div className="flex justify-end gap-1 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity" onClick={e => e.stopPropagation()}>
           <button
             onClick={() => openEdit(customer)}
             className="text-tea-text-sec hover:text-tea-text p-1 transition-colors"
@@ -1975,7 +1976,7 @@ export const CustomersView = () => {
                   {/* Stats */}
                   <div className="flex-shrink-0 text-right">
                     <div className="text-xs text-tea-text tabular-nums">{formatUSD(customer.totalSpentUSD)}</div>
-                    <div className="text-ui-10 text-tea-text-sec/60 tabular-nums flex items-center justify-end gap-1.5">
+                    <div className="text-ui-10 text-tea-text-dim tabular-nums flex items-center justify-end gap-1.5">
                       <span>{customer.orderCount || 0} order{(customer.orderCount || 0) !== 1 ? 's' : ''}</span>
                       {(customer.eventCount || 0) > 0 && (
                         <span className="flex items-center gap-0.5 text-tea-gold">
@@ -2033,7 +2034,7 @@ export const CustomersView = () => {
                         />
                       );
                     })}
-                    <th className="px-2 py-2 border-b border-tea-border" />
+                    <th scope="col" className="px-2 py-2 border-b border-tea-border"><span className="sr-only">Actions</span></th>
                   </tr>
                 </thead>
                 <tbody>

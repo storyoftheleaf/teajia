@@ -1,15 +1,15 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   Upload, FileSpreadsheet, Image as ImageIcon, Loader2, Check,
-  AlertTriangle, ChevronDown, ChevronRight, Trash2, Tag, Store,
-  Sparkles, Layers, ArrowRight, Inbox, Receipt, Truck, RotateCw,
+  AlertTriangle, Trash2, Store,
+  Sparkles, ArrowRight, Inbox, Receipt, Truck, RotateCw,
   MessageCircle,
 } from 'lucide-react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useAppStore } from '../../lib/store';
 import { refreshCommerceQueries } from '../../lib/refreshCommerce';
 import { confirmedIntakeRows, purchaseRecordsForIntake, prepareIntakeProducts } from '../lib/intakeCommit';
-import { hydrateIntakeItems, intakeStorageKey, loadIntakeSnapshot, readIntakeSnapshot, type IntakeSnapshot } from '../lib/intakeDraft';
+import { hydrateIntakeItems, intakeStorageKey, loadIntakeSnapshot, readIntakeSnapshot, resumableIntake, type IntakeSnapshot } from '../lib/intakeDraft';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import Papa from 'papaparse';
 import { api } from '../../lib/api';
@@ -27,6 +27,8 @@ import { enteredCostCell } from '../productUpdatePayload';
 import { freightRefusalWords } from '../lib/intakeFreight';
 import { assertSupportedIntakeFile, readXlsxIntakeFile } from '../lib/xlsxIntake';
 import { IntakeChatSheet, type ChatAnswer } from '../components/IntakeChatSheet';
+import { Modal } from '../../components/shared/Modal';
+import { LoadFailed } from '../../components/shared/LoadFailed';
 
 interface SheetSource {
   id: string;
@@ -55,7 +57,21 @@ type Rate = { currency: string; rateToUSD: number };
 
 const CURRENCIES = ['USD', 'NT', 'Yuan', 'HKD', 'JPY', 'MYR', 'IDR', 'AUD'];
 
-export const IntakeWorkspace: React.FC<{ onRefresh?: () => void; rates?: Rate[] }> = ({ onRefresh, rates = [] }) => {
+type IntakeProps = { onRefresh?: () => void; rates?: Rate[] };
+type FirstUpload = { draftKey: string; files: File[] };
+
+export const IntakeWorkspace: React.FC<IntakeProps> = props => {
+  const [params] = useSearchParams();
+  const accountId = useAppStore(state => state.activeAccountId);
+  const userId = useAppStore(state => state.activeUserId);
+  const firstUpload = useRef<FirstUpload | null>(null);
+  // Give each draft its own editor. A late parse or read must not replace
+  // the rows of a different draft, user or shop.
+  const key = intakeStorageKey(accountId, userId, params.get('importId'));
+  return <IntakeEditor key={key} firstUpload={firstUpload} {...props} />;
+};
+
+const IntakeEditor: React.FC<IntakeProps & { firstUpload: React.RefObject<FirstUpload | null> }> = ({ onRefresh, rates = [], firstUpload }) => {
   const { showToast } = useToast();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -69,6 +85,7 @@ export const IntakeWorkspace: React.FC<{ onRefresh?: () => void; rates?: Rate[] 
   const [draftStatus, setDraftStatus] = useState('Loading draft…');
   const [rowErrors, setRowErrors] = useState<Record<string, string>>({});
   const snapshotRef = useRef<IntakeSnapshot | null>(null);
+  const openingDraft = useRef(true);
   const saveQueue = useRef(Promise.resolve());
   const revisions = useRef(new Map<string,number>());
   const conflictedScopes = useRef(new Set<string>());
@@ -78,21 +95,24 @@ export const IntakeWorkspace: React.FC<{ onRefresh?: () => void; rates?: Rate[] 
   const [sources, setSources] = useState<Source[]>([]);
   const [items, setItems] = useState<StagedItem[]>([]);
   // Intake batch (BatchPicker), separate concept from the curate-import draft (importId).
+  const [editingBatch, setEditingBatch] = useState(false);
   const [batchId, setBatchId] = useState<string | null>(null);
   const [committing, setCommitting] = useState(false);
   const [savePurchaseRecord, setSavePurchaseRecord] = useState(true);
   const [pendingPurchaseRecords, setPendingPurchaseRecords] = useState<IntakeSnapshot['pendingPurchaseRecords']>([]);
   const [savedPlan, setSavedPlan] = useState<Awaited<ReturnType<typeof api.intakeCommits.get>> | null>(null);
-  const [planLookup, setPlanLookup] = useState<'loading' | 'ready' | 'error' | 'completed'>('loading');
+  const [planLookup, setPlanLookup] = useState<'loading' | 'ready' | 'error' | 'completed'>(importId ? 'loading' : 'ready');
   const [lookupAttempt, setLookupAttempt] = useState(0);
   const [shippingTotal, setShippingTotal] = useState<number>(0);
   const [shippingCurrency, setShippingCurrency] = useState<string>('');
   const [isDragging, setIsDragging] = useState(false);
   const [incompleteImports, setIncompleteImports] = useState<CurateImportDetail[]>([]);
+  const [resumeFailed, setResumeFailed] = useState(false);
   const dragDepth = useRef(0);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const createAttempted = useRef(false);
-  const hydratedForImport = useRef<string | null>(null);
+  const [starting, setStarting] = useState<{ files: File[]; key: string; failed?: boolean } | null>(null);
+  const [draftFailed, setDraftFailed] = useState(false);
+  const [draftAttempt, setDraftAttempt] = useState(0);
   const finalizedImport = useRef<string | null>(null);
 
   // A saved commit owns the import from this point on. GET is the only resume
@@ -128,28 +148,24 @@ export const IntakeWorkspace: React.FC<{ onRefresh?: () => void; rates?: Rate[] 
     return () => { cancelled = true; };
   }, [importId, lookupAttempt]);
 
-  // Ensure a server-side curate-import draft exists: create one when the URL
-  // has no ?importId=, then reflect it back into the URL so a reload finds it.
+  // Browsing the resume list must not create empty imports. Keep the files
+  // and the same request identity across retries, including a lost reply.
   useEffect(() => {
-    if (importId || createAttempted.current) return;
-    createAttempted.current = true;
+    if (importId || !starting || starting.failed) return;
     let cancelled = false;
-    (async () => {
-      try {
-        const detail = await api.curateImports.create({ title: 'Intake', source_kind: 'paste' });
-        if (cancelled) return;
-        setSearchParams((prev) => {
-          const next = new URLSearchParams(prev);
-          next.set('importId', detail.batch.id);
-          return next;
-        }, { replace: true });
-      } catch {
-        // Non-fatal, the workspace still functions locally; allow a later retry.
-        createAttempted.current = false;
-      }
-    })();
+    void api.curateImports.create({ title: 'Intake', source_kind: 'paste', idempotency_key: starting.key }).then(detail => {
+      if (cancelled) return;
+      firstUpload.current = { draftKey: intakeStorageKey(accountId, userId, detail.batch.id), files: starting.files };
+      setSearchParams(prev => {
+        const next = new URLSearchParams(prev);
+        next.set('importId', detail.batch.id);
+        return next;
+      }, { replace: true });
+    }).catch(() => {
+      if (!cancelled) setStarting({ ...starting, failed: true });
+    });
     return () => { cancelled = true; };
-  }, [importId, setSearchParams]);
+  }, [importId, starting, setSearchParams, accountId, userId, firstUpload]);
 
   const restoreSnapshot = useCallback((snapshot: IntakeSnapshot) => {
     setSources(snapshot.sources.map(source => source.kind === 'image' && source.status === 'extracting' ? {...source,status:'error',error:'Extraction was interrupted. Add the image again to retry.'} : source)); setItems(snapshot.items); setBatchId(snapshot.batchId);
@@ -158,11 +174,11 @@ export const IntakeWorkspace: React.FC<{ onRefresh?: () => void; rates?: Rate[] 
     setRowErrors(snapshot.rowErrors || {}); snapshotRef.current = snapshot;
   }, []);
   useEffect(() => {
-    if (!importId || hydratedForImport.current === draftKey) return;
-    hydratedForImport.current = draftKey;
+    if (!importId) return;
+    setDraftFailed(false);
     setDraftReady(false);
     let cancelled = false;
-    const local = loadIntakeSnapshot(draftKey) || loadIntakeSnapshot(intakeStorageKey(accountId, userId, null));
+    const local = loadIntakeSnapshot(draftKey);
     snapshotRef.current=null;
     setSources([]); setItems([]); setBatchId(null); setPendingPurchaseRecords([]); setRowErrors({}); setShippingTotal(0); setShippingCurrency('');
     if (local) restoreSnapshot(local);
@@ -175,13 +191,17 @@ export const IntakeWorkspace: React.FC<{ onRefresh?: () => void; rates?: Rate[] 
         const remote = readIntakeSnapshot(detail.batch?.intake_state);
         if (remote && (!local || remote.savedAt > local.savedAt)) restoreSnapshot(remote);
         else if (!local) hydrateFromDetail(detail);
-        setDraftStatus(local && (!remote || local.savedAt > remote.savedAt) ? 'Saved on this device. Syncing…' : 'Draft ready');
+        const needsSync = !!local && (!remote || local.savedAt > remote.savedAt);
+        openingDraft.current = !needsSync;
+        setDraftStatus(needsSync ? 'Saved on this device. Syncing…' : 'Draft ready');
       } catch {
-        if (!cancelled) setDraftStatus(local ? 'Recovered on this device. Server save will retry.' : 'Server draft could not be loaded. Changes stay on this device until saved.');
-      } finally { if (!cancelled) { setLoadedKey(draftKey); setDraftReady(true); } }
+        if (!cancelled) setDraftFailed(true);
+        return;
+      }
+      if (!cancelled) { setLoadedKey(draftKey); setDraftReady(true); }
     })();
     return () => { cancelled = true; };
-  }, [importId, draftKey, accountId, userId, restoreSnapshot]);
+  }, [importId, draftKey, draftAttempt, restoreSnapshot]);
 
   const persistSnapshot = useCallback(async (snapshot: IntakeSnapshot) => {
     const key = draftKey;
@@ -200,7 +220,7 @@ export const IntakeWorkspace: React.FC<{ onRefresh?: () => void; rates?: Rate[] 
         throw error;
       }
     });
-    saveQueue.current = write.then(() => {});
+    saveQueue.current = write.then(() => {}, () => {});
     try {
       await write;
       if (savedScope.current === key) setDraftStatus('All changes saved');
@@ -210,21 +230,26 @@ export const IntakeWorkspace: React.FC<{ onRefresh?: () => void; rates?: Rate[] 
     }
   }, [draftKey, importId]);
   useEffect(() => {
-    if (importId && (!draftReady || loadedKey !== draftKey)) return;
+    if (committing || !importId || !draftReady || loadedKey !== draftKey || planLookup !== 'ready') return;
+    if (savedPlan && snapshotRef.current) return;
     const snapshot: IntakeSnapshot = {...snapshotRef.current,version:1, savedAt:Date.now(),sources,items,batchId,savePurchaseRecord,shippingTotal,shippingCurrency,pendingPurchaseRecords,rowErrors};
     snapshotRef.current = snapshot;
+    if (savedPlan || openingDraft.current) {
+      openingDraft.current = false;
+      return;
+    }
     try { localStorage.setItem(draftKey, JSON.stringify(snapshot)); } catch { /* Server persistence still runs. */ }
-    if (!importId) return;
     const timer = setTimeout(() => { void persistSnapshot(snapshot).catch(() => {}); }, 450);
     return () => clearTimeout(timer);
-  }, [importId, loadedKey, draftReady, sources, items, batchId, savePurchaseRecord, shippingTotal, shippingCurrency, pendingPurchaseRecords, rowErrors, draftKey, persistSnapshot]);
+  }, [committing, importId, loadedKey, draftReady, planLookup, savedPlan, sources, items, batchId, savePurchaseRecord, shippingTotal, shippingCurrency, pendingPurchaseRecords, rowErrors, draftKey, persistSnapshot]);
   // Load the resume list so the user can jump between incomplete drafts across
   // devices / tabs.
   const refreshIncomplete = useCallback(async () => {
     try {
       const res = await api.curateImports.listIncomplete();
       setIncompleteImports(res.imports || []);
-    } catch { /* non-fatal */ }
+      setResumeFailed(false);
+    } catch { setResumeFailed(true); }
   }, []);
   useEffect(() => { void refreshIncomplete(); }, [refreshIncomplete, importId]);
 
@@ -246,8 +271,6 @@ export const IntakeWorkspace: React.FC<{ onRefresh?: () => void; rates?: Rate[] 
 
   const resumeImport = useCallback((id: string) => {
     if (id === importId) return;
-    hydratedForImport.current = null;
-    setSources([]); setItems([]); setSavedPlan(null);
     setSearchParams((prev) => {
       const next = new URLSearchParams(prev);
       next.set('importId', id);
@@ -255,7 +278,26 @@ export const IntakeWorkspace: React.FC<{ onRefresh?: () => void; rates?: Rate[] 
     }, { replace: true });
   }, [importId, setSearchParams]);
 
-  const clearAll = useCallback(() => { setSources([]); setItems([]); }, []);
+  // A read can finish after its file was removed, or after another batch
+  // replaced it. Only a read still owned by this workspace may stage rows.
+  const pendingFiles = useRef(new Set<string>());
+  const [readingFiles, setReadingFiles] = useState(false);
+  const finishRead = useCallback((id: string) => {
+    if (!pendingFiles.current.delete(id)) return false;
+    setReadingFiles(pendingFiles.current.size > 0);
+    return true;
+  }, []);
+  useEffect(() => () => pendingFiles.current.clear(), []);
+
+  const clearAll = useCallback(() => {
+    pendingFiles.current.clear();
+    setReadingFiles(false);
+    setSources([]);
+    setItems([]);
+    setRowErrors({});
+    setShippingTotal(0);
+    setShippingCurrency('');
+  }, []);
 
   // ── Item helpers ───────────────────────────────────────────────────────────
   const replaceSourceItems = useCallback((sourceId: string, next: StagedItem[]) => {
@@ -313,25 +355,33 @@ export const IntakeWorkspace: React.FC<{ onRefresh?: () => void; rates?: Rate[] 
 
   const parseFile = useCallback(async (file: File) => {
     const lower = file.name.toLowerCase();
+    const id = nextId();
+    const beginRead = () => {
+      pendingFiles.current.add(id);
+      setReadingFiles(true);
+    };
     if (lower.endsWith('.csv')) {
+      beginRead();
       Papa.parse(file, {
         header: true, skipEmptyLines: 'greedy',
-        complete: (res: any) => ingestSheet(file.name, res.data),
-        error: () => showToast(`Could not parse ${file.name}`, 'error'),
+        complete: (res: any) => { if (finishRead(id)) ingestSheet(file.name, res.data); },
+        error: () => { if (finishRead(id)) showToast(`Could not parse ${file.name}`, 'error'); },
       });
     } else if (lower.endsWith('.xlsx')) {
+      beginRead();
       try {
         const rows = await readXlsxIntakeFile(file);
-        ingestSheet(file.name, rows);
+        if (finishRead(id)) ingestSheet(file.name, rows);
       } catch (error) {
-        showToast(error instanceof Error ? `${file.name}: ${error.message}` : `Could not read ${file.name}`, 'error');
+        if (finishRead(id)) showToast(error instanceof Error ? `${file.name}: ${error.message}` : `Could not read ${file.name}`, 'error');
       }
     } else if (lower.endsWith('.xls')) {
       try { assertSupportedIntakeFile(file.name); } catch (error) {
         showToast(error instanceof Error ? error.message : `Unsupported file: ${file.name}`, 'error');
       }
     } else if (file.type.startsWith('image/')) {
-      const src: ImageSource = { id: nextId(), kind: 'image', name: file.name, status: 'extracting' };
+      beginRead();
+      const src: ImageSource = { id, kind: 'image', name: file.name, status: 'extracting' };
       setSources((prev) => [...prev, src]);
       // Best-effort mirror to the server draft so the source is durably attached
       // to the batch (visible on resume). Failure is silent, extraction below
@@ -345,21 +395,38 @@ export const IntakeWorkspace: React.FC<{ onRefresh?: () => void; rates?: Rate[] 
           api.uploadImage(file).catch(() => ''),
           api.extractFromImage(file).catch(() => null),
         ]);
+        if (!pendingFiles.current.has(id)) return;
         if (!result) throw new Error('extract failed');
         replaceSourceItems(src.id, [extractedToStaged(result as Record<string, any>, imageUrl || '', src.id, false)]);
         setSources((prev) => prev.map((s) => (s.id === src.id ? { ...s, status: 'ready' } : s)));
       } catch {
+        if (!pendingFiles.current.has(id)) return;
         setSources((prev) => prev.map((s) => (s.id === src.id ? { ...s, status: 'error', error: 'Extraction failed' } : s)));
         showToast(`Could not read ${file.name}`, 'error');
+      } finally {
+        finishRead(id);
       }
     } else {
       showToast(`Unsupported file: ${file.name}`, 'error');
     }
-  }, [ingestSheet, replaceSourceItems, showToast, importId]);
+  }, [ingestSheet, replaceSourceItems, showToast, importId, finishRead]);
 
+  const editable = !committing && !savedPlan && planLookup === 'ready' && !starting && (!importId || draftReady);
   const handleFiles = useCallback((files: FileList | File[]) => {
-    Array.from(files).forEach((f) => { void parseFile(f); });
-  }, [parseFile]);
+    if (!editable || !files.length) return;
+    if (!importId) {
+      setStarting({ files: Array.from(files), key: crypto.randomUUID() });
+      return;
+    }
+    Array.from(files).forEach(f => { void parseFile(f); });
+  }, [editable, importId, parseFile]);
+
+  useEffect(() => {
+    const upload = firstUpload.current;
+    if (!upload || upload.draftKey !== draftKey || !editable || !importId) return;
+    firstUpload.current = null;
+    handleFiles(upload.files);
+  }, [firstUpload, draftKey, editable, importId, handleFiles]);
 
   // ── Drop + paste ───────────────────────────────────────────────────────────
   const onDragEnter = useCallback((e: React.DragEvent) => {
@@ -382,26 +449,41 @@ export const IntakeWorkspace: React.FC<{ onRefresh?: () => void; rates?: Rate[] 
   }, [handleFiles]);
 
   // ── Mapping editor ─────────────────────────────────────────────────────────
-  const remapSource = useCallback((src: SheetSource, header: string, target: string) => {
-    const mapping = { ...src.mapping, [header]: target };
-    setSources((prev) => prev.map((s) => (s.id === src.id && s.kind === 'sheet' ? { ...s, mapping } : s)));
-    replaceSourceItems(src.id, src.rawRows.map((r, i) => rowToStaged(r, mapping, src.id, i, src.defaultPersonal)));
+  const remapSource = useCallback((src: SheetSource, mapping: ColumnMapping) => {
+    setSources(prev => prev.map(s => s.id === src.id && s.kind === 'sheet' ? { ...s, mapping } : s));
+    // Update only fields affected by the mapping. Keep edits, excluded rows,
+    // the chosen destination, and the set of rows left after a partial import.
+    const rows = new Map(src.rawRows.map((row, index) => {
+      const before = rowToStaged(row, src.mapping, src.id, index, src.defaultPersonal);
+      const after = rowToStaged(row, mapping, src.id, index, src.defaultPersonal);
+      return [before.id, { before, after }];
+    }));
+    setItems(prev => prev.map(item => {
+      const pair = rows.get(item.id);
+      if (!pair || item.sourceId !== src.id) return item;
+      const next = { ...item, order: pair.after.order };
+      for (const field of Object.keys(pair.after) as (keyof StagedItem)[]) {
+        if (field === 'isPersonal' && item.inventoryPurpose) continue;
+        if (item[field] === pair.before[field] && pair.after[field] !== pair.before[field]) {
+          Object.assign(next, { [field]: pair.after[field] });
+        }
+      }
+      return next;
+    }));
     rememberMapping(src.headers, mapping);
-  }, [replaceSourceItems]);
-
-  const setSourcePersonal = useCallback((src: SheetSource, val: boolean) => {
-    setSources((prev) => prev.map((s) => (s.id === src.id && s.kind === 'sheet' ? { ...s, defaultPersonal: val } : s)));
-    setItems((prev) => prev.map((i) => (i.sourceId === src.id ? { ...i, isPersonal: val, inventoryPurpose:val?'personal':'working' } : i)));
   }, []);
 
-  const toggleExpand = useCallback((id: string) => {
-    setSources((prev) => prev.map((s) => (s.id === id && s.kind === 'sheet' ? { ...s, expanded: !s.expanded } : s)));
+  const setSourcePurpose = useCallback((source: SheetSource, purpose: Destination) => {
+    const personal = purpose === 'personal';
+    setSources(prev => prev.map(s => s.id === source.id && s.kind === 'sheet' ? { ...s, defaultPersonal: personal } : s));
+    setItems(prev => prev.map(i => i.sourceId === source.id ? { ...i, isPersonal: personal, inventoryPurpose: purpose } : i));
   }, []);
 
   const removeSource = useCallback((id: string) => {
+    finishRead(id);
     setSources((prev) => prev.filter((s) => s.id !== id));
     setItems((prev) => prev.filter((i) => i.sourceId !== id));
-  }, []);
+  }, [finishRead]);
 
   const sourceName = useCallback((id: string) => sources.find((s) => s.id === id)?.name ?? '', [sources]);
 
@@ -409,8 +491,9 @@ export const IntakeWorkspace: React.FC<{ onRefresh?: () => void; rates?: Rate[] 
   const included = useMemo(() => items.filter((i) => i.include), [items]);
   const counts = useMemo(() => ({
     total: included.length,
-    forSale: included.filter((i) => (i.inventoryPurpose || (i.isPersonal ? 'personal' : 'working')) === 'working').length,
-    personal: included.filter((i) => i.isPersonal).length,
+    forSale: included.filter(i => destinationFor(i) === 'working').length,
+    samples: included.filter(i => destinationFor(i) === 'sample').length,
+    personal: included.filter(i => destinationFor(i) === 'personal').length,
     review: included.filter((i) => i.needsReview || !isReadyItem(i)).length,
   }), [included]);
 
@@ -529,7 +612,7 @@ export const IntakeWorkspace: React.FC<{ onRefresh?: () => void; rates?: Rate[] 
   },[importId,committing,savedPlan,runSavedPlan]);
 
   const commit = useCallback(async () => {
-    if (!importId || !draftReady || loadedKey!==draftKey || planLookup!=='ready' || included.length===0 || committing || savedPlan) return;
+    if (!importId || !draftReady || loadedKey!==draftKey || planLookup!=='ready' || included.length===0 || committing || editingBatch || savedPlan || pendingFiles.current.size) return;
     setCommitting(true);
     try {
       const {products,priced,unconvertible}=prepareIntakeProducts(included, shipCur, shareShip, rates);
@@ -547,19 +630,19 @@ export const IntakeWorkspace: React.FC<{ onRefresh?: () => void; rates?: Rate[] 
     } catch(error:any) {
       setPlanLookup('error');showToast(`Import failed: ${error?.message || 'error'}`,'error');
     } finally { setCommitting(false); }
-  },[importId,draftReady,loadedKey,draftKey,planLookup,included,committing,savedPlan,shipCur,shareShip,rates,savePurchaseRecord,sourceName,sources,items,batchId,shippingTotal,shippingCurrency,persistSnapshot,runSavedPlan,showToast]);
+  },[importId,draftReady,loadedKey,draftKey,planLookup,included,committing,editingBatch,savedPlan,shipCur,shareShip,rates,savePurchaseRecord,sourceName,sources,items,batchId,shippingTotal,shippingCurrency,persistSnapshot,runSavedPlan,showToast]);
 
   const hasContent=sources.length>0 || items.length>0 || !!savedPlan;
 
   return (
     <div
-      className="h-full flex flex-col overflow-hidden relative"
+      className="h-full min-h-0 overflow-y-auto scroll-pb-nav-gap-lg pb-nav-gap relative"
       data-plan-lookup={planLookup}
-      onPaste={savedPlan || planLookup !== 'ready' ? undefined : onPaste}
-      onDragEnter={savedPlan || planLookup !== 'ready' ? undefined : onDragEnter}
+      onPaste={editable ? onPaste : undefined}
+      onDragEnter={editable ? onDragEnter : undefined}
       onDragOver={(e) => e.preventDefault()}
       onDragLeave={onDragLeave}
-      onDrop={savedPlan || planLookup !== 'ready' ? undefined : onDrop}
+      onDrop={editable ? onDrop : e => e.preventDefault()}
     >
       {/* Drag overlay */}
       {isDragging && (
@@ -573,25 +656,17 @@ export const IntakeWorkspace: React.FC<{ onRefresh?: () => void; rates?: Rate[] 
         </div>
       )}
 
+      {/* The durable request and its source rows must stay identical while saving. */}
+      <fieldset disabled={committing} className="min-w-0">
       {/* Header */}
-      <header className="px-4 md:px-7 pt-5 pb-4 flex items-start justify-between gap-4 flex-shrink-0">
-        <div className="min-w-0">
-          <div className="flex items-center gap-2 mb-1">
-            <Layers size={15} className="text-tea-gold" />
-            <span className="label-caps text-tea-text-dim">Inventory intake</span>
-          </div>
-          <h1 className={`${TYPOGRAPHY_CLASSES.h2} text-tea-text`}>Intake workspace</h1>
-          <p className="text-ui-13 text-tea-text-sec mt-1 max-w-xl">
-            Load a CSV or .xlsx spreadsheet, or an item photo. Map columns once, then sort each item
-            into your <span className="text-tea-text">Shop</span> list (available for sale) or your{' '}
-            <span className="text-tea-text">Personal</span> list (your own purchases).
-          </p>
-        </div>
-        {hasContent && !savedPlan && planLookup === 'ready' && (
-          <div className="flex items-center gap-5 flex-shrink-0 pt-1">
-            <div className="hidden sm:flex items-center gap-5">
+      <header className="px-4 md:px-7 py-3 flex items-center justify-between gap-3">
+        <h1 className={`${TYPOGRAPHY_CLASSES.h2} text-tea-text`}>Inventory intake</h1>
+        {hasContent && draftReady && !savedPlan && planLookup === 'ready' && (
+          <div className="flex items-center gap-5 flex-shrink-0">
+            <div className="hidden md:flex items-center gap-5">
               <Stat value={counts.forSale} label="Shop" />
               <span className="w-px h-8 bg-tea-border" aria-hidden />
+              {counts.samples > 0 && <Stat value={counts.samples} label="Sample" />}
               <Stat value={counts.personal} label="Personal" tone="gold" />
               {counts.review > 0 && (
                 <>
@@ -616,14 +691,16 @@ export const IntakeWorkspace: React.FC<{ onRefresh?: () => void; rates?: Rate[] 
       <div className="divider-warm mx-4 md:mx-7 flex-shrink-0" />
 
       {/* Body */}
-      <div className="flex-1 min-h-0 overflow-auto pb-nav-gap">
-        <div className="px-4 md:px-7 py-5 space-y-4">
-          <ResumePicker
-            imports={incompleteImports}
-            currentImportId={importId}
-            onResume={resumeImport}
-          />
-          {planLookup === 'loading' ? (
+      <div className="min-w-0">
+        <div className="px-4 md:px-7 py-3 space-y-3">
+          {readingFiles && <p role="status" className="text-ui-13 text-tea-text-sec">Reading files…</p>}
+          {starting?.failed ? (
+            <LoadFailed sentence="Couldn’t start this intake. Your files are still here." onRetry={() => setStarting({ ...starting, failed: false })} />
+          ) : starting ? (
+            <p role="status" className="text-ui-13 text-tea-text-sec">Starting intake…</p>
+          ) : draftFailed ? (
+            <LoadFailed sentence="Couldn’t load this draft. Try again before making changes." onRetry={() => setDraftAttempt(value => value + 1)} />
+          ) : planLookup === 'loading' || (importId && !draftReady && planLookup === 'ready') ? (
             <div role="status" className="bg-tea-surface border border-tea-border rounded-md p-4 text-ui-13 text-tea-text-sec">Checking this import…</div>
           ) : planLookup === 'error' ? (
             <div role="alert" className="bg-tea-surface border border-tea-border rounded-md p-4 text-tea-text">
@@ -652,11 +729,10 @@ export const IntakeWorkspace: React.FC<{ onRefresh?: () => void; rates?: Rate[] 
                   <SourceCard
                     key={src.id}
                     src={src}
-                    itemCount={items.filter((i) => i.sourceId === src.id).length}
+                    rows={items.filter(i => i.sourceId === src.id)}
                     onRemove={() => removeSource(src.id)}
-                    onToggleExpand={() => toggleExpand(src.id)}
                     onRemap={remapSource}
-                    onSetPersonal={setSourcePersonal}
+                    onSetPurpose={setSourcePurpose}
                   />
                 ))}
               </div>
@@ -686,30 +762,31 @@ export const IntakeWorkspace: React.FC<{ onRefresh?: () => void; rates?: Rate[] 
 
           <input
             ref={fileInputRef} type="file" multiple accept=".csv,.xlsx,image/*"
+            disabled={!editable}
             className="hidden"
             onChange={(e) => { if (e.target.files) handleFiles(e.target.files); e.target.value = ''; }}
           />
         </div>
       </div>
 
-      <div className="px-4 py-2 text-ui-12 text-tea-text-sec" role="status">{draftStatus} <button type="button" className="tap-target underline" onClick={() => { if (snapshotRef.current) void persistSnapshot(snapshotRef.current).catch(() => {}); }}>Save now</button></div>
+      {importId && editable && <div className="flex items-center justify-between gap-2 px-4 md:px-7 text-ui-12 text-tea-text-sec" role="status">{draftStatus} <button type="button" className="tap-target shrink-0 underline" onClick={() => { if (snapshotRef.current) void persistSnapshot(snapshotRef.current).catch(() => {}); }}>Save now</button></div>}
       {Object.keys(rowErrors).length > 0 && <div role="alert" className="px-4 py-2 text-ui-12 text-tea-text-sec">{items.filter(item => rowErrors[item.id]).map(item => <p key={item.id}>{item.givenName || item.productName}: {rowErrors[item.id]}</p>)}</div>}
       {/* Footer action bar */}
       {savedPlan ? (
-        <div className="flex-shrink-0 glass-panel border-t border-tea-border px-4 md:px-7 pt-3 pb-nav-gap flex justify-end">
+        <div className="flex-shrink-0 glass-panel border-t border-tea-border px-4 md:px-7 py-3 flex justify-end">
           <button type="button" onClick={resumeSavedPlan} disabled={committing || !draftReady || loadedKey !== draftKey} className="pill-active text-ui-13 px-5 py-2 inline-flex items-center gap-2 disabled:opacity-50">
             {committing ? <><Loader2 size={14} className="animate-spin" /> Resuming…</> : <><RotateCw size={14} /> Resume import</>}
           </button>
         </div>
-      ) : hasContent && planLookup === 'ready' && (
-        <div className="flex-shrink-0 glass-panel border-t border-tea-border px-4 md:px-7 pt-3 pb-nav-gap">
+      ) : hasContent && draftReady && planLookup === 'ready' && (
+        <div className="flex-shrink-0 glass-panel border-t border-tea-border px-4 md:px-7 py-3">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <div className="flex items-baseline gap-1.5">
               <span className="text-ui-20 font-display text-tea-text leading-none">{counts.total}</span>
-              <span className="text-ui-12 text-tea-text-sec">ready to add</span>
+              <span className="text-ui-12 text-tea-text-sec">selected</span>
             </div>
             <div className="hidden md:block w-px h-7 bg-tea-border" aria-hidden />
-            <div className="min-w-[170px]"><BatchPicker value={batchId} onChange={setBatchId} /></div>
+            <div className="min-w-0 max-w-full"><BatchPicker value={batchId} onChange={setBatchId} onEditingChange={setEditingBatch} /></div>
             <button
               type="button"
               onClick={() => setSavePurchaseRecord((v) => !v)}
@@ -724,8 +801,8 @@ export const IntakeWorkspace: React.FC<{ onRefresh?: () => void; rates?: Rate[] 
             <button
               type="button"
               onClick={commit}
-              disabled={!draftReady || loadedKey !== draftKey || committing || planLookup !== 'ready' || !importId || counts.total === 0}
-              className="ml-auto pill-active text-ui-13 px-5 py-2 inline-flex items-center gap-2 disabled:opacity-50"
+              disabled={!draftReady || loadedKey !== draftKey || committing || editingBatch || readingFiles || planLookup !== 'ready' || !importId || counts.total === 0}
+              className="ml-auto btn-primary tap-target inline-flex items-center gap-2 disabled:opacity-50"
             >
               {committing
                 ? <><Loader2 size={14} className="animate-spin" /> Adding…</>
@@ -735,6 +812,16 @@ export const IntakeWorkspace: React.FC<{ onRefresh?: () => void; rates?: Rate[] 
         </div>
       )}
 
+      </fieldset>
+
+      {!starting && !committing && resumeFailed && (
+        <LoadFailed className="px-4 md:px-7 mt-3" sentence="Couldn’t load other drafts." onRetry={() => void refreshIncomplete()} />
+      )}
+      {!starting && !committing && incompleteImports.length > 0 && (
+        <div className="px-4 md:px-7 mt-3">
+          <ResumePicker imports={incompleteImports} currentImportId={importId} onResume={resumeImport} disabled={readingFiles || editingBatch} />
+        </div>
+      )}
       {chatItem && importId && (
         <IntakeChatSheet
           importId={importId}
@@ -761,62 +848,40 @@ const HeroDropzone: React.FC<{ onBrowse: () => void; dragging: boolean }> = ({ o
   <button
     type="button"
     onClick={onBrowse}
-    className={`w-full border-2 border-dashed transition-colors py-16 px-6 flex flex-col items-center text-center ${
+    className={`w-full border border-dashed transition-colors py-6 px-4 flex flex-col items-center text-center gap-3 ${
       dragging ? 'border-tea-gold bg-tea-accent-sub' : 'border-tea-border hover:border-tea-text-sec admin-card'
     }`}
   >
-    <div className="relative mb-5">
-      <div className="w-16 h-16 rounded-xl bg-tea-gold/10 flex items-center justify-center">
-        <Upload size={30} strokeWidth={1.25} className="text-tea-gold" />
-      </div>
-      <div className="absolute -right-3 -bottom-2 w-8 h-8 rounded-md bg-tea-elevated border border-tea-border flex items-center justify-center">
-        <Sparkles size={13} className="text-tea-gold" />
-      </div>
-    </div>
-    <h2 className={`${TYPOGRAPHY_CLASSES.h3} text-tea-text mb-1.5`}>Drag your files in</h2>
-    <p className="text-ui-13 text-tea-text-sec max-w-sm mb-5">
-      Drop a CSV or .xlsx export, or a photo of an item. Paste a screenshot
-      too. Anything you load is staged for review before it touches inventory.
-    </p>
-    <span className="btn-primary">
-      Browse files
-    </span>
-    <div className="flex items-center gap-2 mt-6">
-      <FormatChip icon={<FileSpreadsheet size={12} />} label="CSV" />
-      <FormatChip icon={<FileSpreadsheet size={12} />} label=".xlsx" />
-      <FormatChip icon={<ImageIcon size={12} />} label="Photos" />
-    </div>
+    <Upload size={24} className="text-tea-gold" aria-hidden />
+    <span className="text-ui-14 text-tea-text max-w-sm">Drop a CSV, .xlsx file or photo here, or paste a screenshot.</span>
+    <span className="btn-primary">Browse files</span>
+    <span className="text-ui-12 text-tea-text-sec">Review each item before adding it to stock.</span>
   </button>
 );
 
-const FormatChip: React.FC<{ icon: React.ReactNode; label: string }> = ({ icon, label }) => (
-  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-tea-elevated border border-tea-border text-ui-11 text-tea-text-sec">
-    {icon} {label}
-  </span>
-);
-
-// ─── Slim add strip (when content exists) ────────────────────────────────────────
 const SlimAdd: React.FC<{ onBrowse: () => void; dragging: boolean }> = ({ onBrowse, dragging }) => (
   <button
     type="button"
     onClick={onBrowse}
-    className={`w-full border border-dashed transition-colors py-3 px-4 flex items-center justify-center gap-2 text-ui-12 ${
-      dragging ? 'border-tea-gold bg-tea-accent-sub text-tea-text' : 'border-tea-border hover:border-tea-text-sec text-tea-text-sec hover:text-tea-text'
-    }`}
+    className={`tap-target inline-flex items-center gap-2 text-ui-13 ${dragging ? 'text-tea-gold' : 'text-tea-text-sec hover:text-tea-text'}`}
   >
-    <Upload size={14} /> Drag in more files, paste a screenshot, or <span className="text-tea-gold">browse</span>
+    <Upload size={14} aria-hidden /> Add files
   </button>
 );
+
+type Destination = NonNullable<StagedItem['inventoryPurpose']>;
+const destinations = [{ value: 'working', label: 'Shop' }, { value: 'sample', label: 'Sample' }, { value: 'personal', label: 'Personal' }];
+const destinationFor = (item: StagedItem) => item.inventoryPurpose || (item.isPersonal ? 'personal' : 'working');
 
 // ─── Source card ────────────────────────────────────────────────────────────────
 const SourceCard: React.FC<{
   src: Source;
-  itemCount: number;
+  rows: StagedItem[];
   onRemove: () => void;
-  onToggleExpand: () => void;
-  onRemap: (src: SheetSource, header: string, target: string) => void;
-  onSetPersonal: (src: SheetSource, val: boolean) => void;
-}> = ({ src, itemCount, onRemove, onToggleExpand, onRemap, onSetPersonal }) => {
+  onRemap: (src: SheetSource, mapping: ColumnMapping) => void;
+  onSetPurpose: (src: SheetSource, purpose: Destination) => void;
+}> = ({ src, rows, onRemove, onRemap, onSetPurpose }) => {
+  const [mapping, setMapping] = useState<ColumnMapping | null>(null);
   if (src.kind === 'image') {
     return (
       <div className="admin-card px-4 py-3 flex items-center gap-3">
@@ -834,64 +899,49 @@ const SourceCard: React.FC<{
         {src.status === 'extracting' && <Loader2 size={15} className="animate-spin text-tea-gold flex-shrink-0" />}
         {src.status === 'ready' && <span className="badge-status badge-status-gold flex-shrink-0"><Sparkles size={10} /> AI</span>}
         {src.status === 'error' && <AlertTriangle size={15} className="text-tea-gold flex-shrink-0" />}
-        <button type="button" onClick={onRemove} className="tap-target text-tea-text-sec hover:text-tea-text flex-shrink-0" aria-label="Remove"><Trash2 size={15} /></button>
+        <button type="button" onClick={onRemove} className="tap-target text-tea-text-sec hover:text-tea-text flex-shrink-0" aria-label={`Remove ${src.name}`}><Trash2 size={15} /></button>
       </div>
     );
   }
 
-  const mappedItem = src.headers.filter((h) => TARGET_BY_KEY[src.mapping[h]]?.group === 'item').length;
-  const mappedOrder = src.headers.filter((h) => TARGET_BY_KEY[src.mapping[h]]?.group === 'order').length;
-
+  const selected = new Set(rows.map(destinationFor));
+  const mapped = src.headers.filter(header => TARGET_BY_KEY[src.mapping[header]]).length;
   return (
     <div className="admin-card overflow-hidden">
       <div className="px-4 py-3 flex flex-wrap items-center gap-x-3 gap-y-2">
-        <button type="button" onClick={onToggleExpand} className="tap-target text-tea-text-sec hover:text-tea-text flex-shrink-0">
-          {src.expanded ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
-        </button>
-        <div className="w-9 h-9 rounded-md bg-tea-gold/10 flex items-center justify-center flex-shrink-0">
-          <FileSpreadsheet size={16} className="text-tea-gold" />
-        </div>
-        <div className="min-w-0 flex-1 basis-[50%]">
-          <p className="text-ui-13 text-tea-text truncate">{src.name}</p>
-          <p className="text-ui-11 text-tea-text-dim truncate">
-            {itemCount} rows · {mappedItem} item field{mappedItem !== 1 ? 's' : ''}
-            {mappedOrder > 0 && ` · ${mappedOrder} order`}
+        <FileSpreadsheet size={16} className="text-tea-gold shrink-0" aria-hidden />
+        <div className="min-w-0 flex-1">
+          <p className="text-ui-13 text-tea-text truncate" title={src.name}>{src.name}</p>
+          <p className="text-ui-11 text-tea-text-sec">
+            {rows.length} {rows.length === 1 ? 'row' : 'rows'} · {mapped}/{src.headers.length} mapped
           </p>
         </div>
-        <div className="flex items-center gap-2 ml-auto flex-shrink-0">
+        <button type="button" onClick={onRemove} className="tap-target text-tea-text-sec hover:text-tea-text" aria-label={`Remove ${src.name}`}><Trash2 size={15} /></button>
+        <div role="group" aria-label="All rows in this file" className="basis-full flex flex-wrap items-center justify-between gap-2">
           <Segmented
-            value={src.defaultPersonal ? 'personal' : 'sale'}
-            onChange={(v) => onSetPersonal(src, v === 'personal')}
-            options={[{ value: 'working', label: 'Shop' },{value:'sample',label:'Sample'}, { value: 'personal', label: 'Personal' }]}
+            value={selected.size === 1 ? destinationFor(rows[0]) : ''}
+            onChange={value => onSetPurpose(src, value as Destination)}
+            options={destinations}
           />
-          <button type="button" onClick={onRemove} className="tap-target text-tea-text-sec hover:text-tea-text" aria-label="Remove"><Trash2 size={15} /></button>
+          <button type="button" className="btn-secondary btn-words tap-target" onClick={event => { event.currentTarget.focus({ preventScroll: true }); setMapping(src.mapping); }}>Map columns</button>
         </div>
       </div>
-
-      {src.expanded && (
-        <div className="px-4 pb-4 pt-1">
-          <div className="flex items-center gap-2 mb-3">
-            <Tag size={12} className="text-tea-text-dim" />
-            <span className="label-caps text-tea-text-dim">Map columns</span>
-            <span className="text-ui-10 text-tea-text-dim">(remembered for files shaped like this)</span>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+      {mapping && <Modal isOpen clearBottomNav title="Map columns" onClose={() => setMapping(null)}>
+        <div className="px-4 pb-4">
+          <p className="text-ui-12 text-tea-text-sec mb-3 break-words">{src.name}</p>
+          <div className="space-y-3">
             {src.headers.map((h) => {
-              const group = TARGET_BY_KEY[src.mapping[h]]?.group;
-              const dot = group === 'item' ? 'bg-tea-gold' : group === 'order' ? 'bg-tea-text-sec' : 'bg-tea-border';
               return (
-                <div key={h} className="inset-panel p-2.5 flex flex-col gap-1.5">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <span className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${dot}`} aria-hidden />
-                    <span className="text-ui-12 text-tea-text truncate font-medium" title={h}>{h}</span>
-                  </div>
-                  <span className="text-ui-10 text-tea-text-dim truncate italic pl-3.5">
-                    {String(src.sampleRows[0]?.[h] ?? '').slice(0, 22) || '—'}
+                <label key={h} className="grid grid-cols-1 sm:grid-cols-2 items-center gap-1 sm:gap-2">
+                  <span className="flex items-baseline gap-2 min-w-0 text-ui-13 text-tea-text break-words">
+                    <span className="truncate" title={h}>{h}</span>
+                    <span className="text-ui-11 text-tea-text-sec truncate">{String(src.sampleRows[0]?.[h] ?? '') || '—'}</span>
                   </span>
                   <select
-                    value={src.mapping[h] || ''}
-                    onChange={(e) => onRemap(src, h, e.target.value)}
-                    className="admin-input text-ui-11 px-2 py-1.5 mt-0.5"
+                    aria-label={`Map ${h}`}
+                    value={mapping[h] || ''}
+                    onChange={e => setMapping({ ...mapping, [h]: e.target.value })}
+                    className="admin-input h-tap min-w-0 w-full text-ui-13 px-2"
                   >
                     <option value="">Ignore</option>
                     <optgroup label="Item">
@@ -901,17 +951,20 @@ const SourceCard: React.FC<{
                       {TARGET_FIELDS.filter((f) => f.group === 'order').map((f) => <option key={f.key} value={f.key}>{f.label}</option>)}
                     </optgroup>
                   </select>
-                </div>
+                </label>
               );
             })}
           </div>
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+            <button type="button" className="btn-words tap-target text-tea-text-sec" onClick={() => setMapping(null)}>Cancel</button>
+            <button type="button" className="btn-primary tap-target" onClick={() => { onRemap(src, mapping); setMapping(null); }}>Apply mapping</button>
+          </div>
         </div>
-      )}
+      </Modal>}
     </div>
   );
 };
 
-// ─── Segmented two-option control ────────────────────────────────────────────────
 const Segmented: React.FC<{
   value: string;
   onChange: (v: string) => void;
@@ -959,11 +1012,11 @@ const ShippingSplit: React.FC<{
     </div>
     <div className="flex items-center gap-2 ml-auto flex-shrink-0">
       <input
-        type="number" min="0" inputMode="decimal" value={total || ''} placeholder="Total"
+        type="number" min="0" inputMode="decimal" aria-label="Total shipping" value={total} placeholder="Total"
         onChange={(e) => onTotal(parseFloat(e.target.value) || 0)}
-        className="admin-input text-ui-13 px-2.5 py-1.5 w-24 text-right"
+        className="admin-input min-h-tap text-ui-13 px-2.5 py-1.5 w-24 text-right"
       />
-      <select value={currency} onChange={(e) => onCurrency(e.target.value)} className="admin-input text-ui-12 px-2 py-1.5">
+      <select aria-label="Shipping currency" value={currency} onChange={(e) => onCurrency(e.target.value)} className="admin-input h-tap text-ui-12 px-2">
         {CURRENCIES.map((c) => <option key={c} value={c}>{c}</option>)}
       </select>
     </div>
@@ -1002,14 +1055,13 @@ const ItemsTable: React.FC<{
     <div className="admin-card overflow-hidden">
       {/* header strip */}
       <div className="px-4 py-2.5 flex items-center gap-3 border-b border-tea-border bg-tea-bg/40">
-        <button type="button" onClick={toggleAll} className="tap-target flex-shrink-0" aria-label="Toggle all">
+        <button type="button" onClick={toggleAll} className="tap-target flex-shrink-0" aria-label="Toggle all" aria-pressed={allOn}>
           <span className={`w-4 h-4 rounded flex items-center justify-center border ${allOn ? 'bg-tea-gold border-tea-gold' : 'border-tea-border'}`}>
             {allOn && <Check size={11} className="text-tea-bg" />}
           </span>
         </button>
-        <span className="label-caps text-tea-text-dim flex-1">Review &amp; triage</span>
-        <span className="label-caps text-tea-text-dim hidden md:block w-32 text-right">Destination</span>
-        <span className="label-caps text-tea-text-dim w-14 text-right">Status</span>
+        <span className="label-caps text-tea-text-sec flex-1">Review items</span>
+        <span className="text-ui-12 text-tea-text-sec">{items.filter(item => item.include).length} of {items.length}</span>
       </div>
 
       {groups.map(([sid, rows]) => (
@@ -1027,7 +1079,7 @@ const ItemsTable: React.FC<{
                 key={it.id}
                 className={`group px-4 py-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 border-b border-tea-border last:border-0 transition-colors hover:bg-tea-gold/[0.03] ${it.include ? '' : 'opacity-45'}`}
               >
-                <button type="button" onClick={() => onUpdate(it.id, { include: !it.include })} className="tap-target flex-shrink-0" aria-label="Include">
+                <button type="button" onClick={() => onUpdate(it.id, { include: !it.include })} className="tap-target flex-shrink-0" aria-label="Include" aria-pressed={it.include}>
                   <span className={`w-4 h-4 rounded flex items-center justify-center border ${it.include ? 'bg-tea-gold border-tea-gold' : 'border-tea-border'}`}>
                     {it.include && <Check size={11} className="text-tea-bg" />}
                   </span>
@@ -1041,13 +1093,14 @@ const ItemsTable: React.FC<{
                   <input
                     value={it.givenName}
                     onChange={(e) => onUpdate(it.id, { givenName: e.target.value })}
-                    placeholder="Unnamed item"
+                    aria-label="English name"
+                    placeholder={it.productName || it.chineseName || 'Unnamed item'}
                     className="w-full bg-transparent text-ui-13 text-tea-text border-b border-transparent focus:border-tea-gold outline-none py-0.5"
                   />
-                  <div className="flex items-center gap-2 mt-0.5 text-ui-10 text-tea-text-dim">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-0.5 text-ui-11 text-tea-text-sec">
                     <span className="truncate">{it.type}</span>
                     {it.vendor && <><span className="opacity-40">·</span><span className="truncate max-w-[140px]">{it.vendor}</span></>}
-                    {(it.costAmount ?? 0) > 0 && <><span className="opacity-40">·</span><span className="font-mono">{it.costAmount} {it.costCurrency}</span></>}
+                    {it.costAmount != null && <><span className="opacity-40">·</span><span className="font-mono">{it.costAmount} {it.costCurrency}</span></>}
                     {shippingActive && (
                       <>
                         <span className="opacity-40">·</span>
@@ -1068,7 +1121,7 @@ const ItemsTable: React.FC<{
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 ml-auto flex-shrink-0">
+                <div className="flex flex-wrap items-center gap-2 min-w-0 max-w-full">
                   <button
                     type="button"
                     onClick={() => onAsk(it.id)}
@@ -1081,9 +1134,9 @@ const ItemsTable: React.FC<{
                   </button>
                   <Segmented
                     size="sm"
-                    value={it.inventoryPurpose || (it.isPersonal ? 'personal' : 'working')}
+                    value={destinationFor(it)}
                     onChange={(v) => onUpdate(it.id, { isPersonal: v === 'personal',inventoryPurpose:v as 'working'|'sample'|'personal' })}
-                    options={[{ value: 'working', label: 'Shop' },{value:'sample',label:'Sample'}, { value: 'personal', label: 'Personal' }]}
+                    options={destinations}
                   />
                   <span
                     className={`badge-status ${ready ? 'badge-status-default' : 'badge-status-muted'} w-16 justify-center flex-shrink-0`}
@@ -1092,23 +1145,60 @@ const ItemsTable: React.FC<{
                     {ready ? 'Ready' : 'Review'}
                   </span>
                 </div>
-                <details className="basis-full min-w-0 pt-1">
-                  <summary className="tap-target inline-flex cursor-pointer text-ui-12 text-tea-gold">Edit details</summary>
-                  <div className="grid grid-cols-2 gap-3 pt-3 pb-2">
-                    <label className="text-ui-11 text-tea-text-sec">Total purchase cost<input aria-label={`Total purchase cost for ${it.givenName || it.productName}`} type="number" min="0" step="any" value={it.costAmount ?? ''} onChange={event=>onUpdate(it.id,{costAmount:enteredCostCell(event.target.value)})} className="admin-input mt-1 w-full"/></label>
-                    <label className="text-ui-11 text-tea-text-sec">Cost currency<select value={it.costCurrency} onChange={event=>onUpdate(it.id,{costCurrency:event.target.value})} className="admin-input mt-1 w-full"><option value="UNK">Choose currency</option>{CURRENCIES.map(currency=><option key={currency}>{currency}</option>)}</select></label>
-                    <label className="text-ui-11 text-tea-text-sec">{it.type==='Teaware'?'On hand · units':'On hand · grams'}<input type="number" min="0" step={it.type==='Teaware'?1:'any'} value={it.type==='Teaware'?it.quantityUnits:it.stockGrams} onChange={event=>onUpdate(it.id,it.type==='Teaware'?{quantityUnits:Number(event.target.value)}:{stockGrams:Number(event.target.value)})} className="admin-input mt-1 w-full"/></label>
-                    <label className="text-ui-11 text-tea-text-sec">Quantity covered by cost<input type="number" min="0" step="any" value={it.quantityPurchased} onChange={event=>onUpdate(it.id,{quantityPurchased:Number(event.target.value)})} className="admin-input mt-1 w-full"/></label>
-                    <label className="text-ui-11 text-tea-text-sec">Type<select value={it.type} onChange={event=>onUpdate(it.id,{type:event.target.value})} className="admin-input mt-1 w-full">{[...new Set([...TEA_TYPES,'Teaware','Misc',it.type])].map(type=><option key={type}>{type}</option>)}</select></label>
-                    <label className="text-ui-11 text-tea-text-sec">Vendor<input value={it.vendor} onChange={event=>onUpdate(it.id,{vendor:event.target.value})} className="admin-input mt-1 w-full"/></label>
-                  </div>
-                </details>
+                <ItemDetails item={it} onUpdate={onUpdate} />
               </div>
             );
           })}
         </div>
       ))}
     </div>
+  );
+};
+
+const ItemDetails: React.FC<{ item: StagedItem; onUpdate: (id: string, patch: Partial<StagedItem>) => void }> = ({ item, onUpdate }) => {
+  const [changes, setChanges] = useState<Partial<StagedItem> | null>(null);
+  const it = { ...item, ...changes };
+  const edit = (patch: Partial<StagedItem>) => setChanges(previous => ({ ...previous, ...patch }));
+  const isWare = it.type === 'Teaware';
+  const inputClass = 'admin-input h-tap px-2 mt-1 w-full min-w-0';
+  return (
+    <>
+      <button type="button" className="tap-target text-ui-12 text-tea-text-sec underline" onClick={event => { event.currentTarget.focus({ preventScroll: true }); setChanges({}); }}>Edit details</button>
+      {changes && <Modal isOpen clearBottomNav title="Item details" onClose={() => setChanges(null)}>
+        <div className="px-4 pb-4 space-y-4">
+          <p className="text-ui-14 text-tea-text break-words">{it.givenName || it.productName || it.chineseName || 'Unnamed item'}</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-ui-12 text-tea-text-sec">
+            <label className="min-w-0">Total purchase cost
+              <input aria-label={`Total purchase cost for ${it.givenName || it.productName}`} type="number" min="0" step="any" value={it.costAmount ?? ''} onChange={event => edit({ costAmount: enteredCostCell(event.target.value) })} className={inputClass} />
+            </label>
+            <label className="min-w-0">Cost currency
+              <select value={it.costCurrency} onChange={event => edit({ costCurrency: event.target.value })} className={inputClass}>
+                <option value="UNK">Choose currency</option>
+                {CURRENCIES.map(currency => <option key={currency}>{currency}</option>)}
+              </select>
+            </label>
+            <label className="min-w-0">{isWare ? 'On hand · units' : 'On hand · grams'}
+              <input type="number" min="0" step={isWare ? 1 : 'any'} value={isWare ? it.quantityUnits : it.stockGrams} onChange={event => edit(isWare ? { quantityUnits: Number(event.target.value) } : { stockGrams: Number(event.target.value) })} className={inputClass} />
+            </label>
+            <label className="min-w-0">Quantity covered by cost
+              <input type="number" min="0" step="any" value={it.quantityPurchased} onChange={event => edit({ quantityPurchased: Number(event.target.value) })} className={inputClass} />
+            </label>
+            <label className="min-w-0">Type
+              <select value={it.type} onChange={event => edit({ type: event.target.value })} className={inputClass}>
+                {[...new Set([...TEA_TYPES, 'Teaware', 'Misc', it.type])].map(type => <option key={type}>{type}</option>)}
+              </select>
+            </label>
+            <label className="min-w-0">Vendor
+              <input value={it.vendor} onChange={event => edit({ vendor: event.target.value })} className={inputClass} />
+            </label>
+          </div>
+          <div className="flex items-center justify-between gap-2">
+            <button type="button" className="tap-target text-ui-13 text-tea-text-sec" onClick={() => setChanges(null)}>Cancel</button>
+            <button type="button" className="btn-primary tap-target" onClick={() => { onUpdate(item.id, changes); setChanges(null); }}>Save details</button>
+          </div>
+        </div>
+      </Modal>}
+    </>
   );
 };
 
@@ -1119,8 +1209,13 @@ const ResumePicker: React.FC<{
   imports: CurateImportDetail[];
   currentImportId: string | null;
   onResume: (id: string) => void;
-}> = ({ imports, currentImportId, onResume }) => {
-  const others = imports.filter((d) => d.batch.id !== currentImportId);
+  disabled: boolean;
+}> = ({ imports, currentImportId, onResume, disabled }) => {
+  const account = useAppStore(state => state.activeAccountId);
+  const user = useAppStore(state => state.activeUserId);
+  const others = useMemo(() => imports.filter(d => d.batch.id !== currentImportId)
+    .map(d => resumableIntake(d, loadIntakeSnapshot(intakeStorageKey(account, user, d.batch.id))))
+    .filter(entry => entry !== null), [imports, currentImportId, account, user]);
   if (others.length === 0) return null;
   return (
     <div className="admin-card px-4 py-3">
@@ -1129,24 +1224,19 @@ const ResumePicker: React.FC<{
         <span className="label-caps text-tea-text-dim">Resume incomplete intake</span>
       </div>
       <div className="flex flex-wrap gap-2">
-        {others.map((detail) => {
-          const label = detail.batch.title?.trim() || 'Untitled draft';
-          const count = detail.items.length + detail.sources.length;
-          return (
+        {others.map(({ id, name, summary }) => (
             <button
-              key={detail.batch.id}
+              key={id}
               type="button"
-              onClick={() => onResume(detail.batch.id)}
-              className="btn-secondary btn-words"
-              title={`Resume "${label}"`}
+              onClick={() => onResume(id)}
+              disabled={disabled}
+              className="btn-secondary btn-words tap-target min-w-0 max-w-full disabled:opacity-50"
+              title={`Resume "${name}"`}
             >
-              <span className="truncate max-w-[200px]">{label}</span>
-              <span className="text-ui-10 text-tea-text-dim">
-                {count} item{count !== 1 ? 's' : ''}
-              </span>
+              <span className="min-w-0 truncate">{name}</span>
+              <span className="shrink-0 text-ui-10 text-tea-text-sec">{summary}</span>
             </button>
-          );
-        })}
+        ))}
       </div>
     </div>
   );

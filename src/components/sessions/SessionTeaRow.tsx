@@ -107,7 +107,7 @@ export function SaleTeaRow({ identity, sale, href, count, onOpen, onTaste, ask, 
         below={onTaste ? (
           <button type="button" data-testid="session-tea-taste"
             onClick={event => { event.stopPropagation(); onTaste(); }}
-            className="tap-target -my-2 justify-start text-left font-sans text-ui-12 tracking-[0.02em] text-tea-gold hover:text-tea-gold-lt">
+            className="tap-target justify-start text-left font-sans text-ui-12 tracking-[0.02em] text-tea-text-sec hover:text-tea-gold-lt">
             Taste
           </button>
         ) : by ? (

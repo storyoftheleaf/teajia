@@ -108,7 +108,7 @@ const TeaCreditSectionOpen: React.FC<TeaCreditProps> = ({ id, onCount }) => {
   const decide = useMutation({
     mutationFn: (v: SpendChoice): Promise<{ ok: true; status: 'approved' | 'declined' }> =>
       v.approve ? hostCreditApi.approveSpend(v.id, v.confirm) : hostCreditApi.declineSpend(v.id),
-    onSuccess: () => { setNotice(null); void refresh(); },
+    onSuccess: () => { setNotice(null); return refresh(); },
     onError: (err, v) => {
       const code = err instanceof ApiError ? String(err.data?.code ?? '') : '';
       setNotice({ id: v.id, text: err instanceof Error ? err.message : 'That did not go through. Please try again.', confirm: code === 'host_credit_over_ceiling' });
@@ -116,7 +116,7 @@ const TeaCreditSectionOpen: React.FC<TeaCreditProps> = ({ id, onCount }) => {
   });
   const approveOrder = useMutation({
     mutationFn: (invoiceId: string) => hostCreditApi.approveOrder(invoiceId),
-    onSuccess: () => { setNotice(null); void refresh(); },
+    onSuccess: () => { setNotice(null); return refresh(); },
     onError: (err, invoiceId) => setNotice({ id: invoiceId, text: err instanceof Error ? err.message : 'That did not go through. Please try again.' }),
   });
 

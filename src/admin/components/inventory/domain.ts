@@ -264,6 +264,9 @@ export function isInventoryDraftReady(product: Product, incoming?: IncomingInven
   return !inventoryPublicationRefusal(product, incoming);
 }
 
+/** The ledger tracks fractional grams. Round display noise only, after adding the holdings. */
+export const stockQuantityLabel = (value: number): string => value.toLocaleString('en-US', { maximumFractionDigits: 6 });
+
 export function onHandQuantity(product: Product): number {
   return product.type === 'Teaware'
     ? Number(product.quantityUnits) || 0
@@ -486,7 +489,7 @@ export function groupInventoryByLifecycle(
       stage,
       label: INVENTORY_STAGE_LABELS[stage],
       items,
-      totalStock: Math.round(items.reduce((sum, product) => sum + onHandQuantity(product), 0)),
+      totalStock: items.reduce((sum, product) => sum + onHandQuantity(product), 0),
       totalRetail: items.reduce<number | null>((sum, product) => {
         const value = retailValueFor(product);
         return sum === null || value === null ? null : sum + value;

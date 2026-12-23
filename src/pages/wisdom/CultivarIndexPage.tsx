@@ -8,7 +8,7 @@
  * waits on the prose corpus, because type is a property of the teas a plant is
  * made into, not of the plant.
  */
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { CULTIVARS, TEA_TYPES, type Cultivar, type TeaType } from '../../wisdom';
 import {
@@ -28,6 +28,7 @@ import {
   RunningHead,
   SPACE,
   SearchEverywhere,
+  useWisdomFilters,
   ViewSwitch,
   WisdomSubNav,
   WisdomToolbar,
@@ -92,8 +93,7 @@ const jumpFrom = (groups: Array<[string, Cultivar[]]>) =>
 // ─── Page ────────────────────────────────────────────────────────────────────
 
 const CultivarIndexPage: React.FC = () => {
-  const [view, setView] = useState<View>('origin');
-  const [query, setQuery] = useState('');
+  const { view, setView, query, setQuery } = useWisdomFilters(VIEWS);
   const { byId: typesById, loading: typesLoading } = useCultivarTypes();
   const publicState = usePublicWisdomEntries('cultivar', CULTIVARS);
 

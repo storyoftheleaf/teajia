@@ -24,6 +24,25 @@ export function loadIntakeSnapshot(key: string) {
   try { return readIntakeSnapshot(JSON.parse(localStorage.getItem(key) || 'null')); } catch { return null; }
 }
 
+/** A spreadsheet lives in the saved intake state, not the import's raw source list. */
+export function resumableIntake(detail: CurateImportDetail, local: IntakeSnapshot | null) {
+  const remote = readIntakeSnapshot(detail.batch.intake_state);
+  const draft = local && (!remote || local.savedAt > remote.savedAt) ? local : remote;
+  const title = detail.batch.title?.trim();
+  const rows = draft?.items.length || detail.items.length;
+  const files = draft?.sources.length || detail.sources.length;
+  // Older clients saved a blank snapshot on every visit. Hide only that
+  // known placeholder. Preserve pending work, custom titles and failed reads.
+  if (draft && title === 'Intake' && !rows && !files && !detail.groups?.length
+    && !detail.batch.analysis_error && (!detail.batch.analysis_state || detail.batch.analysis_state === 'not_started') && !draft.shippingTotal && !draft.batchId && !draft.pendingPurchaseRecords.length
+    && !draft.stockCommitted && !draft.committedRowIds?.length && !draft.correctionImportId
+    && !draft.purchaseReviewIds?.length && !Object.keys(draft.rowErrors || {}).length) return null;
+  const name = (title === 'Intake' && (draft?.sources[0]?.name || draft?.items[0]?.givenName)) || title || 'Untitled draft';
+  const unit = rows ? 'item' : 'file';
+  const count = rows || files;
+  return { id: detail.batch.id, name, summary: count ? `${count} ${unit}${count === 1 ? '' : 's'}` : 'Draft' };
+}
+
 export function hydrateIntakeItems(detail:CurateImportDetail):StagedItem[]{
   return detail.items.filter(item=>!['accepted','merged','abandoned'].includes(item.review_state)).map(item=>{
     const parsed=item.parsed_data || {};

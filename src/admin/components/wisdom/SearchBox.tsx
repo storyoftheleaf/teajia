@@ -13,7 +13,7 @@ interface Props {
  * the toolbar row stays a toolbar rather than becoming a form.
  */
 export const SearchBox: React.FC<Props> = ({ value, onChange, placeholder }) => (
-  <div className="flex min-w-0 flex-1 items-center gap-2 border-b border-tea-border py-1.5">
+  <div className="flex min-w-0 grow basis-36 items-center gap-2 border-b border-tea-border py-1.5">
     <Search size={15} className="shrink-0 text-tea-text-dim" aria-hidden="true" />
     <input
       type="text"
@@ -21,7 +21,7 @@ export const SearchBox: React.FC<Props> = ({ value, onChange, placeholder }) => 
       onChange={e => onChange(e.target.value)}
       placeholder={placeholder}
       aria-label={placeholder}
-      className="min-w-0 flex-1 bg-transparent font-mono text-ui-12 text-tea-text outline-none placeholder:text-tea-text-dim"
+      className="min-w-0 flex-1 bg-transparent font-mono text-ui-16 md:text-ui-12 text-tea-text outline-none placeholder:text-tea-text-dim"
     />
     {value && (
       <button

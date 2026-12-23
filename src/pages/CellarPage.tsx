@@ -18,12 +18,12 @@ export default function CellarPage() {
   if (!authed) return null;
 
   return (
-    <main className="page-bleed min-h-screen bg-tea-bg pb-nav-gap-lg">
+    <div className="page-bleed min-h-screen bg-tea-bg pb-nav-gap-lg">
       <div className="page-column">
         <PageTop back title="Tea Chest" className="!mb-0" />
         <CellarView onBack={() => navigate('/account')} embedded />
         <PersonalTeaLinks current="cellar" />
       </div>
-    </main>
+    </div>
   );
 }

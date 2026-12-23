@@ -71,6 +71,13 @@ describe('Library phone row', () => {
     expect(markup).toContain('>100<');
     expect(markup).toContain('>0.1<');
   });
+  it('only offers Add price for a genuinely missing quote on wide cards', () => {
+    const missingRate = render({ wide: true, rates: [] });
+    expect(missingRate).toContain('>—<');
+    expect(missingRate).not.toContain('Add price');
+    expect(render({ wide: true, entry: { ...entry, priceAmount: undefined } })).toContain('Add price');
+    expect(render({ wide: true, entry: { ...entry, priceAmount: 0 } })).toContain('>$0<');
+  });
   it('keeps receipt quantities out of the Library label', () => {
     const markup = render({ purchaseState: { status: 'partially_received', quantities: [{ unit: 'g', draft: 0, ordered: 500, received: 200, due: 250 }] } });
     for (const value of ['500g', '200g', '250g']) expect(markup).not.toContain(value);

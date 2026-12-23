@@ -54,6 +54,7 @@ export const MyCollection: React.FC<MyCollectionProps> = ({ onBack, onViewItem }
     return (
       <div className="animate-[fadeIn_0.3s_ease-out]">
         <PageBack onBack={onBack} className="mb-4" />
+        <h1 className="h1 mb-4">Kept teas</h1>
         <p className="text-ui-14 text-tea-text-sec leading-relaxed">
           Tap Keep on any tea in the shop and it waits here.
         </p>

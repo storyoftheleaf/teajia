@@ -7,6 +7,8 @@ import {
   type MemberSit, type MemberSitScope, type SitTea,
 } from '../../lib/memberPrivateSits';
 import { Button } from '../shared/Button';
+import { LoadFailed } from '../shared/LoadFailed';
+import { PART_QUERY, partView } from '../../lib/closedPart';
 import { HOST_TABLE_PATH, hostedTablesOpen, useHostingStatus, useMayHost } from '../../hooks/useMayHost';
 import { api, type HostedTableSummary } from '../../lib/api';
 import { fewHostsOpen } from '../../lib/fewHosts';
@@ -109,15 +111,16 @@ function SitsArchive({ scope }: { scope: MemberSitScope }) {
   // here, which is read as none, never as a failure.
   const tables = useQuery({
     queryKey: ['me-tables', scope.userId],
-    queryFn: () => api.tables.list().catch(() => ({ tables: [] as HostedTableSummary[] })),
+    queryFn: () => api.tables.list(),
     enabled: tablesOpen,
-    retry: false,
+    ...PART_QUERY,
     staleTime: 60_000,
   });
-  const entries = journeyEntries(archive.data?.sits ?? [], tablesOpen ? tables.data?.tables ?? [] : []);
+  const hosted = partView(tables, data => Array.isArray(data?.tables));
+  const entries = journeyEntries(archive.data?.sits ?? [], tablesOpen && hosted.state === 'ready' ? hosted.data.tables : []);
   const { mayHost } = useMayHost();
   // Someone with no table of their own and no door to host one has no "Tables" block: the heading would stand over nothing.
-  if (tablesOpen && entries.length === 0 && !mayHost && !hosting?.record_only && !archive.isError) return null;
+  if (tablesOpen && entries.length === 0 && !mayHost && !hosting?.record_only && !archive.isError && hosted.state !== 'failed') return null;
   return (
     <section className="my-6 border-y border-tea-border py-4" aria-labelledby="member-sits-title">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -126,6 +129,9 @@ function SitsArchive({ scope }: { scope: MemberSitScope }) {
         {tablesOpen ? <HostTableDoor /> : <StartSit scope={scope} />}
         {hosting?.record_only && <HostRecordDownload />}
       </div>
+      {tablesOpen && hosted.state === 'failed' && (
+        <LoadFailed className="mt-2" sentence="We could not open your hosted tables just now." onRetry={hosted.retry} />
+      )}
       {archive.isError && (
         <Button type="button" variant="quiet" size="sm" disabled={archive.isFetching} onClick={() => void archive.refetch()}>
           Retry loading private sits

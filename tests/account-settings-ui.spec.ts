@@ -61,13 +61,57 @@ test('failed security lookup offers retry without guessing connected or verified
   await expect(security.getByText('Connected', { exact: true })).toHaveCount(0);
   await expect(security.getByText('Verified', { exact: true })).toHaveCount(0);
   await expect(security.getByText('Status unavailable')).toHaveCount(3);
-  await security.locator('summary').click();
-  await expect(security.getByRole('button', { name: 'Update password' })).toBeDisabled();
+  const password = security.getByRole('button', { name: 'Change password' });
+  await expect(password).toBeDisabled();
   await page.route('**/api/auth/me', route => route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ ...member, has_password: true, google_connected: false, email_verified: false }) }));
   await security.getByRole('button', { name: 'Try again' }).click();
   await expect(security.getByText('Not connected', { exact: true })).toBeVisible();
   await expect(security.getByText('Not verified', { exact: true })).toBeVisible();
+  await password.click();
   await expect(page.getByLabel('Current password', { exact: true })).toBeVisible();
+});
+
+test('Cancel and Escape clear sensitive fields and keep keyboard focus in Settings', async ({ page }) => {
+  await setup(page);
+  await page.route('**/api/auth/me', route => route.fulfill({ json: { ...member, has_password: true } }));
+  const writes: string[] = [];
+  page.on('request', request => {
+    if (request.method() === 'DELETE' || (request.method() === 'POST' && request.url().includes('/api/auth/'))) {
+      writes.push(request.method());
+    }
+  });
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('/account/settings');
+  const name = page.getByLabel('Name', { exact: true });
+  await expect(name).toHaveValue(member.name);
+  await page.evaluate(() => document.fonts.ready);
+  const aligned = await name.evaluate(input => input.getBoundingClientRect().top -
+    document.getElementById('profile-username')!.getBoundingClientRect().top);
+  expect(Math.abs(aligned)).toBeLessThanOrEqual(1);
+  for (const action of ['Change password', 'Delete account']) {
+    const open = page.getByRole('button', { name: action, exact: true });
+    await open.click();
+    const editor = page.getByRole('dialog', { name: action });
+    const fields = await editor.locator('input').all();
+    expect(fields).toHaveLength(action === 'Change password' ? 3 : 2);
+    for (const field of fields) await field.fill('discard this example');
+    await expect(editor.getByRole('button', { name: 'Cancel' })).toBeInViewport();
+    await editor.getByRole('button', { name: 'Cancel' }).click();
+    await expect(open).toBeFocused();
+    await open.click();
+    for (const field of fields) await expect(field).toHaveValue('');
+    await fields[0].fill('clear on Escape');
+    await page.keyboard.press('Escape');
+    await expect(open).toBeFocused();
+    await open.click();
+    await expect(fields[0]).toHaveValue('');
+    await editor.getByRole('button', { name: 'Close' }).click();
+  }
+  expect(writes).toEqual([]);
+  await page.getByRole('radio', { name: 'Dark' }).press('ArrowLeft');
+  const light = page.getByRole('radio', { name: 'Light' });
+  await expect(light).toBeChecked();
+  await expect(light).toBeFocused();
 });
 
 test('a new email is saved only with the code sent to it', async ({ page }) => {

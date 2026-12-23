@@ -6,6 +6,7 @@ import { addTeaToDraftOrder } from '../../../../components/curate/orderBuy';
 import { orderLinePrice } from '../../../../components/curate/curateV2Model';
 import { createEmptyEntry, type TeaCompassEntry } from '../../../../components/curate/types';
 import type { Currency, Product } from '../../../types';
+import { enteredNumber } from '../../../productUpdatePayload';
 
 // What a sample row can decide, written through Curate's own store so it syncs
 // to the server the way every Curate edit does (useCompassSync pushes unsynced
@@ -85,6 +86,18 @@ export async function setSampleQuote(id: string, field: 'amount' | 'grams', text
   const n = t === '' ? undefined : Number(t);
   if (n !== undefined && (!Number.isFinite(n) || n < 0)) throw new Error('Enter a number, or leave it empty.');
   useTeaCompassStore.getState().updateEntry(id, field === 'amount' ? { priceAmount: n } : { pricePerUnitGrams: n });
+}
+
+/** An edit must go to the same record as the displayed quote. A linked
+ * supplier quote never changes the amount paid or grams actually acquired. */
+export async function saveSampleRowQuote(
+  productId: string, entryId: string | null, field: 'amount' | 'grams', text: string,
+  updateProduct: (id: string, field: keyof Product, value: number | null) => void | Promise<void>,
+): Promise<void> {
+  if (entryId) return setSampleQuote(entryId, field, text);
+  const value = enteredNumber(text);
+  if (text.trim() && (value == null || value < 0)) throw new Error('Enter a number, or leave it empty.');
+  await updateProduct(productId, field === 'amount' ? 'costAmount' : 'quantityPurchased', value);
 }
 
 /** True when the quote is per piece (a cake, a brick), so Want asks for pieces, not grams. */

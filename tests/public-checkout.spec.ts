@@ -553,6 +553,26 @@ for (const width of [320, 390]) {
   test.describe(`checkout reply retry at ${width}px`, () => {
     test.use({ viewport: { width, height: 820 } });
 
+    test('pack prices and the request label fit inside their buttons', async ({ page }) => {
+      await prepare(page);
+      await page.goto('/shop', { waitUntil: 'domcontentloaded' });
+      await openCart(page);
+      const packs = page.getByRole('group', { name: /Pack size for/ }).getByRole('button');
+      const place = page.getByRole('button', { name: 'Place order request', exact: true });
+      await expect(place).toBeVisible();
+      await expect(packs.first()).toBeVisible();
+      await page.evaluate(() => document.fonts.ready);
+      const overflows = await place.or(packs).evaluateAll(buttons => buttons.flatMap(button => {
+        const box = button.getBoundingClientRect();
+        return Array.from(button.querySelectorAll('span')).filter(label => {
+          const text = label.getBoundingClientRect();
+          return text.left < box.left - 1 || text.right > box.right + 1;
+        }).map(label => label.textContent);
+      }));
+      expect(overflows).toEqual([]);
+      await expect(place).toBeInViewport({ ratio: 1 });
+    });
+
     test('keeps an explicit WhatsApp opt-out and update email when retrying after reload', async ({ page, baseURL }) => {
       await page.context().route('**/*', route => new URL(route.request().url()).origin === new URL(baseURL!).origin
         ? route.continue() : route.abort());

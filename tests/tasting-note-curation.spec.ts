@@ -301,7 +301,7 @@ test('a failed private star rolls the pressed state back beside its section', as
   await setup(page, { failStar: true });
   await page.goto('/account/journal');
   // Open the card, not the tea: on a phone the tea's name fills the middle of the card and opens the tea's page.
-  const card = page.locator('button.w-full.text-left').filter({ hasText: 'Spring Sencha' });
+  const card = page.getByRole('button', { name: 'Tasting details for Spring Sencha', exact: true });
   await expect(card).toBeVisible();
   const box = (await card.boundingBox())!;
   await card.click({ position: { x: box.width - 6, y: box.height - 6 } });

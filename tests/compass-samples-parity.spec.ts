@@ -5,6 +5,67 @@ const CART_ITEM = { id: 'compass-tea-1', name: '1998 Dong Ding', chineseName: 'å
 
 test.describe('Sample workflows remain reachable outside the capture method row', () => {
   test.afterEach(async ({ page }) => expectNoUnhandledCompassApi(page));
+
+  test('add, import and cost sheets keep focus and submit a gift once on a short screen', async ({ page, isMobile }) => {
+    if (isMobile) await page.setViewportSize({ width: 320, height: 568 });
+    await installCompassHarness(page);
+    page.on('dialog', dialog => dialog.accept());
+    const writes: Record<string, unknown>[] = [];
+    let release!: () => void;
+    const pending = new Promise<void>(resolve => { release = resolve; });
+    await page.route('**/api/products', async route => {
+      if (route.request().method() !== 'POST') return route.fallback();
+      writes.push(route.request().postDataJSON());
+      await pending;
+      await route.fulfill({ json: { id: 'fixture-gift' } });
+    });
+    await page.goto('/admin/compass?sampleOrder=manage');
+    const workspace = page.getByRole('dialog', { name: 'Samples workspace' });
+    await workspace.getByRole('button', { name: 'New batch' }).click();
+    await workspace.getByPlaceholder('e.g. July Wuyi samples').fill('Wuyi gift');
+    await workspace.getByRole('button', { name: 'Create batch' }).click();
+    const fromLibrary = workspace.getByRole('button', { name: 'Import from Library' });
+    await fromLibrary.click();
+    const library = workspace.getByRole('dialog', { name: 'Import from Library' });
+    await expect(library.getByRole('button', { name: 'Close', exact: true })).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(library).toBeHidden();
+    await expect(fromLibrary).toBeFocused();
+    const add = workspace.getByRole('button', { name: 'Add', exact: true });
+    await add.click();
+    const sheet = workspace.getByRole('dialog', { name: 'Add sample' });
+    await sheet.getByLabel(/Tea Name/).fill('Shui Xian');
+    const submit = sheet.getByRole('button', { name: 'Add sample' });
+    if (isMobile) await submit.tap();
+    else await submit.click();
+    await expect(sheet.getByLabel(/Tea Name/)).toHaveValue('');
+    await expect(sheet.getByLabel(/Tea Name/)).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(sheet).toBeHidden();
+    await expect(add).toBeFocused();
+    const status = workspace.getByTitle('Click to change status').first();
+    for (let i = 0; i < 8 && !/^favorite/i.test((await status.innerText()).trim()); i++) await status.click();
+    await workspace.getByTitle('Graduate to inventory').first().click();
+    const prompt = workspace.getByRole('dialog', { name: 'What did this cost?' });
+    const price = prompt.getByLabel('Price paid');
+    await expect(price).toBeFocused();
+    await price.press('Enter');
+    await expect(prompt.getByRole('alert')).toContainText('Leaving it empty is not an answer.');
+    expect(writes).toHaveLength(0);
+    await price.fill('0');
+    try {
+      await price.press('Enter');
+      await expect.poll(() => writes.length).toBe(1);
+      await price.press('Enter');
+      await page.keyboard.press('Escape');
+      await expect(prompt.getByRole('button', { name: 'Adding' })).toBeDisabled();
+    } finally {
+      release();
+    }
+    await expect(prompt).toBeHidden();
+    expect(writes).toEqual([expect.objectContaining({ cost_amount: 0, cost_currency: 'Yuan' })]);
+    await expect(workspace).toBeVisible();
+  });
   test('an empty Sample list has no header button and still opens from its address', async ({ page }) => {
     await installCompassHarness(page);
     await openCompass(page);

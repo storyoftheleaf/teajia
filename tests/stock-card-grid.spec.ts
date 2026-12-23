@@ -13,11 +13,22 @@ test('Stock opens as a Sheet and remembers a deliberately selected layout', asyn
   const cardsButton = page.getByRole('button', { name: 'Cards', exact: true });
   const desktop = page.viewportSize()!.width >= 768;
   // On a phone the Sheet is the supplier list and the choice lives in View options; on a laptop it stands above the list.
-  const table = desktop ? page.getByTestId('inventory-column-row').first() : page.locator('[data-testid="stock-phone"] [role="row"]').first();
+  const table = desktop ? page.getByTestId('inventory-column-row').first() : page.getByRole('group', { name: 'Sort stock' }).first();
   const options = page.getByRole('button', { name: 'View options', exact: true });
   const cards = page.getByTestId('stock-card-grid');
   await expect(table).toBeVisible();
-  if (!desktop) await options.click();
+  await expect(page.locator('main#main-content')).toHaveCount(1);
+  if (!desktop) {
+    const sort = table.getByRole('button', { name: /^Sort by Tea/ }).first();
+    await sort.press('Enter');
+    await expect(sort).toHaveAccessibleName(/, (ascending|descending)$/);
+    const order = await sort.getAttribute('aria-label');
+    await sort.press('Space');
+    await expect(sort).not.toHaveAccessibleName(order!);
+    await options.click();
+  } else {
+    await expect(page.locator('[role="toolbar"][aria-hidden="true"]:not([inert])')).toHaveCount(0);
+  }
   await expect(tableButton).toHaveAttribute('aria-pressed', 'true');
   await expect(cards).toHaveCount(0);
 
@@ -89,7 +100,53 @@ test('Stock opens when the teas arrive after the screen', async ({ page }) => {
   await screen;
   await page.waitForTimeout(1500);
   release();
-  const list = page.viewportSize()!.width >= 768 ? page.getByTestId('inventory-column-row') : page.locator('[data-testid="stock-phone"] [role="row"]');
+  const list = page.viewportSize()!.width >= 768 ? page.getByTestId('inventory-column-row') : page.getByRole('group', { name: 'Sort stock' });
   await expect(list.first()).toBeVisible();
   await expect(page.getByText('Something went wrong')).toHaveCount(0);
+});
+
+test('Stock group filters can be activated by keyboard without toggling the supplier', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Supplier rail belongs to desktop.');
+  await page.route('**/api/**', route => route.fulfill({ json: [] }));
+  await injectAuth(page);
+  await mockInventoryApi(page);
+  await page.goto('/admin/stock?fold=-');
+  const rail = page.getByTestId('stock-rooms-rail');
+  const filter = rail.locator('[data-room-flag]').first();
+  await expect(filter).toBeVisible();
+  const row = filter.locator('xpath=ancestor::*[@data-room-entry][1]');
+  const supplier = row.locator(':scope > button');
+  await expect(supplier.getByRole('button')).toHaveCount(0);
+  await filter.press('Enter');
+  await expect(filter).toHaveAttribute('aria-pressed', 'true');
+  await expect(supplier).toHaveAttribute('aria-pressed', 'true');
+  await filter.press('Space');
+  await expect(filter).toHaveAttribute('aria-pressed', 'false');
+  await expect(supplier).toHaveAttribute('aria-pressed', 'true');
+  await supplier.click();
+  await expect(supplier).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('sorting and selecting stock have separate tap targets beside the supplier list', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'Phone stock list only.');
+  await page.route('**/api/**', route => route.fulfill({ json: [] }));
+  await injectAuth(page);
+  await mockInventoryApi(page);
+  await page.route('**/api/products', route => route.fulfill({ json: MOCK_PRODUCTS.slice(0, 8) }));
+  await page.goto('/admin/stock?fold=-');
+  await expect(page.getByTestId('stock-phone-strip')).toBeVisible();
+  const bar = page.getByRole('group', { name: 'Sort stock' });
+  const select = bar.getByRole('button', { name: 'Select', exact: true });
+  for (const width of [320, 390]) {
+    await page.setViewportSize({ width, height: 640 });
+    for (const column of ['Tea', 'Stock']) {
+      const sort = bar.getByRole('button', { name: new RegExp('^Sort by ' + column) });
+      await sort.tap();
+      await expect(sort).toHaveAttribute('aria-pressed', 'true');
+      await expect(select).toBeVisible();
+    }
+    await select.tap();
+    await bar.getByRole('button', { name: 'Done', exact: true }).tap();
+    await expect(select).toBeVisible();
+  }
 });
