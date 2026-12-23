@@ -225,7 +225,9 @@ test('purpose control replaces holding classification while sample-size offering
   await expect(page.getByRole('group', { name: 'Where this tea sits' })).toBeVisible();
   await expect(page.getByRole('group', { name: 'Where this tea sits' }).getByRole('button', { name: 'Shop', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('button', { name: 'Sample-size offering' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Mine' })).toHaveCount(0);
+  // The old Mine holding button is gone: the only Mine is the tea's own side in the rail's switch.
+  await expect(page.getByRole('button', { name: 'Mine' })).toHaveCount(1);
+  await expect(page.getByRole('group', { name: 'Quick, deep or mine' }).getByRole('button', { name: 'Mine' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Review listing', exact: true })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Shop publication' }).getByText('Private · listing off', { exact: true })).toBeVisible();
 });
