@@ -133,6 +133,32 @@ describe('the public never sees a bank number', () => {
   });
 });
 
+describe('the open sheet carries its ways to pay, so the page waits once', () => {
+  const PAGE = '/api/public/people/kenji-tanaka/pay-access?with=payment&account=acc-one&amount=35.00&currency=USD';
+
+  it('never at the gate, signed in or not, nor with a wrong token', async () => {
+    const db = database();
+    seedKenji(db); seedAmara(db);
+    for (const answer of [await anonymous(db, PAGE), await as(db, 'amara-user', PAGE), await anonymous(db, `${PAGE}&t=${mintShareToken()}`)]) {
+      const text = await answer.text();
+      expect(JSON.parse(text)).toMatchObject({ access: 'gate' });
+      expect(JSON.parse(text)).not.toHaveProperty('payment');
+      expect(text).not.toContain(BANK_DETAIL);
+    }
+  });
+
+  it('is the same answer the methods read gives, and only when asked for', async () => {
+    const db = database();
+    seedKenji(db);
+    const query = 'amount=35.00&currency=USD';
+    const open = await (await as(db, 'kenji-user', `/api/public/people/kenji-tanaka/pay-access?with=payment&${query}`)).json() as any;
+    const methods = await (await as(db, 'kenji-user', `/api/public/people/kenji-tanaka/payment-methods?${query}`)).json() as any;
+    expect(JSON.stringify(open.payment)).toContain(BANK_DETAIL);
+    expect(open.payment).toEqual(methods);
+    expect(await (await as(db, 'kenji-user', '/api/public/people/kenji-tanaka/pay-access')).json()).not.toHaveProperty('payment');
+  });
+});
+
 describe('asking, approving, declining', () => {
   it('asking needs an account, creates one pending request, and asking again does not add a second', async () => {
     const db = database();

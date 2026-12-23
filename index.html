@@ -94,6 +94,24 @@
         document.head.appendChild(l);
       }
     </script>
+    <script>
+      // An invoice link asks for its invoice now, while the scripts are still
+      // on their way (src/lib/earlyRead.ts takes the answer).
+      (function () {
+        const pay = /^\/people\/([^/]+)\/pay\/?$/.exec(location.pathname);
+        if (!pay || location.hostname === 'localhost') return;
+        try {
+          const token = localStorage.getItem('teajia_token') || sessionStorage.getItem('teajia_token');
+          const search = new URLSearchParams(location.search);
+          search.set('with', 'payment');
+          const url = '/api/public/people/' + pay[1] + '/pay-access?' + search;
+          const body = fetch(url, token ? { headers: { Authorization: 'Bearer ' + token } } : undefined)
+            .then(answer => (answer.ok ? answer.json() : null));
+          body.catch(() => undefined);
+          window.__teajiaEarlyRead = { url: url, token: token, at: Date.now(), body: body };
+        } catch (blocked) { /* storage blocked: the page asks for itself */ }
+      })();
+    </script>
 </head>
   <body class="font-sans" style="scrollbar-gutter: stable; -webkit-font-smoothing: antialiased;">
     <!-- Skip to main content link for keyboard/screen reader users -->

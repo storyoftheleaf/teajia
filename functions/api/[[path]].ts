@@ -17,6 +17,8 @@
 // accounts.google.com, and we must hand that 302 back to the browser rather
 // than follow it edge-side (which would return Google's HTML under /api/...).
 
+import { bumpPublicEdgeGeneration, publicEdgeRule, servePublicEdge } from '../../shared/publicEdgeCache';
+
 interface Env { WORKER_ORIGIN?: string; TEAJIA_PROXY_KEY?: string }
 
 // Past this proxy Cloudflare reports one shared address for every visitor, so
@@ -44,7 +46,27 @@ function configuredWorkerOrigin(value?: string): URL | null {
   } catch { return null; }
 }
 
-export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
+// The worker runs beside the database (worker/wrangler.toml [placement]), so
+// the copies of the reads that are the same for everyone are kept here, at the
+// edge nearest the visitor.
+export const onRequest: PagesFunction<Env> = async ({ request, env, waitUntil }) => {
+  const rule = publicEdgeRule(request.method, new URL(request.url), request);
+  // A copy is handed to everyone, so it is always read as nobody: a signed-in
+  // visitor's answer (which the worker's source lock would leave whole for an
+  // owner) is never the one kept.
+  if (rule) return servePublicEdge(request, rule, { waitUntil }, () => forwardToWorker(asNobody(request), env));
+  const response = await forwardToWorker(request, env);
+  if (response.ok && request.method !== 'GET' && request.headers.has('Authorization')) await bumpPublicEdgeGeneration(new URL(request.url).origin);
+  return response;
+};
+
+function asNobody(request: Request): Request {
+  const anonymous = new Request(request);
+  for (const name of ['Authorization', 'Cookie', 'X-Teajia-Account']) anonymous.headers.delete(name);
+  return anonymous;
+}
+
+async function forwardToWorker(request: Request, env: Env): Promise<Response> {
   const workerOrigin = configuredWorkerOrigin(env.WORKER_ORIGIN);
   if (!workerOrigin) {
     return Response.json({ error: 'API upstream is not configured.' }, { status: 503 });
@@ -87,4 +109,4 @@ export const onRequest: PagesFunction<Env> = async ({ request, env }) => {
       { status: 502, headers: { 'Content-Type': 'application/json' } },
     );
   }
-};
+}

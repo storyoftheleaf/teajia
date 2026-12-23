@@ -338,7 +338,6 @@ import { countAtPlace, describeSplit, isRefusal, listStockPlaces, movementGuardF
 import { stockPlaceRoutes } from './stockPlaceRoutes';
 import { guestWhatsAppUrl } from './guestWhatsApp';
 import { uploadImageKey } from './uploadImageKey';
-import { bumpPublicEdgeGeneration, publicEdgeRule, servePublicEdge } from './publicEdgeCache';
 import { peopleFound, type JournalRow } from './tastingFound';
 
 interface Env extends WorkerReleaseEnv, PayPalSandboxEnv, PayPalLiveEnv, ShippingNotificationEnv, ApnsEnv {
@@ -30197,6 +30196,15 @@ const handleGetPublicPaymentMethods: Handler = async (request, env, params) => {
       contributor: publicPayContributor(contributor),
     }, 403);
   }
+  const body = await openPaymentMethods(env, contributor, url);
+  return body ? json(body) : json({ error: 'Store is not available for this profile' }, 404);
+};
+
+/**
+ * What the open sheet shows: the ways to pay, for a viewer resolvePayAccess has
+ * already let in. Null when the store named in the link is not this person's.
+ */
+async function openPaymentMethods(env: Env, contributor: Record<string, any>, url: URL): Promise<Record<string, unknown> | null> {
   const accountSlug = url.searchParams.get('account')?.trim() || url.searchParams.get('store')?.trim() || null;
   let account: Record<string, any> | null = null;
   if (accountSlug) {
@@ -30204,8 +30212,8 @@ const handleGetPublicPaymentMethods: Handler = async (request, env, params) => {
       `SELECT a.id, a.slug, a.name
          FROM contributor_accounts ca JOIN accounts a ON a.id = ca.account_id
         WHERE ca.contributor_id = ? AND a.slug = ? AND a.public_enabled = 1 AND a.status = 'active'`
-    ).bind(params.slug, accountSlug).first<Record<string, any>>();
-    if (!account) return json({ error: 'Store is not available for this profile' }, 404);
+    ).bind(contributor.id, accountSlug).first<Record<string, any>>();
+    if (!account) return null;
   }
   const [rows, paymentAvailability] = await Promise.all([
     env.DB.prepare(
@@ -30213,8 +30221,8 @@ const handleGetPublicPaymentMethods: Handler = async (request, env, params) => {
               account_identifier, instructions, external_url, qr_image_url, position, is_published
          FROM payment_methods WHERE contributor_id = ? AND is_published = 1
         ORDER BY position, label`
-    ).bind(params.slug).all(),
-    publicPaymentAvailability(env, params.slug),
+    ).bind(contributor.id).all(),
+    publicPaymentAvailability(env, contributor.id),
   ]);
   const selectedPaymentRows = resolvePublishedPaymentMethods(rows.results as unknown as PaymentMethodRow[], account?.id ?? null);
   const methods = selectedPaymentRows.map(projectPublicPaymentMethod);
@@ -30225,7 +30233,7 @@ const handleGetPublicPaymentMethods: Handler = async (request, env, params) => {
   const local = await resolveLocalPaymentAmount(
     env, context.amount, url.searchParams.get('display'),
   );
-  return json({
+  return {
     contributor: { id: contributor.id, display_name: contributor.display_name, portrait_url: contributor.portrait_url || contributor.avatar_url || null },
     store: account ? { slug: account.slug, name: account.name } : null,
     resolution: account && selectedPaymentRows.some(method => method.account_id === account!.id) ? 'account' : 'default',
@@ -30233,8 +30241,8 @@ const handleGetPublicPaymentMethods: Handler = async (request, env, params) => {
     available_accounts: paymentAvailability.accounts,
     payment_methods: methods,
     context: { ...context, display_only: true, local },
-  });
-};
+  };
+}
 
 // ── Pay is private, and approval is permanent ─────────────────────────────────
 // Migration 0022. Two doors to a contributor's transfer details: an ACCOUNT
@@ -30258,6 +30266,7 @@ interface PayContributorRow {
   business_name?: string | null;
   portrait_url?: string | null;
   avatar_url?: string | null;
+  page_tier?: string | null;
 }
 
 function publicPayContributor(row: Record<string, any>) {
@@ -30317,7 +30326,7 @@ async function resolvePayAccess(
 
 async function loadPayContributor(env: Env, slug: string): Promise<PayContributorRow | null> {
   return env.DB.prepare(
-    'SELECT id, user_id, account_id, display_name, business_name, portrait_url, avatar_url FROM contributors c WHERE c.id = ? AND c.is_published = 1 AND ' + FAMILY_PAGE_NOT_HIDDEN_SQL
+    'SELECT id, user_id, account_id, display_name, business_name, portrait_url, avatar_url, page_tier FROM contributors c WHERE c.id = ? AND c.is_published = 1 AND ' + FAMILY_PAGE_NOT_HIDDEN_SQL
   ).bind(slug).first<PayContributorRow>();
 }
 
@@ -30424,6 +30433,12 @@ const handleGetPayAccess: Handler = async (request, env, params) => {
     }
   }
 
+  // `with=payment`: the open sheet's ways to pay come in this answer, so the
+  // page waits on one trip, not two. The gate never carries them.
+  const payment = decision.access === 'open' && url.searchParams.get('with') === 'payment' && familyPageAllowsPay(familyPageTierOf(contributor.page_tier))
+    ? await openPaymentMethods(env, contributor, url)
+    : null;
+
   return json({
     access: decision.access,
     via: decision.via,
@@ -30434,6 +30449,7 @@ const handleGetPayAccess: Handler = async (request, env, params) => {
       request_status: grant?.status ?? null,
     },
     invoice,
+    ...(payment ? { payment } : {}),
   });
 };
 
@@ -37183,12 +37199,8 @@ const requestHandler = {
     }
 
     try {
-      const edgeRule = publicEdgeRule(request.method, url, request);
       const { handler, params } = match;
-      const response = edgeRule
-        ? await servePublicEdge(request, edgeRule, ctx, () => handler(request, env, params, ctx))
-        : await handler(request, env, params, ctx);
-      if (response.ok && request.method !== 'GET' && request.headers.has('Authorization')) await bumpPublicEdgeGeneration(url.origin);
+      const response = await handler(request, env, params, ctx);
       if(response.ok&&['POST','PUT','DELETE'].includes(request.method)&&/^\/api\/(products|inventory|compass|curate|rpc|invoices|invoice-payments|listings|wholesale|accounts|rates)(?:\/|$)/.test(url.pathname)){try{await invalidatePublicCatalogue(request,env);}catch(error){console.error('Catalogue invalidation failed after saved mutation',error);}}
       return cors(response, corsOrigin);
     } catch (err: any) {

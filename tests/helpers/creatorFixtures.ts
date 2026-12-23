@@ -184,6 +184,8 @@ export async function mockCreatorApi(page: Page, options: { viewer?: Viewer } = 
         contributor: gateBody.contributor,
         viewer: { signed_in: viewer !== 'stranger', is_owner: viewer === 'owner', request_status: viewer === 'approved' ? 'approved' : viewer === 'pending' ? 'pending' : null },
         invoice: null,
+        // As the worker: an open sheet carries its ways to pay when the page asks for them.
+        ...(via && url.searchParams.get('with') === 'payment' ? { payment: kenjiMethods } : {}),
       } });
     }
     if (path === '/api/public/people/kenji-tanaka/pay-access/request') {

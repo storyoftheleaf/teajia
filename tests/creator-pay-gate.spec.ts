@@ -176,7 +176,8 @@ test.describe('the pay gate', () => {
     await expect(sheet).not.toContainText('This page does not verify');
     await expect(page.getByTestId('pay-gate')).toHaveCount(0);
     expect(calls.some(call => call.startsWith('GET /api/public/people/kenji-tanaka/pay-access') && call.includes(`t=${KENJI_SHARE_TOKEN}`))).toBe(true);
-    expect(calls.some(call => call.startsWith('GET /api/public/people/kenji-tanaka/payment-methods') && call.includes(`t=${KENJI_SHARE_TOKEN}`))).toBe(true);
+    // The ways to pay came in that same answer: one wait, not two (docs/claude/speed.md).
+    expect(calls.filter(call => call.includes('/payment-methods'))).toEqual([]);
     expect((await page.locator('body').innerText()).toLowerCase()).not.toContain('i have a link');
   });
 
