@@ -30,9 +30,9 @@ import { WHOLE_UNIT_LABEL, quoteGrams } from '../../../../lib/teaPricing';
  * A tea opened beside the list takes the rail's place, for editing, not for
  * show (Adrian, 2026-12-19: "The whole point of this section is editing
  * information"). One row of photos, the name typed over in place, then a
- * Quick | Deep | Yours switch: Quick holds what is changed day to day, Deep the
+ * Quick | Deep | Mine switch: Quick holds what is changed day to day, Deep the
  * names, origin, story, quote and orders, with Everything else for the rest, and
- * Yours what a person says and tastes. The list never moves.
+ * Mine what a person says and tastes. The list never moves.
  */
 export function StockTeaRail({ tea, back, supplierCode, order, onOpen, onClose, onAll, onPhoto, onRecount, onTaste, onShare, onWrite, onRemove }: {
   tea: Product;
@@ -125,7 +125,7 @@ export function StockTeaRail({ tea, back, supplierCode, order, onOpen, onClose, 
 
     <h2 className="stock-tea-rail-name"><span className="min-w-0 flex-1">{edit('productName', tea.productName, 'Name')}</span> <WrittenMark product={tea} /></h2>
 
-    <TeaSideSwitch sides={['quick', 'deep', 'yours']} side={side} onSide={setSide} label="Quick, deep or yours" className="stock-group-switch stock-group-switch-rail stock-tea-rail-side" />
+    <TeaSideSwitch sides={['quick', 'deep', 'yours']} side={side} onSide={setSide} label="Quick, deep or mine" className="stock-group-switch stock-group-switch-rail stock-tea-rail-side" />
 
     {yours ? <StockTeaYours key={tea.id} tea={tea} onTaste={onTaste} onPhoto={onPhoto} /> : deep ? <>
       {missing.length > 0 ? <div className="stock-tea-rail-missing">

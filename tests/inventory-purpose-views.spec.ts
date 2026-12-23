@@ -145,7 +145,7 @@ test.beforeEach(async ({ page }) => {
 
 async function editDetails(page: Page) {
   await page.getByRole('toolbar', { name: 'Selection actions' }).getByRole('button', { name: 'Edit', exact: true }).click();
-  await page.getByRole('group', { name: 'Quick, deep or yours' }).getByRole('button', { name: 'Deep' }).click();
+  await page.getByRole('group', { name: 'Quick, deep or mine' }).getByRole('button', { name: 'Deep' }).click();
   await page.getByRole('button', { name: 'Everything else' }).click();
 }
 
@@ -225,7 +225,9 @@ test('purpose control replaces holding classification while sample-size offering
   await expect(page.getByRole('group', { name: 'Where this tea sits' })).toBeVisible();
   await expect(page.getByRole('group', { name: 'Where this tea sits' }).getByRole('button', { name: 'Shop', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('button', { name: 'Sample-size offering' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Mine' })).toHaveCount(0);
+  // The old Mine holding button is gone: the only Mine is the tea's own side in the rail's switch.
+  await expect(page.getByRole('button', { name: 'Mine' })).toHaveCount(1);
+  await expect(page.getByRole('group', { name: 'Quick, deep or mine' }).getByRole('button', { name: 'Mine' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Review listing', exact: true })).toBeVisible();
   await expect(page.getByRole('region', { name: 'Shop publication' }).getByText('Private · listing off', { exact: true })).toBeVisible();
 });
@@ -280,7 +282,7 @@ test('purpose and sample-size offering persist independently without changing pu
   expect(updateRequests.some(r => 'is_public' in r.body || 'shown_in_shop' in r.body)).toBe(false);
 
   // Samples keep the side bar too (2026-12-22), so the offering is under Deep.
-  await page.getByRole('group', { name: 'Quick, deep or yours' }).getByRole('button', { name: 'Deep' }).click();
+  await page.getByRole('group', { name: 'Quick, deep or mine' }).getByRole('button', { name: 'Deep' }).click();
   await page.getByRole('button', { name: 'Everything else' }).click();
   await page.getByRole('button', { name: 'Sample-size offering' }).click();
   await expect.poll(() => updateRequests.find(r => r.url.endsWith('/sample/publication'))?.body).toEqual({ is_sample: 1 });
