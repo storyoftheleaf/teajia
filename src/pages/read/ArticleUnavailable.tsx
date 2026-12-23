@@ -16,7 +16,7 @@ export function ArticleUnavailable({ onRetry = () => loadReadPublishState(true) 
   return (
     <div className="fixed inset-0 flex flex-col items-center justify-center gap-3.5 bg-tea-bg p-6 text-center">
       <Helmet><title>Article not found · Teajia</title></Helmet>
-      <p className="m-0 font-display text-ui-22 italic text-tea-text">Article not found</p>
+      <h1 className="m-0 font-display text-ui-22 italic text-tea-text">Article not found</h1>
       {retrying && <p role="status" className="text-ui-14 text-tea-text-sec">Loading story…</p>}
       {!retrying && onRetry && (
         <LoadFailed className="justify-center" sentence="We couldn’t load this story." onRetry={tryAgain} />

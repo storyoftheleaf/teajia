@@ -55,13 +55,15 @@ test('a contributor story can recover after a service failure without offering t
     : { error: 'Unavailable' } }));
   const retry = page.getByRole('button', { name: 'Try again' });
   await page.goto('/article/' + slug);
+  const unavailable = page.getByRole('heading', { level: 1, name: 'Article not found', exact: true });
+  await expect(unavailable).toBeVisible();
   await expect(retry).toBeVisible();
   status = 200;
   await retry.click();
   await expect(page).toHaveTitle(title + ' · Teajia');
   status = 404;
   await page.reload();
-  await expect(page.getByText('Article not found', { exact: true })).toBeVisible();
+  await expect(unavailable).toBeVisible();
   await expect(retry).toHaveCount(0);
   await expect(page.getByText(title)).toHaveCount(0);
 });
