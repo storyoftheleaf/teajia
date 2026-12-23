@@ -79,7 +79,7 @@ const PreviewOriginPage: React.FC<{ id: string; fallback?: React.ReactNode }> = 
         </Link>
       )}
       <div className="mt-7">
-        <PageHead kind="Growing place" title={origin?.name ?? 'Growing place'} />
+        <PageHead kind="Growing place" title={origin?.name ?? 'Growing place'} at={origin?.id} />
       </div>
 
       {isLoading && !catalogue && (

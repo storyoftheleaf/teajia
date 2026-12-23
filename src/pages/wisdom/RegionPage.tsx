@@ -6,7 +6,6 @@
  * with `plantsGrownIn`, never stored, so a plant added tomorrow appears here
  * without anyone editing a list.
  */
-import { WebCorner } from './WisdomWeb';
 import React, { useMemo } from 'react';
 import { useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -158,6 +157,7 @@ const RegionPage: React.FC = () => {
           kind="Growing place"
           title={region.name}
           rungFor={region.id}
+          at={region.id}
         />
       </div>
 
@@ -241,7 +241,6 @@ const RegionPage: React.FC = () => {
 
       <EntryResearchSection entryKind="region" entryId={region.id} entry={region} />
 
-      <WebCorner at={region.id} className={SPACE.section} />
       <WisdomRelatedMaterial identity={{ nodeType: 'region', nodeId: region.id }} />
       <EntryAuthorship id={region.id} />
 

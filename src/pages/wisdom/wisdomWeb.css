@@ -1,14 +1,13 @@
-/* The Wisdom web's drawings (webDraw.ts), as in the pictures Adrian picked, 2026-12-23. */
+/* The Wisdom web (Adrian, 2026-12-23, the mix he chose): the plate at the head of every
+   Wisdom page, the rings and the whole web glowing on the map, and the named columns. */
 .wisdom-web { --web-ground: var(--tea-bg); }
 .wisdom-web svg { display: block; width: 100%; overflow: visible; }
 .wisdom-web svg text { font-family: var(--font-serif); fill: var(--tea-text); font-variant-numeric: lining-nums; }
+
+/* ─── The named columns ─── */
 .wisdom-web svg .cap-t { font-family: var(--font-sans); font-size: calc(var(--fs-ui-10) * 0.875); letter-spacing: 0.14em; text-transform: uppercase; fill: var(--tea-text-dim); }
-.wisdom-web svg .sub-t { fill: var(--tea-text-sec); fill-opacity: 0.75; }
-.wisdom-web svg .gold-t, .wisdom-web svg .more-t { fill: var(--tea-gold); }
-.wisdom-web svg .tip-t { fill: var(--tea-gold); paint-order: stroke; stroke: var(--web-ground); stroke-width: 5px; }
 .wisdom-web .hit { fill: transparent; cursor: pointer; }
 .wisdom-web .hit:focus-visible { outline: 1px solid var(--tea-gold); }
-
 .wisdom-web .tie { fill: none; stroke: var(--tea-text); transition: opacity 0.2s; }
 .wisdom-web .t-sits { stroke-width: 1.1; stroke-opacity: 0.6; }
 .wisdom-web .t-kind .o { stroke-width: 4.4; stroke-opacity: 0.62; }
@@ -23,13 +22,117 @@
 .wisdom-web .lab.sel text { fill: var(--tea-gold); }
 .wisdom-web .hide-sits .t-sits, .wisdom-web .hide-kind .t-kind, .wisdom-web .hide-found .t-found, .wisdom-web .hide-tastes .t-tastes { display: none; }
 
-.wisdom-web .pill { fill: var(--tea-surface); stroke: var(--tea-gold); stroke-width: 1; }
-.wisdom-web .dot { fill: var(--tea-text); }
-.wisdom-web .node:hover text { fill: var(--tea-gold); }
-.wisdom-web .node:hover .dot { fill: var(--tea-gold); }
+/* ─── The plate ─── */
+.wisdom-plate .plate-lineage { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 0; margin-bottom: 22px; }
+.wisdom-plate .plate-step { display: flex; flex-direction: column; align-items: center; padding: var(--space-1) var(--space-3); color: var(--tea-text-dim); }
+.wisdom-plate .plate-step b { font-family: var(--font-brush); font-weight: 400; font-size: var(--fs-ui-26); line-height: 1; color: var(--tea-text-sec); min-height: 1em; }
+.wisdom-plate .plate-step span { font-family: var(--font-sans); font-size: var(--fs-ui-12); letter-spacing: 0.06em; margin-top: 4px; }
+.wisdom-plate a.plate-step:hover b, .wisdom-plate a.plate-step:hover span { color: var(--tea-gold-lt); }
+.wisdom-plate .plate-step.is-here b { color: var(--tea-gold-lt); }
+.wisdom-plate .plate-step.is-here span { color: var(--tea-text); }
+.wisdom-plate .plate-thread { width: 46px; height: var(--wisdom-hairline); background: linear-gradient(90deg, transparent, var(--tea-gold), transparent); }
 
-.wisdom-web .wn { fill: var(--tea-text); }
-.wisdom-web .wn.ring { fill: var(--web-ground); stroke: var(--tea-text); stroke-width: 1.2; }
-.wisdom-web .wn.on { fill: var(--tea-gold); stroke: var(--tea-gold); fill-opacity: 1; }
-.wisdom-web .we { stroke: var(--tea-text); stroke-opacity: 0.14; stroke-width: 0.8; fill: none; }
-.wisdom-web .we.on { stroke: var(--tea-gold); stroke-opacity: 1; stroke-width: 1.4; }
+.wisdom-plate .plate-body { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 64px; align-items: start; }
+.wisdom-plate .plate-hero { position: relative; min-height: var(--wisdom-plate-hero-h); border-radius: var(--radius-lg, 10px); overflow: hidden; background: var(--tea-sunken); box-shadow: var(--wisdom-shadow-hero); }
+.wisdom-plate .plate-photo { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.wisdom-plate .plate-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(var(--tea-bg-rgb) / 0) 25%, rgb(var(--tea-bg-rgb) / 0.8) 62%, var(--tea-bg) 96%); }
+.wisdom-plate .plate-words { position: absolute; left: 34px; right: 34px; bottom: 30px; }
+.wisdom-plate .plate-brush { font-family: var(--font-brush); font-size: var(--fs-wisdom-brush); line-height: 1; color: var(--tea-text); opacity: 0.92; text-shadow: var(--wisdom-shadow-brush); margin-bottom: 8px; }
+.wisdom-plate .plate-brush.is-long { font-size: var(--fs-wisdom-brush-long); }
+.wisdom-plate .plate-kind, .ring-head .plate-kind, .night-caption .plate-kind { font-family: var(--font-sans); font-size: var(--fs-ui-11); letter-spacing: 0.2em; text-transform: uppercase; color: var(--tea-gold); }
+.wisdom-plate .plate-title { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-wisdom-title); line-height: 1.02; margin: 6px 0 8px; color: var(--tea-text); overflow-wrap: anywhere; }
+.wisdom-plate .plate-count { font-family: var(--font-sans); font-size: var(--fs-ui-14); color: var(--tea-text-sec); font-variant-numeric: lining-nums; }
+.wisdom-plate .plate-walk { display: inline-flex; align-items: center; min-height: var(--tap-min); margin-top: var(--space-4); padding: 0 var(--space-4); border: 1px solid var(--tea-gold); border-radius: 999px; color: var(--tea-text); font-family: var(--font-sans); font-size: var(--fs-ui-14); background: rgb(var(--tea-bg-rgb) / 0.6); transition: background 0.2s; }
+.wisdom-plate .plate-walk:hover { background: rgb(var(--tea-bg-rgb) / 0.9); color: var(--tea-gold-lt); }
+.plate-walk-link { font-family: var(--font-sans); font-size: var(--fs-ui-13); color: var(--tea-gold); }
+.plate-walk-link:hover { color: var(--tea-gold-lt); }
+
+.wisdom-plate .plate-groups { display: flex; flex-direction: column; gap: 30px; padding-top: var(--space-2); }
+.wisdom-plate .plate-cap { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-family: var(--font-sans); font-size: var(--fs-ui-11); font-weight: 400; letter-spacing: 0.2em; text-transform: uppercase; color: var(--tea-gold); }
+.wisdom-plate .plate-knot { width: var(--space-2); height: var(--space-2); border-radius: 50%; border: 1px solid var(--tea-gold); display: inline-block; }
+.wisdom-plate .plate-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.wisdom-plate .plate-card { position: relative; overflow: hidden; display: flex; gap: 12px; align-items: center; padding: var(--space-2); border: 1px solid var(--tea-border); border-radius: var(--radius-md, 8px); background: var(--tea-band); transition: border-color 0.2s; }
+.wisdom-plate .plate-card:hover, .wisdom-plate .plate-card:focus-visible { border-color: var(--tea-gold); }
+.wisdom-plate .plate-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 25%, rgb(var(--tea-text-rgb) / 0.16) 50%, transparent 75%); transform: translateX(-100%); pointer-events: none; }
+.wisdom-plate .plate-card:active::after { animation: plate-sweep 0.45s ease; }
+@keyframes plate-sweep { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+.wisdom-plate .plate-thumb { position: relative; overflow: hidden; flex: none; display: flex; align-items: flex-end; justify-content: flex-end; width: var(--wisdom-thumb); height: var(--wisdom-thumb); border-radius: 6px; background-color: var(--tea-sunken); }
+.wisdom-plate .plate-thumb > :first-child:not(b) { position: absolute; inset: 0; width: 100%; block-size: 100%; object-fit: cover; }
+.wisdom-plate .plate-thumb b { position: relative; font-family: var(--font-brush); font-weight: 400; font-size: var(--fs-ui-15); color: var(--tea-text); background: rgb(var(--tea-bg-rgb) / 0.7); padding: 0 var(--space-1); border-radius: 4px 0 6px 0; }
+.wisdom-plate .plate-thumb.is-brush { align-items: center; justify-content: center; font-family: var(--font-brush); font-size: var(--fs-ui-22); color: var(--tea-gold-lt); }
+.wisdom-plate .plate-card-name { display: block; font-family: var(--font-display); font-weight: 600; font-size: var(--fs-ui-19); line-height: 1.15; color: var(--tea-text); }
+.wisdom-plate .plate-card-sub { display: block; margin-top: 3px; font-family: var(--font-sans); font-size: var(--fs-ui-12); color: var(--tea-text-dim); font-variant-numeric: lining-nums; }
+.wisdom-plate .plate-more { align-self: center; padding-left: var(--space-2); font-family: var(--font-sans); font-size: var(--fs-ui-13); color: var(--tea-text-dim); }
+.wisdom-plate .plate-note { display: inline-flex; align-items: center; padding: var(--space-1) var(--space-3); border: 1px solid var(--tea-border); border-radius: 999px; font-family: var(--font-sans); font-size: var(--fs-ui-14); color: var(--tea-text-sec); }
+.wisdom-plate .plate-note:hover { border-color: var(--tea-gold); }
+.wisdom-plate .plate-threads { position: absolute; inset: 0; width: 100%; block-size: 100%; pointer-events: none; overflow: visible; }
+.wisdom-plate .plate-threads path { fill: none; stroke: var(--tea-gold); stroke-width: 1; opacity: 0.55; stroke-dasharray: 1; stroke-dashoffset: 1; animation: web-draw 1.1s ease forwards; }
+.wisdom-plate .plate-threads circle { fill: var(--tea-gold); }
+@media (max-width: 767px) {
+  .wisdom-plate .plate-body { grid-template-columns: 1fr; gap: 26px; }
+  .wisdom-plate .plate-hero { min-height: var(--wisdom-plate-hero-h-phone); }
+  .wisdom-plate .plate-brush { font-size: var(--fs-wisdom-brush-phone); }
+  .wisdom-plate .plate-brush.is-long { font-size: var(--fs-wisdom-brush-long-phone); }
+  .wisdom-plate .plate-title { font-size: var(--fs-wisdom-title-phone); }
+  .wisdom-plate .plate-words { left: 22px; right: 22px; bottom: 22px; }
+  .wisdom-plate .plate-cards { grid-template-columns: 1fr; }
+}
+@keyframes web-draw { to { stroke-dashoffset: 0; } }
+
+/* ─── The whole web as a band ─── */
+.night-band { position: relative; height: var(--wisdom-band-h); border-radius: var(--radius-lg, 12px); overflow: hidden; border: 1px solid var(--tea-border); background: radial-gradient(ellipse at 50% 45%, var(--tea-band), var(--tea-sunken) 85%); }
+.night-band svg { block-size: 100%; }
+.night-caption { position: absolute; top: 14px; left: 18px; z-index: 1; pointer-events: none; }
+.night-band .glow-in { stop-color: var(--tea-gold); stop-opacity: 0.3; }
+.night-band .glow-out { stop-color: var(--tea-gold); stop-opacity: 0; }
+.night-band .night-family { font-family: var(--font-brush); font-size: var(--fs-wisdom-family); fill: var(--tea-text); opacity: 0.055; text-anchor: middle; dominant-baseline: middle; pointer-events: none; }
+.night-band .night-tie { fill: none; stroke: var(--tea-text); stroke-opacity: 0.09; stroke-width: calc(0.7px * var(--k, 1)); }
+.night-band .night-tie.is-taste { stroke-dasharray: calc(2px * var(--k, 1)) calc(3px * var(--k, 1)); }
+.night-band .night-tie.near { stroke-opacity: 0.3; }
+.night-band .night-tie.on { stroke: var(--tea-gold); stroke-opacity: 0.95; stroke-width: calc(1.6px * var(--k, 1)); }
+.night-band .night-node { cursor: pointer; opacity: 0.55; transition: opacity 0.2s; }
+.night-band .night-node.near, .night-band .night-node.here, .night-band .night-node.k-family, .night-band .night-node.k-place { opacity: 1; }
+.night-band .night-node:hover, .night-band .night-node:focus-visible { opacity: 1; outline: none; }
+.night-band .night-disc:not([fill]) { fill: var(--tea-surface); }
+.night-band .night-disc { stroke: var(--tea-gold); stroke-opacity: 0.6; stroke-width: calc(1px * var(--k, 1)); }
+.night-band .here .night-disc { stroke: var(--tea-gold-lt); stroke-opacity: 1; stroke-width: calc(2px * var(--k, 1)); }
+.night-band .night-halo { fill: none; stroke: var(--tea-gold); stroke-opacity: 0.4; stroke-width: calc(1px * var(--k, 1)); stroke-dasharray: calc(2px * var(--k, 1)) calc(4px * var(--k, 1)); }
+.night-band svg .night-label { font-family: var(--font-sans); font-size: calc(var(--fs-ui-8) * var(--k, 1)); fill: var(--tea-text-sec); text-anchor: middle; }
+.night-band svg .k-family .night-label { font-family: var(--font-display); font-size: calc(var(--fs-ui-16) * var(--k, 1)); fill: var(--tea-text); }
+.night-band svg .night-brush { font-family: var(--font-brush); fill: var(--tea-text-sec); text-anchor: middle; opacity: 0.6; }
+.night-band svg .near .night-brush, .night-band svg .here .night-brush { fill: var(--tea-gold-lt); opacity: 1; }
+.night-band svg .night-sub { font-family: var(--font-sans); font-size: calc(var(--fs-wisdom-tiny) * var(--k, 1)); fill: var(--tea-text-dim); text-anchor: middle; letter-spacing: 0.06em; }
+.night-band svg .night-note { font-family: var(--font-body); font-style: italic; font-size: calc(var(--fs-wisdom-tiny) * var(--k, 1)); fill: var(--tea-text-dim); }
+.night-band .night-dot { fill: var(--tea-text-sec); }
+@media (max-width: 639px) { .night-band { height: var(--wisdom-band-h-phone); } }
+
+/* ─── The rings ─── */
+.ring-head { margin-top: 30px; text-align: center; }
+.ring-title { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-wisdom-ring-title); line-height: 1.05; margin: 6px 0 4px; color: var(--tea-text); }
+.ring-title-cn { margin-left: 10px; font-family: var(--font-brush); font-weight: 400; font-size: 0.7em; color: var(--tea-text-sec); }
+.ring-path { font-family: var(--font-sans); font-size: var(--fs-ui-13); color: var(--tea-text-dim); margin-bottom: 6px; }
+.ring-path button:hover { color: var(--tea-text); }
+@media (max-width: 639px) { .ring-title { font-size: var(--fs-ui-34); } }
+.wisdom-web .ring-line { fill: none; stroke: var(--tea-text); stroke-opacity: 0.05; }
+.wisdom-web .ring-line.is-dark { stroke-opacity: 0.1; }
+.wisdom-web .ring-tie { fill: none; stroke: var(--tea-text); stroke-opacity: 0.13; stroke-dasharray: 1; stroke-dashoffset: 1; animation: web-draw 1s ease forwards; }
+.wisdom-web .ring-tie.is-first { stroke: var(--tea-gold); stroke-opacity: 0.7; stroke-width: 1.1; }
+.wisdom-web .ring-node, .wisdom-web .ring-centre { transition: transform 0.85s cubic-bezier(0.2, 0.75, 0.2, 1), opacity 0.5s ease; }
+.wisdom-web .ring-node { cursor: pointer; outline: none; }
+.wisdom-web .ring-disc:not([fill]) { fill: var(--tea-surface); }
+.wisdom-web .ring-disc { stroke: var(--tea-gold); stroke-width: 1; }
+.wisdom-web .ring-node:hover .ring-disc, .wisdom-web .ring-node:focus-visible .ring-disc, .wisdom-web .ring-node.is-tapped .ring-disc { stroke: var(--tea-gold-lt); stroke-width: 3; }
+.wisdom-web .k-note .ring-disc { fill: var(--tea-text-dim); stroke: none; }
+.wisdom-web .ring-disc.is-centre { stroke: var(--tea-gold-lt); stroke-width: 2; }
+.wisdom-web svg .ring-brush { font-family: var(--font-brush); fill: var(--tea-gold-lt); text-anchor: middle; }
+.wisdom-web svg .ring-brush.is-centre { fill: var(--tea-text); }
+.wisdom-web svg .ring-label { font-family: var(--font-display); font-weight: 600; font-size: var(--fs-ui-15); }
+.wisdom-web svg .ring-cap { font-family: var(--font-sans); font-size: var(--fs-wisdom-tiny); letter-spacing: 0.18em; text-transform: uppercase; fill: var(--tea-gold); }
+.wisdom-web .ring-shine { fill: none; stroke: var(--tea-gold-lt); stroke-width: 1.5; stroke-dasharray: 0.22 0.78; opacity: 0; animation: ring-shine 1.8s ease-out 0.35s forwards; }
+@keyframes ring-shine { 0% { opacity: 0; stroke-dashoffset: 0; } 25% { opacity: 0.95; } 100% { opacity: 0; stroke-dashoffset: -1; } }
+@media (max-width: 639px) { .wisdom-web svg .ring-label { font-size: var(--fs-ui-17); } }
+@media (prefers-reduced-motion: reduce) {
+  .wisdom-web .ring-node, .wisdom-web .ring-centre { transition: none; }
+  .wisdom-web .ring-tie, .wisdom-plate .plate-threads path { animation: none; stroke-dashoffset: 0; }
+  .wisdom-web .ring-shine { animation: none; }
+}

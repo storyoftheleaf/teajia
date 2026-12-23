@@ -149,6 +149,15 @@
   --band-action-h: clamp(540px, 62vw, 720px);
   --band-door-h: clamp(200px, 22vw, 260px);     /* a door card's picture */
   --fs-band-door: clamp(22px, 2vw, 27px);       /* a door card's name */
+  --fs-wisdom-brush: 120px;                       /* a Wisdom plate's brush characters */
+  --fs-wisdom-brush-long: 64px;
+  --fs-wisdom-brush-phone: 84px;
+  --fs-wisdom-brush-long-phone: 52px;
+  --fs-wisdom-title: 56px;                        /* a Wisdom plate's name */
+  --fs-wisdom-title-phone: 40px;
+  --fs-wisdom-ring-title: 46px;                   /* the map's name of the page you stand on */
+  --fs-wisdom-family: 150px;                      /* the faint family characters in the whole web */
+  --fs-wisdom-tiny: 10px;                         /* small caps and notes inside the drawn web */
 
   /* ---- Font size steps -------------------------------------------------
      The named pixel stops every `text-ui-N` utility reads, and Tailwind's
@@ -237,6 +246,14 @@
   --shadow-base: 0 1px 3px rgba(0, 0, 0, 0.3);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
   --shadow-lg: 0 8px 20px rgba(0, 0, 0, 0.4);
+  --wisdom-shadow-hero: 0 30px 60px -20px rgb(0 0 0 / 0.65);
+  --wisdom-shadow-brush: 0 4px 30px rgb(0 0 0 / 0.9);
+  --wisdom-plate-hero-h: 560px;
+  --wisdom-plate-hero-h-phone: 420px;
+  --wisdom-band-h: 340px;
+  --wisdom-band-h-phone: 240px;
+  --wisdom-thumb: 54px;
+  --wisdom-hairline: 1px;
   --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
   --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(184, 146, 78, 0.05);
   --shadow-card-hover: 0 6px 16px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(184, 146, 78, 0.08);
