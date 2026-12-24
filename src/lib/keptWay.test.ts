@@ -68,6 +68,26 @@ describe('the kept way', () => {
     expect(keptWayExpired({ ends_at: null, kept_at: 0 }, UNDATED_WAY_KEEP_MS - 1)).toBe(false);
   });
 
+  it('ignores an earlier download when a host takes the photograph out while it loads', async () => {
+    const way = { ends_at: Date.now() + DAY, title: null, address: null, map_link: null, guide };
+    let finish!: (response: Response) => void;
+    vi.mocked(fetch).mockReturnValueOnce(new Promise<Response>(resolve => { finish = resolve; }));
+    const earlier = keepWay('page', way);
+    await vi.waitFor(() => expect(fetch).toHaveBeenCalledOnce());
+    await keepWay('page', { ...way, guide: { steps: [{ description: 'Red gate' }] } });
+    finish(new Response('earlier photograph'));
+    await earlier;
+    expect(readKeptWay('page')?.guide.steps[0].description).toBe('Red gate');
+    expect(caches.stores.get('teajia-way:page')?.size).toBe(0);
+  });
+
+  it('does not leave private images without an expiry record when browser storage is unavailable', async () => {
+    vi.stubGlobal('localStorage', undefined);
+    await keepWay('page', { ends_at: Date.now() + DAY, title: null, address: null, map_link: null, guide });
+    expect(fetch).not.toHaveBeenCalled();
+    expect(caches.stores.size).toBe(0);
+  });
+
   it('fetches a photograph by its signed address and keeps it under its own', async () => {
     await keepWay('page', { ends_at: Date.now() + DAY, title: null, address: null, map_link: null, guide });
     expect(fetched).toHaveLength(1);

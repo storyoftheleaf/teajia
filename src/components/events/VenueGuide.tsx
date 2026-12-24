@@ -47,8 +47,12 @@ function usePhotoSources(urls: (string | undefined)[], keptPage: string | undefi
       if (!url) return;
       const local = await keptPhoto(keptPage, url);
       if (!local) return;
+      if (!live) {
+        URL.revokeObjectURL(local);
+        return;
+      }
       made.push(local);
-      if (live) setSources(previous => ({ ...previous, [url]: local }));
+      setSources(previous => ({ ...previous, [url]: local }));
     }));
     return () => {
       live = false;

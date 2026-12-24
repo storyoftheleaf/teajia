@@ -22,7 +22,7 @@ import PostEventView from './PostEventView';
 import ConfirmedView from './ConfirmedView';
 import { afterSitFromSeat } from '../../../lib/afterSitAccess';
 import type { InventoryItem } from '../../../types';
-import { forgetWay, readKeptWay, sweepEndedWays, type KeptWay } from '../../../lib/keptWay';
+import { forgetWay, readKeptWay, sweepEndedWays } from '../../../lib/keptWay';
 import { sessionCancelled, sessionMoment, type SessionMoment } from '../../../../shared/sessionEnd';
 
 const VenueGuide = lazy(() => import('../VenueGuide'));
@@ -37,7 +37,7 @@ const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: num
   const { magicToken } = useParams<{ magicToken: string }>();
   const navigate = useNavigate();
 
-  const { data, isLoading, isError, error, fetchStatus } = useGuestManagement(magicToken || '');
+  const { data, isLoading, isError, error, fetchStatus, refetch } = useGuestManagement(magicToken || '');
   const cancelRSVP = useCancelRSVP(magicToken || '');
   const claimSeat = useClaimSeat(magicToken || '');
   const askAgain = useAskHostAgain(magicToken || '');
@@ -76,18 +76,14 @@ const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: num
     staleTime: 10 * 60_000,
   });
 
-  // The way in kept on this phone (H8). Opening any guest page removes what
-  // was kept for a session that has ended; this page's own copy is read once,
-  // for when there is no signal, and removed as soon as the server stops
-  // giving this page the way.
-  const [keptWay, setKeptWay] = useState<KeptWay | null>(() => (magicToken ? readKeptWay(magicToken) : null));
+  // A confirmed response without directions, a cancelled seat or a withdrawn
+  // link retires the saved copy. A service interruption does not revoke a seat.
   useEffect(() => { void sweepEndedWays(); }, []);
   const wayGiven = Boolean(data && data.attendee.status === 'confirmed' && data.event.venueGuide);
+  const withdrawn = error instanceof ApiError && [403, 404, 410].includes(error.status);
   useEffect(() => {
-    if (!data || !magicToken || wayGiven) return;
-    void forgetWay(magicToken);
-    setKeptWay(null);
-  }, [data, magicToken, wayGiven]);
+    if (magicToken && (withdrawn || (data && !wayGiven))) void forgetWay(magicToken);
+  }, [data, magicToken, wayGiven, withdrawn]);
 
   const [showCancelConfirm, setShowCancelConfirm] = useState(false);
   const [guidelinesExpanded, setGuidelinesExpanded] = useState(false);
@@ -143,10 +139,13 @@ const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: num
   // request is waiting for a connection, or it failed without any answer. An
   // answer from the server (a 4xx or 5xx) is not a lost signal, so the kept
   // way is not shown for it (audit A2 F7).
-  const offline = fetchStatus === 'paused'
-    || (typeof navigator !== 'undefined' && navigator.onLine === false)
-    || (isError && !(error instanceof ApiError));
-  if (!data && keptWay && offline) {
+  const offline = !(error instanceof ApiError) && (
+    fetchStatus === 'paused' || (typeof navigator !== 'undefined' && navigator.onLine === false) || isError
+  );
+  // Read this link's copy, including when an already open page loses signal
+  // during a refresh or the guest moves between two invitations.
+  const keptWay = offline && magicToken && (!data || wayGiven) ? readKeptWay(magicToken) : null;
+  if (keptWay) {
     return (
       <div className="page-bleed min-h-screen bg-tea-bg px-4 pt-8 pb-nav" data-kept-way>
         <div className="mx-auto max-w-lg">
@@ -154,7 +153,7 @@ const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: num
           <p className="body-light mb-6" role="status">No signal. This is the way in, kept on this phone.</p>
           {keptWay.address && <p className="mb-6 text-sm text-tea-text">{keptWay.address}</p>}
           <Suspense fallback={null}>
-            <VenueGuide venueGuide={keptWay.guide} mapLink={keptWay.map_link ?? undefined} fromKept={magicToken} />
+            <VenueGuide key={magicToken} venueGuide={keptWay.guide} mapLink={keptWay.map_link ?? undefined} fromKept={magicToken} />
           </Suspense>
         </div>
       </div>
@@ -177,16 +176,21 @@ const GuestManagement: React.FC<{ onAddToCart?: (item: InventoryItem, grams: num
     return (
       <div className="page-bleed min-h-screen bg-tea-bg flex items-center justify-center px-6">
         <div className="text-center max-w-md">
-          <h1 className="h1 mb-4">Reservation not found</h1>
-          <p className="body-light mb-8">
-            {(error as Error)?.message || 'This link may be invalid or expired.'}
+          <h1 className="h1 mb-4">{withdrawn ? 'Reservation not found' : 'Could not load your reservation'}</h1>
+          <p className="body-light mb-8" role="status">
+            {withdrawn ? 'This link may be invalid or expired.'
+              : offline ? 'Check your connection and try again.' : 'Please try again in a moment.'}
           </p>
-          <button
-            onClick={() => navigate('/')}
-            className="btn-primary btn-primary-lg"
-          >
-            Return home
-          </button>
+          <div className="flex flex-wrap justify-center gap-3">
+            <Button type="button" variant={withdrawn ? 'primary' : 'secondary'} size="lg" onClick={() => navigate('/')}>
+              Return home
+            </Button>
+            {!withdrawn && (
+              <Button type="button" variant="primary" size="lg" loading={fetchStatus === 'fetching'} onClick={() => void refetch()}>
+                Try again
+              </Button>
+            )}
+          </div>
         </div>
       </div>
     );

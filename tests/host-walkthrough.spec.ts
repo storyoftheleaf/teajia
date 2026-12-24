@@ -373,14 +373,28 @@ async function stepThrough(page: Page) {
   await expect(reader.getByText('Step 2 of 3')).toBeVisible();
 }
 
-// Opening a cache creates it, so photographs are counted only in caches that
-// already exist, and never while checking that everything is gone.
-const keptOnPhone = (page: Page, countPhotos = true) => page.evaluate(async (count) => {
+// Inspect both the original cache and the phone's photo store. Never open
+// a missing store just to check that the invitation has been cleared.
+const keptOnPhone = (page: Page) => page.evaluate(async () => {
+  const records = Object.keys(localStorage).filter(key => key.startsWith('teajia.way.'));
   const names = (await caches.keys()).filter(name => name.startsWith('teajia-way:'));
   let photos = 0;
-  if (count) for (const name of names) photos += (await (await caches.open(name)).keys()).length;
-  return { records: Object.keys(localStorage).filter(key => key.startsWith('teajia.way.')), caches: names, photos };
-}, countPhotos);
+  for (const name of names) photos += (await (await caches.open(name)).keys()).length;
+  if (typeof indexedDB !== 'undefined' && (await indexedDB.databases()).some(db => db.name === 'teajia-way-photos')) {
+    photos += await new Promise<number>((resolve, reject) => {
+      const open = indexedDB.open('teajia-way-photos');
+      open.onerror = () => reject(open.error);
+      open.onsuccess = () => {
+        const db = open.result;
+        const count = db.transaction('photos').objectStore('photos').count();
+        count.onsuccess = () => resolve(count.result);
+        count.onerror = () => reject(count.error);
+        db.close();
+      };
+    });
+  }
+  return { records, caches: names, photos };
+});
 
 test('a confirmed guest steps through the way, and it still opens without signal until the session ends', async ({ page, context }) => {
   test.setTimeout(60_000);
@@ -398,7 +412,7 @@ test('a confirmed guest steps through the way, and it still opens without signal
   expect(next!.height).toBeGreaterThanOrEqual(Math.max(36, tapMin));
   expect(next!.width).toBeGreaterThanOrEqual(120);
   await noSideScroll(page);
-  await expect.poll(() => keptOnPhone(page)).toEqual({ records: ['teajia.way.tok-rui'], caches: ['teajia-way:tok-rui'], photos: 3 });
+  await expect.poll(() => keptOnPhone(page)).toEqual({ records: ['teajia.way.tok-rui'], caches: [], photos: 3 });
 
   // The signal ends. A reload still shows all three steps and photographs.
   signal.on = false;
@@ -418,7 +432,7 @@ test('a confirmed guest steps through the way, and it still opens without signal
   }, 7 * hour);
   await page.reload();
   await expect(page.getByText('No signal. This is the way in, kept on this phone.')).toHaveCount(0);
-  await expect.poll(() => keptOnPhone(page, false)).toEqual({ records: [], caches: [], photos: 0 });
+  await expect.poll(() => keptOnPhone(page)).toEqual({ records: [], caches: [], photos: 0 });
   await expect(page.locator('[data-way-reader]')).toHaveCount(0);
 });
 
@@ -432,8 +446,76 @@ test('a guest whose seat is no longer confirmed loses the kept way at once', asy
 
   answer = { ...answer, attendee: { ...answer.attendee, status: 'cancelled' }, event: { ...answer.event, venue_guide: null as never, address_text: null as never, map_link: null as never } };
   await page.reload();
-  await expect.poll(() => keptOnPhone(page, false)).toEqual({ records: [], caches: [], photos: 0 });
+  await expect.poll(() => keptOnPhone(page)).toEqual({ records: [], caches: [], photos: 0 });
   signal.on = false;
   await page.reload();
   await expect(page.getByText('No signal. This is the way in, kept on this phone.')).toHaveCount(0);
+});
+
+test('a temporary interruption can be retried, and a withdrawn reservation clears the way even offline', async ({ page, context }) => {
+  const signal = { on: true };
+  await guestPage(context, () => guestAnswer(2 * hour), signal);
+  await page.goto('/m/tok-rui');
+  await expect.poll(async () => (await keptOnPhone(page)).photos).toBe(3);
+
+  const reservation = '**/api/rsvp/tok-rui';
+  await page.route(reservation, route => route.fulfill({ status: 503, json: { error: 'Unavailable' } }));
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Could not load your reservation' })).toBeVisible();
+  await expect(page.getByText('Jalan Raya Ubud 12')).toHaveCount(0);
+  expect((await keptOnPhone(page)).photos).toBe(3);
+  await page.unroute(reservation);
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await stepThrough(page);
+
+  await page.route(reservation, route => route.fulfill({ status: 404, json: { error: 'RSVP not found' } }));
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Reservation not found' })).toBeVisible();
+  await expect.poll(() => keptOnPhone(page)).toEqual({ records: [], caches: [], photos: 0 });
+  await page.unroute(reservation);
+  signal.on = false;
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Try again' })).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator('[data-kept-way]')).toHaveCount(0);
+});
+
+test('a guest who kept photographs in the earlier browser cache can still open them', async ({ page, context }) => {
+  const signal = { on: true };
+  await guestPage(context, () => guestAnswer(2 * hour), signal);
+  await page.addInitScript(() => Object.defineProperty(window, 'indexedDB', { value: undefined }));
+  await page.goto('/m/tok-rui');
+  await expect.poll(() => keptOnPhone(page)).toEqual({ records: ['teajia.way.tok-rui'], caches: ['teajia-way:tok-rui'], photos: 3 });
+
+  // The first tab has the earlier cache. The next tab has both browser APIs.
+  signal.on = false;
+  const other = await context.newPage();
+  await other.goto('/m/tok-rui');
+  await expect(other.locator('[data-kept-way]')).toBeVisible({ timeout: 15_000 });
+  await stepThrough(other);
+  await expect(other.locator('[data-way-reader] img')).toHaveAttribute('src', /^blob:/);
+  await other.close();
+});
+
+test('removing one reservation keeps the other invitation’s offline directions on a shared phone', async ({ page, context }) => {
+  const signal = { on: true };
+  await guestPage(context, () => guestAnswer(2 * hour), signal);
+  await page.goto('/m/tok-rui');
+  await expect.poll(async () => (await keptOnPhone(page)).photos).toBe(3);
+  const other = guestAnswer(2 * hour);
+  other.attendee.magic_token = 'tok-lin';
+  other.attendee.id = 'g-lin';
+  other.event.address_text = 'Second entrance';
+  await page.route('**/api/rsvp/tok-lin', route => signal.on
+    ? route.fulfill({ json: other })
+    : route.abort('internetdisconnected'));
+  await page.goto('/m/tok-lin');
+  await expect.poll(async () => (await keptOnPhone(page)).photos).toBe(6);
+
+  await page.route('**/api/rsvp/tok-rui', route => route.fulfill({ status: 404, json: { error: 'RSVP not found' } }));
+  await page.goto('/m/tok-rui');
+  await expect.poll(() => keptOnPhone(page)).toEqual({ records: ['teajia.way.tok-lin'], caches: [], photos: 3 });
+  signal.on = false;
+  await page.goto('/m/tok-lin');
+  await expect(page.locator('[data-kept-way]')).toContainText('Second entrance', { timeout: 15_000 });
+  await stepThrough(page);
 });
