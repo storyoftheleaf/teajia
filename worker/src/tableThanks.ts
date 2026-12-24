@@ -9,9 +9,11 @@
 // Two steps, never joined: saving what the host said (saveTableThanks) and
 // opening the link (setThanksOpen). `planTableThanks` reads only, and says
 // what is unsure, so the page and the assistant show the same thing to check.
+import { privateResponse } from './afterSitAccess';
+import { editDistance } from '../../shared/editDistance';
 import { broughtTeasFor } from './gatheringPourers';
 import { shownReadingFor } from './eventDomain';
-import { addGuestWhoCame, hostTableGuests, markWhoCame, type HostTableGuest, type OwnHostedTable } from './hostTableGuests';
+import { addGuestWhoCame, guestNumberHeld, hostTableGuests, markWhoCame, readGuestPhone, type HostTableGuest, type OwnHostedTable } from './hostTableGuests';
 import { readHostTableRecap, RECAP_WORDS_MAX, saveHostTableRecap } from './hostTableRecap';
 import {
   chestTeaSql, crossShopTeaSql, hostTableTeas, readTableTeas, saveTableTeas, TABLE_TEA_NAME_MAX, TABLE_TEAS_MAX, teaName,
@@ -55,11 +57,11 @@ export function readThanksInput(body: unknown): ThanksInput | Refusal {
     const item = (typeof raw === 'string' ? { name: raw } : raw ?? {}) as Record<string, unknown>;
     const name = words(item.name);
     if (!name || name.length > 80) return refuse(400, 'table_thanks_came', 'Each guest needs a name.');
-    const typed = words(item.phone);
-    if (typed && (!/^\+?[0-9 ()-]{6,32}$/.test(typed) || digits(typed).length < 6)) {
+    const phone = readGuestPhone(words(item.phone));
+    if (phone === false) {
       return refuse(400, 'hosted_table_guest_phone', `Write ${name}’s number with its country code, or leave it out.`);
     }
-    came.push({ name, phone: typed ? typed.replace(/[ ()-]/g, '') : null });
+    came.push({ name, phone });
   }
   const teas: ThanksInput['teas'] = [];
   for (const raw of teaList) {
@@ -110,14 +112,7 @@ async function teaCandidates(db: D1Database, table: Pick<OwnHostedTable, 'accoun
 const SAID_AROUND = new Set(['the', 'a', 'an', 'some', 'that', 'this', 'of', 'and', 'my', 'our', 'we', 'had', 'old', 'aged', 'tea', 'teas', 'from', 'brought', 'by']);
 
 /** One letter off, for a word long enough that one letter does not make another word. */
-function near(a: string, b: string) {
-  if (a === b) return true;
-  if (Math.min(a.length, b.length) < 5 || Math.abs(a.length - b.length) > 1) return false;
-  let i = 0;
-  while (i < a.length && a[i] === b[i]) i += 1;
-  const [x, y] = [a.slice(i), b.slice(i)];
-  return x.slice(1) === y || x === y.slice(1) || x.slice(1) === y.slice(1);
-}
+const near = (a: string, b: string) => a === b || (Math.min(a.length, b.length) >= 5 && editDistance(a, b, 1) <= 1);
 
 /**
  * The teas a few spoken words could mean, best first. Adrian (2026-12-04):
@@ -193,6 +188,10 @@ export async function planTableThanks(db: D1Database, table: OwnHostedTable, inp
     if (!number) { check.push({ kind: 'guest_no_number', name: guest.name }); continue; }
     if (numbers.has(number)) return refuse(409, 'hosted_table_guest_known', `Someone at this table already has ${guest.name}’s number.`);
     numbers.add(number);
+    // A number held by someone not seated (still asking, said no, cancelled) would stop the save halfway.
+    if (!guest.attendee_id && await guestNumberHeld(db, table.id, guest.phone!)) {
+      return refuse(409, 'hosted_table_guest_known', `Someone on this table’s list already has ${guest.name}’s number.`);
+    }
   }
   const came = new Set(guests.map(guest => guest.attendee_id));
   const absent = seated.filter(guest => !came.has(guest.id));
@@ -214,7 +213,9 @@ export async function planTableThanks(db: D1Database, table: OwnHostedTable, inp
         ? { name: ranked[0].name, source: ranked[0].source, product_id: ranked[0].id, others: others.slice(1) }
         : { name: one.said, source: 'name', product_id: null, others };
     }
-    const same = teas.some(tea => (chosen.product_id ? tea.product_id === chosen.product_id : fold(tea.name) === fold(chosen.name)));
+    // Words already kept on the table as a plain name are that tea, unless the host picks one by id.
+    const same = teas.some(tea => (chosen.product_id ? tea.product_id === chosen.product_id : fold(tea.name) === fold(chosen.name))
+      || (!one.product_id && tea.source === 'name' && fold(tea.name) === fold(one.said)));
     if (same) continue;
     teas.push({ said: one.said || chosen.name, ...chosen, already: false });
     if (chosen.source === 'name') { if (!one.as_typed) check.push({ kind: 'tea_by_name', said: one.said, others: chosen.others }); }
@@ -298,7 +299,12 @@ const photosOf = async (db: D1Database, event: { id: string; account_id: string 
   'SELECT id, object_key FROM table_photos WHERE event_id = ? AND account_id = ? ORDER BY position, created_at, id',
 ).bind(event.id, event.account_id).all<Photo>()).results;
 
-/** What guests see: the table, the host's words, teas, photographs and where it leads. Never who else came. */
+/**
+ * What guests see: the table, the host's words, teas, photographs and where it
+ * leads. Never who else came. A pourer's price and WhatsApp number are for the
+ * seated guests only (gatheringPourers.ts offerTea), so a link anyone can be
+ * sent carries neither.
+ */
 async function thanksBody(db: D1Database, readPublic: PublicProductReader, event: { id: string; account_id: string }, photoPath: (id: string) => string) {
   const [row, teas, brought, doors, photos] = await Promise.all([
     db.prepare(
@@ -316,7 +322,7 @@ async function thanksBody(db: D1Database, readPublic: PublicProductReader, event
   const reading = row?.reading_article_id ? await shownReadingFor(db, event.account_id, row.reading_article_id) : null;
   return {
     title: row?.title ?? '', date: row?.event_date ?? '', timezone: row?.timezone ?? null, note: row?.note ?? null,
-    teas: [...teas, ...brought], photos: photos.map(photo => ({ id: photo.id, src: photoPath(photo.id) })),
+    teas: [...teas, ...brought.map(({ ask: _ask, price: _price, ...tea }) => tea)], photos: photos.map(photo => ({ id: photo.id, src: photoPath(photo.id) })),
     reading: reading ? { slug: reading.slug, title: reading.title } : null, playlist_url: row?.playlist_url ?? null, ...doors,
   };
 }
@@ -351,11 +357,7 @@ type Deps<E> = {
   appOrigin: (env: E) => string;
 };
 
-function reply(value: unknown, status = 200) {
-  return Response.json(value, {
-    status, headers: { 'Cache-Control': 'private, no-store', 'Referrer-Policy': 'no-referrer', 'X-Robots-Tag': 'noindex, nofollow' },
-  });
-}
+const reply = (value: unknown, status = 200) => privateResponse(Response.json(value, { status }));
 const refusal = ({ refused }: Refusal) => reply({ error: refused.error, code: refused.code }, refused.status);
 const gone = () => reply({ error: 'This page is not open. Ask your host to send the link again.', code: 'table_thanks_closed' }, 404);
 

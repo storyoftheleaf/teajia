@@ -120,6 +120,15 @@ describe('reading over what the host said', () => {
     expect(came().map(row => [row.full_name, row.attended])).toEqual([['Mei Chen', 1], ['Mei Lin', 0]]);
   });
 
+  it('refuses a number someone unseated already has, before anything is saved', async () => {
+    guest('tao', 'Tao Wu', '+62811000111');
+    db.sqlite.prepare(`UPDATE event_attendees SET status = 'cancelled' WHERE id = 'tao'`).run();
+    const body = { came: [{ name: 'Sari', phone: '+62 811 000 111' }], teas: ['duck shit'] };
+    expect((await plan(body)).body.code).toBe('hosted_table_guest_known');
+    expect((await save(body)).body.code).toBe('hosted_table_guest_known');
+    expect(menu()).toEqual([]);
+  });
+
   it('waits until the table has ended, and answers only its own host', async () => {
     expect((await call(T, { who: 'bo' })).status).toBe(404);
     expect((await call(T)).status).toBe(401);
@@ -141,6 +150,12 @@ describe('saving it', () => {
     expect(came().map(row => [row.full_name, row.attended])).toEqual([['Ketut', 1], ['Mei Lin', 1], ['Sari', 1]]);
     expect(menu().map(row => row.product_id ?? row.custom_name)).toEqual(['duck', 'honey', 'Ketut’s jasmine', 'own']);
     expect((await read(await call(T, { who: 'cy' }))).body.page.note).toBe(said.words);
+  });
+
+  it('keeps a tea first kept as typed as one tea when it is said again', async () => {
+    await save({ teas: [{ name: 'duck shit', as_typed: true }] });
+    await save({ teas: ['duck shit'] });
+    expect(menu()).toEqual([{ product_id: null, custom_name: 'duck shit' }]);
   });
 
   it('opens nothing and sends nothing', async () => {
@@ -176,6 +191,18 @@ describe('the host’s yes, and the link', () => {
     db.sqlite.prepare(`UPDATE accounts SET status = 'suspended' WHERE id = 'cy-home'`).run();
     expect((await call(path)).status).toBe(404);
     expect((await call(`/api/thanks/${'0'.repeat(32)}`)).status).toBe(404);
+  });
+
+  it('shows a tea a pourer brought without their price or number', async () => {
+    db.sqlite.prepare(`INSERT INTO gathering_pourers (id, event_id, event_account_id, token, invited_by_user_id, invited_name, status, whatsapp)
+      VALUES ('p', 't', 'cy-home', 'token-p', 'cy', 'Dewi', 'yes', '+62899000111')`).run();
+    db.sqlite.prepare(`INSERT INTO gathering_pourer_teas (id, pourer_id, event_id, name, offered, price_amount, price_currency, price_grams)
+      VALUES ('pt', 'p', 't', 'Dewi’s white', 1, 90, 'USD', 50)`).run();
+    await save(said);
+    const link = (await open(true)).body.link;
+    const { body } = await read(await call(`/api/thanks/${code(link)}`));
+    expect(body.teas.at(-1)).toMatchObject({ name: 'Dewi’s white', by: 'Dewi' });
+    expect(JSON.stringify(body)).not.toMatch(/62899|"ask"|"price"/);
   });
 
   it('shows the host’s photographs only while the link is open, and a removed one is gone', async () => {

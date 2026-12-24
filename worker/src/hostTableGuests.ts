@@ -341,6 +341,25 @@ export async function markWhoCame(db: D1Database, table: OwnHostedTable, attende
 }
 
 /**
+ * A phone number a host typed for a guest, in the one form that is stored and
+ * compared (spaces and dashes are not a different number). Null when left out,
+ * false when it is not a number.
+ */
+export function readGuestPhone(value: unknown): string | null | false {
+  const typed = typeof value === 'string' ? value.trim().slice(0, 32) : '';
+  if (!typed) return null;
+  if (!/^\+?[0-9 ()-]{6,32}$/.test(typed) || typed.replace(/\D/g, '').length < 6) return false;
+  return typed.replace(/[ ()-]/g, '');
+}
+
+/** Whether anyone on this table's list, whatever their seat, already has the number. */
+export async function guestNumberHeld(db: D1Database, eventId: string, phone: string): Promise<boolean> {
+  return Boolean(await db.prepare(
+    `SELECT 1 FROM event_attendees WHERE event_id = ? AND REPLACE(REPLACE(REPLACE(REPLACE(phone_number, ' ', ''), '-', ''), '(', ''), ')', '') = ?`,
+  ).bind(eventId, phone).first());
+}
+
+/**
  * Someone came who never took a seat through the link (asked on WhatsApp, a
  * friend at the door). Once the table has ended the host adds them by name,
  * with the number they use, as a guest who came, so they get the same
@@ -357,17 +376,10 @@ export async function addGuestWhoCame(db: D1Database, table: OwnHostedTable, inp
   }
   const name = typeof input.name === 'string' ? input.name.trim().slice(0, 80) : '';
   if (!name) return refuse(400, 'hosted_table_guest_name', 'Write their name.');
-  const typed = typeof input.phone === 'string' ? input.phone.trim().slice(0, 32) : '';
-  if (typed && (!/^\+?[0-9 ()-]{6,32}$/.test(typed) || typed.replace(/\D/g, '').length < 6)) {
-    return refuse(400, 'hosted_table_guest_phone', 'Write the number with its country code, or leave it out.');
-  }
-  // Spaces and dashes are not a different number: one form is stored and compared.
-  const phone = typed ? typed.replace(/[ ()-]/g, '') : null;
-  if (phone) {
-    const held = await db.prepare(
-      `SELECT 1 FROM event_attendees WHERE event_id = ? AND REPLACE(REPLACE(REPLACE(REPLACE(phone_number, ' ', ''), '-', ''), '(', ''), ')', '') = ?`,
-    ).bind(table.id, phone).first();
-    if (held) return refuse(409, 'hosted_table_guest_known', 'Someone at this table already has that number.');
+  const phone = readGuestPhone(input.phone);
+  if (phone === false) return refuse(400, 'hosted_table_guest_phone', 'Write the number with its country code, or leave it out.');
+  if (phone && await guestNumberHeld(db, table.id, phone)) {
+    return refuse(409, 'hosted_table_guest_known', 'Someone at this table already has that number.');
   }
   const id = crypto.randomUUID();
   const token = [...crypto.getRandomValues(new Uint8Array(24))].map(byte => byte.toString(16).padStart(2, '0')).join('');
