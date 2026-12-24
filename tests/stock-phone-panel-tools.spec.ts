@@ -71,6 +71,7 @@ for (const [width, height] of [[568, 320], [320, 568]]) {
     await open.click();
     await clickOfferAction(form, 'Cancel');
     await expect(form).toBeHidden();
+    await expect(open).toBeFocused();
     await open.click();
     await form.getByLabel('Public tea name').fill('Spring Green');
     await form.getByLabel(/Pack weight/).fill('20');
@@ -81,6 +82,17 @@ for (const [width, height] of [[568, 320], [320, 568]]) {
     const back = review.getByRole('button', { name: 'Back to details' });
     const publish = review.getByRole('button', { name: 'Publish offer' });
     await expect(back).toBeVisible();
+    await expect(review).toBeFocused();
+    for (const target of [review.getByRole('button', { name: 'Close' }), back, publish]) {
+      await page.keyboard.press('Tab');
+      await expect(target).toBeFocused();
+    }
+    await page.keyboard.press('Tab');
+    await expect(review.getByRole('button', { name: 'Close' })).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(publish).toBeFocused();
+    await page.keyboard.press('Shift+Tab');
+    await expect(back).toBeFocused();
     await expect.poll(async () => {
       const [left, right] = await Promise.all([back.boundingBox(), publish.boundingBox()]);
       return left && right && left.x + left.width <= right.x && Math.abs(left.y - right.y) < 1;
@@ -88,6 +100,6 @@ for (const [width, height] of [[568, 320], [320, 568]]) {
     await clickOfferAction(review, 'Back to details');
     await clickOfferAction(form, 'Preview offer');
     await clickOfferAction(review, 'Publish offer');
-    await expect(seller.getByRole('link', { name: 'View offer' })).toBeVisible();
+    await expect(seller.getByRole('link', { name: 'View offer' })).toBeFocused();
   });
 }

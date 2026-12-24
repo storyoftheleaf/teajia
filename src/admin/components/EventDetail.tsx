@@ -279,7 +279,8 @@ function formatEventDate(dateStr: string): string {
   }
 }
 
-function SessionAction({ action, eventId, refreshEvent }: {
+function SessionAction({ action, eventId, refreshEvent, buttonRef }: {
+  buttonRef?: React.Ref<HTMLButtonElement>;
   action: 'close' | 'finish';
   eventId: string;
   refreshEvent: () => Promise<unknown>;
@@ -312,7 +313,12 @@ function SessionAction({ action, eventId, refreshEvent }: {
     <div className="flex flex-wrap gap-4 pt-1">
       <Button variant="plain"
         type="button"
-        onClick={() => { setError(''); setConfirming(true); }}
+        ref={buttonRef}
+        onClick={event => {
+          event.currentTarget.focus({ preventScroll: true });
+          setError('');
+          setConfirming(true);
+        }}
         className="tap-target flex items-center gap-1.5 text-ui-11 text-tea-text-sec hover:text-tea-text transition-colors"
       >
         <Icon size={11} aria-hidden="true" />
@@ -345,6 +351,16 @@ export const EventDetail: React.FC = () => {
   const { showToast } = useToast();
   const { data: event, isLoading, isPending, isFetching, isError, refetch: refetchEvent } = useEvent(id!);
   const { data: attendees = [], refetch: refetchAttendees } = useAttendees(id!);
+
+  const sessionStatus = useRef<HTMLSpanElement>(null);
+  const finishButton = useRef<HTMLButtonElement>(null);
+  const changedSession = useRef<string | null>(null);
+  // The action just used no longer exists once the new status arrives.
+  useEffect(() => {
+    if (!event || changedSession.current !== event.id) return;
+    changedSession.current = null;
+    (finishButton.current ?? sessionStatus.current)?.focus();
+  }, [event?.id, event?.lifecycleStatus]);
 
   const [convertingInterest, setConvertingInterest] = useState(false);
   const { data: interestData, refetch: refetchInterest } = useQuery<{ signups: any[] }>({
@@ -490,6 +506,11 @@ export const EventDetail: React.FC = () => {
     }
   };
 
+  const refreshSessionStatus = () => {
+    changedSession.current = event.id;
+    return refetchEvent();
+  };
+
   const handleSaveBriefing = async () => {
     setSavingBriefing(true);
     try {
@@ -578,7 +599,7 @@ export const EventDetail: React.FC = () => {
           </div>
 
           <div className="flex max-w-full flex-wrap items-center gap-3 sm:flex-col sm:items-end">
-            <span role="status" className={`${STATUS_PILL_BASE} ${STATUS_PILL_VARIANTS[statusToVariant(event.status)]}`}>
+            <span role="status" tabIndex={-1} ref={sessionStatus} className={`${STATUS_PILL_BASE} ${STATUS_PILL_VARIANTS[statusToVariant(event.status)]}`}>
               {event.lifecycleStatus === 'registration_closed' ? 'RSVPs closed' : event.status}
             </span>
             <div className="flex items-center gap-3 flex-wrap justify-end">
@@ -681,10 +702,10 @@ export const EventDetail: React.FC = () => {
 
         {/* Quick Actions */}
         {event.status === 'active' && (
-          <SessionAction key={`close-${event.id}`} action="close" eventId={event.id} refreshEvent={refetchEvent} />
+          <SessionAction key={`close-${event.id}`} action="close" eventId={event.id} refreshEvent={refreshSessionStatus} />
         )}
         {event.lifecycleStatus === 'registration_closed' && (
-          <SessionAction key={`finish-${event.id}`} action="finish" eventId={event.id} refreshEvent={refetchEvent} />
+          <SessionAction key={`finish-${event.id}`} action="finish" buttonRef={finishButton} eventId={event.id} refreshEvent={refreshSessionStatus} />
         )}
       </div>
 

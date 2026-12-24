@@ -59,6 +59,7 @@ test('host finishes a closed session and can retry a lost completion response', 
   await closeDialog.getByRole('button', { name: 'Confirm', exact: true }).click();
   await expect(page.getByRole('status').filter({ hasText: 'RSVPs closed' })).toBeVisible();
   await expect(finish).toBeVisible();
+  await expect(finish).toBeFocused();
   await finish.click();
   const dialog = page.getByRole('dialog', { name: 'Finish session?' });
   await expect(dialog).toBeVisible();
@@ -76,6 +77,7 @@ test('host finishes a closed session and can retry a lost completion response', 
   await page.screenshot({ path: testInfo.outputPath('finish-session.png'), animations: 'disabled', scale: 'css' });
   await confirm.click();
   await expect(page.getByText('Session finished', { exact: true })).toBeVisible();
+  await expect(page.getByRole('status').filter({ hasText: /^closed$/i })).toBeFocused();
   await expect(finish).toHaveCount(0);
   expect(writes).toEqual([
     { status: 'closed' },
