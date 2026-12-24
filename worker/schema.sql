@@ -4877,3 +4877,6 @@ CREATE TABLE IF NOT EXISTS buyer_words (
   PRIMARY KEY (invoice_id, tea)
 );
 CREATE INDEX IF NOT EXISTS idx_buyer_words_unseen ON buyer_words(account_id) WHERE seen_at IS NULL;
+
+-- 0206_table_posts.sql: the host put the evening on the Tea table.
+ALTER TABLE events ADD COLUMN recap_posted_at TEXT;

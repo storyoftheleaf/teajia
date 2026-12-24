@@ -66,7 +66,8 @@ export async function saveTablePost(
     await db.batch([
       db.prepare('UPDATE events SET tea_table_at = NULL, tea_table_by = NULL, recap_posted_at = NULL WHERE id = ? AND account_id = ?').bind(...scope),
       db.prepare('UPDATE table_photos SET posted_at = NULL WHERE event_id = ? AND account_id = ?').bind(...scope),
-      db.prepare("DELETE FROM tea_table_holds WHERE item_kind = 'recap' AND item_id = ?").bind(table.id),
+      db.prepare(`DELETE FROM tea_table_holds WHERE item_kind = 'recap' AND item_id = ?
+        AND EXISTS (SELECT 1 FROM events WHERE id = ? AND account_id = ?)`).bind(table.id, ...scope),
     ]);
     return { ok: true };
   }

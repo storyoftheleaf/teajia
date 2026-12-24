@@ -13,6 +13,9 @@ import type { GatheringPourer } from '../../lib/hostingApi';
 import { hostSubhead, tableQuiet, type HostTablePartProps } from './hostTableParts';
 
 const pourersKey = (tableId: string) => ['host-table', tableId, 'pourers'] as const;
+/** Who the host has asked to pour at this table. */
+export const usePourers = (tableId: string, enabled = true) =>
+  useQuery({ queryKey: pourersKey(tableId), queryFn: () => api.tables.pourers(tableId), enabled });
 
 /** The pourer's answer as the host reads it. */
 export function pourerWords(pourer: GatheringPourer): string {
@@ -27,7 +30,7 @@ export function pourerWords(pourer: GatheringPourer): string {
 export function PourInvites({ tableId, detail }: HostTablePartProps) {
   const queryClient = useQueryClient();
   const [name, setName] = useState('');
-  const list = useQuery({ queryKey: pourersKey(tableId), queryFn: () => api.tables.pourers(tableId) });
+  const list = usePourers(tableId);
   const keep = (answer: { pourers: GatheringPourer[] }) => queryClient.setQueryData(pourersKey(tableId), answer);
   const invite = useMutation({
     mutationFn: (who: string) => api.tables.invitePourer(tableId, who),

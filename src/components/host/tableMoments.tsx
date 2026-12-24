@@ -9,7 +9,7 @@ import { useQuery } from '@tanstack/react-query';
 import { api } from '../../lib/api';
 import { PART_QUERY } from '../../lib/closedPart';
 import { circlesOpen } from '../../lib/circles';
-import { dayWords, tableClock } from '../../lib/tableWords';
+import { dayWords, numberWord, tableClock } from '../../lib/tableWords';
 import { useStepParam } from '../../hooks/useStepParam';
 import { DoorDrawing, SeatCup } from '../teaSpace/drawings';
 import { TEAPOT_LINE } from '../shop/TeawareGlyph';
@@ -25,9 +25,9 @@ import { hostedTableRecapKey } from './HostTableRecap';
 import { HostTableReading } from './HostTableReading';
 import { useHostThanks } from './HostTableThanks';
 import { HostTeaPicker } from './HostTeaPicker';
-import { PourInvites } from './PourInvites';
+import { PourInvites, usePourers } from './PourInvites';
 import { TablePourLink } from './PourLink';
-import { PlanGlyph } from './tableCard/TableCard';
+import { PlanGlyph, WrittenLink } from './tableCard/TableCard';
 import { WalkthroughEditor } from './WalkthroughEditor';
 import type { HostTablePartProps } from './hostTableParts';
 import './hostTablePage.css';
@@ -67,8 +67,7 @@ const GLYPH: Record<MomentKey, ReactNode> = {
   thanks: <Drawn><path d="M3 6 H21 V18 H3 Z M3 7 L12 14 L21 7" /></Drawn>,
 };
 
-const NUMBER_WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
-const countWords = (n: number, one: string, many: string) => `${NUMBER_WORDS[n] ?? n} ${n === 1 ? one : many}`;
+const countWords = (n: number, one: string, many: string) => `${numberWord(n)} ${n === 1 ? one : many}`;
 /** "Mei, Sari and Noah"; past four, the first three "and others". */
 export function firstNames(names: string[]): string {
   const first = names.map(name => name.trim().split(/\s+/)[0]).filter(Boolean);
@@ -84,7 +83,7 @@ export function useTableMoments(props: HostTablePartProps): { ended: boolean; mo
   const finished = ['completed', 'archived'].includes(detail.table.lifecycle_status);
   const recap = useQuery({ queryKey: hostedTableRecapKey(tableId), queryFn: () => api.tables.recap(tableId), enabled: ended, ...PART_QUERY });
   const thanks = useHostThanks(tableId, ended && finished);
-  const pourers = useQuery({ queryKey: ['host-table', tableId, 'pourers'] as const, queryFn: () => api.tables.pourers(tableId), enabled: !ended });
+  const pourers = usePourers(tableId, !ended);
 
   const circle = useCircleGuests(tableId, !ended && circlesOpen());
   const earlier = circle.data?.circle ? circle.data.guests ?? [] : [];
@@ -166,8 +165,7 @@ export function TableSend({ detail }: HostTablePartProps) {
   const day = tableClock(table.event_date, table.timezone).date;
   return (
     <div className="htp-send" data-host-send>
-      <input className="htc-link" type="text" aria-label="Table link" value={table.link} readOnly
-        onFocus={event => event.target.select()} onClick={event => event.currentTarget.select()} />
+      <WrittenLink url={table.link} label="Table link" />
       <ShareLinkRow linkShown className="mt-3" url={table.link} message={`Join my tea table on ${dayWords(day)}.`} />
     </div>
   );

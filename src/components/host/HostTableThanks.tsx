@@ -15,6 +15,7 @@ import { LoadFailed } from '../shared/LoadFailed';
 import { ShareLinkRow } from '../shared/ShareLinkRow';
 import { usePhotoEditor } from '../shared/usePhotoEditor';
 import { ThanksView } from '../thanks/ThanksView';
+import { WrittenLink } from './tableCard/TableCard';
 import { HostTablePost } from './HostTablePost';
 import { guestWhatsApp, hostSubhead, tableQuiet } from './hostTableParts';
 
@@ -123,7 +124,7 @@ function Thanks({ tableId, thanks, show }: { tableId: string; thanks: HostThanks
       {send && !open && missing.length > 0 && <p className={tableQuiet}>Still to add: {missing.join(', ')}.</p>}
       {send && link && (
         <div>
-          <input className="htc-link htp-link" type="text" aria-label="Thank-you link" value={link} readOnly onFocus={event => event.target.select()} />
+          <WrittenLink url={link} label="Thank-you link" className="htp-link" />
           <ShareLinkRow linkShown className="mt-3" url={link} message={`Thank you for coming to ${page.title}. The teas and photographs are here:`} />
         </div>
       )}

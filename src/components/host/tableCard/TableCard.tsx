@@ -401,9 +401,9 @@ function SpaceTile({ space, picked, onPick }: { space: TableCardSpace | null; pi
 }
 
 /** The photograph and the words over it: area, name, and which space. */
-export function CardTop({ value, space, editing, onChange, onOpen, open, canSwitch, areaTestId, pageTitle, nameFixed, onAreaDone }: {
+export function CardTop({ value, space, editing, onChange, onOpen, open, canSwitch, areaTestId, pageTitle, nameFixed }: {
   /** On a table already made: the area can still be written on the photograph, the name stands. */
-  nameFixed?: boolean; onAreaDone?: () => void;
+  nameFixed?: boolean;
   value: TableCardValue; space: TableCardSpace | undefined; editing: boolean;
   onChange?: (next: Partial<TableCardValue>) => void; onOpen?: (tray: TableCardTray | null) => void; open?: TableCardTray | null;
   canSwitch?: boolean; areaTestId?: string; pageTitle?: boolean;
@@ -420,7 +420,7 @@ export function CardTop({ value, space, editing, onChange, onOpen, open, canSwit
         <>
           <input className="htc-area" name="area" value={value.area} placeholder="Add the area" maxLength={80} aria-label="Area"
             readOnly={space?.theirs} onChange={event => onChange?.({ area: event.target.value })}
-            onBlur={onAreaDone} onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur(); }} />
+            onKeyDown={event => { if (event.key === 'Enter') event.currentTarget.blur(); }} />
           {canSwitch && (
             <button type="button" className="htc-other" aria-expanded={open === 'space'} onClick={() => onOpen?.(open === 'space' ? null : 'space')}>
               {space ? 'Other spaces' : 'A space'}<Chevron />
@@ -556,19 +556,36 @@ export function TableCardEditor({ value, onChange, spaces, otherSpaces = [], doo
   );
 }
 
-/** The card as made: nothing to edit, a gold keyline drawn round it once, the cups steaming. */
-export function TableCardSealed({ value, space, until = '' }: { value: TableCardValue; space?: TableCardSpace; until?: string }) {
+/** The link to send, written out under a card; a tap selects it. */
+export function WrittenLink({ url, label, className = '' }: { url: string; label: string; className?: string }) {
   return (
-    <div className="htc-card htc-sealed" data-testid="table-card-sealed">
-      <CardTop value={value} space={space} editing={false} />
+    <input className={`htc-link ${className}`.trim()} type="text" aria-label={label} value={url} readOnly
+      onFocus={event => event.target.select()} onClick={event => event.currentTarget.select()} />
+  );
+}
+
+/** The card as made: nothing to edit, a gold keyline drawn round it once, the cups steaming. */
+export function TableCardSealed({ value, space, until = '', hostPage }: {
+  value: TableCardValue; space?: TableCardSpace; until?: string;
+  /** On the host's own page for the table: the card is the page's title, the moon is named, and the cups and words say who has a seat. */
+  hostPage?: { taken: number; steaming: boolean; seatsWords: string };
+}) {
+  const moon = hostPage && value.date ? moonEvent(readDay(value.date)) : null;
+  const Card = hostPage ? 'header' : 'div';
+  return (
+    <Card className="htc-card htc-sealed" data-testid="table-card-sealed" data-host-card={hostPage ? 'sealed' : undefined}>
+      <CardTop value={value} space={space} editing={false} pageTitle={Boolean(hostPage)} />
       <div className="htc-sealed-lines">
-        {value.date && <p><DayGlyph date={value.date} />{dayWords(value.date)}</p>}
+        {value.date && <p><DayGlyph date={value.date} />{dayWords(value.date)}{moon && <span className="htc-moon-word">{moon} moon</span>}</p>}
         {value.time && <p><SunGlyph time={value.time} />{rangeWords(value.time, until)}</p>}
-        <p className="htc-sealed-seats"><CupRow seats={value.seats} steaming /><span>{seatWords(value.seats)}</span></p>
-        <p><DoorDrawing kind={value.door} className="htc-glyph htc-glyph-door" />{DOOR_WORDS[value.door]}</p>
+        <p className="htc-sealed-seats" data-host-seats={hostPage ? true : undefined}>
+          <CupRow seats={value.seats} taken={hostPage?.taken} steaming={hostPage?.steaming ?? true} />
+          <span>{hostPage?.seatsWords ?? seatWords(value.seats)}</span>
+        </p>
+        <p data-host-door={hostPage ? value.door : undefined}><DoorDrawing kind={value.door} className="htc-glyph htc-glyph-door" />{DOOR_WORDS[value.door]}</p>
       </div>
       <svg className="htc-key" preserveAspectRatio="none" aria-hidden="true"><rect width="100%" height="100%" pathLength={1} /></svg>
-    </div>
+    </Card>
   );
 }
 

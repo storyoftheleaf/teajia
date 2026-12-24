@@ -335,6 +335,11 @@ describe('what a guest does on the page', () => {
     // Still a table by its link: no list of tables carries it.
     expect(db.sqlite.prepare(`SELECT public_visibility v, network_discovery n FROM events WHERE id = 't'`).get()).toEqual({ v: 'unlisted', n: 0 });
 
+    // Correcting the words from the table's page leaves the evening where it is.
+    const corrected = await call('/api/me/tables/t/recap', { who: 'cy', method: 'PUT', body: { words: 'Two oolongs and rain.', publish: false } });
+    expect(corrected.status).toBe(200);
+    expect(await table()).toMatchObject([{ slug: 'slug-t', writing: 'Two oolongs and rain.' }]);
+
     // The guest takes theirs back, then the host takes the evening off.
     await lin(`/photos/${agreed}`, 'DELETE');
     expect((await call(src)).status).toBe(404);

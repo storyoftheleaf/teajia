@@ -13,12 +13,12 @@ import { useAuth } from '../../hooks/useAuth';
 import { useStepParam } from '../../hooks/useStepParam';
 import { yourTablePlaceOpen } from '../../lib/yourTablePlace';
 import { seatsTakenWord } from '../../lib/seatsWord';
-import { dayWords, moonEvent, rangeWords, readDay, seatWords, tableClock } from '../../lib/tableWords';
+import { dayWords, moonEvent, readDay, seatWords, tableClock } from '../../lib/tableWords';
 import { sessionMoment } from '../../../shared/sessionEnd';
 import { DoorDrawing } from '../teaSpace/drawings';
 import type { HostedTableChange, HostedTableDoor } from '../../lib/hostingApi';
 import {
-  CardTop, Chevron, CupRow, CupSeats, DayGlyph, DoorChoice, MoonCalendar, SunGlyph, Tray, WarmHours, hourLine,
+  CardTop, Chevron, CupRow, CupSeats, DayGlyph, DoorChoice, MoonCalendar, SunGlyph, TableCardSealed, Tray, WarmHours, hourLine,
   type TableCardSpace, type TableCardValue,
 } from './tableCard/TableCard';
 import { DOOR_WORDS, TABLE_AREA_HINT, doorOf, hostTableQueryKey, type HostTablePartProps } from './hostTableParts';
@@ -107,16 +107,10 @@ export function HostTableHeader({ tableId, detail }: HostTablePartProps) {
 
   if (!editing) {
     return (
-      <header className="htc-card htc-sealed" data-host-card="sealed">
-        <CardTop value={value} space={space} editing={false} pageTitle />
-        <div className="htc-sealed-lines">
-          <p><DayGlyph date={value.date} />{dayWords(value.date)}{moon && <span className="htc-moon-word">{moon} moon</span>}</p>
-          <p><SunGlyph time={value.time} />{rangeWords(value.time, until)}</p>
-          <p className="htc-sealed-seats" data-host-seats>{cups}<span>{ended ? seatWords(table.seats) : seatsTakenWord(table.seats_taken, table.seats)}</span></p>
-          <p data-host-door={table.door ?? 'request'}><DoorDrawing kind={value.door} className="htc-glyph htc-glyph-door" />{DOOR_WORDS[value.door]}</p>
-        </div>
-        <svg className="htc-key" preserveAspectRatio="none" aria-hidden="true"><rect width="100%" height="100%" pathLength={1} /></svg>
-      </header>
+      <TableCardSealed value={value} space={space} until={until} hostPage={{
+        taken: ended ? came : table.seats_taken, steaming: !ended,
+        seatsWords: ended ? seatWords(table.seats) : seatsTakenWord(table.seats_taken, table.seats),
+      }} />
     );
   }
 
