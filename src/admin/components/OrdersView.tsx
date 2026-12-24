@@ -203,6 +203,7 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
 
   // Quick Invoice + link-later state
   const [showQuickInvoice, setShowQuickInvoice] = useState(false);
+  const [recordingSale, setRecordingSale] = useState(false);
   const [quickInvoicePrefill, setQuickInvoicePrefill] = useState<QuickInvoiceUrlPrefill | null>(null);
 
   useEffect(() => {
@@ -211,11 +212,13 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
       const prefill = parseQuickInvoiceDraft(draftParam);
       setQuickInvoicePrefill(prefill);
       if (draftParam && !prefill) showToast('Could not read invoice draft link.', 'error');
+      setRecordingSale(searchParams.get('sale') === '1');
       setShowQuickInvoice(true);
       setSearchParams(prev => {
         const n = new URLSearchParams(prev);
         n.delete('qi');
         n.delete('draft');
+        n.delete('sale');
         return n;
       }, { replace: true });
     }
@@ -1040,6 +1043,7 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
         isOpen={showQuickInvoice}
         onClose={() => {
           setShowQuickInvoice(false);
+          setRecordingSale(false);
           setQuickInvoicePrefill(null);
         }}
         onSuccess={() => {
@@ -1049,6 +1053,7 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
         products={products}
         showToast={showToast}
         prefill={quickInvoicePrefill ?? undefined}
+        sale={recordingSale}
       />
     </div>
   );
